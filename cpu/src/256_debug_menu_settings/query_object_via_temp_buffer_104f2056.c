@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
 uint query_object_via_temp_buffer_104f2056(int param_1)
@@ -23,9 +24,9 @@ uint query_object_via_temp_buffer_104f2056(int param_1)
   uint uVar1;
   cls_105a6abc acStack_1c [5];
   
-  cpucom_ae_info_new(acStack_1c);
+  cpucom_ae_info_new((CpucomAeInfo *)(acStack_1c));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
-  uVar1 = cpucom_ae_info_get_field(acStack_1c,3);
-  cpucom_ae_info_delete(acStack_1c,2);
+  uVar1 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_1c),3);
+  cpucom_ae_info_delete((CpucomAeInfo *)(acStack_1c),2);
   return uVar1 & 0xff;
 }

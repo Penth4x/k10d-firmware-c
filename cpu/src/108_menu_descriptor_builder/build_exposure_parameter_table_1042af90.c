@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
 uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
@@ -52,7 +53,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   
   piVar21 = (int *)local_110;
   uVar8 = get_or_init_heap_block();
-  cpucom_ae_info_new(acStack_ac);
+  cpucom_ae_info_new((CpucomAeInfo *)(acStack_ac));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_ac);
   cls_105a6cfc_new(acStack_98);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_98);
@@ -62,7 +63,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
   uVar9 = extract_field_from_struct_1045ff0e(acStack_4c,3);
   uVar9 = uVar9 & 0xff;
-  uVar10 = cpucom_ae_info_get_field(acStack_ac,5);
+  uVar10 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),5);
   uVar10 = uVar10 & 0xff;
   uVar11 = extract_field_from_struct_1045ff0e(acStack_4c,0);
   if (((uVar11 & 0xff) == 0x10) || ((uVar11 & 0xff) == 0x11)) {
@@ -72,7 +73,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   else {
     auStack_10[2] = 0;
     auStack_10[3] = 0;
-    uVar11 = cpucom_ae_info_get_field(acStack_ac,0);
+    uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0);
     *piVar21 = (int)&auStack_10[2];
     piVar21[1] = (int)&auStack_10[3];
     piVar21[2] = (int)acStack_30;
@@ -82,13 +83,13 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
     uVar11 = (uint)auStack_10[3];
   }
   param_2[1] = uVar11;
-  uVar11 = cpucom_ae_info_get_field(acStack_ac,1);
-  uVar12 = cpucom_ae_info_get_field(acStack_ac,0x10);
-  iVar13 = cpucom_ae_info_get_field(acStack_ac,0x12);
+  uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),1);
+  uVar12 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x10);
+  iVar13 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x12);
   uVar14 = extract_field_from_struct_1045fc62(acStack_98,0x29);
   iVar15 = extract_field_from_struct_1045fc62(acStack_98,1);
   iVar16 = extract_field_from_struct_1045fc62(acStack_98,8);
-  iVar17 = cpucom_ae_info_get_field(acStack_ac,0x13);
+  iVar17 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x13);
   uVar1 = (uint8_t)iVar13;
   *(uint8_t *)((int)piVar21 + 3) = uVar1;
   *(char *)((int)piVar21 + 7) = (char)uVar14;
@@ -100,11 +101,11 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
                         *(uint16_t *)((int)piVar21 + 0xe),*(byte *)((int)piVar21 + 0x13));
   param_2[2] = uVar11;
   param_2[3] = 10;
-  uVar11 = cpucom_ae_info_get_field(acStack_ac,3);
+  uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),3);
   uVar11 = lookup_two_byte_table_entry_1045a89c(uVar8,uVar9,uVar11 & 0xff);
   param_2[4] = uVar11;
   param_2[5] = 10;
-  uVar11 = cpucom_ae_info_get_field(acStack_ac,4);
+  uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),4);
   uVar11 = map_code_to_value(uVar8,uVar11 & 0xff);
   param_2[6] = uVar11;
   param_2[7] = 10;
@@ -118,57 +119,57 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   param_2[8] = (uint)auStack_10[0];
   param_2[9] = (uint)auStack_10[1];
   uVar10 = extract_field_from_struct_1045ff0e(acStack_4c,0x29);
-  uVar11 = cpucom_ae_info_get_field(acStack_ac,2);
+  uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),2);
   iVar13 = extract_field_from_struct_1045ff0e(acStack_4c,0);
   *(char *)((int)piVar21 + 3) = (char)iVar13;
   uVar18 = lookup_two_byte_table_entry_1045a6c0(uVar8,uVar11 & 0xff,uVar10 & 0xff,uVar9,*(char *)((int)piVar21 + 3));
   param_2[10] = (uint)uVar18;
-  uVar10 = cpucom_ae_info_get_field(acStack_ac,8);
+  uVar10 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),8);
   param_2[0xb] = uVar10;
-  bVar19 = cpucom_ae_info_has_field(acStack_ac,9);
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,10);
+  bVar19 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),9);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),10);
   uVar10 = 2;
   if (!bVar20) {
     uVar10 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,0xb);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),0xb);
   uVar11 = 4;
   if (!bVar20) {
     uVar11 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,0xc);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),0xc);
   uVar12 = 8;
   if (!bVar20) {
     uVar12 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,0xd);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),0xd);
   uVar2 = 0x10;
   if (!bVar20) {
     uVar2 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,0xe);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),0xe);
   uVar3 = 0x20;
   if (!bVar20) {
     uVar3 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,0xf);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),0xf);
   uVar4 = 0x40;
   if (!bVar20) {
     uVar4 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,0x10);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),0x10);
   uVar5 = 0x80;
   if (!bVar20) {
     uVar5 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,6);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),6);
   if (bVar20) {
     uVar6 = 0x100;
   }
   else {
     uVar6 = 0;
   }
-  bVar20 = cpucom_ae_info_has_field(acStack_ac,7);
+  bVar20 = cpucom_ae_info_has_field((CpucomAeInfo *)(acStack_ac),7);
   if (bVar20) {
     uVar7 = 0x200;
   }
@@ -176,7 +177,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
     uVar7 = 0;
   }
   param_2[0xc] = bVar19 | uVar10 | uVar11 | uVar12 | uVar2 | uVar3 | uVar4 | uVar5 | uVar6 | uVar7;
-  uVar10 = cpucom_ae_info_get_field(acStack_ac,0x11);
+  uVar10 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x11);
   param_2[0xd] = uVar10;
   *(char *)((int)piVar21 + 3) = (char)iVar15;
   *(short *)((int)piVar21 + 6) = (short)iVar16;
@@ -185,21 +186,21 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
                         *(short *)((int)piVar21 + 6),*(uint8_t *)((int)piVar21 + 0xb));
   param_2[0xe] = uVar10;
   param_2[0xf] = 10;
-  cpucom_ae_info_get_field(acStack_ac,0x14);
+  cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x14);
   *(uint8_t *)((int)piVar21 + 3) = uVar1;
   uVar10 = forward_five_args_to_helper_1045a57a(uVar8,uVar10 & 0xff,uVar9,iVar17 & 0xff,(uint8_t)(uVar1));
   param_2[0x10] = uVar10;
   param_2[0x11] = 10;
-  uVar10 = cpucom_ae_info_get_field(acStack_ac,0x15);
+  uVar10 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x15);
   param_2[0x12] = uVar10;
   param_2[0x13] = 0;
-  uVar10 = cpucom_ae_info_get_field(acStack_ac,0x16);
+  uVar10 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x16);
   uVar9 = lookup_two_byte_table_entry_1045a89c(uVar8,uVar9,uVar10 & 0xff);
   param_2[0x14] = uVar9;
   param_2[0x15] = 10;
   cls_105a6ef4_delete(acStack_30,2);
   cls_105a6d8c_delete(acStack_4c,2);
   cls_105a6cfc_delete(acStack_98,2);
-  cpucom_ae_info_delete(acStack_ac,2);
+  cpucom_ae_info_delete((CpucomAeInfo *)(acStack_ac),2);
   return 0x16;
 }

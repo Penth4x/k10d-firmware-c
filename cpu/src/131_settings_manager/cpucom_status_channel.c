@@ -6,6 +6,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_af_pint_pkt.h"
+#include "cpucom_ram_dump_pkt.h"
+#include "cpucom_eeprom_dump_pkt.h"
+#include "cpucom_pkt_m.h"
+#include "cpucom_pkt_t.h"
+#include "cpucom_pint_shift_pkt.h"
+#include "cpucom_af_info.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
 /* @k10d cpucom_status_copy_hook_noop @ 0x1045dd00
@@ -102,42 +110,42 @@ uint32_t cpucom_status_channel_register_cmds(CpucomStatusChannel *self)
   }
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cpucom_ae_info_new((cls_105a6abc *)pkt);
+    cpucom_ae_info_new((CpucomAeInfo *)pkt);
   }
   self->pkt_c = pkt;
   pkt = heap_alloc((void *)0x10);
   if (pkt != (void *)0x0) {
-    cpucom_af_info_new((cls_105a6b04 *)pkt);
+    cpucom_af_info_new((CpucomAfInfo *)pkt);
   }
   self->pkt_d = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_pint_shift_pkt_new((cls_105a6b4c *)pkt);
+    cpucom_pint_shift_pkt_new((CpucomPintShiftPkt *)pkt);
   }
   self->pkt_w = pkt;
   pkt = heap_alloc((void *)0x24);
   if (pkt != (void *)0x0) {
-    cpucom_pkt_t_new((cls_105a6b94 *)pkt);
+    cpucom_pkt_t_new((CpucomPktT *)pkt);
   }
   self->pkt_t = pkt;
   pkt = heap_alloc((void *)0x24);
   if (pkt != (void *)0x0) {
-    cpucom_pkt_m_new((cls_105a6bdc *)pkt);
+    cpucom_pkt_m_new((CpucomPktM *)pkt);
   }
   self->pkt_m = pkt;
   pkt = heap_alloc((void *)0x24);
   if (pkt != (void *)0x0) {
-    cpucom_eeprom_dump_pkt_new((cls_105a6c24 *)pkt);
+    cpucom_eeprom_dump_pkt_new((CpucomEepromDumpPkt *)pkt);
   }
   self->pkt_o = pkt;
   pkt = heap_alloc((void *)0x24);
   if (pkt != (void *)0x0) {
-    cpucom_ram_dump_pkt_new((cls_105a6c6c *)pkt);
+    cpucom_ram_dump_pkt_new((CpucomRamDumpPkt *)pkt);
   }
   self->pkt_q = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_af_pint_pkt_new((cls_105a6cb4 *)pkt);
+    cpucom_af_pint_pkt_new((CpucomAfPintPkt *)pkt);
   }
   self->pkt_v = pkt;
   pkt = heap_alloc((void *)0x4c);

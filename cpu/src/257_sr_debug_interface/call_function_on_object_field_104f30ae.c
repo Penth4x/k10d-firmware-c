@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_eeprom_dump_pkt.h"
 #include "cpucom_status_channel.h"
 
 uint32_t call_function_on_object_field_104f30ae(int param_1)
@@ -22,9 +23,9 @@ uint32_t call_function_on_object_field_104f30ae(int param_1)
   uint32_t uVar1;
   cls_105a6c24 acStack_2c [9];
   
-  cpucom_eeprom_dump_pkt_new(acStack_2c);
+  cpucom_eeprom_dump_pkt_new((CpucomEepromDumpPkt *)(acStack_2c));
   cpucom_status_get_pkt_o((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_2c);
-  uVar1 = cpucom_eeprom_dump_pkt_data_ptr((int)(acStack_2c));
-  cpucom_eeprom_dump_pkt_delete(acStack_2c,2);
+  uVar1 = (uint32_t)(uintptr_t)cpucom_eeprom_dump_pkt_data_ptr((CpucomEepromDumpPkt *)(acStack_2c));
+  cpucom_eeprom_dump_pkt_delete((CpucomEepromDumpPkt *)(acStack_2c),2);
   return uVar1;
 }

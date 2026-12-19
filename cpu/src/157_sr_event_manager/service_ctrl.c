@@ -75,6 +75,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_pint_shift_pkt.h"
+#include "cpucom_af_pint_pkt.h"
 #include "cpucom_status_channel.h"
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
@@ -1610,8 +1612,8 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
     uint8_t auStack_68[80];
   } frame_;
   struct {   /* stock frame layout: SP-0x18 .. SP-0x8 (0x10 bytes) */
-    cls_105a6cb4 cStack_18;  /* +0x00 */
-    cls_105a6b4c cStack_10;  /* +0x08 */
+    CpucomAfPintPkt cStack_18;  /* +0x00 */
+    CpucomPintShiftPkt cStack_10;  /* +0x08 */
     uint8_t tail_[4];
   } _cfg_18;
 

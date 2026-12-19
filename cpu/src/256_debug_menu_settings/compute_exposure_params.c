@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
 uint32_t compute_exposure_params(int param_1,int param_2)
@@ -41,10 +42,10 @@ uint32_t compute_exposure_params(int param_1,int param_2)
     uVar2 = extract_field_from_struct_1045ff0e(acStack_38,0x30);
   }
   else {
-    cpucom_ae_info_new(acStack_1c);
+    cpucom_ae_info_new((CpucomAeInfo *)(acStack_1c));
     cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
-    uVar2 = cpucom_ae_info_get_field(acStack_1c,2);
-    cpucom_ae_info_delete(acStack_1c,2);
+    uVar2 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_1c),2);
+    cpucom_ae_info_delete((CpucomAeInfo *)(acStack_1c),2);
   }
   uVar3 = get_or_init_heap_block();
   iVar4 = classify_state_by_two_checks(param_1);

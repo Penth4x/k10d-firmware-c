@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 
 void map_mode_to_state_index_104a24a0(int param_1,int param_2)
 
@@ -15,7 +16,7 @@ void map_mode_to_state_index_104a24a0(int param_1,int param_2)
   /* stock passes the member's VALUE: ld @(0xc,r9),r4 / ld @(0x14,r9),r4 in each call's delay slot */
   iVar1 = invoke_virtual_slot_two_1045ffda((int *)*(int *)(param_1 + 0xc));
   if (((iVar1 == 0) || (iVar1 == 1)) || (uVar2 = 0, iVar1 == 2)) {
-    iVar1 = cpucom_ae_get_aeb_xvd((int *)*(int *)(param_1 + 0x14));
+    iVar1 = cpucom_ae_get_aeb_xvd((CpucomAeInfo *)((int *)*(int *)(param_1 + 0x14)));
     if (iVar1 == 5) {
       uVar2 = 2;
     }

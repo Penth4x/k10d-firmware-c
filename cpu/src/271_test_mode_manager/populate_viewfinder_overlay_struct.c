@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 
 void populate_viewfinder_overlay_struct(int param_1,int param_2)
 
@@ -88,7 +89,7 @@ void populate_viewfinder_overlay_struct(int param_1,int param_2)
     _cfg_10.sStack_a = 0;
   }
   uVar2 = get_or_init_sram_buffer_1052c5b8();
-  (void)cpucom_ae_get_svd((int *)(param_1 + 0x164));
+  (void)cpucom_ae_get_svd((CpucomAeInfo *)((int *)(param_1 + 0x164)));
   empty_stub_1052c5ea((uint32_t)(uVar2), (uint32_t)(&_cfg_10.sStack_10), (uint32_t)(&_cfg_10.sStack_e), (uint32_t)(&_cfg_10.sStack_c));
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x58) = _cfg_10.sStack_10 - 1U ^ 0xffff;
   *(ushort *)(*(int *)(param_1 + 0x82c) + 0x5a) = _cfg_10.sStack_e - 1U ^ 0xffff;

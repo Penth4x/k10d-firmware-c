@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_af_info.h"
 #include "cpucom_status_channel.h"
 
 bool check_object_property_equals_one(int param_1)
@@ -21,9 +22,9 @@ bool check_object_property_equals_one(int param_1)
   int iVar1;
   cls_105a6b04 acStack_18 [4];
   
-  cpucom_af_info_new(acStack_18);
+  cpucom_af_info_new((CpucomAfInfo *)(acStack_18));
   cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  iVar1 = cpucom_af_info_get_field(acStack_18,6);
-  cpucom_af_info_delete(acStack_18,2);
+  iVar1 = cpucom_af_info_get_field((CpucomAfInfo *)(acStack_18),6);
+  cpucom_af_info_delete((CpucomAfInfo *)(acStack_18),2);
   return iVar1 == 1;
 }

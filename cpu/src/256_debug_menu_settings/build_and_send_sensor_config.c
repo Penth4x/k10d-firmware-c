@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
 uint32_t build_and_send_sensor_config(int param_1,uint param_2)
@@ -37,12 +38,12 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   puVar9 = (uint8_t *)auStack_a4;
   
   puVar9_h = (uint16_t *)auStack_a4;
-  cpucom_ae_info_new(acStack_68);
+  cpucom_ae_info_new((CpucomAeInfo *)(acStack_68));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_68);
   uVar1 = get_setting_0xb2(param_1);
-  uVar2 = cpucom_ae_info_get_field(acStack_68,0x10);
-  iVar3 = cpucom_ae_info_get_field(acStack_68,0x12);
-  iVar4 = cpucom_ae_info_get_field(acStack_68,0x13);
+  uVar2 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_68),0x10);
+  iVar3 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_68),0x12);
+  iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_68),0x13);
   cls_105a6cfc_new(acStack_54);
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_54);
   iVar5 = extract_field_from_struct_1045fc62(acStack_54,0x29);
@@ -57,6 +58,6 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   uVar1 = dispatch_rtos_call_with_conditional_args(uVar8,param_2,uVar1,uVar2 & 0xff,puVar9[3],puVar9[7],puVar9[0xb],
                        puVar9_h[7],puVar9[0x13]);
   cls_105a6cfc_delete(acStack_54,2);
-  cpucom_ae_info_delete(acStack_68,2);
+  cpucom_ae_info_delete((CpucomAeInfo *)(acStack_68),2);
   return uVar1;
 }

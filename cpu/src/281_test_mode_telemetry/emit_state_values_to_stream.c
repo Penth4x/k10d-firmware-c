@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_batt_info.h"
 
 void emit_state_values_to_stream(uint32_t param_1,int param_2,int param_3)
@@ -44,23 +45,23 @@ void emit_state_values_to_stream(uint32_t param_1,int param_2,int param_3)
     append_bytes_to_ring_buffer(param_2,0x105d8c30/*ROM*/,0);
     append_bytes_to_ring_buffer(param_2,0x105d8c44/*ROM*/,0);
     piVar3 = (int *)(param_3 + 0x1c);
-    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_tvd(piVar3);
+    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_tvd((CpucomAeInfo *)(piVar3));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8c4c/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_avd(piVar3);
+    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_avd((CpucomAeInfo *)(piVar3));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8c54/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_svd(piVar3);
+    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_svd((CpucomAeInfo *)(piVar3));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8c5c/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_xvd(piVar3);
+    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_xvd((CpucomAeInfo *)(piVar3));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8c64/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_aeb_xvd(piVar3);
+    pvVar1 = (void *)(uintptr_t)cpucom_ae_get_aeb_xvd((CpucomAeInfo *)(piVar3));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8c74/*ROM*/,0);

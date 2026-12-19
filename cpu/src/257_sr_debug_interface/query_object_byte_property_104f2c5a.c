@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_af_info.h"
 #include "cpucom_status_channel.h"
 
 uint query_object_byte_property_104f2c5a(int param_1)
@@ -21,9 +22,9 @@ uint query_object_byte_property_104f2c5a(int param_1)
   uint uVar1;
   cls_105a6b04 acStack_18 [4];
   
-  cpucom_af_info_new(acStack_18);
+  cpucom_af_info_new((CpucomAfInfo *)(acStack_18));
   cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  uVar1 = cpucom_af_info_get_field(acStack_18,0xe);
-  cpucom_af_info_delete(acStack_18,2);
+  uVar1 = cpucom_af_info_get_field((CpucomAfInfo *)(acStack_18),0xe);
+  cpucom_af_info_delete((CpucomAfInfo *)(acStack_18),2);
   return uVar1 & 0xff;
 }

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 
 void evaluate_flash_readiness_flags(int param_1)
 
@@ -35,7 +36,7 @@ void evaluate_flash_readiness_flags(int param_1)
   else {
     bVar1 = false;
   }
-  iVar4 = cpucom_ae_get_tvd((int *)(param_1 + 0x164));
+  iVar4 = cpucom_ae_get_tvd((CpucomAeInfo *)((int *)(param_1 + 0x164)));
   if ((iVar4 < 0x55) || (bVar1)) {
     cVar3 = settings_getter(param_1 + 0x2ac,0xc0);
     if (cVar3 == '\0') {
@@ -47,7 +48,7 @@ void evaluate_flash_readiness_flags(int param_1)
   if (iVar4 != 0) {
     *(uint8_t *)(param_1 + 0x29) = 1;
   }
-  iVar4 = cpucom_ae_get_svd((int *)(param_1 + 0x164));
+  iVar4 = cpucom_ae_get_svd((CpucomAeInfo *)((int *)(param_1 + 0x164)));
   if (0x30 < iVar4) {
     uVar2 = get_sysparam_store_instance();
     iVar4 = get_sysparam_store_byte((void*)(uVar2),0x15);

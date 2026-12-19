@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
 uint32_t query_object_property_if_valid(int param_1)
@@ -30,13 +31,13 @@ uint32_t query_object_property_if_valid(int param_1)
   bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   uVar3 = 8;
   if (bVar2) {
-    cpucom_ae_info_new(acStack_1c);
+    cpucom_ae_info_new((CpucomAeInfo *)(acStack_1c));
     cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_1c);
     uVar3 = get_or_init_heap_block();
-    uVar1 = cpucom_ae_info_get_field(acStack_1c,0x17);
+    uVar1 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_1c),0x17);
     uVar3 = FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));
     delete_signal_semaphore((int *)(param_1 + 0x2c));
-    cpucom_ae_info_delete(acStack_1c,2);
+    cpucom_ae_info_delete((CpucomAeInfo *)(acStack_1c),2);
   }
   return uVar3;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_af_info.h"
 #include "cpucom_status_channel.h"
 
 void construct_and_call_with_param_104f33b0(int param_1,void *param_2)
@@ -21,9 +22,9 @@ void construct_and_call_with_param_104f33b0(int param_1,void *param_2)
 {
   cls_105a6b04 acStack_18 [4];
   
-  cpucom_af_info_new(acStack_18);
+  cpucom_af_info_new((CpucomAfInfo *)(acStack_18));
   cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  cpucom_af_info_copy_out((int)(acStack_18), (int)(param_2));
-  cpucom_af_info_delete(acStack_18,2);
+  cpucom_af_info_copy_out((CpucomAfInfo *)(acStack_18), (void *)(uintptr_t)(param_2));
+  cpucom_af_info_delete((CpucomAfInfo *)(acStack_18),2);
   return;
 }

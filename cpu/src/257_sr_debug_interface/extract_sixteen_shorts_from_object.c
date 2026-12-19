@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_eeprom_dump_pkt.h"
 #include "cpucom_status_channel.h"
 
 void extract_sixteen_shorts_from_object(int param_1,uint16_t *param_2)
@@ -22,40 +23,40 @@ void extract_sixteen_shorts_from_object(int param_1,uint16_t *param_2)
   uint32_t uVar1;
   cls_105a6c24 acStack_2c [9];
   
-  cpucom_eeprom_dump_pkt_new(acStack_2c);
+  cpucom_eeprom_dump_pkt_new((CpucomEepromDumpPkt *)(acStack_2c));
   cpucom_status_get_pkt_o((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_2c);
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,0);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),0);
   *param_2 = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,1);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),1);
   param_2[1] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,2);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),2);
   param_2[2] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,3);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),3);
   param_2[3] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,4);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),4);
   param_2[4] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,5);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),5);
   param_2[5] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,6);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),6);
   param_2[6] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,7);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),7);
   param_2[7] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,8);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),8);
   param_2[8] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,9);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),9);
   param_2[9] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,10);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),10);
   param_2[10] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,0xb);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),0xb);
   param_2[0xb] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,0xc);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),0xc);
   param_2[0xc] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,0xd);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),0xd);
   param_2[0xd] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,0xe);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),0xe);
   param_2[0xe] = (short)uVar1;
-  uVar1 = cpucom_eeprom_dump_pkt_get_field(acStack_2c,0xf);
+  uVar1 = cpucom_eeprom_dump_pkt_get_field((CpucomEepromDumpPkt *)(acStack_2c),0xf);
   param_2[0xf] = (short)uVar1;
-  cpucom_eeprom_dump_pkt_delete(acStack_2c,2);
+  cpucom_eeprom_dump_pkt_delete((CpucomEepromDumpPkt *)(acStack_2c),2);
   return;
 }

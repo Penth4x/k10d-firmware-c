@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_disp_channel.h"
 
@@ -37,9 +38,9 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
   bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar4 = 0;
   if (bVar3) {
-    cpucom_ae_info_new(acStack_38);
+    cpucom_ae_info_new((CpucomAeInfo *)(acStack_38));
     cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_38);
-    iVar4 = cpucom_ae_info_get_field(acStack_38,0x13);
+    iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_38),0x13);
     cls_105a6d8c_new(acStack_24);
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_24);
     uVar1 = extract_field_from_struct_1045ff0e(acStack_24,3);
@@ -56,7 +57,7 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
     }
     delete_signal_semaphore((int *)(param_1 + 0x2c));
     cls_105a6d8c_delete(acStack_24,2);
-    cpucom_ae_info_delete(acStack_38,2);
+    cpucom_ae_info_delete((CpucomAeInfo *)(acStack_38),2);
   }
   return iVar4;
 }
