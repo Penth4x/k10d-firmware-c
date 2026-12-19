@@ -5761,7 +5761,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3998_delete
+	.DATA.L	_body_eeprom_editor_delete
 	.DATA.L	0x00000000
 	.DATA.L	_body_eeprom_editor_handle_input
 	.DATA.L	0x00000000

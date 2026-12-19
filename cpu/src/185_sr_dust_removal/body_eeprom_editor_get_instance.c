@@ -13,7 +13,7 @@ uint32_t body_eeprom_editor_get_instance(void)
 {
   if (iRam80048d44 == 0) {
     iRam80048d44 = 1;
-    cls_105b3998_new((cls_105b3998 *)0x80048cbc/*SDRAM*/);
+    body_eeprom_editor_new((cls_105b3998 *)0x80048cbc/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010400/*SDRAM*/);
   }
   return 0x80048cbc/*SDRAM*/;

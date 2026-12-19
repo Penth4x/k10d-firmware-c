@@ -1,17 +1,15 @@
-/* @k10d cls_105b3998_new @ 0x10489cd4
- * name: verified (structural evidence: heap_alloc(0x88) when NULL; stores vtable 0x105b3998; returns param_1)
- * unit: 185_sr_dust_removal (unit names are model-proposed)
+/* @k10d body_eeprom_editor_new @ 0x10489cd4
+ * name: verified (ROM-verified: URA3 Body EEPROM Hex Editor controller constructor, vtable 0x105b3998, 0x88 bytes)
+ * unit: 185_sr_dust_removal (URA3 Body EEPROM Hex Editor controller + ReleaseAgingScreen)
  * purpose:
- *   Constructor of class cls_105b3998 (vtable 0x105b3998, 0x88 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x88) when NULL; stores vtable 0x105b3998; returns param_1
+ *   Constructor of class cls_105b3998 (URA3 Body EEPROM Hex Editor controller).
+ *   Heap-allocates the object when this is NULL, initializes all fields to 0, returns it.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b3998_new(cls_105b3998 *param_1)
+int body_eeprom_editor_new(cls_105b3998 *param_1)
 
 {
   if ((param_1 != (cls_105b3998 *)0x0) ||

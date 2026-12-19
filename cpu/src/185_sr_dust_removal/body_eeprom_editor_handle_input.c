@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 int body_eeprom_editor_handle_input(cls_105b3998 *param_1,int param_2,int *param_3)
 
@@ -34,21 +35,17 @@ int body_eeprom_editor_handle_input(cls_105b3998 *param_1,int param_2,int *param
       if (iVar1 == 0) {
         iVar1 = advance_state_on_virtual_call((int)param_1,param_3);
         if (iVar1 == 0) {
-          iVar1 = (((vtbl_entry*)(*param_3))[4].fn)
-                            ((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x15);
+          iVar1 = input_evt_key_pressed(param_3, KEY_OK);
           if (iVar1 == 0) {
-            iVar1 = (((vtbl_entry*)(*param_3))[4].fn)
-                              ((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17);
+            iVar1 = input_evt_key_pressed(param_3, KEY_MENU);
             if (iVar1 != 0) {
               iVar1 = backup_eep_opener();
               *(uint32_t *)(iVar1 + 0x44) = 4;
               return iVar1;
             }
-            iVar1 = (((vtbl_entry*)(*param_3))[7].fn)
-                              ((int)((vtbl_entry*)(*param_3))[7].adj + (int)param_3,0x29);
+            iVar1 = input_evt_dial_delta(param_3, DIAL_MAIN);
             if (iVar1 < 1) {
-              iVar1 = (((vtbl_entry*)(*param_3))[7].fn)
-                                ((int)((vtbl_entry*)(*param_3))[7].adj + (int)param_3,0x29);
+              iVar1 = input_evt_dial_delta(param_3, DIAL_MAIN);
               if (-1 < iVar1) {
                 return (int)param_1;
               }
@@ -62,22 +59,22 @@ int body_eeprom_editor_handle_input(cls_105b3998 *param_1,int param_2,int *param
                     param_1->field_0x6c = param_1->field_0x6c + -1;
                   }
                 }
-                else if ((int)((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] < 1) {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = 0xf;
+                else if ((int)body_eeprom_editor_addr_nibbles(param_1)[iVar2] < 1) {
+                  body_eeprom_editor_addr_nibbles(param_1)[iVar2] = 0xf;
                 }
                 else {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] + -1;
+                  body_eeprom_editor_addr_nibbles(param_1)[iVar2] = body_eeprom_editor_addr_nibbles(param_1)[iVar2] + -1;
                 }
               }
               else {
                 if (iVar1 != 4) {
                   return (int)param_1;
                 }
-                if ((int)((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] < 1) {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = 0xf;
+                if ((int)body_eeprom_editor_data_nibbles(param_1)[iVar4] < 1) {
+                  body_eeprom_editor_data_nibbles(param_1)[iVar4] = 0xf;
                 }
                 else {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] + -1;
+                  body_eeprom_editor_data_nibbles(param_1)[iVar4] = body_eeprom_editor_data_nibbles(param_1)[iVar4] + -1;
                 }
               }
             }
@@ -92,22 +89,22 @@ int body_eeprom_editor_handle_input(cls_105b3998 *param_1,int param_2,int *param
                     param_1->field_0x6c = 0;
                   }
                 }
-                else if ((int)((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] < 0xf) {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] + 1;
+                else if ((int)body_eeprom_editor_addr_nibbles(param_1)[iVar2] < 0xf) {
+                  body_eeprom_editor_addr_nibbles(param_1)[iVar2] = body_eeprom_editor_addr_nibbles(param_1)[iVar2] + 1;
                 }
                 else {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x64))[iVar2] = 0;
+                  body_eeprom_editor_addr_nibbles(param_1)[iVar2] = 0;
                 }
               }
               else {
                 if (iVar1 != 4) {
                   return (int)param_1;
                 }
-                if ((int)((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] < 0xf) {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] + 1;
+                if ((int)body_eeprom_editor_data_nibbles(param_1)[iVar4] < 0xf) {
+                  body_eeprom_editor_data_nibbles(param_1)[iVar4] = body_eeprom_editor_data_nibbles(param_1)[iVar4] + 1;
                 }
                 else {
-                  ((uint32_t *)((uint8_t *)param_1 + 0x74))[iVar4] = 0;
+                  body_eeprom_editor_data_nibbles(param_1)[iVar4] = 0;
                 }
               }
             }

@@ -8,21 +8,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void release_aging_screen_task_loop(cls_105b3928 *param_1)
 
 {
-  uint uStack_c;
-  
-  uStack_c = 0;
+  uint wake_flg;
+  uint32_t *wake_ptr = si_all_on_screen_get_wake_flg((void *)param_1);
+  uint8_t *done_ptr = si_all_on_screen_get_done_flag((void *)param_1);
+
+  wake_flg = 0;
   do {
     do {
-      eventflag_wai_flg(&((uint32_t *)&(param_1->field_0x60))[0],1,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(&param_1->field_0x60,uStack_c);
-    } while ((uStack_c & 1) == 0);
+      eventflag_wai_flg(wake_ptr, 1, &wake_flg, _DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(wake_ptr, wake_flg);
+    } while ((wake_flg & 1) == 0);
     release_aging_screen_run(param_1);
-    param_1->field_0x68 = 1;
-  } while( true );
+    *done_ptr = 1;
+  } while (true);
 }

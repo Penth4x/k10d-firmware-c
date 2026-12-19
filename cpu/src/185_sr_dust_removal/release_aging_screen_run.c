@@ -8,24 +8,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 uint32_t * release_aging_screen_run(cls_105b3928 *_self_p1)
 
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
+  uint32_t *obj = (uint32_t *)(void *)_self_p1;
+  volatile uint8_t *exit_flag = si_all_on_screen_get_exit_flag((void *)obj);
   char cVar1;
-  uint32_t uVar2;
-  
-  *(uint8_t *)((int)param_1 + 0x31) = 0;
-  uVar2 = 100;
-  if (param_1[0x1b] != 0) {
-    uVar2 = 0;
+  uint32_t timeout;
+
+  *exit_flag = 0;
+  timeout = 100;
+  if (obj[0x1b] != 0) {
+    timeout = 0;
   }
-  svc_menu_release_aging_loop((int)(*param_1),(uint8_t *)(uVar2),(int)(1),(uint8_t *)__frv_reg_unset(7));
-  cVar1 = *(char *)((int)param_1 + 0x31);
+  svc_menu_release_aging_loop((int)(*obj), (uint8_t *)(timeout), (int)(1), (uint8_t *)__frv_reg_unset(7));
+  cVar1 = *exit_flag;
   while (cVar1 == '\0') {
     check_kernel_call_success_10459fea(0x1);
-    cVar1 = *(char *)((int)param_1 + 0x31);
+    cVar1 = *exit_flag;
   }
-  return param_1;
+  return obj;
 }

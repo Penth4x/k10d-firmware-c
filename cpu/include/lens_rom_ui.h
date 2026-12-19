@@ -68,6 +68,15 @@ static inline void body_eeprom_editor_write_exec_flag(void *obj, uint8_t armed) 
   *(uint8_t *)((int)obj + 0x58) = armed;
 }
 
+/* Typed nibble accessors for cls_105b3998 (URA3 Body EEPROM Hex Editor controller) */
+static inline uint32_t * body_eeprom_editor_addr_nibbles(cls_105b3998 *self) {
+  return (uint32_t *)&self->field_0x64;  /* addr_nibbles[4] at +0x64..+0x73 */
+}
+
+static inline uint32_t * body_eeprom_editor_data_nibbles(cls_105b3998 *self) {
+  return (uint32_t *)&self->field_0x74;  /* data_nibbles[2] at +0x74..+0x7b */
+}
+
 /* Typed inline helpers for cls_105b3a84 (SI_ALL_ON Superimpose Screen) */
 static inline volatile uint8_t * si_all_on_screen_get_exit_flag(void *obj) {
   return (volatile uint8_t *)((int)obj + 0x31);  /* volatile exit_flag at +0x31 */
