@@ -20,7 +20,7 @@ int initialize_object_with_four_helpers_1051f21a(cls_105d6e14 *param_1, uint32_t
 {
   set_two_fields_to_four((int)param_1);
   enable_display_output(param_1);
-  clear_flag_at_offset_0x50_1051f602(param_1);
-  dispatch_mode_transition_sequence((uint32_t *)param_1, (uint32_t)param_2, (uint32_t)param_3, (void *)(uint32_t)param_4);
+  ura4_menu_clear_exec_armed(param_1);
+  ura4_menu_render_and_exec((uint32_t *)param_1, (uint32_t)param_2, (uint32_t)param_3, (void *)(uint32_t)param_4);
   return (int)param_1;
 }

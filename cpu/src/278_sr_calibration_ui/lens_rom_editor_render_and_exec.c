@@ -1,24 +1,12 @@
-/* @k10d build_exposure_param_table @ 0x1051fa1e
- * name: model (proposed by the local model from the decompile, confidence 0.65)
- * unit: 278_sr_calibration_ui (unit names are model-proposed)
- * purpose:
- *   Populates a parameter table with exposure and sensor settings derived from the object's
- *   state.
- * summary:
- *   The function reads configuration values from the input object (param_1) and a lookup
- *   table at 0x105d6f90. It conditionally calls svc_eeprom_raw_read or
- *   svc_eeprom_raw_write based on the configuration type (6 or 7). It then iterates
- *   through a series of calls to build_and_dispatch_draw_params, passing various fields
- *   from the object (such as param_1[0x19] through param_1[0x1e]) and constants to populate
- *   a structure or table. The specific fields and the use of 'exposure' related terms in
- *   the brief (AE, EV, etc.) suggest this is preparing exposure or sensor readout
- *   parameters, likely for the PRIME DSP or sensor controller.
- * @end */
+/* @k10d lens_rom_editor_render_and_exec @ 0x1051fa1e
+ * Render LENS ROM READ/WRITE Hex Editor: display ADDR/DATA/READ/WRITE rows,
+ * execute EEPROM read/write if armed.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int * build_exposure_param_table(int *param_1)
+int * lens_rom_editor_render_and_exec(int *param_1)
 
 {
   struct {   /* the stock frame: SP-0xc8 .. SP+0x0, every local at its stock offset */
@@ -66,7 +54,7 @@ int * build_exposure_param_table(int *param_1)
   uVar2 = *(uint *)(param_1[0x11] * 4 + 0x105d6f90/*ROM*/);
   iVar3 = param_1[0x17];
   iVar4 = param_1[0x18];
-  iVar7 = read_byte_at_offset_0x58_1051ff76((uint32_t)param_1);
+  iVar7 = lens_rom_editor_is_exec_armed((uint32_t)param_1);
   if (iVar7 != 0) {
     trigger_sr_cal_transfer_104867c0((int)param_1);
     puVar8 = (uint *)(param_1 + 0x13);
@@ -245,6 +233,6 @@ int * build_exposure_param_table(int *param_1)
   *(uint16_t *)(puVar16 + 6) = 0xff;
   puVar16[0xb] = 0;
   build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(8),(byte *)(0x105d7070/*ROM*/),(uint16_t)(*(uint16_t *)(puVar16 + 2)),(uint16_t)(*(uint16_t *)(puVar16 + 6)),(char)(puVar16[0xb]));
-  clear_flag_at_offset_0x58_1051ff7c(param_1);
+  lens_rom_editor_clear_exec_armed(param_1);
   return param_1;
 }

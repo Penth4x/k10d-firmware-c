@@ -8849,11 +8849,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105d6fa0_delete
 	.DATA.L	0x00000000
-	.DATA.L	_advance_state_machine_counters
+	.DATA.L	_lens_rom_editor_handle_input
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_four_helpers_1051f9d2
+	.DATA.L	_lens_rom_editor_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_initializers_1051fa00
+	.DATA.L	_lens_rom_editor_on_exit
 	.SECTION	VT_105d7078, CONST, LOCATE=0x105d7078
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

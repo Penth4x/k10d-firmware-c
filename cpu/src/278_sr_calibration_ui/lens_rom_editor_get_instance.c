@@ -1,12 +1,11 @@
-/* @k10d get_or_create_singleton_object_1051f6ba @ 0x1051f6ba
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 278_sr_calibration_ui (unit names are model-proposed)
- * @end */
+/* @k10d lens_rom_editor_get_instance @ 0x1051f6ba
+ * Get or create singleton LENS ROM READ/WRITE Hex Editor instance (cls_105d6fa0).
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_create_singleton_object_1051f6ba(void)
+uint32_t lens_rom_editor_get_instance(void)
 
 {
   if (iRam8005a2b8 == 0) {

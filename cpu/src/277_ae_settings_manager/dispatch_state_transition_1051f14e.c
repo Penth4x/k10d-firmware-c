@@ -32,10 +32,10 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
         return 0;
       }
       if (iVar2 == 4) {
-        iVar1 = get_or_create_singleton_object_1051f6ba();
+        iVar1 = lens_rom_editor_get_instance();
         return iVar1;
       }
-      set_flag_at_offset_0x50_1051f5f4((int)param_1);
+      ura4_menu_set_exec_armed((int)param_1);
     }
     else {
       if (6 < iVar2) {
@@ -54,6 +54,6 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
     }
     param_1->field_0x44 = iVar2 + -1;
   }
-  iVar1 = (uint32_t)(dispatch_mode_transition_sequence((void*)(param_1),(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4));
+  iVar1 = (uint32_t)(ura4_menu_render_and_exec((void*)(param_1),(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4));
   return iVar1;
 }

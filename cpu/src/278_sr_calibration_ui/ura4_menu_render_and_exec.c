@@ -1,24 +1,13 @@
-/* @k10d dispatch_mode_transition_sequence @ 0x1051f260
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 278_sr_calibration_ui (unit names are model-proposed)
- * purpose:
- *   Executes a mode-specific transition sequence based on a state field, then writes a
- *   series of configuration values to a control block.
- * summary:
- *   The function reads a state value from offset 0x44 of the object and branches on it
- *   (values 2, 3, 5, 6, 7) to call different helper functions, likely handling specific
- *   camera mode changes or status updates. Following the conditional logic, it performs a
- *   loop that writes three consecutive values to a control structure via
- *   build_and_dispatch_draw_params, then writes a series of additional values derived from
- *   lookup tables at 0x105b2df0, 0x105b2e04, etc., indexed by the state value. The function
- *   concludes by calling clear_flag_at_offset_0x50_1051f602 and returning the object
- *   pointer.
- * @end */
+/* @k10d ura4_menu_render_and_exec @ 0x1051f260
+ * URA4 Service Menu Page 4: render menu rows + execute selected action.
+ * Rows: 2=LENS ROM LOAD, 3=LENS ROM SAVE, 4=LENS ROM READ/WRITE, 5=BOARD VER,
+ * 6=DUST REDUCTION TEST, 7=DSP CHIP VER.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
+uint32_t * ura4_menu_render_and_exec(uint32_t *param_1, uint32_t param_2, uint32_t param_3, void *param_4)
 
 {
   uint16_t uVar1;
@@ -40,7 +29,7 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
   puVar7 = (uint8_t *)frame_.auStack_88;
   puVar7_h = (uint16_t *)frame_.auStack_88;
   uVar5 = param_1[0x11];
-  cVar3 = read_byte_at_offset_0x50_1051f5fc(param_1);
+  cVar3 = ura4_menu_is_exec_armed(param_1);
   if (cVar3 != '\0') {
     trigger_sr_cal_transfer_104867c0((int)param_1);
     if (uVar5 == 2) {
@@ -147,6 +136,6 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
   puVar7_h[3] = 0xff;
   puVar7[0xb] = 0;
   build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(0x16),(byte *)(0x105d6f74/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-  clear_flag_at_offset_0x50_1051f602(param_1);
+  ura4_menu_clear_exec_armed(param_1);
   return param_1;
 }

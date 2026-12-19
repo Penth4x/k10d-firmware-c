@@ -1,12 +1,11 @@
-/* @k10d advance_state_machine_counters @ 0x1051f6ec
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 278_sr_calibration_ui (unit names are model-proposed)
- * @end */
+/* @k10d lens_rom_editor_handle_input @ 0x1051f6ec
+ * Handle input for LENS ROM READ/WRITE Hex Editor: OK/MENU/e-dial navigation.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int advance_state_machine_counters(cls_105d6fa0 *param_1,int param_2,int *param_3)
+int lens_rom_editor_handle_input(cls_105d6fa0 *param_1, int param_2, int *param_3)
 
 {
   int iVar1;
@@ -114,7 +113,7 @@ int advance_state_machine_counters(cls_105d6fa0 *param_1,int param_2,int *param_
             if ((iVar1 != 6) && (iVar1 != 7)) {
               return (int)param_1;
             }
-            set_flag_at_offset_0x58_1051ff6e((int)param_1);
+            lens_rom_editor_set_exec_armed((int)param_1);
           }
         }
         else {
@@ -176,6 +175,6 @@ int advance_state_machine_counters(cls_105d6fa0 *param_1,int param_2,int *param_
   else {
     param_1->field_0x44 = iVar3 + -1;
   }
-  iVar1 = (uint32_t)(build_exposure_param_table((void*)(param_1)));
+  iVar1 = (uint32_t)(lens_rom_editor_render_and_exec((void*)(param_1)));
   return iVar1;
 }
