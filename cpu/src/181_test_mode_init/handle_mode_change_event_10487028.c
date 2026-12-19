@@ -24,7 +24,7 @@ cls_105b2f68 * handle_mode_change_event_10487028(cls_105b2f68 *param_1,int param
   }
   else if (param_2 == 1) {
     param_1->field_0x31 = 1;
-    set_flag_at_offset_0x11(param_1->field_0x0);
+    svc_lens_comm_check_cancel(param_1->field_0x0);
   }
   return param_1;
 }

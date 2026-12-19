@@ -13,7 +13,7 @@ uint32_t * wait_for_flag_at_offset_0x31_1048a904(cls_105b3a84 *_self_p1)
   char cVar1;
   
   *(uint8_t *)((int)param_1 + 0x31) = 0;
-  wait_for_flag_with_timeout_1046ffca(*param_1);
+  svc_superimpose_all_on_test(*param_1);
   cVar1 = *(volatile char *)((int)param_1 + 0x31);
   while (cVar1 == '\0') {
     cVar1 = *(volatile char *)((int)param_1 + 0x31);
