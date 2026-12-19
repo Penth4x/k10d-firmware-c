@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 uint32_t init_object_with_heap_buffer_104aa552(cls_105b6e5c *param_1)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 int process_status_flags_and_dispatch(void *param_1)
 

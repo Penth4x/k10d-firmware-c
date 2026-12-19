@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 void test_mode_state_reset(void *param_1)
 

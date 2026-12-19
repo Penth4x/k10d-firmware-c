@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 #include "cpucom_svc_channel.h"
 
 uint32_t forward_three_arg_call(int param_1,uint32_t param_2,uint16_t param_3,void *param_4)

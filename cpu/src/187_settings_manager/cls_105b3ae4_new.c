@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 int cls_105b3ae4_new(cls_105b3ae4 *param_1)
 

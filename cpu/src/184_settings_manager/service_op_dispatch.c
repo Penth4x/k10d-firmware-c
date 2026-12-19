@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 #include "si_all_on_screen.h"
 #include "lens_com_check_screen.h"
 #include "service_ctrl.h"

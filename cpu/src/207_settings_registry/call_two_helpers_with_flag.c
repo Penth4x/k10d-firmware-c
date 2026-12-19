@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 void call_two_helpers_with_flag(uint32_t param_1,uint8_t param_2,int param_3)
 

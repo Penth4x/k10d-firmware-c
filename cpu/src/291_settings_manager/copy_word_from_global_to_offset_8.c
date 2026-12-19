@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 uint32_t copy_word_from_global_to_offset_8(cls_1061e19c *param_1)
 

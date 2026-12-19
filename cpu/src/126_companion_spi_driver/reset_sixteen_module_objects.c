@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 #include "screen_manager_holder.h"
 
 void reset_sixteen_module_objects(uint32_t param_x0, uint32_t param_x1)

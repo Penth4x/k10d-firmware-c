@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 uint32_t copy_word_from_helper_result(cls_105aac00 *param_1)
 

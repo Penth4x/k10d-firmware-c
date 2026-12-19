@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 void write_value_to_struct_offset_104f2e56(uint32_t param_1,uint16_t param_2)
 

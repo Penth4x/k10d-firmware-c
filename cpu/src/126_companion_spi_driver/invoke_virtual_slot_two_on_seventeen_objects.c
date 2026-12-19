@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 #include "screen_manager_holder.h"
 
 void invoke_virtual_slot_two_on_seventeen_objects(uint32_t this_ptr, uint32_t unused_arg)

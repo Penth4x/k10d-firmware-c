@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 /* WARNING: Instruction at (ram,0x1051d458) overlaps instruction at (ram,0x1051d456)
     */

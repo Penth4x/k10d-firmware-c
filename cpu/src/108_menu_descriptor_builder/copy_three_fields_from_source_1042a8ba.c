@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 uint32_t copy_three_fields_from_source_1042a8ba(int param_1, uint32_t param_x1)
 

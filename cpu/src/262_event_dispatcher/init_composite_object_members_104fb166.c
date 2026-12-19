@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 
 void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param_2)
 
