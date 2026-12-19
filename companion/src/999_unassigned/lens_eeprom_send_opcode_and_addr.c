@@ -1,57 +1,72 @@
 /* @k10d lens_eeprom_send_opcode_and_addr @ 0x000f2870
- * name: verified (ROM-verified: UART0 0x60/0x61, send SPI opcode + 9-bit 25C040 or 16-bit 25C160 addr based on BITS8(0x3c140).b7)
- * purpose:
- *   Sends a SPI EEPROM opcode and address via UART0 (0x60/0x61). If bit 7 of the cap flags
- *   (0x3c140) is clear (25C040), the high bit of the address is folded into the opcode byte.
- *   If set (25C160), a separate upper-address byte is sent before the lower byte.
- * @end */
+ * Send SPI EEPROM opcode + address via UART0 (0x60/0x61).
+ * If bit 7 of cap flags (LENS_CAP_FLAGS_ADDR) is clear (25C040), fold addr bit 8 into opcode.
+ * If set (25C160), send separate upper-address byte before lower byte.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "bits8.h"
+#include "lens_eeprom.h"
 
-void lens_eeprom_send_opcode_and_addr(byte param_1,uint param_2)
+void lens_eeprom_send_opcode_and_addr(byte opcode, uint addr)
 
 {
-  byte bVar1;
-  
+  byte ssr;
+
   wait_if_flag_is_two();
-  if ((BITS8(0x3c140).b7 == 0)) {
-    /* 25C040: fold address bit 8 into opcode */
-    param_1 = param_1 | (byte)((param_2 & 0x100) >> 5);
+
+  /* 25C040: fold address bit 8 into opcode */
+  if (BITS8(LENS_CAP_FLAGS_ADDR).b7 == 0) {
+    opcode = opcode | (byte)((addr & 0x100) >> 5);
   }
-  IO8(0x3c215) = IO8(0x61);
-  bVar1 = IO8(0x60);
-  while ((bVar1 & 8) == 0) {
-    bVar1 = IO8(0x60);
+
+  /* Drain RX, wait for TDRE */
+  IO8(UART0_RX_DRAIN_REG) = IO8(UART0_DATA);
+  ssr = IO8(UART0_SSR);
+  while ((ssr & UART0_TDRE_BIT) == 0) {
+    ssr = IO8(UART0_SSR);
   }
-  IO8(0x61) = param_1;
+
+  /* Send opcode */
+  IO8(UART0_DATA) = opcode;
   wait_if_flag_is_two();
-  bVar1 = IO8(0x60);
-  while ((bVar1 & 0x10) == 0) {
-    bVar1 = IO8(0x60);
+
+  /* Wait for RDRF */
+  ssr = IO8(UART0_SSR);
+  while ((ssr & UART0_RDRF_BIT) == 0) {
+    ssr = IO8(UART0_SSR);
   }
-  IO8(0x3c215) = IO8(0x61);
-  bVar1 = IO8(0x60);
-  while ((bVar1 & 8) == 0) {
-    bVar1 = IO8(0x60);
+
+  /* Drain RX, wait for TDRE */
+  IO8(UART0_RX_DRAIN_REG) = IO8(UART0_DATA);
+  ssr = IO8(UART0_SSR);
+  while ((ssr & UART0_TDRE_BIT) == 0) {
+    ssr = IO8(UART0_SSR);
   }
-  if ((BITS8(0x3c140).b7 != 0)) {
-    /* 25C160: send upper address byte */
-    IO8(0x61) = (signed char)(param_2 >> 8);
+
+  /* 25C160: send upper address byte */
+  if (BITS8(LENS_CAP_FLAGS_ADDR).b7 != 0) {
+    IO8(UART0_DATA) = (signed char)(addr >> 8);
     wait_if_flag_is_two();
-    bVar1 = IO8(0x60);
-    while ((bVar1 & 0x10) == 0) {
-      bVar1 = IO8(0x60);
+
+    /* Wait for RDRF */
+    ssr = IO8(UART0_SSR);
+    while ((ssr & UART0_RDRF_BIT) == 0) {
+      ssr = IO8(UART0_SSR);
     }
   }
-  IO8(0x3c215) = IO8(0x61);
+
+  /* Drain RX, wait for TDRE */
+  IO8(UART0_RX_DRAIN_REG) = IO8(UART0_DATA);
+
   /* Send lower address byte */
-  IO8(0x61) = (signed char)param_2;
-  bVar1 = IO8(0x60);
-  while ((bVar1 & 0x10) == 0) {
-    bVar1 = IO8(0x60);
+  IO8(UART0_DATA) = (signed char)addr;
+  ssr = IO8(UART0_SSR);
+  while ((ssr & UART0_RDRF_BIT) == 0) {
+    ssr = IO8(UART0_SSR);
   }
+
   wait_if_flag_is_two();
 }
 

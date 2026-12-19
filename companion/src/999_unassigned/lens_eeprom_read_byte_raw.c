@@ -1,35 +1,47 @@
 /* @k10d lens_eeprom_read_byte_raw @ 0x000f273a
- * name: verified (ROM-verified: DI, select 0xC0, P0.3 low, SPI READ 0x03 + addr, P0.3 high, clock 0x00)
- * purpose:
- *   Raw lens EEPROM read: disables interrupts, selects EEPROM mode (0xC0), pulls P0.3 low,
- *   sends SPI READ opcode 0x03 + 16-bit address, releases P0.3, clocks out data with 0x00,
- *   and restores interrupt state.
- * @end */
+ * Raw lens EEPROM read: DI, select 0xC0, P0.3 low, SPI READ 0x03 + addr,
+ * P0.3 high, clock 0x00.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "bits8.h"
+#include "lens_eeprom.h"
 
-uint32_t lens_eeprom_read_byte_raw(uint16_t param_1)
+uint32_t lens_eeprom_read_byte_raw(uint16_t addr)
 
 {
-  byte bVar1;
-  undefined1 uVar2;
-  undefined4 uVar3;
-  undefined4 uStack_20;
-  uStack_20 = companion_read_ps();
+  uint32_t saved_ps;
+  byte saved_420;
+  byte port0;
+  uint32_t val;
+
+  /* Disable interrupts, save state */
+  saved_ps = companion_read_ps();
   __DI();
-  uVar2 = IO8(0x420);
-  lens_eeprom_select_mode(0xc0);
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 & 0xf7;
-  lens_eeprom_send_opcode_and_addr(3, param_1);
-  bVar1 = IO8(0x0);
-  IO8(0x0) = bVar1 | 8;
-  uVar3 = wait_and_write_byte_000f2912(0);
-  configure_two_parameter_state(1,1);
-  IO8(0x420) = uVar2;
-  companion_write_ps(uStack_20);
-  return uVar3;
+  saved_420 = IO8(LENS_BUS_SAVED_REG);
+
+  /* Select EEPROM pass-through mode (0xC0) */
+  lens_eeprom_select_mode(LENS_BUS_PASS_EEPROM);
+
+  /* Pull P0.3 low (CS active) */
+  port0 = IO8(PORT0_DR);
+  IO8(PORT0_DR) = port0 & ~PORT0_LENS_CS_BIT;
+
+  /* Send SPI READ opcode + 16-bit address */
+  lens_eeprom_send_opcode_and_addr(SPI_EEPROM_READ, addr);
+
+  /* Release P0.3 (CS inactive) */
+  port0 = IO8(PORT0_DR);
+  IO8(PORT0_DR) = port0 | PORT0_LENS_CS_BIT;
+
+  /* Clock out data with 0x00 dummy bytes */
+  val = wait_and_write_byte_000f2912(0);
+  configure_two_parameter_state(1, 1);
+
+  /* Restore state */
+  IO8(LENS_BUS_SAVED_REG) = saved_420;
+  companion_write_ps(saved_ps);
+  return val;
 }
 
