@@ -14,21 +14,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_close(cls_105b4dac *param_1)
-
+void gui_popup_close(cls_105b4dac *raw_self)
 {
-  int *piVar1;
-  int iVar2;
-  
-  if (param_1->field_0xac != '\0') {
-    gui_container_draw_children((cls_105b44b4 *)param_1);
-    param_1->field_0xac = 0;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  GuiComponent **focused_ptr;
+  GuiComponent *focused;
+  const vtbl_entry *vt;
+
+  if (self->popup_open != '\0') {
+    gui_container_draw_children((cls_105b44b4 *)raw_self);
+    self->popup_open = 0;
   }
-  gui_item_on_focus_blur((cls_105b48dc *)param_1);
-  piVar1 = (int *)gui_container_find_default_focus((int)(param_1));
-  param_1->field_0x60 = (uintptr_t)(piVar1);
-  iVar2 = *(int *)(*piVar1 + 0xc);
-  (((vtbl_entry*)(iVar2))[8].fn)(*piVar1 + (int)((vtbl_entry*)(iVar2))[8].adj);
-  return;
+  gui_item_on_focus_blur((cls_105b48dc *)raw_self);
+  focused_ptr = (GuiComponent **)gui_container_find_default_focus((int)raw_self);
+  self->base.focused_item = focused_ptr;
+  focused = *focused_ptr;
+  vt = focused->vtable;
+  vt[8].fn((int)(uintptr_t)focused + (int)vt[8].adj);
 }

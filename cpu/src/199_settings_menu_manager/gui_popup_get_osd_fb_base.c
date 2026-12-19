@@ -16,12 +16,11 @@
 #include "funcs.h"
 
 uint32_t gui_popup_get_osd_fb_base(void)
-
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = get_or_init_singleton_10491684();
-  uVar2 = select_channel_by_index((uint32_t *)(*(uint32_t *)(iVar1 + 4)));
-  return uVar2;
+  int osd_singleton;
+  uint32_t fb_base;
+
+  osd_singleton = get_or_init_singleton_10491684();
+  fb_base = select_channel_by_index((uint32_t *)(*(uint32_t *)((uintptr_t)osd_singleton + 4)));
+  return fb_base;
 }

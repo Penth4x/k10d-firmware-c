@@ -16,17 +16,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_restore_focus_rect(int param_1)
-
+void gui_popup_restore_focus_rect(int raw_self)
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
-  iVar3 = *(int *)(**(int **)(param_1 + 0x60) + 0xc);
-  iVar3 = (((vtbl_entry*)(iVar3))[18].fn)(**(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[18].adj);
-  uVar1 = call_single_helper_1045c0f2((uint32_t *)(param_1 + 0x90));
-  uVar2 = call_single_helper_with_param_1045c10e(param_1 + 0x90);
-  FUN_1048cc66((uint16_t *)(iVar3), (int)(iVar3 + 4), (uint16_t)(uVar1 & 0xffff), (uint16_t)(uVar2 & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
-  return;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  uint saved_x;
+  uint saved_y;
+  GuiComponent *focused = *self->base.focused_item;
+  const vtbl_entry *vt = focused->vtable;
+  int drawable;
+
+  drawable = (int)vt[18].fn((int)(uintptr_t)focused + (int)vt[18].adj);
+  saved_x = call_single_helper_1045c0f2((uint32_t *)self->saved_rect);
+  saved_y = call_single_helper_with_param_1045c10e((int)self->saved_rect);
+  FUN_1048cc66((uint16_t *)(drawable), (int)(drawable + 4), (uint16_t)(saved_x & 0xffff), (uint16_t)(saved_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
 }

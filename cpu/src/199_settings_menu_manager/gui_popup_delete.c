@@ -10,19 +10,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_delete(cls_105b4dac *param_1,uint param_2)
-
+void gui_popup_delete(cls_105b4dac *raw_self, uint flags)
 {
-  if (param_1 != (cls_105b4dac *)0x0) {
-    param_1->field_0xc = (uint)(uint32_t *)&DAT_105b4dac/*ROM*/;
-    free_heap_block_if_flagged_1045bc54(&param_1->field_0xa4,2);
-    destroy_text_widget(&param_1->field_0x90,2);
-    destroy_text_widget(&param_1->field_0x80,2);
-    gui_container_delete((cls_105b44b4 *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  GuiPopupWindow *self;
+
+  if (raw_self != (cls_105b4dac *)0x0) {
+    self = (GuiPopupWindow *)(void *)raw_self;
+    self->base.base.base.vtable = (const vtbl_entry *)GUI_VTABLE_POPUP;
+    free_heap_block_if_flagged_1045bc54(&self->preview_pos[0], 2);
+    destroy_text_widget(&self->saved_rect[0], 2);
+    destroy_text_widget(&self->popup_rect[0], 2);
+    gui_container_delete((cls_105b44b4 *)raw_self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
-  return;
 }

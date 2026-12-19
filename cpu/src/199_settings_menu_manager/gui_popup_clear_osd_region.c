@@ -15,22 +15,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_clear_osd_region(int param_1,void *param_2,void *param_3,void *param_4)
-
+void gui_popup_clear_osd_region(int raw_self, void *arg2, void *arg3, void *arg4)
 {
-  uint16_t uVar1;
-  uint32_t *puVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  uint uVar7;
-  uint32_t *puVar8;
-  uint uVar9;
-  int iVar10;
-  uint8_t *puVar11;
-  uint16_t *puVar11_h;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  uint16_t half_stride;
+  uint32_t *dims_pair;
+  int osd_info;
+  int copy_off;
+  int prev_off;
+  int rect_w;
+  uint rect_h;
+  int plane_off;
+  uint half_w;
+  uint32_t *rect_ptr;
+  uint half_h;
+  int fb_base;
+  int fb_width;
+  uint8_t *arg_bytes;
+  uint16_t *arg_halves;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_4c[2];
@@ -39,58 +43,57 @@ void gui_popup_clear_osd_region(int param_1,void *param_2,void *param_3,void *pa
     uint8_t auStack_20[4];
     uint32_t auStack_1c[5];
   } frame_;
-  puVar11 = (uint8_t *)frame_.auStack_4c;
-  puVar11_h = (uint16_t *)frame_.auStack_4c;
-  puVar8 = (uint32_t *)(param_1 + 0x80);
-  iVar4 = call_helper_with_offset_pointer_1045c1ce((int)puVar8);
-  if ((iVar4 == 0) || (iVar4 = read_field_at_offset_8_1045c1b4((int)puVar8), iVar4 == 0)) {
-    console_printf((void *)0x105b4eac/*ROM*/,param_2,param_3,param_4);
+  arg_bytes = (uint8_t *)frame_.auStack_4c;
+  arg_halves = (uint16_t *)frame_.auStack_4c;
+  rect_ptr = (uint32_t *)self->popup_rect;
+  if ((call_helper_with_offset_pointer_1045c1ce((int)rect_ptr) == 0) ||
+      (read_field_at_offset_8_1045c1b4((int)rect_ptr) == 0)) {
+    console_printf((void *)0x105b4eac/*ROM*/, arg2, arg3, arg4);
   }
-  puVar2 = frame_.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(puVar2);
-  iVar3 = *(int *)(*(int *)(param_1 + 0xb0) + 4);
-  iVar4 = 8;
+  dims_pair = frame_.auStack_1c + 1;
+  alloc_and_zero_two_words_1045c3bc(dims_pair);
+  osd_info = *(int *)((uintptr_t)self->osd_ctx + 4);
+  copy_off = 8;
   do {
-    iVar10 = iVar4 + -4;
-    *(uint32_t *)((int)frame_.auStack_1c + iVar4 + 8) = *(uint32_t *)(iVar10 + iVar3 + 0x10);
-    iVar4 = iVar10;
-  } while (iVar10 != 0);
-  iVar4 = 8;
+    prev_off = copy_off - 4;
+    *(uint32_t *)((int)frame_.auStack_1c + copy_off + 8) = *(uint32_t *)(prev_off + osd_info + 0x10);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  copy_off = 8;
   do {
-    iVar3 = iVar4 + -4;
-    *(uint32_t *)(frame_.auStack_20 + iVar4 + -4) = *(uint32_t *)((int)frame_.auStack_1c + iVar4 + 8);
-    iVar4 = iVar3;
-  } while (iVar3 != 0);
-  iVar4 = 8;
+    prev_off = copy_off - 4;
+    *(uint32_t *)(frame_.auStack_20 + copy_off - 4) = *(uint32_t *)((int)frame_.auStack_1c + copy_off + 8);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  copy_off = 8;
   do {
-    iVar3 = iVar4 + -4;
-    *(uint32_t *)((int)frame_.auStack_1c + iVar4) = *(uint32_t *)(frame_.auStack_20 + iVar4 + -4);
-    iVar4 = iVar3;
-  } while (iVar3 != 0);
-  free_heap_if_flagged_1045c402(frame_.auStack_20,2);
-  iVar4 = increment_callee_result_1045c1c4((uint)puVar8);
-  uVar5 = increment_callee_result_1045c1de(puVar8);
-  call_single_helper_1045c0f2(puVar8);
-  iVar3 = return_first_word_1045c514(puVar2);
-  iVar10 = gui_popup_get_osd_fb_base();
-  iVar6 = gui_popup_calc_cb_plane_offset(param_1);
-  uVar1 = (uint16_t)(iVar3 / 2);
-  puVar11_h[1] = uVar1;
+    prev_off = copy_off - 4;
+    *(uint32_t *)((int)frame_.auStack_1c + copy_off) = *(uint32_t *)(frame_.auStack_20 + copy_off - 4);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  free_heap_if_flagged_1045c402(frame_.auStack_20, 2);
+  rect_w = increment_callee_result_1045c1c4((uint)rect_ptr);
+  rect_h = increment_callee_result_1045c1de(rect_ptr);
+  call_single_helper_1045c0f2(rect_ptr);
+  fb_width = return_first_word_1045c514(dims_pair);
+  fb_base = gui_popup_get_osd_fb_base();
+  plane_off = gui_popup_calc_cb_plane_offset(raw_self);
+  half_stride = (uint16_t)(fb_width / 2);
+  arg_halves[1] = half_stride;
   frame_.uStack_24 = 0x80;
-  uVar7 = iVar4 / 2 & 0xffff;
-  uVar9 = (int)uVar5 / 2 & 0xffff;
-  puVar11[7] = 0x80;
-  gui_popup_fill_plane_rect(param_1,iVar10 + iVar6,uVar7,uVar9,puVar11_h[1],puVar11[7]);
-  iVar4 = gui_popup_get_osd_fb_base();
-  iVar3 = gui_popup_calc_cr_plane_offset(param_1);
-  puVar11_h[1] = uVar1;
-  puVar11[7] = (char)frame_.uStack_24;
-  gui_popup_fill_plane_rect(param_1,iVar4 + iVar3,uVar7,uVar9,puVar11_h[1],puVar11[7]);
-  iVar4 = gui_popup_get_osd_fb_base();
-  iVar3 = gui_popup_calc_alpha_plane_offset(param_1);
-  puVar11_h[1] = uVar1;
-  puVar11[7] = 0;
-  gui_popup_fill_plane_rect(param_1,iVar4 + iVar3,uVar7,uVar5 & 0xffff,puVar11_h[1],puVar11[7]);
-  free_heap_if_flagged_1045c402(puVar2,2);
-  return;
+  half_w = (uint)(rect_w / 2) & 0xffff;
+  half_h = (uint)((int)rect_h / 2) & 0xffff;
+  arg_bytes[7] = 0x80;
+  gui_popup_fill_plane_rect(raw_self, fb_base + plane_off, half_w, half_h, arg_halves[1], arg_bytes[7]);
+  fb_base = gui_popup_get_osd_fb_base();
+  plane_off = gui_popup_calc_cr_plane_offset(raw_self);
+  arg_halves[1] = half_stride;
+  arg_bytes[7] = (char)frame_.uStack_24;
+  gui_popup_fill_plane_rect(raw_self, fb_base + plane_off, half_w, half_h, arg_halves[1], arg_bytes[7]);
+  fb_base = gui_popup_get_osd_fb_base();
+  plane_off = gui_popup_calc_alpha_plane_offset(raw_self);
+  arg_halves[1] = half_stride;
+  arg_bytes[7] = 0;
+  gui_popup_fill_plane_rect(raw_self, fb_base + plane_off, half_w, rect_h & 0xffff, arg_halves[1], arg_bytes[7]);
+  free_heap_if_flagged_1045c402(dims_pair, 2);
 }

@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_popup_handle_nav_key(cls_105b4dac *param_1,uint32_t param_2)
-
+int gui_popup_handle_nav_key(cls_105b4dac *raw_self, uint32_t key_code)
 {
-  int iVar1;
-  
-  iVar1 = gui_item_find_next_link((int)(param_1), (int)(param_2));
-  if (iVar1 != 0) {
-    param_1->field_0x7c = param_2;
-    gui_popup_notify_listener((int)param_1);
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  int result;
+
+  result = gui_item_find_next_link((int)raw_self, (int)key_code);
+  if (result != 0) {
+    self->pending_key = key_code;
+    gui_popup_notify_listener((int)raw_self);
   }
-  return iVar1;
+  return result;
 }

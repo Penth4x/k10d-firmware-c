@@ -28,6 +28,9 @@
 #define GUI_VTABLE_DECORATOR   ((uintptr_t)&DAT_105b4ad4)
 #define GUI_VTABLE_RECT        ((uintptr_t)&DAT_105b4bbc)
 #define GUI_VTABLE_BOX         ((uintptr_t)&DAT_105b4cbc)
+#define GUI_VTABLE_POPUP       ((uintptr_t)&DAT_105b4dac)
+#define GUI_VTABLE_ROUNDED_RECT ((uintptr_t)&DAT_105b4ef0)
+#define GUI_VTABLE_NUMERIC     ((uintptr_t)&DAT_105b4ff0)
 
 /* ---------------------------------------------------------------------------
  * GuiPtrVec — 0x18 bytes, matches cls_105a5c2c
@@ -126,6 +129,34 @@ typedef char _gui_cont_size_check[(sizeof(GuiContainer) == 0x68) ? 1 : -1];
 typedef char _gui_cont_off_children_check[(offsetof(GuiContainer, children) == 0x48) ? 1 : -1];
 typedef char _gui_cont_off_focused_check[(offsetof(GuiContainer, focused_item) == 0x60) ? 1 : -1];
 typedef char _gui_cont_off_nav_check[(offsetof(GuiContainer, nav_enabled) == 0x64) ? 1 : -1];
+
+/* ---------------------------------------------------------------------------
+ * GuiPopupWindow — cls_105b4dac, 0xb4 bytes
+ * YUV420+Alpha OSD plane clear (Cb/Cr/Alpha/U/V/A planes)
+ * --------------------------------------------------------------------------- */
+
+typedef struct GuiPopupWindow {
+  GuiContainer base;            /* +0x00..+0x67                             */
+  uint32_t     saved_state[5];  /* +0x68..+0x7b: saved state words          */
+  uint32_t     pending_key;     /* +0x7c: pending key code                  */
+  uint32_t     popup_rect[4];   /* +0x80..+0x8f: 16B popup bounding rect    */
+  uint32_t     saved_rect[4];   /* +0x90..+0x9f: 16B saved preview rect     */
+  uint8_t      has_preview;     /* +0xa0: preview active flag               */
+  uint8_t      _pad_a1[3];     /* +0xa1..+0xa3                             */
+  uint32_t     preview_pos[2];  /* +0xa4..+0xab: 8B preview position pair   */
+  uint8_t      popup_open;      /* +0xac: popup currently open              */
+  uint8_t      _pad_ad[3];     /* +0xad..+0xaf                             */
+  uint32_t     osd_ctx;         /* +0xb0: OSD context (singleton)           */
+} GuiPopupWindow;
+
+typedef char _gui_popup_size_check[(sizeof(GuiPopupWindow) == 0xb4) ? 1 : -1];
+typedef char _gui_popup_off_pending_key_check[(offsetof(GuiPopupWindow, pending_key) == 0x7c) ? 1 : -1];
+typedef char _gui_popup_off_popup_rect_check[(offsetof(GuiPopupWindow, popup_rect) == 0x80) ? 1 : -1];
+typedef char _gui_popup_off_saved_rect_check[(offsetof(GuiPopupWindow, saved_rect) == 0x90) ? 1 : -1];
+typedef char _gui_popup_off_has_preview_check[(offsetof(GuiPopupWindow, has_preview) == 0xa0) ? 1 : -1];
+typedef char _gui_popup_off_preview_pos_check[(offsetof(GuiPopupWindow, preview_pos) == 0xa4) ? 1 : -1];
+typedef char _gui_popup_off_popup_open_check[(offsetof(GuiPopupWindow, popup_open) == 0xac) ? 1 : -1];
+typedef char _gui_popup_off_osd_ctx_check[(offsetof(GuiPopupWindow, osd_ctx) == 0xb0) ? 1 : -1];
 
 /* ---------------------------------------------------------------------------
  * GuiTextBuffer — 0x08 bytes

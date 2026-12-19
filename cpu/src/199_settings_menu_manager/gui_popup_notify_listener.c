@@ -14,28 +14,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_notify_listener(int param_1)
-
+void gui_popup_notify_listener(int raw_self)
 {
-  short sVar1;
-  int *piVar2;
-  uint32_t uVar3;
-  int iVar4;
-  int iVar5;
-  
-  piVar2 = *(int **)(param_1 + 0x10);
-  if (piVar2 != (int *)0x0) {
-    iVar5 = *piVar2;
-    sVar1 = *(short *)(iVar5 + 0x28);
-    uVar3 = (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[17].fn)
-                      (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[17].adj + param_1);
-    iVar4 = *(int *)(param_1 + 0x7c);
-    if (*(int *)(param_1 + 0x7c) == 0) {
-      iVar4 = iRam80010500;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  int *listener = (int *)self->base.base.listener;
+
+  if (listener != (int *)0x0) {
+    int listener_vt = *listener;
+    short slot5_adj = *(short *)(listener_vt + 0x28);
+    const vtbl_entry *self_vt = self->base.base.base.vtable;
+    uint32_t item_id = self_vt[17].fn((int)self_vt[17].adj + raw_self);
+    int key_val = (int)self->pending_key;
+    if (key_val == 0) {
+      key_val = iRam80010500;
     }
-    (((vtbl_entry*)(iVar5))[5].fn)((int)sVar1 + (int)piVar2,uVar3,iVar4);
-    *(uint32_t *)(param_1 + 0x7c) = 0;
+    (((vtbl_entry *)(uintptr_t)listener_vt)[5].fn)((int)slot5_adj + (int)listener, item_id, key_val);
+    self->pending_key = 0;
   }
-  return;
 }

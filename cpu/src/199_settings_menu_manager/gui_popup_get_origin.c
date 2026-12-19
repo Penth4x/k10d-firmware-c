@@ -8,24 +8,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void gui_popup_get_origin(int param_1,int param_2)
+#include "gui_component.h"
 
+void gui_popup_get_origin(int out_pair, int raw_self)
 {
-  int iVar1;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  int prev_off;
   /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_18;
     uint8_t auStack_14[8];
     uint8_t tail_[4];
   } frame_;
-  int iVar2;
-  
-  FUN_1045c290((int)(frame_.auStack_14), (int)(param_2 + 0x80));
-  iVar2 = 8;
+  int copy_off;
+
+  FUN_1045c290((int)(frame_.auStack_14), (int)self->popup_rect);
+  copy_off = 8;
   do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_1) = *(uint32_t *)((int)&frame_.uStack_18 + iVar2);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  return;
+    prev_off = copy_off - 4;
+    *(uint32_t *)(prev_off + out_pair) = *(uint32_t *)((int)&frame_.uStack_18 + copy_off);
+    copy_off = prev_off;
+  } while (prev_off != 0);
 }

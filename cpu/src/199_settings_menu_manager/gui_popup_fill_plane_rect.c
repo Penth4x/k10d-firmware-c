@@ -6,37 +6,34 @@
 #include "globals.h"
 #include "funcs.h"
 
-void gui_popup_fill_plane_rect(uint32_t param_1,int param_2,int param_3,int param_4,ushort param_5,byte param_6
-                 )
-
+void gui_popup_fill_plane_rect(uint32_t raw_self, int fb_offset, int width, int height, ushort stride, byte fill_byte)
 {
-  int iVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  
-  if (param_3 == 0) {
-    console_printf((void *)0x105b4ed8/*ROM*/,(void *)param_2,(void *)0x0,(void *)param_4);
+  int words_per_row;
+  uint fill_u32;
+  int col_byte;
+  int row_off;
+  int row_count;
+  int dst_base;
+
+  if (width == 0) {
+    console_printf((void *)0x105b4ed8/*ROM*/, (void *)fb_offset, (void *)0x0, (void *)height);
   }
-  uVar2 = (uint)param_6;
-  if (0 < param_4) {
-    iVar1 = (int)(((uint)(param_3 >> 1) >> 0x1e) + param_3) >> 2;
-    iVar5 = 0;
-    iVar4 = 0;
+  fill_u32 = (uint)fill_byte;
+  if (0 < height) {
+    words_per_row = (int)(((uint)(width >> 1) >> 0x1e) + width) >> 2;
+    row_count = 0;
+    row_off = 0;
     do {
-      if (0 < iVar1) {
-        iVar3 = 0;
+      if (0 < words_per_row) {
+        col_byte = 0;
         do {
-          iVar6 = param_2 + iVar3;
-          iVar3 = iVar3 + 4;
-          *(uint *)(iVar6 + iVar4) = uVar2 | uVar2 << 8 | uVar2 << 0x10 | uVar2 << 0x18;
-        } while (iVar3 < iVar1 * 4);
+          dst_base = fb_offset + col_byte;
+          col_byte = col_byte + 4;
+          *(uint *)(dst_base + row_off) = fill_u32 | fill_u32 << 8 | fill_u32 << 0x10 | fill_u32 << 0x18;
+        } while (col_byte < words_per_row * 4);
       }
-      iVar5 = iVar5 + 4;
-      iVar4 = iVar4 + (param_5 & 0xfffffffc);
-    } while (iVar5 < param_4 * 4);
+      row_count = row_count + 4;
+      row_off = row_off + (stride & 0xfffffffc);
+    } while (row_count < height * 4);
   }
-  return;
 }

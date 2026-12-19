@@ -15,37 +15,40 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
-void gui_popup_move_focus_to_preview(int param_1)
-
+void gui_popup_move_focus_to_preview(int raw_self)
 {
-  int iVar1;
-  uint uVar2;
-  uint uVar3;
-  int iVar4;
-  int iVar5;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  GuiComponent *focused = *self->base.focused_item;
+  const vtbl_entry *vt = focused->vtable;
+  const vtbl_entry *draw_vt;
+  int drawable;
+  uint pos_x;
+  uint pos_y;
+  int copy_off;
+  int prev_off;
   /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_44[8];
     uint8_t pad_0_[16];
     int aiStack_2c[9];
   } frame_;
-  iVar4 = *(int *)(**(int **)(param_1 + 0x60) + 0xc);
-  iVar1 = (((vtbl_entry*)(iVar4))[18].fn)(**(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar4))[18].adj);
-  frame_.aiStack_2c[0] = iVar1 + 4;
-  (((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[3].fn)
-            (frame_.aiStack_2c + 1,((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[3].adj + iVar1);
-  iVar4 = 0x10;
+
+  drawable = (int)vt[18].fn((int)(uintptr_t)focused + (int)vt[18].adj);
+  frame_.aiStack_2c[0] = drawable + 4;
+  draw_vt = gui_drawable_vtable((void *)(uintptr_t)drawable);
+  draw_vt[3].fn(frame_.aiStack_2c + 1, (int)draw_vt[3].adj + drawable);
+  copy_off = 0x10;
   do {
-    iVar5 = iVar4 + -4;
-    *(uint32_t *)(iVar5 + param_1 + 0x90) = *(uint32_t *)((int)frame_.aiStack_2c + iVar4);
-    iVar4 = iVar5;
-  } while (iVar5 != 0);
-  destroy_text_widget(frame_.aiStack_2c + 1,2);
-  uVar2 = read_first_word_1045bd4c((uint32_t *)(param_1 + 0xa4));
-  uVar3 = get_second_word_of_struct((uint32_t *)(param_1 + 0xa4));
-  FUN_1048cc66((uint16_t *)(iVar1), (int)(frame_.aiStack_2c[0]), (uint16_t)(uVar2 & 0xffff), (uint16_t)(uVar3 & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
-  return;
+    prev_off = copy_off - 4;
+    *(uint32_t *)(prev_off + (int)self->saved_rect) = *(uint32_t *)((int)frame_.aiStack_2c + copy_off);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  destroy_text_widget(frame_.aiStack_2c + 1, 2);
+  pos_x = read_first_word_1045bd4c((uint32_t *)self->preview_pos);
+  pos_y = get_second_word_of_struct((uint32_t *)self->preview_pos);
+  FUN_1048cc66((uint16_t *)(drawable), (int)(frame_.aiStack_2c[0]), (uint16_t)(pos_x & 0xffff), (uint16_t)(pos_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
 }

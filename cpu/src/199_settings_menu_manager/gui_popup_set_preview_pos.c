@@ -5,20 +5,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_set_preview_pos(void *param_1,void *param_2)
-
+void gui_popup_set_preview_pos(void *raw_self, void *pos_src)
 {
-  int iVar1;
-  int iVar2;
-  int p2_ = (int)param_2;
-  
-  *(uint8_t *)((int)param_1 + 0xa0) = 1;
-  iVar2 = 8;
-  do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)param_1 + iVar2 + 0xa0) = *(uint32_t *)(iVar1 + p2_);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  return;
+  GuiPopupWindow *self = (GuiPopupWindow *)raw_self;
+  const uint32_t *src = (const uint32_t *)pos_src;
+
+  self->has_preview = 1;
+  self->preview_pos[1] = src[1];
+  self->preview_pos[0] = src[0];
 }

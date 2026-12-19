@@ -5,11 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_numeric_set_value(uint32_t *param_1,uint16_t param_2)
-
+void gui_numeric_set_value(uint32_t *raw_self, uint16_t value)
 {
-  FUN_1048f148((int)(*param_1),param_2);
-  *(uint8_t *)((int)param_1 + 9) = 1;
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  FUN_1048f148((int)(*raw_self), value);
+  self->dirty = 1;
 }

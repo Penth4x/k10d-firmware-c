@@ -15,13 +15,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_set_rect(cls_105b4dac *param_1,void *param_2)
-
+void gui_popup_set_rect(cls_105b4dac *raw_self, void *rect_src)
 {
-  int iVar1;
-  int iVar2;
-  int *piStack_34;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  int prev_off;
+  int copy_off;
+  int *rect_ptr;
   uint32_t auStack_30[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes, merged) */
     uint32_t uStack_2c;  /* +0x00 */
@@ -29,28 +30,27 @@ void gui_popup_set_rect(cls_105b4dac *param_1,void *param_2)
     uint32_t uStack_24;  /* +0x08 */
     uint8_t auStack_20[24];  /* +0x0c */
   } _cfg_2c;
-  
-  piStack_34 = &param_1->field_0x80;
-  FUN_1045c290((int)(_cfg_2c.auStack_28), (int)piStack_34);
-  compute_and_store_vector_delta((int)(auStack_30), (int *)(param_2), (int *)(_cfg_2c.auStack_28));
-  iVar2 = 8;
+
+  rect_ptr = (int *)self->popup_rect;
+  FUN_1045c290((int)(_cfg_2c.auStack_28), (int)rect_ptr);
+  compute_and_store_vector_delta((int)(auStack_30), (int *)(rect_src), (int *)(_cfg_2c.auStack_28));
+  copy_off = 8;
   do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)&_cfg_2c.uStack_24 + iVar2) = *(uint32_t *)((uint8_t *)auStack_30 + iVar2 + -4);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  free_heap_block_if_flagged_1045bc54(auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28,2);
-  copy_eight_bytes_1045bf68(piStack_34,param_2);
-  add_two_point_structs((int)(_cfg_2c.auStack_28), (int *)(&param_1->field_0xa4), (int *)(_cfg_2c.auStack_20));
-  iVar2 = 8;
+    prev_off = copy_off - 4;
+    *(uint32_t *)((int)&_cfg_2c.uStack_24 + copy_off) = *(uint32_t *)((uint8_t *)auStack_30 + copy_off - 4);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  free_heap_block_if_flagged_1045bc54(auStack_30, 2);
+  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28, 2);
+  copy_eight_bytes_1045bf68(rect_ptr, rect_src);
+  add_two_point_structs((int)(_cfg_2c.auStack_28), (int *)(self->preview_pos), (int *)(_cfg_2c.auStack_20));
+  copy_off = 8;
   do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + (int)&param_1->field_0xa4) = *(uint32_t *)((int)&_cfg_2c.uStack_2c + iVar2);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28,2);
-  param_1->field_0x9 = 1;
-  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_20,2);
-  return;
+    prev_off = copy_off - 4;
+    *(uint32_t *)(prev_off + (int)self->preview_pos) = *(uint32_t *)((int)&_cfg_2c.uStack_2c + copy_off);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28, 2);
+  self->base.base.base.dirty = 1;
+  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_20, 2);
 }

@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_open(cls_105b4dac *param_1)
-
+void gui_popup_open(cls_105b4dac *raw_self)
 {
-  if (param_1->field_0xac == '\0') {
-    gui_item_on_focus_gain((cls_105b4ad4 *)param_1);
-    gui_container_on_enter((cls_105b44b4 *)param_1);
-    param_1->field_0xac = 1;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+
+  if (self->popup_open == '\0') {
+    gui_item_on_focus_gain((cls_105b4ad4 *)raw_self);
+    gui_container_on_enter((cls_105b44b4 *)raw_self);
+    self->popup_open = 1;
   }
-  return;
 }

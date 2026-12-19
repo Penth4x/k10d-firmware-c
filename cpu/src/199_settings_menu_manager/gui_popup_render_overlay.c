@@ -16,20 +16,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_render_overlay(cls_105b4dac *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
+void gui_popup_render_overlay(cls_105b4dac *raw_self, uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
-  uint32_t uVar1;
-  
-  if (param_1->field_0xac != '\0') {
-    uVar1 = get_or_init_sram_block_10409fec();
-    empty_stub_1040a01e((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
-    gui_item_render((cls_105b48dc *)param_1);
-    gui_popup_clear_osd_region((int)(param_1),(void *)(uint32_t)param_2,(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
-    gui_container_on_exit((cls_105b44b4 *)param_1);
-    uVar1 = get_or_init_sram_block_10409fec();
-    empty_stub_1040a020((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  uint32_t sram_block;
+
+  if (self->popup_open != '\0') {
+    sram_block = get_or_init_sram_block_10409fec();
+    empty_stub_1040a01e(sram_block, self->base.base.base.component_id);
+    gui_item_render((cls_105b48dc *)raw_self);
+    gui_popup_clear_osd_region((int)raw_self, (void *)(uint32_t)arg2, (void *)(uint32_t)arg3, (void *)(uint32_t)arg4);
+    gui_container_on_exit((cls_105b44b4 *)raw_self);
+    sram_block = get_or_init_sram_block_10409fec();
+    empty_stub_1040a020(sram_block, self->base.base.base.component_id);
   }
-  gui_container_set_children_dirty(param_1,0);
-  return;
+  gui_container_set_children_dirty(raw_self, 0);
 }

@@ -10,14 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-cls_105b49ec * gui_numeric_new(cls_105b4ff0 *param_1)
-
+cls_105b49ec * gui_numeric_new(cls_105b4ff0 *raw_self)
 {
-  if ((param_1 != (cls_105b4ff0 *)0x0) ||
-     (param_1 = (cls_105b4ff0 *)heap_alloc((void *)0x10), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
-    gui_leaf_new((cls_105b49ec *)param_1);
-    ((cls_105b49ec *)param_1)->field_0xc = (uint32_t)&DAT_105b4ff0/*ROM*/;
+  if ((raw_self != (cls_105b4ff0 *)0x0) ||
+     (raw_self = (cls_105b4ff0 *)heap_alloc((void *)0x10), (cls_105b49ec *)raw_self != (cls_105b49ec *)0x0)) {
+    gui_leaf_new((cls_105b49ec *)raw_self);
+    ((GuiComponent *)(void *)raw_self)->vtable = (const vtbl_entry *)GUI_VTABLE_NUMERIC;
   }
-  return (cls_105b49ec *)param_1;
+  return (cls_105b49ec *)raw_self;
 }

@@ -12,13 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 /* Menu list-entry builder (digit-width classify r6=1/2/3). */
 
-void gui_numeric_set_format(int *param_1,uint16_t *param_2,uint8_t param_3,uint8_t param_4)
-
+void gui_numeric_set_format(int *raw_self, uint16_t *format_flags, uint8_t min_digits, uint8_t max_digits)
 {
-  store_three_field_record(*param_1,param_2,param_3,param_4);
-  *(uint8_t *)((int)param_1 + 9) = 1;
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  store_three_field_record(*raw_self, format_flags, min_digits, max_digits);
+  self->dirty = 1;
 }

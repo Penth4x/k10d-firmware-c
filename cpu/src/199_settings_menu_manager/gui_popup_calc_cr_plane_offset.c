@@ -5,50 +5,55 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_popup_calc_cr_plane_offset(int param_1)
-
+int gui_popup_calc_cr_plane_offset(int raw_self)
 {
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
   struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[4];
     uint8_t auStack_20[4];
     uint32_t auStack_1c[5];
     uint8_t _pad_1c[8];
   } _frm;
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  uint32_t *puVar5;
-  int iVar6;
-  
-  puVar5 = _frm.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(puVar5);
-  iVar1 = *(int *)(*(int *)(param_1 + 0xb0) + 4);
-  iVar2 = 8;
+  int osd_info;
+  int copy_off;
+  int prev_off;
+  int fb_width;
+  int fb_height;
+  int rect_x;
+  int rect_y;
+  uint stride_w;
+  uint32_t *dims_pair;
+
+  dims_pair = _frm.auStack_1c + 1;
+  alloc_and_zero_two_words_1045c3bc(dims_pair);
+  osd_info = *(int *)((uintptr_t)self->osd_ctx + 4);
+  copy_off = 8;
   do {
-    iVar6 = iVar2 + -4;
-    *(uint32_t *)((int)_frm.auStack_1c + iVar2 + 8) = *(uint32_t *)(iVar6 + iVar1 + 0x10);
-    iVar2 = iVar6;
-  } while (iVar6 != 0);
-  iVar2 = 8;
+    prev_off = copy_off - 4;
+    *(uint32_t *)((int)_frm.auStack_1c + copy_off + 8) = *(uint32_t *)(prev_off + osd_info + 0x10);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  copy_off = 8;
   do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar2) = *(uint32_t *)((int)_frm.auStack_1c + iVar2 + 8);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  iVar2 = 8;
+    prev_off = copy_off - 4;
+    *(uint32_t *)((uint8_t *)&_frm + copy_off) = *(uint32_t *)((int)_frm.auStack_1c + copy_off + 8);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  copy_off = 8;
   do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)_frm.auStack_1c + iVar2) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar2);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_20,2);
-  iVar2 = return_first_word_1045c514(puVar5);
-  iVar1 = read_struct_field_at_offset_4(puVar5);
-  iVar6 = call_single_helper_1045c0f2((uint32_t *)(param_1 + 0x80));
-  iVar3 = call_single_helper_with_param_1045c10e(param_1 + 0x80);
-  uVar4 = return_first_word_1045c514(puVar5);
-  free_heap_if_flagged_1045c402(puVar5,2);
-  return ((uint)(iVar2 * iVar1 * 5) >> 2) + iVar6 / 2 + (iVar3 / 2) * (uVar4 >> 1);
+    prev_off = copy_off - 4;
+    *(uint32_t *)((int)_frm.auStack_1c + copy_off) = *(uint32_t *)((uint8_t *)&_frm + copy_off);
+    copy_off = prev_off;
+  } while (prev_off != 0);
+  free_heap_if_flagged_1045c402(_frm.auStack_20, 2);
+  fb_width = return_first_word_1045c514(dims_pair);
+  fb_height = read_struct_field_at_offset_4(dims_pair);
+  rect_x = call_single_helper_1045c0f2((uint32_t *)self->popup_rect);
+  rect_y = call_single_helper_with_param_1045c10e((int)self->popup_rect);
+  stride_w = return_first_word_1045c514(dims_pair);
+  free_heap_if_flagged_1045c402(dims_pair, 2);
+  return ((uint)(fb_width * fb_height * 5) >> 2) + rect_x / 2 + (rect_y / 2) * (stride_w >> 1);
 }
+

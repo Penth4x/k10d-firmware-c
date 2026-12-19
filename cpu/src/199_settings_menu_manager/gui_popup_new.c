@@ -10,43 +10,38 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_popup_new(cls_105b4dac *param_1,void *param_2,uint8_t param_3,uint32_t *param_4)
-
+int gui_popup_new(cls_105b4dac *raw_self, void *rect_src, uint8_t preview_flag, uint32_t *pos_pair)
 {
-  uint32_t uVar1;
-  int iVar2;
-  int iVar3;
-  
-  if ((param_1 != (cls_105b4dac *)0x0) ||
-     (param_1 = (cls_105b4dac *)heap_alloc((void *)0xb4), param_1 != (cls_105b4dac *)0x0)) {
-    gui_container_new((cls_105b44b4 *)param_1);
-    param_1->field_0xc = (uintptr_t)(&DAT_105b4dac/*ROM*/);
-    param_1->field_0x7c = 0;
-    iVar3 = 8;
-    do {
-      iVar2 = iVar3 + -4;
-      *(uint32_t *)((int)&param_1->field_0x7c + iVar3) = *(uint32_t *)(iVar2 + (int)param_2);
-      iVar3 = iVar2;
-    } while (iVar2 != 0);
-    iVar3 = 8;
-    do {
-      iVar2 = iVar3 + -4;
-      *(uint32_t *)((int)&param_1->field_0x84 + iVar3) = *(uint32_t *)((int)param_2 + iVar3 + 4);
-      iVar3 = iVar2;
-    } while (iVar2 != 0);
-    allocate_and_init_widget(&param_1->field_0x90);
-    param_1->field_0xa0 = param_3;
-    param_1->field_0xa4 = *param_4;
-    param_1->field_0xa8 = param_4[1];
-    param_1->field_0xac = 0;
-    param_1->field_0x68 = 0;
-    param_1->field_0x6c = 0;
-    param_1->field_0x70 = 0;
-    param_1->field_0x74 = 0;
-    param_1->field_0x78 = 0;
-    uVar1 = get_or_init_singleton_10491684();
-    param_1->field_0xb0 = uVar1;
+  GuiPopupWindow *self;
+  const uint32_t *src_words = (const uint32_t *)rect_src;
+  uint32_t singleton;
+
+  if ((raw_self != (cls_105b4dac *)0x0) ||
+      (raw_self = (cls_105b4dac *)heap_alloc((void *)0xb4), raw_self != (cls_105b4dac *)0x0)) {
+    gui_container_new((cls_105b44b4 *)raw_self);
+    self = (GuiPopupWindow *)(void *)raw_self;
+    self->base.base.base.vtable = (const vtbl_entry *)GUI_VTABLE_POPUP;
+    self->pending_key = 0;
+
+    self->popup_rect[1] = src_words[1];
+    self->popup_rect[0] = src_words[0];
+    self->popup_rect[3] = src_words[3];
+    self->popup_rect[2] = src_words[2];
+
+    allocate_and_init_widget(&self->saved_rect[0]);
+    self->has_preview = preview_flag;
+    self->preview_pos[0] = pos_pair[0];
+    self->preview_pos[1] = pos_pair[1];
+    self->popup_open = 0;
+    self->saved_state[0] = 0;
+    self->saved_state[1] = 0;
+    self->saved_state[2] = 0;
+    self->saved_state[3] = 0;
+    self->saved_state[4] = 0;
+    singleton = get_or_init_singleton_10491684();
+    self->osd_ctx = singleton;
   }
-  return (int)param_1;
+  return (int)raw_self;
 }

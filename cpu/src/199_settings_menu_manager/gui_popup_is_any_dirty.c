@@ -13,35 +13,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-bool gui_popup_is_any_dirty(cls_105b4dac *param_1)
-
+bool gui_popup_is_any_dirty(cls_105b4dac *raw_self)
 {
-  int iVar1;
-  bool bVar2;
-  bool bVar3;
-  
-  iVar1 = gui_item_is_any_dirty((cls_105b48dc *)param_1);
-  bVar3 = iVar1 != 0;
-  if (param_1->field_0xac == '\0') {
-    iVar1 = gui_component_is_visible((uint32_t)(param_1));
-    bVar2 = bVar3;
-    if ((iVar1 != 0) && (param_1->field_0xa0 != '\0')) {
-      iVar1 = *(int *)(*(int *)param_1->field_0x60 + 0xc);
-      iVar1 = (((vtbl_entry*)(iVar1))[9].fn)
-                        (*(int *)param_1->field_0x60 + (int)((vtbl_entry*)(iVar1))[9].adj);
-      bVar2 = true;
-      if (iVar1 == 0 && !bVar3) {
-        bVar2 = false;
-      }
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+  bool self_dirty;
+  bool result;
+  int focused_obj;
+  const vtbl_entry *vt;
+  int dirty_check;
+
+  self_dirty = (gui_item_is_any_dirty((cls_105b48dc *)raw_self) != 0);
+  if (self->popup_open == '\0') {
+    result = self_dirty;
+    if ((gui_component_is_visible((uint32_t)raw_self) != 0) && (self->has_preview != '\0')) {
+      focused_obj = (int)(uintptr_t)(*self->base.focused_item);
+      vt = (*self->base.focused_item)->vtable;
+      dirty_check = (int)vt[9].fn(focused_obj + (int)vt[9].adj);
+      result = (dirty_check != 0) || self_dirty;
     }
+  } else {
+    dirty_check = gui_container_is_any_dirty((cls_105b47b4 *)raw_self);
+    result = (dirty_check != 0) || self_dirty;
   }
-  else {
-    iVar1 = gui_container_is_any_dirty((cls_105b47b4 *)param_1);
-    bVar2 = true;
-    if (iVar1 == 0 && !bVar3) {
-      bVar2 = false;
-    }
-  }
-  return bVar2;
+  return result;
 }

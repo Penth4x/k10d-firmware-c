@@ -5,14 +5,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_update_and_close(cls_105b4dac *param_1)
-
+void gui_popup_update_and_close(cls_105b4dac *raw_self)
 {
-  gui_container_update_children((cls_105b47b4 *)param_1);
-  if (param_1->field_0xac != '\0') {
-    gui_popup_notify_listener((int)param_1);
-    param_1->field_0xac = 0;
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+
+  gui_container_update_children((cls_105b47b4 *)raw_self);
+  if (self->popup_open != '\0') {
+    gui_popup_notify_listener((int)raw_self);
+    self->popup_open = 0;
   }
-  return;
 }

@@ -14,20 +14,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_popup_render_preview(cls_105b4dac *param_1)
-
+void gui_popup_render_preview(cls_105b4dac *raw_self)
 {
-  int iVar1;
-  
-  gui_item_render((cls_105b48dc *)param_1);
-  if (((param_1->field_0xac == '\0') && (iVar1 = gui_component_is_visible((int)(param_1)), iVar1 != 0)) &&
-     (param_1->field_0xa0 != '\0')) {
-    gui_popup_move_focus_to_preview((int)(param_1));
-    iVar1 = *(int *)(*(int *)param_1->field_0x60 + 0xc);
-    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)param_1->field_0x60 + (int)((vtbl_entry*)(iVar1))[10].adj);
-    gui_popup_restore_focus_rect((int)(param_1));
+  GuiPopupWindow *self = (GuiPopupWindow *)(void *)raw_self;
+
+  gui_item_render((cls_105b48dc *)raw_self);
+  if (((self->popup_open == '\0') &&
+       (gui_component_is_visible((int)raw_self) != 0)) &&
+      (self->has_preview != '\0')) {
+    GuiComponent *focused;
+    const vtbl_entry *vt;
+    gui_popup_move_focus_to_preview((int)raw_self);
+    focused = *self->base.focused_item;
+    vt = focused->vtable;
+    vt[10].fn((int)(uintptr_t)focused + (int)vt[10].adj);
+    gui_popup_restore_focus_rect((int)raw_self);
   }
-  gui_container_set_children_dirty(param_1,0);
-  return;
+  gui_container_set_children_dirty(raw_self, 0);
 }

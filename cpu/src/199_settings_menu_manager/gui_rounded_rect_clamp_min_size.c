@@ -8,14 +8,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void gui_rounded_rect_clamp_min_size(uint32_t param_1,ushort *param_2,ushort *param_3)
-
+void gui_rounded_rect_clamp_min_size(uint32_t raw_self, ushort *width, ushort *height)
 {
-  if (*param_2 < 8) {
-    *param_2 = 8;
+  if (*width < 8) {
+    *width = 8;
   }
-  if (*param_3 < 8) {
-    *param_3 = 8;
+  if (*height < 8) {
+    *height = 8;
   }
-  return;
 }

@@ -10,14 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-cls_105b4ef0 * gui_rounded_rect_new(cls_105b4ef0 *param_1)
-
+cls_105b4ef0 * gui_rounded_rect_new(cls_105b4ef0 *raw_self)
 {
-  if ((param_1 != (cls_105b4ef0 *)0x0) ||
-     (param_1 = (cls_105b4ef0 *)heap_alloc((void *)0x10), param_1 != (cls_105b4ef0 *)0x0)) {
-    gui_rect_new((cls_105b4bbc *)param_1);
-    param_1->field_0xc = (uint32_t)&DAT_105b4ef0/*ROM*/;
+  if ((raw_self != (cls_105b4ef0 *)0x0) ||
+     (raw_self = (cls_105b4ef0 *)heap_alloc((void *)0x10), raw_self != (cls_105b4ef0 *)0x0)) {
+    gui_rect_new((cls_105b4bbc *)raw_self);
+    ((GuiComponent *)(void *)raw_self)->vtable = (const vtbl_entry *)GUI_VTABLE_ROUNDED_RECT;
   }
-  return param_1;
+  return raw_self;
 }
