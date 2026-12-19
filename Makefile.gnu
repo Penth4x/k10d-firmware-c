@@ -50,6 +50,10 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
             -Wbool-compare -Werror=bool-compare \
             -Wsequence-point -Werror=sequence-point \
             -Wunused-value -Werror=unused-value \
+            -Wreturn-type -Werror=return-type \
+            -Wuninitialized -Werror=uninitialized \
+            -Wmaybe-uninitialized -Werror=maybe-uninitialized \
+            -Wunused-but-set-variable -Werror=unused-but-set-variable \
             -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
 # lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead
