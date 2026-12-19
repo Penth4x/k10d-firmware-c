@@ -5984,70 +5984,70 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_on_range_items_10493990
+	.DATA.L	_gui_container_broadcast_slot1
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b45e4, CONST, LOCATE=0x105b45e4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b46cc, CONST, LOCATE=0x105b46cc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b47b4, CONST, LOCATE=0x105b47b4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_on_range_items_10493990
+	.DATA.L	_gui_container_broadcast_slot1
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b48dc, CONST, LOCATE=0x105b48dc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_notify_range_end_to_observers
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b49ec, CONST, LOCATE=0x105b49ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4ad4, CONST, LOCATE=0x105b4ad4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_call_subobject_slot1_then_parent_slot1
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4bbc, CONST, LOCATE=0x105b4bbc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4cbc, CONST, LOCATE=0x105b4cbc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4dac, CONST, LOCATE=0x105b4dac
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_on_range_items_10493990
+	.DATA.L	_gui_container_broadcast_slot1
 	.DATA.L	0x00000000
 	.DATA.L	_copy_two_blocks_into_object
 	.SECTION	VT_105b4ef0, CONST, LOCATE=0x105b4ef0
@@ -6056,14 +6056,14 @@
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4ff0, CONST, LOCATE=0x105b4ff0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b51ec, CONST, LOCATE=0x105b51ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7158,14 +7158,14 @@
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b8bc4, CONST, LOCATE=0x105b8bc4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b9274, CONST, LOCATE=0x105b9274
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7310,7 +7310,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b999c, CONST, LOCATE=0x105b999c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8765,7 +8765,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_set_flag_and_value_at_offset_8
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105d6afc, CONST, LOCATE=0x105d6afc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -9309,7 +9309,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_forward_virtual_call_via_member
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_10493c08
+	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_106210ec, CONST, LOCATE=0x106210ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

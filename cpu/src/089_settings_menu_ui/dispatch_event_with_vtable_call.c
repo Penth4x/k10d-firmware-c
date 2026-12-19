@@ -8,9 +8,9 @@
  *   The function writes param_2 to offset 0x18 of the object. If the ID matches 0x18e0011
  *   or 0x18e005d, it calls two helper functions, retrieves a pointer via
  *   menu_item_register, and invokes a virtual method (slot at offset 0xf4) with arguments
- *   from a table at 0x8001cca0. It then calls forward_two_args_to_helper_10493bf8 and
+ *   from a table at 0x8001cca0. It then calls gui_component_set_drawable_flag and
  *   another virtual method (slot at offset 0xc). Finally, it calls
- *   forward_two_args_to_helper_10493bf8 with 0 and the virtual method with 0, and sets a
+ *   gui_component_set_drawable_flag with 0 and the virtual method with 0, and sets a
  *   flag at offset 0x24 based on the event ID being 0x18e0067 or 0x18e0066.
  * @end */
 #include "frv_intrinsics.h"
@@ -36,13 +36,13 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
     pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
     pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-    forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
+    gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
     iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18e0012);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }
   iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
-  forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(0));
+  gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),0);
   if (param_1->field_0x18 == 0x18e0067) {
     param_1->field_0x24 = 1;

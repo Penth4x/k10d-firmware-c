@@ -7,7 +7,7 @@
  * summary:
  *   Calls allocate_and_init_object_104962ea with the input parameters to obtain an integer
  *   value. Allocates 0x68 bytes from the heap and initializes the object via
- *   cls_105b47b4_new. Invokes virtual slot 13 (offset 0x84) on the object's vtable pointer
+ *   gui_focus_container_new. Invokes virtual slot 13 (offset 0x84) on the object's vtable pointer
  *   (at offset 0x1c) with the computed integer and 0. Returns the pointer to the allocated
  *   object.
  * @end */
@@ -24,7 +24,7 @@ int create_object_with_init_call_10495f06(void *param_1,int param_2,void *param_
   iVar1 = allocate_and_init_object_104962ea((void *)(param_1),(int)(param_2),(uint32_t)(param_3),(uint32_t)(param_4));
   pcVar2 = (cls_105b47b4 *)heap_alloc((void *)0x68);
   if (pcVar2 != (cls_105b47b4 *)0x0) {
-    cls_105b47b4_new(pcVar2);
+    gui_focus_container_new(pcVar2);
     (((vtbl_entry*)(pcVar2->field_0xc))[16].fn)
               ((int)&pcVar2->field_0x0 + (int)((vtbl_entry*)(pcVar2->field_0xc))[16].adj,iVar1,0);
   }

@@ -22,7 +22,7 @@ void register_menu_item_and_copy_data(int param_1,int param_2)
   int iVar3;
   
   piVar1 = (int *)menu_item_register(param_2,0x3130013);
-  copy_virtual_result_to_buffer_10493ea4(frame_.auStack_14,piVar1);
+  gui_text_get_metrics(frame_.auStack_14,piVar1);
   iVar3 = 8;
   do {
     iVar2 = iVar3 + -4;

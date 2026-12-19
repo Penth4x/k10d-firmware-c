@@ -8,7 +8,7 @@
  *   The function initializes a header in param_1, then calls app_obj_factory ~90 times with
  *   IDs in the 0x2030000 range to create child objects. It links these objects using
  *   iterate_and_remove_list_entry (parent-child) and
- *   invoke_virtual_then_call_helper_10494188/graph_link_nextprev (pairwise configuration),
+ *   gui_item_add_sub_item/graph_link_nextprev (pairwise configuration),
  *   and sets specific states via call_helper_and_set_flag_104b7726. Finally, it attaches
  *   the root object to param_1 and invokes virtual methods on several top-level nodes.
  * @end */
@@ -323,46 +323,46 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   iterate_and_remove_list_entry(pvVar13,pvVar94,pvVar104,pvVar105);
   iterate_and_remove_list_entry(pvVar13,pvVar95,pvVar104,pvVar105);
   iterate_and_remove_list_entry(pvVar13,pvVar96,pvVar104,pvVar105);
-  invoke_virtual_then_call_helper_10494188((int)pvVar23, iVar53);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar54);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar55);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar56);
-  invoke_virtual_then_call_helper_10494188((int)pvVar35, pvVar61);
-  invoke_virtual_then_call_helper_10494188((int)pvVar36, pvVar62);
-  invoke_virtual_then_call_helper_10494188((int)pvVar37, pvVar63);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, iVar57);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, iVar58);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, iVar59);
-  invoke_virtual_then_call_helper_10494188((int)pvVar23, pvVar64);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, pvVar65);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, pvVar66);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, pvVar67);
-  invoke_virtual_then_call_helper_10494188((int)pvVar30, pvVar68);
-  invoke_virtual_then_call_helper_10494188((int)pvVar35, pvVar69);
-  invoke_virtual_then_call_helper_10494188((int)pvVar36, pvVar70);
-  invoke_virtual_then_call_helper_10494188((int)pvVar37, pvVar71);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, pvVar72);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, pvVar73);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, pvVar74);
-  invoke_virtual_then_call_helper_10494188((int)pvVar32, pvVar75);
-  invoke_virtual_then_call_helper_10494188((int)pvVar43, iVar76);
-  invoke_virtual_then_call_helper_10494188((int)pvVar44, iVar77);
-  invoke_virtual_then_call_helper_10494188((int)pvVar45, iVar78);
-  invoke_virtual_then_call_helper_10494188((int)pvVar23, iVar79);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar80);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar81);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar82);
-  invoke_virtual_then_call_helper_10494188((int)pvVar30, iVar83);
-  invoke_virtual_then_call_helper_10494188((int)pvVar35, iVar84);
-  invoke_virtual_then_call_helper_10494188((int)pvVar36, iVar85);
-  invoke_virtual_then_call_helper_10494188((int)pvVar37, iVar86);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, iVar87);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, iVar88);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, iVar89);
-  invoke_virtual_then_call_helper_10494188((int)pvVar32, iVar90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar43, iVar91);
-  invoke_virtual_then_call_helper_10494188((int)pvVar44, iVar92);
-  invoke_virtual_then_call_helper_10494188((int)pvVar45, iVar93);
+  gui_item_add_sub_item((int)pvVar23, iVar53);
+  gui_item_add_sub_item((int)pvVar24, iVar54);
+  gui_item_add_sub_item((int)pvVar25, iVar55);
+  gui_item_add_sub_item((int)pvVar26, iVar56);
+  gui_item_add_sub_item((int)pvVar35, pvVar61);
+  gui_item_add_sub_item((int)pvVar36, pvVar62);
+  gui_item_add_sub_item((int)pvVar37, pvVar63);
+  gui_item_add_sub_item((int)pvVar27, iVar57);
+  gui_item_add_sub_item((int)pvVar28, iVar58);
+  gui_item_add_sub_item((int)pvVar29, iVar59);
+  gui_item_add_sub_item((int)pvVar23, pvVar64);
+  gui_item_add_sub_item((int)pvVar24, pvVar65);
+  gui_item_add_sub_item((int)pvVar25, pvVar66);
+  gui_item_add_sub_item((int)pvVar26, pvVar67);
+  gui_item_add_sub_item((int)pvVar30, pvVar68);
+  gui_item_add_sub_item((int)pvVar35, pvVar69);
+  gui_item_add_sub_item((int)pvVar36, pvVar70);
+  gui_item_add_sub_item((int)pvVar37, pvVar71);
+  gui_item_add_sub_item((int)pvVar27, pvVar72);
+  gui_item_add_sub_item((int)pvVar28, pvVar73);
+  gui_item_add_sub_item((int)pvVar29, pvVar74);
+  gui_item_add_sub_item((int)pvVar32, pvVar75);
+  gui_item_add_sub_item((int)pvVar43, iVar76);
+  gui_item_add_sub_item((int)pvVar44, iVar77);
+  gui_item_add_sub_item((int)pvVar45, iVar78);
+  gui_item_add_sub_item((int)pvVar23, iVar79);
+  gui_item_add_sub_item((int)pvVar24, iVar80);
+  gui_item_add_sub_item((int)pvVar25, iVar81);
+  gui_item_add_sub_item((int)pvVar26, iVar82);
+  gui_item_add_sub_item((int)pvVar30, iVar83);
+  gui_item_add_sub_item((int)pvVar35, iVar84);
+  gui_item_add_sub_item((int)pvVar36, iVar85);
+  gui_item_add_sub_item((int)pvVar37, iVar86);
+  gui_item_add_sub_item((int)pvVar27, iVar87);
+  gui_item_add_sub_item((int)pvVar28, iVar88);
+  gui_item_add_sub_item((int)pvVar29, iVar89);
+  gui_item_add_sub_item((int)pvVar32, iVar90);
+  gui_item_add_sub_item((int)pvVar43, iVar91);
+  gui_item_add_sub_item((int)pvVar44, iVar92);
+  gui_item_add_sub_item((int)pvVar45, iVar93);
   graph_link_nextprev((int)pvVar23,(int)pvVar24,0xf,pvVar105);
   graph_link_nextprev((int)pvVar23,(int)pvVar24,0xe,pvVar105);
   graph_link_nextprev((int)pvVar23,(int)pvVar32,0x10,pvVar105);

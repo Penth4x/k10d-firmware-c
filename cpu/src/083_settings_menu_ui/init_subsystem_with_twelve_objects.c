@@ -9,7 +9,7 @@
  *   to allocate or retrieve child objects. It configures some of these objects via
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, and links
  *   pairs of them using write_field_at_offset_0x48 and
- *   invoke_virtual_then_call_helper_10494188. Finally, it registers all created objects
+ *   gui_item_add_sub_item. Finally, it registers all created objects
  *   with a parent object (pvVar16) via iterate_and_remove_list_entry and establishes
  *   bidirectional links between two specific objects using graph_link_nextprev.
  * @end */
@@ -62,13 +62,13 @@ void init_subsystem_with_twelve_objects(cls_10597680 *param_1,uint32_t param_2,v
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x194000e,(void *)(0),(void *)(0));
   write_field_at_offset_0x48(pvVar13,uVar12);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1940010,(void *)0x38,(void *)0x120);
-  invoke_virtual_then_call_helper_10494188((int)pvVar13, iVar14);
+  gui_item_add_sub_item((int)pvVar13, iVar14);
   uVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1940012,(void *)0x38,(void *)0x150));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar12),(uint16_t)(0x210),(uint16_t)(1));
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1940011,(void *)(0),(void *)(0));
   write_field_at_offset_0x48(pvVar15,uVar12);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1940013,(void *)0x38,(void *)0x150);
-  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar14);
+  gui_item_add_sub_item((int)pvVar15, iVar14);
   pvVar17 = (void *)0x0;
   pvVar18 = (void *)0x0;
   pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1940014,0x0,0x0);

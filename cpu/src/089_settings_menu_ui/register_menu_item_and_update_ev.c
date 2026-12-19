@@ -9,7 +9,7 @@
  *   0x18f005d, it calls set_level_state_and_notify and compute_ev_offset_and_dispatch. It
  *   then retrieves a pointer via menu_item_register, calculates two values from a lookup
  *   table at 0x8001cca0 using a byte at offset 0x22, and calls a virtual method (slot 0xf4)
- *   with these values. It calls forward_two_args_to_helper_10493bf8 and another virtual
+ *   with these values. It calls gui_component_set_drawable_flag and another virtual
  *   method (slot 0x0c). Finally, if the ID is 0x18f0066 or 0x18f0067, it sets a flag at
  *   offset 0x24 and calls compute_ev_offset_and_dispatch again.
  * @end */
@@ -36,7 +36,7 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
     pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
     pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-    forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
+    gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
     iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
@@ -51,7 +51,7 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
       pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
       sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
       pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-      forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
+      gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(1));
       (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
       iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
@@ -63,7 +63,7 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
   pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
   sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
   pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-  forward_two_args_to_helper_10493bf8((int *)(iVar5),(uint8_t)(1));
+  gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(1));
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   if (param_1->field_0x18 == 0x18f0066) {
     param_1->field_0x24 = 0;

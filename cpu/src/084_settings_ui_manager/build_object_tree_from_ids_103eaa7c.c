@@ -7,7 +7,7 @@
  * summary:
  *   The function calls app_obj_factory repeatedly with sequential IDs (0x1ad0001-0x1ad001b)
  *   to instantiate objects, passing offsets and sizes. It then uses
- *   invoke_virtual_then_call_helper_10494188 and graph_link_nextprev to establish
+ *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, and finally registers the root object (pvVar26)
  *   with the parent via set_object_field_at_offset_0x10. The pattern of creating many
  *   objects and linking them suggests a generic tree or graph construction, but the
@@ -73,25 +73,25 @@ void build_object_tree_from_ids_103eaa7c(cls_105978d4 *param_1,uint32_t param_2,
   pvVar21 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0018,(void *)0x188,(void *)0xc0);
   pvVar22 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad000c,(void *)0x38,(void *)0x60);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad000d,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar22, iVar23);
+  gui_item_add_sub_item((int)pvVar22, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad000e,(void *)0x20,(void *)0x138);
-  invoke_virtual_then_call_helper_10494188((int)pvVar22, iVar23);
+  gui_item_add_sub_item((int)pvVar22, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad000f,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar22, iVar23);
+  gui_item_add_sub_item((int)pvVar22, iVar23);
   pvVar24 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0010,(void *)0x38,(void *)0x90);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0011,(void *)0x20,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar23);
+  gui_item_add_sub_item((int)pvVar24, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0012,(void *)0x20,(void *)0x138);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar23);
+  gui_item_add_sub_item((int)pvVar24, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0013,(void *)0x20,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar23);
+  gui_item_add_sub_item((int)pvVar24, iVar23);
   pvVar25 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0014,(void *)0x38,(void *)0xc0);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0015,(void *)0x20,(void *)0xc0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar23);
+  gui_item_add_sub_item((int)pvVar25, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0016,(void *)0x20,(void *)0x138);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar23);
+  gui_item_add_sub_item((int)pvVar25, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad0017,(void *)0x20,(void *)0xc0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar23);
+  gui_item_add_sub_item((int)pvVar25, iVar23);
   pvVar27 = (void *)0x0;
   pvVar28 = (void *)0x0;
   pvVar26 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ad001b,0x0,0x0);

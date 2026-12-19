@@ -15,7 +15,7 @@ int cls_105b49ec_new(cls_105b49ec *obj)
 {
   if ((obj != NULL) ||
      (obj = (cls_105b49ec *)heap_alloc((void *)0x10), obj != NULL)) {
-    cls_105b45e4_new((cls_105b45e4 *)obj);
+    gui_component_new((cls_105b45e4 *)obj);
     obj->field_0xc = (uint32_t)&DAT_105b49ec;
   }
   return (int)obj;

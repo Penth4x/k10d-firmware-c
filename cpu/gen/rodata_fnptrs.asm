@@ -9704,9 +9704,9 @@
 	.SECTION	FP_105b43e8, CONST, LOCATE=0x105b43e8
 	.DATA.L	_FUN_10493056
 	.SECTION	FP_105b43f0, CONST, LOCATE=0x105b43f0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b43f8, CONST, LOCATE=0x105b43f8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4400, CONST, LOCATE=0x105b4400
 	.DATA.L	_cls_105b43cc_delete
 	.SECTION	FP_105b4408, CONST, LOCATE=0x105b4408
@@ -9718,35 +9718,35 @@
 	.SECTION	FP_105b4420, CONST, LOCATE=0x105b4420
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4428, CONST, LOCATE=0x105b4428
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4430, CONST, LOCATE=0x105b4430
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4438, CONST, LOCATE=0x105b4438
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b4440, CONST, LOCATE=0x105b4440
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4448, CONST, LOCATE=0x105b4448
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b4450, CONST, LOCATE=0x105b4450
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4458, CONST, LOCATE=0x105b4458
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4460, CONST, LOCATE=0x105b4460
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4468, CONST, LOCATE=0x105b4468
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b4470, CONST, LOCATE=0x105b4470
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4478, CONST, LOCATE=0x105b4478
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4480, CONST, LOCATE=0x105b4480
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4488, CONST, LOCATE=0x105b4488
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4490, CONST, LOCATE=0x105b4490
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b4498, CONST, LOCATE=0x105b4498
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b44a0, CONST, LOCATE=0x105b44a0
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b44a8, CONST, LOCATE=0x105b44a8
@@ -9754,23 +9754,23 @@
 	.SECTION	FP_105b44b0, CONST, LOCATE=0x105b44b0
 	.DATA.L	_process_object_array_with_virtual_calls
 	.SECTION	FP_105b44d0, CONST, LOCATE=0x105b44d0
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b44d8, CONST, LOCATE=0x105b44d8
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b44e0, CONST, LOCATE=0x105b44e0
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b44e8, CONST, LOCATE=0x105b44e8
-	.DATA.L	_cls_105b44b4_delete
+	.DATA.L	_gui_container_delete
 	.SECTION	FP_105b44f0, CONST, LOCATE=0x105b44f0
-	.DATA.L	_initialize_object_and_invoke_callback
+	.DATA.L	_gui_container_on_enter
 	.SECTION	FP_105b44f8, CONST, LOCATE=0x105b44f8
-	.DATA.L	_iterate_and_dispatch_object_list
+	.DATA.L	_gui_container_draw_children
 	.SECTION	FP_105b4500, CONST, LOCATE=0x105b4500
-	.DATA.L	_iterate_object_list_and_call_virtual
+	.DATA.L	_gui_container_is_any_dirty
 	.SECTION	FP_105b4508, CONST, LOCATE=0x105b4508
-	.DATA.L	_destroy_object_list_entries
+	.DATA.L	_gui_container_on_exit
 	.SECTION	FP_105b4510, CONST, LOCATE=0x105b4510
-	.DATA.L	_invoke_virtual_method_on_range_104938a2
+	.DATA.L	_gui_container_update_children
 	.SECTION	FP_105b4518, CONST, LOCATE=0x105b4518
 	.DATA.L	_iterate_vtable_call_on_range_1049343a
 	.SECTION	FP_105b4520, CONST, LOCATE=0x105b4520
@@ -9780,45 +9780,45 @@
 	.SECTION	FP_105b4530, CONST, LOCATE=0x105b4530
 	.DATA.L	_FUN_104945f0
 	.SECTION	FP_105b4538, CONST, LOCATE=0x105b4538
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4540, CONST, LOCATE=0x105b4540
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4548, CONST, LOCATE=0x105b4548
-	.DATA.L	_call_virtual_slot_if_flag_set_104939d8
+	.DATA.L	_gui_container_get_drawable
 	.SECTION	FP_105b4550, CONST, LOCATE=0x105b4550
-	.DATA.L	_iterate_vtable_call_on_range_1049380e
+	.DATA.L	_gui_container_broadcast_slot19
 	.SECTION	FP_105b4558, CONST, LOCATE=0x105b4558
-	.DATA.L	_invoke_virtual_method_and_loop
+	.DATA.L	_gui_container_handle_input
 	.SECTION	FP_105b4560, CONST, LOCATE=0x105b4560
-	.DATA.L	_invoke_virtual_on_range_items_10493858
+	.DATA.L	_gui_container_set_children_dirty
 	.SECTION	FP_105b4568, CONST, LOCATE=0x105b4568
-	.DATA.L	_iterate_vtable_check_range
+	.DATA.L	_gui_container_check_children_dirty
 	.SECTION	FP_105b4570, CONST, LOCATE=0x105b4570
-	.DATA.L	_iterate_vtable_entries_1049373e
+	.DATA.L	_gui_container_reset_children
 	.SECTION	FP_105b4578, CONST, LOCATE=0x105b4578
 	.DATA.L	_iterate_range_and_call_virtual_1049463e
 	.SECTION	FP_105b4580, CONST, LOCATE=0x105b4580
-	.DATA.L	_iterate_and_call_virtual_method
+	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4588, CONST, LOCATE=0x105b4588
 	.DATA.L	_FUN_1049460e
 	.SECTION	FP_105b4590, CONST, LOCATE=0x105b4590
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4598, CONST, LOCATE=0x105b4598
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b45a0, CONST, LOCATE=0x105b45a0
 	.DATA.L	_FUN_104934ce
 	.SECTION	FP_105b45a8, CONST, LOCATE=0x105b45a8
-	.DATA.L	_invoke_virtual_slot_six_10493ad4
+	.DATA.L	_gui_container_blur_focused
 	.SECTION	FP_105b45b0, CONST, LOCATE=0x105b45b0
-	.DATA.L	_invoke_virtual_slot_six_10493af4
+	.DATA.L	_gui_container_focus_selected
 	.SECTION	FP_105b4600, CONST, LOCATE=0x105b4600
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4608, CONST, LOCATE=0x105b4608
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4610, CONST, LOCATE=0x105b4610
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4618, CONST, LOCATE=0x105b4618
-	.DATA.L	_cls_105b45e4_delete
+	.DATA.L	_gui_component_delete
 	.SECTION	FP_105b4620, CONST, LOCATE=0x105b4620
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b4628, CONST, LOCATE=0x105b4628
@@ -9828,49 +9828,49 @@
 	.SECTION	FP_105b4638, CONST, LOCATE=0x105b4638
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b4640, CONST, LOCATE=0x105b4640
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4648, CONST, LOCATE=0x105b4648
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4650, CONST, LOCATE=0x105b4650
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b4658, CONST, LOCATE=0x105b4658
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4660, CONST, LOCATE=0x105b4660
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b4668, CONST, LOCATE=0x105b4668
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4670, CONST, LOCATE=0x105b4670
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4678, CONST, LOCATE=0x105b4678
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4680, CONST, LOCATE=0x105b4680
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b4688, CONST, LOCATE=0x105b4688
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4690, CONST, LOCATE=0x105b4690
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4698, CONST, LOCATE=0x105b4698
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b46a0, CONST, LOCATE=0x105b46a0
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b46a8, CONST, LOCATE=0x105b46a8
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b46b0, CONST, LOCATE=0x105b46b0
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b46b8, CONST, LOCATE=0x105b46b8
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b46c0, CONST, LOCATE=0x105b46c0
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b46c8, CONST, LOCATE=0x105b46c8
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b46e8, CONST, LOCATE=0x105b46e8
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b46f0, CONST, LOCATE=0x105b46f0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b46f8, CONST, LOCATE=0x105b46f8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4700, CONST, LOCATE=0x105b4700
-	.DATA.L	_cls_105b46cc_delete
+	.DATA.L	_gui_text_component_delete
 	.SECTION	FP_105b4708, CONST, LOCATE=0x105b4708
 	.DATA.L	_empty_stub_10494758
 	.SECTION	FP_105b4710, CONST, LOCATE=0x105b4710
@@ -9880,59 +9880,59 @@
 	.SECTION	FP_105b4720, CONST, LOCATE=0x105b4720
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4728, CONST, LOCATE=0x105b4728
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4730, CONST, LOCATE=0x105b4730
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4738, CONST, LOCATE=0x105b4738
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b4740, CONST, LOCATE=0x105b4740
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4748, CONST, LOCATE=0x105b4748
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b4750, CONST, LOCATE=0x105b4750
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4758, CONST, LOCATE=0x105b4758
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4760, CONST, LOCATE=0x105b4760
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4768, CONST, LOCATE=0x105b4768
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b4770, CONST, LOCATE=0x105b4770
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4778, CONST, LOCATE=0x105b4778
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4780, CONST, LOCATE=0x105b4780
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4788, CONST, LOCATE=0x105b4788
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4790, CONST, LOCATE=0x105b4790
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b4798, CONST, LOCATE=0x105b4798
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b47a0, CONST, LOCATE=0x105b47a0
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b47a8, CONST, LOCATE=0x105b47a8
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b47b0, CONST, LOCATE=0x105b47b0
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b47d0, CONST, LOCATE=0x105b47d0
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b47d8, CONST, LOCATE=0x105b47d8
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b47e0, CONST, LOCATE=0x105b47e0
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b47e8, CONST, LOCATE=0x105b47e8
-	.DATA.L	_cls_105b47b4_delete
+	.DATA.L	_gui_focus_container_delete
 	.SECTION	FP_105b47f0, CONST, LOCATE=0x105b47f0
-	.DATA.L	_attach_object_and_invoke_slot
+	.DATA.L	_gui_focus_container_on_enter
 	.SECTION	FP_105b47f8, CONST, LOCATE=0x105b47f8
-	.DATA.L	_process_object_list_and_dispatch
+	.DATA.L	_gui_focus_container_draw_children
 	.SECTION	FP_105b4800, CONST, LOCATE=0x105b4800
-	.DATA.L	_iterate_object_list_and_call_virtual
+	.DATA.L	_gui_container_is_any_dirty
 	.SECTION	FP_105b4808, CONST, LOCATE=0x105b4808
-	.DATA.L	_deactivate_object_and_release_children
+	.DATA.L	_gui_focus_container_on_exit
 	.SECTION	FP_105b4810, CONST, LOCATE=0x105b4810
-	.DATA.L	_invoke_virtual_method_on_range_104938a2
+	.DATA.L	_gui_container_update_children
 	.SECTION	FP_105b4818, CONST, LOCATE=0x105b4818
 	.DATA.L	_iterate_vtable_call_on_range_1049343a
 	.SECTION	FP_105b4820, CONST, LOCATE=0x105b4820
@@ -9942,43 +9942,43 @@
 	.SECTION	FP_105b4830, CONST, LOCATE=0x105b4830
 	.DATA.L	_FUN_104945f0
 	.SECTION	FP_105b4838, CONST, LOCATE=0x105b4838
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4840, CONST, LOCATE=0x105b4840
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4848, CONST, LOCATE=0x105b4848
-	.DATA.L	_call_virtual_slot_if_flag_set_104939d8
+	.DATA.L	_gui_container_get_drawable
 	.SECTION	FP_105b4850, CONST, LOCATE=0x105b4850
-	.DATA.L	_iterate_vtable_call_on_range_1049380e
+	.DATA.L	_gui_container_broadcast_slot19
 	.SECTION	FP_105b4858, CONST, LOCATE=0x105b4858
-	.DATA.L	_invoke_virtual_method_and_loop
+	.DATA.L	_gui_container_handle_input
 	.SECTION	FP_105b4860, CONST, LOCATE=0x105b4860
-	.DATA.L	_invoke_virtual_on_range_items_10493858
+	.DATA.L	_gui_container_set_children_dirty
 	.SECTION	FP_105b4868, CONST, LOCATE=0x105b4868
-	.DATA.L	_iterate_vtable_check_range
+	.DATA.L	_gui_container_check_children_dirty
 	.SECTION	FP_105b4870, CONST, LOCATE=0x105b4870
-	.DATA.L	_iterate_vtable_entries_1049373e
+	.DATA.L	_gui_container_reset_children
 	.SECTION	FP_105b4878, CONST, LOCATE=0x105b4878
 	.DATA.L	_iterate_range_and_call_virtual_1049463e
 	.SECTION	FP_105b4880, CONST, LOCATE=0x105b4880
-	.DATA.L	_iterate_and_call_virtual_method
+	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4888, CONST, LOCATE=0x105b4888
 	.DATA.L	_FUN_1049460e
 	.SECTION	FP_105b4890, CONST, LOCATE=0x105b4890
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4898, CONST, LOCATE=0x105b4898
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b48a0, CONST, LOCATE=0x105b48a0
 	.DATA.L	_FUN_104934ce
 	.SECTION	FP_105b48a8, CONST, LOCATE=0x105b48a8
-	.DATA.L	_invoke_virtual_slot_six_10493ad4
+	.DATA.L	_gui_container_blur_focused
 	.SECTION	FP_105b48b0, CONST, LOCATE=0x105b48b0
-	.DATA.L	_invoke_virtual_slot_six_10493af4
+	.DATA.L	_gui_container_focus_selected
 	.SECTION	FP_105b48f8, CONST, LOCATE=0x105b48f8
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4900, CONST, LOCATE=0x105b4900
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4908, CONST, LOCATE=0x105b4908
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4910, CONST, LOCATE=0x105b4910
 	.DATA.L	_cls_105b48dc_delete
 	.SECTION	FP_105b4918, CONST, LOCATE=0x105b4918
@@ -9990,31 +9990,31 @@
 	.SECTION	FP_105b4930, CONST, LOCATE=0x105b4930
 	.DATA.L	_dispatch_object_event_and_notify
 	.SECTION	FP_105b4938, CONST, LOCATE=0x105b4938
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4940, CONST, LOCATE=0x105b4940
-	.DATA.L	_FUN_10494170
+	.DATA.L	_gui_item_set_active
 	.SECTION	FP_105b4948, CONST, LOCATE=0x105b4948
 	.DATA.L	_FUN_104945de
 	.SECTION	FP_105b4950, CONST, LOCATE=0x105b4950
-	.DATA.L	_FUN_1049417c
+	.DATA.L	_gui_item_set_focusable
 	.SECTION	FP_105b4958, CONST, LOCATE=0x105b4958
 	.DATA.L	_FUN_104945f0
 	.SECTION	FP_105b4960, CONST, LOCATE=0x105b4960
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4968, CONST, LOCATE=0x105b4968
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4970, CONST, LOCATE=0x105b4970
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4978, CONST, LOCATE=0x105b4978
 	.DATA.L	_FUN_10494608
 	.SECTION	FP_105b4980, CONST, LOCATE=0x105b4980
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4988, CONST, LOCATE=0x105b4988
 	.DATA.L	_invoke_virtual_method_on_range_10494388
 	.SECTION	FP_105b4990, CONST, LOCATE=0x105b4990
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4998, CONST, LOCATE=0x105b4998
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b49a0, CONST, LOCATE=0x105b49a0
 	.DATA.L	_iterate_range_and_call_virtual_1049463e
 	.SECTION	FP_105b49a8, CONST, LOCATE=0x105b49a8
@@ -10022,15 +10022,15 @@
 	.SECTION	FP_105b49b0, CONST, LOCATE=0x105b49b0
 	.DATA.L	_FUN_1049460e
 	.SECTION	FP_105b49b8, CONST, LOCATE=0x105b49b8
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b49c0, CONST, LOCATE=0x105b49c0
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4a08, CONST, LOCATE=0x105b4a08
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4a10, CONST, LOCATE=0x105b4a10
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4a18, CONST, LOCATE=0x105b4a18
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4a20, CONST, LOCATE=0x105b4a20
 	.DATA.L	_cls_105b49ec_delete
 	.SECTION	FP_105b4a28, CONST, LOCATE=0x105b4a28
@@ -10042,47 +10042,47 @@
 	.SECTION	FP_105b4a40, CONST, LOCATE=0x105b4a40
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4a48, CONST, LOCATE=0x105b4a48
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4a50, CONST, LOCATE=0x105b4a50
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4a58, CONST, LOCATE=0x105b4a58
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b4a60, CONST, LOCATE=0x105b4a60
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4a68, CONST, LOCATE=0x105b4a68
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b4a70, CONST, LOCATE=0x105b4a70
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4a78, CONST, LOCATE=0x105b4a78
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4a80, CONST, LOCATE=0x105b4a80
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4a88, CONST, LOCATE=0x105b4a88
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b4a90, CONST, LOCATE=0x105b4a90
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4a98, CONST, LOCATE=0x105b4a98
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4aa0, CONST, LOCATE=0x105b4aa0
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4aa8, CONST, LOCATE=0x105b4aa8
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4ab0, CONST, LOCATE=0x105b4ab0
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b4ab8, CONST, LOCATE=0x105b4ab8
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4ac0, CONST, LOCATE=0x105b4ac0
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b4ac8, CONST, LOCATE=0x105b4ac8
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4ad0, CONST, LOCATE=0x105b4ad0
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4af0, CONST, LOCATE=0x105b4af0
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4af8, CONST, LOCATE=0x105b4af8
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4b00, CONST, LOCATE=0x105b4b00
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4b08, CONST, LOCATE=0x105b4b08
 	.DATA.L	_cls_105b4ad4_delete
 	.SECTION	FP_105b4b10, CONST, LOCATE=0x105b4b10
@@ -10094,31 +10094,31 @@
 	.SECTION	FP_105b4b28, CONST, LOCATE=0x105b4b28
 	.DATA.L	_invoke_virtual_then_call_helper_104948ca
 	.SECTION	FP_105b4b30, CONST, LOCATE=0x105b4b30
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4b38, CONST, LOCATE=0x105b4b38
-	.DATA.L	_FUN_10494170
+	.DATA.L	_gui_item_set_active
 	.SECTION	FP_105b4b40, CONST, LOCATE=0x105b4b40
 	.DATA.L	_FUN_104945de
 	.SECTION	FP_105b4b48, CONST, LOCATE=0x105b4b48
-	.DATA.L	_FUN_1049417c
+	.DATA.L	_gui_item_set_focusable
 	.SECTION	FP_105b4b50, CONST, LOCATE=0x105b4b50
 	.DATA.L	_FUN_104945f0
 	.SECTION	FP_105b4b58, CONST, LOCATE=0x105b4b58
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4b60, CONST, LOCATE=0x105b4b60
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4b68, CONST, LOCATE=0x105b4b68
 	.DATA.L	_invoke_virtual_slot_if_flag_set_10494962
 	.SECTION	FP_105b4b70, CONST, LOCATE=0x105b4b70
 	.DATA.L	_FUN_10494608
 	.SECTION	FP_105b4b78, CONST, LOCATE=0x105b4b78
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4b80, CONST, LOCATE=0x105b4b80
 	.DATA.L	_dispatch_virtual_call_on_nested_object
 	.SECTION	FP_105b4b88, CONST, LOCATE=0x105b4b88
 	.DATA.L	_invoke_virtual_method_if_flag_clear_104949c6
 	.SECTION	FP_105b4b90, CONST, LOCATE=0x105b4b90
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4b98, CONST, LOCATE=0x105b4b98
 	.DATA.L	_iterate_range_and_call_virtual_1049463e
 	.SECTION	FP_105b4ba0, CONST, LOCATE=0x105b4ba0
@@ -10126,15 +10126,15 @@
 	.SECTION	FP_105b4ba8, CONST, LOCATE=0x105b4ba8
 	.DATA.L	_FUN_1049460e
 	.SECTION	FP_105b4bb0, CONST, LOCATE=0x105b4bb0
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4bb8, CONST, LOCATE=0x105b4bb8
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4bd8, CONST, LOCATE=0x105b4bd8
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4be0, CONST, LOCATE=0x105b4be0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4be8, CONST, LOCATE=0x105b4be8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4bf0, CONST, LOCATE=0x105b4bf0
 	.DATA.L	_cls_105b4bbc_delete
 	.SECTION	FP_105b4bf8, CONST, LOCATE=0x105b4bf8
@@ -10146,41 +10146,41 @@
 	.SECTION	FP_105b4c10, CONST, LOCATE=0x105b4c10
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4c18, CONST, LOCATE=0x105b4c18
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4c20, CONST, LOCATE=0x105b4c20
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4c28, CONST, LOCATE=0x105b4c28
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b4c30, CONST, LOCATE=0x105b4c30
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4c38, CONST, LOCATE=0x105b4c38
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b4c40, CONST, LOCATE=0x105b4c40
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4c48, CONST, LOCATE=0x105b4c48
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4c50, CONST, LOCATE=0x105b4c50
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4c58, CONST, LOCATE=0x105b4c58
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b4c60, CONST, LOCATE=0x105b4c60
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4c68, CONST, LOCATE=0x105b4c68
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4c70, CONST, LOCATE=0x105b4c70
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4c78, CONST, LOCATE=0x105b4c78
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4c80, CONST, LOCATE=0x105b4c80
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b4c88, CONST, LOCATE=0x105b4c88
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4c90, CONST, LOCATE=0x105b4c90
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b4c98, CONST, LOCATE=0x105b4c98
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4ca0, CONST, LOCATE=0x105b4ca0
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4ca8, CONST, LOCATE=0x105b4ca8
 	.DATA.L	_invoke_virtual_slot_5_104949f6
 	.SECTION	FP_105b4cb0, CONST, LOCATE=0x105b4cb0
@@ -10188,11 +10188,11 @@
 	.SECTION	FP_105b4cb8, CONST, LOCATE=0x105b4cb8
 	.DATA.L	_FUN_10494b72
 	.SECTION	FP_105b4cd8, CONST, LOCATE=0x105b4cd8
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4ce0, CONST, LOCATE=0x105b4ce0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4ce8, CONST, LOCATE=0x105b4ce8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4cf0, CONST, LOCATE=0x105b4cf0
 	.DATA.L	_cls_105b4cbc_delete
 	.SECTION	FP_105b4cf8, CONST, LOCATE=0x105b4cf8
@@ -10204,47 +10204,47 @@
 	.SECTION	FP_105b4d10, CONST, LOCATE=0x105b4d10
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4d18, CONST, LOCATE=0x105b4d18
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4d20, CONST, LOCATE=0x105b4d20
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4d28, CONST, LOCATE=0x105b4d28
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b4d30, CONST, LOCATE=0x105b4d30
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4d38, CONST, LOCATE=0x105b4d38
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b4d40, CONST, LOCATE=0x105b4d40
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4d48, CONST, LOCATE=0x105b4d48
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4d50, CONST, LOCATE=0x105b4d50
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4d58, CONST, LOCATE=0x105b4d58
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b4d60, CONST, LOCATE=0x105b4d60
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4d68, CONST, LOCATE=0x105b4d68
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4d70, CONST, LOCATE=0x105b4d70
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4d78, CONST, LOCATE=0x105b4d78
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4d80, CONST, LOCATE=0x105b4d80
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b4d88, CONST, LOCATE=0x105b4d88
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4d90, CONST, LOCATE=0x105b4d90
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b4d98, CONST, LOCATE=0x105b4d98
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4da0, CONST, LOCATE=0x105b4da0
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4dc8, CONST, LOCATE=0x105b4dc8
 	.DATA.L	_copy_stack_buffer_to_memory_10494fee
 	.SECTION	FP_105b4dd0, CONST, LOCATE=0x105b4dd0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4dd8, CONST, LOCATE=0x105b4dd8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4de0, CONST, LOCATE=0x105b4de0
 	.DATA.L	_cls_105b4dac_delete
 	.SECTION	FP_105b4de8, CONST, LOCATE=0x105b4de8
@@ -10266,43 +10266,43 @@
 	.SECTION	FP_105b4e28, CONST, LOCATE=0x105b4e28
 	.DATA.L	_FUN_104945f0
 	.SECTION	FP_105b4e30, CONST, LOCATE=0x105b4e30
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4e38, CONST, LOCATE=0x105b4e38
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4e40, CONST, LOCATE=0x105b4e40
-	.DATA.L	_call_virtual_slot_if_flag_set_104939d8
+	.DATA.L	_gui_container_get_drawable
 	.SECTION	FP_105b4e48, CONST, LOCATE=0x105b4e48
-	.DATA.L	_iterate_vtable_call_on_range_1049380e
+	.DATA.L	_gui_container_broadcast_slot19
 	.SECTION	FP_105b4e50, CONST, LOCATE=0x105b4e50
-	.DATA.L	_invoke_virtual_method_and_loop
+	.DATA.L	_gui_container_handle_input
 	.SECTION	FP_105b4e58, CONST, LOCATE=0x105b4e58
-	.DATA.L	_invoke_virtual_on_range_items_10493858
+	.DATA.L	_gui_container_set_children_dirty
 	.SECTION	FP_105b4e60, CONST, LOCATE=0x105b4e60
-	.DATA.L	_iterate_vtable_check_range
+	.DATA.L	_gui_container_check_children_dirty
 	.SECTION	FP_105b4e68, CONST, LOCATE=0x105b4e68
 	.DATA.L	_deactivate_object_if_flag_set
 	.SECTION	FP_105b4e70, CONST, LOCATE=0x105b4e70
 	.DATA.L	_iterate_range_and_call_virtual_1049463e
 	.SECTION	FP_105b4e78, CONST, LOCATE=0x105b4e78
-	.DATA.L	_iterate_and_call_virtual_method
+	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4e80, CONST, LOCATE=0x105b4e80
 	.DATA.L	_store_value_if_check_passes
 	.SECTION	FP_105b4e88, CONST, LOCATE=0x105b4e88
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4e90, CONST, LOCATE=0x105b4e90
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4e98, CONST, LOCATE=0x105b4e98
 	.DATA.L	_FUN_104934ce
 	.SECTION	FP_105b4ea0, CONST, LOCATE=0x105b4ea0
-	.DATA.L	_invoke_virtual_slot_six_10493ad4
+	.DATA.L	_gui_container_blur_focused
 	.SECTION	FP_105b4ea8, CONST, LOCATE=0x105b4ea8
-	.DATA.L	_invoke_virtual_slot_six_10493af4
+	.DATA.L	_gui_container_focus_selected
 	.SECTION	FP_105b4f0c, CONST, LOCATE=0x105b4f0c
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4f14, CONST, LOCATE=0x105b4f14
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b4f1c, CONST, LOCATE=0x105b4f1c
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4f24, CONST, LOCATE=0x105b4f24
 	.DATA.L	_cls_105b4ef0_delete
 	.SECTION	FP_105b4f2c, CONST, LOCATE=0x105b4f2c
@@ -10314,41 +10314,41 @@
 	.SECTION	FP_105b4f44, CONST, LOCATE=0x105b4f44
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b4f4c, CONST, LOCATE=0x105b4f4c
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4f54, CONST, LOCATE=0x105b4f54
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4f5c, CONST, LOCATE=0x105b4f5c
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b4f64, CONST, LOCATE=0x105b4f64
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4f6c, CONST, LOCATE=0x105b4f6c
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b4f74, CONST, LOCATE=0x105b4f74
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4f7c, CONST, LOCATE=0x105b4f7c
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4f84, CONST, LOCATE=0x105b4f84
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4f8c, CONST, LOCATE=0x105b4f8c
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b4f94, CONST, LOCATE=0x105b4f94
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4f9c, CONST, LOCATE=0x105b4f9c
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b4fa4, CONST, LOCATE=0x105b4fa4
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4fac, CONST, LOCATE=0x105b4fac
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4fb4, CONST, LOCATE=0x105b4fb4
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b4fbc, CONST, LOCATE=0x105b4fbc
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4fc4, CONST, LOCATE=0x105b4fc4
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b4fcc, CONST, LOCATE=0x105b4fcc
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4fd4, CONST, LOCATE=0x105b4fd4
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4fdc, CONST, LOCATE=0x105b4fdc
 	.DATA.L	_invoke_virtual_slot_5_104949f6
 	.SECTION	FP_105b4fe4, CONST, LOCATE=0x105b4fe4
@@ -10356,11 +10356,11 @@
 	.SECTION	FP_105b4fec, CONST, LOCATE=0x105b4fec
 	.DATA.L	_FUN_1049566c
 	.SECTION	FP_105b500c, CONST, LOCATE=0x105b500c
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b5014, CONST, LOCATE=0x105b5014
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b501c, CONST, LOCATE=0x105b501c
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b5024, CONST, LOCATE=0x105b5024
 	.DATA.L	_cls_105b4ff0_delete
 	.SECTION	FP_105b502c, CONST, LOCATE=0x105b502c
@@ -10372,41 +10372,41 @@
 	.SECTION	FP_105b5044, CONST, LOCATE=0x105b5044
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b504c, CONST, LOCATE=0x105b504c
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b5054, CONST, LOCATE=0x105b5054
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b505c, CONST, LOCATE=0x105b505c
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b5064, CONST, LOCATE=0x105b5064
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b506c, CONST, LOCATE=0x105b506c
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b5074, CONST, LOCATE=0x105b5074
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b507c, CONST, LOCATE=0x105b507c
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b5084, CONST, LOCATE=0x105b5084
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b508c, CONST, LOCATE=0x105b508c
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b5094, CONST, LOCATE=0x105b5094
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b509c, CONST, LOCATE=0x105b509c
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b50a4, CONST, LOCATE=0x105b50a4
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b50ac, CONST, LOCATE=0x105b50ac
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b50b4, CONST, LOCATE=0x105b50b4
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b50bc, CONST, LOCATE=0x105b50bc
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b50c4, CONST, LOCATE=0x105b50c4
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b50cc, CONST, LOCATE=0x105b50cc
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b50d4, CONST, LOCATE=0x105b50d4
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b5454, CONST, LOCATE=0x105b5454
 	.DATA.L	_FUN_104969fc
 	.SECTION	FP_105b545c, CONST, LOCATE=0x105b545c
@@ -11100,11 +11100,11 @@
 	.SECTION	FP_105b8510, CONST, LOCATE=0x105b8510
 	.DATA.L	_set_flag_at_offset_100_104b49da
 	.SECTION	FP_105b8ab8, CONST, LOCATE=0x105b8ab8
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b8ac0, CONST, LOCATE=0x105b8ac0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b8ac8, CONST, LOCATE=0x105b8ac8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b8ad0, CONST, LOCATE=0x105b8ad0
 	.DATA.L	_cls_105b8a9c_delete
 	.SECTION	FP_105b8ad8, CONST, LOCATE=0x105b8ad8
@@ -11116,47 +11116,47 @@
 	.SECTION	FP_105b8af0, CONST, LOCATE=0x105b8af0
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b8af8, CONST, LOCATE=0x105b8af8
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b8b00, CONST, LOCATE=0x105b8b00
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b8b08, CONST, LOCATE=0x105b8b08
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b8b10, CONST, LOCATE=0x105b8b10
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b8b18, CONST, LOCATE=0x105b8b18
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b8b20, CONST, LOCATE=0x105b8b20
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b8b28, CONST, LOCATE=0x105b8b28
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b8b30, CONST, LOCATE=0x105b8b30
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b8b38, CONST, LOCATE=0x105b8b38
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b8b40, CONST, LOCATE=0x105b8b40
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b8b48, CONST, LOCATE=0x105b8b48
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b8b50, CONST, LOCATE=0x105b8b50
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b8b58, CONST, LOCATE=0x105b8b58
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b8b60, CONST, LOCATE=0x105b8b60
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b8b68, CONST, LOCATE=0x105b8b68
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b8b70, CONST, LOCATE=0x105b8b70
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b8b78, CONST, LOCATE=0x105b8b78
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b8b80, CONST, LOCATE=0x105b8b80
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b8be0, CONST, LOCATE=0x105b8be0
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b8be8, CONST, LOCATE=0x105b8be8
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b8bf0, CONST, LOCATE=0x105b8bf0
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b8bf8, CONST, LOCATE=0x105b8bf8
 	.DATA.L	_cls_105b8bc4_delete
 	.SECTION	FP_105b8c00, CONST, LOCATE=0x105b8c00
@@ -11168,41 +11168,41 @@
 	.SECTION	FP_105b8c18, CONST, LOCATE=0x105b8c18
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b8c20, CONST, LOCATE=0x105b8c20
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b8c28, CONST, LOCATE=0x105b8c28
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b8c30, CONST, LOCATE=0x105b8c30
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b8c38, CONST, LOCATE=0x105b8c38
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b8c40, CONST, LOCATE=0x105b8c40
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b8c48, CONST, LOCATE=0x105b8c48
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b8c50, CONST, LOCATE=0x105b8c50
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b8c58, CONST, LOCATE=0x105b8c58
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b8c60, CONST, LOCATE=0x105b8c60
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b8c68, CONST, LOCATE=0x105b8c68
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b8c70, CONST, LOCATE=0x105b8c70
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b8c78, CONST, LOCATE=0x105b8c78
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b8c80, CONST, LOCATE=0x105b8c80
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b8c88, CONST, LOCATE=0x105b8c88
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b8c90, CONST, LOCATE=0x105b8c90
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b8c98, CONST, LOCATE=0x105b8c98
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b8ca0, CONST, LOCATE=0x105b8ca0
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b8ca8, CONST, LOCATE=0x105b8ca8
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b92a8, CONST, LOCATE=0x105b92a8
 	.DATA.L	_return_1_stub_104b7b48
 	.SECTION	FP_105b92b0, CONST, LOCATE=0x105b92b0
@@ -11256,11 +11256,11 @@
 	.SECTION	FP_105b97e0, CONST, LOCATE=0x105b97e0
 	.DATA.L	_poll_display_state_and_dispatch
 	.SECTION	FP_105b98b8, CONST, LOCATE=0x105b98b8
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b98c0, CONST, LOCATE=0x105b98c0
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b98c8, CONST, LOCATE=0x105b98c8
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b98d0, CONST, LOCATE=0x105b98d0
 	.DATA.L	_cls_105b989c_delete
 	.SECTION	FP_105b98d8, CONST, LOCATE=0x105b98d8
@@ -11272,41 +11272,41 @@
 	.SECTION	FP_105b98f0, CONST, LOCATE=0x105b98f0
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105b98f8, CONST, LOCATE=0x105b98f8
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b9900, CONST, LOCATE=0x105b9900
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b9908, CONST, LOCATE=0x105b9908
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105b9910, CONST, LOCATE=0x105b9910
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b9918, CONST, LOCATE=0x105b9918
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105b9920, CONST, LOCATE=0x105b9920
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b9928, CONST, LOCATE=0x105b9928
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b9930, CONST, LOCATE=0x105b9930
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b9938, CONST, LOCATE=0x105b9938
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105b9940, CONST, LOCATE=0x105b9940
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b9948, CONST, LOCATE=0x105b9948
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105b9950, CONST, LOCATE=0x105b9950
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b9958, CONST, LOCATE=0x105b9958
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b9960, CONST, LOCATE=0x105b9960
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105b9968, CONST, LOCATE=0x105b9968
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b9970, CONST, LOCATE=0x105b9970
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105b9978, CONST, LOCATE=0x105b9978
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b9980, CONST, LOCATE=0x105b9980
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b9988, CONST, LOCATE=0x105b9988
 	.DATA.L	_invoke_virtual_slot_5_104949f6
 	.SECTION	FP_105b9990, CONST, LOCATE=0x105b9990
@@ -11898,9 +11898,9 @@
 	.SECTION	FP_105c1388, CONST, LOCATE=0x105c1388
 	.DATA.L	_copy_stack_buffer_to_memory_104e77d6
 	.SECTION	FP_105c1390, CONST, LOCATE=0x105c1390
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105c1398, CONST, LOCATE=0x105c1398
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105c13a0, CONST, LOCATE=0x105c13a0
 	.DATA.L	_cls_105c136c_delete
 	.SECTION	FP_105c13a8, CONST, LOCATE=0x105c13a8
@@ -11912,35 +11912,35 @@
 	.SECTION	FP_105c13c0, CONST, LOCATE=0x105c13c0
 	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
 	.SECTION	FP_105c13c8, CONST, LOCATE=0x105c13c8
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105c13d0, CONST, LOCATE=0x105c13d0
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105c13d8, CONST, LOCATE=0x105c13d8
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105c13e0, CONST, LOCATE=0x105c13e0
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105c13e8, CONST, LOCATE=0x105c13e8
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105c13f0, CONST, LOCATE=0x105c13f0
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105c13f8, CONST, LOCATE=0x105c13f8
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105c1400, CONST, LOCATE=0x105c1400
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105c1408, CONST, LOCATE=0x105c1408
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105c1410, CONST, LOCATE=0x105c1410
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105c1418, CONST, LOCATE=0x105c1418
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105c1420, CONST, LOCATE=0x105c1420
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105c1428, CONST, LOCATE=0x105c1428
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105c1430, CONST, LOCATE=0x105c1430
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_105c1438, CONST, LOCATE=0x105c1438
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105c1440, CONST, LOCATE=0x105c1440
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105c1448, CONST, LOCATE=0x105c1448
@@ -13222,11 +13222,11 @@
 	.SECTION	FP_105d67c8, CONST, LOCATE=0x105d67c8
 	.DATA.L	_FUN_1051b656
 	.SECTION	FP_105d6818, CONST, LOCATE=0x105d6818
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105d6820, CONST, LOCATE=0x105d6820
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105d6828, CONST, LOCATE=0x105d6828
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105d6830, CONST, LOCATE=0x105d6830
 	.DATA.L	_cls_105d67fc_delete
 	.SECTION	FP_105d6838, CONST, LOCATE=0x105d6838
@@ -13238,41 +13238,41 @@
 	.SECTION	FP_105d6850, CONST, LOCATE=0x105d6850
 	.DATA.L	_empty_stub_1051b984
 	.SECTION	FP_105d6858, CONST, LOCATE=0x105d6858
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105d6860, CONST, LOCATE=0x105d6860
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105d6868, CONST, LOCATE=0x105d6868
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_105d6870, CONST, LOCATE=0x105d6870
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105d6878, CONST, LOCATE=0x105d6878
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_105d6880, CONST, LOCATE=0x105d6880
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105d6888, CONST, LOCATE=0x105d6888
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105d6890, CONST, LOCATE=0x105d6890
-	.DATA.L	_FUN_10493dac
+	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105d6898, CONST, LOCATE=0x105d6898
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_105d68a0, CONST, LOCATE=0x105d68a0
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105d68a8, CONST, LOCATE=0x105d68a8
-	.DATA.L	_FUN_10493db4
+	.DATA.L	_gui_component_set_dirty
 	.SECTION	FP_105d68b0, CONST, LOCATE=0x105d68b0
-	.DATA.L	_FUN_10493dba
+	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105d68b8, CONST, LOCATE=0x105d68b8
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105d68c0, CONST, LOCATE=0x105d68c0
 	.DATA.L	_call_single_helper_1051b986
 	.SECTION	FP_105d68c8, CONST, LOCATE=0x105d68c8
-	.DATA.L	_match_obj_by_field4_10493dc4
+	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105d68d0, CONST, LOCATE=0x105d68d0
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_105d68d8, CONST, LOCATE=0x105d68d8
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105d68e0, CONST, LOCATE=0x105d68e0
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105d68e8, CONST, LOCATE=0x105d68e8
 	.DATA.L	_empty_stub_1051b900
 	.SECTION	FP_105d68f0, CONST, LOCATE=0x105d68f0
@@ -13836,11 +13836,11 @@
 	.SECTION	FP_1061e4bc, CONST, LOCATE=0x1061e4bc
 	.DATA.L	_FUN_10533f4e
 	.SECTION	FP_1061e4dc, CONST, LOCATE=0x1061e4dc
-	.DATA.L	_copy_stack_bytes_to_buffer
+	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_1061e4e4, CONST, LOCATE=0x1061e4e4
-	.DATA.L	_copy_four_words_to_buffer
+	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_1061e4ec, CONST, LOCATE=0x1061e4ec
-	.DATA.L	_copy_four_words_from_buffer
+	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_1061e4f4, CONST, LOCATE=0x1061e4f4
 	.DATA.L	_cls_1061e4c0_delete
 	.SECTION	FP_1061e4fc, CONST, LOCATE=0x1061e4fc
@@ -13852,41 +13852,41 @@
 	.SECTION	FP_1061e514, CONST, LOCATE=0x1061e514
 	.DATA.L	_invoke_virtual_then_call_helper_105341d4
 	.SECTION	FP_1061e51c, CONST, LOCATE=0x1061e51c
-	.DATA.L	_empty_stub_10493d8c
+	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_1061e524, CONST, LOCATE=0x1061e524
-	.DATA.L	_empty_stub_10493d94
+	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_1061e52c, CONST, LOCATE=0x1061e52c
 	.DATA.L	_return_0_stub_104947be
 	.SECTION	FP_1061e534, CONST, LOCATE=0x1061e534
-	.DATA.L	_empty_stub_10493d96
+	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_1061e53c, CONST, LOCATE=0x1061e53c
 	.DATA.L	_return_0_stub_104947c2
 	.SECTION	FP_1061e544, CONST, LOCATE=0x1061e544
-	.DATA.L	_store_two_words_to_buffer
+	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_1061e54c, CONST, LOCATE=0x1061e54c
-	.DATA.L	_FUN_10493da6
+	.DATA.L	_gui_component_get_id
 	.SECTION	FP_1061e554, CONST, LOCATE=0x1061e554
 	.DATA.L	_invoke_virtual_slot_if_flag_set_1053426c
 	.SECTION	FP_1061e55c, CONST, LOCATE=0x1061e55c
 	.DATA.L	_empty_stub_104947c6
 	.SECTION	FP_1061e564, CONST, LOCATE=0x1061e564
-	.DATA.L	_return_0_stub_10493db0
+	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_1061e56c, CONST, LOCATE=0x1061e56c
 	.DATA.L	_invoke_virtual_method_on_nested_object_10534202
 	.SECTION	FP_1061e574, CONST, LOCATE=0x1061e574
 	.DATA.L	_invoke_virtual_method_if_flag_clear_105342ce
 	.SECTION	FP_1061e57c, CONST, LOCATE=0x1061e57c
-	.DATA.L	_empty_stub_10493dc0
+	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_1061e584, CONST, LOCATE=0x1061e584
-	.DATA.L	_empty_stub_10493dc2
+	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_1061e58c, CONST, LOCATE=0x1061e58c
 	.DATA.L	_dispatch_virtual_if_flag_clear
 	.SECTION	FP_1061e594, CONST, LOCATE=0x1061e594
 	.DATA.L	_return_0_stub_104947c8
 	.SECTION	FP_1061e59c, CONST, LOCATE=0x1061e59c
-	.DATA.L	_call_if_pointer_non_null
+	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_1061e5a4, CONST, LOCATE=0x1061e5a4
-	.DATA.L	_call_helper_if_pointer_nonzero
+	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_10621110, CONST, LOCATE=0x10621110
 	.DATA.L	_FUN_104ad10a
 	.SECTION	FP_10621118, CONST, LOCATE=0x10621118

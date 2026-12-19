@@ -6,7 +6,7 @@
  *   offset 0xac.
  * summary:
  *   Checks the byte at param_1+0xac; if it is zero, invokes activate_object_list_items and
- *   initialize_object_and_invoke_callback with the object pointer, then sets the flag to 1.
+ *   gui_container_on_enter with the object pointer, then sets the flag to 1.
  *   Acts as a guarded one-time initialization routine. The specific subsystem is not
  *   identifiable from the available callees.
  * @end */
@@ -19,7 +19,7 @@ void init_object_if_flag_clear(cls_105b4dac *param_1)
 {
   if (param_1->field_0xac == '\0') {
     activate_object_list_items((cls_105b4ad4 *)param_1);
-    initialize_object_and_invoke_callback((cls_105b44b4 *)param_1);
+    gui_container_on_enter((cls_105b44b4 *)param_1);
     param_1->field_0xac = 1;
   }
   return;

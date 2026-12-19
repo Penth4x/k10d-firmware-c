@@ -7,7 +7,7 @@
  *   The function calls app_obj_factory repeatedly with sequential IDs (0x3070000-0x307001c)
  *   and varying size parameters to instantiate numerous objects. It then uses
  *   iterate_and_remove_list_entry to add these objects to a parent structure (pvVar1) and
- *   invoke_virtual_then_call_helper_10494188/graph_link_nextprev to establish relationships
+ *   gui_item_add_sub_item/graph_link_nextprev to establish relationships
  *   between specific object groups. Finally, it attaches the constructed structure to the
  *   main object via set_object_field_at_offset_0x10.
  * @end */
@@ -100,16 +100,16 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar30,pvVar31);
   write_field_at_offset_0x48(pvVar17,uVar18);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar16);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar22);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar19);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar20);
+  gui_item_add_sub_item((int)pvVar17, iVar16);
+  gui_item_add_sub_item((int)pvVar17, iVar22);
+  gui_item_add_sub_item((int)pvVar17, iVar19);
+  gui_item_add_sub_item((int)pvVar17, iVar20);
   iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar30,pvVar31);
   write_field_at_offset_0x48(pvVar24,uVar25);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar23);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar15);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar28);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar29);
+  gui_item_add_sub_item((int)pvVar24, iVar23);
+  gui_item_add_sub_item((int)pvVar24, iVar15);
+  gui_item_add_sub_item((int)pvVar24, iVar28);
+  gui_item_add_sub_item((int)pvVar24, iVar29);
   iterate_and_remove_list_entry(pvVar1,pvVar26,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar27,pvVar30,pvVar31);
   graph_link_nextprev((int)pvVar17,(int)pvVar24,0xf,pvVar31);

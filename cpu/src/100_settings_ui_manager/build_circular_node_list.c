@@ -203,8 +203,8 @@ void build_circular_node_list(cls_1059dec8 *param_1,uint32_t param_2,void *param
   iterate_and_remove_list_entry(pvVar5,pvVar63,pvVar66,pvVar67);
   iterate_and_remove_list_entry(pvVar5,pvVar64,pvVar66,pvVar67);
   iterate_and_remove_list_entry(pvVar5,pvVar65,pvVar66,pvVar67);
-  invoke_virtual_then_call_helper_10494188((int)pvVar5, iVar7);
-  invoke_virtual_then_call_helper_10494188((int)pvVar5, iVar6);
+  gui_item_add_sub_item((int)pvVar5, iVar7);
+  gui_item_add_sub_item((int)pvVar5, iVar6);
   graph_link_nextprev((int)pvVar8,(int)pvVar9,0xd,pvVar67);
   graph_link_nextprev((int)pvVar8,(int)pvVar64,0xe,pvVar67);
   graph_link_nextprev((int)pvVar9,(int)pvVar10,0xd,pvVar67);

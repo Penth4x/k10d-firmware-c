@@ -16,7 +16,7 @@ void cls_105b49ec_delete(cls_105b49ec *param_1,uint param_2)
 {
   if (param_1 != (cls_105b49ec *)0x0) {
     param_1->field_0xc = (uint)(uint32_t *)&DAT_105b49ec/*ROM*/;
-    cls_105b45e4_delete((cls_105b45e4 *)param_1,0);
+    gui_component_delete((cls_105b45e4 *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

@@ -16,7 +16,7 @@ cls_105b44b4 * allocate_and_construct_object(uint32_t unused_desc)
     obj_ptr = (cls_105b44b4 *)0x0;
   }
   else {
-    cls_105b44b4_new(obj_ptr);
+    gui_container_new(obj_ptr);
   }
   return obj_ptr;
 }

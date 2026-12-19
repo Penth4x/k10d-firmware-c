@@ -9,7 +9,7 @@
  *   It calls iterate_range_and_call_match once, then repeatedly calls app_obj_factory with
  *   a base ID (0x1b90001) and incrementing offsets to retrieve or create sub-objects. These
  *   sub-objects are then linked or configured using
- *   invoke_virtual_then_call_helper_10494188 and iterate_and_remove_list_entry. Finally, it
+ *   gui_item_add_sub_item and iterate_and_remove_list_entry. Finally, it
  *   calls graph_link_nextprev to set up relationships and set_object_field_at_offset_0x10
  *   to finalize the initialization. The specific camera subsystem is not identifiable from
  *   the mechanical operations.
@@ -53,18 +53,18 @@ void init_object_substructures_103e91b2(cls_10597714 *param_1,uint32_t param_2,v
   pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b90011,(void *)0x38,(void *)0x90);
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b9000a,(void *)0x80,(void *)0x90);
   iVar13 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b9000b,(void *)0x20,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar12, iVar13);
+  gui_item_add_sub_item((int)pvVar12, iVar13);
   iVar13 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b90012,(void *)0x20,(void *)0x138);
-  invoke_virtual_then_call_helper_10494188((int)pvVar12, iVar13);
+  gui_item_add_sub_item((int)pvVar12, iVar13);
   iVar13 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b9000e,(void *)0x20,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar12, iVar13);
+  gui_item_add_sub_item((int)pvVar12, iVar13);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b9000f,(void *)0x80,(void *)0x60);
   iVar13 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b90010,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar13);
+  gui_item_add_sub_item((int)pvVar14, iVar13);
   iVar13 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b9000d,(void *)0x20,(void *)0x138);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar13);
+  gui_item_add_sub_item((int)pvVar14, iVar13);
   iVar13 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b90013,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar13);
+  gui_item_add_sub_item((int)pvVar14, iVar13);
   pvVar16 = (void *)0x0;
   pvVar17 = (void *)0x0;
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1b90014,0x0,0x0);

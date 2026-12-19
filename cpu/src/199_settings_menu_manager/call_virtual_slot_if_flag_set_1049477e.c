@@ -5,7 +5,7 @@
  *   Calls a virtual method on an object if a status check passes, then clears a byte at
  *   offset 9.
  * summary:
- *   The function first calls read_byte_at_offset_8 to check a condition. If the result is
+ *   The function first calls gui_component_is_visible to check a condition. If the result is
  *   non-zero, it performs a virtual call on the object pointed to by param_1. The virtual
  *   call uses the vtable pointer at param_1 + 0xc, specifically slot 0xe4/8 (slot 29),
  *   passing the object (adjusted by the this-adjustment at param_1+0xc+0xe0) and the
@@ -21,7 +21,7 @@ void call_virtual_slot_if_flag_set_1049477e(cls_105c136c *param_1)
 {
   int iVar1;
   
-  iVar1 = read_byte_at_offset_8((int)(param_1)/* B-3: stock r4 = param_1 */);
+  iVar1 = gui_component_is_visible((int)(param_1)/* B-3: stock r4 = param_1 */);
   if (iVar1 != 0) {
     (((vtbl_entry*)(param_1->field_0xc))[28].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0xc))[28].adj,1);

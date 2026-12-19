@@ -148,10 +148,10 @@ void instantiate_object_array_and_link(cls_10558c04 *param_1,uint32_t param_2,vo
   iVar55 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3060036,(void *)0x50,(void *)0x150);
   write_field_at_offset_0x48(pvVar49,uVar48);
   write_field_at_offset_0x48(pvVar53,uVar52);
-  invoke_virtual_then_call_helper_10494188((int)pvVar49, iVar50);
-  invoke_virtual_then_call_helper_10494188((int)pvVar53, iVar54);
-  invoke_virtual_then_call_helper_10494188((int)pvVar49, iVar55);
-  invoke_virtual_then_call_helper_10494188((int)pvVar53, iVar51);
+  gui_item_add_sub_item((int)pvVar49, iVar50);
+  gui_item_add_sub_item((int)pvVar53, iVar54);
+  gui_item_add_sub_item((int)pvVar49, iVar55);
+  gui_item_add_sub_item((int)pvVar53, iVar51);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar56,pvVar57);
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar56,pvVar57);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar56,pvVar57);

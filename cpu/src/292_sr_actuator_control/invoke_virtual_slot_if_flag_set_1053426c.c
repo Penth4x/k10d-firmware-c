@@ -11,7 +11,7 @@ void invoke_virtual_slot_if_flag_set_1053426c(cls_1061e4c0 *param_1)
 {
   int iVar1;
   
-  iVar1 = FUN_10493dac((uint32_t *)param_1);
+  iVar1 = gui_component_get_drawable((uint32_t *)param_1);
   if ((iVar1 == 0) && (iVar1 = param_1->field_0x10, iVar1 != 0)) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
   }

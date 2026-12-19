@@ -9,7 +9,7 @@
  *   get_or_init_static_buffer_10495746. It allocates numerous objects of varying sizes
  *   (0x18 to 0x204) using app_obj_factory, passing specific offsets and sizes. It then
  *   links these objects into a parent-child tree using iterate_and_remove_list_entry and
- *   configures their properties or connections via invoke_virtual_then_call_helper_10494188
+ *   configures their properties or connections via gui_item_add_sub_item
  *   and graph_link_nextprev. Finally, it stores the root object pointer at param_1+8 using
  *   set_object_field_at_offset_0x10.
  * @end */
@@ -221,36 +221,36 @@ void init_object_hierarchy_from_pool(cls_10566478 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar17,pvVar68,pvVar74,pvVar75);
   iterate_and_remove_list_entry(pvVar17,pvVar70,pvVar74,pvVar75);
   iterate_and_remove_list_entry(pvVar17,pvVar71,pvVar74,pvVar75);
-  invoke_virtual_then_call_helper_10494188((int)pvVar23, iVar38);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar39);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar40);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar41);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, iVar42);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, iVar43);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, iVar44);
-  invoke_virtual_then_call_helper_10494188((int)pvVar30, iVar45);
-  invoke_virtual_then_call_helper_10494188((int)pvVar31, iVar46);
-  invoke_virtual_then_call_helper_10494188((int)pvVar32, iVar47);
-  invoke_virtual_then_call_helper_10494188((int)pvVar33, iVar48);
-  invoke_virtual_then_call_helper_10494188((int)pvVar34, iVar49);
-  invoke_virtual_then_call_helper_10494188((int)pvVar35, iVar50);
-  invoke_virtual_then_call_helper_10494188((int)pvVar36, iVar51);
-  invoke_virtual_then_call_helper_10494188((int)pvVar37, iVar52);
-  invoke_virtual_then_call_helper_10494188((int)pvVar23, iVar53);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar54);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar55);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar56);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, iVar57);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, iVar58);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, iVar59);
-  invoke_virtual_then_call_helper_10494188((int)pvVar30, iVar60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar31, iVar61);
-  invoke_virtual_then_call_helper_10494188((int)pvVar32, iVar62);
-  invoke_virtual_then_call_helper_10494188((int)pvVar33, iVar63);
-  invoke_virtual_then_call_helper_10494188((int)pvVar34, iVar64);
-  invoke_virtual_then_call_helper_10494188((int)pvVar35, iVar65);
-  invoke_virtual_then_call_helper_10494188((int)pvVar36, iVar66);
-  invoke_virtual_then_call_helper_10494188((int)pvVar37, iVar67);
+  gui_item_add_sub_item((int)pvVar23, iVar38);
+  gui_item_add_sub_item((int)pvVar24, iVar39);
+  gui_item_add_sub_item((int)pvVar25, iVar40);
+  gui_item_add_sub_item((int)pvVar26, iVar41);
+  gui_item_add_sub_item((int)pvVar27, iVar42);
+  gui_item_add_sub_item((int)pvVar28, iVar43);
+  gui_item_add_sub_item((int)pvVar29, iVar44);
+  gui_item_add_sub_item((int)pvVar30, iVar45);
+  gui_item_add_sub_item((int)pvVar31, iVar46);
+  gui_item_add_sub_item((int)pvVar32, iVar47);
+  gui_item_add_sub_item((int)pvVar33, iVar48);
+  gui_item_add_sub_item((int)pvVar34, iVar49);
+  gui_item_add_sub_item((int)pvVar35, iVar50);
+  gui_item_add_sub_item((int)pvVar36, iVar51);
+  gui_item_add_sub_item((int)pvVar37, iVar52);
+  gui_item_add_sub_item((int)pvVar23, iVar53);
+  gui_item_add_sub_item((int)pvVar24, iVar54);
+  gui_item_add_sub_item((int)pvVar25, iVar55);
+  gui_item_add_sub_item((int)pvVar26, iVar56);
+  gui_item_add_sub_item((int)pvVar27, iVar57);
+  gui_item_add_sub_item((int)pvVar28, iVar58);
+  gui_item_add_sub_item((int)pvVar29, iVar59);
+  gui_item_add_sub_item((int)pvVar30, iVar60);
+  gui_item_add_sub_item((int)pvVar31, iVar61);
+  gui_item_add_sub_item((int)pvVar32, iVar62);
+  gui_item_add_sub_item((int)pvVar33, iVar63);
+  gui_item_add_sub_item((int)pvVar34, iVar64);
+  gui_item_add_sub_item((int)pvVar35, iVar65);
+  gui_item_add_sub_item((int)pvVar36, iVar66);
+  gui_item_add_sub_item((int)pvVar37, iVar67);
   graph_link_nextprev((int)pvVar23,(int)pvVar24,0xd,pvVar75);
   graph_link_nextprev((int)pvVar23,(int)pvVar24,0xf,pvVar75);
   graph_link_nextprev((int)pvVar23,(int)pvVar28,0xe,pvVar75);

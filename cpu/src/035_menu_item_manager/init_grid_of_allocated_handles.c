@@ -9,7 +9,7 @@
  *   into a struct at param_1. It then iterates 9 times to allocate handles via
  *   app_obj_factory, calculating x/y positions based on the grid layout. It links these
  *   handles using write_field_at_offset_0x10 and write_field_at_offset_0x48, and configures
- *   additional properties via invoke_virtual_then_call_helper_10494188 and
+ *   additional properties via gui_item_add_sub_item and
  *   graph_link_nextprev. Finally, it registers the handles with a parent object using
  *   iterate_and_remove_list_entry and calls set_object_field_at_offset_0x10 to finalize the
  *   setup.
@@ -279,8 +279,8 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   if (0 < (int)param_1->field_0x88) {
     do {
       iVar18 = *(int *)(puVar17 + -0x24);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar17 + -0xfc), (void *)(iVar18));
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar17 + -0x48), (void *)(iVar18));
+      gui_item_add_sub_item(*(int *)(puVar17 + -0xfc), (void *)(iVar18));
+      gui_item_add_sub_item(*(int *)(puVar17 + -0x48), (void *)(iVar18));
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x88);

@@ -268,8 +268,8 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   if (0 < (int)param_1->field_0x6c) {
     do {
       iVar18 = *(int *)(puVar17 + -0x10);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar17 + -0x70), (void *)(iVar18));
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar17 + -0x20), (void *)(iVar18));
+      gui_item_add_sub_item(*(int *)(puVar17 + -0x70), (void *)(iVar18));
+      gui_item_add_sub_item(*(int *)(puVar17 + -0x20), (void *)(iVar18));
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x6c);

@@ -6,7 +6,7 @@
  *   zero.
  * summary:
  *   The function checks if the byte at param_1+4 is non-zero. If it is, it calls
- *   menu_item_register with param_1+8 as an argument, then calls read_byte_at_offset_8 and
+ *   menu_item_register with param_1+8 as an argument, then calls gui_component_is_visible and
  *   returns its result. Otherwise, it returns 0. The specific roles of the callees are
  *   unknown, so the behavior is described mechanically.
  * @end */
@@ -21,7 +21,7 @@ uint32_t register_menu_item_if_enabled_104076ae(int param_1)
   
   uVar1 = 0;
   if (*(char *)(param_1 + 4) != '\0') {
-    uVar1 = read_byte_at_offset_8((uint32_t)menu_item_register(param_1 + 8,0x2070005));
+    uVar1 = gui_component_is_visible((uint32_t)menu_item_register(param_1 + 8,0x2070005));
   }
   return uVar1;
 }

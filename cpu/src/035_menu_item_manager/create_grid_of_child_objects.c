@@ -291,8 +291,8 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   if (0 < (int)param_1->field_0xa8) {
     do {
       iVar20 = *(int *)(puVar19 + -0x40);
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar19 + -0x1c0), (void *)(iVar20));
-      invoke_virtual_then_call_helper_10494188(*(int *)(puVar19 + -0x80), (void *)(iVar20));
+      gui_item_add_sub_item(*(int *)(puVar19 + -0x1c0), (void *)(iVar20));
+      gui_item_add_sub_item(*(int *)(puVar19 + -0x80), (void *)(iVar20));
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);

@@ -6,7 +6,7 @@
  * summary:
  *   The function calls iterate_range_and_call_match to initialize a context, then invokes
  *   app_obj_factory 14 times with distinct IDs (0x18a0001-0x18a0012) to create sub-objects.
- *   It calls invoke_virtual_then_call_helper_10494188 on two of the results, then registers
+ *   It calls gui_item_add_sub_item on two of the results, then registers
  *   all 14 sub-objects into a container (pvVar16) using iterate_and_remove_list_entry.
  *   Finally, it links the container to the parent object via
  *   set_object_field_at_offset_0x10. This appears to be a virtual method (slot 5) of
@@ -50,7 +50,7 @@ void register_fourteen_subobjects(cls_10595f08 *param_1,uint32_t param_2,void *p
   pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a0009,(void *)0x80,(void *)0x198);
   pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000c,(void *)0x38,(void *)0x18);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000d,(void *)0x20,(void *)0x18);
-  invoke_virtual_then_call_helper_10494188((int)pvVar10, iVar11);
+  gui_item_add_sub_item((int)pvVar10, iVar11);
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000e,(void *)0x1b8,(void *)0x18);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a000f,(void *)0x200,(void *)0x18);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18a0010,(void *)0x1a0,(void *)0x18);

@@ -6,7 +6,7 @@
  * summary:
  *   The function calls app_obj_factory with a pointer from param_1+0x20, param_3, and two
  *   computed offsets based on param_4 and param_5. It then passes the result to
- *   invoke_virtual_then_call_helper_10494188 along with param_2, likely storing the
+ *   gui_item_add_sub_item along with param_2, likely storing the
  *   allocated pointer. The return value is the pointer obtained from the first call.
  * @end */
 #include "frv_intrinsics.h"
@@ -20,6 +20,6 @@ int allocate_and_store_buffer(int param_1,int param_2,void *param_3,short param_
   
   iVar1 = (int)app_obj_factory(*(void **)(param_1 + 0x20),param_3,(char *)((param_4 + -1) * 0x18 + 0x20),
                        (char *)((param_5 + -1) * 0x18 + 0x18));
-  invoke_virtual_then_call_helper_10494188(param_2, (void *)(iVar1));
+  gui_item_add_sub_item(param_2, (void *)(iVar1));
   return iVar1;
 }

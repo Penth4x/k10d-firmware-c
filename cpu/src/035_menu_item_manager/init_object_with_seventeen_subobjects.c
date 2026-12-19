@@ -58,8 +58,8 @@ void init_object_with_seventeen_subobjects(cls_10558990 *param_1,uint32_t param_
   iVar13 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000c,(void *)0x50,(void *)0x150);
   write_field_at_offset_0x48(pvVar9,uVar8);
   write_field_at_offset_0x48(pvVar12,uVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar9, iVar10);
-  invoke_virtual_then_call_helper_10494188((int)pvVar12, iVar13);
+  gui_item_add_sub_item((int)pvVar9, iVar10);
+  gui_item_add_sub_item((int)pvVar12, iVar13);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar14,pvVar15);
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar14,pvVar15);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar14,pvVar15);

@@ -7,7 +7,7 @@
  * summary:
  *   The function calls app_obj_factory repeatedly with sequential IDs (0x10d0001-0x10d002d)
  *   to allocate memory for numerous sub-structures. It then uses
- *   iterate_and_remove_list_entry and invoke_virtual_then_call_helper_10494188 to link
+ *   iterate_and_remove_list_entry and gui_item_add_sub_item to link
  *   these sub-objects together and attach them to the parent object (param_1). Finally, it
  *   calls set_object_field_at_offset_0x10 to register the initialized structure. This
  *   appears to be a complex initialization routine for a subsystem with many components.
@@ -87,7 +87,7 @@ void init_object_substructures_103c63d8(cls_105953cc *param_1,uint32_t param_2,v
             ((int)*(short *)(*(int *)((int)pvVar24 + 0xc) + 8) + (int)pvVar24,0);
   pvVar25 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0016,(void *)0x38,(void *)0x60);
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0017,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar26);
+  gui_item_add_sub_item((int)pvVar25, iVar26);
   pvVar27 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0018,(void *)0x218,(void *)0x60);
   pvVar28 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0019,(void *)0x218,(void *)0x60);
   pvVar29 = (void *)0x248;
@@ -95,10 +95,10 @@ void init_object_substructures_103c63d8(cls_105953cc *param_1,uint32_t param_2,v
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d001a,(void *)0x248,(void *)0x60);
   iterate_and_remove_list_entry(pvVar25,pvVar27,pvVar29,puVar32);
   iterate_and_remove_list_entry(pvVar25,pvVar28,pvVar29,puVar32);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar26);
+  gui_item_add_sub_item((int)pvVar25, iVar26);
   pvVar27 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d001b,(void *)0x38,(void *)0x90);
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d001c,(void *)0x20,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, iVar26);
+  gui_item_add_sub_item((int)pvVar27, iVar26);
   pvVar28 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d001d,(void *)0x218,(void *)0x90);
   pvVar29 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d001e,(void *)0x218,(void *)0x90);
   pvVar30 = (void *)0x248;
@@ -106,10 +106,10 @@ void init_object_substructures_103c63d8(cls_105953cc *param_1,uint32_t param_2,v
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d001f,(void *)0x248,(void *)0x90);
   iterate_and_remove_list_entry(pvVar27,pvVar28,pvVar30,puVar32);
   iterate_and_remove_list_entry(pvVar27,pvVar29,pvVar30,puVar32);
-  invoke_virtual_then_call_helper_10494188((int)pvVar27, iVar26);
+  gui_item_add_sub_item((int)pvVar27, iVar26);
   pvVar28 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0020,(void *)0x38,(void *)0xc0);
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0021,(void *)0x20,(void *)0xc0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, iVar26);
+  gui_item_add_sub_item((int)pvVar28, iVar26);
   pvVar29 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0022,(void *)0x218,(void *)0xc0);
   pvVar30 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0023,(void *)0x218,(void *)0xc0);
   pvVar31 = (void *)0x248;
@@ -117,10 +117,10 @@ void init_object_substructures_103c63d8(cls_105953cc *param_1,uint32_t param_2,v
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0024,(void *)0x248,(void *)0xc0);
   iterate_and_remove_list_entry(pvVar28,pvVar29,pvVar31,pvVar33);
   iterate_and_remove_list_entry(pvVar28,pvVar30,pvVar31,pvVar33);
-  invoke_virtual_then_call_helper_10494188((int)pvVar28, iVar26);
+  gui_item_add_sub_item((int)pvVar28, iVar26);
   pvVar29 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0025,(void *)0x38,(void *)0xf0);
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0026,(void *)0x20,(void *)0xf0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, iVar26);
+  gui_item_add_sub_item((int)pvVar29, iVar26);
   pvVar30 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0027,(void *)0x218,(void *)0xf0);
   pvVar31 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0028,(void *)0x218,(void *)0xf0);
   pvVar33 = (void *)0x248;
@@ -128,12 +128,12 @@ void init_object_substructures_103c63d8(cls_105953cc *param_1,uint32_t param_2,v
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d0029,(void *)0x248,(void *)0xf0);
   iterate_and_remove_list_entry(pvVar29,pvVar30,pvVar33,pvVar34);
   iterate_and_remove_list_entry(pvVar29,pvVar31,pvVar33,pvVar34);
-  invoke_virtual_then_call_helper_10494188((int)pvVar29, iVar26);
+  gui_item_add_sub_item((int)pvVar29, iVar26);
   pvVar30 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d002a,(void *)0x20,(void *)0x120);
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d002b,(void *)0x20,(void *)0x120);
-  invoke_virtual_then_call_helper_10494188((int)pvVar30, iVar26);
+  gui_item_add_sub_item((int)pvVar30, iVar26);
   iVar26 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d002c,(void *)0x248,(void *)0x120);
-  invoke_virtual_then_call_helper_10494188((int)pvVar30, iVar26);
+  gui_item_add_sub_item((int)pvVar30, iVar26);
   pvVar33 = (void *)0x0;
   pvVar34 = (void *)0x0;
   pvVar31 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x10d002d,0x0,0x0);

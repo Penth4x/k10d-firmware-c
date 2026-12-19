@@ -95,18 +95,18 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
             ((int)*(short *)(*(int *)((int)pvVar21 + 0xc) + 8) + (int)pvVar21,0);
   pvVar22 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x192000f,(void *)0x80,(void *)0x60);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920010,(void *)0x80,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar22, iVar23);
+  gui_item_add_sub_item((int)pvVar22, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920011,(void *)0x68,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar22, iVar23);
+  gui_item_add_sub_item((int)pvVar22, iVar23);
   pvVar24 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920012,(void *)0x80,(void *)0x60);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920013,(void *)0x80,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar24, iVar23);
+  gui_item_add_sub_item((int)pvVar24, iVar23);
   pvVar25 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920014,(void *)0x80,(void *)0x90);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920015,(void *)0x80,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar25, iVar23);
+  gui_item_add_sub_item((int)pvVar25, iVar23);
   pvVar26 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920016,(void *)0x80,(void *)0xc0);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1920017,(void *)0x80,(void *)0xc0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar23);
+  gui_item_add_sub_item((int)pvVar26, iVar23);
   iVar23 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x192000a,(void *)0x80,(void *)0x198);
   pvVar27 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x192000b,(void *)0x1a0,(void *)0x198);
   (((vtbl_entry*)(*(int *)((int)pvVar27 + 0xc)))[1].fn)
@@ -125,9 +125,9 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar31,pvVar24,puVar33,puVar34);
   iterate_and_remove_list_entry(pvVar31,pvVar25,puVar33,puVar34);
   iterate_and_remove_list_entry(pvVar31,pvVar26,puVar33,puVar34);
-  invoke_virtual_then_call_helper_10494188((int)pvVar31, iVar23);
-  invoke_virtual_then_call_helper_10494188((int)pvVar31, iVar29);
-  invoke_virtual_then_call_helper_10494188((int)pvVar31, iVar30);
+  gui_item_add_sub_item((int)pvVar31, iVar23);
+  gui_item_add_sub_item((int)pvVar31, iVar29);
+  gui_item_add_sub_item((int)pvVar31, iVar30);
   graph_link_nextprev((int)pvVar24,(int)pvVar26,0x10,puVar34);
   graph_link_nextprev((int)pvVar24,(int)pvVar25,0xf,puVar34);
   graph_link_nextprev((int)pvVar25,(int)pvVar24,0x10,puVar34);

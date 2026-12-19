@@ -9,7 +9,7 @@
  *   selects one based on param_4 (defaulting to the first if param_4 is 0 or >3). It calls
  *   a virtual method (slot 2) on the selected object and two other objects (from iVar5 and
  *   iVar6) with argument 0. If param_2 is non-zero, it copies 12 bytes from param_3 to the
- *   stack, calls copy_event_payload_and_notify with the selected object and the payload,
+ *   stack, calls gui_text_set_buffer with the selected object and the payload,
  *   then calls the same virtual method on the three objects with argument 1. The specific
  *   role of the objects and the virtual method is not determinable from the provided
  *   callees.
@@ -66,7 +66,7 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
       *(uint32_t *)((int)aiStack_14 + iVar9) = *(uint32_t *)(iVar8 + (int)param_3);
       iVar9 = iVar8;
     } while (iVar8 != 0);
-    copy_event_payload_and_notify(piVar7,aiStack_14 + 1,uChan);
+    gui_text_set_buffer(piVar7,aiStack_14 + 1,uChan);
     (((vtbl_entry*)(piVar7[3]))[1].fn)((int)*(short *)(piVar7[3] + 8) + (int)piVar7,1);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,1);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);

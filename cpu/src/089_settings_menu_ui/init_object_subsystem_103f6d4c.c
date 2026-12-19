@@ -7,7 +7,7 @@
  * summary:
  *   The function calls app_obj_factory repeatedly with incrementing IDs
  *   (0x18f0001-0x18f0072) to allocate sub-objects. It then uses
- *   iterate_and_remove_list_entry and invoke_virtual_then_call_helper_10494188 to link
+ *   iterate_and_remove_list_entry and gui_item_add_sub_item to link
  *   these sub-objects into a hierarchy and invokes virtual methods on several of them.
  *   Finally, it registers the main object with set_object_field_at_offset_0x10. The
  *   specific camera subsystem is not identifiable from the mechanical operations.
@@ -134,12 +134,12 @@ void init_object_subsystem_103f6d4c(cls_10597d1c *param_1,uint32_t param_2,void 
   iVar16 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f000f,(void *)8,(void *)0xa8));
   (((vtbl_entry*)(*(int *)(iVar16 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar16 + 0xc) + 8) + iVar16,0);
   iVar17 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0010,(void *)0x20,(void *)0x48);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar15);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, (void *)(iVar16));
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar17);
+  gui_item_add_sub_item((int)pvVar14, iVar15);
+  gui_item_add_sub_item((int)pvVar14, (void *)(iVar16));
+  gui_item_add_sub_item((int)pvVar14, iVar17);
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f005d,(void *)0x74,(void *)0x18);
   iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f005c,(void *)0x20,(void *)0x138);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18, iVar15);
+  gui_item_add_sub_item((int)pvVar18, iVar15);
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0012,(void *)0x38,(void *)0x138);
   (((vtbl_entry*)(*(int *)((int)pvVar19 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar19 + 0xc) + 8) + (int)pvVar19,0);
@@ -428,8 +428,8 @@ void init_object_subsystem_103f6d4c(cls_10597d1c *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar18,pvVar87,pvVar90,pvVar91);
   iterate_and_remove_list_entry(pvVar18,pvVar88,pvVar90,pvVar91);
   iterate_and_remove_list_entry(pvVar18,pvVar89,pvVar90,pvVar91);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18, iVar15);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18, (void *)(iVar16));
+  gui_item_add_sub_item((int)pvVar18, iVar15);
+  gui_item_add_sub_item((int)pvVar18, (void *)(iVar16));
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f005b,(void *)0x80,(void *)0x100);
   (((vtbl_entry*)(*(int *)((int)pvVar19 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar19 + 0xc) + 8) + (int)pvVar19,0);
@@ -453,7 +453,7 @@ void init_object_subsystem_103f6d4c(cls_10597d1c *param_1,uint32_t param_2,void 
             ((int)*(short *)(*(int *)((int)pvVar25 + 0xc) + 8) + (int)pvVar25,0);
   pvVar26 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0064,(void *)0x38,(void *)0x168);
   iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0065,(void *)0x20,(void *)0x168);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar15);
+  gui_item_add_sub_item((int)pvVar26, iVar15);
   pvVar27 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0066,(void *)0x170,(void *)0x168);
   pvVar28 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0067,(void *)0x170,(void *)0x168);
   iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0068,(void *)0x1a0,(void *)0x168);
@@ -462,8 +462,8 @@ void init_object_subsystem_103f6d4c(cls_10597d1c *param_1,uint32_t param_2,void 
   iVar16 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18f0069,(void *)0x158,(void *)0x168));
   iterate_and_remove_list_entry(pvVar26,pvVar27,pvVar29,pvVar30);
   iterate_and_remove_list_entry(pvVar26,pvVar28,pvVar29,pvVar30);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, iVar15);
-  invoke_virtual_then_call_helper_10494188((int)pvVar26, (void *)(iVar16));
+  gui_item_add_sub_item((int)pvVar26, iVar15);
+  gui_item_add_sub_item((int)pvVar26, (void *)(iVar16));
   graph_link_nextprev((int)pvVar27,(int)pvVar28,0xd,pvVar30);
   graph_link_nextprev((int)pvVar27,(int)pvVar28,0xe,pvVar30);
   graph_link_nextprev((int)pvVar28,(int)pvVar27,0xd,pvVar30);

@@ -358,14 +358,14 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar11 = 0;
   do {
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11), (void *)(iVar14));
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11), (void *)(iVar14));
+    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_e0 + iVar11), (void *)(iVar14));
+    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_68 + iVar11), (void *)(iVar14));
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11 + 4);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11 + 4), (void *)(iVar14));
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11 + 4), (void *)(iVar14));
+    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_e0 + iVar11 + 4), (void *)(iVar14));
+    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_68 + iVar11 + 4), (void *)(iVar14));
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11 + 8);
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_e0 + iVar11 + 8), (void *)(iVar14));
-    invoke_virtual_then_call_helper_10494188(*(int *)((int)frame_.aiStack_68 + iVar11 + 8), (void *)(iVar14));
+    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_e0 + iVar11 + 8), (void *)(iVar14));
+    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_68 + iVar11 + 8), (void *)(iVar14));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1cc = frame_.iStack_1cc + -1;
   } while (-1 < frame_.iStack_1cc);

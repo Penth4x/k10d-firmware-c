@@ -9,7 +9,7 @@
  *   at offset 0x24. It calls app_obj_factory repeatedly to create sub-objects with IDs
  *   ranging from 0x3040000 to 0x304000c, specifying various offsets and sizes. It then
  *   links these sub-objects together using write_field_at_offset_0x48 and
- *   invoke_virtual_then_call_helper_10494188, and registers them with the parent using
+ *   gui_item_add_sub_item, and registers them with the parent using
  *   iterate_and_remove_list_entry. Finally, it calls set_object_field_at_offset_0x10 to
  *   complete the initialization.
  * @end */
@@ -58,8 +58,8 @@ void init_object_with_subobjects_1037b14a(cls_10558a60 *param_1,uint32_t param_2
   iVar13 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x304000c,(void *)0x50,(void *)0x150);
   write_field_at_offset_0x48(pvVar9,uVar8);
   write_field_at_offset_0x48(pvVar12,uVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar9, iVar10);
-  invoke_virtual_then_call_helper_10494188((int)pvVar12, iVar13);
+  gui_item_add_sub_item((int)pvVar9, iVar10);
+  gui_item_add_sub_item((int)pvVar12, iVar13);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar14,pvVar15);
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar14,pvVar15);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar14,pvVar15);

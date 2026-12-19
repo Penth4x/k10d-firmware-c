@@ -5,7 +5,7 @@
  *   Instantiates a hierarchy of objects via a factory and links them into a tree structure.
  * summary:
  *   The function calls app_obj_factory repeatedly with sequential IDs (0x18b0001-0x18b0030)
- *   to create numerous objects. It then uses invoke_virtual_then_call_helper_10494188,
+ *   to create numerous objects. It then uses gui_item_add_sub_item,
  *   iterate_and_remove_list_entry, and graph_link_nextprev to establish parent-child
  *   relationships and sibling links between these objects, forming a structured tree.
  *   Finally, it registers the root object with the parent via
@@ -54,17 +54,17 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0009,(void *)0x80,(void *)0x198);
   pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b000d,(void *)0x38,(void *)0x18);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b000e,(void *)0x20,(void *)0x18);
-  invoke_virtual_then_call_helper_10494188((int)pvVar10, iVar11);
+  gui_item_add_sub_item((int)pvVar10, iVar11);
   pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b000f,(void *)0x1b8,(void *)0x18);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0010,(void *)0x200,(void *)0x18);
-  invoke_virtual_then_call_helper_10494188((int)pvVar10, iVar11);
+  gui_item_add_sub_item((int)pvVar10, iVar11);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0011,(void *)0x1a0,(void *)0x18);
-  invoke_virtual_then_call_helper_10494188((int)pvVar10, iVar11);
+  gui_item_add_sub_item((int)pvVar10, iVar11);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b000c,(void *)0x110,(void *)0x48);
-  invoke_virtual_then_call_helper_10494188((int)pvVar10, iVar11);
+  gui_item_add_sub_item((int)pvVar10, iVar11);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0012,(void *)0x20,(void *)0x60);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0013,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar13, iVar11);
+  gui_item_add_sub_item((int)pvVar13, iVar11);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0015,(void *)0x1e8,(void *)0x60);
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0014,(void *)0x1e8,(void *)0x60);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0016,(void *)0x230,(void *)0x60);
@@ -73,15 +73,15 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   iVar16 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0017,(void *)0x1b8,(void *)0x60);
   iterate_and_remove_list_entry(pvVar13,pvVar14,pvVar17,puVar20);
   iterate_and_remove_list_entry(pvVar13,pvVar15,pvVar17,puVar20);
-  invoke_virtual_then_call_helper_10494188((int)pvVar13, iVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar13, iVar16);
+  gui_item_add_sub_item((int)pvVar13, iVar11);
+  gui_item_add_sub_item((int)pvVar13, iVar16);
   graph_link_nextprev((int)pvVar14,(int)pvVar15,0xd,puVar20);
   graph_link_nextprev((int)pvVar14,(int)pvVar15,0xe,puVar20);
   graph_link_nextprev((int)pvVar15,(int)pvVar14,0xd,puVar20);
   graph_link_nextprev((int)pvVar15,(int)pvVar14,0xe,puVar20);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0018,(void *)0x20,(void *)0x90);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0019,(void *)0x20,(void *)0x90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar11);
+  gui_item_add_sub_item((int)pvVar14, iVar11);
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001b,(void *)0x1e8,(void *)0x90);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001a,(void *)0x1e8,(void *)0x90);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001c,(void *)0x230,(void *)0x90);
@@ -90,15 +90,15 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   iVar16 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001d,(void *)0x1b8,(void *)0x90);
   iterate_and_remove_list_entry(pvVar14,pvVar15,pvVar18,puVar20);
   iterate_and_remove_list_entry(pvVar14,pvVar17,pvVar18,puVar20);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar14, iVar16);
+  gui_item_add_sub_item((int)pvVar14, iVar11);
+  gui_item_add_sub_item((int)pvVar14, iVar16);
   graph_link_nextprev((int)pvVar15,(int)pvVar17,0xd,puVar20);
   graph_link_nextprev((int)pvVar15,(int)pvVar17,0xe,puVar20);
   graph_link_nextprev((int)pvVar17,(int)pvVar15,0xd,puVar20);
   graph_link_nextprev((int)pvVar17,(int)pvVar15,0xe,puVar20);
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001e,(void *)0x20,(void *)0xc0);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b001f,(void *)0x20,(void *)0xc0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar11);
+  gui_item_add_sub_item((int)pvVar15, iVar11);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0021,(void *)0x1e8,(void *)0xc0);
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0020,(void *)0x1e8,(void *)0xc0);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0022,(void *)0x230,(void *)0xc0);
@@ -107,15 +107,15 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   iVar16 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0023,(void *)0x1b8,(void *)0xc0);
   iterate_and_remove_list_entry(pvVar15,pvVar17,pvVar19,pvVar21);
   iterate_and_remove_list_entry(pvVar15,pvVar18,pvVar19,pvVar21);
-  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar15, iVar16);
+  gui_item_add_sub_item((int)pvVar15, iVar11);
+  gui_item_add_sub_item((int)pvVar15, iVar16);
   graph_link_nextprev((int)pvVar17,(int)pvVar18,0xd,pvVar21);
   graph_link_nextprev((int)pvVar17,(int)pvVar18,0xe,pvVar21);
   graph_link_nextprev((int)pvVar18,(int)pvVar17,0xd,pvVar21);
   graph_link_nextprev((int)pvVar18,(int)pvVar17,0xe,pvVar21);
   pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0024,(void *)0x20,(void *)0xf0);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0025,(void *)0x20,(void *)0xf0);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar11);
+  gui_item_add_sub_item((int)pvVar17, iVar11);
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0027,(void *)0x1e8,(void *)0xf0);
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0026,(void *)0x1e8,(void *)0xf0);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0028,(void *)0x230,(void *)0xf0);
@@ -124,15 +124,15 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   iVar16 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b0029,(void *)0x1b8,(void *)0xf0);
   iterate_and_remove_list_entry(pvVar17,pvVar18,pvVar21,pvVar22);
   iterate_and_remove_list_entry(pvVar17,pvVar19,pvVar21,pvVar22);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar17, iVar16);
+  gui_item_add_sub_item((int)pvVar17, iVar11);
+  gui_item_add_sub_item((int)pvVar17, iVar16);
   graph_link_nextprev((int)pvVar18,(int)pvVar19,0xd,pvVar22);
   graph_link_nextprev((int)pvVar18,(int)pvVar19,0xe,pvVar22);
   graph_link_nextprev((int)pvVar19,(int)pvVar18,0xd,pvVar22);
   graph_link_nextprev((int)pvVar19,(int)pvVar18,0xe,pvVar22);
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b002a,(void *)0x20,(void *)0x120);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b002b,(void *)0x20,(void *)0x120);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18, iVar11);
+  gui_item_add_sub_item((int)pvVar18, iVar11);
   pvVar19 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b002d,(void *)0x1e8,(void *)0x120);
   pvVar21 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b002c,(void *)0x1e8,(void *)0x120);
   iVar11 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b002e,(void *)0x230,(void *)0x120);
@@ -141,8 +141,8 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   iVar16 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18b002f,(void *)0x1b8,(void *)0x120);
   iterate_and_remove_list_entry(pvVar18,pvVar19,pvVar22,pvVar23);
   iterate_and_remove_list_entry(pvVar18,pvVar21,pvVar22,pvVar23);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18, iVar11);
-  invoke_virtual_then_call_helper_10494188((int)pvVar18, iVar16);
+  gui_item_add_sub_item((int)pvVar18, iVar11);
+  gui_item_add_sub_item((int)pvVar18, iVar16);
   graph_link_nextprev((int)pvVar19,(int)pvVar21,0xd,pvVar23);
   graph_link_nextprev((int)pvVar19,(int)pvVar21,0xe,pvVar23);
   graph_link_nextprev((int)pvVar21,(int)pvVar19,0xd,pvVar23);

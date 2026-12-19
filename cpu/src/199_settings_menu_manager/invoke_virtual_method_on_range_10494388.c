@@ -12,7 +12,7 @@ void invoke_virtual_method_on_range_10494388(cls_105b48dc *param_1,uint32_t para
   int *piVar1;
   int iVar2;
   
-  FUN_10493db4((int)param_1, (uint8_t)param_2);
+  gui_component_set_dirty((int)param_1, (uint8_t)param_2);
   piVar1 = (int *)((uintptr_t)(param_1->field11_0x18));
   if ((uint32_t)(piVar1) != param_1->field_0x1c) {
     do {

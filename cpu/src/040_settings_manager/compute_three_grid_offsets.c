@@ -8,7 +8,7 @@
  *   The function takes a mode selector (param_8) and two indices (param_6, param_7). It
  *   calculates three distinct offsets using a stride of 0x18 (24) and calls app_obj_factory
  *   three times with these offsets and different data pointers (param_3, param_4, param_5).
- *   The results are then passed to invoke_virtual_then_call_helper_10494188 along with
+ *   The results are then passed to gui_item_add_sub_item along with
  *   param_2. The specific offsets vary depending on whether param_8 is 1, 2, or 3,
  *   suggesting a selection of different grid positions or patterns.
  * @end */
@@ -48,8 +48,8 @@ void compute_three_grid_offsets(int param_1,int param_2,void *param_3,void *para
   }
   iVar1 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_5),(void *)(intptr_t)(sVar2),(char *)(sVar3 * 0x18 + 0x18));
 LAB_1039cd2e:
-  invoke_virtual_then_call_helper_10494188(param_2, uStack_14);
-  invoke_virtual_then_call_helper_10494188(param_2, uStack_18);
-  invoke_virtual_then_call_helper_10494188(param_2, iVar1);
+  gui_item_add_sub_item(param_2, uStack_14);
+  gui_item_add_sub_item(param_2, uStack_18);
+  gui_item_add_sub_item(param_2, iVar1);
   return;
 }

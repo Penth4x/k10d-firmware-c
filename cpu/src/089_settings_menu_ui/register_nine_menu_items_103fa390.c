@@ -8,7 +8,7 @@
  *   The function calls menu_item_register on *param_1 eight times, each time performing a
  *   Cfront-style virtual call to slot 1 (offset 0xc) of the resolved object with a this-
  *   adjustment and argument 0. On the seventh iteration it also calls
- *   forward_two_args_to_helper_10493bf8 with argument 0 before the virtual call. The
+ *   gui_component_set_drawable_flag with argument 0 before the virtual call. The
  *   repeated pattern suggests a sequence of state resets or notifications on a related
  *   object, but the specific subsystem is not identifiable from the pseudocode alone.
  * @end */
@@ -35,7 +35,7 @@ void register_nine_menu_items_103fa390(cls_10597d1c *_self_p1)
   iVar1 = menu_item_register(*param_1,0x18f0063);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,0x18f005b);
-  forward_two_args_to_helper_10493bf8((int *)(iVar1),(uint8_t)(0));
+  gui_component_set_drawable_flag((int *)(iVar1),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,*(byte *)((int)param_1 + 0x22) + 0x18f0012);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);

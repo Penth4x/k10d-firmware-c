@@ -8,7 +8,7 @@
  *   with IDs in the 0x3140000 range. It configures specific child objects with
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, then links
  *   them into a chain using write_field_at_offset_0x48 and
- *   invoke_virtual_then_call_helper_10494188. Finally, it registers the chain with the
+ *   gui_item_add_sub_item. Finally, it registers the chain with the
  *   parent object via iterate_and_remove_list_entry and set_object_field_at_offset_0x10.
  * @end */
 #include "frv_intrinsics.h"
@@ -61,8 +61,8 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
 
   write_field_at_offset_0x48(child_0x3140009, child_0x3140007);
   write_field_at_offset_0x48(child_0x314000a, child_0x3140008);
-  invoke_virtual_then_call_helper_10494188((int)child_0x3140009, child_0x314000b);
-  invoke_virtual_then_call_helper_10494188((int)child_0x314000a, child_0x314000c);
+  gui_item_add_sub_item((int)child_0x3140009, child_0x314000b);
+  gui_item_add_sub_item((int)child_0x314000a, child_0x314000c);
 
   iterate_and_remove_list_entry(parent_node, child_0x3140001, link_size_lo, link_size_hi);
   iterate_and_remove_list_entry(parent_node, child_0x3140002, link_size_lo, link_size_hi);

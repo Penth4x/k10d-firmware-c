@@ -29,7 +29,7 @@ void copy_selected_8_byte_block(int param_1,int param_2,int param_3)
      && (piVar4 = piVar3, param_3 != 3)) {
     piVar4 = piVar1;
   }
-  copy_virtual_result_to_buffer_10493ea4(auStack_14,piVar4);
+  gui_text_get_metrics(auStack_14,piVar4);
   iVar6 = 8;
   do {
     iVar5 = iVar6 + -4;

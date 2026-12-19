@@ -12,7 +12,7 @@ void iterate_vtable_call_on_range_1049343a(cls_105b4dac *param_1,uint32_t param_
   int *piVar1;
   int iVar2;
   
-  FUN_10494170((int)(param_1), (uint8_t)(param_2));
+  gui_item_set_active((int)(param_1), (uint8_t)(param_2));
   piVar1 = *(int **)&param_1->field_0x48;
   if ((uint32_t)(piVar1) != param_1->field_0x4c) {
     do {

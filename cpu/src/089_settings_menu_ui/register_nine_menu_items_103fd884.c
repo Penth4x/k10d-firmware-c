@@ -8,7 +8,7 @@
  *   The function calls menu_item_register(*param_1) eight times to obtain an object
  *   pointer, then invokes virtual slot 2 (offset 0xc) on that object with a this-adjustment
  *   and argument 0. Before the seventh virtual call it also invokes
- *   forward_two_args_to_helper_10493bf8 on the object with argument 0. The pattern is a
+ *   gui_component_set_drawable_flag on the object with argument 0. The pattern is a
  *   fixed sequence of eight virtual dispatches with one auxiliary call.
  * @end */
 #include "frv_intrinsics.h"
@@ -34,7 +34,7 @@ void register_nine_menu_items_103fd884(cls_10597dcc *_self_p1)
   iVar1 = menu_item_register(*param_1,0x18e0063);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,0x18e005b);
-  forward_two_args_to_helper_10493bf8((int *)(iVar1),(uint8_t)(0));
+  gui_component_set_drawable_flag((int *)(iVar1),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,*(byte *)((int)param_1 + 0x22) + 0x18e0012);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);

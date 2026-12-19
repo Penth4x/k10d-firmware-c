@@ -16,7 +16,7 @@ int cls_105b48dc_new(cls_105b48dc *this_ptr)
 {
   if (this_ptr != 0 ||
      (this_ptr = (cls_105b48dc *)heap_alloc((void *)0x48), this_ptr != 0)) {
-    cls_105b45e4_new((cls_105b45e4 *)this_ptr);
+    gui_component_new((cls_105b45e4 *)this_ptr);
     this_ptr->field_0xc = (uint32_t)&DAT_105b48dc/*ROM*/;
     this_ptr->field_0x10 = 0;
     this_ptr->field_0x14 = 1;

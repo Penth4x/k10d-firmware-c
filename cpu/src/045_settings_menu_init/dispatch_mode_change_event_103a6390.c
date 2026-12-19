@@ -318,7 +318,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000d);
     iVar6 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar6 + 8);
-    uVar7 = read_byte_at_offset_8(param_1->field_0xa0);
+    uVar7 = gui_component_is_visible(param_1->field_0xa0);
     (((vtbl_entry*)(iVar6))[1].fn)(iVar5 + sVar1,uVar7);
     uVar10 = *(ushort *)&param_1->field_0x118;
     if ((ushort)param_1->field_0x110 < uVar10) {
@@ -331,7 +331,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000c);
     iVar8 = *(int *)(iVar6 + 0xc);
     sVar1 = *(short *)(iVar8 + 8);
-    uVar7 = read_byte_at_offset_8(param_1->field_0x9c);
+    uVar7 = gui_component_is_visible(param_1->field_0x9c);
     (((vtbl_entry*)(iVar8))[1].fn)(iVar6 + sVar1,uVar7);
     if (iVar5 < (int)(uint)(ushort)param_1->field_0x110) {
       sVar9 = param_1->field_0x110 - sVar9;
@@ -346,7 +346,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     iVar5 = menu_item_register((int)&param_1->field_0x8,0x205000b);
     iVar6 = *(int *)(iVar5 + 0xc);
     sVar1 = *(short *)(iVar6 + 8);
-    uVar7 = read_byte_at_offset_8(param_1->field_0x98);
+    uVar7 = gui_component_is_visible(param_1->field_0x98);
     (((vtbl_entry*)(iVar6))[1].fn)(iVar5 + sVar1,uVar7);
     uVar10 = param_1->field_0x11a;
     if ((ushort)param_1->field_0x112 < uVar10) {
@@ -359,7 +359,7 @@ void dispatch_mode_change_event_103a6390(cls_10565040 *param_1,int param_2,uint 
     iVar6 = menu_item_register((int)&param_1->field_0x8,0x205000a);
     iVar8 = *(int *)(iVar6 + 0xc);
     sVar1 = *(short *)(iVar8 + 8);
-    uVar7 = read_byte_at_offset_8(param_1->field_0x94);
+    uVar7 = gui_component_is_visible(param_1->field_0x94);
     (((vtbl_entry*)(iVar8))[1].fn)(iVar6 + sVar1,uVar7);
     if (iVar5 < (int)(uint)(ushort)param_1->field_0x112) {
       sVar9 = param_1->field_0x112 - sVar9;

@@ -5,7 +5,7 @@
  *   Checks a global flag, invokes a virtual method on an object, and notifies a list of
  *   registered listeners.
  * summary:
- *   The function first calls read_byte_at_offset_8 to check a condition. If true, it
+ *   The function first calls gui_component_is_visible to check a condition. If true, it
  *   performs a virtual call (slot 10) on the object pointed to by param_1+0xc. Based on the
  *   result, it may call another virtual method (slot 9) and then a third virtual method
  *   (slot 14) with an argument of 0 or 1. Finally, it iterates through a list of pointers
@@ -22,7 +22,7 @@ void dispatch_object_event_and_notify(cls_105b48dc *param_1)
   int iVar1;
   int *piVar2;
   
-  iVar1 = read_byte_at_offset_8((int)(param_1)/* B-3: stock r4 = param_1 */);
+  iVar1 = gui_component_is_visible((int)(param_1)/* B-3: stock r4 = param_1 */);
   if (iVar1 != 0) {
     iVar1 = (((vtbl_entry*)(param_1->field_0xc))[13].fn)
                       ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0xc))[13].adj);

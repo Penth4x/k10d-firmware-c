@@ -10,7 +10,7 @@
  *   then registers each created object with a parent object (derived from param_1+0x24) via
  *   iterate_and_remove_list_entry. Several objects are further configured using
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, and linked
- *   together using write_field_at_offset_0x48 and invoke_virtual_then_call_helper_10494188.
+ *   together using write_field_at_offset_0x48 and gui_item_add_sub_item.
  *   The final call set_object_field_at_offset_0x10 likely activates or finalizes the setup.
  * @end */
 #include "frv_intrinsics.h"
@@ -216,10 +216,10 @@ void create_and_register_object_set(cls_10598538 *param_1,uint32_t param_2,void 
   iVar91 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x316005a,(void *)0x50,(void *)0x150);
   write_field_at_offset_0x48(pvVar85,uVar84);
   write_field_at_offset_0x48(pvVar89,uVar88);
-  invoke_virtual_then_call_helper_10494188((int)pvVar85, iVar86);
-  invoke_virtual_then_call_helper_10494188((int)pvVar89, iVar90);
-  invoke_virtual_then_call_helper_10494188((int)pvVar85, iVar91);
-  invoke_virtual_then_call_helper_10494188((int)pvVar89, iVar87);
+  gui_item_add_sub_item((int)pvVar85, iVar86);
+  gui_item_add_sub_item((int)pvVar89, iVar90);
+  gui_item_add_sub_item((int)pvVar85, iVar91);
+  gui_item_add_sub_item((int)pvVar89, iVar87);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar92,pvVar93);
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar92,pvVar93);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar92,pvVar93);

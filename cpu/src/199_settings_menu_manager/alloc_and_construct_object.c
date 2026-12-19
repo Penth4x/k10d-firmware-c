@@ -5,7 +5,7 @@
  *   Allocates 0x68 bytes from the heap and constructs an object at that address.
  * summary:
  *   Calls heap_alloc to obtain a 0x68-byte block. If allocation succeeds, invokes
- *   cls_105b47b4_new to initialize the object in place. Returns the pointer to the
+ *   gui_focus_container_new to initialize the object in place. Returns the pointer to the
  *   allocated and constructed memory, or NULL if allocation failed.
  * @end */
 #include "frv_intrinsics.h"
@@ -22,7 +22,7 @@ cls_105b47b4 * alloc_and_construct_object(uint32_t param_x0)
     pcVar1 = (cls_105b47b4 *)0x0;
   }
   else {
-    cls_105b47b4_new(pcVar1);
+    gui_focus_container_new(pcVar1);
   }
   return pcVar1;
 }

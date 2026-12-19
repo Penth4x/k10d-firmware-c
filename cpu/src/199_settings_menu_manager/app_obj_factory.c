@@ -251,7 +251,7 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   if (tmp_c == 0) {
     console_printf(&DAT_105b5158/*ROM*/,result,arg_c,arg_d);
   }
-  write_field_at_offset_four_10493da0(tmp_c,obj_fields[5]);
+  gui_component_set_id(tmp_c,obj_fields[5]);
   if ((obj_fields[8] == 2) || (obj_fields[6] == 5)) {
     (((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].fn)
               ((int)((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].adj + (int)tmp_c,

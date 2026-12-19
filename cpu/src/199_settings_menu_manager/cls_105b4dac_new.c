@@ -20,7 +20,7 @@ int cls_105b4dac_new(cls_105b4dac *param_1,void *param_2,uint8_t param_3,uint32_
   
   if ((param_1 != (cls_105b4dac *)0x0) ||
      (param_1 = (cls_105b4dac *)heap_alloc((void *)0xb4), param_1 != (cls_105b4dac *)0x0)) {
-    cls_105b44b4_new((cls_105b44b4 *)param_1);
+    gui_container_new((cls_105b44b4 *)param_1);
     param_1->field_0xc = (uintptr_t)(&DAT_105b4dac/*ROM*/);
     param_1->field_0x7c = 0;
     iVar3 = 8;

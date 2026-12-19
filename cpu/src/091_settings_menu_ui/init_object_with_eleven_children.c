@@ -7,7 +7,7 @@
  * summary:
  *   The function calls app_obj_factory repeatedly with sequential IDs (0x1ba0001-0x1ba0011)
  *   to obtain child object pointers. It then uses iterate_and_remove_list_entry and
- *   invoke_virtual_then_call_helper_10494188 to establish relationships between these
+ *   gui_item_add_sub_item to establish relationships between these
  *   children and a parent object (pvVar13). Finally, it calls
  *   set_object_field_at_offset_0x10 to register the parent object with the first parameter.
  *   The specific subsystem is not identifiable from the mechanical object construction
@@ -51,7 +51,7 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000a,(void *)0x38,(void *)0x18);
   pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000b,(void *)0x20,(void *)0x60);
   iVar12 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000c,(void *)0x20,(void *)0x60);
-  invoke_virtual_then_call_helper_10494188((int)pvVar11, iVar12);
+  gui_item_add_sub_item((int)pvVar11, iVar12);
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000e,(void *)0x1e8,(void *)0x60);
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000d,(void *)0x1e8,(void *)0x60);
   iVar12 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba000f,(void *)0x230,(void *)0x60);
@@ -60,8 +60,8 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1ba0010,(void *)0x1b8,(void *)0x60);
   iterate_and_remove_list_entry(pvVar11,pvVar13,pvVar16,puVar17);
   iterate_and_remove_list_entry(pvVar11,pvVar14,pvVar16,puVar17);
-  invoke_virtual_then_call_helper_10494188((int)pvVar11, iVar12);
-  invoke_virtual_then_call_helper_10494188((int)pvVar11, iVar15);
+  gui_item_add_sub_item((int)pvVar11, iVar12);
+  gui_item_add_sub_item((int)pvVar11, iVar15);
   graph_link_nextprev((int)pvVar13,(int)pvVar14,0xd,puVar17);
   graph_link_nextprev((int)pvVar13,(int)pvVar14,0xe,puVar17);
   graph_link_nextprev((int)pvVar14,(int)pvVar13,0xd,puVar17);

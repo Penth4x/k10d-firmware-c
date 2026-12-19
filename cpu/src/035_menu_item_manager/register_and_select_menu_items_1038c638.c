@@ -8,7 +8,7 @@
  *   The function repeatedly calls menu_item_register to obtain object pointers and invokes
  *   virtual slot 2 (offset 0xc) on each, initially passing 0. It then selects one of these
  *   objects based on param_2 and passes 1 to its slot 2, followed by a call to
- *   forward_two_args_to_helper_10493bf8. Additional objects are selected based on param_3
+ *   gui_component_set_drawable_flag. Additional objects are selected based on param_3
  *   and param_4 to toggle their slot 2 state between 0 and 1. The specific subsystem is not
  *   identifiable from the provided callees.
  * @end */
@@ -183,7 +183,7 @@ void register_and_select_menu_items_1038c638(int param_1,uint32_t param_2,int pa
   }
   if (iVar24 != 0) {
     (((vtbl_entry*)(*(int *)(iVar24 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar24 + 0xc) + 8) + iVar24,1);
-    forward_two_args_to_helper_10493bf8((int *)(iVar24),(uint8_t)(param_5));
+    gui_component_set_drawable_flag((int *)(iVar24),(uint8_t)(param_5));
   }
   if (param_3 == 1) {
     (((vtbl_entry*)(*(int *)(iVar25 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar25 + 0xc) + 8) + iVar25,1);
