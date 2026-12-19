@@ -9,7 +9,7 @@
  *   and passes the result to compute_lens_fw_crc32. It then calls multiply_two_floats with
  *   specific constants and normalize_fixed_point_value_105448ac to compute a value. This
  *   value is used with another field read from offset 0x40 to call
- *   alloc_two_word_pair_1045c3dc, which returns a value stored via dispatch_two_word_event
+ *   alloc_two_word_pair_1045c3dc, which returns a value stored via gui_rect_set_size
  *   at offset 0x20. Finally, it sets byte offset 9 to 1.
  * @end */
 #include "frv_intrinsics.h"
@@ -30,7 +30,7 @@ void init_object_with_hash_and_flag(void *param_1,int param_2)
   iVar1 = normalize_fixed_point_value_105448ac((uint)(d2 >> 32),(uint)d2);
   uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_1 + 0x40));
   uVar2 = (uintptr_t)(alloc_two_word_pair_1045c3dc(auStack_10,iVar1,uVar2));
-  dispatch_two_word_event((uint32_t *)((int)param_1 + 0x20),(uint32_t *)(uVar2));
+  gui_rect_set_size((uint32_t *)((int)param_1 + 0x20),(uint32_t *)(uVar2));
   free_heap_if_flagged_1045c402(auStack_10,2);
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;

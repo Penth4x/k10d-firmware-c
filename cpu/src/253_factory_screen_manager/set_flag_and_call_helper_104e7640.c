@@ -5,7 +5,7 @@
  *   Calls a helper with a pointer offset by 0x30 and sets byte 9 of the object to 1.
  * summary:
  *   The function takes an object pointer in param_1 and a 16-bit value in param_2. It calls
- *   invoke_virtual_slot_5_104949f6 with a pointer to offset 0x30 of the object and the
+ *   gui_rect_set_color with a pointer to offset 0x30 of the object and the
  *   second parameter. It then sets the byte at offset 9 of the object to 1. The specific
  *   role of the object and the helper is not determinable from the provided information.
  * @end */
@@ -16,7 +16,7 @@
 void set_flag_and_call_helper_104e7640(int param_1,uint16_t param_2)
 
 {
-  invoke_virtual_slot_5_104949f6((cls_105b989c *)(param_1 + 0x30),param_2);
+  gui_rect_set_color((cls_105b989c *)(param_1 + 0x30),param_2);
   *(uint8_t *)(param_1 + 9) = 1;
   return;
 }

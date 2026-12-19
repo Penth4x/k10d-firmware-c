@@ -7,7 +7,7 @@
  * summary:
  *   Calls gui_container_find_default_focus to obtain an object pointer and stores it at offset 0x60
  *   of param_1. It then performs a virtual call through the object's vtable (slot derived
- *   from offset 0x3c) with a this-adjustment, and finally calls activate_object_list_items
+ *   from offset 0x3c) with a this-adjustment, and finally calls gui_item_on_focus_gain
  *   with param_1. The specific subsystem is not identifiable from the provided callees.
  * @end */
 #include "frv_intrinsics.h"
@@ -29,6 +29,6 @@ void gui_focus_container_on_enter(cls_105b47b4 *raw_self)
       const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
       vt[7].fn(*focused + (int)vt[7].adj);
     }
-    activate_object_list_items((cls_105b4ad4 *)raw_self);
+    gui_item_on_focus_gain((cls_105b4ad4 *)raw_self);
   }
 }

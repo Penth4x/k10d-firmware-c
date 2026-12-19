@@ -7,7 +7,7 @@
  * summary:
  *   The function initializes a struct with grid dimensions (4x4) and offsets, then iterates
  *   to create 16 child objects using app_obj_factory at computed X/Y positions. It links
- *   these objects using write_field_at_offset_0x48 and write_field_at_offset_0x10, and
+ *   these objects using gui_decorator_set_wrapped and write_field_at_offset_0x10, and
  *   attaches them to a parent object via iterate_and_remove_list_entry. The code also
  *   creates additional objects with specific sizes and links them, suggesting a structured
  *   layout of UI elements or display components.
@@ -163,7 +163,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   puVar19 = puVar18;
   if (0 < (int)param_1->field_0xa8) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar19 + -0x1c0),*(uint32_t *)(puVar19 + -0x200));
+      gui_decorator_set_wrapped(*(void **)(puVar19 + -0x1c0),*(uint32_t *)(puVar19 + -0x200));
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);
@@ -256,7 +256,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   puVar19 = puVar18;
   if (0 < (int)param_1->field_0xa8) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar19 + -0x80),*(uint32_t *)(puVar19 + -0xc0));
+      gui_decorator_set_wrapped(*(void **)(puVar19 + -0x80),*(uint32_t *)(puVar19 + -0xc0));
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);

@@ -4,7 +4,7 @@
  * purpose:
  *   Invokes a single unnamed helper function and returns.
  * summary:
- *   The function consists solely of a call to call_virtual_slot_if_flag_set_1049477e with
+ *   The function consists solely of a call to gui_leaf_render with
  *   no arguments and no local state manipulation. It acts as a thin wrapper or thunk around
  *   the callee. No camera-specific behavior or side effects are visible in this function's
  *   own code.
@@ -16,6 +16,6 @@
 void call_single_helper_1051b986(cls_105d67fc *param_1)
 
 {
-  call_virtual_slot_if_flag_set_1049477e((cls_105c136c *)param_1);
+  gui_leaf_render((cls_105c136c *)param_1);
   return;
 }

@@ -8,7 +8,7 @@
  *   The function takes a parent object (param_1) and initializes a sub-object at offset
  *   0x24. It calls app_obj_factory repeatedly with sequential IDs (0x3150000-0x3150012) to
  *   create or configure multiple sub-components, some with specific sizes (0x18, 0x48,
- *   0x198, 0x120, 0x150). It then links these components using write_field_at_offset_0x48,
+ *   0x198, 0x120, 0x150). It then links these components using gui_decorator_set_wrapped,
  *   gui_item_add_sub_item, and iterate_and_remove_list_entry, and sets
  *   up bidirectional links between two specific sub-objects (pvVar13 and pvVar17) using
  *   graph_link_nextprev. Finally, it associates the initialized structure with the parent
@@ -74,8 +74,8 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   evt_0x12_ptr = app_obj_factory((int *)queue_obj->field_0x24, (void *)0x3150012,
                                             (void *)0x50, (void *)0x150);
 
-  write_field_at_offset_0x48(evt_0x0d, evt_0x0b_ptr);
-  write_field_at_offset_0x48(evt_0x0e, evt_0x0c_ptr);
+  gui_decorator_set_wrapped(evt_0x0d, evt_0x0b_ptr);
+  gui_decorator_set_wrapped(evt_0x0e, evt_0x0c_ptr);
 
   gui_item_add_sub_item((int)evt_0x0d, evt_0x0f_ptr);
   gui_item_add_sub_item((int)evt_0x0e, evt_0x10_ptr);

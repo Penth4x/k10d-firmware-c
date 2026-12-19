@@ -9,7 +9,7 @@
  *   a global buffer located at a fixed offset (0x10 - 0x7ffe6a78). It then calls
  *   menu_item_register with param_1 to obtain an object pointer. If param_2 is 0, it
  *   directly invokes a virtual method (slot 1) on a sub-object. If param_2 is non-zero, it
- *   first calls call_helper_and_set_flag_10494b88 on the object and then invokes the same
+ *   first calls gui_box_set_fill_color on the object and then invokes the same
  *   virtual method with a second argument of 1. The specific camera subsystem is not
  *   identifiable from the provided code and callees.
  * @end */
@@ -35,7 +35,7 @@ void register_menu_item_and_update_10382a9c(cls_10558fd4 *param_1,int param_2,vo
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    call_helper_and_set_flag_10494b88(puVar1,0x8001958c);
+    gui_box_set_fill_color(puVar1,0x8001958c);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

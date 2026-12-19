@@ -8,7 +8,7 @@
  *   The function allocates 0x10 bytes from the heap and calls a constructor
  *   (cls_105d67fc_new). It then retrieves a pointer from offset 0xc of the new object and
  *   invokes a virtual method (slot 2) on it, passing a value derived from param_2 and
- *   param_3. Finally, it calls dispatch_two_word_event to initialize another part of the
+ *   param_3. Finally, it calls gui_rect_set_size to initialize another part of the
  *   object using param_4 and param_5, and returns the pointer to the allocated object.
  * @end */
 #include "frv_intrinsics.h"
@@ -36,7 +36,7 @@ int allocate_and_initialize_object(void *param_1,void *param_2,void *param_3,voi
     (((vtbl_entry*)(puVar4))[2].fn)((int)&pcVar2->field_0x0 + (int)sVar1,uVar3);
     free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
     uVar3 = alloc_two_word_pair_1045c3dc((uint32_t *)(frame_.auStack_10),(uint32_t)(param_4),(uint32_t)((uint)param_5));
-    dispatch_two_word_event((uint32_t *)(pcVar2),(uint32_t *)(uVar3));
+    gui_rect_set_size((uint32_t *)(pcVar2),(uint32_t *)(uVar3));
     free_heap_if_flagged_1045c402(frame_.auStack_10,2);
   }
   return (int)pcVar2;

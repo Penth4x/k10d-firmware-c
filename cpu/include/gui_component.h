@@ -23,6 +23,11 @@
 #define GUI_VTABLE_COMPONENT   ((uintptr_t)&DAT_105b45e4)
 #define GUI_VTABLE_TEXT        ((uintptr_t)&DAT_105b46cc)
 #define GUI_VTABLE_FOCUS       ((uintptr_t)&DAT_105b47b4)
+#define GUI_VTABLE_ITEM        ((uintptr_t)&DAT_105b48dc)
+#define GUI_VTABLE_LEAF        ((uintptr_t)&DAT_105b49ec)
+#define GUI_VTABLE_DECORATOR   ((uintptr_t)&DAT_105b4ad4)
+#define GUI_VTABLE_RECT        ((uintptr_t)&DAT_105b4bbc)
+#define GUI_VTABLE_BOX         ((uintptr_t)&DAT_105b4cbc)
 
 /* ---------------------------------------------------------------------------
  * GuiPtrVec — 0x18 bytes, matches cls_105a5c2c
@@ -64,7 +69,8 @@ typedef char _gui_comp_off_vtable_check[(offsetof(GuiComponent, vtable) == 0x0c)
 
 typedef struct GuiItem {
   GuiComponent base;            /* +0x00..+0x0f                             */
-  uint32_t     state_word;      /* +0x10: component state flags             */
+  void        *listener;        /* +0x10: listener object (vt[2]=get_default_focus_id,
+                                   vt[3]=on_focus_gain, vt[4]=on_focus_blur)     */
   uint8_t      focusable;       /* +0x14: can receive focus (init 1)        */
   uint8_t      active_state;    /* +0x15: currently active (init 1)         */
   uint8_t      _pad_16[2];     /* +0x16..+0x17                             */
@@ -73,11 +79,36 @@ typedef struct GuiItem {
 } GuiItem;
 
 typedef char _gui_item_size_check[(sizeof(GuiItem) == 0x48) ? 1 : -1];
-typedef char _gui_item_off_state_check[(offsetof(GuiItem, state_word) == 0x10) ? 1 : -1];
+typedef char _gui_item_off_listener_check[(offsetof(GuiItem, listener) == 0x10) ? 1 : -1];
 typedef char _gui_item_off_focusable_check[(offsetof(GuiItem, focusable) == 0x14) ? 1 : -1];
 typedef char _gui_item_off_active_check[(offsetof(GuiItem, active_state) == 0x15) ? 1 : -1];
 typedef char _gui_item_off_subitems_check[(offsetof(GuiItem, sub_items) == 0x18) ? 1 : -1];
 typedef char _gui_item_off_nextlinks_check[(offsetof(GuiItem, next_links) == 0x30) ? 1 : -1];
+
+/* ---------------------------------------------------------------------------
+ * GuiNextLink — 0x08 bytes (element of GuiItem.next_links array)
+ * --------------------------------------------------------------------------- */
+
+typedef struct GuiNextLink {
+  void    *target;              /* +0x00: target component                  */
+  int      key_dir;             /* +0x04: key direction for navigation      */
+} GuiNextLink;
+
+typedef char _gui_nextlink_size_check[(sizeof(GuiNextLink) == 0x08) ? 1 : -1];
+typedef char _gui_nextlink_off_target_check[(offsetof(GuiNextLink, target) == 0x00) ? 1 : -1];
+typedef char _gui_nextlink_off_keydir_check[(offsetof(GuiNextLink, key_dir) == 0x04) ? 1 : -1];
+
+/* ---------------------------------------------------------------------------
+ * GuiDecoratorItem — cls_105b4ad4, 0x4c bytes
+ * --------------------------------------------------------------------------- */
+
+typedef struct GuiDecoratorItem {
+  GuiItem        base;          /* +0x00..+0x47                             */
+  GuiComponent *wrapped;        /* +0x48: wrapped component                 */
+} GuiDecoratorItem;
+
+typedef char _gui_decorator_size_check[(sizeof(GuiDecoratorItem) == 0x4c) ? 1 : -1];
+typedef char _gui_decorator_off_wrapped_check[(offsetof(GuiDecoratorItem, wrapped) == 0x48) ? 1 : -1];
 
 /* ---------------------------------------------------------------------------
  * GuiContainer — cls_105b44b4 & cls_105b47b4, 0x68 bytes

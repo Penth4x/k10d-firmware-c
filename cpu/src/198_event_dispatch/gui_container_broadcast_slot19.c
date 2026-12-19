@@ -23,7 +23,7 @@ void gui_container_broadcast_slot19(cls_105b4dac *raw_self, uint32_t arg)
   int child_obj;
   int vtbl_ptr;
 
-  FUN_10494608((int)raw_self, arg);
+  gui_item_set_listener((int)raw_self, arg);
   child_ptr = (int *)self->children.begin;
   if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {

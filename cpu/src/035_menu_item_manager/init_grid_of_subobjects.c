@@ -9,7 +9,7 @@
  *   param_1. It then iterates based on the count (param_1+0x6c) to allocate multiple sub-
  *   objects via app_obj_factory, calculating their positions using the grid dimensions. It
  *   links these sub-objects using write_field_at_offset_0x10 and
- *   write_field_at_offset_0x48, and finally registers them with a parent object (pvVar3)
+ *   gui_decorator_set_wrapped, and finally registers them with a parent object (pvVar3)
  *   via iterate_and_remove_list_entry. The specific offset calculations and grid layout
  *   suggest a structured initialization of a collection of related objects.
  * @end */
@@ -140,7 +140,7 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x6c) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar17 + -0x70),*(uint32_t *)(puVar17 + -0x80));
+      gui_decorator_set_wrapped(*(void **)(puVar17 + -0x70),*(uint32_t *)(puVar17 + -0x80));
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x6c);
@@ -233,7 +233,7 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x6c) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar17 + -0x20),*(uint32_t *)(puVar17 + -0x30));
+      gui_decorator_set_wrapped(*(void **)(puVar17 + -0x20),*(uint32_t *)(puVar17 + -0x30));
       frame_.iStack_c4 = frame_.iStack_c4 + 1;
       puVar17 = puVar17 + 4;
     } while (frame_.iStack_c4 < (int)param_1->field_0x6c);

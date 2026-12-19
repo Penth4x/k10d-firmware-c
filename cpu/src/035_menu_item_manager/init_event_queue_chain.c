@@ -7,7 +7,7 @@
  *   The function allocates a parent object and multiple child objects using app_obj_factory
  *   with IDs in the 0x3140000 range. It configures specific child objects with
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, then links
- *   them into a chain using write_field_at_offset_0x48 and
+ *   them into a chain using gui_decorator_set_wrapped and
  *   gui_item_add_sub_item. Finally, it registers the chain with the
  *   parent object via iterate_and_remove_list_entry and set_object_field_at_offset_0x10.
  * @end */
@@ -59,8 +59,8 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
   link_size_lo = (void *)0x50;
   child_0x314000c = app_obj_factory((int *)queue_ctx->field_0x24, (void *)0x314000c, (void *)0x50, (void *)0x150);
 
-  write_field_at_offset_0x48(child_0x3140009, child_0x3140007);
-  write_field_at_offset_0x48(child_0x314000a, child_0x3140008);
+  gui_decorator_set_wrapped(child_0x3140009, child_0x3140007);
+  gui_decorator_set_wrapped(child_0x314000a, child_0x3140008);
   gui_item_add_sub_item((int)child_0x3140009, child_0x314000b);
   gui_item_add_sub_item((int)child_0x314000a, child_0x314000c);
 

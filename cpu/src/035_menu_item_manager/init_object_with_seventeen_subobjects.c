@@ -10,7 +10,7 @@
  *   sizes. Several sub-objects are further configured via call_helper_and_set_flag_104b7726
  *   and call_helper_and_set_flag_104b7744. The sub-objects are linked into the parent
  *   structure using iterate_and_remove_list_entry, and cross-references are established
- *   between specific pairs using write_field_at_offset_0x48 and graph_link_nextprev.
+ *   between specific pairs using gui_decorator_set_wrapped and graph_link_nextprev.
  *   Finally, set_object_field_at_offset_0x10 is called to finalize the initialization.
  * @end */
 #include "frv_intrinsics.h"
@@ -56,8 +56,8 @@ void init_object_with_seventeen_subobjects(cls_10558990 *param_1,uint32_t param_
   pvVar15 = (void *)0x150;
   pvVar14 = (void *)0x50;
   iVar13 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x303000c,(void *)0x50,(void *)0x150);
-  write_field_at_offset_0x48(pvVar9,uVar8);
-  write_field_at_offset_0x48(pvVar12,uVar11);
+  gui_decorator_set_wrapped(pvVar9,uVar8);
+  gui_decorator_set_wrapped(pvVar12,uVar11);
   gui_item_add_sub_item((int)pvVar9, iVar10);
   gui_item_add_sub_item((int)pvVar12, iVar13);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar14,pvVar15);

@@ -43,7 +43,7 @@ typedef uint64_t uint5, uint6, uint7;
 typedef uint32_t code();
 /* Generic 1-arg element constructor callback for C++ __vec_new (GCC -Wcast-function-type blessed generic fnptr). */
 typedef void (*vec_ctor_fn)(void);
-/* Typed vtable slot +0xf4 (dispatch_three_virtual_calls_10494a7a): args 5 & 6 are uint16_t stack params (stock lduh). */
+/* Typed vtable slot +0xf4 (gui_rect_set_bounds): args 5 & 6 are uint16_t stack params (stock lduh). */
 typedef void (*vfn_menu_rect_t)(int, uint32_t, uint32_t, uint32_t, uint16_t, uint16_t);
 /* A call site that passes fewer arguments than the callee reads: the callee sees
  * whatever the caller left in that argument register (r4..r7). Explicit in the source,

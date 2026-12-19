@@ -6,7 +6,7 @@
  *   object if present.
  * summary:
  *   Calls three unknown initialization functions (gui_container_draw_children,
- *   activate_object_list_items, gui_container_find_default_focus). Stores the result of
+ *   gui_item_on_focus_gain, gui_container_find_default_focus). Stores the result of
  *   gui_container_find_default_focus at offset 0x60 of the object. If the stored pointer is non-
  *   null and its first field is non-zero, it performs a virtual call on the object pointed
  *   to by the first field's offset 0xc. The specific camera subsystem is not identifiable
@@ -25,7 +25,7 @@ void gui_container_on_enter(cls_105b44b4 *raw_self)
   int vtbl_ptr;
 
   gui_container_draw_children(raw_self);
-  activate_object_list_items((cls_105b4ad4 *)raw_self);
+  gui_item_on_focus_gain((cls_105b4ad4 *)raw_self);
   focused = (int *)gui_container_find_default_focus((int)raw_self);
   self->focused_item = (GuiComponent **)focused;
   if ((focused != (int *)0x0) && (focused_obj = *focused, focused_obj != 0)) {

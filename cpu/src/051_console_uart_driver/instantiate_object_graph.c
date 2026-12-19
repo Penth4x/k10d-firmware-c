@@ -171,10 +171,10 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   pvVar29 = (void *)app_obj_factory(pvVar12,(void *)0x2030012,(void *)0x20,(void *)0x168);
   pvVar30 = (void *)app_obj_factory(pvVar12,(void *)0x203000e,0,0);
   uVar31 = (uintptr_t)(app_obj_factory(pvVar12,(void *)0x203000f,(void *)0x20,(void *)0xd8));
-  write_field_at_offset_0x48(pvVar30,uVar31);
+  gui_decorator_set_wrapped(pvVar30,uVar31);
   pvVar32 = (void *)app_obj_factory(pvVar12,(void *)0x2030013,0,0);
   uVar31 = (uintptr_t)(app_obj_factory(pvVar12,(void *)0x2030014,(void *)0x20,(void *)0x198));
-  write_field_at_offset_0x48(pvVar32,uVar31);
+  gui_decorator_set_wrapped(pvVar32,uVar31);
   pvVar33 = (void *)app_obj_factory(pvVar12,(void *)0x2030015,(void *)0x20,(void *)0x198);
   pvVar34 = (void *)app_obj_factory(pvVar12,(void *)0x2030016,(void *)0x20,(void *)0x198);
   pvVar35 = (void *)app_obj_factory(pvVar12,(void *)0x2030017,(void *)0xa0,(void *)0xa8);
@@ -189,9 +189,9 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   pvVar43 = (void *)app_obj_factory(pvVar12,(void *)0x203001d,0,0);
   pvVar44 = (void *)app_obj_factory(pvVar12,(void *)0x203001e,0,0);
   pvVar45 = (void *)app_obj_factory(pvVar12,(void *)0x203001f,0,0);
-  write_field_at_offset_0x48(pvVar43,uVar31);
-  write_field_at_offset_0x48(pvVar44,uVar41);
-  write_field_at_offset_0x48(pvVar45,uVar42);
+  gui_decorator_set_wrapped(pvVar43,uVar31);
+  gui_decorator_set_wrapped(pvVar44,uVar41);
+  gui_decorator_set_wrapped(pvVar45,uVar42);
   pvVar46 = (void *)app_obj_factory(pvVar12,(void *)0x2030023,(void *)0xb8,(void *)0x138);
   pvVar47 = (void *)app_obj_factory(pvVar12,(void *)0x2030024,(void *)0xb8,(void *)0x168);
   pvVar48 = (void *)app_obj_factory(pvVar12,(void *)0x2030025,(void *)0xb8,(void *)0x198);
@@ -262,7 +262,7 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   pvVar104 = (void *)0x0;
   pvVar105 = (void *)0x0;
   pvVar12 = (void *)app_obj_factory(pvVar12,(void *)0x203005c,0x0,0x0);
-  write_field_at_offset_0x48(pvVar12,uVar31);
+  gui_decorator_set_wrapped(pvVar12,uVar31);
   iterate_and_remove_list_entry(pvVar14,pvVar35,pvVar104,pvVar105);
   iterate_and_remove_list_entry(pvVar14,pvVar36,pvVar104,pvVar105);
   iterate_and_remove_list_entry(pvVar14,pvVar37,pvVar104,pvVar105);
@@ -413,7 +413,7 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   graph_link_nextprev((int)pvVar44,(int)pvVar32,0xe,pvVar105);
   graph_link_nextprev((int)pvVar45,(int)pvVar32,0xe,pvVar105);
   set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar13);
-  call_helper_and_set_flag_10494b88(puVar18,(uint)&param_1->field_0x44);
+  gui_box_set_fill_color(puVar18,(uint)&param_1->field_0x44);
   (((vtbl_entry*)(puVar18[3]))[1].fn)((int)*(short *)(puVar18[3] + 8) + (int)puVar18,0);
   (((vtbl_entry*)(*(int *)((int)pvVar15 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar15 + 0xc) + 8) + (int)pvVar15,0);

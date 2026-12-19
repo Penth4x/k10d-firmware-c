@@ -20,7 +20,7 @@ void gui_focus_container_on_exit(cls_105b47b4 *raw_self)
   empty_stub_1040a01e(sram_block, self->base.base.component_id);
 
   if (gui_component_is_visible((uint32_t)raw_self) != 0) {
-    dispatch_object_event_and_notify((cls_105b48dc *)raw_self);
+    gui_item_render((cls_105b48dc *)raw_self);
 
     child_ptr = (int *)self->children.begin;
     if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {

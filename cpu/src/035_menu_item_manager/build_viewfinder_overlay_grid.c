@@ -9,7 +9,7 @@
  *   calls app_obj_factory repeatedly to create object handles for a 3x3 grid, calculating
  *   X/Y coordinates based on the stored dimensions and offsets. These handles are grouped
  *   into rows and columns, linked via write_field_at_offset_0x10 and
- *   write_field_at_offset_0x48, and finally registered with a parent container (pvVar1)
+ *   gui_decorator_set_wrapped, and finally registered with a parent container (pvVar1)
  *   using iterate_and_remove_list_entry. The specific coordinate math (dividing by 3, using
  *   modulo) strongly suggests a grid layout for a viewfinder overlay (e.g., focus points or
  *   exposure zones).
@@ -186,9 +186,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_1f4 = 1;
   iVar11 = 0;
   do {
-    write_field_at_offset_0x48(*(void **)((int)frame_.aiStack_e0 + iVar11),*(uint32_t *)((int)frame_.auStack_f8 + iVar11));
-    write_field_at_offset_0x48(*(void **)((int)frame_.aiStack_e0 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 4));
-    write_field_at_offset_0x48(*(void **)((int)frame_.aiStack_e0 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 8));
+    gui_decorator_set_wrapped(*(void **)((int)frame_.aiStack_e0 + iVar11),*(uint32_t *)((int)frame_.auStack_f8 + iVar11));
+    gui_decorator_set_wrapped(*(void **)((int)frame_.aiStack_e0 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 4));
+    gui_decorator_set_wrapped(*(void **)((int)frame_.aiStack_e0 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 8));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1f4 = frame_.iStack_1f4 + -1;
   } while (-1 < frame_.iStack_1f4);
@@ -282,9 +282,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_1d8 = 1;
   iVar11 = 0;
   do {
-    write_field_at_offset_0x48(*(void **)((int)frame_.aiStack_68 + iVar11),*(uint32_t *)((int)frame_.auStack_80 + iVar11));
-    write_field_at_offset_0x48(*(void **)((int)frame_.aiStack_68 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_80 + iVar11 + 4));
-    write_field_at_offset_0x48(*(void **)((int)frame_.aiStack_68 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_80 + iVar11 + 8));
+    gui_decorator_set_wrapped(*(void **)((int)frame_.aiStack_68 + iVar11),*(uint32_t *)((int)frame_.auStack_80 + iVar11));
+    gui_decorator_set_wrapped(*(void **)((int)frame_.aiStack_68 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_80 + iVar11 + 4));
+    gui_decorator_set_wrapped(*(void **)((int)frame_.aiStack_68 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_80 + iVar11 + 8));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1d8 = frame_.iStack_1d8 + -1;
   } while (-1 < frame_.iStack_1d8);

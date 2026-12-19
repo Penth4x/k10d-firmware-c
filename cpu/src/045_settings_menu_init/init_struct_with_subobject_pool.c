@@ -10,7 +10,7 @@
  *   get_or_init_static_buffer_10495746 to obtain a handle, then repeatedly calls
  *   app_obj_factory with IDs in the 0x2050000 range to allocate numerous sub-objects,
  *   storing their pointers in the struct. It links some sub-objects via
- *   write_field_at_offset_0x48 and registers many with iterate_and_remove_list_entry,
+ *   gui_decorator_set_wrapped and registers many with iterate_and_remove_list_entry,
  *   finally calling set_object_field_at_offset_0x10 with the struct and a parent handle.
  * @end */
 #include "frv_intrinsics.h"
@@ -58,7 +58,7 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   param_1->field_0x50 = (uintptr_t)iVar3;
   pvVar4 = (void *)app_obj_factory(pvVar1,(void *)0x2050026,0,0);
   *(void **)&param_1->field_0x4c = pvVar4;
-  write_field_at_offset_0x48(pvVar4,param_1->field_0x50);
+  gui_decorator_set_wrapped(pvVar4,param_1->field_0x50);
   uVar5 = app_obj_factory(pvVar1,(void *)0x2050012,(void *)0x20,(void *)0x18);
   *(uint32_t *)&param_1->field_0x54 = (uintptr_t)uVar5;
   uVar5 = app_obj_factory(pvVar1,(void *)0x2050020,(void *)0x68,(void *)0x18);
@@ -89,7 +89,7 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   *(uint32_t *)&param_1->field_0x88 = (uintptr_t)uVar5;
   pvVar4 = (void *)app_obj_factory(pvVar1,(void *)0x2050027,(void *)0x20,(void *)0x58);
   param_1->field_0x8c = (uintptr_t)(pvVar4);
-  write_field_at_offset_0x48(pvVar4,*(uint32_t *)&param_1->field_0x88);
+  gui_decorator_set_wrapped(pvVar4,*(uint32_t *)&param_1->field_0x88);
   uVar5 = app_obj_factory(pvVar1,(void *)0x2050029,(void *)0x20,(void *)0x120);
   param_1->field_0x90 = (uintptr_t)uVar5;
   uVar5 = app_obj_factory(pvVar1,(void *)0x2050006,(void *)0x128,(void *)0x18);
@@ -128,8 +128,8 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   param_1->field_0xc8 = (uintptr_t)uVar5;
   uVar5 = app_obj_factory(pvVar1,(void *)0x205002b,0,0);
   *(uint32_t *)&param_1->field_0xcc = (uintptr_t)uVar5;
-  write_field_at_offset_0x48((char*)(param_1) ->field_0xc8,param_1->field_0xc0);
-  write_field_at_offset_0x48(*(void **)&param_1->field_0xcc,param_1->field_0xc4);
+  gui_decorator_set_wrapped((char*)(param_1) ->field_0xc8,param_1->field_0xc0);
+  gui_decorator_set_wrapped(*(void **)&param_1->field_0xcc,param_1->field_0xc4);
   uVar5 = app_obj_factory(pvVar1,(void *)0x2050016,(void *)0x50,(void *)0x120);
   *(uint32_t *)&param_1->field_0xdc = (uintptr_t)uVar5;
   uVar5 = app_obj_factory(pvVar1,(void *)0x2050017,(void *)0x50,(void *)0x120);
@@ -190,8 +190,8 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb0,pvVar9,puVar10);
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb4,pvVar9,puVar10);
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
-  call_helper_and_set_flag_10494b88((uint32_t *)param_1->field_0x50,(uint)&param_1->field_0xf0);
-  call_helper_and_set_flag_10494b88(*(uint32_t **)&param_1->field_0x88,(uint)&param_1->field_0x100);
+  gui_box_set_fill_color((uint32_t *)param_1->field_0x50,(uint)&param_1->field_0xf0);
+  gui_box_set_fill_color(*(uint32_t **)&param_1->field_0x88,(uint)&param_1->field_0x100);
   set_object_field_at_offset_0x10(&param_1->field_0x8,pvVar2);
   return;
 }

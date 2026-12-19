@@ -7,7 +7,7 @@
  * summary:
  *   The function calls app_obj_factory repeatedly with incrementing IDs
  *   (0x1a80001-0x1a80015) to create sub-objects. It then links these objects using
- *   write_field_at_offset_0x48 and gui_item_add_sub_item, and registers
+ *   gui_decorator_set_wrapped and gui_item_add_sub_item, and registers
  *   them in a list or container via iterate_and_remove_list_entry. Finally, it associates
  *   the constructed graph with the parent object using set_object_field_at_offset_0x10. The
  *   specific subsystem is not identifiable from the provided callees.
@@ -61,13 +61,13 @@ void init_subsystem_object_graph(cls_10596278 *param_1,uint32_t param_2,void *pa
   uVar13 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80010,(void *)0x38,(void *)0x120));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar13),(uint16_t)(0x210),(uint16_t)(1));
   pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a8000f,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar14,uVar13);
+  gui_decorator_set_wrapped(pvVar14,uVar13);
   iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80011,(void *)0x38,(void *)0x120);
   gui_item_add_sub_item((int)pvVar14, iVar15);
   uVar13 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80013,(void *)0x38,(void *)0x150));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar13),(uint16_t)(0x210),(uint16_t)(1));
   pvVar16 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80012,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar16,uVar13);
+  gui_decorator_set_wrapped(pvVar16,uVar13);
   iVar15 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1a80014,(void *)0x38,(void *)0x150);
   gui_item_add_sub_item((int)pvVar16, iVar15);
   pvVar18 = (void *)0x0;

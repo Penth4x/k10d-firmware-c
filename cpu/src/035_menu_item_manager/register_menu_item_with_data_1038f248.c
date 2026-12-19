@@ -8,7 +8,7 @@
  *   Retrieves an object pointer via menu_item_register. If param_2 is zero, it invokes
  *   virtual slot 1 on the object with argument 0. Otherwise, it copies 16 bytes (4 words)
  *   from param_3 to the global address 0x10491810 (calculated as 0x10 - 0x7ffe67dc), calls
- *   call_helper_and_set_flag_10494b88 on the object, and then invokes virtual slot 1 with
+ *   gui_box_set_fill_color on the object, and then invokes virtual slot 1 with
  *   argument 1.
  * @end */
 #include "frv_intrinsics.h"
@@ -33,7 +33,7 @@ void register_menu_item_with_data_1038f248(cls_1055a164 *param_1,int param_2,voi
       *(uint32_t *)(iVar3 + -0x7ffe67dc) = *(uint32_t *)(iVar2 + (int)param_3);
       iVar3 = iVar2;
     } while (iVar2 != 0);
-    call_helper_and_set_flag_10494b88(puVar1,0x80019828);
+    gui_box_set_fill_color(puVar1,0x80019828);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

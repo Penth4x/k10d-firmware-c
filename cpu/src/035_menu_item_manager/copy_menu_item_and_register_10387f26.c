@@ -8,7 +8,7 @@
  *   The function first performs a backward loop to copy 16 bytes (4 words) from the source
  *   pointer param_3 into a global buffer at a fixed offset. It then calls
  *   menu_item_register with param_1 to obtain an object pointer. Depending on param_2, it
- *   either calls call_helper_and_set_flag_10494b88 or skips it, and finally invokes a
+ *   either calls gui_box_set_fill_color or skips it, and finally invokes a
  *   virtual function (slot 2) on the object with an argument of 0 or 1. The specific
  *   subsystem is not identifiable from the provided callees.
  * @end */
@@ -34,7 +34,7 @@ void copy_menu_item_and_register_10387f26(cls_105595a8 *param_1,int param_2,void
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    call_helper_and_set_flag_10494b88(puVar1,0x80019784);
+    gui_box_set_fill_color(puVar1,0x80019784);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

@@ -99,13 +99,13 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar30,pvVar31);
-  write_field_at_offset_0x48(pvVar17,uVar18);
+  gui_decorator_set_wrapped(pvVar17,uVar18);
   gui_item_add_sub_item((int)pvVar17, iVar16);
   gui_item_add_sub_item((int)pvVar17, iVar22);
   gui_item_add_sub_item((int)pvVar17, iVar19);
   gui_item_add_sub_item((int)pvVar17, iVar20);
   iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar30,pvVar31);
-  write_field_at_offset_0x48(pvVar24,uVar25);
+  gui_decorator_set_wrapped(pvVar24,uVar25);
   gui_item_add_sub_item((int)pvVar24, iVar23);
   gui_item_add_sub_item((int)pvVar24, iVar15);
   gui_item_add_sub_item((int)pvVar24, iVar28);

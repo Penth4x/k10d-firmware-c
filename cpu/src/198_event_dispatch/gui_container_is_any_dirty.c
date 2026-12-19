@@ -8,7 +8,7 @@
  *   The function reads a start and end pointer from offsets 0x48 and 0x4c of the input
  *   structure. It loops through the array of object pointers, invoking a virtual function
  *   (slot 9) on each object's vtable. The return value is the logical OR of the initial
- *   value from any_item_predicate_true and the results of each virtual call.
+ *   value from gui_item_is_any_dirty and the results of each virtual call.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -24,7 +24,7 @@ uint gui_container_is_any_dirty(cls_105b47b4 *raw_self)
   int vtbl_ptr;
   int call_result;
 
-  result = any_item_predicate_true((cls_105b48dc *)raw_self);
+  result = gui_item_is_any_dirty((cls_105b48dc *)raw_self);
   child_ptr = (int *)self->children.begin;
   if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {

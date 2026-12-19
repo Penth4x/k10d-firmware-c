@@ -30,7 +30,7 @@ void gui_container_delete(cls_105b44b4 *raw_self, uint flags)
     }
 
     cls_105a5c2c_delete((cls_105a5c2c *)&self->children, 2);
-    cls_105b48dc_delete((cls_105b48dc *)raw_self, 0);
+    gui_item_delete((cls_105b48dc *)raw_self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)raw_self);
     }

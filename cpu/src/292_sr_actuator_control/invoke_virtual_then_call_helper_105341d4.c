@@ -13,6 +13,6 @@ void invoke_virtual_then_call_helper_105341d4(cls_1061e4c0 *param_1)
   
   iVar1 = *(int *)(param_1->field_0x10 + 0xc);
   (((vtbl_entry*)(iVar1))[10].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[10].adj);
-  call_virtual_slot_if_flag_set_1049477e((cls_105c136c *)param_1);
+  gui_leaf_render((cls_105c136c *)param_1);
   return;
 }

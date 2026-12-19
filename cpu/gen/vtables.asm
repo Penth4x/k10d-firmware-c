@@ -5977,7 +5977,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_copy_four_words_and_set_flag
 	.SECTION	VT_105b44b4, CONST, LOCATE=0x105b44b4
@@ -5998,7 +5998,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b47b4, CONST, LOCATE=0x105b47b4
@@ -6012,35 +6012,35 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_notify_range_end_to_observers
+	.DATA.L	_gui_item_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b49ec, CONST, LOCATE=0x105b49ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4ad4, CONST, LOCATE=0x105b4ad4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_call_subobject_slot1_then_parent_slot1
+	.DATA.L	_gui_decorator_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4bbc, CONST, LOCATE=0x105b4bbc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4cbc, CONST, LOCATE=0x105b4cbc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4dac, CONST, LOCATE=0x105b4dac
@@ -6054,14 +6054,14 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b4ff0, CONST, LOCATE=0x105b4ff0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b51ec, CONST, LOCATE=0x105b51ec
@@ -7156,14 +7156,14 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b8bc4, CONST, LOCATE=0x105b8bc4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b9274, CONST, LOCATE=0x105b9274
@@ -7308,7 +7308,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105b999c, CONST, LOCATE=0x105b999c
@@ -7854,7 +7854,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_update_three_object_fields
 	.SECTION	VT_105c14c8, CONST, LOCATE=0x105c14c8
@@ -8763,7 +8763,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_value_at_offset_8
+	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_105d6afc, CONST, LOCATE=0x105d6afc

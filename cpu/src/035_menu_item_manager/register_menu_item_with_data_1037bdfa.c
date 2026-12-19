@@ -8,7 +8,7 @@
  *   Retrieves an object pointer via menu_item_register(param_1). If param_2 is 0, it
  *   immediately calls virtual slot 1 of the object with argument 0. Otherwise, it copies 16
  *   bytes (4 words) from param_3 to the global address 0x600194f8 (calculated as 0x10 -
- *   0x7ffe6b08), calls call_helper_and_set_flag_10494b88 on the object, and then calls the
+ *   0x7ffe6b08), calls gui_box_set_fill_color on the object, and then calls the
  *   same virtual slot with argument 1. The virtual call idiom uses the this-adjustment from
  *   the vtable entry.
  * @end */
@@ -34,7 +34,7 @@ void register_menu_item_with_data_1037bdfa(cls_10558b34 *param_1,int param_2,voi
       *(uint32_t *)(iVar3 + -0x7ffe6b08) = *(uint32_t *)(iVar2 + (int)param_3);
       iVar3 = iVar2;
     } while (iVar2 != 0);
-    call_helper_and_set_flag_10494b88(puVar1,0x800194fc);
+    gui_box_set_fill_color(puVar1,0x800194fc);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

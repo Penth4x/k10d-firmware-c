@@ -158,7 +158,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar25 + -0x1d4),*(uint32_t *)(puVar25 + -0x1f8));
+      gui_decorator_set_wrapped(*(void **)(puVar25 + -0x1d4),*(uint32_t *)(puVar25 + -0x1f8));
       iVar21 = iVar21 + 1;
       puVar25 = puVar25 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
@@ -248,7 +248,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar25 + -0x120),*(uint32_t *)(puVar25 + -0x144));
+      gui_decorator_set_wrapped(*(void **)(puVar25 + -0x120),*(uint32_t *)(puVar25 + -0x144));
       frame_.iStack_2ac = frame_.iStack_2ac + 1;
       puVar25 = puVar25 + 4;
     } while (frame_.iStack_2ac < (int)param_1->field_0x64);
@@ -389,8 +389,8 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar15),(uint16_t)(0x180),(uint16_t)(1));
   iVar24 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x301009a,(void *)0x80,(void *)0xd8));
   iVar28 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x301009c,(void *)0x80,(void *)0xd8));
-  write_field_at_offset_0x48(pvVar14,uVar3);
-  write_field_at_offset_0x48(pvVar16,uVar15);
+  gui_decorator_set_wrapped(pvVar14,uVar3);
+  gui_decorator_set_wrapped(pvVar16,uVar15);
   gui_item_add_sub_item((int)pvVar14, (void *)(iVar21));
   gui_item_add_sub_item((int)pvVar14, (void *)iVar28);
   gui_item_add_sub_item((int)pvVar16, (void *)(iVar24));

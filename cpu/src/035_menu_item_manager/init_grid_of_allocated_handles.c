@@ -8,7 +8,7 @@
  *   The function writes fixed geometry parameters (width, height, offsets, grid dimensions)
  *   into a struct at param_1. It then iterates 9 times to allocate handles via
  *   app_obj_factory, calculating x/y positions based on the grid layout. It links these
- *   handles using write_field_at_offset_0x10 and write_field_at_offset_0x48, and configures
+ *   handles using write_field_at_offset_0x10 and gui_decorator_set_wrapped, and configures
  *   additional properties via gui_item_add_sub_item and
  *   graph_link_nextprev. Finally, it registers the handles with a parent object using
  *   iterate_and_remove_list_entry and calls set_object_field_at_offset_0x10 to finalize the
@@ -151,7 +151,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar17 + -0xfc),*(uint32_t *)(puVar17 + -0x120));
+      gui_decorator_set_wrapped(*(void **)(puVar17 + -0xfc),*(uint32_t *)(puVar17 + -0x120));
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x88);
@@ -244,7 +244,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar17 + -0x48),*(uint32_t *)(puVar17 + -0x6c));
+      gui_decorator_set_wrapped(*(void **)(puVar17 + -0x48),*(uint32_t *)(puVar17 + -0x6c));
       frame_.iStack_18c = frame_.iStack_18c + 1;
       puVar17 = puVar17 + 4;
     } while (frame_.iStack_18c < (int)param_1->field_0x88);

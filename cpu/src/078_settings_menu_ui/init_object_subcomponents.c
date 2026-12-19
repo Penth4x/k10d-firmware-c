@@ -8,7 +8,7 @@
  *   The function calls app_obj_factory repeatedly with sequential IDs (0x1880001-0x1880014)
  *   to create or retrieve sub-objects. It then configures some of these objects via
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, links pairs of
- *   them using write_field_at_offset_0x48 and gui_item_add_sub_item, and
+ *   them using gui_decorator_set_wrapped and gui_item_add_sub_item, and
  *   registers all created objects into a container (pvVar16) via
  *   iterate_and_remove_list_entry. Finally, it establishes bidirectional links between two
  *   specific sub-objects and calls set_object_field_at_offset_0x10 to finalize the setup.
@@ -60,13 +60,13 @@ void init_object_subcomponents(cls_105965fc *param_1,uint32_t param_2,void *para
   uVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x188000f,(void *)0x38,(void *)0x120));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar12),(uint16_t)(0x210),(uint16_t)(1));
   pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x188000e,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar13,uVar12);
+  gui_decorator_set_wrapped(pvVar13,uVar12);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1880010,(void *)0x38,(void *)0x120);
   gui_item_add_sub_item((int)pvVar13, iVar14);
   uVar12 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x1880012,(void *)0x38,(void *)0x150));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar12),(uint16_t)(0x210),(uint16_t)(1));
   pvVar15 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x1880011,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar15,uVar12);
+  gui_decorator_set_wrapped(pvVar15,uVar12);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x1880013,(void *)0x38,(void *)0x150);
   gui_item_add_sub_item((int)pvVar15, iVar14);
   pvVar17 = (void *)0x0;

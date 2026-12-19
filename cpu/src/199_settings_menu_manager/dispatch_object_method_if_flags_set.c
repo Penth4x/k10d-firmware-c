@@ -4,7 +4,7 @@
  * purpose:
  *   Calls a virtual method on an object if two byte flags in the context struct are set.
  * summary:
- *   The function first calls dispatch_object_event_and_notify. It then checks if byte at
+ *   The function first calls gui_item_render. It then checks if byte at
  *   offset 0xac is zero, calls gui_component_is_visible, and checks if byte at offset 0xa0 is
  *   non-zero. If these conditions are met, it calls dispatch_virtual_method_with_params,
  *   performs a virtual call via a pointer chain from offset 0x60, and calls
@@ -20,7 +20,7 @@ void dispatch_object_method_if_flags_set(cls_105b4dac *param_1)
 {
   int iVar1;
   
-  dispatch_object_event_and_notify((cls_105b48dc *)param_1);
+  gui_item_render((cls_105b48dc *)param_1);
   if (((param_1->field_0xac == '\0') && (iVar1 = gui_component_is_visible((int)(param_1)), iVar1 != 0)) &&
      (param_1->field_0xa0 != '\0')) {
     dispatch_virtual_method_with_params((int)(param_1));

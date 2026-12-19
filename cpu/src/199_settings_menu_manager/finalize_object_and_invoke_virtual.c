@@ -7,7 +7,7 @@
  * summary:
  *   The function checks a flag at offset 0xac of the input object. If set, it calls
  *   gui_container_draw_children and clears the flag. It then calls
- *   invoke_virtual_destroy_on_range. It retrieves a pointer via gui_container_find_default_focus,
+ *   gui_item_on_focus_blur. It retrieves a pointer via gui_container_find_default_focus,
  *   stores it at offset 0x60, and performs a virtual call on the object pointed to by that
  *   pointer using the vtable entry at offset 0x44.
  * @end */
@@ -25,7 +25,7 @@ void finalize_object_and_invoke_virtual(cls_105b4dac *param_1)
     gui_container_draw_children((cls_105b44b4 *)param_1);
     param_1->field_0xac = 0;
   }
-  invoke_virtual_destroy_on_range((cls_105b48dc *)param_1);
+  gui_item_on_focus_blur((cls_105b48dc *)param_1);
   piVar1 = (int *)gui_container_find_default_focus((int)(param_1));
   param_1->field_0x60 = (uintptr_t)(piVar1);
   iVar2 = *(int *)(*piVar1 + 0xc);

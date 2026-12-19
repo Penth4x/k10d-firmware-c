@@ -146,8 +146,8 @@ void instantiate_object_array_and_link(cls_10558c04 *param_1,uint32_t param_2,vo
   pvVar56 = (void *)0x50;
   pvVar57 = (void *)0x150;
   iVar55 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3060036,(void *)0x50,(void *)0x150);
-  write_field_at_offset_0x48(pvVar49,uVar48);
-  write_field_at_offset_0x48(pvVar53,uVar52);
+  gui_decorator_set_wrapped(pvVar49,uVar48);
+  gui_decorator_set_wrapped(pvVar53,uVar52);
   gui_item_add_sub_item((int)pvVar49, iVar50);
   gui_item_add_sub_item((int)pvVar53, iVar54);
   gui_item_add_sub_item((int)pvVar49, iVar55);

@@ -4,7 +4,7 @@
  * purpose:
  *   Iterates a pointer range and calls a virtual method on each item with param_2.
  * summary:
- *   Calls notify_range_end_to_observers (virtual slot 1 of base class cls_105b48dc) first.
+ *   Calls gui_item_set_visible (virtual slot 1 of base class cls_105b48dc) first.
  *   Then reads a start pointer from param_1+0x48 and an end pointer from param_1+0x4c. If
  *   they differ, it loops over the array of pointers, dereferencing each to get an object,
  *   reading a vtable pointer at offset 0xc, and invoking virtual slot 1 (offset 0xc) with a
@@ -23,7 +23,7 @@ void gui_container_broadcast_slot1(int raw_self, uint32_t arg)
   int child_obj;
   int vtbl_ptr;
 
-  notify_range_end_to_observers((uint32_t)raw_self, arg);
+  gui_item_set_visible((uint32_t)raw_self, arg);
   child_ptr = (int *)self->children.begin;
   if (child_ptr != (int *)self->children.end) {
     do {

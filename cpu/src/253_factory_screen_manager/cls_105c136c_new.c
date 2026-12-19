@@ -39,14 +39,14 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   } frame_;
   
   if ((param_1 != (cls_105c136c *)0x0) || (param_1 = (cls_105c136c *)heap_alloc((void *)0x48), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
-    cls_105b49ec_new((cls_105b49ec *)param_1);
+    gui_leaf_new((cls_105b49ec *)param_1);
     ((cls_105b49ec *)param_1)->field_0xc = (uintptr_t)(&DAT_105c136c/*ROM*/);
     piVar9 = &((cls_105b49ec *)param_1)->field_0x10;
     cls_105b989c_new((cls_105b989c *)piVar9);
     puVar4 = (uint8_t *)&((cls_105b49ec *)param_1)->field_0x20;
-    cls_105b4bbc_new((cls_105b4bbc *)puVar4);
+    gui_rect_new((cls_105b4bbc *)puVar4);
     puVar5 = &((cls_105b49ec *)param_1)->field_0x30;
-    cls_105b4bbc_new((cls_105b4bbc *)puVar5);
+    gui_rect_new((cls_105b4bbc *)puVar5);
     puVar6 = &((cls_105b49ec *)param_1)->field_0x40;
     alloc_two_word_pair_1045c3dc((uint32_t *)puVar6,0x1e0,0x30);
     piVar11 = (int *)((uintptr_t)(((cls_105b49ec *)param_1)->field_0x1c));
@@ -91,7 +91,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     ppcVar2 = frame_.apcStack_34 + 1;
     frame_.apcStack_34[1] = frame_.apcStack_34[3];
     frame_.apcStack_34[2] = frame_.apcStack_34[4];
-    dispatch_two_word_event((uint32_t *)piVar9, (uint32_t *)ppcVar2);
+    gui_rect_set_size((uint32_t *)piVar9, (uint32_t *)ppcVar2);
     free_heap_if_flagged_1045c402(ppcVar2,2);
     free_heap_if_flagged_1045c402(frame_.apcStack_34 + 3,2);
     free_heap_if_flagged_1045c402((void *)uVar10,2);
@@ -106,12 +106,12 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
            *(uint32_t *)((int)frame_.apcStack_34 + iVar12);
       iVar12 = iVar13;
     } while (iVar13 != 0);
-    dispatch_two_word_event((uint32_t *)(frame_.apcStack_34[0]),(uint32_t *)(uVar10));
+    gui_rect_set_size((uint32_t *)(frame_.apcStack_34[0]),(uint32_t *)(uVar10));
     free_heap_if_flagged_1045c402((void *)uVar10,2);
     free_heap_if_flagged_1045c402(ppcVar2,2);
     free_heap_if_flagged_1045c402((void *)uVar3,2);
     uVar10 = (uintptr_t)(alloc_two_word_pair_1045c3dc((uint32_t *)uVar3,0,0));
-    dispatch_two_word_event((uint32_t *)(puVar4),(uint32_t *)(uVar10));
+    gui_rect_set_size((uint32_t *)(puVar4),(uint32_t *)(uVar10));
     free_heap_if_flagged_1045c402((void *)uVar3,2);
   }
   return (cls_105b49ec *)param_1;

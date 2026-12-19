@@ -9710,23 +9710,23 @@
 	.SECTION	FP_105b4400, CONST, LOCATE=0x105b4400
 	.DATA.L	_cls_105b43cc_delete
 	.SECTION	FP_105b4408, CONST, LOCATE=0x105b4408
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4410, CONST, LOCATE=0x105b4410
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b4418, CONST, LOCATE=0x105b4418
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b4420, CONST, LOCATE=0x105b4420
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b4428, CONST, LOCATE=0x105b4428
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4430, CONST, LOCATE=0x105b4430
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4438, CONST, LOCATE=0x105b4438
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b4440, CONST, LOCATE=0x105b4440
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4448, CONST, LOCATE=0x105b4448
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b4450, CONST, LOCATE=0x105b4450
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4458, CONST, LOCATE=0x105b4458
@@ -9734,7 +9734,7 @@
 	.SECTION	FP_105b4460, CONST, LOCATE=0x105b4460
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4468, CONST, LOCATE=0x105b4468
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b4470, CONST, LOCATE=0x105b4470
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4478, CONST, LOCATE=0x105b4478
@@ -9748,7 +9748,7 @@
 	.SECTION	FP_105b4498, CONST, LOCATE=0x105b4498
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b44a0, CONST, LOCATE=0x105b44a0
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b44a8, CONST, LOCATE=0x105b44a8
 	.DATA.L	_store_value_at_offset_0x30_104933ba
 	.SECTION	FP_105b44b0, CONST, LOCATE=0x105b44b0
@@ -9774,11 +9774,11 @@
 	.SECTION	FP_105b4518, CONST, LOCATE=0x105b4518
 	.DATA.L	_iterate_vtable_call_on_range_1049343a
 	.SECTION	FP_105b4520, CONST, LOCATE=0x105b4520
-	.DATA.L	_FUN_104945de
+	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4528, CONST, LOCATE=0x105b4528
 	.DATA.L	_iterate_vtable_callback
 	.SECTION	FP_105b4530, CONST, LOCATE=0x105b4530
-	.DATA.L	_FUN_104945f0
+	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4538, CONST, LOCATE=0x105b4538
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4540, CONST, LOCATE=0x105b4540
@@ -9796,11 +9796,11 @@
 	.SECTION	FP_105b4570, CONST, LOCATE=0x105b4570
 	.DATA.L	_gui_container_reset_children
 	.SECTION	FP_105b4578, CONST, LOCATE=0x105b4578
-	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.DATA.L	_gui_item_deactivate_sub_items
 	.SECTION	FP_105b4580, CONST, LOCATE=0x105b4580
 	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4588, CONST, LOCATE=0x105b4588
-	.DATA.L	_FUN_1049460e
+	.DATA.L	_gui_item_find_next_link
 	.SECTION	FP_105b4590, CONST, LOCATE=0x105b4590
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4598, CONST, LOCATE=0x105b4598
@@ -9872,23 +9872,23 @@
 	.SECTION	FP_105b4700, CONST, LOCATE=0x105b4700
 	.DATA.L	_gui_text_component_delete
 	.SECTION	FP_105b4708, CONST, LOCATE=0x105b4708
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4710, CONST, LOCATE=0x105b4710
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b4718, CONST, LOCATE=0x105b4718
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b4720, CONST, LOCATE=0x105b4720
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b4728, CONST, LOCATE=0x105b4728
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4730, CONST, LOCATE=0x105b4730
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4738, CONST, LOCATE=0x105b4738
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b4740, CONST, LOCATE=0x105b4740
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4748, CONST, LOCATE=0x105b4748
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b4750, CONST, LOCATE=0x105b4750
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4758, CONST, LOCATE=0x105b4758
@@ -9896,7 +9896,7 @@
 	.SECTION	FP_105b4760, CONST, LOCATE=0x105b4760
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4768, CONST, LOCATE=0x105b4768
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b4770, CONST, LOCATE=0x105b4770
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4778, CONST, LOCATE=0x105b4778
@@ -9910,7 +9910,7 @@
 	.SECTION	FP_105b4798, CONST, LOCATE=0x105b4798
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b47a0, CONST, LOCATE=0x105b47a0
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b47a8, CONST, LOCATE=0x105b47a8
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b47b0, CONST, LOCATE=0x105b47b0
@@ -9936,11 +9936,11 @@
 	.SECTION	FP_105b4818, CONST, LOCATE=0x105b4818
 	.DATA.L	_iterate_vtable_call_on_range_1049343a
 	.SECTION	FP_105b4820, CONST, LOCATE=0x105b4820
-	.DATA.L	_FUN_104945de
+	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4828, CONST, LOCATE=0x105b4828
 	.DATA.L	_iterate_vtable_callback
 	.SECTION	FP_105b4830, CONST, LOCATE=0x105b4830
-	.DATA.L	_FUN_104945f0
+	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4838, CONST, LOCATE=0x105b4838
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4840, CONST, LOCATE=0x105b4840
@@ -9958,11 +9958,11 @@
 	.SECTION	FP_105b4870, CONST, LOCATE=0x105b4870
 	.DATA.L	_gui_container_reset_children
 	.SECTION	FP_105b4878, CONST, LOCATE=0x105b4878
-	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.DATA.L	_gui_item_deactivate_sub_items
 	.SECTION	FP_105b4880, CONST, LOCATE=0x105b4880
 	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4888, CONST, LOCATE=0x105b4888
-	.DATA.L	_FUN_1049460e
+	.DATA.L	_gui_item_find_next_link
 	.SECTION	FP_105b4890, CONST, LOCATE=0x105b4890
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4898, CONST, LOCATE=0x105b4898
@@ -9980,25 +9980,25 @@
 	.SECTION	FP_105b4908, CONST, LOCATE=0x105b4908
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4910, CONST, LOCATE=0x105b4910
-	.DATA.L	_cls_105b48dc_delete
+	.DATA.L	_gui_item_delete
 	.SECTION	FP_105b4918, CONST, LOCATE=0x105b4918
-	.DATA.L	_activate_object_list_items
+	.DATA.L	_gui_item_on_focus_gain
 	.SECTION	FP_105b4920, CONST, LOCATE=0x105b4920
-	.DATA.L	_invoke_virtual_destroy_on_range
+	.DATA.L	_gui_item_on_focus_blur
 	.SECTION	FP_105b4928, CONST, LOCATE=0x105b4928
-	.DATA.L	_any_item_predicate_true
+	.DATA.L	_gui_item_is_any_dirty
 	.SECTION	FP_105b4930, CONST, LOCATE=0x105b4930
-	.DATA.L	_dispatch_object_event_and_notify
+	.DATA.L	_gui_item_render
 	.SECTION	FP_105b4938, CONST, LOCATE=0x105b4938
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4940, CONST, LOCATE=0x105b4940
 	.DATA.L	_gui_item_set_active
 	.SECTION	FP_105b4948, CONST, LOCATE=0x105b4948
-	.DATA.L	_FUN_104945de
+	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4950, CONST, LOCATE=0x105b4950
 	.DATA.L	_gui_item_set_focusable
 	.SECTION	FP_105b4958, CONST, LOCATE=0x105b4958
-	.DATA.L	_FUN_104945f0
+	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4960, CONST, LOCATE=0x105b4960
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4968, CONST, LOCATE=0x105b4968
@@ -10006,21 +10006,21 @@
 	.SECTION	FP_105b4970, CONST, LOCATE=0x105b4970
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4978, CONST, LOCATE=0x105b4978
-	.DATA.L	_FUN_10494608
+	.DATA.L	_gui_item_set_listener
 	.SECTION	FP_105b4980, CONST, LOCATE=0x105b4980
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4988, CONST, LOCATE=0x105b4988
-	.DATA.L	_invoke_virtual_method_on_range_10494388
+	.DATA.L	_gui_item_set_sub_items_dirty
 	.SECTION	FP_105b4990, CONST, LOCATE=0x105b4990
 	.DATA.L	_gui_component_is_dirty
 	.SECTION	FP_105b4998, CONST, LOCATE=0x105b4998
 	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b49a0, CONST, LOCATE=0x105b49a0
-	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.DATA.L	_gui_item_deactivate_sub_items
 	.SECTION	FP_105b49a8, CONST, LOCATE=0x105b49a8
-	.DATA.L	_iterate_virtual_handlers
+	.DATA.L	_gui_item_find_by_id
 	.SECTION	FP_105b49b0, CONST, LOCATE=0x105b49b0
-	.DATA.L	_FUN_1049460e
+	.DATA.L	_gui_item_find_next_link
 	.SECTION	FP_105b49b8, CONST, LOCATE=0x105b49b8
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b49c0, CONST, LOCATE=0x105b49c0
@@ -10032,25 +10032,25 @@
 	.SECTION	FP_105b4a18, CONST, LOCATE=0x105b4a18
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4a20, CONST, LOCATE=0x105b4a20
-	.DATA.L	_cls_105b49ec_delete
+	.DATA.L	_gui_leaf_delete
 	.SECTION	FP_105b4a28, CONST, LOCATE=0x105b4a28
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4a30, CONST, LOCATE=0x105b4a30
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b4a38, CONST, LOCATE=0x105b4a38
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b4a40, CONST, LOCATE=0x105b4a40
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b4a48, CONST, LOCATE=0x105b4a48
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4a50, CONST, LOCATE=0x105b4a50
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4a58, CONST, LOCATE=0x105b4a58
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b4a60, CONST, LOCATE=0x105b4a60
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4a68, CONST, LOCATE=0x105b4a68
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b4a70, CONST, LOCATE=0x105b4a70
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4a78, CONST, LOCATE=0x105b4a78
@@ -10058,7 +10058,7 @@
 	.SECTION	FP_105b4a80, CONST, LOCATE=0x105b4a80
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4a88, CONST, LOCATE=0x105b4a88
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b4a90, CONST, LOCATE=0x105b4a90
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4a98, CONST, LOCATE=0x105b4a98
@@ -10072,7 +10072,7 @@
 	.SECTION	FP_105b4ab8, CONST, LOCATE=0x105b4ab8
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4ac0, CONST, LOCATE=0x105b4ac0
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b4ac8, CONST, LOCATE=0x105b4ac8
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4ad0, CONST, LOCATE=0x105b4ad0
@@ -10084,47 +10084,47 @@
 	.SECTION	FP_105b4b00, CONST, LOCATE=0x105b4b00
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4b08, CONST, LOCATE=0x105b4b08
-	.DATA.L	_cls_105b4ad4_delete
+	.DATA.L	_gui_decorator_delete
 	.SECTION	FP_105b4b10, CONST, LOCATE=0x105b4b10
-	.DATA.L	_activate_object_list_items
+	.DATA.L	_gui_item_on_focus_gain
 	.SECTION	FP_105b4b18, CONST, LOCATE=0x105b4b18
-	.DATA.L	_call_virtual_then_helper
+	.DATA.L	_gui_decorator_on_focus_blur
 	.SECTION	FP_105b4b20, CONST, LOCATE=0x105b4b20
-	.DATA.L	_check_two_object_flags_10494892
+	.DATA.L	_gui_decorator_is_any_dirty
 	.SECTION	FP_105b4b28, CONST, LOCATE=0x105b4b28
-	.DATA.L	_invoke_virtual_then_call_helper_104948ca
+	.DATA.L	_gui_decorator_render
 	.SECTION	FP_105b4b30, CONST, LOCATE=0x105b4b30
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4b38, CONST, LOCATE=0x105b4b38
 	.DATA.L	_gui_item_set_active
 	.SECTION	FP_105b4b40, CONST, LOCATE=0x105b4b40
-	.DATA.L	_FUN_104945de
+	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4b48, CONST, LOCATE=0x105b4b48
 	.DATA.L	_gui_item_set_focusable
 	.SECTION	FP_105b4b50, CONST, LOCATE=0x105b4b50
-	.DATA.L	_FUN_104945f0
+	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4b58, CONST, LOCATE=0x105b4b58
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4b60, CONST, LOCATE=0x105b4b60
 	.DATA.L	_gui_component_get_id
 	.SECTION	FP_105b4b68, CONST, LOCATE=0x105b4b68
-	.DATA.L	_invoke_virtual_slot_if_flag_set_10494962
+	.DATA.L	_gui_decorator_get_drawable
 	.SECTION	FP_105b4b70, CONST, LOCATE=0x105b4b70
-	.DATA.L	_FUN_10494608
+	.DATA.L	_gui_item_set_listener
 	.SECTION	FP_105b4b78, CONST, LOCATE=0x105b4b78
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4b80, CONST, LOCATE=0x105b4b80
-	.DATA.L	_dispatch_virtual_call_on_nested_object
+	.DATA.L	_gui_decorator_set_children_dirty
 	.SECTION	FP_105b4b88, CONST, LOCATE=0x105b4b88
-	.DATA.L	_invoke_virtual_method_if_flag_clear_104949c6
+	.DATA.L	_gui_decorator_check_dirty
 	.SECTION	FP_105b4b90, CONST, LOCATE=0x105b4b90
 	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_105b4b98, CONST, LOCATE=0x105b4b98
-	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.DATA.L	_gui_item_deactivate_sub_items
 	.SECTION	FP_105b4ba0, CONST, LOCATE=0x105b4ba0
-	.DATA.L	_dispatch_virtual_call_if_flag_clear
+	.DATA.L	_gui_decorator_find_by_id
 	.SECTION	FP_105b4ba8, CONST, LOCATE=0x105b4ba8
-	.DATA.L	_FUN_1049460e
+	.DATA.L	_gui_item_find_next_link
 	.SECTION	FP_105b4bb0, CONST, LOCATE=0x105b4bb0
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4bb8, CONST, LOCATE=0x105b4bb8
@@ -10136,25 +10136,25 @@
 	.SECTION	FP_105b4be8, CONST, LOCATE=0x105b4be8
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4bf0, CONST, LOCATE=0x105b4bf0
-	.DATA.L	_cls_105b4bbc_delete
+	.DATA.L	_gui_rect_delete
 	.SECTION	FP_105b4bf8, CONST, LOCATE=0x105b4bf8
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4c00, CONST, LOCATE=0x105b4c00
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b4c08, CONST, LOCATE=0x105b4c08
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b4c10, CONST, LOCATE=0x105b4c10
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b4c18, CONST, LOCATE=0x105b4c18
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4c20, CONST, LOCATE=0x105b4c20
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4c28, CONST, LOCATE=0x105b4c28
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b4c30, CONST, LOCATE=0x105b4c30
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4c38, CONST, LOCATE=0x105b4c38
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b4c40, CONST, LOCATE=0x105b4c40
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4c48, CONST, LOCATE=0x105b4c48
@@ -10162,7 +10162,7 @@
 	.SECTION	FP_105b4c50, CONST, LOCATE=0x105b4c50
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4c58, CONST, LOCATE=0x105b4c58
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b4c60, CONST, LOCATE=0x105b4c60
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4c68, CONST, LOCATE=0x105b4c68
@@ -10176,17 +10176,17 @@
 	.SECTION	FP_105b4c88, CONST, LOCATE=0x105b4c88
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4c90, CONST, LOCATE=0x105b4c90
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b4c98, CONST, LOCATE=0x105b4c98
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4ca0, CONST, LOCATE=0x105b4ca0
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4ca8, CONST, LOCATE=0x105b4ca8
-	.DATA.L	_invoke_virtual_slot_5_104949f6
+	.DATA.L	_gui_rect_set_color
 	.SECTION	FP_105b4cb0, CONST, LOCATE=0x105b4cb0
-	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.DATA.L	_gui_rect_set_bounds
 	.SECTION	FP_105b4cb8, CONST, LOCATE=0x105b4cb8
-	.DATA.L	_FUN_10494b72
+	.DATA.L	_gui_rect_clamp_min_size
 	.SECTION	FP_105b4cd8, CONST, LOCATE=0x105b4cd8
 	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b4ce0, CONST, LOCATE=0x105b4ce0
@@ -10194,25 +10194,25 @@
 	.SECTION	FP_105b4ce8, CONST, LOCATE=0x105b4ce8
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4cf0, CONST, LOCATE=0x105b4cf0
-	.DATA.L	_cls_105b4cbc_delete
+	.DATA.L	_gui_box_delete
 	.SECTION	FP_105b4cf8, CONST, LOCATE=0x105b4cf8
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4d00, CONST, LOCATE=0x105b4d00
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b4d08, CONST, LOCATE=0x105b4d08
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b4d10, CONST, LOCATE=0x105b4d10
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b4d18, CONST, LOCATE=0x105b4d18
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4d20, CONST, LOCATE=0x105b4d20
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4d28, CONST, LOCATE=0x105b4d28
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b4d30, CONST, LOCATE=0x105b4d30
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4d38, CONST, LOCATE=0x105b4d38
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b4d40, CONST, LOCATE=0x105b4d40
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4d48, CONST, LOCATE=0x105b4d48
@@ -10220,7 +10220,7 @@
 	.SECTION	FP_105b4d50, CONST, LOCATE=0x105b4d50
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4d58, CONST, LOCATE=0x105b4d58
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b4d60, CONST, LOCATE=0x105b4d60
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4d68, CONST, LOCATE=0x105b4d68
@@ -10234,7 +10234,7 @@
 	.SECTION	FP_105b4d88, CONST, LOCATE=0x105b4d88
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4d90, CONST, LOCATE=0x105b4d90
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b4d98, CONST, LOCATE=0x105b4d98
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4da0, CONST, LOCATE=0x105b4da0
@@ -10260,11 +10260,11 @@
 	.SECTION	FP_105b4e10, CONST, LOCATE=0x105b4e10
 	.DATA.L	_iterate_vtable_call_on_range_1049343a
 	.SECTION	FP_105b4e18, CONST, LOCATE=0x105b4e18
-	.DATA.L	_FUN_104945de
+	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4e20, CONST, LOCATE=0x105b4e20
 	.DATA.L	_iterate_vtable_callback
 	.SECTION	FP_105b4e28, CONST, LOCATE=0x105b4e28
-	.DATA.L	_FUN_104945f0
+	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4e30, CONST, LOCATE=0x105b4e30
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4e38, CONST, LOCATE=0x105b4e38
@@ -10282,7 +10282,7 @@
 	.SECTION	FP_105b4e68, CONST, LOCATE=0x105b4e68
 	.DATA.L	_deactivate_object_if_flag_set
 	.SECTION	FP_105b4e70, CONST, LOCATE=0x105b4e70
-	.DATA.L	_iterate_range_and_call_virtual_1049463e
+	.DATA.L	_gui_item_deactivate_sub_items
 	.SECTION	FP_105b4e78, CONST, LOCATE=0x105b4e78
 	.DATA.L	_gui_container_find_by_id
 	.SECTION	FP_105b4e80, CONST, LOCATE=0x105b4e80
@@ -10306,23 +10306,23 @@
 	.SECTION	FP_105b4f24, CONST, LOCATE=0x105b4f24
 	.DATA.L	_cls_105b4ef0_delete
 	.SECTION	FP_105b4f2c, CONST, LOCATE=0x105b4f2c
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4f34, CONST, LOCATE=0x105b4f34
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b4f3c, CONST, LOCATE=0x105b4f3c
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b4f44, CONST, LOCATE=0x105b4f44
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b4f4c, CONST, LOCATE=0x105b4f4c
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b4f54, CONST, LOCATE=0x105b4f54
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b4f5c, CONST, LOCATE=0x105b4f5c
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b4f64, CONST, LOCATE=0x105b4f64
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b4f6c, CONST, LOCATE=0x105b4f6c
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b4f74, CONST, LOCATE=0x105b4f74
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b4f7c, CONST, LOCATE=0x105b4f7c
@@ -10330,7 +10330,7 @@
 	.SECTION	FP_105b4f84, CONST, LOCATE=0x105b4f84
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b4f8c, CONST, LOCATE=0x105b4f8c
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b4f94, CONST, LOCATE=0x105b4f94
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b4f9c, CONST, LOCATE=0x105b4f9c
@@ -10344,15 +10344,15 @@
 	.SECTION	FP_105b4fbc, CONST, LOCATE=0x105b4fbc
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b4fc4, CONST, LOCATE=0x105b4fc4
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b4fcc, CONST, LOCATE=0x105b4fcc
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b4fd4, CONST, LOCATE=0x105b4fd4
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4fdc, CONST, LOCATE=0x105b4fdc
-	.DATA.L	_invoke_virtual_slot_5_104949f6
+	.DATA.L	_gui_rect_set_color
 	.SECTION	FP_105b4fe4, CONST, LOCATE=0x105b4fe4
-	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.DATA.L	_gui_rect_set_bounds
 	.SECTION	FP_105b4fec, CONST, LOCATE=0x105b4fec
 	.DATA.L	_FUN_1049566c
 	.SECTION	FP_105b500c, CONST, LOCATE=0x105b500c
@@ -10364,23 +10364,23 @@
 	.SECTION	FP_105b5024, CONST, LOCATE=0x105b5024
 	.DATA.L	_cls_105b4ff0_delete
 	.SECTION	FP_105b502c, CONST, LOCATE=0x105b502c
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b5034, CONST, LOCATE=0x105b5034
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b503c, CONST, LOCATE=0x105b503c
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b5044, CONST, LOCATE=0x105b5044
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b504c, CONST, LOCATE=0x105b504c
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b5054, CONST, LOCATE=0x105b5054
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b505c, CONST, LOCATE=0x105b505c
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b5064, CONST, LOCATE=0x105b5064
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b506c, CONST, LOCATE=0x105b506c
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b5074, CONST, LOCATE=0x105b5074
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b507c, CONST, LOCATE=0x105b507c
@@ -10388,7 +10388,7 @@
 	.SECTION	FP_105b5084, CONST, LOCATE=0x105b5084
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b508c, CONST, LOCATE=0x105b508c
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b5094, CONST, LOCATE=0x105b5094
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b509c, CONST, LOCATE=0x105b509c
@@ -10402,7 +10402,7 @@
 	.SECTION	FP_105b50bc, CONST, LOCATE=0x105b50bc
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b50c4, CONST, LOCATE=0x105b50c4
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b50cc, CONST, LOCATE=0x105b50cc
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b50d4, CONST, LOCATE=0x105b50d4
@@ -11108,23 +11108,23 @@
 	.SECTION	FP_105b8ad0, CONST, LOCATE=0x105b8ad0
 	.DATA.L	_cls_105b8a9c_delete
 	.SECTION	FP_105b8ad8, CONST, LOCATE=0x105b8ad8
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b8ae0, CONST, LOCATE=0x105b8ae0
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b8ae8, CONST, LOCATE=0x105b8ae8
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b8af0, CONST, LOCATE=0x105b8af0
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b8af8, CONST, LOCATE=0x105b8af8
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b8b00, CONST, LOCATE=0x105b8b00
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b8b08, CONST, LOCATE=0x105b8b08
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b8b10, CONST, LOCATE=0x105b8b10
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b8b18, CONST, LOCATE=0x105b8b18
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b8b20, CONST, LOCATE=0x105b8b20
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b8b28, CONST, LOCATE=0x105b8b28
@@ -11132,7 +11132,7 @@
 	.SECTION	FP_105b8b30, CONST, LOCATE=0x105b8b30
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b8b38, CONST, LOCATE=0x105b8b38
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b8b40, CONST, LOCATE=0x105b8b40
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b8b48, CONST, LOCATE=0x105b8b48
@@ -11146,7 +11146,7 @@
 	.SECTION	FP_105b8b68, CONST, LOCATE=0x105b8b68
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b8b70, CONST, LOCATE=0x105b8b70
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b8b78, CONST, LOCATE=0x105b8b78
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b8b80, CONST, LOCATE=0x105b8b80
@@ -11160,23 +11160,23 @@
 	.SECTION	FP_105b8bf8, CONST, LOCATE=0x105b8bf8
 	.DATA.L	_cls_105b8bc4_delete
 	.SECTION	FP_105b8c00, CONST, LOCATE=0x105b8c00
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b8c08, CONST, LOCATE=0x105b8c08
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b8c10, CONST, LOCATE=0x105b8c10
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b8c18, CONST, LOCATE=0x105b8c18
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b8c20, CONST, LOCATE=0x105b8c20
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b8c28, CONST, LOCATE=0x105b8c28
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b8c30, CONST, LOCATE=0x105b8c30
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b8c38, CONST, LOCATE=0x105b8c38
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b8c40, CONST, LOCATE=0x105b8c40
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b8c48, CONST, LOCATE=0x105b8c48
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b8c50, CONST, LOCATE=0x105b8c50
@@ -11184,7 +11184,7 @@
 	.SECTION	FP_105b8c58, CONST, LOCATE=0x105b8c58
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b8c60, CONST, LOCATE=0x105b8c60
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b8c68, CONST, LOCATE=0x105b8c68
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b8c70, CONST, LOCATE=0x105b8c70
@@ -11198,7 +11198,7 @@
 	.SECTION	FP_105b8c90, CONST, LOCATE=0x105b8c90
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b8c98, CONST, LOCATE=0x105b8c98
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b8ca0, CONST, LOCATE=0x105b8ca0
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b8ca8, CONST, LOCATE=0x105b8ca8
@@ -11264,23 +11264,23 @@
 	.SECTION	FP_105b98d0, CONST, LOCATE=0x105b98d0
 	.DATA.L	_cls_105b989c_delete
 	.SECTION	FP_105b98d8, CONST, LOCATE=0x105b98d8
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b98e0, CONST, LOCATE=0x105b98e0
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105b98e8, CONST, LOCATE=0x105b98e8
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105b98f0, CONST, LOCATE=0x105b98f0
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105b98f8, CONST, LOCATE=0x105b98f8
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105b9900, CONST, LOCATE=0x105b9900
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105b9908, CONST, LOCATE=0x105b9908
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105b9910, CONST, LOCATE=0x105b9910
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105b9918, CONST, LOCATE=0x105b9918
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105b9920, CONST, LOCATE=0x105b9920
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105b9928, CONST, LOCATE=0x105b9928
@@ -11288,7 +11288,7 @@
 	.SECTION	FP_105b9930, CONST, LOCATE=0x105b9930
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105b9938, CONST, LOCATE=0x105b9938
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105b9940, CONST, LOCATE=0x105b9940
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105b9948, CONST, LOCATE=0x105b9948
@@ -11302,17 +11302,17 @@
 	.SECTION	FP_105b9968, CONST, LOCATE=0x105b9968
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105b9970, CONST, LOCATE=0x105b9970
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b9978, CONST, LOCATE=0x105b9978
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105b9980, CONST, LOCATE=0x105b9980
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b9988, CONST, LOCATE=0x105b9988
-	.DATA.L	_invoke_virtual_slot_5_104949f6
+	.DATA.L	_gui_rect_set_color
 	.SECTION	FP_105b9990, CONST, LOCATE=0x105b9990
-	.DATA.L	_dispatch_three_virtual_calls_10494a7a
+	.DATA.L	_gui_rect_set_bounds
 	.SECTION	FP_105b9998, CONST, LOCATE=0x105b9998
-	.DATA.L	_FUN_10494b72
+	.DATA.L	_gui_rect_clamp_min_size
 	.SECTION	FP_105b9a50, CONST, LOCATE=0x105b9a50
 	.DATA.L	_return_1_stub_104cf812
 	.SECTION	FP_105b9a58, CONST, LOCATE=0x105b9a58
@@ -11904,23 +11904,23 @@
 	.SECTION	FP_105c13a0, CONST, LOCATE=0x105c13a0
 	.DATA.L	_cls_105c136c_delete
 	.SECTION	FP_105c13a8, CONST, LOCATE=0x105c13a8
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105c13b0, CONST, LOCATE=0x105c13b0
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105c13b8, CONST, LOCATE=0x105c13b8
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105c13c0, CONST, LOCATE=0x105c13c0
-	.DATA.L	_call_virtual_slot_if_flag_set_1049477e
+	.DATA.L	_gui_leaf_render
 	.SECTION	FP_105c13c8, CONST, LOCATE=0x105c13c8
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_105c13d0, CONST, LOCATE=0x105c13d0
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105c13d8, CONST, LOCATE=0x105c13d8
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105c13e0, CONST, LOCATE=0x105c13e0
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105c13e8, CONST, LOCATE=0x105c13e8
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105c13f0, CONST, LOCATE=0x105c13f0
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105c13f8, CONST, LOCATE=0x105c13f8
@@ -11928,7 +11928,7 @@
 	.SECTION	FP_105c1400, CONST, LOCATE=0x105c1400
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105c1408, CONST, LOCATE=0x105c1408
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105c1410, CONST, LOCATE=0x105c1410
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105c1418, CONST, LOCATE=0x105c1418
@@ -11942,7 +11942,7 @@
 	.SECTION	FP_105c1438, CONST, LOCATE=0x105c1438
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105c1440, CONST, LOCATE=0x105c1440
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105c1448, CONST, LOCATE=0x105c1448
 	.DATA.L	_invoke_virtual_slot_on_three_members_104e7b12
 	.SECTION	FP_105c1450, CONST, LOCATE=0x105c1450
@@ -13230,11 +13230,11 @@
 	.SECTION	FP_105d6830, CONST, LOCATE=0x105d6830
 	.DATA.L	_cls_105d67fc_delete
 	.SECTION	FP_105d6838, CONST, LOCATE=0x105d6838
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105d6840, CONST, LOCATE=0x105d6840
-	.DATA.L	_set_flag_if_callee_nonzero
+	.DATA.L	_gui_leaf_mark_dirty_if_visible
 	.SECTION	FP_105d6848, CONST, LOCATE=0x105d6848
-	.DATA.L	_read_byte_at_offset_9_10494778
+	.DATA.L	_gui_leaf_is_dirty
 	.SECTION	FP_105d6850, CONST, LOCATE=0x105d6850
 	.DATA.L	_empty_stub_1051b984
 	.SECTION	FP_105d6858, CONST, LOCATE=0x105d6858
@@ -13242,11 +13242,11 @@
 	.SECTION	FP_105d6860, CONST, LOCATE=0x105d6860
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_105d6868, CONST, LOCATE=0x105d6868
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_105d6870, CONST, LOCATE=0x105d6870
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_105d6878, CONST, LOCATE=0x105d6878
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_105d6880, CONST, LOCATE=0x105d6880
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_105d6888, CONST, LOCATE=0x105d6888
@@ -13254,7 +13254,7 @@
 	.SECTION	FP_105d6890, CONST, LOCATE=0x105d6890
 	.DATA.L	_gui_component_get_drawable
 	.SECTION	FP_105d6898, CONST, LOCATE=0x105d6898
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_105d68a0, CONST, LOCATE=0x105d68a0
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_105d68a8, CONST, LOCATE=0x105d68a8
@@ -13268,7 +13268,7 @@
 	.SECTION	FP_105d68c8, CONST, LOCATE=0x105d68c8
 	.DATA.L	_gui_component_match_id
 	.SECTION	FP_105d68d0, CONST, LOCATE=0x105d68d0
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105d68d8, CONST, LOCATE=0x105d68d8
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_105d68e0, CONST, LOCATE=0x105d68e0
@@ -13844,7 +13844,7 @@
 	.SECTION	FP_1061e4f4, CONST, LOCATE=0x1061e4f4
 	.DATA.L	_cls_1061e4c0_delete
 	.SECTION	FP_1061e4fc, CONST, LOCATE=0x1061e4fc
-	.DATA.L	_empty_stub_10494758
+	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_1061e504, CONST, LOCATE=0x1061e504
 	.DATA.L	_invoke_virtual_slot_8_on_nested_object
 	.SECTION	FP_1061e50c, CONST, LOCATE=0x1061e50c
@@ -13856,11 +13856,11 @@
 	.SECTION	FP_1061e524, CONST, LOCATE=0x1061e524
 	.DATA.L	_gui_component_noop_slot12
 	.SECTION	FP_1061e52c, CONST, LOCATE=0x1061e52c
-	.DATA.L	_return_0_stub_104947be
+	.DATA.L	_gui_leaf_stub_false_a
 	.SECTION	FP_1061e534, CONST, LOCATE=0x1061e534
 	.DATA.L	_gui_component_noop_slot14
 	.SECTION	FP_1061e53c, CONST, LOCATE=0x1061e53c
-	.DATA.L	_return_0_stub_104947c2
+	.DATA.L	_gui_leaf_stub_false_b
 	.SECTION	FP_1061e544, CONST, LOCATE=0x1061e544
 	.DATA.L	_gui_component_attach_drawable
 	.SECTION	FP_1061e54c, CONST, LOCATE=0x1061e54c
@@ -13868,7 +13868,7 @@
 	.SECTION	FP_1061e554, CONST, LOCATE=0x1061e554
 	.DATA.L	_invoke_virtual_slot_if_flag_set_1053426c
 	.SECTION	FP_1061e55c, CONST, LOCATE=0x1061e55c
-	.DATA.L	_empty_stub_104947c6
+	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_1061e564, CONST, LOCATE=0x1061e564
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_1061e56c, CONST, LOCATE=0x1061e56c
@@ -13882,7 +13882,7 @@
 	.SECTION	FP_1061e58c, CONST, LOCATE=0x1061e58c
 	.DATA.L	_dispatch_virtual_if_flag_clear
 	.SECTION	FP_1061e594, CONST, LOCATE=0x1061e594
-	.DATA.L	_return_0_stub_104947c8
+	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_1061e59c, CONST, LOCATE=0x1061e59c
 	.DATA.L	_gui_component_set_drawable_style
 	.SECTION	FP_1061e5a4, CONST, LOCATE=0x1061e5a4

@@ -6,7 +6,7 @@
  *   each entry.
  * summary:
  *   The function retrieves a context pointer via get_or_init_sram_block_10409fec and calls
- *   a helper at 0x1040a01e. It then calls dispatch_object_event_and_notify on the input
+ *   a helper at 0x1040a01e. It then calls gui_item_render on the input
  *   object. It iterates through a list of pointers stored at offset 0x48 in the input
  *   object, calling virtual methods at offsets 0x54, 0xc4, and 0xbc on each entry's vtable
  *   (located at offset 0xc of the entry). Finally, it calls a helper at 0x1040a020 with the
@@ -28,7 +28,7 @@ void gui_container_on_exit(cls_105b44b4 *raw_self)
 
   sram_block = get_or_init_sram_block_10409fec();
   empty_stub_1040a01e(sram_block, self->base.base.component_id);
-  dispatch_object_event_and_notify((cls_105b48dc *)raw_self);
+  gui_item_render((cls_105b48dc *)raw_self);
 
   child_ptr = (int *)self->children.begin;
   if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {

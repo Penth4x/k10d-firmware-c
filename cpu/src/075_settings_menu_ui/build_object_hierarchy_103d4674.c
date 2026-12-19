@@ -136,7 +136,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar17, iVar14);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0022,(void *)0x158,(void *)0xd8));
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0023,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar18,uVar19);
+  gui_decorator_set_wrapped(pvVar18,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0024,(void *)0x158,(void *)0xd8);
   gui_item_add_sub_item((int)pvVar18, iVar14);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0025,(void *)0x170,(void *)0x108);
@@ -145,7 +145,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar18, iVar14);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0027,(void *)0x1d0,(void *)0xd8));
   pvVar35 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0028,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar35,uVar19);
+  gui_decorator_set_wrapped(pvVar35,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0029,(void *)0x1d0,(void *)0xd8);
   gui_item_add_sub_item((int)pvVar35, iVar14);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c002a,(void *)0x1d0,(void *)0x108);
@@ -154,7 +154,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar35, iVar14);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c002c,(void *)0x218,(void *)0xd8));
   pvVar20 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c002d,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar20,uVar19);
+  gui_decorator_set_wrapped(pvVar20,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c002e,(void *)0x218,(void *)0xd8);
   gui_item_add_sub_item((int)pvVar20, iVar14);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c002f,(void *)0x218,(void *)0x108);
@@ -183,7 +183,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   graph_link_nextprev((int)pvVar20,(int)pvVar35,0xe,pvVar41);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0035,(void *)0x158,(void *)0xd8));
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0036,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar18,uVar19);
+  gui_decorator_set_wrapped(pvVar18,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0037,(void *)0x158,(void *)0xd8);
   gui_item_add_sub_item((int)pvVar18, iVar14);
   iVar25 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0038,(void *)0x158,(void *)0x108);
@@ -192,7 +192,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar18, iVar26);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c003a,(void *)0x1a0,(void *)0xd8));
   pvVar35 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c003b,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar35,uVar19);
+  gui_decorator_set_wrapped(pvVar35,uVar19);
   iVar27 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c003c,(void *)0x1a0,(void *)0xd8);
   gui_item_add_sub_item((int)pvVar35, iVar27);
   iVar28 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c003d,(void *)0x1a0,(void *)0x108);
@@ -201,7 +201,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar35, iVar29);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c003f,(void *)0x1e8,(void *)0xd8));
   pvVar20 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0040,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar20,uVar19);
+  gui_decorator_set_wrapped(pvVar20,uVar19);
   iVar30 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0041,(void *)0x1e8,(void *)0xd8);
   gui_item_add_sub_item((int)pvVar20, iVar30);
   iVar31 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0042,(void *)0x200,(void *)0x108);
@@ -230,19 +230,19 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   graph_link_nextprev((int)pvVar20,(int)pvVar35,0xe,pvVar42);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0048,(void *)0x158,(void *)0xd8));
   pvVar18 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0049,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar18,uVar19);
+  gui_decorator_set_wrapped(pvVar18,uVar19);
   gui_item_add_sub_item((int)pvVar18, iVar14);
   gui_item_add_sub_item((int)pvVar18, iVar25);
   gui_item_add_sub_item((int)pvVar18, iVar26);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c004a,(void *)0x1a0,(void *)0xd8));
   pvVar35 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c004b,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar35,uVar19);
+  gui_decorator_set_wrapped(pvVar35,uVar19);
   gui_item_add_sub_item((int)pvVar35, iVar27);
   gui_item_add_sub_item((int)pvVar35, iVar28);
   gui_item_add_sub_item((int)pvVar35, iVar29);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c004c,(void *)0x1e8,(void *)0xd8));
   pvVar20 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c004d,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar20,uVar19);
+  gui_decorator_set_wrapped(pvVar20,uVar19);
   gui_item_add_sub_item((int)pvVar20, iVar30);
   gui_item_add_sub_item((int)pvVar20, iVar31);
   gui_item_add_sub_item((int)pvVar20, iVar32);
@@ -273,7 +273,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar18, iVar14);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0054,(void *)0x158,(void *)0x138));
   pvVar35 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0055,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar35,uVar19);
+  gui_decorator_set_wrapped(pvVar35,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0056,(void *)0x158,(void *)0x138);
   gui_item_add_sub_item((int)pvVar35, iVar14);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0057,(void *)0x158,(void *)0x168);
@@ -282,7 +282,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar35, iVar14);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0059,(void *)0x158,(void *)0x138));
   pvVar20 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c005a,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar20,uVar19);
+  gui_decorator_set_wrapped(pvVar20,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c005b,(void *)0x158,(void *)0x138);
   gui_item_add_sub_item((int)pvVar20, iVar14);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c005c,(void *)0x158,(void *)0x168);
@@ -291,7 +291,7 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   gui_item_add_sub_item((int)pvVar20, iVar14);
   uVar19 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c005e,(void *)0x1a0,(void *)0x138));
   pvVar41 = (void *)app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c005f,(void *)(0),(void *)(0));
-  write_field_at_offset_0x48(pvVar41,uVar19);
+  gui_decorator_set_wrapped(pvVar41,uVar19);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0060,(void *)0x1a0,(void *)0x138);
   gui_item_add_sub_item((int)pvVar41, iVar14);
   iVar14 = app_obj_factory((int *)(param_1->field_0x4),(void *)0x18c0061,(void *)0x1a0,(void *)0x168);

@@ -10,7 +10,7 @@
  *   iVar3 - 0x7ffe6870). It then calls menu_item_register with param_1 to obtain an object
  *   pointer. If param_2 is 0, it directly invokes virtual slot 1 (offset 0xc) of the sub-
  *   object at puVar1[3] with argument 0. If param_2 is non-zero, it first calls
- *   call_helper_and_set_flag_10494b88 with the object pointer, then invokes the same
+ *   gui_box_set_fill_color with the object pointer, then invokes the same
  *   virtual slot with argument 1. The specific camera subsystem is not identifiable from
  *   the available information.
  * @end */
@@ -36,7 +36,7 @@ void register_menu_item_and_set_state_10389238(cls_10559760 *param_1,int param_2
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    call_helper_and_set_flag_10494b88(puVar1,0x80019794);
+    gui_box_set_fill_color(puVar1,0x80019794);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

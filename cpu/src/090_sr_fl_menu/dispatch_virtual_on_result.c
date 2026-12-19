@@ -10,7 +10,7 @@
  *   menu_item_register. If configure_pipeline_with_settings returns 0, it calls virtual
  *   slot 1 of the object with argument 0. Otherwise, it copies three 4-byte values from a
  *   pointer stored at param_1+0x3c into param_1+0x44..0x4c, calls
- *   call_helper_and_set_flag_10494b88, and then calls the same virtual slot with argument
+ *   gui_box_set_fill_color, and then calls the same virtual slot with argument
  *   1.
  * @end */
 #include "frv_intrinsics.h"
@@ -45,7 +45,7 @@ void dispatch_virtual_on_result(int param_1,uint8_t param_2)
     *(uint32_t *)(param_1 + 0x44) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 4);
     *(uint32_t *)(param_1 + 0x48) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 8);
     *(uint32_t *)(param_1 + 0x4c) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 0xc);
-    call_helper_and_set_flag_10494b88(puVar1,0x44 + (uint32_t)param_1);
+    gui_box_set_fill_color(puVar1,0x44 + (uint32_t)param_1);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

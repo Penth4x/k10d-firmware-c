@@ -8,7 +8,7 @@
  *   The function takes a parent object pointer and initializes its sub-structures. It calls
  *   app_obj_factory repeatedly to create numerous sub-objects with IDs ranging from
  *   0x3050000 to 0x3050021, specifying offsets and sizes for each. It then links these
- *   objects using write_field_at_offset_0x48 and gui_item_add_sub_item,
+ *   objects using gui_decorator_set_wrapped and gui_item_add_sub_item,
  *   and registers them with the parent via iterate_and_remove_list_entry. Finally, it calls
  *   set_object_field_at_offset_0x10 to finalize the initialization. The pattern of creating
  *   multiple similar objects with sequential IDs and linking them suggests a generic object
@@ -83,10 +83,10 @@ void init_object_with_sub_entries(cls_10558b34 *param_1,uint32_t param_2,void *p
   pvVar25 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3050011,(void *)(0),(void *)(0));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar24),(uint16_t)(0x1e0),(uint16_t)(1));
   iVar26 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3050015,(void *)0x50,(void *)0x150);
-  write_field_at_offset_0x48(pvVar16,uVar15);
-  write_field_at_offset_0x48(pvVar19,uVar18);
-  write_field_at_offset_0x48(pvVar22,uVar21);
-  write_field_at_offset_0x48(pvVar25,uVar24);
+  gui_decorator_set_wrapped(pvVar16,uVar15);
+  gui_decorator_set_wrapped(pvVar19,uVar18);
+  gui_decorator_set_wrapped(pvVar22,uVar21);
+  gui_decorator_set_wrapped(pvVar25,uVar24);
   gui_item_add_sub_item((int)pvVar16, iVar17);
   gui_item_add_sub_item((int)pvVar19, iVar20);
   gui_item_add_sub_item((int)pvVar22, iVar23);
@@ -103,8 +103,8 @@ void init_object_with_sub_entries(cls_10558b34 *param_1,uint32_t param_2,void *p
   pvVar29 = (void *)0x50;
   pvVar30 = (void *)0x150;
   iVar26 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3050021,(void *)0x50,(void *)0x150);
-  write_field_at_offset_0x48(pvVar27,uVar15);
-  write_field_at_offset_0x48(pvVar28,uVar18);
+  gui_decorator_set_wrapped(pvVar27,uVar15);
+  gui_decorator_set_wrapped(pvVar28,uVar18);
   gui_item_add_sub_item((int)pvVar27, iVar17);
   gui_item_add_sub_item((int)pvVar28, iVar23);
   gui_item_add_sub_item((int)pvVar27, iVar26);

@@ -9,7 +9,7 @@
  *   of the input object. It loops through the array of pointers, calling
  *   gui_component_is_visible on each element. If that call returns non-zero, it performs a
  *   virtual call on the element using the vtable pointer at offset 0xc. Finally, it calls
- *   invoke_virtual_destroy_on_range on the input object. The specific role of the objects
+ *   gui_item_on_focus_blur on the input object. The specific role of the objects
  *   and the virtual method is not determinable from the provided context.
  * @end */
 #include "frv_intrinsics.h"
@@ -38,5 +38,5 @@ void gui_container_draw_children(cls_105b44b4 *raw_self)
       child_ptr = child_ptr + 1;
     } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  invoke_virtual_destroy_on_range((cls_105b48dc *)raw_self);
+  gui_item_on_focus_blur((cls_105b48dc *)raw_self);
 }

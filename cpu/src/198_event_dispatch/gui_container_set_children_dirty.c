@@ -14,7 +14,7 @@ void gui_container_set_children_dirty(cls_105b4dac *raw_self, uint32_t val)
   int child_obj;
   int vtbl_ptr;
 
-  invoke_virtual_method_on_range_10494388((cls_105b48dc *)raw_self, val);
+  gui_item_set_sub_items_dirty((cls_105b48dc *)raw_self, val);
   child_ptr = (int *)self->children.begin;
   if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {

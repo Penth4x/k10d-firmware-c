@@ -8,7 +8,7 @@
  *   The function first performs a backward loop copying 12 32-bit words (48 bytes) from the
  *   source pointer param_3 into a fixed global address (0x10408a52 - 0x7ffe3194). It then
  *   calls menu_item_register with param_1 to obtain an object pointer. Depending on
- *   param_2, it either calls call_helper_and_set_flag_10494b88 or skips it, and finally
+ *   param_2, it either calls gui_box_set_fill_color or skips it, and finally
  *   invokes virtual slot 1 (offset 0xc) of the sub-object at offset 0x18 (puVar1[3]) with
  *   an argument of 0 or 1. The specific camera subsystem is not identifiable from the
  *   provided callees or code structure.
@@ -35,7 +35,7 @@ void copy_twelve_words_and_dispatch(cls_10599780 *param_1,int param_2,int param_
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    call_helper_and_set_flag_10494b88(puVar1,0x8001ce70);
+    gui_box_set_fill_color(puVar1,0x8001ce70);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

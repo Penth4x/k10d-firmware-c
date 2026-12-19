@@ -8,7 +8,7 @@
  *   The function writes grid dimensions and offsets into a struct at param_1. It then
  *   iterates to create multiple child objects via app_obj_factory, calculating their
  *   positions based on the grid layout. It establishes parent-child relationships between
- *   these objects using write_field_at_offset_0x48 and write_field_at_offset_0x10, and
+ *   these objects using gui_decorator_set_wrapped and write_field_at_offset_0x10, and
  *   links them into a larger tree structure using iterate_and_remove_list_entry and
  *   graph_link_nextprev. Finally, it associates the constructed tree with the main object
  *   via set_object_field_at_offset_0x10.
@@ -156,7 +156,7 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   puVar26 = puVar24;
   if (0 < (int)param_1->field_0x5c) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar26 + -0xd0),*(uint32_t *)(puVar26 + -0xe0));
+      gui_decorator_set_wrapped(*(void **)(puVar26 + -0xd0),*(uint32_t *)(puVar26 + -0xe0));
       iStack_1b0 = iStack_1b0 + 1;
       puVar26 = puVar26 + 4;
     } while (iStack_1b0 < (int)param_1->field_0x5c);
@@ -249,7 +249,7 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   puVar26 = puVar24;
   if (0 < (int)param_1->field_0x5c) {
     do {
-      write_field_at_offset_0x48(*(void **)(puVar26 + -0x80),*(uint32_t *)(puVar26 + -0x90));
+      gui_decorator_set_wrapped(*(void **)(puVar26 + -0x80),*(uint32_t *)(puVar26 + -0x90));
       iVar23 = iVar23 + 1;
       puVar26 = puVar26 + 4;
     } while (iVar23 < (int)param_1->field_0x5c);
@@ -388,8 +388,8 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar17),(uint16_t)(0x180),(uint16_t)(1));
   iVar1 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x300004f,(void *)0x80,(void *)0xd8));
   iVar2 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3000051,(void *)0x80,(void *)0xd8));
-  write_field_at_offset_0x48(pvVar16,uVar5);
-  write_field_at_offset_0x48(pvVar18,uVar17);
+  gui_decorator_set_wrapped(pvVar16,uVar5);
+  gui_decorator_set_wrapped(pvVar18,uVar17);
   gui_item_add_sub_item((int)pvVar16, (void *)(iVar23));
   gui_item_add_sub_item((int)pvVar16, (void *)(iVar2));
   gui_item_add_sub_item((int)pvVar18, (void *)(iVar1));
