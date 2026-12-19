@@ -142,7 +142,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                 else {
                   pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
                   format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3330/*ROM*/,pvVar6,param_4);
-                  bVar8 = read_eeprom_blocks_to_heap(*param_1,frame_.auStack_5c);
+                  bVar8 = svc_dsp_adj_dat_load_from_sd(*param_1,frame_.auStack_5c);
                   if (bVar8) {
                     pcVar9 = &DAT_105b3340/*ROM*/;
                   }
@@ -164,7 +164,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
               else {
                 pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
                 format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3308/*ROM*/,pvVar6,param_4);
-                iVar7 = eeprom_adj_dump_0xa7(*param_1,frame_.auStack_5c);
+                iVar7 = svc_dsp_adj_dat_save_to_sd(*param_1,frame_.auStack_5c);
                 if (iVar7 == 0) {
                   pcVar9 = &DAT_105b3324/*ROM*/;
                 }

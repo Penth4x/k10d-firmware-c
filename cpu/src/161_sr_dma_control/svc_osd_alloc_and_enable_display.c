@@ -1,23 +1,11 @@
-/* @k10d init_display_buffers_and_enable @ 0x10470048
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * purpose:
- *   Allocates two 0x96000-byte buffers, configures the display object, enables output, and
- *   releases the buffers.
- * summary:
- *   Allocates two large memory blocks from the system heap and stores their pointers in the
- *   object at offsets 0x24 and 0x28. If both allocations succeed, it calls several
- *   configuration routines (sr_state_machine, sr_enable_channels, sr_cal_transfer) and
- *   enables the display output via display_output_enable. It then waits for 5000 units
- *   (likely ms) via check_kernel_call_success_10459fea before calling
- *   deactivate_display_state. Finally, it releases both memory blocks and nulls the
- *   pointers.
- * @end */
+/* @k10d svc_osd_alloc_and_enable_display @ 0x10470048
+ * ServiceCtrl: allocates two 0x96000-byte OSD buffers, configures display, enables output.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-void init_display_buffers_and_enable(int param_1)
+void svc_osd_alloc_and_enable_display(int param_1)
 
 {
   void *pvVar1;

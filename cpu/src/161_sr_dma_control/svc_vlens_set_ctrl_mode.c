@@ -1,12 +1,11 @@
-/* @k10d set_flag_based_on_param_10470714 @ 0x10470714
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * @end */
+/* @k10d svc_vlens_set_ctrl_mode @ 0x10470714
+ * ServiceCtrl: sets V-lens control mode based on param.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_based_on_param_10470714(int param_1,int param_2)
+void svc_vlens_set_ctrl_mode(int param_1,int param_2)
 
 {
   uint32_t uVar1;

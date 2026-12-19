@@ -28,7 +28,7 @@ void svc_af_pint_offset_monitor(int param_1)
 
   cfg_h = (uint16_t *)frame_.auStack_a0;
   svc_obj_set_af_pint_cancel(param_1, 0);
-  forward_event_to_subobject(param_1, 1);
+  svc_display_mgr_post_event(param_1, 1);
   cls_105a6cb4_new(&_cfg_18.cStack_18);
   cls_105a6b4c_new(&_cfg_18.cStack_10);
   check_kernel_call_success_10459fea(0x100);
@@ -74,7 +74,7 @@ void svc_af_pint_offset_monitor(int param_1)
 
   /* Teardown */
   svc_obj_set_af_pint_cancel(param_1, 0);
-  forward_event_to_subobject(param_1, 0);
+  svc_display_mgr_post_event(param_1, 0);
   cls_105a6b4c_delete(&_cfg_18.cStack_10, 2);
   cls_105a6cb4_delete(&_cfg_18.cStack_18, 2);
 }

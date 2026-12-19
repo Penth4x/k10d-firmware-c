@@ -39,7 +39,7 @@ bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
       csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
       sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
       sdfs_close(sd_fs, handle);
-      reset_subobject_at_offset_0x2c_104706a0(param_1);
+      svc_diag_ctrl_enter_service_mode(param_1);
       csv_buf[file_obj.field_0x10] = 0;
       eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
       cfg.offset = 0;
@@ -81,7 +81,7 @@ bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
       }
       heap_free_2((void *)eeprom_buf);
       heap_free_2((void *)csv_buf);
-      reset_subobject_at_offset_0x2c_104706b2(param_1);
+      svc_diag_ctrl_exit_service_mode(param_1);
     }
   }
   if (verified) {

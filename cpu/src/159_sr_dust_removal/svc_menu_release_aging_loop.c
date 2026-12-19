@@ -25,7 +25,7 @@ void svc_menu_release_aging_loop(int param_1,uint8_t *param_2,int param_3,uint8_
   dispatcher = *(uint32_t *)(singleton + 4);
   rel_ctx = svc_obj_get_release_ctx(param_1);
   svc_obj_set_cancel_flag(param_1, 0);
-  forward_event_to_subobject(param_1,1);
+  svc_display_mgr_post_event(param_1,1);
   release_context_two_fields(rel_ctx);
   release_three_sub_objects((uint32_t)rel_ctx);
   configure_object_subsystem(param_1,0);
@@ -100,7 +100,7 @@ void svc_menu_release_aging_loop(int param_1,uint8_t *param_2,int param_3,uint8_
   configure_object_subsystem(param_1,1);
   release_struct_fields_10466d8a(rel_ctx);
   release_context_two_fields(rel_ctx);
-  forward_event_to_subobject(param_1,0);
+  svc_display_mgr_post_event(param_1,0);
 
   /* Show "END" if requested */
   if (param_3 != 0) {
@@ -108,6 +108,6 @@ void svc_menu_release_aging_loop(int param_1,uint8_t *param_2,int param_3,uint8_
   }
 
   svc_obj_set_cancel_flag(param_1, 0);
-  forward_event_to_subobject(param_1,0);
+  svc_display_mgr_post_event(param_1,0);
   cls_105a6eac_delete(&cfg,2);
 }

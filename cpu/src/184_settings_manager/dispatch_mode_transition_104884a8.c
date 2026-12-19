@@ -73,7 +73,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       break;
     case 7:
       trigger_sr_cal_transfer_104867c0((int)param_1);
-      initialize_subsystem_object_10470732(*param_1);
+      svc_cpucom_send_cmd_0x0b_sync(*param_1);
       set_byte_at_offset_0x52(param_1,1);
       frame_.puStack_14 = (uint32_t *)0x0;
       break;

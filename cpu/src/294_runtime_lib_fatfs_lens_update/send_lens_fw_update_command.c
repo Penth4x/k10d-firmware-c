@@ -9,6 +9,6 @@
 void send_lens_fw_update_command(uint32_t *param_1)
 
 {
-  run_sr_dma_sequence(*param_1,param_1[0x15] + 0x40,0x1bfe);
+  svc_lens_cpu_fw_update(*param_1,param_1[0x15] + 0x40,0x1bfe);
   return;
 }

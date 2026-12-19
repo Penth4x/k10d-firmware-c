@@ -46,10 +46,10 @@ int eeprom_svc_save_body_csv(int param_1,void *param_2)
       cfg.offset = 0;
       cfg.size = (uint16_t)eeprom_size;
       cfg.buffer = eeprom_buf;
-      reset_subobject_at_offset_0x2c_104706a0(param_1);
+      svc_diag_ctrl_enter_service_mode(param_1);
       addr_str = (char *)0x0;
       svc_eeprom_raw_read(param_1,&cfg,0);
-      reset_subobject_at_offset_0x2c_104706b2(param_1);
+      svc_diag_ctrl_exit_service_mode(param_1);
       row_count = (uint)(eeprom_size / 32);
       if (0 < row_count) {
         for (row = 0; row < row_count; row++) {

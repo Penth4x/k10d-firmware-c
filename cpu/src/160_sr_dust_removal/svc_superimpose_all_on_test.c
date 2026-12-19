@@ -16,7 +16,7 @@ void svc_superimpose_all_on_test(int param_1)
 
   cfg_h = (uint16_t *)auStack_14;
   svc_obj_set_superimpose_cancel(param_1, 0);
-  forward_event_to_subobject(param_1, 1);
+  svc_display_mgr_post_event(param_1, 1);
   configure_timer_object(param_1, 1);
   /* Show " SUPERIMPOSE ALL ON..." OSD */
   cfg_h[1] = 3;
@@ -35,5 +35,5 @@ void svc_superimpose_all_on_test(int param_1)
   /* Disable superimpose + teardown */
   svc_diag_set_superimpose_all_on(param_1, 0);
   svc_obj_set_superimpose_cancel(param_1, 0);
-  forward_event_to_subobject(param_1, 0);
+  svc_display_mgr_post_event(param_1, 0);
 }

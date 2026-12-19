@@ -1,22 +1,11 @@
-/* @k10d read_eeprom_blocks_to_heap @ 0x10470228
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * purpose:
- *   Allocates a 72KB heap buffer and reads two EEPROM blocks (IDs 3 and 0x85) into it via a
- *   vtable interface.
- * summary:
- *   The function retrieves a global object pointer, constructs a temporary object, and
- *   checks a status field (0x12000). If valid, it allocates 0x12000 bytes on the heap. It
- *   then calls a virtual method (slot 5) to prepare a handle, and uses
- *   copy_buffer_with_clamped_length to read data from EEPROM block 3 (0x1000 bytes) and
- *   block 0x85 (0x8000 bytes) into the allocated buffer. Finally, it calls heap_free_2
- *   (likely free) on the buffer and returns the success status of the second read.
- * @end */
+/* @k10d svc_dsp_adj_dat_load_from_sd @ 0x10470228
+ * ServiceCtrl: reads 0x12000 B from SD via sdfs_*, writes DSP adj blocks 3 & 0x85.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-bool read_eeprom_blocks_to_heap(uint32_t param_1,void *param_2)
+bool svc_dsp_adj_dat_load_from_sd(uint32_t param_1,void *param_2)
 
 {
   int iVar1;

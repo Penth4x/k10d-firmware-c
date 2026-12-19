@@ -109,7 +109,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   }
   else {
     frame_.uStack_11c = 0;
-    forward_event_to_subobject(*param_1,1);
+    svc_display_mgr_post_event(*param_1,1);
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;

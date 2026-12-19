@@ -1,22 +1,11 @@
-/* @k10d compare_two_memory_blocks @ 0x1047038c
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * purpose:
- *   Allocates two 1 MiB buffers, fills them with sequential indices, and compares their
- *   contents via a helper.
- * summary:
- *   The function allocates two 0x100000-byte blocks from the system memory pool. It
- *   initializes the first buffer with a repeating sequence of integers (0,1,2,3) and zeros
- *   the second. It calls split_copy_by_alignment to process or compare the buffers. If the
- *   result is non-zero, it iterates through the buffers to find the first mismatch, logging
- *   the index and values via sr_dma_command. Finally, it releases both memory blocks and
- *   returns the comparison result.
- * @end */
+/* @k10d svc_sdram_dma_verify_test @ 0x1047038c
+ * ServiceCtrl: 1 MiB ramp DMA verify test (ROM strings %08X != Dst:%08X / Error / Time:%dmS).
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int compare_two_memory_blocks(int param_1)
+int svc_sdram_dma_verify_test(int param_1)
 
 {
   uint32_t uVar1;

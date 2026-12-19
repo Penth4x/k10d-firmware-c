@@ -1,24 +1,13 @@
-/* @k10d run_sr_dma_sequence @ 0x10470808
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * purpose:
- *   Sends two sequential commands via a helper, waits for a handshake line to clear, and
- *   returns success.
- * summary:
- *   The function calls sr_dma_command multiple times with varying parameters, likely for
- *   logging or state setup. It then calls execute_multi_byte_transfer and
- *   read_bytes_via_transfer_loop with a handle from get_cls_105a7db4_singleton, checking
- *   the result against a global constant. If successful, it calls cpucom_wait_line_clear to
- *   wait for a specific line to clear. The final boolean return value indicates whether the
- *   wait succeeded.
- * @end */
+/* @k10d svc_lens_cpu_fw_update @ 0x10470808
+ * ServiceCtrl: ===LENS CPU F/W UPDATE=== (ROM strings UPDATING/COMPLETE/VERIFY ERROR/ERROR/POWER OFF).
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool run_sr_dma_sequence(int param_1,int param_2,uint param_3)
+bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
 
 {
   int iVar1;

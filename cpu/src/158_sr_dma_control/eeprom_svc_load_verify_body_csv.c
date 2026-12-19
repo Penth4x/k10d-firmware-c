@@ -46,7 +46,7 @@ int eeprom_svc_load_verify_body_csv(int param_1,int param_2,int show_osd)
       sdfs_close(sd_fs, handle);
       eeprom_size = eeprom_svc_size_code_to_bytes(param_1);
       if ((ok != 0) && (0 < eeprom_size) && (eeprom_size < 0x801)) {
-        reset_subobject_at_offset_0x2c_104706a0(param_1);
+        svc_diag_ctrl_enter_service_mode(param_1);
         csv_buf[file_obj.field_0x10] = 0;
         eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
         cfg.offset = 0;
@@ -95,7 +95,7 @@ int eeprom_svc_load_verify_body_csv(int param_1,int param_2,int show_osd)
           heap_free_2((void *)verify_buf);
         }
         heap_free_2((void *)eeprom_buf);
-        reset_subobject_at_offset_0x2c_104706b2(param_1);
+        svc_diag_ctrl_exit_service_mode(param_1);
       }
       heap_free_2((void *)csv_buf);
     }

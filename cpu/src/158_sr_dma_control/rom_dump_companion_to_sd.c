@@ -27,7 +27,7 @@ int rom_dump_companion_to_sd(int param_1,void *param_2)
   sd_fs = sdfs_from_camera();
   ok = sdfs_open(sd_fs, param_2, 0, &handle);
   if (ok != 0) {
-    reset_subobject_at_offset_0x2c_104706a0(param_1);
+    svc_diag_ctrl_enter_service_mode(param_1);
     rom_buf = (uint8_t *)heap_alloc_2(0x4000);
     rom_addr = CPU_ROM_STORE;
     cfg.size = 0x4000;
@@ -41,7 +41,7 @@ int rom_dump_companion_to_sd(int param_1,void *param_2)
     }
     sdfs_close(sd_fs, handle);
     heap_free_2((void *)rom_buf);
-    reset_subobject_at_offset_0x2c_104706b2(param_1);
+    svc_diag_ctrl_exit_service_mode(param_1);
   }
   if (ok == 0) {
     sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);

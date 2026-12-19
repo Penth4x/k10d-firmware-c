@@ -1,22 +1,11 @@
-/* @k10d eeprom_adj_dump_0xa7 @ 0x10470158
- * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed dump_eeprom_adj_data)
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * purpose:
- *   Allocates a 0x12000 buffer, writes two segments to it via
- *   copy_buffer_with_length_check, and invokes a vtable sequence to process the data.
- * summary:
- *   The function allocates a 0x12000 byte buffer using heap_alloc_2. It calls
- *   copy_buffer_with_length_check twice with offsets 0 and 0x2000, likely writing data from
- *   a source identified by read_table_entry_field(pvVar1, 0xa7). It then retrieves an
- *   object via get_or_create_camera_object and calls three virtual methods (slots 5, 8, and
- *   6) on it, passing the buffer and size. Finally, it frees the buffer via heap_free_2.
- *   The caller context suggests this is a service operation for dumping adjustment data.
- * @end */
+/* @k10d svc_dsp_adj_dat_save_to_sd @ 0x10470158
+ * ServiceCtrl: reads DSP adj blocks 3 & 0x85 (0x12000 B) via SRAM table 0xa7, writes to SD.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t eeprom_adj_dump_0xa7(uint32_t param_1,void *param_2)
+uint32_t svc_dsp_adj_dat_save_to_sd(uint32_t param_1,void *param_2)
 
 {
   void *pvVar1;

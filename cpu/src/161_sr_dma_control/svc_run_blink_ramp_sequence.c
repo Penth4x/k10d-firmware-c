@@ -1,26 +1,13 @@
-/* @k10d deactivate_mode_context_1047059c @ 0x1047059c
- * name: model (proposed by the local model from the decompile, confidence 0.75)
- * unit: 161_sr_dma_control (unit names are model-proposed)
- * purpose:
- *   Deactivates a mode context by releasing two resources, invoking virtual cleanup
- *   methods, and resetting state fields.
- * summary:
- *   The function retrieves two resources via get_or_init_sram_buffer_104277bc and
- *   read_table_entry_field (with IDs 0x31 and 0x32), then calls set_flag_with_notify on
- *   both. It accesses a pointer at param_1+0x54 and calls set_flag2_with_notify, then
- *   modifies a field at param_1+0x44 via eventflag_clr_flg. It performs two virtual calls
- *   on an object pointed to by *(param_1+0x4c)+4 (slots at offsets 0x44 and 0x2c), likely
- *   for cleanup or notification. Finally, it releases the resources using
- *   clear_flag_with_notify and returns 1. The pattern suggests a teardown or deactivation
- *   sequence for a subsystem context.
- * @end */
+/* @k10d svc_run_blink_ramp_sequence @ 0x1047059c
+ * ServiceCtrl: drives 100-step blink timer +0x4c/+0x50/+0x54 waiting on +0x44 bit 2.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t deactivate_mode_context_1047059c(int param_1)
+uint32_t svc_run_blink_ramp_sequence(int param_1)
 
 {
   void *pvVar1;

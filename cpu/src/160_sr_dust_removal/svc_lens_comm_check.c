@@ -15,7 +15,7 @@ void svc_lens_comm_check(int param_1)
 
   cfg_h = (uint16_t *)auStack_14;
   svc_obj_set_lens_comm_cancel(param_1, 0);
-  forward_event_to_subobject(param_1, 1);
+  svc_display_mgr_post_event(param_1, 1);
   /* Show "LENS COMUNICATION CHECK" OSD */
   cfg_h[1] = 7;
   cfg_h[3] = 0xff;
@@ -23,8 +23,8 @@ void svc_lens_comm_check(int param_1)
   /* Wait 200ms */
   check_kernel_call_success_10459fea(0xc8);
   /* Run lens comm check via diag_ctrl */
-  reset_subobject_at_offset_0x2c_104706a0(param_1);
+  svc_diag_ctrl_enter_service_mode(param_1);
   call_helper_with_offset_and_zero_1046307c((int *)(svc_obj_get_diag_ctrl(param_1)));
   svc_obj_set_lens_comm_cancel(param_1, 0);
-  forward_event_to_subobject(param_1, 0);
+  svc_display_mgr_post_event(param_1, 0);
 }

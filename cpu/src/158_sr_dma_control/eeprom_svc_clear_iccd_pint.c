@@ -11,7 +11,7 @@
 void eeprom_svc_clear_iccd_pint(int param_1)
 
 {
-  forward_event_to_subobject(param_1,1);
+  svc_display_mgr_post_event(param_1,1);
   initialize_adjustment_state(param_1,1);
   sr_dma_command(param_1,3,1,&DAT_105a90e0/*ROM*/,3,0xff);
   check_kernel_call_success_10459fea(0x3e8);
