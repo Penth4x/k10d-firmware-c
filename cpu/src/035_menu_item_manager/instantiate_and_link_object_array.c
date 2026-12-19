@@ -4,7 +4,7 @@
  * purpose:
  *   Creates a set of objects via a factory call and links them into a parent structure.
  * summary:
- *   The function calls app_obj_factory repeatedly with sequential IDs (0x3070000-0x307001c)
+ *   The function calls gui_factory_create_component repeatedly with sequential IDs (0x3070000-0x307001c)
  *   and varying size parameters to instantiate numerous objects. It then uses
  *   iterate_and_remove_list_entry to add these objects to a parent structure (pvVar1) and
  *   gui_item_add_sub_item/graph_link_nextprev to establish relationships
@@ -50,42 +50,42 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   void *pvVar30;
   void *pvVar31;
   
-  iterate_range_and_call_match((char*)(param_1) ->field_0x24,(uint *)0x1055d6c8/*ROM*/,param_3,param_4);
-  pvVar1 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070000,(void *)(0),(void *)(0));
-  pvVar2 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070001,(void *)(0),(void *)(0));
-  pvVar3 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070002,(void *)0x20,(void *)0x18);
-  pvVar4 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070003,(void *)0x1a0,(void *)0x18);
-  pvVar5 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070004,(void *)0x1e8,(void *)0x18);
-  pvVar6 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070005,(void *)0x200,(void *)0x18);
-  pvVar7 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070006,(void *)0x218,(void *)0x48);
-  pvVar8 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070007,(void *)0x20,(void *)0x90);
+  gui_factory_register_info_table((char*)(param_1) ->field_0x24,(uint *)0x1055d6c8/*ROM*/,param_3,param_4);
+  pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070000,(void *)(0),(void *)(0));
+  pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070001,(void *)(0),(void *)(0));
+  pvVar3 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070002,(void *)0x20,(void *)0x18);
+  pvVar4 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070003,(void *)0x1a0,(void *)0x18);
+  pvVar5 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070004,(void *)0x1e8,(void *)0x18);
+  pvVar6 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070005,(void *)0x200,(void *)0x18);
+  pvVar7 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070006,(void *)0x218,(void *)0x48);
+  pvVar8 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070007,(void *)0x20,(void *)0x90);
   call_helper_and_set_flag_104b7726(pvVar8,0x240,1);
   call_helper_and_set_flag_104b7744(pvVar8,0x60,1);
-  pvVar9 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070017,(void *)0x20,(void *)0x198);
-  pvVar10 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070018,(void *)0x68,(void *)0x198);
-  pvVar11 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070019,(void *)0x20,(void *)0x198);
-  pvVar12 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x307001a,(void *)0x80,(void *)0x198);
-  pvVar13 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x307001b,(void *)0x1b8,(void *)0x198);
-  pvVar14 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x307001c,(void *)0x200,(void *)0x198);
-  iVar15 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x307000b,(void *)0x20,(void *)0x120);
-  iVar16 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x307000a,(void *)0x20,(void *)0x120);
-  pvVar17 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070008,(void *)(0),(void *)(0));
-  uVar18 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070009,(void *)0x50,(void *)0x120));
+  pvVar9 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070017,(void *)0x20,(void *)0x198);
+  pvVar10 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070018,(void *)0x68,(void *)0x198);
+  pvVar11 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070019,(void *)0x20,(void *)0x198);
+  pvVar12 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307001a,(void *)0x80,(void *)0x198);
+  pvVar13 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307001b,(void *)0x1b8,(void *)0x198);
+  pvVar14 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307001c,(void *)0x200,(void *)0x198);
+  iVar15 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307000b,(void *)0x20,(void *)0x120);
+  iVar16 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307000a,(void *)0x20,(void *)0x120);
+  pvVar17 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070008,(void *)(0),(void *)(0));
+  uVar18 = (uintptr_t)(gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070009,(void *)0x50,(void *)0x120));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar18),(uint16_t)(0x120),(uint16_t)(1));
-  iVar19 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x307000c,(void *)0x1a0,(void *)0x120);
-  iVar20 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x307000d,(void *)0x218,(void *)0x120);
-  pvVar21 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x307000e,(void *)0x1d0,(void *)0x120);
-  iVar22 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070012,(void *)0x20,(void *)0x150);
-  iVar23 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070011,(void *)0x20,(void *)0x150);
-  pvVar24 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x307000f,(void *)(0),(void *)(0));
-  uVar25 = (uintptr_t)(app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070010,(void *)0x50,(void *)0x150));
+  iVar19 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307000c,(void *)0x1a0,(void *)0x120);
+  iVar20 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307000d,(void *)0x218,(void *)0x120);
+  pvVar21 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307000e,(void *)0x1d0,(void *)0x120);
+  iVar22 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070012,(void *)0x20,(void *)0x150);
+  iVar23 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070011,(void *)0x20,(void *)0x150);
+  pvVar24 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x307000f,(void *)(0),(void *)(0));
+  uVar25 = (uintptr_t)(gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070010,(void *)0x50,(void *)0x150));
   call_helper_and_set_flag_104b7726((uint32_t *)(uVar25),(uint16_t)(0x120),(uint16_t)(1));
-  pvVar26 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070015,(void *)0x1d0,(void *)0x150);
-  pvVar27 = (void *)app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070016,(void *)0x1d0,(void *)0x150);
-  iVar28 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070013,(void *)0x1a0,(void *)0x150);
+  pvVar26 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070015,(void *)0x1d0,(void *)0x150);
+  pvVar27 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070016,(void *)0x1d0,(void *)0x150);
+  iVar28 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070013,(void *)0x1a0,(void *)0x150);
   pvVar30 = (void *)0x218;
   pvVar31 = (void *)0x150;
-  iVar29 = app_obj_factory((int *)(param_1->field_0x24),(void *)0x3070014,(void *)0x218,(void *)0x150);
+  iVar29 = gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070014,(void *)0x218,(void *)0x150);
   iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar30,pvVar31);

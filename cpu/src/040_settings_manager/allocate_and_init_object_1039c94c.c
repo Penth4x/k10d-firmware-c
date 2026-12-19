@@ -5,7 +5,7 @@
  *   Allocates an object via a helper, optionally initializes it, registers it, and invokes
  *   a virtual method.
  * summary:
- *   The function calls app_obj_factory to allocate or retrieve an object pointer, passing a
+ *   The function calls gui_factory_create_component to allocate or retrieve an object pointer, passing a
  *   value from param_1+0x20 and a computed offset. If param_6 is non-zero, it calls
  *   call_helper_and_set_flag_104b7726 to initialize the object with a scaled offset. It
  *   then calls iterate_and_remove_list_entry to register or link the object, and finally
@@ -23,7 +23,7 @@ int allocate_and_init_object_1039c94c(int param_1,int param_2,void *param_3,shor
   void *pvVar2;
   
   pvVar2 = (void *)((param_5 + -1) * 0x18 + 0x18U & 0xffff);
-  pvVar1 = (void *)app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
+  pvVar1 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
   if (param_6 != 0) {
     call_helper_and_set_flag_104b7726(pvVar1,param_7 * 0x18, (uint32_t)param_6);
   }

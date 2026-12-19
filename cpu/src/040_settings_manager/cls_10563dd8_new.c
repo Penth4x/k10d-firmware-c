@@ -22,7 +22,7 @@ cls_10563dd8 * cls_10563dd8_new(cls_10563dd8 *param_1)
     param_1->field_0x0 = (uint32_t)&DAT_10563dd8/*ROM*/;
     param_1->field_0x4 = (uint32_t)&DAT_10563e48/*ROM*/;
     param_1->field_0x8 = (uint32_t)&DAT_10563e70/*ROM*/;
-    uVar1 = get_or_init_static_buffer_10495746();
+    uVar1 = gui_factory_get_instance();
     param_1->field_0x20 = uVar1;
   }
   return param_1;

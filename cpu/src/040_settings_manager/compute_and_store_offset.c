@@ -6,8 +6,8 @@
  *   to a second function.
  * summary:
  *   The function reads a 32-bit value from offset 0x20 of the object pointed to by param_1.
- *   It calls app_obj_factory with this value, param_3, and two computed offsets derived
- *   from param_4 and param_5 (using a stride of 0x18). The return value of app_obj_factory
+ *   It calls gui_factory_create_component with this value, param_3, and two computed offsets derived
+ *   from param_4 and param_5 (using a stride of 0x18). The return value of gui_factory_create_component
  *   is then passed to gui_item_add_sub_item along with param_2. The
  *   specific roles of the callees and the data structures are not known.
  * @end */
@@ -20,7 +20,7 @@ void compute_and_store_offset(int param_1,int param_2,void *param_3,short param_
 {
   void *pVar1;
   
-  pVar1 = app_obj_factory((int *)(uint32_t)(*(uint32_t *)(param_1 + 0x20)),param_3,
+  pVar1 = gui_factory_create_component((int *)(uint32_t)(*(uint32_t *)(param_1 + 0x20)),param_3,
                        (char *)((param_4 + -1) * 0x18 + 0x1a),
                        (char *)((param_5 + -1) * 0x18 + 0x12));
   gui_item_add_sub_item(param_2, pVar1);

@@ -6,7 +6,7 @@
  *   via a callee.
  * summary:
  *   Calculates row and column offsets using 0x18 (24) byte strides for param_4 and param_5.
- *   Calls app_obj_factory to allocate memory using a size from param_1+0x20 and param_3.
+ *   Calls gui_factory_create_component to allocate memory using a size from param_1+0x20 and param_3.
  *   Passes the allocated pointer and calculated offsets to iterate_and_remove_list_entry
  *   for initialization. Returns the allocated pointer.
  * @end */
@@ -23,7 +23,7 @@ int allocate_and_init_2d_buffer_1039c9c0(int param_1,int param_2,void *param_3,i
   
   pvVar1 = (void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff);
   pvVar3 = (void *)((param_5 + -1) * 0x18 + 0x18U & 0xffff);
-  pvVar2 = (void *)app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),param_3,pvVar1,pvVar3);
+  pvVar2 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),param_3,pvVar1,pvVar3);
   iterate_and_remove_list_entry((void *)param_2,pvVar2,pvVar1,pvVar3);
   return (int)pvVar2;
 }

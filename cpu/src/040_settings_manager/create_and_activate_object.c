@@ -5,7 +5,7 @@
  *   Creates an object via a factory call, registers it with a manager, and invokes its
  *   virtual slot 1 with argument 1.
  * summary:
- *   The function calls app_obj_factory with a field from param_1 (offset 0x20) and param_3
+ *   The function calls gui_factory_create_component with a field from param_1 (offset 0x20) and param_3
  *   to obtain a new object pointer. It then passes this new object to
  *   iterate_and_remove_list_entry along with param_2 and two null pointers. Finally, it
  *   performs a virtual call on the new object, specifically invoking slot 1 (offset 0xc in
@@ -24,7 +24,7 @@ void create_and_activate_object(int param_1,int param_2,void *param_3)
   
   pvVar2 = (void *)0x0;
   pvVar3 = (void *)0x0;
-  pvVar1 = (void *)app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(0),(void *)(0));
+  pvVar1 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(0),(void *)(0));
   iterate_and_remove_list_entry((void *)param_2,pvVar1,pvVar2,pvVar3);
   (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
             ((int)pvVar1 + (int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8),1);

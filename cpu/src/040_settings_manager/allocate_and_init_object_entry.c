@@ -5,7 +5,7 @@
  *   Allocates an object entry, optionally initializes it, links it into a list, and calls a
  *   virtual method.
  * summary:
- *   The function calculates an offset based on param_5 and calls app_obj_factory to
+ *   The function calculates an offset based on param_5 and calls gui_factory_create_component to
  *   allocate or retrieve an object pointer. If param_7 is non-zero, it calls
  *   call_helper_and_set_flag_104b7726 to initialize the object at a specific offset. It
  *   then calls iterate_and_remove_list_entry to link the new object into a structure
@@ -24,7 +24,7 @@ int allocate_and_init_object_entry(int param_1,int param_2,void *param_3,short p
   void *pvVar2;
   
   pvVar2 = (void *)((param_5 + -1) * 0x18 + 0x18U & 0xffff);
-  pvVar1 = (void *)app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
+  pvVar1 = (void *)gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
   if (param_7 != 0) {
     call_helper_and_set_flag_104b7726(pvVar1,param_8 * 0x18, (uint32_t)param_7);
   }

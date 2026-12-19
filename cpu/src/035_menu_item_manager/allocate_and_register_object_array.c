@@ -5,8 +5,8 @@
  *   Allocates a series of child objects with specific dimensions and registers them into a
  *   parent container.
  * summary:
- *   The function initializes a base object via iterate_range_and_call_match, then allocates
- *   multiple child objects (IDs 0x3110000-0x311001d) using app_obj_factory. It configures
+ *   The function initializes a base object via gui_factory_register_info_table, then allocates
+ *   multiple child objects (IDs 0x3110000-0x311001d) using gui_factory_create_component. It configures
  *   their sizes using call_helper_and_set_flag_104b7726 and
  *   call_helper_and_set_flag_104b7744, and registers all allocated objects into the parent
  *   structure using iterate_and_remove_list_entry before finalizing with
@@ -59,9 +59,9 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   uint32_t vtbl_out [2];
   uint32_t pair_buf [5];
   
-  iterate_range_and_call_match((char*)(mgr) ->field_0x24,(uint *)0x10560260/*ROM*/,param_3,alloc_height);
-  base_obj = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110000,(void *)(0),(void *)(0));
-  template_obj = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110001,(void *)(0),(void *)(0));
+  gui_factory_register_info_table((char*)(mgr) ->field_0x24,(uint *)0x10560260/*ROM*/,param_3,alloc_height);
+  base_obj = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110000,(void *)(0),(void *)(0));
+  template_obj = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110001,(void *)(0),(void *)(0));
   (((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].fn)
             (vtbl_out,(int)((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].adj + (int)template_obj);
   field_a = return_first_word_1045c514(vtbl_out);
@@ -77,76 +77,76 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   } while (iVar35 != 0);
   (((vtbl_entry*)(field_b))[2].fn)((int)sub_offset + (int)template_obj,copy_buf);
   free_heap_block_if_flagged_1045bc54(copy_buf,2);
-  item_02 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110002,(void *)0x20,(void *)0x78);
+  item_02 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110002,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_02,0x240,1);
   call_helper_and_set_flag_104b7744(item_02,0x90,1);
-  item_03 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110003,(void *)0x20,(void *)0x78);
+  item_03 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110003,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_03,0x240,1);
   call_helper_and_set_flag_104b7744(item_03,0x90,1);
-  item_04 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110004,(void *)0x20,(void *)0x78);
+  item_04 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110004,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_04,0x240,1);
   call_helper_and_set_flag_104b7744(item_04,0x90,1);
-  item_05 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110005,(void *)0x20,(void *)0x78);
+  item_05 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110005,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_05,0x240,1);
   call_helper_and_set_flag_104b7744(item_05,0x90,1);
-  item_06 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110006,(void *)0x20,(void *)0x78);
+  item_06 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110006,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_06,0x240,1);
   call_helper_and_set_flag_104b7744(item_06,0x90,1);
-  item_07 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110007,(void *)0x20,(void *)0x78);
+  item_07 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110007,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_07,0x240,1);
   call_helper_and_set_flag_104b7744(item_07,0x90,1);
-  item_08 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110008,(void *)0x20,(void *)0x78);
+  item_08 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110008,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_08,0x240,1);
   call_helper_and_set_flag_104b7744(item_08,0x90,1);
-  item_09 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110009,(void *)0x20,(void *)0x78);
+  item_09 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110009,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_09,0x240,1);
   call_helper_and_set_flag_104b7744(item_09,0x90,1);
-  item_0a = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311000a,(void *)0x20,(void *)0x78);
+  item_0a = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311000a,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_0a,0x240,1);
   call_helper_and_set_flag_104b7744(item_0a,0x90,1);
-  item_0b = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311000b,(void *)0x20,(void *)0x78);
+  item_0b = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311000b,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_0b,0x240,1);
   call_helper_and_set_flag_104b7744(item_0b,0x90,1);
-  item_0c = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311000c,(void *)0x20,(void *)0x78);
+  item_0c = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311000c,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_0c,0x240,1);
   call_helper_and_set_flag_104b7744(item_0c,0x90,1);
-  item_0d = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311000d,(void *)0x20,(void *)0x78);
+  item_0d = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311000d,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_0d,0x240,1);
   call_helper_and_set_flag_104b7744(item_0d,0x90,1);
-  item_0e = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311000e,(void *)0x20,(void *)0x78);
+  item_0e = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311000e,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_0e,0x240,1);
   call_helper_and_set_flag_104b7744(item_0e,0x90,1);
-  item_0f = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311000f,(void *)0x20,(void *)0x78);
+  item_0f = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311000f,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_0f,0x240,1);
   call_helper_and_set_flag_104b7744(item_0f,0x90,1);
-  item_10 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110010,(void *)0x20,(void *)0x78);
+  item_10 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110010,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_10,0x240,1);
   call_helper_and_set_flag_104b7744(item_10,0x90,1);
-  item_11 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110011,(void *)0x20,(void *)0x78);
+  item_11 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110011,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_11,0x240,1);
   call_helper_and_set_flag_104b7744(item_11,0x90,1);
-  item_12 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110012,(void *)0x20,(void *)0x78);
+  item_12 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110012,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_12,0x240,1);
   call_helper_and_set_flag_104b7744(item_12,0x90,1);
-  item_13 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110013,(void *)0x20,(void *)0x78);
+  item_13 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110013,(void *)0x20,(void *)0x78);
   call_helper_and_set_flag_104b7726(item_13,0x240,1);
   call_helper_and_set_flag_104b7744(item_13,0x90,1);
-  item_14 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110014,(void *)0x20,(void *)0x90);
+  item_14 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110014,(void *)0x20,(void *)0x90);
   call_helper_and_set_flag_104b7726(item_14,0x240,1);
-  item_15 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110015,(void *)0x20,(void *)0x90);
+  item_15 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110015,(void *)0x20,(void *)0x90);
   call_helper_and_set_flag_104b7726(item_15,0x240,1);
-  item_16 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110016,(void *)0x20,(void *)0x90);
+  item_16 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110016,(void *)0x20,(void *)0x90);
   call_helper_and_set_flag_104b7726(item_16,0x240,1);
-  item_17 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110017,(void *)0x20,(void *)0x90);
+  item_17 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110017,(void *)0x20,(void *)0x90);
   call_helper_and_set_flag_104b7726(item_17,0x240,1);
-  item_18 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110018,(void *)(0),(void *)(0));
-  pvVar28 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x3110019,(void *)0x1b8,(void *)0x198);
-  pvVar29 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001a,(void *)0x200,(void *)0x198);
-  pvVar30 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001b,(void *)0x20,(void *)0x198);
-  pvVar31 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001c,(void *)0x80,(void *)0x198);
+  item_18 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110018,(void *)(0),(void *)(0));
+  pvVar28 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110019,(void *)0x1b8,(void *)0x198);
+  pvVar29 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311001a,(void *)0x200,(void *)0x198);
+  pvVar30 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311001b,(void *)0x20,(void *)0x198);
+  pvVar31 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311001c,(void *)0x80,(void *)0x198);
   pvVar33 = (void *)0x50;
   reg_height = (void *)0xf0;
-  pvVar32 = (void *)app_obj_factory((int *)(mgr->field_0x24),(void *)0x311001d,(void *)(0x50),(void *)0xf0);
+  pvVar32 = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x311001d,(void *)(0x50),(void *)0xf0);
   iterate_and_remove_list_entry(base_obj,template_obj,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,item_02,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,item_03,pvVar33,reg_height);

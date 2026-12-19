@@ -6,7 +6,7 @@
  *   the first as a child.
  * summary:
  *   The function initializes a parent object at param_1+0x24 using
- *   iterate_range_and_call_match. It then calls app_obj_factory 22 times to create child
+ *   gui_factory_register_info_table. It then calls gui_factory_create_component 22 times to create child
  *   objects with IDs ranging from 0x3130000 to 0x3130016, passing varying size and
  *   alignment parameters. One specific object (ID 0x3130016) is further configured with
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744. Finally, it
@@ -47,32 +47,32 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
   void *link_flag;
   void *link_target;
 
-  iterate_range_and_call_match((char *)menu_mgr->field_0x24, (uint *)0x10560594, init_ctx, init_flags);
+  gui_factory_register_info_table((char *)menu_mgr->field_0x24, (uint *)0x10560594, init_ctx, init_flags);
 
-  obj_0x3130000 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130000, (void *)0, (void *)0);
-  obj_0x3130001 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130001, (void *)0, (void *)0);
-  obj_0x3130002 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130002, (void *)0x20, (void *)0x18);
-  obj_0x3130003 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130003, (void *)0x20, (void *)0x18);
-  obj_0x3130004 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130004, (void *)0x20, (void *)0x18);
-  obj_0x3130005 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130005, (void *)0x20, (void *)0x18);
-  obj_0x3130006 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130006, (void *)0x20, (void *)0x18);
-  obj_0x3130007 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130007, (void *)0x1a0, (void *)0x18);
-  obj_0x3130008 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130008, (void *)0x1e8, (void *)0x18);
-  obj_0x3130009 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130009, (void *)0x200, (void *)0x18);
-  obj_0x313000a = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x313000a, (void *)0x20, (void *)0x48);
-  obj_0x313000b = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x313000b, (void *)0x20, (void *)0x48);
-  obj_0x313000c = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x313000c, (void *)0x20, (void *)0x48);
-  obj_0x313000d = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x313000d, (void *)0x218, (void *)0x48);
-  obj_0x313000e = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x313000e, (void *)0x218, (void *)0x78);
-  obj_0x313000f = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x313000f, (void *)0x200, (void *)0x168);
-  obj_0x3130010 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130010, (void *)0x200, (void *)0x168);
-  obj_0x3130011 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130011, (void *)0x20, (void *)0x168);
-  obj_0x3130012 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130012, (void *)0x20, (void *)0x198);
-  obj_0x3130013 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130013, (void *)0x80, (void *)0x120);
-  obj_0x3130014 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130014, (void *)0x20, (void *)0x198);
-  obj_0x3130015 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130015, (void *)0x38, (void *)0x198);
+  obj_0x3130000 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130000, (void *)0, (void *)0);
+  obj_0x3130001 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130001, (void *)0, (void *)0);
+  obj_0x3130002 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130002, (void *)0x20, (void *)0x18);
+  obj_0x3130003 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130003, (void *)0x20, (void *)0x18);
+  obj_0x3130004 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130004, (void *)0x20, (void *)0x18);
+  obj_0x3130005 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130005, (void *)0x20, (void *)0x18);
+  obj_0x3130006 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130006, (void *)0x20, (void *)0x18);
+  obj_0x3130007 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130007, (void *)0x1a0, (void *)0x18);
+  obj_0x3130008 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130008, (void *)0x1e8, (void *)0x18);
+  obj_0x3130009 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130009, (void *)0x200, (void *)0x18);
+  obj_0x313000a = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x313000a, (void *)0x20, (void *)0x48);
+  obj_0x313000b = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x313000b, (void *)0x20, (void *)0x48);
+  obj_0x313000c = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x313000c, (void *)0x20, (void *)0x48);
+  obj_0x313000d = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x313000d, (void *)0x218, (void *)0x48);
+  obj_0x313000e = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x313000e, (void *)0x218, (void *)0x78);
+  obj_0x313000f = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x313000f, (void *)0x200, (void *)0x168);
+  obj_0x3130010 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130010, (void *)0x200, (void *)0x168);
+  obj_0x3130011 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130011, (void *)0x20, (void *)0x168);
+  obj_0x3130012 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130012, (void *)0x20, (void *)0x198);
+  obj_0x3130013 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130013, (void *)0x80, (void *)0x120);
+  obj_0x3130014 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130014, (void *)0x20, (void *)0x198);
+  obj_0x3130015 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130015, (void *)0x38, (void *)0x198);
   link_target = (void *)0x78;
-  obj_0x3130016 = app_obj_factory((int *)menu_mgr->field_0x24, (void *)0x3130016, (void *)0x20, (void *)0x78);
+  obj_0x3130016 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130016, (void *)0x20, (void *)0x78);
 
   call_helper_and_set_flag_104b7726(obj_0x3130016, 0x240, 1);
   link_flag = (void *)0x1;

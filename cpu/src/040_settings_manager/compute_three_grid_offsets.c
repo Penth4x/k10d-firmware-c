@@ -6,7 +6,7 @@
  *   helper function.
  * summary:
  *   The function takes a mode selector (param_8) and two indices (param_6, param_7). It
- *   calculates three distinct offsets using a stride of 0x18 (24) and calls app_obj_factory
+ *   calculates three distinct offsets using a stride of 0x18 (24) and calls gui_factory_create_component
  *   three times with these offsets and different data pointers (param_3, param_4, param_5).
  *   The results are then passed to gui_item_add_sub_item along with
  *   param_2. The specific offsets vary depending on whether param_8 is 1, 2, or 3,
@@ -29,24 +29,24 @@ void compute_three_grid_offsets(int param_1,int param_2,void *param_3,void *para
   uStack_18 = (void *)0;
   if (param_8 == 1) {
     sVar2 = (param_6 + -1) * 0x18 + 0x20;
-    uStack_14 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(intptr_t)(sVar2), (char *)((param_7 + -1) * 0x18 + 0x18));
-    uStack_18 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_4),(void *)(intptr_t)(sVar2), (char *)((param_7 + 1) * 0x18 + 0x18));
+    uStack_14 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(intptr_t)(sVar2), (char *)((param_7 + -1) * 0x18 + 0x18));
+    uStack_18 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_4),(void *)(intptr_t)(sVar2), (char *)((param_7 + 1) * 0x18 + 0x18));
     sVar3 = param_7 + 3;
   }
   else if (param_8 == 2) {
     sVar2 = (param_6 + -1) * 0x18 + 0x20;
-    uStack_14 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(intptr_t)(sVar2), (char *)((param_7 + -1) * 0x18 + 0x18));
-    uStack_18 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_4),(void *)(intptr_t)(sVar2), (char *)((param_7 + -3) * 0x18 + 0x18));
+    uStack_14 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(intptr_t)(sVar2), (char *)((param_7 + -1) * 0x18 + 0x18));
+    uStack_18 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_4),(void *)(intptr_t)(sVar2), (char *)((param_7 + -3) * 0x18 + 0x18));
     sVar3 = param_7 + 1;
   }
   else {
     if (param_8 != 3) goto LAB_1039cd2e;
     sVar2 = (param_6 + -1) * 0x18 + 0x20;
-    uStack_14 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(intptr_t)(sVar2), (char *)((param_7 + -1) * 0x18 + 0x18));
-    uStack_18 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_4),(void *)(intptr_t)(sVar2), (char *)((param_7 + -5) * 0x18 + 0x18));
+    uStack_14 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)(intptr_t)(sVar2), (char *)((param_7 + -1) * 0x18 + 0x18));
+    uStack_18 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_4),(void *)(intptr_t)(sVar2), (char *)((param_7 + -5) * 0x18 + 0x18));
     sVar3 = param_7 + -3;
   }
-  iVar1 = app_obj_factory((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_5),(void *)(intptr_t)(sVar2),(char *)(sVar3 * 0x18 + 0x18));
+  iVar1 = gui_factory_create_component((int *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_5),(void *)(intptr_t)(sVar2),(char *)(sVar3 * 0x18 + 0x18));
 LAB_1039cd2e:
   gui_item_add_sub_item(param_2, uStack_14);
   gui_item_add_sub_item(param_2, uStack_18);
