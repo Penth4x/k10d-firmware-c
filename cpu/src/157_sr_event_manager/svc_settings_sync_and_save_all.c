@@ -4,14 +4,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_settings_sync_and_save_all(int param_1)
 
 {
-  post_event_to_subobject(param_1,1);
-  invoke_virtual_methods_on_object_array((char *)(*(uint32_t *)(param_1 + 0x14)));
-  settings_save_block0(*(int *)(param_1 + 0x14));
-  settings_save_block1(*(int *)(param_1 + 0x14));
-  post_event_to_subobject(param_1,0);
-  return;
+  post_event_to_subobject(param_1, 1);
+  invoke_virtual_methods_on_object_array((char *)(uintptr_t)svc_ctrl_get_settings_store(param_1));
+  settings_save_block0(*(int *)(svc_ctrl_get_settings_store(param_1)));
+  settings_save_block1(*(int *)(svc_ctrl_get_settings_store(param_1)));
+  post_event_to_subobject(param_1, 0);
 }

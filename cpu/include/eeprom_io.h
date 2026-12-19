@@ -114,4 +114,42 @@ static inline void svc_obj_set_superimpose_cancel(int svc, uint8_t v)
   *(volatile uint8_t *)(svc + 0x13) = v;
 }
 
+/* ServiceCtrl event manager (Unit 157) — typed helpers for settings_store, debug_flags, notify, blink timer */
+static inline int *svc_ctrl_get_settings_store(int svc)
+{
+  return *(int **)(svc + 0x14);
+}
+
+static inline void *svc_ctrl_get_debug_flags(int svc)
+{
+  return *(void **)(svc + 0x1c);
+}
+
+/* Notify +0x18 vtable[4](state) — wraps the Cfront virtual call cleanly so ZERO vtbl_entry soup remains in Unit 157 */
+static inline void svc_ctrl_notify_debug_changed(int self, int state)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)(self + 0x18);
+  vt[4].fn((uint8_t *)(self + 0x18) + vt[4].adj, state);
+}
+
+static inline uint32_t *svc_ctrl_get_blink_timer_state(int svc)
+{
+  return (uint32_t *)(svc + 0x4c);
+}
+
+static inline uint32_t *svc_ctrl_get_blink_counter(int svc)
+{
+  return (uint32_t *)(svc + 0x50);
+}
+
+static inline uint32_t *svc_ctrl_get_blink_step(int svc)
+{
+  return (uint32_t *)(svc + 0x54);
+}
+
+static inline void *svc_ctrl_get_display_mode_mgr(int svc)
+{
+  return *(void **)(svc + 0x3c);
+}
+
 #endif /* EEPROM_IO_H */

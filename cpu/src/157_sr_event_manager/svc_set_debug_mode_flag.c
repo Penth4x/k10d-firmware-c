@@ -4,14 +4,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_set_debug_mode_flag(int param_1, int param_2)
 
 {
-  int iVar1;
-  
-  debug_flag_writer_0x1c(*(int *)(param_1 + 0x1c),param_2);
-  iVar1 = **(int **)(param_1 + 0x18);
-  (((vtbl_entry*)(iVar1))[4].fn)((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar1))[4].adj,1);
-  return;
+  debug_flag_writer_0x1c(*(int *)(svc_ctrl_get_debug_flags(param_1)), param_2);
+  svc_ctrl_notify_debug_changed(param_1, 1);
 }

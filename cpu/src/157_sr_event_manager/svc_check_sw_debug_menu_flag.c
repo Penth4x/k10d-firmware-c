@@ -6,10 +6,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_check_sw_debug_menu_flag(int param_1)
 
 {
-  debug_flag_writer_0x18(*(void **)(param_1 + 0x1c));
-  return;
+  debug_flag_writer_0x18(*(void **)(svc_ctrl_get_debug_flags(param_1)));
 }

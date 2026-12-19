@@ -4,12 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 uint svc_is_debug_mode_enabled(int param_1)
 
 {
-  bool bVar1;
-  
-  bVar1 = debug_flag_reader_0x08(*(void **)(param_1 + 0x1c));
-  return (uint)bVar1;
+  return (uint)debug_flag_reader_0x08(*(void **)(svc_ctrl_get_debug_flags(param_1)));
 }

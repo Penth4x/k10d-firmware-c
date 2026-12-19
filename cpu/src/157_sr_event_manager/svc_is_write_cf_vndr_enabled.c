@@ -4,12 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 uint svc_is_write_cf_vndr_enabled(int param_1)
 
 {
-  bool bVar1;
-  
-  bVar1 = check_magic_at_offset_0xc(*(void **)(param_1 + 0x1c));
-  return (uint)bVar1;
+  return (uint)check_magic_at_offset_0xc(*(void **)(svc_ctrl_get_debug_flags(param_1)));
 }

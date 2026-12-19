@@ -4,14 +4,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void svc_cpu_adj_flg_clear(int param_1)
 
 {
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x44),1);
-  send_cpucom_command_sequence_10462982((char *)(*(uint32_t *)(param_1 + 0x34)),(char *)(param_1 + 4));
-  twai_flg_obj((uint32_t *)(param_1 + 0x44),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
-  return;
+  eventflag_clr_flg(svc_obj_get_done_flg(param_1), 1);
+  send_cpucom_command_sequence_10462982((char *)(uintptr_t)svc_obj_get_cpucom_drv(param_1), (char *)(param_1 + 4));
+  twai_flg_obj(svc_obj_get_done_flg(param_1), 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 }

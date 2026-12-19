@@ -4,12 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 uint svc_is_script_en_mode_enabled(int param_1)
 
 {
-  bool bVar1;
-  
-  bVar1 = check_magic_at_offset_0x10(*(void **)(param_1 + 0x1c));
-  return (uint)bVar1;
+  return (uint)check_magic_at_offset_0x10(*(void **)(svc_ctrl_get_debug_flags(param_1)));
 }

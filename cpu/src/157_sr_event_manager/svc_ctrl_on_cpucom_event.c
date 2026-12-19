@@ -5,25 +5,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 uint32_t svc_ctrl_on_cpucom_event(int param_1, int param_2)
 
 {
-  if (param_2 != 0x1050005) {
-    if (param_2 < 0x1050006) {
-      if (((param_2 != 0x1050001) && (param_2 != 0x1050002)) &&
-         ((param_2 != 0x1050003 && (param_2 != 0x1050004)))) {
-        return 0;
-      }
-    }
-    else if (((param_2 != 0x1050006) && (param_2 != 0x1050007)) && (param_2 != 0x1070001)) {
-      if (param_2 != 0x1140002) {
-        return 0;
-      }
-      *(uint8_t *)(param_1 + 0x10) = 1;
-      return 0;
+  if (param_2 <= 0x1050007) {
+    if (param_2 >= 0x1050001) {
+      set_flg_obj(svc_obj_get_done_flg(param_1), 0x1);
     }
   }
-  set_flg_obj((uint32_t *)(param_1 + 0x44), 0x1);
+  else if (param_2 == 0x1070001) {
+    set_flg_obj(svc_obj_get_done_flg(param_1), 0x1);
+  }
+  else if (param_2 == 0x1140002) {
+    svc_obj_set_cancel_flag(param_1, 1);
+  }
   return 0;
 }

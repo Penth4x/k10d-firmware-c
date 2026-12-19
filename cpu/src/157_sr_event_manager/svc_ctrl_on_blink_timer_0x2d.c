@@ -4,54 +4,60 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 uint32_t svc_ctrl_on_blink_timer_0x2d(int param_1, int param_2)
 
 {
-  uint uVar1;
-  int iVar2;
-  uint32_t uVar3;
-  
+  uint counter;
+  int step;
+  uint32_t timeout;
+
   if (param_2 != 0x2d) {
     return 0;
   }
-  uVar1 = *(uint *)(param_1 + 0x50);
-  if (uVar1 == (uVar1 - ((int)uVar1 >> 0x1f) & 0xfffffffe)) {
-    set_flag_with_notify(*(void **)(param_1 + 0x54));
-    iVar2 = *(int *)(param_1 + 0x50);
-    if (iVar2 < 0x14) {
-      uVar3 = 0x14;
+  counter = *svc_ctrl_get_blink_counter(param_1);
+  if (counter == (counter - ((int)counter >> 0x1f) & 0xfffffffe)) {
+    /* Even step: increment ramp */
+    set_flag_with_notify(*(void **)(svc_ctrl_get_blink_step(param_1)));
+    step = *(int *)svc_ctrl_get_blink_counter(param_1);
+    if (step < 0x14) {
+      timeout = 0x14;
     }
-    else if (iVar2 < 0x32) {
-      uVar3 = 0x28;
+    else if (step < 0x32) {
+      timeout = 0x28;
     }
     else {
-      if (99 < iVar2) {
-LAB_1046d69e:
-        set_flag_with_notify(*(void **)(param_1 + 0x54));
-        set_flg_obj((uint32_t *)(param_1 + 0x44), 0x2);
-        goto LAB_1046d6ba;
+      if (99 < step) {
+        set_flag_with_notify(*(void **)(svc_ctrl_get_blink_step(param_1)));
+        set_flg_obj(svc_obj_get_done_flg(param_1), 0x2);
+        goto done;
       }
-      uVar3 = 100;
+      timeout = 100;
     }
   }
   else {
-    clear_flag_with_notify(*(void **)(param_1 + 0x54));
-    iVar2 = *(int *)(param_1 + 0x50);
-    if (iVar2 < 0x14) {
-      uVar3 = 10;
+    /* Odd step: decrement ramp */
+    clear_flag_with_notify(*(void **)(svc_ctrl_get_blink_step(param_1)));
+    step = *(int *)svc_ctrl_get_blink_counter(param_1);
+    if (step < 0x14) {
+      timeout = 10;
     }
-    else if (iVar2 < 0x32) {
-      uVar3 = 0x14;
+    else if (step < 0x32) {
+      timeout = 0x14;
     }
     else {
-      if (99 < iVar2) goto LAB_1046d69e;
-      uVar3 = 0x28;
+      if (99 < step) {
+        set_flag_with_notify(*(void **)(svc_ctrl_get_blink_step(param_1)));
+        set_flg_obj(svc_obj_get_done_flg(param_1), 0x2);
+        goto done;
+      }
+      timeout = 0x28;
     }
   }
-  write_offset_to_object_field(*(uint32_t *)(param_1 + 0x4c),uVar3);
-  set_bit0_in_word_at_offset_0x18(*(uint32_t *)(param_1 + 0x4c));
-LAB_1046d6ba:
-  *(int *)(param_1 + 0x50) = *(int *)(param_1 + 0x50) + 1;
+  write_offset_to_object_field(*(uint32_t *)svc_ctrl_get_blink_timer_state(param_1), timeout);
+  set_bit0_in_word_at_offset_0x18(*(uint32_t *)svc_ctrl_get_blink_timer_state(param_1));
+done:
+  *svc_ctrl_get_blink_counter(param_1) = *svc_ctrl_get_blink_counter(param_1) + 1;
   return 0;
 }
