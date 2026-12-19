@@ -75,8 +75,8 @@ int eeprom_svc_save_lens_csv(int param_1,void *param_2)
     format_string_to_buffer_10545140(line_buf,(char *)0x105a9554/*ROM*/,addr_str,&handle);
     sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
     heap_free_2((void *)eeprom_buf);
+    sdfs_close(sd_fs, handle);
   }
-  sdfs_close(sd_fs, handle);
   heap_free_2((void *)line_buf);
   heap_free_2((void *)cell_buf);
   return ok;

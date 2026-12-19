@@ -1,109 +1,93 @@
-/* @k10d parse_quoted_token_stream @ 0x1046ec2a
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 158_sr_dma_control (unit names are model-proposed)
+/* @k10d eeprom_svc_parse_csv_hex @ 0x1046ec2a
+ * name: verified (ROM-verified: CSV hex parser)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
  * purpose:
- *   Iterates through a stream of quoted tokens, extracting 2- and 3-character codes and
- *   writing their mapped values into a caller-provided buffer.
- * summary:
- *   Allocates two heap buffers (0x400 and 0x80 bytes) and repeatedly calls
- *   copy_line_until_crlf to fetch chunks of text into the larger buffer. It scans for
- *   double-quoted substrings, extracting 2-character or 3-character codes. These codes are
- *   validated against lookup tables at DAT_105a95c8 and DAT_105a95c0 via
- *   compare_null_terminated_strings, and their corresponding values (retrieved via
- *   allocate_buffer_with_status) are written to the output buffer at param_2, respecting
- *   the size limit in param_3. The function returns false if the output buffer is exceeded
- *   or if a terminator character ('!' or ';') is encountered.
+ *   Parses quoted hex tokens from CSV: ":XXXX" sets offset, 4-hex-digit token
+ *   (vs "****") writes big-endian 16-bit body word, 2-hex-digit token (vs "**")
+ *   writes 8-bit lens byte, "!"/";" = comment/terminator.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-bool eeprom_svc_parse_csv_hex(uint32_t param_1,int param_2,int param_3,int param_4)
+bool eeprom_svc_parse_csv_hex(uint32_t param_1,int out_base,int out_size,int csv_base)
 
 {
-  char cVar1;
-  bool bVar2;
-  char *pcVar3;
-  char *pcVar4;
-  int iVar5;
-  int iVar6;
-  uint uVar7;
-  uint uVar8;
-  int iStack_30;
-  char *pcStack_14;
-  int iStack_c;
-  
-  iStack_c = 0;
-  uVar8 = 0;
-  pcVar3 = (char *)heap_alloc_2(0x400);
-  pcVar4 = (char *)heap_alloc_2(0x80);
-  iStack_30 = 0;
-  bVar2 = false;
-  pcStack_14 = (char *)param_4;
+  uint8_t *out = (uint8_t *)out_base;
+  char *csv = (char *)csv_base;
+  char *line_buf;
+  char *tok_buf;
+  int line_len = 0;
+  int pos = 0;
+  int addr = 0;
+  int width_mode = 0;
+  bool error = false;
+
+  line_buf = (char *)heap_alloc_2(0x400);
+  tok_buf = (char *)heap_alloc_2(0x80);
   do {
-    if ((bVar2) || (iVar5 = eeprom_svc_read_line(param_1,pcStack_14,&iStack_c,pcVar3), iVar5 == 0)) {
-      heap_free_2((void *)pcVar3);
-      heap_free_2((void *)pcVar4);
-      return !bVar2;
+    if ((error) || (eeprom_svc_read_line(param_1,csv,&line_len,line_buf) == 0)) {
+      heap_free_2((void *)line_buf);
+      heap_free_2((void *)tok_buf);
+      return !error;
     }
-    iVar5 = 0;
-    if (*pcVar3 != '\0') {
+    pos = 0;
+    if (*line_buf != '\0') {
       do {
-        if (pcVar3[iVar5] == '\"') {
-          cVar1 = pcVar3[iVar5 + 1];
-          if ((cVar1 == ':') && (pcVar3[iVar5 + 6] == '\"')) {
-            *pcVar4 = pcVar3[iVar5 + 2];
-            pcVar4[1] = pcVar3[iVar5 + 3];
-            pcVar4[2] = pcVar3[iVar5 + 4];
-            pcVar4[3] = pcVar3[iVar5 + 5];
-            pcVar4[4] = '\0';
-            uVar8 = allocate_buffer_with_status(pcVar4,(uint32_t *)0x0,0x10);
-            uVar8 = uVar8 & 0xffff;
-            iVar5 = iVar5 + 6;
+        if (line_buf[pos] == '"') {
+          char c = line_buf[pos + 1];
+          if ((c == ':') && (line_buf[pos + 6] == '"')) {
+            /* ":XXXX" — set offset */
+            tok_buf[0] = line_buf[pos + 2];
+            tok_buf[1] = line_buf[pos + 3];
+            tok_buf[2] = line_buf[pos + 4];
+            tok_buf[3] = line_buf[pos + 5];
+            tok_buf[4] = '\0';
+            addr = (int)allocate_buffer_with_status(tok_buf,(uint32_t *)0x0,0x10) & 0xffff;
+            pos += 6;
           }
-          else if ((pcVar3[iVar5 + 5] == '\"') && ((pcVar3[iVar5 + 3] != '\"' && (iStack_30 != 2))))
-          {
-            iStack_30 = 1;
-            *pcVar4 = cVar1;
-            pcVar4[1] = pcVar3[iVar5 + 2];
-            pcVar4[2] = pcVar3[iVar5 + 3];
-            pcVar4[3] = pcVar3[iVar5 + 4];
-            pcVar4[4] = '\0';
-            iVar6 = compare_null_terminated_strings(pcVar4,&DAT_105a95c0/*ROM*/);
-            if (iVar6 != 0) {
-              if ((param_3 / 2 & 0xffffU) <= uVar8) {
-                bVar2 = true;
+          else if ((line_buf[pos + 5] == '"') && ((line_buf[pos + 3] != '"') && (width_mode != 2))) {
+            /* 4-hex-digit token — write big-endian 16-bit body word */
+            width_mode = 1;
+            tok_buf[0] = c;
+            tok_buf[1] = line_buf[pos + 2];
+            tok_buf[2] = line_buf[pos + 3];
+            tok_buf[3] = line_buf[pos + 4];
+            tok_buf[4] = '\0';
+            if (compare_null_terminated_strings(tok_buf,&DAT_105a95c0/*ROM: "****"*/) != 0) {
+              if (((uint)(out_size / 2) & 0xffffU) <= (uint)addr) {
+                error = true;
                 break;
               }
-              uVar7 = allocate_buffer_with_status(pcVar4,(uint32_t *)0x0,0x10);
-              *(char *)(uVar8 * 2 + param_2) = (char)((uVar7 & 0xffff) >> 8);
-              *(char *)(uVar8 * 2 + param_2 + 1) = (char)(uVar7 & 0xffff);
+              uint val = allocate_buffer_with_status(tok_buf,(uint32_t *)0x0,0x10);
+              out[addr * 2] = (char)((val & 0xffff) >> 8);
+              out[addr * 2 + 1] = (char)(val & 0xffff);
             }
-            uVar8 = uVar8 + 1 & 0xffff;
-            iVar5 = iVar5 + 5;
+            addr = (addr + 1) & 0xffff;
+            pos += 5;
           }
-          else if ((pcVar3[iVar5 + 3] == '\"') && (iStack_30 != 1)) {
-            iStack_30 = 2;
-            *pcVar4 = cVar1;
-            pcVar4[1] = pcVar3[iVar5 + 2];
-            pcVar4[2] = '\0';
-            iVar6 = compare_null_terminated_strings(pcVar4,&DAT_105a95c8/*ROM*/);
-            if (iVar6 != 0) {
-              if (param_3 <= (int)uVar8) {
-                bVar2 = true;
+          else if ((line_buf[pos + 3] == '"') && (width_mode != 1)) {
+            /* 2-hex-digit token — write 8-bit lens byte */
+            width_mode = 2;
+            tok_buf[0] = c;
+            tok_buf[1] = line_buf[pos + 2];
+            tok_buf[2] = '\0';
+            if (compare_null_terminated_strings(tok_buf,&DAT_105a95c8/*ROM: "**"*/) != 0) {
+              if (out_size <= addr) {
+                error = true;
                 break;
               }
-              iVar6 = allocate_buffer_with_status(pcVar4,(uint32_t *)0x0,0x10);
-              *(char *)(param_2 + uVar8) = (char)iVar6;
+              int val = allocate_buffer_with_status(tok_buf,(uint32_t *)0x0,0x10);
+              out[addr] = (char)val;
             }
-            uVar8 = uVar8 + 1 & 0xffff;
-            iVar5 = iVar5 + 3;
+            addr = (addr + 1) & 0xffff;
+            pos += 3;
           }
-          else if ((cVar1 == '!') || (cVar1 == ';')) break;
+          else if ((c == '!') || (c == ';')) break;
         }
-        iVar5 = iVar5 + 1;
-      } while (pcVar3[iVar5] != '\0');
+        pos++;
+      } while (line_buf[pos] != '\0');
     }
-    pcStack_14 = pcStack_14 + iStack_c;
-  } while( true );
+    csv += line_len;
+  } while(true);
 }

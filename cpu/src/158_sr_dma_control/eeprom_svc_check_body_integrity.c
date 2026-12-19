@@ -7,9 +7,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 bool eeprom_svc_check_body_integrity(int param_1)
 
 {
-  return verify_settings_flash_integrity(*(uint32_t *)(param_1 + 0x14)) != 0;
+  return verify_settings_flash_integrity(svc_obj_get_integrity_flag(param_1)) != 0;
 }

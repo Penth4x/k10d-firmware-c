@@ -18,7 +18,6 @@ int rom_dump_main_flash_to_sd(uint32_t param_1,void *param_2)
   int ok;
 
   sd_fs = sdfs_from_camera();
-  call_with_offset_lock_10480e32(sd_fs,param_2);
   ok = sdfs_open(sd_fs, param_2, 0, &handle);
   if (ok != 0) {
     /* Write 8 MiB of main flash ROM to SD card */

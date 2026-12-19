@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 uint32_t eeprom_svc_size_code_to_bytes(int param_1)
 
@@ -16,7 +17,7 @@ uint32_t eeprom_svc_size_code_to_bytes(int param_1)
   cls_105a6f84 eeprom_cfg;
 
   cls_105a6f84_new(&eeprom_cfg);
-  copy_eight_bytes_from_struct(*(int *)(param_1 + 0x30),&eeprom_cfg);
+  copy_eight_bytes_from_struct(svc_obj_get_eeprom_cfg_ptr(param_1),&eeprom_cfg);
   size_code = invoke_virtual_slot_two_10460a5c((void *)&eeprom_cfg);
   cls_105a6f84_delete(&eeprom_cfg,2);
 

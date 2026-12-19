@@ -12,18 +12,19 @@
 uint32_t eeprom_svc_read_line(uint32_t param_1,char *src,int *len_out,void *dst)
 
 {
+  char *out = (char *)dst;
   int pos = 0;
   uint32_t terminated = 0;
 
   if (*src != '\0') {
     do {
       if ((src[pos] == '\r') && (src[pos + 1] == '\n')) {
-        *(uint8_t *)((int)dst + pos) = 0;
+        out[pos] = 0;
         pos += 2;
         terminated = 1;
         break;
       }
-      *(char *)((int)dst + pos) = src[pos];
+      out[pos] = src[pos];
       pos++;
     } while (src[pos] != '\0');
   }

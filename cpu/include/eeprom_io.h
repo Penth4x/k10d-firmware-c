@@ -37,4 +37,15 @@ typedef char _eeprom_req_off_buffer_check[(offsetof(EepromTransferReq, buffer) =
 #define CPU_ROM_STORE   0x0C0000u   /* Companion ROM base (256 KiB) */
 #define DSP_ROM_STORE   0x10000000u /* Main flash base (8 MiB) */
 
+/* Typed inline getters for service menu object fields */
+static inline uint32_t svc_obj_get_integrity_flag(int obj)
+{
+  return *(uint32_t *)(obj + 0x14);
+}
+
+static inline int svc_obj_get_eeprom_cfg_ptr(int obj)
+{
+  return *(int *)(obj + 0x30);
+}
+
 #endif /* EEPROM_IO_H */

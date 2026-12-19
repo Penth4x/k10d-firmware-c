@@ -20,13 +20,11 @@ int rom_dump_companion_to_sd(int param_1,void *param_2)
   int ok;
   uint chunk;
   uint rom_addr;
-  uint16_t err_cmd[4];
 
   cfg.offset = 0;
   cfg.size = 0;
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
-  call_with_offset_lock_10480e32(sd_fs,param_2);
   ok = sdfs_open(sd_fs, param_2, 0, &handle);
   if (ok != 0) {
     reset_subobject_at_offset_0x2c_104706a0(param_1);
@@ -46,11 +44,7 @@ int rom_dump_companion_to_sd(int param_1,void *param_2)
     reset_subobject_at_offset_0x2c_104706b2(param_1);
   }
   if (ok == 0) {
-    err_cmd[0] = 0;
-    err_cmd[1] = 7;
-    err_cmd[2] = 0;
-    err_cmd[3] = 0xff;
-    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),err_cmd[1],err_cmd[3]);
+    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
   }
   return ok;
 }
