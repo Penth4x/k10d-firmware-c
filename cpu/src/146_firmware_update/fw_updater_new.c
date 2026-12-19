@@ -10,15 +10,15 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint32_t * fw_updater_new(uint32_t *param_1)
+uint32_t * fw_updater_new(uint32_t *raw_self)
 {
   int i;
 
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x294), param_1 != (uint32_t *)0x0)) {
-    FwUpdater *self = (FwUpdater *)param_1;
+  if ((raw_self != (uint32_t *)0x0) ||
+     (raw_self = (uint32_t *)heap_alloc((void *)0x294), raw_self != (uint32_t *)0x0)) {
+    FwUpdater *self = (FwUpdater *)raw_self;
 
-    cls_1059e4e0_new(param_1);
+    cls_1059e4e0_new(raw_self);
     self->vtable = 0x105a8040/*ROM*/;
     heap_alloc_one_byte_1045926e((int)&self->model_info);
     zero_init_eight_byte_buffer((char *)&self->fw_version);
@@ -32,14 +32,14 @@ uint32_t * fw_updater_new(uint32_t *param_1)
     self->release_obj           = (void *)0;
     self->sd_fs_obj             = (void *)0;
     self->sensor_field          = 0;
-    self->field_0x250           = 0;
-    self->field_0x252           = 0;
+    self->reserved_250           = 0;
+    self->reserved_252           = 0;
     self->model_id              = 0;
     self->current_fw_version_hi = 0;
     self->current_fw_version_lo = 0;
     self->kb_model_override     = 0;
     self->block_count           = 0;
-    self->field_0x262           = 0;
+    self->reserved_262           = 0;
 
     /* Zero cpucom_rx_buf[256] (64 iterations × 4 bytes) */
     for (i = 0; i < 64; i++) {
@@ -57,5 +57,5 @@ uint32_t * fw_updater_new(uint32_t *param_1)
       self->cpucom_tx_buf[i * 4 + 3] = 0;
     }
   }
-  return param_1;
+  return raw_self;
 }

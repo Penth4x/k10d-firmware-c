@@ -10,12 +10,12 @@
 #include "funcs.h"
 #include "modset_parser.h"
 
-void modset_parser_delete(cls_105b2fd8 *param_1, uint param_2)
+void modset_parser_delete(cls_105b2fd8 *raw_self, uint arg2)
 
 {
-  ModsetParser *self = (ModsetParser *)(void *)param_1;
+  ModsetParser *self = (ModsetParser *)(void *)raw_self;
 
-  if (param_1 != (cls_105b2fd8 *)0x0) {
+  if (raw_self != (cls_105b2fd8 *)0x0) {
     self->vtable = MODSET_PARSER_VTABLE;
     self->task_vtable = MODSET_PARSER_TASK_VTABLE;
     self->iface_base.field_0x0 = MODSET_PARSER_IFACE_VTABLE;
@@ -23,10 +23,10 @@ void modset_parser_delete(cls_105b2fd8 *param_1, uint param_2)
     cls_105a2af8_delete((void *)self->wake_flg, 2);
     reset_vtable_and_free_if_flagged_10428182(&self->iface_base, 0);
     cls_105a2c1c_delete(self->task_base, 0);
-    classic_menu_reg((uintptr_t)param_1, 0);
+    classic_menu_reg((uintptr_t)raw_self, 0);
 
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((arg2 & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
 }

@@ -9,9 +9,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void modset_parser_on_exit(int param_1)
+void modset_parser_on_exit(int raw_self)
 
 {
-  trigger_sr_cal_transfer_104867c0(param_1);
-  call_helper_with_second_field_104867ae(param_1);
+  trigger_sr_cal_transfer_104867c0(raw_self);
+  call_helper_with_second_field_104867ae(raw_self);
 }

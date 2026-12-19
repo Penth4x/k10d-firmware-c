@@ -110,14 +110,14 @@ typedef struct {
   void    *release_obj;        /* +0x244: passed to release_struct_fields_10466d8a, drain_queue */
   void    *sd_fs_obj;          /* +0x248: SD filesystem object (vtable slots 5=open, 6=close, 7=read) */
   uint32_t sensor_field;       /* +0x24c: from get_sensor_singleton()+4                       */
-  uint16_t field_0x250;        /* +0x250: (zeroed in ctor, purpose TBD)                       */
-  uint16_t field_0x252;        /* +0x252: zeroed in ctor                                      */
+  uint16_t reserved_250;       /* +0x250: (zeroed in ctor, purpose TBD)                       */
+  uint16_t reserved_252;       /* +0x252: zeroed in ctor                                      */
   uint32_t model_id;           /* +0x254: from get_kernel_object_id(+0x204) or kb_model_override */
   uint16_t current_fw_version_hi; /* +0x258: from return_global_word_104592ce()              */
   uint16_t current_fw_version_lo; /* +0x25a: from return_global_word_104592d8(+0x204)        */
   uint32_t kb_model_override;  /* +0x25c: from C:\KBCHG.BIN, if nonzero overrides model_id   */
   uint16_t block_count;        /* +0x260: count for write_sequential_data_entries etc.       */
-  uint16_t field_0x262;        /* +0x262: zeroed in ctor                                      */
+  uint16_t reserved_262;       /* +0x262: zeroed in ctor                                      */
 
   /* KB file name paths (XOR-0xb4 decoded, 16 bytes each).
    * Pentax factory-service paths for the three firmware sections.
@@ -149,14 +149,14 @@ typedef char _fwupdater_off_cpucomctx_check[(offsetof(FwUpdater, cpucom_ctx) == 
 typedef char _fwupdater_off_release_check[(offsetof(FwUpdater, release_obj) == 0x244) ? 1 : -1];
 typedef char _fwupdater_off_sdcheck[(offsetof(FwUpdater, sd_fs_obj) == 0x248) ? 1 : -1];
 typedef char _fwupdater_off_sensor_check[(offsetof(FwUpdater, sensor_field) == 0x24c) ? 1 : -1];
-typedef char _fwupdater_off_250_check[(offsetof(FwUpdater, field_0x250) == 0x250) ? 1 : -1];
-typedef char _fwupdater_off_252_check[(offsetof(FwUpdater, field_0x252) == 0x252) ? 1 : -1];
+typedef char _fwupdater_off_250_check[(offsetof(FwUpdater, reserved_250) == 0x250) ? 1 : -1];
+typedef char _fwupdater_off_252_check[(offsetof(FwUpdater, reserved_252) == 0x252) ? 1 : -1];
 typedef char _fwupdater_off_modelid_check[(offsetof(FwUpdater, model_id) == 0x254) ? 1 : -1];
 typedef char _fwupdater_off_fwhi_check[(offsetof(FwUpdater, current_fw_version_hi) == 0x258) ? 1 : -1];
 typedef char _fwupdater_off_fwlo_check[(offsetof(FwUpdater, current_fw_version_lo) == 0x25a) ? 1 : -1];
 typedef char _fwupdater_off_kbmodel_check[(offsetof(FwUpdater, kb_model_override) == 0x25c) ? 1 : -1];
 typedef char _fwupdater_off_blockcount_check[(offsetof(FwUpdater, block_count) == 0x260) ? 1 : -1];
-typedef char _fwupdater_off_262_check[(offsetof(FwUpdater, field_0x262) == 0x262) ? 1 : -1];
+typedef char _fwupdater_off_262_check[(offsetof(FwUpdater, reserved_262) == 0x262) ? 1 : -1];
 typedef char _fwupdater_off_kbmain_check[(offsetof(FwUpdater, kb_main_path) == 0x264) ? 1 : -1];
 typedef char _fwupdater_off_kbcompc_check[(offsetof(FwUpdater, kb_companion_c_path) == 0x274) ? 1 : -1];
 typedef char _fwupdater_off_kbboth_check[(offsetof(FwUpdater, kb_both_path) == 0x284) ? 1 : -1];

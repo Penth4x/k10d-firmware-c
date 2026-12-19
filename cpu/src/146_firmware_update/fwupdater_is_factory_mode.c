@@ -12,8 +12,8 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint fwupdater_is_factory_mode(void *param_1)
+uint fwupdater_is_factory_mode(void *raw_self)
 {
-  FwUpdater *obj = (FwUpdater *)param_1;
+  FwUpdater *obj = (FwUpdater *)raw_self;
   return (uint)test_flag_clear(obj->mode_flag_obj);
 }

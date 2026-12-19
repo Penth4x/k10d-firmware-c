@@ -14,9 +14,9 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void fwupdater_load_kbchg_override(void *param_1)
+void fwupdater_load_kbchg_override(void *raw_self)
 {
-  FwUpdater *obj = (FwUpdater *)param_1;
+  FwUpdater *obj = (FwUpdater *)raw_self;
   int result;
   byte *buf;
   ushort lcd_col;
@@ -30,7 +30,7 @@ void fwupdater_load_kbchg_override(void *param_1)
   frame_.file_size = 0;
 
   /* Stat C:\KBCHG.BIN to get its size, then open it via sd_fs_obj. */
-  result = call_helper_with_temp_object((int)param_1, s_C__KBCHG_BIN_1054740a, (void *)(&frame_.file_size));
+  result = call_helper_with_temp_object((int)raw_self, s_C__KBCHG_BIN_1054740a, (void *)(&frame_.file_size));
   if ((result != 0) &&
       (sdfs_open(obj->sd_fs_obj, s_C__KBCHG_BIN_1054740a, 1, &frame_.file_handle) != 0)) {
     /* Allocate buffer and read file contents. */
@@ -43,15 +43,15 @@ void fwupdater_load_kbchg_override(void *param_1)
 
       /* Draw "KB" on LCD row 2. */
       lcd_col = _DAT_800042d0/*SDRAM*/ + 1;
-      forward_params_to_helper_1046a5be(param_1, 2, (uint)lcd_col, (void *)(&DAT_105a8074/*ROM*/), 4);
+      forward_params_to_helper_1046a5be(raw_self, 2, (uint)lcd_col, (void *)(&DAT_105a8074/*ROM*/), 4);
 
       /* Draw "%03d" (model number) on LCD row 2. */
       lcd_col = _DAT_800042d0/*SDRAM*/ + 3;
-      build_and_send_param_struct_1046a60e(param_1, 2, (uint)lcd_col, (void *)obj->kb_model_override, (char *)(&DAT_105a8078/*ROM*/), 4);
+      build_and_send_param_struct_1046a60e(raw_self, 2, (uint)lcd_col, (void *)obj->kb_model_override, (char *)(&DAT_105a8078/*ROM*/), 4);
 
       /* Draw " DETECT.   " on LCD row 2. */
       lcd_col = _DAT_800042d0/*SDRAM*/ + 6;
-      forward_params_to_helper_1046a5be(param_1, 2, (uint)lcd_col, (void *)(&DAT_105a8080/*ROM*/), 4);
+      forward_params_to_helper_1046a5be(raw_self, 2, (uint)lcd_col, (void *)(&DAT_105a8080/*ROM*/), 4);
     }
 
     /* Close the file and free the buffer. */

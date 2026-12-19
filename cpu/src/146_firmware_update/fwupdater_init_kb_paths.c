@@ -12,9 +12,9 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-void fwupdater_init_kb_paths(void *param_1, uint32_t param_2, uint32_t param_3, void *cfg)
+void fwupdater_init_kb_paths(void *raw_self, uint32_t arg2, uint32_t arg3, void *cfg)
 {
-  FwUpdater *obj = (FwUpdater *)param_1;
+  FwUpdater *obj = (FwUpdater *)raw_self;
   struct {
     uint8_t cfg_hi;
     uint8_t cfg_mid;

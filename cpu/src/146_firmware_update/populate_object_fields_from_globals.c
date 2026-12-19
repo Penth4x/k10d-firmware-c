@@ -7,18 +7,18 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint32_t populate_object_fields_from_globals(void *param_1)
+uint32_t populate_object_fields_from_globals(void *raw_self)
 {
-  int iVar1;
-  void *pvVar2;
-  uint32_t uVar3;
-  FwUpdater *self = (FwUpdater *)param_1;
+  int val1;
+  void *vptr2;
+  uint32_t uval3;
+  FwUpdater *self = (FwUpdater *)raw_self;
 
-  iVar1 = get_cls_105a7db4_singleton();
-  self->cpucom_ctx   = *(void **)(iVar1 + 0xc);
-  self->release_obj  = *(void **)(iVar1 + 8);
-  pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar3 = read_table_entry_field(pvVar2, 0x4d);
-  self->mode_flag_obj = (void *)uVar3;
+  val1 = get_cls_105a7db4_singleton();
+  self->cpucom_ctx   = *(void **)(val1 + 0xc);
+  self->release_obj  = *(void **)(val1 + 8);
+  vptr2 = (void *)get_or_init_sram_buffer_104277bc();
+  uval3 = read_table_entry_field(vptr2, 0x4d);
+  self->mode_flag_obj = (void *)uval3;
   return 1;
 }

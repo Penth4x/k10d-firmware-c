@@ -11,8 +11,8 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint32_t fwupdater_is_cpucom_ready(int param_1)
+uint32_t fwupdater_is_cpucom_ready(int raw_self)
 {
-  FwUpdater *obj = (FwUpdater *)param_1;
+  FwUpdater *obj = (FwUpdater *)raw_self;
   return release_pointer_at_offset_0xc((int)obj->cpucom_ctx);
 }

@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint32_t fwupdater_flash_companion_blocks(void *param_1, int param_2, int param_3)
+uint32_t fwupdater_flash_companion_blocks(void *raw_self, int arg2, int arg3)
 {
   int ok;
   int attempt;
@@ -25,40 +25,40 @@ uint32_t fwupdater_flash_companion_blocks(void *param_1, int param_2, int param_
   if (0 < DAT_10547394/*ROM*/) {
     do {
       /* [2] Dispatch mode config sequence. */
-      dispatch_mode_config_sequence(param_1, result, param_2, param_3);
+      dispatch_mode_config_sequence(raw_self, result, arg2, arg3);
       if (0 < (int)result) {
-        call_subroutine_on_struct_field(param_1);
-        reset_two_subobjects(param_1, param_3);
-        clear_field_at_offset_0x240(param_1);
+        call_subroutine_on_struct_field(raw_self);
+        reset_two_subobjects(raw_self, arg3);
+        clear_field_at_offset_0x240(raw_self);
       }
-      conditionally_call_helper_with_id(param_1, param_3);
+      conditionally_call_helper_with_id(raw_self, arg3);
 
       /* [3] Write 32 blocks. */
-      ok = loop_write_32_blocks(param_1, param_3);
+      ok = loop_write_32_blocks(raw_self, arg3);
       if (ok == 0) {
-        send_two_config_packets_10469dca(param_1, param_3);
+        send_two_config_packets_10469dca(raw_self, arg3);
         return 0;
       }
-      call_helper_when_flag_is_one(param_1, param_3);
-      wait_for_pointer_flag_clear_1046908e(param_1);
+      call_helper_when_flag_is_one(raw_self, arg3);
+      wait_for_pointer_flag_clear_1046908e(raw_self);
 
       /* [4] Copy buffer block. */
-      attempt = wait_and_copy_buffer_block(param_1);
+      attempt = wait_and_copy_buffer_block(raw_self);
       if (attempt == 0) {
-        send_two_config_commands(param_1, param_3);
+        send_two_config_commands(raw_self, arg3);
         return 0;
       }
 
       /* [5] Compare two SRAM blocks. */
       ok = compare_two_sram_blocks();
       if (ok != 0) {
-        drain_queue_at_offset_0x244((int)param_1);
-        send_sequential_command_blocks(param_1, param_2, param_3);
+        drain_queue_at_offset_0x244((int)raw_self);
+        send_sequential_command_blocks(raw_self, arg2, arg3);
         return 1;
       }
 
       /* [6] Mismatch — increment counter and retry. */
-      select_and_call_param_based_on_flag(param_1, param_3);
+      select_and_call_param_based_on_flag(raw_self, arg3);
       result = (void *)((int)result + 1);
     } while ((int)result < DAT_10547394/*ROM*/);
   }

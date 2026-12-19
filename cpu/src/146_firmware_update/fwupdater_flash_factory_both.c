@@ -20,56 +20,56 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t fwupdater_flash_factory_both(void *param_1)
+uint32_t fwupdater_flash_factory_both(void *raw_self)
 {
-  FwUpdater *obj = (FwUpdater *)param_1;
+  FwUpdater *obj = (FwUpdater *)raw_self;
   int ok;
   uint32_t file_size_buf;
 
   file_size_buf = 0;
   /* [1] Probe SD for obj->kb_both_path (KB421B.BIN). */
-  ok = call_helper_with_offset_0x284((int)param_1, &file_size_buf);
+  ok = call_helper_with_offset_0x284((int)raw_self, &file_size_buf);
   if (ok != 0) {
     /* [2] Allocate SDRAM staging pools, release old slots, notify. */
-    allocate_large_memory_pools(param_1);
-    release_two_object_slots_10468866(param_1);
-    deactivate_object_with_wait(param_1, RAMFLASH_TARGET_BOTH);
+    allocate_large_memory_pools(raw_self);
+    release_two_object_slots_10468866(raw_self);
+    deactivate_object_with_wait(raw_self, RAMFLASH_TARGET_BOTH);
     set_flag_with_notify(obj->notify_obj);
 
     /* [3] Load image from SD into SDRAM. */
-    ok = call_helper_with_constant_two_1046a27c(param_1, _DAT_800042c0/*SDRAM*/);
+    ok = call_helper_with_constant_two_1046a27c(raw_self, _DAT_800042c0/*SDRAM*/);
     if (ok == 0) {
-      select_and_send_mode_config(param_1, RAMFLASH_MODE_FACTORY);
+      select_and_send_mode_config(raw_self, RAMFLASH_MODE_FACTORY);
     } else {
       /* [4] Fill model_id + running version, verify header markers. */
-      fwupdater_fill_model_and_version((int)param_1);
-      ok = fwupdate_check_markers_1046861c(param_1, FW_SECTION_MAIN);
-      if ((ok == 0) || (ok = fwupdate_check_markers_1046861c(param_1, FW_SECTION_COMPANION), ok == 0)) {
-        select_and_call_two_variants((int)param_1, RAMFLASH_MODE_FACTORY);
+      fwupdater_fill_model_and_version((int)raw_self);
+      ok = fwupdate_check_markers_1046861c(raw_self, FW_SECTION_MAIN);
+      if ((ok == 0) || (ok = fwupdate_check_markers_1046861c(raw_self, FW_SECTION_COMPANION), ok == 0)) {
+        select_and_call_two_variants((int)raw_self, RAMFLASH_MODE_FACTORY);
       } else {
         /* [5] FACTORY mode: NO version guard, NO LCD confirmation. */
-        release_object_with_wait((int)param_1, RAMFLASH_MODE_FACTORY);
-        clear_field_at_offset_0x240(param_1);
-        wait_for_pointer_flag_clear_10468d2e(param_1);
+        release_object_with_wait((int)raw_self, RAMFLASH_MODE_FACTORY);
+        clear_field_at_offset_0x240(raw_self);
+        wait_for_pointer_flag_clear_10468d2e(raw_self);
 
         /* [6] Query companion MCU version via CPUCOM 'N'. */
-        ok = poll_and_query_object_state(param_1);
+        ok = poll_and_query_object_state(raw_self);
         if (ok == 0) {
-          write_two_config_blocks_10469cf0(param_1, RAMFLASH_MODE_FACTORY);
+          write_two_config_blocks_10469cf0(raw_self, RAMFLASH_MODE_FACTORY);
         } else {
           /* Write sequential data entries + exposure param blocks, flash companion. */
-          write_sequential_data_entries(param_1, (uint)(ushort)obj->block_count,
+          write_sequential_data_entries(raw_self, (uint)(ushort)obj->block_count,
                                         (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1), RAMFLASH_MODE_FACTORY);
-          write_exposure_param_blocks(param_1, (uint)(ushort)((short)obj->block_count + 3),
+          write_exposure_param_blocks(raw_self, (uint)(ushort)((short)obj->block_count + 3),
                                       (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1), RAMFLASH_MODE_FACTORY);
-          send_nowait_message_and_wait(param_1, (uint)(ushort)((short)obj->block_count + 6),
+          send_nowait_message_and_wait(raw_self, (uint)(ushort)((short)obj->block_count + 6),
                                        (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1));
-          wait_for_subobject_flag_clear_10468dce(param_1);
-          ok = fwupdater_flash_companion_blocks(param_1, RAMFLASH_TARGET_BOTH, RAMFLASH_MODE_FACTORY);
+          wait_for_subobject_flag_clear_10468dce(raw_self);
+          ok = fwupdater_flash_companion_blocks(raw_self, RAMFLASH_TARGET_BOTH, RAMFLASH_MODE_FACTORY);
           if (ok != 0) {
             /* [7] Copy SRAM NOR flasher + rodata, jump to ramflash. */
-            call_subroutine_on_struct_field(param_1);
-            teardown_object_at_offset_0x240(param_1);
+            call_subroutine_on_struct_field(raw_self);
+            teardown_object_at_offset_0x240(raw_self);
             copy_564_bytes_to_sram();
             copy_rodata_to_sram_10008114();
             ramflash_8000067e(RAMFLASH_TARGET_BOTH, RAMFLASH_MODE_FACTORY);
@@ -79,8 +79,8 @@ uint32_t fwupdater_flash_factory_both(void *param_1)
     }
 
     /* Final cleanup and halt. */
-    wait_and_release_subsystem(param_1);
-    call_subroutine_on_struct_field(param_1);
+    wait_and_release_subsystem(raw_self);
+    call_subroutine_on_struct_field(raw_self);
     __halt();
   }
   return 0;

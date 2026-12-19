@@ -2,7 +2,7 @@
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
- *   Calls two helper functions with param_1, then passes their return values to a third
+ *   Calls two helper functions with raw_self, then passes their return values to a third
  *   function.
  * summary:
  *   The function takes a single argument, calls combine_two_lookup_results and
@@ -16,12 +16,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_two_helpers_then_third(uint32_t param_1)
+void call_two_helpers_then_third(uint32_t raw_self)
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
+  uint32_t uval1;
+  uint32_t uval2;
 
-  uVar1 = combine_two_lookup_results(param_1);
-  uVar2 = combine_two_byte_values(param_1);
-   fwver_pack_u32_halves(param_1, uVar1, uVar2);
+  uval1 = combine_two_lookup_results(raw_self);
+  uval2 = combine_two_byte_values(raw_self);
+   fwver_pack_u32_halves(raw_self, uval1, uval2);
 }

@@ -10,18 +10,18 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-void fw_updater_delete(cls_105a8040 *param_1, uint param_2)
+void fw_updater_delete(cls_105a8040 *raw_self, uint arg2)
 {
-  if (param_1 != (cls_105a8040 *)0x0) {
-    FwUpdater *self = (FwUpdater *)param_1;
+  if (raw_self != (cls_105a8040 *)0x0) {
+    FwUpdater *self = (FwUpdater *)raw_self;
 
     self->vtable = 0x105a8040/*ROM*/;
     fw_cpucom_rx_ring_delete((void *)&self->cpucom_rx_ring, 2);
     free_heap_block_if_flagged_10467726((int)&self->fw_version, 2);
     heap_free_if_flagged(&self->model_info, 2);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0, 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    reset_vtable_and_free_if_flagged_10428264(&raw_self->base_1059e4e0, 0);
+    if ((arg2 & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
 }

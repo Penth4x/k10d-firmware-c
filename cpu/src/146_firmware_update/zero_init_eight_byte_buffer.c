@@ -8,14 +8,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void zero_init_eight_byte_buffer(void *param_1)
+void zero_init_eight_byte_buffer(void *raw_self)
 {
   int i;
 
-  if ((param_1 != (void *)0) ||
-     (param_1 = (void *)heap_alloc((void *)8), param_1 != (void *)0)) {
+  if ((raw_self != (void *)0) ||
+     (raw_self = (void *)heap_alloc((void *)8), raw_self != (void *)0)) {
     for (i = 0; i < 8; i++) {
-      *(uint8_t *)((int)param_1 + i) = 0;
+      *(uint8_t *)((int)raw_self + i) = 0;
     }
   }
 }

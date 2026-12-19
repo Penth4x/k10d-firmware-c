@@ -5,8 +5,8 @@
  *   Calls a lookup helper twice with indices 3 and 2, then combines the two results via a
  *   second helper.
  * summary:
- *   The function takes param_1 and calls fwver_read_masked_byte twice with constants 3
- *   and 2 (and 0xff) to obtain two values. It then passes param_1 and those two values to
+ *   The function takes raw_self and calls fwver_read_masked_byte twice with constants 3
+ *   and 2 (and 0xff) to obtain two values. It then passes raw_self and those two values to
  *   fwver_pack_u16_be, returning the result. The module context is
  *   firmware_update, but the specific camera subsystem role is not determinable from the
  *   pseudocode alone.
@@ -15,14 +15,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t combine_two_lookup_results(uint32_t param_1)
+uint32_t combine_two_lookup_results(uint32_t raw_self)
 
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
+  uint32_t uval1;
+  uint32_t uval2;
   
-  uVar1 = fwver_read_masked_byte(param_1,3,0xff);
-  uVar2 = fwver_read_masked_byte(param_1,2,0xff);
-  uVar1 = fwver_pack_u16_be(param_1,uVar1,uVar2);
-  return uVar1;
+  uval1 = fwver_read_masked_byte(raw_self,3,0xff);
+  uval2 = fwver_read_masked_byte(raw_self,2,0xff);
+  uval1 = fwver_pack_u16_be(raw_self,uval1,uval2);
+  return uval1;
 }

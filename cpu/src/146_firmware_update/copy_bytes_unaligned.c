@@ -2,13 +2,13 @@
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 146_firmware_update (unit names are model-proposed)
  * purpose:
- *   Copies param_4 bytes from param_2 to param_1 using a 3-byte unrolled loop and a tail
+ *   Copies arg4 bytes from arg2 to raw_self using a 3-byte unrolled loop and a tail
  *   loop.
  * summary:
- *   The function performs a byte-wise memory copy of param_4 bytes from the source buffer
- *   at param_2 to the destination buffer at param_1. It uses an unrolled loop that
+ *   The function performs a byte-wise memory copy of arg4 bytes from the source buffer
+ *   at arg2 to the destination buffer at raw_self. It uses an unrolled loop that
  *   processes 3 bytes per iteration for the bulk of the data, followed by a tail loop to
- *   handle the remaining bytes. It returns the length param_4. It has no callees and is a
+ *   handle the remaining bytes. It returns the length arg4. It has no callees and is a
  *   standard utility routine, likely used within the firmware update module for data
  *   manipulation.
  * @end */
@@ -16,30 +16,30 @@
 #include "globals.h"
 #include "funcs.h"
 
-int copy_bytes_unaligned(int param_1,int param_2,uint32_t param_3,int param_4)
+int copy_bytes_unaligned(int raw_self,int arg2,uint32_t arg3,int arg4)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
+  int val1;
+  int val2;
+  int val3;
   
-  iVar2 = 0;
-  if (0 < param_4) {
-    iVar1 = param_4 + -3;
-    if (2 < iVar1) {
+  val2 = 0;
+  if (0 < arg4) {
+    val1 = arg4 + -3;
+    if (2 < val1) {
       do {
-        *(uint8_t *)(iVar2 + param_1) = *(uint8_t *)(iVar2 + param_2);
-        iVar3 = iVar2 + 2;
-        *(uint8_t *)(iVar2 + 1 + param_1) = *(uint8_t *)(iVar2 + 1 + param_2);
-        iVar2 = iVar2 + 3;
-        iVar1 = iVar1 + -3;
-        *(uint8_t *)(iVar3 + param_1) = *(uint8_t *)(iVar3 + param_2);
-      } while (-1 < iVar1);
+        *(uint8_t *)(val2 + raw_self) = *(uint8_t *)(val2 + arg2);
+        val3 = val2 + 2;
+        *(uint8_t *)(val2 + 1 + raw_self) = *(uint8_t *)(val2 + 1 + arg2);
+        val2 = val2 + 3;
+        val1 = val1 + -3;
+        *(uint8_t *)(val3 + raw_self) = *(uint8_t *)(val3 + arg2);
+      } while (-1 < val1);
     }
-    for (iVar1 = iVar1 + 2; -1 < iVar1; iVar1 = iVar1 + -1) {
-      *(uint8_t *)(iVar2 + param_1) = *(uint8_t *)(iVar2 + param_2);
-      iVar2 = iVar2 + 1;
+    for (val1 = val1 + 2; -1 < val1; val1 = val1 + -1) {
+      *(uint8_t *)(val2 + raw_self) = *(uint8_t *)(val2 + arg2);
+      val2 = val2 + 1;
     }
   }
-  return param_4;
+  return arg4;
 }

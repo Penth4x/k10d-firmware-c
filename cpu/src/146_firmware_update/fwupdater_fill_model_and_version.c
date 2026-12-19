@@ -11,9 +11,9 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-void fwupdater_fill_model_and_version(int param_1)
+void fwupdater_fill_model_and_version(int raw_self)
 {
-  FwUpdater *obj = (FwUpdater *)param_1;
+  FwUpdater *obj = (FwUpdater *)raw_self;
 
   /* Resolve model ID: use override if set, otherwise query the model_info object. */
   if (obj->kb_model_override == 0) {

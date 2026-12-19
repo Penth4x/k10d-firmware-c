@@ -20,36 +20,36 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint32_t firmware_update_handler(void *param_1,uint32_t param_2,uint32_t r6_in,void *r7_in)
+uint32_t firmware_update_handler(void *raw_self,uint32_t arg2,uint32_t r6_in,void *r7_in)
 {
-  uint uVar1;
-  int iVar2;
-  FwUpdater *self = (FwUpdater *)param_1;
+  uint uval1;
+  int val2;
+  FwUpdater *self = (FwUpdater *)raw_self;
 
   release_struct_fields_10466d8a(self->release_obj);
-  uVar1 = fwupdater_is_factory_mode(param_1);
-  if (uVar1 == 0) {
-    iVar2 = fwupdater_is_cpucom_ready((int)param_1);
-    if (iVar2 != 0) {
-      fwupdater_init_kb_paths(param_1, 0, r6_in, r7_in);
-      iVar2 = sd_file_lookup_locked(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
-      if (iVar2 != 0) {
-        call_helper_fifteen_times(param_1);
-        fwupdater_flash_user_both(param_1);
-        fwupdater_flash_user_main(param_1);
-        fwupdater_flash_user_companion(param_1);
+  uval1 = fwupdater_is_factory_mode(raw_self);
+  if (uval1 == 0) {
+    val2 = fwupdater_is_cpucom_ready((int)raw_self);
+    if (val2 != 0) {
+      fwupdater_init_kb_paths(raw_self, 0, r6_in, r7_in);
+      val2 = sd_file_lookup_locked(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+      if (val2 != 0) {
+        call_helper_fifteen_times(raw_self);
+        fwupdater_flash_user_both(raw_self);
+        fwupdater_flash_user_main(raw_self);
+        fwupdater_flash_user_companion(raw_self);
         call_helper_with_lock_10481298((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
       }
     }
   }
   else {
-    fwupdater_init_kb_paths(param_1, 0, r6_in, r7_in);
-    iVar2 = sd_file_lookup_locked(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
-    if (iVar2 != 0) {
-      call_helper_fifteen_times(param_1);
-      fwupdater_flash_factory_both(param_1);
-      fwupdater_flash_factory_main(param_1);
-      fwupdater_flash_factory_companion(param_1);
+    fwupdater_init_kb_paths(raw_self, 0, r6_in, r7_in);
+    val2 = sd_file_lookup_locked(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+    if (val2 != 0) {
+      call_helper_fifteen_times(raw_self);
+      fwupdater_flash_factory_both(raw_self);
+      fwupdater_flash_factory_main(raw_self);
+      fwupdater_flash_factory_companion(raw_self);
       call_helper_with_lock_10481298((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
     }
   }

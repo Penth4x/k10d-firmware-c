@@ -6,14 +6,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void read_two_bytes_and_combine(uint32_t param_1)
+void read_two_bytes_and_combine(uint32_t raw_self)
 
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
+  uint32_t uval1;
+  uint32_t uval2;
   
-  uVar1 = fwver_read_masked_byte(param_1,5,0xff);
-  uVar2 = fwver_read_masked_byte(param_1,4,0xff);
-  fwver_pack_u16_be(param_1,uVar1,uVar2);
+  uval1 = fwver_read_masked_byte(raw_self,5,0xff);
+  uval2 = fwver_read_masked_byte(raw_self,4,0xff);
+  fwver_pack_u16_be(raw_self,uval1,uval2);
   return;
 }

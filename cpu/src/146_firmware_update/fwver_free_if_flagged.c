@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void free_heap_block_if_flagged_10467726(int param_1,uint param_2)
+void free_heap_block_if_flagged_10467726(int raw_self,uint arg2)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((raw_self != 0) && ((arg2 & 1) != 0)) {
+    heap_free((void *)(raw_self));
   }
   return;
 }

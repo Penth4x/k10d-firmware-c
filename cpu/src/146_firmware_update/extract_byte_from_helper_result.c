@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint extract_byte_from_helper_result(uint32_t param_1)
+uint extract_byte_from_helper_result(uint32_t raw_self)
 
 {
-  int iVar1;
+  int val1;
   
-   iVar1 = fwver_read_masked_byte(param_1,6,0xe0);
-  return iVar1 >> 5 & 0xff;
+   val1 = fwver_read_masked_byte(raw_self,6,0xe0);
+  return val1 >> 5 & 0xff;
 }
