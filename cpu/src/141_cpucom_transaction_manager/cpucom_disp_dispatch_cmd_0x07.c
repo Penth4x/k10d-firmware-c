@@ -8,23 +8,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 char cpucom_disp_dispatch_cmd_0x07(int param_1,char param_2)
 
 {
-  char cVar1;
-  int iVar2;
-  char cVar3;
+  /* Match against 1-entry ROM table at 0x105a7a44 (= 0x07). Returns 0 on match, 1 on NO match. */
+  char match = (param_2 == *(char *)(0x105a7a44/*ROM*/)) ? 0 : 1;
   
-  cVar1 = '\0';
-  iVar2 = 0;
-  do {
-    cVar3 = cVar1;
-    if (param_2 == *(char *)(iVar2 + 0x105a7a44/*ROM*/)) break;
-    iVar2 = iVar2 + 2;
-    cVar1 = cVar1 + '\x01';
-    cVar3 = '\x01';
-  } while (iVar2 < 2);
-  set_flg_obj((uint32_t *)(param_1 + 0x34), 0x2);
-  return cVar3;
+  /* Signal event flag bit 2 at +0x34 */
+  set_flg_obj(cpucom_get_event_flg(param_1), 0x2);
+  return match;
 }
+

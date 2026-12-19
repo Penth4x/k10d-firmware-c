@@ -8,21 +8,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 void cpucom_status_write_buf(void *param_1,int param_2,int param_3)
 
 {
-  int iVar1;
+  uint8_t *buf_ptr;
+  const uint8_t *src;
+  uint j;
   
   free_cpucom_context(param_1);
-  iVar1 = *(int *)((int)param_1 + 0x10);
-  if (iVar1 != 0) {
-    while (param_3 != 0) {
-      param_3 = param_3 + -1;
-      *(uint8_t *)(param_3 + iVar1) = *(uint8_t *)(param_3 + param_2);
+  buf_ptr = cpucom_status_get_buf_ptr((int)param_1);
+  if (buf_ptr != (uint8_t *)0x0) {
+    src = (const uint8_t *)param_2;
+    /* Copy param_3 bytes from source to status buffer */
+    for (j = 0; j < (uint)param_3; j++) {
+      buf_ptr[j] = src[j];
     }
-    *(uint8_t *)((int)param_1 + 0x60) = 1;
+    cpucom_status_set_dirty((int)param_1, 1);
   }
   free_cpucom_context_ref(param_1);
-  return;
 }
+

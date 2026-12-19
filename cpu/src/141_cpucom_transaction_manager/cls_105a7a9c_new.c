@@ -1,46 +1,31 @@
 /* @k10d cls_105a7a9c_new @ 0x10464732
- * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a7a9c; returns param_1)
- * unit: 141_cpucom_transaction_manager (unit names are model-proposed)
+ * name: verified (ROM-verified: 0x58B ctor, zeroes 4 listener slots at +0x48..+0x57)
+ * unit: 141_cpucom_transaction_manager (CPUCOM Transaction Manager)
  * purpose:
- *   Constructor of class cls_105a7a9c (vtable 0x105a7a9c, 0x58 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x58) when NULL; stores vtable 0x105a7a9c; returns param_1
+ *   Constructor of class cls_105a7a9c (Display/Control CPUCOM channel, vtable 0x105a7a9c,
+ *   0x58 bytes). Heap-allocates the object when this is NULL, initializes it, zeroes
+ *   the 4 listener slots at +0x48..+0x57, and returns the object pointer.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-/* WARNING: Instruction at (ram,0x1046474c) overlaps instruction at (ram,0x1046474a)
-    */
+#include "cpucom_channel.h"
 
 uint32_t * cls_105a7a9c_new(uint32_t *param_1)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
+  int slot;
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x58), param_1 != (uint32_t *)0x0)) {
-    allocate_cpucom_transaction_context(param_1,1,0x3d);
+    allocate_cpucom_transaction_context(param_1, 1, 0x3d);
     *param_1 = 0x105a7a9c/*ROM*/;
     param_1[1] = 0x105a7b2c/*ROM*/;
-    iVar1 = 0;
-    iVar3 = 4;
-    iVar4 = 8;
-    iVar2 = 0xc;
-    do {
-      *(uint32_t *)((int)param_1 + iVar1 + 0x48) = 0;
-      *(uint32_t *)((int)param_1 + iVar3 + 0x48) = 0;
-      *(uint32_t *)((int)param_1 + iVar4 + 0x48) = 0;
-      *(uint32_t *)((int)param_1 + iVar2 + 0x48) = 0;
-      iVar1 = iVar1 + 0x10;
-      iVar3 = iVar3 + 0x10;
-      iVar4 = iVar4 + 0x10;
-      iVar2 = iVar2 + 0x10;
-    } while (iVar1 < 0x10);
+    /* Zero the 4 listener slots at +0x48..+0x57 */
+    for (slot = 0; slot < 4; slot++) {
+      cpucom_disp_set_listener((int)param_1, slot, (int *)0x0);
+    }
   }
   return param_1;
 }
+

@@ -8,23 +8,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 void cpucom_status_read_buf(int *param_1,int param_2)
 
 {
-  uint uVar1;
   bool bVar3;
-  int iVar2;
+  uint8_t *tx_buf;
+  uint8_t *dst;
+  uint j;
   
-  bVar3 = set_pointer_and_clear_flag(param_1 + 7,param_1 + 1);
+  bVar3 = set_pointer_and_clear_flag(cpucom_get_lock_obj((int)param_1), cpucom_get_reply_ctx((int)param_1));
   if (bVar3) {
-    iVar2 = (((vtbl_entry*)(*param_1))[13].fn)((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1);
-    uVar1 = (uint)DAT_105a78c1/*ROM*/;
-    while (uVar1 != 0) {
-      uVar1 = uVar1 - 1;
-      *(uint8_t *)(uVar1 + param_2) = *(uint8_t *)(uVar1 + iVar2);
+    tx_buf = (uint8_t *)cpucom_get_tx_buf((int)param_1);
+    dst = (uint8_t *)param_2;
+    /* Copy 5-byte status buffer from TX buf to destination */
+    for (j = 0; j < DAT_105a78c1/*ROM*/; j++) {
+      dst[j] = tx_buf[j];
     }
-    delete_signal_semaphore(param_1 + 7);
+    delete_signal_semaphore(cpucom_get_lock_obj((int)param_1));
   }
-  return;
 }
+

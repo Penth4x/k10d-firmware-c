@@ -8,31 +8,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 void cpucom_disp_notify_listeners(int param_1,int param_2)
 
 {
-  int *piVar1;
+  int slot;
   
   if (param_2 < 1) {
-    param_2 = param_2 * 0x10;
-    param_1 = param_1 + 0x48;
-    piVar1 = *(int **)(param_1 + param_2);
-    if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
-    }
-    piVar1 = *(int **)(param_1 + param_2 + 4);
-    if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
-    }
-    piVar1 = *(int **)(param_1 + param_2 + 8);
-    if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
-    }
-    piVar1 = *(int **)(param_1 + param_2 + 0xc);
-    if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
+    /* Notify each active listener via vtable slot 2 */
+    for (slot = 0; slot < 4; slot++) {
+      int *listener = cpucom_disp_get_listener(param_1, slot);
+      if (listener != (int *)0x0) {
+        listener_notify_slot2(listener);
+      }
     }
   }
-  return;
 }
+

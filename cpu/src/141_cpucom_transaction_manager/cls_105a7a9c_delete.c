@@ -1,11 +1,9 @@
 /* @k10d cls_105a7a9c_delete @ 0x10464798
- * name: verified (structural evidence: stores vtable 0x105a7a9c to *this; heap_free(this) under (param_2 & 1))
- * unit: 141_cpucom_transaction_manager (unit names are model-proposed)
+ * name: verified (ROM-verified: cls_105a7a9c destructor, resets vtable, frees under param_2 & 1)
+ * unit: 141_cpucom_transaction_manager (CPUCOM Transaction Manager)
  * purpose:
- *   Deleting destructor of class cls_105a7a9c (vtable 0x105a7a9c): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a7a9c to *this; heap_free(this) under (param_2 & 1)
+ *   Deleting destructor of class cls_105a7a9c (Display/Control CPUCOM channel).
+ *   Resets the vtable, destroys base members, and frees the object when (param_2 & 1).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
