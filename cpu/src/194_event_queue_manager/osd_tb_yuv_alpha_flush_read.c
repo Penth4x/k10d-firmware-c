@@ -1,4 +1,4 @@
-/* @k10d osd_surface_mgr_dispatch_slot2 @ 0x10491970
+/* @k10d osd_tb_yuv_alpha_flush_read @ 0x10491970
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "osd_triple_buffer.h"
 
-void osd_surface_mgr_dispatch_slot2(cls_105b4130 *param_1)
+void osd_tb_yuv_alpha_flush_read(cls_105b4130 *param_1)
 
 {
   uint32_t uVar1;

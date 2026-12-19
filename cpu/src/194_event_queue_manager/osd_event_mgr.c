@@ -111,7 +111,7 @@ bool osd_event_mgr_iterate_handlers(OsdEventMgr *self, uint32_t arg1, uint32_t a
 }
 
 /* @k10d osd_event_mgr_dispatch_all @ 0x10491c22
- * name: verified (structural evidence: calls FUN_10491dd6, then iterates vector calling vtable slot 4 on each entry)
+ * name: verified (structural evidence: calls osd_event_entry_set_callback, then iterates vector calling vtable slot 4 on each entry)
  * unit: 194_event_queue_manager
  * purpose:
  *   Dispatches an event to all registered handlers: calls the pre-dispatch hook, then
@@ -122,7 +122,7 @@ void osd_event_mgr_dispatch_all(OsdEventMgr *self, uint32_t arg1)
   int *begin;
   int *end;
 
-  FUN_10491dd6((int)self, (uint32_t)arg1);
+  osd_event_entry_set_callback((int)self, (uint32_t)arg1);
   begin = (int *)(uintptr_t)self->handlers.begin;
   end   = (int *)(uintptr_t)self->handlers.end;
   if (begin != end) {

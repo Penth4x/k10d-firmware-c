@@ -33,7 +33,7 @@ void issue_three_region_commands(ushort *param_1)
   
   
   puVar20_h = (uint16_t *)auStack_40;
-  iVar15 = get_sensor_singleton();
+  iVar15 = osd_blitter_get_sensor();
   iVar15 = *(int *)(iVar15 + 4);
   puVar19 = *(uint32_t **)(param_1 + 0x12);
   uVar8 = *puVar19;

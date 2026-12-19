@@ -48,7 +48,7 @@ void ui_request_sync(int param_1,int param_2)
     iVar1 = 0;
   }
   else {
-    alloc_zeroed_ui_record((uint32_t *)(iVar1));
+    osd_event_entry_alloc_record((uint32_t *)(iVar1));
   }
   store_value_at_offset_8_10491ee2(iVar1,uVar3);
   set_object_field_at_offset_4_10491ed6(iVar1,(char *)(param_1 + 8));

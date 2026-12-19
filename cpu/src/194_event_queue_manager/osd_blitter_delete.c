@@ -1,4 +1,4 @@
-/* @k10d cls_105b4094_delete @ 0x10490df6
+/* @k10d osd_blitter_delete @ 0x10490df6
  * name: verified (structural evidence: stores vtable 0x105b4094 to *this; heap_free(this) under (param_2 & 1))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b4094_delete(cls_105b4094 *param_1,uint param_2)
+void osd_blitter_delete(cls_105b4094 *param_1,uint param_2)
 
 {
   int *piVar1;

@@ -40,7 +40,7 @@ void wait_for_flag_then_toggle_state(int param_1)
       if (iStack_c != 0) {
         bVar2 = test_flag_bits_in_struct(iStack_c,1);
         if (bVar2) {
-          destroy_virtual_object((int *)(iStack_c),3);
+          osd_event_entry_destroy((int *)(iStack_c),3);
         }
         else {
           aiStack_20[i] = iStack_c;

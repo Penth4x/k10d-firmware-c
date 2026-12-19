@@ -5879,13 +5879,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b4094_delete
+	.DATA.L	_osd_blitter_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_and_init_subobject_10490d2e
+	.DATA.L	_osd_blitter_alloc_subobject
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_with_zero
+	.DATA.L	_osd_blitter_invalidate
 	.DATA.L	0x00000000
-	.DATA.L	_release_child_object_slot_10490d90
+	.DATA.L	_osd_blitter_release_child
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105b40c4, CONST, LOCATE=0x105b40c4
@@ -5920,32 +5920,32 @@
 	.DATA.L	0x00000000
 	.DATA.L	_osd_triple_buffer_yuv_alpha_delete
 	.DATA.L	0x00000000
-	.DATA.L	_osd_surface_mgr_dispatch_slot2
+	.DATA.L	_osd_tb_yuv_alpha_flush_read
 	.DATA.L	0x00000000
-	.DATA.L	_osd_surface_mgr_call_two_results
+	.DATA.L	_osd_tb_yuv_alpha_flush_active
 	.SECTION	VT_105b4160, CONST, LOCATE=0x105b4160
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_osd_triple_buffer_yuv420_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_two_args_10491b26
+	.DATA.L	_osd_tb_yuv420_flush_read
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_two_args_10491b54
+	.DATA.L	_osd_tb_yuv420_flush_active
 	.SECTION	VT_105b4188, CONST, LOCATE=0x105b4188
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_osd_event_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_single_word_field
+	.DATA.L	_osd_event_entry_set_id
 	.SECTION	VT_105b41d0, CONST, LOCATE=0x105b41d0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_osd_event_entry_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_single_word_field
+	.DATA.L	_osd_event_entry_set_id
 	.SECTION	VT_105b4254, CONST, LOCATE=0x105b4254
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

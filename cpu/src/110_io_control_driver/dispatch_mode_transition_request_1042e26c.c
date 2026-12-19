@@ -8,7 +8,7 @@
  *   The function reads a flag byte from param_3 and queries a state via
  *   read_virtual_property_field. If the state is 2 or 3, it branches based on the flag: 0
  *   triggers a check via read_struct_field_at_index_1046c7ca and a call to
- *   configure_sensor_readout_mode, while 1 updates fields in param_1, calls a virtual
+ *   osd_blitter_configure_readout, while 1 updates fields in param_1, calls a virtual
  *   method on an object at param_1+0x10, and invokes twai_flg_obj. Other states or flags
  *   return specific error codes (0x81, 0x83, 0x84).
  * @end */
@@ -39,7 +39,7 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
       set_struct_field_at_offset_4(param_3,0);
       uVar5 = read_struct_field_at_index_1046c7ca(param_3,0);
       if (uVar5 < 0xe) {
-        configure_sensor_readout_mode(*(uint32_t *)(param_1 + 0xc),uVar5 & 0xffff,0);
+        osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0xc),uVar5 & 0xffff,0);
         uVar4 = 0;
       }
       else {

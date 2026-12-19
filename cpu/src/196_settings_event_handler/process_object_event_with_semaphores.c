@@ -57,7 +57,7 @@ void process_object_event_with_semaphores(cls_105b432c *param_1,int *param_2,voi
       (((vtbl_entry*)(*piVar2))[3].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[3].adj,0x60001,param_2);
     }
   }
-  destroy_virtual_object(param_2,3);
+  osd_event_entry_destroy(param_2,3);
   if (param_1->field_0x20 == '\0') {
     wait_for_flag_then_toggle_state((uint32_t)(param_1));
   }

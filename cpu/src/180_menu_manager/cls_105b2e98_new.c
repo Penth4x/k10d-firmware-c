@@ -30,7 +30,7 @@ cls_105b2e98 * cls_105b2e98_new(cls_105b2e98 *param_1)
     param_1->field_0x44 = 0;
     iVar2 = get_or_create_singleton_object_10470d84();
     param_1->field_0x0 = *(uint32_t *)(iVar2 + 4);
-    iVar2 = get_sensor_singleton();
+    iVar2 = osd_blitter_get_sensor();
     param_1->field_0x4 = *(uint32_t *)(iVar2 + 4);
     iVar1 = 1;
     iVar2 = 0;

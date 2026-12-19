@@ -1,4 +1,4 @@
-/* @k10d parse_encoded_byte_stream @ 0x1049078e
+/* @k10d osd_blitter_parse_stream @ 0x1049078e
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -20,7 +20,7 @@
 /* WARNING: Instruction at (ram,0x104907ba) overlaps instruction at (ram,0x104907b8)
     */
 
-void parse_encoded_byte_stream(uint32_t param_1,byte *param_2,short param_3,short param_4,uint32_t param_5,
+void osd_blitter_parse_stream(uint32_t param_1,byte *param_2,short param_3,short param_4,uint32_t param_5,
                  uint16_t param_6,uint16_t param_7,uint16_t param_8,uint16_t param_9,
                  byte param_10,uint8_t param_11,uint8_t param_12,uint8_t param_13)
 

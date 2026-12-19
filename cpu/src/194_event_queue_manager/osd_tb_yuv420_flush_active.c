@@ -1,4 +1,4 @@
-/* @k10d call_helper_with_two_args_10491b54 @ 0x10491b54
+/* @k10d osd_tb_yuv420_flush_active @ 0x10491b54
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "osd_triple_buffer.h"
 
-void call_helper_with_two_args_10491b54(cls_105b4160 *param_1)
+void osd_tb_yuv420_flush_active(cls_105b4160 *param_1)
 
 {
   uint32_t uVar1;

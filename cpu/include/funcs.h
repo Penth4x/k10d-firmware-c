@@ -7552,32 +7552,32 @@ void call_helper_with_scaled_offsets(uint32_t param_1,void *param_2,short param_
                  uint8_t param_10);
 void write_two_word_pair_to_object(int param_1,uint param_2,int param_3,uint param_4);
 void set_parameter_and_value(int param_1,ushort param_2,int param_3,uint param_4);
-void write_value_to_object_offset_0x14(int param_1);
-uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3);
-void parse_encoded_byte_stream(uint32_t param_1,byte *param_2,short param_3,short param_4,uint32_t param_5,
+void osd_blitter_set_stride(int param_1);
+uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3);
+void osd_blitter_parse_stream(uint32_t param_1,byte *param_2,short param_3,short param_4,uint32_t param_5,
                  uint16_t param_6,uint16_t param_7,uint16_t param_8,uint16_t param_9,
                  byte param_10,uint8_t param_11,uint8_t param_12,uint8_t param_13);
-void osd_fill_2d_region(uint32_t param_1,int param_2,int param_3,int param_4,uint8_t param_5,
+void osd_blitter_fill_2d(uint32_t param_1,int param_2,int param_3,int param_4,uint8_t param_5,
                  ushort param_6);
 void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort param_5,ushort param_6,int param_7,ushort param_8,ushort param_9,ushort param_10,ushort param_11,char param_12,char param_13,char param_14);
-uint32_t get_sensor_singleton(void);
-void allocate_and_init_subobject_10490d2e(cls_105b4094 *param_1,uint32_t param_2);
-uint32_t invoke_virtual_slot_4_with_zero(cls_105b4094 *param_1);
-void release_child_object_slot_10490d90(cls_105b4094 *param_1);
-cls_1059e380 * cls_105b4094_new(cls_105b4094 *obj);
-void cls_105b4094_delete(cls_105b4094 *param_1,uint param_2);
+uint32_t osd_blitter_get_sensor(void);
+void osd_blitter_alloc_subobject(cls_105b4094 *param_1,uint32_t param_2);
+uint32_t osd_blitter_invalidate(cls_105b4094 *param_1);
+void osd_blitter_release_child(cls_105b4094 *param_1);
+cls_1059e380 * osd_blitter_new(cls_105b4094 *obj);
+void osd_blitter_delete(cls_105b4094 *param_1,uint param_2);
 uint64_t isr_vec31_periph(void);
 uint64_t isr_stub_vec41_maintimer(void);
 uint32_t osd_idle_task_noop(uint32_t param_1);
 void osd_idle_task(void);
 void osd_base_new(cls_105b40c4 *obj);
 void osd_base_delete(cls_105b40c4 *param_1, uint param_2);
-void set_single_word_field(cls_105b41d0 *param_1,uint32_t param_2);
-uint32_t dispatch_virtual_by_offset(cls_105b41d0 *param_1,int param_2);
-void call_virtual_slot_6_10491e2a(cls_105b41d0 *param_1,uint32_t param_2);
-void invoke_virtual_slot_seven_10491e4a(cls_105b41d0 *param_1,uint32_t param_2);
-void alloc_zeroed_ui_record(uint32_t *param_1);
-void destroy_virtual_object(int *param_1,uint param_2);
+void osd_event_entry_set_id(cls_105b41d0 *param_1,uint32_t param_2);
+uint32_t osd_event_entry_dispatch(cls_105b41d0 *param_1,int param_2);
+void osd_event_entry_invoke_slot6(cls_105b41d0 *param_1,uint32_t param_2);
+void osd_event_entry_invoke_slot7(cls_105b41d0 *param_1,uint32_t param_2);
+void osd_event_entry_alloc_record(uint32_t *param_1);
+void osd_event_entry_destroy(int *param_1,uint param_2);
 uint32_t return_first_word_10491ed2(uint32_t *param_1);
 void set_object_field_at_offset_4_10491ed6(int param_1,void *param_2);
 void store_value_at_offset_8_10491ee2(int param_1,uint32_t param_2);
@@ -13327,7 +13327,7 @@ void FUN_1048d4c2(int param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4
 void FUN_1048ef1a(int param_1,uint16_t param_2);
 uint32_t osd_tb_stub_false(void);
 uint32_t osd_tb_stub_true(void);
-void FUN_10491dd6(int param_1,uint32_t param_2);
+void osd_event_entry_set_callback(int param_1,uint32_t param_2);
 void FUN_10491ec8(uint32_t *param_1,uint32_t param_2);
 uint32_t FUN_10491edc(int param_1);
 uint8_t FUN_1049200c(int param_1);
@@ -15748,7 +15748,7 @@ void FUN_1048d4d0(int param_1,uint16_t param_2);
 void build_and_copy_struct(int param_1,uint16_t *param_2);
 void copy_virtual_result_to_buffer_1048ebce(int param_1,int param_2);
 uint32_t empty_stub_1048f438(uint32_t param_1);
-uint32_t FUN_10491dd2(uint32_t *param_1);
+uint32_t osd_event_entry_get_id(uint32_t *param_1);
 uint32_t empty_stub_10492b64(uint32_t param_1);
 void FUN_10493056(int param_1,int param_2);
 void FUN_104934ce(int param_1,uint8_t param_2);

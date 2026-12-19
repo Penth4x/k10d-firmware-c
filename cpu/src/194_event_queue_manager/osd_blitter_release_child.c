@@ -1,4 +1,4 @@
-/* @k10d release_child_object_slot_10490d90 @ 0x10490d90
+/* @k10d osd_blitter_release_child @ 0x10490d90
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_child_object_slot_10490d90(cls_105b4094 *param_1)
+void osd_blitter_release_child(cls_105b4094 *param_1)
 
 {
   int *piVar1;

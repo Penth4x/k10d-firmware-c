@@ -226,7 +226,7 @@ void fwupdater_init_kb_paths(FwUpdater *self, uint32_t arg2, uint32_t arg3, void
   self->table_0x8a_val = read_table_entry_field(get_or_init_sram_buffer_104277bc(), 0x8a);
 
   /* Populate sensor_field from sensor singleton (+4). */
-  self->sensor_field = *(uint32_t *)(get_sensor_singleton() + 4);
+  self->sensor_field = *(uint32_t *)(osd_blitter_get_sensor() + 4);
 
   /* Clear kb_model_override. */
   self->kb_model_override = 0;

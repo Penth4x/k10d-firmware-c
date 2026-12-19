@@ -1,4 +1,4 @@
-/* @k10d osd_fill_2d_region @ 0x1049096c
+/* @k10d osd_blitter_fill_2d @ 0x1049096c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void osd_fill_2d_region(uint32_t param_1,int param_2,int param_3,int param_4,uint8_t param_5,
+void osd_blitter_fill_2d(uint32_t param_1,int param_2,int param_3,int param_4,uint8_t param_5,
                  ushort param_6)
 
 {

@@ -10,7 +10,7 @@
  *   read_table_entry_field to fetch multiple values (identified by hex keys like 0x72,
  *   0x47, etc.) which are stored into the object's fields at offsets 0x20 through 0x60. It
  *   also copies values from other global objects returned by get_cls_105a7db4_singleton and
- *   get_sensor_singleton. The function returns 1, likely indicating success.
+ *   osd_blitter_get_sensor. The function returns 1, likely indicating success.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -46,7 +46,7 @@ uint32_t init_object_with_config_values(void *param_1)
   *(uint32_t *)((int)param_1 + 0x2c) = uVar2;
   iVar3 = get_cls_105a7db4_singleton();
   *(uint32_t *)((int)param_1 + 0x1c) = *(uint32_t *)(iVar3 + 8);
-  iVar3 = get_sensor_singleton();
+  iVar3 = osd_blitter_get_sensor();
   *(uint32_t *)((int)param_1 + 0x54) = *(uint32_t *)(iVar3 + 4);
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   uVar2 = read_table_entry_field(pvVar1,0x8e);

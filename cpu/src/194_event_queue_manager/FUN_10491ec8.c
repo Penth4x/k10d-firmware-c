@@ -1,6 +1,6 @@
 /* @k10d FUN_10491ec8 @ 0x10491ec8
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
- * unit: 194_event_queue_manager (address-natural: after destroy_virtual_object 0x10491e8e)
+ * unit: 194_event_queue_manager (address-natural: after osd_event_entry_destroy 0x10491e8e)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.

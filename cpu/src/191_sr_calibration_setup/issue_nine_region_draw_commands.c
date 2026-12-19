@@ -38,7 +38,7 @@ void issue_nine_region_draw_commands(ushort *param_1)
     uint8_t tail_[32];
   } frame_;
   puVar18_h = (uint16_t *)frame_.auStack_50;
-  iVar16 = get_sensor_singleton();
+  iVar16 = osd_blitter_get_sensor();
   bVar14 = bRam1059852f;
   bVar13 = bRam1059852e;
   bVar12 = bRam1059852d;

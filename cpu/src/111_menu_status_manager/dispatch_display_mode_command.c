@@ -49,12 +49,12 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     return 0x81;
   case 3:
     set_struct_field_at_offset_4(param_3,0);
-    iVar3 = get_sensor_singleton();
+    iVar3 = osd_blitter_get_sensor();
     configure_display_layer_params(*(uint32_t *)(iVar3 + 4));
     break;
   case 4:
     set_struct_field_at_offset_4(param_3,0);
-    iVar3 = get_sensor_singleton();
+    iVar3 = osd_blitter_get_sensor();
     iVar6 = *(int *)(iVar3 + 4);
     iVar3 = read_struct_field_at_index_1046c7ca(param_3,0);
     if (iVar3 == 0) {

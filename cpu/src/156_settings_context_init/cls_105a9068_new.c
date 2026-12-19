@@ -54,7 +54,7 @@ uint32_t * cls_105a9068_new(uint32_t *param_1)
     param_1[6] = uVar3;
     uVar3 = return_sram_address_10435ae4();
     param_1[7] = uVar3;
-    iVar1 = get_sensor_singleton();
+    iVar1 = osd_blitter_get_sensor();
     param_1[8] = *(uint32_t *)(iVar1 + 4);
     iVar1 = cpucom_channel_mgr_get_instance();
     param_1[0xb] = *(uint32_t *)(iVar1 + 0x28);

@@ -6,7 +6,7 @@
  *   state functions.
  * summary:
  *   The function writes the value at offset 4 of the return values from
- *   get_sensor_singleton and get_or_create_camera_object into offsets 0xc and 0x10 of the
+ *   osd_blitter_get_sensor and get_or_create_camera_object into offsets 0xc and 0x10 of the
  *   input structure. It calls wait_flg_obj with the address of offset 0x2c and a zero
  *   argument, then writes the value at offset 8 of cpucom_channel_mgr_get_instance's
  *   return value to offset 0x34. It always returns 1. The specific roles of the callees and
@@ -22,7 +22,7 @@ uint32_t initialize_object_fields_1042e1f4(int param_1, uint32_t param_x1)
 {
   int iVar1;
   
-  iVar1 = get_sensor_singleton();
+  iVar1 = osd_blitter_get_sensor();
   *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
   iVar1 = get_or_create_camera_object();
   *(uint32_t *)(param_1 + 0x10) = *(uint32_t *)(iVar1 + 4);

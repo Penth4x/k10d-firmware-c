@@ -7,7 +7,7 @@
  * summary:
  *   The function allocates 0xac bytes from the heap and initializes the memory with
  *   cls_105b2b70_new. It stores the resulting pointer at offset 4 of the input parameter.
- *   It then copies a value from get_sensor_singleton into the sub-object at offset 0xa0 and
+ *   It then copies a value from osd_blitter_get_sensor into the sub-object at offset 0xa0 and
  *   calls virtual slot 2 of the sub-object with argument 0. Finally, it calls
  *   modset_parser_singleton and four other functions (get_or_init_singleton_10489b4e,
  *   lens_com_check_screen_get_instance, menu_ctor_classic_wrapper, get_or_create_singleton_object_1048a800)
@@ -35,7 +35,7 @@ uint32_t BootMenu_ctor_retail_r5_0(cls_105b2d48 *param_1)
   param_1->field_0x4 = (uint32_t)((void *)pcVar1);
   if (pcVar1 != (cls_105b2b70 *)0x0) {
     cls_105b2b70_new(pcVar1);
-    iVar2 = get_sensor_singleton();
+    iVar2 = osd_blitter_get_sensor();
     pcVar1->field_0xa0 = *(uint32_t *)(iVar2 + 4);
     iVar2 = *(int *)param_1->field_0x4;
     uVar3 = (((vtbl_entry*)(iVar2))[2].fn)

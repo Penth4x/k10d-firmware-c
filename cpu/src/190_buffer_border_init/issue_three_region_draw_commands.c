@@ -32,7 +32,7 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
     uint8_t tail_[16];
   } frame_;
   puVar15_h = (uint16_t *)frame_.auStack_34;
-  iVar11 = get_sensor_singleton();
+  iVar11 = osd_blitter_get_sensor();
   iVar14 = *(int *)(iVar11 + 4);
   iVar11 = (uint)(ushort)param_1->field_0x24 * 3;
   bVar5 = (DAT_105984dc/*ROM*/)[iVar11];

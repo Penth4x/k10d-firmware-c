@@ -1,4 +1,4 @@
-/* @k10d set_single_word_field @ 0x10491dce
+/* @k10d osd_event_entry_set_id @ 0x10491dce
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_single_word_field(cls_105b41d0 *param_1,uint32_t param_2)
+void osd_event_entry_set_id(cls_105b41d0 *param_1,uint32_t param_2)
 
 {
   param_1->field_0x0 = param_2;

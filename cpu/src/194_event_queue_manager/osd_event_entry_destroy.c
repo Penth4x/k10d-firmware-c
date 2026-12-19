@@ -1,4 +1,4 @@
-/* @k10d destroy_virtual_object @ 0x10491e8e
+/* @k10d osd_event_entry_destroy @ 0x10491e8e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void destroy_virtual_object(int *param_1,uint param_2)
+void osd_event_entry_destroy(int *param_1,uint param_2)
 
 {
   int *piVar1;

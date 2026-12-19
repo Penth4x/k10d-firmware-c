@@ -8,7 +8,7 @@
  *   If param_2 is zero, it reads the value at param_1+0x54, passes it to
  *   set_high_bit_of_field, and writes the result back via sr_cal_transfer. Otherwise, it
  *   calls allocate_display_buffers_and_enable with param_1 and calls
- *   configure_sensor_readout_mode with the value at param_1+0x54 and two zeros. The
+ *   osd_blitter_configure_readout with the value at param_1+0x54 and two zeros. The
  *   function acts as a state toggle or mode switch based on the second argument.
  * @end */
 #include "frv_intrinsics.h"
@@ -26,7 +26,7 @@ void toggle_state_via_param_flag(int param_1,int param_2)
   }
   else {
     allocate_display_buffers_and_enable(param_1);
-    configure_sensor_readout_mode(*(uint32_t *)(param_1 + 0x54),0,0);
+    osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0x54),0,0);
   }
   return;
 }

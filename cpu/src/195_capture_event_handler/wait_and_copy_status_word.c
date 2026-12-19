@@ -6,7 +6,7 @@
  *   sentinel is reached.
  * summary:
  *   The function first calls call_kernel_with_offset_arg with an offset from param_1 in a
- *   loop until it returns 0, calling destroy_virtual_object in between. It then enters a
+ *   loop until it returns 0, calling osd_event_entry_destroy in between. It then enters a
  *   do-while loop that calls get_ui_root_object to get a value, passes it to
  *   pop_stack_frame_and_swap to fill a local buffer, and copies 8 bytes from that buffer to
  *   the stack. The loop continues until local_1c equals 0xffff. The specific subsystem is
@@ -27,7 +27,7 @@ void wait_and_copy_status_word(int param_1)
   uStack_c = 0;
   iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
   while (iVar1 != 0) {
-    destroy_virtual_object((int *)(uStack_c),(uint)(3));
+    osd_event_entry_destroy((int *)(uStack_c),(uint)(3));
     iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
   }
   do {

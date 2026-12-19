@@ -7,7 +7,7 @@
  * summary:
  *   The function either uses the provided pointer or allocates 12 bytes via heap_alloc. It
  *   sets the first 4 bytes to 0, calls cls_105a2be0_new on the second field, and then
- *   copies a value from get_sensor_singleton into the first field. Finally, it calls
+ *   copies a value from osd_blitter_get_sensor into the first field. Finally, it calls
  *   forward_three_args_to_helper_10459d64 with arguments 1 and 0x1f on the second field.
  *   The role of the specific object being created is not determinable from the provided
  *   callees.
@@ -25,7 +25,7 @@ uint32_t * allocate_and_init_object_1052ba8e(uint32_t *obj_buf)
      (obj_buf = (uint32_t *)heap_alloc((void *)0xc), obj_buf != (uint32_t *)0x0)) {
     obj_buf[0] = 0;
     cls_105a2be0_new((cls_105a2be0 *)(obj_buf + 1));
-    sensor_ptr = get_sensor_singleton();
+    sensor_ptr = osd_blitter_get_sensor();
     obj_buf[0] = ((uint32_t *)sensor_ptr)[1];
     forward_three_args_to_helper_10459d64((cls_105a2be0 *)(obj_buf + 1), 1, 0x1f);
   }

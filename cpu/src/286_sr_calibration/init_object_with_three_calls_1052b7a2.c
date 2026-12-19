@@ -5,7 +5,7 @@
  *   Initializes an object by calling three helper functions on its first and second fields.
  * summary:
  *   Takes a pointer to a structure, calls call_kernel_with_short_id on the second field,
- *   write_value_to_object_offset_0x14 on the first field, and
+ *   osd_blitter_set_stride on the first field, and
  *   check_kernel_call_success_10459d88 on the second field again. Returns 1
  *   unconditionally. The specific roles of the callees are unknown, so the operation is
  *   described mechanically as a sequence of initialization or setup calls on object
@@ -19,7 +19,7 @@ uint32_t init_object_with_three_calls_1052b7a2(uint32_t *param_1)
 
 {
   call_kernel_with_short_id(param_1 + 1);
-  write_value_to_object_offset_0x14(*param_1);
+  osd_blitter_set_stride(*param_1);
   check_kernel_call_success_10459d88(param_1 + 1);
   return 1;
 }

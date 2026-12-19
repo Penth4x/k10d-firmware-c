@@ -7,7 +7,7 @@
  * summary:
  *   The function either uses the provided pointer or heap_allocates 8 bytes. It sets the
  *   first field to 0, then overwrites it with the value at offset 4 of the pointer returned
- *   by get_sensor_singleton. The second field is set to the return value of
+ *   by osd_blitter_get_sensor. The second field is set to the return value of
  *   get_or_init_sram_block_105343c4. The roles of the two callee functions are unknown, so
  *   the specific data being captured is indeterminate.
  * @end */
@@ -24,7 +24,7 @@ uint32_t * allocate_two_word_struct(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
     *param_1 = 0;
-    iVar1 = get_sensor_singleton();
+    iVar1 = osd_blitter_get_sensor();
     *param_1 = *(uint32_t *)(iVar1 + 4);
     uVar2 = get_or_init_sram_block_105343c4();
     param_1[1] = uVar2;

@@ -1,4 +1,4 @@
-/* @k10d get_sensor_singleton @ 0x10490cfc
+/* @k10d osd_blitter_get_sensor @ 0x10490cfc
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -15,12 +15,12 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_sensor_singleton(void)
+uint32_t osd_blitter_get_sensor(void)
 
 {
   if (_DAT_80048ee8/*SDRAM*/ == 0) {
     _DAT_80048ee8/*SDRAM*/ = 1;
-    cls_105b4094_new((cls_105b4094 *)0x80048ee0/*SDRAM*/);
+    osd_blitter_new((cls_105b4094 *)0x80048ee0/*SDRAM*/);
     prepend_to_singly_linked_list((uint32_t *)0x80010464/*SDRAM*/);
   }
   return 0x80048ee0/*SDRAM*/;

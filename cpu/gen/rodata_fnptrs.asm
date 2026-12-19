@@ -9636,27 +9636,27 @@
 	.SECTION	FP_105b4184, CONST, LOCATE=0x105b4184
 	.DATA.L	_osd_tb_stub_false
 	.SECTION	FP_105b41a4, CONST, LOCATE=0x105b41a4
-	.DATA.L	_FUN_10491dd2
+	.DATA.L	_osd_event_entry_get_id
 	.SECTION	FP_105b41ac, CONST, LOCATE=0x105b41ac
 	.DATA.L	_osd_event_mgr_dispatch_all
 	.SECTION	FP_105b41b4, CONST, LOCATE=0x105b41b4
 	.DATA.L	_osd_event_mgr_iterate_handlers
 	.SECTION	FP_105b41bc, CONST, LOCATE=0x105b41bc
-	.DATA.L	_call_virtual_slot_6_10491e2a
+	.DATA.L	_osd_event_entry_invoke_slot6
 	.SECTION	FP_105b41c4, CONST, LOCATE=0x105b41c4
-	.DATA.L	_invoke_virtual_slot_seven_10491e4a
+	.DATA.L	_osd_event_entry_invoke_slot7
 	.SECTION	FP_105b41cc, CONST, LOCATE=0x105b41cc
 	.DATA.L	_osd_event_mgr_register_handler
 	.SECTION	FP_105b41ec, CONST, LOCATE=0x105b41ec
-	.DATA.L	_FUN_10491dd2
+	.DATA.L	_osd_event_entry_get_id
 	.SECTION	FP_105b41f4, CONST, LOCATE=0x105b41f4
-	.DATA.L	_FUN_10491dd6
+	.DATA.L	_osd_event_entry_set_callback
 	.SECTION	FP_105b41fc, CONST, LOCATE=0x105b41fc
-	.DATA.L	_dispatch_virtual_by_offset
+	.DATA.L	_osd_event_entry_dispatch
 	.SECTION	FP_105b4204, CONST, LOCATE=0x105b4204
-	.DATA.L	_call_virtual_slot_6_10491e2a
+	.DATA.L	_osd_event_entry_invoke_slot6
 	.SECTION	FP_105b420c, CONST, LOCATE=0x105b420c
-	.DATA.L	_invoke_virtual_slot_seven_10491e4a
+	.DATA.L	_osd_event_entry_invoke_slot7
 	.SECTION	FP_105b4268, CONST, LOCATE=0x105b4268
 	.DATA.L	_FUN_1049200c
 	.SECTION	FP_105b4270, CONST, LOCATE=0x105b4270

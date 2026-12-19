@@ -1,4 +1,4 @@
-/* @k10d allocate_and_init_subobject_10490d2e @ 0x10490d2e
+/* @k10d osd_blitter_alloc_subobject @ 0x10490d2e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void allocate_and_init_subobject_10490d2e(cls_105b4094 *param_1,uint32_t param_2)
+void osd_blitter_alloc_subobject(cls_105b4094 *param_1,uint32_t param_2)
 
 {
   int *piVar1;

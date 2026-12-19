@@ -1,4 +1,4 @@
-/* @k10d alloc_zeroed_ui_record @ 0x10491e6a
+/* @k10d osd_event_entry_alloc_record @ 0x10491e6a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_zeroed_ui_record(uint32_t *param_1)
+void osd_event_entry_alloc_record(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
