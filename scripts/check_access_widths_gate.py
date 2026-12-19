@@ -385,12 +385,12 @@ def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
             if len(parts) >= 2 and parts[0].startswith("0x"):
                 extents.append((int(parts[0], 16), int(parts[1], 16)))
 
+    import k10d_headers
     va_list = []
     for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
-        head = open(p, errors="replace").read(400)
-        m = re.search(r"@k10d\s+(\S+)\s+@\s+0x([0-9a-fA-F]+)", head)
-        if m:
-            va_list.append((int(m.group(2), 16), m.group(1), os.path.relpath(p, root)))
+        rel = os.path.relpath(p, root)
+        for nm, va in k10d_headers.entries(p):
+            va_list.append((va, nm, rel))
     va_list.sort()
 
     syms, elf_data, segs = load_elf_code(elf_path, nm_bin)

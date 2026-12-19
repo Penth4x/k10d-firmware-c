@@ -366,38 +366,35 @@ def main():
     bounds = load_stock_bounds(root)
     live_cache = {}
 
+    import k10d_headers
     files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
     hits = []
     scanned = 0
     for p in files:
-        txt = open(p, encoding="utf-8", errors="replace").read()
-        m = re.search(r"@k10d\s+(\S+)\s+@\s+0x([0-9a-fA-F]+)", txt[:2000])
-        if not m:
-            continue
-        va = int(m.group(2), 16)
-        if va not in bounds or va < 0x10000000 or va >= 0x10800000:
-            continue
-        lo, hi = bounds[va]
-        scanned += 1
-        merges = scan_function(va, lo, hi, bounds, live_cache)
-        if not merges:
-            continue
         rel = os.path.relpath(p, root)
-        for cpc, reg, ks, callee in merges:
-            nm = frdis.nm(callee) if callee else ""
-            if not nm:
+        for _fn, va, txt in k10d_headers.iter_functions(p):
+            if va not in bounds or va < 0x10000000 or va >= 0x10800000:
                 continue
-            ai = int(reg[1:]) - 4
-            calls = A.calls(txt, nm)
-            if not calls:
+            lo, hi = bounds[va]
+            scanned += 1
+            merges = scan_function(va, lo, hi, bounds, live_cache)
+            if not merges:
                 continue
-            dropped = [c for c in calls if len(c[2]) <= ai]
-            if dropped:
-                hits.append(("DROPPED_ARG", rel, nm, reg, ks, [len(c[2]) for c in dropped]))
-                continue
-            lits = {parse_c_lit(c[2][ai]) for c in calls}
-            if None not in lits and not set(ks) <= lits:
-                hits.append(("MISSING_CONST", rel, nm, reg, ks, sorted(lits)))
+            for cpc, reg, ks, callee in merges:
+                nm = frdis.nm(callee) if callee else ""
+                if not nm:
+                    continue
+                ai = int(reg[1:]) - 4
+                calls = A.calls(txt, nm)
+                if not calls:
+                    continue
+                dropped = [c for c in calls if len(c[2]) <= ai]
+                if dropped:
+                    hits.append(("DROPPED_ARG", rel, nm, reg, ks, [len(c[2]) for c in dropped]))
+                    continue
+                lits = {parse_c_lit(c[2][ai]) for c in calls}
+                if None not in lits and not set(ks) <= lits:
+                    hits.append(("MISSING_CONST", rel, nm, reg, ks, sorted(lits)))
 
     if hits:
         print(f"FAIL: check_merged_tail_gate: {len(hits)} merged-tail bug(s) across {scanned} functions")

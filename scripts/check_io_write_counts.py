@@ -729,19 +729,17 @@ def check_elf(elf_path: str, stock_path: str, root: str, nm_path: str, objdump_p
             flasher_viols.append((f"ramflash_{addr:08x}", addr, s_cnt, c_cnt))
 
     # 2. Main ROM (~16,000 functions)
+    import k10d_headers
     all_entries = set()
     c_funcs = []
     for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
         if "/000_ram_flasher/" in p:
             continue
-        head = open(p, errors="replace").read(400)
-        m = re.search(r"@k10d (\w+) @ 0x([0-9a-fA-F]+)", head)
-        if not m:
-            continue
-        name, va = m.group(1), int(m.group(2), 16)
-        if 0x10000000 <= va < 0x10840000:
-            all_entries.add(va)
-            c_funcs.append((va, name, os.path.relpath(p, root)))
+        rel = os.path.relpath(p, root)
+        for name, va in k10d_headers.entries(p):
+            if 0x10000000 <= va < 0x10840000:
+                all_entries.add(va)
+                c_funcs.append((va, name, rel))
 
     tsv = os.path.join(HERE, "data", "stock_functions.tsv")
     if os.path.isfile(tsv):
@@ -876,17 +874,15 @@ def run_legacy_source_mode(minmiss: int) -> int:
     S = sorted({int(l.split()[1], 16) for l in open(os.path.join(HERE, "data", FUNCS_TSV)) if not l.startswith("#")})
     nxt = {a: b for a, b in zip(S, S[1:])}
     rows = []
+    import k10d_headers
     for p in sorted(glob.glob(os.path.join(DEFAULT_ROOT, TREE, "src", "*", "*.c"))):
-        t = open(p, errors="replace").read()
-        m = re.search(r"@k10d (\w+) @ 0x([0-9a-f]+)", t[:600])
-        if not m:
-            continue
-        va = int(m.group(2), 16)
-        s = stock_io_writes(va, nxt.get(va, va + 0x400))
-        body = re.sub(r"/\*.*?\*/", "", t[t.find("{") :], flags=re.S)
-        c = len(IOLHS.findall(body))
-        if s - c >= minmiss:
-            rows.append((s - c, s, c, os.path.relpath(p, DEFAULT_ROOT)))
+        rel = os.path.relpath(p, DEFAULT_ROOT)
+        for _nm, va, t in k10d_headers.iter_functions(p):
+            s = stock_io_writes(va, nxt.get(va, va + 0x400))
+            body = re.sub(r"/\*.*?\*/", "", t[t.find("{") :], flags=re.S)
+            c = len(IOLHS.findall(body))
+            if s - c >= minmiss:
+                rows.append((s - c, s, c, rel))
     rows.sort(reverse=True)
     for d, s, c, p in rows:
         print("%4d missing  stock %4d  C %4d  %s" % (d, s, c, p))

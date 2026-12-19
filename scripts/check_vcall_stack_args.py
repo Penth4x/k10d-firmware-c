@@ -221,6 +221,7 @@ def main():
     src_root = os.path.join(REPO_ROOT, "cpu", "src")
     rom_bytes = open(args.stock, "rb").read()
 
+    import k10d_headers
     all_vas = []
     candidates = []
     for root, _, files in os.walk(src_root):
@@ -228,14 +229,11 @@ def main():
             if not fn.endswith(".c"):
                 continue
             p = os.path.join(root, fn)
-            txt = open(p, errors="ignore").read()
-            m = VA_RE.search(txt.splitlines()[0] if txt else "")
-            if not m:
-                continue
-            va = int(m.group(1), 16)
-            all_vas.append(va)
-            if "vtbl_entry" in txt or "(*pcVar" in txt or "vfn_" in txt:
-                candidates.append((va, os.path.relpath(p, src_root), txt))
+            rel = os.path.relpath(p, src_root)
+            for name, va, func_txt in k10d_headers.iter_functions(p):
+                all_vas.append(va)
+                if "vtbl_entry" in func_txt or "(*pcVar" in func_txt or "vfn_" in func_txt:
+                    candidates.append((va, f"{rel}:{name}", func_txt))
 
     all_vas = sorted(set(all_vas))
     next_va = {all_vas[i]: all_vas[i + 1] for i in range(len(all_vas) - 1)}

@@ -27,12 +27,11 @@ import sys
 
 
 def load_functions(src_root):
+    import k10d_headers
     funcs = []
     for p in sorted(glob.glob(os.path.join(src_root, "*/*.c"))):
-        head = open(p, encoding="utf-8", errors="replace").read(400)
-        m = re.search(r"@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]+)", head)
-        if m:
-            funcs.append((int(m.group(2), 16), m.group(1), p))
+        for nm, va in k10d_headers.entries(p):
+            funcs.append((va, nm, p))
     funcs.sort()
     return funcs
 

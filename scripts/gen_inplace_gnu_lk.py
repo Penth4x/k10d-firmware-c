@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import inplace_main as IM
 import elf_sections as ES
+import k10d_headers as KH
 
 LETTER = {'SEC0': 'K', 'BOOT': 'B', 'MLO': 'L', 'MHI': 'M'}
 PINNED = re.compile(r'^(DP_|FP_|VT_)[0-9a-fA-F]{8}$|^(CRT0|ENTRY)$')
@@ -45,26 +46,24 @@ def flasher_entries(fw):
             if FLASHER_RUN <= v < FLASHER_RUN + FLASHER_RAM_LEN: out.add(v)
     return out
 
+def stock_entry_pairs(obj):
+    """[(name, va), ...] declared by an object's source (@k10d headers)."""
+    m = re.search(r'/(?:obj|genobj)/(.+)\.o$', obj)
+    if not m: return []
+    base = m.group(1)
+    for src in (os.path.join(ROOT, 'cpu', 'src', base + '.c'), os.path.join(ROOT, 'cpu', 'gen', os.path.basename(base) + '.asm')):
+        if os.path.exists(src):
+            return KH.entries(src)
+    return []
+
 def stock_entries(obj):
     """every stock address an object's source declares (@k10d lines: the entry, and interior entries of a harvest)"""
-    m = re.search(r'/(?:obj|genobj)/(.+)\.o$', obj)
-    if not m: return set()
-    base = m.group(1)
-    for src in (os.path.join(ROOT, 'cpu', 'src', base + '.c'), os.path.join(ROOT, 'cpu', 'gen', os.path.basename(base) + '.asm')):
-        if os.path.exists(src):
-            return {int(x, 16) for x in re.findall(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)', open(src, errors='replace').read(20000))}
-    return set()
+    return {va for _n, va in stock_entry_pairs(obj)}
 
 def stock_va(obj):
-    """an object's stock address, from its source's @k10d header (C under cpu/src, harvested asm under cpu/gen)"""
-    m = re.search(r'/(?:obj|genobj)/(.+)\.o$', obj)
-    if not m: return None
-    base = m.group(1)
-    for src in (os.path.join(ROOT, 'cpu', 'src', base + '.c'), os.path.join(ROOT, 'cpu', 'gen', os.path.basename(base) + '.asm')):
-        if os.path.exists(src):
-            h = re.search(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)', open(src, errors='replace').read(3000))
-            if h: return int(h.group(1), 16)
-    return None
+    """an object's primary stock address, from its source's first @k10d header."""
+    pairs = stock_entry_pairs(obj)
+    return pairs[0][1] if pairs else None
 
 def entry_symbol(obj, nm):
     """the global code symbol at offset 0 of an object's only code section (its function)"""
@@ -197,11 +196,44 @@ def main():
             else: items[area].append((size, max(align, 1), o, name, False))
         # an object whose code covers an ABI address: pinned whole at its stock address if it fits there
         # (required when the address is an interior entry of a byte-faithful harvest); an ABI address that is
-        # only the object's ENTRY may instead get a jump stub there, with the function placed like any other
-        inside = sorted(x for x in stock_entries(o) if x in abi) if code else []
+        # only the object's ENTRY may instead get a jump stub there, with the function placed like any other.
+        # Multi-function class .c objects (-ffunction-sections -> .text.<fn>) match ABI entries per-section.
+        pairs = stock_entry_pairs(o)
+        inside = sorted(va_e for _nm, va_e in pairs if va_e in abi) if code else []
         if inside:
-            if len(code) != 1: sys.exit('in-place: ABI function(s) %s in %s, which has %d code sections' % (inside, o, len(code)))
-            cands.append((va, inside, code[0], area, o)); code = []
+            if len(code) == 1:
+                cands.append((va, inside, code[0], area, o, None)); code = []
+            else:
+                name_to_va = {nm: va_e for nm, va_e in pairs}
+                rem_code = []
+                matched_inside = set()
+                for c_sec in code:
+                    sec_nm = c_sec[3]
+                    fn_nm = sec_nm[6:] if sec_nm.startswith('.text.') else None
+                    sec_va = name_to_va.get(fn_nm)
+                    if sec_va is not None and sec_va in abi:
+                        sec_area = area_of(sec_va)
+                        if sec_area == 'BOOT': sec_area = 'MHI'
+                        cands.append((sec_va, [sec_va], c_sec, sec_area, o, '_' + fn_nm))
+                        matched_inside.add(sec_va)
+                    else:
+                        sec_area = area_of(sec_va) if sec_va is not None else area
+                        if sec_area == 'BOOT': sec_area = 'MHI'
+                        items[sec_area].append(c_sec + (True,))
+                unmatched = sorted(set(inside) - matched_inside)
+                if unmatched:
+                    sys.exit('in-place: ABI function(s) %s in multi-section %s could not be matched to .text.<fn>' % (unmatched, o))
+                code = rem_code
+        elif len(code) > 1 and len(pairs) > 1:
+            name_to_va = {nm: va_e for nm, va_e in pairs}
+            for c_sec in code:
+                sec_nm = c_sec[3]
+                fn_nm = sec_nm[6:] if sec_nm.startswith('.text.') else None
+                sec_va = name_to_va.get(fn_nm)
+                sec_area = area_of(sec_va) if sec_va is not None else area
+                if sec_area == 'BOOT': sec_area = 'MHI'
+                items[sec_area].append(c_sec + (True,))
+            code = []
         items[area] += [c + (True,) for c in code]
     # resolve: one claimant per stock address (a byte-faithful harvest beats a decompile of the same address:
     # the catalog has both for some functions, task #37); pin whole where it ends before the next claimed
@@ -220,7 +252,7 @@ def main():
             byva[v] = h
     order = sorted(byva)
     for k, v in enumerate(order):
-        va, inside, (size, al, o, name), area, _ = byva[v][0]
+        va, inside, (size, al, o, name), area, _, sym_override = byva[v][0]
         nxt = order[k + 1] if k + 1 < len(order) else 1 << 32
         if va + size <= nxt and (fits(va, size) or ('/genobj/' in o and faithful(o, name, va, size))):
             pins.append((va, size, o, name)); seen.update(inside)
@@ -228,7 +260,7 @@ def main():
             sys.exit('in-place: interrupt handler %s (%#x) must be pinned whole: an LDI:32/JMP @R12 stub would clobber '
                      'R12 of the interrupted code' % (o, va))
         elif inside == [va] and va + STUB <= nxt:
-            stubs.append((va, o, entry_symbol(o, a.nm), area)); seen.add(va)
+            stubs.append((va, o, sym_override or entry_symbol(o, a.nm), area)); seen.add(va)
             items[area].append((size, al, o, name, True))
         else:
             sys.exit('in-place: %s (%#x, %d B, ABI entries %s) fits neither its stock slot nor a stub'
@@ -239,11 +271,19 @@ def main():
     flstub_o = os.path.splitext(a.out_lk)[0] + '_flstubs.o'
     os.makedirs(stubdir, exist_ok=True)
     ren = {}
-    for k, (va, o, sym, area) in enumerate(stubs):
-        new = os.path.join(stubdir, '%08x_%s' % (va, os.path.basename(o)))
-        subprocess.run([a.objcopy, '--redefine-sym', '%s=%s__abi_body' % (sym, sym), o, new], check=True)
+    redefs_by_obj = {}
+    for va, o, sym, area in stubs:
+        redefs_by_obj.setdefault(o, []).append((va, sym))
+    for o, sym_list in redefs_by_obj.items():
+        new = os.path.join(stubdir, '%08x_%s' % (sym_list[0][0], os.path.basename(o)))
+        cmd = [a.objcopy]
+        for _va, sym in sym_list:
+            cmd += ['--redefine-sym', '%s=%s__abi_body' % (sym, sym)]
+        cmd += [o, new]
+        subprocess.run(cmd, check=True)
         ren[o] = new
-        stubs[k] = (va, new, sym, area)
+    for k, (va, o, sym, area) in enumerate(stubs):
+        stubs[k] = (va, ren[o], sym, area)
     if ren:
         fix = lambda o: ren.get(o, o)
         for n in items: items[n] = [(s, al, fix(o), nm, c) for s, al, o, nm, c in items[n]]

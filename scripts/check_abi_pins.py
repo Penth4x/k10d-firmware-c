@@ -26,10 +26,8 @@ fw = open(IM.FW, 'rb').read()
 rows = []
 for l in open(os.path.join(ROOT, 'docs', 'data', 'flash_abi.tsv')):
     rows.append(l)
-import glob, re
-claimed = set()
-for f in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
-    claimed.update(int(x, 16) for x in re.findall(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)', open(f, errors='replace').read(20000)))
+import k10d_headers
+claimed = {va for _n, va, _p in k10d_headers.all_entries()}
 for v, why in sorted(G.data_abi(fw).items()):
     if v not in claimed and not why.startswith('vector'):
         print('WARNING data-pointer target %#x (%s) is claimed by no source: an interior label or a stray value, not checked' % (v, why))

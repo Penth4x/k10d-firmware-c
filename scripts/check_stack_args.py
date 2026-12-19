@@ -215,10 +215,12 @@ def main():
     ap.add_argument('-v', action='store_true')
     a = ap.parse_args()
     # stock address of every C function (its @k10d header)
+    import k10d_headers
     stock_at = {}
     for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
-        m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]{8})', open(f, errors='replace').readline())
-        if m: stock_at[m.group(1)] = (int(m.group(2), 16), os.path.relpath(f, ROOT))
+        rel = os.path.relpath(f, ROOT)
+        for nm, va in k10d_headers.entries(f):
+            stock_at[nm] = (va, rel)
     # candidate addresses from the link map
     cand_at = {}
     for line in open(a.map, errors='replace'):

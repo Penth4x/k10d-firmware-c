@@ -18,6 +18,7 @@ import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HDR = re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)')
+C_DECL_HDR = re.compile(r'^/\*\s*@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)', re.M)
 
 
 def header_text(path):
@@ -33,8 +34,54 @@ def header_text(path):
 
 
 def entries(path):
-    """[(name, origVA), ...] — root first."""
+    """[(name, origVA), ...] — root first.
+
+    For .asm files, scans only the leading comment block (matching interior entries).
+    For .c files, scans both the leading comment block and any top-level `/* @k10d name @ 0xVA`
+    function headers so multi-function class .c files work identically to 1-func-per-file.
+    """
+    if path.endswith('.c'):
+        txt = open(path, encoding="utf-8", errors="replace").read()
+        out = []
+        seen = set()
+        lead = []
+        for line in txt.splitlines(True):
+            s = line.strip()
+            if not s or s.startswith(('/*', '*', '//')) or s.endswith('*/'):
+                lead.append(line)
+                continue
+            break
+        for m in HDR.finditer(''.join(lead)):
+            item = (m.group(1), int(m.group(2), 16))
+            if item not in seen:
+                seen.add(item)
+                out.append(item)
+        for m in C_DECL_HDR.finditer(txt):
+            item = (m.group(1), int(m.group(2), 16))
+            if item not in seen:
+                seen.add(item)
+                out.append(item)
+        return out
     return [(m.group(1), int(m.group(2), 16)) for m in HDR.finditer(header_text(path))]
+
+
+def iter_functions(path):
+    """Yield (name, origVA, func_text) for each @k10d function in a C file.
+
+    For a single-function .c file, yields one tuple with the full file text.
+    For a multi-function class .c file, slices at each top-level `/* @k10d ...` header.
+    """
+    txt = open(path, encoding="utf-8", errors="replace").read()
+    matches = list(C_DECL_HDR.finditer(txt))
+    if len(matches) <= 1:
+        ents = entries(path)
+        if ents:
+            yield (ents[0][0], ents[0][1], txt)
+        return
+    for i, m in enumerate(matches):
+        start = m.start()
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(txt)
+        yield (m.group(1), int(m.group(2), 16), txt[start:end])
 
 
 def source_files(c=True, asm=True):

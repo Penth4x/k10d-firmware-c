@@ -58,17 +58,14 @@ def tool_path(name):
 
 
 def load_catalogue(src_root):
+    import k10d_headers
     cat = {}
     for dp, _, fns in os.walk(src_root):
         for fn in fns:
             if not fn.endswith(".c"):
                 continue
-            name = fn[:-2]
-            with open(os.path.join(dp, fn), "r", errors="replace") as f:
-                head = f.read(400)
-            m = re.search(r"@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)", head)
-            if m:
-                va = int(m.group(1), 16)
+            p = os.path.join(dp, fn)
+            for name, va in k10d_headers.entries(p):
                 if 0x10000000 <= va < 0x10840000:
                     cat[name] = va
     return cat

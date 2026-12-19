@@ -653,8 +653,9 @@ def main():
     arity = _load_arity()
     stock_at = {}
     for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
-        m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]{8})', open(f, errors='replace').readline())
-        if m: stock_at[m.group(1)] = (int(m.group(2), 16), os.path.relpath(f, ROOT))
+        rel = os.path.relpath(f, ROOT)
+        for nm, va in k10d_headers.entries(f):
+            stock_at[nm] = (va, rel)
 
     name_to_stock = {n: v[0] for n, v in stock_at.items()}
     for nm, va, _p in k10d_headers.all_entries():

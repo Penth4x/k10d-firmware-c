@@ -386,20 +386,16 @@ def check_c_source(src: str, addr: int, end_limit: int, func_addrs: set, rom: by
 
 
 def load_funcs(src_dir: str, rom_len: int):
+    import k10d_headers
     funcs = []
     for root, _, files in os.walk(src_dir):
         for fn in files:
             if not fn.endswith(".c"):
                 continue
             p = os.path.join(root, fn)
-            with open(p, "r", encoding="utf-8", errors="replace") as f:
-                txt = f.read()
-            m = HEADER_RE.search(txt)
-            if not m:
-                continue
-            addr = int(m.group(2), 16)
-            if ROM_BASE <= addr < ROM_BASE + rom_len:
-                funcs.append((addr, m.group(1), p, txt))
+            for name, addr, func_txt in k10d_headers.iter_functions(p):
+                if ROM_BASE <= addr < ROM_BASE + rom_len:
+                    funcs.append((addr, name, p, func_txt))
     funcs.sort()
     return funcs
 

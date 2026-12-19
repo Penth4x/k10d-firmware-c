@@ -47,10 +47,10 @@ def resolve_names(script, bios, mp):
     stock = stock_main_firmware(bios)
     addr = {}
     if stock:
+        import k10d_headers
         for p in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
-            head = open(p, encoding='utf-8', errors='replace').read(400)
-            for n, va in re.findall(r'@k10d (\w+) @ 0x([0-9a-fA-F]+)', head):
-                if n in names: addr.setdefault(n, int(va, 16))
+            for n, va in k10d_headers.entries(p):
+                if n in names: addr.setdefault(n, va)
     else:
         txt = open(mp, encoding='latin-1').read()
         for n in names:
