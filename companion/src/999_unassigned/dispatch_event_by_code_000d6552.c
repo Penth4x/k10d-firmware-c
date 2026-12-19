@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_eeprom.h"
 #include "bits8.h"
 
 uint32_t dispatch_event_by_code_000d6552(uint32_t param_1)

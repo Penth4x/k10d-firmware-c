@@ -46,4 +46,21 @@
 /* UART0 RX drain staging register (dummy read to clear RDRF) */
 #define UART0_RX_DRAIN_REG   0x3c215
 
+/* CPUCOM command handlers (0x000d6894..0x000d68fc) */
+void lens_eeprom_cmd_0x67_read(void);
+void lens_eeprom_cmd_0x68_write(void);
+
+/* SPI EEPROM driver routines (0x000f2714..0x000f3046) */
+uint32_t lens_eeprom_read_byte(uint32_t addr);
+uint32_t lens_eeprom_read_byte_raw(uint16_t addr);
+bool lens_eeprom_write_byte_and_wait(uint32_t addr, uint32_t val);
+uint32_t lens_eeprom_write_byte_if_changed(uint32_t addr, int val);
+uint32_t lens_eeprom_write_byte_raw(uint32_t addr, uint32_t data);
+void lens_eeprom_wait_wip_clear(void);
+void lens_eeprom_send_opcode_and_addr(byte opcode, uint addr);
+uint32_t lens_eeprom_read_status_reg(void);
+void lens_eeprom_write_enable(void);
+void lens_eeprom_query_cap(void);
+void lens_eeprom_select_mode(uint32_t mode);
+
 #endif /* LENS_EEPROM_H */
