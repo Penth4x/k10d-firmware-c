@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int send_cpucom_command_sequence_10461b02(int *param_1,void *param_2,int param_3)
+int cpucom_ctrl_cmd_0x7e(int *param_1,void *param_2,int param_3)
 
 {
   bool bVar2;

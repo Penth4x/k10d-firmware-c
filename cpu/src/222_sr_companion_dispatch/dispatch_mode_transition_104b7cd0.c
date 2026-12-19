@@ -8,8 +8,8 @@
  *   The function first calls set_pointer_and_clear_flag to check a condition at offset 0x2c
  *   of the object. If valid, it sets a flag via eventflag_clr_flg and then branches on
  *   param_3 (0, 1, or 2) to call one of three distinct handlers
- *   (send_cpucom_command_104617b8, send_control_message_sequence, or
- *   send_cpucom_command_and_wait). Depending on the result, it either cleans up via
+ *   (cpucom_ctrl_cmd_0x79_set_flag, cpucom_ctrl_cmd_0x7c, or
+ *   cpucom_ctrl_cmd_0x78_set_busy). Depending on the result, it either cleans up via
  *   delete_signal_semaphore or signals completion via twai_flg_obj.
  * @end */
 #include "frv_intrinsics.h"
@@ -31,17 +31,17 @@ int dispatch_mode_transition_104b7cd0(int param_1,void *param_2,int param_3)
   }
   eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
   if (param_3 == 0) {
-    iVar2 = send_cpucom_command_104617b8((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x79_set_flag((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
   }
   else if (param_3 == 1) {
-    iVar2 = send_control_message_sequence((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x7c((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
   }
   else {
     if (param_3 != 2) {
       bVar1 = true;
       goto LAB_104b7d4a;
     }
-    iVar2 = send_cpucom_command_and_wait((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x78_set_busy((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
   }
   bVar1 = iVar2 == 0;
 LAB_104b7d4a:

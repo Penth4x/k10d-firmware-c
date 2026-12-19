@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t send_control_message_sequence(int *param_1,void *param_2)
+uint8_t cpucom_ctrl_cmd_0x7c(int *param_1,void *param_2)
 
 {
   bool bVar3;

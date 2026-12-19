@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
+int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
 
 {
   struct {

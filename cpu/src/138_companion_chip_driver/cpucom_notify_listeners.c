@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_two_on_pairs(int param_1,int param_2,uint32_t param_3)
+void cpucom_notify_listeners(int param_1,int param_2,uint32_t param_3)
 
 {
   int *piVar1;

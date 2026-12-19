@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t issue_object_command_sequence(int *param_1,void *param_2,int param_3)
+uint32_t cpucom_ctrl_cmd_0x7a_set_flag(int *param_1,void *param_2,int param_3)
 
 {
   void *pvVar1;

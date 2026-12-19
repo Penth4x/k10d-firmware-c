@@ -20,7 +20,7 @@
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int send_buffer_in_chunks(int *param_1,void *param_2,int *param_3)
+int cpucom_svc_write_companion_chunk(int *param_1,void *param_2,int *param_3)
 
 {
   struct {

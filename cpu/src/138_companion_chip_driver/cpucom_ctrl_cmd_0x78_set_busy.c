@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t send_cpucom_command_and_wait(int *param_1,void *param_2)
+uint8_t cpucom_ctrl_cmd_0x78_set_busy(int *param_1,void *param_2)
 
 {
   bool bVar3;

@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char dispatch_on_table_byte(int param_1,char param_2)
+char cpucom_dispatch_cmd_byte(int param_1,char param_2)
 
 {
   char cVar1;

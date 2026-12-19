@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t send_cpucom_command_104617b8(int *param_1,void *param_2)
+uint8_t cpucom_ctrl_cmd_0x79_set_flag(int *param_1,void *param_2)
 
 {
   bool bVar3;

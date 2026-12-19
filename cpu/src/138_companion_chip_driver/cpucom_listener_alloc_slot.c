@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t allocate_first_free_slot(void *param_1,int param_2,uint32_t param_3)
+uint32_t cpucom_listener_alloc_slot(void *param_1,int param_2,uint32_t param_3)
 
 {
   int iVar1;

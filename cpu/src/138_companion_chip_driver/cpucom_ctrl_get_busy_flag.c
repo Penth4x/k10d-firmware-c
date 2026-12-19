@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_byte_at_offset_0x50_104617b2(int param_1)
+uint8_t cpucom_ctrl_get_busy_flag(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0x50);

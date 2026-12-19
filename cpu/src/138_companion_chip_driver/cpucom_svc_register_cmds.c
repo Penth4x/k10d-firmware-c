@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_cpucom_command_table_10461e1c(void *param_1)
+void cpucom_svc_register_cmds(void *param_1)
 
 {
   int iVar1;

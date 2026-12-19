@@ -47,7 +47,7 @@ void init_context_with_four_objects(void *param_1)
   else {
     iVar2 = *(int *)((int)param_1 + 8) + 0x14;
   }
-  allocate_first_free_slot(pvVar3,6,iVar2);
+  cpucom_listener_alloc_slot(pvVar3,6,iVar2);
   *(void **)(*(int *)((int)param_1 + 8) + 0x38) = pvVar3;
   iVar2 = **(int **)((int)param_1 + 8);
   (((vtbl_entry*)(iVar2))[2].fn)((int)*(int **)((int)param_1 + 8) + (int)((vtbl_entry*)(iVar2))[2].adj,0);

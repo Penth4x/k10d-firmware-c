@@ -207,7 +207,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),2);
     uVar4 = *(uint32_t *)(param_1 + 0x14);
     iVar3 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar3 = send_cpucom_command_sequence_10461b02((void*)(uVar4),(char *)(param_1 + 8),iVar3 != 0);
+    iVar3 = cpucom_ctrl_cmd_0x7e((void*)(uVar4),(char *)(param_1 + 8),iVar3 != 0);
     iVar5 = 0;
     if (iVar3 == 0) {
       iVar5 = 0x82;
