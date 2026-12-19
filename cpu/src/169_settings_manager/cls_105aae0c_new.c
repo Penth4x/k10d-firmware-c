@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 uint32_t * cls_105aae0c_new(uint32_t *param_1)
 
@@ -18,7 +19,7 @@ uint32_t * cls_105aae0c_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
     *param_1 = 0x105aae0c/*ROM*/;
-    ptr_vec_new((cls_105a5c2c *)(param_1 + 1), 0);
+    ptr_vec_new((PtrVec *)(param_1 + 1), NULL);
   }
   return param_1;
 }

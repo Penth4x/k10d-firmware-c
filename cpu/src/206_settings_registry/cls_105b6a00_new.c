@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 int cls_105b6a00_new(uint32_t *param_1,uint32_t param_2)
 
@@ -25,7 +26,7 @@ int cls_105b6a00_new(uint32_t *param_1,uint32_t param_2)
     ((cls_105b6a10 *)(param_1 + 0xd))->field_0x0 = (uintptr_t)((void *)0x105b6a00/*ROM*/);
     cls_105b6a10_new((cls_105b6a10 *)param_1);
     uVar1 = get_or_create_singleton_1051b824();
-    ptr_vec_new_with_capacity((int *)(param_1 + 1), param_2, uVar1);
+    ptr_vec_new_with_capacity((PtrVec *)(param_1 + 1), param_2, (PtrVecAllocator *)uVar1);
     ((cls_105b6a10 *)(param_1 + 7))->field_0x0 = (uintptr_t)((void *)0x0);
     initialize_lens_update_object((cls_105b6a10 *)(param_1 + 8),8);
     ((cls_105b6a10 *)(param_1 + 10))->field_0x0 = (uintptr_t)((void *)0x0);

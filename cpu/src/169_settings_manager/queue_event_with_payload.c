@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 uint32_t queue_event_with_payload(void *param_1,int param_2,char *param_3)
 
@@ -32,7 +33,7 @@ uint32_t queue_event_with_payload(void *param_1,int param_2,char *param_3)
     *piVar2 = param_2;
     copy_null_terminated_string(piVar2 + 1,param_3);
     piStack_c = piVar2;
-    uVar3 = ptr_vec_push_back((int *)((int)param_1 + 4),&piStack_c);
+    uVar3 = ptr_vec_push_back((PtrVec *)((int)param_1 + 4),&piStack_c);
   }
   return uVar3;
 }

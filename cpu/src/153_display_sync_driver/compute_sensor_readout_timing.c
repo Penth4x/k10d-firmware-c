@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -47,7 +48,7 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
   uVar1 = _DAT_80048764/*SDRAM*/;
   while( true ) {
     uVar1 = uVar1 & 0xffff;
-    iVar2 = calendar_is_leap_year(frame_.auStack_10,uVar1);
+    iVar2 = calendar_is_leap_year((CalendarDate *)frame_.auStack_10,uVar1);
     if (iVar2 == 0) {
       iVar2 = 0x1e13380;
       bVar7 = uVar3 < 0x1e13380;
@@ -63,7 +64,7 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
   store_second_word(frame_.auStack_10,uVar1);
   uVar5 = 1;
   while( true ) {
-    bVar4 = calendar_days_in_month(frame_.auStack_10,uVar1,uVar5);
+    bVar4 = calendar_days_in_month((CalendarDate *)frame_.auStack_10,uVar1,uVar5);
     if (uVar3 < (uint)bVar4 * 0x15180) break;
     uVar3 = uVar3 + (uint)bVar4 * -0x15180;
     uVar5 = uVar5 + 1 & 0xff;

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 uint32_t * alloc_and_init_timer_object(uint32_t *param_1)
 
@@ -14,7 +15,7 @@ uint32_t * alloc_and_init_timer_object(uint32_t *param_1)
     *param_1 = 0;
     *(uint16_t *)(param_1 + 1) = 0;
     *(uint16_t *)((int)param_1 + 6) = 0;
-    ptr_vec_new_with_capacity(param_1 + 2,10000,0);
+    ptr_vec_new_with_capacity((PtrVec *)(param_1 + 2),10000,NULL);
   }
   return param_1;
 }

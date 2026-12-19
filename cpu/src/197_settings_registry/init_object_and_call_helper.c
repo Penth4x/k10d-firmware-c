@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 void init_object_and_call_helper(void)
 
 {
-  ptr_vec_new((cls_105a5c2c *)&DAT_80048f7c/*SDRAM*/,0);
+  ptr_vec_new((PtrVec *)&DAT_80048f7c/*SDRAM*/,NULL);
   prepend_to_singly_linked_list((void *)0x800104f0/*SDRAM*/);
   return;
 }

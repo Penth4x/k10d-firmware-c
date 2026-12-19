@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 void delete_object_with_flag_10477248(void *param_1,uint param_2)
 
 {
   if ((param_1 != 0) &&
-     (ptr_vec_delete((cls_105a5c2c *)((int)param_1 + 8),2), (param_2 & 1) != 0)) {
+     (ptr_vec_delete((PtrVec *)((int)param_1 + 8),2), (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
   }
   return;

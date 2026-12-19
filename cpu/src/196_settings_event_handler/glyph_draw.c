@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,7 +25,7 @@ void glyph_draw(void *ctx, byte *glyph_str)
   int offset_steps;
   void *table_entry;
 
-  ptr_vec_clear((uint32_t *)((int)ctx + 0x18));
+  ptr_vec_clear((PtrVec *)((int)ctx + 0x18));
   if (glyph_str != (byte *)0x0) {
     cur_glyph = *glyph_str;
     while (glyph_code = (uint)cur_glyph, glyph_code != 0) {
@@ -36,7 +37,7 @@ void glyph_draw(void *ctx, byte *glyph_str)
           table_entry = (void *)((int)table_entry + 4);
         } while (offset_steps < (int)(glyph_code - 0x20));
       }
-      ptr_vec_push_back((int *)((int)ctx + 0x18), table_entry);
+      ptr_vec_push_back((PtrVec *)((int)ctx + 0x18), table_entry);
       glyph_str = glyph_str + 1;
       if (glyph_str == (byte *)0x0) break;
       cur_glyph = *glyph_str;

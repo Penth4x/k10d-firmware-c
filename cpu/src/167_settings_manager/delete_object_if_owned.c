@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 void delete_object_if_owned(void *param_1,uint param_2)
 
 {
-  if ((param_1 != 0) && (ptr_vec_delete(param_1,2), (param_2 & 1) != 0)) {
+  if ((param_1 != 0) && (ptr_vec_delete((PtrVec *)param_1,2), (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
   }
   return;

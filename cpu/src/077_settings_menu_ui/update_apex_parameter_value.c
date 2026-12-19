@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 /* WARNING: Instruction at (ram,0x103d6358) overlaps instruction at (ram,0x103d6356)
     */
@@ -67,7 +68,7 @@ cls_1059639c * update_apex_parameter_value(cls_1059639c *param_1,int param_2)
       }
     }
     write_three_field_groups(param_1);
-    bVar3 = calendar_days_in_month(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
+    bVar3 = calendar_days_in_month((CalendarDate *)&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
                          (uint)(byte)*(uint16_t *)&param_1->field_0x28);
     if (*(ushort *)&param_1->field_0x26 <= (ushort)bVar3) goto LAB_103d65f2;
     *(ushort *)&param_1->field_0x26 = (ushort)bVar3;
@@ -93,7 +94,7 @@ LAB_103d63a8:
       goto LAB_103d63a8;
     }
     write_three_field_groups(param_1);
-    bVar3 = calendar_days_in_month(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
+    bVar3 = calendar_days_in_month((CalendarDate *)&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
                          (uint)(byte)*(uint16_t *)&param_1->field_0x28);
     if (*(ushort *)&param_1->field_0x26 <= (ushort)bVar3) goto LAB_103d65f2;
     *(ushort *)&param_1->field_0x26 = (ushort)bVar3;
@@ -170,7 +171,7 @@ code_r0x103d65e8:
       build_menu_with_dynamic_item(param_1);
       goto LAB_103d65f2;
     }
-    bVar3 = calendar_days_in_month(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
+    bVar3 = calendar_days_in_month((CalendarDate *)&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
                          (uint)(byte)*(uint16_t *)&param_1->field_0x28);
     if (param_1->field_0x14 == 0x10) {
       if (*(ushort *)&param_1->field_0x26 == (ushort)bVar3) {

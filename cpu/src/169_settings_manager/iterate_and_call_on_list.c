@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 void iterate_and_call_on_list(int param_1)
 
@@ -23,7 +24,7 @@ void iterate_and_call_on_list(int param_1)
   if (piVar1 != *(int **)(param_1 + 8)) {
     do {
       heap_free_2((void *)(uintptr_t)(*piVar1));
-      piVar1 = (int *)ptr_vec_erase((int *)(param_1 + 4),piVar1);
+      piVar1 = (int *)ptr_vec_erase((PtrVec *)(param_1 + 4),(void **)piVar1);
     } while (piVar1 != *(int **)(param_1 + 8));
   }
   return;

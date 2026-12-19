@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 void cls_105b6a10_delete(cls_105b6a10 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b6a10 *)0x0) {
     param_1->field_0x0 = (uintptr_t)((void *)0x105b6a10/*ROM*/);
-    ptr_vec_alloc_delete((uint32_t *)param_1, 0);
+    ptr_vec_alloc_delete((PtrVecAllocator *)param_1, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

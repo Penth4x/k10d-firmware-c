@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 #include "gui_leaf.h"
 
 cls_105b49ec * cls_105b43cc_new(cls_105b43cc *obj)
@@ -21,7 +22,7 @@ cls_105b49ec * cls_105b43cc_new(cls_105b43cc *obj)
     gui_leaf_new((GuiLeaf *)(void *)(base));
     base->field_0xc = (uint32_t)&DAT_105b43cc/*ROM*/;
     alloc_and_zero_two_words_1045bc0e(&base->field_0x10);
-    ptr_vec_new((cls_105a5c2c *)&base->field_0x18, 0);
+    ptr_vec_new((PtrVec *)&base->field_0x18, NULL);
     base->field_0x30 = 0;
     base->field_0x34 = 0;
     base->field_0x38 = 0;

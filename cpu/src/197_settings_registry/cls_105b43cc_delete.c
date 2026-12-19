@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 #include "gui_leaf.h"
 
 void cls_105b43cc_delete(cls_105b43cc *param_1,uint param_2)
@@ -17,7 +18,7 @@ void cls_105b43cc_delete(cls_105b43cc *param_1,uint param_2)
 {
   if (param_1 != (cls_105b43cc *)0x0) {
     param_1->field_0xc = (uint32_t)&DAT_105b43cc/*ROM*/;
-    ptr_vec_delete((cls_105a5c2c *)&param_1->field_0x18,2);
+    ptr_vec_delete((PtrVec *)&param_1->field_0x18,2);
     free_heap_block_if_flagged_1045bc54(&param_1->field_0x10,2);
     gui_leaf_delete((GuiLeaf *)(void *)(param_1),0);
     if ((param_2 & 1) != 0) {

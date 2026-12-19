@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ptr_vec.h"
 
 void forward_two_params_to_helper_104a874a(int param_1,uint32_t param_2)
 
@@ -12,6 +13,6 @@ void forward_two_params_to_helper_104a874a(int param_1,uint32_t param_2)
   uint32_t uStack_c;
   
   uStack_c = param_2;
-  ptr_vec_push_back((int *)(param_1 + 4),&uStack_c);
+  ptr_vec_push_back((PtrVec *)(param_1 + 4),&uStack_c);
   return;
 }

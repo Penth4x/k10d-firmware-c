@@ -10,6 +10,7 @@
 #define GUI_COMPONENT_H
 
 #include "frv_intrinsics.h"
+#include "ptr_vec.h"
 #include <stddef.h>
 
 /* ---------------------------------------------------------------------------
@@ -30,18 +31,10 @@
 #define GUI_VTABLE_NUMERIC      ((uintptr_t)&DAT_105b4ff0)
 
 /* ---------------------------------------------------------------------------
- * GuiPtrVec — 0x18 bytes, matches cls_105a5c2c
+ * GuiPtrVec — alias for PtrVec (cls_105a5c2c, 0x18 bytes)
  * --------------------------------------------------------------------------- */
 
-typedef struct GuiPtrVec {
-  void    **begin;              /* +0x00: start of pointer array           */
-  void    **end;                /* +0x04: end of pointer array             */
-  uint8_t   _rest[0x10];        /* +0x08..+0x17: internal bookkeeping      */
-} GuiPtrVec;
-
-typedef char _gui_ptrvec_size_check[(sizeof(GuiPtrVec) == 0x18) ? 1 : -1];
-typedef char _gui_ptrvec_off_begin_check[(offsetof(GuiPtrVec, begin) == 0x00) ? 1 : -1];
-typedef char _gui_ptrvec_off_end_check[(offsetof(GuiPtrVec, end) == 0x04) ? 1 : -1];
+typedef PtrVec GuiPtrVec;
 
 /* ---------------------------------------------------------------------------
  * GuiComponent — cls_105b45e4, 0x10 bytes

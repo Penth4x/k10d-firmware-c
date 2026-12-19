@@ -111,7 +111,7 @@ void gui_factory_register_info_table(GuiComponentFactory *self, uint *table_id, 
     } while (iter != self->info_tables.end);
   }
   local_table = table_id;
-  ptr_vec_push_back((int *)(void *)&self->info_tables, &local_table);
+  ptr_vec_push_back(&self->info_tables, &local_table);
 }
 
 /* @k10d gui_factory_create_component @ 0x104957de
@@ -160,11 +160,11 @@ void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, v
   if (desc_w2 != desc_w1) {
     local_base = (int *)local_buf;
     do {
-      sub_ret = ptr_vec_riter_deref(obj_fields);
+      sub_ret = (int)(uintptr_t)ptr_vec_riter_deref((PtrVecRevIter *)obj_fields);
       entry = *(int **)(uintptr_t)sub_ret;
       if ((*entry & 0xffff0000) == ((uint)type_tag & 0xffff0000)) break;
       tmp_b = (void *)0x0;
-      ptr_vec_riter_post_inc(scratch_buf,obj_fields);
+      ptr_vec_riter_post_inc((PtrVecRevIter *)scratch_buf, (PtrVecRevIter *)obj_fields);
       desc_w1 = (int)(uintptr_t)self->info_tables.begin;
       entry = (uint *)0x0;
     } while (obj_fields[0] != desc_w1);
@@ -1319,7 +1319,7 @@ GuiComponentFactory *gui_factory_new(GuiComponentFactory *self)
 
   if ((self != (GuiComponentFactory *)0) ||
       (self = (GuiComponentFactory *)heap_alloc((void *)0x1c), self != (GuiComponentFactory *)0)) {
-    ptr_vec_new((cls_105a5c2c *)(void *)&self->info_tables, 0);
+    ptr_vec_new(&self->info_tables, NULL);
     helper_ret = osd_surface_mgr_get_instance();
     self->osd_ctx = helper_ret;
     entry_idx = 0;
@@ -1346,7 +1346,7 @@ GuiComponentFactory *gui_factory_new(GuiComponentFactory *self)
 void gui_factory_delete(GuiComponentFactory *self, uint flags)
 {
   if ((self != (GuiComponentFactory *)0) &&
-      (ptr_vec_delete((cls_105a5c2c *)&self->info_tables, 2), (flags & 1) != 0)) {
+      (ptr_vec_delete(&self->info_tables, 2), (flags & 1) != 0)) {
     heap_free((void *)self);
   }
 }
