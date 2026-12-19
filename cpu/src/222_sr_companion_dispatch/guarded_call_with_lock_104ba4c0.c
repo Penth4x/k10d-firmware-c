@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_disp_channel.h"
 
 uint32_t guarded_call_with_lock_104ba4c0(int param_1,uint32_t param_2,uint32_t param_3)
 
@@ -27,7 +28,7 @@ uint32_t guarded_call_with_lock_104ba4c0(int param_1,uint32_t param_2,uint32_t p
   uVar2 = 0;
   if (bVar1) {
     copy_buffer_with_padding(param_1,param_2,*(uint32_t *)(param_1 + 0x48),param_3);
-    uVar2 = cpucom_disp_send_cmd_0x05(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),*(void **)(param_1 + 0x48))
+    uVar2 = cpucom_disp_send_cmd_0x05(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),*(void **)(param_1 + 0x48))
     ;
     delete_signal_semaphore((int *)(param_1 + 0x2c));
   }

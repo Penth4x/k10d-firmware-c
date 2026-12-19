@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_disp_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,7 +34,7 @@ int send_command_with_timeout_104b87e8(int param_1,uint param_2)
     uVar2 = clamp_byte_plus_one(uVar1,param_2 & 0xff);
     uStack_9 = (char)uVar2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x2f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0xd,&uStack_9);
+    iVar4 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0xd,&uStack_9);
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

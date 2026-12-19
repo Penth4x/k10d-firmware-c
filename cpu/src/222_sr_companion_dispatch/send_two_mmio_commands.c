@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_disp_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -42,12 +43,12 @@ int send_two_mmio_commands(int param_1,ushort param_2,ushort param_3,int param_4
     }
     puVar3 = (uint32_t *)(param_1 + 0x24);
     eventflag_clr_flg(puVar3,1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(int **)(param_1 + 0x18),pvVar5,0x10,uStack_a);
+    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),pvVar5,0x10,uStack_a);
     if (iVar4 != 0) {
       twai_flg_obj(puVar3,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
     eventflag_clr_flg(puVar3,1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(int **)(param_1 + 0x18),pvVar5,0x11,uStack_9);
+    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),pvVar5,0x11,uStack_9);
     if (iVar4 != 0) {
       twai_flg_obj(puVar3,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

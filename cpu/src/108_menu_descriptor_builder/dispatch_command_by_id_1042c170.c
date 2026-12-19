@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_svc_channel.h"
 
 /* WARNING: Instruction at (ram,0x1042d1a6) overlaps instruction at (ram,0x1042d1a4)
     */
@@ -171,7 +172,7 @@ LAB_1042c27a:
   case 7:
     set_struct_field_at_offset_4(param_3,0);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_ctrl_cmd_0x7b((int *)(*(uint32_t *)(param_1 + 0x14)),(char *)(param_1 + 8));
+    iVar6 = cpucom_ctrl_cmd_0x7b((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)),(char *)(param_1 + 8));
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;

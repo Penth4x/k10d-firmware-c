@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_disp_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -32,7 +33,7 @@ int request_and_wait_for_event(int param_1,int param_2,uint8_t param_3)
     auStack_a[1] = param_2 != 0;
     auStack_a[0] = param_3;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),3,&auStack_a[0]);
+    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),3,&auStack_a[0]);
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

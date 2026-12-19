@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_svc_channel.h"
 
 uint32_t initialize_object_from_context(cls_105b6d94 *param_1)
 

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_svc_channel.h"
 
 uint32_t forward_three_arg_call(int param_1,uint32_t param_2,uint16_t param_3,void *param_4)
 
@@ -29,6 +30,6 @@ uint32_t forward_three_arg_call(int param_1,uint32_t param_2,uint16_t param_3,vo
   _cfg_14.uStack_10 = param_3;
   _cfg_14.pvStack_c = param_4;
   iVar1 = initialize_singleton_object_1045d6a0();
-  uVar2 = cpucom_svc_read_companion_chunk((int *)(*(uint32_t *)(iVar1 + 4)),(char *)(param_1 + 4),&_cfg_14.uStack_14);
+  uVar2 = cpucom_svc_read_companion_chunk((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),(char *)(param_1 + 4),&_cfg_14.uStack_14);
   return uVar2;
 }

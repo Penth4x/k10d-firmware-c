@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -55,7 +56,7 @@ LAB_104b7ea8:
     }
     write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x20)),(int)(0xe),(uint)(param_3 != 0));
     if (param_4 != 0) {
-      iVar2 = cpucom_ctx_resubmit((int *)(*(uint32_t *)(param_1 + 0x20)),(char *)(param_1 + 4));
+      iVar2 = cpucom_ctx_resubmit((CpucomStatusCtx *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),(char *)(param_1 + 4));
     }
   }
 LAB_104b7f26:

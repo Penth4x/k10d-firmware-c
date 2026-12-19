@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_svc_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -49,11 +50,11 @@ uint32_t build_status_word_from_flags(int param_1,uint32_t *param_2)
   copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0x60),&cStack_10);
   iVar3 = extract_field_by_index_10460366(&cStack_10,0x1b);
   param_2[3] = iVar3;
-  iVar3 = cpucom_ctrl_get_flag(*(uint32_t *)(param_1 + 100));
+  iVar3 = cpucom_ctrl_get_flag((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100)));
   if (iVar3 != 0) {
     param_2[3] = param_2[3] | (uint)DAT_105a66b4/*ROM*/ << (3U - (char)_DAT_105a66b0/*ROM*/ & 0xf);
   }
-  iVar3 = cpucom_ctrl_get_busy_flag(*(uint32_t *)(param_1 + 100));
+  iVar3 = cpucom_ctrl_get_busy_flag((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100)));
   if (iVar3 != 0) {
     param_2[3] = param_2[3] | (uint)DAT_105a66cc/*ROM*/ << (3U - (char)_DAT_105a66c8/*ROM*/ & 0xf);
   }

@@ -5,10 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 void resubmit_cpucom_context(int param_1)
 
 {
-  cpucom_ctx_resubmit((int *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 4));
+  cpucom_ctx_resubmit((CpucomStatusCtx *)(uintptr_t)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 4));
   return;
 }

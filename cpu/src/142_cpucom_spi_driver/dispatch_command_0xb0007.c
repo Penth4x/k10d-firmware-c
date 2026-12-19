@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 /* WARNING: Struct "cls_105a7df8": ignoring multiple overlapping fields */
 
@@ -13,7 +14,7 @@ uint32_t dispatch_command_0xb0007(cls_105a7df8 *param_1,int param_2)
 {
   if (param_2 == 0xb0007) {
     /* B-3v: original loads r5=0x40003 (the forwarded event) before this call (asm 0x10466be6). */
-    cpucom_timeout_notify_listener(param_1, 0x40003,0);
+    cpucom_timeout_notify_listener((CpucomPollTimeout *)(void *)param_1, 0x40003, 0);
   }
   return 1;
 }

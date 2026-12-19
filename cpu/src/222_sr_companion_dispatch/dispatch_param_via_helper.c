@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_disp_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -38,7 +39,7 @@ int dispatch_param_via_helper(int param_1,uint param_2,int param_3)
         uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
       }
       eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-      iVar4 = cpucom_disp_send_cmd_0x1f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0x38,uVar3);
+      iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x38,uVar3);
       if (iVar4 != 0) {
         twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
       }

@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_svc_channel.h"
 #include "eeprom_io.h"
 
 int svc_eeprom_raw_read(int raw_self,void *arg2,uint32_t arg3)
@@ -17,7 +18,7 @@ int svc_eeprom_raw_read(int raw_self,void *arg2,uint32_t arg3)
   int ok;
 
   eventflag_clr_flg(self->done_flg,1);
-  ok = cpucom_svc_read_eeprom_chunk((int *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
+  ok = cpucom_svc_read_eeprom_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
   if (ok != 0) {
     twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }

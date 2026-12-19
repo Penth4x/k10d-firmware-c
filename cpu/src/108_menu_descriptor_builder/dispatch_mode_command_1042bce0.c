@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_svc_channel.h"
 
 /* WARNING: Instruction at (ram,0x1042bf3e) overlaps instruction at (ram,0x1042bf3c)
     */
