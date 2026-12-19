@@ -40,7 +40,7 @@ int build_and_send_setting_block(int param_1,int param_2)
     uVar3 = setting_get(param_2,0x6c);
     *(char *)((int)pvVar2 + 8) = (char)uVar3;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar5 = invoke_transaction_with_length_two(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),pvVar2);
+    iVar5 = cpucom_disp_send_cmd_0x06(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),pvVar2);
     if (iVar5 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

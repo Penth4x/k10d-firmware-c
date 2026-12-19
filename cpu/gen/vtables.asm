@@ -4654,9 +4654,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_test_bit_in_buffer
 	.DATA.L	0x00000000
-	.DATA.L	_update_byte_at_offset_with_mask
+	.DATA.L	_cpucom_status_update_masked_byte
 	.DATA.L	0x00000000
-	.DATA.L	_copy_reply_into_context
+	.DATA.L	_cpucom_status_write_buf
 	.DATA.L	0x00000000
 	.DATA.L	_read_byte_from_context_buffer
 	.DATA.L	0x00000000
@@ -4705,9 +4705,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_return_zero_stub_104651e8
 	.DATA.L	0x00000000
-	.DATA.L	_check_two_byte_flag_and_set_offset
+	.DATA.L	_cpucom_disp_dispatch_cmd_0x07
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_slot2_on_four_members_10464884
+	.DATA.L	_cpucom_disp_notify_listeners
 	.SECTION	VT_105a7b48, CONST, LOCATE=0x105a7b48
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -1,12 +1,15 @@
-/* @k10d copy_buffer_if_flag_set @ 0x10464472
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 141_cpucom_transaction_manager (unit names are model-proposed)
+/* @k10d cpucom_status_read_buf @ 0x10464472
+ * name: verified (ROM-verified: CPUCOM Cmd 0x01 5B Status Poll, copies TX/RX buf from vtable[13] under lock)
+ * unit: 141_cpucom_transaction_manager (CPUCOM Transaction Manager)
+ * purpose:
+ *   Copies the 5-byte CPUCOM Cmd 0x01 status buffer from vtable slot 13 (get_tx_buf)
+ *   into the context under lock. ROM table 0x105a78c0 = {0x01, 0x05}, RTOS evt 0x01090001.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-void copy_buffer_if_flag_set(int *param_1,int param_2)
+void cpucom_status_read_buf(int *param_1,int param_2)
 
 {
   uint uVar1;

@@ -31,7 +31,7 @@ uint32_t init_object_from_global_states(void *param_1)
   pvVar3 = *(void **)(iVar1 + 0x18);
   *(void **)((int)param_1 + 0x2c) = pvVar3;
   *(uint32_t *)((int)param_1 + 0x30) = *(uint32_t *)(iVar1 + 0x1c);
-  uVar2 = find_free_slot_in_array(pvVar3,0,(int)param_1 + 8);
+  uVar2 = cpucom_disp_alloc_listener_slot(pvVar3,0,(int)param_1 + 8);
   iVar1 = get_or_create_singleton_object_10485138();
   *(uint32_t *)((int)param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
   *(uint32_t *)((int)param_1 + 0x10) = *(uint32_t *)(iVar1 + 0x24);

@@ -60,7 +60,7 @@ int dispatch_parameterized_request(int param_1,uint32_t param_2)
       break;
     }
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar3 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),uVar2,&uStack_9);
+    iVar3 = cpucom_disp_send_cmd_0x2f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),uVar2,&uStack_9);
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

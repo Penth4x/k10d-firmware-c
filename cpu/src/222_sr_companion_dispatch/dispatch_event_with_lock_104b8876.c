@@ -26,7 +26,7 @@ int dispatch_event_with_lock_104b8876(int param_1,uint8_t param_2)
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = send_two_byte_payload(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0x2d,param_2);
+    iVar2 = cpucom_disp_send_cmd_0x1f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0x2d,param_2);
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

@@ -1,20 +1,15 @@
-/* @k10d invoke_slot2_on_four_members_10464884 @ 0x10464884
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 141_cpucom_transaction_manager (unit names are model-proposed)
+/* @k10d cpucom_disp_notify_listeners @ 0x10464884
+ * name: verified (ROM-verified: cls_105a7a9c, 4 slots at +0x48, vtable[2], param_2 < 1)
+ * unit: 141_cpucom_transaction_manager (CPUCOM Transaction Manager)
  * purpose:
- *   Calls virtual slot 2 on four object pointers stored in a struct array if the index is
- *   negative.
- * summary:
- *   Checks if param_2 is less than 1. If so, it treats param_2 as a negative index
- *   (multiplied by 16) and accesses four consecutive pointers in the object at param_1 +
- *   0x48. For each non-null pointer, it invokes virtual method slot 2 (offset 0x14) with
- *   the appropriate this-adjustment. This is virtual method slot 17 of class cls_105a7a9c.
+ *   Notifies active listeners in the 4-slot array at offset +0x48 of cls_105a7a9c.
+ *   Invokes vtable slot 2 on each non-null listener. param_2 must be < 1 (single channel).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_slot2_on_four_members_10464884(int param_1,int param_2)
+void cpucom_disp_notify_listeners(int param_1,int param_2)
 
 {
   int *piVar1;

@@ -46,7 +46,7 @@ int process_event_with_two_params(int param_1,uint param_2,uint param_3)
     uVar2 = lookup_or_compute_index(uVar1,param_2,param_3,uVar2 & 0xff,puVar5[3]);
     uStack_9 = (char)uVar2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),2,&uStack_9);
+    iVar4 = cpucom_disp_send_cmd_0x2f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),2,&uStack_9);
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

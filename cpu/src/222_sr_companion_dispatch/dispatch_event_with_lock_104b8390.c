@@ -29,7 +29,7 @@ int dispatch_event_with_lock_104b8390(int param_1,uint8_t param_2)
   if (bVar1) {
     uStack_9 = param_2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),1,&uStack_9);
+    iVar2 = cpucom_disp_send_cmd_0x2f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),1,&uStack_9);
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }

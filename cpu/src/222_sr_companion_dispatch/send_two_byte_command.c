@@ -31,7 +31,7 @@ int send_two_byte_command(int param_1,uint32_t param_2)
     auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
     auStack_a[1] = (uint8_t)param_2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = forward_with_mode_three(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0xe,&auStack_a[0]);
+    iVar2 = cpucom_disp_send_cmd_0x2f(*(int **)(param_1 + 0x18),(char *)(param_1 + 4),0xe,&auStack_a[0]);
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
