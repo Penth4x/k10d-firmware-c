@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 
 void init_object_with_hash_and_flag(void *param_1,int param_2)
 
@@ -30,7 +31,7 @@ void init_object_with_hash_and_flag(void *param_1,int param_2)
   iVar1 = normalize_fixed_point_value_105448ac((uint)(d2 >> 32),(uint)d2);
   uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_1 + 0x40));
   uVar2 = (uintptr_t)(alloc_two_word_pair_1045c3dc(auStack_10,iVar1,uVar2));
-  gui_rect_set_size((uint32_t *)((int)param_1 + 0x20),(uint32_t *)(uVar2));
+  gui_rect_set_size((GuiRect *)(void *)(((int)param_1 + 0x20)),(uint32_t *)(uVar2));
   free_heap_if_flagged_1045c402(auStack_10,2);
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;

@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 #include "gui_rounded_rect.h"
 
 /* @k10d gui_rounded_rect_new @ 0x104955fe
@@ -22,7 +23,7 @@ GuiRoundedRect *gui_rounded_rect_new(GuiRoundedRect *self)
 {
   if ((self != (GuiRoundedRect *)0) ||
       (self = (GuiRoundedRect *)heap_alloc((void *)0x10), self != (GuiRoundedRect *)0)) {
-    gui_rect_new((cls_105b4bbc *)(void *)self);
+    gui_rect_new(self);
     self->vtable = (const vtbl_entry *)GUI_VTABLE_ROUNDED_RECT;
   }
   return self;
@@ -39,7 +40,7 @@ void gui_rounded_rect_delete(GuiRoundedRect *self, uint flags)
 {
   if (self != (GuiRoundedRect *)0) {
     self->vtable = (const vtbl_entry *)GUI_VTABLE_ROUNDED_RECT;
-    gui_rect_delete((cls_105b4bbc *)(void *)self, 0);
+    gui_rect_delete(self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

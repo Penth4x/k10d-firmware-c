@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
 
 void dispatch_event_with_status(int param_1,uint8_t param_2)
 
@@ -50,7 +51,7 @@ void dispatch_event_with_status(int param_1,uint8_t param_2)
     *(uint32_t *)(param_1 + 0x4c) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 0xc);
     dispatch_object_state_update_10491fb2((int)pvVar3,0);
     request_ui_sync_code_4(pvVar3);
-    gui_box_set_fill_color(puVar1,0x44 + (uint32_t)param_1);
+    gui_box_set_fill_color((GuiBox *)(void *)(puVar1),0x44 + (uint32_t)param_1);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

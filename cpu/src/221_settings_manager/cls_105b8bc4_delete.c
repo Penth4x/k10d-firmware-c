@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_leaf.h"
 
 void cls_105b8bc4_delete(cls_105b8bc4 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b8bc4 *)0x0) {
     param_1->field_0xc = (uint)(uintptr_t)&DAT_105b8bc4/*ROM*/;
-    gui_leaf_delete((cls_105b49ec *)param_1,0);
+    gui_leaf_delete((GuiLeaf *)(void *)(param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

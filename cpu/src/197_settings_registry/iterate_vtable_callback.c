@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 
 void iterate_vtable_callback(cls_105b4dac *param_1,uint32_t param_2)
 
@@ -22,7 +23,7 @@ void iterate_vtable_callback(cls_105b4dac *param_1,uint32_t param_2)
   int *piVar1;
   int iVar2;
   
-  gui_item_set_focusable((int)(param_1), (uint8_t)(param_2));
+  gui_item_set_focusable((GuiItem *)(uintptr_t)((int)(param_1)), (uint8_t)(param_2));
   piVar1 = *(int **)&param_1->field_0x48;
   if ((uint32_t)(piVar1) != param_1->field_0x4c) {
     do {

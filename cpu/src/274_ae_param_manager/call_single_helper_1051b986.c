@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_leaf.h"
 
 void call_single_helper_1051b986(cls_105d67fc *param_1)
 
 {
-  gui_leaf_render((cls_105c136c *)param_1);
+  gui_leaf_render((GuiLeaf *)(void *)(param_1));
   return;
 }

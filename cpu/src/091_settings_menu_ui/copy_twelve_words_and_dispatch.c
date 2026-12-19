@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
 
 void copy_twelve_words_and_dispatch(cls_10599780 *param_1,int param_2,int param_3)
 
@@ -35,7 +36,7 @@ void copy_twelve_words_and_dispatch(cls_10599780 *param_1,int param_2,int param_
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    gui_box_set_fill_color(puVar1,0x8001ce70);
+    gui_box_set_fill_color((GuiBox *)(void *)(puVar1),0x8001ce70);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

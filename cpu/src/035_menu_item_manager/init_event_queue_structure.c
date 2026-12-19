@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_decorator.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
 
@@ -79,10 +81,10 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   gui_decorator_set_wrapped(evt_0x0d, evt_0x0b_ptr);
   gui_decorator_set_wrapped(evt_0x0e, evt_0x0c_ptr);
 
-  gui_item_add_sub_item((int)evt_0x0d, evt_0x0f_ptr);
-  gui_item_add_sub_item((int)evt_0x0e, evt_0x10_ptr);
-  gui_item_add_sub_item((int)evt_0x0d, evt_0x12_ptr);
-  gui_item_add_sub_item((int)evt_0x0e, evt_0x11_ptr);
+  gui_item_add_sub_item((GuiItem *)evt_0x0d, evt_0x0f_ptr);
+  gui_item_add_sub_item((GuiItem *)evt_0x0e, evt_0x10_ptr);
+  gui_item_add_sub_item((GuiItem *)evt_0x0d, evt_0x12_ptr);
+  gui_item_add_sub_item((GuiItem *)evt_0x0e, evt_0x11_ptr);
 
   arg_size_0x50  = (void *)0x50;
   arg_size_0x150 = (void *)0x150;
@@ -100,8 +102,8 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   iterate_and_remove_list_entry(evt_root, evt_0x0d, arg_size_0x50, arg_size_0x150);
   iterate_and_remove_list_entry(evt_root, evt_0x0e, arg_size_0x50, arg_size_0x150);
 
-  graph_link_nextprev((int)evt_0x0d, (int)evt_0x0e, 0xf, arg_size_0x150);
-  graph_link_nextprev((int)evt_0x0e, (int)evt_0x0d, 0x10, arg_size_0x150);
+  graph_link_nextprev((GuiItem *)evt_0x0d, (int)evt_0x0e, 0xf, arg_size_0x150);
+  graph_link_nextprev((GuiItem *)evt_0x0e, (int)evt_0x0d, 0x10, arg_size_0x150);
 
   set_object_field_at_offset_0x10(queue_obj, evt_root);
   return;

@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_decorator.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
 
@@ -360,14 +362,14 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar11 = 0;
   do {
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11);
-    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_e0 + iVar11), (void *)(iVar14));
-    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_68 + iVar11), (void *)(iVar14));
+    gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)((int)frame_.aiStack_e0 + iVar11)), (void *)(iVar14));
+    gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)((int)frame_.aiStack_68 + iVar11)), (void *)(iVar14));
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11 + 4);
-    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_e0 + iVar11 + 4), (void *)(iVar14));
-    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_68 + iVar11 + 4), (void *)(iVar14));
+    gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)((int)frame_.aiStack_e0 + iVar11 + 4)), (void *)(iVar14));
+    gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)((int)frame_.aiStack_68 + iVar11 + 4)), (void *)(iVar14));
     iVar14 = *(int *)((int)frame_.aiStack_20 + iVar11 + 8);
-    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_e0 + iVar11 + 8), (void *)(iVar14));
-    gui_item_add_sub_item(*(int *)((int)frame_.aiStack_68 + iVar11 + 8), (void *)(iVar14));
+    gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)((int)frame_.aiStack_e0 + iVar11 + 8)), (void *)(iVar14));
+    gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)((int)frame_.aiStack_68 + iVar11 + 8)), (void *)(iVar14));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1cc = frame_.iStack_1cc + -1;
   } while (-1 < frame_.iStack_1cc);
@@ -376,42 +378,42 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   do {
     iVar12 = *(int *)((int)frame_.aiStack_e0 + iVar11);
     iVar14 = *(int *)((int)frame_.aiStack_68 + iVar11);
-    graph_link_nextprev(iVar12,iVar14,0x10,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xf,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xd,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xe,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0x10,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xf,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xd,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xe,pvVar10);
     iVar12 = *(int *)((int)frame_.aiStack_e0 + iVar11 + 4);
     iVar14 = *(int *)((int)frame_.aiStack_68 + iVar11 + 4);
-    graph_link_nextprev(iVar12,iVar14,0x10,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xf,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xd,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xe,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0x10,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xf,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xd,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xe,pvVar10);
     iVar12 = *(int *)((int)frame_.aiStack_e0 + iVar11 + 8);
     iVar14 = *(int *)((int)frame_.aiStack_68 + iVar11 + 8);
     iVar11 = iVar11 + 0xc;
-    graph_link_nextprev(iVar12,iVar14,0x10,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xf,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xd,pvVar10);
-    graph_link_nextprev(iVar12,iVar14,0xe,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0x10,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xf,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xd,pvVar10);
+    graph_link_nextprev((GuiItem *)(uintptr_t)(iVar12),iVar14,0xe,pvVar10);
     frame_.iStack_1fc = frame_.iStack_1fc + -1;
   } while (-1 < frame_.iStack_1fc);
-  graph_link_nextprev(frame_.aiStack_68[0],frame_.aiStack_e0[3],0xf,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[0],frame_.aiStack_e0[1],0xd,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[1],frame_.aiStack_e0[4],0xf,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[1],frame_.aiStack_e0[2],0xd,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[1],frame_.aiStack_e0[0],0xe,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[2],frame_.aiStack_e0[5],0xf,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[2],frame_.aiStack_e0[3],0xd,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[2],frame_.aiStack_e0[1],0xe,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[3],frame_.aiStack_e0[0],0x10,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[3],frame_.aiStack_e0[4],0xd,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[3],frame_.aiStack_e0[2],0xe,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[4],frame_.aiStack_e0[1],0x10,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[4],frame_.aiStack_e0[5],0xd,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[4],frame_.aiStack_e0[3],0xe,pvVar10);
-  graph_link_nextprev(frame_.aiStack_68[5],frame_.aiStack_e0[2],0x10,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[0]),frame_.aiStack_e0[3],0xf,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[0]),frame_.aiStack_e0[1],0xd,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[1]),frame_.aiStack_e0[4],0xf,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[1]),frame_.aiStack_e0[2],0xd,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[1]),frame_.aiStack_e0[0],0xe,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[2]),frame_.aiStack_e0[5],0xf,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[2]),frame_.aiStack_e0[3],0xd,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[2]),frame_.aiStack_e0[1],0xe,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[3]),frame_.aiStack_e0[0],0x10,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[3]),frame_.aiStack_e0[4],0xd,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[3]),frame_.aiStack_e0[2],0xe,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[4]),frame_.aiStack_e0[1],0x10,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[4]),frame_.aiStack_e0[5],0xd,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[4]),frame_.aiStack_e0[3],0xe,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[5]),frame_.aiStack_e0[2],0x10,pvVar10);
   pvVar2 = (void *)0xe;
-  graph_link_nextprev(frame_.aiStack_68[5],frame_.aiStack_e0[4],0xe,pvVar10);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(frame_.aiStack_68[5]),frame_.aiStack_e0[4],0xe,pvVar10);
   iVar14 = 1;
   iVar11 = 0;
   do {

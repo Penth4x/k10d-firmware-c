@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
+#include "gui_decorator.h"
 #include "gui_factory.h"
 
 void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void *param_3,void *param_4)
@@ -59,7 +61,7 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   param_1->field_0x50 = (uintptr_t)iVar3;
   pvVar4 = (void *)gui_factory_create_component(pvVar1,(void *)0x2050026,0,0);
   *(void **)&param_1->field_0x4c = pvVar4;
-  gui_decorator_set_wrapped(pvVar4,param_1->field_0x50);
+  gui_decorator_set_wrapped((GuiDecoratorItem *)(void *)(pvVar4),param_1->field_0x50);
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050012,(void *)0x20,(void *)0x18);
   *(uint32_t *)&param_1->field_0x54 = (uintptr_t)uVar5;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050020,(void *)0x68,(void *)0x18);
@@ -90,7 +92,7 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   *(uint32_t *)&param_1->field_0x88 = (uintptr_t)uVar5;
   pvVar4 = (void *)gui_factory_create_component(pvVar1,(void *)0x2050027,(void *)0x20,(void *)0x58);
   param_1->field_0x8c = (uintptr_t)(pvVar4);
-  gui_decorator_set_wrapped(pvVar4,*(uint32_t *)&param_1->field_0x88);
+  gui_decorator_set_wrapped((GuiDecoratorItem *)(void *)(pvVar4),*(uint32_t *)&param_1->field_0x88);
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050029,(void *)0x20,(void *)0x120);
   param_1->field_0x90 = (uintptr_t)uVar5;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050006,(void *)0x128,(void *)0x18);
@@ -129,8 +131,8 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   param_1->field_0xc8 = (uintptr_t)uVar5;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x205002b,0,0);
   *(uint32_t *)&param_1->field_0xcc = (uintptr_t)uVar5;
-  gui_decorator_set_wrapped((char*)(param_1) ->field_0xc8,param_1->field_0xc0);
-  gui_decorator_set_wrapped(*(void **)&param_1->field_0xcc,param_1->field_0xc4);
+  gui_decorator_set_wrapped((GuiDecoratorItem *)(void *)((char*)(param_1) ->field_0xc8),param_1->field_0xc0);
+  gui_decorator_set_wrapped((GuiDecoratorItem *)(void *)(*(void **)&param_1->field_0xcc),param_1->field_0xc4);
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050016,(void *)0x50,(void *)0x120);
   *(uint32_t *)&param_1->field_0xdc = (uintptr_t)uVar5;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050017,(void *)0x50,(void *)0x120);
@@ -191,8 +193,8 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb0,pvVar9,puVar10);
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb4,pvVar9,puVar10);
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
-  gui_box_set_fill_color((uint32_t *)param_1->field_0x50,(uint)&param_1->field_0xf0);
-  gui_box_set_fill_color(*(uint32_t **)&param_1->field_0x88,(uint)&param_1->field_0x100);
+  gui_box_set_fill_color((GuiBox *)(void *)(param_1->field_0x50),(uint)&param_1->field_0xf0);
+  gui_box_set_fill_color((GuiBox *)(void *)(*(uint32_t **)&param_1->field_0x88),(uint)&param_1->field_0x100);
   set_object_field_at_offset_0x10(&param_1->field_0x8,pvVar2);
   return;
 }

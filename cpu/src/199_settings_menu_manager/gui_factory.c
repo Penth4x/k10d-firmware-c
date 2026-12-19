@@ -55,6 +55,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
+#include "gui_rect.h"
+#include "gui_decorator.h"
+#include "gui_leaf.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "gui_popup.h"
@@ -486,7 +491,7 @@ int gui_factory_build_frame_rect(GuiComponentFactory *self, void *pos_x, void *p
     }
     free_heap_block_if_flagged_1045bc54(frame_.auStack_18, 2);
     pair_result = alloc_two_word_pair_1045c3dc((uint32_t *)(frame_.auStack_10), (uint32_t)(width), (uint32_t)((uint)height));
-    gui_rect_set_size((uint32_t *)(frame_obj), (uint32_t *)(pair_result));
+    gui_rect_set_size((GuiRect *)(void *)((frame_obj)), (uint32_t *)(pair_result));
     free_heap_if_flagged_1045c402(frame_.auStack_10, 2);
   }
   return (int)frame_obj;
@@ -809,7 +814,7 @@ cls_105b4ad4 * gui_factory_new_decorator(GuiComponentFactory *self)
     obj_ptr = (cls_105b4ad4 *)0x0;
   }
   else {
-    gui_decorator_new(obj_ptr);
+    gui_decorator_new((GuiDecoratorItem *)(void *)(obj_ptr));
   }
   return obj_ptr;
 }
@@ -845,7 +850,7 @@ int gui_factory_wrap_item(GuiComponentFactory *self, uint32_t drawable_ptr)
 {
   int item_obj;
 
-  item_obj = gui_item_new((cls_105b48dc *)0x0);
+  item_obj = (int)(uintptr_t)gui_item_new((GuiItem *)0);
   gui_comp_vcall2((GuiComponent *)(void *)item_obj, 16, (int)drawable_ptr, 0);
   return item_obj;
 }
@@ -861,7 +866,7 @@ int gui_factory_wrap_leaf(GuiComponentFactory *self, uint32_t drawable_ptr)
 {
   int leaf_obj;
 
-  leaf_obj = gui_leaf_new((cls_105b49ec *)0x0);
+  leaf_obj = (int)(uintptr_t)gui_leaf_new((GuiLeaf *)0);
   gui_comp_vcall2((GuiComponent *)(void *)leaf_obj, 16, (int)drawable_ptr, 0);
   return leaf_obj;
 }
@@ -909,7 +914,7 @@ int gui_factory_wrap_rect(GuiComponentFactory *self, uint32_t drawable_ptr)
 {
   int rect_obj;
 
-  rect_obj = gui_rect_new((cls_105b4bbc *)0x0);
+  rect_obj = (int)(uintptr_t)gui_rect_new((GuiRect *)0);
   gui_comp_vcall2((GuiComponent *)(void *)rect_obj, 16, (int)drawable_ptr, 0);
   return rect_obj;
 }
@@ -973,7 +978,7 @@ int gui_factory_wrap_box(GuiComponentFactory *self, uint32_t drawable_ptr)
 {
   int box_obj;
 
-  box_obj = (uintptr_t)(gui_box_new((cls_105b4cbc *)0x0));
+  box_obj = (int)(uintptr_t)gui_box_new((GuiBox *)0);
   gui_comp_vcall2((GuiComponent *)(void *)box_obj, 16, (int)drawable_ptr, 0);
   return box_obj;
 }

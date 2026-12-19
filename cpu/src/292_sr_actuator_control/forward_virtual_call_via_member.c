@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_leaf.h"
 
 void forward_virtual_call_via_member(void *param_1,uint32_t param_2)
 

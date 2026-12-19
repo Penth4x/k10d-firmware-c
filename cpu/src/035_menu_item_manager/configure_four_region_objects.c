@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 #include "lib911_fcmp.h"
 
 void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src_region_a,uint32_t *src_region_b,
@@ -137,7 +138,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     free_heap_block_if_flagged_1045bc54(scratch_a,2);
     scratch_c[1] = *(uint32_t *)(pair_a + 1);
     scratch_c[0] = *(uint32_t *)pair_a;
-    gui_rect_set_size((uint32_t *)(handle_a),(uint32_t *)(scratch_c));
+    gui_rect_set_size((GuiRect *)(void *)((handle_a)),(uint32_t *)(scratch_c));
     free_heap_if_flagged_1045c402(scratch_c,2);
     tmp_i2 = *(int *)(handle_b + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
@@ -147,7 +148,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     free_heap_block_if_flagged_1045bc54(scratch_a,2);
     scratch_c[1] = *(uint32_t *)(pair_a + 1);
     scratch_c[0] = *(uint32_t *)pair_a;
-    gui_rect_set_size((uint32_t *)(handle_b),(uint32_t *)(scratch_c));
+    gui_rect_set_size((GuiRect *)(void *)((handle_b)),(uint32_t *)(scratch_c));
     free_heap_if_flagged_1045c402(scratch_c,2);
     call_helper_and_set_flag_104cf6c8((int *)(handle_c),(uint16_t)(4));
     tmp_i2 = *(int *)(handle_c + 0xc);
@@ -158,7 +159,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     free_heap_block_if_flagged_1045bc54(scratch_a,2);
     scratch_c[1] = *(uint32_t *)(pair_b + 1);
     scratch_c[0] = *(uint32_t *)pair_b;
-    gui_rect_set_size((uint32_t *)(handle_c),(uint32_t *)(scratch_c));
+    gui_rect_set_size((GuiRect *)(void *)((handle_c)),(uint32_t *)(scratch_c));
     free_heap_if_flagged_1045c402(scratch_c,2);
     (((vtbl_entry*)(*(int *)(handle_a + 0xc)))[1].fn)(*(short *)(*(int *)(handle_a + 0xc) + 8) + handle_a,1);
     (((vtbl_entry*)(*(int *)(handle_b + 0xc)))[1].fn)(*(short *)(*(int *)(handle_b + 0xc) + 8) + handle_b,1);

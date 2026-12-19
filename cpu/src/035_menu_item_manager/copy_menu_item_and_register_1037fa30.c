@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
 
 void copy_menu_item_and_register_1037fa30(cls_10558da4 *param_1,int param_2,void *param_3)
 
@@ -34,7 +35,7 @@ void copy_menu_item_and_register_1037fa30(cls_10558da4 *param_1,int param_2,void
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,0);
   }
   else {
-    gui_box_set_fill_color(puVar1,0x8001951c);
+    gui_box_set_fill_color((GuiBox *)(void *)(puVar1),0x8001951c);
     (((vtbl_entry*)(puVar1[3]))[1].fn)((int)*(short *)(puVar1[3] + 8) + (int)puVar1,1);
   }
   return;

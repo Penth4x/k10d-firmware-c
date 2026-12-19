@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 int * gui_container_find_default_focus(int raw_self)
@@ -21,7 +22,7 @@ int * gui_container_find_default_focus(int raw_self)
     const vtbl_entry *vt = self->base.base.vtable;
     slot17_result = (uint32_t)vt[17].fn((int)raw_self + (int)vt[17].adj);
   }
-  expected = gui_item_listener_get_default_focus(raw_self, slot17_result);
+  expected = gui_item_listener_get_default_focus((GuiItem *)(uintptr_t)(raw_self), slot17_result);
 
   child_ptr = (int *)self->children.begin;
   if (child_ptr != (int *)self->children.end) {

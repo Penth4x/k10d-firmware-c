@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_decorator.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
 
@@ -102,21 +104,21 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar30,pvVar31);
   gui_decorator_set_wrapped(pvVar17,uVar18);
-  gui_item_add_sub_item((int)pvVar17, iVar16);
-  gui_item_add_sub_item((int)pvVar17, iVar22);
-  gui_item_add_sub_item((int)pvVar17, iVar19);
-  gui_item_add_sub_item((int)pvVar17, iVar20);
+  gui_item_add_sub_item((GuiItem *)pvVar17, iVar16);
+  gui_item_add_sub_item((GuiItem *)pvVar17, iVar22);
+  gui_item_add_sub_item((GuiItem *)pvVar17, iVar19);
+  gui_item_add_sub_item((GuiItem *)pvVar17, iVar20);
   iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar30,pvVar31);
   gui_decorator_set_wrapped(pvVar24,uVar25);
-  gui_item_add_sub_item((int)pvVar24, iVar23);
-  gui_item_add_sub_item((int)pvVar24, iVar15);
-  gui_item_add_sub_item((int)pvVar24, iVar28);
-  gui_item_add_sub_item((int)pvVar24, iVar29);
+  gui_item_add_sub_item((GuiItem *)pvVar24, iVar23);
+  gui_item_add_sub_item((GuiItem *)pvVar24, iVar15);
+  gui_item_add_sub_item((GuiItem *)pvVar24, iVar28);
+  gui_item_add_sub_item((GuiItem *)pvVar24, iVar29);
   iterate_and_remove_list_entry(pvVar1,pvVar26,pvVar30,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar27,pvVar30,pvVar31);
-  graph_link_nextprev((int)pvVar17,(int)pvVar24,0xf,pvVar31);
+  graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar24,0xf,pvVar31);
   pvVar2 = (void *)0x10;
-  graph_link_nextprev((int)pvVar24,(int)pvVar17,0x10,pvVar31);
+  graph_link_nextprev((GuiItem *)pvVar24,(int)pvVar17,0x10,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar2,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar24,pvVar2,pvVar31);
   set_object_field_at_offset_0x10(param_1,pvVar1);

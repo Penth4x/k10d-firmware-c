@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 void gui_container_on_exit(cls_105b44b4 *raw_self)
@@ -28,7 +29,7 @@ void gui_container_on_exit(cls_105b44b4 *raw_self)
 
   sram_block = get_or_init_sram_block_10409fec();
   empty_stub_1040a01e(sram_block, self->base.base.component_id);
-  gui_item_render((cls_105b48dc *)raw_self);
+  gui_item_render((GuiItem *)(void *)(raw_self));
 
   child_ptr = (int *)self->children.begin;
   if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {

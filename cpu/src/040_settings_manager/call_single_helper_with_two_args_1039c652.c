@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
 
 void call_single_helper_with_two_args_1039c652(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 
 {
-  gui_box_set_fill_color(param_2,param_3);
+  gui_box_set_fill_color((GuiBox *)(void *)(param_2),param_3);
   return;
 }

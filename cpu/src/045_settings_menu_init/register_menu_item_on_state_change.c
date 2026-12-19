@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
 
 void register_menu_item_on_state_change(int param_1)
 
@@ -35,7 +36,7 @@ void register_menu_item_on_state_change(int param_1)
       pvVar3 = (void *)(param_1 + 8);
       *(uint32_t *)(param_1 + 0x48) = *(uint32_t *)(*(int *)(param_1 + 0x3c) + 0xc);
       puVar2 = (uint32_t *)menu_item_register((int)pvVar3,0x2080005);
-      gui_box_set_fill_color(puVar2,param_1 + 0x40);
+      gui_box_set_fill_color((GuiBox *)(void *)(puVar2),param_1 + 0x40);
       (((vtbl_entry*)(puVar2[3]))[1].fn)((int)puVar2 + (int)*(short *)(puVar2[3] + 8),1);
       request_ui_sync_code_4(pvVar3);
       *(uint8_t *)(param_1 + 100) = 0;

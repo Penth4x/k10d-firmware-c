@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 void gui_focus_container_on_enter(cls_105b47b4 *raw_self)
@@ -29,6 +30,6 @@ void gui_focus_container_on_enter(cls_105b47b4 *raw_self)
       const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
       vt[7].fn(*focused + (int)vt[7].adj);
     }
-    gui_item_on_focus_gain((cls_105b4ad4 *)raw_self);
+    gui_item_on_focus_gain((GuiItem *)(void *)(raw_self));
   }
 }

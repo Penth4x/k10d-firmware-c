@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 uint gui_container_is_any_dirty(cls_105b47b4 *raw_self)
@@ -24,7 +25,7 @@ uint gui_container_is_any_dirty(cls_105b47b4 *raw_self)
   int vtbl_ptr;
   int call_result;
 
-  result = gui_item_is_any_dirty((cls_105b48dc *)raw_self);
+  result = gui_item_is_any_dirty((GuiItem *)(void *)(raw_self));
   child_ptr = (int *)self->children.begin;
   if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {

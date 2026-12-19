@@ -102,18 +102,6 @@ typedef char _gui_nextlink_off_target_check[(offsetof(GuiNextLink, target) == 0x
 typedef char _gui_nextlink_off_keydir_check[(offsetof(GuiNextLink, key_dir) == 0x04) ? 1 : -1];
 
 /* ---------------------------------------------------------------------------
- * GuiDecoratorItem — cls_105b4ad4, 0x4c bytes
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiDecoratorItem {
-  GuiItem        base;          /* +0x00..+0x47                             */
-  GuiComponent *wrapped;        /* +0x48: wrapped component                 */
-} GuiDecoratorItem;
-
-typedef char _gui_decorator_size_check[(sizeof(GuiDecoratorItem) == 0x4c) ? 1 : -1];
-typedef char _gui_decorator_off_wrapped_check[(offsetof(GuiDecoratorItem, wrapped) == 0x48) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
  * GuiContainer — cls_105b44b4 & cls_105b47b4, 0x68 bytes
  * --------------------------------------------------------------------------- */
 
@@ -169,6 +157,13 @@ static inline void gui_comp_vcall0(GuiComponent *self, int slot)
 {
   const vtbl_entry *vt = self->vtable;
   vt[slot].fn((int)self + (int)vt[slot].adj);
+}
+
+/* Invoke GuiComponent vtable slot N with 0 extra args and return uint32_t. */
+static inline uint32_t gui_comp_vcall0_ret(GuiComponent *self, int slot)
+{
+  const vtbl_entry *vt = self->vtable;
+  return (uint32_t)vt[slot].fn((int)self + (int)vt[slot].adj);
 }
 
 /* Invoke GuiComponent vtable slot N with 1 extra arg: vt[N](this + adj, arg). */

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 
 void configure_three_object_regions(void *param_1)
 
@@ -84,7 +85,7 @@ void configure_three_object_regions(void *param_1)
     *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar11) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11);
     iVar11 = iVar4;
   } while (iVar4 != 0);
-  gui_rect_set_size((uint32_t *)(uVar9),(uint32_t *)(_cfg_34.local_30));
+  gui_rect_set_size((GuiRect *)(void *)((uVar9)),(uint32_t *)(_cfg_34.local_30));
   free_heap_if_flagged_1045c402(_cfg_34.local_30,2);
   iVar8 = *(int *)((int)param_1 + 0xb0);
   iVar4 = *(int *)(iVar8 + 0xc);
@@ -104,7 +105,7 @@ void configure_three_object_regions(void *param_1)
     *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar11) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11);
     iVar11 = iVar4;
   } while (iVar4 != 0);
-  gui_rect_set_size((uint32_t *)(uVar9),(uint32_t *)(_cfg_34.local_30));
+  gui_rect_set_size((GuiRect *)(void *)((uVar9)),(uint32_t *)(_cfg_34.local_30));
   free_heap_if_flagged_1045c402(_cfg_34.local_30,2);
   uVar6 = return_first_word_1045c514(puVar12);
   iVar11 = compute_log2_index(uVar6);
@@ -146,7 +147,7 @@ void configure_three_object_regions(void *param_1)
     *(uint32_t *)((int)&_cfg_34.uStack_34 + iVar11) = *(uint32_t *)((int)_cfg_34.auStack_2c + iVar11 + 8);
     iVar11 = iVar4;
   } while (iVar4 != 0);
-  gui_rect_set_size((uint32_t *)(uVar7),(uint32_t *)(_cfg_34.local_30));
+  gui_rect_set_size((GuiRect *)(void *)((uVar7)),(uint32_t *)(_cfg_34.local_30));
   free_heap_if_flagged_1045c402(_cfg_34.local_30,2);
   iVar11 = *(int *)(*(int *)((int)param_1 + 0xb4) + 0xc);
   (((vtbl_entry*)(iVar11))[1].fn)(*(int *)((int)param_1 + 0xb4) + (int)*(short *)(iVar11 + 8),1);

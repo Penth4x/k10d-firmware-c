@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 
 void compute_exposure_timing_params(int param_1)
 
@@ -57,7 +58,7 @@ void compute_exposure_timing_params(int param_1)
     (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + iVar4,uVar5);
     free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
     uVar5 = alloc_two_word_pair_1045c3dc(frame_.auStack_10,0x18,uVar3);
-    gui_rect_set_size((uint32_t *)(iVar4),(uint32_t *)(uVar5));
+    gui_rect_set_size((GuiRect *)(void *)((iVar4)),(uint32_t *)(uVar5));
     free_heap_if_flagged_1045c402(frame_.auStack_10,2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
   }

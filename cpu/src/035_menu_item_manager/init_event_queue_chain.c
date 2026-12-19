@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_decorator.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
 
@@ -63,8 +65,8 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
 
   gui_decorator_set_wrapped(child_0x3140009, child_0x3140007);
   gui_decorator_set_wrapped(child_0x314000a, child_0x3140008);
-  gui_item_add_sub_item((int)child_0x3140009, child_0x314000b);
-  gui_item_add_sub_item((int)child_0x314000a, child_0x314000c);
+  gui_item_add_sub_item((GuiItem *)child_0x3140009, child_0x314000b);
+  gui_item_add_sub_item((GuiItem *)child_0x314000a, child_0x314000c);
 
   iterate_and_remove_list_entry(parent_node, child_0x3140001, link_size_lo, link_size_hi);
   iterate_and_remove_list_entry(parent_node, child_0x3140002, link_size_lo, link_size_hi);
@@ -75,7 +77,7 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
   iterate_and_remove_list_entry(parent_node, child_0x3140009, link_size_lo, link_size_hi);
   iterate_and_remove_list_entry(parent_node, child_0x314000a, link_size_lo, link_size_hi);
 
-  graph_link_nextprev((int)child_0x3140009, (int)child_0x314000a, 0xf, link_size_hi);
-  graph_link_nextprev((int)child_0x314000a, (int)child_0x3140009, 0x10, link_size_hi);
+  graph_link_nextprev((GuiItem *)child_0x3140009, (int)child_0x314000a, 0xf, link_size_hi);
+  graph_link_nextprev((GuiItem *)child_0x314000a, (int)child_0x3140009, 0x10, link_size_hi);
   set_object_field_at_offset_0x10(queue_ctx, parent_node);
 }

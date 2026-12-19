@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 
 void init_object_with_many_subobjects_103f21de(cls_10597c80 *param_1,uint32_t param_2,void *param_3,void *param_4)
@@ -212,17 +213,17 @@ void init_object_with_many_subobjects_103f21de(cls_10597c80 *param_1,uint32_t pa
   iVar15 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d000f,(void *)0x1a0,(void *)0x18);
   iterate_and_remove_list_entry(pvVar11,pvVar12,pvVar168,pvVar170);
   iterate_and_remove_list_entry(pvVar11,pvVar13,pvVar168,pvVar170);
-  gui_item_add_sub_item((int)pvVar11, iVar14);
-  gui_item_add_sub_item((int)pvVar11, iVar15);
-  graph_link_nextprev((int)pvVar12,(int)pvVar13,0xd,pvVar170);
-  graph_link_nextprev((int)pvVar12,(int)pvVar13,0xe,pvVar170);
-  graph_link_nextprev((int)pvVar13,(int)pvVar12,0xd,pvVar170);
-  graph_link_nextprev((int)pvVar13,(int)pvVar12,0xe,pvVar170);
+  gui_item_add_sub_item((GuiItem *)pvVar11, iVar14);
+  gui_item_add_sub_item((GuiItem *)pvVar11, iVar15);
+  graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar13,0xd,pvVar170);
+  graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar13,0xe,pvVar170);
+  graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar12,0xd,pvVar170);
+  graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar12,0xe,pvVar170);
   pvVar12 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d0010,(void *)0x2c,(void *)0x138);
   iVar14 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d0011,(void *)0x20,(void *)0x138);
-  gui_item_add_sub_item((int)pvVar12, iVar14);
+  gui_item_add_sub_item((GuiItem *)pvVar12, iVar14);
   iVar14 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d0059,(void *)0x248,(void *)0x138);
-  gui_item_add_sub_item((int)pvVar12, iVar14);
+  gui_item_add_sub_item((GuiItem *)pvVar12, iVar14);
   pvVar13 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d0012,(void *)0x74,(void *)0x138);
   (((vtbl_entry*)(*(int *)((int)pvVar13 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar13 + 0xc) + 8) + (int)pvVar13,0);
@@ -441,9 +442,9 @@ void init_object_with_many_subobjects_103f21de(cls_10597c80 *param_1,uint32_t pa
             ((int)*(short *)(*(int *)((int)pvVar84 + 0xc) + 8) + (int)pvVar84,0);
   pvVar85 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d005b,(void *)0x2c,(void *)0x168);
   iVar14 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d005c,(void *)0x20,(void *)0x168);
-  gui_item_add_sub_item((int)pvVar85, iVar14);
+  gui_item_add_sub_item((GuiItem *)pvVar85, iVar14);
   iVar14 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d00a4,(void *)0x248,(void *)0x168);
-  gui_item_add_sub_item((int)pvVar85, iVar14);
+  gui_item_add_sub_item((GuiItem *)pvVar85, iVar14);
   pvVar86 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18d005d,(void *)0x74,(void *)0x168);
   (((vtbl_entry*)(*(int *)((int)pvVar86 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar86 + 0xc) + 8) + (int)pvVar86,0);
@@ -856,12 +857,12 @@ void init_object_with_many_subobjects_103f21de(cls_10597c80 *param_1,uint32_t pa
   iterate_and_remove_list_entry(pvVar167,pvVar164,pvVar169,pvVar171);
   iterate_and_remove_list_entry(pvVar167,pvVar165,pvVar169,pvVar171);
   iterate_and_remove_list_entry(pvVar167,pvVar166,pvVar169,pvVar171);
-  graph_link_nextprev((int)pvVar11,(int)pvVar12,0xf,pvVar171);
-  graph_link_nextprev((int)pvVar11,(int)pvVar85,0x10,pvVar171);
-  graph_link_nextprev((int)pvVar12,(int)pvVar85,0xf,pvVar171);
-  graph_link_nextprev((int)pvVar12,(int)pvVar11,0x10,pvVar171);
-  graph_link_nextprev((int)pvVar85,(int)pvVar11,0xf,pvVar171);
-  graph_link_nextprev((int)pvVar85,(int)pvVar12,0x10,pvVar171);
+  graph_link_nextprev((GuiItem *)pvVar11,(int)pvVar12,0xf,pvVar171);
+  graph_link_nextprev((GuiItem *)pvVar11,(int)pvVar85,0x10,pvVar171);
+  graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar85,0xf,pvVar171);
+  graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar11,0x10,pvVar171);
+  graph_link_nextprev((GuiItem *)pvVar85,(int)pvVar11,0xf,pvVar171);
+  graph_link_nextprev((GuiItem *)pvVar85,(int)pvVar12,0x10,pvVar171);
   set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar167));
   return;
 }

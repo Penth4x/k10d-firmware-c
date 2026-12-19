@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_leaf.h"
 #include "gui_numeric.h"
 
 /* @k10d gui_numeric_set_format @ 0x10495682
@@ -62,7 +63,7 @@ GuiNumeric *gui_numeric_new(GuiNumeric *self)
 {
   if ((self != (GuiNumeric *)0) ||
       (self = (GuiNumeric *)heap_alloc((void *)0x10), self != (GuiNumeric *)0)) {
-    gui_leaf_new((cls_105b49ec *)(void *)self);
+    gui_leaf_new(self);
     self->vtable = (const vtbl_entry *)GUI_VTABLE_NUMERIC;
   }
   return self;
@@ -79,7 +80,7 @@ void gui_numeric_delete(GuiNumeric *self, uint flags)
 {
   if (self != (GuiNumeric *)0) {
     self->vtable = (const vtbl_entry *)GUI_VTABLE_NUMERIC;
-    gui_leaf_delete((cls_105b49ec *)(void *)self, 0);
+    gui_leaf_delete(self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

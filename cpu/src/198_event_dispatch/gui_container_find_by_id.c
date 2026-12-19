@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 void gui_container_find_by_id(cls_105b4dac *raw_self, int id)
@@ -28,7 +29,7 @@ void gui_container_find_by_id(cls_105b4dac *raw_self, int id)
 
   result = gui_component_match_id((int)raw_self, id);
   if (result == 0) {
-    result = (int)gui_item_find_by_id((cls_105b48dc *)raw_self, id);
+    result = (int)gui_item_find_by_id((GuiItem *)(void *)(raw_self), id);
     if (result == 0) {
       child_ptr = (int *)self->children.begin;
       if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {

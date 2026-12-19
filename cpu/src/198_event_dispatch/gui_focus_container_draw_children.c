@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 void gui_focus_container_draw_children(cls_105b47b4 *raw_self, uint32_t flags, void *arg3, void *arg4)
@@ -44,5 +45,5 @@ void gui_focus_container_draw_children(cls_105b47b4 *raw_self, uint32_t flags, v
       vt[8].fn(*(uint32_t *)self->focused_item + (int)vt[8].adj);
     }
   }
-  gui_item_on_focus_blur((cls_105b48dc *)raw_self);
+  gui_item_on_focus_blur((GuiItem *)(void *)(raw_self));
 }

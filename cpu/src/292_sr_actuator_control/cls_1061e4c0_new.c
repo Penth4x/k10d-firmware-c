@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_leaf.h"
 
 cls_105b49ec * cls_1061e4c0_new(cls_1061e4c0 *param_1)
 
 {
   if ((param_1 != (cls_1061e4c0 *)0x0) ||
      (param_1 = (cls_1061e4c0 *)heap_alloc((void *)0x14), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
-    gui_leaf_new((cls_105b49ec *)param_1);
+    gui_leaf_new((GuiLeaf *)(void *)(param_1));
     ((cls_105b49ec *)param_1)->field_0xc = (uint32_t)&DAT_1061e4c0;
     ((cls_105b49ec *)param_1)->field_0x10 = 0;
   }

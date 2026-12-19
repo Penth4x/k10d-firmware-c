@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 
 void register_fourteen_subobjects(cls_10595f08 *param_1,uint32_t param_2,void *param_3,void *param_4)
@@ -51,7 +52,7 @@ void register_fourteen_subobjects(cls_10595f08 *param_1,uint32_t param_2,void *p
   pvVar9 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18a0009,(void *)0x80,(void *)0x198);
   pvVar10 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18a000c,(void *)0x38,(void *)0x18);
   iVar11 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18a000d,(void *)0x20,(void *)0x18);
-  gui_item_add_sub_item((int)pvVar10, iVar11);
+  gui_item_add_sub_item((GuiItem *)pvVar10, iVar11);
   pvVar12 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18a000e,(void *)0x1b8,(void *)0x18);
   pvVar13 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18a000f,(void *)0x200,(void *)0x18);
   pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18a0010,(void *)0x1a0,(void *)0x18);

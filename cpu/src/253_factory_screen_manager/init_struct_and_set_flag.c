@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 
 void init_struct_and_set_flag(int param_1,uint16_t param_2)
 
 {
-  gui_rect_set_color((cls_105b989c *)(param_1 + 0x20),param_2);
+  gui_rect_set_color((GuiRect *)(void *)((param_1 + 0x20)),param_2);
   *(uint8_t *)(param_1 + 9) = 1;
   return;
 }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_leaf.h"
 #include "gui_component.h"
 
 cls_105b49ec * gui_text_component_new(cls_105b46cc *raw_self)
@@ -18,7 +19,7 @@ cls_105b49ec * gui_text_component_new(cls_105b46cc *raw_self)
 
   if ((raw_self != (cls_105b46cc *)0x0) ||
       (raw_self = (cls_105b46cc *)heap_alloc((void *)0x18), (cls_105b49ec *)raw_self != (cls_105b49ec *)0x0)) {
-    gui_leaf_new((cls_105b49ec *)raw_self);
+    gui_leaf_new((GuiLeaf *)(void *)(raw_self));
     self = (GuiTextComponent *)(void *)raw_self;
     self->base.vtable = (const vtbl_entry *)GUI_VTABLE_TEXT;
     self->text_buf.data = (uint8_t *)heap_alloc_2(0x280);

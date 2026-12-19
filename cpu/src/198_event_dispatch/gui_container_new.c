@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 cls_105b48dc * gui_container_new(cls_105b44b4 *this_ptr)
@@ -18,7 +19,7 @@ cls_105b48dc * gui_container_new(cls_105b44b4 *this_ptr)
 
   if ((this_ptr != (cls_105b44b4 *)0x0) ||
       (this_ptr = (cls_105b44b4 *)heap_alloc((void *)0x68), (cls_105b48dc *)this_ptr != (cls_105b48dc *)0x0)) {
-    gui_item_new((cls_105b48dc *)this_ptr);
+    gui_item_new((GuiItem *)(void *)(this_ptr));
     self = (GuiContainer *)(void *)this_ptr;
     self->base.base.vtable = (const vtbl_entry *)GUI_VTABLE_CONTAINER;
     cls_105a5c2c_new((cls_105a5c2c *)&self->children, 0);

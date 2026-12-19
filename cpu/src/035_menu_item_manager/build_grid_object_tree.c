@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_decorator.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
 
@@ -392,10 +394,10 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   iVar2 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3000051,(void *)0x80,(void *)0xd8));
   gui_decorator_set_wrapped(pvVar16,uVar5);
   gui_decorator_set_wrapped(pvVar18,uVar17);
-  gui_item_add_sub_item((int)pvVar16, (void *)(iVar23));
-  gui_item_add_sub_item((int)pvVar16, (void *)(iVar2));
-  gui_item_add_sub_item((int)pvVar18, (void *)(iVar1));
-  gui_item_add_sub_item((int)pvVar18, (void *)(iVar25));
+  gui_item_add_sub_item((GuiItem *)pvVar16, (void *)(iVar23));
+  gui_item_add_sub_item((GuiItem *)pvVar16, (void *)(iVar2));
+  gui_item_add_sub_item((GuiItem *)pvVar18, (void *)(iVar1));
+  gui_item_add_sub_item((GuiItem *)pvVar18, (void *)(iVar25));
   pvVar19 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3000048,(void *)0x78,(void *)0xa0);
   puVar26 = (uint8_t *)0x78;
   pvVar21 = (void *)0xa0;
@@ -404,8 +406,8 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   iterate_and_remove_list_entry(pvVar19,pvVar20,puVar26,pvVar21);
   iterate_and_remove_list_entry(pvVar19,pvVar16,puVar26,pvVar21);
   iterate_and_remove_list_entry(pvVar19,pvVar18,puVar26,pvVar21);
-  graph_link_nextprev((int)pvVar16,(int)pvVar18,0xf,pvVar21);
-  graph_link_nextprev((int)pvVar18,(int)pvVar16,0x10,pvVar21);
+  graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar18,0xf,pvVar21);
+  graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar16,0x10,pvVar21);
   pvVar16 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3000052,(void *)0x20,(void *)0x198);
   pvVar18 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3000053,(void *)0x80,(void *)0x198);
   pvVar20 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3000054,(void *)0x1b8,(void *)0x198);
@@ -418,8 +420,8 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   if (0 < (int)param_1->field_0x5c) {
     do {
       iVar25 = *(int *)(puVar26 + -0x70);
-      gui_item_add_sub_item(*(int *)(puVar26 + -0xd0), (void *)(iVar25));
-      gui_item_add_sub_item(*(int *)(puVar26 + -0x80), (void *)(iVar25));
+      gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)(puVar26 + -0xd0)), (void *)(iVar25));
+      gui_item_add_sub_item((GuiItem *)(uintptr_t)(*(int *)(puVar26 + -0x80)), (void *)(iVar25));
       iVar23 = iVar23 + 1;
       puVar26 = puVar26 + 4;
     } while (iVar23 < (int)param_1->field_0x5c);
@@ -430,25 +432,25 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
     do {
       iVar25 = *(int *)(puVar26 + -0xd0);
       iVar23 = *(int *)(puVar26 + -0x80);
-      graph_link_nextprev(iVar25,iVar23,0x10,pvVar22);
-      graph_link_nextprev(iVar25,iVar23,0xf,pvVar22);
-      graph_link_nextprev(iVar25,iVar23,0xd,pvVar22);
-      graph_link_nextprev(iVar25,iVar23,0xe,pvVar22);
+      graph_link_nextprev((GuiItem *)(uintptr_t)(iVar25),iVar23,0x10,pvVar22);
+      graph_link_nextprev((GuiItem *)(uintptr_t)(iVar25),iVar23,0xf,pvVar22);
+      graph_link_nextprev((GuiItem *)(uintptr_t)(iVar25),iVar23,0xd,pvVar22);
+      graph_link_nextprev((GuiItem *)(uintptr_t)(iVar25),iVar23,0xe,pvVar22);
       iStack_180 = iStack_180 + 1;
       puVar26 = puVar26 + 4;
     } while (iStack_180 < (int)param_1->field_0x5c);
   }
-  graph_link_nextprev(_grid.aiStack_88[0],_grid.aiStack_d8[2],0xf,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[0],_grid.aiStack_d8[1],0xd,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[1],_grid.aiStack_d8[3],0xf,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[1],_grid.aiStack_d8[2],0xd,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[1],_grid.aiStack_d8[0],0xe,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[2],_grid.aiStack_d8[0],0x10,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[2],_grid.aiStack_d8[3],0xd,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[2],_grid.aiStack_d8[1],0xe,pvVar22);
-  graph_link_nextprev(_grid.aiStack_88[3],_grid.aiStack_d8[1],0x10,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[0]),_grid.aiStack_d8[2],0xf,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[0]),_grid.aiStack_d8[1],0xd,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[1]),_grid.aiStack_d8[3],0xf,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[1]),_grid.aiStack_d8[2],0xd,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[1]),_grid.aiStack_d8[0],0xe,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[2]),_grid.aiStack_d8[0],0x10,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[2]),_grid.aiStack_d8[3],0xd,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[2]),_grid.aiStack_d8[1],0xe,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[3]),_grid.aiStack_d8[1],0x10,pvVar22);
   pvVar4 = (void *)0xe;
-  graph_link_nextprev(_grid.aiStack_88[3],_grid.aiStack_d8[2],0xe,pvVar22);
+  graph_link_nextprev((GuiItem *)(uintptr_t)(_grid.aiStack_88[3]),_grid.aiStack_d8[2],0xe,pvVar22);
   iVar23 = 0;
   puVar26 = puVar24;
   if (0 < (int)param_1->field_0x5c) {

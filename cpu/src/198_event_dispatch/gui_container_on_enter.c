@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_component.h"
 
 void gui_container_on_enter(cls_105b44b4 *raw_self)
@@ -25,7 +26,7 @@ void gui_container_on_enter(cls_105b44b4 *raw_self)
   int vtbl_ptr;
 
   gui_container_draw_children(raw_self);
-  gui_item_on_focus_gain((cls_105b4ad4 *)raw_self);
+  gui_item_on_focus_gain((GuiItem *)(void *)(raw_self));
   focused = (int *)gui_container_find_default_focus((int)raw_self);
   self->focused_item = (GuiComponent **)focused;
   if ((focused != (int *)0x0) && (focused_obj = *focused, focused_obj != 0)) {

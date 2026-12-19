@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 
 int allocate_and_store_buffer(int param_1,int param_2,void *param_3,short param_4,short param_5)
@@ -21,6 +22,6 @@ int allocate_and_store_buffer(int param_1,int param_2,void *param_3,short param_
   
   iVar1 = (int)gui_factory_create_component(*(void **)(param_1 + 0x20),param_3,(char *)((param_4 + -1) * 0x18 + 0x20),
                        (char *)((param_5 + -1) * 0x18 + 0x18));
-  gui_item_add_sub_item(param_2, (void *)(iVar1));
+  gui_item_add_sub_item((GuiItem *)(uintptr_t)(param_2), (void *)(iVar1));
   return iVar1;
 }

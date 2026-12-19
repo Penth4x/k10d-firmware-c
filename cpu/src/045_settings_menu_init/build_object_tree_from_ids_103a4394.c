@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_box.h"
 #include "gui_factory.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -120,7 +121,7 @@ void build_object_tree_from_ids_103a4394(cls_10564c80 *param_1,uint32_t param_2,
   iterate_and_remove_list_entry(pvVar4,pvVar25,pvVar29,pvVar30);
   iterate_and_remove_list_entry(pvVar4,pvVar26,pvVar29,pvVar30);
   set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar4);
-  gui_box_set_fill_color(puVar8,0x40 + (uint32_t)param_1);
+  gui_box_set_fill_color((GuiBox *)(void *)(puVar8),0x40 + (uint32_t)param_1);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)
             ((int)pvVar5 + (int)*(short *)(*(int *)((int)pvVar5 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)((int)pvVar6 + 0xc)))[1].fn)

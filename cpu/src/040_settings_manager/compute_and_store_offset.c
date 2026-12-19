@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_factory.h"
 
 void compute_and_store_offset(int param_1,int param_2,void *param_3,short param_4,short param_5)
@@ -24,6 +25,6 @@ void compute_and_store_offset(int param_1,int param_2,void *param_3,short param_
   pVar1 = gui_factory_create_component((GuiComponentFactory *)(uint32_t)(*(uint32_t *)(param_1 + 0x20)),param_3,
                        (char *)((param_4 + -1) * 0x18 + 0x1a),
                        (char *)((param_5 + -1) * 0x18 + 0x12));
-  gui_item_add_sub_item(param_2, pVar1);
+  gui_item_add_sub_item((GuiItem *)(uintptr_t)(param_2), pVar1);
   return;
 }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect.h"
 
 cls_105d67fc * cls_105d67fc_new(cls_105d67fc *param_1)
 
@@ -18,7 +19,7 @@ cls_105d67fc * cls_105d67fc_new(cls_105d67fc *param_1)
   
   if ((param_1 != (cls_105d67fc *)0x0) ||
      (param_1 = (cls_105d67fc *)heap_alloc((void *)0x10), param_1 != (cls_105d67fc *)0x0)) {
-    gui_rect_new((cls_105b4bbc *)param_1);
+    gui_rect_new((GuiRect *)(void *)(param_1));
     param_1->field_0xc = (uint32_t)&DAT_105d67fc/*ROM*/;
     pvVar1 = (void *)cls_105d6afc_new(0);
     param_1->field_0x0 = (uint32_t)pvVar1;

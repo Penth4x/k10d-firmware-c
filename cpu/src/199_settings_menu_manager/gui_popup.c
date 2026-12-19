@@ -27,6 +27,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_item.h"
 #include "gui_popup.h"
 
 /* @k10d gui_popup_set_preview_pos @ 0x10494c12
@@ -116,7 +117,7 @@ void gui_popup_delete(GuiPopupWindow *self, uint flags)
 void gui_popup_open(GuiPopupWindow *self)
 {
   if (self->popup_open == '\0') {
-    gui_item_on_focus_gain((cls_105b4ad4 *)(void *)self);
+    gui_item_on_focus_gain(&self->base.base);
     gui_container_on_enter((cls_105b44b4 *)(void *)self);
     self->popup_open = 1;
   }
@@ -139,7 +140,7 @@ void gui_popup_close(GuiPopupWindow *self)
     gui_container_draw_children((cls_105b44b4 *)(void *)self);
     self->popup_open = 0;
   }
-  gui_item_on_focus_blur((cls_105b48dc *)(void *)self);
+  gui_item_on_focus_blur(&self->base.base);
   focused_ptr = (GuiComponent **)gui_container_find_default_focus((int)(uintptr_t)self);
   self->base.focused_item = focused_ptr;
   focused = *focused_ptr;
@@ -162,7 +163,7 @@ bool gui_popup_is_any_dirty(GuiPopupWindow *self)
   const vtbl_entry *vt;
   int dirty_check;
 
-  self_dirty = (gui_item_is_any_dirty((cls_105b48dc *)(void *)self) != 0);
+  self_dirty = (gui_item_is_any_dirty(&self->base.base) != 0);
   if (self->popup_open == '\0') {
     result = self_dirty;
     if ((gui_component_is_visible((uint32_t)(uintptr_t)self) != 0) && (self->has_preview != '\0')) {
@@ -187,7 +188,7 @@ bool gui_popup_is_any_dirty(GuiPopupWindow *self)
  * @end */
 void gui_popup_render_preview(GuiPopupWindow *self)
 {
-  gui_item_render((cls_105b48dc *)(void *)self);
+  gui_item_render(&self->base.base);
   if (((self->popup_open == '\0') &&
        (gui_component_is_visible((int)(uintptr_t)self) != 0)) &&
       (self->has_preview != '\0')) {
@@ -233,7 +234,7 @@ void gui_popup_render_overlay(GuiPopupWindow *self, uint32_t arg2,
   if (self->popup_open != '\0') {
     sram_block = get_or_init_sram_block_10409fec();
     empty_stub_1040a01e(sram_block, self->base.base.base.component_id);
-    gui_item_render((cls_105b48dc *)(void *)self);
+    gui_item_render(&self->base.base);
     gui_popup_clear_osd_region(self, (void *)arg2, (void *)arg3, (void *)arg4);
     gui_container_on_exit((cls_105b44b4 *)(void *)self);
     sram_block = get_or_init_sram_block_10409fec();
@@ -253,7 +254,7 @@ int gui_popup_handle_nav_key(GuiPopupWindow *self, uint32_t key_code)
 {
   int result;
 
-  result = gui_item_find_next_link((int)(uintptr_t)self, (int)key_code);
+  result = gui_item_find_next_link(&self->base.base, (int)key_code);
   if (result != 0) {
     self->pending_key = key_code;
     gui_popup_notify_listener(self);
