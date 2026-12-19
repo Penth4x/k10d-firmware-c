@@ -48,11 +48,11 @@ uint32_t dispatch_event_by_code_000d6552(uint32_t param_1)
     FUN_000d5b38(0x66);
     break;
   case 0x67:
-    build_variable_length_buffer();
+    lens_eeprom_cmd_0x67_read();
     FUN_000d5b38(0x67);
     break;
   case 0x68:
-    FUN_000d68fc();
+    lens_eeprom_cmd_0x68_write();
     FUN_000d5b38(0x68);
     break;
   default:
