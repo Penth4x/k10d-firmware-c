@@ -44,11 +44,11 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
   if (cVar3 != '\0') {
     trigger_sr_cal_transfer_104867c0((int)param_1);
     if (uVar5 == 2) {
-      build_and_send_16_byte_command((int)(*param_1),(void *)(0x105d6e3c/*ROM*/));
-      compare_two_read_buffers((int)(*param_1),(void *)(0x105d6e4c/*ROM*/));
+      eeprom_svc_save_lens_csv((int)(*param_1),(void *)(0x105d6e3c/*ROM*/));
+      eeprom_svc_load_verify_lens_csv((int)(*param_1),(void *)(0x105d6e4c/*ROM*/));
     }
     else if (uVar5 == 3) {
-      build_and_send_16_byte_command((int)(*param_1),(void *)(0x105d6e5c/*ROM*/));
+      eeprom_svc_save_lens_csv((int)(*param_1),(void *)(0x105d6e5c/*ROM*/));
     }
     else if (uVar5 == 5) {
       pvVar2 = (void *)(uintptr_t)get_cached_high_nibble();

@@ -80,7 +80,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                       call_virtual_slot_two_with_one_1046d7d0(*param_1,cVar5 == '\x01');
                     }
                     if (param_2[0xe] != '\0') {
-                      init_card_service_params(*param_1);
+                      eeprom_svc_clear_iccd_pint(*param_1);
                     }
                     if (cVar5 != '\0' ||
                         (cVar4 != '\0' || (cVar3 != '\0' || (cVar2 != '\0' || cVar1 != '\0')))) {
@@ -209,7 +209,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32c4/*ROM*/,pvVar6,puVar10);
             pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
             format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b32d0/*ROM*/,pvVar6,puVar10);
-            iVar7 = write_data_to_cf_card(*param_1,frame_.auStack_5c);
+            iVar7 = rom_dump_main_flash_to_sd(*param_1,frame_.auStack_5c);
             if (iVar7 == 0) {
               format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32e4/*ROM*/,pvVar6,puVar10);
             }
@@ -237,7 +237,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
           format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3290/*ROM*/,pvVar6,puVar10);
           pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
           format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b329c/*ROM*/,pvVar6,puVar10);
-          iVar7 = read_card_data_in_chunks(*param_1,frame_.auStack_5c);
+          iVar7 = rom_dump_companion_to_sd(*param_1,frame_.auStack_5c);
           if (iVar7 == 0) {
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32b0/*ROM*/,pvVar6,puVar10);
           }
@@ -264,13 +264,13 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
         format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3244/*ROM*/,pvVar6,puVar10);
         pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
         format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3250/*ROM*/,pvVar6,puVar10);
-        iVar7 = write_card_data_in_chunks(*param_1,&DAT_105b3260/*ROM*/);
+        iVar7 = eeprom_svc_save_body_csv(*param_1,&DAT_105b3260/*ROM*/);
         if (iVar7 == 0) {
           format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b327c/*ROM*/,pvVar6,puVar10);
         }
         else {
           pvVar6 = (void *)0x0;
-          iVar7 = verify_card_data_integrity(*param_1,(int)frame_.auStack_5c,0);
+          iVar7 = eeprom_svc_load_verify_body_csv(*param_1,(int)frame_.auStack_5c,0);
           if (iVar7 == 0) {
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3270/*ROM*/,pvVar6,puVar10);
           }
@@ -290,7 +290,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
       format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3214/*ROM*/,param_3,param_4);
       pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
       format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3220/*ROM*/,pvVar6,param_4);
-      iVar7 = write_card_data_in_chunks(*param_1,frame_.auStack_5c);
+      iVar7 = eeprom_svc_save_body_csv(*param_1,frame_.auStack_5c);
       if (iVar7 == 0) {
         format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3230/*ROM*/,pvVar6,param_4);
       }

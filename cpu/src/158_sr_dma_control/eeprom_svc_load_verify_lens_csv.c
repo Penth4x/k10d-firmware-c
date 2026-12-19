@@ -19,7 +19,7 @@
 /* WARNING: Instruction at (ram,0x1046e9d6) overlaps instruction at (ram,0x1046e9d4)
     */
 
-bool compare_two_read_buffers(int param_1,void *param_2)
+bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
 
 {
   int iVar1;
@@ -75,7 +75,7 @@ bool compare_two_read_buffers(int param_1,void *param_2)
       _cfg_38.iStack_30 = iVar1;
       call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,1);
       puVar5 = puVar2;
-      bVar4 = parse_quoted_token_stream(param_1,iVar1,0x800,(int)puVar2);
+      bVar4 = eeprom_svc_parse_csv_hex(param_1,iVar1,0x800,(int)puVar2);
       if (bVar4) {
         _cfg_38.uStack_38 = 0;
         _cfg_38.uStack_34 = 0x800;

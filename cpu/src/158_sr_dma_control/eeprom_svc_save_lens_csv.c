@@ -18,7 +18,7 @@
 /* WARNING: Instruction at (ram,0x1046e4f2) overlaps instruction at (ram,0x1046e4f0)
     */
 
-int build_and_send_16_byte_command(int param_1,void *param_2)
+int eeprom_svc_save_lens_csv(int param_1,void *param_2)
 
 {
   struct {

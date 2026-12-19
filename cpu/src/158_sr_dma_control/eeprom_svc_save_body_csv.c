@@ -20,7 +20,7 @@
 /* WARNING: Instruction at (ram,0x1046daf4) overlaps instruction at (ram,0x1046daf2)
     */
 
-int write_card_data_in_chunks(int param_1,void *param_2)
+int eeprom_svc_save_body_csv(int param_1,void *param_2)
 
 {
   struct {
@@ -88,7 +88,7 @@ int write_card_data_in_chunks(int param_1,void *param_2)
   puVar8 = &_cfg_18.uStack_c;
   iStack_20 = (((vtbl_entry*)(*piVar3))[5].fn)((int)((vtbl_entry*)(*piVar3))[5].adj + (int)piVar3,param_2,0,puVar8);
   if (iStack_20 != 0) {
-    iVar6 = map_index_to_bitmask(param_1);
+    iVar6 = eeprom_svc_size_code_to_bytes(param_1);
     if ((iVar6 < 1) || (0x800 < iVar6)) {
       iStack_20 = 0;
     }

@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int read_card_data_in_chunks(int param_1,void *param_2)
+int rom_dump_companion_to_sd(int param_1,void *param_2)
 
 {
   int iVar1;

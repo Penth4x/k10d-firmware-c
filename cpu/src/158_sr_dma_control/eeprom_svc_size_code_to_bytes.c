@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t map_index_to_bitmask(int param_1)
+uint32_t eeprom_svc_size_code_to_bytes(int param_1)
 
 {
   uint32_t uVar1;

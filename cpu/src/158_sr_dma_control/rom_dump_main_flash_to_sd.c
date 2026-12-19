@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int write_data_to_cf_card(uint32_t param_1,void *param_2)
+int rom_dump_main_flash_to_sd(uint32_t param_1,void *param_2)
 
 {
   int iVar1;

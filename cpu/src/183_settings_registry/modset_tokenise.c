@@ -109,7 +109,7 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
       _cfg_48.uStack_13 = _cfg_48.uStack_27;
       _cfg_48.uStack_12 = _cfg_48.uStack_27;
       _cfg_48.uStack_11 = _cfg_48.uStack_27;
-      while (iVar7 = copy_line_until_crlf(*param_1,pcStack_5c,(int *)&_cfg_48.auStack_10[0],pcVar4), iVar7 != 0) {
+      while (iVar7 = eeprom_svc_read_line(*param_1,pcStack_5c,(int *)&_cfg_48.auStack_10[0],pcVar4), iVar7 != 0) {
         iVar7 = 0;
         cVar1 = *pcVar4;
         while (cVar1 != '\0') {

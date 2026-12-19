@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t copy_line_until_crlf(uint32_t param_1,char *param_2,int *param_3,void *param_4)
+uint32_t eeprom_svc_read_line(uint32_t param_1,char *param_2,int *param_3,void *param_4)
 
 {
   int iVar1;

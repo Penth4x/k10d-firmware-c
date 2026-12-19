@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_flag_at_offset_0x14(int param_1)
+bool eeprom_svc_check_body_integrity(int param_1)
 
 {
   int iVar1;

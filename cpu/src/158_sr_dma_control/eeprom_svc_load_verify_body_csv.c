@@ -21,7 +21,7 @@
 /* WARNING: Instruction at (ram,0x1046e0fa) overlaps instruction at (ram,0x1046e0f8)
     */
 
-int verify_card_data_integrity(int param_1,int param_2,int param_3)
+int eeprom_svc_load_verify_body_csv(int param_1,int param_2,int param_3)
 
 {
   byte bVar1;
@@ -81,7 +81,7 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
                             ((int)((vtbl_entry*)(*piVar11))[7].adj + (int)piVar11,_cfg_38.uStack_c,puVar5,
                              _cfg_38.cStack_2c.field_0x10);
       (((vtbl_entry*)(*piVar11))[6].fn)((int)((vtbl_entry*)(*piVar11))[6].adj + (int)piVar11,_cfg_38.uStack_c);
-      pvVar6 = (void *)map_index_to_bitmask(param_1);
+      pvVar6 = (void *)eeprom_svc_size_code_to_bytes(param_1);
       if (((uStack_9c != 0) && (0 < (int)pvVar6)) && ((int)pvVar6 < 0x801)) {
         reset_subobject_at_offset_0x2c_104706a0(param_1);
         puVar5[_cfg_38.cStack_2c.field_0x10] = 0;
@@ -92,7 +92,7 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
         _cfg_38.iStack_30 = iVar4;
         call_subroutine_and_flag_on_error(param_1,&_cfg_38.uStack_38,0);
         puVar9 = puVar5;
-        bVar8 = parse_quoted_token_stream(param_1,iVar4,(int)pvVar6,(int)puVar5);
+        bVar8 = eeprom_svc_parse_csv_hex(param_1,iVar4,(int)pvVar6,(int)puVar5);
         uStack_9c = (uint)bVar8;
         if (uStack_9c == 0) {
           if (param_3 != 0) {

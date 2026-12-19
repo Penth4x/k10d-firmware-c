@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_card_service_params(int param_1)
+void eeprom_svc_clear_iccd_pint(int param_1)
 
 {
   uint16_t *puVar1_h;
