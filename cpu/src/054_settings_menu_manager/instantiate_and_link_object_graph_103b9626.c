@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_popup.h"
 
 void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t param_2,void *param_3,void *param_4)
 

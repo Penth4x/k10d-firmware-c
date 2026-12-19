@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
 
@@ -27,9 +28,9 @@ void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
   
   uVar2 = menu_item_register(*param_1,0x18c0059);
   psVar3 = (short *)((int)param_1 + 0x2a);
-  gui_numeric_set_format((int *)(uVar2),(uint16_t *)(psVar3),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(psVar3),(uint8_t)(2),(uint8_t)(0));
   uVar2 = menu_item_register(*param_1,0x18c005e);
-  gui_numeric_set_format((int *)(uVar2),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
   uVar1 = *(ushort *)((int)param_1 + 0x2a);
   if (uVar1 == 0) {
     auStack_c[0] = 0xc;
@@ -44,8 +45,8 @@ void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
     uVar2 = menu_item_register(*param_1,0x18c0054);
     psVar3 = &auStack_c[1];
   }
-  gui_numeric_set_format((int *)(uVar2),(uint16_t *)(psVar3),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(psVar3),(uint8_t)(2),(uint8_t)(0));
   uVar2 = menu_item_register(*param_1,0x18c005e);
-  gui_numeric_set_format((int *)(uVar2),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -109,7 +110,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   param_1->field_0xa0 = 4;
   param_1->field_0xa4 = 4;
   param_1->field_0xa8 = 0x10;
-  gui_factory_register_info_table((char*)(param_1) ->field_0x24,(uint *)0x1055e1b8/*ROM*/,param_3,param_4);
+  gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x1055e1b8/*ROM*/,param_3,param_4);
   pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x30d0000,(void *)(0),(void *)(0));
   pvVar3 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x30d0001,(void *)(0),(void *)(0));
   iVar16 = 0;

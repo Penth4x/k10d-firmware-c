@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_2,void *param_3,void *alloc_height)
 
@@ -59,7 +60,7 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   uint32_t vtbl_out [2];
   uint32_t pair_buf [5];
   
-  gui_factory_register_info_table((char*)(mgr) ->field_0x24,(uint *)0x10560260/*ROM*/,param_3,alloc_height);
+  gui_factory_register_info_table((GuiComponentFactory *)(mgr) ->field_0x24,(uint *)0x10560260/*ROM*/,param_3,alloc_height);
   base_obj = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110000,(void *)(0),(void *)(0));
   template_obj = (void *)gui_factory_create_component((int *)(mgr->field_0x24),(void *)0x3110001,(void *)(0),(void *)(0));
   (((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].fn)

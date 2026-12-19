@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserved, void *range_lo, void *range_hi)
 
@@ -111,7 +112,7 @@ void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserv
   uint8_t *cfg_pair_lo;
   uint8_t *cfg_pair_hi;
 
-  gui_factory_register_info_table((char *)parent->field_0x24, (uint *)0x1055fb58, range_lo, range_hi);
+  gui_factory_register_info_table((GuiComponentFactory *)parent->field_0x24, (uint *)0x1055fb58, range_lo, range_hi);
 
   child_0  = gui_factory_create_component((int *)parent->field_0x24, (void *)0x3100000, (void *)0x0,   (void *)0x0);
   child_1  = gui_factory_create_component((int *)parent->field_0x24, (void *)0x3100001, (void *)0x20,  (void *)0x10);

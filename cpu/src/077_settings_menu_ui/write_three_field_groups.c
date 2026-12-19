@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void write_three_field_groups(cls_1059639c *_self_p1)
 
@@ -27,24 +28,24 @@ void write_three_field_groups(cls_1059639c *_self_p1)
   
   uVar1 = menu_item_register(*param_1,0x18c0022);
   piVar4 = param_1 + 9;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c0027);
   piVar3 = param_1 + 10;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c002c);
   iVar2 = (int)param_1 + 0x26;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c003f);
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c003a);
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c0035);
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c004c);
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(piVar4),(uint8_t)(4),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c0048);
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(piVar3),(uint8_t)(2),(uint8_t)(0));
   uVar1 = menu_item_register(*param_1,0x18c004a);
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(iVar2),(uint8_t)(2),(uint8_t)(0));
   return;
 }

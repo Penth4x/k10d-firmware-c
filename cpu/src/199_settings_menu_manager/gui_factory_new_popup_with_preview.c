@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_popup.h"
 
 int gui_factory_new_popup_with_preview(void *desc, void *rect_src, uint32_t flags, void *preview_src)
 {
@@ -31,7 +32,7 @@ int gui_factory_new_popup_with_preview(void *desc, void *rect_src, uint32_t flag
     *(uint32_t *)((int)_frm.auStack_20 + copy_idx + 0xc) = *(uint32_t *)(next_idx + (int)preview_src);
     copy_idx = next_idx;
   } while (copy_idx != 0);
-  popup_ret = gui_popup_new((cls_105b4dac *)0x0, _frm.auStack_20, (uint8_t)flags, _frm.auStack_20 + 4);
+  popup_ret = (int)(uintptr_t)gui_popup_new((GuiPopupWindow *)0x0, _frm.auStack_20, (uint8_t)flags, _frm.auStack_20 + 4);
   free_heap_block_if_flagged_1045bc54(_frm.auStack_20 + 4, 2);
   destroy_text_widget(_frm.auStack_20, 2);
   return popup_ret;

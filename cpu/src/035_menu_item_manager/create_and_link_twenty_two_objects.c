@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_param_2, void *init_ctx, void *init_flags)
 
@@ -47,7 +48,7 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
   void *link_flag;
   void *link_target;
 
-  gui_factory_register_info_table((char *)menu_mgr->field_0x24, (uint *)0x10560594, init_ctx, init_flags);
+  gui_factory_register_info_table((GuiComponentFactory *)menu_mgr->field_0x24, (uint *)0x10560594, init_ctx, init_flags);
 
   obj_0x3130000 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130000, (void *)0, (void *)0);
   obj_0x3130001 = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x3130001, (void *)0, (void *)0);

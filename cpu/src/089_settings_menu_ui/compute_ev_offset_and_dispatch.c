@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
 
@@ -85,10 +86,10 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     (((vtbl_entry*)(iVar13))[2].fn)(iVar6 + sVar1,uVar7);
     free_heap_block_if_flagged_1045bc54(frame_.auStack_14,2);
     uVar7 = menu_item_register(*param_1,0x18f006a);
-    gui_numeric_set_format((int *)(uVar7),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
     uVar7 = menu_item_register(*param_1,0x18f006b);
     pvVar12 = (void *)0x0;
-    gui_numeric_set_format((int *)(uVar7),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
     iVar6 = menu_item_register(*param_1,0x18f006a);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     iVar6 = menu_item_register(*param_1,0x18f006c);
@@ -135,7 +136,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     if (uVar2 == 0) {
       frame_.sStack_a = 0xc;
       uVar7 = menu_item_register(*param_1,0x18f006a);
-      gui_numeric_set_format((int *)(uVar7),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
       iVar6 = menu_item_register(*param_1,0x18f006e);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
       iVar6 = menu_item_register(*param_1,0x18f006d);
@@ -143,7 +144,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     }
     else if (uVar2 < 0xc) {
       uVar7 = menu_item_register(*param_1,0x18f006a);
-      gui_numeric_set_format((int *)(uVar7),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
       iVar6 = menu_item_register(*param_1,0x18f006e);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
       iVar6 = menu_item_register(*param_1,0x18f006d);
@@ -151,7 +152,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     }
     else if (uVar2 == 0xc) {
       uVar7 = menu_item_register(*param_1,0x18f006a);
-      gui_numeric_set_format((int *)(uVar7),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)((int)param_1 + 0x26),(uint8_t)(2),(uint8_t)(0));
       iVar6 = menu_item_register(*param_1,0x18f006d);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
       iVar6 = menu_item_register(*param_1,0x18f006e);
@@ -160,7 +161,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     else {
       frame_.sStack_a = uVar2 - 0xc;
       uVar7 = menu_item_register(*param_1,0x18f006a);
-      gui_numeric_set_format((int *)(uVar7),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
+      gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)(&frame_.sStack_a),(uint8_t)(2),(uint8_t)(0));
       iVar6 = menu_item_register(*param_1,0x18f006d);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
       iVar6 = menu_item_register(*param_1,0x18f006e);
@@ -172,7 +173,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     uVar7 = menu_item_register(*param_1,0x18f006b);
     pvVar12 = (void *)0x0;
-    gui_numeric_set_format((int *)(uVar7),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)(param_1 + 10),(uint8_t)(2),(uint8_t)(0));
     iVar6 = menu_item_register(*param_1,0x18f006b);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
   }
@@ -216,7 +217,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
   format_string_to_buffer_10545140(frame_.abStack_19,pcVar11,(char *)(uint)*(ushort *)((int)param_1 + 0x2a),pvVar12);
   glyph_draw(pvVar9,frame_.abStack_19);
   uVar7 = menu_item_register(*param_1,0x18f0070);
-  gui_numeric_set_format((int *)(uVar7),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
   menu_item_register(*param_1,0x18f006a);
   iVar6 = menu_item_register(*param_1,0x18f006f);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);

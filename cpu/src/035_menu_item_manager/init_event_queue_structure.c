@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2,
                                 void *factory_arg_c, void *factory_arg_d)
@@ -44,7 +45,7 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   void *arg_size_0x50;
   void *arg_size_0x150;
 
-  gui_factory_register_info_table((char *)queue_obj->field_0x24,
+  gui_factory_register_info_table((GuiComponentFactory *)queue_obj->field_0x24,
                                (uint *)0x1056088c, factory_arg_c, factory_arg_d);
 
   evt_root   = gui_factory_create_component((int *)queue_obj->field_0x24, (void *)0x3150000, (void *)0, (void *)0);

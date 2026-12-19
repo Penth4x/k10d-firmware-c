@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 /* WARNING: Instruction at (ram,0x1037ff6a) overlaps instruction at (ram,0x1037ff68)
     */
@@ -95,7 +96,7 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   *(uint32_t *)&param_1->field_0x3c = 0xc0;
   param_1->field_0x48 = 0x80;
   param_1->field_0x4c = 0x60;
-  gui_factory_register_info_table((char*)(param_1) ->field_0x24,(uint *)0x1055d920/*ROM*/,param_3,param_4);
+  gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x1055d920/*ROM*/,param_3,param_4);
   pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3080000,(void *)(0),(void *)(0));
   pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3080001,(void *)(0),(void *)(0));
   iVar11 = 0;

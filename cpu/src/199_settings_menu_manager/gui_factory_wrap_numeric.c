@@ -8,13 +8,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 #include "gui_component.h"
 
 int gui_factory_wrap_numeric(void *unused_desc, uint32_t drawable_ptr)
 {
   int numeric_obj;
 
-  numeric_obj = (uintptr_t)(gui_numeric_new((cls_105b4ff0 *)0x0));
+  numeric_obj = (uintptr_t)(gui_numeric_new((GuiNumeric *)0x0));
   gui_comp_vcall2((GuiComponent *)(void *)numeric_obj, 16, (int)drawable_ptr, 0);
   return numeric_obj;
 }

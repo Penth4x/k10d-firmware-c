@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -50,7 +51,7 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   void *pvVar30;
   void *pvVar31;
   
-  gui_factory_register_info_table((char*)(param_1) ->field_0x24,(uint *)0x1055d6c8/*ROM*/,param_3,param_4);
+  gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x1055d6c8/*ROM*/,param_3,param_4);
   pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070000,(void *)(0),(void *)(0));
   pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070001,(void *)(0),(void *)(0));
   pvVar3 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3070002,(void *)0x20,(void *)0x18);

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 /* WARNING: Instruction at (ram,0x1042478e) overlaps instruction at (ram,0x1042478c)
     */
@@ -53,7 +54,7 @@ LAB_10424520:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be0007);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x20;
-    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 == 0x1be000a) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -77,7 +78,7 @@ LAB_10424582:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be000c);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x24;
-    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 == 0x1be000f) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -101,7 +102,7 @@ LAB_104245e4:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be0011);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x28;
-    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 == 0x1be0014) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -125,7 +126,7 @@ LAB_10424646:
     }
     uVar2 = menu_item_register((int)param_1->field_0x0,0x1be0016);
     uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x2c;
-    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   }
   if (param_1->field_0x18 != 0x1be0019) goto LAB_104246d4;
   if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -149,7 +150,7 @@ LAB_104246a8:
   }
   uVar2 = menu_item_register((int)param_1->field_0x0,0x1be001b);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x30;
-  gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
 LAB_104246d4:
   pcVar3 = param_1;
   if (*(int *)&param_1->field_0x14 == 0x11) {

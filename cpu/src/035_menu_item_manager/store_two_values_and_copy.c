@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void store_two_values_and_copy(int param_1,uint16_t param_2,uint16_t param_3)
 

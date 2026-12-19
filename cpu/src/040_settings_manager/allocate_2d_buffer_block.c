@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_popup.h"
 
 int allocate_2d_buffer_block(int param_1,int param_2,void *param_3,int param_4,int param_5)
 

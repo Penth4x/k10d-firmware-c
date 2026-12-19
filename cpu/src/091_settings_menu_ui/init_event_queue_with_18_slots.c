@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -40,7 +41,7 @@ void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void 
   uint8_t *puVar20;
   uint8_t *puVar21;
   
-  gui_factory_register_info_table((char*)(param_1) ->field_0x24,(uint *)0x10599850/*ROM*/,param_3,param_4);
+  gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x10599850/*ROM*/,param_3,param_4);
   pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3190000,(void *)(0),(void *)(0));
   pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3190001,(void *)0x20,(void *)0x48);
   pvVar3 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3190002,(void *)0x20,(void *)0x18);

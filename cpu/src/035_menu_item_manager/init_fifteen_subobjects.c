@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, void *match_lo, void *match_hi)
 
@@ -38,7 +39,7 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
   void *match_table;
   void *match_table_size;
 
-  gui_factory_register_info_table((char *)menu_mgr->field_0x24, (uint *)0x1055f964 /* ROM */, match_lo, match_hi);
+  gui_factory_register_info_table((GuiComponentFactory *)menu_mgr->field_0x24, (uint *)0x1055f964 /* ROM */, match_lo, match_hi);
 
   subobj_0  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0000, (void *)0,     (void *)0);
   subobj_1  = gui_factory_create_component((int *)menu_mgr->field_0x24, (void *)0x30e0001, (void *)0,     (void *)0);

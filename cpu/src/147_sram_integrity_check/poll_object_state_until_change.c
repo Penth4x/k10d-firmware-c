@@ -42,7 +42,7 @@ int poll_object_state_until_change(void *param_1,int param_2)
       iVar1 = poll_and_process_char_event(param_1);
     } while (iVar1 == 0);
     iVar2 = (int)param_1 + 0x210;
-    iVar1 = call_helper_with_byte_and_ptr_104675b8(iVar2);
+    iVar1 = cpucom_ring_test_cancel_key(iVar2);
     if (iVar1 != 0) break;
     iVar1 = call_helper_with_byte_and_ptr_104675a2(iVar2);
     if (iVar1 != 0) goto LAB_1046884e;

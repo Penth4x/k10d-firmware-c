@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void build_two_menu_lists(cls_105590b8 *menu_mgr, int entry_count)
 
@@ -23,7 +24,7 @@ void build_two_menu_lists(cls_105590b8 *menu_mgr, int entry_count)
   menu_mgr->field_0x30 = entry_count;
 
   sub_obj = menu_item_register((int)menu_mgr,0x30d0098);
-  gui_numeric_set_format((int *)sub_obj,
+  gui_numeric_set_format((GuiNumeric *)sub_obj,
                   (uint16_t *)((uint8_t *)&menu_mgr->field_0x34 + entry_count * 2),
                   (uint8_t)3, (uint8_t)0);
   /* vtable slot 1 dispatch; this-adjustment is a sign-extended 16-bit offset */
@@ -35,7 +36,7 @@ void build_two_menu_lists(cls_105590b8 *menu_mgr, int entry_count)
       sub_obj + *(short *)(*(int *)(sub_obj + 0xc) + 8), 1);
 
   sub_obj = menu_item_register((int)menu_mgr,0x30d009a);
-  gui_numeric_set_format((int *)sub_obj,
+  gui_numeric_set_format((GuiNumeric *)sub_obj,
                   (uint16_t *)((uint8_t *)&menu_mgr->field_0x54 + entry_count * 2),
                   (uint8_t)4, (uint8_t)0);
   ((vtbl_entry *)(*(int *)(sub_obj + 0xc)))[1].fn(

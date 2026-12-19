@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void *match_key, void *match_val)
 
@@ -34,7 +35,7 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
   void *link_size_lo;
   void *link_size_hi;
 
-  gui_factory_register_info_table((char *)queue_ctx->field_0x24, (uint *)0x10560774, match_key, match_val);
+  gui_factory_register_info_table((GuiComponentFactory *)queue_ctx->field_0x24, (uint *)0x10560774, match_key, match_val);
 
   parent_node = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140000, (void *)0, (void *)0);
   child_0x3140001 = gui_factory_create_component((int *)queue_ctx->field_0x24, (void *)0x3140001, (void *)0x20, (void *)0x18);

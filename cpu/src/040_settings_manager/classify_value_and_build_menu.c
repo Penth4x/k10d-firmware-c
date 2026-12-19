@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void classify_value_and_build_menu(void *param_1,int *param_2,ushort *param_3,uint32_t param_4,uint8_t param_5,
                  char param_6)
@@ -30,6 +31,6 @@ void classify_value_and_build_menu(void *param_1,int *param_2,ushort *param_3,ui
       }
     }
   }
-  gui_numeric_set_format(param_2,param_3,param_4,param_5);
+  gui_numeric_set_format((GuiNumeric *)param_2,param_3,param_4,param_5);
   return;
 }

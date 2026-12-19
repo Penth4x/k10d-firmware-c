@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 /* WARNING: Instruction at (ram,0x10423b18) overlaps instruction at (ram,0x10423b16)
     */
@@ -89,7 +90,7 @@ LAB_10423ad8:
   }
   uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf0009);
   frame_.uStack_a = (ushort)(byte)param_1->field_0x20;
-  gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(1),(uint8_t)(0));
 LAB_10423b02:
   if (param_1->field_0x18 == 0x1bf000c) {
     if (*(int *)&param_1->field_0x14 == 0xd) {
@@ -126,7 +127,7 @@ LAB_10423b02:
     }
     iVar8 = 0;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1bf000e);
-    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(3),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&frame_.uStack_a),(uint8_t)(3),(uint8_t)(1));
     iVar6 = 0;
     do {
       if ((int)*(short *)(iVar6 + 0x1059dcf0/*ROM*/) == *(int *)&param_1->field_0x24) {

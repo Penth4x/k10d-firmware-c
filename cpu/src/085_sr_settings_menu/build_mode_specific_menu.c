@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 /* WARNING: Instruction at (ram,0x103ee91e) overlaps instruction at (ram,0x103ee91c)
     */
@@ -156,12 +157,12 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     }
     frame_.auStack_c[1] = frame_.auStack_c[0] / 10;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1910013);
-    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1910013);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     frame_.auStack_c[1] = frame_.auStack_c[0] % 10;
     uVar5 = menu_item_register((int)param_1->field_0x0,0x1910014);
-    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&frame_.auStack_c[1]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1910014);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     frame_.auStack_e0[9] = 0x1910018;
@@ -338,7 +339,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     uVar5 = get_setting_by_index((int)param_1,0x50);
     frame_.auStack_c[0] = (ushort)uVar5;
     uVar9 = menu_item_register((int)param_1->field_0x0,0x191004a);
-    gui_numeric_set_format((int *)(uVar9),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar9),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x191004a);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     iVar3 = setting_get(param_1->field_0x8,0xb2);
@@ -354,12 +355,12 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     uVar11 = (ushort)(iVar3 / 10);
     frame_.auStack_c[0] = uVar11;
     uVar4 = menu_item_register((int)param_1->field_0x0,0x1910048);
-    gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar13 = menu_item_register((int)param_1->field_0x0,0x1910048);
     (((vtbl_entry*)(*(int *)(iVar13 + 0xc)))[1].fn)(iVar13 + *(short *)(*(int *)(iVar13 + 0xc) + 8),1);
     frame_.auStack_c[0] = (short)iVar3 + uVar11 * -10;
     uVar4 = menu_item_register((int)param_1->field_0x0,0x1910049);
-    gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar4),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x1910049);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     build_menu_items_for_mode_103efe12(param_1);

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void register_two_menu_items_103896ba(int param_1,uint16_t param_2,uint16_t param_3)
 

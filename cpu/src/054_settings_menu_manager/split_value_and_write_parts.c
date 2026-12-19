@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void split_value_and_write_parts(cls_10594e70 *_self_p1,uint8_t param_2,uint32_t param_3)
 
@@ -65,17 +66,17 @@ void split_value_and_write_parts(cls_10594e70 *_self_p1,uint8_t param_2,uint32_t
     iVar3 = menu_item_register(*param_1,0x1010082);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
     uVar5 = menu_item_register(*param_1,0x1010083);
-    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(1));
     iVar3 = menu_item_register(*param_1,0x1010083);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }
   else {
     uVar5 = menu_item_register(*param_1,0x1010082);
-    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register(*param_1,0x1010082);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
     uVar5 = menu_item_register(*param_1,0x1010083);
-    gui_numeric_set_format((int *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
+    gui_numeric_set_format((GuiNumeric *)(uVar5),(uint16_t *)(&auStack_c[1]),(uint8_t)(4),(uint8_t)(0));
     iVar3 = menu_item_register(*param_1,0x1010083);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   }

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 void update_two_values_with_digit_count(int *param_1)
 
@@ -49,7 +50,7 @@ void update_two_values_with_digit_count(int *param_1)
     else if (uStack_a < 10) {
       uVar2 = 1;
     }
-    gui_numeric_set_format((int *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(uVar2),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar4),(uint16_t *)(&uStack_a),(uint8_t)(uVar2),(uint8_t)(1));
     iVar1 = menu_item_register(*param_1,0x1840012);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }
@@ -70,7 +71,7 @@ void update_two_values_with_digit_count(int *param_1)
       uVar4 = 1;
     }
     uVar2 = menu_item_register(*param_1,0x1840014);
-    gui_numeric_set_format((int *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(uVar4),(uint8_t)(1));
+    gui_numeric_set_format((GuiNumeric *)(uVar2),(uint16_t *)(&uStack_a),(uint8_t)(uVar4),(uint8_t)(1));
     iVar1 = menu_item_register(*param_1,0x1840014);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }

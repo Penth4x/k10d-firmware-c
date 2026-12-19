@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric.h"
 
 uint32_t init_five_message_slots(cls_1059ddb0 *param_1)
 
@@ -27,30 +28,30 @@ uint32_t init_five_message_slots(cls_1059ddb0 *param_1)
   *(uint32_t *)&param_1->field_0x20 = uVar1;
   uVar1 = menu_item_register((int)param_1->field_0x0,0x1be0007);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x20;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   uVar1 = get_sysparam_store_instance();
   uVar1 = read_sysparam_store_entry(uVar1,1);
   *(uint32_t *)&param_1->field_0x24 = uVar1;
   uVar1 = menu_item_register((int)param_1->field_0x0,0x1be000c);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x24;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   uVar1 = get_sysparam_store_instance();
   uVar1 = read_sysparam_store_entry(uVar1,2);
   *(uint32_t *)&param_1->field_0x28 = uVar1;
   uVar1 = menu_item_register((int)param_1->field_0x0,0x1be0011);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x28;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   uVar1 = get_sysparam_store_instance();
   uVar1 = read_sysparam_store_entry(uVar1,3);
   *(uint32_t *)&param_1->field_0x2c = uVar1;
   uVar1 = menu_item_register((int)param_1->field_0x0,0x1be0016);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x2c;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   uVar1 = get_sysparam_store_instance();
   uVar1 = read_sysparam_store_entry(uVar1,4);
   *(uint32_t *)&param_1->field_0x30 = uVar1;
   uVar1 = menu_item_register((int)param_1->field_0x0,0x1be001b);
   uStack_a = (uint16_t)*(uint32_t *)&param_1->field_0x30;
-  gui_numeric_set_format((int *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
+  gui_numeric_set_format((GuiNumeric *)(uVar1),(uint16_t *)(&uStack_a),(uint8_t)(1),(uint8_t)(0));
   return 0x1be0005;
 }

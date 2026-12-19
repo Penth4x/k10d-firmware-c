@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 /* WARNING: Instruction at (ram,0x10374548) overlaps instruction at (ram,0x10374546)
     */
@@ -130,7 +131,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   param_1->field_0x60 = 4;
   param_1->field_0x64 = 4;
   param_1->field_0x68 = 0x10;
-  gui_factory_register_info_table((char*)(param_1) ->field_0x24,(uint *)0x1055a504/*ROM*/,param_3,param_4);
+  gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x1055a504/*ROM*/,param_3,param_4);
   pvVar1 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3020000,(void *)(0),(void *)(0));
   pvVar2 = (void *)gui_factory_create_component((int *)(param_1->field_0x24),(void *)0x3020001,(void *)(0),(void *)(0));
   iVar22 = 0;

@@ -149,9 +149,9 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOB
 	@echo "implicit-function-declaration warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'implicit declaration')"
 	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
 	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; not linking"; rm -f $@; exit 1; fi
-	@# Link all objects — use a RESPONSE FILE (too many for argv)
-	@find $(COBJ) $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | sort > $(OUT)/objects.lst.tmp; \
-	echo "$(SHIMOBJ)" >> $(OUT)/objects.lst.tmp; \
+	@# Link all objects — use a RESPONSE FILE (too many for argv), listing only .o files matching current cpu/src/*/*.c and cpu/gen/*.asm so deleted/renamed .c files never leave stale .o in the link
+	@python3 -c 'import pathlib; r=pathlib.Path("."); c=[str(pathlib.Path("$(COBJ)")/p.relative_to("cpu/src").with_suffix(".o")) for p in r.glob("cpu/src/*/*.c")]; g=[str(pathlib.Path("$(GENOBJ)")/p.with_suffix(".o").name) for p in r.glob("cpu/gen/*.asm") if p.name!="lib911_thunks.asm"]; pathlib.Path("$(OUT)/objects.lst.tmp").write_text("\n".join(sorted(c+g))+"\n")'
+	@echo "$(SHIMOBJ)" >> $(OUT)/objects.lst.tmp; \
 	for o in $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ); do echo "$$o" >> $(OUT)/objects.lst.tmp; done; \
 	awk '!seen[$$0]++' $(OUT)/objects.lst.tmp > $(OUT)/objects.lst; \
 	rm -f $(OUT)/objects.lst.tmp; \
