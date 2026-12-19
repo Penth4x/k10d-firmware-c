@@ -1,4 +1,4 @@
-/* eeprom_io.h — Service-Menu ROM/EEPROM SD-Card Dumper & Flasher (Units 157-161)
+/* service_ctrl.h — Service-Menu ROM/EEPROM SD-Card Dumper & Flasher (Units 157-161)
  *
  * Typed ServiceCtrl struct for the service-menu controller object.
  * The EepromTransferReq struct is passed to call_subroutine_and_flag_on_error
@@ -6,8 +6,8 @@
  * transfers of body/lens EEPROM data.
  */
 
-#ifndef EEPROM_IO_H
-#define EEPROM_IO_H
+#ifndef SERVICE_CTRL_H
+#define SERVICE_CTRL_H
 
 #include "frv_intrinsics.h"
 #include "sdfs.h"
@@ -128,5 +128,75 @@ static inline void blink_timer_stop_ramp(ServiceCtrl *self)
   vt[5].fn((int)self->blink_timer_state + (int)vt[5].adj);
 }
 
-#endif /* EEPROM_IO_H */
+/* ServiceCtrl methods (Units 157-161, 69 methods in ROM address order) */
+uint32_t svc_ctrl_on_cpucom_event(ServiceCtrl *self, int arg2);
+uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2);
+void svc_set_debug_mode_flag(ServiceCtrl *self, int arg2);
+uint svc_is_debug_mode_enabled(ServiceCtrl *self);
+void svc_set_cfdoor_open_flag(ServiceCtrl *self, int arg2);
+uint svc_is_cfdoor_open_enabled(ServiceCtrl *self);
+void svc_set_write_cf_vndr_flag(ServiceCtrl *self, int arg2);
+uint svc_is_write_cf_vndr_enabled(ServiceCtrl *self);
+void svc_set_script_en_mode_flag(ServiceCtrl *self, int arg2);
+uint svc_is_script_en_mode_enabled(ServiceCtrl *self);
+void svc_set_sw_debug_menu_flag(ServiceCtrl *self, int arg2);
+void svc_check_sw_debug_menu_flag(ServiceCtrl *self);
+void svc_settings_sync_all_entry(ServiceCtrl *self);
+void svc_settings_sync_all(ServiceCtrl *self);
+void svc_settings_save_block0(ServiceCtrl *self);
+void svc_settings_sync_and_save_all(ServiceCtrl *self);
+void svc_usr_dat_clear_reset_all(ServiceCtrl *self);
+void svc_cpu_adj_flg_clear(ServiceCtrl *self);
+void eeprom_svc_clear_iccd_pint(ServiceCtrl *self);
+bool eeprom_svc_check_body_integrity(ServiceCtrl *self);
+int eeprom_svc_save_body_csv(ServiceCtrl *self, void *arg2);
+int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd);
+uint32_t eeprom_svc_size_code_to_bytes(ServiceCtrl *self);
+int eeprom_svc_save_lens_csv(ServiceCtrl *self, void *arg2);
+bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2);
+bool eeprom_svc_parse_csv_hex(ServiceCtrl *self, int out_base, int out_size, int csv_base);
+uint32_t eeprom_svc_read_line(ServiceCtrl *self, char *src, int *len_out, void *dst);
+int rom_dump_companion_to_sd(ServiceCtrl *self, void *arg2);
+int rom_dump_main_flash_to_sd(ServiceCtrl *self, void *arg2);
+int svc_transport_read_companion_chunk(ServiceCtrl *self, void *arg2);
+int svc_transport_unpack_be32_words(ServiceCtrl *self, uint32_t arg2, int byte_len, int out_base);
+int svc_transport_write_companion_chunk(ServiceCtrl *self, void *arg2);
+int svc_transport_pack_and_write_companion(ServiceCtrl *self, uint32_t arg2, int byte_len, int in_base);
+int svc_eeprom_raw_read(ServiceCtrl *self, void *arg2, uint32_t arg3);
+int svc_eeprom_read_body_unpack(ServiceCtrl *self, uint32_t arg2, int byte_len, int out_base);
+int svc_eeprom_raw_write(ServiceCtrl *self, void *arg2, uint32_t arg3);
+int svc_eeprom_pack_and_write_body(ServiceCtrl *self, uint32_t arg2, int byte_len, int in_base);
+int svc_eeprom_commit_reload(ServiceCtrl *self);
+int svc_eeprom_read_lens_unpack(ServiceCtrl *self, uint32_t arg2, int byte_len, int out_base);
+int svc_eeprom_pack_and_write_lens(ServiceCtrl *self, uint32_t arg2, int byte_len, int in_base);
+void svc_menu_display_dispatch(ServiceCtrl *self, int arg2, uint32_t arg3, uint32_t r7_in);
+void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uint8_t *arg4);
+void svc_set_cancel_flag(ServiceCtrl *self);
+void svc_diag_set_led_mode_2(ServiceCtrl *self, int arg2);
+void svc_diag_set_indicator_a(ServiceCtrl *self, int arg2);
+void svc_diag_set_superimpose_all_on(ServiceCtrl *self, int arg2);
+void svc_diag_set_indicator_b_mmio(ServiceCtrl *self, int arg2);
+void svc_diag_set_indicator_c(ServiceCtrl *self, int arg2);
+void svc_lens_comm_check(ServiceCtrl *self);
+void svc_lens_comm_check_cancel(ServiceCtrl *self);
+void svc_af_pint_offset_monitor(ServiceCtrl *self);
+void svc_af_pint_monitor_cancel(ServiceCtrl *self);
+void svc_superimpose_all_on_test(ServiceCtrl *self);
+void svc_superimpose_test_cancel(ServiceCtrl *self);
+void svc_osd_alloc_and_enable_display(ServiceCtrl *self);
+uint32_t svc_dsp_adj_dat_save_to_sd(ServiceCtrl *self, void *arg2);
+bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2);
+void svc_write_8byte_param_block(ServiceCtrl *self, int arg2, int arg3);
+int svc_sdram_dma_verify_test(ServiceCtrl *self);
+uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self);
+void svc_diag_ctrl_enter_service_mode(ServiceCtrl *self);
+void svc_diag_ctrl_exit_service_mode(ServiceCtrl *self);
+void svc_display_mgr_post_event(ServiceCtrl *self, uint32_t arg2);
+void svc_lens_fw_set_mode_0_or_1(ServiceCtrl *self, int arg2);
+void svc_lens_fw_set_mode_0_or_2(ServiceCtrl *self, int arg2);
+void svc_vlens_set_ctrl_mode(ServiceCtrl *self, int arg2);
+void svc_cpucom_send_cmd_0x0b_sync(ServiceCtrl *self);
+uint32_t svc_lens_fw_poll_ready_and_init(ServiceCtrl *self);
+bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3);
 
+#endif /* SERVICE_CTRL_H */

@@ -7,6 +7,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "lens_rom_ui.h"
 
 uint32_t * si_all_on_screen_run_test(cls_105b3a84 *raw_self)
@@ -16,7 +17,7 @@ uint32_t * si_all_on_screen_run_test(cls_105b3a84 *raw_self)
   char exit_state;
 
   self->exit_flag = 0;
-  svc_superimpose_all_on_test(self->svc_ctx);
+  svc_superimpose_all_on_test((ServiceCtrl *)(uintptr_t)(self->svc_ctx));
   exit_state = self->exit_flag;
   while (exit_state == '\0') {
     exit_state = self->exit_flag;

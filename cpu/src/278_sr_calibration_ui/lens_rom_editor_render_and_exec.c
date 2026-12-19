@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "lens_rom_ui.h"
 
 int * lens_rom_editor_render_and_exec(int *raw_self)
@@ -62,13 +63,13 @@ int * lens_rom_editor_render_and_exec(int *raw_self)
     self->xfer_size = 1;
     self->xfer_buf_ptr = (uint32_t)(uintptr_t)&self->xfer_byte;
     if (active_row == 6) {
-      svc_eeprom_raw_read((int)self->svc_ctx, &self->xfer_offset, 1);
+      svc_eeprom_raw_read((ServiceCtrl *)(uintptr_t)((int)self->svc_ctx), &self->xfer_offset, 1);
       self->data_nibbles[1] = (uint32_t)self->xfer_byte >> 4;
       self->data_nibbles[0] = (uint32_t)self->xfer_byte & 0xfU;
     }
     else if (active_row == 7) {
       self->xfer_byte = (uint8_t)((self->data_nibbles[1] << 4) | self->data_nibbles[0]);
-      svc_eeprom_raw_write((int)self->svc_ctx, &self->xfer_offset, 1);
+      svc_eeprom_raw_write((ServiceCtrl *)(uintptr_t)((int)self->svc_ctx), &self->xfer_offset, 1);
     }
   }
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
 
 /* WARNING: Instruction at (ram,0x1042d1a6) overlaps instruction at (ram,0x1042d1a4)
@@ -383,7 +384,7 @@ LAB_1042ccc6:
     uVar13 = *(uint32_t *)(iVar10 + 4);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
-    iVar6 = svc_transport_pack_and_write_companion(uVar13,uVar12,uVar11 & 0xffff,iVar6 + 8);
+    iVar6 = svc_transport_pack_and_write_companion((ServiceCtrl *)(uintptr_t)(uVar13),uVar12,uVar11 & 0xffff,iVar6 + 8);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -407,7 +408,7 @@ LAB_1042ccc6:
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
     uVar13 = add_eight_to_param(param_3);
-    iVar6 = svc_transport_unpack_be32_words(uVar15,uVar12,uVar11 & 0xffff,uVar13);
+    iVar6 = svc_transport_unpack_be32_words((ServiceCtrl *)(uintptr_t)(uVar15),uVar12,uVar11 & 0xffff,uVar13);
     if (iVar6 == 0) {
       iStack_100 = 0x82;
     }
@@ -424,7 +425,7 @@ LAB_1042ccc6:
       uVar12 = *(uint32_t *)(iVar10 + 4);
       uVar13 = read_struct_field_at_index_1046c7ca(param_3,0);
       uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
-      iVar6 = svc_eeprom_pack_and_write_body(uVar12,uVar13,uVar11 & 0xffff,iVar6 + 8);
+      iVar6 = svc_eeprom_pack_and_write_body((ServiceCtrl *)(uintptr_t)(uVar12),uVar13,uVar11 & 0xffff,iVar6 + 8);
       if (iVar6 != 0) {
         return 0;
       }
@@ -449,7 +450,7 @@ LAB_1042ccc6:
       uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
       uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
       uVar13 = add_eight_to_param(param_3);
-      iVar6 = svc_eeprom_read_body_unpack(uVar15,uVar12,uVar11 & 0xffff,uVar13);
+      iVar6 = svc_eeprom_read_body_unpack((ServiceCtrl *)(uintptr_t)(uVar15),uVar12,uVar11 & 0xffff,uVar13);
       if (iVar6 != 0) {
         return 0;
       }
@@ -459,12 +460,12 @@ LAB_1042ccc6:
   case 0x24:
     set_struct_field_at_offset_4(param_3,0);
     iVar6 = get_or_create_singleton_object_10470d84();
-    svc_eeprom_commit_reload(*(uint32_t *)(iVar6 + 4));
+    svc_eeprom_commit_reload((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar6 + 4)));
     goto LAB_1042c5c2;
   case 0x25:
     set_struct_field_at_offset_4(param_3,0);
     iVar6 = get_or_create_singleton_object_10470d84();
-    svc_cpu_adj_flg_clear(*(uint32_t *)(iVar6 + 4));
+    svc_cpu_adj_flg_clear((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar6 + 4)));
     goto LAB_1042c5c2;
   case 0x26:
     set_struct_field_at_offset_4(param_3,0);
@@ -760,7 +761,7 @@ LAB_1042d71c:
     uVar13 = *(uint32_t *)(iVar10 + 4);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
-    iVar6 = svc_eeprom_pack_and_write_lens(uVar13,uVar12,uVar11 & 0xffff,iVar6 + 8);
+    iVar6 = svc_eeprom_pack_and_write_lens((ServiceCtrl *)(uintptr_t)(uVar13),uVar12,uVar11 & 0xffff,iVar6 + 8);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -782,7 +783,7 @@ LAB_1042d71c:
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
     uVar13 = add_eight_to_param(param_3);
-    iVar6 = svc_eeprom_read_lens_unpack(uVar15,uVar12,uVar11 & 0xffff,uVar13);
+    iVar6 = svc_eeprom_read_lens_unpack((ServiceCtrl *)(uintptr_t)(uVar15),uVar12,uVar11 & 0xffff,uVar13);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;

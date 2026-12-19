@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -24,25 +25,25 @@ uint32_t build_status_word_from_flags(int param_1,uint32_t *param_2)
   iVar3 = get_or_create_singleton_object_10470d84();
   iVar4 = *(int *)(iVar3 + 4);
   param_2[1] = 0;
-  iVar3 = svc_is_script_en_mode_enabled(iVar4);
+  iVar3 = svc_is_script_en_mode_enabled((ServiceCtrl *)(uintptr_t)(iVar4));
   uVar1 = 8;
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   param_2[1] = param_2[1] | uVar1;
-  iVar3 = svc_is_write_cf_vndr_enabled(iVar4);
+  iVar3 = svc_is_write_cf_vndr_enabled((ServiceCtrl *)(uintptr_t)(iVar4));
   uVar1 = 4;
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   param_2[1] = param_2[1] | uVar1;
-  iVar3 = svc_is_cfdoor_open_enabled(iVar4);
+  iVar3 = svc_is_cfdoor_open_enabled((ServiceCtrl *)(uintptr_t)(iVar4));
   uVar1 = 2;
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   param_2[1] = param_2[1] | uVar1;
-  iVar3 = svc_is_debug_mode_enabled(iVar4);
+  iVar3 = svc_is_debug_mode_enabled((ServiceCtrl *)(uintptr_t)(iVar4));
   param_2[1] = param_2[1] | (uint)(iVar3 != 0);
   uVar2 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x68)),(int)(0x18));
   param_2[2] = uVar2;

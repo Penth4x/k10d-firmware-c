@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 void send_two_config_packets_104728ce(int param_1)
 
@@ -44,7 +45,7 @@ void send_two_config_packets_104728ce(int param_1)
     heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
     pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
     format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105a9fa8/*ROM*/,pvVar3,puVar4);
-    iVar1 = eeprom_svc_load_verify_body_csv(iVar1,(int)frame_.auStack_5c,0);
+    iVar1 = eeprom_svc_load_verify_body_csv((ServiceCtrl *)(uintptr_t)(iVar1),(int)frame_.auStack_5c,0);
     heap_free_if_flagged(&frame_.uStack_9,2);
   }
   wait_for_state_two_with_optional_delay(param_1,iVar1);

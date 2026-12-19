@@ -1,0 +1,2232 @@
+/* ---------------------------------------------------------------------------
+ * service_ctrl.c — ServiceCtrl — Service-menu controller, EEPROM/ROM SD dumper & diagnostics (Units 157-161)
+ *
+ * Methods (in ROM address order):
+ *   svc_ctrl_on_cpucom_event               @ 0x1046d584
+ *   svc_ctrl_on_blink_timer_0x2d           @ 0x1046d60c
+ *   svc_set_debug_mode_flag                @ 0x1046d6c8
+ *   svc_is_debug_mode_enabled              @ 0x1046d6f8
+ *   svc_set_cfdoor_open_flag               @ 0x1046d70a
+ *   svc_is_cfdoor_open_enabled             @ 0x1046d73a
+ *   svc_set_write_cf_vndr_flag             @ 0x1046d74c
+ *   svc_is_write_cf_vndr_enabled           @ 0x1046d77c
+ *   svc_set_script_en_mode_flag            @ 0x1046d78e
+ *   svc_is_script_en_mode_enabled          @ 0x1046d7be
+ *   svc_set_sw_debug_menu_flag             @ 0x1046d7d0
+ *   svc_check_sw_debug_menu_flag           @ 0x1046d800
+ *   svc_settings_sync_all_entry            @ 0x1046d812
+ *   svc_settings_sync_all                  @ 0x1046d81a
+ *   svc_settings_save_block0               @ 0x1046d848
+ *   svc_settings_sync_and_save_all         @ 0x1046d876
+ *   svc_usr_dat_clear_reset_all            @ 0x1046d8bc
+ *   svc_cpu_adj_flg_clear                  @ 0x1046d9c0
+ *   eeprom_svc_clear_iccd_pint             @ 0x1046da02
+ *   eeprom_svc_check_body_integrity        @ 0x1046da54
+ *   eeprom_svc_save_body_csv               @ 0x1046da70
+ *   eeprom_svc_load_verify_body_csv        @ 0x1046e07c
+ *   eeprom_svc_size_code_to_bytes          @ 0x1046e3d8
+ *   eeprom_svc_save_lens_csv               @ 0x1046e46e
+ *   eeprom_svc_load_verify_lens_csv        @ 0x1046e95c
+ *   eeprom_svc_parse_csv_hex               @ 0x1046ec2a
+ *   eeprom_svc_read_line                   @ 0x1046ee6c
+ *   rom_dump_companion_to_sd               @ 0x1046eea6
+ *   rom_dump_main_flash_to_sd              @ 0x1046efa8
+ *   svc_transport_read_companion_chunk     @ 0x1046f01e
+ *   svc_transport_unpack_be32_words        @ 0x1046f06c
+ *   svc_transport_write_companion_chunk    @ 0x1046f1d8
+ *   svc_transport_pack_and_write_companion @ 0x1046f226
+ *   svc_eeprom_raw_read                    @ 0x1046f362
+ *   svc_eeprom_read_body_unpack            @ 0x1046f3b4
+ *   svc_eeprom_raw_write                   @ 0x1046f510
+ *   svc_eeprom_pack_and_write_body         @ 0x1046f562
+ *   svc_eeprom_commit_reload               @ 0x1046f6a0
+ *   svc_eeprom_read_lens_unpack            @ 0x1046f6ea
+ *   svc_eeprom_pack_and_write_lens         @ 0x1046f846
+ *   svc_menu_display_dispatch              @ 0x1046f984
+ *   svc_menu_release_aging_loop            @ 0x1046f9e4
+ *   svc_set_cancel_flag                    @ 0x1046fd04
+ *   svc_diag_set_led_mode_2                @ 0x1046fd0c
+ *   svc_diag_set_indicator_a               @ 0x1046fd28
+ *   svc_diag_set_superimpose_all_on        @ 0x1046fd44
+ *   svc_diag_set_indicator_b_mmio          @ 0x1046fd70
+ *   svc_diag_set_indicator_c               @ 0x1046fd9e
+ *   svc_lens_comm_check                    @ 0x1046fdba
+ *   svc_lens_comm_check_cancel             @ 0x1046fe2a
+ *   svc_af_pint_offset_monitor             @ 0x1046fe32
+ *   svc_af_pint_monitor_cancel             @ 0x1046ffc2
+ *   svc_superimpose_all_on_test            @ 0x1046ffca
+ *   svc_superimpose_test_cancel            @ 0x10470040
+ *   svc_osd_alloc_and_enable_display       @ 0x10470048
+ *   svc_dsp_adj_dat_save_to_sd             @ 0x10470158
+ *   svc_dsp_adj_dat_load_from_sd           @ 0x10470228
+ *   svc_write_8byte_param_block            @ 0x10470334
+ *   svc_sdram_dma_verify_test              @ 0x1047038c
+ *   svc_run_blink_ramp_sequence            @ 0x1047059c
+ *   svc_diag_ctrl_enter_service_mode       @ 0x104706a0
+ *   svc_diag_ctrl_exit_service_mode        @ 0x104706b2
+ *   svc_display_mgr_post_event             @ 0x104706c4
+ *   svc_lens_fw_set_mode_0_or_1            @ 0x104706d8
+ *   svc_lens_fw_set_mode_0_or_2            @ 0x104706f6
+ *   svc_vlens_set_ctrl_mode                @ 0x10470714
+ *   svc_cpucom_send_cmd_0x0b_sync          @ 0x10470732
+ *   svc_lens_fw_poll_ready_and_init        @ 0x10470784
+ *   svc_lens_cpu_fw_update                 @ 0x10470808
+ * --------------------------------------------------------------------------- */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "service_ctrl.h"
+#include "cpucom_svc_channel.h"
+
+/* @k10d svc_ctrl_on_cpucom_event @ 0x1046d584
+ * ServiceCtrl: CPUCOM event handler — signals +0x44 bit 1 for events 0x1050001..0x1050007 & 0x1070001;
+ * sets cancel flag +0x10 = 1 for event 0x1140002.
+ * @end */
+uint32_t svc_ctrl_on_cpucom_event(ServiceCtrl *self, int arg2)
+
+{
+  if (arg2 <= 0x1050007) {
+    if (arg2 >= 0x1050001) {
+      set_flg_obj(self->done_flg, 0x1);
+    }
+  }
+  else if (arg2 == 0x1070001) {
+    set_flg_obj(self->done_flg, 0x1);
+  }
+  else if (arg2 == 0x1140002) {
+    self->cancel_flag = 1;
+  }
+  return 0;
+}
+
+/* @k10d svc_ctrl_on_blink_timer_0x2d @ 0x1046d60c
+ * ServiceCtrl: event 0x2d — 100-step blink/ramp timer on +0x4c/+0x50/+0x54; signals +0x44 bit 2 at >= 100.
+ * @end */
+uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
+
+{
+  uint counter;
+  int step;
+  uint32_t timeout;
+
+  if (arg2 != 0x2d) {
+    return 0;
+  }
+  counter = self->blink_counter;
+  if (counter == (counter - ((int)counter >> 0x1f) & 0xfffffffe)) {
+    /* Even step: increment ramp */
+    set_flag_with_notify(self->blink_flag);
+    step = (int)self->blink_counter;
+    if (step < 0x14) {
+      timeout = 0x14;
+    }
+    else if (step < 0x32) {
+      timeout = 0x28;
+    }
+    else {
+      if (99 < step) {
+        set_flag_with_notify(self->blink_flag);
+        set_flg_obj(self->done_flg, 0x2);
+        goto done;
+      }
+      timeout = 100;
+    }
+  }
+  else {
+    /* Odd step: decrement ramp */
+    clear_flag_with_notify(self->blink_flag);
+    step = (int)self->blink_counter;
+    if (step < 0x14) {
+      timeout = 10;
+    }
+    else if (step < 0x32) {
+      timeout = 0x14;
+    }
+    else {
+      if (99 < step) {
+        set_flag_with_notify(self->blink_flag);
+        set_flg_obj(self->done_flg, 0x2);
+        goto done;
+      }
+      timeout = 0x28;
+    }
+  }
+  write_offset_to_object_field(self->blink_timer_state, timeout);
+  set_bit0_in_word_at_offset_0x18(self->blink_timer_state);
+done:
+  self->blink_counter = self->blink_counter + 1;
+  return 0;
+}
+
+/* @k10d svc_set_debug_mode_flag @ 0x1046d6c8
+ * ServiceCtrl: MODSET[0] DEBUG_MODE — writes SRAM +0x1c, notifies +0x18 vtable[4](1).
+ * @end */
+void svc_set_debug_mode_flag(ServiceCtrl *self, int arg2)
+
+{
+  debug_flag_writer_0x1c((int)(uintptr_t)self->debug_flags, arg2);
+  svc_ctrl_notify_debug_changed(self, 1);
+}
+
+/* @k10d svc_is_debug_mode_enabled @ 0x1046d6f8
+ * ServiceCtrl: MODSET[0] DEBUG_MODE — reads SRAM +0x1c via debug_flag_reader_0x08.
+ * @end */
+uint svc_is_debug_mode_enabled(ServiceCtrl *self)
+
+{
+  return (uint)debug_flag_reader_0x08(self->debug_flags);
+}
+
+/* @k10d svc_set_cfdoor_open_flag @ 0x1046d70a
+ * ServiceCtrl: MODSET[1] CFDOOR_OPEN — writes SRAM +0x08, notifies +0x18 vtable[4](1).
+ * @end */
+void svc_set_cfdoor_open_flag(ServiceCtrl *self, int arg2)
+
+{
+  debug_flag_writer_0x08((int)(uintptr_t)self->debug_flags, arg2);
+  svc_ctrl_notify_debug_changed(self, 1);
+}
+
+/* @k10d svc_is_cfdoor_open_enabled @ 0x1046d73a
+ * ServiceCtrl: MODSET[1] CFDOOR_OPEN — reads SRAM +0x08 via debug_flag_reader_0x0c.
+ * @end */
+uint svc_is_cfdoor_open_enabled(ServiceCtrl *self)
+
+{
+  return (uint)debug_flag_reader_0x0c(self->debug_flags);
+}
+
+/* @k10d svc_set_write_cf_vndr_flag @ 0x1046d74c
+ * ServiceCtrl: MODSET[2] WRITE_CF_VNDR — writes SRAM +0x0c, notifies +0x18 vtable[4](1).
+ * @end */
+void svc_set_write_cf_vndr_flag(ServiceCtrl *self, int arg2)
+
+{
+  debug_flag_writer_0x0c((int)(uintptr_t)self->debug_flags, arg2);
+  svc_ctrl_notify_debug_changed(self, 1);
+}
+
+/* @k10d svc_is_write_cf_vndr_enabled @ 0x1046d77c
+ * ServiceCtrl: MODSET[2] WRITE_CF_VNDR — reads SRAM +0x0c via check_magic_at_offset_0xc.
+ * @end */
+uint svc_is_write_cf_vndr_enabled(ServiceCtrl *self)
+
+{
+  return (uint)check_magic_at_offset_0xc(self->debug_flags);
+}
+
+/* @k10d svc_set_script_en_mode_flag @ 0x1046d78e
+ * ServiceCtrl: MODSET[3] SCRIPT_EN_MODE — writes SRAM +0x10, notifies +0x18 vtable[4](1).
+ * @end */
+void svc_set_script_en_mode_flag(ServiceCtrl *self, int arg2)
+
+{
+  write_pattern_to_offset_0x10((int)(uintptr_t)self->debug_flags, arg2);
+  svc_ctrl_notify_debug_changed(self, 1);
+}
+
+/* @k10d svc_is_script_en_mode_enabled @ 0x1046d7be
+ * ServiceCtrl: MODSET[3] SCRIPT_EN_MODE — reads SRAM +0x10 via check_magic_at_offset_0x10.
+ * @end */
+uint svc_is_script_en_mode_enabled(ServiceCtrl *self)
+
+{
+  return (uint)check_magic_at_offset_0x10(self->debug_flags);
+}
+
+/* @k10d svc_set_sw_debug_menu_flag @ 0x1046d7d0
+ * ServiceCtrl: MODSET[0x16] SW_DEBUG_MENU — writes SRAM +0x18 via debug_flag_writer_0x14, notifies +0x18 vtable[4](1).
+ * @end */
+void svc_set_sw_debug_menu_flag(ServiceCtrl *self, int arg2)
+
+{
+  debug_flag_writer_0x14((int)(uintptr_t)self->debug_flags, arg2);
+  svc_ctrl_notify_debug_changed(self, 1);
+}
+
+/* @k10d svc_check_sw_debug_menu_flag @ 0x1046d800
+ * ServiceCtrl: MODSET[0x16] SW_DEBUG_MENU — calls debug_flag_writer_0x18 which actually READS SRAM +0x18!
+ * NOTE: Despite the "writer" name, debug_flag_writer_0x18 is a READER (verified against ROM).
+ * Keep exact void signature in funcs.h so ABI is unchanged.
+ * @end */
+void svc_check_sw_debug_menu_flag(ServiceCtrl *self)
+
+{
+  debug_flag_writer_0x18(self->debug_flags);
+}
+
+/* @k10d svc_settings_sync_all_entry @ 0x1046d812
+ * ServiceCtrl: wrapper -> svc_settings_sync_all.
+ * @end */
+void svc_settings_sync_all_entry(ServiceCtrl *self)
+
+{
+  svc_settings_sync_all(self);
+  return;
+}
+
+/* @k10d svc_settings_sync_all @ 0x1046d81a
+ * ServiceCtrl: wraps invoke_virtual_methods_on_object_array(settings_store) between post_event_to_subobject 1/0.
+ * @end */
+void svc_settings_sync_all(ServiceCtrl *self)
+
+{
+  post_event_to_subobject((int)(uintptr_t)self, 1);
+  invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
+  post_event_to_subobject((int)(uintptr_t)self, 0);
+}
+
+/* @k10d svc_settings_save_block0 @ 0x1046d848
+ * ServiceCtrl: wraps settings_save_block0 between post_event_to_subobject 1/0.
+ * @end */
+void svc_settings_save_block0(ServiceCtrl *self)
+
+{
+  post_event_to_subobject((int)(uintptr_t)self, 1);
+  settings_save_block0((int)(uintptr_t)self->settings_store);
+  post_event_to_subobject((int)(uintptr_t)self, 0);
+}
+
+/* @k10d svc_settings_sync_and_save_all @ 0x1046d876
+ * ServiceCtrl: wraps sync + save_block0 + save_block1 between post_event_to_subobject 1/0.
+ * @end */
+void svc_settings_sync_and_save_all(ServiceCtrl *self)
+
+{
+  post_event_to_subobject((int)(uintptr_t)self, 1);
+  invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
+  settings_save_block0((int)(uintptr_t)self->settings_store);
+  settings_save_block1((int)(uintptr_t)self->settings_store);
+  post_event_to_subobject((int)(uintptr_t)self, 0);
+}
+
+/* @k10d svc_usr_dat_clear_reset_all @ 0x1046d8bc
+ * ServiceCtrl: MODSET[4] USR_DAT_CLEAR — clears all 5 debug flags, notifies +0x18 vtable[4](0),
+ * resets/saves settings, sends CPUCOM cmd 0x66 via 10462a46 + waits +0x44 bit 1, refreshes working copy & updates +0x3c.
+ * @end */
+void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
+
+{
+  SettingsRootSingleton *settings_root;
+  void *working_copy;
+
+  /* Clear all 5 debug flags */
+  debug_flag_writer_0x1c((int)(uintptr_t)self->debug_flags, 0);
+  debug_flag_writer_0x08((int)(uintptr_t)self->debug_flags, 0);
+  debug_flag_writer_0x0c((int)(uintptr_t)self->debug_flags, 0);
+  write_pattern_to_offset_0x10((int)(uintptr_t)self->debug_flags, 0);
+  debug_flag_writer_0x14((int)(uintptr_t)self->debug_flags, 0);
+
+  /* Notify +0x18 vtable[4](0) */
+  svc_ctrl_notify_debug_changed(self, 0);
+
+  /* Reset/sync settings store */
+  invoke_virtual_slot_13_104835f0((uint32_t)(uintptr_t)self->settings_store);
+  settings_root = (SettingsRootSingleton *)(void *)get_or_create_singleton_object_10485138();
+  write_structured_data_blocks(settings_root->data_blocks);
+  invoke_virtual_slot_6_104836e4(self->settings_store);
+
+  /* Save all settings blocks */
+  svc_settings_sync_and_save_all(self);
+
+  /* Clear +0x44 bit 1, send CPUCOM cmd 0x66 via 10462a46, wait +0x44 bit 1 */
+  eventflag_clr_flg(self->done_flg, 1);
+  send_cpucom_command_sequence_10462a46((char *)(uintptr_t)self->cpucom_drv, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+
+  /* Refresh working copy & update +0x3c display/mode mgr */
+  settings_root = (SettingsRootSingleton *)(void *)get_or_create_singleton_object_10485138();
+  working_copy = settings_root->working_copy;
+  settings_refresh_working_copy(working_copy);
+  call_helper_with_two_offsets_104b9984((int)(uintptr_t)self->display_mode_mgr, working_copy);
+  guarded_call_with_lock_104ba4c0((uint32_t)(uintptr_t)self->display_mode_mgr, 0, 1);
+}
+
+/* @k10d svc_cpu_adj_flg_clear @ 0x1046d9c0
+ * ServiceCtrl: MODSET[8] CPU_ADJ_FLG_CLEAR — clears +0x44 bit 1, sends CPUCOM cmd 0x65 via 10462982, waits +0x44 bit 1.
+ * @end */
+void svc_cpu_adj_flg_clear(ServiceCtrl *self)
+
+{
+  eventflag_clr_flg(self->done_flg, 1);
+  send_cpucom_command_sequence_10462982((char *)(uintptr_t)self->cpucom_drv, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+}
+
+/* @k10d eeprom_svc_clear_iccd_pint @ 0x1046da02
+ * name: verified (ROM-verified: Clear I-CCD PINT offset)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Clears the I-CCD PINT offset via OSD draw + 1000ms sleep.
+ * @end */
+void eeprom_svc_clear_iccd_pint(ServiceCtrl *self)
+
+{
+  svc_display_mgr_post_event(self,1);
+  initialize_adjustment_state((int)(uintptr_t)self,1);
+  sr_dma_command((int)(uintptr_t)self,3,1,&DAT_105a90e0/*ROM*/,3,0xff);
+  check_kernel_call_success_10459fea(0x3e8);
+}
+
+/* @k10d eeprom_svc_check_body_integrity @ 0x1046da54
+ * name: verified (ROM-verified: Check body EEPROM/settings flash integrity)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Checks body EEPROM/settings flash integrity via *(uint32_t*)(self+0x14).
+ * @end */
+bool eeprom_svc_check_body_integrity(ServiceCtrl *self)
+
+{
+  return verify_settings_flash_integrity((uint32_t)self->settings_store) != 0;
+}
+
+/* @k10d eeprom_svc_save_body_csv @ 0x1046da70
+ * name: verified (ROM-verified: BODY 16-bit EEPROM save to CSV, SPI 0x62)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Reads the body 16-bit EEPROM via CPUCOM SPI 0x62, formats as CSV hex
+ *   ("; 0000 0001...", "%02X%02X"), and writes to the SD card file.
+ * @end */
+int eeprom_svc_save_body_csv(ServiceCtrl *self, void *arg2)
+
+{
+  EepromTransferReq cfg;
+  void *sd_fs;
+  char *line_buf;
+  uint8_t *cell_buf;
+  uint8_t *eeprom_buf;
+  int eeprom_size;
+  uint32_t handle = 0;
+  int ok;
+  char *addr_str;
+  uint row_count;
+  uint row;
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  line_buf = (char *)heap_alloc_2(0x400);
+  cell_buf = (uint8_t *)heap_alloc_2(0x200);
+  sd_fs = sdfs_from_camera();
+  call_with_offset_lock_10480e32(sd_fs,arg2);
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
+  if (ok != 0) {
+    eeprom_size = eeprom_svc_size_code_to_bytes(self);
+    if ((eeprom_size < 1) || (0x800 < eeprom_size)) {
+      ok = 0;
+    }
+    else {
+      eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+      cfg.offset = 0;
+      cfg.size = (uint16_t)eeprom_size;
+      cfg.buffer = eeprom_buf;
+      svc_diag_ctrl_enter_service_mode(self);
+      addr_str = (char *)0x0;
+      svc_eeprom_raw_read(self,&cfg,0);
+      svc_diag_ctrl_exit_service_mode(self);
+      row_count = (uint)(eeprom_size / 32);
+      if (0 < row_count) {
+        for (row = 0; row < row_count; row++) {
+          /* Every 16th row: write header line */
+          if ((row & 0xf) == 0) {
+            format_string_to_buffer_10545140(line_buf,(char *)0x105a90f8/*ROM*/,addr_str,&handle);
+            format_string_to_buffer_10545140(cell_buf,(char *)0x105a9174/*ROM*/,addr_str,&handle);
+            copy_string_to_buffer(line_buf,cell_buf);
+            format_string_to_buffer_10545140(cell_buf,(char *)0x105a91f0/*ROM*/,addr_str,&handle);
+            copy_string_to_buffer(line_buf,cell_buf);
+            sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
+          }
+          /* Write 16 16-bit words as CSV hex pairs */
+          format_string_to_buffer_10545140(line_buf,(char *)0x105a926c/*ROM*/,(void *)(uintptr_t)(row * 0x10),&handle);
+          {
+            int col;
+            for (col = 0; col < 16; col++) {
+              format_string_to_buffer_10545140(cell_buf,
+                (col == 15) ? (char *)0x105a932c/*ROM: \"%02X%02X\"\r\n*/ : (char *)0x105a9278/*ROM: \"%02X%02X\","*/,
+                (void *)(uintptr_t)eeprom_buf[row * 32 + col * 2],
+                (void *)(uintptr_t)eeprom_buf[row * 32 + col * 2 + 1]);
+              copy_string_to_buffer(line_buf,cell_buf);
+            }
+          }
+          sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
+        }
+      }
+      /* Write footer */
+      format_string_to_buffer_10545140(line_buf,(char *)0x105a933c/*ROM*/,addr_str,&handle);
+      sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
+      heap_free_2((void *)eeprom_buf);
+    }
+    sdfs_close(sd_fs, handle);
+  }
+  heap_free_2((void *)line_buf);
+  heap_free_2((void *)cell_buf);
+  return ok;
+}
+
+/* @k10d eeprom_svc_load_verify_body_csv @ 0x1046e07c
+ * name: verified (ROM-verified: BODY 16-bit EEPROM load + verify from CSV)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Loads body 16-bit EEPROM from CSV, writes back via CPUCOM SPI 0x62, re-reads and
+ *   compares. Preserves exact stock verify loop `for (i = 0; i < eeprom_size / 2; i++)`
+ *   comparing [i] and [i+1]. arg3=show_osd.
+ * @end */
+int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
+
+{
+  EepromTransferReq cfg;
+  void *sd_fs;
+  uint8_t *csv_buf;
+  uint8_t *eeprom_buf;
+  uint8_t *verify_buf;
+  int eeprom_size = 0;
+  uint32_t handle = 0;
+  int ok = 0;
+  char osd_buf[80];
+  cls_105ab468 file_obj;
+  int i;
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  sd_fs = sdfs_from_camera();
+  if (show_osd != 0) {
+    sr_dma_command((int)(uintptr_t)self,3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
+  }
+  cls_105ab468_new(&file_obj);
+  ok = call_with_offset_lock_1048101c(sd_fs,(void *)arg2,&file_obj);
+  if (ok != 0) {
+    ok = sdfs_open(sd_fs, (void *)arg2, 1, &handle);
+    if (ok != 0) {
+      csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
+      ok = sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
+      sdfs_close(sd_fs, handle);
+      eeprom_size = eeprom_svc_size_code_to_bytes(self);
+      if ((ok != 0) && (0 < eeprom_size) && (eeprom_size < 0x801)) {
+        svc_diag_ctrl_enter_service_mode(self);
+        csv_buf[file_obj.field_0x10] = 0;
+        eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+        cfg.offset = 0;
+        cfg.size = (uint16_t)eeprom_size;
+        cfg.buffer = eeprom_buf;
+        svc_eeprom_raw_read(self,&cfg,0);
+        ok = eeprom_svc_parse_csv_hex(self,(int)eeprom_buf,eeprom_size,(int)csv_buf);
+        if (ok == 0) {
+          if (show_osd != 0) {
+            format_string_to_buffer_10545140(osd_buf,(char *)0x105a938c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
+            sr_dma_command((int)(uintptr_t)self,5,3,osd_buf,4,7);
+          }
+        }
+        else {
+          /* Write CSV data back to EEPROM */
+          cfg.offset = 0;
+          cfg.size = (uint16_t)eeprom_size;
+          cfg.buffer = eeprom_buf;
+          svc_eeprom_raw_write(self,&cfg,0);
+          svc_eeprom_commit_reload(self);
+          /* Re-read and verify */
+          verify_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+          cfg.offset = 0;
+          cfg.size = (uint16_t)eeprom_size;
+          cfg.buffer = verify_buf;
+          svc_eeprom_raw_read(self,&cfg,0);
+          /* Exact stock verify loop: compare word-by-word */
+          for (i = 0; i < eeprom_size / 2; i++) {
+            if (show_osd != 0) {
+              format_string_to_buffer_10545140(osd_buf,(char *)0x105a9348/*ROM: "Verify Address:%04X"*/,(void *)(uintptr_t)i,eeprom_buf);
+              sr_dma_command((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
+            }
+            if ((eeprom_buf[i] != verify_buf[i]) || (eeprom_buf[i+1] != verify_buf[i+1])) {
+              if (show_osd != 0) {
+                format_string_to_buffer_10545140(osd_buf,(char *)0x105a935c/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
+                sr_dma_command((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
+                format_string_to_buffer_10545140(osd_buf,(char *)0x105a9370/*ROM*/,
+                  (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)verify_buf[i+1],
+                  (void *)(uintptr_t)eeprom_buf[i],(void *)(uintptr_t)eeprom_buf[i+1]);
+                sr_dma_command((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
+              }
+              ok = 0;
+              break;
+            }
+          }
+          heap_free_2((void *)verify_buf);
+        }
+        heap_free_2((void *)eeprom_buf);
+        svc_diag_ctrl_exit_service_mode(self);
+      }
+      heap_free_2((void *)csv_buf);
+    }
+  }
+  if ((ok != 0) && (show_osd != 0)) {
+    sr_dma_command((int)(uintptr_t)self,4,5,(void*)(0x105a93a4/*ROM*/),0,0xff);
+  }
+  check_kernel_call_success_10459fea(0x7d0);
+  if (show_osd != 0) {
+    update_field_at_offset_0x20((int)(uintptr_t)self);
+  }
+  cls_105ab468_delete(&file_obj,2);
+  return ok;
+}
+
+/* @k10d eeprom_svc_size_code_to_bytes @ 0x1046e3d8
+ * name: verified (ROM-verified: EEPROM size-code to byte-count mapper)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Maps EEPROM size code to byte count: 1->0x80, 2->0x100, 3->0x200, 4->0x400,
+ *   5->0x800, 6->0x1000, 7->0x2000, 8->0x4000.
+ * @end */
+uint32_t eeprom_svc_size_code_to_bytes(ServiceCtrl *self)
+
+{
+  uint32_t size_code;
+  cls_105a6f84 eeprom_cfg;
+
+  cls_105a6f84_new(&eeprom_cfg);
+  copy_eight_bytes_from_struct((int)self->eeprom_cfg,&eeprom_cfg);
+  size_code = invoke_virtual_slot_two_10460a5c((void *)&eeprom_cfg);
+  cls_105a6f84_delete(&eeprom_cfg,2);
+
+  switch(size_code) {
+    case 1:  return 0x80;
+    case 2:  return 0x100;
+    case 3:  return 0x200;
+    case 4:  return 0x400;
+    case 5:  return 0x800;
+    case 6:  return 0x1000;
+    case 7:  return 0x2000;
+    case 8:  return 0x4000;
+    default: return 0;
+  }
+}
+
+/* @k10d eeprom_svc_save_lens_csv @ 0x1046e46e
+ * name: verified (ROM-verified: LENS 8-bit EEPROM save to CSV, SPI 0x67)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Reads the lens 8-bit EEPROM via CPUCOM SPI 0x67, formats as CSV hex
+ *   ("; 00 01...", "%02X"), and writes to the SD card file.
+ * @end */
+int eeprom_svc_save_lens_csv(ServiceCtrl *self, void *arg2)
+
+{
+  EepromTransferReq cfg;
+  void *sd_fs;
+  char *line_buf;
+  uint8_t *cell_buf;
+  uint8_t *eeprom_buf;
+  int eeprom_size = 0x800;
+  uint32_t handle = 0;
+  int ok;
+  char *addr_str;
+  uint row_count;
+  uint row;
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  line_buf = (char *)heap_alloc_2(0x400);
+  cell_buf = (uint8_t *)heap_alloc_2(0x200);
+  sd_fs = sdfs_from_camera();
+  call_with_offset_lock_10480e32(sd_fs,arg2);
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
+  if (ok != 0) {
+    eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+    cfg.offset = 0;
+    cfg.size = (uint16_t)eeprom_size;
+    cfg.buffer = eeprom_buf;
+    svc_diag_ctrl_enter_service_mode(self);
+    addr_str = (char *)0x1;
+    svc_eeprom_raw_read(self,&cfg,1);
+    svc_diag_ctrl_exit_service_mode(self);
+    row_count = (uint)(eeprom_size / 16);
+    if (0 < row_count) {
+      for (row = 0; row < row_count; row++) {
+        /* Every 16th row: write header line */
+        if ((row & 0xf) == 0) {
+          format_string_to_buffer_10545140(line_buf,(char *)0x105a93b0/*ROM*/,addr_str,&handle);
+          format_string_to_buffer_10545140(cell_buf,(char *)0x105a940c/*ROM*/,addr_str,&handle);
+          copy_string_to_buffer(line_buf,cell_buf);
+          format_string_to_buffer_10545140(cell_buf,(char *)0x105a9468/*ROM*/,addr_str,&handle);
+          copy_string_to_buffer(line_buf,cell_buf);
+          sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
+        }
+        /* Write 16 8-bit bytes as CSV hex */
+        format_string_to_buffer_10545140(line_buf,(char *)0x105a94c4/*ROM*/,(void *)(uintptr_t)(row * 0x10),&handle);
+        {
+          int col;
+          for (col = 0; col < 16; col++) {
+            format_string_to_buffer_10545140(cell_buf,
+              (col == 15) ? (char *)0x105a9548/*ROM: \"%02X\"\r\n*/ : (char *)0x105a94d0/*ROM: \"%02X\","*/,
+              (void *)(uintptr_t)eeprom_buf[row * 16 + col]);
+            copy_string_to_buffer(line_buf,cell_buf);
+          }
+        }
+        sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
+      }
+    }
+    /* Write footer */
+    format_string_to_buffer_10545140(line_buf,(char *)0x105a9554/*ROM*/,addr_str,&handle);
+    sdfs_write(sd_fs, handle, line_buf, count_string_bytes(line_buf));
+    heap_free_2((void *)eeprom_buf);
+    sdfs_close(sd_fs, handle);
+  }
+  heap_free_2((void *)line_buf);
+  heap_free_2((void *)cell_buf);
+  return ok;
+}
+
+/* @k10d eeprom_svc_load_verify_lens_csv @ 0x1046e95c
+ * name: verified (ROM-verified: LENS 8-bit EEPROM load + verify from CSV)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Loads lens 8-bit EEPROM from CSV, writes back via CPUCOM SPI 0x67, re-reads and
+ *   compares byte-by-byte. Preserves exact 0x800 byte-compare verify loop.
+ * @end */
+bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
+
+{
+  EepromTransferReq cfg;
+  void *sd_fs;
+  uint8_t *csv_buf = 0;
+  uint8_t *eeprom_buf = 0;
+  uint8_t *verify_buf = 0;
+  int eeprom_size = 0x800;
+  uint32_t handle = 0;
+  bool verified = false;
+  char osd_buf[80];
+  cls_105ab468 file_obj;
+  int i;
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  sd_fs = sdfs_from_camera();
+  sr_dma_command((int)(uintptr_t)self,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
+  cls_105ab468_new(&file_obj);
+  if (call_with_offset_lock_1048101c(sd_fs,arg2,&file_obj) != 0) {
+    if (sdfs_open(sd_fs, arg2, 1, &handle) != 0) {
+      csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
+      sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
+      sdfs_close(sd_fs, handle);
+      svc_diag_ctrl_enter_service_mode(self);
+      csv_buf[file_obj.field_0x10] = 0;
+      eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+      cfg.offset = 0;
+      cfg.size = (uint16_t)eeprom_size;
+      cfg.buffer = eeprom_buf;
+      svc_eeprom_raw_read(self,&cfg,1);
+      verified = eeprom_svc_parse_csv_hex(self,(int)eeprom_buf,eeprom_size,(int)csv_buf);
+      if (verified) {
+        /* Write CSV data back to EEPROM */
+        cfg.offset = 0;
+        cfg.size = (uint16_t)eeprom_size;
+        cfg.buffer = eeprom_buf;
+        svc_eeprom_raw_write(self,&cfg,1);
+        /* Re-read and verify */
+        verify_buf = (uint8_t *)heap_alloc_2(eeprom_size);
+        cfg.offset = 0;
+        cfg.size = (uint16_t)eeprom_size;
+        cfg.buffer = verify_buf;
+        svc_eeprom_raw_read(self,&cfg,1);
+        /* Exact stock verify loop: compare byte-by-byte */
+        for (i = 0; i < eeprom_size; i++) {
+          format_string_to_buffer_10545140(osd_buf,(char *)0x105a9560/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
+          sr_dma_command((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
+          if (eeprom_buf[i] != verify_buf[i]) {
+            format_string_to_buffer_10545140(osd_buf,(char *)0x105a9574/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
+            sr_dma_command((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
+            format_string_to_buffer_10545140(osd_buf,(char *)0x105a9588/*ROM*/,
+              (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)eeprom_buf[i]);
+            sr_dma_command((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
+            verified = false;
+            break;
+          }
+        }
+        heap_free_2((void *)verify_buf);
+      }
+      else {
+        format_string_to_buffer_10545140(osd_buf,(char *)0x105a959c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
+        sr_dma_command((int)(uintptr_t)self,5,3,osd_buf,4,7);
+      }
+      heap_free_2((void *)eeprom_buf);
+      heap_free_2((void *)csv_buf);
+      svc_diag_ctrl_exit_service_mode(self);
+    }
+  }
+  if (verified) {
+    sr_dma_command((int)(uintptr_t)self,4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
+  }
+  check_kernel_call_success_10459fea(0x7d0);
+  update_field_at_offset_0x20((int)(uintptr_t)self);
+  cls_105ab468_delete(&file_obj,2);
+  return verified;
+}
+
+/* @k10d eeprom_svc_parse_csv_hex @ 0x1046ec2a
+ * name: verified (ROM-verified: CSV hex parser)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Parses quoted hex tokens from CSV: ":XXXX" sets offset, 4-hex-digit token
+ *   (vs "****") writes big-endian 16-bit body word, 2-hex-digit token (vs "**")
+ *   writes 8-bit lens byte, "!"/";" = comment/terminator.
+ * @end */
+bool eeprom_svc_parse_csv_hex(ServiceCtrl *self, int out_base, int out_size, int csv_base)
+
+{
+  uint8_t *out = (uint8_t *)out_base;
+  char *csv = (char *)csv_base;
+  char *line_buf;
+  char *tok_buf;
+  int line_len = 0;
+  int pos = 0;
+  int addr = 0;
+  int width_mode = 0;
+  bool error = false;
+
+  line_buf = (char *)heap_alloc_2(0x400);
+  tok_buf = (char *)heap_alloc_2(0x80);
+  do {
+    if ((error) || (eeprom_svc_read_line(self,csv,&line_len,line_buf) == 0)) {
+      heap_free_2((void *)line_buf);
+      heap_free_2((void *)tok_buf);
+      return !error;
+    }
+    pos = 0;
+    if (*line_buf != '\0') {
+      do {
+        if (line_buf[pos] == '"') {
+          char c = line_buf[pos + 1];
+          if ((c == ':') && (line_buf[pos + 6] == '"')) {
+            /* ":XXXX" — set offset */
+            tok_buf[0] = line_buf[pos + 2];
+            tok_buf[1] = line_buf[pos + 3];
+            tok_buf[2] = line_buf[pos + 4];
+            tok_buf[3] = line_buf[pos + 5];
+            tok_buf[4] = '\0';
+            addr = (int)allocate_buffer_with_status(tok_buf,(uint32_t *)0x0,0x10) & 0xffff;
+            pos += 6;
+          }
+          else if ((line_buf[pos + 5] == '"') && ((line_buf[pos + 3] != '"') && (width_mode != 2))) {
+            /* 4-hex-digit token — write big-endian 16-bit body word */
+            width_mode = 1;
+            tok_buf[0] = c;
+            tok_buf[1] = line_buf[pos + 2];
+            tok_buf[2] = line_buf[pos + 3];
+            tok_buf[3] = line_buf[pos + 4];
+            tok_buf[4] = '\0';
+            if (compare_null_terminated_strings(tok_buf,&DAT_105a95c0/*ROM: "****"*/) != 0) {
+              if (((uint)(out_size / 2) & 0xffffU) <= (uint)addr) {
+                error = true;
+                break;
+              }
+              uint val = allocate_buffer_with_status(tok_buf,(uint32_t *)0x0,0x10);
+              out[addr * 2] = (char)((val & 0xffff) >> 8);
+              out[addr * 2 + 1] = (char)(val & 0xffff);
+            }
+            addr = (addr + 1) & 0xffff;
+            pos += 5;
+          }
+          else if ((line_buf[pos + 3] == '"') && (width_mode != 1)) {
+            /* 2-hex-digit token — write 8-bit lens byte */
+            width_mode = 2;
+            tok_buf[0] = c;
+            tok_buf[1] = line_buf[pos + 2];
+            tok_buf[2] = '\0';
+            if (compare_null_terminated_strings(tok_buf,&DAT_105a95c8/*ROM: "**"*/) != 0) {
+              if (out_size <= addr) {
+                error = true;
+                break;
+              }
+              int val = allocate_buffer_with_status(tok_buf,(uint32_t *)0x0,0x10);
+              out[addr] = (char)val;
+            }
+            addr = (addr + 1) & 0xffff;
+            pos += 3;
+          }
+          else if ((c == '!') || (c == ';')) break;
+        }
+        pos++;
+      } while (line_buf[pos] != '\0');
+    }
+    csv += line_len;
+  } while(true);
+}
+
+/* @k10d eeprom_svc_read_line @ 0x1046ee6c
+ * name: verified (ROM-verified: CRLF line splitter)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Copies a line from source buffer to destination until CRLF is found.
+ *   Returns byte count in *arg3, and 1 if line was terminated by CRLF.
+ * @end */
+uint32_t eeprom_svc_read_line(ServiceCtrl *self, char *src, int *len_out, void *dst)
+
+{
+  char *out = (char *)dst;
+  int pos = 0;
+  uint32_t terminated = 0;
+
+  if (*src != '\0') {
+    do {
+      if ((src[pos] == '\r') && (src[pos + 1] == '\n')) {
+        out[pos] = 0;
+        pos += 2;
+        terminated = 1;
+        break;
+      }
+      out[pos] = src[pos];
+      pos++;
+    } while (src[pos] != '\0');
+  }
+  *len_out = pos;
+  return terminated;
+}
+
+/* @k10d rom_dump_companion_to_sd @ 0x1046eea6
+ * name: verified (ROM-verified: COMPANION 256 KiB ROM dumper to SD)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Dumps 256 KiB of companion ROM to SD card in 16 x 16 KiB chunks
+ *   from 0x0C0000..0x0FFFFF -> CPU_ROM_STORE. Service menu item 7.
+ * @end */
+int rom_dump_companion_to_sd(ServiceCtrl *self, void *arg2)
+
+{
+  EepromTransferReq cfg;
+  void *sd_fs;
+  uint8_t *rom_buf;
+  uint32_t handle = 0;
+  int ok;
+  uint chunk;
+  uint rom_addr;
+
+  cfg.offset = 0;
+  cfg.size = 0;
+  cfg.buffer = 0;
+  sd_fs = sdfs_from_camera();
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
+  if (ok != 0) {
+    svc_diag_ctrl_enter_service_mode(self);
+    rom_buf = (uint8_t *)heap_alloc_2(0x4000);
+    rom_addr = CPU_ROM_STORE;
+    cfg.size = 0x4000;
+    cfg.buffer = rom_buf;
+    for (chunk = 0; chunk < 16; chunk++) {
+      cfg.offset = rom_addr;
+      ok = svc_transport_read_companion_chunk(self,&cfg.offset);
+      if (ok == 0) break;
+      sdfs_write(sd_fs, handle, rom_buf, 0x4000);
+      rom_addr += 0x4000;
+    }
+    sdfs_close(sd_fs, handle);
+    heap_free_2((void *)rom_buf);
+    svc_diag_ctrl_exit_service_mode(self);
+  }
+  if (ok == 0) {
+    sr_dma_command((int)(uintptr_t)self,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
+  }
+  return ok;
+}
+
+/* @k10d rom_dump_main_flash_to_sd @ 0x1046efa8
+ * name: verified (ROM-verified: MAIN 8 MiB FLASH ROM dumper to SD)
+ * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
+ * purpose:
+ *   Dumps 8 MiB of main flash ROM to SD card: 0x10000000 len 0x800000 -> DSP_ROM_STORE.
+ *   Service menu item 8.
+ * @end */
+int rom_dump_main_flash_to_sd(ServiceCtrl *self, void *arg2)
+
+{
+  void *sd_fs;
+  uint32_t handle = 0;
+  int ok;
+
+  sd_fs = sdfs_from_camera();
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
+  if (ok != 0) {
+    /* Write 8 MiB of main flash ROM to SD card */
+    sdfs_write(sd_fs, handle, (void *)DSP_ROM_STORE, 0x800000);
+    sdfs_close(sd_fs, handle);
+  }
+  return ok;
+}
+
+/* @k10d svc_transport_read_companion_chunk @ 0x1046f01e
+ * name: verified (ROM-verified: sync read companion memory/ROM chunk)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Synchronous read of a companion memory/ROM chunk via CPUCOM. Clears done flag,
+ *   reads sensor data, sets done flag on success.
+ * @end */
+int svc_transport_read_companion_chunk(ServiceCtrl *self, void *arg2)
+
+{
+  int ok;
+
+  eventflag_clr_flg(self->done_flg,1);
+  ok = cpucom_svc_read_companion_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(int *)arg2);
+  if (ok != 0) {
+    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  }
+  return ok;
+}
+
+/* @k10d svc_transport_unpack_be32_words @ 0x1046f06c
+ * name: verified (ROM-verified: sync read companion memory & unpack BE32 words)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Reads companion memory via CPUCOM and unpacks bytes into big-endian 32-bit words.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
+ * @end */
+int svc_transport_unpack_be32_words(ServiceCtrl *self, uint32_t arg2, int byte_len, int out_base)
+
+{
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *out = (uint32_t *)out_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
+  }
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  empty_stub_function_103b76f0(0);
+  empty_noop_stub_103b76f2(0);
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Zero-initialize buffer */
+  for (i = 0; i < word_count * 4; i++) {
+    buf[i] = 0;
+  }
+
+  cfg.offset = arg2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_transport_read_companion_chunk(self,&cfg);
+
+  if (word_count > 0) {
+    /* Unpack BE32 words: MSB at +0 */
+    for (i = 0; i < word_count; i++) {
+      out[i] = ((uint32_t)buf[i * 4 + 0] << 0x18) |
+               ((uint32_t)buf[i * 4 + 1] << 0x10) |
+               ((uint32_t)buf[i * 4 + 2] << 8)    |
+               ((uint32_t)buf[i * 4 + 3]);
+    }
+  }
+
+  heap_free_2((void *)buf);
+  return ok;
+}
+
+/* @k10d svc_transport_write_companion_chunk @ 0x1046f1d8
+ * name: verified (ROM-verified: sync write companion memory chunk)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Synchronous write of a companion memory chunk via CPUCOM. Clears done flag,
+ *   sends buffer in chunks, sets done flag on success.
+ * @end */
+int svc_transport_write_companion_chunk(ServiceCtrl *self, void *arg2)
+
+{
+  int ok;
+
+  eventflag_clr_flg(self->done_flg,1);
+  ok = cpucom_svc_write_companion_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,arg2);
+  if (ok != 0) {
+    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  }
+  return ok;
+}
+
+/* @k10d svc_transport_pack_and_write_companion @ 0x1046f226
+ * name: verified (ROM-verified: pack BE32 words & sync write companion memory)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Packs big-endian 32-bit words into a byte buffer and writes to companion memory.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
+ * @end */
+int svc_transport_pack_and_write_companion(ServiceCtrl *self, uint32_t arg2, int byte_len, int in_base)
+
+{
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *in = (uint32_t *)in_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
+  }
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Pack BE32 words: MSB at +0 */
+  for (i = 0; i < word_count; i++) {
+    uint32_t w = in[i];
+    buf[i * 4 + 0] = (uint8_t)(w >> 0x18);
+    buf[i * 4 + 1] = (uint8_t)(w >> 0x10);
+    buf[i * 4 + 2] = (uint8_t)(w >> 8);
+    buf[i * 4 + 3] = (uint8_t)w;
+  }
+
+  cfg.offset = arg2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_transport_write_companion_chunk(self,&cfg);
+
+  heap_free_2((void *)buf);
+  return ok;
+}
+
+/* @k10d svc_eeprom_raw_read @ 0x1046f362
+ * name: verified (ROM-verified: sync raw EEPROM read, dev=0 body SPI 0x62, dev=1 lens SPI 0x67)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Synchronous raw EEPROM read via CPUCOM. Clears done flag, reads data in chunks,
+ *   sets done flag on success.
+ * @end */
+int svc_eeprom_raw_read(ServiceCtrl *self, void *arg2, uint32_t arg3)
+
+{
+  int ok;
+
+  eventflag_clr_flg(self->done_flg,1);
+  ok = cpucom_svc_read_eeprom_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
+  if (ok != 0) {
+    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  }
+  return ok;
+}
+
+/* @k10d svc_eeprom_read_body_unpack @ 0x1046f3b4
+ * name: verified (ROM-verified: sync read BODY EEPROM (dev=0) & unpack BE32 words)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Reads body EEPROM via CPUCOM and unpacks bytes into big-endian 32-bit words.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
+ * @end */
+int svc_eeprom_read_body_unpack(ServiceCtrl *self, uint32_t arg2, int byte_len, int out_base)
+
+{
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *out = (uint32_t *)out_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
+  }
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Zero-initialize buffer */
+  for (i = 0; i < word_count * 4; i++) {
+    buf[i] = 0;
+  }
+
+  cfg.offset = arg2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_eeprom_raw_read(self,&cfg,0);
+
+  if (word_count > 0) {
+    /* Unpack BE32 words: MSB at +0 */
+    for (i = 0; i < word_count; i++) {
+      out[i] = ((uint32_t)buf[i * 4 + 0] << 0x18) |
+               ((uint32_t)buf[i * 4 + 1] << 0x10) |
+               ((uint32_t)buf[i * 4 + 2] << 8)    |
+               ((uint32_t)buf[i * 4 + 3]);
+    }
+  }
+
+  heap_free_2((void *)buf);
+  return ok;
+}
+
+/* @k10d svc_eeprom_raw_write @ 0x1046f510
+ * name: verified (ROM-verified: sync raw EEPROM write, dev=0 body SPI 0x63, dev=1 lens SPI 0x68)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Synchronous raw EEPROM write via CPUCOM. Clears done flag, writes data in chunks,
+ *   sets done flag on success.
+ * @end */
+int svc_eeprom_raw_write(ServiceCtrl *self, void *arg2, uint32_t arg3)
+
+{
+  int ok;
+
+  eventflag_clr_flg(self->done_flg,1);
+  ok = send_sensor_data_via_cpucom((int *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
+  if (ok != 0) {
+    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  }
+  return ok;
+}
+
+/* @k10d svc_eeprom_pack_and_write_body @ 0x1046f562
+ * name: verified (ROM-verified: pack BE32 words & sync write BODY EEPROM (dev=0))
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Packs big-endian 32-bit words into a byte buffer and writes to body EEPROM.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
+ * @end */
+int svc_eeprom_pack_and_write_body(ServiceCtrl *self, uint32_t arg2, int byte_len, int in_base)
+
+{
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *in = (uint32_t *)in_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
+  }
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Pack BE32 words: MSB at +0 */
+  for (i = 0; i < word_count; i++) {
+    uint32_t w = in[i];
+    buf[i * 4 + 0] = (uint8_t)(w >> 0x18);
+    buf[i * 4 + 1] = (uint8_t)(w >> 0x10);
+    buf[i * 4 + 2] = (uint8_t)(w >> 8);
+    buf[i * 4 + 3] = (uint8_t)w;
+  }
+
+  cfg.offset = arg2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_eeprom_raw_write(self,&cfg,0);
+
+  heap_free_2((void *)buf);
+  return ok;
+}
+
+/* @k10d svc_eeprom_commit_reload @ 0x1046f6a0
+ * name: verified (ROM-verified: sync commit/reload body EEPROM via send_cpucom_command_sequence)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Synchronous commit/reload of body EEPROM. Clears done flag, sends CPUCOM command
+ *   sequence, sets done flag on success.
+ * @end */
+int svc_eeprom_commit_reload(ServiceCtrl *self)
+
+{
+  int ok;
+
+  eventflag_clr_flg(self->done_flg,1);
+  ok = send_cpucom_command_sequence_104628be((char *)self->cpucom_drv,self->listener_cb);
+  if (ok != 0) {
+    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  }
+  return ok;
+}
+
+/* @k10d svc_eeprom_read_lens_unpack @ 0x1046f6ea
+ * name: verified (ROM-verified: sync read LENS EEPROM (dev=1) & unpack BE32 words)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Reads lens EEPROM via CPUCOM and unpacks bytes into big-endian 32-bit words.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
+ * @end */
+int svc_eeprom_read_lens_unpack(ServiceCtrl *self, uint32_t arg2, int byte_len, int out_base)
+
+{
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *out = (uint32_t *)out_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
+  }
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Zero-initialize buffer */
+  for (i = 0; i < word_count * 4; i++) {
+    buf[i] = 0;
+  }
+
+  cfg.offset = arg2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_eeprom_raw_read(self,&cfg,1);
+
+  if (word_count > 0) {
+    /* Unpack BE32 words: MSB at +0 */
+    for (i = 0; i < word_count; i++) {
+      out[i] = ((uint32_t)buf[i * 4 + 0] << 0x18) |
+               ((uint32_t)buf[i * 4 + 1] << 0x10) |
+               ((uint32_t)buf[i * 4 + 2] << 8)    |
+               ((uint32_t)buf[i * 4 + 3]);
+    }
+  }
+
+  heap_free_2((void *)buf);
+  return ok;
+}
+
+/* @k10d svc_eeprom_pack_and_write_lens @ 0x1046f846
+ * name: verified (ROM-verified: pack BE32 words & sync write LENS EEPROM (dev=1))
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Packs big-endian 32-bit words into a byte buffer and writes to lens EEPROM.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
+ * @end */
+int svc_eeprom_pack_and_write_lens(ServiceCtrl *self, uint32_t arg2, int byte_len, int in_base)
+
+{
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *in = (uint32_t *)in_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
+  }
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Pack BE32 words: MSB at +0 */
+  for (i = 0; i < word_count; i++) {
+    uint32_t w = in[i];
+    buf[i * 4 + 0] = (uint8_t)(w >> 0x18);
+    buf[i * 4 + 1] = (uint8_t)(w >> 0x10);
+    buf[i * 4 + 2] = (uint8_t)(w >> 8);
+    buf[i * 4 + 3] = (uint8_t)w;
+  }
+
+  cfg.offset = arg2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_eeprom_raw_write(self,&cfg,1);
+
+  heap_free_2((void *)buf);
+  return ok;
+}
+
+/* @k10d svc_menu_display_dispatch @ 0x1046f984
+ * name: verified (ROM-verified: service-menu display/mode helper dispatcher)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Dispatches service-menu display operations based on selector value (0-3).
+ *   NOTE: preserves r7_in passthrough on case 3!
+ * @end */
+void svc_menu_display_dispatch(ServiceCtrl *self, int arg2, uint32_t arg3, uint32_t r7_in)
+
+{
+  if (arg2 == 0) {
+    build_and_send_two_byte_payload_10470c54((int)(uintptr_t)self,arg3);
+  }
+  else if (arg2 == 1) {
+    issue_sr_dma_command((int)(uintptr_t)self,arg3);
+  }
+  else if (arg2 == 2) {
+    build_and_send_two_byte_payload_10470c54((int)(uintptr_t)self,arg3);
+    issue_sr_dma_command((int)(uintptr_t)self,arg3);
+  }
+  else if (arg2 == 3) {
+    /* r7_in passthrough — critical for FRV calling convention */
+    build_and_send_two_byte_payload_10470d38((int)(uintptr_t)self,(uint32_t)(3),(uint32_t)(arg3),(void *)(r7_in));
+  }
+}
+
+/* @k10d svc_menu_release_aging_loop @ 0x1046f9e4
+ * name: verified (ROM-verified: service-menu release aging loop)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Runs release cycles for dust removal aging. Shows "RELEASE TIMES" progress when
+ *   arg3 != 0. Loops arg2 times, or until stopped when arg2 < 1 (aging mode).
+ * @end */
+void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uint8_t *arg4)
+
+{
+  char osd_buf[80];
+  int singleton;
+  uint32_t dispatcher;
+  void *rel_ctx;
+  cls_105a6eac cfg;
+  int cycle = 0;
+  bool finite = (0 < (int)arg2);
+
+  singleton = get_or_create_singleton_object_104bb22a();
+  dispatcher = *(uint32_t *)(singleton + 4);
+  rel_ctx = self->release_ctx;
+  self->cancel_flag = 0;
+  svc_display_mgr_post_event(self,1);
+  release_context_two_fields(rel_ctx);
+  release_three_sub_objects((uint32_t)rel_ctx);
+  configure_object_subsystem((int)(uintptr_t)self,0);
+  cls_105a6eac_new(&cfg);
+
+  /* Wait for initial state */
+  if (self->cancel_flag == '\0') {
+    do {
+      copy_four_bytes_from_struct_field_1045e59a((int)self->eeprom_cfg,&cfg);
+      if (test_field_bit_or_nonzero(&cfg,4) != 0) break;
+      check_kernel_call_success_10459fea(0xa);
+    } while (self->cancel_flag == '\0');
+  }
+
+  /* Show "RELEASE TIMES" header if requested */
+  if (arg3 != 0) {
+    sr_dma_command((int)(uintptr_t)self,2,5,(byte *)(0x105a95d8/*ROM*/),7,0xff);
+  }
+
+  /* Main release cycle loop */
+  do {
+    if (self->cancel_flag != '\0') break;
+    cycle++;
+
+    /* Show progress: "n" or "n / m" */
+    if (arg3 != 0) {
+      osd_buf[0] = '\0';
+      if (finite) {
+        format_string_to_buffer_10545140(osd_buf,(char *)0x105a95ec/*ROM: "%4d / %4d"*/,(void *)(uintptr_t)cycle,arg2);
+      } else {
+        format_string_to_buffer_10545140(osd_buf,(char *)0x105a95e8/*ROM: "%4d"*/,(void *)(uintptr_t)cycle,arg2);
+      }
+      sr_dma_command((int)(uintptr_t)self,4,7,(byte *)osd_buf,7,0xff);
+    }
+
+    /* Release cycle */
+    release_three_sub_objects((uint32_t)rel_ctx);
+    if (finite) {
+      dispatch_mode_transition_104b7cd0((int)(dispatcher),(char *)self->listener_cb,0);
+    }
+
+    /* Wait for transaction completion */
+    while (check_transaction_context_flag((int)rel_ctx) != 0 &&
+           self->cancel_flag == '\0') {
+      check_kernel_call_success_10459fea(0x1);
+    }
+    release_struct_fields_10466d06(rel_ctx);
+
+    while (check_transaction_context_valid((int)rel_ctx) != 0 &&
+           self->cancel_flag == '\0') {
+      check_kernel_call_success_10459fea(0x1);
+    }
+    release_context_two_fields(rel_ctx);
+
+    while (check_transaction_context_flag((int)rel_ctx) != 0 &&
+           self->cancel_flag == '\0') {
+      check_kernel_call_success_10459fea(0x1);
+    }
+    release_struct_fields_10466d06(rel_ctx);
+
+    while (check_transaction_context_valid((int)rel_ctx) != 0 &&
+           self->cancel_flag == '\0') {
+      check_kernel_call_success_10459fea(0x1);
+    }
+    release_context_two_fields(rel_ctx);
+    release_struct_fields_10466d8a(rel_ctx);
+    check_kernel_call_success_10459fea(0x64);
+
+  } while (!finite || cycle < (int)arg2);
+
+  /* Teardown */
+  configure_object_subsystem((int)(uintptr_t)self,1);
+  release_struct_fields_10466d8a(rel_ctx);
+  release_context_two_fields(rel_ctx);
+  svc_display_mgr_post_event(self,0);
+
+  /* Show "END" if requested */
+  if (arg3 != 0) {
+    sr_dma_command((int)(uintptr_t)self,6,8,(byte *)(0x105a95f8/*ROM: "END"*/),2,0xff);
+  }
+
+  self->cancel_flag = 0;
+  svc_display_mgr_post_event(self,0);
+  cls_105a6eac_delete(&cfg,2);
+}
+
+/* @k10d svc_set_cancel_flag @ 0x1046fd04
+ * name: verified (ROM-verified: sets cancel/abort flag *(uint8_t*)(self+0x10) = 1)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
+ * purpose:
+ *   Sets the cancel/abort flag on the ServiceCtrl object.
+ * @end */
+void svc_set_cancel_flag(ServiceCtrl *self)
+
+{
+  self->cancel_flag = 1;
+}
+
+/* @k10d svc_diag_set_led_mode_2 @ 0x1046fd0c
+ * Service diagnostics: set LED mode via diag_ctrl (passes 2 or 0).
+ * @end */
+void svc_diag_set_led_mode_2(ServiceCtrl *self, int arg2)
+
+{
+  uint32_t mode;
+
+  mode = 2;
+  if (arg2 == 0) {
+    mode = 0;
+  }
+  call_helper_with_stack_param_10462c8e(self->diag_ctrl, mode);
+}
+
+/* @k10d svc_diag_set_indicator_a @ 0x1046fd28
+ * Service diagnostics: set indicator A via diag_ctrl (passes 1 or 0xff).
+ * @end */
+void svc_diag_set_indicator_a(ServiceCtrl *self, int arg2)
+
+{
+  uint32_t val;
+
+  val = 1;
+  if (arg2 == 0) {
+    val = 0xff;
+  }
+  call_helper_with_stack_param_10462cd6(self->diag_ctrl, val);
+}
+
+/* @k10d svc_diag_set_superimpose_all_on @ 0x1046fd44
+ * Service diagnostics: set SUPERIMPOSE ALL ON via diag_ctrl (passes 10 or 0xff).
+ * @end */
+void svc_diag_set_superimpose_all_on(ServiceCtrl *self, int arg2)
+
+{
+  uint32_t val;
+
+  val = 10;
+  if (arg2 == 0) {
+    val = 0xff;
+  }
+  call_helper_with_stack_param_10462cb2(self->diag_ctrl, val);
+}
+
+/* @k10d svc_diag_set_indicator_b_mmio @ 0x1046fd70
+ * Service diagnostics: set indicator B via diag_ctrl (passes 3 or 0xff) + sets MMIO bit 0x7f.
+ * @end */
+void svc_diag_set_indicator_b_mmio(ServiceCtrl *self, int arg2)
+
+{
+  void *sram_buf;
+  uint32_t val;
+
+  val = 3;
+  if (arg2 == 0) {
+    val = 0xff;
+  }
+  call_helper_with_stack_param_10462cb2(self->diag_ctrl, val);
+  sram_buf = (void *)get_or_init_sram_buffer_104277bc();
+  val = read_table_entry_field(sram_buf, 0x7f);
+  set_bit_in_mmio_register(val, arg2);
+}
+
+/* @k10d svc_diag_set_indicator_c @ 0x1046fd9e
+ * Service diagnostics: set indicator C via diag_ctrl (passes 2 or 0xff).
+ * @end */
+void svc_diag_set_indicator_c(ServiceCtrl *self, int arg2)
+
+{
+  uint32_t val;
+
+  val = 2;
+  if (arg2 == 0) {
+    val = 0xff;
+  }
+  call_helper_with_stack_param_10462cb2(self->diag_ctrl, val);
+}
+
+/* @k10d svc_lens_comm_check @ 0x1046fdba
+ * Service diagnostics: LENS COMUNICATION CHECK — shows OSD, waits 200ms, runs lens check.
+ * ROM string: "LENS COMUNICATION CHECK" (0x105a95fc)
+ * @end */
+void svc_lens_comm_check(ServiceCtrl *self)
+
+{
+  uint16_t *cfg_h;
+  uint32_t auStack_14[2];
+
+  cfg_h = (uint16_t *)auStack_14;
+  self->lens_comm_cancel = 0;
+  svc_display_mgr_post_event(self, 1);
+  /* Show "LENS COMUNICATION CHECK" OSD */
+  cfg_h[1] = 7;
+  cfg_h[3] = 0xff;
+  sr_dma_command((int)(uintptr_t)self, 4, 3, (byte *)(0x105a95fc/*ROM*/), cfg_h[1], cfg_h[3]);
+  /* Wait 200ms */
+  check_kernel_call_success_10459fea(0xc8);
+  /* Run lens comm check via diag_ctrl */
+  svc_diag_ctrl_enter_service_mode(self);
+  call_helper_with_offset_and_zero_1046307c((int *)(self->diag_ctrl));
+  self->lens_comm_cancel = 0;
+  svc_display_mgr_post_event(self, 0);
+}
+
+/* @k10d svc_lens_comm_check_cancel @ 0x1046fe2a
+ * Service diagnostics: cancel LENS COMUNICATION CHECK (sets +0x11 = 1).
+ * @end */
+void svc_lens_comm_check_cancel(ServiceCtrl *self)
+
+{
+  self->lens_comm_cancel = 1;
+}
+
+/* @k10d svc_af_pint_offset_monitor @ 0x1046fe32
+ * Service diagnostics: AF PINT OFFSET live monitor — shows ICCD/OBJ2M/SHIFT values.
+ * ROM strings: "AF PINT OFFSET" (0x105a9614), "ICCD PINT: %4d[UM]" (0x105a9624),
+ *              "OBJ 2M : %4d[MM]" (0x105a9638), "PINT SHIFT:%5d[UM]" (0x105a964c)
+ * @end */
+void svc_af_pint_offset_monitor(ServiceCtrl *self)
+
+{
+  void *val;
+  uint8_t *osd_buf;
+  uint16_t *cfg_h;
+  /* stock frame offsets 0xa0..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_a0[2];
+    uint8_t pad_0_[48];
+    uint8_t auStack_68[80];
+  } frame_;
+  struct {   /* stock frame layout: SP-0x18 .. SP-0x8 (0x10 bytes) */
+    cls_105a6cb4 cStack_18;  /* +0x00 */
+    cls_105a6b4c cStack_10;  /* +0x08 */
+    uint8_t tail_[4];
+  } _cfg_18;
+
+  cfg_h = (uint16_t *)frame_.auStack_a0;
+  self->af_pint_cancel = 0;
+  svc_display_mgr_post_event(self, 1);
+  cls_105a6cb4_new(&_cfg_18.cStack_18);
+  cls_105a6b4c_new(&_cfg_18.cStack_10);
+  check_kernel_call_success_10459fea(0x100);
+  /* Show "AF PINT OFFSET" header */
+  osd_buf = &DAT_105a9614/*ROM*/;
+  cfg_h[1] = 3;
+  cfg_h[3] = 0xff;
+  sr_dma_command((int)(uintptr_t)self, 2, 6, &DAT_105a9614/*ROM*/, cfg_h[1], cfg_h[3]);
+
+  /* Live monitor loop: poll volatile +0x12 cancel flag */
+  if (self->af_pint_cancel == 0) {
+    do {
+      copy_four_bytes_from_offset((int)self->eeprom_cfg, &_cfg_18.cStack_18);
+      copy_three_bytes_from_offset((int)self->eeprom_cfg, &_cfg_18.cStack_10);
+
+      /* ICCD PINT: %4d[UM] */
+      val = (void *)read_pair_from_object(&_cfg_18.cStack_18, 0);
+      format_string_to_buffer_10545140(frame_.auStack_68, &DAT_105a9624/*ROM*/, val, osd_buf);
+      cfg_h[1] = 7;
+      cfg_h[3] = 0xff;
+      osd_buf = frame_.auStack_68;
+      sr_dma_command((int)(uintptr_t)self, 4, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+
+      /* OBJ 2M : %4d[MM] */
+      val = (void *)read_pair_from_object(&_cfg_18.cStack_18, 1);
+      format_string_to_buffer_10545140(frame_.auStack_68, &DAT_105a9638/*ROM*/, val, osd_buf);
+      cfg_h[1] = 7;
+      cfg_h[3] = 0xff;
+      osd_buf = frame_.auStack_68;
+      sr_dma_command((int)(uintptr_t)self, 5, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+
+      /* PINT SHIFT:%5d[UM] */
+      val = (void *)read_two_byte_field(&_cfg_18.cStack_10);
+      format_string_to_buffer_10545140(frame_.auStack_68, &DAT_105a964c/*ROM*/, val, osd_buf);
+      cfg_h[1] = 7;
+      cfg_h[3] = 0xff;
+      osd_buf = frame_.auStack_68;
+      sr_dma_command((int)(uintptr_t)self, 7, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+
+      check_kernel_call_success_10459fea(0x80);
+    } while (self->af_pint_cancel == 0);
+  }
+
+  /* Teardown */
+  self->af_pint_cancel = 0;
+  svc_display_mgr_post_event(self, 0);
+  cls_105a6b4c_delete(&_cfg_18.cStack_10, 2);
+  cls_105a6cb4_delete(&_cfg_18.cStack_18, 2);
+}
+
+/* @k10d svc_af_pint_monitor_cancel @ 0x1046ffc2
+ * Service diagnostics: cancel AF PINT OFFSET monitor (sets +0x12 = 1).
+ * @end */
+void svc_af_pint_monitor_cancel(ServiceCtrl *self)
+
+{
+  self->af_pint_cancel = 1;
+}
+
+/* @k10d svc_superimpose_all_on_test @ 0x1046ffca
+ * Service diagnostics: SUPERIMPOSE ALL ON test — shows OSD, enables superimpose, polls +0x13.
+ * ROM string: " SUPERIMPOSE ALL ON..." (0x105a9660)
+ * @end */
+void svc_superimpose_all_on_test(ServiceCtrl *self)
+
+{
+  char cancel;
+  uint16_t *cfg_h;
+  uint32_t auStack_14[2];
+
+  cfg_h = (uint16_t *)auStack_14;
+  self->superimpose_cancel = 0;
+  svc_display_mgr_post_event(self, 1);
+  configure_timer_object((int)(uintptr_t)self, 1);
+  /* Show " SUPERIMPOSE ALL ON..." OSD */
+  cfg_h[1] = 3;
+  cfg_h[3] = 0xff;
+  sr_dma_command((int)(uintptr_t)self, 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
+  /* Enable superimpose */
+  svc_diag_set_superimpose_all_on(self, 1);
+
+  /* Poll volatile +0x13 cancel flag */
+  cancel = self->superimpose_cancel;
+  while (cancel == '\0') {
+    check_kernel_call_success_10459fea(0x64);
+    cancel = self->superimpose_cancel;
+  }
+
+  /* Disable superimpose + teardown */
+  svc_diag_set_superimpose_all_on(self, 0);
+  self->superimpose_cancel = 0;
+  svc_display_mgr_post_event(self, 0);
+}
+
+/* @k10d svc_superimpose_test_cancel @ 0x10470040
+ * Service diagnostics: cancel SUPERIMPOSE ALL ON test (sets +0x13 = 1).
+ * @end */
+void svc_superimpose_test_cancel(ServiceCtrl *self)
+
+{
+  self->superimpose_cancel = 1;
+}
+
+/* @k10d svc_osd_alloc_and_enable_display @ 0x10470048
+ * ServiceCtrl: allocates two 0x96000-byte OSD buffers, configures display, enables output.
+ * @end */
+void svc_osd_alloc_and_enable_display(ServiceCtrl *self)
+
+{
+  void *heap;
+  uint32_t buf_a;
+  int buf_b;
+  int debug_mode;
+  uint32_t display_state;
+
+  heap = (void *)get_system_heap();
+  buf_a = mempool_get_block(heap, (void *)0x96000, 0);
+  self->osd_buf_a = buf_a;
+
+  heap = (void *)get_system_heap();
+  buf_b = mempool_get_block(heap, (void *)0x96000, 0);
+  self->osd_buf_b = buf_b;
+
+  if (((int)self->osd_buf_a != 0) && (buf_b != 0)) {
+    sr_state_machine((int)self->sr_state_mgr, (int)self->osd_buf_a, buf_b);
+    sr_enable_channels(self->sr_state_mgr, 0x7fff);
+    sr_cal_transfer(self->sr_state_mgr, self->osd_buf_a, 1);
+    sr_cal_transfer(self->sr_state_mgr, self->osd_buf_b, 0);
+
+    debug_mode = svc_is_debug_mode_enabled(self);
+    if (debug_mode == 0) {
+      display_state = svc_is_debug_mode_enabled(self);
+      debug_mode = 0;
+    }
+    else {
+      display_state = svc_is_debug_mode_enabled(self);
+      debug_mode = 2;
+    }
+    svc_menu_display_dispatch(self, debug_mode, display_state, __frv_reg_unset(7));
+    display_output_enable(self->sr_state_mgr);
+    check_kernel_call_success_10459fea(0x1388);
+    deactivate_display_state((int)self->sr_state_mgr);
+  }
+
+  heap = (void *)get_system_heap();
+  mempool_release_block(heap, (void *)(uintptr_t)self->osd_buf_a);
+  heap = (void *)get_system_heap();
+  mempool_release_block(heap, (void *)(uintptr_t)self->osd_buf_b);
+  self->osd_buf_a = 0;
+  self->osd_buf_b = 0;
+}
+
+/* @k10d svc_dsp_adj_dat_save_to_sd @ 0x10470158
+ * ServiceCtrl: reads DSP adj blocks 3 & 0x85 (0x12000 B) via SRAM table 0xa7, writes to SD.
+ * @end */
+uint32_t svc_dsp_adj_dat_save_to_sd(ServiceCtrl *self, void *arg2)
+
+{
+  void *sram_buf;
+  uint32_t adj_table;
+  int heap_buf;
+  int ok;
+  int *sdfs;
+
+  uint32_t result;
+
+  sram_buf = (void *)get_or_init_sram_buffer_104277bc();
+  adj_table = read_table_entry_field(sram_buf, 0xa7);
+  result = 0;
+  heap_buf = heap_alloc_2(0x12000);
+  ok = copy_buffer_with_length_check(adj_table, 3, heap_buf, 0x1000);
+  if ((ok == 0) && (ok = copy_buffer_with_length_check(adj_table, 0x85, heap_buf + 0x2000, 0x8000), ok == 0)) {
+    sdfs = sdfs_from_camera();
+    uint32_t handle = 0;
+    if (sdfs_open((void *)sdfs, arg2, 0, &handle) != 0) {
+      result = (uint32_t)sdfs_write((void *)sdfs, handle, (void *)(uintptr_t)heap_buf, 0x12000);
+      sdfs_close((void *)sdfs, handle);
+    }
+  }
+  heap_free_2((void *)(uintptr_t)(heap_buf));
+  return result;
+}
+
+/* @k10d svc_dsp_adj_dat_load_from_sd @ 0x10470228
+ * ServiceCtrl: reads 0x12000 B from SD via sdfs_*, writes DSP adj blocks 3 & 0x85.
+ * @end */
+bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
+
+{
+  int *sdfs;
+  int handle;
+  bool ok;
+  struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
+    cls_105ab468 cStack_2c;  /* +0x00 */
+    uint32_t uStack_c;  /* +0x20 */
+  } _cfg_2c;
+
+  sdfs = sdfs_from_camera();
+  cls_105ab468_new(&_cfg_2c.cStack_2c);
+  handle = call_with_offset_lock_1048101c(sdfs, arg2, &_cfg_2c.cStack_2c);
+  ok = false;
+  if ((handle != 0) && (_cfg_2c.cStack_2c.field_0x10 == 0x12000)) {
+    _cfg_2c.uStack_c = 0;
+    if (sdfs_open((void *)sdfs, arg2, 1, &_cfg_2c.uStack_c) != 0) {
+      int heap_buf = heap_alloc_2(0x12000);
+      sdfs_read((void *)sdfs, _cfg_2c.uStack_c, (void *)(uintptr_t)heap_buf, 0x12000);
+      sdfs_close((void *)sdfs, _cfg_2c.uStack_c);
+      void *sram_buf = (void *)get_or_init_sram_buffer_104277bc();
+      uint32_t adj_table = read_table_entry_field(sram_buf, 0xa7);
+      copy_buffer_with_clamped_length(adj_table, 3, heap_buf, 0x1000);
+      ok = copy_buffer_with_clamped_length(adj_table, 0x85, heap_buf + 0x2000, 0x8000) == 0;
+      heap_free_2((cls_105c0074 *)(heap_buf));
+    }
+  }
+  cls_105ab468_delete(&_cfg_2c.cStack_2c, 2);
+  return ok;
+}
+
+/* @k10d svc_write_8byte_param_block @ 0x10470334
+ * ServiceCtrl: copies 8 bytes from source buffer to stack, passes to handler if flag set.
+ * @end */
+void svc_write_8byte_param_block(ServiceCtrl *self, int arg2, int arg3)
+
+{
+  int singleton;
+  int handler;
+  uint8_t buf[8];
+  int i;
+
+  singleton = get_or_create_singleton_object_1046d20c();
+  handler = *(int *)(singleton + 4);
+  if (arg3 != 0) {
+    for (i = 0; i < 8; i++) {
+      buf[i] = *(uint8_t *)(arg2 + i);
+    }
+    forward_param_to_helper_1046c8e8(handler, buf);
+    free_heap_if_flag_set_1045c56c(buf, 2);
+  }
+  call_helper_with_second_arg_1046c8d6(handler, (uint16_t *)(arg2));
+}
+
+/* @k10d svc_sdram_dma_verify_test @ 0x1047038c
+ * ServiceCtrl: 1 MiB ramp DMA verify test (ROM strings %08X != Dst:%08X / Error / Time:%dmS).
+ * @end */
+int svc_sdram_dma_verify_test(ServiceCtrl *self)
+
+{
+  uint32_t dma_cfg;
+  int ramp_val;
+  int loop_count;
+  void *src_buf;
+  uint32_t src_size;
+  void *dst_buf;
+  void *result_ptr;
+  uint8_t *msg_buf;
+  uint8_t *err_buf;
+  void *elapsed_ptr;
+  int compare_ok;
+  uint16_t *osd_cfg_h;
+  uint32_t auStack_90[2];
+  uint8_t auStack_60 [80];
+  struct {   /* stock frame layout: the callee reads past auStack_10 */
+    uint16_t auStack_10[2];
+    uint32_t uStack_c;
+  } _cfg_10;
+
+  osd_cfg_h = (uint16_t *)auStack_90;
+  dma_cfg = read_table_entry_field((void *)get_or_init_sram_buffer_104277bc(), 0x9c);
+  src_buf = (void *)mempool_get_block((void *)get_system_heap(), (void *)0x100000, 0);
+  dst_buf = (void *)mempool_get_block((void *)get_system_heap(), (void *)0x100000, 0);
+
+  /* Fill 1 MiB ramp: src[i] = i/4, dst[i] = 0 */
+  ramp_val = 0;
+  loop_count = 0xffff;
+  int offset = 0;
+  do {
+    *(int *)(offset + (int)src_buf) = ramp_val;
+    *(uint32_t *)(offset + (int)dst_buf) = 0;
+    *(int *)(offset + 4 + (int)src_buf) = ramp_val + 1;
+    *(uint32_t *)(offset + 4 + (int)dst_buf) = 0;
+    *(int *)(offset + 8 + (int)src_buf) = ramp_val + 2;
+    *(uint32_t *)(offset + 8 + (int)dst_buf) = 0;
+    *(int *)(offset + 0xc + (int)src_buf) = ramp_val + 3;
+    *(uint32_t *)(offset + 0xc + (int)dst_buf) = 0;
+    ramp_val = ramp_val + 4;
+    loop_count = loop_count - 1;
+    offset = offset + 0x10;
+  } while (-1 < loop_count);
+
+  int singleton = get_or_create_singleton_object_1046d20c();
+  uint32_t handler = *(uint32_t *)(singleton + 4);
+  _cfg_10.auStack_10[0] = 0;
+  _cfg_10.uStack_c = 0;
+  call_single_helper_1046cadc((uint32_t)(handler), (uint32_t)(_cfg_10.auStack_10));
+
+  src_size = 0x100000;
+  result_ptr = dst_buf;
+  compare_ok = split_copy_by_alignment(dma_cfg, (uint)src_buf, (uint)dst_buf, 0x100000);
+  elapsed_ptr = (void *)init_and_process_param_pair(handler, _cfg_10.auStack_10);
+
+  if (compare_ok == 0) {
+    msg_buf = auStack_60;
+    format_string_to_buffer_10545140(msg_buf, (char *)0x105a96b4/*ROM*/, result_ptr, (void *)src_size);
+    osd_cfg_h[1] = 7;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+  }
+  else {
+    err_buf = auStack_60;
+    format_string_to_buffer_10545140(err_buf, (char *)0x105a9678/*ROM*/, result_ptr, (void *)src_size);
+    osd_cfg_h[1] = 7;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
+
+    void *mismatch_ptr = (void *)0x0;
+    int mismatch_offset = 0;
+    do {
+      if (*(int *)(mismatch_offset + (int)src_buf) != *(int *)(mismatch_offset + (int)dst_buf)) {
+        msg_buf = auStack_60;
+        format_string_to_buffer_10545140(msg_buf, (char *)0x105a9688/*ROM*/, mismatch_ptr, err_buf);
+        osd_cfg_h[1] = 7;
+        osd_cfg_h[3] = 0xff;
+        sr_dma_command((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        format_string_to_buffer_10545140(msg_buf, (char *)0x105a969c/*ROM*/,
+          *(void **)((int)mismatch_ptr * 4 + (int)src_buf),
+          *(void **)((int)mismatch_ptr * 4 + (int)dst_buf));
+        osd_cfg_h[1] = 7;
+        osd_cfg_h[3] = 0xff;
+        sr_dma_command((int)(uintptr_t)self, 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        compare_ok = 0;
+        break;
+      }
+      mismatch_offset = mismatch_offset + 4;
+      mismatch_ptr = (void *)((int)mismatch_ptr + 1);
+      msg_buf = err_buf;
+    } while (mismatch_offset < 0x100000);
+  }
+
+  if (compare_ok != 0) {
+    format_string_to_buffer_10545140(auStack_60, (char *)0x105a96bc/*ROM*/, elapsed_ptr, msg_buf);
+    osd_cfg_h[1] = 7;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
+  }
+
+  mempool_release_block((void *)get_system_heap(), src_buf);
+  mempool_release_block((void *)get_system_heap(), dst_buf);
+  return compare_ok;
+}
+
+/* @k10d svc_run_blink_ramp_sequence @ 0x1047059c
+ * ServiceCtrl: drives 100-step blink timer +0x4c/+0x50/+0x54 waiting on +0x44 bit 2.
+ * @end */
+uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self)
+
+{
+  void *timer_obj_a;
+  void *timer_obj_b;
+
+  timer_obj_a = (void *)get_or_init_sram_buffer_104277bc();
+  timer_obj_a = (void *)read_table_entry_field(timer_obj_a, 0x31);
+  set_flag_with_notify(timer_obj_a);
+  check_kernel_call_success_10459fea(0xa);
+
+  timer_obj_b = (void *)get_or_init_sram_buffer_104277bc();
+  timer_obj_b = (void *)read_table_entry_field(timer_obj_b, 0x32);
+  set_flag_with_notify(timer_obj_b);
+  check_kernel_call_success_10459fea(0xa);
+
+  set_flag2_with_notify(self->blink_flag);
+  eventflag_clr_flg(self->done_flg, 2);
+  self->blink_counter = 0;
+
+  /* Start 100-step ramp: vtable[8](0x14, 1, 0) on blink timer sub-object */
+  blink_timer_start_ramp(self, 0x14, 1, 0);
+
+  twai_flg_obj(self->done_flg, 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
+
+  /* Stop ramp: vtable[5]() on blink timer sub-object */
+  blink_timer_stop_ramp(self);
+
+  check_kernel_call_success_10459fea(0x3e8);
+  clear_flag_with_notify(self->blink_flag);
+  check_kernel_call_success_10459fea(0xa);
+  clear_flag_with_notify(timer_obj_b);
+  check_kernel_call_success_10459fea(0xa);
+  clear_flag_with_notify(timer_obj_a);
+  return 1;
+}
+
+/* @k10d svc_diag_ctrl_enter_service_mode @ 0x104706a0
+ * ServiceCtrl: enters service mode (called by Units 158/160/294).
+ * @end */
+void svc_diag_ctrl_enter_service_mode(ServiceCtrl *self)
+
+{
+  initialize_object_with_defaults(self->diag_ctrl);
+}
+
+/* @k10d svc_diag_ctrl_exit_service_mode @ 0x104706b2
+ * ServiceCtrl: exits service mode (called by Units 158/160/294).
+ * @end */
+void svc_diag_ctrl_exit_service_mode(ServiceCtrl *self)
+
+{
+  call_helper_with_self_and_one(self->diag_ctrl);
+}
+
+/* @k10d svc_display_mgr_post_event @ 0x104706c4
+ * ServiceCtrl: dispatches event to +0x3c display_mode_mgr (called by Units 158/159/160/294).
+ * @end */
+void svc_display_mgr_post_event(ServiceCtrl *self, uint32_t arg2)
+
+{
+  dispatch_sr_command((uint32_t)(uintptr_t)self->display_mode_mgr,arg2,1);
+}
+
+/* @k10d svc_lens_fw_set_mode_0_or_1 @ 0x104706d8
+ * ServiceCtrl: sets lens FW mode 0 or 1.
+ * @end */
+void svc_lens_fw_set_mode_0_or_1(ServiceCtrl *self, int arg2)
+
+{
+  call_helper_with_offset_args_10463110(self->diag_ctrl,(uint32_t)(arg2 != 0));
+}
+
+/* @k10d svc_lens_fw_set_mode_0_or_2 @ 0x104706f6
+ * ServiceCtrl: sets lens FW mode 0 or 2.
+ * @end */
+void svc_lens_fw_set_mode_0_or_2(ServiceCtrl *self, int arg2)
+
+{
+  uint32_t mode;
+
+  if (arg2 == 0) {
+    mode = 0;
+  }
+  else {
+    mode = 2;
+  }
+  call_helper_with_offset_args_10463110(self->diag_ctrl,mode);
+}
+
+/* @k10d svc_vlens_set_ctrl_mode @ 0x10470714
+ * ServiceCtrl: sets V-lens control mode based on param.
+ * @end */
+void svc_vlens_set_ctrl_mode(ServiceCtrl *self, int arg2)
+
+{
+  uint32_t mode;
+
+  if (arg2 == 0) {
+    mode = 0xff;
+  }
+  else {
+    mode = 0x80;
+  }
+  call_helper_with_offset_args_10463110(self->diag_ctrl,mode);
+}
+
+/* @k10d svc_cpucom_send_cmd_0x0b_sync @ 0x10470732
+ * ServiceCtrl: clears +0x44 bit 1, sends cmd 0x0b via +0x40 & +0x04, waits +0x44 bit 1.
+ * @end */
+void svc_cpucom_send_cmd_0x0b_sync(ServiceCtrl *self)
+
+{
+  eventflag_clr_flg(self->done_flg, 1);
+  write_byte_to_virtual_object((int *)(uintptr_t)self->cpucom_transport, 0xb, 1);
+  send_data_via_cpucom((int *)self->cpucom_transport, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+}
+
+/* @k10d svc_lens_fw_poll_ready_and_init @ 0x10470784
+ * ServiceCtrl: enters diag service mode, polls bit 8 on +0x30 up to 64x16ms, calls 1046312e on +0x2c.
+ * @end */
+uint32_t svc_lens_fw_poll_ready_and_init(ServiceCtrl *self)
+
+{
+  int ready;
+  uint32_t result;
+  int attempt;
+  bool found;
+  cls_105a6eac status;
+
+  found = false;
+  svc_diag_ctrl_enter_service_mode(self);
+  attempt = 0;
+  do {
+    cls_105a6eac_new(&status);
+    copy_four_bytes_from_struct_field_1045e59a((int)self->eeprom_cfg, &status);
+    ready = test_field_bit_or_nonzero(&status, 8);
+    if (ready != 0) {
+      cls_105a6eac_delete(&status, 2);
+      found = true;
+      break;
+    }
+    check_kernel_call_success_10459fea(0x10);
+    cls_105a6eac_delete(&status, 2);
+    attempt = attempt + 1;
+  } while (attempt < 0x40);
+  result = 0;
+  if (found) {
+    result = call_helper_with_fixed_args_1046312e(self->diag_ctrl);
+  }
+  return result;
+}
+
+/* @k10d svc_lens_cpu_fw_update @ 0x10470808
+ * ServiceCtrl: ===LENS CPU F/W UPDATE=== (ROM strings UPDATING/COMPLETE/VERIFY ERROR/ERROR/POWER OFF).
+ * @end */
+bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
+
+{
+  int singleton;
+  int handler;
+  uint16_t *osd_cfg_h;
+  bool transfer_ok;
+  bool success;
+  /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t auStack_38[2];
+    uint8_t pad_0_[39];
+    char cStack_9;
+  } frame_;
+
+  osd_cfg_h = (uint16_t *)frame_.auStack_38;
+  success = false;
+  frame_.cStack_9 = '\0';
+  singleton = get_cls_105a7db4_singleton();
+  handler = *(int *)(singleton + 0xc);
+  invoke_virtual_slot_on_nested_object_10466170(handler);
+
+  /* ===LENS CPU F/W UPDATE=== */
+  osd_cfg_h[1] = 6;
+  osd_cfg_h[3] = 0xff;
+  sr_dma_command((int)(uintptr_t)self, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+  /* UPDATING */
+  osd_cfg_h[1] = 3;
+  osd_cfg_h[3] = 0xff;
+  sr_dma_command((int)(uintptr_t)self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+  void *release_ctx = self->release_ctx;
+  release_struct_fields_10466d06(release_ctx);
+  int poll_result = poll_context_flag_until_status_set(release_ctx, 5000);
+
+  if (poll_result == 0) {
+    /* progress dots after UPDATING */
+    osd_cfg_h[1] = 3;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+    int xfer_result = execute_multi_byte_transfer(handler, 0xf1, arg2, arg3);
+    transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
+
+    /* progress dots after UPDATING */
+    osd_cfg_h[1] = 3;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+    success = false;
+    if (transfer_ok) {
+      int read_result = read_bytes_via_transfer_loop(handler, 0xf1, (int)&frame_.cStack_9, 1);
+      transfer_ok = read_result == (int)_DAT_105a7ce8/*ROM*/;
+
+      /* progress dots after UPDATING */
+      osd_cfg_h[1] = 3;
+      osd_cfg_h[3] = 0xff;
+      sr_dma_command((int)(uintptr_t)self, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+      success = false;
+      if (transfer_ok) {
+        int wait_result = cpucom_wait_line_clear((char *)release_ctx, 5000);
+        success = wait_result == 0;
+
+        osd_cfg_h[1] = 3;
+        osd_cfg_h[3] = 0xff;
+        sr_dma_command((int)(uintptr_t)self, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      }
+    }
+  }
+
+  update_field_at_offset_0x20((int)(uintptr_t)self);
+
+  if (success == false) {
+    /* ERROR */
+    osd_cfg_h[1] = 6;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  }
+  else {
+    if (frame_.cStack_9 == '\x01') {
+      /* COMPLETE */
+      osd_cfg_h[1] = 1;
+      osd_cfg_h[3] = 0xff;
+      sr_dma_command((int)(uintptr_t)self, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      goto LAB_104709a6;
+    }
+    /* VERIFY ERROR */
+    osd_cfg_h[1] = 6;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command((int)(uintptr_t)self, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  }
+
+  success = false;
+LAB_104709a6:
+  release_struct_fields_10466d06(release_ctx);
+  osd_cfg_h[1] = 4;
+  osd_cfg_h[3] = 0xff;
+  sr_dma_command((int)(uintptr_t)self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  invoke_virtual_slot_10_with_one(handler);
+  return success;
+}

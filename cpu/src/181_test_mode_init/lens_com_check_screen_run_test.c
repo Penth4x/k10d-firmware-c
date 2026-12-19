@@ -7,6 +7,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "lens_rom_ui.h"
 
 uint32_t * lens_com_check_screen_run_test(cls_105b2f68 *raw_self)
@@ -16,7 +17,7 @@ uint32_t * lens_com_check_screen_run_test(cls_105b2f68 *raw_self)
   char exit_state;
 
   self->exit_flag = 0;
-  svc_lens_comm_check(self->svc_ctx);
+  svc_lens_comm_check((ServiceCtrl *)(uintptr_t)(self->svc_ctx));
   exit_state = self->exit_flag;
   while (exit_state == '\0') {
     exit_state = self->exit_flag;

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 void send_two_config_blocks_10471f74(int param_1)
 
@@ -31,7 +32,7 @@ void send_two_config_blocks_10471f74(int param_1)
   puVar3_h = (uint16_t *)auStackY_20;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9c54/*ROM*/,6,0xff,'\0');
   iVar1 = get_or_create_singleton_object_10470d84();
-  uVar2 = eeprom_svc_check_body_integrity(*(uint32_t *)(iVar1 + 4));
+  uVar2 = eeprom_svc_check_body_integrity((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)));
   wait_for_state_two_with_optional_delay(param_1,uVar2);
   puVar3_h[1] = 6;
   puVar3_h[3] = 0xff;

@@ -1,4 +1,4 @@
-/* sdfs.h — SD filesystem vtable wrappers (shared by fw_updater.h + eeprom_io.h)
+/* sdfs.h — SD filesystem vtable wrappers (shared by fw_updater.h + service_ctrl.h)
  *
  * The sd_fs_obj has a vtable with:
  *   slot 5 = open(path, mode, handle_out) -> int (0 on failure)

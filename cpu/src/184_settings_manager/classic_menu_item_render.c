@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 uint32_t *
 classic_menu_item_render(uint32_t *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
@@ -71,7 +72,7 @@ classic_menu_item_render(uint32_t *param_1,uint32_t param_2,uint32_t param_3,voi
           trigger_sr_cal_transfer_104867c0((int)param_1);
           pvVar4 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
           format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3514/*ROM*/,pvVar4,param_4);
-          iVar3 = svc_dsp_adj_dat_save_to_sd(*param_1,frame_.auStack_5c);
+          iVar3 = svc_dsp_adj_dat_save_to_sd((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
           if (iVar3 == 0) {
             puVar8 = &DAT_105b3530/*ROM*/;
           }
@@ -84,7 +85,7 @@ classic_menu_item_render(uint32_t *param_1,uint32_t param_2,uint32_t param_3,voi
           trigger_sr_cal_transfer_104867c0((int)param_1);
           pvVar4 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
           format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b353c/*ROM*/,pvVar4,param_4);
-          bVar7 = svc_dsp_adj_dat_load_from_sd(*param_1,frame_.auStack_5c);
+          bVar7 = svc_dsp_adj_dat_load_from_sd((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
           if (bVar7) {
             puVar8 = &DAT_105b354c/*ROM*/;
           }

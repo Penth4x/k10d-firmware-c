@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 /* WARNING: Instruction at (ram,0x10536d64) overlaps instruction at (ram,0x10536d62)
     */
@@ -109,7 +110,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   }
   else {
     frame_.uStack_11c = 0;
-    svc_display_mgr_post_event(*param_1,1);
+    svc_display_mgr_post_event((ServiceCtrl *)(uintptr_t)(*param_1),1);
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;

@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "lens_rom_ui.h"
 
 cls_105b3a84 * si_all_on_screen_on_event(cls_105b3a84 *raw_self, int event_type)
@@ -23,7 +24,7 @@ cls_105b3a84 * si_all_on_screen_on_event(cls_105b3a84 *raw_self, int event_type)
   }
   else if (event_type == 1) {
     self->exit_flag = 1;
-    svc_superimpose_test_cancel((int)(self->svc_ctx));
+    svc_superimpose_test_cancel((ServiceCtrl *)(uintptr_t)((int)(self->svc_ctx)));
   }
   return raw_self;
 }

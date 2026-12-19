@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 void send_two_config_packets_10472824(int param_1)
 
@@ -33,11 +34,11 @@ void send_two_config_packets_10472824(int param_1)
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f70/*ROM*/,6,0xff,'\0');
   iVar1 = get_or_create_singleton_object_10470d84();
   uVar2 = *(uint32_t *)(iVar1 + 4);
-  svc_usr_dat_clear_reset_all(uVar2);
+  svc_usr_dat_clear_reset_all((ServiceCtrl *)(uintptr_t)(uVar2));
   check_kernel_call_success_10459fea(0x5);
-  svc_set_debug_mode_flag(uVar2,1);
-  svc_set_cfdoor_open_flag(uVar2,1);
-  svc_settings_sync_all_entry(uVar2);
+  svc_set_debug_mode_flag((ServiceCtrl *)(uintptr_t)(uVar2),1);
+  svc_set_cfdoor_open_flag((ServiceCtrl *)(uintptr_t)(uVar2),1);
+  svc_settings_sync_all_entry((ServiceCtrl *)(uintptr_t)(uVar2));
   wait_for_state_two_with_optional_delay(param_1,1);
   puVar3_h[1] = 6;
   puVar3_h[3] = 0xff;

@@ -16,19 +16,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 void store_four_status_bytes(int *param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = svc_is_debug_mode_enabled(*param_1);
+  uVar1 = svc_is_debug_mode_enabled((ServiceCtrl *)(uintptr_t)(*param_1));
   *(char *)((int)param_1 + 0x4e) = (char)uVar1;
-  uVar1 = svc_is_cfdoor_open_enabled(*param_1);
+  uVar1 = svc_is_cfdoor_open_enabled((ServiceCtrl *)(uintptr_t)(*param_1));
   *(char *)((int)param_1 + 0x4f) = (char)uVar1;
-  uVar1 = svc_is_write_cf_vndr_enabled(*param_1);
+  uVar1 = svc_is_write_cf_vndr_enabled((ServiceCtrl *)(uintptr_t)(*param_1));
   *(char *)(param_1 + 0x14) = (char)uVar1;
-  uVar1 = svc_is_script_en_mode_enabled(*param_1);
+  uVar1 = svc_is_script_en_mode_enabled((ServiceCtrl *)(uintptr_t)(*param_1));
   *(char *)((int)param_1 + 0x51) = (char)uVar1;
   return;
 }

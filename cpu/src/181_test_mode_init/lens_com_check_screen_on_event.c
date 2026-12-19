@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "lens_rom_ui.h"
 
 cls_105b2f68 * lens_com_check_screen_on_event(cls_105b2f68 *raw_self, int event_type)
@@ -22,7 +23,7 @@ cls_105b2f68 * lens_com_check_screen_on_event(cls_105b2f68 *raw_self, int event_
   }
   else if (event_type == 1) {
     self->exit_flag = 1;
-    svc_lens_comm_check_cancel(self->svc_ctx);
+    svc_lens_comm_check_cancel((ServiceCtrl *)(uintptr_t)(self->svc_ctx));
   }
   return raw_self;
 }

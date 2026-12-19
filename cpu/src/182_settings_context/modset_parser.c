@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "sdfs.h"
 #include "modset_parser.h"
 
@@ -262,7 +263,7 @@ uint32_t modset_tokenise(ModsetParser *self, uint8_t *token_flags)
       }
 
       cursor = file_buf;
-      while (fs_result = eeprom_svc_read_line(self->svc_ctx, cursor, (int *)&_cfg_48.handle_and_len[0], line_buf), fs_result != 0) {
+      while (fs_result = eeprom_svc_read_line((ServiceCtrl *)(uintptr_t)(self->svc_ctx), cursor, (int *)&_cfg_48.handle_and_len[0], line_buf), fs_result != 0) {
         pos = 0;
         current_char = *line_buf;
         while (current_char != '\0') {

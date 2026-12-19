@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 cls_105b3928 * set_flag_and_call_virtual(cls_105b3928 *param_1,int param_2,int *param_3)
 
@@ -27,6 +28,6 @@ cls_105b3928 * set_flag_and_call_virtual(cls_105b3928 *param_1,int param_2,int *
     }
     param_1->field_0x31 = 1;
   }
-  svc_set_cancel_flag((int)(param_1->field_0x0));
+  svc_set_cancel_flag((ServiceCtrl *)(uintptr_t)((int)(param_1->field_0x0)));
   return param_1;
 }

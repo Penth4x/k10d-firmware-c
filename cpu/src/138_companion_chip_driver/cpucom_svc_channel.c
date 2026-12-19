@@ -27,7 +27,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_svc_channel.h"
-#include "eeprom_io.h"
+#include "service_ctrl.h"
 
 /* @k10d cpucom_ctrl_cmd_0x77 @ 0x10461662
  * name: verified (ROM-verified: CPUCOM control command 0x77, RTOS evt 0x1040008)

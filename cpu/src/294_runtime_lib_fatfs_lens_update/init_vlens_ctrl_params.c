@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 cls_10621c8c * init_vlens_ctrl_params(cls_10621c8c *param_1)
 
@@ -36,8 +37,8 @@ cls_10621c8c * init_vlens_ctrl_params(cls_10621c8c *param_1)
   puVar1[0xb] = 0;
   build_and_dispatch_draw_params((int)param_1,3,7,s_VLENS_CTRL_10621cb4,puVar1_h[1],
                puVar1_h[3],puVar1[0xb]);
-  svc_display_mgr_post_event(param_1->field_0x0,1);
-  svc_diag_ctrl_enter_service_mode(param_1->field_0x0);
-  svc_vlens_set_ctrl_mode(param_1->field_0x0,1);
+  svc_display_mgr_post_event((ServiceCtrl *)(uintptr_t)(param_1->field_0x0),1);
+  svc_diag_ctrl_enter_service_mode((ServiceCtrl *)(uintptr_t)(param_1->field_0x0));
+  svc_vlens_set_ctrl_mode((ServiceCtrl *)(uintptr_t)(param_1->field_0x0),1);
   return param_1;
 }

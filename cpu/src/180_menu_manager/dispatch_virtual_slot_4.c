@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 cls_105b2ed8 * dispatch_virtual_slot_4(cls_105b2ed8 *param_1,int param_2,int *param_3)
 
@@ -26,7 +27,7 @@ cls_105b2ed8 * dispatch_virtual_slot_4(cls_105b2ed8 *param_1,int param_2,int *pa
     iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x17,param_3);
     if (iVar1 != 0) {
       param_1->field_0x31 = 1;
-      svc_af_pint_monitor_cancel(param_1->field_0x0);
+      svc_af_pint_monitor_cancel((ServiceCtrl *)(uintptr_t)(param_1->field_0x0));
       if (param_1->field_0x6c == 0) {
         uVar2 = get_or_create_singleton_10488998();
         param_1->field_0x70 = uVar2;
@@ -42,7 +43,7 @@ cls_105b2ed8 * dispatch_virtual_slot_4(cls_105b2ed8 *param_1,int param_2,int *pa
   else if (param_2 == 1) {
     param_1->field_0x70 = 0;
     param_1->field_0x31 = 1;
-    svc_af_pint_monitor_cancel(param_1->field_0x0);
+    svc_af_pint_monitor_cancel((ServiceCtrl *)(uintptr_t)(param_1->field_0x0));
   }
   return param_1;
 }

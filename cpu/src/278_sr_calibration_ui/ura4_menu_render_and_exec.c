@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 #include "lens_rom_ui.h"
 
 uint32_t * ura4_menu_render_and_exec(uint32_t *raw_self, uint32_t unused_2, uint32_t unused_3, void *fmt_arg4)
@@ -38,11 +39,11 @@ uint32_t * ura4_menu_render_and_exec(uint32_t *raw_self, uint32_t unused_2, uint
   if (exec_armed != '\0') {
     trigger_sr_cal_transfer_104867c0((int)raw_self);
     if (selected_row == URA4_ROW_LENS_LOAD) {
-      eeprom_svc_save_lens_csv((int)self->svc_ctx, (void *)(0x105d6e3c/*ROM*/));
-      eeprom_svc_load_verify_lens_csv((int)self->svc_ctx, (void *)(0x105d6e4c/*ROM*/));
+      eeprom_svc_save_lens_csv((ServiceCtrl *)(uintptr_t)((int)self->svc_ctx), (void *)(0x105d6e3c/*ROM*/));
+      eeprom_svc_load_verify_lens_csv((ServiceCtrl *)(uintptr_t)((int)self->svc_ctx), (void *)(0x105d6e4c/*ROM*/));
     }
     else if (selected_row == URA4_ROW_LENS_SAVE) {
-      eeprom_svc_save_lens_csv((int)self->svc_ctx, (void *)(0x105d6e5c/*ROM*/));
+      eeprom_svc_save_lens_csv((ServiceCtrl *)(uintptr_t)((int)self->svc_ctx), (void *)(0x105d6e5c/*ROM*/));
     }
     else if (selected_row == URA4_ROW_BOARD_VER) {
       board_ver = (void *)(uintptr_t)get_cached_high_nibble();
@@ -64,7 +65,7 @@ uint32_t * ura4_menu_render_and_exec(uint32_t *raw_self, uint32_t unused_2, uint
     }
     else if (selected_row == URA4_ROW_DSP_VER) {
       trigger_sr_cal_transfer_104867c0((int)raw_self);
-      svc_menu_display_dispatch(self->svc_ctx, 3, 0, __frv_reg_unset(7));
+      svc_menu_display_dispatch((ServiceCtrl *)(uintptr_t)(self->svc_ctx), 3, 0, __frv_reg_unset(7));
       check_kernel_call_success_10459fea(0x7d0);
     }
   }

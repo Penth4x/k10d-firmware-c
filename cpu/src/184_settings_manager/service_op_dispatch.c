@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 /* WARNING: Instruction at (ram,0x1048803e) overlaps instruction at (ram,0x1048803c)
     */
@@ -61,30 +62,30 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                     frame_.uStack_d8 = 0;
                     cVar1 = *param_2;
                     if (cVar1 != '\0') {
-                      svc_set_debug_mode_flag(*param_1,cVar1 == '\x01');
+                      svc_set_debug_mode_flag((ServiceCtrl *)(uintptr_t)(*param_1),cVar1 == '\x01');
                     }
                     cVar2 = param_2[1];
                     if (cVar2 != '\0') {
-                      svc_set_cfdoor_open_flag(*param_1,cVar2 == '\x01');
+                      svc_set_cfdoor_open_flag((ServiceCtrl *)(uintptr_t)(*param_1),cVar2 == '\x01');
                     }
                     cVar3 = param_2[2];
                     if (cVar3 != '\0') {
-                      svc_set_write_cf_vndr_flag(*param_1,cVar3 == '\x01');
+                      svc_set_write_cf_vndr_flag((ServiceCtrl *)(uintptr_t)(*param_1),cVar3 == '\x01');
                     }
                     cVar4 = param_2[3];
                     if (cVar4 != '\0') {
-                      svc_set_script_en_mode_flag(*param_1,cVar4 == '\x01');
+                      svc_set_script_en_mode_flag((ServiceCtrl *)(uintptr_t)(*param_1),cVar4 == '\x01');
                     }
                     cVar5 = param_2[0x16];
                     if (cVar5 != '\0') {
-                      svc_set_sw_debug_menu_flag(*param_1,cVar5 == '\x01');
+                      svc_set_sw_debug_menu_flag((ServiceCtrl *)(uintptr_t)(*param_1),cVar5 == '\x01');
                     }
                     if (param_2[0xe] != '\0') {
-                      eeprom_svc_clear_iccd_pint(*param_1);
+                      eeprom_svc_clear_iccd_pint((ServiceCtrl *)(uintptr_t)(*param_1));
                     }
                     if (cVar5 != '\0' ||
                         (cVar4 != '\0' || (cVar3 != '\0' || (cVar2 != '\0' || cVar1 != '\0')))) {
-                      svc_settings_sync_and_save_all(*param_1);
+                      svc_settings_sync_and_save_all((ServiceCtrl *)(uintptr_t)(*param_1));
                     }
                     if (param_2[0x15] == '\0') {
                       if (param_2[5] == '\0') {
@@ -142,7 +143,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                 else {
                   pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
                   format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3330/*ROM*/,pvVar6,param_4);
-                  bVar8 = svc_dsp_adj_dat_load_from_sd(*param_1,frame_.auStack_5c);
+                  bVar8 = svc_dsp_adj_dat_load_from_sd((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
                   if (bVar8) {
                     pcVar9 = &DAT_105b3340/*ROM*/;
                   }
@@ -164,7 +165,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
               else {
                 pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
                 format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3308/*ROM*/,pvVar6,param_4);
-                iVar7 = svc_dsp_adj_dat_save_to_sd(*param_1,frame_.auStack_5c);
+                iVar7 = svc_dsp_adj_dat_save_to_sd((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
                 if (iVar7 == 0) {
                   pcVar9 = &DAT_105b3324/*ROM*/;
                 }
@@ -185,7 +186,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             }
             else {
               format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32fc/*ROM*/,param_3,param_4);
-              svc_cpu_adj_flg_clear(*param_1);
+              svc_cpu_adj_flg_clear((ServiceCtrl *)(uintptr_t)(*param_1));
               puVar12_h[1] = 0xb;
               puVar12_h[3] = 0xff;
               puVar12[0xb] = 0;
@@ -209,7 +210,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32c4/*ROM*/,pvVar6,puVar10);
             pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
             format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b32d0/*ROM*/,pvVar6,puVar10);
-            iVar7 = rom_dump_main_flash_to_sd(*param_1,frame_.auStack_5c);
+            iVar7 = rom_dump_main_flash_to_sd((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
             if (iVar7 == 0) {
               format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32e4/*ROM*/,pvVar6,puVar10);
             }
@@ -237,7 +238,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
           format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3290/*ROM*/,pvVar6,puVar10);
           pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
           format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b329c/*ROM*/,pvVar6,puVar10);
-          iVar7 = rom_dump_companion_to_sd(*param_1,frame_.auStack_5c);
+          iVar7 = rom_dump_companion_to_sd((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
           if (iVar7 == 0) {
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32b0/*ROM*/,pvVar6,puVar10);
           }
@@ -264,13 +265,13 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
         format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3244/*ROM*/,pvVar6,puVar10);
         pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
         format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3250/*ROM*/,pvVar6,puVar10);
-        iVar7 = eeprom_svc_save_body_csv(*param_1,&DAT_105b3260/*ROM*/);
+        iVar7 = eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*param_1),&DAT_105b3260/*ROM*/);
         if (iVar7 == 0) {
           format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b327c/*ROM*/,pvVar6,puVar10);
         }
         else {
           pvVar6 = (void *)0x0;
-          iVar7 = eeprom_svc_load_verify_body_csv(*param_1,(int)frame_.auStack_5c,0);
+          iVar7 = eeprom_svc_load_verify_body_csv((ServiceCtrl *)(uintptr_t)(*param_1),(int)frame_.auStack_5c,0);
           if (iVar7 == 0) {
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3270/*ROM*/,pvVar6,puVar10);
           }
@@ -290,7 +291,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
       format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3214/*ROM*/,param_3,param_4);
       pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
       format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105b3220/*ROM*/,pvVar6,param_4);
-      iVar7 = eeprom_svc_save_body_csv(*param_1,frame_.auStack_5c);
+      iVar7 = eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*param_1),frame_.auStack_5c);
       if (iVar7 == 0) {
         format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3230/*ROM*/,pvVar6,param_4);
       }
@@ -306,8 +307,8 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
     }
   }
   else {
-    svc_usr_dat_clear_reset_all(*param_1);
-    svc_menu_display_dispatch(*param_1,2,1,__frv_reg_unset(7));
+    svc_usr_dat_clear_reset_all((ServiceCtrl *)(uintptr_t)(*param_1));
+    svc_menu_display_dispatch((ServiceCtrl *)(uintptr_t)(*param_1),2,1,__frv_reg_unset(7));
     cVar1 = *(volatile char *)((int)param_1 + 0x31);
     while (cVar1 == '\0') {
       cVar1 = *(volatile char *)((int)param_1 + 0x31);

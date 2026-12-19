@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 void dispatch_virtual_event_flags(int *param_1,int *param_2)
 
@@ -37,64 +38,64 @@ void dispatch_virtual_event_flags(int *param_1,int *param_2)
           iVar2 = *param_2;
           if (iVar1 != 0) {
             iVar1 = (((vtbl_entry*)(iVar2))[3].fn)((int)((vtbl_entry*)(iVar2))[3].adj + (int)param_2,0xc);
-            if ((iVar1 != 0) || (iVar1 = svc_is_cfdoor_open_enabled(*param_1), iVar1 != 0)) {
-              svc_menu_release_aging_loop(*param_1,(uint8_t *)1,0,(uint8_t *)__frv_reg_unset(7));
+            if ((iVar1 != 0) || (iVar1 = svc_is_cfdoor_open_enabled((ServiceCtrl *)(uintptr_t)(*param_1)), iVar1 != 0)) {
+              svc_menu_release_aging_loop((ServiceCtrl *)(uintptr_t)(*param_1),(uint8_t *)1,0,(uint8_t *)__frv_reg_unset(7));
             }
             iVar2 = *param_2;
           }
           iVar1 = (((vtbl_entry*)(iVar2))[4].fn)((int)((vtbl_entry*)(iVar2))[4].adj + (int)param_2,0);
           if (iVar1 != 0) {
-            svc_diag_set_indicator_a(*param_1,1);
+            svc_diag_set_indicator_a((ServiceCtrl *)(uintptr_t)(*param_1),1);
             *(uint8_t *)(param_1 + 0x48) = 1;
           }
         }
         else {
-          svc_diag_set_indicator_c(*param_1,0x1);
+          svc_diag_set_indicator_c((ServiceCtrl *)(uintptr_t)(*param_1),0x1);
           *(uint8_t *)((int)param_1 + 0x123) = 1;
         }
       }
       else {
-        svc_diag_set_superimpose_all_on(*param_1,1);
+        svc_diag_set_superimpose_all_on((ServiceCtrl *)(uintptr_t)(*param_1),1);
         *(uint8_t *)((int)param_1 + 0x122) = 1;
       }
     }
     else {
-      svc_diag_set_led_mode_2(*param_1,1);
+      svc_diag_set_led_mode_2((ServiceCtrl *)(uintptr_t)(*param_1),1);
       *(uint8_t *)((int)param_1 + 0x121) = 1;
     }
   }
   else {
-    svc_diag_set_indicator_b_mmio(*param_1,1);
+    svc_diag_set_indicator_b_mmio((ServiceCtrl *)(uintptr_t)(*param_1),1);
     *(uint8_t *)((int)param_1 + 0x11f) = 1;
   }
   if ((*(char *)((int)param_1 + 0x122) != '\0') &&
      (iVar1 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,0x10),
      iVar1 != 0)) {
-    svc_diag_set_superimpose_all_on(*param_1,0);
+    svc_diag_set_superimpose_all_on((ServiceCtrl *)(uintptr_t)(*param_1),0);
     *(uint8_t *)((int)param_1 + 0x122) = 0;
   }
   if ((*(char *)((int)param_1 + 0x121) != '\0') &&
      (iVar1 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,0xe),
      iVar1 != 0)) {
-    svc_diag_set_led_mode_2(*param_1,0);
+    svc_diag_set_led_mode_2((ServiceCtrl *)(uintptr_t)(*param_1),0);
     *(uint8_t *)((int)param_1 + 0x121) = 0;
   }
   if ((*(char *)(param_1 + 0x48) != '\0') &&
      (iVar1 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,0),
      iVar1 != 0)) {
-    svc_diag_set_indicator_a(*param_1,0);
+    svc_diag_set_indicator_a((ServiceCtrl *)(uintptr_t)(*param_1),0);
     *(uint8_t *)(param_1 + 0x48) = 0;
   }
   if ((*(char *)((int)param_1 + 0x11f) != '\0') &&
      (iVar1 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,0xd),
      iVar1 != 0)) {
-    svc_diag_set_indicator_b_mmio(*param_1,0);
+    svc_diag_set_indicator_b_mmio((ServiceCtrl *)(uintptr_t)(*param_1),0);
     *(uint8_t *)((int)param_1 + 0x11f) = 0;
   }
   if ((*(char *)((int)param_1 + 0x123) != '\0') &&
      (iVar1 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,0x17),
      iVar1 != 0)) {
-    svc_diag_set_indicator_c(*param_1,0);
+    svc_diag_set_indicator_c((ServiceCtrl *)(uintptr_t)(*param_1),0);
     *(uint8_t *)((int)param_1 + 0x123) = 0;
   }
   return;

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
 
@@ -27,7 +28,7 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
     iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,10);
     if (iVar1 != 0) {
       *(uint8_t *)(param_1 + 0x13) = 1;
-      svc_lens_fw_set_mode_0_or_1(*param_1,1);
+      svc_lens_fw_set_mode_0_or_1((ServiceCtrl *)(uintptr_t)(*param_1),1);
       uVar3 = 0x10621cc0;
       puVar4_h[1] = 7;
       puVar4_h[3] = 0xff;
@@ -40,7 +41,7 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
       return param_1;
     }
     *(uint8_t *)((int)param_1 + 0x4d) = 1;
-    svc_lens_fw_set_mode_0_or_2(*param_1,1);
+    svc_lens_fw_set_mode_0_or_2((ServiceCtrl *)(uintptr_t)(*param_1),1);
     uVar3 = 0x10621ccc;
     puVar4_h[1] = 7;
     puVar4_h[3] = 0xff;
@@ -52,7 +53,7 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
       return param_1;
     }
     *(uint8_t *)((int)param_1 + 0x4d) = 0;
-    svc_lens_fw_set_mode_0_or_2(*param_1,0);
+    svc_lens_fw_set_mode_0_or_2((ServiceCtrl *)(uintptr_t)(*param_1),0);
     uVar3 = 0x10621cd8;
     puVar4_h[1] = 7;
     puVar4_h[3] = 0xff;
@@ -65,7 +66,7 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
         return param_1;
       }
       *(uint8_t *)(param_1 + 0x13) = 0;
-      svc_lens_fw_set_mode_0_or_1(*param_1,0);
+      svc_lens_fw_set_mode_0_or_1((ServiceCtrl *)(uintptr_t)(*param_1),0);
       uVar3 = 0x10621ce4;
       puVar4_h[1] = 7;
       puVar4_h[3] = 0xff;
@@ -75,8 +76,8 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
     }
     *(uint8_t *)(param_1 + 0x13) = 1;
     *(uint8_t *)((int)param_1 + 0x4d) = 0;
-    svc_lens_fw_set_mode_0_or_1(*param_1,0);
-    svc_lens_fw_set_mode_0_or_2(*param_1,0);
+    svc_lens_fw_set_mode_0_or_1((ServiceCtrl *)(uintptr_t)(*param_1),0);
+    svc_lens_fw_set_mode_0_or_2((ServiceCtrl *)(uintptr_t)(*param_1),0);
     puVar4_h[1] = 7;
     puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
