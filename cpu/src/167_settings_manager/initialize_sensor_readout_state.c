@@ -22,7 +22,6 @@ bool initialize_sensor_readout_state(int param_1,uint16_t *param_2)
 {
   char cVar1;
   uint16_t *puVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint8_t auStack_18 [8];
   

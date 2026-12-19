@@ -27,7 +27,6 @@ void compute_and_write_scaled_offset(ushort *param_1)
   uint32_t uVar4;
   short sVar5;
   int iVar6;
-  uintptr_t sp;
   uVar1 = param_1[0x13];
   FUN_1048cc66((uint16_t *)(*(uint32_t *)(param_1 + 0x14)), (int)(param_1 + 2), (uint16_t)(*param_1), (uint16_t)(param_1[1]), (uint8_t)(*(uint8_t *)((int)param_1 + 0x18)), (uint8_t)(*(uint8_t *)((int)param_1 + 0x19)));   /* stack args: stock stb @(r15+3/+7) */
   iVar6 = *(int *)(*(int *)(param_1 + 0x14) + 0x20);

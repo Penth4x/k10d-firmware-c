@@ -25,7 +25,6 @@ void build_capture_status_packet_1041fee6(void *param_1,int param_2)
   } _cfg_24;
   char cVar1;
   int iVar2;
-  uintptr_t sp;
   _cfg_24.uStack_24 = 0;
   _cfg_24.uStack_22 = 0;
   _cfg_24.uStack_20 = 0;

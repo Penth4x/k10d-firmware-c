@@ -29,7 +29,6 @@ bool compare_two_read_buffers(int param_1,void *param_2)
   uint8_t *puVar5;
   int *piVar6;
   void *pvVar7;
-  uintptr_t sp;
   uint16_t *puVar8_h;
   uint32_t auStackY_cc[2];   /* grown: written through an alias up to +8 */
   uint8_t auStack_88 [80];

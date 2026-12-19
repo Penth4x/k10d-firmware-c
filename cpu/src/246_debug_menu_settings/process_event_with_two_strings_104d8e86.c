@@ -23,7 +23,6 @@ uint32_t process_event_with_two_strings_104d8e86(uint32_t param_1,int *param_2,u
 
 {
   int iVar1;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x68 .. SP-0x8 (0x60 bytes) */
     cls_105bb0b8 cStack_68;  /* +0x00 */
     cls_105bb0b8 cStack_48;  /* +0x20 */

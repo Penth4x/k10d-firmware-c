@@ -20,7 +20,6 @@
 void init_card_service_params(int param_1)
 
 {
-  uintptr_t sp;
   uint16_t *puVar1_h;
   uint32_t auStack_10[2];
   

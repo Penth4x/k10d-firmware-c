@@ -21,7 +21,6 @@ void process_sensor_readout_event_104cd384(int param_1)
   uint uVar9;
   bool bVar11;
   int iVar12;
-  uintptr_t sp;
   int *piVar13;
   uint32_t auStack_30[1];
   

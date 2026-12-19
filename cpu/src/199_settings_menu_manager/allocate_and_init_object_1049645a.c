@@ -12,7 +12,6 @@ int allocate_and_init_object_1049645a(void *param_1,uint32_t param_2,uint32_t pa
 {
   cls_105b3e68 *pcVar1;
   void *uVar2;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   if (param_5 < 8) {

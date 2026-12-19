@@ -17,7 +17,6 @@ int write_2d_region_with_padding(int param_1,int param_2,int param_3,uint32_t *p
   int iVar4;
   uint uVar5;
   int iVar6;
-  uintptr_t sp;
   uint *puVar7;
   /* stock frame offsets 0x48..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

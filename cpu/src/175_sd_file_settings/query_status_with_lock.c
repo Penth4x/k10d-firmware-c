@@ -11,7 +11,6 @@ int query_status_with_lock(int param_1,void *param_2,uint8_t *param_3)
 {
   uint8_t uVar1;
   bool bVar2;
-  uintptr_t sp;
   uint uStack_c;
   
   call_kernel_with_short_id((uint32_t *)(param_1 + 0xc));

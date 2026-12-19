@@ -29,7 +29,6 @@ void compute_exposure_apex_values(uint *param_1,int param_2,ushort *param_3,uint
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   ushort *puStack_4c;
   uint local_40 [4];
   uint local_30 [4];

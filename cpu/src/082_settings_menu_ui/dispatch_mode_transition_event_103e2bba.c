@@ -26,7 +26,6 @@ uint32_t dispatch_mode_transition_event_103e2bba(cls_10596dc4 *param_1,int param
   int iVar3;
   uint uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint32_t auStack_34 [11];
   
   iVar3 = menu_item_register((int)param_1->field_0x0,0x181000b);

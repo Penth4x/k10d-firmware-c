@@ -26,7 +26,6 @@ void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_
   int tmp;
   uint32_t alloc_result;
   int sub_obj_base;
-  int loop_off;
   uint8_t zero_arg_buf[12];
   uint32_t desc_a[2];
   uint32_t sub_obj_buf[2];

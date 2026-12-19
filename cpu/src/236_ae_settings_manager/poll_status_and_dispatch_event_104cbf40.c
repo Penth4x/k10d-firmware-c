@@ -23,7 +23,6 @@ void poll_status_and_dispatch_event_104cbf40(int param_1)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   bool bVar3;
   uint uStack_c;
   

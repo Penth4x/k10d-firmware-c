@@ -12,7 +12,6 @@ int run_four_step_sequence(int param_1,char *param_2,char *param_3)
   uint uVar1;
   bool bVar2;
   int iVar3;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

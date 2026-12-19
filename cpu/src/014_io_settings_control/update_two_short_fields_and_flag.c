@@ -31,7 +31,6 @@ void update_two_short_fields_and_flag(int obj)
 } _cfg_20;
   uint32_t uVar1;
   cls_10558fd4 *pcVar2;
-  uintptr_t sp;
   uint32_t auStack_28 [2];
 
   _cfg_20.uStack_20 = *(uint32_t *)(obj + 0xb8);

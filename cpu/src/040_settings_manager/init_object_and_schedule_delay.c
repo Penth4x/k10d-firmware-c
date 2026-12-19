@@ -23,7 +23,6 @@ cls_10562d94 * init_object_and_schedule_delay(cls_10562d94 *param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   param_1->field_0x4 = (uintptr_t)(&param_1->field_0x8);

@@ -17,7 +17,6 @@ int call_helper_with_two_byte_args(int *param_1,uint8_t param_2,uint8_t param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[0] = param_2;

@@ -35,7 +35,6 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
   uint16_t uVar4;
   byte bVar5;
   uint8_t *puVar6;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x2e4 .. SP-0x8 (0x2dc bytes) */
     cls_105b572c cStack_2e4;  /* +0x00 */
     cls_105aae34 cStack_12c;  /* +0x1b8 */

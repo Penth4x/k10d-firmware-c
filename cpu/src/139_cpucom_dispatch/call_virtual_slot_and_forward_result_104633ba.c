@@ -20,7 +20,6 @@ void call_virtual_slot_and_forward_result_104633ba(int *param_1,int *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   int *piVar2;
   uint32_t auStack_10[1];
   

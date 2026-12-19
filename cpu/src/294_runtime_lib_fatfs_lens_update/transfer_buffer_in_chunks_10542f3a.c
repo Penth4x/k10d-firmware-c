@@ -20,7 +20,6 @@ int transfer_buffer_in_chunks_10542f3a(int param_1,uint *param_2,uint32_t *param
   void *pvVar4;
   int iVar5;
   void *pvVar6;
-  uintptr_t sp;
   uint *puVar7;
   /* stock frame offsets 0x40..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

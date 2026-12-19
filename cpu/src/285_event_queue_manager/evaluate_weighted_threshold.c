@@ -25,7 +25,6 @@ uint32_t evaluate_weighted_threshold(int param_1,void *param_2,int param_3)
   uint uVar5;
   uint uVar6;
   int iVar7;
-  uintptr_t sp;
   uint local_48 [16];
   
   uVar6 = 0;

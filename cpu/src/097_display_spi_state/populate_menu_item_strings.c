@@ -69,7 +69,6 @@ void populate_menu_item_strings(int param_1)
   int iVar4;
   uint uVar5;
   uint uVar6;
-  uintptr_t sp;
   uint *puVar7;
   uint32_t auStack_74 [4];
   puVar7 = (uint *)auStack_74;

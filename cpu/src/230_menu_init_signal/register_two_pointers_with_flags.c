@@ -28,7 +28,6 @@ uint32_t register_two_pointers_with_flags(int param_1,void *param_2,void *param_
   
   uint8_t tail_[2];
 } _cfg_18;
-  uintptr_t sp;
   _cfg_18.uStack_10 = 0;
   _cfg_18.uStack_e = 0x80;
   _cfg_18.uStack_c = 0x80;

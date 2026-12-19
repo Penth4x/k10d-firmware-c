@@ -27,7 +27,6 @@ uint32_t dispatch_mode_event(cls_105983cc *param_1,int param_2)
   uint32_t uVar5;
   uint32_t uVar6;
   int iVar7;
-  uintptr_t sp;
   /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_24[5];

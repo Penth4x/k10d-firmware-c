@@ -21,7 +21,6 @@ void write_three_entries_if_flag_not_one(void *param_1,int param_2)
 
 {
   ushort uVar1;
-  uintptr_t sp;
   uint16_t *puVar2_h;
   uint32_t auStackY_14[1];   /* grown: written through an alias up to +4 */
   

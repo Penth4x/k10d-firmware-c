@@ -12,7 +12,6 @@ cls_10557fec * initialize_object_with_three_entries(cls_10557fec *param_1)
   int iVar1;
   uint32_t uVar2;
   cls_10557fec *pcVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

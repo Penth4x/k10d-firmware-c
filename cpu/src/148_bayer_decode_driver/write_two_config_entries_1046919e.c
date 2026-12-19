@@ -14,7 +14,6 @@ void write_two_config_entries_1046919e(void *param_1,int param_2)
   short sVar1;
   uint16_t uVar2;
   uint16_t uVar3;
-  uintptr_t sp;
   uint16_t *puVar4_h;
   uint32_t auStackY_1c[2];   /* grown: written through an alias up to +8 */
   

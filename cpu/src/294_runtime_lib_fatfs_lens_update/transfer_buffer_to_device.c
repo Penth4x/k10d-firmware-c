@@ -29,7 +29,6 @@ int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
   int iVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   int *piVar6;
   uint8_t auStack_78 [8];

@@ -55,7 +55,6 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
   uint uVar7;
   uint uVar8;
   uint32_t *puVar9;
-  uintptr_t sp;
   uint8_t *puVar10;
   uint16_t *puVar10_h;
   uint32_t *puVar10_w;

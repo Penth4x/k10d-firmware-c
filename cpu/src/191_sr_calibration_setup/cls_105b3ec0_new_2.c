@@ -20,7 +20,6 @@ ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_
   uint8_t uVar3;
   uint8_t uVar4;
   int iVar5;
-  uintptr_t sp;
   uint8_t *puVar6;
   uint8_t *puVar7;
   uint8_t auStack_2c [20];

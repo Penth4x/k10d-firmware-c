@@ -9,7 +9,6 @@
 void init_object_with_two_ids_10395f10(void *param_1)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint32_t auStack_10[2];
   

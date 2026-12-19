@@ -66,7 +66,6 @@ void allocate_and_configure_buffer_regions(int param_1, int param_2, uint32_t pa
   uint8_t *puVar13;
   int iVar14;
   int iVar15;
-  uintptr_t sp;
   int iStack_ac;
   int iStack_a8;
   uint8_t auStack_51[9];

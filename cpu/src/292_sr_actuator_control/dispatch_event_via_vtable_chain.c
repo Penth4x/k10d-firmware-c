@@ -27,7 +27,6 @@ void dispatch_event_via_vtable_chain(cls_1061e380 *param_1,uint32_t param_2,uint
   code *pcVar2;
   int iVar3;
   int *piVar4;
-  uintptr_t sp;
   uint32_t *puVar5;
   uint32_t auStack_1c[1];
   

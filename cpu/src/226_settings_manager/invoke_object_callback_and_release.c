@@ -29,7 +29,6 @@ bool invoke_object_callback_and_release(int param_1)
   uint32_t *puVar5;
   int iVar6;
   code *pcVar7;
-  uintptr_t sp;
   int *piVar8;
   uint8_t local_10 [4];
   

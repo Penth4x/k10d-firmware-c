@@ -20,7 +20,6 @@ int validate_lens_fw_update_offset(uint32_t param_1,uint param_2,ushort param_3,
   int iVar5;
   int iVar6;
   uint uVar7;
-  uintptr_t sp;
   int *piStack_28;
   
   if ((2 < param_3) || (param_4 == (int *)0x0)) {

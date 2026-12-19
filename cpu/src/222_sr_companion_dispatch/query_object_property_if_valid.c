@@ -24,7 +24,6 @@ uint32_t query_object_property_if_valid(int param_1)
   bool bVar2;
   uint uVar1;
   uint32_t uVar3;
-  uintptr_t sp;
   cls_105a6abc acStack_1c [5];
   
   bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));

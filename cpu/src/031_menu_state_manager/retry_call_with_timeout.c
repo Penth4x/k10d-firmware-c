@@ -22,7 +22,6 @@ int retry_call_with_timeout(int param_1,uint32_t param_2,void *param_3,uint32_t 
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_40[5];
   

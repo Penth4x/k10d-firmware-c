@@ -12,10 +12,7 @@ void reset_state_and_invoke_callback(cls_1055a304 *param_1)
   short sVar1;
   int *piVar2;
   int iVar3;
-  int iVar4;
-  uintptr_t sp;
   uint32_t auStack_14 [3];
-  int iVar5;
   
   uRam80019848 = 6;
   uRam8001984c = 0;

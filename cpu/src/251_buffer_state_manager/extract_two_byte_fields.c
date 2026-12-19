@@ -19,7 +19,6 @@ void extract_two_byte_fields(int param_1,uint8_t *param_2,uint32_t param_3,void 
 
 {
   void *pvVar1;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   pvVar1 = (void *)(param_1 / 10 & 0xff);

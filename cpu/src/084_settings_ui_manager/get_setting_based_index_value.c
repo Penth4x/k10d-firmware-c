@@ -21,7 +21,6 @@ uint32_t get_setting_based_index_value(cls_10597840 *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   uVar1 = 0;

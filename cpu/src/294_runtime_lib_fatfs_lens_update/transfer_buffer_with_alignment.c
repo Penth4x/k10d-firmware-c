@@ -22,7 +22,6 @@ int transfer_buffer_with_alignment(int param_1,int param_2,void *param_3,void *p
   void *pvVar2;
   int iVar3;
   void *pvVar4;
-  uintptr_t sp;
   int *piVar5;
   /* stock frame offsets 0x34..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

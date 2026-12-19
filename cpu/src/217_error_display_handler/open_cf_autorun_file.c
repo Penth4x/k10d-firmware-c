@@ -24,7 +24,6 @@ void open_cf_autorun_file(int *param_1,char *param_2)
   int *piVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

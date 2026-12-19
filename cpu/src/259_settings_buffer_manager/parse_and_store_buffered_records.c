@@ -19,7 +19,6 @@
 void parse_and_store_buffered_records(int param_1,void *param_2,uint param_3,int param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   uint uVar2;
   int iVar3;
@@ -27,7 +26,6 @@ void parse_and_store_buffered_records(int param_1,void *param_2,uint param_3,int
   char *pcVar5;
   void *pvVar6;
   uint8_t *puVar7;
-  uintptr_t sp;
   char acStack_58 [80];
   
   puVar7 = ((uint8_t *)acStack_58 + 0x50);

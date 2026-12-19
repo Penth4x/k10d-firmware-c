@@ -19,7 +19,6 @@ uint query_object_slot_two(int param_1)
 
 {
   uint uVar1;
-  uintptr_t sp;
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);

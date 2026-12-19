@@ -27,7 +27,6 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
   uint32_t uVar12;
   uint32_t *puVar15;
   int iVar16;
-  uintptr_t sp;
   uint8_t *puVar17;
   /* stock frame offsets 0x60..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

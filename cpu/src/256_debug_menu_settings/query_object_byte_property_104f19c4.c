@@ -19,7 +19,6 @@ uint query_object_byte_property_104f19c4(int param_1)
 
 {
   uint uVar1;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   empty_stub_function_103b76f0(0);

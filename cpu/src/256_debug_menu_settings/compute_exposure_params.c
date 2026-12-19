@@ -27,7 +27,6 @@ uint32_t compute_exposure_params(int param_1,int param_2)
   int iVar4;
   int iVar5;
   uint16_t uVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   uint8_t auStack_54 [4];
   cls_105a6d8c acStack_38 [7];

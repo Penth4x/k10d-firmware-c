@@ -32,7 +32,6 @@ void render_decimal_digits_to_object(int param_1,uint32_t param_2,int param_3,ui
   uint uVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   int iStack_50;
   uint uStack_4c;
   int iStack_18;

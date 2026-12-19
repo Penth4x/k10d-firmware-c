@@ -26,7 +26,6 @@ bool check_aperture_blade_state(int param_1)
   int iVar1;
   uint32_t *puVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_10 [8];
   
   iVar1 = 0;

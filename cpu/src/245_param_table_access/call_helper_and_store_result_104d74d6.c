@@ -19,7 +19,6 @@ bool call_helper_and_store_result_104d74d6(int *param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = -1;

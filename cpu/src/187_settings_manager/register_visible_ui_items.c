@@ -33,7 +33,6 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
   code *pcVar10;
   void *pcVar11;
   int iVar12;
-  uintptr_t sp;
   uint8_t *puVar13;
   uint16_t *puVar13_h;
   uint32_t auStack_13c[3];

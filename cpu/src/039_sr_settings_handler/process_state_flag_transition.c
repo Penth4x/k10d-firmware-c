@@ -20,7 +20,6 @@ void process_state_flag_transition(cls_10562400 *param_1,uint32_t param_2)
   uint uVar2;
   uint32_t uVar3;
   int iVar4;
-  uintptr_t sp;
   
   if ((char)param_1[0x46].field_0x8c != '\0') {
     *(uint8_t *)((int)&param_1[0x46].field_0x8c + 3) = 0;

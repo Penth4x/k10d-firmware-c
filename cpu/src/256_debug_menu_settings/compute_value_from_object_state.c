@@ -26,7 +26,6 @@ uint compute_value_from_object_state(int param_1,int param_2)
   int iVar4;
   ushort uVar5;
   uint uVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   uint8_t auStack_40 [4];
   cls_105a6d8c acStack_24 [7];

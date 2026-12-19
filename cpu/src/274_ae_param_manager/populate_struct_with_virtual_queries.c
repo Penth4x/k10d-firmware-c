@@ -29,10 +29,7 @@ void populate_struct_with_virtual_queries(int param_1)
   uint32_t uVar3;
   int iVar4;
   code *pcVar5;
-  int iVar6;
-  uintptr_t sp;
   uint32_t *puVar8;
-  int iVar7;
   
   puVar8 = (uint32_t *)_frm.auStack_24;
   piVar2 = (int *)get_or_init_singleton_object_10517512();

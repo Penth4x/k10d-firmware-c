@@ -42,7 +42,6 @@ uint32_t initialize_camera_mode_context_10446ad4(void *param_1,int param_2)
   int iVar6;
   cls_105a2be0 *pcVar7;
   int iVar8;
-  uintptr_t sp;
   uint32_t uStack_38;
   pvVar3 = (void *)get_or_init_sram_buffer_104277bc();
   iVar1 = param_2 * 0x14;

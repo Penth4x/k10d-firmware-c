@@ -32,7 +32,6 @@ void register_and_select_menu_items_1038af1c(int param_1,uint param_2,uint param
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   iVar1 = menu_item_register(param_1,0x310004b);
   iVar2 = menu_item_register(param_1,0x310004c);
   iVar3 = menu_item_register(param_1,0x310004d);

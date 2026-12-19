@@ -16,7 +16,6 @@ uint32_t query_status_and_fill_result(int param_1,uint32_t *param_2)
   } _cfg_14;
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   alloc_zeroed_struct_104815e0(&_cfg_14.uStack_14);
   uVar2 = 1;
   if (*(char *)(param_1 + 0x4c) == '\0') {

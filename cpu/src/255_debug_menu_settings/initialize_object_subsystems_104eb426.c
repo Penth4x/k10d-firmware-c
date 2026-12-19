@@ -26,7 +26,6 @@ void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t
   cls_10621600 *pcVar4;
   cls_105d8ab4 *pcVar5;
   uint32_t uVar6;
-  uintptr_t sp;
   pv_alloc_ = heap_alloc((void *)0x18);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {

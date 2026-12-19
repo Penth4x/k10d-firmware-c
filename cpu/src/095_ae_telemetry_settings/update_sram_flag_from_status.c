@@ -20,7 +20,6 @@ void update_sram_flag_from_status(void)
 {
   char cVar2;
   int iVar1;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint8_t auStack_c [4];
   

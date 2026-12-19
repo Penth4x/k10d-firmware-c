@@ -21,7 +21,6 @@ bool invoke_object_callback_and_store_result(int param_1,uint32_t param_2,uint32
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   iVar1 = param_1 + 0x10;

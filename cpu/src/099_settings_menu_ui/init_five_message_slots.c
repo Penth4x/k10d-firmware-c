@@ -19,7 +19,6 @@ uint32_t init_five_message_slots(cls_1059ddb0 *param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint16_t uStack_a;
   
   uStack_a = 0;

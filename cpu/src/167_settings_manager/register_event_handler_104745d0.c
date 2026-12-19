@@ -28,7 +28,6 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
   uint32_t uVar5;
   void *pvVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   uint32_t *puVar8;
   /* stock frame offsets 0x90..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {   /* stock SP-0x90 .. SP-0x8 as one region: the 0x20 object at -0x68, the 0x3c object at -0x48 */

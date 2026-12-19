@@ -20,7 +20,6 @@ uint32_t check_flag_in_struct_field(int param_1)
 {
   bool bVar2;
   uint32_t uVar1;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

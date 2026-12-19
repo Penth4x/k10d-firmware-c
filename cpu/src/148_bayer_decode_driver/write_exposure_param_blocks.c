@@ -33,7 +33,6 @@ void write_exposure_param_blocks(void *param_1,int param_2,int param_3,int param
   uint uVar6;
   uint uVar7;
   uint uVar8;
-  uintptr_t sp;
   uint32_t *puVar9;
   uint32_t *puVar10;
   uint32_t auStackY_44[2];   /* grown: written through an alias up to +8 */

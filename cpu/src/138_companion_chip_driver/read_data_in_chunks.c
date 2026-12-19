@@ -39,7 +39,6 @@ int read_data_in_chunks(int *param_1,void *param_2,uint *param_3,int param_4)
   void *pvVar10;
   char cVar11;
   uint uVar12;
-  uintptr_t sp;
   uint uStack_30;
   int iStack_2c;
   int iStack_24;

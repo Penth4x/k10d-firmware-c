@@ -26,7 +26,6 @@ void compute_exposure_compensation(void *param_1)
   uint32_t uVar12;
   void *pvVar13;
   int iVar14;
-  uintptr_t sp;
   uint16_t *puVar15_h;
   longlong lVar16;
   uint64_t uVar17;

@@ -21,7 +21,6 @@ uint dispatch_virtual_slot5_or_init(cls_1061e470 *param_1,int param_2,uint32_t p
 {
   int iVar1;
   uint uVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t auStack_20[1];
   

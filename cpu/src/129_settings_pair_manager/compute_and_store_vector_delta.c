@@ -18,7 +18,6 @@ void compute_and_store_vector_delta(int param_1,int *param_2,int *param_3)
   uint32_t ret_tmp_[3];
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   int aiStack_18 [3];
   
   alloc_and_zero_two_words_1045bc0e(aiStack_18 + 1);

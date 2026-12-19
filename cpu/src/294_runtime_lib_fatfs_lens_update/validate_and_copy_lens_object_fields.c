@@ -13,7 +13,6 @@ int validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x2bc..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_2bc[672];

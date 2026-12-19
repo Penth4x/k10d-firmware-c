@@ -19,7 +19,6 @@ bool call_helper_with_temp_object(int param_1,void *param_2,uint32_t *param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105ab468 cStack_28;
   
   cls_105ab468_new(&cStack_28);

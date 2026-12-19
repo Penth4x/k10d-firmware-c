@@ -23,7 +23,6 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   struct {   /* stock SP-0x3c .. SP-0x2c (local_3c+2 is 2-word entry passed to merge) */
     int local_3c[3];
     uint32_t uStack_30;

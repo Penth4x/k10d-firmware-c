@@ -34,7 +34,6 @@ void submit_three_imgp_commands(int param_1,int *param_2)
   int iVar1;
   int *piVar2;
   uint32_t *puVar3;
-  uintptr_t sp;
   piVar2 = (int *)*param_2;
   _cfg_1c.iStack_1c = piVar2[1];
   _cfg_1c.uStack_18 = *(uint16_t *)(piVar2 + 4);

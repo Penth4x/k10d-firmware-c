@@ -17,7 +17,6 @@ void compute_and_store_two_values(uint32_t *param_1,uint param_2,uint param_3,ui
   uint uVar5;
   uint32_t uVar6;
   uint uVar7;
-  char cVar8;
   
   if ((param_2 != 0) && (param_3 != 0)) {
     iVar1 = return_first_word_1045c514(param_1);

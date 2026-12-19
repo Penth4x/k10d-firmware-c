@@ -22,7 +22,6 @@ void parse_quoted_path_segment(uint32_t *param_1,int param_2,uint8_t *param_3,vo
   int iVar2;
   int iVar3;
   void *pvVar4;
-  uintptr_t sp;
   char acStack_58 [80];
   
   iVar3 = 0;

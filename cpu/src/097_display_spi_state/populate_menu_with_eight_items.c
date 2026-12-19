@@ -33,7 +33,6 @@ void populate_menu_with_eight_items(int param_1,uint32_t param_2,uint32_t param_
   } _cfg_10;
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   _cfg_10.bStack_10 = 0;
   _cfg_10.bStack_f = 0;
   _cfg_10.bStack_e = 0;

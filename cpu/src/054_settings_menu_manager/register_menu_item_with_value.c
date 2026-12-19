@@ -25,7 +25,6 @@ void register_menu_item_with_value(int *param_1,uint32_t param_2,int param_3)
   uint32_t uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_20[2];

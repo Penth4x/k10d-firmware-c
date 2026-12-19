@@ -10,7 +10,6 @@ uint32_t read_two_values_from_object_1042b964(int param_1,int *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6b04 acStack_18 [4];
   
   get_or_init_heap_block();

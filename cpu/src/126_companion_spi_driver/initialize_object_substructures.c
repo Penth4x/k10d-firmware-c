@@ -33,7 +33,6 @@ uint32_t initialize_object_substructures(cls_105a0468 *param_1)
   char cVar4;
   uint uVar3;
   uint32_t uVar5;
-  uintptr_t sp;
   int iStack_1b0;
   int iStack_1ac;
   int iStack_1a8;

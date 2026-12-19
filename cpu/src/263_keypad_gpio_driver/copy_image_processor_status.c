@@ -45,7 +45,6 @@ void copy_image_processor_status(int param_1,uint32_t *param_2)
   uint32_t uVar2;
   uint32_t *puVar3;
   uint32_t *puVar4;
-  uintptr_t sp;
   _cfg_38.uStack_30 = 0;
   _cfg_38.uStack_26 = 0;
   _cfg_38.uStack_24 = 0;

@@ -27,7 +27,6 @@ uint32_t * dispatch_mode_transition_sequence(uint32_t *param_1,uint32_t param_2,
   uint uVar4;
   uint uVar5;
   int iVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   uint16_t *puVar7_h;
   /* stock frame offsets 0x88..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

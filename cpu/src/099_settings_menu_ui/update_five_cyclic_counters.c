@@ -27,7 +27,6 @@ cls_1059ddb0 * update_five_cyclic_counters(cls_1059ddb0 *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   cls_1059ddb0 *pcVar3;
-  uintptr_t sp;
   uint16_t uStack_a;
   
   uStack_a = 0;

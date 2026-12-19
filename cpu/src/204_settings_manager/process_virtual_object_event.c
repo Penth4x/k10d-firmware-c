@@ -23,7 +23,6 @@ void process_virtual_object_event(int param_1,uint32_t param_2,int *param_3)
   uint8_t uVar3;
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t auStack_a [2];
   
   uVar3 = (((vtbl_entry*)(*param_3))[8].fn)((int)((vtbl_entry*)(*param_3))[8].adj + (int)param_3,param_2,param_3);

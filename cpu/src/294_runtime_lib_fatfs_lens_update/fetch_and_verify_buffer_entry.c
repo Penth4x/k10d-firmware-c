@@ -30,7 +30,6 @@ int fetch_and_verify_buffer_entry(void *param_1,uint param_2,uint param_3,uint *
   int iVar2;
   uint uVar3;
   uint uVar4;
-  uintptr_t sp;
   uint32_t *puVar5;
   uint32_t auStack_38[1];
   puVar5 = (uint32_t *)auStack_38;

@@ -24,7 +24,6 @@ int write_buffered_data_block(int param_1,int param_2,int param_3,void *param_4,
   int iVar3;
   uint uVar4;
   int iVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x30..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

@@ -34,7 +34,6 @@ int allocate_lens_fw_segment(void *param_1,uint *param_2,uint param_3,uint param
   void *pvVar4;
   uint *puVar5;
   int *piVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   int *piVar8;
   

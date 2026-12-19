@@ -20,7 +20,6 @@ void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
   void *pvVar5;
   uint uVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   uint16_t *puVar8_h;
   uint32_t auStack_14[1];
   

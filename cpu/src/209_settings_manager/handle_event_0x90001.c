@@ -13,7 +13,6 @@ uint32_t handle_event_0x90001(cls_105b6e5c *param_1,int param_2)
   int *piVar2;
   uint32_t uVar3;
   int iVar4;
-  uintptr_t sp;
   cls_105a5d5c acStack_14 [3];
   
   if (param_2 == 0x90001) {

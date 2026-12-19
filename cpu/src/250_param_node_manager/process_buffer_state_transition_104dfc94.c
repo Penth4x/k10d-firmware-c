@@ -23,7 +23,6 @@ uint32_t process_buffer_state_transition_104dfc94(void *param_1)
   int *piVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   piVar1 = *(int **)((int)param_1 + 0x3c);

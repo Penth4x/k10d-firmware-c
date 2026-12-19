@@ -21,7 +21,6 @@
 void poll_flag_and_dispatch_104870b0(cls_105b2f68 *param_1)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

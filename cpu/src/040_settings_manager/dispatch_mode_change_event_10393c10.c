@@ -24,7 +24,6 @@ uint32_t dispatch_mode_change_event_10393c10(cls_10562a24 *param_1,int *param_2)
   int iVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   param_1->field_0x6c = (uint32_t)(param_1);

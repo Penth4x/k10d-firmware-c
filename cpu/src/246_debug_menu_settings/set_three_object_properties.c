@@ -24,7 +24,6 @@ void set_three_object_properties(uint32_t param_1,char *param_2,void *param_3,ch
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x68 .. SP-0x8 (0x60 bytes) */
     cls_105bb0b8 cStack_68;  /* +0x00 */
     cls_105bb0b8 cStack_48;  /* +0x20 */

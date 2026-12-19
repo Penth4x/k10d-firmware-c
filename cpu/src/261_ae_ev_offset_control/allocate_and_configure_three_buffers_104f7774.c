@@ -21,7 +21,6 @@ void allocate_and_configure_three_buffers_104f7774(int param_1,int param_2,int p
   uint32_t uVar10;
   uint32_t uVar11;
   uint32_t uVar12;
-  uintptr_t sp;
   uint32_t *puVar13;
   uint8_t local_78 [36];
   short local_38 [24];

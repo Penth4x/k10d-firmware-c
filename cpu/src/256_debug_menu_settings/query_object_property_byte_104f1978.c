@@ -19,7 +19,6 @@ uint query_object_property_byte_104f1978(int param_1)
 
 {
   uint uVar1;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

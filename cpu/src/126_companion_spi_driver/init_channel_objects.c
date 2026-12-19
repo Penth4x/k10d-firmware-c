@@ -35,7 +35,6 @@ uint32_t init_channel_objects(cls_105a06e8 *param_1)
   void *pvVar2;
   void *puVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
   cpucom_ctx_init(&_cfg_4c.uStack_4c);
   _cfg_4c.uStack_4c = read_table_entry_field(pvVar2,0x42);

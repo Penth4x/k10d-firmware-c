@@ -31,7 +31,6 @@ bool init_struct_and_call_two_helpers(int param_1,uint32_t param_2,uint32_t para
     int iStack_10;
     uint32_t uStack_c;
   } _cfg_2c;
-  uintptr_t sp;
   _cfg_2c.uStack_28 = 0;
   _cfg_2c.uStack_24 = 0;
   _cfg_2c.uStack_20 = 0;

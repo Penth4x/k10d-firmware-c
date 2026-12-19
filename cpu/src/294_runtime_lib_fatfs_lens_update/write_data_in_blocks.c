@@ -16,7 +16,6 @@ int write_data_in_blocks(int param_1,int param_2,uint32_t *param_3,int *param_4)
   uint uVar3;
   int iVar4;
   void *pvVar5;
-  uintptr_t sp;
   uint *puVar6;
   /* stock frame offsets 0x48..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

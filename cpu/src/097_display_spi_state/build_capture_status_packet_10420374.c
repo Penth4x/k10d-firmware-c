@@ -42,7 +42,6 @@ void build_capture_status_packet_10420374(void *param_1,int param_2,int param_3)
     uint16_t uStack_a;
   } _cfg_38;
   int iVar1;
-  uintptr_t sp;
   _cfg_38.uStack_38 = 0;
   _cfg_38.uStack_37 = 0;
   _cfg_38.uStack_36 = 0;

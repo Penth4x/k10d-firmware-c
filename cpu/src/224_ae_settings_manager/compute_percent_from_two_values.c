@@ -28,7 +28,6 @@ void compute_percent_from_two_values(void *param_1,int param_2)
   } _frm;
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint uVar3;
   
   if ((*(int *)(param_2 + 0x2c) == 1) || (*(int *)(param_2 + 0x2c) == 3)) {

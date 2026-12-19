@@ -27,7 +27,6 @@ void init_global_offsets_and_dispatch(void *param_1)
   uint uVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   if (iRam8001bcf0 == 0) {

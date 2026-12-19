@@ -13,7 +13,6 @@ void poll_key_states_and_update_counters(int param_1,int *param_2)
   int iVar2;
   int *piVar3;
   uint uVar4;
-  uintptr_t sp;
   cls_105a6cfc acStack_54 [19];
   
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0);

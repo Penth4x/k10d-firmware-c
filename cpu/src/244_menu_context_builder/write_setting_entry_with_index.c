@@ -21,7 +21,6 @@ uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

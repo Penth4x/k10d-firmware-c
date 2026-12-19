@@ -39,7 +39,6 @@ uint32_t parse_lens_fw_update_format(void *param_1_p,void *param_2_p,void *param
   uint caller_r9 = 0;
   uint uVar10;
   byte *pbVar11;
-  uintptr_t sp;
   bool bVar12;
   byte local_254 [512];
   uint *puStack_54 = (uint *)0x0;

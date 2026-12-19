@@ -26,7 +26,6 @@ void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
   void *pvVar4;
   void *pvVar5;
   int iVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   uint16_t *puVar7_h;
   uint32_t *puVar7_w;

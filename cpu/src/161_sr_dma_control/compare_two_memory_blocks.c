@@ -31,7 +31,6 @@ int compare_two_memory_blocks(int param_1)
   uint8_t *puVar10;
   void *pvVar11;
   int iVar12;
-  uintptr_t sp;
   uint16_t *puVar13_h;
   uint32_t auStack_90[2];
   uint8_t auStack_60 [80];

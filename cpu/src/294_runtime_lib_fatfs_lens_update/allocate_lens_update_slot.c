@@ -24,7 +24,6 @@ int allocate_lens_update_slot(int *param_1)
   uint uVar2;
   int *piVar3;
   uint uVar4;
-  uintptr_t sp;
   int iStack_18;
   
   uVar4 = 0x14;

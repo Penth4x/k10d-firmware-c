@@ -20,7 +20,6 @@
 void collect_eight_values_and_send(int param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint8_t auStack_1a [2];
   uint8_t auStack_18 [2];
   uint8_t auStack_16 [2];

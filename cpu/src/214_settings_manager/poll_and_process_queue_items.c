@@ -21,7 +21,6 @@ void poll_and_process_queue_items(cls_105b7f68 *param_1, uint32_t param_2)
 {
   bool bVar2;
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iVar1 = _DAT_105a2af0/*ROM*/;

@@ -30,7 +30,6 @@ bool manage_kernel_object_handle(int *param_1,int param_2)
   } _cfg_18;
   short sVar1;
   int iVar2;
-  uintptr_t sp;
   iVar2 = -3;
   if (0 < *param_1) {
     sVar1 = (short)*param_1;

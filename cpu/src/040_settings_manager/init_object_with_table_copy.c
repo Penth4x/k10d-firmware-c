@@ -24,7 +24,6 @@ cls_10562e10 * init_object_with_table_copy(cls_10562e10 *param_1)
   int iVar1;
   int iVar_ret;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_14[2];
   

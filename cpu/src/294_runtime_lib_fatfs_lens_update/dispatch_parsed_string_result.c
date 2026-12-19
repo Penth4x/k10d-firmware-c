@@ -20,7 +20,6 @@ int dispatch_parsed_string_result(char *param_1, void *param_2, int *param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x24..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char acStack_24[12];

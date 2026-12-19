@@ -25,7 +25,6 @@ int dispatch_event_with_timeout_104b8bd0(int param_1,uint32_t param_2,uint32_t p
   bool bVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));

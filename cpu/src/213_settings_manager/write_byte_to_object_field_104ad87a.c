@@ -9,7 +9,6 @@
 void write_byte_to_object_field_104ad87a(int param_1)
 
 {
-  uintptr_t sp;
   uint8_t uStack_9;
   
   uStack_9 = 0x80;

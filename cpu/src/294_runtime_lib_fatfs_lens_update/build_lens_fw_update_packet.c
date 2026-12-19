@@ -11,7 +11,6 @@
 int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
 
 {
-  uintptr_t sp;
   /* stock frame offsets 0x5c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_5c[11];

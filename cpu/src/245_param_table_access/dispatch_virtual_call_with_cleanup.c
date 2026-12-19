@@ -24,7 +24,6 @@ uint32_t dispatch_virtual_call_with_cleanup(int param_1,uint32_t param_2)
   short sVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   cls_105ba0ac cStack_28;
   
   FUN_104de094((int)param_2);

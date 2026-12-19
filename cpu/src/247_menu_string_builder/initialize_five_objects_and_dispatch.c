@@ -25,7 +25,6 @@ uint32_t initialize_five_objects_and_dispatch(uint32_t param_1,void *param_2,uin
   uint32_t uVar2;
   uint32_t uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   cls_105bb0b8 cStack_88;
   cls_105bb0b8 cStack_68;
   cls_105bb0b8 cStack_48;

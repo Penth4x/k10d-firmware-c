@@ -29,7 +29,6 @@ uint32_t process_mode_transition_sequence(void *param_1)
   int iVar3;
   uint32_t uVar4;
   cls_105a8a1c *pcVar7;
-  uintptr_t sp;
   struct {   /* stock frame layout r14-0x84..-0x50: one 0x34-byte event record that callees
                 (clone_object_with_sem_guard) copy whole */
     cls_1059f170 cStack_84;

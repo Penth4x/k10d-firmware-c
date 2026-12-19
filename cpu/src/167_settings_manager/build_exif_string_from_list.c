@@ -24,7 +24,6 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   char cVar1;
   char *pcVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint8_t auStack_b4 [16];
   int iStack_84;

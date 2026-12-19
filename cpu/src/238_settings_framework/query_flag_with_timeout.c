@@ -20,7 +20,6 @@
 bool query_flag_with_timeout(int param_1,uint param_2)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

@@ -45,7 +45,6 @@ int process_event_with_state_update(int param_1,void *param_2,int param_3,int pa
   uint32_t *puVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   int *piVar4;
   uint8_t local_78 [4];
   piVar4 = (int *)local_78;

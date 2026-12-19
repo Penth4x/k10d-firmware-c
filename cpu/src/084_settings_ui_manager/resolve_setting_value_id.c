@@ -22,7 +22,6 @@ uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)
   int iVar1;
   uint uVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint32_t auStack_20 [6];
   
   iVar1 = menu_item_register((int)param_1->field_0x0,0x187000b);

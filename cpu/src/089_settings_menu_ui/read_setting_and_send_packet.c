@@ -23,7 +23,6 @@ void read_setting_and_send_packet(int param_1)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   uint8_t auStack_10 [8];
   
   iVar1 = setting_get(*(int *)(param_1 + 8),0x96);

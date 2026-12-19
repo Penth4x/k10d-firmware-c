@@ -37,7 +37,6 @@ void build_and_send_event_packet_104f83ee(int param_1,uint32_t param_2,uint16_t 
     uint32_t uStack_c;
   } _cfg_34;
   uint32_t *puVar1;
-  uintptr_t sp;
   if (param_5 == 0) {
     _cfg_34.uStack_34 = 4;
   }

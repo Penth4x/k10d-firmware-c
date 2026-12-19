@@ -33,7 +33,6 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
   int *piVar8;
   uint32_t uVar10;
   int iVar11;
-  uintptr_t sp;
   bool bVar12;
   /* stock frame offsets 0x130..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

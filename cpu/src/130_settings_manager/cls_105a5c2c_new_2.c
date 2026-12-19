@@ -16,7 +16,6 @@ int * cls_105a5c2c_new_2(int *param_1,int param_2,int param_3)
 {
   uint32_t *puVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   if ((param_1 != (int *)0x0) || (param_1 = (int *)heap_alloc((void *)0x18), param_1 != (int *)0x0)) {

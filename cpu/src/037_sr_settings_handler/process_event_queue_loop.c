@@ -15,7 +15,6 @@ void process_event_queue_loop(cls_1055a304 *param_1)
   int *piVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int aiStack_28[4];

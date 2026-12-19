@@ -27,7 +27,6 @@ uint32_t build_and_send_message(uint32_t param_1,uint param_2)
   void *pvVar2;
   byte bVar3;
   byte bVar4;
-  uintptr_t sp;
   uint *puVar5;
   uint32_t auStackY_34 [1];
   uint16_t auStack_10 [4];

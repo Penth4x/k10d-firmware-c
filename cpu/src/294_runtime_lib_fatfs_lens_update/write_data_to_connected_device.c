@@ -22,7 +22,6 @@ int write_data_to_connected_device(uint32_t param_1,void *param_2,uint param_3,i
   uint uVar6;
   void *pvVar7;
   uint uVar8;
-  uintptr_t sp;
   int *piVar9;
   /* stock frame offsets 0xc0..0x4: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

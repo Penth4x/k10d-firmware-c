@@ -54,7 +54,6 @@ void imgp_run_four_pass_pipeline(int param_1,int param_2)
   uint32_t uVar3;
   int iVar4;
   uint32_t *puVar5;
-  uintptr_t sp;
   uint16_t auStack_54[4];
   uVar1 = *(uint32_t *)(param_2 + 0x10);
   iVar2 = *(int *)(param_2 + 0x14);

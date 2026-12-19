@@ -20,7 +20,6 @@ uint32_t check_and_clear_event_flag(void *param_1)
   uint32_t *puVar1;
   bool bVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

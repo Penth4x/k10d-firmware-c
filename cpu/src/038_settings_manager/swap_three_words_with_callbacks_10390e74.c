@@ -28,7 +28,6 @@ void swap_three_words_with_callbacks_10390e74(void *param_1,int param_2)
   bool bVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   
   bVar1 = check_offset_c_nonzero_10390edc((void *)param_2);
   if (bVar1) {

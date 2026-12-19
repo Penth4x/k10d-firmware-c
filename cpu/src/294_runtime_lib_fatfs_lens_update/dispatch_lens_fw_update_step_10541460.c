@@ -18,7 +18,6 @@ int dispatch_lens_fw_update_step_10541460(uint32_t param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piStack_c;
   
   iVar1 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&piStack_c));

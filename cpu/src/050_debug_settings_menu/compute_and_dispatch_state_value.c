@@ -31,7 +31,6 @@ void compute_and_dispatch_state_value(void *param_1)
   uint8_t uVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   uint8_t *puVar10;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

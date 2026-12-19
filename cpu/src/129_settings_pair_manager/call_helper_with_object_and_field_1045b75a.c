@@ -17,7 +17,6 @@
 void call_helper_with_object_and_field_1045b75a(int *param_1)
 
 {
-  uintptr_t sp;
   uint32_t auStack_14[3];
   
   auStack_14[0] = *(uint32_t *)(*param_1 + 4);

@@ -28,7 +28,6 @@ uint32_t format_version_string_104d0298(uint32_t param_1, int param_2, uint32_t 
   char *pcVar3;
   int iVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x2e..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t pad_0_[2];

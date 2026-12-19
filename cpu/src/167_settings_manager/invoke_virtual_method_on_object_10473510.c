@@ -10,7 +10,6 @@ bool invoke_virtual_method_on_object_10473510(int param_1,uint32_t *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105ab468 cStack_28;
   
   cls_105ab468_new(&cStack_28);

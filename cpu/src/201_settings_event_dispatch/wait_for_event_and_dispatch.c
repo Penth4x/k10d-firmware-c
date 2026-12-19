@@ -22,7 +22,6 @@ uint32_t wait_for_event_and_dispatch(int param_1)
   int iVar1;
   int *piVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   char acStack_e [6];
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));

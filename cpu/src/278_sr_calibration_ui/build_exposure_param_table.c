@@ -43,7 +43,6 @@ int * build_exposure_param_table(int *param_1)
   byte *pbVar13;
   uint uVar14;
   int iVar15;
-  uintptr_t sp;
   uint8_t *puVar16;
   
   puVar16 = _frm.auStack_c8;

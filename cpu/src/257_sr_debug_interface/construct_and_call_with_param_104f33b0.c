@@ -18,7 +18,6 @@
 void construct_and_call_with_param_104f33b0(int param_1,void *param_2)
 
 {
-  uintptr_t sp;
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);

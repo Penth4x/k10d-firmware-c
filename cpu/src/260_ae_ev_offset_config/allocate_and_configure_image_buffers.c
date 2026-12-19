@@ -94,7 +94,6 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   void *pvVar15;
   void *pvVar16;
   int iVar17;
-  uintptr_t sp;
   uint32_t *puVar18;
   uint32_t auStack_1cc[5];
   uint16_t auStack_116[9];

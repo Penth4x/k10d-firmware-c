@@ -27,7 +27,6 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   uint uVar4;
   uint32_t uVar5;
   int iVar6;
-  uintptr_t sp;
   short sStack_a;
   
   param_1->field_0xf4 = *(uint32_t *)(param_1->field_0x74 + 0x50);

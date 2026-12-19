@@ -29,7 +29,6 @@ bool parse_quoted_token_stream(uint32_t param_1,int param_2,int param_3,int para
   int iVar6;
   uint uVar7;
   uint uVar8;
-  uintptr_t sp;
   int iStack_30;
   char *pcStack_14;
   int iStack_c;

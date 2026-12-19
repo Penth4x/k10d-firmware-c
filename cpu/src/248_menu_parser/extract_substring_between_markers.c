@@ -10,7 +10,6 @@ uint32_t extract_substring_between_markers(int *param_1,int *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int auStack_10[2];
   
   zero_struct_seven_words(param_2);

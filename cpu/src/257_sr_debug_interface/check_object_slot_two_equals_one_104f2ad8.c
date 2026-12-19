@@ -19,7 +19,6 @@ bool check_object_slot_two_equals_one_104f2ad8(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);

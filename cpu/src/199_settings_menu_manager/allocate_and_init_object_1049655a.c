@@ -12,7 +12,6 @@ int allocate_and_init_object_1049655a(void *param_1,uint16_t param_2,int param_3
 {
   cls_105b3cfc *pcVar1;
   void *uVar2;
-  uintptr_t sp;
   uint16_t *puVar3_h;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

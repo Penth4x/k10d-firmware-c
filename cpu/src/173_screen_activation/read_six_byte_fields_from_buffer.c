@@ -13,7 +13,6 @@ void read_six_byte_fields_from_buffer(uint *param_1)
 {
   byte bVar2;
   int iVar1;
-  uintptr_t sp;
   uint16_t auStack_10 [4];
   
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);

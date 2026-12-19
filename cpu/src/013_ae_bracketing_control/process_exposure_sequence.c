@@ -38,7 +38,6 @@ uint32_t process_exposure_sequence(void *param_1)
   uint extraout_r4;
   int iVar12;
   uint uVar13;
-  uintptr_t sp;
   uint32_t *puVar14;
   /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

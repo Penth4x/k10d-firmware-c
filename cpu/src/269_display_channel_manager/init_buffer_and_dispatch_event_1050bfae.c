@@ -31,7 +31,6 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
   } _cfg_1c;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x50 .. SP-0x1e (0x32 bytes) */
     uint32_t auStack_50[2];
     uint16_t uStack_48;

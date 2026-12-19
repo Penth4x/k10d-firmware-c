@@ -26,7 +26,6 @@ void issue_sequential_config_commands(cls_105d71e4 *param_1)
   ushort uVar6;
   byte *pbVar7;
   int iVar8;
-  uintptr_t sp;
   uint16_t *puVar9_h;
   uint32_t auStackY_24[2];   /* grown: written through an alias up to +8 */
   

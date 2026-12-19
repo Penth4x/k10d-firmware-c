@@ -21,7 +21,6 @@ void ui_request_sync(int param_1,int param_2)
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uVar3 = 0;

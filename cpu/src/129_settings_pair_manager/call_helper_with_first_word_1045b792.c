@@ -19,7 +19,6 @@ void call_helper_with_first_word_1045b792(uint32_t *param_1)
 
 {
   uint32_t *puVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_1c[2];

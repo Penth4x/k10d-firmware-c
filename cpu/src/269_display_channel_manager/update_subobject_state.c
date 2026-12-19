@@ -23,7 +23,6 @@ bool update_subobject_state(int param_1,int param_2)
 {
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   uint8_t auStack_e [6];
   
   zero_init_six_bytes(auStack_e);

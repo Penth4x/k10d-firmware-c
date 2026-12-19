@@ -27,7 +27,6 @@ void load_file_into_heap_buffer(void *param_1)
   ushort uVar3;
   void *pvVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t *puVar6;
   uint8_t local_28 [8];
   /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

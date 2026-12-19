@@ -28,7 +28,6 @@ void update_three_ui_elements(void *param_1)
   int iVar4;
   uint32_t uVar5;
   int iVar6;
-  uintptr_t sp;
   uint32_t uStack_1c;
   uint32_t uStack_18;
   uint32_t uStack_14;

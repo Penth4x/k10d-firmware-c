@@ -10,7 +10,6 @@ int query_object_via_temp_buffer_104f2e7a(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6b4c cStack_10;
   
   cls_105a6b4c_new(&cStack_10);

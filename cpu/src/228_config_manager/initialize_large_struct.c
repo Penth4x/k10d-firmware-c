@@ -14,7 +14,6 @@ void initialize_large_struct(uint32_t *param_1)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint16_t auStack_10 [4];
   
   *param_1 = 0xffffffff;

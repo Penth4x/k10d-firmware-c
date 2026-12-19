@@ -15,7 +15,6 @@ int loop_process_param_blocks(void *param_1,uint param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint uStack_14;
   
   do {

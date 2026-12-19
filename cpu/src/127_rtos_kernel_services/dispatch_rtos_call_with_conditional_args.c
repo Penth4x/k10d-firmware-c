@@ -23,7 +23,6 @@ uint dispatch_rtos_call_with_conditional_args(uint32_t param_1,uint param_2,uint
 {
   ushort uVar2;
   uint uVar1;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint16_t *puVar3_h;
   uint32_t auStack_24[3];   /* grown: written through an alias up to +12 */

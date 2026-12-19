@@ -10,7 +10,6 @@ uint32_t send_two_byte_payload(int *param_1,void *param_2,uint8_t param_3,uint8_
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[0] = param_3;

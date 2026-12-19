@@ -30,7 +30,6 @@ void build_date_time_menu_items(void *param_1)
   char *pcVar8;
   void *pvVar9;
   void *pvVar10;
-  uintptr_t sp;
   uint *puVar11;
   uint32_t auStackY_60 [1];
   /* stock frame offsets 0x27..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

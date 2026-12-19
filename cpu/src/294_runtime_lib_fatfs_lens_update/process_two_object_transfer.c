@@ -19,7 +19,6 @@ int process_two_object_transfer(uint32_t param_1,uint32_t param_2)
   uint *puVar3;
   void *pvVar4;
   int iVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0xd4..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

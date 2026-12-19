@@ -9,7 +9,6 @@
 uint32_t invoke_virtual_slot_seven_104d6a8c(uint32_t param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   cls_105ba0ac cStack_28;
   
   FUN_104de094((int)(param_2));

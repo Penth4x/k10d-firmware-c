@@ -27,7 +27,6 @@ void register_menu_items_with_settings(cls_10597b5c *_self_p1)
   uint uVar4;
   uint uVar5;
   int iVar6;
-  uintptr_t sp;
   uint auStack_3c [13];
   
   auStack_3c[0] = 0x1910028;

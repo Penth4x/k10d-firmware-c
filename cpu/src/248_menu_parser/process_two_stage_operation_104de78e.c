@@ -22,7 +22,6 @@ uint32_t process_two_stage_operation_104de78e(uint32_t param_1,int *param_2,void
   char *pcVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
     cls_105bb0b8 cStack_48;  /* +0x00 */
     cls_105bb0b8 cStack_28;  /* +0x20 */

@@ -18,7 +18,6 @@
 void call_two_helpers_with_zeroed_pair(uint32_t param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   /* improper-split-buffer FIX (d329): the decompiler split ONE 8-byte buffer into auStack_10[2]
    * (address-taken) + uStack_c (NOT address-taken; written =0 then never read IN C, because the
    * real consumer convert_ms_to_fixed_point writes it through the auStack_10 pointer at +4). The

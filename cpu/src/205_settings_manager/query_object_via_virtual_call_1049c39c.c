@@ -11,7 +11,6 @@
 bool query_object_via_virtual_call_1049c39c(void *param_1,int *param_2)
 
 {
-  uintptr_t sp;
   short sStack_a;
   
   sStack_a = 0;

@@ -25,7 +25,6 @@ uint32_t query_and_store_pair(int param_1,uint16_t *param_2)
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   int auStack_10[2];
   
   auStack_10[0] = 0;

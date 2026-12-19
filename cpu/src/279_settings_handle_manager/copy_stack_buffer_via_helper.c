@@ -13,7 +13,6 @@ void copy_stack_buffer_via_helper(int param_1)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_1c;

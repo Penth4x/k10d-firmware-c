@@ -23,7 +23,6 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
   void *pvVar3;
   uint32_t *puVar4;
   uint uVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x20..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

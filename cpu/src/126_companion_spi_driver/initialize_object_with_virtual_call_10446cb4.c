@@ -22,7 +22,6 @@ void initialize_object_with_virtual_call_10446cb4(void *param_1)
   } _cfg_2c;
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uVar1 = (uintptr_t)(cls_105c1218_new((cls_105c1218 *)0x0));
   *(uint32_t *)((int)param_1 + 0x18) = uVar1;
   _cfg_2c.uStack_2c = 0xd60;

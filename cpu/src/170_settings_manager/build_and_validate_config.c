@@ -20,7 +20,6 @@ uint32_t build_and_validate_config(int *param_1,uint32_t param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105aaf90 cStack_10;
   
   cls_105aaf90_new(&cStack_10,param_2);

@@ -28,7 +28,6 @@ void copy_and_init_struct_block(int param_1)
   int iVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint8_t auStack_54 [16];
   uint8_t *apuStack_30 [4];

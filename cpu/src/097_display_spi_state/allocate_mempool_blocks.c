@@ -9,7 +9,6 @@
 int allocate_mempool_blocks(int param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   int iVar2;
   void *pvVar3;
@@ -17,7 +16,6 @@ int allocate_mempool_blocks(int param_1)
   int iVar5;
   uint8_t *puVar6;
   int iVar7;
-  uintptr_t sp;
   int iStack_118;
   int aiStack_108 [64];
   

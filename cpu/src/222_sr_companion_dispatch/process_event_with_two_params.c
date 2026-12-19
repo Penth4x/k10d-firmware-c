@@ -25,7 +25,6 @@ int process_event_with_two_params(int param_1,uint param_2,uint param_3)
   uint32_t uVar1;
   uint uVar2;
   int iVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint8_t auStack_68 [4];
   cls_105a6d8c acStack_3c [7];

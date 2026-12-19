@@ -16,7 +16,6 @@ uint32_t process_object_via_virtual_call(int param_1,uint32_t param_2,uint16_t *
   void *pvVar5;
   uint32_t uVar6;
   int iVar7;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x38 .. SP-0x8 (0x30 bytes) */
     cls_105ab468 cStack_38;  /* +0x00 */
     uint16_t auStack_18[3];  /* +0x20 */

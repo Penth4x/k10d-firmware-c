@@ -26,7 +26,6 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   int iVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   int *piVar7;
   /* stock frame offsets 0x54..0x20: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

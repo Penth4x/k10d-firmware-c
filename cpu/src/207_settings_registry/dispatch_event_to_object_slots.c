@@ -11,7 +11,6 @@ uint32_t dispatch_event_to_object_slots(cls_105b6d94 *param_1,int param_2,uint32
 {
   int *piVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105a7014 cStack_14;
   
   if (param_2 == 0xb0001) {

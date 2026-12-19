@@ -18,7 +18,6 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   int iVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   /* stock frame offsets 0x5e..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t pad_0_[2];

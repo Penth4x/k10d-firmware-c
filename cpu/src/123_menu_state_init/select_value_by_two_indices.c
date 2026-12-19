@@ -13,7 +13,6 @@ uint32_t select_value_by_two_indices(int param_1,int param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

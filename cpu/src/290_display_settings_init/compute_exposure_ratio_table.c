@@ -30,7 +30,6 @@ void compute_exposure_ratio_table(uint *param_1,int param_2,ushort *param_3,uint
   int iVar5;
   uint uVar6;
   int iVar7;
-  uintptr_t sp;
   ushort *puStack_54;
   uint auStack_40 [4];
   uint auStack_30 [4];

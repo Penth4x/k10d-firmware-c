@@ -15,7 +15,6 @@ void copy_virtual_result_to_buffer_1048ebce(int param_1,int param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t auStack_20 [5];
   
   iVar1 = *(int *)(*(int *)(param_2 + 0x28) + 0x20);

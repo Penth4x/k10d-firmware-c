@@ -11,7 +11,6 @@ void copy_virtual_result_to_buffer_10493ea4(void *param_1,int *param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x18 .. SP-0xc (0xc bytes) */
     uint32_t uStack_18;  /* +0x00 */
     uint8_t local_14[8];  /* +0x04 */

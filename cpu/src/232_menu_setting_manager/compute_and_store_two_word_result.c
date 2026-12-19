@@ -19,7 +19,6 @@ void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *pa
   uint32_t uVar6;
   uint32_t uVar7;
   int iVar8;
-  uintptr_t sp;
   uint32_t auStack_20 [5];
   
   uVar1 = return_first_word_1045c514(param_3);

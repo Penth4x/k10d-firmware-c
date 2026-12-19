@@ -23,7 +23,6 @@ void dispatch_virtual_call_with_params_10495120(int param_1)
   uint uVar1;
   uint uVar2;
   int iVar3;
-  uintptr_t sp;
   iVar3 = *(int *)(**(int **)(param_1 + 0x60) + 0xc);
   iVar3 = (((vtbl_entry*)(iVar3))[18].fn)(**(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[18].adj);
   uVar1 = call_single_helper_1045c0f2((uint32_t *)(param_1 + 0x90));

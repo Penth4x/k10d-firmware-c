@@ -20,7 +20,6 @@ uint32_t modset_file_exists_check(uint32_t param_1)
   int iVar2;
   uint32_t uVar3;
   void *pvVar4;
-  uintptr_t sp;
   cls_105ab468 cStack_28;
   
   pvVar1 = (void *)heap_alloc_2(0xf);

@@ -38,7 +38,6 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
   uint uVar14;
   int iVar15;
   int iVar16;
-  uintptr_t sp;
   uint8_t *puVar17;
   
   puVar17 = _frm.auStack_c4;

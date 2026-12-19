@@ -22,7 +22,6 @@ void dispatch_virtual_method_one(int param_1,uint32_t param_2,uint32_t param_3,u
 
 {
   uint32_t *puVar1;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past iStack_38 */
     int iStack_38;
     uint32_t * puStack_34;

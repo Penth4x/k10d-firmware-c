@@ -25,7 +25,6 @@ int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3)
   uint uVar3;
   int *piVar4;
   int iVar5;
-  uintptr_t sp;
   int iStack_20;
   
   bVar1 = false;

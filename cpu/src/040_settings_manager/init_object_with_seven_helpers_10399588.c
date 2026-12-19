@@ -26,7 +26,6 @@ int init_object_with_seven_helpers_10399588(void *param_1,int param_2,int param_
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   
   piVar5 = (int *)((uint8_t *)stk_frame + 0x0);

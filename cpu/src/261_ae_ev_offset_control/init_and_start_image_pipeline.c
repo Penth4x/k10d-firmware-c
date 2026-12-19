@@ -51,7 +51,6 @@ void init_and_start_image_pipeline(int param_1,uint32_t param_2,void *param_3,ui
     uint32_t uStack_c;
   } _cfg_4c;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_4c.uStack_30 = 0;
   _cfg_4c.uStack_28 = 0x80;
   _cfg_4c.uStack_26 = 0x80;

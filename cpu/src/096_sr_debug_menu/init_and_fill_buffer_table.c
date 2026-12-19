@@ -36,7 +36,6 @@ void init_and_fill_buffer_table(int param_1)
   void *pvVar10;
   int iVar11;
   int iVar12;
-  uintptr_t sp;
   int *piVar13;
   /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

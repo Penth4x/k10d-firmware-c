@@ -41,7 +41,6 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   ushort uVar18;
   bool bVar19;
   bool bVar20;
-  uintptr_t sp;
   int *piVar21;
   uint8_t local_110 [20];
   cls_105a6abc acStack_ac [5];

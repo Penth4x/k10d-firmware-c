@@ -26,10 +26,7 @@ void compute_and_send_two_channel_values_1037cc36(cls_10558c04 *menu_ctx)
   int iVar5;
   int iVar6;
   uint32_t second_word;
-  int copy_idx;
   int copy_idx2;
-  uint32_t uVar7;
-  uintptr_t sp;
   /* stock frame offsets 0x54..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_54;

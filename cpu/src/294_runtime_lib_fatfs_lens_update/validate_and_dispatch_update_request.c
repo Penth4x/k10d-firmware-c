@@ -12,7 +12,6 @@ int validate_and_dispatch_update_request(uint32_t param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piStack_10;
   
   if (param_2 == 0) {

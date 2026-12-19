@@ -23,7 +23,6 @@ int write_three_item_groups(uint32_t param_1,char *param_2,void *param_3,void *p
   void *pvVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int iStack_1c;
   uint8_t auStack_18 [16];
   

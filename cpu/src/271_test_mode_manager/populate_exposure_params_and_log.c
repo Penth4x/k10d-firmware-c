@@ -34,7 +34,6 @@ void populate_exposure_params_and_log(int param_1)
   int iVar23;
   int iVar24;
   int iVar25;
-  uintptr_t sp;
   uint *puVar26;
   uint8_t local_6c [32];
   uint32_t auStack_10[2];

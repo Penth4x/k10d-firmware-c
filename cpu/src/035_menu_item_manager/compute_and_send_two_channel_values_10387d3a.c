@@ -25,8 +25,6 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
   int tmp_val;
   int tmp_val2;
   uint32_t second_word;
-  int copy_idx;
-  int copy_idx_b;
   uint8_t payload_buf[8];
   uint32_t buf_a[2];
   uint32_t buf_b[2];

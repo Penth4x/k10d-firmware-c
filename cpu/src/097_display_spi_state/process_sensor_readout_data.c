@@ -38,7 +38,6 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   ushort *puVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x5c .. SP-0x2f (0x2d bytes) */
     uint32_t auStack_5c[4];
     uint16_t uStack_4c;

@@ -21,10 +21,7 @@ void dispatch_virtual_call_and_notify(cls_10562400 *param_1)
   short sVar1;
   int *piVar2;
   int iVar3;
-  int iVar4;
-  uintptr_t sp;
   uint32_t auStack_14 [3];
-  int iVar5;
   
   uRam8001986c = 5;
   uRam80019870 = 0;

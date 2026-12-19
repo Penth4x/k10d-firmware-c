@@ -28,7 +28,6 @@ int dispatch_command_by_type_1042b546(cls_1059e7c8 *param_1,uint32_t param_2,int
   uint32_t uVar4;
   int iVar5;
   uint uVar6;
-  uintptr_t sp;
   /* stock frame offsets 0xc..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     ushort uStack_c;

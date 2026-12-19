@@ -43,7 +43,6 @@ void run_two_image_processor_passes(int param_1,int param_2)
   uint32_t uVar2;
   uint32_t uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   uint16_t auStack_54[4];
   uVar2 = *(uint32_t *)(param_2 + 0x10);
   uVar3 = *(uint32_t *)(param_2 + 0x14);

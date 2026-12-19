@@ -16,7 +16,6 @@
 cls_105ab468 * cls_105ab468_new(cls_105ab468 *param_1)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
   uint8_t auStack_1c [16];

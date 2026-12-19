@@ -18,7 +18,6 @@
 void wait_on_object_with_timeout(cls_1059d1d8 *param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint32_t uStack_c;
   
   if (param_2 == 0) {

@@ -37,7 +37,6 @@ void compute_scaled_pair_and_call(int param_1,int param_2,uint param_3)
   int iVar2;
   short sVar3;
   short sVar4;
-  uintptr_t sp;
   _cfg_20.local_20 = 0x100;
   _cfg_20.uStack_1e = 0;
   _cfg_20.uStack_1c = 0;

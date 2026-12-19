@@ -29,7 +29,6 @@ int create_message_box_104594ea(int *param_1,int param_2)
     uint32_t uStack_8;
   } _cfg_18;
   int iVar1;
-  uintptr_t sp;
   if (param_2 < 1) {
     iVar1 = -3;
   }

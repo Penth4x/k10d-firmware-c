@@ -21,14 +21,12 @@
 void parse_two_string_lists_into_array(int param_1,void *param_2,int param_3,void *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint uVar1;
   int iVar2;
   uint uVar3;
   void *pvVar4;
   uint8_t *puVar5;
   int iVar6;
-  uintptr_t sp;
   uint uStack_80;
   char acStack_6c [100];
   

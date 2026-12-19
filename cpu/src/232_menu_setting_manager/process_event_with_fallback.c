@@ -28,7 +28,6 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
   uint32_t uVar5;
   uint32_t uVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   int *piVar8;
   /* stock frame offsets 0x48..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

@@ -26,7 +26,6 @@ void process_buffer_state_transition_104cc440(int param_1)
   uint32_t *puVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   int *piVar6;
   uint32_t auStack_228[1];
   cls_105b9458 cStack_21c;

@@ -38,7 +38,6 @@ int verify_card_data_integrity(int param_1,int param_2,int param_3)
   uint16_t uVar13;
   void *pvVar12;
   int iVar14;
-  uintptr_t sp;
   uint8_t *puVar15;
   uint *puVar16;
   uint32_t auStackY_c4[2];   /* grown: written through an alias up to +8 */

@@ -27,7 +27,6 @@ void dispatch_four_virtual_queries(int param_1)
   int iVar2;
   int iVar3;
   code *pcVar4;
-  uintptr_t sp;
   _cfg_10.uStack_10 = 0;
   _cfg_10.uStack_e = 0;
   _cfg_10.uStack_c = 0;

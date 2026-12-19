@@ -25,7 +25,6 @@ void poll_state_machine_until_done(cls_105b8354 *param_1)
   uint *puVar1;
   void *pvVar2;
   uint uVar3;
-  uintptr_t sp;
   uint uStack_c;
   
   uVar3 = 1;

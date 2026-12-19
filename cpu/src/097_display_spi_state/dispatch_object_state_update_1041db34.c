@@ -32,7 +32,6 @@ void dispatch_object_state_update_1041db34(cls_1059d1d8 *param_1)
   int iVar1;
   uint uVar2;
   void *pvVar4;
-  uintptr_t sp;
   cVar3 = read_sysparam_byte((uint8_t *)param_1->field_0x48);
   if (cVar3 != '\0') {
     _cfg_14.uStack_c = 0x1059cf38/*ROM*/;

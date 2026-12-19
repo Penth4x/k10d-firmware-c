@@ -37,7 +37,6 @@ uint32_t construct_subobject_from_param_table(cls_105a0adc *param_1)
   void *pvVar1;
   void *puVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   alloc_and_zero_struct_10440100(&_cfg_3c.uStack_3c);
   _cfg_3c.uStack_34 = read_table_entry_field(pvVar1,0xf);

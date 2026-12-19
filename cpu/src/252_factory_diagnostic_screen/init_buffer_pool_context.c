@@ -17,7 +17,6 @@ bool init_buffer_pool_context(int *param_1)
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   int *piVar9;
   uint32_t auStack_1c[3];
   

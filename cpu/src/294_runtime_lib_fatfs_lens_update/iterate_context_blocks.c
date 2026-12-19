@@ -31,7 +31,6 @@ int iterate_context_blocks(void *param_1,int param_2,int *param_3,int *param_4)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   iVar1 = 0;
   _cfg_3c.iStack_28 = *(int *)((int)param_1 + 0x10);
   *param_3 = *param_4;

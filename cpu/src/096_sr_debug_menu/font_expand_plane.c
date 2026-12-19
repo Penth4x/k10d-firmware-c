@@ -24,7 +24,6 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   void *pvVar6;
   uint32_t *puVar7;
   int iVar8;
-  uintptr_t sp;
   uint16_t auStack_a8[16];
   struct {   /* stock frame layout: SP-0x88 .. SP-0x20 (0x68 bytes) */
     uint32_t uStack_88;  /* +0x00 */

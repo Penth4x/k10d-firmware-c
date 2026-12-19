@@ -23,7 +23,6 @@ int write_sequential_data_blocks(int param_1,void *param_2,int *param_3)
   uint uVar3;
   int iVar4;
   uint uVar5;
-  uintptr_t sp;
   int iStack_1c;
   
   iVar1 = transfer_data_via_virtual_method(param_1,*param_3,param_3[1],param_3[2],&iStack_1c);

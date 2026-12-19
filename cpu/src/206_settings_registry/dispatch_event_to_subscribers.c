@@ -25,7 +25,6 @@ bool dispatch_event_to_subscribers(int param_1,int *param_2,int param_3)
   int iVar2;
   int *piVar3;
   int iVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_10;

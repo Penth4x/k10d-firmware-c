@@ -20,8 +20,6 @@ void wait_and_copy_status_word(int param_1)
 
 {
   int iVar1;
-  int iVar2;
-  uintptr_t sp;
   int local_1c;
   uint8_t local_14 [8];
   uint32_t uStack_c;

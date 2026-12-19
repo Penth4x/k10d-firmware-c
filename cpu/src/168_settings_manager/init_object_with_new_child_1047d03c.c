@@ -11,7 +11,6 @@ void init_object_with_new_child_1047d03c(cls_105aabd0 *param_1)
 {
   void *puVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   puVar1 = (void *)cls_105aaa50_new((cls_105aaa50 *)0x0);

@@ -24,7 +24,6 @@ uint32_t encode_mode_parameter_and_send(int param_1,void *param_2,int param_3,in
     int iStack_10;
     void * pvStack_c;
   } _cfg_14;
-  uintptr_t sp;
   _cfg_14.uStack_14 = 0;
   if (param_3 == 0) {
     _cfg_14.uStack_14 = 0;

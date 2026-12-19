@@ -17,7 +17,6 @@ uint32_t find_and_activate_lens_fw_entry(void)
   uint uVar2;
   int iVar3;
   int *piVar4;
-  uintptr_t sp;
   int iStack_10;
   
   if (_DAT_800149fc/*SDRAM*/ == 0) {

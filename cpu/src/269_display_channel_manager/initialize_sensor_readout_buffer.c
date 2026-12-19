@@ -28,7 +28,6 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
     void * puStack_c;
   } _cfg_1c;
   uint32_t *puVar1;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x28 .. SP-0x1e (0xa bytes) */
     uint32_t uStack_28;  /* +0x00 */
     uint16_t uStack_24;  /* +0x04 */

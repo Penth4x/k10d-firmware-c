@@ -19,7 +19,6 @@
 void copy_stream_bytes_into_struct(int param_1,void *param_2,int param_3,void *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   uint uVar2;
   int iVar3;
@@ -27,7 +26,6 @@ void copy_stream_bytes_into_struct(int param_1,void *param_2,int param_3,void *p
   char *pcVar5;
   void *pvVar6;
   uint8_t *puVar7;
-  uintptr_t sp;
   char acStack_58 [80];
   
   puVar7 = ((uint8_t *)acStack_58 + 0x50);

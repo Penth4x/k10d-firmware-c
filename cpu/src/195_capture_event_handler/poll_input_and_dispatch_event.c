@@ -21,8 +21,6 @@ uint32_t poll_input_and_dispatch_event(int *param_1,int *param_2)
 {
   int iVar1;
   int iVar2;
-  int iVar3;
-  uintptr_t sp;
   int aiStack_1c [3];
   uint8_t local_10 [8];
   

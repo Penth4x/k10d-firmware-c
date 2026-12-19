@@ -17,7 +17,6 @@ void send_lens_fw_update_packet(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t auStack_18[2];
   
   store_sysparam_entry(&auStack_18[0],*(int *)(param_1 + 0x10),(uint)*(byte *)(*(int *)(param_1 + 8) + 0x14),

@@ -29,7 +29,6 @@ void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
   int tmp_b;
   uint32_t uVar7;
   int iVar8;
-  uintptr_t sp;
   int vtbl_slot_offset;
   uint8_t send_buf [8];
   uint32_t buf_a [2];

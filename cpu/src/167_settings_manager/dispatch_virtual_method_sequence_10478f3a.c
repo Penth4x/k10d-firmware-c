@@ -24,7 +24,6 @@ int dispatch_virtual_method_sequence_10478f3a(int param_1,char *param_2)
   int iVar2;
   int *piVar3;
   int iVar4;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

@@ -22,7 +22,6 @@ int call_virtual_method_if_flag_set(char *param_1,int *param_2,uint32_t param_3)
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint8_t local_20 [4];
   int iStack_c;

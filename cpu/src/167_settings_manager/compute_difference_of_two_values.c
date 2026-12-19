@@ -17,7 +17,6 @@
 int compute_difference_of_two_values(int param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   int auStack_10[2];
   
   auStack_10[0] = 0;

@@ -13,7 +13,6 @@ int alloc_two_object_array(void *param_1,ushort param_2,uint16_t param_3)
   uint32_t uVar2;
   uint uVar3;
   int iVar4;
-  uintptr_t sp;
   ushort auStack_c [2];
   
   iVar1 = heap_alloc_2(8);

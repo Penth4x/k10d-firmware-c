@@ -23,7 +23,6 @@ void send_two_config_packets_104728ce(int param_1)
   int iVar2;
   void *pvVar3;
   void *puVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint16_t *puVar5_h;
   uint32_t auStackY_88[3];   /* grown: written through an alias up to +12 */

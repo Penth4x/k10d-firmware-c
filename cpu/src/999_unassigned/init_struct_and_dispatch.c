@@ -21,7 +21,6 @@ int init_struct_and_dispatch(int param_1,void *param_2)
   int tm_buf[6];
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   
   *(uint32_t *)(param_1 + 0x78) = 0;
   iVar2 = *(int *)((int)param_2 + 0xc);

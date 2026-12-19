@@ -35,7 +35,6 @@ void configure_sensor_readout_params_1039877e(cls_10563404 *param_1,uint32_t par
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   uint *puVar9;
   uint32_t auStack_30[4];
   

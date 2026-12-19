@@ -25,7 +25,6 @@ uint32_t forward_three_arg_call(int param_1,uint32_t param_2,uint16_t param_3,vo
   } _cfg_14;
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   _cfg_14.uStack_14 = param_2;
   _cfg_14.uStack_10 = param_3;
   _cfg_14.pvStack_c = param_4;

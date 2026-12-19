@@ -38,7 +38,6 @@ uint parse_line_after_header(uint32_t *param_1,char *param_2,uint32_t param_3,vo
   int iVar5;
   uint8_t *puVar6;
   uint uVar7;
-  uintptr_t sp;
   
   _frm.abStack_10[3] = 0x46;
   _frm.abStack_10[0] = 0x23;

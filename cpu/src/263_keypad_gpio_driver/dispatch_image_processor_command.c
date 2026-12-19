@@ -58,7 +58,6 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
   uint32_t *puVar7;
   uint32_t uVar8;
   uint32_t *puVar9;
-  uintptr_t sp;
   _cfg_5c.uStack_14 = 0;
   if (param_2 != (int *)0x0) {
     iVar6 = param_2[2];

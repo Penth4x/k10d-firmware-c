@@ -25,7 +25,6 @@ void process_mode_transition_event_103b8ea8(cls_10594c54 *param_1)
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint uStack_c;
   
   if (param_1->field_0x65 == '\0') {

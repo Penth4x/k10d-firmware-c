@@ -24,7 +24,6 @@ void build_and_send_two_param_message(int param_1,int param_2)
   void *pvVar3;
   uint32_t uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   byte abStack_64 [80];
   cls_105a6f84 cStack_14;
   cls_105a6f84_new(&cStack_14);

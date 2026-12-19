@@ -22,7 +22,6 @@ void iterate_byte_list_and_call_helper(void *param_1,byte *param_2,short param_3
   byte bVar1;
   uint uVar2;
   int iVar3;
-  uintptr_t sp;
   int *piVar4;
   int aiStack_2c [3];
   

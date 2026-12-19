@@ -20,12 +20,10 @@
 uint32_t process_file_path_entry(int param_1)
 
 {
-  char *pcVar1;
   void *pvVar2;
   int iVar3;
   uint uVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t uStack_6c;
   struct {   /* stock frame layout: SP-0x68 .. SP-0x8 (0x60 bytes) */
     char cStack_68;  /* +0x00 */

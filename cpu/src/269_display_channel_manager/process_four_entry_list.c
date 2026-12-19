@@ -22,7 +22,6 @@ void process_four_entry_list(int param_1,void *param_2,void *param_3)
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x6c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_6c;

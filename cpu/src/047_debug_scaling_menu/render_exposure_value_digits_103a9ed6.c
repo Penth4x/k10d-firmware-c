@@ -29,7 +29,6 @@ void render_exposure_value_digits_103a9ed6(int param_1,uint32_t param_2)
   uint uVar4;
   void *uVar5;
   int iVar6;
-  uintptr_t sp;
   int iVar7;
   int iStack_44;
   int iStack_3c;

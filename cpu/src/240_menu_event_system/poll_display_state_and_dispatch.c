@@ -26,7 +26,6 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
   char cVar3;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

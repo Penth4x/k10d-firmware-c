@@ -22,7 +22,6 @@ uint32_t dispatch_mode_command_1042a3c6(cls_1059e680 *param_1,uint32_t param_2,i
   int iVar3;
   uint32_t uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   iVar3 = read_virtual_property_field((int *)(param_1->field_0x14),(int)(1));

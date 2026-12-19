@@ -23,7 +23,6 @@ void dispatch_two_virtual_commands_1040bdfe(int param_1,int param_2,uint16_t par
 {
   uint16_t uVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past iStack_30 */
     int iStack_30;
     uint32_t * puStack_2c;

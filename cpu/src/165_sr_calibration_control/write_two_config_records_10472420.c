@@ -18,7 +18,6 @@
 void write_two_config_records_10472420(int param_1)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint16_t *puVar1_h;
   uint32_t auStackY_20[3];   /* grown: written through an alias up to +12 */

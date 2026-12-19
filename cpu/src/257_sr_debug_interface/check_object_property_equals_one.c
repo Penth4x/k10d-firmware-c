@@ -18,7 +18,6 @@ bool check_object_property_equals_one(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);

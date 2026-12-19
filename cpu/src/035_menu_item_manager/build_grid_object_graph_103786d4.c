@@ -12,7 +12,6 @@
 void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   void *pvVar1;
   void *pvVar2;
   uint32_t uVar3;
@@ -41,7 +40,6 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   int iVar26;
   uint8_t *puVar27;
   int iVar28;
-  uintptr_t sp;
   /* stock frame offsets 0x2fc..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_2fc;

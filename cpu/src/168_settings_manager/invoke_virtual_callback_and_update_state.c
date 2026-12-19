@@ -21,7 +21,6 @@ void invoke_virtual_callback_and_update_state(int param_1)
 {
   uint32_t *puVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   puVar1 = (uint32_t *)**(int **)(*(int *)(param_1 + 0x40) + 0xc);

@@ -19,7 +19,6 @@
 void issue_four_region_config_commands(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,char param_6)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
   uint8_t auStackY_24[8];   /* grown: written through an alias up to +8 */

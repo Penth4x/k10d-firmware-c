@@ -21,7 +21,6 @@ int compute_weighted_sum_from_struct_10495384(int param_1)
   uint uVar4;
   uint32_t *puVar5;
   int iVar6;
-  uintptr_t sp;
   
   puVar5 = _frm.auStack_1c + 1;
   alloc_and_zero_two_words_1045c3bc(puVar5);

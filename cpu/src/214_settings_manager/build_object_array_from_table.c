@@ -29,7 +29,6 @@ uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_
   uint uVar8;
   int iVar9;
   uint uVar10;
-  uintptr_t sp;
   uint8_t *puVar11;
   
   puVar11 = ((uint8_t *)stk_frame + 0x0);

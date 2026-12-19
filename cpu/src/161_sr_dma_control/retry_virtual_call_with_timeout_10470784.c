@@ -22,7 +22,6 @@ uint32_t retry_virtual_call_with_timeout_10470784(int param_1)
   uint32_t uVar2;
   int iVar3;
   bool bVar4;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   bVar4 = false;

@@ -39,7 +39,6 @@ void invoke_virtual_method_batch(void *param_1)
     uint16_t uStack_a;
   } _cfg_2c;
   int iVar1;
-  uintptr_t sp;
   _cfg_2c.uStack_2c = 0;
   _cfg_2c.uStack_2a = 0;
   _cfg_2c.uStack_28 = 0;

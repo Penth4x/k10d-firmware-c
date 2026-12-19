@@ -29,7 +29,6 @@ void compute_and_send_two_value_pairs_1038c44c(cls_10559b1c *param_1)
   int iVar6;
   uint32_t uVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x54..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_54;

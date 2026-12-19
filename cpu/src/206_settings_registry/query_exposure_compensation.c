@@ -19,7 +19,6 @@ void query_exposure_compensation(int param_1,int *param_2)
   int iVar6;
   byte bVar9;
   int iVar10;
-  uintptr_t sp;
   uint16_t *puVar11_h;
   uint32_t auStack_34[1];
   

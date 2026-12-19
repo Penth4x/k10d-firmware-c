@@ -27,7 +27,6 @@ uint32_t collect_exposure_settings(void)
   uint32_t uVar7;
   int iVar8;
   void *pvVar9;
-  uintptr_t sp;
   uint8_t *puVar10;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

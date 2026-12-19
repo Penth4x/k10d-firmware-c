@@ -44,7 +44,6 @@ void init_object_state_once(int param_1)
   
   uint8_t tail_[4];
 } _cfg_50;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_34 */
     uint8_t auStack_34[4];
     uint32_t uStack_30;

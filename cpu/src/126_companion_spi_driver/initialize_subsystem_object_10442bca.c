@@ -22,7 +22,6 @@ uint32_t initialize_subsystem_object_10442bca(cls_105a0db4 *param_1)
   void *pvVar1;
   void *puVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   int aiStack_2c [9];
   
   alloc_and_zero_struct_10442b44(aiStack_2c);

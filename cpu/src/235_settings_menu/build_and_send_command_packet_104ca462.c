@@ -31,7 +31,6 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   uint32_t uVar8;
   uint32_t uVar9;
   uint32_t *puVar10;
-  uintptr_t sp;
   uint16_t *puVar11_h;
   uint32_t auStack_78[1];
   struct {   /* stock frame layout: the callee reads past auStack_40 */

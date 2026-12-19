@@ -22,7 +22,6 @@ uint32_t check_and_send_status_packet_1036ac68(void *param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_1c[16];

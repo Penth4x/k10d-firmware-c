@@ -44,7 +44,6 @@ send_three_config_words(int param_1,uint32_t param_2,uint32_t param_3,uint32_t p
   
   uint8_t tail_[2];
 } _cfg_3c;
-  uintptr_t sp;
   _cfg_3c.uStack_10 = 0;
   _cfg_3c.uStack_3c = 1;
   _cfg_3c.sStack_2c = param_6 * 3;

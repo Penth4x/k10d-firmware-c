@@ -19,7 +19,6 @@ int call_helper_with_stack_arg_1046354a(int *param_1,uint32_t param_2,int param_
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_4;
   
   uStack_4 = param_2;

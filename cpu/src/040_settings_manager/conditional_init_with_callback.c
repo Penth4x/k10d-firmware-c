@@ -22,7 +22,6 @@ void conditional_init_with_callback(void *param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   iVar1 = get_value_from_object();

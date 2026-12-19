@@ -28,7 +28,6 @@ uint32_t create_and_init_subobject(cls_105a0e48 *param_1)
   } _cfg_14;
   void *puVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   alloc_and_zero_small_struct_10442e8e(&_cfg_14.uStack_14);
   _cfg_14.uStack_14 = 0x5c001000/*DISPLAY-CTL*/;
   _cfg_14.uStack_10 = 0x5c001004/*DISPLAY-CTL*/;

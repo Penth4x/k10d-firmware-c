@@ -9,7 +9,6 @@
 void process_object_state_change_1047b99e(int param_1, uint32_t param_2, uint32_t param_3)
 {
   int iVar1;
-  uintptr_t sp;
   bool bVar2;
   uint16_t auStack_c[2];
   

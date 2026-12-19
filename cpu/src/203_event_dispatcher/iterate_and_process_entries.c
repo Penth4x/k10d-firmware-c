@@ -24,7 +24,6 @@ int iterate_and_process_entries(char *param_1,uint16_t *param_2,int *param_3,int
   int iVar3;
   void *pvVar4;
   uint uVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

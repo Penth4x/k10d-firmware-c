@@ -31,7 +31,6 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   int iVar10;
   int iVar11;
   int iVar12;
-  uintptr_t sp;
   uint8_t *puVar13;
   uint32_t *puVar13_w;
   uint32_t auStack_44[4];

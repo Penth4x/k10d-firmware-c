@@ -20,7 +20,6 @@ void copy_or_compute_pair_from_flags(int param_1)
 
 {
   byte bVar1;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   if ((*(char *)(param_1 + 0x2a) == '\0') && (*(char *)(param_1 + 0x2b) == '\x01')) {

@@ -23,7 +23,6 @@ uint32_t dispatch_virtual_method_on_object_1051ae58(int param_1)
   cls_105d677c *pcVar3;
   uint32_t uVar4;
   int iVar5;
-  uintptr_t sp;
   uint8_t auStack_a [2];
   
   uVar2 = 0;

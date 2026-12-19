@@ -29,7 +29,6 @@ void split_value_and_write_fields(cls_10594f8c *_self_p1,uint32_t param_2,uint32
   uint uVar_val;
   uint uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint auStack_24 [6];
   short auStack_c[2];
   

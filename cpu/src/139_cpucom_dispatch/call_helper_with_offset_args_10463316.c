@@ -19,7 +19,6 @@ int call_helper_with_offset_args_10463316(int *param_1,uint32_t param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_4;
   
   uStack_4 = param_2;

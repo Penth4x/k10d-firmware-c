@@ -20,7 +20,6 @@
 void initialize_sram_block_10429a28(uint32_t param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint8_t auStack_30 [40];
   
   copy_channel_bytes_from_struct(&DAT_1000bfcc/*ROM*/,auStack_30,0x28,param_2);

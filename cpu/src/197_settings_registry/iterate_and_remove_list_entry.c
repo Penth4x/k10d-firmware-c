@@ -21,7 +21,6 @@ void iterate_and_remove_list_entry(void *param_1,void *param_2,void *param_3,voi
 {
   void *pvVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   void *pvStack_c;
   
   puVar2 = *(uint32_t **)((int)param_1 + 0x48);

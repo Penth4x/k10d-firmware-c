@@ -28,7 +28,6 @@ void process_param_subobject(int param_1)
     uint32_t auStack_18[4];  /* +0x10 */
   } _cfg_28;
   uint32_t uVar1;
-  uintptr_t sp;
   
   if (*(int *)(param_1 + 0x38) != 0) {
     _cfg_28.uStack_28 = *(uint32_t *)(*(int *)(param_1 + 0x38) + 0x20);

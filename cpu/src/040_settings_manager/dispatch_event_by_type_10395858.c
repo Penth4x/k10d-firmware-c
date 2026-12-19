@@ -23,7 +23,6 @@ uint32_t dispatch_event_by_type_10395858(cls_10562d94 *param_1,int *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   param_1->field_0x38 = (uint32_t)(param_1);

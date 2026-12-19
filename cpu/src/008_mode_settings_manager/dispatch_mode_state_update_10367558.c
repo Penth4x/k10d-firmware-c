@@ -22,7 +22,6 @@ bool dispatch_mode_state_update_10367558(void *param_1)
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   uint8_t local_24 [24];
   

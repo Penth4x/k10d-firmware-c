@@ -35,7 +35,6 @@ void build_mode_settings_snapshot_104b99b0(int param_1,void *param_2,int param_3
   uint uVar7;
   int iVar9;
   int iVar10;
-  uintptr_t sp;
   uint32_t *puVar11;
   uint32_t auStack_4c[1];
   

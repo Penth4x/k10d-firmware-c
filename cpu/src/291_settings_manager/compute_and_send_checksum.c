@@ -28,7 +28,6 @@ void compute_and_send_checksum(int param_1,int param_2)
   byte bVar12;
   int *piVar3;
   void *pvVar13;
-  uintptr_t sp;
   pvVar13 = (void *)(*(int *)(param_1 + 0x14) + 0x4a8);
   iVar1 = read_first_word_1045c66c(pvVar13);
   uVar2 = read_first_word_1045c66c(pvVar13);

@@ -10,7 +10,6 @@ uint32_t extract_three_values_from_object(int param_1,int *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6ef4 acStack_28 [8];
   
   get_or_init_heap_block();

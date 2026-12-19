@@ -32,7 +32,6 @@ uint32_t update_object_list_entry(int param_1,void *param_2)
   int *piVar4;
   int *piVar5;
   int iVar6;
-  uintptr_t sp;
   int iVar7;
   
   piVar5 = *(int **)(param_1 + 0x2c48);

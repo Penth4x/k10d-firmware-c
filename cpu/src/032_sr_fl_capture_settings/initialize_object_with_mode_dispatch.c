@@ -30,7 +30,6 @@ cls_10558104 * initialize_object_with_mode_dispatch(cls_10558104 *param_1)
   bool bVar4;
   uint32_t uVar5;
   uint32_t *puVar6;
-  uintptr_t sp;
   int iStack_c;
   
   param_1->field_0x14 = 0;

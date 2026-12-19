@@ -23,7 +23,6 @@ int allocate_buffer_with_status(void *param_1,uint32_t *param_2,int param_3)
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int iStack_1c;
   void *pvStack_18;
   

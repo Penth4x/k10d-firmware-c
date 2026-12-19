@@ -18,7 +18,6 @@
 void call_helper_with_stack_param_104630f2(int *param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   uint32_t uStack_4;
   
   uStack_4 = param_2;

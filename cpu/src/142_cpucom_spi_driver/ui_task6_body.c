@@ -21,7 +21,6 @@ void ui_task6_body(void *param_1)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t *puStack_c;
   
   destroy_class_105a7d14_members(*(void **)((int)param_1 + 0x24));

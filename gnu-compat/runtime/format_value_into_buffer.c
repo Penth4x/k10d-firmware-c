@@ -39,7 +39,6 @@ int format_value_into_buffer(uint8_t *param_1,void *param_2_p,void *param_3_p,in
   uint uVar13;
   int iVar14;
   uint8_t *puVar15;
-  uintptr_t sp;
   /* stock frame offsets 0x250..0x28: local_250[510] MUST immediately precede local_52[6]
    * because %d/%u/%x/%X/%o/%p write digits backwards from (local_52 + 1) down into local_250[509..0]
    * (caught live by b19_sysparam_shoot_adccalib_afe: -1736977024 smashed local_28 & caller stack). */

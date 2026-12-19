@@ -10,7 +10,6 @@ void copy_bytes_from_buffer_104e35e2(cls_105c1150 *param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

@@ -31,7 +31,6 @@ int iterate_and_process_object_list(char *param_1,int *param_2,int param_3,int *
   int iVar6;
   code *pcVar7;
   int iVar8;
-  uintptr_t sp;
   uint32_t *puVar9;
   uint32_t auStack_4c[1];
   struct {   /* stock frame layout: SP-0x20 .. SP-0x8 (0x18 bytes) */

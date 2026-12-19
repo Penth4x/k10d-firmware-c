@@ -20,7 +20,6 @@ void write_three_word_buffer(uint32_t param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piVar2;
   uint8_t local_9c [4];
   uint8_t auStack_88 [128];

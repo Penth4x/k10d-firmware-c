@@ -19,7 +19,6 @@ uint32_t query_object_via_temp_buffer_104f33f6(int param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6e64 cStack_10;
   
   cls_105a6e64_new(&cStack_10);

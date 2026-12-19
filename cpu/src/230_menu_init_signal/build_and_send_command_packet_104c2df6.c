@@ -24,7 +24,6 @@ bool build_and_send_command_packet_104c2df6(int param_1,uint32_t param_2,uint32_
     uint32_t uStack_c;
   } _cfg_2c;
   uint32_t uVar1;
-  uintptr_t sp;
   _cfg_2c.uStack_28 = 0;
   _cfg_2c.uStack_24 = 0;
   _cfg_2c.uStack_20 = 0;

@@ -29,7 +29,6 @@ void dispatch_event_with_status(int param_1,uint8_t param_2)
   uint32_t *puVar1;
   int iVar2;
   void *pvVar3;
-  uintptr_t sp;
   _cfg_1c.uStack_14 = 0;
   _cfg_1c.uStack_10 = 0;
   _cfg_1c.uStack_c = 0;

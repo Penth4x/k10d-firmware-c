@@ -29,7 +29,6 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
   uint32_t uVar5;
   int iVar7;
   void *pvVar8;
-  uintptr_t sp;
   uint8_t *puVar9;
   uint8_t *puVar10;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

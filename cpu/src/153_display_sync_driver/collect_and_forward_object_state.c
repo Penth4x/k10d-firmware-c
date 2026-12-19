@@ -23,7 +23,6 @@ void collect_and_forward_object_state(uint32_t param_1,void *param_2)
   int iVar1;
   uint32_t uVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

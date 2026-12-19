@@ -28,7 +28,6 @@ uint32_t run_sequential_check_chain(void *param_1)
 {
   uint uVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   uVar1 = call_helper_with_string_arg_1046a44a(param_1,auStack_c);

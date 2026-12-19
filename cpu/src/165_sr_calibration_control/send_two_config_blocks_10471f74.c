@@ -22,7 +22,6 @@ void send_two_config_blocks_10471f74(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint16_t *puVar3_h;
   uint32_t auStackY_20[3];   /* grown: written through an alias up to +12 */

@@ -25,7 +25,6 @@ bool invoke_virtual_method_on_object_104bf940(int param_1,uint32_t param_2)
   uint32_t *puVar4;
   int iVar5;
   code *pcVar6;
-  uintptr_t sp;
   uint32_t *puVar7;
   uint32_t auStack_18[2];
   

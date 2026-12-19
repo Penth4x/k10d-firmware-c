@@ -23,7 +23,6 @@ dispatch_event_with_payload_1036b92c(void *param_1,uint32_t param_2,void *param_
             uint32_t param_6,uint32_t param_7,uint32_t param_8,uint8_t param_9)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint8_t local_34 [24];
   

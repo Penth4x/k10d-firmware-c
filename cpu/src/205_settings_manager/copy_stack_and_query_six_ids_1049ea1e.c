@@ -26,7 +26,6 @@ void copy_stack_and_query_six_ids_1049ea1e(int param_1)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int iVar5;
   
   piVar1 = (int *)get_or_create_singleton_object_10516ff2();

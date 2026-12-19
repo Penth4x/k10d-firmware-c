@@ -21,7 +21,6 @@ void check_flag_and_copy_or_queue(int param_1,int *param_2,uint32_t param_3,int 
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_20[5];

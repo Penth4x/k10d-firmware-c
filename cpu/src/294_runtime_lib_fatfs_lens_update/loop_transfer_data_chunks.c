@@ -25,7 +25,6 @@ int loop_transfer_data_chunks(int param_1,uint *param_2,uint param_3,int param_4
     uint uStack_1c;
   } _cfg_24;
   int iVar1;
-  uintptr_t sp;
   _cfg_24.uStack_24 = param_3;
   do {
     if ((_cfg_24.uStack_24 < 2) || (*(uint *)(param_1 + 0x4c) < _cfg_24.uStack_24)) {

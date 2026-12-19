@@ -22,7 +22,6 @@ uint32_t extract_substring_from_buffer(int *param_1,int *param_2)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   int auStack_10[2];
   
   if (*(char *)(param_1 + 4) == '\0') {

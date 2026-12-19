@@ -23,7 +23,6 @@ uint32_t * init_font_context_struct(uint32_t *param_1)
   int iVar2;
   void *pvVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint32_t *puVar6;
   uint8_t auStack_10 [8];

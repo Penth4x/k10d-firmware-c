@@ -28,7 +28,6 @@ void dispatch_event_queue_items(cls_105d624c *param_1)
   int *piVar12;
   uint32_t uVar13;
   int iVar14;
-  uintptr_t sp;
   uint uStack_34;
   uint uStack_28;
   int iStack_18;

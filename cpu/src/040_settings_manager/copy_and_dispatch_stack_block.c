@@ -32,7 +32,6 @@ void copy_and_dispatch_stack_block(void)
   uint32_t uVar3;
   uint32_t *puVar4;
   int iVar5;
-  uintptr_t sp;
   int iVar6;
   
   puVar4 = _frm.auStack_1c + 1;

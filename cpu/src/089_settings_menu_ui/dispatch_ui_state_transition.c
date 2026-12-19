@@ -28,7 +28,6 @@ uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
   int iVar6;
   uint32_t uVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_4c[8];

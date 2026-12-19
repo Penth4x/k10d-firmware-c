@@ -36,7 +36,6 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
   uint32_t uVar4;
   int iVar5;
   uint32_t uVar6;
-  uintptr_t sp;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_14[4];

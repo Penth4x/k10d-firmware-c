@@ -18,7 +18,6 @@ uint32_t send_nowait_message_and_wait(void *param_1,uint32_t param_2,uint32_t pa
 
 {
   int iVar1;
-  uintptr_t sp;
   uint16_t *puVar2_h;
   uint32_t auStack_3c[1];
   cls_105ab468 cStack_28;

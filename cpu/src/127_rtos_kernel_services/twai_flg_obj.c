@@ -18,7 +18,6 @@ bool twai_flg_obj(uint32_t *param_1,uint32_t param_2,void *param_3,int param_4)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_8;
   
   if (param_4 < 1) {

@@ -12,7 +12,6 @@ void build_and_dispatch_draw_params(int param_1,uint32_t param_2,uint32_t param_
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint8_t local_34 [24];
   

@@ -21,7 +21,6 @@
 cls_10621c8c * init_vlens_ctrl_params(cls_10621c8c *param_1)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint16_t *puVar1_h;
   uint32_t auStack_14[3];

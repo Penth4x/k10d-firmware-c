@@ -26,7 +26,6 @@ void dispatch_virtual_method_with_params(int param_1)
   uint uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_44[8];

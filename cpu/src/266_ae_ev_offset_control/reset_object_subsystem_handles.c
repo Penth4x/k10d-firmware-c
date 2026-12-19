@@ -23,7 +23,6 @@ void reset_object_subsystem_handles(int param_1,uint param_2)
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   bool bVar6;
   bool bVar7;
   bool bVar8;

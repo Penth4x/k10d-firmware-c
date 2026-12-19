@@ -19,7 +19,6 @@ void extract_sixteen_shorts_from_object(int param_1,uint16_t *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6c24 acStack_2c [9];
   
   cls_105a6c24_new(acStack_2c);

@@ -35,7 +35,6 @@ void process_mode_setting_updates(int param_1,int param_2)
   int iVar8;
   uint32_t uVar9;
   uint8_t *puVar10;
-  uintptr_t sp;
   int *piVar11;
   uint8_t local_54 [12];
   cls_105a6d8c acStack_28 [7];

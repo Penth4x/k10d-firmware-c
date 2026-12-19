@@ -44,7 +44,6 @@ void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
   uint uVar3;
   uint32_t *puVar4;
   uint uVar5;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_6c */
     uint32_t auStack_6c[4];
     uint16_t uStack_5c;

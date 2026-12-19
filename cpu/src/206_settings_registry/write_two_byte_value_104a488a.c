@@ -17,7 +17,6 @@
 void write_two_byte_value_104a488a(uint32_t param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   read_three_byte_status(param_1,auStack_c);

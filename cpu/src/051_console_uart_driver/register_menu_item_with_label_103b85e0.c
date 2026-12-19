@@ -21,7 +21,6 @@ void register_menu_item_with_label_103b85e0(void *param_1)
   void *pvVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   byte abStack_1c [20];
   
   iVar2 = 0x14;

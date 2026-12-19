@@ -111,7 +111,6 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
   uint32_t uVar2;
   uint32_t *puVar3;
   uint16_t *puVar4;
-  uintptr_t sp;
   if (param_2 != (int *)0x0) {
     iVar1 = param_2[2];
     if (iVar1 == 1) {

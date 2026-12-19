@@ -23,7 +23,6 @@ bool send_message_if_valid_id(uint32_t param_1, int param_2, uint32_t param_x2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char acStack_24[20];

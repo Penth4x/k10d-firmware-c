@@ -23,7 +23,6 @@ void build_and_send_two_byte_payload_10470c54(int param_1,int param_2)
   int iVar1;
   uint uVar2;
   char *pcVar5;
-  uintptr_t sp;
   int *piVar6;
   uint8_t local_80 [8];
   /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

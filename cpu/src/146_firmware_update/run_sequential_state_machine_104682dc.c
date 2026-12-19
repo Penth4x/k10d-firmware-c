@@ -27,7 +27,6 @@ uint32_t run_sequential_state_machine_104682dc(void *param_1)
 {
   uint uVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   uVar1 = call_helper_with_string_arg_1046a482(param_1,auStack_c);

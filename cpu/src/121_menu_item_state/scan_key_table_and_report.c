@@ -24,7 +24,6 @@ int scan_key_table_and_report(int param_1,int *param_2)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   iVar3 = 0;

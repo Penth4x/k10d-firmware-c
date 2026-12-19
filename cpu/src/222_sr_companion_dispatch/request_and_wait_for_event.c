@@ -24,7 +24,6 @@ int request_and_wait_for_event(int param_1,int param_2,uint8_t param_3)
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));

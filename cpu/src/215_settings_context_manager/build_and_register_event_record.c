@@ -25,7 +25,6 @@ uint32_t build_and_register_event_record(cls_105b8204 *param_1)
   int iVar3;
   byte *pbVar4;
   uint16_t uVar5;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   uVar1 = get_or_init_sram_block_104b3d52();

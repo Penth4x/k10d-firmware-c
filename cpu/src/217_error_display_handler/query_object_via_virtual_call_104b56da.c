@@ -11,7 +11,6 @@ uint32_t query_object_via_virtual_call_104b56da(int *param_1,uint32_t *param_2)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
     cls_105ab468 cStack_2c;  /* +0x00 */
     uint32_t uStack_c;  /* +0x20 */

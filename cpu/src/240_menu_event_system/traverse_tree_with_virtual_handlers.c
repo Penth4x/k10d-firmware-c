@@ -28,7 +28,6 @@ uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uin
   uint uVar6;
   uint uVar7;
   uint uVar8;
-  uintptr_t sp;
   uint32_t *puVar9;
   uint8_t local_28 [4];
   

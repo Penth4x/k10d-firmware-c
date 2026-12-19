@@ -15,7 +15,6 @@ int run_lens_update_sequence_1053f8de(uint32_t param_1, uint32_t param_x1)
   int iVar2;
   uint uVar3;
   uint uVar4;
-  uintptr_t sp;
   int *piVar5;
   /* stock frame offsets 0x7c..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

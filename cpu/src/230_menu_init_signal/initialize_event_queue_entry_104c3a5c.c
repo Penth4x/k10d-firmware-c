@@ -30,7 +30,6 @@ uint32_t initialize_event_queue_entry_104c3a5c(int param_1,void *param_2,uint32_
     void * puStack_c;
   } _cfg_1c;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
   puVar1 = (uint32_t *)(param_1 + 0x78);
   _cfg_1c.uStack_14 = 0xa00001;

@@ -25,7 +25,6 @@ int process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *p
   int iVar5;
   uint caller_r9 = 0;
   uint uVar6;
-  uintptr_t sp;
   int *piVar7;
   /* stock frame offsets 0x3c..0x2c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

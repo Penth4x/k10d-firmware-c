@@ -22,7 +22,6 @@ uint32_t invoke_virtual_slot_two_on_four_objects_10482fa0(cls_105ab7d8 *param_1)
   int iVar1;
   int *piVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

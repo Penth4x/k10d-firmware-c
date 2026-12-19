@@ -11,7 +11,6 @@ uint32_t ensure_buffer_allocated(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

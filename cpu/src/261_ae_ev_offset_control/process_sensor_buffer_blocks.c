@@ -66,7 +66,6 @@ void process_sensor_buffer_blocks(int param_1, int param_2, uint32_t param_x2)
   uint8_t *puVar14;
   uint8_t *puVar15;
   uint8_t *puVar16;
-  uintptr_t sp;
   int iStack_b8;
   int iStack_ac;
   int iStack_a8;

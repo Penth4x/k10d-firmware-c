@@ -19,7 +19,6 @@ void read_two_shorts_and_store_10392d36(int param_1)
   uint8_t tail_[6];
 } _cfg_20;
   uint32_t uVar1;
-  uintptr_t sp;
   uint32_t auStack_28 [2];
   
   _cfg_20.uStack_20 = uRam8001a0a0;

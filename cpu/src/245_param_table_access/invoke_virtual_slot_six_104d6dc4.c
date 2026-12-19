@@ -12,7 +12,6 @@ int invoke_virtual_slot_six_104d6dc4(uint32_t param_1,void *param_2)
   uint32_t uVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   cls_105ba0ac cStack_28;
   
   uVar1 = add_offset_by_flag(param_1,0);

@@ -14,7 +14,6 @@ void init_object_with_virtual_calls_1049d4d8(int param_1)
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   int iVar4;
   
   piVar1 = (int *)get_or_init_sram_object_104a7cf2();

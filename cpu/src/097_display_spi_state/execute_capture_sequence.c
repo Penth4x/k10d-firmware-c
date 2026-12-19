@@ -32,7 +32,6 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   int iVar11;
   int iVar12;
   int iVar13;
-  uintptr_t sp;
   uint8_t *puVar14;
   bool bVar15;
   /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

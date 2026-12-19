@@ -20,7 +20,6 @@ uint query_object_via_temp_buffer_104f2788(int param_1)
 
 {
   uint uVar1;
-  uintptr_t sp;
   cls_105a6cfc acStack_54 [19];
   
   cls_105a6cfc_new(acStack_54);

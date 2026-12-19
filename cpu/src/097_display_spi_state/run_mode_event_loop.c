@@ -29,7 +29,6 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   int iVar3;
   uint uVar4;
   int iVar5;
-  uintptr_t sp;
   _cfg_14.uStack_14 = 0;
   set_mode_state_and_notify(param_1->field_0x50,1,0);
   *(uint *)&param_1[1].field_0x578 =

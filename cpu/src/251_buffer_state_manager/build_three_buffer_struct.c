@@ -19,7 +19,6 @@ void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
   byte *pbVar8;
   void *pvVar9;
   uint uVar10;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   iVar1 = read_byte_from_table_104e1efa(param_2,0);

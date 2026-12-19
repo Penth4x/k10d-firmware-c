@@ -27,7 +27,6 @@ int init_struct_with_seven_helpers(void *param_1,int param_2,int param_3)
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   
   piVar5 = (int *)((uint8_t *)stk_frame + 0x0);

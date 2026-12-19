@@ -46,7 +46,6 @@ void submit_image_processor_job_104fd2c8(int param_1,int *param_2)
   uint32_t uVar2;
   uint32_t *puVar3;
   uint32_t *puVar4;
-  uintptr_t sp;
   _cfg_38.uStack_38 = 6;
   switch(*param_2) {
   case 0:

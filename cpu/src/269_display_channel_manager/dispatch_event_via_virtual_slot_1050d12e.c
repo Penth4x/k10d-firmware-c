@@ -24,7 +24,6 @@ uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int 
   int iVar1;
   uint32_t *puVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past puStack_48 */
     uint32_t * puStack_48;
     void * pvStack_44;

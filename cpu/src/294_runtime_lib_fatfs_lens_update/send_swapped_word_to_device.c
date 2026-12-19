@@ -21,7 +21,6 @@ int send_swapped_word_to_device(int param_1,void *param_2)
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   uint uStack_10;
   
   if (*(int *)(param_1 + 0x78) == 0) {

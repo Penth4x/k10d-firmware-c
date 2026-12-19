@@ -21,7 +21,6 @@ int allocate_and_init_object_with_dims(void *param_1,uint32_t param_2,uint32_t p
 {
   cls_105b3d9c *pcVar1;
   void *uVar2;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   if (param_5 < 2) {

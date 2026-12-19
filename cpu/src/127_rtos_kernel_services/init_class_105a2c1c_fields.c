@@ -23,7 +23,6 @@ void init_class_105a2c1c_fields(uint32_t param_1,void *param_2,void *param_3,voi
 {
   int iVar1;
   void *pvVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x48..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_48[2];

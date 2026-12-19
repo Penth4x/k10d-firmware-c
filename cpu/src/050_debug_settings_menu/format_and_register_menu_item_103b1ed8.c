@@ -25,7 +25,6 @@ void format_and_register_menu_item_103b1ed8(void *param_1,uint32_t param_2,void 
   void *pvVar4;
   void *pvVar5;
   char *pcVar6;
-  uintptr_t sp;
   byte abStack_d [5];
   
   uVar2 = get_setting_0xb2(*(int *)((int)param_1 + 0x28));

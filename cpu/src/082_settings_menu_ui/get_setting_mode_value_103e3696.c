@@ -23,7 +23,6 @@ uint32_t get_setting_mode_value_103e3696(cls_10596e58 *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   uVar1 = 0;

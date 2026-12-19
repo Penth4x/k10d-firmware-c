@@ -9,7 +9,6 @@
 void free_heap_if_flagged_104d60a6(int param_1,uint param_2)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint32_t auStack_18[2];
   

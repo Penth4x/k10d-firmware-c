@@ -11,7 +11,6 @@ void serialize_and_send_object(cls_10621600 *param_1)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_34[4];

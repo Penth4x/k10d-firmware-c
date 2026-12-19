@@ -26,7 +26,6 @@ void dispatch_virtual_call_with_params_104a1fe6(int param_1,int param_2)
   uint16_t uVar3;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   uint8_t *puVar8;
   uint8_t auStack_28 [4];
   

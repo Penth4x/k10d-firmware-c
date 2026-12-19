@@ -32,7 +32,6 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
   int iVar10;
   ushort uVar11;
   byte *pbVar12;
-  uintptr_t sp;
   uint16_t *puVar13_h;
   uint32_t auStackY_28[2];   /* grown: written through an alias up to +8 */
   

@@ -28,7 +28,6 @@ void query_camera_property_table(int param_1)
   code *pcVar5;
   vtbl_entry *psVar6;
   int iVar7;
-  uintptr_t sp;
   uint32_t *puVar9;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

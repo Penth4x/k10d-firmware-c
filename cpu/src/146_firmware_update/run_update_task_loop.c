@@ -24,7 +24,6 @@ uint32_t run_update_task_loop(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   iVar1 = call_helper_with_offset_arg_1046a26c((int)param_1,auStack_c);

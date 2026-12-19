@@ -24,7 +24,6 @@ uint32_t init_three_mmio_channel_objects(cls_105a0b64 *param_1)
   void *pvVar2;
   void *puVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
   alloc_and_zero_struct_1044088c(&_cfg_2c.uStack_2c);
   _cfg_2c.uStack_20 = read_table_entry_field(pvVar2,0x10);

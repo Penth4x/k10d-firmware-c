@@ -20,7 +20,6 @@ uint32_t init_and_process_param_pair(uint32_t param_1,void *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_10 */
     uint16_t auStack_10[2];
     uint32_t uStack_c;

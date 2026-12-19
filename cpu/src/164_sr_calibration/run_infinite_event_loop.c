@@ -23,7 +23,6 @@ void run_infinite_event_loop(int param_1)
   void *pvVar1;
   int iVar2;
   void *pvVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint16_t *puVar4_h;
   /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

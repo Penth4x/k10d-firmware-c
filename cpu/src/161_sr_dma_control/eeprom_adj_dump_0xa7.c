@@ -25,7 +25,6 @@ uint32_t eeprom_adj_dump_0xa7(uint32_t param_1,void *param_2)
   int iVar4;
   int *piVar5;
   uint32_t uVar6;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();

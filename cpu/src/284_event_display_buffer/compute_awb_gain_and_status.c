@@ -32,7 +32,6 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
   void *pvVar17;
   int iVar18;
   int iVar19;
-  uintptr_t sp;
   int *piVar20;
   bool bVar21;
   bool bVar22;

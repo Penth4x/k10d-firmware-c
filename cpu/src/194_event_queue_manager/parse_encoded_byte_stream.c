@@ -33,7 +33,6 @@ void parse_encoded_byte_stream(uint32_t param_1,byte *param_2,short param_3,shor
   int iVar6;
   short sVar7;
   short *psVar8;
-  uintptr_t sp;
   int iStack_10;
   iStack_10 = 0;
   iVar6 = count_string_bytes((char *)param_2);

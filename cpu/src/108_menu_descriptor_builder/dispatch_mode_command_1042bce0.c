@@ -18,7 +18,6 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
   int iVar3;
   uint32_t uVar4;
   int iVar5;
-  uintptr_t sp;
   uint8_t auStack_10 [8];
   
   uVar1 = *(uint8_t *)(param_3 + 0x859);

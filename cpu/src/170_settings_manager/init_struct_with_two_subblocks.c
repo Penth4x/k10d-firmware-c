@@ -20,7 +20,6 @@ void init_struct_with_two_subblocks(uint8_t *param_1,int param_2,uint8_t param_3
 {
   uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
   uint8_t uVar1;
-  uintptr_t sp;
   uint *puVar2;
   
   puVar2 = (uint *)((uint8_t *)stk_frame + 0x0);

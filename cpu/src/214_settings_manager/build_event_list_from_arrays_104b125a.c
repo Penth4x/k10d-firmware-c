@@ -27,7 +27,6 @@ build_event_list_from_arrays_104b125a(void *param_1,int param_2,int param_3,int 
   int iVar5;
   uint uVar6;
   int iVar7;
-  uintptr_t sp;
   int *piVar8;
   
   piVar8 = (int *)((uint8_t *)stk_frame + 0x0);

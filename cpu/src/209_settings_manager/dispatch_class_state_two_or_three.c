@@ -20,7 +20,6 @@ uint32_t dispatch_class_state_two_or_three(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105a5d5c acStack_14 [3];
   
   cls_105a5d5c_new(acStack_14);

@@ -22,7 +22,6 @@ forward_params_to_helper_1036c258(void *param_1,uint32_t param_2,int param_3,uin
             uint8_t param_6)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint8_t local_28 [12];
   

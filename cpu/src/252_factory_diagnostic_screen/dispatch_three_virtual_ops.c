@@ -22,7 +22,6 @@ int dispatch_three_virtual_ops(int param_1,uint32_t param_2,uint32_t param_3,uin
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x10c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_10c[256];

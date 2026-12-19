@@ -36,7 +36,6 @@ void filter_3x3_pixels_by_threshold(uint32_t param_1,int param_2,int param_3,int
   byte *pbVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   int iStack_2c;
   int iStack_28;
   iStack_28 = 2;

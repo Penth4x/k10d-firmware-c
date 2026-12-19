@@ -24,7 +24,6 @@ uint prepare_and_dispatch_event_10515402(int param_1,int *param_2,int param_3,in
   uint uVar1;
   int iVar2;
   uint32_t *puVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint *puVar5;
   uint8_t auStack_2c [16];

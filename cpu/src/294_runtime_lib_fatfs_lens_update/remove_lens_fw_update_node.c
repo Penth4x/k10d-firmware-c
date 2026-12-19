@@ -12,7 +12,6 @@ int remove_lens_fw_update_node(uint32_t param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piStack_10;
   
   iVar1 = check_lens_fw_id_in_list(param_1, (int *)&piStack_10);

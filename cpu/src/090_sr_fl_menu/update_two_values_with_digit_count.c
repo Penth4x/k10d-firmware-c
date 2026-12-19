@@ -25,7 +25,6 @@ void update_two_values_with_digit_count(int *param_1)
   uint32_t uVar2;
   uint uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   ushort uStack_a;
   
   uStack_a = 0;

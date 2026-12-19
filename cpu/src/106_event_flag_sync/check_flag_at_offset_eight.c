@@ -18,7 +18,6 @@ uint check_flag_at_offset_eight(int param_1)
 
 {
   bool bVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

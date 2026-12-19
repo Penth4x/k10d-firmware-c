@@ -18,7 +18,6 @@ uint query_object_byte_at_offset(int param_1)
 
 {
   uint uVar1;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

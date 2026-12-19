@@ -19,7 +19,6 @@ int iterate_0x20_byte_records(void *param_1,uint param_2)
   uint uVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x2e0..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

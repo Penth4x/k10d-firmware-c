@@ -19,7 +19,6 @@ void call_virtual_slot_and_forward_result_1046341e(int *param_1,int *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   int *piVar2;
   uint8_t local_10 [4];
   

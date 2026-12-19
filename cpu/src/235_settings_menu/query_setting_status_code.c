@@ -21,7 +21,6 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint8_t *puVar4;
   int iFlagSrc;

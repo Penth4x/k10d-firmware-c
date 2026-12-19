@@ -67,7 +67,6 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
   uint uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   if ((param_3 & 0x10) != 0) {
     iVar4 = *(int *)param_1->field_0x30;
     iVar4 = (((vtbl_entry*)(iVar4))[64].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar4))[64].adj,param_2,param_3);

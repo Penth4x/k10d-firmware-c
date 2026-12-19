@@ -23,7 +23,6 @@ pack_and_forward_event_params(int param_1,uint32_t param_2,void *param_3,uint32_
             ,int param_7,int param_8,int param_9,uint8_t param_10)
 
 {
-  uintptr_t sp;
   int *piVar1;
   uint8_t local_38 [28];
   

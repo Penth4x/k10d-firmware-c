@@ -20,7 +20,6 @@ void write_parameter_block_to_mmio(uint32_t param_1,int param_2,uint16_t *param_
   uint16_t uVar1;
   uint16_t uVar2;
   uint16_t uVar3;
-  uintptr_t sp;
   
   param_2 = param_2 + 4;
   FUN_104550ca((int *)(param_2), (ushort)(*param_3));

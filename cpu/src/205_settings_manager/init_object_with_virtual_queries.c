@@ -16,7 +16,6 @@ void init_object_with_virtual_queries(int param_1)
   int iVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   uint32_t *puVar8;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

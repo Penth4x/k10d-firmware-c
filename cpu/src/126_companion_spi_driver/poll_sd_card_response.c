@@ -24,7 +24,6 @@ bool poll_sd_card_response(void *param_1)
   uint32_t uVar2;
   int iVar3;
   uint8_t uVar4;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   init_four_byte_struct(auStack_c);

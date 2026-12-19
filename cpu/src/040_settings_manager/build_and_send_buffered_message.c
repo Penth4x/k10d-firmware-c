@@ -27,7 +27,6 @@ void build_and_send_buffered_message(uint32_t param_1,int param_2,int param_3,in
   uint uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_34;

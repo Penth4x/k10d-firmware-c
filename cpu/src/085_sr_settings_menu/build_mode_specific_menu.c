@@ -36,7 +36,6 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
   ushort uVar11;
   uint *puVar12;
   int iVar13;
-  uintptr_t sp;
   /* stock frame offsets 0xfc..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_fc;

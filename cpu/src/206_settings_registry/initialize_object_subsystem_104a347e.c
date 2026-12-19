@@ -24,7 +24,6 @@ uint32_t initialize_object_subsystem_104a347e(int param_1)
   uint32_t uVar3;
   int iVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   iVar1 = (uint32_t)(cls_105b5bd0_new((cls_105b5bd0 *)0x0));

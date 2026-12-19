@@ -20,7 +20,6 @@ void poll_and_transmit_sensor_data(int param_1)
 {
   void *pvVar1;
   uint8_t *puVar2;
-  uintptr_t sp;
   uint16_t *puVar3_h;
   /* stock frame offsets 0xa0..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

@@ -14,7 +14,6 @@ void transform_and_write_vector(int param_1,int param_2)
   uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* auStack_18 (entry SP - 0x18) lies inside stk_frame (entry SP - 0x20) in the stock frame: one region */
   uint32_t *const auStack_18 = &stk_frame[2];
   

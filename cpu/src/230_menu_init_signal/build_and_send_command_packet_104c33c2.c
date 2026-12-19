@@ -63,7 +63,6 @@ build_and_send_command_packet_104c33c2(int param_1,uint32_t param_2,uint32_t par
     int iStack_10;
     uint32_t uStack_c;
   } _cfg_70;
-  uintptr_t sp;
   uint16_t auStack_88[12];
   _cfg_70.uStack_50 = 0;
   _cfg_70.uStack_1a = 0;

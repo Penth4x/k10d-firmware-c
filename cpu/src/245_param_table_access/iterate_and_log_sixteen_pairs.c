@@ -25,7 +25,6 @@ int iterate_and_log_sixteen_pairs(uint32_t param_1,char *param_2,void *param_3,v
   uint32_t uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x170..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_170;

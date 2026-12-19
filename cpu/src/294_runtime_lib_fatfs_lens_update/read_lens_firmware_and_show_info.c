@@ -37,7 +37,6 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   int *piVar11;
   int iVar12;
   uint16_t *puVar13;
-  uintptr_t sp;
   uint *puVar14;
   uint32_t auStackY_138[3];   /* grown: written through an alias up to +12 */
   /* stock frame offsets 0x11c..0x8c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

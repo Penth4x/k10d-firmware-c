@@ -29,7 +29,6 @@ uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
   uint32_t uVar5;
   uint32_t uVar6;
   int iVar7;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   if (param_3 < 1) {

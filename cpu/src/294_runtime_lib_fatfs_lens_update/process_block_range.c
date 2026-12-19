@@ -23,7 +23,6 @@ int process_block_range(void *param_1)
   uint uVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   uint uStack_1c;
   
   iVar1 = *(int *)(*(int *)((int)param_1 + 0x68) + 0x1c);

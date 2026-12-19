@@ -35,7 +35,6 @@ void compute_exposure_adjustment(int param_1)
   int iVar11;
   int iVar12;
   uint uVar13;
-  uintptr_t sp;
   uint8_t *puVar14;
   int *piVar15;
   uint8_t local_b8 [4];

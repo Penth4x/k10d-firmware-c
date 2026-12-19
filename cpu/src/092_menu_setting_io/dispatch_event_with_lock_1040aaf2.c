@@ -25,7 +25,6 @@ dispatch_event_with_lock_1040aaf2(void *param_1,uint32_t param_2,int param_3,uin
 {
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_34[6];
   

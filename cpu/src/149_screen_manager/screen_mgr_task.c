@@ -20,7 +20,6 @@
 void screen_mgr_task(int param_1)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

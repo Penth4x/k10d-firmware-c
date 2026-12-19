@@ -55,7 +55,6 @@ void build_and_send_command_packet_10504730(int param_1,void *param_2,uint32_t p
     uint32_t uStack_c;
   } _cfg_74;
   uint32_t *puVar1;
-  uintptr_t sp;
   uint16_t auStack_8c[12];
   _cfg_74.uStack_64 = 0;
   _cfg_74.uStack_5c = 0;

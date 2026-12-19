@@ -25,7 +25,6 @@ int dispatch_parameterized_request(int param_1,uint32_t param_2)
   bool bVar1;
   uint uVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));

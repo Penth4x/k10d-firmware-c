@@ -25,7 +25,6 @@ uint32_t dispatch_event_with_params(cls_105aaebc *param_1,uint32_t param_2)
   int iVar3;
   int iVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint16_t *puVar6_h;
   uint32_t *puVar6_w;
   uint32_t auStack_34[3];

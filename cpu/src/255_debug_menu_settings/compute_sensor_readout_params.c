@@ -65,7 +65,6 @@ void compute_sensor_readout_params(int param_1,ushort *param_2,int param_3,int p
   int iVar3;
   uint uVar4;
   ushort *puVar5;
-  uintptr_t sp;
   int *piVar6;
   uint32_t auStack_c0[2];
   

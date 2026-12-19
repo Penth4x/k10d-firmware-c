@@ -44,7 +44,6 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
   int iVar1;
   int iVar2;
   uint32_t *puVar3;
-  uintptr_t sp;
   uint32_t auStack_44[2];
   call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
   iVar2 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));

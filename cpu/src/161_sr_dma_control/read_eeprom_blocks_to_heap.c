@@ -24,7 +24,6 @@ bool read_eeprom_blocks_to_heap(uint32_t param_1,void *param_2)
   uint32_t uVar3;
   int iVar4;
   int *piVar5;
-  uintptr_t sp;
   bool bVar6;
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
     cls_105ab468 cStack_2c;  /* +0x00 */

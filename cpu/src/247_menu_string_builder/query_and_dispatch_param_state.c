@@ -23,7 +23,6 @@ uint32_t query_and_dispatch_param_state(uint32_t param_1,void *param_2,uint32_t 
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
     cls_105bb0b8 cStack_4c;  /* +0x00 */
     cls_105bb0b8 cStack_2c;  /* +0x20 */

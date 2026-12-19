@@ -11,7 +11,6 @@
 uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param_3,int *param_4,int *param_5)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   struct {   /* stock SP-0x4c .. SP-0x14: 0x18-byte find header + 0x20-byte cls_105ab468 */
     uint32_t uStack_4c;
     uint32_t uStack_48;
@@ -24,7 +23,6 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
   int iVar3;
   uint uVar4;
   int *piVar5;
-  uintptr_t sp;
   uint32_t *puVar6;
   uint32_t auStack_18c[1];
   uint uStack_170;

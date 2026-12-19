@@ -73,7 +73,6 @@ void compute_wb_gain_from_meter(int param_1,ushort *param_2,int param_3,int para
   int iVar10;
   int iVar11;
   ushort *puVar12;
-  uintptr_t sp;
   int *piVar13;
   uint uVar14;
   uint uVar15;

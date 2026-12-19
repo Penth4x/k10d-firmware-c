@@ -12,7 +12,6 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
   int iVar1;
   uint32_t uVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint16_t *puVar4_h;
   uint32_t auStack_20[3];

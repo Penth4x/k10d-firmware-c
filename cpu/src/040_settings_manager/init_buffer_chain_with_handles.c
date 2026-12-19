@@ -14,7 +14,6 @@ void init_buffer_chain_with_handles(cls_10563824 *param_1,uint32_t param_2,void 
   int iVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   uint *puVar6;
   uint32_t auStack_2c[4];
   

@@ -20,7 +20,6 @@ uint32_t build_object_from_param_fields(int *param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105aaf78 cStack_10;
   
   cls_105aaf78_new(&cStack_10,param_2);

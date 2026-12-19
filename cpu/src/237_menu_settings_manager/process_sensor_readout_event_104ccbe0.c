@@ -31,7 +31,6 @@ void process_sensor_readout_event_104ccbe0(int param_1)
   uint uVar8;
   uint64_t d_tmp;
   void **ppuVar11;
-  uintptr_t sp;
   int *piVar12;
   uint64_t uVar13;
   uint64_t uVar14;

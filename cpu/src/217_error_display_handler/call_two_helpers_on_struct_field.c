@@ -18,7 +18,6 @@
 uint32_t call_two_helpers_on_struct_field(int param_1,void *param_2,void *param_3,void *param_4)
 
 {
-  uintptr_t sp;
   uint8_t auStack_58 [80];
   
   parse_quoted_path_segment(*(void **)(param_1 + 0x5c),(int)param_2,auStack_58,param_4);

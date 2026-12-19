@@ -26,7 +26,6 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
   int iVar3;
   int iVar4;
   uint uVar6;
-  uintptr_t sp;
   uint32_t *puVar7;
   /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

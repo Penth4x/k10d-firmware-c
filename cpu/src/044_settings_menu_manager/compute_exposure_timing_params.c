@@ -24,7 +24,6 @@ void compute_exposure_timing_params(int param_1)
   int iVar4;
   void *uVar5;
   uint uVar6;
-  uintptr_t sp;
   int iVar7;
   /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

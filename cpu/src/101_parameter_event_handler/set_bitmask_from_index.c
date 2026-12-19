@@ -20,7 +20,6 @@ uint32_t set_bitmask_from_index(int param_1,int param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

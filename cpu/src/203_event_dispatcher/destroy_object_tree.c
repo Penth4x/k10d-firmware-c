@@ -25,7 +25,6 @@ void destroy_object_tree(void *param_1,int *param_2)
   uint16_t *puVar2;
   uint uVar3;
   int *piVar4;
-  uintptr_t sp;
   int auStack_10[2];
   
   iVar1 = *param_2;

@@ -19,7 +19,6 @@ int parse_and_store_pattern_match(int param_1,int *param_2)
   bool bVar5;
   uint32_t uVar4;
   int iVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   /* stock frame offsets 0x254..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

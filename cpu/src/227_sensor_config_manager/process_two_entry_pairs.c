@@ -13,7 +13,6 @@ void process_two_entry_pairs(int param_1,uint16_t *param_2)
   int iVar1;
   int iVar2;
   int iVar4;
-  uintptr_t sp;
   int iStack_28;
   int iStack_24;
   int uStack_1c;

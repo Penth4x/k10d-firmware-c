@@ -23,7 +23,6 @@ void handle_object_state_transition(int *param_1,int param_2)
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint32_t *puVar4;
   uint8_t auStack_24 [8];

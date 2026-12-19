@@ -30,7 +30,6 @@ void build_menu_with_setting_items(cls_10597b5c *_self_p1)
   int iVar6;
   int iVar7;
   uint uVar8;
-  uintptr_t sp;
   /* stock frame offsets 0xc8..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_c8;

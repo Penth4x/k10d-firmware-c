@@ -38,7 +38,6 @@ int build_and_send_16_byte_command(int param_1,void *param_2)
   uint32_t *puVar9;
   int iVar10;
   char *pcVar11;
-  uintptr_t sp;
   uint uStack_7c;
   void *pvStack_6c;
   int iStack_68;

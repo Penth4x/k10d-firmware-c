@@ -12,7 +12,6 @@ void serialize_object_to_buffer(cls_105bc4d8 *param_1)
   int iVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint16_t uStack_a;
   
   param_1->field_0x54 = 0;

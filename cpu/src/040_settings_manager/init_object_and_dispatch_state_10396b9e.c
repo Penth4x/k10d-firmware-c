@@ -24,7 +24,6 @@ cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
   uint uVar2;
   char *pcVar3;
   char *pcVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x1a..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t pad_0_[2];

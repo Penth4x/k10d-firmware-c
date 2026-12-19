@@ -44,7 +44,6 @@ void update_state_dependent_params(int param_1,int param_2,int param_3,int param
   uint uVar13;
   int iVar14;
   int *piVar15;
-  uintptr_t sp;
   bool bVar16;
   
   uVar13 = *(uint *)(param_2 + 0x14) & 0xffff;

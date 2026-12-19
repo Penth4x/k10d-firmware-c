@@ -38,7 +38,6 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
   uint32_t uVar14;
   uint32_t *puVar15;
   uint32_t uVar16;
-  uintptr_t sp;
   uint *puVar17;
   uint32_t auStack_308[8];
   int iStack_2c0;

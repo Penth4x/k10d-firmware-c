@@ -39,7 +39,6 @@ void copy_struct_and_dispatch(int param_1,int *param_2)
     uint32_t uStack_c;
   } _cfg_38;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_38.uStack_38 = (uint)(*param_2 != 0);
   _cfg_38.iStack_34 = param_2[1];
   _cfg_38.uStack_30 = *(uint16_t *)(param_2 + 2);

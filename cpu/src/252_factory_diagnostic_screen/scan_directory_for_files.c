@@ -23,7 +23,6 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
   uint uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t *puVar6;
   uint32_t auStack_178[1];
   uint uStack_164;

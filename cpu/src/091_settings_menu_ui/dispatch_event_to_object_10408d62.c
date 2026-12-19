@@ -29,7 +29,6 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
   int iVar6;
   int *piVar7;
   int iVar8;
-  uintptr_t sp;
   int aiStack_14 [3];
   int iVar9;
   uint32_t uChan;

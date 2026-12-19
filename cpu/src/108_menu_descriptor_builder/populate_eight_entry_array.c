@@ -25,7 +25,6 @@ uint32_t populate_eight_entry_array(int param_1,int *param_2)
   uint uVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   uint16_t *puVar6_h;
   uint32_t auStack_70[1];
   cls_105a6cfc acStack_54 [19];

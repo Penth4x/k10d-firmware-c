@@ -22,7 +22,6 @@ int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *pa
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   uint32_t auStack_20[2];
   
   *param_5 = *(uint32_t *)((int)param_1 + 0x18);

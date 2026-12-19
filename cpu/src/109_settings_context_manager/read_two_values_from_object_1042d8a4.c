@@ -10,7 +10,6 @@ uint32_t read_two_values_from_object_1042d8a4(int param_1,int *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a5d5c acStack_14 [3];
   
   cls_105a5d5c_new(acStack_14);

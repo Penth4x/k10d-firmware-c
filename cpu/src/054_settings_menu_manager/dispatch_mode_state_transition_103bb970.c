@@ -26,7 +26,6 @@ uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param
   int iVar4;
   uint uVar5;
   uint32_t uVar6;
-  uintptr_t sp;
   uint uStack_50;
   uint32_t auStack_4c [17];
   

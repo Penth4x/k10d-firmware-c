@@ -26,7 +26,6 @@ int send_or_create_mailbox_message(int *mailbox_id_ptr,int mailbox_id,uint16_t c
   } frame;
   int syscall_ret;
   int result;
-  uintptr_t sp;
   frame.uStack_8 = 0;
   *(uint32_t *)&frame.packed_code = CONCAT22(code_hi,code_lo);
   *mailbox_id_ptr = mailbox_id;

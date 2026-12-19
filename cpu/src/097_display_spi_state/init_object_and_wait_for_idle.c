@@ -50,7 +50,6 @@ void init_object_and_wait_for_idle(int param_1)
   int iVar3;
   int iVar4;
   int *piVar5;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_34 */
     uint8_t auStack_34[4];
     uint32_t uStack_30;

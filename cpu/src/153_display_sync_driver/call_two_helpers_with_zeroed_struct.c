@@ -18,7 +18,6 @@
 uint32_t call_two_helpers_with_zeroed_struct(uint32_t param_1,void *param_2)
 
 {
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_10 */
     uint16_t auStack_10[2];
     uint32_t uStack_c;

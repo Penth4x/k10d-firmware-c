@@ -16,11 +16,9 @@ cls_105b4104 * cls_105b4160_new(cls_105b4160 *obj)
 {
   uint32_t *cfg_block;
   int copy_off;
-  int next_off;
   uint32_t pool_block;
   void *heap_desc;
   int iVar5;
-  uintptr_t sp;
   void *heap_desc_1;
   uint8_t cfg_buf[16];
 

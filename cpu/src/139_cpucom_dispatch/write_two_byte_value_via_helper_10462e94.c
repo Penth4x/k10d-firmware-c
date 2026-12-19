@@ -20,7 +20,6 @@ int write_two_byte_value_via_helper_10462e94(int *param_1,uint32_t param_2,int p
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[0] = (uint8_t)((uint)param_2 >> 8);

@@ -32,7 +32,6 @@ void write_sequential_data_entries(void *param_1,int param_2,int param_3,int par
   uint uVar6;
   void *pvVar7;
   uint uVar8;
-  uintptr_t sp;
   uint32_t *puVar9;
   uint32_t *puVar10;
   uint32_t auStackY_48[2];   /* grown: written through an alias up to +8 */

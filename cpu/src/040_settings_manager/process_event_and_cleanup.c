@@ -20,7 +20,6 @@ void process_event_and_cleanup(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_14[2];

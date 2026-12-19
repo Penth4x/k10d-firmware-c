@@ -16,7 +16,6 @@ void copy_selected_8_byte_block(int param_1,int param_2,int param_3)
   int *piVar3;
   int *piVar4;
   int iVar5;
-  uintptr_t sp;
   int *piStack_18;
   uint8_t auStack_14 [8];
   int iVar6;

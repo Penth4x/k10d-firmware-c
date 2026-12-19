@@ -22,7 +22,6 @@ uint32_t
 dispatch_seven_param_call(void *param_1,uint32_t param_2,uint32_t param_3,void *param_4,uint32_t param_5, uint32_t param_6,uint32_t param_7)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint8_t local_2c [16];
   

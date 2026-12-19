@@ -28,7 +28,6 @@ uint32_t collect_status_into_stack_buffer(int param_1,uint32_t param_2)
   uint32_t uVar8;
   int iVar9;
   int iVar10;
-  uintptr_t sp;
   uint8_t *puVar11;
   uint32_t *puVar11_w;
   uint32_t auStack_50[7];

@@ -9,7 +9,6 @@
 void invoke_virtual_slot_two_1047d840(uint32_t param_1,int *param_2,uint32_t param_3)
 
 {
-  uintptr_t sp;
   uint32_t auStack_1c[2];
   
   alloc_and_zero_20_bytes(&auStack_1c[0]);

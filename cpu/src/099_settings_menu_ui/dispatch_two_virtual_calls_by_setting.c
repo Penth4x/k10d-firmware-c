@@ -26,7 +26,6 @@ uint32_t dispatch_two_virtual_calls_by_setting(cls_1059dc64 *param_1,int param_2
   int iVar2;
   void *uVar3;
   int iVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_18[2];

@@ -19,7 +19,6 @@ void compute_and_store_two_offsets(uint32_t param_1,uint32_t *param_2,uint32_t p
   uint uVar2;
   uint32_t *puVar3;
   int iVar4;
-  uintptr_t sp;
   
   puVar3 = _frm.auStack_14 + 1;
   alloc_and_zero_two_words_1045bc0e(puVar3);

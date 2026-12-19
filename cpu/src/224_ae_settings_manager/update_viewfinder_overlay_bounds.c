@@ -25,7 +25,6 @@ void update_viewfinder_overlay_bounds(int param_1,void *param_2,uint32_t param_3
   int iVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   uint32_t auStack_18 [4];
   
   if (*(short *)(param_1 + 0x32) != 100) {

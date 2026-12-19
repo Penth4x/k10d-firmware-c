@@ -17,7 +17,6 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t *puVar2;
   uint8_t *puVar3;
   uint8_t auStack_3c [16];

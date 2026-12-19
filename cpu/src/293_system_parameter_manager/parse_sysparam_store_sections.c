@@ -47,7 +47,6 @@ void parse_sysparam_store_sections(int param_1)
   uint32_t uVar8;
   uint16_t uVar10;
   int iVar11;
-  uintptr_t sp;
   bool bVar12;
   
   iVar6 = get_or_create_camera_object();

@@ -12,7 +12,6 @@ void init_three_buffer_slots(int param_1)
   uint32_t stk_frame[10];   /* frame slots Ghidra left untyped (stack0xffffffd8..) */
   int iVar1;
   void *pvVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   
   puVar3 = (uint32_t *)((uint8_t *)stk_frame + 0x0);

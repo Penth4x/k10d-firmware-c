@@ -25,7 +25,6 @@ uint32_t poll_and_query_object_state(void *param_1)
   int iVar1;
   uint32_t status;
   uint32_t uVar2;
-  uintptr_t sp;
   int *piVar3;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

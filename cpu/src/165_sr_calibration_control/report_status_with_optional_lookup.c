@@ -25,7 +25,6 @@ void report_status_with_optional_lookup(int param_1,uint32_t param_2,uint32_t pa
   void *pvVar1;
   int iVar2;
   void *pvVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint16_t *puVar4_h;
   uint32_t auStack_a0[3];

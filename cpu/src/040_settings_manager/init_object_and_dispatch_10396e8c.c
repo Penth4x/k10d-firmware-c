@@ -12,7 +12,6 @@ cls_10562fec * init_object_and_dispatch_10396e8c(cls_10562fec *param_1)
   bool bVar3;
   int iVar1;
   void *pvVar2;
-  uintptr_t sp;
   char cStack_9;
   
   param_1->field_0x4 = (uintptr_t)(&param_1->field_0x8);

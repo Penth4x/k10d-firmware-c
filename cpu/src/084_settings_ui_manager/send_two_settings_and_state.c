@@ -23,7 +23,6 @@ void send_two_settings_and_state(int param_1)
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   uint8_t auStack_10 [8];
   
   uVar1 = setting_get(*(int *)(param_1 + 8),0xa5);

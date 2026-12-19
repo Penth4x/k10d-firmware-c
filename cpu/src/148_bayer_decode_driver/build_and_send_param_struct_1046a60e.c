@@ -22,7 +22,6 @@ void build_and_send_param_struct_1046a60e(void *param_1,uint32_t param_2,uint32_
                  uint16_t param_6)
 
 {
-  uintptr_t sp;
   int *piVar1;
   /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

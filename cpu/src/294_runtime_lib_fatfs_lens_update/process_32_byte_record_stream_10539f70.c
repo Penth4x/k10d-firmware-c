@@ -19,7 +19,6 @@ int process_32_byte_record_stream_10539f70(void *param_1,uint param_2,uint *para
   uint uVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x2f8..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

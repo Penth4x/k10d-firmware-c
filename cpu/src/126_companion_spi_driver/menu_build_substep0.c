@@ -21,7 +21,6 @@ bool menu_build_substep0(void *param_1)
   short sVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   bool bVar4;
   uint8_t auStack_c [4];
   

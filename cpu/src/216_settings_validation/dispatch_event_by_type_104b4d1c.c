@@ -23,7 +23,6 @@ uint dispatch_event_by_type_104b4d1c(int param_1,uint32_t param_2,uint32_t param
   uint uVar2;
   bool bVar3;
   int *piVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_5c[80];

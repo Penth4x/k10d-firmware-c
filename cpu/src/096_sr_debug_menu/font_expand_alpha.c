@@ -29,7 +29,6 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   void *pvVar11;
   void *pvVar12;
   uint32_t *puVar13;
-  uintptr_t sp;
   uint16_t auStack_dc[16];
   struct {   /* stock frame layout: SP-0xbc .. SP-0x8a (0x32 bytes) */
     uint32_t uStack_bc;  /* +0x00 */

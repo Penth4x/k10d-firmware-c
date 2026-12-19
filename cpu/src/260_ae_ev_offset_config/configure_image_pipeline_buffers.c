@@ -39,7 +39,6 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
   int iVar20;
   int iVar21;
   int iVar22;
-  uintptr_t sp;
   uint32_t *puVar23;
   uint8_t local_260 [36];
   uint16_t auStack_186[21];

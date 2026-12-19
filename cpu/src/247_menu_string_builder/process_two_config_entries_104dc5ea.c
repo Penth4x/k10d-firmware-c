@@ -25,7 +25,6 @@ uint32_t process_two_config_entries_104dc5ea(uint32_t param_1,void *param_2,uint
   bool bVar3;
   uint32_t uVar2;
   uint32_t uVar4;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
     cls_105bb0b8 cStack_4c;  /* +0x00 */
     cls_105bb0b8 cStack_2c;  /* +0x20 */

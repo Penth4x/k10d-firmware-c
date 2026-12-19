@@ -80,6 +80,7 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
             -Wmultistatement-macros -Werror=multistatement-macros \
             -Wpacked-not-aligned -Werror=packed-not-aligned \
             -Winit-self -Werror=init-self \
+            -Wunused-variable -Werror=unused-variable \
             -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
 # lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead

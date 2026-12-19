@@ -28,7 +28,6 @@ int process_object_state_update(void *param_1)
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  uintptr_t sp;
   iVar1 = allocate_buffer_from_pool(*(uint32_t *)((int)param_1 + 0x74));
   if (iVar1 == 0) {
     iVar1 = 0;

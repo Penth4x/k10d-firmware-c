@@ -27,7 +27,6 @@ void extract_eight_byte_record(int param_1,uint8_t *param_2)
   uint32_t uVar2;
   uint8_t uVar3;
   int iVar4;
-  uintptr_t sp;
   cls_105a5d5c acStack_18 [3];
   uint32_t uStack_c;
   

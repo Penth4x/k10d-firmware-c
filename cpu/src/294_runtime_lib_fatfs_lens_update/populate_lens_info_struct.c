@@ -12,7 +12,6 @@ int populate_lens_info_struct(void *param_1,uint32_t *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x18..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int* piStack_18;

@@ -28,7 +28,6 @@ void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_
   uint uVar7;
   uint32_t uVar8;
   uint32_t uVar9;
-  uintptr_t sp;
   uint64_t uVar12;
   uint8_t uStack_9;
   

@@ -66,7 +66,6 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   int iVar15;
   int *piVar16;
   int iVar17;
-  uintptr_t sp;
   uint8_t *puVar18;
   uint8_t auStack_140 [4];
   int iStack_12c;

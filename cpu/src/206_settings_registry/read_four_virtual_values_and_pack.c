@@ -26,7 +26,6 @@ void read_four_virtual_values_and_pack(int param_1,int param_2)
   uint uVar4;
   uint16_t uVar5;
   int iVar6;
-  uintptr_t sp;
   uint16_t *puVar7_h;
   uint32_t auStack_28[1];
   

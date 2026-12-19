@@ -19,7 +19,6 @@ uint32_t test_two_mmio_writes(uint32_t param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
-  char in_CF;
   
   uVar1 = 0;
   if (lib911_fcmp(0x3d800000,param_2) < 0 && lib911_fcmp(param_2,0x43800000) < 0) {   /* stock: bnc, bnc */

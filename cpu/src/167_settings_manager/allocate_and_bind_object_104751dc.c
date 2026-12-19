@@ -23,7 +23,6 @@ uint32_t allocate_and_bind_object_104751dc(int param_1,void *param_2,int param_3
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint16_t uStack_a;
   
   uStack_a = 0;

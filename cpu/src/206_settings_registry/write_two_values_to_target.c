@@ -17,7 +17,6 @@
 void write_two_values_to_target(uint32_t param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   compute_two_byte_sum_value(param_1,&auStack_10[0]);

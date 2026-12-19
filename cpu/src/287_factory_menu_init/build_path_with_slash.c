@@ -19,7 +19,6 @@
 void build_path_with_slash(uint32_t param_1,char *param_2)
 
 {
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   cls_105bb0b8_new(&cStack_28);

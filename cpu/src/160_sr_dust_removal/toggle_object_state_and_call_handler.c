@@ -19,7 +19,6 @@
 void toggle_object_state_and_call_handler(int param_1)
 
 {
-  uintptr_t sp;
   uint16_t *puVar1_h;
   uint32_t auStack_14[2];
   

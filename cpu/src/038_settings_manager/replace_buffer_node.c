@@ -32,7 +32,6 @@ uint32_t replace_buffer_node(int param_1,void *param_2)
   int *piVar4;
   int *piVar5;
   int iVar6;
-  uintptr_t sp;
   int iVar7;
   
   piVar5 = *(int **)(param_1 + 0x60);

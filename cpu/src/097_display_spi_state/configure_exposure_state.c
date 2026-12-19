@@ -15,7 +15,6 @@ uint32_t configure_exposure_state(int param_1)
   int iVar3;
   void *pvVar4;
   uint uVar5;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   puVar1 = (uint8_t *)get_sysparam_store_instance();

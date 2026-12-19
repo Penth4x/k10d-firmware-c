@@ -32,7 +32,6 @@ void submit_request_and_handle_result(int param_1)
   int iVar1;
   uint32_t uVar2;
   uint16_t *puVar3;
-  uintptr_t sp;
   
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {

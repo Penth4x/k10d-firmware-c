@@ -19,7 +19,6 @@ uint32_t call_helper_with_object_field_104f2eda(int param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6d44 acStack_1c [5];
   
   cls_105a6d44_new(acStack_1c);

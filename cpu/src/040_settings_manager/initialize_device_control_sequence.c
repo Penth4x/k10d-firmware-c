@@ -23,7 +23,6 @@ void initialize_device_control_sequence(cls_10563940 *param_1,uint32_t param_2,v
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int *piVar3;
   uint32_t auStack_2c[4];
   

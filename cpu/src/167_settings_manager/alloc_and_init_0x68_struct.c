@@ -11,7 +11,6 @@
 uint16_t * alloc_and_init_0x68_struct(uint16_t *param_1)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
   uint8_t auStack_1c [16];

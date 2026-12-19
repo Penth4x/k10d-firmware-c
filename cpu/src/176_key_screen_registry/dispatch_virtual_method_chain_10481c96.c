@@ -19,7 +19,6 @@ uint32_t dispatch_virtual_method_chain_10481c96(int param_1, uint32_t param_x1)
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   
   iVar1 = lookup_table_entry_by_index_10482026(*(void **)(param_1 + 8),(uint8_t *)(param_x1));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);

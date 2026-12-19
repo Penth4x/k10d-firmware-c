@@ -27,7 +27,6 @@ void draw_viewfinder_crosshair(void *param_1)
   int iVar3;
   void *uVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   *(short *)((int)param_1 + 0x5c) =

@@ -22,7 +22,6 @@ void dispatch_actuator_drive_command(int param_1,uint32_t param_2,uint32_t param
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint8_t local_34 [24];
   

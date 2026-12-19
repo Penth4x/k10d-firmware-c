@@ -22,7 +22,6 @@ void query_and_apply_param_state(uint32_t param_1,void *param_2)
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint8_t auStack_20 [4];
   int local_c;

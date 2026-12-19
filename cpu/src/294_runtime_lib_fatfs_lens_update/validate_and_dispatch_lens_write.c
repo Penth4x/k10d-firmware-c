@@ -19,7 +19,6 @@ int validate_and_dispatch_lens_write(void *param_1,uint param_2,uint32_t *param_
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_18;
   
   *param_4 = 0x10;

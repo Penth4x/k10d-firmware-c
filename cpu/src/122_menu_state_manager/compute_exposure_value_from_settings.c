@@ -26,7 +26,6 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   uint uVar6;
   uint8_t uVar7;
   uint8_t uVar8;
-  uintptr_t sp;
   uint8_t *puVar9;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

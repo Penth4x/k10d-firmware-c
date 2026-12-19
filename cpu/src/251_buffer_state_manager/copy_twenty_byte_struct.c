@@ -17,7 +17,6 @@
 void copy_twenty_byte_struct(uint8_t *param_1,uint *param_2)
 
 {
-  uintptr_t sp;
   uint32_t buf[8];                  /* one 0x20-byte block: filled by copy_bytes_if_capacity_ok */
   buf[0] = 0;
   buf[1] = 0;

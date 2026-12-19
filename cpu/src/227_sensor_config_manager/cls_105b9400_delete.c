@@ -14,7 +14,6 @@
 void cls_105b9400_delete(cls_105b9400 *param_1,uint param_2)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint8_t local_14 [8];
   

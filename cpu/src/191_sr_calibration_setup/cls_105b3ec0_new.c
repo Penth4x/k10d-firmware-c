@@ -17,7 +17,6 @@ cls_105b3cdc * cls_105b3ec0_new(cls_105b3ec0 *param_1)
   ushort uVar1;
   ushort uVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint8_t *puVar5;
   uint8_t auStack_28 [20];

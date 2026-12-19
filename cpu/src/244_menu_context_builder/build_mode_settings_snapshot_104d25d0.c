@@ -41,7 +41,6 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   int iVar16;
   ushort uVar17;
   uint8_t uVar18;
-  uintptr_t sp;
   int *piVar19;
   uint8_t local_178 [20];
   uint32_t uStack_12c;

@@ -10,7 +10,6 @@ void extract_four_short_fields(int param_1,uint16_t *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6b94 acStack_2c [9];
   
   cls_105a6b94_new(acStack_2c);

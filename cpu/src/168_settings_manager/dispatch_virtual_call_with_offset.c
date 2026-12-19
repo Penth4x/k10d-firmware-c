@@ -13,7 +13,6 @@ void dispatch_virtual_call_with_offset(cls_105aac00 *param_1,uint32_t param_2,ui
   short sVar1;
   code *pcVar2;
   int *piVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t auStack_18[1];
   

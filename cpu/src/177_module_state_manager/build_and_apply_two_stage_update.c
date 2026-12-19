@@ -18,7 +18,6 @@
 void build_and_apply_two_stage_update(void *param_1,char *param_2,uint32_t param_3,void *param_4)
 
 {
-  uintptr_t sp;
   char acStack_28 [32];
   
   format_string_to_buffer_10545140(acStack_28,param_2,param_1,param_4);

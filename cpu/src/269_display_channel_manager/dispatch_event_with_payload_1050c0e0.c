@@ -30,7 +30,6 @@ bool dispatch_event_with_payload_1050c0e0(int param_1,uint32_t param_2,uint *par
   } _cfg_1c;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x3c .. SP-0x1c (0x20 bytes) */
     int iStack_3c;  /* +0x00 */
     uint16_t uStack_38;  /* +0x04 */

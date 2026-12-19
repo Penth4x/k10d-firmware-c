@@ -24,7 +24,6 @@ uint32_t process_event_queue_item_10499f16(int param_1)
   cls_105d677c *pcVar3;
   uint32_t uVar4;
   int iVar5;
-  uintptr_t sp;
   uint8_t auStack_a [2];
   
   uVar2 = 0;

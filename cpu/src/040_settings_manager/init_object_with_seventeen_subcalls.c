@@ -11,7 +11,6 @@ void init_object_with_seventeen_subcalls(cls_105639fc *param_1,uint32_t param_2,
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   uint *puVar3;
   uint32_t auStack_44[4];
   

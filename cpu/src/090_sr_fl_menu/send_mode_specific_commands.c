@@ -22,7 +22,6 @@ void send_mode_specific_commands(uint32_t *param_1,uint param_2)
   int iVar2;
   int iVar3;
   void *uVar4;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iVar2 = menu_item_register(*param_1,0x1840021);

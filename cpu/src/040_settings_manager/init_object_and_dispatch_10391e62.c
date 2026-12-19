@@ -10,7 +10,6 @@ cls_105626dc * init_object_and_dispatch_10391e62(cls_105626dc *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   char cStack_9;
   
   param_1->field_0x4 = (uintptr_t)(&param_1->field_0x8);

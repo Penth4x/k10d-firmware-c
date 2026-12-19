@@ -15,7 +15,6 @@ configure_object_with_seven_params_104d6aea(uint32_t param_1,uint32_t param_2,in
   uint32_t uVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   cls_105ba0ac cStack_28;
   
   FUN_104de094((int)param_2);

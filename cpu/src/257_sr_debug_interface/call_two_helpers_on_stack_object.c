@@ -16,7 +16,6 @@
 void call_two_helpers_on_stack_object(int param_1,void *param_2)
 
 {
-  uintptr_t sp;
   cls_105a705c acStack_18 [4];
   
   cls_105a705c_new(acStack_18);

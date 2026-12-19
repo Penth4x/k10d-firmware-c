@@ -16,7 +16,6 @@ bool append_byte_to_buffer_104d5aec(int param_1,uint32_t param_2,uint8_t param_3
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

@@ -24,7 +24,6 @@ bool load_firmware_update_file_1046a2b4(void *param_1,int param_2,int param_3)
   char *pcVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   uint16_t *puVar7_h;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

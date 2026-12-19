@@ -32,7 +32,6 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
   uint8_t uVar6;
   vfn_menu_rect_t pcVar7;
   int iVar8;
-  uintptr_t sp;
   
   if (param_2 == 0xe) {
     param_1->field_0x14 = 0xe;

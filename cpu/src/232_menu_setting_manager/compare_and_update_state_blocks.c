@@ -45,7 +45,6 @@ int compare_and_update_state_blocks(int param_1,uint32_t *param_2,int param_3,in
   uint32_t *puVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   *(uint8_t *)(param_1 + 0x219) = 0;
   copy_large_struct((uint32_t *)(param_4 + 0x34),(uint32_t *)(param_3 + 0x34));
   *(uint32_t *)(param_4 + 0x18) = *(uint32_t *)(param_3 + 0x18);

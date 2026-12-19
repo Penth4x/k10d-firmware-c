@@ -20,7 +20,6 @@ uint32_t get_setting_index_by_mode_103cd49a(cls_10595af8 *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t auStack_14 [3];
   
   uVar1 = 0;

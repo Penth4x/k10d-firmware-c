@@ -24,7 +24,6 @@ void register_and_notify_menu_items(int param_1,int param_2,void *param_3)
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int aiStack_14 [3];
   int iVar5;
   

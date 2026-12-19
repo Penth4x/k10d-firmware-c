@@ -11,7 +11,6 @@ void init_object_with_eleven_handles(cls_105635ac *param_1,uint32_t param_2,void
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int *piVar3;
   uint32_t auStack_34[4];
   

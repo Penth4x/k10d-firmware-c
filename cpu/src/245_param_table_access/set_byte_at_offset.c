@@ -17,7 +17,6 @@ bool set_byte_at_offset(int param_1,uint32_t param_2,uint8_t param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

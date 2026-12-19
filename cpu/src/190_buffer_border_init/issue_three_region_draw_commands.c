@@ -23,7 +23,6 @@ void issue_three_region_draw_commands(cls_105b3e68 *param_1)
   int iVar12;
   int iVar13;
   int iVar14;
-  uintptr_t sp;
   uint16_t *puVar15_h;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

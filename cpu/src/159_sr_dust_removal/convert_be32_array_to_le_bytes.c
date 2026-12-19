@@ -35,7 +35,6 @@ int convert_be32_array_to_le_bytes(int param_1,uint32_t param_2,int param_3,int 
   int iVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   if (param_3 < 1) {
     iVar7 = 0;
   }

@@ -28,7 +28,6 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
   int iVar4;
   byte bVar5;
   int iVar6;
-  uintptr_t sp;
   uint32_t *puVar7;
   uint32_t auStack_68[1];
   uint32_t uStack_48;

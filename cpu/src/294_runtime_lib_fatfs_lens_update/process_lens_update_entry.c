@@ -12,7 +12,6 @@ int process_lens_update_entry(char *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char acStack_28[12];

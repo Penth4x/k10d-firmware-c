@@ -11,7 +11,6 @@ uint32_t process_event_with_retry_10475438(int param_1)
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_5c[1];
   struct {   /* stock S0-0x40 .. S0-0x8: 0x18-byte find header + 0x20-byte cls_105ab468 */

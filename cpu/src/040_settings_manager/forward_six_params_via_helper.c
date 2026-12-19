@@ -19,7 +19,6 @@ int forward_six_params_via_helper(void *param_1,uint32_t param_2,uint32_t param_
 
 {
   void *pvVar1;
-  uintptr_t sp;
   uint32_t *puVar2;
   uint32_t auStack_1c[2];
   

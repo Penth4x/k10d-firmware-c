@@ -35,7 +35,6 @@ void configure_metering_regions(ushort *param_1)
   int iVar14;
   int iVar15;
   int iVar16;
-  uintptr_t sp;
   uint16_t *puVar17_h;
   uint32_t auStackY_4c[2];   /* grown: written through an alias up to +8 */
   int iStack_34;

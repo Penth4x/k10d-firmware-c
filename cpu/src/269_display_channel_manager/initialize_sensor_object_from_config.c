@@ -31,7 +31,6 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
   int iVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   bool bVar10;
   uint8_t uStack_9;
   

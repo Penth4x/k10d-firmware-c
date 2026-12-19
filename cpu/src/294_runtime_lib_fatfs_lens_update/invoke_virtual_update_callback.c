@@ -19,7 +19,6 @@ void invoke_virtual_update_callback(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t auStack_18[2];
   
   copy_sysparam_record(&auStack_18[0],*(uint32_t **)(param_1 + 0x10));

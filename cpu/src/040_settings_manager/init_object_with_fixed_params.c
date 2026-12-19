@@ -22,7 +22,6 @@ void init_object_with_fixed_params(cls_10563ba4 *param_1,uint32_t param_2,void *
 
 {
   void *pvVar1;
-  uintptr_t sp;
   int *piVar2;
   uint32_t auStack_10[1];
   

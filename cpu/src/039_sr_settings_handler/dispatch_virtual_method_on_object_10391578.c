@@ -22,7 +22,6 @@ void dispatch_virtual_method_on_object_10391578(int param_1,uint32_t param_2)
   short sVar1;
   int *piVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_14 [12];
   
   update_three_field_struct((uint32_t *)(param_1 + 0x2c50),(uint32_t)(6),(uint32_t)(param_2),(uint32_t)(0));

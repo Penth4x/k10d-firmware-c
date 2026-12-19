@@ -27,7 +27,6 @@ uint32_t run_update_state_machine(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

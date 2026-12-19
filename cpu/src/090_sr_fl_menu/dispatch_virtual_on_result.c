@@ -30,7 +30,6 @@ void dispatch_virtual_on_result(int param_1,uint8_t param_2)
   } _cfg_1c;
   uint32_t *puVar1;
   int iVar2;
-  uintptr_t sp;
   _cfg_1c.uStack_14 = 0;
   _cfg_1c.uStack_10 = 0;
   _cfg_1c.uStack_c = 0;

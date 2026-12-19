@@ -20,7 +20,6 @@ void dispatch_two_word_event(uint32_t *param_1,uint32_t *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint16_t auStack_c[2];
   
   uVar1 = return_first_word_1045c514(param_2);

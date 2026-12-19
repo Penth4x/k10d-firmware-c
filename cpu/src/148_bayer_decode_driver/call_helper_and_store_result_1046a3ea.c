@@ -19,7 +19,6 @@ bool call_helper_and_store_result_1046a3ea(int param_1,void *param_2,uint32_t *p
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105ab468 cStack_28;
   
   cls_105ab468_new(&cStack_28);

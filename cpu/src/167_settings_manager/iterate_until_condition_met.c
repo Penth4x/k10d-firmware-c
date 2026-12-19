@@ -21,7 +21,6 @@ int iterate_until_condition_met(int param_1,int param_2)
 
 {
   uint uVar1;
-  uintptr_t sp;
   int auStack_10[2];
   
   auStack_10[0] = 0;

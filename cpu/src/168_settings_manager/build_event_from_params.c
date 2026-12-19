@@ -33,7 +33,6 @@ build_event_from_params(int param_1,uint16_t *param_2,uint32_t param_3,ushort *p
     uint16_t auStack_12[5];  /* +0x5e */
   } _cfg_70;
   uint32_t uVar1;
-  uintptr_t sp;
   
   alloc_and_init_0x68_struct(&_cfg_70.uStack_70);
   _cfg_70.uStack_18 = *param_2;

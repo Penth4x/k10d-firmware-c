@@ -76,7 +76,6 @@ void build_and_send_two_param_blocks_105044a6(int param_1,int *param_2,int *para
   } _cfg_84;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   _cfg_84.uStack_5c = 0;
   _cfg_84.uStack_58 = 0;
   _cfg_84.uStack_57 = 0;

@@ -22,7 +22,6 @@ uint8_t dispatch_event_via_virtual_call(int param_1)
 {
   int iVar1;
   int *piVar2;
-  uintptr_t sp;
   uint8_t auStack_e[2];
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));

@@ -23,7 +23,6 @@ void extract_and_send_four_bytes(int param_1,int param_2)
     char cStack_a;
     char cStack_9;
   } _cfg_c;
-  uintptr_t sp;
   _cfg_c.cStack_c = (char)*(uint32_t *)(*(int *)(param_1 + 8) + 0xc);
   _cfg_c.cStack_b = (char)*(uint32_t *)(*(int *)(param_1 + 8) + 4) -
              (_cfg_c.cStack_c + (char)*(uint32_t *)(*(int *)(param_1 + 8) + 0x14));

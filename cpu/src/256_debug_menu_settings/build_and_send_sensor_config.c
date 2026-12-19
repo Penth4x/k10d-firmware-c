@@ -27,7 +27,6 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   int iVar6;
   int iVar7;
   uint32_t uVar8;
-  uintptr_t sp;
   uint8_t *puVar9;
   uint16_t *puVar9_h;
   uint32_t auStack_a4[5];

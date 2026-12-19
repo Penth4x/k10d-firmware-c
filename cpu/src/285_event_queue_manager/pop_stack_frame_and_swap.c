@@ -29,7 +29,6 @@ void pop_stack_frame_and_swap(void *param_1,int param_2)
   int iVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   
   result[0] = 0xffff;
   result[1] = 0;

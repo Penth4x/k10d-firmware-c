@@ -24,7 +24,6 @@ void iterate_and_dispatch_param_records(int param_1,uint32_t param_2)
   ushort uVar3;
   ushort uVar4;
   ushort *puVar5;
-  uintptr_t sp;
   uint8_t *puVar6;
   uint16_t *puVar6_h;
   uint32_t auStack_18[2];

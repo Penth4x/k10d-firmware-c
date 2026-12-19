@@ -48,7 +48,6 @@ void configure_mode_dependent_struct(void *param_1)
   int iVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   
   bVar1 = false;
   _cfg_50.iStack_50 = 0;

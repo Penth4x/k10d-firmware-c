@@ -19,7 +19,6 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
   int iVar3;
   void *pvVar4;
   int iVar6;
-  uintptr_t sp;
   int *piVar7;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

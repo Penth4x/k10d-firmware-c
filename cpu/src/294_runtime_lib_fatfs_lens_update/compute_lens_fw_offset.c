@@ -20,7 +20,6 @@ int compute_lens_fw_offset(void *param_1,void *param_2,int *param_3,uint *param_
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   uint uStack_1c;
   
   uVar2 = *(uint *)((int)param_1 + 0x14);

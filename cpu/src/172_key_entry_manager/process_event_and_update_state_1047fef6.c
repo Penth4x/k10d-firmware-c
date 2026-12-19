@@ -14,7 +14,6 @@ bool process_event_and_update_state_1047fef6(int param_1,uint32_t param_2,void *
   bool bVar2;
   uint32_t uVar1;
   int iVar3;
-  uintptr_t sp;
   uint8_t *puVar5;
   /* stock frame offsets 0x240..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

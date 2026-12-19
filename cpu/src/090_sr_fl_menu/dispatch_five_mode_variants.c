@@ -24,7 +24,6 @@ void dispatch_five_mode_variants(int param_1,int param_2)
   uint32_t *puVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes, merged) */
     uint32_t uStack_48;  /* +0x00 */
     uint32_t auStack_44[4];  /* +0x04 */

@@ -22,7 +22,6 @@ int invoke_virtual_and_check_result(uint32_t *param_1,int *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_108 [256];
   
   fill_byte_array(auStack_108,0,0x100);

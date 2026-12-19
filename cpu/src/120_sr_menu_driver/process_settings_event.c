@@ -26,7 +26,6 @@ uint32_t process_settings_event(int param_1,int *param_2)
   bool bVar2;
   int iVar1;
   uint32_t uVar3;
-  uintptr_t sp;
   cls_105a6cfc acStack_54 [19];
   
   bVar2 = check_object_field_via_helper(*(void **)(param_1 + 0xc));

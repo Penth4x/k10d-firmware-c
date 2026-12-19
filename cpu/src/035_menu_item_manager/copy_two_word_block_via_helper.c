@@ -16,7 +16,6 @@ void copy_two_word_block_via_helper(int param_1, uint32_t param_x1)
   uint32_t ret_tmp_[3];
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t auStack_18 [3];
   
   alloc_two_word_pair_1045c3dc(auStack_18 + 1,0x100,0xc0);

@@ -24,7 +24,6 @@ void write_exposure_settings_from_object(int param_1,int param_2)
   int iVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   uint uStack_68;
   cls_105a6d8c acStack_64 [7];
   cls_105a8a1c acStack_48 [16];

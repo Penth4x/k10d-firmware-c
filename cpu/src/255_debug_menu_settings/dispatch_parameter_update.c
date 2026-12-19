@@ -24,7 +24,6 @@ void dispatch_parameter_update(int param_1,ushort *param_2,int param_3,int param
   uint32_t uVar1;
   uint32_t uVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint32_t *puVar5;
   uint8_t *puVar6;

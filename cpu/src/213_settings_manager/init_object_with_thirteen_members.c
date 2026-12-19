@@ -16,7 +16,6 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   uint32_t uVar5;
   cls_105b7588 *pcVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   int *piVar8;
   uint32_t auStack_30[1];
   

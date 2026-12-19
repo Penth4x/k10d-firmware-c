@@ -17,7 +17,6 @@
 int construct_cls_105fa778_object(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint32_t *puVar2;
   uint8_t auStack_1c [4];

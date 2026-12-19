@@ -22,7 +22,6 @@ uint32_t query_object_property_via_temp_104f15c4(int param_1)
 {
   uint uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

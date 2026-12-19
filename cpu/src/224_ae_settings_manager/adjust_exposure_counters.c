@@ -13,7 +13,6 @@ uint32_t adjust_exposure_counters(uint32_t *param_1)
   int iVar2;
   int iVar3;
   bool bVar4;
-  uintptr_t sp;
   uint32_t auStack_18 [4];
   
   iVar1 = compute_exposure_time_from_meter((uint32_t)param_1);

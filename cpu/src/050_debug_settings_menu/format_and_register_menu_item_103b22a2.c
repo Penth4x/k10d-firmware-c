@@ -23,7 +23,6 @@ void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint 
   uint32_t uVar5;
   void *pvVar6;
   char *pcVar7;
-  uintptr_t sp;
   bool bVar10;
   uint64_t uVar11;
   byte abStack_f [7];

@@ -12,7 +12,6 @@ int get_lens_fw_update_offset(uint32_t param_1,int *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_10;
   
   iVar1 = check_lens_fw_id_in_list(param_1,&iStack_10);

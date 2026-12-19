@@ -24,7 +24,6 @@ uint32_t invoke_virtual_slot_3_on_children_104852d2(cls_105ab92c *param_1)
   int iVar3;
   uint32_t uVar4;
   int iVar5;
-  uintptr_t sp;
   bool bVar6;
   uint8_t uStack_9;
   

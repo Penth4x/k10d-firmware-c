@@ -19,7 +19,6 @@ int init_buffer_with_0xe5_padding(void *param_1,void *param_2)
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   uint8_t local_2b4 [672];
   uint uStack_14;
   

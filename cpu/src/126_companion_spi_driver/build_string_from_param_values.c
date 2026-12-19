@@ -38,7 +38,6 @@ uint32_t build_string_from_param_values(cls_105a0bec *param_1)
   void *pvVar1;
   void *puVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   initialize_48_byte_struct(&_cfg_38.uStack_38);
   _cfg_38.uStack_38 = read_table_entry_field(pvVar1,0x37);

@@ -24,7 +24,6 @@ int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   iVar4 = 0;

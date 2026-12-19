@@ -30,7 +30,6 @@ int process_buffered_items(void *param_1,int *param_2,int *param_3)
   uint uVar5;
   int iVar6;
   uint uVar7;
-  uintptr_t sp;
   int *piVar8;
   uint32_t auStack_134[1];
   char acStack_114 [256];

@@ -20,7 +20,6 @@ uint32_t check_division_result_within_limit(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint auStack_14[2];

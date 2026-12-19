@@ -170,7 +170,6 @@ void populate_and_send_four_property_structs(void *param_1)
   uint8_t uVar2;
   uint32_t uVar3;
   int iVar4;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past auStack_30 */
     uint16_t auStack_30[8];
     uint32_t uStack_20;

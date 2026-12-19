@@ -28,7 +28,6 @@ void compute_and_send_two_point_offsets_1037aecc(cls_10558990 *obj)
   int iVar6;
   uint32_t second_word;
   int copy_idx;
-  uintptr_t sp;
   int vtbl_off_0x18;
   uint8_t scratch [8];
   uint32_t buf_a [2];

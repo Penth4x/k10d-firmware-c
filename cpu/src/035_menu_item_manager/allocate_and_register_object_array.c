@@ -54,7 +54,6 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   void *pvVar33;
   void *reg_height;
   int iVar35;
-  uintptr_t sp;
   void *item_18;
   uint8_t copy_buf [8];
   uint32_t vtbl_out [2];

@@ -24,9 +24,7 @@ void parse_usb_sysparam_record(void *param_1,int *param_2,int param_3)
   uint uVar2;
   void *pvVar3;
   int iVar4;
-  uintptr_t sp;
   uint32_t local_24 [6];
-  int iVar5;
   
   local_24[0] = 0;
   local_24[1] = 0;

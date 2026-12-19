@@ -24,7 +24,6 @@ int send_sd_acmd_after_app_cmd(void *param_1)
   uint32_t *puVar2;
   short sVar3;
   int iVar4;
-  uintptr_t sp;
   uint8_t auStack_49 [65];
   
   iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));

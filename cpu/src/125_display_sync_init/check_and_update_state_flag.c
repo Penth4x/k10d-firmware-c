@@ -24,7 +24,6 @@ int check_and_update_state_flag(uint32_t param_1,int param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

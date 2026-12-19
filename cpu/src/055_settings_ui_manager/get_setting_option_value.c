@@ -33,7 +33,6 @@ uint32_t get_setting_option_value(cls_105950ac *param_1,int param_2)
   int iVar2;
   uint uVar3;
   signed char cVar4;
-  uintptr_t sp;
   
   uVar1 = 0;
   if (param_2 == 0x107003f) {

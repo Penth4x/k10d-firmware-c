@@ -32,7 +32,6 @@ void send_three_mmio_blocks_10504ad2(int param_1,int param_2,uint16_t param_3,ui
   } _cfg_1c;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   _cfg_1c.uStack_12 = 0;
   _cfg_1c.uStack_10 = 0;
   _cfg_1c.uStack_18 = *(uint16_t *)(param_2 + 0x10);

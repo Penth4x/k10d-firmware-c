@@ -33,7 +33,6 @@ void * app_obj_factory(int *desc,void *type_tag,void *arg_c,void *arg_d)
   void *tmp_c;
   int *obj_fields_plus1;
   int off2;
-  uintptr_t sp_unused;
   int *local_base;
   int sub_ret;                     /* stock returns a plain int (r4); the
                                      64-bit type was a decompiler artifact */

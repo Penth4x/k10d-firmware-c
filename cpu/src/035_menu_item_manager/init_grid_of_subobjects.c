@@ -23,7 +23,6 @@
 void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   int iVar1;
   int iVar2;
   void *pvVar3;
@@ -46,7 +45,6 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   uint8_t *puVar20;
   int iVar21;
   int iVar22;
-  uintptr_t sp;
   /* stock frame offsets 0x11c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_11c;

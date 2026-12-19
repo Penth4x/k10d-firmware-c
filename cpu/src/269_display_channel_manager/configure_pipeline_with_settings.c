@@ -73,7 +73,6 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
   uint16_t uVar11;
   uint uVar12;
   int iVar13;
-  uintptr_t sp;
   int *piVar14;
   uint32_t auStack_e4[1];
   piVar14 = (int *)auStack_e4;

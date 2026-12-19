@@ -25,7 +25,6 @@ void register_menu_item_and_update_ev(cls_10597d1c *param_1,int param_2)
   uint16_t uVar3;
   vfn_menu_rect_t pcVar4;
   int iVar5;
-  uintptr_t sp;
   
   param_1->field_0x18 = param_2;
   if (param_2 == 0x18f0011) {

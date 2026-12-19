@@ -37,7 +37,6 @@ void process_sensor_readout_request_104cc5aa(int param_1)
   uint32_t uVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   uint8_t *puVar9;
   int *piVar10;
   uint8_t auStack_4d4 [12];

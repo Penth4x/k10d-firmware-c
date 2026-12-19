@@ -25,7 +25,6 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
   uint uVar1;
   uint32_t uVar2;
   int iVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint8_t auStack_70 [8];
   uint8_t auStack_3a[2];

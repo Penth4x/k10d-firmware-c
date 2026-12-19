@@ -33,7 +33,6 @@ void read_two_values_and_store_1039244a(int param_1,int param_2)
   uint32_t *puVar2;
   int iVar3;
   uint32_t *puVar4;
-  uintptr_t sp;
   
   if (param_2 == 0) {
     _cfg_30.uStack_30 = uRam8001a0a0;

@@ -16,7 +16,6 @@ void init_buffer_struct_with_offsets(int param_1,uint32_t *param_2)
   uint uVar5;
   uint32_t uVar6;
   int iVar7;
-  uintptr_t sp;
   cls_1059e05c cStack_c;
   
   *(uint32_t *)(param_1 + 0xf4) = *param_2;

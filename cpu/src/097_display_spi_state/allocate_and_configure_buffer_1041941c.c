@@ -23,7 +23,6 @@ void allocate_and_configure_buffer_1041941c(int param_1)
   int iVar3;
   uint32_t uVar4;
   void *pvVar5;
-  uintptr_t sp;
   uint *puVar6;
   uint32_t auStack_14[1];
   

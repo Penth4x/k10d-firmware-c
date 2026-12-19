@@ -34,7 +34,6 @@ int write_exposure_settings_block(int param_1,int *param_2)
   uint uVar11;
   void *puVar12;
   int iVar13;
-  uintptr_t sp;
   int *piVar14;
   uint8_t local_78 [12];
   int iStack_54;

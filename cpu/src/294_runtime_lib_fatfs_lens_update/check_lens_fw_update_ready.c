@@ -14,7 +14,6 @@ int check_lens_fw_update_ready(uint32_t param_1)
   uint16_t uVar1;
   int iVar2;
   int *piVar3;
-  uintptr_t sp;
   uint32_t *puStack_18;
   
   iVar2 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&puStack_18));

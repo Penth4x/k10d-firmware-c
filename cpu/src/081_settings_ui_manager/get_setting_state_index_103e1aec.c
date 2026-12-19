@@ -27,7 +27,6 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
   uint32_t uVar2 = 0;
   uint uVar3;
   signed char cVar4;
-  uintptr_t sp;
   
   if (param_2 == 0x1820033) {
     if (param_1->field_0x21 == ',') {

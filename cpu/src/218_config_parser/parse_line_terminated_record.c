@@ -29,7 +29,6 @@ uint32_t parse_line_terminated_record(int param_1,void *param_2,uint *param_3,ui
   int iVar3;
   int iVar4;
   uint uVar5;
-  uintptr_t sp;
   
   *param_3 = *(uint *)(param_1 + 0x1e0);
   iVar4 = (uintptr_t)(find_common_string_prefix(param_2,&DAT_105b8910/*ROM*/));

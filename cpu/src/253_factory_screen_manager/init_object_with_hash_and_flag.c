@@ -22,7 +22,6 @@ void init_object_with_hash_and_flag(void *param_1,int param_2)
   int iVar1;
   uint32_t uVar2;
   uint64_t d1, d2;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iVar1 = return_first_word_1045c514((uint32_t *)((int)param_1 + 0x40));

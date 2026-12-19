@@ -24,7 +24,6 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
   int iVar3;
   uint32_t uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_28[8];

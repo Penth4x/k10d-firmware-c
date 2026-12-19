@@ -15,7 +15,6 @@ uint32_t * cls_105aa5ec_new(uint32_t *param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   if ((param_1 != (uint32_t *)0x0) ||

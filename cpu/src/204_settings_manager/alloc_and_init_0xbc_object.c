@@ -13,7 +13,6 @@
 int alloc_and_init_0xbc_object(void *param_1)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
   uint8_t auStack_18 [16];

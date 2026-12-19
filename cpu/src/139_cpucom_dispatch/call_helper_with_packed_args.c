@@ -26,7 +26,6 @@ int call_helper_with_packed_args(int *param_1,uint32_t param_2,uint32_t param_3,
     uint8_t uStack_9;
   } _cfg_e;
   int iVar1;
-  uintptr_t sp;
   _cfg_e.uStack_e = (uint8_t)((uint)param_2 >> 8);
   _cfg_e.uStack_d = (uint8_t)param_2;
   _cfg_e.uStack_9 = (uint8_t)param_4;

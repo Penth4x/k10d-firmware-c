@@ -21,7 +21,6 @@ uint32_t parse_and_mask_hex_string(int param_1,char *param_2,uint32_t param_3,vo
   byte bVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

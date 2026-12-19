@@ -20,7 +20,6 @@ uint32_t init_buffer_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,
 
 {
   uint32_t *puVar1;
-  uintptr_t sp;
   uint32_t *puVar2;
   uint32_t auStack_20[2];
   

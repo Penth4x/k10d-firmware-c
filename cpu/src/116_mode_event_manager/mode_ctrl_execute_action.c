@@ -18,7 +18,6 @@ int mode_ctrl_execute_action(int param_1,int param_2,int param_3,uint8_t param_4
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_48;
   struct {   /* stock frame layout: SP-0x3c .. SP-0x8 (0x34 bytes) */
     cls_1059f170 cStack_3c;  /* +0x00 */

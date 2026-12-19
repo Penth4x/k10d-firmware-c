@@ -22,7 +22,6 @@ void call_helper_four_times_rotating_params(void *param_1,int param_2,int param_
 
 {
   uint32_t stk_frame[11];   /* frame slots Ghidra left untyped (stack0xffffffd4..) */
-  uintptr_t sp;
   int *piVar1;
   
   piVar1 = (int *)((uint8_t *)stk_frame + 0x0);

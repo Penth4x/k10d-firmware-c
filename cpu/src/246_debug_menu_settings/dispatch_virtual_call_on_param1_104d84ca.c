@@ -24,7 +24,6 @@ uint32_t dispatch_virtual_call_on_param1_104d84ca(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   cls_105bb0b8_new(&cStack_28);

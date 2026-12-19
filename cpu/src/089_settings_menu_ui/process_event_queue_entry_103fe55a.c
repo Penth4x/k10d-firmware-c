@@ -25,7 +25,6 @@ void process_event_queue_entry_103fe55a(uint32_t *param_1,uint32_t *param_2)
   uint uVar2;
   bool bVar3;
   byte *pbVar4;
-  uintptr_t sp;
   uint32_t auStack_24 [7];
   
   iVar1 = count_string_bytes((char *)*param_2);

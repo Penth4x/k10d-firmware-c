@@ -20,7 +20,6 @@ uint32_t execute_power_off_sequence_10432a9c(void *param_1,int param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x3c .. SP-0x8 (0x34 bytes) */
     cls_1059f170 cStack_3c;  /* +0x00 */
     cls_1059f170 cStack_28;  /* +0x14 */

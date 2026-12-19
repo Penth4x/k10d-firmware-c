@@ -22,7 +22,6 @@ void store_sysparam_entry(void *param_1,int param_2,int param_3,uint param_4)
   uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   
   iVar1 = *(int *)(param_2 + 4);
   stk_frame[4] = iVar1;   /* stock result pair at fp-8: {*(param_2+4), 0xd} */

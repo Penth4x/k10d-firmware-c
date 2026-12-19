@@ -23,7 +23,6 @@ int process_buffer_with_status_check(char *param_1,void *param_2)
   void *pvVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   /* stock frame offsets 0x5c..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

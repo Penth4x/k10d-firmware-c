@@ -24,7 +24,6 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   uint uVar4;
   uint32_t uVar5;
   int iVar6;
-  uintptr_t sp;
   int *piVar7;
   uint8_t local_6c [12];
   int iStack_50;

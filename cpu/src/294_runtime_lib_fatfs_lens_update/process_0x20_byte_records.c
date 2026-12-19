@@ -33,7 +33,6 @@ int process_0x20_byte_records(void *param_1,uint param_2,uint *param_3)
   uint uVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   int *piVar6;
   uint32_t auStack_2ec[2];
   byte abStack_2e4 [672];

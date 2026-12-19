@@ -13,7 +13,6 @@ uint32_t map_key_code_to_event_id(void *param_1,uint param_2)
   uint uVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   uint32_t auStack_24 [7];
   
   auStack_24[0] = 0x101005f;

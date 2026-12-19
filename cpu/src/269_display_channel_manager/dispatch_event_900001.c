@@ -104,7 +104,6 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
   int *piVar6;
   uint32_t *puVar7;
   int iVar8;
-  uintptr_t sp;
   if (param_2 != (int *)0x0) {
     if (param_2[2] == 0x900001) {
       pvVar3 = (void *)get_or_init_singleton_object_1051d40e();

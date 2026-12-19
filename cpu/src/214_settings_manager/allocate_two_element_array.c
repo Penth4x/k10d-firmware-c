@@ -22,7 +22,6 @@ int allocate_two_element_array(void *param_1,ushort param_2,int param_3,int para
   uint32_t uVar2;
   uint uVar3;
   int iVar4;
-  uintptr_t sp;
   ushort auStack_c [2];
   
   iVar1 = heap_alloc_2(8);

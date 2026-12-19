@@ -25,7 +25,6 @@ int allocate_2d_buffer_block(int param_1,int param_2,void *param_3,int param_4,i
   void *pvVar4;
   void *pvVar5;
   void *pvVar6;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   pvVar6 = (void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff);

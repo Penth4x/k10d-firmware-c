@@ -20,7 +20,6 @@ void init_two_sram_objects(void)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint32_t *puVar2;
   uint32_t auStack_8[1];
   

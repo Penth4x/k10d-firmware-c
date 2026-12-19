@@ -52,7 +52,6 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
   int *piVar8;
   int *piVar9;
   int *piVar10;
-  uintptr_t sp;
   int *piVar11;
   uint32_t auStack_58[1];   /* grown: written through an alias up to +4 */
   piVar11 = (int *)auStack_58;

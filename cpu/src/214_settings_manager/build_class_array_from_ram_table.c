@@ -27,7 +27,6 @@ uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int par
   int iVar7;
   uint uVar8;
   uint uVar9;
-  uintptr_t sp;
   uint8_t *puVar10;
   
   puVar10 = ((uint8_t *)stk_frame + 0x0);

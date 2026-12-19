@@ -41,7 +41,6 @@ void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t para
   cls_1062190c *pcVar16;
   cls_10621c08 *pcVar17;
   cls_105c23c4 *pcVar18;
-  uintptr_t sp;
   uint32_t *puVar19;
   uint32_t auStack_2c[2];
   

@@ -27,7 +27,6 @@ int send_sensor_data_via_cpucom(int *param_1,void *param_2,uint *param_3,int par
   void *pvVar6;
   int iVar7;
   char cVar8;
-  uintptr_t sp;
   int iStack_3c;
   uint uStack_34;
   uint uStack_30;

@@ -19,7 +19,6 @@ cls_105b9400 * cls_105b9400_new(cls_105b9400 *param_1)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint8_t *puVar5;
   uint8_t auStack_24 [16];

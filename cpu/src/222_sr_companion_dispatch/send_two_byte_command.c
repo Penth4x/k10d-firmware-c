@@ -23,7 +23,6 @@ int send_two_byte_command(int param_1,uint32_t param_2)
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));

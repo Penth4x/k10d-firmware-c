@@ -14,7 +14,6 @@ void dispatch_three_virtual_calls_10494a7a(cls_105b989c *param_1,uint32_t param_
   void *uVar2;
   void *puVar3;
   int iVar4;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   (((vtbl_entry*)(param_1->field_0xc))[31].fn)

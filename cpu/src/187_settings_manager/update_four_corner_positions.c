@@ -25,7 +25,6 @@ void update_four_corner_positions(cls_105b3cfc *param_1)
   ushort uVar3;
   ushort uVar4;
   ushort uVar5;
-  uintptr_t sp;
   uint16_t *puVar6_h;
   uint32_t auStackY_c[1];   /* grown: written through an alias up to +4 */
   

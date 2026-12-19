@@ -17,7 +17,6 @@ int calculate_lens_fw_transfer_bounds(int param_1,int *param_2,uint32_t *param_3
   void *pvVar4;
   void *pvVar5;
   int iVar6;
-  uintptr_t sp;
   int iStack_24;
   uint uStack_20;
   

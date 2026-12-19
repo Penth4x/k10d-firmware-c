@@ -20,7 +20,6 @@
 void check_and_update_pair_fields_103739d4(void *param_1)
 
 {
-  uintptr_t sp;
   int iStack_c;
   
   if (((*(char *)((int)param_1 + 0x1f) != '\0') && (*(short *)((int)param_1 + 0x30) != 0)) &&

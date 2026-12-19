@@ -24,7 +24,6 @@ void reset_object_and_dispatch_event(cls_10596f7c *param_1,uint16_t param_2)
 {
   int iVar1;
   int *piVar2;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

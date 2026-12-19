@@ -20,7 +20,6 @@ bool check_object_property_e(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);

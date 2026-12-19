@@ -22,7 +22,6 @@ uint32_t init_object_with_three_pools(cls_105d51fc *param_1)
   void *pvVar1;
   void *pvVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   wait_flg_obj(&param_1->field_0x328,0);

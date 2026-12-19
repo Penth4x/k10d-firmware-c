@@ -26,7 +26,6 @@ uint32_t retry_operation_until_state_matches(void *param_1,uint8_t *param_2,uint
   uint32_t uVar2;
   uint32_t uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   int *piVar5;
   /* stock frame offsets 0x30..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

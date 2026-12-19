@@ -19,7 +19,6 @@ void text_widget_layout(int param_1,ushort *param_2)
   uint32_t uVar6;
   uint32_t *puVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_4c;

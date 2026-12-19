@@ -10,7 +10,6 @@ uint32_t dispatch_object_query_by_type(cls_105626dc *param_1,int *param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   param_1->field_0x2c = (uint32_t)(param_1);

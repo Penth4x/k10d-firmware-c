@@ -25,7 +25,6 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
   byte bVar4;
   uint uVar5;
   uint32_t uVar6;
-  uintptr_t sp;
   cls_105a6abc acStack_c4 [5];
   cls_105a6d44 acStack_b0 [5];
   cls_105a6dd4 acStack_9c [5];

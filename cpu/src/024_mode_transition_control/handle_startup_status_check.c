@@ -12,7 +12,6 @@ uint32_t handle_startup_status_check(void *param_1)
   int iVar1;
   uint32_t uVar2;
   uint32_t bit;
-  uintptr_t sp;
   uint8_t *puVar3;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

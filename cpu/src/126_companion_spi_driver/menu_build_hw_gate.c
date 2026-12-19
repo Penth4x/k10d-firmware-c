@@ -22,7 +22,6 @@ uint32_t menu_build_hw_gate(void *param_1)
   int iVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   ushort uStack_a;
   
   uVar2 = 0;

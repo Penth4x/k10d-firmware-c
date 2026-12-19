@@ -20,7 +20,6 @@ void call_render_callback_with_lock(int param_1,uint32_t param_2,uint32_t param_
                  uint32_t param_5)
 
 {
-  uintptr_t sp;
   uint32_t *puVar1;
   uint32_t auStack_20[1];
   

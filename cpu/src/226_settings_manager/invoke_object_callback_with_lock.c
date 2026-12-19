@@ -27,7 +27,6 @@ bool invoke_object_callback_with_lock(int param_1,uint32_t param_2,uint32_t para
   uint32_t *puVar4;
   int iVar5;
   code *pcVar6;
-  uintptr_t sp;
   uint32_t *puVar7;
   uint8_t local_18 [4];
   

@@ -15,7 +15,6 @@ uint32_t search_string_in_object_list(int param_1,char *param_2)
   int iVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   int iStack_118;
   uint8_t auStack_108 [256];
   

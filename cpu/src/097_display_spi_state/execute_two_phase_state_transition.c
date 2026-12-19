@@ -28,7 +28,6 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   void *pvVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   uint8_t *puVar9;
   /* stock frame offsets 0x44..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

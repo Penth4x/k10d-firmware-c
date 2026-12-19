@@ -19,7 +19,6 @@ uint32_t get_setting_index_by_id_103ccdb2(cls_10595a64 *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   uVar1 = 0;

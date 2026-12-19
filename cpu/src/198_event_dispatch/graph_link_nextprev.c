@@ -18,7 +18,6 @@ void graph_link_nextprev(int param_1,int param_2,int param_3,void *param_4)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piStack_c;
   
   if (param_2 == param_1) {

@@ -23,7 +23,6 @@ uint run_memory_write_tests(int param_1)
   void *puVar10;
   void *pvVar11;
   uint uVar12;
-  uintptr_t sp;
   uint8_t *puVar13;
   uint16_t *puVar13_h;
   uint32_t auStack_3c[3];

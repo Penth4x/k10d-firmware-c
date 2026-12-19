@@ -51,7 +51,6 @@ void allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uint32_t
   void *pvVar3;
   void *pvVar4;
   uint32_t *puVar5;
-  uintptr_t sp;
   uint16_t auStack_6e[9];
   uVar1 = *(ushort *)(param_2 + 0x10);
   uVar2 = *(ushort *)(param_2 + 0x12);

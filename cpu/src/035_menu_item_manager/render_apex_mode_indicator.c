@@ -25,7 +25,6 @@ void render_apex_mode_indicator(int param_1,int param_2)
   int iVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x38 .. SP-0x8 (0x30 bytes, merged) */
     uint32_t uStack_38;  /* +0x00 */
     uint32_t auStack_34[4];  /* +0x04 */

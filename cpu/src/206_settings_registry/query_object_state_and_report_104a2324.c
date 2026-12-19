@@ -12,7 +12,6 @@ void query_object_state_and_report_104a2324(int param_1,int param_2)
   uint32_t uVar1;
   uint16_t uVar2;
   int iVar3;
-  uintptr_t sp;
   int aiStack_10 [2];
   
   iVar3 = **(int **)(param_1 + 0xc);

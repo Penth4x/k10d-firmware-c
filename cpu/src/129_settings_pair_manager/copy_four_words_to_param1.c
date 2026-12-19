@@ -10,7 +10,6 @@ void copy_four_words_to_param1(int param_1,uint32_t param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_18 [16];
   int iVar2;
   

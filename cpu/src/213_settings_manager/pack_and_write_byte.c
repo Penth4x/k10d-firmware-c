@@ -16,7 +16,6 @@
 void pack_and_write_byte(int param_1,char param_2,byte param_3)
 
 {
-  uintptr_t sp;
   byte bStack_9;
   
   bStack_9 = param_2 << 5 | param_3 & 0x1f;

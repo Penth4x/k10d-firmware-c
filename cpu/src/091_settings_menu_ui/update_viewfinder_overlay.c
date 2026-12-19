@@ -25,7 +25,6 @@ void update_viewfinder_overlay(void *param_1)
   void *uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iVar5 = **(int **)((int)param_1 + 0x2c);

@@ -27,7 +27,6 @@ uint32_t compute_min_of_four_values(uint32_t *param_1,uint32_t *param_2,uint32_t
   uint32_t *puVar5;
   int iVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   int *piVar8;
   uint32_t auStack_2c[1];
   

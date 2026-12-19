@@ -10,7 +10,6 @@ uint8_t query_object_property_25(int param_1)
 
 {
   uint8_t uVar1;
-  uintptr_t sp;
   cls_105a705c acStack_18 [4];
   
   cls_105a705c_new(acStack_18);

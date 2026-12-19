@@ -24,7 +24,6 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
   uint uVar2;
   uint32_t *puVar3;
   int tbl_len;
-  uintptr_t sp;
   uint32_t auStack_28[8];
   
   iVar1 = menu_item_register((int)param_1->field_0x0,0x185000b);

@@ -20,7 +20,6 @@ int read_byte_via_helper(char *param_1,uint8_t *param_2)
 {
   int iVar1;
   int extraout_r4;
-  uintptr_t sp;
   /* stock frame offsets 0x224..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_224[525];

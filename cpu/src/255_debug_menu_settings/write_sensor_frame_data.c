@@ -24,7 +24,6 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
   int iVar5;
   short *psVar6;
   int iVar7;
-  uintptr_t sp;
   FUN_1044e7ee((uint32_t)(param_1->field_0x8), (int)(1));
   iVar4 = param_2 * 2;
   FUN_1044e838((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 0x20) + iVar4)));

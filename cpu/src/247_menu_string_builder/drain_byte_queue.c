@@ -21,7 +21,6 @@ void drain_byte_queue(int *param_1)
   uint uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   if ((*param_1 != 0) && (param_1[1] != 0)) {

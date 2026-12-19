@@ -21,7 +21,6 @@ int query_status_and_return_code(void *param_1,uint32_t *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   *param_2 = 0;

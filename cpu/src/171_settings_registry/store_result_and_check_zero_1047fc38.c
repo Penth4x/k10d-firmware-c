@@ -10,7 +10,6 @@ bool store_result_and_check_zero_1047fc38(int param_1,uint32_t param_2,uint32_t 
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

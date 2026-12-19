@@ -40,7 +40,6 @@ void update_pair_object_state(void *param_1)
   uint32_t *puVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   
   iVar3 = (int)param_1 + 8;
   iVar4 = menu_item_register(iVar3,0x2080016);

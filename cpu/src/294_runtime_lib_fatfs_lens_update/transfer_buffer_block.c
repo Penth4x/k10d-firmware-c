@@ -14,7 +14,6 @@ int transfer_buffer_block(void *param_1,uint param_2,uint param_3,uint *param_4,
   uint uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   /* stock frame offsets 0x34..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint uStack_34;

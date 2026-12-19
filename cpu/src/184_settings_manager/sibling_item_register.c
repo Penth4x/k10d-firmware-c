@@ -25,7 +25,6 @@ int * sibling_item_register(int *param_1,uint32_t param_2,uint32_t param_3,void 
   char cVar4;
   void *pvVar3;
   int iVar5;
-  uintptr_t sp;
   uint8_t *puVar6;
   uint16_t *puVar6_h;
   /* stock frame offsets 0x8c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

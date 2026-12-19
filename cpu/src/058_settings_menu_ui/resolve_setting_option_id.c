@@ -22,7 +22,6 @@ uint32_t resolve_setting_option_id(cls_10595788 *param_1,int param_2)
   uint32_t uVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   uint32_t auStack_28 [8];
   
   uVar2 = 0;

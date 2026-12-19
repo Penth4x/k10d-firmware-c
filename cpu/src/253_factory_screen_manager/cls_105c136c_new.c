@@ -29,7 +29,6 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
   int *piVar11;
   int iVar12;
   int iVar13;
-  uintptr_t sp;
   /* stock frame offsets 0x34..0x8: contiguous 44-byte region (uVar3 = apcStack_34+7 writes 8B across auStack_18+uStack_14) */
   struct {
     cls_105b4bbc* apcStack_34[5];  /* -0x34 .. -0x20 */

@@ -39,7 +39,6 @@ int transfer_data_blocks_with_retry(void *param_1,int param_2,int param_3,uint32
   uint uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   uint32_t auStack_58[1];
   uint auStack_54 [3];

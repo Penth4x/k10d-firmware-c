@@ -24,7 +24,6 @@ int send_three_byte_command(int *param_1,uint8_t param_2,uint32_t param_3)
     uint8_t uStack_9;
   } _cfg_b;
   int iVar1;
-  uintptr_t sp;
   _cfg_b.uStack_a = (uint8_t)((uint)param_3 >> 8);
   _cfg_b.uStack_9 = (uint8_t)param_3;
   _cfg_b.uStack_b = param_2;

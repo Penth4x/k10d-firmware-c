@@ -33,7 +33,6 @@ void send_two_param_updates(int param_1,int *param_2,uint16_t param_3,uint16_t p
     uint32_t uStack_c;
   } _cfg_1c;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_1c.uStack_1c = 0;
   _cfg_1c.uStack_16 = 0;
   _cfg_1c.uStack_12 = 0;

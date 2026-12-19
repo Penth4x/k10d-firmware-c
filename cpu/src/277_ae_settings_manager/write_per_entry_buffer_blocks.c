@@ -22,7 +22,6 @@ void write_per_entry_buffer_blocks(int param_1,int param_2)
   uint32_t stk_frame[5];   /* frame slots Ghidra left untyped (stack0xffffffec..) */
   void *pvVar1;
   void *pvVar2;
-  uintptr_t sp;
   int *piVar3;
   
   piVar3 = (int *)((uint8_t *)stk_frame + 0x0);

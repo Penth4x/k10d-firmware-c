@@ -11,7 +11,6 @@ uint32_t call_and_store_result_104804e2(int param_1,uint32_t param_2,int param_3
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

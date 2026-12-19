@@ -23,7 +23,6 @@ void init_object_with_setting_check(cls_1059639c *param_1,uint16_t param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t *puVar2;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

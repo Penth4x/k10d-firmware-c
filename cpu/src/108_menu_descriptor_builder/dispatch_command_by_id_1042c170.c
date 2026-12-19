@@ -45,7 +45,6 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
   uint32_t uVar13;
   int iVar14;
   uint32_t uVar15;
-  uintptr_t sp;
   uint8_t *puVar16;
   uint8_t auStack_138 [4];
   int iStack_10c;

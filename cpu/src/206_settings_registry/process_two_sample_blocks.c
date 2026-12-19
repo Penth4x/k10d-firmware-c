@@ -23,7 +23,6 @@ void process_two_sample_blocks(uint32_t param_1,int param_2)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   int iStack_40;
   int iStack_3c;
   uint8_t auStack_30 [40];

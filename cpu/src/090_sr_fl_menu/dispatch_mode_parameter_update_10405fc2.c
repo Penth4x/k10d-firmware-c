@@ -25,7 +25,6 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
   int iVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x58 .. SP-0x8 (0x50 bytes, merged) */
     uint32_t uStack_58;  /* +0x00 */
     uint32_t auStack_54[4];  /* +0x04 */

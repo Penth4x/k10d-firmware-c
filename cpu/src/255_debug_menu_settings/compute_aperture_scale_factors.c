@@ -72,7 +72,6 @@ void compute_aperture_scale_factors(int param_1,ushort *param_2,int param_3,int 
   ushort *puVar4;
   uint uVar5;
   short *psVar6;
-  uintptr_t sp;
   int *piVar7;
   uint32_t auStack_c8[2];
   

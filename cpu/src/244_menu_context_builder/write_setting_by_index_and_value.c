@@ -22,7 +22,6 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

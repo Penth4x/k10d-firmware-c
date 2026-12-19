@@ -28,7 +28,6 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
   byte bVar6;
   uint32_t uVar5;
   int iVar7;
-  uintptr_t sp;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_14[2];

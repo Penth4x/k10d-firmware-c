@@ -21,7 +21,6 @@ uint32_t compute_and_set_setting_value(int param_1,int param_2,uint param_3)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t uStack_28;
   cls_105a6d8c acStack_24 [7];
   

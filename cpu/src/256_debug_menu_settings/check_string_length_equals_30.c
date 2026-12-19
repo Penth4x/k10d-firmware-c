@@ -19,7 +19,6 @@ bool check_string_length_equals_30(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a705c acStack_18 [4];
   
   cls_105a705c_new(acStack_18);

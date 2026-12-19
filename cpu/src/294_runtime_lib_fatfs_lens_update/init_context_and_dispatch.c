@@ -21,7 +21,6 @@ int init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,int p
 {
   uint32_t *puVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   int iStack_c;
   
   if (((param_2 == (uint32_t *)0x0) || (param_3 == (int *)0x0)) || (param_4 == 0)) {

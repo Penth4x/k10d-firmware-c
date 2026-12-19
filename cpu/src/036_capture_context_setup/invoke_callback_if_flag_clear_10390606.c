@@ -22,7 +22,6 @@ void invoke_callback_if_flag_clear_10390606(cls_1055a304 *param_1,uint32_t param
   short sVar1;
   int *piVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_14 [12];
   
   if (param_1->field_0x80 == '\0') {

@@ -11,7 +11,6 @@ bool invoke_object_method_chain(int param_1,uint32_t *param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

@@ -14,7 +14,6 @@ uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint para
   int iVar3;
   uint32_t uVar4;
   int iVar5;
-  uintptr_t sp;
   int iStack_34;
   cls_105a6d8c acStack_24 [7];
   

@@ -17,7 +17,6 @@
 void call_helper_with_zeroed_stack_arg(int param_1)
 
 {
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

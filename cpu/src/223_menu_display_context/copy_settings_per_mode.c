@@ -22,7 +22,6 @@ void copy_settings_per_mode(uint32_t param_1,int param_2)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   uint8_t local_48 [4];
   int iStack_34;

@@ -19,7 +19,6 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
   int iVar3;
   void *pvVar4;
   ushort uVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x2cc..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_2cc;

@@ -37,7 +37,6 @@ void register_event_handler_104f80dc(int param_1,void *param_2,uint32_t param_3,
     uint32_t uStack_c;
   } _cfg_24;
   uint32_t *puVar1;
-  uintptr_t sp;
   puVar1 = (uint32_t *)(param_1 + 0x38);
   _cfg_24.uStack_14 = 0;
   _cfg_24.uStack_12 = 0;

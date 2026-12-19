@@ -23,7 +23,6 @@ void format_and_render_menu_item_103b1afc(void *param_1)
   int iVar3;
   char *pcVar4;
   ushort *puVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

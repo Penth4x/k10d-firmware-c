@@ -24,7 +24,6 @@ uint read_virtual_property_field(int *param_1,int param_2)
   int iVar2;
   int iVar3;
   uint8_t uVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint8_t *puVar6;
   uint8_t auStack_20 [4];

@@ -25,7 +25,6 @@ uint8_t configure_and_dispatch_event(int param_1,uint16_t *param_2,uint32_t para
   uint8_t uVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   cls_105ab468 cStack_28;
   
   uVar1 = 0;

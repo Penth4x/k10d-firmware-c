@@ -16,7 +16,6 @@
 void call_two_helpers_with_param_1045bb2c(uint32_t *param_1)
 
 {
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = *param_1;

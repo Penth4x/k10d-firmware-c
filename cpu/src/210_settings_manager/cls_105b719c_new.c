@@ -18,7 +18,6 @@ cls_105b719c * cls_105b719c_new(cls_105b719c *param_1,int param_2)
   void *pvVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint *puVar6;
   uint8_t auStack_14 [4];

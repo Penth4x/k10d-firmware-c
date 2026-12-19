@@ -20,7 +20,6 @@ int serialize_variable_length_record(void *param_1)
   int iVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint16_t uStack_a;
   
   copy_bytes_if_flag_set(*(int *)((int)param_1 + 0xc),(void *)0x80010a00/*SDRAM*/,2,0xc);

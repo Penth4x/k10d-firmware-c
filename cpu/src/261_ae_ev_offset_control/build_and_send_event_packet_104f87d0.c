@@ -65,7 +65,6 @@ void build_and_send_event_packet_104f87d0(int param_1,int param_2,void *param_3)
     uint32_t uStack_c;
   } _cfg_74;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_74.uStack_64 = 0;
   _cfg_74.uStack_54 = 0;
   _cfg_74.uStack_28 = 0;

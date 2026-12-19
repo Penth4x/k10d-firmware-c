@@ -18,7 +18,6 @@ void compute_and_store_ratio_value(int param_1,int param_2)
 
 {
   uint16_t uVar1;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   query_exposure_compensation(param_1,(int *)&auStack_10[0]);

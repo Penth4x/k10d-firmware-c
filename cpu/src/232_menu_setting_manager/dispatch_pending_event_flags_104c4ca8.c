@@ -12,7 +12,6 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
 
 {
   uint32_t *puVar1;
-  uintptr_t sp;
   uint uStack_c;
   
   do {

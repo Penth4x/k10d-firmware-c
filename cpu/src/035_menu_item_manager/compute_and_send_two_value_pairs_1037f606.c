@@ -28,7 +28,6 @@ void compute_and_send_two_value_pairs_1037f606(cls_10558da4 *menu_mgr)
   int iVar6;
   uint32_t second_word;
   int copy_idx2;
-  uintptr_t sp;
   int offset_0x18;
   /* stock frame offsets 0x50..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

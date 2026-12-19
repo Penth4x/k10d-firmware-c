@@ -28,7 +28,6 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
   uint32_t uVar4;
   uint32_t uVar5;
   void *pvVar6;
-  uintptr_t sp;
   uint32_t *puVar7;
   uint32_t auStack_64[1];
   int iStack_4c;

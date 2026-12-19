@@ -30,7 +30,6 @@ cls_1059dd24 * process_apex_mode_change(cls_1059dd24 *param_1,int param_2)
   int iVar6;
   cls_1059dd24 *pcVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_20[8];

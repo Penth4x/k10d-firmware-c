@@ -17,7 +17,6 @@
 void modset_task_body(int *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
   int iVar1;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

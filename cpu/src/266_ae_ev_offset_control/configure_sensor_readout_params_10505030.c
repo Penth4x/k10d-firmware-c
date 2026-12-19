@@ -21,7 +21,6 @@ void configure_sensor_readout_params_10505030(int param_1,int param_2,void *para
   uint32_t uVar10;
   int iVar11;
   int iVar12;
-  uintptr_t sp;
   uint16_t *puVar13_h;
   uint32_t auStack_2c[1];
   

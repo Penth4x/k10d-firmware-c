@@ -31,7 +31,6 @@ void dispatch_event_with_timeout_103a5214(cls_10564c80 *_self_p1)
     int iStack_c;
   } _cfg_1c;
   int iVar1;
-  uintptr_t sp;
   if (*(char *)(param_1 + 0x14) == '\x01') {
     _cfg_1c.iStack_10 = param_1[0x15] + 0x1a;
     _cfg_1c.iStack_c = param_1[0x16] + 8;

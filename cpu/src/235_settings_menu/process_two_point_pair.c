@@ -31,7 +31,6 @@ uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,i
   int iVar10;
   int iVar11;
   void **ppuVar12;
-  uintptr_t sp;
   cls_105b9458 *pcStack_294;
   struct {   /* stock frame layout: SP-0x274 .. SP-0x40 (0x234 bytes) */
     cls_105b9458 cStack_274;  /* +0x00 */

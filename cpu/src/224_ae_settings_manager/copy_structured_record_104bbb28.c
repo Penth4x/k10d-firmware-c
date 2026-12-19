@@ -27,7 +27,6 @@ void copy_structured_record_104bbb28(void *param_1,void *param_2)
   int iVar1;
   uint32_t *puVar2;
   int iVar3;
-  uintptr_t sp;
   
   puVar2 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045c3dc(puVar2,0,0);

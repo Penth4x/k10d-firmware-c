@@ -38,7 +38,6 @@ int send_buffer_in_chunks(int *param_1,void *param_2,int *param_3)
   void *pvVar5;
   int iVar6;
   char cVar7;
-  uintptr_t sp;
   int iStack_44;
   uint uStack_3c;
   int iStack_38;

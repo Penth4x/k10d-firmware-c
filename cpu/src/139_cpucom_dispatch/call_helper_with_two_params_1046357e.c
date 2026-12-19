@@ -22,7 +22,6 @@ int call_helper_with_two_params_1046357e(int *param_1,void *param_2)
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int *piVar3;
   uint8_t local_18 [4];
   

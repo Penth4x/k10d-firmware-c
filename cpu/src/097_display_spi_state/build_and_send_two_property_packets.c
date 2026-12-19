@@ -41,7 +41,6 @@ void build_and_send_two_property_packets(void *param_1,int param_2,uint32_t *par
     uint16_t uStack_a;
   } _cfg_38;
   int iVar1;
-  uintptr_t sp;
   _cfg_38.uStack_38 = 0;
   _cfg_38.uStack_37 = 0;
   _cfg_38.uStack_36 = 0;

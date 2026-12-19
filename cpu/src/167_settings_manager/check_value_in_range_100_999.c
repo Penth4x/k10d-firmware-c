@@ -26,7 +26,6 @@ uint32_t check_value_in_range_100_999(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint8_t auStack_40 [16];
   struct {   /* stock frame layout: the callee reads past auStack_20 */

@@ -36,7 +36,6 @@ void compute_orientation_adjustment(int param_1)
   void *pvVar5;
   int *piVar6;
   int iVar7;
-  uintptr_t sp;
   uVar2 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xe4) + 0x2c));
   *(short *)(param_1 + 0xf0) = (short)uVar2;
   iVar7 = 0;

@@ -19,7 +19,6 @@ int read_two_byte_value_104634a0(int *param_1,uint32_t param_2,ushort *param_3)
 {
   int iVar1;
   ushort uVar2;
-  uintptr_t sp;
   /* stock frame offsets 0xe..0x0: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t pad_0_[2];

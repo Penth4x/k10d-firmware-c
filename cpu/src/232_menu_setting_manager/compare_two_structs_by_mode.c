@@ -48,7 +48,6 @@ int compare_two_structs_by_mode(int param_1,int param_2,void *param_3,void *para
   uint32_t uVar2;
   uint16_t extraout_r4;
   uint32_t *puVar3;
-  uintptr_t sp;
   bool bVar4;
   uint32_t auStack_60 [2];
   

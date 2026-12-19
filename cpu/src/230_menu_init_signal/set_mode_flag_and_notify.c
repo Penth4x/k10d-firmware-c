@@ -23,7 +23,6 @@ uint32_t set_mode_flag_and_notify(int param_1,void *param_2,void *param_3,int pa
     void * pvStack_10;
     void * pvStack_c;
   } _cfg_14;
-  uintptr_t sp;
   if (param_4 == 0) {
     _cfg_14.uStack_14 = 0;
   }

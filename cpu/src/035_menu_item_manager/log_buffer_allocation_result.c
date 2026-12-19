@@ -23,7 +23,6 @@ void log_buffer_allocation_result(int param_1,uint param_2,void *param_3)
   void *pvVar2;
   char *pcVar3;
   void **ppvVar4;
-  uintptr_t sp;
   int *piVar5;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

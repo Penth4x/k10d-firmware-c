@@ -19,7 +19,6 @@ int write_two_bytes_to_buffer(int *param_1,uint32_t param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[1] = (uint8_t)param_2;

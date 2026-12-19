@@ -21,7 +21,6 @@ call_inner_with_lock_pair(int param_1,void *param_2,char *param_3,uint32_t param
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint32_t *puVar2;
   uint32_t auStack_20[1];
   

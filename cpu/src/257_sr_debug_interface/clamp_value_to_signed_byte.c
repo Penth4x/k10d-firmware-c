@@ -18,7 +18,6 @@ int clamp_value_to_signed_byte(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6f3c cStack_10;
   
   cls_105a6f3c_new(&cStack_10);

@@ -20,7 +20,6 @@ int compute_two_byte_result(int *param_1,ushort *param_2)
 {
   int iVar1;
   ushort uVar2;
-  uintptr_t sp;
   byte auStack_a[2];
   
   iVar1 = issue_indexed_command_and_wait(param_1,param_1 + 1,0x3d,(void *)0x0,(int)&auStack_a[0]);

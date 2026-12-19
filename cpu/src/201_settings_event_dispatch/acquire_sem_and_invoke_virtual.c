@@ -31,7 +31,6 @@ char acquire_sem_and_invoke_virtual(int param_1,uint32_t *param_2,uint32_t *para
   int iVar1;
   int *piVar2;
   char cVar3;
-  uintptr_t sp;
   uint uStack_c;
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));

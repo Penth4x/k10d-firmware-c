@@ -17,7 +17,6 @@
 void call_two_helpers_with_stack_buffer(uint32_t param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   read_four_status_bytes(param_1,auStack_c);

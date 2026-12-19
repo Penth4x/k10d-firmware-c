@@ -75,7 +75,6 @@ void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *para
   int iVar4;
   void *pvVar5;
   uint uVar6;
-  uintptr_t sp;
   uint uVar7;
   uint uStack_90;
   uint uStack_8c;

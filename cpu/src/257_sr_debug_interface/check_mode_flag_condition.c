@@ -24,7 +24,6 @@ int check_mode_flag_condition(int param_1)
   int iVar3;
   int iVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);

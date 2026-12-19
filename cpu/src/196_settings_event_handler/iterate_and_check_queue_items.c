@@ -32,7 +32,6 @@ uint32_t iterate_and_check_queue_items(int param_1)
   int iVar5;
   uint8_t *puVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   
   puVar1 = ((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x194)) + 0x0);
   uVar7 = 0;

@@ -26,7 +26,6 @@ uint32_t build_settings_output_array(int param_1,int *param_2)
   int iVar5;
   uint uVar6;
   ushort uVar7;
-  uintptr_t sp;
   uint8_t *puVar8;
   uint8_t auStack_44 [4];
   cls_105a6d8c acStack_24 [7];

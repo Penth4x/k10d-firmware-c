@@ -24,7 +24,6 @@ void dispatch_virtual_method_on_object_103917fc(cls_10562400 *param_1,uint32_t p
   short sVar1;
   int *piVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_14 [12];
   
   if (*(char *)((int)&param_1[0x46].field_0x8c + 1) == '\0') {

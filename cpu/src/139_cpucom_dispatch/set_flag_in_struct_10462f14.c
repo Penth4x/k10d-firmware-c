@@ -17,7 +17,6 @@ int set_flag_in_struct_10462f14(int *param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   uStack_9 = param_2 != 0;

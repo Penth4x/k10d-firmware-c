@@ -23,7 +23,6 @@ int request_and_wait_for_data(int param_1,uint32_t param_2)
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_4;
   
   uStack_4 = param_2;

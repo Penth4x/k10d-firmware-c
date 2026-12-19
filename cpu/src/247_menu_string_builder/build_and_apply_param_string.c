@@ -19,7 +19,6 @@ void build_and_apply_param_string(int *param_1,void *param_2,int param_3,void *p
 
 {
   char *pcVar1;
-  uintptr_t sp;
   uint8_t auStack_28 [32];
   
   if (param_3 == 0) {

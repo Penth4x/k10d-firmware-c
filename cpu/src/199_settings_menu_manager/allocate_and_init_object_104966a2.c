@@ -11,7 +11,6 @@ int allocate_and_init_object_104966a2(void *param_1,int param_2,uint32_t param_3
 {
   cls_105d722c *pcVar1;
   void *uVar2;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   pcVar1 = (cls_105d722c *)heap_alloc((void *)0x34);

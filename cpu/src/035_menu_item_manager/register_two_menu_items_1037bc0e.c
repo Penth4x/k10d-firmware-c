@@ -27,7 +27,6 @@ void register_two_menu_items_1037bc0e(cls_10558b34 *param_1)
   int iVar6;
   uint32_t uVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x54..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_54;

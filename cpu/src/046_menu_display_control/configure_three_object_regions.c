@@ -32,7 +32,6 @@ void configure_three_object_regions(void *param_1)
   int iVar11;
   uint32_t *puVar12;
   int iVar13;
-  uintptr_t sp;
   int iStack_3c;
   uint32_t local_38[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x34 .. SP-0x8 (0x2c bytes) */

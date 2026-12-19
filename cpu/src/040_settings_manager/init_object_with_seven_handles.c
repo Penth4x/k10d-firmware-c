@@ -24,7 +24,6 @@ void init_object_with_seven_handles(cls_10563d1c *param_1,uint32_t param_2,void 
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   uint32_t auStack_40[4];
   

@@ -19,7 +19,6 @@ void copy_aligned_word_block(uint32_t *param_1,uint32_t *param_2,uint param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   iVar1 = extract_bitfield_with_offset(param_3,4,0);

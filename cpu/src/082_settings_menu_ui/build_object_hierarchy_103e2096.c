@@ -46,7 +46,6 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   void *iVar26;
   uint8_t *puVar27;
   uint8_t *puVar28;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iterate_range_and_call_match((void *)(param_1->field_0x4),(uint *)0x1054bc50/*ROM*/,(void *)(param_3),(void *)(param_4));

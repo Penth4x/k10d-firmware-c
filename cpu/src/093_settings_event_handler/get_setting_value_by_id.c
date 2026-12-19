@@ -22,7 +22,6 @@ uint32_t get_setting_value_by_id(cls_10599b9c *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   uVar1 = 0x1bb000a;

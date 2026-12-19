@@ -17,7 +17,6 @@ int cls_105b3d9c_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param
 
 {
   void *pv_alloc_;
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t *puVar2;
   uint8_t auStack_20 [8];

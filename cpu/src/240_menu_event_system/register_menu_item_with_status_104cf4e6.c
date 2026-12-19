@@ -27,7 +27,6 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
   uint uVar2;
   void *pvVar3;
   char *pcVar6;
-  uintptr_t sp;
   /* stock frame offsets 0x80..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_80[8];

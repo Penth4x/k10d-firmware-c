@@ -19,7 +19,6 @@
 uint32_t call_handler_with_two_args(void *param_1,int param_2,uint32_t param_3,int param_4,int param_5)
 
 {
-  uintptr_t sp;
   int *piVar1;
   uint8_t local_24 [8];
   

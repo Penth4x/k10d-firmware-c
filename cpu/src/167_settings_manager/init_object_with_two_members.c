@@ -17,7 +17,6 @@ uint32_t init_object_with_two_members(void *param_1)
   uint32_t uVar1;
   int iVar2;
   int *piVar3;
-  uintptr_t sp;
   uVar1 = (uint32_t)(cls_105aa5ec_new(0));
   *(uint32_t *)((int)param_1 + 8) = uVar1;
   uVar1 = (uint32_t)(cls_105aa6e8_new(0));

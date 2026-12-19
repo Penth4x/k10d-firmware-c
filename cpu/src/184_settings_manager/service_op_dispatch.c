@@ -32,7 +32,6 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
   char *pcVar9;
   uint8_t *puVar10;
   int *piVar11;
-  uintptr_t sp;
   uint8_t *puVar12;
   uint16_t *puVar12_h;
   /* stock frame offsets 0xf4..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

@@ -29,7 +29,6 @@ uint32_t send_two_word_message(int param_1,void *param_2,uint32_t param_3)
     void * puStack_c;
   } _cfg_1c;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
   puVar1 = (uint32_t *)(param_1 + 0x78);
   _cfg_1c.uStack_14 = 0xc00002;

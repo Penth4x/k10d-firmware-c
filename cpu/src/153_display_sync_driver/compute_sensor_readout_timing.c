@@ -28,7 +28,6 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
   uint uVar3;
   byte bVar4;
   uint uVar5;
-  uintptr_t sp;
   uint8_t *puVar6;
   bool bVar7;
   /* stock frame offsets 0x34..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

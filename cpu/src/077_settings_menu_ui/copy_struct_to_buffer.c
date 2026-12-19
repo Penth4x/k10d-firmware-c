@@ -24,7 +24,6 @@ void copy_struct_to_buffer(void *param_1)
   int iVar2;
   void *pvVar3;
   int iVar4;
-  uintptr_t sp;
   uint8_t auStack_10 [8];
   
   pvVar3 = (void *)((int)param_1 + 0x2e);

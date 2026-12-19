@@ -16,7 +16,6 @@
 void forward_two_args_to_helper_1049a1c4(void *param_1,int param_2)
 
 {
-  uintptr_t sp;
   int iStack_4;
   
   iStack_4 = param_2;

@@ -26,7 +26,6 @@ void write_four_values_and_interval(cls_10557ba8 *obj)
   uint val_b;
   uint val_c;
   uint32_t uVar4;
-  uintptr_t sp;
   uint16_t *puVar5_h;
   /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

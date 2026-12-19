@@ -31,7 +31,6 @@ void decode_bayer_pattern_to_sram(uint32_t param_1,byte *param_2,int param_3,uin
   uint8_t *puVar15;
   int iVar17;
   uint uVar18;
-  uintptr_t sp;
   uint8_t *puStack_290;
   int iStack_288;
   byte *pbStack_274;

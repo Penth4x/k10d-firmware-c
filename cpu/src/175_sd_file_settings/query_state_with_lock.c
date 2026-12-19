@@ -27,7 +27,6 @@ bool query_state_with_lock(int param_1,uint32_t param_2,uint32_t *param_3)
   } _cfg_14;
   int iVar1;
   bool bVar2;
-  uintptr_t sp;
   int *piVar3;
   uint32_t auStack_28[1];
   piVar3 = (int *)auStack_28;

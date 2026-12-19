@@ -19,7 +19,6 @@ int call_helper_with_zeroed_flag(int *param_1, uint32_t param_2)
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int *piVar3;
   uint8_t local_10 [4];
   

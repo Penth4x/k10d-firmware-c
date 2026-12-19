@@ -14,7 +14,6 @@ uint32_t process_param2_entries(uint32_t param_1,void *param_2,uint32_t param_3)
   int iVar2;
   uint32_t uVar3;
   int iVar5;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
     cls_105bb0b8 cStack_4c;  /* +0x00 */
     cls_105bb0b8 cStack_2c;  /* +0x20 */

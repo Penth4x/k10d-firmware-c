@@ -11,7 +11,6 @@ uint32_t invoke_virtual_write_and_cleanup(int *param_1,int param_2,int param_3)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

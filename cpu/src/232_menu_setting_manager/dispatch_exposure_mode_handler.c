@@ -29,7 +29,6 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
   uint32_t uVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   int *piVar9;
   /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

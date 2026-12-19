@@ -24,7 +24,6 @@ int get_lens_info_string(void *param_1,char *param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x2c..0x10: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char acStack_2c[12];

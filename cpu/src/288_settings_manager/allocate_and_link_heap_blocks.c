@@ -25,7 +25,6 @@ void allocate_and_link_heap_blocks(void *param_1)
   uint16_t *puVar4;
   uint16_t *puVar5;
   int iVar6;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   uVar1 = (uintptr_t)(construct_large_camera_object(0));

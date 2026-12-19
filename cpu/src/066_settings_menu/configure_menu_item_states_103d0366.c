@@ -22,7 +22,6 @@ uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
   void *pvVar3;
   uint uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint auStack_3c [13];
   
   iVar1 = get_or_init_singleton_104aa272();

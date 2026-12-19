@@ -21,7 +21,6 @@ void dispatch_seven_virtual_commands_103f178e(int *param_1,int param_2)
   short sVar1;
   vfn_menu_rect_t pcVar2;
   int iVar3;
-  uintptr_t sp;
   
   iVar3 = menu_item_register(*param_1,0x19100a8);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,0);

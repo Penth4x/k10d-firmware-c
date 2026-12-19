@@ -9,11 +9,9 @@
 void copy_and_decode_status_flags(int param_1,int param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   uint8_t *puVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   byte abStack_17 [15];
   
   puVar1 = ((uint8_t *)abStack_17 + 0xf);

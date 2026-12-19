@@ -25,7 +25,6 @@ int transfer_data_in_chunks_1053cb50(int param_1,void *param_2,uint param_3,int 
     uint uStack_1c;
   } _cfg_24;
   int iVar1;
-  uintptr_t sp;
   _cfg_24.uStack_24 = param_3;
   do {
     if ((_cfg_24.uStack_24 < 2) || (*(uint *)(param_1 + 0x4c) < _cfg_24.uStack_24)) {

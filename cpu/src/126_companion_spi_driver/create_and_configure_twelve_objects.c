@@ -48,7 +48,6 @@ uint32_t create_and_configure_twelve_objects(cls_105a0a54 *param_1)
   uint32_t uVar3;
   uint32_t uVar4;
   void *puVar5;
-  uintptr_t sp;
   
   forward_three_args_to_helper_10459d64(&param_1->field_0x38,1,0x1f);
   forward_three_args_to_helper_10459d64(&param_1->field_0x40,1,0x1f);

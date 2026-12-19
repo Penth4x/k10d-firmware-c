@@ -21,7 +21,6 @@ uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2)
   uint uVar1;
   int iVar2;
   uint *puVar3;
-  uintptr_t sp;
   uint *puVar4;
   uint32_t auStack_18[1];
   

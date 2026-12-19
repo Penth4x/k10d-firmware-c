@@ -32,7 +32,6 @@ uint build_feature_flag_mask(int param_1,int param_2)
   int iVar2;
   uint32_t *puVar3;
   uint uVar4;
-  uintptr_t sp;
   _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
   _cfg_1c.uStack_14 = 0x800004;
   _cfg_1c.iStack_1c = param_1 + 4;

@@ -21,7 +21,6 @@
 uint32_t dispatch_event_with_stack_param(void *param_1,uint16_t param_2,uint8_t param_3,uint8_t param_4)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t auStack_20 [4];
   

@@ -18,7 +18,6 @@ bool check_file_exists(void)
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   heap_alloc_one_byte_1045926e((int)&uStack_9);

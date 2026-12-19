@@ -25,7 +25,6 @@ cls_10562850 * init_object_with_vtable_and_data(cls_10562850 *param_1)
   int iVar1;
   cls_10562850 *pcVar2;
   int iVar3;
-  uintptr_t sp;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_14[2];

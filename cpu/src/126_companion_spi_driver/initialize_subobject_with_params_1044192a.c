@@ -28,7 +28,6 @@ uint32_t initialize_subobject_with_params_1044192a(cls_105a0c74 *param_1)
   } _cfg_18;
   void *puVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   alloc_and_zero_16_bytes_104418b8(&_cfg_18.uStack_18);
   _cfg_18.uStack_18 = 0x67;
   _cfg_18.uStack_14 = 100;

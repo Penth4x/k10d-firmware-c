@@ -29,7 +29,6 @@ void issue_mode_dependent_virtual_calls(int param_1,int param_2,int param_3)
   int iVar8;
   int iVar9;
   int iVar10;
-  uintptr_t sp;
   /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_24;

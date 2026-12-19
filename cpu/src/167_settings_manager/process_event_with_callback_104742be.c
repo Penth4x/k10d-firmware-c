@@ -25,7 +25,6 @@ uint32_t process_event_with_callback_104742be(int param_1,uint32_t param_2)
   uint32_t uVar3;
   uint32_t uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

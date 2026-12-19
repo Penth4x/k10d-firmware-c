@@ -27,7 +27,6 @@ void compute_and_send_two_offsets_103aa31a(void *param_1)
   int iVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   /* stock frame offsets 0x3c..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t* puStack_3c;

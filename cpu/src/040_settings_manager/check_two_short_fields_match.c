@@ -19,7 +19,6 @@ uint32_t check_two_short_fields_match(void *param_1)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t auStack_18 [4];
   
   if ((*(short *)(*(int *)((int)param_1 + 0xb8) + 4) == sRam8001a0b8) &&

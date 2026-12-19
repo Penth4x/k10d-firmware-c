@@ -27,7 +27,6 @@ void init_object_with_three_queries(int param_1)
   int iVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

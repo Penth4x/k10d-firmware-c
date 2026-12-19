@@ -42,7 +42,6 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
   int iVar17;
   int iVar18;
   int iVar19;
-  uintptr_t sp;
   int *piVar20;
   uint8_t local_394 [40];
   uint32_t auStack_2e4 [3];

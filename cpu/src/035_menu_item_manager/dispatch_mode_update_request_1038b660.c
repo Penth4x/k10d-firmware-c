@@ -13,7 +13,6 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   int first_word;
   int second_word;
   int vtbl_base;
-  int next_offset;
   uint32_t *out_buf;
   uint32_t *pair_buf;
   uint32_t auStack_4c[3];

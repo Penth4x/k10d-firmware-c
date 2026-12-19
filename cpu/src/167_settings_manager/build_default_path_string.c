@@ -19,7 +19,6 @@
 void build_default_path_string(uint32_t param_1,void *param_2,void *param_3)
 
 {
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x58 .. SP-0x08 (0x50-byte path buffer) */
     uint8_t auStack_58[2];
     uint8_t uStack_56;

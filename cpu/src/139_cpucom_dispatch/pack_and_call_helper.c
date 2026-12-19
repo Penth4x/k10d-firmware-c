@@ -24,7 +24,6 @@ int pack_and_call_helper(int *param_1,uint8_t param_2,uint8_t param_3,uint8_t pa
     uint8_t uStack_a;
     uint8_t uStack_9;
   } _cfg_c;
-  uintptr_t sp;
   _cfg_c.uStack_9 = param_5;
   _cfg_c.uStack_c = param_2;
   _cfg_c.uStack_b = param_3;

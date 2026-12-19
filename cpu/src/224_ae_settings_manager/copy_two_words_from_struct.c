@@ -18,7 +18,6 @@ void copy_two_words_from_struct(int param_1,int param_2)
   uint32_t uVar2;
   uint32_t *puVar3;
   int iVar4;
-  uintptr_t sp;
   uint32_t auStack_18 [3];
   
   puVar3 = auStack_18 + 1;

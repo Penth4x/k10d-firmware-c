@@ -23,7 +23,6 @@ int draw_string_at(void *param_1,byte *param_2,void *param_3,void *param_4)
   cls_105b43cc *pcVar2;
   void *uVar3;
   void *puVar4;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   pcVar2 = (cls_105b43cc *)heap_alloc((void *)0x40);

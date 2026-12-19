@@ -18,7 +18,6 @@ cls_105b3d34_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param
 
 {
   cls_105b3d9c *pcVar1;
-  uintptr_t sp;
   uint8_t *puVar2;
   uint8_t *puVar3;
   uint8_t auStack_20 [8];

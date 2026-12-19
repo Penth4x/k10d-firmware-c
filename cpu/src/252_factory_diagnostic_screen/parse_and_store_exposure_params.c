@@ -20,7 +20,6 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
   byte bVar4;
   uint32_t uVar5;
   int iVar6;
-  uintptr_t sp;
   uint8_t *puVar7;
   /* stock frame offsets 0x16c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

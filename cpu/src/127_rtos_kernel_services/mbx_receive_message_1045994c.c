@@ -21,7 +21,6 @@ uint32_t mbx_receive_message_1045994c(uint32_t *param_1,uint32_t *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

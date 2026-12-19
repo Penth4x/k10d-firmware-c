@@ -18,7 +18,6 @@ int dispatch_setup_event(cls_10596808 *param_1,int param_2)
   uint32_t uVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int aiStack_20[4];

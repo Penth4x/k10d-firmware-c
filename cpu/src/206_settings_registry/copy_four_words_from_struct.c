@@ -19,7 +19,6 @@
 void copy_four_words_from_struct(int param_1,int param_2)
 
 {
-  uintptr_t sp;
   /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_10[2];

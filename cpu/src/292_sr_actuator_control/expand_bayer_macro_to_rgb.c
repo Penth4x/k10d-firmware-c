@@ -46,7 +46,6 @@ void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint p
   int iVar20;
   int iVar21;
   uint uVar22;
-  uintptr_t sp;
   /* stock frame offsets 0x294..0x4: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_294;

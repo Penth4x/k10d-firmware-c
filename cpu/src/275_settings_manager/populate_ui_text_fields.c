@@ -26,7 +26,6 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   int iVar3;
   ushort uVar4;
   uint8_t *puVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x16..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t pad_0_[2];

@@ -21,7 +21,6 @@ void configure_context_with_two_commands(cls_10563694 *param_1,uint32_t param_2,
 
 {
   void *pvVar1;
-  uintptr_t sp;
   int *piVar2;
   uint32_t auStack_20[4];
   

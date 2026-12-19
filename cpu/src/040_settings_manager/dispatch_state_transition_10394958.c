@@ -25,7 +25,6 @@ cls_10563098 * dispatch_state_transition_10394958(cls_10563098 *param_1,int *par
 {
   int iVar1;
   cls_10563098 *pcVar2;
-  uintptr_t sp;
   int iStack_c;
   
   iVar1 = call_two_helpers_and_return_1039491e();

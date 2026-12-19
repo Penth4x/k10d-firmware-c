@@ -29,7 +29,6 @@ void compute_two_16bit_deltas(void *param_1,uint32_t *param_2)
   uint uVar2;
   uint32_t *puVar3;
   int iVar4;
-  uintptr_t sp;
   
   puVar3 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045bc2e(puVar3,0,0);

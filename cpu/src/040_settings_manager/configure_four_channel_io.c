@@ -22,7 +22,6 @@ void configure_four_channel_io(cls_1056328c *param_1,uint32_t param_2,void *para
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int *piVar3;
   uint32_t auStack_24[4];
   

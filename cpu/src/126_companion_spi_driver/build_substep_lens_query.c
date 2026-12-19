@@ -39,7 +39,6 @@ uint32_t build_substep_lens_query(void *param_1)
   } _cfg_48;
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   iVar1 = module_rd_byte0_nib((byte *)((int)param_1 + 0x175));
   if ((0 < iVar1) && (*(char *)((int)param_1 + 0xf7) != '\0')) {
     _cfg_48.uStack_48 = 0;

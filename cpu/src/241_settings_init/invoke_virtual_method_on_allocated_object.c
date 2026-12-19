@@ -25,7 +25,6 @@ uint32_t invoke_virtual_method_on_allocated_object(uint32_t param_1,int param_2,
   int iVar4;
   uint16_t uVar5;
   uint32_t uVar6;
-  uintptr_t sp;
   cls_105b9aac cStack_1c;
   
   iVar3 = *(int *)(param_3 + 8);

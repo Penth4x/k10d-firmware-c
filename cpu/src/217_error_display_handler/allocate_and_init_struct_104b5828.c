@@ -24,7 +24,6 @@ uint32_t * allocate_and_init_struct_104b5828(uint32_t *param_1,uint32_t param_2,
   int iVar2;
   void *pvVar3;
   uint32_t *puVar4;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   if ((param_1 != (uint32_t *)0x0) ||

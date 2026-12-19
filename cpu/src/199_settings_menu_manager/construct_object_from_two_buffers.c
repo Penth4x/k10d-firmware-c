@@ -25,7 +25,6 @@ int construct_object_from_two_buffers(void *param_1,void *param_2,uint32_t param
   } _frm;
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   
   iVar1 = 0x10;
   do {

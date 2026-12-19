@@ -32,10 +32,8 @@ void populate_viewfinder_overlay_struct(int param_1,int param_2)
   uint16_t uVar1;
   uint32_t uVar2;
   uint32_t uVar3;
-  uint8_t uVar4;
   int iVar5;
   int iVar6;
-  uintptr_t sp;
   if (param_2 == 0) {
     iVar5 = 0x84;
   }

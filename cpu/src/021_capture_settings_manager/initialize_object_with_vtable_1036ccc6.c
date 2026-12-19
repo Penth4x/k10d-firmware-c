@@ -27,7 +27,6 @@ cls_10557d80 * initialize_object_with_vtable_1036ccc6(cls_10557d80 *param_1)
   int iVar1;
   uint32_t uVar2;
   cls_10557d80 *pcVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   param_1->field_0x14 = 0;

@@ -21,7 +21,6 @@ uint32_t dispatch_buffer_copy_by_index(int param_1,uint param_2,int param_3,int 
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   uVar2 = 0;

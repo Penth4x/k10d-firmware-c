@@ -29,7 +29,6 @@ void build_exposure_menu_items(int param_1,uint32_t param_2)
   uint uVar4;
   void *uVar5;
   int iVar6;
-  uintptr_t sp;
   int iVar7;
   int iStack_44;
   int iStack_3c;

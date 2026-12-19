@@ -22,7 +22,6 @@ void dispatch_seven_virtual_commands_103f1580(int *param_1,int param_2)
   short sVar1;
   vfn_menu_rect_t pcVar2;
   int iVar3;
-  uintptr_t sp;
   
   iVar3 = menu_item_register(*param_1,0x191006b);
   if (param_2 == 0) {

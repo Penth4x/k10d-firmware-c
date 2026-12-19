@@ -33,7 +33,6 @@ uint32_t check_three_byte_pair_conditions(int param_1)
   uint32_t uVar4;
   uint32_t uVar5;
   int iVar6;
-  uintptr_t sp;
   
   uVar5 = 0;
   uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);

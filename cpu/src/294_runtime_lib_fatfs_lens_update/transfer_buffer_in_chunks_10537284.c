@@ -24,7 +24,6 @@ int transfer_buffer_in_chunks_10537284(void *param_1,uint param_2,uint32_t *para
   int iVar3;
   uint uVar4;
   void *pvVar5;
-  uintptr_t sp;
   uint32_t auStack_28[2];
   
   uVar4 = *(uint *)((int)param_1 + 0x10);

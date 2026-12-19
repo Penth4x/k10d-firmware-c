@@ -37,7 +37,6 @@ void configure_subobject_with_state(int menu_obj)
   uint32_t word_val;
   cls_10558b34 *sub_obj;
   uint32_t scratch_buf[4];
-  uint16_t *id_pair;
 
   sub_obj = (cls_10558b34 *)(menu_obj + 0x18);
   register_two_menu_items_1037be8e((int)(sub_obj),(uint16_t)(*(uint16_t *)(*(int *)(menu_obj + 0x70) + 4)), (uint16_t)(*(uint16_t *)(*(int *)(menu_obj + 0x70) + 6)));

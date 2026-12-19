@@ -24,7 +24,6 @@ int fill_buffer_with_byte_swapped_indices(void *param_1,uint *param_2,uint *para
   uint uVar3;
   int iVar4;
   uint uVar5;
-  uintptr_t sp;
   int *piVar6;
   /* stock frame offsets 0x3c..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

@@ -23,7 +23,6 @@ int parse_dotted_version_string(char *param_1,byte *param_2,byte *param_3,uint32
   int iVar2;
   uint uVar3;
   uint uVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x38..0x24: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_38[12];

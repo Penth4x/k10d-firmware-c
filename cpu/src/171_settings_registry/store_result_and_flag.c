@@ -10,7 +10,6 @@ bool store_result_and_flag(int param_1,void *param_2,uint *param_3)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   byte bStack_9;
   
   bStack_9 = 0;

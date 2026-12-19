@@ -18,7 +18,6 @@ void update_settings_status_flags(int param_1,int param_2)
   int iVar1;
   int iVar2;
   uint32_t uVar4;
-  uintptr_t sp;
   int *piVar5;
   uint32_t auStack_2c[1];
   piVar5 = (int *)auStack_2c;

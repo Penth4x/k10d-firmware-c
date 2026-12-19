@@ -17,7 +17,6 @@
 void write_two_byte_value_via_helper_104630d0(int *param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[1] = (uint8_t)param_2;

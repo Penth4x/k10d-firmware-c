@@ -15,7 +15,6 @@ int read_data_into_buffer(int param_1,int param_2)
   uint uVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x2c..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint uStack_2c;

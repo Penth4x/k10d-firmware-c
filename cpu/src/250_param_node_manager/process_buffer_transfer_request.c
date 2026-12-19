@@ -16,7 +16,6 @@ int process_buffer_transfer_request(cls_105bc4d8 *param_1)
   int iVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   bool bVar8;
   int auStack_10[2];
   

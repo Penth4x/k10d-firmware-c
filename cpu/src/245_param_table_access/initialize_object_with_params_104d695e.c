@@ -19,7 +19,6 @@
 uint32_t initialize_object_with_params_104d695e(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  uintptr_t sp;
   cls_105ba0ac cStack_28;
   
   FUN_104de094((int)param_2);

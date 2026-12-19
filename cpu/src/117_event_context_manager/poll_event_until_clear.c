@@ -12,7 +12,6 @@ uint32_t poll_event_until_clear(void *param_1,int param_2)
   bool bVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint32_t uStack_4c;
   cls_105a8a1c acStack_48 [16];
   

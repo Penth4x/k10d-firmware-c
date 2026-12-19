@@ -21,7 +21,6 @@ int write_two_stage_command(void *param_1,uint32_t param_2,uint32_t param_3,uint
 {
   uint32_t stk_frame[9];   /* frame slots Ghidra left untyped (stack0xffffffdc..) */
   int iVar1;
-  uintptr_t sp;
   uint32_t *puVar2;
   
   puVar2 = (uint32_t *)((uint8_t *)stk_frame + 0x0);

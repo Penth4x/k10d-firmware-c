@@ -25,7 +25,6 @@ void build_menu_items_for_mode_103f58f2(cls_10597c80 *param_1,int param_2)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_28[2];

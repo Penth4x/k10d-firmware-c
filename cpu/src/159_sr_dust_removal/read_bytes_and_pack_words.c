@@ -36,7 +36,6 @@ int read_bytes_and_pack_words(int param_1,uint32_t param_2,int param_3,int param
   int iVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   if (param_3 < 1) {
     iVar9 = 0;
   }

@@ -19,7 +19,6 @@ int send_two_word_command_pair(void *param_1,int param_2,uint param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x44..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_44[20];

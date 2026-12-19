@@ -25,7 +25,6 @@ void write_exposure_params_to_mmio(int param_1,uint8_t *param_2)
   uint8_t uVar3;
   uint32_t uVar4;
   int iVar5;
-  uintptr_t sp;
   
   FUN_1044cf6e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(*param_2));
   FUN_1044cfb4((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[1]));

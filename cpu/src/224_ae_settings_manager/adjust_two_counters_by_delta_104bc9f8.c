@@ -24,7 +24,6 @@ uint32_t adjust_two_counters_by_delta_104bc9f8(uint32_t *param_1)
   bool bVar4;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_18 [16];
   
   iVar1 = compute_exposure_time_from_meter((uint32_t)param_1);

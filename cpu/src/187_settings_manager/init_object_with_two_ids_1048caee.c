@@ -13,7 +13,6 @@ void init_object_with_two_ids_1048caee(int param_1)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x18 .. SP-0x8 (0x10 bytes) */
     uint32_t uStack_18;  /* +0x00 */
     uint32_t auStack_14[3];  /* +0x04 */

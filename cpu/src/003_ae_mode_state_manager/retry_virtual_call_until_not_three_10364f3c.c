@@ -11,7 +11,6 @@ int retry_virtual_call_until_not_three_10364f3c(cls_10559218 *obj, int arg2, int
 {
   int handler_result;
   int retry_count;
-  uintptr_t sp;
   int *mode_id_slot;
   uint8_t local_24 [4];
   

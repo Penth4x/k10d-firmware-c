@@ -18,7 +18,6 @@
 void copy_two_bytes_from_helper(int param_1)
 
 {
-  uintptr_t sp;
   int iStack_c;
   
   init_object_with_buffer_and_callback_1040a534(param_1,&iStack_c,0xffffffff);

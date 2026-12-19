@@ -14,7 +14,6 @@ int format_string_to_buffer_1054542a(uint8_t *param_1,char *param_2,void *param_
   char *pcVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   /* stock frame offsets 0x8..0x0: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char* pcStack_8;

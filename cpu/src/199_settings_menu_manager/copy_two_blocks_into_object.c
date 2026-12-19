@@ -21,7 +21,6 @@ void copy_two_blocks_into_object(cls_105b4dac *param_1,void *param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   int *piStack_34;
   uint32_t auStack_30[2];   /* a two-word pair: stock's next slot is its second word */
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes, merged) */

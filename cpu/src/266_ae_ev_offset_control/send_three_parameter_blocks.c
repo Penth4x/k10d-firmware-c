@@ -40,7 +40,6 @@ void send_three_parameter_blocks(int param_1,void *param_2,int param_3)
   } _cfg_38;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   uint16_t auStack_4a[9];
   _cfg_38.uStack_12 = 0;
   _cfg_38.uStack_38 = 0;

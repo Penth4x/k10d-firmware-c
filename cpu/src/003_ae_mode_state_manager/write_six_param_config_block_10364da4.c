@@ -27,7 +27,6 @@ void write_six_param_config_block_10364da4(int obj)
   uint32_t word_d;
   uint8_t local_buf[8];
   uint32_t cond_val;
-  uint32_t ptr_slot;
 
   copy_two_words_from_param2((int)local_buf, -0x7ffea510);
   if (DAT_800043a0/*SDRAM*/ == '\0') {

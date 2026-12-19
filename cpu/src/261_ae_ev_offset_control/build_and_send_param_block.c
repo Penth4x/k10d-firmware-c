@@ -37,7 +37,6 @@ void build_and_send_param_block(int param_1,uint32_t *param_2)
   } _cfg_34;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   _cfg_34.uStack_34 = 2;
   _cfg_34.uStack_30 = 0;
   switch(*param_2) {

@@ -20,7 +20,6 @@ bool query_status_flag_0x400(void *param_1,int param_2)
 {
   bool bVar1;
   int iVar2;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

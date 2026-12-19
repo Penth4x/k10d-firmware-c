@@ -21,7 +21,6 @@ int compute_indexed_lookup_value(int param_1,int param_2,int *param_3,uint *para
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   uint uStack_1c;
   
   uVar2 = *(uint *)(param_1 + 0x14);

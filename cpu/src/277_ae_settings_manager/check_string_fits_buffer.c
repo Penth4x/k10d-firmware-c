@@ -25,7 +25,6 @@ uint32_t check_string_fits_buffer(uint32_t param_1,void *param_2,int param_3)
   int iVar3;
   int iVar4;
   void *pvVar5;
-  uintptr_t sp;
   uint32_t uStack_10;
   uint8_t uStack_9;
   

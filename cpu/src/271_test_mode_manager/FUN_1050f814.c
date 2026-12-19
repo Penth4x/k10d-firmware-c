@@ -11,7 +11,6 @@
 void FUN_1050f814(int param_1)
 
 {
-  uintptr_t sp;
   /* stock frame offsets 0xc..0x4: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t uStack_c;

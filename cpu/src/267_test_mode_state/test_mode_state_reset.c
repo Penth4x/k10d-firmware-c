@@ -24,7 +24,6 @@ void test_mode_state_reset(void *param_1)
   uint16_t uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   uint8_t uStack_9;
   
                     /* Purpose: Test mode state reset (shared helper for handlers 0-3, 5). Resets

@@ -18,7 +18,6 @@ int construct_cls_105b6d0c(int param_1,uint32_t param_2,uint32_t param_3,int par
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint8_t *puVar2;
   uint32_t *puVar3;
   uint8_t auStack_1c [4];

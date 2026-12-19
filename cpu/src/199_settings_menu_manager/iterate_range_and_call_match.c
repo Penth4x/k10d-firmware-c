@@ -22,7 +22,6 @@ void iterate_range_and_call_match(void *param_1,uint *param_2,void *param_3,void
 {
   uint *puVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   uint *puStack_c;
   
   puVar2 = *(uint32_t **)((int)param_1 + 4);

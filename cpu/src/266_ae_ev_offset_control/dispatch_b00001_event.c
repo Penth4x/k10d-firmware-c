@@ -45,7 +45,6 @@ void dispatch_b00001_event(cls_105d5094 *param_1,uint32_t *param_2)
   int *piVar5;
   uint32_t *puVar6;
   int *piVar7;
-  uintptr_t sp;
   if (param_2 != (uint32_t *)0x0) {
     if (param_2[2] == 0xb00001) {
       pvVar2 = (void *)get_or_init_singleton_object_1051d40e();

@@ -41,7 +41,6 @@ build_and_send_event_packet_104c2d7c(int param_1,uint32_t param_2,uint32_t param
     uint32_t uStack_c;
   } _cfg_38;
   uint32_t uVar1;
-  uintptr_t sp;
   _cfg_38.uStack_28 = 0;
   _cfg_38.uStack_26 = 0;
   _cfg_38.uStack_24 = 0;

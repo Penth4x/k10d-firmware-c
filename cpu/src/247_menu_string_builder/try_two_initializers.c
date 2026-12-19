@@ -11,7 +11,6 @@ uint32_t try_two_initializers(uint32_t param_1,int *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */
     cls_105bb0b8 cStack_48;  /* +0x00 */
     cls_105bb0b8 cStack_28;  /* +0x20 */

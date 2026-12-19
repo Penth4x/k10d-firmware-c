@@ -24,7 +24,6 @@ uint32_t dispatch_virtual_method_with_sem(int param_1, uint32_t param_x1, uint32
   int iVar1;
   uint32_t uVar2;
   int *piVar3;
-  uintptr_t sp;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_20[20];

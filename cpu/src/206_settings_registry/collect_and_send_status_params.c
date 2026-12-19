@@ -28,7 +28,6 @@ void collect_and_send_status_params(int param_1,int param_2)
   uint32_t uVar8;
   int iVar9;
   int iVar10;
-  uintptr_t sp;
   uint8_t *puVar11;
   uint16_t *puVar11_h;
   uint32_t auStack_48[5];

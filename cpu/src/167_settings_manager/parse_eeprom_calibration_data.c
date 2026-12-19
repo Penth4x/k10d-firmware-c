@@ -28,7 +28,6 @@ uint32_t parse_eeprom_calibration_data(int param_1,void *param_2)
   char *pcVar6;
   short *psVar7;
   int iVar8;
-  uintptr_t sp;
   int iStack_28;
   int iStack_1c;
   void *pvStack_4;

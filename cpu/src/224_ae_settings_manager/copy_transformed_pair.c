@@ -28,7 +28,6 @@ void copy_transformed_pair(void *param_1,void *param_2)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   
   uVar1 = return_first_word_1045c514((uint32_t *)((int)param_2 + 0x20));
   uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_2 + 0x20));

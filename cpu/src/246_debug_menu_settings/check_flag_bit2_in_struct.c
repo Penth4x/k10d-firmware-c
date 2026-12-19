@@ -17,7 +17,6 @@
 bool check_flag_bit2_in_struct(int param_1)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

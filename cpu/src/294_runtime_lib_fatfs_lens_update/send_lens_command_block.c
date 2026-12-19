@@ -24,7 +24,6 @@ int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,u
   int iVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int *piVar5;
   /* stock frame offsets 0x34..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

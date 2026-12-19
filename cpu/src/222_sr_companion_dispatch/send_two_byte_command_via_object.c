@@ -27,7 +27,6 @@ int send_two_byte_command_via_object(int param_1,short param_2,short param_3)
   uint32_t uVar1;
   uint uVar2;
   int iVar4;
-  uintptr_t sp;
   cls_105a6d8c acStack_28 [7];
   uint8_t uStack_9;
   

@@ -18,7 +18,6 @@
 void call_two_helpers_with_byte(uint32_t param_1,uint16_t *param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   /* stock frame offsets 0x20..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

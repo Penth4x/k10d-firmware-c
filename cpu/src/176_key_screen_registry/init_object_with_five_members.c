@@ -23,7 +23,6 @@ uint32_t init_object_with_five_members(void *param_1)
   int iVar6;
   uint32_t uVar7;
   char cVar8;
-  uintptr_t sp;
   char acStack_1a [2];
   piVar1 = (int *)cls_105ab5a8_new(0,1);
   *(int **)((int)param_1 + 4) = piVar1;

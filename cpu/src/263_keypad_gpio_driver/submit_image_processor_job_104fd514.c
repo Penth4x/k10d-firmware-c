@@ -33,7 +33,6 @@ void submit_image_processor_job_104fd514(int param_1,uint32_t *param_2)
     uint32_t uStack_c;
   } _cfg_1c;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_1c.uStack_1c = *param_2;
   _cfg_1c.uStack_18 = *(uint16_t *)(param_2 + 1);
   _cfg_1c.uStack_16 = *(uint16_t *)((int)param_2 + 6);

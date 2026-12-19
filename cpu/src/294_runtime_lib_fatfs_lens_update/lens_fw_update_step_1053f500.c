@@ -12,7 +12,6 @@ int lens_fw_update_step_1053f500(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_10;
   
   if (param_1 == 0) {

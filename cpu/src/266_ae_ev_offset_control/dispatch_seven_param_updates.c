@@ -23,7 +23,6 @@ void dispatch_seven_param_updates(int param_1,uint8_t *param_2)
   uint16_t uVar2;
   uint16_t uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   
   FUN_10454290((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(*param_2));
   FUN_1045430c((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[2]));

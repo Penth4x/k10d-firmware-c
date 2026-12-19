@@ -21,7 +21,6 @@ void dispatch_event_with_two_objects_104f1dd8(int param_1,uint param_2,int param
 {
   uint32_t uVar1;
   uint uVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_68[3];
   cls_105a6d8c acStack_44 [7];

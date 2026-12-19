@@ -22,7 +22,6 @@ void build_and_dispatch_parameter_block(uint32_t *param_1,uint32_t param_2,uint3
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint8_t local_30 [24];
   

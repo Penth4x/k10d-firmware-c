@@ -18,7 +18,6 @@ void parse_escaped_string_width(int param_1,void *param_2,byte *param_3)
   uint uVar5;
   uint uVar6;
   int iVar7;
-  uintptr_t sp;
   uint uStack_28;
   void *apuStack_20 [5];
   

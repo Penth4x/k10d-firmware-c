@@ -32,8 +32,6 @@ void build_and_send_status_packet_1047b38a(int param_1)
   int iVar1;
   char cVar2;
   int iVar3;
-  uintptr_t sp;
-  uint uVar4;
   iVar1 = check_flag_and_null_byte(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);

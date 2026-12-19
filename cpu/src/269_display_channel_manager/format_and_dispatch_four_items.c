@@ -18,7 +18,6 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
   uint32_t *puVar6;
   int iVar7;
   int *piVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x78..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     char* pcStack_78;

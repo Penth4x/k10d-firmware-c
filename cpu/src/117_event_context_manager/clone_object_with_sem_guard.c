@@ -22,7 +22,6 @@ int clone_object_with_sem_guard(int param_1,void *param_2)
 {
   int iVar1;
   cls_1059f170 *pcVar2;
-  cls_1059f170 *pcVar3;
   int iVar4;
   
   iVar1 = twai_sem_obj((uint32_t *)(param_1 + 0x6c),(int)(_DAT_105a2bf4/*ROM*/));

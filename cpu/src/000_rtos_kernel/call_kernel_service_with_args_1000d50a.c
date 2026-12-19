@@ -18,7 +18,6 @@
 uint64_t call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   struct {   /* stock frame layout: SP-0x40 .. SP-0x20 (0x20 bytes) */
     uint8_t auStack_40[16];

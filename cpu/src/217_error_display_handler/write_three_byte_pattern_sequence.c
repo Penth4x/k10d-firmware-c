@@ -22,7 +22,6 @@
 void write_three_byte_pattern_sequence(uint32_t *param_1,uint param_2,void *param_3,void *param_4)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint16_t *puVar1_h;
   /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

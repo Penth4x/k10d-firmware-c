@@ -26,7 +26,6 @@ uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *para
   int iVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x28..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_28;

@@ -11,7 +11,6 @@ int write_bytes_via_virtual_interface(cls_105b9aac *param_1,int param_2,uint par
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint uStack_20;
   uint uStack_1c;
   uint8_t auStack_a[2];

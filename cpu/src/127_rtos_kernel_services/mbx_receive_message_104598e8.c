@@ -17,7 +17,6 @@ bool mbx_receive_message_104598e8(uint32_t *param_1, uint32_t *param_2, uint32_t
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

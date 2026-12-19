@@ -29,7 +29,6 @@ uint32_t poll_until_two_shorts_change(void *param_1)
   short sVar7;
   short sVar8;
   uint32_t uVar9;
-  uintptr_t sp;
   uint32_t *puVar10;
   uint32_t auStack_28[2];
   

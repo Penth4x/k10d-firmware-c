@@ -28,7 +28,6 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
   cls_105a6ef4 *puVar5;
   uint uVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   /* stock frame offsets 0xf0..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     cls_105a6cfc obj_f0;

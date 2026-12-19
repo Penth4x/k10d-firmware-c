@@ -26,7 +26,6 @@ void issue_sr_dma_command(int param_1,int param_2)
   uint32_t uVar3;
   uint32_t uVar4;
   char *pcVar5;
-  uintptr_t sp;
   uint32_t *puVar6;
   uint8_t local_88 [8];
   uint8_t auStack_64 [80];

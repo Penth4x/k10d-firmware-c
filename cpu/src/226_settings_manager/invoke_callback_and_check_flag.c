@@ -27,7 +27,6 @@ bool invoke_callback_and_check_flag(int param_1,uint32_t param_2)
   uint32_t *puVar4;
   int iVar5;
   code *pcVar6;
-  uintptr_t sp;
   uint32_t *puVar7;
   uint8_t local_14 [4];
   

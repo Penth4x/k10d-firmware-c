@@ -20,7 +20,6 @@ uint32_t build_and_pass_three_word_struct(int param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105b572c cStack_1c0;
   
   cls_105b572c_new(&cStack_1c0);

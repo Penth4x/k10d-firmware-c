@@ -22,7 +22,6 @@ uint32_t build_three_object_sequence_104d9d9c(uint32_t param_1,void *param_2,uin
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_48;
   struct {   /* stock frame layout: SP-0x68 .. SP-0x8 (0x60 bytes) */
     cls_105bb0b8 cStack_68;  /* +0x00 */

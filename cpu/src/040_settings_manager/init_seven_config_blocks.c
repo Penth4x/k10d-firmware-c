@@ -22,7 +22,6 @@ void init_seven_config_blocks(cls_105634f0 *param_1,uint32_t param_2,void *param
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   int *piVar3;
   uint32_t auStack_2c[4];
   

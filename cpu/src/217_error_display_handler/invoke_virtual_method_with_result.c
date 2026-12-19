@@ -21,7 +21,6 @@ bool invoke_virtual_method_with_result(int *param_1,void *param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

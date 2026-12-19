@@ -60,7 +60,6 @@ void init_object_with_two_flags_10426266(int param_1,uint16_t *param_2)
     uint8_t uStack_a;
     uint8_t uStack_9;
   } _cfg_5c;
-  uintptr_t sp;
   _cfg_5c.uStack_5c = 1;
   _cfg_5c.uStack_59 = 1;
   _cfg_5c.uStack_5b = 0;

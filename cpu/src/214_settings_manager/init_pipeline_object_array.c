@@ -35,7 +35,6 @@ uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2)
   int iVar13;
   uint uVar14;
   uint uVar15;
-  uintptr_t sp;
   int *piVar16;
   /* stock frame offsets 0xdc..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

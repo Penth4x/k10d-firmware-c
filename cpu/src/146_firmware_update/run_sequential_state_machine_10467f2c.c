@@ -25,7 +25,6 @@ uint32_t run_sequential_state_machine_10467f2c(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_c [4];
   
   iVar1 = call_helper_with_offset_620((int)param_1,auStack_c);

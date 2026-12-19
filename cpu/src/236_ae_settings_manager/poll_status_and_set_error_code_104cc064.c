@@ -24,7 +24,6 @@ void poll_status_and_set_error_code_104cc064(int param_1)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   bool bVar3;
   uint uStack_c;
   

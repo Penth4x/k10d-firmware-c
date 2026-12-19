@@ -27,7 +27,6 @@ void actuator_drive
   uint uVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   int *piVar5;
   int local_34 [5];
   

@@ -15,7 +15,6 @@ uint32_t build_status_word_from_flags(int param_1,uint32_t *param_2)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   get_or_init_heap_block();

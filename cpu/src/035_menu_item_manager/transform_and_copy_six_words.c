@@ -16,7 +16,6 @@ void transform_and_copy_six_words(int param_1,int param_2)
   uint32_t ret_tmp_[3];
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t auStack_18 [3];
   
   alloc_two_word_pair_1045c3dc(auStack_18 + 1,*(uint32_t *)(param_2 + 0x48),*(uint32_t *)(param_2 + 0x4c));

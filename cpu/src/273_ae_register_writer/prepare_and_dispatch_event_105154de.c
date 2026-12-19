@@ -21,7 +21,6 @@ uint prepare_and_dispatch_event_105154de(int param_1,int param_2,int param_3,uin
 {
   uint uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint *puVar3;
   uint8_t local_28 [16];
   

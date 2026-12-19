@@ -24,7 +24,6 @@ uint parse_numeric_expression(uint32_t *param_1,int param_2,char *param_3,void *
   int iVar3;
   uint uVar4;
   int iVar5;
-  uintptr_t sp;
   bool bVar6;
   bool bVar7;
   uint uStack_c;

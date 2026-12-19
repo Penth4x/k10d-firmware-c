@@ -26,7 +26,6 @@ void dispatch_event_by_type_105116a8(int param_1,void *param_2,uint32_t param_3,
   void *puVar2;
   int iVar3;
   uint32_t *puVar4;
-  uintptr_t sp;
   uint8_t auStack_58 [80];
   
   switch ((uintptr_t)param_2) {

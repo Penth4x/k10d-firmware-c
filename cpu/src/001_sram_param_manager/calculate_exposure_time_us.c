@@ -26,7 +26,6 @@ uint32_t calculate_exposure_time_us(uint16_t *param_1)
   uint uVar1;
   uint uVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   ushort auStack_2c [20];
   
   auStack_2c[1] = 10;

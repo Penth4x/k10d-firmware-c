@@ -41,7 +41,6 @@ uint32_t match_service_token(void *param_1,void *param_2,uint8_t *param_3)
   void *pvVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   uint8_t auStack_4b [16];
   uint8_t auStack_3c [36];
   auStack_4b[0] = 0x66;

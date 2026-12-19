@@ -12,7 +12,6 @@ int init_context_and_dispatch_callback(void *param_1,uint8_t *param_2,int param_
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x1c..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_1c;

@@ -29,7 +29,6 @@ int read_sensor_data_via_cpucom(int *param_1,void *param_2,int *param_3)
   char cVar8;
   uint uVar9;
   int iVar10;
-  uintptr_t sp;
   int iStack_40;
   uint uStack_3c;
   int iStack_38;

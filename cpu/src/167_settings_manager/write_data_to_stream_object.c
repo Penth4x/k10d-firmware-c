@@ -21,7 +21,6 @@ uint32_t write_data_to_stream_object(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
     cls_105ab468 cStack_2c;  /* +0x00 */
     uint32_t uStack_c;  /* +0x20 */

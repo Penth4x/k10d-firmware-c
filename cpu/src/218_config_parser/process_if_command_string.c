@@ -23,7 +23,6 @@ uint32_t process_if_command_string(uint32_t *param_1,char *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint auStack_10[2];
   
   auStack_10[0] = 0;

@@ -40,7 +40,6 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
   cls_105a0774 *pcVar10;
   cls_105a0978 *pcVar11;
   int iVar12;
-  uintptr_t sp;
   pvVar5 = (void *)get_or_init_sram_buffer_104277bc();
   ppuVar1 = (void*)(&param_1->field_0x34);
   forward_three_args_to_helper_10459d64(ppuVar1,1,0x1f);

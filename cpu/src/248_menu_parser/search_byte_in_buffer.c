@@ -19,7 +19,6 @@ uint32_t search_byte_in_buffer(int *param_1,uint param_2,uint *param_3)
 
 {
   uint uVar1;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   cls_105bb0b8_new(&cStack_28);

@@ -29,7 +29,6 @@ void dispatch_viewfinder_update(int param_1,uint param_2)
   int iVar5;
   void *uVar6;
   int iVar7;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iVar_setting = (int)read_setting_by_index(*(int *)(param_1 + 0x28),param_2);

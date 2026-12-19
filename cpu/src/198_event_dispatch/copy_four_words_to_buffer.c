@@ -13,7 +13,6 @@ void copy_four_words_to_buffer(int param_1,int *param_2)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   /* stock frame offsets 0x3c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_3c[12];

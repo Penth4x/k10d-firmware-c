@@ -17,7 +17,6 @@
 void call_helper_with_two_byte_param_1046305a(int *param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[1] = (uint8_t)param_2;

@@ -17,7 +17,6 @@
 void init_object_with_sram_ref_10367096(void *param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   uint8_t *puVar1;
   uint8_t auStack_14 [4];
   

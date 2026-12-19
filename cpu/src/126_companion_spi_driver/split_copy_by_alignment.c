@@ -16,7 +16,6 @@ uint32_t split_copy_by_alignment(uint32_t param_1,uint param_2,uint param_3,uint
   int iVar1;
   uint uVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t *puVar5;
   uint32_t *puVar6;

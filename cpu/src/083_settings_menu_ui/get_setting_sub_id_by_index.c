@@ -22,7 +22,6 @@ uint32_t get_setting_sub_id_by_index(cls_10597054 *param_1,int param_2)
   uint32_t uVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t auStack_1c [5];
   
   uVar1 = 0;

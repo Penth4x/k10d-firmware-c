@@ -20,7 +20,6 @@ int init_lens_update_context_1053e40a(uint32_t *param_1,uint32_t param_2)
 {
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   uint32_t uStack_14;
   
   iVar1 = scan_buffer_for_byte_marker(&uStack_14);

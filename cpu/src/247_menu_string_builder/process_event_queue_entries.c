@@ -28,7 +28,6 @@ uint32_t process_event_queue_entries(uint32_t param_1,int *param_2,uint32_t para
   bool bVar5;
   int iVar4;
   int iVar6;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x8c .. SP-0xc (0x80 bytes) */
     cls_105bb0b8 cStack_8c;  /* +0x00 */
     cls_105bb0b8 cStack_6c;  /* +0x20 */

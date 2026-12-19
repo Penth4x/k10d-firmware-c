@@ -15,7 +15,6 @@ int dispatch_mode_transition_10430fa2(int param_1,int param_2,int param_3,int pa
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   bool bVar4;
   struct {   /* stock frame layout: SP-0x3c .. SP-0x8 (0x34 bytes) */
     cls_1059f170 cStack_3c;  /* +0x00 */

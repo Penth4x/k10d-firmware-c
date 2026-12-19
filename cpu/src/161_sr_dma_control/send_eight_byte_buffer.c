@@ -20,7 +20,6 @@ void send_eight_byte_buffer(uint32_t param_1,int param_2,int param_3)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint8_t auStack_10 [8];
   int iVar3;
   

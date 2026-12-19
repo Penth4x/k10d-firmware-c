@@ -34,7 +34,6 @@ build_exposure_param_block(int param_1,uint32_t param_2,uint32_t *param_3,void *
   uint uVar1;
   uint uVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uVar1 = return_first_word_1045c514(param_3);
   uVar2 = read_struct_field_at_offset_4(param_3);
   _cfg_28.pvStack_1c = (void *)0x0;

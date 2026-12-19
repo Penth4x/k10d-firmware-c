@@ -30,7 +30,6 @@ uint32_t process_event_with_retry_10473fae(int param_1,int param_2)
   int iVar5;
   uint32_t uVar6;
   void *pvVar7;
-  uintptr_t sp;
   uint32_t *puVar8;
   uint32_t auStack_64[1];
   struct {   /* stock S0-0x40 .. S0-0x8: 0x18-byte find header + 0x20-byte cls_105ab468 */

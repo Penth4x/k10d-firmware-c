@@ -25,7 +25,6 @@ void dispatch_mode_parameter_update_1037e436(int menu_id, uint32_t case_index)
   int obj_a;
   int obj_b;
   int vtbl_b;
-  int copy_off;
   uint32_t buf_a[2];
   uint32_t pair_words[4];
   uint32_t scratch_pair[2];

@@ -24,7 +24,6 @@ uint32_t process_three_stage_operation(uint32_t param_1,void *param_2,uint32_t p
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_4c;
   struct {   /* stock frame layout: SP-0x6c .. SP-0x8 (0x64 bytes) */
     cls_105bb0b8 cStack_6c;  /* +0x00 */

@@ -13,7 +13,6 @@ void invoke_virtual_method_on_object_1047d2c2(cls_105aac00 *param_1,uint32_t par
   short sVar1;
   code *pcVar2;
   int *piVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t auStack_18[1];
   

@@ -19,7 +19,6 @@ void check_two_flags_and_write_values(int param_1)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uint16_t uStack_a;
   
   uVar1 = get_sysparam_store_instance();

@@ -23,7 +23,6 @@ uint32_t dispatch_event_by_type_104d9980(uint32_t param_1,int *param_2,uint32_t 
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   cls_105bb0b8_new(&cStack_28);

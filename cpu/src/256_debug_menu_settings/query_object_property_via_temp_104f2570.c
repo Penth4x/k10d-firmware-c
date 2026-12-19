@@ -19,7 +19,6 @@ bool query_object_property_via_temp_104f2570(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

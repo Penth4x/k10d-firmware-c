@@ -31,7 +31,6 @@ uint32_t process_two_point_event(int param_1,uint32_t *param_2,uint8_t *param_3,
   int iVar10;
   uint32_t *puVar11;
   void **ppuVar12;
-  uintptr_t sp;
   cls_105b9458 *pcStack_2d4;
   cls_105b9458 cStack_2ac;
   struct {   /* stock frame layout: the callee reads past auStack_98 */

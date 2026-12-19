@@ -19,7 +19,6 @@
 int call_kernel_with_zero_arg(void)
 
 {
-  uintptr_t sp;
   short sStack_6;
   
   sStack_6 = 0;

@@ -38,7 +38,6 @@ uint32_t initialize_four_child_objects(cls_105a0d28 *param_1)
   int iVar1;
   void *puVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   alloc_and_zero_struct_1044223e(&_cfg_34.uStack_34);
   _cfg_34.uStack_34 = 0xd00;
   _cfg_34.uStack_30 = 0xd02;

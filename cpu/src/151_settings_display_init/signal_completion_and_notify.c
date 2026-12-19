@@ -25,7 +25,6 @@ void signal_completion_and_notify(int param_1,int *param_2)
   int iVar1;
   int *piVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   piVar2 = (int *)*param_2;

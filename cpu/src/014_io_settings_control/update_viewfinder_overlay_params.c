@@ -27,8 +27,6 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   uint pair_word0;
   uint32_t pair_word1;
   uint32_t *pair_ptr;
-  int iVar9;
-  uintptr_t sp;
   uint16_t *scratch_buf_h;
   uint32_t auStack_44[2];
   uint32_t pair_buf [3];

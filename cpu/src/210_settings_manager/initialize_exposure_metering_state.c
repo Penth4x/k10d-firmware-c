@@ -30,7 +30,6 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   int iVar5;
   int iVar6;
   uint16_t *puVar7;
-  uintptr_t sp;
   uint32_t *puVar8;
   uint32_t auStack_40[3];
   uint16_t metering_keys[6];          /* contiguous: passed to the class ctors as a uint16_t table */

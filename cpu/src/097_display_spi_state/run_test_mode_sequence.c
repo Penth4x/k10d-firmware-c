@@ -33,7 +33,6 @@ void run_test_mode_sequence(int param_1)
   int iVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   int iStack_20;
   int iStack_18;
   _cfg_14.uStack_14 = 0;

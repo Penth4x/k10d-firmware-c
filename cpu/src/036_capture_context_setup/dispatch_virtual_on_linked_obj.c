@@ -24,7 +24,6 @@ void dispatch_virtual_on_linked_obj(cls_1055a304 *param_1,uint32_t param_2)
   short sVar1;
   int *piVar2;
   int iVar3;
-  uintptr_t sp;
   uint8_t auStack_14 [12];
   
   if (param_1->field_0x80 == '\0') {

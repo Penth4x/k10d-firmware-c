@@ -21,7 +21,6 @@ uint32_t trim_buffer_by_byte_value(int *param_1,uint param_2,int param_3)
 {
   uint uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   if ((*param_1 == 0) || (param_1[1] == 0)) {

@@ -26,7 +26,6 @@ uint32_t poll_and_update_state_entry(void *param_1,uint32_t param_2)
   bool bVar3;
   uint uVar4;
   uint uVar5;
-  uintptr_t sp;
   int iStack_c;
   
   uVar5 = (uint)*(ushort *)(*(int *)((int)param_1 + 0x34) + 4);

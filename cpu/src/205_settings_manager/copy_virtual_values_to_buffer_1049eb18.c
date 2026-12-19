@@ -27,7 +27,6 @@ void copy_virtual_values_to_buffer_1049eb18(int param_1)
   int iVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   
   piVar1 = (int *)get_or_create_singleton_object_104a93d0();
   iVar4 = param_1 + 0xfc;

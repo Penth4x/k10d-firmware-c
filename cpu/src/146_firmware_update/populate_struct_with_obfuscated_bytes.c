@@ -30,7 +30,6 @@ void populate_struct_with_obfuscated_bytes(void *param_1,uint32_t param_2,uint32
   void *pvVar2;
   uint32_t uVar3;
   int iVar4;
-  uintptr_t sp;
   iVar1 = get_or_create_camera_object();
   *(uint32_t *)((int)param_1 + 0x248) = *(uint32_t *)(iVar1 + 0xc);
   pvVar2 = (void *)get_or_init_sram_buffer_104277bc();

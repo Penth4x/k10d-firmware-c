@@ -39,7 +39,6 @@ int write_card_data_in_chunks(int param_1,void *param_2)
   uint32_t *puVar8;
   int iVar9;
   char *pcVar10;
-  uintptr_t sp;
   uint uStack_c0;
   void *pvStack_b0;
   int iStack_ac;

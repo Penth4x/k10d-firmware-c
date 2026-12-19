@@ -20,7 +20,6 @@ uint32_t query_object_property_via_temp_104f2482(int param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   empty_stub_function_103b76f0(0);

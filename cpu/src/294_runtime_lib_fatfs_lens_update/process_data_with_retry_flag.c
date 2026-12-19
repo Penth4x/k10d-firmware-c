@@ -13,7 +13,6 @@ int process_data_with_retry_flag(void *param_1)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t uStack_10;
   
   iVar1 = lookup_table_entry_by_match(param_1,&uStack_10);

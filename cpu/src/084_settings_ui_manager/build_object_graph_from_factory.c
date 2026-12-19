@@ -45,7 +45,6 @@ void build_object_graph_from_factory(cls_105977ac *param_1,uint32_t param_2,void
   void *iVar23;
   uint8_t *puVar24;
   uint8_t *puVar25;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iterate_range_and_call_match((void *)(param_1->field_0x4),(uint *)0x1054d104/*ROM*/,(void *)(param_3),(void *)(param_4));

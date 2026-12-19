@@ -22,7 +22,6 @@ void register_and_dispatch_menu_mode_1038b194(int param_1,uint32_t param_2)
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   uint32_t auStack_18[4];
   
   iVar1 = menu_item_register(param_1,0x3100045);

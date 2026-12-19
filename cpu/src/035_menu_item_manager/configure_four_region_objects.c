@@ -37,8 +37,6 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   uint32_t tmp_val2;
   uint region_c_offset;
   uint region_c_size;
-  int loop_idx;
-  uintptr_t sp;
   byte flag_disabled;
   uint region_a_size;
   uint region_a_offset;

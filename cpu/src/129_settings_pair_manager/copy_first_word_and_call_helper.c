@@ -17,7 +17,6 @@
 void copy_first_word_and_call_helper(uint32_t *param_1,int *param_2)
 
 {
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   auStack_10[0] = *param_1;

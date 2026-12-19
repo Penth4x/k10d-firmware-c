@@ -30,7 +30,6 @@ void init_event_struct_and_dispatch_104f827a(int param_1,void *param_2,void *par
     uint32_t uStack_c;
   } _cfg_38;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_38.uStack_12 = 0;
   _cfg_38.uStack_38 = 0;
   _cfg_38.uStack_24 = param_5;

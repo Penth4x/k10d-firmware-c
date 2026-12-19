@@ -20,7 +20,6 @@ uint32_t grow_dynamic_buffer_1045ca6c(int *param_1,uint param_2)
   uint32_t uVar1;
   uint32_t *puVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   if ((uint)((int)(((uint)(param_1[2] - *param_1 >> 1) >> 0x1e) + (param_1[2] - *param_1)) >> 2) <

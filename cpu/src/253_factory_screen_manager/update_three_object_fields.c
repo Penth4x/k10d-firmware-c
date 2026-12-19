@@ -26,7 +26,6 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int aiStack_2c[3];

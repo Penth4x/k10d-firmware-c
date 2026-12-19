@@ -20,7 +20,6 @@ uint32_t get_setting_or_compute_value(int param_1,int param_2)
 {
   uint uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   uVar2 = 0;

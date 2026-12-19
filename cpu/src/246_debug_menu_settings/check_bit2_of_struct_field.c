@@ -20,7 +20,6 @@
 bool check_bit2_of_struct_field(int param_1)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

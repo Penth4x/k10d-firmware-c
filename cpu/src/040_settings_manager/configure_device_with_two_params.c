@@ -21,7 +21,6 @@ void configure_device_with_two_params(cls_10563c60 *param_1,uint32_t param_2,voi
 
 {
   void *pvVar1;
-  uintptr_t sp;
   int *piVar2;
   uint32_t auStack_20[4];
   

@@ -24,7 +24,6 @@ void poll_event_loop_with_timeout(cls_105b2b70 *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint uStack_c;
   
   init_object_with_heap_blocks_10486238((int)(param_1),(int)(((uint32_t *)&(param_1->field_0x4))[1]));

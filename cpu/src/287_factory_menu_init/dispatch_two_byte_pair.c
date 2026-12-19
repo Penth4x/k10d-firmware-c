@@ -21,7 +21,6 @@ uint32_t dispatch_two_byte_pair(int param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   auStack_10[0] = 0;

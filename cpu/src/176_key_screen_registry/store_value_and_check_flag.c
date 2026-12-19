@@ -21,7 +21,6 @@
 bool store_value_and_check_flag(void *param_1,uint32_t param_2)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   *(uint32_t *)((int)param_1 + 0x14) = param_2;

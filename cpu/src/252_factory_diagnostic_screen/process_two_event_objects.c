@@ -26,7 +26,6 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
   void *pvVar3;
   uint uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   bool bVar6;
   char acStack_88 [64];
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */

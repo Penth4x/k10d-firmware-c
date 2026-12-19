@@ -23,7 +23,6 @@ void init_object_with_two_ids_1048f478(int param_1,uint32_t param_2,uint16_t par
 
 {
   uint32_t *puVar1;
-  uintptr_t sp;
   struct {   /* stock frame layout: the callee reads past iStack_30 */
     int iStack_30;
     uint32_t * puStack_2c;

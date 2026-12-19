@@ -20,7 +20,6 @@ int dispatch_state_transition_10448ddc(void *param_1,int param_2,uint param_3,ui
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piVar2;
   uint32_t auStack_18[1];
   

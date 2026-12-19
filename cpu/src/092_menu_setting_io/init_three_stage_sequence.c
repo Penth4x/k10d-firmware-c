@@ -25,7 +25,6 @@ void init_three_stage_sequence(void *param_1)
   uint32_t uVar3;
   uint32_t uVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint32_t *puVar6;
   
   puVar6 = (uint32_t *)((uint8_t *)stk_frame + 0x0);

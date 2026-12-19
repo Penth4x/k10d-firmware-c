@@ -31,7 +31,6 @@ void initialize_subobject_with_config(void *param_1)
   } _cfg_2c;
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uVar1 = (uintptr_t)(cls_105c11c8_new((cls_105c11c8 *)0x0));
   *(uint32_t *)((int)param_1 + 0x14) = uVar1;
   _cfg_2c.uStack_2c = 0xd60;

@@ -23,7 +23,6 @@ void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
   ushort uVar1;
   uint32_t uVar2;
   short *psVar3;
-  uintptr_t sp;
   short auStack_c[2];
   
   uVar2 = menu_item_register(*param_1,0x18c0059);

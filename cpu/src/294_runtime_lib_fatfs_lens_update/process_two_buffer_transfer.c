@@ -20,7 +20,6 @@ int process_two_buffer_transfer(uint32_t param_1,uint32_t param_2)
      the CALLER's leftover r11 (saved by stm1, never set here; the caller 0x1047fd1e does not set it either), a
      value C cannot reproduce. 0 makes the release take its default case. NOT proven equal to stock on that path. */
   ushort caller_r11 = 0;
-  uintptr_t sp;
   uint32_t *puVar5;
   /* stock frame offsets 0xd8..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

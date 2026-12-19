@@ -17,7 +17,6 @@
 uint32_t read_word_at_offset_0xc4_1041da6c(void *param_1)
 
 {
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

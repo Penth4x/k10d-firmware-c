@@ -19,7 +19,6 @@ uint32_t get_mode_specific_setting_id_103df032(cls_105969f8 *param_1,int param_2
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t auStack_40 [14];
   
   uVar1 = 0;

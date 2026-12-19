@@ -18,7 +18,6 @@ int call_helper_with_stack_byte(int *param_1,uint8_t param_2,int param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   uStack_9 = param_2;

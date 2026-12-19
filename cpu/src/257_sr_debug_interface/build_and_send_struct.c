@@ -49,7 +49,6 @@ void build_and_send_struct(int param_1,uint32_t *param_2)
     uint32_t uStack_c;
   } _cfg_58;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_58.uStack_4c = 1;
   _cfg_58.uStack_4b = 0;
   _cfg_58.uStack_2c = 0;

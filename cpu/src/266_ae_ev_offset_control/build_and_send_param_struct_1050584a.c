@@ -69,7 +69,6 @@ void build_and_send_param_struct_1050584a(int param_1,int param_2,void *param_3,
   } _cfg_80;
   ushort uVar1;
   int iVar2;
-  uintptr_t sp;
   if (param_2 == 0) {
     iVar2 = 0x20;
   }

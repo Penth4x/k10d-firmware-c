@@ -24,7 +24,6 @@ int send_data_chunk_with_retry(void *param_1,int param_2,int *param_3,int *param
   int iVar1;
   int iVar2;
   void *pvVar3;
-  uintptr_t sp;
   int *piVar4;
   uint32_t auStack_48[2];
   struct {   /* stock frame layout: the callee reads past auStack_40 */

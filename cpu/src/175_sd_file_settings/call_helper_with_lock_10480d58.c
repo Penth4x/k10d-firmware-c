@@ -22,7 +22,6 @@ bool call_helper_with_lock_10480d58(int param_1,uint32_t param_2,uint32_t param_
 {
   int iVar1;
   bool bVar2;
-  uintptr_t sp;
   int *piVar3;
   uint32_t auStack_20[1];
   

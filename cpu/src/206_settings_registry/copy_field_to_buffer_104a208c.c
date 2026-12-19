@@ -17,7 +17,6 @@ void copy_field_to_buffer_104a208c(int param_1,int param_2)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   char acStack_1c [20];
   
   uVar1 = get_or_init_sram_block_1049c644();

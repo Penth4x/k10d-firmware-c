@@ -30,7 +30,6 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
   uint uVar2;
   uint uVar3;
   int iVar4;
-  uintptr_t sp;
   int aiStack_68 [2];
   struct {
     uint8_t auStack_60[4];

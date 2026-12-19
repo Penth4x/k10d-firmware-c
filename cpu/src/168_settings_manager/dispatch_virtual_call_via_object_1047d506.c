@@ -20,7 +20,6 @@ void dispatch_virtual_call_via_object_1047d506(cls_105aac00 *param_1,uint32_t pa
   short sVar1;
   code *pcVar2;
   int *piVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t auStack_18[1];
   

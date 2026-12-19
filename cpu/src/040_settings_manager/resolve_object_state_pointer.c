@@ -26,7 +26,6 @@ cls_10562a24 * resolve_object_state_pointer(cls_10562a24 *param_1,int *param_2)
   cls_10562a24 *pcVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   int iStack_c;
   
   pcVar1 = (cls_10562a24 *)dispatch_state_transition_10394958((cls_10563098 *)param_1,param_2);

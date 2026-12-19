@@ -24,7 +24,6 @@ uint32_t dispatch_event_to_handler_104d9160(uint32_t param_1,void *param_2,uint3
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   cls_105bb0b8 cStack_28;
   
   cls_105bb0b8_new(&cStack_28);

@@ -29,7 +29,6 @@ int parse_structured_data_block(int param_1,uint32_t param_2)
   uint16_t *puVar5;
   int iVar6;
   int iVar7;
-  uintptr_t sp;
   /* stock frame offsets 0x138..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_138;

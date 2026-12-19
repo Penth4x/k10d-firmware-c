@@ -34,7 +34,6 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
   int iVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint8_t *puVar4;
   uint32_t *puVar5;
   uint8_t auStack_5c [8];

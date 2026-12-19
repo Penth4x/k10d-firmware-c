@@ -21,7 +21,6 @@ uint clamp_value_to_range(int param_1)
   uint32_t uVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   uint uStack_c;
   
   uVar1 = FUN_104e4bb6((int)(get_shared_sram_buffer()));

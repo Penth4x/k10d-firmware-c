@@ -22,7 +22,6 @@ uint32_t queue_event_with_payload(void *param_1,int param_2,char *param_3)
   int iVar1;
   int *piVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   int *piStack_c;
   
   iVar1 = count_string_bytes(param_3);

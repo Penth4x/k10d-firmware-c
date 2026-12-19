@@ -74,7 +74,6 @@ int process_exposure_parameter_update(int param_1,int *param_2)
   uint32_t *puVar3;
   int *piVar4;
   int *piVar5;
-  uintptr_t sp;
   bool bVar6;
   bool bVar7;
   int iStack_a4;

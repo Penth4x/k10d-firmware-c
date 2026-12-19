@@ -27,7 +27,6 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
   char *pcVar5;
   uint32_t uVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   uint64_t uVar10;
   uint8_t uStack_9;
   

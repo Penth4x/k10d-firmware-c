@@ -22,7 +22,6 @@ uint32_t initialize_subobject_and_invoke_slot2(void *param_1)
 {
   uint32_t uVar1;
   int iVar2;
-  uintptr_t sp;
   int aiStack_10 [2];
   
   uVar1 = (uint32_t)(cls_105aa8bc_new(0));

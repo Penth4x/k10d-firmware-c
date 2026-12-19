@@ -10,7 +10,6 @@ uint32_t map_index_to_bitmask(int param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6f84 cStack_14;
   
   cls_105a6f84_new(&cStack_14);

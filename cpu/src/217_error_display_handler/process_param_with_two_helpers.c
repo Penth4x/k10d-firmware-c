@@ -18,7 +18,6 @@
 uint32_t process_param_with_two_helpers(int param_1,void *param_2,uint32_t param_3,uint32_t r7_in)
 
 {
-  uintptr_t sp;
   char acStack_58 [80];
   
   parse_quoted_path_segment((uint32_t *)(*(uint32_t *)(param_1 + 0x5c)),(int)param_2,acStack_58,(void *)r7_in);

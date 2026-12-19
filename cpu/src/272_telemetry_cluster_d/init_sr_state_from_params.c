@@ -23,7 +23,6 @@ void init_sr_state_from_params(int param_1)
   byte bVar3;
   uint32_t uVar1;
   int iVar4;
-  uintptr_t sp;
   cls_1059e05c cStack_c;
   
   cls_1059e05c_new(&cStack_c);

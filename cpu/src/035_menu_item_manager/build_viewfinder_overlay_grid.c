@@ -38,7 +38,6 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   int iVar12;
   int iVar13;
   int iVar14;
-  uintptr_t sp;
   /* stock frame offsets 0x29c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     int iStack_29c;

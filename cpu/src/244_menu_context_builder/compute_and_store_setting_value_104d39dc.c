@@ -23,7 +23,6 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
   int iVar1;
   uint32_t uVar2;
   uint uVar3;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   if (param_3 < 1) {

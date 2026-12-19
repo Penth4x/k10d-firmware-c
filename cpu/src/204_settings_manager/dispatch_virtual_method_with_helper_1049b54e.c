@@ -26,7 +26,6 @@ int dispatch_virtual_method_with_helper_1049b54e(int param_1,int param_2,int *pa
   ushort uVar1;
   uint32_t uVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t auStack_20[1];
   

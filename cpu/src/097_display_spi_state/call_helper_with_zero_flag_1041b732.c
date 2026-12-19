@@ -17,7 +17,6 @@
 uint32_t call_helper_with_zero_flag_1041b732(void *param_1)
 
 {
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

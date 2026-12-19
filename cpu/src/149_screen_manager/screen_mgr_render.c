@@ -34,7 +34,6 @@ void screen_mgr_render(int param_1)
   int *piVar14;
   int iVar15;
   int iVar16;
-  uintptr_t sp;
   int *piVar17;
   /* stock frame offsets 0x74..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

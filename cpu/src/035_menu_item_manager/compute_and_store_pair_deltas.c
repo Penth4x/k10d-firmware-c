@@ -29,7 +29,6 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
   int iVar6;
   uint32_t second_word;
   int copy_idx;
-  uintptr_t sp;
   int vtbl_slot_offset;
   uint8_t out_buf [8];
   uint32_t block_a [2];

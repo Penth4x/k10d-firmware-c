@@ -19,7 +19,6 @@
 void init_struct_field_at_offset_0x60(int param_1)
 
 {
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

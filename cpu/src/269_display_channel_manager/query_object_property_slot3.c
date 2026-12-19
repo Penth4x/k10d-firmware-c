@@ -18,7 +18,6 @@ uint32_t query_object_property_slot3(int param_1)
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);

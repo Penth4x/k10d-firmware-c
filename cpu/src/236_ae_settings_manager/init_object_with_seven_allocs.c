@@ -24,7 +24,6 @@ void init_object_with_seven_allocs(int param_1)
   int iVar3;
   int iVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint8_t *puVar6;
   int *piVar7;
   uint8_t auStack_24 [16];

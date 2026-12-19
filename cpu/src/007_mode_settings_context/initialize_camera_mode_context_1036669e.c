@@ -18,7 +18,6 @@ cls_105577f8 * initialize_camera_mode_context_1036669e(cls_105577f8 *param_1)
   void *pvVar5;
   cls_105577f8 *pcVar6;
   uint32_t uVar7;
-  uintptr_t sp;
   uint8_t *puVar8;
   bool bVar9;
   /* stock frame offsets 0x1c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

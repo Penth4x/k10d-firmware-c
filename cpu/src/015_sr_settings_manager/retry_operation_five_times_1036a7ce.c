@@ -12,7 +12,6 @@ int retry_operation_five_times_1036a7ce(int param_1,uint32_t param_2,void *param
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_44[5];
   

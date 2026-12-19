@@ -18,7 +18,6 @@
 void write_two_values_to_param2_104a2254(uint32_t param_1,int param_2)
 
 {
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   query_exposure_compensation(param_1,&auStack_10[0]);

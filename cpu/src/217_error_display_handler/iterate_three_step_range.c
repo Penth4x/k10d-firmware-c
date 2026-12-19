@@ -24,7 +24,6 @@ void iterate_three_step_range(int param_1,char *param_2,void *r6_in,void *r7_in)
   uint uVar2;
   uint uVar3;
   uint32_t *puVar4;
-  uintptr_t sp;
   uint8_t *puVar5;
   uint16_t *puVar5_h;
   /* stock frame offsets 0x84..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

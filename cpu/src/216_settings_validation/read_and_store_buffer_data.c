@@ -11,7 +11,6 @@ uint32_t read_and_store_buffer_data(int param_1)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

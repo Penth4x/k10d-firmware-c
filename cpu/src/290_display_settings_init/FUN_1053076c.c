@@ -16,7 +16,6 @@ void FUN_1053076c(int param_1,uint32_t param_2,int param_3)
   uint uVar3;
   int iVar4;
   int iVar5;
-  uintptr_t sp;
   ushort auStack_c [4];
   
   iVar5 = *(int *)(param_1 + 0x10);

@@ -52,7 +52,6 @@ void send_three_mmio_blocks_10504c18(int param_1,int param_2,int param_3)
   } _cfg_50;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   _cfg_50.uStack_40 = 0;
   _cfg_50.uStack_3e = 0;
   _cfg_50.uStack_3c = 0;

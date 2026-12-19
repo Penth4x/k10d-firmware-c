@@ -23,7 +23,6 @@ void configure_display_layer_params(int param_1)
   uint32_t uVar2;
   bool bVar3;
   void *pvVar4;
-  uintptr_t sp;
   signed char acStack_17 [15];
   
   acStack_17[0] = -7;

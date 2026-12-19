@@ -19,7 +19,6 @@ void loop_receive_and_dispatch_message(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t *puStack_c;
   
   puStack_c = (uint32_t *)0x0;

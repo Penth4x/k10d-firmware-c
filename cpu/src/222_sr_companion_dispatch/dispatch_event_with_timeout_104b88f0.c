@@ -27,7 +27,6 @@ int dispatch_event_with_timeout_104b88f0(int param_1,uint32_t param_2,uint32_t p
   uint32_t uVar1;
   uint uVar2;
   int iVar4;
-  uintptr_t sp;
   cls_105a6d8c acStack_28 [7];
   uint8_t uStack_9;
   

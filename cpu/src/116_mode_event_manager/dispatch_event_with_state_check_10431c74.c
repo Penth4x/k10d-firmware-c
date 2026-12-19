@@ -21,7 +21,6 @@ uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   cls_105a8a1c acStack_48 [16];
   
   iVar1 = get_field_at_offset_four_1042ff1c(*(uint32_t *)(param_1 + 0x38),0);

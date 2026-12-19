@@ -29,7 +29,6 @@ void report_three_sensor_metrics(int param_1,void *param_2,void *param_3,void *p
   uint32_t *puVar8;
   uint uVar9;
   int iVar10;
-  uintptr_t sp;
   uint8_t *puVar11;
   uint16_t *puVar11_h;
   /* stock frame offsets 0x4c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

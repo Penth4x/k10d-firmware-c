@@ -20,7 +20,6 @@ void dispatch_virtual_then_call_helper(uint32_t param_1,uint32_t param_2,int par
 
 {
   uint32_t uVar1;
-  uintptr_t sp;
   uint32_t auStack_18 [4];
   
   (((vtbl_entry*)(*(int *)(param_3 + 0xc)))[3].fn)

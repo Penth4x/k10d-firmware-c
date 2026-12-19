@@ -13,7 +13,6 @@ uint append_bytes_to_dynamic_buffer(int *param_1,uint32_t *param_2,uint param_3)
   int iVar2;
   int iVar3;
   uint uVar4;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uVar4 = 0;

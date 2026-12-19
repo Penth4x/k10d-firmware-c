@@ -22,7 +22,6 @@ int validate_lens_fw_chunk(int param_1,uint32_t *param_2)
   void *pvVar3;
   uint uVar4;
   void *pvVar5;
-  uintptr_t sp;
   uint *puVar6;
   /* stock frame offsets 0x30..0x1c: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

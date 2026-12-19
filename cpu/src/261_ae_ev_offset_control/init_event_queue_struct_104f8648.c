@@ -66,7 +66,6 @@ void init_event_queue_struct_104f8648(int param_1,void *param_2,void *param_3,vo
     uint32_t uStack_c;
   } _cfg_74;
   uint32_t *puVar1;
-  uintptr_t sp;
   uint16_t auStack_8c[12];
   _cfg_74.uStack_54 = 0;
   _cfg_74.uStack_1e = 0;

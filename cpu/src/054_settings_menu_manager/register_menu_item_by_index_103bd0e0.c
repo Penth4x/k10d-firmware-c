@@ -24,7 +24,6 @@ void register_menu_item_by_index_103bd0e0(int *param_1,int param_2)
   vfn_menu_rect_t pcVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   
   iVar4 = 0x18;
   if (*(char *)(param_1 + 0xe) == '\0') {

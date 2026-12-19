@@ -33,7 +33,6 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
   uint *puVar8;
   void *pvVar9;
   int iVar10;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

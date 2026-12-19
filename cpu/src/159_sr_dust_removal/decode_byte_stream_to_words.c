@@ -34,7 +34,6 @@ int decode_byte_stream_to_words(int param_1,uint32_t param_2,int param_3,int par
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   int iStack_20;
   if (param_3 < 1) {
     iStack_20 = 0;

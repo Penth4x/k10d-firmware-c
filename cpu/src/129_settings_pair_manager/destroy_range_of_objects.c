@@ -26,7 +26,6 @@ void destroy_range_of_objects(cls_105a5be8 *_self_p1)
     int iStack_10;
     int iStack_c;
   } _cfg_1c;
-  uintptr_t sp;
   int auStack_24[2];
   auStack_24[0] = *(int *)(*param_1 + 4);
   auStack_24[1] = *param_1;

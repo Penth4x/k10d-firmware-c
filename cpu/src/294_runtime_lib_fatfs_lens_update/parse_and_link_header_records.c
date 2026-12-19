@@ -14,7 +14,6 @@ int parse_and_link_header_records(void *param_1,char *param_2,int param_3,uint p
   void *pvVar3;
   uint *puVar4;
   int iVar5;
-  uintptr_t sp;
   /* stock frame offsets 0x64..0x0: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint auStack_64[8];

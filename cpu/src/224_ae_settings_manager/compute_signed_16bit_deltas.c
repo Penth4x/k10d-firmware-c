@@ -18,7 +18,6 @@ void compute_signed_16bit_deltas(void *param_1,int param_2)
   uint uVar2;
   uint32_t *puVar3;
   int iVar4;
-  uintptr_t sp;
   
   puVar3 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045c3dc(puVar3,0,0);

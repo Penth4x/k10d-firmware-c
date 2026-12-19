@@ -45,7 +45,6 @@ int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4)
   int iVar21;
   int iVar22;
   int iVar23;
-  uintptr_t sp;
   uint16_t *puVar24_h;
   uint32_t *puVar24_w;
   uint32_t auStack_324[10];

@@ -19,7 +19,6 @@ uint32_t call_helper_with_stack_out_param(int param_1,uint32_t param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

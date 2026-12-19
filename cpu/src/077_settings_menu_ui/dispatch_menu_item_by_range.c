@@ -24,7 +24,6 @@ void dispatch_menu_item_by_range(cls_1059639c *_self_p1)
   int iVar2;
   void *uVar3;
   int iVar4;
-  uintptr_t sp;
   /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_18[2];

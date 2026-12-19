@@ -12,7 +12,6 @@ int build_buffer_with_virtual_prefix(cls_105c0074 *param_1,int param_2)
   int iVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = 0;

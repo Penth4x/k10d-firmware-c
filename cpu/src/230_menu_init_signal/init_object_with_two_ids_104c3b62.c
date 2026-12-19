@@ -29,7 +29,6 @@ uint32_t init_object_with_two_ids_104c3b62(int param_1,void *param_2,uint32_t pa
     void * puStack_c;
   } _cfg_1c;
   uint32_t *puVar1;
-  uintptr_t sp;
   _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
   puVar1 = (uint32_t *)(param_1 + 0x78);
   _cfg_1c.uStack_14 = 0x1130001;

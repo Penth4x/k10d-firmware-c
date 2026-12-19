@@ -21,7 +21,6 @@ int set_mode_flag_and_update_ctrl(int param_1,int param_2,int param_3,uint32_t p
 {
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   int iStack_48;
   struct {   /* stock frame layout: SP-0x3c .. SP-0x8 (0x34 bytes) */
     cls_1059f170 cStack_3c;  /* +0x00 */

@@ -22,7 +22,6 @@ uint32_t check_string_has_trailing_space(uint32_t param_1,void *param_2,int para
   void *pvVar3;
   int iVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   heap_alloc_one_byte_1045926e((int)&uStack_9);

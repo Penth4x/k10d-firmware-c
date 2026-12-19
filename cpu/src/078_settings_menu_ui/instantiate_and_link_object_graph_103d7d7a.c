@@ -61,7 +61,6 @@ void instantiate_and_link_object_graph_103d7d7a(cls_1059656c *param_1,uint32_t p
   void *pvVar40;
   uint8_t *puVar41;
   void *pvVar42;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iterate_range_and_call_match((void *)(param_1->field_0x4),(uint *)0x1054b548/*ROM*/,(void *)(param_3),(void *)(param_4));

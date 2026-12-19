@@ -25,7 +25,6 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
   uint16_t uVar3;
   vfn_menu_rect_t pcVar4;
   int iVar5;
-  uintptr_t sp;
   
   param_1->field_0x18 = param_2;
   if ((param_2 == 0x18e0011) || (param_2 == 0x18e005d)) {

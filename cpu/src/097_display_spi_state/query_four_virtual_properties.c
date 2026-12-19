@@ -35,7 +35,6 @@ void query_four_virtual_properties(void *param_1)
     uint32_t uStack_c;
   } _cfg_34;
   int iVar1;
-  uintptr_t sp;
   _cfg_34.uStack_34 = 0;
   _cfg_34.uStack_32 = 0;
   _cfg_34.uStack_30 = 0;

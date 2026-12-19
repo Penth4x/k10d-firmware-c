@@ -42,7 +42,6 @@ void format_and_send_message_1048f158(uint16_t *param_1,uint32_t param_2,uint32_
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   
   iVar3 = (*(byte *)(param_1 + 0x13) - 1) * 4;
   if (*(char *)((int)param_1 + 0x27) == '\0') {

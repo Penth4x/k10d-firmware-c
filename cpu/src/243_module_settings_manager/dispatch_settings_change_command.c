@@ -18,7 +18,6 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
   uint uVar7;
   uint32_t uVar8;
   uint32_t uVar9;
-  uintptr_t sp;
   uint *puVar10;
   /* stock frame offsets 0x24..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

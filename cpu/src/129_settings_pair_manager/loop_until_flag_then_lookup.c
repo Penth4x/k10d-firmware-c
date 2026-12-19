@@ -23,8 +23,6 @@ void loop_until_flag_then_lookup(uint32_t param_1,uint32_t param_2,uint32_t para
 {
   uint uVar1;
   uint32_t uVar2;
-  byte in_CF;
-  byte in_ZF;
   
   uVar2 = 0;
   while (lib911_fcmp(param_5,0x42c80000) > 0) {   /* stock: __cmpf vs 100.0f; bls exits */

@@ -20,7 +20,6 @@ int write_data_to_cf_card(uint32_t param_1,void *param_2)
 {
   int iVar1;
   int *piVar2;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   iVar1 = get_or_create_camera_object();

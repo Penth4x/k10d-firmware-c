@@ -24,7 +24,6 @@ uint32_t populate_virtual_buffer_bytes(int *param_1)
   uint8_t uVar3;
   char cVar4;
   byte bVar5;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   init_object_with_buffer(param_1);

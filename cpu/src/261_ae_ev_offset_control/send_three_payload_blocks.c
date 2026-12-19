@@ -38,7 +38,6 @@ void send_three_payload_blocks(int param_1,void *param_2,void *param_3,void *par
   } _cfg_24;
   int iVar1;
   uint32_t *puVar2;
-  uintptr_t sp;
   _cfg_24.uStack_20 = param_5;
   puVar2 = (uint32_t *)(param_1 + 0x38);
   _cfg_24.uStack_14 = 0;

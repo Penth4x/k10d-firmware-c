@@ -16,7 +16,6 @@ int cls_10597dcc_new(cls_10597dcc *param_1)
 {
   void *pvVar1;
   void *pvVar2;
-  uintptr_t sp;
   uint8_t *puVar3;
   uint8_t *puVar4;
   uint8_t auStack_1c [16];

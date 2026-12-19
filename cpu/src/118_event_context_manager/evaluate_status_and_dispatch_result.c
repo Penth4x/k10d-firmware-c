@@ -28,7 +28,6 @@ void evaluate_status_and_dispatch_result(void *param_1)
   int iVar4;
   int iVar5;
   uint32_t uVar7;
-  uintptr_t sp;
   cls_105a8a1c acStack_48 [16];
   
   cls_105a8a1c_new(acStack_48);

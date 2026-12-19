@@ -12,7 +12,6 @@
 bool build_key_event_queue(int param_1,int *param_2)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffff8..) */
   bool bVar1;
   int iVar2;
   int iVar3;
@@ -27,7 +26,6 @@ bool build_key_event_queue(int param_1,int *param_2)
   int iVar12;
   int iVar13;
   int *piVar14;
-  uintptr_t sp;
   int iStack_f8;
   int iStack_f0;
   int iStack_d4;

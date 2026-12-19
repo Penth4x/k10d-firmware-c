@@ -33,7 +33,6 @@ void build_and_send_packet(uint32_t *param_1)
   } _cfg_2c;
   int iVar1;
   uint uVar2;
-  uintptr_t sp;
   param_1[3] = param_1[0xc] * 4 + param_1[3];
   _cfg_2c.uStack_a = 3;
   _cfg_2c.local_2c = 0;

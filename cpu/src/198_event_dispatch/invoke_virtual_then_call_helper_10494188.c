@@ -16,7 +16,6 @@
 uint32_t invoke_virtual_then_call_helper_10494188(int param_1,void *param_2)
 
 {
-  uintptr_t sp;
   int iStack_c;
   int p2_ = (int)param_2;
   

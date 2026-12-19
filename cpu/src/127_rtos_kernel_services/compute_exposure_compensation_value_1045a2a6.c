@@ -19,7 +19,6 @@ int compute_exposure_compensation_value_1045a2a6(uint32_t param_1,uint param_2)
 {
   uint uVar1;
   short sVar2;
-  uintptr_t sp;
   byte abStack_c [8];
   
   abStack_c[0] = 0x32;

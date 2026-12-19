@@ -23,7 +23,6 @@ int run_seven_step_operation_sequence(char *param_1,uint param_2)
 {
   void *pvVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   /* stock frame offsets 0x5c..0x14: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

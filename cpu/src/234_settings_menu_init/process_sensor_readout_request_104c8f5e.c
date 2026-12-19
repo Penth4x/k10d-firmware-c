@@ -21,7 +21,6 @@ bool process_sensor_readout_request_104c8f5e(int param_1)
   uint32_t uVar7;
   uint32_t uVar8;
   uint32_t uVar9;
-  uintptr_t sp;
   int *piVar10;
   uint32_t auStack_260[5];
   struct {   /* stock frame layout: SP-0x22c .. SP-0x8 (0x224 bytes) */

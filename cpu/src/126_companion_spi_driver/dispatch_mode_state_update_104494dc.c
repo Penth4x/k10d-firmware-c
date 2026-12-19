@@ -23,7 +23,6 @@ int dispatch_mode_state_update_104494dc(void *param_1,int param_2,uint param_3,u
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piVar2;
   uint32_t auStack_18[1];
   

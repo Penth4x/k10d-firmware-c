@@ -40,7 +40,6 @@ void compute_and_store_pair_values(int *param_1,int param_2)
   uint8_t *puVar6;
   uint32_t *puVar7;
   int iVar8;
-  uintptr_t sp;
   int *piVar9;
   uint32_t *puVar10;
   uint32_t uChan;

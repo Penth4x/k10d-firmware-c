@@ -29,7 +29,6 @@ uint32_t configure_sensor_readout_mode(int param_1,int param_2,int param_3)
   int iVar3;
   char cVar4;
   int iVar5;
-  uintptr_t sp;
   uint8_t *puVar6;
   uint16_t *puVar6_h;
   /* stock frame offsets 0xa0..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

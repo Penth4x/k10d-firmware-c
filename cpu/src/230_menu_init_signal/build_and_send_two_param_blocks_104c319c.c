@@ -50,7 +50,6 @@ uint32_t build_and_send_two_param_blocks_104c319c(int param_1,void *param_2,void
   
   uint8_t tail_[2];
 } _cfg_54;
-  uintptr_t sp;
   _cfg_54.uStack_44 = 0;
   _cfg_54.uStack_42 = 0;
   _cfg_54.uStack_40 = 0;

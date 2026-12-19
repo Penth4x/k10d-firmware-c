@@ -15,7 +15,6 @@ int validate_and_dispatch_lens_state(uint32_t param_1)
   int iVar2;
   void *pvVar3;
   int *piVar4;
-  uintptr_t sp;
   int *piStack_1c;
   
   iVar2 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&piStack_1c));

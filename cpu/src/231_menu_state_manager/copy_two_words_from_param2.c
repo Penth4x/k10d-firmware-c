@@ -18,7 +18,6 @@ void copy_two_words_from_param2(int param_1,int param_2)
   uint uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   
   uVar1 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
   uVar2 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));

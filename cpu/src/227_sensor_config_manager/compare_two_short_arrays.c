@@ -25,7 +25,6 @@ int compare_two_short_arrays(int param_1,short *param_2,short *param_3)
   int iVar2;
   uint8_t *puVar4;
   uint8_t *puVar5;
-  uintptr_t sp;
   int iStack_38;
   int iStack_34;
   int iStack_28;

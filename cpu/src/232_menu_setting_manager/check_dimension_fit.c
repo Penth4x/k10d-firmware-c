@@ -31,7 +31,6 @@ uint32_t check_dimension_fit(uint32_t param_1,int param_2)
   uint uVar2;
   uint uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   uVar4 = 0;
   if (*(int *)(param_2 + 0x18) == 2) {
     pvVar1 = (void *)heap_alloc((void *)1);

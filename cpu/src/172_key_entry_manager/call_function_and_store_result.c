@@ -10,7 +10,6 @@ bool call_function_and_store_result(int param_1,void *param_2,uint32_t *param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

@@ -24,7 +24,6 @@ void dispatch_two_virtual_commands_103c801e(int *param_1)
   void *uVar3;
   uint uVar4;
   int iVar5;
-  uintptr_t sp;
   uint32_t auStack_10 [2];
   
   iVar2 = setting_get(param_1[2],0xa9);

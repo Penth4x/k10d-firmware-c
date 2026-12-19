@@ -21,7 +21,6 @@ int process_buffered_data_block(void *param_1,void *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   /* stock frame offsets 0x2bc..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_2bc[672];

@@ -31,7 +31,6 @@ void register_menu_item_with_split_1038206e(int param_1)
   uint uVar8;
   uint32_t uVar9;
   int iVar10;
-  uintptr_t sp;
   /* stock frame offsets 0x60..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint8_t auStack_60[8];

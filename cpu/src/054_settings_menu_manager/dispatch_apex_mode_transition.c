@@ -33,7 +33,6 @@ uint32_t dispatch_apex_mode_transition(cls_10594f8c *param_1,int param_2)
   uint uVar5;
   uint32_t uVar6;
   signed char cVar7;
-  uintptr_t sp;
   
   uVar6 = 0;
   if (param_2 == 0x1020053) {

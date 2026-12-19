@@ -21,7 +21,6 @@ void send_twenty_identical_entries(void *param_1)
 
 {
   short sVar1;
-  uintptr_t sp;
   int *piVar2;
   /* stock frame offsets 0x2c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

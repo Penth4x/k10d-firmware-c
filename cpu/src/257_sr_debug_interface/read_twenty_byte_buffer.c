@@ -21,7 +21,6 @@ int read_twenty_byte_buffer(int param_1,uint8_t *param_2)
 {
   int iVar1;
   uint8_t uVar2;
-  uintptr_t sp;
   cls_105a6d44 acStack_20 [5];
   uint32_t uStack_c;
   

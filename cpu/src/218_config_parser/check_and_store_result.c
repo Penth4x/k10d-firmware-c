@@ -21,7 +21,6 @@ uint32_t check_and_store_result(uint32_t *param_1,byte *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint auStack_10[2];
   
   auStack_10[0] = 0;

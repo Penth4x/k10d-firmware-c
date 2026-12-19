@@ -20,7 +20,6 @@ bool call_subroutine_and_store_result(int *param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   int iStack_c;
   
   iStack_c = -1;

@@ -25,7 +25,6 @@ uint32_t allocate_and_link_event_object(int param_1,void *param_2)
   int iVar1;
   void *pvVar2;
   uint32_t uVar3;
-  uintptr_t sp;
   ushort uStack_a;
   
   uStack_a = 0;

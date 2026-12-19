@@ -25,7 +25,6 @@ void register_twelve_event_handlers(int param_1)
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   int iVar5;
   
   piVar1 = (int *)get_or_init_sram_object_104a7cf2();

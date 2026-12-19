@@ -19,7 +19,6 @@ uint32_t compute_and_store_setting_value_104d40cc(int param_1,uint32_t param_2,u
 
 {
   int iVar1;
-  uintptr_t sp;
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);

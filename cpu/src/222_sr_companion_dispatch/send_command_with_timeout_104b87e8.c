@@ -24,7 +24,6 @@ int send_command_with_timeout_104b87e8(int param_1,uint param_2)
   uint32_t uVar1;
   uint uVar2;
   int iVar4;
-  uintptr_t sp;
   uint8_t uStack_9;
   
   bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));

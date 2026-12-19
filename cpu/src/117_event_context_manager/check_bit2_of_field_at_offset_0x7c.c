@@ -19,7 +19,6 @@
 bool check_bit2_of_field_at_offset_0x7c(void *param_1)
 
 {
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

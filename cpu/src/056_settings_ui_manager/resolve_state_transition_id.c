@@ -22,7 +22,6 @@ uint32_t resolve_state_transition_id(cls_105953cc *param_1,int param_2)
   uint32_t uVar3 = 0;
   uint uVar4;
   uint32_t *puVar5;
-  uintptr_t sp;
   uint32_t auStack_28 [8];
   
   if (param_2 == 0x10d002d) {

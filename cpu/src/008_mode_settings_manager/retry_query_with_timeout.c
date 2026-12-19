@@ -22,7 +22,6 @@ bool retry_query_with_timeout(void *param_1)
 {
   int iVar1;
   int iVar2;
-  uintptr_t sp;
   uint32_t *puVar3;
   uint32_t auStack_3c[5];
   

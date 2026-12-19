@@ -26,15 +26,12 @@ void process_object_array_with_virtual_calls(cls_105b43cc *param_1,uint32_t para
   int iVar4;
   int iVar5;
   int iVar6;
-  int iVar7;
-  uintptr_t sp;
   int *piStack_6c;
   int iStack_64;
   uint uStack_50;
   uint32_t *apuStack_44 [3];
   uint32_t pair_38[2];             /* vtbl slot 5 returns TWO words here (stock Stack_38..Stack_34) */
   uint8_t auStack_30 [8];
-  uint32_t uStack_2c;
   uint8_t auStack_28 [8];
   uint32_t auStack_20[2];
   uint32_t pair_18[2];             /* 0x1045bc90 writes TWO words here */

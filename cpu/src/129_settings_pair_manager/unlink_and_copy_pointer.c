@@ -10,7 +10,6 @@ void unlink_and_copy_pointer(uint32_t *param_1,void *param_2,uint32_t *param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piStack_10;
   
   if (*(int *)((int)param_2 + 8) != 0) {

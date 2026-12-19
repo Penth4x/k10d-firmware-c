@@ -37,7 +37,6 @@ int decode_bytes_to_words(int param_1,uint32_t param_2,int param_3,int param_4)
   int iVar7;
   int iVar8;
   int iVar9;
-  uintptr_t sp;
   if (param_3 < 1) {
     iVar9 = 0;
   }

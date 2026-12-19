@@ -20,7 +20,6 @@ bool get_upper_half_of_result(void *param_1,uint *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

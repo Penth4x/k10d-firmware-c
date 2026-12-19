@@ -29,7 +29,6 @@ int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param
   void *pvVar1;
   int iVar2;
   uint uVar3;
-  uintptr_t sp;
   uint32_t *puVar4;
   uint32_t auStack_3c[1];
   int iStack_c;

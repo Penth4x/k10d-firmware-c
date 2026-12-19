@@ -53,7 +53,6 @@ void populate_param_block_and_call_driver(int param_1,ushort *param_2,int param_
   byte bVar5;
   byte bVar6;
   byte *pbVar7;
-  uintptr_t sp;
   if (param_3 == 0) {
     param_2[6] = 0xf00;
     param_2[7] = 0xc00;

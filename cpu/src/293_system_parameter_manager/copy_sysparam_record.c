@@ -10,7 +10,6 @@ void copy_sysparam_record(void *param_1,uint32_t *param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t auStack_18 [3];
   int iVar2;
   

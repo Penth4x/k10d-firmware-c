@@ -24,7 +24,6 @@ uint32_t configure_two_objects_and_dispatch(uint32_t param_1,void *param_2,uint3
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   struct {   /* stock frame layout: SP-0x4c .. SP-0xc (0x40 bytes) */
     cls_105bb0b8 cStack_4c;  /* +0x00 */
     cls_105bb0b8 cStack_2c;  /* +0x20 */

@@ -24,7 +24,6 @@ int select_lens_fw_update_entry(uint32_t *param_1,int param_2)
   int iVar1;
   uint32_t uVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   uint32_t *puVar5;
   uint8_t local_54 [8];
   /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */

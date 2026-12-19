@@ -17,7 +17,6 @@ void copy_two_words_to_buffer(int param_1,ushort *param_2)
   uint32_t *puVar1;
   int iVar2;
   int iVar3;
-  uintptr_t sp;
   uint32_t auStack_18 [3];
   
   puVar1 = auStack_18 + 1;

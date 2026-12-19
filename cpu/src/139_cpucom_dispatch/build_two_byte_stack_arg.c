@@ -19,7 +19,6 @@ int build_two_byte_stack_arg(int *param_1,int param_2,uint8_t param_3)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_a[2];
   
   auStack_a[0] = param_2 != 0;

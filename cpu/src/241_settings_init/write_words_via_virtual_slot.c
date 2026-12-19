@@ -19,7 +19,6 @@ uint32_t write_words_via_virtual_slot(cls_105b9aac *param_1,int param_2,uint par
   uint uVar2;
   int iVar3;
   int iVar4;
-  uintptr_t sp;
   iVar3 = *(int *)param_1->field_0x8;
   iVar3 = (((vtbl_entry*)(iVar3))[6].fn)
                     ((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar3))[6].adj,param_1->field_0xc,

@@ -20,7 +20,6 @@ int toggle_object_flag_bit(int param_1,int param_2)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint8_t auStack_10c [259];
   byte local_9;
   

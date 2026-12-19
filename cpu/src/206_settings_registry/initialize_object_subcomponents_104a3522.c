@@ -23,7 +23,6 @@ uint32_t initialize_object_subcomponents_104a3522(int param_1)
   int iVar2;
   int iVar3;
   uint32_t uVar4;
-  uintptr_t sp;
   uint32_t auStack_10[2];
   
   iVar1 = (uint32_t)(cls_105b5d3c_new((cls_105b5d3c *)0x0));

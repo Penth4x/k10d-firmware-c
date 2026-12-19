@@ -18,7 +18,6 @@ uint32_t invoke_object_method_with_three_words(int *param_1)
   uint32_t uVar6;
   byte *pbVar8;
   code *pcVar9;
-  uintptr_t sp;
   int *piVar10;
   uint32_t auStack_28[1];
   

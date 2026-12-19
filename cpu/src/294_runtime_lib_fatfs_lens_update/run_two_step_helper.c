@@ -19,7 +19,6 @@ int run_two_step_helper(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   iVar1 = lookup_table_entry_by_match(param_1,&uStack_c);

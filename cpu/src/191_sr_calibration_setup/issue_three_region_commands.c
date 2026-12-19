@@ -28,7 +28,6 @@ void issue_three_region_commands(ushort *param_1)
   int iVar17;
   int iVar18;
   uint32_t *puVar19;
-  uintptr_t sp;
   uint16_t *puVar20_h;
   uint32_t auStack_40[3];
   

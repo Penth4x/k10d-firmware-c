@@ -27,7 +27,6 @@ uint32_t modset_tokenise(uint32_t *param_1,uint8_t *param_2)
   char *pcVar8;
   int *piVar9;
   int iVar10;
-  uintptr_t sp;
   char *pcStack_5c;
   uint32_t uStack_58;
   struct {   /* stock frame layout: SP-0x48 .. SP-0x8 (0x40 bytes) */

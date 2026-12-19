@@ -17,7 +17,6 @@ cls_105584bc * init_and_wait_for_event_change(cls_105584bc *param_1)
   uint32_t uVar4;
   uint8_t uVar5;
   bool bVar6;
-  uintptr_t sp;
   int iStack_c;
   
   param_1->field_0x14 = 0;

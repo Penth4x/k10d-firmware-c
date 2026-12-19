@@ -22,7 +22,6 @@ int process_lens_firmware_blocks(void *param_1,uint *param_2)
   ushort *puVar6;
   int *piVar7;
   uint uVar8;
-  uintptr_t sp;
   int *piVar9;
   /* stock frame offsets 0x68..0x18: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

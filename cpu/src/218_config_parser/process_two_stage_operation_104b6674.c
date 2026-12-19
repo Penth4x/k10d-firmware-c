@@ -20,7 +20,6 @@ uint32_t process_two_stage_operation_104b6674(uint32_t *param_1,byte *param_2)
 {
   int iVar1;
   uint32_t uVar2;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;

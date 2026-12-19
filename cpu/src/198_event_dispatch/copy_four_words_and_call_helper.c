@@ -19,7 +19,6 @@ void copy_four_words_and_call_helper(int *param_1,void *param_2,uint32_t param_3
 
 {
   int iVar1;
-  uintptr_t sp;
   int aiStack_14 [3];
   int iVar2;
   

@@ -21,7 +21,6 @@ bool build_multi_entry_list(uint32_t param_1,char *param_2,void *param_3,void *p
 {
   int iVar1;
   void *pvVar2;
-  uintptr_t sp;
   bool bVar3;
   uint8_t auStack_18 [16];
   

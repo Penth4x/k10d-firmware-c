@@ -26,7 +26,6 @@ void update_object_fields_and_dispatch(cls_10597c80 *_self_p1,uint32_t param_2)
   byte bVar6;
   uint32_t uVar5;
   int iVar7;
-  uintptr_t sp;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_14[2];

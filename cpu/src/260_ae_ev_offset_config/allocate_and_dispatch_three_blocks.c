@@ -32,7 +32,6 @@ void allocate_and_dispatch_three_blocks(int param_1,int param_2,int param_3)
   uint32_t uVar9;
   uint32_t uVar10;
   int iVar11;
-  uintptr_t sp;
   uint32_t *puVar12;
   uint8_t local_48 [36];
   

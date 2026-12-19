@@ -40,7 +40,6 @@ void process_exposure_status_update(int *param_1)
   uint uVar4;
   int iVar5;
   char *pcVar6;
-  uintptr_t sp;
   void *pvVar7;
   void *pvVar8;
   if (*(ushort *)(param_1 + 0x46) != 0) {

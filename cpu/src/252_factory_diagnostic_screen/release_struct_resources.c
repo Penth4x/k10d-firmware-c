@@ -10,7 +10,6 @@ void release_struct_resources(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   code **ppcVar2;
   code **ppcVar3;
   struct {   /* stock frame layout: SP-0x10 .. SP-0x8 (0x8 bytes) */

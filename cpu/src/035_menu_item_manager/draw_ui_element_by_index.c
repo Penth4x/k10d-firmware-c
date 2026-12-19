@@ -24,8 +24,6 @@ void draw_ui_element_by_index(int item_base, int item_index)
   int obj_b;
   int word_lo;
   int word_hi;
-  int copy_stride;
-  uintptr_t sp;
   uint32_t pair_word0[2];
   uint32_t src_words[4];
   uint32_t dst_pair[2];

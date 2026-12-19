@@ -22,7 +22,6 @@ void dispatch_virtual_slot_three_104a7d2e(cls_105b69b0 *param_1,uint32_t param_2
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t *puVar2;
   uint32_t auStack_1c[1];
   

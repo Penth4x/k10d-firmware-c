@@ -31,7 +31,6 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
   char *pcVar11;
   void *pvVar12;
   int iVar13;
-  uintptr_t sp;
   bool bVar14;
   /* stock frame offsets 0x19..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {

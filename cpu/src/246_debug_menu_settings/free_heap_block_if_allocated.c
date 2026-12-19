@@ -10,7 +10,6 @@ void free_heap_block_if_allocated(int param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

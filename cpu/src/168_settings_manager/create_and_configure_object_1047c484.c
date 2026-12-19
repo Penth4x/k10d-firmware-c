@@ -21,7 +21,6 @@ void create_and_configure_object_1047c484(int param_1,uint32_t param_2)
 {
   uint32_t stk_frame[6];   /* frame slots Ghidra left untyped (stack0xffffffe8..) */
   int iVar1;
-  uintptr_t sp;
   
   cls_105aaebc_new((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
   allocate_pool_block_if_null((cls_105aaebc *)((uint8_t *)stk_frame + 0x0),2,(void *)0x2710);

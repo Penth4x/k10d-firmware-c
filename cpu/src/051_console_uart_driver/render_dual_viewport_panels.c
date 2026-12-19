@@ -28,7 +28,6 @@ void render_dual_viewport_panels(void *param_1)
   int iVar6;
   int iVar7;
   int iVar8;
-  uintptr_t sp;
   /* stock frame offsets 0x5c..0x28: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t* puStack_5c;

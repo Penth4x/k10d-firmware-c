@@ -30,7 +30,6 @@ void issue_sequential_command_updates(int param_1)
   byte bVar5;
   uint16_t *puVar6;
   int iVar7;
-  uintptr_t sp;
   uint8_t *puVar8;
   uint16_t *puVar8_h;
   uint32_t auStackY_a0[4];   /* grown: written through an alias up to +16 */

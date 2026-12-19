@@ -22,7 +22,6 @@ void register_error_menu_item(void *param_1,uint32_t param_2,void *param_3,void 
   void *pvVar3;
   char *pcVar4;
   uint32_t uVar5;
-  uintptr_t sp;
   byte abStack_d [5];
   
   abStack_d[0] = 0x65;

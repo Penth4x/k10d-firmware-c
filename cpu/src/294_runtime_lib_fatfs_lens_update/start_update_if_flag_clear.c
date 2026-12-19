@@ -20,7 +20,6 @@ int start_update_if_flag_clear(void *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   int *piStack_14;
   
   if (*(short *)(*(int *)((int)param_1 + 100) + 0xe) == 0) {

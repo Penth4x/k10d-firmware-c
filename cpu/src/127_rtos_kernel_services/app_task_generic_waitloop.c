@@ -19,7 +19,6 @@ void app_task_generic_waitloop(cls_105a2b50 *param_1)
 
 {
   int iVar1;
-  uintptr_t sp;
   uint32_t uStack_c;
   
   uStack_c = 0;

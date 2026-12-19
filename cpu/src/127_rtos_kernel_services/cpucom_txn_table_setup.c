@@ -22,14 +22,12 @@
 void cpucom_txn_table_setup(void *param_1)
 
 {
-  uint32_t stk_frame[2];   /* frame slots Ghidra left untyped (stack0xfffffffc..) */
   bool bVar1;
   uint8_t *puVar2;
   uint8_t *puVar3;
   int iVar4;
   uint8_t *puVar5;
   int iVar6;
-  uintptr_t sp;
   int iStack_7c;
   int aiStack_78 [29];
 

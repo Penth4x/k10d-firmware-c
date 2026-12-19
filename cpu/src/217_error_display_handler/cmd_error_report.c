@@ -20,7 +20,6 @@ void cmd_error_report(uint32_t *param_1,uint32_t param_2)
 
 {
   void *puVar1;
-  uintptr_t sp;
   uint8_t *puVar2;
   uint16_t *puVar2_h;
   uint32_t auStackY_14[3];   /* grown: written through an alias up to +12 */

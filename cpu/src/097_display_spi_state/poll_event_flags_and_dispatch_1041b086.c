@@ -15,7 +15,6 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
 {
   uint32_t *puVar1;
   int iVar2;
-  uintptr_t sp;
   uint uStack_c;
   
   uStack_c = 0;
