@@ -54,6 +54,32 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
             -Wuninitialized -Werror=uninitialized \
             -Wmaybe-uninitialized -Werror=maybe-uninitialized \
             -Wunused-but-set-variable -Werror=unused-but-set-variable \
+            -Wimplicit-int -Werror=implicit-int \
+            -Wdiv-by-zero -Werror=div-by-zero \
+            -Wshift-negative-value -Werror=shift-negative-value \
+            -Wshift-overflow=2 -Werror=shift-overflow \
+            -Wsizeof-pointer-memaccess -Werror=sizeof-pointer-memaccess \
+            -Wsizeof-array-argument -Werror=sizeof-array-argument \
+            -Wsizeof-pointer-div -Werror=sizeof-pointer-div \
+            -Wmemset-transposed-args -Werror=memset-transposed-args \
+            -Wmemset-elt-size -Werror=memset-elt-size \
+            -Wrestrict -Werror=restrict \
+            -Wdangling-pointer -Werror=dangling-pointer \
+            -Wnull-dereference -Werror=null-dereference \
+            -Wclobbered -Werror=clobbered \
+            -Wenum-compare -Werror=enum-compare \
+            -Wenum-conversion -Werror=enum-conversion \
+            -Woverride-init -Werror=override-init \
+            -Wswitch-unreachable -Werror=switch-unreachable \
+            -Wuse-after-free -Werror=use-after-free \
+            -Winfinite-recursion -Werror=infinite-recursion \
+            -Wempty-body -Werror=empty-body \
+            -Wstring-compare -Werror=string-compare \
+            -Wxor-used-as-pow -Werror=xor-used-as-pow \
+            -Wint-in-bool-context -Werror=int-in-bool-context \
+            -Wmultistatement-macros -Werror=multistatement-macros \
+            -Wpacked-not-aligned -Werror=packed-not-aligned \
+            -Winit-self -Werror=init-self \
             -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
 # lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead
