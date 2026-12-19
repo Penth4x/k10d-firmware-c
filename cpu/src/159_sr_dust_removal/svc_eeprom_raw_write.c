@@ -1,4 +1,4 @@
-/* @k10d call_subroutine_and_set_flag @ 0x1046f510
+/* @k10d svc_eeprom_raw_write @ 0x1046f510
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int call_subroutine_and_set_flag(int param_1,void *param_2,uint32_t param_3)
+int svc_eeprom_raw_write(int param_1,void *param_2,uint32_t param_3)
 
 {
   int iVar1;

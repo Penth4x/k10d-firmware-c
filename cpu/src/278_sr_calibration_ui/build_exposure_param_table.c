@@ -6,8 +6,8 @@
  *   state.
  * summary:
  *   The function reads configuration values from the input object (param_1) and a lookup
- *   table at 0x105d6f90. It conditionally calls call_subroutine_and_flag_on_error or
- *   call_subroutine_and_set_flag based on the configuration type (6 or 7). It then iterates
+ *   table at 0x105d6f90. It conditionally calls svc_eeprom_raw_read or
+ *   svc_eeprom_raw_write based on the configuration type (6 or 7). It then iterates
  *   through a series of calls to build_and_dispatch_draw_params, passing various fields
  *   from the object (such as param_1[0x19] through param_1[0x1e]) and constants to populate
  *   a structure or table. The specific fields and the use of 'exposure' related terms in
@@ -76,13 +76,13 @@ int * build_exposure_param_table(int *param_1)
     pbVar13 = (byte *)(param_1 + 0x21);
     param_1[0x15] = (int)pbVar13;
     if (uVar2 == 6) {
-      call_subroutine_and_flag_on_error(*param_1,puVar8,1);
+      svc_eeprom_raw_read(*param_1,puVar8,1);
       param_1[0x1e] = (int)(uint)*pbVar13 >> 4;
       param_1[0x1d] = *pbVar13 & 0xf;
     }
     else if (uVar2 == 7) {
       *pbVar13 = (byte)(param_1[0x1e] << 4) | (byte)param_1[0x1d];
-      call_subroutine_and_set_flag(*param_1,puVar8,1);
+      svc_eeprom_raw_write(*param_1,puVar8,1);
     }
   }
   uVar14 = 0;

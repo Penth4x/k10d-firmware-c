@@ -1,18 +1,18 @@
-/* @k10d convert_be_words_to_le_bytes @ 0x1046f562
+/* @k10d svc_eeprom_pack_and_write_body @ 0x1046f562
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
  *   Allocates a buffer, converts big-endian 32-bit words from param_4 to little-endian
- *   bytes, and passes the result to call_subroutine_and_set_flag.
+ *   bytes, and passes the result to svc_eeprom_raw_write.
  * summary:
  *   The function calculates the number of 32-bit words needed for param_3 bytes and
  *   allocates a buffer via heap_alloc_2. It then iterates through the source data in
  *   param_4, swapping the byte order of each 32-bit word (converting from big-endian to
  *   little-endian) and storing the result in the allocated buffer. Finally, it constructs a
  *   structure on the stack containing the length and a pointer to the converted data,
- *   passes it to call_subroutine_and_set_flag along with param_1, and frees the temporary
+ *   passes it to svc_eeprom_raw_write along with param_1, and frees the temporary
  *   buffer using heap_free_2. The return value is the result of the
- *   call_subroutine_and_set_flag call.
+ *   svc_eeprom_raw_write call.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -21,7 +21,7 @@
 /* WARNING: Instruction at (ram,0x1046f57c) overlaps instruction at (ram,0x1046f57a)
     */
 
-int convert_be_words_to_le_bytes(int param_1,uint32_t param_2,int param_3,int param_4)
+int svc_eeprom_pack_and_write_body(int param_1,uint32_t param_2,int param_3,int param_4)
 
 {
   struct {
@@ -88,7 +88,7 @@ int convert_be_words_to_le_bytes(int param_1,uint32_t param_2,int param_3,int pa
     _cfg_14.uStack_10 = (uint16_t)param_3;
     _cfg_14.uStack_14 = param_2;
     _cfg_14.iStack_c = iVar6;
-    iVar7 = call_subroutine_and_set_flag(param_1,&_cfg_14.uStack_14,0);
+    iVar7 = svc_eeprom_raw_write(param_1,&_cfg_14.uStack_14,0);
     heap_free_2((void *)(uintptr_t)(iVar6));
   }
   return iVar7;

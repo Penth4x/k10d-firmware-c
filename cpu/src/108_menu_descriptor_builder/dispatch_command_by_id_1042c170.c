@@ -382,7 +382,7 @@ LAB_1042ccc6:
     uVar13 = *(uint32_t *)(iVar10 + 4);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
-    iVar6 = convert_be32_array_to_le_bytes(uVar13,uVar12,uVar11 & 0xffff,iVar6 + 8);
+    iVar6 = svc_transport_pack_and_write_companion(uVar13,uVar12,uVar11 & 0xffff,iVar6 + 8);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -406,7 +406,7 @@ LAB_1042ccc6:
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
     uVar13 = add_eight_to_param(param_3);
-    iVar6 = decode_byte_stream_to_words(uVar15,uVar12,uVar11 & 0xffff,uVar13);
+    iVar6 = svc_transport_unpack_be32_words(uVar15,uVar12,uVar11 & 0xffff,uVar13);
     if (iVar6 == 0) {
       iStack_100 = 0x82;
     }
@@ -423,7 +423,7 @@ LAB_1042ccc6:
       uVar12 = *(uint32_t *)(iVar10 + 4);
       uVar13 = read_struct_field_at_index_1046c7ca(param_3,0);
       uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
-      iVar6 = convert_be_words_to_le_bytes(uVar12,uVar13,uVar11 & 0xffff,iVar6 + 8);
+      iVar6 = svc_eeprom_pack_and_write_body(uVar12,uVar13,uVar11 & 0xffff,iVar6 + 8);
       if (iVar6 != 0) {
         return 0;
       }
@@ -448,7 +448,7 @@ LAB_1042ccc6:
       uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
       uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
       uVar13 = add_eight_to_param(param_3);
-      iVar6 = decode_bytes_to_words(uVar15,uVar12,uVar11 & 0xffff,uVar13);
+      iVar6 = svc_eeprom_read_body_unpack(uVar15,uVar12,uVar11 & 0xffff,uVar13);
       if (iVar6 != 0) {
         return 0;
       }
@@ -458,7 +458,7 @@ LAB_1042ccc6:
   case 0x24:
     set_struct_field_at_offset_4(param_3,0);
     iVar6 = get_or_create_singleton_object_10470d84();
-    request_twai_object(*(uint32_t *)(iVar6 + 4));
+    svc_eeprom_commit_reload(*(uint32_t *)(iVar6 + 4));
     goto LAB_1042c5c2;
   case 0x25:
     set_struct_field_at_offset_4(param_3,0);
@@ -759,7 +759,7 @@ LAB_1042d71c:
     uVar13 = *(uint32_t *)(iVar10 + 4);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
-    iVar6 = serialize_and_send_buffer(uVar13,uVar12,uVar11 & 0xffff,iVar6 + 8);
+    iVar6 = svc_eeprom_pack_and_write_lens(uVar13,uVar12,uVar11 & 0xffff,iVar6 + 8);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -781,7 +781,7 @@ LAB_1042d71c:
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,1);
     uVar13 = add_eight_to_param(param_3);
-    iVar6 = read_bytes_and_pack_words(uVar15,uVar12,uVar11 & 0xffff,uVar13);
+    iVar6 = svc_eeprom_read_lens_unpack(uVar15,uVar12,uVar11 & 0xffff,uVar13);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;

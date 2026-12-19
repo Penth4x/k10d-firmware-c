@@ -1,4 +1,4 @@
-/* @k10d run_release_cycles_1046f9e4 @ 0x1046f9e4
+/* @k10d svc_menu_release_aging_loop @ 0x1046f9e4
  * name: verified (structural evidence: shows "RELEASE TIMES" and "%4d" / "%4d / %4d" (0x105a95d8..) when param_3 != 0; loops param_2 times, or until stopped when param_2 < 1)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 /* WARNING: Instruction at (ram,0x1046fc76) overlaps instruction at (ram,0x1046fc74)
     */
 
-void run_release_cycles_1046f9e4(int param_1,uint8_t *param_2,int param_3,uint8_t *param_4)
+void svc_menu_release_aging_loop(int param_1,uint8_t *param_2,int param_3,uint8_t *param_4)
 
 {
   char cVar1;

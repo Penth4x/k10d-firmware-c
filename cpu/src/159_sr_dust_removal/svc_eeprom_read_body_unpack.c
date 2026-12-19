@@ -1,25 +1,26 @@
-/* @k10d read_bytes_and_pack_words @ 0x1046f6ea
- * name: model (proposed by the local model from the decompile, confidence 0.90)
+/* @k10d svc_eeprom_read_body_unpack @ 0x1046f3b4
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
- *   Allocates a buffer, reads param_3 bytes via call_subroutine_and_flag_on_error, and
- *   packs them into 32-bit big-endian words at param_4.
+ *   Allocates a buffer, calls a helper to fill it, and converts the byte stream into big-
+ *   endian 32-bit words.
  * summary:
- *   Calculates a rounded-up allocation size for param_3 bytes and allocates it via
- *   heap_alloc_2. Calls call_subroutine_and_flag_on_error with param_1, the size, and the
- *   buffer pointer to fill the buffer. Iterates through the buffer, combining 4 bytes at a
- *   time into a 32-bit integer using big-endian byte order (shifts 0x18, 0x10, 8, 0) and
- *   stores it at param_4. Frees the temporary buffer via heap_free_2 and returns the result
- *   of the read call.
+ *   The function calculates a size rounded up to a multiple of 4 based on param_3 and
+ *   allocates a buffer via heap_alloc_2. It initializes the buffer to zero and calls
+ *   svc_eeprom_raw_read with param_1 and a stack-constructed struct
+ *   containing param_2 and the buffer pointer. It then iterates through the buffer, packing
+ *   every 4 bytes into a 32-bit integer in big-endian format (byte 0 at 0x18, byte 3 at
+ *   0x00) and writing the result to param_4. Finally, it frees the temporary buffer using
+ *   heap_free_2 and returns the result from svc_eeprom_raw_read.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x1046f704) overlaps instruction at (ram,0x1046f702)
+/* WARNING: Instruction at (ram,0x1046f3ce) overlaps instruction at (ram,0x1046f3cc)
     */
 
-int read_bytes_and_pack_words(int param_1,uint32_t param_2,int param_3,int param_4)
+int svc_eeprom_read_body_unpack(int param_1,uint32_t param_2,int param_3,int param_4)
 
 {
   struct {
@@ -66,7 +67,7 @@ int read_bytes_and_pack_words(int param_1,uint32_t param_2,int param_3,int param
     _cfg_14.uStack_10 = (uint16_t)param_3;
     _cfg_14.uStack_14 = param_2;
     _cfg_14.iStack_c = iVar8;
-    iVar9 = call_subroutine_and_flag_on_error(param_1,&_cfg_14.uStack_14,1);
+    iVar9 = svc_eeprom_raw_read(param_1,&_cfg_14.uStack_14,0);
     if (0 < iVar3) {
       iVar2 = 0;
       iVar4 = 1;

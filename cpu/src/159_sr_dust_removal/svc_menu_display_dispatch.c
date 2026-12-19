@@ -1,4 +1,4 @@
-/* @k10d dispatch_two_param_operation @ 0x1046f984
+/* @k10d svc_menu_display_dispatch @ 0x1046f984
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_two_param_operation(int param_1,int param_2,uint32_t param_3,uint32_t r7_in)
+void svc_menu_display_dispatch(int param_1,int param_2,uint32_t param_3,uint32_t r7_in)
 
 {
   

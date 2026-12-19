@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int dispatch_event_with_timeout_1046f1d8(int param_1,void *param_2)
+int svc_transport_write_companion_chunk(int param_1,void *param_2)
 
 {
   int iVar1;

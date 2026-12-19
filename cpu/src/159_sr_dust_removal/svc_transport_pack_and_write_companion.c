@@ -1,26 +1,26 @@
-/* @k10d serialize_and_send_buffer @ 0x1046f846
- * name: model (proposed by the local model from the decompile, confidence 0.90)
+/* @k10d convert_be32_array_to_le_bytes @ 0x1046f226
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
- *   Allocates a buffer, copies param_4 bytes into it, and passes it to
- *   call_subroutine_and_set_flag for transmission.
+ *   Allocates a buffer, converts a big-endian 32-bit array to little-endian byte order, and
+ *   passes it to a processing function.
  * summary:
- *   The function calculates the size of param_4 (rounded up to a multiple of 4) and
- *   allocates a heap buffer of that size. It then copies the data from param_4 into the
- *   allocated buffer using a byte-wise loop (likely handling endianness or alignment).
- *   Finally, it constructs a small stack structure containing the original parameters and
- *   the buffer pointer, and calls call_subroutine_and_set_flag with this structure,
- *   returning the result of that call. The allocated buffer is freed via heap_free_2 after
- *   the call.
+ *   The function calculates the size of a new buffer based on param_3 (number of 32-bit
+ *   words) and allocates it using heap_alloc_2. It then iterates through the source array
+ *   (param_4), swapping the byte order of each 32-bit word from big-endian to little-endian
+ *   and storing the result in the new buffer. Finally, it calls
+ *   svc_transport_write_companion_chunk with the original first argument and a pointer to
+ *   a stack structure containing the new buffer pointer and size, then frees the temporary
+ *   buffer using heap_free_2.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-/* WARNING: Instruction at (ram,0x1046f860) overlaps instruction at (ram,0x1046f85e)
+/* WARNING: Instruction at (ram,0x1046f240) overlaps instruction at (ram,0x1046f23e)
     */
 
-int serialize_and_send_buffer(int param_1,uint32_t param_2,int param_3,int param_4)
+int svc_transport_pack_and_write_companion(int param_1,uint32_t param_2,int param_3,int param_4)
 
 {
   struct {
@@ -87,7 +87,7 @@ int serialize_and_send_buffer(int param_1,uint32_t param_2,int param_3,int param
     _cfg_14.uStack_10 = (uint16_t)param_3;
     _cfg_14.uStack_14 = param_2;
     _cfg_14.iStack_c = iVar6;
-    iVar7 = call_subroutine_and_set_flag(param_1,&_cfg_14.uStack_14,1);
+    iVar7 = svc_transport_write_companion_chunk(param_1,&_cfg_14.uStack_14);
     heap_free_2((void *)(uintptr_t)(iVar6));
   }
   return iVar7;

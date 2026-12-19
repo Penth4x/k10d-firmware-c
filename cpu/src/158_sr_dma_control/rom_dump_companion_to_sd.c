@@ -34,7 +34,7 @@ int rom_dump_companion_to_sd(int param_1,void *param_2)
     cfg.buffer = rom_buf;
     for (chunk = 0; chunk < 16; chunk++) {
       cfg.offset = rom_addr;
-      ok = dispatch_event_with_timeout_1046f01e(param_1,&cfg.offset);
+      ok = svc_transport_read_companion_chunk(param_1,&cfg.offset);
       if (ok == 0) break;
       sdfs_write(sd_fs, handle, rom_buf, 0x4000);
       rom_addr += 0x4000;

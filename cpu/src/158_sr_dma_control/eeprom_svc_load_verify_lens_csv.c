@@ -45,20 +45,20 @@ bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
       cfg.offset = 0;
       cfg.size = (uint16_t)eeprom_size;
       cfg.buffer = eeprom_buf;
-      call_subroutine_and_flag_on_error(param_1,&cfg,1);
+      svc_eeprom_raw_read(param_1,&cfg,1);
       verified = eeprom_svc_parse_csv_hex(param_1,(int)eeprom_buf,eeprom_size,(int)csv_buf);
       if (verified) {
         /* Write CSV data back to EEPROM */
         cfg.offset = 0;
         cfg.size = (uint16_t)eeprom_size;
         cfg.buffer = eeprom_buf;
-        call_subroutine_and_set_flag(param_1,&cfg,1);
+        svc_eeprom_raw_write(param_1,&cfg,1);
         /* Re-read and verify */
         verify_buf = (uint8_t *)heap_alloc_2(eeprom_size);
         cfg.offset = 0;
         cfg.size = (uint16_t)eeprom_size;
         cfg.buffer = verify_buf;
-        call_subroutine_and_flag_on_error(param_1,&cfg,1);
+        svc_eeprom_raw_read(param_1,&cfg,1);
         /* Exact stock verify loop: compare byte-by-byte */
         for (i = 0; i < eeprom_size; i++) {
           format_string_to_buffer_10545140(osd_buf,(char *)0x105a9560/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);

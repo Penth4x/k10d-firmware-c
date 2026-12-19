@@ -6,7 +6,7 @@
  *   big-endian 32-bit words.
  * summary:
  *   The function calculates a size based on param_3, allocates a zero-initialized buffer
- *   via heap_alloc_2, and calls dispatch_event_with_timeout_1046f01e with param_1 and
+ *   via heap_alloc_2, and calls svc_transport_read_companion_chunk with param_1 and
  *   param_2. It then iterates through the buffer, packing every 4 bytes into a 32-bit
  *   integer in big-endian format (byte 0 at 0x18, byte 3 at 0x00) and writing the result to
  *   param_4. Finally, it frees the temporary buffer using heap_free_2.
@@ -18,7 +18,7 @@
 /* WARNING: Instruction at (ram,0x1046f088) overlaps instruction at (ram,0x1046f086)
     */
 
-int decode_byte_stream_to_words(int param_1,uint32_t param_2,int param_3,int param_4)
+int svc_transport_unpack_be32_words(int param_1,uint32_t param_2,int param_3,int param_4)
 
 {
   struct {
@@ -67,7 +67,7 @@ int decode_byte_stream_to_words(int param_1,uint32_t param_2,int param_3,int par
     _cfg_14.uStack_10 = (uint16_t)param_3;
     _cfg_14.uStack_14 = param_2;
     _cfg_14.iStack_c = iVar8;
-    iStack_20 = dispatch_event_with_timeout_1046f01e(param_1,&_cfg_14.uStack_14);
+    iStack_20 = svc_transport_read_companion_chunk(param_1,&_cfg_14.uStack_14);
     if (0 < iVar2) {
       iVar7 = 0;
       iVar3 = 1;

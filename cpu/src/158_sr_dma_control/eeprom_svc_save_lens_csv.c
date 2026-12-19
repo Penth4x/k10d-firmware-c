@@ -43,7 +43,7 @@ int eeprom_svc_save_lens_csv(int param_1,void *param_2)
     cfg.buffer = eeprom_buf;
     reset_subobject_at_offset_0x2c_104706a0(param_1);
     addr_str = (char *)0x1;
-    call_subroutine_and_flag_on_error(param_1,&cfg,1);
+    svc_eeprom_raw_read(param_1,&cfg,1);
     reset_subobject_at_offset_0x2c_104706b2(param_1);
     row_count = (uint)(eeprom_size / 16);
     if (0 < row_count) {

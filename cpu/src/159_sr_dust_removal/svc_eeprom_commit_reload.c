@@ -1,4 +1,4 @@
-/* @k10d request_twai_object @ 0x1046f6a0
+/* @k10d svc_eeprom_commit_reload @ 0x1046f6a0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 159_sr_dust_removal (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int request_twai_object(int param_1)
+int svc_eeprom_commit_reload(int param_1)
 
 {
   int iVar1;

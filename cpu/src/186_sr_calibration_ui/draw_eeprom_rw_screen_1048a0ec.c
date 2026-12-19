@@ -70,7 +70,7 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
     pbVar13 = (byte *)(param_1 + 0x21);
     param_1[0x15] = (int)pbVar13;
     if (uVar1 == 6) {
-      call_subroutine_and_flag_on_error(*param_1,puVar7,0);
+      svc_eeprom_raw_read(*param_1,puVar7,0);
       param_1[0x20] = (int)(uint)*pbVar13 >> 4;
       param_1[0x1f] = *pbVar13 & 0xf;
       param_1[0x1e] = (int)(uint)*(byte *)((int)param_1 + 0x85) >> 4;
@@ -79,8 +79,8 @@ int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
     else if (uVar1 == 7) {
       *pbVar13 = (byte)(param_1[0x20] << 4) | (byte)param_1[0x1f];
       *(byte *)((int)param_1 + 0x85) = (byte)(param_1[0x1e] << 4) | (byte)param_1[0x1d];
-      call_subroutine_and_set_flag(*param_1,puVar7,0);
-      request_twai_object(*param_1);
+      svc_eeprom_raw_write(*param_1,puVar7,0);
+      svc_eeprom_commit_reload(*param_1);
     }
   }
   uVar14 = 0;

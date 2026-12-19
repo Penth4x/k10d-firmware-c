@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int call_subroutine_and_flag_on_error(int param_1,void *param_2,uint32_t param_3)
+int svc_eeprom_raw_read(int param_1,void *param_2,uint32_t param_3)
 
 {
   int iVar1;
