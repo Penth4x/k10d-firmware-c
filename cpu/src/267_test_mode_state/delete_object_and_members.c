@@ -24,7 +24,7 @@ void delete_object_and_members(uint32_t *param_1,uint param_2)
   if (param_1 != (uint32_t *)0x0) {
     heap_free((void *)param_1[0x134]);
     cls_105a70a4_delete((cls_105a70a4 *)(param_1 + 0x12f),2);
-    cls_105a5d5c_delete((cls_105a5d5c *)(param_1 + 300),2);
+    cpucom_batt_info_delete((cls_105a5d5c *)(param_1 + 300),2);
     free_heap_if_flag_set_1045c56c(param_1 + 0x12a,2);
     cls_105a6c6c_delete((cls_105a6c6c *)(param_1 + 0x50),2);
     cls_105a6c24_delete((cls_105a6c24 *)(param_1 + 0x47),2);

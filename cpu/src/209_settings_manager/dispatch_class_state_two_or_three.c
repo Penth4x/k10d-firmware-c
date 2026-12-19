@@ -6,7 +6,7 @@
  *   state 2 or 3.
  * summary:
  *   The function allocates a cls_105a5d5c instance on the stack and initializes it using a
- *   value from param_1+0xc. It calls virtual slot 2 (extract_field_by_index_1045d346) to
+ *   value from param_1+0xc. It calls virtual slot 2 (cpucom_batt_info_get_field) to
  *   retrieve a state code. If the code is 2, it calls query_class_property_value; if 3, it
  *   calls query_class_state_value_104aa7c2. The result of the dispatched handler is
  *   returned, and the object is destroyed before exit.
@@ -22,9 +22,9 @@ uint32_t dispatch_class_state_two_or_three(int param_1)
   uint32_t uVar2;
   cls_105a5d5c acStack_14 [3];
   
-  cls_105a5d5c_new(acStack_14);
-  copy_seven_bytes(acStack_14,*(int *)(param_1 + 0xc));
-  iVar1 = extract_field_by_index_1045d346(acStack_14,0);
+  cpucom_batt_info_new(acStack_14);
+  cpucom_batt_info_copy_in(acStack_14,*(int *)(param_1 + 0xc));
+  iVar1 = cpucom_batt_info_get_field(acStack_14,0);
   uVar2 = 0;
   if (iVar1 == 2) {
     uVar2 = query_class_property_value(param_1);
@@ -32,6 +32,6 @@ uint32_t dispatch_class_state_two_or_three(int param_1)
   else if (iVar1 == 3) {
     uVar2 = query_class_state_value_104aa7c2(param_1);
   }
-  cls_105a5d5c_delete(acStack_14,2);
+  cpucom_batt_info_delete(acStack_14,2);
   return uVar2;
 }

@@ -5,9 +5,9 @@
  *   Instantiates a temporary cls_105a5d5c object, initializes it with a field from param_1,
  *   and returns the result of its virtual slot 2 call clamped to 0-4.
  * summary:
- *   The function allocates a cls_105a5d5c object on the stack and calls copy_seven_bytes to
+ *   The function allocates a cls_105a5d5c object on the stack and calls cpucom_batt_info_copy_in to
  *   initialize it using the value at offset 0xc of param_1. It then invokes virtual method
- *   slot 2 (extract_field_by_index_1045d346) with an argument of 2. The return value is
+ *   slot 2 (cpucom_batt_info_get_field) with an argument of 2. The return value is
  *   normalized to a range of 0 to 4, where 0 indicates an out-of-range result. The object
  *   is destroyed before returning the normalized value.
  * @end */
@@ -22,9 +22,9 @@ uint32_t query_class_state_value_104aa7c2(int param_1)
   uint32_t uVar2;
   cls_105a5d5c acStack_14 [3];
   
-  cls_105a5d5c_new(acStack_14);
-  copy_seven_bytes(acStack_14,*(int *)(param_1 + 0xc));
-  iVar1 = extract_field_by_index_1045d346(acStack_14,2);
+  cpucom_batt_info_new(acStack_14);
+  cpucom_batt_info_copy_in(acStack_14,*(int *)(param_1 + 0xc));
+  iVar1 = cpucom_batt_info_get_field(acStack_14,2);
   if (iVar1 == 1) {
     uVar2 = 1;
   }
@@ -40,6 +40,6 @@ uint32_t query_class_state_value_104aa7c2(int param_1)
   else {
     uVar2 = 0;
   }
-  cls_105a5d5c_delete(acStack_14,2);
+  cpucom_batt_info_delete(acStack_14,2);
   return uVar2;
 }

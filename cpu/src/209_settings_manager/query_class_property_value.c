@@ -5,9 +5,9 @@
  *   Instantiates a temporary object, sets a property from param_1, and queries its state
  *   via virtual slot 2.
  * summary:
- *   The function allocates a stack instance of cls_105a5d5c, calls copy_seven_bytes to
+ *   The function allocates a stack instance of cls_105a5d5c, calls cpucom_batt_info_copy_in to
  *   initialize it with the value at param_1+0xc, and then invokes virtual method slot 2
- *   (extract_field_by_index_1045d346) with argument 3. The return value is clamped to the
+ *   (cpucom_batt_info_get_field) with argument 3. The return value is clamped to the
  *   range 0-4, mapping any other result to 0. The object is destroyed before returning.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,9 +21,9 @@ uint32_t query_class_property_value(int param_1)
   uint32_t uVar2;
   cls_105a5d5c acStack_14 [3];
   
-  cls_105a5d5c_new(acStack_14);
-  copy_seven_bytes(acStack_14,*(int *)(param_1 + 0xc));
-  iVar1 = extract_field_by_index_1045d346(acStack_14,3);
+  cpucom_batt_info_new(acStack_14);
+  cpucom_batt_info_copy_in(acStack_14,*(int *)(param_1 + 0xc));
+  iVar1 = cpucom_batt_info_get_field(acStack_14,3);
   if (iVar1 == 1) {
     uVar2 = 1;
   }
@@ -39,6 +39,6 @@ uint32_t query_class_property_value(int param_1)
   else {
     uVar2 = 0;
   }
-  cls_105a5d5c_delete(acStack_14,2);
+  cpucom_batt_info_delete(acStack_14,2);
   return uVar2;
 }

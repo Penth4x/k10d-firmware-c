@@ -9,7 +9,7 @@
  *   objects within param_3 (at offsets 0x1c, 0x30, 0x7c, 0xb0, 0xc4, 0xd8, 0x11c, 0x140,
  *   etc.). It calls virtual methods on these sub-objects to extract values and passes them
  *   to parse_and_store_buffered_records and copy_stream_bytes_into_struct. It also calls
- *   specific getter functions (invoke_virtual_slot_two_1045d4b0, etc.) on a sub-object at
+ *   specific getter functions (cpucom_batt_get_kind, etc.) on a sub-object at
  *   param_3+0x4b0. The pattern suggests serializing or transmitting a large state structure
  *   to a destination object.
  * @end */
@@ -430,31 +430,31 @@ void emit_state_values_to_stream(uint32_t param_1,int param_2,int param_3)
     append_bytes_to_ring_buffer(param_2,0x105d8eec/*ROM*/,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f04/*ROM*/,0);
     iVar4 = param_3 + 0x4b0;
-    pvVar1 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d4b0((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_kind((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f0c/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d4ce((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_level((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f20/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d4ec((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_level((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f34/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)call_virtual_slot_two_1045d50a((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_noload_ad((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f48/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)call_virtual_slot_two_1045d528((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_load_ad((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f5c/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d546((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_noload_ad((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f70/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)invoke_virtual_slot_two_1045d564((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_load_ad((void*)(iVar4));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f84/*ROM*/,0);

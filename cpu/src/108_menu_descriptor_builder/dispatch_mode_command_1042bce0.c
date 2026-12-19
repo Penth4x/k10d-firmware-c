@@ -54,7 +54,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
       uVar4 = 0;
     }
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),1);
-    iVar5 = send_cpucom_command_1045cfdc((int *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 8),1,uVar4);
+    iVar5 = cpucom_batt_send_cmd((int *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 8),1,uVar4);
     iVar3 = 0;
     if (iVar5 == 0) {
       iVar3 = 0x82;

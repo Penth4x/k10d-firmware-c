@@ -8454,21 +8454,21 @@
 	.SECTION	FP_105a2a88, CONST, LOCATE=0x105a2a88
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105a5d50, CONST, LOCATE=0x105a5d50
-	.DATA.L	_cls_105a5cb4_delete
+	.DATA.L	_cpucom_batt_channel_delete
 	.SECTION	FP_105a5d58, CONST, LOCATE=0x105a5d58
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a5d78, CONST, LOCATE=0x105a5d78
-	.DATA.L	_FUN_1045d3c8
+	.DATA.L	_cpucom_batt_info_has_field
 	.SECTION	FP_105a5d80, CONST, LOCATE=0x105a5d80
-	.DATA.L	_FUN_1045d458
+	.DATA.L	_cpucom_batt_info_copy_out
 	.SECTION	FP_105a5d88, CONST, LOCATE=0x105a5d88
-	.DATA.L	_FUN_1045d466
+	.DATA.L	_cpucom_batt_info_data_ptr
 	.SECTION	FP_105a5d90, CONST, LOCATE=0x105a5d90
-	.DATA.L	_FUN_1045d46a
+	.DATA.L	_cpucom_batt_info_mask_byte
 	.SECTION	FP_105a5d98, CONST, LOCATE=0x105a5d98
-	.DATA.L	_FUN_1045d476
+	.DATA.L	_cpucom_batt_info_test_bits
 	.SECTION	FP_105a5da0, CONST, LOCATE=0x105a5da0
-	.DATA.L	_copy_seven_bytes
+	.DATA.L	_cpucom_batt_info_copy_in
 	.SECTION	FP_105a6ab0, CONST, LOCATE=0x105a6ab0
 	.DATA.L	_cpucom_status_channel_delete
 	.SECTION	FP_105a6ab8, CONST, LOCATE=0x105a6ab8

@@ -4220,9 +4220,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a5cb4_delete
+	.DATA.L	_cpucom_batt_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_register_two_cpucom_commands
+	.DATA.L	_cpucom_batt_channel_register_cmds
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
@@ -4248,18 +4248,18 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_resp_handler_type1
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_at_offset_0x34_1045d114
+	.DATA.L	_cpucom_batt_signal_tx_done
 	.DATA.L	0x00000000
-	.DATA.L	_check_mode_and_set_flag
+	.DATA.L	_cpucom_batt_dispatch_cmd_letter
 	.DATA.L	0x00000000
-	.DATA.L	_notify_four_child_objects
+	.DATA.L	_cpucom_batt_notify_listeners
 	.SECTION	VT_105a5d5c, CONST, LOCATE=0x105a5d5c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a5d5c_delete
+	.DATA.L	_cpucom_batt_info_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_by_index_1045d346
+	.DATA.L	_cpucom_batt_info_get_field
 	.SECTION	VT_105a5da4, CONST, LOCATE=0x105a5da4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
