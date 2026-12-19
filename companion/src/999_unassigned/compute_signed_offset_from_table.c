@@ -42,17 +42,7 @@ uint compute_signed_offset_from_table(int param_1,uint param_2)
     }
     iVar1 = divide_two_integers(uVar2 * (param_2 - (byte)((uint8_t *)&DAT_000f9d88)[param_1]),8);
     iVar1 = iVar1 + iVar4;
-    if (iVar3 < 0) {
-      if ((int)uVar2 < 0) {
-        if (iVar1 < iVar3) {
-          iVar1 = iVar3;
-        }
-      }
-      else if (iVar3 < iVar1) {
-        iVar1 = iVar3;
-      }
-    }
-    else if ((int)uVar2 < 0) {
+    if ((int)uVar2 < 0) {
       if (iVar1 < iVar3) {
         iVar1 = iVar3;
       }

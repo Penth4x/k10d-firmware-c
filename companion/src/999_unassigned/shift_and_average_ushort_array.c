@@ -31,7 +31,6 @@ void shift_and_average_ushort_array(int param_1,ushort *param_2)
   ushort *puVar8;
   int iVar9;
   uint16_t uStack_1a[13];   /* stock frame fp-0x1a reaches up to the frame pointer */
-  ushort local_18 [4];
   
   iVar7 = 8;
   do {
@@ -56,7 +55,7 @@ void shift_and_average_ushort_array(int param_1,ushort *param_2)
     do {
       iVar9 = iVar7 + 1;
       puVar4 = puVar3 + 1;
-      local_18[iVar7] = *puVar3;
+      uStack_1a[iVar7 + 1] = *puVar3;
       puVar3 = puVar4;
       puVar6 = param_2;
       iVar7 = iVar9;

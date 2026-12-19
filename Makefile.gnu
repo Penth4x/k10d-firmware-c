@@ -39,8 +39,18 @@ CFLAGS   = $(INPLACE_CFLAGS) -Os -Wa,-mrelax -std=gnu89 -ffreestanding -funsigne
            --param=min-pagesize=0 -Warray-bounds=2 -Werror=array-bounds -Werror=stringop-overflow \
            -Werror=compare-distinct-pointer-types \
            -Wcast-function-type -Werror=cast-function-type \
-           -Wcast-qual -Werror=cast-qual \
-           -I gnu-compat/include -I cpu/include
+            -Wcast-qual -Werror=cast-qual \
+            -Wduplicated-cond -Werror=duplicated-cond \
+            -Wduplicated-branches -Werror=duplicated-branches \
+            -Wlogical-op -Werror=logical-op \
+            -Wmisleading-indentation -Werror=misleading-indentation \
+            -Wnonnull -Werror=nonnull \
+            -Waddress -Werror=address \
+            -Wtautological-compare -Werror=tautological-compare \
+            -Wbool-compare -Werror=bool-compare \
+            -Wsequence-point -Werror=sequence-point \
+            -Wunused-value -Werror=unused-value \
+            -I gnu-compat/include -I cpu/include
 GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
 # lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead
 # compiles the restored decompiled runtime (gnu-compat/runtime/) + C-name

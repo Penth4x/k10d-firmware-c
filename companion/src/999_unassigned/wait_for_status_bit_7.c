@@ -43,7 +43,9 @@ uint32_t wait_for_status_bit_7(void)
     BITS8(0x48c).b6 = 1;
     IO8(0x481) = 0x91;
     standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
+    (void)standby_rd;
     standby_rd = IO8(0x481);
+    (void)standby_rd;
     __asm("\tNOP");
     __asm("\tNOP");
     __asm("\tNOP");

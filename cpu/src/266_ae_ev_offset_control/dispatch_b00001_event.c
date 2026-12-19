@@ -86,15 +86,7 @@ void dispatch_b00001_event(cls_105d5094 *param_1,uint32_t *param_2)
         _cfg_28.uStack_28 = 0xc;
       }
       else if (*piVar4 == 1) {
-        if (*piVar5 == 1) {
-          if (iVar1 != 0) {
-            _cfg_28.uStack_28 = 4;
-          }
-          else {
-            _cfg_28.uStack_28 = 1;
-          }
-        }
-        else if (iVar1 != 0) {
+        if (iVar1 != 0) {
           _cfg_28.uStack_28 = 4;
         }
         else {

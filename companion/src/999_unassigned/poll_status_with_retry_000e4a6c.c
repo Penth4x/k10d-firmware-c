@@ -59,7 +59,9 @@ uint32_t poll_status_with_retry_000e4a6c(void)
         dispatch_on_flag_bits_000e7846();
         IO8(0x481) = 0x91;
         standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
+        (void)standby_rd;
         standby_rd = IO8(0x481);
+        (void)standby_rd;
         __asm("\tNOP");
         __asm("\tNOP");
         __asm("\tNOP");

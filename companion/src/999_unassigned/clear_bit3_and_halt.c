@@ -50,9 +50,11 @@ void clear_bit3_and_halt(uint param_1)
   while (!BITS8(0x70).b4) {
   }
   rx = IO8(0x71);
+  (void)rx;
   while (!BITS8(0x70).b4) {
   }
   rx = IO8(0x71);
+  (void)rx;
   if (sel == 4) {
     IO16(0x3cf08) = (unsigned short)param_1;
     t = IO8(0x3f494);
