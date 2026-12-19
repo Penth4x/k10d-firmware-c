@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_channel.h"
+#include "cpucom_batt_info.h"
 
 uint32_t handle_event_0x90001(cls_105b6e5c *param_1,int param_2)
 
@@ -16,9 +18,9 @@ uint32_t handle_event_0x90001(cls_105b6e5c *param_1,int param_2)
   cls_105a5d5c acStack_14 [3];
   
   if (param_2 == 0x90001) {
-    cpucom_batt_info_new(acStack_14);
-    cpucom_batt_get_info((int)param_1->field_0x10,acStack_14);
-    cpucom_batt_info_copy_out((int)(acStack_14), (int)(param_1->field_0xc));
+    cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
+    cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)((int)param_1->field_0x10),acStack_14);
+    cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)(uintptr_t)((int)(param_1->field_0xc)));
     set_flg_obj(&param_1->field_0x1c, 0x1);
     piVar2 = (int *)((uintptr_t)(param_1->field_0x14));
     if ((piVar2 != (int *)0x0) && (param_1->field_0x18 == '\0')) {
@@ -27,7 +29,7 @@ uint32_t handle_event_0x90001(cls_105b6e5c *param_1,int param_2)
       uVar3 = dispatch_class_state_two_or_three((int)(param_1));
       (((vtbl_entry*)(iVar4))[3].fn)((int)sVar1 + (int)piVar2,0xe0001,uVar3);
     }
-    cpucom_batt_info_delete(acStack_14,2);
+    cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)(acStack_14),2);
   }
   return 1;
 }

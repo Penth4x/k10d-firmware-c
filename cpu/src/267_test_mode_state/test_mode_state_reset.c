@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_channel.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 
@@ -51,7 +52,7 @@ void test_mode_state_reset(void *param_1)
   copy_836_bytes(*(uint32_t *)(iVar1 + 8),(int)param_1 + 0x164);
   iVar1 = get_or_create_singleton_object_1046d20c();
   collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),(char *)((int)param_1 + 0x4a8));
-  cpucom_batt_get_info(iVar5,(char *)((int)param_1 + 0x4b0));
+  cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar5),(char *)((int)param_1 + 0x4b0));
   *(uint32_t *)((int)param_1 + 0x500) = 0;
   *(uint32_t *)((int)param_1 + 0x504) = 0;
   iVar1 = sr_driver_singleton();

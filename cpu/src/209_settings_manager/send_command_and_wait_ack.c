@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_channel.h"
 
 int send_command_and_wait_ack(int param_1)
 
@@ -22,7 +23,7 @@ int send_command_and_wait_ack(int param_1)
   int iVar1;
   
   eventflag_clr_flg((uint32_t *)(param_1 + 0x1c),1);
-  iVar1 = cpucom_batt_send_cmd((int *)(*(uint32_t *)(param_1 + 0x10)),(char *)(param_1 + 8),1,0);
+  iVar1 = cpucom_batt_send_cmd((CpucomBattChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x10))),(char *)(param_1 + 8),1,0);
   if (iVar1 != 0) {
     iVar1 = (int)twai_flg_obj((uint32_t *)(param_1 + 0x1c),1,(void *)0x0,1000);
   }

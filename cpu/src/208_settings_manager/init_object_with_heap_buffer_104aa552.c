@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_channel.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t init_object_with_heap_buffer_104aa552(cls_105b6e5c *param_1)
@@ -18,7 +19,7 @@ uint32_t init_object_with_heap_buffer_104aa552(cls_105b6e5c *param_1)
   iVar2 = cpucom_channel_mgr_get_instance();
   pvVar3 = *(void **)(iVar2 + 0x24);
   param_1->field_0x10 = (uint32_t)pvVar3;
-  cpucom_batt_alloc_listener_slot(pvVar3,(uint32_t)&param_1->field_0x4);
+  cpucom_batt_alloc_listener_slot((CpucomBattChannel *)(uintptr_t)(pvVar3),(uint32_t)&param_1->field_0x4);
   iVar2 = heap_alloc_2(6);
   param_1->field_0xc = (uint32_t)iVar2;
   iVar2 = 0;

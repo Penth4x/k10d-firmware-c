@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_channel.h"
+#include "cpucom_batt_info.h"
 #include "cpucom_channel_mgr.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -33,30 +35,30 @@ void extract_eight_byte_record(int param_1,uint8_t *param_2)
   
   iVar1 = cpucom_channel_mgr_get_instance();
   iVar4 = *(int *)(iVar1 + 0x24);
-  cpucom_batt_info_new(acStack_18);
+  cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_18));
   uStack_c = 0;
-  iVar1 = cpucom_batt_send_cmd((int *)(iVar4),(char *)(param_1 + 4),(int)(0),(uint8_t)(0));
+  iVar1 = cpucom_batt_send_cmd((CpucomBattChannel *)(uintptr_t)((int *)(iVar4)),(char *)(param_1 + 4),(int)(0),(uint8_t)(0));
   if (iVar1 != 0) {
     eventflag_wai_flg((uint32_t *)(param_1 + 0x28),8,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
-    cpucom_batt_get_info(iVar4,acStack_18);
-    uVar2 = cpucom_batt_get_active_level(acStack_18);
+    cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar4),acStack_18);
+    uVar2 = cpucom_batt_get_active_level((CpucomBattInfo *)(uintptr_t)(acStack_18));
     *param_2 = (char)uVar2;
-    uVar2 = cpucom_batt_get_active_noload_ad(acStack_18);
+    uVar2 = cpucom_batt_get_active_noload_ad((CpucomBattInfo *)(uintptr_t)(acStack_18));
     param_2[1] = (char)uVar2;
-    uVar2 = cpucom_batt_get_active_load_ad(acStack_18);
+    uVar2 = cpucom_batt_get_active_load_ad((CpucomBattInfo *)(uintptr_t)(acStack_18));
     param_2[2] = (char)uVar2;
-    uVar3 = cpucom_batt_get_kind((int *)acStack_18);
+    uVar3 = cpucom_batt_get_kind((CpucomBattInfo *)(uintptr_t)((int *)acStack_18));
     param_2[3] = uVar3;
-    uVar2 = cpucom_batt_has_kind_flag((int *)acStack_18);
+    uVar2 = cpucom_batt_has_kind_flag((CpucomBattInfo *)(uintptr_t)((int *)acStack_18));
     param_2[4] = (char)uVar2;
-    uVar3 = cpucom_batt_get_body_level((int *)acStack_18);
+    uVar3 = cpucom_batt_get_body_level((CpucomBattInfo *)(uintptr_t)((int *)acStack_18));
     param_2[5] = uVar3;
-    uVar3 = cpucom_batt_get_body_noload_ad((int *)acStack_18);
+    uVar3 = cpucom_batt_get_body_noload_ad((CpucomBattInfo *)(uintptr_t)((int *)acStack_18));
     param_2[6] = uVar3;
-    uVar3 = cpucom_batt_get_body_load_ad((int *)acStack_18);
+    uVar3 = cpucom_batt_get_body_load_ad((CpucomBattInfo *)(uintptr_t)((int *)acStack_18));
     param_2[7] = uVar3;
   }
-  cpucom_batt_info_delete(acStack_18,2);
+  cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)(acStack_18),2);
   return;
 }

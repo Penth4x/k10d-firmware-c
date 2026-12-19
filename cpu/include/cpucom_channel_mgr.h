@@ -15,6 +15,7 @@
 #include "cpucom_svc_channel.h"
 #include "cpucom_disp_channel.h"
 #include "cpucom_status_channel.h"
+#include "cpucom_batt_channel.h"
 
 #define CPUCOM_CHANNEL_COUNT 10
 
@@ -28,7 +29,7 @@ typedef struct CpucomChannelMgr {
   CpucomDispChannel *disp_ch;    /* +0x18: cls_105a7a9c (alloc 0x58) */
   CpucomStatusChannel *status_ch; /* +0x1c: cls_105a6a14 (alloc 0x33c) */
   void              *ch_20;      /* +0x20: cls_105a7230 (alloc 0xe4) */
-  void              *ch_24;      /* +0x24: cls_105a5cb4 (alloc 0x6c) */
+  CpucomBattChannel *batt_ch;    /* +0x24: cls_105a5cb4 (alloc 0x6c) */
   void              *ch_28;      /* +0x28: cls_105a7640 (alloc 0x48) */
 } CpucomChannelMgr;
 

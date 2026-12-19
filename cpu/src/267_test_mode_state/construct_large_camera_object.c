@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_info.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -51,7 +52,7 @@ cls_105a6d8c * construct_large_camera_object(cls_105a6d8c *cam_obj)
                                          sp_flags[3], sp_flags[7],
                                          sp_flags[0xb], sp_flags[0xf]);
 
-    cpucom_batt_info_new((cls_105a5d5c *)(cam_obj + 300));
+    cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)((cls_105a5d5c *)(cam_obj + 300)));
     cls_105a70a4_new((cls_105a70a4 *)(cam_obj + 0x12f));
 
     cam_obj[0x131].field_0x0 = 0;

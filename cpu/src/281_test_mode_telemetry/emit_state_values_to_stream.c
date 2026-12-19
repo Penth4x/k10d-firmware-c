@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_batt_info.h"
 
 void emit_state_values_to_stream(uint32_t param_1,int param_2,int param_3)
 
@@ -430,31 +431,31 @@ void emit_state_values_to_stream(uint32_t param_1,int param_2,int param_3)
     append_bytes_to_ring_buffer(param_2,0x105d8eec/*ROM*/,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f04/*ROM*/,0);
     iVar4 = param_3 + 0x4b0;
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_kind((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_kind((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f0c/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_level((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_level((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f20/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_level((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_level((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f34/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_noload_ad((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_noload_ad((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f48/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_load_ad((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_body_load_ad((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f5c/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_noload_ad((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_noload_ad((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f70/*ROM*/,0);
-    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_load_ad((void*)(iVar4));
+    pvVar1 = (void *)(uintptr_t)cpucom_batt_get_grip_load_ad((CpucomBattInfo *)(uintptr_t)((void*)(iVar4)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f84/*ROM*/,0);
