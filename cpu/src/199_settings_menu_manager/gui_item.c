@@ -67,7 +67,7 @@ uint32_t gui_item_add_sub_item(GuiItem *self, void *child)
   int child_word = (int)(uintptr_t)child;
 
   vt[1].fn((int)*(const short *)((const char *)vt + 8) + child_word, 0);
-  forward_struct_and_second_field((int *)(void *)&self->sub_items, &child_word);
+  ptr_vec_push_back((int *)(void *)&self->sub_items, &child_word);
   return 1;
 }
 
@@ -96,7 +96,7 @@ void graph_link_nextprev(GuiItem *self, int node_a, int node_b, void *arg4)
   node_ptr = (int *)heap_alloc((void *)8);
   *node_ptr = node_a;
   node_ptr[1] = node_b;
-  forward_struct_and_second_field((int *)(void *)&self->next_links, &node_ptr);
+  ptr_vec_push_back((int *)(void *)&self->next_links, &node_ptr);
 }
 
 /* @k10d gui_item_new @ 0x10494224
@@ -115,8 +115,8 @@ GuiItem *gui_item_new(GuiItem *self)
     self->listener = (void *)0;
     self->focusable = 1;
     self->active_state = 1;
-    cls_105a5c2c_new((cls_105a5c2c *)(void *)&self->sub_items, 0);
-    cls_105a5c2c_new((cls_105a5c2c *)(void *)&self->next_links, 0);
+    ptr_vec_new((cls_105a5c2c *)(void *)&self->sub_items, 0);
+    ptr_vec_new((cls_105a5c2c *)(void *)&self->next_links, 0);
   }
   return self;
 }
@@ -153,8 +153,8 @@ void gui_item_delete(GuiItem *self, uint flags)
       } while ((uint32_t)(uintptr_t)sub_ptr != (uint32_t)(uintptr_t)self->sub_items.end);
     }
 
-    cls_105a5c2c_delete((cls_105a5c2c *)(void *)&self->next_links, 2);
-    cls_105a5c2c_delete((cls_105a5c2c *)(void *)&self->sub_items, 2);
+    ptr_vec_delete((cls_105a5c2c *)(void *)&self->next_links, 2);
+    ptr_vec_delete((cls_105a5c2c *)(void *)&self->sub_items, 2);
     gui_component_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

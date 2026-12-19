@@ -1,4 +1,4 @@
-/* @k10d check_size_alignment @ 0x1045c880
+/* @k10d calendar_is_leap_year @ 0x1045c880
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_size_alignment(void *param_1,uint param_2)
+uint32_t calendar_is_leap_year(void *param_1,uint param_2)
 
 {
   uint32_t uVar1;

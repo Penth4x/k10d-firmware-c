@@ -40,7 +40,7 @@ GuiContainer *gui_container_new(GuiContainer *self)
   if (self != NULL || (self = (GuiContainer *)heap_alloc((void *)0x68), self != NULL)) {
     gui_item_new(&self->base);
     self->base.base.vtable = (const vtbl_entry *)GUI_VTABLE_CONTAINER;
-    cls_105a5c2c_new((cls_105a5c2c *)&self->children, 0);
+    ptr_vec_new((cls_105a5c2c *)&self->children, 0);
     self->focused_item = NULL;
     self->nav_enabled = 1;
   }
@@ -66,7 +66,7 @@ void gui_container_delete(GuiContainer *self, uint flags)
       child_ptr++;
     }
 
-    cls_105a5c2c_delete((cls_105a5c2c *)&self->children, 2);
+    ptr_vec_delete((cls_105a5c2c *)&self->children, 2);
     gui_item_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free(self);

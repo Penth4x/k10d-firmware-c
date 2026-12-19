@@ -14,7 +14,7 @@ uint32_t * alloc_and_init_timer_object(uint32_t *param_1)
     *param_1 = 0;
     *(uint16_t *)(param_1 + 1) = 0;
     *(uint16_t *)((int)param_1 + 6) = 0;
-    cls_105a5c2c_new_2(param_1 + 2,10000,0);
+    ptr_vec_new_with_capacity(param_1 + 2,10000,0);
   }
   return param_1;
 }

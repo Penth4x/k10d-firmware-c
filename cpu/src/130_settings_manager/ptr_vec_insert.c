@@ -1,4 +1,4 @@
-/* @k10d grow_dynamic_buffer_1045cb38 @ 0x1045cb38
+/* @k10d ptr_vec_insert @ 0x1045cb38
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -8,14 +8,14 @@
  *   The function checks if the current size (param_1[2] - param_1[1]) is less than 1. If
  *   so, it calculates a new size, calls a virtual method (slot 2) on the object at
  *   param_1[3] to allocate memory, and then uses helper functions to copy data and update
- *   pointers. If the buffer is not empty, it calls memmove_downward to handle the existing
+ *   pointers. If the buffer is not empty, it calls ptr_vec_copy_backward to handle the existing
  *   data. The logic is consistent with a dynamic array or buffer growth routine.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t grow_dynamic_buffer_1045cb38(int *buf, uint32_t *end_ptr, uint32_t *aux)
+uint32_t ptr_vec_insert(int *buf, uint32_t *end_ptr, uint32_t *aux)
 {
   uint32_t *new_base;
   int grow_words;
@@ -42,21 +42,21 @@ uint32_t grow_dynamic_buffer_1045cb38(int *buf, uint32_t *end_ptr, uint32_t *aux
     }
 
     /* copy old data: [old_base, end_ptr) -> new_base */
-    copy_word_array_1045cd06(buf, (uint32_t *)*buf, end_ptr, new_base);
+    ptr_vec_copy_forward(buf, (uint32_t *)*buf, end_ptr, new_base);
 
     /* copy aux word to new_base + aligned(end_ptr - old_base) */
-    copy_word_array_1045cd46(buf, (uint32_t *)
+    ptr_vec_fill_n(buf, (uint32_t *)
                          ((((uint)((int)end_ptr - *buf >> 1) >> 0x1e) +
                            ((int)end_ptr - *buf) & 0xfffffffc) + (int)new_base), 1, aux);
 
     /* copy old end_ptr word to new_base + aligned(end_ptr - old_base) + 4 */
-    copy_word_array_1045cd06(buf, end_ptr, (uint32_t *)buf[1],
+    ptr_vec_copy_forward(buf, end_ptr, (uint32_t *)buf[1],
                  (uint32_t *)((int)new_base +
                  (((uint)((int)end_ptr - *buf >> 1) >> 0x1e) + ((int)end_ptr - *buf) &
                  0xfffffffc) + 4));
 
     /* zero the old buffer region */
-    zero_memory_range(buf, (uint32_t *)*buf, (uint32_t *)buf[1]);
+    ptr_vec_zero_range(buf, (uint32_t *)*buf, (uint32_t *)buf[1]);
 
     /* virtual call: allocator->free(old_base) via vtable entry[3] */
     vtbl = *(int *)buf[3];
@@ -70,8 +70,8 @@ uint32_t grow_dynamic_buffer_1045cb38(int *buf, uint32_t *end_ptr, uint32_t *aux
   }
   else {
     /* compact: shift data down, advance end_ptr by one word */
-    memmove_downward(buf, (int)end_ptr, new_base, (int)(end_ptr + 1));
-    copy_word_array_1045cd46(buf, end_ptr, 1, aux);
+    ptr_vec_copy_backward(buf, (int)end_ptr, new_base, (int)(end_ptr + 1));
+    ptr_vec_fill_n(buf, end_ptr, 1, aux);
     buf[1] = buf[1] + 4;
   }
   return 1;

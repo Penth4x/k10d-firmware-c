@@ -7,7 +7,7 @@
  * summary:
  *   Allocates 0x38 bytes via allocate_heap_pool_block_104a89ae when param_1 is NULL, sets
  *   the vtable pointer to 0x105b6a00, and calls the base class constructor
- *   cls_105b6a10_new. It initializes a member at offset 0x04 via cls_105a5c2c_new_2 using
+ *   cls_105b6a10_new. It initializes a member at offset 0x04 via ptr_vec_new_with_capacity using
  *   param_2 and a value from get_or_create_singleton_1051b824, and sets several other
  *   fields to zero or 0xffffffff. Returns the object pointer in r4.
  * @end */
@@ -25,7 +25,7 @@ int cls_105b6a00_new(uint32_t *param_1,uint32_t param_2)
     ((cls_105b6a10 *)(param_1 + 0xd))->field_0x0 = (uintptr_t)((void *)0x105b6a00/*ROM*/);
     cls_105b6a10_new((cls_105b6a10 *)param_1);
     uVar1 = get_or_create_singleton_1051b824();
-    cls_105a5c2c_new_2((int *)(param_1 + 1), param_2, uVar1);
+    ptr_vec_new_with_capacity((int *)(param_1 + 1), param_2, uVar1);
     ((cls_105b6a10 *)(param_1 + 7))->field_0x0 = (uintptr_t)((void *)0x0);
     initialize_lens_update_object((cls_105b6a10 *)(param_1 + 8),8);
     ((cls_105b6a10 *)(param_1 + 10))->field_0x0 = (uintptr_t)((void *)0x0);

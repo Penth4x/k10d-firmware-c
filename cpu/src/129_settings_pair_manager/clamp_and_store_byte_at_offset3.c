@@ -19,7 +19,7 @@ void clamp_and_store_byte_at_offset3(uint16_t *param_1,uint param_2,int param_3)
       uVar1 = 0x1f;
     }
     else {
-      uVar1 = call_helper_with_two_bytes_1045c840(param_1);
+      uVar1 = calendar_date_days_in_month(param_1);
       uVar1 = uVar1 & 0xff;
     }
     if ((int)param_2 <= (int)uVar1) {

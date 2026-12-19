@@ -1,4 +1,4 @@
-/* @k10d forward_param_to_helper_1045cdb0 @ 0x1045cdb0
+/* @k10d ptr_vec_alloc_deallocate @ 0x1045cdb0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void forward_param_to_helper_1045cdb0(uint32_t param_1,void *param_2)
+void ptr_vec_alloc_deallocate(uint32_t param_1,void *param_2)
 
 {
   heap_free_2((cls_105c0074 *)(param_2));

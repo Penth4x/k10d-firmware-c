@@ -4206,16 +4206,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a5c2c_delete
+	.DATA.L	_ptr_vec_delete
 	.SECTION	VT_105a5c3c, CONST, LOCATE=0x105a5c3c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a5c3c_delete
+	.DATA.L	_ptr_vec_alloc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_alloc_array_bytes
+	.DATA.L	_ptr_vec_alloc_allocate
 	.DATA.L	0x00000000
-	.DATA.L	_forward_param_to_helper_1045cdb0
+	.DATA.L	_ptr_vec_alloc_deallocate
 	.SECTION	VT_105a5cb4, CONST, LOCATE=0x105a5cb4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

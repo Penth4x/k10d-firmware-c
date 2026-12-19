@@ -1,4 +1,4 @@
-/* @k10d cls_105a5c3c_delete @ 0x1045cd7e
+/* @k10d ptr_vec_alloc_delete @ 0x1045cd7e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a5c3c_delete(uint32_t *param_1,uint param_2)
+void ptr_vec_alloc_delete(uint32_t *param_1,uint param_2)
 
 {
   if ((param_1 != (uint32_t *)0x0) && (*param_1 = (uint32_t)&DAT_105a5c3c/*ROM*/, (param_2 & 1) != 0)) {

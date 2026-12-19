@@ -6,7 +6,7 @@
  *   ownership flag is set.
  * summary:
  *   Takes a pointer and a flags word. If the pointer is non-NULL it calls
- *   cls_105a5c2c_delete with a second argument of 2, then checks bit 0 of param_2 and calls
+ *   ptr_vec_delete with a second argument of 2, then checks bit 0 of param_2 and calls
  *   heap_free on the pointer when set. This mirrors the C++ deleting-destructor idiom where
  *   the heap block is only released when the object was heap-allocated.
  * @end */
@@ -17,7 +17,7 @@
 void delete_object_if_owned(void *param_1,uint param_2)
 
 {
-  if ((param_1 != 0) && (cls_105a5c2c_delete(param_1,2), (param_2 & 1) != 0)) {
+  if ((param_1 != 0) && (ptr_vec_delete(param_1,2), (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
   }
   return;

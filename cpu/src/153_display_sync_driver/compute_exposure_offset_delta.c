@@ -37,7 +37,7 @@ void compute_exposure_offset_delta(uint32_t param_1,int *param_2,uint16_t *param
   bVar2 = read_byte_at_offset_two(param_3);
   if (1 < bVar2) {
     do {
-      bVar3 = lookup_byte_from_table(param_3,uVar1,uVar6);
+      bVar3 = calendar_days_in_month(param_3,uVar1,uVar6);
       iVar7 = (uint)bVar3 * 0x15180 + iVar7;
       uVar6 = uVar6 + 1 & 0xff;
     } while (uVar6 < bVar2);

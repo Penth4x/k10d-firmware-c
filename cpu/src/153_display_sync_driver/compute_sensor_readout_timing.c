@@ -6,7 +6,7 @@
  *   value and writes them to a timing structure.
  * summary:
  *   The function takes a size parameter (param_3) and uses a series of helper calls
- *   (alloc_and_init_small_struct_1045c524, check_size_alignment, lookup_byte_from_table) to
+ *   (alloc_and_init_small_struct_1045c524, calendar_is_leap_year, calendar_days_in_month) to
  *   determine timing values. It performs arithmetic with constants like 0x15180 (86720),
  *   0xe10 (3600), and 0x3c (60) to derive line counts and offsets, which are then written
  *   to a structure via copy_eight_bytes_1045c584. The final call
@@ -47,7 +47,7 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
   uVar1 = _DAT_80048764/*SDRAM*/;
   while( true ) {
     uVar1 = uVar1 & 0xffff;
-    iVar2 = check_size_alignment(frame_.auStack_10,uVar1);
+    iVar2 = calendar_is_leap_year(frame_.auStack_10,uVar1);
     if (iVar2 == 0) {
       iVar2 = 0x1e13380;
       bVar7 = uVar3 < 0x1e13380;
@@ -63,7 +63,7 @@ void compute_sensor_readout_timing(uint32_t param_1,uint16_t *param_2,int param_
   store_second_word(frame_.auStack_10,uVar1);
   uVar5 = 1;
   while( true ) {
-    bVar4 = lookup_byte_from_table(frame_.auStack_10,uVar1,uVar5);
+    bVar4 = calendar_days_in_month(frame_.auStack_10,uVar1,uVar5);
     if (uVar3 < (uint)bVar4 * 0x15180) break;
     uVar3 = uVar3 + (uint)bVar4 * -0x15180;
     uVar5 = uVar5 + 1 & 0xff;

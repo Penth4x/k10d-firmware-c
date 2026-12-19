@@ -7,7 +7,7 @@
  * summary:
  *   The function stores the direction in param_1[5] and dispatches based on the parameter
  *   ID in param_1[6]. It adjusts values at offsets 0x12, 0x14, 0x2a, or 0x26 with wrap-
- *   around logic for specific IDs. It calls lookup_byte_from_table to compute a limit or
+ *   around logic for specific IDs. It calls calendar_days_in_month to compute a limit or
  *   display value and updates the state at offset 0x26. For specific IDs, it triggers
  *   virtual calls via menu_item_register, likely for UI updates. Finally, it calls
  *   setting_set for IDs 0x11 to persist changes.
@@ -67,7 +67,7 @@ cls_1059639c * update_apex_parameter_value(cls_1059639c *param_1,int param_2)
       }
     }
     write_three_field_groups(param_1);
-    bVar3 = lookup_byte_from_table(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
+    bVar3 = calendar_days_in_month(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
                          (uint)(byte)*(uint16_t *)&param_1->field_0x28);
     if (*(ushort *)&param_1->field_0x26 <= (ushort)bVar3) goto LAB_103d65f2;
     *(ushort *)&param_1->field_0x26 = (ushort)bVar3;
@@ -93,7 +93,7 @@ LAB_103d63a8:
       goto LAB_103d63a8;
     }
     write_three_field_groups(param_1);
-    bVar3 = lookup_byte_from_table(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
+    bVar3 = calendar_days_in_month(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
                          (uint)(byte)*(uint16_t *)&param_1->field_0x28);
     if (*(ushort *)&param_1->field_0x26 <= (ushort)bVar3) goto LAB_103d65f2;
     *(ushort *)&param_1->field_0x26 = (ushort)bVar3;
@@ -170,7 +170,7 @@ code_r0x103d65e8:
       build_menu_with_dynamic_item(param_1);
       goto LAB_103d65f2;
     }
-    bVar3 = lookup_byte_from_table(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
+    bVar3 = calendar_days_in_month(&param_1->field_0x2e,(uint)*(ushort *)&param_1->field_0x24,
                          (uint)(byte)*(uint16_t *)&param_1->field_0x28);
     if (param_1->field_0x14 == 0x10) {
       if (*(ushort *)&param_1->field_0x26 == (ushort)bVar3) {

@@ -1,4 +1,4 @@
-/* @k10d cls_105a5c3c_new @ 0x1045cd5e
+/* @k10d ptr_vec_alloc_new @ 0x1045cd5e
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105a5c3c; returns param_1)
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a5c3c_new(cls_105a5c3c *obj)
+void ptr_vec_alloc_new(cls_105a5c3c *obj)
 
 {
   if ((obj != (cls_105a5c3c *)0x0) ||

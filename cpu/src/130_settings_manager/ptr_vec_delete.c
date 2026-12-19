@@ -1,4 +1,4 @@
-/* @k10d cls_105a5c2c_delete @ 0x1045ca06
+/* @k10d ptr_vec_delete @ 0x1045ca06
  * name: verified (structural evidence: stores vtable 0x105a5c2c to *this; heap_free(this) under (param_2 & 1))
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a5c2c_delete(cls_105a5c2c *param_1,uint param_2)
+void ptr_vec_delete(cls_105a5c2c *param_1,uint param_2)
 
 {
   int *piVar1;

@@ -8,7 +8,7 @@
  *   The function walks a singly-linked list whose head is at param_1+0x48 and end marker at
  *   param_1+0x4c. For each node, if the node's first field equals param_2, it calls
  *   console_printf with a global constant, param_2, param_3, and param_4. After the loop,
- *   it calls forward_struct_and_second_field with the list head and a pointer to param_2,
+ *   it calls ptr_vec_push_back with the list head and a pointer to param_2,
  *   which likely performs the removal or update. The specific camera subsystem is not
  *   identifiable from the pseudocode alone.
  * @end */
@@ -34,6 +34,6 @@ void iterate_and_remove_list_entry(void *param_1,void *param_2,void *param_3,voi
     } while (puVar2 != *(uint32_t **)((int)param_1 + 0x4c));
   }
   pvStack_c = param_2;
-  forward_struct_and_second_field((int *)((int)param_1 + 0x48),&pvStack_c);
+  ptr_vec_push_back((int *)((int)param_1 + 0x48),&pvStack_c);
   return;
 }

@@ -6,7 +6,7 @@
  * summary:
  *   Reads the head pointer at offset 4 and the end sentinel at offset 8 of the object
  *   passed in param_1. If they differ, it loops calling heap_free_2 on the current
- *   element's value, then advances the pointer via pop_stack_element until reaching the
+ *   element's value, then advances the pointer via ptr_vec_erase until reaching the
  *   sentinel. This is a standard virtual method (slot 4) that performs a per-element
  *   operation over an internal list.
  * @end */
@@ -23,7 +23,7 @@ void iterate_and_call_on_list(int param_1)
   if (piVar1 != *(int **)(param_1 + 8)) {
     do {
       heap_free_2((void *)(uintptr_t)(*piVar1));
-      piVar1 = (int *)pop_stack_element((int *)(param_1 + 4),piVar1);
+      piVar1 = (int *)ptr_vec_erase((int *)(param_1 + 4),piVar1);
     } while (piVar1 != *(int **)(param_1 + 8));
   }
   return;

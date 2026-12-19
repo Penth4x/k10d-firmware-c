@@ -1,4 +1,4 @@
-/* @k10d copy_word_array_1045cd46 @ 0x1045cd46
+/* @k10d ptr_vec_fill_n @ 0x1045cd46
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 130_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_word_array_1045cd46(void *unused_ctx, uint32_t *dest, int count, uint32_t *src_word)
+void ptr_vec_fill_n(void *unused_ctx, uint32_t *dest, int count, uint32_t *src_word)
 
 {
   /* Fill 'count' consecutive 32-bit slots at dest with the word at *src_word.

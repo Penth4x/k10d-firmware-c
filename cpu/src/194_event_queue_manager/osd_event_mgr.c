@@ -47,7 +47,7 @@ OsdEventMgr * osd_event_mgr_construct(OsdEventMgr *existing_obj)
   }
   osd_event_entry_new(&obj->base);
   obj->base.vtable = (uint32_t)(&DAT_105b4188/*ROM*/);
-  cls_105a5c2c_new((cls_105a5c2c *)&obj->handlers, 0);
+  ptr_vec_new((cls_105a5c2c *)&obj->handlers, 0);
   handler_table = get_lens_fw_update_status(0, 0x2e, 0xc, (vec_ctor_fn)osd_event_entry_new);
   handler_index = 0;
   remaining = 0x16;
@@ -73,7 +73,7 @@ OsdEventMgr * osd_event_mgr_construct(OsdEventMgr *existing_obj)
 }
 
 /* @k10d osd_event_mgr_register_handler @ 0x10491bb4
- * name: verified (structural evidence: stores entry pointer into vector at offset 0xc via forward_struct_and_second_field)
+ * name: verified (structural evidence: stores entry pointer into vector at offset 0xc via ptr_vec_push_back)
  * unit: 194_event_queue_manager
  * purpose:
  *   Registers an event handler entry by appending it to the vector at offset 0xc.
@@ -81,7 +81,7 @@ OsdEventMgr * osd_event_mgr_construct(OsdEventMgr *existing_obj)
 void osd_event_mgr_register_handler(OsdEventMgr *self, uint32_t entry)
 {
   uint32_t entry_val = entry;
-  forward_struct_and_second_field((int *)&self->handlers, &entry_val);
+  ptr_vec_push_back((int *)&self->handlers, &entry_val);
 }
 
 /* @k10d osd_event_mgr_iterate_handlers @ 0x10491bce
@@ -187,7 +187,7 @@ void osd_event_mgr_delete(OsdEventMgr *self, uint flags)
         begin = begin + 1;
       } while (begin != end);
     }
-    cls_105a5c2c_delete((cls_105a5c2c *)&self->handlers, 2);
+    ptr_vec_delete((cls_105a5c2c *)&self->handlers, 2);
     osd_event_entry_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
