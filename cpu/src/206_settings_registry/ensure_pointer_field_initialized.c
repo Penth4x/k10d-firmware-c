@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_file_mgr.h"
 
 void ensure_pointer_field_initialized(int param_1)
 
@@ -12,7 +13,7 @@ void ensure_pointer_field_initialized(int param_1)
   uint32_t uVar1;
   
   if (*(int *)(param_1 + 4) == 0) {
-    uVar1 = exif_file_mgr_get_task((int *)(uint32_t)exif_file_mgr_get_instance());
+    uVar1 = (uint32_t)(uintptr_t)exif_file_mgr_get_task(exif_file_mgr_get_instance());
     *(uint32_t *)(param_1 + 4) = uVar1;
   }
   return;

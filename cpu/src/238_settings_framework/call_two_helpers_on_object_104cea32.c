@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_file_task.h"
 
 void call_two_helpers_on_object_104cea32(int param_1)
 
 {
-  exif_file_task_post_close(*(uint32_t *)(param_1 + 0x2c),param_1 + 4,*(uint32_t *)(param_1 + 0x4c));
+  exif_file_task_post_close((ExifFileTask *)(uintptr_t)*(uint32_t *)(param_1 + 0x2c),(void *)(uintptr_t)(param_1 + 4),(void *)(uintptr_t)*(uint32_t *)(param_1 + 0x4c));
   query_flag_with_timeout(param_1,4);
   return;
 }

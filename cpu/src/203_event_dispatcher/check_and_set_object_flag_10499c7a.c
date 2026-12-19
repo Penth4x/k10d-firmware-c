@@ -13,13 +13,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint8_t check_and_set_object_flag_10499c7a(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = exif_image_rec_get_subimage(*(int *)(param_1 + 4),2);
+  iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),2);
   if (((*(int *)(iVar1 + 0x30) != 0) && (*(int *)(iVar1 + 0x18) != 0)) &&
      (*(int *)(iVar1 + 0x1c) == 1)) {
     *(uint32_t *)(iVar1 + 0x20) = 0xffffffff;

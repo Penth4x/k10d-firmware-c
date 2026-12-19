@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 void copy_four_channel_params(uint32_t param_1,void *param_2,void *param_3)
 
@@ -25,31 +26,31 @@ void copy_four_channel_params(uint32_t param_1,void *param_2,void *param_3)
   int iStack_c;
   
   write_byte_to_struct_offset_104c27c8((int)param_2,0,0);
-  cVar2 = exif_image_rec_is_subimage_valid((int)param_3,0);
+  cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)param_3,0);
   if (cVar2 != '\0') {
     write_byte_to_struct_offset_104c27c8((int)param_2,0,1);
-    iVar1 = exif_image_rec_get_subimage((int)param_3,0);
+    iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)param_3,0);
     copy_14_word_block((int)param_2,0,iVar1);
   }
   write_byte_to_struct_offset_104c27c8((int)param_2,1,0);
-  cVar2 = exif_image_rec_is_subimage_valid((int)param_3,1);
+  cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)param_3,1);
   if (cVar2 != '\0') {
     write_byte_to_struct_offset_104c27c8((int)param_2,1,1);
-    iVar1 = exif_image_rec_get_subimage((int)param_3,1);
+    iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)param_3,1);
     copy_14_word_block((int)param_2,1,iVar1);
   }
   write_byte_to_struct_offset_104c27c8((int)param_2,2,0);
-  cVar2 = exif_image_rec_is_subimage_valid((int)param_3,2);
+  cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)param_3,2);
   if (cVar2 != '\0') {
     write_byte_to_struct_offset_104c27c8((int)param_2,2,1);
-    iVar1 = exif_image_rec_get_subimage((int)param_3,2);
+    iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)param_3,2);
     copy_14_word_block((int)param_2,2,iVar1);
   }
   write_byte_to_struct_offset_104c27c8((int)param_2,3,0);
-  cVar2 = exif_image_rec_is_subimage_valid((int)param_3,3);
+  cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)param_3,3);
   if (cVar2 != '\0') {
     write_byte_to_struct_offset_104c27c8((int)param_2,3,1);
-    iVar1 = exif_image_rec_get_subimage((int)param_3,3);
+    iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)param_3,3);
     copy_14_word_block((int)param_2,3,iVar1);
   }
   iVar1 = 0;

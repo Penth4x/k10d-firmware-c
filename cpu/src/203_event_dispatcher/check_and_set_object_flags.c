@@ -5,13 +5,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint8_t check_and_set_object_flags(int param_1)
 
 {
   uint32_t *puVar1;
   
-  puVar1 = (uint32_t *)exif_image_rec_get_subimage(*(int *)(param_1 + 4),0);
+  puVar1 = (uint32_t *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),0);
   if (((puVar1[6] != 0) && (puVar1[0xc] != 0)) && (puVar1[7] == 1)) {
     *puVar1 = 0xa0;
     puVar1[1] = 0x78;

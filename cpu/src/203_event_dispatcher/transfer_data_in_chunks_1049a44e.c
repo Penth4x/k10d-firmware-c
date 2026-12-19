@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 bool transfer_data_in_chunks_1049a44e(int *param_1,int param_2)
 
@@ -28,10 +29,10 @@ bool transfer_data_in_chunks_1049a44e(int *param_1,int param_2)
   
   bVar7 = false;
   uVar1 = **(uint32_t **)param_1[1];
-  iVar3 = exif_image_rec_get_subimage((int)param_1[1],param_2);
+  iVar3 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)param_1[1],param_2);
   uVar2 = *(uint32_t *)(iVar3 + 0x30);
   iVar4 = *(int *)(param_1[1] + 8);
-  iVar3 = exif_image_rec_get_subimage_size((void *)param_1[1],param_2);
+  iVar3 = exif_image_rec_get_subimage_size((ExifImageRecord *)param_1[1],param_2);
   iVar5 = *(int *)param_1[2];
   iVar5 = (((vtbl_entry*)(iVar5))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar5))[6].adj,uVar1,uVar2,0);
   if (iVar5 != 0) {

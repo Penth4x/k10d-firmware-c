@@ -14,11 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_file_task.h"
 
 void call_helper_with_object_offset(cls_105b6938 *param_1,uint32_t param_2,uint32_t param_3)
 
 {
   ensure_pointer_field_initialized((uint32_t)param_1);
-  exif_file_task_post_read(param_1->field_0x4,param_2,param_3);
+  exif_file_task_post_read((ExifFileTask *)(uintptr_t)param_1->field_0x4,(void *)(uintptr_t)param_2,(void *)(uintptr_t)param_3);
   return;
 }

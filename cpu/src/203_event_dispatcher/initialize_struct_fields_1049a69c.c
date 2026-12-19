@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 void initialize_struct_fields_1049a69c(void *param_1)
 
@@ -65,6 +66,6 @@ void initialize_struct_fields_1049a69c(void *param_1)
   *(uint32_t *)((int)param_1 + 0xe8) = 0;
   *(uint32_t *)((int)param_1 + 0xec) = 0;
   *(uint8_t *)((int)param_1 + 0xf0) = 0;
-  exif_photo_info_reset((uint32_t *)((int)param_1 + 0xf4));
+  exif_photo_info_reset((ExifPhotoInfo *)((int)param_1 + 0xf4));
   return;
 }

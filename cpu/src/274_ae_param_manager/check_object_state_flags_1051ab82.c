@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint8_t check_object_state_flags_1051ab82(int param_1)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)exif_image_rec_get_subimage(*(int *)(param_1 + 4),0);
+  piVar1 = (int *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),0);
   if ((((*piVar1 != 0) && (piVar1[1] != 0)) && (piVar1[0xc] != 0)) && (piVar1[6] != 0)) {
     if (piVar1[7] == 1) {
       if (piVar1[10] == 1) {

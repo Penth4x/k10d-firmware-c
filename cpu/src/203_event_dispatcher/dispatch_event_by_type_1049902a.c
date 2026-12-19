@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint dispatch_event_by_type_1049902a(cls_105b5628 *param_1,int param_2)
 
@@ -36,13 +37,13 @@ uint dispatch_event_by_type_1049902a(cls_105b5628 *param_1,int param_2)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[7].adj,iVar1);
     }
     else if ((iVar1 == 0) || (iVar1 == 1)) {
-      cVar2 = exif_image_rec_is_subimage_valid(param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
       if (cVar2 != '\0') {
         uVar4 = dispatch_two_virtual_operations((int)param_1,param_1->field_0x50);
       }
     }
     else if (iVar1 == 2) {
-      cVar2 = exif_image_rec_is_subimage_valid(param_1->field_0x4,2);
+      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,2);
       if (cVar2 != '\0') {
         bVar3 = transfer_data_in_chunks_1049a44e((int *)param_1,param_1->field_0x50);
         uVar4 = (uint)bVar3;

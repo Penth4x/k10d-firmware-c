@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_file_task.h"
 
 uint32_t build_and_pass_three_word_struct(int param_1)
 
@@ -26,7 +27,7 @@ uint32_t build_and_pass_three_word_struct(int param_1)
   cStack_1c0.field_0x0 = *(uint32_t *)(*(int *)(param_1 + 0x34) + 4);
   cStack_1c0.field_0xc = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0xc);
   cStack_1c0.field_0x10 = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0x10);
-  exif_file_task_post_open(*(int *)(param_1 + 0x2c),param_1 + 4,&cStack_1c0,param_1 + 0x4c);
+  exif_file_task_post_open((ExifFileTask *)(uintptr_t)*(int *)(param_1 + 0x2c),(void *)(uintptr_t)(param_1 + 4),&cStack_1c0,(void *)(uintptr_t)(param_1 + 0x4c));
   uVar1 = query_flag_with_timeout(param_1,2);
   cls_105b572c_delete(&cStack_1c0,2);
   return uVar1;

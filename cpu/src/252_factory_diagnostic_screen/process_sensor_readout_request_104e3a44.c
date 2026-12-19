@@ -22,6 +22,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 /* WARNING: Instruction at (ram,0x104e3ad4) overlaps instruction at (ram,0x104e3ad2)
     */
@@ -81,19 +82,19 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         (((vtbl_entry*)(iVar1))[7].fn)(param_1[10] + (int)((vtbl_entry*)(iVar1))[7].adj,uVar2,&_cfg_2e4.cStack_2e4);
         iVar1 = initialize_twai_semaphore(uVar2);
         if (iVar1 == 0) {
-          uVar2 = exif_image_rec_get_subimage_size(&_cfg_2e4.cStack_2e4,0);
+          uVar2 = exif_image_rec_get_subimage_size((ExifImageRecord *)&_cfg_2e4.cStack_2e4,0);
           *(uint32_t *)(param_4 + 0x2c8) = uVar2;
           uVar2 = select_mode_flag_by_param(param_1,0);
           *(short *)(param_4 + 0x2c4) = (short)uVar2;
-          puVar3 = (uint32_t *)exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,0);
+          puVar3 = (uint32_t *)exif_image_rec_get_subimage((ExifImageRecord *)&_cfg_2e4.cStack_2e4,0);
           *(uint32_t *)(param_4 + 0x2cc) = *puVar3;
-          iVar1 = exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,0);
+          iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)&_cfg_2e4.cStack_2e4,0);
           *(uint32_t *)(param_4 + 0x2d0) = *(uint32_t *)(iVar1 + 4);
-          puVar3 = (uint32_t *)exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,2);
+          puVar3 = (uint32_t *)exif_image_rec_get_subimage((ExifImageRecord *)&_cfg_2e4.cStack_2e4,2);
           *(uint32_t *)(param_4 + 0x2d4) = *puVar3;
-          iVar1 = exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,2);
+          iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)&_cfg_2e4.cStack_2e4,2);
           *(uint32_t *)(param_4 + 0x2d8) = *(uint32_t *)(iVar1 + 4);
-          iVar1 = exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,2);
+          iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)&_cfg_2e4.cStack_2e4,2);
           *(uint *)(param_4 + 0x2dc) = (uint)*(ushort *)(iVar1 + 0x24);
           if ((*(uint32_t *)((char *)&_cfg_2e4.cStack_2e4 + 0x1a4) != 0) &&
              (puVar6 = (uint8_t *)&_cfg_2e4.cStack_2e4.field_0x1a8, puVar6 != (uint8_t *)0x0)) {

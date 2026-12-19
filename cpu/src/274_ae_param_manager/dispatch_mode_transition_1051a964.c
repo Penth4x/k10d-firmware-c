@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint dispatch_mode_transition_1051a964(cls_105d6684 *param_1,int param_2)
 
@@ -23,14 +24,14 @@ uint dispatch_mode_transition_1051a964(cls_105d6684 *param_1,int param_2)
     switch(iVar1) {
     case 0:
     case 1:
-      cVar2 = exif_image_rec_is_subimage_valid(param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
       if (cVar2 != '\0') {
         uVar4 = dispatch_two_virtual_operations((int)param_1,param_1->field_0x54);
       }
       break;
     case 2:
     case 3:
-      cVar2 = exif_image_rec_is_subimage_valid(param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
       if (cVar2 != '\0') {
         bVar3 = transfer_data_in_chunks_1049a44e((int *)param_1,param_1->field_0x54);
         uVar4 = (uint)bVar3;

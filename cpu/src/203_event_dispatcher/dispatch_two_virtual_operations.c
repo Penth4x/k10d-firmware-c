@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint32_t dispatch_two_virtual_operations(int param_1,int param_2)
 
@@ -26,10 +27,10 @@ uint32_t dispatch_two_virtual_operations(int param_1,int param_2)
   uint32_t uVar5;
   
   uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);
-  iVar1 = exif_image_rec_get_subimage((int)*(uint32_t **)(param_1 + 4),param_2);
+  iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)*(uint32_t **)(param_1 + 4),param_2);
   uVar5 = *(uint32_t *)(iVar1 + 0x30);
   uVar3 = *(uint32_t *)((int)*(void **)(param_1 + 4) + 8);
-  uVar2 = exif_image_rec_get_subimage_size(*(void **)(param_1 + 4),param_2);
+  uVar2 = exif_image_rec_get_subimage_size((ExifImageRecord *)*(void **)(param_1 + 4),param_2);
   iVar1 = **(int **)(param_1 + 8);
   iVar1 = (((vtbl_entry*)(iVar1))[6].fn)
                     ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[6].adj,uVar4,uVar5,0);
