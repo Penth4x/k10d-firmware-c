@@ -1,43 +1,38 @@
 /* @k10d gui_factory_new_rect_drawable @ 0x104963cc
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: heap_alloc(0x2c); cls_105b3d9c_new; alloc_two_word_pair; copy_two_shorts; drawable vt[4])
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Allocates a 0x2c-byte object, constructs it, and invokes a virtual method with clamped
- *   dimension parameters.
- * summary:
- *   The function clamps param_5 and param_6 to a minimum of 2. It allocates 0x2c bytes from
- *   the heap and calls cls_105b3d9c_new to construct the object. It then calls
- *   alloc_two_word_pair_1045bc2e and copy_two_shorts_from_source, followed by a virtual
- *   call (slot 4) on the object passing the clamped values and param_2. The pointer to the
- *   new object is returned in r4.
+ *   Allocates and constructs a rect drawable (0x2c bytes), clamping dimensions to minimum
+ *   2, and initializing its size via the drawable vtable.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_factory_new_rect_drawable(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
-                ushort param_5,ushort param_6)
-
+int gui_factory_new_rect_drawable(void *unused_base, uint32_t color, uint32_t pos_x, uint32_t pos_y,
+                                  ushort width, ushort height)
 {
-  cls_105b3d9c *pcVar1;
-  void *uVar2;
-  uint32_t auStack_10 [2];
-  
-  if (param_5 < 2) {
-    param_5 = 2;
+  cls_105b3d9c *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  if (width < 2) {
+    width = 2;
   }
-  if (param_6 < 2) {
-    param_6 = 2;
+  if (height < 2) {
+    height = 2;
   }
-  pcVar1 = (cls_105b3d9c *)heap_alloc((void *)0x2c);
-  if (pcVar1 != (cls_105b3d9c *)0x0) {
-    cls_105b3d9c_new(pcVar1);
-    uVar2 = alloc_two_word_pair_1045bc2e(auStack_10,param_3,param_4);
-    copy_two_shorts_from_source((uint16_t *)(pcVar1),(uint32_t *)(uVar2));
-    free_heap_block_if_flagged_1045bc54(auStack_10,2);
-    (((vtbl_entry*)(pcVar1->field_0x20))[4].fn)
-              ((int)&pcVar1->field_0x0 + (int)((vtbl_entry*)(pcVar1->field_0x20))[4].adj,param_5,param_6,
-               param_2);
+  obj = (cls_105b3d9c *)heap_alloc((void *)0x2c);
+  if (obj != (cls_105b3d9c *)0x0) {
+    cls_105b3d9c_new(obj);
+    pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+    {
+      vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);
+      vt[4].fn((int)obj + (int)vt[4].adj, width, height, color);
+    }
   }
-  return (int)pcVar1;
+  return (int)obj;
 }

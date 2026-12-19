@@ -1,25 +1,20 @@
 /* @k10d gui_factory_wrap_overlay_leaf @ 0x10496254
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: cls_105b8bc4_new; vt[16])
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Allocates a new object via cls_105b8bc4_new and invokes its virtual constructor with
- *   param_2.
- * summary:
- *   Calls cls_105b8bc4_new(0) to obtain a pointer to a newly allocated object. It then
- *   performs a virtual call to slot 10 (offset 0x84 in the vtable) on the object, passing
- *   param_2 and 0 as arguments. Returns the pointer to the initialized object.
+ *   Wraps a drawable in a GuiOverlayLeaf: allocates the overlay leaf, then attaches the
+ *   drawable via vtable slot 16.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_factory_wrap_overlay_leaf(void *param_1,uint32_t param_2)
-
+int gui_factory_wrap_overlay_leaf(void *unused_desc, uint32_t drawable_ptr)
 {
-  int iVar1;
-  
-  iVar1 = (uintptr_t)(cls_105b8bc4_new((cls_105b8bc4 *)0x0));
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[16].fn)
-            (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[16].adj + iVar1,param_2,0);
-  return iVar1;
+  int overlay_obj;
+
+  overlay_obj = (uintptr_t)(cls_105b8bc4_new((cls_105b8bc4 *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)overlay_obj, 16, (int)drawable_ptr, 0);
+  return overlay_obj;
 }

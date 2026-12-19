@@ -2,6 +2,9 @@
 #define FRV_FUNCS_H
 #include <stdint.h>
 #include "frv_intrinsics.h"
+
+/* Forward declaration for gui_factory_register_info_table */
+typedef struct GuiComponentFactory GuiComponentFactory;
 void initialize_rtos_kernel(void);
 void hw_init_runner(void);
 uint64_t timer_interrupt_handler(void);
@@ -8239,7 +8242,7 @@ void gui_numeric_set_range(uint32_t *param_1,uint32_t param_2,uint16_t param_3);
 cls_105b49ec * gui_numeric_new(cls_105b4ff0 *param_1);
 void gui_numeric_delete(cls_105b4ff0 *param_1,uint param_2);
 uint32_t gui_factory_get_instance(void);
-void gui_factory_register_info_table(void *param_1,uint *param_2,void *param_3,void *param_4);
+void gui_factory_register_info_table(GuiComponentFactory *self,uint *table_id,void *arg3,void *arg4);
 void * gui_factory_create_component(int *desc,void *type_tag,void *arg_c,void *arg_d);
 int gui_factory_build_bitmap_item(void *param_1,int r5_in,uint32_t r6_in,uint32_t r7_in);
 int gui_factory_build_bitmap_leaf(void *param_1,int r5_in,uint32_t r6_in,uint32_t r7_in);

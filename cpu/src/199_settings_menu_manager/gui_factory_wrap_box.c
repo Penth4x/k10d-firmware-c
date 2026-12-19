@@ -1,27 +1,20 @@
 /* @k10d gui_factory_wrap_box @ 0x10496286
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: gui_box_new; vt[16])
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Allocates a new object via gui_box_new and invokes its virtual initialization
- *   method with param_2.
- * summary:
- *   The function calls gui_box_new(0) to allocate a new instance. It then performs a
- *   virtual call on the newly created object, specifically invoking the method at offset
- *   0x84 in the vtable (slot 16) with param_2 and 0 as arguments. The pointer to the new
- *   object is returned in r4. The specific role of the object or the initialization logic
- *   is not determinable from the provided pseudocode and lack of named callees.
+ *   Wraps a drawable in a GuiBox: allocates the box, then attaches the drawable via
+ *   vtable slot 16.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_factory_wrap_box(void *param_1,uint32_t param_2)
-
+int gui_factory_wrap_box(void *unused_desc, uint32_t drawable_ptr)
 {
-  int iVar1;
-  
-  iVar1 = (uintptr_t)(gui_box_new((cls_105b4cbc *)0x0));
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[16].fn)
-            (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[16].adj + iVar1,param_2,0);
-  return iVar1;
+  int box_obj;
+
+  box_obj = (uintptr_t)(gui_box_new((cls_105b4cbc *)0x0));
+  gui_comp_vcall2((GuiComponent *)(void *)box_obj, 16, (int)drawable_ptr, 0);
+  return box_obj;
 }

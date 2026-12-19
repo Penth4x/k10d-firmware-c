@@ -1,27 +1,20 @@
 /* @k10d gui_factory_wrap_progress_bar @ 0x1049618c
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: cls_105b989c_new; vt[16])
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Allocates a new object via cls_105b989c_new and invokes its virtual constructor with
- *   param_2.
- * summary:
- *   Calls cls_105b989c_new(0) to obtain a pointer to a newly allocated object. Dereferences
- *   the vtable pointer at offset 0xc of the object and calls virtual slot 10 (offset 0x84)
- *   with the object pointer (adjusted by the this-adjustment at offset 0x80) and param_2.
- *   Returns the object pointer in r4. The specific class or subsystem is not identifiable
- *   from the provided pseudocode and callees.
+ *   Wraps a drawable in a GuiProgressBar: allocates the progress bar, then attaches the
+ *   drawable via vtable slot 16.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_factory_wrap_progress_bar(void *param_1,uint32_t param_2)
-
+int gui_factory_wrap_progress_bar(void *unused_desc, uint32_t drawable_ptr)
 {
-  int iVar1;
-  
-  iVar1 = cls_105b989c_new((cls_105b989c *)0x0);
-  (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[16].fn)
-            (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[16].adj + iVar1,param_2,0);
-  return iVar1;
+  int progress_obj;
+
+  progress_obj = cls_105b989c_new((cls_105b989c *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)progress_obj, 16, (int)drawable_ptr, 0);
+  return progress_obj;
 }

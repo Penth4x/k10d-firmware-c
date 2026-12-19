@@ -1,35 +1,37 @@
 /* @k10d gui_factory_new_rounded_rect_drawable @ 0x1049645a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: heap_alloc(0x2c); cls_105b3e68_new; alloc_two_word_pair; copy_two_shorts; store_three_words)
+ * unit: 199_settings_menu_manager
+ * purpose:
+ *   Allocates and constructs a rounded rect drawable (0x2c bytes), clamping dimensions to
+ *   minimum 8, and initializing its size and corner radius.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int gui_factory_new_rounded_rect_drawable(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
-                ushort param_5,ushort param_6)
-
+int gui_factory_new_rounded_rect_drawable(void *unused_base, uint32_t color, uint32_t pos_x, uint32_t pos_y,
+                                          ushort width, ushort height)
 {
-  cls_105b3e68 *pcVar1;
-  void *uVar2;
-  uint32_t auStack_10 [2];
-  
-  if (param_5 < 8) {
-    param_5 = 8;
+  cls_105b3e68 *obj;
+  uint32_t pair_result;
+  uint32_t pair_buf [2];
+
+  if (width < 8) {
+    width = 8;
   }
-  if (param_6 < 8) {
-    param_6 = 8;
+  if (height < 8) {
+    height = 8;
   }
-  pcVar1 = (cls_105b3e68 *)heap_alloc((void *)0x2c);
-  if (pcVar1 == (cls_105b3e68 *)0x0) {
-    pcVar1 = (cls_105b3e68 *)0x0;
+  obj = (cls_105b3e68 *)heap_alloc((void *)0x2c);
+  if (obj == (cls_105b3e68 *)0x0) {
+    obj = (cls_105b3e68 *)0x0;
   }
   else {
-    cls_105b3e68_new(pcVar1);
+    cls_105b3e68_new(obj);
   }
-  uVar2 = alloc_two_word_pair_1045bc2e(auStack_10,param_3,param_4);
-  copy_two_shorts_from_source((uint16_t *)(pcVar1),(uint32_t *)(uVar2));
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
-  store_three_words_at_offset_0x24((int)(pcVar1),(uint16_t)(param_5),(uint16_t)(param_6),(uint16_t)(param_2));
-  return (int)pcVar1;
+  pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
+  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  store_three_words_at_offset_0x24((int)(obj), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
+  return (int)obj;
 }

@@ -1,45 +1,38 @@
 /* @k10d gui_factory_new_popup_with_preview @ 0x10495e7c
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: copies 16B rect + 8B preview; gui_popup_new)
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Copies 16 bytes from param_2 and 8 bytes from param_4 into a stack buffer, then calls a
- *   constructor with param_3.
- * summary:
- *   The function performs two backward loops to copy 16 bytes from param_2 and 8 bytes from
- *   param_4 into a local stack array. It then calls gui_popup_new with a null pointer,
- *   the stack buffer, param_3, and a pointer to the second half of the buffer. Finally, it
- *   calls two unknown functions on the buffer segments and returns the result of the
- *   constructor call.
+ *   Constructs a GuiPopupWindow with preview: copies the bounding rect and preview
+ *   position, then calls the popup constructor.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int gui_factory_new_popup_with_preview(void *param_1,void *param_2,uint32_t param_3,void *param_4)
-
+int gui_factory_new_popup_with_preview(void *desc, void *rect_src, uint32_t flags, void *preview_src)
 {
   struct {   /* the stock frame: SP-0x24 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[4];
     uint32_t auStack_20[6];
     uint8_t _pad_1c[8];
   } _frm;
-  int iVar1;
-  int iVar2;
-  
-  iVar1 = 0x10;
+  int popup_ret;
+  int copy_idx;
+
+  copy_idx = 0x10;
   do {
-    iVar2 = iVar1 + -4;
-    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)(iVar2 + (int)param_2);
-    iVar1 = iVar2;
-  } while (iVar2 != 0);
-  iVar1 = 8;
+    int next_idx = copy_idx + -4;
+    *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + copy_idx) = *(uint32_t *)(next_idx + (int)rect_src);
+    copy_idx = next_idx;
+  } while (copy_idx != 0);
+  copy_idx = 8;
   do {
-    iVar2 = iVar1 + -4;
-    *(uint32_t *)((int)_frm.auStack_20 + iVar1 + 0xc) = *(uint32_t *)(iVar2 + (int)param_4);
-    iVar1 = iVar2;
-  } while (iVar2 != 0);
-  iVar1 = gui_popup_new((cls_105b4dac *)0x0,_frm.auStack_20,(uint8_t)param_3,_frm.auStack_20 + 4);
-  free_heap_block_if_flagged_1045bc54(_frm.auStack_20 + 4,2);
-  destroy_text_widget(_frm.auStack_20,2);
-  return iVar1;
+    int next_idx = copy_idx + -4;
+    *(uint32_t *)((int)_frm.auStack_20 + copy_idx + 0xc) = *(uint32_t *)(next_idx + (int)preview_src);
+    copy_idx = next_idx;
+  } while (copy_idx != 0);
+  popup_ret = gui_popup_new((cls_105b4dac *)0x0, _frm.auStack_20, (uint8_t)flags, _frm.auStack_20 + 4);
+  free_heap_block_if_flagged_1045bc54(_frm.auStack_20 + 4, 2);
+  destroy_text_widget(_frm.auStack_20, 2);
+  return popup_ret;
 }

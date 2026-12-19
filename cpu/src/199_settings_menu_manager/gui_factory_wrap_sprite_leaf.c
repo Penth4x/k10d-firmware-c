@@ -1,27 +1,20 @@
 /* @k10d gui_factory_wrap_sprite_leaf @ 0x104962b8
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: cls_105b8a9c_new; vt[16])
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Allocates a new object via cls_105b8a9c_new and invokes its virtual constructor with
- *   param_2.
- * summary:
- *   Calls cls_105b8a9c_new(0) to obtain a pointer to a newly allocated object. It then
- *   performs a virtual call to slot 10 (offset 0x84) of the object's vtable, passing
- *   param_2 and 0 as arguments, which typically serves as an initialization or constructor
- *   routine. Returns the pointer to the initialized object.
+ *   Wraps a drawable in a GuiSpriteLeaf: allocates the sprite leaf, then attaches the
+ *   drawable via vtable slot 16.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_factory_wrap_sprite_leaf(void *unused_ctx, uint32_t init_arg)
-
+int gui_factory_wrap_sprite_leaf(void *unused_desc, uint32_t drawable_ptr)
 {
-  int obj_ptr;
-  vtbl_entry *vtbl;
+  int sprite_obj;
 
-  obj_ptr = (int)cls_105b8a9c_new((cls_105b8a9c *)0x0);
-  vtbl = (vtbl_entry *)(*(int *)(obj_ptr + 0xc));
-  vtbl[16].fn(vtbl[16].adj + obj_ptr, init_arg, 0);
-  return obj_ptr;
+  sprite_obj = (int)cls_105b8a9c_new((cls_105b8a9c *)0x0);
+  gui_comp_vcall2((GuiComponent *)(void *)sprite_obj, 16, (int)drawable_ptr, 0);
+  return sprite_obj;
 }

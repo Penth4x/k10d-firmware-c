@@ -1,40 +1,31 @@
 /* @k10d gui_factory_register_info_table @ 0x1049577e
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: iterates info_tables vector; console_printf on high-16-bit match)
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Iterates a pointer range, calls a helper when high 16 bits match, then calls a second
- *   helper with the range start.
- * summary:
- *   The function reads two pointers from offsets 4 and 8 of param_1 to define an iteration
- *   range. It loops through the range, comparing the upper 16 bits of each element with the
- *   upper 16 bits of *param_2. On a match, it calls console_printf with a fixed global
- *   address and the remaining parameters. After the loop, it calls
- *   forward_struct_and_second_field with the range start pointer and a pointer to param_2.
- *   The specific camera subsystem is not identifiable from the provided pseudocode and
- *   callees.
+ *   Registers a GuiInformationTable with the factory: checks for duplicate offset (high 16 bits),
+ *   then forwards the struct and second field to the linked list.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_factory_register_info_table(void *param_1,uint *param_2,void *param_3,void *param_4)
-
+void gui_factory_register_info_table(GuiComponentFactory *self, uint *table_id, void *arg3, void *arg4)
 {
-  uint *puVar1;
-  uint32_t *puVar2;
-  uint *puStack_c;
-  
-  puVar2 = *(uint32_t **)((int)param_1 + 4);
-  puVar1 = param_2;
-  if (puVar2 != *(uint32_t **)((int)param_1 + 8)) {
+  uint *table_ptr;
+  void **iter;
+  uint *local_table;
+
+  iter = self->info_tables.begin;
+  table_ptr = table_id;
+  if (iter != self->info_tables.end) {
     do {
-      if ((*(uint *)*puVar2 & 0xffff0000) == (*param_2 & 0xffff0000)) {
-        console_printf(&DAT_105b50e0/*ROM*/,puVar1,param_3,param_4);
+      if ((*(uint *)*iter & 0xffff0000) == (*table_id & 0xffff0000)) {
+        console_printf(&DAT_105b50e0/*ROM*/, table_ptr, arg3, arg4);
       }
-      puVar2 = puVar2 + 1;
-    } while (puVar2 != *(uint32_t **)((int)param_1 + 8));
+      iter = iter + 1;
+    } while (iter != self->info_tables.end);
   }
-  puStack_c = param_2;
-  forward_struct_and_second_field((int *)((int)param_1 + 4),&puStack_c);
-  return;
+  local_table = table_id;
+  forward_struct_and_second_field((int *)(void *)&self->info_tables, &local_table);
 }

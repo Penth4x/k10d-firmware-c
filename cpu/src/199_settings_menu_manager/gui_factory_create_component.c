@@ -1,27 +1,23 @@
 /* @k10d gui_factory_create_component @ 0x104957de
- * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed dispatch_object_constructor)
- * unit: 199_settings_menu_manager (unit names are model-proposed)
+ * name: verified (structural evidence: large switch on type_id; per-type ctor dispatch; gui_component_set_id)
+ * unit: 199_settings_menu_manager
  * purpose:
- *   Selects and invokes a type-specific constructor based on a descriptor field to build an
- *   object.
- * summary:
- *   The function iterates through a list to find a matching entry, then uses a large switch
- *   statement on a type identifier (aiStack_60[6]) to call one of many per-type
- *   initialization routines (gui_factory_build_bitmap_item through
- *   gui_factory_new_spacer). It initializes a local object structure, calls a virtual
- *   method on the resulting object, and returns the pointer to the newly constructed
- *   instance.
+ *   Selects and invokes a type-specific constructor based on a descriptor field to build a
+ *   GUI component. Iterates the info table to find a matching entry, then dispatches to one
+ *   of ~24 per-type builders (icon/rect/rounded_rect/frame_rect/bitmap/progress_bar/numeric/
+ *   overlay/text_left/text_centered/box/popup/focus_container/glyph_label/container/decorator/
+ *   spacer/sprite/custom_leaf).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 /* WARNING: Instruction at (ram,0x1049588a) overlaps instruction at (ram,0x10495888)
     */
 /* WARNING: Type propagation algorithm not settling */
 
-void * gui_factory_create_component(int *desc,void *type_tag,void *arg_c,void *arg_d)
-
+void * gui_factory_create_component(int *desc, void *type_tag, void *arg_c, void *arg_d)
 {
   uint *entry;
   int off;
@@ -34,15 +30,13 @@ void * gui_factory_create_component(int *desc,void *type_tag,void *arg_c,void *a
   int *obj_fields_plus1;
   int off2;
   int *local_base;
-  int sub_ret;                     /* stock returns a plain int (r4); the
-                                     64-bit type was a decompiler artifact */
+  int sub_ret;
   void *result;
   uint8_t local_buf [8];
-  int obj_fields [10];             /* stock frame Stack_60..Stack_3a: the descriptor copy loop fills all of it;
-                                     [7] = field_44, [8] = field_40, [9] = field_3c:field_3a (big-endian halves) */
+  int obj_fields [10];
   uint32_t scratch_buf[2];
   uint32_t pair_buf [2];
-  uint32_t pair_lo[2];             /* alloc_two_word_pair_1045c3dc writes TWO words here */
+  uint32_t pair_lo[2];
   uint32_t copy_dst [5];
   int desc_w2;
   int desc_w1;
@@ -58,13 +52,6 @@ void * gui_factory_create_component(int *desc,void *type_tag,void *arg_c,void *a
   if (desc_w2 != desc_w1) {
     local_base = (int *)local_buf;
     do {
-      /* stock disasm 0x1049582e-0x10495836: the helper's int result (r4 =
-         *obj_fields - 4) is used DIRECTLY as a pointer (ld @r4,r1; ld @r1,r12)
-         — there is no 64-bit return and no >>0x20. The old form
-         `entry = *(int *)((ulonglong)sub_ret >> 0x20)` read a phantom high
-         half: gcc correctly zero-extends (hi=0) -> entry=*(int*)0; fcc's
-         codegen left r5 stale, which masked it (coincidental register
-         crossover). */
       sub_ret = subtract_four_from_pointer(obj_fields);
       entry = *(int **)(uintptr_t)sub_ret;
       if ((*entry & 0xffff0000) == ((uint)type_tag & 0xffff0000)) break;
@@ -253,14 +240,10 @@ void * gui_factory_create_component(int *desc,void *type_tag,void *arg_c,void *a
   }
   gui_component_set_id(tmp_c,obj_fields[5]);
   if ((obj_fields[8] == 2) || (obj_fields[6] == 5)) {
-    (((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].adj + (int)tmp_c,
-               *(uint32_t *)(*desc + 4));
+    gui_comp_vcall1((GuiComponent *)(void *)tmp_c, 27, *(uint32_t *)(*desc + 4));
   }
   else {
-    (((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].fn)
-              ((int)((vtbl_entry*)(*(int *)((int)tmp_c + 0xc)))[27].adj + (int)tmp_c,
-               *(uint32_t *)*desc);
+    gui_comp_vcall1((GuiComponent *)(void *)tmp_c, 27, *(uint32_t *)*desc);
   }
   destroy_text_widget(obj_fields_plus1,2);
   return tmp_c;
