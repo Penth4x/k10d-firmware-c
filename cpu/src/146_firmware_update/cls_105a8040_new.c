@@ -10,55 +10,54 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_updater.h"
 
 uint32_t * cls_105a8040_new(uint32_t *param_1)
-
 {
-  int iVar1;
-  int iVar2;
-  
+  int i;
+
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x294), param_1 != (uint32_t *)0x0)) {
+    FwUpdater *self = (FwUpdater *)param_1;
+
     cls_1059e4e0_new(param_1);
-    *param_1 = 0x105a8040/*ROM*/;
+    self->vtable = 0x105a8040/*ROM*/;
     heap_alloc_one_byte_1045926e((int)(param_1 + 0x81));
-    zero_init_eight_byte_buffer((char *)((int)param_1 + 0x205));
+    zero_init_eight_byte_buffer((char *)&self->fw_version);
     init_0x24_byte_array(param_1 + 0x84);
-    param_1[0x8d] = 0;
-    param_1[0x8e] = 0;
-    param_1[0x8f] = 0;
-    param_1[0x90] = 0;
-    param_1[0x91] = 0;
-    param_1[0x92] = 0;
-    param_1[0x93] = 0;
-    *(uint16_t *)(param_1 + 0x94) = 0;
-    *(uint16_t *)((int)param_1 + 0x252) = 0;
-    param_1[0x95] = 0;
-    *(uint16_t *)(param_1 + 0x96) = 0;
-    *(uint16_t *)((int)param_1 + 0x25a) = 0;
-    param_1[0x97] = 0;
-    *(uint16_t *)(param_1 + 0x98) = 0;
-    *(uint16_t *)((int)param_1 + 0x262) = 0;
-    iVar1 = 0;
-    iVar2 = 0x3f;
-    do {
-      *(uint8_t *)((int)param_1 + iVar1 + 4) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 5) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 6) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 7) = 0;
-      iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 4;
-    } while (-1 < iVar2);
-    iVar1 = 0;
-    iVar2 = 0x3f;
-    do {
-      *(uint8_t *)((int)param_1 + iVar1 + 0x104) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 0x105) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 0x106) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 0x107) = 0;
-      iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 4;
-    } while (-1 < iVar2);
+
+    /* Zero parent fields at +0x234..+0x262 */
+    self->mode_flag_obj         = (void *)0;
+    self->notify_obj            = (void *)0;
+    self->table_0x8a_val        = 0;
+    self->cpucom_ctx            = (void *)0;
+    self->release_obj           = (void *)0;
+    self->sd_fs_obj             = (void *)0;
+    self->sensor_field          = 0;
+    self->field_0x250           = 0;
+    self->field_0x252           = 0;
+    self->model_id              = 0;
+    self->current_fw_version_hi = 0;
+    self->current_fw_version_lo = 0;
+    self->kb_model_override     = 0;
+    self->block_count           = 0;
+    self->field_0x262           = 0;
+
+    /* Zero cpucom_rx_buf[256] (64 iterations × 4 bytes) */
+    for (i = 0; i < 64; i++) {
+      self->cpucom_rx_buf[i * 4 + 0] = 0;
+      self->cpucom_rx_buf[i * 4 + 1] = 0;
+      self->cpucom_rx_buf[i * 4 + 2] = 0;
+      self->cpucom_rx_buf[i * 4 + 3] = 0;
+    }
+
+    /* Zero cpucom_tx_buf[256] (64 iterations × 4 bytes) */
+    for (i = 0; i < 64; i++) {
+      self->cpucom_tx_buf[i * 4 + 0] = 0;
+      self->cpucom_tx_buf[i * 4 + 1] = 0;
+      self->cpucom_tx_buf[i * 4 + 2] = 0;
+      self->cpucom_tx_buf[i * 4 + 3] = 0;
+    }
   }
   return param_1;
 }

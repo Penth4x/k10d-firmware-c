@@ -10,19 +10,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_updater.h"
 
 void cls_105a8040_delete(cls_105a8040 *param_1, uint param_2)
-
 {
   if (param_1 != (cls_105a8040 *)0x0) {
-    param_1->field_0x0 = 0x105a8040/*ROM*/;
-    free_heap_if_flagged_10467326(((char *)param_1 + 0x210),2);
-    free_heap_block_if_flagged_10467726((int)((char *)param_1 + 0x205),2);
-    heap_free_if_flagged(((char *)param_1 + 0x204),2);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    FwUpdater *self = (FwUpdater *)param_1;
+
+    self->vtable = 0x105a8040/*ROM*/;
+    free_heap_if_flagged_10467326((void *)&self->cpucom_rx_ring, 2);
+    free_heap_block_if_flagged_10467726((int)&self->fw_version, 2);
+    heap_free_if_flagged(&self->model_info, 2);
+    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }
   }
-  return;
 }

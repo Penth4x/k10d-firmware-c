@@ -17,13 +17,11 @@
 #include "funcs.h"
 
 void call_two_helpers_then_third(uint32_t param_1)
-
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  
+
   uVar1 = combine_two_lookup_results(param_1);
   uVar2 = combine_two_byte_values(param_1);
-  pack_two_word_value_10467880(param_1,uVar1,uVar2);
-  return;
+  pack_two_word_value_10467880(param_1, uVar1, uVar2);
 }
