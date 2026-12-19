@@ -1,21 +1,15 @@
-/* @k10d send_cpucom_command_and_wait @ 0x10461864
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 138_companion_chip_driver (unit names are model-proposed)
+/* @k10d cpucom_ctrl_cmd_0x78_set_busy @ 0x10461864
+ * name: verified (ROM-verified: CPUCOM control command 0x78, sets busy flag +0x50, RTOS evt 0x104000b)
+ * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
- *   Sends a command to the companion chip via CPUCOM and waits for a response.
- * summary:
- *   The function first checks a condition using set_pointer_and_clear_flag. If true, it
- *   sets a command via cpucom_msg_set_cmd, then calls a series of functions
- *   (cpucom_resp_set_insize, set_ptr_if_field_is_null, set_object_field_at_offset_0x14,
- *   write_word_at_offset_16) that appear to manage the CPUCOM communication state. It then
- *   calls get_registered_reply_code to likely wait for or check a status, stores the result
- *   in a byte at offset 0x51 of the object, and returns that byte. The use of
- *   cpucom_msg_set_cmd and the sequence of calls strongly suggest this is a transaction
- *   with the companion chip (PRIME DSP or similar).
+ *   Sends CPUCOM control command 0x78 to the companion chip and sets busy flag +0x50.
+ *   Configures command register, sends command byte, retrieves virtual method result,
+ *   and transmits status word 0x104000b. Stores reply code in flag +0x51.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 uint8_t cpucom_ctrl_cmd_0x78_set_busy(int *param_1,void *param_2)
 
@@ -30,8 +24,7 @@ uint8_t cpucom_ctrl_cmd_0x78_set_busy(int *param_1,void *param_2)
     cpucom_msg_set_cmd((void*)(param_1[6]),uRam105a71ec);
     cpucom_resp_set_insize((void *)param_1[6],(uint)bRam105a71ed);
     pvVar4 = (void *)param_1[6];
-    pvVar1 = (void *)(((vtbl_entry*)(*param_1))[13].fn)((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1)
-    ;
+    pvVar1 = cpucom_get_tx_buf((int)param_1);
     set_ptr_if_field_is_null(pvVar4,pvVar1);
     set_object_field_at_offset_0x14((void *)param_1[6],param_2);
     write_word_at_offset_16((void *)param_1[6],0x104000b);

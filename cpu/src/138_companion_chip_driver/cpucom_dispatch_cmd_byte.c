@@ -1,19 +1,17 @@
-/* @k10d dispatch_on_table_byte @ 0x10461c2a
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 138_companion_chip_driver (unit names are model-proposed)
+/* @k10d cpucom_dispatch_cmd_byte @ 0x10461c2a
+ * name: verified (ROM-verified: matches cmd byte against 9-entry ROM table 0x105a71f8, clears +0x50/+0x51, notifies listener, signals +0x34 bit 0x2)
+ * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
- *   Searches an 18-byte table for param_2 and dispatches to one of several branches based
- *   on the match index.
- * summary:
- *   The function iterates through an 18-byte constant table at 0x105a71f8, comparing each
- *   byte to param_2. If a match is found at index 4, it clears a byte at offset 0x50 of the
- *   object. If matched at index 5, 6, 7, or 8, it calls invoke_listener_slot_two on a
- *   pointer at offset 0x1c and clears a byte at offset 0x51. Finally, it calls set_flg_obj
- *   on a pointer at offset 0x34 and returns the match index (or 9 if no match).
+ *   Matches command byte param_2 against the 9-entry ROM table at 0x105a71f8
+ *   (0x70,0x71,0x72,0x76,0x78,0x79,0x7a,0x7e,0x7f). Based on match index:
+ *   - Index 4: clears busy flag +0x50
+ *   - Index 5-8: notifies listener at +0x1c and clears flag +0x51
+ *   Signals event flag bit 0x2 at +0x34. Returns match index (or 9 if no match).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 char cpucom_dispatch_cmd_byte(int param_1,char param_2)
 
@@ -36,26 +34,32 @@ char cpucom_dispatch_cmd_byte(int param_1,char param_2)
   default:
     goto LAB_10461cce;
   case '\x04':
+    /* Index 4 (cmd 0x78): clear busy flag +0x50 */
     *(uint8_t *)(param_1 + 0x50) = 0;
     ev = 0x01040011;
     break;
   case '\x05':
+    /* Index 5 (cmd 0x79): notify listener, clear flag +0x51 */
     invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01040012,0);
     *(uint8_t *)(param_1 + 0x51) = 0;
     goto LAB_10461cce;
   case '\x06':
+    /* Index 6 (cmd 0x7a): notify listener, clear flag +0x51 */
     invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01040013,0);
     *(uint8_t *)(param_1 + 0x51) = 0;
     goto LAB_10461cce;
   case '\a':
+    /* Index 7 (cmd 0x7e): notify listener */
     ev = 0x01040014;
     break;
   case '\b':
+    /* Index 8 (cmd 0x7f): notify listener */
     ev = 0x01040015;
     break;
   }
   invoke_listener_slot_two((int *)(param_1 + 0x1c),ev,0);
-LAB_10461cce:
-  set_flg_obj((uint32_t *)(param_1 + 0x34), 0x2);
+ LAB_10461cce:
+  /* Signal event flag bit 0x2 at +0x34 */
+  set_flg_obj(cpucom_get_event_flg(param_1), 0x2);
   return cVar3;
 }

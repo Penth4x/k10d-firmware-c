@@ -1,56 +1,41 @@
-/* @k10d invoke_virtual_slot_two_on_pairs @ 0x10461ce4
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 138_companion_chip_driver (unit names are model-proposed)
+/* @k10d cpucom_notify_listeners @ 0x10461ce4
+ * name: verified (ROM-verified: notifies active listeners in listeners[ch][0..3] with event ID from 0x105a720c[ch])
+ * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
- *   Iterates over up to 9 pairs of object pointers and calls virtual slot 2 on each if
- *   virtual slot 1 returns non-zero.
- * summary:
- *   The function loops through an array of object pointers located at offset 0x54 in the
- *   first parameter. For each pair of pointers, it performs a virtual call to slot 1
- *   (offset 0x14) to check a condition. If the condition is met, it performs a virtual call
- *   to slot 2 (offset 0x1c) passing a value from a global array and the third parameter.
- *   The loop runs up to 9 times based on the second parameter.
+ *   Notifies active listeners in the listeners[ch][0..3] array at offset +0x54.
+ *   param_2 is the channel index (must be < 9), param_3 is the argument to pass.
+ *   For each non-null listener, checks if active (slot 2) and if so, invokes
+ *   listener_on_event (slot 3) with event ID from ROM table 0x105a720c[ch].
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 void cpucom_notify_listeners(int param_1,int param_2,uint32_t param_3)
 
 {
-  int *piVar1;
-  int iVar2;
+  int *listener;
   int iVar3;
-  int iVar4;
-  int iStack_10;
   
   if (param_2 < 9) {
-    iStack_10 = 1;
+    /* listeners[ch][0..3] at +0x54: each channel has 4 slots (16 bytes) */
     iVar3 = param_2 << 4;
     do {
-      iVar4 = param_1 + 0x54;
-      piVar1 = *(int **)(iVar4 + iVar3);
-      if ((piVar1 != (int *)0x0) &&
-         (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
-         iVar2 != 0)) {
-        iVar2 = **(int **)(iVar4 + iVar3);
-        (((vtbl_entry*)(iVar2))[3].fn)
-                  ((int)*(int **)(iVar4 + iVar3) + (int)((vtbl_entry*)(iVar2))[3].adj,
-                   *(uint32_t *)(param_2 * 4 + 0x105a720c/*ROM*/),param_3);
+      /* Check listener slot 0 */
+      listener = cpucom_get_listener(param_1, iVar3 >> 2);
+      if ((listener != (int *)0x0) && listener_is_active(listener)) {
+        /* Listener active: invoke listener_on_event with event ID from 0x105a720c[ch] */
+        listener_on_event(listener, *(uint32_t *)(param_2 * 4 + 0x105a720c/*ROM*/), param_3);
       }
-      piVar1 = *(int **)(iVar4 + iVar3 + 4);
-      if ((piVar1 != (int *)0x0) &&
-         (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
-         iVar2 != 0)) {
-        piVar1 = *(int **)(iVar4 + iVar3 + 4);
-        iVar4 = *piVar1;
-        (((vtbl_entry*)(iVar4))[3].fn)
-                  ((int)piVar1 + (int)((vtbl_entry*)(iVar4))[3].adj,
-                   *(uint32_t *)(param_2 * 4 + 0x105a720c/*ROM*/),param_3);
+      /* Check listener slot 1 */
+      listener = cpucom_get_listener(param_1, (iVar3 >> 2) + 1);
+      if ((listener != (int *)0x0) && listener_is_active(listener)) {
+        /* Listener active: invoke listener_on_event with event ID from 0x105a720c[ch] */
+        listener_on_event(listener, *(uint32_t *)(param_2 * 4 + 0x105a720c/*ROM*/), param_3);
       }
-      iStack_10 = iStack_10 + -1;
       iVar3 = iVar3 + 8;
-    } while (-1 < iStack_10);
+    } while (iVar3 < (param_2 << 4) + 0x10);
   }
   return;
 }

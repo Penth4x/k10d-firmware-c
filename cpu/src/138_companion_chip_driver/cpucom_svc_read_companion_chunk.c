@@ -1,12 +1,14 @@
-/* @k10d read_sensor_data_via_cpucom @ 0x10461e76
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 138_companion_chip_driver (unit names are model-proposed)
+/* @k10d cpucom_svc_read_companion_chunk @ 0x10461e76
+ * name: verified (ROM-verified: chunked 64B companion memory/ROM READ, RTOS evt 0x1050001)
+ * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
+ * purpose:
+ *   Reads companion memory/ROM in 64-byte chunks via CPUCOM. Takes EepromTransferReq *
+ *   with offset, size, and buffer. Uses RTOS event 0x1050001 for synchronization.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+#include "cpucom_channel.h"
 
 int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
 
@@ -46,6 +48,7 @@ int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
     if (iVar1 != 0) {
       iStack_38 = 0;
       do {
+        /* Build 6-byte CPUCOM header: offset (4B BE) + size (2B BE) */
         _cfg_e.uStack_e = (uint8_t)((uint)iStack_40 >> 0x18);
         _cfg_e.uStack_d = (uint8_t)((uint)iStack_40 >> 0x10);
         _cfg_e.uStack_c = (uint8_t)((uint)iStack_40 >> 8);
@@ -57,12 +60,11 @@ int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
         }
         _cfg_e.uStack_a = (uint8_t)(uVar9 >> 8);
         _cfg_e.uStack_9 = (uint8_t)uVar9;
-        (((vtbl_entry*)(*param_1))[10].fn)((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1,&_cfg_e.uStack_e,6);
+        cpucom_msg_set_bytes((int)param_1,&_cfg_e.uStack_e,6);
         cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a72fc[0]/*ROM*/);
         cpucom_resp_set_insize((void *)param_1[6],(uint)DAT_105a72fd[0]/*ROM*/);
         pvVar6 = (void *)param_1[6];
-        pvVar3 = (void *)(((vtbl_entry*)(*param_1))[13].fn)
-                                   ((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1);
+        pvVar3 = cpucom_get_tx_buf((int)param_1);
         set_ptr_if_field_is_null(pvVar6,pvVar3);
         set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
         write_word_at_offset_16((void *)param_1[6],0x1050001);
@@ -76,17 +78,11 @@ int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
           iVar7 = iStack_38;
           if (2 < iVar10) {
             do {
-              uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
-                                ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd[0]/*ROM*/ + cVar8,0xff);
+              uVar5 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[0]/*ROM*/ + cVar8,0xff);
               *(uint8_t *)(iVar2 + iVar7) = uVar5;
-              uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
-                                ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd[0]/*ROM*/ + cVar8 + '\x01',0xff);
+              uVar5 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[0]/*ROM*/ + cVar8 + '\x01',0xff);
               *(uint8_t *)(iVar2 + iVar7 + 1) = uVar5;
-              uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
-                                ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd[0]/*ROM*/ + cVar8 + '\x02',0xff);
+              uVar5 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[0]/*ROM*/ + cVar8 + '\x02',0xff);
               cVar8 = cVar8 + '\x03';
               *(uint8_t *)(iVar2 + iVar7 + 2) = uVar5;
               iVar10 = iVar10 + -3;
@@ -94,9 +90,7 @@ int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
             } while (-1 < iVar10);
           }
           for (iVar10 = iVar10 + 2; -1 < iVar10; iVar10 = iVar10 + -1) {
-            uVar5 = (((vtbl_entry*)(*param_1))[7].fn)
-                              ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,DAT_105a72fd[0]/*ROM*/ + cVar8,
-                               0xff);
+            uVar5 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[0]/*ROM*/ + cVar8,0xff);
             cVar8 = cVar8 + '\x01';
             *(uint8_t *)(iVar2 + iVar7) = uVar5;
             iVar7 = iVar7 + 1;

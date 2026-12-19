@@ -1,22 +1,15 @@
-/* @k10d read_data_in_chunks @ 0x10462342
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 138_companion_chip_driver (unit names are model-proposed)
+/* @k10d cpucom_svc_read_eeprom_chunk @ 0x10462342
+ * name: verified (ROM-verified: chunked 64B EEPROM READ, dev=0 body 16-bit word-addressed 0x62, dev=1 lens byte-addressed 0x67, RTOS evt 0x1050003)
+ * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
- *   Reads a specified number of bytes from a device in 64-byte chunks and stores them in a
- *   buffer.
- * summary:
- *   The function validates the input parameters and then iterates through the requested
- *   data size in 64-byte blocks. For each block, it sends a command via a virtual call,
- *   waits for a signal, and reads the data byte-by-byte into the destination buffer. It
- *   returns the number of bytes successfully read or an error code.
+ *   Reads EEPROM in 64-byte chunks via CPUCOM. Takes EepromTransferReq * with offset, size,
+ *   and buffer. dev=0 reads body EEPROM (16-bit word-addressed, cmd 0x62), dev=1 reads lens
+ *   EEPROM (byte-addressed, cmd 0x67). Uses RTOS event 0x1050003 for synchronization.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-/* WARNING: Instruction at (ram,0x104624ce) overlaps instruction at (ram,0x104624cc)
-    */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+#include "cpucom_channel.h"
 
 int cpucom_svc_read_eeprom_chunk(int *param_1,void *param_2,uint *param_3,int param_4)
 
@@ -57,6 +50,7 @@ int cpucom_svc_read_eeprom_chunk(int *param_1,void *param_2,uint *param_3,int pa
     if (iVar1 != 0) {
       iStack_24 = 0;
       do {
+        /* dev=0: body EEPROM 16-bit word-addressed (shift by 1), dev=1: lens byte-addressed */
         bVar7 = param_4 == 0;
         iVar5 = iStack_2c * (0x40 >> (uint)bVar7) + (uVar4 & 0xffff);
         _cfg_c.uStack_b = (uint8_t)iVar5;
@@ -68,7 +62,8 @@ int cpucom_svc_read_eeprom_chunk(int *param_1,void *param_2,uint *param_3,int pa
         }
         _cfg_c.uStack_a = (uint8_t)((uint)((int)uVar12 >> (uint)bVar7) >> 8);
         _cfg_c.uStack_9 = (uint8_t)((int)uVar12 >> (uint)bVar7);
-        (((vtbl_entry*)(*param_1))[10].fn)((int)((vtbl_entry*)(*param_1))[10].adj + (int)param_1,&_cfg_c.uStack_c,4);
+        cpucom_msg_set_bytes((int)param_1,&_cfg_c.uStack_c,4);
+        /* dev=0: cmd index 2 (0x62), dev=1: cmd index 7 (0x67) */
         iVar5 = 2;
         if (param_4 == 0) {
           iVar9 = 2;
@@ -80,8 +75,7 @@ int cpucom_svc_read_eeprom_chunk(int *param_1,void *param_2,uint *param_3,int pa
         cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a72fc[iVar5 * 2]);
         cpucom_resp_set_insize((void *)param_1[6],(uint)(byte)DAT_105a72fd[iVar9 * 2]);
         pvVar10 = (void *)param_1[6];
-        pvVar6 = (void *)(((vtbl_entry*)(*param_1))[13].fn)
-                                   ((int)((vtbl_entry*)(*param_1))[13].adj + (int)param_1);
+        pvVar6 = cpucom_get_tx_buf((int)param_1);
         set_ptr_if_field_is_null(pvVar10,pvVar6);
         set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
         write_word_at_offset_16((void *)param_1[6],0x1050003);
@@ -95,35 +89,14 @@ int cpucom_svc_read_eeprom_chunk(int *param_1,void *param_2,uint *param_3,int pa
           iVar9 = iStack_24;
           if (2 < iVar5) {
             do {
-              if (param_4 == 0) {
-                iVar2 = 2;
-              }
-              else {
-                iVar2 = 7;
-              }
-              uVar8 = (((vtbl_entry*)(*param_1))[7].fn)
-                                ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd[iVar2 * 2] + cVar11,0xff);
+              iVar2 = (param_4 == 0) ? 2 : 7;
+              uVar8 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[iVar2 * 2] + cVar11,0xff);
               *(uint8_t *)(uVar3 + iVar9) = uVar8;
-              if (param_4 == 0) {
-                iVar2 = 2;
-              }
-              else {
-                iVar2 = 7;
-              }
-              uVar8 = (((vtbl_entry*)(*param_1))[7].fn)
-                                ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd[iVar2 * 2] + cVar11 + '\x01',0xff);
+              iVar2 = (param_4 == 0) ? 2 : 7;
+              uVar8 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[iVar2 * 2] + cVar11 + '\x01',0xff);
               *(uint8_t *)(uVar3 + iVar9 + 1) = uVar8;
-              if (param_4 == 0) {
-                iVar2 = 2;
-              }
-              else {
-                iVar2 = 7;
-              }
-              uVar8 = (((vtbl_entry*)(*param_1))[7].fn)
-                                ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                                 DAT_105a72fd[iVar2 * 2] + cVar11 + '\x02',0xff);
+              iVar2 = (param_4 == 0) ? 2 : 7;
+              uVar8 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[iVar2 * 2] + cVar11 + '\x02',0xff);
               cVar11 = cVar11 + '\x03';
               *(uint8_t *)(uVar3 + iVar9 + 2) = uVar8;
               iVar5 = iVar5 + -3;
@@ -131,15 +104,8 @@ int cpucom_svc_read_eeprom_chunk(int *param_1,void *param_2,uint *param_3,int pa
             } while (-1 < iVar5);
           }
           for (iVar5 = iVar5 + 2; -1 < iVar5; iVar5 = iVar5 + -1) {
-            if (param_4 == 0) {
-              iVar2 = 2;
-            }
-            else {
-              iVar2 = 7;
-            }
-            uVar8 = (((vtbl_entry*)(*param_1))[7].fn)
-                              ((int)((vtbl_entry*)(*param_1))[7].adj + (int)param_1,
-                               DAT_105a72fd[iVar2 * 2] + cVar11,0xff);
+            iVar2 = (param_4 == 0) ? 2 : 7;
+            uVar8 = cpucom_resp_get_byte((int)param_1,DAT_105a72fd[iVar2 * 2] + cVar11,0xff);
             cVar11 = cVar11 + '\x01';
             *(uint8_t *)(uVar3 + iVar9) = uVar8;
             iVar9 = iVar9 + 1;

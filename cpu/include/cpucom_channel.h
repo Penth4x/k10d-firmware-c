@@ -1,0 +1,82 @@
+/* CPUCOM channel typed inline helpers — zero vtbl_entry soup in .c files */
+#ifndef CPUCOM_CHANNEL_H
+#define CPUCOM_CHANNEL_H
+
+#include <stdint.h>
+#include "frv_intrinsics.h"
+
+/* Channel field getters (offsets from cls_105a7320 object) */
+static inline void *cpucom_get_reply_ctx(int ch)
+{
+  return *(void **)(ch + 4);
+}
+
+static inline void *cpucom_get_tx_msg(int ch, int idx)
+{
+  return *(void **)(ch + 0x18 + idx * 4);
+}
+
+static inline void *cpucom_get_lock_obj(int ch)
+{
+  return *(void **)(ch + 0x1c);
+}
+
+static inline uint32_t *cpucom_get_event_flg(int ch)
+{
+  return (uint32_t *)(ch + 0x34);
+}
+
+static inline uint8_t cpucom_get_busy_flag(int ch)
+{
+  return *(uint8_t *)(ch + 0x50);
+}
+
+static inline uint8_t cpucom_get_flag(int ch)
+{
+  return *(uint8_t *)(ch + 0x51);
+}
+
+/* Vtable slot helpers (exact arities for check_vtable_call_arity.py) */
+static inline uint8_t cpucom_resp_get_byte(int ch, int idx, uint8_t default_val)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)ch;
+  return vt[7].fn((uint8_t *)ch + vt[7].adj, idx, default_val);
+}
+
+static inline void cpucom_msg_set_byte(int ch, int idx, uint8_t val, uint8_t default_val)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)ch;
+  vt[9].fn((uint8_t *)ch + vt[9].adj, idx, val, default_val);
+}
+
+static inline void cpucom_msg_set_bytes(int ch, void *buf, int len)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)ch;
+  vt[10].fn((uint8_t *)ch + vt[10].adj, buf, len);
+}
+
+static inline void *cpucom_get_tx_buf(int ch)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)ch;
+  return (void *)vt[13].fn((uint8_t *)ch + vt[13].adj);
+}
+
+/* Listener helpers (listeners[ch][0..3] at +0x54) */
+static inline int *cpucom_get_listener(int ch, int slot)
+{
+  return *(int **)(ch + 0x54 + slot * 4);
+}
+
+static inline bool listener_is_active(int *listener)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)listener;
+  return vt[2].fn((uint8_t *)listener + vt[2].adj) != 0;
+}
+
+static inline void listener_on_event(int *listener, uint32_t evt, uint32_t arg)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)listener;
+  vt[3].fn((uint8_t *)listener + vt[3].adj, evt, arg);
+}
+
+#endif /* CPUCOM_CHANNEL_H */
