@@ -14,15 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void check_and_clear_object_state(void *param_1)
+void cpucom_timeout_stop(void *param_1)
 
 {
   char cVar1;
   
-  cVar1 = read_byte_at_offset_0x29(param_1);
+  cVar1 = cpucom_timeout_is_armed(param_1);
   if (cVar1 != '\0') {
     check_kernel_object_id_valid((int *)((int)param_1 + 0xc));
-    set_byte_at_offset_0x29(param_1,0);
+    cpucom_timeout_set_armed((uint8_t *)param_1, 0);
   }
-  return;
 }

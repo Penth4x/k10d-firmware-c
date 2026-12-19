@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t initialize_cpucom_message(int param_1)
+uint32_t cpucom_irq15_task_init(int param_1)
 
 {
   void *pvVar1;

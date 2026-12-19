@@ -18,7 +18,7 @@ uint32_t cpucom_poll_on_irq15(int param_1,int param_2)
   int iVar1;
   
   if ((param_2 == 0xf) && (iVar1 = cpucom_request_line_asserted(*(int *)(param_1 + 0x34)), iVar1 != 0)) {
-    set_flag_at_offset_0x28_10467264(param_1,0);
+    cpucom_irq15_task_wake(param_1,0);
   }
   return 0;
 }

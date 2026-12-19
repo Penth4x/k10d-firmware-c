@@ -4820,9 +4820,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105a7ea0_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_cpucom_message
+	.DATA.L	_cpucom_irq15_task_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_nested_object_104671e6
+	.DATA.L	_cpucom_irq15_task_register_irq
 	.SECTION	VT_105a8040, CONST, LOCATE=0x105a8040
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

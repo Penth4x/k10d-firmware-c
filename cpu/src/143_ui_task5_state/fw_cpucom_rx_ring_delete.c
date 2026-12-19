@@ -1,4 +1,4 @@
-/* @k10d set_flag_at_offset_0x28_10467264 @ 0x10467264
+/* @k10d free_heap_if_flagged_10467326 @ 0x10467326
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 143_ui_task5_state (unit names are model-proposed)
  * @end */
@@ -6,9 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_flag_at_offset_0x28_10467264(int param_1, uint32_t param_x1)
+void fw_cpucom_rx_ring_delete(void *param_1,uint param_2)
 
 {
-  set_flg_obj((uint32_t *)(param_1 + 0x28), 0x1);
+  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)param_1);
+  }
   return;
 }

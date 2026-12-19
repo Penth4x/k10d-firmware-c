@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_object_with_optional_param(void *obj, int optional_value)
+void cpucom_timeout_start(void *obj, int optional_value)
 
 {
-    clear_flag_at_offset_0x28(obj);
+    cpucom_timeout_clear_expired(obj);
     if (optional_value != -1) {
-        set_byte_at_offset_0x29(obj, 1);
+        cpucom_timeout_set_armed((uint8_t *)obj, 1);
         check_heap_alloc_success((int *)((char *)obj + 0xc), optional_value);
     }
 }

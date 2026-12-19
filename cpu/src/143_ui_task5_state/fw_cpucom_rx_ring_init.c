@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_0x24_byte_array(void *param_1)
+void fw_cpucom_rx_ring_init(void *param_1)
 
 {
   int iVar1;

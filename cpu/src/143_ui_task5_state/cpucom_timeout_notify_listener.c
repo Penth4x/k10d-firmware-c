@@ -14,7 +14,7 @@
  * emitted a 1-arg call and dropped it; take the event as a parameter and forward it. */
 /* Stock forwards the caller's r5 and r6 unchanged into the virtual call (qemu FRN_ARITY observed
  * arity 3); both are parameters and are passed on. */
-void invoke_virtual_slot_3_on_member_10466ffa(void *param_1, uint32_t event, uint32_t param_3)
+void cpucom_timeout_notify_listener(void *param_1, uint32_t event, uint32_t param_3)
 
 {
   int *piVar1;
@@ -23,5 +23,4 @@ void invoke_virtual_slot_3_on_member_10466ffa(void *param_1, uint32_t event, uin
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, event, param_3);
   }
-  return;
 }

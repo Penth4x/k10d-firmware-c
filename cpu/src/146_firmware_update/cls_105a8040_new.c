@@ -24,7 +24,7 @@ uint32_t * cls_105a8040_new(uint32_t *param_1)
     self->vtable = 0x105a8040/*ROM*/;
     heap_alloc_one_byte_1045926e((int)&self->model_info);
     zero_init_eight_byte_buffer((char *)&self->fw_version);
-    init_0x24_byte_array((uint32_t *)&self->cpucom_rx_ring);
+    fw_cpucom_rx_ring_init((uint32_t *)&self->cpucom_rx_ring);
 
     /* Zero parent fields at +0x234..+0x262 */
     self->mode_flag_obj         = (void *)0;

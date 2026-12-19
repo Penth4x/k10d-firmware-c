@@ -18,7 +18,7 @@ void cls_105a8040_delete(cls_105a8040 *param_1, uint param_2)
     FwUpdater *self = (FwUpdater *)param_1;
 
     self->vtable = 0x105a8040/*ROM*/;
-    free_heap_if_flagged_10467326((void *)&self->cpucom_rx_ring, 2);
+    fw_cpucom_rx_ring_delete((void *)&self->cpucom_rx_ring, 2);
     free_heap_block_if_flagged_10467726((int)&self->fw_version, 2);
     heap_free_if_flagged(&self->model_info, 2);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0, 0);

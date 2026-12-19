@@ -16,11 +16,10 @@
 
 /* WARNING: Struct "cls_105a7df8": ignoring multiple overlapping fields */
 
-void call_two_initializers_10466f6e(cls_105a7df8 *param_1)
+void cpucom_timeout_on_expire(cls_105a7df8 *param_1)
 
 {
-  set_flag_at_offset_0x28_10466fde(param_1);
+  cpucom_timeout_mark_expired(param_1);
   /* B-3v: original loads r5=0x40002 (the forwarded event) before this call (asm 0x10466f7c). */
-  invoke_virtual_slot_3_on_member_10466ffa(param_1, 0x40002,0);
-  return;
+  cpucom_timeout_notify_listener(param_1, 0x40002, 0);
 }

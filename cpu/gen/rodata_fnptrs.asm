@@ -8844,7 +8844,7 @@
 	.SECTION	FP_105a7e34, CONST, LOCATE=0x105a7e34
 	.DATA.L	_dispatch_command_0xb0007
 	.SECTION	FP_105a7e3c, CONST, LOCATE=0x105a7e3c
-	.DATA.L	_call_two_initializers_10466f6e
+	.DATA.L	_cpucom_timeout_on_expire
 	.SECTION	FP_105a7e4c, CONST, LOCATE=0x105a7e4c
 	.DATA.L	_cls_105a7df8_delete
 	.SECTION	FP_105a7e54, CONST, LOCATE=0x105a7e54
@@ -8856,7 +8856,7 @@
 	.SECTION	FP_105a7e74, CONST, LOCATE=0x105a7e74
 	.DATA.L	_cls_105a7df8_delete
 	.SECTION	FP_105a7e7c, CONST, LOCATE=0x105a7e7c
-	.DATA.L	_call_two_initializers_10466f6e
+	.DATA.L	_cpucom_timeout_on_expire
 	.SECTION	FP_105a7e8c, CONST, LOCATE=0x105a7e8c
 	.DATA.L	_cls_105a7df8_delete
 	.SECTION	FP_105a7e94, CONST, LOCATE=0x105a7e94
@@ -8864,27 +8864,27 @@
 	.SECTION	FP_105a7e9c, CONST, LOCATE=0x105a7e9c
 	.DATA.L	_dispatch_command_0xb0007
 	.SECTION	FP_105a7ec4, CONST, LOCATE=0x105a7ec4
-	.DATA.L	_empty_stub_1046720e
+	.DATA.L	_cpucom_irq15_task_noop_stub
 	.SECTION	FP_105a7ecc, CONST, LOCATE=0x105a7ecc
 	.DATA.L	_cpucom_poll_on_irq15
 	.SECTION	FP_105a7ed4, CONST, LOCATE=0x105a7ed4
-	.DATA.L	_call_helper_on_flag_match
+	.DATA.L	_cpucom_irq15_on_event_0x1090001
 	.SECTION	FP_105a7edc, CONST, LOCATE=0x105a7edc
-	.DATA.L	_return_1_stub_1046725c
+	.DATA.L	_cpucom_irq15_stub_true_a
 	.SECTION	FP_105a7ee4, CONST, LOCATE=0x105a7ee4
-	.DATA.L	_return_1_stub_10467260
+	.DATA.L	_cpucom_irq15_stub_true_b
 	.SECTION	FP_105a7eec, CONST, LOCATE=0x105a7eec
 	.DATA.L	_ui_task5_body
 	.SECTION	FP_105a7efc, CONST, LOCATE=0x105a7efc
 	.DATA.L	_cls_105a7ea0_delete
 	.SECTION	FP_105a7f04, CONST, LOCATE=0x105a7f04
-	.DATA.L	_call_helper_on_flag_match
+	.DATA.L	_cpucom_irq15_on_event_0x1090001
 	.SECTION	FP_105a7f14, CONST, LOCATE=0x105a7f14
 	.DATA.L	_cls_105a7ea0_delete
 	.SECTION	FP_105a7f1c, CONST, LOCATE=0x105a7f1c
-	.DATA.L	_return_1_stub_1046725c
+	.DATA.L	_cpucom_irq15_stub_true_a
 	.SECTION	FP_105a7f24, CONST, LOCATE=0x105a7f24
-	.DATA.L	_return_1_stub_10467260
+	.DATA.L	_cpucom_irq15_stub_true_b
 	.SECTION	FP_105a7f34, CONST, LOCATE=0x105a7f34
 	.DATA.L	_cls_105a7ea0_delete
 	.SECTION	FP_105a7f3c, CONST, LOCATE=0x105a7f3c

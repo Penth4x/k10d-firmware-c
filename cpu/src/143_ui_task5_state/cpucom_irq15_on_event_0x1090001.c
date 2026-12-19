@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t call_helper_on_flag_match(int param_1,int param_2,int param_3)
+uint32_t cpucom_irq15_on_event_0x1090001(int param_1,int param_2,int param_3)
 
 {
   if ((param_2 == 0x1090001) && (param_3 != 0)) {
