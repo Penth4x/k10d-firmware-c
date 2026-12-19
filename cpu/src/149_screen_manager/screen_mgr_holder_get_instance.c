@@ -1,4 +1,4 @@
-/* @k10d get_or_create_singleton_object_1046be62 @ 0x1046be62
+/* @k10d screen_mgr_holder_get_instance @ 0x1046be62
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 149_screen_manager (unit names are model-proposed)
  * @end */
@@ -11,7 +11,7 @@
 /* Singleton getter: on first call, initialises the cls_105a8c94 object at
  * 0x8004874C and prepends the node at 0x8000FEA0 to the module list;
  * subsequent calls return the cached object pointer immediately. */
-uint32_t get_or_create_singleton_object_1046be62(void)
+uint32_t screen_mgr_holder_get_instance(void)
 
 {
   if (_DAT_80048754/*SDRAM*/ == 0) {

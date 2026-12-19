@@ -10,44 +10,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-void screen_mgr_forward_input(int param_1,uint32_t param_2)
-
+void screen_mgr_forward_input(int raw_self, uint32_t key_rec)
 {
-  int *piVar1;
-  int iVar2;
-  
-  piVar1 = *(int **)(param_1 + 0x58);
-  if ((piVar1 != (int *)0x0) &&
-     (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,param_2),
-     iVar2 != 0)) {
-    piVar1 = *(int **)(param_1 + 0x58);
-    iVar2 = *piVar1;
-    (((vtbl_entry*)(iVar2))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar2))[3].adj,param_2);
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+  int slot;
+
+  /* Slot 0: is_active WITH key_rec (extra arg), then on_event if active */
+  if (self->input_sinks[0] != (int *)0x0 &&
+      input_sink_is_active_with_rec(self->input_sinks[0], (uint8_t *)key_rec) != 0) {
+    input_sink_on_event(self->input_sinks[0], key_rec);
   }
-  piVar1 = *(int **)(param_1 + 0x5c);
-  if ((piVar1 != (int *)0x0) &&
-     (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
-     iVar2 != 0)) {
-    iVar2 = **(int **)(param_1 + 0x5c);
-    (((vtbl_entry*)(iVar2))[3].fn)
-              ((int)*(int **)(param_1 + 0x5c) + (int)((vtbl_entry*)(iVar2))[3].adj,param_2);
+
+  /* Slots 1..3: is_active WITHOUT key_rec, then on_event if active */
+  for (slot = 1; slot < 4; slot++) {
+    if (self->input_sinks[slot] != (int *)0x0 &&
+        input_sink_is_active(self->input_sinks[slot]) != 0) {
+      input_sink_on_event(self->input_sinks[slot], key_rec);
+    }
   }
-  piVar1 = *(int **)(param_1 + 0x60);
-  if ((piVar1 != (int *)0x0) &&
-     (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
-     iVar2 != 0)) {
-    iVar2 = **(int **)(param_1 + 0x60);
-    (((vtbl_entry*)(iVar2))[3].fn)
-              ((int)*(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar2))[3].adj,param_2);
-  }
-  piVar1 = *(int **)(param_1 + 100);
-  if ((piVar1 != (int *)0x0) &&
-     (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
-     iVar2 != 0)) {
-    iVar2 = **(int **)(param_1 + 100);
-    (((vtbl_entry*)(iVar2))[3].fn)
-              ((int)*(int **)(param_1 + 100) + (int)((vtbl_entry*)(iVar2))[3].adj,param_2);
-  }
-  return;
 }

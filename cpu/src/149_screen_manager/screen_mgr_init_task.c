@@ -1,4 +1,4 @@
-/* @k10d init_object_with_timer_and_refs @ 0x1046b60e
+/* @k10d screen_mgr_init_task @ 0x1046b60e
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 149_screen_manager (unit names are model-proposed)
  * purpose:
@@ -16,23 +16,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-uint32_t init_object_with_timer_and_refs(void *param_1)
-
+uint32_t screen_mgr_init_task(void *raw_self)
 {
-  void *pvVar1;
-  uint32_t uVar2;
-  
-  alloc_pool_and_init_task((cls_105a2c1c *)(((int)param_1 + 8)),0xc,0x1000,4);
-  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0x1ac),1,0x1f);
-  wait_flg_obj((char *)((int)param_1 + 0x1b4),0);
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar2 = read_table_entry_field(pvVar1,0x4c);
-  *(uint32_t *)((int)param_1 + 0x68) = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,0x4e);
-  *(uint32_t *)((int)param_1 + 0x6c) = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,0x4d);
-  *(uint32_t *)((int)param_1 + 0x70) = uVar2;
-  allocate_free_slot_in_table_1045e7f2(*(void **)((int)param_1 + 0xb8),0x16,(int)param_1 + 4);
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+  void *global_obj;
+  uint32_t val;
+
+  alloc_pool_and_init_task((cls_105a2c1c *)self->task_obj, 0xc, 0x1000, 4);
+  forward_three_args_to_helper_10459d64((char *)self->lock_sem, 1, 0x1f);
+  wait_flg_obj((char *)self->wake_flg, 0);
+  global_obj = (void *)get_or_init_sram_buffer_104277bc();
+  val = read_table_entry_field(global_obj, 0x4c);
+  self->refs[0] = (void *)val;
+  val = read_table_entry_field(global_obj, 0x4e);
+  self->refs[1] = (void *)val;
+  val = read_table_entry_field(global_obj, 0x4d);
+  self->refs[2] = (void *)val;
+  allocate_free_slot_in_table_1045e7f2(self->cpucom_ctx, 0x16, (int)(uintptr_t)&self->observer_vtable);
   return 1;
 }

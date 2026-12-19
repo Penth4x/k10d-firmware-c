@@ -65,7 +65,7 @@ void ec_init_build_graph(void *param_1)
   *(int *)((int)param_1 + 0x20) = iVar1;
   iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,3,0);
   *(int *)((int)param_1 + 0x28) = iVar1;
-  iVar1 = get_or_create_singleton_object_1046be62();
+  iVar1 = screen_mgr_holder_get_instance();
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;
   }

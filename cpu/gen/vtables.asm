@@ -4866,24 +4866,24 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8b34_delete
+	.DATA.L	_screen_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_timer_and_refs
+	.DATA.L	_screen_mgr_init_task
 	.DATA.L	0x00000000
-	.DATA.L	_release_three_object_refs
+	.DATA.L	_screen_mgr_reset_refs
 	.SECTION	VT_105a8c94, CONST, LOCATE=0x105a8c94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105a8c94_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_alloc_1046be94
+	.DATA.L	_screen_mgr_holder_create
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_nested_object_1046bef0
+	.DATA.L	_screen_mgr_holder_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_1046bf18
+	.DATA.L	_screen_mgr_holder_destroy
 	.DATA.L	0x00000000
-	.DATA.L	_release_pointer_at_offset_four
+	.DATA.L	_screen_mgr_holder_diag_stack
 	.SECTION	VT_105a8d00, CONST, LOCATE=0x105a8d00
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

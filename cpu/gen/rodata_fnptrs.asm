@@ -8900,21 +8900,21 @@
 	.SECTION	FP_105a8064, CONST, LOCATE=0x105a8064
 	.DATA.L	_fw_updater_noop_stub
 	.SECTION	FP_105a8b58, CONST, LOCATE=0x105a8b58
-	.DATA.L	_empty_stub_1046b6d2
+	.DATA.L	_screen_mgr_identity_stub
 	.SECTION	FP_105a8b60, CONST, LOCATE=0x105a8b60
-	.DATA.L	_FUN_1046b6d4
+	.DATA.L	_screen_mgr_stub_true
 	.SECTION	FP_105a8b68, CONST, LOCATE=0x105a8b68
 	.DATA.L	_screen_mgr_on_status_a
 	.SECTION	FP_105a8b70, CONST, LOCATE=0x105a8b70
 	.DATA.L	_screen_mgr_task
 	.SECTION	FP_105a8b80, CONST, LOCATE=0x105a8b80
-	.DATA.L	_cls_105a8b34_delete
+	.DATA.L	_screen_mgr_delete
 	.SECTION	FP_105a8b88, CONST, LOCATE=0x105a8b88
-	.DATA.L	_FUN_1046b6d4
+	.DATA.L	_screen_mgr_stub_true
 	.SECTION	FP_105a8b90, CONST, LOCATE=0x105a8b90
 	.DATA.L	_screen_mgr_on_status_a
 	.SECTION	FP_105a8ba0, CONST, LOCATE=0x105a8ba0
-	.DATA.L	_cls_105a8b34_delete
+	.DATA.L	_screen_mgr_delete
 	.SECTION	FP_105a8ba8, CONST, LOCATE=0x105a8ba8
 	.DATA.L	_screen_mgr_task
 	.SECTION	FP_105a8d24, CONST, LOCATE=0x105a8d24

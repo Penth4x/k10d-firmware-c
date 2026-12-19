@@ -6,13 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_even_value_in_set(uint32_t param_1,uint32_t param_2)
+uint32_t check_even_value_in_set(uint32_t raw_self,uint32_t arg2)
 
 {
-  uint32_t uVar1;
+  uint32_t uval1;
   
-  uVar1 = 0;
-  switch(param_2) {
+  uval1 = 0;
+  switch(arg2) {
   case 2:
   case 6:
   case 8:
@@ -25,9 +25,9 @@ uint32_t check_even_value_in_set(uint32_t param_1,uint32_t param_2)
   case 0x1a:
   case 0x1c:
   case 0x1e:
-    uVar1 = 1;
+    uval1 = 1;
   default:
     break;
   }
-  return uVar1;
+  return uval1;
 }

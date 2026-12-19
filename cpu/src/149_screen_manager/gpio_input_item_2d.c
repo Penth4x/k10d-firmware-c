@@ -9,12 +9,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-uint gpio_input_item_2d(int param_1)
-
+uint gpio_input_item_2d(int raw_self)
 {
-  bool bVar1;
-  
-  bVar1 = test_flag_clear(*(void **)(param_1 + 0x70));
-  return (uint)bVar1;
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+  bool bval1;
+
+  bval1 = test_flag_clear(self->refs[2]);
+  return (uint)bval1;
 }

@@ -1,4 +1,4 @@
-/* @k10d invoke_virtual_slot_3_on_nested_object_1046bef0 @ 0x1046bef0
+/* @k10d screen_mgr_holder_start @ 0x1046bef0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 149_screen_manager (unit names are model-proposed)
  * purpose:
@@ -14,20 +14,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-uint32_t invoke_virtual_slot_3_on_nested_object_1046bef0(cls_105a8c94 *param_1)
-
+uint32_t screen_mgr_holder_start(cls_105a8c94 *raw_self)
 {
-  int *piVar1;
-  uint32_t uVar2;
-  
-  piVar1 = (int *)param_1->field_0x4;
-  if (piVar1 == (int *)0x0) {
-    uVar2 = 0;
+  ScreenManagerHolder *self = (ScreenManagerHolder *)(void *)raw_self;
+  uint32_t result;
+
+  if (self->mgr == (ScreenManager *)0x0) {
+    result = 0;
+  } else {
+    result = screen_mgr_invoke_slot3(self->mgr, 0);
   }
-  else {
-    uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)
-                      ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
-  }
-  return uVar2;
+  return result;
 }

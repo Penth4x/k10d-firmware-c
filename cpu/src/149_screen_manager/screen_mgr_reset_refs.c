@@ -1,4 +1,4 @@
-/* @k10d release_three_object_refs @ 0x1046b69a
+/* @k10d screen_mgr_reset_refs @ 0x1046b69a
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 149_screen_manager (unit names are model-proposed)
  * purpose:
@@ -12,13 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-uint32_t release_three_object_refs(void *param_1)
-
+uint32_t screen_mgr_reset_refs(void *raw_self)
 {
-  clear_flag2_with_notify(*(void **)((int)param_1 + 0x68));
-  clear_flag2_with_notify(*(void **)((int)param_1 + 0x6c));
-  clear_flag2_with_notify(*(void **)((int)param_1 + 0x70));
-  *(uint8_t *)((int)param_1 + 0x74) = 1;
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+
+  clear_flag2_with_notify(self->refs[0]);
+  clear_flag2_with_notify(self->refs[1]);
+  clear_flag2_with_notify(self->refs[2]);
+  self->active_flag = 1;
   return 1;
 }

@@ -11,12 +11,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-bool screen_mgr_on_status_a(int param_1,int param_2)
-
+bool screen_mgr_on_status_a(int raw_self, int arg2)
 {
-  if (param_2 == 0xa0015) {
-    set_flg_obj((uint32_t *)(param_1 + 0x1b4), 0x1);
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+
+  if (arg2 == 0xa0015) {
+    set_flg_obj((uint32_t *)self->wake_flg, 0x1);
   }
-  return param_2 == 0xa0015;
+  return arg2 == 0xa0015;
 }

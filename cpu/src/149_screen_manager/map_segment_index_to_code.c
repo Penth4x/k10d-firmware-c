@@ -6,43 +6,43 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t map_segment_index_to_code(uint32_t param_1,uint32_t param_2)
+uint32_t map_segment_index_to_code(uint32_t raw_self,uint32_t arg2)
 
 {
-  uint32_t uVar1;
+  uint32_t uval1;
   
-  switch(param_2) {
+  switch(arg2) {
   case 2:
   case 10:
-    uVar1 = 3;
+    uval1 = 3;
     break;
   default:
-    uVar1 = 2;
+    uval1 = 2;
     break;
   case 6:
-    uVar1 = 5;
+    uval1 = 5;
     break;
   case 0xc:
-    uVar1 = 0xf;
+    uval1 = 0xf;
     break;
   case 0xe:
-    uVar1 = 4;
+    uval1 = 4;
     break;
   case 0x12:
-    uVar1 = 0xff;
+    uval1 = 0xff;
     break;
   case 0x16:
-    uVar1 = 0xd;
+    uval1 = 0xd;
     break;
   case 0x18:
   case 0x1a:
-    uVar1 = 0x10;
+    uval1 = 0x10;
     break;
   case 0x1c:
-    uVar1 = 9;
+    uval1 = 9;
     break;
   case 0x1e:
-    uVar1 = 8;
+    uval1 = 8;
   }
-  return uVar1;
+  return uval1;
 }

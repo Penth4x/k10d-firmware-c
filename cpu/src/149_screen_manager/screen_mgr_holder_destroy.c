@@ -1,4 +1,4 @@
-/* @k10d release_owned_object_slot_1046bf18 @ 0x1046bf18
+/* @k10d screen_mgr_holder_destroy @ 0x1046bf18
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 149_screen_manager (unit names are model-proposed)
  * purpose:
@@ -13,20 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-void release_owned_object_slot_1046bf18(cls_105a8c94 *param_1)
-
+void screen_mgr_holder_destroy(cls_105a8c94 *raw_self)
 {
-  int *piVar1;
-  
-  piVar1 = (int *)param_1->field_0x4;
-  if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x4;
-    if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
+  ScreenManagerHolder *self = (ScreenManagerHolder *)(void *)raw_self;
+
+  if (self->mgr != (ScreenManager *)0x0) {
+    screen_mgr_invoke_slot4(self->mgr);
+    if (self->mgr != (ScreenManager *)0x0) {
+      screen_mgr_invoke_slot1_special(self->mgr, 3);
     }
   }
-  param_1->field_0x4 = (uintptr_t)((void *)0x0);
-  return;
+  self->mgr = (ScreenManager *)0x0;
 }

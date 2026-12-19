@@ -1,42 +1,24 @@
 /* @k10d copy_four_byte_blocks_reversed @ 0x1046b72e
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 149_screen_manager (unit names are model-proposed)
+ * Copies four 15-byte segment state blocks from key_record (+0x04/+0x13/+0x22/+0x31)
+ * under the ScreenManager semaphore lock.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-void copy_four_byte_blocks_reversed(int param_1,void *param_2)
-
+void copy_four_byte_blocks_reversed(int raw_self, void *dst_buf)
 {
-  int iVar1;
-  int iVar2;
-  
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x1ac));
-  iVar2 = 0xf;
-  do {
-    iVar1 = iVar2 + -1;
-    *(uint8_t *)((int)param_2 + iVar2 + 3) = *(uint8_t *)(iVar1 + param_1 + 0x7c);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  iVar2 = 0xf;
-  do {
-    iVar1 = iVar2 + -1;
-    *(uint8_t *)((int)param_2 + iVar2 + 0x12) = *(uint8_t *)(iVar1 + param_1 + 0x8b);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  iVar2 = 0xf;
-  do {
-    iVar1 = iVar2 + -1;
-    *(uint8_t *)((int)param_2 + iVar2 + 0x21) = *(uint8_t *)(iVar1 + param_1 + 0x9a);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  iVar2 = 0xf;
-  do {
-    iVar1 = iVar2 + -1;
-    *(uint8_t *)((int)param_2 + iVar2 + 0x30) = *(uint8_t *)(iVar1 + param_1 + 0xa9);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1ac));
-  return;
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+  uint8_t *dst = (uint8_t *)dst_buf;
+  int i;
+
+  call_kernel_with_short_id((uint32_t *)self->lock_sem);
+  for (i = 0; i < 15; i++) {
+    dst[i + 0x04] = self->key_record[i + 0x04];
+    dst[i + 0x13] = self->key_record[i + 0x13];
+    dst[i + 0x22] = self->key_record[i + 0x22];
+    dst[i + 0x31] = self->key_record[i + 0x31];
+  }
+  check_kernel_call_success_10459d88((uint32_t *)self->lock_sem);
 }

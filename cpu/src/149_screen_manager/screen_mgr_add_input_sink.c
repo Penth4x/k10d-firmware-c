@@ -9,22 +9,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager.h"
 
-uint32_t screen_mgr_add_input_sink(void *param_1,uint32_t param_2)
-
+uint32_t screen_mgr_add_input_sink(void *raw_self, uint32_t arg2)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0;
-  iVar1 = 0;
-  do {
-    if (*(int *)((int)param_1 + iVar1 + 0x58) == 0) {
-      *(uint32_t *)((int)param_1 + iVar2 * 4 + 0x58) = param_2;
+  ScreenManager *self = (ScreenManager *)(void *)raw_self;
+  int slot;
+
+  for (slot = 0; slot < 4; slot++) {
+    if (self->input_sinks[slot] == (int *)0) {
+      self->input_sinks[slot] = (int *)arg2;
       return 1;
     }
-    iVar1 = iVar1 + 4;
-    iVar2 = iVar2 + 1;
-  } while (iVar1 < 0x10);
+  }
   return 0;
 }
