@@ -43,7 +43,7 @@ int adjust_state_counter_and_dispatch(cls_105b3658 *param_1,int param_2,int *par
         return 0;
       }
       if (iVar2 == 4) {
-        iVar1 = get_or_init_ram_object_10489d88();
+         iVar1 = body_eeprom_editor_get_instance();
         return iVar1;
       }
       set_flag_at_offset_0x50_104894e8((int)param_1);

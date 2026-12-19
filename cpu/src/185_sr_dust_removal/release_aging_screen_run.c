@@ -1,0 +1,31 @@
+/* @k10d release_aging_screen_run @ 0x10489c8e
+ * name: verified (ROM-verified: cls_105b3928 ReleaseAgingScreen run, runs svc_menu_release_aging_loop + polls exit_flag +0x31)
+ * unit: 185_sr_dust_removal (URA3 Body EEPROM Hex Editor controller + ReleaseAgingScreen)
+ * purpose:
+ *   Runs the release aging test for cls_105b3928. Clears exit_flag +0x31, runs
+ *   svc_menu_release_aging_loop(svc, infinite ? 0 : 100, 1), polls volatile exit_flag until non-zero.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+
+uint32_t * release_aging_screen_run(cls_105b3928 *_self_p1)
+
+{
+  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
+  char cVar1;
+  uint32_t uVar2;
+  
+  *(uint8_t *)((int)param_1 + 0x31) = 0;
+  uVar2 = 100;
+  if (param_1[0x1b] != 0) {
+    uVar2 = 0;
+  }
+  svc_menu_release_aging_loop((int)(*param_1),(uint8_t *)(uVar2),(int)(1),(uint8_t *)__frv_reg_unset(7));
+  cVar1 = *(char *)((int)param_1 + 0x31);
+  while (cVar1 == '\0') {
+    check_kernel_call_success_10459fea(0x1);
+    cVar1 = *(char *)((int)param_1 + 0x31);
+  }
+  return param_1;
+}

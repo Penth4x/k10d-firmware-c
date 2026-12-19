@@ -9574,7 +9574,7 @@
 	.SECTION	FP_105b3964, CONST, LOCATE=0x105b3964
 	.DATA.L	_cls_105b3928_delete
 	.SECTION	FP_105b396c, CONST, LOCATE=0x105b396c
-	.DATA.L	_poll_flag_and_dispatch_10489c44
+	.DATA.L	_release_aging_screen_task_loop
 	.SECTION	FP_105b3ac0, CONST, LOCATE=0x105b3ac0
 	.DATA.L	_cls_105b3a84_delete
 	.SECTION	FP_105b3ac8, CONST, LOCATE=0x105b3ac8

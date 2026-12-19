@@ -5756,18 +5756,18 @@
 	.DATA.L	0x00000000
 	.DATA.L	_wait_for_flag_then_call_two_methods
 	.DATA.L	0x00000000
-	.DATA.L	_poll_flag_and_dispatch_10489c44
+	.DATA.L	_release_aging_screen_task_loop
 	.SECTION	VT_105b3998, CONST, LOCATE=0x105b3998
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105b3998_delete
 	.DATA.L	0x00000000
-	.DATA.L	_advance_nested_state_counters
+	.DATA.L	_body_eeprom_editor_handle_input
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_with_four_helpers_1048a0a0
+	.DATA.L	_body_eeprom_editor_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_initializers_1048a0ce
+	.DATA.L	_body_eeprom_editor_on_exit
 	.SECTION	VT_105b3a84, CONST, LOCATE=0x105b3a84
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

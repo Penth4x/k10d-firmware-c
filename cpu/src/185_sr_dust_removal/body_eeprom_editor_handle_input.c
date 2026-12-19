@@ -1,24 +1,15 @@
-/* @k10d advance_nested_state_counters @ 0x10489dba
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 185_sr_dust_removal (unit names are model-proposed)
+/* @k10d body_eeprom_editor_handle_input @ 0x10489dba
+ * name: verified (ROM-verified: cls_105b3998 URA3 Body EEPROM Hex Editor controller, handles key/dial input + state transitions)
+ * unit: 185_sr_dust_removal (URA3 Body EEPROM Hex Editor controller + ReleaseAgingScreen)
  * purpose:
- *   Updates nested counter fields in a state object based on a mode table and virtual query
- *   results.
- * summary:
- *   The function acts as a state machine step, gated by param_2 == 2. It reads indices from
- *   param_1 (offsets 0x11, 0x17, 0x18) and a mode value from a global table at 0x105b3988.
- *   It calls a series of helper functions (advance_state_on_virtual_ok through
- *   advance_state_on_virtual_call) and virtual methods on param_3 to determine the next
- *   state. Depending on the mode (2 or 4) and the results of these queries, it increments
- *   or decrements the counter fields in param_1, wrapping them to zero or specific limits
- *   (3, 0xf). Finally, it calls draw_eeprom_rw_screen_1048a0ec to finalize the state
- *   change.
+ *   Handles input for cls_105b3998 (URA3 Body EEPROM Hex Editor controller).
+ *   Processes key/dial events, updates state counters, renders the screen.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int advance_nested_state_counters(cls_105b3998 *param_1,int param_2,int *param_3)
+int body_eeprom_editor_handle_input(cls_105b3998 *param_1,int param_2,int *param_3)
 
 {
   int iVar1;
