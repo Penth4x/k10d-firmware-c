@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t extract_three_values_from_object(int param_1,int *param_2)
 
@@ -14,7 +15,7 @@ uint32_t extract_three_values_from_object(int param_1,int *param_2)
   
   get_or_init_heap_block();
   cls_105a6ef4_new(acStack_28);
-  cpucom_status_get_pkt_gi(*(int *)(param_1 + 0xc),acStack_28);
+  cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),acStack_28);
   iVar1 = extract_field_from_struct_104604e8(acStack_28,0);
   *param_2 = iVar1;
   iVar1 = extract_field_from_struct_104604e8(acStack_28,5);

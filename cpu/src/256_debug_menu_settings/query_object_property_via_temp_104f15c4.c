@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t query_object_property_via_temp_104f15c4(int param_1)
 
@@ -25,7 +26,7 @@ uint32_t query_object_property_via_temp_104f15c4(int param_1)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
   uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x28);
   uVar2 = map_mode_code_to_index_1045b3e8(*(uint32_t *)(param_1 + 0x44),uVar1 & 0xff,2);
   cls_105a6d8c_delete(acStack_24,2);

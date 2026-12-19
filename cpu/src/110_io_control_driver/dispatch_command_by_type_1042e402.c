@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t dispatch_command_by_type_1042e402(int param_1,uint32_t param_2,int param_3)
 
@@ -94,7 +95,7 @@ uint32_t dispatch_command_by_type_1042e402(int param_1,uint32_t param_2,int para
     case 5:
       set_struct_field_at_offset_4(param_3,1);
       cls_105a6e64_new((cls_105a6e64 *)frame_.aiStack_14);
-      cpucom_status_get_pkt_r(*(int *)(param_1 + 8),frame_.aiStack_14);
+      cpucom_status_get_pkt_r((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),frame_.aiStack_14);
       uVar7 = invoke_virtual_slot_two_104602ce(frame_.aiStack_14);
       write_word_to_struct_array(param_3,uVar7,0);
       cls_105a6e64_delete((cls_105a6e64 *)frame_.aiStack_14, 2);

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int param_3)
 
@@ -45,7 +46,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 0:
       set_struct_field_at_offset_4(param_3,0x10);
       cls_105a6abc_new(acStack_c4);
-      cpucom_status_get_pkt_c(param_1->field_0x8,acStack_c4);
+      cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_c4);
       uVar5 = 0;
       iVar3 = 3;
       do {
@@ -66,7 +67,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 1:
       set_struct_field_at_offset_4(param_3,0x10);
       cls_105a6d44_new(acStack_b0);
-      cpucom_status_get_pkt_j(param_1->field_0x8,acStack_b0);
+      cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_b0);
       uVar5 = 0;
       iVar3 = 3;
       do {
@@ -87,7 +88,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 2:
       set_struct_field_at_offset_4(param_3,0x10);
       cls_105a6dd4_new(acStack_9c);
-      cpucom_status_get_pkt_k(param_1->field_0x8,acStack_9c);
+      cpucom_status_get_pkt_k((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_9c);
       uVar5 = 0;
       iVar3 = 3;
       do {
@@ -108,7 +109,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 3:
       set_struct_field_at_offset_4(param_3,0x10);
       cls_105a6e1c_new(acStack_88);
-      cpucom_status_get_pkt_l(param_1->field_0x8,acStack_88);
+      cpucom_status_get_pkt_l((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_88);
       uVar5 = 0;
       iVar3 = 3;
       do {
@@ -129,7 +130,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 4:
       set_struct_field_at_offset_4(param_3,0x20);
       cls_105a6bdc_new(acStack_74);
-      cpucom_status_get_pkt_m(param_1->field_0x8,acStack_74);
+      cpucom_status_get_pkt_m((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_74);
       uVar5 = 0;
       iVar3 = 7;
       do {
@@ -160,7 +161,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 6:
       set_struct_field_at_offset_4(param_3,0x20);
       cls_105a6c24_new(acStack_50);
-      cpucom_status_get_pkt_o(param_1->field_0x8,acStack_50);
+      cpucom_status_get_pkt_o((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_50);
       uVar5 = 0;
       iVar3 = 7;
       do {
@@ -181,7 +182,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
     case 7:
       set_struct_field_at_offset_4(param_3,0x20);
       cls_105a6b94_new(acStack_2c);
-      cpucom_status_get_pkt_t(param_1->field_0x8,acStack_2c);
+      cpucom_status_get_pkt_t((CpucomStatusChannel *)(uintptr_t)(param_1->field_0x8),acStack_2c);
       uVar5 = 0;
       iVar3 = 7;
       do {

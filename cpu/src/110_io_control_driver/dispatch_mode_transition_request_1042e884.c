@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -110,7 +111,7 @@ LAB_1042ead0:
   case '\a':
     set_struct_field_at_offset_4(param_3,1);
     cls_105a6f84_new(&frame_.aiStack_1c);
-    cpucom_status_get_pkt_n(param_1[0x18],&frame_.aiStack_1c);
+    cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(param_1[0x18]),&frame_.aiStack_1c);
     uVar11 = invoke_virtual_slot_two_104609c8(&frame_.aiStack_1c);
     write_word_to_struct_array(param_3,uVar11,0);
     cls_105a6f84_delete(&frame_.aiStack_1c,2);
@@ -126,7 +127,7 @@ LAB_1042ead0:
     iVar8 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0x15));
     read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xb));
     cls_105a6eac_new((cls_105a6eac *)frame_.auStack_10);
-    cpucom_status_get_pkt_at(param_1[0x18],frame_.auStack_10);
+    cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(param_1[0x18]),frame_.auStack_10);
     iVar9 = extract_field_by_index_10460366((cls_105a6eac *)frame_.auStack_10, 0);
     if (((((iVar9 == 7) || (iVar9 == 8)) || ((iVar9 == 9 || ((iVar9 == 10 || (iVar9 == 0xb)))))) ||
         (iVar9 == 0xc)) || (((iVar3 == 1 || (iVar7 == 1)) || (iVar8 == 1)))) {

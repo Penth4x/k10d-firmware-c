@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
 
@@ -582,7 +583,7 @@ uint32_t eeprom_svc_size_code_to_bytes(ServiceCtrl *self)
   cls_105a6f84 eeprom_cfg;
 
   cls_105a6f84_new(&eeprom_cfg);
-  cpucom_status_get_pkt_n((int)self->eeprom_cfg,&eeprom_cfg);
+  cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg),&eeprom_cfg);
   size_code = invoke_virtual_slot_two_10460a5c((void *)&eeprom_cfg);
   cls_105a6f84_delete(&eeprom_cfg,2);
 
@@ -1387,7 +1388,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   /* Wait for initial state */
   if (self->cancel_flag == '\0') {
     do {
-      cpucom_status_get_pkt_at((int)self->eeprom_cfg,&cfg);
+      cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg),&cfg);
       if (test_field_bit_or_nonzero(&cfg,4) != 0) break;
       check_kernel_call_success_10459fea(0xa);
     } while (self->cancel_flag == '\0');
@@ -1629,8 +1630,8 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
   /* Live monitor loop: poll volatile +0x12 cancel flag */
   if (self->af_pint_cancel == 0) {
     do {
-      cpucom_status_get_pkt_v((int)self->eeprom_cfg, &_cfg_18.cStack_18);
-      cpucom_status_get_pkt_w((int)self->eeprom_cfg, &_cfg_18.cStack_10);
+      cpucom_status_get_pkt_v((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg), &_cfg_18.cStack_18);
+      cpucom_status_get_pkt_w((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg), &_cfg_18.cStack_10);
 
       /* ICCD PINT: %4d[UM] */
       val = (void *)read_pair_from_object(&_cfg_18.cStack_18, 0);
@@ -2106,7 +2107,7 @@ uint32_t svc_lens_fw_poll_ready_and_init(ServiceCtrl *self)
   attempt = 0;
   do {
     cls_105a6eac_new(&status);
-    cpucom_status_get_pkt_at((int)self->eeprom_cfg, &status);
+    cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg), &status);
     ready = test_field_bit_or_nonzero(&status, 8);
     if (ready != 0) {
       cls_105a6eac_delete(&status, 2);

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 /* WARNING: Instruction at (ram,0x10433e6a) overlaps instruction at (ram,0x10433e68)
     */
@@ -34,7 +35,7 @@ uint32_t process_settings_event(int param_1,int *param_2)
     settings_refresh_working_copy(*(void **)(param_1 + 0xc));
   }
   cls_105a6cfc_new(acStack_54);
-  cpucom_status_get_pkt_fh(*(int *)(param_1 + 0x30),acStack_54);
+  cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),acStack_54);
   iVar1 = (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0x1e);
   if (iVar1 != 0) {
     iVar1 = extract_field_from_struct_1045fc62(acStack_54,1);

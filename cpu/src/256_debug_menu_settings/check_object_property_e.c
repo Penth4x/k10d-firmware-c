@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 bool check_object_property_e(int param_1)
 
@@ -23,7 +24,7 @@ bool check_object_property_e(int param_1)
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);
-  cpucom_status_get_pkt_at(*(int *)(param_1 + 8),&cStack_10);
+  cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
   iVar1 = extract_field_by_index_10460366(&cStack_10,0xe);
   cls_105a6eac_delete(&cStack_10,2);
   return iVar1 != 0;

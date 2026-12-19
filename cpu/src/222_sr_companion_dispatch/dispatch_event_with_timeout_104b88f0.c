@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "cpucom_disp_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -35,7 +36,7 @@ int dispatch_event_with_timeout_104b88f0(int param_1,uint32_t param_2,uint32_t p
   iVar4 = 0;
   if (bVar3) {
     cls_105a6d8c_new(acStack_28);
-    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_28);
+    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_28);
     uVar1 = get_or_init_heap_block();
     uVar2 = extract_field_from_struct_1045ff0e(acStack_28,3);
     uStack_9 = quantize_exposure_value(uVar1,param_2,param_3,uVar2 & 0xff);

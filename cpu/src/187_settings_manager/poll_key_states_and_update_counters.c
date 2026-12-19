@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 void poll_key_states_and_update_counters(int param_1,int *param_2)
 
@@ -397,7 +398,7 @@ LAB_1048ad20:
     }
   }
   cls_105a6cfc_new(acStack_54);
-  cpucom_status_get_pkt_fh(*(int *)(param_1 + 0x4c),acStack_54);
+  cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x4c)),acStack_54);
   bVar1 = *(byte *)(param_1 + 0x11c);
   uVar4 = extract_field_from_struct_1045fc62(acStack_54,9);
   if (bVar1 == uVar4) {

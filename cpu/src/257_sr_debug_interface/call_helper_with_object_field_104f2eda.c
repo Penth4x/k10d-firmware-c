@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t call_helper_with_object_field_104f2eda(int param_1)
 
@@ -22,7 +23,7 @@ uint32_t call_helper_with_object_field_104f2eda(int param_1)
   cls_105a6d44 acStack_1c [5];
   
   cls_105a6d44_new(acStack_1c);
-  cpucom_status_get_pkt_j(*(int *)(param_1 + 8),acStack_1c);
+  cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
   uVar1 = FUN_1045fe44((int)(acStack_1c));
   cls_105a6d44_delete(acStack_1c,2);
   return uVar1;

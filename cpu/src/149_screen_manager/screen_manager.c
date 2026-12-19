@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "screen_manager.h"
 
 /* @k10d screen_mgr_new @ 0x1046b3ca
@@ -127,7 +128,7 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
   self->refs[1] = (void *)val;
   val = read_table_entry_field(global_obj, 0x4d);
   self->refs[2] = (void *)val;
-  cpucom_status_alloc_listener_slot(self->cpucom_ctx, 0x16, (int)(uintptr_t)&self->observer_vtable);
+  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(self->cpucom_ctx), 0x16, (int)(uintptr_t)&self->observer_vtable);
   return 1;
 }
 
@@ -318,17 +319,17 @@ void screen_mgr_render(ScreenManager *self)
   for (idx = 8; idx >= 0; idx--) {
     self->sub_bc[0x14 + idx] = self->sub_bc[0x04 + idx];
   }
-  cpucom_status_get_pkt_a((int)(uintptr_t)self->cpucom_ctx, (int *)self->sub_bc);
+  cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)((int)(uintptr_t)self->cpucom_ctx), (int *)self->sub_bc);
 
   for (idx = 0x16; idx >= 0; idx--) {
     self->sub_dc[0x20 + idx] = self->sub_dc[0x04 + idx];
   }
-  cpucom_status_get_pkt_b((int)(uintptr_t)self->cpucom_ctx, (char *)self->sub_dc);
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)((int)(uintptr_t)self->cpucom_ctx), (char *)self->sub_dc);
 
   for (idx = 0x44; idx >= 0; idx--) {
     self->sub_114[0x50 + idx] = self->sub_114[0x04 + idx];
   }
-  cpucom_status_get_pkt_fh((int)(uintptr_t)self->cpucom_ctx, (char *)self->sub_114);
+  cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)((int)(uintptr_t)self->cpucom_ctx), (char *)self->sub_114);
 
   /* Extract 9-byte current & previous status bitmaps */
   screen_subobj_read_block(self->sub_bc, frame_.abStack_20);

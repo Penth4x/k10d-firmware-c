@@ -85,9 +85,9 @@ void cpucom_channel_mgr_init_channels(CpucomChannelMgr *self)
   }
 
   ch = heap_alloc((void *)0x33c);
-  self->status_ch = ch;
+  self->status_ch = (CpucomStatusChannel *)ch;
   if (ch != (void *)0x0) {
-    cpucom_status_channel_new(ch);
+    cpucom_status_channel_new((CpucomStatusChannel *)ch);
     cpucom_subch_init(ch);
   }
 
@@ -139,7 +139,7 @@ void cpucom_channel_mgr_start_channels(CpucomChannelMgr *self)
   if (self->disp_ch != (CpucomDispChannel *)0x0) {
     cpucom_subch_start(self->disp_ch);
   }
-  if (self->status_ch != (void *)0x0) {
+  if (self->status_ch != (CpucomStatusChannel *)0x0) {
     cpucom_subch_start(self->status_ch);
   }
   if (self->ch_20 != (void *)0x0) {
@@ -192,10 +192,10 @@ void cpucom_channel_mgr_release_channels(CpucomChannelMgr *self)
   }
   self->disp_ch = (CpucomDispChannel *)0x0;
 
-  if (self->status_ch != (void *)0x0) {
+  if (self->status_ch != (CpucomStatusChannel *)0x0) {
     cpucom_subch_stop_and_delete(self->status_ch);
   }
-  self->status_ch = (void *)0x0;
+  self->status_ch = (CpucomStatusChannel *)0x0;
 
   if (self->ch_20 != (void *)0x0) {
     cpucom_subch_stop_and_delete(self->ch_20);
@@ -232,7 +232,7 @@ CpucomChannelMgr *cpucom_channel_mgr_new(CpucomChannelMgr *self)
     self->ch_10 = (void *)0x0;
     self->ch_14 = (void *)0x0;
     self->disp_ch = (CpucomDispChannel *)0x0;
-    self->status_ch = (void *)0x0;
+    self->status_ch = (CpucomStatusChannel *)0x0;
     self->ch_20 = (void *)0x0;
     self->ch_24 = (void *)0x0;
     self->ch_28 = (void *)0x0;

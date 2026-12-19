@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
 
@@ -48,7 +49,7 @@ uint32_t build_status_word_from_flags(int param_1,uint32_t *param_2)
   uVar2 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x68)),(int)(0x18));
   param_2[2] = uVar2;
   cls_105a6eac_new(&cStack_10);
-  cpucom_status_get_pkt_at(*(int *)(param_1 + 0x60),&cStack_10);
+  cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x60)),&cStack_10);
   iVar3 = extract_field_by_index_10460366(&cStack_10,0x1b);
   param_2[3] = iVar3;
   iVar3 = cpucom_ctrl_get_flag((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100)));

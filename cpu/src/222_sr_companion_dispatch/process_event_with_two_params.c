@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "cpucom_disp_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -37,9 +38,9 @@ int process_event_with_two_params(int param_1,uint param_2,uint param_3)
   iVar4 = 0;
   if (bVar3) {
     cls_105a6d8c_new(acStack_3c);
-    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_3c);
+    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_3c);
     cls_105a6abc_new(acStack_20);
-    cpucom_status_get_pkt_c(*(int *)(param_1 + 0x1c),acStack_20);
+    cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_20);
     uVar1 = get_or_init_heap_block();
     uVar2 = extract_field_from_struct_1045ff0e(acStack_3c,3);
     iVar4 = extract_bitfield_from_byte_array(acStack_20,5);

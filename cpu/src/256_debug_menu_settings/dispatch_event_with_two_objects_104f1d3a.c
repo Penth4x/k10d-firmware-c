@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 void dispatch_event_with_two_objects_104f1d3a(int param_1,uint param_2,int param_3,void *param_4,uint32_t param_5)
 
@@ -28,9 +29,9 @@ void dispatch_event_with_two_objects_104f1d3a(int param_1,uint param_2,int param
   
   puVar3 = (uint32_t *)auStack_60;
   cls_105a6abc_new(acStack_3c);
-  cpucom_status_get_pkt_c(*(int *)(param_1 + 8),acStack_3c);
+  cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_3c);
   cls_105a6ef4_new(acStack_28);
-  cpucom_status_get_pkt_gi(*(int *)(param_1 + 8),acStack_28);
+  cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_28);
   uVar1 = get_or_init_heap_block();
   uVar2 = extract_bitfield_from_byte_array(acStack_3c,0);
   *puVar3 = (uintptr_t)(param_4);

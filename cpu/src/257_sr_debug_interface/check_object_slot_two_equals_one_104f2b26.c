@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 bool check_object_slot_two_equals_one_104f2b26(int param_1)
 
@@ -21,7 +22,7 @@ bool check_object_slot_two_equals_one_104f2b26(int param_1)
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);
-  cpucom_status_get_pkt_d(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
   iVar1 = extract_field_from_param_table(acStack_18,5);
   cls_105a6b04_delete(acStack_18,2);
   return iVar1 == 1;

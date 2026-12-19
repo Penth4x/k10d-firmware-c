@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
 
@@ -28,7 +29,7 @@ int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
   
   iVar4 = 0;
   cls_105a6d8c_new(acStack_24);
-  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   iVar3 = 0;
   if (iVar1 < 1) {

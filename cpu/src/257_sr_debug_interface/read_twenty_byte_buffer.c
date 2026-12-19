@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,12 +26,12 @@ int read_twenty_byte_buffer(int param_1,uint8_t *param_2)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = cpucom_status_request_pkt(*(int *)(param_1 + 8),(char *)(param_1 + 4),10);
+  iVar1 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),(char *)(param_1 + 4),10);
   if (iVar1 != 0) {
     eventflag_wai_flg((uint32_t *)(param_1 + 0x28),4,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
     cls_105a6d44_new(acStack_20);
-    cpucom_status_get_pkt_j(*(int *)(param_1 + 8),acStack_20);
+    cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_20);
     uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0));
     *param_2 = uVar2;
     uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(1));

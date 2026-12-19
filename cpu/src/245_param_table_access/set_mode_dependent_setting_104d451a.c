@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t set_mode_dependent_setting_104d451a(int param_1,int param_2,uint param_3)
 
@@ -27,7 +28,7 @@ uint32_t set_mode_dependent_setting_104d451a(int param_1,int param_2,uint param_
   
   uStack_28 = 0;
   cls_105a6d8c_new(acStack_24);
-  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   if (iVar1 < 1) {
     if (param_2 == 0) {

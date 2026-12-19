@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 
 void test_mode_state_reset(void *param_1)
@@ -38,12 +39,12 @@ void test_mode_state_reset(void *param_1)
   iVar4 = *(int *)(iVar1 + 0x1c);
   iVar1 = cpucom_channel_mgr_get_instance();
   iVar5 = *(int *)(iVar1 + 0x24);
-  cpucom_status_get_pkt_at(iVar4,(char *)((int)param_1 + 0x114));
-  cpucom_status_get_pkt_a(iVar4,(char *)((int)param_1 + 0xfc));
-  cpucom_status_get_pkt_b(iVar4,param_1);
-  cpucom_status_get_pkt_c(iVar4,(char *)((int)param_1 + 0x1c));
-  cpucom_status_get_pkt_j(iVar4,(char *)((int)param_1 + 0xb0));
-  cpucom_status_get_pkt_n(iVar4,(char *)((int)param_1 + 0xa4));
+  cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0x114));
+  cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xfc));
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(iVar4),param_1);
+  cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0x1c));
+  cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xb0));
+  cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xa4));
   iVar1 = get_or_create_singleton_object_10485138();
   settings_refresh_working_copy(*(void **)(iVar1 + 8));
   iVar1 = get_or_create_singleton_object_10485138();

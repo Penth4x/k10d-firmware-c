@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -57,7 +58,7 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
     set_struct_field_at_offset_4(param_3,0x45);
     puVar4 = &frame_.obj_f0;
     cls_105a6cfc_new(puVar4);
-    cpucom_status_get_pkt_fh(*(int *)(param_1 + 0xc),puVar4);
+    cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar4);
     uVar6 = 0;
     iVar3 = 0x16;
     do {
@@ -95,7 +96,7 @@ LAB_10429ebe:
     set_struct_field_at_offset_4(param_3,0x1b);
     puVar5 = &frame_.obj_58;
     cls_105a6ef4_new(puVar5);
-    cpucom_status_get_pkt_gi(*(int *)(param_1 + 0xc),puVar5);
+    cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar5);
     uVar6 = 0;
     iVar3 = 8;
     do {
@@ -150,11 +151,11 @@ LAB_1042a008:
   case 7:
     set_struct_field_at_offset_4(param_3,2);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x18),1);
-    iVar3 = cpucom_status_request_pkt(*(int *)(param_1 + 0xc),(char *)(param_1 + 8),0x18);
+    iVar3 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),(char *)(param_1 + 8),0x18);
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x18),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
       cls_105a70ec_new(&frame_.obj_18);
-      cpucom_status_get_pkt_z(*(int *)(param_1 + 0xc),&frame_.obj_18);
+      cpucom_status_get_pkt_z((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),&frame_.obj_18);
       uVar7 = read_pair_from_buffer(&frame_.obj_18,2);
       write_word_to_struct_array(param_3,uVar7,0);
       uVar7 = read_pair_from_buffer(&frame_.obj_18,3);

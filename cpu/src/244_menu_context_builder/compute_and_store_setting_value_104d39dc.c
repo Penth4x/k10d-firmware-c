@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int param_3)
 
@@ -30,7 +31,7 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
   }
   else {
     cls_105a6d8c_new(acStack_24);
-    cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
+    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
     iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
     uVar2 = get_or_init_heap_block();
     uVar3 = extract_field_from_struct_1045ff0e(acStack_24,3);

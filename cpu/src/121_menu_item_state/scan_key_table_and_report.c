@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 int scan_key_table_and_report(int param_1,int *param_2)
 
@@ -57,7 +58,7 @@ int scan_key_table_and_report(int param_1,int *param_2)
   }
   if (iVar3 == 0) {
     cls_105a6eac_new(&cStack_10);
-    cpucom_status_get_pkt_at(*(int *)(param_1 + 0x30),&cStack_10);
+    cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),&cStack_10);
     iVar3 = test_field_bit_or_nonzero(&cStack_10,3);
     cls_105a6eac_delete(&cStack_10,2);
   }

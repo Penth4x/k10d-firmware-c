@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 
 void initialize_object_state_10430446(cls_1059f088 *obj)
@@ -45,7 +46,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x90), 1, 1);
   create_kernel_object((int *)((int)obj + 0x24));
   table_base = *(void **)(cpucom_channel_mgr_get_instance() + 0x1c);
-  cpucom_status_alloc_listener_slot(table_base, 9, (int)obj + 4);
-  cpucom_status_alloc_listener_slot(table_base, 0xb, (int)obj + 4);
+  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(table_base), 9, (int)obj + 4);
+  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(table_base), 0xb, (int)obj + 4);
   return;
 }

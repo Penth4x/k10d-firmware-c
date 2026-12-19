@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "service_ctrl.h"
 
@@ -121,7 +122,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     cls_105a6eac_new(&_cfg_8c.cStack_6c);
     iVar4 = 0;
     do {
-      cpucom_status_get_pkt_at(iVar12,&_cfg_8c.cStack_6c);
+      cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(iVar12),&_cfg_8c.cStack_6c);
       iVar7 = test_field_bit_or_nonzero(&_cfg_8c.cStack_6c,4);
       if (iVar7 != 0) {
         frame_.uStack_11c = 1;
@@ -133,15 +134,15 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     if (frame_.uStack_11c != 0) {
       frame_.uStack_11c = 0;
       cls_105a6cfc_new(_cfg_8c.acStack_64);
-      cpucom_status_get_pkt_fh(iVar12,_cfg_8c.acStack_64);
+      cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(iVar12),_cfg_8c.acStack_64);
       iVar4 = extract_field_from_struct_1045fc62(_cfg_8c.acStack_64,1);
       if (iVar4 == 8) {
         eventflag_clr_flg(param_1 + 0x1c,1);
-        iVar4 = cpucom_status_request_pkt(iVar12,param_1 + 0x13,0x18);
+        iVar4 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(iVar12),param_1 + 0x13,0x18);
         if (iVar4 != 0) {
           twai_flg_obj(param_1 + 0x1c,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
           cls_105a70ec_new(&_cfg_8c.cStack_18);
-          cpucom_status_get_pkt_z(iVar12,&_cfg_8c.cStack_18);
+          cpucom_status_get_pkt_z((CpucomStatusChannel *)(uintptr_t)(iVar12),&_cfg_8c.cStack_18);
           *(uint16_t *)((int)param_1 + 0x5a) = 0;
           uVar6 = read_pair_from_buffer(&_cfg_8c.cStack_18,3);
           *(short *)(param_1 + 0x17) = (short)uVar6;

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
 
@@ -52,13 +53,13 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   piVar21 = (int *)local_110;
   uVar8 = get_or_init_heap_block();
   cls_105a6abc_new(acStack_ac);
-  cpucom_status_get_pkt_c(*(int *)(param_1 + 8),acStack_ac);
+  cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_ac);
   cls_105a6cfc_new(acStack_98);
-  cpucom_status_get_pkt_fh(*(int *)(param_1 + 8),acStack_98);
+  cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_98);
   cls_105a6d8c_new(acStack_4c);
-  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_4c);
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_4c);
   cls_105a6ef4_new(acStack_30);
-  cpucom_status_get_pkt_gi(*(int *)(param_1 + 8),acStack_30);
+  cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
   uVar9 = extract_field_from_struct_1045ff0e(acStack_4c,3);
   uVar9 = uVar9 & 0xff;
   uVar10 = extract_bitfield_from_byte_array(acStack_ac,5);

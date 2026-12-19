@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 /* WARNING: Struct "cls_105d5104": ignoring multiple overlapping fields */
 
@@ -25,8 +26,8 @@ uint32_t update_object_pointer_and_notify(cls_105d5104 *param_1)
   
   puVar1 = &param_1->field_0x4;
   *(uint32_t **)(param_1->field_0x18 + 0x2c) = puVar1;
-  cpucom_status_alloc_listener_slot((void *)(((uint32_t *)&(param_1->field_0x8))[3]),(int)(0),(uint32_t)(puVar1));
-  cpucom_status_alloc_listener_slot((void *)(((uint32_t *)&(param_1->field_0x8))[3]),(int)(0x11),(uint32_t)(puVar1));
+  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)((void *)(((uint32_t *)&(param_1->field_0x8))[3])),(int)(0),(uint32_t)(puVar1));
+  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)((void *)(((uint32_t *)&(param_1->field_0x8))[3])),(int)(0x11),(uint32_t)(puVar1));
   wait_flg_obj(&param_1->field_0x1c,0);
   return 1;
 }

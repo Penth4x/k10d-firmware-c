@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 void call_two_helpers_on_stack_object(int param_1,void *param_2)
 
@@ -19,7 +20,7 @@ void call_two_helpers_on_stack_object(int param_1,void *param_2)
   cls_105a705c acStack_18 [4];
   
   cls_105a705c_new(acStack_18);
-  cpucom_status_get_pkt_a(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
   FUN_10460cf2((int)(acStack_18), (int)(param_2));
   cls_105a705c_delete(acStack_18,2);
   return;

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -16,7 +17,7 @@ uint32_t select_value_by_two_indices(int param_1,int param_2)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  cpucom_status_get_pkt_b(*(int *)(param_1 + 0x30),acStack_24);
+  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   if (param_2 == 1) {
     uVar2 = _DAT_105bb5b4/*ROM*/;
