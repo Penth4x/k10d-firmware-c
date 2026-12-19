@@ -27,7 +27,7 @@ int check_mode_flag_condition(int param_1)
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);
-  copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 8),&cStack_10);
+  cpucom_status_get_pkt_at(*(int *)(param_1 + 8),&cStack_10);
   iVar2 = test_field_bit_or_nonzero(&cStack_10,8);
   iVar3 = test_field_bit_or_nonzero(&cStack_10,0xd);
   iVar4 = test_field_bit_or_nonzero(&cStack_10,0xe);

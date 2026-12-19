@@ -6,7 +6,7 @@
  *   returns a 16-bit result.
  * summary:
  *   The function allocates a stack object via cls_105a6d8c_new. It calls
- *   copy_status_block_bytes with a pointer from param_1+8 and the new object. It then
+ *   cpucom_status_get_pkt_b with a pointer from param_1+8 and the new object. It then
  *   invokes virtual slot 2 (extract_field_from_struct_1045ff0e) on the object with argument
  *   10, deletes the object, and returns the lower 16 bits of the result.
  * @end */
@@ -21,7 +21,7 @@ uint query_object_property_as_short(int param_1)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   uVar1 = extract_field_from_struct_1045ff0e(acStack_24,10);
   cls_105a6d8c_delete(acStack_24,2);
   return uVar1 & 0xffff;

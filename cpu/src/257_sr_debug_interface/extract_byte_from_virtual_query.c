@@ -13,7 +13,7 @@ void extract_byte_from_virtual_query(int param_1,uint8_t *param_2)
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);
-  copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 8),&cStack_10);
+  cpucom_status_get_pkt_at(*(int *)(param_1 + 8),&cStack_10);
   iVar1 = extract_field_by_index_10460366(&cStack_10,0x1b);
   *param_2 = (char)((uint)iVar1 >> 0x18);
   param_2[1] = 0;

@@ -6,7 +6,7 @@
  *   returns the helper's result.
  * summary:
  *   The function allocates a stack object via cls_105a6c24_new, calls
- *   copy_32_bytes_from_struct_field_1045e360 with the integer at param_1+8 and the new
+ *   cpucom_status_get_pkt_o with the integer at param_1+8 and the new
  *   object, then invokes an unknown function at 0x1045f990 on the object. It cleans up the
  *   object with cls_105a6c24_delete and returns the result from the 0x1045f990 call. The
  *   specific subsystem is not identifiable from the available callees.
@@ -22,7 +22,7 @@ uint32_t call_function_on_object_field_104f30ae(int param_1)
   cls_105a6c24 acStack_2c [9];
   
   cls_105a6c24_new(acStack_2c);
-  copy_32_bytes_from_struct_field_1045e360(*(int *)(param_1 + 8),acStack_2c);
+  cpucom_status_get_pkt_o(*(int *)(param_1 + 8),acStack_2c);
   uVar1 = FUN_1045f990((int)(acStack_2c));
   cls_105a6c24_delete(acStack_2c,2);
   return uVar1;

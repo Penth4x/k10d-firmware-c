@@ -6,7 +6,7 @@
  *   virtual slot 2 with argument 0xe is non-zero.
  * summary:
  *   Allocates a stack instance of cls_105a6eac, calls
- *   copy_four_bytes_from_struct_field_1045e59a with the value at param_1+8 and the new
+ *   cpucom_status_get_pkt_at with the value at param_1+8 and the new
  *   object, then invokes virtual method slot 2 (extract_field_by_index_10460366) with
  *   argument 0xe. The result is compared to zero and returned as a boolean, and the
  *   temporary object is deleted before returning. The specific camera subsystem is not
@@ -23,7 +23,7 @@ bool check_object_property_e(int param_1)
   cls_105a6eac cStack_10;
   
   cls_105a6eac_new(&cStack_10);
-  copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 8),&cStack_10);
+  cpucom_status_get_pkt_at(*(int *)(param_1 + 8),&cStack_10);
   iVar1 = extract_field_by_index_10460366(&cStack_10,0xe);
   cls_105a6eac_delete(&cStack_10,2);
   return iVar1 != 0;

@@ -29,7 +29,7 @@ void build_and_send_two_param_message(int param_1,int param_2)
   cls_105a6f84 cStack_14;
   cls_105a6f84_new(&cStack_14);
   iVar1 = cpucom_channel_mgr_get_instance();
-  copy_eight_bytes_from_struct(*(int *)(iVar1 + 0x1c),&cStack_14);
+  cpucom_status_get_pkt_n(*(int *)(iVar1 + 0x1c),&cStack_14);
   if (param_2 == 0) {
     pvVar2 = (void *)invoke_virtual_slot_6_10460914((int *)&cStack_14);
     pvVar3 = (void *)invoke_virtual_slot_6_10460932((int *)&cStack_14);

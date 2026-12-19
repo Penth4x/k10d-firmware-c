@@ -38,12 +38,12 @@ void test_mode_state_reset(void *param_1)
   iVar4 = *(int *)(iVar1 + 0x1c);
   iVar1 = cpucom_channel_mgr_get_instance();
   iVar5 = *(int *)(iVar1 + 0x24);
-  copy_four_bytes_from_struct_field_1045e59a(iVar4,(char *)((int)param_1 + 0x114));
-  copy_nine_bytes_to_buffer(iVar4,(char *)((int)param_1 + 0xfc));
-  copy_status_block_bytes(iVar4,param_1);
-  copy_buffer_with_lock_1045e22a(iVar4,(char *)((int)param_1 + 0x1c));
-  copy_fourteen_bytes_to_buffer(iVar4,(char *)((int)param_1 + 0xb0));
-  copy_eight_bytes_from_struct(iVar4,(char *)((int)param_1 + 0xa4));
+  cpucom_status_get_pkt_at(iVar4,(char *)((int)param_1 + 0x114));
+  cpucom_status_get_pkt_a(iVar4,(char *)((int)param_1 + 0xfc));
+  cpucom_status_get_pkt_b(iVar4,param_1);
+  cpucom_status_get_pkt_c(iVar4,(char *)((int)param_1 + 0x1c));
+  cpucom_status_get_pkt_j(iVar4,(char *)((int)param_1 + 0xb0));
+  cpucom_status_get_pkt_n(iVar4,(char *)((int)param_1 + 0xa4));
   iVar1 = get_or_create_singleton_object_10485138();
   settings_refresh_working_copy(*(void **)(iVar1 + 8));
   iVar1 = get_or_create_singleton_object_10485138();

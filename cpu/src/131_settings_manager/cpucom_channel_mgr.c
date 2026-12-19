@@ -87,7 +87,7 @@ void cpucom_channel_mgr_init_channels(CpucomChannelMgr *self)
   ch = heap_alloc((void *)0x33c);
   self->status_ch = ch;
   if (ch != (void *)0x0) {
-    cls_105a6a14_new(ch);
+    cpucom_status_channel_new(ch);
     cpucom_subch_init(ch);
   }
 

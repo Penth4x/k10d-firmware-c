@@ -127,7 +127,7 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
   self->refs[1] = (void *)val;
   val = read_table_entry_field(global_obj, 0x4d);
   self->refs[2] = (void *)val;
-  allocate_free_slot_in_table_1045e7f2(self->cpucom_ctx, 0x16, (int)(uintptr_t)&self->observer_vtable);
+  cpucom_status_alloc_listener_slot(self->cpucom_ctx, 0x16, (int)(uintptr_t)&self->observer_vtable);
   return 1;
 }
 
@@ -318,17 +318,17 @@ void screen_mgr_render(ScreenManager *self)
   for (idx = 8; idx >= 0; idx--) {
     self->sub_bc[0x14 + idx] = self->sub_bc[0x04 + idx];
   }
-  copy_nine_bytes_to_buffer((int)(uintptr_t)self->cpucom_ctx, (int *)self->sub_bc);
+  cpucom_status_get_pkt_a((int)(uintptr_t)self->cpucom_ctx, (int *)self->sub_bc);
 
   for (idx = 0x16; idx >= 0; idx--) {
     self->sub_dc[0x20 + idx] = self->sub_dc[0x04 + idx];
   }
-  copy_status_block_bytes((int)(uintptr_t)self->cpucom_ctx, (char *)self->sub_dc);
+  cpucom_status_get_pkt_b((int)(uintptr_t)self->cpucom_ctx, (char *)self->sub_dc);
 
   for (idx = 0x44; idx >= 0; idx--) {
     self->sub_114[0x50 + idx] = self->sub_114[0x04 + idx];
   }
-  copy_0x45_byte_block((int)(uintptr_t)self->cpucom_ctx, (char *)self->sub_114);
+  cpucom_status_get_pkt_fh((int)(uintptr_t)self->cpucom_ctx, (char *)self->sub_114);
 
   /* Extract 9-byte current & previous status bitmaps */
   screen_subobj_read_block(self->sub_bc, frame_.abStack_20);

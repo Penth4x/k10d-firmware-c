@@ -4277,9 +4277,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6a14_delete
+	.DATA.L	_cpucom_status_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_cpucom_command_table
+	.DATA.L	_cpucom_status_channel_register_cmds
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
@@ -4307,9 +4307,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_return_zero_stub_104651e8
 	.DATA.L	0x00000000
-	.DATA.L	_settings_cmd_to_index
+	.DATA.L	_cpucom_status_dispatch_cmd_letter
 	.DATA.L	0x00000000
-	.DATA.L	_settings_notify_event
+	.DATA.L	_cpucom_status_notify_listeners
 	.SECTION	VT_105a6abc, CONST, LOCATE=0x105a6abc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

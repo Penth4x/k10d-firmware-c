@@ -37,13 +37,13 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   
   puVar9_h = (uint16_t *)auStack_a4;
   cls_105a6abc_new(acStack_68);
-  copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 8),acStack_68);
+  cpucom_status_get_pkt_c(*(int *)(param_1 + 8),acStack_68);
   uVar1 = get_setting_0xb2(param_1);
   uVar2 = extract_bitfield_from_byte_array(acStack_68,0x10);
   iVar3 = extract_bitfield_from_byte_array(acStack_68,0x12);
   iVar4 = extract_bitfield_from_byte_array(acStack_68,0x13);
   cls_105a6cfc_new(acStack_54);
-  copy_0x45_byte_block(*(int *)(param_1 + 8),acStack_54);
+  cpucom_status_get_pkt_fh(*(int *)(param_1 + 8),acStack_54);
   iVar5 = extract_field_from_struct_1045fc62(acStack_54,0x29);
   iVar6 = extract_field_from_struct_1045fc62(acStack_54,1);
   iVar7 = extract_field_from_struct_1045fc62(acStack_54,8);

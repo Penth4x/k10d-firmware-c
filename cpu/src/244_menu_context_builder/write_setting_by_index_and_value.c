@@ -25,7 +25,7 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   uVar2 = param_2 & 0xff;
   if (iVar1 < 1) {

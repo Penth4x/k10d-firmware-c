@@ -33,7 +33,7 @@ uint32_t populate_eight_entry_array(int param_1,int *param_2)
   puVar6_h = (uint16_t *)auStack_70;
   uVar1 = get_or_init_heap_block();
   cls_105a6cfc_new(acStack_54);
-  copy_0x45_byte_block(*(int *)(param_1 + 0xc),acStack_54);
+  cpucom_status_get_pkt_fh(*(int *)(param_1 + 0xc),acStack_54);
   iVar2 = extract_field_from_struct_1045fc62(acStack_54,0);
   *param_2 = iVar2;
   iVar2 = extract_field_from_struct_1045fc62(acStack_54,6);

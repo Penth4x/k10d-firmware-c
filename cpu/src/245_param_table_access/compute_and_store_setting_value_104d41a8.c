@@ -21,7 +21,7 @@ uint32_t compute_and_store_setting_value_104d41a8(int param_1,uint32_t param_2,u
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   if (iVar1 < 1) {
     iVar1 = 0x52;

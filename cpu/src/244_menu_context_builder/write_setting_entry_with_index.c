@@ -6,7 +6,7 @@
  *   settings block.
  * summary:
  *   Instantiates a temporary cls_105a6d8c object, initializes it via
- *   copy_status_block_bytes, and queries two virtual slots (0x2b and 3) to derive an index.
+ *   cpucom_status_get_pkt_b, and queries two virtual slots (0x2b and 3) to derive an index.
  *   It calls quantize_exposure_value to compute a value, then uses setting_set to write
  *   param_2, the computed value, and param_5 to the settings block at an offset determined
  *   by the index (either fixed 0x6a-0x6c or calculated as (index-1)*0x80 + 0x17a-0x17c).
@@ -24,7 +24,7 @@ uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   uVar2 = get_or_init_heap_block();
   uVar3 = extract_field_from_struct_1045ff0e(acStack_24,3);

@@ -4,9 +4,9 @@
  * purpose:
  *   Reads a 20-byte buffer from an object and copies it to the output parameter.
  * summary:
- *   The function calls forward_three_args_to_helper_1045e82c with a length of 10 (likely 20
+ *   The function calls cpucom_status_request_pkt with a length of 10 (likely 20
  *   bytes) to perform a read operation. If successful, it initializes a temporary object
- *   via cls_105a6d44_new, calls copy_fourteen_bytes_to_buffer, and then extracts 20
+ *   via cls_105a6d44_new, calls cpucom_status_get_pkt_j, and then extracts 20
  *   individual bytes (indices 0-19) from the temporary object using a helper at 0x1045fe1e,
  *   storing them sequentially into param_2. It finally cleans up the temporary object.
  * @end */
@@ -25,12 +25,12 @@ int read_twenty_byte_buffer(int param_1,uint8_t *param_2)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = forward_three_args_to_helper_1045e82c(*(int *)(param_1 + 8),(char *)(param_1 + 4),10);
+  iVar1 = cpucom_status_request_pkt(*(int *)(param_1 + 8),(char *)(param_1 + 4),10);
   if (iVar1 != 0) {
     eventflag_wai_flg((uint32_t *)(param_1 + 0x28),4,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
     cls_105a6d44_new(acStack_20);
-    copy_fourteen_bytes_to_buffer(*(int *)(param_1 + 8),acStack_20);
+    cpucom_status_get_pkt_j(*(int *)(param_1 + 8),acStack_20);
     uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(0));
     *param_2 = uVar2;
     uVar2 = FUN_1045fe1e((int)(acStack_20), (int)(1));

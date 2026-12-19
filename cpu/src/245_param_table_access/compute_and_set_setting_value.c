@@ -26,7 +26,7 @@ uint32_t compute_and_set_setting_value(int param_1,int param_2,uint param_3)
   
   uStack_28 = 0;
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   if (iVar1 < 1) {
     if (param_2 == 0) {

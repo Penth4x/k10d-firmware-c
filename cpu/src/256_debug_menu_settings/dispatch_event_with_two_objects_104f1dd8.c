@@ -28,9 +28,9 @@ void dispatch_event_with_two_objects_104f1dd8(int param_1,uint param_2,int param
   
   puVar3 = (uint32_t *)auStack_68;
   cls_105a6d8c_new(acStack_44);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_44);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_44);
   cls_105a6ef4_new(acStack_28);
-  copy_27_bytes_to_buffer(*(int *)(param_1 + 8),acStack_28);
+  cpucom_status_get_pkt_gi(*(int *)(param_1 + 8),acStack_28);
   uVar1 = get_or_init_heap_block();
   uVar2 = extract_field_from_struct_1045ff0e(acStack_44,0x2e);
   *puVar3 = (uintptr_t)(param_4);

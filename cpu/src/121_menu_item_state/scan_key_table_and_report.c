@@ -9,7 +9,7 @@
  *   32-bit IDs (DAT_1059f2cc and DAT_1059f328) by calling virtual slots 2 and 5
  *   respectively. If a call returns non-zero, it returns 1. If no match is found in either
  *   table (or param_2 is null), it instantiates a temporary object of class cls_105a6eac,
- *   passes it to copy_four_bytes_from_struct_field_1045e59a along with a value from
+ *   passes it to cpucom_status_get_pkt_at along with a value from
  *   param_1, and calls virtual slot 3 of the temporary object with argument 3. The prior
  *   note suggesting this is a key-scan is consistent with the pattern of iterating ID
  *   tables.
@@ -57,7 +57,7 @@ int scan_key_table_and_report(int param_1,int *param_2)
   }
   if (iVar3 == 0) {
     cls_105a6eac_new(&cStack_10);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0x30),&cStack_10);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0x30),&cStack_10);
     iVar3 = test_field_bit_or_nonzero(&cStack_10,3);
     cls_105a6eac_delete(&cStack_10,2);
   }

@@ -5,7 +5,7 @@
  *   Creates a temporary object, queries a property via virtual call, and returns a byte-
  *   sized result.
  * summary:
- *   Allocates a stack-based instance of cls_105a6d8c. Calls copy_status_block_bytes with a
+ *   Allocates a stack-based instance of cls_105a6d8c. Calls cpucom_status_get_pkt_b with a
  *   pointer from param_1+8 and the new object. Invokes virtual slot 2
  *   (extract_field_from_struct_1045ff0e) with argument 0x1b to retrieve a value. Passes
  *   this value (masked to 8 bits) to map_mode_code_to_index_1045b5a6 along with the result
@@ -23,7 +23,7 @@ uint32_t query_object_property_byte_104f2294(int param_1)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x1b);
   uVar2 = get_or_init_heap_block();
   uVar2 = map_mode_code_to_index_1045b5a6(uVar2,uVar1 & 0xff);

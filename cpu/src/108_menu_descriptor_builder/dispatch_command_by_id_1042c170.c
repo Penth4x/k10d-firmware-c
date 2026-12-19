@@ -84,7 +84,7 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
     set_struct_field_at_offset_4(param_3,3);
     p_f84 = &aiStack_88;
     cls_105a6f84_new(p_f84);
-    copy_eight_bytes_from_struct(*(int *)(param_1 + 0xc),p_f84);
+    cpucom_status_get_pkt_n(*(int *)(param_1 + 0xc),p_f84);
     uVar12 = invoke_virtual_slot_two_104609e4(p_f84);
     write_word_to_struct_array(param_3,uVar12,0);
     uVar12 = invoke_virtual_slot_two_10460a3e(p_f84);
@@ -96,7 +96,7 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
     set_struct_field_at_offset_4(param_3,1);
     p_f84 = &aiStack_7c;
     cls_105a6f84_new(p_f84);
-    copy_eight_bytes_from_struct(*(int *)(param_1 + 0xc),p_f84);
+    cpucom_status_get_pkt_n(*(int *)(param_1 + 0xc),p_f84);
     uVar12 = invoke_virtual_slot_two_104609c8(p_f84);
     iVar6 = 0;
 LAB_1042c27a:
@@ -143,7 +143,7 @@ LAB_1042c27a:
   case 5:
     set_struct_field_at_offset_4(param_3,0x20);
     cls_105a6c6c_new(&auStack_70.obj);
-    copy_32_bytes_from_struct_field_1045e39e(*(int *)(param_1 + 0xc),&auStack_70.obj);
+    cpucom_status_get_pkt_q(*(int *)(param_1 + 0xc),&auStack_70.obj);
     uVar11 = 0;
     iStack_108 = 7;
     do {
@@ -164,7 +164,7 @@ LAB_1042c27a:
   case 6:
     set_struct_field_at_offset_4(param_3,1);
     cls_105a6f3c_new(&auStack_4c);
-    copy_field_from_struct_1045e622(*(int *)(param_1 + 0xc),&auStack_4c);
+    cpucom_status_get_pkt_s(*(int *)(param_1 + 0xc),&auStack_4c);
     iVar6 = read_byte_at_offset_10460694(&auStack_4c,0);
     write_word_to_struct_array(param_3,iVar6,0);
     cls_105a6f3c_delete(&auStack_4c,2);
@@ -206,7 +206,7 @@ joined_r0x1042c538:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_44;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = 0x15;
     goto LAB_1042c67e;
   case 0xc:
@@ -220,7 +220,7 @@ joined_r0x1042c538:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_3c;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = 0x11;
     goto LAB_1042c67e;
   case 0xe:
@@ -234,7 +234,7 @@ joined_r0x1042c538:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_34;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = 0x17;
     goto LAB_1042c67e;
   case 0x10:
@@ -311,7 +311,7 @@ joined_r0x1042c538:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_2c;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = 0x18;
     goto LAB_1042c67e;
   case 0x1a:
@@ -325,7 +325,7 @@ joined_r0x1042c538:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_24;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = 0x19;
     goto LAB_1042c67e;
   case 0x1c:
@@ -339,7 +339,7 @@ joined_r0x1042c538:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_1c;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = 0x1a;
 LAB_1042c67e:
     iVar6 = extract_field_by_index_10460366(puVar8,iVar6);
@@ -481,7 +481,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,1);
     puVar8 = &auStack_14.obj;
     cls_105a6eac_new(puVar8);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 0xc),puVar8);
+    cpucom_status_get_pkt_at(*(int *)(param_1 + 0xc),puVar8);
     iVar6 = extract_field_by_index_10460366(puVar8,8);
     write_word_to_struct_array(param_3,iVar6,0);
     goto LAB_1042d008;

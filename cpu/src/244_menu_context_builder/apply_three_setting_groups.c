@@ -32,7 +32,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   
   piVar7 = (int *)local_6c;
   cls_105a6d8c_new(acStack_30);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_30);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_30);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_30,0x2b);
   iVar2 = extract_field_from_struct_1045ff0e(acStack_30,0);
   uVar3 = extract_field_from_struct_1045ff0e(acStack_30,3);

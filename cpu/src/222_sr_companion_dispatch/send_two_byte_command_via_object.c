@@ -35,7 +35,7 @@ int send_two_byte_command_via_object(int param_1,short param_2,short param_3)
   iVar4 = 0;
   if (bVar3) {
     cls_105a6d8c_new(acStack_28);
-    copy_status_block_bytes(*(int *)(param_1 + 0x1c),acStack_28);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_28);
     uVar1 = get_or_init_heap_block();
     uVar2 = extract_field_from_struct_1045ff0e(acStack_28,3);
     uVar2 = find_exposure_value_index(uVar1,param_2,(int)param_3,uVar2 & 0xff);

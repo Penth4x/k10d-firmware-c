@@ -6,7 +6,7 @@
  *   param_1, and returns whether the result equals 1.
  * summary:
  *   Allocates a stack instance of cls_105a6b04 via cls_105a6b04_new. Calls
- *   copy_twelve_bytes_to_buffer passing the integer at param_1+8 and the new object. Then
+ *   cpucom_status_get_pkt_d passing the integer at param_1+8 and the new object. Then
  *   calls extract_field_from_param_table (virtual slot 2 of cls_105a6b04) with the object
  *   and argument 4. Deletes the temporary object and returns true if the slot-2 result was
  *   exactly 1.
@@ -22,7 +22,7 @@ bool check_object_slot_two_equals_one_104f2ad8(int param_1)
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);
-  copy_twelve_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_d(*(int *)(param_1 + 8),acStack_18);
   iVar1 = extract_field_from_param_table(acStack_18,4);
   cls_105a6b04_delete(acStack_18,2);
   return iVar1 == 1;

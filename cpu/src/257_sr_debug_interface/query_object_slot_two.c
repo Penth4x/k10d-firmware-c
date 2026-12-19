@@ -6,7 +6,7 @@
  *   bits of a virtual slot-2 call.
  * summary:
  *   Allocates a stack instance of cls_105a6b04 via cls_105a6b04_new. Calls
- *   copy_twelve_bytes_to_buffer with the value at param_1+8 and the new object, likely
+ *   cpucom_status_get_pkt_d with the value at param_1+8 and the new object, likely
  *   initializing or configuring it. Invokes virtual method slot 2
  *   (extract_field_from_param_table) with argument 3, then deletes the object and returns
  *   the lower 16 bits of the result.
@@ -22,7 +22,7 @@ uint query_object_slot_two(int param_1)
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);
-  copy_twelve_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_d(*(int *)(param_1 + 8),acStack_18);
   uVar1 = extract_field_from_param_table(acStack_18,3);
   cls_105a6b04_delete(acStack_18,2);
   return uVar1 & 0xffff;

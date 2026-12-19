@@ -8,7 +8,7 @@
  *   Retrieves a context pointer via cpucom_channel_mgr_get_instance and extracts two
  *   sub-objects from offsets 0x1c and 0x20. It stores these into the target object
  *   (param_1) at corresponding offsets and invokes cpucom_listener_alloc_slot and
- *   allocate_free_slot_in_table_1045e7f2 with specific flags (0, 1, and 0x15) to configure
+ *   cpucom_status_alloc_listener_slot with specific flags (0, 1, and 0x15) to configure
  *   them. Finally, it calls create_kernel_object on a sub-structure at offset 0xc of the
  *   target.
  * @end */
@@ -33,7 +33,7 @@ uint32_t initialize_object_from_context(cls_105b6d94 *param_1)
   cpucom_listener_alloc_slot((void *)(param_1->field_0x1c),(int)(1),(uint32_t)(puVar3));
   pvVar2 = *(void **)(iVar1 + 0x1c);
   param_1->field_0x20 = (uintptr_t)(pvVar2);
-  allocate_free_slot_in_table_1045e7f2((void *)(pvVar2),(int)(0x15),(uint32_t)(puVar3));
+  cpucom_status_alloc_listener_slot((void *)(pvVar2),(int)(0x15),(uint32_t)(puVar3));
   create_kernel_object(&param_1->field_0xc);
   return 1;
 }

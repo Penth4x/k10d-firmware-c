@@ -37,9 +37,9 @@ int process_event_with_two_params(int param_1,uint param_2,uint param_3)
   iVar4 = 0;
   if (bVar3) {
     cls_105a6d8c_new(acStack_3c);
-    copy_status_block_bytes(*(int *)(param_1 + 0x1c),acStack_3c);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_3c);
     cls_105a6abc_new(acStack_20);
-    copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 0x1c),acStack_20);
+    cpucom_status_get_pkt_c(*(int *)(param_1 + 0x1c),acStack_20);
     uVar1 = get_or_init_heap_block();
     uVar2 = extract_field_from_struct_1045ff0e(acStack_3c,3);
     iVar4 = extract_bitfield_from_byte_array(acStack_20,5);

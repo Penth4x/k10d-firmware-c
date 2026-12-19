@@ -6,7 +6,7 @@
  *   equals 0x22.
  * summary:
  *   Allocates a temporary object via cls_105a705c_new, initializes it using
- *   copy_nine_bytes_to_buffer with a pointer from param_1+8, and calls a virtual method at
+ *   cpucom_status_get_pkt_a with a pointer from param_1+8, and calls a virtual method at
  *   0x10460cd4 with argument 0x22. Returns true if the method returns 0. The specific role
  *   of the string or the 0x22 limit is not determinable from the provided context.
  * @end */
@@ -21,7 +21,7 @@ bool check_string_length_limit(int param_1)
   cls_105a705c acStack_18 [4];
   
   cls_105a705c_new(acStack_18);
-  copy_nine_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_a(*(int *)(param_1 + 8),acStack_18);
   iVar1 = FUN_10460cd4((int)(acStack_18), (int)(0x22));
   cls_105a705c_delete(acStack_18,2);
   return iVar1 == 0;

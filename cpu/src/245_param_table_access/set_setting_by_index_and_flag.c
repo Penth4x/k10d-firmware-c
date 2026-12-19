@@ -5,7 +5,7 @@
  *   Computes a setting index based on a count and flag, then writes a derived value to the
  *   settings block.
  * summary:
- *   Creates a temporary cls_105a6d8c object and populates it via copy_status_block_bytes
+ *   Creates a temporary cls_105a6d8c object and populates it via cpucom_status_get_pkt_b
  *   using a pointer from param_1. It queries the object's size/count via virtual slot 2
  *   (extract_field_from_struct_1045ff0e) and selects a base index (0x2b/0x2e/0x31 or
  *   0x153/0x156/0x159) based on param_2 and whether the count is less than 1. If the count
@@ -28,7 +28,7 @@ int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
   
   iVar4 = 0;
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
   iVar3 = 0;
   if (iVar1 < 1) {

@@ -6,7 +6,7 @@
  *   a virtual call.
  * summary:
  *   The function allocates a temporary instance of cls_105a6d8c on the stack. It calls
- *   copy_status_block_bytes with the value at offset 8 of param_1 and the new object. It
+ *   cpucom_status_get_pkt_b with the value at offset 8 of param_1 and the new object. It
  *   then invokes virtual slot 2 of the object (extract_field_from_struct_1045ff0e) with
  *   argument 0x31, masks the result to a byte, and deletes the temporary object before
  *   returning the value.
@@ -22,7 +22,7 @@ uint query_object_byte_property_104f20a2(int param_1)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   uVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x31);
   cls_105a6d8c_delete(acStack_24,2);
   return uVar1 & 0xff;

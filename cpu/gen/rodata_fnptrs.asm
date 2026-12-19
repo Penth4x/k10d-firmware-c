@@ -8470,7 +8470,7 @@
 	.SECTION	FP_105a5da0, CONST, LOCATE=0x105a5da0
 	.DATA.L	_copy_seven_bytes
 	.SECTION	FP_105a6ab0, CONST, LOCATE=0x105a6ab0
-	.DATA.L	_cls_105a6a14_delete
+	.DATA.L	_cpucom_status_channel_delete
 	.SECTION	FP_105a6ab8, CONST, LOCATE=0x105a6ab8
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a6ae0, CONST, LOCATE=0x105a6ae0

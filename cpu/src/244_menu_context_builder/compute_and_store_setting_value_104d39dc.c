@@ -5,7 +5,7 @@
  *   Computes a derived value from object state and stores it via setting_set.
  * summary:
  *   If param_3 is less than 1, returns 0x83. Otherwise, instantiates a temporary
- *   cls_105a6d8c object, calls copy_status_block_bytes with a field from param_1, and
+ *   cls_105a6d8c object, calls cpucom_status_get_pkt_b with a field from param_1, and
  *   retrieves two values via virtual slot 2 (extract_field_from_struct_1045ff0e) with
  *   indices 0x2b and 3. It calls find_exposure_value_index with these values and
  *   param_2/param_3 to produce a result. It then calculates an index based on the first
@@ -30,7 +30,7 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
   }
   else {
     cls_105a6d8c_new(acStack_24);
-    copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
     iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
     uVar2 = get_or_init_heap_block();
     uVar3 = extract_field_from_struct_1045ff0e(acStack_24,3);

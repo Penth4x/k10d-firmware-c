@@ -37,10 +37,10 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
   iVar4 = 0;
   if (bVar3) {
     cls_105a6abc_new(acStack_38);
-    copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 0x1c),acStack_38);
+    cpucom_status_get_pkt_c(*(int *)(param_1 + 0x1c),acStack_38);
     iVar4 = extract_bitfield_from_byte_array(acStack_38,0x13);
     cls_105a6d8c_new(acStack_24);
-    copy_status_block_bytes(*(int *)(param_1 + 0x1c),acStack_24);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_24);
     uVar1 = extract_field_from_struct_1045ff0e(acStack_24,3);
     uVar2 = get_or_init_heap_block();
     puVar5[3] = param_2 != 0;

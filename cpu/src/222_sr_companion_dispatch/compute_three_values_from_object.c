@@ -29,7 +29,7 @@ uint32_t compute_three_values_from_object(int param_1)
   uVar5 = 0;
   if (bVar4) {
     cls_105a6d8c_new(acStack_24);
-    copy_status_block_bytes(*(int *)(param_1 + 0x1c),acStack_24);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_24);
     iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0xc);
     iVar2 = extract_field_from_struct_1045ff0e(acStack_24,0xd);
     iVar3 = extract_field_from_struct_1045ff0e(acStack_24,0xe);

@@ -6,7 +6,7 @@
  *   setting slots.
  * summary:
  *   If param_3 < 1, returns 0x83. Otherwise, it instantiates a temporary cls_105a6d8c
- *   object, initializes it via copy_status_block_bytes using a pointer from param_1+8, and
+ *   object, initializes it via cpucom_status_get_pkt_b using a pointer from param_1+8, and
  *   queries two properties (indices 0x2b and 3) via the virtual method
  *   extract_field_from_struct_1045ff0e. It then calls compute_complement_of_helper_result
  *   with these values and param_2 to generate a handle, and derives two final values using
@@ -36,7 +36,7 @@ uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
   }
   else {
     cls_105a6d8c_new(acStack_24);
-    copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
     iVar2 = extract_field_from_struct_1045ff0e(acStack_24,0x2b);
     uVar3 = extract_field_from_struct_1045ff0e(acStack_24,3);
     uVar4 = get_or_init_heap_block();

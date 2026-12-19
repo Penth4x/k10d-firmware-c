@@ -41,7 +41,7 @@ void process_mode_setting_updates(int param_1,int param_2)
   piVar11 = (int *)local_54;
   if (param_2 == 0) {
     cls_105a6d8c_new(acStack_28);
-    copy_status_block_bytes(*(int *)(param_1 + 0x30),acStack_28);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 0x30),acStack_28);
     uVar4 = extract_field_from_struct_1045ff0e(acStack_28,0);
     uVar4 = uVar4 & 0xff;
     if (((uVar4 != 0xf) && (uVar4 != 0xd)) && (uVar4 != 0xe)) {

@@ -461,7 +461,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
   }
   if (*(char *)(param_1 + 0x11e) != '\0' || param_3 != 0) {
     cls_105a6cfc_new(acStack_54);
-    copy_0x45_byte_block(*(int *)(param_1 + 0x4c),acStack_54);
+    cpucom_status_get_pkt_fh(*(int *)(param_1 + 0x4c),acStack_54);
     uVar4 = extract_field_from_struct_1045fc62(acStack_54,9);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c44/*ROM*/),(void *)(uVar4 & 0xff),pcVar11);
     puVar13_h[1] = 7;

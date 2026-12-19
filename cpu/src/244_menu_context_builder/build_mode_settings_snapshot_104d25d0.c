@@ -58,7 +58,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   settings_refresh_working_copy(*(void **)(param_1 + 0x14));
   uVar2 = get_or_init_heap_block();
   cls_105a6d8c_new(acStack_ac);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_ac);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_ac);
   uVar3 = extract_field_from_struct_1045ff0e(acStack_ac,3);
   uVar3 = uVar3 & 0xff;
   uVar4 = extract_field_from_struct_1045ff0e(acStack_ac,0x29);
@@ -72,11 +72,11 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   iVar11 = extract_field_from_struct_1045ff0e(acStack_ac,0xe);
   iVar9 = map_mode_params_to_index(*(uint32_t *)(param_1 + 0xc),iVar9,iVar10,iVar11);
   cls_105a6abc_new(acStack_90);
-  copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 8),acStack_90);
+  cpucom_status_get_pkt_c(*(int *)(param_1 + 8),acStack_90);
   cls_105a6cfc_new(acStack_7c);
-  copy_0x45_byte_block(*(int *)(param_1 + 8),acStack_7c);
+  cpucom_status_get_pkt_fh(*(int *)(param_1 + 8),acStack_7c);
   cls_105a6ef4_new(acStack_30);
-  copy_27_bytes_to_buffer(*(int *)(param_1 + 8),acStack_30);
+  cpucom_status_get_pkt_gi(*(int *)(param_1 + 8),acStack_30);
   uVar18 = (uint8_t)uVar6;
   if (0 < iVar8) {
     iVar10 = (iVar8 + -1) * 0x80;

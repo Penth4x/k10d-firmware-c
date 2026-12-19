@@ -31,7 +31,7 @@ uint32_t dispatch_event_to_object_slots(cls_105b6d94 *param_1,int param_2,uint32
   }
   else if (param_2 == 0xa0014) {
     cls_105a7014_new(&cStack_14);
-    copy_five_bytes_from_struct((int)param_1->field_0x20,&cStack_14);
+    cpucom_status_get_pkt_x((int)param_1->field_0x20,&cStack_14);
     uVar2 = FUN_10460bb2((int)(&cStack_14),0);
     param_1->field_0x3c = uVar2;
     uVar2 = FUN_10460bb2((int)(&cStack_14),2);

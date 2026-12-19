@@ -4,7 +4,7 @@
  * purpose:
  *   Creates a temporary object, passes it to two helper functions, then deletes it.
  * summary:
- *   Allocates a 16-byte stack object via cls_105a705c_new. Calls copy_nine_bytes_to_buffer
+ *   Allocates a 16-byte stack object via cls_105a705c_new. Calls cpucom_status_get_pkt_a
  *   with a value from param_1+8 and the stack object. Calls an unknown function at
  *   0x10460cf2 with the stack object and param_2. Finally destroys the stack object via
  *   cls_105a705c_delete. The specific roles of the helpers are unknown.
@@ -19,7 +19,7 @@ void call_two_helpers_on_stack_object(int param_1,void *param_2)
   cls_105a705c acStack_18 [4];
   
   cls_105a705c_new(acStack_18);
-  copy_nine_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_a(*(int *)(param_1 + 8),acStack_18);
   FUN_10460cf2((int)(acStack_18), (int)(param_2));
   cls_105a705c_delete(acStack_18,2);
   return;

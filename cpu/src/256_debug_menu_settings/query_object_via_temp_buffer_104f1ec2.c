@@ -5,7 +5,7 @@
  *   Creates a temporary object, passes a pointer from param_1 to a helper, then calls
  *   virtual slot 2 with argument 1 and returns the low byte of the result.
  * summary:
- *   Allocates a stack object via cls_105a6abc_new. Calls copy_buffer_with_lock_1045e22a
+ *   Allocates a stack object via cls_105a6abc_new. Calls cpucom_status_get_pkt_c
  *   with the value at param_1+8 and the new object. Calls virtual slot 2
  *   (extract_bitfield_from_byte_array) on the object with argument 1, deletes the object,
  *   and returns the result masked to 8 bits. The specific subsystem role is not
@@ -22,7 +22,7 @@ uint query_object_via_temp_buffer_104f1ec2(int param_1)
   cls_105a6abc acStack_1c [5];
   
   cls_105a6abc_new(acStack_1c);
-  copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 8),acStack_1c);
+  cpucom_status_get_pkt_c(*(int *)(param_1 + 8),acStack_1c);
   uVar1 = extract_bitfield_from_byte_array(acStack_1c,1);
   cls_105a6abc_delete(acStack_1c,2);
   return uVar1 & 0xff;

@@ -31,7 +31,7 @@ uint32_t configure_exposure_state(int param_1)
   store_word_at_offset_0x1500(param_1,2);
   cls_105a6eac_new(&cStack_10);
   iVar3 = cpucom_channel_mgr_get_instance();
-  copy_four_bytes_from_struct_field_1045e59a(*(int *)(iVar3 + 0x1c),&cStack_10);
+  cpucom_status_get_pkt_at(*(int *)(iVar3 + 0x1c),&cStack_10);
   pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
   uVar5 = read_bounded_array_element_1051d696(pvVar4,0x18);
   if ((uVar5 & 2) == 0) {

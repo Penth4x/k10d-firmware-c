@@ -31,7 +31,7 @@ void write_exposure_settings_from_object(int param_1,int param_2)
   cls_105a8a1c acStack_48 [16];
   
   cls_105a6d8c_new(acStack_64);
-  copy_status_block_bytes(*(int *)(param_1 + 0x1c),acStack_64);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 0x1c),acStack_64);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_64,0x2b);
   if (iVar1 < 1) {
     cls_105a8a1c_new(acStack_48);

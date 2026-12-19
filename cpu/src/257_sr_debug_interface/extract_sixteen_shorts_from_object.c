@@ -5,7 +5,7 @@
  *   Copies 16 short values from a temporary object into an output array.
  * summary:
  *   Instantiates a temporary object of class cls_105a6c24 on the stack. Calls
- *   copy_32_bytes_from_struct_field_1045e360 with a pointer from param_1+8 to initialize or
+ *   cpucom_status_get_pkt_o with a pointer from param_1+8 to initialize or
  *   populate the object. Then iterates 16 times, calling the virtual method slot 2
  *   (read_two_byte_value_at_offset_1045f92e) with indices 0-15 to retrieve short values,
  *   storing them sequentially into the array pointed to by param_2. Finally, deletes the
@@ -22,7 +22,7 @@ void extract_sixteen_shorts_from_object(int param_1,uint16_t *param_2)
   cls_105a6c24 acStack_2c [9];
   
   cls_105a6c24_new(acStack_2c);
-  copy_32_bytes_from_struct_field_1045e360(*(int *)(param_1 + 8),acStack_2c);
+  cpucom_status_get_pkt_o(*(int *)(param_1 + 8),acStack_2c);
   uVar1 = read_two_byte_value_at_offset_1045f92e(acStack_2c,0);
   *param_2 = (short)uVar1;
   uVar1 = read_two_byte_value_at_offset_1045f92e(acStack_2c,1);

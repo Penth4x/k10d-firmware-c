@@ -6,7 +6,7 @@
  *   virtual method returns 1.
  * summary:
  *   The function allocates a temporary instance of cls_105a6d8c on the stack. It calls
- *   copy_status_block_bytes with a value from param_1+8 and the temporary object. It then
+ *   cpucom_status_get_pkt_b with a value from param_1+8 and the temporary object. It then
  *   invokes virtual slot 2 (extract_field_from_struct_1045ff0e) on the temporary object
  *   with argument 0x2d (45). Finally, it deletes the temporary object and returns true if
  *   the virtual method returned 1.
@@ -22,7 +22,7 @@ bool check_object_property_value(int param_1)
   cls_105a6d8c acStack_24 [7];
   
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0x2d);
   cls_105a6d8c_delete(acStack_24,2);
   return iVar1 == 1;

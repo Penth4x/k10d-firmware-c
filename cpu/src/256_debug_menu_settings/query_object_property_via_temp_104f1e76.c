@@ -6,7 +6,7 @@
  *   byte of a virtual method call.
  * summary:
  *   The function allocates a stack-based object of class cls_105a6abc. It calls
- *   copy_buffer_with_lock_1045e22a with the value at param_1+8 and the new object, likely
+ *   cpucom_status_get_pkt_c with the value at param_1+8 and the new object, likely
  *   initializing or linking them. It then invokes virtual slot 2
  *   (extract_bitfield_from_byte_array) on the temporary object with an argument of 5,
  *   cleans up the object, and returns the result masked to 8 bits.
@@ -22,7 +22,7 @@ uint query_object_property_via_temp_104f1e76(int param_1)
   cls_105a6abc acStack_1c [5];
   
   cls_105a6abc_new(acStack_1c);
-  copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 8),acStack_1c);
+  cpucom_status_get_pkt_c(*(int *)(param_1 + 8),acStack_1c);
   uVar1 = extract_bitfield_from_byte_array(acStack_1c,5);
   cls_105a6abc_delete(acStack_1c,2);
   return uVar1 & 0xff;

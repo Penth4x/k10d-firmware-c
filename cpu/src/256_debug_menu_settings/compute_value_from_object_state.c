@@ -34,7 +34,7 @@ uint compute_value_from_object_state(int param_1,int param_2)
   uVar6 = 0;
   if (param_2 == 0) {
     cls_105a6d8c_new(acStack_24);
-    copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+    cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
     iVar1 = check_field_bit_or_string(acStack_24,0x2a);
     if (iVar1 == 0) {
       iVar1 = extract_field_from_struct_1045ff0e(acStack_24,0);

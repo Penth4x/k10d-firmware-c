@@ -7,7 +7,7 @@
  * summary:
  *   The function calls an unknown initializer, constructs a temporary instance of
  *   cls_105a6eac on the stack, and passes the value at offset 8 of param_1 to
- *   copy_four_bytes_from_struct_field_1045e59a. It then invokes virtual slot 3 of the
+ *   cpucom_status_get_pkt_at. It then invokes virtual slot 3 of the
  *   temporary object with an argument of 4, stores the result, destroys the temporary
  *   object, and returns the result. The specific camera subsystem or data meaning is not
  *   determinable from the provided pseudocode and callees.
@@ -24,7 +24,7 @@ uint32_t query_object_property_via_temp_104f2482(int param_1)
   
   empty_stub_function_103b76f0(0);
   cls_105a6eac_new(&cStack_10);
-  copy_four_bytes_from_struct_field_1045e59a(*(int *)(param_1 + 8),&cStack_10);
+  cpucom_status_get_pkt_at(*(int *)(param_1 + 8),&cStack_10);
   uVar1 = test_field_bit_or_nonzero(&cStack_10,4);
   cls_105a6eac_delete(&cStack_10,2);
   return uVar1;

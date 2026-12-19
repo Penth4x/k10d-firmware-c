@@ -7,7 +7,7 @@
  * summary:
  *   The function first calls set_pointer_and_clear_flag with pointers to offsets 0x2c and 4
  *   of the input object. If this check passes, it instantiates a temporary object
- *   (cls_105a6abc), passes it to copy_buffer_with_lock_1045e22a along with a value from
+ *   (cls_105a6abc), passes it to cpucom_status_get_pkt_c along with a value from
  *   offset 0x1c of the input object. It then retrieves a value from get_or_init_heap_block,
  *   calls virtual slot 2 of the temporary object (extract_bitfield_from_byte_array) with
  *   argument 0x17, and combines the results via a function pointer at 0x1045b0aa. Finally,
@@ -30,7 +30,7 @@ uint32_t query_object_property_if_valid(int param_1)
   uVar3 = 8;
   if (bVar2) {
     cls_105a6abc_new(acStack_1c);
-    copy_buffer_with_lock_1045e22a(*(int *)(param_1 + 0x1c),acStack_1c);
+    cpucom_status_get_pkt_c(*(int *)(param_1 + 0x1c),acStack_1c);
     uVar3 = get_or_init_heap_block();
     uVar1 = extract_bitfield_from_byte_array(acStack_1c,0x17);
     uVar3 = FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));

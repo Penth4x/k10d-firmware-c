@@ -33,7 +33,7 @@ void issue_sr_dma_command(int param_1,int param_2)
   
   puVar6 = (uint32_t *)local_88;
   cls_105a6f84_new(&cStack_14);
-  copy_eight_bytes_from_struct(*(int *)(param_1 + 0x30),&cStack_14);
+  cpucom_status_get_pkt_n(*(int *)(param_1 + 0x30),&cStack_14);
   if (param_2 == 0) {
     pvVar1 = (void *)invoke_virtual_slot_6_10460914((int *)&cStack_14);
     pvVar2 = (void *)invoke_virtual_slot_6_10460932((int *)&cStack_14);

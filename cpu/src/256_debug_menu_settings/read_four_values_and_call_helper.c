@@ -30,7 +30,7 @@ int read_four_values_and_call_helper(int param_1)
   
   puVar6_h = (uint16_t *)auStack_6c;
   cls_105a6cfc_new(acStack_54);
-  copy_0x45_byte_block(*(int *)(param_1 + 8),acStack_54);
+  cpucom_status_get_pkt_fh(*(int *)(param_1 + 8),acStack_54);
   uVar1 = extract_field_from_struct_1045fc62(acStack_54,0x14);
   uVar2 = extract_field_from_struct_1045fc62(acStack_54,0x36);
   uVar3 = extract_field_from_struct_1045fc62(acStack_54,1);

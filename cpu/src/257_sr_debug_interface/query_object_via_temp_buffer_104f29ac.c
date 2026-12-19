@@ -5,7 +5,7 @@
  *   Creates a temporary object, passes a field from param_1 to it, and returns a 16-bit
  *   result from a virtual call.
  * summary:
- *   Allocates a stack object of class cls_105a6b04. Calls copy_twelve_bytes_to_buffer with
+ *   Allocates a stack object of class cls_105a6b04. Calls cpucom_status_get_pkt_d with
  *   the value at param_1+8 and the new object. Invokes virtual slot 2
  *   (extract_field_from_param_table) on the object with argument 0. Deletes the temporary
  *   object and returns the lower 16 bits of the result.
@@ -21,7 +21,7 @@ uint query_object_via_temp_buffer_104f29ac(int param_1)
   cls_105a6b04 acStack_18 [4];
   
   cls_105a6b04_new(acStack_18);
-  copy_twelve_bytes_to_buffer(*(int *)(param_1 + 8),acStack_18);
+  cpucom_status_get_pkt_d(*(int *)(param_1 + 8),acStack_18);
   uVar1 = extract_field_from_param_table(acStack_18,0);
   cls_105a6b04_delete(acStack_18,2);
   return uVar1 & 0xffff;

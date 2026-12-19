@@ -36,7 +36,7 @@ uint32_t build_settings_output_array(int param_1,int *param_2)
   iVar1 = *(int *)(iVar1 + 4);
   uVar2 = get_or_init_heap_block();
   cls_105a6d8c_new(acStack_24);
-  copy_status_block_bytes(*(int *)(param_1 + 8),acStack_24);
+  cpucom_status_get_pkt_b(*(int *)(param_1 + 8),acStack_24);
   uVar3 = extract_field_from_struct_1045ff0e(acStack_24,3);
   iVar1 = setting_get(iVar1,0xb3);
   iVar4 = extract_field_from_struct_1045ff0e(acStack_24,0);
