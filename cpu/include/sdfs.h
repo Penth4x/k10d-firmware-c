@@ -30,10 +30,10 @@ static inline int sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t si
   return vt[7].fn((uint8_t *)sd_fs + vt[7].adj, handle, buf, size);
 }
 
-static inline void sdfs_write(void *sd_fs, uint32_t handle, const void *buf, uint32_t len)
+static inline int sdfs_write(void *sd_fs, uint32_t handle, const void *buf, uint32_t len)
 {
   const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
-  vt[8].fn((uint8_t *)sd_fs + vt[8].adj, handle, buf, len);
+  return vt[8].fn((uint8_t *)sd_fs + vt[8].adj, handle, buf, len);
 }
 
 /* Get the SD filesystem object from the camera singleton */

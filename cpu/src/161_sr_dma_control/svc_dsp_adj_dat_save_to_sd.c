@@ -26,7 +26,7 @@ uint32_t svc_dsp_adj_dat_save_to_sd(uint32_t param_1,void *param_2)
     sdfs = sdfs_from_camera();
     uint32_t handle = 0;
     if (sdfs_open((void *)sdfs, param_2, 0, &handle) != 0) {
-      sdfs_write((void *)sdfs, handle, (void *)(uintptr_t)heap_buf, 0x12000);
+      result = (uint32_t)sdfs_write((void *)sdfs, handle, (void *)(uintptr_t)heap_buf, 0x12000);
       sdfs_close((void *)sdfs, handle);
     }
   }
