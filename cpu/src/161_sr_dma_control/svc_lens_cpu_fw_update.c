@@ -4,87 +4,110 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
 
 {
-  int iVar1;
-  int iVar2;
-  uint16_t *puVar3_h;
-  bool bVar4;
-  bool bVar5;
+  int singleton;
+  int handler;
+  uint16_t *osd_cfg_h;
+  bool transfer_ok;
+  bool success;
   /* stock frame offsets 0x38..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
     uint32_t auStack_38[2];
     uint8_t pad_0_[39];
     char cStack_9;
   } frame_;
-  puVar3_h = (uint16_t *)frame_.auStack_38;
-  bVar5 = false;
+
+  osd_cfg_h = (uint16_t *)frame_.auStack_38;
+  success = false;
   frame_.cStack_9 = '\0';
-  iVar1 = get_cls_105a7db4_singleton();
-  iVar2 = *(int *)(iVar1 + 0xc);
-  invoke_virtual_slot_on_nested_object_10466170(iVar2);
-  puVar3_h[1] = 6;
-  puVar3_h[3] = 0xff;
-  sr_dma_command((int)(param_1),(uint32_t)(1),(uint32_t)(0),(byte *)(0x105a96c8/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
-  puVar3_h[1] = 3;
-  puVar3_h[3] = 0xff;
-  sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(8),(byte *)(0x105a96e4/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
-  release_struct_fields_10466d06(*(void **)(param_1 + 0x38));
-  iVar1 = poll_context_flag_until_status_set(*(void **)(param_1 + 0x38),5000);
-  if (iVar1 == 0) {
-    puVar3_h[1] = 3;
-    puVar3_h[3] = 0xff;
-    sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x10),(byte *)(0x105a96f0/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
-    iVar1 = execute_multi_byte_transfer(iVar2,0xf1,param_2,param_3);
-    bVar4 = iVar1 == (int)_DAT_105a7ce8/*ROM*/;
-    puVar3_h[1] = 3;
-    puVar3_h[3] = 0xff;
-    sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x11),(byte *)(0x105a96f4/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
-    bVar5 = false;
-    if (bVar4) {
-      iVar1 = read_bytes_via_transfer_loop(iVar2,0xf1,(int)&frame_.cStack_9,1);
-      bVar4 = iVar1 == (int)_DAT_105a7ce8/*ROM*/;
-      puVar3_h[1] = 3;
-      puVar3_h[3] = 0xff;
-      sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x12),(byte *)(0x105a96f8/*ROM*/),(uint16_t)(puVar3_h[1]), (uint16_t)(puVar3_h[3]));
-      bVar5 = false;
-      if (bVar4) {
-        iVar1 = cpucom_wait_line_clear((char *)(*(uint32_t *)(param_1 + 0x38)),(int)(5000));
-        bVar5 = iVar1 == 0;
-        puVar3_h[1] = 3;
-        puVar3_h[3] = 0xff;
-        sr_dma_command((int)(param_1),(uint32_t)(4),(uint32_t)(0x13),(byte *)(0x105a96fc/*ROM*/),(uint16_t)(puVar3_h[1]), (uint16_t)(puVar3_h[3]));
+  singleton = get_cls_105a7db4_singleton();
+  handler = *(int *)(singleton + 0xc);
+  invoke_virtual_slot_on_nested_object_10466170(handler);
+
+  /* ===LENS CPU F/W UPDATE=== */
+  osd_cfg_h[1] = 6;
+  osd_cfg_h[3] = 0xff;
+  sr_dma_command(param_1, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+  /* UPDATING */
+  osd_cfg_h[1] = 3;
+  osd_cfg_h[3] = 0xff;
+  sr_dma_command(param_1, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+  void *release_ctx = svc_obj_get_release_ctx(param_1);
+  release_struct_fields_10466d06(release_ctx);
+  int poll_result = poll_context_flag_until_status_set(release_ctx, 5000);
+
+  if (poll_result == 0) {
+    /* VERIFY ERROR */
+    osd_cfg_h[1] = 3;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command(param_1, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+    int xfer_result = execute_multi_byte_transfer(handler, 0xf1, param_2, param_3);
+    transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
+
+    /* ERROR */
+    osd_cfg_h[1] = 3;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command(param_1, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+    success = false;
+    if (transfer_ok) {
+      int read_result = read_bytes_via_transfer_loop(handler, 0xf1, (int)&frame_.cStack_9, 1);
+      transfer_ok = read_result == (int)_DAT_105a7ce8/*ROM*/;
+
+      /* POWER OFF */
+      osd_cfg_h[1] = 3;
+      osd_cfg_h[3] = 0xff;
+      sr_dma_command(param_1, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+
+      success = false;
+      if (transfer_ok) {
+        int wait_result = cpucom_wait_line_clear((char *)release_ctx, 5000);
+        success = wait_result == 0;
+
+        osd_cfg_h[1] = 3;
+        osd_cfg_h[3] = 0xff;
+        sr_dma_command(param_1, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       }
     }
   }
+
   update_field_at_offset_0x20(param_1);
-  if (bVar5 == false) {
-    puVar3_h[1] = 6;
-    puVar3_h[3] = 0xff;
-    sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(10),(byte *)(0x105a971c/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
+
+  if (success == false) {
+    /* VERIFY ERROR */
+    osd_cfg_h[1] = 6;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command(param_1, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     if (frame_.cStack_9 == '\x01') {
-      puVar3_h[1] = 1;
-      puVar3_h[3] = 0xff;
-      sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(9),(byte *)(0x105a9700/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]))
-      ;
+      /* COMPLETE */
+      osd_cfg_h[1] = 1;
+      osd_cfg_h[3] = 0xff;
+      sr_dma_command(param_1, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       goto LAB_104709a6;
     }
-    puVar3_h[1] = 6;
-    puVar3_h[3] = 0xff;
-    sr_dma_command((int)(param_1),(uint32_t)(3),(uint32_t)(7),(byte *)(0x105a970c/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
+    /* ERROR */
+    osd_cfg_h[1] = 6;
+    osd_cfg_h[3] = 0xff;
+    sr_dma_command(param_1, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
-  bVar5 = false;
+
+  success = false;
 LAB_104709a6:
-  release_struct_fields_10466d06(*(void **)(param_1 + 0x38));
-  puVar3_h[1] = 4;
-  puVar3_h[3] = 0xff;
-  sr_dma_command((int)(param_1),(uint32_t)(7),(uint32_t)(10),(byte *)(0x105a9724/*ROM*/),(uint16_t)(puVar3_h[1]),(uint16_t)(puVar3_h[3]));
-  invoke_virtual_slot_10_with_one(iVar2);
-  return bVar5;
+  release_struct_fields_10466d06(release_ctx);
+  osd_cfg_h[1] = 4;
+  osd_cfg_h[3] = 0xff;
+  sr_dma_command(param_1, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  invoke_virtual_slot_10_with_one(handler);
+  return success;
 }

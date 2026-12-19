@@ -170,14 +170,14 @@ static inline uint32_t *svc_ctrl_get_fw_status_ctx(int svc)
   return (uint32_t *)(svc + 0x30);
 }
 
-static inline void *svc_ctrl_get_osd_buf_a(int svc)
+static inline uint32_t *svc_ctrl_get_osd_buf_a(int svc)
 {
-  return *(void **)(svc + 0x24);
+  return (uint32_t *)(svc + 0x24);
 }
 
-static inline void *svc_ctrl_get_osd_buf_b(int svc)
+static inline uint32_t *svc_ctrl_get_osd_buf_b(int svc)
 {
-  return *(void **)(svc + 0x28);
+  return (uint32_t *)(svc + 0x28);
 }
 
 static inline int *svc_ctrl_get_sr_state_mgr(int svc)
