@@ -161,31 +161,6 @@ typedef char _fwupdater_off_kbmain_check[(offsetof(FwUpdater, kb_main_path) == 0
 typedef char _fwupdater_off_kbcompc_check[(offsetof(FwUpdater, kb_companion_c_path) == 0x274) ? 1 : -1];
 typedef char _fwupdater_off_kbboth_check[(offsetof(FwUpdater, kb_both_path) == 0x284) ? 1 : -1];
 
-/* ---------------------------------------------------------------------------
- * SdFs vtable wrappers — typed access to the SD filesystem object
- *
- * The sd_fs_obj at FwUpdater+0x248 has a vtable with:
- *   slot 5 = open(path, mode, handle_out) -> int (0 on failure)
- *   slot 7 = read(handle, buf, size)      -> int (0 on failure)
- *   slot 6 = close(handle)                -> void
- * --------------------------------------------------------------------------- */
-
-static inline int sdfs_open(void *sd_fs, const void *path, int mode, uint32_t *handle_out)
-{
-  const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
-  return vt[5].fn((uint8_t *)sd_fs + vt[5].adj, path, mode, handle_out);
-}
-
-static inline int sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size)
-{
-  const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
-  return vt[7].fn((uint8_t *)sd_fs + vt[7].adj, handle, buf, size);
-}
-
-static inline void sdfs_close(void *sd_fs, uint32_t handle)
-{
-  const vtbl_entry *vt = *(const vtbl_entry *const *)sd_fs;
-  vt[6].fn((uint8_t *)sd_fs + vt[6].adj, handle);
-}
+#include "sdfs.h"
 
 #endif /* FW_UPDATER_H */

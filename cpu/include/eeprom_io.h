@@ -1,0 +1,40 @@
+/* eeprom_io.h — Service-Menu ROM/EEPROM SD-Card Dumper & Flasher (Unit 158)
+ *
+ * Typed wrappers for the EEPROM transfer protocol used by the service menu.
+ * The EepromTransferReq struct is passed to call_subroutine_and_flag_on_error
+ * (READ) and call_subroutine_and_set_flag (WRITE) to perform CPUCOM SPI
+ * transfers of body/lens EEPROM data.
+ */
+
+#ifndef EEPROM_IO_H
+#define EEPROM_IO_H
+
+#include "frv_intrinsics.h"
+#include "sdfs.h"
+
+/* EepromTransferReq — 12-byte config struct for CPUCOM EEPROM transfer
+ *
+ * Layout (matches _cfg_18 in eeprom_svc_save_body_csv.c):
+ *   +0x0  uint32_t offset    — start address in EEPROM (bytes)
+ *   +0x4  uint16_t size      — transfer size in bytes
+ *   +0x6  uint8_t  _pad_06[2] — padding to align buffer to 4-byte boundary
+ *   +0x8  void     *buffer   — pointer to data buffer (READ: fill, WRITE: source)
+ */
+typedef struct {
+  uint32_t offset;
+  uint16_t size;
+  uint8_t  _pad_06[2];
+  void     *buffer;
+} EepromTransferReq;
+
+/* Compile-time layout checks */
+typedef char _eeprom_req_size_check[(sizeof(EepromTransferReq) == 0x0c) ? 1 : -1];
+typedef char _eeprom_req_off_offset_check[(offsetof(EepromTransferReq, offset) == 0x0) ? 1 : -1];
+typedef char _eeprom_req_off_size_check[(offsetof(EepromTransferReq, size) == 0x4) ? 1 : -1];
+typedef char _eeprom_req_off_buffer_check[(offsetof(EepromTransferReq, buffer) == 0x8) ? 1 : -1];
+
+/* ROM dump destination addresses */
+#define CPU_ROM_STORE   0x0C0000u   /* Companion ROM base (256 KiB) */
+#define DSP_ROM_STORE   0x10000000u /* Main flash base (8 MiB) */
+
+#endif /* EEPROM_IO_H */
