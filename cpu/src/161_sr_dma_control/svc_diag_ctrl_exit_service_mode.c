@@ -4,10 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_diag_ctrl_exit_service_mode(int param_1)
 
 {
-  call_helper_with_self_and_one((int *)(*(uint32_t *)(param_1 + 0x2c)));
-  return;
+  call_helper_with_self_and_one(*(int **)svc_ctrl_get_diag_ctrl_obj(param_1));
 }

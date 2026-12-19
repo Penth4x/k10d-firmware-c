@@ -153,4 +153,52 @@ static inline void *svc_ctrl_get_display_mode_mgr(int svc)
   return *(void **)(svc + 0x3c);
 }
 
+/* ServiceCtrl tail (Unit 161) typed helpers */
+
+static inline int *svc_ctrl_get_diag_ctrl_obj(int svc)
+{
+  return (int *)(svc + 0x2c);
+}
+
+static inline void *svc_ctrl_get_cpucom_transport(int svc)
+{
+  return *(void **)(svc + 0x40);
+}
+
+static inline uint32_t *svc_ctrl_get_fw_status_ctx(int svc)
+{
+  return (uint32_t *)(svc + 0x30);
+}
+
+static inline void *svc_ctrl_get_osd_buf_a(int svc)
+{
+  return *(void **)(svc + 0x24);
+}
+
+static inline void *svc_ctrl_get_osd_buf_b(int svc)
+{
+  return *(void **)(svc + 0x28);
+}
+
+static inline int *svc_ctrl_get_sr_state_mgr(int svc)
+{
+  return (int *)(svc + 0x20);
+}
+
+/* Blink timer vtable dispatch helpers (Unit 161) */
+
+static inline void blink_timer_start_ramp(int svc, uint32_t steps, int mode, int extra)
+{
+  int subobj = *(int *)(*(int *)svc_ctrl_get_blink_timer_state(svc) + 4);
+  const vtbl_entry *vt = (const vtbl_entry *)subobj;
+  vt[8].fn(*(int *)svc_ctrl_get_blink_timer_state(svc) + (int)vt[8].adj, steps, mode, extra);
+}
+
+static inline void blink_timer_stop_ramp(int svc)
+{
+  int subobj = *(int *)(*(int *)svc_ctrl_get_blink_timer_state(svc) + 4);
+  const vtbl_entry *vt = (const vtbl_entry *)subobj;
+  vt[5].fn(*(int *)svc_ctrl_get_blink_timer_state(svc) + (int)vt[5].adj);
+}
+
 #endif /* EEPROM_IO_H */

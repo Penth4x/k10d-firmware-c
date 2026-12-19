@@ -4,10 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_display_mgr_post_event(int param_1,uint32_t param_2)
 
 {
-  dispatch_sr_command(*(uint32_t *)(param_1 + 0x3c),param_2,1);
-  return;
+  dispatch_sr_command((uint32_t)(uintptr_t)svc_ctrl_get_display_mode_mgr(param_1),param_2,1);
 }

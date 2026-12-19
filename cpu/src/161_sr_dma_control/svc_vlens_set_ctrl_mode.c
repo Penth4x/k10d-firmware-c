@@ -4,18 +4,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_vlens_set_ctrl_mode(int param_1,int param_2)
 
 {
-  uint32_t uVar1;
-  
+  uint32_t mode;
+
   if (param_2 == 0) {
-    uVar1 = 0xff;
+    mode = 0xff;
   }
   else {
-    uVar1 = 0x80;
+    mode = 0x80;
   }
-  call_helper_with_offset_args_10463110((int *)(*(uint32_t *)(param_1 + 0x2c)),uVar1);
-  return;
+  call_helper_with_offset_args_10463110(*(int **)svc_ctrl_get_diag_ctrl_obj(param_1),mode);
 }
