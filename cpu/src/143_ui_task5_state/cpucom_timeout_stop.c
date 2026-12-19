@@ -6,13 +6,13 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_timeout_stop(void *param_1)
+void cpucom_timeout_stop(void *raw_self)
 
 {
-  int o = (int)(uintptr_t)param_1;
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
 
-  if (cpucom_timeout_read_armed(o) != '\0') {
-    check_kernel_object_id_valid((int *)cpucom_timeout_get_timer_obj(o));
-    cpucom_timeout_write_armed(o, 0);
+  if (self->armed != '\0') {
+    check_kernel_object_id_valid((int *)self->timer_obj);
+    self->armed = 0;
   }
 }

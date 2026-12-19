@@ -9,9 +9,10 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint32_t cpucom_signal_event_bit0(int param_1)
+uint32_t cpucom_signal_event_bit0(int raw_self)
 
 {
-  set_flg_obj(cpucom_get_event_flg(param_1), 0x1);
+  CpucomSvcChannel *self = (CpucomSvcChannel *)(void *)raw_self;
+  set_flg_obj(self->event_flg, 0x1);
   return 0;
 }

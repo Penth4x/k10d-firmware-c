@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_irq15_task_wake(int param_1, uint32_t param_x1)
+void cpucom_irq15_task_wake(int raw_self, uint32_t param_x1)
 
 {
-  set_flg_obj(cpucom_irq15_get_wake_flg(param_1), 0x1);
+  CpucomIrq15Task *self = (CpucomIrq15Task *)(void *)raw_self;
+  set_flg_obj(self->wake_flg, 0x1);
 }

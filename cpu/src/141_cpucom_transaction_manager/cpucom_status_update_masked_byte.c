@@ -10,17 +10,18 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_status_update_masked_byte(void *param_1,int param_2,byte param_3,byte param_4)
+void cpucom_status_update_masked_byte(void *raw_self,int arg2,byte arg3,byte arg4)
 
 {
+  CpucomStatusCtx *self = (CpucomStatusCtx *)(void *)raw_self;
   uint8_t *buf_ptr;
   
-  free_cpucom_context(param_1);
-  buf_ptr = cpucom_status_get_buf_ptr((int)param_1);
+  free_cpucom_context(raw_self);
+  buf_ptr = self->buf_ptr;
   if (buf_ptr != (uint8_t *)0x0) {
-    buf_ptr[param_2] = (buf_ptr[param_2] & (byte)(param_4 ^ 0xff)) | (param_3 & param_4);
-    cpucom_status_set_dirty((int)param_1, 1);
+    buf_ptr[arg2] = (buf_ptr[arg2] & (byte)(arg4 ^ 0xff)) | (arg3 & arg4);
+    self->dirty_flag = 1;
   }
-  free_cpucom_context_ref(param_1);
+  free_cpucom_context_ref(raw_self);
 }
 

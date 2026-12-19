@@ -9,10 +9,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cpucom_register_cmd_slot(void *param_1)
+void cpucom_register_cmd_slot(void *raw_self)
 
 {
-  init_object_with_buffer(param_1);
-  cpucom_register_cmd(param_1, (uint)bRam105a7a44);
+  init_object_with_buffer(raw_self);
+  cpucom_register_cmd(raw_self, (uint)bRam105a7a44);
 }
 

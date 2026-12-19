@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_timeout_mark_expired(void *param_1)
+void cpucom_timeout_mark_expired(void *raw_self)
 
 {
-  cpucom_timeout_write_expired((int)(uintptr_t)param_1, 1);
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
+  self->expired = 1;
 }

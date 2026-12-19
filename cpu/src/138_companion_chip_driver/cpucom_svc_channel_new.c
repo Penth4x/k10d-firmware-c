@@ -9,16 +9,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cpucom_svc_channel_new(uint32_t *param_1)
+uint32_t * cpucom_svc_channel_new(uint32_t *raw_self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x48), param_1 != (uint32_t *)0x0)) {
+  if ((raw_self != (uint32_t *)0x0) ||
+     (raw_self = (uint32_t *)heap_alloc((void *)0x48), raw_self != (uint32_t *)0x0)) {
     /* Allocate CPUCOM transaction context (0x100 bytes each for tx/rx) */
-    allocate_cpucom_transaction_context(param_1,0x100,0x100);
+    allocate_cpucom_transaction_context(raw_self,0x100,0x100);
     /* Store vtable pointers: 0x105a7320 (vtable), 0x105a73b0 (secondary vtable) */
-    *param_1 = 0x105a7320/*ROM*/;
-    param_1[1] = 0x105a73b0/*ROM*/;
+    *raw_self = 0x105a7320/*ROM*/;
+    raw_self[1] = 0x105a73b0/*ROM*/;
   }
-  return param_1;
+  return raw_self;
 }

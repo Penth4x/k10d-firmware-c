@@ -5,10 +5,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fw_cpucom_rx_ring_delete(void *param_1, uint param_2)
+void fw_cpucom_rx_ring_delete(void *raw_self, uint arg2)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((raw_self != 0) && ((arg2 & 1) != 0)) {
+    heap_free((void *)raw_self);
   }
 }

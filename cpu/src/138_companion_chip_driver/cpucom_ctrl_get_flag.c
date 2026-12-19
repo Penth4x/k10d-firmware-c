@@ -9,8 +9,9 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint8_t cpucom_ctrl_get_flag(int param_1)
+uint8_t cpucom_ctrl_get_flag(int raw_self)
 
 {
-  return cpucom_get_flag(param_1);
+  CpucomSvcChannel *self = (CpucomSvcChannel *)(void *)raw_self;
+  return self->flag;
 }

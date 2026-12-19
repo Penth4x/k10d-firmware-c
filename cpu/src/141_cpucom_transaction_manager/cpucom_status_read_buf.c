@@ -10,23 +10,24 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_status_read_buf(int *param_1,int param_2)
+void cpucom_status_read_buf(int *raw_self,int arg2)
 
 {
-  bool bVar3;
+  CpucomSvcChannel *self = (CpucomSvcChannel *)(void *)raw_self;
+  bool bval3;
   uint8_t *tx_buf;
   uint8_t *dst;
   uint j;
   
-  bVar3 = set_pointer_and_clear_flag(cpucom_get_lock_obj((int)param_1), cpucom_get_reply_ctx((int)param_1));
-  if (bVar3) {
-    tx_buf = (uint8_t *)cpucom_get_tx_buf((int)param_1);
-    dst = (uint8_t *)param_2;
+  bval3 = set_pointer_and_clear_flag(self->lock_obj, self->reply_ctx);
+  if (bval3) {
+    tx_buf = (uint8_t *)cpucom_get_tx_buf(self);
+    dst = (uint8_t *)arg2;
     /* Copy 5-byte status buffer from TX buf to destination */
     for (j = 0; j < DAT_105a78c1/*ROM*/; j++) {
       dst[j] = tx_buf[j];
     }
-    delete_signal_semaphore(cpucom_get_lock_obj((int)param_1));
+    delete_signal_semaphore(self->lock_obj);
   }
 }
 

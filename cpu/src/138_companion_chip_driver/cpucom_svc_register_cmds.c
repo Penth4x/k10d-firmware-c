@@ -9,15 +9,15 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cpucom_svc_register_cmds(void *param_1)
+void cpucom_svc_register_cmds(void *raw_self)
 
 {
   int i;
   
-  init_object_with_buffer(param_1);
+  init_object_with_buffer(raw_self);
   /* Register all 9 CPUCOM service commands (0x60..0x68) from ROM table 0x105a730e */
   for (i = 0; i < 9; i++) {
-    cpucom_register_cmd(param_1, (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
+    cpucom_register_cmd(raw_self, (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
   }
   return;
 }

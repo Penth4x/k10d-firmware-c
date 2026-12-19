@@ -5,16 +5,16 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fw_cpucom_rx_ring_init(void *param_1)
+void fw_cpucom_rx_ring_init(void *raw_self)
 
 {
   uint8_t *buf;
   uint32_t *words;
   int i;
 
-  if ((param_1 != 0) || (param_1 = (void *)heap_alloc((void *)0x24), param_1 != 0)) {
-    buf = (uint8_t *)(uintptr_t)param_1;
-    words = (uint32_t *)((uintptr_t)param_1 + 0x14);
+  if ((raw_self != 0) || (raw_self = (void *)heap_alloc((void *)0x24), raw_self != 0)) {
+    buf = (uint8_t *)(uintptr_t)raw_self;
+    words = (uint32_t *)((uintptr_t)raw_self + 0x14);
     words[0] = 0;
     words[1] = 0;
     words[2] = 0;

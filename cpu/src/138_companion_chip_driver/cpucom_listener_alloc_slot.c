@@ -3,7 +3,7 @@
  * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
  *   Registers a listener in the first free slot of the listeners[9][4] array at offset +0x54.
- *   param_2 is the channel index (must be < 9), param_3 is the listener pointer to store.
+ *   arg2 is the channel index (must be < 9), arg3 is the listener pointer to store.
  *   Returns 1 on success, 0 if no free slot or invalid channel.
  * @end */
 #include "frv_intrinsics.h"
@@ -11,16 +11,17 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint32_t cpucom_listener_alloc_slot(void *param_1,int param_2,uint32_t param_3)
+uint32_t cpucom_listener_alloc_slot(void *raw_self,int arg2,uint32_t arg3)
 
 {
+  CpucomSvcChannel *self = (CpucomSvcChannel *)(void *)raw_self;
   int slot;
   
-  if (param_2 < 9) {
+  if (arg2 < 9) {
     /* Find first free listener slot for this channel */
     for (slot = 0; slot < 4; slot++) {
-      if (cpucom_get_listener((int)param_1, param_2, slot) == (int *)0x0) {
-        cpucom_set_listener((int)param_1, param_2, slot, (int *)param_3);
+      if (self->listeners[arg2][slot] == (int *)0x0) {
+        self->listeners[arg2][slot] = (int *)arg3;
         return 1;
       }
     }

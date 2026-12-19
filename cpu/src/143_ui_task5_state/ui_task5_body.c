@@ -8,16 +8,17 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void ui_task5_body(int param_1)
+void ui_task5_body(int raw_self)
 
 {
+  CpucomIrq15Task *self = (CpucomIrq15Task *)(void *)raw_self;
   do {
     while( true ) {
-      eventflag_wai_flg(cpucom_irq15_get_wake_flg(param_1), 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(cpucom_irq15_get_wake_flg(param_1), 1);
-      if (cpucom_status_get_dirty((int)(uintptr_t)cpucom_irq15_get_status_ctx(param_1)) == '\0') break;
-      cpucom_ctx_resubmit((int *)cpucom_irq15_get_status_ctx(param_1), (char *)cpucom_irq15_get_cb_subobj(param_1));
+      eventflag_wai_flg(self->wake_flg, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(self->wake_flg, 1);
+      if (((CpucomStatusCtx *)self->status_ctx)->dirty_flag == '\0') break;
+      cpucom_ctx_resubmit((int *)self->status_ctx, (char *)&self->cb_vtable);
     }
-    cpucom_repost_request(cpucom_irq15_get_transport(param_1), cpucom_irq15_get_idle_req(param_1));
+    cpucom_repost_request(self->transport, self->idle_req);
   } while( true );
 }

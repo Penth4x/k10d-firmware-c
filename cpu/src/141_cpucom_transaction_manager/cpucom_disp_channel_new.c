@@ -10,21 +10,21 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint32_t * cpucom_disp_channel_new(uint32_t *param_1)
+uint32_t * cpucom_disp_channel_new(uint32_t *raw_self)
 
 {
   int slot;
   
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x58), param_1 != (uint32_t *)0x0)) {
-    allocate_cpucom_transaction_context(param_1, 1, 0x3d);
-    *param_1 = 0x105a7a9c/*ROM*/;
-    param_1[1] = 0x105a7b2c/*ROM*/;
+  if ((raw_self != (uint32_t *)0x0) ||
+     (raw_self = (uint32_t *)heap_alloc((void *)0x58), raw_self != (uint32_t *)0x0)) {
+    allocate_cpucom_transaction_context(raw_self, 1, 0x3d);
+    *raw_self = 0x105a7a9c/*ROM*/;
+    raw_self[1] = 0x105a7b2c/*ROM*/;
     /* Zero the 4 listener slots at +0x48..+0x57 */
     for (slot = 0; slot < 4; slot++) {
-      cpucom_disp_set_listener((int)param_1, slot, (int *)0x0);
+      ((CpucomDispChannel *)raw_self)->listeners[slot] = (int *)0x0;
     }
   }
-  return param_1;
+  return raw_self;
 }
 

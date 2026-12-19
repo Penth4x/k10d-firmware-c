@@ -6,12 +6,13 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint32_t cpucom_irq15_task_register_irq(void *param_1)
+uint32_t cpucom_irq15_task_register_irq(void *raw_self)
 
 {
-  int o = (int)(uintptr_t)param_1;
-  uintptr_t subobj = (uintptr_t)cpucom_irq15_get_irq_drv(o) + 4;
+  CpucomIrq15Task *self = (CpucomIrq15Task *)(void *)raw_self;
+
+  uintptr_t subobj = (uintptr_t)self->irq_drv + 4;
   const vtbl_entry *vt = *(const vtbl_entry *const *)subobj;
-  vt[3].fn((int)subobj + (int)vt[3].adj, (int)(uintptr_t)cpucom_irq15_get_irq_listener(o), 0);
+  vt[3].fn((int)subobj + (int)vt[3].adj, (int)(uintptr_t)self->irq_listener, 0);
   return 1;
 }

@@ -7,13 +7,14 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_timeout_notify_listener(void *param_1, uint32_t event, uint32_t param_3)
+void cpucom_timeout_notify_listener(void *raw_self, uint32_t event, uint32_t arg3)
 
 {
-  int o = (int)(uintptr_t)param_1;
-  int *listener = cpucom_timeout_get_listener(o);
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
+
+  int *listener = self->listener;
   if (listener != (int *)0x0) {
     const vtbl_entry *vt = (const vtbl_entry *)(*listener);
-    vt[3].fn((int)listener + (int)vt[3].adj, event, param_3);
+    vt[3].fn((int)listener + (int)vt[3].adj, event, arg3);
   }
 }

@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-void cpucom_timeout_set_armed(uint8_t *obj, uint8_t value)
+void cpucom_timeout_set_armed(uint8_t *raw_self, uint8_t value)
 
 {
-  obj[0x29] = value;
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
+  self->armed = value;
 }

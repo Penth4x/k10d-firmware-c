@@ -6,9 +6,9 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint8_t cpucom_timeout_is_expired(uint8_t *reg_base)
+uint8_t cpucom_timeout_is_expired(uint8_t *raw_self)
 
 {
-  /* Zero-extended byte load at reg_base + 0x28 (delay-slot ldub @(r13,r4),r4) */
-  return reg_base[0x28];
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
+  return self->expired;
 }

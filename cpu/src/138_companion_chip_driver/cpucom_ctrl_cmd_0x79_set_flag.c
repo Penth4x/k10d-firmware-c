@@ -11,26 +11,27 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint8_t cpucom_ctrl_cmd_0x79_set_flag(int *param_1,void *param_2)
+uint8_t cpucom_ctrl_cmd_0x79_set_flag(int *raw_self,void *arg2)
 
 {
-  bool bVar3;
+  CpucomSvcChannel *self = (CpucomSvcChannel *)(void *)raw_self;
+  bool bval3;
   void *tx_msg;
   uint32_t ret;
   
-  bVar3 = set_pointer_and_clear_flag(cpucom_get_lock_obj((int)param_1), param_2);
-  if (bVar3) {
-    tx_msg = cpucom_get_tx_msg((int)param_1);
+  bval3 = set_pointer_and_clear_flag(self->lock_obj, arg2);
+  if (bval3) {
+    tx_msg = self->tx_msg;
     cpucom_msg_set_cmd(tx_msg, uRam105a71ea);
     cpucom_resp_set_insize(tx_msg, (uint)bRam105a71eb);
-    set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf((int)param_1));
-    set_object_field_at_offset_0x14(tx_msg, param_2);
+    set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf((CpucomSvcChannel *)(void *)raw_self));
+    set_object_field_at_offset_0x14(tx_msg, arg2);
     write_word_at_offset_16(tx_msg, 0x104000a);
-    ret = get_registered_reply_code(param_1, (uint32_t)tx_msg);
-    cpucom_set_flag((int)param_1, (uint8_t)ret);
-    if (cpucom_get_flag((int)param_1) == '\0') {
-      delete_signal_semaphore(cpucom_get_lock_obj((int)param_1));
+    ret = get_registered_reply_code(raw_self, (uint32_t)tx_msg);
+    self->flag = ret;
+    if (self->flag == '\0') {
+      delete_signal_semaphore(self->lock_obj);
     }
   }
-  return cpucom_get_flag((int)param_1);
+  return self->flag;
 }

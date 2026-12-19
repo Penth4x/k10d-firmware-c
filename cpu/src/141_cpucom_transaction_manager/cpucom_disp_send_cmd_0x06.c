@@ -9,11 +9,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t cpucom_disp_send_cmd_0x06(int *param_1,void *param_2,void *param_3)
+uint32_t cpucom_disp_send_cmd_0x06(int *raw_self,void *arg2,void *arg3)
 
 {
-  uint32_t uVar1;
+  uint32_t uval1;
   
-  uVar1 = cpucom_send_transaction(param_1,(int)param_2,2,param_3,0);
-  return uVar1;
+  uval1 = cpucom_send_transaction(raw_self,(int)arg2,2,arg3,0);
+  return uval1;
 }

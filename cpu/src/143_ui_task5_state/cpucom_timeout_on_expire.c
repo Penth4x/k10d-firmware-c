@@ -8,12 +8,12 @@
 
 /* WARNING: Struct "cls_105a7df8": ignoring multiple overlapping fields */
 
-void cpucom_timeout_on_expire(cls_105a7df8 *param_1)
+void cpucom_timeout_on_expire(cls_105a7df8 *raw_self)
 
 {
-  int obj = (int)(uintptr_t)param_1;
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
 
-  cpucom_timeout_write_expired(obj, 1);
+  self->expired = 1;
   /* B-3v: original loads r5=0x40002 (the forwarded event) before this call (asm 0x10466f7c). */
-  cpucom_timeout_notify_listener(param_1, 0x40002, 0);
+  cpucom_timeout_notify_listener(raw_self, 0x40002, 0);
 }

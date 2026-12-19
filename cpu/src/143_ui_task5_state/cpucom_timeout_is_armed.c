@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint8_t cpucom_timeout_is_armed(void *param_1)
+uint8_t cpucom_timeout_is_armed(void *raw_self)
 
 {
-  return cpucom_timeout_read_armed((int)(uintptr_t)param_1);
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)raw_self;
+  return self->armed;
 }

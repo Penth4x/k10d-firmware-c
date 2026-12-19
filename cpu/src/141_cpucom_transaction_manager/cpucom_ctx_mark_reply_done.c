@@ -10,10 +10,11 @@
 #include "funcs.h"
 #include "cpucom_channel.h"
 
-uint32_t cpucom_ctx_mark_reply_done(int param_1)
+uint32_t cpucom_ctx_mark_reply_done(int raw_self)
 
 {
-  set_flg_obj(cpucom_get_event_flg(param_1), 0x2);
+  CpucomStatusCtx *self = (CpucomStatusCtx *)(void *)raw_self;
+  set_flg_obj(self->event_flg, 0x2);
   return 0;
 }
 

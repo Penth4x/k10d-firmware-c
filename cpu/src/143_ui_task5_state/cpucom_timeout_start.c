@@ -9,10 +9,10 @@
 void cpucom_timeout_start(void *obj, int optional_value)
 
 {
-    int o = (int)(uintptr_t)obj;
+  CpucomPollTimeout *self = (CpucomPollTimeout *)(void *)obj;
     cpucom_timeout_clear_expired(obj);
     if (optional_value != -1) {
-        cpucom_timeout_write_armed(o, 1);
-        check_heap_alloc_success((int *)cpucom_timeout_get_timer_obj(o), optional_value);
+        self->armed = 1;
+        check_heap_alloc_success((int *)self->timer_obj, optional_value);
     }
 }
