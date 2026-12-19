@@ -14,14 +14,14 @@ uint32_t extract_three_values_from_object(int param_1,int *param_2)
   cls_105a6ef4 acStack_28 [8];
   
   get_or_init_heap_block();
-  cls_105a6ef4_new(acStack_28);
+  cpucom_strobe_info_new(acStack_28);
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),acStack_28);
-  iVar1 = extract_field_from_struct_104604e8(acStack_28,0);
+  iVar1 = cpucom_strobe_info_get_field(acStack_28,0);
   *param_2 = iVar1;
-  iVar1 = extract_field_from_struct_104604e8(acStack_28,5);
+  iVar1 = cpucom_strobe_info_get_field(acStack_28,5);
   param_2[1] = iVar1;
-  iVar1 = extract_field_from_struct_104604e8(acStack_28,8);
+  iVar1 = cpucom_strobe_info_get_field(acStack_28,8);
   param_2[2] = iVar1;
-  cls_105a6ef4_delete(acStack_28,2);
+  cpucom_strobe_info_delete(acStack_28,2);
   return 3;
 }

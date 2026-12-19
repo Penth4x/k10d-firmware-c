@@ -86,25 +86,25 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
   case 0:
     set_struct_field_at_offset_4(param_3,3);
     p_f84 = &aiStack_88;
-    cls_105a6f84_new(p_f84);
+    cpucom_pkt_n_new(p_f84);
     cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),p_f84);
-    uVar12 = invoke_virtual_slot_two_104609e4(p_f84);
+    uVar12 = cpucom_pkt_n_get_word2(p_f84);
     write_word_to_struct_array(param_3,uVar12,0);
-    uVar12 = invoke_virtual_slot_two_10460a3e(p_f84);
+    uVar12 = cpucom_pkt_n_get_byte6(p_f84);
     write_word_to_struct_array(param_3,uVar12,1);
-    uVar12 = invoke_virtual_slot_two_10460a5c(p_f84);
+    uVar12 = cpucom_pkt_n_get_byte7(p_f84);
     iVar6 = 2;
     goto LAB_1042c27a;
   case 1:
     set_struct_field_at_offset_4(param_3,1);
     p_f84 = &aiStack_7c;
-    cls_105a6f84_new(p_f84);
+    cpucom_pkt_n_new(p_f84);
     cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),p_f84);
-    uVar12 = invoke_virtual_slot_two_104609c8(p_f84);
+    uVar12 = cpucom_pkt_n_get_u32_0(p_f84);
     iVar6 = 0;
 LAB_1042c27a:
     write_word_to_struct_array(param_3,uVar12,iVar6);
-    cls_105a6f84_delete(p_f84,2);
+    cpucom_pkt_n_delete(p_f84,2);
     iStack_100 = 0;
     break;
   case 2:
@@ -166,11 +166,11 @@ LAB_1042c27a:
     break;
   case 6:
     set_struct_field_at_offset_4(param_3,1);
-    cls_105a6f3c_new(&auStack_4c);
+    cpucom_temp_pkt_new(&auStack_4c);
     cpucom_status_get_pkt_s((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),&auStack_4c);
-    iVar6 = read_byte_at_offset_10460694(&auStack_4c,0);
+    iVar6 = cpucom_temp_pkt_get_field(&auStack_4c,0);
     write_word_to_struct_array(param_3,iVar6,0);
-    cls_105a6f3c_delete(&auStack_4c,2);
+    cpucom_temp_pkt_delete(&auStack_4c,2);
     iStack_100 = 0;
     break;
   case 7:

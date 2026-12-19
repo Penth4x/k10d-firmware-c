@@ -31,7 +31,7 @@ void dispatch_event_with_two_objects_104f1d3a(int param_1,uint param_2,int param
   puVar3 = (uint32_t *)auStack_60;
   cpucom_ae_info_new((CpucomAeInfo *)(acStack_3c));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_3c);
-  cls_105a6ef4_new(acStack_28);
+  cpucom_strobe_info_new(acStack_28);
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_28);
   uVar1 = get_or_init_heap_block();
   uVar2 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_3c),0);
@@ -40,7 +40,7 @@ void dispatch_event_with_two_objects_104f1d3a(int param_1,uint param_2,int param
   puVar3[2] = (uintptr_t)(acStack_28);
   validate_and_lookup_pair(uVar1,uVar2 & 0xff,param_2,param_3,(uint16_t *)*puVar3,(uint16_t *)puVar3[1],
                (int *)puVar3[2]);
-  cls_105a6ef4_delete(acStack_28,2);
+  cpucom_strobe_info_delete(acStack_28,2);
   cpucom_ae_info_delete((CpucomAeInfo *)(acStack_3c),2);
   return;
 }

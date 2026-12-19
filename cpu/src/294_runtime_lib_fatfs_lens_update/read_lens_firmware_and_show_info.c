@@ -143,18 +143,18 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
         iVar4 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(iVar12),param_1 + 0x13,0x18);
         if (iVar4 != 0) {
           twai_flg_obj(param_1 + 0x1c,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
-          cls_105a70ec_new(&_cfg_8c.cStack_18);
+          cpucom_pkt_z_new(&_cfg_8c.cStack_18);
           cpucom_status_get_pkt_z((CpucomStatusChannel *)(uintptr_t)(iVar12),&_cfg_8c.cStack_18);
           *(uint16_t *)((int)param_1 + 0x5a) = 0;
-          uVar6 = read_pair_from_buffer(&_cfg_8c.cStack_18,3);
+          uVar6 = cpucom_pkt_z_get_field(&_cfg_8c.cStack_18,3);
           *(short *)(param_1 + 0x17) = (short)uVar6;
-          uVar6 = read_pair_from_buffer(&_cfg_8c.cStack_18,0);
+          uVar6 = cpucom_pkt_z_get_field(&_cfg_8c.cStack_18,0);
           *(char *)((int)param_1 + 0x5e) = (char)((uint)uVar6 >> 8);
-          uVar6 = read_pair_from_buffer(&_cfg_8c.cStack_18,0);
+          uVar6 = cpucom_pkt_z_get_field(&_cfg_8c.cStack_18,0);
           *(char *)((int)param_1 + 0x5f) = (char)uVar6;
-          uVar6 = read_pair_from_buffer(&_cfg_8c.cStack_18,1);
+          uVar6 = cpucom_pkt_z_get_field(&_cfg_8c.cStack_18,1);
           *(char *)(param_1 + 0x18) = (char)((uint)uVar6 >> 8);
-          uVar6 = read_pair_from_buffer(&_cfg_8c.cStack_18,1);
+          uVar6 = cpucom_pkt_z_get_field(&_cfg_8c.cStack_18,1);
           *(char *)((int)param_1 + 0x61) = (char)uVar6;
           puVar13 = (uint16_t *)param_1[0x15];
           *(uint16_t *)(param_1 + 0x19) = *puVar13;
@@ -164,7 +164,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
           *(uint8_t *)((int)param_1 + 0x6a) = *(uint8_t *)(puVar13 + 9);
           *(uint8_t *)((int)param_1 + 0x6b) = *(uint8_t *)((int)puVar13 + 0x13);
           frame_.uStack_11c = 1;
-          cls_105a70ec_delete(&_cfg_8c.cStack_18,2);
+          cpucom_pkt_z_delete(&_cfg_8c.cStack_18,2);
         }
       }
       cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(_cfg_8c.acStack_64), 2);

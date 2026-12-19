@@ -5,7 +5,7 @@
  *   Constructs a string object from a pointer, checks if its length is 30, and returns true
  *   if it is.
  * summary:
- *   The function allocates a temporary object on the stack using cls_105a705c_new. It
+ *   The function allocates a temporary object on the stack using cpucom_button_status_new. It
  *   initializes this object with a value from param_1+8 via cpucom_status_get_pkt_a. It
  *   then calls an unknown function at 0x10460cd4 with the object and the constant 0x1e (30)
  *   to retrieve a value, likely a length or comparison result. Finally, it cleans up the
@@ -22,11 +22,11 @@ bool check_string_length_equals_30(int param_1)
   int iVar1;
   cls_105a705c acStack_18 [4];
   
-  cls_105a705c_new(acStack_18);
+  cpucom_button_status_new(acStack_18);
   cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  iVar1 = FUN_10460cd4((int)(acStack_18), (int)(0x1e));
+  iVar1 = cpucom_button_status_has_field((int)(acStack_18), (int)(0x1e));
   empty_stub_function_103b76f0(0);
   empty_noop_stub_103b76f2(0);
-  cls_105a705c_delete(acStack_18,2);
+  cpucom_button_status_delete(acStack_18,2);
   return iVar1 == 0;
 }

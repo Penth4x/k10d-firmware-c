@@ -31,21 +31,21 @@ uint32_t dispatch_event_to_object_slots(cls_105b6d94 *param_1,int param_2,uint32
     }
   }
   else if (param_2 == 0xa0014) {
-    cls_105a7014_new(&cStack_14);
+    cpucom_pkt_x_new(&cStack_14);
     cpucom_status_get_pkt_x((CpucomStatusChannel *)(uintptr_t)((int)param_1->field_0x20),&cStack_14);
-    uVar2 = FUN_10460bb2((int)(&cStack_14),0);
+    uVar2 = cpucom_pkt_x_get_field((int)(&cStack_14),0);
     param_1->field_0x3c = uVar2;
-    uVar2 = FUN_10460bb2((int)(&cStack_14),2);
+    uVar2 = cpucom_pkt_x_get_field((int)(&cStack_14),2);
     param_1->field_0x40 = uVar2;
-    uVar2 = FUN_10460bb2((int)(&cStack_14),1);
+    uVar2 = cpucom_pkt_x_get_field((int)(&cStack_14),1);
     param_1->field_0x44 = uVar2;
-    uVar2 = FUN_10460bb2((int)(&cStack_14),3);
+    uVar2 = cpucom_pkt_x_get_field((int)(&cStack_14),3);
     param_1->field_0x48 = uVar2;
     piVar1 = (int *)(param_1->field_0x30);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0004,0);
     }
-    cls_105a7014_delete(&cStack_14,2);
+    cpucom_pkt_x_delete(&cStack_14,2);
   }
   return 1;
 }

@@ -6,7 +6,7 @@
  * summary:
  *   Creates a temporary object on the stack, passes a pointer from param_1+8 to
  *   cpucom_status_get_pkt_s, then calls virtual slot 2
- *   (read_byte_at_offset_10460694) with argument 0. If the result is greater than 0x7f, it
+ *   (cpucom_temp_pkt_get_field) with argument 0. If the result is greater than 0x7f, it
  *   subtracts 0x100 to wrap it into the negative signed byte range. The temporary object is
  *   then deleted before returning the clamped value.
  * @end */
@@ -21,12 +21,12 @@ int clamp_value_to_signed_byte(int param_1)
   int iVar1;
   cls_105a6f3c cStack_10;
   
-  cls_105a6f3c_new(&cStack_10);
+  cpucom_temp_pkt_new(&cStack_10);
   cpucom_status_get_pkt_s((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  iVar1 = read_byte_at_offset_10460694(&cStack_10,0);
+  iVar1 = cpucom_temp_pkt_get_field(&cStack_10,0);
   if (0x7f < iVar1) {
     iVar1 = iVar1 + -0x100;
   }
-  cls_105a6f3c_delete(&cStack_10,2);
+  cpucom_temp_pkt_delete(&cStack_10,2);
   return iVar1;
 }

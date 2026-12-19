@@ -96,16 +96,16 @@ LAB_10429ebe:
   case 2:
     set_struct_field_at_offset_4(param_3,0x1b);
     puVar5 = &frame_.obj_58;
-    cls_105a6ef4_new(puVar5);
+    cpucom_strobe_info_new(puVar5);
     cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),puVar5);
     uVar6 = 0;
     iVar3 = 8;
     do {
-      bVar8 = read_byte_and_mask_1046059c(&frame_.obj_58,uVar6 & 0xff,0xff);
+      bVar8 = cpucom_strobe_info_mask_byte(&frame_.obj_58,uVar6 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6);
-      bVar8 = read_byte_and_mask_1046059c(&frame_.obj_58,uVar6 + 1 & 0xff,0xff);
+      bVar8 = cpucom_strobe_info_mask_byte(&frame_.obj_58,uVar6 + 1 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 1);
-      bVar8 = read_byte_and_mask_1046059c(&frame_.obj_58,uVar6 + 2 & 0xff,0xff);
+      bVar8 = cpucom_strobe_info_mask_byte(&frame_.obj_58,uVar6 + 2 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 2);
       iVar3 = iVar3 + -1;
       uVar6 = uVar6 + 3;
@@ -114,22 +114,22 @@ LAB_10429ebe:
   case 3:
     set_struct_field_at_offset_4(param_3,0x1b);
     puVar5 = &frame_.obj_38;
-    cls_105a6ef4_new(puVar5);
+    cpucom_strobe_info_new(puVar5);
     call_virtual_slot_and_forward_result_1046341e((int *)(*(uint32_t *)(param_1 + 0x10)),(int *)(puVar5));
     uVar6 = 0;
     iVar3 = 8;
     do {
-      bVar8 = read_byte_and_mask_1046059c(&frame_.obj_38,uVar6 & 0xff,0xff);
+      bVar8 = cpucom_strobe_info_mask_byte(&frame_.obj_38,uVar6 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6);
-      bVar8 = read_byte_and_mask_1046059c(&frame_.obj_38,uVar6 + 1 & 0xff,0xff);
+      bVar8 = cpucom_strobe_info_mask_byte(&frame_.obj_38,uVar6 + 1 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 1);
-      bVar8 = read_byte_and_mask_1046059c(&frame_.obj_38,uVar6 + 2 & 0xff,0xff);
+      bVar8 = cpucom_strobe_info_mask_byte(&frame_.obj_38,uVar6 + 2 & 0xff,0xff);
       write_word_to_struct_array(param_3,(uint)bVar8,uVar6 + 2);
       iVar3 = iVar3 + -1;
       uVar6 = uVar6 + 3;
     } while (-1 < iVar3);
 LAB_1042a008:
-    cls_105a6ef4_delete(puVar5,2);
+    cpucom_strobe_info_delete(puVar5,2);
     return 0;
   case 4:
     set_struct_field_at_offset_4(param_3,1);
@@ -155,13 +155,13 @@ LAB_1042a008:
     iVar3 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),(char *)(param_1 + 8),0x18);
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x18),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
-      cls_105a70ec_new(&frame_.obj_18);
+      cpucom_pkt_z_new(&frame_.obj_18);
       cpucom_status_get_pkt_z((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),&frame_.obj_18);
-      uVar7 = read_pair_from_buffer(&frame_.obj_18,2);
+      uVar7 = cpucom_pkt_z_get_field(&frame_.obj_18,2);
       write_word_to_struct_array(param_3,uVar7,0);
-      uVar7 = read_pair_from_buffer(&frame_.obj_18,3);
+      uVar7 = cpucom_pkt_z_get_field(&frame_.obj_18,3);
       write_word_to_struct_array(param_3,uVar7,1);
-      cls_105a70ec_delete(&frame_.obj_18,2);
+      cpucom_pkt_z_delete(&frame_.obj_18,2);
       return 0;
     }
     return 0x82;

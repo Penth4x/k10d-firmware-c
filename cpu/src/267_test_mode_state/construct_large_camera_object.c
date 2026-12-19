@@ -39,14 +39,14 @@ cls_105a6d8c * construct_large_camera_object(cls_105a6d8c *cam_obj)
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(cam_obj));
     cpucom_ae_info_new((CpucomAeInfo *)((cls_105a6abc *)(cam_obj + 7)));
     cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)((cls_105a6cfc *)(cam_obj + 0xc)));
-    cls_105a6ef4_new((cls_105a6ef4 *)(cam_obj + 0x1f));
-    cls_105a6f3c_new((cls_105a6f3c *)(cam_obj + 0x27));
-    cls_105a6f84_new((cls_105a6f84 *)(cam_obj + 0x29));
+    cpucom_strobe_info_new((cls_105a6ef4 *)(cam_obj + 0x1f));
+    cpucom_temp_pkt_new((cls_105a6f3c *)(cam_obj + 0x27));
+    cpucom_pkt_n_new((cls_105a6f84 *)(cam_obj + 0x29));
     cpucom_ae_ram_dump_new((CpucomAeRamDump *)(uintptr_t)((cls_105a6d44 *)(cam_obj + 0x2c)));
     cpucom_strobe_pre_ach_new((CpucomStrobePreAch *)(uintptr_t)((cls_105a6dd4 *)(cam_obj + 0x31)));
     cpucom_strobe_pre_bch_new((CpucomStrobePreBch *)(uintptr_t)((cls_105a6e1c *)(cam_obj + 0x36)));
     cpucom_af_info_new((CpucomAfInfo *)((cls_105a6b04 *)(cam_obj + 0x3b)));
-    cls_105a705c_new((cls_105a705c *)(cam_obj + 0x3f));
+    cpucom_button_status_new((cls_105a705c *)(cam_obj + 0x3f));
     cpucom_release_count_new((CpucomReleaseCount *)(uintptr_t)((cls_105a6e64 *)(cam_obj + 0x43)));
     cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)(cam_obj + 0x45)));
     cpucom_eeprom_dump_pkt_new((CpucomEepromDumpPkt *)((cls_105a6c24 *)(cam_obj + 0x47)));
@@ -64,7 +64,7 @@ cls_105a6d8c * construct_large_camera_object(cls_105a6d8c *cam_obj)
                                          sp_flags[0xb], sp_flags[0xf]);
 
     cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)((cls_105a5d5c *)(cam_obj + 300)));
-    cls_105a70a4_new((cls_105a70a4 *)(cam_obj + 0x12f));
+    cpucom_sr_status_new((cls_105a70a4 *)(cam_obj + 0x12f));
 
     cam_obj[0x131].field_0x0 = 0;
     cam_obj[0x132].field_0x0 = 0;

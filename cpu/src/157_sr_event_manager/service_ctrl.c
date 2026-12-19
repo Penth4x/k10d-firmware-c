@@ -585,10 +585,10 @@ uint32_t eeprom_svc_size_code_to_bytes(ServiceCtrl *self)
   uint32_t size_code;
   cls_105a6f84 eeprom_cfg;
 
-  cls_105a6f84_new(&eeprom_cfg);
+  cpucom_pkt_n_new(&eeprom_cfg);
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg),&eeprom_cfg);
-  size_code = invoke_virtual_slot_two_10460a5c((void *)&eeprom_cfg);
-  cls_105a6f84_delete(&eeprom_cfg,2);
+  size_code = cpucom_pkt_n_get_byte7((void *)&eeprom_cfg);
+  cpucom_pkt_n_delete(&eeprom_cfg,2);
 
   switch(size_code) {
     case 1:  return 0x80;

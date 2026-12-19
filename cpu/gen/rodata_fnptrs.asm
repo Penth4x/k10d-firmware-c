@@ -8656,109 +8656,109 @@
 	.SECTION	FP_105a6ef0, CONST, LOCATE=0x105a6ef0
 	.DATA.L	_cpucom_status_at_pkt_copy_in
 	.SECTION	FP_105a6f10, CONST, LOCATE=0x105a6f10
-	.DATA.L	_FUN_10460538
+	.DATA.L	_cpucom_strobe_info_has_field
 	.SECTION	FP_105a6f18, CONST, LOCATE=0x105a6f18
-	.DATA.L	_FUN_1046058a
+	.DATA.L	_cpucom_strobe_info_copy_out
 	.SECTION	FP_105a6f20, CONST, LOCATE=0x105a6f20
-	.DATA.L	_FUN_10460598
+	.DATA.L	_cpucom_strobe_info_data_ptr
 	.SECTION	FP_105a6f28, CONST, LOCATE=0x105a6f28
-	.DATA.L	_read_byte_and_mask_1046059c
+	.DATA.L	_cpucom_strobe_info_mask_byte
 	.SECTION	FP_105a6f30, CONST, LOCATE=0x105a6f30
-	.DATA.L	_FUN_104605a8
+	.DATA.L	_cpucom_strobe_info_test_bits
 	.SECTION	FP_105a6f38, CONST, LOCATE=0x105a6f38
-	.DATA.L	_FUN_104605b8
+	.DATA.L	_cpucom_strobe_info_copy_in
 	.SECTION	FP_105a6f58, CONST, LOCATE=0x105a6f58
-	.DATA.L	_FUN_1046069e
+	.DATA.L	_cpucom_temp_pkt_has_field
 	.SECTION	FP_105a6f60, CONST, LOCATE=0x105a6f60
-	.DATA.L	_FUN_104606ae
+	.DATA.L	_cpucom_temp_pkt_copy_out
 	.SECTION	FP_105a6f68, CONST, LOCATE=0x105a6f68
-	.DATA.L	_FUN_104606b6
+	.DATA.L	_cpucom_temp_pkt_data_ptr
 	.SECTION	FP_105a6f70, CONST, LOCATE=0x105a6f70
-	.DATA.L	_FUN_104606ba
+	.DATA.L	_cpucom_temp_pkt_mask_byte
 	.SECTION	FP_105a6f78, CONST, LOCATE=0x105a6f78
-	.DATA.L	_FUN_104606c6
+	.DATA.L	_cpucom_temp_pkt_test_bits
 	.SECTION	FP_105a6f80, CONST, LOCATE=0x105a6f80
-	.DATA.L	_FUN_104606d6
+	.DATA.L	_cpucom_temp_pkt_copy_in
 	.SECTION	FP_105a6fa0, CONST, LOCATE=0x105a6fa0
-	.DATA.L	_FUN_1046080c
+	.DATA.L	_cpucom_pkt_n_has_field
 	.SECTION	FP_105a6fa8, CONST, LOCATE=0x105a6fa8
-	.DATA.L	_FUN_104608d8
+	.DATA.L	_cpucom_pkt_n_copy_out
 	.SECTION	FP_105a6fb0, CONST, LOCATE=0x105a6fb0
-	.DATA.L	_FUN_104608e6
+	.DATA.L	_cpucom_pkt_n_data_ptr
 	.SECTION	FP_105a6fb8, CONST, LOCATE=0x105a6fb8
-	.DATA.L	_FUN_104608ea
+	.DATA.L	_cpucom_pkt_n_mask_byte
 	.SECTION	FP_105a6fc0, CONST, LOCATE=0x105a6fc0
-	.DATA.L	_FUN_104608f6
+	.DATA.L	_cpucom_pkt_n_test_bits
 	.SECTION	FP_105a6fc8, CONST, LOCATE=0x105a6fc8
-	.DATA.L	_FUN_10460906
+	.DATA.L	_cpucom_pkt_n_copy_in
 	.SECTION	FP_105a6fe0, CONST, LOCATE=0x105a6fe0
-	.DATA.L	_FUN_10460aea
+	.DATA.L	_cpucom_pkt_u_get_field
 	.SECTION	FP_105a6fe8, CONST, LOCATE=0x105a6fe8
-	.DATA.L	_FUN_10460af2
+	.DATA.L	_cpucom_pkt_u_has_field
 	.SECTION	FP_105a6ff0, CONST, LOCATE=0x105a6ff0
-	.DATA.L	_FUN_10460b02
+	.DATA.L	_cpucom_pkt_u_copy_out
 	.SECTION	FP_105a6ff8, CONST, LOCATE=0x105a6ff8
-	.DATA.L	_FUN_10460b0a
+	.DATA.L	_cpucom_pkt_u_data_ptr
 	.SECTION	FP_105a7000, CONST, LOCATE=0x105a7000
-	.DATA.L	_FUN_10460b0e
+	.DATA.L	_cpucom_pkt_u_mask_byte
 	.SECTION	FP_105a7008, CONST, LOCATE=0x105a7008
-	.DATA.L	_FUN_10460b1a
+	.DATA.L	_cpucom_pkt_u_test_bits
 	.SECTION	FP_105a7010, CONST, LOCATE=0x105a7010
-	.DATA.L	_FUN_10460b2a
+	.DATA.L	_cpucom_pkt_u_copy_in
 	.SECTION	FP_105a7028, CONST, LOCATE=0x105a7028
-	.DATA.L	_FUN_10460bb2
+	.DATA.L	_cpucom_pkt_x_get_field
 	.SECTION	FP_105a7030, CONST, LOCATE=0x105a7030
-	.DATA.L	_FUN_10460bd0
+	.DATA.L	_cpucom_pkt_x_has_field
 	.SECTION	FP_105a7038, CONST, LOCATE=0x105a7038
-	.DATA.L	_FUN_10460bee
+	.DATA.L	_cpucom_pkt_x_copy_out
 	.SECTION	FP_105a7040, CONST, LOCATE=0x105a7040
-	.DATA.L	_FUN_10460bfc
+	.DATA.L	_cpucom_pkt_x_data_ptr
 	.SECTION	FP_105a7048, CONST, LOCATE=0x105a7048
-	.DATA.L	_FUN_10460c00
+	.DATA.L	_cpucom_pkt_x_mask_byte
 	.SECTION	FP_105a7050, CONST, LOCATE=0x105a7050
-	.DATA.L	_FUN_10460c0c
+	.DATA.L	_cpucom_pkt_x_test_bits
 	.SECTION	FP_105a7058, CONST, LOCATE=0x105a7058
-	.DATA.L	_FUN_10460c1c
+	.DATA.L	_cpucom_pkt_x_copy_in
 	.SECTION	FP_105a7070, CONST, LOCATE=0x105a7070
-	.DATA.L	_FUN_10460cb6
+	.DATA.L	_cpucom_button_status_get_field
 	.SECTION	FP_105a7078, CONST, LOCATE=0x105a7078
-	.DATA.L	_FUN_10460cd4
+	.DATA.L	_cpucom_button_status_has_field
 	.SECTION	FP_105a7080, CONST, LOCATE=0x105a7080
-	.DATA.L	_FUN_10460cf2
+	.DATA.L	_cpucom_button_status_copy_out
 	.SECTION	FP_105a7088, CONST, LOCATE=0x105a7088
-	.DATA.L	_FUN_10460d00
+	.DATA.L	_cpucom_button_status_data_ptr
 	.SECTION	FP_105a7090, CONST, LOCATE=0x105a7090
-	.DATA.L	_FUN_10460d04
+	.DATA.L	_cpucom_button_status_mask_byte
 	.SECTION	FP_105a7098, CONST, LOCATE=0x105a7098
-	.DATA.L	_FUN_10460d10
+	.DATA.L	_cpucom_button_status_test_bits
 	.SECTION	FP_105a70a0, CONST, LOCATE=0x105a70a0
-	.DATA.L	_FUN_10460d20
+	.DATA.L	_cpucom_button_status_copy_in
 	.SECTION	FP_105a70b8, CONST, LOCATE=0x105a70b8
-	.DATA.L	_FUN_10460daa
+	.DATA.L	_cpucom_sr_status_get_field
 	.SECTION	FP_105a70c0, CONST, LOCATE=0x105a70c0
-	.DATA.L	_FUN_10460dc2
+	.DATA.L	_cpucom_sr_status_has_field
 	.SECTION	FP_105a70c8, CONST, LOCATE=0x105a70c8
-	.DATA.L	_FUN_10460de0
+	.DATA.L	_cpucom_sr_status_copy_out
 	.SECTION	FP_105a70d0, CONST, LOCATE=0x105a70d0
-	.DATA.L	_FUN_10460dee
+	.DATA.L	_cpucom_sr_status_data_ptr
 	.SECTION	FP_105a70d8, CONST, LOCATE=0x105a70d8
-	.DATA.L	_FUN_10460df2
+	.DATA.L	_cpucom_sr_status_mask_byte
 	.SECTION	FP_105a70e0, CONST, LOCATE=0x105a70e0
-	.DATA.L	_FUN_10460dfe
+	.DATA.L	_cpucom_sr_status_test_bits
 	.SECTION	FP_105a70e8, CONST, LOCATE=0x105a70e8
-	.DATA.L	_FUN_10460e0e
+	.DATA.L	_cpucom_sr_status_copy_in
 	.SECTION	FP_105a7108, CONST, LOCATE=0x105a7108
-	.DATA.L	_FUN_10460f1c
+	.DATA.L	_cpucom_pkt_z_has_field
 	.SECTION	FP_105a7110, CONST, LOCATE=0x105a7110
-	.DATA.L	_FUN_10460fa6
+	.DATA.L	_cpucom_pkt_z_copy_out
 	.SECTION	FP_105a7118, CONST, LOCATE=0x105a7118
-	.DATA.L	_FUN_10460fb4
+	.DATA.L	_cpucom_pkt_z_data_ptr
 	.SECTION	FP_105a7120, CONST, LOCATE=0x105a7120
-	.DATA.L	_FUN_10460fb8
+	.DATA.L	_cpucom_pkt_z_mask_byte
 	.SECTION	FP_105a7128, CONST, LOCATE=0x105a7128
-	.DATA.L	_FUN_10460fc4
+	.DATA.L	_cpucom_pkt_z_test_bits
 	.SECTION	FP_105a7130, CONST, LOCATE=0x105a7130
-	.DATA.L	_FUN_10460fd4
+	.DATA.L	_cpucom_pkt_z_copy_in
 	.SECTION	FP_105a72cc, CONST, LOCATE=0x105a72cc
 	.DATA.L	_cls_105a7230_delete
 	.SECTION	FP_105a72d4, CONST, LOCATE=0x105a72d4

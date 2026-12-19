@@ -35,21 +35,21 @@ void delete_object_and_members(uint32_t *param_1,uint param_2)
 {
   if (param_1 != (uint32_t *)0x0) {
     heap_free((void *)param_1[0x134]);
-    cls_105a70a4_delete((cls_105a70a4 *)(param_1 + 0x12f),2);
+    cpucom_sr_status_delete((cls_105a70a4 *)(param_1 + 0x12f),2);
     cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)((cls_105a5d5c *)(param_1 + 300)),2);
     free_heap_if_flag_set_1045c56c(param_1 + 0x12a,2);
     cpucom_ram_dump_pkt_delete((CpucomRamDumpPkt *)((cls_105a6c6c *)(param_1 + 0x50)),2);
     cpucom_eeprom_dump_pkt_delete((CpucomEepromDumpPkt *)((cls_105a6c24 *)(param_1 + 0x47)),2);
     cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)(param_1 + 0x45)), 2);
     cpucom_release_count_delete((CpucomReleaseCount *)(uintptr_t)((cls_105a6e64 *)(param_1 + 0x43)), 2);
-    cls_105a705c_delete((cls_105a705c *)(param_1 + 0x3f),2);
+    cpucom_button_status_delete((cls_105a705c *)(param_1 + 0x3f),2);
     cpucom_af_info_delete((CpucomAfInfo *)((cls_105a6b04 *)(param_1 + 0x3b)),2);
     cpucom_strobe_pre_bch_delete((CpucomStrobePreBch *)(uintptr_t)((cls_105a6e1c *)(param_1 + 0x36)), 2);
     cpucom_strobe_pre_ach_delete((CpucomStrobePreAch *)(uintptr_t)((cls_105a6dd4 *)(param_1 + 0x31)), 2);
     cpucom_ae_ram_dump_delete((CpucomAeRamDump *)(uintptr_t)((cls_105a6d44 *)(param_1 + 0x2c)), 2);
-    cls_105a6f84_delete((cls_105a6f84 *)(param_1 + 0x29),2);
-    cls_105a6f3c_delete((cls_105a6f3c *)(param_1 + 0x27),2);
-    cls_105a6ef4_delete((cls_105a6ef4 *)(param_1 + 0x1f),2);
+    cpucom_pkt_n_delete((cls_105a6f84 *)(param_1 + 0x29),2);
+    cpucom_temp_pkt_delete((cls_105a6f3c *)(param_1 + 0x27),2);
+    cpucom_strobe_info_delete((cls_105a6ef4 *)(param_1 + 0x1f),2);
     cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)((cls_105a6cfc *)(param_1 + 0xc)), 2);
     cpucom_ae_info_delete((CpucomAeInfo *)((cls_105a6abc *)(param_1 + 7)),2);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)((cls_105a6d8c *)param_1), 2);

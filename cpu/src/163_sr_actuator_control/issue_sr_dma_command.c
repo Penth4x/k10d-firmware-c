@@ -5,9 +5,9 @@
  *   Constructs a small packet from two values extracted via helper calls and sends it
  *   through a dispatch routine.
  * summary:
- *   The function allocates a temporary object (cls_105a6f84_new), initializes it with a
+ *   The function allocates a temporary object (cpucom_pkt_n_new), initializes it with a
  *   value from param_1+0x30, and extracts two primary values (pvVar1, pvVar2) using
- *   invoke_virtual_slot_6_10460914 and invoke_virtual_slot_6_10460932. Depending on
+ *   cpucom_pkt_n_get_byte0 and cpucom_pkt_n_get_byte1. Depending on
  *   param_2, it either uses a default constant or extracts two additional values (uVar3,
  *   uVar4) to form a 4-byte payload. It then calls format_string_to_buffer_10545140 to
  *   process this data into a buffer, sets two 16-bit fields in the buffer to 7 and 0xff,
@@ -33,18 +33,18 @@ void issue_sr_dma_command(int param_1,int param_2)
   cls_105a6f84 cStack_14;
   
   puVar6 = (uint32_t *)local_88;
-  cls_105a6f84_new(&cStack_14);
+  cpucom_pkt_n_new(&cStack_14);
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),&cStack_14);
   if (param_2 == 0) {
-    pvVar1 = (void *)invoke_virtual_slot_6_10460914((int *)&cStack_14);
-    pvVar2 = (void *)invoke_virtual_slot_6_10460932((int *)&cStack_14);
+    pvVar1 = (void *)cpucom_pkt_n_get_byte0((int *)&cStack_14);
+    pvVar2 = (void *)cpucom_pkt_n_get_byte1((int *)&cStack_14);
     pcVar5 = &DAT_105a974c/*ROM*/;
   }
   else {
-    pvVar1 = (void *)invoke_virtual_slot_6_10460914((int *)&cStack_14);
-    pvVar2 = (void *)invoke_virtual_slot_6_10460932((int *)&cStack_14);
-    uVar3 = call_virtual_slot_6_1046096e((int *)&cStack_14);
-    uVar4 = invoke_virtual_slot_6_1046098c((int *)&cStack_14);
+    pvVar1 = (void *)cpucom_pkt_n_get_byte0((int *)&cStack_14);
+    pvVar2 = (void *)cpucom_pkt_n_get_byte1((int *)&cStack_14);
+    uVar3 = cpucom_pkt_n_get_byte2((int *)&cStack_14);
+    uVar4 = cpucom_pkt_n_get_byte3((int *)&cStack_14);
     *puVar6 = uVar3;
     puVar6[1] = uVar4;
     pcVar5 = &DAT_105a9730/*ROM*/;
@@ -54,6 +54,6 @@ void issue_sr_dma_command(int param_1,int param_2)
   *(uint16_t *)((int)puVar6 + 6) = 0xff;
   sr_dma_command(param_1,5,5,auStack_64,*(uint16_t *)((int)puVar6 + 2),
                  *(uint16_t *)((int)puVar6 + 6));
-  cls_105a6f84_delete(&cStack_14,2);
+  cpucom_pkt_n_delete(&cStack_14,2);
   return;
 }

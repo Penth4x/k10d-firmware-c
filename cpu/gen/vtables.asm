@@ -4417,50 +4417,50 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6ef4_delete
+	.DATA.L	_cpucom_strobe_info_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_from_struct_104604e8
+	.DATA.L	_cpucom_strobe_info_get_field
 	.SECTION	VT_105a6f3c, CONST, LOCATE=0x105a6f3c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6f3c_delete
+	.DATA.L	_cpucom_temp_pkt_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_at_offset_10460694
+	.DATA.L	_cpucom_temp_pkt_get_field
 	.SECTION	VT_105a6f84, CONST, LOCATE=0x105a6f84
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6f84_delete
+	.DATA.L	_cpucom_pkt_n_delete
 	.DATA.L	0x00000000
-	.DATA.L	_extract_field_from_byte_array
+	.DATA.L	_cpucom_pkt_n_get_field
 	.SECTION	VT_105a6fcc, CONST, LOCATE=0x105a6fcc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a6fcc_delete
+	.DATA.L	_cpucom_pkt_u_delete
 	.SECTION	VT_105a7014, CONST, LOCATE=0x105a7014
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7014_delete
+	.DATA.L	_cpucom_pkt_x_delete
 	.SECTION	VT_105a705c, CONST, LOCATE=0x105a705c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a705c_delete
+	.DATA.L	_cpucom_button_status_delete
 	.SECTION	VT_105a70a4, CONST, LOCATE=0x105a70a4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a70a4_delete
+	.DATA.L	_cpucom_sr_status_delete
 	.SECTION	VT_105a70ec, CONST, LOCATE=0x105a70ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a70ec_delete
+	.DATA.L	_cpucom_pkt_z_delete
 	.DATA.L	0x00000000
-	.DATA.L	_read_pair_from_buffer
+	.DATA.L	_cpucom_pkt_z_get_field
 	.SECTION	VT_105a7230, CONST, LOCATE=0x105a7230
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
