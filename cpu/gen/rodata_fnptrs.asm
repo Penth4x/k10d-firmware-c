@@ -700,7 +700,7 @@
 	.SECTION	FP_10011f88, CONST, LOCATE=0x10011f88
 	.DATA.L	_init_object_and_call_helper
 	.SECTION	FP_10011f8c, CONST, LOCATE=0x10011f8c
-	.DATA.L	_store_result_of_helper_call_1049b712
+	.DATA.L	_makernote_codec_static_init
 	.SECTION	FP_10011f90, CONST, LOCATE=0x10011f90
 	.DATA.L	_initialize_heap_pointers
 	.SECTION	FP_10011f94, CONST, LOCATE=0x10011f94
@@ -10464,25 +10464,25 @@
 	.SECTION	FP_105b5728, CONST, LOCATE=0x105b5728
 	.DATA.L	_empty_stub_1049a3d0
 	.SECTION	FP_105b5780, CONST, LOCATE=0x105b5780
-	.DATA.L	_cls_105b573c_delete
+	.DATA.L	_exif_file_task_delete
 	.SECTION	FP_105b5788, CONST, LOCATE=0x105b5788
-	.DATA.L	_dispatch_on_code_0x41100
+	.DATA.L	_exif_file_task_on_progress_event
 	.SECTION	FP_105b5798, CONST, LOCATE=0x105b5798
-	.DATA.L	_cls_105b573c_delete
+	.DATA.L	_exif_file_task_delete
 	.SECTION	FP_105b57a0, CONST, LOCATE=0x105b57a0
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105b57a8, CONST, LOCATE=0x105b57a8
-	.DATA.L	_dispatch_mode_change_event_1049aab6
+	.DATA.L	_exif_file_task_handle_request
 	.SECTION	FP_105b5860, CONST, LOCATE=0x105b5860
-	.DATA.L	_return_0_stub_1049b972
+	.DATA.L	_exif_makernote_visitor_end_ifd
 	.SECTION	FP_105b5870, CONST, LOCATE=0x105b5870
-	.DATA.L	_cls_105b5834_delete
+	.DATA.L	_exif_makernote_visitor_delete
 	.SECTION	FP_105b5878, CONST, LOCATE=0x105b5878
-	.DATA.L	_init_object_with_offset_and_call
+	.DATA.L	_exif_makernote_visitor_begin_ifd
 	.SECTION	FP_105b5880, CONST, LOCATE=0x105b5880
-	.DATA.L	_dispatch_key_event_by_code
+	.DATA.L	_exif_makernote_visitor_on_tag
 	.SECTION	FP_105b5888, CONST, LOCATE=0x105b5888
-	.DATA.L	_return_0_stub_1049b972
+	.DATA.L	_exif_makernote_visitor_end_ifd
 	.SECTION	FP_105b5b28, CONST, LOCATE=0x105b5b28
 	.DATA.L	_return_1_stub_1049cd36
 	.SECTION	FP_105b5b30, CONST, LOCATE=0x105b5b30

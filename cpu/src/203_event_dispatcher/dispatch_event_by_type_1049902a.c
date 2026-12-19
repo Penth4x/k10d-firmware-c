@@ -9,7 +9,7 @@
  *   type field from the object at param_1[1]+4 and branches on its value. For types -2/-1
  *   it allocates an object and calls a virtual method; for types 0/1 and 2 it calls
  *   specific handlers (dispatch_two_virtual_operations or transfer_data_in_chunks_1049a44e)
- *   after a check via read_byte_from_struct_array. Returns a status code.
+ *   after a check via exif_image_rec_is_subimage_valid. Returns a status code.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -36,13 +36,13 @@ uint dispatch_event_by_type_1049902a(cls_105b5628 *param_1,int param_2)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[7].adj,iVar1);
     }
     else if ((iVar1 == 0) || (iVar1 == 1)) {
-      cVar2 = read_byte_from_struct_array(param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid(param_1->field_0x4,iVar1);
       if (cVar2 != '\0') {
         uVar4 = dispatch_two_virtual_operations((int)param_1,param_1->field_0x50);
       }
     }
     else if (iVar1 == 2) {
-      cVar2 = read_byte_from_struct_array(param_1->field_0x4,2);
+      cVar2 = exif_image_rec_is_subimage_valid(param_1->field_0x4,2);
       if (cVar2 != '\0') {
         bVar3 = transfer_data_in_chunks_1049a44e((int *)param_1,param_1->field_0x50);
         uVar4 = (uint)bVar3;

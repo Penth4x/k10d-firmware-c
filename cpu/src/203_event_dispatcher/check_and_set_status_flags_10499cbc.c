@@ -11,7 +11,7 @@ uint8_t check_and_set_status_flags_10499cbc(int param_1)
 {
   int *piVar1;
   
-  piVar1 = (int *)compute_struct_array_offset(*(int *)(param_1 + 4),1);
+  piVar1 = (int *)exif_image_rec_get_subimage(*(int *)(param_1 + 4),1);
   if ((((*piVar1 != 0) && (piVar1[1] != 0)) && (piVar1[0xc] != 0)) && (piVar1[6] != 0)) {
     piVar1[7] = 1;
     piVar1[8] = -1;

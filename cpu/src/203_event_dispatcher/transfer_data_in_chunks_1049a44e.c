@@ -5,8 +5,8 @@
  *   Splits a data buffer into chunks and transfers them via a virtual interface, returning
  *   success if all chunks are sent.
  * summary:
- *   The function calculates chunk sizes using compute_struct_array_offset and
- *   read_struct_field_by_index_1049a7dc. It iterates, calling return_min_of_two_1049a362 to
+ *   The function calculates chunk sizes using exif_image_rec_get_subimage and
+ *   exif_image_rec_get_subimage_size. It iterates, calling return_min_of_two_1049a362 to
  *   determine the current chunk size and invoking a virtual method (slot 3) on an object in
  *   param_1[2] to perform the transfer. It updates offsets and continues until the total
  *   size is reached or an error occurs.
@@ -28,10 +28,10 @@ bool transfer_data_in_chunks_1049a44e(int *param_1,int param_2)
   
   bVar7 = false;
   uVar1 = **(uint32_t **)param_1[1];
-  iVar3 = compute_struct_array_offset((int)param_1[1],param_2);
+  iVar3 = exif_image_rec_get_subimage((int)param_1[1],param_2);
   uVar2 = *(uint32_t *)(iVar3 + 0x30);
   iVar4 = *(int *)(param_1[1] + 8);
-  iVar3 = read_struct_field_by_index_1049a7dc((void *)param_1[1],param_2);
+  iVar3 = exif_image_rec_get_subimage_size((void *)param_1[1],param_2);
   iVar5 = *(int *)param_1[2];
   iVar5 = (((vtbl_entry*)(iVar5))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar5))[6].adj,uVar1,uVar2,0);
   if (iVar5 != 0) {

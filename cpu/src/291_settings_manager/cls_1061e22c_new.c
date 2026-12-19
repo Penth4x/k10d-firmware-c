@@ -16,7 +16,7 @@ cls_1061e22c * cls_1061e22c_new(cls_1061e22c *param_1)
 {
   if ((param_1 != (cls_1061e22c *)0x0) ||
      (param_1 = (cls_1061e22c *)heap_alloc((void *)0x24), param_1 != (cls_1061e22c *)0x0)) {
-    cls_105b57dc_new((cls_105b57dc *)param_1);
+    exif_tag_visitor_base_new((cls_105b57dc *)param_1);
     cls_105b9734_new((cls_105b9734 *)&param_1->field_0x4);
     param_1->field_0x0 = 0x1061e22c;
     param_1->field_0x8 = 0x1061e25c;

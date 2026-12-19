@@ -5,7 +5,7 @@
  *   Initializes object fields by storing an offset and two values from a helper call.
  * summary:
  *   Checks if the first field of the object is non-zero. If so, it sets the third field to
- *   the first field plus 0xf4. It then calls compute_struct_array_offset twice with the
+ *   the first field plus 0xf4. It then calls exif_image_rec_get_subimage twice with the
  *   first field and indices 2 and 0, storing the results in the fourth and fifth fields
  *   respectively. Returns true if the first field was non-zero.
  * @end */
@@ -22,9 +22,9 @@ bool init_object_with_two_ids_10498bfe(cls_105b55fc *param_1)
   iVar1 = param_1->field_0x0;
   if (iVar1 != 0) {
     param_1->field_0x8 = iVar1 + 0xf4;
-    iVar2 = compute_struct_array_offset(iVar1,2);
+    iVar2 = exif_image_rec_get_subimage(iVar1,2);
     param_1->field_0xc = iVar2;
-    iVar2 = compute_struct_array_offset(param_1->field_0x0,0);
+    iVar2 = exif_image_rec_get_subimage(param_1->field_0x0,0);
     param_1->field_0x10 = iVar2;
   }
   return iVar1 != 0;

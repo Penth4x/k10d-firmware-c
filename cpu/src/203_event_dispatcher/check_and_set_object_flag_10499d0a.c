@@ -11,7 +11,7 @@ uint8_t check_and_set_object_flag_10499d0a(int param_1)
 {
   uint32_t *puVar1;
   
-  puVar1 = (uint32_t *)compute_struct_array_offset(*(int *)(param_1 + 4),0);
+  puVar1 = (uint32_t *)exif_image_rec_get_subimage(*(int *)(param_1 + 4),0);
   if (((puVar1[0xc] != 0) && (puVar1[6] != 0)) && (puVar1[7] == 1)) {
     *puVar1 = 0xa0;
     puVar1[1] = 0x78;

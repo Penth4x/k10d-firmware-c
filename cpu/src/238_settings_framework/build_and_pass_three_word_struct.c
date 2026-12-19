@@ -6,7 +6,7 @@
  * summary:
  *   The function allocates a temporary object via cls_105b572c_new, then copies three
  *   32-bit values from the object pointed to by *(param_1 + 0x34) (at offsets 4, 0xc, and
- *   0x10) into the temporary struct. It calls allocate_and_init_event_struct_1049aa36 with
+ *   0x10) into the temporary struct. It calls exif_file_task_post_open with
  *   four arguments: a pointer from *(param_1 + 0x2c), a pointer to param_1+4, the temporary
  *   struct, and a pointer to param_1+0x4c. Finally, it calls query_flag_with_timeout with
  *   param_1 and the constant 2, cleans up the temporary object with cls_105b572c_delete,
@@ -26,7 +26,7 @@ uint32_t build_and_pass_three_word_struct(int param_1)
   cStack_1c0.field_0x0 = *(uint32_t *)(*(int *)(param_1 + 0x34) + 4);
   cStack_1c0.field_0xc = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0xc);
   cStack_1c0.field_0x10 = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0x10);
-  allocate_and_init_event_struct_1049aa36(*(int *)(param_1 + 0x2c),param_1 + 4,&cStack_1c0,param_1 + 0x4c);
+  exif_file_task_post_open(*(int *)(param_1 + 0x2c),param_1 + 4,&cStack_1c0,param_1 + 0x4c);
   uVar1 = query_flag_with_timeout(param_1,2);
   cls_105b572c_delete(&cStack_1c0,2);
   return uVar1;

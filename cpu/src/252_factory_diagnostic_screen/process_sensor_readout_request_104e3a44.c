@@ -13,7 +13,7 @@
  *   data. If successful, it allocates temporary objects, calls
  *   get_or_init_sram_object_1052b524 and initialize_twai_semaphore, and then extracts
  *   multiple fields (pointers and shorts) from the result object using
- *   compute_struct_array_offset and read_struct_field_by_index_1049a7dc to fill the output
+ *   exif_image_rec_get_subimage and exif_image_rec_get_subimage_size to fill the output
  *   structure at offsets 0x2c8 through 0x2dc. It also conditionally copies six 16-bit
  *   values from a buffer using read_first_word_1045c66c and related functions. Finally, it
  *   cleans up the temporary objects and calls another virtual method (slot 6) on the
@@ -81,19 +81,19 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         (((vtbl_entry*)(iVar1))[7].fn)(param_1[10] + (int)((vtbl_entry*)(iVar1))[7].adj,uVar2,&_cfg_2e4.cStack_2e4);
         iVar1 = initialize_twai_semaphore(uVar2);
         if (iVar1 == 0) {
-          uVar2 = read_struct_field_by_index_1049a7dc(&_cfg_2e4.cStack_2e4,0);
+          uVar2 = exif_image_rec_get_subimage_size(&_cfg_2e4.cStack_2e4,0);
           *(uint32_t *)(param_4 + 0x2c8) = uVar2;
           uVar2 = select_mode_flag_by_param(param_1,0);
           *(short *)(param_4 + 0x2c4) = (short)uVar2;
-          puVar3 = (uint32_t *)compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,0);
+          puVar3 = (uint32_t *)exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,0);
           *(uint32_t *)(param_4 + 0x2cc) = *puVar3;
-          iVar1 = compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,0);
+          iVar1 = exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,0);
           *(uint32_t *)(param_4 + 0x2d0) = *(uint32_t *)(iVar1 + 4);
-          puVar3 = (uint32_t *)compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,2);
+          puVar3 = (uint32_t *)exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,2);
           *(uint32_t *)(param_4 + 0x2d4) = *puVar3;
-          iVar1 = compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,2);
+          iVar1 = exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,2);
           *(uint32_t *)(param_4 + 0x2d8) = *(uint32_t *)(iVar1 + 4);
-          iVar1 = compute_struct_array_offset((int)&_cfg_2e4.cStack_2e4,2);
+          iVar1 = exif_image_rec_get_subimage((int)&_cfg_2e4.cStack_2e4,2);
           *(uint *)(param_4 + 0x2dc) = (uint)*(ushort *)(iVar1 + 0x24);
           if ((*(uint32_t *)((char *)&_cfg_2e4.cStack_2e4 + 0x1a4) != 0) &&
              (puVar6 = (uint8_t *)&_cfg_2e4.cStack_2e4.field_0x1a8, puVar6 != (uint8_t *)0x0)) {

@@ -7,7 +7,7 @@
  * summary:
  *   This is virtual slot 7 of cls_105b6938. It first invokes
  *   ensure_pointer_field_initialized with no arguments, then invokes
- *   allocate_and_init_event_struct_1049a9fa passing the 4-byte value stored at offset 4 of
+ *   exif_file_task_post_read passing the 4-byte value stored at offset 4 of
  *   the object (param_1+4) along with param_2 and param_3. No camera-specific behavior is
  *   evident from the pseudocode or the unnamed callees.
  * @end */
@@ -19,6 +19,6 @@ void call_helper_with_object_offset(cls_105b6938 *param_1,uint32_t param_2,uint3
 
 {
   ensure_pointer_field_initialized((uint32_t)param_1);
-  allocate_and_init_event_struct_1049a9fa(param_1->field_0x4,param_2,param_3);
+  exif_file_task_post_read(param_1->field_0x4,param_2,param_3);
   return;
 }

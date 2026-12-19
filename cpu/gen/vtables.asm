@@ -6191,42 +6191,42 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b573c_delete
+	.DATA.L	_exif_file_task_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_three_refs_1049a906
+	.DATA.L	_exif_file_task_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_with_zero_1049a974
+	.DATA.L	_exif_file_task_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_two_virtual_methods_1049a994
+	.DATA.L	_exif_file_task_stop
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_code_0x41100
+	.DATA.L	_exif_file_task_on_progress_event
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_mode_change_event_1049aab6
+	.DATA.L	_exif_file_task_handle_request
 	.SECTION	VT_105b57ac, CONST, LOCATE=0x105b57ac
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b57ac_delete
+	.DATA.L	_exif_file_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_four_subobjects
+	.DATA.L	_exif_file_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_four_members_1049adb4
+	.DATA.L	_exif_file_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_all_member_objects
+	.DATA.L	_exif_file_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_arg_1049afa0
+	.DATA.L	_exif_file_mgr_dump_task_stack
 	.SECTION	VT_105b57dc, CONST, LOCATE=0x105b57dc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b57dc_delete
+	.DATA.L	_exif_tag_visitor_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b57f4, CONST, LOCATE=0x105b57f4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b57f4_delete
+	.DATA.L	_makernote_codec_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6235,22 +6235,22 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5814_delete
+	.DATA.L	_makernote_codec_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_two_1049b41c
+	.DATA.L	_makernote_codec_parse
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_child_virtual_slot_one
+	.DATA.L	_makernote_codec_release_ifd
 	.SECTION	VT_105b5834, CONST, LOCATE=0x105b5834
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5834_delete
+	.DATA.L	_exif_makernote_visitor_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_two_fields_and_call_helper
+	.DATA.L	_exif_makernote_visitor_walk
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_offset_and_call
+	.DATA.L	_exif_makernote_visitor_begin_ifd
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_key_event_by_code
+	.DATA.L	_exif_makernote_visitor_on_tag
 	.SECTION	VT_105b5b0c, CONST, LOCATE=0x105b5b0c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

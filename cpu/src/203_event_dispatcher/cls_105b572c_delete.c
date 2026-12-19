@@ -20,7 +20,7 @@ void cls_105b572c_delete(cls_105b572c *param_1,uint param_2)
   puVar1 = (uint32_t *)auStack_14;
   if (param_1 != (cls_105b572c *)0x0) {
     param_1->field_0x1b4 = 0x105b572c/*ROM*/;
-    free_object_if_flag_set_1049b220((int)&param_1->field_0xf4,2);
+    exif_photo_info_delete((int)&param_1->field_0xf4,2);
     *puVar1 = 0;
     puVar1[1] = 0;
     lens_fw_update_teardown(0x14 + (uint32_t)param_1,0x4,0x38,(void *)free_heap_if_flag_set_1049a5b6,0);
