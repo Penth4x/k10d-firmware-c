@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_text.h"
 
 /* WARNING: Instruction at (ram,0x103a79fc) overlaps instruction at (ram,0x103a79fa)
     */
@@ -76,7 +77,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       return;
     }
     uVar5 = *(uint *)(_cfg_18.iStack_18 * 4 + -0x7ffe5344);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1a]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1a]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -84,7 +85,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(_cfg_58.auStack_2c);
-    gui_text_get_metrics(_cfg_58.auStack_24,(int *)param_1[0x1a]);
+    gui_text_get_metrics(_cfg_58.auStack_24, (GuiTextComponent *)param_1[0x1a]);
     uVar3 = return_first_word_1045c514(_cfg_58.auStack_24);
     *puVar10 = 0x8001a7ac/*SDRAM*/;
     *(short *)((int)puVar10 + 6) = (short)uVar2;
@@ -95,11 +96,11 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     free_heap_if_flagged_1045c402(_cfg_58.auStack_2c,2);
     puVar6 = &DAT_8001a78c/*SDRAM*/;
     _DAT_8001a78c/*SDRAM*/ = 0x8001a7ac/*SDRAM*/;
-    gui_text_get_metrics(_cfg_58.auStack_24,(int *)param_1[0x1a]);
+    gui_text_get_metrics(_cfg_58.auStack_24, (GuiTextComponent *)param_1[0x1a]);
     uVar2 = return_first_word_1045c514(_cfg_58.auStack_24);
     _DAT_8001a792/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.auStack_24,2);
-    gui_text_get_metrics(_cfg_58.auStack_24,(int *)param_1[0x1a]);
+    gui_text_get_metrics(_cfg_58.auStack_24, (GuiTextComponent *)param_1[0x1a]);
     uVar2 = read_struct_field_at_offset_4(_cfg_58.auStack_24);
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.auStack_24,2);
@@ -121,7 +122,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       return;
     }
     uVar5 = *(uint *)(_cfg_18.iStack_18 * 4 + -0x7ffe5344);
-    gui_text_get_metrics(_cfg_58.local_54,(int *)param_1[0x1d]);
+    gui_text_get_metrics(_cfg_58.local_54, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -129,7 +130,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(local_5c);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1d]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -146,7 +147,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     free_heap_if_flagged_1045c402(puVar7,2);
     free_heap_if_flagged_1045c402(local_5c,2);
     _DAT_8001a78c/*SDRAM*/ = 0x8001a7ac/*SDRAM*/;
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1d]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -156,7 +157,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = return_first_word_1045c514(puVar7);
     _DAT_8001a792/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(puVar7,2);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1d]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -166,7 +167,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = read_struct_field_at_offset_4(puVar7);
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(puVar7,2);
-    gui_text_set_buffer_copy((int *)param_1[0x1d],&DAT_8001a78c/*SDRAM*/,0x7);
+    gui_text_set_buffer_copy((GuiTextComponent *)param_1[0x1d],&DAT_8001a78c/*SDRAM*/,0x7);
     iVar1 = param_1[0xe];
     *piVar9 = (int)&_cfg_18.iStack_10;
     piVar9[1] = -0x7ffe4744;
@@ -197,7 +198,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     if (uVar5 < uVar4) {
       uVar5 = uVar4;
     }
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1e]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -205,7 +206,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_3c);
-    gui_text_get_metrics(_cfg_58.local_54,(int *)param_1[0x1e]);
+    gui_text_get_metrics(_cfg_58.local_54, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -221,7 +222,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
     free_heap_if_flagged_1045c402(_cfg_58.local_3c,2);
     _DAT_8001a794/*SDRAM*/ = 0x8001a974/*SDRAM*/;
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1e]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -231,7 +232,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
     _DAT_8001a79a/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1e]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -241,8 +242,8 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
     _DAT_8001a798/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    gui_text_set_buffer_copy((int *)param_1[0x1e],&DAT_8001a794/*SDRAM*/,0x15);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1f]);
+    gui_text_set_buffer_copy((GuiTextComponent *)param_1[0x1e],&DAT_8001a794/*SDRAM*/,0x15);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1f]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -250,7 +251,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uStack_60 = read_struct_field_at_offset_4(_cfg_58.local_34);
-    gui_text_get_metrics(_cfg_58.local_3c,(int *)param_1[0x1f]);
+    gui_text_get_metrics(_cfg_58.local_3c, (GuiTextComponent *)param_1[0x1f]);
     uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_3c);
     *piVar9 = 0x8001aa8c/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uStack_60;
@@ -260,7 +261,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     free_heap_if_flagged_1045c402(_cfg_58.local_3c,2);
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
     _DAT_8001a79c/*SDRAM*/ = 0x8001aa8c/*SDRAM*/;
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1f]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1f]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -270,7 +271,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
     _DAT_8001a7a2/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x1f]);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1f]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -280,8 +281,8 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
     _DAT_8001a7a0/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    gui_text_set_buffer_copy((int *)param_1[0x1f],&DAT_8001a79c/*SDRAM*/,0x16);
-    gui_text_get_metrics(_cfg_58.local_44,(int *)param_1[0x20]);
+    gui_text_set_buffer_copy((GuiTextComponent *)param_1[0x1f],&DAT_8001a79c/*SDRAM*/,0x16);
+    gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x20]);
     iVar1 = 8;
     do {
       iVar8 = iVar1 + -4;
@@ -289,7 +290,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       iVar1 = iVar8;
     } while (iVar8 != 0);
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
-    gui_text_get_metrics(_cfg_58.local_3c,(int *)param_1[0x20]);
+    gui_text_get_metrics(_cfg_58.local_3c, (GuiTextComponent *)param_1[0x20]);
     uVar3 = return_first_word_1045c514((uint32_t *)_cfg_58.local_3c);
     *piVar9 = 0x8001aba4/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
@@ -300,17 +301,17 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
     puVar6 = &DAT_8001a7a4/*SDRAM*/;
     _DAT_8001a7a4/*SDRAM*/ = 0x8001aba4/*SDRAM*/;
-    gui_text_get_metrics(_cfg_58.local_34,(int *)param_1[0x20]);
+    gui_text_get_metrics(_cfg_58.local_34, (GuiTextComponent *)param_1[0x20]);
     uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
     _DAT_8001a7aa/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    gui_text_get_metrics(_cfg_58.local_34,(int *)param_1[0x20]);
+    gui_text_get_metrics(_cfg_58.local_34, (GuiTextComponent *)param_1[0x20]);
     uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
     _DAT_8001a7a8/*SDRAM*/ = (short)uVar2;
     free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
     iVar1 = 0x80;
     uChan = 0x17;
   }
-  gui_text_set_buffer_copy(*(int **)(iVar1 + (int)param_1),puVar6,uChan);
+  gui_text_set_buffer_copy(*(GuiTextComponent **)(iVar1 + (int)param_1), puVar6, uChan);
   return;
 }

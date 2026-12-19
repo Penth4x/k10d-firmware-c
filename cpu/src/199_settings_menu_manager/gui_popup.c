@@ -27,6 +27,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_container.h"
+#include "gui_component.h"
 #include "gui_item.h"
 #include "gui_popup.h"
 #include "osd_surface_mgr.h"
@@ -62,7 +64,7 @@ GuiPopupWindow *gui_popup_new(GuiPopupWindow *self, void *rect_src,
 
   if ((self != (GuiPopupWindow *)0) ||
       (self = (GuiPopupWindow *)heap_alloc((void *)0xb4), self != (GuiPopupWindow *)0)) {
-    gui_container_new((cls_105b44b4 *)(void *)self);
+    gui_container_new(&self->base);
     self->base.base.base.vtable = (const vtbl_entry *)GUI_VTABLE_POPUP;
     self->pending_key = 0;
 
@@ -101,7 +103,7 @@ void gui_popup_delete(GuiPopupWindow *self, uint flags)
     free_heap_block_if_flagged_1045bc54(&self->preview_pos[0], 2);
     destroy_text_widget(&self->saved_rect[0], 2);
     destroy_text_widget(&self->popup_rect[0], 2);
-    gui_container_delete((cls_105b44b4 *)(void *)self, 0);
+    gui_container_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -119,7 +121,7 @@ void gui_popup_open(GuiPopupWindow *self)
 {
   if (self->popup_open == '\0') {
     gui_item_on_focus_gain(&self->base.base);
-    gui_container_on_enter((cls_105b44b4 *)(void *)self);
+    gui_container_on_enter(&self->base);
     self->popup_open = 1;
   }
 }
@@ -138,11 +140,11 @@ void gui_popup_close(GuiPopupWindow *self)
   const vtbl_entry *vt;
 
   if (self->popup_open != '\0') {
-    gui_container_draw_children((cls_105b44b4 *)(void *)self);
+    gui_container_draw_children(&self->base);
     self->popup_open = 0;
   }
   gui_item_on_focus_blur(&self->base.base);
-  focused_ptr = (GuiComponent **)gui_container_find_default_focus((int)(uintptr_t)self);
+  focused_ptr = gui_container_find_default_focus(&self->base);
   self->base.focused_item = focused_ptr;
   focused = *focused_ptr;
   vt = focused->vtable;
@@ -167,14 +169,14 @@ bool gui_popup_is_any_dirty(GuiPopupWindow *self)
   self_dirty = (gui_item_is_any_dirty(&self->base.base) != 0);
   if (self->popup_open == '\0') {
     result = self_dirty;
-    if ((gui_component_is_visible((uint32_t)(uintptr_t)self) != 0) && (self->has_preview != '\0')) {
+    if ((gui_component_is_visible(&self->base.base.base) != 0) && (self->has_preview != '\0')) {
       focused_obj = (int)(uintptr_t)(*self->base.focused_item);
       vt = (*self->base.focused_item)->vtable;
       dirty_check = (int)vt[9].fn(focused_obj + (int)vt[9].adj);
       result = (dirty_check != 0) || self_dirty;
     }
   } else {
-    dirty_check = gui_container_is_any_dirty((cls_105b47b4 *)(void *)self);
+    dirty_check = gui_container_is_any_dirty(&self->base);
     result = (dirty_check != 0) || self_dirty;
   }
   return result;
@@ -191,7 +193,7 @@ void gui_popup_render_preview(GuiPopupWindow *self)
 {
   gui_item_render(&self->base.base);
   if (((self->popup_open == '\0') &&
-       (gui_component_is_visible((int)(uintptr_t)self) != 0)) &&
+       (gui_component_is_visible(&self->base.base.base) != 0)) &&
       (self->has_preview != '\0')) {
     GuiComponent *focused;
     const vtbl_entry *vt;
@@ -201,7 +203,7 @@ void gui_popup_render_preview(GuiPopupWindow *self)
     vt[10].fn((int)(uintptr_t)focused + (int)vt[10].adj);
     gui_popup_restore_focus_rect(self);
   }
-  gui_container_set_children_dirty((cls_105b4dac *)(void *)self, 0);
+  gui_container_set_children_dirty(&self->base, 0);
 }
 
 /* @k10d gui_popup_update_and_close @ 0x10494e84
@@ -213,7 +215,7 @@ void gui_popup_render_preview(GuiPopupWindow *self)
  * @end */
 void gui_popup_update_and_close(GuiPopupWindow *self)
 {
-  gui_container_update_children((cls_105b47b4 *)(void *)self);
+  gui_container_update_children(&self->base);
   if (self->popup_open != '\0') {
     gui_popup_notify_listener(self);
     self->popup_open = 0;
@@ -237,11 +239,11 @@ void gui_popup_render_overlay(GuiPopupWindow *self, uint32_t arg2,
     empty_stub_1040a01e(sram_block, self->base.base.base.component_id);
     gui_item_render(&self->base.base);
     gui_popup_clear_osd_region(self, (void *)arg2, (void *)arg3, (void *)arg4);
-    gui_container_on_exit((cls_105b44b4 *)(void *)self);
+    gui_container_on_exit(&self->base);
     sram_block = get_or_init_sram_block_10409fec();
     empty_stub_1040a020(sram_block, self->base.base.base.component_id);
   }
-  gui_container_set_children_dirty((cls_105b4dac *)(void *)self, 0);
+  gui_container_set_children_dirty(&self->base, 0);
 }
 
 /* @k10d gui_popup_handle_nav_key @ 0x10494f0a

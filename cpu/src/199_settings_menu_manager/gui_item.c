@@ -27,6 +27,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 #include "gui_item.h"
 
 /* @k10d gui_item_set_active @ 0x10494170
@@ -109,7 +110,7 @@ GuiItem *gui_item_new(GuiItem *self)
 {
   if ((self != (GuiItem *)0) ||
       (self = (GuiItem *)heap_alloc((void *)0x48), self != (GuiItem *)0)) {
-    gui_component_new((cls_105b45e4 *)(void *)self);
+    gui_component_new(&self->base);
     self->base.vtable = (const vtbl_entry *)GUI_VTABLE_ITEM;
     self->listener = (void *)0;
     self->focusable = 1;
@@ -154,7 +155,7 @@ void gui_item_delete(GuiItem *self, uint flags)
 
     cls_105a5c2c_delete((cls_105a5c2c *)(void *)&self->next_links, 2);
     cls_105a5c2c_delete((cls_105a5c2c *)(void *)&self->sub_items, 2);
-    gui_component_delete((cls_105b45e4 *)(void *)self, 0);
+    gui_component_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -202,7 +203,7 @@ void gui_item_set_sub_items_dirty(GuiItem *self, uint32_t flags)
 {
   void **sub_ptr;
 
-  gui_component_set_dirty((int)(uintptr_t)self, (uint8_t)flags);
+  gui_component_set_dirty(&self->base, (uint8_t)flags);
   sub_ptr = self->sub_items.begin;
   if (sub_ptr != self->sub_items.end) {
     do {
@@ -246,7 +247,7 @@ void gui_item_on_focus_gain(GuiItem *self)
  * @end */
 void gui_item_on_focus_blur(GuiItem *self)
 {
-  if (gui_component_is_visible((int)(uintptr_t)self) != 0) {
+  if (gui_component_is_visible(&self->base) != 0) {
     void **sub_ptr = self->sub_items.begin;
     if (sub_ptr != self->sub_items.end) {
       do {
@@ -271,7 +272,7 @@ void gui_item_render(GuiItem *self)
 {
   void **sub_ptr;
 
-  if (gui_component_is_visible((int)(uintptr_t)self) != 0) {
+  if (gui_component_is_visible(&self->base) != 0) {
     int slot13_result = (int)gui_comp_vcall0_ret(&self->base, 13);
     if (slot13_result == 0) {
       gui_comp_vcall1(&self->base, 28, 1);

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 /* WARNING: Instruction at (ram,0x103f8d3e) overlaps instruction at (ram,0x103f8d3c)
     */
@@ -37,7 +38,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
     param_1->field_0x14 = 0xe;
     if (param_1->field_0x18 == 0x18f0011) {
       iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
-      gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(0));
+      gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(0));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
@@ -56,14 +57,14 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
       pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
       sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
       pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-      gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(1));
+      gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(1));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
     }
     else if (param_1->field_0x18 == 0x18f005d) {
       iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
-      gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(0));
+      gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(0));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
       iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
@@ -82,7 +83,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
       pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
       sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
       pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-      gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(1));
+      gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(1));
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
       (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
@@ -93,7 +94,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
     if (param_2 == 0xd) {
       if (param_1->field_0x18 == 0x18f0011) {
         iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
-        gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(0));
+        gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(0));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
         iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
@@ -112,14 +113,14 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
         pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
         sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
         pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-        gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(1));
+        gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(1));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
         iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
       }
       else if (param_1->field_0x18 == 0x18f005d) {
         iVar8 = menu_item_register((int)param_1->field_0x0,0x18f005b);
-        gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(0));
+        gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(0));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
         iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),0);
@@ -137,7 +138,7 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
         pcVar7 = *(vfn_menu_rect_t *)(*(int *)(iVar8 + 0xc) + 0xf4);
         sVar1 = *(short *)(*(int *)(iVar8 + 0xc) + 0xf0);
         pcVar7(sVar1 + iVar8,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-        gui_component_set_drawable_flag((int *)(iVar8),(uint8_t)(1));
+        gui_component_set_drawable_flag((GuiComponent *)(iVar8),(uint8_t)(1));
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);
         iVar8 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18f0012);
         (((vtbl_entry*)(*(int *)(iVar8 + 0xc)))[1].fn)(iVar8 + *(short *)(*(int *)(iVar8 + 0xc) + 8),1);

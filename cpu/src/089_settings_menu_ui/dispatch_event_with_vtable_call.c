@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
 
@@ -36,13 +37,13 @@ void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
     pcVar4 = *(vfn_menu_rect_t *)(*(int *)(iVar5 + 0xc) + 0xf4);
     sVar1 = *(short *)(*(int *)(iVar5 + 0xc) + 0xf0);
     pcVar4(sVar1 + iVar5,0x10,uVar2,uVar3,(uint16_t)(0xc),(uint16_t)(0xc));
-    gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(1));
+    gui_component_set_drawable_flag((GuiComponent *)(iVar5),(uint8_t)(1));
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
     iVar5 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18e0012);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }
   iVar5 = menu_item_register((int)param_1->field_0x0,0x18e005b);
-  gui_component_set_drawable_flag((int *)(iVar5),(uint8_t)(0));
+  gui_component_set_drawable_flag((GuiComponent *)(iVar5),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),0);
   if (param_1->field_0x18 == 0x18e0067) {
     param_1->field_0x24 = 1;

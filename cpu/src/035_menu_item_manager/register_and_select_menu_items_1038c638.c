@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void register_and_select_menu_items_1038c638(int param_1,uint32_t param_2,int param_3,int param_4,uint8_t param_5)
 
@@ -183,7 +184,7 @@ void register_and_select_menu_items_1038c638(int param_1,uint32_t param_2,int pa
   }
   if (iVar24 != 0) {
     (((vtbl_entry*)(*(int *)(iVar24 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar24 + 0xc) + 8) + iVar24,1);
-    gui_component_set_drawable_flag((int *)(iVar24),(uint8_t)(param_5));
+    gui_component_set_drawable_flag((GuiComponent *)(iVar24),(uint8_t)(param_5));
   }
   if (param_3 == 1) {
     (((vtbl_entry*)(*(int *)(iVar25 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar25 + 0xc) + 8) + iVar25,1);

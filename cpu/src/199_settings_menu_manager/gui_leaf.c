@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 #include "gui_leaf.h"
 
 /* @k10d gui_leaf_new @ 0x104946ea
@@ -30,7 +31,7 @@ GuiLeaf *gui_leaf_new(GuiLeaf *self)
 {
   if ((self != (GuiLeaf *)0) ||
       (self = (GuiLeaf *)heap_alloc((void *)0x10), self != (GuiLeaf *)0)) {
-    gui_component_new((cls_105b45e4 *)(void *)self);
+    gui_component_new(self);
     self->vtable = (const vtbl_entry *)GUI_VTABLE_LEAF;
   }
   return self;
@@ -47,7 +48,7 @@ void gui_leaf_delete(GuiLeaf *self, uint flags)
 {
   if (self != (GuiLeaf *)0) {
     self->vtable = (const vtbl_entry *)GUI_VTABLE_LEAF;
-    gui_component_delete((cls_105b45e4 *)(void *)self, 0);
+    gui_component_delete(self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -74,7 +75,7 @@ uint32_t gui_leaf_noop_slot7(uint32_t val)
  * @end */
 void gui_leaf_mark_dirty_if_visible(GuiLeaf *self)
 {
-  if (gui_component_is_visible((int)(uintptr_t)self) != 0) {
+  if (gui_component_is_visible(self) != 0) {
     self->dirty = 1;
   }
 }
@@ -99,7 +100,7 @@ uint8_t gui_leaf_is_dirty(GuiLeaf *self)
  * @end */
 void gui_leaf_render(GuiLeaf *self)
 {
-  if (gui_component_is_visible((int)(uintptr_t)self) != 0) {
+  if (gui_component_is_visible(self) != 0) {
     gui_comp_vcall1(self, 28, 1);
   }
   self->dirty = 0;

@@ -1,14 +1,11 @@
-/* gui_component.h — PENTAX GUI Component Tree Framework (Unit 198)
+/* ---------------------------------------------------------------------------
+ * gui_component.h — GuiComponent base class (vtable 0x105b45e4, 0x10 bytes, 23 methods)
  *
- * GuiComponent is the base class for all GUI elements. Its own primary vtable
- * lives at self->vtable (+0x0c); its underlying drawable subobject at
- * self->drawable (+0x00) has its own separate vtable pointer at drawable+0x20.
- *
- * GuiItem extends GuiComponent with state, focus, and sub-item tracking.
- * GuiContainer extends GuiItem with children management and focus navigation.
- * GuiTextComponent extends GuiComponent with a text buffer.
- */
-
+ * Base class for all PENTAX GUI Component Tree elements (Units 198 & 199).
+ * Its own primary vtable lives at self->vtable (+0x0c); its underlying
+ * drawable subobject at self->drawable (+0x00) has a separate vtable pointer
+ * at *(drawable + 0x20).
+ * --------------------------------------------------------------------------- */
 #ifndef GUI_COMPONENT_H
 #define GUI_COMPONENT_H
 
@@ -19,18 +16,18 @@
  * Vtable linker-symbol macros (NEVER raw 0x105b...u literals)
  * --------------------------------------------------------------------------- */
 
-#define GUI_VTABLE_CONTAINER   ((uintptr_t)&DAT_105b44b4)
-#define GUI_VTABLE_COMPONENT   ((uintptr_t)&DAT_105b45e4)
-#define GUI_VTABLE_TEXT        ((uintptr_t)&DAT_105b46cc)
-#define GUI_VTABLE_FOCUS       ((uintptr_t)&DAT_105b47b4)
-#define GUI_VTABLE_ITEM        ((uintptr_t)&DAT_105b48dc)
-#define GUI_VTABLE_LEAF        ((uintptr_t)&DAT_105b49ec)
-#define GUI_VTABLE_DECORATOR   ((uintptr_t)&DAT_105b4ad4)
-#define GUI_VTABLE_RECT        ((uintptr_t)&DAT_105b4bbc)
-#define GUI_VTABLE_BOX         ((uintptr_t)&DAT_105b4cbc)
-#define GUI_VTABLE_POPUP       ((uintptr_t)&DAT_105b4dac)
+#define GUI_VTABLE_CONTAINER    ((uintptr_t)&DAT_105b44b4)
+#define GUI_VTABLE_COMPONENT    ((uintptr_t)&DAT_105b45e4)
+#define GUI_VTABLE_TEXT         ((uintptr_t)&DAT_105b46cc)
+#define GUI_VTABLE_FOCUS        ((uintptr_t)&DAT_105b47b4)
+#define GUI_VTABLE_ITEM         ((uintptr_t)&DAT_105b48dc)
+#define GUI_VTABLE_LEAF         ((uintptr_t)&DAT_105b49ec)
+#define GUI_VTABLE_DECORATOR    ((uintptr_t)&DAT_105b4ad4)
+#define GUI_VTABLE_RECT         ((uintptr_t)&DAT_105b4bbc)
+#define GUI_VTABLE_BOX          ((uintptr_t)&DAT_105b4cbc)
+#define GUI_VTABLE_POPUP        ((uintptr_t)&DAT_105b4dac)
 #define GUI_VTABLE_ROUNDED_RECT ((uintptr_t)&DAT_105b4ef0)
-#define GUI_VTABLE_NUMERIC     ((uintptr_t)&DAT_105b4ff0)
+#define GUI_VTABLE_NUMERIC      ((uintptr_t)&DAT_105b4ff0)
 
 /* ---------------------------------------------------------------------------
  * GuiPtrVec — 0x18 bytes, matches cls_105a5c2c
@@ -39,7 +36,7 @@
 typedef struct GuiPtrVec {
   void    **begin;              /* +0x00: start of pointer array           */
   void    **end;                /* +0x04: end of pointer array             */
-  uint8_t  _rest[0x10];        /* +0x08..+0x17: internal bookkeeping      */
+  uint8_t   _rest[0x10];        /* +0x08..+0x17: internal bookkeeping      */
 } GuiPtrVec;
 
 typedef char _gui_ptrvec_size_check[(sizeof(GuiPtrVec) == 0x18) ? 1 : -1];
@@ -51,12 +48,12 @@ typedef char _gui_ptrvec_off_end_check[(offsetof(GuiPtrVec, end) == 0x04) ? 1 : 
  * --------------------------------------------------------------------------- */
 
 typedef struct GuiComponent {
-  void     *drawable;           /* +0x00: drawable object (vtable at +0x20) */
-  uint32_t  component_id;       /* +0x04: unique component identifier       */
-  uint8_t   visible;            /* +0x08: nonzero when visible (init 1)     */
-  uint8_t   dirty;              /* +0x09: redraw needed (init 0)            */
-  uint8_t   _pad_0a[2];        /* +0x0a..+0x0b                             */
-  const vtbl_entry *vtable;     /* +0x0c: component vtable                  */
+  void             *drawable;      /* +0x00: drawable object (vtable at +0x20) */
+  uint32_t          component_id;  /* +0x04: unique component identifier       */
+  uint8_t           visible;       /* +0x08: nonzero when visible (init 1)     */
+  uint8_t           dirty;         /* +0x09: redraw needed (init 0)            */
+  uint8_t           _pad_0a[2];    /* +0x0a..+0x0b                             */
+  const vtbl_entry *vtable;        /* +0x0c: component vtable                  */
 } GuiComponent;
 
 typedef char _gui_comp_size_check[(sizeof(GuiComponent) == 0x10) ? 1 : -1];
@@ -65,85 +62,6 @@ typedef char _gui_comp_off_id_check[(offsetof(GuiComponent, component_id) == 0x0
 typedef char _gui_comp_off_visible_check[(offsetof(GuiComponent, visible) == 0x08) ? 1 : -1];
 typedef char _gui_comp_off_dirty_check[(offsetof(GuiComponent, dirty) == 0x09) ? 1 : -1];
 typedef char _gui_comp_off_vtable_check[(offsetof(GuiComponent, vtable) == 0x0c) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
- * GuiItem — cls_105b48dc, 0x48 bytes
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiItem {
-  GuiComponent base;            /* +0x00..+0x0f                             */
-  void        *listener;        /* +0x10: listener object (vt[2]=get_default_focus_id,
-                                   vt[3]=on_focus_gain, vt[4]=on_focus_blur)     */
-  uint8_t      focusable;       /* +0x14: can receive focus (init 1)        */
-  uint8_t      active_state;    /* +0x15: currently active (init 1)         */
-  uint8_t      _pad_16[2];     /* +0x16..+0x17                             */
-  GuiPtrVec    sub_items;       /* +0x18..+0x2f: sub-item pointer vector    */
-  GuiPtrVec    next_links;      /* +0x30..+0x47: next/prev link vector      */
-} GuiItem;
-
-typedef char _gui_item_size_check[(sizeof(GuiItem) == 0x48) ? 1 : -1];
-typedef char _gui_item_off_listener_check[(offsetof(GuiItem, listener) == 0x10) ? 1 : -1];
-typedef char _gui_item_off_focusable_check[(offsetof(GuiItem, focusable) == 0x14) ? 1 : -1];
-typedef char _gui_item_off_active_check[(offsetof(GuiItem, active_state) == 0x15) ? 1 : -1];
-typedef char _gui_item_off_subitems_check[(offsetof(GuiItem, sub_items) == 0x18) ? 1 : -1];
-typedef char _gui_item_off_nextlinks_check[(offsetof(GuiItem, next_links) == 0x30) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
- * GuiNextLink — 0x08 bytes (element of GuiItem.next_links array)
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiNextLink {
-  void    *target;              /* +0x00: target component                  */
-  int      key_dir;             /* +0x04: key direction for navigation      */
-} GuiNextLink;
-
-typedef char _gui_nextlink_size_check[(sizeof(GuiNextLink) == 0x08) ? 1 : -1];
-typedef char _gui_nextlink_off_target_check[(offsetof(GuiNextLink, target) == 0x00) ? 1 : -1];
-typedef char _gui_nextlink_off_keydir_check[(offsetof(GuiNextLink, key_dir) == 0x04) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
- * GuiContainer — cls_105b44b4 & cls_105b47b4, 0x68 bytes
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiContainer {
-  GuiItem      base;            /* +0x00..+0x47                             */
-  GuiPtrVec    children;        /* +0x48..+0x5f: child component vector     */
-  GuiComponent **focused_item;  /* +0x60: pointer into children array       */
-  uint8_t      nav_enabled;     /* +0x64: navigation enabled (init 1)       */
-  uint8_t      _pad_65[3];     /* +0x65..+0x67                             */
-} GuiContainer;
-
-typedef char _gui_cont_size_check[(sizeof(GuiContainer) == 0x68) ? 1 : -1];
-typedef char _gui_cont_off_children_check[(offsetof(GuiContainer, children) == 0x48) ? 1 : -1];
-typedef char _gui_cont_off_focused_check[(offsetof(GuiContainer, focused_item) == 0x60) ? 1 : -1];
-typedef char _gui_cont_off_nav_check[(offsetof(GuiContainer, nav_enabled) == 0x64) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
- * GuiTextBuffer — 0x08 bytes
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiTextBuffer {
-  uint8_t   *data;              /* +0x00: heap_alloc_2(0x280) text storage  */
-  uint16_t   format_flags;      /* +0x04: text formatting flags (init 0)    */
-  uint16_t   byte_len;          /* +0x06: current text length in bytes      */
-} GuiTextBuffer;
-
-typedef char _gui_textbuf_size_check[(sizeof(GuiTextBuffer) == 0x08) ? 1 : -1];
-typedef char _gui_textbuf_off_data_check[(offsetof(GuiTextBuffer, data) == 0x00) ? 1 : -1];
-typedef char _gui_textbuf_off_flags_check[(offsetof(GuiTextBuffer, format_flags) == 0x04) ? 1 : -1];
-typedef char _gui_textbuf_off_len_check[(offsetof(GuiTextBuffer, byte_len) == 0x06) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
- * GuiTextComponent — cls_105b46cc, 0x18 bytes
- * --------------------------------------------------------------------------- */
-
-typedef struct GuiTextComponent {
-  GuiComponent base;            /* +0x00..+0x0f                             */
-  GuiTextBuffer text_buf;       /* +0x10..+0x17: text buffer                */
-} GuiTextComponent;
-
-typedef char _gui_textcomp_size_check[(sizeof(GuiTextComponent) == 0x18) ? 1 : -1];
-typedef char _gui_textcomp_off_textbuf_check[(offsetof(GuiTextComponent, text_buf) == 0x10) ? 1 : -1];
 
 /* ---------------------------------------------------------------------------
  * Genuine virtual-call inline helpers
@@ -185,5 +103,33 @@ static inline const vtbl_entry *gui_drawable_vtable(void *drawable)
 {
   return *(const vtbl_entry *const *)((const char *)drawable + 0x20);
 }
+
+/* ---------------------------------------------------------------------------
+ * GuiComponent methods (23 methods, cpu/src/198_event_dispatch/gui_component.c)
+ * --------------------------------------------------------------------------- */
+
+void          gui_component_set_drawable_flag(GuiComponent *self, uint8_t flag);
+void          gui_component_set_pos(GuiComponent *self, uint32_t pos_ptr);
+void          gui_component_get_pos(void *out_pos, GuiComponent *self);
+void          gui_component_get_bounds_a(void *out_bounds, GuiComponent *self);
+void          gui_component_get_bounds_b(void *out_bounds, GuiComponent *self);
+GuiComponent *gui_component_new(GuiComponent *self);
+void          gui_component_delete(GuiComponent *self, uint flags);
+uint32_t      gui_component_noop_slot11(uint32_t val);
+uint8_t       gui_component_is_visible(GuiComponent *self);
+uint32_t      gui_component_noop_slot12(uint32_t val);
+uint32_t      gui_component_noop_slot14(uint32_t val);
+void          gui_component_attach_drawable(GuiComponent *self, void *drawable, uint32_t style);
+void          gui_component_set_id(GuiComponent *self, uint32_t value);
+uint32_t      gui_component_get_id(GuiComponent *self);
+uint32_t      gui_component_get_drawable(GuiComponent *self);
+uint32_t      gui_component_stub_false(void);
+void          gui_component_set_dirty(GuiComponent *self, uint8_t val);
+uint8_t       gui_component_is_dirty(GuiComponent *self);
+uint32_t      gui_component_noop_slot23(uint32_t val);
+uint32_t      gui_component_noop_slot24(uint32_t val);
+GuiComponent *gui_component_match_id(GuiComponent *self, int id);
+void          gui_component_set_drawable_style(GuiComponent *self, uint32_t style);
+void          gui_component_set_drawable_mask(GuiComponent *self, uint32_t mask);
 
 #endif /* GUI_COMPONENT_H */

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 uint32_t register_menu_item_if_enabled_103b69aa(int param_1)
 
@@ -22,7 +23,7 @@ uint32_t register_menu_item_if_enabled_103b69aa(int param_1)
   
   uVar1 = 0;
   if (*(char *)(param_1 + 4) != '\0') {
-    uVar1 = gui_component_is_visible((uint32_t)menu_item_register(param_1 + 8,0x2030005));
+    uVar1 = gui_component_is_visible((GuiComponent *)(uintptr_t)menu_item_register(param_1 + 8,0x2030005));
   }
   return uVar1;
 }

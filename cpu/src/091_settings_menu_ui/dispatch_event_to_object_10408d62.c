@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_text.h"
 
 void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int param_4)
 
@@ -66,7 +67,7 @@ void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int
       *(uint32_t *)((int)aiStack_14 + iVar9) = *(uint32_t *)(iVar8 + (int)param_3);
       iVar9 = iVar8;
     } while (iVar8 != 0);
-    gui_text_set_buffer(piVar7,aiStack_14 + 1,uChan);
+    gui_text_set_buffer((GuiTextComponent *)piVar7, (const GuiTextBuffer *)(aiStack_14 + 1), uChan);
     (((vtbl_entry*)(piVar7[3]))[1].fn)((int)*(short *)(piVar7[3] + 8) + (int)piVar7,1);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar5 + 0xc) + 8) + iVar5,1);
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar6 + 0xc) + 8) + iVar6,1);

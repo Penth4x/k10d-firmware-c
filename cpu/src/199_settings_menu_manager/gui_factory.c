@@ -55,6 +55,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_text.h"
+#include "gui_focus_container.h"
+#include "gui_container.h"
 #include "gui_box.h"
 #include "gui_rect.h"
 #include "gui_decorator.h"
@@ -343,7 +346,7 @@ void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, v
   if (tmp_c == 0) {
     console_printf(&DAT_105b5158/*ROM*/,result,arg_c,arg_d);
   }
-  gui_component_set_id(tmp_c,obj_fields[5]);
+  gui_component_set_id((GuiComponent *)(void *)tmp_c, obj_fields[5]);
   if ((obj_fields[8] == 2) || (obj_fields[6] == 5)) {
     gui_comp_vcall1((GuiComponent *)(void *)tmp_c, 27, *(uint32_t *)(self->osd_ctx + 4));
   }
@@ -605,7 +608,7 @@ cls_105b44b4 * gui_factory_new_container(GuiComponentFactory *self)
     obj_ptr = (cls_105b44b4 *)0x0;
   }
   else {
-    gui_container_new(obj_ptr);
+    gui_container_new((GuiContainer *)(void *)obj_ptr);
   }
   return obj_ptr;
 }
@@ -689,7 +692,7 @@ cls_105b47b4 * gui_factory_new_focus_container(GuiComponentFactory *self)
     obj_ptr = (cls_105b47b4 *)0x0;
   }
   else {
-    gui_focus_container_new(obj_ptr);
+    gui_focus_container_new((GuiFocusContainer *)(void *)obj_ptr);
   }
   return obj_ptr;
 }
@@ -709,7 +712,7 @@ int gui_factory_build_bitmap_focus_container(GuiComponentFactory *self, int r5_i
   drawable_ret = gui_factory_new_bitmap_drawable(self, r5_in, (uint32_t)(arg3), (uint32_t)(arg4));
   obj_ptr = (cls_105b47b4 *)heap_alloc((void *)0x68);
   if (obj_ptr != (cls_105b47b4 *)0x0) {
-    gui_focus_container_new(obj_ptr);
+    gui_focus_container_new((GuiFocusContainer *)(void *)obj_ptr);
     gui_comp_vcall2((GuiComponent *)(void *)obj_ptr, 16, drawable_ret, 0);
   }
   return (int)obj_ptr;
@@ -730,7 +733,7 @@ int gui_factory_build_icon_focus_container(GuiComponentFactory *self, int r5_in,
   drawable_ret = gui_factory_new_icon_drawable(self, r5_in, arg3, arg4);
   obj_ptr = (cls_105b47b4 *)heap_alloc((void *)0x68);
   if (obj_ptr != (cls_105b47b4 *)0x0) {
-    gui_focus_container_new(obj_ptr);
+    gui_focus_container_new((GuiFocusContainer *)(void *)obj_ptr);
     gui_comp_vcall2((GuiComponent *)(void *)obj_ptr, 16, drawable_ret, 0);
   }
   return (int)obj_ptr;
@@ -947,7 +950,7 @@ int gui_factory_wrap_text(GuiComponentFactory *self, uint32_t drawable_ptr)
 {
   int text_obj;
 
-  text_obj = (uintptr_t)(gui_text_component_new((cls_105b46cc *)0x0));
+  text_obj = (int)(uintptr_t)gui_text_component_new(NULL);
   gui_comp_vcall2((GuiComponent *)(void *)text_obj, 16, (int)drawable_ptr, 0);
   return text_obj;
 }

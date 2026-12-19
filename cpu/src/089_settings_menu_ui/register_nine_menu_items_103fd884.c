@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void register_nine_menu_items_103fd884(cls_10597dcc *_self_p1)
 
@@ -34,7 +35,7 @@ void register_nine_menu_items_103fd884(cls_10597dcc *_self_p1)
   iVar1 = menu_item_register(*param_1,0x18e0063);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,0x18e005b);
-  gui_component_set_drawable_flag((int *)(iVar1),(uint8_t)(0));
+  gui_component_set_drawable_flag((GuiComponent *)(iVar1),(uint8_t)(0));
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   iVar1 = menu_item_register(*param_1,*(byte *)((int)param_1 + 0x22) + 0x18e0012);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);

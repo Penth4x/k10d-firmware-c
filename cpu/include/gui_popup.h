@@ -8,7 +8,7 @@
 #ifndef GUI_POPUP_H
 #define GUI_POPUP_H
 
-#include "gui_component.h"
+#include "gui_container.h"
 
 typedef struct GuiPopupWindow {
   GuiContainer base;            /* +0x00..+0x67: GuiContainer base          */

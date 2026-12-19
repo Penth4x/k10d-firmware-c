@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 #include "gui_item.h"
 #include "gui_decorator.h"
 
@@ -153,7 +154,7 @@ void gui_decorator_find_by_id(GuiDecoratorItem *self, int id)
  * @end */
 void gui_decorator_get_drawable(GuiDecoratorItem *self)
 {
-  int result = gui_component_get_drawable((uint32_t *)(void *)self);
+  int result = (int)gui_component_get_drawable(&self->base.base);
   if ((result == 0) && (self->wrapped != (GuiComponent *)0)) {
     gui_comp_vcall0(self->wrapped, 18);
   }
@@ -182,7 +183,7 @@ void gui_decorator_set_visible(GuiDecoratorItem *self, uint32_t visible)
  * @end */
 void gui_decorator_check_dirty(GuiDecoratorItem *self)
 {
-  if (gui_component_is_dirty((int)(uintptr_t)self) == 0) {
+  if (gui_component_is_dirty(&self->base.base) == 0) {
     if (self->wrapped != (GuiComponent *)0) {
       gui_comp_vcall0(self->wrapped, 22);
     }
