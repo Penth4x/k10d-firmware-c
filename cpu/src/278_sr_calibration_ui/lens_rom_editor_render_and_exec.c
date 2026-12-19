@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 int * lens_rom_editor_render_and_exec(int *param_1)
 

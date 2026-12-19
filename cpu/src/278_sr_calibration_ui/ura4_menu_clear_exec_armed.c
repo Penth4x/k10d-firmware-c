@@ -1,9 +1,10 @@
 /* @k10d ura4_menu_clear_exec_armed @ 0x1051f602
- * Clear exec_armed flag at +0x50.
+ * URA4 menu: clear exec_armed flag at +0x50 to 0.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 void ura4_menu_clear_exec_armed(void *param_1)
 

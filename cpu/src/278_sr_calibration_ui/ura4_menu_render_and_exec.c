@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 uint32_t * ura4_menu_render_and_exec(uint32_t *param_1, uint32_t param_2, uint32_t param_3, void *param_4)
 
@@ -32,14 +33,14 @@ uint32_t * ura4_menu_render_and_exec(uint32_t *param_1, uint32_t param_2, uint32
   cVar3 = ura4_menu_is_exec_armed(param_1);
   if (cVar3 != '\0') {
     trigger_sr_cal_transfer_104867c0((int)param_1);
-    if (uVar5 == 2) {
+    if (uVar5 == URA4_ROW_LENS_LOAD) {
       eeprom_svc_save_lens_csv((int)(*param_1),(void *)(0x105d6e3c/*ROM*/));
       eeprom_svc_load_verify_lens_csv((int)(*param_1),(void *)(0x105d6e4c/*ROM*/));
     }
-    else if (uVar5 == 3) {
+    else if (uVar5 == URA4_ROW_LENS_SAVE) {
       eeprom_svc_save_lens_csv((int)(*param_1),(void *)(0x105d6e5c/*ROM*/));
     }
-    else if (uVar5 == 5) {
+    else if (uVar5 == URA4_ROW_BOARD_VER) {
       pvVar2 = (void *)(uintptr_t)get_cached_high_nibble();
       format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105d6e6c/*ROM*/,pvVar2,param_4);
       puVar7_h[1] = 7;
@@ -49,7 +50,7 @@ uint32_t * ura4_menu_render_and_exec(uint32_t *param_1, uint32_t param_2, uint32
       check_kernel_call_success_10459fea(0x7d0);
       trigger_sr_cal_transfer_104867c0((int)param_1);
     }
-    else if (uVar5 == 6) {
+    else if (uVar5 == URA4_ROW_DUST_TEST) {
       puVar7_h[1] = 0;
       puVar7_h[3] = 0xff;
       puVar7[0xb] = 0xd;
@@ -57,30 +58,18 @@ uint32_t * ura4_menu_render_and_exec(uint32_t *param_1, uint32_t param_2, uint32
       iVar6 = get_or_create_singleton_object_104bb22a();
       init_and_start_timer_object(*(uint32_t *)(iVar6 + 8));
     }
-    else if (uVar5 == 7) {
+    else if (uVar5 == URA4_ROW_DSP_VER) {
       trigger_sr_cal_transfer_104867c0((int)param_1);
       svc_menu_display_dispatch(*param_1,3,0,__frv_reg_unset(7));
       check_kernel_call_success_10459fea(0x7d0);
     }
   }
-  uVar4 = 2;
-  frame_.iStack_64 = 1;
-  do {
+  for (uVar4 = URA4_ROW_LENS_LOAD; uVar4 <= URA4_ROW_DSP_VER; uVar4++) {
     puVar7_h[1] = 7;
     puVar7_h[3] = 0xff;
     puVar7[0xb] = 0;
     build_and_dispatch_draw_params((int)param_1,(uint32_t)(uVar4 & 0xffff),(uint32_t)(0),(byte *)(0x105d6e9c/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-    puVar7_h[1] = 7;
-    puVar7_h[3] = 0xff;
-    puVar7[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,(uint32_t)(uVar4 + 1 & 0xffff),(uint32_t)(0),(byte *)(0x105d6e9c/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-    puVar7_h[1] = 7;
-    puVar7_h[3] = 0xff;
-    puVar7[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,(uint32_t)(uVar4 + 2 & 0xffff),(uint32_t)(0),(byte *)(0x105d6e9c/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-    frame_.iStack_64 = frame_.iStack_64 + -1;
-    uVar4 = uVar4 + 3;
-  } while (-1 < frame_.iStack_64);
+  }
   puVar7_h[1] = 7;
   puVar7_h[3] = 0xff;
   puVar7[0xb] = 0;
