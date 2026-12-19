@@ -34,14 +34,14 @@ int dispatch_mode_transition_104b7cd0(int param_1,void *param_2,int param_3)
     iVar2 = cpucom_ctrl_cmd_0x79_set_flag((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
   }
   else if (param_3 == 1) {
-    iVar2 = cpucom_ctrl_cmd_0x7c((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x78_set_busy((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
   }
   else {
     if (param_3 != 2) {
       bVar1 = true;
       goto LAB_104b7d4a;
     }
-    iVar2 = cpucom_ctrl_cmd_0x78_set_busy((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x7a_set_flag((int *)(*(uint32_t *)(param_1 + 0xc)),(char *)(param_1 + 4));
   }
   bVar1 = iVar2 == 0;
 LAB_104b7d4a:

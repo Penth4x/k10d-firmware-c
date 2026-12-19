@@ -14,18 +14,16 @@
 uint32_t cpucom_ctrl_cmd_0x7c(int *param_1,void *param_2,int param_3)
 
 {
-  void *pvVar1;
-  uint32_t uVar2;
-  void *pvVar3;
+  void *tx_msg;
+  uint32_t ret;
   
-  cpucom_msg_set_byte((int)param_1,0,param_3 != 0,0xff);
-  cpucom_msg_set_cmd((void*)(param_1[6]),DAT_105a71f0/*ROM*/);
-  cpucom_resp_set_insize((void *)param_1[6],(uint)DAT_105a71f1/*ROM*/);
-  pvVar3 = (void *)param_1[6];
-  pvVar1 = cpucom_get_tx_buf((int)param_1);
-  set_ptr_if_field_is_null(pvVar3,pvVar1);
-  set_object_field_at_offset_0x14((void *)param_1[6],param_2);
-  write_word_at_offset_16((void *)param_1[6],0x104000d);
-  uVar2 = get_registered_reply_code(param_1,param_1[6]);
-  return uVar2;
+  cpucom_msg_set_byte((int)param_1, 0, param_3 != 0, 0xff);
+  tx_msg = cpucom_get_tx_msg((int)param_1);
+  cpucom_msg_set_cmd(tx_msg, DAT_105a71f0/*ROM*/);
+  cpucom_resp_set_insize(cpucom_get_reply_ctx((int)param_1), (uint)DAT_105a71f1/*ROM*/);
+  set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf((int)param_1));
+  set_object_field_at_offset_0x14(tx_msg, param_2);
+  write_word_at_offset_16(tx_msg, 0x104000d);
+  ret = get_registered_reply_code(param_1, (uint32_t)tx_msg);
+  return ret;
 }

@@ -35,18 +35,18 @@ char cpucom_dispatch_cmd_byte(int param_1,char param_2)
     goto LAB_10461cce;
   case '\x04':
     /* Index 4 (cmd 0x78): clear busy flag +0x50 */
-    *(uint8_t *)(param_1 + 0x50) = 0;
+    cpucom_set_busy_flag(param_1, 0);
     ev = 0x01040011;
     break;
   case '\x05':
     /* Index 5 (cmd 0x79): notify listener, clear flag +0x51 */
-    invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01040012,0);
-    *(uint8_t *)(param_1 + 0x51) = 0;
+    invoke_listener_slot_two(cpucom_get_lock_obj(param_1), 0x01040012, 0);
+    cpucom_set_flag(param_1, 0);
     goto LAB_10461cce;
   case '\x06':
     /* Index 6 (cmd 0x7a): notify listener, clear flag +0x51 */
-    invoke_listener_slot_two((int *)(param_1 + 0x1c),0x01040013,0);
-    *(uint8_t *)(param_1 + 0x51) = 0;
+    invoke_listener_slot_two(cpucom_get_lock_obj(param_1), 0x01040013, 0);
+    cpucom_set_flag(param_1, 0);
     goto LAB_10461cce;
   case '\a':
     /* Index 7 (cmd 0x7e): notify listener */
@@ -57,7 +57,7 @@ char cpucom_dispatch_cmd_byte(int param_1,char param_2)
     ev = 0x01040015;
     break;
   }
-  invoke_listener_slot_two((int *)(param_1 + 0x1c),ev,0);
+  invoke_listener_slot_two(cpucom_get_lock_obj(param_1), ev, 0);
  LAB_10461cce:
   /* Signal event flag bit 0x2 at +0x34 */
   set_flg_obj(cpucom_get_event_flg(param_1), 0x2);

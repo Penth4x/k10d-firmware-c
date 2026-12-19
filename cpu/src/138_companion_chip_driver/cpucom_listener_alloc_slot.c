@@ -9,27 +9,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 uint32_t cpucom_listener_alloc_slot(void *param_1,int param_2,uint32_t param_3)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
+  int slot;
   
   if (param_2 < 9) {
-    /* listeners[9][4] at +0x54: each channel has 4 slots (16 bytes) */
-    iVar2 = 0;
-    iVar3 = param_2 * 0x10;
-    iVar1 = iVar3;
-    do {
-      if (*(int *)((int)param_1 + iVar1 + 0x54) == 0) {
-        *(uint32_t *)((int)param_1 + iVar2 * 4 + iVar3 + 0x54) = param_3;
+    /* Find first free listener slot for this channel */
+    for (slot = 0; slot < 4; slot++) {
+      if (cpucom_get_listener((int)param_1, param_2, slot) == (int *)0x0) {
+        cpucom_set_listener((int)param_1, param_2, slot, (int *)param_3);
         return 1;
       }
-      iVar1 = iVar1 + 4;
-      iVar2 = iVar2 + 1;
-    } while (iVar1 < iVar3 + 0x10);
+    }
   }
   return 0;
 }
