@@ -11,22 +11,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "modset_parser.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void modset_task_body(int *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
+void modset_task_body(int *raw_self, uint32_t task_id, uint32_t event_type, uint32_t event_data)
 {
-  int iVar1;
-  uint uStack_c;
-  
-  uStack_c = 0;
+  ModsetParser *self = (ModsetParser *)(void *)raw_self;
+  int dispatch_result;
+  uint wake_mask;
+
+  wake_mask = 0;
   do {
     do {
-      eventflag_wai_flg(param_1 + 0x19,1,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(param_1 + 0x19,uStack_c);
-    } while ((uStack_c & 1) == 0);
-    iVar1 = service_op_dispatch((int *)(param_1),(char *)((int)param_1 + 0x6d),(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
-    param_1[0x21] = iVar1;
-    *(uint8_t *)(param_1 + 0x1b) = 1;
+      eventflag_wai_flg(self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(self->wake_flg, wake_mask);
+    } while ((wake_mask & 1) == 0);
+
+    dispatch_result = service_op_dispatch((int *)raw_self, (char *)self->token_flags,
+                                          (void *)(uint32_t)event_type, (void *)(uint32_t)event_data);
+    self->next_screen = dispatch_result;
+    self->done_flag = 1;
   } while( true );
 }

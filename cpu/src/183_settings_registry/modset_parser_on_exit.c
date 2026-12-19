@@ -14,5 +14,4 @@ void modset_parser_on_exit(int param_1)
 {
   trigger_sr_cal_transfer_104867c0(param_1);
   call_helper_with_second_field_104867ae(param_1);
-  return;
 }

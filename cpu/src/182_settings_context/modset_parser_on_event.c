@@ -8,16 +8,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "modset_parser.h"
+
 int modset_parser_on_event(int param_1,int param_2)
 
 {
+  ModsetParser *self = (ModsetParser *)(void *)param_1;
+
   if (param_2 == 2) {
-    if (*(char *)(param_1 + 0x6c) != '\0') {
-      param_1 = *(int *)(param_1 + 0x84);
+    if (self->done_flag != '\0') {
+      param_1 = self->next_screen;
     }
   }
   else if (param_2 == 1) {
-    *(uint8_t *)(param_1 + 0x31) = 1;
+    self->exit_flag = 1;
   }
   return param_1;
 }
