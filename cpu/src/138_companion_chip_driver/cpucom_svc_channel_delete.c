@@ -1,15 +1,15 @@
-/* @k10d cls_105a7320_delete @ 0x10461ddc
- * name: verified (structural evidence: stores vtable 0x105a7320 to *this; heap_free(this) under (param_2 & 1))
+/* @k10d cpucom_svc_channel_delete @ 0x10461ddc
+ * name: verified (ROM-verified: CPUCOM SVC channel destructor, vtable 0x105a7320)
  * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
- *   Deleting destructor of class cls_105a7320 (vtable 0x105a7320): resets the vtable,
- *   destroys members/base, and frees the object when flags&1.
+ *   Deleting destructor of class cls_105a7320 (CPUCOM SVC channel).
+ *   Resets the vtable, destroys members/base, frees the object when flags&1.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a7320_delete(cls_105a7320 *param_1, uint param_2)
+void cpucom_svc_channel_delete(cls_105a7320 *param_1, uint param_2)
 
 {
   if (param_1 != (cls_105a7320 *)0x0) {

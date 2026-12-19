@@ -12,8 +12,8 @@ void read_two_bytes_and_combine(uint32_t param_1)
   uint32_t uVar1;
   uint32_t uVar2;
   
-  uVar1 = read_and_mask_byte_1046786c(param_1,5,0xff);
-  uVar2 = read_and_mask_byte_1046786c(param_1,4,0xff);
-  pack_two_byte_value_10467876(param_1,uVar1,uVar2);
+  uVar1 = fwver_read_masked_byte(param_1,5,0xff);
+  uVar2 = fwver_read_masked_byte(param_1,4,0xff);
+  fwver_pack_u16_be(param_1,uVar1,uVar2);
   return;
 }

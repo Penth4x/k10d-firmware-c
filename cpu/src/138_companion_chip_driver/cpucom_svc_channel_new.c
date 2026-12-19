@@ -1,15 +1,15 @@
-/* @k10d cls_105a7320_new @ 0x10461d96
- * name: verified (structural evidence: heap_alloc(0x48) when NULL; stores vtable 0x105a7320; returns param_1)
+/* @k10d cpucom_svc_channel_new @ 0x10461d96
+ * name: verified (ROM-verified: CPUCOM SVC channel constructor, vtable 0x105a7320, 0x48 bytes)
  * unit: 138_companion_chip_driver (CPUCOM Service/Memory/EEPROM & Control Command Channel)
  * purpose:
- *   Constructor of class cls_105a7320 (vtable 0x105a7320, 0x48 bytes): heap-allocates the
- *   object when this is NULL, initialises it with vtable pointers, and returns it.
+ *   Constructor of class cls_105a7320 (CPUCOM SVC channel).
+ *   Heap-allocates the object when this is NULL, initializes with vtable pointers, returns it.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_105a7320_new(uint32_t *param_1)
+uint32_t * cpucom_svc_channel_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||

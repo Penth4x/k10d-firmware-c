@@ -1,18 +1,16 @@
-/* @k10d cls_105a8040_new @ 0x104678e4
- * name: verified (structural evidence: heap_alloc(0x294) when NULL; stores vtable 0x105a8040; returns param_1)
- * unit: 146_firmware_update (unit names are model-proposed)
+/* @k10d fw_updater_new @ 0x104678e4
+ * name: verified (ROM-verified: FW updater constructor, vtable 0x105a8040, 0x294 bytes)
+ * unit: 146_firmware_update
  * purpose:
- *   Constructor of class cls_105a8040 (vtable 0x105a8040, 0x294 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x294) when NULL; stores vtable 0x105a8040; returns param_1
+ *   Constructor of class cls_105a8040 (FW updater).
+ *   Heap-allocates the object when this is NULL, initializes it, returns it.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fw_updater.h"
 
-uint32_t * cls_105a8040_new(uint32_t *param_1)
+uint32_t * fw_updater_new(uint32_t *param_1)
 {
   int i;
 

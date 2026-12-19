@@ -8,7 +8,7 @@
  *   Takes a struct pointer and a flags word. If the pointer is non-NULL and the fields at
  *   offsets 0x4 and 0xc are non-zero, it calls heap_free_2 on the value at offset 0x4. If
  *   bit 0 of the flags is set, it calls heap_free on the struct pointer. The caller
- *   cls_105a7ea0_delete uses this to destroy a member and free the object, consistent with
+ *   cpucom_irq15_task_delete uses this to destroy a member and free the object, consistent with
  *   a generic cleanup routine.
  * @end */
 #include "frv_intrinsics.h"

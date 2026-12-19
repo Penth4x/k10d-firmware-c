@@ -7,7 +7,7 @@
  * summary:
  *   The function takes a single argument, calls combine_two_lookup_results and
  *   combine_two_byte_values with that argument, and passes the two return values along with
- *   the original argument to pack_two_word_value_10467880. All three callees are unnamed,
+ *   the original argument to fwver_pack_u32_halves. All three callees are unnamed,
  *   so the specific subsystem or behavior cannot be determined from the pseudocode alone.
  *   The module context suggests firmware update, but the code does not reveal specific
  *   update operations.
@@ -23,5 +23,5 @@ void call_two_helpers_then_third(uint32_t param_1)
 
   uVar1 = combine_two_lookup_results(param_1);
   uVar2 = combine_two_byte_values(param_1);
-  pack_two_word_value_10467880(param_1, uVar1, uVar2);
+   fwver_pack_u32_halves(param_1, uVar1, uVar2);
 }

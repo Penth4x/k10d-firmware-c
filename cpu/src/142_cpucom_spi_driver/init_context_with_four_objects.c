@@ -68,7 +68,7 @@ void init_context_with_four_objects(void *param_1)
     iVar2 = 0;
   }
   else {
-    cls_105a7ea0_new((uint32_t *)(iVar2));
+     cpucom_irq15_task_new((uint32_t *)(iVar2));
   }
   *(int *)((int)param_1 + 0x10) = iVar2;
   *(uint32_t *)(iVar2 + 0x30) = *(uint32_t *)(iVar1 + 8);

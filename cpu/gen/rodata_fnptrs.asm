@@ -8766,7 +8766,7 @@
 	.SECTION	FP_105a73ac, CONST, LOCATE=0x105a73ac
 	.DATA.L	_empty_stub_104651f0
 	.SECTION	FP_105a73bc, CONST, LOCATE=0x105a73bc
-	.DATA.L	_cls_105a7320_delete
+	.DATA.L	_cpucom_svc_channel_delete
 	.SECTION	FP_105a73c4, CONST, LOCATE=0x105a73c4
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a76cc, CONST, LOCATE=0x105a76cc
@@ -8796,7 +8796,7 @@
 	.SECTION	FP_105a7a38, CONST, LOCATE=0x105a7a38
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a7b38, CONST, LOCATE=0x105a7b38
-	.DATA.L	_cls_105a7a9c_delete
+	.DATA.L	_cpucom_disp_channel_delete
 	.SECTION	FP_105a7b40, CONST, LOCATE=0x105a7b40
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a7bcc, CONST, LOCATE=0x105a7bcc
@@ -8868,7 +8868,7 @@
 	.SECTION	FP_105a7ecc, CONST, LOCATE=0x105a7ecc
 	.DATA.L	_cpucom_poll_on_irq15
 	.SECTION	FP_105a7ed4, CONST, LOCATE=0x105a7ed4
-	.DATA.L	_cpucom_irq15_on_event_0x1090001
+	.DATA.L	_cpucom_irq15_on_status_dirty_event
 	.SECTION	FP_105a7edc, CONST, LOCATE=0x105a7edc
 	.DATA.L	_cpucom_irq15_stub_true_a
 	.SECTION	FP_105a7ee4, CONST, LOCATE=0x105a7ee4
@@ -8876,21 +8876,21 @@
 	.SECTION	FP_105a7eec, CONST, LOCATE=0x105a7eec
 	.DATA.L	_ui_task5_body
 	.SECTION	FP_105a7efc, CONST, LOCATE=0x105a7efc
-	.DATA.L	_cls_105a7ea0_delete
+	.DATA.L	_cpucom_irq15_task_delete
 	.SECTION	FP_105a7f04, CONST, LOCATE=0x105a7f04
-	.DATA.L	_cpucom_irq15_on_event_0x1090001
+	.DATA.L	_cpucom_irq15_on_status_dirty_event
 	.SECTION	FP_105a7f14, CONST, LOCATE=0x105a7f14
-	.DATA.L	_cls_105a7ea0_delete
+	.DATA.L	_cpucom_irq15_task_delete
 	.SECTION	FP_105a7f1c, CONST, LOCATE=0x105a7f1c
 	.DATA.L	_cpucom_irq15_stub_true_a
 	.SECTION	FP_105a7f24, CONST, LOCATE=0x105a7f24
 	.DATA.L	_cpucom_irq15_stub_true_b
 	.SECTION	FP_105a7f34, CONST, LOCATE=0x105a7f34
-	.DATA.L	_cls_105a7ea0_delete
+	.DATA.L	_cpucom_irq15_task_delete
 	.SECTION	FP_105a7f3c, CONST, LOCATE=0x105a7f3c
 	.DATA.L	_ui_task5_body
 	.SECTION	FP_105a7f4c, CONST, LOCATE=0x105a7f4c
-	.DATA.L	_cls_105a7ea0_delete
+	.DATA.L	_cpucom_irq15_task_delete
 	.SECTION	FP_105a7f54, CONST, LOCATE=0x105a7f54
 	.DATA.L	_cpucom_poll_on_irq15
 	.SECTION	FP_105a7f5c, CONST, LOCATE=0x105a7f5c
@@ -8898,7 +8898,7 @@
 	.SECTION	FP_105a7f64, CONST, LOCATE=0x105a7f64
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105a8064, CONST, LOCATE=0x105a8064
-	.DATA.L	_empty_stub_104678e2
+	.DATA.L	_fw_updater_noop_stub
 	.SECTION	FP_105a8b58, CONST, LOCATE=0x105a8b58
 	.DATA.L	_empty_stub_1046b6d2
 	.SECTION	FP_105a8b60, CONST, LOCATE=0x105a8b60
@@ -9576,7 +9576,7 @@
 	.SECTION	FP_105b396c, CONST, LOCATE=0x105b396c
 	.DATA.L	_release_aging_screen_task_loop
 	.SECTION	FP_105b3ac0, CONST, LOCATE=0x105b3ac0
-	.DATA.L	_cls_105b3a84_delete
+	.DATA.L	_si_all_on_screen_delete
 	.SECTION	FP_105b3ac8, CONST, LOCATE=0x105b3ac8
 	.DATA.L	_si_all_on_screen_task_loop
 	.SECTION	FP_105b3d18, CONST, LOCATE=0x105b3d18

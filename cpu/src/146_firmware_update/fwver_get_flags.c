@@ -11,5 +11,5 @@
 
 void fwver_get_flags(uint32_t obj)
 {
-  read_and_mask_byte_1046786c(obj, 6, 0xff);
+   fwver_read_masked_byte(obj, 6, 0xff);
 }

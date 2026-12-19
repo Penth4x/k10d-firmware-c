@@ -1,17 +1,15 @@
-/* @k10d cls_105d6fa0_new @ 0x1051f60a
- * name: verified (structural evidence: heap_alloc(0x88) when NULL; stores vtable 0x105d6fa0; returns param_1)
- * unit: 278_sr_calibration_ui (unit names are model-proposed)
+/* @k10d lens_rom_editor_new @ 0x1051f60a
+ * name: verified (ROM-verified: Lens ROM Editor constructor, vtable 0x105d6fa0, 0x88 bytes)
+ * unit: 278_sr_calibration_ui
  * purpose:
- *   Constructor of class cls_105d6fa0 (vtable 0x105d6fa0, 0x88 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x88) when NULL; stores vtable 0x105d6fa0; returns param_1
+ *   Constructor of class cls_105d6fa0 (Lens ROM Editor).
+ *   Heap-allocates the object when this is NULL, initializes it, returns it.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105d6fa0_new(cls_105d6fa0 *param_1)
+int lens_rom_editor_new(cls_105d6fa0 *param_1)
 
 {
   if ((param_1 != (cls_105d6fa0 *)0x0) ||

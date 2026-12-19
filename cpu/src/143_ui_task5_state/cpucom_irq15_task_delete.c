@@ -1,4 +1,4 @@
-/* @k10d cls_105a7ea0_delete @ 0x104670ce
+/* @k10d cpucom_irq15_task_delete @ 0x104670ce
  * CpucomIrq15Task: dtor — destroy sub-objects, heap_free if flagged.
  * VERIFIED: stores vtable 0x105a7ea0 to *this; heap_free(this) under (param_2 & 1)
  */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a7ea0_delete(cls_105a7ea0 *param_1, uint param_2)
+void cpucom_irq15_task_delete(cls_105a7ea0 *param_1, uint param_2)
 
 {
   if (param_1 != (cls_105a7ea0 *)0x0) {

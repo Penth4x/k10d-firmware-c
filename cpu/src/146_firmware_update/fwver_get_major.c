@@ -11,5 +11,5 @@
 
 uint32_t fwver_get_major(uint32_t obj)
 {
-  return read_and_mask_byte_1046786c(obj, 0, 0xff);
+   return fwver_read_masked_byte(obj, 0, 0xff);
 }

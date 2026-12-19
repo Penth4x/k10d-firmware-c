@@ -1,4 +1,4 @@
-/* @k10d cls_105b3a84_new @ 0x1048a722
+/* @k10d si_all_on_screen_new @ 0x1048a722
  * name: verified (ROM-verified: SI_ALL_ON Superimpose Screen constructor, vtable 0x105b3a84, 0x6c bytes)
  * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
  * purpose:
@@ -10,7 +10,7 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-int cls_105b3a84_new(cls_105b3a84 *param_1)
+int si_all_on_screen_new(cls_105b3a84 *param_1)
 
 {
   if ((param_1 != (cls_105b3a84 *)0x0) ||

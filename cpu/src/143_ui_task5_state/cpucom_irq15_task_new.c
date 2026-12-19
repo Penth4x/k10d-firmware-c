@@ -1,4 +1,4 @@
-/* @k10d cls_105a7ea0_new @ 0x1046701a
+/* @k10d cpucom_irq15_task_new @ 0x1046701a
  * CpucomIrq15Task: ctor — heap_alloc(0x54), store vtable, init sub-objects.
  * VERIFIED: heap_alloc(0x54) when NULL; stores vtable 0x105a7ea0; returns param_1
  */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_105a7ea0_new(uint32_t *param_1)
+uint32_t * cpucom_irq15_task_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||

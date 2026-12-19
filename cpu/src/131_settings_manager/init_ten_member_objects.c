@@ -14,7 +14,7 @@ void init_ten_member_objects(void *param_1)
   piVar1 = (int *)heap_alloc((void *)0x48);
   *(int **)((int)param_1 + 4) = piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_105a7320_new(piVar1);
+     cpucom_svc_channel_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   }
   piVar1 = (int *)heap_alloc((void *)100);
@@ -44,7 +44,7 @@ void init_ten_member_objects(void *param_1)
   piVar1 = (int *)heap_alloc((void *)0x58);
   *(int **)((int)param_1 + 0x18) = piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_105a7a9c_new(piVar1);
+     cpucom_disp_channel_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   }
   piVar1 = (int *)heap_alloc((void *)0x33c);

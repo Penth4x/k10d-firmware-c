@@ -10,7 +10,7 @@ uint32_t lens_rom_editor_get_instance(void)
 {
   if (iRam8005a2b8 == 0) {
     iRam8005a2b8 = 1;
-    cls_105d6fa0_new((cls_105d6fa0 *)0x8005a230/*SDRAM*/);
+     lens_rom_editor_new((cls_105d6fa0 *)0x8005a230/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800133e4/*SDRAM*/);
   }
   return 0x8005a230/*SDRAM*/;

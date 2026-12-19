@@ -11,6 +11,6 @@ uint extract_byte_from_helper_result(uint32_t param_1)
 {
   int iVar1;
   
-  iVar1 = read_and_mask_byte_1046786c(param_1,6,0xe0);
+   iVar1 = fwver_read_masked_byte(param_1,6,0xe0);
   return iVar1 >> 5 & 0xff;
 }

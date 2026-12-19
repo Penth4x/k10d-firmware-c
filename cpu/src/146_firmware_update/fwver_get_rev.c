@@ -11,5 +11,5 @@
 
 uint32_t fwver_get_rev(uint32_t obj)
 {
-  return read_and_mask_byte_1046786c(obj, 2, 0xff);
+   return fwver_read_masked_byte(obj, 2, 0xff);
 }

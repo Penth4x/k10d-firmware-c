@@ -6,7 +6,7 @@
  *   virtual slot 2 with argument 0.
  * summary:
  *   The function allocates 0x294 bytes from the heap. If successful, it calls
- *   cls_105a8040_new to construct the object and stores the pointer at offset 4 of param_1.
+ *   fw_updater_new to construct the object and stores the pointer at offset 4 of param_1.
  *   It then invokes virtual slot 2 of the newly constructed object (via vtable offset 0x14)
  *   with an argument of 0. The caller's object (param_1) is not directly modified at offset
  *   0, only at offset 4.
@@ -23,7 +23,7 @@ void init_object_with_heap_child_1046af6c(void *param_1)
   piVar1 = (int *)heap_alloc((void *)0x294);
   *(int **)((int)param_1 + 4) = piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_105a8040_new(piVar1);
+     fw_updater_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   }
   return;

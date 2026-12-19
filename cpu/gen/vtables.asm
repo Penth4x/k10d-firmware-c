@@ -4502,7 +4502,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7320_delete
+	.DATA.L	_cpucom_svc_channel_delete
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_svc_register_cmds
 	.DATA.L	0x00000000
@@ -4675,7 +4675,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7a9c_delete
+	.DATA.L	_cpucom_disp_channel_delete
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_register_cmd_slot
 	.DATA.L	0x00000000
@@ -4818,7 +4818,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7ea0_delete
+	.DATA.L	_cpucom_irq15_task_delete
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_irq15_task_init
 	.DATA.L	0x00000000
@@ -4827,11 +4827,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8040_delete
+	.DATA.L	_fw_updater_delete
 	.DATA.L	0x00000000
 	.DATA.L	_populate_object_fields_from_globals
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_104678de
+	.DATA.L	_fw_updater_is_ready_stub
 	.SECTION	VT_105a8994, CONST, LOCATE=0x105a8994
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5772,7 +5772,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3a84_delete
+	.DATA.L	_si_all_on_screen_delete
 	.DATA.L	0x00000000
 	.DATA.L	_si_all_on_screen_on_event
 	.DATA.L	0x00000000
@@ -8847,7 +8847,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d6fa0_delete
+	.DATA.L	_lens_rom_editor_delete
 	.DATA.L	0x00000000
 	.DATA.L	_lens_rom_editor_handle_input
 	.DATA.L	0x00000000

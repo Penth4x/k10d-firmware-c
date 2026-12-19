@@ -1,4 +1,4 @@
-/* @k10d cls_105b3a84_delete @ 0x1048a7a2
+/* @k10d si_all_on_screen_delete @ 0x1048a7a2
  * name: verified (ROM-verified: SI_ALL_ON Superimpose Screen destructor, vtable 0x105b3a84)
  * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
  * purpose:
@@ -9,7 +9,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b3a84_delete(cls_105b3a84 *param_1,uint param_2)
+void si_all_on_screen_delete(cls_105b3a84 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3a84 *)0x0) {

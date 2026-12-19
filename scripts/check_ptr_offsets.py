@@ -528,7 +528,7 @@ def main():
         n, viols = check_elf(args.known_bad_elf, args.stock, args.src_root, args.nm, args.objdump)
         found = {v[0] for v in viols}
         expected = {
-            "cls_105a5cb4_delete", "cls_105a7ea0_delete", "cls_105a8040_delete",
+            "cls_105a5cb4_delete", "cpucom_irq15_task_delete", "fw_updater_delete",
             "cls_105a8d00_delete", "cls_105a9068_delete", "cls_105aa498_delete",
             "cls_105aa8bc_delete", "cls_105aaa50_delete", "cls_105aae0c_delete",
             "cls_105ab5a8_delete", "cls_10599b14_delete", "cls_10557a18_new",
