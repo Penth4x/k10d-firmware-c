@@ -11,7 +11,7 @@ uint32_t populate_struct_from_three_sources(int param_1, uint32_t param_x1)
 {
   int iVar1;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 0x1c);
   *(uint32_t *)(param_1 + 0x10) = *(uint32_t *)(iVar1 + 0x14);
   *(uint32_t *)(param_1 + 0x14) = *(uint32_t *)(iVar1 + 0x20);

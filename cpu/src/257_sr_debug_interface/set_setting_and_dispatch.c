@@ -5,7 +5,7 @@
  *   Writes a setting value if enabled, then calls a handler with the clamped value.
  * summary:
  *   Checks a flag at offset 0x48 of the object. If set, calls setting_set to store param_2
- *   into setting ID 0xa0. It then calls initialize_singleton_object_1045d6a0 to get a
+ *   into setting ID 0xa0. It then calls cpucom_channel_mgr_get_instance to get a
  *   pointer, and invokes a function at 0x104630b2 with a field from that pointer and a
  *   clamped version of param_2 (0-3). Returns the result of that final call.
  * @end */
@@ -25,7 +25,7 @@ uint32_t set_setting_and_dispatch(int param_1,int param_2)
   else {
     setting_set(*(int *)(param_1 + 0xc),0xa0,param_2);
     uVar1 = 0;
-    iVar2 = initialize_singleton_object_1045d6a0();
+    iVar2 = cpucom_channel_mgr_get_instance();
     if (param_2 == 0) {
       uVar1 = 0;
     }

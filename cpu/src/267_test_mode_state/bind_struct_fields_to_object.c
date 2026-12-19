@@ -11,7 +11,7 @@ void bind_struct_fields_to_object(int param_1)
 {
   int iVar1;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   iVar1 = *(int *)(iVar1 + 0x1c);
   copy_twelve_bytes_to_buffer(iVar1,(char *)(param_1 + 0xec));
   copy_27_bytes_to_buffer(iVar1,(char *)(param_1 + 0x7c));

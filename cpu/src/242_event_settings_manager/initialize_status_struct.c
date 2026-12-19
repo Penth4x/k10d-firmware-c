@@ -7,7 +7,7 @@
  * summary:
  *   The function retrieves pointers from four unknown global state functions
  *   (get_or_create_singleton_object_10485138, sr_driver_singleton,
- *   initialize_singleton_object_1045d6a0) and copies specific offsets into the structure
+ *   cpucom_channel_mgr_get_instance) and copies specific offsets into the structure
  *   pointed to by param_1. It calls an unknown function at 0x104836de, retrieves a value
  *   from 0x10520adc, and initializes a sub-structure at offset 0x10 via wait_flg_obj. The
  *   specific camera subsystem is not identifiable from the provided callees.
@@ -30,7 +30,7 @@ uint32_t initialize_status_struct(int param_1, uint32_t param_x1)
   uVar2 = FUN_10520adc();
   *(uint32_t *)(param_1 + 0x1c) = uVar2;
   wait_flg_obj((char *)(param_1 + 0x10),0);
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   *(uint32_t *)(param_1 + 0x18) = *(uint32_t *)(iVar1 + 8);
   return 1;
 }

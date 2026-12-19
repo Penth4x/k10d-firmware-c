@@ -14,7 +14,7 @@ uint32_t init_object_with_heap_buffer_104aa552(cls_105b6e5c *param_1)
   void *pvVar3;
   
   wait_flg_obj(&param_1->field_0x1c,0);
-  iVar2 = initialize_singleton_object_1045d6a0();
+  iVar2 = cpucom_channel_mgr_get_instance();
   pvVar3 = *(void **)(iVar2 + 0x24);
   param_1->field_0x10 = (uint32_t)pvVar3;
   find_and_set_first_empty_slot(pvVar3,(uint32_t)&param_1->field_0x4);

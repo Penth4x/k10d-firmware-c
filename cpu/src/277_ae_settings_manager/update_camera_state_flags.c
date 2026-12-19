@@ -64,46 +64,46 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
     }
     if (entry_idx == 0) {
       bit_is_clear = (new_val & 2) == 0;
-      singleton = initialize_singleton_object_1045d6a0();
+      singleton = cpucom_channel_mgr_get_instance();
     
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x15, (uint)(!bit_is_clear));
       if ((new_val & 4) == 0) {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 8, 0);
       }
       else {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 8, 1);
       }
     }
     if (entry_idx == 0x18) {
       if ((new_val & 3) == 3) {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         sub_flag = 2;
       }
       else if ((new_val & 1) == 0) {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         sub_flag = 0;
       }
       else {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         sub_flag = 1;
       }
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x17, (uint)sub_flag);
       bit_is_clear = (new_val & 4) == 0;
-      singleton = initialize_singleton_object_1045d6a0();
+      singleton = cpucom_channel_mgr_get_instance();
     
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xd, (uint)(!bit_is_clear));
       bit_is_clear = (new_val & 8) == 0;
-      singleton = initialize_singleton_object_1045d6a0();
+      singleton = cpucom_channel_mgr_get_instance();
     
       write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xc, (uint)(!bit_is_clear));
       if ((new_val & 0x10) == 0) {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xb, 0);
       }
       else {
-        singleton = initialize_singleton_object_1045d6a0();
+        singleton = cpucom_channel_mgr_get_instance();
         write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xb, 1);
       }
     }

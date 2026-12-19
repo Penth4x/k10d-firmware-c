@@ -52,7 +52,7 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
     iVar4 = get_cls_105a7db4_singleton();
     *(uint32_t *)(iVar3 + 0x18) = *(uint32_t *)(iVar4 + 8);
     iVar4 = param_1->field_0x48;
-    iVar3 = initialize_singleton_object_1045d6a0();
+    iVar3 = cpucom_channel_mgr_get_instance();
     *(uint32_t *)(iVar4 + 0x14) = *(uint32_t *)(iVar3 + 0x1c);
     iVar3 = *(int *)param_1->field_0x48;
     (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x48 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
@@ -138,7 +138,7 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
     *(void **)(param_1->field_0x6c + 0x38) = (void *)((uintptr_t)(param_1->field_0x28));
     *(uint32_t *)(param_1->field_0x6c + 0x3c) = param_1->field_0x48;
     iVar4 = param_1->field_0x6c;
-    iVar3 = initialize_singleton_object_1045d6a0();
+    iVar3 = cpucom_channel_mgr_get_instance();
     *(uint32_t *)(iVar4 + 0x34) = *(uint32_t *)(iVar3 + 8);
     *(uint32_t *)(param_1->field_0x6c + 0x40) = param_1->field_0x58;
     iVar3 = *(int *)param_1->field_0x6c;

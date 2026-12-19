@@ -102,7 +102,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                                   }
                                 }
                                 else {
-                                  iVar7 = initialize_singleton_object_1045d6a0();
+                                  iVar7 = cpucom_channel_mgr_get_instance();
                                   piVar11 = *(int **)(iVar7 + 0x14);
                                   write_byte_to_virtual_object(piVar11,0xe,1);
                                   send_data_via_cpucom(piVar11,param_1 + 0x18);

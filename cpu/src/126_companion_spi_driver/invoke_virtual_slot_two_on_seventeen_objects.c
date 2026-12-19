@@ -37,7 +37,7 @@ void invoke_virtual_slot_two_on_seventeen_objects(uint32_t this_ptr, uint32_t un
   vt = (vtbl_entry *)(*obj);
   vt[2].fn((int)obj + (int)vt[2].adj, 0);
 
-  obj = (int *)initialize_singleton_object_1045d6a0();
+  obj = (int *)cpucom_channel_mgr_get_instance();
   vt = (vtbl_entry *)(*obj);
   vt[2].fn((int)obj + (int)vt[2].adj, 0);
 

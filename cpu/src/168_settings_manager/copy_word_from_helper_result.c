@@ -5,7 +5,7 @@
  *   Copies a 32-bit word from offset 8 of a helper's return value into the object at offset
  *   0x14.
  * summary:
- *   Calls initialize_singleton_object_1045d6a0 to obtain a pointer, reads the 32-bit value
+ *   Calls cpucom_channel_mgr_get_instance to obtain a pointer, reads the 32-bit value
  *   at offset 8 of that structure, and stores it into the calling object at offset 0x14.
  *   Returns 1 unconditionally. This is virtual slot 2 of cls_105aac00.
  * @end */
@@ -18,7 +18,7 @@ uint32_t copy_word_from_helper_result(cls_105aac00 *param_1)
 {
   int iVar1;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   param_1->field_0x14 = *(uint32_t *)(iVar1 + 8);
   return 1;
 }

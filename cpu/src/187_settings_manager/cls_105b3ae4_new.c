@@ -30,7 +30,7 @@ int cls_105b3ae4_new(cls_105b3ae4 *param_1)
     param_1->field_0x121 = 0;
     param_1->field_0x122 = 0;
     param_1->field_0x123 = 0;
-    iVar2 = initialize_singleton_object_1045d6a0();
+    iVar2 = cpucom_channel_mgr_get_instance();
     param_1->field_0x4c = *(uint32_t *)(iVar2 + 0x1c);
     iVar1 = 0x10;
     iVar2 = 0;

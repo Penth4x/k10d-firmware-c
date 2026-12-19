@@ -6,7 +6,7 @@
  *   pointers and initializing two sub-structures.
  * summary:
  *   The function retrieves pointers from three global accessor functions
- *   (initialize_singleton_object_1045d6a0, get_or_create_singleton_object_10485138,
+ *   (cpucom_channel_mgr_get_instance, get_or_create_singleton_object_10485138,
  *   get_or_create_singleton_object_104bb22a) and copies specific 32-bit fields into the
  *   object at param_1. It also calls find_free_slot_in_array with a pointer field and an
  *   offset, and initializes sub-objects at offsets 0x38 and 0x48 using wait_flg_obj and
@@ -25,7 +25,7 @@ uint32_t init_object_from_global_states(void *param_1)
   uint32_t uVar2;
   void *pvVar3;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   *(uint32_t *)((int)param_1 + 0x1c) = *(uint32_t *)(iVar1 + 8);
   *(uint32_t *)((int)param_1 + 0x20) = *(uint32_t *)(iVar1 + 0x10);
   *(uint32_t *)((int)param_1 + 0x24) = *(uint32_t *)(iVar1 + 0x20);

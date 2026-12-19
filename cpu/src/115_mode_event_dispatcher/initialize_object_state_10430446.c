@@ -11,7 +11,7 @@
  *   object, likely initializing sub-objects or flags. It allocates 0x40 bytes from the heap
  *   using heap_alloc, constructs a cls_105a8a1c object in that memory, and stores the
  *   pointer at offset 0x98. Finally, it retrieves a pointer from
- *   initialize_singleton_object_1045d6a0 and calls allocate_free_slot_in_table_1045e7f2
+ *   cpucom_channel_mgr_get_instance and calls allocate_free_slot_in_table_1045e7f2
  *   twice with that pointer and the current object.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,7 +43,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   *(int *)((int)obj + 0x98) = heap_ptr;
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x90), 1, 1);
   create_kernel_object((int *)((int)obj + 0x24));
-  table_base = *(void **)(initialize_singleton_object_1045d6a0() + 0x1c);
+  table_base = *(void **)(cpucom_channel_mgr_get_instance() + 0x1c);
   allocate_free_slot_in_table_1045e7f2(table_base, 9, (int)obj + 4);
   allocate_free_slot_in_table_1045e7f2(table_base, 0xb, (int)obj + 4);
   return;

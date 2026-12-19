@@ -5,7 +5,7 @@
  *   Copies pointers from a context object into the target object and calls initialization
  *   routines on them.
  * summary:
- *   Retrieves a context pointer via initialize_singleton_object_1045d6a0 and extracts two
+ *   Retrieves a context pointer via cpucom_channel_mgr_get_instance and extracts two
  *   sub-objects from offsets 0x1c and 0x20. It stores these into the target object
  *   (param_1) at corresponding offsets and invokes cpucom_listener_alloc_slot and
  *   allocate_free_slot_in_table_1045e7f2 with specific flags (0, 1, and 0x15) to configure
@@ -24,7 +24,7 @@ uint32_t initialize_object_from_context(cls_105b6d94 *param_1)
   void *pvVar2;
   uint32_t *puVar3;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   pvVar2 = *(void **)(iVar1 + 0x20);
   puVar3 = &param_1->field_0x4;
   param_1->field_0x1c = (uintptr_t)(pvVar2);

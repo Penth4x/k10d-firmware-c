@@ -41,7 +41,7 @@ void init_context_with_four_objects(void *param_1)
   *(int *)((int)param_1 + 8) = iVar1;
   *(void **)(iVar1 + 0x30) = pvVar3;
   *(uint32_t *)(*(int *)((int)param_1 + 8) + 0x34) = *(uint32_t *)((int)param_1 + 0xc);
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   pvVar3 = *(void **)(iVar1 + 0x20);
   if (*(int *)((int)param_1 + 8) == 0) {
     iVar2 = 0;

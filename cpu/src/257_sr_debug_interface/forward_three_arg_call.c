@@ -6,7 +6,7 @@
  *   a global getter.
  * summary:
  *   Stores param_2, param_3, and param_4 into a local stack frame. Calls
- *   initialize_singleton_object_1045d6a0 to obtain a pointer, then calls
+ *   cpucom_channel_mgr_get_instance to obtain a pointer, then calls
  *   cpucom_svc_read_companion_chunk with that pointer's offset-4 field, param_1+4, and the
  *   address of the local stack block. Returns the result of cpucom_svc_read_companion_chunk.
  *   The specific subsystem is not identifiable from the available callees.
@@ -29,7 +29,7 @@ uint32_t forward_three_arg_call(int param_1,uint32_t param_2,uint16_t param_3,vo
   _cfg_14.uStack_14 = param_2;
   _cfg_14.uStack_10 = param_3;
   _cfg_14.pvStack_c = param_4;
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   uVar2 = cpucom_svc_read_companion_chunk((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),(char *)(param_1 + 4),&_cfg_14.uStack_14);
   return uVar2;
 }

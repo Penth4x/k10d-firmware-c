@@ -5,7 +5,7 @@
  *   Retrieves a global object, configures a timer-like sub-object at offset 0x4c, and
  *   invokes a stored function pointer with a flag.
  * summary:
- *   The function calls initialize_singleton_object_1045d6a0 to get a base pointer, extracts
+ *   The function calls cpucom_channel_mgr_get_instance to get a base pointer, extracts
  *   a function pointer from offset 0x28 and a sub-object pointer from offset 0x14. It
  *   initializes a field at param_1+0x4c, calls helpers write_byte_to_virtual_object and
  *   send_data_via_cpucom with the sub-object, sets a flag via twai_flg_obj, calls
@@ -26,7 +26,7 @@ uint32_t dispatch_timer_callback(int param_1,uint8_t param_2)
   int *piVar2;
   uint32_t uVar3;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   uVar3 = *(uint32_t *)(iVar1 + 0x28);
   piVar2 = *(int **)(iVar1 + 0x14);
   eventflag_clr_flg((uint32_t *)(param_1 + 0x4c),4);

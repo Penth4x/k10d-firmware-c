@@ -5,7 +5,7 @@
  *   Allocates a temporary object, populates it via a helper, and copies eight bytes of its
  *   state into a destination buffer.
  * summary:
- *   The function retrieves a pointer from initialize_singleton_object_1045d6a0 and reads an
+ *   The function retrieves a pointer from cpucom_channel_mgr_get_instance and reads an
  *   offset at +0x24. It initializes a local object (cls_105a5d5c) and calls
  *   send_cpucom_command_1045cfdc with that offset and a pointer derived from param_1. If
  *   successful, it processes the object through eventflag_wai_flg and eventflag_clr_flg,
@@ -30,7 +30,7 @@ void extract_eight_byte_record(int param_1,uint8_t *param_2)
   cls_105a5d5c acStack_18 [3];
   uint32_t uStack_c;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   iVar4 = *(int *)(iVar1 + 0x24);
   cls_105a5d5c_new(acStack_18);
   uStack_c = 0;

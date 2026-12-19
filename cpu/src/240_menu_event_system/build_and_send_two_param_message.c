@@ -5,7 +5,7 @@
  *   Constructs a message from two or four parameters and dispatches it to a target object.
  * summary:
  *   The function allocates a temporary object (cls_105a6f84), retrieves a context pointer
- *   via initialize_singleton_object_1045d6a0, and populates the object with values from
+ *   via cpucom_channel_mgr_get_instance, and populates the object with values from
  *   invoke_virtual_slot_6_10460914/932 (and 96e/98c if param_2 is non-zero). It then
  *   formats these values into a buffer using format_string_to_buffer_10545140 with a mode-
  *   dependent string pointer, retrieves a target object from param_1+0x38, and sends the
@@ -27,7 +27,7 @@ void build_and_send_two_param_message(int param_1,int param_2)
   byte abStack_64 [80];
   cls_105a6f84 cStack_14;
   cls_105a6f84_new(&cStack_14);
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   copy_eight_bytes_from_struct(*(int *)(iVar1 + 0x1c),&cStack_14);
   if (param_2 == 0) {
     pvVar2 = (void *)invoke_virtual_slot_6_10460914((int *)&cStack_14);

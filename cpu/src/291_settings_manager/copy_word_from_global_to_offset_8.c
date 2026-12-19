@@ -5,7 +5,7 @@
  *   Copies a 32-bit word from a global pointer's offset 0x20 into param_1+8 and calls a
  *   helper on param_1+0xc.
  * summary:
- *   Calls initialize_singleton_object_1045d6a0 to obtain a pointer, dereferences offset
+ *   Calls cpucom_channel_mgr_get_instance to obtain a pointer, dereferences offset
  *   0x20 of that pointer, and stores the result at param_1+8. Then calls wait_flg_obj with
  *   param_1+0xc and 0. Returns 1. The specific subsystem role is not determinable from the
  *   available callees.
@@ -19,7 +19,7 @@ uint32_t copy_word_from_global_to_offset_8(cls_1061e19c *param_1)
 {
   int iVar1;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   param_1->field_0x8 = *(uint32_t *)(iVar1 + 0x20);
   wait_flg_obj(&param_1->field_0xc,0);
   return 1;

@@ -33,9 +33,9 @@ void test_mode_state_reset(void *param_1)
                        FUN_104592xx (sensor params â [obj+0x4d4/0x4d8/0x4da]), sets up callback
                        args on stack.\nParams: param_1 = state object base (caller_r8 +
                        0x148).\nReturns: void. */
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   iVar4 = *(int *)(iVar1 + 0x1c);
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   iVar5 = *(int *)(iVar1 + 0x24);
   copy_four_bytes_from_struct_field_1045e59a(iVar4,(char *)((int)param_1 + 0x114));
   copy_nine_bytes_to_buffer(iVar4,(char *)((int)param_1 + 0xfc));

@@ -1,4 +1,4 @@
-/* @k10d invoke_virtual_slot_3_on_members_1045d8fe @ 0x1045d8fe
+/* @k10d cpucom_channel_mgr_start_channels @ 0x1045d8fe
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 131_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_3_on_members_1045d8fe(cls_105a5da4 *param_1)
+void cpucom_channel_mgr_start_channels(cls_105a5da4 *param_1)
 
 {
   int *piVar1;

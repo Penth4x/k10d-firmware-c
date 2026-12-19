@@ -4264,13 +4264,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a5da4_delete
+	.DATA.L	_cpucom_channel_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_ten_member_objects
+	.DATA.L	_cpucom_channel_mgr_init_channels
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_members_1045d8fe
+	.DATA.L	_cpucom_channel_mgr_start_channels
 	.DATA.L	0x00000000
-	.DATA.L	_release_ten_member_objects
+	.DATA.L	_cpucom_channel_mgr_release_channels
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a6a14, CONST, LOCATE=0x105a6a14

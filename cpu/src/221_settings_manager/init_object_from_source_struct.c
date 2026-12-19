@@ -14,7 +14,7 @@ uint32_t init_object_from_source_struct(cls_105b9274 *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = initialize_singleton_object_1045d6a0();
+  iVar1 = cpucom_channel_mgr_get_instance();
   param_1->field_0xc = *(uint32_t *)(iVar1 + 0x20);
   param_1->field_0x10 = *(uint32_t *)(iVar1 + 0x14);
   param_1->field_0x14 = *(uint32_t *)(iVar1 + 0xc);

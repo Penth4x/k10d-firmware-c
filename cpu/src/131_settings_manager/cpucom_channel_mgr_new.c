@@ -1,4 +1,4 @@
-/* @k10d cls_105a5da4_new @ 0x1045dc68
+/* @k10d cpucom_channel_mgr_new @ 0x1045dc68
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105a5da4; returns param_1)
  * unit: 131_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e380 * cls_105a5da4_new(cls_105a5da4 *param_1)
+cls_1059e380 * cpucom_channel_mgr_new(cls_105a5da4 *param_1)
 
 {
   if ((param_1 != (cls_105a5da4 *)0x0) ||

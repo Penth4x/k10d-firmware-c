@@ -1,4 +1,4 @@
-/* @k10d init_ten_member_objects @ 0x1045d6d2
+/* @k10d cpucom_channel_mgr_init_channels @ 0x1045d6d2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 131_settings_manager (unit names are model-proposed)
  * @end */
@@ -8,7 +8,7 @@
 #include "cpucom_disp_channel.h"
 #include "cpucom_svc_channel.h"
 
-void init_ten_member_objects(void *param_1)
+void cpucom_channel_mgr_init_channels(void *param_1)
 
 {
   int *piVar1;

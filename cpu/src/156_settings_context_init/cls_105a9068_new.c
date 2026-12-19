@@ -55,7 +55,7 @@ uint32_t * cls_105a9068_new(uint32_t *param_1)
     param_1[7] = uVar3;
     iVar1 = get_sensor_singleton();
     param_1[8] = *(uint32_t *)(iVar1 + 4);
-    iVar1 = initialize_singleton_object_1045d6a0();
+    iVar1 = cpucom_channel_mgr_get_instance();
     param_1[0xb] = *(uint32_t *)(iVar1 + 0x28);
     param_1[0xc] = *(uint32_t *)(iVar1 + 0x1c);
     param_1[0xd] = *(uint32_t *)(iVar1 + 4);

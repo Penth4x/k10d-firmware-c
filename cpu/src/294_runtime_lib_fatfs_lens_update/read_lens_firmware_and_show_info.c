@@ -115,7 +115,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
     build_and_dispatch_draw_params((int)param_1,4,0x14,(byte *)0x10621d8c,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
-    iVar4 = initialize_singleton_object_1045d6a0();
+    iVar4 = cpucom_channel_mgr_get_instance();
     iVar12 = *(int *)(iVar4 + 0x1c);
     cls_105a6eac_new(&_cfg_8c.cStack_6c);
     iVar4 = 0;

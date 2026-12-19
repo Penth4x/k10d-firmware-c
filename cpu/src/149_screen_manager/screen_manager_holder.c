@@ -43,7 +43,7 @@ void screen_mgr_holder_create(ScreenManagerHolder *self)
   }
   self->mgr = mgr;
 
-  ctx = initialize_singleton_object_1045d6a0();
+  ctx = cpucom_channel_mgr_get_instance();
   if (self->mgr != NULL) {
     self->mgr->cpucom_ctx = *(void **)(ctx + 0x1c);
     screen_mgr_invoke_slot2(self->mgr, 0);

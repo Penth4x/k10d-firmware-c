@@ -318,7 +318,7 @@
 	.SECTION	DP_1001db34, CONST, LOCATE=0x1001db34
 	.DATA.L	_free_heap_if_flag_set_1045a242
 	.SECTION	DP_1001db50, CONST, LOCATE=0x1001db50
-	.DATA.L	_cls_105a5da4_delete
+	.DATA.L	_cpucom_channel_mgr_delete
 	.SECTION	DP_1001db64, CONST, LOCATE=0x1001db64
 	.DATA.L	_free_heap_block_if_flag_set
 	.SECTION	DP_1001db78, CONST, LOCATE=0x1001db78
