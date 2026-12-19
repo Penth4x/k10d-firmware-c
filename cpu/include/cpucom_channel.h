@@ -8,17 +8,17 @@
 /* Channel field getters (offsets from cls_105a7320 object) */
 static inline void *cpucom_get_reply_ctx(int ch)
 {
-  return *(void **)(ch + 4);
+  return (void *)(ch + 4);
 }
 
-static inline void *cpucom_get_tx_msg(int ch, int idx)
+static inline void *cpucom_get_tx_msg(int ch)
 {
-  return *(void **)(ch + 0x18 + idx * 4);
+  return *(void **)(ch + 0x18);
 }
 
-static inline void *cpucom_get_lock_obj(int ch)
+static inline int *cpucom_get_lock_obj(int ch)
 {
-  return *(void **)(ch + 0x1c);
+  return (int *)(ch + 0x1c);
 }
 
 static inline uint32_t *cpucom_get_event_flg(int ch)
@@ -31,9 +31,19 @@ static inline uint8_t cpucom_get_busy_flag(int ch)
   return *(uint8_t *)(ch + 0x50);
 }
 
+static inline void cpucom_set_busy_flag(int ch, uint8_t val)
+{
+  *(uint8_t *)(ch + 0x50) = val;
+}
+
 static inline uint8_t cpucom_get_flag(int ch)
 {
   return *(uint8_t *)(ch + 0x51);
+}
+
+static inline void cpucom_set_flag(int ch, uint8_t val)
+{
+  *(uint8_t *)(ch + 0x51) = val;
 }
 
 /* Vtable slot helpers (exact arities for check_vtable_call_arity.py) */
@@ -61,10 +71,15 @@ static inline void *cpucom_get_tx_buf(int ch)
   return (void *)vt[13].fn((uint8_t *)ch + vt[13].adj);
 }
 
-/* Listener helpers (listeners[ch][0..3] at +0x54) */
-static inline int *cpucom_get_listener(int ch, int slot)
+/* Listener helpers (listeners[ch][0..3] at +0x54, 4 slots per channel) */
+static inline int *cpucom_get_listener(int ch, int channel, int slot)
 {
-  return *(int **)(ch + 0x54 + slot * 4);
+  return *(int **)(ch + 0x54 + channel * 16 + slot * 4);
+}
+
+static inline void cpucom_set_listener(int ch, int channel, int slot, int *listener)
+{
+  *(int **)(ch + 0x54 + channel * 16 + slot * 4) = listener;
 }
 
 static inline bool listener_is_active(int *listener)

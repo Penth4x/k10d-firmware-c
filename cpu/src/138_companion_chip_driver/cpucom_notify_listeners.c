@@ -16,26 +16,17 @@ void cpucom_notify_listeners(int param_1,int param_2,uint32_t param_3)
 
 {
   int *listener;
-  int iVar3;
+  int slot;
   
   if (param_2 < 9) {
-    /* listeners[ch][0..3] at +0x54: each channel has 4 slots (16 bytes) */
-    iVar3 = param_2 << 4;
-    do {
-      /* Check listener slot 0 */
-      listener = cpucom_get_listener(param_1, iVar3 >> 2);
+    /* Notify all 4 listener slots for this channel */
+    for (slot = 0; slot < 4; slot++) {
+      listener = cpucom_get_listener(param_1, param_2, slot);
       if ((listener != (int *)0x0) && listener_is_active(listener)) {
         /* Listener active: invoke listener_on_event with event ID from 0x105a720c[ch] */
         listener_on_event(listener, *(uint32_t *)(param_2 * 4 + 0x105a720c/*ROM*/), param_3);
       }
-      /* Check listener slot 1 */
-      listener = cpucom_get_listener(param_1, (iVar3 >> 2) + 1);
-      if ((listener != (int *)0x0) && listener_is_active(listener)) {
-        /* Listener active: invoke listener_on_event with event ID from 0x105a720c[ch] */
-        listener_on_event(listener, *(uint32_t *)(param_2 * 4 + 0x105a720c/*ROM*/), param_3);
-      }
-      iVar3 = iVar3 + 8;
-    } while (iVar3 < (param_2 << 4) + 0x10);
+    }
   }
   return;
 }

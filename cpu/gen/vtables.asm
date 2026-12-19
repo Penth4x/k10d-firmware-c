@@ -4493,18 +4493,18 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_resp_handler_type1
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_at_offset_0x34_10461c12
+	.DATA.L	_cpucom_signal_event_bit0
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_table_byte
+	.DATA.L	_cpucom_dispatch_cmd_byte
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_pairs
+	.DATA.L	_cpucom_notify_listeners
 	.SECTION	VT_105a7320, CONST, LOCATE=0x105a7320
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105a7320_delete
 	.DATA.L	0x00000000
-	.DATA.L	_register_cpucom_command_table_10461e1c
+	.DATA.L	_cpucom_svc_register_cmds
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
