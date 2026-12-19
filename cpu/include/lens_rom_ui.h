@@ -59,4 +59,26 @@ static inline void ura4_menu_write_exec_flag(void *obj, uint8_t armed) {
   *(uint8_t *)((int)obj + 0x50) = armed;
 }
 
+/* Typed inline helpers for URA3 Body EEPROM Hex Editor (cls_105b39c0 or similar) */
+static inline uint8_t body_eeprom_editor_read_exec_flag(void *obj) {
+  return *(uint8_t *)((int)obj + 0x58);  /* exec_armed flag at +0x58 */
+}
+
+static inline void body_eeprom_editor_write_exec_flag(void *obj, uint8_t armed) {
+  *(uint8_t *)((int)obj + 0x58) = armed;
+}
+
+/* Typed inline helpers for cls_105b3a84 (SI_ALL_ON Superimpose Screen) */
+static inline volatile uint8_t * si_all_on_screen_get_exit_flag(void *obj) {
+  return (volatile uint8_t *)((int)obj + 0x31);  /* volatile exit_flag at +0x31 */
+}
+
+static inline uint32_t * si_all_on_screen_get_wake_flg(void *obj) {
+  return (uint32_t *)((int)obj + 0x60);  /* wake_flg at +0x60 */
+}
+
+static inline uint8_t * si_all_on_screen_get_done_flag(void *obj) {
+  return (uint8_t *)((int)obj + 0x68);  /* done_flag at +0x68 */
+}
+
 #endif /* LENS_ROM_UI_H */

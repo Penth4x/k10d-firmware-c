@@ -7,18 +7,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 uint32_t * si_all_on_screen_run_test(cls_105b3a84 *_self_p1)
 
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
+  uint32_t *obj = (uint32_t *)(void *)_self_p1;
+  volatile uint8_t *exit_flag = si_all_on_screen_get_exit_flag((void *)obj);
   char cVar1;
-  
-  *(uint8_t *)((int)param_1 + 0x31) = 0;
-  svc_superimpose_all_on_test(*param_1);
-  cVar1 = *(volatile char *)((int)param_1 + 0x31);
+
+  *exit_flag = 0;
+  svc_superimpose_all_on_test(*obj);
+  cVar1 = *exit_flag;
   while (cVar1 == '\0') {
-    cVar1 = *(volatile char *)((int)param_1 + 0x31);
+    cVar1 = *exit_flag;
   }
-  return param_1;
+  return obj;
 }

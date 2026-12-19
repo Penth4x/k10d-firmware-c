@@ -8,13 +8,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
 cls_105b3a84 * si_all_on_screen_on_enter(cls_105b3a84 *param_1)
 
 {
+  uint32_t *wake_ptr = si_all_on_screen_get_wake_flg((void *)param_1);
+  uint8_t *done_ptr = si_all_on_screen_get_done_flag((void *)param_1);
+
   set_two_fields_to_four((int)param_1);
   enable_display_output(param_1);
-  param_1->field_0x68 = 0;
-  set_flg_obj(&((uint32_t *)&(param_1->field_0x60))[0], 0x1);
+  *done_ptr = 0;
+  set_flg_obj(wake_ptr, 0x1);
   return param_1;
 }

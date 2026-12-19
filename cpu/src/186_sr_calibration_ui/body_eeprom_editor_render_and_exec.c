@@ -57,7 +57,7 @@ int * body_eeprom_editor_render_and_exec(int *param_1)
   uVar1 = *(uint *)(param_1[0x11] * 4 + 0x105b3988/*ROM*/);
   iVar2 = param_1[0x17];
   iVar3 = param_1[0x18];
-  cVar6 = read_byte_at_offset_0x58_1048a714(param_1);
+   cVar6 = body_eeprom_editor_is_exec_armed(param_1);
   if (cVar6 != '\0') {
     trigger_sr_cal_transfer_104867c0((int)param_1);
     puVar7 = (uint *)(param_1 + 0x13);
@@ -261,6 +261,6 @@ int * body_eeprom_editor_render_and_exec(int *param_1)
   *(uint16_t *)(puVar17 + 6) = 0xff;
   puVar17[0xb] = 0;
   build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(8),(byte *)(0x105b3a7c/*ROM*/),(uint16_t)(*(uint16_t *)(puVar17 + 2)),(uint16_t)(*(uint16_t *)(puVar17 + 6)),(char)(puVar17[0xb]));
-  clear_flag_at_offset_0x58_1048a71a(param_1);
+   body_eeprom_editor_clear_exec_armed(param_1);
   return param_1;
 }
