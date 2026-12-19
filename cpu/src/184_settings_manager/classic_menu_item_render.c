@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_com_check_screen.h"
 #include "service_ctrl.h"
 
 uint32_t *

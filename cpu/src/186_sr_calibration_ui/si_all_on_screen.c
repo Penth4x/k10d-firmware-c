@@ -1,0 +1,181 @@
+/* ---------------------------------------------------------------------------
+ * si_all_on_screen.c — SiAllOnScreen — SI_ALL_ON superimpose test screen (Unit 186)
+ *
+ * Methods (in ROM address order):
+ *   si_all_on_screen_new          @ 0x1048a722
+ *   si_all_on_screen_delete       @ 0x1048a7a2
+ *   si_all_on_screen_get_instance @ 0x1048a800
+ *   si_all_on_screen_on_event     @ 0x1048a832
+ *   si_all_on_screen_on_enter     @ 0x1048a868
+ *   si_all_on_screen_on_exit      @ 0x1048a89c
+ *   si_all_on_screen_task_loop    @ 0x1048a8ba
+ *   si_all_on_screen_run_test     @ 0x1048a904
+ * --------------------------------------------------------------------------- */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "si_all_on_screen.h"
+
+/* @k10d si_all_on_screen_new @ 0x1048a722
+ * name: verified (ROM-verified: SI_ALL_ON Superimpose Screen constructor, vtable 0x105b3a84, 0x6c bytes)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Constructor of class cls_105b3a84 (SI_ALL_ON Superimpose Screen).
+ *   Heap-allocates the object when this is NULL, initializes sub-objects, returns it.
+ * @end */
+int si_all_on_screen_new(SiAllOnScreen *self)
+
+{
+  if ((self != (SiAllOnScreen *)0x0) ||
+     (self = (SiAllOnScreen *)heap_alloc((void *)0x6c), self != (SiAllOnScreen *)0x0)) {
+
+    cls_105b2e98_new((cls_105b2e98 *)self);
+    cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
+    self->vtable = ((uintptr_t)&DAT_105b3a84/*ROM*/);
+    self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
+    cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
+    self->done_flag = 0;
+    wait_flg_obj(self->wake_flg, 0);
+    alloc_pool_and_init_task((cls_105a2c1c *)self->task_base, 0x10, 0x1000, 4);
+  }
+  return (int)self;
+}
+
+/* @k10d si_all_on_screen_delete @ 0x1048a7a2
+ * name: verified (ROM-verified: SI_ALL_ON Superimpose Screen destructor, vtable 0x105b3a84)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Deleting destructor of class cls_105b3a84 (SI_ALL_ON Superimpose Screen).
+ *   Resets the vtable, destroys members/base, frees the object when flags&1.
+ * @end */
+void si_all_on_screen_delete(SiAllOnScreen *self, uint flags)
+
+{
+
+  if (self != (SiAllOnScreen *)0x0) {
+    self->vtable = ((uintptr_t)&DAT_105b3a84/*ROM*/);
+    self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
+    cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
+    cls_105a2c1c_delete((cls_105a2c1c *)self->task_base, 0);
+    classic_menu_reg((int)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
+    }
+  }
+}
+
+/* @k10d si_all_on_screen_get_instance @ 0x1048a800
+ * name: verified (ROM-verified: cls_105b3a84, SI_ALL_ON Superimpose Screen singleton)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Returns the singleton instance of cls_105b3a84 (SI_ALL_ON Superimpose Screen).
+ * @end */
+uint32_t si_all_on_screen_get_instance(void)
+
+{
+  if (_DAT_80048db4/*SDRAM*/ == 0) {
+    _DAT_80048db4/*SDRAM*/ = 1;
+     si_all_on_screen_new((SiAllOnScreen *)0x80048d48/*SDRAM*/);
+    prepend_to_singly_linked_list((void *)0x80010414/*SDRAM*/);
+  }
+  return 0x80048d48/*SDRAM*/;
+}
+
+/* @k10d si_all_on_screen_on_event @ 0x1048a832
+ * name: verified (ROM-verified: cls_105b3a84, vtable[2], mode change event handler)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Handles mode change events for the SI_ALL_ON Superimpose Screen.
+ *   If param_2 is 2 and a specific byte at offset 0x1a is non-zero, returns NULL.
+ *   If param_2 is 1, sets a byte at offset 0x31 to 1 and calls 0x10470040 with the object pointer.
+ * @end */
+SiAllOnScreen * si_all_on_screen_on_event(SiAllOnScreen *self, int event_type)
+
+{
+
+  if (event_type == 2) {
+    if (self->done_flag != '\0') {
+      self = (SiAllOnScreen *)0x0;
+    }
+  }
+  else if (event_type == 1) {
+    self->exit_flag = 1;
+    svc_superimpose_test_cancel(self->svc_ctx);
+  }
+  return self;
+}
+
+/* @k10d si_all_on_screen_on_enter @ 0x1048a868
+ * name: verified (ROM-verified: cls_105b3a84, vtable[3], enter handler)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Initializes the SI_ALL_ON Superimpose Screen on enter.
+ *   Calls set_two_fields_to_four and enable_display_output, then zeros +0x68 and sets +0x60 flag.
+ * @end */
+SiAllOnScreen * si_all_on_screen_on_enter(SiAllOnScreen *self)
+
+{
+
+  set_two_fields_to_four((int)self);
+  enable_display_output(self);
+  self->done_flag = 0;
+  set_flg_obj(self->wake_flg, 0x1);
+  return self;
+}
+
+/* @k10d si_all_on_screen_on_exit @ 0x1048a89c
+ * name: verified (ROM-verified: cls_105b3a84, vtable[4], exit handler)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Handles exit for the SI_ALL_ON Superimpose Screen.
+ *   Calls trigger_sr_cal_transfer_104867c0 and call_helper_with_second_field_104867ae.
+ * @end */
+void si_all_on_screen_on_exit(SiAllOnScreen *self)
+
+{
+  trigger_sr_cal_transfer_104867c0((int)self);
+  call_helper_with_second_field_104867ae((int)self);
+}
+
+/* @k10d si_all_on_screen_task_loop @ 0x1048a8ba
+ * name: verified (ROM-verified: cls_105b3a84, vtable[5], task loop)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Main task loop for the SI_ALL_ON Superimpose Screen.
+ *   Loops until a polled bit is set, then calls si_all_on_screen_run_test and sets +0x1a = 1.
+ * @end */
+void si_all_on_screen_task_loop(SiAllOnScreen *self)
+
+{
+  uint wake_mask;
+
+  wake_mask = 0;
+  do {
+    do {
+      eventflag_wai_flg(self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(self->wake_flg, wake_mask);
+    } while ((wake_mask & 1) == 0);
+    si_all_on_screen_run_test(self);
+    self->done_flag = 1;
+  } while (true);
+}
+
+/* @k10d si_all_on_screen_run_test @ 0x1048a904
+ * name: verified (ROM-verified: cls_105b3a84, waits on volatile exit_flag at +0x31)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
+ * purpose:
+ *   Runs the SI_ALL_ON test by waiting on the volatile exit_flag at offset +0x31.
+ * @end */
+uint32_t * si_all_on_screen_run_test(SiAllOnScreen *self)
+
+{
+  char exit_state;
+
+  self->exit_flag = 0;
+  svc_superimpose_all_on_test(self->svc_ctx);
+  exit_state = self->exit_flag;
+  while (exit_state == '\0') {
+    exit_state = self->exit_flag;
+  }
+  return (uint32_t *)(void *)self;
+}

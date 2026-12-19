@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_editor.h"
+#include "ura4_menu.h"
 
 int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *param_3, uint32_t param_4)
 {
@@ -35,7 +37,7 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
         iVar1 = lens_rom_editor_get_instance();
         return iVar1;
       }
-      ura4_menu_set_exec_armed((int)param_1);
+      ura4_menu_set_exec_armed((Ura4MenuScreen *)(void *)param_1);
     }
     else {
       if (6 < iVar2) {
@@ -54,6 +56,6 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
     }
     param_1->field_0x44 = iVar2 + -1;
   }
-  iVar1 = (uint32_t)(ura4_menu_render_and_exec((void*)(param_1),(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4));
+  iVar1 = (uint32_t)(ura4_menu_render_and_exec((Ura4MenuScreen *)(void *)(param_1),(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4));
   return iVar1;
 }

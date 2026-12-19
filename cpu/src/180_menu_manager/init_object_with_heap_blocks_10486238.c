@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_ver_screen.h"
 #include "modset_parser.h"
 
 void init_object_with_heap_blocks_10486238(int param_1,int param_2)

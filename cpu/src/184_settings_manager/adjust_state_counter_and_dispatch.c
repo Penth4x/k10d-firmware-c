@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "body_eeprom_editor.h"
 
 int adjust_state_counter_and_dispatch(cls_105b3658 *param_1,int param_2,int *param_3, uint32_t param_4)
 {

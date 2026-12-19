@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_ver_screen.h"
 
 /* WARNING: Struct "cls_105b2b70": ignoring overlapping field "field_0x8" */
 

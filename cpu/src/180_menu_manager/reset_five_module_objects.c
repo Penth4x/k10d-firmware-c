@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "si_all_on_screen.h"
+#include "lens_com_check_screen.h"
 #include "modset_parser.h"
 
 void reset_five_module_objects(cls_105b2d48 *param_1)

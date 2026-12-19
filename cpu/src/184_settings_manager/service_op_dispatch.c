@@ -13,6 +13,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "si_all_on_screen.h"
+#include "lens_com_check_screen.h"
 #include "service_ctrl.h"
 
 /* WARNING: Instruction at (ram,0x1048803e) overlaps instruction at (ram,0x1048803c)
