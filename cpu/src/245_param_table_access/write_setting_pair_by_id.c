@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint param_4)
@@ -18,9 +19,9 @@ uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint para
   int iStack_34;
   cls_105a6d8c acStack_24 [7];
   
-  cpucom_body_status_new(acStack_24);
+  cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar3 = cpucom_body_status_get_field(acStack_24,0x2b);
+  iVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   uVar4 = 0x83;
   if (iVar3 < 1) {
     iStack_34 = 0;
@@ -29,7 +30,7 @@ uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint para
     iStack_34 = (iVar3 + -1) * 0x80;
   }
   if (param_2 == 0xff) {
-    param_2 = cpucom_body_status_get_field(acStack_24,0x15);
+    param_2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x15);
   }
   iVar1 = 0;
   iVar2 = (uint)(0 < iVar3) * 0xb4;
@@ -47,6 +48,6 @@ uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint para
     iVar2 = iVar2 + 0xc;
     iVar1 = iVar1 + 1;
   } while (iVar2 < iVar5);
-  cpucom_body_status_delete(acStack_24,2);
+  cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return uVar4;
 }

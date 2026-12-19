@@ -6,6 +6,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
+#include "cpucom_release_count.h"
+#include "cpucom_strobe_pre_bch.h"
+#include "cpucom_strobe_pre_ach.h"
+#include "cpucom_body_status.h"
+#include "cpucom_ae_ram_dump.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_af_pint_pkt.h"
 #include "cpucom_ram_dump_pkt.h"
 #include "cpucom_eeprom_dump_pkt.h"
@@ -150,37 +157,37 @@ uint32_t cpucom_status_channel_register_cmds(CpucomStatusChannel *self)
   self->pkt_v = pkt;
   pkt = heap_alloc((void *)0x4c);
   if (pkt != (void *)0x0) {
-    cpucom_lens_info_new((cls_105a6cfc *)pkt);
+    cpucom_lens_info_new((CpucomLensInfo *)pkt);
   }
   self->pkt_fh = pkt;
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cpucom_ae_ram_dump_new((cls_105a6d44 *)pkt);
+    cpucom_ae_ram_dump_new((CpucomAeRamDump *)pkt);
   }
   self->pkt_j = pkt;
   pkt = heap_alloc((void *)0x1c);
   if (pkt != (void *)0x0) {
-    cpucom_body_status_new((cls_105a6d8c *)pkt);
+    cpucom_body_status_new((CpucomBodyStatus *)pkt);
   }
   self->pkt_b = pkt;
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cpucom_strobe_pre_ach_new((cls_105a6dd4 *)pkt);
+    cpucom_strobe_pre_ach_new((CpucomStrobePreAch *)pkt);
   }
   self->pkt_k = pkt;
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
-    cpucom_strobe_pre_bch_new((cls_105a6e1c *)pkt);
+    cpucom_strobe_pre_bch_new((CpucomStrobePreBch *)pkt);
   }
   self->pkt_l = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_release_count_new((cls_105a6e64 *)pkt);
+    cpucom_release_count_new((CpucomReleaseCount *)pkt);
   }
   self->pkt_r = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_status_at_pkt_new((cls_105a6eac *)pkt);
+    cpucom_status_at_pkt_new((CpucomStatusAtPkt *)pkt);
   }
   self->pkt_at = pkt;
   pkt = heap_alloc((void *)0x20);
@@ -825,7 +832,7 @@ void cpucom_status_update_pkt_fh(CpucomStatusChannel *self, uint32_t rx_buf, int
   call_kernel_with_short_id(self->data_lock);
   pkt = self->pkt_fh;
   if (is_full == 0) {
-    cpucom_lens_info_apply_delta((int *)pkt, (int)rx_buf);
+    cpucom_lens_info_apply_delta((CpucomLensInfo *)pkt, (const void *)(uintptr_t)rx_buf);
   }
   else {
     cpucom_status_pkt_unpack(pkt, rx_buf);

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
@@ -44,11 +45,11 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   uVar2 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_68),0x10);
   iVar3 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_68),0x12);
   iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_68),0x13);
-  cpucom_lens_info_new(acStack_54);
+  cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_54));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_54);
-  iVar5 = cpucom_lens_info_get_field(acStack_54,0x29);
-  iVar6 = cpucom_lens_info_get_field(acStack_54,1);
-  iVar7 = cpucom_lens_info_get_field(acStack_54,8);
+  iVar5 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 0x29);
+  iVar6 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 1);
+  iVar7 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 8);
   uVar8 = get_or_init_heap_block();
   puVar9[3] = (char)iVar3;
   puVar9[7] = (char)iVar5;
@@ -57,7 +58,7 @@ uint32_t build_and_send_sensor_config(int param_1,uint param_2)
   puVar9[0x13] = (char)iVar4;
   uVar1 = dispatch_rtos_call_with_conditional_args(uVar8,param_2,uVar1,uVar2 & 0xff,puVar9[3],puVar9[7],puVar9[0xb],
                        puVar9_h[7],puVar9[0x13]);
-  cpucom_lens_info_delete(acStack_54,2);
+  cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
   cpucom_ae_info_delete((CpucomAeInfo *)(acStack_68),2);
   return uVar1;
 }

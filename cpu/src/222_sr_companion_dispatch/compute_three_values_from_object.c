@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint32_t compute_three_values_from_object(int param_1)
@@ -29,14 +30,14 @@ uint32_t compute_three_values_from_object(int param_1)
   bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   uVar5 = 0;
   if (bVar4) {
-    cpucom_body_status_new(acStack_24);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_24);
-    iVar1 = cpucom_body_status_get_field(acStack_24,0xc);
-    iVar2 = cpucom_body_status_get_field(acStack_24,0xd);
-    iVar3 = cpucom_body_status_get_field(acStack_24,0xe);
+    iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xc);
+    iVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xd);
+    iVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xe);
     uVar5 = map_mode_params_to_index(param_1,iVar1,iVar2,iVar3);
     delete_signal_semaphore((int *)(param_1 + 0x2c));
-    cpucom_body_status_delete(acStack_24,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   }
   return uVar5;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 
 uint32_t query_object_property_via_temp_104f2482(int param_1)
@@ -24,9 +25,9 @@ uint32_t query_object_property_via_temp_104f2482(int param_1)
   cls_105a6eac cStack_10;
   
   empty_stub_function_103b76f0(0);
-  cpucom_status_at_pkt_new(&cStack_10);
+  cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10));
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  uVar1 = cpucom_status_at_pkt_has_field(&cStack_10,4);
-  cpucom_status_at_pkt_delete(&cStack_10,2);
+  uVar1 = cpucom_status_at_pkt_has_field((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 4);
+  cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 2);
   return uVar1;
 }

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 
 int scan_key_table_and_report(int param_1,int *param_2)
@@ -57,10 +58,10 @@ int scan_key_table_and_report(int param_1,int *param_2)
     } while (iVar2 < 0x8c);
   }
   if (iVar3 == 0) {
-    cpucom_status_at_pkt_new(&cStack_10);
+    cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10));
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),&cStack_10);
-    iVar3 = cpucom_status_at_pkt_has_field(&cStack_10,3);
-    cpucom_status_at_pkt_delete(&cStack_10,2);
+    iVar3 = cpucom_status_at_pkt_has_field((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 3);
+    cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 2);
   }
   return iVar3;
 }

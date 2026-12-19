@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint compute_value_from_object_state(int param_1,int param_2)
@@ -34,12 +35,12 @@ uint compute_value_from_object_state(int param_1,int param_2)
   puVar7 = auStack_40;
   uVar6 = 0;
   if (param_2 == 0) {
-    cpucom_body_status_new(acStack_24);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-    iVar1 = cpucom_body_status_has_field(acStack_24,0x2a);
+    iVar1 = cpucom_body_status_has_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2a);
     if (iVar1 == 0) {
-      iVar1 = cpucom_body_status_get_field(acStack_24,0);
-      uVar6 = cpucom_body_status_get_field(acStack_24,0xb);
+      iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0);
+      uVar6 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xb);
       uVar2 = get_or_init_heap_block();
       iVar3 = classify_state_by_two_checks(param_1);
       iVar4 = get_setting_0xb2(param_1);
@@ -47,7 +48,7 @@ uint compute_value_from_object_state(int param_1,int param_2)
       uVar5 = lookup_two_byte_table_entry_1045a74a(uVar2,uVar6 & 0xff,iVar3,iVar4,puVar7[3]);
       uVar6 = uVar5 & 0xff;
     }
-    cpucom_body_status_delete(acStack_24,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   }
   else {
     iVar1 = classify_state_by_two_checks(param_1);

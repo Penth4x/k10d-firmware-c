@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
 void poll_key_states_and_update_counters(int param_1,int *param_2)
@@ -397,22 +398,22 @@ LAB_1048ad20:
       *(uint32_t *)(param_1 + 0x108) = 0;
     }
   }
-  cpucom_lens_info_new(acStack_54);
+  cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_54));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x4c)),acStack_54);
   bVar1 = *(byte *)(param_1 + 0x11c);
-  uVar4 = cpucom_lens_info_get_field(acStack_54,9);
+  uVar4 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 9);
   if (bVar1 == uVar4) {
     *(uint8_t *)(param_1 + 0x11e) = 0;
   }
   else {
     *(uint8_t *)(param_1 + 0x11e) = 1;
-    iVar2 = cpucom_lens_info_get_field(acStack_54,9);
+    iVar2 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 9);
     *(char *)(param_1 + 0x11c) = (char)iVar2;
   }
   empty_stub_function_103b76f0(0);
   register_visible_ui_items(param_1,param_2,*(char *)(param_1 + 0x11d) == '\0',(char *)__frv_reg_unset(7));
   empty_noop_stub_103b76f2(0);
   *(uint8_t *)(param_1 + 0x11d) = 1;
-  cpucom_lens_info_delete(acStack_54,2);
+  cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
   return;
 }

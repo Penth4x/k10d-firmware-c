@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
@@ -28,9 +29,9 @@ int set_setting_by_index_and_flag(int param_1,int param_2,uint16_t param_3)
   cls_105a6d8c acStack_24 [7];
   
   iVar4 = 0;
-  cpucom_body_status_new(acStack_24);
+  cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
+  iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   iVar3 = 0;
   if (iVar1 < 1) {
     if (param_2 == 0) {
@@ -71,6 +72,6 @@ LAB_104d46b0:
     setting_set(iVar1,iVar3,uVar2);
   }
 LAB_104d46dc:
-  cpucom_body_status_delete(acStack_24,2);
+  cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return iVar4;
 }

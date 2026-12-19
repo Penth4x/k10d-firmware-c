@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
 uint query_object_via_temp_buffer_104f2788(int param_1)
@@ -23,9 +24,9 @@ uint query_object_via_temp_buffer_104f2788(int param_1)
   uint uVar1;
   cls_105a6cfc acStack_54 [19];
   
-  cpucom_lens_info_new(acStack_54);
+  cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_54));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_54);
-  uVar1 = cpucom_lens_info_get_field(acStack_54,1);
-  cpucom_lens_info_delete(acStack_54,2);
+  uVar1 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 1);
+  cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
   return uVar1 & 0xff;
 }

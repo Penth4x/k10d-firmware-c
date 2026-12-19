@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint32_t get_setting_or_compute_value(int param_1,int param_2)
@@ -25,11 +26,11 @@ uint32_t get_setting_or_compute_value(int param_1,int param_2)
   
   uVar2 = 0;
   if (param_2 == 0) {
-    cpucom_body_status_new(acStack_24);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-    uVar1 = cpucom_body_status_get_field(acStack_24,7);
+    uVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 7);
     uVar2 = map_mode_code_to_index_1045b3e8(*(uint32_t *)(param_1 + 0x44),uVar1 & 0xff,2);
-    cpucom_body_status_delete(acStack_24,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   }
   else {
     uVar1 = check_object_property_43(param_1);

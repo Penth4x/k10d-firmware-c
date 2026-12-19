@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_disp_channel.h"
@@ -41,9 +42,9 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_38));
     cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_38);
     iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_38),0x13);
-    cpucom_body_status_new(acStack_24);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_24);
-    uVar1 = cpucom_body_status_get_field(acStack_24,3);
+    uVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
     uVar2 = get_or_init_heap_block();
     puVar5[3] = param_2 != 0;
     puVar5[7] = (char)iVar4;
@@ -56,7 +57,7 @@ int process_event_with_two_objects(int param_1,int param_2,uint param_3,int para
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
     delete_signal_semaphore((int *)(param_1 + 0x2c));
-    cpucom_body_status_delete(acStack_24,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_38),2);
   }
   return iVar4;

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
 void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_4)
@@ -461,9 +462,9 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
                  puVar13[0xb]);
   }
   if (*(char *)(param_1 + 0x11e) != '\0' || param_3 != 0) {
-    cpucom_lens_info_new(acStack_54);
+    cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_54));
     cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x4c)),acStack_54);
-    uVar4 = cpucom_lens_info_get_field(acStack_54,9);
+    uVar4 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 9);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c44/*ROM*/),(void *)(uVar4 & 0xff),pcVar11);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
@@ -531,7 +532,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13[0xb] = 0;
     build_and_dispatch_draw_params(param_1,9,0x15,(void*)(&DAT_105b3c74/*ROM*/),puVar13_h[1],
                  puVar13_h[3],puVar13[0xb]);
-    cpucom_lens_info_delete(acStack_54,2);
+    cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
   }
   return;
 }

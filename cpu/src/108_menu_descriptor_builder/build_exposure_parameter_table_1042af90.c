@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_lens_info.h"
+#include "cpucom_body_status.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
 
@@ -55,17 +57,17 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   uVar8 = get_or_init_heap_block();
   cpucom_ae_info_new((CpucomAeInfo *)(acStack_ac));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_ac);
-  cpucom_lens_info_new(acStack_98);
+  cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_98));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_98);
-  cpucom_body_status_new(acStack_4c);
+  cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_4c));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_4c);
   cls_105a6ef4_new(acStack_30);
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
-  uVar9 = cpucom_body_status_get_field(acStack_4c,3);
+  uVar9 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 3);
   uVar9 = uVar9 & 0xff;
   uVar10 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),5);
   uVar10 = uVar10 & 0xff;
-  uVar11 = cpucom_body_status_get_field(acStack_4c,0);
+  uVar11 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 0);
   if (((uVar11 & 0xff) == 0x10) || ((uVar11 & 0xff) == 0x11)) {
     *param_2 = 1;
     uVar11 = 0xb4;
@@ -86,9 +88,9 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),1);
   uVar12 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x10);
   iVar13 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x12);
-  uVar14 = cpucom_lens_info_get_field(acStack_98,0x29);
-  iVar15 = cpucom_lens_info_get_field(acStack_98,1);
-  iVar16 = cpucom_lens_info_get_field(acStack_98,8);
+  uVar14 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_98), 0x29);
+  iVar15 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_98), 1);
+  iVar16 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_98), 8);
   iVar17 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),0x13);
   uVar1 = (uint8_t)iVar13;
   *(uint8_t *)((int)piVar21 + 3) = uVar1;
@@ -118,9 +120,9 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
                (int *)piVar21[2]);
   param_2[8] = (uint)auStack_10[0];
   param_2[9] = (uint)auStack_10[1];
-  uVar10 = cpucom_body_status_get_field(acStack_4c,0x29);
+  uVar10 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 0x29);
   uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),2);
-  iVar13 = cpucom_body_status_get_field(acStack_4c,0);
+  iVar13 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 0);
   *(char *)((int)piVar21 + 3) = (char)iVar13;
   uVar18 = lookup_two_byte_table_entry_1045a6c0(uVar8,uVar11 & 0xff,uVar10 & 0xff,uVar9,*(char *)((int)piVar21 + 3));
   param_2[10] = (uint)uVar18;
@@ -199,8 +201,8 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   param_2[0x14] = uVar9;
   param_2[0x15] = 10;
   cls_105a6ef4_delete(acStack_30,2);
-  cpucom_body_status_delete(acStack_4c,2);
-  cpucom_lens_info_delete(acStack_98,2);
+  cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 2);
+  cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_98), 2);
   cpucom_ae_info_delete((CpucomAeInfo *)(acStack_ac),2);
   return 0x16;
 }

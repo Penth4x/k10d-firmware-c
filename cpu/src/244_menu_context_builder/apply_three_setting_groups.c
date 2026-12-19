@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint param_4)
@@ -32,13 +33,13 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   byte auStack_11[9];
   
   piVar7 = (int *)local_6c;
-  cpucom_body_status_new(acStack_30);
+  cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_30));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
-  iVar1 = cpucom_body_status_get_field(acStack_30,0x2b);
-  iVar2 = cpucom_body_status_get_field(acStack_30,0);
-  uVar3 = cpucom_body_status_get_field(acStack_30,3);
+  iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 0x2b);
+  iVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 0);
+  uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 3);
   uVar3 = uVar3 & 0xff;
-  uVar4 = cpucom_body_status_get_field(acStack_30,0x29);
+  uVar4 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 0x29);
   uVar4 = uVar4 & 0xff;
   uVar5 = get_or_init_heap_block();
   auStack_11[0] = 0;
@@ -120,6 +121,6 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
       setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x134,(uint)auStack_11[8]);
     }
   }
-  cpucom_body_status_delete(acStack_30,2);
+  cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_30), 2);
   return 0;
 }

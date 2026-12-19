@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_release_count.h"
 
 void compute_and_store_checksum(int param_1,int param_2)
 
@@ -20,7 +21,7 @@ void compute_and_store_checksum(int param_1,int param_2)
     byte bStack_9;
   } _cfg_10;
   uint uVar1;
-  uVar1 = cpucom_release_count_get_value(*(int **)(param_1 + 0x3c));
+  uVar1 = cpucom_release_count_get_value((CpucomReleaseCount *)(uintptr_t)(*(int **)(param_1 + 0x3c)));
   read_four_status_bytes(param_1,&_cfg_10.bStack_10);
   read_three_byte_status(param_1,&_cfg_10.bStack_c);
   uVar1 = uVar1 ^ ((uint)_cfg_10.bStack_10 << 0x18 | (uint)_cfg_10.bStack_f << 0x10 | (uint)_cfg_10.bStack_e << 8 |

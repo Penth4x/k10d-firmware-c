@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
 int read_four_values_and_call_helper(int param_1)
@@ -30,15 +31,15 @@ int read_four_values_and_call_helper(int param_1)
   
   
   puVar6_h = (uint16_t *)auStack_6c;
-  cpucom_lens_info_new(acStack_54);
+  cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_54));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_54);
-  uVar1 = cpucom_lens_info_get_field(acStack_54,0x14);
-  uVar2 = cpucom_lens_info_get_field(acStack_54,0x36);
-  uVar3 = cpucom_lens_info_get_field(acStack_54,1);
-  iVar4 = cpucom_lens_info_get_field(acStack_54,8);
+  uVar1 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 0x14);
+  uVar2 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 0x36);
+  uVar3 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 1);
+  iVar4 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(acStack_54), 8);
   uVar5 = get_or_init_heap_block();
   ((int16_t *)puVar6_h)[1] = (short)iVar4;
   iVar4 = compute_exposure_value_from_table(uVar5,uVar1 & 0xff,uVar2 & 0xff,uVar3 & 0xff,((int16_t *)puVar6_h)[1]);
-  cpucom_lens_info_delete(acStack_54,2);
+  cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
   return iVar4;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_ram_dump.h"
 #include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -30,41 +31,41 @@ int read_twenty_byte_buffer(int param_1,uint8_t *param_2)
   if (iVar1 != 0) {
     eventflag_wai_flg((uint32_t *)(param_1 + 0x28),4,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
-    cpucom_ae_ram_dump_new(acStack_20);
+    cpucom_ae_ram_dump_new((CpucomAeRamDump *)(uintptr_t)(acStack_20));
     cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_20);
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0));
     *param_2 = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(1));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(1));
     param_2[1] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(2));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(2));
     param_2[2] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(3));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(3));
     param_2[3] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(4));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(4));
     param_2[4] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(5));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(5));
     param_2[5] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(6));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(6));
     param_2[6] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(7));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(7));
     param_2[7] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(8));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(8));
     param_2[8] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(9));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(9));
     param_2[9] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(10));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(10));
     param_2[10] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xb));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0xb));
     param_2[0xb] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xc));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0xc));
     param_2[0xc] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xd));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0xd));
     param_2[0xd] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xe));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0xe));
     param_2[0xe] = uVar2;
-    uVar2 = cpucom_ae_ram_dump_get_field((int)(acStack_20), (int)(0xf));
+    uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0xf));
     param_2[0xf] = uVar2;
-    cpucom_ae_ram_dump_delete(acStack_20,2);
+    cpucom_ae_ram_dump_delete((CpucomAeRamDump *)(uintptr_t)(acStack_20), 2);
   }
   return iVar1;
 }

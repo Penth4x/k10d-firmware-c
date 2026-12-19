@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint query_object_property_as_short(int param_1)
@@ -21,9 +22,9 @@ uint query_object_property_as_short(int param_1)
   uint uVar1;
   cls_105a6d8c acStack_24 [7];
   
-  cpucom_body_status_new(acStack_24);
+  cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-  uVar1 = cpucom_body_status_get_field(acStack_24,10);
-  cpucom_body_status_delete(acStack_24,2);
+  uVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 10);
+  cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return uVar1 & 0xffff;
 }

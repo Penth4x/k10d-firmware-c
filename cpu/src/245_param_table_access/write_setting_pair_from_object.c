@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
@@ -36,10 +37,10 @@ uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
     uVar4 = 0x83;
   }
   else {
-    cpucom_body_status_new(acStack_24);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-    iVar2 = cpucom_body_status_get_field(acStack_24,0x2b);
-    uVar3 = cpucom_body_status_get_field(acStack_24,3);
+    iVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
+    uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
     uVar4 = get_or_init_heap_block();
     uVar5 = compute_complement_of_helper_result(uVar4,(int)param_2,(int)(short)param_3,uVar3 & 0xff);
     if (iVar2 < 1) {
@@ -60,7 +61,7 @@ uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
       uVar4 = map_mode_code_to_index_1045b126(uVar4,uVar5);
     }
     setting_set(iVar2,iVar7,uVar4);
-    cpucom_body_status_delete(acStack_24,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     uVar4 = 0;
   }
   return uVar4;

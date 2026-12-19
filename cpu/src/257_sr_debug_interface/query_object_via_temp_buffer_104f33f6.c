@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_release_count.h"
 #include "cpucom_status_channel.h"
 
 uint32_t query_object_via_temp_buffer_104f33f6(int param_1)
@@ -22,9 +23,9 @@ uint32_t query_object_via_temp_buffer_104f33f6(int param_1)
   uint32_t uVar1;
   cls_105a6e64 cStack_10;
   
-  cpucom_release_count_new(&cStack_10);
+  cpucom_release_count_new((CpucomReleaseCount *)(uintptr_t)(&cStack_10));
   cpucom_status_get_pkt_r((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  uVar1 = cpucom_release_count_get_field(&cStack_10);
-  cpucom_release_count_delete(&cStack_10,2);
+  uVar1 = cpucom_release_count_get_field((CpucomReleaseCount *)(uintptr_t)(&cStack_10));
+  cpucom_release_count_delete((CpucomReleaseCount *)(uintptr_t)(&cStack_10), 2);
   return uVar1;
 }

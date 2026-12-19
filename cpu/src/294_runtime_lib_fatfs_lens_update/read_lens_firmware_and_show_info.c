@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
+#include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "service_ctrl.h"
@@ -119,11 +121,11 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     build_and_dispatch_draw_params((int)param_1,4,0x14,(byte *)0x10621d8c,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     iVar4 = cpucom_channel_mgr_get_instance();
     iVar12 = *(int *)(iVar4 + 0x1c);
-    cpucom_status_at_pkt_new(&_cfg_8c.cStack_6c);
+    cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&_cfg_8c.cStack_6c));
     iVar4 = 0;
     do {
       cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(iVar12),&_cfg_8c.cStack_6c);
-      iVar7 = cpucom_status_at_pkt_has_field(&_cfg_8c.cStack_6c,4);
+      iVar7 = cpucom_status_at_pkt_has_field((CpucomStatusAtPkt *)(uintptr_t)(&_cfg_8c.cStack_6c), 4);
       if (iVar7 != 0) {
         frame_.uStack_11c = 1;
         break;
@@ -133,9 +135,9 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     } while (iVar4 < 0x20);
     if (frame_.uStack_11c != 0) {
       frame_.uStack_11c = 0;
-      cpucom_lens_info_new(_cfg_8c.acStack_64);
+      cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(_cfg_8c.acStack_64));
       cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(iVar12),_cfg_8c.acStack_64);
-      iVar4 = cpucom_lens_info_get_field(_cfg_8c.acStack_64,1);
+      iVar4 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(_cfg_8c.acStack_64), 1);
       if (iVar4 == 8) {
         eventflag_clr_flg(param_1 + 0x1c,1);
         iVar4 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(iVar12),param_1 + 0x13,0x18);
@@ -165,9 +167,9 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
           cls_105a70ec_delete(&_cfg_8c.cStack_18,2);
         }
       }
-      cpucom_lens_info_delete(_cfg_8c.acStack_64,2);
+      cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(_cfg_8c.acStack_64), 2);
     }
-    cpucom_status_at_pkt_delete(&_cfg_8c.cStack_6c,2);
+    cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)(&_cfg_8c.cStack_6c), 2);
   }
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_disp_channel.h"
 
@@ -35,10 +36,10 @@ int send_two_byte_command_via_object(int param_1,short param_2,short param_3)
   bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
   iVar4 = 0;
   if (bVar3) {
-    cpucom_body_status_new(acStack_28);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_28));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_28);
     uVar1 = get_or_init_heap_block();
-    uVar2 = cpucom_body_status_get_field(acStack_28,3);
+    uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_28), 3);
     uVar2 = find_exposure_value_index(uVar1,param_2,(int)param_3,uVar2 & 0xff);
     uStack_9 = (char)uVar2;
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
@@ -47,7 +48,7 @@ int send_two_byte_command_via_object(int param_1,short param_2,short param_3)
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
     delete_signal_semaphore((int *)(param_1 + 0x2c));
-    cpucom_body_status_delete(acStack_28,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_28), 2);
   }
   return iVar4;
 }

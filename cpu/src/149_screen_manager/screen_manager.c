@@ -26,6 +26,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_status_channel.h"
+#include "cpucom_body_status.h"
+#include "cpucom_lens_info.h"
 #include "screen_manager.h"
 
 /* @k10d screen_mgr_new @ 0x1046b3ca

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
 #include "cpucom_batt_channel.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_svc_channel.h"
@@ -146,11 +147,11 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     break;
   case 0xb:
     set_struct_field_at_offset_4(param_3,1);
-    cpucom_status_at_pkt_new((void*)(auStack_10));
+    cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)((void*)(auStack_10)));
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),auStack_10);
-    iVar3 = cpucom_status_at_pkt_get_field((void*)(auStack_10),0x14);
+    iVar3 = cpucom_status_at_pkt_get_field((CpucomStatusAtPkt *)(uintptr_t)((void*)(auStack_10)), 0x14);
     write_word_to_struct_array(param_3,iVar3,0);
-    cpucom_status_at_pkt_delete((void*)(auStack_10),2);
+    cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)((void*)(auStack_10)), 2);
     iVar3 = 0;
     break;
   case 0xc:

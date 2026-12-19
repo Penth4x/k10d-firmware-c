@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 
@@ -30,13 +31,13 @@ uint32_t configure_exposure_state(int param_1)
   }
   *(uint8_t *)(param_1 + 0x92) = 1;
   store_word_at_offset_0x1500(param_1,2);
-  cpucom_status_at_pkt_new(&cStack_10);
+  cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10));
   iVar3 = cpucom_channel_mgr_get_instance();
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(iVar3 + 0x1c)),&cStack_10);
   pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
   uVar5 = read_bounded_array_element_1051d696(pvVar4,0x18);
   if ((uVar5 & 2) == 0) {
-    iVar3 = cpucom_status_at_pkt_has_field(&cStack_10,9);
+    iVar3 = cpucom_status_at_pkt_has_field((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 9);
     if (iVar3 == 0) {
       uVar2 = 0;
     }
@@ -53,7 +54,7 @@ LAB_1041675c:
     *(uint32_t *)(param_1 + 0x1514) = uVar2;
   }
   else {
-    iVar3 = cpucom_status_at_pkt_has_field(&cStack_10,9);
+    iVar3 = cpucom_status_at_pkt_has_field((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 9);
     if (iVar3 == 0) {
       uVar2 = 3;
       goto LAB_1041675c;
@@ -183,6 +184,6 @@ LAB_1041686c:
   }
 code_r0x10416bb2:
   uVar2 = *(uint32_t *)(*(int *)(param_1 + 0x84) + 0x7e4);
-  cpucom_status_at_pkt_delete(&cStack_10,2);
+  cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 2);
   return uVar2;
 }

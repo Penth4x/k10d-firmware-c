@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_release_count.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_batt_info.h"
 
@@ -461,7 +462,7 @@ void emit_state_values_to_stream(uint32_t param_1,int param_2,int param_3)
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8f84/*ROM*/,0);
     append_bytes_to_ring_buffer(param_2,0x105d8fa0/*ROM*/,0);
-    pvVar1 = (void *)cpucom_release_count_get_value((int *)(param_3 + 0x10c));
+    pvVar1 = (void *)cpucom_release_count_get_value((CpucomReleaseCount *)(uintptr_t)((int *)(param_3 + 0x10c)));
     parse_and_store_buffered_records(param_2,pvVar1,1,0);
     append_newline_to_buffer(param_2,0);
     append_bytes_to_ring_buffer(param_2,0x105d8fac/*ROM*/,0);

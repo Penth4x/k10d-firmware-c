@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 
 bool check_object_property_e(int param_1)
@@ -23,9 +24,9 @@ bool check_object_property_e(int param_1)
   int iVar1;
   cls_105a6eac cStack_10;
   
-  cpucom_status_at_pkt_new(&cStack_10);
+  cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10));
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  iVar1 = cpucom_status_at_pkt_get_field(&cStack_10,0xe);
-  cpucom_status_at_pkt_delete(&cStack_10,2);
+  iVar1 = cpucom_status_at_pkt_get_field((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 0xe);
+  cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 2);
   return iVar1 != 0;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ae_ram_dump.h"
 #include "cpucom_status_channel.h"
 
 uint32_t call_helper_with_object_field_104f2eda(int param_1)
@@ -22,9 +23,9 @@ uint32_t call_helper_with_object_field_104f2eda(int param_1)
   uint32_t uVar1;
   cls_105a6d44 acStack_1c [5];
   
-  cpucom_ae_ram_dump_new(acStack_1c);
+  cpucom_ae_ram_dump_new((CpucomAeRamDump *)(uintptr_t)(acStack_1c));
   cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_1c);
-  uVar1 = cpucom_ae_ram_dump_data_ptr((int)(acStack_1c));
-  cpucom_ae_ram_dump_delete(acStack_1c,2);
+  uVar1 = (uint32_t)(uintptr_t)cpucom_ae_ram_dump_data_ptr((CpucomAeRamDump *)(uintptr_t)((int)(acStack_1c)));
+  cpucom_ae_ram_dump_delete((CpucomAeRamDump *)(uintptr_t)(acStack_1c), 2);
   return uVar1;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 void dispatch_event_with_two_objects_104f1dd8(int param_1,uint param_2,int param_3,void *param_4,uint32_t param_5)
@@ -28,18 +29,18 @@ void dispatch_event_with_two_objects_104f1dd8(int param_1,uint param_2,int param
   cls_105a6ef4 acStack_28 [8];
   
   puVar3 = (uint32_t *)auStack_68;
-  cpucom_body_status_new(acStack_44);
+  cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_44));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_44);
   cls_105a6ef4_new(acStack_28);
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_28);
   uVar1 = get_or_init_heap_block();
-  uVar2 = cpucom_body_status_get_field(acStack_44,0x2e);
+  uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_44), 0x2e);
   *puVar3 = (uintptr_t)(param_4);
   puVar3[1] = param_5;
   puVar3[2] = (uintptr_t)(acStack_28);
   validate_and_lookup_pair(uVar1,uVar2 & 0xff,param_2,param_3,(uint16_t *)*puVar3,(uint16_t *)puVar3[1],
                (int *)puVar3[2]);
   cls_105a6ef4_delete(acStack_28,2);
-  cpucom_body_status_delete(acStack_44,2);
+  cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_44), 2);
   return;
 }

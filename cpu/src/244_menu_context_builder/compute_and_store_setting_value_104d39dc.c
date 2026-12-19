@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 
 uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int param_3)
@@ -30,11 +31,11 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
     uVar2 = 0x83;
   }
   else {
-    cpucom_body_status_new(acStack_24);
+    cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
     cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
-    iVar1 = cpucom_body_status_get_field(acStack_24,0x2b);
+    iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
     uVar2 = get_or_init_heap_block();
-    uVar3 = cpucom_body_status_get_field(acStack_24,3);
+    uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
     uVar3 = find_exposure_value_index(uVar2,param_2,(int)(short)param_3,uVar3 & 0xff);
     if (iVar1 < 1) {
       iVar1 = 0x68;
@@ -43,7 +44,7 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
       iVar1 = (iVar1 + -1) * 0x80 + 0x178;
     }
     setting_set(*(int *)(param_1 + 0x14),iVar1,uVar3);
-    cpucom_body_status_delete(acStack_24,2);
+    cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     uVar2 = 0;
   }
   return uVar2;

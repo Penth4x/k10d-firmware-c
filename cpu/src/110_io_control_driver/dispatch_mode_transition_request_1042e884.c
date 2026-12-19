@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -126,9 +127,9 @@ LAB_1042ead0:
     iVar7 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xd));
     iVar8 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0x15));
     read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xb));
-    cpucom_status_at_pkt_new((cls_105a6eac *)frame_.auStack_10);
+    cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)frame_.auStack_10));
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(param_1[0x18]),frame_.auStack_10);
-    iVar9 = cpucom_status_at_pkt_get_field((cls_105a6eac *)frame_.auStack_10, 0);
+    iVar9 = cpucom_status_at_pkt_get_field((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)frame_.auStack_10), 0);
     if (((((iVar9 == 7) || (iVar9 == 8)) || ((iVar9 == 9 || ((iVar9 == 10 || (iVar9 == 0xb)))))) ||
         (iVar9 == 0xc)) || (((iVar3 == 1 || (iVar7 == 1)) || (iVar8 == 1)))) {
       uVar11 = 0x82;
@@ -166,7 +167,7 @@ LAB_1042ead0:
       }
     }
 LAB_1042eca0:
-    cpucom_status_at_pkt_delete((cls_105a6eac *)frame_.auStack_10, 2);
+    cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)frame_.auStack_10), 2);
     return uVar11;
   default:
     return 0x81;
