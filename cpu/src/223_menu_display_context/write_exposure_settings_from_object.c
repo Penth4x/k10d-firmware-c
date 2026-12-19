@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager_holder.h"
+#include "screen_manager.h"
 
 void write_exposure_settings_from_object(int param_1,int param_2)
 
@@ -34,8 +36,8 @@ void write_exposure_settings_from_object(int param_1,int param_2)
   if (iVar1 < 1) {
     cls_105a8a1c_new(acStack_48);
     iVar2 = 0;
-    iVar3 = screen_mgr_holder_get_instance();
-    copy_four_byte_blocks_reversed(*(int *)(iVar3 + 4),acStack_48);
+    iVar3 = (int)(uintptr_t)screen_mgr_holder_get_instance();
+    copy_four_byte_blocks_reversed(*(ScreenManager **)(iVar3 + 4), acStack_48);
     uVar4 = extract_status_bitfield(acStack_48,0x2f);
     setting_set(param_2,uRam105b9064,uVar4 & 0xff);
     cls_105a8a1c_delete(acStack_48,2);

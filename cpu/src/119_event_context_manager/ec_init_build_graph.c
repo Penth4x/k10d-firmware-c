@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager_holder.h"
+#include "screen_manager.h"
 
 void ec_init_build_graph(void *param_1)
 
@@ -65,14 +67,14 @@ void ec_init_build_graph(void *param_1)
   *(int *)((int)param_1 + 0x20) = iVar1;
   iVar1 = cls_1059ef8c_new((cls_1059ef8c *)0x0,3,0);
   *(int *)((int)param_1 + 0x28) = iVar1;
-  iVar1 = screen_mgr_holder_get_instance();
+  iVar1 = (int)(uintptr_t)screen_mgr_holder_get_instance();
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;
   }
   else {
     iVar5 = *(int *)((int)param_1 + 4) + 0x1c;
   }
-  screen_mgr_add_input_sink(*(void **)(iVar1 + 4),iVar5);
+  screen_mgr_add_input_sink(*(ScreenManager **)(iVar1 + 4), iVar5);
   iVar1 = get_cls_105a7db4_singleton();
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;

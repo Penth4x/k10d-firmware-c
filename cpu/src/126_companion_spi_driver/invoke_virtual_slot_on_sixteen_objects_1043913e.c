@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "screen_manager_holder.h"
 
 void invoke_virtual_slot_on_sixteen_objects_1043913e(uint32_t param_x0)
 

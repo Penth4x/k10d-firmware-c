@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "modset_parser.h"
 
 void reset_five_module_objects(cls_105b2d48 *param_1)
 
 {
   int iVar1;
   
-  iVar1 = modset_parser_singleton();
+  iVar1 = (int)(uintptr_t)modset_parser_singleton();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
   iVar1 = get_or_init_singleton_10489b4e();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));

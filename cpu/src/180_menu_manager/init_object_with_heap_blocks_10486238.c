@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "modset_parser.h"
 
 void init_object_with_heap_blocks_10486238(int param_1,int param_2)
 
@@ -25,7 +26,7 @@ void init_object_with_heap_blocks_10486238(int param_1,int param_2)
      uVar2 = fw_ver_screen_get_instance();
   }
   else if (param_2 == 1) {
-    uVar2 = modset_parser_singleton();
+    uVar2 = (uint32_t)(uintptr_t)modset_parser_singleton();
   }
   else if (param_2 == 2) {
     uVar2 = get_singleton_object_ptr();

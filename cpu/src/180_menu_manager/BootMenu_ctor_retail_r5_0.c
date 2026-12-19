@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "modset_parser.h"
 
 /* WARNING: Struct "cls_105b2b70": ignoring overlapping field "field_0x8" */
 /* PATH-1: ctor chain with gate flag r5=0 (retail). Calls

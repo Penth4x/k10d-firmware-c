@@ -1,12 +1,9 @@
-/* screen_manager.h — ScreenManager (cls_105a8b34) and ScreenManagerHolder (cls_105a8c94)
+/* ---------------------------------------------------------------------------
+ * screen_manager.h — ScreenManager class (vtable 0x105a8b34, 0x1bc bytes, 19 methods)
  *
- * ScreenManager is the core top-LCD status renderer & input dispatcher,
- * executed in EVERY live scenario. 0x1bc bytes, vtable 0x105a8b34.
- *
- * ScreenManagerHolder is a 0x08-byte singleton (0x8004874c) that owns
- * one ScreenManager instance. atexit handler at 0x8000fea0.
- */
-
+ * Core top-LCD status renderer & input dispatcher (Unit 149), executed in
+ * every live camera scenario.
+ * --------------------------------------------------------------------------- */
 #ifndef SCREEN_MANAGER_H
 #define SCREEN_MANAGER_H
 
@@ -18,10 +15,10 @@
  * --------------------------------------------------------------------------- */
 
 typedef struct ScreenManager {
-  uint32_t vtable;              /* +0x00: → 0x105a8b34                    */
-  uint32_t observer_vtable;     /* +0x04: → 0x105a8b74                    */
+  uint32_t vtable;              /* +0x00: -> 0x105a8b34                   */
+  uint32_t observer_vtable;     /* +0x04: -> 0x105a8b74                   */
   uint8_t  task_obj[0x10];      /* +0x08..+0x17: cls_105a2c1c task object */
-  uint32_t task_vtable;         /* +0x18: → 0x105a8b94                    */
+  uint32_t task_vtable;         /* +0x18: -> 0x105a8b94                   */
   uint8_t  seg_prev[15];        /* +0x1c..+0x2a: previous segment state   */
   uint8_t  seg_cur[15];         /* +0x2b..+0x39: current segment state    */
   uint8_t  seg_blink_a[15];     /* +0x3a..+0x48: blink phase A            */
@@ -61,77 +58,30 @@ typedef char _scrn_mgr_off_locksem_check[(offsetof(ScreenManager, lock_sem) == 0
 typedef char _scrn_mgr_off_wakeflg_check[(offsetof(ScreenManager, wake_flg) == 0x1b4) ? 1 : -1];
 
 /* ---------------------------------------------------------------------------
- * ScreenManagerHolder — cls_105a8c94, 0x08 bytes, singleton at 0x8004874c
- * --------------------------------------------------------------------------- */
-
-typedef struct ScreenManagerHolder {
-  uint32_t vtable;              /* +0x00: → 0x105a8c94                    */
-  ScreenManager *mgr;           /* +0x04: owned ScreenManager instance    */
-} ScreenManagerHolder;
-
-/* Compile-time size and offset checks for ScreenManagerHolder */
-typedef char _scrn_holder_size_check[(sizeof(ScreenManagerHolder) == 0x08) ? 1 : -1];
-typedef char _scrn_holder_off_vtable_check[(offsetof(ScreenManagerHolder, vtable) == 0x00) ? 1 : -1];
-typedef char _scrn_holder_off_mgr_check[(offsetof(ScreenManagerHolder, mgr) == 0x04) ? 1 : -1];
-
-/* ---------------------------------------------------------------------------
- * Input sink vtable helpers (exact stock arity)
+ * Input sink & sub-object vtable helpers (exact stock arity)
  *
  * slot 0 (input_sinks[0]): vt[2](this, key_rec) — 1 extra arg
  * slots 1..3:              vt[2](this)          — 0 extra args
  * --------------------------------------------------------------------------- */
 
-/* Input sink is_active check WITH key record (slot 0 arity). */
 static inline int input_sink_is_active_with_rec(int *sink, uint8_t *key_rec)
 {
   const vtbl_entry *vt = (const vtbl_entry *)(*sink);
   return vt[2].fn((int)sink + (int)vt[2].adj, (int)key_rec);
 }
 
-/* Input sink is_active check WITHOUT key record (slots 1..3 arity). */
 static inline int input_sink_is_active(int *sink)
 {
   const vtbl_entry *vt = (const vtbl_entry *)(*sink);
   return vt[2].fn((int)sink + (int)vt[2].adj);
 }
 
-/* Input sink on_event: invoke vt[3](this, event). */
 static inline void input_sink_on_event(int *sink, uint32_t event)
 {
   const vtbl_entry *vt = (const vtbl_entry *)(*sink);
   vt[3].fn((int)sink + (int)vt[3].adj, event);
 }
 
-/* Holder: invoke vt[2](mgr, arg) on the owned ScreenManager. */
-static inline uint32_t screen_mgr_invoke_slot2(ScreenManager *mgr, uint32_t arg)
-{
-  const vtbl_entry *vt = (const vtbl_entry *)(*(uint32_t *)mgr);
-  return (uint32_t)vt[2].fn((int)mgr + (int)vt[2].adj, arg);
-}
-
-/* Holder: invoke vt[3](mgr, arg) on the owned ScreenManager. */
-static inline uint32_t screen_mgr_invoke_slot3(ScreenManager *mgr, uint32_t arg)
-{
-  const vtbl_entry *vt = (const vtbl_entry *)(*(uint32_t *)mgr);
-  return (uint32_t)vt[3].fn((int)mgr + (int)vt[3].adj, arg);
-}
-
-/* Holder: invoke vt[4](mgr) on the owned ScreenManager (no extra args). */
-static inline void screen_mgr_invoke_slot4(ScreenManager *mgr)
-{
-  const vtbl_entry *vt = (const vtbl_entry *)(*(uint32_t *)mgr);
-  vt[4].fn((int)mgr + (int)vt[4].adj);
-}
-
-/* Holder: invoke vt[1](mgr, arg) using the non-standard adj read *(short*)(vt+8). */
-static inline void screen_mgr_invoke_slot1_special(ScreenManager *mgr, uint32_t arg)
-{
-  const vtbl_entry *vt = (const vtbl_entry *)(*(uint32_t *)mgr);
-  const short *adj_ptr = (const short *)((const uint8_t *)vt + 8);
-  vt[1].fn((int)mgr + (int)(*adj_ptr), arg);
-}
-
-/* Sub-object vtable helpers used by screen_mgr_render (single vtable deref!) */
 static inline void screen_subobj_read_block(void *subobj, void *dst_buf)
 {
   const vtbl_entry *vt = *(const vtbl_entry *const *)subobj;
@@ -143,5 +93,31 @@ static inline uint8_t screen_subobj_read_byte(void *subobj, int idx)
   const vtbl_entry *vt = *(const vtbl_entry *const *)subobj;
   return (uint8_t)vt[2].fn((uint8_t *)subobj + vt[2].adj, idx);
 }
+
+/* ---------------------------------------------------------------------------
+ * ScreenManager methods (19 methods, cpu/src/149_screen_manager/screen_manager.c)
+ * --------------------------------------------------------------------------- */
+
+ScreenManager *screen_mgr_new(ScreenManager *self);
+void           screen_mgr_delete(ScreenManager *self, uint flags);
+uint32_t       screen_mgr_init_task(ScreenManager *self);
+uint32_t       screen_mgr_reset_refs(ScreenManager *self);
+uint32_t       screen_mgr_identity_stub(uint32_t val);
+uint32_t       screen_mgr_stub_true(void);
+bool           screen_mgr_on_status_a(ScreenManager *self, int event_id);
+uint32_t       screen_mgr_add_input_sink(ScreenManager *self, uint32_t sink_ptr);
+void           copy_four_byte_blocks_reversed(ScreenManager *self, void *dst_buf);
+uint32_t       map_segment_index_to_code(ScreenManager *self, uint32_t seg_mask);
+void           screen_mgr_task(ScreenManager *self);
+void           screen_mgr_render(ScreenManager *self);
+byte           resolve_status_segment_mask(ScreenManager *self, byte seg_mask);
+uint32_t       check_even_value_in_set(ScreenManager *self, uint32_t val);
+void           screen_mgr_store_key_record_locked(ScreenManager *self,
+                                                  uint32_t seg_prev, uint32_t seg_cur,
+                                                  uint32_t seg_blink_a, uint32_t seg_blink_b);
+void           screen_mgr_forward_input(ScreenManager *self, uint32_t key_rec);
+uint           gpio_input_item_2b(ScreenManager *self);
+uint           gpio_input_item_2c(ScreenManager *self);
+uint           gpio_input_item_2d(ScreenManager *self);
 
 #endif /* SCREEN_MANAGER_H */

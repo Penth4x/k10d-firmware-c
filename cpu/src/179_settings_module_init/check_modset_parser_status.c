@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "modset_parser.h"
 
 int check_modset_parser_status(uint32_t param_1,uint32_t *param_2)
 
