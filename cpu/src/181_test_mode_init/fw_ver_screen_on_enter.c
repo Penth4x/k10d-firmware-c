@@ -8,25 +8,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-cls_105b2f20 * fw_ver_screen_on_enter(cls_105b2f20 *param_1)
+cls_105b2f20 * fw_ver_screen_on_enter(cls_105b2f20 *raw_self)
 
 {
-  int *piVar1;
-  int iVar2;
-  int iVar3;
-  
-  piVar1 = (int *)get_or_init_singleton_104895da();
-  param_1->field_0x54 = (uintptr_t)(piVar1);
-  enable_display_output(param_1);
-  iVar2 = svc_is_debug_mode_enabled(param_1->field_0x0);
-  if (iVar2 == 0) {
-    iVar3 = 0;
+  FwVerScreen *self = (FwVerScreen *)(void *)raw_self;
+  int *konami_obj;
+  int debug_mode;
+  int dispatch_param;
+
+  konami_obj = (int *)get_or_init_singleton_104895da();
+  self->konami_seq = (uintptr_t)(konami_obj);
+  enable_display_output(raw_self);
+  debug_mode = svc_is_debug_mode_enabled(self->svc_ctx);
+  if (debug_mode == 0) {
+    dispatch_param = 0;
+  } else {
+    dispatch_param = 2;
   }
-  else {
-    iVar3 = 2;
-  }
-  svc_menu_display_dispatch(param_1->field_0x0,iVar3,iVar2,__frv_reg_unset(7));
-  fw_ver_screen_start_timeout(param_1,5000);
-  return param_1;
+  svc_menu_display_dispatch(self->svc_ctx, dispatch_param, debug_mode, __frv_reg_unset(7));
+  fw_ver_screen_start_timeout(raw_self, 5000);
+  return raw_self;
 }

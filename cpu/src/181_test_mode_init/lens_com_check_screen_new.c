@@ -9,20 +9,23 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-int lens_com_check_screen_new(cls_105b2f68 *param_1)
+int lens_com_check_screen_new(cls_105b2f68 *raw_self)
 
 {
-  if ((param_1 != (cls_105b2f68 *)0x0) ||
-     (param_1 = (cls_105b2f68 *)heap_alloc((void *)0x6c), param_1 != (cls_105b2f68 *)0x0)) {
-    cls_105b2e98_new((cls_105b2e98 *)param_1);
-    cls_105a2c1c_new((cls_105a2c1c *)&param_1->field_0x4c);
-    param_1->field_0x48 = (uintptr_t)(&DAT_105b2f68/*ROM*/);
-    param_1->field_0x5c = (uintptr_t)(&DAT_105b2f98/*ROM*/);
-    cls_105a2af8_new((cls_105a2af8 *)&param_1->field_0x60);
-    param_1->field_0x68 = 0;
-    wait_flg_obj(&param_1->field_0x60,0);
-    alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x1000,4);
+  if ((raw_self != (cls_105b2f68 *)0x0) ||
+     (raw_self = (cls_105b2f68 *)heap_alloc((void *)0x6c), raw_self != (cls_105b2f68 *)0x0)) {
+    SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+
+    cls_105b2e98_new((cls_105b2e98 *)raw_self);
+    cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
+    self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
+    self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
+    cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
+    self->done_flag = 0;
+    wait_flg_obj(self->wake_flg, 0);
+    alloc_pool_and_init_task((cls_105a2c1c *)self->task_base, 0x10, 0x1000, 4);
   }
-  return (int)param_1;
+  return (int)raw_self;
 }

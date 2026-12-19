@@ -10,19 +10,19 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-cls_105b2f68 * lens_com_check_screen_on_event(cls_105b2f68 *param_1,int param_2)
+cls_105b2f68 * lens_com_check_screen_on_event(cls_105b2f68 *raw_self, int event_type)
 
 {
-  if (param_2 == 2) {
-    uint8_t *done_flag = si_all_on_screen_get_done_flag((void *)param_1);
-    if (*done_flag != '\0') {
-      param_1 = (cls_105b2f68 *)0x0;
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+
+  if (event_type == 2) {
+    if (self->done_flag != '\0') {
+      raw_self = (cls_105b2f68 *)0x0;
     }
   }
-  else if (param_2 == 1) {
-    volatile uint8_t *exit_flag = si_all_on_screen_get_exit_flag((void *)param_1);
-    *exit_flag = 1;
-    svc_lens_comm_check_cancel(param_1->field_0x0);
+  else if (event_type == 1) {
+    self->exit_flag = 1;
+    svc_lens_comm_check_cancel(self->svc_ctx);
   }
-  return param_1;
+  return raw_self;
 }

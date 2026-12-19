@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-uint8_t lens_rom_editor_is_exec_armed(int param_1)
+uint8_t lens_rom_editor_is_exec_armed(int raw_self)
 
 {
-  return *(uint8_t *)(param_1 + 0x58);
+  LensRomEditor *self = (LensRomEditor *)(void *)raw_self;
+  return self->exec_armed;
 }

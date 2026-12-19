@@ -12,20 +12,19 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void lens_com_check_screen_task_loop(cls_105b2f68 *param_1)
+void lens_com_check_screen_task_loop(cls_105b2f68 *raw_self)
 
 {
-  uint uStack_c;
-  uint32_t *wake_flg = si_all_on_screen_get_wake_flg((void *)param_1);
-  uint8_t *done_flag = si_all_on_screen_get_done_flag((void *)param_1);
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+  uint wake_mask;
 
-  uStack_c = 0;
+  wake_mask = 0;
   do {
     do {
-      eventflag_wai_flg(wake_flg, 1, &uStack_c, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(wake_flg, uStack_c);
-    } while ((uStack_c & 1) == 0);
-    lens_com_check_screen_run_test(param_1);
-    *done_flag = 1;
+      eventflag_wai_flg(self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(self->wake_flg, wake_mask);
+    } while ((wake_mask & 1) == 0);
+    lens_com_check_screen_run_test(raw_self);
+    self->done_flag = 1;
   } while( true );
 }

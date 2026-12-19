@@ -8,31 +8,35 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-int lens_rom_editor_new(cls_105d6fa0 *param_1)
+int lens_rom_editor_new(cls_105d6fa0 *raw_self)
 
 {
-  if ((param_1 != (cls_105d6fa0 *)0x0) ||
-     (param_1 = (cls_105d6fa0 *)heap_alloc((void *)0x88), param_1 != (cls_105d6fa0 *)0x0)) {
-    cls_105b2e98_new((cls_105b2e98 *)param_1);
-    param_1->field_0x48 = (uintptr_t)((void *)0x105d6fa0/*ROM*/);
-    param_1->field_0x4c = 0;
-    param_1->field_0x50 = 0;
-    param_1->field_0x54 = 0;
-    param_1->field_0x58 = 0;
-    param_1->field_0x5c = 0;
-    param_1->field_0x60 = 0;
-    param_1->field_0x64 = 0;
-    param_1->field_0x74 = 0;
-    param_1->field_0x68 = 0;
-    param_1->field_0x78 = 0;
-    param_1->field_0x6c = 0;
-    param_1->field_0x7c = 0;
-    param_1->field_0x7d = 0;
-    param_1->field_0x7e = 0;
-    param_1->field_0x70 = 0;
-    param_1->field_0x80 = 0;
-    param_1->field_0x84 = 0;
+  if ((raw_self != (cls_105d6fa0 *)0x0) ||
+     (raw_self = (cls_105d6fa0 *)heap_alloc((void *)0x88), raw_self != (cls_105d6fa0 *)0x0)) {
+    LensRomEditor *self = (LensRomEditor *)(void *)raw_self;
+
+    cls_105b2e98_new((cls_105b2e98 *)raw_self);
+    self->vtable = 0x105d6fa0u;
+    self->xfer_offset = 0;
+    self->xfer_size = 0;
+    self->xfer_buf_ptr = 0;
+    self->exec_armed = 0;
+    self->cursor_row = 0;
+    self->addr_col = 0;
+    self->data_col = 0;
+    self->addr_nibbles[0] = 0;
+    self->addr_nibbles[1] = 0;
+    self->addr_nibbles[2] = 0;
+    self->addr_nibbles[3] = 0;
+    self->data_nibbles[0] = 0;
+    self->data_nibbles[1] = 0;
+    self->field_7c = 0;
+    self->field_7d = 0;
+    self->field_7e = 0;
+    self->field_80 = 0;
+    self->xfer_byte = 0;
   }
-  return (int)param_1;
+  return (int)raw_self;
 }

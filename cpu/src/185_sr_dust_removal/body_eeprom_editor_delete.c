@@ -8,15 +8,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-void body_eeprom_editor_delete(cls_105b3998 *param_1,uint param_2)
+void body_eeprom_editor_delete(cls_105b3998 *raw_self, uint flags)
 
 {
-  if (param_1 != (cls_105b3998 *)0x0) {
-    param_1->field_0x48 = (uint32_t)0x105b3998/*ROM*/;
-    classic_menu_reg((int)param_1, 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  BodyEepromEditor *self = (BodyEepromEditor *)(void *)raw_self;
+
+  if (raw_self != (cls_105b3998 *)0x0) {
+    self->vtable = 0x105b3998u;
+    classic_menu_reg((int)raw_self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
 }

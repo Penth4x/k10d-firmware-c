@@ -9,18 +9,17 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-uint32_t * si_all_on_screen_run_test(cls_105b3a84 *_self_p1)
+uint32_t * si_all_on_screen_run_test(cls_105b3a84 *raw_self)
 
 {
-  uint32_t *obj = (uint32_t *)(void *)_self_p1;
-  volatile uint8_t *exit_flag = si_all_on_screen_get_exit_flag((void *)obj);
-  char cVar1;
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+  char exit_state;
 
-  *exit_flag = 0;
-  svc_superimpose_all_on_test(*obj);
-  cVar1 = *exit_flag;
-  while (cVar1 == '\0') {
-    cVar1 = *exit_flag;
+  self->exit_flag = 0;
+  svc_superimpose_all_on_test(self->svc_ctx);
+  exit_state = self->exit_flag;
+  while (exit_state == '\0') {
+    exit_state = self->exit_flag;
   }
-  return obj;
+  return (uint32_t *)(void *)raw_self;
 }

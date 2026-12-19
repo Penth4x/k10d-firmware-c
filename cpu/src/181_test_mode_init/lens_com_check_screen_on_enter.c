@@ -10,14 +10,14 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-cls_105b2f68 * lens_com_check_screen_on_enter(cls_105b2f68 *param_1)
+cls_105b2f68 * lens_com_check_screen_on_enter(cls_105b2f68 *raw_self)
 
 {
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
-  uint8_t *done_flag = si_all_on_screen_get_done_flag((void *)param_1);
-  uint32_t *wake_flg = si_all_on_screen_get_wake_flg((void *)param_1);
-  *done_flag = 0;
-  set_flg_obj(wake_flg, 0x1);
-  return param_1;
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+
+  set_two_fields_to_four((int)raw_self);
+  enable_display_output(raw_self);
+  self->done_flag = 0;
+  set_flg_obj(self->wake_flg, 0x1);
+  return raw_self;
 }

@@ -9,10 +9,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-void lens_com_check_screen_on_exit(cls_105b2f68 *param_1)
+void lens_com_check_screen_on_exit(cls_105b2f68 *raw_self)
 
 {
-  trigger_sr_cal_transfer_104867c0((int)param_1);
-  call_helper_with_second_field_104867ae((int)param_1);
+  trigger_sr_cal_transfer_104867c0((int)raw_self);
+  call_helper_with_second_field_104867ae((int)raw_self);
   return;
 }

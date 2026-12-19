@@ -9,8 +9,9 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-void body_eeprom_editor_set_exec_armed(int param_1)
+void body_eeprom_editor_set_exec_armed(int raw_self)
 
 {
-  body_eeprom_editor_write_exec_flag((void *)param_1, 1);
+  BodyEepromEditor *self = (BodyEepromEditor *)(void *)raw_self;
+  self->exec_armed = 1;
 }

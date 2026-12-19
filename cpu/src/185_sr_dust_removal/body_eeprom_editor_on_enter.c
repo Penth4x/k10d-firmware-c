@@ -8,14 +8,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-int body_eeprom_editor_on_enter(cls_105b3998 *param_1)
+int body_eeprom_editor_on_enter(cls_105b3998 *raw_self)
 
 {
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
-  body_eeprom_editor_clear_exec_armed(param_1);
-  param_1->field_0x44 = 0;
-  body_eeprom_editor_render_and_exec((void *)param_1);
-  return (int)param_1;
+  BodyEepromEditor *self = (BodyEepromEditor *)(void *)raw_self;
+
+  set_two_fields_to_four((int)raw_self);
+  enable_display_output(raw_self);
+  body_eeprom_editor_clear_exec_armed(raw_self);
+  self->cursor_row = 0;
+  body_eeprom_editor_render_and_exec((void *)raw_self);
+  return (int)raw_self;
 }

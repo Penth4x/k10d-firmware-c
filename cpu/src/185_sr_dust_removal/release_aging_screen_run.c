@@ -10,24 +10,23 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-uint32_t * release_aging_screen_run(cls_105b3928 *_self_p1)
+uint32_t * release_aging_screen_run(cls_105b3928 *raw_self)
 
 {
-  uint32_t *obj = (uint32_t *)(void *)_self_p1;
-  volatile uint8_t *exit_flag = si_all_on_screen_get_exit_flag((void *)obj);
-  char cVar1;
+  ReleaseAgingScreen *self = (ReleaseAgingScreen *)(void *)raw_self;
+  char exit_state;
   uint32_t timeout;
 
-  *exit_flag = 0;
+  self->base.exit_flag = 0;
   timeout = 100;
-  if (obj[0x1b] != 0) {
+  if (self->fast_mode != 0) {
     timeout = 0;
   }
-  svc_menu_release_aging_loop((int)(*obj), (uint8_t *)(timeout), (int)(1), (uint8_t *)__frv_reg_unset(7));
-  cVar1 = *exit_flag;
-  while (cVar1 == '\0') {
+  svc_menu_release_aging_loop((int)(self->base.svc_ctx), (uint8_t *)(timeout), (int)(1), (uint8_t *)__frv_reg_unset(7));
+  exit_state = self->base.exit_flag;
+  while (exit_state == '\0') {
     check_kernel_call_success_10459fea(0x1);
-    cVar1 = *exit_flag;
+    exit_state = self->base.exit_flag;
   }
-  return obj;
+  return (uint32_t *)(void *)raw_self;
 }

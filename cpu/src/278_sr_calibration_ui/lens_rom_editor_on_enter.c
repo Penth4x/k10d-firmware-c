@@ -5,14 +5,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-int lens_rom_editor_on_enter(cls_105d6fa0 *param_1)
+int lens_rom_editor_on_enter(cls_105d6fa0 *raw_self)
 
 {
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
-  lens_rom_editor_clear_exec_armed(param_1);
-  param_1->field_0x44 = 0;
-  lens_rom_editor_render_and_exec((void *)param_1);
-  return (int)param_1;
+  LensRomEditor *self = (LensRomEditor *)(void *)raw_self;
+
+  set_two_fields_to_four((int)raw_self);
+  enable_display_output(raw_self);
+  lens_rom_editor_clear_exec_armed(raw_self);
+  self->cursor_row = 0;
+  lens_rom_editor_render_and_exec((void *)raw_self);
+  return (int)raw_self;
 }

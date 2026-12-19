@@ -8,123 +8,127 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-uint32_t * ura4_menu_render_and_exec(uint32_t *param_1, uint32_t param_2, uint32_t param_3, void *param_4)
+uint32_t * ura4_menu_render_and_exec(uint32_t *raw_self, uint32_t unused_2, uint32_t unused_3, void *fmt_arg4)
 
 {
-  uint16_t uVar1;
-  char cVar3;
-  void *pvVar2;
-  uint uVar4;
-  uint uVar5;
-  int iVar6;
-  uint8_t *puVar7;
-  uint16_t *puVar7_h;
+  Ura4MenuScreen *self = (Ura4MenuScreen *)(void *)raw_self;
+  uint16_t bg_color;
+  char exec_armed;
+  void *board_ver;
+  uint row;
+  uint selected_row;
+  int row_off;
+  uint8_t *style_bytes;
+  uint16_t *style_words;
   /* stock frame offsets 0x88..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
-    uint32_t auStack_88[3];
+    uint32_t style_raw[3];
     uint8_t pad_0_[24];
-    int iStack_64;
+    int reserved_64;
     uint8_t pad_1_[8];
-    uint8_t auStack_58[80];
+    uint8_t text_buf[80];
   } frame_;
-  puVar7 = (uint8_t *)frame_.auStack_88;
-  puVar7_h = (uint16_t *)frame_.auStack_88;
-  uVar5 = param_1[0x11];
-  cVar3 = ura4_menu_is_exec_armed(param_1);
-  if (cVar3 != '\0') {
-    trigger_sr_cal_transfer_104867c0((int)param_1);
-    if (uVar5 == URA4_ROW_LENS_LOAD) {
-      eeprom_svc_save_lens_csv((int)(*param_1),(void *)(0x105d6e3c/*ROM*/));
-      eeprom_svc_load_verify_lens_csv((int)(*param_1),(void *)(0x105d6e4c/*ROM*/));
+
+  (void)unused_2;
+  (void)unused_3;
+  style_bytes = (uint8_t *)frame_.style_raw;
+  style_words = (uint16_t *)frame_.style_raw;
+  selected_row = self->cursor_row;
+  exec_armed = (char)ura4_menu_is_exec_armed(raw_self);
+  if (exec_armed != '\0') {
+    trigger_sr_cal_transfer_104867c0((int)raw_self);
+    if (selected_row == URA4_ROW_LENS_LOAD) {
+      eeprom_svc_save_lens_csv((int)self->svc_ctx, (void *)(0x105d6e3c/*ROM*/));
+      eeprom_svc_load_verify_lens_csv((int)self->svc_ctx, (void *)(0x105d6e4c/*ROM*/));
     }
-    else if (uVar5 == URA4_ROW_LENS_SAVE) {
-      eeprom_svc_save_lens_csv((int)(*param_1),(void *)(0x105d6e5c/*ROM*/));
+    else if (selected_row == URA4_ROW_LENS_SAVE) {
+      eeprom_svc_save_lens_csv((int)self->svc_ctx, (void *)(0x105d6e5c/*ROM*/));
     }
-    else if (uVar5 == URA4_ROW_BOARD_VER) {
-      pvVar2 = (void *)(uintptr_t)get_cached_high_nibble();
-      format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105d6e6c/*ROM*/,pvVar2,param_4);
-      puVar7_h[1] = 7;
-      puVar7_h[3] = 0xff;
-      puVar7[0xb] = 0;
-      build_and_dispatch_draw_params((int)param_1,4,2,frame_.auStack_58,puVar7_h[1], puVar7_h[3],puVar7[0xb]);
+    else if (selected_row == URA4_ROW_BOARD_VER) {
+      board_ver = (void *)(uintptr_t)get_cached_high_nibble();
+      format_string_to_buffer_10545140(frame_.text_buf, (char *)0x105d6e6c/*ROM*/, board_ver, fmt_arg4);
+      style_words[1] = 7;
+      style_words[3] = 0xff;
+      style_bytes[0xb] = 0;
+      build_and_dispatch_draw_params((int)raw_self, 4, 2, frame_.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
       check_kernel_call_success_10459fea(0x7d0);
-      trigger_sr_cal_transfer_104867c0((int)param_1);
+      trigger_sr_cal_transfer_104867c0((int)raw_self);
     }
-    else if (uVar5 == URA4_ROW_DUST_TEST) {
-      puVar7_h[1] = 0;
-      puVar7_h[3] = 0xff;
-      puVar7[0xb] = 0xd;
-      build_and_dispatch_draw_params((int)param_1,(uint32_t)(4),(uint32_t)(2),(byte *)(0x105d6e80/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-      iVar6 = get_or_create_singleton_object_104bb22a();
-      init_and_start_timer_object(*(uint32_t *)(iVar6 + 8));
+    else if (selected_row == URA4_ROW_DUST_TEST) {
+      style_words[1] = 0;
+      style_words[3] = 0xff;
+      style_bytes[0xb] = 0xd;
+      build_and_dispatch_draw_params((int)raw_self, 4, 2, (byte *)(0x105d6e80/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+      row_off = get_or_create_singleton_object_104bb22a();
+      init_and_start_timer_object(*(uint32_t *)(row_off + 8));
     }
-    else if (uVar5 == URA4_ROW_DSP_VER) {
-      trigger_sr_cal_transfer_104867c0((int)param_1);
-      svc_menu_display_dispatch(*param_1,3,0,__frv_reg_unset(7));
+    else if (selected_row == URA4_ROW_DSP_VER) {
+      trigger_sr_cal_transfer_104867c0((int)raw_self);
+      svc_menu_display_dispatch(self->svc_ctx, 3, 0, __frv_reg_unset(7));
       check_kernel_call_success_10459fea(0x7d0);
     }
   }
-  for (uVar4 = URA4_ROW_LENS_LOAD; uVar4 <= URA4_ROW_DSP_VER; uVar4++) {
-    puVar7_h[1] = 7;
-    puVar7_h[3] = 0xff;
-    puVar7[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,(uint32_t)(uVar4 & 0xffff),(uint32_t)(0),(byte *)(0x105d6e9c/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
+  for (row = URA4_ROW_LENS_LOAD; row <= URA4_ROW_DSP_VER; row++) {
+    style_words[1] = 7;
+    style_words[3] = 0xff;
+    style_bytes[0xb] = 0;
+    build_and_dispatch_draw_params((int)raw_self, (uint32_t)(row & 0xffff), 0, (byte *)(0x105d6e9c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   }
-  puVar7_h[1] = 7;
-  puVar7_h[3] = 0xff;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(uVar5 & 0xffff),(uint32_t)(0),(byte *)(0x105d6ea0/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-  puVar7_h[1] = 7;
-  puVar7_h[3] = 0xff;
-  puVar7[0xb] = 0xd;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(1),(uint32_t)(7),(byte *)(0x105d6ea4/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  iVar6 = uVar5 * 2;
-  uVar1 = *(uint16_t *)(DAT_105b2df0/*ROM*/ + iVar6);
-  puVar7_h[1] = 7;
-  puVar7_h[3] = uVar1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(2),(uint32_t)(2),(byte *)(0x105d6eb4/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  uVar1 = *(uint16_t *)(DAT_105b2e04/*ROM*/ + iVar6);
-  puVar7_h[1] = 7;
-  puVar7_h[3] = uVar1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(3),(uint32_t)(2),(byte *)(0x105d6ed0/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  uVar1 = *(uint16_t *)(DAT_105b2e18/*ROM*/ + iVar6);
-  puVar7_h[1] = 7;
-  puVar7_h[3] = uVar1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(4),(uint32_t)(2),(byte *)(0x105d6eec/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  uVar1 = *(uint16_t *)(DAT_105b2e2c/*ROM*/ + iVar6);
-  puVar7_h[1] = 7;
-  puVar7_h[3] = uVar1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(5),(uint32_t)(2),(byte *)(0x105d6f08/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  uVar1 = *(uint16_t *)(DAT_105b2e40/*ROM*/ + iVar6);
-  puVar7_h[1] = 7;
-  puVar7_h[3] = uVar1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(6),(uint32_t)(2),(byte *)(0x105d6f24/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  uVar1 = *(uint16_t *)(DAT_105b2e54/*ROM*/ + iVar6);
-  puVar7_h[1] = 7;
-  puVar7_h[3] = uVar1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(7),(uint32_t)(2),(byte *)(0x105d6f40/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  puVar7_h[1] = 7;
-  puVar7_h[3] = 1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(2),(byte *)(0x105d6f5c/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  puVar7_h[1] = 7;
-  puVar7_h[3] = 0xff;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(8),(byte *)(0x105d6f64/*ROM*/),(uint16_t)(puVar7_h[1]),(uint16_t)(puVar7_h[3]), (char)(puVar7[0xb]));
-  puVar7_h[1] = 7;
-  puVar7_h[3] = 1;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(0x12),(byte *)(0x105d6f6c/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-  puVar7_h[1] = 7;
-  puVar7_h[3] = 0xff;
-  puVar7[0xb] = 0;
-  build_and_dispatch_draw_params((int)param_1,(uint32_t)(8),(uint32_t)(0x16),(byte *)(0x105d6f74/*ROM*/),(uint16_t)(puVar7_h[1]), (uint16_t)(puVar7_h[3]),(char)(puVar7[0xb]));
-  ura4_menu_clear_exec_armed(param_1);
-  return param_1;
+  style_words[1] = 7;
+  style_words[3] = 0xff;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, (uint32_t)(selected_row & 0xffff), 0, (byte *)(0x105d6ea0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  style_words[1] = 7;
+  style_words[3] = 0xff;
+  style_bytes[0xb] = 0xd;
+  build_and_dispatch_draw_params((int)raw_self, 1, 7, (byte *)(0x105d6ea4/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  row_off = (int)(selected_row * 2);
+  bg_color = *(uint16_t *)(DAT_105b2df0/*ROM*/ + row_off);
+  style_words[1] = 7;
+  style_words[3] = bg_color;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 2, 2, (byte *)(0x105d6eb4/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  bg_color = *(uint16_t *)(DAT_105b2e04/*ROM*/ + row_off);
+  style_words[1] = 7;
+  style_words[3] = bg_color;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 3, 2, (byte *)(0x105d6ed0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  bg_color = *(uint16_t *)(DAT_105b2e18/*ROM*/ + row_off);
+  style_words[1] = 7;
+  style_words[3] = bg_color;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 4, 2, (byte *)(0x105d6eec/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  bg_color = *(uint16_t *)(DAT_105b2e2c/*ROM*/ + row_off);
+  style_words[1] = 7;
+  style_words[3] = bg_color;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 5, 2, (byte *)(0x105d6f08/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  bg_color = *(uint16_t *)(DAT_105b2e40/*ROM*/ + row_off);
+  style_words[1] = 7;
+  style_words[3] = bg_color;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 6, 2, (byte *)(0x105d6f24/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  bg_color = *(uint16_t *)(DAT_105b2e54/*ROM*/ + row_off);
+  style_words[1] = 7;
+  style_words[3] = bg_color;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 7, 2, (byte *)(0x105d6f40/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  style_words[1] = 7;
+  style_words[3] = 1;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 8, 2, (byte *)(0x105d6f5c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  style_words[1] = 7;
+  style_words[3] = 0xff;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 8, 8, (byte *)(0x105d6f64/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  style_words[1] = 7;
+  style_words[3] = 1;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 8, 0x12, (byte *)(0x105d6f6c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  style_words[1] = 7;
+  style_words[3] = 0xff;
+  style_bytes[0xb] = 0;
+  build_and_dispatch_draw_params((int)raw_self, 8, 0x16, (byte *)(0x105d6f74/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  ura4_menu_clear_exec_armed(raw_self);
+  return raw_self;
 }

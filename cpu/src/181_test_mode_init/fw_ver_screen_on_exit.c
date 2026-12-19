@@ -9,12 +9,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fw_ver_screen_on_exit(cls_105b2f20 *param_1)
+void fw_ver_screen_on_exit(cls_105b2f20 *raw_self)
 
 {
-  fw_ver_screen_stop_timeout((uint32_t)param_1);
-  set_two_fields_to_four((int)param_1);
-  trigger_sr_cal_transfer_104867c0((int)param_1);
-  call_helper_with_second_field_104867ae((int)param_1);
+  fw_ver_screen_stop_timeout((uint32_t)raw_self);
+  set_two_fields_to_four((int)raw_self);
+  trigger_sr_cal_transfer_104867c0((int)raw_self);
+  call_helper_with_second_field_104867ae((int)raw_self);
   return;
 }

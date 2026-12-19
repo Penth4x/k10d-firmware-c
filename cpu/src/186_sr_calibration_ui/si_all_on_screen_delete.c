@@ -8,18 +8,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "lens_rom_ui.h"
 
-void si_all_on_screen_delete(cls_105b3a84 *param_1,uint param_2)
+void si_all_on_screen_delete(cls_105b3a84 *raw_self, uint flags)
 
 {
-  if (param_1 != (cls_105b3a84 *)0x0) {
-    param_1->field_0x48 = (uint)(uint32_t *)&DAT_105b3a84/*ROM*/;
-    param_1->field_0x5c = (uint)(uint32_t *)&DAT_105b3ab4/*ROM*/;
-    cls_105a2af8_delete(&param_1->field_0x60, 2);
-    cls_105a2c1c_delete(&param_1->field_0x4c, 0);
-    classic_menu_reg((int)param_1, 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+
+  if (raw_self != (cls_105b3a84 *)0x0) {
+    self->vtable = ((uintptr_t)&DAT_105b3a84/*ROM*/);
+    self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
+    cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
+    cls_105a2c1c_delete((cls_105a2c1c *)self->task_base, 0);
+    classic_menu_reg((int)raw_self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
 }

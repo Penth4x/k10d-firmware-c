@@ -9,9 +9,9 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-void fw_ver_screen_on_timeout(int param_1)
+void fw_ver_screen_on_timeout(int raw_self)
 
 {
-  uint8_t *timeout_flag = fw_ver_screen_get_timeout_flag((void *)param_1);
-  *timeout_flag = 1;
+  FwVerScreen *self = (FwVerScreen *)(void *)raw_self;
+  self->timeout_flag = 1;
 }

@@ -9,14 +9,13 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-bool fw_ver_screen_start_timeout(void *param_1,int param_2)
+bool fw_ver_screen_start_timeout(void *raw_self, int timeout_ms)
 
 {
-  bool bVar1;
-  uint8_t *timeout_flag = fw_ver_screen_get_timeout_flag(param_1);
-  int *timer_obj = fw_ver_screen_get_timer_obj(param_1);
+  FwVerScreen *self = (FwVerScreen *)(void *)raw_self;
+  bool alloc_success;
 
-  *timeout_flag = 0;
-  bVar1 = check_heap_alloc_success(timer_obj, param_2);
-  return bVar1;
+  self->timeout_flag = 0;
+  alloc_success = check_heap_alloc_success(self->timer_obj, timeout_ms);
+  return alloc_success;
 }

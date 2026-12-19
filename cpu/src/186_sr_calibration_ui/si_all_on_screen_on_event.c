@@ -11,20 +11,19 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-cls_105b3a84 * si_all_on_screen_on_event(cls_105b3a84 *param_1,int param_2)
+cls_105b3a84 * si_all_on_screen_on_event(cls_105b3a84 *raw_self, int event_type)
 
 {
-  volatile uint8_t *exit_flag = si_all_on_screen_get_exit_flag((void *)param_1);
-  uint8_t *done_ptr = si_all_on_screen_get_done_flag((void *)param_1);
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
 
-  if (param_2 == 2) {
-    if (*done_ptr != '\0') {
-      param_1 = (cls_105b3a84 *)0x0;
+  if (event_type == 2) {
+    if (self->done_flag != '\0') {
+      raw_self = (cls_105b3a84 *)0x0;
     }
   }
-  else if (param_2 == 1) {
-    *exit_flag = 1;
-    svc_superimpose_test_cancel((int)(param_1->field_0x0));
+  else if (event_type == 1) {
+    self->exit_flag = 1;
+    svc_superimpose_test_cancel((int)(self->svc_ctx));
   }
-  return param_1;
+  return raw_self;
 }

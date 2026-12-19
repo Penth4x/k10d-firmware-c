@@ -12,20 +12,19 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void release_aging_screen_task_loop(cls_105b3928 *param_1)
+void release_aging_screen_task_loop(cls_105b3928 *raw_self)
 
 {
-  uint wake_flg;
-  uint32_t *wake_ptr = si_all_on_screen_get_wake_flg((void *)param_1);
-  uint8_t *done_ptr = si_all_on_screen_get_done_flag((void *)param_1);
+  SvcTaskScreen *self = (SvcTaskScreen *)(void *)raw_self;
+  uint wake_mask;
 
-  wake_flg = 0;
+  wake_mask = 0;
   do {
     do {
-      eventflag_wai_flg(wake_ptr, 1, &wake_flg, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(wake_ptr, wake_flg);
-    } while ((wake_flg & 1) == 0);
-    release_aging_screen_run(param_1);
-    *done_ptr = 1;
+      eventflag_wai_flg(self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
+      eventflag_clr_flg(self->wake_flg, wake_mask);
+    } while ((wake_mask & 1) == 0);
+    release_aging_screen_run(raw_self);
+    self->done_flag = 1;
   } while (true);
 }

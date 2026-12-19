@@ -10,39 +10,38 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-cls_105b2f20 * fw_ver_screen_on_event(cls_105b2f20 *param_1,int param_2,uint32_t param_3)
+cls_105b2f20 * fw_ver_screen_on_event(cls_105b2f20 *raw_self, int event_type, uint32_t event_data)
 
 {
-  int *piVar1;
-  int *piVar2;
-  cls_105b2f20 *pcVar3;
-  int iVar4;
-  uint32_t *konami_seq_ptr = fw_ver_screen_get_konami_seq_ptr((void *)param_1);
-  uint8_t *timeout_flag = fw_ver_screen_get_timeout_flag((void *)param_1);
+  FwVerScreen *self = (FwVerScreen *)(void *)raw_self;
+  int *konami_result;
+  int *singleton_a;
+  cls_105b2f20 *next_screen;
+  uint32_t konami_obj;
 
-  pcVar3 = param_1;
-  if (param_2 == 2) {
-    iVar4 = *konami_seq_ptr;
-    piVar1 = fw_ver_screen_konami_seq_handle_event(iVar4, param_3, param_3);
-    *konami_seq_ptr = (uint32_t)(piVar1);
-    piVar2 = (int *)get_or_create_singleton_object_10489a38();
-    if (piVar1 == piVar2) {
-      pcVar3 = (cls_105b2f20 *)get_or_create_singleton_object_104882d0();
-      pcVar3->field_0x44 = 2;
+  next_screen = raw_self;
+  if (event_type == 2) {
+    konami_obj = self->konami_seq;
+    konami_result = fw_ver_screen_konami_seq_handle_event(konami_obj, event_data, event_data);
+    self->konami_seq = (uint32_t)(konami_result);
+    singleton_a = (int *)get_or_create_singleton_object_10489a38();
+    if (konami_result == singleton_a) {
+      next_screen = (cls_105b2f20 *)get_or_create_singleton_object_104882d0();
+      ((FwVerScreen *)(void *)next_screen)->menu_cursor = 2;
     }
     else {
-      piVar2 = (void*)*konami_seq_ptr;
-      piVar1 = (int *)get_or_create_sram_object_104899a6();
-      if (piVar2 == piVar1) {
-        pcVar3 = (cls_105b2f20 *)0x0;
+      singleton_a = (void*)self->konami_seq;
+      konami_result = (int *)get_or_create_sram_object_104899a6();
+      if (singleton_a == konami_result) {
+        next_screen = (cls_105b2f20 *)0x0;
       }
     }
   }
-  else if (param_2 == 1) {
-    pcVar3 = (cls_105b2f20 *)0x0;
+  else if (event_type == 1) {
+    next_screen = (cls_105b2f20 *)0x0;
   }
-  if (*timeout_flag != '\0') {
-    pcVar3 = (cls_105b2f20 *)0x0;
+  if (self->timeout_flag != '\0') {
+    next_screen = (cls_105b2f20 *)0x0;
   }
-  return pcVar3;
+  return next_screen;
 }

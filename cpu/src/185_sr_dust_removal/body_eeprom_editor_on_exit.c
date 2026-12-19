@@ -9,9 +9,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void body_eeprom_editor_on_exit(cls_105b3998 *param_1)
+void body_eeprom_editor_on_exit(cls_105b3998 *raw_self)
 
 {
-  trigger_sr_cal_transfer_104867c0((int)param_1);
-  call_helper_with_second_field_104867ae((int)param_1);
+  trigger_sr_cal_transfer_104867c0((int)raw_self);
+  call_helper_with_second_field_104867ae((int)raw_self);
 }

@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "lens_rom_ui.h"
 
-uint8_t ura4_menu_is_exec_armed(void *param_1)
+uint8_t ura4_menu_is_exec_armed(void *raw_self)
 
 {
-  return *(uint8_t *)((int)param_1 + 0x50);
+  Ura4MenuScreen *self = (Ura4MenuScreen *)(void *)raw_self;
+  return self->exec_armed;
 }
