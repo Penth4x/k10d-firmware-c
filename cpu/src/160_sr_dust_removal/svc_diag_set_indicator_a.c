@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_diag_set_indicator_a(int param_1, int param_2)
 
@@ -14,5 +15,5 @@ void svc_diag_set_indicator_a(int param_1, int param_2)
   if (param_2 == 0) {
     val = 0xff;
   }
-  call_helper_with_stack_param_10462cd6(*(int **)(param_1 + 0x2c), val);
+  call_helper_with_stack_param_10462cd6(svc_obj_get_diag_ctrl(param_1), val);
 }

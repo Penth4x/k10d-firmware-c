@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_lens_comm_check(int param_1)
 
@@ -13,7 +14,7 @@ void svc_lens_comm_check(int param_1)
   uint32_t auStack_14[2];
 
   cfg_h = (uint16_t *)auStack_14;
-  *(volatile uint8_t *)(param_1 + 0x11) = 0;
+  svc_obj_set_lens_comm_cancel(param_1, 0);
   forward_event_to_subobject(param_1, 1);
   /* Show "LENS COMUNICATION CHECK" OSD */
   cfg_h[1] = 7;
@@ -23,7 +24,7 @@ void svc_lens_comm_check(int param_1)
   check_kernel_call_success_10459fea(0xc8);
   /* Run lens comm check via diag_ctrl */
   reset_subobject_at_offset_0x2c_104706a0(param_1);
-  call_helper_with_offset_and_zero_1046307c((int *)(*(uint32_t *)(param_1 + 0x2c)));
-  *(volatile uint8_t *)(param_1 + 0x11) = 0;
+  call_helper_with_offset_and_zero_1046307c((int *)(svc_obj_get_diag_ctrl(param_1)));
+  svc_obj_set_lens_comm_cancel(param_1, 0);
   forward_event_to_subobject(param_1, 0);
 }

@@ -4,9 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_superimpose_test_cancel(int param_1)
 
 {
-  *(volatile uint8_t *)(param_1 + 0x13) = 1;
+  svc_obj_set_superimpose_cancel(param_1, 1);
 }

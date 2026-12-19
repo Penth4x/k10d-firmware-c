@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_af_pint_offset_monitor(int param_1)
 
@@ -26,7 +27,7 @@ void svc_af_pint_offset_monitor(int param_1)
   } _cfg_18;
 
   cfg_h = (uint16_t *)frame_.auStack_a0;
-  *(volatile uint8_t *)(param_1 + 0x12) = 0;
+  svc_obj_set_af_pint_cancel(param_1, 0);
   forward_event_to_subobject(param_1, 1);
   cls_105a6cb4_new(&_cfg_18.cStack_18);
   cls_105a6b4c_new(&_cfg_18.cStack_10);
@@ -38,10 +39,10 @@ void svc_af_pint_offset_monitor(int param_1)
   sr_dma_command(param_1, 2, 6, &DAT_105a9614/*ROM*/, cfg_h[1], cfg_h[3]);
 
   /* Live monitor loop: poll volatile +0x12 cancel flag */
-  if (*(volatile uint8_t *)(param_1 + 0x12) == 0) {
+  if (svc_obj_get_af_pint_cancel(param_1) == 0) {
     do {
-      copy_four_bytes_from_offset(*(int *)(param_1 + 0x30), &_cfg_18.cStack_18);
-      copy_three_bytes_from_offset(*(int *)(param_1 + 0x30), &_cfg_18.cStack_10);
+      copy_four_bytes_from_offset(svc_obj_get_eeprom_cfg_ptr(param_1), &_cfg_18.cStack_18);
+      copy_three_bytes_from_offset(svc_obj_get_eeprom_cfg_ptr(param_1), &_cfg_18.cStack_10);
 
       /* ICCD PINT: %4d[UM] */
       val = (void *)read_pair_from_object(&_cfg_18.cStack_18, 0);
@@ -68,11 +69,11 @@ void svc_af_pint_offset_monitor(int param_1)
       sr_dma_command(param_1, 7, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       check_kernel_call_success_10459fea(0x80);
-    } while (*(volatile uint8_t *)(param_1 + 0x12) == 0);
+    } while (svc_obj_get_af_pint_cancel(param_1) == 0);
   }
 
   /* Teardown */
-  *(volatile uint8_t *)(param_1 + 0x12) = 0;
+  svc_obj_set_af_pint_cancel(param_1, 0);
   forward_event_to_subobject(param_1, 0);
   cls_105a6b4c_delete(&_cfg_18.cStack_10, 2);
   cls_105a6cb4_delete(&_cfg_18.cStack_18, 2);

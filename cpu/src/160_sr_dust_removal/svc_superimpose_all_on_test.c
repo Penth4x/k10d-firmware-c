@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_superimpose_all_on_test(int param_1)
 
@@ -14,7 +15,7 @@ void svc_superimpose_all_on_test(int param_1)
   uint32_t auStack_14[2];
 
   cfg_h = (uint16_t *)auStack_14;
-  *(volatile uint8_t *)(param_1 + 0x13) = 0;
+  svc_obj_set_superimpose_cancel(param_1, 0);
   forward_event_to_subobject(param_1, 1);
   configure_timer_object(param_1, 1);
   /* Show " SUPERIMPOSE ALL ON..." OSD */
@@ -25,14 +26,14 @@ void svc_superimpose_all_on_test(int param_1)
   svc_diag_set_superimpose_all_on(param_1, 1);
 
   /* Poll volatile +0x13 cancel flag */
-  cancel = *(char *)(param_1 + 0x13);
+  cancel = svc_obj_get_superimpose_cancel(param_1);
   while (cancel == '\0') {
     check_kernel_call_success_10459fea(0x64);
-    cancel = *(char *)(param_1 + 0x13);
+    cancel = svc_obj_get_superimpose_cancel(param_1);
   }
 
   /* Disable superimpose + teardown */
   svc_diag_set_superimpose_all_on(param_1, 0);
-  *(volatile uint8_t *)(param_1 + 0x13) = 0;
+  svc_obj_set_superimpose_cancel(param_1, 0);
   forward_event_to_subobject(param_1, 0);
 }

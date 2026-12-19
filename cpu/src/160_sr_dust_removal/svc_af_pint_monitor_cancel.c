@@ -4,9 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_af_pint_monitor_cancel(int param_1)
 
 {
-  *(volatile uint8_t *)(param_1 + 0x12) = 1;
+  svc_obj_set_af_pint_cancel(param_1, 1);
 }

@@ -78,4 +78,40 @@ static inline uint32_t *svc_obj_get_done_flg(int obj)
   return (uint32_t *)(obj + 0x44);
 }
 
+/* ServiceCtrl service-menu diagnostics (Unit 160) — typed helpers for cancel flags + diag_ctrl */
+static inline int *svc_obj_get_diag_ctrl(int svc)
+{
+  return *(int **)(svc + 0x2c);
+}
+
+static inline uint8_t svc_obj_get_lens_comm_cancel(int svc)
+{
+  return *(volatile uint8_t *)(svc + 0x11);
+}
+
+static inline void svc_obj_set_lens_comm_cancel(int svc, uint8_t v)
+{
+  *(volatile uint8_t *)(svc + 0x11) = v;
+}
+
+static inline uint8_t svc_obj_get_af_pint_cancel(int svc)
+{
+  return *(volatile uint8_t *)(svc + 0x12);
+}
+
+static inline void svc_obj_set_af_pint_cancel(int svc, uint8_t v)
+{
+  *(volatile uint8_t *)(svc + 0x12) = v;
+}
+
+static inline uint8_t svc_obj_get_superimpose_cancel(int svc)
+{
+  return *(volatile uint8_t *)(svc + 0x13);
+}
+
+static inline void svc_obj_set_superimpose_cancel(int svc, uint8_t v)
+{
+  *(volatile uint8_t *)(svc + 0x13) = v;
+}
+
 #endif /* EEPROM_IO_H */

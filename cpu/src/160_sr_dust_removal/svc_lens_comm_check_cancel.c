@@ -4,9 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
 void svc_lens_comm_check_cancel(int param_1)
 
 {
-  *(volatile uint8_t *)(param_1 + 0x11) = 1;
+  svc_obj_set_lens_comm_cancel(param_1, 1);
 }
