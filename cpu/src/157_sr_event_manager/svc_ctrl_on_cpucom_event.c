@@ -1,12 +1,12 @@
-/* @k10d set_flag_on_event_id @ 0x1046d584
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 157_sr_event_manager (unit names are model-proposed)
- * @end */
+/* @k10d svc_ctrl_on_cpucom_event @ 0x1046d584
+ * ServiceCtrl: CPUCOM event handler — signals +0x44 bit 1 for events 0x1050001..0x1050007 & 0x1070001;
+ * sets cancel flag +0x10 = 1 for event 0x1140002.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t set_flag_on_event_id(int param_1,int param_2)
+uint32_t svc_ctrl_on_cpucom_event(int param_1, int param_2)
 
 {
   if (param_2 != 0x1050005) {

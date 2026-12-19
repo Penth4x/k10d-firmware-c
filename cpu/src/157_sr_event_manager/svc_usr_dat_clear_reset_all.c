@@ -1,26 +1,14 @@
-/* @k10d deactivate_app_mode_context @ 0x1046d8bc
- * name: model (proposed by the local model from the decompile, confidence 0.75)
- * unit: 157_sr_event_manager (unit names are model-proposed)
- * purpose:
- *   Tears down an application mode context by resetting sub-objects, releasing resources,
- *   and refreshing settings.
- * summary:
- *   The function takes a context pointer and calls five consecutive reset functions on the
- *   object at offset 0x1c. It performs a virtual call on the object at offset 0x18, then
- *   calls several resource management functions (invoke_virtual_slot_13_104835f0,
- *   write_structured_data_blocks, invoke_virtual_slot_6_104836e4) using pointers from
- *   offsets 0x14 and a global singleton. It calls save_settings_with_lock on the context
- *   itself, sets a flag at 0x44, and finally refreshes the settings working copy and
- *   updates objects at offset 0x3c. The sequence of resets and resource releases suggests a
- *   cleanup or deactivation routine for a camera mode or subsystem context.
- * @end */
+/* @k10d svc_usr_dat_clear_reset_all @ 0x1046d8bc
+ * ServiceCtrl: MODSET[4] USR_DAT_CLEAR — clears all 5 debug flags, notifies +0x18 vtable[4](0),
+ * resets/saves settings, sends CPUCOM cmd 0x66 via 10462a46 + waits +0x44 bit 1, refreshes working copy & updates +0x3c.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void deactivate_app_mode_context(int param_1)
+void svc_usr_dat_clear_reset_all(int param_1)
 
 {
   void *pvVar1;
@@ -37,7 +25,7 @@ void deactivate_app_mode_context(int param_1)
   iVar2 = get_or_create_singleton_object_10485138();
   write_structured_data_blocks(*(void **)(iVar2 + 0x24));
   invoke_virtual_slot_6_104836e4(*(void **)(param_1 + 0x14));
-  save_settings_with_lock(param_1);
+  svc_settings_sync_and_save_all(param_1);
   eventflag_clr_flg((uint32_t *)(param_1 + 0x44),1);
   send_cpucom_command_sequence_10462a46((char *)(*(uint32_t *)(param_1 + 0x34)),(char *)(param_1 + 4));
   twai_flg_obj((uint32_t *)(param_1 + 0x44),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
