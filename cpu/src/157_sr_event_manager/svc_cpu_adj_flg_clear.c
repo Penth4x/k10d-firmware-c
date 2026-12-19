@@ -8,10 +8,11 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void svc_cpu_adj_flg_clear(int param_1)
+void svc_cpu_adj_flg_clear(int raw_self)
 
 {
-  eventflag_clr_flg(svc_obj_get_done_flg(param_1), 1);
-  send_cpucom_command_sequence_10462982((char *)(uintptr_t)svc_obj_get_cpucom_drv(param_1), (char *)svc_obj_get_listener_cb(param_1));
-  twai_flg_obj(svc_obj_get_done_flg(param_1), 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  eventflag_clr_flg(self->done_flg, 1);
+  send_cpucom_command_sequence_10462982((char *)(uintptr_t)self->cpucom_drv, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 }

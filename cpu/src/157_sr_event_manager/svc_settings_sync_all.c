@@ -6,10 +6,11 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_settings_sync_all(int param_1)
+void svc_settings_sync_all(int raw_self)
 
 {
-  post_event_to_subobject(param_1, 1);
-  invoke_virtual_methods_on_object_array((char *)(uintptr_t)svc_ctrl_get_settings_store(param_1));
-  post_event_to_subobject(param_1, 0);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  post_event_to_subobject(raw_self, 1);
+  invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
+  post_event_to_subobject(raw_self, 0);
 }

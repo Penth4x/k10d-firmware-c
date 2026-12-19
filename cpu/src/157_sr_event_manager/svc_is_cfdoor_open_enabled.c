@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-uint svc_is_cfdoor_open_enabled(int param_1)
+uint svc_is_cfdoor_open_enabled(int raw_self)
 
 {
-  return (uint)debug_flag_reader_0x0c(svc_ctrl_get_debug_flags(param_1));
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  return (uint)debug_flag_reader_0x0c(self->debug_flags);
 }

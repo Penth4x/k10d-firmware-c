@@ -10,7 +10,7 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-int rom_dump_main_flash_to_sd(uint32_t param_1,void *param_2)
+int rom_dump_main_flash_to_sd(uint32_t raw_self,void *arg2)
 
 {
   void *sd_fs;
@@ -18,7 +18,7 @@ int rom_dump_main_flash_to_sd(uint32_t param_1,void *param_2)
   int ok;
 
   sd_fs = sdfs_from_camera();
-  ok = sdfs_open(sd_fs, param_2, 0, &handle);
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
   if (ok != 0) {
     /* Write 8 MiB of main flash ROM to SD card */
     sdfs_write(sd_fs, handle, (void *)DSP_ROM_STORE, 0x800000);

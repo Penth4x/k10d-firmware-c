@@ -9,8 +9,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-bool eeprom_svc_check_body_integrity(int param_1)
+bool eeprom_svc_check_body_integrity(int raw_self)
 
 {
-  return verify_settings_flash_integrity(svc_obj_get_integrity_flag(param_1)) != 0;
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  return verify_settings_flash_integrity((uint32_t)self->settings_store) != 0;
 }

@@ -5,9 +5,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void svc_settings_sync_all_entry(int param_1)
+void svc_settings_sync_all_entry(int raw_self)
 
 {
-  svc_settings_sync_all(param_1);
+  svc_settings_sync_all(raw_self);
   return;
 }

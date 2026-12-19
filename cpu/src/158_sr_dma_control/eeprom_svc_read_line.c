@@ -3,13 +3,13 @@
  * unit: 158_sr_dma_control (Service-Menu ROM/EEPROM SD-Card Dumper & Flasher)
  * purpose:
  *   Copies a line from source buffer to destination until CRLF is found.
- *   Returns byte count in *param_3, and 1 if line was terminated by CRLF.
+ *   Returns byte count in *arg3, and 1 if line was terminated by CRLF.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t eeprom_svc_read_line(uint32_t param_1,char *src,int *len_out,void *dst)
+uint32_t eeprom_svc_read_line(uint32_t raw_self,char *src,int *len_out,void *dst)
 
 {
   char *out = (char *)dst;

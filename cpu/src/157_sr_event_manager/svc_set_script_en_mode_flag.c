@@ -6,9 +6,10 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_set_script_en_mode_flag(int param_1, int param_2)
+void svc_set_script_en_mode_flag(int raw_self, int arg2)
 
 {
-  write_pattern_to_offset_0x10((int)(uintptr_t)svc_ctrl_get_debug_flags(param_1), param_2);
-  svc_ctrl_notify_debug_changed(param_1, 1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  write_pattern_to_offset_0x10((int)(uintptr_t)self->debug_flags, arg2);
+  svc_ctrl_notify_debug_changed(self, 1);
 }

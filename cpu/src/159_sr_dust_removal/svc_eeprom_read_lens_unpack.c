@@ -10,7 +10,7 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-int svc_eeprom_read_lens_unpack(int param_1,uint32_t param_2,int byte_len,int out_base)
+int svc_eeprom_read_lens_unpack(int raw_self,uint32_t arg2,int byte_len,int out_base)
 
 {
   EepromTransferReq cfg;
@@ -33,10 +33,10 @@ int svc_eeprom_read_lens_unpack(int param_1,uint32_t param_2,int byte_len,int ou
     buf[i] = 0;
   }
 
-  cfg.offset = param_2;
+  cfg.offset = arg2;
   cfg.size = (uint16_t)byte_len;
   cfg.buffer = buf;
-  ok = svc_eeprom_raw_read(param_1,&cfg,1);
+  ok = svc_eeprom_raw_read(raw_self,&cfg,1);
 
   if (word_count > 0) {
     /* Unpack BE32 words: MSB at +0 */

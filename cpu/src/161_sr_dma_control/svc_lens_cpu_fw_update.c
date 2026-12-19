@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
+bool svc_lens_cpu_fw_update(int raw_self,int arg2,uint arg3)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   int singleton;
   int handler;
   uint16_t *osd_cfg_h;
@@ -33,14 +34,14 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
   /* ===LENS CPU F/W UPDATE=== */
   osd_cfg_h[1] = 6;
   osd_cfg_h[3] = 0xff;
-  sr_dma_command(param_1, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  sr_dma_command(raw_self, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   /* UPDATING */
   osd_cfg_h[1] = 3;
   osd_cfg_h[3] = 0xff;
-  sr_dma_command(param_1, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  sr_dma_command(raw_self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
-  void *release_ctx = svc_obj_get_release_ctx(param_1);
+  void *release_ctx = self->release_ctx;
   release_struct_fields_10466d06(release_ctx);
   int poll_result = poll_context_flag_until_status_set(release_ctx, 5000);
 
@@ -48,15 +49,15 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
     /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
-    int xfer_result = execute_multi_byte_transfer(handler, 0xf1, param_2, param_3);
+    int xfer_result = execute_multi_byte_transfer(handler, 0xf1, arg2, arg3);
     transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
 
     /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
     success = false;
     if (transfer_ok) {
@@ -66,7 +67,7 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
       /* progress dots after UPDATING */
       osd_cfg_h[1] = 3;
       osd_cfg_h[3] = 0xff;
-      sr_dma_command(param_1, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      sr_dma_command(raw_self, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
       success = false;
       if (transfer_ok) {
@@ -75,31 +76,31 @@ bool svc_lens_cpu_fw_update(int param_1,int param_2,uint param_3)
 
         osd_cfg_h[1] = 3;
         osd_cfg_h[3] = 0xff;
-        sr_dma_command(param_1, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+        sr_dma_command(raw_self, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       }
     }
   }
 
-  update_field_at_offset_0x20(param_1);
+  update_field_at_offset_0x20(raw_self);
 
   if (success == false) {
     /* ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     if (frame_.cStack_9 == '\x01') {
       /* COMPLETE */
       osd_cfg_h[1] = 1;
       osd_cfg_h[3] = 0xff;
-      sr_dma_command(param_1, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      sr_dma_command(raw_self, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       goto LAB_104709a6;
     }
     /* VERIFY ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
 
   success = false;
@@ -107,7 +108,7 @@ LAB_104709a6:
   release_struct_fields_10466d06(release_ctx);
   osd_cfg_h[1] = 4;
   osd_cfg_h[3] = 0xff;
-  sr_dma_command(param_1, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  sr_dma_command(raw_self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   invoke_virtual_slot_10_with_one(handler);
   return success;
 }

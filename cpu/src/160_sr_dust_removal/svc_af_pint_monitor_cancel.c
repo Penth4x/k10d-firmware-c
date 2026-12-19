@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_af_pint_monitor_cancel(int param_1)
+void svc_af_pint_monitor_cancel(int raw_self)
 
 {
-  svc_obj_set_af_pint_cancel(param_1, 1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  self->af_pint_cancel = 1;
 }

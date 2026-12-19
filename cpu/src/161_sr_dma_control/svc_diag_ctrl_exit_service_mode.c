@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_diag_ctrl_exit_service_mode(int param_1)
+void svc_diag_ctrl_exit_service_mode(int raw_self)
 
 {
-  call_helper_with_self_and_one(*(int **)svc_ctrl_get_diag_ctrl_obj(param_1));
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  call_helper_with_self_and_one(self->diag_ctrl);
 }

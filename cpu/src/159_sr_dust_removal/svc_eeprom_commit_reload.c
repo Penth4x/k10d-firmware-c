@@ -10,15 +10,16 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-int svc_eeprom_commit_reload(int param_1)
+int svc_eeprom_commit_reload(int raw_self)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   int ok;
 
-  eventflag_clr_flg(svc_obj_get_done_flg(param_1),1);
-  ok = send_cpucom_command_sequence_104628be((char *)svc_obj_get_cpucom_drv(param_1),svc_obj_get_listener_cb(param_1));
+  eventflag_clr_flg(self->done_flg,1);
+  ok = send_cpucom_command_sequence_104628be((char *)self->cpucom_drv,self->listener_cb);
   if (ok != 0) {
-    twai_flg_obj(svc_obj_get_done_flg(param_1),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return ok;
 }

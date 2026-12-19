@@ -6,9 +6,10 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-uint32_t svc_lens_fw_poll_ready_and_init(int param_1)
+uint32_t svc_lens_fw_poll_ready_and_init(int raw_self)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   int ready;
   uint32_t result;
   int attempt;
@@ -16,11 +17,11 @@ uint32_t svc_lens_fw_poll_ready_and_init(int param_1)
   cls_105a6eac status;
 
   found = false;
-  svc_diag_ctrl_enter_service_mode(param_1);
+  svc_diag_ctrl_enter_service_mode(raw_self);
   attempt = 0;
   do {
     cls_105a6eac_new(&status);
-    copy_four_bytes_from_struct_field_1045e59a(*(int *)svc_ctrl_get_fw_status_ctx(param_1), &status);
+    copy_four_bytes_from_struct_field_1045e59a((int)self->eeprom_cfg, &status);
     ready = test_field_bit_or_nonzero(&status, 8);
     if (ready != 0) {
       cls_105a6eac_delete(&status, 2);
@@ -33,7 +34,7 @@ uint32_t svc_lens_fw_poll_ready_and_init(int param_1)
   } while (attempt < 0x40);
   result = 0;
   if (found) {
-    result = call_helper_with_fixed_args_1046312e(*(int **)svc_ctrl_get_diag_ctrl_obj(param_1));
+    result = call_helper_with_fixed_args_1046312e(self->diag_ctrl);
   }
   return result;
 }

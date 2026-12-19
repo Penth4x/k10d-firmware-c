@@ -7,33 +7,34 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_superimpose_all_on_test(int param_1)
+void svc_superimpose_all_on_test(int raw_self)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   char cancel;
   uint16_t *cfg_h;
   uint32_t auStack_14[2];
 
   cfg_h = (uint16_t *)auStack_14;
-  svc_obj_set_superimpose_cancel(param_1, 0);
-  svc_display_mgr_post_event(param_1, 1);
-  configure_timer_object(param_1, 1);
+  self->superimpose_cancel = 0;
+  svc_display_mgr_post_event(raw_self, 1);
+  configure_timer_object(raw_self, 1);
   /* Show " SUPERIMPOSE ALL ON..." OSD */
   cfg_h[1] = 3;
   cfg_h[3] = 0xff;
-  sr_dma_command(param_1, 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
+  sr_dma_command(raw_self, 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
   /* Enable superimpose */
-  svc_diag_set_superimpose_all_on(param_1, 1);
+  svc_diag_set_superimpose_all_on(raw_self, 1);
 
   /* Poll volatile +0x13 cancel flag */
-  cancel = svc_obj_get_superimpose_cancel(param_1);
+  cancel = self->superimpose_cancel;
   while (cancel == '\0') {
     check_kernel_call_success_10459fea(0x64);
-    cancel = svc_obj_get_superimpose_cancel(param_1);
+    cancel = self->superimpose_cancel;
   }
 
   /* Disable superimpose + teardown */
-  svc_diag_set_superimpose_all_on(param_1, 0);
-  svc_obj_set_superimpose_cancel(param_1, 0);
-  svc_display_mgr_post_event(param_1, 0);
+  svc_diag_set_superimpose_all_on(raw_self, 0);
+  self->superimpose_cancel = 0;
+  svc_display_mgr_post_event(raw_self, 0);
 }

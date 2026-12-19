@@ -6,7 +6,7 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-bool svc_dsp_adj_dat_load_from_sd(uint32_t param_1,void *param_2)
+bool svc_dsp_adj_dat_load_from_sd(uint32_t raw_self,void *arg2)
 
 {
   int *sdfs;
@@ -19,11 +19,11 @@ bool svc_dsp_adj_dat_load_from_sd(uint32_t param_1,void *param_2)
 
   sdfs = sdfs_from_camera();
   cls_105ab468_new(&_cfg_2c.cStack_2c);
-  handle = call_with_offset_lock_1048101c(sdfs, param_2, &_cfg_2c.cStack_2c);
+  handle = call_with_offset_lock_1048101c(sdfs, arg2, &_cfg_2c.cStack_2c);
   ok = false;
   if ((handle != 0) && (_cfg_2c.cStack_2c.field_0x10 == 0x12000)) {
     _cfg_2c.uStack_c = 0;
-    if (sdfs_open((void *)sdfs, param_2, 1, &_cfg_2c.uStack_c) != 0) {
+    if (sdfs_open((void *)sdfs, arg2, 1, &_cfg_2c.uStack_c) != 0) {
       int heap_buf = heap_alloc_2(0x12000);
       sdfs_read((void *)sdfs, _cfg_2c.uStack_c, (void *)(uintptr_t)heap_buf, 0x12000);
       sdfs_close((void *)sdfs, _cfg_2c.uStack_c);

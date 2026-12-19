@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_lens_comm_check_cancel(int param_1)
+void svc_lens_comm_check_cancel(int raw_self)
 
 {
-  svc_obj_set_lens_comm_cancel(param_1, 1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  self->lens_comm_cancel = 1;
 }

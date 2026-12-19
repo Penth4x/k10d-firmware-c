@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-uint svc_is_script_en_mode_enabled(int param_1)
+uint svc_is_script_en_mode_enabled(int raw_self)
 
 {
-  return (uint)check_magic_at_offset_0x10(svc_ctrl_get_debug_flags(param_1));
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  return (uint)check_magic_at_offset_0x10(self->debug_flags);
 }

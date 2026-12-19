@@ -8,9 +8,10 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t svc_run_blink_ramp_sequence(int param_1)
+uint32_t svc_run_blink_ramp_sequence(int raw_self)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   void *timer_obj_a;
   void *timer_obj_b;
 
@@ -24,20 +25,20 @@ uint32_t svc_run_blink_ramp_sequence(int param_1)
   set_flag_with_notify(timer_obj_b);
   check_kernel_call_success_10459fea(0xa);
 
-  set_flag2_with_notify(*(void **)svc_ctrl_get_blink_step(param_1));
-  eventflag_clr_flg(svc_obj_get_done_flg(param_1), 2);
-  *(uint32_t *)svc_ctrl_get_blink_counter(param_1) = 0;
+  set_flag2_with_notify(self->blink_flag);
+  eventflag_clr_flg(self->done_flg, 2);
+  self->blink_counter = 0;
 
   /* Start 100-step ramp: vtable[8](0x14, 1, 0) on blink timer sub-object */
-  blink_timer_start_ramp(param_1, 0x14, 1, 0);
+  blink_timer_start_ramp(self, 0x14, 1, 0);
 
-  twai_flg_obj(svc_obj_get_done_flg(param_1), 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  twai_flg_obj(self->done_flg, 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
 
   /* Stop ramp: vtable[5]() on blink timer sub-object */
-  blink_timer_stop_ramp(param_1);
+  blink_timer_stop_ramp(self);
 
   check_kernel_call_success_10459fea(0x3e8);
-  clear_flag_with_notify(*(void **)svc_ctrl_get_blink_step(param_1));
+  clear_flag_with_notify(self->blink_flag);
   check_kernel_call_success_10459fea(0xa);
   clear_flag_with_notify(timer_obj_b);
   check_kernel_call_success_10459fea(0xa);

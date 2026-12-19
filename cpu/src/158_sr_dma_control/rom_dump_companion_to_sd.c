@@ -10,7 +10,7 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-int rom_dump_companion_to_sd(int param_1,void *param_2)
+int rom_dump_companion_to_sd(int raw_self,void *arg2)
 
 {
   EepromTransferReq cfg;
@@ -25,26 +25,26 @@ int rom_dump_companion_to_sd(int param_1,void *param_2)
   cfg.size = 0;
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
-  ok = sdfs_open(sd_fs, param_2, 0, &handle);
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
   if (ok != 0) {
-    svc_diag_ctrl_enter_service_mode(param_1);
+    svc_diag_ctrl_enter_service_mode(raw_self);
     rom_buf = (uint8_t *)heap_alloc_2(0x4000);
     rom_addr = CPU_ROM_STORE;
     cfg.size = 0x4000;
     cfg.buffer = rom_buf;
     for (chunk = 0; chunk < 16; chunk++) {
       cfg.offset = rom_addr;
-      ok = svc_transport_read_companion_chunk(param_1,&cfg.offset);
+      ok = svc_transport_read_companion_chunk(raw_self,&cfg.offset);
       if (ok == 0) break;
       sdfs_write(sd_fs, handle, rom_buf, 0x4000);
       rom_addr += 0x4000;
     }
     sdfs_close(sd_fs, handle);
     heap_free_2((void *)rom_buf);
-    svc_diag_ctrl_exit_service_mode(param_1);
+    svc_diag_ctrl_exit_service_mode(raw_self);
   }
   if (ok == 0) {
-    sr_dma_command(param_1,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
+    sr_dma_command(raw_self,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
   }
   return ok;
 }

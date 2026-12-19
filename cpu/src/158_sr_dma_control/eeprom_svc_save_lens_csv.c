@@ -13,7 +13,7 @@
 /* WARNING: Instruction at (ram,0x1046e4f2) overlaps instruction at (ram,0x1046e4f0)
     */
 
-int eeprom_svc_save_lens_csv(int param_1,void *param_2)
+int eeprom_svc_save_lens_csv(int raw_self,void *arg2)
 
 {
   EepromTransferReq cfg;
@@ -34,17 +34,17 @@ int eeprom_svc_save_lens_csv(int param_1,void *param_2)
   line_buf = (char *)heap_alloc_2(0x400);
   cell_buf = (uint8_t *)heap_alloc_2(0x200);
   sd_fs = sdfs_from_camera();
-  call_with_offset_lock_10480e32(sd_fs,param_2);
-  ok = sdfs_open(sd_fs, param_2, 0, &handle);
+  call_with_offset_lock_10480e32(sd_fs,arg2);
+  ok = sdfs_open(sd_fs, arg2, 0, &handle);
   if (ok != 0) {
     eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
     cfg.offset = 0;
     cfg.size = (uint16_t)eeprom_size;
     cfg.buffer = eeprom_buf;
-    svc_diag_ctrl_enter_service_mode(param_1);
+    svc_diag_ctrl_enter_service_mode(raw_self);
     addr_str = (char *)0x1;
-    svc_eeprom_raw_read(param_1,&cfg,1);
-    svc_diag_ctrl_exit_service_mode(param_1);
+    svc_eeprom_raw_read(raw_self,&cfg,1);
+    svc_diag_ctrl_exit_service_mode(raw_self);
     row_count = (uint)(eeprom_size / 16);
     if (0 < row_count) {
       for (row = 0; row < row_count; row++) {

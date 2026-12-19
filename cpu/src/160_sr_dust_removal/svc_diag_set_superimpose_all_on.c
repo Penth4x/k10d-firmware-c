@@ -6,14 +6,15 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_diag_set_superimpose_all_on(int param_1, int param_2)
+void svc_diag_set_superimpose_all_on(int raw_self, int arg2)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   uint32_t val;
 
   val = 10;
-  if (param_2 == 0) {
+  if (arg2 == 0) {
     val = 0xff;
   }
-  call_helper_with_stack_param_10462cb2(svc_obj_get_diag_ctrl(param_1), val);
+  call_helper_with_stack_param_10462cb2(self->diag_ctrl, val);
 }

@@ -6,14 +6,15 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_diag_set_led_mode_2(int param_1, int param_2)
+void svc_diag_set_led_mode_2(int raw_self, int arg2)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   uint32_t mode;
 
   mode = 2;
-  if (param_2 == 0) {
+  if (arg2 == 0) {
     mode = 0;
   }
-  call_helper_with_stack_param_10462c8e(svc_obj_get_diag_ctrl(param_1), mode);
+  call_helper_with_stack_param_10462c8e(self->diag_ctrl, mode);
 }

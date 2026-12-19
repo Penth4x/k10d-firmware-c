@@ -7,19 +7,20 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-uint32_t svc_ctrl_on_cpucom_event(int param_1, int param_2)
+uint32_t svc_ctrl_on_cpucom_event(int raw_self, int arg2)
 
 {
-  if (param_2 <= 0x1050007) {
-    if (param_2 >= 0x1050001) {
-      set_flg_obj(svc_obj_get_done_flg(param_1), 0x1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  if (arg2 <= 0x1050007) {
+    if (arg2 >= 0x1050001) {
+      set_flg_obj(self->done_flg, 0x1);
     }
   }
-  else if (param_2 == 0x1070001) {
-    set_flg_obj(svc_obj_get_done_flg(param_1), 0x1);
+  else if (arg2 == 0x1070001) {
+    set_flg_obj(self->done_flg, 0x1);
   }
-  else if (param_2 == 0x1140002) {
-    svc_obj_set_cancel_flag(param_1, 1);
+  else if (arg2 == 0x1140002) {
+    self->cancel_flag = 1;
   }
   return 0;
 }

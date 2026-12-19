@@ -13,7 +13,7 @@
 /* WARNING: Instruction at (ram,0x1046e9d6) overlaps instruction at (ram,0x1046e9d4)
     */
 
-bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
+bool eeprom_svc_load_verify_lens_csv(int raw_self,void *arg2)
 
 {
   EepromTransferReq cfg;
@@ -32,43 +32,43 @@ bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
   cfg.size = 0;
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
-  sr_dma_command(param_1,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
+  sr_dma_command(raw_self,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
   cls_105ab468_new(&file_obj);
-  if (call_with_offset_lock_1048101c(sd_fs,param_2,&file_obj) != 0) {
-    if (sdfs_open(sd_fs, param_2, 1, &handle) != 0) {
+  if (call_with_offset_lock_1048101c(sd_fs,arg2,&file_obj) != 0) {
+    if (sdfs_open(sd_fs, arg2, 1, &handle) != 0) {
       csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
       sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
       sdfs_close(sd_fs, handle);
-      svc_diag_ctrl_enter_service_mode(param_1);
+      svc_diag_ctrl_enter_service_mode(raw_self);
       csv_buf[file_obj.field_0x10] = 0;
       eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
       cfg.offset = 0;
       cfg.size = (uint16_t)eeprom_size;
       cfg.buffer = eeprom_buf;
-      svc_eeprom_raw_read(param_1,&cfg,1);
-      verified = eeprom_svc_parse_csv_hex(param_1,(int)eeprom_buf,eeprom_size,(int)csv_buf);
+      svc_eeprom_raw_read(raw_self,&cfg,1);
+      verified = eeprom_svc_parse_csv_hex(raw_self,(int)eeprom_buf,eeprom_size,(int)csv_buf);
       if (verified) {
         /* Write CSV data back to EEPROM */
         cfg.offset = 0;
         cfg.size = (uint16_t)eeprom_size;
         cfg.buffer = eeprom_buf;
-        svc_eeprom_raw_write(param_1,&cfg,1);
+        svc_eeprom_raw_write(raw_self,&cfg,1);
         /* Re-read and verify */
         verify_buf = (uint8_t *)heap_alloc_2(eeprom_size);
         cfg.offset = 0;
         cfg.size = (uint16_t)eeprom_size;
         cfg.buffer = verify_buf;
-        svc_eeprom_raw_read(param_1,&cfg,1);
+        svc_eeprom_raw_read(raw_self,&cfg,1);
         /* Exact stock verify loop: compare byte-by-byte */
         for (i = 0; i < eeprom_size; i++) {
           format_string_to_buffer_10545140(osd_buf,(char *)0x105a9560/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-          sr_dma_command(param_1,3,1,osd_buf,7,0xff);
+          sr_dma_command(raw_self,3,1,osd_buf,7,0xff);
           if (eeprom_buf[i] != verify_buf[i]) {
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a9574/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-            sr_dma_command(param_1,4,1,osd_buf,7,0xff);
+            sr_dma_command(raw_self,4,1,osd_buf,7,0xff);
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a9588/*ROM*/,
               (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)eeprom_buf[i]);
-            sr_dma_command(param_1,5,1,osd_buf,7,0xff);
+            sr_dma_command(raw_self,5,1,osd_buf,7,0xff);
             verified = false;
             break;
           }
@@ -77,18 +77,18 @@ bool eeprom_svc_load_verify_lens_csv(int param_1,void *param_2)
       }
       else {
         format_string_to_buffer_10545140(osd_buf,(char *)0x105a959c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
-        sr_dma_command(param_1,5,3,osd_buf,4,7);
+        sr_dma_command(raw_self,5,3,osd_buf,4,7);
       }
       heap_free_2((void *)eeprom_buf);
       heap_free_2((void *)csv_buf);
-      svc_diag_ctrl_exit_service_mode(param_1);
+      svc_diag_ctrl_exit_service_mode(raw_self);
     }
   }
   if (verified) {
-    sr_dma_command(param_1,4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
+    sr_dma_command(raw_self,4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
   }
   check_kernel_call_success_10459fea(0x7d0);
-  update_field_at_offset_0x20(param_1);
+  update_field_at_offset_0x20(raw_self);
   cls_105ab468_delete(&file_obj,2);
   return verified;
 }

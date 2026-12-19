@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_display_mgr_post_event(int param_1,uint32_t param_2)
+void svc_display_mgr_post_event(int raw_self,uint32_t arg2)
 
 {
-  dispatch_sr_command((uint32_t)(uintptr_t)svc_ctrl_get_display_mode_mgr(param_1),param_2,1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  dispatch_sr_command((uint32_t)(uintptr_t)self->display_mode_mgr,arg2,1);
 }

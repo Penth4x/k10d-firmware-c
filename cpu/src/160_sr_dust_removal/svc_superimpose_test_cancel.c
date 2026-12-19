@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_superimpose_test_cancel(int param_1)
+void svc_superimpose_test_cancel(int raw_self)
 
 {
-  svc_obj_set_superimpose_cancel(param_1, 1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  self->superimpose_cancel = 1;
 }

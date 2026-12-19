@@ -10,7 +10,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool eeprom_svc_parse_csv_hex(uint32_t param_1,int out_base,int out_size,int csv_base)
+bool eeprom_svc_parse_csv_hex(uint32_t raw_self,int out_base,int out_size,int csv_base)
 
 {
   uint8_t *out = (uint8_t *)out_base;
@@ -26,7 +26,7 @@ bool eeprom_svc_parse_csv_hex(uint32_t param_1,int out_base,int out_size,int csv
   line_buf = (char *)heap_alloc_2(0x400);
   tok_buf = (char *)heap_alloc_2(0x80);
   do {
-    if ((error) || (eeprom_svc_read_line(param_1,csv,&line_len,line_buf) == 0)) {
+    if ((error) || (eeprom_svc_read_line(raw_self,csv,&line_len,line_buf) == 0)) {
       heap_free_2((void *)line_buf);
       heap_free_2((void *)tok_buf);
       return !error;

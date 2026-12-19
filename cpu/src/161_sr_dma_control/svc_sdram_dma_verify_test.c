@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int svc_sdram_dma_verify_test(int param_1)
+int svc_sdram_dma_verify_test(int raw_self)
 
 {
   uint32_t dma_cfg;
@@ -66,14 +66,14 @@ int svc_sdram_dma_verify_test(int param_1)
     format_string_to_buffer_10545140(msg_buf, (char *)0x105a96b4/*ROM*/, result_ptr, (void *)src_size);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     err_buf = auStack_60;
     format_string_to_buffer_10545140(err_buf, (char *)0x105a9678/*ROM*/, result_ptr, (void *)src_size);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
 
     void *mismatch_ptr = (void *)0x0;
     int mismatch_offset = 0;
@@ -83,13 +83,13 @@ int svc_sdram_dma_verify_test(int param_1)
         format_string_to_buffer_10545140(msg_buf, (char *)0x105a9688/*ROM*/, mismatch_ptr, err_buf);
         osd_cfg_h[1] = 7;
         osd_cfg_h[3] = 0xff;
-        sr_dma_command(param_1, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        sr_dma_command(raw_self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
         format_string_to_buffer_10545140(msg_buf, (char *)0x105a969c/*ROM*/,
           *(void **)((int)mismatch_ptr * 4 + (int)src_buf),
           *(void **)((int)mismatch_ptr * 4 + (int)dst_buf));
         osd_cfg_h[1] = 7;
         osd_cfg_h[3] = 0xff;
-        sr_dma_command(param_1, 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        sr_dma_command(raw_self, 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
         compare_ok = 0;
         break;
       }
@@ -103,7 +103,7 @@ int svc_sdram_dma_verify_test(int param_1)
     format_string_to_buffer_10545140(auStack_60, (char *)0x105a96bc/*ROM*/, elapsed_ptr, msg_buf);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command(param_1, 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
+    sr_dma_command(raw_self, 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
   }
 
   mempool_release_block((void *)get_system_heap(), src_buf);

@@ -8,8 +8,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_check_sw_debug_menu_flag(int param_1)
+void svc_check_sw_debug_menu_flag(int raw_self)
 
 {
-  debug_flag_writer_0x18(svc_ctrl_get_debug_flags(param_1));
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  debug_flag_writer_0x18(self->debug_flags);
 }

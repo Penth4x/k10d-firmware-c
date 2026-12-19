@@ -6,16 +6,17 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_lens_fw_set_mode_0_or_2(int param_1,int param_2)
+void svc_lens_fw_set_mode_0_or_2(int raw_self,int arg2)
 
 {
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
   uint32_t mode;
 
-  if (param_2 == 0) {
+  if (arg2 == 0) {
     mode = 0;
   }
   else {
     mode = 2;
   }
-  call_helper_with_offset_args_10463110(*(int **)svc_ctrl_get_diag_ctrl_obj(param_1),mode);
+  call_helper_with_offset_args_10463110(self->diag_ctrl,mode);
 }

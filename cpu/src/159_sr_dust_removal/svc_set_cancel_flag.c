@@ -9,8 +9,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-void svc_set_cancel_flag(int param_1)
+void svc_set_cancel_flag(int raw_self)
 
 {
-  svc_obj_set_cancel_flag(param_1, 1);
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  self->cancel_flag = 1;
 }

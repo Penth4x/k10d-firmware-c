@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-uint svc_is_debug_mode_enabled(int param_1)
+uint svc_is_debug_mode_enabled(int raw_self)
 
 {
-  return (uint)debug_flag_reader_0x08(svc_ctrl_get_debug_flags(param_1));
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  return (uint)debug_flag_reader_0x08(self->debug_flags);
 }

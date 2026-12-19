@@ -10,7 +10,7 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-int svc_transport_unpack_be32_words(int param_1,uint32_t param_2,int byte_len,int out_base)
+int svc_transport_unpack_be32_words(int raw_self,uint32_t arg2,int byte_len,int out_base)
 
 {
   EepromTransferReq cfg;
@@ -35,10 +35,10 @@ int svc_transport_unpack_be32_words(int param_1,uint32_t param_2,int byte_len,in
     buf[i] = 0;
   }
 
-  cfg.offset = param_2;
+  cfg.offset = arg2;
   cfg.size = (uint16_t)byte_len;
   cfg.buffer = buf;
-  ok = svc_transport_read_companion_chunk(param_1,&cfg);
+  ok = svc_transport_read_companion_chunk(raw_self,&cfg);
 
   if (word_count > 0) {
     /* Unpack BE32 words: MSB at +0 */

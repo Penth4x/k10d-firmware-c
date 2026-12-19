@@ -6,8 +6,9 @@
 #include "funcs.h"
 #include "eeprom_io.h"
 
-uint svc_is_write_cf_vndr_enabled(int param_1)
+uint svc_is_write_cf_vndr_enabled(int raw_self)
 
 {
-  return (uint)check_magic_at_offset_0xc(svc_ctrl_get_debug_flags(param_1));
+  ServiceCtrl *self = (ServiceCtrl *)(void *)raw_self;
+  return (uint)check_magic_at_offset_0xc(self->debug_flags);
 }
