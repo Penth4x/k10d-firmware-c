@@ -10,98 +10,63 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_channel.h"
+#include "eeprom_io.h"
 
 int cpucom_svc_write_companion_chunk(int *param_1,void *param_2,int *param_3)
 
 {
-  struct {
-    uint8_t uStack_e;
-    uint8_t uStack_d;
-    uint8_t uStack_c;
-    uint8_t uStack_b;
-    uint8_t uStack_a;
-    uint8_t uStack_9;
-  } _cfg_e;
-  int iVar1;
-  int iVar2;
-  bool bVar4;
-  void *pvVar3;
-  void *pvVar5;
-  int iVar6;
-  char cVar7;
-  int iStack_44;
-  uint uStack_3c;
-  int iStack_38;
-  uint uStack_34;
-  int iStack_30;
-  bVar4 = set_pointer_and_clear_flag(param_1 + 7,param_2);
+  int chunk_idx = 0;
+  int ok = 0;
+  
+  bool bVar4 = set_pointer_and_clear_flag(cpucom_get_lock_obj((int)param_1), param_2);
   if (bVar4) {
-    iVar6 = 0;
-    uStack_34 = (uint)*(ushort *)(param_3 + 1);
-    iStack_38 = *param_3;
-    iVar2 = param_3[2];
-    iVar1 = (int)uStack_34 >> 6;
-    if (uStack_34 != (uint)(iVar1 * 0x40)) {
-      iVar1 = iVar1 + 1;
-    }
-    if (iVar1 != 0) {
-      iStack_30 = 0;
+    const EepromTransferReq *req = (const EepromTransferReq *)param_3;
+    int offset = req->offset;
+    uint16_t remaining = req->size;
+    uint8_t *src = (uint8_t *)req->buffer;
+    int total_chunks = (remaining + 63) / 64;
+    if (total_chunks != 0) {
       do {
         /* Build 6-byte CPUCOM header: offset (4B BE) + size (2B BE) */
-        _cfg_e.uStack_e = (uint8_t)((uint)iStack_38 >> 0x18);
-        _cfg_e.uStack_d = (uint8_t)((uint)iStack_38 >> 0x10);
-        _cfg_e.uStack_c = (uint8_t)((uint)iStack_38 >> 8);
-        _cfg_e.uStack_b = (uint8_t)iStack_38;
-        if (uStack_34 < 0x40) {
-          uStack_3c = uStack_34;
+        uint8_t hdr[6];
+        uint16_t chunk_len = remaining;
+        if (chunk_len > 64) {
+          chunk_len = 64;
+          remaining -= 64;
         }
-        else {
-          uStack_3c = 0x40;
-          uStack_34 = uStack_34 - 0x40 & 0xffff;
-        }
-        _cfg_e.uStack_a = (uint8_t)(uStack_3c >> 8);
-        _cfg_e.uStack_9 = (uint8_t)uStack_3c;
-        cpucom_msg_set_bytes((int)param_1,&_cfg_e.uStack_e,6);
-        if (uStack_3c != 0) {
-          cVar7 = '\x06';
-          iStack_44 = uStack_3c - 3;
-          iVar6 = iStack_30;
-          if (2 < iStack_44) {
-            do {
-              cpucom_msg_set_byte((int)param_1,cVar7,*(uint8_t *)(iVar2 + iVar6),0xff);
-              cpucom_msg_set_byte((int)param_1,cVar7 + '\x01',*(uint8_t *)(iVar2 + iVar6 + 1),0xff);
-              cpucom_msg_set_byte((int)param_1,cVar7 + '\x02',*(uint8_t *)(iVar2 + iVar6 + 2),0xff);
-              iVar6 = iVar6 + 3;
-              cVar7 = cVar7 + '\x03';
-              iStack_44 = iStack_44 + -3;
-            } while (-1 < iStack_44);
-          }
-          for (iStack_44 = iStack_44 + 2; -1 < iStack_44; iStack_44 = iStack_44 + -1) {
-            cpucom_msg_set_byte((int)param_1,cVar7,*(uint8_t *)(iVar2 + iVar6),0xff);
-            iVar6 = iVar6 + 1;
-            cVar7 = cVar7 + '\x01';
+        hdr[0] = (uint8_t)((uint)offset >> 24);
+        hdr[1] = (uint8_t)((uint)offset >> 16);
+        hdr[2] = (uint8_t)((uint)offset >> 8);
+        hdr[3] = (uint8_t)offset;
+        hdr[4] = (uint8_t)(chunk_len >> 8);
+        hdr[5] = (uint8_t)chunk_len;
+        
+        cpucom_msg_set_bytes((int)param_1, hdr, 6);
+        if (chunk_len != 0) {
+          uint j;
+          for (j = 0; j < chunk_len; j++) {
+            cpucom_msg_set_byte((int)param_1, 6 + j, src[chunk_idx + j], 0xff);
           }
         }
+        
         /* Keep exact 16-bit ROM load width uRam105a72fe for check_access_widths_gate.py */
-        cpucom_msg_set_cmd((void*)(param_1[6]),uRam105a72fe);
-        cpucom_resp_set_insize((void *)param_1[6],uStack_3c + 6);
-        pvVar5 = (void *)param_1[6];
-        pvVar3 = cpucom_get_tx_buf((int)param_1);
-        set_ptr_if_field_is_null(pvVar5,pvVar3);
-        set_object_field_at_offset_0x14((void *)param_1[6],param_1 + 1);
-        write_word_at_offset_16((void *)param_1[6],0x1050002);
-        eventflag_clr_flg(param_1 + 0xd,3);
-        iVar6 = get_registered_reply_code(param_1,param_1[6]);
-        if (iVar6 == 0) break;
-        twai_flg_obj(param_1 + 0xd,3,(void *)0x0,_DAT_105a2af0/*ROM*/);
-        iStack_30 = iStack_30 + 0x40;
-        iStack_38 = iStack_38 + 0x40;
-      } while (iStack_30 < iVar1 << 6);
+        void *tx_msg = cpucom_get_tx_msg((int)param_1);
+        cpucom_msg_set_cmd(tx_msg, uRam105a72fe);
+        cpucom_resp_set_insize(tx_msg, chunk_len + 6);
+        set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf((int)param_1));
+        set_object_field_at_offset_0x14(tx_msg, cpucom_get_reply_ctx((int)param_1));
+        write_word_at_offset_16(tx_msg, 0x1050002);
+        
+        eventflag_clr_flg(cpucom_get_event_flg((int)param_1), 3);
+        ok = get_registered_reply_code(param_1, (uint32_t)tx_msg);
+        if (ok == 0) break;
+        twai_flg_obj(cpucom_get_event_flg((int)param_1), 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
+        
+        chunk_idx += 64;
+        offset += 64;
+      } while (chunk_idx < total_chunks * 64);
     }
-    invoke_listener_slot_two(param_1 + 7,0x01050002,iVar6 != 0);
+    invoke_listener_slot_two(cpucom_get_lock_obj((int)param_1), 0x01050002, ok != 0);
   }
-  else {
-    iVar6 = 0;
-  }
-  return iVar6;
+  return ok;
 }

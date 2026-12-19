@@ -14,15 +14,15 @@
 int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
 
 {
-  const EepromTransferReq *req = (const EepromTransferReq *)param_3;
-  int offset = req->offset;
-  uint16_t remaining = req->size;
-  uint8_t *dst = (uint8_t *)req->buffer;
   int chunk_idx = 0;
   int ok = 0;
   
   bool bVar4 = set_pointer_and_clear_flag(cpucom_get_lock_obj((int)param_1), param_2);
   if (bVar4) {
+    const EepromTransferReq *req = (const EepromTransferReq *)param_3;
+    int offset = req->offset;
+    uint16_t remaining = req->size;
+    uint8_t *dst = (uint8_t *)req->buffer;
     int total_chunks = (remaining + 63) / 64;
     if (total_chunks != 0) {
       do {
@@ -43,7 +43,7 @@ int cpucom_svc_read_companion_chunk(int *param_1,void *param_2,int *param_3)
         cpucom_msg_set_bytes((int)param_1, hdr, 6);
         void *tx_msg = cpucom_get_tx_msg((int)param_1);
         cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[0]/*ROM*/);
-        cpucom_resp_set_insize(cpucom_get_reply_ctx((int)param_1), (uint)DAT_105a72fd[0]/*ROM*/);
+        cpucom_resp_set_insize(tx_msg, (uint)DAT_105a72fd[0]/*ROM*/);
         set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf((int)param_1));
         set_object_field_at_offset_0x14(tx_msg, cpucom_get_reply_ctx((int)param_1));
         write_word_at_offset_16(tx_msg, 0x1050001);

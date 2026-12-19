@@ -12,19 +12,13 @@
 void cpucom_svc_register_cmds(void *param_1)
 
 {
-  int iVar1;
-  int iVar2;
+  int i;
   
   init_object_with_buffer(param_1);
-  iVar2 = 2;
-  iVar1 = 0;
-  do {
-    /* Register 3 commands per iteration from ROM table 0x105a730e */
-    cpucom_register_cmd(param_1,(uint)*(byte *)(iVar1 + 0x105a730e/*ROM*/));
-    cpucom_register_cmd(param_1,(uint)*(byte *)(iVar1 + 0x105a7310/*ROM*/));
-    cpucom_register_cmd(param_1,(uint)*(byte *)(iVar1 + 0x105a7312/*ROM*/));
-    iVar2 = iVar2 + -1;
-    iVar1 = iVar1 + 6;
-  } while (-1 < iVar2);
+  /* Register all 9 CPUCOM service commands (0x60..0x68) from ROM table 0x105a730e */
+  for (i = 0; i < 9; i++) {
+    cpucom_register_cmd(param_1, (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
+  }
   return;
 }
+

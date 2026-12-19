@@ -8,8 +8,8 @@
  *   The function first calls set_pointer_and_clear_flag to check a condition at offset 0x2c
  *   of the object. If valid, it sets a flag via eventflag_clr_flg and then branches on
  *   param_3 (0, 1, or 2) to call one of three distinct handlers
- *   (cpucom_ctrl_cmd_0x79_set_flag, cpucom_ctrl_cmd_0x7c, or
- *   cpucom_ctrl_cmd_0x78_set_busy). Depending on the result, it either cleans up via
+  *   (cpucom_ctrl_cmd_0x79_set_flag, cpucom_ctrl_cmd_0x78_set_busy, or
+  *   cpucom_ctrl_cmd_0x7a_set_flag). Depending on the result, it either cleans up via
  *   delete_signal_semaphore or signals completion via twai_flg_obj.
  * @end */
 #include "frv_intrinsics.h"

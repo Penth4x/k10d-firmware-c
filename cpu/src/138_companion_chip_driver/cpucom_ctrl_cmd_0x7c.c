@@ -20,7 +20,7 @@ uint32_t cpucom_ctrl_cmd_0x7c(int *param_1,void *param_2,int param_3)
   cpucom_msg_set_byte((int)param_1, 0, param_3 != 0, 0xff);
   tx_msg = cpucom_get_tx_msg((int)param_1);
   cpucom_msg_set_cmd(tx_msg, DAT_105a71f0/*ROM*/);
-  cpucom_resp_set_insize(cpucom_get_reply_ctx((int)param_1), (uint)DAT_105a71f1/*ROM*/);
+  cpucom_resp_set_insize(tx_msg, (uint)DAT_105a71f1/*ROM*/);
   set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf((int)param_1));
   set_object_field_at_offset_0x14(tx_msg, param_2);
   write_word_at_offset_16(tx_msg, 0x104000d);
