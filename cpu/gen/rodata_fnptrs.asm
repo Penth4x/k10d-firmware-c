@@ -9546,23 +9546,23 @@
 	.SECTION	FP_105b2fac, CONST, LOCATE=0x105b2fac
 	.DATA.L	_lens_com_check_screen_task_loop
 	.SECTION	FP_105b2fec, CONST, LOCATE=0x105b2fec
-	.DATA.L	_FUN_104872ca
+	.DATA.L	_modset_parser_on_event
 	.SECTION	FP_105b2ff4, CONST, LOCATE=0x105b2ff4
 	.DATA.L	_modset_parse_and_post
 	.SECTION	FP_105b2ffc, CONST, LOCATE=0x105b2ffc
-	.DATA.L	_call_two_init_routines_10487330
+	.DATA.L	_modset_parser_on_exit
 	.SECTION	FP_105b3004, CONST, LOCATE=0x105b3004
-	.DATA.L	_return_0_stub_104873c2
+	.DATA.L	_modset_parser_stub_false
 	.SECTION	FP_105b300c, CONST, LOCATE=0x105b300c
 	.DATA.L	_modset_task_body
 	.SECTION	FP_105b301c, CONST, LOCATE=0x105b301c
-	.DATA.L	_cls_105b2fd8_delete
+	.DATA.L	_modset_parser_delete
 	.SECTION	FP_105b3024, CONST, LOCATE=0x105b3024
 	.DATA.L	_modset_task_body
 	.SECTION	FP_105b3034, CONST, LOCATE=0x105b3034
-	.DATA.L	_cls_105b2fd8_delete
+	.DATA.L	_modset_parser_delete
 	.SECTION	FP_105b303c, CONST, LOCATE=0x105b303c
-	.DATA.L	_return_0_stub_104873c2
+	.DATA.L	_modset_parser_stub_false
 	.SECTION	FP_105b38a4, CONST, LOCATE=0x105b38a4
 	.DATA.L	_empty_stub_104899d8
 	.SECTION	FP_105b38ac, CONST, LOCATE=0x105b38ac
