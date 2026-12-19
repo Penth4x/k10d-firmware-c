@@ -199,3 +199,137 @@ void osd_tb_toggle_state(OsdTripleBuffer *self)
     self->active_index = 0;
   }
 }
+
+
+/* --- OsdTripleBuffer vtable slots --- */
+
+/* @k10d osd_tb_stub_false @ 0x10491680
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 194_event_queue_manager (address-natural: after osd_tb_toggle_state 0x1049165e)
+ * purpose:
+ *   Reached from the candidate only through 2 vtable slots; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t osd_tb_stub_false(void)
+
+{
+  return 0;
+}
+
+
+
+/* @k10d osd_tb_yuv_alpha_flush_read @ 0x10491970
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Calls two helper functions and passes their results to a third function with a constant
+ *   argument.
+ * summary:
+ *   The function retrieves a value from get_or_init_sram_block_1052b6fc and another from
+ *   osd_tb_select_channel (using param_1), then calls transfer_sr_calibration_data with
+ *   these two values and the integer 1. It is identified as virtual method slot 2 of class
+ *   cls_105b4130. The specific roles of the callees are unknown, so the behavior is
+ *   described mechanically.
+ * @end */
+void osd_tb_yuv_alpha_flush_read(cls_105b4130 *param_1)
+
+{
+  uint32_t uVar1;
+  uint32_t uVar2;
+  
+  uVar1 = get_or_init_sram_block_1052b6fc();
+  uVar2 = osd_tb_select_channel((void *)param_1);
+  transfer_sr_calibration_data((void *)uVar1, uVar2, 1);
+  return;
+}
+
+
+
+/* @k10d osd_tb_yuv_alpha_flush_active @ 0x1049199e
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Calls two helpers and passes their results to a third function with a constant flag.
+ * summary:
+ *   The function calls get_or_init_sram_block_1052b6fc() to get a value, calls
+ *   osd_tb_select_buffer(param_1) to get a second value, and then calls
+ *   transfer_sr_calibration_data with the first result, the second result, and the constant
+ *   1. It is virtual method slot 3 of class cls_105b4130. The specific roles of the callees
+ *   are unknown, so the operation is described mechanically.
+ * @end */
+void osd_tb_yuv_alpha_flush_active(cls_105b4130 *param_1)
+
+{
+  uint32_t uVar1;
+  uint32_t uVar2;
+  
+  uVar1 = get_or_init_sram_block_1052b6fc();
+  uVar2 = osd_tb_select_buffer((void *)param_1);
+  transfer_sr_calibration_data((void *)uVar1, uVar2, 1);
+  return;
+}
+
+
+
+/* @k10d osd_tb_stub_true @ 0x104919cc
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 194_event_queue_manager (address-natural: after osd_surface_mgr_call_two_results 0x1049199e)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t osd_tb_stub_true(void)
+
+{
+  return 1;
+}
+
+
+
+/* @k10d osd_tb_yuv420_flush_read @ 0x10491b26
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Calls a helper with two values obtained from two other functions.
+ * summary:
+ *   The function calls get_or_init_sram_block_1052b6fc() to get a first value and
+ *   osd_tb_select_channel(param_1) to get a second value, then passes both to
+ *   transfer_sr_calibration_data along with a zero. It is virtual slot 2 of cls_105b4160.
+ *   No camera-specific behavior is evident from the pseudocode or callee names.
+ * @end */
+void osd_tb_yuv420_flush_read(cls_105b4160 *param_1)
+
+{
+  uint32_t uVar1;
+  uint32_t uVar2;
+  
+  uVar1 = get_or_init_sram_block_1052b6fc();
+  uVar2 = osd_tb_select_channel((void *)param_1);
+  transfer_sr_calibration_data((void *)uVar1, uVar2, 0);
+  return;
+}
+
+
+
+/* @k10d osd_tb_yuv420_flush_active @ 0x10491b54
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Calls a helper with two values obtained from two other functions.
+ * summary:
+ *   The function calls get_or_init_sram_block_1052b6fc() to get a first value and
+ *   osd_tb_select_buffer(param_1) to get a second value, then passes both to
+ *   transfer_sr_calibration_data along with a zero. It is virtual slot 3 of cls_105b4160.
+ *   No camera-specific behavior is evident from the pseudocode or callee names.
+ * @end */
+void osd_tb_yuv420_flush_active(cls_105b4160 *param_1)
+
+{
+  uint32_t uVar1;
+  uint32_t uVar2;
+  
+  uVar1 = get_or_init_sram_block_1052b6fc();
+  uVar2 = osd_tb_select_buffer((void *)param_1);
+  transfer_sr_calibration_data((void *)uVar1, uVar2, 0);
+  return;
+}

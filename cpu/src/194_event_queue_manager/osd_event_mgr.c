@@ -194,3 +194,179 @@ void osd_event_mgr_delete(OsdEventMgr *self, uint flags)
     }
   }
 }
+
+
+/* --- OsdEventEntry methods (cls_105b41d0) --- */
+
+/* @k10d osd_event_entry_set_id @ 0x10491dce
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Stores the second argument into the first word of the object pointed to by the first
+ *   argument.
+ * summary:
+ *   The function performs a single 32-bit store of param_2 into the memory location
+ *   referenced by param_1. It is a virtual method (slot 2) for two small classes
+ *   (cls_105b4188 and cls_105b41d0), suggesting it is a simple setter or state-update
+ *   operation within a polymorphic interface. No other side effects or callees are present.
+ * @end */
+void osd_event_entry_set_id(cls_105b41d0 *param_1,uint32_t param_2)
+
+{
+  param_1->field_0x0 = param_2;
+  return;
+}
+
+
+
+/* @k10d osd_event_entry_get_id @ 0x10491dd2
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 194_event_queue_manager (address-natural: after set_single_word_field 0x10491dce)
+ * purpose:
+ *   Reached from the candidate only through 2 vtable slots; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t osd_event_entry_get_id(uint32_t *param_1)
+
+{
+  return *param_1;
+}
+
+
+
+/* @k10d osd_event_entry_set_callback @ 0x10491dd6
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)
+ * unit: 194_event_queue_manager (address-natural: after set_single_word_field 0x10491dce)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void osd_event_entry_set_callback(int param_1,uint32_t param_2)
+
+{
+  *(uint32_t *)(param_1 + 4) = param_2;
+  return;
+}
+
+
+
+/* @k10d osd_event_entry_dispatch @ 0x10491ddc
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * @end */
+uint32_t osd_event_entry_dispatch(cls_105b41d0 *param_1,int param_2)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  
+  iVar1 = param_1->field_0x0;
+  if (iVar1 == param_2) {
+    (((vtbl_entry*)(param_1->field_0x8))[6].fn)
+              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x8))[6].adj,iVar1);
+    uVar2 = 1;
+  }
+  else if (iVar1 + 200 == param_2) {
+    (((vtbl_entry*)(param_1->field_0x8))[7].fn)
+              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x8))[7].adj,iVar1);
+    uVar2 = 1;
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+
+
+/* @k10d osd_event_entry_invoke_slot6 @ 0x10491e2a
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * @end */
+void osd_event_entry_invoke_slot6(cls_105b41d0 *param_1,uint32_t param_2)
+
+{
+  int *piVar1;
+  
+  piVar1 = (int *)param_1->field_0x4;
+  if (piVar1 != (int *)0x0) {
+    (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1,param_2);
+  }
+  return;
+}
+
+
+
+/* @k10d osd_event_entry_invoke_slot7 @ 0x10491e4a
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * @end */
+void osd_event_entry_invoke_slot7(cls_105b41d0 *param_1,uint32_t param_2)
+
+{
+  int *piVar1;
+  
+  piVar1 = (int *)param_1->field_0x4;
+  if (piVar1 != (int *)0x0) {
+    (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,param_2);
+  }
+  return;
+}
+
+
+
+/* @k10d osd_event_entry_alloc_record @ 0x10491e6a
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Allocates a 12-byte zero-initialized record on the heap, reusing the caller's pointer
+ *   if non-NULL.
+ * summary:
+ *   If param_1 is non-NULL it is used directly; otherwise heap_alloc(0xc) is called and the
+ *   result checked. In either case the first three 32-bit words of the record are set to 0.
+ *   Called by ui_post_input and ui_request_sync, suggesting it prepares a small UI
+ *   message/state structure before posting to the UI task queue. No other side effects are
+ *   visible.
+ * @end */
+void osd_event_entry_alloc_record(uint32_t *param_1)
+
+{
+  if ((param_1 != (uint32_t *)0x0) ||
+     (param_1 = (uint32_t *)heap_alloc((void *)0xc), param_1 != (uint32_t *)0x0)) {
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+  }
+  return;
+}
+
+
+
+/* @k10d osd_event_entry_destroy @ 0x10491e8e
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 194_event_queue_manager (unit names are model-proposed)
+ * purpose:
+ *   Invokes virtual slot 1 of an object and optionally frees the heap block if the flag bit
+ *   is set.
+ * summary:
+ *   Checks if param_1 is non-NULL and dereferences it to get an object pointer. If the
+ *   object is non-NULL, it calls virtual slot 1 (offset 0xc) with a this-adjustment from
+ *   offset 8 and argument 3. If param_2 has bit 0 set, it calls heap_free on param_1. This
+ *   follows the Cfront virtual call idiom and heap_free pattern for object destruction.
+ * @end */
+void osd_event_entry_destroy(int *param_1,uint param_2)
+
+{
+  int *piVar1;
+  
+  if (param_1 != (int *)0x0) {
+    piVar1 = (int *)*param_1;
+    if (piVar1 != (int *)0x0) {
+      (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
+    }
+    if ((param_2 & 1) != 0) {
+      heap_free((void *)param_1);
+    }
+  }
+  return;
+}
