@@ -1,112 +1,53 @@
 /* @k10d svc_eeprom_read_body_unpack @ 0x1046f3b4
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 159_sr_dust_removal (unit names are model-proposed)
+ * name: verified (ROM-verified: sync read BODY EEPROM (dev=0) & unpack BE32 words)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
  * purpose:
- *   Allocates a buffer, calls a helper to fill it, and converts the byte stream into big-
- *   endian 32-bit words.
- * summary:
- *   The function calculates a size rounded up to a multiple of 4 based on param_3 and
- *   allocates a buffer via heap_alloc_2. It initializes the buffer to zero and calls
- *   svc_eeprom_raw_read with param_1 and a stack-constructed struct
- *   containing param_2 and the buffer pointer. It then iterates through the buffer, packing
- *   every 4 bytes into a 32-bit integer in big-endian format (byte 0 at 0x18, byte 3 at
- *   0x00) and writing the result to param_4. Finally, it frees the temporary buffer using
- *   heap_free_2 and returns the result from svc_eeprom_raw_read.
+ *   Reads body EEPROM via CPUCOM and unpacks bytes into big-endian 32-bit words.
+ *   BE32 format: buf[4*i+0] = w>>24, buf[4*i+1] = w>>16, buf[4*i+2] = w>>8, buf[4*i+3] = w.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
 
-/* WARNING: Instruction at (ram,0x1046f3ce) overlaps instruction at (ram,0x1046f3cc)
-    */
-
-int svc_eeprom_read_body_unpack(int param_1,uint32_t param_2,int param_3,int param_4)
+int svc_eeprom_read_body_unpack(int param_1,uint32_t param_2,int byte_len,int out_base)
 
 {
-  struct {
-    uint32_t uStack_14;
-    uint16_t uStack_10;
-    int iStack_c;
-  } _cfg_14;
-  byte *pbVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  if (param_3 < 1) {
-    iVar9 = 0;
+  EepromTransferReq cfg;
+  uint8_t *buf;
+  uint32_t *out = (uint32_t *)out_base;
+  int word_count;
+  int ok;
+  int i;
+
+  if (byte_len < 1) {
+    return 0;
   }
-  else {
-    iVar3 = (int)(((uint)(param_3 >> 1) >> 0x1e) + param_3) >> 2;
-    if (param_3 != iVar3 * 4) {
-      iVar3 = iVar3 + 1;
-    }
-    iVar9 = iVar3 * 4;
-    iVar8 = heap_alloc_2(iVar9);
-    iVar2 = 0;
-    if (0 < iVar9) {
-      iVar9 = iVar9 + -3;
-      if (2 < iVar9) {
-        do {
-          *(uint8_t *)(iVar2 + iVar8) = 0;
-          *(uint8_t *)(iVar2 + 1 + iVar8) = 0;
-          *(uint8_t *)(iVar8 + iVar2 + 2) = 0;
-          iVar9 = iVar9 + -3;
-          iVar2 = iVar2 + 3;
-        } while (-1 < iVar9);
-      }
-      for (iVar9 = iVar9 + 2; -1 < iVar9; iVar9 = iVar9 + -1) {
-        *(uint8_t *)(iVar8 + iVar2) = 0;
-        iVar2 = iVar2 + 1;
-      }
-    }
-    _cfg_14.uStack_10 = (uint16_t)param_3;
-    _cfg_14.uStack_14 = param_2;
-    _cfg_14.iStack_c = iVar8;
-    iVar9 = svc_eeprom_raw_read(param_1,&_cfg_14.uStack_14,0);
-    if (0 < iVar3) {
-      iVar2 = 0;
-      iVar4 = 1;
-      iVar5 = 2;
-      iVar3 = iVar3 + -3;
-      iVar7 = 3;
-      if (2 < iVar3) {
-        do {
-          *(uint *)(iVar2 + param_4) =
-               (uint)*(byte *)(iVar8 + iVar2) << 0x18 | (uint)*(byte *)(iVar8 + iVar4) << 0x10 |
-               (uint)*(byte *)(iVar8 + iVar5) << 8 | (uint)*(byte *)(iVar8 + iVar7);
-          *(uint *)(iVar2 + 4 + param_4) =
-               (uint)*(byte *)(iVar8 + iVar2 + 4) << 0x18 |
-               (uint)*(byte *)(iVar8 + iVar4 + 4) << 0x10 | (uint)*(byte *)(iVar8 + iVar5 + 4) << 8
-               | (uint)*(byte *)(iVar8 + iVar7 + 4);
-          iVar6 = iVar5 + 8;
-          iVar5 = iVar5 + 0xc;
-          *(uint *)(param_4 + iVar2 + 8) =
-               (uint)*(byte *)(iVar8 + iVar2 + 8) << 0x18 |
-               (uint)*(byte *)(iVar8 + iVar4 + 8) << 0x10 | (uint)*(byte *)(iVar8 + iVar6) << 8 |
-               (uint)*(byte *)(iVar8 + iVar7 + 8);
-          iVar2 = iVar2 + 0xc;
-          iVar7 = iVar7 + 0xc;
-          iVar3 = iVar3 + -3;
-          iVar4 = iVar4 + 0xc;
-        } while (-1 < iVar3);
-      }
-      for (iVar3 = iVar3 + 2; -1 < iVar3; iVar3 = iVar3 + -1) {
-        pbVar1 = (byte *)(iVar8 + iVar5);
-        iVar5 = iVar5 + 4;
-        *(uint *)(param_4 + iVar2) =
-             (uint)*(byte *)(iVar8 + iVar2) << 0x18 | (uint)*(byte *)(iVar8 + iVar4) << 0x10 |
-             (uint)*pbVar1 << 8 | (uint)*(byte *)(iVar8 + iVar7);
-        iVar2 = iVar2 + 4;
-        iVar7 = iVar7 + 4;
-        iVar4 = iVar4 + 4;
-      }
-    }
-    heap_free_2((void *)(uintptr_t)(iVar8));
+
+  /* Round byte_len up to next multiple of 4 */
+  word_count = (byte_len + 3) / 4;
+  buf = (uint8_t *)heap_alloc_2(word_count * 4);
+
+  /* Zero-initialize buffer */
+  for (i = 0; i < word_count * 4; i++) {
+    buf[i] = 0;
   }
-  return iVar9;
+
+  cfg.offset = param_2;
+  cfg.size = (uint16_t)byte_len;
+  cfg.buffer = buf;
+  ok = svc_eeprom_raw_read(param_1,&cfg,0);
+
+  if (word_count > 0) {
+    /* Unpack BE32 words: MSB at +0 */
+    for (i = 0; i < word_count; i++) {
+      out[i] = ((uint32_t)buf[i * 4 + 0] << 0x18) |
+               ((uint32_t)buf[i * 4 + 1] << 0x10) |
+               ((uint32_t)buf[i * 4 + 2] << 8)    |
+               ((uint32_t)buf[i * 4 + 3]);
+    }
+  }
+
+  heap_free_2((void *)buf);
+  return ok;
 }

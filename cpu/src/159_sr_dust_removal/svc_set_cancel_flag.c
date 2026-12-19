@@ -1,16 +1,16 @@
 /* @k10d svc_set_cancel_flag @ 0x1046fd04
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 8 bytes)
- * unit: 159_sr_dust_removal (address-natural: after run_release_cycles_1046f9e4 0x1046f9e4)
+ * name: verified (ROM-verified: sets cancel/abort flag *(uint8_t*)(self+0x10) = 1)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
  * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+ *   Sets the cancel/abort flag on the ServiceCtrl object.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "eeprom_io.h"
+
 void svc_set_cancel_flag(int param_1)
 
 {
-  *(uint8_t *)(param_1 + 0x10) = 1;
-  return;
+  svc_obj_set_cancel_flag(param_1, 1);
 }

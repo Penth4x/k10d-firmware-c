@@ -1,31 +1,24 @@
 /* @k10d svc_eeprom_raw_write @ 0x1046f510
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 159_sr_dust_removal (unit names are model-proposed)
+ * name: verified (ROM-verified: sync raw EEPROM write, dev=0 body SPI 0x63, dev=1 lens SPI 0x68)
+ * unit: 159_sr_dust_removal (Service-Menu CPUCOM Memory/EEPROM Transport & Release Aging)
  * purpose:
- *   Calls a helper with object fields and parameters, then sets a flag if the helper
- *   returns non-zero.
- * summary:
- *   The function first calls eventflag_clr_flg with a pointer to offset 0x44 of the object
- *   and the value 1. It then calls send_sensor_data_via_cpucom, passing the value at offset
- *   0x34, a pointer to offset 4, and the second and third arguments. If
- *   send_sensor_data_via_cpucom returns a non-zero value, it calls twai_flg_obj to set a
- *   flag at offset 0x44. The return value of send_sensor_data_via_cpucom is returned.
+ *   Synchronous raw EEPROM write via CPUCOM. Clears done flag, writes data in chunks,
+ *   sets done flag on success.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+#include "eeprom_io.h"
 
 int svc_eeprom_raw_write(int param_1,void *param_2,uint32_t param_3)
 
 {
-  int iVar1;
-  
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x44),1);
-  iVar1 = send_sensor_data_via_cpucom((int *)(*(uint32_t *)(param_1 + 0x34)),(char *)(param_1 + 4),(uint *)(param_2),(int)(param_3));
-  if (iVar1 != 0) {
-    twai_flg_obj((uint32_t *)(param_1 + 0x44),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  int ok;
+
+  eventflag_clr_flg(svc_obj_get_done_flg(param_1),1);
+  ok = send_sensor_data_via_cpucom((int *)svc_obj_get_cpucom_drv(param_1),svc_obj_get_listener_cb(param_1),(uint *)param_2,(int)param_3);
+  if (ok != 0) {
+    twai_flg_obj(svc_obj_get_done_flg(param_1),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
-  return iVar1;
+  return ok;
 }

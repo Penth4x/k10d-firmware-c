@@ -48,4 +48,34 @@ static inline int svc_obj_get_eeprom_cfg_ptr(int obj)
   return *(int *)(obj + 0x30);
 }
 
+static inline void *svc_obj_get_cpucom_drv(int obj)
+{
+  return *(void **)(obj + 0x34);
+}
+
+static inline void *svc_obj_get_listener_cb(int obj)
+{
+  return (void *)(obj + 4);
+}
+
+static inline uint8_t svc_obj_get_cancel_flag(int obj)
+{
+  return *(uint8_t *)(obj + 0x10);
+}
+
+static inline void *svc_obj_get_release_ctx(int obj)
+{
+  return *(void **)(obj + 0x38);
+}
+
+static inline void svc_obj_set_cancel_flag(int obj, uint8_t val)
+{
+  *(uint8_t *)(obj + 0x10) = val;
+}
+
+static inline uint32_t *svc_obj_get_done_flg(int obj)
+{
+  return (uint32_t *)(obj + 0x44);
+}
+
 #endif /* EEPROM_IO_H */
