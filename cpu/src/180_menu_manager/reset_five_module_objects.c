@@ -28,7 +28,7 @@ void reset_five_module_objects(cls_105b2d48 *param_1)
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
   iVar1 = menu_ctor_classic_wrapper();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
-  iVar1 = get_or_create_singleton_object_1048a800();
+  iVar1 = si_all_on_screen_get_instance();
   kernel_diag_taskstack((cls_105a2c1c *)((iVar1 + 0x4c)));
   kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
   return;

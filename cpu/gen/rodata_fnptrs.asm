@@ -9578,7 +9578,7 @@
 	.SECTION	FP_105b3ac0, CONST, LOCATE=0x105b3ac0
 	.DATA.L	_cls_105b3a84_delete
 	.SECTION	FP_105b3ac8, CONST, LOCATE=0x105b3ac8
-	.DATA.L	_poll_flag_and_dispatch_1048a8ba
+	.DATA.L	_si_all_on_screen_task_loop
 	.SECTION	FP_105b3d18, CONST, LOCATE=0x105b3d18
 	.DATA.L	_build_and_copy_twenty_byte_record_1048ce08
 	.SECTION	FP_105b3d20, CONST, LOCATE=0x105b3d20

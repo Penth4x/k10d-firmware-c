@@ -1,18 +1,15 @@
-/* @k10d draw_eeprom_rw_screen_1048a0ec @ 0x1048a0ec
- * name: verified (structural evidence: draws the title "EEPROM READ/WRITE" (0x105b3a00) and "*" cursor cells (0x105b39e0..0x105b39fc) via build_and_dispatch_draw_params)
- * unit: 186_sr_calibration_ui (unit names are model-proposed)
+/* @k10d body_eeprom_editor_render_and_exec @ 0x1048a0ec
+ * name: verified (ROM-verified: URA3 Body EEPROM Hex Editor, draws "EEPROM READ/WRITE" title + cursor)
+ * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
  * purpose:
- *   Draw the debug-menu "EEPROM READ/WRITE" page: title, field values and the "*"
- *   cursor for the selected field.
- * summary:
- *   VERIFIED: draws the title "EEPROM READ/WRITE" (0x105b3a00) and "*" cursor cells
- *   (0x105b39e0..0x105b39fc) via build_and_dispatch_draw_params
+ *   Renders and executes the URA3 Body EEPROM Hex Editor screen.
+ *   Draws the title "EEPROM READ/WRITE" (0x105b3a00) and "*" cursor cells (0x105b39e0..0x105b39fc).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-int * draw_eeprom_rw_screen_1048a0ec(int *param_1)
+int * body_eeprom_editor_render_and_exec(int *param_1)
 
 {
   struct {   /* the stock frame: SP-0xc4 .. SP+0x0, every local at its stock offset */

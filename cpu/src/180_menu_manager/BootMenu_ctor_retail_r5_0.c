@@ -42,6 +42,6 @@ uint32_t BootMenu_ctor_retail_r5_0(cls_105b2d48 *param_1)
   get_or_init_singleton_10489b4e();
   menu_ctor_TESTMODE();
   menu_ctor_classic_wrapper();
-  get_or_create_singleton_object_1048a800();
+  si_all_on_screen_get_instance();
   return uVar3;
 }

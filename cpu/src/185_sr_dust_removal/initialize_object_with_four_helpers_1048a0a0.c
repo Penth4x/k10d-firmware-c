@@ -19,8 +19,8 @@ int initialize_object_with_four_helpers_1048a0a0(cls_105b3998 *param_1)
 {
   set_two_fields_to_four((int)param_1);
   enable_display_output(param_1);
-  clear_flag_at_offset_0x58_1048a71a(param_1);
+  body_eeprom_editor_clear_exec_armed(param_1);
   param_1->field_0x44 = 0;
-  draw_eeprom_rw_screen_1048a0ec((void *)param_1);
+  body_eeprom_editor_render_and_exec((void *)param_1);
   return (int)param_1;
 }

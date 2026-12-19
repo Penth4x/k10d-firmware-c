@@ -5774,13 +5774,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105b3a84_delete
 	.DATA.L	0x00000000
-	.DATA.L	_handle_mode_change_event_1048a832
+	.DATA.L	_si_all_on_screen_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_1048a868
+	.DATA.L	_si_all_on_screen_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_init_helpers_1048a89c
+	.DATA.L	_si_all_on_screen_on_exit
 	.DATA.L	0x00000000
-	.DATA.L	_poll_flag_and_dispatch_1048a8ba
+	.DATA.L	_si_all_on_screen_task_loop
 	.SECTION	VT_105b3ae4, CONST, LOCATE=0x105b3ae4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

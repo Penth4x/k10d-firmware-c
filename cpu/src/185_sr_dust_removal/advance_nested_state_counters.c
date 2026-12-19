@@ -126,7 +126,7 @@ int advance_nested_state_counters(cls_105b3998 *param_1,int param_2,int *param_3
             if ((iVar1 != 6) && (iVar1 != 7)) {
               return (int)param_1;
             }
-            set_flag_at_offset_0x58_1048a70c((int)param_1);
+            body_eeprom_editor_set_exec_armed((int)param_1);
           }
         }
         else {
@@ -188,6 +188,6 @@ int advance_nested_state_counters(cls_105b3998 *param_1,int param_2,int *param_3
   else {
     param_1->field_0x44 = iVar3 + -1;
   }
-  iVar1 = (uint32_t)(draw_eeprom_rw_screen_1048a0ec((void*)(param_1)));
+  iVar1 = (uint32_t)(body_eeprom_editor_render_and_exec((void*)(param_1)));
   return iVar1;
 }
