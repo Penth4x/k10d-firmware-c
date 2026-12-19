@@ -14,10 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void gui_text_set_buffer_ex(int *param_1,void *param_2,uint32_t param_3,uint32_t param_4,
-                 uint16_t param_5)
-
+void gui_text_set_buffer_ex(int *raw_self, void *src, uint32_t unused1, uint32_t unused2, uint16_t len)
 {
-  gui_text_set_buffer_copy(param_1,param_2,(uint32_t)param_5);
-  return;
+  gui_text_set_buffer_copy(raw_self, src, (uint32_t)len);
 }

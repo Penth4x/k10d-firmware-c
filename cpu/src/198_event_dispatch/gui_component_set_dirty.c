@@ -8,9 +8,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void gui_component_set_dirty(int param_1,uint8_t param_2)
+#include "gui_component.h"
 
+void gui_component_set_dirty(int raw_self, uint8_t val)
 {
-  *(uint8_t *)(param_1 + 9) = param_2;
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  self->dirty = val;
 }

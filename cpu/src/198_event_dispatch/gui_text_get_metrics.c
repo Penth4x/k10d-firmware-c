@@ -5,24 +5,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_text_get_metrics(void *param_1,int *param_2)
-
+void gui_text_get_metrics(void *raw_out, int *raw_self)
 {
-  int iVar1;
-  int iVar2;
-  struct {   /* stock frame layout: SP-0x18 .. SP-0xc (0xc bytes) */
-    uint32_t uStack_18;  /* +0x00 */
-    uint8_t local_14[8];  /* +0x04 */
-  } _cfg_18;
-  
-  iVar1 = *(int *)(*param_2 + 0x20);
-  (((vtbl_entry*)(iVar1))[5].fn)(_cfg_18.local_14,*param_2 + (int)((vtbl_entry*)(iVar1))[5].adj);
-  iVar1 = 8;
-  do {
-    iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)((int)&_cfg_18.uStack_18 + iVar1);
-    iVar1 = iVar2;
-  } while (iVar2 != 0);
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  uint32_t *out = (uint32_t *)raw_out;
+  const vtbl_entry *vt;
+  uint32_t metrics[2];
+
+  vt = gui_drawable_vtable(self->drawable);
+  vt[5].fn((uint8_t *)metrics, (int)self->drawable + (int)vt[5].adj);
+  out[1] = metrics[1];
+  out[0] = metrics[0];
 }

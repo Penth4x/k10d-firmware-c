@@ -13,13 +13,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_focus_selected(cls_105b4dac *param_1)
-
+void gui_container_focus_selected(cls_105b4dac *raw_self)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(*(int *)param_1->field_0x60 + 0xc);
-  (((vtbl_entry*)(iVar1))[7].fn)(*(int *)param_1->field_0x60 + (int)((vtbl_entry*)(iVar1))[7].adj);
-  return;
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int focused_obj;
+  int vtbl_ptr;
+
+  if (self->focused_item != (GuiComponent **)0) {
+    focused_obj = *(int *)self->focused_item;
+    vtbl_ptr = *(int *)(focused_obj + 0xc);
+    {
+      const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+      vt[7].fn(focused_obj + (int)vt[7].adj);
+    }
+  }
 }

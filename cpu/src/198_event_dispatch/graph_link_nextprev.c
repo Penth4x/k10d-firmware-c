@@ -13,25 +13,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void graph_link_nextprev(int param_1,int param_2,int param_3,void *param_4)
-
+void graph_link_nextprev(int raw_self, int node_a, int node_b, void *arg4)
 {
-  int iVar1;
-  int *piStack_c;
-  
-  if (param_2 == param_1) {
-    console_printf(&DAT_105b49c4/*ROM*/,(void *)param_2,(void *)param_3,param_4);
+  GuiItem *self = (GuiItem *)(void *)raw_self;
+  int *node_ptr;
+
+  if (node_a == raw_self) {
+    console_printf(&DAT_105b49c4/*ROM*/, (void *)node_a, (void *)node_b, arg4);
   }
-  iVar1 = *(int *)(param_1 + 0x30);
-  if (iVar1 != *(int *)(param_1 + 0x34)) {
+
+  node_ptr = (int *)self->next_links.begin;
+  if ((uint32_t)(uintptr_t)node_ptr != (uint32_t)(uintptr_t)self->next_links.end) {
     do {
-      iVar1 = iVar1 + 4;
-    } while (iVar1 != *(int *)(param_1 + 0x34));
+      node_ptr = node_ptr + 1;
+    } while ((uint32_t)(uintptr_t)node_ptr != (uint32_t)(uintptr_t)self->next_links.end);
   }
-  piStack_c = (int *)heap_alloc((void *)8);
-  *piStack_c = param_2;
-  piStack_c[1] = param_3;
-  forward_struct_and_second_field((int *)(param_1 + 0x30),&piStack_c);
-  return;
+
+  node_ptr = (int *)heap_alloc((void *)8);
+  *node_ptr = node_a;
+  node_ptr[1] = node_b;
+  forward_struct_and_second_field((int *)&self->next_links, &node_ptr);
 }

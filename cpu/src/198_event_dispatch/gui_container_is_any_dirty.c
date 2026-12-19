@@ -13,23 +13,30 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-uint gui_container_is_any_dirty(cls_105b47b4 *param_1)
-
+uint gui_container_is_any_dirty(cls_105b47b4 *raw_self)
 {
-  uint uVar1;
-  int *piVar2;
-  int iVar3;
-  
-  uVar1 = any_item_predicate_true((cls_105b48dc *)param_1);
-  piVar2 = (void*)(param_1->field43_0x48);
-  if ((uint32_t)(piVar2) != param_1->field_0x4c) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  uint result;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+  int call_result;
+
+  result = any_item_predicate_true((cls_105b48dc *)raw_self);
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar3 = *(int *)(*piVar2 + 0xc);
-      iVar3 = (((vtbl_entry*)(iVar3))[9].fn)(*piVar2 + (int)((vtbl_entry*)(iVar3))[9].adj);
-      uVar1 = (uint)(iVar3 != 0 || uVar1 != 0);
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+        call_result = (int)vt[9].fn(child_obj + (int)vt[9].adj);
+      }
+      result = (uint)(call_result != 0 || result != 0);
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  return uVar1;
+  return result;
 }

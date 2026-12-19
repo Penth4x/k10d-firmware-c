@@ -8,8 +8,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint32_t gui_component_get_id(int param_1)
+#include "gui_component.h"
 
+uint32_t gui_component_get_id(int raw_self)
 {
-  return *(uint32_t *)(param_1 + 4);
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  return self->component_id;
 }

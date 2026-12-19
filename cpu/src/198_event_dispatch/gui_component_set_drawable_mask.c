@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_component_set_drawable_mask(cls_1061e4c0 *param_1, uint32_t param_2)
+void gui_component_set_drawable_mask(cls_1061e4c0 *raw_self, uint32_t mask)
 {
-  if (param_1->field_0x0 != 0) {
-    apply_bayer_pixel_mask(param_1->field_0x0, (uint32_t)param_2);
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  if (self->drawable != (void *)0) {
+    apply_bayer_pixel_mask((uint32_t)(uintptr_t)self->drawable, mask);
   }
-  return;
 }

@@ -13,17 +13,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_focus_container_on_enter(cls_105b47b4 *param_1)
-
+void gui_focus_container_on_enter(cls_105b47b4 *raw_self)
 {
-  int *piVar1;
-  int iVar2;
-  
-  piVar1 = (int *)gui_container_find_default_focus((int)(param_1));  /* B-3: stock passes incoming r4 (mov r4,r8 in delay slot) */
-  param_1->field_0x60 = (uintptr_t)(piVar1);
-  iVar2 = *(int *)(*piVar1 + 0xc);
-  (((vtbl_entry*)(iVar2))[7].fn)(*piVar1 + (int)((vtbl_entry*)(iVar2))[7].adj);
-  activate_object_list_items((cls_105b4ad4 *)param_1);
-  return;
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *focused;
+  int vtbl_ptr;
+
+  focused = (int *)gui_container_find_default_focus((int)raw_self);
+  self->focused_item = (GuiComponent **)focused;
+  if (focused != (int *)0) {
+    vtbl_ptr = *(int *)(*focused + 0xc);
+    {
+      const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+      vt[7].fn(*focused + (int)vt[7].adj);
+    }
+    activate_object_list_items((cls_105b4ad4 *)raw_self);
+  }
 }

@@ -15,33 +15,48 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_container_handle_input(cls_105b4dac *param_1,uint32_t param_2)
-
+int gui_container_handle_input(cls_105b4dac *raw_self, uint32_t input)
 {
-  int iVar1;
-  int iVar2;
-  
-  iVar2 = 0;
-  uRam80010500 = param_2;
-  if (((((int *)param_1->field_0x60 != (int *)0x0) &&
-       (iVar1 = *(int *)param_1->field_0x60, iVar1 != 0)) &&
-      (iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[20].fn)
-                         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[20].adj + iVar1,param_2), iVar2 == 0)) &&
-     (param_1->field_0x64 != '\0')) {
-    iVar2 = *(int *)param_1->field_0x60;
-    do {
-      iVar2 = (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[26].fn)
-                        (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[26].adj + iVar2,uRam80010500);
-      iVar1 = gui_container_contains_child((uint32_t)(param_1),iVar2);
-      if (iVar1 == 0) {
-        return 0;
-      }
-      iVar1 = (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[15].fn)
-                        (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[15].adj + iVar2);
-    } while (iVar1 == 0);
-    gui_container_set_focus((uint32_t)(param_1),iVar2);
-    iVar2 = 1;
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int result;
+  int focused_obj;
+  int vtbl_ptr;
+  int call_result;
+
+  result = 0;
+  uRam80010500 = input;
+
+  if ((self->focused_item != (GuiComponent **)0) &&
+      (focused_obj = *(int *)self->focused_item, focused_obj != 0)) {
+    vtbl_ptr = *(int *)(focused_obj + 0xc);
+    {
+      const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+      result = (int)vt[20].fn(vt[20].adj + focused_obj, input);
+    }
+    if ((result == 0) && (self->nav_enabled != 0)) {
+      int candidate = *(int *)self->focused_item;
+      do {
+        vtbl_ptr = *(int *)(candidate + 0xc);
+        {
+          const vtbl_entry *vt2 = (const vtbl_entry *)vtbl_ptr;
+          candidate = (int)vt2[26].fn(vt2[26].adj + candidate, uRam80010500);
+        }
+        call_result = gui_container_contains_child((uint32_t)raw_self, candidate);
+        if (call_result == 0) {
+          return 0;
+        }
+        vtbl_ptr = *(int *)(candidate + 0xc);
+        {
+          const vtbl_entry *vt3 = (const vtbl_entry *)vtbl_ptr;
+          call_result = (int)vt3[15].fn(vt3[15].adj + candidate);
+        }
+      } while (call_result == 0);
+
+      gui_container_set_focus((uint32_t)raw_self, candidate);
+      result = 1;
+    }
   }
-  return iVar2;
+  return result;
 }

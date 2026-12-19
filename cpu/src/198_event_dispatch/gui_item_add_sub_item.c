@@ -12,15 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-uint32_t gui_item_add_sub_item(int param_1,void *param_2)
-
+uint32_t gui_item_add_sub_item(int raw_self, void *child)
 {
+  GuiItem *self = (GuiItem *)(void *)raw_self;
+  int child_ptr = (int)child;
   int iStack_c;
-  int p2_ = (int)param_2;
-  
-  (((vtbl_entry*)(*(int *)(p2_ + 0xc)))[1].fn)(*(short *)(*(int *)(p2_ + 0xc) + 8) + p2_,0);
-  iStack_c = p2_;
-  forward_struct_and_second_field((int *)(param_1 + 0x18),&iStack_c);
+
+  {
+    vtbl_entry *vt = (vtbl_entry *)(*(int *)(child_ptr + 0xc));
+    vt[1].fn((int)*(short *)((char *)vt + 8) + child_ptr, 0);
+  }
+  iStack_c = child_ptr;
+  forward_struct_and_second_field((int *)&self->sub_items, &iStack_c);
   return 1;
 }

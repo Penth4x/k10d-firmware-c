@@ -16,44 +16,59 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_on_exit(cls_105b44b4 *param_1)
-
+void gui_container_on_exit(cls_105b44b4 *raw_self)
 {
-  uint32_t uVar1;
-  int *piVar2;
-  int **ppiVar3;
-  int iVar4;
-  
-  uVar1 = get_or_init_sram_block_10409fec();
-  empty_stub_1040a01e((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
-  dispatch_object_event_and_notify((cls_105b48dc *)param_1);
-  ppiVar3 = (int **)&param_1->field47_0x48;
-  piVar2 = *ppiVar3;
-  if ((uint32_t)(piVar2) != param_1->field_0x4c) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  uint32_t sram_block;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  sram_block = get_or_init_sram_block_10409fec();
+  empty_stub_1040a01e(sram_block, self->base.base.component_id);
+  dispatch_object_event_and_notify((cls_105b48dc *)raw_self);
+
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar4 = *(int *)(*piVar2 + 0xc);
-      (((vtbl_entry*)(iVar4))[10].fn)(*piVar2 + (int)((vtbl_entry*)(iVar4))[10].adj);
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+        vt[10].fn(child_obj + (int)vt[10].adj);
+      }
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  piVar2 = *ppiVar3;
-  if ((uint32_t)(piVar2) != param_1->field_0x4c) {
+
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar4 = *(int *)(*piVar2 + 0xc);
-      (((vtbl_entry*)(iVar4))[24].fn)(*piVar2 + (int)((vtbl_entry*)(iVar4))[24].adj);
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+        vt[24].fn(child_obj + (int)vt[24].adj);
+      }
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  piVar2 = *ppiVar3;
-  if ((uint32_t)(piVar2) != param_1->field_0x4c) {
+
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar4 = *(int *)(*piVar2 + 0xc);
-      (((vtbl_entry*)(iVar4))[23].fn)(*piVar2 + (int)((vtbl_entry*)(iVar4))[23].adj);
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+        vt[23].fn(child_obj + (int)vt[23].adj);
+      }
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  uVar1 = get_or_init_sram_block_10409fec();
-  empty_stub_1040a020((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
-  return;
+
+  sram_block = get_or_init_sram_block_10409fec();
+  empty_stub_1040a020(sram_block, self->base.base.component_id);
 }

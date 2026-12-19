@@ -5,37 +5,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_text_set_buffer(int *param_1,int *param_2,uint32_t param_3)
-
+void gui_text_set_buffer(int *raw_self, int *raw_src, uint32_t style)
 {
-  int iVar1;
-  int iVar2;
-  
-  *(uint16_t *)((int)param_1 + 0x16) = *(uint16_t *)((int)param_2 + 6);
-  *(uint16_t *)(param_1 + 5) = *(uint16_t *)(param_2 + 1);
-  iVar1 = 0;
-  if (*param_2 == 0) {
-    if (*(short *)((int)param_2 + 6) != 0) {
-      do {
-        *(uint8_t *)(param_1[4] + iVar1) = 0;
-        iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)(uint)*(ushort *)((int)param_2 + 6));
+  GuiTextComponent *self = (GuiTextComponent *)(void *)raw_self;
+  const GuiTextBuffer *src = (const GuiTextBuffer *)(const void *)raw_src;
+  const vtbl_entry *vt;
+  int i;
+
+  self->text_buf.byte_len = src->byte_len;
+  self->text_buf.format_flags = src->format_flags;
+
+  if (src->data == (uint8_t *)0) {
+    for (i = 0; i < (int)(uint32_t)src->byte_len; i++) {
+      self->text_buf.data[i] = 0;
+    }
+  } else {
+    for (i = 0; i < (int)(uint32_t)src->byte_len; i++) {
+      self->text_buf.data[i] = src->data[i];
     }
   }
-  else if (*(short *)((int)param_2 + 6) != 0) {
-    do {
-      iVar2 = iVar1 + 1;
-      *(uint8_t *)(iVar1 + param_1[4]) = *(uint8_t *)(iVar1 + *param_2);
-      iVar1 = iVar2;
-    } while (iVar2 < (int)(uint)*(ushort *)((int)param_2 + 6));
-    iVar1 = *param_1;
-    goto LAB_10493e80;
-  }
-  iVar1 = *param_1;
-LAB_10493e80:
-  (((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[4].fn)
-            (iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[4].adj,param_1 + 4,param_3);
-  *(uint8_t *)((int)param_1 + 9) = 1;
-  return;
+
+  vt = gui_drawable_vtable(self->base.drawable);
+  vt[4].fn((int)self->base.drawable + (int)vt[4].adj, (int *)&self->text_buf, style);
+  self->base.dirty = 1;
 }

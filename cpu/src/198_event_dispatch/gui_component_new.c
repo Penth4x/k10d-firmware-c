@@ -10,15 +10,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
 void gui_component_new(cls_105b45e4 *this_ptr)
 {
-    if (this_ptr != NULL ||
-        (this_ptr = (cls_105b45e4 *)heap_alloc((void *)0x10), this_ptr != NULL)) {
-        this_ptr->field_0xc = (uint32_t)&DAT_105b45e4;
-        this_ptr->field_0x0 = 0;
-        this_ptr->field_0x4 = 0;
-        this_ptr->field_0x8 = 1;
-        this_ptr->field_0x9 = 0;
-    }
+  GuiComponent *self;
+
+  if (this_ptr != NULL ||
+      (this_ptr = (cls_105b45e4 *)heap_alloc((void *)0x10), this_ptr != NULL)) {
+    self = (GuiComponent *)(void *)this_ptr;
+    self->vtable = (const vtbl_entry *)GUI_VTABLE_COMPONENT;
+    self->drawable = (void *)0;
+    self->component_id = 0;
+    self->visible = 1;
+    self->dirty = 0;
+  }
 }

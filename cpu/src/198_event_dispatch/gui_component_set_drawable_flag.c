@@ -12,10 +12,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_component_set_drawable_flag(int *param_1,uint8_t param_2)
-
+void gui_component_set_drawable_flag(int *raw_self, uint8_t flag)
 {
-  set_byte_at_offset_0x19(*param_1,param_2);
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  set_byte_at_offset_0x19((uint32_t)(uintptr_t)self->drawable, flag);
 }

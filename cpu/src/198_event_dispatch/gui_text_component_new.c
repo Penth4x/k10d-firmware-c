@@ -10,20 +10,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-cls_105b49ec * gui_text_component_new(cls_105b46cc *param_1)
-
+cls_105b49ec * gui_text_component_new(cls_105b46cc *raw_self)
 {
-  int iVar1;
-  
-  if ((param_1 != (cls_105b46cc *)0x0) ||
-     (param_1 = (cls_105b46cc *)heap_alloc((void *)0x18), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
-    cls_105b49ec_new((cls_105b49ec *)param_1);
-    ((cls_105b49ec *)param_1)->field_0xc = (uintptr_t)(&DAT_105b46cc/*ROM*/);
-    iVar1 = heap_alloc_2(0x280);
-    ((cls_105b49ec *)param_1)->field_0x10 = iVar1;
-    *(uint16_t *)((uint8_t *)param_1 + 0x16) = 0x0;
-    *(uint16_t *)((uint8_t *)param_1 + 0x14) = 0x0;
+  GuiTextComponent *self;
+
+  if ((raw_self != (cls_105b46cc *)0x0) ||
+      (raw_self = (cls_105b46cc *)heap_alloc((void *)0x18), (cls_105b49ec *)raw_self != (cls_105b49ec *)0x0)) {
+    cls_105b49ec_new((cls_105b49ec *)raw_self);
+    self = (GuiTextComponent *)(void *)raw_self;
+    self->base.vtable = (const vtbl_entry *)GUI_VTABLE_TEXT;
+    self->text_buf.data = (uint8_t *)heap_alloc_2(0x280);
+    self->text_buf.byte_len = 0;
+    self->text_buf.format_flags = 0;
   }
-  return (cls_105b49ec *)param_1;
+  return (cls_105b49ec *)raw_self;
 }

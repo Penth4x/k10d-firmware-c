@@ -5,35 +5,44 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_focus_container_draw_children(cls_105b47b4 *param_1,uint32_t param_2,void *param_3,void *param_4)
-
+void gui_focus_container_draw_children(cls_105b47b4 *raw_self, uint32_t flags, void *arg3, void *arg4)
 {
-  int iVar1;
-  int *piVar2;
-  int iVar3;
-  
-  /* B-3: stock passes incoming r4 = param_1 (mov r4,r10 in delay slot); was (uint32_t)param_1=0.
-     B-10 cleanup: result is the plain r4 return, no 64-bit intermediate. */
-  piVar2 = gui_container_find_default_focus((int)(param_1));
-  param_1->field_0x60 = (uintptr_t)(piVar2);
-  if ((piVar2 == (int *)0x0) || (*piVar2 == 0)) {
-    console_printf((void *)0x105b48b4/*ROM*/,(void *)piVar2,param_3,param_4);
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *focused;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  focused = gui_container_find_default_focus((int)raw_self);
+  self->focused_item = (GuiComponent **)focused;
+  if ((focused == (int *)0x0) || (*focused == 0)) {
+    console_printf((void *)0x105b48b4, (void *)focused, arg3, arg4);
   }
-  piVar2 = (int *)((uintptr_t)(param_1->field43_0x48));
-  if ((uint32_t)(piVar2) != param_1->field_0x4c) {
+
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar3 = *piVar2;
-      iVar1 = gui_component_is_visible(iVar3);
-      if ((iVar1 != 0) && (param_1->field_0x60 != (uint32_t)(piVar2))) {
-        (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[8].fn)
-                  (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[8].adj + iVar3);
+      child_obj = *child_ptr;
+      if ((gui_component_is_visible(child_obj) != 0) &&
+          ((GuiComponent **)child_ptr != self->focused_item)) {
+        vtbl_ptr = *(int *)(child_obj + 0xc);
+        {
+          const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+          vt[8].fn(vt[8].adj + child_obj);
+        }
       }
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  iVar1 = *(int *)(*(uint32_t *)(param_1->field_0x60) + 0xc);
-  (((vtbl_entry*)(iVar1))[8].fn)(*(uint32_t *)(param_1->field_0x60) + (int)((vtbl_entry*)(iVar1))[8].adj);
-  invoke_virtual_destroy_on_range((cls_105b48dc *)param_1);
-  return;
+
+  if (self->focused_item != (GuiComponent **)0) {
+    vtbl_ptr = *(int *)(*(uint32_t *)self->focused_item + 0xc);
+    {
+      const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+      vt[8].fn(*(uint32_t *)self->focused_item + (int)vt[8].adj);
+    }
+  }
+  invoke_virtual_destroy_on_range((cls_105b48dc *)raw_self);
 }

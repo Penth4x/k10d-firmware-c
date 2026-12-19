@@ -16,24 +16,35 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_find_by_id(cls_105b4dac *param_1,int param_2)
-
+void gui_container_find_by_id(cls_105b4dac *raw_self, int id)
 {
-  int iVar1;
-  int *piVar2;
-  
-  iVar1 = gui_component_match_id((int)param_1, param_2);
-  if (((iVar1 == 0) && (iVar1 = (uint32_t)(iterate_virtual_handlers((cls_105b48dc *)param_1,param_2)), iVar1 == 0)) &&
-     (piVar2 = *(int **)&param_1->field_0x48, (uint32_t)(piVar2) != param_1->field_0x4c)) {
-    do {
-      iVar1 = *(int *)(*piVar2 + 0xc);
-      iVar1 = (((vtbl_entry*)(iVar1))[25].fn)(*piVar2 + (int)*(short *)(iVar1 + 200),param_2);
-      if (iVar1 != 0) {
-        return;
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int result;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  result = gui_component_match_id((int)raw_self, id);
+  if (result == 0) {
+    result = (int)iterate_virtual_handlers((cls_105b48dc *)raw_self, id);
+    if (result == 0) {
+      child_ptr = (int *)self->children.begin;
+      if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
+        do {
+          child_obj = *child_ptr;
+          vtbl_ptr = *(int *)(child_obj + 0xc);
+          {
+            vtbl_entry *vt = (vtbl_entry *)vtbl_ptr;
+            result = (int)vt[25].fn(child_obj + (int)*(short *)((char *)vt + 200), id);
+          }
+          if (result != 0) {
+            return;
+          }
+          child_ptr = child_ptr + 1;
+        } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
       }
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+    }
   }
-  return;
 }

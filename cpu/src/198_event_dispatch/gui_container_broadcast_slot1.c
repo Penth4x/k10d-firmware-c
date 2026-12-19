@@ -14,21 +14,26 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_broadcast_slot1(int param_1,uint32_t param_2)
-
+void gui_container_broadcast_slot1(int raw_self, uint32_t arg)
 {
-  int *piVar1;
-  int iVar2;
-  
-  notify_range_end_to_observers((uint32_t)param_1, (uint32_t)param_2);
-  piVar1 = *(int **)(param_1 + 0x48);
-  if (piVar1 != *(int **)(param_1 + 0x4c)) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  notify_range_end_to_observers((uint32_t)raw_self, arg);
+  child_ptr = (int *)self->children.begin;
+  if (child_ptr != (int *)self->children.end) {
     do {
-      iVar2 = *(int *)(*piVar1 + 0xc);
-      (((vtbl_entry*)(iVar2))[1].fn)(*piVar1 + (int)*(short *)(iVar2 + 8),param_2);
-      piVar1 = piVar1 + 1;
-    } while (piVar1 != *(int **)(param_1 + 0x4c));
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        vtbl_entry *vt = (vtbl_entry *)vtbl_ptr;
+        vt[1].fn(child_obj + (int)*(short *)((char *)vt + 8), arg);
+      }
+      child_ptr = child_ptr + 1;
+    } while (child_ptr != (int *)self->children.end);
   }
-  return;
 }

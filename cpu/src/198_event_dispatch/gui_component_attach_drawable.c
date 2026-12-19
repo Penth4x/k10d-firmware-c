@@ -5,11 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_component_attach_drawable(cls_1061e4c0 *param_1,void *param_2,uint32_t param_3)
-
+void gui_component_attach_drawable(cls_1061e4c0 *raw_self, void *drawable, uint32_t style)
 {
-  param_1->field_0x0 = (uintptr_t)(param_2);
-  param_1->field_0x4 = param_3;
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  self->drawable = drawable;
+  self->component_id = style;
 }

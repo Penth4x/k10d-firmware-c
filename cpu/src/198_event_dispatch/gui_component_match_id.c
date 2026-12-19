@@ -10,12 +10,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_component_match_id(int param_1,int param_2)
-
+int gui_component_match_id(int raw_self, int id)
 {
-  if (*(int *)(param_1 + 4) != param_2) {
-    param_1 = 0;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  if (self->component_id != (uint32_t)id) {
+    return 0;
   }
-  return param_1;
+  return raw_self;
 }

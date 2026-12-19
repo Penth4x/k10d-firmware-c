@@ -10,22 +10,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_component_delete(cls_105b45e4 *param_1,uint param_2)
-
+void gui_component_delete(cls_105b45e4 *raw_self, uint flags)
 {
-  void *pvVar1;
-  
-  if (param_1 != (cls_105b45e4 *)0x0) {
-    param_1->field_0xc = (uintptr_t)(&DAT_105b45e4/*ROM*/);
-    pvVar1 = (void *)((uintptr_t)(param_1->field_0x0));
-    if (pvVar1 != 0) {
-      (((vtbl_entry*)(*(int *)((int)pvVar1 + 0x20)))[1].fn)
-                ((int)*(short *)(*(int *)((int)pvVar1 + 0x20) + 8) + (int)pvVar1,3);
+  GuiComponent *self;
+
+  if (raw_self != (cls_105b45e4 *)0x0) {
+    self = (GuiComponent *)(void *)raw_self;
+    self->vtable = (const vtbl_entry *)GUI_VTABLE_COMPONENT;
+    if (self->drawable != (void *)0) {
+      /* Drawable vtable pointer is stored at *(drawable + 0x20), slot 1 deleting dtor */
+      const vtbl_entry *vt = gui_drawable_vtable(self->drawable);
+      vt[1].fn((int)self->drawable + (int)*(const short *)((const char *)vt + 8), 3);
     }
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
-  return;
 }

@@ -11,11 +11,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_component_set_id(uint32_t *obj,uint32_t value)
-
+void gui_component_set_id(uint32_t *raw_self, uint32_t value)
 {
-  /* single 32-bit word store to byte offset +4 (the second word of the object) */
-  obj[1] = value;
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  self->component_id = value;
 }

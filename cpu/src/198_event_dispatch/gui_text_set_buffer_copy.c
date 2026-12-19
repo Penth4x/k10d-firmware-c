@@ -14,20 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_text_set_buffer_copy(int *param_1,void *param_2,uint32_t param_3)
-
+void gui_text_set_buffer_copy(int *raw_self, void *src, uint32_t style)
 {
-  int iVar1;
-  int aiStack_14 [3];
-  int iVar2;
-  
-  iVar2 = 8;
-  do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)((int)aiStack_14 + iVar2) = *(uint32_t *)(iVar1 + (int)param_2);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  gui_text_set_buffer(param_1,aiStack_14 + 1,param_3);
-  return;
+  GuiTextBuffer copy;
+
+  copy = *(const GuiTextBuffer *)src;
+  gui_text_set_buffer(raw_self, (int *)(void *)&copy, style);
 }

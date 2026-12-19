@@ -5,41 +5,54 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-uint32_t gui_container_set_focus(int param_1,int param_2)
-
+uint32_t gui_container_set_focus(int raw_self, int child_id)
 {
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  int *piVar4;
-  
-  if (param_2 != 0) {
-    piVar3 = *(int **)(param_1 + 0x48);
-    if (piVar3 != *(int **)(param_1 + 0x4c)) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int old_focused_ptr;
+  int *child_ptr;
+  int *match_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  if (child_id != 0) {
+    match_ptr = (int *)self->children.begin;
+    if (match_ptr != (int *)self->children.end) {
       do {
-        if (param_2 == *piVar3) {
-          piVar4 = *(int **)(param_1 + 0x60);
-          (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[30].fn)
-                    (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[30].adj + param_1,param_2);
-          piVar2 = *(int **)(param_1 + 0x48);
-          if (piVar2 != *(int **)(param_1 + 0x4c)) {
-            do {
-              if (((piVar2 != piVar4) && (piVar2 != piVar3)) &&
-                 (iVar1 = gui_component_is_visible(*piVar2), iVar1 != 0)) {
-                iVar1 = *(int *)(*piVar2 + 0xc);
-                (((vtbl_entry*)(iVar1))[8].fn)(*piVar2 + (int)((vtbl_entry*)(iVar1))[8].adj);
-              }
-              piVar2 = piVar2 + 1;
-            } while (piVar2 != *(int **)(param_1 + 0x4c));
+        if (child_id == *match_ptr) {
+          old_focused_ptr = (int)(uintptr_t)self->focused_item;
+
+          {
+            const vtbl_entry *vt = self->base.base.vtable;
+            vt[30].fn((int)raw_self + (int)vt[30].adj, child_id);
           }
-          *(int **)(param_1 + 0x60) = piVar3;
-          (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[31].fn)
-                    (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[31].adj + param_1);
+
+          child_ptr = (int *)self->children.begin;
+          if (child_ptr != (int *)self->children.end) {
+            do {
+              if (((child_ptr != (void *)old_focused_ptr) && (child_ptr != match_ptr)) &&
+                  (gui_component_is_visible(*child_ptr) != 0)) {
+                child_obj = *child_ptr;
+                vtbl_ptr = *(int *)(child_obj + 0xc);
+                {
+                  const vtbl_entry *vt2 = (const vtbl_entry *)vtbl_ptr;
+                  vt2[8].fn(child_obj + (int)vt2[8].adj);
+                }
+              }
+              child_ptr = child_ptr + 1;
+            } while (child_ptr != (int *)self->children.end);
+          }
+
+          self->focused_item = (GuiComponent **)match_ptr;
+          {
+            const vtbl_entry *vt3 = self->base.base.vtable;
+            vt3[31].fn((int)raw_self + (int)vt3[31].adj);
+          }
           return 1;
         }
-        piVar3 = piVar3 + 1;
-      } while (piVar3 != *(int **)(param_1 + 0x4c));
+        match_ptr = match_ptr + 1;
+      } while (match_ptr != (int *)self->children.end);
     }
   }
   return 0;

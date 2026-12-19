@@ -15,24 +15,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_draw_children(cls_105b44b4 *param_1)
-
+void gui_container_draw_children(cls_105b44b4 *raw_self)
 {
-  int iVar1;
-  int *piVar2;
-  
-  piVar2 = (int *)((uintptr_t)(param_1->field47_0x48));
-  if ((uint32_t)(piVar2) != param_1->field_0x4c) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar1 = gui_component_is_visible(*piVar2);
-      if (iVar1 != 0) {
-        iVar1 = *(int *)(*piVar2 + 0xc);
-        (((vtbl_entry*)(iVar1))[8].fn)(*piVar2 + (int)((vtbl_entry*)(iVar1))[8].adj);
+      child_obj = *child_ptr;
+      if (gui_component_is_visible(child_obj) != 0) {
+        vtbl_ptr = *(int *)(child_obj + 0xc);
+        {
+          const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+          vt[8].fn(child_obj + (int)vt[8].adj);
+        }
       }
-      piVar2 = piVar2 + 1;
-    } while ((uint32_t)(piVar2) != param_1->field_0x4c);
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  invoke_virtual_destroy_on_range((cls_105b48dc *)param_1);
-  return;
+  invoke_virtual_destroy_on_range((cls_105b48dc *)raw_self);
 }

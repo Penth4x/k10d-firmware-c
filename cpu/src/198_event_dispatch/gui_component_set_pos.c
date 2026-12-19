@@ -5,10 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_component_set_pos(cls_1061e4c0 *param_1, uint32_t param_2)
+void gui_component_set_pos(cls_1061e4c0 *raw_self, uint32_t pos_ptr)
 {
-  copy_two_shorts_from_source((uint16_t *)(param_1->field_0x0),(uint32_t *)(uint32_t)param_2);
-  param_1->field_0x9 = 1;
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  copy_two_shorts_from_source((uint16_t *)self->drawable, (uint32_t *)(uintptr_t)pos_ptr);
+  self->dirty = 1;
 }

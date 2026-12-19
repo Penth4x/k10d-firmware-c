@@ -10,17 +10,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_text_component_delete(cls_105b46cc *param_1,uint param_2)
-
+void gui_text_component_delete(cls_105b46cc *raw_self, uint flags)
 {
-  if (param_1 != (cls_105b46cc *)0x0) {
-    *(uint32_t *)&param_1->field_0xc = (uint32_t)&DAT_105b46cc/*ROM*/;
-    heap_free((void *)param_1->field_0x10);
-    cls_105b49ec_delete((cls_105b49ec *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  GuiTextComponent *self;
+
+  if (raw_self != (cls_105b46cc *)0x0) {
+    self = (GuiTextComponent *)(void *)raw_self;
+    self->base.vtable = (const vtbl_entry *)GUI_VTABLE_TEXT;
+    heap_free((void *)self->text_buf.data);
+    cls_105b49ec_delete((cls_105b49ec *)raw_self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
-  return;
 }

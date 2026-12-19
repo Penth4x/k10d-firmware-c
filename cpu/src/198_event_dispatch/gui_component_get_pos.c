@@ -8,24 +8,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void gui_component_get_pos(int param_1,uint32_t *param_2)
+#include "gui_component.h"
 
+void gui_component_get_pos(int raw_out, uint32_t *raw_self)
 {
-  int iVar1;
-  /* stock frame offsets 0x18..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
-  struct {
-    uint32_t uStack_18;
-    uint8_t auStack_14[8];
-    uint8_t tail_[4];
-  } frame_;
-  int iVar2;
-  
-  copy_two_words_to_buffer((int)(frame_.auStack_14), (ushort *)(*param_2));
-  iVar2 = 8;
-  do {
-    iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_1) = *(uint32_t *)((int)&frame_.uStack_18 + iVar2);
-    iVar2 = iVar1;
-  } while (iVar1 != 0);
-  return;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  uint32_t *out = (uint32_t *)(void *)raw_out;
+  uint32_t pos_pair[2];
+
+  copy_two_words_to_buffer((int)pos_pair, (ushort *)self->drawable);
+  out[1] = pos_pair[1];
+  out[0] = pos_pair[0];
 }

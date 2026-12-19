@@ -5,9 +5,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-uint8_t gui_component_is_visible(int param_1)
-
+uint8_t gui_component_is_visible(int raw_self)
 {
-  return *(uint8_t *)(param_1 + 8);
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  return self->visible;
 }

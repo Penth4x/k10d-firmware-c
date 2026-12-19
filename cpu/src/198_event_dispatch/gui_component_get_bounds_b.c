@@ -8,22 +8,20 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void gui_component_get_bounds_b(int param_1,int *param_2)
+#include "gui_component.h"
 
+void gui_component_get_bounds_b(int raw_out, int *raw_self)
 {
-  /* stock 0x10493cb0: the object's vtable slot 3 fills a 16-byte value at r14-48 (a), copy_four_words copies
-     it to r14-32 (b), destroy_text_widget releases a, and the first two words of b are the result in
-     *param_1. Ghidra saw a as auStack_3c[12] + uStack_30 and read b as "&uStack_30 + 4/8" -- an offset
-     from one local into the next, which only holds in stock's frame layout, not fcc's. */
-  int iVar1;
-  uint32_t a[4];
-  uint32_t b[8];
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  uint32_t *out = (uint32_t *)(void *)raw_out;
+  const vtbl_entry *vt;
+  uint32_t tmp_rect[4];
+  uint32_t converted[8];
 
-  iVar1 = *(int *)(*param_2 + 0x20);
-  (((vtbl_entry*)(iVar1))[3].fn)((uint8_t *)a,*param_2 + (int)((vtbl_entry*)(iVar1))[3].adj);
-  copy_four_words_from_source_1045bfe8(b,a);
-  destroy_text_widget(a,2);
-  ((uint32_t *)param_1)[1] = b[1];
-  ((uint32_t *)param_1)[0] = b[0];
-  return;
+  vt = gui_drawable_vtable(self->drawable);
+  vt[3].fn((uint8_t *)tmp_rect, (int)self->drawable + (int)vt[3].adj);
+  copy_four_words_from_source_1045bfe8(converted, tmp_rect);
+  destroy_text_widget(tmp_rect, 2);
+  out[1] = converted[1];
+  out[0] = converted[0];
 }

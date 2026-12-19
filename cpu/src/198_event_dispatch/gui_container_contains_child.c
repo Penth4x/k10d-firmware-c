@@ -5,19 +5,21 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-uint32_t gui_container_contains_child(int param_1,int param_2)
-
+uint32_t gui_container_contains_child(int raw_self, int child_id)
 {
-  int *piVar1;
-  
-  if ((param_2 != 0) && (piVar1 = *(int **)(param_1 + 0x48), piVar1 != *(int **)(param_1 + 0x4c))) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *child_ptr;
+
+  if ((child_id != 0) &&
+      (child_ptr = (int *)self->children.begin, child_ptr != (int *)self->children.end)) {
     do {
-      if (param_2 == *piVar1) {
+      if (child_id == *child_ptr) {
         return 1;
       }
-      piVar1 = piVar1 + 1;
-    } while (piVar1 != *(int **)(param_1 + 0x4c));
+      child_ptr = child_ptr + 1;
+    } while (child_ptr != (int *)self->children.end);
   }
   return 0;
 }

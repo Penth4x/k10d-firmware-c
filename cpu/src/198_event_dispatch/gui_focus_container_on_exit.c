@@ -5,38 +5,52 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_focus_container_on_exit(cls_105b47b4 *param_1)
-
+void gui_focus_container_on_exit(cls_105b47b4 *raw_self)
 {
-  uint32_t uVar1;
-  int iVar2;
-  int iVar3;
-  int *piVar4;
-  
-  uVar1 = get_or_init_sram_block_10409fec();
-  empty_stub_1040a01e((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
-  iVar2 = gui_component_is_visible((uint32_t)(param_1));
-  if (iVar2 != 0) {
-    dispatch_object_event_and_notify((cls_105b48dc *)param_1);
-    piVar4 = (void*)(param_1->field43_0x48);
-    if ((uint32_t)(piVar4) != param_1->field_0x4c) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  uint32_t sram_block;
+  int child_obj;
+  int vtbl_ptr;
+  int *child_ptr;
+  int result;
+
+  sram_block = get_or_init_sram_block_10409fec();
+  empty_stub_1040a01e(sram_block, self->base.base.component_id);
+
+  if (gui_component_is_visible((uint32_t)raw_self) != 0) {
+    dispatch_object_event_and_notify((cls_105b48dc *)raw_self);
+
+    child_ptr = (int *)self->children.begin;
+    if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
       do {
-        iVar3 = *piVar4;
-        iVar2 = (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[13].fn)
-                          (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[13].adj + iVar3);
-        if (iVar2 == 0) {
-          (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[10].fn)
-                    (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[10].adj + iVar3);
+        child_obj = *child_ptr;
+        vtbl_ptr = *(int *)(child_obj + 0xc);
+        {
+          const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+          result = (int)vt[13].fn(vt[13].adj + child_obj);
         }
-        piVar4 = piVar4 + 1;
-      } while ((uint32_t)(piVar4) != param_1->field_0x4c);
+        if (result == 0) {
+          {
+            const vtbl_entry *vt2 = (const vtbl_entry *)vtbl_ptr;
+            vt2[10].fn(vt2[10].adj + child_obj);
+          }
+        }
+        child_ptr = child_ptr + 1;
+      } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
     }
-    iVar2 = *(int *)(*(uint32_t*)(param_1->field_0x60) + 0xc);
-    (((vtbl_entry*)(iVar2))[10].fn)(*(uint32_t*)(param_1->field_0x60) + (int)((vtbl_entry*)(iVar2))[10].adj);
+
+    if (self->focused_item != (GuiComponent **)0) {
+      vtbl_ptr = *(int *)(*(uint32_t *)self->focused_item + 0xc);
+      {
+        const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+        vt[10].fn(*(uint32_t *)self->focused_item + (int)vt[10].adj);
+      }
+    }
   }
-  gui_container_set_children_dirty((cls_105b4dac *)param_1,0);
-  uVar1 = get_or_init_sram_block_10409fec();
-  empty_stub_1040a020((uint32_t)(uVar1), (uint32_t)(param_1->field_0x4));
-  return;
+
+  gui_container_set_children_dirty((cls_105b4dac *)raw_self, 0);
+  sram_block = get_or_init_sram_block_10409fec();
+  empty_stub_1040a020(sram_block, self->base.base.component_id);
 }

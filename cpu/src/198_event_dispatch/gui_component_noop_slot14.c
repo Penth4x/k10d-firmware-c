@@ -8,8 +8,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint32_t gui_component_noop_slot14(uint32_t param_1)
+uint32_t gui_component_noop_slot14(uint32_t val)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)val;
 }

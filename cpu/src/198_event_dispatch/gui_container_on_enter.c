@@ -15,19 +15,24 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_on_enter(cls_105b44b4 *param_1)
-
+void gui_container_on_enter(cls_105b44b4 *raw_self)
 {
-  int iVar1;
-  int *piVar2;
-  
-  gui_container_draw_children(param_1);
-  activate_object_list_items((cls_105b4ad4 *)param_1);
-  piVar2 = (int *)gui_container_find_default_focus((int)(param_1));
-  param_1->field_0x60 = (uintptr_t)(piVar2);
-  if ((piVar2 != (int *)0x0) && (iVar1 = *piVar2, iVar1 != 0)) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[7].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[7].adj + iVar1);
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *focused;
+  int focused_obj;
+  int vtbl_ptr;
+
+  gui_container_draw_children(raw_self);
+  activate_object_list_items((cls_105b4ad4 *)raw_self);
+  focused = (int *)gui_container_find_default_focus((int)raw_self);
+  self->focused_item = (GuiComponent **)focused;
+  if ((focused != (int *)0x0) && (focused_obj = *focused, focused_obj != 0)) {
+    vtbl_ptr = *(int *)(focused_obj + 0xc);
+    {
+      const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+      vt[7].fn(vt[7].adj + focused_obj);
+    }
   }
-  return;
 }

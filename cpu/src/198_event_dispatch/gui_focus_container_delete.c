@@ -10,16 +10,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_focus_container_delete(cls_105b47b4 *param_1,uint param_2)
-
+void gui_focus_container_delete(cls_105b47b4 *raw_self, uint flags)
 {
-  if (param_1 != (cls_105b47b4 *)0x0) {
-    *(uint32_t *)&param_1->field_0xc = (uint32_t)&DAT_105b47b4/*ROM*/;
-    gui_container_delete((cls_105b44b4 *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  GuiContainer *self;
+
+  if (raw_self != (cls_105b47b4 *)0x0) {
+    self = (GuiContainer *)(void *)raw_self;
+    self->base.base.vtable = (const vtbl_entry *)GUI_VTABLE_FOCUS;
+    gui_container_delete((cls_105b44b4 *)raw_self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
-  return;
 }

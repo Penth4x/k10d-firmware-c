@@ -10,26 +10,29 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_delete(cls_105b44b4 *param_1,uint param_2)
-
+void gui_container_delete(cls_105b44b4 *raw_self, uint flags)
 {
-  int *piVar1;
-  
-  if (param_1 != (cls_105b44b4 *)0x0) {
-    param_1->field_0xc = (uintptr_t)(&DAT_105b44b4/*ROM*/);
-    piVar1 = (int *)((uintptr_t)(param_1->field47_0x48));
-    if ((uint32_t)(piVar1) != param_1->field_0x4c) {
+  GuiContainer *self;
+  int *child_ptr;
+
+  if (raw_self != (cls_105b44b4 *)0x0) {
+    self = (GuiContainer *)(void *)raw_self;
+    self->base.base.vtable = (const vtbl_entry *)GUI_VTABLE_CONTAINER;
+
+    child_ptr = (int *)self->children.begin;
+    if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
       do {
-        heap_free((void *)*piVar1);
-        piVar1 = piVar1 + 1;
-      } while ((uint32_t)(piVar1) != param_1->field_0x4c);
+        heap_free((void *)*child_ptr);
+        child_ptr = child_ptr + 1;
+      } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
     }
-    cls_105a5c2c_delete((cls_105a5c2c *)&param_1->field47_0x48,2);
-    cls_105b48dc_delete((cls_105b48dc *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+
+    cls_105a5c2c_delete((cls_105a5c2c *)&self->children, 2);
+    cls_105b48dc_delete((cls_105b48dc *)raw_self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)raw_self);
     }
   }
-  return;
 }

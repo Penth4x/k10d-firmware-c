@@ -10,14 +10,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_focus_container_new(cls_105b47b4 *param_1)
-
+int gui_focus_container_new(cls_105b47b4 *raw_self)
 {
-  if ((param_1 != (cls_105b47b4 *)0x0) ||
-     (param_1 = (cls_105b47b4 *)heap_alloc((void *)0x68), param_1 != (cls_105b47b4 *)0x0)) {
-    gui_container_new((cls_105b44b4 *)param_1);
-    *(uint32_t *)&param_1->field_0xc = (uint32_t)&DAT_105b47b4/*ROM*/;
+  GuiContainer *self;
+
+  if ((raw_self != (cls_105b47b4 *)0x0) ||
+      (raw_self = (cls_105b47b4 *)heap_alloc((void *)0x68), raw_self != (cls_105b47b4 *)0x0)) {
+    gui_container_new((cls_105b44b4 *)raw_self);
+    self = (GuiContainer *)(void *)raw_self;
+    self->base.base.vtable = (const vtbl_entry *)GUI_VTABLE_FOCUS;
   }
-  return (int)param_1;
+  return (int)raw_self;
 }

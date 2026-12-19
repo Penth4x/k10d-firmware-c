@@ -5,41 +5,61 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int * gui_container_find_default_focus(int param_1)
-
+int * gui_container_find_default_focus(int raw_self)
 {
-  uint32_t uVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  
-  uVar1 = (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[17].fn)
-                    (((vtbl_entry*)(*(int *)(param_1 + 0xc)))[17].adj + param_1);
-  iVar2 = invoke_virtual_slot_two_1049467c(param_1,uVar1);
-  piVar3 = *(int **)(param_1 + 0x48);
-  if (piVar3 != *(int **)(param_1 + 0x4c)) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  uint32_t slot17_result;
+  int expected;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+  int call_result;
+
+  {
+    const vtbl_entry *vt = self->base.base.vtable;
+    slot17_result = (uint32_t)vt[17].fn((int)raw_self + (int)vt[17].adj);
+  }
+  expected = invoke_virtual_slot_two_1049467c(raw_self, slot17_result);
+
+  child_ptr = (int *)self->children.begin;
+  if (child_ptr != (int *)self->children.end) {
     do {
-      iVar4 = *(int *)(*piVar3 + 0xc);
-      iVar4 = (((vtbl_entry*)(iVar4))[17].fn)(*piVar3 + (int)((vtbl_entry*)(iVar4))[17].adj);
-      if ((iVar4 == iVar2) &&
-         (iVar4 = *(int *)(*piVar3 + 0xc),
-         iVar4 = (((vtbl_entry*)(iVar4))[13].fn)(*piVar3 + (int)((vtbl_entry*)(iVar4))[13].adj), iVar4 != 0))
-      break;
-      piVar3 = piVar3 + 1;
-    } while (piVar3 != *(int **)(param_1 + 0x4c));
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt2 = (const vtbl_entry *)vtbl_ptr;
+        call_result = (int)vt2[17].fn(child_obj + (int)vt2[17].adj);
+      }
+      if (call_result == expected) {
+        vtbl_ptr = *(int *)(child_obj + 0xc);
+        {
+          const vtbl_entry *vt3 = (const vtbl_entry *)vtbl_ptr;
+          call_result = (int)vt3[13].fn(child_obj + (int)vt3[13].adj);
+        }
+        if (call_result != 0) break;
+      }
+      child_ptr = child_ptr + 1;
+    } while (child_ptr != (int *)self->children.end);
   }
-  if ((piVar3 == *(int **)(param_1 + 0x4c)) &&
-     (piVar3 = *(int **)(param_1 + 0x48), piVar3 != *(int **)(param_1 + 0x4c))) {
+
+  if ((child_ptr == (int *)self->children.end) &&
+      (child_ptr = (int *)self->children.begin, child_ptr != (int *)self->children.end)) {
     do {
-      iVar2 = *(int *)(*piVar3 + 0xc);
-      iVar2 = (((vtbl_entry*)(iVar2))[13].fn)(*piVar3 + (int)((vtbl_entry*)(iVar2))[13].adj);
-      if (iVar2 != 0) break;
-      piVar3 = piVar3 + 1;
-    } while (piVar3 != *(int **)(param_1 + 0x4c));
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt4 = (const vtbl_entry *)vtbl_ptr;
+        call_result = (int)vt4[13].fn(child_obj + (int)vt4[13].adj);
+      }
+      if (call_result != 0) break;
+      child_ptr = child_ptr + 1;
+    } while (child_ptr != (int *)self->children.end);
   }
-  if (piVar3 == *(int **)(param_1 + 0x4c)) {
-    piVar3 = (int *)0x0;
+
+  if (child_ptr == (int *)self->children.end) {
+    return (int *)0x0;
   }
-  return piVar3;
+  return child_ptr;
 }

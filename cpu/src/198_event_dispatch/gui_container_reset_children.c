@@ -13,20 +13,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-void gui_container_reset_children(cls_105b47b4 *param_1)
-
+void gui_container_reset_children(cls_105b47b4 *raw_self)
 {
-  int *piVar1;
-  int iVar2;
-  
-  piVar1 = (int *)((uintptr_t)(param_1->field43_0x48));
-  if ((uint32_t)(piVar1) != param_1->field_0x4c) {
+  GuiContainer *self = (GuiContainer *)(void *)raw_self;
+  int *child_ptr;
+  int child_obj;
+  int vtbl_ptr;
+
+  child_ptr = (int *)self->children.begin;
+  if ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end) {
     do {
-      iVar2 = *(int *)(*piVar1 + 0xc);
-      (((vtbl_entry*)(iVar2))[23].fn)(*piVar1 + (int)((vtbl_entry*)(iVar2))[23].adj);
-      piVar1 = piVar1 + 1;
-    } while ((uint32_t)(piVar1) != param_1->field_0x4c);
+      child_obj = *child_ptr;
+      vtbl_ptr = *(int *)(child_obj + 0xc);
+      {
+        const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+        vt[23].fn(child_obj + (int)vt[23].adj);
+      }
+      child_ptr = child_ptr + 1;
+    } while ((uint32_t)(uintptr_t)child_ptr != (uint32_t)(uintptr_t)self->children.end);
   }
-  return;
 }

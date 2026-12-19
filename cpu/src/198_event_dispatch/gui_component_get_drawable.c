@@ -8,8 +8,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint32_t gui_component_get_drawable(uint32_t *param_1)
+#include "gui_component.h"
 
+uint32_t gui_component_get_drawable(uint32_t *raw_self)
 {
-  return *param_1;
+  GuiComponent *self = (GuiComponent *)(void *)raw_self;
+  return (uint32_t)(uintptr_t)self->drawable;
 }

@@ -14,22 +14,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_component.h"
 
-int gui_container_get_drawable(cls_105b4dac *param_1)
-
+int gui_container_get_drawable(cls_105b4dac *raw_self)
 {
-  int iVar1;
-  int iVar2;
-  int *piVar3;
-  
-  iVar2 = gui_component_get_drawable((uint32_t *)param_1);
-  if (iVar2 == 0) {
-    piVar3 = (int *)gui_container_find_default_focus((uint32_t)(param_1));
-    iVar1 = *piVar3;
-    if (iVar1 != 0) {
-      iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)
-                        (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
+  int result;
+  int focused_ptr;
+  int focused_obj;
+  int vtbl_ptr;
+
+  result = gui_component_get_drawable((uint32_t *)raw_self);
+  if (result == 0) {
+    focused_ptr = (int)(uintptr_t)gui_container_find_default_focus((uint32_t)raw_self);
+    if (focused_ptr != 0) {
+      focused_obj = *(int *)focused_ptr;
+      if (focused_obj != 0) {
+        vtbl_ptr = *(int *)(focused_obj + 0xc);
+        {
+          const vtbl_entry *vt = (const vtbl_entry *)vtbl_ptr;
+          result = (int)vt[18].fn(vt[18].adj + focused_obj);
+        }
+      }
     }
   }
-  return iVar2;
+  return result;
 }
