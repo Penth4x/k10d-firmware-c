@@ -139,4 +139,78 @@ static inline void cpucom_disp_set_listener(int ch, int slot, int *listener)
   *(int **)(ch + 0x48 + slot * 4) = listener;
 }
 
+/* CpucomPollTimeout (cls_105a7df8) typed helpers */
+static inline void *cpucom_timeout_get_timer_obj(int obj)
+{
+  return (void *)(obj + 0x0c);
+}
+
+static inline uint8_t cpucom_timeout_read_expired(int obj)
+{
+  return *(uint8_t *)(obj + 0x28);
+}
+
+static inline void cpucom_timeout_write_expired(int obj, uint8_t v)
+{
+  *(uint8_t *)(obj + 0x28) = v;
+}
+
+static inline uint8_t cpucom_timeout_read_armed(int obj)
+{
+  return *(uint8_t *)(obj + 0x29);
+}
+
+static inline void cpucom_timeout_write_armed(int obj, uint8_t v)
+{
+  *(uint8_t *)(obj + 0x29) = v;
+}
+
+static inline int *cpucom_timeout_get_listener(int obj)
+{
+  return *(int **)(obj + 0x2c);
+}
+
+
+
+/* CpucomIrq15Task (cls_105a7ea0) typed helpers */
+static inline void *cpucom_irq15_get_cb_subobj(int obj)
+{
+  return (void *)(obj + 0x04);
+}
+
+static inline void *cpucom_irq15_get_task_obj(int obj)
+{
+  return (void *)(obj + 0x0c);
+}
+
+static inline int *cpucom_irq15_get_irq_listener(int obj)
+{
+  return (int *)(obj + 0x20);
+}
+
+static inline uint32_t *cpucom_irq15_get_wake_flg(int obj)
+{
+  return (uint32_t *)(obj + 0x28);
+}
+
+static inline void *cpucom_irq15_get_status_ctx(int obj)
+{
+  return *(void **)(obj + 0x30);
+}
+
+static inline int *cpucom_irq15_get_irq_drv(int obj)
+{
+  return *(int **)(obj + 0x34);
+}
+
+static inline void *cpucom_irq15_get_transport(int obj)
+{
+  return *(void **)(obj + 0x38);
+}
+
+static inline uint8_t *cpucom_irq15_get_idle_req(int obj)
+{
+  return (uint8_t *)(obj + 0x3c);
+}
+
 #endif /* CPUCOM_CHANNEL_H */

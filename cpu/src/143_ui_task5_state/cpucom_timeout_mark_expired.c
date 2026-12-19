@@ -4,9 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 void cpucom_timeout_mark_expired(void *param_1)
 
 {
-  *(uint8_t *)((int)param_1 + 0x28) = 1;
+  cpucom_timeout_write_expired((int)(uintptr_t)param_1, 1);
 }

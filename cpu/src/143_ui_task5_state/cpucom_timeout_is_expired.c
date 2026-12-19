@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 uint8_t cpucom_timeout_is_expired(uint8_t *reg_base)
 

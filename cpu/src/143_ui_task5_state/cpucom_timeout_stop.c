@@ -1,27 +1,18 @@
-/* @k10d check_and_clear_object_state @ 0x10466fb4
- * name: model (proposed by the local model from the decompile, confidence 0.60)
- * unit: 143_ui_task5_state (unit names are model-proposed)
- * purpose:
- *   Checks a condition on the object and, if true, calls two helpers to modify its state.
- * summary:
- *   The function calls read_byte_at_offset_0x29 with the input pointer to get a boolean-
- *   like result. If the result is non-zero, it calls check_kernel_object_id_valid with an
- *   offset (param_1 + 0xc) and then calls set_byte_at_offset_0x29 with the original pointer
- *   and 0. The specific roles of the callees are unknown, so the operation is described
- *   mechanically as a conditional state update.
- * @end */
+/* @k10d cpucom_timeout_stop @ 0x10466fb4
+ * CpucomPollTimeout: stop — if armed, release timer + disarm.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 void cpucom_timeout_stop(void *param_1)
 
 {
-  char cVar1;
-  
-  cVar1 = cpucom_timeout_is_armed(param_1);
-  if (cVar1 != '\0') {
-    check_kernel_object_id_valid((int *)((int)param_1 + 0xc));
-    cpucom_timeout_set_armed((uint8_t *)param_1, 0);
+  int o = (int)(uintptr_t)param_1;
+
+  if (cpucom_timeout_read_armed(o) != '\0') {
+    check_kernel_object_id_valid((int *)cpucom_timeout_get_timer_obj(o));
+    cpucom_timeout_write_armed(o, 0);
   }
 }

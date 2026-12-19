@@ -4,9 +4,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel.h"
 
 uint8_t cpucom_timeout_is_armed(void *param_1)
 
 {
-  return *(uint8_t *)((int)param_1 + 0x29);
+  return cpucom_timeout_read_armed((int)(uintptr_t)param_1);
 }

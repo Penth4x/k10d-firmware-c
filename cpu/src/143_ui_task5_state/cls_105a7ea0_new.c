@@ -1,12 +1,7 @@
 /* @k10d cls_105a7ea0_new @ 0x1046701a
- * name: verified (structural evidence: heap_alloc(0x54) when NULL; stores vtable 0x105a7ea0; returns param_1)
- * unit: 143_ui_task5_state (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a7ea0 (vtable 0x105a7ea0, 0x54 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x54) when NULL; stores vtable 0x105a7ea0; returns param_1
- * @end */
+ * CpucomIrq15Task: ctor — heap_alloc(0x54), store vtable, init sub-objects.
+ * VERIFIED: heap_alloc(0x54) when NULL; stores vtable 0x105a7ea0; returns param_1
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
@@ -30,7 +25,7 @@ uint32_t * cls_105a7ea0_new(uint32_t *param_1)
     param_1[0xc] = 0;
     param_1[0xd] = 0;
     param_1[0xe] = 0;
-    cpucom_request_clone((char *)(param_1 + 0xf),0);
+    cpucom_request_clone((char *)(param_1 + 0xf), 0);
   }
   return param_1;
 }
