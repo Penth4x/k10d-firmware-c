@@ -1,4 +1,4 @@
-/* @k10d cls_105b55fc_new @ 0x10498b68
+/* @k10d exif_tag_parser_new @ 0x10498b68
  * name: verified (structural evidence: heap_alloc(0x18) when NULL; stores vtable 0x105b55fc; returns param_1)
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b55fc_new(cls_105b55fc *param_1)
+int exif_tag_parser_new(cls_105b55fc *param_1)
 
 {
   if ((param_1 != (cls_105b55fc *)0x0) ||

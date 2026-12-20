@@ -10424,7 +10424,7 @@
 	.SECTION	FP_105b5550, CONST, LOCATE=0x105b5550
 	.DATA.L	_dispatch_command_by_type_id
 	.SECTION	FP_105b5620, CONST, LOCATE=0x105b5620
-	.DATA.L	_FUN_10498c66
+	.DATA.L	_exif_tag_parser_is_sub_ifd_tag
 	.SECTION	FP_105b563c, CONST, LOCATE=0x105b563c
 	.DATA.L	_jpeg_exif_reader_reset_state
 	.SECTION	FP_105b5644, CONST, LOCATE=0x105b5644

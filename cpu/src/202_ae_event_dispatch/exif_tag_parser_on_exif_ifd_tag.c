@@ -1,4 +1,4 @@
-/* @k10d dispatch_event_by_type_10498d6a @ 0x10498d6a
+/* @k10d exif_tag_parser_on_exif_ifd_tag @ 0x10498d6a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 /* WARNING: Instruction at (ram,0x10498d7a) overlaps instruction at (ram,0x10498d78)
     */
 
-uint32_t dispatch_event_by_type_10498d6a(int param_1,ushort *param_2,int param_3)
+uint32_t exif_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3)
 
 {
   ushort uVar1;

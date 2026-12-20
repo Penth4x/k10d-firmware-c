@@ -6153,11 +6153,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b55fc_delete
+	.DATA.L	_exif_tag_parser_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_ids_10498bfe
+	.DATA.L	_exif_tag_parser_bind_record
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_mode_index_10498c3c
+	.DATA.L	_exif_tag_parser_on_tag
 	.SECTION	VT_105b5628, CONST, LOCATE=0x105b5628
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

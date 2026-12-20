@@ -1,4 +1,4 @@
-/* @k10d dispatch_three_param_handlers @ 0x10498c9c
+/* @k10d exif_tag_parser_on_ifd0_tag @ 0x10498c9c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_three_param_handlers(int param_1,short *param_2)
+uint32_t exif_tag_parser_on_ifd0_tag(int param_1,short *param_2)
 
 {
   short sVar1;

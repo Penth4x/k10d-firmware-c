@@ -1,4 +1,4 @@
-/* @k10d init_object_with_two_ids_10498bfe @ 0x10498bfe
+/* @k10d exif_tag_parser_bind_record @ 0x10498bfe
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "exif_photo_info.h"
 
-bool init_object_with_two_ids_10498bfe(cls_105b55fc *param_1)
+bool exif_tag_parser_bind_record(cls_105b55fc *param_1)
 
 {
   int iVar1;

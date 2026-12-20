@@ -1,4 +1,4 @@
-/* @k10d cls_105b55fc_delete @ 0x10498bb8
+/* @k10d exif_tag_parser_delete @ 0x10498bb8
  * name: verified (structural evidence: stores vtable 0x105b55fc to *this; heap_free(this) under (param_2 & 1))
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b55fc_delete(cls_105b55fc *param_1,uint param_2)
+void exif_tag_parser_delete(cls_105b55fc *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b55fc *)0x0) {

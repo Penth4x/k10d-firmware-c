@@ -193,7 +193,7 @@ ExifFileTask *exif_file_mgr_get_task(ExifFileMgr *self)
  *   Allocates two new objects, links them via a shared pointer, copies three fields from
  *   param_1, and invokes a virtual method on the new object.
  * summary:
- *   The function calls jpeg_exif_reader_new and cls_105b55fc_new to create two instances. It
+ *   The function calls jpeg_exif_reader_new and exif_tag_parser_new to create two instances. It
  *   stores the second instance in both param_1+0x14 and the first instance+0x14,
  *   effectively sharing a child object. It copies three 32-bit values from param_1 (offsets
  *   0x20, 0x24, 0x28) into the first instance (offsets 0x1c, 0x18, 0x20). Finally, it calls
@@ -204,7 +204,7 @@ ExifFileTask *exif_file_mgr_get_task(ExifFileMgr *self)
 void exif_file_mgr_init_jpeg_codec(ExifFileMgr *self)
 {
   uint32_t *codec = (uint32_t *)jpeg_exif_reader_new((JpegExifReader *)(uintptr_t)((cls_105b5628 *)0));
-  void *cfg = (void *)(uintptr_t)cls_105b55fc_new((cls_105b55fc *)0);
+  void *cfg = (void *)(uintptr_t)exif_tag_parser_new((cls_105b55fc *)0);
   const vtbl_entry *vt;
 
   self->jpeg_cfg = cfg;

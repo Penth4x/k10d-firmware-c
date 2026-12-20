@@ -1,4 +1,4 @@
-/* @k10d dispatch_message_by_type_10498d02 @ 0x10498d02
+/* @k10d exif_tag_parser_on_ifd1_tag @ 0x10498d02
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_message_by_type_10498d02(int param_1,short *param_2)
+uint32_t exif_tag_parser_on_ifd1_tag(int param_1,short *param_2)
 
 {
   short sVar1;

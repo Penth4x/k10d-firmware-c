@@ -1,4 +1,4 @@
-/* @k10d query_two_status_flags @ 0x10498efa
+/* @k10d exif_tag_parser_parse_interop_index @ 0x10498efa
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void query_two_status_flags(int param_1,uint32_t param_2)
+void exif_tag_parser_parse_interop_index(int param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
