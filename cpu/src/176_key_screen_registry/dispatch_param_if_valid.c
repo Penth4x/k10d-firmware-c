@@ -3,12 +3,12 @@
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * purpose:
  *   Stores param_4 into param_5, validates it via decode_string_into_buffer and
- *   call_function_and_store_result, then calls sdfs_locked_match_dir_entry if checks
+ *   sdfs_driver_opendir, then calls sdfs_locked_match_dir_entry if checks
  *   pass.
  * summary:
  *   The function writes param_4 to the first element of the param_5 array. It then checks
  *   if the second element is zero and calls decode_string_into_buffer with param_5 and
- *   param_3. If that returns non-zero, it calls call_function_and_store_result with a value
+ *   param_3. If that returns non-zero, it calls sdfs_driver_opendir with a value
  *   from param_1+8, param_2, and param_5+1. If both conditions are met, it calls
  *   sdfs_locked_match_dir_entry with param_1 and param_5, returning its result.
  *   Otherwise, it returns 0.
@@ -29,7 +29,7 @@ dispatch_param_if_valid(int param_1,void *param_2,char *param_3,uint32_t param_4
   uVar3 = 0;
   *param_5 = param_4;
   if (((param_5[1] == 0) && (iVar1 = decode_string_into_buffer(param_5,param_3), iVar1 != 0)) &&
-     (bVar2 = call_function_and_store_result(*(int *)(param_1 + 8),param_2,param_5 + 1), bVar2)) {
+     (bVar2 = sdfs_driver_opendir(*(int *)(param_1 + 8),param_2,param_5 + 1), bVar2)) {
     uVar3 = sdfs_locked_match_dir_entry((SdFsLocked *)(uintptr_t)(param_1), param_5);
   }
   return uVar3;

@@ -7,7 +7,7 @@
  * summary:
  *   The function checks a state flag (bit 8 of offset 0xe) to ensure the session is active.
  *   It attempts to find an existing node via a callback loop; if none is found, it
- *   allocates a 0x3c-byte node using alloc_pool2_block and initializes it. The node is
+ *   allocates a 0x3c-byte node using fatfs_pool_alloc and initializes it. The node is
  *   linked into a doubly-linked list managed by the object at param_1+100. Finally, it
  *   increments a specific 16-bit counter within the node based on the event type (param_2),
  *   which ranges from 1 to 0x1e.
@@ -51,7 +51,7 @@ int allocate_and_link_event_node_105382e4(int param_1,ushort param_2,int *param_
       }
     }
     if (*param_3 == 0) {
-      iVar5 = alloc_pool2_block((void *)0x3c);
+      iVar5 = fatfs_pool_alloc((void *)0x3c);
       *param_3 = iVar5;
       if (*param_3 == 0) {
         return -0xc;

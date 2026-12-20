@@ -156,7 +156,7 @@ int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
           iVar2 = frame_.iStack_4c;
           if (((iVar4 == 0) || (iVar2 = iVar4, iVar4 == -0x1c)) &&
              (frame_.iStack_4c = iVar2, iVar2 = lens_fw_update_step_1053db22((int)(frame_.pvStack_34)), iVar2 == 0)) {
-            call_single_helper_1047f97e((uint32_t)(&frame_.iStack_bc));
+            fatfs_get_rtc_timestamp((uint32_t)(&frame_.iStack_bc));
             frame_.uStack_e2 = (ushort)(frame_.iStack_bc / 2) | (ushort)(frame_.iStack_b8 << 5) |
                         (ushort)(frame_.iStack_b4 << 0xb);
             frame_.uStack_e4 = (frame_.sStack_aa + 1) * 0x20 | frame_.uStack_ae | (frame_.sStack_a6 + -0x50) * 0x200;
@@ -165,7 +165,7 @@ int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
         }
         else {
           frame_.uStack_e8 = param_2;
-          call_single_helper_1047f97e((uint32_t)(&frame_.iStack_98));
+          fatfs_get_rtc_timestamp((uint32_t)(&frame_.iStack_98));
           frame_.uStack_e2 = (ushort)(frame_.iStack_98 / 2) | (ushort)(frame_.iStack_94 << 5) |
                       (ushort)(frame_.iStack_90 << 0xb);
           frame_.uStack_e4 = (frame_.sStack_86 + 1) * 0x20 | frame_.uStack_8a | (frame_.sStack_82 + -0x50) * 0x200;

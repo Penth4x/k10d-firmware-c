@@ -23,7 +23,7 @@ uint32_t find_and_activate_lens_fw_entry(void)
     uVar1 = 0xfffffda7;
   }
   else {
-    store_result_of_helper_call_1047f986(&iStack_10);
+    fatfs_get_tick_count(&iStack_10);
     uVar2 = 0;
     iVar3 = 0;
     do {

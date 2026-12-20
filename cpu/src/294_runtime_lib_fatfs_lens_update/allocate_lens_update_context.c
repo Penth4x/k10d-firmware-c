@@ -6,7 +6,7 @@
  *   process.
  * summary:
  *   The function allocates a 0x14-byte header and a variable-sized payload (size derived
- *   from param_1+0x10) using alloc_pool2_block. It links these blocks, stores the header
+ *   from param_1+0x10) using fatfs_pool_alloc. It links these blocks, stores the header
  *   pointer in param_1+0x6c, and calls clear_lens_fw_update_info to initialize the update
  *   state. Returns 0 on success or -12 (0xfffffff4) on allocation failure.
  * @end */
@@ -23,15 +23,15 @@ uint32_t allocate_lens_update_context(void *param_1)
   int iVar4;
   
   iVar4 = *(int *)((int)param_1 + 0x10) + 8;
-  puVar1 = (uint32_t *)alloc_pool2_block((void *)0x14);
+  puVar1 = (uint32_t *)fatfs_pool_alloc((void *)0x14);
   if (puVar1 == (uint32_t *)0x0) {
     uVar2 = 0xfffffff4;
   }
   else {
-    iVar3 = alloc_pool2_block((void *)(iVar4));
+    iVar3 = fatfs_pool_alloc((void *)(iVar4));
     puVar1[2] = iVar3;
     if (iVar3 == 0) {
-      release_heap_block_1047f9bc(puVar1);
+      fatfs_pool_free(puVar1);
       uVar2 = 0xfffffff4;
     }
     else {

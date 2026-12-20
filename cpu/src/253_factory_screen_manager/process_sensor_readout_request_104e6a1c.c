@@ -114,7 +114,7 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
                           if (iVar1 == -0x1f5) {
                             iVar1 = -0x390;
                           }
-                          release_heap_block_1047f9bc(frame_.pvStack_64);
+                          fatfs_pool_free(frame_.pvStack_64);
                           frame_.pvStack_64 = (void *)0x0;
                           try_primary_then_fallback_loader(pvVar4);
                           decrement_lens_update_step(uVar5,frame_.piStack_90);
@@ -122,14 +122,14 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
                         }
                         iVar1 = dispatch_lens_fw_update_step_1053d2bc((int)pvVar4,frame_.uStack_78,1,&frame_.uStack_1c);
                         if (iVar1 != 0) {
-                          release_heap_block_1047f9bc(frame_.pvStack_64);
+                          fatfs_pool_free(frame_.pvStack_64);
                           frame_.pvStack_64 = (void *)0x0;
                           try_primary_then_fallback_loader(pvVar4);
                           decrement_lens_update_step(uVar5,frame_.piStack_90);
                           return iVar1;
                         }
                         if (frame_.uStack_1c <= *(uint *)((int)pvVar4 + 0x50)) {
-                          release_heap_block_1047f9bc(frame_.pvStack_64);
+                          fatfs_pool_free(frame_.pvStack_64);
                           frame_.pvStack_64 = (void *)0x0;
                           try_primary_then_fallback_loader(pvVar4);
                           decrement_lens_update_step(uVar5,frame_.piStack_90);
@@ -162,7 +162,7 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
                         }
                       }
                       else {
-                        release_heap_block_1047f9bc(frame_.pvStack_64);
+                        fatfs_pool_free(frame_.pvStack_64);
                         frame_.pvStack_64 = (void *)0x0;
                         try_primary_then_fallback_loader(pvVar4);
                         decrement_lens_update_step(uVar5,frame_.piStack_90);

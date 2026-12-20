@@ -43,7 +43,7 @@ int parse_and_link_header_records(void *param_1,char *param_2,int param_3,uint p
       iVar2 = -0x14;
       break;
     }
-    pvVar3 = (void *)alloc_pool2_block((void *)0x18);
+    pvVar3 = (void *)fatfs_pool_alloc((void *)0x18);
     if (pvVar3 == 0) {
       iVar2 = -0xc;
       break;

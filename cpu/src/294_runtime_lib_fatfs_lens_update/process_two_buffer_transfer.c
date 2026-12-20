@@ -197,7 +197,7 @@ LAB_10540b8c:
       frame_.bStack_81 = frame_.bStack_b5;
       frame_.uStack_8c = frame_.uStack_c0;
       frame_.uStack_8a = frame_.uStack_be;
-      call_single_helper_1047f97e((uint32_t)(&frame_.iStack_6c));
+      fatfs_get_rtc_timestamp((uint32_t)(&frame_.iStack_6c));
       frame_.uStack_86 = (ushort)(frame_.iStack_6c / 2) | (ushort)(frame_.iStack_68 << 5) | (ushort)(frame_.iStack_64 << 0xb);
       frame_.uStack_88 = (frame_.sStack_5a + 1) * 0x20 | frame_.uStack_5e | (frame_.sStack_56 + -0x50) * 0x200;
       frame_.uStack_82 = frame_.uStack_b6;

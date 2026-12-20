@@ -38,24 +38,24 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
   }
   *param_2 = uVar5;
   param_2[2] = *(int *)(param_1 + 0xc) * uVar5;
-  uVar1 = alloc_pool2_block((void *)0x14);
+  uVar1 = fatfs_pool_alloc((void *)0x14);
   param_2[9] = uVar1;
   if (uVar1 == 0) {
     iVar2 = -0xc;
   }
   else {
-    uVar1 = alloc_pool2_block((void *)(param_2[2]));
+    uVar1 = fatfs_pool_alloc((void *)(param_2[2]));
     param_2[3] = uVar1;
     if (uVar1 == 0) {
-      release_heap_block_1047f9bc((void *)param_2[9]);
+      fatfs_pool_free((void *)param_2[9]);
       iVar2 = -0xc;
     }
     else {
-      pvVar3 = (void *)alloc_pool2_block((void *)0x50);
+      pvVar3 = (void *)fatfs_pool_alloc((void *)0x50);
       param_2[7] = (uint)pvVar3;
       if (pvVar3 == 0) {
-        release_heap_block_1047f9bc((void *)param_2[9]);
-        release_heap_block_1047f9bc((void *)param_2[3]);
+        fatfs_pool_free((void *)param_2[9]);
+        fatfs_pool_free((void *)param_2[3]);
         iVar2 = -0xc;
       }
       else {
@@ -74,9 +74,9 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
           iVar2 = scan_lens_fw_update_blocks(param_1,(int)param_2);
         }
         else {
-          release_heap_block_1047f9bc(puVar4);
-          release_heap_block_1047f9bc((void *)param_2[3]);
-          release_heap_block_1047f9bc((void *)param_2[7]);
+          fatfs_pool_free(puVar4);
+          fatfs_pool_free((void *)param_2[3]);
+          fatfs_pool_free((void *)param_2[7]);
           if (iVar2 != -6) {
             iVar2 = -0x385;
           }

@@ -6,7 +6,7 @@
  *   nulls that field.
  * summary:
  *   Checks the 4-byte field at offset 4 of param_2. If it is non-zero, it calls
- *   store_result_and_check_zero_10480100 with the value at offset 8 of param_1 as an
+ *   sdfs_driver_closedir with the value at offset 8 of param_1 as an
  *   argument, and then sets the field at offset 4 of param_2 to zero. This pattern is
  *   typical for releasing or invalidating a resource or pointer stored in a structure.
  * @end */
@@ -18,7 +18,7 @@ void clear_pointer_if_set(int param_1,void *param_2)
 
 {
   if (*(int *)((int)param_2 + 4) != 0) {
-    store_result_and_check_zero_10480100(*(uint32_t *)(param_1 + 8), *(uint32_t *)((int)param_2 + 4));
+    sdfs_driver_closedir(*(uint32_t *)(param_1 + 8), *(uint32_t *)((int)param_2 + 4));
     *(uint32_t *)((int)param_2 + 4) = 0;
   }
   return;

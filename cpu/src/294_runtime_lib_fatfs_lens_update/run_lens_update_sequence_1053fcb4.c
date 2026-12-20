@@ -134,7 +134,7 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
                     frame_.uStack_a1 = (uint8_t)param_3;
                     frame_.iStack_b0 = 0;
                     frame_.uStack_b4 = 0;
-                    call_single_helper_1047f97e((uint32_t)&frame_.iStack_58);
+                    fatfs_get_rtc_timestamp((uint32_t)&frame_.iStack_58);
                     frame_.uStack_aa = (ushort)(frame_.iStack_58 / 2) | (ushort)(frame_.iStack_54 << 5) |
                                 (ushort)(frame_.iStack_50 << 0xb);
                     frame_.uStack_ac = (frame_.sStack_46 + 1) * 0x20 | frame_.uStack_4a | (frame_.sStack_42 + -0x50) * 0x200;
@@ -176,7 +176,7 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
                     if (iVar2 == -0x1f5) {
                       iVar2 = -0x390;
                     }
-                    release_heap_block_1047f9bc(frame_.pvStack_60);
+                    fatfs_pool_free(frame_.pvStack_60);
                     frame_.pvStack_60 = (void *)0x0;
                     try_primary_then_fallback_loader(frame_.pvStack_24);
                     decrement_lens_update_step(uVar5,frame_.piStack_8c);
@@ -184,14 +184,14 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
                   }
                   iVar2 = dispatch_lens_fw_update_step_1053d2bc((int)frame_.pvStack_24,frame_.uStack_74,1,&frame_.uStack_20);
                   if (iVar2 != 0) {
-                    release_heap_block_1047f9bc(frame_.pvStack_60);
+                    fatfs_pool_free(frame_.pvStack_60);
                     frame_.pvStack_60 = (void *)0x0;
                     try_primary_then_fallback_loader(frame_.pvStack_24);
                     decrement_lens_update_step(uVar5,frame_.piStack_8c);
                     return iVar2;
                   }
                   if (frame_.uStack_20 <= *(uint *)((int)frame_.pvStack_24 + 0x50)) {
-                    release_heap_block_1047f9bc(frame_.pvStack_60);
+                    fatfs_pool_free(frame_.pvStack_60);
                     frame_.pvStack_60 = (void *)0x0;
                     try_primary_then_fallback_loader(frame_.pvStack_24);
                     decrement_lens_update_step(uVar5,frame_.piStack_8c);
@@ -224,7 +224,7 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
                   }
                 }
                 else {
-                  release_heap_block_1047f9bc(frame_.pvStack_60);
+                  fatfs_pool_free(frame_.pvStack_60);
                   frame_.pvStack_60 = (void *)0x0;
                   try_primary_then_fallback_loader(frame_.pvStack_24);
                   decrement_lens_update_step(uVar5,frame_.piStack_8c);

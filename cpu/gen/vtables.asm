@@ -5392,32 +5392,32 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aaf78_delete
+	.DATA.L	_fat16_bpb_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_derived_object_state
+	.DATA.L	_fat16_bpb_init_defaults
 	.SECTION	VT_105aaf90, CONST, LOCATE=0x105aaf90
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aaf90_delete
+	.DATA.L	_fat32_bpb_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_fields_1047f846
+	.DATA.L	_fat32_bpb_init_defaults
 	.SECTION	VT_105aafd8, CONST, LOCATE=0x105aafd8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aafd8_delete
+	.DATA.L	_sdfs_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_array_buffer
+	.DATA.L	_sdfs_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_check_status_is_zero_1047fade
+	.DATA.L	_sdfs_driver_start
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_helpers_with_offset_arg_1047faf6
+	.DATA.L	_sdfs_driver_shutdown
 	.SECTION	VT_105ab430, CONST, LOCATE=0x105ab430
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab430_delete
+	.DATA.L	_sdfs_iface_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000

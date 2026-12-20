@@ -15,7 +15,7 @@ uint32_t init_lens_fw_buffer(void)
   int iVar2;
   
   if (_DAT_80014980/*SDRAM*/ == 0) {
-    _DAT_80014980/*SDRAM*/ = (void *)alloc_pool2_block((void *)0x100);
+    _DAT_80014980/*SDRAM*/ = (void *)fatfs_pool_alloc((void *)0x100);
     if (_DAT_80014980/*SDRAM*/ == 0) {
       uVar1 = 0xfffffff4;
     }

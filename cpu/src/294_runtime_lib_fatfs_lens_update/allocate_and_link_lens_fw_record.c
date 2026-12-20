@@ -16,7 +16,7 @@ uint32_t allocate_and_link_lens_fw_record(int param_1,int *param_2,uint *param_3
   int iVar3;
   
   iVar3 = *(int *)(param_1 + 100);
-  piVar1 = (int *)alloc_pool2_block((void *)0x3c);
+  piVar1 = (int *)fatfs_pool_alloc((void *)0x3c);
   if (piVar1 == (int *)0x0) {
     uVar2 = 0xfffffff4;
   }

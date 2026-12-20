@@ -51,13 +51,13 @@ uint32_t init_object_with_five_members(void *param_1)
       iVar5 = iVar5 + 4;
     } while (0 < *piVar1);
   }
-  uVar4 = (uint32_t)(cls_105aafd8_new(0));
+  uVar4 = (uint32_t)(sdfs_driver_new(0));
   *(uint32_t *)((int)param_1 + 8) = uVar4;
   iVar5 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   uVar7 = *(uint32_t *)(iVar5 + 4);
   pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
   uVar4 = read_table_entry_field(pvVar2,0xcd);
-  alloc_and_zero_small_struct_10480920(&_cfg_18.uStack_18);
+  sdfs_drive_table_new(&_cfg_18.uStack_18);
   _cfg_18.uStack_18 = *(uint32_t *)((int)param_1 + 4);
   iVar5 = **(int **)((int)param_1 + 8);
   _cfg_18.uStack_14 = uVar7;
@@ -78,6 +78,6 @@ uint32_t init_object_with_five_members(void *param_1)
   piVar1 = (int *)cls_105ab720_new(0);
   *(int **)((int)param_1 + 0x14) = piVar1;
   uVar4 = (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  free_heap_block_if_flagged_10480944(&_cfg_18.uStack_18,2);
+  sdfs_drive_table_delete(&_cfg_18.uStack_18,2);
   return uVar4;
 }

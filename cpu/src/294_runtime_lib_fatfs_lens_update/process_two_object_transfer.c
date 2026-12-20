@@ -169,7 +169,7 @@ joined_r0x10543da6:
     frame_.bStack_7d = frame_.bStack_b1;
     frame_.uStack_88 = frame_.uStack_bc;
     frame_.uStack_86 = frame_.uStack_ba;
-    call_single_helper_1047f97e((uint32_t)(&frame_.iStack_68));
+    fatfs_get_rtc_timestamp((uint32_t)(&frame_.iStack_68));
     frame_.uStack_82 = (ushort)(frame_.iStack_68 / 2) | (ushort)(frame_.iStack_64 << 5) | (ushort)(frame_.iStack_60 << 0xb);
     frame_.uStack_84 = (frame_.sStack_56 + 1) * 0x20 | frame_.uStack_5a | (frame_.sStack_52 + -0x50) * 0x200;
     frame_.uStack_7e = frame_.uStack_b2;

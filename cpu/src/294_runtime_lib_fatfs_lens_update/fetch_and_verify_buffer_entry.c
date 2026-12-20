@@ -5,12 +5,12 @@
  *   Allocates a buffer, iteratively fetches data via a helper, and verifies a computed
  *   value against two target parameters.
  * summary:
- *   Allocates a 0x2a0-byte buffer using alloc_pool2_block. In a loop, it calls
+ *   Allocates a 0x2a0-byte buffer using fatfs_pool_alloc. In a loop, it calls
  *   process_32_byte_record_stream_10539d34 to populate the buffer and reads a 32-bit value
  *   from the buffer (byte-swapped). If this value matches param_3, it updates *param_4 with
  *   a byte-swapped value and calls write_data_block_to_buffer. If it matches param_2 and a
  *   specific flag bit is set, it calls send_two_word_command_pair. The buffer is freed via
- *   release_heap_block_1047f9bc upon exit.
+ *   fatfs_pool_free upon exit.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -34,7 +34,7 @@ int fetch_and_verify_buffer_entry(void *param_1,uint param_2,uint param_3,uint *
   uint32_t auStack_38[1];
   puVar5 = (uint32_t *)auStack_38;
   _cfg_34.uStack_24 = 1;
-  pvVar1 = (void *)alloc_pool2_block((void *)0x2a0);
+  pvVar1 = (void *)fatfs_pool_alloc((void *)0x2a0);
   if (pvVar1 == 0) {
     iVar2 = -0xc;
   }
@@ -74,7 +74,7 @@ int fetch_and_verify_buffer_entry(void *param_1,uint param_2,uint param_3,uint *
       iVar2 = 0;
     }
 LAB_1054274c:
-    release_heap_block_1047f9bc(pvVar1);
+    fatfs_pool_free(pvVar1);
   }
   return iVar2;
 }

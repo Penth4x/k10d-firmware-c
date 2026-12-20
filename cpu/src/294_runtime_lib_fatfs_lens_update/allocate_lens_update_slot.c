@@ -6,7 +6,7 @@
  * summary:
  *   Iterates through a fixed-size array of 0x1c-byte structures pointed to by
  *   _DAT_800149fc. It checks for an existing entry matching a value obtained from
- *   store_result_of_helper_call_1047f986. If no match is found and a free slot (indicated
+ *   fatfs_get_tick_count. If no match is found and a free slot (indicated
  *   by a flag of 0) exists, it initializes the slot via init_lens_update_context_1053e40a.
  *   Returns 0 on success with the slot pointer in param_1, or an error code if the table is
  *   full or invalid.
@@ -31,7 +31,7 @@ int allocate_lens_update_slot(int *param_1)
     iVar1 = -0x259;
   }
   else {
-    store_result_of_helper_call_1047f986(&iStack_18);
+    fatfs_get_tick_count(&iStack_18);
     uVar2 = 0;
     iVar1 = 0;
     do {

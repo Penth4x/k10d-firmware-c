@@ -70,7 +70,7 @@ void sd_file_info_set_name(SdFileInfo *self, char *name)
   int rem;
 
   rem = count_string_bytes(name);
-  rem = clamp_value_to_upper_bound(rem, 0xc);
+  rem = sdfs_clamp_max(rem, 0xc);
   idx = 0;
   if (0 < rem) {
     rem = rem - 3;

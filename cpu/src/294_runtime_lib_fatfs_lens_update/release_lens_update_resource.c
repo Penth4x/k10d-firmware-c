@@ -5,7 +5,7 @@
  *   Frees the object stored at offset 0x70 of the lens firmware update context if it is
  *   non-null.
  * summary:
- *   Checks the pointer at param_1+0x70; if non-zero, calls release_heap_block_1047f9bc on
+ *   Checks the pointer at param_1+0x70; if non-zero, calls fatfs_pool_free on
  *   it and then nulls the field. This is a standard cleanup/teardown step for a resource
  *   held by the lens firmware update module. The specific nature of the resource at 0x70 is
  *   not revealed by the callee name.
@@ -19,7 +19,7 @@ uint32_t release_lens_update_resource(void *ctx)
 {
   void *sub_obj = *(void **)((int)ctx + 0x70);
   if (sub_obj != 0) {
-    release_heap_block_1047f9bc(sub_obj);
+    fatfs_pool_free(sub_obj);
     *(uint32_t *)((int)ctx + 0x70) = 0;
   }
   return 0;

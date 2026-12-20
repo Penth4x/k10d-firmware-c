@@ -25,7 +25,7 @@ int read_data_into_buffer(int param_1,int param_2)
   } frame_;
   frame_.iStack_20 = 0;
   *(uint32_t *)(param_2 + 0x28) = 0;
-  uVar1 = alloc_pool2_block((void *)0x40);
+  uVar1 = fatfs_pool_alloc((void *)0x40);
   *(uint32_t *)(param_2 + 0x2c) = uVar1;
   if (*(int *)(param_2 + 0x2c) == 0) {
     uVar2 = unsigned_divide(*(int *)(param_2 + 0x10) - 1,*(uint *)(param_1 + 0x10));
@@ -43,7 +43,7 @@ int read_data_into_buffer(int param_1,int param_2)
     while (uVar2 != 0) {
       frame_.iStack_1c = dispatch_lens_fw_update(param_1,uVar2,&frame_.uStack_2c);
       if (frame_.iStack_1c != 0) {
-        release_heap_block_1047f9bc(*(void **)(param_2 + 0x2c));
+        fatfs_pool_free(*(void **)(param_2 + 0x2c));
         *(uint32_t *)(param_2 + 0x2c) = 0;
         return frame_.iStack_1c;
       }

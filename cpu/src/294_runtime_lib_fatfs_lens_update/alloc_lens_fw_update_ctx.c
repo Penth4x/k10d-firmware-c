@@ -5,7 +5,7 @@
  *   Allocates and zero-initializes a 28-byte context structure for lens firmware update
  *   operations.
  * summary:
- *   Calls alloc_pool2_block to allocate 0x1c (28) bytes of memory. If successful, it zeroes
+ *   Calls fatfs_pool_alloc to allocate 0x1c (28) bytes of memory. If successful, it zeroes
  *   the entire structure and stores the pointer at offset 100 of the object passed in
  *   param_1. Returns 0 on success or -12 (0xfffffff4) on allocation failure. The module
  *   context indicates this is part of the lens firmware update subsystem.
@@ -20,7 +20,7 @@ uint32_t alloc_lens_fw_update_ctx(void *param_1)
   uint32_t *puVar1;
   uint32_t uVar2;
   
-  puVar1 = (uint32_t *)alloc_pool2_block((void *)0x1c);
+  puVar1 = (uint32_t *)fatfs_pool_alloc((void *)0x1c);
   if (puVar1 == (uint32_t *)0x0) {
     uVar2 = 0xfffffff4;
   }

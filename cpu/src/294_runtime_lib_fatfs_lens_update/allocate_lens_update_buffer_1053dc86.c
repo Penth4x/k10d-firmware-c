@@ -5,7 +5,7 @@
  *   Allocates a 0x204-byte buffer for lens firmware update and stores the pointer in the
  *   context structure.
  * summary:
- *   Calls alloc_pool2_block to allocate 0x204 bytes. On success, initializes the first word
+ *   Calls fatfs_pool_alloc to allocate 0x204 bytes. On success, initializes the first word
  *   of the buffer to 0x100 and stores the pointer at offset 0x70 of the context object
  *   passed in param_1. Returns 0 on success or -12 (0xfffffff4) on allocation failure. The
  *   module context indicates this is part of the lens firmware update process.
@@ -20,7 +20,7 @@ uint32_t allocate_lens_update_buffer_1053dc86(void *ctx)
   uint32_t *lens_buf;
   uint32_t status;
 
-  lens_buf = (uint32_t *)alloc_pool2_block((void *)0x204);
+  lens_buf = (uint32_t *)fatfs_pool_alloc((void *)0x204);
   if (lens_buf == (uint32_t *)0x0) {
     status = 0xfffffff4;
   }

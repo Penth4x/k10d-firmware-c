@@ -19,7 +19,7 @@ uint32_t free_lens_update_lists(void *param_1)
       puVar1 = *(void **)((int)pvVar3 + 8);
       while (puVar1 != 0) {
         pvVar2 = (void *)*puVar1;
-        release_heap_block_1047f9bc(puVar1);
+        fatfs_pool_free(puVar1);
         puVar1 = pvVar2;
       }
     }
@@ -31,7 +31,7 @@ uint32_t free_lens_update_lists(void *param_1)
         puVar1 = pvVar2;
       }
     }
-    release_heap_block_1047f9bc(pvVar3);
+    fatfs_pool_free(pvVar3);
     *(uint32_t *)((int)param_1 + 100) = 0;
   }
   return 0;

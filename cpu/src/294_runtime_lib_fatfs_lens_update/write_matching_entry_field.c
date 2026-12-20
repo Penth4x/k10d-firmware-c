@@ -5,11 +5,11 @@
  *   Allocates a buffer, iterates entries via a helper, and writes byte-swapped values into
  *   the entry whose 32-bit field matches a target.
  * summary:
- *   Allocates a 0x2a0-byte buffer via alloc_pool2_block. It loops over entries (stride
+ *   Allocates a 0x2a0-byte buffer via fatfs_pool_alloc. It loops over entries (stride
  *   0x20) using process_32_byte_record_stream_10539d34 to fetch/advance state. When the
  *   32-bit value composed from offsets 0x14 and 0x1a equals param_3, it stores byte-swapped
  *   halves of param_4 into those offsets and calls write_data_block_to_buffer to commit.
- *   The buffer is freed via release_heap_block_1047f9bc on exit. No firmware-specific
+ *   The buffer is freed via fatfs_pool_free on exit. No firmware-specific
  *   strings or verified names appear in this function itself.
  * @end */
 #include "frv_intrinsics.h"
@@ -34,7 +34,7 @@ int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param
   int iStack_c;
   
   puVar4 = (uint32_t *)auStack_3c;
-  pvVar1 = (void *)alloc_pool2_block((void *)0x2a0);
+  pvVar1 = (void *)fatfs_pool_alloc((void *)0x2a0);
   if (pvVar1 == 0) {
     iVar2 = -0xc;
   }
@@ -67,7 +67,7 @@ int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param
       iVar2 = 0;
     }
 LAB_1054283c:
-    release_heap_block_1047f9bc(pvVar1);
+    fatfs_pool_free(pvVar1);
   }
   return iVar2;
 }

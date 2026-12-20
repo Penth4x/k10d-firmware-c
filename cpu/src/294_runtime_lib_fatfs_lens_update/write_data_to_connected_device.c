@@ -318,7 +318,7 @@ LAB_10542112:
       frame_.piStack_54[4] = frame_.uStack_70;
       frame_.piStack_54[6] = frame_.uStack_a8;
     }
-    call_single_helper_1047f97e((uint32_t)&frame_.iStack_a0);
+    fatfs_get_rtc_timestamp((uint32_t)&frame_.iStack_a0);
     *(ushort *)((int)frame_.piStack_54 + 0xe) =
          (ushort)(frame_.iStack_a0 / 2) | (ushort)(frame_.iStack_9c << 5) | (ushort)(frame_.iStack_98 << 0xb);
     *(ushort *)(frame_.piStack_54 + 3) = (frame_.sStack_8e + 1) * 0x20 | frame_.uStack_92 | (frame_.sStack_8a + -0x50) * 0x200;

@@ -6,7 +6,7 @@
  *   preconditions.
  * summary:
  *   The function first calls init_lens_fw_buffer and allocate_lens_fw_update_buffer,
- *   proceeding only if both return 0. It then allocates 0x1000 bytes via alloc_pool2_block,
+ *   proceeding only if both return 0. It then allocates 0x1000 bytes via fatfs_pool_alloc,
  *   storing the pointer in _DAT_8005b2b0. If allocation fails, it returns -0xc; otherwise,
  *   it calls fill_byte_array to initialize the buffer (likely zeroing it) and returns 0.
  *   This is part of the lens firmware update module.
@@ -24,7 +24,7 @@ int allocate_lens_fw_buffer_10541184(void)
   
   iVar1 = init_lens_fw_buffer();
   if ((iVar1 == 0) && (iVar1 = allocate_lens_fw_update_buffer(), iVar1 == 0)) {
-    _DAT_8005b2b0/*SDRAM*/ = (void *)alloc_pool2_block((void *)0x1000);
+    _DAT_8005b2b0/*SDRAM*/ = (void *)fatfs_pool_alloc((void *)0x1000);
     if (_DAT_8005b2b0/*SDRAM*/ == 0) {
       iVar1 = -0xc;
     }

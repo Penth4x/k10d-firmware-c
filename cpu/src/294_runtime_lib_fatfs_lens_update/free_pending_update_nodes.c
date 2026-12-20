@@ -8,7 +8,7 @@
  *   The function takes a pointer to a context object, accesses two linked-list headers at
  *   offsets 0x64 and 0x18, and iterates through each list. For every node, it performs
  *   standard doubly-linked list removal (updating head/tail/prev/next pointers) and calls a
- *   deallocation routine (release_heap_block_1047f9bc or
+ *   deallocation routine (fatfs_pool_free or
  *   release_lens_update_context_1053905e). This is a cleanup routine for the lens firmware
  *   update module.
  * @end */
@@ -41,7 +41,7 @@ void free_pending_update_nodes(void *param_1)
       if ((int *)piVar2[1] != (int *)0x0) {
         *(int *)piVar2[1] = *piVar2;
       }
-      release_heap_block_1047f9bc(piVar2);
+      fatfs_pool_free(piVar2);
     }
   }
   piVar1 = (int *)piVar3[6];

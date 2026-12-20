@@ -206,7 +206,7 @@ int decrement_lens_update_step(uint16_t param_1,int *param_2)
     if ((int *)param_2[1] != (int *)0x0) {
       *(int *)param_2[1] = *param_2;
     }
-    release_heap_block_1047f9bc(param_2);
+    fatfs_pool_free(param_2);
     iVar1 = 0;
   }
   return iVar1;

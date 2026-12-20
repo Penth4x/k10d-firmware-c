@@ -7,7 +7,7 @@
  * summary:
  *   Checks if the global pointer _DAT_80014980 is non-null. If so, it loops through 0x100
  *   bytes in 0x80-byte steps, calling init_lens_update_context_10537c34 on any byte equal
- *   to 0x01. Finally, it calls release_heap_block_1047f9bc with the buffer pointer and
+ *   to 0x01. Finally, it calls fatfs_pool_free with the buffer pointer and
  *   nulls the global. The specific role of the buffer and the callees is not determinable
  *   from the provided pseudocode and unverified callee names.
  * @end */
@@ -30,7 +30,7 @@ void release_0x100_byte_buffer(void)
       }
       iVar1 = iVar1 + 0x80;
     } while (iVar1 < 0x100);
-    release_heap_block_1047f9bc(_DAT_80014980/*SDRAM*/);
+    fatfs_pool_free(_DAT_80014980/*SDRAM*/);
     _DAT_80014980/*SDRAM*/ = (void *)0x0;
   }
   return;

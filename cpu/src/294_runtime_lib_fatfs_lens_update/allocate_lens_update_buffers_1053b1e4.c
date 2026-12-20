@@ -40,24 +40,24 @@ uint32_t allocate_lens_update_buffers_1053b1e4(int param_1,uint *param_2)
   *param_2 = uVar2;
   param_2[2] = uVar7 * uVar2;
   param_2[1] = uVar2;
-  uVar1 = alloc_pool2_block((void *)(uVar2 * 0x14));
+  uVar1 = fatfs_pool_alloc((void *)(uVar2 * 0x14));
   param_2[9] = uVar1;
   if (param_2[9] == 0) {
     uVar3 = 0xfffffff4;
   }
   else {
-    uVar1 = alloc_pool2_block((void *)(param_2[2]));
+    uVar1 = fatfs_pool_alloc((void *)(param_2[2]));
     param_2[3] = uVar1;
     if (param_2[3] == 0) {
-      release_heap_block_1047f9bc((void *)param_2[9]);
+      fatfs_pool_free((void *)param_2[9]);
       uVar3 = 0xfffffff4;
     }
     else {
-      uVar1 = alloc_pool2_block((void *)0x50);
+      uVar1 = fatfs_pool_alloc((void *)0x50);
       param_2[7] = uVar1;
       if (param_2[7] == 0) {
-        release_heap_block_1047f9bc((void *)param_2[9]);
-        release_heap_block_1047f9bc((void *)param_2[3]);
+        fatfs_pool_free((void *)param_2[9]);
+        fatfs_pool_free((void *)param_2[3]);
         uVar3 = 0xfffffff4;
       }
       else {

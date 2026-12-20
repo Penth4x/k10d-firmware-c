@@ -5,7 +5,7 @@
  *   conditional secondary handler.
  * summary:
  *   The function clears a field at offset 0x78 in param_1 and saves/clears fields at
- *   offsets 0xc and 0x10 in param_2. It calls call_single_helper_1047f97e to populate a
+ *   offsets 0xc and 0x10 in param_2. It calls fatfs_get_rtc_timestamp to populate a
  *   local stack buffer, then packs these values into 16-bit fields at offsets 0x14, 0x16,
  *   and 0x1c in param_2. It then calls process_buffered_data_block with both parameters; if
  *   that returns 0 and the saved value from param_2+0xc is non-zero, it calls
@@ -27,7 +27,7 @@ int init_param_struct_and_dispatch_1054019a(int param_1,void *param_2)
   iVar2 = *(int *)((int)param_2 + 0xc);
   *(uint32_t *)((int)param_2 + 0x10) = 0;
   *(uint32_t *)((int)param_2 + 0xc) = 0;
-  call_single_helper_1047f97e((uint32_t)tm_buf);
+  fatfs_get_rtc_timestamp((uint32_t)tm_buf);
   *(ushort *)((int)param_2 + 0x16) =
        (ushort)(tm_buf[0] / 2) | (ushort)(tm_buf[1] << 5) | (ushort)(tm_buf[2] << 0xb);
   *(ushort *)((int)param_2 + 0x14) =

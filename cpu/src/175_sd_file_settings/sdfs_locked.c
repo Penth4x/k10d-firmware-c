@@ -21,7 +21,7 @@ SdFsLocked *sdfs_locked_new(SdFsLocked *self)
   if ((self != NULL) ||
       (self = (SdFsLocked *)heap_alloc((void *)sizeof(SdFsLocked)), self != NULL)) {
     cls_1059e4e0_new((uint32_t *)self);
-    cls_105ab430_new((cls_105ab430 *)&self->fs_vtable);
+    sdfs_iface_new((cls_105ab430 *)&self->fs_vtable);
     self->vtable = 0x105ab47c/*ROM*/;
     self->fs_vtable = 0x105ab4cc/*ROM*/;
     self->fs_driver = NULL;
@@ -45,7 +45,7 @@ void sdfs_locked_delete(SdFsLocked *self, uint flags)
     self->vtable = 0x105ab47c/*ROM*/;
     self->fs_vtable = 0x105ab4cc/*ROM*/;
     cls_105a2be0_delete(self->mutex, 2);
-    cls_105ab430_delete(&self->fs_vtable, 0);
+    sdfs_iface_delete(&self->fs_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -104,9 +104,9 @@ uint32_t sdfs_locked_stub_noop(uint32_t param_1)
  *   the helper's result.
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer at offset 0xc of param_1,
- *   then invokes allocate_buffer_or_store_error with the value at offset 8 of param_1,
+ *   then invokes sdfs_driver_open with the value at offset 8 of param_1,
  *   param_2, param_3, and param_4. It then calls check_kernel_call_success_10459d88 on the
- *   same pointer at offset 0xc and returns the result from allocate_buffer_or_store_error.
+ *   same pointer at offset 0xc and returns the result from sdfs_driver_open.
  *   The pattern suggests a critical section or mutex lock/unlock around the core operation.
  * @end */
 uint32_t sdfs_locked_open(SdFsLocked *self,uint32_t param_2,uint32_t param_3,int *param_4)
@@ -115,7 +115,7 @@ uint32_t sdfs_locked_open(SdFsLocked *self,uint32_t param_2,uint32_t param_3,int
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = allocate_buffer_or_store_error((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3,param_4);
+  uVar1 = sdfs_driver_open((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3,param_4);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -128,7 +128,7 @@ uint32_t sdfs_locked_open(SdFsLocked *self,uint32_t param_2,uint32_t param_3,int
  *   calls.
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer at param_1+0xc, then calls
- *   store_result_and_check_zero_1047fbda with the value at param_1+8 and param_2, and
+ *   sdfs_driver_close with the value at param_1+8 and param_2, and
  *   finally calls check_kernel_call_success_10459d88 on the pointer at param_1+0xc. It
  *   returns the result of the middle call. The pattern suggests a lock/unlock or begin/end
  *   pair around a core operation, but the specific roles of the callees are unknown.
@@ -139,7 +139,7 @@ uint32_t sdfs_locked_close(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_result_and_check_zero_1047fbda((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_close((uint32_t)(uintptr_t)self->fs_driver,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -153,10 +153,10 @@ uint32_t sdfs_locked_close(SdFsLocked *self,uint32_t param_2)
  * summary:
  *   The function calls call_kernel_with_short_id on a pointer derived from param_1 + 0xc,
  *   likely acquiring a lock or entering a critical section. It then reads an integer from
- *   param_1 + 8 and calls call_helper_and_store_result_1047fbfe with that value, param_2,
+ *   param_1 + 8 and calls sdfs_driver_read with that value, param_2,
  *   param_3, the constant 1, and param_4. Finally, it calls
  *   check_kernel_call_success_10459d88 on the same pointer, likely releasing the lock, and
- *   returns the boolean result from call_helper_and_store_result_1047fbfe. The pattern
+ *   returns the boolean result from sdfs_driver_read. The pattern
  *   strongly suggests a synchronized call to an underlying operation.
  * @end */
 bool sdfs_locked_read(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
@@ -171,7 +171,7 @@ bool sdfs_locked_read(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uint32_
   call_kernel_with_short_id(self->mutex);
   iVar1 = (int)(uintptr_t)self->fs_driver;
   *piVar3 = param_4;
-  bVar2 = call_helper_and_store_result_1047fbfe(iVar1,param_2,param_3,1,*piVar3);
+  bVar2 = sdfs_driver_read(iVar1,param_2,param_3,1,*piVar3);
   check_kernel_call_success_10459d88(self->mutex);
   return bVar2;
 }
@@ -185,10 +185,10 @@ bool sdfs_locked_read(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uint32_
  * summary:
  *   The function calls call_kernel_with_short_id on a pointer derived from param_1 + 0xc,
  *   likely acquiring a mutex or disabling interrupts. It then reads a function pointer from
- *   param_1 + 8 and calls store_result_and_check_zero_1047fc38 with that pointer and the
+ *   param_1 + 8 and calls sdfs_driver_write with that pointer and the
  *   remaining arguments (param_2, param_3, param_4). Finally, it calls
  *   check_kernel_call_success_10459d88 on the same pointer, likely releasing the lock, and
- *   returns the value from store_result_and_check_zero_1047fc38. The pattern suggests a
+ *   returns the value from sdfs_driver_write. The pattern suggests a
  *   thread-safe or interrupt-safe invocation of a callback stored in a structure.
  * @end */
 uint32_t sdfs_locked_write(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
@@ -197,7 +197,7 @@ uint32_t sdfs_locked_write(SdFsLocked *self,uint32_t param_2,uint32_t param_3,ui
   uint32_t uVar1;
   call_kernel_with_short_id(self->mutex);
   uVar1 = (uint32_t)(uintptr_t)self->fs_driver;
-  uVar1 = store_result_and_check_zero_1047fc38(uVar1,param_2,param_3,param_4);
+  uVar1 = sdfs_driver_write(uVar1,param_2,param_3,param_4);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -211,10 +211,10 @@ uint32_t sdfs_locked_write(SdFsLocked *self,uint32_t param_2,uint32_t param_3,ui
  * summary:
  *   The function calls call_kernel_with_short_id on a pointer derived from param_1 + 0xc,
  *   likely acquiring a mutex or disabling interrupts. It then calls
- *   store_result_and_check_zero_1047fc6e, passing the value at param_1 + 8 as the first
+ *   sdfs_driver_seek, passing the value at param_1 + 8 as the first
  *   argument along with param_2, param_3, and param_4. Finally, it calls
  *   check_kernel_call_success_10459d88 on the same pointer, likely releasing the lock, and
- *   returns the value from store_result_and_check_zero_1047fc6e. The pattern strongly
+ *   returns the value from sdfs_driver_seek. The pattern strongly
  *   suggests a critical section wrapper around an operation on an object pointed to by
  *   param_1.
  * @end */
@@ -224,7 +224,7 @@ uint32_t sdfs_locked_seek(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uin
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_result_and_check_zero_1047fc6e((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3,param_4);
+  uVar1 = sdfs_driver_seek((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3,param_4);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -237,10 +237,10 @@ uint32_t sdfs_locked_seek(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uin
  *   unlocks.
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer at param_1+0xc, likely
- *   acquiring a lock or setting a state. It then calls store_result_and_check_zero_1047fca6
+ *   acquiring a lock or setting a state. It then calls sdfs_driver_remove
  *   with the value at param_1+8 and param_2, capturing the return value. Finally, it calls
  *   check_kernel_call_success_10459d88 on param_1+0xc, likely releasing the lock or
- *   resetting the state, and returns the result from store_result_and_check_zero_1047fca6.
+ *   resetting the state, and returns the result from sdfs_driver_remove.
  *   The pattern suggests a critical section wrapper around a specific operation.
  * @end */
 uint32_t sdfs_locked_remove(SdFsLocked *self,void *param_2)
@@ -249,7 +249,7 @@ uint32_t sdfs_locked_remove(SdFsLocked *self,void *param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_result_and_check_zero_1047fca6((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_remove((uint32_t)(uintptr_t)self->fs_driver,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -263,10 +263,10 @@ uint32_t sdfs_locked_remove(SdFsLocked *self,void *param_2)
  * summary:
  *   The function takes a pointer to a structure (param_1) and a value (param_2). It calls
  *   call_kernel_with_short_id on the field at offset 0xc, which likely acquires a mutex or
- *   lock. It then calls check_allocation_result, passing the field at offset 8 and param_2,
+ *   lock. It then calls sdfs_driver_mkdir, passing the field at offset 8 and param_2,
  *   and stores the return value. Finally, it calls check_kernel_call_success_10459d88 on
  *   the field at offset 0xc, likely releasing the lock, and returns the result from
- *   check_allocation_result. The pattern strongly suggests a critical section wrapper
+ *   sdfs_driver_mkdir. The pattern strongly suggests a critical section wrapper
  *   around a specific operation.
  * @end */
 uint32_t sdfs_locked_mkdir(SdFsLocked *self,uint32_t param_2)
@@ -275,7 +275,7 @@ uint32_t sdfs_locked_mkdir(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = check_allocation_result((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_mkdir((uint32_t)(uintptr_t)self->fs_driver,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -288,11 +288,11 @@ uint32_t sdfs_locked_mkdir(SdFsLocked *self,uint32_t param_2)
  *   field.
  * summary:
  *   The function acquires a lock by calling call_kernel_with_short_id on the pointer at
- *   offset 0xc of param_1. It then calls store_result_and_check_zero_1047fcfa, passing the
+ *   offset 0xc of param_1. It then calls sdfs_driver_rmdir, passing the
  *   value at offset 8 of param_1 and param_2. Finally, it releases the lock by calling
  *   check_kernel_call_success_10459d88 on the same pointer at offset 0xc and returns the
  *   result of the handler call. The pattern suggests a critical section protecting the
- *   execution of store_result_and_check_zero_1047fcfa.
+ *   execution of sdfs_driver_rmdir.
  * @end */
 uint32_t sdfs_locked_rmdir(SdFsLocked *self,uint32_t param_2)
 
@@ -300,7 +300,7 @@ uint32_t sdfs_locked_rmdir(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_result_and_check_zero_1047fcfa((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_rmdir((uint32_t)(uintptr_t)self->fs_driver,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -318,7 +318,7 @@ int sdfs_locked_get_attr(SdFsLocked *self,void *param_2,uint8_t *param_3)
   
   call_kernel_with_short_id(self->mutex);
   uStack_c = 0;
-  bVar2 = store_result_and_flag((int)(uintptr_t)self->fs_driver,param_2,&uStack_c);
+  bVar2 = sdfs_driver_get_attr((int)(uintptr_t)self->fs_driver,param_2,&uStack_c);
   if (bVar2 == 0) {
     uVar1 = 0;
   }
@@ -337,7 +337,7 @@ int sdfs_locked_get_attr(SdFsLocked *self,void *param_2,uint8_t *param_3)
  *   Invokes a target function while holding a lock acquired from an object field.
  * summary:
  *   Acquires a synchronization primitive via call_kernel_with_short_id on the field at
- *   offset 0xc of param_1. Calls store_result_and_check_zero_1047fd7c with the value at
+ *   offset 0xc of param_1. Calls sdfs_driver_set_attr with the value at
  *   offset 8 of param_1, param_2, and param_3. Releases the lock via
  *   check_kernel_call_success_10459d88 and returns the result of the inner call.
  * @end */
@@ -347,7 +347,7 @@ uint32_t sdfs_locked_set_attr(SdFsLocked *self,void *param_2,uint32_t param_3)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_result_and_check_zero_1047fd7c((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
+  uVar1 = sdfs_driver_set_attr((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -359,9 +359,9 @@ uint32_t sdfs_locked_set_attr(SdFsLocked *self,void *param_2,uint32_t param_3)
  *   Invokes a handler function while bracketing it with two calls on a field at offset 0xc.
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer at param_1+0xc, then calls
- *   store_result_and_check_zero_1047fd1e with the value at param_1+8 plus param_2 and
+ *   sdfs_driver_rename with the value at param_1+8 plus param_2 and
  *   param_3, and finally calls check_kernel_call_success_10459d88 on the same pointer at
- *   param_1+0xc. The return value of store_result_and_check_zero_1047fd1e is returned. The
+ *   param_1+0xc. The return value of sdfs_driver_rename is returned. The
  *   paired calls on the same field suggest a lock/unlock or begin/end pattern around the
  *   handler invocation, but the specific subsystem is not determinable from the available
  *   information.
@@ -372,7 +372,7 @@ uint32_t sdfs_locked_rename(SdFsLocked *self,uint32_t param_2,uint32_t param_3)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_result_and_check_zero_1047fd1e((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
+  uVar1 = sdfs_driver_rename((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -384,7 +384,7 @@ uint32_t sdfs_locked_rename(SdFsLocked *self,uint32_t param_2,uint32_t param_3)
  *   Calls a handler function while holding a lock acquired via a paired lock/unlock helper.
  * summary:
  *   The function acquires a lock by calling call_kernel_with_short_id on a pointer derived
- *   from param_1+0xc. It then calls store_result_and_check_zero_1047fe0e with the value at
+ *   from param_1+0xc. It then calls sdfs_driver_copy with the value at
  *   param_1+8 and the other two parameters, capturing the boolean return value. Finally, it
  *   releases the lock by calling check_kernel_call_success_10459d88 on the same pointer and
  *   returns the handler's result. The specific subsystem is not identifiable from the
@@ -396,7 +396,7 @@ bool sdfs_locked_copy(SdFsLocked *self,void *param_2,void *param_3)
   bool bVar1;
   
   call_kernel_with_short_id(self->mutex);
-  bVar1 = store_result_and_check_zero_1047fe0e((int)(uintptr_t)self->fs_driver,param_2,param_3);
+  bVar1 = sdfs_driver_copy((int)(uintptr_t)self->fs_driver,param_2,param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return bVar1;
 }
@@ -408,10 +408,10 @@ bool sdfs_locked_copy(SdFsLocked *self,void *param_2,void *param_3)
  *   Invokes a target function between two lock/unlock calls on a field at offset 0xc.
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer at param_1+0xc, then calls
- *   run_four_step_sequence with the value at param_1+8 and the two string parameters. It
+ *   sdfs_driver_move with the value at param_1+8 and the two string parameters. It
  *   then calls check_kernel_call_success_10459d88 on the same pointer at param_1+0xc and
  *   returns the result of the middle call. The pattern suggests a critical section or mutex
- *   protection around the call to run_four_step_sequence.
+ *   protection around the call to sdfs_driver_move.
  * @end */
 int sdfs_locked_move(SdFsLocked *self,char *param_2,char *param_3)
 
@@ -419,7 +419,7 @@ int sdfs_locked_move(SdFsLocked *self,char *param_2,char *param_3)
   int iVar1;
   
   call_kernel_with_short_id(self->mutex);
-  iVar1 = run_four_step_sequence((int)(uintptr_t)self->fs_driver,param_2,param_3);
+  iVar1 = sdfs_driver_move((int)(uintptr_t)self->fs_driver,param_2,param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return iVar1;
 }
@@ -434,7 +434,7 @@ uint sdfs_locked_stat(SdFsLocked *self,void *param_2,void *param_3)
   bool bVar1;
   
   call_kernel_with_short_id(self->mutex);
-  bVar1 = copy_rodata_and_dispatch((int)(uintptr_t)self->fs_driver,param_2,param_3);
+  bVar1 = sdfs_driver_stat((int)(uintptr_t)self->fs_driver,param_2,param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return (uint)bVar1;
 }
@@ -448,10 +448,10 @@ uint sdfs_locked_stat(SdFsLocked *self,void *param_2,void *param_3)
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer at offset 0xc of param_1,
  *   likely acquiring a mutex or disabling interrupts. It then calls
- *   process_event_and_update_state_1047fef6 with the value at offset 8 of param_1, param_2,
+ *   sdfs_driver_fstat with the value at offset 8 of param_1, param_2,
  *   and param_3. Finally, it calls check_kernel_call_success_10459d88 on the same pointer
  *   at offset 0xc, likely releasing the lock, and returns the result from
- *   process_event_and_update_state_1047fef6. The pattern strongly suggests a critical
+ *   sdfs_driver_fstat. The pattern strongly suggests a critical
  *   section wrapper around a specific operation.
  * @end */
 uint32_t sdfs_locked_fstat(SdFsLocked *self,uint32_t param_2,void *param_3)
@@ -460,7 +460,7 @@ uint32_t sdfs_locked_fstat(SdFsLocked *self,uint32_t param_2,void *param_3)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = process_event_and_update_state_1047fef6((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
+  uVar1 = sdfs_driver_fstat((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -474,11 +474,11 @@ uint32_t sdfs_locked_fstat(SdFsLocked *self,uint32_t param_2,void *param_3)
  * summary:
  *   The function initializes a local struct with three zeroed fields. It calls
  *   call_kernel_with_short_id on a pointer derived from param_1 (likely a lock acquire),
- *   then calls store_result_and_decrement_counter passing a value from param_1+8, param_2,
+ *   then calls sdfs_driver_get_free_space passing a value from param_1+8, param_2,
  *   and pointers to the local struct fields. It then calls
  *   check_kernel_call_success_10459d88 (likely a lock release) and copies the three local
  *   fields into the memory pointed to by param_3. The return value is the boolean result
- *   from store_result_and_decrement_counter.
+ *   from sdfs_driver_get_free_space.
  * @end */
 bool sdfs_locked_get_free_space(SdFsLocked *self,uint32_t param_2,uint32_t *param_3)
 
@@ -499,7 +499,7 @@ bool sdfs_locked_get_free_space(SdFsLocked *self,uint32_t param_2,uint32_t *para
   call_kernel_with_short_id(self->mutex);
   iVar1 = (int)(uintptr_t)self->fs_driver;
   *piVar3 = (int)&_cfg_14.uStack_c;
-  bVar2 = store_result_and_decrement_counter(iVar1,param_2,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint *)*piVar3);
+  bVar2 = sdfs_driver_get_free_space(iVar1,param_2,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint *)*piVar3);
   check_kernel_call_success_10459d88(self->mutex);
   *param_3 = _cfg_14.uStack_14;
   param_3[1] = _cfg_14.uStack_10;
@@ -523,7 +523,7 @@ uint32_t sdfs_locked_get_last_error(SdFsLocked *self)
 {
   uint32_t uVar1;
   
-  uVar1 = call_helper_with_second_field_10480096(self->fs_driver);
+  uVar1 = sdfs_driver_get_last_error(self->fs_driver);
   return uVar1;
 }
 
@@ -641,7 +641,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
     if ((_cfg_40.cStack_28.field_0xd & 1) == 0) {
       uVar2 = 2;
     }
-    uVar2 = query_and_store_result((uint32_t)(uintptr_t)self->fs_driver,_cfg_40.auStack_40[1],uVar2,param_4);
+    uVar2 = sdfs_driver_open_entry((uint32_t)(uintptr_t)self->fs_driver,_cfg_40.auStack_40[1],uVar2,param_4);
     clear_pointer_if_set((int)(uintptr_t)self,&_cfg_40.auStack_40[0]);
   }
   check_kernel_call_success_10459d88(self->mutex);
@@ -657,7 +657,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
  *   result.
  * summary:
  *   The function calls call_kernel_with_short_id on a pointer derived from param_1 (offset
- *   0xc), which appears to be a lock acquisition. It then calls screen_registry_enable_chk
+ *   0xc), which appears to be a lock acquisition. It then calls sdfs_driver_mount
  *   with a pointer from param_1 (offset 8) and param_2, which prior notes suggest is a
  *   filesystem file lookup by name. Finally, it calls check_kernel_call_success_10459d88 on
  *   the same pointer as the first call, likely releasing the lock. The return value of the
@@ -667,7 +667,7 @@ uint32_t sdfs_locked_mount(SdFsLocked *self, void *drive_name)
 {
   uint32_t result;
   call_kernel_with_short_id(self->mutex);
-  result = screen_registry_enable_chk((char *)self->fs_driver, drive_name);
+  result = sdfs_driver_mount((char *)self->fs_driver, drive_name);
   check_kernel_call_success_10459d88(self->mutex);
   return result;
 }
@@ -680,11 +680,11 @@ uint32_t sdfs_locked_mount(SdFsLocked *self, void *drive_name)
  *   field.
  * summary:
  *   The function calls call_kernel_with_short_id on the field at offset 0xc of param_1,
- *   likely acquiring a lock or setting a state. It then calls store_two_results_in_struct,
+ *   likely acquiring a lock or setting a state. It then calls sdfs_driver_unmount,
  *   passing the value at offset 8 of param_1 and param_2, and stores the result. Finally,
  *   it calls check_kernel_call_success_10459d88 on the field at offset 0xc, likely
  *   releasing the lock or resetting the state, and returns the result from
- *   store_two_results_in_struct.
+ *   sdfs_driver_unmount.
  * @end */
 uint32_t sdfs_locked_unmount(SdFsLocked *self,void *param_2)
 
@@ -692,7 +692,7 @@ uint32_t sdfs_locked_unmount(SdFsLocked *self,void *param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = store_two_results_in_struct((int)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_unmount((int)(uintptr_t)self->fs_driver,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -705,9 +705,9 @@ uint32_t sdfs_locked_unmount(SdFsLocked *self,void *param_2)
  *   helper's result.
  * summary:
  *   The function calls call_kernel_with_short_id on a pointer derived from param_1 + 0xc,
- *   then calls query_object_via_virtual_call_10480050 with *(param_1 + 8) and param_2. It
+ *   then calls sdfs_driver_is_mounted with *(param_1 + 8) and param_2. It
  *   then calls check_kernel_call_success_10459d88 on the same pointer derived from param_1
- *   + 0xc. The return value of query_object_via_virtual_call_10480050 is returned. The
+ *   + 0xc. The return value of sdfs_driver_is_mounted is returned. The
  *   pattern suggests call_kernel_with_short_id and check_kernel_call_success_10459d88 are
  *   lock/unlock or enter/exit functions for a critical section or resource associated with
  *   the object at param_1.
@@ -716,7 +716,7 @@ uint32_t sdfs_locked_is_mounted(SdFsLocked *self, void *drive_name)
 {
   uint32_t query_result;
   call_kernel_with_short_id(self->mutex);
-  query_result = query_object_via_virtual_call_10480050((uint32_t)(uintptr_t)self->fs_driver, (uint32_t)(uintptr_t)drive_name);
+  query_result = sdfs_driver_is_mounted((uint32_t)(uintptr_t)self->fs_driver, (uint32_t)(uintptr_t)drive_name);
   check_kernel_call_success_10459d88(self->mutex);
   return query_result;
 }
@@ -730,10 +730,10 @@ uint32_t sdfs_locked_is_mounted(SdFsLocked *self, void *drive_name)
  * summary:
  *   The function takes a pointer to a structure and a parameter. It calls
  *   call_kernel_with_short_id on a field at offset 0xc, likely acquiring a mutex or lock.
- *   It then calls check_object_state_flag_1048001e, passing a field at offset 8 (possibly a
+ *   It then calls sdfs_driver_is_write_protected, passing a field at offset 8 (possibly a
  *   function pointer or object) and the input parameter. Finally, it calls
  *   check_kernel_call_success_10459d88 on the same field at offset 0xc, likely releasing
- *   the lock, and returns the result from check_object_state_flag_1048001e.
+ *   the lock, and returns the result from sdfs_driver_is_write_protected.
  * @end */
 uint32_t sdfs_locked_is_write_protected(SdFsLocked *self,uint32_t param_2)
 
@@ -741,7 +741,7 @@ uint32_t sdfs_locked_is_write_protected(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = check_object_state_flag_1048001e((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_is_write_protected((uint32_t)(uintptr_t)self->fs_driver,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -751,18 +751,18 @@ uint32_t sdfs_locked_is_write_protected(SdFsLocked *self,uint32_t param_2)
  * unit: 175_sd_file_settings (unit names are model-proposed)
  * purpose:
  *   Extracts the pointer at offset 8 of param_1 and forwards it with in_r5 to
- *   compute_offset_from_base, returning its result.
+ *   sdfs_driver_get_drive_offset, returning its result.
  * summary:
  *   A thin wrapper that dereferences the second word (offset 8) of the object pointed to by
  *   param_1 and passes it, along with the in_r5 register value, as arguments to
- *   compute_offset_from_base. The return value of compute_offset_from_base is passed
+ *   sdfs_driver_get_drive_offset. The return value of sdfs_driver_get_drive_offset is passed
  *   through unchanged. It is invoked as virtual method slot 2 by several class instances,
  *   suggesting it implements a common interface operation that delegates to a shared
  *   helper.
  * @end */
 int sdfs_locked_get_drive_offset(SdFsLocked *self, int index)
 {
-  return compute_offset_from_base(self->fs_driver, index);
+  return sdfs_driver_get_drive_offset(self->fs_driver, index);
 }
 
 /* @k10d sdfs_locked_match_dir_entry @ 0x10481352
@@ -805,7 +805,7 @@ int sdfs_locked_match_dir_entry(SdFsLocked *self,int *param_2)
   puVar7 = frame_.auStack_254;
   iVar6 = 0;
   do {
-    bVar5 = store_result_and_check_zero_104800da((int)(uintptr_t)self->fs_driver,param_2[1],frame_.auStack_228);
+    bVar5 = sdfs_driver_readdir((int)(uintptr_t)self->fs_driver,param_2[1],frame_.auStack_228);
     if (!bVar5) {
       return iVar6;
     }

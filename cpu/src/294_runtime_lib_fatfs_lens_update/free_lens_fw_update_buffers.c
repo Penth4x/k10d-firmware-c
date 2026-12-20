@@ -6,7 +6,7 @@
  *   structure.
  * summary:
  *   Checks if the pointer at offset 0x6c of the context structure is non-null. If so, it
- *   calls release_heap_block_1047f9bc on the pointer at offset 8 of that sub-structure and
+ *   calls fatfs_pool_free on the pointer at offset 8 of that sub-structure and
  *   then on the sub-structure pointer itself, effectively freeing two memory allocations.
  *   Finally, it nulls out the pointer at offset 0x6c to prevent double-free. The module
  *   context indicates this is part of the lens firmware update process.
@@ -19,8 +19,8 @@ uint32_t free_lens_fw_update_buffers(void *param_1)
 
 {
   if (*(int *)((int)param_1 + 0x6c) != 0) {
-    release_heap_block_1047f9bc(*(void **)(*(int *)((int)param_1 + 0x6c) + 8));
-    release_heap_block_1047f9bc(*(void **)((int)param_1 + 0x6c));
+    fatfs_pool_free(*(void **)(*(int *)((int)param_1 + 0x6c) + 8));
+    fatfs_pool_free(*(void **)((int)param_1 + 0x6c));
     *(uint32_t *)((int)param_1 + 0x6c) = 0;
   }
   return 0;

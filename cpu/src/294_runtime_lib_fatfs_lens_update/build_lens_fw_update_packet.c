@@ -33,7 +33,7 @@ int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
   fill_byte_array(frame_.auStack_5c,0,0x20);
   memcpy_bytes(frame_.auStack_5c,param_3,0xb);
   frame_.uStack_51 = 8;
-  call_single_helper_1047f97e((uint32_t)&frame_.iStack_3c);
+  fatfs_get_rtc_timestamp((uint32_t)&frame_.iStack_3c);
   frame_.uStack_4c = (uint16_t)(((frame_.uStack_30 | (frame_.iStack_2c + 1) * 0x20) & 0xff) << 8);
   frame_.uStack_4e = (uint16_t)(((frame_.iStack_3c / 2 | frame_.iStack_38 << 5) & 0xffU) << 8);
   frame_.uStack_4a = frame_.uStack_4c;

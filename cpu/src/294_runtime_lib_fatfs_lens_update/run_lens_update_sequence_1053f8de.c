@@ -63,7 +63,7 @@ int run_lens_update_sequence_1053f8de(uint32_t param_1, uint32_t param_x1)
              (iVar2 = allocate_and_link_event_node_105382e4((int)frame_.pvStack_14,0x13,(int *)&frame_.piStack_1c,frame_.auStack_78), iVar2 == 0))
           {
             frame_.bStack_59 = frame_.bStack_59 | 0x10;
-            call_single_helper_1047f97e((uint32_t)&frame_.iStack_44);
+            fatfs_get_rtc_timestamp((uint32_t)&frame_.iStack_44);
             pvVar1 = frame_.pvStack_14;
             frame_.uStack_62 = (ushort)(frame_.iStack_44 / 2) | (ushort)(frame_.iStack_40 << 5) |
                         (ushort)(frame_.iStack_3c << 0xb);

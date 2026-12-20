@@ -5,12 +5,12 @@
  *   Iterates over data blocks, computes checksums, and transfers them via a communication
  *   channel with error recovery.
  * summary:
- *   Allocates a buffer via alloc_pool2_block and loops through param_3 blocks. For each, it
+ *   Allocates a buffer via fatfs_pool_alloc and loops through param_3 blocks. For each, it
  *   calculates a checksum (unsigned_divide/10544c28), updates state via
  *   allocate_lens_fw_buffer_1053d612/dispatch_lens_fw_update_step_1053d1f0, and transfers
  *   data using compute_indexed_lookup_value. On failure, it attempts recovery by resetting
  *   state (dispatch_lens_fw_update_step_1053d138) and frees the buffer
- *   (release_heap_block_1047f9bc).
+ *   (fatfs_pool_free).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -56,7 +56,7 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
   iStack_2c = *(int *)(param_1 + 0x10);
   uVar2 = *(uint *)((int)param_4 + 0x10);
   _cfg_4c.auStack_4c[0] = param_2;
-  _cfg_58.pvStack_58 = (void *)alloc_pool2_block((void *)(uVar2));
+  _cfg_58.pvStack_58 = (void *)fatfs_pool_alloc((void *)(uVar2));
   iVar1 = 0;
   if (_cfg_58.pvStack_58 == 0) {
     iVar1 = -0xc;
@@ -120,7 +120,7 @@ int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,voi
       }
     }
 code_r0x1054410e:
-    release_heap_block_1047f9bc(_cfg_58.pvStack_58);
+    fatfs_pool_free(_cfg_58.pvStack_58);
     if ((iVar1 != 0) && (*param_5 != 0)) {
       dispatch_lens_fw_update_step_1053d138(param_4,*param_5,*(uint32_t *)((int)param_4 + 0x54),0);
       *param_5 = 0;
