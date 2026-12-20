@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_builder_base.h"
 
 int cls_105c1268_new(cls_105c1268 *param_1)
 

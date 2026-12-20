@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_subsystem_facade.h"
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
 

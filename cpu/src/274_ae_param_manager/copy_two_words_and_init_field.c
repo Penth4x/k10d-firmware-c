@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_mem_stream.h"
 
 uint32_t copy_two_words_and_init_field(cls_105d6574 *param_1,uint32_t *param_2)
 

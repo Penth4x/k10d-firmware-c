@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_mem_stream.h"
 #include "exif_image_slot_table.h"
 #include "exif_packer_base.h"
 #include "pef_tiff_packer.h"

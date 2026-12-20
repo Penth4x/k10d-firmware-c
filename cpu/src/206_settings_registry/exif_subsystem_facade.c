@@ -1,0 +1,208 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "exif_service_client.h"
+#include "exif_subsystem_facade.h"
+
+/* @k10d get_or_create_sram_object_104a79b2 @ 0x104a79b2
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * @end */
+uint32_t exif_subsystem_facade_get_instance(void)
+
+{
+  if (iRam80049068 == 0) {
+    iRam80049068 = 1;
+    exif_subsystem_facade_new((cls_105b6980 *)0x80049060/*SDRAM*/);
+    prepend_to_singly_linked_list((void *)0x800105c4/*SDRAM*/);
+  }
+  return 0x80049060/*SDRAM*/;
+}
+
+/* @k10d init_object_with_new_child_104a79e4 @ 0x104a79e4
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * @end */
+void exif_subsystem_facade_init(cls_105b6980 *param_1)
+
+{
+  int *piVar1;
+  
+  exif_subsystem_facade_init_factories();
+  piVar1 = (int *)exif_service_client_new(0);
+  param_1->field_0x4 = (uintptr_t)((void *)piVar1);
+  (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj),0);
+  return;
+}
+
+/* @k10d invoke_virtual_slot_3_on_member_104a7a12 @ 0x104a7a12
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * @end */
+void exif_subsystem_facade_start(cls_105b6980 *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)param_1->field_0x4;
+  (((vtbl_entry*)(iVar1))[3].fn)
+            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[3].adj));
+  return;
+}
+
+/* @k10d invoke_two_virtual_methods_104a7a2c @ 0x104a7a2c
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * @end */
+void exif_subsystem_facade_stop(cls_105b6980 *param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  
+  iVar2 = *(int *)param_1->field_0x4;
+  (((vtbl_entry*)(iVar2))[4].fn)
+            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[4].adj));
+  piVar1 = (int *)param_1->field_0x4;
+  if (piVar1 != (int *)0x0) {
+    (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
+  }
+  return;
+}
+
+/* @k10d empty_virtual_slot5_104a7a66 @ 0x104a7a66
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * purpose:
+ *   An empty virtual method (slot 5) that performs no operation and returns immediately.
+ * summary:
+ *   The function body consists solely of a return statement, indicating it is a no-op
+ *   virtual method. It is slot 5 of class cls_105b6980, which derives from cls_1059e380. No
+ *   side effects, memory accesses, or calls are present.
+ * @end */
+uint32_t exif_subsystem_facade_noop(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d initialize_object_hierarchy @ 0x104a7a68
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * purpose:
+ *   Resets a set of objects via virtual slot 2 and configures their relationships via
+ *   virtual slot 5.
+ * summary:
+ *   The function retrieves pointers to eight distinct objects using helper functions
+ *   (get_or_create_singleton_object_10516ff2, get_or_init_sram_object_104a7cf2, etc.). It
+ *   first invokes virtual slot 2 (offset 0x14) on each object with an argument of 0, likely
+ *   performing initialization or reset. It then invokes virtual slot 5 (offset 0x44) on
+ *   several of these objects, passing specific integer constants (0x8769, 0x8825, 0x14a,
+ *   0xa005) and pointers to other objects as arguments, suggesting the establishment of
+ *   links or configuration of parameters between them. The return value is propagated from
+ *   the last slot 2 call.
+ * @end */
+uint32_t exif_subsystem_facade_init_factories(void)
+
+{
+  short sVar1;
+  int *piVar2;
+  uint32_t uVar3;
+  uint32_t uVar4;
+  int iVar5;
+  
+  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_init_sram_object_104a7cf2();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_init_singleton_object_10517512();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_create_singleton_object_104a93d0();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_init_ram_object_10533a6c();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_create_singleton_object_10533898();
+  (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_create_singleton_object_10533ca8();
+  uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
+  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  iVar5 = *piVar2;
+  sVar1 = *(short *)(iVar5 + 0x40);
+  uVar4 = get_or_init_sram_object_104a7cf2();
+  (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x8769,uVar4);
+  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  (((vtbl_entry*)(*piVar2))[8].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[8].adj,0x8825,0);
+  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  iVar5 = *piVar2;
+  sVar1 = *(short *)(iVar5 + 0x40);
+  uVar4 = get_or_create_singleton_object_10516ff2();
+  (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x14a,uVar4);
+  piVar2 = (int *)get_or_init_sram_object_104a7cf2();
+  iVar5 = *piVar2;
+  sVar1 = *(short *)(iVar5 + 0x40);
+  uVar4 = get_or_init_sram_object_104a7cf2();
+  (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0xa005,uVar4);
+  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  iVar5 = *piVar2;
+  sVar1 = *(short *)(iVar5 + 0x40);
+  uVar4 = get_or_init_ram_object_10533a6c();
+  (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x8769,uVar4);
+  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  (((vtbl_entry*)(*piVar2))[8].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[8].adj,0x8825,0);
+  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  iVar5 = *piVar2;
+  sVar1 = *(short *)(iVar5 + 0x40);
+  uVar4 = get_or_create_singleton_object_10533e2c();
+  (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x14a,uVar4);
+  piVar2 = (int *)get_or_init_ram_object_10533a6c();
+  iVar5 = *piVar2;
+  sVar1 = *(short *)(iVar5 + 0x40);
+  uVar4 = get_or_init_ram_object_10533a6c();
+  (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0xa005,uVar4);
+  return uVar3;
+}
+
+/* @k10d cls_105b6980_new @ 0x104a7c82
+ * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105b6980; returns param_1)
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105b6980 (vtable 0x105b6980, 0x8 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b6980; returns param_1
+ * @end */
+cls_1059e380 * exif_subsystem_facade_new(cls_105b6980 *param_1)
+
+{
+  if ((param_1 != (cls_105b6980 *)0x0) ||
+     (param_1 = (cls_105b6980 *)heap_alloc((void *)8), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)param_1);
+    ((cls_1059e380 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105b6980/*ROM*/);
+    ((cls_1059e380 *)param_1)->field1_0x4 = (uintptr_t)((void *)0x0);
+  }
+  return (cls_1059e380 *)param_1;
+}
+
+/* @k10d cls_105b6980_delete @ 0x104a7cbc
+ * name: verified (structural evidence: stores vtable 0x105b6980 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 206_settings_registry (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105b6980 (vtable 0x105b6980): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105b6980 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+void exif_subsystem_facade_delete(cls_105b6980 *param_1,uint param_2)
+
+{
+  if (param_1 != (cls_105b6980 *)0x0) {
+    *(void **)&param_1->field_0x0 = (void *)0x105b6980/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
+    if ((param_2 & 1) != 0) {
+      heap_free((void *)param_1);
+    }
+  }
+  return;
+}

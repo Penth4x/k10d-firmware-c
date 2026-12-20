@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_builder_base.h"
 
 void cls_105c1268_delete(cls_105c1268 *param_1,uint param_2)
 

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_subsystem_facade.h"
 #include "camera_settings_mgr.h"
 #include "dcf_settings_proxy.h"
 #include "storage_subsystem.h"
