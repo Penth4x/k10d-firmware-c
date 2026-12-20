@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
@@ -59,7 +60,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,1,1,(void*)(0x105b3b1c/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),1,1,(void*)(0x105b3b1c/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,1);
@@ -69,7 +70,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,1,5,(void*)(0x105b3b20/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),1,5,(void*)(0x105b3b20/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0xb);
@@ -79,7 +80,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,1,9,(void*)(0x105b3b24/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),1,9,(void*)(0x105b3b24/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,3);
@@ -89,7 +90,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,1,0xd,(void*)(0x105b3b28/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),1,0xd,(void*)(0x105b3b28/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,10);
@@ -99,7 +100,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     param_4 = (char *)0x105b3b30/*ROM*/;
-    svc_screen_draw_text(param_1,1,0x15,(void*)(0x105b3b30/*ROM*/),puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),1,0x15,(void*)(0x105b3b30/*ROM*/),puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x18);
@@ -109,7 +110,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,2,1,(void*)(0x105b3b38/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),2,1,(void*)(0x105b3b38/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0xc);
@@ -119,7 +120,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,2,7,(void*)(0x105b3b40/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),2,7,(void*)(0x105b3b40/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,5);
@@ -129,7 +130,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,2,0xc,(void*)(0x105b3b48/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),2,0xc,(void*)(0x105b3b48/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x1e);
@@ -139,7 +140,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     param_4 = (char *)0x105b3b50/*ROM*/;
-    svc_screen_draw_text(param_1,2,0x14,(void*)(0x105b3b50/*ROM*/),puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),2,0x14,(void*)(0x105b3b50/*ROM*/),puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x1c);
@@ -151,7 +152,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x17;
-    svc_screen_draw_text(param_1,2,0x17,(void*)(0x105b3b54/*ROM*/),puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),2,0x17,(void*)(0x105b3b54/*ROM*/),puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x17);
@@ -162,7 +163,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x1;
-    svc_screen_draw_text(param_1,3,1,(void*)(0x105b3b58/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),3,1,(void*)(0x105b3b58/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x21);
@@ -173,7 +174,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x6;
-    svc_screen_draw_text(param_1,3,6,(void*)(0x105b3b60/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),3,6,(void*)(0x105b3b60/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0xd);
@@ -184,7 +185,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0xc;
-    svc_screen_draw_text(param_1,3,0xc,(void*)(0x105b3b68/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),3,0xc,(void*)(0x105b3b68/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,7);
@@ -215,7 +216,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x11;
-    svc_screen_draw_text(param_1,3,0x11,pcVar8,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),3,0x11,pcVar8,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x11);
@@ -226,7 +227,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x1;
-    svc_screen_draw_text(param_1,4,1,(void*)(0x105b3b90/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),4,1,(void*)(0x105b3b90/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x12);
@@ -237,7 +238,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x5;
-    svc_screen_draw_text(param_1,4,5,(void*)(0x105b3b94/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),4,5,(void*)(0x105b3b94/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x13);
@@ -248,7 +249,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x9;
-    svc_screen_draw_text(param_1,4,9,(void*)(0x105b3b98/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),4,9,(void*)(0x105b3b98/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x14);
@@ -259,7 +260,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0xd;
-    svc_screen_draw_text(param_1,4,0xd,(void*)(0x105b3b9c/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),4,0xd,(void*)(0x105b3b9c/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x15);
@@ -270,7 +271,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x11;
-    svc_screen_draw_text(param_1,4,0x11,(void*)(0x105b3ba0/*ROM*/),puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),4,0x11,(void*)(0x105b3ba0/*ROM*/),puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0xe);
@@ -281,7 +282,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x16;
-    svc_screen_draw_text(param_1,4,0x16,(void*)(0x105b3ba8/*ROM*/),puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),4,0x16,(void*)(0x105b3ba8/*ROM*/),puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x10);
@@ -292,7 +293,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x1;
-    svc_screen_draw_text(param_1,5,1,(void*)(0x105b3bb0/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),5,1,(void*)(0x105b3bb0/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,9);
@@ -303,7 +304,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x9;
-    svc_screen_draw_text(param_1,5,9,(void*)(0x105b3bb8/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),5,9,(void*)(0x105b3bb8/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x1f);
@@ -314,7 +315,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0xd;
-    svc_screen_draw_text(param_1,5,0xd,(void*)(0x105b3bbc/*ROM*/),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),5,0xd,(void*)(0x105b3bbc/*ROM*/),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x1a);
@@ -328,7 +329,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = (uint8_t *)0x12;
-    svc_screen_draw_text(param_1,5,0x12,pcVar9,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),5,0x12,pcVar9,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x25);
@@ -347,7 +348,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,6,1,pcVar8,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),6,1,pcVar8,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
     iVar12 = *param_2;
   }
@@ -361,7 +362,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,6,8,pcVar9,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),6,8,pcVar9,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x2a);
@@ -374,7 +375,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,6,0xf,pcVar8,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),6,0xf,pcVar8,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x1b);
@@ -384,7 +385,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = uVar1;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,6,0x17,(void*)(0x105b3bf0/*ROM*/),puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),6,0x17,(void*)(0x105b3bf0/*ROM*/),puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
   }
   iVar2 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x19);
@@ -432,7 +433,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,7,1,pcVar9,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),7,1,pcVar9,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
     iVar12 = *param_2;
   }
@@ -444,7 +445,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,8,1,auStack_a4,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),8,1,auStack_a4,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   pcVar10 = *(code **)(*param_2 + 0x34);
@@ -458,7 +459,7 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,8,9,(void*)(pcVar11),puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),8,9,(void*)(pcVar11),puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
   }
   if (*(char *)(param_1 + 0x11e) != '\0' || param_3 != 0) {
@@ -469,28 +470,28 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,9,1,auStack_a4,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,1,auStack_a4,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c54/*ROM*/),(void *)(uint)((uVar4 & 1) != 0),(void *)(uVar4 & 8));
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0xf,auStack_a4,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0xf,auStack_a4,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c58/*ROM*/),(void *)(uint)((uVar4 & 2) != 0),puVar7);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0x10,auStack_a4,puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0x10,auStack_a4,puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c5c/*ROM*/),(void *)(uint)((uVar4 & 4) != 0),puVar7);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0xe,auStack_a4,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0xe,auStack_a4,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c60/*ROM*/),(void *)(uint)((void *)(uVar4 & 8) != 0),puVar7)
     ;
@@ -498,39 +499,39 @@ void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0x13,auStack_a4,puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0x13,auStack_a4,puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c64/*ROM*/),(void *)(uint)((uVar4 & 0x10) != 0),puVar7);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0xd,auStack_a4,puVar13_h[1],puVar13_h[3],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0xd,auStack_a4,puVar13_h[1],puVar13_h[3],
                  puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c68/*ROM*/),(void *)(uint)((uVar4 & 0x20) != 0),puVar7);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0x11,auStack_a4,puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0x11,auStack_a4,puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c6c/*ROM*/),(void *)(uint)((uVar4 & 0x40) != 0),puVar7);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
     puVar7 = auStack_a4;
-    svc_screen_draw_text(param_1,9,0x12,auStack_a4,puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0x12,auStack_a4,puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
     format_string_to_buffer_10545140(auStack_a4,(void*)(&DAT_105b3c70/*ROM*/),(void *)(uint)((uVar4 & 0x80) != 0),puVar7);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,9,0x14,auStack_a4,puVar13_h[1],puVar13_h[3]
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0x14,auStack_a4,puVar13_h[1],puVar13_h[3]
                  ,puVar13[0xb]);
     puVar13_h[1] = 7;
     puVar13_h[3] = 0xff;
     puVar13[0xb] = 0;
-    svc_screen_draw_text(param_1,9,0x15,(void*)(&DAT_105b3c74/*ROM*/),puVar13_h[1],
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)(param_1),9,0x15,(void*)(&DAT_105b3c74/*ROM*/),puVar13_h[1],
                  puVar13_h[3],puVar13[0xb]);
     cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
   }

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "cpucom_pkt_z.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_lens_info.h"
@@ -61,7 +62,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   } _cfg_8c;
   
   puVar14 = (uint *)auStackY_138;
-  svc_screen_draw_text((int)param_1,4,7,s_Si6NOW_LOADING_10621d65 + 3,7,0xff,'\0');
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,7,s_Si6NOW_LOADING_10621d65 + 3,7,0xff,'\0');
   iVar4 = get_or_create_camera_object();
   piVar11 = *(int **)(iVar4 + 0xc);
   cls_105ab468_new(&_cfg_8c.cStack_8c);
@@ -82,12 +83,12 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   frame_.auStack_9c[14] = 0x47;
   frame_.auStack_9c[15] = 0x29;
   pvVar5 = (void *)heap_alloc_2(0x10);
-  svc_screen_xor_cipher((uint32_t)(param_1), (int)(&frame_.auStack_9c[0]), (int)(pvVar5), (int)(0x10));
+  svc_screen_xor_cipher((SvcScreenBase *)(uintptr_t)((uint32_t)(param_1)), (int)(&frame_.auStack_9c[0]), (int)(pvVar5), (int)(0x10));
   frame_.uStack_11c = call_with_offset_lock_1048101c(piVar11,pvVar5,&_cfg_8c.cStack_8c);
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;
   *(uint8_t *)((int)puVar14 + 0xb) = 0;
-  svc_screen_draw_text((int)param_1,4,0x12,(byte *)0x10621d84,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,0x12,(byte *)0x10621d84,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
   if ((frame_.uStack_11c != 0) &&
      (frame_.uStack_11c = (uint)(_cfg_8c.cStack_8c.field_0x10 == 0x1c40), _cfg_8c.cStack_8c.field_0x10 == 0x1c40)) {
     _cfg_8c.uStack_c = 0;
@@ -106,12 +107,12 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;
   *(uint8_t *)((int)puVar14 + 0xb) = 0;
-  svc_screen_draw_text((int)param_1,4,0x13,(byte *)0x10621d88,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,0x13,(byte *)0x10621d88,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
   if (frame_.uStack_11c == 0) {
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,4,0x14,(byte *)0x10621d90,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,0x14,(byte *)0x10621d90,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
   }
   else {
     frame_.uStack_11c = 0;
@@ -119,7 +120,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,4,0x14,(byte *)0x10621d8c,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,0x14,(byte *)0x10621d8c,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     iVar4 = cpucom_channel_mgr_get_instance();
     iVar12 = *(int *)(iVar4 + 0x1c);
     cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&_cfg_8c.cStack_6c));
@@ -175,9 +176,9 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;
   *(uint8_t *)((int)puVar14 + 0xb) = 0;
-  svc_screen_draw_text((int)param_1,4,0x15,(byte *)0x10621d94,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,0x15,(byte *)0x10621d94,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
   if (frame_.uStack_11c == 0) {
-    svc_screen_clear_osd((int)param_1);
+    svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
     pcVar9 = s_ERROR_10621e4c;
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
@@ -185,25 +186,25 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     uVar8 = 10;
   }
   else {
-    svc_screen_clear_osd((int)param_1);
+    svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
     *(uint16_t *)((int)puVar14 + 2) = 6;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,1,0,s____LENS_CPU_F_W_UPDATE____10621d98,
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),1,0,s____LENS_CPU_F_W_UPDATE____10621d98,
                  *(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),
                  *(char *)((int)puVar14 + 0xb));
     *(uint16_t *)((int)puVar14 + 2) = 5;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     pcVar9 = s____CURRENT_INFO____10621db4;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,2,4,s____CURRENT_INFO____10621db4,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),2,4,s____CURRENT_INFO____10621db4,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     format_string_to_buffer_10545140(frame_.auStack_ec,s_NUMBER__04X_10621dc8,(char *)(uint)*(ushort *)(param_1 + 0x17),pcVar9)
     ;
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,3,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),3,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     bVar1 = *(byte *)((int)param_1 + 0x5e);
     bVar2 = *(byte *)((int)param_1 + 0x5f);
@@ -215,27 +216,27 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,4,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     *(uint16_t *)((int)puVar14 + 2) = 5;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     pcVar9 = s____UPDATE_INFO____10621dec;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,5,4,s____UPDATE_INFO____10621dec,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),5,4,s____UPDATE_INFO____10621dec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     format_string_to_buffer_10545140(frame_.auStack_ec,s_PRODUCT__d_10621e00,(char *)(uint)*(ushort *)(param_1 + 0x19),pcVar9);
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
     puVar10 = frame_.auStack_ec;
-    svc_screen_draw_text((int)param_1,6,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),6,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     format_string_to_buffer_10545140(frame_.auStack_ec,s_NUMBER__04X_10621e0c,(char *)(uint)*(ushort *)((int)param_1 + 0x66),
                  puVar10);
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,7,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),7,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     bVar1 = *(byte *)(param_1 + 0x1a);
     bVar2 = *(byte *)((int)param_1 + 0x69);
@@ -247,21 +248,21 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     *(uint16_t *)((int)puVar14 + 2) = 2;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,8,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),8,6,frame_.auStack_ec,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 1;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,9,2,(byte *)0x10621e30,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),9,2,(byte *)0x10621e30,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,9,8,s_Cancel_10621e38,*(uint16_t *)((int)puVar14 + 2),
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),9,8,s_Cancel_10621e38,*(uint16_t *)((int)puVar14 + 2),
                  *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 1;
     *(uint8_t *)((int)puVar14 + 0xb) = 0;
-    svc_screen_draw_text((int)param_1,9,0x12,(byte *)0x10621e40,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),9,0x12,(byte *)0x10621e40,*(uint16_t *)((int)puVar14 + 2),*(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
     pcVar9 = (char *)0x10621e48;
     *(uint16_t *)((int)puVar14 + 2) = 7;
     *(uint16_t *)((int)puVar14 + 6) = 0xff;
@@ -269,7 +270,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
     uVar8 = 0x16;
   }
   *(uint8_t *)((int)puVar14 + 0xb) = 0;
-  svc_screen_draw_text((int)param_1,uVar6,uVar8,pcVar9,*(uint16_t *)((int)puVar14 + 2),
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),uVar6,uVar8,pcVar9,*(uint16_t *)((int)puVar14 + 2),
                *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
   clear_lens_update_flag(param_1);
   cls_105ab468_delete(&_cfg_8c.cStack_8c,2);

@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 cls_105b3928 * init_object_with_two_helpers_10489bd6(cls_105b3928 *param_1)
 
 {
-  svc_screen_reset_repeat((int)param_1);
-  svc_screen_enable_display(param_1);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(param_1));
   param_1->field_0x68 = 0;
   set_flg_obj(&((uint32_t *)&(param_1->field_0x60))[0], 0x1);
   return param_1;

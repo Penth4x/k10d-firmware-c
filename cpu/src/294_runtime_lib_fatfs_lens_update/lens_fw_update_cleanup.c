@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 void lens_fw_update_cleanup(cls_10621d20 *param_1)
 
 {
-  svc_screen_clear_osd((int)param_1);
-  svc_screen_disable_display((int)param_1);
+  svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_disable_display((SvcScreenBase *)(uintptr_t)((int)param_1));
   if (param_1->field_0x54 != 0) {
     heap_free_2((void *)(uintptr_t)(param_1->field_0x54));
   }

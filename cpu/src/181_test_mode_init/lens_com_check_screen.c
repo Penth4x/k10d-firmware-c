@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "lens_com_check_screen.h"
 
 /* @k10d lens_com_check_screen_new @ 0x10486f18
@@ -30,7 +31,7 @@ int lens_com_check_screen_new(LensComCheckScreen *self)
   if ((self != (LensComCheckScreen *)0x0) ||
      (self = (LensComCheckScreen *)heap_alloc((void *)0x6c), self != (LensComCheckScreen *)0x0)) {
 
-    svc_screen_base_new((cls_105b2e98 *)self);
+    svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)self));
     cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
     self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
@@ -58,7 +59,7 @@ void lens_com_check_screen_delete(LensComCheckScreen *self, uint flags)
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
     cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
     cls_105a2c1c_delete((cls_105a2c1c *)self->task_base, 0);
-    svc_screen_base_delete((int)self, 0);
+    svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((int)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -116,8 +117,8 @@ LensComCheckScreen * lens_com_check_screen_on_enter(LensComCheckScreen *self)
 
 {
 
-  svc_screen_reset_repeat((int)self);
-  svc_screen_enable_display(self);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)self));
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(self));
   self->done_flag = 0;
   set_flg_obj(self->wake_flg, 0x1);
   return self;
@@ -133,8 +134,8 @@ LensComCheckScreen * lens_com_check_screen_on_enter(LensComCheckScreen *self)
 void lens_com_check_screen_on_exit(LensComCheckScreen *self)
 
 {
-  svc_screen_clear_osd((int)self);
-  svc_screen_disable_display((int)self);
+  svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self));
+  svc_screen_disable_display((SvcScreenBase *)(uintptr_t)((int)self));
   return;
 }
 

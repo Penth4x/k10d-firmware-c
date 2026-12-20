@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "service_ctrl.h"
 
 cls_10621c8c * init_vlens_ctrl_params(cls_10621c8c *param_1)
@@ -29,13 +30,13 @@ cls_10621c8c * init_vlens_ctrl_params(cls_10621c8c *param_1)
   puVar1 = (uint8_t *)auStack_14;
   
   puVar1_h = (uint16_t *)auStack_14;
-  svc_screen_reset_repeat((int)param_1);
-  svc_screen_enable_display(param_1);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(param_1));
   lens_fw_update_slot3((uint32_t)(param_1));
   puVar1_h[1] = 7;
   puVar1_h[3] = 0xff;
   puVar1[0xb] = 0;
-  svc_screen_draw_text((int)param_1,3,7,s_VLENS_CTRL_10621cb4,puVar1_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),3,7,s_VLENS_CTRL_10621cb4,puVar1_h[1],
                puVar1_h[3],puVar1[0xb]);
   svc_display_mgr_post_event((ServiceCtrl *)(uintptr_t)(param_1->field_0x0),1);
   svc_diag_ctrl_enter_service_mode((ServiceCtrl *)(uintptr_t)(param_1->field_0x0));

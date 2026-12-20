@@ -14,14 +14,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 int init_object_with_status_flag(cls_10621d20 *param_1)
 
 {
   int iVar1;
   
-  svc_screen_reset_repeat((int)param_1);
-  svc_screen_enable_display(param_1);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(param_1));
   clear_lens_update_flag(param_1);
   iVar1 = read_lens_firmware_and_show_info((void *)param_1);
   param_1->field_0x6c = iVar1 == 0;

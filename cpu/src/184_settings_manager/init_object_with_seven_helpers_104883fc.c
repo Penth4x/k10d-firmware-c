@@ -16,15 +16,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 int init_object_with_seven_helpers_104883fc(cls_105b3370 *param_1)
 
 {
-  svc_screen_reset_repeat((int)param_1);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)param_1));
   set_byte_at_offset_0x52(param_1,0);
   store_four_status_bytes((int *)param_1);
   param_1->field_0x53 = 0;
-  svc_screen_enable_display(param_1);
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(param_1));
   clear_flag_at_offset_0x4c_104888d2(param_1);
   clear_byte_at_offset_0x4d_104888fe(param_1);
   dispatch_mode_transition_104884a8((uint32_t *)param_1);

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "service_ctrl.h"
 #include "sdfs.h"
 #include "modset_parser.h"
@@ -31,7 +32,7 @@ ModsetParser *modset_parser_new(ModsetParser *self)
   int i;
 
   if (self != NULL || (self = (ModsetParser *)heap_alloc((void *)sizeof(ModsetParser)), self != NULL)) {
-    svc_screen_base_new((cls_105b2e98 *)(void *)self);
+    svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)(void *)self));
     cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
     cls_1059e478_new((uint32_t *)&self->iface_base);
 
@@ -70,7 +71,7 @@ void modset_parser_delete(ModsetParser *self, uint flags)
     cls_105a2af8_delete((void *)self->wake_flg, 2);
     reset_vtable_and_free_if_flagged_10428182(&self->iface_base, 0);
     cls_105a2c1c_delete(self->task_base, 0);
-    svc_screen_base_delete((uintptr_t)self, 0);
+    svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((uintptr_t)self), 0);
 
     if ((flags & 1) != 0) {
       heap_free(self);
@@ -125,7 +126,7 @@ ModsetParser *modset_parse_and_post(ModsetParser *self)
 {
   uint32_t tokenise_result;
 
-  svc_screen_enable_display((uint32_t *)(void *)self);
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)((uint32_t *)(void *)self));
   self->next_screen = 0;
   tokenise_result = modset_tokenise(self, self->token_flags);
   if (tokenise_result == 0) {
@@ -143,8 +144,8 @@ ModsetParser *modset_parse_and_post(ModsetParser *self)
  * @end */
 void modset_parser_on_exit(ModsetParser *self)
 {
-  svc_screen_clear_osd((int)(uintptr_t)self);
-  svc_screen_disable_display((int)(uintptr_t)self);
+  svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)(uintptr_t)self));
+  svc_screen_disable_display((SvcScreenBase *)(uintptr_t)((int)(uintptr_t)self));
 }
 
 /* @k10d modset_file_exists_check @ 0x1048734e
@@ -159,7 +160,7 @@ uint32_t modset_file_exists_check(ModsetParser *self)
   uint32_t exists_result;
 
   filename_buf = (void *)heap_alloc_2(MODSET_FILENAME_LEN);
-  svc_screen_xor_cipher((uint32_t)(uintptr_t)self, (int)MODSET_FILENAME_XOR_ROM,
+  svc_screen_xor_cipher((SvcScreenBase *)(uintptr_t)((uint32_t)(uintptr_t)self), (int)MODSET_FILENAME_XOR_ROM,
                (int)(uintptr_t)filename_buf, (int)MODSET_FILENAME_LEN);
   sd_fs = sdfs_from_camera();
   cls_105ab468_new(&lock_obj);
@@ -238,7 +239,7 @@ uint32_t modset_tokenise(ModsetParser *self, uint8_t *token_flags)
   line_buf = (char *)heap_alloc_2(MODSET_LINE_BUF_SIZE);
   tok_buf = (char *)heap_alloc_2(MODSET_TOK_BUF_SIZE);
   filename_buf = (void *)heap_alloc_2(MODSET_FILENAME_LEN);
-  svc_screen_xor_cipher((uint32_t)(uintptr_t)self, (int)MODSET_FILENAME_XOR_ROM,
+  svc_screen_xor_cipher((SvcScreenBase *)(uintptr_t)((uint32_t)(uintptr_t)self), (int)MODSET_FILENAME_XOR_ROM,
                (int)(uintptr_t)filename_buf, (int)MODSET_FILENAME_LEN);
   sd_fs = sdfs_from_camera();
   cls_105ab468_new(&_cfg_48.lock_obj);

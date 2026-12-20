@@ -12,6 +12,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_menu_host.h"
+#include "service_menu_mgr.h"
 
 uint32_t modset_dumper_menu_gate(uint32_t param_1,uint32_t *param_2)
 
@@ -22,8 +24,8 @@ uint32_t modset_dumper_menu_gate(uint32_t param_1,uint32_t *param_2)
   iVar1 = app_mode_activate(param_1,3);
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = svc_menu_mgr_get_instance();
-    uVar2 = svc_menu_host_check_modset(*(uint32_t *)(iVar1 + 4),param_2);
+    iVar1 = (int)(uintptr_t)svc_menu_mgr_get_instance();
+    uVar2 = svc_menu_host_check_modset((ServiceMenuHost *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),param_2);
   }
   return uVar2;
 }

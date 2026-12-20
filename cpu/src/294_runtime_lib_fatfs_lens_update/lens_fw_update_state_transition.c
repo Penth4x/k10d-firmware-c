@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "service_ctrl.h"
 
 uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
@@ -81,7 +82,7 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
     puVar4_h[1] = 7;
     puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
-    svc_screen_draw_text((int)param_1,4,7,(byte *)0x10621cf0,puVar4_h[1],puVar4_h[3],puVar4[0xb]);
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,7,(byte *)0x10621cf0,puVar4_h[1],puVar4_h[3],puVar4[0xb]);
     uVar3 = 0x10621cfc;
     puVar4_h[1] = 7;
     puVar4_h[3] = 0xff;
@@ -89,7 +90,7 @@ uint32_t * lens_fw_update_state_transition(uint32_t *param_1,int *param_2)
   }
   uVar2 = 5;
 LAB_1053670a:
-  svc_screen_draw_text((int)param_1,uVar2,7,(void*)(uVar3),puVar4_h[1],puVar4_h[3],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),uVar2,7,(void*)(uVar3),puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   return param_1;
 }

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 int dispatch_mode_transition_10488302(cls_105b3370 *param_1,int param_2,int *param_3)
 
@@ -15,12 +16,12 @@ int dispatch_mode_transition_10488302(cls_105b3370 *param_1,int param_2,int *par
   if (param_2 == 2) {
     if (param_1->field_0x53 == '\0') {
       iVar2 = param_1->field_0x44;
-      iVar1 = svc_screen_key_repeat_14((int)param_1,param_3);
+      iVar1 = svc_screen_key_repeat_14((SvcScreenBase *)(uintptr_t)((int)param_1),param_3);
       if (iVar1 == 0) {
-        iVar1 = svc_screen_key_repeat_13((int)param_1,param_3);
+        iVar1 = svc_screen_key_repeat_13((SvcScreenBase *)(uintptr_t)((int)param_1),param_3);
         if (iVar1 == 0) {
-          iVar1 = svc_screen_key_repeat_12((int)param_1,param_3);
-          if ((iVar1 == 0) && (iVar1 = svc_screen_key_repeat_11((int)param_1,param_3), iVar1 == 0)) {
+          iVar1 = svc_screen_key_repeat_12((SvcScreenBase *)(uintptr_t)((int)param_1),param_3);
+          if ((iVar1 == 0) && (iVar1 = svc_screen_key_repeat_11((SvcScreenBase *)(uintptr_t)((int)param_1),param_3), iVar1 == 0)) {
             iVar1 = (((vtbl_entry*)(*param_3))[4].fn)
                               ((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x15);
             if (iVar1 != 0) {

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "service_ctrl.h"
 
 int * sibling_item_register(int *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
@@ -41,7 +42,7 @@ int * sibling_item_register(int *param_1,uint32_t param_2,uint32_t param_3,void 
   cVar4 = read_byte_at_offset_0x50_104894f0((int)param_1);
   heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
   if (cVar4 != '\0') {
-    svc_screen_clear_osd((int)param_1);
+    svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
     if (uVar2 == 2) {
       eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*param_1),&DAT_105b3680/*ROM*/);
       pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
@@ -72,88 +73,88 @@ LAB_104892a0:
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,2,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),2,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,3,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),3,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,4,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,5,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),5,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,6,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),6,0,&DAT_105b36d8/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,uVar2 & 0xffff,0,&DAT_105b36dc/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),uVar2 & 0xffff,0,&DAT_105b36dc/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0xd;
-  svc_screen_draw_text((int)param_1,1,7,&DAT_105b36e0/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),1,7,&DAT_105b36e0/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   iVar5 = uVar2 * 2;
   uVar1 = *(uint16_t *)(DAT_105b2df0/*ROM*/ + iVar5);
   puVar6_h[1] = 7;
   puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,2,2,&DAT_105b36f0/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),2,2,&DAT_105b36f0/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e04/*ROM*/ + iVar5);
   puVar6_h[1] = 7;
   puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,3,2,&DAT_105b3708/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),3,2,&DAT_105b3708/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e18/*ROM*/ + iVar5);
   puVar6_h[1] = 7;
   puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,4,2,&DAT_105b3720/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,2,&DAT_105b3720/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e2c/*ROM*/ + iVar5);
   puVar6_h[1] = 7;
   puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,5,2,&DAT_105b3738/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),5,2,&DAT_105b3738/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   uVar1 = *(uint16_t *)(DAT_105b2e40/*ROM*/ + iVar5);
   puVar6_h[1] = 7;
   puVar6_h[3] = uVar1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,6,2,&DAT_105b3750/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),6,2,&DAT_105b3750/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,8,2,&DAT_105b3768/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),8,2,&DAT_105b3768/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,8,8,&DAT_105b3770/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),8,8,&DAT_105b3770/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 1;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,8,0x12,&DAT_105b3778/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),8,0x12,&DAT_105b3778/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   puVar6_h[1] = 7;
   puVar6_h[3] = 0xff;
   puVar6[0xb] = 0;
-  svc_screen_draw_text((int)param_1,8,0x16,&DAT_105b3780/*ROM*/,puVar6_h[1],
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),8,0x16,&DAT_105b3780/*ROM*/,puVar6_h[1],
                puVar6_h[3],puVar6[0xb]);
   clear_flag_at_offset_0x50_104894f6(param_1);
   heap_free_if_flagged(&frame_.uStack_9,2);

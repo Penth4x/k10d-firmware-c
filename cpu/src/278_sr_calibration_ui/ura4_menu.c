@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "ura4_menu.h"
 
 /* @k10d ura4_menu_render_and_exec @ 0x1051f260
@@ -44,7 +45,7 @@ Ura4MenuScreen * ura4_menu_render_and_exec(Ura4MenuScreen *self, uint32_t unused
   selected_row = self->cursor_row;
   exec_armed = (char)ura4_menu_is_exec_armed(self);
   if (exec_armed != '\0') {
-    svc_screen_clear_osd((int)self);
+    svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self));
     if (selected_row == URA4_ROW_LENS_LOAD) {
       eeprom_svc_save_lens_csv(self->svc_ctx, (void *)(0x105d6e3c/*ROM*/));
       eeprom_svc_load_verify_lens_csv(self->svc_ctx, (void *)(0x105d6e4c/*ROM*/));
@@ -58,20 +59,20 @@ Ura4MenuScreen * ura4_menu_render_and_exec(Ura4MenuScreen *self, uint32_t unused
       style_words[1] = 7;
       style_words[3] = 0xff;
       style_bytes[0xb] = 0;
-      svc_screen_draw_text((int)self, 4, 2, frame_.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+      svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 4, 2, frame_.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
       check_kernel_call_success_10459fea(0x7d0);
-      svc_screen_clear_osd((int)self);
+      svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self));
     }
     else if (selected_row == URA4_ROW_DUST_TEST) {
       style_words[1] = 0;
       style_words[3] = 0xff;
       style_bytes[0xb] = 0xd;
-      svc_screen_draw_text((int)self, 4, 2, (byte *)(0x105d6e80/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+      svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 4, 2, (byte *)(0x105d6e80/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
       row_off = get_or_create_singleton_object_104bb22a();
       init_and_start_timer_object(*(uint32_t *)(row_off + 8));
     }
     else if (selected_row == URA4_ROW_DSP_VER) {
-      svc_screen_clear_osd((int)self);
+      svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self));
       svc_menu_display_dispatch(self->svc_ctx, 3, 0, __frv_reg_unset(7));
       check_kernel_call_success_10459fea(0x7d0);
     }
@@ -80,63 +81,63 @@ Ura4MenuScreen * ura4_menu_render_and_exec(Ura4MenuScreen *self, uint32_t unused
     style_words[1] = 7;
     style_words[3] = 0xff;
     style_bytes[0xb] = 0;
-    svc_screen_draw_text((int)self, (uint32_t)(row & 0xffff), 0, (byte *)(0x105d6e9c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+    svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), (uint32_t)(row & 0xffff), 0, (byte *)(0x105d6e9c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   }
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, (uint32_t)(selected_row & 0xffff), 0, (byte *)(0x105d6ea0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), (uint32_t)(selected_row & 0xffff), 0, (byte *)(0x105d6ea0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0xd;
-  svc_screen_draw_text((int)self, 1, 7, (byte *)(0x105d6ea4/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 1, 7, (byte *)(0x105d6ea4/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   row_off = (int)(selected_row * 2);
   bg_color = *(uint16_t *)(DAT_105b2df0/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 2, 2, (byte *)(0x105d6eb4/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 2, 2, (byte *)(0x105d6eb4/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   bg_color = *(uint16_t *)(DAT_105b2e04/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 3, 2, (byte *)(0x105d6ed0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 3, 2, (byte *)(0x105d6ed0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   bg_color = *(uint16_t *)(DAT_105b2e18/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 4, 2, (byte *)(0x105d6eec/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 4, 2, (byte *)(0x105d6eec/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   bg_color = *(uint16_t *)(DAT_105b2e2c/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 5, 2, (byte *)(0x105d6f08/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 5, 2, (byte *)(0x105d6f08/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   bg_color = *(uint16_t *)(DAT_105b2e40/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 6, 2, (byte *)(0x105d6f24/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 6, 2, (byte *)(0x105d6f24/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   bg_color = *(uint16_t *)(DAT_105b2e54/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 7, 2, (byte *)(0x105d6f40/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 7, 2, (byte *)(0x105d6f40/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 1;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 8, 2, (byte *)(0x105d6f5c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 8, 2, (byte *)(0x105d6f5c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 8, 8, (byte *)(0x105d6f64/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 8, 8, (byte *)(0x105d6f64/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 1;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 8, 0x12, (byte *)(0x105d6f6c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 8, 0x12, (byte *)(0x105d6f6c/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  svc_screen_draw_text((int)self, 8, 0x16, (byte *)(0x105d6f74/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 8, 0x16, (byte *)(0x105d6f74/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   ura4_menu_clear_exec_armed(self);
   return self;
 }

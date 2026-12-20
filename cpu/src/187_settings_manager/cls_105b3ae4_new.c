@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "cpucom_channel_mgr.h"
 
 int cls_105b3ae4_new(cls_105b3ae4 *param_1)
@@ -20,7 +21,7 @@ int cls_105b3ae4_new(cls_105b3ae4 *param_1)
   
   if ((param_1 != (cls_105b3ae4 *)0x0) ||
      (param_1 = (cls_105b3ae4 *)heap_alloc((void *)0x124), param_1 != (cls_105b3ae4 *)0x0)) {
-    svc_screen_base_new((cls_105b2e98 *)param_1);
+    svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)param_1));
     param_1->field_0x48 = (uintptr_t)(&DAT_105b3ae4/*ROM*/);
     param_1->field_0x4c = 0;
     param_1->field_0x11c = 0;

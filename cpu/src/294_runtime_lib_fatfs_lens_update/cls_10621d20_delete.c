@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 void cls_10621d20_delete(cls_10621d20 *param_1,uint param_2)
 
@@ -19,7 +20,7 @@ void cls_10621d20_delete(cls_10621d20 *param_1,uint param_2)
     *(uint32_t *)&param_1->field_0x4c = (uint32_t)&DAT_10621d50;
     cls_105a2af8_delete(&param_1->field_0x70,2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    svc_screen_base_delete((int)param_1,0);
+    svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((int)param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

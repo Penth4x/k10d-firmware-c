@@ -14,11 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 int initialize_object_with_four_helpers_10489112(cls_105b3658 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
-  svc_screen_reset_repeat((int)param_1);
-  svc_screen_enable_display(param_1);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(param_1));
   clear_flag_at_offset_0x50_104894f6(param_1);
   sibling_item_register((void *)param_1,(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4);
   return (int)param_1;

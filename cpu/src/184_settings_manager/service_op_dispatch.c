@@ -13,6 +13,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
+#include "af_pint_disp_screen.h"
 #include "cpucom_cmd02_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "si_all_on_screen.h"
@@ -53,7 +55,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
   puVar12_h = (uint16_t *)frame_.auStack_f4;
   frame_.uStack_d8 = 0;
   heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
-  svc_screen_clear_osd((int)param_1);
+  svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
   if (param_2[4] == '\0') {
     if (param_2[10] == '\0') {
       if (param_2[9] == '\0') {
@@ -99,7 +101,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                               if (param_2[0xf] == '\0') {
                                 if (param_2[0x12] == '\0') {
                                   if (param_2[0x13] != '\0') {
-                                    svc_screen_clear_osd((int)param_1);
+                                    svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
                                     frame_.uStack_d8 = get_lens_fw_update_singleton();
                                   }
                                 }
@@ -111,24 +113,24 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                                 }
                               }
                               else {
-                                svc_screen_clear_osd((int)param_1);
+                                svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
                                 frame_.uStack_d8 = si_all_on_screen_get_instance();
                               }
                             }
                             else {
-                              svc_screen_clear_osd((int)param_1);
-                              iVar7 = af_pint_disp_screen_get_instance();
+                              svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
+                              iVar7 = (int)(uintptr_t)af_pint_disp_screen_get_instance();
                               *(uint32_t *)(iVar7 + 0x6c) = 1;
-                              frame_.uStack_d8 = af_pint_disp_screen_get_instance();
+                              frame_.uStack_d8 = (uint32_t)(uintptr_t)af_pint_disp_screen_get_instance();
                             }
                           }
                           else {
-                            svc_screen_clear_osd((int)param_1);
+                            svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
                              frame_.uStack_d8 = lens_com_check_screen_get_instance();
                           }
                         }
                         else {
-                          svc_screen_clear_osd((int)param_1);
+                          svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
                           frame_.uStack_d8 = get_or_init_singleton_10489b4e();
                         }
                       }
@@ -158,7 +160,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                   puVar12_h[1] = 0xb;
                   puVar12_h[3] = 0xff;
                   puVar12[0xb] = 0;
-                  svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+                  svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                                puVar12_h[3],puVar12[0xb]);
                   cVar1 = *(volatile char *)((int)param_1 + 0x31);
                   while (cVar1 == '\0') {
@@ -180,7 +182,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                 puVar12_h[1] = 0xb;
                 puVar12_h[3] = 0xff;
                 puVar12[0xb] = 0;
-                svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+                svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                              puVar12_h[3],puVar12[0xb]);
                 cVar1 = *(volatile char *)((int)param_1 + 0x31);
                 while (cVar1 == '\0') {
@@ -194,7 +196,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
               puVar12_h[1] = 0xb;
               puVar12_h[3] = 0xff;
               puVar12[0xb] = 0;
-              svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+              svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                            puVar12_h[3],puVar12[0xb]);
               cVar1 = *(volatile char *)((int)param_1 + 0x31);
               while (cVar1 == '\0') {
@@ -209,7 +211,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             puVar12[0xb] = 0;
             pvVar6 = (void *)0x8;
             puVar10 = frame_.auStack_ac;
-            svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+            svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                          puVar12_h[3],puVar12[0xb]);
             format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b32c4/*ROM*/,pvVar6,puVar10);
             pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
@@ -222,7 +224,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
             puVar12_h[1] = 0xb;
             puVar12_h[3] = 0xff;
             puVar12[0xb] = 0;
-            svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+            svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                          puVar12_h[3],puVar12[0xb]);
             cVar1 = *(volatile char *)((int)param_1 + 0x31);
             while (cVar1 == '\0') {
@@ -237,7 +239,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
           puVar12[0xb] = 0;
           pvVar6 = (void *)0x8;
           puVar10 = frame_.auStack_ac;
-          svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+          svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                        puVar12_h[3],puVar12[0xb]);
           format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3290/*ROM*/,pvVar6,puVar10);
           pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
@@ -249,7 +251,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
           puVar12_h[1] = 0xb;
           puVar12_h[3] = 0xff;
           puVar12[0xb] = 0;
-          svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+          svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                        puVar12_h[3],puVar12[0xb]);
           cVar1 = *(volatile char *)((int)param_1 + 0x31);
           while (cVar1 == '\0') {
@@ -264,7 +266,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
         puVar12[0xb] = 0;
         pvVar6 = (void *)0x8;
         puVar10 = frame_.auStack_ac;
-        svc_screen_draw_text((int)param_1,3,8,frame_.auStack_ac,puVar12_h[1],
+        svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),3,8,frame_.auStack_ac,puVar12_h[1],
                      puVar12_h[3],puVar12[0xb]);
         format_string_to_buffer_10545140(frame_.auStack_ac,&DAT_105b3244/*ROM*/,pvVar6,puVar10);
         pvVar6 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
@@ -283,7 +285,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
         puVar12_h[1] = 0xb;
         puVar12_h[3] = 0xff;
         puVar12[0xb] = 0;
-        svc_screen_draw_text((int)param_1,3,8,frame_.auStack_ac,puVar12_h[1],
+        svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),3,8,frame_.auStack_ac,puVar12_h[1],
                      puVar12_h[3],puVar12[0xb]);
         cVar1 = *(volatile char *)((int)param_1 + 0x31);
         while (cVar1 == '\0') {
@@ -302,7 +304,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
       puVar12_h[1] = 0xb;
       puVar12_h[3] = 0xff;
       puVar12[0xb] = 0;
-      svc_screen_draw_text((int)param_1,4,8,frame_.auStack_ac,puVar12_h[1],
+      svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,8,frame_.auStack_ac,puVar12_h[1],
                    puVar12_h[3],puVar12[0xb]);
       cVar1 = *(volatile char *)((int)param_1 + 0x31);
       while (cVar1 == '\0') {

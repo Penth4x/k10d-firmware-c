@@ -15,12 +15,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "ura4_menu.h"
 
 int initialize_object_with_four_helpers_1051f21a(cls_105d6e14 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
-  svc_screen_reset_repeat((int)param_1);
-  svc_screen_enable_display(param_1);
+  svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(param_1));
   ura4_menu_clear_exec_armed((Ura4MenuScreen *)(void *)param_1);
   ura4_menu_render_and_exec((Ura4MenuScreen *)(void *)param_1, (uint32_t)param_2, (uint32_t)param_3, (void *)(uint32_t)param_4);
   return (int)param_1;

@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 
 void call_two_init_helpers_1051f242(cls_105d6e14 *param_1)
 
 {
-  svc_screen_clear_osd((int)param_1);
-  svc_screen_disable_display((int)param_1);
+  svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_disable_display((SvcScreenBase *)(uintptr_t)((int)param_1));
   return;
 }

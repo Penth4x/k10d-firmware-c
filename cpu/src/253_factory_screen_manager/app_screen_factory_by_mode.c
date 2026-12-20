@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_menu_mgr.h"
 
 void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
 
@@ -47,7 +48,7 @@ void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
         pvVar1 = (void *)0x0;
         goto LAB_104e7336;
       }
-      iVar3 = svc_menu_mgr_get_instance();
+      iVar3 = (int)(uintptr_t)svc_menu_mgr_get_instance();
     }
     invoke_three_virtual_methods((uint32_t)(param_1),(int *)(iVar3));
     pvVar1 = *(void **)(iVar3 + 4);

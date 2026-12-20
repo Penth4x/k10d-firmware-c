@@ -16,13 +16,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "svc_screen_base.h"
 #include "service_ctrl.h"
 
 void lens_fw_update_slot4(cls_10621c8c *param_1)
 
 {
   svc_diag_ctrl_exit_service_mode((ServiceCtrl *)(uintptr_t)(param_1->field_0x0));
-  svc_screen_clear_osd((int)param_1);
-  svc_screen_disable_display((int)param_1);
+  svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
+  svc_screen_disable_display((SvcScreenBase *)(uintptr_t)((int)param_1));
   return;
 }
