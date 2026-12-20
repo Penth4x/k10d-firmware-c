@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 void clear_pointer_if_set(int param_1,void *param_2)
 
 {
   if (*(int *)((int)param_2 + 4) != 0) {
-    sdfs_driver_closedir(*(uint32_t *)(param_1 + 8), *(uint32_t *)((int)param_2 + 4));
+    sdfs_driver_closedir((SdFsDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 8)), *(uint32_t *)((int)param_2 + 4));
     *(uint32_t *)((int)param_2 + 4) = 0;
   }
   return;

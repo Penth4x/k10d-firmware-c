@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t find_and_activate_lens_fw_entry(void)

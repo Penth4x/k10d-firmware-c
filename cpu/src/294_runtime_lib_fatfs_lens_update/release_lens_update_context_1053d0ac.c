@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 uint32_t release_lens_update_context_1053d0ac(int param_1)
 

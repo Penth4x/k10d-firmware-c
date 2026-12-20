@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 /* WARNING: Instruction at (ram,0x1053fdc0) overlaps instruction at (ram,0x1053fdbe)
     */
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 int init_lens_update_context_1053b932(int param_1,uint *param_2)
 

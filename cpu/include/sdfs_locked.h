@@ -11,11 +11,12 @@
 #include <stdint.h>
 #include "frv_intrinsics.h"
 #include "sd_file_info.h"
+#include "sdfs_driver.h"
 
 typedef struct SdFsLocked {
   uint32_t vtable;     /* +0x00: &DAT_105ab47c (base_1059e4e0) */
   uint32_t fs_vtable;  /* +0x04: 0x105ab4cc (embedded cls_105ab430 iface) */
-  void    *fs_driver;  /* +0x08: underlying FAT driver handle */
+  SdFsDriver *fs_driver;  /* +0x08: underlying SdFsDriver instance */
   uint32_t mutex[2];   /* +0x0c..+0x13: embedded cls_105a2be0 lock */
 } SdFsLocked;
 

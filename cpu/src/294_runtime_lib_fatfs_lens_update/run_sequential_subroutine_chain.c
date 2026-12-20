@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 int run_sequential_subroutine_chain(int param_1,uint *param_2)
 

@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 uint32_t allocate_and_link_lens_fw_record(int param_1,int *param_2,uint *param_3)
 
 {

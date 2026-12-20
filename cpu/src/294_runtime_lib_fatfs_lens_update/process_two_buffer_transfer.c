@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 int process_two_buffer_transfer(uint32_t param_1,uint32_t param_2)
 
 {

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 #include "sdfs_locked.h"
 #include "rtc_clock_mgr.h"
 
@@ -51,7 +52,7 @@ uint32_t init_object_with_five_members(void *param_1)
       iVar5 = iVar5 + 4;
     } while (0 < *piVar1);
   }
-  uVar4 = (uint32_t)(sdfs_driver_new(0));
+  uVar4 = (uint32_t)(sdfs_driver_new((SdFsDriver *)(uintptr_t)(0)));
   *(uint32_t *)((int)param_1 + 8) = uVar4;
   iVar5 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   uVar7 = *(uint32_t *)(iVar5 + 4);

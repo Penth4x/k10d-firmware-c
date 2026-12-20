@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 int fetch_and_verify_buffer_entry(void *param_1,uint param_2,uint param_3,uint *param_4)
 

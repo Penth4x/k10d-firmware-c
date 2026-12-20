@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 int run_lens_update_sequence_1053f8de(uint32_t param_1, uint32_t param_x1)
 
 {

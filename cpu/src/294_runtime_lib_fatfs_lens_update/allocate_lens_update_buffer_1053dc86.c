@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 uint32_t allocate_lens_update_buffer_1053dc86(void *ctx)
 

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 void cls_105ab720_delete(cls_105ab720 *param_1, uint param_2)
 

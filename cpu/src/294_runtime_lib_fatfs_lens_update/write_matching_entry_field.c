@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param_4)
 

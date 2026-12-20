@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 #include "sd_file_info.h"
 #include "sdfs_locked.h"
 
@@ -115,7 +116,7 @@ uint32_t sdfs_locked_open(SdFsLocked *self,uint32_t param_2,uint32_t param_3,int
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_open((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3,param_4);
+  uVar1 = sdfs_driver_open(self->fs_driver, param_2, param_3, param_4);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -139,7 +140,7 @@ uint32_t sdfs_locked_close(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_close((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_close(self->fs_driver, param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -171,7 +172,7 @@ bool sdfs_locked_read(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uint32_
   call_kernel_with_short_id(self->mutex);
   iVar1 = (int)(uintptr_t)self->fs_driver;
   *piVar3 = param_4;
-  bVar2 = sdfs_driver_read(iVar1,param_2,param_3,1,*piVar3);
+  bVar2 = sdfs_driver_read((SdFsDriver *)(uintptr_t)(iVar1), param_2, param_3, 1, *piVar3);
   check_kernel_call_success_10459d88(self->mutex);
   return bVar2;
 }
@@ -197,7 +198,7 @@ uint32_t sdfs_locked_write(SdFsLocked *self,uint32_t param_2,uint32_t param_3,ui
   uint32_t uVar1;
   call_kernel_with_short_id(self->mutex);
   uVar1 = (uint32_t)(uintptr_t)self->fs_driver;
-  uVar1 = sdfs_driver_write(uVar1,param_2,param_3,param_4);
+  uVar1 = sdfs_driver_write((SdFsDriver *)(uintptr_t)(uVar1), param_2, param_3, param_4);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -224,7 +225,7 @@ uint32_t sdfs_locked_seek(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uin
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_seek((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3,param_4);
+  uVar1 = sdfs_driver_seek(self->fs_driver, param_2, param_3, param_4);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -249,7 +250,7 @@ uint32_t sdfs_locked_remove(SdFsLocked *self,void *param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_remove((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_remove(self->fs_driver, param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -275,7 +276,7 @@ uint32_t sdfs_locked_mkdir(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_mkdir((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_mkdir(self->fs_driver, param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -300,7 +301,7 @@ uint32_t sdfs_locked_rmdir(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_rmdir((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_rmdir(self->fs_driver, param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -318,7 +319,7 @@ int sdfs_locked_get_attr(SdFsLocked *self,void *param_2,uint8_t *param_3)
   
   call_kernel_with_short_id(self->mutex);
   uStack_c = 0;
-  bVar2 = sdfs_driver_get_attr((int)(uintptr_t)self->fs_driver,param_2,&uStack_c);
+  bVar2 = sdfs_driver_get_attr(self->fs_driver, param_2, &uStack_c);
   if (bVar2 == 0) {
     uVar1 = 0;
   }
@@ -347,7 +348,7 @@ uint32_t sdfs_locked_set_attr(SdFsLocked *self,void *param_2,uint32_t param_3)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_set_attr((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
+  uVar1 = sdfs_driver_set_attr(self->fs_driver, param_2, param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -372,7 +373,7 @@ uint32_t sdfs_locked_rename(SdFsLocked *self,uint32_t param_2,uint32_t param_3)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_rename((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
+  uVar1 = sdfs_driver_rename(self->fs_driver, param_2, param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -396,7 +397,7 @@ bool sdfs_locked_copy(SdFsLocked *self,void *param_2,void *param_3)
   bool bVar1;
   
   call_kernel_with_short_id(self->mutex);
-  bVar1 = sdfs_driver_copy((int)(uintptr_t)self->fs_driver,param_2,param_3);
+  bVar1 = sdfs_driver_copy(self->fs_driver, param_2, param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return bVar1;
 }
@@ -419,7 +420,7 @@ int sdfs_locked_move(SdFsLocked *self,char *param_2,char *param_3)
   int iVar1;
   
   call_kernel_with_short_id(self->mutex);
-  iVar1 = sdfs_driver_move((int)(uintptr_t)self->fs_driver,param_2,param_3);
+  iVar1 = sdfs_driver_move(self->fs_driver, param_2, param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return iVar1;
 }
@@ -434,7 +435,7 @@ uint sdfs_locked_stat(SdFsLocked *self,void *param_2,void *param_3)
   bool bVar1;
   
   call_kernel_with_short_id(self->mutex);
-  bVar1 = sdfs_driver_stat((int)(uintptr_t)self->fs_driver,param_2,param_3);
+  bVar1 = sdfs_driver_stat(self->fs_driver, param_2, param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return (uint)bVar1;
 }
@@ -460,7 +461,7 @@ uint32_t sdfs_locked_fstat(SdFsLocked *self,uint32_t param_2,void *param_3)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_fstat((uint32_t)(uintptr_t)self->fs_driver,param_2,param_3);
+  uVar1 = sdfs_driver_fstat(self->fs_driver, param_2, param_3);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -499,7 +500,7 @@ bool sdfs_locked_get_free_space(SdFsLocked *self,uint32_t param_2,uint32_t *para
   call_kernel_with_short_id(self->mutex);
   iVar1 = (int)(uintptr_t)self->fs_driver;
   *piVar3 = (int)&_cfg_14.uStack_c;
-  bVar2 = sdfs_driver_get_free_space(iVar1,param_2,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint *)*piVar3);
+  bVar2 = sdfs_driver_get_free_space((SdFsDriver *)(uintptr_t)(iVar1), param_2, &_cfg_14.uStack_14, &_cfg_14.uStack_10, (uint *)*piVar3);
   check_kernel_call_success_10459d88(self->mutex);
   *param_3 = _cfg_14.uStack_14;
   param_3[1] = _cfg_14.uStack_10;
@@ -641,7 +642,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
     if ((_cfg_40.cStack_28.field_0xd & 1) == 0) {
       uVar2 = 2;
     }
-    uVar2 = sdfs_driver_open_entry((uint32_t)(uintptr_t)self->fs_driver,_cfg_40.auStack_40[1],uVar2,param_4);
+    uVar2 = sdfs_driver_open_entry(self->fs_driver, _cfg_40.auStack_40[1], uVar2, param_4);
     clear_pointer_if_set((int)(uintptr_t)self,&_cfg_40.auStack_40[0]);
   }
   check_kernel_call_success_10459d88(self->mutex);
@@ -667,7 +668,7 @@ uint32_t sdfs_locked_mount(SdFsLocked *self, void *drive_name)
 {
   uint32_t result;
   call_kernel_with_short_id(self->mutex);
-  result = sdfs_driver_mount((char *)self->fs_driver, drive_name);
+  result = sdfs_driver_mount((SdFsDriver *)(uintptr_t)((char *)self->fs_driver), drive_name);
   check_kernel_call_success_10459d88(self->mutex);
   return result;
 }
@@ -692,7 +693,7 @@ uint32_t sdfs_locked_unmount(SdFsLocked *self,void *param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_unmount((int)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_unmount(self->fs_driver, param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -716,7 +717,7 @@ uint32_t sdfs_locked_is_mounted(SdFsLocked *self, void *drive_name)
 {
   uint32_t query_result;
   call_kernel_with_short_id(self->mutex);
-  query_result = sdfs_driver_is_mounted((uint32_t)(uintptr_t)self->fs_driver, (uint32_t)(uintptr_t)drive_name);
+  query_result = sdfs_driver_is_mounted(self->fs_driver, (uint32_t)(uintptr_t)drive_name);
   check_kernel_call_success_10459d88(self->mutex);
   return query_result;
 }
@@ -741,7 +742,7 @@ uint32_t sdfs_locked_is_write_protected(SdFsLocked *self,uint32_t param_2)
   uint32_t uVar1;
   
   call_kernel_with_short_id(self->mutex);
-  uVar1 = sdfs_driver_is_write_protected((uint32_t)(uintptr_t)self->fs_driver,param_2);
+  uVar1 = sdfs_driver_is_write_protected(self->fs_driver, param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -805,7 +806,7 @@ int sdfs_locked_match_dir_entry(SdFsLocked *self,int *param_2)
   puVar7 = frame_.auStack_254;
   iVar6 = 0;
   do {
-    bVar5 = sdfs_driver_readdir((int)(uintptr_t)self->fs_driver,param_2[1],frame_.auStack_228);
+    bVar5 = sdfs_driver_readdir(self->fs_driver, param_2[1], frame_.auStack_228);
     if (!bVar5) {
       return iVar6;
     }

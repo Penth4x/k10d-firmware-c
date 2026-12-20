@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 #include "sd_file_info.h"
 
 /* @k10d sd_file_info_new @ 0x104809a4

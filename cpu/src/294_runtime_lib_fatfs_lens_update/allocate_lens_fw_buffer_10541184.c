@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

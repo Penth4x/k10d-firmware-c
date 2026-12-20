@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_driver.h"
 
 uint32_t allocate_lens_update_buffers_1053b1e4(int param_1,uint *param_2)
 
