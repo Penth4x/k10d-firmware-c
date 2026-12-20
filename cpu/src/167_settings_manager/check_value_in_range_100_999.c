@@ -46,8 +46,8 @@ uint32_t check_value_in_range_100_999(int param_1)
   puVar3[0xf] = 0;
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],puVar3[0xb],puVar3[0xf]);
   uVar2 = 1;
-  iVar1 = get_or_create_singleton_object_1046d20c();
-  collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),auStack_10);
+  iVar1 = rtc_clock_mgr_get_instance();
+  rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),auStack_10);
   _cfg_20.puStack_1c = auStack_10;
   iVar1 = call_function_at_offset_8_104767f8(*(int *)(param_1 + 8));
   if (0x3e5 < iVar1) {

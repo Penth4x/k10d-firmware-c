@@ -37,9 +37,9 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
   } frame_;
   frame_.sStack_a = 0;
   cVar3 = *(char *)(param_1 + 9);
-  iVar4 = get_or_create_singleton_object_1046d20c();
+  iVar4 = rtc_clock_mgr_get_instance();
 
-  call_two_helpers_with_byte(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),
+  rtc_clock_get_home_time(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),
                (uint)*(byte *)((int)param_1 + 0x22),cVar3 != '\0');
   bVar6 = read_byte_at_offset_5((char *)((int)param_1 + 0x2a));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar6;

@@ -4875,7 +4875,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8c94_delete
+	.DATA.L	_screen_mgr_holder_delete
 	.DATA.L	0x00000000
 	.DATA.L	_screen_mgr_holder_create
 	.DATA.L	0x00000000
@@ -4888,55 +4888,55 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8d00_delete
+	.DATA.L	_settings_dispatcher_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_with_helpers_1046c13a
+	.DATA.L	_settings_dispatcher_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1046c178
+	.DATA.L	_settings_dispatcher_stub_true
 	.SECTION	VT_105a8e3c, CONST, LOCATE=0x105a8e3c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8e3c_delete
+	.DATA.L	_settings_disp_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_child_1046c534
+	.DATA.L	_settings_disp_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_child_1046c576
+	.DATA.L	_settings_disp_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_child_object_slot4_1046c59e
+	.DATA.L	_settings_disp_mgr_shutdown
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_field_pointer
+	.DATA.L	_settings_disp_mgr_diag_stack
 	.SECTION	VT_105a8fd0, CONST, LOCATE=0x105a8fd0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8fd0_delete
+	.DATA.L	_rtc_clock_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_fields_1046c89a
+	.DATA.L	_rtc_clock_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1046c8d0
+	.DATA.L	_rtc_clock_stub_true
 	.SECTION	VT_105a9000, CONST, LOCATE=0x105a9000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a9000_delete
+	.DATA.L	_rtc_clock_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_subobject_slot2
+	.DATA.L	_rtc_clock_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_child_1046d280
+	.DATA.L	_rtc_clock_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_1046d2a8
+	.DATA.L	_rtc_clock_mgr_shutdown
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a9068, CONST, LOCATE=0x105a9068
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a9068_delete
+	.DATA.L	_service_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_reset_field_at_offset_0x44
+	.DATA.L	_service_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1046d57e
+	.DATA.L	_service_ctrl_stub_true
 	.SECTION	VT_105a97bc, CONST, LOCATE=0x105a97bc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

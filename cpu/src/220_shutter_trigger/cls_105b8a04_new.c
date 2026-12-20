@@ -23,10 +23,10 @@ uint32_t * cls_105b8a04_new(cls_105b8a04 *_self_p1)
     *param_1 = 0x105b8a04/*ROM*/;
     cls_105a2af8_new((cls_105a2af8 *)((param_1 + 1)));
     param_1[3] = 0;
-    alloc_and_zero_struct_1046c686(param_1 + 4);
+    settings_snap_new(param_1 + 4);
     param_1[0x21b] = 0;
     param_1[0x21c] = 0;
-    iVar1 = get_or_create_singleton_object_1046c502();
+    iVar1 = settings_disp_mgr_get_instance();
     param_1[3] = *(uint32_t *)(iVar1 + 4);
     wait_flg_obj(param_1 + 1,0);
   }

@@ -692,7 +692,7 @@
 	.SECTION	FP_10011f78, CONST, LOCATE=0x10011f78
 	.DATA.L	_cpucom_static_init
 	.SECTION	FP_10011f7c, CONST, LOCATE=0x10011f7c
-	.DATA.L	_compute_two_derived_values
+	.DATA.L	_rtc_clock_static_init
 	.SECTION	FP_10011f80, CONST, LOCATE=0x10011f80
 	.DATA.L	_initialize_object_array_1048439c
 	.SECTION	FP_10011f84, CONST, LOCATE=0x10011f84
@@ -8918,45 +8918,45 @@
 	.SECTION	FP_105a8ba8, CONST, LOCATE=0x105a8ba8
 	.DATA.L	_screen_mgr_task
 	.SECTION	FP_105a8d24, CONST, LOCATE=0x105a8d24
-	.DATA.L	_empty_stub_1046c17c
+	.DATA.L	_settings_dispatcher_stub_noop
 	.SECTION	FP_105a8d2c, CONST, LOCATE=0x105a8d2c
-	.DATA.L	_alloc_and_init_event_pair
+	.DATA.L	_settings_dispatcher_post
 	.SECTION	FP_105a8d34, CONST, LOCATE=0x105a8d34
-	.DATA.L	_set_flag_if_check_passes_1046c206
+	.DATA.L	_settings_dispatcher_on_ack
 	.SECTION	FP_105a8d3c, CONST, LOCATE=0x105a8d3c
-	.DATA.L	_signal_completion_and_notify
+	.DATA.L	_settings_dispatcher_handle_req
 	.SECTION	FP_105a8d44, CONST, LOCATE=0x105a8d44
-	.DATA.L	_return_1_stub_1046c410
+	.DATA.L	_settings_dispatcher_stub_one
 	.SECTION	FP_105a8d54, CONST, LOCATE=0x105a8d54
-	.DATA.L	_cls_105a8d00_delete
+	.DATA.L	_settings_dispatcher_delete
 	.SECTION	FP_105a8d5c, CONST, LOCATE=0x105a8d5c
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105a8d64, CONST, LOCATE=0x105a8d64
-	.DATA.L	_signal_completion_and_notify
+	.DATA.L	_settings_dispatcher_handle_req
 	.SECTION	FP_105a8d74, CONST, LOCATE=0x105a8d74
-	.DATA.L	_cls_105a8d00_delete
+	.DATA.L	_settings_dispatcher_delete
 	.SECTION	FP_105a8d7c, CONST, LOCATE=0x105a8d7c
-	.DATA.L	_set_flag_if_check_passes_1046c206
+	.DATA.L	_settings_dispatcher_on_ack
 	.SECTION	FP_105a8d8c, CONST, LOCATE=0x105a8d8c
-	.DATA.L	_cls_105a8d00_delete
+	.DATA.L	_settings_dispatcher_delete
 	.SECTION	FP_105a8d94, CONST, LOCATE=0x105a8d94
-	.DATA.L	_return_1_stub_1046c410
+	.DATA.L	_settings_dispatcher_stub_one
 	.SECTION	FP_105a8d9c, CONST, LOCATE=0x105a8d9c
-	.DATA.L	_alloc_and_init_event_pair
+	.DATA.L	_settings_dispatcher_post
 	.SECTION	FP_105a8ff4, CONST, LOCATE=0x105a8ff4
-	.DATA.L	_empty_stub_1046c8d4
+	.DATA.L	_rtc_clock_stub_noop
 	.SECTION	FP_105a908c, CONST, LOCATE=0x105a908c
-	.DATA.L	_empty_stub_1046d582
+	.DATA.L	_service_ctrl_stub_noop
 	.SECTION	FP_105a9094, CONST, LOCATE=0x105a9094
 	.DATA.L	_svc_ctrl_on_cpucom_event
 	.SECTION	FP_105a909c, CONST, LOCATE=0x105a909c
 	.DATA.L	_svc_ctrl_on_blink_timer_0x2d
 	.SECTION	FP_105a90ac, CONST, LOCATE=0x105a90ac
-	.DATA.L	_cls_105a9068_delete
+	.DATA.L	_service_ctrl_delete
 	.SECTION	FP_105a90b4, CONST, LOCATE=0x105a90b4
 	.DATA.L	_svc_ctrl_on_cpucom_event
 	.SECTION	FP_105a90c4, CONST, LOCATE=0x105a90c4
-	.DATA.L	_cls_105a9068_delete
+	.DATA.L	_service_ctrl_delete
 	.SECTION	FP_105a90cc, CONST, LOCATE=0x105a90cc
 	.DATA.L	_svc_ctrl_on_blink_timer_0x2d
 	.SECTION	FP_105a90d4, CONST, LOCATE=0x105a90d4

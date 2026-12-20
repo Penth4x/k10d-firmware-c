@@ -11,6 +11,6 @@ uint32_t read_state_at_offset_16(int param_1,int r5_in)
 {
   uint32_t uVar1;
   
-  uVar1 = read_struct_field_at_index_1046c7ca(param_1 + 0x10,r5_in);
+  uVar1 = settings_snap_get_word(param_1 + 0x10,r5_in);
   return uVar1;
 }

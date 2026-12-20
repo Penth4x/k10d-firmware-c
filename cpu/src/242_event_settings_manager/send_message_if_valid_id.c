@@ -6,8 +6,8 @@
  * summary:
  *   Checks if param_2 is non-zero. If so, it initializes a local structure via
  *   alloc_and_init_small_struct_1045c524, retrieves a context pointer from
- *   get_or_create_singleton_object_1046d20c, and passes the structure to
- *   collect_and_forward_object_state. It then calls get_or_init_sram_block_1049c644 and
+ *   rtc_clock_mgr_get_instance, and passes the structure to
+ *   rtc_clock_get_local_time. It then calls get_or_init_sram_block_1049c644 and
  *   format_timestamp_string to process the structure into a buffer, and finally calls
  *   copy_bytes_to_struct_field with param_2 and the buffer. Returns true if param_2 was
  *   non-zero.
@@ -30,8 +30,8 @@ bool send_message_if_valid_id(uint32_t param_1, int param_2, uint32_t param_x2)
   } frame_;
   if (param_2 != 0) {
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-    iVar1 = get_or_create_singleton_object_1046d20c();
-    collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
+    iVar1 = rtc_clock_mgr_get_instance();
+    rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
     uVar2 = get_or_init_sram_block_1049c644();
     format_timestamp_string(uVar2,frame_.auStack_10,frame_.acStack_24);
     copy_bytes_to_struct_field(param_2,frame_.acStack_24,0x14);

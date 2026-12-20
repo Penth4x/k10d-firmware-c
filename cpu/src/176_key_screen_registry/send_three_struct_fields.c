@@ -9,8 +9,8 @@
 uint32_t send_three_struct_fields(void *param_1,int param_2)
 
 {
-  write_word_to_struct_array(param_2,*(uint32_t *)((int)param_1 + 0x14),1);
-  write_word_to_struct_array(param_2,*(uint32_t *)((int)param_1 + 0xc),2);
-  write_word_to_struct_array(param_2,*(uint32_t *)((int)param_1 + 0x10),3);
+  settings_snap_set_word(param_2,*(uint32_t *)((int)param_1 + 0x14),1);
+  settings_snap_set_word(param_2,*(uint32_t *)((int)param_1 + 0xc),2);
+  settings_snap_set_word(param_2,*(uint32_t *)((int)param_1 + 0x10),3);
   return 0;
 }

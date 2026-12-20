@@ -5,7 +5,7 @@
  *   Updates fields in a struct based on a setting flag and dispatches virtual calls with
  *   computed parameters.
  * summary:
- *   The function reads a flag from param_1 and calls call_two_helpers_with_byte. It then
+ *   The function reads a flag from param_1 and calls rtc_clock_get_home_time. It then
  *   reads two values via read_byte_at_offset_5/fc and stores them in param_1. Based on
  *   setting_get(param_1[2], 0xa4), it branches to send a series of virtual calls with
  *   different parameters (0x1e8, 0x230, etc.) and updates specific fields in param_1 (0x26,
@@ -35,9 +35,9 @@ void update_object_fields_and_dispatch(cls_10597c80 *_self_p1,uint32_t param_2)
   } frame_;
   frame_.sStack_a = 0;
   cVar3 = *(char *)(param_1 + 9);
-  iVar4 = get_or_create_singleton_object_1046d20c();
+  iVar4 = rtc_clock_mgr_get_instance();
 
-  call_two_helpers_with_byte(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),param_2,cVar3 != '\0')
+  rtc_clock_get_home_time(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),param_2,cVar3 != '\0')
   ;
   bVar6 = read_byte_at_offset_5((char *)((int)param_1 + 0x2a));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar6;

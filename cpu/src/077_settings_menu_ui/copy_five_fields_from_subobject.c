@@ -6,8 +6,8 @@
  *   parent object.
  * summary:
  *   The function takes a pointer to an object (param_1) and a pointer to a sub-object at
- *   offset 0x2e (pvVar4). It calls get_or_create_singleton_object_1046d20c to get a context
- *   pointer, then uses collect_and_forward_object_state to copy a 4-byte value from that
+ *   offset 0x2e (pvVar4). It calls rtc_clock_mgr_get_instance to get a context
+ *   pointer, then uses rtc_clock_get_local_time to copy a 4-byte value from that
  *   context into the sub-object. It then calls five accessor functions
  *   (read_first_word_1045c66c, read_byte_at_offset_three, read_byte_at_offset_two,
  *   read_byte_at_offset_5, read_byte_at_offset_six) on the sub-object and stores the
@@ -27,9 +27,9 @@ void copy_five_fields_from_subobject(void *param_1)
   byte bVar3;
   void *pvVar4;
   
-  iVar1 = get_or_create_singleton_object_1046d20c();
+  iVar1 = rtc_clock_mgr_get_instance();
   pvVar4 = (void *)((int)param_1 + 0x2e);
-  collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),pvVar4);
+  rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),pvVar4);
   uVar2 = read_first_word_1045c66c(pvVar4);
   *(uint16_t *)((int)param_1 + 0x24) = uVar2;
   bVar3 = read_byte_at_offset_three(pvVar4);

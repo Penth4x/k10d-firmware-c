@@ -7,8 +7,8 @@
  *   Checks a byte at offset 0x50c in a structure pointed to by param_1+8. If zero, it calls
  *   format_timestamp_string to format data from param_1+0xc into a stack buffer. Otherwise,
  *   it initializes a structure via alloc_and_init_small_struct_1045c524, retrieves a
- *   pointer via get_or_create_singleton_object_1046d20c, copies data via
- *   collect_and_forward_object_state, formats it via format_timestamp_string, and cleans up
+ *   pointer via rtc_clock_mgr_get_instance, copies data via
+ *   rtc_clock_get_local_time, formats it via format_timestamp_string, and cleans up
  *   via free_heap_if_flag_set_1045c56c. Finally, it calls copy_bytes_to_struct_field to
  *   send the formatted buffer (length 0x14) to param_2.
  * @end */
@@ -34,8 +34,8 @@ void format_and_send_message_1051c894(int param_1,int param_2)
   }
   else {
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-    iVar1 = get_or_create_singleton_object_1046d20c();
-    collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
+    iVar1 = rtc_clock_mgr_get_instance();
+    rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
     uVar2 = get_or_init_sram_block_1049c644();
     format_timestamp_string(uVar2,frame_.auStack_10,frame_.acStack_24);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);

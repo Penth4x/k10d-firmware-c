@@ -24,7 +24,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   uint32_t uVar3;
   uint32_t uVar4;
   
-  iVar1 = get_or_create_singleton_object_1046c502();
+  iVar1 = settings_disp_mgr_get_instance();
   uVar4 = *(uint32_t *)(iVar1 + 4);
   pv_alloc_ = heap_alloc((void *)0x18);
   iVar1 = (uintptr_t)pv_alloc_;
@@ -36,7 +36,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 8) = iVar1;
   initialize_object_from_globals(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x23), (uint32_t)(*(uint32_t *)(param_1 + 8)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x23), (uint32_t)(*(uint32_t *)(param_1 + 8)));
   pv_alloc_ = heap_alloc((void *)0x10);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -47,7 +47,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0xc) = iVar1;
   copy_two_fields_from_global(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x1d), (uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x1d), (uint32_t)(*(uint32_t *)(param_1 + 0xc)));
   pv_alloc_ = heap_alloc((void *)0x34);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -58,8 +58,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x10) = iVar1;
   populate_struct_from_three_sources(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x10), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
-  FUN_1046c236((int)(uVar4), (int)(0x11), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x10), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x11), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
   pv_alloc_ = heap_alloc((void *)0x14);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -70,8 +70,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x14) = iVar1;
   copy_three_fields_from_source_1042a8ba(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x16), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
-  FUN_1046c236((int)(uVar4), (int)(0x17), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x16), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x17), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
   pv_alloc_ = heap_alloc((void *)0x14);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -82,8 +82,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x18) = iVar1;
   copy_three_fields_from_source_1042b4aa(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x14), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
-  FUN_1046c236((int)(uVar4), (int)(0x15), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x14), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x15), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
   pv_alloc_ = heap_alloc((void *)0x20);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -94,8 +94,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x1c) = iVar1;
   copy_state_fields_from_source(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x1a), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
-  FUN_1046c236((int)(uVar4), (int)(0x1b), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x1a), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x1b), (uint32_t)(*(uint32_t *)(param_1 + 0x1c)));
   pv_alloc_ = heap_alloc((void *)0x14);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -106,7 +106,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x20) = iVar1;
   copy_three_fields_from_struct(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x13), (uint32_t)(*(uint32_t *)(param_1 + 0x20)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x13), (uint32_t)(*(uint32_t *)(param_1 + 0x20)));
   pv_alloc_ = heap_alloc((void *)0x10);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -119,8 +119,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   iVar2 = get_or_create_camera_object();
   *(uint32_t *)(iVar1 + 8) = *(uint32_t *)(iVar2 + 0x10);
   copy_word_from_global_1042e68a(*(uint32_t *)(param_1 + 0x24),0);
-  FUN_1046c236((int)(uVar4), (int)(4), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
-  FUN_1046c236((int)(uVar4), (int)(5), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(4), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(5), (uint32_t)(*(uint32_t *)(param_1 + 0x24)));
   pv_alloc_ = heap_alloc((void *)0x38);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -131,7 +131,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x28) = iVar1;
   initialize_object_fields_1042e1f4(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(9), (uint32_t)(*(uint32_t *)(param_1 + 0x28)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(9), (uint32_t)(*(uint32_t *)(param_1 + 0x28)));
   pv_alloc_ = heap_alloc((void *)0x10);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -150,8 +150,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(iVar1 + 8) = iVar2;
   copy_word_from_global_104df702(*(uint32_t *)(param_1 + 0x2c),0);
-  FUN_1046c236((int)(uVar4), (int)(2), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
-  FUN_1046c236((int)(uVar4), (int)(3), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(2), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(3), (uint32_t)(*(uint32_t *)(param_1 + 0x2c)));
   pv_alloc_ = heap_alloc((void *)0x18);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -162,8 +162,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x30) = iVar1;
   populate_struct_from_three_getters(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x18), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
-  FUN_1046c236((int)(uVar4), (int)(0x19), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x18), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x19), (uint32_t)(*(uint32_t *)(param_1 + 0x30)));
   pv_alloc_ = heap_alloc((void *)0x20);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -174,8 +174,8 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   }
   *(int *)(param_1 + 0x34) = iVar1;
   initialize_status_struct(iVar1,0);
-  FUN_1046c236((int)(uVar4), (int)(0x20), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
-  FUN_1046c236((int)(uVar4), (int)(0x21), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x20), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0x21), (uint32_t)(*(uint32_t *)(param_1 + 0x34)));
   pv_alloc_ = heap_alloc((void *)0x7c);
   iVar1 = (uintptr_t)pv_alloc_;
   if (iVar1 == 0) {
@@ -191,7 +191,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x5c) = *(uint32_t *)(param_1 + 0x10);
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x58) = *(uint32_t *)(param_1 + 0x30);
   uVar3 = copy_state_from_source(*(uint32_t *)(param_1 + 4),0);
-  FUN_1046c236((int)(uVar4), (int)(0), (uint32_t)(*(uint32_t *)(param_1 + 4)));
-  FUN_1046c236((int)(uVar4), (int)(1), (uint32_t)(*(uint32_t *)(param_1 + 4)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(0), (uint32_t)(*(uint32_t *)(param_1 + 4)));
+  settings_dispatcher_register_slot((int)(uVar4), (int)(1), (uint32_t)(*(uint32_t *)(param_1 + 4)));
   return uVar3;
 }

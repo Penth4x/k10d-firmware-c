@@ -326,11 +326,11 @@
 	.SECTION	DP_1001db8c, CONST, LOCATE=0x1001db8c
 	.DATA.L	_fw_update_mgr_delete
 	.SECTION	DP_1001dba0, CONST, LOCATE=0x1001dba0
-	.DATA.L	_cls_105a8c94_delete
+	.DATA.L	_screen_mgr_holder_delete
 	.SECTION	DP_1001dbb4, CONST, LOCATE=0x1001dbb4
-	.DATA.L	_cls_105a8e3c_delete
+	.DATA.L	_settings_disp_mgr_delete
 	.SECTION	DP_1001dbc8, CONST, LOCATE=0x1001dbc8
-	.DATA.L	_cls_105a9000_delete
+	.DATA.L	_rtc_clock_mgr_delete
 	.SECTION	DP_1001dbdc, CONST, LOCATE=0x1001dbdc
 	.DATA.L	_cls_105a97bc_delete
 	.SECTION	DP_1001dbf0, CONST, LOCATE=0x1001dbf0

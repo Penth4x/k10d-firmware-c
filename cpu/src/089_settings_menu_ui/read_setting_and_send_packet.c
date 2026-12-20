@@ -7,10 +7,10 @@
  * summary:
  *   The function retrieves a setting (0x96) from the object's context. Based on whether
  *   that setting is 1, it selects a secondary setting (0xa6 or 0xa5) and a tertiary setting
- *   (0xa8 or 0xa7). It then calls call_two_helpers_with_byte with these values and a flag
+ *   (0xa8 or 0xa7). It then calls rtc_clock_get_home_time with these values and a flag
  *   indicating if the tertiary setting is non-zero. Finally, it copies 8 bytes from offset
  *   0x2a of the input object to the stack and passes them to
- *   forward_param_to_helper_1046c8e8 and free_heap_if_flag_set_1045c56c.
+ *   rtc_clock_hw_read_time and free_heap_if_flag_set_1045c56c.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -35,10 +35,10 @@ void read_setting_and_send_packet(int param_1)
     iVar1 = 0xa7;
   }
   iVar1 = setting_get(*(int *)(param_1 + 8),iVar1);
-  iVar3 = get_or_create_singleton_object_1046d20c();
+  iVar3 = rtc_clock_mgr_get_instance();
 
-  call_two_helpers_with_byte(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x2a),uVar2,iVar1 != 0);
-  iVar1 = get_or_create_singleton_object_1046d20c();
+  rtc_clock_get_home_time(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x2a),uVar2,iVar1 != 0);
+  iVar1 = rtc_clock_mgr_get_instance();
   iVar3 = *(int *)(iVar1 + 4);
   iVar1 = 8;
   do {
@@ -46,7 +46,7 @@ void read_setting_and_send_packet(int param_1)
     auStack_10[iVar4] = *(uint8_t *)(iVar4 + param_1 + 0x2a);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  forward_param_to_helper_1046c8e8(iVar3,auStack_10);
+  rtc_clock_hw_read_time(iVar3,auStack_10);
   free_heap_if_flag_set_1045c56c(auStack_10,2);
   return;
 }

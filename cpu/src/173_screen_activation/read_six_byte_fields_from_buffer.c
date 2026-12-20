@@ -16,7 +16,7 @@ void read_six_byte_fields_from_buffer(uint *param_1)
   uint16_t auStack_10 [4];
   
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-  collect_and_forward_object_state(uRam80010034,auStack_10);
+  rtc_clock_get_local_time(uRam80010034,auStack_10);
   bVar2 = read_byte_at_offset_seven(auStack_10);
   *param_1 = (uint)bVar2;
   bVar2 = read_byte_at_offset_six(auStack_10);

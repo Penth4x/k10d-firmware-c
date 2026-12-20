@@ -7,8 +7,8 @@
  * summary:
  *   The function initializes a local buffer and calls dispatch_actuator_drive_command with
  *   specific parameters. It retrieves a pointer via
- *   get_or_create_singleton_object_1046d20c, processes data through
- *   alloc_and_init_small_struct_1045c524 and forward_param_to_helper_1046c8e8, and reads
+ *   rtc_clock_mgr_get_instance, processes data through
+ *   alloc_and_init_small_struct_1045c524 and rtc_clock_hw_read_time, and reads
  *   two bytes via read_byte_at_offset_six and read_byte_at_offset_seven. These values are
  *   passed to format_string_to_buffer_10545140, followed by multiple calls to
  *   dispatch_actuator_drive_command with different command codes (4 and 5) and data
@@ -42,9 +42,9 @@ void issue_sequential_command_updates(int param_1)
   puVar8 = (uint8_t *)auStackY_a0;
   puVar8_h = (uint16_t *)auStackY_a0;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
-  iVar2 = get_or_create_singleton_object_1046d20c();
+  iVar2 = rtc_clock_mgr_get_instance();
   iVar1 = *(int *)(iVar2 + 4);
-  process_param_with_helper(iVar1);
+  rtc_clock_set_epoch_default(iVar1);
   puVar8[3] = 0;
   puVar8[7] = 0;
   puVar8[0xb] = 0;
@@ -57,9 +57,9 @@ void issue_sequential_command_updates(int param_1)
     frame_.auStack_19[iVar2] = ((uint8_t *)frame_.auStack_10)[iVar2 - 1];
     iVar2 = iVar7;
   } while (iVar7 != 0);
-  forward_param_to_helper_1046c8e8(iVar1,frame_.auStack_19 + 1);
+  rtc_clock_hw_read_time(iVar1,frame_.auStack_19 + 1);
   free_heap_if_flag_set_1045c56c(frame_.auStack_19 + 1,2);
-  uVar3 = call_helper_with_second_arg_1046c8d6(iVar1,puVar6);
+  uVar3 = rtc_clock_hw_write_time(iVar1,puVar6);
   bVar4 = read_byte_at_offset_six(puVar6);
   bVar5 = read_byte_at_offset_seven(puVar6);
   format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a9b74/*ROM*/,(void *)(uint)bVar4,(void *)(uint)bVar5);

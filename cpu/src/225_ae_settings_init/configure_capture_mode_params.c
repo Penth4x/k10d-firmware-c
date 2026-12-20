@@ -56,8 +56,8 @@ configure_capture_mode_params(int param_1,uint32_t param_2,int param_3,uint32_t 
   settings_refresh_working_copy(*(void **)(iVar3 + 0x14));
   iVar3 = get_or_create_singleton_object_10485138();
   copy_836_bytes(*(uint32_t *)(iVar3 + 0x14),param_1 + 0x528);
-  iVar3 = get_or_create_singleton_object_1046d20c();
-  collect_and_forward_object_state(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x86c));
+  iVar3 = rtc_clock_mgr_get_instance();
+  rtc_clock_get_local_time(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x86c));
   pcVar5 = (cls_105aadf4 *)(param_1 + 0x350);
   reset_object_state_fields_1047dd22(pcVar5);
   *(int *)(param_1 + 0x470) = param_1 + 0x528;

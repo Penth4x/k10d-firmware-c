@@ -4,7 +4,7 @@
  * purpose:
  *   Forwards three arguments to a callee, adding 0x10 to the first argument.
  * summary:
- *   This function is a thin wrapper that calls write_word_to_struct_array with param_1 +
+ *   This function is a thin wrapper that calls settings_snap_set_word with param_1 +
  *   0x10, param_2, and param_3. It performs no other operations or side effects. The prior
  *   analysis suggesting this is a shutter trigger is not supported by the pseudocode, which
  *   shows only a single indirect call with an offset adjustment.
@@ -18,6 +18,6 @@
 void camera_shutter_trigger(int param_1,uint32_t param_2,int param_3)
 
 {
-  write_word_to_struct_array(param_1 + 0x10,param_2,param_3);
+  settings_snap_set_word(param_1 + 0x10,param_2,param_3);
   return;
 }

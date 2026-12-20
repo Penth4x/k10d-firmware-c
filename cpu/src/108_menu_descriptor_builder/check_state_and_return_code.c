@@ -6,10 +6,10 @@
  *   on the result and a flag.
  * summary:
  *   The function reads a byte from param_3 at offset 0x859. It calls
- *   set_struct_field_at_offset_4 with 0, then calls cpucom_status_ctx_get_field with a
+ *   settings_snap_set_header_b with 0, then calls cpucom_status_ctx_get_field with a
  *   value from param_1+0x10 and 1. If the result is 2 or 3, it checks the previously read
- *   byte; if it is 0, it calls set_struct_field_at_offset_4 with 2, gets a value from
- *   add_eight_to_param, passes it to read_two_values_from_object_1042b964, and returns 0.
+ *   byte; if it is 0, it calls settings_snap_set_header_b with 2, gets a value from
+ *   settings_snap_data_ptr, passes it to read_two_values_from_object_1042b964, and returns 0.
  *   Otherwise, it returns 0x83 if the state was 2/3, or 0x84 otherwise.
  * @end */
 #include "frv_intrinsics.h"
@@ -26,7 +26,7 @@ uint32_t check_state_and_return_code(cls_1059e7c8 *param_1,uint32_t param_2,int 
   uint32_t uVar4;
   
   cVar1 = *(char *)(param_3 + 0x859);
-  set_struct_field_at_offset_4(param_3,0);
+  settings_snap_set_header_b(param_3,0);
   iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x10)), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
@@ -35,8 +35,8 @@ uint32_t check_state_and_return_code(cls_1059e7c8 *param_1,uint32_t param_2,int 
   if (bVar2) {
     uVar4 = 0x83;
     if (cVar1 == '\0') {
-      set_struct_field_at_offset_4(param_3,2);
-      uVar4 = add_eight_to_param(param_3);
+      settings_snap_set_header_b(param_3,2);
+      uVar4 = settings_snap_data_ptr(param_3);
       read_two_values_from_object_1042b964((int)(param_1),(int *)(uVar4));
       uVar4 = 0;
     }

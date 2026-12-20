@@ -8,7 +8,7 @@
  *   The function checks if a byte at offset 0x20 in the struct pointed to by param_1 is
  *   zero and param_4 is non-zero. It calls extract_bitfield_with_offset twice to compute
  *   sizes, updates the integer at offset 0xc if the sum is larger, and then calls
- *   copy_words_with_offset with the struct field at offset 8 and the computed sizes.
+ *   settings_snap_load_range with the struct field at offset 8 and the computed sizes.
  *   Returns 1 on success, 0 otherwise.
  * @end */
 #include "frv_intrinsics.h"
@@ -29,7 +29,7 @@ uint32_t update_buffer_size_and_dispatch(int param_1,uint32_t param_2,uint32_t p
     if (*(uint *)(param_1 + 0xc) < (uint)(iVar2 + iVar3)) {
       *(int *)(param_1 + 0xc) = iVar2 + iVar3;
     }
-    copy_words_with_offset(*(uint32_t *)(param_1 + 8),param_2,iVar3,iVar2);
+    settings_snap_load_range(*(uint32_t *)(param_1 + 8),param_2,iVar3,iVar2);
     uVar1 = 1;
   }
   return uVar1;

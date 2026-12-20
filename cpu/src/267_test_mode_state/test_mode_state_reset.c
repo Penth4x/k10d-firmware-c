@@ -50,8 +50,8 @@ void test_mode_state_reset(void *param_1)
   settings_refresh_working_copy(*(void **)(iVar1 + 8));
   iVar1 = get_or_create_singleton_object_10485138();
   copy_836_bytes(*(uint32_t *)(iVar1 + 8),(int)param_1 + 0x164);
-  iVar1 = get_or_create_singleton_object_1046d20c();
-  collect_and_forward_object_state(*(uint32_t *)(iVar1 + 4),(char *)((int)param_1 + 0x4a8));
+  iVar1 = rtc_clock_mgr_get_instance();
+  rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),(char *)((int)param_1 + 0x4a8));
   cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar5),(char *)((int)param_1 + 0x4b0));
   *(uint32_t *)((int)param_1 + 0x500) = 0;
   *(uint32_t *)((int)param_1 + 0x504) = 0;

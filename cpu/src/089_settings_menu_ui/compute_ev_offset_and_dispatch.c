@@ -43,10 +43,10 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
   } frame_;
   frame_.sStack_a = 0;
   bVar14 = *(char *)(param_1 + 9) != '\0';
-  iVar6 = get_or_create_singleton_object_1046d20c();
+  iVar6 = rtc_clock_mgr_get_instance();
 
   pvVar12 = (void *)(uint)bVar14;
-  call_two_helpers_with_byte(*(uint32_t *)(iVar6 + 4),(uint16_t *)((int)param_1 + 0x2e),
+  rtc_clock_get_home_time(*(uint32_t *)(iVar6 + 4),(uint16_t *)((int)param_1 + 0x2e),
                (uint)*(byte *)((int)param_1 + 0x22),bVar14);
   bVar10 = read_byte_at_offset_5((char *)((int)param_1 + 0x2e));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar10;

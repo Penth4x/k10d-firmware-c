@@ -23,7 +23,7 @@ ScreenManagerHolder *screen_mgr_holder_get_instance(void)
 {
   if (_DAT_80048754/*SDRAM*/ == 0) {
     _DAT_80048754/*SDRAM*/ = 1;
-    cls_105a8c94_new((cls_105a8c94 *)0x8004874c/*SDRAM*/);
+    screen_mgr_holder_new((cls_105a8c94 *)0x8004874c/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8000fea0/*SDRAM*/);
   }
   return (ScreenManagerHolder *)0x8004874c/*SDRAM*/;

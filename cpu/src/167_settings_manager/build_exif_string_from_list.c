@@ -119,8 +119,8 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   puVar4[0xb] = 0;
   puVar4[0xf] = 0;
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
-  iVar3 = get_or_create_singleton_object_1046d20c();
-  collect_and_forward_object_state(*(uint32_t *)(iVar3 + 4),auStack_10);
+  iVar3 = rtc_clock_mgr_get_instance();
+  rtc_clock_get_local_time(*(uint32_t *)(iVar3 + 4),auStack_10);
   puVar4[3] = 0;
   puVar4[7] = 0x3a;
   format_ordered_numeric_fields(param_1,&_cfg_68.cStack_60,auStack_10,0,puVar4[3],puVar4[7]);

@@ -7,7 +7,7 @@
  * summary:
  *   The function reads an integer at offset 0x14 of the object pointed to by param_1. If
  *   this value is zero, it immediately returns 0x80. If the value is non-zero, it calls
- *   read_struct_field_at_index_1046c7ca with param_2 and 0, calls set_flg_obj on the
+ *   settings_snap_get_word with param_2 and 0, calls set_flg_obj on the
  *   pointer at offset 0x20 of param_1, and calls clear_three_struct_fields with param_1,
  *   then returns 0. The specific roles of the callees and the object structure are not
  *   known from the provided context.
@@ -26,7 +26,7 @@ uint32_t check_and_activate_object(void *param_1,int param_2)
   }
   else {
     set_flg_obj((uint32_t *)((int)param_1 + 0x20),
-                read_struct_field_at_index_1046c7ca(param_2,0) == 0 ? 0x1 : 0x2);
+                settings_snap_get_word(param_2,0) == 0 ? 0x1 : 0x2);
     clear_three_struct_fields((int)param_1);
     uVar1 = 0;
   }

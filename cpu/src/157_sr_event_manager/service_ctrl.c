@@ -1856,16 +1856,16 @@ void svc_write_8byte_param_block(ServiceCtrl *self, int arg2, int arg3)
   uint8_t buf[8];
   int i;
 
-  singleton = get_or_create_singleton_object_1046d20c();
+  singleton = rtc_clock_mgr_get_instance();
   handler = *(int *)(singleton + 4);
   if (arg3 != 0) {
     for (i = 0; i < 8; i++) {
       buf[i] = *(uint8_t *)(arg2 + i);
     }
-    forward_param_to_helper_1046c8e8(handler, buf);
+    rtc_clock_hw_read_time(handler, buf);
     free_heap_if_flag_set_1045c56c(buf, 2);
   }
-  call_helper_with_second_arg_1046c8d6(handler, (uint16_t *)(arg2));
+  rtc_clock_hw_write_time(handler, (uint16_t *)(arg2));
 }
 
 /* @k10d svc_sdram_dma_verify_test @ 0x1047038c
@@ -1916,16 +1916,16 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
     offset = offset + 0x10;
   } while (-1 < loop_count);
 
-  int singleton = get_or_create_singleton_object_1046d20c();
+  int singleton = rtc_clock_mgr_get_instance();
   uint32_t handler = *(uint32_t *)(singleton + 4);
   _cfg_10.auStack_10[0] = 0;
   _cfg_10.uStack_c = 0;
-  call_single_helper_1046cadc((uint32_t)(handler), (uint32_t)(_cfg_10.auStack_10));
+  rtc_clock_get_sys_ms_fwd((uint32_t)(handler), (uint32_t)(_cfg_10.auStack_10));
 
   src_size = 0x100000;
   result_ptr = dst_buf;
   compare_ok = split_copy_by_alignment(dma_cfg, (uint)src_buf, (uint)dst_buf, 0x100000);
-  elapsed_ptr = (void *)init_and_process_param_pair(handler, _cfg_10.auStack_10);
+  elapsed_ptr = (void *)rtc_clock_elapsed_ms(handler, _cfg_10.auStack_10);
 
   if (compare_ok == 0) {
     msg_buf = auStack_60;
