@@ -492,7 +492,7 @@
 	.SECTION	DP_1001e288, CONST, LOCATE=0x1001e288
 	.DATA.L	_exif_datetime_codec_delete
 	.SECTION	DP_1001e29c, CONST, LOCATE=0x1001e29c
-	.DATA.L	_free_heap_if_flag_set_104a18dc
+	.DATA.L	_pentax_oem_check_delete
 	.SECTION	DP_1001e2b0, CONST, LOCATE=0x1001e2b0
 	.DATA.L	_cls_105b6424_delete
 	.SECTION	DP_1001e2c4, CONST, LOCATE=0x1001e2c4

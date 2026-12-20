@@ -10516,11 +10516,11 @@
 	.SECTION	FP_105b5c24, CONST, LOCATE=0x105b5c24
 	.DATA.L	_exif_jpeg_packer_get_seg_count
 	.SECTION	FP_105b5c50, CONST, LOCATE=0x105b5c50
-	.DATA.L	_return_1_stub_1049fb7c
+	.DATA.L	_pef_raw_exif_builder_is_ready
 	.SECTION	FP_105b5c58, CONST, LOCATE=0x105b5c58
-	.DATA.L	_call_helper_on_five_offsets_1049fb80
+	.DATA.L	_pef_raw_exif_builder_reset_ifds
 	.SECTION	FP_105b5c60, CONST, LOCATE=0x105b5c60
-	.DATA.L	_init_object_and_dispatch_slot2_1049fbca
+	.DATA.L	_pef_raw_exif_builder_emit_tiff
 	.SECTION	FP_105b5c68, CONST, LOCATE=0x105b5c68
 	.DATA.L	_return_0_stub_104a739a
 	.SECTION	FP_105b5c88, CONST, LOCATE=0x105b5c88
@@ -10528,15 +10528,15 @@
 	.SECTION	FP_105b5c90, CONST, LOCATE=0x105b5c90
 	.DATA.L	_empty_stub_1051c4d2
 	.SECTION	FP_105b5c98, CONST, LOCATE=0x105b5c98
-	.DATA.L	_dispatch_virtual_call_by_index_104a11f0
+	.DATA.L	_pef_ifd0_tag_filler_fill_tag
 	.SECTION	FP_105b5ca0, CONST, LOCATE=0x105b5ca0
-	.DATA.L	_dispatch_virtual_then_conditional_call_104a1268
+	.DATA.L	_pef_ifd0_tag_filler_prepare
 	.SECTION	FP_105b5ca8, CONST, LOCATE=0x105b5ca8
-	.DATA.L	_FUN_104a12ac
+	.DATA.L	_pef_ifd0_tag_filler_reset
 	.SECTION	FP_105b5cb0, CONST, LOCATE=0x105b5cb0
-	.DATA.L	_store_three_query_results
+	.DATA.L	_pef_ifd0_tag_filler_bind_images
 	.SECTION	FP_105b5cb8, CONST, LOCATE=0x105b5cb8
-	.DATA.L	_dispatch_on_type_0x103
+	.DATA.L	_pef_ifd0_tag_filler_on_tag
 	.SECTION	FP_105b5cd0, CONST, LOCATE=0x105b5cd0
 	.DATA.L	_return_1_stub_104a1998
 	.SECTION	FP_105b5cd8, CONST, LOCATE=0x105b5cd8
@@ -10546,39 +10546,39 @@
 	.SECTION	FP_105b5ce8, CONST, LOCATE=0x105b5ce8
 	.DATA.L	_dispatch_virtual_slot_by_mode_104a199e
 	.SECTION	FP_105b5cf0, CONST, LOCATE=0x105b5cf0
-	.DATA.L	_dispatch_virtual_then_conditional_call_104a13cc
+	.DATA.L	_pef_exif_ifd_tag_filler_prepare
 	.SECTION	FP_105b5cf8, CONST, LOCATE=0x105b5cf8
-	.DATA.L	_empty_stub_104a1410
+	.DATA.L	_pef_exif_ifd_tag_filler_reset
 	.SECTION	FP_105b5d00, CONST, LOCATE=0x105b5d00
-	.DATA.L	_return_1_stub_104a1412
+	.DATA.L	_pef_exif_ifd_tag_filler_bind_images
 	.SECTION	FP_105b5d08, CONST, LOCATE=0x105b5d08
-	.DATA.L	_check_flag_and_dispatch_104a1416
+	.DATA.L	_pef_exif_ifd_tag_filler_on_tag
 	.SECTION	FP_105b5d10, CONST, LOCATE=0x105b5d10
 	.DATA.L	_dispatch_two_state_actions
 	.SECTION	FP_105b5d58, CONST, LOCATE=0x105b5d58
-	.DATA.L	_return_1_stub_104a1596
+	.DATA.L	_pef_tiff_packer_init_header
 	.SECTION	FP_105b5d60, CONST, LOCATE=0x105b5d60
-	.DATA.L	_empty_stub_104a159a
+	.DATA.L	_pef_tiff_packer_noop
 	.SECTION	FP_105b5d68, CONST, LOCATE=0x105b5d68
-	.DATA.L	_init_object_with_pointer_and_vcall_104a159c
+	.DATA.L	_pef_tiff_packer_pack_capture
 	.SECTION	FP_105b5d70, CONST, LOCATE=0x105b5d70
-	.DATA.L	_return_0_stub_104a15d8
+	.DATA.L	_pef_tiff_packer_pack_reencode_noop
 	.SECTION	FP_105b5d78, CONST, LOCATE=0x105b5d78
-	.DATA.L	_FUN_104a15dc
+	.DATA.L	_pef_tiff_packer_get_hdr_size
 	.SECTION	FP_105b5d80, CONST, LOCATE=0x105b5d80
 	.DATA.L	_iterate_and_apply_virtual_ops
 	.SECTION	FP_105b5d88, CONST, LOCATE=0x105b5d88
-	.DATA.L	_FUN_104a15e4
+	.DATA.L	_pef_tiff_packer_get_segment
 	.SECTION	FP_105b5d90, CONST, LOCATE=0x105b5d90
-	.DATA.L	_return_3_stub_104a15f4
+	.DATA.L	_pef_tiff_packer_get_seg_count
 	.SECTION	FP_105b5f2c, CONST, LOCATE=0x105b5f2c
-	.DATA.L	_return_0x15e_stub_104a17c6
+	.DATA.L	_print_im_adobergb_block_get_size
 	.SECTION	FP_105b5f34, CONST, LOCATE=0x105b5f34
-	.DATA.L	_FUN_104a17cc
+	.DATA.L	_print_im_adobergb_block_get_data
 	.SECTION	FP_105b60b0, CONST, LOCATE=0x105b60b0
-	.DATA.L	_return_0x15e_stub_104a183e
+	.DATA.L	_print_im_srgb_block_get_size
 	.SECTION	FP_105b60b8, CONST, LOCATE=0x105b60b8
-	.DATA.L	_FUN_104a1844
+	.DATA.L	_print_im_srgb_block_get_data
 	.SECTION	FP_105b6188, CONST, LOCATE=0x105b6188
 	.DATA.L	_return_1_stub_104a1998
 	.SECTION	FP_105b6190, CONST, LOCATE=0x105b6190

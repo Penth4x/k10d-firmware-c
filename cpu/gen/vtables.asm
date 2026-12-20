@@ -6276,33 +6276,33 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5c34_delete
+	.DATA.L	_pef_raw_exif_builder_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_subsystems_1049fafe
+	.DATA.L	_pef_raw_exif_builder_init_schema
 	.SECTION	VT_105b5c6c, CONST, LOCATE=0x105b5c6c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5c6c_delete
+	.DATA.L	_pef_ifd0_tag_filler_delete
 	.DATA.L	0x00000000
 	.DATA.L	_populate_ui_text_fields
 	.SECTION	VT_105b5cbc, CONST, LOCATE=0x105b5cbc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5cbc_delete
+	.DATA.L	_pef_exif_ifd_tag_filler_delete
 	.SECTION	VT_105b5d3c, CONST, LOCATE=0x105b5d3c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5d3c_delete
+	.DATA.L	_pef_tiff_packer_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_two_words_to_offsets
+	.DATA.L	_pef_tiff_packer_set_buffer
 	.SECTION	VT_105b5d94, CONST, LOCATE=0x105b5d94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5d94_delete
+	.DATA.L	_print_im_block_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6311,12 +6311,12 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5f18_delete
+	.DATA.L	_print_im_adobergb_block_delete
 	.SECTION	VT_105b609c, CONST, LOCATE=0x105b609c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b609c_delete
+	.DATA.L	_print_im_srgb_block_delete
 	.SECTION	VT_105b6174, CONST, LOCATE=0x105b6174
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

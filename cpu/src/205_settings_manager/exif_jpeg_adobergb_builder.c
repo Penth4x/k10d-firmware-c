@@ -238,8 +238,8 @@ void exif_jpeg_adobergb_builder_build_ifd0(ExifJpegAdobeRgbBuilder *self)
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x8769);
   self->exif_ifd_tag = (void *)(uintptr_t)(uVar4);
   forward_two_params_to_helper_104a874a(iVar6,uVar4);
-  get_or_init_sram_block_104a184c();
-  iVar5 = check_file_exists();
+  pentax_oem_check_get_instance();
+  iVar5 = pentax_oem_check_is_pentax_make();
   if (iVar5 != 0) {
     iVar5 = *piVar3;
     iVar7 = *(int *)self->printim_block;
