@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 uint32_t set_property_on_object(int param_1,int param_2,uint32_t param_3)
 
@@ -22,7 +23,7 @@ uint32_t set_property_on_object(int param_1,int param_2,uint32_t param_3)
   
   uVar1 = 0x83;
   if (param_2 < 0x1e) {
-    iVar2 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(0));
+    iVar2 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
     if (iVar2 == 1) {
       piVar3 = (int *)module_array_getter(*(void **)(param_1 + 8),param_2);
       (((vtbl_entry*)(*piVar3))[11].fn)((int)piVar3 + (int)((vtbl_entry*)(*piVar3))[11].adj,param_3);

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cmd02_channel.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"
 
@@ -33,7 +34,7 @@ uint32_t dispatch_timer_callback(int param_1,uint8_t param_2)
   piVar2 = *(int **)(iVar1 + 0x14);
   eventflag_clr_flg((uint32_t *)(param_1 + 0x4c),4);
   write_byte_to_virtual_object(piVar2,0,1);
-  cpucom_cmd02_channel_send(piVar2,(char *)(param_1 + 4));
+  cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(piVar2), (char *)(param_1 + 4));
   twai_flg_obj((uint32_t *)(param_1 + 0x4c),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
   check_kernel_call_success_10459fea(0xc8);
   cpucom_cam_cmd_0xa4((CpucomCameraChannel *)(uintptr_t)((int *)(uVar3)), (uint32_t)(param_2));

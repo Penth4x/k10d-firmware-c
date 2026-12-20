@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 #include "cpucom_camera_channel.h"
 
 /* WARNING: Instruction at (ram,0x1042b648) overlaps instruction at (ram,0x1042b646)
@@ -37,7 +38,7 @@ int dispatch_command_by_type_1042b546(cls_1059e7c8 *param_1,uint32_t param_2,int
   } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x10)), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

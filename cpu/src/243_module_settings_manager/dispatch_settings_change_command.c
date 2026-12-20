@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2,int param_3)
 
@@ -29,7 +30,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
   uVar9 = 0x81;
-  iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x10)), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;
@@ -158,7 +159,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
     set_struct_field_at_offset_4(param_3,0);
     uVar9 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar9 = write_setting_by_index_and_value((int)(param_1),(uint)(uVar9));
-    iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(3));
+    iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x10)), (int)(3));
     if (iVar3 == 1) {
       uVar5 = param_1->field_0xc;
       uVar8 = read_struct_field_at_index_1046c7ca(param_3,0);

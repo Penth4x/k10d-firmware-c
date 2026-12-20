@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_d1_packet.h"
+#include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
 
 /* @k10d cpucom_cam_channel_new @ 0x10462b3a
@@ -1293,7 +1295,7 @@ int cpucom_cam_cmd_0xbe(CpucomCameraChannel *self, uint32_t arg1)
   uint8_t local_10 [4];
   
   rx_slot = (int *)local_10;
-  tx_ptr = (void *)cpucom_be16_req_data_ptr(arg1);
+  tx_ptr = (void *)cpucom_be16_req_data_ptr((CpucomBe16Req *)(uintptr_t)(arg1));
   *rx_slot = 0;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x38,tx_ptr,*rx_slot);
   return ret;
@@ -1711,8 +1713,8 @@ int cpucom_cam_cmd_0xd1(CpucomCameraChannel *self,void *arg1)
   uint8_t local_18 [4];
   
   rx_slot = (int *)local_18;
-  tx_ptr = (void *)cpucom_d1_packet_tx_ptr((uint32_t)arg1);
-  ret = cpucom_d1_packet_rx_ptr((int)arg1);
+  tx_ptr = (void *)cpucom_d1_packet_tx_ptr((CpucomD1Packet *)(uintptr_t)((uint32_t)arg1));
+  ret = (uint32_t)(uintptr_t)cpucom_d1_packet_rx_ptr((CpucomD1Packet *)(uintptr_t)((int)arg1));
   *rx_slot = ret;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x49,tx_ptr,*rx_slot);
   return ret;

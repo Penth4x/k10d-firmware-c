@@ -14,14 +14,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 int dispatch_on_state_check(int param_1,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x14)),1);
-  if ((iVar1 == 2) && (iVar1 = cpucom_status_ctx_get_field((void *)(*(uint32_t *)(param_1 + 0x14)),5), iVar1 != 1)) {
+  iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), 1);
+  if ((iVar1 == 2) && (iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((void *)(*(uint32_t *)(param_1 + 0x14))), 5), iVar1 != 1)) {
     iVar1 = read_field_at_offset_0xc((void *)param_1);
   }
   else {

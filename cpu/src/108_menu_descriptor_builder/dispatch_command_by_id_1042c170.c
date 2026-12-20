@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
+#include "cpucom_cmd02_channel.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_temp_pkt.h"
@@ -78,7 +80,7 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
   puVar16 = auStack_138;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar6 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x18)),(int)(1));
+  iVar6 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x18))), (int)(1));
   bVar4 = false;
   if ((iVar6 == 2) || (iVar6 == 3)) {
     bVar4 = true;
@@ -124,7 +126,7 @@ LAB_1042c27a:
     goto LAB_1042c2de;
   case 3:
     set_struct_field_at_offset_4(param_3,0);
-    iVar6 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x18)),(int)(2));
+    iVar6 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x18))), (int)(2));
     if (iVar6 == 0) {
       iVar6 = get_or_init_singleton_10433180();
       uVar12 = *(uint32_t *)(iVar6 + 4);
@@ -196,7 +198,7 @@ joined_r0x1042c538:
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     invoke_virtual_two_byte_write((int *)(uVar12),(uint)(uVar11 & 0xffff));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 9:
     set_struct_field_at_offset_4(param_3,1);
@@ -207,7 +209,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(1),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0xb:
     set_struct_field_at_offset_4(param_3,1);
@@ -221,7 +223,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(2),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0xd:
     set_struct_field_at_offset_4(param_3,1);
@@ -235,7 +237,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(3),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0xf:
     set_struct_field_at_offset_4(param_3,1);
@@ -249,7 +251,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(7),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x11:
     set_struct_field_at_offset_4(param_3,1);
@@ -261,7 +263,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(8),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x13:
     set_struct_field_at_offset_4(param_3,1);
@@ -278,7 +280,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(9),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x15:
     set_struct_field_at_offset_4(param_3,1);
@@ -295,7 +297,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(10),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x17:
     set_struct_field_at_offset_4(param_3,1);
@@ -312,7 +314,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(4),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x19:
     set_struct_field_at_offset_4(param_3,1);
@@ -326,7 +328,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(5),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x1b:
     set_struct_field_at_offset_4(param_3,1);
@@ -340,7 +342,7 @@ joined_r0x1042c538:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(6),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x1d:
     set_struct_field_at_offset_4(param_3,1);
@@ -360,7 +362,7 @@ LAB_1042d008:
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(0xb),(uint)(iVar6 != 0));
     eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
-    iVar6 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 8));
+    iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
 joined_r0x1042c78e:
     if (iVar6 == 0) {
 LAB_1042c36a:

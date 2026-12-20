@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 uint32_t update_mode_state_if_valid(int param_1,int param_2)
 
@@ -26,11 +27,11 @@ uint32_t update_mode_state_if_valid(int param_1,int param_2)
   uint32_t uVar3;
   bool bVar4;
   
-  iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(2));
+  iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(2));
   uVar3 = 0;
-  if ((((iVar1 != 1) && (iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0x14)), iVar1 != 1)) &&
-      (iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0)), iVar1 != 1)) &&
-     (iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0)), iVar1 != 4)) {
+  if ((((iVar1 != 1) && (iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(0x14)), iVar1 != 1)) &&
+      (iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(0)), iVar1 != 1)) &&
+     (iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(0)), iVar1 != 4)) {
     uVar2 = 0;
     if ((*(char *)(param_1 + 0x50) == '\x12') && (param_2 != 0x12)) {
       uVar2 = 0;

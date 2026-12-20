@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cmd02_channel.h"
 #include "cpucom_status_ctx.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -37,7 +38,7 @@ int dispatch_context_request(int param_1,int param_2,int param_3,int param_4)
 joined_r0x104b7ea4:
     if (param_4 != 0) {
 LAB_104b7ea8:
-      iVar2 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 4));
+      iVar2 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 4));
     }
   }
   else {
@@ -54,7 +55,7 @@ LAB_104b7ea8:
       if (param_4 == 0) goto LAB_104b7f26;
       goto LAB_104b7ea8;
     }
-    cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x20)),(int)(0xe),(uint)(param_3 != 0));
+    cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x20))), (int)(0xe),(uint)(param_3 != 0));
     if (param_4 != 0) {
       iVar2 = cpucom_ctx_resubmit((CpucomStatusCtx *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),(char *)(param_1 + 4));
     }

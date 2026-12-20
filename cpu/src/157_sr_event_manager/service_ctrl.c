@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cmd02_channel.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
@@ -2091,7 +2092,7 @@ void svc_cpucom_send_cmd_0x0b_sync(ServiceCtrl *self)
 {
   eventflag_clr_flg(self->done_flg, 1);
   write_byte_to_virtual_object((int *)(uintptr_t)self->cpucom_transport, 0xb, 1);
-  cpucom_cmd02_channel_send((int *)self->cpucom_transport, (char *)self->listener_cb);
+  cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)((int *)self->cpucom_transport), (char *)self->listener_cb);
   twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 }
 

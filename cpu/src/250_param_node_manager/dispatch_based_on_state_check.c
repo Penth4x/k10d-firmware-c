@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 uint32_t dispatch_based_on_state_check(cls_105bb69c *param_1,uint32_t param_2,uint32_t param_3)
 
@@ -21,7 +22,7 @@ uint32_t dispatch_based_on_state_check(cls_105bb69c *param_1,uint32_t param_2,ui
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = cpucom_status_ctx_get_field((void *)param_1->field_0xc,1);
+  iVar2 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((void *)param_1->field_0xc), 1);
   bVar1 = false;
   if ((iVar2 == 2) || (iVar2 == 3)) {
     bVar1 = true;

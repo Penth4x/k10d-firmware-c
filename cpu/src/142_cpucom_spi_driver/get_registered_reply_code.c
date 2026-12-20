@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_fwinfo_channel.h"
 
 uint32_t get_registered_reply_code(void *param_1,uint32_t param_2)
 

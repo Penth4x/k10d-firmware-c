@@ -13,6 +13,10 @@
 #include <stddef.h>
 #include "frv_intrinsics.h"
 #include "cpucom_svc_channel.h"
+#include "cpucom_status_ctx.h"
+#include "cpucom_cmd02_channel.h"
+#include "cpucom_cmd03_channel.h"
+#include "cpucom_fwinfo_channel.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_disp_channel.h"
 #include "cpucom_status_channel.h"
@@ -24,10 +28,10 @@
 typedef struct CpucomChannelMgr {
   uint32_t           vtable;     /* +0x00: &DAT_105a5da4 */
   CpucomSvcChannel  *svc_ch;     /* +0x04: cls_105a7320 (alloc 0x48) */
-  void              *ch_08;      /* +0x08: cls_105a7994 (alloc 0x64) */
-  void              *ch_0c;      /* +0x0c: cls_105a7818 (alloc 0x58) */
-  void              *ch_10;      /* +0x10: cls_105a7b48 (alloc 0x48) */
-  void              *ch_14;      /* +0x14: cls_105a776c (alloc 0x4c) */
+  CpucomStatusCtx   *status_ctx; /* +0x08: CpucomStatusCtx (alloc 0x64) */
+  CpucomCmd03Channel *cmd03_ch;  /* +0x0c: CpucomCmd03Channel (alloc 0x58) */
+  CpucomFwInfoChannel *fwinfo_ch; /* +0x10: CpucomFwInfoChannel (alloc 0x48) */
+  CpucomCmd02Channel *cmd02_ch;  /* +0x14: CpucomCmd02Channel (alloc 0x4c) */
   CpucomDispChannel *disp_ch;    /* +0x18: cls_105a7a9c (alloc 0x58) */
   CpucomStatusChannel *status_ch; /* +0x1c: cls_105a6a14 (alloc 0x33c) */
   CpucomCtrlChannel *ctrl_ch;    /* +0x20: CpucomCtrlChannel (alloc 0xe4) */

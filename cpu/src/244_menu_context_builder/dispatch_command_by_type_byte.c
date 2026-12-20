@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 uint32_t dispatch_command_by_type_byte(cls_105b9e6c *param_1,uint32_t param_2,int param_3)
 
@@ -17,7 +18,7 @@ uint32_t dispatch_command_by_type_byte(cls_105b9e6c *param_1,uint32_t param_2,in
   
   cVar1 = *(char *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x10)), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

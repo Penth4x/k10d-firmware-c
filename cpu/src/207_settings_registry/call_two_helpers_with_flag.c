@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 #include "cpucom_channel_mgr.h"
 
 void call_two_helpers_with_flag(uint32_t param_1,uint8_t param_2,int param_3)
@@ -22,6 +23,6 @@ void call_two_helpers_with_flag(uint32_t param_1,uint8_t param_2,int param_3)
   
   call_helper_with_constant_three_104aa08c(param_1,param_2);
   iVar1 = cpucom_channel_mgr_get_instance();
-  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(iVar1 + 8)),10,param_3 != 0);
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 8))), 10,param_3 != 0);
   return;
 }

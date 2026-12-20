@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 #include "cpucom_channel_mgr.h"
 
 /* WARNING: Instruction at (ram,0x1051d458) overlaps instruction at (ram,0x1051d456)
@@ -67,14 +68,14 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
       bit_is_clear = (new_val & 2) == 0;
       singleton = cpucom_channel_mgr_get_instance();
     
-      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0x15, (uint)(!bit_is_clear));
+      cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 0x15, (uint)(!bit_is_clear));
       if ((new_val & 4) == 0) {
         singleton = cpucom_channel_mgr_get_instance();
-        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 8, 0);
+        cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 8, 0);
       }
       else {
         singleton = cpucom_channel_mgr_get_instance();
-        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 8, 1);
+        cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 8, 1);
       }
     }
     if (entry_idx == 0x18) {
@@ -90,22 +91,22 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
         singleton = cpucom_channel_mgr_get_instance();
         sub_flag = 1;
       }
-      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0x17, (uint)sub_flag);
+      cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 0x17, (uint)sub_flag);
       bit_is_clear = (new_val & 4) == 0;
       singleton = cpucom_channel_mgr_get_instance();
     
-      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xd, (uint)(!bit_is_clear));
+      cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 0xd, (uint)(!bit_is_clear));
       bit_is_clear = (new_val & 8) == 0;
       singleton = cpucom_channel_mgr_get_instance();
     
-      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xc, (uint)(!bit_is_clear));
+      cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 0xc, (uint)(!bit_is_clear));
       if ((new_val & 0x10) == 0) {
         singleton = cpucom_channel_mgr_get_instance();
-        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xb, 0);
+        cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 0xb, 0);
       }
       else {
         singleton = cpucom_channel_mgr_get_instance();
-        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xb, 1);
+        cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(singleton + 8))), 0xb, 1);
       }
     }
   }

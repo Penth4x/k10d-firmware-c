@@ -50,30 +50,30 @@ void cpucom_channel_mgr_init_channels(CpucomChannelMgr *self)
   }
 
   ch = heap_alloc((void *)0x64);
-  self->ch_08 = ch;
+  self->status_ctx = ch;
   if (ch != (void *)0x0) {
-    cpucom_status_ctx_new(ch);
+    cpucom_status_ctx_new((CpucomStatusCtx *)ch);
     cpucom_subch_init(ch);
   }
 
   ch = heap_alloc((void *)0x58);
-  self->ch_0c = ch;
+  self->cmd03_ch = ch;
   if (ch != (void *)0x0) {
-    cpucom_cmd03_channel_new(ch);
+    cpucom_cmd03_channel_new((CpucomCmd03Channel *)ch);
     cpucom_subch_init(ch);
   }
 
   ch = heap_alloc((void *)0x48);
-  self->ch_10 = ch;
+  self->fwinfo_ch = ch;
   if (ch != (void *)0x0) {
-    cpucom_fwinfo_channel_new(ch);
+    cpucom_fwinfo_channel_new((CpucomFwInfoChannel *)ch);
     cpucom_subch_init(ch);
   }
 
   ch = heap_alloc((void *)0x4c);
-  self->ch_14 = ch;
+  self->cmd02_ch = ch;
   if (ch != (void *)0x0) {
-    cpucom_cmd02_channel_new(ch);
+    cpucom_cmd02_channel_new((CpucomCmd02Channel *)ch);
     cpucom_subch_init(ch);
   }
 
@@ -124,17 +124,17 @@ void cpucom_channel_mgr_start_channels(CpucomChannelMgr *self)
   if (self->svc_ch != (CpucomSvcChannel *)0x0) {
     cpucom_subch_start(self->svc_ch);
   }
-  if (self->ch_08 != (void *)0x0) {
-    cpucom_subch_start(self->ch_08);
+  if (self->status_ctx != (void *)0x0) {
+    cpucom_subch_start(self->status_ctx);
   }
-  if (self->ch_0c != (void *)0x0) {
-    cpucom_subch_start(self->ch_0c);
+  if (self->cmd03_ch != (void *)0x0) {
+    cpucom_subch_start(self->cmd03_ch);
   }
-  if (self->ch_10 != (void *)0x0) {
-    cpucom_subch_start(self->ch_10);
+  if (self->fwinfo_ch != (void *)0x0) {
+    cpucom_subch_start(self->fwinfo_ch);
   }
-  if (self->ch_14 != (void *)0x0) {
-    cpucom_subch_start(self->ch_14);
+  if (self->cmd02_ch != (void *)0x0) {
+    cpucom_subch_start(self->cmd02_ch);
   }
   if (self->disp_ch != (CpucomDispChannel *)0x0) {
     cpucom_subch_start(self->disp_ch);
@@ -167,25 +167,25 @@ void cpucom_channel_mgr_release_channels(CpucomChannelMgr *self)
   }
   self->svc_ch = (CpucomSvcChannel *)0x0;
 
-  if (self->ch_08 != (void *)0x0) {
-    cpucom_subch_stop_and_delete(self->ch_08);
+  if (self->status_ctx != (void *)0x0) {
+    cpucom_subch_stop_and_delete(self->status_ctx);
   }
-  self->ch_08 = (void *)0x0;
+  self->status_ctx = (void *)0x0;
 
-  if (self->ch_0c != (void *)0x0) {
-    cpucom_subch_stop_and_delete(self->ch_0c);
+  if (self->cmd03_ch != (void *)0x0) {
+    cpucom_subch_stop_and_delete(self->cmd03_ch);
   }
-  self->ch_0c = (void *)0x0;
+  self->cmd03_ch = (void *)0x0;
 
-  if (self->ch_10 != (void *)0x0) {
-    cpucom_subch_stop_and_delete(self->ch_10);
+  if (self->fwinfo_ch != (void *)0x0) {
+    cpucom_subch_stop_and_delete(self->fwinfo_ch);
   }
-  self->ch_10 = (void *)0x0;
+  self->fwinfo_ch = (void *)0x0;
 
-  if (self->ch_14 != (void *)0x0) {
-    cpucom_subch_stop_and_delete(self->ch_14);
+  if (self->cmd02_ch != (void *)0x0) {
+    cpucom_subch_stop_and_delete(self->cmd02_ch);
   }
-  self->ch_14 = (void *)0x0;
+  self->cmd02_ch = (void *)0x0;
 
   if (self->disp_ch != (CpucomDispChannel *)0x0) {
     cpucom_subch_stop_and_delete(self->disp_ch);
@@ -227,10 +227,10 @@ CpucomChannelMgr *cpucom_channel_mgr_new(CpucomChannelMgr *self)
     cls_1059e380_new((cls_1059e380 *)(void *)self);
     self->vtable = (uintptr_t)&DAT_105a5da4/*ROM*/;
     self->svc_ch = (CpucomSvcChannel *)0x0;
-    self->ch_08 = (void *)0x0;
-    self->ch_0c = (void *)0x0;
-    self->ch_10 = (void *)0x0;
-    self->ch_14 = (void *)0x0;
+    self->status_ctx = (void *)0x0;
+    self->cmd03_ch = (void *)0x0;
+    self->fwinfo_ch = (void *)0x0;
+    self->cmd02_ch = (void *)0x0;
     self->disp_ch = (CpucomDispChannel *)0x0;
     self->status_ch = (CpucomStatusChannel *)0x0;
     self->ctrl_ch = (void *)0x0;

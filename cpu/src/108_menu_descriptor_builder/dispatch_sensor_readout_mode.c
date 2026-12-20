@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_strobe_info.h"
 #include "cpucom_pkt_z.h"
@@ -49,7 +50,7 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
   } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -45,7 +46,7 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
   puVar17 = frame_.auStack_60;
   uVar1 = *(uint8_t *)((int)param_3 + 0x859);
   set_struct_field_at_offset_4((int)param_3,0);
-  iVar2 = cpucom_status_ctx_get_field((int *)(param_1->field_0x18),(int)(1));
+  iVar2 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x18)), (int)(1));
   bVar14 = false;
   if ((iVar2 == 2) || (iVar2 == 3)) {
     bVar14 = true;

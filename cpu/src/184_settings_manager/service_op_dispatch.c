@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cmd02_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "si_all_on_screen.h"
 #include "lens_com_check_screen.h"
@@ -106,7 +107,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                                   iVar7 = cpucom_channel_mgr_get_instance();
                                   piVar11 = *(int **)(iVar7 + 0x14);
                                   write_byte_to_virtual_object(piVar11,0xe,1);
-                                  cpucom_cmd02_channel_send(piVar11,param_1 + 0x18);
+                                  cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(piVar11), param_1 + 0x18);
                                 }
                               }
                               else {

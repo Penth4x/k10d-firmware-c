@@ -14,6 +14,159 @@
 #include "funcs.h"
 #include "cpucom_status_ctx.h"
 
+/* @k10d cpucom_status_ctx_new @ 0x104641c6
+ * name: verified (structural evidence: heap_alloc(0x64) when NULL; stores vtable 0x105a7994; returns param_1)
+ * unit: 140_property_access (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105a7994 (vtable 0x105a7994, 0x64 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x64) when NULL; stores vtable 0x105a7994; returns param_1
+ * @end */
+CpucomStatusCtx *cpucom_status_ctx_new(CpucomStatusCtx *self)
+{
+  if ((self != NULL) ||
+      (self = (CpucomStatusCtx *)heap_alloc((void *)sizeof(CpucomStatusCtx)), self != NULL)) {
+    int i;
+    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 0, 5);
+    self->vtable = 0x105a7994u/*ROM*/;
+    *(uint32_t *)(void *)self->reply_ctx = 0x105a7a24u/*ROM*/;
+    self->dirty_flag = 1;
+    for (i = 0; i < 5; i++) {
+      self->shadow_buf[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+      self->listeners[0][i] = (int *)0x0;
+    }
+  }
+  return self;
+}
+
+/* @k10d cpucom_status_ctx_delete @ 0x10464248
+ * name: verified (structural evidence: stores vtable 0x105a7994 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 140_property_access (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105a7994 (vtable 0x105a7994): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105a7994 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+void cpucom_status_ctx_delete(CpucomStatusCtx *self, uint flags)
+{
+  if (self != NULL) {
+    self->vtable = 0x105a7994u/*ROM*/;
+    *(uint32_t *)(void *)self->reply_ctx = 0x105a7a24u/*ROM*/;
+    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    if ((flags & 1u) != 0) {
+      heap_free(self);
+    }
+  }
+}
+
+/* @k10d cpucom_status_ctx_register_cmd @ 0x10464288
+ * name: model (proposed by the local model from the decompile, confidence 0.72)
+ * unit: 140_property_access (unit names are model-proposed)
+ * purpose:
+ *   Calls a base-class virtual method and registers a command byte with the CPUCOM
+ *   companion-chip interface.
+ * summary:
+ *   The function takes an object pointer, invokes virtual slot 2 of its base class
+ *   cls_105a7bf0 via init_object_with_buffer, then calls cpucom_register_cmd with the
+ *   object and a byte from bRam105a78c2. This appears to be a virtual method (slot 2) of
+ *   cls_105a7994 that sets up a command registration on the SPI-like companion channel at
+ *   0x5c004040. The specific command byte value is read from a RAM location, so the exact
+ *   command is data-dependent.
+ * @end */
+void cpucom_status_ctx_register_cmd(CpucomStatusCtx *self)
+{
+  init_object_with_buffer(self);
+  cpucom_register_cmd(self, (uint)bRam105a78c2);
+}
+
+/* @k10d cpucom_status_ctx_set_field @ 0x104642ae
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 140_property_access (unit names are model-proposed)
+ * @end */
+void cpucom_status_ctx_set_field(CpucomStatusCtx *self, int field_idx, uint val)
+{
+  if (field_idx == 0x18) {
+    cpucom_msg_set_byte(self, 0, (uint8_t)(((int)val >> 24) & 0xff), 0xff);
+    cpucom_msg_set_byte(self, 1, (uint8_t)(((int)val >> 16) & 0xff), 0xff);
+    cpucom_msg_set_byte(self, 2, (uint8_t)(((int)val >> 8) & 0xff), 0xff);
+    cpucom_msg_set_byte(self, 3, (uint8_t)(val & 0xffu), 0xff);
+  } else if (field_idx == 0x19) {
+    cpucom_msg_set_byte(self, 4, (uint8_t)(((int)val >> 24) & 0xff), 0xff);
+  } else {
+    int desc = field_idx * 8;
+    cpucom_msg_set_byte(
+        self,
+        (int)(*(uint *)(DAT_105a78c4 + desc) & 0xffu),
+        (uint8_t)((val << (DAT_105a78c4[desc + 5] & 0xfu)) & 0xffu),
+        DAT_105a78c4[desc + 4]);
+  }
+}
+
+/* @k10d cpucom_status_ctx_get_field @ 0x1046437a
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 140_property_access (unit names are model-proposed)
+ * purpose:
+ *   Reads a specific field from an object via a virtual getter and shifts the result based
+ *   on a lookup table.
+ * summary:
+ *   The function dispatches to a virtual method (slot 11) of the object in param_1 to
+ *   retrieve a value. It handles three cases: param_2 == 0x18 reads four consecutive fields
+ *   (indices 0-3) and passes them to pack_four_byte_word; param_2 == 0x19 reads field 4 and
+ *   passes it to pack_four_byte_word with other arguments zeroed; otherwise it uses a
+ *   lookup table at 0x105a78c4 to determine the field index and shift amount, reads the
+ *   field, and returns the shifted value directly. The role of the specific data being read
+ *   is not determinable from the pseudocode alone.
+ * @end */
+uint cpucom_status_ctx_get_field(CpucomStatusCtx *self, int field_idx)
+{
+  const vtbl_entry *vt = *(const vtbl_entry *const *)self;
+  uint b0;
+  int b1;
+  int b2;
+  uint8_t b3;
+  if (field_idx == 0x18) {
+    b0 = (uint)vt[11].fn((uint8_t *)self + vt[11].adj, 3, 0xff);
+    b1 = (int)vt[11].fn((uint8_t *)self + vt[11].adj, 2, 0xff);
+    b2 = (int)vt[11].fn((uint8_t *)self + vt[11].adj, 1, 0xff);
+    b3 = (uint8_t)vt[11].fn((uint8_t *)self + vt[11].adj, 0, 0xff);
+    return pack_four_byte_word(self, b0, b1, b2, b3);
+  }
+  if (field_idx == 0x19) {
+    b3 = (uint8_t)vt[11].fn((uint8_t *)self + vt[11].adj, 4, 0xff);
+    return pack_four_byte_word(self, 0, 0, 0, b3);
+  }
+  {
+    int desc = field_idx * 8;
+    int raw = (int)vt[11].fn(
+        (uint8_t *)self + vt[11].adj,
+        *(uint *)(DAT_105a78c4 + desc) & 0xffu,
+        DAT_105a78c4[desc + 4]);
+    return (uint)(raw >> (DAT_105a78c4[desc + 5] & 0x1fu));
+  }
+}
+
+/* @k10d cpucom_status_ctx_set_dirty @ 0x1046444e
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 140_property_access (unit names are model-proposed)
+ * purpose:
+ *   Calls two helpers on an object and stores a byte at offset 0x60.
+ * summary:
+ *   The function takes an object pointer and a byte value. It calls free_cpucom_context
+ *   with the object, writes the byte to offset 0x60 of the object, and then calls
+ *   free_cpucom_context_ref with the object. The specific roles of the helpers and the
+ *   object are unknown.
+ * @end */
+void cpucom_status_ctx_set_dirty(CpucomStatusCtx *self, uint8_t dirty)
+{
+  free_cpucom_context(self);
+  self->dirty_flag = dirty;
+  free_cpucom_context_ref(self);
+}
+
 /* @k10d cpucom_status_read_buf @ 0x10464472
  * name: verified (ROM-verified: CPUCOM Cmd 0x01 5B Status Poll, copies TX/RX buf from vtable[13] under lock)
  * unit: 141_cpucom_transaction_manager

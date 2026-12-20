@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 void set_flag_at_offset_0x10(int param_1,int param_2)
 
 {
-  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x10)),0x14,param_2 != 0);
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x10))), 0x14,param_2 != 0);
   return;
 }

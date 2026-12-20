@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 bool check_field_at_offset_0x1c(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),0xe);
+  iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), 0xe);
   return iVar1 == 1;
 }

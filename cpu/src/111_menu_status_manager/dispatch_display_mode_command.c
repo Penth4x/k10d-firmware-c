@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_fwinfo_channel.h"
+#include "cpucom_status_ctx.h"
 #include "osd_blitter.h"
 
 uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
@@ -20,7 +22,7 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
   
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x68)),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x68))), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;
@@ -31,13 +33,13 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
   switch(uVar1) {
   case 0:
     set_struct_field_at_offset_4(param_3,1);
-    iVar3 = cpucom_fwinfo_get_hi3_byte4((int *)(*(uint32_t *)(param_1 + 0x70)));
-    uVar4 = cpucom_fwinfo_get_lo5_byte4(*(int **)(param_1 + 0x70));
+    iVar3 = cpucom_fwinfo_get_hi3_byte4((CpucomFwInfoChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x70))));
+    uVar4 = cpucom_fwinfo_get_lo5_byte4((CpucomFwInfoChannel *)(uintptr_t)(*(int **)(param_1 + 0x70)));
     uVar4 = (iVar3 << 5 | uVar4) & 0xff;
     goto LAB_1042ed4c;
   case 1:
     set_struct_field_at_offset_4(param_3,1);
-    uVar4 = cpucom_fwinfo_get_u32_0(*(int **)(param_1 + 0x70));
+    uVar4 = cpucom_fwinfo_get_u32_0((CpucomFwInfoChannel *)(uintptr_t)(*(int **)(param_1 + 0x70)));
     goto LAB_1042ed4c;
   case 2:
   case 6:

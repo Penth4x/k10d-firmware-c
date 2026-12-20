@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 
 void update_status_flags_from_params(int param_1,void *param_2,int param_3)
 
@@ -46,7 +47,7 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
   else {
     iVar3 = 0;
   }
-  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0),(uint)(iVar3));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(0),(uint)(iVar3));
   iVar4 = FUN_10435546((uint32_t *)((int)param_2 + 0x14));
   if (iVar4 == 0) {
     iVar4 = FUN_10435554((int)param_2 + 0x14);
@@ -70,18 +71,18 @@ void update_status_flags_from_params(int param_1,void *param_2,int param_3)
   else {
     iVar5 = 0;
   }
-  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(1),(uint)(iVar5));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(1),(uint)(iVar5));
   uVar6 = *(uint32_t *)(param_1 + 0x1c);
   iVar3 = read_byte_at_offset_0x14(param_1);
-  cpucom_status_ctx_set_field((int *)(uVar6),(int)(3),(uint)(iVar3 != 0));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(uVar6)), (int)(3),(uint)(iVar3 != 0));
   uVar6 = *(uint32_t *)(param_1 + 0x1c);
   iVar3 = read_byte_at_offset_0x15(param_1);
-  cpucom_status_ctx_set_field((int *)(uVar6),(int)(4),(uint)(iVar3 != 0));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(uVar6)), (int)(4),(uint)(iVar3 != 0));
   uVar6 = *(uint32_t *)(param_1 + 0x1c);
   iVar3 = read_byte_at_offset_0x16(param_1);
-  cpucom_status_ctx_set_field((int *)(uVar6),(int)(5),(uint)(iVar3 != 0));
-  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0xe),(uint)(uVar1));
-  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0x14),(uint)(uVar2));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(uVar6)), (int)(5),(uint)(iVar3 != 0));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(0xe),(uint)(uVar1));
+  cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (int)(0x14),(uint)(uVar2));
   if (param_3 != 0) {
     resubmit_cpucom_context(param_1);
   }

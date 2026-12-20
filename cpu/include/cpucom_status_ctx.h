@@ -34,6 +34,12 @@ typedef char _status_ctx_off_shadow_buf_check[(offsetof(CpucomStatusCtx, shadow_
 typedef char _status_ctx_off_listeners_check[(offsetof(CpucomStatusCtx, listeners) == 0x50) ? 1 : -1];
 typedef char _status_ctx_off_dirty_flag_check[(offsetof(CpucomStatusCtx, dirty_flag) == 0x60) ? 1 : -1];
 
+CpucomStatusCtx *cpucom_status_ctx_new(CpucomStatusCtx *self);
+void             cpucom_status_ctx_delete(CpucomStatusCtx *self, uint flags);
+void             cpucom_status_ctx_register_cmd(CpucomStatusCtx *self);
+void             cpucom_status_ctx_set_field(CpucomStatusCtx *self, int field_idx, uint val);
+uint             cpucom_status_ctx_get_field(CpucomStatusCtx *self, int field_idx);
+void             cpucom_status_ctx_set_dirty(CpucomStatusCtx *self, uint8_t dirty);
 void     cpucom_status_read_buf(CpucomStatusCtx *self, int dst_buf);
 void     cpucom_ctx_notify_listeners(CpucomStatusCtx *self, int ch_idx, uint32_t arg);
 uint32_t cpucom_ctx_mark_reply_done(CpucomStatusCtx *self);

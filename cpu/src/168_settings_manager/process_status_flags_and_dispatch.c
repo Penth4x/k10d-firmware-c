@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
 #include "cpucom_channel_mgr.h"
 
 int process_status_flags_and_dispatch(void *param_1)
@@ -46,7 +47,7 @@ int process_status_flags_and_dispatch(void *param_1)
         }
         else {
           iVar1 = cpucom_channel_mgr_get_instance();
-          cpucom_status_ctx_set_field((int *)(*(uint32_t *)(iVar1 + 8)),(int)(0x10),(uint)(1));
+          cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 8))), (int)(0x10),(uint)(1));
           *(uint8_t *)((int)param_1 + 0x4a) = 1;
         }
       }

@@ -5,6 +5,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_status_ctx.h"
+#include "cpucom_d1_packet.h"
+#include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
 
 /* WARNING: Instruction at (ram,0x10497d18) overlaps instruction at (ram,0x10497d16)
@@ -116,7 +119,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   puVar18 = auStack_140;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar7 = cpucom_status_ctx_get_field((int *)(param_1->field_0xc),(int)(1));
+  iVar7 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0xc)), (int)(1));
   bVar5 = false;
   if ((iVar7 == 2) || (iVar7 == 3)) {
     bVar5 = true;
@@ -247,63 +250,63 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 0xb:
     set_struct_field_at_offset_4(param_3,6);
-    cpucom_d1_packet_new(_cfg_74.auStack_5e);
+    cpucom_d1_packet_new((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e));
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    cpucom_d1_packet_set_u16_0(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_0((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,1);
-    cpucom_d1_packet_set_u16_1(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_1((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,2);
-    cpucom_d1_packet_set_u16_2(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_2((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,3);
-    cpucom_d1_packet_set_u16_3(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_3((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,4);
-    cpucom_d1_packet_set_u16_4(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_4((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,5);
-    cpucom_d1_packet_set_u16_5(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_5((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,6);
-    cpucom_d1_packet_set_u16_6(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_6((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,7);
-    cpucom_d1_packet_set_u16_7(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_7((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,8);
-    cpucom_d1_packet_set_u16_8(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_8((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,9);
-    cpucom_d1_packet_set_u16_9(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_9((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,10);
-    cpucom_d1_packet_set_u16_10(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_10((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xb);
-    cpucom_d1_packet_set_u16_11(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_11((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xc);
-    cpucom_d1_packet_set_u16_12(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_12((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xd);
-    cpucom_d1_packet_set_u16_13(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_13((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0xe);
-    cpucom_d1_packet_set_u16_14(_cfg_74.auStack_5e,uVar14 & 0xffff);
+    cpucom_d1_packet_set_u16_14((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar14 & 0xffff);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0xf);
-    cpucom_d1_packet_set_u32_0(_cfg_74.auStack_5e,uVar11);
+    cpucom_d1_packet_set_u32_0((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x10);
-    cpucom_d1_packet_set_u32_1(_cfg_74.auStack_5e,uVar11);
+    cpucom_d1_packet_set_u32_1((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x11);
-    cpucom_d1_packet_set_u32_2(_cfg_74.auStack_5e,uVar11);
+    cpucom_d1_packet_set_u32_2((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x12);
-    cpucom_d1_packet_set_u32_3(_cfg_74.auStack_5e,uVar11);
+    cpucom_d1_packet_set_u32_3((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar11);
     iVar7 = cpucom_cam_cmd_0xd1((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (void *)(_cfg_74.auStack_5e));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
-    uVar11 = cpucom_d1_packet_get_rx_u32_0((int)_cfg_74.auStack_5e);
+    uVar11 = cpucom_d1_packet_get_rx_u32_0((CpucomD1Packet *)(uintptr_t)((int)_cfg_74.auStack_5e));
     write_word_to_struct_array(param_3,uVar11,0);
-    uVar11 = cpucom_d1_packet_get_rx_u32_1((int)_cfg_74.auStack_5e);
+    uVar11 = cpucom_d1_packet_get_rx_u32_1((CpucomD1Packet *)(uintptr_t)((int)_cfg_74.auStack_5e));
     write_word_to_struct_array(param_3,uVar11,1);
-    uVar11 = cpucom_d1_packet_get_rx_u32_2((int)_cfg_74.auStack_5e);
+    uVar11 = cpucom_d1_packet_get_rx_u32_2((CpucomD1Packet *)(uintptr_t)((int)_cfg_74.auStack_5e));
     write_word_to_struct_array(param_3,uVar11,2);
-    uVar11 = cpucom_d1_packet_get_rx_u32_3((int)_cfg_74.auStack_5e);
+    uVar11 = cpucom_d1_packet_get_rx_u32_3((CpucomD1Packet *)(uintptr_t)((int)_cfg_74.auStack_5e));
     write_word_to_struct_array(param_3,uVar11,3);
-    uVar11 = cpucom_d1_packet_get_rx_u32_4((int)_cfg_74.auStack_5e);
+    uVar11 = cpucom_d1_packet_get_rx_u32_4((CpucomD1Packet *)(uintptr_t)((int)_cfg_74.auStack_5e));
     write_word_to_struct_array(param_3,uVar11,4);
-    uVar11 = cpucom_d1_packet_get_rx_u32_5((int)_cfg_74.auStack_5e);
+    uVar11 = cpucom_d1_packet_get_rx_u32_5((CpucomD1Packet *)(uintptr_t)((int)_cfg_74.auStack_5e));
     write_word_to_struct_array(param_3,uVar11,5);
-    cpucom_d1_packet_delete(_cfg_74.auStack_5e,2);
+    cpucom_d1_packet_delete((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), 2);
     break;
   case 0xc:
     set_struct_field_at_offset_4(param_3,2);
@@ -607,29 +610,29 @@ LAB_104980cc:
     break;
   case 0x18:
     set_struct_field_at_offset_4(param_3,0);
-    cpucom_be16_req_new(_cfg_74.auStack_18);
+    cpucom_be16_req_new((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18));
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    cpucom_be16_req_set_u16_0(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_0((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,1);
-    cpucom_be16_req_set_u16_1(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_1((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,2);
-    cpucom_be16_req_set_u16_2(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_2((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,3);
-    cpucom_be16_req_set_u16_3(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_3((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,4);
-    cpucom_be16_req_set_u16_4(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_4((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,5);
-    cpucom_be16_req_set_u16_5(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_5((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,6);
-    cpucom_be16_req_set_u16_6(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_6((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,7);
-    cpucom_be16_req_set_u16_7(_cfg_74.auStack_18,uVar14 & 0xffff);
+    cpucom_be16_req_set_u16_7((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     iVar7 = cpucom_cam_cmd_0xbe((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (uint)_cfg_74.auStack_18);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
-    cpucom_be16_req_delete(_cfg_74.auStack_18,2);
+    cpucom_be16_req_delete((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), 2);
     break;
   case 0x19:
     set_struct_field_at_offset_4(param_3,0);
