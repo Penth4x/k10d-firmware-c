@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "svc_screen_base.h"
 #include "konami_seq.h"
+#include "ura1_menu_screen.h"
 #include "fw_ver_screen.h"
 
 /* @k10d fw_ver_screen_new @ 0x10486cfe

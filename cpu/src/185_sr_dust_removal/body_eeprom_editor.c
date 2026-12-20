@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "svc_screen_base.h"
+#include "ura3_menu_screen.h"
 #include "body_eeprom_editor.h"
 
 /* @k10d body_eeprom_editor_new @ 0x10489cd4
@@ -131,7 +132,7 @@ int body_eeprom_editor_handle_input(BodyEepromEditor *self, int event_type, int 
           if (state_result == 0) {
             state_result = input_evt_key_pressed(input_evt, KEY_MENU);
             if (state_result != 0) {
-              state_result = ura3_menu_get_instance();
+              state_result = (int)(uintptr_t)ura3_menu_get_instance();
               *(uint32_t *)(state_result + 0x44) = 4;
               return state_result;
             }

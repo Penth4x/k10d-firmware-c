@@ -66,4 +66,7 @@ void          modset_task_body(ModsetParser *self, uint32_t task_id,
                                uint32_t event_type, uint32_t event_data);
 uint32_t      modset_tokenise(ModsetParser *self, uint8_t *token_flags);
 
+uint32_t      match_service_token(ModsetParser *self, void *tok_buf, uint8_t *token_flags);
+uint32_t      service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, void *arg4);
+
 #endif /* MODSET_PARSER_H */

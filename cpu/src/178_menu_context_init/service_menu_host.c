@@ -8,6 +8,7 @@
 #include "modset_parser.h"
 #include "osd_blitter.h"
 #include "konami_seq.h"
+#include "ura1_menu_screen.h"
 #include "service_menu_host.h"
 
 /* @k10d svc_menu_host_new @ 0x10485f3c
@@ -388,7 +389,7 @@ void svc_menu_host_enter_mode(ServiceMenuHost *self, int mode)
       self->active_screen = (void *)0x0;
       goto enter_screen;
     }
-    blk = ura1_menu_get_instance();
+    blk = (uint32_t)(uintptr_t)ura1_menu_get_instance();
   }
   self->active_screen = (void *)(uintptr_t)blk;
 enter_screen:

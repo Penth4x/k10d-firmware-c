@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "service_ctrl.h"
+#include "ura2_menu_screen.h"
 #include "af_pint_disp_screen.h"
 
 /* @k10d af_pint_disp_screen_new @ 0x10486a96
@@ -103,7 +104,7 @@ AfPintDispScreen *af_pint_disp_screen_on_event(AfPintDispScreen *self, int event
       self->base.event_ready = 1;
       svc_af_pint_monitor_cancel((ServiceCtrl *)self->base.svc_ctrl);
       if (self->exit_mode == 0) {
-        self->next_screen = ura2_menu_get_instance();
+        self->next_screen = (uint32_t)(uintptr_t)ura2_menu_get_instance();
       }
       else {
         self->next_screen = 0;

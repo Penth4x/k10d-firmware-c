@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ura1_menu_screen.h"
+#include "ura3_menu_screen.h"
 #include "svc_screen_base.h"
 #include "lens_rom_editor.h"
 #include "ura4_menu.h"
@@ -42,7 +44,7 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
     }
     else {
       if (6 < iVar2) {
-        iVar1 = ura1_menu_get_instance();
+        iVar1 = (int)(uintptr_t)ura1_menu_get_instance();
         *(uint32_t *)(iVar1 + 0x44) = 2;
         return iVar1;
       }
@@ -51,7 +53,7 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
   }
   else {
     if (iVar2 < 3) {
-      iVar1 = ura3_menu_get_instance();
+      iVar1 = (int)(uintptr_t)ura3_menu_get_instance();
       *(uint32_t *)(iVar1 + 0x44) = 6;
       return iVar1;
     }
