@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t set_setting_and_dispatch(int param_1,int param_2)
@@ -39,7 +40,7 @@ uint32_t set_setting_and_dispatch(int param_1,int param_2)
     else if (param_2 == 3) {
       uVar1 = 3;
     }
-    uVar1 = cpucom_cam_cmd_0xa5((int *)(*(uint32_t *)(iVar2 + 0x28)), (uint32_t)(uVar1));
+    uVar1 = cpucom_cam_cmd_0xa5((CpucomCameraChannel *)(uintptr_t)((int *)(*(uint32_t *)(iVar2 + 0x28))), (uint32_t)(uVar1));
   }
   return uVar1;
 }

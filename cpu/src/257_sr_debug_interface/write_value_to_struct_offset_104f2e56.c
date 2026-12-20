@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"
 
 void write_value_to_struct_offset_104f2e56(uint32_t param_1,uint16_t param_2)
@@ -21,6 +22,6 @@ void write_value_to_struct_offset_104f2e56(uint32_t param_1,uint16_t param_2)
   int iVar1;
   
   iVar1 = cpucom_channel_mgr_get_instance();
-  cpucom_cam_cmd_0xa6((int *)(*(uint32_t *)(iVar1 + 0x28)),param_2);
+  cpucom_cam_cmd_0xa6((CpucomCameraChannel *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 0x28))), param_2);
   return;
 }

@@ -17,6 +17,7 @@
 #include "cpucom_disp_channel.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_batt_channel.h"
+#include "cpucom_camera_channel.h"
 
 #define CPUCOM_CHANNEL_COUNT 10
 
@@ -31,7 +32,7 @@ typedef struct CpucomChannelMgr {
   CpucomStatusChannel *status_ch; /* +0x1c: cls_105a6a14 (alloc 0x33c) */
   CpucomCtrlChannel *ctrl_ch;    /* +0x20: CpucomCtrlChannel (alloc 0xe4) */
   CpucomBattChannel *batt_ch;    /* +0x24: cls_105a5cb4 (alloc 0x6c) */
-  void              *ch_28;      /* +0x28: cls_105a7640 (alloc 0x48) */
+  CpucomCameraChannel *cam_ch;   /* +0x28: CpucomCameraChannel (alloc 0x48) */
 } CpucomChannelMgr;
 
 _Static_assert(sizeof(CpucomChannelMgr) == 0x2c, "CpucomChannelMgr sizeof");
@@ -39,7 +40,7 @@ _Static_assert(offsetof(CpucomChannelMgr, vtable) == 0x00, "vtable offset");
 _Static_assert(offsetof(CpucomChannelMgr, svc_ch) == 0x04, "svc_ch offset");
 _Static_assert(offsetof(CpucomChannelMgr, disp_ch) == 0x18, "disp_ch offset");
 _Static_assert(offsetof(CpucomChannelMgr, status_ch) == 0x1c, "status_ch offset");
-_Static_assert(offsetof(CpucomChannelMgr, ch_28) == 0x28, "ch_28 offset");
+_Static_assert(offsetof(CpucomChannelMgr, cam_ch) == 0x28, "ch_28 offset");
 
 /* Genuine virtual-call inline helpers for managed CPUCOM sub-channels */
 static inline void cpucom_subch_init(void *ch)

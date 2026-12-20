@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -35,6 +36,6 @@ uint32_t dispatch_timer_callback(int param_1,uint8_t param_2)
   send_data_via_cpucom(piVar2,(char *)(param_1 + 4));
   twai_flg_obj((uint32_t *)(param_1 + 0x4c),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
   check_kernel_call_success_10459fea(0xc8);
-  cpucom_cam_cmd_0xa4((int *)(uVar3), (uint32_t)(param_2));
+  cpucom_cam_cmd_0xa4((CpucomCameraChannel *)(uintptr_t)((int *)(uVar3)), (uint32_t)(param_2));
   return 0;
 }

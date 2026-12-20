@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_pint_shift_pkt.h"
@@ -1494,7 +1495,7 @@ void svc_diag_set_led_mode_2(ServiceCtrl *self, int arg2)
   if (arg2 == 0) {
     mode = 0;
   }
-  cpucom_cam_cmd_0x83(self->diag_ctrl, mode);
+  cpucom_cam_cmd_0x83((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), mode);
 }
 
 /* @k10d svc_diag_set_indicator_a @ 0x1046fd28
@@ -1509,7 +1510,7 @@ void svc_diag_set_indicator_a(ServiceCtrl *self, int arg2)
   if (arg2 == 0) {
     val = 0xff;
   }
-  cpucom_cam_cmd_0x85_buf(self->diag_ctrl, val);
+  cpucom_cam_cmd_0x85_buf((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
 }
 
 /* @k10d svc_diag_set_superimpose_all_on @ 0x1046fd44
@@ -1524,7 +1525,7 @@ void svc_diag_set_superimpose_all_on(ServiceCtrl *self, int arg2)
   if (arg2 == 0) {
     val = 0xff;
   }
-  cpucom_cam_cmd_0x84(self->diag_ctrl, val);
+  cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
 }
 
 /* @k10d svc_diag_set_indicator_b_mmio @ 0x1046fd70
@@ -1540,7 +1541,7 @@ void svc_diag_set_indicator_b_mmio(ServiceCtrl *self, int arg2)
   if (arg2 == 0) {
     val = 0xff;
   }
-  cpucom_cam_cmd_0x84(self->diag_ctrl, val);
+  cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
   sram_buf = (void *)get_or_init_sram_buffer_104277bc();
   val = read_table_entry_field(sram_buf, 0x7f);
   set_bit_in_mmio_register(val, arg2);
@@ -1558,7 +1559,7 @@ void svc_diag_set_indicator_c(ServiceCtrl *self, int arg2)
   if (arg2 == 0) {
     val = 0xff;
   }
-  cpucom_cam_cmd_0x84(self->diag_ctrl, val);
+  cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
 }
 
 /* @k10d svc_lens_comm_check @ 0x1046fdba
@@ -1582,7 +1583,7 @@ void svc_lens_comm_check(ServiceCtrl *self)
   check_kernel_call_success_10459fea(0xc8);
   /* Run lens comm check via diag_ctrl */
   svc_diag_ctrl_enter_service_mode(self);
-  cpucom_cam_cmd_0xa3((int *)(self->diag_ctrl));
+  cpucom_cam_cmd_0xa3((CpucomCameraChannel *)(uintptr_t)((int *)(self->diag_ctrl)));
   self->lens_comm_cancel = 0;
   svc_display_mgr_post_event(self, 0);
 }
@@ -2018,7 +2019,7 @@ uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self)
 void svc_diag_ctrl_enter_service_mode(ServiceCtrl *self)
 
 {
-  cpucom_cam_cmd_0x80(self->diag_ctrl);
+  cpucom_cam_cmd_0x80((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl));
 }
 
 /* @k10d svc_diag_ctrl_exit_service_mode @ 0x104706b2
@@ -2027,7 +2028,7 @@ void svc_diag_ctrl_enter_service_mode(ServiceCtrl *self)
 void svc_diag_ctrl_exit_service_mode(ServiceCtrl *self)
 
 {
-  cpucom_cam_cmd_0x81(self->diag_ctrl);
+  cpucom_cam_cmd_0x81((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl));
 }
 
 /* @k10d svc_display_mgr_post_event @ 0x104706c4
@@ -2045,7 +2046,7 @@ void svc_display_mgr_post_event(ServiceCtrl *self, uint32_t arg2)
 void svc_lens_fw_set_mode_0_or_1(ServiceCtrl *self, int arg2)
 
 {
-  cpucom_cam_cmd_0xa8(self->diag_ctrl,(uint32_t)(arg2 != 0));
+  cpucom_cam_cmd_0xa8((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), (uint32_t)(arg2 != 0));
 }
 
 /* @k10d svc_lens_fw_set_mode_0_or_2 @ 0x104706f6
@@ -2062,7 +2063,7 @@ void svc_lens_fw_set_mode_0_or_2(ServiceCtrl *self, int arg2)
   else {
     mode = 2;
   }
-  cpucom_cam_cmd_0xa8(self->diag_ctrl,mode);
+  cpucom_cam_cmd_0xa8((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), mode);
 }
 
 /* @k10d svc_vlens_set_ctrl_mode @ 0x10470714
@@ -2079,7 +2080,7 @@ void svc_vlens_set_ctrl_mode(ServiceCtrl *self, int arg2)
   else {
     mode = 0x80;
   }
-  cpucom_cam_cmd_0xa8(self->diag_ctrl,mode);
+  cpucom_cam_cmd_0xa8((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), mode);
 }
 
 /* @k10d svc_cpucom_send_cmd_0x0b_sync @ 0x10470732
@@ -2124,7 +2125,7 @@ uint32_t svc_lens_fw_poll_ready_and_init(ServiceCtrl *self)
   } while (attempt < 0x40);
   result = 0;
   if (found) {
-    result = cpucom_cam_cmd_0xa9(self->diag_ctrl);
+    result = cpucom_cam_cmd_0xa9((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl));
   }
   return result;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t get_field_from_context(uint32_t param_1,void *param_2)
@@ -23,6 +24,6 @@ uint32_t get_field_from_context(uint32_t param_1,void *param_2)
   uint32_t uVar2;
   
   iVar1 = cpucom_channel_mgr_get_instance();
-  uVar2 = cpucom_cam_cmd_0xc3((int *)(*(uint32_t *)(iVar1 + 0x28)),(ushort *)(param_2));
+  uVar2 = cpucom_cam_cmd_0xc3((CpucomCameraChannel *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 0x28))), (ushort *)(param_2));
   return uVar2;
 }

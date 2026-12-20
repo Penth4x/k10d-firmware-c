@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_batt_channel.h"
@@ -199,7 +200,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     if (iVar3 == 0) {
       uVar4 = 0xff;
     }
-    iVar3 = cpucom_cam_cmd_0x84(*(int **)(param_1 + 0x20),uVar4);
+    iVar3 = cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(*(int **)(param_1 + 0x20)), uVar4);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }

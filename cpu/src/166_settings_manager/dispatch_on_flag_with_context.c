@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"
 
 void dispatch_on_flag_with_context(uint32_t param_1,int param_2)
@@ -22,10 +23,10 @@ void dispatch_on_flag_with_context(uint32_t param_1,int param_2)
   
   iVar1 = cpucom_channel_mgr_get_instance();
   if (param_2 == 0) {
-    cpucom_cam_cmd_0x81((int *)(*(uint32_t *)(iVar1 + 0x28)));
+    cpucom_cam_cmd_0x81((CpucomCameraChannel *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 0x28))));
   }
   else {
-    cpucom_cam_cmd_0x80((int *)(*(uint32_t *)(iVar1 + 0x28)));
+    cpucom_cam_cmd_0x80((CpucomCameraChannel *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 0x28))));
   }
   return;
 }
