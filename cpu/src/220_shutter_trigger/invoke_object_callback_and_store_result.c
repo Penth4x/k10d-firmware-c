@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,10 +25,10 @@ bool invoke_object_callback_and_store_result(int param_1,uint32_t param_2,uint32
   uint32_t uStack_c;
   
   iVar1 = param_1 + 0x10;
-  settings_snap_clear_headers((void*)(iVar1));
+  settings_snap_clear_headers((SettingsSnapshot *)(uintptr_t)((void*)(iVar1)));
   *(uint8_t *)(param_1 + 0x868) = (uint8_t)param_2;
   *(uint8_t *)(param_1 + 0x869) = (uint8_t)param_3;
-  settings_snap_set_header_a((void*)(iVar1),*(uint32_t *)(param_1 + 0x870));
+  settings_snap_set_header_a((SettingsSnapshot *)(uintptr_t)((void*)(iVar1)), *(uint32_t *)(param_1 + 0x870));
   iVar2 = **(int **)(param_1 + 0xc);
   iVar1 = (((vtbl_entry*)(iVar2))[5].fn)
                     ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar2))[5].adj,param_1,iVar1);

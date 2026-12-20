@@ -18,6 +18,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 void copy_five_fields_from_subobject(void *param_1)
 
@@ -27,9 +29,9 @@ void copy_five_fields_from_subobject(void *param_1)
   byte bVar3;
   void *pvVar4;
   
-  iVar1 = rtc_clock_mgr_get_instance();
+  iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   pvVar4 = (void *)((int)param_1 + 0x2e);
-  rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),pvVar4);
+  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), pvVar4);
   uVar2 = read_first_word_1045c66c(pvVar4);
   *(uint16_t *)((int)param_1 + 0x24) = uVar2;
   bVar3 = read_byte_at_offset_three(pvVar4);

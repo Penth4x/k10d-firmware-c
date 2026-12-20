@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_dispatcher.h"
 
 void clear_flag_and_call_two_helpers_1052226c(void *param_1)
 
 {
   if ((*(int *)((int)param_1 + 0x14) == 1) && (*(int *)((int)param_1 + 0x10) != 0)) {
     *(uint8_t *)((int)param_1 + 0x20) = 0;
-    settings_dispatcher_reset_all(*(uint32_t *)((int)param_1 + 0x10));
+    settings_dispatcher_reset_all((SettingsDispatcher *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10)));
   }
   zero_array_from_struct((int)param_1);
   return;

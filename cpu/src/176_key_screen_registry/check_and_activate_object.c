@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t check_and_activate_object(void *param_1,int param_2)
 
@@ -26,7 +27,7 @@ uint32_t check_and_activate_object(void *param_1,int param_2)
   }
   else {
     set_flg_obj((uint32_t *)((int)param_1 + 0x20),
-                settings_snap_get_word(param_2,0) == 0 ? 0x1 : 0x2);
+                settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_2), 0) == 0 ? 0x1 : 0x2);
     clear_three_struct_fields((int)param_1);
     uVar1 = 0;
   }

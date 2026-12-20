@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 
 uint32_t check_state_and_return_code(cls_1059e7c8 *param_1,uint32_t param_2,int param_3)
@@ -26,7 +27,7 @@ uint32_t check_state_and_return_code(cls_1059e7c8 *param_1,uint32_t param_2,int 
   uint32_t uVar4;
   
   cVar1 = *(char *)(param_3 + 0x859);
-  settings_snap_set_header_b(param_3,0);
+  settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
   iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x10)), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
@@ -35,8 +36,8 @@ uint32_t check_state_and_return_code(cls_1059e7c8 *param_1,uint32_t param_2,int 
   if (bVar2) {
     uVar4 = 0x83;
     if (cVar1 == '\0') {
-      settings_snap_set_header_b(param_3,2);
-      uVar4 = settings_snap_data_ptr(param_3);
+      settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 2);
+      uVar4 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
       read_two_values_from_object_1042b964((int)(param_1),(int *)(uVar4));
       uVar4 = 0;
     }

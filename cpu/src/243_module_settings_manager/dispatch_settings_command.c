@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 
 /* WARNING: Type propagation algorithm not settling */
@@ -28,7 +29,7 @@ uint32_t dispatch_settings_command(cls_105b9bd0 *param_1,uint32_t param_2,int pa
   
   puVar11 = (uint32_t *)auStack_64;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
-  settings_snap_set_header_b(param_3,0);
+  settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
   iVar2 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0x18)), (int)(1));
   bVar7 = false;
   if ((iVar2 == 2) || (iVar2 == 3)) {
@@ -39,28 +40,28 @@ uint32_t dispatch_settings_command(cls_105b9bd0 *param_1,uint32_t param_2,int pa
   }
   switch(uVar1) {
   case 1:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = get_or_init_singleton_10433180();
     iVar2 = *(int *)(iVar2 + 4);
     eventflag_clr_flg(&param_1->field_0x10,1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,5);
     goto joined_r0x104d11fe;
   case 2:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = get_or_init_singleton_10433180();
     iVar2 = *(int *)(iVar2 + 4);
     eventflag_clr_flg(&param_1->field_0x10,1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,6);
     goto joined_r0x104d11fe;
   case 3:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = get_or_init_singleton_10433180();
     iVar2 = *(int *)(iVar2 + 4);
     eventflag_clr_flg(&param_1->field_0x10,1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,7);
     goto joined_r0x104d11fe;
   case 4:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = get_or_init_singleton_10433180();
     iVar2 = *(int *)(iVar2 + 4);
     eventflag_clr_flg(&param_1->field_0x10,1);
@@ -72,12 +73,12 @@ joined_r0x104d11fe:
     twai_flg_obj(&param_1->field_0x10,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     return 0;
   case 5:
-    settings_snap_set_header_b(param_3,0);
-    iVar2 = settings_snap_get_word(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
+    iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar5 = dispatch_two_ops_on_subobject((int)(param_1),(uint32_t)(iVar2 != 0));
     return uVar5;
   case 6:
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     bVar7 = check_object_field_via_helper((void *)(param_1->field_0x8));
     if (bVar7) {
       settings_refresh_working_copy((void *)(param_1->field_0x8));
@@ -87,9 +88,9 @@ joined_r0x104d11fe:
     iVar2 = 0;
     goto LAB_104d1296;
   case 7:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_data_ptr(param_3);
+    uVar5 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     forward_field_to_helper((int)(pvVar10),(int *)(uVar5));
     break;
   case 8:
@@ -98,62 +99,62 @@ joined_r0x104d11fe:
       settings_refresh_working_copy((void *)(param_1->field_0x8));
     }
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    piVar3 = (int *)settings_snap_data_ptr(param_3);
+    piVar3 = (int *)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     uVar5 = forward_field_and_param_104850b8((int)pvVar10,piVar3);
     goto LAB_104d130e;
   case 9:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     bVar7 = check_field_at_offset_0x18((int)param_1);
     if (!bVar7) {
       return 0x82;
     }
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar4 = settings_snap_get_word(param_3,0);
+    uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_two_struct_fields((int)(pvVar10),(uint16_t)(uVar4 & 0xffff));
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_get_word(param_3,1);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     call_helper_on_two_pointers_10484a28((int)(pvVar10),(uint32_t)(uVar5),(int)(0));
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_get_word(param_3,2);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
     call_helper_on_two_pointers_10484a54((int)(pvVar10),(uint32_t)(uVar5),(int)(0));
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_get_word(param_3,3);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 3);
     forward_params_to_two_objects((int)(pvVar10),(uint32_t)(uVar5),(int)(0));
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_get_word(param_3,4);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 4);
     call_helper_on_two_pointers_10484a28((int)(pvVar10),(uint32_t)(uVar5),(int)(1));
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_get_word(param_3,5);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 5);
     call_helper_on_two_pointers_10484a54((int)(pvVar10),(uint32_t)(uVar5),(int)(1));
     pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-    uVar5 = settings_snap_get_word(param_3,6);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 6);
     forward_params_to_two_objects((int)(pvVar10),(uint32_t)(uVar5),(int)(1));
     return 0;
   case 10:
-    settings_snap_set_header_b(param_3,7);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 7);
     bVar7 = check_object_field_via_helper((void *)(param_1->field_0x8));
     if (bVar7) {
       settings_refresh_working_copy((void *)(param_1->field_0x8));
     }
     uVar5 = read_field_at_offset_0x14((int)param_1->field_0x8);
-    settings_snap_set_word(param_3,uVar5,0);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar5, 0);
     uVar5 = call_helper_with_offset_arg_10484d74((int)param_1->field_0x8,0);
-    settings_snap_set_word(param_3,uVar5,1);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar5, 1);
     uVar5 = call_helper_with_offset_arg_10484d88((int)param_1->field_0x8,0);
-    settings_snap_set_word(param_3,uVar5,2);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar5, 2);
     uVar5 = call_helper_with_offset_arg_10484d9c((int)param_1->field_0x8,0);
-    settings_snap_set_word(param_3,uVar5,3);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar5, 3);
     uVar5 = call_helper_with_offset_arg_10484d74((int)param_1->field_0x8,1);
-    settings_snap_set_word(param_3,uVar5,4);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar5, 4);
     uVar5 = call_helper_with_offset_arg_10484d88((int)param_1->field_0x8,1);
-    settings_snap_set_word(param_3,uVar5,5);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar5, 5);
     uVar4 = call_helper_with_offset_arg_10484d9c((int)param_1->field_0x8,1);
     iVar2 = 6;
     goto LAB_104d1296;
   case 0xb:
-    settings_snap_set_header_b(param_3,0);
-    uVar5 = settings_snap_get_word(param_3,0);
-    iVar2 = settings_snap_get_word(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
+    iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     bVar7 = check_field_at_offset_0x18((int)param_1);
     if (!bVar7) {
       return 0x82;
@@ -161,16 +162,16 @@ joined_r0x104d11fe:
     switch(uVar5) {
     case 0:
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar5 = settings_snap_get_word(param_3,2);
+      uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
       call_helper_on_two_pointers_10484b00(pvVar10,iVar2,0,(short)uVar5);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar5 = settings_snap_get_word(param_3,3);
+      uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 3);
       call_helper_on_two_pointers_10484b00(pvVar10,iVar2,1,(short)uVar5);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar5 = settings_snap_get_word(param_3,4);
+      uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 4);
       call_helper_on_two_pointers_10484b00(pvVar10,iVar2,2,(short)uVar5);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar5 = settings_snap_get_word(param_3,5);
+      uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 5);
       call_helper_on_two_pointers_10484b00(pvVar10,iVar2,3,(short)uVar5);
       return 0x81;
     case 1:
@@ -178,53 +179,53 @@ joined_r0x104d11fe:
       goto switchD_104d181a_caseD_1;
     case 3:
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,2);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
       *puVar11 = 0;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,0,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,3);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 3);
       *puVar11 = 0;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,1,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,4);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 4);
       *puVar11 = 0;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,2,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,5);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 5);
       *puVar11 = 0;
       break;
     case 4:
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,2);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
       *puVar11 = 1;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,0,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,3);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 3);
       *puVar11 = 1;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,1,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,4);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 4);
       *puVar11 = 1;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,2,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,5);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 5);
       *puVar11 = 1;
       break;
     case 5:
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,2);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
       *puVar11 = 2;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,0,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,3);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 3);
       *puVar11 = 2;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,1,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,4);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 4);
       *puVar11 = 2;
       call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,2,uVar4 & 0xffff,*puVar11);
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
-      uVar4 = settings_snap_get_word(param_3,5);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 5);
       *puVar11 = 2;
       break;
     default:
@@ -233,17 +234,17 @@ joined_r0x104d11fe:
     call_helper_on_two_pointers_10484b60((int)pvVar10,iVar2,3,uVar4 & 0xffff,*puVar11);
     return 0x81;
   case 0xc:
-    settings_snap_set_header_b(param_3,4);
-    uVar5 = settings_snap_get_word(param_3,0);
-    iVar2 = settings_snap_get_word(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 4);
+    uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
+    iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     switch(uVar5) {
     case 0:
       uVar6 = call_method_at_offset_0x14((void *)(param_1->field_0x8),(int)(iVar2),(int)(0));
-      settings_snap_set_word(param_3,(uint)uVar6,0);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 0);
       uVar6 = call_method_at_offset_0x14((void *)(param_1->field_0x8),(int)(iVar2),(int)(1));
-      settings_snap_set_word(param_3,(uint)uVar6,1);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 1);
       uVar6 = call_method_at_offset_0x14((void *)(param_1->field_0x8),(int)(iVar2),(int)(2));
-      settings_snap_set_word(param_3,(uint)uVar6,2);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 2);
       uVar6 = call_method_at_offset_0x14((void *)(param_1->field_0x8),(int)(iVar2),(int)(3));
       goto LAB_104d19d0;
     case 1:
@@ -251,29 +252,29 @@ joined_r0x104d11fe:
       goto switchD_104d181a_caseD_1;
     case 3:
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(0),(int)(0));
-      settings_snap_set_word(param_3,(uint)uVar6,0);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 0);
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(1),(int)(0));
-      settings_snap_set_word(param_3,(uint)uVar6,1);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 1);
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(2),(int)(0));
-      settings_snap_set_word(param_3,(uint)uVar6,2);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 2);
       iVar8 = 0;
       break;
     case 4:
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(0),(int)(1));
-      settings_snap_set_word(param_3,(uint)uVar6,0);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 0);
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(1),(int)(1));
-      settings_snap_set_word(param_3,(uint)uVar6,1);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 1);
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(2),(int)(1));
-      settings_snap_set_word(param_3,(uint)uVar6,2);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 2);
       iVar8 = 1;
       break;
     case 5:
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(0),(int)(2));
-      settings_snap_set_word(param_3,(uint)uVar6,0);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 0);
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(1),(int)(2));
-      settings_snap_set_word(param_3,(uint)uVar6,1);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 1);
       uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(2),(int)(2));
-      settings_snap_set_word(param_3,(uint)uVar6,2);
+      settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 2);
       iVar8 = 2;
       break;
     default:
@@ -281,42 +282,42 @@ joined_r0x104d11fe:
     }
     uVar6 = forward_call_with_offset((void *)(param_1->field_0x8),(int)(iVar2),(int)(3),(int)(iVar8));
 LAB_104d19d0:
-    settings_snap_set_word(param_3,(uint)uVar6,3);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar6, 3);
     return 0x81;
   case 0xd:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     bVar7 = check_field_at_offset_0x18((int)param_1);
     if (!bVar7) {
       return 0x82;
     }
-    iVar2 = settings_snap_get_word(param_3,0);
+    iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_fill_pattern_word_105208c6((uint32_t *)(param_1->field_0x1c),(int)(iVar2 != 0));
     write_magic_to_offset_0x104(param_1->field_0x1c,iVar2 != 0);
     break;
   case 0xe:
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     iVar2 = check_magic_word_pair((int *)(param_1->field_0x1c));
     uVar4 = (uint)(iVar2 != 0);
     iVar2 = 0;
 LAB_104d1296:
-    settings_snap_set_word(param_3,uVar4,iVar2);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar4, iVar2);
     break;
   case 0xf:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     bVar7 = check_field_at_offset_0x18((int)param_1);
     if (!bVar7) {
       return 0x82;
     }
     uVar9 = param_1->field_0x1c;
-    uVar5 = settings_snap_data_ptr(param_3);
+    uVar5 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     copy_64_bytes_from_words(uVar9,uVar5);
     break;
   case 0x10:
     uVar9 = param_1->field_0x1c;
-    uVar5 = settings_snap_data_ptr(param_3);
+    uVar5 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     uVar5 = expand_bytes_to_words(uVar9,uVar5);
 LAB_104d130e:
-    settings_snap_set_header_b(param_3,uVar5);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), uVar5);
     break;
   default:
 switchD_104d181a_caseD_1:

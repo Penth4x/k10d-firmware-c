@@ -13,6 +13,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 #include "gui_numeric.h"
 
 void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
@@ -43,11 +45,10 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
   } frame_;
   frame_.sStack_a = 0;
   bVar14 = *(char *)(param_1 + 9) != '\0';
-  iVar6 = rtc_clock_mgr_get_instance();
+  iVar6 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
 
   pvVar12 = (void *)(uint)bVar14;
-  rtc_clock_get_home_time(*(uint32_t *)(iVar6 + 4),(uint16_t *)((int)param_1 + 0x2e),
-               (uint)*(byte *)((int)param_1 + 0x22),bVar14);
+  rtc_clock_get_home_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar6 + 4)), (uint16_t *)((int)param_1 + 0x2e), (uint)*(byte *)((int)param_1 + 0x22), bVar14);
   bVar10 = read_byte_at_offset_5((char *)((int)param_1 + 0x2e));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar10;
   bVar10 = read_byte_at_offset_six((char *)((int)param_1 + 0x2e));

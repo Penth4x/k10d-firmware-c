@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -42,9 +44,9 @@ void issue_sequential_command_updates(int param_1)
   puVar8 = (uint8_t *)auStackY_a0;
   puVar8_h = (uint16_t *)auStackY_a0;
   dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
-  iVar2 = rtc_clock_mgr_get_instance();
+  iVar2 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   iVar1 = *(int *)(iVar2 + 4);
-  rtc_clock_set_epoch_default(iVar1);
+  rtc_clock_set_epoch_default((RtcClock *)(uintptr_t)(iVar1));
   puVar8[3] = 0;
   puVar8[7] = 0;
   puVar8[0xb] = 0;
@@ -57,9 +59,9 @@ void issue_sequential_command_updates(int param_1)
     frame_.auStack_19[iVar2] = ((uint8_t *)frame_.auStack_10)[iVar2 - 1];
     iVar2 = iVar7;
   } while (iVar7 != 0);
-  rtc_clock_hw_read_time(iVar1,frame_.auStack_19 + 1);
+  rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar1), frame_.auStack_19 + 1);
   free_heap_if_flag_set_1045c56c(frame_.auStack_19 + 1,2);
-  uVar3 = rtc_clock_hw_write_time(iVar1,puVar6);
+  uVar3 = rtc_clock_hw_write_time((RtcClock *)(uintptr_t)(iVar1), (uint16_t *)(uintptr_t)(puVar6));
   bVar4 = read_byte_at_offset_six(puVar6);
   bVar5 = read_byte_at_offset_seven(puVar6);
   format_string_to_buffer_10545140(frame_.auStack_68,&DAT_105a9b74/*ROM*/,(void *)(uint)bVar4,(void *)(uint)bVar5);

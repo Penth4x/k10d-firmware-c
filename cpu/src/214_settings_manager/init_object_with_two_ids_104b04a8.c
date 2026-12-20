@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
+#include "settings_dispatcher_mgr.h"
 
 void init_object_with_two_ids_104b04a8(void *param_1)
 
@@ -13,9 +15,9 @@ void init_object_with_two_ids_104b04a8(void *param_1)
   uint32_t uVar2;
   uint32_t uVar3;
   
-  iVar1 = settings_disp_mgr_get_instance();
+  iVar1 = (uint32_t)(uintptr_t)settings_disp_mgr_get_instance();
   uVar3 = *(uint32_t *)(iVar1 + 4);
-  uVar2 = (uint32_t)settings_snap_new((uint32_t *)0x0);
+  uVar2 = (uint32_t)settings_snap_new((SettingsSnapshot *)(uintptr_t)((uint32_t *)0x0));
   *(uint32_t *)((int)param_1 + 4) = uVar2;
   iVar1 = (int)cls_105d8b38_new(0);
   *(int *)((int)param_1 + 8) = iVar1;

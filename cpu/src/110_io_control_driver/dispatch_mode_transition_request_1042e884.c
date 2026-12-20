@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
@@ -32,7 +33,7 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
     uint8_t auStack_10[8];
   } frame_;
   cVar1 = *(char *)(param_3 + 0x859);
-  settings_snap_set_header_b(param_3,0);
+  settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
   iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1[0x1a])), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
@@ -43,10 +44,10 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   }
   switch(cVar1) {
   case '\0':
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar3 = get_or_init_singleton_10433180();
     iVar7 = *(int *)(iVar3 + 4);
-    iVar3 = settings_snap_get_word(param_3,0);
+    iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     puVar6 = param_1 + 0x1d;
     eventflag_clr_flg(puVar6,1);
     iVar3 = mode_ctrl_execute_action(iVar7,(int)puVar6,1,iVar3 != 0);
@@ -56,45 +57,45 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
     twai_flg_obj(puVar6,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     return 0;
   case '\x01':
-    settings_snap_set_header_b(param_3,4);
-    puVar6 = (uint32_t *)settings_snap_data_ptr(param_3);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 4);
+    puVar6 = (uint32_t *)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     build_status_word_from_flags((int)param_1,puVar6);
     break;
   case '\x02':
-    settings_snap_set_header_b(param_3,0);
-    iVar3 = settings_snap_data_ptr(param_3);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
+    iVar3 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     copy_twelve_words((int)(param_1 + 2),iVar3);
     break;
   case '\x03':
-    settings_snap_set_header_b(param_3,0x10);
-    iVar3 = settings_snap_get_word(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0x10);
+    iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 1) {
       invert_twelve_words_in_place((int)(param_1 + 2));
     }
     else if (iVar3 == 2) {
-      uVar4 = settings_snap_get_word(param_3,1);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
       mask_fourteen_words_with_mask((int)(param_1 + 2),uVar4);
     }
     else if (iVar3 == 3) {
-      uVar4 = settings_snap_get_word(param_3,1);
+      uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
       set_bits_in_four_structs((int)(param_1 + 2),uVar4);
     }
     else if (iVar3 == 4) {
-      iVar3 = settings_snap_get_word(param_3,1);
+      iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
       add_scalar_to_four_ints((int)(param_1 + 2),iVar3);
     }
     else if (iVar3 == 5) {
-      iVar3 = settings_snap_get_word(param_3,1);
+      iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
       subtract_scalar_from_four_ints((int)(param_1 + 2),iVar3);
     }
-    iVar3 = settings_snap_data_ptr(param_3);
+    iVar3 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     copy_48_bytes((int)(param_1 + 2),iVar3);
     break;
   case '\x04':
-    settings_snap_set_header_b(param_3,2);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 2);
     puVar6 = param_1 + 0x12;
     uVar11 = return_kernel_object_id_104592a4((uint32_t)(puVar6));
-    settings_snap_set_word(param_3,uVar11,0);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar11, 0);
     uVar4 = return_kernel_object_id_104592e2((uint32_t)(puVar6));
     uVar5 = get_kernel_object_id((uint32_t)(puVar6));
     uVar5 = uVar5 & 0xffff;
@@ -103,26 +104,26 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   case '\x05':
     return 0x81;
   case '\x06':
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar10 = return_global_word_104592ce();
     uVar5 = return_global_word_104592d8((uint32_t)(param_1 + 0x12));
     iVar3 = 0;
     uVar4 = (uint)uVar10;
 LAB_1042ead0:
-    settings_snap_set_word(param_3,uVar4 << 0x10 | uVar5,iVar3);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar4 << 0x10 | uVar5, iVar3);
     break;
   case '\a':
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(&frame_.aiStack_1c));
     cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(param_1[0x18]),&frame_.aiStack_1c);
     uVar11 = cpucom_pkt_n_get_u32_0((CpucomPktN *)(uintptr_t)(&frame_.aiStack_1c));
-    settings_snap_set_word(param_3,uVar11,0);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar11, 0);
     cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(&frame_.aiStack_1c), 2);
     return 0;
   case '\b':
-    puVar6 = (uint32_t *)settings_snap_data_ptr(param_3);
+    puVar6 = (uint32_t *)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
     iVar3 = serialize_object_fields_to_buffer((int)param_1,puVar6);
-    settings_snap_set_header_b(param_3,iVar3);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), iVar3);
     break;
   case '\t':
     iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1[0x1a])), (int)(2));
@@ -137,10 +138,10 @@ LAB_1042ead0:
       uVar11 = 0x82;
     }
     else {
-      settings_snap_set_header_b(param_3,0);
+      settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       iVar3 = get_or_init_singleton_10433180();
       iVar7 = *(int *)(iVar3 + 4);
-      iVar3 = settings_snap_get_word(param_3,0);
+      iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       if (iVar3 == 1) {
         iVar3 = 4;
       }

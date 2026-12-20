@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t dispatch_virtual_method_on_object_1047ce52(int param_1,uint32_t param_2,int param_3)
 
@@ -20,9 +21,9 @@ uint32_t dispatch_virtual_method_on_object_1047ce52(int param_1,uint32_t param_2
   uint32_t uVar1;
   int iVar2;
   
-  settings_snap_set_header_b(param_3,4);
+  settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 4);
   uVar1 = map_mode_index_to_flag_1047cfd6(param_1);
-  settings_snap_set_word(param_3,uVar1,0);
+  settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar1, 0);
   iVar2 = **(int **)(param_1 + 0x28);
   uVar1 = (((vtbl_entry*)(iVar2))[11].fn)
                     ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3)

@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -34,8 +36,8 @@ void format_and_send_message_1051c894(int param_1,int param_2)
   }
   else {
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-    iVar1 = rtc_clock_mgr_get_instance();
-    rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
+    iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
+    rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
     uVar2 = get_or_init_sram_block_1049c644();
     format_timestamp_string(uVar2,frame_.auStack_10,frame_.acStack_24);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);

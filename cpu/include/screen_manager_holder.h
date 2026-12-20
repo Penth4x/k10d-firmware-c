@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
- * screen_manager_holder.h — ScreenManagerHolder singleton class (vtable 0x105a8c94, 0x08 bytes, 5 methods)
+ * screen_manager_holder.h — ScreenManagerHolder singleton class (vtable 0x105a8c94, 0x08 bytes, 7 methods)
  *
  * Singleton at 0x8004874c (atexit node at 0x8000fea0) owning one ScreenManager
  * instance and managing its lifecycle (create, start, destroy, stack diag).
@@ -53,5 +53,8 @@ void                 screen_mgr_holder_create(ScreenManagerHolder *self);
 uint32_t             screen_mgr_holder_start(ScreenManagerHolder *self);
 void                 screen_mgr_holder_destroy(ScreenManagerHolder *self);
 void                 screen_mgr_holder_diag_stack(ScreenManagerHolder *self);
+
+ScreenManagerHolder *screen_mgr_holder_new(ScreenManagerHolder *self);
+void                 screen_mgr_holder_delete(ScreenManagerHolder *self, uint flags);
 
 #endif /* SCREEN_MANAGER_HOLDER_H */

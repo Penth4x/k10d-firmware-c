@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t dispatch_mode_transition_10522484(int *param_1,int param_2)
 
@@ -21,8 +22,8 @@ uint32_t dispatch_mode_transition_10522484(int *param_1,int param_2)
   
   uVar1 = 3;
   if ((param_2 == 0) || (param_2 == 1)) {
-    settings_snap_store_range(param_1[2],param_1 + 9,1,0);
-    settings_snap_store_range(param_1[2],param_1 + 10,1,1);
+    settings_snap_store_range((SettingsSnapshot *)(uintptr_t)(param_1[2]), (uint32_t *)(uintptr_t)(param_1 + 9), 1, 0);
+    settings_snap_store_range((SettingsSnapshot *)(uintptr_t)(param_1[2]), (uint32_t *)(uintptr_t)(param_1 + 10), 1, 1);
     (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1,0x1000000,0);
     uVar1 = 0;
   }

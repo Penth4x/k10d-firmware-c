@@ -199,4 +199,12 @@ void svc_cpucom_send_cmd_0x0b_sync(ServiceCtrl *self);
 uint32_t svc_lens_fw_poll_ready_and_init(ServiceCtrl *self);
 bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3);
 
+
+/* ServiceCtrl lifecycle (Unit 156, 0x1046d362..0x1046d582) */
+ServiceCtrl *service_ctrl_new(ServiceCtrl *self);
+void         service_ctrl_delete(ServiceCtrl *self, uint flags);
+uint32_t     service_ctrl_init(ServiceCtrl *self);
+uint32_t     service_ctrl_stub_true(void);
+uint32_t     service_ctrl_stub_noop(uint32_t arg);
+
 #endif /* SERVICE_CTRL_H */

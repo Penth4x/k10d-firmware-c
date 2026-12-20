@@ -78,6 +78,7 @@
 #include "cpucom_spi_driver.h"
 #include "cpucom_poll_timeout.h"
 #include "cpucom_mgr.h"
+#include "cpucom_channel_mgr.h"
 #include "cpucom_cmd02_channel.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_pkt_n.h"
@@ -85,8 +86,154 @@
 #include "cpucom_pint_shift_pkt.h"
 #include "cpucom_af_pint_pkt.h"
 #include "cpucom_status_channel.h"
+#include "osd_blitter.h"
+#include "rtc_clock.h"
+#include "rtc_clock_mgr.h"
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
+
+/* @k10d service_ctrl_new @ 0x1046d362
+ * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a9068; returns param_1)
+ * unit: 156_settings_context_init (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105a9068 (vtable 0x105a9068, 0x58 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x58) when NULL; stores vtable 0x105a9068; returns param_1
+ * @end */
+ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
+{
+  int mgr;
+  void *ptr;
+  uint32_t val;
+
+  if ((self != (ServiceCtrl *)0x0) ||
+      (self = (ServiceCtrl *)heap_alloc((void *)sizeof(ServiceCtrl)),
+       self != (ServiceCtrl *)0x0)) {
+    uint32_t *words = (uint32_t *)self;
+    cls_1059e4e0_new(words);
+    cls_1059e478_new(words + 1);
+    cls_1059e408_new((cls_1059e408 *)(words + 2));
+    words[0] = 0x105a9068/*ROM*/;
+    words[1] = 0x105a90a0/*ROM*/;
+    words[2] = 0x105a90b8/*ROM*/;
+    self->cancel_flag = 0;
+    self->lens_comm_cancel = 0;
+    self->af_pint_cancel = 0;
+    self->superimpose_cancel = 0;
+    self->settings_store = (int *)0x0;
+    self->debug_observer = (int *)0x0;
+    self->debug_flags = (void *)0x0;
+    self->sr_state_mgr = 0;
+    self->osd_buf_a = 0;
+    self->osd_buf_b = 0;
+    self->diag_ctrl = (int *)0x0;
+    self->eeprom_cfg = 0;
+    self->cpucom_drv = (void *)0x0;
+    self->release_ctx = (void *)0x0;
+    self->display_mode_mgr = (void *)0x0;
+    self->cpucom_transport = (void *)0x0;
+    cls_105a2af8_new((cls_105a2af8 *)self->done_flg);
+    self->blink_timer_state = 0;
+    self->blink_counter = 0;
+    words[0x15] = 0;
+
+    mgr = sr_driver_singleton();
+    ptr = *(void **)(mgr + 4);
+    self->settings_store = (int *)ptr;
+    val = module_array_getter(ptr, 3);
+    self->debug_observer = (int *)(uintptr_t)val;
+    val = return_sram_address_10435ae4();
+    self->debug_flags = (void *)(uintptr_t)val;
+    mgr = osd_blitter_get_sensor();
+    self->sr_state_mgr = *(uint32_t *)(mgr + 4);
+
+    CpucomChannelMgr *ch_mgr = (CpucomChannelMgr *)(uintptr_t)cpucom_channel_mgr_get_instance();
+    self->diag_ctrl = (int *)ch_mgr->cam_ch;
+    self->eeprom_cfg = (uint32_t)(uintptr_t)ch_mgr->status_ch;
+    self->cpucom_drv = (void *)ch_mgr->svc_ch;
+    self->cpucom_transport = (void *)ch_mgr->cmd02_ch;
+
+    mgr = (int)(uintptr_t)cpucom_mgr_get_instance();
+    self->release_ctx = *(void **)(mgr + 8);
+    mgr = get_or_create_singleton_object_104bb22a();
+    self->display_mode_mgr = *(void **)(mgr + 4);
+
+    ptr = (void *)get_or_init_sram_buffer_104277bc();
+    mgr = read_table_entry_field(ptr, 0x8d);
+    self->blink_timer_state = (uint32_t)mgr;
+    (((vtbl_entry *)(*(int *)(mgr + 8)))[3].fn)
+              (mgr + 8 + (int)((vtbl_entry *)(*(int *)(mgr + 8)))[3].adj, words + 2, 0x2d);
+    ptr = (void *)get_or_init_sram_buffer_104277bc();
+    val = read_table_entry_field(ptr, 0x7e);
+    words[0x15] = val;
+  }
+  return self;
+}
+
+/* @k10d service_ctrl_delete @ 0x1046d4f2
+ * name: verified (structural evidence: stores vtable 0x105a9068 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 156_settings_context_init (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105a9068 (vtable 0x105a9068): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105a9068 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+void service_ctrl_delete(ServiceCtrl *self, uint flags)
+{
+  if (self != (ServiceCtrl *)0x0) {
+    uint32_t *words = (uint32_t *)self;
+    words[0] = 0x105a9068/*ROM*/;
+    words[1] = 0x105a90a0/*ROM*/;
+    words[2] = 0x105a90b8/*ROM*/;
+    cls_105a2af8_delete((void *)self->done_flg, 2);
+    cls_1059e408_delete((cls_1059e408 *)(words + 2), 0);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(words + 1), 0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
+    }
+  }
+}
+
+/* @k10d service_ctrl_init @ 0x1046d566
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 156_settings_context_init (unit names are model-proposed)
+ * @end */
+uint32_t service_ctrl_init(ServiceCtrl *self)
+{
+  wait_flg_obj((char *)self->done_flg, 0);
+  return 1;
+}
+
+/* @k10d service_ctrl_stub_true @ 0x1046d57e
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 156_settings_context_init (unit names are model-proposed)
+ * purpose:
+ *   Returns the constant value 1.
+ * summary:
+ *   This function is a virtual method (slot 3) of class cls_105a9068 that simply returns 1.
+ *   It has no callees and performs no side effects. The specific camera subsystem role
+ *   cannot be determined from the code alone.
+ * @end */
+uint32_t service_ctrl_stub_true(void)
+{
+  return 1;
+}
+
+/* @k10d service_ctrl_stub_noop @ 0x1046d582
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 156_settings_context_init (address-natural: after service_ctrl_stub_true 0x1046d57e)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t service_ctrl_stub_noop(uint32_t arg)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return arg;
+}
 
 /* @k10d svc_ctrl_on_cpucom_event @ 0x1046d584
  * ServiceCtrl: CPUCOM event handler — signals +0x44 bit 1 for events 0x1050001..0x1050007 & 0x1070001;
@@ -493,7 +640,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   uint32_t handle = 0;
   int ok = 0;
   char osd_buf[80];
-  cls_105ab468 file_obj;
+  SdFileInfo file_info;
   int i;
 
   cfg.offset = 0;
@@ -503,18 +650,18 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   if (show_osd != 0) {
     sr_dma_command((int)(uintptr_t)self,3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
   }
-  cls_105ab468_new(&file_obj);
-  ok = call_with_offset_lock_1048101c(sd_fs,(void *)arg2,&file_obj);
+  cls_105ab468_new((cls_105ab468 *)&file_info);
+  ok = call_with_offset_lock_1048101c(sd_fs,(void *)arg2,(cls_105ab468 *)&file_info);
   if (ok != 0) {
     ok = sdfs_open(sd_fs, (void *)arg2, 1, &handle);
     if (ok != 0) {
-      csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
-      ok = sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
+      csv_buf = (uint8_t *)heap_alloc_2(file_info.file_size + 1);
+      ok = sdfs_read(sd_fs, handle, csv_buf, file_info.file_size);
       sdfs_close(sd_fs, handle);
       eeprom_size = eeprom_svc_size_code_to_bytes(self);
       if ((ok != 0) && (0 < eeprom_size) && (eeprom_size < 0x801)) {
         svc_diag_ctrl_enter_service_mode(self);
-        csv_buf[file_obj.field_0x10] = 0;
+        csv_buf[file_info.file_size] = 0;
         eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
         cfg.offset = 0;
         cfg.size = (uint16_t)eeprom_size;
@@ -574,7 +721,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   if (show_osd != 0) {
     update_field_at_offset_0x20((int)(uintptr_t)self);
   }
-  cls_105ab468_delete(&file_obj,2);
+  cls_105ab468_delete((cls_105ab468 *)&file_info,2);
   return ok;
 }
 
@@ -704,7 +851,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   uint32_t handle = 0;
   bool verified = false;
   char osd_buf[80];
-  cls_105ab468 file_obj;
+  SdFileInfo file_info;
   int i;
 
   cfg.offset = 0;
@@ -712,14 +859,14 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
   sr_dma_command((int)(uintptr_t)self,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
-  cls_105ab468_new(&file_obj);
-  if (call_with_offset_lock_1048101c(sd_fs,arg2,&file_obj) != 0) {
+  cls_105ab468_new((cls_105ab468 *)&file_info);
+  if (call_with_offset_lock_1048101c(sd_fs,arg2,(cls_105ab468 *)&file_info) != 0) {
     if (sdfs_open(sd_fs, arg2, 1, &handle) != 0) {
-      csv_buf = (uint8_t *)heap_alloc_2(file_obj.field_0x10 + 1);
-      sdfs_read(sd_fs, handle, csv_buf, file_obj.field_0x10);
+      csv_buf = (uint8_t *)heap_alloc_2(file_info.file_size + 1);
+      sdfs_read(sd_fs, handle, csv_buf, file_info.file_size);
       sdfs_close(sd_fs, handle);
       svc_diag_ctrl_enter_service_mode(self);
-      csv_buf[file_obj.field_0x10] = 0;
+      csv_buf[file_info.file_size] = 0;
       eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
       cfg.offset = 0;
       cfg.size = (uint16_t)eeprom_size;
@@ -768,7 +915,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   }
   check_kernel_call_success_10459fea(0x7d0);
   update_field_at_offset_0x20((int)(uintptr_t)self);
-  cls_105ab468_delete(&file_obj,2);
+  cls_105ab468_delete((cls_105ab468 *)&file_info,2);
   return verified;
 }
 
@@ -1820,20 +1967,20 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
   int handle;
   bool ok;
   struct {   /* stock frame layout: SP-0x2c .. SP-0x8 (0x24 bytes) */
-    cls_105ab468 cStack_2c;  /* +0x00 */
-    uint32_t uStack_c;  /* +0x20 */
+    SdFileInfo file_info;  /* +0x00 */
+    uint32_t handle;       /* +0x20 */
   } _cfg_2c;
 
   sdfs = sdfs_from_camera();
-  cls_105ab468_new(&_cfg_2c.cStack_2c);
-  handle = call_with_offset_lock_1048101c(sdfs, arg2, &_cfg_2c.cStack_2c);
+  cls_105ab468_new((cls_105ab468 *)&_cfg_2c.file_info);
+  handle = call_with_offset_lock_1048101c(sdfs, arg2, (cls_105ab468 *)&_cfg_2c.file_info);
   ok = false;
-  if ((handle != 0) && (_cfg_2c.cStack_2c.field_0x10 == 0x12000)) {
-    _cfg_2c.uStack_c = 0;
-    if (sdfs_open((void *)sdfs, arg2, 1, &_cfg_2c.uStack_c) != 0) {
+  if ((handle != 0) && (_cfg_2c.file_info.file_size == 0x12000)) {
+    _cfg_2c.handle = 0;
+    if (sdfs_open((void *)sdfs, arg2, 1, &_cfg_2c.handle) != 0) {
       int heap_buf = heap_alloc_2(0x12000);
-      sdfs_read((void *)sdfs, _cfg_2c.uStack_c, (void *)(uintptr_t)heap_buf, 0x12000);
-      sdfs_close((void *)sdfs, _cfg_2c.uStack_c);
+      sdfs_read((void *)sdfs, _cfg_2c.handle, (void *)(uintptr_t)heap_buf, 0x12000);
+      sdfs_close((void *)sdfs, _cfg_2c.handle);
       void *sram_buf = (void *)get_or_init_sram_buffer_104277bc();
       uint32_t adj_table = read_table_entry_field(sram_buf, 0xa7);
       copy_buffer_with_clamped_length(adj_table, 3, heap_buf, 0x1000);
@@ -1841,7 +1988,7 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
       heap_free_2((cls_105c0074 *)(heap_buf));
     }
   }
-  cls_105ab468_delete(&_cfg_2c.cStack_2c, 2);
+  cls_105ab468_delete((cls_105ab468 *)&_cfg_2c.file_info, 2);
   return ok;
 }
 
@@ -1851,21 +1998,21 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
 void svc_write_8byte_param_block(ServiceCtrl *self, int arg2, int arg3)
 
 {
-  int singleton;
-  int handler;
+  RtcClockMgr *mgr;
+  RtcClock *clock;
   uint8_t buf[8];
   int i;
 
-  singleton = rtc_clock_mgr_get_instance();
-  handler = *(int *)(singleton + 4);
+  mgr = rtc_clock_mgr_get_instance();
+  clock = mgr->clock;
   if (arg3 != 0) {
     for (i = 0; i < 8; i++) {
       buf[i] = *(uint8_t *)(arg2 + i);
     }
-    rtc_clock_hw_read_time(handler, buf);
+    rtc_clock_hw_read_time(clock, buf);
     free_heap_if_flag_set_1045c56c(buf, 2);
   }
-  rtc_clock_hw_write_time(handler, (uint16_t *)(arg2));
+  rtc_clock_hw_write_time(clock, (uint16_t *)(arg2));
 }
 
 /* @k10d svc_sdram_dma_verify_test @ 0x1047038c
@@ -1916,16 +2063,16 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
     offset = offset + 0x10;
   } while (-1 < loop_count);
 
-  int singleton = rtc_clock_mgr_get_instance();
-  uint32_t handler = *(uint32_t *)(singleton + 4);
+  RtcClockMgr *mgr = rtc_clock_mgr_get_instance();
+  RtcClock *clock = mgr->clock;
   _cfg_10.auStack_10[0] = 0;
   _cfg_10.uStack_c = 0;
-  rtc_clock_get_sys_ms_fwd((uint32_t)(handler), (uint32_t)(_cfg_10.auStack_10));
+  rtc_clock_get_sys_ms_fwd(clock, _cfg_10.auStack_10);
 
   src_size = 0x100000;
   result_ptr = dst_buf;
   compare_ok = split_copy_by_alignment(dma_cfg, (uint)src_buf, (uint)dst_buf, 0x100000);
-  elapsed_ptr = (void *)rtc_clock_elapsed_ms(handler, _cfg_10.auStack_10);
+  elapsed_ptr = (void *)(uintptr_t)rtc_clock_elapsed_ms(clock, _cfg_10.auStack_10);
 
   if (compare_ok == 0) {
     msg_buf = auStack_60;

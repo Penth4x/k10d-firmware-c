@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 void read_setting_and_send_packet(int param_1)
 
@@ -35,10 +37,10 @@ void read_setting_and_send_packet(int param_1)
     iVar1 = 0xa7;
   }
   iVar1 = setting_get(*(int *)(param_1 + 8),iVar1);
-  iVar3 = rtc_clock_mgr_get_instance();
+  iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
 
-  rtc_clock_get_home_time(*(uint32_t *)(iVar3 + 4),(uint16_t *)(param_1 + 0x2a),uVar2,iVar1 != 0);
-  iVar1 = rtc_clock_mgr_get_instance();
+  rtc_clock_get_home_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(param_1 + 0x2a), uVar2, iVar1 != 0);
+  iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   iVar3 = *(int *)(iVar1 + 4);
   iVar1 = 8;
   do {
@@ -46,7 +48,7 @@ void read_setting_and_send_packet(int param_1)
     auStack_10[iVar4] = *(uint8_t *)(iVar4 + param_1 + 0x2a);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  rtc_clock_hw_read_time(iVar3,auStack_10);
+  rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar3), auStack_10);
   free_heap_if_flag_set_1045c56c(auStack_10,2);
   return;
 }

@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 #include "gui_numeric.h"
 
 void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
@@ -37,10 +39,9 @@ void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
   } frame_;
   frame_.sStack_a = 0;
   cVar3 = *(char *)(param_1 + 9);
-  iVar4 = rtc_clock_mgr_get_instance();
+  iVar4 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
 
-  rtc_clock_get_home_time(*(uint32_t *)(iVar4 + 4),(uint16_t *)((int)param_1 + 0x2a),
-               (uint)*(byte *)((int)param_1 + 0x22),cVar3 != '\0');
+  rtc_clock_get_home_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar4 + 4)), (uint16_t *)((int)param_1 + 0x2a), (uint)*(byte *)((int)param_1 + 0x22), cVar3 != '\0');
   bVar6 = read_byte_at_offset_5((char *)((int)param_1 + 0x2a));
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar6;
   bVar6 = read_byte_at_offset_six((char *)((int)param_1 + 0x2a));

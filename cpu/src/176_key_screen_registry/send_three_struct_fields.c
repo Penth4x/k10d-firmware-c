@@ -5,12 +5,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t send_three_struct_fields(void *param_1,int param_2)
 
 {
-  settings_snap_set_word(param_2,*(uint32_t *)((int)param_1 + 0x14),1);
-  settings_snap_set_word(param_2,*(uint32_t *)((int)param_1 + 0xc),2);
-  settings_snap_set_word(param_2,*(uint32_t *)((int)param_1 + 0x10),3);
+  settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_2), *(uint32_t *)((int)param_1 + 0x14), 1);
+  settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_2), *(uint32_t *)((int)param_1 + 0xc), 2);
+  settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_2), *(uint32_t *)((int)param_1 + 0x10), 3);
   return 0;
 }

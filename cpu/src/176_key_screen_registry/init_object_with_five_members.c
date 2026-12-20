@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
 
 uint32_t init_object_with_five_members(void *param_1)
 
@@ -51,7 +52,7 @@ uint32_t init_object_with_five_members(void *param_1)
   }
   uVar4 = (uint32_t)(cls_105aafd8_new(0));
   *(uint32_t *)((int)param_1 + 8) = uVar4;
-  iVar5 = rtc_clock_mgr_get_instance();
+  iVar5 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   uVar7 = *(uint32_t *)(iVar5 + 4);
   pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
   uVar4 = read_table_entry_field(pvVar2,0xcd);

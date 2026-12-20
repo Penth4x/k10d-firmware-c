@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
- * screen_manager_holder.c — ScreenManagerHolder singleton class (vtable 0x105a8c94, 0x08 bytes, 5 methods)
+ * screen_manager_holder.c — ScreenManagerHolder singleton class (vtable 0x105a8c94, 0x08 bytes, 7 methods)
  *
  * Methods (in ROM address order):
  *   screen_mgr_holder_get_instance @ 0x1046be62
@@ -23,7 +23,7 @@ ScreenManagerHolder *screen_mgr_holder_get_instance(void)
 {
   if (_DAT_80048754/*SDRAM*/ == 0) {
     _DAT_80048754/*SDRAM*/ = 1;
-    screen_mgr_holder_new((cls_105a8c94 *)0x8004874c/*SDRAM*/);
+    screen_mgr_holder_new((ScreenManagerHolder *)0x8004874c/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8000fea0/*SDRAM*/);
   }
   return (ScreenManagerHolder *)0x8004874c/*SDRAM*/;
@@ -86,5 +86,47 @@ void screen_mgr_holder_diag_stack(ScreenManagerHolder *self)
 {
   if (self->mgr != NULL) {
     kernel_diag_taskstack((cls_105a2c1c *)self->mgr->task_obj);
+  }
+}
+
+/* @k10d screen_mgr_holder_new @ 0x1046bf76
+ * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105a8c94; returns param_1)
+ * unit: 150_settings_init (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105a8c94 (vtable 0x105a8c94, 0x8 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105a8c94; returns param_1
+ * @end */
+ScreenManagerHolder *screen_mgr_holder_new(ScreenManagerHolder *self)
+{
+  if ((self != (ScreenManagerHolder *)0x0) ||
+      (self = (ScreenManagerHolder *)heap_alloc((void *)sizeof(ScreenManagerHolder)),
+       self != (ScreenManagerHolder *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105a8c94/*ROM*/;
+    self->mgr = (ScreenManager *)0x0;
+  }
+  return self;
+}
+
+/* @k10d screen_mgr_holder_delete @ 0x1046bfb0
+ * name: verified (structural evidence: stores vtable 0x105a8c94 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 150_settings_init (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105a8c94 (vtable 0x105a8c94): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105a8c94 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+void screen_mgr_holder_delete(ScreenManagerHolder *self, uint flags)
+{
+  if (self != (ScreenManagerHolder *)0x0) {
+    self->vtable = (uint32_t)&DAT_105a8c94/*ROM*/;
+    screen_mgr_holder_destroy(self);
+    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
+    }
   }
 }

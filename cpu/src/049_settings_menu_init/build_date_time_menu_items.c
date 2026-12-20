@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -45,8 +47,8 @@ void build_date_time_menu_items(void *param_1)
   pvVar9 = (void *)0x1;
   pvVar10 = (void *)0x1;
   alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-  iVar1 = rtc_clock_mgr_get_instance();
-  rtc_clock_get_local_time(*(uint32_t *)(iVar1 + 4),frame_.auStack_10);
+  iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
+  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
   frame_.abStack_27[0] = 0x30;
   frame_.abStack_27[1] = 0x30;
   frame_.abStack_27[2] = 0x30;

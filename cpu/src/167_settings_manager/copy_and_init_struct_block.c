@@ -18,6 +18,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -66,8 +68,8 @@ void copy_and_init_struct_block(int param_1)
       puVar4[0xb] = 0;
       puVar4[0xf] = 0;
       alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
-      iVar3 = rtc_clock_mgr_get_instance();
-      rtc_clock_get_local_time(*(uint32_t *)(iVar3 + 4),auStack_10);
+      iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
+      rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), auStack_10);
       apuStack_30[0] = &_cfg_20.auStack_20[0];
       init_small_struct_or_alloc(_cfg_20.auStack_20);
       _cfg_20.puStack_1c = auStack_10;

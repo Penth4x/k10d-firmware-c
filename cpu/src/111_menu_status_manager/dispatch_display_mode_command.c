@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 #include "cpucom_fwinfo_channel.h"
 #include "cpucom_status_ctx.h"
 #include "osd_blitter.h"
@@ -21,7 +22,7 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
   uint32_t uVar7;
   
   uVar1 = *(uint8_t *)(param_3 + 0x859);
-  settings_snap_set_header_b(param_3,0);
+  settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
   iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x68))), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
@@ -32,13 +33,13 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
   }
   switch(uVar1) {
   case 0:
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     iVar3 = cpucom_fwinfo_get_hi3_byte4((CpucomFwInfoChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x70))));
     uVar4 = cpucom_fwinfo_get_lo5_byte4((CpucomFwInfoChannel *)(uintptr_t)(*(int **)(param_1 + 0x70)));
     uVar4 = (iVar3 << 5 | uVar4) & 0xff;
     goto LAB_1042ed4c;
   case 1:
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar4 = cpucom_fwinfo_get_u32_0((CpucomFwInfoChannel *)(uintptr_t)(*(int **)(param_1 + 0x70)));
     goto LAB_1042ed4c;
   case 2:
@@ -51,15 +52,15 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
   case 0xd:
     return 0x81;
   case 3:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar3 = osd_blitter_get_sensor();
     configure_display_layer_params(*(uint32_t *)(iVar3 + 4));
     break;
   case 4:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar3 = osd_blitter_get_sensor();
     iVar6 = *(int *)(iVar3 + 4);
-    iVar3 = settings_snap_get_word(param_3,0);
+    iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
       deactivate_display_state(iVar6);
     }
@@ -68,10 +69,10 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     }
     break;
   case 5:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     pvVar5 = (void *)get_or_init_sram_buffer_104277bc();
     uVar7 = read_table_entry_field(pvVar5,0xa9);
-    iVar3 = settings_snap_get_word(param_3,0);
+    iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
       call_single_helper_with_param_104436e2((void *)(uVar7));
     }
@@ -80,10 +81,10 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     }
     break;
   case 8:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     pvVar5 = (void *)get_or_init_sram_buffer_104277bc();
     pvVar5 = (void *)read_table_entry_field(pvVar5,0xcd);
-    iVar3 = settings_snap_get_word(param_3,0);
+    iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
       invoke_object_method_at_offset_0x10_104ea71c(pvVar5);
     }
@@ -92,19 +93,19 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     }
     break;
   case 0xe:
-    settings_snap_set_header_b(param_3,0);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar3 = get_or_init_singleton_104aa272();
     uVar7 = *(uint32_t *)(iVar3 + 8);
-    iVar3 = settings_snap_get_word(param_3,0);
+    iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     store_byte_at_offset_0x18(uVar7,iVar3 != 0);
     break;
   case 0xf:
-    settings_snap_set_header_b(param_3,1);
+    settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     iVar3 = get_or_init_singleton_104aa272();
     iVar3 = read_byte_at_offset_0x18_104aa6f0(*(uint32_t *)(iVar3 + 8));
     uVar4 = (uint)(iVar3 != 0);
 LAB_1042ed4c:
-    settings_snap_set_word(param_3,uVar4,0);
+    settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar4, 0);
     break;
   default:
     return 0x81;

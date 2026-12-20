@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t read_field_at_offset_0x10_104b74a8(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = settings_snap_data_ptr(param_1 + 0x10);
+  uVar1 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_1 + 0x10));
   return uVar1;
 }

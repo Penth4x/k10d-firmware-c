@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t dispatch_event_to_object_10522406(int *param_1,uint8_t param_2,uint8_t param_3)
 
@@ -24,7 +25,7 @@ uint32_t dispatch_event_to_object_10522406(int *param_1,uint8_t param_2,uint8_t 
   *(uint8_t *)(param_1 + 8) = 1;
   *(uint8_t *)(param_1[2] + 0x858) = param_2;
   *(uint8_t *)(param_1[2] + 0x859) = param_3;
-  settings_snap_set_header_a((void*)(param_1[2]),param_1[3]);
+  settings_snap_set_header_a((SettingsSnapshot *)(uintptr_t)((void*)(param_1[2])), param_1[3]);
   param_1[3] = 0;
   *(uint8_t *)(param_1[6] + 7) = 1;
   iVar1 = *(int *)param_1[4];

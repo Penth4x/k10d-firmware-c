@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 
 uint32_t update_buffer_size_and_dispatch(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
 
@@ -29,7 +30,7 @@ uint32_t update_buffer_size_and_dispatch(int param_1,uint32_t param_2,uint32_t p
     if (*(uint *)(param_1 + 0xc) < (uint)(iVar2 + iVar3)) {
       *(int *)(param_1 + 0xc) = iVar2 + iVar3;
     }
-    settings_snap_load_range(*(uint32_t *)(param_1 + 8),param_2,iVar3,iVar2);
+    settings_snap_load_range((SettingsSnapshot *)(uintptr_t)(*(uint32_t *)(param_1 + 8)), (const uint32_t *)(uintptr_t)(param_2), iVar3, iVar2);
     uVar1 = 1;
   }
   return uVar1;

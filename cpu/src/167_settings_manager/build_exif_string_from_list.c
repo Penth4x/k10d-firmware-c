@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 /* WARNING: Instruction at (ram,0x10479756) overlaps instruction at (ram,0x10479754)
     */
@@ -119,8 +121,8 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   puVar4[0xb] = 0;
   puVar4[0xf] = 0;
   alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
-  iVar3 = rtc_clock_mgr_get_instance();
-  rtc_clock_get_local_time(*(uint32_t *)(iVar3 + 4),auStack_10);
+  iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
+  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), auStack_10);
   puVar4[3] = 0;
   puVar4[7] = 0x3a;
   format_ordered_numeric_fields(param_1,&_cfg_68.cStack_60,auStack_10,0,puVar4[3],puVar4[7]);

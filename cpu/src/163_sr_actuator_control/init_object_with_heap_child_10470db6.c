@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl.h"
 
 void init_object_with_heap_child_10470db6(void *param_1)
 
@@ -23,7 +24,7 @@ void init_object_with_heap_child_10470db6(void *param_1)
   piVar1 = (int *)heap_alloc((void *)0x58);
   *(int **)((int)param_1 + 4) = piVar1;
   if (piVar1 != (int *)0x0) {
-    service_ctrl_new(piVar1);
+    service_ctrl_new((ServiceCtrl *)(uintptr_t)(piVar1));
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   }
   return;

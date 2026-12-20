@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "osd_blitter.h"
 
@@ -30,7 +31,7 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
   uint uVar5;
   
   cVar1 = *(char *)(param_3 + 0x859);
-  settings_snap_set_header_b(param_3,0);
+  settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
   iVar3 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x34))), (int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
@@ -38,8 +39,8 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
   }
   if (bVar2) {
     if (cVar1 == '\0') {
-      settings_snap_set_header_b(param_3,0);
-      uVar5 = settings_snap_get_word(param_3,0);
+      settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
+      uVar5 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       if (uVar5 < 0xe) {
         osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0xc),uVar5 & 0xffff,0);
         uVar4 = 0;
@@ -49,7 +50,7 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
       }
     }
     else if (cVar1 == '\x01') {
-      settings_snap_set_header_b(param_3,0);
+      settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),1);
       *(uint32_t *)(param_1 + 0x14) = 1;
       *(uint32_t *)(param_1 + 0x18) = 3;

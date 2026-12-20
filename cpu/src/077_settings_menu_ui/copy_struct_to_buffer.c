@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtc_clock_mgr.h"
+#include "rtc_clock.h"
 
 void copy_struct_to_buffer(void *param_1)
 
@@ -33,9 +35,9 @@ void copy_struct_to_buffer(void *param_1)
   store_capped_byte_at_offset(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x2a));
   store_clamped_byte_at_offset_6(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x2c));
   store_clamped_byte_at_offset_7(pvVar3,0);
-  iVar1 = rtc_clock_mgr_get_instance();
-  rtc_clock_set_local_time(*(uint32_t *)(iVar1 + 4),pvVar3);
-  iVar1 = rtc_clock_mgr_get_instance();
+  iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
+  rtc_clock_set_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), pvVar3);
+  iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   iVar2 = *(int *)(iVar1 + 4);
   iVar1 = 8;
   do {
@@ -43,7 +45,7 @@ void copy_struct_to_buffer(void *param_1)
     auStack_10[iVar4] = *(uint8_t *)(iVar4 + (int)pvVar3);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  rtc_clock_hw_read_time(iVar2,auStack_10);
+  rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar2), auStack_10);
   free_heap_if_flag_set_1045c56c(auStack_10,2);
   return;
 }

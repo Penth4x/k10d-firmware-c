@@ -10,6 +10,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_snapshot.h"
+#include "settings_dispatcher_mgr.h"
 
 uint32_t * cls_105b8a04_new(cls_105b8a04 *_self_p1)
 
@@ -23,10 +25,10 @@ uint32_t * cls_105b8a04_new(cls_105b8a04 *_self_p1)
     *param_1 = 0x105b8a04/*ROM*/;
     cls_105a2af8_new((cls_105a2af8 *)((param_1 + 1)));
     param_1[3] = 0;
-    settings_snap_new(param_1 + 4);
+    settings_snap_new((SettingsSnapshot *)(uintptr_t)(param_1 + 4));
     param_1[0x21b] = 0;
     param_1[0x21c] = 0;
-    iVar1 = settings_disp_mgr_get_instance();
+    iVar1 = (uint32_t)(uintptr_t)settings_disp_mgr_get_instance();
     param_1[3] = *(uint32_t *)(iVar1 + 4);
     wait_flg_obj(param_1 + 1,0);
   }
