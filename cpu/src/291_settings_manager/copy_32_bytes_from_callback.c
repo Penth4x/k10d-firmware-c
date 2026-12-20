@@ -15,7 +15,7 @@ void copy_32_bytes_from_callback(int param_1,uint32_t param_2)
   int iVar3;
   
   iVar2 = *(int *)(param_1 + 0x14);
-  iVar1 = exif_tag_entry_get_data_ptr((int)(param_2));
+  iVar1 = (int)(uintptr_t)exif_tag_entry_get_data_ptr((ExifTagEntry *)(uintptr_t)((int)(param_2)));
   iVar3 = 0x20;
   do {
     iVar3 = iVar3 + -1;

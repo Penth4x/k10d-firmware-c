@@ -49,6 +49,6 @@ void process_two_sample_blocks(uint32_t param_1,int param_2)
     }
     iStack_3c = iStack_3c + 1;
   } while (iStack_3c < 2);
-  exif_tag_entry_set_bytes(param_2,auStack_30,*(uint32_t *)(param_2 + 4));
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),auStack_30,*(uint32_t *)(param_2 + 4));
   return;
 }

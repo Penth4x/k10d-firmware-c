@@ -48,7 +48,7 @@ LAB_105173c2:
     uVar3 = 4;
     uVar4 = 0;
   }
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,(short)param_2,uVar3,uVar4,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,uVar3,uVar4,0);
   uVar1 = (uint)uVar2;
 LAB_105173fe:
   return uVar1;

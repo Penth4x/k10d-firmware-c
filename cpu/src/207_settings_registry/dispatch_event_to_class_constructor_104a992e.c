@@ -99,7 +99,7 @@ LAB_104a9952:
   default:
     goto LAB_104a9a0e;
   }
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar3,uVar4,uVar5,0);
   uVar1 = (uint)uVar2;
 LAB_104a9a0e:
   return uVar1;

@@ -24,7 +24,7 @@ uint query_class_105b6a30_state(uint32_t param_1,int param_2)
   
   uVar1 = 0;
   if (param_2 == 0x62) {
-    uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,0x62,3,1,0);
+    uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),0x62,3,1,0);
     uVar1 = (uint)uVar2;
   }
   return uVar1;

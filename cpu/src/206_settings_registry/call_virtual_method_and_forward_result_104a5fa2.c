@@ -25,6 +25,6 @@ void call_virtual_method_and_forward_result_104a5fa2(int param_1,int param_2)
   iVar2 = **(int **)(param_1 + 0x28);
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
                              ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
-  exif_tag_entry_set_bytes(param_2,pvVar1,0x10);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x10);
   return;
 }

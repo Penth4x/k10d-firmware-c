@@ -16,7 +16,7 @@ uint32_t query_mode_state_if_type_three(uint32_t param_1,int *param_2,int param_
   
   uVar2 = 0;
   if (*(short *)(param_3 + 2) == 3) {
-    uVar3 = exif_tag_entry_get_u16(param_3,0);
+    uVar3 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_3),0);
     switch(uVar3) {
     case 1:
       iVar1 = 1;

@@ -25,11 +25,11 @@ void dispatch_three_param_calls(int param_1,int param_2)
   uint8_t uVar4;
   int iVar1;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,1);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
   uVar3 = FUN_10532efe((uint32_t)(param_1), (uint)(uVar2));
-  uVar2 = exif_tag_entry_get_u16(param_2,1);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
   uVar4 = FUN_10532f34((uint32_t)(param_1), (uint)(uVar2));
-  uVar2 = exif_tag_entry_get_u16(param_2,1);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
   iVar1 = FUN_1053386c((uint32_t)(param_1), (int)(uVar2));
   field_setter(*(int *)(param_1 + 0x1c),0x5b,uVar3);
   if (iVar1 != 0) {

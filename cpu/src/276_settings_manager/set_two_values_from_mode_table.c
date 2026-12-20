@@ -22,7 +22,7 @@ void set_two_values_from_mode_table(uint32_t param_1,void *param_2,int param_3)
   if (puVar1 == (uint16_t *)0x0) {
     return;
   }
-  exif_tag_entry_set_u16((int)param_2,0,*puVar1);
-  exif_tag_entry_set_u16((int)param_2,1,puVar1[1]);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,*puVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),1,puVar1[1]);
   return;
 }

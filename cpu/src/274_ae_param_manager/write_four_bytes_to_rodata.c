@@ -10,6 +10,6 @@
 void write_four_bytes_to_rodata(uint32_t param_1,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,(void *)0x105d6480/*ROM*/,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)0x105d6480/*ROM*/,4);
   return;
 }

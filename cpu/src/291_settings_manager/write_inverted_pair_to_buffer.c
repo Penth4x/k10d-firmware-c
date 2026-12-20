@@ -15,10 +15,10 @@ void write_inverted_pair_to_buffer(int param_1,int param_2)
   uint8_t uVar3;
   uint8_t uVar4;
   
-  uVar1 = exif_tag_entry_get_u8(param_2,0);
-  uVar2 = exif_tag_entry_get_u8(param_2,1);
-  uVar3 = exif_tag_entry_get_u8(param_2,2);
-  uVar4 = exif_tag_entry_get_u8(param_2,3);
+  uVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
+  uVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
+  uVar3 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
+  uVar4 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),3);
   *(ushort *)(*(int *)(param_1 + 0x14) + 0x4d8) = CONCAT11(uVar1,uVar2) ^ 0xffff;
   *(ushort *)(*(int *)(param_1 + 0x14) + 0x4da) = CONCAT11(uVar3,uVar4) ^ 0xffff;
   return;

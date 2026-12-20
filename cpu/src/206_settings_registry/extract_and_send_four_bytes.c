@@ -30,6 +30,6 @@ void extract_and_send_four_bytes(int param_1,int param_2)
   _cfg_c.cStack_a = (char)*(uint32_t *)(*(int *)(param_1 + 8) + 8);
   _cfg_c.cStack_9 = (char)**(uint32_t **)(param_1 + 8) -
              (_cfg_c.cStack_a + (char)(*(uint32_t **)(param_1 + 8))[4]);
-  exif_tag_entry_set_bytes(param_2,&_cfg_c.cStack_c,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),&_cfg_c.cStack_c,4);
   return;
 }

@@ -10,6 +10,6 @@
 void write_four_bytes_to_address(uint32_t param_1,void *param_2)
 
 {
-  exif_tag_entry_set_bytes((int)param_2,(void *)0x105b5ab4/*ROM*/,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)((int)param_2),(void *)0x105b5ab4/*ROM*/,4);
   return;
 }

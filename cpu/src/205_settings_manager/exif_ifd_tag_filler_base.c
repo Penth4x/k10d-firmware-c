@@ -450,8 +450,8 @@ void exif_ifd_fill_exposure_time(ExifIfdTagFillerBase *self,int param_2)
     uVar3 = (uint)frame_.auStack_c[0];
     uVar4 = (uint)frame_.auStack_c[1];
   }
-  exif_tag_entry_set_u32(param_2,0,uVar3);
-  exif_tag_entry_set_u32(param_2,1,uVar4);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,uVar3);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,uVar4);
   return;
 }
 
@@ -518,8 +518,8 @@ void exif_ifd_fill_fnumber(ExifIfdTagFillerBase *self,int param_2)
   puVar11[0x13] = uVar7;
   uVar2 = dispatch_rtos_call_with_conditional_args(uVar8,uVar1 & 0xff,uVar2,iVar9,puVar11[3],puVar11[7],puVar11[0xb],
                        puVar11_h[7],puVar11[0x13]);
-  exif_tag_entry_set_u32(param_2,0,uVar2);
-  exif_tag_entry_set_u32(param_2,1,10);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,10);
   return;
 }
 
@@ -608,7 +608,7 @@ switchD_104a1faa_caseD_3:
   default:
     break;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }
 
@@ -651,7 +651,7 @@ void exif_ifd_fill_iso_speed(ExifIfdTagFillerBase *self,int param_2)
                     ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar7))[2].adj,0);
   puVar8[3] = uVar5;
   uVar3 = lookup_two_byte_table_entry_1045a6c0(uVar1,uVar2 & 0xff,iVar6,(uint)bVar4,puVar8[3]);
-  exif_tag_entry_set_u16(param_2,0,uVar3);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar3);
   return;
 }
 
@@ -670,7 +670,7 @@ void exif_ifd_fill_iso_speed(ExifIfdTagFillerBase *self,int param_2)
 void exif_ifd_fill_exif_version(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,(void *)0x105b5aac/*ROM*/,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)0x105b5aac/*ROM*/,4);
   return;
 }
 
@@ -693,7 +693,7 @@ void exif_ifd_fill_datetime_orig(ExifIfdTagFillerBase *self,int param_2)
   
   uVar1 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
   exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),self->mode_info,acStack_1c);
-  exif_tag_entry_set_bytes(param_2,acStack_1c,0x14);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),acStack_1c,0x14);
   return;
 }
 
@@ -716,7 +716,7 @@ void exif_ifd_fill_datetime_digitized(ExifIfdTagFillerBase *self,int param_2)
   
   uVar1 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
   exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),self->mode_info,acStack_1c);
-  exif_tag_entry_set_bytes(param_2,acStack_1c,0x14);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),acStack_1c,0x14);
   return;
 }
 
@@ -738,8 +738,8 @@ void exif_ifd_fill_exposure_bias(ExifIfdTagFillerBase *self,int param_2)
   uint32_t auStack_10[2];
   
   exif_ifd_calc_sv_apex(self,&auStack_10[0]);
-  exif_tag_entry_set_u32(param_2,0,auStack_10[0]);
-  exif_tag_entry_set_u32(param_2,1,auStack_10[1]);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,auStack_10[0]);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,auStack_10[1]);
   return;
 }
 
@@ -807,7 +807,7 @@ void exif_ifd_fill_flash(ExifIfdTagFillerBase *self,int param_2)
       uVar1 = uVar1 | 1;
     }
   }
-  exif_tag_entry_set_u16(param_2,0,uVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   return;
 }
 
@@ -847,7 +847,7 @@ void exif_ifd_fill_metering_mode(ExifIfdTagFillerBase *self,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }
 
@@ -870,8 +870,8 @@ void exif_ifd_fill_focal_length(ExifIfdTagFillerBase *self,int param_2)
   uint32_t auStack_10[2];
   
   exif_ifd_calc_ev_bias_rational(self,&auStack_10[0]);
-  exif_tag_entry_set_u32(param_2,0,auStack_10[0]);
-  exif_tag_entry_set_u32(param_2,1,auStack_10[1]);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,auStack_10[0]);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,auStack_10[1]);
   return;
 }
 
@@ -904,7 +904,7 @@ uint32_t exif_ifd_fill_makernote_noop(uint32_t param_1)
 void exif_ifd_fill_flashpix_version(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,(void *)0x105b5ab8/*ROM*/,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)0x105b5ab8/*ROM*/,4);
   return;
 }
 
@@ -930,7 +930,7 @@ void exif_ifd_fill_color_space(ExifIfdTagFillerBase *self,int param_2)
   if (!bVar1) {
     uVar2 = 0xffff;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }
 
@@ -948,7 +948,7 @@ void exif_ifd_fill_color_space(ExifIfdTagFillerBase *self,int param_2)
 void exif_ifd_fill_sensing_method(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_u16(param_2,0,2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,2);
   return;
 }
 
@@ -966,7 +966,7 @@ void exif_ifd_fill_sensing_method(ExifIfdTagFillerBase *self,int param_2)
 void exif_ifd_fill_file_source(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,(void *)0x105b5abc/*ROM*/,1);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)0x105b5abc/*ROM*/,1);
   return;
 }
 
@@ -983,7 +983,7 @@ void exif_ifd_fill_file_source(ExifIfdTagFillerBase *self,int param_2)
 void exif_ifd_fill_scene_type(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,(void *)0x105b5abd/*ROM*/,1);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)0x105b5abd/*ROM*/,1);
   return;
 }
 
@@ -1001,7 +1001,7 @@ void exif_ifd_fill_scene_type(ExifIfdTagFillerBase *self,int param_2)
 void exif_ifd_fill_custom_rendered(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_u16(param_2,0,0);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,0);
   return;
 }
 
@@ -1048,7 +1048,7 @@ void exif_ifd_fill_exposure_mode(ExifIfdTagFillerBase *self,int param_2)
   else {
     uVar2 = 2;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }
 
@@ -1085,7 +1085,7 @@ void exif_ifd_fill_white_balance(ExifIfdTagFillerBase *self,int param_2)
     cVar1 = settings_getter((int)self->color_info,0xd);
     uVar2 = (ushort)(cVar1 != '\0');
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }
 
@@ -1110,7 +1110,7 @@ void exif_ifd_fill_focal_len_35mm(ExifIfdTagFillerBase *self,int param_2)
   exif_ifd_calc_ev_bias_rational(self,(int *)&auStack_10[0]);
   uVar1 = allocate_heap_block_and_mask_result(self->helper_singleton,
                        ((*(int *)&auStack_10[0]) + (auStack_10[1] >> 1)) / auStack_10[1] & 0xffff);
-  exif_tag_entry_set_u16(param_2,0,uVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   return;
 }
 
@@ -1141,7 +1141,7 @@ void exif_ifd_fill_scene_capture_type(ExifIfdTagFillerBase *self,int param_2)
       }
     }
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }
 
@@ -1189,7 +1189,7 @@ void exif_ifd_fill_contrast(ExifIfdTagFillerBase *self,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar4);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar4);
   return;
 }
 
@@ -1236,7 +1236,7 @@ void exif_ifd_fill_saturation(ExifIfdTagFillerBase *self,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar4);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar4);
   return;
 }
 
@@ -1274,7 +1274,7 @@ void exif_ifd_fill_sharpness(ExifIfdTagFillerBase *self,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar4);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar4);
   return;
 }
 
@@ -1307,7 +1307,7 @@ void exif_ifd_fill_subject_dist_range(ExifIfdTagFillerBase *self,int param_2)
                       ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar3))[2].adj,0xc);
     uVar1 = classify_heap_alloc_result(self->helper_singleton,uVar2);
   }
-  exif_tag_entry_set_u16(param_2,0,uVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   return;
 }
 
@@ -1343,7 +1343,7 @@ void exif_ifd_fill_gamma(ExifIfdTagFillerBase *self,int param_2)
   if ((*(uint *)(param_2 + 4) & 0x7fffffff) != 0) {
     iVar3 = 0;
     do {
-      exif_tag_entry_set_u32(param_2,uVar2,*(uint32_t *)(iVar4 + iVar3));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),uVar2,*(uint32_t *)(iVar4 + iVar3));
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 4;
     } while (uVar2 < (uint)(*(int *)(param_2 + 4) << 1));
@@ -1368,7 +1368,7 @@ void exif_ifd_fill_interop_index(ExifIfdTagFillerBase *self,int param_2)
   else {
     puVar2 = &DAT_105b5aa0/*ROM*/;
   }
-  exif_tag_entry_set_bytes(param_2,puVar2,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),puVar2,4);
   return;
 }
 
@@ -1386,7 +1386,7 @@ void exif_ifd_fill_interop_index(ExifIfdTagFillerBase *self,int param_2)
 void exif_ifd_fill_interop_version(ExifIfdTagFillerBase *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,&DAT_105b5aa8/*ROM*/,4);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),&DAT_105b5aa8/*ROM*/,4);
   return;
 }
 

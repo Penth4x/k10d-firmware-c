@@ -33,7 +33,7 @@ void copy_buffer_to_new_heap_block(int param_1,int param_2)
       *(uint8_t *)((int)pvVar3 + iVar1 + 1) = *(uint8_t *)(iVar1 + -1 + iVar2);
       iVar1 = iVar1 + -1;
     }
-    exif_tag_entry_set_bytes(param_2,pvVar3,*(uint32_t *)(param_2 + 4));
+    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar3,*(uint32_t *)(param_2 + 4));
     heap_free_2((void *)pvVar3);
   }
   return;

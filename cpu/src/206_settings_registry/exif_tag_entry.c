@@ -1,8 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "exif_ifd_vec_alloc.h"
 #include "tiff_byte_order_util.h"
+#include "exif_ifd_vec_alloc.h"
 #include "exif_tag_entry.h"
 
 /* @k10d construct_object_with_vtable @ 0x104a8b50
@@ -18,29 +18,29 @@
  *   check_product_exceeds_threshold returns true, it calls compute_weighted_value and
  *   allocate_and_init_buffer_104a906e to perform further initialization.
  * @end */
-uint16_t *
-exif_tag_entry_new(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+ExifTagEntry *
+exif_tag_entry_new(ExifTagEntry *self,uint16_t param_2,uint16_t param_3,uint32_t param_4,
             uint32_t param_5)
 
 {
   bool bVar2;
   int iVar1;
   
-  if ((param_1 != (uint16_t *)0x0) ||
-     (param_1 = (uint16_t *)exif_tag_entry_pool_alloc((void *)0x14), param_1 != (uint16_t *)0x0)) {
-    *(void **)(param_1 + 8) = &DAT_105b6a30/*ROM*/;
-    *param_1 = param_2;
-    param_1[1] = param_3;
-    *(uint32_t *)(param_1 + 2) = param_4;
-    *(uint32_t *)(param_1 + 6) = 0;
-    *(uint32_t *)(param_1 + 4) = param_5;
-    bVar2 = exif_tag_entry_is_external(param_1);
+  if ((self != (ExifTagEntry *)0x0) ||
+     (self = (ExifTagEntry *)exif_tag_entry_pool_alloc((void *)0x14), self != (ExifTagEntry *)0x0)) {
+    self->vtable = (uint32_t)&DAT_105b6a30/*ROM*/;
+    self->tag_id = param_2;
+    self->type = param_3;
+    self->count = param_4;
+    self->ext_data = (void *)0x0;
+    self->value_or_offset = param_5;
+    bVar2 = exif_tag_entry_is_external(self);
     if (bVar2) {
-      iVar1 = exif_tag_entry_get_byte_size((int)param_1);
-      exif_tag_entry_alloc_ext_buf((void *)(param_1),(void *)(iVar1));
+      iVar1 = exif_tag_entry_get_byte_size(self);
+      exif_tag_entry_alloc_ext_buf(self,(void *)(iVar1));
     }
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d release_object_and_free_payload @ 0x104a8ba8
@@ -58,14 +58,14 @@ exif_tag_entry_new(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t 
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void exif_tag_entry_delete(void *param_1,uint param_2)
+void exif_tag_entry_delete(ExifTagEntry *self,uint param_2)
 
 {
-  if (param_1 != 0) {
-    *(void **)((int)param_1 + 0x10) = &DAT_105b6a30/*ROM*/;
-    mempool_release_block((void *)(_DAT_8004907c/*SDRAM*/),(char *)(*(void **)((int)param_1 + 0xc)));
+  if (self != (ExifTagEntry *)0x0) {
+    self->vtable = (uint32_t)&DAT_105b6a30/*ROM*/;
+    mempool_release_block((void *)(_DAT_8004907c/*SDRAM*/),(char *)(self->ext_data));
     if ((param_2 & 1) != 0) {
-      exif_tag_entry_pool_free(param_1);
+      exif_tag_entry_pool_free((void *)self);
     }
   }
   return;
@@ -75,16 +75,16 @@ void exif_tag_entry_delete(void *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_tag_entry_set_u8(int param_1,int param_2,uint8_t param_3)
+void exif_tag_entry_set_u8(ExifTagEntry *self,int param_2,uint8_t param_3)
 
 {
-  int iVar1;
+  uint8_t *p;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    iVar1 = param_1 + 8;
+  p = (uint8_t *)self->ext_data;
+  if (p == (uint8_t *)0x0) {
+    p = (uint8_t *)&self->value_or_offset;
   }
-  *(uint8_t *)(iVar1 + param_2) = param_3;
+  p[param_2] = param_3;
   return;
 }
 
@@ -92,16 +92,16 @@ void exif_tag_entry_set_u8(int param_1,int param_2,uint8_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_tag_entry_set_u16(int param_1,int param_2,uint16_t param_3)
+void exif_tag_entry_set_u16(ExifTagEntry *self,int param_2,uint16_t param_3)
 
 {
-  int iVar1;
+  uint16_t *p;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    iVar1 = param_1 + 8;
+  p = (uint16_t *)self->ext_data;
+  if (p == (uint16_t *)0x0) {
+    p = (uint16_t *)&self->value_or_offset;
   }
-  *(uint16_t *)(iVar1 + param_2 * 2) = param_3;
+  p[param_2] = param_3;
   return;
 }
 
@@ -117,16 +117,16 @@ void exif_tag_entry_set_u16(int param_1,int param_2,uint16_t param_3)
  *   memory location calculated as base + (param_2 * 4). This is a generic array element
  *   setter with a fallback buffer mechanism.
  * @end */
-void exif_tag_entry_set_u32(int param_1,int param_2,uint32_t param_3)
+void exif_tag_entry_set_u32(ExifTagEntry *self,int param_2,uint32_t param_3)
 
 {
-  int iVar1;
+  uint32_t *p;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    iVar1 = param_1 + 8;
+  p = (uint32_t *)self->ext_data;
+  if (p == (uint32_t *)0x0) {
+    p = &self->value_or_offset;
   }
-  *(uint32_t *)(iVar1 + param_2 * 4) = param_3;
+  p[param_2] = param_3;
   return;
 }
 
@@ -143,26 +143,27 @@ void exif_tag_entry_set_u32(int param_1,int param_2,uint32_t param_3)
  *   param_2 to the address at param_1+0xc. The callees are unnamed, so the specific data
  *   type is unknown.
  * @end */
-void exif_tag_entry_set_bytes(int param_1,void *param_2,uint32_t param_3)
+void exif_tag_entry_set_bytes(ExifTagEntry *self,void *param_2,uint32_t param_3)
 
 {
   int iVar1;
   int iVar2;
+  uint8_t *dst;
   
-  iVar2 = *(int *)(param_1 + 0xc);
-  if (iVar2 == 0) {
+  dst = (uint8_t *)self->ext_data;
+  if (dst == (uint8_t *)0x0) {
     iVar2 = 4;
     do {
       iVar2 = iVar2 + -1;
-      *(uint8_t *)(iVar2 + param_1 + 8) = *(uint8_t *)(iVar2 + (int)param_2);
+      ((uint8_t *)&self->value_or_offset)[iVar2] = ((uint8_t *)param_2)[iVar2];
     } while (iVar2 != 0);
   }
   else {
-    iVar1 = exif_tag_entry_get_byte_size(param_1);
+    iVar1 = exif_tag_entry_get_byte_size(self);
     iVar1 = exif_ifd_vec_alloc_min(iVar1,param_3);
     while (iVar1 != 0) {
       iVar1 = iVar1 + -1;
-      *(uint8_t *)(iVar1 + iVar2) = *(uint8_t *)(iVar1 + (int)param_2);
+      dst[iVar1] = ((uint8_t *)param_2)[iVar1];
     }
   }
   return;
@@ -172,48 +173,48 @@ void exif_tag_entry_set_bytes(int param_1,void *param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint8_t exif_tag_entry_get_u8(int param_1,int param_2)
+uint8_t exif_tag_entry_get_u8(ExifTagEntry *self,int param_2)
 
 {
-  int iVar1;
+  uint8_t *p;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    iVar1 = param_1 + 8;
+  p = (uint8_t *)self->ext_data;
+  if (p == (uint8_t *)0x0) {
+    p = (uint8_t *)&self->value_or_offset;
   }
-  return *(uint8_t *)(iVar1 + param_2);
+  return p[param_2];
 }
 
 /* @k10d read_u16_from_struct_array @ 0x104a8c68
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint16_t exif_tag_entry_get_u16(int param_1,int param_2)
+uint16_t exif_tag_entry_get_u16(ExifTagEntry *self,int param_2)
 
 {
-  int iVar1;
+  uint16_t *p;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    iVar1 = param_1 + 8;
+  p = (uint16_t *)self->ext_data;
+  if (p == (uint16_t *)0x0) {
+    p = (uint16_t *)&self->value_or_offset;
   }
-  return *(uint16_t *)(iVar1 + param_2 * 2);
+  return p[param_2];
 }
 
 /* @k10d read_table_entry_by_index @ 0x104a8c7e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_tag_entry_get_u32(void *param_1,int param_2)
+uint32_t exif_tag_entry_get_u32(ExifTagEntry *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  if (*(int *)((int)param_1 + 0xc) == 0) {
-    uVar1 = *(uint32_t *)((int)param_1 + 8);
+  if (self->ext_data == (void *)0x0) {
+    uVar1 = self->value_or_offset;
   }
   else {
-    uVar1 = *(uint32_t *)(*(int *)((int)param_1 + 0xc) + param_2 * 4);
+    uVar1 = ((uint32_t *)self->ext_data)[param_2];
   }
   return uVar1;
 }
@@ -225,16 +226,16 @@ uint32_t exif_tag_entry_get_u32(void *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int exif_tag_entry_get_data_ptr(int param_1)
+void * exif_tag_entry_get_data_ptr(ExifTagEntry *self)
 
 {
-  int iVar1;
+  void *p;
   
-  iVar1 = *(int *)(param_1 + 0xc);
-  if (iVar1 == 0) {
-    iVar1 = param_1 + 8;
+  p = self->ext_data;
+  if (p == (void *)0x0) {
+    p = (void *)&self->value_or_offset;
   }
-  return iVar1;
+  return p;
 }
 
 /* @k10d compute_weighted_value @ 0x104a8ca4
@@ -243,14 +244,14 @@ int exif_tag_entry_get_data_ptr(int param_1)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int exif_tag_entry_get_byte_size(int param_1)
+int exif_tag_entry_get_byte_size(ExifTagEntry *self)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 4);
-  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)(param_1 + 2));
+  iVar2 = (int)self->count;
+  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),self->type);
   return iVar1 * iVar2;
 }
 
@@ -266,14 +267,14 @@ int exif_tag_entry_get_byte_size(int param_1)
  *   param_1 + 0xc, the constant 0, and the integer value at param_1 + 4. The role of
  *   fill_byte_array is unknown, so the specific subsystem cannot be determined.
  * @end */
-void exif_tag_entry_clear_data(int param_1)
+void exif_tag_entry_clear_data(ExifTagEntry *self)
 
 {
-  if (*(void **)(param_1 + 0xc) == 0) {
-    *(uint32_t *)(param_1 + 8) = 0;
+  if (self->ext_data == (void *)0x0) {
+    self->value_or_offset = 0;
   }
   else {
-    fill_byte_array(*(void **)(param_1 + 0xc),0,*(int *)(param_1 + 4));
+    fill_byte_array(self->ext_data,0,(int)self->count);
   }
   return;
 }
@@ -295,33 +296,33 @@ void exif_tag_entry_clear_data(int param_1)
  *   returning its result. The callees are unnamed, so the specific subsystem role is not
  *   determinable.
  * @end */
-uint32_t exif_tag_entry_read(int param_1,int *param_2,int param_3)
+uint32_t exif_tag_entry_read(ExifTagEntry *self,int *param_2,int param_3)
 
 {
   bool bVar3;
   int iVar1;
   uint32_t uVar2;
-  int iVar4;
+  uint32_t uVar4;
   
-  (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_1,1,param_3);
+  (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&self->tag_id,1,param_3);
   (((vtbl_entry*)(*param_2))[3].fn)
-            ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_1 + 2,1,param_3 + 2);
+            ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&self->type,1,param_3 + 2);
   (((vtbl_entry*)(*param_2))[4].fn)
-            ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 4,1,param_3 + 4);
-  bVar3 = exif_tag_entry_is_external((void *)param_1);
+            ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&self->count,1,param_3 + 4);
+  bVar3 = exif_tag_entry_is_external(self);
   if (bVar3) {
     (((vtbl_entry*)(*param_2))[4].fn)
-              ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 8,1,param_3 + 8);
-    iVar1 = exif_tag_entry_get_byte_size(param_1);
-    exif_tag_entry_alloc_ext_buf((void *)param_1,(void *)(iVar1));
-    iVar1 = *(int *)(param_1 + 8);
-    iVar4 = *(int *)(param_1 + 0xc);
+              ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&self->value_or_offset,1,param_3 + 8);
+    iVar1 = exif_tag_entry_get_byte_size(self);
+    exif_tag_entry_alloc_ext_buf(self,(void *)(iVar1));
+    iVar1 = (int)self->value_or_offset;
+    uVar4 = (uint32_t)(uintptr_t)self->ext_data;
   }
   else {
     iVar1 = param_3 + 8;
-    iVar4 = param_1 + 8;
+    uVar4 = (uint32_t)(uintptr_t)&self->value_or_offset;
   }
-  uVar2 = exif_tag_entry_read_payload(param_1,param_2,iVar1,iVar4);
+  uVar2 = exif_tag_entry_read_payload(self,param_2,(uint32_t)iVar1,uVar4);
   return uVar2;
 }
 
@@ -340,34 +341,34 @@ uint32_t exif_tag_entry_read(int param_1,int *param_2,int param_3)
  *   to slot 5 before calling dispatch_virtual_method_by_type. The return value is 0 on
  *   failure or the result of dispatch_virtual_method_by_type.
  * @end */
-uint32_t exif_tag_entry_write(int param_1,int *param_2,int param_3)
+uint32_t exif_tag_entry_write(ExifTagEntry *self,int *param_2,int param_3)
 
 {
   int iVar1;
   uint32_t uVar2;
   
   iVar1 = (((vtbl_entry*)(*param_2))[3].fn)
-                    ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_1,1,param_3);
+                    ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&self->tag_id,1,param_3);
   uVar2 = 0;
   if (((iVar1 != 0) &&
       (iVar1 = (((vtbl_entry*)(*param_2))[3].fn)
-                         ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_1 + 2,1,param_3 + 2)
+                         ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&self->type,1,param_3 + 2)
       , uVar2 = 0, iVar1 != 0)) &&
      (iVar1 = (**(code **)(*param_2 + 0x24))
-                        ((int)*(short *)(*param_2 + 0x20) + (int)param_2,param_1 + 4,1,param_3 + 4),
+                        ((int)*(short *)(*param_2 + 0x20) + (int)param_2,&self->count,1,param_3 + 4),
      uVar2 = 0, iVar1 != 0)) {
-    if (*(int *)(param_1 + 0xc) == 0) {
-      uVar2 = exif_tag_entry_write_payload(param_1,param_2,param_3 + 8,param_1 + 8);
+    if (self->ext_data == (void *)0x0) {
+      uVar2 = exif_tag_entry_write_payload(self,param_2,(uint32_t)(param_3 + 8),(uint32_t)(uintptr_t)&self->value_or_offset);
     }
     else {
       iVar1 = (((vtbl_entry*)(*param_2))[4].fn)
-                        ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 8,1,param_3 + 8);
+                        ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&self->value_or_offset,1,param_3 + 8);
       if (iVar1 == 0) {
         uVar2 = 0;
       }
       else {
-        uVar2 = exif_tag_entry_write_payload(param_1,param_2,*(uint32_t *)(param_1 + 8),
-                             *(uint32_t *)(param_1 + 0xc));
+        uVar2 = exif_tag_entry_write_payload(self,param_2,self->value_or_offset,
+                             (uint32_t)(uintptr_t)self->ext_data);
       }
     }
   }
@@ -448,34 +449,34 @@ void exif_tag_entry_pool_free_v(void *param_1)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t exif_tag_entry_read_payload(int param_1,int *param_2,uint32_t param_3,uint32_t param_4)
+uint32_t exif_tag_entry_read_payload(ExifTagEntry *self,int *param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int iVar1;
   uint32_t uStack_c;
   
-  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)(param_1 + 2));
+  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),self->type);
   if (iVar1 == 1) {
     (((vtbl_entry*)(*param_2))[2].fn)
-              ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,param_4,*(uint32_t *)(param_1 + 4),
+              ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,param_4,self->count,
                param_3);
     uStack_c = 1;
   }
   else if (iVar1 == 2) {
     (((vtbl_entry*)(*param_2))[3].fn)
-              ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_4,*(uint32_t *)(param_1 + 4),
+              ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_4,self->count,
                param_3);
     uStack_c = 1;
   }
   else if (iVar1 == 4) {
     (((vtbl_entry*)(*param_2))[4].fn)
-              ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,*(uint32_t *)(param_1 + 4),
+              ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,self->count,
                param_3);
     uStack_c = 1;
   }
-  else if ((iVar1 == 8) && (*(short *)(param_1 + 2) != 0xc)) {
+  else if ((iVar1 == 8) && ((short)self->type != 0xc)) {
     (((vtbl_entry*)(*param_2))[4].fn)
-              ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,*(int *)(param_1 + 4) << 1,
+              ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,(int)self->count << 1,
                param_3);
     uStack_c = 1;
   }
@@ -500,38 +501,38 @@ uint32_t exif_tag_entry_read_payload(int param_1,int *param_2,uint32_t param_3,u
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t exif_tag_entry_write_payload(int param_1,int *param_2,uint32_t param_3,uint32_t param_4)
+uint32_t exif_tag_entry_write_payload(ExifTagEntry *self,int *param_2,uint32_t param_3,uint32_t param_4)
 
 {
   short sVar1;
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)(param_1 + 2));
+  iVar2 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),self->type);
   if (iVar2 == 1) {
     iVar2 = *param_2;
     sVar1 = *(short *)(iVar2 + 0x10);
-    uVar3 = exif_ifd_vec_alloc_max(4,*(uint32_t *)(param_1 + 4));
+    uVar3 = exif_ifd_vec_alloc_max(4,self->count);
     uVar3 = (((vtbl_entry*)(iVar2))[2].fn)((int)sVar1 + (int)param_2,param_4,uVar3,param_3);
   }
   else if (iVar2 == 2) {
     iVar2 = *param_2;
     sVar1 = *(short *)(iVar2 + 0x18);
-    uVar3 = exif_ifd_vec_alloc_max(2,*(uint32_t *)(param_1 + 4));
+    uVar3 = exif_ifd_vec_alloc_max(2,self->count);
     uVar3 = (((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)param_2,param_4,uVar3,param_3);
   }
   else if (iVar2 == 4) {
     uVar3 = (((vtbl_entry*)(*param_2))[4].fn)
                       ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,
-                       *(uint32_t *)(param_1 + 4),param_3);
+                       self->count,param_3);
   }
   else if (iVar2 == 8) {
-    if (*(short *)(param_1 + 2) == 0xc) {
+    if ((short)self->type == 0xc) {
       uVar3 = 0;
     }
     else {
       (((vtbl_entry*)(*param_2))[4].fn)
-                ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,*(int *)(param_1 + 4) << 1,
+                ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_4,(int)self->count << 1,
                  param_3);
       uVar3 = 1;
     }
@@ -555,14 +556,14 @@ uint32_t exif_tag_entry_write_payload(int param_1,int *param_2,uint32_t param_3,
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool exif_tag_entry_is_external(void *param_1)
+bool exif_tag_entry_is_external(ExifTagEntry *self)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar2 = *(int *)((int)param_1 + 4);
-  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)((int)param_1 + 2));
+  iVar2 = (int)self->count;
+  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),self->type);
   return 4 < (uint)(iVar1 * iVar2);
 }
 
@@ -581,14 +582,14 @@ bool exif_tag_entry_is_external(void *param_1)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void exif_tag_entry_alloc_ext_buf(void *param_1,void *param_2)
+void exif_tag_entry_alloc_ext_buf(ExifTagEntry *self,void *param_2)
 
 {
   void *pvVar1;
   
-  if (*(int *)((int)param_1 + 0xc) == 0) {
+  if (self->ext_data == (void *)0x0) {
     pvVar1 = (void *)mempool_get_block((void *)_DAT_8004907c/*SDRAM*/,param_2,2);
-    *(void **)((int)param_1 + 0xc) = pvVar1;
+    self->ext_data = pvVar1;
     fill_byte_array(pvVar1,0,(int)param_2);
   }
   return;

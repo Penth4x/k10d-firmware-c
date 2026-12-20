@@ -124,6 +124,6 @@ code_r0x105172e8:
 code_r0x105172bc:
   uVar5 = 1;
 code_r0x1051737a:
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }

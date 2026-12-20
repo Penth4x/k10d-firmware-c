@@ -18,6 +18,6 @@
 void call_helper_with_zero_and_six(uint32_t param_1,int param_2)
 
 {
-  exif_tag_entry_set_u16(param_2,0,6);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,6);
   return;
 }

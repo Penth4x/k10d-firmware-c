@@ -28,6 +28,6 @@ void map_flag_to_two_state(int param_1,int param_2)
   else if (cVar1 == '\x01') {
     uVar2 = 1;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }

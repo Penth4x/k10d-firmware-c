@@ -62,7 +62,7 @@ void exif_ifd_tag_factory_create_tag_raw(ExifIfdTagFactory *self,uint32_t param_
                       );
     if (iVar1 == 0) {
       *puVar2 = param_5;
-      exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);
+      exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar2);
     }
     else {
       *puVar2 = param_5;
@@ -212,11 +212,11 @@ uint exif_ifd_tag_factory_create_interop_tag(ExifIfdTagFactory *self,int param_2
   
   uVar1 = 0;
   if (param_2 == 1) {
-    uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,1,2,4,0);
+    uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),1,2,4,0);
     uVar1 = (uint)uVar2;
   }
   else if (param_2 == 2) {
-    uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,2,7,4,0);
+    uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),2,7,4,0);
     uVar1 = (uint)uVar2;
   }
   return uVar1;
@@ -281,7 +281,7 @@ uint exif_ifd_tag_factory_create_tag_8xxx(ExifIfdTagFactory *self,int param_2)
   }
   uVar4 = 1;
 LAB_104a7f0e:
-  uVar1 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar2,uVar3,uVar4,0);
+  uVar1 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar2,uVar3,uVar4,0);
   return (uint)uVar1;
 }
 
@@ -434,7 +434,7 @@ code_r0x104a81cc:
 code_r0x104a8102:
   uVar5 = 1;
 code_r0x104a81d0:
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }
 
@@ -640,7 +640,7 @@ code_r0x104a860a:
 code_r0x104a8460:
   uVar5 = 1;
 code_r0x104a8614:
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }
 

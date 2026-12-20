@@ -21,7 +21,7 @@ bool compute_offset_if_type_four(uint32_t param_1,int param_2,void *param_3,int 
   int iVar1;
   
   if (*(short *)((int)param_3 + 2) == 4) {
-    iVar1 = exif_tag_entry_get_u32(param_3,0);
+    iVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_3),0);
   }
   else {
     iVar1 = 0;

@@ -17,6 +17,6 @@
 void forward_flag_to_helper(uint32_t param_1,void *param_2,int param_3)
 
 {
-  exif_tag_entry_set_u32((int)param_2,0,(uint)(param_3 != 0));
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)((int)param_2),0,(uint)(param_3 != 0));
   return;
 }

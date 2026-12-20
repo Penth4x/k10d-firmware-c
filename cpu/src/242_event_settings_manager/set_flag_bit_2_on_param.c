@@ -13,8 +13,8 @@ uint32_t set_flag_bit_2_on_param(uint32_t param_1, int param_2, uint32_t param_x
   byte bVar1;
   
   if (param_2 != 0) {
-    bVar1 = exif_tag_entry_get_u8(param_2,0);
-    exif_tag_entry_set_u8(param_2,0,bVar1 | 4);
+    bVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
+    exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,bVar1 | 4);
   }
   return 1;
 }

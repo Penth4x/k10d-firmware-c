@@ -14,7 +14,7 @@ void store_callee_result_at_offset_0x4d4(int param_1,void *param_2)
   int iVar2;
   
   iVar2 = *(int *)(param_1 + 0x14);
-  uVar1 = exif_tag_entry_get_u32(param_2,0);
+  uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_2),0);
   *(uint32_t *)(iVar2 + 0x4d4) = uVar1;
   return;
 }

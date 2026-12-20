@@ -15,6 +15,6 @@ void invoke_virtual_slot_and_set_flag_104a5b1a(int param_1,int param_2)
   iVar1 = **(int **)(param_1 + 0x14);
   iVar1 = (((vtbl_entry*)(iVar1))[3].fn)
                     ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[3].adj,0xc);
-  exif_tag_entry_set_u16(param_2,0,(ushort)(iVar1 != 0));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(iVar1 != 0));
   return;
 }

@@ -19,7 +19,7 @@ void call_if_pointer_at_offset_0x68(int param_1,int param_2)
 
 {
   if (*(void **)(param_1 + 0x68) != 0) {
-    exif_tag_entry_set_bytes(param_2,*(void **)(param_1 + 0x68),0xc6);
+    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),*(void **)(param_1 + 0x68),0xc6);
   }
   return;
 }

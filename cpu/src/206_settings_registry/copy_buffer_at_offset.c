@@ -10,6 +10,6 @@
 void copy_buffer_at_offset(int param_1,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,(char *)(*(int *)(param_1 + 0x58) + 0x510),0x20);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(char *)(*(int *)(param_1 + 0x58) + 0x510),0x20);
   return;
 }

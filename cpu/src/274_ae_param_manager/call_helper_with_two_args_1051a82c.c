@@ -16,6 +16,6 @@
 void call_helper_with_two_args_1051a82c(uint32_t param_1,int param_2)
 
 {
-  exif_tag_entry_set_u32(param_2,0,0);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,0);
   return;
 }

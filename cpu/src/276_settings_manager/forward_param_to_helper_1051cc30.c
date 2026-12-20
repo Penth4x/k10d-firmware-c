@@ -18,6 +18,6 @@
 void forward_param_to_helper_1051cc30(uint32_t param_1,void *param_2,int param_3)
 
 {
-  exif_tag_entry_set_u32((int)param_2,0,*(uint32_t *)(param_3 + 0x30));
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)((int)param_2),0,*(uint32_t *)(param_3 + 0x30));
   return;
 }

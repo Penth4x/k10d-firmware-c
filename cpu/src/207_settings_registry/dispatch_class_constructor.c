@@ -51,7 +51,7 @@ uint dispatch_class_constructor(uint32_t param_1,uint32_t param_2)
   }
   uVar4 = 3;
 LAB_104a97b0:
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,1,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar3,uVar4,1,0);
   uVar1 = (uint)uVar2;
 LAB_104a97ba:
   return uVar1;

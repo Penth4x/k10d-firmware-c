@@ -11,6 +11,6 @@ void store_pointer_in_array_and_notify(void *param_1,void *param_2,uint32_t para
 
 {
   *(void **)(*(int *)((int)param_1 + 0x14) + param_4 * 4) = param_2;
-  exif_tag_entry_set_u32((int)param_1,param_4,param_3);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)((int)param_1),param_4,param_3);
   return;
 }

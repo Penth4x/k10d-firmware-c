@@ -21,6 +21,6 @@ void map_mode_value_to_state(uint32_t param_1,void *param_2,int param_3)
   else if (((iVar2 == 0) || (iVar2 == 1)) || (iVar2 == 2)) {
     uVar1 = 3;
   }
-  exif_tag_entry_set_u16((int)param_2,0,uVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,uVar1);
   return;
 }

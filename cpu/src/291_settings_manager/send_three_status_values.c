@@ -23,13 +23,13 @@ void send_three_status_values(int param_1,int param_2)
   int iVar2;
   
   iVar2 = *(int *)(param_1 + 0x1c);
-  uVar1 = exif_tag_entry_get_u8(param_2,0);
+  uVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
   field_setter(iVar2,0xb2,uVar1);
   iVar2 = *(int *)(param_1 + 0x1c);
-  uVar1 = exif_tag_entry_get_u8(param_2,1);
+  uVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
   field_setter(iVar2,0xb3,uVar1);
   iVar2 = *(int *)(param_1 + 0x1c);
-  uVar1 = exif_tag_entry_get_u8(param_2,2);
+  uVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
   field_setter(iVar2,99,uVar1);
   return;
 }

@@ -48,6 +48,6 @@ void map_status_to_index_and_write(int param_1,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar4);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar4);
   return;
 }

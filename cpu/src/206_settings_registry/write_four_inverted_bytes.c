@@ -10,11 +10,11 @@
 void write_four_inverted_bytes(int param_1,int param_2)
 
 {
-  exif_tag_entry_set_u8(param_2,0,
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,
                (byte)((ushort)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4d8) >> 8) ^ 0xff);
-  exif_tag_entry_set_u8(param_2,1,(byte)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4d8) ^ 0xff);
-  exif_tag_entry_set_u8(param_2,2,
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,(byte)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4d8) ^ 0xff);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,
                (byte)((ushort)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4da) >> 8) ^ 0xff);
-  exif_tag_entry_set_u8(param_2,3,(byte)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4da) ^ 0xff);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),3,(byte)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4da) ^ 0xff);
   return;
 }

@@ -27,6 +27,6 @@ void map_mode_value_to_index(uint32_t param_1,void *param_2,int param_3)
   else if (*(int *)(param_3 + 0x20) == 1) {
     uVar1 = 2;
   }
-  exif_tag_entry_set_u16((int)param_2,0,uVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,uVar1);
   return;
 }

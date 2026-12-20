@@ -18,6 +18,6 @@
 void copy_block_at_offset_0x40(int param_1,void *param_2)
 
 {
-  exif_tag_entry_set_bytes((int)param_2,(char *)(param_1 + 0x40),0x18);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)((int)param_2),(char *)(param_1 + 0x40),0x18);
   return;
 }

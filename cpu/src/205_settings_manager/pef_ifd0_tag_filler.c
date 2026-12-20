@@ -210,6 +210,6 @@ void pef_ifd0_tag_filler_set_compression(PefIfd0TagFiller *self, int param_2, in
   else if (iVar1 == 0) {
     uVar2 = 1;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }

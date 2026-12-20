@@ -20,7 +20,7 @@ bool invoke_callback_if_param2_set(int param_1, int param_2, uint32_t param_x2)
 
 {
   if (param_2 != 0) {
-    exif_tag_entry_set_u32(param_2,0,*(uint32_t *)(*(int *)(*(int *)(param_1 + 4) + 0x18) + 0x30));
+    exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)(*(int *)(*(int *)(param_1 + 4) + 0x18) + 0x30));
   }
   return param_2 != 0;
 }

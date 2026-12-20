@@ -23,14 +23,14 @@ void write_five_values_to_param2(int param_1,int param_2)
   uint32_t uVar1;
   
   uVar1 = read_field_at_offset_four_10436d7e(*(uint32_t *)(param_1 + 0x54));
-  exif_tag_entry_set_u32(param_2,0,uVar1);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   uVar1 = read_field_at_offset_8_10436d84(*(uint32_t *)(param_1 + 0x54));
-  exif_tag_entry_set_u32(param_2,1,uVar1);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,uVar1);
   uVar1 = get_offset_c_from_struct(*(uint32_t *)(param_1 + 0x54));
-  exif_tag_entry_set_u32(param_2,2,uVar1);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),2,uVar1);
   uVar1 = get_field_at_offset_0x10_10436d90(*(uint32_t *)(param_1 + 0x54));
-  exif_tag_entry_set_u32(param_2,3,uVar1);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),3,uVar1);
   uVar1 = read_offset_0x14(*(uint32_t *)(param_1 + 0x54));
-  exif_tag_entry_set_u32(param_2,4,uVar1);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),4,uVar1);
   return;
 }

@@ -19,8 +19,8 @@
 void call_helper_three_times_with_indices(uint32_t param_1,int param_2)
 
 {
-  exif_tag_entry_set_u8(param_2,0,0);
-  exif_tag_entry_set_u8(param_2,1,1);
-  exif_tag_entry_set_u8(param_2,2,2);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,0);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,1);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,2);
   return;
 }

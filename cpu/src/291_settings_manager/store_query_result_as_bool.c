@@ -20,7 +20,7 @@ void store_query_result_as_bool(int param_1,int param_2)
 {
   short sVar1;
   
-  sVar1 = exif_tag_entry_get_u16(param_2,0);
+  sVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   *(bool *)(*(int *)(param_1 + 0x14) + 0x4e6) = sVar1 == 1;
   return;
 }

@@ -23,7 +23,7 @@ void loop_call_helper_with_index(uint32_t param_1,void *param_2,int param_3)
   uVar1 = 0;
   if (*(int *)((int)param_2 + 4) != 0) {
     do {
-      exif_tag_entry_set_u16((int)param_2,uVar1,*(uint16_t *)(param_3 + 0x24));
+      exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),uVar1,*(uint16_t *)(param_3 + 0x24));
       uVar1 = uVar1 + 1;
     } while (uVar1 < *(uint *)((int)param_2 + 4));
   }

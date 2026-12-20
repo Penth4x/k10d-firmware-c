@@ -19,7 +19,7 @@ void set_flag_from_query_result_10532316(int param_1,int param_2)
 {
   short sVar1;
   
-  sVar1 = exif_tag_entry_get_u16(param_2,0);
+  sVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   field_setter(*(int *)(param_1 + 0x1c),0xa8,sVar1 == 1);
   return;
 }

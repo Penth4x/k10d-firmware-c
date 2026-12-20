@@ -63,10 +63,10 @@ void query_and_report_object_state_104a4ecc(int param_1,int param_2)
       break;
     }
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   if (*(int *)(param_2 + 4) == 2) {
     uVar2 = query_two_byte_status_flags(param_1);
-    exif_tag_entry_set_u16(param_2,1,uVar2);
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,uVar2);
   }
   return;
 }

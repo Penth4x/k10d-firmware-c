@@ -22,7 +22,7 @@ void destructor_cls_105b6d0c(void *param_1,uint param_2)
   if (param_1 != 0) {
     *(uint32_t *)((int)param_1 + 0x10) = 0x105b6d0c/*ROM*/;
     heap_free_2(*(void **)((int)param_1 + 0x14));
-    exif_tag_entry_delete(param_1,0);
+    exif_tag_entry_delete((ExifTagEntry *)(uintptr_t)(param_1),0);
     if ((param_2 & 1) != 0) {
       exif_tag_entry_pool_free(param_1);
     }

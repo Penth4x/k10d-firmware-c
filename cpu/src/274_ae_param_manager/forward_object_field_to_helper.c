@@ -18,6 +18,6 @@
 void forward_object_field_to_helper(int param_1,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,*(void **)(param_1 + 0x70),*(uint32_t *)(param_2 + 4));
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),*(void **)(param_1 + 0x70),*(uint32_t *)(param_2 + 4));
   return;
 }

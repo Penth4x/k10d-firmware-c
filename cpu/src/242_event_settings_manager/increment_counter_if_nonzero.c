@@ -22,8 +22,8 @@ uint32_t increment_counter_if_nonzero(uint32_t param_1, int param_2, uint32_t pa
   short sVar1;
   
   if (param_2 != 0) {
-    sVar1 = exif_tag_entry_get_u16(param_2,0);
-    exif_tag_entry_set_u16(param_2,0,sVar1 + 1);
+    sVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,sVar1 + 1);
   }
   return 1;
 }

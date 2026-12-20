@@ -15,11 +15,11 @@ uint32_t dispatch_event_by_type_104d0518(int param_1, int param_2, uint32_t para
   if (param_2 != 0) {
     uVar1 = *(uint32_t *)(*(int *)(*(int *)(param_1 + 4) + 0x1c) + 4);
     if (*(short *)(param_2 + 2) == 3) {
-      exif_tag_entry_set_u16(param_2,0,(short)uVar1);
+      exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)uVar1);
       return 1;
     }
     if (*(short *)(param_2 + 2) == 4) {
-      exif_tag_entry_set_u32(param_2,0,uVar1);
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
       return 1;
     }
   }

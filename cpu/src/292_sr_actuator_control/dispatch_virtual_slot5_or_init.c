@@ -33,7 +33,7 @@ uint dispatch_virtual_slot5_or_init(cls_1061e470 *param_1,int param_2,uint32_t p
     iVar1 = check_event_code_validity(param_1,param_2);
     if (iVar1 != 0) {
       *puVar4 = param_5;
-      uVar3 = (uint)exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar4);
+      uVar3 = (uint)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar4);
     }
   }
   else {

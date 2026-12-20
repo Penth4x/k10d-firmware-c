@@ -47,6 +47,6 @@ void read_four_virtual_values_and_pack(int param_1,int param_2)
                     ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar6))[2].adj,8);
   puVar7_h[1] = uVar5;
   iVar6 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,((int16_t *)puVar7_h)[1]);
-  exif_tag_entry_set_u32(param_2,0,iVar6);
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,iVar6);
   return;
 }

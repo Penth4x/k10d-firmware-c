@@ -15,7 +15,7 @@ bool check_type_and_store_result(uint32_t param_1,int param_2,void *param_3)
   
   bVar2 = *(short *)((int)param_3 + 2) == 3;
   if (bVar2) {
-    uVar1 = exif_tag_entry_get_u16((int)param_3,0);
+    uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)((int)param_3),0);
     *(uint *)(param_2 + 0x4c) = (uint)uVar1;
   }
   return bVar2;

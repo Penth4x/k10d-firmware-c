@@ -50,7 +50,7 @@ void dispatch_event_via_vtable_chain(cls_1061e380 *param_1,uint32_t param_2,uint
       }
       else {
         *puVar5 = param_5;
-        exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar5);
+        exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar5);
       }
     }
     else {

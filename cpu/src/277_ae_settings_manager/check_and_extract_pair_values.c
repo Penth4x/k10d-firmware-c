@@ -24,9 +24,9 @@ bool check_and_extract_pair_values(uint32_t param_1,int param_2,void *param_3)
   bVar2 = *(short *)((int)param_3 + 2) == 10;
   if (bVar2) {
     *(uint32_t *)(param_2 + 0x3c) = 1;
-    uVar1 = exif_tag_entry_get_u32(param_3,0);
+    uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_3),0);
     *(uint32_t *)(param_2 + 0x40) = uVar1;
-    uVar1 = exif_tag_entry_get_u32(param_3,1);
+    uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_3),1);
     *(uint32_t *)(param_2 + 0x44) = uVar1;
   }
   return bVar2;

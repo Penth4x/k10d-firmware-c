@@ -91,7 +91,7 @@ void report_two_virtual_states(int param_1,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u8(param_2,0,uVar2);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   uVar2 = 0;
   iVar3 = **(int **)(param_1 + 0x14);
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
@@ -156,7 +156,7 @@ void report_two_virtual_states(int param_1,int param_2)
   default:
     break;
   }
-  exif_tag_entry_set_u8(param_2,1,uVar2);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,uVar2);
   iVar3 = query_object_slot_three_104a6a48(param_1);
   uVar2 = 0;
   if (iVar3 == 0) {
@@ -165,7 +165,7 @@ void report_two_virtual_states(int param_1,int param_2)
   else if (iVar3 == 1) {
     uVar2 = 1;
   }
-  exif_tag_entry_set_u8(param_2,2,uVar2);
-  exif_tag_entry_set_u8(param_2,3,0);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,uVar2);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),3,0);
   return;
 }

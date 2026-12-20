@@ -47,7 +47,7 @@ uint32_t invoke_virtual_method_on_allocated_object(uint32_t param_1,int param_2,
     else if (iVar2 == 3) {
       uVar5 = 3;
     }
-    exif_tag_entry_set_u16(iVar4,0,uVar5);
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(iVar4),0,uVar5);
     cls_105b9aac_new(&cStack_1c);
     FUN_104cfcd8((int)(&cStack_1c), (uint8_t)(*(uint8_t *)(param_3 + 0x10)));
     cStack_1c.field_0x8 = *(uint32_t *)(*(int *)(param_2 + 4) + 0x10);

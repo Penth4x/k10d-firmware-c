@@ -46,6 +46,6 @@ void query_and_map_state_code(int param_1,void *param_2)
       }
     }
   }
-  exif_tag_entry_set_u16((int)param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,uVar2);
   return;
 }

@@ -68,16 +68,16 @@ LAB_104a608c:
   if (puVar2 == (ushort *)0x0) {
     return;
   }
-  exif_tag_entry_set_u16((int)param_2,0,
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,
                (short)((int)((uint)*puVar2 * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1a)) /
                       (int)(uint)**(ushort **)(*(int *)(param_1 + 100) + 0x38)));
-  exif_tag_entry_set_u16((int)param_2,1,
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),1,
                (short)((int)((uint)puVar2[1] * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1c)) /
                       (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 2)));
-  exif_tag_entry_set_u16((int)param_2,2,
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),2,
                (short)((int)((uint)puVar2[2] * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1e)) /
                       (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 4)));
-  exif_tag_entry_set_u16((int)param_2,3,
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),3,
                (short)((int)((uint)puVar2[3] * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x20)) /
                       (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 6)));
   return;

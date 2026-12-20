@@ -30,7 +30,7 @@ void dispatch_virtual_slot5_with_branch(cls_105d6484 *param_1,uint32_t param_2,u
                     ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
   if (iVar1 == 0) {
     *puVar2 = param_5;
-    exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);
+    exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar2);
   }
   else {
     *puVar2 = param_5;

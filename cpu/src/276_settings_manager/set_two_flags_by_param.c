@@ -27,7 +27,7 @@ void set_two_flags_by_param(uint32_t param_1,void *param_2,int param_3)
     uVar1 = 2;
     uVar2 = 2;
   }
-  exif_tag_entry_set_u16((int)param_2,0,uVar1);
-  exif_tag_entry_set_u16((int)param_2,1,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,uVar1);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),1,uVar2);
   return;
 }

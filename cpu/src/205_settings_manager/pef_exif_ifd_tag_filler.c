@@ -139,6 +139,6 @@ void pef_exif_ifd_tag_filler_set_cfa_pattern(PefExifIfdTagFiller *self, void *pa
 
 {
   (void)self;
-  exif_tag_entry_set_bytes((int)param_2,(void *)0x105b5c2c/*ROM*/,8);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)((int)param_2),(void *)0x105b5c2c/*ROM*/,8);
   return;
 }

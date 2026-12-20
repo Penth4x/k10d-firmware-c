@@ -33,6 +33,6 @@ uint dispatch_class_105b6a30_ctor(int param_1,int param_2)
     iVar3 = 8;
     uVar2 = 0x405;
   }
-  uVar1 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar2,7,*(uint32_t *)(iVar3 + param_1),0);
+  uVar1 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar2,7,*(uint32_t *)(iVar3 + param_1),0);
   return (uint)uVar1;
 }

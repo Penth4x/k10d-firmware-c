@@ -20,7 +20,7 @@
 void send_two_short_values_104a47dc(int param_1,int param_2)
 
 {
-  exif_tag_entry_set_u16(param_2,0,(short)**(uint32_t **)(param_1 + 8));
-  exif_tag_entry_set_u16(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 8) + 4));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)**(uint32_t **)(param_1 + 8));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)(*(int *)(param_1 + 8) + 4));
   return;
 }

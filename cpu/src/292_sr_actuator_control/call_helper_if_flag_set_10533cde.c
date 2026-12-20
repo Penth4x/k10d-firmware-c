@@ -28,7 +28,7 @@ void call_helper_if_flag_set_10533cde(uint32_t param_1,uint16_t param_2,uint16_t
   iVar1 = validate_event_code((uint32_t)param_1, (uint32_t)param_2);
   if (iVar1 != 0) {
     *puVar2 = param_5;
-    exif_tag_entry_new((uint16_t *)0x0,param_2,param_3,param_4,*puVar2);
+    exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),param_2,param_3,param_4,*puVar2);
   }
   return;
 }

@@ -77,7 +77,7 @@ uint dispatch_key_code_to_class(uint32_t param_1,uint32_t param_2)
 LAB_104a97f6:
   uVar5 = 4;
 LAB_104a982e:
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar3,uVar4,uVar5,0);
   uVar1 = (uint)uVar2;
 LAB_104a9836:
   return uVar1;

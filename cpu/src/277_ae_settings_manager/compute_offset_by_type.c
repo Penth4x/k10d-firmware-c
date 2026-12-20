@@ -15,10 +15,10 @@ bool compute_offset_by_type(uint32_t param_1,int param_2,void *param_3,int param
   
   uVar1 = 0;
   if (*(short *)((int)param_3 + 2) == 4) {
-    uVar1 = exif_tag_entry_get_u32(param_3,0);
+    uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_3),0);
   }
   else if (*(short *)((int)param_3 + 2) == 3) {
-    uVar2 = exif_tag_entry_get_u16((int)param_3,0);
+    uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)((int)param_3),0);
     uVar1 = (uint)uVar2;
   }
   *(uint *)(param_2 + 0x30) = param_4 + uVar1;

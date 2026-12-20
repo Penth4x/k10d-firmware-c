@@ -10,6 +10,6 @@
 void copy_struct_field_to_offset(int param_1,void *param_2)
 
 {
-  exif_tag_entry_set_bytes((int)param_2,(char *)(param_1 + 0x2c),0x14);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)((int)param_2),(char *)(param_1 + 0x2c),0x14);
   return;
 }

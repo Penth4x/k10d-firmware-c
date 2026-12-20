@@ -16,16 +16,16 @@ void write_four_values_by_mode(int param_1,int param_2)
   
   sVar1 = *(short *)(param_2 + 2);
   if (sVar1 == 3) {
-    exif_tag_entry_set_u16(param_2,0,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4dc));
-    exif_tag_entry_set_u16(param_2,1,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4de));
-    exif_tag_entry_set_u16(param_2,2,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4e0));
-    exif_tag_entry_set_u16(param_2,3,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4e2));
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4dc));
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4de));
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),2,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4e0));
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),3,*(uint16_t *)(*(int *)(param_1 + 100) + 0x4e2));
   }
   else {
     if (sVar1 == 4) {
-      exif_tag_entry_set_u32(param_2,0,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4dc));
-      exif_tag_entry_set_u32(param_2,1,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4de));
-      exif_tag_entry_set_u32(param_2,2,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e0));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4dc));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4de));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),2,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e0));
       uVar3 = (uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e2);
       iVar2 = 3;
     }
@@ -33,17 +33,17 @@ void write_four_values_by_mode(int param_1,int param_2)
       if (sVar1 != 5) {
         return;
       }
-      exif_tag_entry_set_u32(param_2,0,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4dc));
-      exif_tag_entry_set_u32(param_2,1,1);
-      exif_tag_entry_set_u32(param_2,2,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4de));
-      exif_tag_entry_set_u32(param_2,3,1);
-      exif_tag_entry_set_u32(param_2,4,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e0));
-      exif_tag_entry_set_u32(param_2,5,1);
-      exif_tag_entry_set_u32(param_2,6,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e2));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4dc));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,1);
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),2,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4de));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),3,1);
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),4,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e0));
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),5,1);
+      exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),6,(uint)*(ushort *)(*(int *)(param_1 + 100) + 0x4e2));
       iVar2 = 7;
       uVar3 = 1;
     }
-    exif_tag_entry_set_u32(param_2,iVar2,uVar3);
+    exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),iVar2,uVar3);
   }
   return;
 }

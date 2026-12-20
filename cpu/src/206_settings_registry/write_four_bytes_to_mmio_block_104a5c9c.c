@@ -17,9 +17,9 @@ void write_four_bytes_to_mmio_block_104a5c9c(uint32_t param_1,void *param_2,uint
   uVar1 = FUN_104a7056((int)(param_1), (int)(param_3));
   uVar2 = FUN_104a7076((uint32_t)(param_1), (short)(uVar1));
   uVar3 = FUN_104a7066((int)(param_1), (int)(param_3));
-  exif_tag_entry_set_u8((int)param_2,0,(char)((ushort)uVar2 >> 8));
-  exif_tag_entry_set_u8((int)param_2,1,(char)uVar2);
-  exif_tag_entry_set_u8((int)param_2,2,(char)((ushort)uVar3 >> 8));
-  exif_tag_entry_set_u8((int)param_2,3,(char)uVar3);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),0,(char)((ushort)uVar2 >> 8));
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),1,(char)uVar2);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),2,(char)((ushort)uVar3 >> 8));
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),3,(char)uVar3);
   return;
 }

@@ -25,7 +25,7 @@ uint32_t check_status_and_set_result(uint32_t param_1,int param_2,int param_3)
   
   uVar1 = 0;
   if (*(short *)(param_3 + 2) == 3) {
-    sVar2 = exif_tag_entry_get_u16(param_3,0);
+    sVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_3),0);
     uVar1 = 0xffffffff;
     if (sVar2 == 2) {
       uVar1 = 0;

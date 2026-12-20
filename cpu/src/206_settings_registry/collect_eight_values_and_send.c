@@ -44,6 +44,6 @@ void collect_eight_values_and_send(int param_1,int param_2)
   write_two_byte_value_104a7246(param_1,_cfg_c.auStack_c,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1e),1);
   _cfg_c.uStack_a = query_status_by_index(param_1);
   _cfg_c.uStack_9 = query_parameter_by_index(param_1);
-  exif_tag_entry_set_bytes(param_2,auStack_1a,0x12);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),auStack_1a,0x12);
   return;
 }

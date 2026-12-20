@@ -203,10 +203,10 @@ void exif_mn_parse_preview_size(ExifMakerNoteVisitor *self,int param_2)
   uint *puVar3;
   
   puVar3 = (uint *)self->thumb_subimage;
-  uVar1 = exif_tag_entry_get_u16(param_2,0);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   *puVar3 = (uint)uVar1;
   iVar2 = (int)(uintptr_t)self->thumb_subimage;
-  uVar1 = exif_tag_entry_get_u16(param_2,1);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
   *(uint *)(iVar2 + 4) = (uint)uVar1;
   return;
 }
@@ -231,10 +231,10 @@ void exif_mn_parse_preview_start(ExifMakerNoteVisitor *self,void *param_2)
   int iVar1;
   
   if (*(char *)((int)(uintptr_t)self->ifd_wrapper + 0xc) == '\0') {
-    iVar1 = exif_tag_entry_get_u32(param_2,0);
+    iVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_2),0);
   }
   else {
-    iVar1 = exif_tag_entry_get_u32(param_2,0);
+    iVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_2),0);
     iVar1 = iVar1 + *(int *)((int)(uintptr_t)self->ifd_wrapper + 8);
   }
   *(int *)((int)(uintptr_t)self->thumb_subimage + 0x30) = iVar1;
@@ -252,7 +252,7 @@ void exif_mn_parse_preview_len(ExifMakerNoteVisitor *self,void *param_2)
   int iVar2;
   
   iVar2 = (int)(uintptr_t)self->thumb_subimage;
-  uVar1 = exif_tag_entry_get_u32(param_2,0);
+  uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_2),0);
   *(uint32_t *)(iVar2 + 0x18) = uVar1;
   return;
 }
@@ -274,7 +274,7 @@ void exif_mn_parse_saturation(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint16_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -339,7 +339,7 @@ void exif_mn_parse_sharpness(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint16_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -405,7 +405,7 @@ void exif_mn_parse_contrast(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint16_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -472,7 +472,7 @@ void exif_mn_parse_quality(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   short sVar2;
   
-  sVar2 = exif_tag_entry_get_u16(param_2,0);
+  sVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   if (sVar2 == 0) {
     uVar1 = 1;
   }
@@ -511,7 +511,7 @@ void exif_mn_parse_white_balance(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint16_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -597,7 +597,7 @@ void exif_mn_parse_picture_mode_a(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint8_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u8(param_2,0);
+  uVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -678,7 +678,7 @@ void exif_mn_parse_picture_mode_b(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint8_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u8(param_2,1);
+  uVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -761,7 +761,7 @@ void exif_mn_parse_picture_mode_c(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   char cVar2;
   
-  cVar2 = exif_tag_entry_get_u8(param_2,2);
+  cVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
   if (cVar2 == '\0') {
     uVar1 = 1;
   }
@@ -794,7 +794,7 @@ void exif_mn_parse_flash_mode(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   ushort uVar2;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2 & 0xff) {
   case 0:
     uVar1 = 1;
@@ -836,7 +836,7 @@ void exif_mn_parse_flash_mode(ExifMakerNoteVisitor *self,int param_2)
     uVar1 = 0;
   }
   *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x90) = uVar1;
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   uVar1 = 2;
   if ((uVar2 & 0x100) == 0) {
     uVar1 = 1;
@@ -855,7 +855,7 @@ void exif_mn_parse_focus_mode(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   uint16_t uVar2;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   switch(uVar2) {
   case 0:
     uVar1 = 1;
@@ -908,7 +908,7 @@ void exif_mn_parse_af_point(ExifMakerNoteVisitor *self,int param_2)
   int iVar2;
   
   iVar2 = (int)(uintptr_t)self->photo_info;
-  uVar1 = exif_tag_entry_get_u16(param_2,0);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   *(uint *)(iVar2 + 0x70) = (uint)uVar1;
   return;
 }
@@ -947,7 +947,7 @@ void exif_mn_parse_drive_mode_a(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   char cVar2;
   
-  cVar2 = exif_tag_entry_get_u8(param_2,0);
+  cVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
   if (cVar2 == '\0') {
     uVar1 = 1;
   }
@@ -978,7 +978,7 @@ void exif_mn_parse_drive_mode_b(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   char cVar2;
   
-  cVar2 = exif_tag_entry_get_u8(param_2,1);
+  cVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
   if (cVar2 == '\0') {
     uVar1 = 1;
   }
@@ -1013,7 +1013,7 @@ void exif_mn_parse_drive_mode_c(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   char cVar2;
   
-  cVar2 = exif_tag_entry_get_u8(param_2,2);
+  cVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
   if (cVar2 == '\0') {
     uVar1 = 1;
   }
@@ -1052,7 +1052,7 @@ void exif_mn_parse_drive_mode_d(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   char cVar2;
   
-  cVar2 = exif_tag_entry_get_u8(param_2,3);
+  cVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),3);
   if (cVar2 == '\0') {
     uVar1 = 1;
   }
@@ -1084,7 +1084,7 @@ void exif_mn_parse_color_space(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar1;
   short sVar2;
   
-  sVar2 = exif_tag_entry_get_u16(param_2,0);
+  sVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   if (sVar2 == 0) {
     uVar1 = 1;
   }
@@ -1134,20 +1134,20 @@ void exif_mn_parse_preview_borders(ExifMakerNoteVisitor *self,int param_2)
   uVar1 = 0;
   uVar10 = 0;
   if (*(short *)(param_2 + 2) == 1) {
-    bVar6 = exif_tag_entry_get_u8(param_2,0);
-    bVar7 = exif_tag_entry_get_u8(param_2,1);
-    bVar8 = exif_tag_entry_get_u8(param_2,2);
-    bVar9 = exif_tag_entry_get_u8(param_2,3);
+    bVar6 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
+    bVar7 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
+    bVar8 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
+    bVar9 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),3);
     uVar1 = (uint)bVar9;
     uVar10 = (uint)bVar8;
     uVar11 = (uint)bVar6;
     uStack_c = (uint)bVar7;
   }
   else if (*(short *)(param_2 + 2) == 3) {
-    uVar2 = exif_tag_entry_get_u16(param_2,0);
-    uVar3 = exif_tag_entry_get_u16(param_2,1);
-    uVar4 = exif_tag_entry_get_u16(param_2,2);
-    uVar5 = exif_tag_entry_get_u16(param_2,3);
+    uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
+    uVar3 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
+    uVar4 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),2);
+    uVar5 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),3);
     uVar1 = (uint)uVar5;
     uVar10 = (uint)uVar4;
     uVar11 = (uint)uVar2;
@@ -1183,7 +1183,7 @@ void exif_mn_parse_lens_type(ExifMakerNoteVisitor *self,int param_2)
   uint32_t uVar3;
   int iVar4;
   
-  uVar1 = exif_tag_entry_get_u8(param_2,0);
+  uVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
   uVar3 = 0;
   switch(uVar1) {
   case 0:
@@ -1217,8 +1217,8 @@ void exif_mn_parse_lens_type(ExifMakerNoteVisitor *self,int param_2)
   }
   *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x74) = uVar3;
   iVar4 = (int)(uintptr_t)self->photo_info;
-  uVar1 = exif_tag_entry_get_u8(param_2,2);
-  uVar2 = exif_tag_entry_get_u8(param_2,1);
+  uVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
+  uVar2 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
   *(uint *)(iVar4 + 0x78) = (uint)CONCAT11(uVar1,uVar2);
   return;
 }
@@ -1244,7 +1244,7 @@ void exif_mn_parse_exposure_mode(ExifMakerNoteVisitor *self,int param_2)
   ushort uVar3;
   uint32_t uVar4;
   
-  uVar2 = exif_tag_entry_get_u16(param_2,0);
+  uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   uVar4 = 0;
   if (uVar2 == 8) {
     uVar4 = 9;
@@ -1305,7 +1305,7 @@ void exif_mn_parse_exposure_mode(ExifMakerNoteVisitor *self,int param_2)
   }
   *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x84) = uVar4;
   if (*(int *)(param_2 + 4) == 2) {
-    uVar2 = exif_tag_entry_get_u16(param_2,1);
+    uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
     iVar1 = (int)(uint)uVar2 >> 8;
     uVar4 = 0;
     if (iVar1 == 1) {
@@ -1324,7 +1324,7 @@ void exif_mn_parse_exposure_mode(ExifMakerNoteVisitor *self,int param_2)
       uVar4 = 6;
     }
     *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x88) = uVar4;
-    uVar2 = exif_tag_entry_get_u16(param_2,1);
+    uVar2 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
     uVar3 = uVar2 & 0xff;
     uVar4 = 0;
     if ((uVar2 & 0xff) == 0) {
@@ -1355,7 +1355,7 @@ void exif_mn_parse_tag_004d(ExifMakerNoteVisitor *self,void *param_2)
   int iVar2;
   
   iVar2 = (int)(uintptr_t)self->photo_info;
-  uVar1 = exif_tag_entry_get_u32(param_2,0);
+  uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_2),0);
   *(uint32_t *)(iVar2 + 0x98) = uVar1;
   *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x9c) = 0x100;
   return;
@@ -1379,7 +1379,7 @@ void exif_mn_parse_image_tone(ExifMakerNoteVisitor *self,int param_2)
   short sVar1;
   uint32_t uVar2;
   
-  sVar1 = exif_tag_entry_get_u16(param_2,0);
+  sVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   uVar2 = 0;
   if (sVar1 == 0) {
     uVar2 = 1;
@@ -1400,7 +1400,7 @@ void exif_mn_parse_tag_0050(ExifMakerNoteVisitor *self,int param_2)
 {
   ushort uVar1;
   
-  uVar1 = exif_tag_entry_get_u16(param_2,0);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   if (uVar1 != 0) {
     *(uint *)((int)(uintptr_t)self->photo_info + 0x28) = (uVar1 ^ 0xffff) - 0x3039;
   }
@@ -1427,10 +1427,10 @@ void exif_mn_parse_tag_0222(ExifMakerNoteVisitor *self,int param_2)
   int iVar2;
   
   iVar2 = (int)(uintptr_t)self->photo_info;
-  cVar1 = exif_tag_entry_get_u8(param_2,0x10);
+  cVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0x10);
   *(int *)(iVar2 + 0x20) = (int)cVar1;
   iVar2 = (int)(uintptr_t)self->photo_info;
-  cVar1 = exif_tag_entry_get_u8(param_2,0x11);
+  cVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0x11);
   *(int *)(iVar2 + 0x24) = (int)cVar1;
   return;
 }

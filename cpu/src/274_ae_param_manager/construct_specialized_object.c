@@ -25,6 +25,6 @@ uint construct_specialized_object(uint32_t param_1,int param_2)
     uVar2 = 0xff;
     uVar3 = 3;
   }
-  uVar1 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar2,uVar3,1,0);
+  uVar1 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar2,uVar3,1,0);
   return (uint)uVar1;
 }

@@ -58,6 +58,6 @@ uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
     puVar3 = (uint32_t *)frame_.auStack_14;
   }
   *puVar3 = 0;
-  uVar1 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar1,7,iVar2,*puVar3);
+  uVar1 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar1,7,iVar2,*puVar3);
   return uVar1;
 }

@@ -20,10 +20,10 @@ void dispatch_by_two_byte_field(uint32_t param_1,void *param_2,uint *param_3)
 
 {
   if (*(short *)((int)param_2 + 2) == 4) {
-    exif_tag_entry_set_u32((int)param_2,0,*param_3);
+    exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)((int)param_2),0,*param_3);
   }
   else if (*(short *)((int)param_2 + 2) == 3) {
-    exif_tag_entry_set_u16((int)param_2,0,(short)*param_3);
+    exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,(short)*param_3);
   }
   return;
 }

@@ -18,6 +18,6 @@
 void call_helper_with_offset_0x6c(int param_1,int param_2)
 
 {
-  exif_tag_entry_set_bytes(param_2,*(void **)(param_1 + 0x6c),0x26);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),*(void **)(param_1 + 0x6c),0x26);
   return;
 }

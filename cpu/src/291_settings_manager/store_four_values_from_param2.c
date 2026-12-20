@@ -24,16 +24,16 @@ void store_four_values_from_param2(int param_1,int param_2)
   int iVar2;
   
   iVar2 = *(int *)(param_1 + 0x14);
-  uVar1 = exif_tag_entry_get_u16(param_2,0);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),0);
   *(uint16_t *)(iVar2 + 0x4dc) = uVar1;
   iVar2 = *(int *)(param_1 + 0x14);
-  uVar1 = exif_tag_entry_get_u16(param_2,1);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),1);
   *(uint16_t *)(iVar2 + 0x4de) = uVar1;
   iVar2 = *(int *)(param_1 + 0x14);
-  uVar1 = exif_tag_entry_get_u16(param_2,2);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),2);
   *(uint16_t *)(iVar2 + 0x4e0) = uVar1;
   iVar2 = *(int *)(param_1 + 0x14);
-  uVar1 = exif_tag_entry_get_u16(param_2,3);
+  uVar1 = exif_tag_entry_get_u16((ExifTagEntry *)(uintptr_t)(param_2),3);
   *(uint16_t *)(iVar2 + 0x4e2) = uVar1;
   return;
 }

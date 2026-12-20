@@ -37,6 +37,6 @@ void query_and_report_state(int param_1,int param_2)
   else {
     uVar2 = 4;
   }
-  exif_tag_entry_set_u16(param_2,0,uVar2);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
 }

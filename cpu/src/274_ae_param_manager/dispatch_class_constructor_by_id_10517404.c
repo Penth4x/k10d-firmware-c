@@ -48,6 +48,6 @@ uint dispatch_class_constructor_by_id_10517404(uint32_t param_1,int param_2)
     uVar5 = 1;
     uVar3 = 0;
   }
-  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar4,uVar5,uVar3,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar4,uVar5,uVar3,0);
   return (uint)uVar2;
 }
