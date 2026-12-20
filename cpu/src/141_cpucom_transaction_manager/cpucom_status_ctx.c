@@ -28,7 +28,7 @@ CpucomStatusCtx *cpucom_status_ctx_new(CpucomStatusCtx *self)
   if ((self != NULL) ||
       (self = (CpucomStatusCtx *)heap_alloc((void *)sizeof(CpucomStatusCtx)), self != NULL)) {
     int i;
-    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 0, 5);
+    cpucom_ch_base_new((uint32_t *)(void *)self, 0, 5);
     self->vtable = 0x105a7994u/*ROM*/;
     *(uint32_t *)(void *)self->reply_ctx = 0x105a7a24u/*ROM*/;
     self->dirty_flag = 1;
@@ -56,7 +56,7 @@ void cpucom_status_ctx_delete(CpucomStatusCtx *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7994u/*ROM*/;
     *(uint32_t *)(void *)self->reply_ctx = 0x105a7a24u/*ROM*/;
-    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -71,7 +71,7 @@ void cpucom_status_ctx_delete(CpucomStatusCtx *self, uint flags)
  *   companion-chip interface.
  * summary:
  *   The function takes an object pointer, invokes virtual slot 2 of its base class
- *   cls_105a7bf0 via init_object_with_buffer, then calls cpucom_register_cmd with the
+ *   cls_105a7bf0 via cpucom_ch_base_init, then calls cpucom_ch_base_register_cmd with the
  *   object and a byte from bRam105a78c2. This appears to be a virtual method (slot 2) of
  *   cls_105a7994 that sets up a command registration on the SPI-like companion channel at
  *   0x5c004040. The specific command byte value is read from a RAM location, so the exact
@@ -79,8 +79,8 @@ void cpucom_status_ctx_delete(CpucomStatusCtx *self, uint flags)
  * @end */
 void cpucom_status_ctx_register_cmd(CpucomStatusCtx *self)
 {
-  init_object_with_buffer(self);
-  cpucom_register_cmd(self, (uint)bRam105a78c2);
+  cpucom_ch_base_init(self);
+  cpucom_ch_base_register_cmd(self, (uint)bRam105a78c2);
 }
 
 /* @k10d cpucom_status_ctx_set_field @ 0x104642ae
@@ -115,8 +115,8 @@ void cpucom_status_ctx_set_field(CpucomStatusCtx *self, int field_idx, uint val)
  * summary:
  *   The function dispatches to a virtual method (slot 11) of the object in param_1 to
  *   retrieve a value. It handles three cases: param_2 == 0x18 reads four consecutive fields
- *   (indices 0-3) and passes them to pack_four_byte_word; param_2 == 0x19 reads field 4 and
- *   passes it to pack_four_byte_word with other arguments zeroed; otherwise it uses a
+ *   (indices 0-3) and passes them to cpucom_ch_base_pack_u32_bytes; param_2 == 0x19 reads field 4 and
+ *   passes it to cpucom_ch_base_pack_u32_bytes with other arguments zeroed; otherwise it uses a
  *   lookup table at 0x105a78c4 to determine the field index and shift amount, reads the
  *   field, and returns the shifted value directly. The role of the specific data being read
  *   is not determinable from the pseudocode alone.
@@ -133,11 +133,11 @@ uint cpucom_status_ctx_get_field(CpucomStatusCtx *self, int field_idx)
     b1 = (int)vt[11].fn((uint8_t *)self + vt[11].adj, 2, 0xff);
     b2 = (int)vt[11].fn((uint8_t *)self + vt[11].adj, 1, 0xff);
     b3 = (uint8_t)vt[11].fn((uint8_t *)self + vt[11].adj, 0, 0xff);
-    return pack_four_byte_word(self, b0, b1, b2, b3);
+    return cpucom_ch_base_pack_u32_bytes(self, b0, b1, b2, b3);
   }
   if (field_idx == 0x19) {
     b3 = (uint8_t)vt[11].fn((uint8_t *)self + vt[11].adj, 4, 0xff);
-    return pack_four_byte_word(self, 0, 0, 0, b3);
+    return cpucom_ch_base_pack_u32_bytes(self, 0, 0, 0, b3);
   }
   {
     int desc = field_idx * 8;
@@ -155,16 +155,16 @@ uint cpucom_status_ctx_get_field(CpucomStatusCtx *self, int field_idx)
  * purpose:
  *   Calls two helpers on an object and stores a byte at offset 0x60.
  * summary:
- *   The function takes an object pointer and a byte value. It calls free_cpucom_context
+ *   The function takes an object pointer and a byte value. It calls cpucom_ch_base_lock_tx
  *   with the object, writes the byte to offset 0x60 of the object, and then calls
- *   free_cpucom_context_ref with the object. The specific roles of the helpers and the
+ *   cpucom_ch_base_unlock_tx with the object. The specific roles of the helpers and the
  *   object are unknown.
  * @end */
 void cpucom_status_ctx_set_dirty(CpucomStatusCtx *self, uint8_t dirty)
 {
-  free_cpucom_context(self);
+  cpucom_ch_base_lock_tx(self);
   self->dirty_flag = dirty;
-  free_cpucom_context_ref(self);
+  cpucom_ch_base_unlock_tx(self);
 }
 
 /* @k10d cpucom_status_read_buf @ 0x10464472
@@ -228,13 +228,13 @@ void cpucom_status_update_masked_byte(CpucomStatusCtx *self, int offset, byte va
 {
   uint8_t *buf_ptr;
 
-  free_cpucom_context(self);
+  cpucom_ch_base_lock_tx(self);
   buf_ptr = self->buf_ptr;
   if (buf_ptr != NULL) {
     buf_ptr[offset] = (buf_ptr[offset] & (byte)(mask ^ 0xff)) | (val & mask);
     self->dirty_flag = 1;
   }
-  free_cpucom_context_ref(self);
+  cpucom_ch_base_unlock_tx(self);
 }
 
 /* @k10d cpucom_status_write_buf @ 0x104646f4
@@ -247,7 +247,7 @@ void cpucom_status_write_buf(CpucomStatusCtx *self, int src_buf, int len)
   const uint8_t *src;
   uint j;
 
-  free_cpucom_context(self);
+  cpucom_ch_base_lock_tx(self);
   buf_ptr = self->buf_ptr;
   if (buf_ptr != NULL) {
     src = (const uint8_t *)src_buf;
@@ -256,7 +256,7 @@ void cpucom_status_write_buf(CpucomStatusCtx *self, int src_buf, int len)
     }
     self->dirty_flag = 1;
   }
-  free_cpucom_context_ref(self);
+  cpucom_ch_base_unlock_tx(self);
 }
 
 /* @k10d cpucom_ctx_resubmit @ 0x10465cc2
@@ -275,20 +275,20 @@ int cpucom_ctx_resubmit(CpucomStatusCtx *self, void *reply_ctx)
   if (acquired) {
     tx_msg = self->tx_msg;
     cpucom_msg_set_cmd(tx_msg, DAT_105a78c0/*ROM*/);
-    cpucom_resp_set_insize(tx_msg, (uint)DAT_105a78c1/*ROM*/);
+    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a78c1/*ROM*/);
     tx_buf = (uint8_t *)cpucom_get_tx_buf(self);
     if (tx_buf != NULL) {
-      free_cpucom_context(self);
+      cpucom_ch_base_lock_tx(self);
       for (j = 0; j < DAT_105a78c1/*ROM*/; j++) {
         self->shadow_buf[j] = tx_buf[j];
       }
       self->dirty_flag = 0;
-      free_cpucom_context_ref(self);
+      cpucom_ch_base_unlock_tx(self);
     }
-    set_ptr_if_field_is_null(tx_msg, self->shadow_buf);
-    set_object_field_at_offset_0x14(tx_msg, reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x1090001);
-    ret = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    cpucom_msg_set_data_ptr(tx_msg, self->shadow_buf);
+    cpucom_msg_set_reply_ctx(tx_msg, reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x1090001);
+    ret = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     if (ret == 0) {
       self->dirty_flag = 1;
     }

@@ -4224,29 +4224,29 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_batt_channel_register_cmds
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_batt_signal_tx_done
 	.DATA.L	0x00000000
@@ -4281,31 +4281,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_status_channel_register_cmds
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_status_dispatch_cmd_letter
 	.DATA.L	0x00000000
@@ -4469,29 +4469,29 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_ctrl_register_cmds
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_signal_event_bit0
 	.DATA.L	0x00000000
@@ -4506,29 +4506,29 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_svc_register_cmds
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_svc_signal_event_bit0
 	.DATA.L	0x00000000
@@ -4541,31 +4541,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_cam_register_cmds
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_cam_dispatch_reply
 	.SECTION	VT_105a776c, CONST, LOCATE=0x105a776c
@@ -4576,31 +4576,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	_override_parent_slot2
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.SECTION	VT_105a7818, CONST, LOCATE=0x105a7818
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -4609,31 +4609,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_cmd03_channel_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.SECTION	VT_105a7994, CONST, LOCATE=0x105a7994
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -4642,31 +4642,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_status_ctx_register_cmd
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_status_update_masked_byte
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_status_write_buf
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_ctx_mark_reply_done
 	.DATA.L	0x00000000
@@ -4679,31 +4679,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_register_cmd_slot
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_disp_dispatch_cmd_0x07
 	.DATA.L	0x00000000
@@ -4716,64 +4716,64 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_fwinfo_channel_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.SECTION	VT_105a7bf0, CONST, LOCATE=0x105a7bf0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_buffer
+	.DATA.L	_cpucom_ch_base_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10464dcc
+	.DATA.L	_cpucom_ch_base_stub_true
 	.DATA.L	0x00000000
-	.DATA.L	_release_transaction_context
+	.DATA.L	_cpucom_ch_base_release_tx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.DATA.L	0x00000000
-	.DATA.L	_copy_object_buffer_to_destination
+	.DATA.L	_cpucom_ch_base_rx_copy_out
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_buffer_with_lock
+	.DATA.L	_cpucom_ch_base_rx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_test_bit_in_buffer
+	.DATA.L	_cpucom_ch_base_rx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_update_status_bit_field
+	.DATA.L	_cpucom_ch_base_tx_write_bits
 	.DATA.L	0x00000000
-	.DATA.L	_copy_bytes_to_object_offset
+	.DATA.L	_cpucom_ch_base_tx_copy_in
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_from_context_buffer
+	.DATA.L	_cpucom_ch_base_tx_mask_byte
 	.DATA.L	0x00000000
-	.DATA.L	_check_transaction_flag_bit
+	.DATA.L	_cpucom_ch_base_tx_test_bits
 	.DATA.L	0x00000000
-	.DATA.L	_get_field_at_offset_0x10_10464f54
+	.DATA.L	_cpucom_ch_base_get_tx_buf
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_resp_handler_type1
+	.DATA.L	_cpucom_ch_base_on_rx_msg
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_104651e8
+	.DATA.L	_cpucom_ch_base_stub_zero_a
 	.SECTION	VT_105a7d14, CONST, LOCATE=0x105a7d14
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

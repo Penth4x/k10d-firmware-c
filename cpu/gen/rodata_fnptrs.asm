@@ -8456,7 +8456,7 @@
 	.SECTION	FP_105a5d50, CONST, LOCATE=0x105a5d50
 	.DATA.L	_cpucom_batt_channel_delete
 	.SECTION	FP_105a5d58, CONST, LOCATE=0x105a5d58
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a5d78, CONST, LOCATE=0x105a5d78
 	.DATA.L	_cpucom_batt_info_has_field
 	.SECTION	FP_105a5d80, CONST, LOCATE=0x105a5d80
@@ -8472,7 +8472,7 @@
 	.SECTION	FP_105a6ab0, CONST, LOCATE=0x105a6ab0
 	.DATA.L	_cpucom_status_channel_delete
 	.SECTION	FP_105a6ab8, CONST, LOCATE=0x105a6ab8
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a6ae0, CONST, LOCATE=0x105a6ae0
 	.DATA.L	_cpucom_ae_info_copy_out
 	.SECTION	FP_105a6ae8, CONST, LOCATE=0x105a6ae8
@@ -8762,59 +8762,59 @@
 	.SECTION	FP_105a72cc, CONST, LOCATE=0x105a72cc
 	.DATA.L	_cpucom_ctrl_channel_delete
 	.SECTION	FP_105a72d4, CONST, LOCATE=0x105a72d4
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a73ac, CONST, LOCATE=0x105a73ac
-	.DATA.L	_empty_stub_104651f0
+	.DATA.L	_cpucom_ch_base_noop_stub
 	.SECTION	FP_105a73bc, CONST, LOCATE=0x105a73bc
 	.DATA.L	_cpucom_svc_channel_delete
 	.SECTION	FP_105a73c4, CONST, LOCATE=0x105a73c4
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a76cc, CONST, LOCATE=0x105a76cc
 	.DATA.L	_cpucom_cam_noop_stub
 	.SECTION	FP_105a76dc, CONST, LOCATE=0x105a76dc
 	.DATA.L	_cpucom_cam_channel_delete
 	.SECTION	FP_105a76e4, CONST, LOCATE=0x105a76e4
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a77f0, CONST, LOCATE=0x105a77f0
-	.DATA.L	_return_0_stub_104651ec
+	.DATA.L	_cpucom_ch_base_stub_zero_b
 	.SECTION	FP_105a77f8, CONST, LOCATE=0x105a77f8
-	.DATA.L	_empty_stub_104651f0
+	.DATA.L	_cpucom_ch_base_noop_stub
 	.SECTION	FP_105a7808, CONST, LOCATE=0x105a7808
 	.DATA.L	_cpucom_cmd02_channel_delete
 	.SECTION	FP_105a7810, CONST, LOCATE=0x105a7810
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a789c, CONST, LOCATE=0x105a789c
-	.DATA.L	_return_0_stub_104651ec
+	.DATA.L	_cpucom_ch_base_stub_zero_b
 	.SECTION	FP_105a78a4, CONST, LOCATE=0x105a78a4
-	.DATA.L	_empty_stub_104651f0
+	.DATA.L	_cpucom_ch_base_noop_stub
 	.SECTION	FP_105a78b4, CONST, LOCATE=0x105a78b4
 	.DATA.L	_cpucom_cmd03_channel_delete
 	.SECTION	FP_105a78bc, CONST, LOCATE=0x105a78bc
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a7a30, CONST, LOCATE=0x105a7a30
 	.DATA.L	_cpucom_status_ctx_delete
 	.SECTION	FP_105a7a38, CONST, LOCATE=0x105a7a38
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a7b38, CONST, LOCATE=0x105a7b38
 	.DATA.L	_cpucom_disp_channel_delete
 	.SECTION	FP_105a7b40, CONST, LOCATE=0x105a7b40
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a7bcc, CONST, LOCATE=0x105a7bcc
-	.DATA.L	_return_0_stub_104651ec
+	.DATA.L	_cpucom_ch_base_stub_zero_b
 	.SECTION	FP_105a7bd4, CONST, LOCATE=0x105a7bd4
-	.DATA.L	_empty_stub_104651f0
+	.DATA.L	_cpucom_ch_base_noop_stub
 	.SECTION	FP_105a7be4, CONST, LOCATE=0x105a7be4
 	.DATA.L	_cpucom_fwinfo_channel_delete
 	.SECTION	FP_105a7bec, CONST, LOCATE=0x105a7bec
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a7c74, CONST, LOCATE=0x105a7c74
-	.DATA.L	_return_0_stub_104651ec
+	.DATA.L	_cpucom_ch_base_stub_zero_b
 	.SECTION	FP_105a7c7c, CONST, LOCATE=0x105a7c7c
-	.DATA.L	_empty_stub_104651f0
+	.DATA.L	_cpucom_ch_base_noop_stub
 	.SECTION	FP_105a7c8c, CONST, LOCATE=0x105a7c8c
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105a7c94, CONST, LOCATE=0x105a7c94
-	.DATA.L	_invoke_virtual_slot_15_10464df4
+	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a7d38, CONST, LOCATE=0x105a7d38
 	.DATA.L	_empty_stub_1046570a
 	.SECTION	FP_105a7d40, CONST, LOCATE=0x105a7d40

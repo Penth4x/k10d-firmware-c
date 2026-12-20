@@ -19,7 +19,7 @@ CpucomCameraChannel *cpucom_cam_channel_new(CpucomCameraChannel *self)
 {
   if ((self != NULL) ||
       (self = (CpucomCameraChannel *)heap_alloc((void *)sizeof(CpucomCameraChannel)), self != NULL)) {
-    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 0x100, 0x100);
+    cpucom_ch_base_new((uint32_t *)(void *)self, 0x100, 0x100);
     self->vtable = 0x105a7640u/*ROM*/;
     self->reply_vtable = 0x105a76d0u/*ROM*/;
   }
@@ -40,7 +40,7 @@ void cpucom_cam_channel_delete(CpucomCameraChannel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7640u/*ROM*/;
     self->reply_vtable = 0x105a76d0u/*ROM*/;
-    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -54,9 +54,9 @@ void cpucom_cam_channel_delete(CpucomCameraChannel *self, uint flags)
 void cpucom_cam_register_cmds(CpucomCameraChannel *self)
 {
   int i;
-  init_object_with_buffer(self);
+  cpucom_ch_base_init(self);
   for (i = 0; i < 79; i++) {
-    cpucom_register_cmd(self, (uint)*(byte *)(i * 2 + 0x105a7466/*ROM*/));
+    cpucom_ch_base_register_cmd(self, (uint)*(byte *)(i * 2 + 0x105a7466/*ROM*/));
   }
 }
 
@@ -1395,7 +1395,7 @@ int cpucom_cam_cmd_0xc2(CpucomCameraChannel *self,int arg1)
  * summary:
  *   Invokes cpucom_cam_send_cmd with param_1, param_1+1, length 0x3d, a null
  *   pointer, and a 2-byte stack buffer. If that call returns non-zero, it calls
- *   pack_two_byte_value_10465228 with param_1 and the two stack bytes, storing the
+ *   cpucom_ch_base_pack_u16 with param_1 and the two stack bytes, storing the
  *   resulting ushort into *param_2. Returns the status from the first helper. The specific
  *   subsystem is not identifiable from the pseudocode alone.
  * @end */
@@ -1407,7 +1407,7 @@ int cpucom_cam_cmd_0xc3(CpucomCameraChannel *self,ushort *arg1)
   
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x3d,(void *)0x0,(int)&auStack_a[0]);
   if (ret != 0) {
-    packed = pack_two_byte_value_10465228(self,(ushort)auStack_a[1],(ushort)auStack_a[0]);
+    packed = cpucom_ch_base_pack_u16(self,(ushort)auStack_a[1],(ushort)auStack_a[0]);
     *arg1 = packed;
   }
   return ret;
@@ -1567,7 +1567,7 @@ int cpucom_cam_cmd_0xc9(CpucomCameraChannel *self,uint32_t arg1,int arg2)
  * summary:
  *   The function calls cpucom_cam_send_cmd with a buffer size of 0x44 and
  *   pointers to local stack variables. If the call succeeds, it calls
- *   pack_two_byte_value_10465228 with the two bytes read from the stack and stores the
+ *   cpucom_ch_base_pack_u16 with the two bytes read from the stack and stores the
  *   resulting ushort in *param_3. The specific device or subsystem is not identifiable from
  *   the provided pseudocode and unknown callees.
  * @end */
@@ -1585,7 +1585,7 @@ int cpucom_cam_cmd_0xca(CpucomCameraChannel *self,uint32_t arg1,ushort *arg2)
   frame_.uStack_4 = arg1;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x44,(char *)((int)&frame_.uStack_4 + 3),(int)&frame_.auStack_e[0]);
   if (ret != 0) {
-    packed = pack_two_byte_value_10465228(self,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
+    packed = cpucom_ch_base_pack_u16(self,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
     *arg2 = packed;
   }
   return ret;
@@ -1600,7 +1600,7 @@ int cpucom_cam_cmd_0xca(CpucomCameraChannel *self,uint32_t arg1,ushort *arg2)
  * summary:
  *   The function calls cpucom_cam_send_cmd with a command code of 0x45 and a
  *   boolean flag derived from param_2. If the query succeeds, it calls
- *   pack_two_byte_value_10465228 to process two bytes (auStack_e[1] and auStack_e[0]) and stores
+ *   cpucom_ch_base_pack_u16 to process two bytes (auStack_e[1] and auStack_e[0]) and stores
  *   the resulting ushort in *param_3. The specific device or subsystem is not identifiable
  *   from the provided pseudocode and unknown callees.
  * @end */
@@ -1618,7 +1618,7 @@ int cpucom_cam_cmd_0xcb(CpucomCameraChannel *self,int arg1,ushort *arg2)
   frame_.uStack_9 = arg1 != 0;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x45,&frame_.uStack_9,(int)&frame_.auStack_e[0]);
   if (ret != 0) {
-    packed = pack_two_byte_value_10465228(self,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
+    packed = cpucom_ch_base_pack_u16(self,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
     *arg2 = packed;
   }
   return ret;
@@ -1870,9 +1870,9 @@ uint32_t cpucom_cam_noop_stub(uint32_t arg)
  * summary:
  *   The function checks a precondition via set_pointer_and_clear_flag. If true, it selects
  *   a command byte from a table using param_3, sends it via cpucom_msg_set_cmd and
- *   cpucom_resp_set_insize, and performs several setup calls (set_ptr_if_field_is_null,
- *   set_object_field_at_offset_0x14, write_word_at_offset_16). It then waits for a result
- *   via get_registered_reply_code and handles the outcome with twai_flg_obj and a
+ *   cpucom_msg_set_data_len, and performs several setup calls (cpucom_msg_set_data_ptr,
+ *   cpucom_msg_set_reply_ctx, cpucom_msg_set_event_id). It then waits for a result
+ *   via cpucom_ch_base_submit_msg and handles the outcome with twai_flg_obj and a
  *   conditional virtual call. The specific device and command semantics are not
  *   identifiable from the provided context.
  * @end */
@@ -1884,12 +1884,12 @@ int cpucom_cam_send_cmd(CpucomCameraChannel *self, void *reply_ctx, int cmd_idx,
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_bytes(self, tx_data, (int)DAT_105a73c9[tbl_off]);
     cpucom_msg_set_cmd(tx_msg, *(uint8_t *)(tbl_off + 0x105a73c8/*ROM*/));
-    cpucom_resp_set_insize(tx_msg, (uint)DAT_105a73c9[tbl_off]);
-    set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-    set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x1060000);
+    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a73c9[tbl_off]);
+    cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x1060000);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
       if (rx_buf != 0) {

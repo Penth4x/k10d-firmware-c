@@ -8,7 +8,7 @@
  *   Extracts a pointer from offset 0x20 of the input structure and passes it to
  *   test_flag_set_if_active. The result of that call is returned as a boolean. Given the
  *   module context (cpucom_spi_driver) and the neighbor
- *   'allocate_cpucom_transaction_context', this likely validates a transaction context
+ *   'cpucom_ch_base_new', this likely validates a transaction context
  *   object before use.
  * @end */
 #include "frv_intrinsics.h"

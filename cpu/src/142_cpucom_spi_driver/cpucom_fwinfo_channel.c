@@ -17,7 +17,7 @@ CpucomFwInfoChannel *cpucom_fwinfo_channel_new(CpucomFwInfoChannel *self)
 {
   if ((self != NULL) ||
       (self = (CpucomFwInfoChannel *)heap_alloc((void *)sizeof(CpucomFwInfoChannel)), self != NULL)) {
-    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 0, 5);
+    cpucom_ch_base_new((uint32_t *)(void *)self, 0, 5);
     self->vtable = 0x105a7b48u/*ROM*/;
     self->reply_vtable = 0x105a7bd8u/*ROM*/;
   }
@@ -38,7 +38,7 @@ void cpucom_fwinfo_channel_delete(CpucomFwInfoChannel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7b48u/*ROM*/;
     self->reply_vtable = 0x105a7bd8u/*ROM*/;
-    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -52,7 +52,7 @@ void cpucom_fwinfo_channel_delete(CpucomFwInfoChannel *self, uint flags)
  *   Fills a 5-byte virtual buffer with values read from a local context object.
  * summary:
  *   This function is virtual slot 2 of class cls_105a7b48. It calls the base class virtual
- *   slot 2 (init_object_with_buffer) and initializes a local context (uStack_9). It
+ *   slot 2 (cpucom_ch_base_init) and initializes a local context (uStack_9). It
  *   retrieves a virtual buffer pointer via a virtual call on param_1 (slot 10) and
  *   populates it with 5 bytes derived from calls to return_global_word_104592ce,
  *   return_global_word_104592d8, get_ram_byte_at_10000068, and get_ram_byte_at_10000069.
@@ -67,7 +67,7 @@ uint32_t cpucom_fwinfo_channel_init(CpucomFwInfoChannel *self)
   uint8_t ver_lo;
   uint8_t tmp_obj;
 
-  init_object_with_buffer(self);
+  cpucom_ch_base_init(self);
   heap_alloc_one_byte_1045926e((int)&tmp_obj);
   tx_buf = (uint8_t *)cpucom_get_tx_buf(self);
   word = return_global_word_104592ce();
@@ -112,7 +112,7 @@ uint32_t cpucom_fwinfo_get_byte1(CpucomFwInfoChannel *self)
  * summary:
  *   The function calls cpucom_fwinfo_get_byte1 with the input pointer, then
  *   cpucom_fwinfo_get_byte0 to obtain a 16-bit value, and finally
- *   pack_two_byte_value_10465228 passing the pointer, an extra output value, and the 16-bit
+ *   cpucom_ch_base_pack_u16 passing the pointer, an extra output value, and the 16-bit
  *   result. The return value of the third call is returned to the caller. The specific
  *   subsystem or protocol is not determinable from the pseudocode alone.
  * @end */
@@ -120,7 +120,7 @@ uint cpucom_fwinfo_get_word0(CpucomFwInfoChannel *self)
 {
   ushort lo = (ushort)cpucom_fwinfo_get_byte1(self);
   short hi = (short)cpucom_fwinfo_get_byte0(self);
-  return (uint)pack_two_byte_value_10465228(self, lo, hi);
+  return (uint)cpucom_ch_base_pack_u16(self, lo, hi);
 }
 
 /* @k10d cpucom_fwinfo_get_byte2 @ 0x10464c10
@@ -152,8 +152,8 @@ uint32_t cpucom_fwinfo_get_byte3(CpucomFwInfoChannel *self)
  * summary:
  *   The function takes a single pointer argument and invokes
  *   cpucom_fwinfo_get_byte3, then cpucom_fwinfo_get_byte2, and finally
- *   pack_two_byte_value_10465228. The return value of cpucom_fwinfo_get_byte2 is
- *   cast to a short and passed as the third argument to pack_two_byte_value_10465228. The
+ *   cpucom_ch_base_pack_u16. The return value of cpucom_fwinfo_get_byte2 is
+ *   cast to a short and passed as the third argument to cpucom_ch_base_pack_u16. The
  *   specific roles of these callees are not verified, so the operation is described
  *   mechanically as a three-step sequence.
  * @end */
@@ -161,7 +161,7 @@ uint cpucom_fwinfo_get_word1(CpucomFwInfoChannel *self)
 {
   ushort lo = (ushort)cpucom_fwinfo_get_byte3(self);
   short hi = (short)cpucom_fwinfo_get_byte2(self);
-  return (uint)pack_two_byte_value_10465228(self, lo, hi);
+  return (uint)cpucom_ch_base_pack_u16(self, lo, hi);
 }
 
 /* @k10d cpucom_fwinfo_get_u32_0 @ 0x10464c6e
@@ -173,7 +173,7 @@ uint cpucom_fwinfo_get_word1(CpucomFwInfoChannel *self)
  * summary:
  *   The function takes a context pointer (param_1) and calls
  *   cpucom_fwinfo_get_word1, then cpucom_fwinfo_get_word0, and finally
- *   pack_two_word_value_10465232, passing the return value of the second call as an
+ *   cpucom_ch_base_pack_u32_words, passing the return value of the second call as an
  *   argument to the third. It returns the result of the final call. The specific subsystem
  *   role is not determinable from the pseudocode alone, as the callees lack verified names.
  * @end */
@@ -181,7 +181,7 @@ uint cpucom_fwinfo_get_u32_0(CpucomFwInfoChannel *self)
 {
   uint lo = cpucom_fwinfo_get_word1(self);
   int hi = (int)cpucom_fwinfo_get_word0(self);
-  return pack_two_word_value_10465232(self, lo, hi);
+  return cpucom_ch_base_pack_u32_words(self, lo, hi);
 }
 
 /* @k10d cpucom_fwinfo_get_hi3_byte4 @ 0x10464c90
@@ -222,11 +222,11 @@ uint32_t cpucom_fwinfo_channel_send(CpucomFwInfoChannel *self, void *reply_ctx)
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd(tx_msg, uRam105a7b44);
-    cpucom_resp_set_insize(tx_msg, (uint)bRam105a7b45);
-    set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-    set_object_field_at_offset_0x14(tx_msg, reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x10b0001);
-    ret = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    cpucom_msg_set_data_len(tx_msg, (uint)bRam105a7b45);
+    cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+    cpucom_msg_set_reply_ctx(tx_msg, reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x10b0001);
+    ret = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     delete_signal_semaphore(self->lock_obj);
   }
   return ret;

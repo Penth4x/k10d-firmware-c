@@ -17,7 +17,7 @@ CpucomCmd02Channel *cpucom_cmd02_channel_new(CpucomCmd02Channel *self)
 {
   if ((self != NULL) ||
       (self = (CpucomCmd02Channel *)heap_alloc((void *)sizeof(CpucomCmd02Channel)), self != NULL)) {
-    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 0, 2);
+    cpucom_ch_base_new((uint32_t *)(void *)self, 0, 2);
     self->vtable = 0x105a776cu/*ROM*/;
     self->reply_vtable = 0x105a77fcu/*ROM*/;
     self->shadow_buf[0] = 0;
@@ -40,7 +40,7 @@ void cpucom_cmd02_channel_delete(CpucomCmd02Channel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a776cu/*ROM*/;
     self->reply_vtable = 0x105a77fcu/*ROM*/;
-    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -56,10 +56,10 @@ void cpucom_cmd02_channel_delete(CpucomCmd02Channel *self, uint flags)
  * summary:
  *   The function first calls set_pointer_and_clear_flag to validate or prepare the context.
  *   If successful, it sets a command via cpucom_msg_set_cmd, initiates a transfer with
- *   cpucom_resp_set_insize, and copies data from a virtual object method result into a
- *   local buffer. It then sends the buffer and parameters using set_ptr_if_field_is_null,
- *   set_object_field_at_offset_0x14, and write_word_at_offset_16, finally calling
- *   get_registered_reply_code and delete_signal_semaphore to finalize the operation.
+ *   cpucom_msg_set_data_len, and copies data from a virtual object method result into a
+ *   local buffer. It then sends the buffer and parameters using cpucom_msg_set_data_ptr,
+ *   cpucom_msg_set_reply_ctx, and cpucom_msg_set_event_id, finally calling
+ *   cpucom_ch_base_submit_msg and delete_signal_semaphore to finalize the operation.
  * @end */
 uint32_t cpucom_cmd02_channel_send(CpucomCmd02Channel *self, void *reply_ctx)
 {
@@ -69,17 +69,17 @@ uint32_t cpucom_cmd02_channel_send(CpucomCmd02Channel *self, void *reply_ctx)
     const uint8_t *tx_buf;
     uint count;
     cpucom_msg_set_cmd(tx_msg, DAT_105a76e8/*ROM*/);
-    cpucom_resp_set_insize(tx_msg, (uint)DAT_105a76e9/*ROM*/);
+    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a76e9/*ROM*/);
     tx_buf = (const uint8_t *)cpucom_get_tx_buf(self);
     count = (uint)DAT_105a76e9/*ROM*/;
     while (count != 0) {
       count--;
       self->shadow_buf[count] = tx_buf[count];
     }
-    set_ptr_if_field_is_null(tx_msg, self->shadow_buf);
-    set_object_field_at_offset_0x14(tx_msg, reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x1070001);
-    ret = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    cpucom_msg_set_data_ptr(tx_msg, self->shadow_buf);
+    cpucom_msg_set_reply_ctx(tx_msg, reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x1070001);
+    ret = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     delete_signal_semaphore(self->lock_obj);
   }
   return ret;

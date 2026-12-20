@@ -7,7 +7,7 @@
  * summary:
  *   Calls cpucom_spi_xfer using pointers stored in the transaction context (param_1). If
  *   the transfer fails (non-zero return), it invokes error handling routines
- *   (cpucom_resp_get_byte0, get_cpucom_msg_data_ptr_104655b6,
+ *   (cpucom_msg_get_cmd, cpucom_msg_get_data_len,
  *   invoke_virtual_slot_3_on_member_10466604). On success or failure, it retrieves a
  *   handler object and calls a virtual method (slot 2) with the response data and status
  *   flag. Finally, it updates the context state and calls release_context_fields.
@@ -53,20 +53,20 @@ void cpucom_poll_driver(void *param_1,uint8_t *param_2)
     /* Stock 0x1046654a..0x1046658c: 20-byte event record at r14-20 with byte fields
      * stored via stb at +0x04 (r14-16) and +0x0c (r14-8) for mode_ctrl_on_event 0x10001. */
     evt.status = *(uint32_t *)((int)param_1 + 0x130);
-    evt.out_cmd = cpucom_resp_get_byte0(param_2);
-    evt.out_size = get_cpucom_msg_data_ptr_104655b6(param_2);
-    evt.in_cmd = cpucom_resp_get_byte0((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28)));
-    evt.in_size = get_cpucom_msg_data_ptr_104655b6(*(void **)((int)param_1 + 0x28));
+    evt.out_cmd = cpucom_msg_get_cmd(param_2);
+    evt.out_size = cpucom_msg_get_data_len(param_2);
+    evt.in_cmd = cpucom_msg_get_cmd((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28)));
+    evt.in_size = cpucom_msg_get_data_len(*(void **)((int)param_1 + 0x28));
     invoke_virtual_slot_3_on_member_10466604(param_1, 0x10001, (uint32_t)&evt);
   }
-  piVar3 = (int *)read_struct_field_at_offset_0x14(param_2);
+  piVar3 = (int *)cpucom_msg_get_reply_ctx(param_2);
   iVar2 = *piVar3;
   sVar1 = *(short *)(iVar2 + 0x10);
-  uVar4 = get_field_at_offset_0x10_104655ce(param_2);
+  uVar4 = cpucom_msg_get_event_id(param_2);
   (((vtbl_entry*)(iVar2))[2].fn)((int)piVar3 + (int)sVar1,uVar4,bVar5);
-  release_object_and_free_heap(param_2,3);
+  cpucom_msg_delete(param_2,3);
   if (!bVar5) {
-    cpucom_response_dispatcher(*(void **)((int)param_1 + 0x13c),*(uint8_t **)((int)param_1 + 0x28));
+    cpucom_registry_dispatch_rx(*(void **)((int)param_1 + 0x13c),*(uint8_t **)((int)param_1 + 0x28));
   }
   release_context_fields(*(void **)((int)param_1 + 0x24));
   return;

@@ -41,7 +41,7 @@ CpucomIrq15Task *cpucom_irq15_task_new(CpucomIrq15Task *self)
     self->status_ctx = NULL;
     self->irq_drv = NULL;
     self->transport = NULL;
-    cpucom_request_clone((char *)self->idle_req, 0);
+    cpucom_msg_new((char *)self->idle_req, 0);
   }
   return self;
 }
@@ -58,7 +58,7 @@ void cpucom_irq15_task_delete(CpucomIrq15Task *self, uint flags)
     self->observer_vtable = 0x105a7f08u;
     self->task_vtable = 0x105a7f28u;
     self->irq_listener_vtable = 0x105a7f40u;
-    release_object_and_free_heap(self->idle_req, 2);
+    cpucom_msg_delete(self->idle_req, 2);
     cls_105a2af8_delete(self->wake_flg, 2);
     cls_1059e408_delete((cls_1059e408 *)(void *)self->irq_listener, 0);
     cls_105a2c1c_delete(self->task_obj, 0);
@@ -83,9 +83,9 @@ uint32_t cpucom_irq15_task_init(CpucomIrq15Task *self)
   alloc_pool_and_init_task((cls_105a2c1c *)self->task_obj, 7, 0x800, 4);
   msg = (void *)self->idle_req;
   cpucom_msg_set_cmd(msg, 0);
-  cpucom_resp_set_insize(msg, 0);
-  set_object_field_at_offset_0x14(msg, (char *)&self->cb_vtable);
-  write_word_at_offset_16(msg, 0);
+  cpucom_msg_set_data_len(msg, 0);
+  cpucom_msg_set_reply_ctx(msg, (char *)&self->cb_vtable);
+  cpucom_msg_set_event_id(msg, 0);
   return 1;
 }
 

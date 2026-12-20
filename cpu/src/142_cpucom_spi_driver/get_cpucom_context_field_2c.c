@@ -9,7 +9,7 @@
  *   param_1. It is called by cpucom_spi_xfer and other functions in the cpucom_spi_driver
  *   module, suggesting it retrieves a specific member (likely a pointer, status, or data
  *   buffer reference) from the transaction context allocated by
- *   allocate_cpucom_transaction_context. No side effects or complex logic are present.
+ *   cpucom_ch_base_new. No side effects or complex logic are present.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

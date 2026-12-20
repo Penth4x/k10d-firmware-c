@@ -4,7 +4,7 @@
  * purpose:
  *   Creates a copy of a CPUCOM message object and sends it to a mailbox.
  * summary:
- *   The function allocates a new message object using cpucom_request_clone, copies the
+ *   The function allocates a new message object using cpucom_msg_new, copies the
  *   command, size, and data payload from the source object (param_2) to the new object, and
  *   then sends the new object to the mailbox specified by param_1 via mbx_send_message. It
  *   acts as a clone-and-dispatch operation for CPUCOM transactions.
@@ -25,13 +25,13 @@ uint32_t cpucom_repost_request(void *param_1,uint8_t *param_2)
   int iVar7;
   void *pvVar8;
   
-  iVar3 = get_cpucom_msg_data_ptr_104655b6(param_2);
-  pvVar4 = (void *)cpucom_request_clone(0,iVar3);
-  uVar5 = cpucom_resp_get_byte0(param_2);
+  iVar3 = cpucom_msg_get_data_len(param_2);
+  pvVar4 = (void *)cpucom_msg_new(0,iVar3);
+  uVar5 = cpucom_msg_get_cmd(param_2);
   cpucom_msg_set_cmd(pvVar4,uVar5);
-  cpucom_resp_set_insize(pvVar4,iVar3);
-  iVar6 = get_cpucom_msg_data_ptr_104655aa(pvVar4);
-  iVar7 = get_cpucom_msg_data_ptr_104655aa(param_2);
+  cpucom_msg_set_data_len(pvVar4,iVar3);
+  iVar6 = cpucom_msg_get_data_ptr(pvVar4);
+  iVar7 = cpucom_msg_get_data_ptr(param_2);
   iVar1 = 0;
   if (iVar3 != 0) {
     iVar3 = iVar3 + -3;
@@ -50,9 +50,9 @@ uint32_t cpucom_repost_request(void *param_1,uint8_t *param_2)
       iVar1 = iVar1 + 1;
     }
   }
-  pvVar8 = (void *)read_struct_field_at_offset_0x14(param_2);
-  set_object_field_at_offset_0x14(pvVar4,pvVar8);
-  uVar5 = get_field_at_offset_0x10_104655ce(param_2);
-  write_word_at_offset_16(pvVar4,uVar5);
+  pvVar8 = (void *)cpucom_msg_get_reply_ctx(param_2);
+  cpucom_msg_set_reply_ctx(pvVar4,pvVar8);
+  uVar5 = cpucom_msg_get_event_id(param_2);
+  cpucom_msg_set_event_id(pvVar4,uVar5);
   return (uint32_t)mbx_send_message((uint32_t *)((int)param_1 + 0x18),pvVar4,2);
 }

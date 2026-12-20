@@ -17,7 +17,7 @@ CpucomSvcChannel *cpucom_svc_channel_new(CpucomSvcChannel *self)
 {
   if (self != NULL || (self = (CpucomSvcChannel *)heap_alloc((void *)0x48), self != NULL)) {
     /* Allocate CPUCOM transaction context (0x100 bytes each for tx/rx) */
-    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 0x100, 0x100);
+    cpucom_ch_base_new((uint32_t *)(void *)self, 0x100, 0x100);
     /* Store vtable pointers: 0x105a7320 (vtable), 0x105a73b0 (secondary vtable) */
     self->vtable = 0x105a7320u;
     self->reply_vtable = 0x105a73b0u;
@@ -41,7 +41,7 @@ void cpucom_svc_channel_delete(CpucomSvcChannel *self, uint flags)
     self->vtable = 0x105a7320u;
     self->reply_vtable = 0x105a73b0u;
     /* Destroy base class (cls_105a7bf0) */
-    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
     if ((flags & 1) != 0) {
       heap_free(self);
     }
@@ -61,10 +61,10 @@ void cpucom_svc_register_cmds(CpucomSvcChannel *self)
 {
   int i;
   
-  init_object_with_buffer(self);
+  cpucom_ch_base_init(self);
   /* Register all 9 CPUCOM service commands (0x60..0x68) from ROM table 0x105a730e */
   for (i = 0; i < 9; i++) {
-    cpucom_register_cmd(self, (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
+    cpucom_ch_base_register_cmd(self, (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
   }
   return;
 }
@@ -108,13 +108,13 @@ int cpucom_svc_read_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, int
         cpucom_msg_set_bytes(self, hdr, 6);
         void *tx_msg = self->tx_msg;
         cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[0]/*ROM*/);
-        cpucom_resp_set_insize(tx_msg, (uint)DAT_105a72fd[0]/*ROM*/);
-        set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-        set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-        write_word_at_offset_16(tx_msg, 0x1050001);
+        cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a72fd[0]/*ROM*/);
+        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+        cpucom_msg_set_event_id(tx_msg, 0x1050001);
         
         eventflag_clr_flg(self->event_flg, 3);
-        ok = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+        ok = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
         if (ok == 0) break;
         twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
         
@@ -182,13 +182,13 @@ int cpucom_svc_write_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, in
         /* Keep exact 16-bit ROM load width uRam105a72fe for check_access_widths_gate.py */
         void *tx_msg = self->tx_msg;
         cpucom_msg_set_cmd(tx_msg, uRam105a72fe);
-        cpucom_resp_set_insize(tx_msg, chunk_len + 6);
-        set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-        set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-        write_word_at_offset_16(tx_msg, 0x1050002);
+        cpucom_msg_set_data_len(tx_msg, chunk_len + 6);
+        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+        cpucom_msg_set_event_id(tx_msg, 0x1050002);
         
         eventflag_clr_flg(self->event_flg, 3);
-        ok = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+        ok = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
         if (ok == 0) break;
         twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
         
@@ -244,13 +244,13 @@ int cpucom_svc_read_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint *
         cpucom_msg_set_bytes(self, hdr, 4);
         void *tx_msg = self->tx_msg;
         cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[cmd_idx * 2]);
-        cpucom_resp_set_insize(tx_msg, (uint)(byte)DAT_105a72fd[cmd_idx * 2]);
-        set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-        set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-        write_word_at_offset_16(tx_msg, 0x1050003);
+        cpucom_msg_set_data_len(tx_msg, (uint)(byte)DAT_105a72fd[cmd_idx * 2]);
+        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+        cpucom_msg_set_event_id(tx_msg, 0x1050003);
         
         eventflag_clr_flg(self->event_flg, 3);
-        ok = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+        ok = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
         if (ok == 0) break;
         twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
         
@@ -311,12 +311,12 @@ int cpucom_svc_write_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint 
         tbl_idx = (is_lens != 0) ? 8 : 3;
         tx_msg = self->tx_msg;
         cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[tbl_idx * 2]);
-        cpucom_resp_set_insize(tx_msg, chunk_len + 4u);
-        set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-        set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-        write_word_at_offset_16(tx_msg, 0x1050004);
+        cpucom_msg_set_data_len(tx_msg, chunk_len + 4u);
+        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+        cpucom_msg_set_event_id(tx_msg, 0x1050004);
         eventflag_clr_flg(self->event_flg, 3);
-        ok = (int)get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+        ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
         if (ok == 0) {
           break;
         }
@@ -339,9 +339,9 @@ int cpucom_svc_write_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint 
  * summary:
  *   The function first checks a condition using set_pointer_and_clear_flag. If true, it
  *   configures the CPUCOM message command using cpucom_msg_set_cmd and then issues a series
- *   of writes (cpucom_resp_set_insize, set_ptr_if_field_is_null,
- *   set_object_field_at_offset_0x14, write_word_at_offset_16) to the object at
- *   param_1+0x18. It updates a flag at param_1+0x34, calls get_registered_reply_code, and
+ *   of writes (cpucom_msg_set_data_len, cpucom_msg_set_data_ptr,
+ *   cpucom_msg_set_reply_ctx, cpucom_msg_set_event_id) to the object at
+ *   param_1+0x18. It updates a flag at param_1+0x34, calls cpucom_ch_base_submit_msg, and
  *   handles a timeout flag if the result is non-zero. Finally, it calls
  *   invoke_listener_slot_two to finalize the operation.
  * @end */
@@ -351,12 +351,12 @@ int cpucom_svc_cmd_0x64(CpucomSvcChannel *self, void *reply_ctx)
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd(tx_msg, DAT_105a7304/*ROM*/);
-    cpucom_resp_set_insize(tx_msg, (uint)DAT_105a7305/*ROM*/);
-    set_ptr_if_field_is_null(tx_msg, (void *)0x0);
-    set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x01050005);
+    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a7305/*ROM*/);
+    cpucom_msg_set_data_ptr(tx_msg, (void *)0x0);
+    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x01050005);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
@@ -376,7 +376,7 @@ int cpucom_svc_cmd_0x64(CpucomSvcChannel *self, void *reply_ctx)
  *   mutex or semaphore) associated with param_1+0x1c. If successful, it invokes
  *   cpucom_msg_set_cmd and a sequence of FUN_104655xx functions to transmit specific
  *   command values (DAT_105a7306, DAT_105a7307, 0x0, param_1+4, 0x1050006) to the companion
- *   chip. It then calls get_registered_reply_code to process the result or wait for a
+ *   chip. It then calls cpucom_ch_base_submit_msg to process the result or wait for a
  *   response, and finally releases the resource via invoke_listener_slot_two. The specific
  *   camera subsystem (e.g., lens, flash, sensor) is not identifiable from the generic
  *   command values and unknown callees.
@@ -387,12 +387,12 @@ int cpucom_svc_cmd_0x65(CpucomSvcChannel *self, void *reply_ctx)
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd(tx_msg, DAT_105a7306/*ROM*/);
-    cpucom_resp_set_insize(tx_msg, (uint)DAT_105a7307/*ROM*/);
-    set_ptr_if_field_is_null(tx_msg, (void *)0x0);
-    set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x01050006);
+    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a7307/*ROM*/);
+    cpucom_msg_set_data_ptr(tx_msg, (void *)0x0);
+    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x01050006);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
@@ -411,12 +411,12 @@ int cpucom_svc_cmd_0x66(CpucomSvcChannel *self, void *reply_ctx)
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd(tx_msg, DAT_105a7308/*ROM*/);
-    cpucom_resp_set_insize(tx_msg, (uint)DAT_105a7309/*ROM*/);
-    set_ptr_if_field_is_null(tx_msg, (void *)0x0);
-    set_object_field_at_offset_0x14(tx_msg, self->reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x01050007);
+    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a7309/*ROM*/);
+    cpucom_msg_set_data_ptr(tx_msg, (void *)0x0);
+    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x01050007);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }

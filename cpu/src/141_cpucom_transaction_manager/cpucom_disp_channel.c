@@ -28,7 +28,7 @@ CpucomDispChannel *cpucom_disp_channel_new(CpucomDispChannel *self)
   int slot;
 
   if (self != NULL || (self = (CpucomDispChannel *)heap_alloc((void *)sizeof(CpucomDispChannel)), self != NULL)) {
-    allocate_cpucom_transaction_context((uint32_t *)(void *)self, 1, 0x3d);
+    cpucom_ch_base_new((uint32_t *)(void *)self, 1, 0x3d);
     self->vtable = 0x105a7a9cu;
     self->sub_vtable = 0x105a7b2cu;
     for (slot = 0; slot < 4; slot++) {
@@ -47,7 +47,7 @@ void cpucom_disp_channel_delete(CpucomDispChannel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7a9cu;
     self->sub_vtable = 0x105a7b2cu;
-    cls_105a7bf0_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
     if ((flags & 1) != 0) {
       heap_free(self);
     }
@@ -60,8 +60,8 @@ void cpucom_disp_channel_delete(CpucomDispChannel *self, uint flags)
  * @end */
 void cpucom_register_cmd_slot(CpucomDispChannel *self)
 {
-  init_object_with_buffer(self);
-  cpucom_register_cmd(self, (uint)bRam105a7a44);
+  cpucom_ch_base_init(self);
+  cpucom_ch_base_register_cmd(self, (uint)bRam105a7a44);
 }
 
 /* @k10d cpucom_disp_send_cmd_0x05 @ 0x104647fe
@@ -185,11 +185,11 @@ uint32_t cpucom_send_transaction(CpucomDispChannel *self, int reply_ctx, int tab
     } else {
       cpucom_msg_set_bytes(self, payload, (int)len);
     }
-    cpucom_resp_set_insize(tx_msg, len);
-    set_ptr_if_field_is_null(tx_msg, cpucom_get_tx_buf(self));
-    set_object_field_at_offset_0x14(tx_msg, (void *)reply_ctx);
-    write_word_at_offset_16(tx_msg, 0x10a0001);
-    ret = get_registered_reply_code((int *)(void *)self, (uint32_t)tx_msg);
+    cpucom_msg_set_data_len(tx_msg, len);
+    cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
+    cpucom_msg_set_reply_ctx(tx_msg, (void *)reply_ctx);
+    cpucom_msg_set_event_id(tx_msg, 0x10a0001);
+    ret = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
     delete_signal_semaphore(self->lock_obj);
   }
   return ret;

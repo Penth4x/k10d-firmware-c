@@ -14,6 +14,6 @@ uint read_two_virtual_values_and_combine(int *param_1)
   
   uVar1 = (((vtbl_entry*)(*param_1))[11].fn)((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,1,0xff);
   sVar2 = (((vtbl_entry*)(*param_1))[11].fn)((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,0,0xff);
-  uVar1 = pack_two_byte_value_10465228(param_1,uVar1,sVar2);
+  uVar1 = cpucom_ch_base_pack_u16(param_1,uVar1,sVar2);
   return (uint)uVar1;
 }
