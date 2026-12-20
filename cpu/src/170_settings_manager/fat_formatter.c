@@ -21,34 +21,34 @@
  * summary:
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105aaf18; returns param_1
  * @end */
-cls_105aaf18 * fat_formatter_new(cls_105aaf18 *param_1)
+FatFormatter * fat_formatter_new(FatFormatter *self)
 
 {
   uint32_t uVar1;
   
-  if ((param_1 != (cls_105aaf18 *)0x0) ||
-     (param_1 = (cls_105aaf18 *)heap_alloc((void *)0x34), param_1 != (cls_105aaf18 *)0x0)) {
-    param_1->field_0x30 = 0x105aaf18/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    param_1->field_0x10 = 0;
-    param_1->field_0x12 = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x18 = 0;
-    param_1->field_0x1c = 0;
-    param_1->field_0x1d = 0;
-    param_1->field_0x1e = 0;
-    param_1->field_0x20 = 0;
-    param_1->field_0x22 = 0;
-    param_1->field_0x24 = 0;
-    param_1->field_0x28 = 0;
-    param_1->field_0x2c = 0;
+  if ((self != NULL) ||
+     (self = (FatFormatter *)heap_alloc((void *)sizeof(FatFormatter)), self != NULL)) {
+    self->vtable = 0x105aaf18/*ROM*/;
+    self->request = NULL;
+    self->device = NULL;
+    self->codec = 0;
+    self->reserved_0c = 0;
+    self->sec_per_trk = 0;
+    self->num_heads = 0;
+    self->hidden_sec = 0;
+    self->total_sec = 0;
+    self->sec_per_clus = 0;
+    self->part_type = 0;
+    self->rsvd_sec_cnt = 0;
+    self->num_fats = 0;
+    self->root_ent_cnt = 0;
+    self->fatsz = 0;
+    self->fat_bits = 0;
+    self->total_steps = 0;
     uVar1 = fat_codec_get_instance();
-    param_1->field_0x8 = uVar1;
+    self->codec = uVar1;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d fat_formatter_delete @ 0x1047e708
@@ -63,11 +63,11 @@ cls_105aaf18 * fat_formatter_new(cls_105aaf18 *param_1)
  *   param_2 & 1 is non-zero. It is invoked by the deleting destructors of three derived
  *   classes (cls_105ab540, cls_105ab6a0, cls_105ab6c0) as part of their teardown sequence.
  * @end */
-void fat_formatter_delete(int param_1,uint param_2)
+void fat_formatter_delete(FatFormatter *self,uint param_2)
 
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 0x30) = 0x105aaf18/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != NULL) && (self->vtable = 0x105aaf18/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -86,7 +86,7 @@ void fat_formatter_delete(int param_1,uint param_2)
  *   pointer with the object and the allocated block as arguments. Finally, it releases the
  *   memory block and returns the result of the last table function call.
  * @end */
-int fat_formatter_format(uint32_t *param_1,uint32_t *param_2)
+int fat_formatter_format(FatFormatter *self,uint32_t *param_2)
 
 {
   code *pcVar1;
@@ -96,18 +96,18 @@ int fat_formatter_format(uint32_t *param_1,uint32_t *param_2)
   int iVar5;
   vtbl_entry *psVar6;
   
-  *param_1 = (uint32_t)(param_2);
-  param_1[1] = *param_2;
+  self->request = (void *)param_2;
+  self->device = (void *)(uintptr_t)*param_2;
   iVar5 = 0;
   pvVar2 = (void *)get_system_heap();
   pvVar2 = (void *)mempool_get_block(pvVar2,(void *)0x200,2);
-  fat_formatter_reset_geometry(param_1);
-  iVar3 = (((vtbl_entry*)(param_1[0xc]))[2].fn)
-                    ((int)((vtbl_entry*)(param_1[0xc]))[2].adj + (int)param_1,param_2);
-  if ((iVar3 != 0) && (fat_formatter_compute_total_steps(param_1), sRam105aaee6 != 0)) {
+  fat_formatter_reset_geometry(self);
+  iVar3 = (((vtbl_entry*)(self->vtable))[2].fn)
+                    ((int)((vtbl_entry*)(self->vtable))[2].adj + (int)(uintptr_t)self,param_2);
+  if ((iVar3 != 0) && (fat_formatter_compute_total_steps(self), sRam105aaee6 != 0)) {
     iVar3 = 0;
     do {
-      iVar5 = (int)*(short *)(iVar3 + 0x105aaee4/*ROM*/) + (int)param_1;
+      iVar5 = (int)*(short *)(iVar3 + 0x105aaee4/*ROM*/) + (int)(uintptr_t)self;
       pcVar1 = *(code **)(iVar3 + 0x105aaee8/*ROM*/);
       if (-1 < *(short *)(iVar3 + 0x105aaee6/*ROM*/)) {
         psVar6 = (vtbl_entry *)(*(int *)((short)(intptr_t)pcVar1 + iVar5) + *(short *)(iVar3 + 0x105aaee6/*ROM*/) * 8);
@@ -127,7 +127,7 @@ int fat_formatter_format(uint32_t *param_1,uint32_t *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-bool fat_formatter_zero_sectors(cls_105ab6c0 *param_1,int param_2,uint param_3)
+bool fat_formatter_zero_sectors(FatFormatter *self,int param_2,uint param_3)
 
 {
   void *pvVar1;
@@ -143,7 +143,7 @@ bool fat_formatter_zero_sectors(cls_105ab6c0 *param_1,int param_2,uint param_3)
     if (param_3 < 0x41) {
       uVar4 = param_3;
     }
-    iVar2 = fat_formatter_write_sectors((int *)param_1,param_2,uVar4,(uint32_t)pvVar1);
+    iVar2 = fat_formatter_write_sectors(self,param_2,uVar4,(uint32_t)pvVar1);
     if (iVar2 == 0) break;
     param_2 = param_2 + uVar4;
   }
@@ -165,15 +165,15 @@ bool fat_formatter_zero_sectors(cls_105ab6c0 *param_1,int param_2,uint param_3)
  *   virtual call is returned to the caller. The specific subsystem is not identifiable from
  *   the pseudocode alone.
  * @end */
-uint32_t fat_formatter_write_sectors(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+uint32_t fat_formatter_write_sectors(FatFormatter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1[1] + 4);
-  uVar1 = (((vtbl_entry*)(iVar2))[6].fn)(param_1[1] + (int)((vtbl_entry*)(iVar2))[6].adj,param_2,param_3,param_4);
-  fat_formatter_progress_step(param_1,param_3);
+  iVar2 = *(int *)((int)(uintptr_t)self->device + 4);
+  uVar1 = (((vtbl_entry*)(iVar2))[6].fn)((int)(uintptr_t)self->device + (int)((vtbl_entry*)(iVar2))[6].adj,param_2,param_3,param_4);
+  fat_formatter_progress_step(self,param_3);
   return uVar1;
 }
 
@@ -181,22 +181,22 @@ uint32_t fat_formatter_write_sectors(int *param_1,uint32_t param_2,uint32_t para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_formatter_reset_geometry(void *param_1)
+void fat_formatter_reset_geometry(FatFormatter *self)
 
 {
-  *(uint32_t *)((int)param_1 + 0xc) = 0;
-  *(uint16_t *)((int)param_1 + 0x10) = 0;
-  *(uint16_t *)((int)param_1 + 0x12) = 0;
-  *(uint32_t *)((int)param_1 + 0x14) = 0;
-  *(uint32_t *)((int)param_1 + 0x18) = 0;
-  *(uint8_t *)((int)param_1 + 0x1c) = 0;
-  *(uint8_t *)((int)param_1 + 0x1d) = 0;
-  *(uint16_t *)((int)param_1 + 0x1e) = 0;
-  *(uint8_t *)((int)param_1 + 0x20) = 0;
-  *(uint16_t *)((int)param_1 + 0x22) = 0;
-  *(uint32_t *)((int)param_1 + 0x24) = 0;
-  *(uint16_t *)((int)param_1 + 0x28) = 0;
-  *(uint32_t *)((int)param_1 + 0x2c) = 0;
+  self->reserved_0c = 0;
+  self->sec_per_trk = 0;
+  self->num_heads = 0;
+  self->hidden_sec = 0;
+  self->total_sec = 0;
+  self->sec_per_clus = 0;
+  self->part_type = 0;
+  self->rsvd_sec_cnt = 0;
+  self->num_fats = 0;
+  self->root_ent_cnt = 0;
+  self->fatsz = 0;
+  self->fat_bits = 0;
+  self->total_steps = 0;
   return;
 }
 
@@ -215,7 +215,7 @@ void fat_formatter_reset_geometry(void *param_1)
  *   calls fat_formatter_write_sectors and returns its result, while cleaning up the
  *   local structures.
  * @end */
-uint32_t fat_formatter_write_mbr(cls_105aaebc *param_1,uint32_t param_2)
+uint32_t fat_formatter_write_mbr(FatFormatter *self,uint32_t param_2)
 
 {
   ushort uVar1;
@@ -239,11 +239,11 @@ uint32_t fat_formatter_write_mbr(cls_105aaebc *param_1,uint32_t param_2)
   _cfg_1c.uStack_1c = param_2;
   mbr_sector_set_boot_code((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), 0);
   mbr_part_new((MbrPart *)(uintptr_t)(_cfg_1c.auStack_18));
-  uVar2 = param_1->field_0x1d;
-  uVar1 = param_1->field_0x12.w;
-  iVar4 = param_1->field_0x14;
-  iVar3 = param_1->field_0x18;
-  puVar6_h[1] = param_1->field_0x10.w;
+  uVar2 = self->part_type;
+  uVar1 = self->num_heads;
+  iVar4 = self->hidden_sec;
+  iVar3 = self->total_sec;
+  puVar6_h[1] = self->sec_per_trk;
   ((int *)puVar6_w)[1] = iVar4;
   ((int *)puVar6_w)[2] = iVar3;
   mbr_part_init((MbrPart *)(uintptr_t)(_cfg_1c.auStack_18), 1, uVar2, (uint)uVar1, puVar6_h[1], ((int *)puVar6_w)[1], ((int *)puVar6_w)[2]);
@@ -252,7 +252,7 @@ uint32_t fat_formatter_write_mbr(cls_105aaebc *param_1,uint32_t param_2)
   mbr_sector_set_partition((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (uint)(2), (int)(0));
   mbr_sector_set_partition((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (uint)(3), (int)(0));
   mbr_sector_set_signature((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c));
-  uVar5 = fat_formatter_write_sectors((int *)param_1,0,1,_cfg_1c.uStack_1c);
+  uVar5 = fat_formatter_write_sectors(self,0,1,_cfg_1c.uStack_1c);
   mbr_part_delete((MbrPart *)(uintptr_t)(_cfg_1c.auStack_18), 2);
   mbr_sector_delete((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), 2);
   return uVar5;
@@ -262,13 +262,13 @@ uint32_t fat_formatter_write_mbr(cls_105aaebc *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_formatter_write_boot_sector(cls_105aaebc *param_1, uint32_t param_2)
+void fat_formatter_write_boot_sector(FatFormatter *self, uint32_t param_2)
 {
-  if (param_1->field_0x28 == 0x20) {
-    fat_formatter_write_fat32_boot((int *)(uint32_t)param_1,(uint32_t)param_2);
+  if (self->fat_bits == 0x20) {
+    fat_formatter_write_fat32_boot(self,(uint32_t)param_2);
   }
   else {
-    fat_formatter_write_fat16_boot((int *)(uint32_t)param_1,(uint32_t)param_2);
+    fat_formatter_write_fat16_boot(self,(uint32_t)param_2);
   }
   return;
 }
@@ -287,7 +287,7 @@ void fat_formatter_write_boot_sector(cls_105aaebc *param_1, uint32_t param_2)
  *   param_1[5], deletes the temporary object, and returns the result of
  *   fat_formatter_write_sectors.
  * @end */
-uint32_t fat_formatter_write_fat16_boot(int *param_1,uint32_t param_2)
+uint32_t fat_formatter_write_fat16_boot(FatFormatter *self,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -296,17 +296,17 @@ uint32_t fat_formatter_write_fat16_boot(int *param_1,uint32_t param_2)
   fat16_bpb_new((Fat16Bpb *)(uintptr_t)(&cStack_10), (uint8_t *)(uintptr_t)(param_2));
   fat16_bpb_init_defaults((Fat16Bpb *)(uintptr_t)(&cStack_10));
   fat_bpb_set_bytes_per_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(0x200));
-  fat_bpb_set_sec_per_clus((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(*(uint8_t *)(param_1 + 7)));
-  fat_bpb_set_rsvd_sec_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x1e)));
-  fat_bpb_set_num_fats((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(*(uint8_t *)(param_1 + 8)));
-  fat_bpb_set_root_ent_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x22)));
-  fat_bpb_set_tot_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint)(param_1[6]));
-  fat_bpb_set_fatsz16((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(param_1[9] & 0xffff));
-  fat_bpb_set_sec_per_trk((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)(param_1 + 4)));
-  fat_bpb_set_num_heads((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x12)));
-  fat_bpb_set_hidden_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(param_1[5]));
-  fat16_bpb_set_fs_type((Fat16Bpb *)(uintptr_t)(&cStack_10), *(uint16_t *)(param_1 + 10));
-  uVar1 = fat_formatter_write_sectors(param_1,param_1[5],1,param_2);
+  fat_bpb_set_sec_per_clus((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(self->sec_per_clus));
+  fat_bpb_set_rsvd_sec_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->rsvd_sec_cnt));
+  fat_bpb_set_num_fats((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(self->num_fats));
+  fat_bpb_set_root_ent_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->root_ent_cnt));
+  fat_bpb_set_tot_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint)(self->total_sec));
+  fat_bpb_set_fatsz16((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->fatsz & 0xffff));
+  fat_bpb_set_sec_per_trk((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->sec_per_trk));
+  fat_bpb_set_num_heads((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->num_heads));
+  fat_bpb_set_hidden_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->hidden_sec));
+  fat16_bpb_set_fs_type((Fat16Bpb *)(uintptr_t)(&cStack_10), self->fat_bits);
+  uVar1 = fat_formatter_write_sectors(self,self->hidden_sec,1,param_2);
   fat16_bpb_delete((Fat16Bpb *)(uintptr_t)(&cStack_10), 2);
   return uVar1;
 }
@@ -324,7 +324,7 @@ uint32_t fat_formatter_write_fat16_boot(int *param_1,uint32_t param_2)
  *   fat_formatter_write_sectors twice to check specific entries (indices 5 and 11) in
  *   the source struct, returning 1 if both checks pass, and cleans up the temporary object.
  * @end */
-uint32_t fat_formatter_write_fat32_boot(int *param_1,uint32_t param_2)
+uint32_t fat_formatter_write_fat32_boot(FatFormatter *self,uint32_t param_2)
 
 {
   int iVar1;
@@ -334,18 +334,18 @@ uint32_t fat_formatter_write_fat32_boot(int *param_1,uint32_t param_2)
   fat32_bpb_new((Fat32Bpb *)(uintptr_t)(&cStack_10), (uint8_t *)(uintptr_t)(param_2));
   fat32_bpb_init_defaults((Fat32Bpb *)(uintptr_t)(&cStack_10));
   fat_bpb_set_bytes_per_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(0x200));
-  fat_bpb_set_sec_per_clus((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(*(uint8_t *)(param_1 + 7)));
-  fat_bpb_set_rsvd_sec_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x1e)));
-  fat_bpb_set_num_fats((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(*(uint8_t *)(param_1 + 8)));
-  fat_bpb_set_root_ent_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x22)));
-  fat_bpb_set_sec_per_trk((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)(param_1 + 4)));
-  fat_bpb_set_num_heads((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(*(uint16_t *)((int)param_1 + 0x12)));
-  fat_bpb_set_hidden_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(param_1[5]));
-  fat_bpb_set_tot_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint)(param_1[6]));
-  fat32_bpb_set_fatsz32((Fat32Bpb *)(uintptr_t)((int *)(&cStack_10)), (uint32_t)(param_1[9]));
-  iVar1 = fat_formatter_write_sectors(param_1,param_1[5],1,param_2);
+  fat_bpb_set_sec_per_clus((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(self->sec_per_clus));
+  fat_bpb_set_rsvd_sec_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->rsvd_sec_cnt));
+  fat_bpb_set_num_fats((FatBpb *)(uintptr_t)(&cStack_10), (uint8_t)(self->num_fats));
+  fat_bpb_set_root_ent_cnt((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->root_ent_cnt));
+  fat_bpb_set_sec_per_trk((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->sec_per_trk));
+  fat_bpb_set_num_heads((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->num_heads));
+  fat_bpb_set_hidden_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint32_t)(self->hidden_sec));
+  fat_bpb_set_tot_sec((FatBpb *)(uintptr_t)(&cStack_10), (uint)(self->total_sec));
+  fat32_bpb_set_fatsz32((Fat32Bpb *)(uintptr_t)((int *)(&cStack_10)), (uint32_t)(self->fatsz));
+  iVar1 = fat_formatter_write_sectors(self,self->hidden_sec,1,param_2);
   uVar2 = 0;
-  if ((iVar1 != 0) && (iVar1 = fat_formatter_write_sectors(param_1,param_1[5] + 6,1,param_2), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = fat_formatter_write_sectors(self,self->hidden_sec + 6,1,param_2), iVar1 != 0)) {
     uVar2 = 1;
   }
   fat32_bpb_delete((Fat32Bpb *)(uintptr_t)(&cStack_10), 2);
@@ -368,13 +368,13 @@ uint32_t fat_formatter_write_fat32_boot(int *param_1,uint32_t param_2)
 /* WARNING: Instruction at (ram,0x1047ebac) overlaps instruction at (ram,0x1047ebaa)
     */
 
-uint32_t fat_formatter_write_fsinfo(cls_105aaebc *param_1,uint8_t *param_2)
+uint32_t fat_formatter_write_fsinfo(FatFormatter *self,uint8_t *param_2)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  if (param_1->field_0x28 == 0x20) {
+  if (self->fat_bits == 0x20) {
     fill_byte_array(param_2,0,0x200);
     *param_2 = 0x52;
     param_2[1] = 0x52;
@@ -384,8 +384,8 @@ uint32_t fat_formatter_write_fsinfo(cls_105aaebc *param_1,uint8_t *param_2)
     param_2[0x1e5] = 0x72;
     param_2[0x1e6] = 0x41;
     param_2[0x1e7] = 0x61;
-    iVar1 = ((param_1->field_0x18 - param_1->field_0x1e.w) -
-            (uint)param_1->field_0x20 * param_1->field_0x24) / (uint)param_1->field_0x1c - 1;
+    iVar1 = ((self->total_sec - self->rsvd_sec_cnt) -
+            (uint)self->num_fats * self->fatsz) / (uint)self->sec_per_clus - 1;
     param_2[0x1e8] = (char)iVar1;
     param_2[0x1e9] = (char)((uint)iVar1 >> 8);
     param_2[0x1ea] = (char)((uint)iVar1 >> 0x10);
@@ -399,8 +399,8 @@ uint32_t fat_formatter_write_fsinfo(cls_105aaebc *param_1,uint8_t *param_2)
     param_2[0x1fe] = 0x55;
     param_2[0x1ff] = 0xaa;
     uVar2 = 0;
-    iVar1 = fat_formatter_write_sectors((int *)param_1,param_1->field_0x14 + 1,1,(uint32_t)param_2);
-    if ((iVar1 != 0) && (iVar1 = fat_formatter_write_sectors((int *)param_1,param_1->field_0x14 + 7,1,(uint32_t)param_2), iVar1 != 0)
+    iVar1 = fat_formatter_write_sectors(self,self->hidden_sec + 1,1,(uint32_t)param_2);
+    if ((iVar1 != 0) && (iVar1 = fat_formatter_write_sectors(self,self->hidden_sec + 7,1,(uint32_t)param_2), iVar1 != 0)
        ) {
       uVar2 = 1;
     }
@@ -426,7 +426,7 @@ uint32_t fat_formatter_write_fsinfo(cls_105aaebc *param_1,uint8_t *param_2)
  *   at vtable offset 0x18, the computed sum of the extracted fields, and the result from
  *   fat_formatter_root_dir_sectors.
  * @end */
-void fat_formatter_clear_root_dir(cls_105aaebc *param_1)
+void fat_formatter_clear_root_dir(FatFormatter *self)
 
 {
   ushort uVar1;
@@ -435,13 +435,13 @@ void fat_formatter_clear_root_dir(cls_105aaebc *param_1)
   int iVar4;
   int iVar5;
   
-  uVar1 = param_1->field_0x1e.w;
-  iVar4 = param_1->field_0x14;
-  bVar2 = param_1->field_0x20;
-  iVar5 = param_1->field_0x24;
-  uVar3 = fat_formatter_root_dir_sectors((int)param_1);
-  (((vtbl_entry*)(param_1->field_0x30))[3].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x30))[3].adj,
+  uVar1 = self->rsvd_sec_cnt;
+  iVar4 = self->hidden_sec;
+  bVar2 = self->num_fats;
+  iVar5 = self->fatsz;
+  uVar3 = fat_formatter_root_dir_sectors(self);
+  (((vtbl_entry*)(self->vtable))[3].fn)
+            ((int)(uintptr_t)self + (int)((vtbl_entry*)(self->vtable))[3].adj,
              iVar4 + (uint)uVar1 + iVar5 * (uint)bVar2,uVar3);
   return;
 }
@@ -460,7 +460,7 @@ void fat_formatter_clear_root_dir(cls_105aaebc *param_1)
  *   verification sequence using fat_formatter_write_sectors and a virtual method call on
  *   an object pointer at offset 0x30, returning 1 only if both verification steps succeed.
  * @end */
-uint32_t fat_formatter_write_fats(cls_105aaebc *param_1,uint8_t *param_2)
+uint32_t fat_formatter_write_fats(FatFormatter *self,uint8_t *param_2)
 
 {
   short sVar1;
@@ -471,9 +471,9 @@ uint32_t fat_formatter_write_fats(cls_105aaebc *param_1,uint8_t *param_2)
   int iVar6;
   
   fill_byte_array(param_2,0,0x200);
-  iVar4 = param_1->field_0x14 + param_1->field_0x1e.w;
-  iVar3 = param_1->field_0x24 + iVar4;
-  sVar1 = param_1->field_0x28;
+  iVar4 = self->hidden_sec + self->rsvd_sec_cnt;
+  iVar3 = self->fatsz + iVar4;
+  sVar1 = self->fat_bits;
   if (sVar1 == 0xc) {
     *param_2 = 0xf8;
     param_2[1] = 0xff;
@@ -506,16 +506,16 @@ uint32_t fat_formatter_write_fats(cls_105aaebc *param_1,uint8_t *param_2)
   }
   param_2[iVar6] = uVar2;
 LAB_1047eda4:
-  iVar6 = fat_formatter_write_sectors((int *)param_1,iVar4,1,(uint32_t)param_2);
+  iVar6 = fat_formatter_write_sectors(self,iVar4,1,(uint32_t)param_2);
   uVar5 = 0;
   if (iVar6 != 0) {
-    iVar4 = (((vtbl_entry*)(param_1->field_0x30))[3].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x30))[3].adj,
-                       iVar4 + 1,param_1->field_0x24 + -1);
-    if (((iVar4 != 0) && (iVar4 = fat_formatter_write_sectors((int *)param_1,iVar3,1,(uint32_t)param_2), iVar4 != 0)) &&
-       (iVar3 = (((vtbl_entry*)(param_1->field_0x30))[3].fn)
-                          ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x30))[3].adj,
-                           iVar3 + 1,param_1->field_0x24 + -1), iVar3 != 0)) {
+    iVar4 = (((vtbl_entry*)(self->vtable))[3].fn)
+                      ((int)(uintptr_t)self + (int)((vtbl_entry*)(self->vtable))[3].adj,
+                       iVar4 + 1,self->fatsz + -1);
+    if (((iVar4 != 0) && (iVar4 = fat_formatter_write_sectors(self,iVar3,1,(uint32_t)param_2), iVar4 != 0)) &&
+       (iVar3 = (((vtbl_entry*)(self->vtable))[3].fn)
+                          ((int)(uintptr_t)self + (int)((vtbl_entry*)(self->vtable))[3].adj,
+                           iVar3 + 1,self->fatsz + -1), iVar3 != 0)) {
       uVar5 = 1;
     }
   }
@@ -538,7 +538,7 @@ LAB_1047eda4:
  *   fat_formatter_progress_begin with param_1, likely to finalize or notify. No camera-
  *   specific subsystem is identifiable from the pseudocode or callee names.
  * @end */
-void fat_formatter_compute_total_steps(void *param_1)
+void fat_formatter_compute_total_steps(FatFormatter *self)
 
 {
   int iVar1;
@@ -548,12 +548,12 @@ void fat_formatter_compute_total_steps(void *param_1)
   int iVar4;
   
   iVar1 = fat_formatter_steps_mbr();
-  iVar2 = fat_formatter_steps_boot((int)param_1);
-  iVar3 = fat_formatter_steps_fsinfo((int)param_1);
-  bVar5 = fat_formatter_root_dir_sectors((int)param_1);
-  iVar4 = fat_formatter_steps_fats((int)param_1);
-  *(uint *)((int)param_1 + 0x2c) = iVar1 + iVar2 + iVar3 + (uint)bVar5 + iVar4;
-  fat_formatter_progress_begin(param_1);
+  iVar2 = fat_formatter_steps_boot(self);
+  iVar3 = fat_formatter_steps_fsinfo(self);
+  bVar5 = fat_formatter_root_dir_sectors(self);
+  iVar4 = fat_formatter_steps_fats(self);
+  self->total_steps = iVar1 + iVar2 + iVar3 + (uint)bVar5 + iVar4;
+  fat_formatter_progress_begin(self);
   return;
 }
 
@@ -571,13 +571,13 @@ uint32_t fat_formatter_steps_mbr(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t fat_formatter_steps_boot(int param_1)
+uint32_t fat_formatter_steps_boot(FatFormatter *self)
 
 {
   uint32_t uVar1;
   
   uVar1 = 2;
-  if (*(short *)(param_1 + 0x28) != 0x20) {
+  if (self->fat_bits != 0x20) {
     uVar1 = 1;
   }
   return uVar1;
@@ -593,13 +593,13 @@ uint32_t fat_formatter_steps_boot(int param_1)
  *   0x20. It returns 2 on a match and 0 on a mismatch. No other memory is accessed and no
  *   callees are invoked.
  * @end */
-uint32_t fat_formatter_steps_fsinfo(int param_1)
+uint32_t fat_formatter_steps_fsinfo(FatFormatter *self)
 
 {
   uint32_t uVar1;
   
   uVar1 = 2;
-  if (*(short *)(param_1 + 0x28) != 0x20) {
+  if (self->fat_bits != 0x20) {
     uVar1 = 0;
   }
   return uVar1;
@@ -609,13 +609,13 @@ uint32_t fat_formatter_steps_fsinfo(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t fat_formatter_root_dir_sectors(int param_1)
+uint8_t fat_formatter_root_dir_sectors(FatFormatter *self)
 
 {
   uint8_t uVar1;
   
-  if (*(short *)(param_1 + 0x28) == 0x20) {
-    uVar1 = *(uint8_t *)(param_1 + 0x1c);
+  if (self->fat_bits == 0x20) {
+    uVar1 = self->sec_per_clus;
   }
   else {
     uVar1 = 0x20;
@@ -633,25 +633,25 @@ uint8_t fat_formatter_root_dir_sectors(int param_1)
  *   effects, no MMIO. The caller is fat_formatter_compute_total_steps, whose role is not
  *   established, so the camera subsystem cannot be inferred.
  * @end */
-int fat_formatter_steps_fats(int param_1)
+int fat_formatter_steps_fats(FatFormatter *self)
 
 {
-  return *(int *)(param_1 + 0x24) << 1;
+  return self->fatsz << 1;
 }
 
 /* @k10d fat_formatter_progress_begin @ 0x1047ee84
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_formatter_progress_begin(int *param_1)
+void fat_formatter_progress_begin(FatFormatter *self)
 
 {
   int *piVar1;
   
-  piVar1 = *(int **)(*param_1 + 4);
+  piVar1 = *(int **)((int)(uintptr_t)self->request + 4);
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[2].fn)
-              ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x51000,param_1[0xb]);
+              ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x51000,self->total_steps);
   }
   return;
 }
@@ -667,12 +667,12 @@ void fat_formatter_progress_begin(int *param_1)
  *   from offset 0x10, passing 0x51001 and param_2 as arguments. No specific camera
  *   subsystem is identifiable from the code alone.
  * @end */
-void fat_formatter_progress_step(int *param_1,uint32_t param_2)
+void fat_formatter_progress_step(FatFormatter *self,uint32_t param_2)
 
 {
   int *piVar1;
   
-  piVar1 = *(int **)(*param_1 + 4);
+  piVar1 = *(int **)((int)(uintptr_t)self->request + 4);
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x51001,param_2);
   }

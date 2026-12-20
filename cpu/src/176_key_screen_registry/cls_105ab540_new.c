@@ -17,7 +17,7 @@ int cls_105ab540_new(cls_105ab540 *param_1)
 {
   if ((param_1 != (cls_105ab540 *)0x0) ||
      (param_1 = (cls_105ab540 *)heap_alloc((void *)0x34), param_1 != (cls_105ab540 *)0x0)) {
-    fat_formatter_new((cls_105aaf18 *)param_1);
+    fat_formatter_new((FatFormatter *)(uintptr_t)((cls_105aaf18 *)param_1));
     ((cls_105aaf18 *)param_1)->field_0x30 = 0x105ab540/*ROM*/;
   }
   return (int)(cls_105aaf18 *)param_1;
