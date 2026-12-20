@@ -6,7 +6,7 @@
  *   timeout (param_1[0xd] = 15000, 60000 for some messages), selects the message's item
  *   0x20c0000 + k through menu_item_register and makes it visible via its vtable slot 1.
  *   Stock calls it from t28 (dispatch_state_transition_1039ed80) when the camera finds no card;
- *   the screen is then drawn by t2 through request_ui_sync_and_set_flag / ui_request_dispatch.
+ *   the screen is then drawn by t2 through ui_screen_request_sync_set_active / ui_request_dispatch.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -84,9 +84,9 @@ void show_status_message(cls_1056ac8c *param_1,int param_2)
     default:
 code_r0x103b7de0:
     }
-    dispatch_event_to_object_10492252((cls_105b4254 *)puVar2,param_1);
-    request_ui_sync_and_set_flag((cls_105b4254 *)puVar2);
-    request_ui_sync_with_flag_10491f5c(puVar2,1);
+    ui_screen_dispatch_event((cls_105b4254 *)puVar2,param_1);
+    ui_screen_request_sync_set_active((cls_105b4254 *)puVar2);
+    ui_screen_request_sync_pair_b(puVar2,1);
     if (param_2 == 10) {
       iVar1 = *(int *)(param_1->field_0x2c);
       (((vtbl_entry*)(iVar1))[2].fn)

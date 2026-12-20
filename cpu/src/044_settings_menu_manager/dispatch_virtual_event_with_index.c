@@ -9,7 +9,7 @@
  *   object pointer at offset 0x2c with constant 0x1120065. Maps the input parameter
  *   (0x2020001-0x2020006) to an index (0-5) and stores the raw parameter at offset 0x30. If
  *   the mapped index is valid and a second flag at 0x42 is clear, increments a counter at
- *   0x44, sets the flag if the counter reaches 2, calls call_helper_on_fetched_pointer, and
+ *   0x44, sets the flag if the counter reaches 2, calls ui_screen_process_pair_array, and
  *   finally calls set_setting_based_on_flag_104f142e with the pointer at 0x28 and the
  *   mapped index.
  * @end */
@@ -61,7 +61,7 @@ LAB_103a0f7c:
     if ((param_1->field_0x42 == '\0') &&
        (iVar3 = param_1->field_0x44 + 1, param_1->field_0x44 = iVar3, iVar3 == 2)) {
       param_1->field_0x42 = 1;
-      call_helper_on_fetched_pointer();
+      ui_screen_process_pair_array();
     }
     set_setting_based_on_flag_104f142e(param_1->field_0x28,uVar2);
   }

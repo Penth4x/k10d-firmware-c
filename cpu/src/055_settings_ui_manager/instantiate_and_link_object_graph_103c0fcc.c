@@ -9,7 +9,7 @@
  *   to instantiate numerous objects. It then uses gui_item_add_sub_item
  *   and iterate_and_remove_list_entry to establish relationships between these objects,
  *   forming a hierarchical structure. Finally, it registers the root object via
- *   set_object_field_at_offset_0x10. The specific subsystem (UI, data model, etc.) is not
+ *   ui_screen_set_event_ctx. The specific subsystem (UI, data model, etc.) is not
  *   determinable from the pseudocode alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -225,6 +225,6 @@ void instantiate_and_link_object_graph_103c0fcc(cls_105950ac *param_1,uint32_t p
   graph_link_nextprev((GuiItem *)pvVar32,(int)pvVar31,0x10,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar32,(int)pvVar33,0xf,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar33,(int)pvVar32,0x10,pvVar34);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar37));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar37));
   return;
 }

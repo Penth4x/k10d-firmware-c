@@ -9,7 +9,7 @@
  *   and varying offsets/sizes to create numerous objects. It then links these objects using
  *   gui_item_add_sub_item and graph_link_nextprev, and registers them
  *   with a parent object via iterate_and_remove_list_entry. Finally, it calls
- *   set_object_field_at_offset_0x10 to attach the constructed structure to the class
+ *   ui_screen_set_event_ctx to attach the constructed structure to the class
  *   instance.
  * @end */
 #include "frv_intrinsics.h"
@@ -172,6 +172,6 @@ void build_linked_object_list_103e4a1e(cls_10597054 *param_1,uint32_t param_2,vo
   graph_link_nextprev((GuiItem *)pvVar34,(int)pvVar33,0x10,pvVar38);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar30,0xf,pvVar38);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar34,0x10,pvVar38);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar36));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar36));
   return;
 }

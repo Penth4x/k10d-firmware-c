@@ -10,7 +10,7 @@
  *   0x3050000 to 0x3050021, specifying offsets and sizes for each. It then links these
  *   objects using gui_decorator_set_wrapped and gui_item_add_sub_item,
  *   and registers them with the parent via iterate_and_remove_list_entry. Finally, it calls
- *   set_object_field_at_offset_0x10 to finalize the initialization. The pattern of creating
+ *   ui_screen_set_event_ctx to finalize the initialization. The pattern of creating
  *   multiple similar objects with sequential IDs and linking them suggests a generic object
  *   initialization routine.
  * @end */
@@ -141,6 +141,6 @@ void init_object_with_sub_entries(cls_10558b34 *param_1,uint32_t param_2,void *p
   iterate_and_remove_list_entry(pvVar1,pvVar28,pvVar2,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar27,(int)pvVar28,0xf,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar28,(int)pvVar27,0x10,pvVar30);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

@@ -14,7 +14,7 @@ int * dispatch_virtual_slot_15_103c72b2(int *param_1)
   piVar1 = (int *)(((vtbl_entry*)(param_1[4]))[15].fn)
                             ((int)((vtbl_entry*)(param_1[4]))[15].adj + (int)param_1);
   if (piVar1 != param_1) {
-    set_byte_at_offset_0x1c(*param_1,0);
+    ui_screen_set_active_byte(*param_1,0);
   }
   return piVar1;
 }

@@ -9,7 +9,7 @@
  *   to instantiate numerous objects. It then uses gui_item_add_sub_item
  *   and graph_link_nextprev to establish relationships between these objects, and
  *   iterate_and_remove_list_entry to configure their properties. Finally, it registers the
- *   root object (pvVar18) with the parent context via set_object_field_at_offset_0x10. The
+ *   root object (pvVar18) with the parent context via ui_screen_set_event_ctx. The
  *   specific subsystem is not identifiable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -178,6 +178,6 @@ void instantiate_and_link_object_graph_103e64b8(cls_10597214 *param_1,uint32_t p
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar17,0xf,pvVar25);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,pvVar25);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar13,0xf,pvVar25);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar18));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar18));
   return;
 }

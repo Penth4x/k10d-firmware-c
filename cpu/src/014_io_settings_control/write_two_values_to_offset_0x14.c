@@ -5,9 +5,9 @@
  *   Writes two constant values (6 and 0x12) to the memory location at param_1 + 0x14 via a
  *   helper.
  * summary:
- *   The function calls call_helper_on_fetched_object twice with the same destination
+ *   The function calls ui_screen_remove_table_entry twice with the same destination
  *   pointer (param_1 + 0x14) but different data values: first 6, then 0x12. The role of
- *   call_helper_on_fetched_object is unknown, but it appears to be a write or set operation
+ *   ui_screen_remove_table_entry is unknown, but it appears to be a write or set operation
  *   given the two-argument pattern. No camera-specific subsystem is identifiable from the
  *   available information.
  * @end */
@@ -18,7 +18,7 @@
 void write_two_values_to_offset_0x14(cls_10557b38 *obj)
 
 {
-  call_helper_on_fetched_object(&obj->field_0x14, 6);
-  call_helper_on_fetched_object(&obj->field_0x14, 0x12);
+  ui_screen_remove_table_entry(&obj->field_0x14, 6);
+  ui_screen_remove_table_entry(&obj->field_0x14, 0x12);
   return;
 }

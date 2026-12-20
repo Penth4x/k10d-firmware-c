@@ -7,7 +7,7 @@
  * summary:
  *   The function initializes a local stack array, calls call_kernel_with_short_id on a sub-
  *   structure, then loops through items retrieved by call_kernel_with_offset_arg. For each
- *   non-zero item, it calls test_flag_bits_in_struct with a size parameter (0x10) and sets
+ *   non-zero item, it calls ui_screen_test_flag with a size parameter (0x10) and sets
  *   a flag if the check passes. It then iterates through the local array calling
  *   reg_framework_send to remove items, and finally calls
  *   check_kernel_call_success_10459d88. The specific subsystem is not identifiable from the
@@ -55,7 +55,7 @@ uint32_t iterate_and_check_queue_items(int param_1)
   while (_frm.iStack_c = iVar2, iVar3 != 0) {
     if (iVar2 != 0) {
       *(int *)(puVar6 + -0x194) = iVar2;
-      bVar4 = test_flag_bits_in_struct(iVar2,0x10);
+      bVar4 = ui_screen_test_flag(iVar2,0x10);
       puVar6 = puVar6 + 4;
       if (bVar4) {
         uVar7 = 1;

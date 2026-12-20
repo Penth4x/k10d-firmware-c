@@ -14,9 +14,9 @@
  *   defaulting to 60000 or 1000 in specific cases. It then dispatches to one of four
  *   handlers (activate_object_state_once, deactivate_mode_context_103a7c22,
  *   finalize_object_state_and_release) based on the computed state and finally configures a
- *   sub-object at param_1+2 using dispatch_event_to_object_10492252,
- *   request_ui_sync_and_set_flag, request_ui_sync_with_flag_10491f5c, and
- *   forward_params_to_helper_1049207a.
+ *   sub-object at param_1+2 using ui_screen_dispatch_event,
+ *   ui_screen_request_sync_set_active, ui_screen_request_sync_pair_b, and
+ *   ui_screen_upsert_table_entry.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -84,9 +84,9 @@ void init_timer_object_with_flags(cls_10565040 *param_1,int param_2)
     activate_object_state_once(param_1);
   }
   piVar3 = &param_1->field_0x8;
-  dispatch_event_to_object_10492252((cls_105b4254 *)piVar3,param_1);
-  request_ui_sync_and_set_flag((cls_105b4254 *)piVar3);
-  request_ui_sync_with_flag_10491f5c(piVar3,1);
-  forward_params_to_helper_1049207a(piVar3,6,100);
+  ui_screen_dispatch_event((cls_105b4254 *)piVar3,param_1);
+  ui_screen_request_sync_set_active((cls_105b4254 *)piVar3);
+  ui_screen_request_sync_pair_b(piVar3,1);
+  ui_screen_upsert_table_entry(piVar3,6,100);
   return;
 }

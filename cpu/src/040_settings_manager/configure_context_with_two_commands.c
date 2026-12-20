@@ -9,7 +9,7 @@
  *   prepare param_1 and obtain a handle (pvVar1). It then constructs a local parameter
  *   structure on the stack with specific values (1, 7, 1, 0x18) and passes it to
  *   allocate_and_init_2d_buffer_1039c664 and allocate_and_init_object_entry along with
- *   constants 0x5090001 and 0x5090002. Finally, it calls set_object_field_at_offset_0x10 to
+ *   constants 0x5090001 and 0x5090002. Finally, it calls ui_screen_set_event_ctx to
  *   finalize the setup. The specific subsystem is not identifiable from the provided code
  *   or callees.
  * @end */
@@ -35,6 +35,6 @@ void configure_context_with_two_commands(cls_10563694 *param_1,uint32_t param_2,
   piVar2[3] = 0x18;
   allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x5090002,1,*piVar2,*(uint8_t *)((int)piVar2 + 7)
                ,piVar2[2],*(short *)((int)piVar2 + 0xe));
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

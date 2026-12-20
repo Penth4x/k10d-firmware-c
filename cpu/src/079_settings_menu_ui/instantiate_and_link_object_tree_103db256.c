@@ -8,7 +8,7 @@
  *   to instantiate numerous objects. It then uses iterate_and_remove_list_entry and
  *   graph_link_nextprev to establish parent-child and sibling relationships between these
  *   instances, forming a tree. Finally, it registers the root of this structure via
- *   set_object_field_at_offset_0x10. The specific subsystem (e.g., UI, camera state) is not
+ *   ui_screen_set_event_ctx. The specific subsystem (e.g., UI, camera state) is not
  *   identifiable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -470,6 +470,6 @@ void instantiate_and_link_object_tree_103db256(cls_10596808 *param_1,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0x10,pvVar20);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar13,0xf,pvVar20);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,pvVar20);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar18));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar18));
   return;
 }

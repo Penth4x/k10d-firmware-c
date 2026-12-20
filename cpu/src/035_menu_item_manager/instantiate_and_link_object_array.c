@@ -9,7 +9,7 @@
  *   iterate_and_remove_list_entry to add these objects to a parent structure (pvVar1) and
  *   gui_item_add_sub_item/graph_link_nextprev to establish relationships
  *   between specific object groups. Finally, it attaches the constructed structure to the
- *   main object via set_object_field_at_offset_0x10.
+ *   main object via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -121,6 +121,6 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   graph_link_nextprev((GuiItem *)pvVar24,(int)pvVar17,0x10,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar2,pvVar31);
   iterate_and_remove_list_entry(pvVar1,pvVar24,pvVar2,pvVar31);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

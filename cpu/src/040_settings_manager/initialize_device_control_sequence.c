@@ -10,7 +10,7 @@
  *   using allocate_and_init_2d_buffer_1039c664, allocate_and_init_object_entry, and
  *   allocate_and_init_2d_array. It stores return values from allocate_and_init_2d_array
  *   into offsets 0x24 and 0x28 of the object. The sequence concludes with
- *   store_two_words_and_call_helper_1039ae84 and set_object_field_at_offset_0x10. The
+ *   store_two_words_and_call_helper_1039ae84 and ui_screen_set_event_ctx. The
  *   specific device is likely the companion body-control chip or PRIME DSP given the
  *   command pattern.
  * @end */
@@ -58,6 +58,6 @@ void initialize_device_control_sequence(cls_10563940 *param_1,uint32_t param_2,v
   piVar3[3] = 0;
   allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x50c0007,5,*piVar3,*(uint8_t *)((int)piVar3 + 7)
                ,piVar3[2],*(short *)((int)piVar3 + 0xe));
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

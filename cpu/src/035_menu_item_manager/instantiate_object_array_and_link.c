@@ -11,7 +11,7 @@
  *   parent pointer (pvVar1) and fixed size arguments (0x50, 0x150), suggesting registration
  *   or addition to a container. Two specific objects are cross-linked via
  *   graph_link_nextprev, and the final structure is associated with the input object via
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -206,6 +206,6 @@ void instantiate_object_array_and_link(cls_10558c04 *param_1,uint32_t param_2,vo
   iterate_and_remove_list_entry(pvVar1,pvVar53,pvVar56,pvVar57);
   graph_link_nextprev((GuiItem *)pvVar49,(int)pvVar53,0xf,pvVar57);
   graph_link_nextprev((GuiItem *)pvVar53,(int)pvVar49,0x10,pvVar57);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

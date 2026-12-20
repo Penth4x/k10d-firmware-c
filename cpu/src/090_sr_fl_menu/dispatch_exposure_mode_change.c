@@ -142,7 +142,7 @@ code_r0x104074d8:
   if ((param_1->field_0xbc.b.field_0xbe == '\0') &&
      ((((param_2 == 0x10 || (param_2 == 0xf)) || (param_2 == 0xd)) || (param_2 == 0xe)))) {
     param_1->field_0xbc.b.field_0xbe = 1;
-    call_helper_on_fetched_pointer();
+    ui_screen_process_pair_array();
   }
   return;
 }

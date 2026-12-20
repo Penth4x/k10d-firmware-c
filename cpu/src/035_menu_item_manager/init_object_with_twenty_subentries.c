@@ -9,7 +9,7 @@
  *   gui_factory_register_info_table once, then gui_factory_create_component 20 times with sequential IDs
  *   (0x3090000-0x3090015) and varying size/offset parameters. Each returned sub-object is
  *   passed to iterate_and_remove_list_entry along with the first sub-object, suggesting a
- *   linking or registration operation. Finally, set_object_field_at_offset_0x10 is called
+ *   linking or registration operation. Finally, ui_screen_set_event_ctx is called
  *   with the original param_1 and the first sub-object. The mechanical pattern is object
  *   initialization with multiple components, but the specific subsystem (display, camera,
  *   etc.) is not determinable from the code alone.
@@ -93,6 +93,6 @@ void init_object_with_twenty_subentries(cls_10558fd4 *param_1,uint32_t param_2,v
   iterate_and_remove_list_entry(pvVar1,pvVar19,pvVar22,pvVar23);
   iterate_and_remove_list_entry(pvVar1,pvVar20,pvVar22,pvVar23);
   iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar22,pvVar23);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

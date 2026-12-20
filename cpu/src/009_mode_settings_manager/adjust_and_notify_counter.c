@@ -11,7 +11,7 @@
  *   though the logic suggests a specific range check). It also manages a flag at offset
  *   0xa2 based on the counter state. Finally, it calls three functions
  *   (register_menu_item_and_set_flag_1037faf4, register_and_set_two_menu_items,
- *   request_ui_sync_code_4) passing the object pointer (offset 0x18) and the updated
+ *   ui_screen_request_sync_code4) passing the object pointer (offset 0x18) and the updated
  *   counter/flag values, likely to update a UI element or hardware state.
  * @end */
 #include "frv_intrinsics.h"
@@ -59,6 +59,6 @@ void adjust_and_notify_counter(cls_105579a8 *mode_mgr, int increment)
   sub_obj_ptr = (void *)((int)mode_mgr + 0x18);
   register_menu_item_and_set_flag_1037faf4((int)sub_obj_ptr, *(short *)((int)mode_mgr + 0xa0));
   register_and_set_two_menu_items((int)sub_obj_ptr, (uint)*(byte *)((int)mode_mgr + 0xa2));
-  request_ui_sync_code_4(sub_obj_ptr);
+  ui_screen_request_sync_code4(sub_obj_ptr);
   return;
 }

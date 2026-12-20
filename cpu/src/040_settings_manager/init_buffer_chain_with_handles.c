@@ -251,6 +251,6 @@ void init_buffer_chain_with_handles(cls_10563824 *param_1,uint32_t param_2,void 
   iVar2 = allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x50b001f,0x15,*puVar6,
                        *(uint8_t *)((int)puVar6 + 7),puVar6[2],*(short *)((int)puVar6 + 0xe));
   *(int *)&param_1->field_0x68 = iVar2;
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

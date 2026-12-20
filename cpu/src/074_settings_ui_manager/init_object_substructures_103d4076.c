@@ -9,7 +9,7 @@
  *   to allocate or retrieve internal components. It then uses
  *   gui_item_add_sub_item and iterate_and_remove_list_entry to link
  *   these components into a tree structure, and finally calls
- *   set_object_field_at_offset_0x10 to register the root component with the parent object.
+ *   ui_screen_set_event_ctx to register the root component with the parent object.
  *   This appears to be the initialization logic for a complex object graph.
  * @end */
 #include "frv_intrinsics.h"
@@ -91,6 +91,6 @@ void init_object_substructures_103d4076(cls_1059630c *param_1,uint32_t param_2,v
   graph_link_nextprev((GuiItem *)pvVar11,(int)pvVar13,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar11,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar11,0xf,pvVar19);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar14));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar14));
   return;
 }

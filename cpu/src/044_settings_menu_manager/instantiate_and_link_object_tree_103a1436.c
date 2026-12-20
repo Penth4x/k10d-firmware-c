@@ -11,7 +11,7 @@
  *   instantiate child objects with IDs ranging from 0x2010000 to 0x201008a, passing
  *   specific offset and size parameters. It then uses iterate_and_remove_list_entry to
  *   attach these children to their respective parents, forming a tree structure. Finally,
- *   it stores the root pointer at param_1+8 via set_object_field_at_offset_0x10. The
+ *   it stores the root pointer at param_1+8 via ui_screen_set_event_ctx. The
  *   specific subsystem (e.g., UI, OSD) is not determinable from the mechanical operations
  *   alone.
  * @end */
@@ -512,6 +512,6 @@ void instantiate_and_link_object_tree_103a1436(cls_105649cc *param_1,uint32_t pa
   iterate_and_remove_list_entry(pvVar18,pvVar148,pvVar156,pvVar157);
   iterate_and_remove_list_entry(pvVar18,pvVar146,pvVar156,pvVar157);
   iterate_and_remove_list_entry(pvVar18,pvVar147,pvVar156,pvVar157);
-  set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar18);
+  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar18);
   return;
 }

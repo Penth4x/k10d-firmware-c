@@ -23,7 +23,7 @@ cls_10557b38 * dispatch_event_by_type_10368f94(cls_10557b38 *obj, int *event)
     obj->field_0x2b8 = 0;
     ((vtbl_entry *)(obj->field_0x0))[8].fn(
         (int)&obj->field_0x0 + (int)((vtbl_entry *)(obj->field_0x0))[8].adj);
-    request_ui_sync_code_4(&obj->field_0x14);
+    ui_screen_request_sync_code4(&obj->field_0x14);
   }
 
   if (*event != 4) {

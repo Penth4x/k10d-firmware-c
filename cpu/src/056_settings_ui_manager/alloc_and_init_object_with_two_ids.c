@@ -5,7 +5,7 @@
  *   Allocates a 32-byte object, constructs it, calls a virtual method with arg 0, and
  *   stores two values from helper functions into the caller's struct.
  * summary:
- *   Allocates 0x20 bytes via heap_alloc. On success, calls cls_105b4254_new to construct
+ *   Allocates 0x20 bytes via heap_alloc. On success, calls ui_screen_new to construct
  *   the object and invokes virtual slot 7 (offset 0x3c) with argument 0. Stores the return
  *   values of gui_factory_get_instance and a field from
  *   get_or_create_singleton_object_10485138 into param_1[1] and param_1[2]. On allocation
@@ -26,7 +26,7 @@ void alloc_and_init_object_with_two_ids(cls_1059e078 *param_1)
   piVar1 = (int *)heap_alloc((void *)0x20);
   param_1->field_0x0 = (uintptr_t)(piVar1);
   if (piVar1 != (int *)0x0) {
-    cls_105b4254_new(piVar1);
+    ui_screen_new(piVar1);
     (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
   }
   pvVar2 = (void *)gui_factory_get_instance();

@@ -9,7 +9,7 @@
  *   to instantiate numerous objects. It uses gui_item_add_sub_item and
  *   graph_link_nextprev to establish relationships between these objects and
  *   iterate_and_remove_list_entry to attach them to containers. Finally, it registers the
- *   root container with the parent object via set_object_field_at_offset_0x10. The specific
+ *   root container with the parent object via ui_screen_set_event_ctx. The specific
  *   subsystem (e.g., UI, camera state) is not identifiable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -380,6 +380,6 @@ void instantiate_and_link_object_graph_103be3a4(cls_10594f8c *param_1,uint32_t p
   graph_link_nextprev((GuiItem *)pvVar40,(int)pvVar36,0x10,pvVar45);
   graph_link_nextprev((GuiItem *)pvVar40,(int)pvVar43,0xf,pvVar45);
   graph_link_nextprev((GuiItem *)pvVar43,(int)pvVar40,0x10,pvVar45);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar44));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar44));
   return;
 }

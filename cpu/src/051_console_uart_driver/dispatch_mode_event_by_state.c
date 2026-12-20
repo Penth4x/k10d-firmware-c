@@ -27,7 +27,7 @@ void dispatch_mode_event_by_state(cls_1056ac8c *param_1,uint param_2,uint32_t pa
   iVar3 = *(int *)&param_1->field_0x40;
   if (((iVar3 != 3) && (iVar3 != 9)) && (iVar3 != 0x65)) {
     if ((iVar3 == 8 || iVar3 == 7) || iVar3 == 6) {
-      iVar3 = call_two_helpers_in_sequence_10491ff0();
+      iVar3 = ui_screen_init_sram_block();
       if (iVar3 != 0) {
         if (param_2 != 0x18) {
           if (param_2 < 0x19) {
@@ -124,7 +124,7 @@ code_r0x103b83b0:
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[14].adj,0x1120009,0 );
         return;
       }
-      iVar3 = call_two_helpers_in_sequence_10491ff0();
+      iVar3 = ui_screen_init_sram_block();
       if (iVar3 != 0) {
         if (param_2 != 0x18) {
           if (param_2 < 0x19) {
@@ -186,7 +186,7 @@ code_r0x103b83b0:
       iVar3 = 1;
       goto code_r0x103b83b0;
     }
-    iVar3 = call_two_helpers_in_sequence_10491ff0();
+    iVar3 = ui_screen_init_sram_block();
     if (iVar3 == 0) {
       if (param_2 == 0x18) {
         uVar2 = 0x1120001;

@@ -94,6 +94,6 @@ void build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar3,pvVar15,pvVar20,pvVar21);
   iterate_and_remove_list_entry(pvVar3,pvVar16,pvVar20,pvVar21);
   iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar20,pvVar21);
-  set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar2);
+  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar2);
   return;
 }

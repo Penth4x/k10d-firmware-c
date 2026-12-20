@@ -21,55 +21,55 @@ uint32_t ui_request_dispatch(cls_105b4254 *param_1,uint32_t param_2,uint32_t *pa
   int iVar1;
   int *piVar2;
   
-  bVar3 = test_flag_bits_in_struct((int)param_3,2);
+  bVar3 = ui_screen_test_flag((int)param_3,2);
   if (bVar3) {
     dispatch_ui_request_handler(param_1);
     bit = 0x2;
   }
   else {
-    bVar3 = test_flag_bits_in_struct((int)param_3,4);
+    bVar3 = ui_screen_test_flag((int)param_3,4);
     if (bVar3) {
       invoke_virtual_method_on_nested_object_1049273c(param_1);
       bit = 0x4;
     }
     else {
-      bVar3 = test_flag_bits_in_struct((int)param_3,8);
+      bVar3 = ui_screen_test_flag((int)param_3,8);
       if (bVar3) {
         deactivate_ui_request_object(param_1);
         bit = 0x8;
       }
       else {
-        bVar3 = test_flag_bits_in_struct((int)param_3,0x10);
+        bVar3 = ui_screen_test_flag((int)param_3,0x10);
         if (bVar3) {
           deactivate_ui_screen(param_1);
           bit = 0x10;
         }
         else {
-          bVar3 = test_flag_bits_in_struct((int)param_3,0x20);
+          bVar3 = ui_screen_test_flag((int)param_3,0x20);
           if (bVar3) {
             set_field_at_offset_0x18(param_1,1);
             bit = 0x20;
           }
           else {
-            bVar3 = test_flag_bits_in_struct((int)param_3,0x40);
+            bVar3 = ui_screen_test_flag((int)param_3,0x40);
             if (bVar3) {
               set_field_at_offset_0x18(param_1,0);
               bit = 0x40;
             }
             else {
-              bVar3 = test_flag_bits_in_struct((int)param_3,0x80);
+              bVar3 = ui_screen_test_flag((int)param_3,0x80);
               if (bVar3) {
                 ui_set_display(param_1,1);
                 bit = 0x80;
               }
               else {
-                bVar3 = test_flag_bits_in_struct((int)param_3,0x100);
+                bVar3 = ui_screen_test_flag((int)param_3,0x100);
                 if (!bVar3) {
                   iVar1 = (((vtbl_entry*)(param_1->field_0x0))[2].fn)
                                     ((int)&param_1->field_0x0 +
                                      (int)((vtbl_entry*)(param_1->field_0x0))[2].adj);
                   if (iVar1 != 0) {
-                    piVar2 = (int *)return_first_word_10491ed2(param_3);
+                    piVar2 = (int *)ui_screen_get_msg_ptr(param_3);
                     poll_input_and_dispatch_event((int *)param_1,piVar2);
                   }
                   goto LAB_104924b6;
@@ -85,7 +85,7 @@ uint32_t ui_request_dispatch(cls_105b4254 *param_1,uint32_t param_2,uint32_t *pa
   }
   set_flg_obj((uint32_t *)0x80048f20/*SDRAM*/, bit);
 LAB_104924b6:
-  bVar3 = test_flag_bits_in_struct((int)param_3,0x10);
+  bVar3 = ui_screen_test_flag((int)param_3,0x10);
   if (!bVar3) {
     invoke_virtual_method_on_nested_object_1049273c(param_1);
   }

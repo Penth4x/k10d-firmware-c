@@ -10,7 +10,7 @@
  *   ranging from 0x3040000 to 0x304000c, specifying various offsets and sizes. It then
  *   links these sub-objects together using gui_decorator_set_wrapped and
  *   gui_item_add_sub_item, and registers them with the parent using
- *   iterate_and_remove_list_entry. Finally, it calls set_object_field_at_offset_0x10 to
+ *   iterate_and_remove_list_entry. Finally, it calls ui_screen_set_event_ctx to
  *   complete the initialization.
  * @end */
 #include "frv_intrinsics.h"
@@ -74,6 +74,6 @@ void init_object_with_subobjects_1037b14a(cls_10558a60 *param_1,uint32_t param_2
   iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar14,pvVar15);
   graph_link_nextprev((GuiItem *)pvVar9,(int)pvVar12,0xf,pvVar15);
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar9,0x10,pvVar15);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

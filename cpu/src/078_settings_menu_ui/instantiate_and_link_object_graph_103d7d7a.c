@@ -9,7 +9,7 @@
  *   to create numerous object instances. It then uses
  *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, and iterate_and_remove_list_entry to register them
- *   into container objects. Finally, it calls set_object_field_at_offset_0x10 to attach the
+ *   into container objects. Finally, it calls ui_screen_set_event_ctx to attach the
  *   root of this structure to the parent class instance.
  * @end */
 #include "frv_intrinsics.h"
@@ -370,6 +370,6 @@ void instantiate_and_link_object_graph_103d7d7a(cls_1059656c *param_1,uint32_t p
   graph_link_nextprev((GuiItem *)pvVar38,(int)pvVar31,0xd,pvVar29);
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar36,0xd,pvVar29);
   graph_link_nextprev((GuiItem *)pvVar36,(int)pvVar37,0xd,pvVar29);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar25));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar25));
   return;
 }

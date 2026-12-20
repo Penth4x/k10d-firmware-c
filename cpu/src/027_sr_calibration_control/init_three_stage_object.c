@@ -10,7 +10,7 @@
  *   fixed SDRAM pointers (0x80015d04, 0x80015af0, 0x800158dc). If all calls succeed, it
  *   sets the flag at offset 0x2e to 1. Finally, it calls
  *   dispatch_event_with_state_check_1036f384, performs a virtual call via vtable slot at
- *   offset 0x44, and calls request_ui_sync_code_4 with a pointer from offset 0x2c.
+ *   offset 0x44, and calls ui_screen_request_sync_code4 with a pointer from offset 0x2c.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -54,6 +54,6 @@ void init_three_stage_object(cls_10557f3c *obj)
   }
   dispatch_event_with_state_check_1036f384(obj, 0);
   (((vtbl_entry *)(obj->field_0x0))[8].fn)((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
-  request_ui_sync_code_4((void *)obj->field_0x2c);
+  ui_screen_request_sync_code4((void *)obj->field_0x2c);
   return;
 }

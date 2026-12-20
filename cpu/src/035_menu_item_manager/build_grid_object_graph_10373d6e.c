@@ -593,6 +593,6 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar2,pvVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar19,pvVar2,pvVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar20,pvVar2,pvVar21);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

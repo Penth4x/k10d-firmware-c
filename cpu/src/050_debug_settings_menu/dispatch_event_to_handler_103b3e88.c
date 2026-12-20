@@ -10,7 +10,7 @@
  *   stores param_2 at offset 0x30 and uses a switch statement to map specific event IDs
  *   (0x2040006-0x2040014) to indices 0-8. If a valid index is found, it increments a
  *   counter at 0x68, potentially sets the flag at 0x67 and calls
- *   call_helper_on_fetched_pointer when the counter reaches 2, then calls
+ *   ui_screen_process_pair_array when the counter reaches 2, then calls
  *   update_setting_based_on_check with the object's field at 0x28 and the mapped index.
  * @end */
 #include "frv_intrinsics.h"
@@ -79,7 +79,7 @@ LAB_103b3f0a:
        (iVar3 = *(int *)&param_1->field_0x68 + 1, *(int *)&param_1->field_0x68 = iVar3, iVar3 == 2))
     {
       param_1->field_0x67 = '\x01';
-      call_helper_on_fetched_pointer();
+      ui_screen_process_pair_array();
     }
     update_setting_based_on_check(param_1->field_0x28,uVar2);
   }

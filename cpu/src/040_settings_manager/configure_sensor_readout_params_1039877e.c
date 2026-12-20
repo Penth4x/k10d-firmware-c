@@ -15,7 +15,7 @@
  *   init_object_with_seven_helpers_10399588) that return values stored into the object's
  *   structure at offsets 0x60, 0x64, 0x68, and 0x6c, suggesting these are calculated
  *   parameters or handles. Finally, it calls call_helper_four_times_rotating_params with
- *   these calculated values and set_object_field_at_offset_0x10, likely to apply the
+ *   these calculated values and ui_screen_set_event_ctx, likely to apply the
  *   configuration or start the process. The pattern of writing to a contiguous block of
  *   memory (0x5060000+) with specific values and calculating derived parameters is
  *   consistent with configuring a hardware peripheral like an image sensor or AFE.
@@ -91,6 +91,6 @@ void configure_sensor_readout_params_1039877e(cls_10563404 *param_1,uint32_t par
   reset_and_select_one_field(param_1,0x5060013,1);
   reset_and_select_one_field(param_1,0x5060022,1);
   reset_and_select_one_field(param_1,0x5060031,1);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

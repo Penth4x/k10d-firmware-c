@@ -7,7 +7,7 @@
  * summary:
  *   The function first calls dispatch_event_with_state_check_1036f384 with the object and
  *   0. It then performs a virtual call to slot 8 (offset 0x44) of the object's vtable. It
- *   calls request_ui_sync_code_4 on the member at offset 0x2c (param_1[0xb]), likely
+ *   calls ui_screen_request_sync_code4 on the member at offset 0x2c (param_1[0xb]), likely
  *   freeing or resetting it. Finally, it calls check_setting_0x72_enabled with a fixed
  *   address and passes the result to dispatch_event_with_state_check_1036f384 to update the
  *   object's state.
@@ -24,7 +24,7 @@ void invoke_virtual_slot_8_and_set_state(cls_10557f3c *_self_p1)
   
   dispatch_event_with_state_check_1036f384((cls_10557f3c *)param_1, 0);
   (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  request_ui_sync_code_4((void *)param_1[0xb]);
+  ui_screen_request_sync_code4((void *)param_1[0xb]);
   iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
   dispatch_event_with_state_check_1036f384((cls_10557f3c *)param_1, iVar1);
   return;

@@ -9,7 +9,7 @@
  *   iterate_and_remove_list_entry, and graph_link_nextprev to establish parent-child
  *   relationships and sibling links between these objects, forming a structured tree.
  *   Finally, it registers the root object with the parent via
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -180,6 +180,6 @@ void build_linked_object_tree(cls_10595f9c *param_1,uint32_t param_2,void *param
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar18,0xf,pvVar22);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar17,0x10,pvVar22);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar10,0xf,pvVar22);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar19));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar19));
   return;
 }

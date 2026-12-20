@@ -13,9 +13,9 @@ void dispatch_state_two_with_flag_toggle_10367cd4(cls_105579a8 *param_1)
   uint32_t *puVar2;
   
   puVar2 = (uint32_t *)&param_1->field_0x18;
-  cVar1 = read_byte_at_offset_0x1d((int)puVar2);
+  cVar1 = ui_screen_get_active_byte((int)puVar2);
   if (cVar1 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar2,1);
+    ui_screen_dispatch_state_update((int)puVar2,1);
   }
   if (param_1->field_0x9c == 0) {
     configure_subobject_with_two_values((void *)param_1);
@@ -23,9 +23,9 @@ void dispatch_state_two_with_flag_toggle_10367cd4(cls_105579a8 *param_1)
   else if (param_1->field_0x9c == 1) {
     init_subobject_from_parent_fields((void *)param_1);
   }
-  cVar1 = read_byte_at_offset_0x1d((int)puVar2);
+  cVar1 = ui_screen_get_active_byte((int)puVar2);
   if (cVar1 != '\0') {
-    dispatch_object_state_update_10491fb2((int)puVar2,0);
+    ui_screen_dispatch_state_update((int)puVar2,0);
   }
   return;
 }

@@ -11,7 +11,7 @@
  *   iterate_and_remove_list_entry. Several objects are further configured using
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, and linked
  *   together using gui_decorator_set_wrapped and gui_item_add_sub_item.
- *   The final call set_object_field_at_offset_0x10 likely activates or finalizes the setup.
+ *   The final call ui_screen_set_event_ctx likely activates or finalizes the setup.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -310,6 +310,6 @@ void create_and_register_object_set(cls_10598538 *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar1,pvVar89,pvVar92,pvVar93);
   graph_link_nextprev((GuiItem *)pvVar85,(int)pvVar89,0xf,pvVar93);
   graph_link_nextprev((GuiItem *)pvVar89,(int)pvVar85,0x10,pvVar93);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

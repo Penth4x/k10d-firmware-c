@@ -9,7 +9,7 @@
  *   specific sub-objects (indices 1 and 20) via call_helper_and_set_flag_104b7726 and
  *   call_helper_and_set_flag_104b7744, then registers all 21 sub-objects with the parent
  *   using iterate_and_remove_list_entry. Finally, it links the first sub-object to the
- *   parent via set_object_field_at_offset_0x10.
+ *   parent via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -94,6 +94,6 @@ void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *par
   iterate_and_remove_list_entry(pvVar1,pvVar20,pvVar23,puVar24);
   iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar23,puVar24);
   iterate_and_remove_list_entry(pvVar1,pvVar22,pvVar23,puVar24);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

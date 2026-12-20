@@ -10,7 +10,7 @@
  *   sub-objects as children of others and iterate_and_remove_list_entry to register all
  *   created objects with a manager object. Finally, it establishes bidirectional links
  *   between two main container objects using graph_link_nextprev and associates the root
- *   object with the parent via set_object_field_at_offset_0x10.
+ *   object with the parent via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -85,6 +85,6 @@ void build_object_hierarchy_103dac34(cls_10596724 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

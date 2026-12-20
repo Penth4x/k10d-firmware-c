@@ -34,8 +34,8 @@ uint32_t ui_post_input(cls_105b4254 *param_1,uint32_t param_2)
     else {
       osd_event_entry_alloc_record((void*)(iVar1));
     }
-    FUN_10491ec8((uint32_t *)(iVar1), (uint32_t)(uVar2));
-    set_object_field_at_offset_4_10491ed6(iVar1,&param_1->field_0x8);
+    ui_screen_set_record((uint32_t *)(iVar1), (uint32_t)(uVar2));
+    ui_screen_set_msg_target(iVar1,&param_1->field_0x8);
     read_ui_state_field(param_1->field_0x18,iVar1,2);
     uVar2 = 1;
   }

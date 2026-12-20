@@ -10,7 +10,7 @@
  *   current mode (param_1[8]). Based on the event type (param_2[0]) and sub-type
  *   (param_2[1]), it updates the status field (param_1[9]) with various codes (1, 2, 3, 4,
  *   5, 6, 7, 8, 9, 0xb, 0xc, 10) and calls a virtual method at slot 8 (offset 0x44). It
- *   also calls helper functions like request_ui_sync_code_4 and
+ *   also calls helper functions like ui_screen_request_sync_code4 and
  *   write_second_field_via_helper_1036c486, suggesting a complex state machine for camera
  *   modes (e.g., P, Tv, Av, M).
  * @end */
@@ -62,7 +62,7 @@ cls_105584bc * dispatch_mode_transition_event_10372a46(cls_105584bc *param_1,int
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
       }
     }
-    request_ui_sync_code_4(&param_1->field_0x464);
+    ui_screen_request_sync_code4(&param_1->field_0x464);
   }
 LAB_10372b1c:
   iVar1 = *param_2;
@@ -89,7 +89,7 @@ LAB_10372b1c:
         param_1->field_0x24 = (uintptr_t)((void *)0x1);
         (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-        request_ui_sync_code_4(&param_1->field_0x464);
+        ui_screen_request_sync_code4(&param_1->field_0x464);
         param_1->field_0x28 = 0;
         write_second_field_via_helper_1036c486(param_1,100);
         uVar4 = 0;
@@ -128,7 +128,7 @@ LAB_10372b1c:
           }
         }
 code_r0x10373068:
-        request_ui_sync_code_4(&param_1->field_0x464);
+        ui_screen_request_sync_code4(&param_1->field_0x464);
         goto code_r0x10373090;
       }
       if (iVar1 == 0xd) {
@@ -175,7 +175,7 @@ code_r0x10373068:
           (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                     ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
         }
-        request_ui_sync_code_4(&param_1->field_0x464);
+        ui_screen_request_sync_code4(&param_1->field_0x464);
         uVar4 = 1;
 code_r0x10372f00:
         write_second_field_of_struct(param_1,uVar4);
@@ -235,7 +235,7 @@ code_r0x10372f00:
           }
         }
 LAB_10372e42:
-        request_ui_sync_code_4(&param_1->field_0x464);
+        ui_screen_request_sync_code4(&param_1->field_0x464);
         write_second_field_via_helper_1036c486(param_1,param_1->field_0x18);
       }
       else {

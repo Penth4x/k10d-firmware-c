@@ -9,7 +9,7 @@
  *   to instantiate multiple child objects. It then uses iterate_and_remove_list_entry to
  *   add each child to a container object (pvVar16) and graph_link_nextprev to establish
  *   specific relationships between pairs of children. Finally, it registers the container
- *   with the parent object via set_object_field_at_offset_0x10. The mechanical pattern is
+ *   with the parent object via ui_screen_set_event_ctx. The mechanical pattern is
  *   the initialization of a hierarchical object structure.
  * @end */
 #include "frv_intrinsics.h"
@@ -91,6 +91,6 @@ void init_object_subtree(cls_105960c0 *param_1,uint32_t param_2,void *param_3,vo
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar15,0x10,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0xf,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0x10,pvVar18);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar16));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar16));
   return;
 }

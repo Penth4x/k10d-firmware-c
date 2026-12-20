@@ -6,15 +6,15 @@
  *   on a sub-object.
  * summary:
  *   The function checks a flag at offset 4 and conditionally invokes a virtual method (slot
- *   8) with argument 0. It then zeroes several fields, calls call_helper_on_fetched_object
+ *   8) with argument 0. It then zeroes several fields, calls ui_screen_remove_table_entry
  *   four times with different constants on a sub-object at offset 8, and calls
- *   forward_two_params_via_helper. It queries two values from param_1[10] via
+ *   ui_screen_upsert_key_value. It queries two values from param_1[10] via
  *   query_object_property_via_temp_104f15c4 and get_setting_0xb2, stores them in fields,
  *   and sets a 2-byte value at offset 0x46 based on the second query result. Finally, it
  *   copies two 2-byte fields and calls four more helper functions
  *   (compute_and_send_two_offsets_103b45f4, dispatch_object_event_103b456c,
- *   dispatch_mode_state_update_103b4092, dispatch_event_to_object_10492252,
- *   request_ui_sync_and_set_flag, request_ui_sync_with_flag_10491f5c).
+ *   dispatch_mode_state_update_103b4092, ui_screen_dispatch_event,
+ *   ui_screen_request_sync_set_active, ui_screen_request_sync_pair_b).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -35,11 +35,11 @@ void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
   *(uint32_t *)&param_1->field_0x68 = 0;
   puVar4 = &param_1->field5_0x8;
   param_1->field_0x67 = '\0';
-  call_helper_on_fetched_object(puVar4,0x10);
-  call_helper_on_fetched_object(puVar4,0xf);
-  call_helper_on_fetched_object(puVar4,0xd);
-  call_helper_on_fetched_object(puVar4,0xe);
-  forward_two_params_via_helper(puVar4,6,1);
+  ui_screen_remove_table_entry(puVar4,0x10);
+  ui_screen_remove_table_entry(puVar4,0xf);
+  ui_screen_remove_table_entry(puVar4,0xd);
+  ui_screen_remove_table_entry(puVar4,0xe);
+  ui_screen_upsert_key_value(puVar4,6,1);
   param_1->field_0x66 = 0;
   uVar3 = query_object_property_via_temp_104f15c4(param_1->field_0x28);
   param_1->field_0x44 = uVar3;
@@ -55,8 +55,8 @@ void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
   param_1->field_0x4a = param_1->field_0x4c;
   dispatch_object_event_103b456c(param_1);
   dispatch_mode_state_update_103b4092(param_1);
-  dispatch_event_to_object_10492252((cls_105b4254 *)puVar4,param_1);
-  request_ui_sync_and_set_flag((cls_105b4254 *)puVar4);
-  request_ui_sync_with_flag_10491f5c(puVar4,1);
+  ui_screen_dispatch_event((cls_105b4254 *)puVar4,param_1);
+  ui_screen_request_sync_set_active((cls_105b4254 *)puVar4);
+  ui_screen_request_sync_pair_b(puVar4,1);
   return;
 }

@@ -7,7 +7,7 @@
  * summary:
  *   The function calls decrement_byte_and_notify to get a status. If non-zero, it clears
  *   the byte at offset 0x2c1 of the object, calls init_object_state_from_ram_flags, invokes
- *   virtual slot 8 (offset 0x44) on the object, and calls request_ui_sync_code_4 with a
+ *   virtual slot 8 (offset 0x44) on the object, and calls ui_screen_request_sync_code4 with a
  *   pointer to the 5th word of the object. It returns the status from the initial check.
  * @end */
 #include "frv_intrinsics.h"
@@ -24,7 +24,7 @@ bool check_and_invoke_virtual_slot(cls_10557b38 *obj, uint32_t sub_id)
     ((uint8_t *)&obj->field_0x2c0)[1] = 0;
     init_object_state_from_ram_flags(obj);
     ((vtbl_entry *)obj->field_0x0)[8].fn((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
-    request_ui_sync_code_4(&obj->field_0x14);
+    ui_screen_request_sync_code4(&obj->field_0x14);
   }
   return status != 0;
 }

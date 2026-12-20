@@ -10,7 +10,7 @@
  *   relationships using iterate_and_remove_list_entry and
  *   gui_item_add_sub_item, and establishes sibling/neighbor links using
  *   graph_link_nextprev. Finally, it registers the root of this structure with the parent
- *   object via set_object_field_at_offset_0x10. The specific subsystem (e.g., UI, camera
+ *   object via ui_screen_set_event_ctx. The specific subsystem (e.g., UI, camera
  *   control) is not identifiable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -370,6 +370,6 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar20,(int)pvVar41,0xd,pvVar44);
   graph_link_nextprev((GuiItem *)pvVar41,(int)pvVar20,0xe,pvVar44);
   graph_link_nextprev((GuiItem *)pvVar41,(int)pvVar18,0xd,pvVar44);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar34));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar34));
   return;
 }

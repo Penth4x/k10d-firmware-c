@@ -8,7 +8,7 @@
  *   Reads the field at offset 0xac, increments it modulo 4 (wrapping 3 to 0), and writes it
  *   back. If the resulting state is not 0, it calls map_mode_state_pair, passes the result
  *   to set_field_and_call_handler, calls init_object_with_three_params_1036e1d6, invokes
- *   virtual slot 8, and calls request_ui_sync_code_4. Returns true if the state is non-
+ *   virtual slot 8, and calls ui_screen_request_sync_code4. Returns true if the state is non-
  *   zero.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,7 +43,7 @@ LAB_1036e332:
     set_field_and_call_handler(&obj->field_0x40, mapped_pair);
     init_object_with_three_params_1036e1d6((cls_105b9458 *)obj);
     (((vtbl_entry *)obj->field_0x0)[8].fn)((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
-    request_ui_sync_code_4(&obj->field_0x18);
+    ui_screen_request_sync_code4(&obj->field_0x18);
   }
   return state != 0;
 }

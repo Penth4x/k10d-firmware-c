@@ -9,7 +9,7 @@
  *   (0x18f0001-0x18f0072) to allocate sub-objects. It then uses
  *   iterate_and_remove_list_entry and gui_item_add_sub_item to link
  *   these sub-objects into a hierarchy and invokes virtual methods on several of them.
- *   Finally, it registers the main object with set_object_field_at_offset_0x10. The
+ *   Finally, it registers the main object with ui_screen_set_event_ctx. The
  *   specific camera subsystem is not identifiable from the mechanical operations.
  * @end */
 #include "frv_intrinsics.h"
@@ -535,6 +535,6 @@ void init_object_subsystem_103f6d4c(cls_10597d1c *param_1,uint32_t param_2,void 
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar14,0x10,pvVar37);
   graph_link_nextprev((GuiItem *)pvVar26,(int)pvVar14,0xf,pvVar37);
   graph_link_nextprev((GuiItem *)pvVar26,(int)pvVar18,0x10,pvVar37);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar35));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar35));
   return;
 }

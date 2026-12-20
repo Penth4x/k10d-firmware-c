@@ -10,7 +10,7 @@
  *   (gui_factory_get_instance) and four child objects (gui_factory_create_component) with IDs
  *   0x4000000 through 0x4000003, configuring them with parameters like 0x240 and 0x20. The
  *   children are linked to the parent via iterate_and_remove_list_entry, and the parent is
- *   associated with the 0x20-byte object via set_object_field_at_offset_0x10. The specific
+ *   associated with the 0x20-byte object via ui_screen_set_event_ctx. The specific
  *   subsystem (display, sensor, etc.) is not determinable from the available callee names.
  * @end */
 #include "frv_intrinsics.h"
@@ -33,7 +33,7 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
   piVar1 = (int *)heap_alloc((void *)0x20);
   param_1->field_0x38 = (uintptr_t)(piVar1);
   if (piVar1 != (int *)0x0) {
-    cls_105b4254_new(piVar1);
+    ui_screen_new(piVar1);
     (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
     iVar8 = *(int *)param_1->field_0x38;
     (((vtbl_entry*)(iVar8))[8].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar8))[8].adj,0);
@@ -60,6 +60,6 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
             ((int)pvVar4 + (int)*(short *)(*(int *)((int)pvVar4 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)
             ((int)pvVar5 + (int)*(short *)(*(int *)((int)pvVar5 + 0xc) + 8),0);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x38),(void *)(pvVar2));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x38),(void *)(pvVar2));
   return 1;
 }

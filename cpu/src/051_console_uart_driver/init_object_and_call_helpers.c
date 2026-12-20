@@ -11,8 +11,8 @@ void init_object_and_call_helpers(cls_10566724 *param_1)
 {
   param_1->field_0x54 = 0;
   param_1->field_0x55 = '\0';
-  call_two_helpers_in_sequence_104920f2((int)&param_1->field5_0x8);
-  call_helper_on_fetched_pointer();
+  ui_screen_clear_pair_array((int)&param_1->field5_0x8);
+  ui_screen_process_pair_array();
   clear_struct_field_at_offset_8((cls_10564e90 *)param_1);
   return;
 }

@@ -11,7 +11,7 @@
  *   gui_factory_create_component with IDs in the 0x2050000 range to allocate numerous sub-objects,
  *   storing their pointers in the struct. It links some sub-objects via
  *   gui_decorator_set_wrapped and registers many with iterate_and_remove_list_entry,
- *   finally calling set_object_field_at_offset_0x10 with the struct and a parent handle.
+ *   finally calling ui_screen_set_event_ctx with the struct and a parent handle.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -195,6 +195,6 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
   gui_box_set_fill_color((GuiBox *)(void *)(param_1->field_0x50),(uint)&param_1->field_0xf0);
   gui_box_set_fill_color((GuiBox *)(void *)(*(uint32_t **)&param_1->field_0x88),(uint)&param_1->field_0x100);
-  set_object_field_at_offset_0x10(&param_1->field_0x8,pvVar2);
+  ui_screen_set_event_ctx(&param_1->field_0x8,pvVar2);
   return;
 }

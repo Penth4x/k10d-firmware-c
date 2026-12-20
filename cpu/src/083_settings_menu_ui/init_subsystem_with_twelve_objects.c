@@ -90,6 +90,6 @@ void init_subsystem_with_twelve_objects(cls_10597680 *param_1,uint32_t param_2,v
   iterate_and_remove_list_entry(pvVar16,pvVar15,pvVar17,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar15,0xf,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0x10,pvVar18);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar16));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar16));
   return;
 }

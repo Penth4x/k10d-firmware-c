@@ -19,9 +19,9 @@ void dispatch_mode_transition_10363f38(cls_105575b0 *mode_mgr)
   int vtbl_ptr;
   int second_word_ptr;
 
-  active_flag = read_byte_at_offset_0x1d(mode_mgr->field_0x70);
+  active_flag = ui_screen_get_active_byte(mode_mgr->field_0x70);
   if (active_flag != '\0') {
-    dispatch_object_state_update_10491fb2(mode_mgr->field_0x70, 1);
+    ui_screen_dispatch_state_update(mode_mgr->field_0x70, 1);
   }
   mode_id = mode_mgr->field_0x208;
   if (mode_id == 0) {
@@ -56,9 +56,9 @@ void dispatch_mode_transition_10363f38(cls_105575b0 *mode_mgr)
     ((vtbl_entry *)vtbl_ptr)[29].fn(
         (int)mode_mgr->field_0x70 + (int)((vtbl_entry *)vtbl_ptr)[29].adj, 0);
   }
-  active_flag = read_byte_at_offset_0x1d(mode_mgr->field_0x70);
+  active_flag = ui_screen_get_active_byte(mode_mgr->field_0x70);
   if (active_flag != '\0') {
-    dispatch_object_state_update_10491fb2(mode_mgr->field_0x70, 0);
+    ui_screen_dispatch_state_update(mode_mgr->field_0x70, 0);
   }
   return;
 }

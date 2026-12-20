@@ -10,7 +10,7 @@
  *   child objects with specific sizes and offsets. It links these children to parent nodes
  *   using iterate_and_remove_list_entry in a structured, multi-level hierarchy. Finally, it
  *   calls a virtual method on the root and passes the constructed tree to
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -342,6 +342,6 @@ void init_nested_object_tree(int param_1,uint32_t param_2,void *param_3,void *pa
   iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar10,pvVar11);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
             ((int)pvVar3 + (int)*(short *)(*(int *)((int)pvVar3 + 0xc) + 8),0);
-  set_object_field_at_offset_0x10((char *)(param_1 + 8),pvVar2);
+  ui_screen_set_event_ctx((char *)(param_1 + 8),pvVar2);
   return;
 }

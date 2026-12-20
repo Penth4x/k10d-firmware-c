@@ -58,6 +58,6 @@ void init_six_buffer_channels(cls_10559678 *param_1,uint32_t param_2,void *param
   iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar8,puVar9);
   iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar8,puVar9);
   iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar8,puVar9);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

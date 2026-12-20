@@ -9,7 +9,7 @@
  *   param_2 to the stack. It then invokes a virtual method (slot 3) on the current list
  *   head, passing a value from offset 0x18 and the stack buffer. If the returned pointer
  *   differs from the current head and a flag at param_1+0x2c4e is clear, it calls
- *   set_byte_at_offset_0x1c, invokes a virtual destructor (slot 6) on the old head, and
+ *   ui_screen_set_active_byte, invokes a virtual destructor (slot 6) on the old head, and
  *   updates the list head to the new pointer. It then calls a virtual method (slot 5) on
  *   the new head to potentially advance the list pointer. The specific camera subsystem is
  *   not identifiable from the provided code.
@@ -48,7 +48,7 @@ uint32_t update_object_list_entry(int param_1,void *param_2)
     piVar4 = (int *)(((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)piVar5,_frm.auStack_14);
     if ((piVar4 != piVar5) && (*(char *)(param_1 + 0x2c4e) == '\0')) {
       *(uint32_t *)(param_1 + 0x2c48) = 0;
-      set_byte_at_offset_0x1c(*(int *)(param_1 + 0x3c),0);
+      ui_screen_set_active_byte(*(int *)(param_1 + 0x3c),0);
       (((vtbl_entry*)(*piVar5))[6].fn)((int)((vtbl_entry*)(*piVar5))[6].adj + (int)piVar5);
       *(int **)(param_1 + 0x2c48) = piVar4;
       piVar5 = (int *)(((vtbl_entry*)(*piVar4))[5].fn)((int)((vtbl_entry*)(*piVar4))[5].adj + (int)piVar4);

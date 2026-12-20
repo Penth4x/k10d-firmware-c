@@ -122,7 +122,7 @@ LAB_103b6764:
        (iVar4 = *(int *)&param_1->field_0x5c + 1, *(int *)&param_1->field_0x5c = iVar4, iVar4 == 2))
     {
       *(uint8_t *)&param_1->field_0x58 = 1;
-      call_helper_on_fetched_pointer();
+      ui_screen_process_pair_array();
     }
     set_setting_based_on_check(param_1->field_0x28,uVar3);
     uVar_setting = read_setting_by_index(param_1->field_0x28,uVar3);

@@ -10,7 +10,7 @@
  *   between these objects using iterate_and_remove_list_entry (likely parent-child or
  *   containment) and graph_link_nextprev (likely sibling or adjacent linking). Finally, it
  *   registers the root of this constructed tree with the parent object via
- *   set_object_field_at_offset_0x10. The specific subsystem (UI, data structure, etc.) is
+ *   ui_screen_set_event_ctx. The specific subsystem (UI, data structure, etc.) is
  *   not identifiable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -200,6 +200,6 @@ void build_object_subtree_103e1152(cls_10596d20 *param_1,uint32_t param_2,void *
   graph_link_nextprev((GuiItem *)pvVar21,(int)pvVar20,0x10,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar21,(int)pvVar22,0xf,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar22,(int)pvVar21,0x10,pvVar26);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar24));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar24));
   return;
 }

@@ -9,7 +9,7 @@
  *   field at offset 4 with value 0xffffffff (likely a reset or invalidate). Calls
  *   forward_params_via_helper_10394686 passing the object and the pointer stored at offset
  *   0x48 with a zero argument, likely detaching or unregistering it. Finally calls
- *   request_ui_sync_with_flag_10491f5c on that same pointer with zero, likely freeing or
+ *   ui_screen_request_sync_pair_b on that same pointer with zero, likely freeing or
  *   destroying it. The pattern suggests a cleanup or destructor routine for an object
  *   containing a sub-object at offset 0x48.
  * @end */
@@ -22,6 +22,6 @@ void release_object_with_pointer_field(void *param_1)
 {
   reset_and_select_channel_1039a462((char *)((int)param_1 + 4),(uint32_t)(0xffffffff));
   forward_params_via_helper_10394686(param_1,*(int **)((int)param_1 + 0x48),0);
-  request_ui_sync_with_flag_10491f5c(*(void **)((int)param_1 + 0x48),0);
+  ui_screen_request_sync_pair_b(*(void **)((int)param_1 + 0x48),0);
   return;
 }

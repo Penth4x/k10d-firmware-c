@@ -6,7 +6,7 @@
  * summary:
  *   The function takes an object pointer in param_1. It calls
  *   dispatch_on_field_0x2c_104bb7ae on a sub-structure at offset 0xf, calls
- *   init_object_state_from_ram_flags on the object itself, and request_ui_sync_code_4 on a
+ *   init_object_state_from_ram_flags on the object itself, and ui_screen_request_sync_code4 on a
  *   sub-structure at offset 5. It then performs a virtual call to slot 6 (offset 0x44 in
  *   the vtable) with the object as the this-pointer, applying the this-adjustment from the
  *   vtable entry at offset 0x40. The specific roles of the callees are unknown, but the
@@ -22,6 +22,6 @@ void invoke_virtual_slot_six_10369aa0(cls_10557b38 *obj)
   dispatch_on_field_0x2c_104bb7ae(&obj->field_0x3c);
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   ((vtbl_entry *)(obj->field_0x0))[8].fn((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
-  request_ui_sync_code_4(&obj->field_0x14);
+  ui_screen_request_sync_code4(&obj->field_0x14);
   return;
 }

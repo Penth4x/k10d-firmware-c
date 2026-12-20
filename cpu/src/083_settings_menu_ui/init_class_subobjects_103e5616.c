@@ -9,7 +9,7 @@
  *   gui_factory_create_component with a base ID (0x1a50001) and incrementing offsets to obtain pointers
  *   to sub-objects. It then calls gui_item_add_sub_item and
  *   iterate_and_remove_list_entry to link or initialize these sub-objects, and finally
- *   calls set_object_field_at_offset_0x10. The specific camera subsystem is not
+ *   calls ui_screen_set_event_ctx. The specific camera subsystem is not
  *   identifiable from the provided pseudocode and callees.
  * @end */
 #include "frv_intrinsics.h"
@@ -85,6 +85,6 @@ void init_class_subobjects_103e5616(cls_105970e8 *param_1,uint32_t param_2,void 
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

@@ -6,7 +6,7 @@
  *   helper function.
  * summary:
  *   The function takes two integer parameters, adds 8 to the first to form a pointer, and
- *   passes it along with the second parameter to request_ui_sync_with_flag_10491f5c. It
+ *   passes it along with the second parameter to ui_screen_request_sync_pair_b. It
  *   performs no other operations or side effects. The role of the callee is unknown, so the
  *   specific subsystem cannot be determined.
  * @end */
@@ -17,6 +17,6 @@
 void call_helper_with_offset_pointer_1039fcea(cls_105992d4 *param_1,int param_2)
 
 {
-  request_ui_sync_with_flag_10491f5c(&param_1->field_0x8,param_2);
+  ui_screen_request_sync_pair_b(&param_1->field_0x8,param_2);
   return;
 }

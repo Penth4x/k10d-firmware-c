@@ -64,9 +64,9 @@ void init_object_and_schedule_timer(int *param_1)
   param_1[0x12] = iVar1;
 LAB_1040db5a:
   pcVar2 = (cls_105b4254 *)(param_1 + 2);
-  dispatch_event_to_object_10492252(pcVar2,param_1);
-  request_ui_sync_and_set_flag(pcVar2);
-  request_ui_sync_with_flag_10491f5c(pcVar2,1);
+  ui_screen_dispatch_event(pcVar2,param_1);
+  ui_screen_request_sync_set_active(pcVar2);
+  ui_screen_request_sync_pair_b(pcVar2,1);
   register_eight_menu_items_1040dd2c(param_1);
   check_heap_alloc_success(param_1 + 0x10,1000);
   return;

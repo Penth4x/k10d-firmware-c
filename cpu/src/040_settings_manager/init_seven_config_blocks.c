@@ -11,7 +11,7 @@
  *   allocate_and_init_2d_buffer_1039c664 and allocate_and_init_object_entry, passing
  *   sequential addresses from 0x5070000 to 0x5070007. The return values of the last two
  *   calls are stored at offsets 0x24 and 0x28 of the context object. Finally, it calls
- *   set_object_field_at_offset_0x10 with the context and the handle.
+ *   ui_screen_set_event_ctx with the context and the handle.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -60,6 +60,6 @@ void init_seven_config_blocks(cls_105634f0 *param_1,uint32_t param_2,void *param
   iVar2 = allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x5070007,0x15,*piVar3,
                        *(uint8_t *)((int)piVar3 + 7),piVar3[2],*(short *)((int)piVar3 + 0xe));
   param_1->field_0x28 = iVar2;
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

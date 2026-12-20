@@ -9,7 +9,7 @@
  *   It calls gui_item_add_sub_item on two of the results, then registers
  *   all 14 sub-objects into a container (pvVar16) using iterate_and_remove_list_entry.
  *   Finally, it links the container to the parent object via
- *   set_object_field_at_offset_0x10. This appears to be a virtual method (slot 5) of
+ *   ui_screen_set_event_ctx. This appears to be a virtual method (slot 5) of
  *   cls_10595f08 that sets up a collection of child components.
  * @end */
 #include "frv_intrinsics.h"
@@ -74,6 +74,6 @@ void register_fourteen_subobjects(cls_10595f08 *param_1,uint32_t param_2,void *p
   iterate_and_remove_list_entry(pvVar16,pvVar13,pvVar17,pvVar18);
   iterate_and_remove_list_entry(pvVar16,pvVar14,pvVar17,pvVar18);
   iterate_and_remove_list_entry(pvVar16,pvVar15,pvVar17,pvVar18);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar16));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar16));
   return;
 }

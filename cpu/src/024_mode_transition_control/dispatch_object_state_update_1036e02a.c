@@ -5,7 +5,7 @@
  *   Invokes a helper on an object field and conditionally calls one of three state-update
  *   routines based on a flag.
  * summary:
- *   The function first calls request_ui_sync_code_4 with the value at offset 0x14 of the
+ *   The function first calls ui_screen_request_sync_code4 with the value at offset 0x14 of the
  *   object passed in param_1. It then branches on param_2: if zero, it calls
  *   init_object_with_three_calls_1052b7a2 with the result of
  *   get_or_init_sram_block_1052b6fc; otherwise, it calls dispatch_event_with_two_helpers
@@ -23,7 +23,7 @@ void dispatch_object_state_update_1036e02a(cls_10557ecc *mode_ctrl, int state_fl
 {
   uint32_t sram_block;
 
-  request_ui_sync_code_4((void *)mode_ctrl->field_0x14);
+  ui_screen_request_sync_code4((void *)mode_ctrl->field_0x14);
   if (state_flag == 0) {
     init_object_with_three_calls_1052b7a2((uint32_t *)get_or_init_sram_block_1052b6fc());
   }

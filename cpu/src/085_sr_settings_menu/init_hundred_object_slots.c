@@ -8,7 +8,7 @@
  *   (0x1910001-0x19100a9) to allocate sub-objects of varying sizes. It invokes virtual
  *   constructors on most of these objects and then registers them all with a final object
  *   (pvVar163) via iterate_and_remove_list_entry. Finally, it links the container to the
- *   parent object using set_object_field_at_offset_0x10.
+ *   parent object using ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -805,6 +805,6 @@ void init_hundred_object_slots(cls_10597b5c *param_1,uint32_t param_2,void *para
   iterate_and_remove_list_entry(pvVar163,pvVar147,pvVar164,pvVar165);
   iterate_and_remove_list_entry(pvVar163,pvVar103,pvVar164,pvVar165);
   iterate_and_remove_list_entry(pvVar163,pvVar162,pvVar164,pvVar165);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar163));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar163));
   return;
 }

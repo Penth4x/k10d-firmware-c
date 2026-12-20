@@ -9,7 +9,7 @@
  *   0x1060000 range and varying sizes. It then links these blocks using
  *   gui_item_add_sub_item and graph_link_nextprev, and registers them
  *   with a parent object via iterate_and_remove_list_entry. The final call to
- *   set_object_field_at_offset_0x10 associates the constructed structure with the object's
+ *   ui_screen_set_event_ctx associates the constructed structure with the object's
  *   first field. This is a virtual method (slot 5) of class cls_105959b0, likely performing
  *   deferred or specific initialization of its internal components.
  * @end */
@@ -110,6 +110,6 @@ void init_object_substructures_103cc040(cls_105959b0 *param_1,uint32_t param_2,v
   graph_link_nextprev((GuiItem *)pvVar19,(int)pvVar18,0x10,pvVar23);
   graph_link_nextprev((GuiItem *)pvVar19,(int)pvVar20,0xf,pvVar23);
   graph_link_nextprev((GuiItem *)pvVar20,(int)pvVar19,0x10,pvVar23);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar21));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar21));
   return;
 }

@@ -11,7 +11,7 @@
  *   gui_item_add_sub_item and sibling/neighbor relationships using
  *   graph_link_nextprev. Finally, it registers all created objects with a manager via
  *   iterate_and_remove_list_entry and links the root object to the structure via
- *   set_object_field_at_offset_0x10. The specific subsystem (UI, data structure, etc.) is
+ *   ui_screen_set_event_ctx. The specific subsystem (UI, data structure, etc.) is
  *   not determinable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -115,6 +115,6 @@ void build_structured_object_tree(cls_10596030 *param_1,uint32_t param_2,void *p
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar14,0xf,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar17,0x10,pvVar21);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar19));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar19));
   return;
 }

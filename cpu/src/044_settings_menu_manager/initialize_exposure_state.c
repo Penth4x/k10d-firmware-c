@@ -25,10 +25,10 @@ void initialize_exposure_state(cls_105649cc *param_1)
   }
   param_1->field_0x119 = 0;
   puVar7 = &param_1->field5_0x8;
-  call_helper_on_fetched_object(puVar7,0x10);
-  call_helper_on_fetched_object(puVar7,0xf);
-  call_helper_on_fetched_object(puVar7,0xd);
-  call_helper_on_fetched_object(puVar7,0xe);
+  ui_screen_remove_table_entry(puVar7,0x10);
+  ui_screen_remove_table_entry(puVar7,0xf);
+  ui_screen_remove_table_entry(puVar7,0xd);
+  ui_screen_remove_table_entry(puVar7,0xe);
   param_1->field_0x118 = 0;
   register_two_menu_items_103a415e(param_1);
   iVar4 = call_two_helpers_in_sequence_104f1b02(param_1->field_0x28);
@@ -83,8 +83,8 @@ LAB_103a2ce4:
   param_1->field_0x4a = param_1->field_0x5a;
   register_menu_items_by_type_103a37ae(param_1);
   apply_context_state_flags(param_1);
-  dispatch_event_to_object_10492252((cls_105b4254 *)puVar7,param_1);
-  request_ui_sync_and_set_flag((cls_105b4254 *)puVar7);
-  request_ui_sync_with_flag_10491f5c(puVar7,1);
+  ui_screen_dispatch_event((cls_105b4254 *)puVar7,param_1);
+  ui_screen_request_sync_set_active((cls_105b4254 *)puVar7);
+  ui_screen_request_sync_pair_b(puVar7,1);
   return;
 }

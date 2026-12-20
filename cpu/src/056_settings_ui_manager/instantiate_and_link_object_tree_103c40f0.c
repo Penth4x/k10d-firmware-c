@@ -10,7 +10,7 @@
  *   iterate_and_remove_list_entry to attach these objects as children to parent containers
  *   and graph_link_nextprev to establish sibling relationships, constructing a complex
  *   object tree. Finally, it registers the root object with the parent context via
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -223,6 +223,6 @@ void instantiate_and_link_object_tree_103c40f0(cls_10595294 *param_1,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar30,(int)pvVar34,0x10,pvVar33);
   graph_link_nextprev((GuiItem *)pvVar30,(int)pvVar31,0xf,pvVar33);
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar30,0x10,pvVar33);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar32));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar32));
   return;
 }

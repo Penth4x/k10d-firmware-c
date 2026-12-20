@@ -9,7 +9,7 @@
  *   with the first argument and specific constants. It then sets up a local 16-byte
  *   structure on the stack with specific values (1, 7, 1, 0x18) and passes this structure
  *   to allocate_and_init_2d_buffer_1039c664 and allocate_and_init_object_entry. Finally, it
- *   calls set_object_field_at_offset_0x10 with the first argument and the result of
+ *   calls ui_screen_set_event_ctx with the first argument and the result of
  *   call_subroutine_with_offset_0x20. The specific subsystem is not identifiable from the
  *   provided pseudocode and unknown callees.
  * @end */
@@ -35,6 +35,6 @@ void configure_two_control_blocks(cls_10563114 *param_1,uint32_t param_2,void *p
   piVar2[3] = 0x18;
   allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x5020002,1,*piVar2,*(uint8_t *)((int)piVar2 + 7)
                ,piVar2[2],*(short *)((int)piVar2 + 0xe));
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

@@ -43,6 +43,6 @@ void init_object_with_eight_handles(cls_10559dac *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar1,pvVar7,puVar10,pvVar11);
   iterate_and_remove_list_entry(pvVar1,pvVar8,puVar10,pvVar11);
   iterate_and_remove_list_entry(pvVar1,pvVar9,puVar10,pvVar11);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

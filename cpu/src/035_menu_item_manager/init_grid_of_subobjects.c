@@ -338,6 +338,6 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
   iterate_and_remove_list_entry(pvVar3,pvVar12,pvVar4,pvVar15);
   iterate_and_remove_list_entry(pvVar3,pvVar13,pvVar4,pvVar15);
   iterate_and_remove_list_entry(pvVar3,pvVar14,pvVar4,pvVar15);
-  set_object_field_at_offset_0x10(param_1,pvVar3);
+  ui_screen_set_event_ctx(param_1,pvVar3);
   return;
 }

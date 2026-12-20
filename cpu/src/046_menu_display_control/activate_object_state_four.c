@@ -6,7 +6,7 @@
  *   embedded sub-objects.
  * summary:
  *   Checks if the field at offset 0x40 is not 4. If so, calls
- *   invoke_virtual_slot_on_object_array and forward_params_to_helper_1049207a twice, then
+ *   invoke_virtual_slot_on_object_array and ui_screen_upsert_table_entry twice, then
  *   invokes virtual slot 1 (offset 0xc) on seven sub-objects located at offsets 0xbc,
  *   0x100, 0xa4, 0xa8, 0xac, 0xb0, 0xb4, and 0xb8. The second call passes a boolean derived
  *   from bit 1 of the field at 0x11c. Sets the state field to 4. If a flag at 0x45 is set,
@@ -24,8 +24,8 @@ void activate_object_state_four(void *param_1)
   
   if (*(int *)((int)param_1 + 0x40) != 4) {
     invoke_virtual_slot_on_object_array((int)param_1);
-    forward_params_to_helper_1049207a((char *)((int)param_1 + 8),6,0x80);
-    forward_params_to_helper_1049207a((char *)((int)param_1 + 8),0x12,0x80);
+    ui_screen_upsert_table_entry((char *)((int)param_1 + 8),6,0x80);
+    ui_screen_upsert_table_entry((char *)((int)param_1 + 8),0x12,0x80);
     iVar1 = *(int *)(*(int *)((int)param_1 + 0xbc) + 0xc);
     (((vtbl_entry*)(iVar1))[1].fn)(*(int *)((int)param_1 + 0xbc) + (int)*(short *)(iVar1 + 8),0);
     iVar1 = *(int *)(*(int *)((int)param_1 + 100) + 0xc);

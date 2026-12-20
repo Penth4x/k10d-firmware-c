@@ -9,7 +9,7 @@
  *   For each pointer, it dereferences the vtable at offset 0xc to find the function pointer
  *   at offset 0xc (slot 1) and calls it with the adjusted object pointer and 0. It also
  *   calls menu_item_register four times with param_1+8 and invokes the same virtual slot on
- *   the results. Finally, it calls call_helper_on_fetched_pointer. The pattern suggests a
+ *   the results. Finally, it calls ui_screen_process_pair_array. The pattern suggests a
  *   cleanup or reset operation on a collection of sub-objects.
  * @end */
 #include "frv_intrinsics.h"
@@ -91,6 +91,6 @@ void invoke_virtual_slot_on_object_array(int param_1)
   (((vtbl_entry*)(iVar2))[1].fn)(*(int *)(param_1 + 0xb8) + (int)*(short *)(iVar2 + 8),0);
   iVar2 = *(int *)(*(int *)(param_1 + 0xbc) + 0xc);
   (((vtbl_entry*)(iVar2))[1].fn)(*(int *)(param_1 + 0xbc) + (int)*(short *)(iVar2 + 8),0);
-  call_helper_on_fetched_pointer();
+  ui_screen_process_pair_array();
   return;
 }

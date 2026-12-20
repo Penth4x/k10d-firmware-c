@@ -9,7 +9,7 @@
  *   to allocate memory for numerous sub-structures. It then uses
  *   iterate_and_remove_list_entry and gui_item_add_sub_item to link
  *   these sub-objects together and attach them to the parent object (param_1). Finally, it
- *   calls set_object_field_at_offset_0x10 to register the initialized structure. This
+ *   calls ui_screen_set_event_ctx to register the initialized structure. This
  *   appears to be a complex initialization routine for a subsystem with many components.
  * @end */
 #include "frv_intrinsics.h"
@@ -176,6 +176,6 @@ void init_object_substructures_103c63d8(cls_105953cc *param_1,uint32_t param_2,v
   graph_link_nextprev((GuiItem *)pvVar29,(int)pvVar28,0x10,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar29,(int)pvVar30,0xf,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar30,(int)pvVar29,0x10,pvVar34);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar31));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar31));
   return;
 }

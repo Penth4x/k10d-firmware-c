@@ -10,7 +10,7 @@
  *   call_subroutine_with_offset_0x20. It constructs a local parameter buffer and calls
  *   allocate_and_init_2d_buffer_1039c664 with a value of 1 and address 0x50f0001. It then
  *   modifies the buffer and calls allocate_and_init_object_entry with a value of 7 and
- *   address 0x50f0002. Finally, it calls set_object_field_at_offset_0x10 with the original
+ *   address 0x50f0002. Finally, it calls ui_screen_set_event_ctx with the original
  *   object and the pointer from call_subroutine_with_offset_0x20.
  * @end */
 #include "frv_intrinsics.h"
@@ -35,6 +35,6 @@ void configure_device_with_two_params(cls_10563c60 *param_1,uint32_t param_2,voi
   piVar2[3] = 0x18;
   allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x50f0002,1,*piVar2,*(uint8_t *)((int)piVar2 + 7)
                ,piVar2[2],*(short *)((int)piVar2 + 0xe));
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

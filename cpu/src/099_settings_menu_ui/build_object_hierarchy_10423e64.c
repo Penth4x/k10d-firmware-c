@@ -9,7 +9,7 @@
  *   (0x1be0001-0x1be001e) to create multiple object instances. It uses
  *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, and iterate_and_remove_list_entry to register them
- *   with a container object (pvVar16). Finally, it calls set_object_field_at_offset_0x10 to
+ *   with a container object (pvVar16). Finally, it calls ui_screen_set_event_ctx to
  *   attach the constructed structure to the parent object passed in param_1.
  * @end */
 #include "frv_intrinsics.h"
@@ -112,6 +112,6 @@ void build_object_hierarchy_10423e64(cls_1059ddb0 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar10,0x10,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar5,0xf,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar18);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar16));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar16));
   return;
 }

@@ -8,7 +8,7 @@
  *   Calls gui_factory_register_info_table to initialize the queue header at offset 0x24 of
  *   param_1. Then calls gui_factory_create_component 18 times to create slots with IDs
  *   0x3190000-0x3190012 and specific sizes. Finally, calls iterate_and_remove_list_entry
- *   for each slot to link them into the queue, and calls set_object_field_at_offset_0x10 to
+ *   for each slot to link them into the queue, and calls ui_screen_set_event_ctx to
  *   finalize the setup.
  * @end */
 #include "frv_intrinsics.h"
@@ -82,6 +82,6 @@ void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar1,pvVar17,puVar20,puVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar18,puVar20,puVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar19,puVar20,puVar21);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

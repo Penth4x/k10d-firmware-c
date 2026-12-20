@@ -9,7 +9,7 @@
  *   (0x1a80001-0x1a80015) to create sub-objects. It then links these objects using
  *   gui_decorator_set_wrapped and gui_item_add_sub_item, and registers
  *   them in a list or container via iterate_and_remove_list_entry. Finally, it associates
- *   the constructed graph with the parent object using set_object_field_at_offset_0x10. The
+ *   the constructed graph with the parent object using ui_screen_set_event_ctx. The
  *   specific subsystem is not identifiable from the provided callees.
  * @end */
 #include "frv_intrinsics.h"
@@ -92,6 +92,6 @@ void init_subsystem_object_graph(cls_10596278 *param_1,uint32_t param_2,void *pa
   iterate_and_remove_list_entry(pvVar17,pvVar16,pvVar18,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar16,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar14,0x10,pvVar19);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar17));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar17));
   return;
 }

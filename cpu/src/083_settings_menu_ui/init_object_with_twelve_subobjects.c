@@ -11,7 +11,7 @@
  *   parent structures (pvVar12 and pvVar14). It then calls iterate_and_remove_list_entry to
  *   register all twelve sub-objects with a central manager (pvVar15). Finally, it calls
  *   graph_link_nextprev to establish bidirectional links between the two parent structures
- *   and calls set_object_field_at_offset_0x10 to finalize the initialization.
+ *   and calls ui_screen_set_event_ctx to finalize the initialization.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -86,6 +86,6 @@ void init_object_with_twelve_subobjects(cls_105972a8 *param_1,uint32_t param_2,v
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

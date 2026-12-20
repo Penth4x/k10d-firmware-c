@@ -980,25 +980,25 @@
 	.SECTION	FP_10558528, CONST, LOCATE=0x10558528
 	.DATA.L	_invoke_virtual_slot_12_10373414
 	.SECTION	FP_1055857c, CONST, LOCATE=0x1055857c
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558584, CONST, LOCATE=0x10558584
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055858c, CONST, LOCATE=0x1055858c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10558594, CONST, LOCATE=0x10558594
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055859c, CONST, LOCATE=0x1055859c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105585a4, CONST, LOCATE=0x105585a4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105585ac, CONST, LOCATE=0x105585ac
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105585b4, CONST, LOCATE=0x105585b4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105585bc, CONST, LOCATE=0x105585bc
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105585c4, CONST, LOCATE=0x105585c4
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105585cc, CONST, LOCATE=0x105585cc
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105585d4, CONST, LOCATE=0x105585d4
@@ -1048,37 +1048,37 @@
 	.SECTION	FP_1055868c, CONST, LOCATE=0x1055868c
 	.DATA.L	_cls_10558568_delete
 	.SECTION	FP_10558694, CONST, LOCATE=0x10558694
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055869c, CONST, LOCATE=0x1055869c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105586a4, CONST, LOCATE=0x105586a4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105586b4, CONST, LOCATE=0x105586b4
 	.DATA.L	_cls_10558568_delete
 	.SECTION	FP_105586bc, CONST, LOCATE=0x105586bc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105586c4, CONST, LOCATE=0x105586c4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105586e0, CONST, LOCATE=0x105586e0
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105586e8, CONST, LOCATE=0x105586e8
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105586f0, CONST, LOCATE=0x105586f0
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105586f8, CONST, LOCATE=0x105586f8
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558700, CONST, LOCATE=0x10558700
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10558708, CONST, LOCATE=0x10558708
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558710, CONST, LOCATE=0x10558710
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558718, CONST, LOCATE=0x10558718
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558720, CONST, LOCATE=0x10558720
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558728, CONST, LOCATE=0x10558728
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558730, CONST, LOCATE=0x10558730
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10558738, CONST, LOCATE=0x10558738
@@ -1128,37 +1128,37 @@
 	.SECTION	FP_105587f0, CONST, LOCATE=0x105587f0
 	.DATA.L	_cls_105586cc_delete
 	.SECTION	FP_105587f8, CONST, LOCATE=0x105587f8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558800, CONST, LOCATE=0x10558800
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558808, CONST, LOCATE=0x10558808
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558818, CONST, LOCATE=0x10558818
 	.DATA.L	_cls_105586cc_delete
 	.SECTION	FP_10558820, CONST, LOCATE=0x10558820
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558828, CONST, LOCATE=0x10558828
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558844, CONST, LOCATE=0x10558844
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1055884c, CONST, LOCATE=0x1055884c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558854, CONST, LOCATE=0x10558854
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1055885c, CONST, LOCATE=0x1055885c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558864, CONST, LOCATE=0x10558864
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1055886c, CONST, LOCATE=0x1055886c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558874, CONST, LOCATE=0x10558874
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055887c, CONST, LOCATE=0x1055887c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558884, CONST, LOCATE=0x10558884
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055888c, CONST, LOCATE=0x1055888c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558894, CONST, LOCATE=0x10558894
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_1055889c, CONST, LOCATE=0x1055889c
@@ -1208,37 +1208,37 @@
 	.SECTION	FP_10558954, CONST, LOCATE=0x10558954
 	.DATA.L	_cls_10558830_delete
 	.SECTION	FP_1055895c, CONST, LOCATE=0x1055895c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558964, CONST, LOCATE=0x10558964
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055896c, CONST, LOCATE=0x1055896c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055897c, CONST, LOCATE=0x1055897c
 	.DATA.L	_cls_10558830_delete
 	.SECTION	FP_10558984, CONST, LOCATE=0x10558984
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055898c, CONST, LOCATE=0x1055898c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105589a4, CONST, LOCATE=0x105589a4
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105589ac, CONST, LOCATE=0x105589ac
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105589b4, CONST, LOCATE=0x105589b4
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105589bc, CONST, LOCATE=0x105589bc
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105589c4, CONST, LOCATE=0x105589c4
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105589cc, CONST, LOCATE=0x105589cc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105589d4, CONST, LOCATE=0x105589d4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105589dc, CONST, LOCATE=0x105589dc
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105589e4, CONST, LOCATE=0x105589e4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105589ec, CONST, LOCATE=0x105589ec
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105589f4, CONST, LOCATE=0x105589f4
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105589fc, CONST, LOCATE=0x105589fc
@@ -1252,37 +1252,37 @@
 	.SECTION	FP_10558a24, CONST, LOCATE=0x10558a24
 	.DATA.L	_cls_10558990_delete
 	.SECTION	FP_10558a2c, CONST, LOCATE=0x10558a2c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558a34, CONST, LOCATE=0x10558a34
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558a3c, CONST, LOCATE=0x10558a3c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558a4c, CONST, LOCATE=0x10558a4c
 	.DATA.L	_cls_10558990_delete
 	.SECTION	FP_10558a54, CONST, LOCATE=0x10558a54
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558a5c, CONST, LOCATE=0x10558a5c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558a74, CONST, LOCATE=0x10558a74
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558a7c, CONST, LOCATE=0x10558a7c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558a84, CONST, LOCATE=0x10558a84
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10558a8c, CONST, LOCATE=0x10558a8c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558a94, CONST, LOCATE=0x10558a94
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10558a9c, CONST, LOCATE=0x10558a9c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558aa4, CONST, LOCATE=0x10558aa4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558aac, CONST, LOCATE=0x10558aac
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558ab4, CONST, LOCATE=0x10558ab4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558abc, CONST, LOCATE=0x10558abc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558ac4, CONST, LOCATE=0x10558ac4
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10558acc, CONST, LOCATE=0x10558acc
@@ -1296,37 +1296,37 @@
 	.SECTION	FP_10558af4, CONST, LOCATE=0x10558af4
 	.DATA.L	_cls_10558a60_delete
 	.SECTION	FP_10558afc, CONST, LOCATE=0x10558afc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558b04, CONST, LOCATE=0x10558b04
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558b0c, CONST, LOCATE=0x10558b0c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558b1c, CONST, LOCATE=0x10558b1c
 	.DATA.L	_cls_10558a60_delete
 	.SECTION	FP_10558b24, CONST, LOCATE=0x10558b24
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558b2c, CONST, LOCATE=0x10558b2c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558b48, CONST, LOCATE=0x10558b48
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558b50, CONST, LOCATE=0x10558b50
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558b58, CONST, LOCATE=0x10558b58
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10558b60, CONST, LOCATE=0x10558b60
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558b68, CONST, LOCATE=0x10558b68
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10558b70, CONST, LOCATE=0x10558b70
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558b78, CONST, LOCATE=0x10558b78
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558b80, CONST, LOCATE=0x10558b80
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558b88, CONST, LOCATE=0x10558b88
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558b90, CONST, LOCATE=0x10558b90
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558b98, CONST, LOCATE=0x10558b98
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10558ba0, CONST, LOCATE=0x10558ba0
@@ -1340,37 +1340,37 @@
 	.SECTION	FP_10558bc8, CONST, LOCATE=0x10558bc8
 	.DATA.L	_cls_10558b34_delete
 	.SECTION	FP_10558bd0, CONST, LOCATE=0x10558bd0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558bd8, CONST, LOCATE=0x10558bd8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558be0, CONST, LOCATE=0x10558be0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558bf0, CONST, LOCATE=0x10558bf0
 	.DATA.L	_cls_10558b34_delete
 	.SECTION	FP_10558bf8, CONST, LOCATE=0x10558bf8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558c00, CONST, LOCATE=0x10558c00
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558c18, CONST, LOCATE=0x10558c18
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558c20, CONST, LOCATE=0x10558c20
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558c28, CONST, LOCATE=0x10558c28
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10558c30, CONST, LOCATE=0x10558c30
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558c38, CONST, LOCATE=0x10558c38
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10558c40, CONST, LOCATE=0x10558c40
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558c48, CONST, LOCATE=0x10558c48
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558c50, CONST, LOCATE=0x10558c50
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558c58, CONST, LOCATE=0x10558c58
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558c60, CONST, LOCATE=0x10558c60
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558c68, CONST, LOCATE=0x10558c68
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10558c70, CONST, LOCATE=0x10558c70
@@ -1384,37 +1384,37 @@
 	.SECTION	FP_10558c98, CONST, LOCATE=0x10558c98
 	.DATA.L	_cls_10558c04_delete
 	.SECTION	FP_10558ca0, CONST, LOCATE=0x10558ca0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558ca8, CONST, LOCATE=0x10558ca8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558cb0, CONST, LOCATE=0x10558cb0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558cc0, CONST, LOCATE=0x10558cc0
 	.DATA.L	_cls_10558c04_delete
 	.SECTION	FP_10558cc8, CONST, LOCATE=0x10558cc8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558cd0, CONST, LOCATE=0x10558cd0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558db8, CONST, LOCATE=0x10558db8
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558dc0, CONST, LOCATE=0x10558dc0
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558dc8, CONST, LOCATE=0x10558dc8
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10558dd0, CONST, LOCATE=0x10558dd0
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558dd8, CONST, LOCATE=0x10558dd8
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10558de0, CONST, LOCATE=0x10558de0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558de8, CONST, LOCATE=0x10558de8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558df0, CONST, LOCATE=0x10558df0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558df8, CONST, LOCATE=0x10558df8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558e00, CONST, LOCATE=0x10558e00
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558e08, CONST, LOCATE=0x10558e08
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10558e10, CONST, LOCATE=0x10558e10
@@ -1428,37 +1428,37 @@
 	.SECTION	FP_10558e38, CONST, LOCATE=0x10558e38
 	.DATA.L	_cls_10558da4_delete
 	.SECTION	FP_10558e40, CONST, LOCATE=0x10558e40
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558e48, CONST, LOCATE=0x10558e48
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558e50, CONST, LOCATE=0x10558e50
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558e60, CONST, LOCATE=0x10558e60
 	.DATA.L	_cls_10558da4_delete
 	.SECTION	FP_10558e68, CONST, LOCATE=0x10558e68
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558e70, CONST, LOCATE=0x10558e70
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558e88, CONST, LOCATE=0x10558e88
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558e90, CONST, LOCATE=0x10558e90
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558e98, CONST, LOCATE=0x10558e98
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10558ea0, CONST, LOCATE=0x10558ea0
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10558ea8, CONST, LOCATE=0x10558ea8
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10558eb0, CONST, LOCATE=0x10558eb0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558eb8, CONST, LOCATE=0x10558eb8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558ec0, CONST, LOCATE=0x10558ec0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558ec8, CONST, LOCATE=0x10558ec8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558ed0, CONST, LOCATE=0x10558ed0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558ed8, CONST, LOCATE=0x10558ed8
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10558ee0, CONST, LOCATE=0x10558ee0
@@ -1508,37 +1508,37 @@
 	.SECTION	FP_10558f98, CONST, LOCATE=0x10558f98
 	.DATA.L	_cls_10558e74_delete
 	.SECTION	FP_10558fa0, CONST, LOCATE=0x10558fa0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10558fa8, CONST, LOCATE=0x10558fa8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10558fb0, CONST, LOCATE=0x10558fb0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10558fc0, CONST, LOCATE=0x10558fc0
 	.DATA.L	_cls_10558e74_delete
 	.SECTION	FP_10558fc8, CONST, LOCATE=0x10558fc8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10558fd0, CONST, LOCATE=0x10558fd0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10558fe8, CONST, LOCATE=0x10558fe8
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10558ff0, CONST, LOCATE=0x10558ff0
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10558ff8, CONST, LOCATE=0x10558ff8
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559000, CONST, LOCATE=0x10559000
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559008, CONST, LOCATE=0x10559008
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559010, CONST, LOCATE=0x10559010
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559018, CONST, LOCATE=0x10559018
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559020, CONST, LOCATE=0x10559020
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559028, CONST, LOCATE=0x10559028
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559030, CONST, LOCATE=0x10559030
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559038, CONST, LOCATE=0x10559038
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559040, CONST, LOCATE=0x10559040
@@ -1552,37 +1552,37 @@
 	.SECTION	FP_10559068, CONST, LOCATE=0x10559068
 	.DATA.L	_cls_10558fd4_delete
 	.SECTION	FP_10559070, CONST, LOCATE=0x10559070
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559078, CONST, LOCATE=0x10559078
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559080, CONST, LOCATE=0x10559080
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559090, CONST, LOCATE=0x10559090
 	.DATA.L	_cls_10558fd4_delete
 	.SECTION	FP_10559098, CONST, LOCATE=0x10559098
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105590a0, CONST, LOCATE=0x105590a0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105590cc, CONST, LOCATE=0x105590cc
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105590d4, CONST, LOCATE=0x105590d4
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105590dc, CONST, LOCATE=0x105590dc
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105590e4, CONST, LOCATE=0x105590e4
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105590ec, CONST, LOCATE=0x105590ec
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105590f4, CONST, LOCATE=0x105590f4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105590fc, CONST, LOCATE=0x105590fc
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559104, CONST, LOCATE=0x10559104
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055910c, CONST, LOCATE=0x1055910c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559114, CONST, LOCATE=0x10559114
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055911c, CONST, LOCATE=0x1055911c
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559124, CONST, LOCATE=0x10559124
@@ -1632,37 +1632,37 @@
 	.SECTION	FP_105591dc, CONST, LOCATE=0x105591dc
 	.DATA.L	_cls_105590b8_delete
 	.SECTION	FP_105591e4, CONST, LOCATE=0x105591e4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105591ec, CONST, LOCATE=0x105591ec
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105591f4, CONST, LOCATE=0x105591f4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559204, CONST, LOCATE=0x10559204
 	.DATA.L	_cls_105590b8_delete
 	.SECTION	FP_1055920c, CONST, LOCATE=0x1055920c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559214, CONST, LOCATE=0x10559214
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055922c, CONST, LOCATE=0x1055922c
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559234, CONST, LOCATE=0x10559234
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055923c, CONST, LOCATE=0x1055923c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559244, CONST, LOCATE=0x10559244
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055924c, CONST, LOCATE=0x1055924c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559254, CONST, LOCATE=0x10559254
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055925c, CONST, LOCATE=0x1055925c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559264, CONST, LOCATE=0x10559264
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055926c, CONST, LOCATE=0x1055926c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559274, CONST, LOCATE=0x10559274
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055927c, CONST, LOCATE=0x1055927c
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559284, CONST, LOCATE=0x10559284
@@ -1676,37 +1676,37 @@
 	.SECTION	FP_105592ac, CONST, LOCATE=0x105592ac
 	.DATA.L	_cls_10559218_delete
 	.SECTION	FP_105592b4, CONST, LOCATE=0x105592b4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105592bc, CONST, LOCATE=0x105592bc
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105592c4, CONST, LOCATE=0x105592c4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105592d4, CONST, LOCATE=0x105592d4
 	.DATA.L	_cls_10559218_delete
 	.SECTION	FP_105592dc, CONST, LOCATE=0x105592dc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105592e4, CONST, LOCATE=0x105592e4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105592fc, CONST, LOCATE=0x105592fc
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559304, CONST, LOCATE=0x10559304
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055930c, CONST, LOCATE=0x1055930c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559314, CONST, LOCATE=0x10559314
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055931c, CONST, LOCATE=0x1055931c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559324, CONST, LOCATE=0x10559324
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055932c, CONST, LOCATE=0x1055932c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559334, CONST, LOCATE=0x10559334
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055933c, CONST, LOCATE=0x1055933c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559344, CONST, LOCATE=0x10559344
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055934c, CONST, LOCATE=0x1055934c
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559354, CONST, LOCATE=0x10559354
@@ -1756,37 +1756,37 @@
 	.SECTION	FP_1055940c, CONST, LOCATE=0x1055940c
 	.DATA.L	_cls_105592e8_delete
 	.SECTION	FP_10559414, CONST, LOCATE=0x10559414
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055941c, CONST, LOCATE=0x1055941c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559424, CONST, LOCATE=0x10559424
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559434, CONST, LOCATE=0x10559434
 	.DATA.L	_cls_105592e8_delete
 	.SECTION	FP_1055943c, CONST, LOCATE=0x1055943c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559444, CONST, LOCATE=0x10559444
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055945c, CONST, LOCATE=0x1055945c
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559464, CONST, LOCATE=0x10559464
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055946c, CONST, LOCATE=0x1055946c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559474, CONST, LOCATE=0x10559474
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055947c, CONST, LOCATE=0x1055947c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559484, CONST, LOCATE=0x10559484
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055948c, CONST, LOCATE=0x1055948c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559494, CONST, LOCATE=0x10559494
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055949c, CONST, LOCATE=0x1055949c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105594a4, CONST, LOCATE=0x105594a4
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105594ac, CONST, LOCATE=0x105594ac
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105594b4, CONST, LOCATE=0x105594b4
@@ -1836,37 +1836,37 @@
 	.SECTION	FP_1055956c, CONST, LOCATE=0x1055956c
 	.DATA.L	_cls_10559448_delete
 	.SECTION	FP_10559574, CONST, LOCATE=0x10559574
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055957c, CONST, LOCATE=0x1055957c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559584, CONST, LOCATE=0x10559584
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559594, CONST, LOCATE=0x10559594
 	.DATA.L	_cls_10559448_delete
 	.SECTION	FP_1055959c, CONST, LOCATE=0x1055959c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105595a4, CONST, LOCATE=0x105595a4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105595bc, CONST, LOCATE=0x105595bc
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105595c4, CONST, LOCATE=0x105595c4
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105595cc, CONST, LOCATE=0x105595cc
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105595d4, CONST, LOCATE=0x105595d4
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105595dc, CONST, LOCATE=0x105595dc
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105595e4, CONST, LOCATE=0x105595e4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105595ec, CONST, LOCATE=0x105595ec
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105595f4, CONST, LOCATE=0x105595f4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105595fc, CONST, LOCATE=0x105595fc
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559604, CONST, LOCATE=0x10559604
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055960c, CONST, LOCATE=0x1055960c
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559614, CONST, LOCATE=0x10559614
@@ -1880,37 +1880,37 @@
 	.SECTION	FP_1055963c, CONST, LOCATE=0x1055963c
 	.DATA.L	_cls_105595a8_delete
 	.SECTION	FP_10559644, CONST, LOCATE=0x10559644
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055964c, CONST, LOCATE=0x1055964c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559654, CONST, LOCATE=0x10559654
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559664, CONST, LOCATE=0x10559664
 	.DATA.L	_cls_105595a8_delete
 	.SECTION	FP_1055966c, CONST, LOCATE=0x1055966c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559674, CONST, LOCATE=0x10559674
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055968c, CONST, LOCATE=0x1055968c
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559694, CONST, LOCATE=0x10559694
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055969c, CONST, LOCATE=0x1055969c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105596a4, CONST, LOCATE=0x105596a4
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105596ac, CONST, LOCATE=0x105596ac
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105596b4, CONST, LOCATE=0x105596b4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105596bc, CONST, LOCATE=0x105596bc
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105596c4, CONST, LOCATE=0x105596c4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105596cc, CONST, LOCATE=0x105596cc
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105596d4, CONST, LOCATE=0x105596d4
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105596dc, CONST, LOCATE=0x105596dc
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105596e4, CONST, LOCATE=0x105596e4
@@ -1924,37 +1924,37 @@
 	.SECTION	FP_1055970c, CONST, LOCATE=0x1055970c
 	.DATA.L	_cls_10559678_delete
 	.SECTION	FP_10559714, CONST, LOCATE=0x10559714
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055971c, CONST, LOCATE=0x1055971c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559724, CONST, LOCATE=0x10559724
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559734, CONST, LOCATE=0x10559734
 	.DATA.L	_cls_10559678_delete
 	.SECTION	FP_1055973c, CONST, LOCATE=0x1055973c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559744, CONST, LOCATE=0x10559744
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559774, CONST, LOCATE=0x10559774
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1055977c, CONST, LOCATE=0x1055977c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10559784, CONST, LOCATE=0x10559784
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1055978c, CONST, LOCATE=0x1055978c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559794, CONST, LOCATE=0x10559794
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1055979c, CONST, LOCATE=0x1055979c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105597a4, CONST, LOCATE=0x105597a4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105597ac, CONST, LOCATE=0x105597ac
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105597b4, CONST, LOCATE=0x105597b4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105597bc, CONST, LOCATE=0x105597bc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105597c4, CONST, LOCATE=0x105597c4
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105597cc, CONST, LOCATE=0x105597cc
@@ -1968,37 +1968,37 @@
 	.SECTION	FP_105597f4, CONST, LOCATE=0x105597f4
 	.DATA.L	_cls_10559760_delete
 	.SECTION	FP_105597fc, CONST, LOCATE=0x105597fc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559804, CONST, LOCATE=0x10559804
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055980c, CONST, LOCATE=0x1055980c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055981c, CONST, LOCATE=0x1055981c
 	.DATA.L	_cls_10559760_delete
 	.SECTION	FP_10559824, CONST, LOCATE=0x10559824
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055982c, CONST, LOCATE=0x1055982c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559b30, CONST, LOCATE=0x10559b30
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559b38, CONST, LOCATE=0x10559b38
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10559b40, CONST, LOCATE=0x10559b40
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559b48, CONST, LOCATE=0x10559b48
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559b50, CONST, LOCATE=0x10559b50
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559b58, CONST, LOCATE=0x10559b58
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559b60, CONST, LOCATE=0x10559b60
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559b68, CONST, LOCATE=0x10559b68
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559b70, CONST, LOCATE=0x10559b70
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559b78, CONST, LOCATE=0x10559b78
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559b80, CONST, LOCATE=0x10559b80
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559b88, CONST, LOCATE=0x10559b88
@@ -2012,37 +2012,37 @@
 	.SECTION	FP_10559bb0, CONST, LOCATE=0x10559bb0
 	.DATA.L	_cls_10559b1c_delete
 	.SECTION	FP_10559bb8, CONST, LOCATE=0x10559bb8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559bc0, CONST, LOCATE=0x10559bc0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559bc8, CONST, LOCATE=0x10559bc8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559bd8, CONST, LOCATE=0x10559bd8
 	.DATA.L	_cls_10559b1c_delete
 	.SECTION	FP_10559be0, CONST, LOCATE=0x10559be0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559be8, CONST, LOCATE=0x10559be8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559c60, CONST, LOCATE=0x10559c60
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559c68, CONST, LOCATE=0x10559c68
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10559c70, CONST, LOCATE=0x10559c70
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559c78, CONST, LOCATE=0x10559c78
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559c80, CONST, LOCATE=0x10559c80
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559c88, CONST, LOCATE=0x10559c88
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559c90, CONST, LOCATE=0x10559c90
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559c98, CONST, LOCATE=0x10559c98
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559ca0, CONST, LOCATE=0x10559ca0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559ca8, CONST, LOCATE=0x10559ca8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559cb0, CONST, LOCATE=0x10559cb0
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559cb8, CONST, LOCATE=0x10559cb8
@@ -2092,37 +2092,37 @@
 	.SECTION	FP_10559d70, CONST, LOCATE=0x10559d70
 	.DATA.L	_cls_10559c4c_delete
 	.SECTION	FP_10559d78, CONST, LOCATE=0x10559d78
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559d80, CONST, LOCATE=0x10559d80
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559d88, CONST, LOCATE=0x10559d88
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559d98, CONST, LOCATE=0x10559d98
 	.DATA.L	_cls_10559c4c_delete
 	.SECTION	FP_10559da0, CONST, LOCATE=0x10559da0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559da8, CONST, LOCATE=0x10559da8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559dc0, CONST, LOCATE=0x10559dc0
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559dc8, CONST, LOCATE=0x10559dc8
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10559dd0, CONST, LOCATE=0x10559dd0
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559dd8, CONST, LOCATE=0x10559dd8
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559de0, CONST, LOCATE=0x10559de0
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559de8, CONST, LOCATE=0x10559de8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559df0, CONST, LOCATE=0x10559df0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559df8, CONST, LOCATE=0x10559df8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559e00, CONST, LOCATE=0x10559e00
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559e08, CONST, LOCATE=0x10559e08
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559e10, CONST, LOCATE=0x10559e10
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559e18, CONST, LOCATE=0x10559e18
@@ -2136,37 +2136,37 @@
 	.SECTION	FP_10559e40, CONST, LOCATE=0x10559e40
 	.DATA.L	_cls_10559dac_delete
 	.SECTION	FP_10559e48, CONST, LOCATE=0x10559e48
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559e50, CONST, LOCATE=0x10559e50
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559e58, CONST, LOCATE=0x10559e58
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559e68, CONST, LOCATE=0x10559e68
 	.DATA.L	_cls_10559dac_delete
 	.SECTION	FP_10559e70, CONST, LOCATE=0x10559e70
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559e78, CONST, LOCATE=0x10559e78
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559e90, CONST, LOCATE=0x10559e90
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559e98, CONST, LOCATE=0x10559e98
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10559ea0, CONST, LOCATE=0x10559ea0
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559ea8, CONST, LOCATE=0x10559ea8
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559eb0, CONST, LOCATE=0x10559eb0
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559eb8, CONST, LOCATE=0x10559eb8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559ec0, CONST, LOCATE=0x10559ec0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559ec8, CONST, LOCATE=0x10559ec8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559ed0, CONST, LOCATE=0x10559ed0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559ed8, CONST, LOCATE=0x10559ed8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559ee0, CONST, LOCATE=0x10559ee0
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_10559ee8, CONST, LOCATE=0x10559ee8
@@ -2180,37 +2180,37 @@
 	.SECTION	FP_10559f10, CONST, LOCATE=0x10559f10
 	.DATA.L	_cls_10559e7c_delete
 	.SECTION	FP_10559f18, CONST, LOCATE=0x10559f18
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10559f20, CONST, LOCATE=0x10559f20
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10559f28, CONST, LOCATE=0x10559f28
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10559f38, CONST, LOCATE=0x10559f38
 	.DATA.L	_cls_10559e7c_delete
 	.SECTION	FP_10559f40, CONST, LOCATE=0x10559f40
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10559f48, CONST, LOCATE=0x10559f48
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10559fd4, CONST, LOCATE=0x10559fd4
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10559fdc, CONST, LOCATE=0x10559fdc
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10559fe4, CONST, LOCATE=0x10559fe4
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10559fec, CONST, LOCATE=0x10559fec
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10559ff4, CONST, LOCATE=0x10559ff4
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10559ffc, CONST, LOCATE=0x10559ffc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a004, CONST, LOCATE=0x1055a004
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a00c, CONST, LOCATE=0x1055a00c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a014, CONST, LOCATE=0x1055a014
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a01c, CONST, LOCATE=0x1055a01c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a024, CONST, LOCATE=0x1055a024
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_1055a02c, CONST, LOCATE=0x1055a02c
@@ -2224,37 +2224,37 @@
 	.SECTION	FP_1055a054, CONST, LOCATE=0x1055a054
 	.DATA.L	_cls_10559fc0_delete
 	.SECTION	FP_1055a05c, CONST, LOCATE=0x1055a05c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a064, CONST, LOCATE=0x1055a064
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a06c, CONST, LOCATE=0x1055a06c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a07c, CONST, LOCATE=0x1055a07c
 	.DATA.L	_cls_10559fc0_delete
 	.SECTION	FP_1055a084, CONST, LOCATE=0x1055a084
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a08c, CONST, LOCATE=0x1055a08c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a0a4, CONST, LOCATE=0x1055a0a4
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1055a0ac, CONST, LOCATE=0x1055a0ac
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055a0b4, CONST, LOCATE=0x1055a0b4
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1055a0bc, CONST, LOCATE=0x1055a0bc
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055a0c4, CONST, LOCATE=0x1055a0c4
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1055a0cc, CONST, LOCATE=0x1055a0cc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a0d4, CONST, LOCATE=0x1055a0d4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a0dc, CONST, LOCATE=0x1055a0dc
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a0e4, CONST, LOCATE=0x1055a0e4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a0ec, CONST, LOCATE=0x1055a0ec
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a0f4, CONST, LOCATE=0x1055a0f4
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_1055a0fc, CONST, LOCATE=0x1055a0fc
@@ -2268,37 +2268,37 @@
 	.SECTION	FP_1055a124, CONST, LOCATE=0x1055a124
 	.DATA.L	_cls_1055a090_delete
 	.SECTION	FP_1055a12c, CONST, LOCATE=0x1055a12c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a134, CONST, LOCATE=0x1055a134
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a13c, CONST, LOCATE=0x1055a13c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a14c, CONST, LOCATE=0x1055a14c
 	.DATA.L	_cls_1055a090_delete
 	.SECTION	FP_1055a154, CONST, LOCATE=0x1055a154
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a15c, CONST, LOCATE=0x1055a15c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a178, CONST, LOCATE=0x1055a178
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1055a180, CONST, LOCATE=0x1055a180
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055a188, CONST, LOCATE=0x1055a188
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1055a190, CONST, LOCATE=0x1055a190
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055a198, CONST, LOCATE=0x1055a198
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1055a1a0, CONST, LOCATE=0x1055a1a0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a1a8, CONST, LOCATE=0x1055a1a8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a1b0, CONST, LOCATE=0x1055a1b0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a1b8, CONST, LOCATE=0x1055a1b8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a1c0, CONST, LOCATE=0x1055a1c0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a1c8, CONST, LOCATE=0x1055a1c8
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_1055a1d0, CONST, LOCATE=0x1055a1d0
@@ -2312,37 +2312,37 @@
 	.SECTION	FP_1055a1f8, CONST, LOCATE=0x1055a1f8
 	.DATA.L	_cls_1055a164_delete
 	.SECTION	FP_1055a200, CONST, LOCATE=0x1055a200
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a208, CONST, LOCATE=0x1055a208
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a210, CONST, LOCATE=0x1055a210
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a220, CONST, LOCATE=0x1055a220
 	.DATA.L	_cls_1055a164_delete
 	.SECTION	FP_1055a228, CONST, LOCATE=0x1055a228
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a230, CONST, LOCATE=0x1055a230
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a248, CONST, LOCATE=0x1055a248
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1055a250, CONST, LOCATE=0x1055a250
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1055a258, CONST, LOCATE=0x1055a258
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1055a260, CONST, LOCATE=0x1055a260
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1055a268, CONST, LOCATE=0x1055a268
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1055a270, CONST, LOCATE=0x1055a270
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a278, CONST, LOCATE=0x1055a278
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a280, CONST, LOCATE=0x1055a280
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a288, CONST, LOCATE=0x1055a288
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a290, CONST, LOCATE=0x1055a290
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a298, CONST, LOCATE=0x1055a298
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_1055a2a0, CONST, LOCATE=0x1055a2a0
@@ -2356,15 +2356,15 @@
 	.SECTION	FP_1055a2c8, CONST, LOCATE=0x1055a2c8
 	.DATA.L	_cls_1055a234_delete
 	.SECTION	FP_1055a2d0, CONST, LOCATE=0x1055a2d0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1055a2d8, CONST, LOCATE=0x1055a2d8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1055a2e0, CONST, LOCATE=0x1055a2e0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1055a2f0, CONST, LOCATE=0x1055a2f0
 	.DATA.L	_cls_1055a234_delete
 	.SECTION	FP_1055a2f8, CONST, LOCATE=0x1055a2f8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1055a300, CONST, LOCATE=0x1055a300
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1055a320, CONST, LOCATE=0x1055a320
@@ -3052,25 +3052,25 @@
 	.SECTION	FP_1056310c, CONST, LOCATE=0x1056310c
 	.DATA.L	_empty_stub_10397330
 	.SECTION	FP_10563128, CONST, LOCATE=0x10563128
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563130, CONST, LOCATE=0x10563130
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563138, CONST, LOCATE=0x10563138
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563140, CONST, LOCATE=0x10563140
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563148, CONST, LOCATE=0x10563148
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563150, CONST, LOCATE=0x10563150
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563158, CONST, LOCATE=0x10563158
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563160, CONST, LOCATE=0x10563160
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563168, CONST, LOCATE=0x10563168
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563170, CONST, LOCATE=0x10563170
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563178, CONST, LOCATE=0x10563178
 	.DATA.L	_return_0_stub_1039774a
 	.SECTION	FP_10563180, CONST, LOCATE=0x10563180
@@ -3078,37 +3078,37 @@
 	.SECTION	FP_10563190, CONST, LOCATE=0x10563190
 	.DATA.L	_cls_10563114_delete
 	.SECTION	FP_10563198, CONST, LOCATE=0x10563198
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105631a0, CONST, LOCATE=0x105631a0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105631a8, CONST, LOCATE=0x105631a8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105631b8, CONST, LOCATE=0x105631b8
 	.DATA.L	_cls_10563114_delete
 	.SECTION	FP_105631c0, CONST, LOCATE=0x105631c0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105631c8, CONST, LOCATE=0x105631c8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105631e4, CONST, LOCATE=0x105631e4
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105631ec, CONST, LOCATE=0x105631ec
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105631f4, CONST, LOCATE=0x105631f4
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105631fc, CONST, LOCATE=0x105631fc
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563204, CONST, LOCATE=0x10563204
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1056320c, CONST, LOCATE=0x1056320c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563214, CONST, LOCATE=0x10563214
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1056321c, CONST, LOCATE=0x1056321c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563224, CONST, LOCATE=0x10563224
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1056322c, CONST, LOCATE=0x1056322c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563234, CONST, LOCATE=0x10563234
 	.DATA.L	_return_0_stub_10397b5c
 	.SECTION	FP_1056323c, CONST, LOCATE=0x1056323c
@@ -3116,37 +3116,37 @@
 	.SECTION	FP_1056324c, CONST, LOCATE=0x1056324c
 	.DATA.L	_cls_105631d0_delete
 	.SECTION	FP_10563254, CONST, LOCATE=0x10563254
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1056325c, CONST, LOCATE=0x1056325c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563264, CONST, LOCATE=0x10563264
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563274, CONST, LOCATE=0x10563274
 	.DATA.L	_cls_105631d0_delete
 	.SECTION	FP_1056327c, CONST, LOCATE=0x1056327c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563284, CONST, LOCATE=0x10563284
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105632a0, CONST, LOCATE=0x105632a0
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105632a8, CONST, LOCATE=0x105632a8
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105632b0, CONST, LOCATE=0x105632b0
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105632b8, CONST, LOCATE=0x105632b8
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105632c0, CONST, LOCATE=0x105632c0
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105632c8, CONST, LOCATE=0x105632c8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105632d0, CONST, LOCATE=0x105632d0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105632d8, CONST, LOCATE=0x105632d8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105632e0, CONST, LOCATE=0x105632e0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105632e8, CONST, LOCATE=0x105632e8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105632f0, CONST, LOCATE=0x105632f0
 	.DATA.L	_return_0_stub_10397f7c
 	.SECTION	FP_105632f8, CONST, LOCATE=0x105632f8
@@ -3154,37 +3154,37 @@
 	.SECTION	FP_10563308, CONST, LOCATE=0x10563308
 	.DATA.L	_cls_1056328c_delete
 	.SECTION	FP_10563310, CONST, LOCATE=0x10563310
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563318, CONST, LOCATE=0x10563318
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563320, CONST, LOCATE=0x10563320
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563330, CONST, LOCATE=0x10563330
 	.DATA.L	_cls_1056328c_delete
 	.SECTION	FP_10563338, CONST, LOCATE=0x10563338
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563340, CONST, LOCATE=0x10563340
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1056335c, CONST, LOCATE=0x1056335c
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563364, CONST, LOCATE=0x10563364
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1056336c, CONST, LOCATE=0x1056336c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563374, CONST, LOCATE=0x10563374
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1056337c, CONST, LOCATE=0x1056337c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563384, CONST, LOCATE=0x10563384
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1056338c, CONST, LOCATE=0x1056338c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563394, CONST, LOCATE=0x10563394
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1056339c, CONST, LOCATE=0x1056339c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105633a4, CONST, LOCATE=0x105633a4
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105633ac, CONST, LOCATE=0x105633ac
 	.DATA.L	_return_0_stub_10398362
 	.SECTION	FP_105633b4, CONST, LOCATE=0x105633b4
@@ -3192,37 +3192,37 @@
 	.SECTION	FP_105633c4, CONST, LOCATE=0x105633c4
 	.DATA.L	_cls_10563348_delete
 	.SECTION	FP_105633cc, CONST, LOCATE=0x105633cc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105633d4, CONST, LOCATE=0x105633d4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105633dc, CONST, LOCATE=0x105633dc
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105633ec, CONST, LOCATE=0x105633ec
 	.DATA.L	_cls_10563348_delete
 	.SECTION	FP_105633f4, CONST, LOCATE=0x105633f4
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105633fc, CONST, LOCATE=0x105633fc
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563418, CONST, LOCATE=0x10563418
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563420, CONST, LOCATE=0x10563420
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563428, CONST, LOCATE=0x10563428
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563430, CONST, LOCATE=0x10563430
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563438, CONST, LOCATE=0x10563438
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563440, CONST, LOCATE=0x10563440
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563448, CONST, LOCATE=0x10563448
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563450, CONST, LOCATE=0x10563450
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563458, CONST, LOCATE=0x10563458
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563460, CONST, LOCATE=0x10563460
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563468, CONST, LOCATE=0x10563468
 	.DATA.L	_dispatch_command_by_code_10398960
 	.SECTION	FP_10563470, CONST, LOCATE=0x10563470
@@ -3230,37 +3230,37 @@
 	.SECTION	FP_10563480, CONST, LOCATE=0x10563480
 	.DATA.L	_cls_10563404_delete
 	.SECTION	FP_10563488, CONST, LOCATE=0x10563488
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563490, CONST, LOCATE=0x10563490
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563498, CONST, LOCATE=0x10563498
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105634a8, CONST, LOCATE=0x105634a8
 	.DATA.L	_cls_10563404_delete
 	.SECTION	FP_105634b0, CONST, LOCATE=0x105634b0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105634b8, CONST, LOCATE=0x105634b8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563504, CONST, LOCATE=0x10563504
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1056350c, CONST, LOCATE=0x1056350c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563514, CONST, LOCATE=0x10563514
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1056351c, CONST, LOCATE=0x1056351c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563524, CONST, LOCATE=0x10563524
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1056352c, CONST, LOCATE=0x1056352c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563534, CONST, LOCATE=0x10563534
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1056353c, CONST, LOCATE=0x1056353c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563544, CONST, LOCATE=0x10563544
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1056354c, CONST, LOCATE=0x1056354c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563554, CONST, LOCATE=0x10563554
 	.DATA.L	_return_0_stub_10399a70
 	.SECTION	FP_1056355c, CONST, LOCATE=0x1056355c
@@ -3268,37 +3268,37 @@
 	.SECTION	FP_1056356c, CONST, LOCATE=0x1056356c
 	.DATA.L	_cls_105634f0_delete
 	.SECTION	FP_10563574, CONST, LOCATE=0x10563574
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1056357c, CONST, LOCATE=0x1056357c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563584, CONST, LOCATE=0x10563584
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563594, CONST, LOCATE=0x10563594
 	.DATA.L	_cls_105634f0_delete
 	.SECTION	FP_1056359c, CONST, LOCATE=0x1056359c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105635a4, CONST, LOCATE=0x105635a4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105635c0, CONST, LOCATE=0x105635c0
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105635c8, CONST, LOCATE=0x105635c8
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105635d0, CONST, LOCATE=0x105635d0
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105635d8, CONST, LOCATE=0x105635d8
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105635e0, CONST, LOCATE=0x105635e0
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105635e8, CONST, LOCATE=0x105635e8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105635f0, CONST, LOCATE=0x105635f0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105635f8, CONST, LOCATE=0x105635f8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563600, CONST, LOCATE=0x10563600
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563608, CONST, LOCATE=0x10563608
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563610, CONST, LOCATE=0x10563610
 	.DATA.L	_return_0_stub_10399eac
 	.SECTION	FP_10563618, CONST, LOCATE=0x10563618
@@ -3306,37 +3306,37 @@
 	.SECTION	FP_10563628, CONST, LOCATE=0x10563628
 	.DATA.L	_cls_105635ac_delete
 	.SECTION	FP_10563630, CONST, LOCATE=0x10563630
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563638, CONST, LOCATE=0x10563638
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563640, CONST, LOCATE=0x10563640
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563650, CONST, LOCATE=0x10563650
 	.DATA.L	_cls_105635ac_delete
 	.SECTION	FP_10563658, CONST, LOCATE=0x10563658
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563660, CONST, LOCATE=0x10563660
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105636a8, CONST, LOCATE=0x105636a8
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105636b0, CONST, LOCATE=0x105636b0
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105636b8, CONST, LOCATE=0x105636b8
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105636c0, CONST, LOCATE=0x105636c0
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105636c8, CONST, LOCATE=0x105636c8
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105636d0, CONST, LOCATE=0x105636d0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105636d8, CONST, LOCATE=0x105636d8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105636e0, CONST, LOCATE=0x105636e0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105636e8, CONST, LOCATE=0x105636e8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105636f0, CONST, LOCATE=0x105636f0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105636f8, CONST, LOCATE=0x105636f8
 	.DATA.L	_return_0_stub_1039a14c
 	.SECTION	FP_10563700, CONST, LOCATE=0x10563700
@@ -3344,37 +3344,37 @@
 	.SECTION	FP_10563710, CONST, LOCATE=0x10563710
 	.DATA.L	_cls_10563694_delete
 	.SECTION	FP_10563718, CONST, LOCATE=0x10563718
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563720, CONST, LOCATE=0x10563720
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563728, CONST, LOCATE=0x10563728
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563738, CONST, LOCATE=0x10563738
 	.DATA.L	_cls_10563694_delete
 	.SECTION	FP_10563740, CONST, LOCATE=0x10563740
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563748, CONST, LOCATE=0x10563748
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563764, CONST, LOCATE=0x10563764
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1056376c, CONST, LOCATE=0x1056376c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563774, CONST, LOCATE=0x10563774
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1056377c, CONST, LOCATE=0x1056377c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563784, CONST, LOCATE=0x10563784
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1056378c, CONST, LOCATE=0x1056378c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563794, CONST, LOCATE=0x10563794
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1056379c, CONST, LOCATE=0x1056379c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105637a4, CONST, LOCATE=0x105637a4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105637ac, CONST, LOCATE=0x105637ac
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105637b4, CONST, LOCATE=0x105637b4
 	.DATA.L	_return_0_stub_1039a45e
 	.SECTION	FP_105637bc, CONST, LOCATE=0x105637bc
@@ -3382,37 +3382,37 @@
 	.SECTION	FP_105637cc, CONST, LOCATE=0x105637cc
 	.DATA.L	_cls_10563750_delete
 	.SECTION	FP_105637d4, CONST, LOCATE=0x105637d4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105637dc, CONST, LOCATE=0x105637dc
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105637e4, CONST, LOCATE=0x105637e4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105637f4, CONST, LOCATE=0x105637f4
 	.DATA.L	_cls_10563750_delete
 	.SECTION	FP_105637fc, CONST, LOCATE=0x105637fc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563804, CONST, LOCATE=0x10563804
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563838, CONST, LOCATE=0x10563838
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563840, CONST, LOCATE=0x10563840
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563848, CONST, LOCATE=0x10563848
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563850, CONST, LOCATE=0x10563850
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563858, CONST, LOCATE=0x10563858
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563860, CONST, LOCATE=0x10563860
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563868, CONST, LOCATE=0x10563868
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563870, CONST, LOCATE=0x10563870
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563878, CONST, LOCATE=0x10563878
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563880, CONST, LOCATE=0x10563880
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563888, CONST, LOCATE=0x10563888
 	.DATA.L	_dispatch_on_magic_param
 	.SECTION	FP_10563890, CONST, LOCATE=0x10563890
@@ -3420,37 +3420,37 @@
 	.SECTION	FP_105638a0, CONST, LOCATE=0x105638a0
 	.DATA.L	_cls_10563824_delete
 	.SECTION	FP_105638a8, CONST, LOCATE=0x105638a8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105638b0, CONST, LOCATE=0x105638b0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105638b8, CONST, LOCATE=0x105638b8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105638c8, CONST, LOCATE=0x105638c8
 	.DATA.L	_cls_10563824_delete
 	.SECTION	FP_105638d0, CONST, LOCATE=0x105638d0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105638d8, CONST, LOCATE=0x105638d8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563954, CONST, LOCATE=0x10563954
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1056395c, CONST, LOCATE=0x1056395c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563964, CONST, LOCATE=0x10563964
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1056396c, CONST, LOCATE=0x1056396c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563974, CONST, LOCATE=0x10563974
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1056397c, CONST, LOCATE=0x1056397c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563984, CONST, LOCATE=0x10563984
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1056398c, CONST, LOCATE=0x1056398c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563994, CONST, LOCATE=0x10563994
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1056399c, CONST, LOCATE=0x1056399c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105639a4, CONST, LOCATE=0x105639a4
 	.DATA.L	_return_0_stub_1039ae80
 	.SECTION	FP_105639ac, CONST, LOCATE=0x105639ac
@@ -3458,37 +3458,37 @@
 	.SECTION	FP_105639bc, CONST, LOCATE=0x105639bc
 	.DATA.L	_cls_10563940_delete
 	.SECTION	FP_105639c4, CONST, LOCATE=0x105639c4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105639cc, CONST, LOCATE=0x105639cc
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105639d4, CONST, LOCATE=0x105639d4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105639e4, CONST, LOCATE=0x105639e4
 	.DATA.L	_cls_10563940_delete
 	.SECTION	FP_105639ec, CONST, LOCATE=0x105639ec
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105639f4, CONST, LOCATE=0x105639f4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563a10, CONST, LOCATE=0x10563a10
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563a18, CONST, LOCATE=0x10563a18
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563a20, CONST, LOCATE=0x10563a20
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563a28, CONST, LOCATE=0x10563a28
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563a30, CONST, LOCATE=0x10563a30
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563a38, CONST, LOCATE=0x10563a38
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563a40, CONST, LOCATE=0x10563a40
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563a48, CONST, LOCATE=0x10563a48
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563a50, CONST, LOCATE=0x10563a50
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563a58, CONST, LOCATE=0x10563a58
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563a60, CONST, LOCATE=0x10563a60
 	.DATA.L	_return_0_stub_1039b568
 	.SECTION	FP_10563a68, CONST, LOCATE=0x10563a68
@@ -3496,37 +3496,37 @@
 	.SECTION	FP_10563a78, CONST, LOCATE=0x10563a78
 	.DATA.L	_cls_105639fc_delete
 	.SECTION	FP_10563a80, CONST, LOCATE=0x10563a80
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563a88, CONST, LOCATE=0x10563a88
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563a90, CONST, LOCATE=0x10563a90
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563aa0, CONST, LOCATE=0x10563aa0
 	.DATA.L	_cls_105639fc_delete
 	.SECTION	FP_10563aa8, CONST, LOCATE=0x10563aa8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563ab0, CONST, LOCATE=0x10563ab0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563afc, CONST, LOCATE=0x10563afc
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563b04, CONST, LOCATE=0x10563b04
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563b0c, CONST, LOCATE=0x10563b0c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563b14, CONST, LOCATE=0x10563b14
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563b1c, CONST, LOCATE=0x10563b1c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563b24, CONST, LOCATE=0x10563b24
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563b2c, CONST, LOCATE=0x10563b2c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563b34, CONST, LOCATE=0x10563b34
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563b3c, CONST, LOCATE=0x10563b3c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563b44, CONST, LOCATE=0x10563b44
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563b4c, CONST, LOCATE=0x10563b4c
 	.DATA.L	_return_0_stub_1039bcd2
 	.SECTION	FP_10563b54, CONST, LOCATE=0x10563b54
@@ -3534,37 +3534,37 @@
 	.SECTION	FP_10563b64, CONST, LOCATE=0x10563b64
 	.DATA.L	_cls_10563ae8_delete
 	.SECTION	FP_10563b6c, CONST, LOCATE=0x10563b6c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563b74, CONST, LOCATE=0x10563b74
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563b7c, CONST, LOCATE=0x10563b7c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563b8c, CONST, LOCATE=0x10563b8c
 	.DATA.L	_cls_10563ae8_delete
 	.SECTION	FP_10563b94, CONST, LOCATE=0x10563b94
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563b9c, CONST, LOCATE=0x10563b9c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563bb8, CONST, LOCATE=0x10563bb8
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563bc0, CONST, LOCATE=0x10563bc0
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563bc8, CONST, LOCATE=0x10563bc8
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563bd0, CONST, LOCATE=0x10563bd0
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563bd8, CONST, LOCATE=0x10563bd8
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563be0, CONST, LOCATE=0x10563be0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563be8, CONST, LOCATE=0x10563be8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563bf0, CONST, LOCATE=0x10563bf0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563bf8, CONST, LOCATE=0x10563bf8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563c00, CONST, LOCATE=0x10563c00
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563c08, CONST, LOCATE=0x10563c08
 	.DATA.L	_return_0_stub_1039c026
 	.SECTION	FP_10563c10, CONST, LOCATE=0x10563c10
@@ -3572,37 +3572,37 @@
 	.SECTION	FP_10563c20, CONST, LOCATE=0x10563c20
 	.DATA.L	_cls_10563ba4_delete
 	.SECTION	FP_10563c28, CONST, LOCATE=0x10563c28
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563c30, CONST, LOCATE=0x10563c30
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563c38, CONST, LOCATE=0x10563c38
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563c48, CONST, LOCATE=0x10563c48
 	.DATA.L	_cls_10563ba4_delete
 	.SECTION	FP_10563c50, CONST, LOCATE=0x10563c50
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563c58, CONST, LOCATE=0x10563c58
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563c74, CONST, LOCATE=0x10563c74
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563c7c, CONST, LOCATE=0x10563c7c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563c84, CONST, LOCATE=0x10563c84
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563c8c, CONST, LOCATE=0x10563c8c
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563c94, CONST, LOCATE=0x10563c94
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563c9c, CONST, LOCATE=0x10563c9c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563ca4, CONST, LOCATE=0x10563ca4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563cac, CONST, LOCATE=0x10563cac
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563cb4, CONST, LOCATE=0x10563cb4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563cbc, CONST, LOCATE=0x10563cbc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563cc4, CONST, LOCATE=0x10563cc4
 	.DATA.L	_return_0_stub_1039c136
 	.SECTION	FP_10563ccc, CONST, LOCATE=0x10563ccc
@@ -3610,37 +3610,37 @@
 	.SECTION	FP_10563cdc, CONST, LOCATE=0x10563cdc
 	.DATA.L	_cls_10563c60_delete
 	.SECTION	FP_10563ce4, CONST, LOCATE=0x10563ce4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563cec, CONST, LOCATE=0x10563cec
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563cf4, CONST, LOCATE=0x10563cf4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563d04, CONST, LOCATE=0x10563d04
 	.DATA.L	_cls_10563c60_delete
 	.SECTION	FP_10563d0c, CONST, LOCATE=0x10563d0c
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563d14, CONST, LOCATE=0x10563d14
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563d30, CONST, LOCATE=0x10563d30
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563d38, CONST, LOCATE=0x10563d38
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563d40, CONST, LOCATE=0x10563d40
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563d48, CONST, LOCATE=0x10563d48
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563d50, CONST, LOCATE=0x10563d50
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563d58, CONST, LOCATE=0x10563d58
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563d60, CONST, LOCATE=0x10563d60
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563d68, CONST, LOCATE=0x10563d68
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563d70, CONST, LOCATE=0x10563d70
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563d78, CONST, LOCATE=0x10563d78
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563d80, CONST, LOCATE=0x10563d80
 	.DATA.L	_return_0_stub_1039c3f2
 	.SECTION	FP_10563d88, CONST, LOCATE=0x10563d88
@@ -3648,37 +3648,37 @@
 	.SECTION	FP_10563d98, CONST, LOCATE=0x10563d98
 	.DATA.L	_cls_10563d1c_delete
 	.SECTION	FP_10563da0, CONST, LOCATE=0x10563da0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563da8, CONST, LOCATE=0x10563da8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563db0, CONST, LOCATE=0x10563db0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563dc0, CONST, LOCATE=0x10563dc0
 	.DATA.L	_cls_10563d1c_delete
 	.SECTION	FP_10563dc8, CONST, LOCATE=0x10563dc8
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563dd0, CONST, LOCATE=0x10563dd0
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563dec, CONST, LOCATE=0x10563dec
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10563df4, CONST, LOCATE=0x10563df4
 	.DATA.L	_ui_post_input
 	.SECTION	FP_10563dfc, CONST, LOCATE=0x10563dfc
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10563e04, CONST, LOCATE=0x10563e04
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_10563e0c, CONST, LOCATE=0x10563e0c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10563e14, CONST, LOCATE=0x10563e14
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563e1c, CONST, LOCATE=0x10563e1c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563e24, CONST, LOCATE=0x10563e24
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563e2c, CONST, LOCATE=0x10563e2c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10563e34, CONST, LOCATE=0x10563e34
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563e3c, CONST, LOCATE=0x10563e3c
 	.DATA.L	_return_0_stub_1039c510
 	.SECTION	FP_10563e44, CONST, LOCATE=0x10563e44
@@ -3686,15 +3686,15 @@
 	.SECTION	FP_10563e54, CONST, LOCATE=0x10563e54
 	.DATA.L	_cls_10563dd8_delete
 	.SECTION	FP_10563e5c, CONST, LOCATE=0x10563e5c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10563e64, CONST, LOCATE=0x10563e64
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10563e6c, CONST, LOCATE=0x10563e6c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_10563e7c, CONST, LOCATE=0x10563e7c
 	.DATA.L	_cls_10563dd8_delete
 	.SECTION	FP_10563e84, CONST, LOCATE=0x10563e84
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10563e8c, CONST, LOCATE=0x10563e8c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1056418c, CONST, LOCATE=0x1056418c
@@ -4188,25 +4188,25 @@
 	.SECTION	FP_1056ad20, CONST, LOCATE=0x1056ad20
 	.DATA.L	_dispatch_mode_change_event_103b8432
 	.SECTION	FP_1056b168, CONST, LOCATE=0x1056b168
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1056b170, CONST, LOCATE=0x1056b170
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1056b178, CONST, LOCATE=0x1056b178
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_1056b180, CONST, LOCATE=0x1056b180
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1056b188, CONST, LOCATE=0x1056b188
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_1056b190, CONST, LOCATE=0x1056b190
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1056b198, CONST, LOCATE=0x1056b198
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1056b1a0, CONST, LOCATE=0x1056b1a0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1056b1a8, CONST, LOCATE=0x1056b1a8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_1056b1b0, CONST, LOCATE=0x1056b1b0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1056b1b8, CONST, LOCATE=0x1056b1b8
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_1056b1c0, CONST, LOCATE=0x1056b1c0
@@ -4220,15 +4220,15 @@
 	.SECTION	FP_1056b1e8, CONST, LOCATE=0x1056b1e8
 	.DATA.L	_cls_1056b154_delete
 	.SECTION	FP_1056b1f0, CONST, LOCATE=0x1056b1f0
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1056b1f8, CONST, LOCATE=0x1056b1f8
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1056b200, CONST, LOCATE=0x1056b200
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1056b210, CONST, LOCATE=0x1056b210
 	.DATA.L	_cls_1056b154_delete
 	.SECTION	FP_1056b218, CONST, LOCATE=0x1056b218
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1056b220, CONST, LOCATE=0x1056b220
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10594c78, CONST, LOCATE=0x10594c78
@@ -5386,25 +5386,25 @@
 	.SECTION	FP_10598450, CONST, LOCATE=0x10598450
 	.DATA.L	_empty_stub_103ffca4
 	.SECTION	FP_1059854c, CONST, LOCATE=0x1059854c
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_10598554, CONST, LOCATE=0x10598554
 	.DATA.L	_ui_post_input
 	.SECTION	FP_1059855c, CONST, LOCATE=0x1059855c
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_10598564, CONST, LOCATE=0x10598564
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_1059856c, CONST, LOCATE=0x1059856c
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_10598574, CONST, LOCATE=0x10598574
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1059857c, CONST, LOCATE=0x1059857c
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_10598584, CONST, LOCATE=0x10598584
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1059858c, CONST, LOCATE=0x1059858c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10598594, CONST, LOCATE=0x10598594
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1059859c, CONST, LOCATE=0x1059859c
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105985a4, CONST, LOCATE=0x105985a4
@@ -5418,15 +5418,15 @@
 	.SECTION	FP_105985cc, CONST, LOCATE=0x105985cc
 	.DATA.L	_cls_10598538_delete
 	.SECTION	FP_105985d4, CONST, LOCATE=0x105985d4
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105985dc, CONST, LOCATE=0x105985dc
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105985e4, CONST, LOCATE=0x105985e4
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105985f4, CONST, LOCATE=0x105985f4
 	.DATA.L	_cls_10598538_delete
 	.SECTION	FP_105985fc, CONST, LOCATE=0x105985fc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_10598604, CONST, LOCATE=0x10598604
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105992e8, CONST, LOCATE=0x105992e8
@@ -5470,25 +5470,25 @@
 	.SECTION	FP_10599388, CONST, LOCATE=0x10599388
 	.DATA.L	_clear_flag_and_invoke_virtual_10408604
 	.SECTION	FP_10599794, CONST, LOCATE=0x10599794
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1059979c, CONST, LOCATE=0x1059979c
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105997a4, CONST, LOCATE=0x105997a4
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105997ac, CONST, LOCATE=0x105997ac
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105997b4, CONST, LOCATE=0x105997b4
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105997bc, CONST, LOCATE=0x105997bc
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105997c4, CONST, LOCATE=0x105997c4
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105997cc, CONST, LOCATE=0x105997cc
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105997d4, CONST, LOCATE=0x105997d4
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105997dc, CONST, LOCATE=0x105997dc
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105997e4, CONST, LOCATE=0x105997e4
 	.DATA.L	_invoke_virtual_if_flag_set_1038e782
 	.SECTION	FP_105997ec, CONST, LOCATE=0x105997ec
@@ -5502,15 +5502,15 @@
 	.SECTION	FP_10599814, CONST, LOCATE=0x10599814
 	.DATA.L	_cls_10599780_delete
 	.SECTION	FP_1059981c, CONST, LOCATE=0x1059981c
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_10599824, CONST, LOCATE=0x10599824
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_1059982c, CONST, LOCATE=0x1059982c
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1059983c, CONST, LOCATE=0x1059983c
 	.DATA.L	_cls_10599780_delete
 	.SECTION	FP_10599844, CONST, LOCATE=0x10599844
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1059984c, CONST, LOCATE=0x1059984c
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10599a40, CONST, LOCATE=0x10599a40
@@ -9658,37 +9658,37 @@
 	.SECTION	FP_105b420c, CONST, LOCATE=0x105b420c
 	.DATA.L	_osd_event_entry_invoke_slot7
 	.SECTION	FP_105b4268, CONST, LOCATE=0x105b4268
-	.DATA.L	_FUN_1049200c
+	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_105b4270, CONST, LOCATE=0x105b4270
 	.DATA.L	_ui_post_input
 	.SECTION	FP_105b4278, CONST, LOCATE=0x105b4278
-	.DATA.L	_dispatch_event_to_object_10492252
+	.DATA.L	_ui_screen_dispatch_event
 	.SECTION	FP_105b4280, CONST, LOCATE=0x105b4280
-	.DATA.L	_request_ui_sync_and_set_flag
+	.DATA.L	_ui_screen_request_sync_set_active
 	.SECTION	FP_105b4288, CONST, LOCATE=0x105b4288
-	.DATA.L	_reset_flag_and_sync_ui
+	.DATA.L	_ui_screen_reset_active_sync
 	.SECTION	FP_105b4290, CONST, LOCATE=0x105b4290
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105b4298, CONST, LOCATE=0x105b4298
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105b42a0, CONST, LOCATE=0x105b42a0
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105b42a8, CONST, LOCATE=0x105b42a8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105b42b0, CONST, LOCATE=0x105b42b0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105b42c0, CONST, LOCATE=0x105b42c0
-	.DATA.L	_cls_105b4254_delete
+	.DATA.L	_ui_screen_delete
 	.SECTION	FP_105b42c8, CONST, LOCATE=0x105b42c8
-	.DATA.L	_return_one_constant_1049229a
+	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_105b42d0, CONST, LOCATE=0x105b42d0
-	.DATA.L	_store_two_values_at_offsets
+	.DATA.L	_ui_screen_bind_singletons
 	.SECTION	FP_105b42d8, CONST, LOCATE=0x105b42d8
-	.DATA.L	_invoke_virtual_slot_6_with_arg_3
+	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_105b42e8, CONST, LOCATE=0x105b42e8
-	.DATA.L	_cls_105b4254_delete
+	.DATA.L	_ui_screen_delete
 	.SECTION	FP_105b42f0, CONST, LOCATE=0x105b42f0
-	.DATA.L	_return_1_stub_104924d0
+	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_105b42f8, CONST, LOCATE=0x105b42f8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105b4350, CONST, LOCATE=0x105b4350

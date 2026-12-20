@@ -39,10 +39,10 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   }
   compute_and_send_two_offsets_1040848e(param_1);
   puVar6 = &param_1->field_0x8;
-  call_helper_on_fetched_object(puVar6,0x10);
-  call_helper_on_fetched_object(puVar6,0xf);
-  call_helper_on_fetched_object(puVar6,0xd);
-  call_helper_on_fetched_object(puVar6,0xe);
+  ui_screen_remove_table_entry(puVar6,0x10);
+  ui_screen_remove_table_entry(puVar6,0xf);
+  ui_screen_remove_table_entry(puVar6,0xd);
+  ui_screen_remove_table_entry(puVar6,0xe);
   uVar2 = get_setting_by_mode_flag_104f07f4(param_1->field_0x28);
   param_1->field_0x54 = (char)uVar2;
   uVar3 = check_object_property_43(param_1->field_0x28);
@@ -96,9 +96,9 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   }
   iVar1 = *(int *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120075,0);
-  dispatch_event_to_object_10492252((cls_105b4254 *)puVar6,param_1);
-  request_ui_sync_and_set_flag((cls_105b4254 *)puVar6);
-  request_ui_sync_with_flag_10491f5c(puVar6,1);
+  ui_screen_dispatch_event((cls_105b4254 *)puVar6,param_1);
+  ui_screen_request_sync_set_active((cls_105b4254 *)puVar6);
+  ui_screen_request_sync_pair_b(puVar6,1);
   iVar1 = *(int *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120064,0);
   return;

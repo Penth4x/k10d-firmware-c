@@ -8,7 +8,7 @@
  *   IDs (0x1040001-0x104002c) and sizes. It then uses
  *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, forming a tree or graph. Finally, it registers the
- *   root object (pvVar29) with the parent object via set_object_field_at_offset_0x10. The
+ *   root object (pvVar29) with the parent object via ui_screen_set_event_ctx. The
  *   specific subsystem (e.g., UI, camera control) is not identifiable from the mechanical
  *   operations alone.
  * @end */
@@ -156,6 +156,6 @@ void init_object_hierarchy(cls_10595818 *param_1,uint32_t param_2,void *param_3,
   graph_link_nextprev((GuiItem *)pvVar24,(int)pvVar23,0x10,pvVar31);
   graph_link_nextprev((GuiItem *)pvVar24,(int)pvVar27,0xf,pvVar31);
   graph_link_nextprev((GuiItem *)pvVar27,(int)pvVar24,0x10,pvVar31);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar29));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar29));
   return;
 }

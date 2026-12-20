@@ -133,7 +133,7 @@ code_r0x10368cf4:
         uVar4 = *(uint32_t *)((int)param_1 + 0x13c);
         uVar7 = call_function_from_table(iVar12,uVar13);
         FUN_10381eea((int)(pcVar3), (int)(uVar4), (int)(uVar7));
-        request_ui_sync_code_4(pcVar3);
+        ui_screen_request_sync_code4(pcVar3);
         free_heap_if_flagged_1045c402(auStack_18,2);
         uVar13 = uVar13 + 1 & 0xff;
         bVar11 = read_byte_at_offset_four_1051e91e(iVar12);

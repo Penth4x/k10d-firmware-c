@@ -25,7 +25,7 @@ void dispatch_mode_change_event_103b8432(cls_1056ac8c *param_1)
     iVar1 = *(int *)(param_1->field_0x2c);
     (((vtbl_entry*)(iVar1))[2].fn)
               ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120065,0);
-    iVar1 = call_two_helpers_in_sequence_10491ff0();
+    iVar1 = ui_screen_init_sram_block();
     if (iVar1 == 0) {
       toggle_object_state_flags(param_1,1);
     }

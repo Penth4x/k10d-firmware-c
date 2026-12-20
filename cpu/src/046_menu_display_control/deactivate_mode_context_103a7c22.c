@@ -42,8 +42,8 @@ void deactivate_mode_context_103a7c22(void *param_1)
   }
   setup_object_with_two_subobjects(param_1,0);
   compute_and_store_pair_values(param_1,0);
-  call_helper_on_fetched_object((char *)((int)param_1 + 8),0x10);
-  call_helper_on_fetched_object((char *)((int)param_1 + 8),0xf);
+  ui_screen_remove_table_entry((char *)((int)param_1 + 8),0x10);
+  ui_screen_remove_table_entry((char *)((int)param_1 + 8),0xf);
   if (*(char *)((int)param_1 + 0x45) != '\0') {
     iVar2 = **(int **)((int)param_1 + 0x2c);
     (((vtbl_entry*)(iVar2))[2].fn)

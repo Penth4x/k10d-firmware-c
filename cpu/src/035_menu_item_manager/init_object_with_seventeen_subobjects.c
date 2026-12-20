@@ -11,7 +11,7 @@
  *   and call_helper_and_set_flag_104b7744. The sub-objects are linked into the parent
  *   structure using iterate_and_remove_list_entry, and cross-references are established
  *   between specific pairs using gui_decorator_set_wrapped and graph_link_nextprev.
- *   Finally, set_object_field_at_offset_0x10 is called to finalize the initialization.
+ *   Finally, ui_screen_set_event_ctx is called to finalize the initialization.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -74,6 +74,6 @@ void init_object_with_seventeen_subobjects(cls_10558990 *param_1,uint32_t param_
   iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar14,pvVar15);
   graph_link_nextprev((GuiItem *)pvVar9,(int)pvVar12,0xf,pvVar15);
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar9,0x10,pvVar15);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

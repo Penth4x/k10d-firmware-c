@@ -9,7 +9,7 @@
  *   and varying parameters to create sub-objects. It then uses
  *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, and finally registers the root object (pvVar17)
- *   with the parent via set_object_field_at_offset_0x10. The specific subsystem (UI,
+ *   with the parent via ui_screen_set_event_ctx. The specific subsystem (UI,
  *   camera, etc.) is not determinable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -99,6 +99,6 @@ void build_object_hierarchy_from_ids_103e0a02(cls_10596c84 *param_1,uint32_t par
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar15,0x10,pvVar19);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar17));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar17));
   return;
 }

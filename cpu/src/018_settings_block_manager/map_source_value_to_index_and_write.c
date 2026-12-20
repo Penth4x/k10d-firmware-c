@@ -6,7 +6,7 @@
  *   toggling a flag.
  * summary:
  *   The function operates on an object at param_1 + 0x14. It first checks a flag via
- *   read_byte_at_offset_0x1d and sets it to 1 if non-zero. It then reads a global
+ *   ui_screen_get_active_byte and sets it to 1 if non-zero. It then reads a global
  *   iRam800043a4; if zero, it calls read_field_from_param_offset to get a value and maps it
  *   to an index (0-4) based on specific return codes (2, 6, 3, 5, 4). This index is passed
  *   to reset_and_select_one_of_six_objects along with the object offset. Finally, it checks
@@ -26,9 +26,9 @@ void map_source_value_to_index_and_write(cls_10557c18 *obj)
   int select_idx;
 
   field_ptr = &obj->field_0x14;
-  flag_byte = read_byte_at_offset_0x1d((int)field_ptr);
+  flag_byte = ui_screen_get_active_byte((int)field_ptr);
   if (flag_byte != 0) {
-    dispatch_object_state_update_10491fb2((int)field_ptr, 1);
+    ui_screen_dispatch_state_update((int)field_ptr, 1);
   }
   select_idx = iRam800043a4;
   if (iRam800043a4 == 0) {
@@ -53,9 +53,9 @@ void map_source_value_to_index_and_write(cls_10557c18 *obj)
     }
   }
   reset_and_select_one_of_six_objects((int)field_ptr, (uint32_t)select_idx);
-  flag_byte = read_byte_at_offset_0x1d((int)field_ptr);
+  flag_byte = ui_screen_get_active_byte((int)field_ptr);
   if (flag_byte != 0) {
-    dispatch_object_state_update_10491fb2((int)field_ptr, 0);
+    ui_screen_dispatch_state_update((int)field_ptr, 0);
   }
   return;
 }

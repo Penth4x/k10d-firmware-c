@@ -10,7 +10,7 @@
  *   calls call_subroutine_with_offset_0x20 to retrieve a value, which is passed to
  *   create_and_activate_object and allocate_and_init_2d_buffer_1039c664 along with other
  *   constants (0x5000002, 0x5000001, 8, 6). Finally, it calls
- *   set_object_field_at_offset_0x10 with the object and the retrieved value. The specific
+ *   ui_screen_set_event_ctx with the object and the retrieved value. The specific
  *   roles of the callees are unknown, but the pattern suggests a multi-step initialization
  *   or configuration routine.
  * @end */
@@ -31,6 +31,6 @@ void init_object_with_fixed_params(cls_10563ba4 *param_1,uint32_t param_2,void *
   create_and_activate_object((int)param_1,(int)pvVar1,(void *)0x5000002);
   *piVar2 = 6;
   allocate_and_init_2d_buffer_1039c664((int)param_1,(int)pvVar1,(void *)0x5000001,8,*piVar2);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

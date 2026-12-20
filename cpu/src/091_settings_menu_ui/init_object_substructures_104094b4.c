@@ -9,7 +9,7 @@
  *   to allocate or retrieve sub-structures. It then uses iterate_and_remove_list_entry and
  *   graph_link_nextprev to establish relationships between these sub-objects, likely
  *   setting up internal state or event handlers. Finally, it calls
- *   set_object_field_at_offset_0x10 to register the initialized structure with the parent
+ *   ui_screen_set_event_ctx to register the initialized structure with the parent
  *   object.
  * @end */
 #include "frv_intrinsics.h"
@@ -114,6 +114,6 @@ void init_object_substructures_104094b4(cls_10599a88 *param_1,uint32_t param_2,v
   iterate_and_remove_list_entry(pvVar18,pvVar17,pvVar20,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar17,0xf,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar15,0x10,pvVar21);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar18));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar18));
   return;
 }

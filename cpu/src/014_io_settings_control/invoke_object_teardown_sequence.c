@@ -8,7 +8,7 @@
  *   dispatch_on_mode_field_104bb71a on a sub-structure at offset 0xf, calls
  *   init_object_state_from_ram_flags on the object itself, invokes a virtual method (slot
  *   8) via the vtable at offset 0x44 with a this-adjustment, and finally calls
- *   request_ui_sync_code_4 on a sub-structure at offset 5. The pattern suggests a cleanup
+ *   ui_screen_request_sync_code4 on a sub-structure at offset 5. The pattern suggests a cleanup
  *   or deactivation routine for a complex object.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,6 +21,6 @@ void invoke_object_teardown_sequence(int *obj)
   dispatch_on_mode_field_104bb71a(obj + 0xf);
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
-  request_ui_sync_code_4(obj + 5);
+  ui_screen_request_sync_code4(obj + 5);
   return;
 }

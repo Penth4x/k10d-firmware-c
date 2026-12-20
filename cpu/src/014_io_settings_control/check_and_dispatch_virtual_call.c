@@ -8,7 +8,7 @@
  *   The function calls increment_byte_and_notify to determine a boolean state. If the state
  *   is non-zero, it clears a byte at offset 0x2c1 in the object, calls
  *   init_object_state_from_ram_flags, executes a virtual call via slot at offset 0x44, and
- *   calls request_ui_sync_code_4. It returns the result of the initial check.
+ *   calls ui_screen_request_sync_code4. It returns the result of the initial check.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -25,7 +25,7 @@ bool check_and_dispatch_virtual_call(cls_10557b38 *obj, uint32_t sub_id)
     init_object_state_from_ram_flags(obj);
     ((vtbl_entry *)(obj->field_0x0))[8].fn(
         (int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
-    request_ui_sync_code_4(&obj->field_0x14);
+    ui_screen_request_sync_code4(&obj->field_0x14);
   }
   return flag_set != 0;
 }

@@ -8,7 +8,7 @@
  *   The function begins by calling two unknown initialization routines
  *   (empty_stub_function_103b76f0, empty_noop_stub_103b76f2). It conditionally invokes a
  *   virtual method if a specific byte in the object is zero. It then initializes a sub-
- *   structure at offset 0x8 with two calls to forward_params_to_helper_1049207a. The core
+ *   structure at offset 0x8 with two calls to ui_screen_upsert_table_entry. The core
  *   of the function involves a long sequence of calls to functions in the
  *   0x103ac000-0x103ad000 range, passing the object pointer, which likely sets up various
  *   subsystems or states. It also populates several byte fields (offsets 0x4e, 0x49, 0x4b,
@@ -37,8 +37,8 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);
   }
   puVar5 = &param_1->field5_0x8;
-  forward_params_to_helper_1049207a(puVar5,0,100);
-  forward_params_to_helper_1049207a(puVar5,1,100);
+  ui_screen_upsert_table_entry(puVar5,0,100);
+  ui_screen_upsert_table_entry(puVar5,1,100);
   iVar1 = get_setting_delay_ms_104f1820(param_1->field_0x28);
   param_1->field_0x34 = iVar1;
   uVar3 = query_object_property_via_temp_104f2482(param_1->field_0x28);
@@ -70,11 +70,11 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   dispatch_object_state_update_103ad5b2(param_1);
   iVar1 = menu_item_register((int)puVar5,0x2090002);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  forward_two_params_via_helper(puVar5,0x29,1);
-  forward_two_params_via_helper(puVar5,0x2b,2);
-  dispatch_event_to_object_10492252((cls_105b4254 *)puVar5,param_1);
-  request_ui_sync_and_set_flag((cls_105b4254 *)puVar5);
-  request_ui_sync_with_flag_10491f5c(puVar5,1);
+  ui_screen_upsert_key_value(puVar5,0x29,1);
+  ui_screen_upsert_key_value(puVar5,0x2b,2);
+  ui_screen_dispatch_event((cls_105b4254 *)puVar5,param_1);
+  ui_screen_request_sync_set_active((cls_105b4254 *)puVar5);
+  ui_screen_request_sync_pair_b(puVar5,1);
   if ((param_2 & 1) != 0) {
     check_heap_alloc_success((int *)&param_1->field_0x40,0x96);
   }

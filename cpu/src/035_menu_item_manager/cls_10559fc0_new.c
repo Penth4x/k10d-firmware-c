@@ -16,7 +16,7 @@ cls_10559fc0 * cls_10559fc0_new(cls_10559fc0 *obj)
 {
   if ((obj != (cls_10559fc0 *)0x0) ||
      (obj = (cls_10559fc0 *)heap_alloc((void *)0x28), obj != (cls_10559fc0 *)0x0)) {
-    cls_105b4254_new((void *)obj);
+    ui_screen_new((void *)obj);
     obj->field_0x0  = (uint32_t)&DAT_10559fc0/*ROM*/;
     obj->field_0x4  = (uint32_t)&DAT_1055a048/*ROM*/;
     obj->field_0x8  = (uint32_t)&DAT_1055a070/*ROM*/;

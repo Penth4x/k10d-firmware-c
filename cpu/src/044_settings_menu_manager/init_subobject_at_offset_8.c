@@ -17,7 +17,7 @@
 void init_subobject_at_offset_8(cls_105992d4 *param_1)
 
 {
-  return_one_constant_1049229a((int)&param_1->field_0x8,0);
-  store_two_values_at_offsets((cls_105b4254 *)&param_1->field_0x8);
+  ui_screen_stub_true((int)&param_1->field_0x8,0);
+  ui_screen_bind_singletons((cls_105b4254 *)&param_1->field_0x8);
   return;
 }

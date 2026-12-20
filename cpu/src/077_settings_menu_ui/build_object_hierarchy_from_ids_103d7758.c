@@ -10,7 +10,7 @@
  *   objects into a hierarchical structure using gui_item_add_sub_item
  *   and graph_link_nextprev, and registers the resulting nodes with a container object via
  *   iterate_and_remove_list_entry. Finally, it associates the constructed hierarchy with
- *   the parent object via set_object_field_at_offset_0x10. The specific subsystem (e.g.,
+ *   the parent object via ui_screen_set_event_ctx. The specific subsystem (e.g.,
  *   UI, camera control) is not determinable from the mechanical operations alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -86,6 +86,6 @@ void build_object_hierarchy_from_ids_103d7758(cls_105964c4 *param_1,uint32_t par
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

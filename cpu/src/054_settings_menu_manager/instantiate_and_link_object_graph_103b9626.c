@@ -10,7 +10,7 @@
  *   gui_item_add_sub_item to establish parent-child or containment
  *   relationships and graph_link_nextprev to define directional constraints between nodes.
  *   Finally, it registers the root node (pvVar56) with the parent object via
- *   set_object_field_at_offset_0x10. The specific subsystem (UI, data model, etc.) is not
+ *   ui_screen_set_event_ctx. The specific subsystem (UI, data model, etc.) is not
  *   determinable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -607,6 +607,6 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   iterate_and_remove_list_entry(pvVar56,pvVar19,pvVar1,pvVar47);
   iterate_and_remove_list_entry(pvVar56,pvVar18,pvVar1,pvVar47);
   iterate_and_remove_list_entry(pvVar56,pvVar20,pvVar1,pvVar47);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar56));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar56));
   return;
 }

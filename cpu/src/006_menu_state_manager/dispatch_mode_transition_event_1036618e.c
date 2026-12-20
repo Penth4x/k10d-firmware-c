@@ -96,7 +96,7 @@ code_r0x1036651c:
       mode_obj->field_0x4c = 0;
       (((vtbl_entry*)(mode_obj->field_0x0))[8].fn)
                 ((int)&mode_obj->field_0x0 + (int)((vtbl_entry*)(mode_obj->field_0x0))[8].adj);
-      request_ui_sync_code_4(&mode_obj->field_0x20);
+      ui_screen_request_sync_code4(&mode_obj->field_0x20);
     }
     goto LAB_10366486;
   case 0xe:
@@ -112,7 +112,7 @@ code_r0x1036651c:
       mode_obj->field_0x4c = 0;
       (((vtbl_entry*)(mode_obj->field_0x0))[8].fn)
                 ((int)&mode_obj->field_0x0 + (int)((vtbl_entry*)(mode_obj->field_0x0))[8].adj);
-      request_ui_sync_code_4(&mode_obj->field_0x20);
+      ui_screen_request_sync_code4(&mode_obj->field_0x20);
     }
 LAB_10366486:
     write_second_field_via_helper_1036c486(mode_obj,180000);
@@ -125,7 +125,7 @@ LAB_10366486:
       (((vtbl_entry*)(mode_obj->field_0x0))[8].fn)
                 ((int)&mode_obj->field_0x0 + (int)((vtbl_entry*)(mode_obj->field_0x0))[8].adj);
 LAB_103663a8:
-      request_ui_sync_code_4(&mode_obj->field_0x20);
+      ui_screen_request_sync_code4(&mode_obj->field_0x20);
       goto LAB_1036652c;
     }
     break;

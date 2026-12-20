@@ -11,7 +11,7 @@
  *   these objects using gui_decorator_set_wrapped and write_field_at_offset_0x10, and
  *   links them into a larger tree structure using iterate_and_remove_list_entry and
  *   graph_link_nextprev. Finally, it associates the constructed tree with the main object
- *   via set_object_field_at_offset_0x10.
+ *   via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -519,6 +519,6 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   iterate_and_remove_list_entry(pvVar3,pvVar18,pvVar4,pvVar22);
   iterate_and_remove_list_entry(pvVar3,pvVar20,pvVar4,pvVar22);
   iterate_and_remove_list_entry(pvVar3,pvVar21,pvVar4,pvVar22);
-  set_object_field_at_offset_0x10(param_1,pvVar3);
+  ui_screen_set_event_ctx(param_1,pvVar3);
   return;
 }

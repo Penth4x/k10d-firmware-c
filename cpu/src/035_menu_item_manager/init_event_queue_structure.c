@@ -12,7 +12,7 @@
  *   gui_item_add_sub_item, and iterate_and_remove_list_entry, and sets
  *   up bidirectional links between two specific sub-objects (pvVar13 and pvVar17) using
  *   graph_link_nextprev. Finally, it associates the initialized structure with the parent
- *   object via set_object_field_at_offset_0x10.
+ *   object via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -105,6 +105,6 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   graph_link_nextprev((GuiItem *)evt_0x0d, (int)evt_0x0e, 0xf, arg_size_0x150);
   graph_link_nextprev((GuiItem *)evt_0x0e, (int)evt_0x0d, 0x10, arg_size_0x150);
 
-  set_object_field_at_offset_0x10(queue_obj, evt_root);
+  ui_screen_set_event_ctx(queue_obj, evt_root);
   return;
 }

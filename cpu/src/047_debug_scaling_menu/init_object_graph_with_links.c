@@ -12,7 +12,7 @@
  *   (0x2000000-0x2000049) and varying size/alignment parameters to allocate sub-objects. It
  *   then calls iterate_and_remove_list_entry repeatedly to link these sub-objects into a
  *   tree structure (grouping them under parents like pvVar2, pvVar3, etc.). Finally, it
- *   calls set_object_field_at_offset_0x10 and performs several virtual calls (slot 2) on
+ *   calls ui_screen_set_event_ctx and performs several virtual calls (slot 2) on
  *   specific sub-objects with arguments 0 or 1, likely initializing or enabling them.
  * @end */
 #include "frv_intrinsics.h"
@@ -251,7 +251,7 @@ void init_object_graph_with_links(cls_10565468 *param_1,uint32_t param_2,void *p
   iterate_and_remove_list_entry(pvVar2,pvVar49,pvVar74,pvVar75);
   iterate_and_remove_list_entry(pvVar2,pvVar69,pvVar74,pvVar75);
   iterate_and_remove_list_entry(pvVar2,pvVar70,pvVar74,pvVar75);
-  set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar2);
+  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar2);
   (((vtbl_entry*)(*(int *)((int)pvVar65 + 0xc)))[1].fn)
             ((int)pvVar65 + (int)*(short *)(*(int *)((int)pvVar65 + 0xc) + 8),1);
   (((vtbl_entry*)(*(int *)((int)pvVar69 + 0xc)))[1].fn)

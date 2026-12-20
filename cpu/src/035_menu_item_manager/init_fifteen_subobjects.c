@@ -9,7 +9,7 @@
  *   0x24 of param_1. It then calls gui_factory_create_component fifteen times with incrementing IDs
  *   (0x30e0000-0x30e000f) and varying size/offset parameters to create sub-objects. Each
  *   created object is then passed to iterate_and_remove_list_entry along with a pointer to
- *   DAT_00000200 and the value 0x198. Finally, it calls set_object_field_at_offset_0x10
+ *   DAT_00000200 and the value 0x198. Finally, it calls ui_screen_set_event_ctx
  *   with the original param_1 and the first created object.
  * @end */
 #include "frv_intrinsics.h"
@@ -78,6 +78,6 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
   iterate_and_remove_list_entry(subobj_0,  subobj_14, match_table, match_table_size);
   iterate_and_remove_list_entry(subobj_0,  subobj_15, match_table, match_table_size);
 
-  set_object_field_at_offset_0x10(menu_mgr, subobj_0);
+  ui_screen_set_event_ctx(menu_mgr, subobj_0);
   return;
 }

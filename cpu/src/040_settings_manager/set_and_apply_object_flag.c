@@ -5,8 +5,8 @@
  *   Sets a boolean flag on an object field and then applies or commits that state.
  * summary:
  *   The function takes an object pointer (param_1) and a boolean value (param_2 != 0). It
- *   calls request_ui_sync_with_flag_10491f5c with the object's field at offset 0x48 and the
- *   boolean, likely setting a state or flag. It then calls request_ui_sync_code_4 with the
+ *   calls ui_screen_request_sync_pair_b with the object's field at offset 0x48 and the
+ *   boolean, likely setting a state or flag. It then calls ui_screen_request_sync_code4 with the
  *   same field pointer, likely applying, committing, or notifying about the change. The
  *   specific subsystem is unknown as the callees are not named.
  * @end */
@@ -17,7 +17,7 @@
 void set_and_apply_object_flag(int param_1,int param_2)
 
 {
-  request_ui_sync_with_flag_10491f5c(*(void **)(param_1 + 0x48),(uint)(param_2 != 0));
-  request_ui_sync_code_4(*(void **)(param_1 + 0x48));
+  ui_screen_request_sync_pair_b(*(void **)(param_1 + 0x48),(uint)(param_2 != 0));
+  ui_screen_request_sync_code4(*(void **)(param_1 + 0x48));
   return;
 }

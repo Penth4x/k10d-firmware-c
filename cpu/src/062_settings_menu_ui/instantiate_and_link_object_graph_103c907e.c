@@ -9,7 +9,7 @@
  *   to instantiate numerous objects. It then uses gui_item_add_sub_item
  *   and graph_link_nextprev to establish relationships between these objects, and
  *   iterate_and_remove_list_entry to attach them to container nodes. Finally, it registers
- *   the root of this structure via set_object_field_at_offset_0x10. The pattern is
+ *   the root of this structure via ui_screen_set_event_ctx. The pattern is
  *   characteristic of initializing a complex object graph or state machine.
  * @end */
 #include "frv_intrinsics.h"
@@ -546,6 +546,6 @@ void instantiate_and_link_object_graph_103c907e(cls_105958e8 *param_1,uint32_t p
   graph_link_nextprev((GuiItem *)pvVar29,(int)pvVar25,0x10,pvVar36);
   graph_link_nextprev((GuiItem *)pvVar29,(int)pvVar31,0xf,pvVar36);
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar29,0x10,pvVar36);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar32));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar32));
   return;
 }

@@ -7,13 +7,13 @@
  * summary:
  *   The function checks a flag at offset 0x41 and conditionally invokes a virtual method
  *   (slot 0x44/8 = 8) with argument 0. It clears several fields (0x42, 0x41, 0x11) and
- *   calls call_helper_on_fetched_object four times with different constants on a sub-object
+ *   calls ui_screen_remove_table_entry four times with different constants on a sub-object
  *   at offset 8. It calls call_two_helpers_in_sequence_104f1b02 to set a field at offset
  *   0x40, invokes compute_and_send_two_offsets_103a10c8, and performs another virtual call
  *   (slot 0x74/8 = 14) via a pointer retrieved from menu_item_register. Finally, it calls
- *   several other helpers (forward_two_params_via_helper,
- *   dispatch_event_to_object_10492252, request_ui_sync_and_set_flag,
- *   request_ui_sync_with_flag_10491f5c) to complete the initialization or state transition.
+ *   several other helpers (ui_screen_upsert_key_value,
+ *   ui_screen_dispatch_event, ui_screen_request_sync_set_active,
+ *   ui_screen_request_sync_pair_b) to complete the initialization or state transition.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -33,10 +33,10 @@ void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
   param_1->field_0x42 = 0;
   puVar3 = &param_1->field5_0x8;
   param_1->field_0x44 = 0;
-  call_helper_on_fetched_object(puVar3,0x10);
-  call_helper_on_fetched_object(puVar3,0xf);
-  call_helper_on_fetched_object(puVar3,0xd);
-  call_helper_on_fetched_object(puVar3,0xe);
+  ui_screen_remove_table_entry(puVar3,0x10);
+  ui_screen_remove_table_entry(puVar3,0xf);
+  ui_screen_remove_table_entry(puVar3,0xd);
+  ui_screen_remove_table_entry(puVar3,0xe);
   param_1->field_0x41 = 0;
   uVar1 = call_two_helpers_in_sequence_104f1b02(param_1->field_0x28);
   param_1->field_0x40 = (char)uVar1;
@@ -47,9 +47,9 @@ void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
     iVar2 = menu_item_register((int)puVar3,0x2020002);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
   }
-  forward_two_params_via_helper(puVar3,0x11,1);
-  dispatch_event_to_object_10492252((cls_105b4254 *)puVar3,param_1);
-  request_ui_sync_and_set_flag((cls_105b4254 *)puVar3);
-  request_ui_sync_with_flag_10491f5c(puVar3,1);
+  ui_screen_upsert_key_value(puVar3,0x11,1);
+  ui_screen_dispatch_event((cls_105b4254 *)puVar3,param_1);
+  ui_screen_request_sync_set_active((cls_105b4254 *)puVar3);
+  ui_screen_request_sync_pair_b(puVar3,1);
   return;
 }

@@ -9,7 +9,7 @@
  *   and sizes. It initializes these objects via virtual calls and helper functions
  *   (call_helper_and_set_flag_104b7726, call_helper_and_set_flag_104b7744), then links them
  *   into a parent object (pvVar10) using iterate_and_remove_list_entry. Finally, it
- *   registers the parent object with set_object_field_at_offset_0x10. This appears to be an
+ *   registers the parent object with ui_screen_set_event_ctx. This appears to be an
  *   initialization routine for a composite object structure.
  * @end */
 #include "frv_intrinsics.h"
@@ -80,6 +80,6 @@ void init_child_objects_and_link(cls_10596f7c *param_1,uint32_t param_2,void *pa
   iterate_and_remove_list_entry(pvVar10,pvVar7,pvVar11,pvVar12);
   iterate_and_remove_list_entry(pvVar10,pvVar8,pvVar11,pvVar12);
   iterate_and_remove_list_entry(pvVar10,pvVar9,pvVar11,pvVar12);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar10));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar10));
   return;
 }

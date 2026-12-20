@@ -85,6 +85,6 @@ void build_object_hierarchy_103e3350(cls_10596e58 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

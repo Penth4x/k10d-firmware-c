@@ -10,7 +10,7 @@
  *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, forming a tree structure. Finally, it registers
  *   the created objects with a container (pvVar27) via iterate_and_remove_list_entry and
- *   attaches the root to the parent object via set_object_field_at_offset_0x10.
+ *   attaches the root to the parent object via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -244,6 +244,6 @@ void instantiate_and_link_object_tree_103de326(cls_105969f8 *param_1,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar26,(int)pvVar25,0x10,pvVar29);
   graph_link_nextprev((GuiItem *)pvVar26,(int)pvVar20,0xd,pvVar29);
   graph_link_nextprev((GuiItem *)pvVar26,(int)pvVar19,0xe,pvVar29);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar27));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar27));
   return;
 }

@@ -104,7 +104,7 @@ LAB_103a2ea6:
   if ((param_1->field_0x119 == '\0') &&
      (((param_2 == 0x10 || (param_2 == 0xf)) || (param_2 == 0xd)))) {
     param_1->field_0x119 = 1;
-    call_helper_on_fetched_pointer();
+    ui_screen_process_pair_array();
   }
   return;
 }

@@ -9,7 +9,7 @@
  *   to create member objects. It then calls iterate_and_remove_list_entry 22 times to add
  *   these members to a container object (pvVar24). It also performs virtual calls on some
  *   members and links two specific members (pvVar7 and pvVar10) using graph_link_nextprev.
- *   Finally, it calls set_object_field_at_offset_0x10 with the parent object and the
+ *   Finally, it calls ui_screen_set_event_ctx with the parent object and the
  *   container.
  * @end */
 #include "frv_intrinsics.h"
@@ -121,6 +121,6 @@ void init_object_with_twenty_two_members(cls_1059dd24 *param_1,uint32_t param_2,
   graph_link_nextprev((GuiItem *)pvVar7,(int)pvVar10,0x10,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar10,(int)pvVar7,0xf,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar10,(int)pvVar7,0x10,pvVar26);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar24));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar24));
   return;
 }

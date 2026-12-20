@@ -31,6 +31,6 @@ void init_object_with_four_subentries(cls_10559218 *param_1,uint32_t param_2,voi
   iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar6,pvVar7);
   iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar6,pvVar7);
   iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar6,pvVar7);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

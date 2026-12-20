@@ -13,8 +13,8 @@
  *   dispatch_mode_state_transition_103a9b0a) passing bits from param_2. It then performs a
  *   series of virtual calls on a related object (obtained via menu_item_register) with
  *   various arguments, and finally calls several other helpers
- *   (dispatch_event_to_object_10492252, call_helper_on_fetched_object,
- *   request_ui_sync_and_set_flag, request_ui_sync_with_flag_10491f5c) to complete the
+ *   (ui_screen_dispatch_event, ui_screen_remove_table_entry,
+ *   ui_screen_request_sync_set_active, ui_screen_request_sync_pair_b) to complete the
  *   initialization.
  * @end */
 #include "frv_intrinsics.h"
@@ -62,14 +62,14 @@ void initialize_menu_item_state(cls_10565468 *param_1,uint param_2)
     iVar2 = menu_item_register((int)puVar4,0x2000029);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   }
-  dispatch_event_to_object_10492252((cls_105b4254 *)puVar4,param_1);
+  ui_screen_dispatch_event((cls_105b4254 *)puVar4,param_1);
   iVar2 = *(uint32_t *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar2))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[2].adj,0x1120069,1);
-  call_helper_on_fetched_object(puVar4,0x10);
-  call_helper_on_fetched_object(puVar4,0xf);
-  call_helper_on_fetched_object(puVar4,0xd);
-  call_helper_on_fetched_object(puVar4,0xe);
-  request_ui_sync_and_set_flag((cls_105b4254 *)puVar4);
-  request_ui_sync_with_flag_10491f5c(puVar4,1);
+  ui_screen_remove_table_entry(puVar4,0x10);
+  ui_screen_remove_table_entry(puVar4,0xf);
+  ui_screen_remove_table_entry(puVar4,0xd);
+  ui_screen_remove_table_entry(puVar4,0xe);
+  ui_screen_request_sync_set_active((cls_105b4254 *)puVar4);
+  ui_screen_request_sync_pair_b(puVar4,1);
   return;
 }

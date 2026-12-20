@@ -11,7 +11,7 @@
  *   links these objects into a parent-child tree using iterate_and_remove_list_entry and
  *   configures their properties or connections via gui_item_add_sub_item
  *   and graph_link_nextprev. Finally, it stores the root object pointer at param_1+8 using
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -298,6 +298,6 @@ void init_object_hierarchy_from_pool(cls_10566478 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar37,(int)pvVar35,0xd,pvVar75);
   graph_link_nextprev((GuiItem *)pvVar37,(int)pvVar35,0xf,pvVar75);
   graph_link_nextprev((GuiItem *)pvVar37,(int)pvVar36,0xe,pvVar75);
-  set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar17);
+  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar17);
   return;
 }

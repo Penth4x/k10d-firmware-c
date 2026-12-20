@@ -10,7 +10,7 @@
  *   field. It calls process_object_state_transition_1040a96a; if the result is zero, it
  *   invokes virtual slot 6 (offset 0x34) and calls create_and_configure_object_10393b48.
  *   Otherwise, it calls call_three_unnamed_helpers_103923fa,
- *   init_object_with_two_ids_103923aa, and request_ui_sync_code_4 with the third field as
+ *   init_object_with_two_ids_103923aa, and ui_screen_request_sync_code4 with the third field as
  *   an argument, followed by two more helper calls. The object pointer is returned.
  * @end */
 #include "frv_intrinsics.h"
@@ -41,7 +41,7 @@ cls_10562758 * init_object_and_dispatch_state_10392166(cls_10562758 *param_1)
   else {
     call_three_unnamed_helpers_103923fa(param_1,0);
     init_object_with_two_ids_103923aa(param_1);
-    request_ui_sync_code_4((char*)(param_1) ->field_0x8);
+    ui_screen_request_sync_code4((char*)(param_1) ->field_0x8);
     init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());
   }
   return param_1;

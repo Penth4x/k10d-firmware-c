@@ -105,6 +105,6 @@ void init_object_with_seventeen_handles_10397862(cls_105631d0 *param_1,uint32_t 
   allocate_and_init_2d_buffer_1039cb5e((int)param_1,(int)pvVar1,(void *)0x5030017,1,*puVar3);
   *puVar3 = 0xd;
   allocate_and_init_2d_buffer_1039cb5e((int)param_1,(int)pvVar1,(void *)0x5030018,1,*puVar3);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

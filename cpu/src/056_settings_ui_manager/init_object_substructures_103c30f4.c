@@ -9,7 +9,7 @@
  *   (0x1090001-0x1090036) to allocate sub-structures. It then uses
  *   iterate_and_remove_list_entry to register these sub-objects with a parent object
  *   (pvVar34) and graph_link_nextprev to establish bidirectional links between several of
- *   them. Finally, it calls set_object_field_at_offset_0x10 with the parent object and the
+ *   them. Finally, it calls ui_screen_set_event_ctx with the parent object and the
  *   last allocated sub-object.
  * @end */
 #include "frv_intrinsics.h"
@@ -201,6 +201,6 @@ void init_object_substructures_103c30f4(cls_105951ec *param_1,uint32_t param_2,v
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar30,0x10,pvVar36);
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar32,0xf,pvVar36);
   graph_link_nextprev((GuiItem *)pvVar32,(int)pvVar31,0x10,pvVar36);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar34));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar34));
   return;
 }

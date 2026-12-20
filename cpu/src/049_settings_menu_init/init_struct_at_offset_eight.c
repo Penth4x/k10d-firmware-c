@@ -5,8 +5,8 @@
  *   Initializes a structure at param_1+8 by calling two helper functions with that address.
  * summary:
  *   The function takes a base pointer in param_1 and passes param_1+8 to two callees. The
- *   first callee reset_flag_and_sync_ui is called with the offset address, and the second
- *   callee dispatch_event_to_object_10492252 is called with the same address and a NULL
+ *   first callee ui_screen_reset_active_sync is called with the offset address, and the second
+ *   callee ui_screen_dispatch_event is called with the same address and a NULL
  *   pointer. It returns 0. The specific role of the structure or the helpers is not
  *   determinable from the provided information.
  * @end */
@@ -17,7 +17,7 @@
 uint32_t init_struct_at_offset_eight(cls_10565d08 *param_1)
 
 {
-  reset_flag_and_sync_ui((cls_105b4254 *)&param_1->field5_0x8);
-  dispatch_event_to_object_10492252((cls_105b4254 *)&param_1->field5_0x8,(void *)0x0);
+  ui_screen_reset_active_sync((cls_105b4254 *)&param_1->field5_0x8);
+  ui_screen_dispatch_event((cls_105b4254 *)&param_1->field5_0x8,(void *)0x0);
   return 0;
 }

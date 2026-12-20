@@ -9,7 +9,7 @@
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744, then links
  *   them into a chain using gui_decorator_set_wrapped and
  *   gui_item_add_sub_item. Finally, it registers the chain with the
- *   parent object via iterate_and_remove_list_entry and set_object_field_at_offset_0x10.
+ *   parent object via iterate_and_remove_list_entry and ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -79,5 +79,5 @@ void init_event_queue_chain(cls_1055a090 *queue_ctx, uint32_t unused_param, void
 
   graph_link_nextprev((GuiItem *)child_0x3140009, (int)child_0x314000a, 0xf, link_size_hi);
   graph_link_nextprev((GuiItem *)child_0x314000a, (int)child_0x3140009, 0x10, link_size_hi);
-  set_object_field_at_offset_0x10(queue_ctx, parent_node);
+  ui_screen_set_event_ctx(queue_ctx, parent_node);
 }

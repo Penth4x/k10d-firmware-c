@@ -85,10 +85,10 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
         iVar1 = *(int *)param_1->field_0x38;
         (((vtbl_entry*)(iVar1))[5].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar1))[5].adj);
       }
-      request_ui_sync_with_flag_10491f5c((void *)(param_1->field_0x38),(int)(1));
+      ui_screen_request_sync_pair_b((void *)(param_1->field_0x38),(int)(1));
     }
     else {
-      cVar3 = read_byte_at_offset_0x1d((int)param_1->field_0x38);
+      cVar3 = ui_screen_get_active_byte((int)param_1->field_0x38);
       if (cVar3 == '\0') {
         puVar2 = (uint32_t *)get_or_init_sram_block_1052b6fc();
         display_off_locked(puVar2);
@@ -100,7 +100,7 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
         iVar1 = menu_item_register((int)param_1->field_0x38,0x4000003);
         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
-        request_ui_sync_with_flag_10491f5c((void *)(param_1->field_0x38),(int)(0));
+        ui_screen_request_sync_pair_b((void *)(param_1->field_0x38),(int)(0));
         iVar1 = *(int *)param_1->field_0x38;
         (((vtbl_entry*)(iVar1))[6].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar1))[6].adj);
       }

@@ -405,6 +405,6 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   iterate_and_remove_list_entry(pvVar2,pvVar12,pvVar3,pvVar15);
   iterate_and_remove_list_entry(pvVar2,pvVar13,pvVar3,pvVar15);
   iterate_and_remove_list_entry(pvVar2,pvVar14,pvVar3,pvVar15);
-  set_object_field_at_offset_0x10(param_1,pvVar2);
+  ui_screen_set_event_ctx(param_1,pvVar2);
   return;
 }

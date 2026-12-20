@@ -11,7 +11,7 @@
  *   them using gui_decorator_set_wrapped and gui_item_add_sub_item, and
  *   registers all created objects into a container (pvVar16) via
  *   iterate_and_remove_list_entry. Finally, it establishes bidirectional links between two
- *   specific sub-objects and calls set_object_field_at_offset_0x10 to finalize the setup.
+ *   specific sub-objects and calls ui_screen_set_event_ctx to finalize the setup.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -90,6 +90,6 @@ void init_object_subcomponents(cls_105965fc *param_1,uint32_t param_2,void *para
   iterate_and_remove_list_entry(pvVar16,pvVar15,pvVar17,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar15,0xf,pvVar18);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0x10,pvVar18);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar16));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar16));
   return;
 }

@@ -6,7 +6,7 @@
  *   the second's result.
  * summary:
  *   The function checks if the integer at param_1 + 0x3c is non-zero. If it is, it calls
- *   call_helper_on_fetched_pointer() and then calls
+ *   ui_screen_process_pair_array() and then calls
  *   set_object_reference_and_check_flags(param_1, 0), returning the result of the latter.
  *   If the field is zero, it returns true immediately. The specific roles of the callees
  *   and the object structure are unknown.
@@ -22,7 +22,7 @@ bool check_and_reset_object_field(uint param_1)
   
   bVar1 = true;
   if (*(int *)(param_1 + 0x3c) != 0) {
-    call_helper_on_fetched_pointer();
+    ui_screen_process_pair_array();
     bVar1 = set_object_reference_and_check_flags(param_1,(int *)0x0);
   }
   return bVar1;

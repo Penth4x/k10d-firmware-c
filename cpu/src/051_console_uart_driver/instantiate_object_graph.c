@@ -416,7 +416,7 @@ void instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar43,(int)pvVar32,0xe,pvVar105);
   graph_link_nextprev((GuiItem *)pvVar44,(int)pvVar32,0xe,pvVar105);
   graph_link_nextprev((GuiItem *)pvVar45,(int)pvVar32,0xe,pvVar105);
-  set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar13);
+  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar13);
   gui_box_set_fill_color((GuiBox *)(void *)(puVar18),(uint)&param_1->field_0x44);
   (((vtbl_entry*)(puVar18[3]))[1].fn)((int)*(short *)(puVar18[3] + 8) + (int)puVar18,0);
   (((vtbl_entry*)(*(int *)((int)pvVar15 + 0xc)))[1].fn)

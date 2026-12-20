@@ -9,7 +9,7 @@
  *   to instantiate objects, passing offsets and sizes. It then uses
  *   gui_item_add_sub_item and graph_link_nextprev to establish
  *   relationships between these objects, and finally registers the root object (pvVar26)
- *   with the parent via set_object_field_at_offset_0x10. The pattern of creating many
+ *   with the parent via ui_screen_set_event_ctx. The pattern of creating many
  *   objects and linking them suggests a generic tree or graph construction, but the
  *   specific subsystem is not identifiable from the code alone.
  * @end */
@@ -127,6 +127,6 @@ void build_object_tree_from_ids_103eaa7c(cls_105978d4 *param_1,uint32_t param_2,
   graph_link_nextprev((GuiItem *)pvVar24,(int)pvVar22,0x10,pvVar28);
   graph_link_nextprev((GuiItem *)pvVar25,(int)pvVar22,0xf,pvVar28);
   graph_link_nextprev((GuiItem *)pvVar25,(int)pvVar24,0x10,pvVar28);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar26));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar26));
   return;
 }

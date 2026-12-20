@@ -10,7 +10,7 @@
  *   size/offset parameters to create child objects. Each created object is passed to
  *   iterate_and_remove_list_entry along with pointers to DAT_00000080 and DAT_00000048,
  *   likely registering them or setting common properties. Finally, calls
- *   set_object_field_at_offset_0x10 with the original parent and the first created child.
+ *   ui_screen_set_event_ctx with the original parent and the first created child.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -296,5 +296,5 @@ void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserv
   iterate_and_remove_list_entry(child_0, child_87, cfg_pair_lo, cfg_pair_hi);
   iterate_and_remove_list_entry(child_0, child_88, cfg_pair_lo, cfg_pair_hi);
 
-  set_object_field_at_offset_0x10(parent, child_0);
+  ui_screen_set_event_ctx(parent, child_0);
 }

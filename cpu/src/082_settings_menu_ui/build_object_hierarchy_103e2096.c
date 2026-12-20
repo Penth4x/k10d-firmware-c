@@ -9,7 +9,7 @@
  *   gui_item_add_sub_item to add these objects to parent containers and
  *   graph_link_nextprev to establish bidirectional links between them, forming a tree
  *   structure. Finally, it registers the root of this structure with the parent object via
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -224,6 +224,6 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar17,0xf,pvVar20);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar13,0x10,pvVar20);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar13,0xf,pvVar20);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar18));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar18));
   return;
 }

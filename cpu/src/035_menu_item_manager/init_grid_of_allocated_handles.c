@@ -11,7 +11,7 @@
  *   handles using write_field_at_offset_0x10 and gui_decorator_set_wrapped, and configures
  *   additional properties via gui_item_add_sub_item and
  *   graph_link_nextprev. Finally, it registers the handles with a parent object using
- *   iterate_and_remove_list_entry and calls set_object_field_at_offset_0x10 to finalize the
+ *   iterate_and_remove_list_entry and calls ui_screen_set_event_ctx to finalize the
  *   setup.
  * @end */
 #include "frv_intrinsics.h"
@@ -367,6 +367,6 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar3,pvVar12,pvVar4,pvVar15);
   iterate_and_remove_list_entry(pvVar3,pvVar13,pvVar4,pvVar15);
   iterate_and_remove_list_entry(pvVar3,pvVar14,pvVar4,pvVar15);
-  set_object_field_at_offset_0x10(param_1,pvVar3);
+  ui_screen_set_event_ctx(param_1,pvVar3);
   return;
 }

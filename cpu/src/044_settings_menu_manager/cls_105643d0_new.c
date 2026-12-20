@@ -19,7 +19,7 @@ cls_105643d0 * cls_105643d0_new(cls_105643d0 *param_1)
     cls_105b5224_new((cls_105b5224 *)param_1);
     param_1->field_0x0 = (uintptr_t)((void *)0x105643d0/*ROM*/);
     param_1->field_0x4 = 0;
-    cls_105b4254_new(&param_1->field5_0x8);
+    ui_screen_new(&param_1->field5_0x8);
     param_1->field_0x28 = 0;
     param_1->field_0x2c = (uintptr_t)((int *)0x0);
     param_1->field_0x30 = 0;

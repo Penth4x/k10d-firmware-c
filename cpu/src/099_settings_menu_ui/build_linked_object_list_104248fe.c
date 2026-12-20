@@ -9,7 +9,7 @@
  *   gui_item_add_sub_item and graph_link_nextprev to establish forward
  *   and backward links between these objects, forming a list structure. Finally, it
  *   registers the objects with a container via iterate_and_remove_list_entry and associates
- *   the list head with the class instance via set_object_field_at_offset_0x10.
+ *   the list head with the class instance via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -78,6 +78,6 @@ void build_linked_object_list_104248fe(cls_1059de3c *param_1,uint32_t param_2,vo
   graph_link_nextprev((GuiItem *)pvVar11,(int)pvVar9,0x10,pvVar15);
   graph_link_nextprev((GuiItem *)pvVar11,(int)pvVar12,0xf,pvVar15);
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar11,0x10,pvVar15);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar13));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar13));
   return;
 }

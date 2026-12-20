@@ -11,7 +11,7 @@
  *   create or retrieve sub-objects. These sub-objects are then linked together using
  *   gui_item_add_sub_item and graph_link_nextprev, and registered with a
  *   parent object (pvVar15) via iterate_and_remove_list_entry. Finally, it calls
- *   set_object_field_at_offset_0x10 to associate the initialized structure with the
+ *   ui_screen_set_event_ctx to associate the initialized structure with the
  *   object's first member.
  * @end */
 #include "frv_intrinsics.h"
@@ -87,6 +87,6 @@ void init_class_105961e8_members(cls_105961e8 *param_1,uint32_t param_2,void *pa
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

@@ -8,7 +8,7 @@
  *   to allocate numerous objects. It then uses iterate_and_remove_list_entry to attach
  *   these objects to parent containers and graph_link_nextprev to establish sibling
  *   relationships, effectively constructing a complex object hierarchy. Finally, it
- *   registers the root object with the parent object via set_object_field_at_offset_0x10.
+ *   registers the root object with the parent object via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -191,6 +191,6 @@ void allocate_and_link_object_array(cls_1059514c *param_1,uint32_t param_2,void 
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar30,0x10,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar28,0xf,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar28,(int)pvVar31,0x10,pvVar34);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar29));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar29));
   return;
 }

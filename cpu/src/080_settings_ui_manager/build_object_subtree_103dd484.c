@@ -9,7 +9,7 @@
  *   (0x1990001-0x1990023) and sizes. It uses gui_item_add_sub_item and
  *   graph_link_nextprev to establish parent-child and sibling links between these objects.
  *   iterate_and_remove_list_entry registers each allocated object with a container object
- *   (pvVar19), and set_object_field_at_offset_0x10 associates the final structure with the
+ *   (pvVar19), and ui_screen_set_event_ctx associates the final structure with the
  *   parent object passed in param_1.
  * @end */
 #include "frv_intrinsics.h"
@@ -113,6 +113,6 @@ void build_object_subtree_103dd484(cls_105968d4 *param_1,uint32_t param_2,void *
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar14,0xf,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar17,0x10,pvVar21);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar19));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar19));
   return;
 }

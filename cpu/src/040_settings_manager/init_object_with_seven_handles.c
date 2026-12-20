@@ -11,7 +11,7 @@
  *   It stores the resulting handles in the object's fields at offsets 0x28, 0x2c, 0x30,
  *   0x34, and 0x38. It also calls dispatch_six_optional_items three times with the stored
  *   handles, likely to link or initialize the components, and finally calls
- *   set_object_field_at_offset_0x10 to complete the setup.
+ *   ui_screen_set_event_ctx to complete the setup.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -108,6 +108,6 @@ void init_object_with_seven_handles(cls_10563d1c *param_1,uint32_t param_2,void 
   iVar2 = allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x5010007,0x15,*piVar5,
                        *(uint8_t *)((int)piVar5 + 7),piVar5[2],*(short *)((int)piVar5 + 0xe));
   *(int *)&param_1->field_0x38 = iVar2;
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

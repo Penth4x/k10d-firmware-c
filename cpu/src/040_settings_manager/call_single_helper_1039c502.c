@@ -4,7 +4,7 @@
  * purpose:
  *   Invokes a single unnamed helper function and returns.
  * summary:
- *   This function is a thin wrapper that calls invoke_virtual_slot_6_with_arg_3 with no
+ *   This function is a thin wrapper that calls ui_screen_invalidate_event_ctx with no
  *   arguments. It has no local variables or additional logic. The role of the callee is
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
@@ -15,6 +15,6 @@
 void call_single_helper_1039c502(cls_105b4254 *param_1)
 
 {
-  invoke_virtual_slot_6_with_arg_3(param_1);
+  ui_screen_invalidate_event_ctx(param_1);
   return;
 }

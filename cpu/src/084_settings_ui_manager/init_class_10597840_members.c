@@ -10,7 +10,7 @@
  *   times with specific IDs (0x19f0001-0x19f0014) to create or retrieve sub-objects,
  *   storing their pointers in the object's memory. It then links these sub-objects using
  *   gui_item_add_sub_item and graph_link_nextprev, and finally registers
- *   the initialized structure with set_object_field_at_offset_0x10. This appears to be the
+ *   the initialized structure with ui_screen_set_event_ctx. This appears to be the
  *   initialization routine for the class, likely called after construction.
  * @end */
 #include "frv_intrinsics.h"
@@ -86,6 +86,6 @@ void init_class_10597840_members(cls_10597840 *param_1,uint32_t param_2,void *pa
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

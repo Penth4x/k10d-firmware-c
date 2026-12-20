@@ -9,7 +9,7 @@
  *   gui_item_add_sub_item and graph_link_nextprev to establish parent-
  *   child or sibling relationships between these objects, forming a tree. Finally, it
  *   registers the root object (pvVar17) with the parent context via
- *   set_object_field_at_offset_0x10. The pattern of creating many small objects and linking
+ *   ui_screen_set_event_ctx. The pattern of creating many small objects and linking
  *   them suggests a generic object hierarchy initialization.
  * @end */
 #include "frv_intrinsics.h"
@@ -99,6 +99,6 @@ void build_object_hierarchy_103cd088(cls_10595af8 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar15,0x10,pvVar19);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar17));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar17));
   return;
 }

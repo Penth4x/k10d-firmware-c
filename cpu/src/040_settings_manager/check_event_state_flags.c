@@ -8,9 +8,9 @@
  *   The function first calls set_object_reference_and_check_flags with a null pointer if
  *   the object field at offset 0x3c is non-zero, then calls it again with param_2. If the
  *   second call returns non-zero, it performs a series of bitwise AND operations using
- *   values returned from call_two_helpers_in_sequence_10491ff0,
- *   request_ui_sync_with_flag_10491f5c, call_helper_on_field_0x18_10491fde,
- *   request_ui_sync_with_flag_10491f36, and set_byte_at_offset_0x1c. The final result is a
+ *   values returned from ui_screen_init_sram_block,
+ *   ui_screen_request_sync_pair_b, ui_screen_query_sem_state,
+ *   ui_screen_request_sync_pair_a, and ui_screen_set_active_byte. The final result is a
  *   boolean (0 or 1) stored in uVar5, which is returned. The logic appears to verify
  *   specific conditions or flags associated with the object state.
  * @end */
@@ -35,21 +35,21 @@ uint32_t check_event_state_flags(uint param_1,int *param_2,int param_3,int param
   extraout_r4 = (uint)bVar3;
   uVar5 = 0;
   if (extraout_r4 != 0) {
-    iVar1 = call_two_helpers_in_sequence_10491ff0();
+    iVar1 = ui_screen_init_sram_block();
     uVar4 = extraout_r4;
     if ((iVar1 == 0) && (param_4 != 0)) {
-      uVar2 = request_ui_sync_with_flag_10491f5c(*(void **)(param_1 + 0x3c),1);
+      uVar2 = ui_screen_request_sync_pair_b(*(void **)(param_1 + 0x3c),1);
       uVar4 = 1;
       if ((uVar2 & extraout_r4) == 0) {
         uVar4 = 0;
       }
     }
-    iVar1 = call_helper_on_field_0x18_10491fde(*(int *)(param_1 + 0x3c));
+    iVar1 = ui_screen_query_sem_state(*(int *)(param_1 + 0x3c));
     if (param_3 != iVar1) {
-      uVar2 = request_ui_sync_with_flag_10491f36(*(void **)(param_1 + 0x3c),param_3);
+      uVar2 = ui_screen_request_sync_pair_a(*(void **)(param_1 + 0x3c),param_3);
       uVar4 = (uint)((uVar2 & uVar4) != 0);
     }
-    uVar2 = set_byte_at_offset_0x1c(*(int *)(param_1 + 0x3c),1);
+    uVar2 = ui_screen_set_active_byte(*(int *)(param_1 + 0x3c),1);
     uVar5 = 1;
     if ((uVar2 & uVar4) == 0) {
       uVar5 = 0;

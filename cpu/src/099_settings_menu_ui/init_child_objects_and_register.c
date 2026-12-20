@@ -11,7 +11,7 @@
  *   helpers call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744 on a
  *   fourth. Finally, it registers all four children with a fifth object (ID 0x1bd0005)
  *   using iterate_and_remove_list_entry and links the result to the parent object via
- *   set_object_field_at_offset_0x10. This appears to be a setup routine for a subsystem
+ *   ui_screen_set_event_ctx. This appears to be a setup routine for a subsystem
  *   with multiple components.
  * @end */
 #include "frv_intrinsics.h"
@@ -48,6 +48,6 @@ void init_child_objects_and_register(cls_1059dc64 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar5,pvVar2,pvVar6,pvVar7);
   iterate_and_remove_list_entry(pvVar5,pvVar3,pvVar6,pvVar7);
   iterate_and_remove_list_entry(pvVar5,pvVar4,pvVar6,pvVar7);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar5));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar5));
   return;
 }

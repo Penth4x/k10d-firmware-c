@@ -11,7 +11,7 @@
  *   objects. It links some of these sub-objects using
  *   gui_item_add_sub_item and graph_link_nextprev, and registers them
  *   with a manager object (pvVar15) via iterate_and_remove_list_entry. Finally, it calls
- *   set_object_field_at_offset_0x10 with the parent object and the manager. The specific
+ *   ui_screen_set_event_ctx with the parent object and the manager. The specific
  *   camera subsystem is not identifiable from the mechanical operations.
  * @end */
 #include "frv_intrinsics.h"
@@ -87,6 +87,6 @@ void init_class_1059e078_members(cls_1059e078 *param_1,uint32_t param_2,void *pa
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

@@ -8,7 +8,7 @@
  *   (0x1bb0001-0x1bb0015) to create child objects. It then uses
  *   iterate_and_remove_list_entry and graph_link_nextprev to establish relationships
  *   between these children and a parent object (pvVar16). Finally, it registers the
- *   constructed graph with the main object via set_object_field_at_offset_0x10. This
+ *   constructed graph with the main object via ui_screen_set_event_ctx. This
  *   appears to be an initialization routine for a complex subsystem structure.
  * @end */
 #include "frv_intrinsics.h"
@@ -99,6 +99,6 @@ void build_object_graph_from_ids_1040ade4(cls_10599b9c *param_1,uint32_t param_2
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar15,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar15,(int)pvVar13,0xf,pvVar19);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar16));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar16));
   return;
 }

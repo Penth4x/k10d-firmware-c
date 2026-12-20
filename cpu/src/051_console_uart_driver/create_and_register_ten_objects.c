@@ -9,7 +9,7 @@
  *   0x24 of param_1. It then calls gui_factory_create_component ten times with sequential IDs
  *   (0x3180000-0x3180009) and varying size/offset parameters to create object handles. Each
  *   handle is passed to iterate_and_remove_list_entry along with a fixed pointer and size
- *   0x198. Finally, it calls set_object_field_at_offset_0x10 to associate the first object
+ *   0x198. Finally, it calls ui_screen_set_event_ctx to associate the first object
  *   with the main object.
  * @end */
 #include "frv_intrinsics.h"
@@ -56,6 +56,6 @@ void create_and_register_ten_objects(cls_1056b154 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar1,pvVar8,puVar11,pvVar12);
   iterate_and_remove_list_entry(pvVar1,pvVar9,puVar11,pvVar12);
   iterate_and_remove_list_entry(pvVar1,pvVar10,puVar11,pvVar12);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

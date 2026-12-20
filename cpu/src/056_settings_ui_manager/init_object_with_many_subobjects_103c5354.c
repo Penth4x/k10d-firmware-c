@@ -8,7 +8,7 @@
  *   The function calls gui_factory_create_component repeatedly with a sequence of IDs
  *   (0x10b0001-0x10b0038) to create sub-objects or fields. It then uses
  *   iterate_and_remove_list_entry and graph_link_nextprev to link these sub-objects into a
- *   structure, likely a tree or list, and finally calls set_object_field_at_offset_0x10 to
+ *   structure, likely a tree or list, and finally calls ui_screen_set_event_ctx to
  *   register the result. The specific camera subsystem is not identifiable from the
  *   mechanical operations.
  * @end */
@@ -208,6 +208,6 @@ void init_object_with_many_subobjects_103c5354(cls_10595334 *param_1,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar33,(int)pvVar32,0x10,pvVar39);
   graph_link_nextprev((GuiItem *)pvVar33,(int)pvVar34,0xf,pvVar39);
   graph_link_nextprev((GuiItem *)pvVar34,(int)pvVar33,0x10,pvVar39);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar37));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar37));
   return;
 }

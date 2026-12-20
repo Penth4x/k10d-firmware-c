@@ -9,7 +9,7 @@
  *   to instantiate numerous objects. It then uses gui_item_add_sub_item
  *   and graph_link_nextprev to establish relationships between these objects, and
  *   iterate_and_remove_list_entry to attach them to container nodes. Finally, it registers
- *   the root of this structure with the parent object via set_object_field_at_offset_0x10.
+ *   the root of this structure with the parent object via ui_screen_set_event_ctx.
  *   The pattern is consistent with initializing a complex object hierarchy or state machine
  *   graph.
  * @end */
@@ -157,6 +157,6 @@ void build_object_graph_from_factory(cls_105977ac *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar16,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0xf,pvVar19);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar17));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar17));
   return;
 }

@@ -8,7 +8,7 @@
  *   create numerous object instances. It then uses iterate_and_remove_list_entry and
  *   graph_link_nextprev to establish parent-child and sibling relationships between these
  *   objects, forming a tree structure. Finally, it registers the root of this tree
- *   (pvVar24) with the parent object via set_object_field_at_offset_0x10. The specific
+ *   (pvVar24) with the parent object via ui_screen_set_event_ctx. The specific
  *   subsystem (e.g., UI, camera control) is not identifiable from the mechanical operations
  *   alone.
  * @end */
@@ -173,6 +173,6 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar24,pvVar31,pvVar25,pvVar26);
   iterate_and_remove_list_entry(pvVar24,pvVar13,pvVar25,pvVar26);
   iterate_and_remove_list_entry(pvVar24,pvVar12,pvVar25,pvVar26);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar24));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar24));
   return;
 }

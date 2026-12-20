@@ -39,7 +39,7 @@ void wait_for_flag_then_toggle_state(int param_1)
   if (iVar1 != 0) {
     do {
       if (iStack_c != 0) {
-        bVar2 = test_flag_bits_in_struct(iStack_c,1);
+        bVar2 = ui_screen_test_flag(iStack_c,1);
         if (bVar2) {
           osd_event_entry_destroy((int *)(iStack_c),3);
         }

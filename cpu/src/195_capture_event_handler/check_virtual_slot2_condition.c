@@ -7,7 +7,7 @@
  * summary:
  *   Retrieves an object pointer via get_or_create_singleton_object_10492ade, invokes
  *   virtual slot 2 with argument 0, and combines the result with values from
- *   initialize_sram_block_1049229e and reset_sram_flag_at_0x8005a15c using bitwise AND. The
+ *   ui_screen_init_sram_regions and reset_sram_flag_at_0x8005a15c using bitwise AND. The
  *   final boolean indicates whether all three values have at least one bit in common. The
  *   specific subsystem role is unclear due to unnamed callees.
  * @end */
@@ -25,7 +25,7 @@ bool check_virtual_slot2_condition(void)
   
   piVar1 = (int *)get_or_create_singleton_object_10492ade();
   uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  uVar3 = initialize_sram_block_1049229e();
+  uVar3 = ui_screen_init_sram_regions();
   bVar4 = reset_sram_flag_at_0x8005a15c();
   return (bVar4 & (uVar2 & uVar3) != 0) != 0;
 }

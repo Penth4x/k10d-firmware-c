@@ -10,7 +10,7 @@
  *   their sizes using call_helper_and_set_flag_104b7726 and
  *   call_helper_and_set_flag_104b7744, and registers all allocated objects into the parent
  *   structure using iterate_and_remove_list_entry before finalizing with
- *   set_object_field_at_offset_0x10.
+ *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -178,7 +178,7 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   iterate_and_remove_list_entry(base_obj,pvVar30,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,pvVar31,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,pvVar32,pvVar33,reg_height);
-  set_object_field_at_offset_0x10(mgr,base_obj);
+  ui_screen_set_event_ctx(mgr,base_obj);
   free_heap_block_if_flagged_1045bc54(pair_buf + 1,2);
   free_heap_if_flagged_1045c402(vtbl_out,2);
   return;

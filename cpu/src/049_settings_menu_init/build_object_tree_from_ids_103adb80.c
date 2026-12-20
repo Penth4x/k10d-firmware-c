@@ -11,7 +11,7 @@
  *   then gui_factory_create_component ~215 times with sequential IDs (0x20a0000..0x20a00d8) and two per-
  *   ID parameters (some computed from globals at 0x10568dce). Finally calls
  *   iterate_and_remove_list_entry to link each child to a parent handle, and
- *   set_object_field_at_offset_0x10 to register the root. The subsystem is not identifiable
+ *   ui_screen_set_event_ctx to register the root. The subsystem is not identifiable
  *   from the code alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -696,6 +696,6 @@ void build_object_tree_from_ids_103adb80(cls_10565d08 *param_1,uint32_t param_2,
   iterate_and_remove_list_entry(pvVar9,pvVar33,pvVar225,pvVar226);
   iterate_and_remove_list_entry(pvVar9,pvVar34,pvVar225,pvVar226);
   iterate_and_remove_list_entry(pvVar9,pvVar35,pvVar225,pvVar226);
-  set_object_field_at_offset_0x10(&param_1->field5_0x8,pvVar9);
+  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar9);
   return;
 }

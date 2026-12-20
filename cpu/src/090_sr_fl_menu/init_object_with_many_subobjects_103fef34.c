@@ -9,7 +9,7 @@
  *   (0x1840001-0x184002e) to allocate sub-objects, then invokes virtual methods on them
  *   (likely constructors or initializers). It establishes relationships between these sub-
  *   objects using iterate_and_remove_list_entry and graph_link_nextprev, and finally
- *   registers the main object with set_object_field_at_offset_0x10. The pattern suggests a
+ *   registers the main object with ui_screen_set_event_ctx. The pattern suggests a
  *   complex composite object initialization, possibly for a UI or state machine, but the
  *   specific subsystem is not identifiable from the mechanical operations alone.
  * @end */
@@ -200,6 +200,6 @@ void init_object_with_many_subobjects_103fef34(cls_105983cc *param_1,uint32_t pa
   pvVar1 = (void *)0xf;
   graph_link_nextprev((GuiItem *)pvVar33,(int)pvVar27,0xf,pvVar37);
   iterate_and_remove_list_entry(pvVar35,pvVar13,pvVar1,pvVar37);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar35));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar35));
   return;
 }

@@ -38,9 +38,9 @@ void register_menu_item_on_state_change(int param_1)
       puVar2 = (uint32_t *)menu_item_register((int)pvVar3,0x2080005);
       gui_box_set_fill_color((GuiBox *)(void *)(puVar2),param_1 + 0x40);
       (((vtbl_entry*)(puVar2[3]))[1].fn)((int)puVar2 + (int)*(short *)(puVar2[3] + 8),1);
-      request_ui_sync_code_4(pvVar3);
+      ui_screen_request_sync_code4(pvVar3);
       *(uint8_t *)(param_1 + 100) = 0;
-      request_ui_sync_with_flag_10491f5c(pvVar3,1);
+      ui_screen_request_sync_pair_b(pvVar3,1);
     }
     iVar1 = **(int **)(param_1 + 0x2c);
     (((vtbl_entry*)(iVar1))[2].fn)

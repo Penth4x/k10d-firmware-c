@@ -9,7 +9,7 @@
  *   to obtain child object pointers. It then uses iterate_and_remove_list_entry and
  *   gui_item_add_sub_item to establish relationships between these
  *   children and a parent object (pvVar13). Finally, it calls
- *   set_object_field_at_offset_0x10 to register the parent object with the first parameter.
+ *   ui_screen_set_event_ctx to register the parent object with the first parameter.
  *   The specific subsystem is not identifiable from the mechanical object construction
  *   pattern.
  * @end */
@@ -82,6 +82,6 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   iterate_and_remove_list_entry(pvVar13,pvVar9,pvVar14,pvVar16);
   iterate_and_remove_list_entry(pvVar13,pvVar10,pvVar14,pvVar16);
   iterate_and_remove_list_entry(pvVar13,pvVar11,pvVar14,pvVar16);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar13));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar13));
   return;
 }

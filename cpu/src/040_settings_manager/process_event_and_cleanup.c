@@ -8,7 +8,7 @@
  *   three stack-allocated output variables (initialized to 0). If
  *   forward_three_args_to_helper_10394a5e returns 0 (success), it calls
  *   set_three_fields_at_offset_c with the input and the three output values, then calls
- *   call_three_init_helpers_10392d02, request_ui_sync_code_4 (with a pointer from offset 8
+ *   call_three_init_helpers_10392d02, ui_screen_request_sync_code4 (with a pointer from offset 8
  *   of the input), get_or_create_sram_object_1040a240, and init_object_flag_and_subobj. The
  *   specific subsystem is not identifiable from the available information.
  * @end */
@@ -33,7 +33,7 @@ void process_event_and_cleanup(void *param_1)
   if (iVar1 != 0) {
     set_three_fields_at_offset_c(param_1,(uint)frame_.bStack_9,(short)frame_.auStack_14[0],(short)frame_.auStack_14[1]);
     call_three_init_helpers_10392d02(param_1);
-    request_ui_sync_code_4(*(void **)((int)param_1 + 8));
+    ui_screen_request_sync_code4(*(void **)((int)param_1 + 8));
     init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());
   }
   return;

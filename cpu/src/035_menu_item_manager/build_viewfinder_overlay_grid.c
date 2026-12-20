@@ -464,6 +464,6 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar2,pvVar10);
   iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar2,pvVar10);
   iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar2,pvVar10);
-  set_object_field_at_offset_0x10(param_1,pvVar1);
+  ui_screen_set_event_ctx(param_1,pvVar1);
   return;
 }

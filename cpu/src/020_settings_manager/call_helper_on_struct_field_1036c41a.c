@@ -9,7 +9,7 @@
  *   object or context). It then calls check_mode_transition_allowed, passing the value at
  *   offset 4 of that pointer along with param_2 and param_3. If the initial pointer from
  *   get_or_create_singleton_object_10390eea is non-zero, it calls
- *   call_helper_on_fetched_pointer. The return value of check_mode_transition_allowed is
+ *   ui_screen_process_pair_array. The return value of check_mode_transition_allowed is
  *   returned to the caller. The specific roles of the callees are unknown, so the operation
  *   is described mechanically.
  * @end */
@@ -26,7 +26,7 @@ int call_helper_on_struct_field_1036c41a(void *unused_ctx, void *target_ptr, uin
   singleton_ptr = (uint32_t *)get_or_create_singleton_object_10390eea();
   transition_result = check_mode_transition_allowed(singleton_ptr[1], target_ptr, enable_flag);
   if (transition_result != 0) {
-    call_helper_on_fetched_pointer();
+    ui_screen_process_pair_array();
   }
   return transition_result;
 }

@@ -10,7 +10,7 @@
  *   objects. It then uses iterate_and_remove_list_entry,
  *   gui_item_add_sub_item, and graph_link_nextprev to establish
  *   relationships between these objects, likely setting up parent-child links or event
- *   handlers. Finally, it calls set_object_field_at_offset_0x10 to register the constructed
+ *   handlers. Finally, it calls ui_screen_set_event_ctx to register the constructed
  *   structure with the parent object.
  * @end */
 #include "frv_intrinsics.h"
@@ -105,6 +105,6 @@ void init_object_substructures_103d704e(cls_10596430 *param_1,uint32_t param_2,v
   graph_link_nextprev((GuiItem *)pvVar11,(int)pvVar13,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar11,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar11,0xf,pvVar17);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar14));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar14));
   return;
 }

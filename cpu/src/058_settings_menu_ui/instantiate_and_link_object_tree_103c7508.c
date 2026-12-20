@@ -9,7 +9,7 @@
  *   gui_item_add_sub_item and graph_link_nextprev to establish parent-
  *   child relationships between these objects, and iterate_and_remove_list_entry to attach
  *   them to a container object. Finally, it registers the root container with the parent
- *   object via set_object_field_at_offset_0x10. The pattern of creating many small objects
+ *   object via ui_screen_set_event_ctx. The pattern of creating many small objects
  *   and linking them suggests the construction of a complex data structure or component
  *   hierarchy.
  * @end */
@@ -162,6 +162,6 @@ void instantiate_and_link_object_tree_103c7508(cls_10595788 *param_1,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar20,(int)pvVar18,0xf,pvVar23);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar20,0x10,pvVar23);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar13,0xf,pvVar23);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar19));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar19));
   return;
 }

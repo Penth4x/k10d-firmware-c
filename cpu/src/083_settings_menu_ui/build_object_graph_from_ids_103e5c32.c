@@ -113,6 +113,6 @@ void build_object_graph_from_ids_103e5c32(cls_1059717c *param_1,uint32_t param_2
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar14,0xf,pvVar21);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar17,0x10,pvVar21);
-  set_object_field_at_offset_0x10((void *)(param_1->field_0x0),(void *)(pvVar19));
+  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar19));
   return;
 }

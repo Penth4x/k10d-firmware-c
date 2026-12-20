@@ -51,8 +51,8 @@ void ui_request_sync(int param_1,int param_2)
   else {
     osd_event_entry_alloc_record((uint32_t *)(iVar1));
   }
-  store_value_at_offset_8_10491ee2(iVar1,uVar3);
-  set_object_field_at_offset_4_10491ed6(iVar1,(char *)(param_1 + 8));
+  ui_screen_set_flags(iVar1,uVar3);
+  ui_screen_set_msg_target(iVar1,(char *)(param_1 + 8));
   call_kernel_with_short_id((uint32_t *)0x80048f28/*SDRAM*/);
   set_flag_at_offset_0x21(*(uint32_t *)(param_1 + 0x18));
   eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(param_2));
