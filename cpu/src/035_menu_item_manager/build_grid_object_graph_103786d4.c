@@ -10,6 +10,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 /* WARNING: Instruction at (ram,0x10378f7a) overlaps instruction at (ram,0x10378f78)
     */
@@ -405,9 +406,9 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   pvVar19 = (void *)0xa0;
   pvVar18 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010094,(void *)0x78,(void *)0xa0);
   call_helper_and_set_flag_104cf6c8(pvVar18,8);
-  iterate_and_remove_list_entry(pvVar17,pvVar18,puVar25,pvVar19);
-  iterate_and_remove_list_entry(pvVar17,pvVar14,puVar25,pvVar19);
-  iterate_and_remove_list_entry(pvVar17,pvVar16,puVar25,pvVar19);
+  gui_container_add_child(pvVar17,pvVar18,puVar25,pvVar19);
+  gui_container_add_child(pvVar17,pvVar14,puVar25,pvVar19);
+  gui_container_add_child(pvVar17,pvVar16,puVar25,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar16,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar14,0x10,pvVar19);
   pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x301009d,(void *)0x20,(void *)0x198);
@@ -416,7 +417,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = (uint8_t *)0x200;
   pvVar20 = (void *)0x198;
   pvVar19 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x30100a0,(void *)0x200,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,puVar25,pvVar20);
+  gui_container_add_child(pvVar1,pvVar2,puVar25,pvVar20);
   iVar21 = 0;
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
@@ -475,7 +476,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      iterate_and_remove_list_entry(pvVar1,*(void **)(puVar25 + -0x1d4),pvVar2,pvVar20);
+      gui_container_add_child(pvVar1,*(void **)(puVar25 + -0x1d4),pvVar2,pvVar20);
       iVar21 = iVar21 + 1;
       puVar25 = puVar25 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
@@ -484,7 +485,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      iterate_and_remove_list_entry(pvVar1,*(void **)(puVar25 + -0x18c),pvVar2,pvVar20);
+      gui_container_add_child(pvVar1,*(void **)(puVar25 + -0x18c),pvVar2,pvVar20);
       iVar21 = iVar21 + 1;
       puVar25 = puVar25 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
@@ -493,7 +494,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      iterate_and_remove_list_entry(pvVar1,*(void **)(puVar25 + -0x120),pvVar2,pvVar20);
+      gui_container_add_child(pvVar1,*(void **)(puVar25 + -0x120),pvVar2,pvVar20);
       iVar21 = iVar21 + 1;
       puVar25 = puVar25 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
@@ -502,7 +503,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      iterate_and_remove_list_entry(pvVar1,*(void **)(puVar25 + -0x6c),pvVar2,pvVar20);
+      gui_container_add_child(pvVar1,*(void **)(puVar25 + -0x6c),pvVar2,pvVar20);
       iVar21 = iVar21 + 1;
       puVar25 = puVar25 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
@@ -511,7 +512,7 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   puVar25 = puVar27;
   if (0 < (int)param_1->field_0x64) {
     do {
-      iterate_and_remove_list_entry(pvVar1,*(void **)(puVar25 + -0x48),pvVar2,pvVar20);
+      gui_container_add_child(pvVar1,*(void **)(puVar25 + -0x48),pvVar2,pvVar20);
       iVar21 = iVar21 + 1;
       puVar25 = puVar25 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
@@ -519,26 +520,26 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   iVar21 = 0;
   if (0 < (int)param_1->field_0x64) {
     do {
-      iterate_and_remove_list_entry(pvVar1,*(void **)(puVar27 + -0x24),pvVar2,pvVar20);
+      gui_container_add_child(pvVar1,*(void **)(puVar27 + -0x24),pvVar2,pvVar20);
       iVar21 = iVar21 + 1;
       puVar27 = puVar27 + 4;
     } while (iVar21 < (int)param_1->field_0x64);
   }
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar16,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar18,pvVar2,pvVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar19,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar4,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar5,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar6,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar7,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar8,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar9,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar10,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar11,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar12,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar13,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar17,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar14,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar16,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar18,pvVar2,pvVar20);
+  gui_container_add_child(pvVar1,pvVar19,pvVar2,pvVar20);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

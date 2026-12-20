@@ -10,7 +10,7 @@
  *   to 0x635) in the object pointed to by param_1, calling format_string_to_buffer_10545140
  *   with corresponding static string pointers (0x1059a79c to 0x1059a838) and the local
  *   buffer values. Following this, it calls menu_item_register eight times with param_1+8,
- *   passing the result to glyph_draw along with the same field offsets, suggesting a
+ *   passing the result to gui_glyph_text_draw along with the same field offsets, suggesting a
  *   registration or binding step. Finally, it performs a virtual call on the last object
  *   returned by menu_item_register with argument 1.
  * @end */
@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void populate_menu_with_eight_items(int param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
@@ -53,21 +54,21 @@ void populate_menu_with_eight_items(int param_1,uint32_t param_2,uint32_t param_
   format_string_to_buffer_10545140((byte *)(param_1 + 0x635),(char *)0x1059a838/*ROM*/,(void *)(uint)_cfg_10.bStack_9,param_4);
   iVar2 = param_1 + 8;
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0072);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x51d));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x51d));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0073);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x545));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x545));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0074);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x56d));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x56d));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0075);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x595));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x595));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0076);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x5bd));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x5bd));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0077);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x5e5));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x5e5));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0078);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x60d));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x60d));
   pvVar1 = (void *)menu_item_register(iVar2,0x20d0079);
-  glyph_draw(pvVar1,(byte *)(param_1 + 0x635));
+  gui_glyph_text_draw(pvVar1,(byte *)(param_1 + 0x635));
   iVar2 = menu_item_register(iVar2,0x20d0070);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;

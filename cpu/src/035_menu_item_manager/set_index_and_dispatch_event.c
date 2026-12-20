@@ -7,7 +7,7 @@
  * summary:
  *   Writes param_2 to offset 0x5c of the object. Calls menu_item_register to obtain a sub-
  *   object pointer. Checks a byte at offset 0x6c + param_2*9; if zero, invokes virtual slot
- *   2 with argument 0, otherwise calls glyph_draw with the byte address and invokes virtual
+ *   2 with argument 0, otherwise calls gui_glyph_text_draw with the byte address and invokes virtual
  *   slot 2 with argument 1. The specific camera subsystem is not identifiable from the
  *   provided callees.
  * @end */
@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void set_index_and_dispatch_event(cls_10558e74 *param_1,int param_2)
 
@@ -28,7 +29,7 @@ void set_index_and_dispatch_event(cls_10558e74 *param_1,int param_2)
               ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,0);
   }
   else {
-    glyph_draw(pvVar1,(uint8_t *)&param_1->field_0x6c + param_2 * 9);
+    gui_glyph_text_draw(pvVar1,(uint8_t *)&param_1->field_0x6c + param_2 * 9);
     (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,1);
   }

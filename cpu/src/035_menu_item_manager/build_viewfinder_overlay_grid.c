@@ -10,7 +10,7 @@
  *   X/Y coordinates based on the stored dimensions and offsets. These handles are grouped
  *   into rows and columns, linked via write_field_at_offset_0x10 and
  *   gui_decorator_set_wrapped, and finally registered with a parent container (pvVar1)
- *   using iterate_and_remove_list_entry. The specific coordinate math (dividing by 3, using
+ *   using gui_container_add_child. The specific coordinate math (dividing by 3, using
  *   modulo) strongly suggests a grid layout for a viewfinder overlay (e.g., focus points or
  *   exposure zones).
  * @end */
@@ -22,6 +22,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 /* WARNING: Instruction at (ram,0x1037ff6a) overlaps instruction at (ram,0x1037ff68)
     */
@@ -358,7 +359,7 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   pvVar9 = (void *)0x1a0;
   pvVar10 = (void *)0x198;
   pvVar8 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3080056,(void *)0x1a0,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar9,pvVar10);
+  gui_container_add_child(pvVar1,pvVar2,pvVar9,pvVar10);
   frame_.iStack_1cc = 1;
   iVar11 = 0;
   do {
@@ -418,53 +419,53 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 1;
   iVar11 = 0;
   do {
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_128 + iVar11),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_128 + iVar11 + 4),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_128 + iVar11 + 8),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_128 + iVar11),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_128 + iVar11 + 4),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_128 + iVar11 + 8),pvVar2,pvVar10);
     iVar14 = iVar14 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar14);
   iVar14 = 1;
   iVar11 = 0;
   do {
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.aiStack_e0 + iVar11),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.aiStack_e0 + iVar11 + 4),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.aiStack_e0 + iVar11 + 8),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.aiStack_e0 + iVar11),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.aiStack_e0 + iVar11 + 4),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.aiStack_e0 + iVar11 + 8),pvVar2,pvVar10);
     iVar14 = iVar14 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar14);
   frame_.iStack_1f8 = 1;
   iVar11 = 0;
   do {
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_b0 + iVar11),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_b0 + iVar11 + 4),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_b0 + iVar11 + 8),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_b0 + iVar11),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_b0 + iVar11 + 4),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_b0 + iVar11 + 8),pvVar2,pvVar10);
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1f8 = frame_.iStack_1f8 + -1;
   } while (-1 < frame_.iStack_1f8);
   iVar14 = 1;
   iVar11 = 0;
   do {
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.aiStack_68 + iVar11),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.aiStack_68 + iVar11 + 4),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.aiStack_68 + iVar11 + 8),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.aiStack_68 + iVar11),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.aiStack_68 + iVar11 + 4),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.aiStack_68 + iVar11 + 8),pvVar2,pvVar10);
     iVar14 = iVar14 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar14);
   iVar14 = 1;
   iVar11 = 0;
   do {
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_38 + iVar11),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_38 + iVar11 + 4),pvVar2,pvVar10);
-    iterate_and_remove_list_entry(pvVar1,*(void **)((int)frame_.auStack_38 + iVar11 + 8),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_38 + iVar11),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_38 + iVar11 + 4),pvVar2,pvVar10);
+    gui_container_add_child(pvVar1,*(void **)((int)frame_.auStack_38 + iVar11 + 8),pvVar2,pvVar10);
     iVar14 = iVar14 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar14);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar2,pvVar10);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar2,pvVar10);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar2,pvVar10);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar2,pvVar10);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar2,pvVar10);
+  gui_container_add_child(pvVar1,pvVar4,pvVar2,pvVar10);
+  gui_container_add_child(pvVar1,pvVar5,pvVar2,pvVar10);
+  gui_container_add_child(pvVar1,pvVar6,pvVar2,pvVar10);
+  gui_container_add_child(pvVar1,pvVar7,pvVar2,pvVar10);
+  gui_container_add_child(pvVar1,pvVar8,pvVar2,pvVar10);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

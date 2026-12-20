@@ -8,7 +8,7 @@
  *   The function calculates an offset based on param_5 and calls gui_factory_create_component to
  *   allocate or retrieve an object pointer. If param_7 is non-zero, it calls
  *   call_helper_and_set_flag_104b7726 to initialize the object at a specific offset. It
- *   then calls iterate_and_remove_list_entry to link the new object into a structure
+ *   then calls gui_container_add_child to link the new object into a structure
  *   pointed to by param_2. Finally, it invokes a virtual method (slot 2) on the object with
  *   param_6 as an argument and returns the object pointer.
  * @end */
@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "gui_container.h"
 
 int allocate_and_init_object_entry(int param_1,int param_2,void *param_3,short param_4,int param_5,uint8_t param_6,
                 int param_7,short param_8)
@@ -29,7 +30,7 @@ int allocate_and_init_object_entry(int param_1,int param_2,void *param_3,short p
   if (param_7 != 0) {
     call_helper_and_set_flag_104b7726(pvVar1,param_8 * 0x18, (uint32_t)param_7);
   }
-  iterate_and_remove_list_entry((void *)param_2,pvVar1,(void *)param_7,pvVar2);
+  gui_container_add_child((void *)param_2,pvVar1,(void *)param_7,pvVar2);
   (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,param_6);
   return (int)pvVar1;

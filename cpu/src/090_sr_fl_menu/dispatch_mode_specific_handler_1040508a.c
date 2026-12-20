@@ -8,13 +8,14 @@
  *   Maps param_2 values 0xc-0xf to indices 0-3, computes a pointer into a 7-byte-stride
  *   table, and calls format_string_to_buffer_10545140 with that pointer and params 3/4. For
  *   valid indices it calls menu_item_register(param_1) to obtain an object pointer, then
- *   passes it and the table pointer to glyph_draw. The specific camera subsystem is not
+ *   passes it and the table pointer to gui_glyph_text_draw. The specific camera subsystem is not
  *   identifiable from the provided callees or constants.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void dispatch_mode_specific_handler_1040508a(int param_1,int param_2,void *param_3,void *param_4)
 
@@ -63,7 +64,7 @@ void dispatch_mode_specific_handler_1040508a(int param_1,int param_2,void *param
   bVar6 = pvVar2 == 0;
 LAB_10405118:
   if (!bVar6) {
-    glyph_draw(pvVar2,pbVar5);
+    gui_glyph_text_draw(pvVar2,pbVar5);
   }
   return;
 }

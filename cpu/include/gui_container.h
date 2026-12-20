@@ -47,4 +47,10 @@ void           gui_container_focus_selected(GuiContainer *self);
 uint32_t       gui_container_contains_child(GuiContainer *self, int child_id);
 uint32_t       gui_container_set_focus(GuiContainer *self, int child_id);
 
+/* ── GuiContainer front methods (typed, Units 196+197) ───────────── */
+void           gui_container_add_child(void *self, void *child, void *param_3, void *param_4);
+void           gui_container_set_children_active(GuiContainer *self, uint32_t active);
+void           gui_container_set_children_focusable(GuiContainer *self, uint32_t focusable);
+void           gui_container_set_nav_enabled(GuiContainer *self, uint8_t enabled);
+
 #endif /* GUI_CONTAINER_H */

@@ -9,7 +9,7 @@
  *   cpucom_pkt_n_get_byte0/932 (and 96e/98c if param_2 is non-zero). It then
  *   formats these values into a buffer using format_string_to_buffer_10545140 with a mode-
  *   dependent string pointer, retrieves a target object from param_1+0x38, and sends the
- *   buffer to it via glyph_draw and a virtual call. The temporary object is deleted at the
+ *   buffer to it via gui_glyph_text_draw and a virtual call. The temporary object is deleted at the
  *   end.
  * @end */
 #include "frv_intrinsics.h"
@@ -19,6 +19,7 @@
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void build_and_send_two_param_message(int param_1,int param_2)
 
@@ -46,7 +47,7 @@ void build_and_send_two_param_message(int param_1,int param_2)
     format_string_to_buffer_10545140(abStack_64,(char *)0x105b980c/*ROM*/,pvVar2,pvVar3,uVar4,uVar5);
   }
   pvVar2 = (void *)menu_item_register(*(int *)(param_1 + 0x38),0x4000002);
-  glyph_draw(pvVar2,abStack_64);
+  gui_glyph_text_draw(pvVar2,abStack_64);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);
   cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(&cStack_14), 2);

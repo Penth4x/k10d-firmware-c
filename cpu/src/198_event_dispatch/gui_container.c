@@ -29,6 +29,111 @@
 #include "gui_component.h"
 #include "gui_container.h"
 
+/* @k10d gui_container_add_child @ 0x104933e4
+ * name: model (proposed by the local model from the decompile, confidence 0.65)
+ * unit: 197_settings_registry (unit names are model-proposed)
+ * purpose:
+ *   Iterates a linked list at param_1+0x48, calls a handler for the entry matching param_2,
+ *   then removes that entry.
+ * summary:
+ *   The function walks a singly-linked list whose head is at param_1+0x48 and end marker at
+ *   param_1+0x4c. For each node, if the node's first field equals param_2, it calls
+ *   console_printf with a global constant, param_2, param_3, and param_4. After the loop,
+ *   it calls ptr_vec_push_back with the list head and a pointer to param_2,
+ *   which likely performs the removal or update. The specific camera subsystem is not
+ *   identifiable from the pseudocode alone.
+ * @end */
+
+void gui_container_add_child(void *self, void *child, void *param_3, void *param_4)
+
+{
+  GuiContainer *gc = (GuiContainer *)self;
+  void *pvVar1;
+  uint32_t *puVar2;
+  void *pvStack_c;
+  
+  puVar2 = (uint32_t *)gc->children.begin;
+  pvVar1 = child;
+  if (puVar2 != (uint32_t *)gc->children.end) {
+    do {
+      if ((void *)*puVar2 == child) {
+        console_printf(&DAT_105b45b4/*ROM*/,pvVar1,param_3,param_4);
+      }
+      puVar2 = puVar2 + 1;
+    } while (puVar2 != (uint32_t *)gc->children.end);
+  }
+  pvStack_c = child;
+  ptr_vec_push_back(&gc->children,&pvStack_c);
+  return;
+}
+/* @k10d gui_container_set_children_active @ 0x1049343a
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 197_settings_registry (unit names are model-proposed)
+ * @end */
+
+void gui_container_set_children_active(GuiContainer *self, uint32_t active)
+
+{
+  int *piVar1;
+  int iVar2;
+  
+  gui_item_set_active((GuiItem *)self, (uint8_t)active);
+  piVar1 = (int *)self->children.begin;
+  if ((uint32_t)(piVar1) != (uint32_t)self->children.end) {
+    do {
+      iVar2 = *(int *)(*piVar1 + 0xc);
+      (((vtbl_entry*)(iVar2))[12].fn)(*piVar1 + (int)((vtbl_entry*)(iVar2))[12].adj,active);
+      piVar1 = piVar1 + 1;
+    } while ((uint32_t)(piVar1) != (uint32_t)self->children.end);
+  }
+  return;
+}
+/* @k10d gui_container_set_children_focusable @ 0x10493484
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 197_settings_registry (unit names are model-proposed)
+ * purpose:
+ *   Iterates a linked list of objects and invokes a virtual method on each with a single
+ *   parameter.
+ * summary:
+ *   The function first calls an external routine at 0x1049417c. It then accesses a range of
+ *   pointers stored at offsets 0x48 and 0x4c in the object pointed to by param_1. For each
+ *   pointer in this range, it reads a vtable pointer from offset 0xc of the object,
+ *   retrieves a function pointer from offset 0x74 of the vtable, and calls it with a this-
+ *   adjusted pointer and param_2. This is a standard Cfront virtual dispatch loop over a
+ *   collection of objects.
+ * @end */
+
+void gui_container_set_children_focusable(GuiContainer *self, uint32_t focusable)
+
+{
+  int *piVar1;
+  int iVar2;
+  
+  gui_item_set_focusable((GuiItem *)self, (uint8_t)focusable);
+  piVar1 = (int *)self->children.begin;
+  if ((uint32_t)(piVar1) != (uint32_t)self->children.end) {
+    do {
+      iVar2 = *(int *)(*piVar1 + 0xc);
+      (((vtbl_entry*)(iVar2))[14].fn)(*piVar1 + (int)((vtbl_entry*)(iVar2))[14].adj,focusable);
+      piVar1 = piVar1 + 1;
+    } while ((uint32_t)(piVar1) != (uint32_t)self->children.end);
+  }
+  return;
+}
+/* @k10d gui_container_set_nav_enabled @ 0x104934ce
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)
+ * unit: 197_settings_registry (address-natural: after gui_container_set_children_focusable 0x10493484)
+ * purpose:
+ *   Reached from the candidate only through 3 vtable slots; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void gui_container_set_nav_enabled(GuiContainer *self, uint8_t enabled)
+
+{
+  self->nav_enabled = enabled;
+  return;
+}
+
 /* @k10d gui_container_new @ 0x104934d4
  * name: verified (structural evidence: heap_alloc(0x68) when NULL; stores vtable 0x105b44b4; returns param_1)
  * unit: 198_event_dispatch (unit names are model-proposed)

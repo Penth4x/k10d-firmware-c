@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void log_buffer_allocation_result(int param_1,uint param_2,void *param_3)
 
@@ -68,7 +69,7 @@ void log_buffer_allocation_result(int param_1,uint param_2,void *param_3)
   iVar1 = count_string_bytes(frame_.acStack_19);
   copy_string_with_limit((char *)0x80019823/*SDRAM*/,(void *)0x10559fb8/*ROM*/,4 - iVar1);
   pvVar2 = (void *)menu_item_register(param_1,0x3130012);
-  glyph_draw(pvVar2,(byte *)0x80019823/*SDRAM*/);
+  gui_glyph_text_draw(pvVar2,(byte *)0x80019823/*SDRAM*/);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);
   free_heap_if_flagged_10409d0a(&frame_.uStack_11,2);

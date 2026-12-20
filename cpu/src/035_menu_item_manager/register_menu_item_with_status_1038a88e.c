@@ -10,13 +10,14 @@
  *   four string pointers (0x10559938, 0x10559940, 0x10559948, 0x10559950) based on the
  *   results and calls format_string_to_buffer_10545140 to write the selected string and
  *   associated data to the memory address 0x800197c8. If param_2 is 2, it performs
- *   additional virtual calls and updates via glyph_draw and set_struct_fields_and_flag
+ *   additional virtual calls and updates via gui_glyph_text_draw and gui_glyph_text_set_mode_and_flag
  *   before cleaning up the local object.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_3,uint param_4)
 
@@ -69,8 +70,8 @@ void register_menu_item_with_status_1038a88e(int param_1,int param_2,uint param_
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
     (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8) + (int)pvVar2,1);
-    glyph_draw(pvVar2,(byte *)0x800197c8/*SDRAM*/);
-    set_struct_fields_and_flag(pvVar2,0x60,2);
+    gui_glyph_text_draw(pvVar2,(byte *)0x800197c8/*SDRAM*/);
+    gui_glyph_text_set_mode_and_flag(pvVar2,0x60,2);
   }
   free_heap_if_flagged_10409d0a(&uStack_9,2);
   return;

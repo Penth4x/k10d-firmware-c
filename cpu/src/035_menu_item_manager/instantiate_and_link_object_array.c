@@ -6,7 +6,7 @@
  * summary:
  *   The function calls gui_factory_create_component repeatedly with sequential IDs (0x3070000-0x307001c)
  *   and varying size parameters to instantiate numerous objects. It then uses
- *   iterate_and_remove_list_entry to add these objects to a parent structure (pvVar1) and
+ *   gui_container_add_child to add these objects to a parent structure (pvVar1) and
  *   gui_item_add_sub_item/graph_link_nextprev to establish relationships
  *   between specific object groups. Finally, it attaches the constructed structure to the
  *   main object via ui_screen_set_event_ctx.
@@ -19,6 +19,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -91,37 +92,37 @@ void instantiate_and_link_object_array(cls_10558da4 *param_1,uint32_t param_2,vo
   pvVar30 = (void *)0x218;
   pvVar31 = (void *)0x150;
   iVar29 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3070014,(void *)0x218,(void *)0x150);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar2,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar3,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar4,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar5,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar6,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar7,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar8,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar9,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar10,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar11,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar12,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar13,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar14,pvVar30,pvVar31);
   gui_decorator_set_wrapped(pvVar17,uVar18);
   gui_item_add_sub_item((GuiItem *)pvVar17, iVar16);
   gui_item_add_sub_item((GuiItem *)pvVar17, iVar22);
   gui_item_add_sub_item((GuiItem *)pvVar17, iVar19);
   gui_item_add_sub_item((GuiItem *)pvVar17, iVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar21,pvVar30,pvVar31);
   gui_decorator_set_wrapped(pvVar24,uVar25);
   gui_item_add_sub_item((GuiItem *)pvVar24, iVar23);
   gui_item_add_sub_item((GuiItem *)pvVar24, iVar15);
   gui_item_add_sub_item((GuiItem *)pvVar24, iVar28);
   gui_item_add_sub_item((GuiItem *)pvVar24, iVar29);
-  iterate_and_remove_list_entry(pvVar1,pvVar26,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar27,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar26,pvVar30,pvVar31);
+  gui_container_add_child(pvVar1,pvVar27,pvVar30,pvVar31);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar24,0xf,pvVar31);
   pvVar2 = (void *)0x10;
   graph_link_nextprev((GuiItem *)pvVar24,(int)pvVar17,0x10,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar2,pvVar31);
-  iterate_and_remove_list_entry(pvVar1,pvVar24,pvVar2,pvVar31);
+  gui_container_add_child(pvVar1,pvVar17,pvVar2,pvVar31);
+  gui_container_add_child(pvVar1,pvVar24,pvVar2,pvVar31);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

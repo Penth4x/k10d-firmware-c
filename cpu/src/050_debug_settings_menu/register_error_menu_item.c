@@ -8,12 +8,13 @@
  *   status code stored at offset 0x49 in the context object (param_1). It calls
  *   format_string_to_buffer_10545140 to format the message, passing the selected template
  *   and additional parameters. Finally, it retrieves a logging handle from the context and
- *   calls glyph_draw to output the formatted message.
+ *   calls gui_glyph_text_draw to output the formatted message.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void register_error_menu_item(void *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -65,6 +66,6 @@ void register_error_menu_item(void *param_1,uint32_t param_2,void *param_3,void 
   format_string_to_buffer_10545140(abStack_d,pcVar4,param_3,param_4);
 LAB_103b1dc6:
   pvVar3 = (void *)menu_item_register((int)param_1 + 8,0x20a0075);
-  glyph_draw(pvVar3,abStack_d);
+  gui_glyph_text_draw(pvVar3,abStack_d);
   return;
 }

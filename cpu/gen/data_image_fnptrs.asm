@@ -478,7 +478,7 @@
 	.SECTION	DP_1001e1c8, CONST, LOCATE=0x1001e1c8
 	.DATA.L	_ui_screen_mgr_delete
 	.SECTION	DP_1001e1dc, CONST, LOCATE=0x1001e1dc
-	.DATA.L	_cls_105b432c_delete
+	.DATA.L	_ui_event_task_delete
 	.SECTION	DP_1001e1f0, CONST, LOCATE=0x1001e1f0
 	.DATA.L	_ptr_vec_delete
 	.SECTION	DP_1001e208, CONST, LOCATE=0x1001e208

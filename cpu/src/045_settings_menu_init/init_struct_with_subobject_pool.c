@@ -10,7 +10,7 @@
  *   gui_factory_get_instance to obtain a handle, then repeatedly calls
  *   gui_factory_create_component with IDs in the 0x2050000 range to allocate numerous sub-objects,
  *   storing their pointers in the struct. It links some sub-objects via
- *   gui_decorator_set_wrapped and registers many with iterate_and_remove_list_entry,
+ *   gui_decorator_set_wrapped and registers many with gui_container_add_child,
  *   finally calling ui_screen_set_event_ctx with the struct and a parent handle.
  * @end */
 #include "frv_intrinsics.h"
@@ -20,6 +20,7 @@
 #include "gui_decorator.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -152,48 +153,48 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   puVar10 = (uint8_t *)0x78;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050013,(void *)0x68,(void *)0x78);
   *(uint32_t *)&param_1->field_0xec = (uintptr_t)uVar5;
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,(char*)(param_1) ->field_0xc8,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xcc,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xd0,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xd4,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xd8,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xdc,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xe0,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xe4,pvVar9,puVar10);
-  iterate_and_remove_list_entry((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xe8,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x4c,pvVar9,puVar10);
-  iterate_and_remove_list_entry((void *)(pvVar2),(void *)(param_1->field_0x8c),(void *)(pvVar9),(void *)(puVar10));
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x74,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x78,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x7c,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x80,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0x94,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0x98,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0x9c,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xa0,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,pvVar4,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,pvVar6,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,pvVar7,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,pvVar8,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xa4,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xac,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xa8,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x54,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0xec,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xbc,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x68,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x5c,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x84,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0x90,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x6c,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x70,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x64,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x58,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x60,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,*(void **)&param_1->field_0x88,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb0,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb4,pvVar9,puVar10);
-  iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,(char*)(param_1) ->field_0xc8,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xcc,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xd0,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xd4,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xd8,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xdc,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xe0,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xe4,pvVar9,puVar10);
+  gui_container_add_child((char*)(param_1) ->field_0xbc,*(void **)&param_1->field_0xe8,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x4c,pvVar9,puVar10);
+  gui_container_add_child((void *)(pvVar2),(void *)(param_1->field_0x8c),(void *)(pvVar9),(void *)(puVar10));
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x74,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x78,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x7c,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x80,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0x94,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0x98,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0x9c,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xa0,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,pvVar4,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,pvVar6,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,pvVar7,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,pvVar8,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xa4,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xac,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xa8,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x54,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0xec,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xbc,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x68,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x5c,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x84,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0x90,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x6c,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x70,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x64,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x58,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x60,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,*(void **)&param_1->field_0x88,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xb0,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xb4,pvVar9,puVar10);
+  gui_container_add_child(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
   gui_box_set_fill_color((GuiBox *)(void *)(param_1->field_0x50),(uint)&param_1->field_0xf0);
   gui_box_set_fill_color((GuiBox *)(void *)(*(uint32_t **)&param_1->field_0x88),(uint)&param_1->field_0x100);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field_0x8,pvVar2);

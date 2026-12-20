@@ -18,6 +18,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_object_hierarchy(cls_10595818 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -118,33 +119,33 @@ void init_object_hierarchy(cls_10595818 *param_1,uint32_t param_2,void *param_3,
   pvVar30 = (void *)0x0;
   pvVar31 = (void *)0x0;
   pvVar29 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x104002c,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar29,pvVar1,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar2,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar3,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar4,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar5,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar6,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar7,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar8,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar9,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar10,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar11,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar16,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar15,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar12,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar13,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar14,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar18,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar19,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar20,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar21,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar22,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar23,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar24,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar25,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar26,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar27,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar29,pvVar28,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar1,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar2,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar3,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar4,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar5,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar6,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar7,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar8,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar9,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar10,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar11,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar16,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar15,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar12,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar13,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar14,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar18,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar19,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar20,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar21,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar22,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar23,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar24,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar25,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar26,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar27,pvVar30,pvVar31);
+  gui_container_add_child(pvVar29,pvVar28,pvVar30,pvVar31);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar18,0xf,pvVar31);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar16,0x10,pvVar31);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar19,0xf,pvVar31);

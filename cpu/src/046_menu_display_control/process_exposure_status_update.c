@@ -11,13 +11,14 @@
  *   result, it either resets state via virtual calls on objects at offsets 0x13/0x14 or
  *   updates multiple UI/state objects (offsets 0x25-0x28) with boolean comparisons
  *   involving the counter and other fields. It also formats a string using a lookup table
- *   and calls glyph_draw, suggesting a display or status update. Finally, it calls
+ *   and calls gui_glyph_text_draw, suggesting a display or status update. Finally, it calls
  *   configure_three_object_regions.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "gui_box.h"
+#include "gui_glyph_text.h"
 
 void process_exposure_status_update(int *param_1)
 
@@ -107,7 +108,7 @@ void process_exposure_status_update(int *param_1)
       format_string_to_buffer_10545140((uint8_t *)0x8001bcbc/*SDRAM*/,pcVar6,pvVar7,pvVar8);
       iVar3 = count_string_bytes((char *)0x8001bcbc/*SDRAM*/);
       copy_string_with_limit((char *)0x8001bcbc/*SDRAM*/,&DAT_105650e4/*ROM*/,5 - iVar3);
-      glyph_draw((void *)param_1[0x2b],(byte *)0x8001bcbc/*SDRAM*/);
+      gui_glyph_text_draw((void *)param_1[0x2b],(byte *)0x8001bcbc/*SDRAM*/);
       param_1[0x3c] = *(int *)(param_1[0xf] + 4);
       param_1[0x3d] = *(int *)(param_1[0xf] + 8);
       param_1[0x3e] = *(int *)(param_1[0xf] + 0xc);

@@ -14,6 +14,7 @@
 #include "funcs.h"
 #include "lib911_fcmp.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_register_menu_item_103898da(int menu_id, uint value, void *value_ptr, void *reserved_ptr)
 
@@ -54,8 +55,8 @@ void format_and_register_menu_item_103898da(int menu_id, uint value, void *value
   }
   format_string_to_buffer_10545140((uint8_t *)0x800197ab/*SDRAM*/, fmt_str, fmt_arg, reserved_ptr);
   fmt_arg = (void *)menu_item_register(menu_id,0x3100014);
-  glyph_draw(fmt_arg, (byte *)0x800197ab/*SDRAM*/);
-  set_struct_fields_and_flag(fmt_arg, 0x90, 2);
+  gui_glyph_text_draw(fmt_arg, (byte *)0x800197ab/*SDRAM*/);
+  gui_glyph_text_set_mode_and_flag(fmt_arg, 0x90, 2);
   free_heap_if_flagged_10409d0a(&local_byte, 2);
   return;
 }

@@ -9,13 +9,14 @@
  *   handling negative values and out-of-range cases by selecting specific string pointers
  *   and adjusting the value. It calls format_string_to_buffer_10545140 twice to write the
  *   formatted results to memory locations 0x800197c2 and 0x800197c5, then updates state via
- *   menu_item_register and glyph_draw. The logic suggests a display or logging routine for
+ *   menu_item_register and gui_glyph_text_draw. The logic suggests a display or logging routine for
  *   two numeric values, possibly related to camera settings or status indicators.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_two_menu_items(int menu_id, void *first_value, void *second_value, void *format_arg)
 
@@ -42,7 +43,7 @@ void format_two_menu_items(int menu_id, void *first_value, void *second_value, v
 
   format_string_to_buffer_10545140((uint8_t *)0x800197c2, format_string, format_value, format_arg);
   register_result = (void *)menu_item_register(menu_id,0x3100038);
-  glyph_draw(register_result, (byte *)0x800197c2);
+  gui_glyph_text_draw(register_result, (byte *)0x800197c2);
 
   /* Normalize second_value: 1..7 -> identity, -7..-1 -> negate, else -> retain prior format_value */
   if (((int)second_value < 1) || (7 < (int)second_value)) {
@@ -61,6 +62,6 @@ void format_two_menu_items(int menu_id, void *first_value, void *second_value, v
 
   format_string_to_buffer_10545140((uint8_t *)0x800197c5, format_string, format_value, format_arg);
   register_result = (void *)menu_item_register(menu_id,0x3100039);
-  glyph_draw(register_result, (byte *)0x800197c5);
+  gui_glyph_text_draw(register_result, (byte *)0x800197c5);
   return;
 }

@@ -7,7 +7,7 @@
  * summary:
  *   Calls gui_factory_register_info_table to initialize the queue header at offset 0x24 of
  *   param_1. Then calls gui_factory_create_component 18 times to create slots with IDs
- *   0x3190000-0x3190012 and specific sizes. Finally, calls iterate_and_remove_list_entry
+ *   0x3190000-0x3190012 and specific sizes. Finally, calls gui_container_add_child
  *   for each slot to link them into the queue, and calls ui_screen_set_event_ctx to
  *   finalize the setup.
  * @end */
@@ -17,6 +17,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -65,24 +66,24 @@ void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void 
   puVar20 = (uint8_t *)0x80;
   puVar21 = (uint8_t *)0x90;
   pvVar19 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3190012,(void *)0x80,(void *)0x90);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar12,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar14,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar15,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar16,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar17,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar18,puVar20,puVar21);
-  iterate_and_remove_list_entry(pvVar1,pvVar19,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar2,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar3,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar4,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar5,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar6,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar7,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar8,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar9,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar10,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar11,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar12,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar13,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar14,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar15,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar16,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar17,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar18,puVar20,puVar21);
+  gui_container_add_child(pvVar1,pvVar19,puVar20,puVar21);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

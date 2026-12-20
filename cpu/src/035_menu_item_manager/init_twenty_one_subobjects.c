@@ -8,7 +8,7 @@
  *   times with incrementing IDs (0x3170000-0x3170015) to create sub-objects. It configures
  *   specific sub-objects (indices 1 and 20) via call_helper_and_set_flag_104b7726 and
  *   call_helper_and_set_flag_104b7744, then registers all 21 sub-objects with the parent
- *   using iterate_and_remove_list_entry. Finally, it links the first sub-object to the
+ *   using gui_container_add_child. Finally, it links the first sub-object to the
  *   parent via ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
@@ -17,6 +17,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -74,27 +75,27 @@ void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *par
   call_helper_and_set_flag_104b7726(pvVar22,0x240,1);
   pvVar23 = (void *)0x1;
   call_helper_and_set_flag_104b7744(pvVar22,0x90,0x1);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar15,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar16,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar17,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar18,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar19,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar20,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar23,puVar24);
-  iterate_and_remove_list_entry(pvVar1,pvVar22,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar2,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar3,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar4,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar5,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar6,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar7,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar8,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar9,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar10,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar11,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar12,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar13,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar14,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar15,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar16,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar17,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar18,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar19,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar20,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar21,pvVar23,puVar24);
+  gui_container_add_child(pvVar1,pvVar22,pvVar23,puVar24);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

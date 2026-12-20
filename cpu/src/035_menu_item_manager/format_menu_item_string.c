@@ -10,13 +10,14 @@
  *   string templates located in ROM (0x10559984-0x105599fc) based on param_2, param_4, and
  *   param_5. It uses format_string_to_buffer_10545140 to write the formatted result to two
  *   SDRAM buffers (0x800197d8 and 0x800197e3). Finally, it passes these buffers to
- *   glyph_draw via a handle obtained from menu_item_register, likely for display or
+ *   gui_glyph_text_draw via a handle obtained from menu_item_register, likely for display or
  *   transmission.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_block,uint status_word,char has_suffix)
 
@@ -123,8 +124,8 @@ void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_
   }
   format_string_to_buffer_10545140((uint8_t *)0x800197e3/*SDRAM*/,template_ptr,fmt_arg2_suffix,fmt_arg3_suffix,*scratch_word);
   glyph_handle = (void *)menu_item_register(item_data_base,0x3100051);
-  glyph_draw(glyph_handle,(byte *)0x800197d8/*SDRAM*/);
+  gui_glyph_text_draw(glyph_handle,(byte *)0x800197d8/*SDRAM*/);
   glyph_handle = (void *)menu_item_register(item_data_base,0x3100052);
-  glyph_draw(glyph_handle,(byte *)0x800197e3/*SDRAM*/);
+  gui_glyph_text_draw(glyph_handle,(byte *)0x800197e3/*SDRAM*/);
   return;
 }

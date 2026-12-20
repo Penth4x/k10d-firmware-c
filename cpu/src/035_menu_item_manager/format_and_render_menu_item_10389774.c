@@ -10,13 +10,14 @@
  *   selects a string pointer from a table at 0x10559830 based on the values of these two
  *   computed integers. The selected string and the computed values are passed to
  *   format_string_to_buffer_10545140 to write into a buffer at 0x800197a4. Finally, it
- *   calls menu_item_register and glyph_draw to process the buffer, likely for transmission
+ *   calls menu_item_register and gui_glyph_text_draw to process the buffer, likely for transmission
  *   or display.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_render_menu_item_10389774(int menu_item_id, uint status_code, uint ***status_detail)
 
@@ -77,7 +78,7 @@ LAB_10389882:
   buf_len = count_string_bytes((char *)0x800197a4/*SDRAM*/);
   copy_string_with_limit((char *)0x800197a4/*SDRAM*/, (void *)0x10559864/*ROM*/, 6 - buf_len);
   glyph_handle = (void *)menu_item_register(menu_item_id,0x3100013);
-  glyph_draw(glyph_handle, (byte *)0x800197a4/*SDRAM*/);
+  gui_glyph_text_draw(glyph_handle, (byte *)0x800197a4/*SDRAM*/);
   free_heap_if_flagged_10409d0a(&heap_flag, 2);
   return;
 }

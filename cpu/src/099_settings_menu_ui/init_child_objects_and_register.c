@@ -10,7 +10,7 @@
  *   It invokes virtual methods on two of these objects (slots 2) and calls configuration
  *   helpers call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744 on a
  *   fourth. Finally, it registers all four children with a fifth object (ID 0x1bd0005)
- *   using iterate_and_remove_list_entry and links the result to the parent object via
+ *   using gui_container_add_child and links the result to the parent object via
  *   ui_screen_set_event_ctx. This appears to be a setup routine for a subsystem
  *   with multiple components.
  * @end */
@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_child_objects_and_register(cls_1059dc64 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -45,10 +46,10 @@ void init_child_objects_and_register(cls_1059dc64 *param_1,uint32_t param_2,void
   pvVar6 = (void *)0x0;
   pvVar7 = (void *)0x0;
   pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1bd0005,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar5,pvVar1,pvVar6,pvVar7);
-  iterate_and_remove_list_entry(pvVar5,pvVar2,pvVar6,pvVar7);
-  iterate_and_remove_list_entry(pvVar5,pvVar3,pvVar6,pvVar7);
-  iterate_and_remove_list_entry(pvVar5,pvVar4,pvVar6,pvVar7);
+  gui_container_add_child(pvVar5,pvVar1,pvVar6,pvVar7);
+  gui_container_add_child(pvVar5,pvVar2,pvVar6,pvVar7);
+  gui_container_add_child(pvVar5,pvVar3,pvVar6,pvVar7);
+  gui_container_add_child(pvVar5,pvVar4,pvVar6,pvVar7);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar5));
   return;
 }

@@ -11,7 +11,7 @@
  *   handles using write_field_at_offset_0x10 and gui_decorator_set_wrapped, and configures
  *   additional properties via gui_item_add_sub_item and
  *   graph_link_nextprev. Finally, it registers the handles with a parent object using
- *   iterate_and_remove_list_entry and calls ui_screen_set_event_ctx to finalize the
+ *   gui_container_add_child and calls ui_screen_set_event_ctx to finalize the
  *   setup.
  * @end */
 #include "frv_intrinsics.h"
@@ -22,6 +22,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 /* WARNING: Instruction at (ram,0x10386ce4) overlaps instruction at (ram,0x10386ce2)
     */
@@ -278,7 +279,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = (uint8_t *)0x200;
   pvVar15 = (void *)0x198;
   pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x30c005b,(void *)0x200,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar3,pvVar4,puVar17,pvVar15);
+  gui_container_add_child(pvVar3,pvVar4,puVar17,pvVar15);
   iVar16 = 0;
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
@@ -337,7 +338,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      iterate_and_remove_list_entry(pvVar3,*(void **)(puVar17 + -0xfc),pvVar4,pvVar15);
+      gui_container_add_child(pvVar3,*(void **)(puVar17 + -0xfc),pvVar4,pvVar15);
       frame_.iStack_1b0 = frame_.iStack_1b0 + 1;
       puVar17 = puVar17 + 4;
     } while (frame_.iStack_1b0 < (int)param_1->field_0x88);
@@ -346,7 +347,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      iterate_and_remove_list_entry(pvVar3,*(void **)(puVar17 + -0xb4),pvVar4,pvVar15);
+      gui_container_add_child(pvVar3,*(void **)(puVar17 + -0xb4),pvVar4,pvVar15);
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x88);
@@ -354,20 +355,20 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   iVar16 = 0;
   if (0 < (int)param_1->field_0x88) {
     do {
-      iterate_and_remove_list_entry(pvVar3,*(void **)(puVar20 + -0x48),pvVar4,pvVar15);
+      gui_container_add_child(pvVar3,*(void **)(puVar20 + -0x48),pvVar4,pvVar15);
       iVar16 = iVar16 + 1;
       puVar20 = puVar20 + 4;
     } while (iVar16 < (int)param_1->field_0x88);
   }
-  iterate_and_remove_list_entry(pvVar3,pvVar6,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar7,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar8,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar9,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar10,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar11,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar12,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar13,pvVar4,pvVar15);
-  iterate_and_remove_list_entry(pvVar3,pvVar14,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar6,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar7,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar8,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar9,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar10,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar11,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar12,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar13,pvVar4,pvVar15);
+  gui_container_add_child(pvVar3,pvVar14,pvVar4,pvVar15);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar3);
   return;
 }

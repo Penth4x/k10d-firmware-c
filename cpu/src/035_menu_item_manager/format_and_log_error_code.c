@@ -11,12 +11,13 @@
  *   message into a local buffer using format_string_to_buffer_10545140, appends a second
  *   fixed message, and then writes the combined result to a global buffer at 0x8001981c.
  *   Finally, it retrieves an object via menu_item_register, updates it with the buffer
- *   content via glyph_draw, and makes a virtual call on that object.
+ *   content via gui_glyph_text_draw, and makes a virtual call on that object.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_log_error_code(int menu_item_id, uint status_code, uint ***sub_status)
 
@@ -82,7 +83,7 @@ LAB_1038e3fa:
   buf_len = count_string_bytes(msg_buf);
   copy_string_with_limit((char *)0x8001981c/*SDRAM*/, (void *)0x10559f84/*ROM*/, 6 - buf_len);
   menu_item = (void *)menu_item_register(menu_item_id,0x3130011);
-  glyph_draw(menu_item, (byte *)0x8001981c/*SDRAM*/);
+  gui_glyph_text_draw(menu_item, (byte *)0x8001981c/*SDRAM*/);
   {
     int vtbl_base = *(int *)((int)menu_item + 0xc);
     int this_adj = *(short *)(vtbl_base + 8);  /* 16-bit this-adjustment, sign-extended */

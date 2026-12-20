@@ -8,6 +8,7 @@
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -82,7 +83,7 @@ LAB_103ad44c:
   }
   iVar1 = (int)param_1 + 8;
   pvVar2 = (void *)menu_item_register(iVar1,0x209008d);
-  glyph_draw(pvVar2,frame_.abStack_27);
+  gui_glyph_text_draw(pvVar2,frame_.abStack_27);
   frame_.abStack_27[0xb] = 0x30;
   frame_.abStack_27[0xc] = 0x30;
   frame_.abStack_27[0xd] = 0x3a;
@@ -128,7 +129,7 @@ LAB_103ad44c:
   format_string_to_buffer_10545140(frame_.abStack_27 + 0xb,pcVar8,pvVar2,(void *)(uint)bVar7,*puVar11);
 LAB_103ad55c:
   pvVar2 = (void *)menu_item_register(iVar1,0x209008e);
-  glyph_draw(pvVar2,frame_.abStack_27 + 0xb);
+  gui_glyph_text_draw(pvVar2,frame_.abStack_27 + 0xb);
   iVar1 = menu_item_register(iVar1,0x209000f);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);

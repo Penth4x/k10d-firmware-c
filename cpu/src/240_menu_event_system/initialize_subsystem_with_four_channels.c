@@ -9,7 +9,7 @@
  *   of the parent structure. It creates a parent object
  *   (gui_factory_get_instance) and four child objects (gui_factory_create_component) with IDs
  *   0x4000000 through 0x4000003, configuring them with parameters like 0x240 and 0x20. The
- *   children are linked to the parent via iterate_and_remove_list_entry, and the parent is
+ *   children are linked to the parent via gui_container_add_child, and the parent is
  *   associated with the 0x20-byte object via ui_screen_set_event_ctx. The specific
  *   subsystem (display, sensor, etc.) is not determinable from the available callee names.
  * @end */
@@ -18,6 +18,8 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
+#include "gui_glyph_text.h"
 
 uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -44,17 +46,17 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
   gui_factory_register_info_table(pvVar2,(uint *)0x105b9838/*ROM*/,param_3,param_4);
   pvVar2 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x3c),(void *)0x4000000,(void *)(0),(void *)(0));
   pvVar3 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x3c),(void *)0x4000001,(void *)0x20,(void *)0xc0);
-  set_struct_fields_and_flag(pvVar3,0x240,1);
+  gui_glyph_text_set_mode_and_flag(pvVar3,0x240,1);
   pvVar4 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x3c),(void *)0x4000002,(void *)0x20,(void *)0xf0);
-  set_struct_fields_and_flag(pvVar4,0x240,1);
+  gui_glyph_text_set_mode_and_flag(pvVar4,0x240,1);
   puVar7 = (uint8_t *)0x78;
   pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x3c),(void *)0x4000003,(void *)0x20,(void *)0x78);   /* stock: ldi #0x78,r7 */
   call_helper_and_set_flag_104b7726(pvVar5,0x240,1);
   pvVar6 = (void *)0x1;
   call_helper_and_set_flag_104b7744(pvVar5,0x90,1);   /* stock: ldi #1,r6 in the delay slot */
-  iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar6,puVar7);
-  iterate_and_remove_list_entry(pvVar2,pvVar4,pvVar6,puVar7);
-  iterate_and_remove_list_entry(pvVar2,pvVar5,pvVar6,puVar7);
+  gui_container_add_child(pvVar2,pvVar3,pvVar6,puVar7);
+  gui_container_add_child(pvVar2,pvVar4,pvVar6,puVar7);
+  gui_container_add_child(pvVar2,pvVar5,pvVar6,puVar7);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
             ((int)pvVar3 + (int)*(short *)(*(int *)((int)pvVar3 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)((int)pvVar4 + 0xc)))[1].fn)

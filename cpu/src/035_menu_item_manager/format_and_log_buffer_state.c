@@ -11,13 +11,14 @@
  *   values of the populated pointers. It calls format_string_to_buffer_10545140 to write
  *   this message to the SDRAM address 0x800197b2, followed by copy_string_with_limit to
  *   append a length or terminator. Finally, it retrieves an object via menu_item_register
- *   and passes the SDRAM buffer to glyph_draw, likely for further processing or
+ *   and passes the SDRAM buffer to gui_glyph_text_draw, likely for further processing or
  *   transmission.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_log_buffer_state(int menu_item_id, uint divisor, void *source_ptr)
 
@@ -64,7 +65,7 @@ void format_and_log_buffer_state(int menu_item_id, uint divisor, void *source_pt
   str_len = count_string_bytes((char *)0x800197b2/*SDRAM*/);
   copy_string_with_limit((char *)0x800197b2/*SDRAM*/, (void *)0x105598c8/*ROM*/, 4 - str_len);
   fmt_arg3 = (void *)menu_item_register(menu_item_id,0x3100015);
-  glyph_draw(fmt_arg3, (byte *)0x800197b2/*SDRAM*/);
+  gui_glyph_text_draw(fmt_arg3, (byte *)0x800197b2/*SDRAM*/);
   free_heap_if_flagged_10409d0a(&alloc_flag, 2);
   return;
 }

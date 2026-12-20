@@ -8,6 +8,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_object_with_four_subentries(cls_10559218 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -28,10 +29,10 @@ void init_object_with_four_subentries(cls_10559218 *param_1,uint32_t param_2,voi
   pvVar6 = (void *)0x20;
   pvVar7 = (void *)0x18;
   pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x30a0004,(void *)0x20,(void *)0x18);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar6,pvVar7);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar6,pvVar7);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar6,pvVar7);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar6,pvVar7);
+  gui_container_add_child(pvVar1,pvVar2,pvVar6,pvVar7);
+  gui_container_add_child(pvVar1,pvVar3,pvVar6,pvVar7);
+  gui_container_add_child(pvVar1,pvVar4,pvVar6,pvVar7);
+  gui_container_add_child(pvVar1,pvVar5,pvVar6,pvVar7);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

@@ -6,7 +6,7 @@
  *   container.
  * summary:
  *   The function calls gui_factory_create_component 22 times with sequential IDs (0x1bf0001-0x1bf001a)
- *   to create member objects. It then calls iterate_and_remove_list_entry 22 times to add
+ *   to create member objects. It then calls gui_container_add_child 22 times to add
  *   these members to a container object (pvVar24). It also performs virtual calls on some
  *   members and links two specific members (pvVar7 and pvVar10) using graph_link_nextprev.
  *   Finally, it calls ui_screen_set_event_ctx with the parent object and the
@@ -18,6 +18,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_object_with_twenty_two_members(cls_1059dd24 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -96,28 +97,28 @@ void init_object_with_twenty_two_members(cls_1059dd24 *param_1,uint32_t param_2,
   pvVar25 = (void *)0x0;
   pvVar26 = (void *)0x0;
   pvVar24 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1bf001a,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar24,pvVar1,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar2,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar3,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar4,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar5,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar6,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar7,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar9,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar10,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar11,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar12,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar13,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar14,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar15,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar16,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar17,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar18,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar19,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar20,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar21,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar22,pvVar25,pvVar26);
-  iterate_and_remove_list_entry(pvVar24,pvVar23,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar1,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar2,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar3,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar4,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar5,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar6,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar7,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar9,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar10,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar11,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar12,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar13,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar14,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar15,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar16,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar17,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar18,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar19,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar20,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar21,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar22,pvVar25,pvVar26);
+  gui_container_add_child(pvVar24,pvVar23,pvVar25,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar7,(int)pvVar10,0xf,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar7,(int)pvVar10,0x10,pvVar26);
   graph_link_nextprev((GuiItem *)pvVar10,(int)pvVar7,0xf,pvVar26);

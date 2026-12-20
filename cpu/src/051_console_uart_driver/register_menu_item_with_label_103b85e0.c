@@ -8,13 +8,14 @@
  *   The function copies 20 bytes from 0x1056ad23 to the stack. It calls
  *   format_string_to_buffer_10545140 with parameters derived from param_1+0x44. It then
  *   calls menu_item_register three times with param_1+8, passing the first result to
- *   glyph_draw. Finally, it performs three virtual calls (slot 2) on the objects returned
+ *   gui_glyph_text_draw. Finally, it performs three virtual calls (slot 2) on the objects returned
  *   by menu_item_register, likely releasing references or decrementing counts.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void register_menu_item_with_label_103b85e0(void *param_1)
 
@@ -34,7 +35,7 @@ void register_menu_item_with_label_103b85e0(void *param_1)
                (char *)(*(uint *)((int)param_1 + 0x44) & 0xffff));
   iVar3 = (int)param_1 + 8;
   pvVar1 = (void *)menu_item_register(iVar3,0x20c0010);
-  glyph_draw(pvVar1,abStack_1c);
+  gui_glyph_text_draw(pvVar1,abStack_1c);
   (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
             ((int)pvVar1 + (int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8),1);
   iVar2 = menu_item_register(iVar3,0x20c000e);

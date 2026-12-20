@@ -78,6 +78,7 @@
 #include "gui_popup.h"
 #include "gui_numeric.h"
 #include "gui_rounded_rect.h"
+#include "gui_glyph_text.h"
 
 /* @k10d gui_factory_get_instance @ 0x10495746
  * name: verified (structural evidence: lazy one-time init at 0x80048fb0; returns 0x80048f94)
@@ -749,7 +750,7 @@ int gui_factory_build_icon_focus_container(GuiComponentFactory *self, int r5_in,
 }
 
 /* @k10d gui_factory_build_glyph_label @ 0x10495f96
- * name: verified (structural evidence: heap_alloc(0x40); cls_105b43cc_new; vt[2] with *(short*)(vt+0x10) adj; glyph_draw)
+ * name: verified (structural evidence: heap_alloc(0x40); gui_glyph_text_new; vt[2] with *(short*)(vt+0x10) adj; gui_glyph_text_draw)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Builds a glyph label component: allocates a 0x40-byte object, constructs it, and
@@ -765,7 +766,7 @@ int gui_factory_build_glyph_label(GuiComponentFactory *self, byte *glyph_string,
 
   label_obj = (cls_105b43cc *)heap_alloc((void *)0x40);
   if (label_obj != (cls_105b43cc *)0x0) {
-    cls_105b43cc_new(label_obj);
+    gui_glyph_text_new((GuiGlyphText *)label_obj);
     drawable_vtbl = (void *)(uintptr_t)(((GuiComponent *)(void *)label_obj)->vtable);
     adj_offset = *(short *)((char*)drawable_vtbl + 0x10);
     pair_result = alloc_two_word_pair_1045bc2e((uint32_t *)(pair_buf), (uint32_t)(pos_x), (uint32_t)(pos_y));
@@ -774,7 +775,7 @@ int gui_factory_build_glyph_label(GuiComponentFactory *self, byte *glyph_string,
       vt[2].fn((int)label_obj + (int)adj_offset, pair_result);
     }
     free_heap_block_if_flagged_1045bc54(pair_buf, 2);
-    glyph_draw(label_obj, glyph_string);
+    gui_glyph_text_draw((GuiGlyphText *)label_obj, glyph_string);
   }
   return (int)label_obj;
 }
@@ -1335,9 +1336,9 @@ GuiComponentFactory *gui_factory_new(GuiComponentFactory *self)
     loop_count = 0x2e;
     do {
       helper_ret = gui_factory_build_sprite_leaf(self, entry_idx * _DAT_1056b224 * 4 + -0x7fffb944, 0, 0);
-      send_param_to_80048f7c(helper_ret);
+      gui_glyph_text_push_param(helper_ret);
       helper_ret = gui_factory_build_sprite_leaf(self, (entry_idx + 1) * _DAT_1056b224 * 4 + -0x7fffb944, 0, 0);
-      send_param_to_80048f7c(helper_ret);
+      gui_glyph_text_push_param(helper_ret);
       loop_count = loop_count + -1;
       entry_idx = entry_idx + 2;
     } while (-1 < loop_count);

@@ -9,7 +9,7 @@
  *   get_setting_by_mode_flag_104f07f4 and get_setting_by_index_and_mode. It uses these
  *   values to select specific string constants from two tables (DAT_10565dc0..DAT_10565df8
  *   and DAT_10565dfc..DAT_10565e34) and writes them to objects obtained via
- *   menu_item_register using glyph_draw. It also calls read_setting_by_index to update
+ *   menu_item_register using gui_glyph_text_draw. It also calls read_setting_by_index to update
  *   internal state and conditionally triggers virtual method calls on the objects if
  *   certain status conditions are met.
  * @end */
@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void render_menu_item_labels(void *param_1)
 
@@ -79,7 +80,7 @@ void render_menu_item_labels(void *param_1)
     else {
       pvVar5 = (void *)menu_item_register(iVar8,0x20a004a);
       pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),iVar1,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
-      glyph_draw(pvVar5,pbVar3);
+      gui_glyph_text_draw(pvVar5,pbVar3);
       uVar7 = 0x20a004a;
     }
   default:
@@ -144,7 +145,7 @@ void render_menu_item_labels(void *param_1)
   default:
     goto code_r0x103b09e4;
   }
-  glyph_draw(pvVar5,pbVar3);
+  gui_glyph_text_draw(pvVar5,pbVar3);
 code_r0x103b09e4:
   switch(uVar4) {
   case 0:
@@ -195,7 +196,7 @@ code_r0x103b09e4:
   default:
     goto switchD_103b09f0_default;
   }
-  glyph_draw(pvVar6,pbVar3);
+  gui_glyph_text_draw(pvVar6,pbVar3);
 switchD_103b09f0_default:
   iVar1 = get_setting_by_mode_flag_104f07f4(*(int *)((int)param_1 + 0x28));
   if ((iVar1 != 0) || (iVar1 = check_setting_0xbb_is_one(*(uint32_t *)((int)param_1 + 0x28)), iVar1 != 0)) {

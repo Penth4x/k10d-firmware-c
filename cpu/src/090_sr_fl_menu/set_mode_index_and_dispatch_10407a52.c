@@ -7,7 +7,7 @@
  * summary:
  *   The function takes an object pointer and an index (param_2). It writes the index to
  *   offset 0x57 of the object. Based on the index, it selects a pointer to a static data
- *   block (DAT_1059938c..DAT_105993c4) or sets a flag. It calls glyph_draw with the
+ *   block (DAT_1059938c..DAT_105993c4) or sets a flag. It calls gui_glyph_text_draw with the
  *   selected data pointer and a value obtained from menu_item_register. It performs
  *   multiple virtual calls (via vtable at offset 0xc) with arguments 0 and 1. Finally, if
  *   the flag is not set, it calls set_mode_dependent_settings with fields from the object
@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void set_mode_index_and_dispatch_10407a52(void *param_1,uint32_t param_2)
 
@@ -63,7 +64,7 @@ void set_mode_index_and_dispatch_10407a52(void *param_1,uint32_t param_2)
     break;
   case 7:
     *(uint8_t *)((int)param_1 + 0x57) = 7;
-    glyph_draw(pvVar3,&DAT_105993a8/*ROM*/);
+    gui_glyph_text_draw(pvVar3,&DAT_105993a8/*ROM*/);
     iVar2 = menu_item_register(iVar5,0x2070024);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     goto LAB_10407bc0;
@@ -102,7 +103,7 @@ void set_mode_index_and_dispatch_10407a52(void *param_1,uint32_t param_2)
   default:
     goto LAB_10407bc0;
   }
-  glyph_draw(pvVar3,pbVar4);
+  gui_glyph_text_draw(pvVar3,pbVar4);
 LAB_10407bc0:
   iVar2 = menu_item_register(iVar5,0x2070023);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);

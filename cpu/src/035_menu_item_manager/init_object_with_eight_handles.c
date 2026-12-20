@@ -8,6 +8,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_object_with_eight_handles(cls_10559dac *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -36,14 +37,14 @@ void init_object_with_eight_handles(cls_10559dac *param_1,uint32_t param_2,void 
   puVar10 = (uint8_t *)0x200;
   pvVar11 = (void *)0x198;
   pvVar9 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3120008,(void *)0x200,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,puVar10,pvVar11);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar2,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar3,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar4,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar5,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar6,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar7,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar8,puVar10,pvVar11);
+  gui_container_add_child(pvVar1,pvVar9,puVar10,pvVar11);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

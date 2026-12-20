@@ -9,12 +9,13 @@
  *   initializes a local buffer with '99999s' and selects a specific string constant from
  *   0x10565ecc-0x10565ed4 based on the value at param_1+0x48 and a flag at param_1+0x50. It
  *   then calls format_string_to_buffer_10545140 to process the buffer with the selected
- *   string, and finally calls glyph_draw to transmit the result.
+ *   string, and finally calls gui_glyph_text_draw to transmit the result.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_render_menu_item_103b1afc(void *param_1)
 
@@ -83,6 +84,6 @@ void format_and_render_menu_item_103b1afc(void *param_1)
   format_string_to_buffer_10545140(frame_.abStack_13,pcVar4,pvVar1,puVar5);
 LAB_103b1be6:
   pvVar1 = (void *)menu_item_register((int)param_1 + 8,0x20a0074);
-  glyph_draw(pvVar1,frame_.abStack_13);
+  gui_glyph_text_draw(pvVar1,frame_.abStack_13);
   return;
 }

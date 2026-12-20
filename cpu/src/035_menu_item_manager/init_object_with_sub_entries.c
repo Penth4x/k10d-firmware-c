@@ -9,7 +9,7 @@
  *   gui_factory_create_component repeatedly to create numerous sub-objects with IDs ranging from
  *   0x3050000 to 0x3050021, specifying offsets and sizes for each. It then links these
  *   objects using gui_decorator_set_wrapped and gui_item_add_sub_item,
- *   and registers them with the parent via iterate_and_remove_list_entry. Finally, it calls
+ *   and registers them with the parent via gui_container_add_child. Finally, it calls
  *   ui_screen_set_event_ctx to finalize the initialization. The pattern of creating
  *   multiple similar objects with sequential IDs and linking them suggests a generic object
  *   initialization routine.
@@ -22,6 +22,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_object_with_sub_entries(cls_10558b34 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -114,23 +115,23 @@ void init_object_with_sub_entries(cls_10558b34 *param_1,uint32_t param_2,void *p
   gui_item_add_sub_item((GuiItem *)pvVar28, iVar23);
   gui_item_add_sub_item((GuiItem *)pvVar27, iVar26);
   gui_item_add_sub_item((GuiItem *)pvVar28, iVar20);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar11,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar12,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar13,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar14,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar16,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar19,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar22,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar25,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar2,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar3,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar4,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar5,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar6,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar7,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar8,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar9,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar10,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar11,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar12,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar13,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar14,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar16,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar19,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar22,pvVar29,pvVar30);
+  gui_container_add_child(pvVar1,pvVar25,pvVar29,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar19,0xf,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar19,(int)pvVar22,0xf,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar19,(int)pvVar16,0x10,pvVar30);
@@ -138,8 +139,8 @@ void init_object_with_sub_entries(cls_10558b34 *param_1,uint32_t param_2,void *p
   graph_link_nextprev((GuiItem *)pvVar22,(int)pvVar19,0x10,pvVar30);
   pvVar2 = (void *)0x10;
   graph_link_nextprev((GuiItem *)pvVar25,(int)pvVar22,0x10,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar27,pvVar2,pvVar30);
-  iterate_and_remove_list_entry(pvVar1,pvVar28,pvVar2,pvVar30);
+  gui_container_add_child(pvVar1,pvVar27,pvVar2,pvVar30);
+  gui_container_add_child(pvVar1,pvVar28,pvVar2,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar27,(int)pvVar28,0xf,pvVar30);
   graph_link_nextprev((GuiItem *)pvVar28,(int)pvVar27,0x10,pvVar30);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);

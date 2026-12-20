@@ -7,7 +7,7 @@
  * summary:
  *   The function calls gui_factory_create_component repeatedly with sequential IDs (0x18c0001-0x18c0066)
  *   to create numerous object instances. It organizes these objects into parent-child
- *   relationships using iterate_and_remove_list_entry and
+ *   relationships using gui_container_add_child and
  *   gui_item_add_sub_item, and establishes sibling/neighbor links using
  *   graph_link_nextprev. Finally, it registers the root of this structure with the parent
  *   object via ui_screen_set_event_ctx. The specific subsystem (e.g., UI, camera
@@ -20,6 +20,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -105,9 +106,9 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   pvVar35 = (void *)0x158;
   puVar39 = (uint8_t *)0x78;
   pvVar18 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18c0015,(void *)0x158,(void *)0x78);
-  iterate_and_remove_list_entry(pvVar15,pvVar16,pvVar35,puVar39);
-  iterate_and_remove_list_entry(pvVar15,pvVar17,pvVar35,puVar39);
-  iterate_and_remove_list_entry(pvVar15,pvVar18,pvVar35,puVar39);
+  gui_container_add_child(pvVar15,pvVar16,pvVar35,puVar39);
+  gui_container_add_child(pvVar15,pvVar17,pvVar35,puVar39);
+  gui_container_add_child(pvVar15,pvVar18,pvVar35,puVar39);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar18,0x10,puVar39);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar17,0xf,puVar39);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,puVar39);
@@ -125,8 +126,8 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   puVar39 = (uint8_t *)0x230;
   puVar40 = (uint8_t *)0x78;
   pvVar18 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18c001b,(void *)0x230,(void *)0x78);
-  iterate_and_remove_list_entry(pvVar16,pvVar17,puVar39,puVar40);
-  iterate_and_remove_list_entry(pvVar16,pvVar18,puVar39,puVar40);
+  gui_container_add_child(pvVar16,pvVar17,puVar39,puVar40);
+  gui_container_add_child(pvVar16,pvVar18,puVar39,puVar40);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar18,0x10,puVar40);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar18,0xf,puVar40);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar17,0x10,puVar40);
@@ -171,16 +172,16 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   puVar39 = (uint8_t *)0x200;
   pvVar41 = (void *)0xd8;
   pvVar24 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18c0032,(void *)0x200,(void *)0xd8);
-  iterate_and_remove_list_entry(pvVar21,pvVar23,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar21,pvVar24,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar21,pvVar18,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar21,pvVar35,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar21,pvVar20,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar22,pvVar23,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar22,pvVar24,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar22,pvVar20,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar22,pvVar35,puVar39,pvVar41);
-  iterate_and_remove_list_entry(pvVar22,pvVar18,puVar39,pvVar41);
+  gui_container_add_child(pvVar21,pvVar23,puVar39,pvVar41);
+  gui_container_add_child(pvVar21,pvVar24,puVar39,pvVar41);
+  gui_container_add_child(pvVar21,pvVar18,puVar39,pvVar41);
+  gui_container_add_child(pvVar21,pvVar35,puVar39,pvVar41);
+  gui_container_add_child(pvVar21,pvVar20,puVar39,pvVar41);
+  gui_container_add_child(pvVar22,pvVar23,puVar39,pvVar41);
+  gui_container_add_child(pvVar22,pvVar24,puVar39,pvVar41);
+  gui_container_add_child(pvVar22,pvVar20,puVar39,pvVar41);
+  gui_container_add_child(pvVar22,pvVar35,puVar39,pvVar41);
+  gui_container_add_child(pvVar22,pvVar18,puVar39,pvVar41);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar35,0xd,pvVar41);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar18,0xe,pvVar41);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar20,0xd,pvVar41);
@@ -218,16 +219,16 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   pvVar36 = (void *)0x1d0;
   pvVar42 = (void *)0xd8;
   pvVar33 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18c0045,(void *)0x1d0,(void *)0xd8);
-  iterate_and_remove_list_entry(pvVar23,pvVar41,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar23,pvVar33,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar23,pvVar18,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar23,pvVar35,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar23,pvVar20,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar24,pvVar41,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar24,pvVar33,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar24,pvVar20,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar24,pvVar35,pvVar36,pvVar42);
-  iterate_and_remove_list_entry(pvVar24,pvVar18,pvVar36,pvVar42);
+  gui_container_add_child(pvVar23,pvVar41,pvVar36,pvVar42);
+  gui_container_add_child(pvVar23,pvVar33,pvVar36,pvVar42);
+  gui_container_add_child(pvVar23,pvVar18,pvVar36,pvVar42);
+  gui_container_add_child(pvVar23,pvVar35,pvVar36,pvVar42);
+  gui_container_add_child(pvVar23,pvVar20,pvVar36,pvVar42);
+  gui_container_add_child(pvVar24,pvVar41,pvVar36,pvVar42);
+  gui_container_add_child(pvVar24,pvVar33,pvVar36,pvVar42);
+  gui_container_add_child(pvVar24,pvVar20,pvVar36,pvVar42);
+  gui_container_add_child(pvVar24,pvVar35,pvVar36,pvVar42);
+  gui_container_add_child(pvVar24,pvVar18,pvVar36,pvVar42);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar35,0xd,pvVar42);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar18,0xe,pvVar42);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar20,0xd,pvVar42);
@@ -254,16 +255,16 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   pvVar37 = (void *)0x0;
   pvVar43 = (void *)0x0;
   pvVar42 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18c004f,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar36,pvVar41,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar36,pvVar33,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar36,pvVar18,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar36,pvVar35,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar36,pvVar20,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar42,pvVar41,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar42,pvVar33,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar42,pvVar20,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar42,pvVar35,pvVar37,pvVar43);
-  iterate_and_remove_list_entry(pvVar42,pvVar18,pvVar37,pvVar43);
+  gui_container_add_child(pvVar36,pvVar41,pvVar37,pvVar43);
+  gui_container_add_child(pvVar36,pvVar33,pvVar37,pvVar43);
+  gui_container_add_child(pvVar36,pvVar18,pvVar37,pvVar43);
+  gui_container_add_child(pvVar36,pvVar35,pvVar37,pvVar43);
+  gui_container_add_child(pvVar36,pvVar20,pvVar37,pvVar43);
+  gui_container_add_child(pvVar42,pvVar41,pvVar37,pvVar43);
+  gui_container_add_child(pvVar42,pvVar33,pvVar37,pvVar43);
+  gui_container_add_child(pvVar42,pvVar20,pvVar37,pvVar43);
+  gui_container_add_child(pvVar42,pvVar35,pvVar37,pvVar43);
+  gui_container_add_child(pvVar42,pvVar18,pvVar37,pvVar43);
   graph_link_nextprev((GuiItem *)pvVar18,(int)pvVar35,0xd,pvVar43);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar18,0xe,pvVar43);
   graph_link_nextprev((GuiItem *)pvVar35,(int)pvVar20,0xd,pvVar43);
@@ -308,35 +309,35 @@ void build_object_hierarchy_103d4674(cls_1059639c *param_1,uint32_t param_2,void
   pvVar38 = (void *)0x0;
   pvVar44 = (void *)0x0;
   pvVar34 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x18c0066,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar34,pvVar1,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar2,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar3,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar4,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar5,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar6,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar7,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar8,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar9,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar10,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar11,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar12,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar13,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar15,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar16,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar17,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar21,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar23,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar36,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar22,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar24,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar42,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar18,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar35,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar20,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar41,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar33,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar37,pvVar38,pvVar44);
-  iterate_and_remove_list_entry(pvVar34,pvVar43,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar1,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar2,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar3,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar4,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar5,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar6,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar7,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar8,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar9,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar10,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar11,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar12,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar13,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar15,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar16,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar17,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar21,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar23,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar36,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar22,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar24,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar42,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar18,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar35,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar20,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar41,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar33,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar37,pvVar38,pvVar44);
+  gui_container_add_child(pvVar34,pvVar43,pvVar38,pvVar44);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar18,0x10,pvVar44);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar17,0xf,pvVar44);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar13,0x10,pvVar44);

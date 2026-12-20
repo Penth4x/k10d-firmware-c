@@ -8,7 +8,7 @@
  *   The function first calls gui_factory_register_info_table to initialize a field at offset
  *   0x24 of param_1. It then calls gui_factory_create_component fifteen times with incrementing IDs
  *   (0x30e0000-0x30e000f) and varying size/offset parameters to create sub-objects. Each
- *   created object is then passed to iterate_and_remove_list_entry along with a pointer to
+ *   created object is then passed to gui_container_add_child along with a pointer to
  *   DAT_00000200 and the value 0x198. Finally, it calls ui_screen_set_event_ctx
  *   with the original param_1 and the first created object.
  * @end */
@@ -18,6 +18,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, void *match_lo, void *match_hi)
 
@@ -63,21 +64,21 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
   match_table      = (void *)0x200;
   match_table_size = (void *)0x198;
 
-  iterate_and_remove_list_entry(subobj_0,  subobj_1,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_2,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_3,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_4,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_5,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_6,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_7,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_8,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_9,  match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_10, match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_11, match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_12, match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_13, match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_14, match_table, match_table_size);
-  iterate_and_remove_list_entry(subobj_0,  subobj_15, match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_1,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_2,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_3,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_4,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_5,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_6,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_7,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_8,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_9,  match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_10, match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_11, match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_12, match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_13, match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_14, match_table, match_table_size);
+  gui_container_add_child(subobj_0,  subobj_15, match_table, match_table_size);
 
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)menu_mgr, subobj_0);
   return;

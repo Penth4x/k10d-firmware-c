@@ -9,7 +9,7 @@
  *   get_setting_by_mode_flag_104f07f4. It performs a virtual call (slot 2) with argument 0,
  *   then switches on the state value. For cases 0xc-0xe, it calls a sequence of helpers
  *   (get_setting_by_mode_flag_104f0946, get_setting_by_mode_index_104f0e20,
- *   select_and_copy_rodata_entry) and passes the result to glyph_draw. It then makes
+ *   select_and_copy_rodata_entry) and passes the result to gui_glyph_text_draw. It then makes
  *   another virtual call with argument 1, calls read_setting_by_index with the state, and
  *   conditionally makes a final virtual call if specific status checks
  *   (get_setting_by_index_and_mode, check_setting_0xbb_is_one) do not return specific
@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void dispatch_state_change_event_103a9c3e(void *param_1)
 
@@ -79,7 +80,7 @@ void dispatch_state_change_event_103a9c3e(void *param_1)
     uVar3 = get_setting_by_mode_index_104f0e20(iVar8,iVar2);
     pbVar4 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),uVar3,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     pvVar5 = (void *)menu_item_register(iVar7,0x200001c);
-    glyph_draw(pvVar5,pbVar4);
+    gui_glyph_text_draw(pvVar5,pbVar4);
     uVar6 = 0x200001c;
   default:
     break;

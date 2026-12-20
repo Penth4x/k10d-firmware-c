@@ -9,7 +9,7 @@
  *   multiple child objects (IDs 0x3110000-0x311001d) using gui_factory_create_component. It configures
  *   their sizes using call_helper_and_set_flag_104b7726 and
  *   call_helper_and_set_flag_104b7744, and registers all allocated objects into the parent
- *   structure using iterate_and_remove_list_entry before finalizing with
+ *   structure using gui_container_add_child before finalizing with
  *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
@@ -18,6 +18,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_2,void *param_3,void *alloc_height)
 
@@ -150,35 +151,35 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   pvVar33 = (void *)0x50;
   reg_height = (void *)0xf0;
   pvVar32 = (void *)gui_factory_create_component((GuiComponentFactory *)(mgr->field_0x24),(void *)0x311001d,(void *)(0x50),(void *)0xf0);
-  iterate_and_remove_list_entry(base_obj,template_obj,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_02,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_03,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_04,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_05,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_06,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_07,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_08,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_09,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_0a,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_0b,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_0c,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_0d,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_0e,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_0f,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_10,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_11,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_12,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_13,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_14,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_15,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_16,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_17,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,item_18,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,pvVar28,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,pvVar29,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,pvVar30,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,pvVar31,pvVar33,reg_height);
-  iterate_and_remove_list_entry(base_obj,pvVar32,pvVar33,reg_height);
+  gui_container_add_child(base_obj,template_obj,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_02,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_03,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_04,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_05,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_06,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_07,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_08,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_09,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_0a,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_0b,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_0c,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_0d,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_0e,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_0f,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_10,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_11,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_12,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_13,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_14,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_15,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_16,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_17,pvVar33,reg_height);
+  gui_container_add_child(base_obj,item_18,pvVar33,reg_height);
+  gui_container_add_child(base_obj,pvVar28,pvVar33,reg_height);
+  gui_container_add_child(base_obj,pvVar29,pvVar33,reg_height);
+  gui_container_add_child(base_obj,pvVar30,pvVar33,reg_height);
+  gui_container_add_child(base_obj,pvVar31,pvVar33,reg_height);
+  gui_container_add_child(base_obj,pvVar32,pvVar33,reg_height);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)mgr,base_obj);
   free_heap_block_if_flagged_1045bc54(pair_buf + 1,2);
   free_heap_if_flagged_1045c402(vtbl_out,2);

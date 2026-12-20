@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint param_3,uint param_4)
 
@@ -101,10 +102,10 @@ code_r0x103b244e:
 LAB_103b2516:
   if (bVar10) {
     pvVar6 = (void *)menu_item_register(iVar1,0x20a0080);
-    glyph_draw(pvVar6,abStack_f);
+    gui_glyph_text_draw(pvVar6,abStack_f);
     (((vtbl_entry*)(*(int *)((int)pvVar6 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar6 + 0xc) + 8) + (int)pvVar6,1);
-    set_struct_fields_and_flag(pvVar6,0x90,2);
+    gui_glyph_text_set_mode_and_flag(pvVar6,0x90,2);
   }
   else {
     iVar1 = menu_item_register(iVar1,0x20a0081);

@@ -8,6 +8,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void build_object_graph_with_links(cls_1056482c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -85,15 +86,15 @@ void build_object_graph_with_links(cls_1056482c *param_1,uint32_t param_2,void *
   pvVar31 = (void *)0x198;
   pvVar30 = (void *)0x20;
   pvVar8 = (void *)gui_factory_create_component(pvVar8,(void *)0x2020015,(void *)0x20,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar9,pvVar10,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar11,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar12,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar13,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar14,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar15,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar23,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar29,pvVar30,pvVar31);
-  iterate_and_remove_list_entry(pvVar9,pvVar8,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar10,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar11,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar12,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar13,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar14,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar15,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar23,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar29,pvVar30,pvVar31);
+  gui_container_add_child(pvVar9,pvVar8,pvVar30,pvVar31);
   (((vtbl_entry*)(*(int *)((int)pvVar10 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar10 + 0xc) + 8) + (int)pvVar10,1);
   (((vtbl_entry*)(*(int *)((int)pvVar11 + 0xc)))[1].fn)

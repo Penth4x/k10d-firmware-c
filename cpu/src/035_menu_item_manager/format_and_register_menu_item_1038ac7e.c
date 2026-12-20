@@ -9,13 +9,14 @@
  *   string pointers (0x10559958, 0x10559968, or 0x10559960). It calls
  *   format_string_to_buffer_10545140 to write the selected string and parameters to the
  *   SDRAM address 0x800197cd. It then calls menu_item_register with param_1 and passes the
- *   result to glyph_draw along with the SDRAM address. The specific role of the strings and
+ *   result to gui_glyph_text_draw along with the SDRAM address. The specific role of the strings and
  *   the SDRAM location is not determinable from the provided context.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_register_menu_item_1038ac7e(int menu_item_id, void *field_value, uint32_t unused_param, void *format_arg)
 
@@ -35,6 +36,6 @@ void format_and_register_menu_item_1038ac7e(int menu_item_id, void *field_value,
 
   format_string_to_buffer_10545140((uint8_t *)0x800197cd/*SDRAM*/, selected_string, field_value, format_arg);
   registered_handle = (void *)menu_item_register(menu_item_id,0x3100041);
-  glyph_draw(registered_handle, (byte *)0x800197cd/*SDRAM*/);
+  gui_glyph_text_draw(registered_handle, (byte *)0x800197cd/*SDRAM*/);
   return;
 }

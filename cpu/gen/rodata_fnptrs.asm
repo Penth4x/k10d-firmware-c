@@ -698,7 +698,7 @@
 	.SECTION	FP_10011f84, CONST, LOCATE=0x10011f84
 	.DATA.L	_ui_init_event_flag_objects
 	.SECTION	FP_10011f88, CONST, LOCATE=0x10011f88
-	.DATA.L	_init_object_and_call_helper
+	.DATA.L	_gui_glyph_text_init_table
 	.SECTION	FP_10011f8c, CONST, LOCATE=0x10011f8c
 	.DATA.L	_makernote_codec_static_init
 	.SECTION	FP_10011f90, CONST, LOCATE=0x10011f90
@@ -9694,21 +9694,21 @@
 	.SECTION	FP_105b4350, CONST, LOCATE=0x105b4350
 	.DATA.L	_ui_event_task_stub_ret
 	.SECTION	FP_105b4358, CONST, LOCATE=0x105b4358
-	.DATA.L	_process_object_event_with_semaphores
+	.DATA.L	_ui_event_task_process_event
 	.SECTION	FP_105b4368, CONST, LOCATE=0x105b4368
-	.DATA.L	_cls_105b432c_delete
+	.DATA.L	_ui_event_task_delete
 	.SECTION	FP_105b4370, CONST, LOCATE=0x105b4370
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105b4378, CONST, LOCATE=0x105b4378
-	.DATA.L	_process_object_event_with_semaphores
+	.DATA.L	_ui_event_task_process_event
 	.SECTION	FP_105b43e8, CONST, LOCATE=0x105b43e8
-	.DATA.L	_FUN_10493056
+	.DATA.L	_gui_glyph_text_copy_bitmap_row
 	.SECTION	FP_105b43f0, CONST, LOCATE=0x105b43f0
 	.DATA.L	_gui_component_get_bounds_a
 	.SECTION	FP_105b43f8, CONST, LOCATE=0x105b43f8
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b4400, CONST, LOCATE=0x105b4400
-	.DATA.L	_cls_105b43cc_delete
+	.DATA.L	_gui_glyph_text_delete
 	.SECTION	FP_105b4408, CONST, LOCATE=0x105b4408
 	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b4410, CONST, LOCATE=0x105b4410
@@ -9750,9 +9750,9 @@
 	.SECTION	FP_105b44a0, CONST, LOCATE=0x105b44a0
 	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_105b44a8, CONST, LOCATE=0x105b44a8
-	.DATA.L	_store_value_at_offset_0x30_104933ba
+	.DATA.L	_gui_glyph_text_set_scroll
 	.SECTION	FP_105b44b0, CONST, LOCATE=0x105b44b0
-	.DATA.L	_process_object_array_with_virtual_calls
+	.DATA.L	_gui_glyph_text_render_pass
 	.SECTION	FP_105b44d0, CONST, LOCATE=0x105b44d0
 	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b44d8, CONST, LOCATE=0x105b44d8
@@ -9772,11 +9772,11 @@
 	.SECTION	FP_105b4510, CONST, LOCATE=0x105b4510
 	.DATA.L	_gui_container_update_children
 	.SECTION	FP_105b4518, CONST, LOCATE=0x105b4518
-	.DATA.L	_iterate_vtable_call_on_range_1049343a
+	.DATA.L	_gui_container_set_children_active
 	.SECTION	FP_105b4520, CONST, LOCATE=0x105b4520
 	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4528, CONST, LOCATE=0x105b4528
-	.DATA.L	_iterate_vtable_callback
+	.DATA.L	_gui_container_set_children_focusable
 	.SECTION	FP_105b4530, CONST, LOCATE=0x105b4530
 	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4538, CONST, LOCATE=0x105b4538
@@ -9806,7 +9806,7 @@
 	.SECTION	FP_105b4598, CONST, LOCATE=0x105b4598
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b45a0, CONST, LOCATE=0x105b45a0
-	.DATA.L	_FUN_104934ce
+	.DATA.L	_gui_container_set_nav_enabled
 	.SECTION	FP_105b45a8, CONST, LOCATE=0x105b45a8
 	.DATA.L	_gui_container_blur_focused
 	.SECTION	FP_105b45b0, CONST, LOCATE=0x105b45b0
@@ -9934,11 +9934,11 @@
 	.SECTION	FP_105b4810, CONST, LOCATE=0x105b4810
 	.DATA.L	_gui_container_update_children
 	.SECTION	FP_105b4818, CONST, LOCATE=0x105b4818
-	.DATA.L	_iterate_vtable_call_on_range_1049343a
+	.DATA.L	_gui_container_set_children_active
 	.SECTION	FP_105b4820, CONST, LOCATE=0x105b4820
 	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4828, CONST, LOCATE=0x105b4828
-	.DATA.L	_iterate_vtable_callback
+	.DATA.L	_gui_container_set_children_focusable
 	.SECTION	FP_105b4830, CONST, LOCATE=0x105b4830
 	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4838, CONST, LOCATE=0x105b4838
@@ -9968,7 +9968,7 @@
 	.SECTION	FP_105b4898, CONST, LOCATE=0x105b4898
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b48a0, CONST, LOCATE=0x105b48a0
-	.DATA.L	_FUN_104934ce
+	.DATA.L	_gui_container_set_nav_enabled
 	.SECTION	FP_105b48a8, CONST, LOCATE=0x105b48a8
 	.DATA.L	_gui_container_blur_focused
 	.SECTION	FP_105b48b0, CONST, LOCATE=0x105b48b0
@@ -10258,11 +10258,11 @@
 	.SECTION	FP_105b4e08, CONST, LOCATE=0x105b4e08
 	.DATA.L	_gui_popup_update_and_close
 	.SECTION	FP_105b4e10, CONST, LOCATE=0x105b4e10
-	.DATA.L	_iterate_vtable_call_on_range_1049343a
+	.DATA.L	_gui_container_set_children_active
 	.SECTION	FP_105b4e18, CONST, LOCATE=0x105b4e18
 	.DATA.L	_gui_item_is_active
 	.SECTION	FP_105b4e20, CONST, LOCATE=0x105b4e20
-	.DATA.L	_iterate_vtable_callback
+	.DATA.L	_gui_container_set_children_focusable
 	.SECTION	FP_105b4e28, CONST, LOCATE=0x105b4e28
 	.DATA.L	_gui_item_is_focusable
 	.SECTION	FP_105b4e30, CONST, LOCATE=0x105b4e30
@@ -10292,7 +10292,7 @@
 	.SECTION	FP_105b4e90, CONST, LOCATE=0x105b4e90
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b4e98, CONST, LOCATE=0x105b4e98
-	.DATA.L	_FUN_104934ce
+	.DATA.L	_gui_container_set_nav_enabled
 	.SECTION	FP_105b4ea0, CONST, LOCATE=0x105b4ea0
 	.DATA.L	_gui_container_blur_focused
 	.SECTION	FP_105b4ea8, CONST, LOCATE=0x105b4ea8

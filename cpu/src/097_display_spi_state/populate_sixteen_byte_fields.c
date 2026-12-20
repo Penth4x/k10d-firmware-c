@@ -9,13 +9,14 @@
  *   sized by the value at offset 0x28. Calls read_twenty_byte_buffer to populate the
  *   buffer. On success, calls format_string_to_buffer_10545140 sixteen times to copy each
  *   byte from the buffer into consecutive 12-byte-aligned fields (offsets 0x181-0x217),
- *   then calls menu_item_register and glyph_draw for each field, and finally invokes a
+ *   then calls menu_item_register and gui_glyph_text_draw for each field, and finally invokes a
  *   virtual method with argument 1.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void populate_sixteen_byte_fields(int param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
@@ -66,37 +67,37 @@ void populate_sixteen_byte_fields(int param_1,uint32_t param_2,uint32_t param_3,
                  (char *)(uint)*(byte *)(*(int *)(param_1 + 0x224) + 0xf),param_4);
     iVar1 = param_1 + 8;
     pvVar3 = (void *)menu_item_register(iVar1,0x20d002e);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x181));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x181));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d002f);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x18b));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x18b));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0030);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x195));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x195));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0031);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x19f));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x19f));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0032);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1a9));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1a9));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0033);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1b3));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1b3));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0034);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1bd));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1bd));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0035);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1c7));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1c7));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0036);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1d1));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1d1));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0037);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1db));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1db));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0038);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1e5));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1e5));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d0039);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1ef));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1ef));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d003a);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x1f9));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x1f9));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d003b);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x203));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x203));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d003c);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x20d));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x20d));
     pvVar3 = (void *)menu_item_register(iVar1,0x20d003d);
-    glyph_draw(pvVar3,(byte *)(param_1 + 0x217));
+    gui_glyph_text_draw(pvVar3,(byte *)(param_1 + 0x217));
     iVar1 = menu_item_register(iVar1,0x20d002c);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }

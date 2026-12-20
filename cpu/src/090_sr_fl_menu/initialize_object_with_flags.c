@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
 
@@ -80,7 +81,7 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
       iVar1 = menu_item_register((int)puVar6,0x207002a);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       pvVar5 = (void *)menu_item_register((int)puVar6,0x2070029);
-      glyph_draw(pvVar5,pbVar4);
+      gui_glyph_text_draw(pvVar5,pbVar4);
       iVar1 = menu_item_register((int)puVar6,0x2070029);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     }

@@ -9,13 +9,14 @@
  *   pointers. It invokes a virtual method (slot 2) on each object with argument 0, likely
  *   to reset their state. A switch statement on param_2 then calls the same virtual method
  *   with argument 1 on a specific object, or handles special cases involving
- *   format_string_to_buffer_10545140 and glyph_draw. The specific role of the objects and
+ *   format_string_to_buffer_10545140 and gui_glyph_text_draw. The specific role of the objects and
  *   the virtual method is not determinable from the provided context.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 /* WARNING: Instruction at (ram,0x1038a5ee) overlaps instruction at (ram,0x1038a5ec)
     */
@@ -119,13 +120,13 @@ void register_and_activate_menu_items_1038a3d0(int param_1,uint32_t param_2,void
         param_3 = pvVar15;
       }
       format_string_to_buffer_10545140((uint8_t *)0x800197bc/*SDRAM*/,pcVar14,param_3,param_4);
-      glyph_draw(pvVar13,(byte *)0x800197bc/*SDRAM*/);
+      gui_glyph_text_draw(pvVar13,(byte *)0x800197bc/*SDRAM*/);
       (((vtbl_entry*)(*(int *)((int)pvVar13 + 0xc)))[1].fn)
                 ((int)*(short *)(*(int *)((int)pvVar13 + 0xc) + 8) + (int)pvVar13,1);
     }
     break;
   default:
-    glyph_draw(pvVar13,(byte *)0x10559908/*ROM*/);
+    gui_glyph_text_draw(pvVar13,(byte *)0x10559908/*ROM*/);
     (((vtbl_entry*)(*(int *)((int)pvVar13 + 0xc)))[1].fn)
               ((int)*(short *)(*(int *)((int)pvVar13 + 0xc) + 8) + (int)pvVar13,1);
   }

@@ -10,12 +10,13 @@
  *   via helper calls if out of range. Stores the new index and calls
  *   set_setting_by_mode_and_index. Then issues multiple virtual calls (slot 1) to notify,
  *   optionally fetching a value via select_and_copy_rodata_entry and passing it through
- *   glyph_draw before a final notify call.
+ *   gui_glyph_text_draw before a final notify call.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
 
@@ -80,7 +81,7 @@ void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
   else {
     pbVar3 = (byte *)select_and_copy_rodata_entry(*(uint32_t *)((int)param_1 + 0x28),(uint)*(byte *)((int)param_1 + 0x5b),(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     pvVar4 = (void *)menu_item_register(iVar1,0x2070029);
-    glyph_draw(pvVar4,pbVar3);
+    gui_glyph_text_draw(pvVar4,pbVar3);
     iVar5 = menu_item_register(iVar1,0x2070029);
     (((vtbl_entry*)(*(int *)(iVar5 + 0xc)))[1].fn)(iVar5 + *(short *)(*(int *)(iVar5 + 0xc) + 8),1);
   }

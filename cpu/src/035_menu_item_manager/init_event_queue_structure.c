@@ -9,7 +9,7 @@
  *   0x24. It calls gui_factory_create_component repeatedly with sequential IDs (0x3150000-0x3150012) to
  *   create or configure multiple sub-components, some with specific sizes (0x18, 0x48,
  *   0x198, 0x120, 0x150). It then links these components using gui_decorator_set_wrapped,
- *   gui_item_add_sub_item, and iterate_and_remove_list_entry, and sets
+ *   gui_item_add_sub_item, and gui_container_add_child, and sets
  *   up bidirectional links between two specific sub-objects (pvVar13 and pvVar17) using
  *   graph_link_nextprev. Finally, it associates the initialized structure with the parent
  *   object via ui_screen_set_event_ctx.
@@ -22,6 +22,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2,
                                 void *factory_arg_c, void *factory_arg_d)
@@ -90,18 +91,18 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   arg_size_0x50  = (void *)0x50;
   arg_size_0x150 = (void *)0x150;
 
-  iterate_and_remove_list_entry(evt_root, evt_0x01, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x02, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x03, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x04, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x05, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x06, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x07, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x08, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x09, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x0a, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x0d, arg_size_0x50, arg_size_0x150);
-  iterate_and_remove_list_entry(evt_root, evt_0x0e, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x01, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x02, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x03, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x04, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x05, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x06, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x07, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x08, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x09, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x0a, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x0d, arg_size_0x50, arg_size_0x150);
+  gui_container_add_child(evt_root, evt_0x0e, arg_size_0x50, arg_size_0x150);
 
   graph_link_nextprev((GuiItem *)evt_0x0d, (int)evt_0x0e, 0xf, arg_size_0x150);
   graph_link_nextprev((GuiItem *)evt_0x0e, (int)evt_0x0d, 0x10, arg_size_0x150);

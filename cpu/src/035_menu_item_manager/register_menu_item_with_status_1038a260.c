@@ -9,13 +9,14 @@
  *   methods to set a state flag to 0. It initializes a local structure, processes
  *   parameters 3 and 4 through compute_range_from_two_values, and selects one of four
  *   string pointers based on the result. The final value is written to SDRAM address
- *   0x800197b7 via format_string_to_buffer_10545140, followed by calls to glyph_draw and
- *   set_struct_fields_and_flag to update the object's state.
+ *   0x800197b7 via format_string_to_buffer_10545140, followed by calls to gui_glyph_text_draw and
+ *   gui_glyph_text_set_mode_and_flag to update the object's state.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_3,uint param_4)
 
@@ -70,8 +71,8 @@ void register_menu_item_with_status_1038a260(int param_1,int param_2,uint param_
 LAB_1038a35c:
   format_string_to_buffer_10545140((uint8_t *)0x800197b7/*SDRAM*/,pcVar6,(void *)(uintptr_t)((ulonglong)uVar12 >> 0x20),(void *)(uintptr_t)uVar12);
   pvVar5 = (void *)menu_item_register(param_1,0x310002a);
-  glyph_draw(pvVar5,(byte *)0x800197b7/*SDRAM*/);
-  set_struct_fields_and_flag(pvVar5,0x60,2);
+  gui_glyph_text_draw(pvVar5,(byte *)0x800197b7/*SDRAM*/);
+  gui_glyph_text_set_mode_and_flag(pvVar5,0x60,2);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar1 + 0xc) + 8) + iVar1,1);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)
             ((int)pvVar5 + (int)*(short *)(*(int *)((int)pvVar5 + 0xc) + 8),1);

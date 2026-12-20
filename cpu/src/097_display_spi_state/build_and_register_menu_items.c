@@ -10,13 +10,14 @@
  *   0x28 and the new buffer. It then calls format_string_to_buffer_10545140 four times to
  *   copy default strings from 0x1059a5f4 into struct offsets 0x2d9, 0x2e3, 0x2ed, and
  *   0x2f7, using values from the allocated buffer. Finally, it calls menu_item_register and
- *   glyph_draw four times to register these fields, and performs a virtual call on the last
+ *   gui_glyph_text_draw four times to register these fields, and performs a virtual call on the last
  *   object.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void build_and_register_menu_items(int param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
@@ -41,13 +42,13 @@ void build_and_register_menu_items(int param_1,uint32_t param_2,uint32_t param_3
                (char *)(uint)*(ushort *)(*(int *)(param_1 + 0x37c) + 6),param_4);
   iVar3 = param_1 + 8;
   pvVar2 = (void *)menu_item_register(iVar3,0x20d005a);
-  glyph_draw(pvVar2,(byte *)(param_1 + 0x2d9));
+  gui_glyph_text_draw(pvVar2,(byte *)(param_1 + 0x2d9));
   pvVar2 = (void *)menu_item_register(iVar3,0x20d005b);
-  glyph_draw(pvVar2,(byte *)(param_1 + 0x2e3));
+  gui_glyph_text_draw(pvVar2,(byte *)(param_1 + 0x2e3));
   pvVar2 = (void *)menu_item_register(iVar3,0x20d005c);
-  glyph_draw(pvVar2,(byte *)(param_1 + 0x2ed));
+  gui_glyph_text_draw(pvVar2,(byte *)(param_1 + 0x2ed));
   pvVar2 = (void *)menu_item_register(iVar3,0x20d005d);
-  glyph_draw(pvVar2,(byte *)(param_1 + 0x2f7));
+  gui_glyph_text_draw(pvVar2,(byte *)(param_1 + 0x2f7));
   iVar3 = menu_item_register(iVar3,0x20d0054);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
   return;

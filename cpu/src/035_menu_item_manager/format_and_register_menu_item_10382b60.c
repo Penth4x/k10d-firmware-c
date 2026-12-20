@@ -9,13 +9,14 @@
  *   It selects a base string pointer (0x105590a4 or 0x105590ac) based on whether the tens
  *   digit is zero, then calls format_string_to_buffer_10545140 to write the components into
  *   the buffer. It subsequently calls count_string_bytes and copy_string_with_limit to
- *   adjust the buffer content, and finally passes the buffer to glyph_draw via a handle
+ *   adjust the buffer content, and finally passes the buffer to gui_glyph_text_draw via a handle
  *   from menu_item_register.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_register_menu_item_10382b60(int menu_id, int value)
 
@@ -50,6 +51,6 @@ void format_and_register_menu_item_10382b60(int menu_id, int value)
 
   {
     void *handle = (void *)menu_item_register(menu_id,0x3090007);
-    glyph_draw(handle, (byte *)0x8001959c/*SDRAM*/);
+    gui_glyph_text_draw(handle, (byte *)0x8001959c/*SDRAM*/);
   }
 }

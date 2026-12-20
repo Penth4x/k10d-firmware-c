@@ -9,7 +9,7 @@
  *   dimension values. It calls gui_factory_get_instance to obtain a context, then
  *   uses gui_factory_create_component to instantiate approximately 26 child objects with specific IDs
  *   and parameters. These children are linked into a tree structure using
- *   iterate_and_remove_list_entry, where some children act as intermediate nodes. Finally,
+ *   gui_container_add_child, where some children act as intermediate nodes. Finally,
  *   it attaches the root of this tree to the parent object via
  *   ui_screen_set_event_ctx and performs virtual calls on three specific child
  *   objects.
@@ -20,6 +20,7 @@
 #include "gui_box.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -96,31 +97,31 @@ void build_object_tree_from_ids_103a4394(cls_10564c80 *param_1,uint32_t param_2,
   pvVar29 = (void *)0x0;
   pvVar30 = (void *)0x0;
   pvVar3 = (void *)gui_factory_create_component(pvVar3,(void *)0x208001a,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar5,pvVar13,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar5,pvVar14,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar5,pvVar15,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar5,pvVar16,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar5,pvVar23,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar17,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar18,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar19,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar20,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar9,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar10,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar11,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar12,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar6,pvVar24,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar7,pvVar27,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar7,pvVar28,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar7,pvVar3,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,puVar8,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar5,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar6,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar7,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar21,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar22,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar25,pvVar29,pvVar30);
-  iterate_and_remove_list_entry(pvVar4,pvVar26,pvVar29,pvVar30);
+  gui_container_add_child(pvVar5,pvVar13,pvVar29,pvVar30);
+  gui_container_add_child(pvVar5,pvVar14,pvVar29,pvVar30);
+  gui_container_add_child(pvVar5,pvVar15,pvVar29,pvVar30);
+  gui_container_add_child(pvVar5,pvVar16,pvVar29,pvVar30);
+  gui_container_add_child(pvVar5,pvVar23,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar17,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar18,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar19,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar20,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar9,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar10,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar11,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar12,pvVar29,pvVar30);
+  gui_container_add_child(pvVar6,pvVar24,pvVar29,pvVar30);
+  gui_container_add_child(pvVar7,pvVar27,pvVar29,pvVar30);
+  gui_container_add_child(pvVar7,pvVar28,pvVar29,pvVar30);
+  gui_container_add_child(pvVar7,pvVar3,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,puVar8,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar5,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar6,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar7,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar21,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar22,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar25,pvVar29,pvVar30);
+  gui_container_add_child(pvVar4,pvVar26,pvVar29,pvVar30);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar4);
   gui_box_set_fill_color((GuiBox *)(void *)(puVar8),0x40 + (uint32_t)param_1);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)

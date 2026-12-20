@@ -18,6 +18,7 @@
 #include "rtc_clock.h"
 #include "gui_numeric.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
 
@@ -218,7 +219,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     pcVar11 = (char *)0x10597db0/*ROM*/;
   }
   format_string_to_buffer_10545140(frame_.abStack_19,pcVar11,(char *)(uint)*(ushort *)((int)param_1 + 0x2a),pvVar12);
-  glyph_draw(pvVar9,frame_.abStack_19);
+  gui_glyph_text_draw(pvVar9,frame_.abStack_19);
   uVar7 = menu_item_register(*param_1,0x18f0070);
   gui_numeric_set_format((GuiNumeric *)(uVar7),(uint16_t *)(param_1 + 0xb),(uint8_t)(2),(uint8_t)(0));
   menu_item_register(*param_1,0x18f006a);

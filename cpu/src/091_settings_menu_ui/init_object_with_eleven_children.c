@@ -6,7 +6,7 @@
  *   registers the parent.
  * summary:
  *   The function calls gui_factory_create_component repeatedly with sequential IDs (0x1ba0001-0x1ba0011)
- *   to obtain child object pointers. It then uses iterate_and_remove_list_entry and
+ *   to obtain child object pointers. It then uses gui_container_add_child and
  *   gui_item_add_sub_item to establish relationships between these
  *   children and a parent object (pvVar13). Finally, it calls
  *   ui_screen_set_event_ctx to register the parent object with the first parameter.
@@ -19,6 +19,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -61,8 +62,8 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   pvVar16 = (void *)0x1b8;
   puVar17 = (uint8_t *)0x60;
   iVar15 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1ba0010,(void *)0x1b8,(void *)0x60);
-  iterate_and_remove_list_entry(pvVar11,pvVar13,pvVar16,puVar17);
-  iterate_and_remove_list_entry(pvVar11,pvVar14,pvVar16,puVar17);
+  gui_container_add_child(pvVar11,pvVar13,pvVar16,puVar17);
+  gui_container_add_child(pvVar11,pvVar14,pvVar16,puVar17);
   gui_item_add_sub_item((GuiItem *)pvVar11, iVar12);
   gui_item_add_sub_item((GuiItem *)pvVar11, iVar15);
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar14,0xd,puVar17);
@@ -72,17 +73,17 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   pvVar14 = (void *)0x0;
   pvVar16 = (void *)0x0;
   pvVar13 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1ba0011,0x0,0x0);
-  iterate_and_remove_list_entry(pvVar13,pvVar1,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar2,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar3,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar4,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar5,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar6,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar7,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar8,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar9,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar10,pvVar14,pvVar16);
-  iterate_and_remove_list_entry(pvVar13,pvVar11,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar1,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar2,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar3,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar4,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar5,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar6,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar7,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar8,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar9,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar10,pvVar14,pvVar16);
+  gui_container_add_child(pvVar13,pvVar11,pvVar14,pvVar16);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar13));
   return;
 }

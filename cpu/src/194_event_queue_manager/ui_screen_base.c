@@ -222,7 +222,7 @@ uint32_t ui_screen_request_sync_code4(UiScreenBase *self)
  *   The function first calls ui_screen_stub_ret unconditionally. If param_2 is non-zero,
  *   it calls ui_screen_destroy_event_ctx with param_1. Finally, it reads the
  *   4-byte value at offset 0x18 of the object pointed to by param_1 and passes it along
- *   with param_2 to signal_or_wait_on_semaphore. The specific roles of the callees and the
+ *   with param_2 to ui_event_task_signal_or_wait. The specific roles of the callees and the
  *   object structure are unknown.
  * @end */
 
@@ -233,7 +233,7 @@ void ui_screen_dispatch_state_update(UiScreenBase *self,uint32_t arg)
   if (arg != 0) {
     ui_screen_destroy_event_ctx(self);
   }
-  signal_or_wait_on_semaphore((uint32_t)(uintptr_t)self->event_ctx,arg);
+  ui_event_task_signal_or_wait((UiEventTask *)(uintptr_t)self->event_ctx,arg);
   return;
 }
 
@@ -242,17 +242,17 @@ void ui_screen_dispatch_state_update(UiScreenBase *self,uint32_t arg)
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * purpose:
  *   Reads the 4-byte field at offset 0x18 of the object in param_1 and passes it to
- *   read_byte_at_offset_0x20_10492b76, returning the result.
+ *   ui_event_task_read_state_byte, returning the result.
  * summary:
  *   This is a one-line wrapper that dereferences param_1 + 0x18 and forwards that value as
- *   the sole argument to read_byte_at_offset_0x20_10492b76. The return value of
- *   read_byte_at_offset_0x20_10492b76 is returned directly to the caller. No other side
+ *   the sole argument to ui_event_task_read_state_byte. The return value of
+ *   ui_event_task_read_state_byte is returned directly to the caller. No other side
  *   effects or globals are touched in this function.
  * @end */
 
 uint32_t ui_screen_query_sem_state(UiScreenBase *self)
 {
-  return read_byte_at_offset_0x20_10492b76((uint32_t)(uintptr_t)self->event_ctx);
+  return ui_event_task_read_state_byte((UiEventTask *)(uintptr_t)self->event_ctx);
 }
 
 /* @k10d ui_screen_init_sram_block @ 0x10491ff0
@@ -664,7 +664,7 @@ uint32_t ui_post_input(UiScreenBase *self, uint32_t arg)
       ui_screen_set_record((UiRequestMsg *)(uintptr_t)rec_addr, res);
       ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)rec_addr, &self->base_1059e458);
     }
-    read_ui_state_field((uintptr_t)self->event_ctx, rec_addr, 2);
+    ui_event_task_send_request((UiEventTask *)(uintptr_t)self->event_ctx, rec_addr, 2);
     res = 1;
   }
   return res;
@@ -780,10 +780,10 @@ uint32_t ui_screen_stub_true_noarg(void)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
  *   Reads the 32-bit value at offset 0x18 of the object in param_1 and passes it to
- *   destroy_twai_sem_object.
+ *   ui_event_task_destroy_sem.
  * summary:
  *   A one-line wrapper that dereferences param_1 + 0x18 and forwards that value as the sole
- *   argument to destroy_twai_sem_object. No other side effects or state changes are visible
+ *   argument to ui_event_task_destroy_sem. No other side effects or state changes are visible
  *   in this function. The role of the callee and the meaning of the 0x18 field are not
  *   established by the available information.
  * @end */
@@ -791,7 +791,7 @@ uint32_t ui_screen_stub_true_noarg(void)
 void ui_screen_destroy_event_ctx(UiScreenBase *self)
 
 {
-  destroy_twai_sem_object(*(uint32_t *)&self->event_ctx);
+  ui_event_task_destroy_sem((UiEventTask *)(uintptr_t)self->event_ctx);
   return;
 }
 
@@ -844,7 +844,7 @@ void ui_request_sync(UiScreenBase *self, int code)
     ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)iVar1,(char *)self + 8);
   }
   call_kernel_with_short_id((uint32_t *)0x80048f28/*SDRAM*/);
-  set_flag_at_offset_0x21(*(uint32_t *)&self->event_ctx);
+  ui_event_task_set_active_byte((UiEventTask *)(uintptr_t)self->event_ctx);
   eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
   if ((code == 2) || (code == 0x10)) {
     uVar3 = 1;
@@ -852,7 +852,7 @@ void ui_request_sync(UiScreenBase *self, int code)
   else {
     uVar3 = 0;
   }
-  read_ui_state_field(*(uint32_t *)&self->event_ctx,iVar1,uVar3);
+  ui_event_task_send_request((UiEventTask *)(uintptr_t)self->event_ctx,iVar1,uVar3);
   uStack_c = 0;
   eventflag_wai_flg((uint32_t *)0x80048f20/*SDRAM*/,code,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
@@ -975,7 +975,7 @@ uint32_t ui_invalidate_active_view(UiScreenBase *self)
  *   Deactivates a UI screen object by calling two helpers and invoking a virtual method on
  *   a sub-object.
  * summary:
- *   The function takes a pointer to a UI screen object. It calls clear_byte_at_offset_0x21
+ *   The function takes a pointer to a UI screen object. It calls ui_event_task_clear_active_byte
  *   with the value at offset 0x18, then calls ui_wait_copy_status with the object
  *   pointer. It then checks the pointer at offset 0x10; if non-null, it performs a virtual
  *   call on the object at that pointer using the vtable entry at offset 0x5c. The caller is
@@ -987,7 +987,7 @@ uint32_t ui_deactivate_screen(UiScreenBase *self)
 {
   int iVar1;
   
-  clear_byte_at_offset_0x21(*(uint32_t *)&self->event_ctx);
+  ui_event_task_clear_active_byte((UiEventTask *)(uintptr_t)self->event_ctx);
   ui_wait_copy_status(self);
   iVar1 = *(int *)&self->active_view;
   if (iVar1 != 0) {
@@ -1026,7 +1026,7 @@ uint32_t ui_process_pointer_event(UiScreenBase *self)
 uint32_t ui_set_event_ctx_byte(UiScreenBase *self, uint8_t value)
 
 {
-  set_byte_at_offset_0x20_10492b6e(*(int *)&self->event_ctx, value);
+  ui_event_task_set_state_byte((UiEventTask *)(uintptr_t)self->event_ctx, value);
   return 1;
 }
 

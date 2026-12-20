@@ -11,7 +11,7 @@
  *   alignment parameters. One specific object (ID 0x3130016) is further configured with
  *   call_helper_and_set_flag_104b7726 and call_helper_and_set_flag_104b7744. Finally, it
  *   links all 22 created objects to the first created object (pvVar1) using
- *   iterate_and_remove_list_entry and registers pvVar1 with param_1 using
+ *   gui_container_add_child and registers pvVar1 with param_1 using
  *   ui_screen_set_event_ctx.
  * @end */
 #include "frv_intrinsics.h"
@@ -20,6 +20,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_param_2, void *init_ctx, void *init_flags)
 
@@ -81,28 +82,28 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
   link_flag = (void *)0x1;
   call_helper_and_set_flag_104b7744(obj_0x3130016, 0x90, 1);
 
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130001, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130002, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130003, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130004, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130005, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130006, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130007, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130008, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130009, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x313000a, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x313000b, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x313000c, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x313000d, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x313000e, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x313000f, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130010, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130011, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130012, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130013, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130014, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130015, link_flag, link_target);
-  iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130016, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130001, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130002, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130003, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130004, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130005, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130006, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130007, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130008, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130009, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x313000a, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x313000b, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x313000c, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x313000d, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x313000e, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x313000f, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130010, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130011, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130012, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130013, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130014, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130015, link_flag, link_target);
+  gui_container_add_child(obj_0x3130000, obj_0x3130016, link_flag, link_target);
 
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)menu_mgr, obj_0x3130000);
   return;

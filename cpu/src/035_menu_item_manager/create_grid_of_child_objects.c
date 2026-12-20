@@ -8,7 +8,7 @@
  *   The function initializes a struct with grid dimensions (4x4) and offsets, then iterates
  *   to create 16 child objects using gui_factory_create_component at computed X/Y positions. It links
  *   these objects using gui_decorator_set_wrapped and write_field_at_offset_0x10, and
- *   attaches them to a parent object via iterate_and_remove_list_entry. The code also
+ *   attaches them to a parent object via gui_container_add_child. The code also
  *   creates additional objects with specific sizes and links them, suggesting a structured
  *   layout of UI elements or display components.
  * @end */
@@ -20,6 +20,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -290,7 +291,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   puVar19 = (uint8_t *)0x200;
   pvVar15 = (void *)0x198;
   pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x30d009a,(void *)0x200,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar2,pvVar3,puVar19,pvVar15);
+  gui_container_add_child(pvVar2,pvVar3,puVar19,pvVar15);
   iVar16 = 0;
   puVar19 = puVar18;
   if (0 < (int)param_1->field_0xa8) {
@@ -375,7 +376,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   puVar19 = puVar18;
   if (0 < (int)param_1->field_0xa8) {
     do {
-      iterate_and_remove_list_entry(pvVar2,*(void **)(puVar19 + -0x1c0),pvVar3,pvVar15);
+      gui_container_add_child(pvVar2,*(void **)(puVar19 + -0x1c0),pvVar3,pvVar15);
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);
@@ -384,7 +385,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   puVar19 = puVar18;
   if (0 < (int)param_1->field_0xa8) {
     do {
-      iterate_and_remove_list_entry(pvVar2,*(void **)(puVar19 + -0x140),pvVar3,pvVar15);
+      gui_container_add_child(pvVar2,*(void **)(puVar19 + -0x140),pvVar3,pvVar15);
       iVar16 = iVar16 + 1;
       puVar19 = puVar19 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);
@@ -392,20 +393,20 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
   iVar16 = 0;
   if (0 < (int)param_1->field_0xa8) {
     do {
-      iterate_and_remove_list_entry(pvVar2,*(void **)(puVar18 + -0x80),pvVar3,pvVar15);
+      gui_container_add_child(pvVar2,*(void **)(puVar18 + -0x80),pvVar3,pvVar15);
       iVar16 = iVar16 + 1;
       puVar18 = puVar18 + 4;
     } while (iVar16 < (int)param_1->field_0xa8);
   }
-  iterate_and_remove_list_entry(pvVar2,pvVar6,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar7,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar8,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar9,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar10,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar11,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar12,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar13,pvVar3,pvVar15);
-  iterate_and_remove_list_entry(pvVar2,pvVar14,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar6,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar7,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar8,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar9,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar10,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar11,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar12,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar13,pvVar3,pvVar15);
+  gui_container_add_child(pvVar2,pvVar14,pvVar3,pvVar15);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar2);
   return;
 }

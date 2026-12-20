@@ -8,7 +8,7 @@
  *   Initializes the parent object at param_1+0x24 via gui_factory_register_info_table. Calls
  *   gui_factory_create_component 88 times with sequential IDs (0x3100000-0x3100058) and varying
  *   size/offset parameters to create child objects. Each created object is passed to
- *   iterate_and_remove_list_entry along with pointers to DAT_00000080 and DAT_00000048,
+ *   gui_container_add_child along with pointers to DAT_00000080 and DAT_00000048,
  *   likely registering them or setting common properties. Finally, calls
  *   ui_screen_set_event_ctx with the original parent and the first created child.
  * @end */
@@ -18,6 +18,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserved, void *range_lo, void *range_hi)
 
@@ -208,94 +209,94 @@ void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserv
   cfg_pair_hi = (uint8_t *)0x48;
   child_88 = gui_factory_create_component((GuiComponentFactory *)parent->field_0x24, (void *)0x3100058, (void *)0x80, (void *)0x48);
 
-  iterate_and_remove_list_entry(child_0, child_1,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_2,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_3,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_4,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_5,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_6,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_7,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_8,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_9,  cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_10, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_11, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_12, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_13, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_14, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_15, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_16, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_17, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_18, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_19, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_20, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_21, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_22, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_23, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_24, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_25, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_26, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_27, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_28, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_29, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_30, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_31, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_32, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_33, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_34, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_35, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_36, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_37, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_38, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_39, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_40, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_41, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_42, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_43, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_44, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_45, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_46, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_47, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_48, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_49, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_50, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_51, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_52, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_53, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_54, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_55, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_56, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_57, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_58, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_59, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_60, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_61, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_62, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_63, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_64, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_65, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_66, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_67, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_68, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_69, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_70, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_71, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_72, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_73, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_74, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_75, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_76, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_77, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_78, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_79, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_80, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_81, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_82, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_83, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_84, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_85, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_86, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_87, cfg_pair_lo, cfg_pair_hi);
-  iterate_and_remove_list_entry(child_0, child_88, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_1,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_2,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_3,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_4,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_5,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_6,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_7,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_8,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_9,  cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_10, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_11, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_12, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_13, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_14, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_15, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_16, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_17, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_18, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_19, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_20, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_21, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_22, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_23, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_24, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_25, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_26, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_27, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_28, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_29, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_30, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_31, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_32, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_33, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_34, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_35, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_36, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_37, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_38, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_39, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_40, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_41, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_42, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_43, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_44, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_45, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_46, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_47, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_48, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_49, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_50, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_51, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_52, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_53, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_54, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_55, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_56, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_57, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_58, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_59, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_60, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_61, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_62, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_63, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_64, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_65, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_66, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_67, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_68, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_69, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_70, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_71, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_72, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_73, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_74, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_75, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_76, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_77, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_78, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_79, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_80, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_81, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_82, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_83, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_84, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_85, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_86, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_87, cfg_pair_lo, cfg_pair_hi);
+  gui_container_add_child(child_0, child_88, cfg_pair_lo, cfg_pair_hi);
 
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)parent, child_0);
 }

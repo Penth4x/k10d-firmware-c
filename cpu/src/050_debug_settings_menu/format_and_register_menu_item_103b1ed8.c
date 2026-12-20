@@ -9,13 +9,14 @@
  *   the object passed in param_1. Depending on this flag and a second byte at offset 0x48,
  *   it either calls format_signed_two_digit_value or format_string_to_buffer_10545140 with
  *   specific string pointers (0x10565f4c or 0x10565f44). Finally, it retrieves a pointer
- *   from offset 8 of the object and calls glyph_draw and set_struct_fields_and_flag, likely
+ *   from offset 8 of the object and calls gui_glyph_text_draw and gui_glyph_text_set_mode_and_flag, likely
  *   to transmit or update the formatted data.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "gui_glyph_text.h"
 
 void format_and_register_menu_item_103b1ed8(void *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -59,8 +60,8 @@ void format_and_register_menu_item_103b1ed8(void *param_1,uint32_t param_2,void 
   format_string_to_buffer_10545140(abStack_d,pcVar6,pvVar4,param_4);
 LAB_103b1fb4:
   pvVar4 = (void *)menu_item_register((int)param_1 + 8,0x20a0077);
-  glyph_draw(pvVar4,abStack_d);
+  gui_glyph_text_draw(pvVar4,abStack_d);
   pvVar4 = (void *)menu_item_register((int)param_1 + 8,0x20a0077);
-  set_struct_fields_and_flag(pvVar4,0x60,2);
+  gui_glyph_text_set_mode_and_flag(pvVar4,0x60,2);
   return;
 }

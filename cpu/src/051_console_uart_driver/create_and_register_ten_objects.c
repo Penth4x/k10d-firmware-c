@@ -8,7 +8,7 @@
  *   The function calls gui_factory_register_info_table to initialize a sub-object at offset
  *   0x24 of param_1. It then calls gui_factory_create_component ten times with sequential IDs
  *   (0x3180000-0x3180009) and varying size/offset parameters to create object handles. Each
- *   handle is passed to iterate_and_remove_list_entry along with a fixed pointer and size
+ *   handle is passed to gui_container_add_child along with a fixed pointer and size
  *   0x198. Finally, it calls ui_screen_set_event_ctx to associate the first object
  *   with the main object.
  * @end */
@@ -18,6 +18,7 @@
 #include "gui_factory.h"
 #include "gui_component.h"
 #include "ui_screen_base.h"
+#include "gui_container.h"
 
 void create_and_register_ten_objects(cls_1056b154 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -48,15 +49,15 @@ void create_and_register_ten_objects(cls_1056b154 *param_1,uint32_t param_2,void
   pvVar12 = (void *)0x198;
   puVar11 = (uint8_t *)0x80;
   pvVar10 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3180009,(void *)0x80,(void *)0x198);
-  iterate_and_remove_list_entry(pvVar1,pvVar2,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar3,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar4,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar5,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar6,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar7,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar8,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar9,puVar11,pvVar12);
-  iterate_and_remove_list_entry(pvVar1,pvVar10,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar2,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar3,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar4,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar5,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar6,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar7,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar8,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar9,puVar11,pvVar12);
+  gui_container_add_child(pvVar1,pvVar10,puVar11,pvVar12);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

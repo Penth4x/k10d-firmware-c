@@ -5968,7 +5968,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b432c_delete
+	.DATA.L	_ui_event_task_delete
 	.DATA.L	0x00000000
 	.DATA.L	_ui_event_task_init_fields
 	.DATA.L	0x00000000
@@ -5979,7 +5979,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_gui_leaf_set_visible
 	.DATA.L	0x00000000
-	.DATA.L	_copy_four_words_and_set_flag
+	.DATA.L	_gui_glyph_text_copy_and_set_dirty
 	.SECTION	VT_105b44b4, CONST, LOCATE=0x105b44b4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -8,7 +8,7 @@
  *   The function calls gui_factory_create_component to allocate or retrieve an object pointer, passing a
  *   value from param_1+0x20 and a computed offset. If param_6 is non-zero, it calls
  *   call_helper_and_set_flag_104b7726 to initialize the object with a scaled offset. It
- *   then calls iterate_and_remove_list_entry to register or link the object, and finally
+ *   then calls gui_container_add_child to register or link the object, and finally
  *   invokes a virtual method (slot 1) on the object. The allocated object pointer is
  *   returned.
  * @end */
@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "gui_container.h"
 
 int allocate_and_init_object_1039c94c(int param_1,int param_2,void *param_3,short param_4,int param_5,int param_6, short param_7)
 
@@ -28,7 +29,7 @@ int allocate_and_init_object_1039c94c(int param_1,int param_2,void *param_3,shor
   if (param_6 != 0) {
     call_helper_and_set_flag_104b7726(pvVar1,param_7 * 0x18, (uint32_t)param_6);
   }
-  iterate_and_remove_list_entry((void *)param_2,pvVar1,(void *)param_6,pvVar2);
+  gui_container_add_child((void *)param_2,pvVar1,(void *)param_6,pvVar2);
   (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar1 + 0xc) + 8) + (int)pvVar1,1);
   return (int)pvVar1;
