@@ -49,4 +49,33 @@ bool                  exif_makernote_visitor_begin_ifd(ExifMakerNoteVisitor *sel
 uint32_t              exif_makernote_visitor_on_tag(ExifMakerNoteVisitor *self, uint16_t *tag_entry, int ifd_id);
 uint32_t              exif_makernote_visitor_end_ifd(void);
 
+void exif_mn_parse_preview_size(int param_1,int param_2);
+void exif_mn_parse_preview_start(int param_1,void *param_2);
+void exif_mn_parse_preview_len(int param_1,void *param_2);
+void exif_mn_parse_saturation(int param_1,int param_2);
+void exif_mn_parse_sharpness(int param_1,int param_2);
+void exif_mn_parse_contrast(int param_1,int param_2);
+void exif_mn_parse_quality(int param_1,int param_2);
+void exif_mn_parse_white_balance(int param_1,int param_2);
+void exif_mn_parse_picture_mode(uint32_t param_1,uint32_t param_2);
+void exif_mn_parse_picture_mode_a(int param_1,int param_2);
+void exif_mn_parse_picture_mode_b(int param_1,int param_2);
+void exif_mn_parse_picture_mode_c(int param_1,int param_2);
+void exif_mn_parse_flash_mode(int param_1,int param_2);
+void exif_mn_parse_focus_mode(int param_1,int param_2);
+void exif_mn_parse_af_point(int param_1,int param_2);
+void exif_mn_parse_drive_mode(uint32_t param_1,uint32_t param_2);
+void exif_mn_parse_drive_mode_a(int param_1,int param_2);
+void exif_mn_parse_drive_mode_b(int param_1,int param_2);
+void exif_mn_parse_drive_mode_c(int param_1,int param_2);
+void exif_mn_parse_drive_mode_d(int param_1,int param_2);
+void exif_mn_parse_color_space(int param_1,int param_2);
+void exif_mn_parse_preview_borders(int param_1,int param_2);
+void exif_mn_parse_lens_type(int param_1,int param_2);
+void exif_mn_parse_exposure_mode(int param_1,int param_2);
+void exif_mn_parse_tag_004d(int param_1,void *param_2);
+void exif_mn_parse_image_tone(int param_1,int param_2);
+void exif_mn_parse_tag_0050(int param_1,int param_2);
+void exif_mn_parse_tag_0222(int param_1,int param_2);
+
 #endif /* EXIF_MAKERNOTE_VISITOR_H */

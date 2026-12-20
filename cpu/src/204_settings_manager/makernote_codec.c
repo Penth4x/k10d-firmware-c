@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "makernote_sig_matcher.h"
+#include "tiff_byte_order_util.h"
 #include "tiff_ifd_walker.h"
 #include "makernote_codec.h"
 

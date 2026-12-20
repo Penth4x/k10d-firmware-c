@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_datetime_codec.h"
 
 void copy_field_to_buffer_104a20c8(int param_1,int param_2)
 

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_byte_order_util.h"
 
 uint32_t dispatch_virtual_method_on_object_1051ae58(int param_1)
 

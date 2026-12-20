@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_header_reader.h"
 
 void dispatch_virtual_method_on_object_1051aa68(cls_105d6684 *param_1,int param_2)
 

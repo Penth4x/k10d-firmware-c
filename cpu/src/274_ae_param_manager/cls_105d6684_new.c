@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_header_reader.h"
 #include "exif_image_reader_base.h"
 
 cls_105b56ec * cls_105d6684_new(cls_105d6684 *param_1)

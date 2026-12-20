@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_header_reader.h"
 
 int allocate_and_bind_resource(int param_1,int param_2)
 
