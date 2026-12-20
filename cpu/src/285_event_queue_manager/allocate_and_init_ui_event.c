@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_event_decoder.h"
 
 int * allocate_and_init_ui_event(uint32_t param_1,uint32_t param_2)
 

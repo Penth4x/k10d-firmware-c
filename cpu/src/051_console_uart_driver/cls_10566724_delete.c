@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "menu_state_iface.h"
 #include "ui_screen_base.h"
 
 void cls_10566724_delete(cls_10566724 *param_1,uint param_2)

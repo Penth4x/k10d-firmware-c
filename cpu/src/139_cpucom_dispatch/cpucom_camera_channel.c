@@ -7,6 +7,7 @@
 #include "cpucom_d1_packet.h"
 #include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
+#include "cpucom_cam_cmd_handler.h"
 
 /* @k10d cpucom_cam_channel_new @ 0x10462b3a
  * name: verified (structural evidence: heap_alloc(0x48) when NULL; stores vtable 0x105a7640; returns param_1)

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_cmd_handler.h"
 
 uint32_t release_ten_pointers(cls_1059ebd0 *param_1)
 

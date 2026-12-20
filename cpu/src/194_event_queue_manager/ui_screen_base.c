@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_iface.h"
 #include "osd_event_mgr.h"
 #include "osd_surface_mgr.h"
 #include "ui_screen_base.h"

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "menu_state_iface.h"
 #include "ui_screen_base.h"
 
 cls_105643d0 * cls_105643d0_new(cls_105643d0 *param_1)

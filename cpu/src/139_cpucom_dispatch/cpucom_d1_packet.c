@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_d1_packet.h"
+#include "cpucom_cam_cmd_handler.h"
 
 /* @k10d cpucom_d1_packet_new @ 0x10463880
  * name: model (proposed by the local model from the decompile, confidence 0.95)

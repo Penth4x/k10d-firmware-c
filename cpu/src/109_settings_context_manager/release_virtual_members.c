@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_cmd_handler.h"
 
 void release_virtual_members(cls_1059ebd0 *param_1)
 

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_pint_shift_pkt.h"
 
 /* @k10d cpucom_pint_shift_pkt_new @ 0x1045f574

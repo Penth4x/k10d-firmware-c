@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_af_info.h"
 
 /* @k10d cpucom_af_info_new @ 0x1045f3ac

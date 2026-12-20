@@ -1,15 +1,107 @@
-/* @k10d cpucom_cam_cmd_handler_dispatch @ 0x104972aa
- * name: unnamed (no name assigned (model abstained or not yet seen))
+/* @k10d cpucom_cam_cmd_handler_new @ 0x10497208
+ * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b5524; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105b5524 (vtable 0x105b5524, 0x10 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105b5524; returns param_1
  * @end */
+
+/* WARNING: Instruction at (ram,0x10497222) overlaps instruction at (ram,0x10497220)
+    */
+
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_mgr.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_d1_packet.h"
 #include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
+uint32_t * cpucom_cam_cmd_handler_new(uint32_t *param_1)
+
+{
+  if ((param_1 != (uint32_t *)0x0) ||
+     (param_1 = (uint32_t *)heap_alloc((void *)0x10), param_1 != (uint32_t *)0x0)) {
+    cls_1059e87c_new(param_1,0xff,0x1d);
+    *param_1 = 0x105b5524/*ROM*/;
+    param_1[2] = 0;
+    param_1[3] = 0;
+  }
+  return param_1;
+}
+
+/* @k10d cpucom_cam_cmd_handler_delete @ 0x1049724a
+ * name: verified (structural evidence: stores vtable 0x105b5524 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 200_menu_event_router (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105b5524 (vtable 0x105b5524): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105b5524 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+
+void cpucom_cam_cmd_handler_delete(cls_105b5524 *param_1, uint param_2)
+
+{
+  if (param_1 != (cls_105b5524 *)0x0) {
+    param_1->field_0x0 = 0x105b5524/*ROM*/;
+    cls_1059e87c_delete(&param_1->base_1059e87c,0);
+    if ((param_2 & 1) != 0) {
+      heap_free((void *)param_1);
+    }
+  }
+  return;
+}
+
+/* @k10d cpucom_cam_cmd_handler_init @ 0x10497280
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 200_menu_event_router (unit names are model-proposed)
+ * @end */
+
+uint32_t cpucom_cam_cmd_handler_init(int param_1, uint32_t param_x1)
+
+{
+  int iVar1;
+  
+  iVar1 = cpucom_channel_mgr_get_instance();
+  *(uint32_t *)(param_1 + 8) = *(uint32_t *)(iVar1 + 0x28);
+  *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 8);
+  return 1;
+}
+
+/* @k10d cpucom_cam_cmd_handler_start @ 0x104972a4
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 200_menu_event_router (address-natural: after cpucom_cam_cmd_handler_init 0x10497280)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t cpucom_cam_cmd_handler_start(uint32_t param_x0, uint32_t param_x1)
+
+{
+  return 1;
+}
+
+/* @k10d cpucom_cam_cmd_handler_stop @ 0x104972a8
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 200_menu_event_router (address-natural: after cpucom_cam_cmd_handler_start 0x104972a4)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t cpucom_cam_cmd_handler_stop(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d cpucom_cam_cmd_handler_dispatch @ 0x104972aa
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 200_menu_event_router (unit names are model-proposed)
+ * @end */
 
 /* WARNING: Instruction at (ram,0x10497d18) overlaps instruction at (ram,0x10497d16)
     */

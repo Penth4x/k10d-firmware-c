@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_eeprom_dump_pkt.h"
 
 /* @k10d cpucom_eeprom_dump_pkt_new @ 0x1045f89c

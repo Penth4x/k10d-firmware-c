@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_pkt_z.h"
 
 /* @k10d cpucom_pkt_z_new @ 0x10460e1c

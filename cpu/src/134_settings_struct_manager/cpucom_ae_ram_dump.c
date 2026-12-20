@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_ae_ram_dump.h"
 
 /* @k10d cpucom_ae_ram_dump_new @ 0x1045fd8c

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_sr_status.h"
 
 /* @k10d cpucom_sr_status_new @ 0x10460d2e

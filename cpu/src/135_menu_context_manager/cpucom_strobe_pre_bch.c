@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_strobe_pre_bch.h"
 
 /* @k10d cpucom_strobe_pre_bch_new @ 0x104600de

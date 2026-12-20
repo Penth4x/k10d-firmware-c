@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "menu_state_iface.h"
 
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_packet_base.h"
 #include "cpucom_pkt_n.h"
 
 /* @k10d cpucom_pkt_n_new @ 0x104606de
