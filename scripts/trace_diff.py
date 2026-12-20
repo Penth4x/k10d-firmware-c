@@ -32,11 +32,24 @@ def packed_syms():
     return syms
 
 def orig_syms():
+    """{original_VA: current_C_name} parsed from EVERY @k10d block in every source file.
+    Post-consolidation a class-per-file holds 20+ functions, each with its own @k10d comment
+    carrying its CURRENT (better) name — so read the WHOLE file, not just line 1 (the old code
+    read one readline() and so saw at most one function per file, silently dropping all the
+    consolidated siblings: a stock PC landing in one of them resolved to None and the call
+    vanished from the stock sequence, manufacturing phantom STRUCT divergences).
+
+    NOTE (why name-aligned diffing is still fragile across the packed boundary): even with this
+    fix, the candidate is labelled from firmware.map (its CURRENT symbol) while stock is labelled
+    from @k10d here (also the CURRENT name) — so a plain rename no longer diverges. But a function
+    that was CONSOLIDATED/renamed such that firmware.map's symbol differs from the @k10d name will
+    still mis-align. For divergence hunting across the boundary prefer the VALUE/ADDRESS write-trace
+    (scripts/wtrace.sh / wdiff.sh), which is position- and name-independent."""
     syms = {}
     for f in glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c")):
-        h = open(f, encoding="latin-1").readline()
-        m = re.search(r'@k10d\s+(\w+)\s+@\s+(0x[0-9a-f]+)', h)
-        if m: syms[int(m.group(2), 16)] = m.group(1)
+        t = open(f, encoding="latin-1").read()
+        for m in re.finditer(r'@k10d\s+(\w+)\s+@\s+(0x[0-9a-f]+)', t):
+            syms[int(m.group(2), 16)] = m.group(1)
     return syms
 
 def param_counts():
