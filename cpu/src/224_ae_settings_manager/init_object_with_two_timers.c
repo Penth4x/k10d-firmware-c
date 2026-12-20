@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
 
 void init_object_with_two_timers(int param_1,uint8_t param_2)
 

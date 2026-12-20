@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
+#include "cluster_map2.h"
 
 void dispatch_event_to_handler_103653a0(int param_1,int param_2,uint param_3,int param_4)
 

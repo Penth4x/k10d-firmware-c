@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
 
 void remove_list_node_by_key(int param_1,int param_2,int *param_3)
 

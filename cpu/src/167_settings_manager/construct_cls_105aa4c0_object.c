@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_dev_iface.h"
 
 void construct_cls_105aa4c0_object(uint32_t *param_1,uint param_2)
 

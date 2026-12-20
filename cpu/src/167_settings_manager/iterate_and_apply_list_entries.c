@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
+#include "cluster_map2.h"
 
 int iterate_and_apply_list_entries(int param_1,uint32_t param_2,int *param_3)
 

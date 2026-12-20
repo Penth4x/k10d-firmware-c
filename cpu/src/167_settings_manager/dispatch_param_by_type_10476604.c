@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
 
 uint32_t dispatch_param_by_type_10476604(int param_1,uint32_t param_2,uint32_t param_3)
 

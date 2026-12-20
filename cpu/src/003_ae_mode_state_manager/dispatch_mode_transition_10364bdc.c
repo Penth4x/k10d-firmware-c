@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

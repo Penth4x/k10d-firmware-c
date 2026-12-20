@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_dev_ctx.h"
 
 uint8_t * init_0x2fc_struct_with_two_objects(uint8_t *param_1)
 

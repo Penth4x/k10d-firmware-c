@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 void clear_flag_if_two_checks_pass_1047b68e(int param_1)
 

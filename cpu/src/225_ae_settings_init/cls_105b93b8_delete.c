@@ -10,6 +10,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
+#include "fat_dev_ctx.h"
+#include "fat_dirent_pos.h"
+#include "fat_drive_desc.h"
+#include "fat_geom_req.h"
 #include "sd_file_info.h"
 
 /* WARNING: Instruction at (ram,0x104bf390) overlaps instruction at (ram,0x104bf38e)

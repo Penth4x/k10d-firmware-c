@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 #include "sdfs_locked.h"
 
 void set_mode_flag_from_state(void *param_1)

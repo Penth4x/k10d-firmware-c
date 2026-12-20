@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 int cls_10594e70_new(cls_10594e70 *_self_p1,uint32_t param_2,void *r6_in,void *r7_in)
 

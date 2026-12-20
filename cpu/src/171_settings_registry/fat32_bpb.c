@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_bpb.h"
+#include "fat_codec.h"
 #include "fat32_bpb.h"
 
 /* @k10d fat32_bpb_new @ 0x1047f7dc

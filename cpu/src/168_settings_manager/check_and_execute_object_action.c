@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 int check_and_execute_object_action(void *param_1)
 

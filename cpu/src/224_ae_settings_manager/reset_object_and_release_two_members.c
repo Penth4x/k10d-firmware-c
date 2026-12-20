@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
 
 void reset_object_and_release_two_members(int param_1)
 

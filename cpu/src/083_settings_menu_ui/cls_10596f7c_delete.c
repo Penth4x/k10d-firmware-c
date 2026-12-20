@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 void cls_10596f7c_delete(cls_10596f7c *param_1,uint param_2)
 

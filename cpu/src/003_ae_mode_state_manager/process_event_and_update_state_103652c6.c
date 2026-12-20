@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
+#include "cluster_map2.h"
 
 uint32_t process_event_and_update_state_103652c6(int *obj)
 

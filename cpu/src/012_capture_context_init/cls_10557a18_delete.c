@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
 
 void cls_10557a18_delete(cls_10557a18 *param_1,uint param_2)
 

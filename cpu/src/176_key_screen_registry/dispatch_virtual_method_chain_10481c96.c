@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_formatter.h"
 
 uint32_t dispatch_virtual_method_chain_10481c96(int param_1, uint32_t param_x1)
 

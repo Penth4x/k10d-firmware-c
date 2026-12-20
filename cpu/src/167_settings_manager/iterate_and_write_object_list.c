@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
 
 uint32_t iterate_and_write_object_list(int param_1,int param_2)
 

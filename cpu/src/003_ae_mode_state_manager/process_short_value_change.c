@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
+#include "cluster_map2.h"
 #include "ui_screen_base.h"
 
 uint32_t process_short_value_change(int *obj)

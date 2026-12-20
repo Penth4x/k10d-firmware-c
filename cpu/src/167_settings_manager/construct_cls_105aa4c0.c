@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_dev_iface.h"
 
 cls_105aae4c * construct_cls_105aa4c0(cls_105aae4c *param_1)
 

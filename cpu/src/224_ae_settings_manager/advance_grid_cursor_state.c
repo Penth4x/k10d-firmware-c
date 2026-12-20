@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map.h"
+#include "cluster_map2.h"
 
 /* WARNING: Instruction at (ram,0x104bd9a4) overlaps instruction at (ram,0x104bd9a2)
     */

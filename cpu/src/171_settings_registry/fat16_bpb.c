@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_bpb.h"
+#include "fat_codec.h"
 #include "fat16_bpb.h"
 
 /* @k10d fat_bpb_set_media @ 0x1047f688

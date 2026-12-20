@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
 
 void init_object_and_call_virtual_slot2(cls_10557a18 *param_1)
 

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 uint32_t call_subroutine_on_offset_field_1047ab9e(int param_1)
 

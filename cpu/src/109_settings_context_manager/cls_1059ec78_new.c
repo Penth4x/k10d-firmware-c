@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_geom_req.h"
 
 /* WARNING: Instruction at (ram,0x1042e130) overlaps instruction at (ram,0x1042e12e)
     */

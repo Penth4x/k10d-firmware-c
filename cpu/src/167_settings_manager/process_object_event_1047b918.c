@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 /* Stock 0x1047b918: a 0x68-byte object at fp-0x68 (alloc_and_init_0x68_struct initialises all of it),
  * the request's two halfwords at +0x58/+0x5a, the callback's answer read back from +0, +3, +2. */

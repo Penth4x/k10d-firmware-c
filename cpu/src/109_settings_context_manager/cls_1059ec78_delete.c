@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_geom_req.h"
 
 void cls_1059ec78_delete(cls_1059ec78 *param_1, uint param_2)
 

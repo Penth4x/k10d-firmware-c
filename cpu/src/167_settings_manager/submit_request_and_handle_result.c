@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
+#include "fat_geom_req.h"
 
 void submit_request_and_handle_result(int param_1)
 

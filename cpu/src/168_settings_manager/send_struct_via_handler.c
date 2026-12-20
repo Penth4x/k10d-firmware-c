@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_geom_req.h"
 
 uint32_t send_struct_via_handler(int param_1,uint16_t *param_2,uint32_t param_3)
 

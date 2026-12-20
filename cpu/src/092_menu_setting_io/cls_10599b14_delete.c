@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_dirent_pos.h"
 
 void cls_10599b14_delete(cls_10599b14 *param_1,uint param_2)
 

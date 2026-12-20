@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 
 uint32_t * cls_105aaa50_new(cls_105aaa50 *_self_p1)
 

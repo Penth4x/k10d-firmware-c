@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cluster_map2.h"
 
 cls_10557c88 * cls_10557a18_new(cls_10557a18 *obj)
 

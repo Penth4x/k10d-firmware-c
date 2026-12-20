@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_formatter.h"
 
 int cls_105ab540_new(cls_105ab540 *param_1)
 

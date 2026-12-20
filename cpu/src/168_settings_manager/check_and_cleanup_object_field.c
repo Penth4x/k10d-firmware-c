@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fat_drive_desc.h"
 #include "sdfs_locked.h"
 
 bool check_and_cleanup_object_field(void *param_1)
