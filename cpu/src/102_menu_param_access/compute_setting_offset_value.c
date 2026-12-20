@@ -17,8 +17,8 @@ int compute_setting_offset_value(void)
   
   iVar1 = camera_settings_mgr_get_instance();
   pvVar3 = *(void **)(iVar1 + 8);
-  settings_refresh_working_copy(pvVar3);
-  iVar1 = setting_get((int)pvVar3,0x52);
-  iVar2 = setting_get((int)pvVar3,0x53);
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar3));
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar3),0x52);
+  iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar3),0x53);
   return *(int *)(DAT_1059e014/*ROM*/ + (2 - iVar2) * 4 + iVar1 * 0xc) + -63000;
 }

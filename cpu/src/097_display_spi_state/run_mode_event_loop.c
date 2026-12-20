@@ -86,15 +86,15 @@ void run_mode_event_loop(cls_1059c10c *param_1)
     iVar5 = *(int *)param_1->field_0x4c;
     iVar5 = (((vtbl_entry*)(iVar5))[13].fn)((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar5))[13].adj);
     if (iVar5 == 0xf) {
-      settings_refresh_working_copy((char*)(param_1) ->field_0x7c);
-      iVar5 = camera_settings_store_get_field_1a(param_1->field_0x7c);
+      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x7c));
+      iVar5 = camera_settings_store_get_field_1a((CameraSettingsStore *)(uintptr_t)(param_1->field_0x7c));
       if (iVar5 < 0x3e9) {
         uVar4 = iVar5 + 1;
       }
       else {
         uVar4 = 1000;
       }
-      camera_settings_store_set_field_1a(param_1->field_0x7c,uVar4 & 0xffff);
+      camera_settings_store_set_field_1a((CameraSettingsStore *)(uintptr_t)(param_1->field_0x7c),uVar4 & 0xffff);
     }
     iVar5 = call_single_helper_104185ec();
     if ((iVar5 != 0) && (iVar5 = check_virtual_slot_15_result((uint32_t)(param_1)), iVar5 != 0)) {

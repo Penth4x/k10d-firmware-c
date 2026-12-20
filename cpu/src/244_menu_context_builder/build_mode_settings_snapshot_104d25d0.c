@@ -61,7 +61,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   ushort auStack_10[4];
   
   piVar19 = (int *)local_178;
-  settings_refresh_working_copy(*(void **)(param_1 + 0x14));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0x14)));
   uVar2 = get_or_init_heap_block();
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_ac));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_ac);
@@ -96,7 +96,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
     else {
       iVar8 = 299;
     }
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar8 + iVar10);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar8 + iVar10);
     uVar12 = map_index_to_code_value(uVar2,uVar12);
     iVar8 = lookup_exposure_compensation_table(uVar2,uVar3,uVar12);
     param_2[2] = iVar8;
@@ -148,14 +148,14 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
     param_2[0xc] = 10;
     iVar8 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0x12);
     param_2[0xd] = iVar8;
-    iVar8 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x128);
+    iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x128);
     param_2[0xe] = iVar8;
-    iVar8 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x16b);
+    iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x16b);
     param_2[0xf] = iVar8;
     if (iVar8 == 1) {
       iVar8 = 0x16c;
 code_r0x104d295c:
-      iVar8 = setting_get(*(int *)(param_1 + 0x14),iVar8 + iVar10);
+      iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar8 + iVar10);
       param_2[0x10] = iVar8;
     }
     else {
@@ -186,19 +186,19 @@ code_r0x104d295c:
     }
     param_2[0x11] = uVar6;
     if (uVar4 == 0) {
-      uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x12d);
+      uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x12d);
       uStack_128 = read_byte_from_rodata_table(uVar2,uVar12);
-      uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x12e);
+      uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x12e);
     }
     else if (uVar3 == 0) {
-      uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x133);
+      uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x133);
       uStack_128 = read_byte_from_rodata_table(uVar2,uVar12);
-      uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x134);
+      uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x134);
     }
     else {
-      uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x130);
+      uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x130);
       uStack_128 = read_byte_from_rodata_table(uVar2,uVar12);
-      uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x131);
+      uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x131);
     }
     uVar12 = read_byte_from_rodata_table(uVar2,uVar12);
     iVar5 = lookup_two_byte_table_entry_1045a690(uVar2,uStack_128,uVar4,uVar3);
@@ -212,10 +212,10 @@ code_r0x104d295c:
     puVar1 = DAT_105b9d04/*ROM*/;
     do {
       if (*(int *)((char*)puVar1 + 0xb4) == iVar5) {
-        iVar5 = setting_get(*(int *)(param_1 + 0x14),
+        iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),
                              *(int *)(DAT_105b9dbc/*ROM*/ + iVar11 * 0xc) + iVar10);
         param_2[0x15] = iVar5;
-        iVar5 = setting_get(*(int *)(param_1 + 0x14),
+        iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),
                              *(int *)(DAT_105b9dc0/*ROM*/ + iVar11 * 0xc) + iVar10);
         param_2[0x16] = iVar5;
         break;
@@ -228,35 +228,35 @@ code_r0x104d295c:
     uVar6 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0x1b);
     iVar5 = map_mode_code_to_index_1045b5a6(uVar12,uVar6 & 0xff);
     param_2[0x17] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x162);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x162);
     param_2[0x18] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x163);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x163);
     param_2[0x19] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x164);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x164);
     param_2[0x1a] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x160);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x160);
     param_2[0x1b] = iVar5;
     if (iVar5 == 0) {
-      iStack_e4 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x168);
-      iStack_e8 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x169);
+      iStack_e4 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x168);
+      iStack_e8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x169);
       iVar5 = 0x16a;
     }
     else {
-      iStack_e4 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x165);
-      iStack_e8 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x166);
+      iStack_e4 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x165);
+      iStack_e8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x166);
       iVar5 = 0x167;
     }
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar5 + iVar10);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar5 + iVar10);
     param_2[0x1c] = iStack_e4;
     param_2[0x1d] = iStack_e8;
     param_2[0x1e] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0xc2);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xc2);
     param_2[0x1f] = iVar5;
     param_2[0x20] = uVar3;
     param_2[0x21] = uVar4;
     iVar5 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 5);
     param_2[0x22] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0xab);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xab);
     param_2[0x23] = iVar5;
     param_2[0x24] = uVar7;
     iVar5 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 1);
@@ -285,13 +285,13 @@ code_r0x104d295c:
     param_2[0x30] = iVar5;
     iVar5 = map_mode_index_to_code_1045b524(uVar2,uVar7);
     param_2[0x31] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0xb0);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb0);
     param_2[0x32] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0xbb);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xbb);
     param_2[0x33] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0xc3);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xc3);
     param_2[0x34] = iVar5;
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),iVar10 + 0x138);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar10 + 0x138);
     if (iVar5 == 0xd) {
       iVar5 = 0x156;
     }
@@ -313,7 +313,7 @@ code_r0x104d295c:
   if (uVar3 != 0) {
     iVar8 = 3;
   }
-  uVar12 = setting_get(*(int *)(param_1 + 0x14),iVar8);
+  uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar8);
   uVar12 = map_index_to_code_value(uVar2,uVar12);
   iVar8 = lookup_exposure_compensation_table(uVar2,uVar3,uVar12);
   param_2[2] = iVar8;
@@ -365,14 +365,14 @@ code_r0x104d295c:
   param_2[0xc] = 10;
   iVar8 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0x12);
   param_2[0xd] = iVar8;
-  iVar8 = setting_get(*(int *)(param_1 + 0x14),0);
+  iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0);
   param_2[0xe] = iVar8;
-  iVar8 = setting_get(*(int *)(param_1 + 0x14),0x5b);
+  iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x5b);
   param_2[0xf] = iVar8;
   if (iVar8 == 1) {
     iVar8 = 0x5c;
 LAB_104d3012:
-    iVar8 = setting_get(*(int *)(param_1 + 0x14),iVar8);
+    iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar8);
     param_2[0x10] = iVar8;
   }
   else {
@@ -410,19 +410,19 @@ LAB_104d307c:
   }
   param_2[0x11] = uVar6;
   if (uVar4 == 0) {
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),5);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),5);
     uStack_12c = read_byte_from_rodata_table(uVar2,uVar12);
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),6);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),6);
   }
   else if (uVar3 == 0) {
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),0xb);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb);
     uStack_12c = read_byte_from_rodata_table(uVar2,uVar12);
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),0xc);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xc);
   }
   else {
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),8);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),8);
     uStack_12c = read_byte_from_rodata_table(uVar2,uVar12);
-    uVar12 = setting_get(*(int *)(param_1 + 0x14),9);
+    uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),9);
   }
   uVar12 = read_byte_from_rodata_table(uVar2,uVar12);
   iVar5 = lookup_two_byte_table_entry_1045a690(uVar2,uStack_12c,uVar4,uVar3);
@@ -435,9 +435,9 @@ LAB_104d307c:
   iVar10 = 0;
   do {
     if (*(int *)(DAT_105b9d04/*ROM*/ + iVar10) == iVar8) {
-      iVar8 = setting_get(*(int *)(param_1 + 0x14),*(int *)(DAT_105b9d08/*ROM*/ + iVar5 * 0xc));
+      iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),*(int *)(DAT_105b9d08/*ROM*/ + iVar5 * 0xc));
       param_2[0x15] = iVar8;
-      iVar5 = setting_get(*(int *)(param_1 + 0x14),*(int *)(DAT_105b9d0c/*ROM*/ + iVar5 * 0xc));
+      iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),*(int *)(DAT_105b9d0c/*ROM*/ + iVar5 * 0xc));
       param_2[0x16] = iVar5;
       break;
     }
@@ -448,35 +448,35 @@ LAB_104d307c:
   uVar6 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0x1b);
   iVar5 = map_mode_code_to_index_1045b5a6(uVar12,uVar6 & 0xff);
   param_2[0x17] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0x52);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x52);
   param_2[0x18] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0x53);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x53);
   param_2[0x19] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0x54);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x54);
   param_2[0x1a] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0x50);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x50);
   param_2[0x1b] = iVar5;
   if (iVar5 == 0) {
-    iStack_110 = setting_get(*(int *)(param_1 + 0x14),0x58);
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0x59);
+    iStack_110 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x58);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x59);
     iVar8 = 0x5a;
   }
   else {
-    iStack_110 = setting_get(*(int *)(param_1 + 0x14),0x55);
-    iVar5 = setting_get(*(int *)(param_1 + 0x14),0x56);
+    iStack_110 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x55);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x56);
     iVar8 = 0x57;
   }
-  iVar8 = setting_get(*(int *)(param_1 + 0x14),iVar8);
+  iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar8);
   param_2[0x1c] = iStack_110;
   param_2[0x1d] = iVar5;
   param_2[0x1e] = iVar8;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0xc2);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xc2);
   param_2[0x1f] = iVar5;
   param_2[0x20] = uVar3;
   param_2[0x21] = uVar4;
   iVar5 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 5);
   param_2[0x22] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0xab);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xab);
   param_2[0x23] = iVar5;
   param_2[0x24] = uVar7;
   iVar5 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 1);
@@ -505,13 +505,13 @@ LAB_104d307c:
   param_2[0x30] = iVar5;
   iVar5 = map_mode_index_to_code_1045b524(uVar2,uVar7);
   param_2[0x31] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0xb0);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb0);
   param_2[0x32] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0xbb);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xbb);
   param_2[0x33] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0xc3);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xc3);
   param_2[0x34] = iVar5;
-  iVar5 = setting_get(*(int *)(param_1 + 0x14),0x10);
+  iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x10);
   if (iVar5 == 0xd) {
     iVar8 = *(int *)(param_1 + 0x14);
     iVar5 = 0x2e;
@@ -525,7 +525,7 @@ LAB_104d307c:
     iVar5 = 0x2b;
   }
 LAB_104d3406:
-  uVar12 = setting_get(iVar8,iVar5);
+  uVar12 = setting_get((CameraSettingsStore *)(uintptr_t)(iVar8),iVar5);
   iVar5 = read_two_byte_table_entry(uVar2,uVar12);
   param_2[0x35] = iVar5;
   cpucom_strobe_info_delete((CpucomStrobeInfo *)(uintptr_t)(acStack_30), 2);

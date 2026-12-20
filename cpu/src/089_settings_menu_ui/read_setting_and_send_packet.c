@@ -28,16 +28,16 @@ void read_setting_and_send_packet(int param_1)
   int iVar4;
   uint8_t auStack_10 [8];
   
-  iVar1 = setting_get(*(int *)(param_1 + 8),0x96);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0x96);
   if (iVar1 == 1) {
-    uVar2 = setting_get(*(int *)(param_1 + 8),0xa6);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0xa6);
     iVar1 = 0xa8;
   }
   else {
-    uVar2 = setting_get(*(int *)(param_1 + 8),0xa5);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0xa5);
     iVar1 = 0xa7;
   }
-  iVar1 = setting_get(*(int *)(param_1 + 8),iVar1);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),iVar1);
   iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
 
   rtc_clock_get_home_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(param_1 + 0x2a), uVar2, iVar1 != 0);

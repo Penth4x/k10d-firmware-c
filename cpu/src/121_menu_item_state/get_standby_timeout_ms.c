@@ -22,11 +22,11 @@ uint32_t get_standby_timeout_ms(int param_1)
   bool bVar2;
   uint32_t uVar1;
   
-  bVar2 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar2) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
-  uVar1 = setting_get(*(int *)(param_1 + 0xc),0x9b);
+  uVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x9b);
   switch(uVar1) {
   case 0:
     uVar1 = 60000;

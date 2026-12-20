@@ -116,6 +116,6 @@ uint32_t get_setting_by_index_and_mode(int param_1,uint param_2)
       break;
     }
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar3);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar3);
   return uVar2;
 }

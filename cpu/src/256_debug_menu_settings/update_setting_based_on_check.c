@@ -23,15 +23,15 @@ void update_setting_based_on_check(int param_1,uint32_t param_2)
   
   uVar1 = check_object_property_43(param_1);
   if (uVar1 == 0) {
-    setting_set(*(int *)(param_1 + 0xc),1,param_2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),1,param_2);
   }
   else {
     uVar1 = check_object_property_43(param_1);
     if (uVar1 != 0) {
-      setting_set(*(int *)(param_1 + 0xc),0x129,param_2);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x129,param_2);
     }
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),0xc1);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xc1);
   process_event_with_timeout(*(uint32_t *)(param_1 + 0x20),param_2,uVar2);
   return;
 }

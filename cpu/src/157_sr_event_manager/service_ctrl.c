@@ -501,7 +501,7 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   /* Refresh working copy & update +0x3c display/mode mgr */
   settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
   working_copy = settings_root->working_copy;
-  settings_refresh_working_copy(working_copy);
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(working_copy));
   call_helper_with_two_offsets_104b9984((int)(uintptr_t)self->display_mode_mgr, working_copy);
   guarded_call_with_lock_104ba4c0((uint32_t)(uintptr_t)self->display_mode_mgr, 0, 1);
 }

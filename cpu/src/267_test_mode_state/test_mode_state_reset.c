@@ -53,9 +53,9 @@ void test_mode_state_reset(void *param_1)
   cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xb0));
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xa4));
   iVar1 = camera_settings_mgr_get_instance();
-  settings_refresh_working_copy(*(void **)(iVar1 + 8));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(iVar1 + 8)));
   iVar1 = camera_settings_mgr_get_instance();
-  camera_settings_store_copy_working_copy(*(uint32_t *)(iVar1 + 8),(int)param_1 + 0x164);
+  camera_settings_store_copy_working_copy((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(iVar1 + 8)),(int)param_1 + 0x164);
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), (char *)((int)param_1 + 0x4a8));
   cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar5),(char *)((int)param_1 + 0x4b0));

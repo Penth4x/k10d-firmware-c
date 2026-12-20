@@ -22,11 +22,11 @@ uint32_t get_setting_0x99_as_bool(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  bVar3 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar3) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
-  iVar1 = setting_get(*(int *)(param_1 + 0xc),0x99);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x99);
   uVar2 = 2;
   if (iVar1 != 2) {
     uVar2 = 1;

@@ -19,10 +19,10 @@ void clear_settings_if_flag_set(uint32_t param_1,int param_2,int param_3)
 {
   int iVar1;
   
-  iVar1 = setting_get(param_2,0x60);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_2),0x60);
   if (iVar1 != 0) {
-    setting_set(param_2,*(uint32_t *)(param_3 * 4 + 0x105b9074/*ROM*/),0);
-    setting_set(param_2,*(uint32_t *)(param_3 * 4 + 0x105b9084/*ROM*/),0);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_2),*(uint32_t *)(param_3 * 4 + 0x105b9074/*ROM*/),0);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_2),*(uint32_t *)(param_3 * 4 + 0x105b9084/*ROM*/),0);
   }
   return;
 }

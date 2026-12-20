@@ -10,6 +10,6 @@
 void read_setting_at_offset_0xcc(int param_1)
 
 {
-  setting_get(*(int *)(param_1 + 0xc),0xcc);
+  setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xcc);
   return;
 }

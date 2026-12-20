@@ -41,7 +41,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   puVar13 = (uint8_t *)auStack_44;
   
   puVar13_w = (uint32_t *)auStack_44;
-  settings_refresh_working_copy(*(void **)(param_1 + 0x7c));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0x7c)));
   uVar5 = check_object_property_43(*(int *)(param_1 + 0x5c));
   if (uVar5 == 0) {
     iVar9 = 0x51;
@@ -49,29 +49,29 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   else {
     iVar9 = 0x161;
   }
-  iVar9 = setting_get(*(int *)(param_1 + 0x7c),iVar9);
+  iVar9 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),iVar9);
   if (uVar5 == 0) {
     iVar10 = 0x52;
   }
   else {
     iVar10 = 0x162;
   }
-  iVar10 = setting_get(*(int *)(param_1 + 0x7c),iVar10);
+  iVar10 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),iVar10);
   if (uVar5 == 0) {
     iVar11 = 0x53;
   }
   else {
     iVar11 = 0x163;
   }
-  iVar11 = setting_get(*(int *)(param_1 + 0x7c),iVar11);
-  uVar6 = setting_get(*(int *)(param_1 + 0x7c),0xc2);
+  iVar11 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),iVar11);
+  uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0xc2);
   if (uVar5 == 0) {
     iVar12 = 0x5b;
   }
   else {
     iVar12 = 0x16b;
   }
-  iVar7 = setting_get(*(int *)(param_1 + 0x7c),iVar12);
+  iVar7 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),iVar12);
   iVar8 = call_two_helpers_in_sequence_104f1b02(*(uint32_t *)(param_1 + 0x5c));
   iVar12 = 0;
   if (iVar8 != 10) {
@@ -81,7 +81,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
   if (iVar7 != 0) {
     iVar9 = 2;
   }
-  iVar7 = setting_get(*(int *)(param_1 + 0x7c),0x54);
+  iVar7 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0x54);
   puVar13[3] = (char)iVar10;
   puVar13[7] = (char)uVar6;
   puVar13[0xb] = (char)iVar12;

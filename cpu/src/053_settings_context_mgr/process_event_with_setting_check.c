@@ -23,7 +23,7 @@ void process_event_with_setting_check(cls_10594c54 *param_1,int param_2)
       if (param_1->field_0x8 == _DAT_105bb5b0/*ROM*/) {
         return;
       }
-      iVar1 = setting_get(param_1->field_0x68,0x97);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x68),0x97);
       if (iVar1 == 0) {
         set_flag_and_store_byte_103b8a8e((uint32_t)(param_1),0x8c);
       }

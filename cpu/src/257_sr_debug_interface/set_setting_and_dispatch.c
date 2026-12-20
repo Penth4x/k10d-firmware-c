@@ -26,7 +26,7 @@ uint32_t set_setting_and_dispatch(int param_1,int param_2)
     uVar1 = 0;
   }
   else {
-    setting_set(*(int *)(param_1 + 0xc),0xa0,param_2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xa0,param_2);
     uVar1 = 0;
     iVar2 = cpucom_channel_mgr_get_instance();
     if (param_2 == 0) {

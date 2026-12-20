@@ -40,6 +40,6 @@ void set_setting_by_mode_and_index(int param_1,uint32_t param_2,int param_3)
       }
     }
   }
-  setting_set(*(int *)(param_1 + 0xc),uVar2,param_2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),uVar2,param_2);
   return;
 }

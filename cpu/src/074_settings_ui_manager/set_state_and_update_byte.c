@@ -20,7 +20,7 @@ cls_10596278 * set_state_and_update_byte(cls_10596278 *param_1,int param_2)
   pcVar2 = param_1;
   if (param_2 == 0x11) {
     if (param_1->field_0x18 == 0x1a8000f) {
-      camera_settings_store_reset_defaults_bank((void *)(param_1->field_0x8),(uint32_t)(0));
+      camera_settings_store_reset_defaults_bank((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)),(uint32_t)(0));
       param_1->field_0x22 = 0x50;
       pcVar2 = (cls_10596278 *)0x0;
     }

@@ -29,7 +29,7 @@ cls_10595f9c * update_mode_state_and_timeout(cls_10595f9c *param_1,int param_2)
   param_1->field_0x14 = param_2;
   pcVar2 = param_1;
   if ((param_1->field_0x18 == 0x18b000d) && ((param_2 == 0xd || (param_2 == 0xe)))) {
-    setting_set(param_1->field_0x8,0x90,(uint)bRam10595f99);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x90,(uint)bRam10595f99);
     pcVar2 = (cls_10595f9c *)get_or_init_sram_object_103d0b28();
   }
   if ((param_1->field_0x14 == 0xc) || (param_1->field_0x14 == 0x11)) {

@@ -39,7 +39,7 @@ cls_1059630c * dispatch_mode_change_action(cls_1059630c *param_1,int param_2)
       pcVar2 = (cls_1059630c *)get_or_init_ram_object_103b95ee();
     }
     else {
-      setting_set(param_1->field_0x8,0xb0,(uint)bRam10596309);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0,(uint)bRam10596309);
       pcVar2 = (cls_1059630c *)get_or_init_sram_object_103c0f94();
     }
   }
@@ -48,7 +48,7 @@ cls_1059630c * dispatch_mode_change_action(cls_1059630c *param_1,int param_2)
       pcVar2 = (cls_1059630c *)get_or_init_singleton_object_103c8200();
     }
     else {
-      setting_set(param_1->field_0x8,0xb0,(uint)bRam10596309);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0,(uint)bRam10596309);
       pcVar2 = (cls_1059630c *)get_or_init_sram_object_103c0f94();
     }
   }

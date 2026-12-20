@@ -42,7 +42,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
       return;
     }
   }
-  settings_refresh_working_copy((char*)(param_1) ->field_0x68);
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x68));
   *(uint16_t *)&param_1->field_0x5c = 0;
   if (param_1->field_0x60 == 1) {
     *(ushort *)&param_1->field_0x5c = *(ushort *)&param_1->field_0x5c | 2;
@@ -52,7 +52,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
   }
   iVar2 = param_1->field_0x8;
   if (iVar2 == (int)_DAT_105bb5a4/*ROM*/) {
-    iVar2 = first_run_flag_a_done(param_1->field_0x68);
+    iVar2 = first_run_flag_a_done((CameraSettingsStore *)(uintptr_t)(param_1->field_0x68));
     if (iVar2 == 0) {
       iVar2 = get_language_select_screen();
       param_1->field_0x50 = iVar2;
@@ -64,7 +64,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
                  *(uint16_t *)&param_1->field_0x5c);
     }
     else {
-      iVar2 = first_run_flag_b_done(param_1->field_0x68);
+      iVar2 = first_run_flag_b_done((CameraSettingsStore *)(uintptr_t)(param_1->field_0x68));
       if (iVar2 == 0) {
         iVar2 = get_or_init_second_first_run_screen();
         param_1->field_0x50 = iVar2;

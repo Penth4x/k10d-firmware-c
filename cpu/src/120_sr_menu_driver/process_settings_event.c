@@ -31,10 +31,10 @@ uint32_t process_settings_event(int param_1,int *param_2)
   uint32_t uVar3;
   cls_105a6cfc acStack_54 [19];
   
-  bVar2 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   uVar3 = 0;
   if (bVar2) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
   cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_54));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),acStack_54);

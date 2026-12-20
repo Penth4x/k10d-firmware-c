@@ -151,8 +151,8 @@ cls_10597d1c * dispatch_mode_change_event_103f8d26(cls_10597d1c *param_1,int par
       param_1 = (cls_10597d1c *)get_or_init_singleton_object_103f21a6();
     }
     else if (param_2 == 0x11) {
-      setting_set(param_1->field_0x8,0xa6,(uint)(byte)param_1->field_0x22);
-      setting_set(param_1->field_0x8,0xa8,(uint)(byte)param_1->field_0x24);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa6,(uint)(byte)param_1->field_0x22);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa8,(uint)(byte)param_1->field_0x24);
       register_nine_menu_items_103fa390(param_1);
       param_1 = (cls_10597d1c *)get_or_init_singleton_object_103f21a6();
     }

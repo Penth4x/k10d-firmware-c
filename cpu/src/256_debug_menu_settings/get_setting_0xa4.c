@@ -19,6 +19,6 @@ uint32_t get_setting_0xa4(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = setting_get(*(int *)(param_1 + 0xc),0xa4);
+  uVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xa4);
   return uVar1;
 }

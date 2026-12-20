@@ -79,19 +79,19 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
       if (iVar2 == 0) {
         pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
         iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-        first_run_set_flag_a((int)(pvVar10),(int)(iVar2 != 0));
+        first_run_set_flag_a((CameraSettingsStore *)(uintptr_t)((int)(pvVar10)),(int)(iVar2 != 0));
         return 0;
       }
       if (iVar2 == 1) {
         pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
         iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-        camera_settings_store_set_init_magic_08((int)(pvVar10),(int)(iVar2 != 0));
+        camera_settings_store_set_init_magic_08((CameraSettingsStore *)(uintptr_t)((int)(pvVar10)),(int)(iVar2 != 0));
         return 0;
       }
       if (iVar2 == 2) {
         pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
         iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-        first_run_set_flag_b((int)(pvVar10),(int)(iVar2 != 0));
+        first_run_set_flag_b((CameraSettingsStore *)(uintptr_t)((int)(pvVar10)),(int)(iVar2 != 0));
         return 0;
       }
       if (iVar2 != 3) {
@@ -99,41 +99,41 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
       }
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
       iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-      camera_settings_store_set_init_magic_14((int)(pvVar10),(int)(iVar2 != 0));
+      camera_settings_store_set_init_magic_14((CameraSettingsStore *)(uintptr_t)((int)(pvVar10)),(int)(iVar2 != 0));
       return 0;
     }
     break;
   case 2:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-    bVar14 = camera_settings_store_is_dirty((void *)(param_1->field_0x8));
+    bVar14 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
     if (bVar14) {
-      settings_refresh_working_copy((void *)(param_1->field_0x8));
+      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
     }
     iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 0);
     uVar9 = 0;
     if (iVar2 == 0) {
-      iVar2 = first_run_flag_a_done((int)param_1->field_0x8);
+      iVar2 = first_run_flag_a_done((CameraSettingsStore *)(uintptr_t)((int)param_1->field_0x8));
       uVar12 = 1;
       if (iVar2 == 0) {
         uVar12 = 0;
       }
     }
     else if (iVar2 == 1) {
-      iVar2 = camera_settings_store_is_init_magic_08((int)param_1->field_0x8);
+      iVar2 = camera_settings_store_is_init_magic_08((CameraSettingsStore *)(uintptr_t)((int)param_1->field_0x8));
       uVar12 = 1;
       if (iVar2 == 0) {
         uVar12 = 0;
       }
     }
     else if (iVar2 == 2) {
-      iVar2 = first_run_flag_b_done((int)param_1->field_0x8);
+      iVar2 = first_run_flag_b_done((CameraSettingsStore *)(uintptr_t)((int)param_1->field_0x8));
       uVar12 = 1;
       if (iVar2 == 0) {
         uVar12 = 0;
       }
     }
     else if (iVar2 == 3) {
-      iVar2 = camera_settings_store_is_init_magic_14((int)param_1->field_0x8);
+      iVar2 = camera_settings_store_is_init_magic_14((CameraSettingsStore *)(uintptr_t)((int)param_1->field_0x8));
       uVar12 = 1;
       if (iVar2 == 0) {
         uVar12 = 0;
@@ -150,17 +150,17 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
     if (bVar14) {
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
       iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 0);
-      camera_settings_store_set_init_magic_08((int)(pvVar10),(int)(iVar2 != 0));
+      camera_settings_store_set_init_magic_08((CameraSettingsStore *)(uintptr_t)((int)(pvVar10)),(int)(iVar2 != 0));
       return 0;
     }
     break;
   case 4:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-    bVar14 = camera_settings_store_is_dirty((void *)(param_1->field_0x8));
+    bVar14 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
     if (bVar14) {
-      settings_refresh_working_copy((void *)(param_1->field_0x8));
+      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
     }
-    iVar2 = camera_settings_store_is_init_magic_08((int)param_1->field_0x8);
+    iVar2 = camera_settings_store_is_init_magic_08((CameraSettingsStore *)(uintptr_t)((int)param_1->field_0x8));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), (uint)(iVar2 != 0), 0);
     return 0;
   case 5:
@@ -233,21 +233,21 @@ LAB_104d0da6:
     if (bVar14) {
       iVar2 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 0);
       if (iVar2 == 0) {
-        camera_settings_store_reset_defaults_all((void *)(param_1->field_0x8));
+        camera_settings_store_reset_defaults_all((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
         return 0;
       }
       if (iVar2 != 1) {
         if (iVar2 == 2) {
           pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
           uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-          camera_settings_store_reset_defaults_user_mode(pvVar10,uVar12);
+          camera_settings_store_reset_defaults_user_mode((CameraSettingsStore *)(uintptr_t)(pvVar10),uVar12);
           return 0;
         }
         return 0x83;
       }
       pvVar10 = (void *)((uintptr_t)(param_1->field_0x8));
       uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)((int)param_3), 1);
-      camera_settings_store_reset_defaults_bank(pvVar10,uVar12);
+      camera_settings_store_reset_defaults_bank((CameraSettingsStore *)(uintptr_t)(pvVar10),uVar12);
       return 0;
     }
     break;
@@ -293,7 +293,7 @@ LAB_104d0eca:
         *(char *)(iVar11 + iVar16) = (char)uVar12;
         iVar16 = iVar16 + 1;
       }
-      camera_settings_store_copy_bank_bytes_a((int)param_1->field_0x8,iVar11,pvVar10,0);
+      camera_settings_store_copy_bank_bytes_a((CameraSettingsStore *)(uintptr_t)((int)param_1->field_0x8),iVar11,pvVar10,0);
       heap_free_2((cls_105c0074 *)iVar11);
       return 0;
     }
@@ -304,15 +304,15 @@ LAB_104d0eca:
     frame_.iStack_3c = 7;
     iVar2 = 0xb0;
     do {
-      uVar12 = camera_settings_store_get_setting_by_bank(param_1->field_0x8,iVar2,0);
+      uVar12 = camera_settings_store_get_setting_by_bank((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),iVar2,0);
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), uVar12, iVar16);
-      uVar12 = camera_settings_store_get_setting_by_bank(param_1->field_0x8,iVar2 + 1,0);
+      uVar12 = camera_settings_store_get_setting_by_bank((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),iVar2 + 1,0);
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), uVar12, iVar16 + 1);
-      uVar12 = camera_settings_store_get_setting_by_bank(param_1->field_0x8,iVar2 + 2,0);
+      uVar12 = camera_settings_store_get_setting_by_bank((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),iVar2 + 2,0);
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), uVar12, iVar16 + 2);
-      uVar12 = camera_settings_store_get_setting_by_bank(param_1->field_0x8,iVar2 + 3,0);
+      uVar12 = camera_settings_store_get_setting_by_bank((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),iVar2 + 3,0);
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), uVar12, iVar16 + 3);
-      uVar12 = camera_settings_store_get_setting_by_bank(param_1->field_0x8,iVar2 + 4,0);
+      uVar12 = camera_settings_store_get_setting_by_bank((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),iVar2 + 4,0);
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), uVar12, iVar16 + 4);
       iVar16 = iVar16 + 5;
       iVar2 = iVar2 + 5;

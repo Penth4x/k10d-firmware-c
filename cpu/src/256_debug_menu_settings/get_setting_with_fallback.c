@@ -31,6 +31,6 @@ uint32_t get_setting_with_fallback(int param_1)
       iVar3 = 0x162;
     }
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar3);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar3);
   return uVar2;
 }

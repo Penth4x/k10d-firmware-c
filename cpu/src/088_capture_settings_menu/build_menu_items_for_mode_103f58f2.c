@@ -36,8 +36,8 @@ void build_menu_items_for_mode_103f58f2(cls_10597c80 *param_1,int param_2)
   } frame_;
   if (param_2 == 0x18d000c) {
     param_1->field_0x18 = 0x18d000c;
-    setting_set(param_1->field_0x8,0x96,0);
-    uVar2 = setting_get(param_1->field_0x8,0xa7);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x96,0);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa7);
     param_1->field_0x24 = (char)uVar2;
     update_object_fields_and_dispatch(param_1,param_1->field_0x22);
     iVar3 = menu_item_register((int)param_1->field_0x0,0x18d00a6);
@@ -86,8 +86,8 @@ void build_menu_items_for_mode_103f58f2(cls_10597c80 *param_1,int param_2)
   else {
     param_1->field_0x18 = param_2;
     if (param_2 == 0x18d000d) {
-      setting_set(param_1->field_0x8,0x96,1);
-      uVar2 = setting_get(param_1->field_0x8,0xa8);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x96,1);
+      uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa8);
       param_1->field_0x24 = (char)uVar2;
       update_object_fields_and_dispatch(param_1,param_1->field_0x23);
       iVar3 = menu_item_register((int)param_1->field_0x0,0x18d00a8);
@@ -148,7 +148,7 @@ void build_menu_items_for_mode_103f58f2(cls_10597c80 *param_1,int param_2)
       (((vtbl_entry*)(iVar3))[2].fn)(sVar1 + iVar4,uVar2);
       free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
-      uVar2 = setting_get(param_1->field_0x8,0xa8);
+      uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa8);
       param_1->field_0x24 = (char)uVar2;
       update_object_fields_and_dispatch(param_1,param_1->field_0x23);
     }
@@ -181,7 +181,7 @@ void build_menu_items_for_mode_103f58f2(cls_10597c80 *param_1,int param_2)
       (((vtbl_entry*)(iVar3))[2].fn)(sVar1 + iVar4,uVar2);
       free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
       (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
-      uVar2 = setting_get(param_1->field_0x8,0xa7);
+      uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa7);
       param_1->field_0x24 = (char)uVar2;
       update_object_fields_and_dispatch(param_1,param_1->field_0x22);
     }

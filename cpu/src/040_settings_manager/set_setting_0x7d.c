@@ -10,6 +10,6 @@
 void set_setting_0x7d(int *param_1,uint32_t param_2)
 
 {
-  setting_set(*param_1,0x7d,param_2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*param_1),0x7d,param_2);
   return;
 }

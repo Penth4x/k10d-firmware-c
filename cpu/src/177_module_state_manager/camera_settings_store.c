@@ -21,19 +21,19 @@
  *   initialize field 0x10. It returns 1 on success. The specific subsystem is not
  *   identifiable from the provided callees.
  * @end */
-uint32_t camera_settings_store_init(void *param_1)
+uint32_t camera_settings_store_init(CameraSettingsStore *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
   iVar1 = nv_settings_subsystem_get_instance();
-  uVar2 = (uint32_t)nv_settings_mgr_get_block0(*(void **)(iVar1 + 4));
-  *(uint32_t *)((int)param_1 + 8) = uVar2;
+  uVar2 = (uint32_t)nv_settings_mgr_get_block0(*(NvSettingsMgr **)(iVar1 + 4));
+  self->nv_block0 = uVar2;
   uVar2 = (uint32_t)get_sram_address_0x8001dedc();
-  *(uint32_t *)((int)param_1 + 0xc) = uVar2;
-  uVar2 = (uint32_t)return_static_data_pointer(*(uint32_t *)((int)param_1 + 8));
-  *(uint32_t *)((int)param_1 + 0x10) = uVar2;
+  self->master_buf = (void *)(uintptr_t)uVar2;
+  uVar2 = (uint32_t)return_static_data_pointer(self->nv_block0);
+  self->defaults_buf = (void *)(uintptr_t)uVar2;
   return 1;
 }
 
@@ -41,11 +41,11 @@ uint32_t camera_settings_store_init(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t camera_settings_store_start(void *param_1,uint32_t param_2)
+uint32_t camera_settings_store_start(CameraSettingsStore *self, uint32_t is_non_pentax)
 
 {
-  *(uint32_t *)((int)param_1 + 4) = param_2;
-  settings_refresh_working_copy(param_1);
+  self->is_non_pentax = is_non_pentax;
+  settings_refresh_working_copy(self);
   return 1;
 }
 
@@ -71,19 +71,19 @@ uint32_t camera_settings_store_stop(uint32_t param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x358) when NULL; stores vtable 0x105ab904; returns param_1
  * @end */
-uint32_t * camera_settings_store_new(uint32_t *param_1)
+CameraSettingsStore *camera_settings_store_new(CameraSettingsStore *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x358), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    *param_1 = 0x105ab904/*ROM*/;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
+  if ((self != (CameraSettingsStore *)0x0) ||
+     (self = (CameraSettingsStore *)heap_alloc((void *)sizeof(CameraSettingsStore)), self != (CameraSettingsStore *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    self->vtable = 0x105ab904/*ROM*/;
+    self->is_non_pentax = 0;
+    self->nv_block0 = 0;
+    self->master_buf = (void *)0x0;
+    self->defaults_buf = (void *)0x0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d camera_settings_store_delete @ 0x104847be
@@ -95,14 +95,14 @@ uint32_t * camera_settings_store_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab904 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void camera_settings_store_delete(cls_105ab904 *param_1, uint param_2)
+void camera_settings_store_delete(CameraSettingsStore *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab904 *)0x0) {
-    param_1->field_0x0 = 0x105ab904/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (CameraSettingsStore *)0x0) {
+    self->vtable = 0x105ab904/*ROM*/;
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -120,12 +120,12 @@ void camera_settings_store_delete(cls_105ab904 *param_1, uint param_2)
  *   Returns true if the callee returns a non-zero value. The specific role of
  *   compare_byte_arrays and the object layout are unknown.
  * @end */
-bool camera_settings_store_is_dirty(void *param_1)
+bool camera_settings_store_is_dirty(CameraSettingsStore *self)
 
 {
   int iVar1;
   
-  iVar1 = compare_byte_arrays((char *)((int)param_1 + 0x14),*(void **)((int)param_1 + 0xc),0x344);
+  iVar1 = compare_byte_arrays((char *)self->working_copy, self->master_buf, 0x344);
   return iVar1 != 0;
 }
 
@@ -138,23 +138,21 @@ bool camera_settings_store_is_dirty(void *param_1)
  * summary:
  *   VERIFIED: decomp
  * @end */
-void settings_refresh_working_copy(void *settings_ctx)
+void settings_refresh_working_copy(CameraSettingsStore *self)
 
 {
-  int src_block;
+  uint8_t *src_block;
   int idx;
   int remaining;
 
-  /* master settings block pointer lives at settings_ctx+0xc */
-  src_block = *(int *)((int)settings_ctx + 0xc);
+  src_block = (uint8_t *)self->master_buf;
   remaining = 0x344;
   do {
     idx = remaining + -1;
-    /* dest = settings_ctx + remaining + 0x13  (== (settings_ctx+0x14) + idx) */
-    *(uint8_t *)((int)settings_ctx + remaining + 0x13) = *(uint8_t *)(idx + src_block);
+    self->working_copy[idx] = src_block[idx];
     remaining = idx;
   } while (idx != 0);
-  camera_settings_store_apply_brand_overrides(settings_ctx);
+  camera_settings_store_apply_brand_overrides(self);
   return;
 }
 
@@ -170,19 +168,18 @@ void settings_refresh_working_copy(void *settings_ctx)
  *   master copy (offset 0xc). The caller settings_refresh_working_copy suggests this is
  *   part of a settings update workflow.
  * @end */
-void camera_settings_store_apply_brand_overrides(cls_105ab904 *obj)
+void camera_settings_store_apply_brand_overrides(CameraSettingsStore *self)
 
 {
-  uint32_t *words = (uint32_t *)obj;
-
-  if (words[1] == 1) {
-    int working_copy_addr = (int)obj + 0x14;
+  if (self->is_non_pentax == 1) {
+    int working_copy_addr = (int)(uintptr_t)self->working_copy;
+    int master_addr = (int)(uintptr_t)self->master_buf;
     field_setter(working_copy_addr, 0x54, 1);
-    field_setter(words[3], 0x54, 1);
+    field_setter(master_addr, 0x54, 1);
     field_setter(working_copy_addr, 0x164, 1);
-    field_setter(words[3], 0x164, 1);
+    field_setter(master_addr, 0x164, 1);
     field_setter(working_copy_addr, 0xb0, 1);
-    field_setter(words[3], 0xb0, 1);
+    field_setter(master_addr, 0xb0, 1);
   }
   return;
 }
@@ -191,12 +188,12 @@ void camera_settings_store_apply_brand_overrides(cls_105ab904 *obj)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t camera_settings_store_is_block_valid(int param_1)
+uint32_t camera_settings_store_is_block_valid(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = settings_block_valid((int *)(param_1 + 0x14));
+  uVar1 = settings_block_valid((int *)self->working_copy);
   return uVar1;
 }
 
@@ -210,10 +207,10 @@ uint32_t camera_settings_store_is_block_valid(int param_1)
  *   passes the result to a function located at 0x104282d0. No other operations or side
  *   effects are visible in the pseudocode. The role of the callee at 0x104282d0 is unknown.
  * @end */
-void camera_settings_store_is_header_valid(int param_1)
+void camera_settings_store_is_header_valid(CameraSettingsStore *self)
 
 {
-  FUN_104282d0((int *)(param_1 + 0x14));
+  FUN_104282d0((int *)self->working_copy);
   return;
 }
 
@@ -227,10 +224,10 @@ void camera_settings_store_is_header_valid(int param_1)
  *   located at that address. It acts as a simple trampoline or indirect call wrapper. No
  *   other operations or side effects are visible in the pseudocode.
  * @end */
-void camera_settings_store_is_footer_valid(int param_1)
+void camera_settings_store_is_footer_valid(CameraSettingsStore *self)
 
 {
-  FUN_104282e2((int)(param_1 + 0x14));
+  FUN_104282e2((int)((int)(uintptr_t)self->working_copy));
   return;
 }
 
@@ -246,11 +243,11 @@ void camera_settings_store_is_footer_valid(int param_1)
  *   write_fill_pattern_word_104282a4 is unknown, so the specific subsystem cannot be
  *   determined.
  * @end */
-void camera_settings_store_set_header_magic(int param_1,int param_2)
+void camera_settings_store_set_header_magic(CameraSettingsStore *self,int param_2)
 
 {
-  write_fill_pattern_word_104282a4((uint32_t *)(param_1 + 0x14),param_2);
-  write_fill_pattern_word_104282a4(*(uint32_t **)(param_1 + 0xc),param_2);
+  write_fill_pattern_word_104282a4((uint32_t *)self->working_copy,param_2);
+  write_fill_pattern_word_104282a4((uint32_t *)self->master_buf,param_2);
   return;
 }
 
@@ -264,11 +261,11 @@ void camera_settings_store_set_header_magic(int param_1,int param_2)
  *   write_magic_to_offset_0x340 twice: first with the field at offset 0x14, then with the
  *   field at offset 0xc. No other operations are performed.
  * @end */
-void camera_settings_store_set_footer_magic(int param_1,int param_2)
+void camera_settings_store_set_footer_magic(CameraSettingsStore *self,int param_2)
 
 {
-  write_magic_to_offset_0x340(param_1 + 0x14,param_2);
-  write_magic_to_offset_0x340(*(int *)(param_1 + 0xc),param_2);
+  write_magic_to_offset_0x340((int)(uintptr_t)self->working_copy,param_2);
+  write_magic_to_offset_0x340((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -283,11 +280,11 @@ void camera_settings_store_set_footer_magic(int param_1,int param_2)
  *   offset 0x14, and second with the value stored at offset 0xc and the param_2 argument.
  *   No other operations or side effects are visible.
  * @end */
-void camera_settings_store_set_flash_test_word(int param_1,uint32_t param_2)
+void camera_settings_store_set_flash_test_word(CameraSettingsStore *self,uint32_t param_2)
 
 {
-  write_field_at_offset_four_104282f8(param_1 + 0x14, (uint32_t)param_2);
-  write_field_at_offset_four_104282f8(*(uint32_t *)(param_1 + 0xc),param_2);
+  write_field_at_offset_four_104282f8((int)(uintptr_t)self->working_copy, (uint32_t)param_2);
+  write_field_at_offset_four_104282f8((uint32_t)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -295,11 +292,11 @@ void camera_settings_store_set_flash_test_word(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_set_init_magic_08(int param_1,int param_2)
+void camera_settings_store_set_init_magic_08(CameraSettingsStore *self,int param_2)
 
 {
-  init_magic_set_8(param_1 + 0x14,param_2);
-  init_magic_set_8(*(int *)(param_1 + 0xc),param_2);
+  init_magic_set_8((int)(uintptr_t)self->working_copy,param_2);
+  init_magic_set_8((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -315,11 +312,11 @@ void camera_settings_store_set_init_magic_08(int param_1,int param_2)
  *   param_2 is non-zero, else 0xffffffff. Used by the power-on language screen handler to
  *   mark first-run state.
  * @end */
-void first_run_set_flag_a(int param_1,int param_2)
+void first_run_set_flag_a(CameraSettingsStore *self,int param_2)
 
 {
-  init_magic_set_c(param_1 + 0x14,param_2);
-  init_magic_set_c(*(int *)(param_1 + 0xc),param_2);
+  init_magic_set_c((int)(uintptr_t)self->working_copy,param_2);
+  init_magic_set_c((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -332,11 +329,11 @@ void first_run_set_flag_a(int param_1,int param_2)
  *   VERIFIED: decomp: init_magic_set_10(p+0x14, param_2); callers 0x103fc4e6, 0x103dd22e,
  *   0x104d0870
  * @end */
-void first_run_set_flag_b(int param_1,int param_2)
+void first_run_set_flag_b(CameraSettingsStore *self,int param_2)
 
 {
-  init_magic_set_10(param_1 + 0x14,param_2);
-  init_magic_set_10(*(int *)(param_1 + 0xc),param_2);
+  init_magic_set_10((int)(uintptr_t)self->working_copy,param_2);
+  init_magic_set_10((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -344,11 +341,11 @@ void first_run_set_flag_b(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_set_init_magic_14(int param_1,int param_2)
+void camera_settings_store_set_init_magic_14(CameraSettingsStore *self,int param_2)
 
 {
-  init_magic_set_14(param_1 + 0x14,param_2);
-  init_magic_set_14(*(int *)(param_1 + 0xc),param_2);
+  init_magic_set_14((int)(uintptr_t)self->working_copy,param_2);
+  init_magic_set_14((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -364,11 +361,11 @@ void camera_settings_store_set_init_magic_14(int param_1,int param_2)
  *   The role of write_two_bytes_to_offset_0x18_10428364 is unknown, so the specific data
  *   being written is not determinable.
  * @end */
-void camera_settings_store_set_file_num(int param_1,uint16_t param_2)
+void camera_settings_store_set_file_num(CameraSettingsStore *self,uint16_t param_2)
 
 {
-  write_two_bytes_to_offset_0x18_10428364(param_1 + 0x14,param_2);
-  write_two_bytes_to_offset_0x18_10428364(*(int *)(param_1 + 0xc),param_2);
+  write_two_bytes_to_offset_0x18_10428364((int)(uintptr_t)self->working_copy,param_2);
+  write_two_bytes_to_offset_0x18_10428364((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -385,11 +382,11 @@ void camera_settings_store_set_file_num(int param_1,uint16_t param_2)
  *   small wrapper that forwards the same two arguments to a callee for two related sub-
  *   objects. No other side effects are visible.
  * @end */
-void camera_settings_store_set_slot_field_a(int param_1,uint32_t param_2,int param_3)
+void camera_settings_store_set_slot_field_a(CameraSettingsStore *self,uint32_t param_2,int param_3)
 
 {
-  store_value_at_offset_1042836a(param_1 + 0x14,param_2,param_3);
-  store_value_at_offset_1042836a(*(int *)(param_1 + 0xc),param_2,param_3);
+  store_value_at_offset_1042836a((int)(uintptr_t)self->working_copy,param_2,param_3);
+  store_value_at_offset_1042836a((int)(uintptr_t)self->master_buf,param_2,param_3);
   return;
 }
 
@@ -404,11 +401,11 @@ void camera_settings_store_set_slot_field_a(int param_1,uint32_t param_2,int par
  *   the struct, and the second uses the pointer stored at offset 0xc. It acts as a small
  *   wrapper that applies the same operation to two related sub-objects.
  * @end */
-void camera_settings_store_set_slot_field_b(int param_1,uint32_t param_2,int param_3)
+void camera_settings_store_set_slot_field_b(CameraSettingsStore *self,uint32_t param_2,int param_3)
 
 {
-  store_value_at_offset_1042837e(param_1 + 0x14,param_2,param_3);
-  store_value_at_offset_1042837e(*(int *)(param_1 + 0xc),param_2,param_3);
+  store_value_at_offset_1042837e((int)(uintptr_t)self->working_copy,param_2,param_3);
+  store_value_at_offset_1042837e((int)(uintptr_t)self->master_buf,param_2,param_3);
   return;
 }
 
@@ -423,11 +420,11 @@ void camera_settings_store_set_slot_field_b(int param_1,uint32_t param_2,int par
  *   param_1. The second call dereferences the pointer at offset 0xc of param_1 and passes
  *   that value as the first argument. No other side effects are visible.
  * @end */
-void camera_settings_store_set_slot_field_c(int param_1,uint32_t param_2,int param_3)
+void camera_settings_store_set_slot_field_c(CameraSettingsStore *self,uint32_t param_2,int param_3)
 
 {
-  store_value_at_offset_10428394(param_1 + 0x14,param_2,param_3);
-  store_value_at_offset_10428394(*(int *)(param_1 + 0xc),param_2,param_3);
+  store_value_at_offset_10428394((int)(uintptr_t)self->working_copy,param_2,param_3);
+  store_value_at_offset_10428394((int)(uintptr_t)self->master_buf,param_2,param_3);
   return;
 }
 
@@ -441,11 +438,11 @@ void camera_settings_store_set_slot_field_c(int param_1,uint32_t param_2,int par
  *   the value at param_1 + 0xc, param_2, and param_3. No other operations or side effects
  *   are visible in the pseudocode.
  * @end */
-void camera_settings_store_set_slot_state(int param_1,uint32_t param_2,uint32_t param_3)
+void camera_settings_store_set_slot_state(CameraSettingsStore *self,uint32_t param_2,uint32_t param_3)
 
 {
-  FUN_104283aa((int)(param_1 + 0x14), (uint16_t)(param_2), (int)(param_3));
-  FUN_104283aa((int)(*(uint32_t *)(param_1 + 0xc)), (uint16_t)(param_2), (int)(param_3));
+  FUN_104283aa((int)((int)(uintptr_t)self->working_copy), (uint16_t)(param_2), (int)(param_3));
+  FUN_104283aa((int)((uint32_t)(uintptr_t)self->master_buf), (uint16_t)(param_2), (int)(param_3));
   return;
 }
 
@@ -461,11 +458,11 @@ void camera_settings_store_set_slot_state(int param_1,uint32_t param_2,uint32_t 
  *   common handler. No other callees are identified, and the specific role of the handler
  *   at 0x10428458 is not defined in the provided context.
  * @end */
-void camera_settings_store_set_field_1a(int param_1,uint32_t param_2)
+void camera_settings_store_set_field_1a(CameraSettingsStore *self,uint32_t param_2)
 
 {
-  FUN_10428458((int)(param_1 + 0x14), (uint16_t)(param_2));
-  FUN_10428458((int)(*(uint32_t *)(param_1 + 0xc)), (uint16_t)(param_2));
+  FUN_10428458((int)((int)(uintptr_t)self->working_copy), (uint16_t)(param_2));
+  FUN_10428458((int)((uint32_t)(uintptr_t)self->master_buf), (uint16_t)(param_2));
   return;
 }
 
@@ -482,11 +479,11 @@ void camera_settings_store_set_field_1a(int param_1,uint32_t param_2)
  *   (param_2, param_3, param_4) are passed unchanged to both calls. No other side effects
  *   or state modifications are visible in this function.
  * @end */
-void camera_settings_store_set_table38_u16(void *param_1,int param_2,int param_3,uint16_t param_4)
+void camera_settings_store_set_table38_u16(CameraSettingsStore *self,int param_2,int param_3,uint16_t param_4)
 
 {
-  write_two_byte_field((int)param_1 + 0x14,param_2,param_3,param_4);
-  write_two_byte_field(*(int *)((int)param_1 + 0xc),param_2,param_3,param_4);
+  write_two_byte_field((int)(uintptr_t)self->working_copy,param_2,param_3,param_4);
+  write_two_byte_field((int)(uintptr_t)self->master_buf,param_2,param_3,param_4);
   return;
 }
 
@@ -503,10 +500,10 @@ void camera_settings_store_set_table38_u16(void *param_1,int param_2,int param_3
  *   as the first argument, passing param_2, param_3, and param_4 as the remaining
  *   arguments. No other operations or side effects are visible in the pseudocode.
  * @end */
-void camera_settings_store_copy_table38_rows(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void camera_settings_store_copy_table38_rows(CameraSettingsStore *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 {
-  copy_words_to_struct_offset_10428474(param_1 + 0x14, (uint32_t)param_2, (uint32_t)param_3, (uint32_t)param_4);
-  copy_words_to_struct_offset_10428474(*(uint32_t *)(param_1 + 0xc),param_2,param_3,param_4);
+  copy_words_to_struct_offset_10428474((int)(uintptr_t)self->working_copy, (uint32_t)param_2, (uint32_t)param_3, (uint32_t)param_4);
+  copy_words_to_struct_offset_10428474((uint32_t)(uintptr_t)self->master_buf,param_2,param_3,param_4);
   return;
 }
 
@@ -524,7 +521,7 @@ void camera_settings_store_copy_table38_rows(int param_1,uint32_t param_2,uint32
  *   and the same other arguments. The role of write_u16_to_indexed_table is unknown, so the
  *   specific subsystem is not determinable.
  * @end */
-void camera_settings_store_set_bank_table_u16(int param_1,int param_2,int param_3,uint32_t param_4,int param_5)
+void camera_settings_store_set_bank_table_u16(CameraSettingsStore *self,int param_2,int param_3,uint32_t param_4,int param_5)
 
 {
   uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
@@ -532,8 +529,8 @@ void camera_settings_store_set_bank_table_u16(int param_1,int param_2,int param_
   int *piVar2;
   
   piVar2 = (int *)((uint8_t *)stk_frame + 0x0);
-  write_u16_to_indexed_table(param_1 + 0x14,param_2,param_3,((uint16_t)param_4),param_5);
-  iVar1 = *(int *)(param_1 + 0xc);
+  write_u16_to_indexed_table((int)(uintptr_t)self->working_copy,param_2,param_3,((uint16_t)param_4),param_5);
+  iVar1 = (int)(uintptr_t)self->master_buf;
   *piVar2 = param_5;
   write_u16_to_indexed_table(iVar1,param_2,param_3,((uint16_t)param_4),*piVar2);
   return;
@@ -552,7 +549,7 @@ void camera_settings_store_set_bank_table_u16(int param_1,int param_2,int param_
  *   that value as the first argument and param_5 as the last argument. No other side
  *   effects are visible in the pseudocode.
  * @end */
-void camera_settings_store_copy_bank_table_rows(int param_1,int param_2,int param_3,int param_4,int param_5)
+void camera_settings_store_copy_bank_table_rows(CameraSettingsStore *self,int param_2,int param_3,int param_4,int param_5)
 
 {
   uint32_t stk_frame[8];   /* frame slots Ghidra left untyped (stack0xffffffe0..) */
@@ -560,8 +557,8 @@ void camera_settings_store_copy_bank_table_rows(int param_1,int param_2,int para
   int *piVar2;
   
   piVar2 = (int *)((uint8_t *)stk_frame + 0x0);
-  copy_words_to_struct_offset_10428576(param_1 + 0x14,param_2,param_3,param_4,param_5);
-  iVar1 = *(int *)(param_1 + 0xc);
+  copy_words_to_struct_offset_10428576((int)(uintptr_t)self->working_copy,param_2,param_3,param_4,param_5);
+  iVar1 = (int)(uintptr_t)self->master_buf;
   *piVar2 = param_5;
   copy_words_to_struct_offset_10428576(iVar1,param_2,param_3,param_4,*piVar2);
   return;
@@ -578,11 +575,11 @@ void camera_settings_store_copy_bank_table_rows(int param_1,int param_2,int para
  *   stored in the field at offset 0xc of the struct. Both calls pass param_2 and param_3 as
  *   the second and third arguments respectively.
  * @end */
-void setting_set(int param_1,int param_2,uint32_t param_3)
+void setting_set(CameraSettingsStore *self,int param_2,uint32_t param_3)
 
 {
-  field_setter(param_1 + 0x14,param_2,(uint8_t)param_3);
-  field_setter(*(int *)(param_1 + 0xc),param_2,(uint8_t)param_3);
+  field_setter((int)(uintptr_t)self->working_copy,param_2,(uint8_t)param_3);
+  field_setter((int)(uintptr_t)self->master_buf,param_2,(uint8_t)param_3);
   return;
 }
 
@@ -597,10 +594,10 @@ void setting_set(int param_1,int param_2,uint32_t param_3)
  *   param_3. No other operations or side effects are visible. The role of
  *   copy_bytes_to_offset_0x98 is unknown, so the subsystem cannot be determined.
  * @end */
-void camera_settings_store_copy_raw_bytes(int param_1,uint32_t param_2,uint32_t param_3)
+void camera_settings_store_copy_raw_bytes(CameraSettingsStore *self,uint32_t param_2,uint32_t param_3)
 {
-  copy_bytes_to_offset_0x98(param_1 + 0x14, (uint32_t)param_2, (uint32_t)param_3);
-  copy_bytes_to_offset_0x98(*(uint32_t *)(param_1 + 0xc),param_2,param_3);
+  copy_bytes_to_offset_0x98((int)(uintptr_t)self->working_copy, (uint32_t)param_2, (uint32_t)param_3);
+  copy_bytes_to_offset_0x98((uint32_t)(uintptr_t)self->master_buf,param_2,param_3);
   return;
 }
 
@@ -608,11 +605,11 @@ void camera_settings_store_copy_raw_bytes(int param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_set_bank_setting_checked(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void camera_settings_store_set_bank_setting_checked(CameraSettingsStore *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  FUN_104289aa((int)(param_1 + 0x14), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
-  FUN_104289aa((int)(*(uint32_t *)(param_1 + 0xc)), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
+  FUN_104289aa((int)((int)(uintptr_t)self->working_copy), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
+  FUN_104289aa((int)((uint32_t)(uintptr_t)self->master_buf), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
   return;
 }
 
@@ -628,11 +625,11 @@ void camera_settings_store_set_bank_setting_checked(int param_1,uint32_t param_2
  *   the value at offset 0xc. No other operations or side effects are visible in the
  *   pseudocode.
  * @end */
-void camera_settings_store_copy_bank_bytes_a(int param_1,int param_2,void *param_3,int param_4)
+void camera_settings_store_copy_bank_bytes_a(CameraSettingsStore *self,int param_2,void *param_3,int param_4)
 
 {
-  copy_bytes_to_struct_offset_10428a0e(param_1 + 0x14,param_2,(int)param_3,param_4);
-  copy_bytes_to_struct_offset_10428a0e(*(int *)(param_1 + 0xc),param_2,(int)param_3,param_4);
+  copy_bytes_to_struct_offset_10428a0e((int)(uintptr_t)self->working_copy,param_2,(int)param_3,param_4);
+  copy_bytes_to_struct_offset_10428a0e((int)(uintptr_t)self->master_buf,param_2,(int)param_3,param_4);
   return;
 }
 
@@ -640,11 +637,11 @@ void camera_settings_store_copy_bank_bytes_a(int param_1,int param_2,void *param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_set_bank_setting(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void camera_settings_store_set_bank_setting(CameraSettingsStore *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  FUN_10428b2c((int)(param_1 + 0x14), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
-  FUN_10428b2c((int)(*(uint32_t *)(param_1 + 0xc)), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
+  FUN_10428b2c((int)((int)(uintptr_t)self->working_copy), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
+  FUN_10428b2c((int)((uint32_t)(uintptr_t)self->master_buf), (int)(param_2), (uint8_t)(param_3), (int)(param_4));
   return;
 }
 
@@ -661,11 +658,11 @@ void camera_settings_store_set_bank_setting(int param_1,uint32_t param_2,uint32_
  *   role of copy_bytes_to_struct_offset_10428b80 is unknown, so the camera subsystem cannot
  *   be determined.
  * @end */
-void camera_settings_store_copy_bank_bytes_b(int param_1,void *param_2,int param_3,int param_4)
+void camera_settings_store_copy_bank_bytes_b(CameraSettingsStore *self,void *param_2,int param_3,int param_4)
 
 {
-  copy_bytes_to_struct_offset_10428b80(param_1 + 0x14,param_2,param_3,param_4);
-  copy_bytes_to_struct_offset_10428b80(*(int *)(param_1 + 0xc),param_2,param_3,param_4);
+  copy_bytes_to_struct_offset_10428b80((int)(uintptr_t)self->working_copy,param_2,param_3,param_4);
+  copy_bytes_to_struct_offset_10428b80((int)(uintptr_t)self->master_buf,param_2,param_3,param_4);
   return;
 }
 
@@ -680,10 +677,10 @@ void camera_settings_store_copy_bank_bytes_b(int param_1,void *param_2,int param
  *   get_field_at_offset_four_104282fe. No other side effects, no flags touched, no camera
  *   subsystem indicated by the available information.
  * @end */
-void camera_settings_store_get_flash_test_word(int param_1)
+void camera_settings_store_get_flash_test_word(CameraSettingsStore *self)
 
 {
-  get_field_at_offset_four_104282fe(param_1 + 0x14);
+  get_field_at_offset_four_104282fe((int)(uintptr_t)self->working_copy);
   return;
 }
 
@@ -691,12 +688,12 @@ void camera_settings_store_get_flash_test_word(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t camera_settings_store_is_init_magic_08(int param_1)
+uint32_t camera_settings_store_is_init_magic_08(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = is_init_magic_8(param_1 + 0x14);
+  uVar1 = is_init_magic_8((int)(uintptr_t)self->working_copy);
   return uVar1;
 }
 
@@ -710,12 +707,12 @@ uint32_t camera_settings_store_is_init_magic_08(int param_1)
  *   VERIFIED: decomp: is_init_magic_c(p+0x14); only setter path first_run_set_flag_a is
  *   called from the Language screen's confirm handler 0x103df1d2 (event 0x11)
  * @end */
-uint32_t first_run_flag_a_done(int param_1)
+uint32_t first_run_flag_a_done(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = is_init_magic_c(param_1 + 0x14);
+  uVar1 = is_init_magic_c((int)(uintptr_t)self->working_copy);
   return uVar1;
 }
 
@@ -729,12 +726,12 @@ uint32_t first_run_flag_a_done(int param_1)
  * summary:
  *   VERIFIED: decomp: is_init_magic_10(p+0x14); readers screen_launch_by_id, 0x10434090
  * @end */
-uint32_t first_run_flag_b_done(int param_1)
+uint32_t first_run_flag_b_done(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = is_init_magic_10(param_1 + 0x14);
+  uVar1 = is_init_magic_10((int)(uintptr_t)self->working_copy);
   return uVar1;
 }
 
@@ -742,12 +739,12 @@ uint32_t first_run_flag_b_done(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t camera_settings_store_is_init_magic_14(int param_1)
+uint32_t camera_settings_store_is_init_magic_14(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = is_init_magic_14(param_1 + 0x14);
+  uVar1 = is_init_magic_14((int)(uintptr_t)self->working_copy);
   return uVar1;
 }
 
@@ -755,12 +752,12 @@ uint32_t camera_settings_store_is_init_magic_14(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t camera_settings_store_get_file_num(int param_1)
+uint32_t camera_settings_store_get_file_num(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_offset_0x18_field(param_1 + 0x14);
+  uVar1 = read_offset_0x18_field((int)(uintptr_t)self->working_copy);
   return uVar1;
 }
 
@@ -774,12 +771,12 @@ uint32_t camera_settings_store_get_file_num(int param_1)
  *   first argument before the call. The return value of the callee is passed back
  *   unchanged. No other side effects are visible in this function.
  * @end */
-uint32_t camera_settings_store_get_slot_field_a(int param_1,int param_2)
+uint32_t camera_settings_store_get_slot_field_a(CameraSettingsStore *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = get_field_by_index(param_1 + 0x14,param_2);
+  uVar1 = get_field_by_index((int)(uintptr_t)self->working_copy,param_2);
   return uVar1;
 }
 
@@ -795,12 +792,12 @@ uint32_t camera_settings_store_get_slot_field_a(int param_1,int param_2)
  *   or globals are touched. The role of get_field_by_flag_10428420 is unknown, so the
  *   subsystem cannot be inferred.
  * @end */
-uint32_t camera_settings_store_get_slot_field_b(int param_1,int param_2)
+uint32_t camera_settings_store_get_slot_field_b(CameraSettingsStore *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = get_field_by_flag_10428420(param_1 + 0x14,param_2);
+  uVar1 = get_field_by_flag_10428420((int)(uintptr_t)self->working_copy,param_2);
   return uVar1;
 }
 
@@ -816,12 +813,12 @@ uint32_t camera_settings_store_get_slot_field_b(int param_1,int param_2)
  *   effects or globals are touched. The role of get_field_by_flag_10428436 is unknown, so
  *   the subsystem cannot be inferred.
  * @end */
-uint32_t camera_settings_store_get_slot_field_c(int param_1,int param_2)
+uint32_t camera_settings_store_get_slot_field_c(CameraSettingsStore *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = get_field_by_flag_10428436(param_1 + 0x14,param_2);
+  uVar1 = get_field_by_flag_10428436((int)(uintptr_t)self->working_copy,param_2);
   return uVar1;
 }
 
@@ -837,12 +834,12 @@ uint32_t camera_settings_store_get_slot_field_c(int param_1,int param_2)
  *   corresponds to virtual slot 2. No other operations or side effects are visible in the
  *   pseudocode.
  * @end */
-uint32_t camera_settings_store_get_slot_state(int param_1,int param_2)
+uint32_t camera_settings_store_get_slot_state(CameraSettingsStore *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_1042844c((int)(param_1 + 0x14), param_2);
+  uVar1 = FUN_1042844c((int)((int)(uintptr_t)self->working_copy), param_2);
   return uVar1;
 }
 
@@ -858,12 +855,12 @@ uint32_t camera_settings_store_get_slot_state(int param_1,int param_2)
  *   returns the result of that indirect call. This is a standard virtual dispatch or
  *   callback invocation pattern.
  * @end */
-uint32_t camera_settings_store_get_field_1a(int param_1)
+uint32_t camera_settings_store_get_field_1a(CameraSettingsStore *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_1042845e((int)(param_1 + 0x14));
+  uVar1 = FUN_1042845e((int)((int)(uintptr_t)self->working_copy));
   return uVar1;
 }
 
@@ -880,12 +877,12 @@ uint32_t camera_settings_store_get_field_1a(int param_1)
  *   The specific role of the method at offset 0x14 is unknown because the callee
  *   read_two_byte_from_struct is not named and the object structure is not defined.
  * @end */
-uint16_t camera_settings_store_get_table38_u16(void *param_1,int param_2,int param_3)
+uint16_t camera_settings_store_get_table38_u16(CameraSettingsStore *self,int param_2,int param_3)
 
 {
   uint16_t uVar1;
   
-  uVar1 = read_two_byte_from_struct((int)param_1 + 0x14,param_2,param_3);
+  uVar1 = read_two_byte_from_struct((int)(uintptr_t)self->working_copy,param_2,param_3);
   return uVar1;
 }
 
@@ -900,10 +897,10 @@ uint16_t camera_settings_store_get_table38_u16(void *param_1,int param_2,int par
  *   parameter incremented by 0x14. No other operations or side effects are visible in the
  *   pseudocode.
  * @end */
-void camera_settings_store_read_table38_rows(int param_1,int param_2,int param_3,int param_4)
+void camera_settings_store_read_table38_rows(CameraSettingsStore *self,int param_2,int param_3,int param_4)
 
 {
-  FUN_104284dc((int)(param_1 + 0x14),param_2,param_3,param_4);
+  FUN_104284dc((int)((int)(uintptr_t)self->working_copy),param_2,param_3,param_4);
   return;
 }
 
@@ -918,12 +915,12 @@ void camera_settings_store_read_table38_rows(int param_1,int param_2,int param_3
  *   unchanged. No local state is modified and no other side effects are visible. The role
  *   of compute_struct_offset_10428532 is unknown, so the subsystem cannot be inferred.
  * @end */
-int camera_settings_store_get_table38_row_ptr(int param_1,int param_2)
+int camera_settings_store_get_table38_row_ptr(CameraSettingsStore *self,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = compute_struct_offset_10428532(param_1 + 0x14,param_2);
+  iVar1 = compute_struct_offset_10428532((int)(uintptr_t)self->working_copy,param_2);
   return iVar1;
 }
 
@@ -940,10 +937,10 @@ int camera_settings_store_get_table38_row_ptr(int param_1,int param_2)
  *   callee is unknown, so the behavior is described mechanically as a wrapper that adjusts
  *   the first argument before delegating.
  * @end */
-void camera_settings_store_get_table38_row_ptr_alt(int param_1,int param_2)
+void camera_settings_store_get_table38_row_ptr_alt(CameraSettingsStore *self,int param_2)
 
 {
-  compute_struct_field_offset_1042853e((char *)(param_1 + 0x14),param_2);
+  compute_struct_field_offset_1042853e((char *)self->working_copy,param_2);
   return;
 }
 
@@ -959,12 +956,12 @@ void camera_settings_store_get_table38_row_ptr_alt(int param_1,int param_2)
  *   result from the callee directly. The specific role of read_structured_field is unknown,
  *   so the camera subsystem cannot be determined.
  * @end */
-uint16_t camera_settings_store_get_bank_table_u16(void *param_1,int param_2,int param_3,int param_4)
+uint16_t camera_settings_store_get_bank_table_u16(CameraSettingsStore *self,int param_2,int param_3,int param_4)
 
 {
   uint16_t uVar1;
   
-  uVar1 = read_structured_field((int)param_1 + 0x14,param_2,param_3,param_4);
+  uVar1 = read_structured_field((int)(uintptr_t)self->working_copy,param_2,param_3,param_4);
   return uVar1;
 }
 
@@ -980,10 +977,10 @@ uint16_t camera_settings_store_get_bank_table_u16(void *param_1,int param_2,int 
  *   operations, side effects, or state modifications. The role of
  *   copy_structured_field_array is unknown, so the camera subsystem cannot be determined.
  * @end */
-void camera_settings_store_read_bank_table_rows(int param_1,int param_2,void *param_3,int param_4,int param_5)
+void camera_settings_store_read_bank_table_rows(CameraSettingsStore *self,int param_2,void *param_3,int param_4,int param_5)
 
 {
-  copy_structured_field_array((char *)(param_1 + 0x14),param_2,param_3,param_4,param_5);
+  copy_structured_field_array((char *)self->working_copy,param_2,param_3,param_4,param_5);
   return;
 }
 
@@ -998,10 +995,10 @@ void camera_settings_store_read_bank_table_rows(int param_1,int param_2,void *pa
  *   or side effects are visible in the pseudocode. The target of the indirect call is
  *   unknown, so the specific subsystem role cannot be determined.
  * @end */
-void camera_settings_store_get_bank_table_ptr(int param_1,int param_2,int param_3)
+void camera_settings_store_get_bank_table_ptr(CameraSettingsStore *self,int param_2,int param_3)
 
 {
-  FUN_104288bc((int)(param_1 + 0x14), param_2, param_3);
+  FUN_104288bc((int)((int)(uintptr_t)self->working_copy), param_2, param_3);
   return;
 }
 
@@ -1016,10 +1013,10 @@ void camera_settings_store_get_bank_table_ptr(int param_1,int param_2,int param_
  *   before being passed, while the second and third parameters are passed unchanged. No
  *   other operations or side effects are visible in this function.
  * @end */
-void camera_settings_store_get_bank_table_ptr_alt(int param_1,int param_2,int param_3)
+void camera_settings_store_get_bank_table_ptr_alt(CameraSettingsStore *self,int param_2,int param_3)
 
 {
-  compute_struct_field_offset_104288de((char *)(param_1 + 0x14),param_2,param_3);
+  compute_struct_field_offset_104288de((char *)self->working_copy,param_2,param_3);
   return;
 }
 
@@ -1032,7 +1029,7 @@ void camera_settings_store_get_bank_table_ptr_alt(int param_1,int param_2,int pa
  * summary:
  *   VERIFIED: decomp; setting 0xa9 = UI language (0 English, 1 French, ...)
  * @end */
-uint32_t setting_get(int param_1,int param_2)
+uint32_t setting_get(CameraSettingsStore *self,int param_2)
 
 {
   int iVar1;
@@ -1041,23 +1038,23 @@ uint32_t setting_get(int param_1,int param_2)
   if ((param_2 < 0xb0) || (0xd7 < param_2)) {
     if ((param_2 < 0xd8) || (0xff < param_2)) {
       if ((param_2 < 0x100) || (0x127 < param_2)) {
-        iVar1 = param_1 + 0x14;
+        iVar1 = (int)(uintptr_t)self->working_copy;
         goto LAB_10484f04;
       }
-      iVar1 = read_byte_from_offset(param_1 + 0x14,0x100);
+      iVar1 = read_byte_from_offset((int)(uintptr_t)self->working_copy,0x100);
     }
     else {
-      iVar1 = read_byte_from_offset(param_1 + 0x14,0xd8);
+      iVar1 = read_byte_from_offset((int)(uintptr_t)self->working_copy,0xd8);
     }
   }
   else {
-    iVar1 = read_byte_from_offset(param_1 + 0x14,0xb0);
+    iVar1 = read_byte_from_offset((int)(uintptr_t)self->working_copy,0xb0);
   }
   if (iVar1 == 0) {
-    iVar1 = *(int *)(param_1 + 0x10);
+    iVar1 = (int)(uintptr_t)self->defaults_buf;
   }
   else {
-    iVar1 = param_1 + 0x14;
+    iVar1 = (int)(uintptr_t)self->working_copy;
   }
 LAB_10484f04:
   uVar2 = read_byte_from_offset(iVar1,param_2);
@@ -1075,10 +1072,10 @@ LAB_10484f04:
  *   field at offset 0x14 as the argument. No other operations or side effects are visible
  *   in the pseudocode.
  * @end */
-void camera_settings_store_read_raw_bytes(int param_1,int param_2,int param_3)
+void camera_settings_store_read_raw_bytes(CameraSettingsStore *self,int param_2,int param_3)
 
 {
-  FUN_10428d0e((int)(param_1 + 0x14),param_2,param_3);
+  FUN_10428d0e((int)((int)(uintptr_t)self->working_copy),param_2,param_3);
   return;
 }
 
@@ -1093,10 +1090,10 @@ void camera_settings_store_read_raw_bytes(int param_1,int param_2,int param_3)
  *   0x10428d54. It passes the value of param_1 plus 0x14 as the argument to that callee. No
  *   other operations or side effects are visible in the pseudocode.
  * @end */
-void camera_settings_store_get_raw_bytes_ptr(int param_1)
+void camera_settings_store_get_raw_bytes_ptr(CameraSettingsStore *self)
 
 {
-  FUN_10428d54((int)(param_1 + 0x14));
+  FUN_10428d54((int)((int)(uintptr_t)self->working_copy));
   return;
 }
 
@@ -1104,10 +1101,10 @@ void camera_settings_store_get_raw_bytes_ptr(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_get_raw_bytes_ptr_alt(int param_1)
+void camera_settings_store_get_raw_bytes_ptr_alt(CameraSettingsStore *self)
 
 {
-  add_offset_to_pointer_10428d5c((char *)(param_1 + 0x14));
+  add_offset_to_pointer_10428d5c((char *)self->working_copy);
   return;
 }
 
@@ -1123,7 +1120,7 @@ void camera_settings_store_get_raw_bytes_ptr_alt(int param_1)
  *   calculated size. If the first allocation attempt fails, it retries using a pointer
  *   stored at param_1 + 0x10.
  * @end */
-uint32_t camera_settings_store_get_setting_by_bank(int param_1,int param_2,int param_3)
+uint32_t camera_settings_store_get_setting_by_bank(CameraSettingsStore *self,int param_2,int param_3)
 
 {
   int iVar1;
@@ -1131,21 +1128,21 @@ uint32_t camera_settings_store_get_setting_by_bank(int param_1,int param_2,int p
   int iVar3;
   
   if (param_3 == 0) {
-    iVar3 = param_1 + 0x14;
+    iVar3 = (int)(uintptr_t)self->working_copy;
     iVar1 = read_byte_from_offset(iVar3,0xb0);
     if (iVar1 == 0) {
-      iVar3 = *(int *)(param_1 + 0x10);
+      iVar3 = (int)(uintptr_t)self->defaults_buf;
     }
   }
   else if (param_3 == 1) {
     if ((param_2 < 0xb0) || (0xd7 < param_2)) {
       return 0;
     }
-    iVar3 = param_1 + 0x14;
+    iVar3 = (int)(uintptr_t)self->working_copy;
     iVar1 = read_byte_from_offset(iVar3,0xd8);
     param_2 = param_2 + 0x28;
     if (iVar1 == 0) {
-      iVar3 = *(int *)(param_1 + 0x10);
+      iVar3 = (int)(uintptr_t)self->defaults_buf;
     }
   }
   else {
@@ -1158,11 +1155,11 @@ uint32_t camera_settings_store_get_setting_by_bank(int param_1,int param_2,int p
     if (0xd7 < param_2) {
       return 0;
     }
-    iVar3 = param_1 + 0x14;
+    iVar3 = (int)(uintptr_t)self->working_copy;
     iVar1 = read_byte_from_offset(iVar3,0x100);
     param_2 = param_2 + 0x50;
     if (iVar1 == 0) {
-      iVar3 = *(int *)(param_1 + 0x10);
+      iVar3 = (int)(uintptr_t)self->defaults_buf;
     }
   }
   uVar2 = read_byte_from_offset(iVar3,param_2);
@@ -1181,10 +1178,10 @@ uint32_t camera_settings_store_get_setting_by_bank(int param_1,int param_2,int p
  *   argument before delegating to the callee. No other operations or side effects are
  *   visible in this function.
  * @end */
-void camera_settings_store_read_bank_bytes_a(int param_1,void *param_2,int param_3,int param_4)
+void camera_settings_store_read_bank_bytes_a(CameraSettingsStore *self,void *param_2,int param_3,int param_4)
 
 {
-  copy_channel_bytes_from_struct((char *)(param_1 + 0x14),param_2,param_3,param_4);
+  copy_channel_bytes_from_struct((char *)self->working_copy,param_2,param_3,param_4);
   return;
 }
 
@@ -1199,10 +1196,10 @@ void camera_settings_store_read_bank_bytes_a(int param_1,void *param_2,int param
  *   It passes the address of the field at offset 0x14 within the object pointed to by
  *   param_1. No other operations or side effects are visible in the pseudocode.
  * @end */
-void camera_settings_store_get_bank_byte(int param_1,int param_2,int param_3)
+void camera_settings_store_get_bank_byte(CameraSettingsStore *self,int param_2,int param_3)
 
 {
-  FUN_10428ee4((int)(param_1 + 0x14), param_2, param_3);
+  FUN_10428ee4((int)((int)(uintptr_t)self->working_copy), param_2, param_3);
   return;
 }
 
@@ -1219,10 +1216,10 @@ void camera_settings_store_get_bank_byte(int param_1,int param_2,int param_3)
  *   field within the object pointed to by param_1. No other operations, side effects, or
  *   state changes are visible in this function itself.
  * @end */
-void camera_settings_store_read_bank_bytes_b(int param_1,void *param_2,int param_3,int param_4)
+void camera_settings_store_read_bank_bytes_b(CameraSettingsStore *self,void *param_2,int param_3,int param_4)
 
 {
-  copy_rgb_triplets_from_struct((char *)(param_1 + 0x14),param_2,param_3,param_4);
+  copy_rgb_triplets_from_struct((char *)self->working_copy,param_2,param_3,param_4);
   return;
 }
 
@@ -1238,11 +1235,11 @@ void camera_settings_store_read_bank_bytes_b(int param_1,void *param_2,int param
  *   master settings block into the working copy at offset 0x14. The first callee's purpose
  *   is not established, so the overall role is partially unclear.
  * @end */
-void camera_settings_store_reset_defaults_all(void *param_1)
+void camera_settings_store_reset_defaults_all(CameraSettingsStore *self)
 
 {
-  write_four_values_to_sram(*(uint32_t *)((int)param_1 + 8));
-  settings_refresh_working_copy(param_1);
+  write_four_values_to_sram(self->nv_block0);
+  settings_refresh_working_copy(self);
   return;
 }
 
@@ -1258,11 +1255,11 @@ void camera_settings_store_reset_defaults_all(void *param_1)
  *   settings_refresh_working_copy to propagate the change. The specific setting being
  *   modified is not identifiable from the pseudocode alone.
  * @end */
-void camera_settings_store_reset_defaults_bank(void *param_1,uint32_t param_2)
+void camera_settings_store_reset_defaults_bank(CameraSettingsStore *self,uint32_t param_2)
 
 {
-  initialize_sram_block_10429a28(*(uint32_t *)((int)param_1 + 8),param_2);
-  settings_refresh_working_copy(param_1);
+  initialize_sram_block_10429a28(self->nv_block0,param_2);
+  settings_refresh_working_copy(self);
   return;
 }
 
@@ -1277,11 +1274,11 @@ void camera_settings_store_reset_defaults_bank(void *param_1,uint32_t param_2)
  *   copy. The specific setting being modified is not identifiable from the pseudocode
  *   alone.
  * @end */
-void camera_settings_store_reset_defaults_user_mode(void *param_1,uint32_t param_2)
+void camera_settings_store_reset_defaults_user_mode(CameraSettingsStore *self,uint32_t param_2)
 
 {
-  write_three_word_buffer(*(uint32_t *)((int)param_1 + 8),param_2);
-  settings_refresh_working_copy(param_1);
+  write_three_word_buffer(self->nv_block0,param_2);
+  settings_refresh_working_copy(self);
   return;
 }
 
@@ -1289,7 +1286,7 @@ void camera_settings_store_reset_defaults_user_mode(void *param_1,uint32_t param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_copy_working_copy(int param_1,int param_2)
+void camera_settings_store_copy_working_copy(CameraSettingsStore *self, int param_2)
 
 {
   int iVar1;
@@ -1297,7 +1294,7 @@ void camera_settings_store_copy_working_copy(int param_1,int param_2)
   iVar1 = 0x344;
   do {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + param_2) = *(uint8_t *)(iVar1 + param_1 + 0x14);
+    *(uint8_t *)(iVar1 + param_2) = self->working_copy[iVar1];
   } while (iVar1 != 0);
   return;
 }
@@ -1313,10 +1310,10 @@ void camera_settings_store_copy_working_copy(int param_1,int param_2)
  *   as the first argument to copy_structured_data_to_buffer along with param_2. No other
  *   side effects or state changes are visible. The caller is dispatch_settings_command.
  * @end */
-void camera_settings_store_export_master_blocks(int param_1,int *param_2)
+void camera_settings_store_export_master_blocks(CameraSettingsStore *self,int *param_2)
 
 {
-  copy_structured_data_to_buffer(*(int *)(param_1 + 0xc),param_2);
+  copy_structured_data_to_buffer((int)(uintptr_t)self->master_buf,param_2);
   return;
 }
 
@@ -1331,12 +1328,12 @@ void camera_settings_store_export_master_blocks(int param_1,int *param_2)
  *   the first argument to copy_structured_data_blocks along with param_2. It returns the
  *   callee's return value unchanged. No other side effects or globals are touched.
  * @end */
-uint32_t camera_settings_store_import_master_blocks(int param_1,int *param_2)
+uint32_t camera_settings_store_import_master_blocks(CameraSettingsStore *self,int *param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = copy_structured_data_blocks(*(int *)(param_1 + 0xc),param_2);
+  uVar1 = copy_structured_data_blocks((int)(uintptr_t)self->master_buf,param_2);
   return uVar1;
 }
 
@@ -1344,10 +1341,10 @@ uint32_t camera_settings_store_import_master_blocks(int param_1,int *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_copy_bank_to_buf(int param_1,int param_2,int param_3)
+void camera_settings_store_copy_bank_to_buf(CameraSettingsStore *self,int param_2,int param_3)
 
 {
-  FUN_10429806((int)(*(uint32_t *)(param_1 + 0xc)),param_2,param_3);
+  FUN_10429806((int)((uint32_t)(uintptr_t)self->master_buf),param_2,param_3);
   return;
 }
 
@@ -1355,10 +1352,10 @@ void camera_settings_store_copy_bank_to_buf(int param_1,int param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_copy_buf_to_bank(int param_1,int param_2,int param_3)
+void camera_settings_store_copy_buf_to_bank(CameraSettingsStore *self,int param_2,int param_3)
 
 {
-  FUN_1042984e((int)(*(uint32_t *)(param_1 + 0xc)),param_2,param_3);
+  FUN_1042984e((int)((uint32_t)(uintptr_t)self->master_buf),param_2,param_3);
   return;
 }
 
@@ -1366,11 +1363,11 @@ void camera_settings_store_copy_buf_to_bank(int param_1,int param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void camera_settings_store_reset_setting_default(void *param_1, uint32_t param_2)
+void camera_settings_store_reset_setting_default(CameraSettingsStore *self, uint32_t param_2)
 
 {
-  call_two_helpers_with_param_10429b46(*(uint32_t *)((int)param_1 + 8),param_2);
-  settings_refresh_working_copy(param_1);
+  call_two_helpers_with_param_10429b46(self->nv_block0,param_2);
+  settings_refresh_working_copy(self);
   return;
 }
 
@@ -1386,10 +1383,10 @@ void camera_settings_store_reset_setting_default(void *param_1, uint32_t param_2
  *   value stored at param_1+0xc and param_2. No other operations or side effects are
  *   visible in the pseudocode.
  * @end */
-void camera_settings_store_sync_fields_to_master(int param_1,uint32_t param_2)
+void camera_settings_store_sync_fields_to_master(CameraSettingsStore *self,uint32_t param_2)
 
 {
-  copy_struct_fields_to_buffer_10429056(param_1 + 0x14, (uint32_t)param_2);
-  copy_struct_fields_to_buffer_10429056(*(uint32_t *)(param_1 + 0xc),param_2);
+  copy_struct_fields_to_buffer_10429056((int)(uintptr_t)self->working_copy, (uint32_t)param_2);
+  copy_struct_fields_to_buffer_10429056((uint32_t)(uintptr_t)self->master_buf,param_2);
   return;
 }

@@ -35,10 +35,10 @@ cls_105969f8 * language_screen_on_event(cls_105969f8 *param_1,int param_2)
     }
   }
   if (param_1->field_0x14 == 0x11) {
-    setting_set(param_1->field_0x8,0xa9,(uint)(byte)param_1->field_0x20);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9,(uint)(byte)param_1->field_0x20);
     uVar2 = get_or_init_sram_block_1052b6fc();
     apply_selected_language(uVar2,param_1->field_0x20);
-    first_run_set_flag_a(param_1->field_0x8,1);
+    first_run_set_flag_a((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),1);
     if (param_1->field_0x21 == '>') {
       param_1->field_0x21 = 0x1b;
       pcVar1 = (cls_105969f8 *)get_or_init_second_first_run_screen();

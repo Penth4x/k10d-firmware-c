@@ -31,7 +31,7 @@ void send_two_object_messages(int *param_1)
     uint32_t auStack_18[2];
     uint32_t auStack_10[2];
   } frame_;
-  iVar2 = setting_get(param_1[2],0xa9);
+  iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa9);
   if (iVar2 < 10) {
     iVar2 = menu_item_register(*param_1,0x181000b);
     iVar4 = *(int *)(iVar2 + 0xc);

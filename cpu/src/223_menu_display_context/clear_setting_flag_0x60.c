@@ -16,6 +16,6 @@
 void clear_setting_flag_0x60(uint32_t param_1, int param_2, uint32_t param_x2)
 
 {
-  setting_set(param_2,0x60,0);
+  setting_set((CameraSettingsStore *)(uintptr_t)(param_2),0x60,0);
   return;
 }

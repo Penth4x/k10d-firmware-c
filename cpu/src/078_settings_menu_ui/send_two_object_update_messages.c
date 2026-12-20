@@ -32,7 +32,7 @@ uint32_t send_two_object_update_messages(cls_105965fc *param_1,int param_2)
     uint32_t auStack_10[2];
   } frame_;
   if (param_2 == 0x1880014) {
-    iVar2 = setting_get(param_1->field_0x8,0xa9);
+    iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9);
     if (iVar2 < 10) {
       iVar2 = menu_item_register((int)param_1->field_0x0,0x188000a);
       iVar4 = *(int *)(iVar2 + 0xc);

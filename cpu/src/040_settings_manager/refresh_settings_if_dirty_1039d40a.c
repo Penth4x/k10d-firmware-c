@@ -20,10 +20,10 @@ void refresh_settings_if_dirty_1039d40a(int *param_1)
 {
   bool bVar1;
   
-  bVar1 = camera_settings_store_is_dirty((void *)*param_1);
+  bVar1 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   if (bVar1) {
-    settings_refresh_working_copy((void *)*param_1);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   }
-  setting_get(*param_1,0x84);
+  setting_get((CameraSettingsStore *)(uintptr_t)(*param_1),0x84);
   return;
 }

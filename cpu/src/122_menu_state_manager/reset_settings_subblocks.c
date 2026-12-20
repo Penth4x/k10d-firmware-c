@@ -23,15 +23,15 @@ void reset_settings_subblocks(int param_1)
 {
   bool bVar1;
   
-  bVar1 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar1 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar1) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
-  camera_settings_store_set_slot_field_a(*(uint32_t *)(param_1 + 0xc),0,0);
-  camera_settings_store_set_slot_field_b(*(uint32_t *)(param_1 + 0xc),0,0);
-  camera_settings_store_set_slot_field_c(*(uint32_t *)(param_1 + 0xc),0,0);
-  camera_settings_store_set_slot_field_a(*(uint32_t *)(param_1 + 0xc),0,1);
-  camera_settings_store_set_slot_field_b(*(uint32_t *)(param_1 + 0xc),0,1);
-  camera_settings_store_set_slot_field_c(*(uint32_t *)(param_1 + 0xc),0,1);
+  camera_settings_store_set_slot_field_a((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0,0);
+  camera_settings_store_set_slot_field_b((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0,0);
+  camera_settings_store_set_slot_field_c((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0,0);
+  camera_settings_store_set_slot_field_a((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0,1);
+  camera_settings_store_set_slot_field_b((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0,1);
+  camera_settings_store_set_slot_field_c((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0,1);
   return;
 }

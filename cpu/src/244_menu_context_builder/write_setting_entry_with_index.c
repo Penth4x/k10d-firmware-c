@@ -33,17 +33,17 @@ uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
   uVar2 = quantize_exposure_value(uVar2,param_3,param_4,uVar3 & 0xff);
   if (iVar1 < 1) {
-    setting_set(*(int *)(param_1 + 0x14),0x6a,param_2 & 0xff);
-    setting_set(*(int *)(param_1 + 0x14),0x6b,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x6a,param_2 & 0xff);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x6b,uVar2);
     iVar1 = 0x6c;
   }
   else {
     iVar1 = (iVar1 + -1) * 0x80;
-    setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x17a,param_2 & 0xff);
-    setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x17b,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x17a,param_2 & 0xff);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x17b,uVar2);
     iVar1 = iVar1 + 0x17c;
   }
-  setting_set(*(int *)(param_1 + 0x14),iVar1,param_5 & 0xff);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1,param_5 & 0xff);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;
 }

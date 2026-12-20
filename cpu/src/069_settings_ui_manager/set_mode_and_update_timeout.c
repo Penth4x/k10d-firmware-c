@@ -21,7 +21,7 @@ cls_10595f08 * set_mode_and_update_timeout(cls_10595f08 *param_1,int param_2)
     pcVar2 = (cls_10595f08 *)get_or_init_singleton_object_103c8200();
   }
   if ((param_1->field_0x14 == 0xd) || (param_1->field_0x14 == 0xe)) {
-    setting_set(param_1->field_0x8,0x90,(uint)bRam10595f04);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x90,(uint)bRam10595f04);
     pcVar2 = (cls_10595f08 *)get_or_init_sram_object_103d0fa6();
   }
   iVar1 = param_1->field_0x14;

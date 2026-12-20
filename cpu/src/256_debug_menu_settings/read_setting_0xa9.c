@@ -18,6 +18,6 @@
 void read_setting_0xa9(int param_1)
 
 {
-  setting_get(*(int *)(param_1 + 0xc),0xa9);
+  setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xa9);
   return;
 }

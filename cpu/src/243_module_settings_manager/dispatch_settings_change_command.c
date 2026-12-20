@@ -40,7 +40,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
   if (!bVar2) {
     return 0x84;
   }
-  settings_refresh_working_copy((void *)(param_1->field_0x14));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x14)));
   switch(uVar1) {
   case 0:
     uVar9 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));

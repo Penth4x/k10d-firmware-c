@@ -45,7 +45,7 @@ uint32_t query_exposure_status_block(int param_1,int param_2,uint32_t *param_3,i
   }
   uVar9 = *(uint32_t *)(iVar3 + 0x24);
   param_2 = param_2 + -1;
-  iVar3 = setting_get(*(int *)(param_1 + 0x14),0xb2);
+  iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb2);
   uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x174), (int)(param_2));
   iVar5 = map_mode_index_to_code_1045b524(uVar2,uVar4);
   *param_4 = iVar5;
@@ -92,7 +92,7 @@ uint32_t query_exposure_status_block(int param_1,int param_2,uint32_t *param_3,i
   }
   iVar6 = FUN_1051db2e((int)(uVar9), (int)(uVar4), (int)(param_2));
   param_4[0xc] = iVar6;
-  iVar6 = setting_get(*(int *)(param_1 + 0x14),0xb3);
+  iVar6 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb3);
   if (iVar5 == 2) {
     iVar7 = FUN_1051db2e((int)(uVar9), (int)(0x179), (int)(param_2));
     iVar5 = 1;

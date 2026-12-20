@@ -29,7 +29,7 @@ void process_mode_event_flags_10416f34(int param_1)
   uVar5 = *(uint *)(param_1 + 0x1530);
   if ((uVar5 & 4) != 0) {
     if (*(char *)(param_1 + 0x14fd) != '\0') {
-      setting_set(*(int *)(param_1 + 0x7c),0x60,(uint)*(byte *)(param_1 + 0x14fd));
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0x60,(uint)*(byte *)(param_1 + 0x14fd));
       set_setting_and_notify_object(*(uint32_t *)(param_1 + 0x5c),*(uint8_t *)(param_1 + 0x14fd));
       *(uint8_t *)(param_1 + 0x14fd) = 0;
     }
@@ -72,7 +72,7 @@ void process_mode_event_flags_10416f34(int param_1)
     else {
       iVar1 = 0x16b;
     }
-    iVar1 = setting_get(*(int *)(param_1 + 0x7c),iVar1);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),iVar1);
     if (iVar1 != 0) {
       if (uVar3 == 0) {
         uVar2 = 0x5b;
@@ -80,7 +80,7 @@ void process_mode_event_flags_10416f34(int param_1)
       else {
         uVar2 = 0x16b;
       }
-      setting_set(*(int *)(param_1 + 0x7c),uVar2,0);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),uVar2,0);
       iVar1 = get_or_create_singleton_object_104bb22a();
       process_event_with_lock_104b95b0(*(uint32_t *)(iVar1 + 4),0);
     }
@@ -112,7 +112,7 @@ void process_mode_event_flags_10416f34(int param_1)
   if ((uVar5 & 0x2000) != 0) {
     *(uint8_t *)(param_1 + 0x1522) = 0;
     iVar1 = FUN_1052482c((int)test_mode_config_singleton());
-    if (((iVar1 != 0) && (iVar1 = setting_get(*(int *)(param_1 + 0x7c),0xc9), iVar1 == 0)) &&
+    if (((iVar1 != 0) && (iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0xc9), iVar1 == 0)) &&
        (iVar1 = check_object_property_15(*(uint32_t *)(param_1 + 0x5c)), iVar1 == 0)) {
       uVar2 = test_mode_config_singleton();
       apply_setting_pair_to_target(uVar2,0,0);

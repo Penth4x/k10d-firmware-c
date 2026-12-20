@@ -102,7 +102,7 @@ void gui_text_label_get_bounds(int out_rect, GuiTextLabel *self)
   } frame_;
 
   off = camera_settings_mgr_get_instance();
-  off = setting_get(*(int *)(off + 0x10), 0xa9);
+  off = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(off + 0x10)), 0xa9);
   str_ptr = *(uint32_t *)((int)self->str_table + off * 4);
   font_eng = get_or_init_static_buffer_103fe528();
   parse_escaped_string_width((int)&frame_.raw_w, (void *)font_eng, (byte *)str_ptr);
@@ -233,7 +233,7 @@ void gui_text_label_render(GuiTextLabel *self)
   } rec, arg;
 
   settings_mgr = camera_settings_mgr_get_instance();
-  lang = setting_get(*(int *)(settings_mgr + 0x10), 0xa9);
+  lang = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(settings_mgr + 0x10)), 0xa9);
   font_eng = get_or_init_static_buffer_103fe528();
   rec.text = ((uint32_t *)(uintptr_t)self->str_table)[lang];
   rec.x = self->base.x;

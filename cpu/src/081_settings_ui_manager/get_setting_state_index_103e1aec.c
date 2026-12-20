@@ -41,7 +41,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     if (param_2 == 0x182000f) {
       _frm.auStack_38[0] = 0x01820011;
       _frm.auStack_38[1] = 0x01820012;
-      uVar3 = setting_get(param_1->field_0x8,0x39);
+      uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x39);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
         iVar1 = 0;
@@ -54,7 +54,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     else if (param_2 == 0x1820015) {
       _frm.auStack_38[2] = 0x01820017;
       _frm.auStack_38[3] = 0x01820018;
-      uVar3 = setting_get(param_1->field_0x8,0x38);
+      uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x38);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
         iVar1 = 0;
@@ -67,7 +67,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     else if (param_2 == 0x182001b) {
       _frm.auStack_38[4] = 0x0182001d;
       _frm.auStack_38[5] = 0x0182001e;
-      uVar3 = setting_get(param_1->field_0x8,0x3b);
+      uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x3b);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
         iVar1 = 0;
@@ -80,7 +80,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     else if (param_2 == 0x1820021) {
       _frm.auStack_38[6] = 0x01820023;
       _frm.auStack_38[7] = 0x01820024;
-      uVar3 = setting_get(param_1->field_0x8,0x3a);
+      uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x3a);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
         iVar1 = 0;
@@ -93,7 +93,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
     else if (param_2 == 0x1820027) {
       _frm.auStack_38[8] = 0x01820029;
       _frm.auStack_38[9] = 0x0182002a;
-      uVar3 = setting_get(param_1->field_0x8,0x3e);
+      uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x3e);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
         iVar1 = 0;
@@ -109,7 +109,7 @@ uint32_t get_setting_state_index_103e1aec(cls_10596d20 *param_1,int param_2)
       }
       _frm.auStack_38[10] = 0x0182002f;
       _frm.auStack_38[11] = 0x01820030;
-      uVar3 = setting_get(param_1->field_0x8,0x3f);
+      uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x3f);
       iVar1 = 0xff;
       if (bRam10596d1c == uVar3) {
         iVar1 = 0;

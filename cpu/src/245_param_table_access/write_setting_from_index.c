@@ -74,7 +74,7 @@ LAB_104d3f54:
       iVar1 = iVar1 + 0x16f;
     }
   }
-  setting_set(iVar2,iVar1,param_3 & 0xff);
+  setting_set((CameraSettingsStore *)(uintptr_t)(iVar2),iVar1,param_3 & 0xff);
 LAB_104d3f56:
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return uStack_28;

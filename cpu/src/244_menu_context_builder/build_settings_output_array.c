@@ -35,14 +35,14 @@ uint32_t build_settings_output_array(int param_1,int *param_2)
   cls_105a6d8c acStack_24 [7];
   
   puVar8 = auStack_44;
-  settings_refresh_working_copy(*(void **)(param_1 + 0x14));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0x14)));
   iVar1 = camera_settings_mgr_get_instance();
   iVar1 = *(int *)(iVar1 + 4);
   uVar2 = get_or_init_heap_block();
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
-  iVar1 = setting_get(iVar1,0xb3);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(iVar1),0xb3);
   iVar4 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0);
   iVar5 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0);
   *param_2 = iVar5;

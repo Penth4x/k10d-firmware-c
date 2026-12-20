@@ -53,7 +53,7 @@ void invoke_virtual_slot_one_on_objects(cls_1059656c *_self_p1,int param_2)
     iVar2 = menu_item_register(*param_1,0x1800013);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
-    setting_get(param_1[2],0x5c);
+    setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0x5c);
     iVar1 = 1;
     do {
       iVar1 = iVar1 + -1;

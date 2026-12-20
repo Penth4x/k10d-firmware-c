@@ -32,9 +32,9 @@ void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)
   int iVar4;
   
   param_1->field_0xc = param_2;
-  bVar3 = camera_settings_store_is_dirty((char*)(param_1) ->field_0x8);
+  bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x8));
   if (bVar3) {
-    settings_refresh_working_copy((char*)(param_1) ->field_0x8);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x8));
   }
   uVar2 = param_1->field_0xc & 1;
   if ((uVar2 == 1) && (param_1->field_0x38 == '\0')) {

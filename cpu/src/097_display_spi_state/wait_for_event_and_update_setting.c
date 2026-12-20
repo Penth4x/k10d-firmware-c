@@ -52,7 +52,7 @@ void wait_for_event_and_update_setting(int param_1)
   uVar4 = read_bounded_array_element_1051d696(pvVar3,0x18);
   update_camera_state_flags(pvVar2,0x18,uVar4 & 0xfffffff7);
   check_kernel_call_success_10459fea(0x1f4);
-  setting_set(*(int *)(param_1 + 0x7c),0x60,(uint)*(byte *)(param_1 + 0x14fd));
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0x60,(uint)*(byte *)(param_1 + 0x14fd));
   set_setting_and_notify_object(*(uint32_t *)(param_1 + 0x5c),*(uint8_t *)(param_1 + 0x14fd));
   return;
 }

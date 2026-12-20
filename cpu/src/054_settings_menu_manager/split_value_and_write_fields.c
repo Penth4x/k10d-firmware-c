@@ -47,7 +47,7 @@ void split_value_and_write_fields(cls_10594f8c *_self_p1,uint32_t param_2,uint32
     auStack_24[3] = 0x1020050;
     auStack_24[4] = 0x1020051;
     auStack_24[5] = 0x1020052;
-    uVar4 = setting_get(param_1[2],0xab);
+    uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xab);
     uVar2 = 0;
     uVar1 = 0;
     iVar3 = 1;

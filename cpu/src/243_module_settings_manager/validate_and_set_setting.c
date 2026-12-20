@@ -18,25 +18,25 @@ uint32_t validate_and_set_setting(int param_1,int param_2,uint param_3)
   if (!bVar2) {
     return 0x82;
   }
-  bVar3 = camera_settings_store_is_dirty(*(void **)(param_1 + 8));
+  bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 8)));
   bVar2 = false;
   if (bVar3) {
-    settings_refresh_working_copy(*(void **)(param_1 + 8));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 8)));
   }
   if ((param_2 < 0xb1) || (0xd7 < param_2)) {
     if ((param_2 < 0xd9) || (0xff < param_2)) {
       if (((param_2 < 0x101) || (0x127 < param_2)) ||
-         (iVar1 = setting_get(*(int *)(param_1 + 8),0x100), iVar1 == 1)) goto LAB_104d1b7e;
+         (iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0x100), iVar1 == 1)) goto LAB_104d1b7e;
     }
     else {
-      iVar1 = setting_get(*(int *)(param_1 + 8),0xd8);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0xd8);
       if (iVar1 == 1) {
         bVar2 = true;
       }
     }
   }
   else {
-    iVar1 = setting_get(*(int *)(param_1 + 8),0xb0);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0xb0);
     if (iVar1 == 1) {
       bVar2 = true;
     }
@@ -45,6 +45,6 @@ uint32_t validate_and_set_setting(int param_1,int param_2,uint param_3)
     return 0x82;
   }
 LAB_104d1b7e:
-  setting_set(*(int *)(param_1 + 8),param_2,param_3 & 0xff);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),param_2,param_3 & 0xff);
   return 0;
 }

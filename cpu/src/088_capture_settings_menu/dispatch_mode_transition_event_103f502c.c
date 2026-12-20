@@ -37,17 +37,17 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
   } frame_;
   uVar5 = 0;
   if (param_1->field_0x23 == 0xff) {
-    uVar2 = setting_get(param_1->field_0x8,0xa6);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa6);
     param_1->field_0x23 = (char)uVar2;
   }
   if (param_1->field_0x22 == 0xff) {
-    uVar2 = setting_get(param_1->field_0x8,0xa5);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa5);
     param_1->field_0x22 = (char)uVar2;
   }
   if (param_2 == 0x18d00af) {
     iVar3 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x23 + 0x18d0012);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-    iVar3 = setting_get(param_1->field_0x8,0xa8);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa8);
     param_1->field_0x24 = (char)iVar3;
     if (iVar3 == 1) {
       iVar3 = menu_item_register((int)param_1->field_0x0,0x18d005a);
@@ -59,7 +59,7 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
     }
     iVar3 = menu_item_register((int)param_1->field_0x0,(byte)param_1->field_0x22 + 0x18d005d);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-    iVar3 = setting_get(param_1->field_0x8,0xa7);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa7);
     param_1->field_0x24 = (char)iVar3;
     if (iVar3 == 1) {
       iVar3 = menu_item_register((int)param_1->field_0x0,0x18d00a5);
@@ -108,9 +108,9 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
     }
   }
   else if (param_2 == 0x18d000b) {
-    iVar3 = setting_get(param_1->field_0x8,0x96);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x96);
     if (iVar3 == 1) {
-      uVar5 = setting_get(param_1->field_0x8,0xa8);
+      uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa8);
       param_1->field_0x24 = (char)uVar5;
       update_object_fields_and_dispatch(param_1,param_1->field_0x23);
       iVar3 = menu_item_register((int)param_1->field_0x0,0x18d00a8);
@@ -144,7 +144,7 @@ uint32_t dispatch_mode_transition_event_103f502c(cls_10597c80 *param_1,int param
       uVar5 = 0x18d000d;
     }
     else {
-      uVar5 = setting_get(param_1->field_0x8,0xa7);
+      uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa7);
       param_1->field_0x24 = (char)uVar5;
       update_object_fields_and_dispatch(param_1,param_1->field_0x22);
       iVar3 = menu_item_register((int)param_1->field_0x0,0x18d00a6);

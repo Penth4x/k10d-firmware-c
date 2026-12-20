@@ -21,10 +21,10 @@ cls_105977ac * update_setting_and_apply(cls_105977ac *param_1,int param_2,int pa
   param_1->field_0x14 = param_3;
   if (param_2 == 0x187001c) {
     if ((param_3 == 0x11) || (param_3 == 0xe)) {
-      setting_set(param_1->field_0x8,0x7f,(uint)(byte)param_1->field_0x20);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x7f,(uint)(byte)param_1->field_0x20);
     }
     else if ((((param_3 == 7) || (param_3 == 0)) || (param_3 == 1)) || (param_3 == 3)) {
-      setting_set(param_1->field_0x8,0x7f,(uint)(byte)param_1->field_0x20);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x7f,(uint)(byte)param_1->field_0x20);
       param_1->field_0x22 = 0x8c;
       param_1 = (cls_105977ac *)0x0;
     }

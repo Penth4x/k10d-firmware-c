@@ -51,7 +51,7 @@ void apply_setting_change(cls_10597214 *param_1,int param_2)
       uVar3 = (uint)bRam10597213;
       uVar2 = 0x75;
     }
-    setting_set(param_1->field_0x8,uVar2,uVar3);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),uVar2,uVar3);
   }
   return;
 }

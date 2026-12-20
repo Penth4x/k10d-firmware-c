@@ -27,7 +27,7 @@ uint32_t set_setting_from_lookup(int param_1,int param_2,uint8_t param_3)
     uVar1 = get_or_init_heap_block();
     iVar2 = map_index_to_code_1045b55e(uVar1,param_3);
     if (iVar2 != 0xff) {
-      setting_set(*(int *)(param_1 + 0x14),(param_2 + -1) * 0x80 + 0x174,iVar2);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),(param_2 + -1) * 0x80 + 0x174,iVar2);
       uVar3 = 0;
     }
   }

@@ -70,7 +70,7 @@ LAB_104d46b0:
     uVar2 = get_or_init_heap_block();
     iVar1 = *(int *)(param_1 + 0x14);
     uVar2 = find_index_in_sorted_table(uVar2,param_3);
-    setting_set(iVar1,iVar3,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(iVar1),iVar3,uVar2);
   }
 LAB_104d46dc:
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);

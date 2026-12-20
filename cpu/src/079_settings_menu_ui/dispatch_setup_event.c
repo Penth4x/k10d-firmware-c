@@ -26,7 +26,7 @@ int dispatch_setup_event(cls_10596808 *param_1,int param_2)
     uint32_t auStack_10[2];
   } frame_;
   if (param_2 == 0x195006c) {
-    iVar5 = setting_get(param_1->field_0x8,0xa9);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9);
     if (iVar5 < 10) {
       iVar5 = menu_item_register((int)param_1->field_0x0,0x195000a);
       iVar6 = *(int *)(iVar5 + 0xc);
@@ -74,12 +74,12 @@ int dispatch_setup_event(cls_10596808 *param_1,int param_2)
       return 0;
     }
     if (param_1->field_0x22 == 0xff) {
-      iVar5 = first_run_flag_b_done(param_1->field_0x8);
+      iVar5 = first_run_flag_b_done((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8));
       if (iVar5 == 0) {
         param_1->field_0x22 = 0;
       }
       else {
-        uVar4 = setting_get(param_1->field_0x8,0xa7);
+        uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa7);
         param_1->field_0x22 = (char)uVar4;
       }
     }
@@ -97,13 +97,13 @@ int dispatch_setup_event(cls_10596808 *param_1,int param_2)
   if ((byte)param_1->field_0x24 != 0xff) {
     return (byte)param_1->field_0x24 + 0x1950013;
   }
-  iVar6 = first_run_flag_b_done(param_1->field_0x8);
+  iVar6 = first_run_flag_b_done((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8));
   if (iVar6 != 0) {
-    iVar5 = setting_get(param_1->field_0x8,0xa5);
+    iVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa5);
     param_1->field_0x24 = (char)iVar5;
     return iVar5 + 0x1950013;
   }
-  uVar4 = setting_get(param_1->field_0x8,0xa9);
+  uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9);
   switch(uVar4) {
   case 0:
     iVar5 = 0x1950051;

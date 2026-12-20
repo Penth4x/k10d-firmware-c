@@ -19,6 +19,6 @@ uint32_t get_setting_by_index(int param_1,int param_2)
   else {
     iVar2 = *(int *)(DAT_10595458/*ROM*/ + param_2 * 4);
   }
-  uVar1 = setting_get(*(int *)(param_1 + 8),iVar2);
+  uVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),iVar2);
   return uVar1;
 }

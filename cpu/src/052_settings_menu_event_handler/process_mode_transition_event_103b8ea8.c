@@ -77,7 +77,7 @@ void process_mode_transition_event_103b8ea8(cls_10594c54 *param_1)
     }
   }
   else {
-    iVar1 = setting_get(param_1->field_0x68,0x97);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x68),0x97);
     if (iVar1 == 0) {
       uVar3 = 0x8c;
     }

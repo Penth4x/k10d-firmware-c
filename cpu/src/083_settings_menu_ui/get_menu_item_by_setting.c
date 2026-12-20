@@ -37,7 +37,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
     auStack_28[1] = 0x1850014;
     auStack_28[2] = 0x1850016;
     auStack_28[3] = 0x1850018;
-    uVar2 = setting_get(param_1->field_0x8,0x73);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x73);
     iVar1 = 0xff;
     if (bRam1059720c == uVar2) {
       iVar1 = 0;
@@ -57,7 +57,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
   else if (param_2 == 0x185001d) {
     auStack_28[4] = 0x1850020;
     auStack_28[5] = 0x185001f;
-    uVar2 = setting_get(param_1->field_0x8,0x74);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x74);
     iVar1 = 0xff;
     if (bRam10597210 == uVar2) {
       iVar1 = 0;
@@ -74,7 +74,7 @@ uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)
     }
     auStack_28[6] = 0x1850026;
     auStack_28[7] = 0x1850025;
-    uVar2 = setting_get(param_1->field_0x8,0x75);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x75);
     iVar1 = 0xff;
     if (bRam10597212 == uVar2) {
       iVar1 = 0;

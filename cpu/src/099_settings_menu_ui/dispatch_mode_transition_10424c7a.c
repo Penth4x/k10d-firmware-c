@@ -19,7 +19,7 @@ cls_1059de3c * dispatch_mode_transition_10424c7a(cls_1059de3c *param_1,int param
   *(int *)&param_1->field_0x14 = param_2;
   pcVar2 = param_1;
   if (param_2 == 0x27) {
-    iVar1 = setting_get(param_1->field_0x8,0xb0);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0);
     if (iVar1 == 0) {
       pcVar2 = (cls_1059de3c *)initialize_singleton_object_103d4044();
     }

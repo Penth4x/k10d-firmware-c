@@ -32,7 +32,7 @@ void render_two_objects_by_setting_103bd7be(cls_10594e70 *_self_p1)
     uint32_t auStack_18[2];
     uint32_t auStack_10[2];
   } frame_;
-  iVar2 = setting_get(param_1[2],0xa9);
+  iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa9);
   if (iVar2 < 10) {
     iVar2 = menu_item_register(*param_1,0x1010056);
     iVar4 = *(int *)(iVar2 + 0xc);

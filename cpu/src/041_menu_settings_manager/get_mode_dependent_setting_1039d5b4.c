@@ -23,9 +23,9 @@ uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
   uint uVar2;
   int iVar4;
   
-  bVar3 = camera_settings_store_is_dirty((void *)*param_1);
+  bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   if (bVar3) {
-    settings_refresh_working_copy((void *)*param_1);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   }
   iVar1 = get_or_create_singleton_object_104fb12e();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
@@ -58,7 +58,7 @@ uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
       iVar4 = 0x159;
     }
   }
-  iVar1 = setting_get(iVar1,iVar4);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(iVar1),iVar4);
 LAB_1039d630:
   return *(uint32_t *)(DAT_10563e90/*ROM*/ + iVar1 * 4);
 }

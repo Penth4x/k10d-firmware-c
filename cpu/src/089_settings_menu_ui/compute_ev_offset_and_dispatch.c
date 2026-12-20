@@ -55,7 +55,7 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar10;
   bVar10 = read_byte_at_offset_six((char *)((int)param_1 + 0x2e));
   *(ushort *)(param_1 + 10) = (ushort)bVar10;
-  iVar6 = setting_get(param_1[2],0xa4);
+  iVar6 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa4);
   *(char *)((int)param_1 + 0x25) = (char)iVar6;
   if (iVar6 == 0) {
     iVar6 = menu_item_register(*param_1,0x18f006a);
@@ -181,8 +181,8 @@ void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
     (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
   }
   cVar3 = *(char *)(param_1 + 9);
-  iVar6 = setting_get(param_1[2],0xa7);
-  iVar13 = setting_get(param_1[2],0xa5);
+  iVar6 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa7);
+  iVar13 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa5);
   uVar5 = *(uint *)(iVar13 * 4 + 0x10597f98/*ROM*/);
   if (iVar6 == 1) {
     uVar5 = uVar5 + 0xe10;

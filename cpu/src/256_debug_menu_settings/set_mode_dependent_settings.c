@@ -201,8 +201,8 @@ void set_mode_dependent_settings(int param_1,uint32_t param_2,uint32_t param_3,u
   default:
     uVar4 = 0;
   }
-  setting_set(*(int *)(param_1 + 0xc),uVar3,param_2);
-  setting_set(*(int *)(param_1 + 0xc),uVar4,param_3);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),uVar3,param_2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),uVar4,param_3);
   process_event_with_7x7_check(*(uint32_t *)(param_1 + 0x20),param_2,param_3);
   return;
 }

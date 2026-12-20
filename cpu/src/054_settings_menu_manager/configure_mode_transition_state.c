@@ -83,7 +83,7 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
   iVar9 = FUN_10534358((uint32_t *)(uVar3), (int)(0x2c));
   uVar3 = get_or_init_sram_block_105342fe();
   iVar7 = FUN_10534358((uint32_t *)(uVar3), (int)(0x1a));
-  iVar8 = setting_get(param_1->field_0x8,0xd2);
+  iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xd2);
   if (((iVar8 == 1) && (((iVar9 == 0 || (iVar9 == 1)) || (iVar9 == 2)))) ||
      ((iVar9 == 2 && (iVar7 == 1)))) {
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,1);

@@ -45,22 +45,22 @@ void update_six_settings_from_calcs(int param_1, uint32_t param_2, uint32_t para
   }
   uVar7 = check_object_property_43(param_1);
   if (uVar7 == 0) {
-    setting_set(*(int *)(param_1 + 0xc),6,uVar4);
-    setting_set(*(int *)(param_1 + 0xc),0xc,uVar5);
-    setting_set(*(int *)(param_1 + 0xc),9,uVar6);
-    setting_set(*(int *)(param_1 + 0xc),5,uVar1);
-    setting_set(*(int *)(param_1 + 0xc),0xb,uVar2);
-    setting_set(*(int *)(param_1 + 0xc),8,uVar3);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),6,uVar4);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xc,uVar5);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),9,uVar6);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),5,uVar1);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xb,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),8,uVar3);
   }
   else {
     uVar7 = check_object_property_43(param_1);
     if (uVar7 != 0) {
-      setting_set(*(int *)(param_1 + 0xc),0x12e,uVar4);
-      setting_set(*(int *)(param_1 + 0xc),0x134,uVar5);
-      setting_set(*(int *)(param_1 + 0xc),0x131,uVar6);
-      setting_set(*(int *)(param_1 + 0xc),0x12d,uVar1);
-      setting_set(*(int *)(param_1 + 0xc),0x133,uVar2);
-      setting_set(*(int *)(param_1 + 0xc),0x130,uVar3);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x12e,uVar4);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x134,uVar5);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x131,uVar6);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x12d,uVar1);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x133,uVar2);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x130,uVar3);
     }
   }
   send_two_mmio_commands(*(uint32_t *)(param_1 + 0x20),param_2,param_3,1);

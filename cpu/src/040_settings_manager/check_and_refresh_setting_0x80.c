@@ -13,10 +13,10 @@ bool check_and_refresh_setting_0x80(int *param_1)
   bool bVar2;
   int iVar1;
   
-  bVar2 = camera_settings_store_is_dirty((void *)*param_1);
+  bVar2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   if (bVar2) {
-    settings_refresh_working_copy((void *)*param_1);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   }
-  iVar1 = setting_get(*param_1,0x80);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*param_1),0x80);
   return iVar1 != 0;
 }

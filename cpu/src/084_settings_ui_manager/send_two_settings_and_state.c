@@ -28,8 +28,8 @@ void send_two_settings_and_state(int param_1)
   int iVar4;
   uint8_t auStack_10 [8];
   
-  uVar1 = setting_get(*(int *)(param_1 + 8),0xa5);
-  iVar2 = setting_get(*(int *)(param_1 + 8),0xa7);
+  uVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0xa5);
+  iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 8)),0xa7);
   iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
 
   rtc_clock_get_home_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(param_1 + 0x2c), uVar1, iVar2 != 0);

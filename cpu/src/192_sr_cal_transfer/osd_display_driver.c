@@ -322,9 +322,9 @@ void osd_display_driver_init_lcd_panel(OsdDisplayDriver *self)
   tmp = nv_settings_subsystem_get_instance();
   nv_settings_mgr_get_module(*(void **)(tmp + 4), 7);
   cal_addr = return_sram_address_10436cf4();
-  dirty = camera_settings_store_is_dirty((void *)(uintptr_t)self->settings_store);
+  dirty = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
   if (dirty) {
-    settings_refresh_working_copy((void *)(uintptr_t)self->settings_store);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
   }
   tmp = *(int *)(self->lcd_panel_drv + 4);
   (((vtbl_entry *)(tmp))[3].fn)((int)self->lcd_panel_drv + (int)((vtbl_entry *)(tmp))[3].adj, 0);
@@ -336,7 +336,7 @@ void osd_display_driver_init_lcd_panel(OsdDisplayDriver *self)
   dispatch_on_flag_param((void *)(uintptr_t)self->lcd_panel_drv, 1);
   call_helper_with_flag_one_104436aa((char *)(uintptr_t)self->lcd_panel_drv);
   cal_addr = self->lcd_panel_drv;
-  tmp = setting_get((int)self->settings_store, 0x98);
+  tmp = setting_get((CameraSettingsStore *)(uintptr_t)((int)self->settings_store), 0x98);
   clamp_and_write_byte_field((void *)(uintptr_t)cal_addr, (int)bright_tbl[tmp]);
   check_kernel_call_success_10459fea(0x64);
   return;
@@ -794,9 +794,9 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
   int status;
 
   if (self->output_mode != 3) {
-    flag = camera_settings_store_is_dirty((void *)(uintptr_t)self->settings_store);
+    flag = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
     if (flag) {
-      settings_refresh_working_copy((void *)(uintptr_t)self->settings_store);
+      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
     }
     flag = test_flag_set((void *)(uintptr_t)self->tv_cable_det);
     if (flag) {
@@ -833,7 +833,7 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
         call_two_initializers_with_zero(self->disp_layer_drv);
         call_subroutine_with_zero(self->disp_ctrl_drv);
       }
-      status = setting_get((int)self->settings_store, 0xaa);
+      status = setting_get((CameraSettingsStore *)(uintptr_t)((int)self->settings_store), 0xaa);
       if (status == 1) {
         write_thirty_two_config_values(self->disp_ctrl_drv);
         call_subroutine_with_0x8000(self->disp_layer_drv);
@@ -879,9 +879,9 @@ void osd_display_driver_configure_output(OsdDisplayDriver *self, uint32_t layer_
   bool flag;
   int tv_std;
 
-  flag = camera_settings_store_is_dirty((void *)(uintptr_t)self->settings_store);
+  flag = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
   if (flag) {
-    settings_refresh_working_copy((void *)(uintptr_t)self->settings_store);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
   }
   flag = test_flag_set((void *)(uintptr_t)self->tv_cable_det);
   if (flag) {
@@ -895,7 +895,7 @@ void osd_display_driver_configure_output(OsdDisplayDriver *self, uint32_t layer_
   }
   else {
     self->lcd_active = 0;
-    tv_std = setting_get((int)self->settings_store, 0xaa);
+    tv_std = setting_get((CameraSettingsStore *)(uintptr_t)((int)self->settings_store), 0xaa);
     if (tv_std == 1) {
       osd_display_driver_set_mode_pal(self, layer_b_fb, layer_a_fb);
     }

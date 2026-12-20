@@ -21,10 +21,10 @@ void store_setting_value_by_id(cls_105999ec *param_1,int param_2)
 {
   param_1->field_0x18 = param_2;
   if (param_2 == 0x1ba000e) {
-    setting_set(param_1->field_0x8,0x72,(uint)bRam105999e8);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x72,(uint)bRam105999e8);
   }
   else if (param_2 == 0x1ba000d) {
-    setting_set(param_1->field_0x8,0x72,(uint)bRam105999e9);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x72,(uint)bRam105999e9);
   }
   return;
 }

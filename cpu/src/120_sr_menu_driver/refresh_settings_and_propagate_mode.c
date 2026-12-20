@@ -15,7 +15,7 @@ void refresh_settings_and_propagate_mode(int param_1,int *param_2,int param_3)
   uint uVar2;
   uint32_t uVar3;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   uVar3 = 0;
   uVar2 = 8;
   if (param_2 != (int *)0x0) {

@@ -27,7 +27,7 @@ cls_10594f8c * dispatch_mode_transition_103c0586(cls_10594f8c *param_1,int param
       pcVar2 = (cls_10594f8c *)get_or_init_singleton_object_103c74d0();
     }
     if (param_1->field_0x18 == 0x28) {
-      iVar1 = setting_get(param_1->field_0x8,0xb0);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0);
       if (iVar1 == 0) {
         pcVar2 = (cls_10594f8c *)initialize_singleton_object_103d4044();
       }

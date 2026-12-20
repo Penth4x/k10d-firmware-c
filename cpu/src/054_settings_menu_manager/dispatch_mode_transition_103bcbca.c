@@ -31,7 +31,7 @@ cls_10594e70 * dispatch_mode_transition_103bcbca(cls_10594e70 *param_1,int param
       pcVar2 = (cls_10594e70 *)get_or_init_singleton_object_103c74d0();
     }
     if (param_1->field_0x18 == 0x28) {
-      iVar1 = setting_get(param_1->field_0x8,0xb0);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0);
       if (iVar1 == 0) {
         pcVar2 = (cls_10594e70 *)initialize_singleton_object_103d4044();
       }
@@ -78,7 +78,7 @@ cls_10594e70 * dispatch_mode_transition_103bcbca(cls_10594e70 *param_1,int param
       pcVar2 = (cls_10594e70 *)get_or_init_singleton_object_103c74d0();
     }
     else if (iVar1 == 0xe) {
-      iVar1 = setting_get(param_1->field_0x8,0xb0);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0);
       if (iVar1 == 0) {
         pcVar2 = (cls_10594e70 *)initialize_singleton_object_103d4044();
       }

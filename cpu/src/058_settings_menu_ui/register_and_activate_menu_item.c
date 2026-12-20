@@ -36,9 +36,9 @@ void register_and_activate_menu_item(cls_10595788 *param_1,uint16_t param_2)
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,1);
   }
-  bVar3 = camera_settings_store_is_dirty((char*)(param_1) ->field_0x8);
+  bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x8));
   if (bVar3) {
-    settings_refresh_working_copy((char*)(param_1) ->field_0x8);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x8));
   }
   check_mode_transition_validity(&param_1->field_0x0,0);
   return;

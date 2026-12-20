@@ -170,28 +170,28 @@ code_r0x1050b9be:
            (cVar3 = *(char *)(*(int *)(iVar9 + 0x7f8) + 0x216c), cVar3 != '\0')) {
           iVar6 = camera_settings_mgr_get_instance();
           pvVar8 = *(void **)(iVar6 + 8);
-          settings_refresh_working_copy(pvVar8);
+          settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar8));
           iVar6 = *(int *)(iVar9 + 0x244);
           iVar6 = (((vtbl_entry*)(iVar6))[2].fn)(iVar9 + 0x244 + (int)((vtbl_entry*)(iVar6))[2].adj,0x19);
           if (iVar6 == 0x12) {
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x120);
             *piVar14 = 0;
-            camera_settings_store_set_bank_table_u16((int)pvVar8,0,0,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0,0,(uint)uVar2,*piVar14);
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x126);
             *piVar14 = 0;
-            camera_settings_store_set_bank_table_u16((int)pvVar8,0,1,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0,1,(uint)uVar2,*piVar14);
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x122);
             *piVar14 = 0;
-            camera_settings_store_set_bank_table_u16((int)pvVar8,0,2,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0,2,(uint)uVar2,*piVar14);
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x124);
             *piVar14 = 0;
-            camera_settings_store_set_bank_table_u16((int)pvVar8,0,3,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0,3,(uint)uVar2,*piVar14);
           }
           else {
-            camera_settings_store_set_table38_u16(pvVar8,0,0,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x120));
-            camera_settings_store_set_table38_u16(pvVar8,0,1,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x126));
-            camera_settings_store_set_table38_u16(pvVar8,0,2,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x122));
-            camera_settings_store_set_table38_u16(pvVar8,0,3,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x124));
+            camera_settings_store_set_table38_u16((CameraSettingsStore *)(uintptr_t)(pvVar8),0,0,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x120));
+            camera_settings_store_set_table38_u16((CameraSettingsStore *)(uintptr_t)(pvVar8),0,1,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x126));
+            camera_settings_store_set_table38_u16((CameraSettingsStore *)(uintptr_t)(pvVar8),0,2,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x122));
+            camera_settings_store_set_table38_u16((CameraSettingsStore *)(uintptr_t)(pvVar8),0,3,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x124));
           }
         }
         _cfg_6c.uStack_5c = (short)((int)(uint)*(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x22) >> 3);

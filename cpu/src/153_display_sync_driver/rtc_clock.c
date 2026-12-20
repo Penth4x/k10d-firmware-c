@@ -429,11 +429,11 @@ uint32_t rtc_clock_get_home_city(RtcClock *self)
 {
   bool bv1;
   
-  bv1 = camera_settings_store_is_dirty(self->settings);
+  bv1 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(self->settings));
   if (bv1) {
-    settings_refresh_working_copy(self->settings);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(self->settings));
   }
-  return setting_get((int)(uintptr_t)self->settings,0xa5);
+  return setting_get((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)self->settings),0xa5);
 }
 
 /* @k10d rtc_clock_get_dest_city @ 0x1046cb1a
@@ -453,11 +453,11 @@ uint32_t rtc_clock_get_dest_city(RtcClock *self)
 {
   bool bv1;
   
-  bv1 = camera_settings_store_is_dirty(self->settings);
+  bv1 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(self->settings));
   if (bv1) {
-    settings_refresh_working_copy(self->settings);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(self->settings));
   }
-  return setting_get((int)(uintptr_t)self->settings,0xa6);
+  return setting_get((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)self->settings),0xa6);
 }
 
 /* @k10d rtc_clock_is_home_dst @ 0x1046cb50
@@ -478,11 +478,11 @@ bool rtc_clock_is_home_dst(RtcClock *self)
   bool bv2;
   int iv1;
   
-  bv2 = camera_settings_store_is_dirty(self->settings);
+  bv2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(self->settings));
   if (bv2) {
-    settings_refresh_working_copy(self->settings);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(self->settings));
   }
-  iv1 = setting_get((int)(uintptr_t)self->settings,0xa7);
+  iv1 = setting_get((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)self->settings),0xa7);
   return iv1 != 0;
 }
 
@@ -504,11 +504,11 @@ bool rtc_clock_is_dest_dst(RtcClock *self)
   bool bv2;
   int iv1;
   
-  bv2 = camera_settings_store_is_dirty(self->settings);
+  bv2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(self->settings));
   if (bv2) {
-    settings_refresh_working_copy(self->settings);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(self->settings));
   }
-  iv1 = setting_get((int)(uintptr_t)self->settings,0xa8);
+  iv1 = setting_get((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)self->settings),0xa8);
   return iv1 != 0;
 }
 
@@ -530,11 +530,11 @@ bool rtc_clock_is_dest_active(RtcClock *self)
   bool bv2;
   int iv1;
   
-  bv2 = camera_settings_store_is_dirty(self->settings);
+  bv2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(self->settings));
   if (bv2) {
-    settings_refresh_working_copy(self->settings);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(self->settings));
   }
-  iv1 = setting_get((int)(uintptr_t)self->settings,0x96);
+  iv1 = setting_get((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)self->settings),0x96);
   return iv1 != 0;
 }
 

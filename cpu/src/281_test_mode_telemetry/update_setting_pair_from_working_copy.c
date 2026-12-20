@@ -35,21 +35,21 @@ void update_setting_pair_from_working_copy(int param_1)
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
   iVar1 = camera_settings_mgr_get_instance();
   pvVar5 = *(void **)(iVar1 + 8);
-  settings_refresh_working_copy(pvVar5);
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar5));
   if (uVar2 == 0) {
     iVar1 = 0x51;
   }
   else {
     iVar1 = 0x161;
   }
-  uVar3 = setting_get((int)pvVar5,iVar1);
+  uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar5),iVar1);
   if (uVar2 == 0) {
     iVar1 = 0x54;
   }
   else {
     iVar1 = 0x164;
   }
-  uVar4 = setting_get((int)pvVar5,iVar1);
+  uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar5),iVar1);
   uVar6 = 2;
   if (*(char *)(param_1 + 4) == '\0') {
     uVar6 = uVar3;

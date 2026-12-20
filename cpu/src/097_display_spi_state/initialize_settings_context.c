@@ -33,8 +33,8 @@ void initialize_settings_context(int param_1)
   *(uint32_t *)(param_1 + 0x14f8) = *(uint32_t *)(param_1 + 0x84);
   *(uint8_t *)(param_1 + 0x14fc) = 0;
   *(uint8_t *)(param_1 + 0x14f4) = 1;
-  settings_refresh_working_copy(*(void **)(param_1 + 0x7c));
-  uVar4 = setting_get(*(int *)(param_1 + 0x7c),0x60);
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0x7c)));
+  uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0x60);
   *(char *)(param_1 + 0x14fd) = (char)uVar4;
   return;
 }

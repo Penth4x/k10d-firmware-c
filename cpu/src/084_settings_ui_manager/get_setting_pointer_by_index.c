@@ -31,7 +31,7 @@ uint32_t get_setting_pointer_by_index(cls_1059796c *param_1,int param_2)
     auStack_1c[2] = 0x1ae0014;
     auStack_1c[3] = 0x1ae0018;
     auStack_1c[4] = 0x1ae001c;
-    uVar3 = setting_get(param_1->field_0x8,0xc6);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xc6);
     iVar2 = 0xff;
     if (bRam10597964 == uVar3) {
       iVar2 = 0;

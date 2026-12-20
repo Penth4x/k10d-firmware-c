@@ -33,7 +33,7 @@ uint32_t compute_and_store_setting_value_104d3a8a(int param_1,uint param_2)
   else {
     iVar1 = (iVar1 + -1) * 0x80 + 0x128;
   }
-  setting_set(*(int *)(param_1 + 0x14),iVar1,param_2 & 0xff);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1,param_2 & 0xff);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;
 }

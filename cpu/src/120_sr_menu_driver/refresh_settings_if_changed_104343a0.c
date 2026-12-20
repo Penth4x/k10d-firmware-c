@@ -21,9 +21,9 @@ void refresh_settings_if_changed_104343a0(int param_1)
 {
   bool bVar1;
   
-  bVar1 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar1 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar1) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
   write_exposure_settings_from_object(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc));
   return;

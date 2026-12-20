@@ -80,46 +80,46 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   if (iVar1 < 1) {
     if (iVar2 == 0xf) {
       if (0 < (int)param_2) {
-        setting_set(*(int *)(param_1 + 0x14),0x69,iStack_50);
+        setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x69,iStack_50);
       }
     }
     else {
-      setting_set(*(int *)(param_1 + 0x14),4,(uint)auStack_11[0]);
-      setting_set(*(int *)(param_1 + 0x14),7,(uint)auStack_11[1]);
-      setting_set(*(int *)(param_1 + 0x14),10,(uint)auStack_11[2]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),4,(uint)auStack_11[0]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),7,(uint)auStack_11[1]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),10,(uint)auStack_11[2]);
     }
     if (0 < (int)param_3) {
-      setting_set(*(int *)(param_1 + 0x14),5,(uint)auStack_11[3]);
-      setting_set(*(int *)(param_1 + 0x14),8,(uint)auStack_11[4]);
-      setting_set(*(int *)(param_1 + 0x14),0xb,(uint)auStack_11[5]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),5,(uint)auStack_11[3]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),8,(uint)auStack_11[4]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb,(uint)auStack_11[5]);
     }
     if (0 < (int)param_4) {
-      setting_set(*(int *)(param_1 + 0x14),6,(uint)auStack_11[6]);
-      setting_set(*(int *)(param_1 + 0x14),9,(uint)auStack_11[7]);
-      setting_set(*(int *)(param_1 + 0x14),0xc,(uint)auStack_11[8]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),6,(uint)auStack_11[6]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),9,(uint)auStack_11[7]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xc,(uint)auStack_11[8]);
     }
   }
   else {
     iVar1 = (iVar1 + -1) * 0x80;
     if (iVar2 == 0xf) {
       if (0 < (int)param_2) {
-        setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x179,iStack_50);
+        setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x179,iStack_50);
       }
     }
     else {
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 300,(uint)auStack_11[0]);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12f,(uint)auStack_11[1]);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x132,(uint)auStack_11[2]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 300,(uint)auStack_11[0]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x12f,(uint)auStack_11[1]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x132,(uint)auStack_11[2]);
     }
     if (0 < (int)param_3) {
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12d,(uint)auStack_11[3]);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x130,(uint)auStack_11[4]);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x133,(uint)auStack_11[5]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x12d,(uint)auStack_11[3]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x130,(uint)auStack_11[4]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x133,(uint)auStack_11[5]);
     }
     if (0 < (int)param_4) {
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x12e,(uint)auStack_11[6]);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x131,(uint)auStack_11[7]);
-      setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x134,(uint)auStack_11[8]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x12e,(uint)auStack_11[6]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x131,(uint)auStack_11[7]);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x134,(uint)auStack_11[8]);
     }
   }
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_30), 2);

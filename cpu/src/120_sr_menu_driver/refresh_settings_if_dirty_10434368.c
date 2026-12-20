@@ -21,9 +21,9 @@ void refresh_settings_if_dirty_10434368(int param_1)
 {
   bool bVar1;
   
-  bVar1 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar1 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar1) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
   apply_setting_dependent_actions(*(int *)(param_1 + 0x28),*(void **)(param_1 + 0xc));
   return;

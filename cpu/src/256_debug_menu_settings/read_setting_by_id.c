@@ -33,5 +33,5 @@ uint32_t read_setting_by_id(int param_1)
       iVar2 = 0x163;
     }
   }
-  return setting_get(*(int *)(param_1 + 0xc),iVar2);
+  return setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar2);
 }

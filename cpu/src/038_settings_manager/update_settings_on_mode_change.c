@@ -55,16 +55,16 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
   if (iVar7 != iVar2) {
     iVar7 = camera_settings_mgr_get_instance();
     pvVar8 = *(void **)(iVar7 + 0x14);
-    bVar6 = camera_settings_store_is_dirty(pvVar8);
+    bVar6 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(pvVar8));
     if (bVar6) {
-      settings_refresh_working_copy(pvVar8);
+      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar8));
     }
-    iVar7 = setting_get((int)pvVar8,0x51);
-    iVar2 = setting_get((int)pvVar8,0x54);
-    uVar1 = setting_get((int)pvVar8,0x53);
-    uVar3 = setting_get((int)pvVar8,0x52);
-    uVar4 = setting_get((int)pvVar8,0xc2);
-    uVar5 = setting_get((int)pvVar8,0x5b);
+    iVar7 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0x51);
+    iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0x54);
+    uVar1 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0x53);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0x52);
+    uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0xc2);
+    uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar8),0x5b);
     puVar10[3] = (char)uVar3;
     puVar10[7] = (char)uVar4;
     puVar10[0xb] = (char)uVar5;

@@ -45,7 +45,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     uint32_t tbl[2];
     tbl[0] = 0x01050014;
     tbl[1] = 0x01050016;
-    uVar3 = setting_get(param_1->field_0x8,0x9c);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x9c);
     iVar2 = 0xff;
     if (bRam105958c8 == uVar3) {
       iVar2 = 0;
@@ -61,7 +61,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     tbl[0] = 0x0105001f;
     tbl[1] = 0x01050021;
     tbl[2] = 0x01050023;
-    uVar3 = setting_get(param_1->field_0x8,0x99);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x99);
     iVar2 = 0xff;
     if (bRam105958ca == uVar3) {
       iVar2 = 0;
@@ -79,7 +79,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     uint32_t tbl[2];
     tbl[0] = 0x0105002c;
     tbl[1] = 0x0105002e;
-    uVar3 = setting_get(param_1->field_0x8,0xaa);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xaa);
     iVar2 = 0xff;
     if (bRam105958cd == uVar3) {
       iVar2 = 0;
@@ -90,7 +90,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     return ((uint)iVar2 < 2) ? tbl[iVar2] : 0;
   }
   if (param_2 == 0x105005d) {
-    uVar5 = setting_get(param_1->field_0x8,0x98);
+    uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x98);
     param_1->field_0x23 = (char)uVar5;
     return 0x1050037;
   }
@@ -122,7 +122,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     tbl[3] = 0x1050068;
     tbl[4] = 0x105006a;
     tbl[5] = 0x105006c;
-    uVar4 = setting_get(param_1->field_0x8,0x9b);
+    uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x9b);
     uVar1 = 0xff;
     uVar3 = 0;
     iVar2 = 1;
@@ -150,7 +150,7 @@ uint32_t map_setting_to_option_id(cls_105958e8 *param_1,int param_2)
     tbl[1] = 0x1050077;
     tbl[2] = 0x1050079;
     tbl[3] = 0x105007b;
-    uVar3 = setting_get(param_1->field_0x8,0x97);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x97);
     iVar2 = 0xff;
     if (bRam105958d5 == uVar3) {
       iVar2 = 0;

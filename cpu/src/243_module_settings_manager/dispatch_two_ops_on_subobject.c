@@ -24,8 +24,8 @@ uint32_t dispatch_two_ops_on_subobject(int param_1,uint32_t param_2)
   
   bVar2 = check_field_at_offset_0x18(param_1);
   if (bVar2) {
-    camera_settings_store_set_header_magic(*(uint32_t *)(param_1 + 8),param_2);
-    camera_settings_store_set_footer_magic(*(uint32_t *)(param_1 + 8),param_2);
+    camera_settings_store_set_header_magic((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 8)),param_2);
+    camera_settings_store_set_footer_magic((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 8)),param_2);
     uVar1 = 0;
   }
   else {

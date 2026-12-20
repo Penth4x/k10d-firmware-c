@@ -34,7 +34,7 @@ void store_event_and_apply_setting(cls_105977ac *param_1,int param_2)
   else {
     bVar1 = bRam105977a8;
     if ((param_2 == 0x1870020) || (bVar1 = bRam105977a9, param_2 == 0x187001f)) {
-      setting_set(param_1->field_0x8,0x80,(uint)bVar1);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x80,(uint)bVar1);
     }
   }
   return;

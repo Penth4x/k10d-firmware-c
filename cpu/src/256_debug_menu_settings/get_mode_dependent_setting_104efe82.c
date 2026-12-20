@@ -21,7 +21,7 @@ uint32_t get_mode_dependent_setting_104efe82(int param_1,int param_2)
   uint32_t uVar2;
   int iVar3;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   uVar1 = check_object_property_43(param_1);
   iVar3 = 0;
   if (uVar1 == 0) {
@@ -49,6 +49,6 @@ uint32_t get_mode_dependent_setting_104efe82(int param_1,int param_2)
       }
     }
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar3);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar3);
   return uVar2;
 }

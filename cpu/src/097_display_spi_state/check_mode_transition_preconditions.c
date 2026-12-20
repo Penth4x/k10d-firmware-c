@@ -32,7 +32,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
     if (iVar1 == 0) {
       return;
     }
-    iVar1 = setting_get(*(int *)(param_1 + 0x7c),0xc9);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0xc9);
     if (iVar1 != 0) {
       return;
     }
@@ -59,7 +59,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
     if (iVar1 == 0) {
       return;
     }
-    iVar1 = setting_get(*(int *)(param_1 + 0x7c),0xc9);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0xc9);
     if (iVar1 != 0) {
       return;
     }

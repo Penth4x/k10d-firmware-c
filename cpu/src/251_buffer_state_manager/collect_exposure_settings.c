@@ -39,7 +39,7 @@ uint32_t collect_exposure_settings(void)
   puVar10 = frame_.auStack_34;
   iVar1 = camera_settings_mgr_get_instance();
   pvVar9 = *(void **)(iVar1 + 0x18);
-  settings_refresh_working_copy(pvVar9);
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar9));
   iVar1 = get_or_create_singleton_object_104fb12e();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
   if (uVar2 == 0) {
@@ -48,30 +48,30 @@ uint32_t collect_exposure_settings(void)
   else {
     iVar1 = 0x161;
   }
-  iVar1 = setting_get((int)pvVar9,iVar1);
-  iVar3 = setting_get((int)pvVar9,0x54);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar9),iVar1);
+  iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar9),0x54);
   if (uVar2 == 0) {
     iVar8 = 0x53;
   }
   else {
     iVar8 = 0x163;
   }
-  uVar4 = setting_get((int)pvVar9,iVar8);
+  uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar9),iVar8);
   if (uVar2 == 0) {
     iVar8 = 0x52;
   }
   else {
     iVar8 = 0x162;
   }
-  uVar5 = setting_get((int)pvVar9,iVar8);
-  uVar6 = setting_get((int)pvVar9,0xc2);
+  uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar9),iVar8);
+  uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar9),0xc2);
   if (uVar2 == 0) {
     iVar8 = 0x5b;
   }
   else {
     iVar8 = 0x16b;
   }
-  uVar7 = setting_get((int)pvVar9,iVar8);
+  uVar7 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar9),iVar8);
   puVar10[3] = (char)uVar5;
   puVar10[7] = (char)uVar6;
   puVar10[0xb] = (char)uVar7;

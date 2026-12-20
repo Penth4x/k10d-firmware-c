@@ -28,7 +28,7 @@ void dispatch_two_virtual_commands_103c801e(int *param_1)
   int iVar5;
   uint32_t auStack_10 [2];
   
-  iVar2 = setting_get(param_1[2],0xa9);
+  iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa9);
   uVar4 = (uint)*(byte *)(iVar2 + 0x10595778/*ROM*/) * -0x18 + 0x278 & 0xffff;
   iVar2 = menu_item_register(*param_1,0x1030027);
   iVar5 = *(int *)(iVar2 + 0xc);

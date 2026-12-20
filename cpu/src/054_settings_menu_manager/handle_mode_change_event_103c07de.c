@@ -49,7 +49,7 @@ cls_10594f8c * handle_mode_change_event_103c07de(cls_10594f8c *param_1,int param
       apply_setting_from_table(param_1,0x47,(uint)(byte)param_1->field_0x30);
     }
     else if ((((iVar1 == 7) || (iVar1 == 0)) || (iVar1 == 1)) || (iVar1 == 3)) {
-      setting_set(param_1->field_0x8,0x54,(uint)(byte)param_1->field_0x30);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x54,(uint)(byte)param_1->field_0x30);
       param_1->field_0x33 = 0x8c;
       pcVar2 = (cls_10594f8c *)0x0;
     }

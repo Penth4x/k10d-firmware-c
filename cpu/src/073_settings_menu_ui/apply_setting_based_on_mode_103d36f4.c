@@ -34,21 +34,21 @@ cls_105961e8 * apply_setting_based_on_mode_103d36f4(cls_105961e8 *param_1,int pa
   }
   if ((param_1->field_0x14 == 0xe) || (param_1->field_0x14 == 0x11)) {
     if (param_1->field_0x18 == 0x1b5000a) {
-      setting_set(param_1->field_0x8,0xc3,(uint)bRam105961e4);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xc3,(uint)bRam105961e4);
       pcVar2 = (cls_105961e8 *)get_or_init_sram_object_103c40b8();
     }
     if (param_1->field_0x18 == 0x1b5000f) {
-      setting_set(param_1->field_0x8,0xc3,(uint)bRam105961e5);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xc3,(uint)bRam105961e5);
       pcVar2 = (cls_105961e8 *)get_or_init_sram_object_103c40b8();
     }
   }
   iVar1 = param_1->field_0x14;
   if (((iVar1 == 7) || (iVar1 == 0)) || (iVar1 == 1)) {
     if (param_1->field_0x18 == 0x1b5000a) {
-      setting_set(param_1->field_0x8,0xc3,(uint)bRam105961e4);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xc3,(uint)bRam105961e4);
     }
     if (param_1->field_0x18 == 0x1b5000f) {
-      setting_set(param_1->field_0x8,0xc3,(uint)bRam105961e5);
+      setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xc3,(uint)bRam105961e5);
     }
     param_1->field_0x22 = 0x8c;
     pcVar2 = (cls_105961e8 *)0x0;

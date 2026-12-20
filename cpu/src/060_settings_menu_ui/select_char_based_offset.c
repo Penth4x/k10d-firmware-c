@@ -51,7 +51,7 @@ uint32_t select_char_based_offset(cls_10595818 *param_1,int param_2)
     else {
       uVar3 = 0x1040010;
     }
-    iVar2 = setting_get(param_1->field_0x8,0x96);
+    iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x96);
     if (iVar2 == 1) {
       iVar2 = menu_item_register((int)param_1->field_0x0,0x1040026);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
@@ -64,7 +64,7 @@ uint32_t select_char_based_offset(cls_10595818 *param_1,int param_2)
       iVar2 = menu_item_register((int)param_1->field_0x0,0x1040026);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
-    iVar2 = setting_get(param_1->field_0x8,0x90);
+    iVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x90);
     if (iVar2 == 0) {
       iVar2 = menu_item_register((int)param_1->field_0x0,0x104001e);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);

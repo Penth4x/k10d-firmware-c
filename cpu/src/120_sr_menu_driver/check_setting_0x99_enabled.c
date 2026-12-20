@@ -13,10 +13,10 @@ bool check_setting_0x99_enabled(int param_1)
   bool bVar2;
   int iVar1;
   
-  bVar2 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar2 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar2) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
-  iVar1 = setting_get(*(int *)(param_1 + 0xc),0x99);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x99);
   return iVar1 == 1;
 }

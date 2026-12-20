@@ -101,10 +101,10 @@ void build_menu_items_for_mode_103efe12(cls_10597b5c *_self_p1)
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
   iVar6 = menu_item_register(*param_1,0x191004e);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),0);
-  iVar6 = setting_get(param_1[2],0xb3);
+  iVar6 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xb3);
   uVar9 = get_setting_by_index((int)param_1,0x48);
   iVar8 = map_mode_index_to_code_1045b524(uVar7,uVar9);
-  iVar10 = setting_get(param_1[2],0xb2);
+  iVar10 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xb2);
   if (iVar8 == 2) {
     iVar8 = get_setting_by_index((int)param_1,0x4d);
     puVar13[3] = (char)uVar9;

@@ -27,6 +27,6 @@ void apply_setting_from_table(void *param_1,int param_2,uint32_t param_3)
   else {
     uVar1 = *(uint32_t *)(DAT_10595458/*ROM*/ + param_2 * 4);
   }
-  setting_set(*(int *)((int)param_1 + 8),uVar1,param_3);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)((int)param_1 + 8)),uVar1,param_3);
   return;
 }

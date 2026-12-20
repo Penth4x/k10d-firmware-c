@@ -34,5 +34,5 @@ uint32_t read_setting_by_mode_flag(int param_1)
     }
   }
   /* stock returns this call's result (it is the last call; r4 untouched after it) */
-  return setting_get(*(int *)(param_1 + 0xc),iVar2);
+  return setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar2);
 }

@@ -47,7 +47,7 @@ uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
     if (iVar2 < 1) {
       iVar2 = *(int *)(param_1 + 0x14);
       uVar6 = map_event_code_to_value(uVar4,uVar5);
-      setting_set(iVar2,2,uVar6);
+      setting_set((CameraSettingsStore *)(uintptr_t)(iVar2),2,uVar6);
       iVar2 = *(int *)(param_1 + 0x14);
       uVar4 = map_mode_code_to_index_1045b126(uVar4,uVar5);
       iVar7 = 3;
@@ -56,12 +56,12 @@ uint32_t write_setting_pair_from_object(int param_1,short param_2,int param_3)
       iVar1 = *(int *)(param_1 + 0x14);
       iVar7 = (iVar2 + -1) * 0x80;
       uVar6 = map_event_code_to_value(uVar4,uVar5);
-      setting_set(iVar1,iVar7 + 0x12a,uVar6);
+      setting_set((CameraSettingsStore *)(uintptr_t)(iVar1),iVar7 + 0x12a,uVar6);
       iVar2 = *(int *)(param_1 + 0x14);
       iVar7 = iVar7 + 299;
       uVar4 = map_mode_code_to_index_1045b126(uVar4,uVar5);
     }
-    setting_set(iVar2,iVar7,uVar4);
+    setting_set((CameraSettingsStore *)(uintptr_t)(iVar2),iVar7,uVar4);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     uVar4 = 0;
   }

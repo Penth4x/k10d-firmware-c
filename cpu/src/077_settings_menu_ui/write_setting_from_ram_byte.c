@@ -44,6 +44,6 @@ void write_setting_from_ram_byte(cls_10596430 *param_1,int param_2)
     uVar2 = (uint)bRam1059642f;
     uVar1 = 0x77;
   }
-  setting_set(param_1->field_0x8,uVar1,uVar2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),uVar1,uVar2);
   return;
 }

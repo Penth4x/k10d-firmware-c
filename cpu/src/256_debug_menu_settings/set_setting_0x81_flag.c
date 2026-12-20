@@ -16,6 +16,6 @@
 void set_setting_0x81_flag(int param_1,int param_2)
 
 {
-  setting_set(*(int *)(param_1 + 0xc),0x81,(uint)(param_2 != 0));
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x81,(uint)(param_2 != 0));
   return;
 }

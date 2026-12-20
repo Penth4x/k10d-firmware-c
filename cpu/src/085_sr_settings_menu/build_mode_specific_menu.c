@@ -55,7 +55,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
   frame_.auStack_c[0] = 0;
   if (param_2 == 0x19100a9) {
     frame_.auStack_c[1] = 0;
-    iVar3 = setting_get(param_1->field_0x8,0xa9);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9);
     if (iVar3 < 10) {
       iVar3 = menu_item_register((int)param_1->field_0x0,0x1910006);
       iVar13 = *(int *)(iVar3 + 0xc);
@@ -130,7 +130,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     } while (-1 < iVar3);
     iVar3 = menu_item_register((int)param_1->field_0x0,frame_.auStack_e0[uVar10]);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-    uVar5 = setting_get(param_1->field_0x8,0xb2);
+    uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb2);
     uVar9 = get_setting_by_index((int)param_1,0x4c);
     iVar3 = lookup_two_byte_table_entry_1045a89c(uVar4,uVar5,uVar9);
     if (iVar3 < 0) {
@@ -289,7 +289,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     } while (-1 < frame_.iStack_fc);
     iVar3 = menu_item_register((int)param_1->field_0x0,*(uint *)((int)frame_.auStack_e0 + iVar13 + 0x70));
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
-    iVar3 = setting_get(param_1->field_0x8,0xb2);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb2);
     if (iVar3 == 0) {
       uVar8 = get_setting_by_index((int)param_1,0x16);
       iVar3 = 3;
@@ -344,7 +344,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     gui_numeric_set_format((GuiNumeric *)(uVar9),(uint16_t *)(&frame_.auStack_c[0]),(uint8_t)(1),(uint8_t)(1));
     iVar3 = menu_item_register((int)param_1->field_0x0,0x191004a);
     (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),1);
-    iVar3 = setting_get(param_1->field_0x8,0xb2);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb2);
     if (iVar3 == 1) {
       uVar9 = get_setting_by_index((int)param_1,0x4f);
       uVar9 = FUN_1045b18e((uint32_t)(uVar4), (uint32_t)(uVar9));

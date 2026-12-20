@@ -25,7 +25,7 @@ void apply_settings_change(int param_1,int param_2,int param_3)
   bool bVar1;
   uint32_t uVar2;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   bVar1 = false;
   if (param_2 == 0x12) {
     uVar2 = 1;

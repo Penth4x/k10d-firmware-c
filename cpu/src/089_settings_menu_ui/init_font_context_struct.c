@@ -67,8 +67,8 @@ uint32_t * init_font_context_struct(uint32_t *param_1)
     iVar2 = camera_settings_mgr_get_instance();
     pvVar3 = *(void **)(iVar2 + 0x10);
     param_1[0x14] = (uintptr_t)(pvVar3);
-    settings_refresh_working_copy(pvVar3);
-    uVar4 = setting_get(param_1[0x14],0xa9);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar3));
+    uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[0x14]),0xa9);
     *(char *)(param_1 + 0x16) = (char)uVar4;
     iVar2 = get_or_init_sram_object_1040b854();
     param_1[0x15] = iVar2;

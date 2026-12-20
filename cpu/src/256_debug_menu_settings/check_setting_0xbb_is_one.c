@@ -12,6 +12,6 @@ bool check_setting_0xbb_is_one(int param_1)
 {
   int iVar1;
   
-  iVar1 = setting_get(*(int *)(param_1 + 0xc),0xbb);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xbb);
   return iVar1 == 1;
 }

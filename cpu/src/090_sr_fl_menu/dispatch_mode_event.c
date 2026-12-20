@@ -35,7 +35,7 @@ uint32_t dispatch_mode_event(cls_105983cc *param_1,int param_2)
     uint32_t auStack_10[2];
   } frame_;
   if (param_2 == 0x184002e) {
-    iVar3 = setting_get(param_1->field_0x8,0xa9);
+    iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9);
     if (iVar3 < 10) {
       iVar3 = menu_item_register((int)param_1->field_0x0,0x184000b);
       iVar7 = *(int *)(iVar3 + 0xc);

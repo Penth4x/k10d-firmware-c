@@ -24,12 +24,12 @@ uint32_t get_setting_by_mode_flag_104f07f4(int param_1)
   uVar2 = 0;
   uVar1 = check_object_property_43(param_1);
   if (uVar1 == 0) {
-    uVar2 = setting_get(*(int *)(param_1 + 0xc),0xd);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xd);
   }
   else {
     uVar1 = check_object_property_43(param_1);
     if (uVar1 != 0) {
-      uVar2 = setting_get(*(int *)(param_1 + 0xc),0x135);
+      uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x135);
     }
   }
   return uVar2;

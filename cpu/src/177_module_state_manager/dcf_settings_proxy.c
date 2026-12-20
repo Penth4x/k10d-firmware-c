@@ -36,7 +36,7 @@ uint32_t dcf_settings_proxy_get_instance(void)
 uint32_t dcf_settings_proxy_init(DcfSettingsProxy *self, uint32_t *store_ptr)
 
 {
-  self->store = (void *)(uintptr_t)*store_ptr;
+  self->store = (CameraSettingsStore *)(uintptr_t)*store_ptr;
   return 1;
 }
 
@@ -79,7 +79,7 @@ uint32_t dcf_settings_proxy_stop(uint32_t param_1)
  * @end */
 void dcf_settings_proxy_set_file_num(DcfSettingsProxy *self, uint32_t file_num)
 {
-  camera_settings_store_set_file_num((uint32_t)(uintptr_t)self->store, file_num);
+  camera_settings_store_set_file_num(self->store, file_num);
   return;
 }
 
@@ -100,7 +100,7 @@ uint32_t dcf_settings_proxy_get_file_num(DcfSettingsProxy *self)
 {
   uint32_t uVar1;
   
-  uVar1 = camera_settings_store_get_file_num((int)(uintptr_t)self->store);
+  uVar1 = camera_settings_store_get_file_num(self->store);
   return uVar1;
 }
 
@@ -114,7 +114,7 @@ bool dcf_settings_proxy_is_folder_date_mode(DcfSettingsProxy *self)
   int iVar1;
   
   settings_refresh_working_copy(self->store);
-  iVar1 = setting_get((int)(uintptr_t)self->store, 0x3d);
+  iVar1 = setting_get(self->store, 0x3d);
   return iVar1 == 0;
 }
 
@@ -128,7 +128,7 @@ bool dcf_settings_proxy_is_file_num_mem_on(DcfSettingsProxy *self)
   int iVar1;
   
   settings_refresh_working_copy(self->store);
-  iVar1 = setting_get((int)(uintptr_t)self->store, 0x9c);
+  iVar1 = setting_get(self->store, 0x9c);
   return iVar1 == 1;
 }
 
@@ -142,7 +142,7 @@ bool dcf_settings_proxy_is_color_srgb(DcfSettingsProxy *self)
   int iVar1;
   
   settings_refresh_working_copy(self->store);
-  iVar1 = setting_get((int)(uintptr_t)self->store, 0xa3);
+  iVar1 = setting_get(self->store, 0xa3);
   return iVar1 != 2;
 }
 
@@ -165,12 +165,12 @@ uint32_t dcf_settings_proxy_get_slot_field_a(DcfSettingsProxy *self, uint32_t sl
 {
   int iVar1;
   uint32_t uVar2;
-  int iVar3;
+  CameraSettingsStore *store;
   
   settings_refresh_working_copy(self->store);
-  iVar3 = (int)(uintptr_t)self->store;
+  store = self->store;
   iVar1 = dcf_settings_proxy_map_slot(self, slot);
-  uVar2 = camera_settings_store_get_slot_field_a(iVar3, iVar1);
+  uVar2 = camera_settings_store_get_slot_field_a(store, iVar1);
   return uVar2;
 }
 
@@ -193,12 +193,12 @@ uint32_t dcf_settings_proxy_get_slot_field_b(DcfSettingsProxy *self, uint32_t sl
 {
   int iVar1;
   uint32_t uVar2;
-  int iVar3;
+  CameraSettingsStore *store;
   
   settings_refresh_working_copy(self->store);
-  iVar3 = (int)(uintptr_t)self->store;
+  store = self->store;
   iVar1 = dcf_settings_proxy_map_slot(self, slot);
-  uVar2 = camera_settings_store_get_slot_field_b(iVar3, iVar1);
+  uVar2 = camera_settings_store_get_slot_field_b(store, iVar1);
   return uVar2;
 }
 
@@ -222,12 +222,12 @@ uint32_t dcf_settings_proxy_get_slot_field_c(DcfSettingsProxy *self, uint32_t sl
 {
   int iVar1;
   uint32_t uVar2;
-  int iVar3;
+  CameraSettingsStore *store;
   
   settings_refresh_working_copy(self->store);
-  iVar3 = (int)(uintptr_t)self->store;
+  store = self->store;
   iVar1 = dcf_settings_proxy_map_slot(self, slot);
-  uVar2 = camera_settings_store_get_slot_field_c(iVar3, iVar1);
+  uVar2 = camera_settings_store_get_slot_field_c(store, iVar1);
   return uVar2;
 }
 
@@ -247,11 +247,11 @@ void dcf_settings_proxy_set_slot_value(DcfSettingsProxy *self, uint32_t slot, ui
 
 {
   uint32_t uVar1;
-  uint32_t uVar2;
+  CameraSettingsStore *store;
   
-  uVar2 = (uint32_t)(uintptr_t)self->store;
+  store = self->store;
   uVar1 = dcf_settings_proxy_map_slot(self, slot);
-  camera_settings_store_set_slot_state(uVar2, value, uVar1);
+  camera_settings_store_set_slot_state(store, value, uVar1);
   return;
 }
 
@@ -274,11 +274,11 @@ uint32_t dcf_settings_proxy_get_slot_state(DcfSettingsProxy *self, uint32_t slot
 
 {
   uint32_t uVar1;
-  int iVar2;
+  CameraSettingsStore *store;
   
   settings_refresh_working_copy(self->store);
-  iVar2 = (int)(uintptr_t)self->store;
-  uVar1 = camera_settings_store_get_slot_state(iVar2, (int)dcf_settings_proxy_map_slot(self, slot));
+  store = self->store;
+  uVar1 = camera_settings_store_get_slot_state(store, (int)dcf_settings_proxy_map_slot(self, slot));
   return uVar1;
 }
 
@@ -309,7 +309,7 @@ DcfSettingsProxy *dcf_settings_proxy_new(DcfSettingsProxy *self)
      (self = (DcfSettingsProxy *)heap_alloc((void *)sizeof(DcfSettingsProxy)), self != (DcfSettingsProxy *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
     self->vtable = 0x105ab808/*ROM*/;
-    self->store = (void *)0x0;
+    self->store = (CameraSettingsStore *)0x0;
   }
   return self;
 }

@@ -38,7 +38,7 @@ uint get_setting_by_mode_flag_104f147e(int param_1,int param_2)
       }
       iVar2 = 0x128;
     }
-    uVar1 = setting_get(*(int *)(param_1 + 0xc),iVar2);
+    uVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar2);
   }
   return uVar1;
 }

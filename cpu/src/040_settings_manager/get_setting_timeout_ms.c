@@ -14,11 +14,11 @@ uint32_t get_setting_timeout_ms(int *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  bVar3 = camera_settings_store_is_dirty((void *)*param_1);
+  bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   if (bVar3) {
-    settings_refresh_working_copy((void *)*param_1);
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   }
-  iVar1 = setting_get(*param_1,0x7f);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*param_1),0x7f);
   if (iVar1 == 1) {
     uVar2 = 5000;
   }

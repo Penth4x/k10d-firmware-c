@@ -23,7 +23,7 @@ void update_mode_indicator_byte(cls_1059656c *param_1,uint32_t param_2)
   uint8_t uVar2;
   
   param_1->field_0x18 = param_2;
-  setting_get(param_1->field_0x8,0x5b);
+  setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x5b);
   iVar1 = param_1->field_0x18;
   uVar2 = uRam1059655c;
   if ((((iVar1 == 0x1800017) || (uVar2 = uRam1059655d, iVar1 == 0x180001a)) ||

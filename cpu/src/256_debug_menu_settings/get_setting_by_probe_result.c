@@ -34,6 +34,6 @@ uint32_t get_setting_by_probe_result(int param_1)
       iVar3 = 0x15a;
     }
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar3);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar3);
   return uVar2;
 }

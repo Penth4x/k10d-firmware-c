@@ -38,16 +38,16 @@ void update_three_settings_by_mode(int param_1,uint32_t param_2,int param_3)
   }
   uVar4 = check_object_property_43(param_1);
   if (uVar4 == 0) {
-    setting_set(*(int *)(param_1 + 0xc),4,uVar1);
-    setting_set(*(int *)(param_1 + 0xc),10,uVar2);
-    setting_set(*(int *)(param_1 + 0xc),7,uVar3);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),4,uVar1);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),10,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),7,uVar3);
   }
   else {
     uVar4 = check_object_property_43(param_1);
     if (uVar4 != 0) {
-      setting_set(*(int *)(param_1 + 0xc),300,uVar1);
-      setting_set(*(int *)(param_1 + 0xc),0x132,uVar2);
-      setting_set(*(int *)(param_1 + 0xc),0x12f,uVar3);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),300,uVar1);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x132,uVar2);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x12f,uVar3);
     }
   }
   send_command_with_payload(*(uint32_t *)(param_1 + 0x20),param_2,1);

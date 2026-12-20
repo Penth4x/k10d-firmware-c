@@ -23,12 +23,12 @@ void set_setting_based_on_check(int param_1,uint32_t param_2)
   
   uVar1 = check_object_property_43(param_1);
   if (uVar1 == 0) {
-    setting_set(*(int *)(param_1 + 0xc),0xd,param_2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xd,param_2);
   }
   else {
     uVar1 = check_object_property_43(param_1);
     if (uVar1 != 0) {
-      setting_set(*(int *)(param_1 + 0xc),0x135,param_2);
+      setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x135,param_2);
     }
   }
   send_message_with_timeout_104b8a3c(*(uint32_t *)(param_1 + 0x20),param_2);

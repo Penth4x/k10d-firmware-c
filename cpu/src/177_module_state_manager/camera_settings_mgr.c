@@ -52,7 +52,7 @@ void camera_settings_mgr_init(CameraSettingsMgr *self)
       iVar1 = 0;
     }
     else {
-      camera_settings_store_new((uint32_t *)(iVar1));
+      camera_settings_store_new((CameraSettingsStore *)(uintptr_t)iVar1);
     }
     *(int *)((int)self + iVar3 + 4) = iVar1;
     piVar2 = *(int **)((int)self + iVar3 + 4);
@@ -64,7 +64,7 @@ void camera_settings_mgr_init(CameraSettingsMgr *self)
       iVar1 = 0;
     }
     else {
-      camera_settings_store_new((uint32_t *)(iVar1));
+      camera_settings_store_new((CameraSettingsStore *)(uintptr_t)iVar1);
     }
     *(int *)((int)self + iVar3 + 8) = iVar1;
     piVar2 = *(int **)((int)self + iVar3 + 8);
@@ -76,7 +76,7 @@ void camera_settings_mgr_init(CameraSettingsMgr *self)
       iVar1 = 0;
     }
     else {
-      camera_settings_store_new((uint32_t *)(iVar1));
+      camera_settings_store_new((CameraSettingsStore *)(uintptr_t)iVar1);
     }
     *(int *)((int)self + iVar3 + 0xc) = iVar1;
     piVar2 = *(int **)((int)self + iVar3 + 0xc);
@@ -88,7 +88,7 @@ void camera_settings_mgr_init(CameraSettingsMgr *self)
       iVar1 = 0;
     }
     else {
-      camera_settings_store_new((uint32_t *)(iVar1));
+      camera_settings_store_new((CameraSettingsStore *)(uintptr_t)iVar1);
     }
     *(int *)((int)self + iVar3 + 0x10) = iVar1;
     piVar2 = *(int **)((int)self + iVar3 + 0x10);

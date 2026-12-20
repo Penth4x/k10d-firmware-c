@@ -38,31 +38,31 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
     uint8_t uStack_9;
   } frame_;
   puVar9 = frame_.auStack_30;
-  bVar4 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
+  bVar4 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   if (bVar4) {
-    settings_refresh_working_copy(*(void **)(param_1 + 0xc));
+    settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
   if (param_2 == 0x12) {
-    frame_.iStack_10 = setting_get(*(int *)(param_1 + 0xc),0x161);
-    iVar1 = setting_get(*(int *)(param_1 + 0xc),0x164);
-    frame_.uStack_14 = setting_get(*(int *)(param_1 + 0xc),0x163);
-    uVar2 = setting_get(*(int *)(param_1 + 0xc),0x162);
-    uVar3 = setting_get(*(int *)(param_1 + 0xc),0xc2);
+    frame_.iStack_10 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x161);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x164);
+    frame_.uStack_14 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x163);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x162);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xc2);
     iVar5 = 0x16b;
     uVar8 = (char)uVar2;
     uVar7 = (char)uVar3;
   }
   else {
-    frame_.iStack_10 = setting_get(*(int *)(param_1 + 0xc),0x51);
-    iVar1 = setting_get(*(int *)(param_1 + 0xc),0x54);
-    frame_.uStack_14 = setting_get(*(int *)(param_1 + 0xc),0x53);
-    uVar2 = setting_get(*(int *)(param_1 + 0xc),0x52);
-    uVar3 = setting_get(*(int *)(param_1 + 0xc),0xc2);
+    frame_.iStack_10 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x51);
+    iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x54);
+    frame_.uStack_14 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x53);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x52);
+    uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xc2);
     iVar5 = 0x5b;
     uVar8 = (char)uVar2;
     uVar7 = (char)uVar3;
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar5);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar5);
   puVar9[3] = uVar8;
   puVar9[7] = uVar7;
   puVar9[0xb] = (char)uVar2;

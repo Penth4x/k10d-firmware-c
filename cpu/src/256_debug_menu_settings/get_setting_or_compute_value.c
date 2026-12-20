@@ -36,12 +36,12 @@ uint32_t get_setting_or_compute_value(int param_1,int param_2)
   else {
     uVar1 = check_object_property_43(param_1);
     if (uVar1 == 0) {
-      uVar2 = setting_get(*(int *)(param_1 + 0xc),1);
+      uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),1);
     }
     else {
       uVar1 = check_object_property_43(param_1);
       if (uVar1 != 0) {
-        uVar2 = setting_get(*(int *)(param_1 + 0xc),0x129);
+        uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x129);
       }
     }
   }

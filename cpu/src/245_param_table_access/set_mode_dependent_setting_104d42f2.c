@@ -45,7 +45,7 @@ uint32_t set_mode_dependent_setting_104d42f2(int param_1,int param_2,uint param_
         uStack_28 = 0x83;
         goto LAB_104d43f2;
       }
-      iVar1 = setting_get(*(int *)(param_1 + 0x14),0x50);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x50);
       iVar2 = *(int *)(param_1 + 0x14);
       if (iVar1 == 0) {
         iVar1 = 0x58;
@@ -70,7 +70,7 @@ uint32_t set_mode_dependent_setting_104d42f2(int param_1,int param_2,uint param_
         uStack_28 = 0x83;
         goto LAB_104d43f2;
       }
-      iVar3 = setting_get(*(int *)(param_1 + 0x14),iVar1 + 0x160);
+      iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x160);
       iVar2 = *(int *)(param_1 + 0x14);
       if (iVar3 == 0) {
         iVar1 = iVar1 + 0x168;
@@ -80,7 +80,7 @@ uint32_t set_mode_dependent_setting_104d42f2(int param_1,int param_2,uint param_
       }
     }
   }
-  setting_set(iVar2,iVar1,param_3 & 0xff);
+  setting_set((CameraSettingsStore *)(uintptr_t)(iVar2),iVar1,param_3 & 0xff);
 LAB_104d43f2:
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return uStack_28;

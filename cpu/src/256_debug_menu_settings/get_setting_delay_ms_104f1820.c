@@ -19,7 +19,7 @@ uint32_t get_setting_delay_ms_104f1820(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = setting_get(*(int *)(param_1 + 0xc),0x97);
+  iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x97);
   if (iVar1 == 1) {
     uVar2 = 3000;
   }

@@ -47,7 +47,7 @@ void update_object_fields_and_dispatch(cls_10597c80 *_self_p1,uint32_t param_2)
   *(ushort *)((int)param_1 + 0x26) = (ushort)bVar6;
   bVar6 = read_byte_at_offset_six((char *)((int)param_1 + 0x2a));
   *(ushort *)(param_1 + 10) = (ushort)bVar6;
-  iVar4 = setting_get(param_1[2],0xa4);
+  iVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1[2]),0xa4);
   *(char *)((int)param_1 + 0x25) = (char)iVar4;
   if (iVar4 == 0) {
     iVar4 = menu_item_register(*param_1,0x18d00aa);

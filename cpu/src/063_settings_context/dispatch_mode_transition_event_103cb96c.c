@@ -22,7 +22,7 @@ cls_105958e8 * dispatch_mode_transition_event_103cb96c(cls_105958e8 *param_1,int
   if (((((iVar1 == 0x1050071) || (iVar1 == 0x1050033)) || (iVar1 == 0x1050028)) ||
       ((iVar1 == 0x105001b || (iVar1 == 0x105005e)))) || (iVar1 == 0x1050010)) {
     if (param_2 == 0x27) {
-      iVar1 = setting_get(param_1->field_0x8,0xb0);
+      iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb0);
       if (iVar1 == 0) {
         pcVar2 = (cls_105958e8 *)initialize_singleton_object_103d4044();
       }

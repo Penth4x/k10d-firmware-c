@@ -32,7 +32,7 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   uVar2 = param_2 & 0xff;
   if (iVar1 < 1) {
-    setting_set(*(int *)(param_1 + 0x14),0xd,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xd,uVar2);
     if (((param_2 == 0xc) || (param_2 == 0xd)) || (param_2 == 0xe)) {
       iVar1 = 0x10;
     }
@@ -43,7 +43,7 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   }
   else {
     iVar1 = (iVar1 + -1) * 0x80;
-    setting_set(*(int *)(param_1 + 0x14),iVar1 + 0x135,uVar2);
+    setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1 + 0x135,uVar2);
     if (((param_2 == 0xc) || (param_2 == 0xd)) || (param_2 == 0xe)) {
       iVar1 = iVar1 + 0x138;
     }
@@ -52,7 +52,7 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
       iVar1 = iVar1 + 0x136;
     }
   }
-  setting_set(*(int *)(param_1 + 0x14),iVar1,uVar2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar1,uVar2);
 LAB_104d3d10:
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;

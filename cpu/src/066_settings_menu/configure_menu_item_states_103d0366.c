@@ -37,7 +37,7 @@ uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     auStack_3c[0] = 0x1920012;
     auStack_3c[1] = 0x1920014;
     auStack_3c[2] = 0x1920016;
-    uVar4 = setting_get(param_1->field_0x8,0x9d);
+    uVar4 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x9d);
     if (uVar4 == 0) {
       iVar2 = menu_item_register((int)param_1->field_0x0,0x1920025);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);

@@ -29,11 +29,11 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
   } frame_;
   uVar7 = 0;
   if (param_1->field_0x22 == 0xff) {
-    uVar5 = setting_get(param_1->field_0x8,0xa5);
+    uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa5);
     param_1->field_0x22 = (char)uVar5;
   }
   if (param_2 == 0x18e006f) {
-    iVar6 = setting_get(param_1->field_0x8,0xa9);
+    iVar6 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa9);
     if (iVar6 < 10) {
       iVar6 = menu_item_register((int)param_1->field_0x0,0x18e000a);
       iVar8 = *(int *)(iVar6 + 0xc);
@@ -96,7 +96,7 @@ uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
   }
   if (param_2 == 0x18e0064) {
     if (param_1->field_0x24 == 0xff) {
-      uVar7 = setting_get(param_1->field_0x8,0xa7);
+      uVar7 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa7);
       param_1->field_0x24 = (char)uVar7;
     }
     if (param_1->field_0x24 == '\0') {

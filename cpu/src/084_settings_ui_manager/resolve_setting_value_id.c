@@ -36,7 +36,7 @@ uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)
     auStack_20[1] = 0x1870014;
     auStack_20[2] = 0x1870016;
     auStack_20[3] = 0x1870018;
-    uVar2 = setting_get(param_1->field_0x8,0x7f);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x7f);
     iVar1 = 0xff;
     if (bRam105977a4 == uVar2) {
       iVar1 = 0;
@@ -55,7 +55,7 @@ uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)
   else if (param_2 == 0x187001d) {
     auStack_20[4] = 0x1870020;
     auStack_20[5] = 0x187001f;
-    uVar2 = setting_get(param_1->field_0x8,0x80);
+    uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x80);
     iVar1 = 0xff;
     if (bRam105977a8 == uVar2) {
       iVar1 = 0;

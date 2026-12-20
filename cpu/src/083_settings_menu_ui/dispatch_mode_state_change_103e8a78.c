@@ -32,7 +32,7 @@ cls_10597680 * dispatch_mode_state_change_103e8a78(cls_10597680 *param_1,int par
   pcVar2 = param_1;
   if (param_2 == 0x11) {
     if (param_1->field_0x18 == 0x194000e) {
-      camera_settings_store_reset_defaults_all((void *)(param_1->field_0x8));
+      camera_settings_store_reset_defaults_all((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
       iVar1 = get_or_create_singleton_object_104bb22a();
       uVar3 = *(uint32_t *)(iVar1 + 4);
       dispatch_event_with_lock_104b8876(uVar3,0);
@@ -40,11 +40,11 @@ cls_10597680 * dispatch_mode_state_change_103e8a78(cls_10597680 *param_1,int par
       acquire_lock_and_call_handler(uVar3,4);
       send_message_with_timeout_104b981c(uVar3,0x40);
       if ((param_1->field_0xc & 1) == 1) {
-        uVar3 = setting_get(param_1->field_0x8,0x135);
+        uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x135);
         *(uint32_t *)&param_1->field_0x24 = uVar3;
-        uVar3 = setting_get(param_1->field_0x8,0x16b);
+        uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x16b);
         *(uint32_t *)&param_1->field_0x28 = uVar3;
-        camera_settings_store_reset_defaults_user_mode((void *)(param_1->field_0x8),(uint32_t)(0));
+        camera_settings_store_reset_defaults_user_mode((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)),(uint32_t)(0));
         apply_mode_setting_defaults_103e8d02((int)(param_1));
         iVar1 = camera_settings_mgr_get_instance();
         write_structured_data_blocks(*(void **)(iVar1 + 0x24));

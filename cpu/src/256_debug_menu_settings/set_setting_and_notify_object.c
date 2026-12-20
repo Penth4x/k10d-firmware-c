@@ -20,7 +20,7 @@
 void set_setting_and_notify_object(int param_1,int param_2)
 
 {
-  setting_set(*(int *)(param_1 + 0xc),0x60,param_2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x60,param_2);
   send_command_with_timeout_104b87e8(*(uint32_t *)(param_1 + 0x20),param_2);
   dispatch_event_with_lock_104b876e(*(uint32_t *)(param_1 + 0x20),param_2 != 0);
   return;

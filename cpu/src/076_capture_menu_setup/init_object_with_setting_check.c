@@ -35,7 +35,7 @@ void init_object_with_setting_check(cls_1059639c *param_1,uint16_t param_2)
   } frame_;
   puVar2 = frame_.auStack_2c;
   if (param_1->field_0x21 == '>') {
-    setting_set(param_1->field_0x8,0xa4,0);
+    setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xa4,0);
     puVar2[3] = 0;
     puVar2[7] = 0;
     puVar2[0xb] = 0;

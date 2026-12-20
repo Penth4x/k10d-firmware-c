@@ -22,7 +22,7 @@ void text_set_language(int param_1,uint8_t param_2)
   
   piVar3 = (int *)auStack_10;
   *(uint8_t *)(param_1 + 0x58) = param_2;
-  settings_refresh_working_copy(*(void **)(param_1 + 0x50));
+  settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0x50)));
   iVar2 = *(int *)(param_1 + 0x54);
   bVar1 = *(byte *)(param_1 + 0x58);
   *piVar3 = param_1 + 0x38;

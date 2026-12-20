@@ -45,6 +45,6 @@ uint32_t get_setting_by_mode_flag_104f16cc(int param_1,int param_2)
       }
     }
   }
-  uVar2 = setting_get(*(int *)(param_1 + 0xc),iVar3);
+  uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),iVar3);
   return uVar2;
 }

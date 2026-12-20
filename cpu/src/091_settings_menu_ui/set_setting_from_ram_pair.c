@@ -40,7 +40,7 @@ void set_setting_from_ram_pair(cls_10599a88 *param_1,int param_2)
     uVar2 = (uint)bRam10599a84;
     uVar1 = 0x3d;
   }
-  setting_set(param_1->field_0x8,uVar1,uVar2);
+  setting_set((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),uVar1,uVar2);
 LAB_10409ab2:
   param_1->field_0x18 = param_2;
   return;

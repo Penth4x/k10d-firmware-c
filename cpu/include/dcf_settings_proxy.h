@@ -8,10 +8,11 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "structs.h"
+#include "camera_settings_store.h"
 
 typedef struct DcfSettingsProxy {
   uint32_t vtable;  /* +0x00: 0x105ab808 (derives cls_1059e4e0) */
-  void    *store;   /* +0x04: CameraSettingsStore * */
+  CameraSettingsStore *store;   /* +0x04: CameraSettingsStore * */
 } DcfSettingsProxy;
 
 _Static_assert(offsetof(DcfSettingsProxy, store) == 0x04, "DcfSettingsProxy.store");
