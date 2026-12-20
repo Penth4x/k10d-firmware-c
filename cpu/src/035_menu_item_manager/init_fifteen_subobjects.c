@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, void *match_lo, void *match_hi)
 
@@ -78,6 +79,6 @@ void init_fifteen_subobjects(cls_105595a8 *menu_mgr, uint32_t unused_param2, voi
   iterate_and_remove_list_entry(subobj_0,  subobj_14, match_table, match_table_size);
   iterate_and_remove_list_entry(subobj_0,  subobj_15, match_table, match_table_size);
 
-  ui_screen_set_event_ctx(menu_mgr, subobj_0);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)menu_mgr, subobj_0);
   return;
 }

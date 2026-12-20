@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t process_short_value_change(int *obj)
 
@@ -66,7 +67,7 @@ uint32_t process_short_value_change(int *obj)
     if (*(int *)((int)obj + 0x204) == 0) {
       *(int *)((int)obj + 0x208) = 0;
       (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
-      ui_screen_request_sync_code4((char *)*(int *)((int)obj + 0x70));
+      ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(char *)*(int *)((int)obj + 0x70));
     }
     else if (*(int *)((int)obj + 0x204) == 2) {
       ret_val = read_array_element_at_offset((int)src_ptr, src_byte_u);
@@ -80,7 +81,7 @@ uint32_t process_short_value_change(int *obj)
         }
       }
       set_menu_item_flags((char *)((int)obj + 0x1b4), (uint)src_byte, ret_val);
-      ui_screen_request_sync_code4((char *)((int)obj + 0x1b4));
+      ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(char *)((int)obj + 0x1b4));
     }
   }
   return 1;

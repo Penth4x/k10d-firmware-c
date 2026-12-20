@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void update_sram_flag_from_status(void)
 
@@ -24,17 +25,17 @@ void update_sram_flag_from_status(void)
   uint8_t auStack_c [4];
   
   puVar3 = auStack_c;
-  cVar2 = ui_screen_get_active_byte(-0x7ffe7fa0);
+  cVar2 = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)-0x7ffe7fa0);
   if (cVar2 != '\0') {
-    ui_screen_dispatch_state_update(-0x7ffe7fa0,1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)-0x7ffe7fa0,1);
   }
   iVar1 = get_or_create_singleton_object_1050b118();
   iVar1 = get_field_at_offset_0x28(iVar1);
   puVar3[3] = 0;
   register_and_select_menu_items_1038c638(0x80018060/*SDRAM*/,(uint)(iVar1 != 0),0,0,puVar3[3]);
-  cVar2 = ui_screen_get_active_byte(-0x7ffe7fa0);
+  cVar2 = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)-0x7ffe7fa0);
   if (cVar2 != '\0') {
-    ui_screen_dispatch_state_update(-0x7ffe7fa0,0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)-0x7ffe7fa0,0);
   }
   return;
 }

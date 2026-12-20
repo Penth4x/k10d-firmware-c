@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_menu_items_in_batches_10384872(cls_105590b8 *param_1)
 

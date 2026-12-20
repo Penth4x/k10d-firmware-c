@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void build_object_tree_from_type_ids(cls_10565770 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -458,7 +459,7 @@ void build_object_tree_from_type_ids(cls_10565770 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar3,pvVar16,pvVar144,pvVar145);
   iterate_and_remove_list_entry(pvVar3,pvVar17,pvVar144,pvVar145);
   iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar144,pvVar145);
-  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar2);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar2);
   (((vtbl_entry*)(*(int *)((int)pvVar4 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar4 + 0xc) + 8) + (int)pvVar4,0);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)

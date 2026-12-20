@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -82,6 +83,6 @@ void init_object_with_eleven_children(cls_105999ec *param_1,uint32_t param_2,voi
   iterate_and_remove_list_entry(pvVar13,pvVar9,pvVar14,pvVar16);
   iterate_and_remove_list_entry(pvVar13,pvVar10,pvVar14,pvVar16);
   iterate_and_remove_list_entry(pvVar13,pvVar11,pvVar14,pvVar16);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar13));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar13));
   return;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t query_exposure_mode_state_103d9148(cls_1059656c *param_1,int param_2)
 

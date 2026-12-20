@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -49,7 +50,7 @@ void handle_object_state_transition(int *param_1,int param_2)
     }
     dispatch_event_with_state_check_1036f384((cls_10557f3c *)param_1, 0);
     (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-    ui_screen_request_sync_code4((void *)param_1[0xb]);
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(void *)param_1[0xb]);
     clear_two_flags_and_init_subobj((cls_10557f3c *)param_1);
     return;
   }

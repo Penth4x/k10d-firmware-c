@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void propagate_flag_to_child_objects(cls_10558830 *param_1,int param_2)
 

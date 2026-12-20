@@ -21,6 +21,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x1037ff6a) overlaps instruction at (ram,0x1037ff68)
     */
@@ -464,6 +465,6 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar2,pvVar10);
   iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar2,pvVar10);
   iterate_and_remove_list_entry(pvVar1,pvVar8,pvVar2,pvVar10);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

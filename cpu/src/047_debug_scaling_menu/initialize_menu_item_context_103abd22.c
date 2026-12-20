@@ -20,6 +20,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
 
@@ -72,9 +73,9 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   ui_screen_upsert_key_value(puVar5,0x29,1);
   ui_screen_upsert_key_value(puVar5,0x2b,2);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar5,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar5);
-  ui_screen_request_sync_pair_b(puVar5,1);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar5,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar5);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar5,1);
   if ((param_2 & 1) != 0) {
     check_heap_alloc_success((int *)&param_1->field_0x40,0x96);
   }

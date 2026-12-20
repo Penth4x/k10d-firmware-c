@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 uint32_t register_menu_item_if_enabled_103b69aa(int param_1)
 

@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void write_word_and_notify(int param_1,int param_2,uint16_t param_3)
 

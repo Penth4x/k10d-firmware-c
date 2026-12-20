@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void format_and_log_buffer_state(int menu_item_id, uint divisor, void *source_ptr)
 

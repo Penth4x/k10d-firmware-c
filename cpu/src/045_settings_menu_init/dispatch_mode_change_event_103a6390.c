@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103a65f0) overlaps instruction at (ram,0x103a65ee)
     */

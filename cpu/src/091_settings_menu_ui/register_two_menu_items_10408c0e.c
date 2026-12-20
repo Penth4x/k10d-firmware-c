@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void register_two_menu_items_10408c0e(int param_1,uint16_t param_2,uint16_t param_3)
 

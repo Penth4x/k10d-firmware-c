@@ -19,6 +19,7 @@
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void dispatch_state_based_on_setting(cls_10597dcc *_self_p1)
 

@@ -18,6 +18,7 @@
 #include "gui_decorator.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_subsystem_object_graph(cls_10596278 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -92,6 +93,6 @@ void init_subsystem_object_graph(cls_10596278 *param_1,uint32_t param_2,void *pa
   iterate_and_remove_list_entry(pvVar17,pvVar16,pvVar18,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar16,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar14,0x10,pvVar19);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar17));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar17));
   return;
 }

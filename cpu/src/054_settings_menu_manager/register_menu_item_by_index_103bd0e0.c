@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_menu_item_by_index_103bd0e0(int *param_1,int param_2)
 

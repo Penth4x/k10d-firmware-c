@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void invoke_virtual_slot_8_and_set_state(cls_10557f3c *_self_p1)
 
@@ -24,7 +25,7 @@ void invoke_virtual_slot_8_and_set_state(cls_10557f3c *_self_p1)
   
   dispatch_event_with_state_check_1036f384((cls_10557f3c *)param_1, 0);
   (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  ui_screen_request_sync_code4((void *)param_1[0xb]);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(void *)param_1[0xb]);
   iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
   dispatch_event_with_state_check_1036f384((cls_10557f3c *)param_1, iVar1);
   return;

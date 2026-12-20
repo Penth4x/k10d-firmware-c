@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t register_menu_item_if_enabled_103c8ed4(cls_10595818 *param_1,int param_2)
 

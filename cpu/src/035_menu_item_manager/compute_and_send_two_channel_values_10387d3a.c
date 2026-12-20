@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
 

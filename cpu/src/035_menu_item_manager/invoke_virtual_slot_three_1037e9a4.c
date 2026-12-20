@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void invoke_virtual_slot_three_1037e9a4(int param_1,int param_2)
 

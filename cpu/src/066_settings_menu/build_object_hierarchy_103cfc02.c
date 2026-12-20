@@ -18,6 +18,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
+#include "ui_screen_base.h"
 
 void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -173,6 +174,6 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar24,pvVar31,pvVar25,pvVar26);
   iterate_and_remove_list_entry(pvVar24,pvVar13,pvVar25,pvVar26);
   iterate_and_remove_list_entry(pvVar24,pvVar12,pvVar25,pvVar26);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar24));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar24));
   return;
 }

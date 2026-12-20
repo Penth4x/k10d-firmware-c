@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void compute_and_send_two_value_pairs_1037f606(cls_10558da4 *menu_mgr)
 

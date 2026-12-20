@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t iterate_and_check_queue_items(int param_1)
 
@@ -55,7 +56,7 @@ uint32_t iterate_and_check_queue_items(int param_1)
   while (_frm.iStack_c = iVar2, iVar3 != 0) {
     if (iVar2 != 0) {
       *(int *)(puVar6 + -0x194) = iVar2;
-      bVar4 = ui_screen_test_flag(iVar2,0x10);
+      bVar4 = ui_screen_test_flag((UiRequestMsg *)(uintptr_t)iVar2,0x10);
       puVar6 = puVar6 + 4;
       if (bVar4) {
         uVar7 = 1;

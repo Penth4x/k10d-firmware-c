@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -62,8 +63,8 @@ void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param
   configure_menu_item_visibility(param_1);
   format_and_register_menu_item_103b22a2(param_1,uVar1,(uint)param_3,(uint)param_4);
   puVar4 = &param_1->field5_0x8;
-  ui_screen_dispatch_event((cls_105b4254 *)puVar4,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar4);
-  ui_screen_request_sync_pair_b(puVar4,1);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar4,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar4);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar4,1);
   return;
 }

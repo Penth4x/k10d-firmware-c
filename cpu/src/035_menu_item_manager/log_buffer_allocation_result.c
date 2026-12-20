@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void log_buffer_allocation_result(int param_1,uint param_2,void *param_3)
 

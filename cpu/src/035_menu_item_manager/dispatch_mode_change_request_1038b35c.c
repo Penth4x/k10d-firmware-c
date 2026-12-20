@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_mode_change_request_1038b35c(int obj_ptr, uint32_t mode_index)
 

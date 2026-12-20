@@ -23,6 +23,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void configure_sensor_readout_params_1039877e(cls_10563404 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -91,6 +92,6 @@ void configure_sensor_readout_params_1039877e(cls_10563404 *param_1,uint32_t par
   reset_and_select_one_field(param_1,0x5060013,1);
   reset_and_select_one_field(param_1,0x5060022,1);
   reset_and_select_one_field(param_1,0x5060031,1);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void format_and_register_menu_item_1038ac7e(int menu_item_id, void *field_value, uint32_t unused_param, void *format_arg)
 

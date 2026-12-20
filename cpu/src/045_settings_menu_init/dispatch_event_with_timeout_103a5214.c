@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_event_with_timeout_103a5214(cls_10564c80 *_self_p1)
 

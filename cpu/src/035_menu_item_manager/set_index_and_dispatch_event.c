@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void set_index_and_dispatch_event(cls_10558e74 *param_1,int param_2)
 

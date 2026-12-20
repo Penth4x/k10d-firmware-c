@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
 
@@ -96,9 +97,9 @@ void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
   }
   iVar1 = *(int *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120075,0);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar6,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar6);
-  ui_screen_request_sync_pair_b(puVar6,1);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar6,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar6);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar6,1);
   iVar1 = *(int *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120064,0);
   return;

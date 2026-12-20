@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_six_menu_items_103d69a2(cls_1059639c *_self_p1)
 

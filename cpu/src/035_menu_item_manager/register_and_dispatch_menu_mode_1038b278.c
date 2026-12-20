@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_and_dispatch_menu_mode_1038b278(int param_1,uint32_t param_2)
 

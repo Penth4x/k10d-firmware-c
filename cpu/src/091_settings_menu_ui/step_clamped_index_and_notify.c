@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
 

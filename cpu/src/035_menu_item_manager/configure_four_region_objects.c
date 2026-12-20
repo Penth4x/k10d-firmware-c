@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "gui_rect.h"
 #include "lib911_fcmp.h"
+#include "ui_screen_base.h"
 
 void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src_region_a,uint32_t *src_region_b,
                  uint32_t *src_region_c)

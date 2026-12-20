@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x1036d786) overlaps instruction at (ram,0x1036d784)
     */
@@ -129,7 +130,7 @@ code_r0x1036d8cc:
         uVar6 = read_second_word_from_pointer_array((int)pvVar3,uVar13);
         *(uint16_t *)((int)param_1 + 0x252) = uVar6;
         invoke_virtual_method_on_subobject_1036dae4((void *)param_1);
-        ui_screen_request_sync_code4(*(void **)((int)param_1 + 0x70));
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)*(void **)((int)param_1 + 0x70));
         free_heap_if_flagged_1045c402(auStack_18,2);
         uVar13 = uVar13 + 1 & 0xff;
         bVar9 = read_byte_at_offset_four_1051e508((int)pvVar3);

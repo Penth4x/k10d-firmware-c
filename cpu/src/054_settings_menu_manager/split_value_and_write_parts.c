@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void split_value_and_write_parts(cls_10594e70 *_self_p1,uint8_t param_2,uint32_t param_3)
 

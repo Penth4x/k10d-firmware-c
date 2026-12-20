@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_state_two_with_flag_toggle_1036a440(cls_10557b38 *param_1)
 
@@ -23,9 +24,9 @@ void dispatch_state_two_with_flag_toggle_1036a440(cls_10557b38 *param_1)
   uint32_t *puVar2;
   
   puVar2 = &param_1->field_0x14;
-  cVar1 = ui_screen_get_active_byte((int)puVar2);
+  cVar1 = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)puVar2);
   if (cVar1 != '\0') {
-    ui_screen_dispatch_state_update((int)puVar2,1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)puVar2,1);
   }
   if (param_1->field_0x2ac == 0) {
     build_and_send_parameter_block((int)(param_1));
@@ -33,9 +34,9 @@ void dispatch_state_two_with_flag_toggle_1036a440(cls_10557b38 *param_1)
   else if (param_1->field_0x2ac == 1) {
     call_two_helpers_on_param((void *)(param_1));
   }
-  cVar1 = ui_screen_get_active_byte((int)puVar2);
+  cVar1 = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)puVar2);
   if (cVar1 != '\0') {
-    ui_screen_dispatch_state_update((int)puVar2,0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)puVar2,0);
   }
   return;
 }

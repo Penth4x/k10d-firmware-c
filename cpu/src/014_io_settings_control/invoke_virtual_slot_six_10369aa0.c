@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void invoke_virtual_slot_six_10369aa0(cls_10557b38 *obj)
 
@@ -22,6 +23,6 @@ void invoke_virtual_slot_six_10369aa0(cls_10557b38 *obj)
   dispatch_on_field_0x2c_104bb7ae(&obj->field_0x3c);
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   ((vtbl_entry *)(obj->field_0x0))[8].fn((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
-  ui_screen_request_sync_code4(&obj->field_0x14);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);
   return;
 }

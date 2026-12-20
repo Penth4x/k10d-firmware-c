@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_menu_item_and_invoke_slot_10387f8c(int param_1,uint32_t param_2)
 

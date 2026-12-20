@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_subobject_at_offset_8(cls_105992d4 *param_1)
 
 {
   ui_screen_stub_true((int)&param_1->field_0x8,0);
-  ui_screen_bind_singletons((cls_105b4254 *)&param_1->field_0x8);
+  ui_screen_bind_singletons((UiScreenBase *)(uintptr_t)(cls_105b4254 *)&param_1->field_0x8);
   return;
 }

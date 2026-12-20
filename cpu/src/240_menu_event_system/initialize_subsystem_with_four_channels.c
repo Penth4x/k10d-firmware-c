@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -33,7 +34,7 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
   piVar1 = (int *)heap_alloc((void *)0x20);
   param_1->field_0x38 = (uintptr_t)(piVar1);
   if (piVar1 != (int *)0x0) {
-    ui_screen_new(piVar1);
+    ui_screen_new((UiScreenBase *)(uintptr_t)piVar1);
     (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
     iVar8 = *(int *)param_1->field_0x38;
     (((vtbl_entry*)(iVar8))[8].fn)((int)param_1->field_0x38 + (int)((vtbl_entry*)(iVar8))[8].adj,0);
@@ -60,6 +61,6 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
             ((int)pvVar4 + (int)*(short *)(*(int *)((int)pvVar4 + 0xc) + 8),0);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)
             ((int)pvVar5 + (int)*(short *)(*(int *)((int)pvVar5 + 0xc) + 8),0);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x38),(void *)(pvVar2));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x38),(void *)(pvVar2));
   return 1;
 }

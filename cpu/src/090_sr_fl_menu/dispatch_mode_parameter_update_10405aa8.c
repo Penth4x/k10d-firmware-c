@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_mode_parameter_update_10405aa8(int param_1,uint32_t param_2)
 

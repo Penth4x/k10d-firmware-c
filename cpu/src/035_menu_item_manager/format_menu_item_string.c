@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void format_menu_item_string(int item_data_base,int item_index,uint16_t *config_block,uint status_word,char has_suffix)
 

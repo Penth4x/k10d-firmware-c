@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void render_two_objects_by_setting_103bd7be(cls_10594e70 *_self_p1)
 

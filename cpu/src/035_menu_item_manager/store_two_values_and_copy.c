@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void store_two_values_and_copy(int param_1,uint16_t param_2,uint16_t param_3)
 

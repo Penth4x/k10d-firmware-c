@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_object_with_sram_pointers(cls_10557b38 *_self_p1)
 
@@ -36,7 +37,7 @@ void init_object_with_sram_pointers(cls_10557b38 *_self_p1)
   init_object_state_from_ram_flags(param_1);
   dispatch_state_update((cls_10557b38 *)param_1, 0);
   (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-  ui_screen_request_sync_code4(param_1 + 5);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(param_1 + 5));
   iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
   dispatch_state_update((cls_10557b38 *)param_1, iVar1);
   return;

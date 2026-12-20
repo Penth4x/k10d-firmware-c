@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_exposure_mode_command(int obj_base, int mode_code, int sub_mode, int cmd_flag)
 

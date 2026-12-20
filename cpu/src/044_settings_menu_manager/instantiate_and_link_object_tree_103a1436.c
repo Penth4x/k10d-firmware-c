@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void instantiate_and_link_object_tree_103a1436(cls_105649cc *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -512,6 +513,6 @@ void instantiate_and_link_object_tree_103a1436(cls_105649cc *param_1,uint32_t pa
   iterate_and_remove_list_entry(pvVar18,pvVar148,pvVar156,pvVar157);
   iterate_and_remove_list_entry(pvVar18,pvVar146,pvVar156,pvVar157);
   iterate_and_remove_list_entry(pvVar18,pvVar147,pvVar156,pvVar157);
-  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar18);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar18);
   return;
 }

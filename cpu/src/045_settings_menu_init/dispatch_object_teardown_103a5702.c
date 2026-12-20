@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_object_teardown_103a5702(cls_10564e90 *param_1)
 
@@ -24,8 +25,8 @@ void dispatch_object_teardown_103a5702(cls_10564e90 *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);
   }
   puVar1 = &param_1->field5_0x8;
-  ui_screen_dispatch_event((cls_105b4254 *)puVar1,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar1);
-  ui_screen_request_sync_pair_b(puVar1,0);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar1,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar1);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar1,0);
   return;
 }

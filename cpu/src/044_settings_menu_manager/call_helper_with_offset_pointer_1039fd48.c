@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void call_helper_with_offset_pointer_1039fd48(cls_105992d4 *param_1)
 
 {
-  ui_screen_request_sync_code4(&param_1->field_0x8);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x8);
   return;
 }

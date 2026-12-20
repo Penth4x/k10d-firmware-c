@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 uint32_t dispatch_event_by_id_103fbf42(cls_10597dcc *param_1,int param_2)
 

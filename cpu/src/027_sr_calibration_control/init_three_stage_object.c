@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_three_stage_object(cls_10557f3c *obj)
 
@@ -54,6 +55,6 @@ void init_three_stage_object(cls_10557f3c *obj)
   }
   dispatch_event_with_state_check_1036f384(obj, 0);
   (((vtbl_entry *)(obj->field_0x0))[8].fn)((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
-  ui_screen_request_sync_code4((void *)obj->field_0x2c);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(void *)obj->field_0x2c);
   return;
 }

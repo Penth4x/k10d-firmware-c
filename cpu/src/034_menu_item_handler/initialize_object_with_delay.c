@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_object_with_delay(cls_105584bc *obj)
 
@@ -18,7 +19,7 @@ void initialize_object_with_delay(cls_105584bc *obj)
   obj->field_0x24 = 0xd;
   vtbl = (vtbl_entry *)obj->field_0x0;
   vtbl[8].fn((int)obj + (int)vtbl[8].adj);
-  ui_screen_request_sync_code4(&obj->field_0x464);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x464);
   check_kernel_call_success_10459fea(0x3e8);
   invoke_slot2_on_two_offsets(obj);
   empty_stub_103736b6((uint32_t)obj);

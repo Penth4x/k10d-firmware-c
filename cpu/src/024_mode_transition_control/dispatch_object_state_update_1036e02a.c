@@ -17,13 +17,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_object_state_update_1036e02a(cls_10557ecc *mode_ctrl, int state_flag)
 
 {
   uint32_t sram_block;
 
-  ui_screen_request_sync_code4((void *)mode_ctrl->field_0x14);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(void *)mode_ctrl->field_0x14);
   if (state_flag == 0) {
     init_object_with_three_calls_1052b7a2((uint32_t *)get_or_init_sram_block_1052b6fc());
   }

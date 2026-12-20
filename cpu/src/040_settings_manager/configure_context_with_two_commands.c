@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void configure_context_with_two_commands(cls_10563694 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -35,6 +36,6 @@ void configure_context_with_two_commands(cls_10563694 *param_1,uint32_t param_2,
   piVar2[3] = 0x18;
   allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x5090002,1,*piVar2,*(uint8_t *)((int)piVar2 + 7)
                ,piVar2[2],*(short *)((int)piVar2 + 0xe));
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

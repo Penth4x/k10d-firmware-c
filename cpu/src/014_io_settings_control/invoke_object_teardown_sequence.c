@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void invoke_object_teardown_sequence(int *obj)
 
@@ -21,6 +22,6 @@ void invoke_object_teardown_sequence(int *obj)
   dispatch_on_mode_field_104bb71a(obj + 0xf);
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
-  ui_screen_request_sync_code4(obj + 5);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(obj + 5));
   return;
 }

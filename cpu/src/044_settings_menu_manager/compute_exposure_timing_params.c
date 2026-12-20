@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_rect.h"
+#include "ui_screen_base.h"
 
 void compute_exposure_timing_params(int param_1)
 

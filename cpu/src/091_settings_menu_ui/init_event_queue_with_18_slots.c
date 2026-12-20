@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -82,6 +83,6 @@ void init_event_queue_with_18_slots(cls_10599780 *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar1,pvVar17,puVar20,puVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar18,puVar20,puVar21);
   iterate_and_remove_list_entry(pvVar1,pvVar19,puVar20,puVar21);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

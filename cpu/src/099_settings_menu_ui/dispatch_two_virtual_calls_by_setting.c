@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x10422f2e) overlaps instruction at (ram,0x10422f2c)
     */

@@ -9,6 +9,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_text.h"
+#include "ui_screen_base.h"
 void copy_selected_8_byte_block(int param_1,int param_2,int param_3)
 
 {

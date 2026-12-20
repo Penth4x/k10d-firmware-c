@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_class_subobjects_103cddf2(cls_10595c20 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -87,6 +88,6 @@ void init_class_subobjects_103cddf2(cls_10595c20 *param_1,uint32_t param_2,void 
   graph_link_nextprev((GuiItem *)pvVar12,(int)pvVar14,0x10,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0xf,pvVar17);
   graph_link_nextprev((GuiItem *)pvVar14,(int)pvVar12,0x10,pvVar17);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar15));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar15));
   return;
 }

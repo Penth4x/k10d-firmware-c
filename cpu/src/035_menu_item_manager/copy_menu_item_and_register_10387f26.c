@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_box.h"
+#include "ui_screen_base.h"
 
 void copy_menu_item_and_register_10387f26(cls_105595a8 *param_1,int param_2,void *param_3)
 

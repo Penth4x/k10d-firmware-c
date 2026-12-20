@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void set_mode_index_and_dispatch_10407c62(void *param_1,uint32_t param_2)
 

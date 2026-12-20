@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 cls_10563dd8 * cls_10563dd8_new(cls_10563dd8 *param_1)
 
@@ -19,7 +20,7 @@ cls_10563dd8 * cls_10563dd8_new(cls_10563dd8 *param_1)
   
   if ((param_1 != (cls_10563dd8 *)0x0) ||
      (param_1 = (cls_10563dd8 *)heap_alloc((void *)0x24), param_1 != (cls_10563dd8 *)0x0)) {
-    ui_screen_new((void *)param_1);
+    ui_screen_new((UiScreenBase *)(uintptr_t)(void *)param_1);
     param_1->field_0x0 = (uint32_t)&DAT_10563dd8/*ROM*/;
     param_1->field_0x4 = (uint32_t)&DAT_10563e48/*ROM*/;
     param_1->field_0x8 = (uint32_t)&DAT_10563e70/*ROM*/;

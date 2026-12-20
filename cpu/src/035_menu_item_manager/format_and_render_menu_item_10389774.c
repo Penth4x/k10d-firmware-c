@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void format_and_render_menu_item_10389774(int menu_item_id, uint status_code, uint ***status_detail)
 

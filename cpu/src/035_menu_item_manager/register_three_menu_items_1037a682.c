@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_three_menu_items_1037a682(cls_10558830 *param_1,uint32_t param_2,int param_3,int param_4)
 

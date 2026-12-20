@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void set_exposure_mode_value(cls_105958e8 *param_1,int param_2)
 

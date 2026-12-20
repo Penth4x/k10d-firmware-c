@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 uint32_t init_five_message_slots(cls_1059ddb0 *param_1)
 

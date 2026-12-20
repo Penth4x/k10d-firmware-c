@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -107,7 +108,7 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   invoke_virtual_slot_two_1039ca9a(param_1,*(int *)&param_1->field_0x34,0);
   invoke_virtual_slot_two_1039ca9a(param_1,*(int *)&param_1->field_0x38,0);
   invoke_virtual_slot_two_1039ca9a(param_1,*(int *)&param_1->field_0x3c,0);
-  ui_screen_set_event_ctx(param_1,pvVar2);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar2);
   free_heap_block_if_flagged_1045bc54(frame_.puStack_2c,2);
   free_heap_if_flagged_1045c402(&_cfg_20.uStack_20,2);
   return;

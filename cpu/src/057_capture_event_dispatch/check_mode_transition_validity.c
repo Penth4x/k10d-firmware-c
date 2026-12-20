@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 bool check_mode_transition_validity(uint32_t *param_1,int param_2)
 
@@ -44,20 +45,20 @@ bool check_mode_transition_validity(uint32_t *param_1,int param_2)
   uVar2 = call_predicate_with_two_args(*(uint32_t *)(iVar1 + 4),(int *)(*param_1));
   iVar1 = ui_screen_init_sram_block();
   if (iVar1 == 0) {
-    uVar3 = ui_screen_request_sync_pair_b((void *)*param_1,1);
+    uVar3 = ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)(void *)*param_1,1);
     uVar3 = uVar3 & uVar2;
     uVar2 = 1;
     if (uVar3 == 0) {
       uVar2 = 0;
     }
   }
-  iVar1 = ui_screen_query_sem_state(*param_1);
+  iVar1 = ui_screen_query_sem_state((UiScreenBase *)(uintptr_t)*param_1);
   pvVar4 = (void *)*param_1;
   if (param_2 != iVar1) {
-    uVar3 = ui_screen_request_sync_pair_a(pvVar4,param_2);
+    uVar3 = ui_screen_request_sync_pair_a((UiScreenBase *)(uintptr_t)pvVar4,param_2);
     uVar2 = (uint)((uVar3 & uVar2) != 0);
     pvVar4 = (void *)*param_1;
   }
-  uVar3 = ui_screen_set_active_byte((int)pvVar4,1);
+  uVar3 = ui_screen_set_active_byte((UiScreenBase *)(uintptr_t)(int)pvVar4,1);
   return (uVar3 & uVar2) != 0;
 }

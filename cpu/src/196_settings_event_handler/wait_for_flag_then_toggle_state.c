@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "osd_event_mgr.h"
+#include "ui_screen_base.h"
 
 void wait_for_flag_then_toggle_state(int param_1)
 
@@ -39,7 +40,7 @@ void wait_for_flag_then_toggle_state(int param_1)
   if (iVar1 != 0) {
     do {
       if (iStack_c != 0) {
-        bVar2 = ui_screen_test_flag(iStack_c,1);
+        bVar2 = ui_screen_test_flag((UiRequestMsg *)(uintptr_t)iStack_c,1);
         if (bVar2) {
           osd_event_entry_destroy((int *)(iStack_c),3);
         }

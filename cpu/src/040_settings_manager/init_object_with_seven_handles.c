@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_object_with_seven_handles(cls_10563d1c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -108,6 +109,6 @@ void init_object_with_seven_handles(cls_10563d1c *param_1,uint32_t param_2,void 
   iVar2 = allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x5010007,0x15,*piVar5,
                        *(uint8_t *)((int)piVar5 + 7),piVar5[2],*(short *)((int)piVar5 + 0xe));
   *(int *)&param_1->field_0x38 = iVar2;
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

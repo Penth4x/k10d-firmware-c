@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *obj)
 
@@ -33,7 +34,7 @@ cls_10557b38 * initialize_object_with_virtual_call_1036927e(cls_10557b38 *obj)
     ((vtbl_entry *)obj->field_0x0)[8].fn(
         (int)obj + (int)((vtbl_entry *)obj->field_0x0)[8].adj);
     init_object_with_two_ids_1036a3ce(obj);
-    ui_screen_request_sync_code4(&obj->field_0x14);
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);
     query_result = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
     dispatch_state_update(obj, query_result);
   }

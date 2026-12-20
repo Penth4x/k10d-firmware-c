@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_param_2, void *init_ctx, void *init_flags)
 
@@ -103,6 +104,6 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
   iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130015, link_flag, link_target);
   iterate_and_remove_list_entry(obj_0x3130000, obj_0x3130016, link_flag, link_target);
 
-  ui_screen_set_event_ctx(menu_mgr, obj_0x3130000);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)menu_mgr, obj_0x3130000);
   return;
 }

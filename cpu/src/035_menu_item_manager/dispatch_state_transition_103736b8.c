@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_state_transition_103736b8(cls_105584bc *menu_mgr)
 
@@ -14,9 +15,9 @@ void dispatch_state_transition_103736b8(cls_105584bc *menu_mgr)
 
   subobj_ptr = &menu_mgr->field_0x464;
 
-  state_byte = ui_screen_get_active_byte((int)subobj_ptr);
+  state_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)subobj_ptr);
   if (state_byte != '\0') {
-    ui_screen_dispatch_state_update((int)subobj_ptr, 1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)subobj_ptr, 1);
   }
 
   switch ((uintptr_t)menu_mgr->field_0x24) {
@@ -61,9 +62,9 @@ void dispatch_state_transition_103736b8(cls_105584bc *menu_mgr)
   }
   register_eight_menu_items_1038f7e6((int)subobj_ptr);
 LAB_1037376c:
-  state_byte = ui_screen_get_active_byte((int)subobj_ptr);
+  state_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)subobj_ptr);
   if (state_byte != '\0') {
-    ui_screen_dispatch_state_update((int)subobj_ptr, 0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)subobj_ptr, 0);
   }
   return;
 code_r0x10373756:

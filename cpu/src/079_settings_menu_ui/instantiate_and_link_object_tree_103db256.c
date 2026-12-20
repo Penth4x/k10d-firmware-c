@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void instantiate_and_link_object_tree_103db256(cls_10596808 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -470,6 +471,6 @@ void instantiate_and_link_object_tree_103db256(cls_10596808 *param_1,uint32_t pa
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0x10,pvVar20);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar13,0xf,pvVar20);
   graph_link_nextprev((GuiItem *)pvVar17,(int)pvVar16,0x10,pvVar20);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar18));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar18));
   return;
 }

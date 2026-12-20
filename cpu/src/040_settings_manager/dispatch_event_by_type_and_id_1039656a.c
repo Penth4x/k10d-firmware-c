@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t dispatch_event_by_type_and_id_1039656a(cls_10562eec *param_1,int *param_2)
 
@@ -50,7 +51,7 @@ uint32_t dispatch_event_by_type_and_id_1039656a(cls_10562eec *param_1,int *param
   else if ((iVar1 == 6) && (param_2[1] == 1)) {
     init_struct_field_at_offset_0x60((uint32_t)get_or_create_sram_object_1040a240());
     call_three_helpers_in_sequence_103968d6(param_1,1);
-    ui_screen_request_sync_code4((char*)(param_1) ->field_0x8);
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(char*)(param_1) ->field_0x8);
   }
   return param_1->field_0x7c;
 }

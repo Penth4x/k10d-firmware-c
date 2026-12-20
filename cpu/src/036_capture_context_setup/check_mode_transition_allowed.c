@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t check_mode_transition_allowed(uint param_1,int *param_2,int param_3)
 
@@ -36,15 +37,15 @@ uint32_t check_mode_transition_allowed(uint param_1,int *param_2,int param_3)
     iVar1 = ui_screen_init_sram_block();
     uVar2 = extraout_r4;
     if (iVar1 == 0) {
-      uVar2 = ui_screen_request_sync_pair_b(*(void **)(param_1 + 0x3c),1);
+      uVar2 = ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)*(void **)(param_1 + 0x3c),1);
       uVar2 = (uint)((uVar2 & extraout_r4) != 0);
     }
-    iVar1 = ui_screen_query_sem_state(*(int *)(param_1 + 0x3c));
+    iVar1 = ui_screen_query_sem_state((UiScreenBase *)(uintptr_t)*(int *)(param_1 + 0x3c));
     if (param_3 != iVar1) {
-      uVar3 = ui_screen_request_sync_pair_a(*(void **)(param_1 + 0x3c),param_3);
+      uVar3 = ui_screen_request_sync_pair_a((UiScreenBase *)(uintptr_t)*(void **)(param_1 + 0x3c),param_3);
       uVar2 = (uint)((uVar3 & uVar2) != 0);
     }
-    uVar3 = ui_screen_set_active_byte(*(int *)(param_1 + 0x3c),1);
+    uVar3 = ui_screen_set_active_byte((UiScreenBase *)(uintptr_t)*(int *)(param_1 + 0x3c),1);
     uVar5 = 1;
     if ((uVar3 & uVar2) == 0) {
       uVar5 = 0;

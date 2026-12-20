@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 int * dispatch_state_transition_1037354a(cls_105584bc *_self_p1)
 
@@ -20,7 +21,7 @@ int * dispatch_state_transition_1037354a(cls_105584bc *_self_p1)
       param_1[8] = 1;
       param_1[9] = 0;
       (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-      ui_screen_request_sync_code4(param_1 + 0x119);
+      ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(param_1 + 0x119));
       write_second_field_via_helper_1036c486(param_1,param_1[6]);
       poll_and_update_state_entry((void *)param_1, 1);
       return param_1;
@@ -34,7 +35,7 @@ int * dispatch_state_transition_1037354a(cls_105584bc *_self_p1)
       if (*(char *)((int)param_1 + 0x2a) == '\0') {
         param_1[9] = 1;
         (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-        ui_screen_request_sync_code4(param_1 + 0x119);
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(param_1 + 0x119));
         write_second_field_via_helper_1036c486(param_1,param_1[6]);
         return param_1;
       }
@@ -44,7 +45,7 @@ int * dispatch_state_transition_1037354a(cls_105584bc *_self_p1)
         copy_two_words_and_set_flag((cls_105584bc *)param_1);
         param_1[9] = 2;
         (((vtbl_entry*)(*param_1))[8].fn)((int)((vtbl_entry*)(*param_1))[8].adj + (int)param_1);
-        ui_screen_request_sync_code4(param_1 + 0x119);
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(param_1 + 0x119));
         write_second_field_via_helper_1036c486(param_1,param_1[6]);
         poll_and_update_state_entry(param_1,1);
         return param_1;

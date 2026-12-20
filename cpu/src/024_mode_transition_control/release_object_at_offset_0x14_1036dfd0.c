@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void release_object_at_offset_0x14_1036dfd0(void *param_1)
 
@@ -27,7 +28,7 @@ void release_object_at_offset_0x14_1036dfd0(void *param_1)
     (((vtbl_entry*)(*piVar1))[13].fn)((int)((vtbl_entry*)(*piVar1))[13].adj + (int)piVar1);
     call_helper_on_struct_field_1036c41a(param_1,*(void **)((int)param_1 + 0x14),1);
     ui_screen_remove_table_entry(*(void **)((int)param_1 + 0x14),0xf);
-    ui_screen_request_sync_code4(*(void **)((int)param_1 + 0x14));
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)*(void **)((int)param_1 + 0x14));
   }
   return;
 }

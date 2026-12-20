@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x10372e80) overlaps instruction at (ram,0x10372e7e)
     */
@@ -62,7 +63,7 @@ cls_105584bc * dispatch_mode_transition_event_10372a46(cls_105584bc *param_1,int
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
       }
     }
-    ui_screen_request_sync_code4(&param_1->field_0x464);
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x464);
   }
 LAB_10372b1c:
   iVar1 = *param_2;
@@ -89,7 +90,7 @@ LAB_10372b1c:
         param_1->field_0x24 = (uintptr_t)((void *)0x1);
         (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-        ui_screen_request_sync_code4(&param_1->field_0x464);
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x464);
         param_1->field_0x28 = 0;
         write_second_field_via_helper_1036c486(param_1,100);
         uVar4 = 0;
@@ -128,7 +129,7 @@ LAB_10372b1c:
           }
         }
 code_r0x10373068:
-        ui_screen_request_sync_code4(&param_1->field_0x464);
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x464);
         goto code_r0x10373090;
       }
       if (iVar1 == 0xd) {
@@ -175,7 +176,7 @@ code_r0x10373068:
           (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                     ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
         }
-        ui_screen_request_sync_code4(&param_1->field_0x464);
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x464);
         uVar4 = 1;
 code_r0x10372f00:
         write_second_field_of_struct(param_1,uVar4);
@@ -235,7 +236,7 @@ code_r0x10372f00:
           }
         }
 LAB_10372e42:
-        ui_screen_request_sync_code4(&param_1->field_0x464);
+        ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x464);
         write_second_field_via_helper_1036c486(param_1,param_1->field_0x18);
       }
       else {

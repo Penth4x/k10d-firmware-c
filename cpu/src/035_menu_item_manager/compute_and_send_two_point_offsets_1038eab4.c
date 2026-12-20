@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void compute_and_send_two_point_offsets_1038eab4(cls_1055a090 *menu_obj)
 

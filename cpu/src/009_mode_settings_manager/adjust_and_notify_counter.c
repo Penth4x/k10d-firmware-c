@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void adjust_and_notify_counter(cls_105579a8 *mode_mgr, int increment)
 
@@ -59,6 +60,6 @@ void adjust_and_notify_counter(cls_105579a8 *mode_mgr, int increment)
   sub_obj_ptr = (void *)((int)mode_mgr + 0x18);
   register_menu_item_and_set_flag_1037faf4((int)sub_obj_ptr, *(short *)((int)mode_mgr + 0xa0));
   register_and_set_two_menu_items((int)sub_obj_ptr, (uint)*(byte *)((int)mode_mgr + 0xa2));
-  ui_screen_request_sync_code4(sub_obj_ptr);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)sub_obj_ptr);
   return;
 }

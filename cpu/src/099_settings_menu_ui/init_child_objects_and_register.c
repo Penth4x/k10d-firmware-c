@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_child_objects_and_register(cls_1059dc64 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -48,6 +49,6 @@ void init_child_objects_and_register(cls_1059dc64 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar5,pvVar2,pvVar6,pvVar7);
   iterate_and_remove_list_entry(pvVar5,pvVar3,pvVar6,pvVar7);
   iterate_and_remove_list_entry(pvVar5,pvVar4,pvVar6,pvVar7);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar5));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar5));
   return;
 }

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t initialize_object_with_three_calls_103a0e62(cls_1056482c *param_1)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_mode_state_update_103719ce(cls_10558104 *mode_obj, uint32_t unused_param_2, uint32_t unused_param_3, void *handler_arg)
 
@@ -22,9 +23,9 @@ void dispatch_mode_state_update_103719ce(cls_10558104 *mode_obj, uint32_t unused
 
   sub_obj_ptr = (uint8_t *)&mode_obj->field_0x20;
 
-  state_byte = ui_screen_get_active_byte((int)sub_obj_ptr);
+  state_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)sub_obj_ptr);
   if (state_byte != 0) {
-    ui_screen_dispatch_state_update((int)sub_obj_ptr, 1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)sub_obj_ptr, 1);
   }
 
   switch (mode_obj->field_0x4c) {
@@ -127,9 +128,9 @@ register_three_and_epilogue:
   }
   register_four_menu_items_10404378((int)&mode_obj->field_0x20, mode_field, 1, 1, flag_buf[3], flag_buf[7]);
 epilogue:
-  state_byte = ui_screen_get_active_byte((int)sub_obj_ptr);
+  state_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)sub_obj_ptr);
   if (state_byte != 0) {
-    ui_screen_dispatch_state_update((int)sub_obj_ptr, 0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)sub_obj_ptr, 0);
   }
   return;
 }

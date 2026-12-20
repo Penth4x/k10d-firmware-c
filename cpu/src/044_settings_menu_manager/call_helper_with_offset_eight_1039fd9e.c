@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void call_helper_with_offset_eight_1039fd9e(cls_105992d4 *param_1)
 
 {
-  ui_screen_invalidate_event_ctx((cls_105b4254 *)&param_1->field_0x8);
+  ui_screen_invalidate_event_ctx((UiScreenBase *)(uintptr_t)(cls_105b4254 *)&param_1->field_0x8);
   return;
 }

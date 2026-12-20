@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void build_menu_with_dynamic_item(cls_1059639c *_self_p1)
 

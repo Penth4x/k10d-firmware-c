@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "lib911_fcmp.h"
+#include "ui_screen_base.h"
 
 void format_and_register_menu_item_103898da(int menu_id, uint value, void *value_ptr, void *reserved_ptr)
 

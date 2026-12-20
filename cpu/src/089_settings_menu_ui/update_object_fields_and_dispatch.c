@@ -17,6 +17,7 @@
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void update_object_fields_and_dispatch(cls_10597c80 *_self_p1,uint32_t param_2)
 

@@ -16,6 +16,7 @@
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void compute_ev_offset_and_dispatch(cls_10597d1c *_self_p1)
 

@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void build_object_tree_from_ids_103adb80(cls_10565d08 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -696,6 +697,6 @@ void build_object_tree_from_ids_103adb80(cls_10565d08 *param_1,uint32_t param_2,
   iterate_and_remove_list_entry(pvVar9,pvVar33,pvVar225,pvVar226);
   iterate_and_remove_list_entry(pvVar9,pvVar34,pvVar225,pvVar226);
   iterate_and_remove_list_entry(pvVar9,pvVar35,pvVar225,pvVar226);
-  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar9);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar9);
   return;
 }

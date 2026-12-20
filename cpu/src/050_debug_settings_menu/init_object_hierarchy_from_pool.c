@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_object_hierarchy_from_pool(cls_10566478 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -298,6 +299,6 @@ void init_object_hierarchy_from_pool(cls_10566478 *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar37,(int)pvVar35,0xd,pvVar75);
   graph_link_nextprev((GuiItem *)pvVar37,(int)pvVar35,0xf,pvVar75);
   graph_link_nextprev((GuiItem *)pvVar37,(int)pvVar36,0xe,pvVar75);
-  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar17);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar17);
   return;
 }

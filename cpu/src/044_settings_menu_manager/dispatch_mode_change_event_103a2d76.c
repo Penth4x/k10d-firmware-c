@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_mode_change_event_103a2d76(cls_105649cc *param_1,uint param_2,uint param_3)
 

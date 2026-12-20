@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_mode_transition_10389d5e(int mode_id,int select_flag,uint32_t arg_a,uint32_t arg_b,uint32_t arg_c)
 

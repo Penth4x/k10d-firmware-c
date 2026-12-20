@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103b7bea) overlaps instruction at (ram,0x103b7be8)
     */
@@ -84,9 +85,9 @@ void show_status_message(cls_1056ac8c *param_1,int param_2)
     default:
 code_r0x103b7de0:
     }
-    ui_screen_dispatch_event((cls_105b4254 *)puVar2,param_1);
-    ui_screen_request_sync_set_active((cls_105b4254 *)puVar2);
-    ui_screen_request_sync_pair_b(puVar2,1);
+    ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar2,param_1);
+    ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar2);
+    ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar2,1);
     if (param_2 == 10) {
       iVar1 = *(int *)(param_1->field_0x2c);
       (((vtbl_entry*)(iVar1))[2].fn)

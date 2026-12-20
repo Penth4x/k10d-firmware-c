@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

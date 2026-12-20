@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void toggle_virtual_state_flag_103a9a46(void *param_1, uint32_t param_2)
 

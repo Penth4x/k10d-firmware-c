@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void map_source_value_to_index_and_write(cls_10557c18 *obj)
 
@@ -26,9 +27,9 @@ void map_source_value_to_index_and_write(cls_10557c18 *obj)
   int select_idx;
 
   field_ptr = &obj->field_0x14;
-  flag_byte = ui_screen_get_active_byte((int)field_ptr);
+  flag_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)field_ptr);
   if (flag_byte != 0) {
-    ui_screen_dispatch_state_update((int)field_ptr, 1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)field_ptr, 1);
   }
   select_idx = iRam800043a4;
   if (iRam800043a4 == 0) {
@@ -53,9 +54,9 @@ void map_source_value_to_index_and_write(cls_10557c18 *obj)
     }
   }
   reset_and_select_one_of_six_objects((int)field_ptr, (uint32_t)select_idx);
-  flag_byte = ui_screen_get_active_byte((int)field_ptr);
+  flag_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)field_ptr);
   if (flag_byte != 0) {
-    ui_screen_dispatch_state_update((int)field_ptr, 0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)field_ptr, 0);
   }
   return;
 }

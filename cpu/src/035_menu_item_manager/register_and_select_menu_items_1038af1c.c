@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_and_select_menu_items_1038af1c(int param_1,uint param_2,uint param_3,uint param_4)
 

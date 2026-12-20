@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 cls_10562eec * init_object_with_vtable_and_dispatch(cls_10562eec *param_1)
 
@@ -42,7 +43,7 @@ cls_10562eec * init_object_with_vtable_and_dispatch(cls_10562eec *param_1)
   else {
     call_three_helpers_in_sequence_103968d6(param_1,0);
     init_object_with_two_ids_10396886(param_1);
-    ui_screen_request_sync_code4((char*)(param_1) ->field_0x8);
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(char*)(param_1) ->field_0x8);
     init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());
   }
   return param_1;

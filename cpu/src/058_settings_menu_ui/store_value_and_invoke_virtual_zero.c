@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void store_value_and_invoke_virtual_zero(cls_10595788 *param_1,int param_2)
 

@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserved, void *range_lo, void *range_hi)
 
@@ -296,5 +297,5 @@ void create_and_link_eighty_eight_children(cls_10559760 *parent, uint32_t reserv
   iterate_and_remove_list_entry(child_0, child_87, cfg_pair_lo, cfg_pair_hi);
   iterate_and_remove_list_entry(child_0, child_88, cfg_pair_lo, cfg_pair_hi);
 
-  ui_screen_set_event_ctx(parent, child_0);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)parent, child_0);
 }

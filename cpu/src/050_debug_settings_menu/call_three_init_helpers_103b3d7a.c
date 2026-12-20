@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void call_three_init_helpers_103b3d7a(cls_10566478 *param_1)
 

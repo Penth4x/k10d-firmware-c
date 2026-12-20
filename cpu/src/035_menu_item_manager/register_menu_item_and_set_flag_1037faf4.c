@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void register_menu_item_and_set_flag_1037faf4(int param_1,short param_2)
 

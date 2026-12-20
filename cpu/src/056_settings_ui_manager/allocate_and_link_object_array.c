@@ -15,6 +15,7 @@
 #include "funcs.h"
 #include "gui_item.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void allocate_and_link_object_array(cls_1059514c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -191,6 +192,6 @@ void allocate_and_link_object_array(cls_1059514c *param_1,uint32_t param_2,void 
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar30,0x10,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar31,(int)pvVar28,0xf,pvVar34);
   graph_link_nextprev((GuiItem *)pvVar28,(int)pvVar31,0x10,pvVar34);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar29));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar29));
   return;
 }

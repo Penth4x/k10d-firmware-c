@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_exposure_state(cls_105649cc *param_1)
 
@@ -83,8 +84,8 @@ LAB_103a2ce4:
   param_1->field_0x4a = param_1->field_0x5a;
   register_menu_items_by_type_103a37ae(param_1);
   apply_context_state_flags(param_1);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar7,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar7);
-  ui_screen_request_sync_pair_b(puVar7,1);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar7,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar7);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar7,1);
   return;
 }

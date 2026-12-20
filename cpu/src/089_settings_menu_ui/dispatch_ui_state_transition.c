@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 uint32_t dispatch_ui_state_transition(cls_10597d1c *param_1,int param_2)
 

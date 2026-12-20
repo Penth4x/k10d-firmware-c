@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_object_with_two_ids_1036a3ce(cls_10557b38 *obj)
 
@@ -27,6 +28,6 @@ void init_object_with_two_ids_1036a3ce(cls_10557b38 *obj)
   call_helper_on_struct_field_1036c41a(obj, sub_obj, 1);
   ui_screen_upsert_table_entry(sub_obj, 6, 0x80);
   ui_screen_upsert_table_entry(sub_obj, 0x12, 0x80);
-  ui_screen_request_sync_code4(sub_obj);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)sub_obj);
   return;
 }

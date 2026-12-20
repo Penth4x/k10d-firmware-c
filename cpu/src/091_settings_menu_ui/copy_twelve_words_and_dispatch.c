@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_box.h"
+#include "ui_screen_base.h"
 
 void copy_twelve_words_and_dispatch(cls_10599780 *param_1,int param_2,int param_3)
 

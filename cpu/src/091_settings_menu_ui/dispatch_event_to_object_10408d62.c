@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_text.h"
+#include "ui_screen_base.h"
 
 void dispatch_event_to_object_10408d62(int param_1,int param_2,void *param_3,int param_4)
 

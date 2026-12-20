@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 int call_helper_on_struct_field_1036c41a(void *unused_ctx, void *target_ptr, uint32_t enable_flag)
 

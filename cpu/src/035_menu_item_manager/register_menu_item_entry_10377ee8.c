@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_box.h"
+#include "ui_screen_base.h"
 
 void register_menu_item_entry_10377ee8(cls_105586cc *param_1,int param_2,int param_3)
 

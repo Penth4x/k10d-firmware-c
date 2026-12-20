@@ -19,6 +19,7 @@
 #include "gui_box.h"
 #include "gui_decorator.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -195,6 +196,6 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar2,(char*)(param_1) ->field_0xb8,pvVar9,puVar10);
   gui_box_set_fill_color((GuiBox *)(void *)(param_1->field_0x50),(uint)&param_1->field_0xf0);
   gui_box_set_fill_color((GuiBox *)(void *)(*(uint32_t **)&param_1->field_0x88),(uint)&param_1->field_0x100);
-  ui_screen_set_event_ctx(&param_1->field_0x8,pvVar2);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field_0x8,pvVar2);
   return;
 }

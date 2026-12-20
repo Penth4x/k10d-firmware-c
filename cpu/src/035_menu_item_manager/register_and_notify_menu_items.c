@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_text.h"
+#include "ui_screen_base.h"
 
 void register_and_notify_menu_items(int param_1,int param_2,void *param_3)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
 
@@ -72,10 +73,10 @@ void initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
   }
   iVar1 = *(uint32_t *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120075,0);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar2,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar2);
-  ui_screen_request_sync_pair_b(puVar2,1);
-  ui_screen_request_sync_pair_a(puVar2,0);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar2,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar2);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar2,1);
+  ui_screen_request_sync_pair_a((UiScreenBase *)(uintptr_t)puVar2,0);
   iVar1 = *(uint32_t *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[2].adj,0x1120064,0);
   return;

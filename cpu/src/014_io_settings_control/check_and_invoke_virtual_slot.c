@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 bool check_and_invoke_virtual_slot(cls_10557b38 *obj, uint32_t sub_id)
 
@@ -24,7 +25,7 @@ bool check_and_invoke_virtual_slot(cls_10557b38 *obj, uint32_t sub_id)
     ((uint8_t *)&obj->field_0x2c0)[1] = 0;
     init_object_state_from_ram_flags(obj);
     ((vtbl_entry *)obj->field_0x0)[8].fn((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
-    ui_screen_request_sync_code4(&obj->field_0x14);
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);
   }
   return status != 0;
 }

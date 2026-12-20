@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
 
@@ -46,8 +47,8 @@ void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(iVar3 + *(short *)(*(int *)(iVar3 + 0xc) + 8),0);
   register_menu_items_and_update_view(param_1);
   update_pair_object_state(param_1);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar4,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar4);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar4,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar4);
   iVar3 = *(uint32_t *)(param_1->field_0x2c);
   (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[2].adj,0x1120075,0);
   return;

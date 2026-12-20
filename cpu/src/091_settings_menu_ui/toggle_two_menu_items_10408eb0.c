@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void toggle_two_menu_items_10408eb0(cls_10599780 *param_1,int param_2)
 

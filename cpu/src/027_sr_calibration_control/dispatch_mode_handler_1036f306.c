@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_mode_handler_1036f306(cls_10557f3c *obj)
 
@@ -12,9 +13,9 @@ void dispatch_mode_handler_1036f306(cls_10557f3c *obj)
   int mode_id;
   char pending;
 
-  pending = ui_screen_get_active_byte(obj->field_0x2c);
+  pending = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)obj->field_0x2c);
   if (pending != '\0') {
-    ui_screen_dispatch_state_update(obj->field_0x2c, 1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)obj->field_0x2c, 1);
   }
   mode_id = obj->field_0xb0;
   if (mode_id == 0) {
@@ -29,9 +30,9 @@ void dispatch_mode_handler_1036f306(cls_10557f3c *obj)
   else if (mode_id == 3) {
     call_two_helpers_on_object_1036fca6(obj);
   }
-  pending = ui_screen_get_active_byte(obj->field_0x2c);
+  pending = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)obj->field_0x2c);
   if (pending != '\0') {
-    ui_screen_dispatch_state_update(obj->field_0x2c, 0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)obj->field_0x2c, 0);
   }
   return;
 }

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x1037121e) overlaps instruction at (ram,0x1037121c)
     */
@@ -149,7 +150,7 @@ cls_10558104 * dispatch_mode_event_handler_10370f4a(cls_10558104 *param_1,int *p
       (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
 LAB_103712e4:
-      ui_screen_request_sync_code4(&param_1->field_0x20);
+      ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x20);
       goto LAB_103713a4;
     case 0x11:
       param_1->field_0x1c = 2;
@@ -209,7 +210,7 @@ code_r0x1037138e:
       param_1->field_0x4c = 0;
       (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-      ui_screen_request_sync_code4(&param_1->field_0x20);
+      ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x20);
     }
     goto LAB_103710b0;
   case 0xe:
@@ -225,7 +226,7 @@ code_r0x1037138e:
       param_1->field_0x4c = 0;
       (((vtbl_entry*)(param_1->field_0x0))[8].fn)
                 ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj);
-      ui_screen_request_sync_code4(&param_1->field_0x20);
+      ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&param_1->field_0x20);
     }
 LAB_103710b0:
     write_second_field_via_helper_1036c486(param_1,180000);

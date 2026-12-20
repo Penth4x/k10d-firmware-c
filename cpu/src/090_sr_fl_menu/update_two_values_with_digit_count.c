@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void update_two_values_with_digit_count(int *param_1)
 

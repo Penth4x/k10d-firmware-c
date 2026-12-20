@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -94,6 +95,6 @@ void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *par
   iterate_and_remove_list_entry(pvVar1,pvVar20,pvVar23,puVar24);
   iterate_and_remove_list_entry(pvVar1,pvVar21,pvVar23,puVar24);
   iterate_and_remove_list_entry(pvVar1,pvVar22,pvVar23,puVar24);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

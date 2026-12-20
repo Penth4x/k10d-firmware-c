@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void build_menu_item_list_103861be(cls_105592e8 *obj,int value)
 

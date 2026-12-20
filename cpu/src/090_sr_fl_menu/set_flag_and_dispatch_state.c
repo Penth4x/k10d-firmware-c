@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void set_flag_and_dispatch_state(cls_105983cc *param_1,uint16_t param_2)
 

@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
 

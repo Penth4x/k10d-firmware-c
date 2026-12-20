@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_event_to_object_slot(int menu_item_id, int event_code, uint32_t event_data)
 

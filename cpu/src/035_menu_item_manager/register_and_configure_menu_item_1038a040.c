@@ -20,6 +20,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void register_and_configure_menu_item_1038a040(int param_1,uint32_t param_2,int param_3)
 

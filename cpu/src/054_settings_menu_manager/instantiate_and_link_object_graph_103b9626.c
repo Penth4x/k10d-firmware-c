@@ -19,6 +19,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
+#include "ui_screen_base.h"
 
 void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -607,6 +608,6 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   iterate_and_remove_list_entry(pvVar56,pvVar19,pvVar1,pvVar47);
   iterate_and_remove_list_entry(pvVar56,pvVar18,pvVar1,pvVar47);
   iterate_and_remove_list_entry(pvVar56,pvVar20,pvVar1,pvVar47);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar56));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar56));
   return;
 }

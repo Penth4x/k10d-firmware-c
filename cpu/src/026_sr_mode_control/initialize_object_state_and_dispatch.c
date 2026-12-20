@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
 
@@ -116,7 +117,7 @@ LAB_1036ec24:
   release_object_at_offset_0x2c_1036f2b4(param_1);
   iVar1 = check_setting_0x72_enabled((int *)(0x800158d4/*SDRAM*/));
   dispatch_event_with_state_check_1036f384(param_1,iVar1);
-  ui_screen_request_sync_code4((char*)(param_1) ->field_0x2c);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(char*)(param_1) ->field_0x2c);
   if ((iRam80015b08 != 2) || (cRam80015d00 == '\0')) {
     clear_two_flags_and_init_subobj(param_1);
   }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t write_four_bytes_to_mmio_block_103a06d2(cls_10564530 *param_1)
 

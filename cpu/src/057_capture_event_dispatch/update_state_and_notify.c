@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void update_state_and_notify(uint32_t *param_1,int param_2)
 
@@ -24,7 +25,7 @@ void update_state_and_notify(uint32_t *param_1,int param_2)
   
   iVar1 = ui_screen_init_sram_block();
   if (param_2 != iVar1) {
-    ui_screen_request_sync_pair_b((void *)*param_1,param_2);
+    ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)(void *)*param_1,param_2);
   }
   ui_screen_clear_pair_array(*param_1);
   iVar1 = get_or_create_singleton_object_103b9478();

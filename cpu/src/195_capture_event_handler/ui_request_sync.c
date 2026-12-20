@@ -12,6 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "osd_event_mgr.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -51,8 +52,8 @@ void ui_request_sync(int param_1,int param_2)
   else {
     osd_event_entry_alloc_record((uint32_t *)(iVar1));
   }
-  ui_screen_set_flags(iVar1,uVar3);
-  ui_screen_set_msg_target(iVar1,(char *)(param_1 + 8));
+  ui_screen_set_flags((UiRequestMsg *)(uintptr_t)iVar1,uVar3);
+  ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)iVar1,(char *)(param_1 + 8));
   call_kernel_with_short_id((uint32_t *)0x80048f28/*SDRAM*/);
   set_flag_at_offset_0x21(*(uint32_t *)(param_1 + 0x18));
   eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(param_2));

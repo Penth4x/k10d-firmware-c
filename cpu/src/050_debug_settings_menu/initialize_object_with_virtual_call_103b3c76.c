@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
 
@@ -55,8 +56,8 @@ void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
   param_1->field_0x4a = param_1->field_0x4c;
   dispatch_object_event_103b456c(param_1);
   dispatch_mode_state_update_103b4092(param_1);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar4,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar4);
-  ui_screen_request_sync_pair_b(puVar4,1);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar4,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar4);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar4,1);
   return;
 }

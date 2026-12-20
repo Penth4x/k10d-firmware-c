@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void init_object_with_seventeen_subcalls(cls_105639fc *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -235,6 +236,6 @@ void init_object_with_seventeen_subcalls(cls_105639fc *param_1,uint32_t param_2,
   allocate_and_init_2d_buffer_1039cb5e((int)param_1,(int)pvVar1,(void *)0x50d0027,1,*puVar3);
   *puVar3 = 0xc;
   allocate_and_init_2d_buffer_1039cb5e((int)param_1,(int)pvVar1,(void *)0x50d0028,1,*puVar3);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

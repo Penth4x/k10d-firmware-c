@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void init_six_buffer_channels(cls_10559678 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -58,6 +59,6 @@ void init_six_buffer_channels(cls_10559678 *param_1,uint32_t param_2,void *param
   iterate_and_remove_list_entry(pvVar1,pvVar5,pvVar8,puVar9);
   iterate_and_remove_list_entry(pvVar1,pvVar6,pvVar8,puVar9);
   iterate_and_remove_list_entry(pvVar1,pvVar7,pvVar8,puVar9);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

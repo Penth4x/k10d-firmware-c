@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void forward_param_to_helper_1039c4f2(cls_105b4254 *param_1)
 
 {
-  ui_screen_bind_singletons(param_1);
+  ui_screen_bind_singletons((UiScreenBase *)(uintptr_t)param_1);
   return;
 }

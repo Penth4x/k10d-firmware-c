@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void process_event_if_valid(void *param_1)
 
@@ -34,7 +35,7 @@ void process_event_if_valid(void *param_1)
   if (iVar1 != 0) {
     set_three_fields_at_offset_c(param_1,(uint)frame_.bStack_9,(short)frame_.auStack_14[0],(short)frame_.auStack_14[1]);
     call_three_init_helpers_10392d02(param_1);
-    ui_screen_request_sync_code4(*(void **)((int)param_1 + 8));
+    ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)*(void **)((int)param_1 + 8));
     init_object_flag_and_subobj((uint32_t)get_or_create_sram_object_1040a240());
   }
   return;

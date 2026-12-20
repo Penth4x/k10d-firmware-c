@@ -19,6 +19,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
+#include "ui_screen_base.h"
 
 void build_object_graph_from_factory(cls_105977ac *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -157,6 +158,6 @@ void build_object_graph_from_factory(cls_105977ac *param_1,uint32_t param_2,void
   graph_link_nextprev((GuiItem *)pvVar13,(int)pvVar16,0xf,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0x10,pvVar19);
   graph_link_nextprev((GuiItem *)pvVar16,(int)pvVar13,0xf,pvVar19);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar17));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar17));
   return;
 }

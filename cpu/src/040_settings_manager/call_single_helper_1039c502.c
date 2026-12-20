@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void call_single_helper_1039c502(cls_105b4254 *param_1)
 
 {
-  ui_screen_invalidate_event_ctx(param_1);
+  ui_screen_invalidate_event_ctx((UiScreenBase *)(uintptr_t)param_1);
   return;
 }

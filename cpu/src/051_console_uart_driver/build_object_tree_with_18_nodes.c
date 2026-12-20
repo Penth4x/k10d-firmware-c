@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -94,6 +95,6 @@ void build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void
   iterate_and_remove_list_entry(pvVar3,pvVar15,pvVar20,pvVar21);
   iterate_and_remove_list_entry(pvVar3,pvVar16,pvVar20,pvVar21);
   iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar20,pvVar21);
-  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar2);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar2);
   return;
 }

@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_box.h"
+#include "ui_screen_base.h"
 
 void register_menu_item_and_update_1038d246(cls_10559dac *param_1,int param_2,void *param_3)
 

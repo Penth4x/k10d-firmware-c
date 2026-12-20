@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_state_transition_10366cbc(cls_105577f8 *mode_ctx)
 
@@ -25,9 +26,9 @@ void dispatch_state_transition_10366cbc(cls_105577f8 *mode_ctx)
   uint32_t *sub_obj;
 
   sub_obj = &mode_ctx->field_0x20;
-  status_byte = ui_screen_get_active_byte((int)sub_obj);
+  status_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)sub_obj);
   if (status_byte != '\0') {
-    ui_screen_dispatch_state_update((int)sub_obj, 1);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)sub_obj, 1);
   }
   state = mode_ctx->field_0x4c;
   if (state != 0) {
@@ -52,9 +53,9 @@ void dispatch_state_transition_10366cbc(cls_105577f8 *mode_ctx)
   }
   read_two_shorts_from_param2_103674ca(mode_ctx, &mode_ctx->field_0x280);
 LAB_10366d4a:
-  status_byte = ui_screen_get_active_byte((int)sub_obj);
+  status_byte = ui_screen_get_active_byte((UiScreenBase *)(uintptr_t)(int)sub_obj);
   if (status_byte != '\0') {
-    ui_screen_dispatch_state_update((int)sub_obj, 0);
+    ui_screen_dispatch_state_update((UiScreenBase *)(uintptr_t)(int)sub_obj, 0);
   }
   return;
 }

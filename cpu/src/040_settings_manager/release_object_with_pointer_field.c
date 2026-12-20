@@ -16,12 +16,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void release_object_with_pointer_field(void *param_1)
 
 {
   reset_and_select_channel_1039a462((char *)((int)param_1 + 4),(uint32_t)(0xffffffff));
   forward_params_via_helper_10394686(param_1,*(int **)((int)param_1 + 0x48),0);
-  ui_screen_request_sync_pair_b(*(void **)((int)param_1 + 0x48),0);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)*(void **)((int)param_1 + 0x48),0);
   return;
 }

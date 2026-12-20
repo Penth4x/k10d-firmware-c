@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_virtual_call_on_object_1038e19e(int item_id, uint32_t active_flag)
 

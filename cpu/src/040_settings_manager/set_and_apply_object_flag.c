@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void set_and_apply_object_flag(int param_1,int param_2)
 
 {
-  ui_screen_request_sync_pair_b(*(void **)(param_1 + 0x48),(uint)(param_2 != 0));
-  ui_screen_request_sync_code4(*(void **)(param_1 + 0x48));
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)*(void **)(param_1 + 0x48),(uint)(param_2 != 0));
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)*(void **)(param_1 + 0x48));
   return;
 }

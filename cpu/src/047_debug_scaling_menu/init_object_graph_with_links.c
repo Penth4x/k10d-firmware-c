@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_object_graph_with_links(cls_10565468 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -251,7 +252,7 @@ void init_object_graph_with_links(cls_10565468 *param_1,uint32_t param_2,void *p
   iterate_and_remove_list_entry(pvVar2,pvVar49,pvVar74,pvVar75);
   iterate_and_remove_list_entry(pvVar2,pvVar69,pvVar74,pvVar75);
   iterate_and_remove_list_entry(pvVar2,pvVar70,pvVar74,pvVar75);
-  ui_screen_set_event_ctx(&param_1->field5_0x8,pvVar2);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)&param_1->field5_0x8,pvVar2);
   (((vtbl_entry*)(*(int *)((int)pvVar65 + 0xc)))[1].fn)
             ((int)pvVar65 + (int)*(short *)(*(int *)((int)pvVar65 + 0xc) + 8),1);
   (((vtbl_entry*)(*(int *)((int)pvVar69 + 0xc)))[1].fn)

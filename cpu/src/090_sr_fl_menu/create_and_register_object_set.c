@@ -20,6 +20,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void create_and_register_object_set(cls_10598538 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -310,6 +311,6 @@ void create_and_register_object_set(cls_10598538 *param_1,uint32_t param_2,void 
   iterate_and_remove_list_entry(pvVar1,pvVar89,pvVar92,pvVar93);
   graph_link_nextprev((GuiItem *)pvVar85,(int)pvVar89,0xf,pvVar93);
   graph_link_nextprev((GuiItem *)pvVar89,(int)pvVar85,0x10,pvVar93);
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

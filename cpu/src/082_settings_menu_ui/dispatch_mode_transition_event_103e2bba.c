@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t dispatch_mode_transition_event_103e2bba(cls_10596dc4 *param_1,int param_2)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_object_state_change_10382d98(int owner_id, int state_flag_a, int state_flag_b)
 

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void build_menu_structure(cls_10559448 *menu_obj,int item_count)
 

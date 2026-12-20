@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t init_struct_and_call_helper_103a6c5e(cls_10565040 *param_1)
 

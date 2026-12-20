@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t clear_flag_and_invoke_virtual_10408604(cls_105992d4 *param_1,int param_2)
 

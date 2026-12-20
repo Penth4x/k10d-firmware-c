@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_device_control_sequence(cls_10563940 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -58,6 +59,6 @@ void initialize_device_control_sequence(cls_10563940 *param_1,uint32_t param_2,v
   piVar3[3] = 0;
   allocate_and_init_object_entry((int)param_1,(int)pvVar1,(void *)0x50c0007,5,*piVar3,*(uint8_t *)((int)piVar3 + 7)
                ,piVar3[2],*(short *)((int)piVar3 + 0xe));
-  ui_screen_set_event_ctx(param_1,pvVar1);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar1);
   return;
 }

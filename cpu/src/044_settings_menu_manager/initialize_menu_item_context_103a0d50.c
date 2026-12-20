@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
 
@@ -48,8 +49,8 @@ void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj,0);
   }
   ui_screen_upsert_key_value(puVar3,0x11,1);
-  ui_screen_dispatch_event((cls_105b4254 *)puVar3,param_1);
-  ui_screen_request_sync_set_active((cls_105b4254 *)puVar3);
-  ui_screen_request_sync_pair_b(puVar3,1);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar3,param_1);
+  ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar3);
+  ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar3,1);
   return;
 }

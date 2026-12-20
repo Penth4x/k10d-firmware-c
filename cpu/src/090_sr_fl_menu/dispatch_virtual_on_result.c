@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_box.h"
+#include "ui_screen_base.h"
 
 void dispatch_virtual_on_result(int param_1,uint8_t param_2)
 

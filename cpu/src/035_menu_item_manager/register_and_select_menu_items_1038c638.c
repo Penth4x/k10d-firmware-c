@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void register_and_select_menu_items_1038c638(int param_1,uint32_t param_2,int param_3,int param_4,uint8_t param_5)
 

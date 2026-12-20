@@ -20,6 +20,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x10376f98) overlaps instruction at (ram,0x10376f96)
     */
@@ -519,6 +520,6 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   iterate_and_remove_list_entry(pvVar3,pvVar18,pvVar4,pvVar22);
   iterate_and_remove_list_entry(pvVar3,pvVar20,pvVar4,pvVar22);
   iterate_and_remove_list_entry(pvVar3,pvVar21,pvVar4,pvVar22);
-  ui_screen_set_event_ctx(param_1,pvVar3);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar3);
   return;
 }

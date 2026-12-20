@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_hundred_object_slots(cls_10597b5c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -805,6 +806,6 @@ void init_hundred_object_slots(cls_10597b5c *param_1,uint32_t param_2,void *para
   iterate_and_remove_list_entry(pvVar163,pvVar147,pvVar164,pvVar165);
   iterate_and_remove_list_entry(pvVar163,pvVar103,pvVar164,pvVar165);
   iterate_and_remove_list_entry(pvVar163,pvVar162,pvVar164,pvVar165);
-  ui_screen_set_event_ctx((void *)(param_1->field_0x0),(void *)(pvVar163));
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(void *)(param_1->field_0x0),(void *)(pvVar163));
   return;
 }

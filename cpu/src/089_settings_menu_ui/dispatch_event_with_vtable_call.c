@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void dispatch_event_with_vtable_call(cls_10597dcc *param_1,int param_2)
 

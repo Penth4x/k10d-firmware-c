@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void init_nested_object_tree(int param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -342,6 +343,6 @@ void init_nested_object_tree(int param_1,uint32_t param_2,void *param_3,void *pa
   iterate_and_remove_list_entry(pvVar2,pvVar3,pvVar10,pvVar11);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
             ((int)pvVar3 + (int)*(short *)(*(int *)((int)pvVar3 + 0xc) + 8),0);
-  ui_screen_set_event_ctx((char *)(param_1 + 8),pvVar2);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)(char *)(param_1 + 8),pvVar2);
   return;
 }

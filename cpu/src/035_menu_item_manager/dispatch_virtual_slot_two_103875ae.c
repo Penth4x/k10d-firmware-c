@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_virtual_slot_two_103875ae(cls_10559448 *menu_obj, int item_idx)
 {

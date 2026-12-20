@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void set_field_and_register_menu_items_1040b27c(cls_10599b9c *param_1,int param_2)
 

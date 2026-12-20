@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void initialize_object_with_params_10369510(cls_10557b38 *obj)
 
@@ -39,7 +40,7 @@ void initialize_object_with_params_10369510(cls_10557b38 *obj)
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   dispatch_state_update((void *)obj, 0);
   ((vtbl_entry *)obj->field_0x0)[8].fn((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
-  ui_screen_request_sync_code4(&obj->field_0x14);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);
   setting_0x72 = check_setting_0x72_enabled((int *)0x800158d4/*SDRAM*/);
   dispatch_state_update((void *)obj, setting_0x72);
   return;

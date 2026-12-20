@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void dispatch_state_update(cls_10557b38 *obj, int state_code)
 
@@ -19,7 +20,7 @@ void dispatch_state_update(cls_10557b38 *obj, int state_code)
       (*(uint8_t *)((int)obj + 0x2a8) != 0)) {
     needs_sram_init = true;
   }
-  ui_screen_request_sync_code4(&obj->field_0x14);
+  ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);
   if (needs_sram_init) {
     sram_block = get_or_init_sram_block_1052b6fc();
     dispatch_event_with_two_helpers((void *)sram_block, 0xfe, 4);

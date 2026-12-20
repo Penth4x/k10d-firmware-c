@@ -18,6 +18,7 @@
 #include "cpucom_pkt_n.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
+#include "ui_screen_base.h"
 
 void build_and_send_two_param_message(int param_1,int param_2)
 

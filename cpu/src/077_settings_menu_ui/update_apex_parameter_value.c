@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "calendar_date.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103d6358) overlaps instruction at (ram,0x103d6356)
     */

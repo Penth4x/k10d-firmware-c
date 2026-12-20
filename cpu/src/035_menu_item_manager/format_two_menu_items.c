@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 void format_two_menu_items(int menu_id, void *first_value, void *second_value, void *format_arg)
 

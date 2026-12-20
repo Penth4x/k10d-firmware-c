@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 bool invoke_virtual_slot_and_dispatch(void *param_1,uint32_t param_2,void *param_3,void *param_4)
 

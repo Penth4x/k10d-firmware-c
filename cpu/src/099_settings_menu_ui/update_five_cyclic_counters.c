@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x1042478e) overlaps instruction at (ram,0x1042478c)
     */

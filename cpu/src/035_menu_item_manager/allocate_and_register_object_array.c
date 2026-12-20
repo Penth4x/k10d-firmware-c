@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_2,void *param_3,void *alloc_height)
 
@@ -178,7 +179,7 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   iterate_and_remove_list_entry(base_obj,pvVar30,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,pvVar31,pvVar33,reg_height);
   iterate_and_remove_list_entry(base_obj,pvVar32,pvVar33,reg_height);
-  ui_screen_set_event_ctx(mgr,base_obj);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)mgr,base_obj);
   free_heap_block_if_flagged_1045bc54(pair_buf + 1,2);
   free_heap_if_flagged_1045c402(vtbl_out,2);
   return;

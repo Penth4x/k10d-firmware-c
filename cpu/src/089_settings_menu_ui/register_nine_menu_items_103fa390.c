@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void register_nine_menu_items_103fa390(cls_10597d1c *_self_p1)
 

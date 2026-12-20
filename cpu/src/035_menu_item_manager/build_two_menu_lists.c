@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_numeric.h"
+#include "ui_screen_base.h"
 
 void build_two_menu_lists(cls_105590b8 *menu_mgr, int entry_count)
 

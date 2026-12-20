@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_factory.h"
+#include "ui_screen_base.h"
 
 void alloc_and_init_object_with_two_ids(cls_1059e078 *param_1)
 
@@ -26,7 +27,7 @@ void alloc_and_init_object_with_two_ids(cls_1059e078 *param_1)
   piVar1 = (int *)heap_alloc((void *)0x20);
   param_1->field_0x0 = (uintptr_t)(piVar1);
   if (piVar1 != (int *)0x0) {
-    ui_screen_new(piVar1);
+    ui_screen_new((UiScreenBase *)(uintptr_t)piVar1);
     (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,0);
   }
   pvVar2 = (void *)gui_factory_get_instance();

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t update_object_list_entry(int param_1,void *param_2)
 
@@ -48,7 +49,7 @@ uint32_t update_object_list_entry(int param_1,void *param_2)
     piVar4 = (int *)(((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)piVar5,_frm.auStack_14);
     if ((piVar4 != piVar5) && (*(char *)(param_1 + 0x2c4e) == '\0')) {
       *(uint32_t *)(param_1 + 0x2c48) = 0;
-      ui_screen_set_active_byte(*(int *)(param_1 + 0x3c),0);
+      ui_screen_set_active_byte((UiScreenBase *)(uintptr_t)*(int *)(param_1 + 0x3c),0);
       (((vtbl_entry*)(*piVar5))[6].fn)((int)((vtbl_entry*)(*piVar5))[6].adj + (int)piVar5);
       *(int **)(param_1 + 0x2c48) = piVar4;
       piVar5 = (int *)(((vtbl_entry*)(*piVar4))[5].fn)((int)((vtbl_entry*)(*piVar4))[5].adj + (int)piVar4);

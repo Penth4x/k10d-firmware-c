@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t invoke_virtual_slot_two_103a98b0(cls_10565468 *param_1)
 

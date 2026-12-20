@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_screen_base.h"
 
 uint32_t clear_struct_field_at_offset_8(cls_10564e90 *param_1)
 
 {
-  ui_screen_reset_active_sync((cls_105b4254 *)&param_1->field5_0x8);
-  ui_screen_dispatch_event((cls_105b4254 *)&param_1->field5_0x8,(void *)0x0);
+  ui_screen_reset_active_sync((UiScreenBase *)(uintptr_t)(cls_105b4254 *)&param_1->field5_0x8);
+  ui_screen_dispatch_event((UiScreenBase *)(uintptr_t)(cls_105b4254 *)&param_1->field5_0x8,(void *)0x0);
   return 0;
 }

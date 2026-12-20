@@ -21,6 +21,7 @@
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_component.h"
+#include "ui_screen_base.h"
 
 void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2,
                                 void *factory_arg_c, void *factory_arg_d)
@@ -105,6 +106,6 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   graph_link_nextprev((GuiItem *)evt_0x0d, (int)evt_0x0e, 0xf, arg_size_0x150);
   graph_link_nextprev((GuiItem *)evt_0x0e, (int)evt_0x0d, 0x10, arg_size_0x150);
 
-  ui_screen_set_event_ctx(queue_obj, evt_root);
+  ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)queue_obj, evt_root);
   return;
 }
