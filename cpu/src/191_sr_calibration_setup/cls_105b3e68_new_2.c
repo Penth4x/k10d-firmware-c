@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 
 int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,byte param_8,byte param_9)
 
@@ -27,7 +28,7 @@ int cls_105b3e68_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param
     *(uint16_t *)(puVar2 + 10) = 7;
     puVar2[0xf] = 1;
     puVar2[0x13] = 0;
-    gui_filled_rect_new_init(param_1,param_2,param_3,param_4,*(uint16_t *)(puVar2 + 2),
+    gui_filled_rect_new_init((GuiFilledRect *)(uintptr_t)(param_1),param_2,param_3,param_4,*(uint16_t *)(puVar2 + 2),
                        *(uint16_t *)(puVar2 + 6),*(uint16_t *)(puVar2 + 10),puVar2[0xf],
                        puVar2[0x13]);
     *(void **)(param_1 + 0x20) = &DAT_105b3e68/*ROM*/;

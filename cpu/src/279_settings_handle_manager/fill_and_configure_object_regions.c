@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_histogram_base.h"
 
 void fill_and_configure_object_regions(cls_105d722c *param_1)
 
@@ -38,7 +39,7 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
   
   puVar13_h = (uint16_t *)auStackY_28;
   if (param_1->field_0x4 != 0) {
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
                  0x1e0,0xa8,0);
     if (param_1->field_0x18 != '\0') {
       iVar7 = (int)(uint)(ushort)param_1->field_0x14 >> 1;
@@ -68,43 +69,43 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
     uVar9 = param_1->field_0x2;
     puVar13_h[1] = 4;
     puVar13_h[3] = 8;
-    gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)uVar9,0x1e0,puVar13_h[1],
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar11,(uint)uVar9,0x1e0,puVar13_h[1],
                  puVar13_h[3]);
     sVar1 = param_1->field_0x2;
     uVar11 = param_1->field_0x0;
     puVar13_h[1] = 4;
     puVar13_h[3] = 8;
-    gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)(ushort)(sVar1 + 0xa4),0x1e0,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar11,(uint)(ushort)(sVar1 + 0xa4),0x1e0,
                  puVar13_h[1],puVar13_h[3]);
     uVar11 = param_1->field_0x0;
     uVar9 = param_1->field_0x2;
     puVar13_h[1] = 0xa8;
     puVar13_h[3] = 6;
-    gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)uVar9,8,puVar13_h[1],
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar11,(uint)uVar9,8,puVar13_h[1],
                  puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     uVar11 = param_1->field_0x2;
     puVar13_h[1] = 0xa8;
     puVar13_h[3] = 4;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x1d8),(uint)uVar11,8,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0x1d8),(uint)uVar11,8,
                  puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
     puVar13_h[1] = 0xa0;
     puVar13_h[3] = 0;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x78),(uint)(ushort)(sVar2 + 4),2,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0x78),(uint)(ushort)(sVar2 + 4),2,
                  puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
     puVar13_h[1] = 0xa0;
     puVar13_h[3] = 0;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0xf0),(uint)(ushort)(sVar2 + 4),2,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0xf0),(uint)(ushort)(sVar2 + 4),2,
                  puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
     puVar13_h[1] = 0xa0;
     puVar13_h[3] = 0;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x168),(uint)(ushort)(sVar2 + 4),2,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0x168),(uint)(ushort)(sVar2 + 4),2,
                  puVar13_h[1],puVar13_h[3]);
     uVar6 = (uint)*(ushort *)((int)*(uint32_t **)&param_1->field_0x24 + 6);
     pbVar12 = (byte *)**(uint32_t **)&param_1->field_0x24;
@@ -122,7 +123,7 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
         uVar3 = param_1->field_0x2c;
         puVar13_h[1] = uVar9;
         puVar13_h[3] = uVar3;
-        gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)(ushort)((sVar1 - uVar9) + 0xa0),2,
+        gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar11,(uint)(ushort)((sVar1 - uVar9) + 0xa0),2,
                      puVar13_h[1],puVar13_h[3]);
         uVar11 = uVar11 + 1;
         iVar7 = iVar7 + 1;

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 #include "gui_rect_frame.h"
 
 /* @k10d gui_rect_frame_new @ 0x1048cc9e
@@ -20,7 +21,7 @@ GuiRectFrame *gui_rect_frame_new(GuiRectFrame *self)
   if ((self != (GuiRectFrame *)0x0) ||
       (self = (GuiRectFrame *)heap_alloc((void *)sizeof(GuiRectFrame)),
        self != (GuiRectFrame *)0x0)) {
-    gui_filled_rect_new((cls_105b3d9c *)self);
+    gui_filled_rect_new((GuiFilledRect *)(uintptr_t)((cls_105b3d9c *)self));
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3cfc/*ROM*/;
     self->border_width = 4;
   }
@@ -53,7 +54,7 @@ GuiRectFrame *gui_rect_frame_new_init(GuiRectFrame *self, void *geom_src, uint32
     *(uint16_t *)(arg_buf + 10) = 7;
     arg_buf[0xf] = 1;
     arg_buf[0x13] = 0;
-    gui_filled_rect_new_init((int)(uintptr_t)self, geom_src, x, y,
+    gui_filled_rect_new_init((GuiFilledRect *)(uintptr_t)((int)(uintptr_t)self), geom_src, x, y,
                        *(uint16_t *)(arg_buf + 2), *(uint16_t *)(arg_buf + 6),
                        *(uint16_t *)(arg_buf + 10), arg_buf[0xf], arg_buf[0x13]);
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3cfc/*ROM*/;
@@ -75,7 +76,7 @@ void gui_rect_frame_delete(GuiRectFrame *self, uint flags)
 {
   if (self != (GuiRectFrame *)0x0) {
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3cfc/*ROM*/;
-    gui_filled_rect_delete((cls_105b3d9c *)self, 0);
+    gui_filled_rect_delete((GuiFilledRect *)(uintptr_t)((cls_105b3d9c *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

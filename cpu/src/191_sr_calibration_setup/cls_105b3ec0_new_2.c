@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 #include "gui_drawable.h"
 
 ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_t param_4,
@@ -56,7 +57,7 @@ ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_
     *(uint16_t *)(puVar7 + 10) = 2;
     puVar7[0xf] = 1;
     puVar7[0x13] = 0;
-    iVar5 = gui_filled_rect_new_init(0,param_1 + 2,(uint)uVar1,(uint)uVar2,*(uint16_t *)(puVar7 + 2),
+    iVar5 = (int)(uintptr_t)gui_filled_rect_new_init((GuiFilledRect *)(uintptr_t)(0),param_1 + 2,(uint)uVar1,(uint)uVar2,*(uint16_t *)(puVar7 + 2),
                                *(uint16_t *)(puVar7 + 6),*(uint16_t *)(puVar7 + 10),puVar7[0xf],
                                puVar7[0x13]);
     *(int *)(param_1 + 0x16) = iVar5;

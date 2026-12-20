@@ -55,6 +55,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 #include "gui_drawable.h"
 #include "gui_rect_frame.h"
 #include "gui_text.h"
@@ -1085,7 +1086,7 @@ int gui_factory_new_rect_drawable(GuiComponentFactory *self, uint32_t color, uin
   }
   obj = (cls_105b3d9c *)heap_alloc((void *)0x2c);
   if (obj != (cls_105b3d9c *)0x0) {
-    gui_filled_rect_new(obj);
+    gui_filled_rect_new((GuiFilledRect *)(uintptr_t)(obj));
     pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
     gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
     free_heap_block_if_flagged_1045bc54(pair_buf, 2);

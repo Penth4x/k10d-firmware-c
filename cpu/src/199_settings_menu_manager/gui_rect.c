@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 #include "gui_leaf.h"
 #include "gui_rect.h"
 
@@ -46,7 +47,7 @@ void gui_rect_set_size(GuiRect *self, uint32_t *size_words)
   height = (uint16_t)read_struct_field_at_offset_4(size_words);
   vt = self->vtable;
   vt[31].fn((int)(uintptr_t)self + (int)vt[31].adj, &width, &height);
-  gui_filled_rect_set_size((uint32_t)(uintptr_t)self->drawable, width, height);
+  gui_filled_rect_set_size((GuiFilledRect *)(uintptr_t)((uint32_t)(uintptr_t)self->drawable), width, height);
   self->dirty = 1;
 }
 

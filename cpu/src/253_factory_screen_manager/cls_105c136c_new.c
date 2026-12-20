@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 #include "gui_rect_frame.h"
 #include "gui_rect.h"
 #include "gui_leaf.h"
@@ -69,7 +70,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
       pcVar8 = (cls_105b3d9c *)0x0;
     }
     else {
-      gui_filled_rect_new(pcVar8);
+      gui_filled_rect_new((GuiFilledRect *)(uintptr_t)(pcVar8));
     }
     (((vtbl_entry*)(iVar12))[16].fn)(puVar4 + sVar1,pcVar8,0);
     iVar12 = ((cls_105b49ec *)param_1)->field_0x3c;
@@ -79,7 +80,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
       pcVar8 = (cls_105b3d9c *)0x0;
     }
     else {
-      gui_filled_rect_new(pcVar8);
+      gui_filled_rect_new((GuiFilledRect *)(uintptr_t)(pcVar8));
     }
     (((vtbl_entry*)(iVar12))[16].fn)((int)puVar5 + (int)sVar1,pcVar8,0);
     uVar10 = (uintptr_t)(frame_.apcStack_34 + 5);

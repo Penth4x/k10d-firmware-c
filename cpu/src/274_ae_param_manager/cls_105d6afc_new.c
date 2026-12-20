@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 
 uint16_t * cls_105d6afc_new(uint16_t *param_1)
 
 {
   if ((param_1 != (uint16_t *)0x0) ||
      (param_1 = (uint16_t *)heap_alloc((void *)0x30), param_1 != (uint16_t *)0x0)) {
-    gui_filled_rect_new((void *)param_1);
+    gui_filled_rect_new((GuiFilledRect *)(uintptr_t)((void *)param_1));
     cls_1059e478_new((uint32_t *)(param_1 + 0x16));
     *(void **)(param_1 + 0x10) = &DAT_105d6afc/*ROM*/;
     *(void **)(param_1 + 0x16) = &DAT_105d6b3c/*ROM*/;

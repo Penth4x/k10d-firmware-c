@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_histogram_base.h"
 
 void issue_sequential_config_commands(cls_105d71e4 *param_1)
 
@@ -32,43 +33,43 @@ void issue_sequential_config_commands(cls_105d71e4 *param_1)
   
   puVar9_h = (uint16_t *)auStackY_24;
   if (param_1->field_0x4 != 0) {
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
                  0x120,0x78,0);
     sVar1 = param_1->field_0x0;
     uVar6 = param_1->field_0x2;
     puVar9_h[1] = 0x78;
     puVar9_h[3] = 0xe;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x48),(uint)uVar6,0x48,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0x48),(uint)uVar6,0x48,
                  puVar9_h[1],puVar9_h[3]);
     sVar1 = param_1->field_0x0;
     uVar6 = param_1->field_0x2;
     puVar9_h[1] = 0x78;
     puVar9_h[3] = 0xe;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0xd8),(uint)uVar6,0x48,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0xd8),(uint)uVar6,0x48,
                  puVar9_h[1],puVar9_h[3]);
     uVar6 = param_1->field_0x0;
     uVar5 = param_1->field_0x2;
     puVar9_h[1] = 2;
     puVar9_h[3] = 8;
-    gui_histogram_base_draw_bar((int)param_1,(uint)uVar6,(uint)uVar5,0x120,puVar9_h[1],
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar6,(uint)uVar5,0x120,puVar9_h[1],
                  puVar9_h[3]);
     sVar1 = param_1->field_0x2;
     uVar6 = param_1->field_0x0;
     puVar9_h[1] = 2;
     puVar9_h[3] = 8;
-    gui_histogram_base_draw_bar((int)param_1,(uint)uVar6,(uint)(ushort)(sVar1 + 0x76),0x120,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar6,(uint)(ushort)(sVar1 + 0x76),0x120,
                  puVar9_h[1],puVar9_h[3]);
     uVar6 = param_1->field_0x0;
     uVar5 = param_1->field_0x2;
     puVar9_h[1] = 0x78;
     puVar9_h[3] = 8;
-    gui_histogram_base_draw_bar((int)param_1,(uint)uVar6,(uint)uVar5,2,puVar9_h[1],
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar6,(uint)uVar5,2,puVar9_h[1],
                  puVar9_h[3]);
     sVar1 = param_1->field_0x0;
     uVar6 = param_1->field_0x2;
     puVar9_h[1] = 0x78;
     puVar9_h[3] = 8;
-    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x11e),(uint)uVar6,2,
+    gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)(ushort)(sVar1 + 0x11e),(uint)uVar6,2,
                  puVar9_h[1],puVar9_h[3]);
     uVar4 = (uint)*(ushort *)((int)*(uint32_t **)&param_1->field_0x24 + 6);
     pbVar7 = (byte *)**(uint32_t **)&param_1->field_0x24;
@@ -86,7 +87,7 @@ void issue_sequential_config_commands(cls_105d71e4 *param_1)
         uVar2 = param_1->field_0x2c;
         puVar9_h[1] = uVar5;
         puVar9_h[3] = uVar2;
-        gui_histogram_base_draw_bar((int)param_1,(uint)uVar6,(uint)(ushort)((sVar1 - uVar5) + 0x74),2,
+        gui_histogram_base_draw_bar((GuiHistogramBase *)(uintptr_t)((int)param_1),(uint)uVar6,(uint)(ushort)((sVar1 - uVar5) + 0x74),2,
                      puVar9_h[1],puVar9_h[3]);
         uVar6 = uVar6 + 1;
         iVar8 = iVar8 + 1;

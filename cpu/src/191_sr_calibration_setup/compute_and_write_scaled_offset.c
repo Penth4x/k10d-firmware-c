@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_filled_rect.h"
 #include "gui_drawable.h"
 
 void compute_and_write_scaled_offset(ushort *param_1)
@@ -52,6 +53,6 @@ void compute_and_write_scaled_offset(ushort *param_1)
   uVar2 = *(uint8_t *)((int)param_1 + 0x19);
   gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(uVar4)), (int)(param_1 + 2), (uint16_t)(uVar3), (uint16_t)(sVar5), (uint8_t)(*(uint8_t *)(param_1 + 0xc)), (uint8_t)(uVar2));   /* stack args: stock stores them at @(r15+3/+7) */
 LAB_1048ed26:
-  gui_filled_rect_draw_clipped(*(uint32_t *)(param_1 + 0x16),1);
+  gui_filled_rect_draw_clipped((GuiFilledRect *)(uintptr_t)(*(uint32_t *)(param_1 + 0x16)),1);
   return;
 }
