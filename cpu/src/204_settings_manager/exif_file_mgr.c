@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_parser.h"
 #include "jpeg_exif_reader.h"
 #include "raw_tiff_reader.h"
 #include "tiff_ifd_tag_parser.h"
