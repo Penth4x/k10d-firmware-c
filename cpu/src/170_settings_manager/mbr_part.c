@@ -10,27 +10,27 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void mbr_part_new(uint8_t *buf)
+void mbr_part_new(MbrPart *self)
 
 {
-  if ((buf != (uint8_t *)0x0) ||
-     (buf = (uint8_t *)heap_alloc((void *)0x10), buf != (uint8_t *)0x0)) {
-    buf[0]  = 0;
-    buf[1]  = 0;
-    buf[2]  = 0;
-    buf[3]  = 0;
-    buf[4]  = 0;
-    buf[5]  = 0;
-    buf[6]  = 0;
-    buf[7]  = 0;
-    buf[8]  = 0;
-    buf[9]  = 0;
-    buf[10] = 0;
-    buf[11] = 0;
-    buf[12] = 0;
-    buf[13] = 0;
-    buf[14] = 0;
-    buf[15] = 0;
+  if ((self != NULL) ||
+     (self = (MbrPart *)heap_alloc((void *)sizeof(MbrPart)), self != NULL)) {
+    ((uint8_t *)self)[0]  = 0;
+    ((uint8_t *)self)[1]  = 0;
+    ((uint8_t *)self)[2]  = 0;
+    ((uint8_t *)self)[3]  = 0;
+    ((uint8_t *)self)[4]  = 0;
+    ((uint8_t *)self)[5]  = 0;
+    ((uint8_t *)self)[6]  = 0;
+    ((uint8_t *)self)[7]  = 0;
+    ((uint8_t *)self)[8]  = 0;
+    ((uint8_t *)self)[9]  = 0;
+    ((uint8_t *)self)[10] = 0;
+    ((uint8_t *)self)[11] = 0;
+    ((uint8_t *)self)[12] = 0;
+    ((uint8_t *)self)[13] = 0;
+    ((uint8_t *)self)[14] = 0;
+    ((uint8_t *)self)[15] = 0;
   }
   return;
 }
@@ -39,11 +39,11 @@ void mbr_part_new(uint8_t *buf)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void mbr_part_delete(void *param_1,uint param_2)
+void mbr_part_delete(MbrPart *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != NULL) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -60,8 +60,8 @@ void mbr_part_delete(void *param_1,uint param_2)
  *   to initialize fields at offsets 8 and 0xc using param_6 and param_7. The exact nature
  *   of the struct and the helpers is unknown.
  * @end */
-void mbr_part_init(uint8_t *param_1,int param_2,uint8_t param_3,uint param_4,ushort param_5,
-                 int param_6,int param_7)
+void mbr_part_init(MbrPart *self,int bootable,uint8_t part_type,uint heads,ushort sec_per_trk,
+                 int lba_start,int sector_count)
 
 {
   uint32_t stk_frame[7];   /* frame slots Ghidra left untyped (stack0xffffffe4..) */
@@ -69,19 +69,19 @@ void mbr_part_init(uint8_t *param_1,int param_2,uint8_t param_3,uint param_4,ush
   uint *puVar2;
   
   puVar2 = (uint *)((uint8_t *)stk_frame + 0x0);
-  if (param_2 == 0) {
+  if (bootable == 0) {
     uVar1 = 0;
   }
   else {
     uVar1 = 0x80;
   }
-  *param_1 = uVar1;
-  param_1[4] = param_3;
-  mbr_part_encode_chs(param_1,param_1 + 1,param_4,(uint)param_5,param_6);
-  *puVar2 = param_6 + -1 + param_7;
-  mbr_part_encode_chs(param_1,param_1 + 5,param_4,(uint)param_5,*puVar2);
-  mbr_part_put_le32(param_1,param_1 + 8,param_6);
-  mbr_part_put_le32(param_1,param_1 + 0xc,param_7);
+  self->boot_flag = uVar1;
+  self->part_type = part_type;
+  mbr_part_encode_chs(self,self->chs_start,heads,(uint)sec_per_trk,lba_start);
+  *puVar2 = lba_start + -1 + sector_count;
+  mbr_part_encode_chs(self,self->chs_end,heads,(uint)sec_per_trk,*puVar2);
+  mbr_part_put_le32(self,self->lba_start,lba_start);
+  mbr_part_put_le32(self,self->sector_count,sector_count);
   return;
 }
 
@@ -97,13 +97,13 @@ void mbr_part_init(uint8_t *param_1,int param_2,uint8_t param_3,uint param_4,ush
  *   order up to the most significant byte at param_2[3]. This is a standard little-endian
  *   serialization routine. No other side effects or memory accesses are present.
  * @end */
-void mbr_part_put_le32(void *param_1,uint8_t *param_2,uint32_t param_3)
+void mbr_part_put_le32(MbrPart *self,uint8_t *dst,uint32_t value)
 
 {
-  param_2[3] = (char)((uint)param_3 >> 0x18);
-  param_2[2] = (char)((uint)param_3 >> 0x10);
-  param_2[1] = (char)((uint)param_3 >> 8);
-  *param_2 = (char)param_3;
+  dst[3] = (char)((uint)value >> 0x18);
+  dst[2] = (char)((uint)value >> 0x10);
+  dst[1] = (char)((uint)value >> 8);
+  *dst = (char)value;
   return;
 }
 
@@ -118,10 +118,10 @@ void mbr_part_put_le32(void *param_1,uint8_t *param_2,uint32_t param_3)
  *   MSB). It ignores the first parameter and the upper bytes of the array. No callees are
  *   invoked.
  * @end */
-uint32_t mbr_part_get_le32(void *param_1,uint8_t *param_2)
+uint32_t mbr_part_get_le32(MbrPart *self,uint8_t *src)
 
 {
-  return CONCAT13(param_2[3],CONCAT12(param_2[2],CONCAT11(param_2[1],*param_2)));
+  return CONCAT13(src[3],CONCAT12(src[2],CONCAT11(src[1],*src)));
 }
 
 /* @k10d mbr_part_encode_chs @ 0x1047f232
@@ -144,21 +144,21 @@ uint32_t mbr_part_get_le32(void *param_1,uint8_t *param_2)
 /* WARNING: Instruction at (ram,0x1047f248) overlaps instruction at (ram,0x1047f246)
     */
 
-void mbr_part_encode_chs(void *param_1,uint8_t *param_2,uint param_3,uint param_4,uint param_5)
+void mbr_part_encode_chs(MbrPart *self,uint8_t *chs,uint heads,uint sec_per_trk,uint lba)
 
 {
   uint uVar1;
   
-  if (param_5 < 0xfb0400) {
-    uVar1 = param_5 / ((param_4 & 0xffff) * (param_3 & 0xffff)) & 0xffff;
-    *param_2 = (char)((param_5 / param_4) % param_3);
-    param_2[1] = (byte)((int)uVar1 >> 2) & 0xc0 | (char)(param_5 % param_4) + 1U & 0x3f;
-    param_2[2] = (char)uVar1;
+  if (lba < 0xfb0400) {
+    uVar1 = lba / ((sec_per_trk & 0xffff) * (heads & 0xffff)) & 0xffff;
+    *chs = (char)((lba / sec_per_trk) % heads);
+    chs[1] = (byte)((int)uVar1 >> 2) & 0xc0 | (char)(lba % sec_per_trk) + 1U & 0x3f;
+    chs[2] = (char)uVar1;
   }
   else {
-    *param_2 = 0xfe;
-    param_2[1] = 0xff;
-    param_2[2] = 0xff;
+    *chs = 0xfe;
+    chs[1] = 0xff;
+    chs[2] = 0xff;
   }
   return;
 }

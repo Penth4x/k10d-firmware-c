@@ -184,7 +184,7 @@ uint32_t mbr_sector_find_partition(MbrSector *self,char *entry_out)
       if ((*entry_out == 0x80) || (*entry_out == '\0')) {
         bVar1 = true;
       }
-      if ((bVar1) && (iVar2 = mbr_part_get_le32(entry_out,entry_out + 8), iVar2 != 0)) {
+      if ((bVar1) && (iVar2 = mbr_part_get_le32((MbrPart *)(uintptr_t)(entry_out), entry_out + 8), iVar2 != 0)) {
         return 1;
       }
       uVar4 = uVar4 + 1;

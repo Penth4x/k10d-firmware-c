@@ -238,7 +238,7 @@ uint32_t fat_formatter_write_mbr(cls_105aaebc *param_1,uint32_t param_2)
   mbr_sector_new((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (void *)0x0);
   _cfg_1c.uStack_1c = param_2;
   mbr_sector_set_boot_code((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), 0);
-  mbr_part_new(_cfg_1c.auStack_18);
+  mbr_part_new((MbrPart *)(uintptr_t)(_cfg_1c.auStack_18));
   uVar2 = param_1->field_0x1d;
   uVar1 = param_1->field_0x12.w;
   iVar4 = param_1->field_0x14;
@@ -246,15 +246,14 @@ uint32_t fat_formatter_write_mbr(cls_105aaebc *param_1,uint32_t param_2)
   puVar6_h[1] = param_1->field_0x10.w;
   ((int *)puVar6_w)[1] = iVar4;
   ((int *)puVar6_w)[2] = iVar3;
-  mbr_part_init(_cfg_1c.auStack_18,1,uVar2,(uint)uVar1,puVar6_h[1],((int *)puVar6_w)[1],
-               ((int *)puVar6_w)[2]);
+  mbr_part_init((MbrPart *)(uintptr_t)(_cfg_1c.auStack_18), 1, uVar2, (uint)uVar1, puVar6_h[1], ((int *)puVar6_w)[1], ((int *)puVar6_w)[2]);
   mbr_sector_set_partition((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (uint)(0), (int)(_cfg_1c.auStack_18));
   mbr_sector_set_partition((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (uint)(1), (int)(0));
   mbr_sector_set_partition((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (uint)(2), (int)(0));
   mbr_sector_set_partition((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), (uint)(3), (int)(0));
   mbr_sector_set_signature((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c));
   uVar5 = fat_formatter_write_sectors((int *)param_1,0,1,_cfg_1c.uStack_1c);
-  mbr_part_delete(_cfg_1c.auStack_18,2);
+  mbr_part_delete((MbrPart *)(uintptr_t)(_cfg_1c.auStack_18), 2);
   mbr_sector_delete((MbrSector *)(uintptr_t)(&_cfg_1c.uStack_1c), 2);
   return uVar5;
 }
