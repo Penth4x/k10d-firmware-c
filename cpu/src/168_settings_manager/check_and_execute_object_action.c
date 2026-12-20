@@ -25,7 +25,7 @@ int check_and_execute_object_action(void *param_1)
   
   iVar1 = FUN_10477f54((int)(*(uint32_t *)((int)param_1 + 0x50)));
   iVar3 = 0;
-  if ((((iVar1 == 0) && (iVar1 = FUN_1047e63e((int)param_1 + 0x48), iVar1 != 0)) &&
+  if ((((iVar1 == 0) && (iVar1 = fat_drive_desc_is_present((int)param_1 + 0x48), iVar1 != 0)) &&
       (bVar2 = check_and_cleanup_object_field(param_1), bVar2)) &&
      (init_object_and_dispatch_event(*(uint32_t *)((int)param_1 + 0x5c),(int)param_1 + 0x20,
                    *(uint32_t *)((int)param_1 + 100)), *(int *)((int)param_1 + 0x34) == 0)) {

@@ -25,7 +25,7 @@ int cls_10594f8c_new(cls_10594f8c *_self_p1,uint32_t param_2,void *r6_in,void *r
     param_1[6] = 0;
     param_1[7] = 0;
     param_1[8] = 0;
-    zero_init_six_bytes(param_1 + 9);
+    fat_drive_desc_new(param_1 + 9);
     param_1[0xb] = 0;
     *(uint8_t *)(param_1 + 0xc) = 0;
     *(uint8_t *)((int)param_1 + 0x31) = 0;

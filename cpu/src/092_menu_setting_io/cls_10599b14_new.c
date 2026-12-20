@@ -48,7 +48,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
     *(uint8_t *)((int)param_1 + 0x69) = 0;
     *(uint16_t *)((int)param_1 + 0x6a) = 0;
     *(uint16_t *)(param_1 + 0x1b) = 0;
-    zero_four_byte_buffer((uint16_t *)((int)param_1 + 0x6e));
+    fat_dirent_pos_new((uint16_t *)((int)param_1 + 0x6e));
     if (param_1[8] == 0) {
       uVar1 = get_or_create_singleton_object_104bcd88();
       param_1[8] = uVar1;

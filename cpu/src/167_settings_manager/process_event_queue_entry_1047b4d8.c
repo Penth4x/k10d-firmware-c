@@ -5,7 +5,7 @@
  *   Checks a flag on an object, then either updates a timer with a value from a linked list
  *   node or calls a handler with node data.
  * summary:
- *   The function first calls check_flag_and_null_byte on a field at offset 0x48 to check a
+ *   The function first calls fat_drive_desc_is_ready on a field at offset 0x48 to check a
  *   condition. If true, it dereferences a pointer chain to get a node (iVar3) and calls
  *   decrement_counter_on_nonzero_result on a field at offset 0x50. If that second check
  *   passes, it inspects a byte at offset 0x18 of the node. If the byte is zero, it reads a
@@ -27,7 +27,7 @@ void process_event_queue_entry_1047b4d8(int param_1)
   int iVar3;
   uint uVar4;
   
-  iVar1 = check_flag_and_null_byte(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
     iVar1 = decrement_counter_on_nonzero_result(*(int *)(param_1 + 0x50),(uint32_t)iVar3);

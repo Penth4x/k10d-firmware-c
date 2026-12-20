@@ -25,7 +25,7 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 9));
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xb));
     alloc_and_zero_20_bytes(param_1 + 0xd);
-    zero_init_six_bytes(param_1 + 0x12);
+    fat_drive_desc_new(param_1 + 0x12);
     param_1[0x14] = 0;
     param_1[0x15] = 0;
     param_1[0x16] = 0;
@@ -36,7 +36,7 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x1b) = 0;
     param_1[0x1c] = 0;
     alloc_and_init_small_object(param_1 + 0x1d);
-    cls_105aae7c_new((cls_105aae7c *)(param_1 + 0x22));
+    fat_dev_ctx_new((cls_105aae7c *)(param_1 + 0x22));
   }
   return param_1;
 }

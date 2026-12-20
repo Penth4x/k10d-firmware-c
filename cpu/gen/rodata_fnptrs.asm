@@ -9294,15 +9294,15 @@
 	.SECTION	FP_105aae90, CONST, LOCATE=0x105aae90
 	.DATA.L	_FUN_1047dfc8
 	.SECTION	FP_105aaee8, CONST, LOCATE=0x105aaee8
-	.DATA.L	_dispatch_event_with_params
+	.DATA.L	_fat_formatter_write_mbr
 	.SECTION	FP_105aaef0, CONST, LOCATE=0x105aaef0
-	.DATA.L	_branch_on_short_field_0x28
+	.DATA.L	_fat_formatter_write_boot_sector
 	.SECTION	FP_105aaef8, CONST, LOCATE=0x105aaef8
-	.DATA.L	_build_raw_header_if_mode_0x20
+	.DATA.L	_fat_formatter_write_fsinfo
 	.SECTION	FP_105aaf00, CONST, LOCATE=0x105aaf00
-	.DATA.L	_dispatch_virtual_with_computed_arg
+	.DATA.L	_fat_formatter_clear_root_dir
 	.SECTION	FP_105aaf08, CONST, LOCATE=0x105aaf08
-	.DATA.L	_build_and_verify_buffer_header
+	.DATA.L	_fat_formatter_write_fats
 	.SECTION	FP_105ab4a0, CONST, LOCATE=0x105ab4a0
 	.DATA.L	_sdfs_locked_stub_noop
 	.SECTION	FP_105ab4a8, CONST, LOCATE=0x105ab4a8
@@ -9330,7 +9330,7 @@
 	.SECTION	FP_105ab554, CONST, LOCATE=0x105ab554
 	.DATA.L	_return_0_stub_10481e06
 	.SECTION	FP_105ab55c, CONST, LOCATE=0x105ab55c
-	.DATA.L	_copy_data_in_chunks
+	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	FP_105ab59c, CONST, LOCATE=0x105ab59c
 	.DATA.L	_cls_105ab560_delete
 	.SECTION	FP_105ab5a4, CONST, LOCATE=0x105ab5a4

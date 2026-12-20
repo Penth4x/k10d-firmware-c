@@ -7,7 +7,7 @@
  *   The function initializes a local stack structure, setting the first field to 1 and
  *   copying two 16-bit values from param_2 and param_3 into the struct. It then calls
  *   link_object_into_list_10477ee6 with a pointer derived from param_1 (offset 0x50) and
- *   the address of this local struct. Finally, it calls free_heap_if_flag_set_1047e0e6 with
+ *   the address of this local struct. Finally, it calls fat_geom_req_delete with
  *   the struct and the value 2, likely for cleanup or completion signaling. The return
  *   value of link_object_into_list_10477ee6 is returned to the caller.
  * @end */
@@ -29,7 +29,7 @@ uint32_t send_struct_via_handler(int param_1,uint16_t *param_2,uint32_t param_3)
   } _cfg_20;
   uint32_t uVar1;
   
-  init_small_struct_fields(&_cfg_20.uStack_20);
+  fat_geom_req_new(&_cfg_20.uStack_20);
   _cfg_20.iStack_c = param_1 + 0x20;
   _cfg_20.uStack_20 = 1;
   _cfg_20.uStack_1c = 0;
@@ -37,6 +37,6 @@ uint32_t send_struct_via_handler(int param_1,uint16_t *param_2,uint32_t param_3)
   _cfg_20.uStack_16 = param_2[1];
   _cfg_20.uStack_14 = param_3;
   uVar1 = link_object_into_list_10477ee6(*(int *)(param_1 + 0x50),(int)&_cfg_20.uStack_20);
-  free_heap_if_flag_set_1047e0e6(&_cfg_20.uStack_20,2);
+  fat_geom_req_delete(&_cfg_20.uStack_20,2);
   return uVar1;
 }

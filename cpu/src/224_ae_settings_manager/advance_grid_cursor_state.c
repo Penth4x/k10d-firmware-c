@@ -8,7 +8,7 @@
  *   The function manages a state machine for a cursor moving on a grid of size stored at
  *   param_1+0xeb88. It handles three cases: initial placement (param_2==0), forward
  *   movement (param_2==1), and backward movement (param_2==2). It uses helper functions
- *   increment_and_call_helper and decrement_and_call_helper to generate values for grid
+ *   cluster_map_find_next and cluster_map_find_prev to generate values for grid
  *   cells (stride 0xb34) and updates row/column indices at offsets 0xeb8a/0xeb8c. It also
  *   calls invoke_object_method_with_lock to validate or initialize the current position.
  * @end */
@@ -66,12 +66,12 @@ LAB_104bd932:
     if (iVar13 == 0) {
       pcVar7 = (cls_105aae94 *)(param_1 + 0x890);
       *(short *)(param_1 + 0xeb92) = sVar1;
-      check_and_zero_two_buffers(pcVar7);
+      cluster_map2_clear(pcVar7);
       iStack_1c = invoke_object_method_with_lock((int)(param_1),(uint32_t)(sVar1),(uint32_t)(pcVar7));
       if (iStack_1c != 0) {
-        uVar5 = FUN_1047e4e6((int *)(pcVar7));
+        uVar5 = cluster_map_count_set((int *)(pcVar7));
         *(uint16_t *)(param_1 + 0xeb82) = uVar5;
-        uVar6 = FUN_1047e4aa((int *)(pcVar7), (int)uVar11);
+        uVar6 = cluster_map_rank_of((int *)(pcVar7), (int)uVar11);
         *(ushort *)(param_1 + 0xeb86) = uVar6;
         uVar3 = (uint)*(byte *)(param_1 + 0xeb88);
         iVar13 = (int)(uVar6 - 1) % (int)uVar3;
@@ -88,15 +88,15 @@ LAB_104bd932:
           if (2 < iStack_2c) {
             do {
               piVar12 = (int *)(param_1 + 0x890);
-              iVar4 = decrement_and_call_helper(piVar12,uVar3);
+              iVar4 = cluster_map_find_prev(piVar12,uVar3);
               iVar10 = param_1 + 0x2c4c;
               *(short *)(iVar10 + iVar8) = sVar1;
               ((short *)(iVar10 + iVar8))[1] = (short)iVar4;
-              iVar4 = decrement_and_call_helper(piVar12,iVar4);
+              iVar4 = cluster_map_find_prev(piVar12,iVar4);
               psVar2 = (short *)(iVar10 + iVar8 + -0xb34);
               *psVar2 = sVar1;
               psVar2[1] = (short)iVar4;
-              uVar3 = decrement_and_call_helper(piVar12,iVar4);
+              uVar3 = cluster_map_find_prev(piVar12,iVar4);
               psVar2 = (short *)(iVar10 + iVar8 + -0x1668);
               *psVar2 = sVar1;
               psVar2[1] = (short)uVar3;
@@ -105,7 +105,7 @@ LAB_104bd932:
             } while (-1 < iStack_2c);
           }
           for (iStack_2c = iStack_2c + 2; -1 < iStack_2c; iStack_2c = iStack_2c + -1) {
-            uVar3 = decrement_and_call_helper((int *)(param_1 + 0x890),uVar3);
+            uVar3 = cluster_map_find_prev((int *)(param_1 + 0x890),uVar3);
             psVar2 = (short *)(param_1 + 0x2c4c + iVar8);
             *psVar2 = sVar1;
             psVar2[1] = (short)uVar3;
@@ -126,15 +126,15 @@ LAB_104bd932:
           if (2 < iStack_34) {
             do {
               piVar12 = (int *)(param_1 + 0x890);
-              iVar4 = increment_and_call_helper(piVar12,uVar11);
+              iVar4 = cluster_map_find_next(piVar12,uVar11);
               iVar10 = param_1 + 0x2c4c;
               *(short *)(iVar10 + iVar8) = sVar1;
               ((short *)(iVar10 + iVar8))[1] = (short)iVar4;
-              iVar4 = increment_and_call_helper(piVar12,iVar4);
+              iVar4 = cluster_map_find_next(piVar12,iVar4);
               psVar2 = (short *)(iVar10 + iVar8 + 0xb34);
               *psVar2 = sVar1;
               psVar2[1] = (short)iVar4;
-              uVar11 = increment_and_call_helper(piVar12,iVar4);
+              uVar11 = cluster_map_find_next(piVar12,iVar4);
               psVar2 = (short *)(iVar10 + iVar8 + 0x1668);
               *psVar2 = sVar1;
               psVar2[1] = (short)uVar11;
@@ -143,7 +143,7 @@ LAB_104bd932:
             } while (-1 < iStack_34);
           }
           for (iStack_34 = iStack_34 + 2; -1 < iStack_34; iStack_34 = iStack_34 + -1) {
-            uVar11 = increment_and_call_helper((int *)(param_1 + 0x890),uVar11);
+            uVar11 = cluster_map_find_next((int *)(param_1 + 0x890),uVar11);
             psVar2 = (short *)(param_1 + 0x2c4c + iVar8);
             *psVar2 = sVar1;
             psVar2[1] = (short)uVar11;
@@ -186,7 +186,7 @@ LAB_104bd932:
       if (*(char *)(param_1 + 0xeb8e) != '\0') {
         iVar8 = 0;
         do {
-          uVar11 = increment_and_call_helper((int *)(param_1 + 0x890),uVar11);
+          uVar11 = cluster_map_find_next((int *)(param_1 + 0x890),uVar11);
           puVar9 = (uint16_t *)(param_1 + 0x2c4c + iVar8);
           *puVar9 = uVar5;
           puVar9[1] = (short)uVar11;
@@ -207,15 +207,15 @@ LAB_104bd932:
         if (2 < iStack_30) {
           do {
             piVar12 = (int *)(param_1 + 0x890);
-            iVar8 = decrement_and_call_helper(piVar12,uVar11);
+            iVar8 = cluster_map_find_prev(piVar12,uVar11);
             iVar4 = param_1 + 0x2c4c;
             *(uint16_t *)(iVar4 + iVar13) = uVar5;
             ((uint16_t *)(iVar4 + iVar13))[1] = (short)iVar8;
-            iVar8 = decrement_and_call_helper(piVar12,iVar8);
+            iVar8 = cluster_map_find_prev(piVar12,iVar8);
             puVar9 = (uint16_t *)(iVar4 + iVar13 + -0xb34);
             *puVar9 = uVar5;
             puVar9[1] = (short)iVar8;
-            uVar11 = decrement_and_call_helper(piVar12,iVar8);
+            uVar11 = cluster_map_find_prev(piVar12,iVar8);
             puVar9 = (uint16_t *)(iVar4 + iVar13 + -0x1668);
             *puVar9 = uVar5;
             puVar9[1] = (short)uVar11;
@@ -224,7 +224,7 @@ LAB_104bd932:
           } while (-1 < iStack_30);
         }
         for (iStack_30 = iStack_30 + 2; -1 < iStack_30; iStack_30 = iStack_30 + -1) {
-          uVar11 = decrement_and_call_helper((int *)(param_1 + 0x890),uVar11);
+          uVar11 = cluster_map_find_prev((int *)(param_1 + 0x890),uVar11);
           puVar9 = (uint16_t *)(param_1 + 0x2c4c + iVar13);
           *puVar9 = uVar5;
           puVar9[1] = (short)uVar11;

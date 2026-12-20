@@ -4,13 +4,13 @@
  * purpose:
  *   Submits a request built from object fields and handles success or failure outcomes.
  * summary:
- *   Checks a condition via check_flag_and_null_byte on the field at param_1+0x48. If true,
+ *   Checks a condition via fat_drive_desc_is_ready on the field at param_1+0x48. If true,
  *   builds a local struct using values from a pointer at param_1+0x70 and calls
  *   link_object_into_list_10477ee6 to submit the request. On success, sets a flag at
  *   param_1+0x34. On failure, calls cleanup/error handlers
  *   (allocate_and_init_buffer_1047a664, call_helper_with_offset_0x1c), potentially sets a
  *   flag at param_1+0x80, and manipulates a queue or list via
- *   get_or_init_sram_object_10483206/5a/48. Finally, calls free_heap_if_flag_set_1047e0e6
+ *   get_or_init_sram_object_10483206/5a/48. Finally, calls fat_geom_req_delete
  *   to finalize the local struct.
  * @end */
 #include "frv_intrinsics.h"
@@ -20,7 +20,7 @@
 void submit_request_and_handle_result(int param_1)
 
 {
-  struct {   /* stock SP-0x20 .. SP-0x8 (0x18 bytes; init_small_struct_fields zeroes 0x18) */
+  struct {   /* stock SP-0x20 .. SP-0x8 (0x18 bytes; fat_geom_req_new zeroes 0x18) */
     uint32_t uStack_20;
     uint32_t uStack_1c;
     uint16_t uStack_18;
@@ -33,10 +33,10 @@ void submit_request_and_handle_result(int param_1)
   uint32_t uVar2;
   uint16_t *puVar3;
   
-  iVar1 = check_flag_and_null_byte(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
   if (iVar1 != 0) {
     puVar3 = (uint16_t *)**(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
-    init_small_struct_fields(&_cfg_20.uStack_20);
+    fat_geom_req_new(&_cfg_20.uStack_20);
     _cfg_20.iStack_c = param_1 + 0x20;
     _cfg_20.uStack_20 = 1;
     _cfg_20.uStack_1c = 1;
@@ -60,7 +60,7 @@ void submit_request_and_handle_result(int param_1)
       }
       *(uint32_t *)(param_1 + 0x34) = 0;
     }
-    free_heap_if_flag_set_1047e0e6(&_cfg_20.uStack_20,2);
+    fat_geom_req_delete(&_cfg_20.uStack_20,2);
   }
   return;
 }

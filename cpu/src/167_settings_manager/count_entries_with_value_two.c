@@ -15,10 +15,10 @@ int count_entries_with_value_two(int param_1)
   int iVar4;
   
   piVar3 = *(int **)(*(int *)(param_1 + 0x18) + 0x10);
-  iVar1 = call_helper_with_zero_arg_1047e48c(piVar3);
+  iVar1 = cluster_map_find_first(piVar3);
   iVar4 = 0;
-  for (; 0 < iVar1; iVar1 = increment_and_call_helper(piVar3,iVar1)) {
-    iVar2 = read_table_entry_if_valid(piVar3,iVar1);
+  for (; 0 < iVar1; iVar1 = cluster_map_find_next(piVar3,iVar1)) {
+    iVar2 = cluster_map2_get_a(piVar3,iVar1);
     if (iVar2 == 2) {
       iVar4 = iVar4 + 1;
     }

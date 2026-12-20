@@ -6,7 +6,7 @@
  *   fields and dispatch logic.
  * summary:
  *   The function calls initialization helpers on the object (param_1), then iterates
- *   through a list (param_4) using call_helper_with_zero_arg_1047e48c/96/2bc to find an
+ *   through a list (param_4) using cluster_map_find_first/96/2bc to find an
  *   entry where the type is 1, storing its ID in a local variable. It updates several
  *   fields in the object (offsets 0x38, 0xeba2-0xeba6, 0x48c-0x49c) based on param_3 and
  *   the found ID. Finally, it branches on param_2 to either call
@@ -29,10 +29,10 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   
   process_three_string_slots_per_entry(param_1);
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  uVar1 = call_helper_with_zero_arg_1047e48c(param_4);
+  uVar1 = cluster_map_find_first(param_4);
   uVar5 = 0;
-  for (; 0 < (int)uVar1; uVar1 = increment_and_call_helper(param_4,uVar1)) {
-    iVar2 = read_table_entry_if_valid(param_4,uVar1);
+  for (; 0 < (int)uVar1; uVar1 = cluster_map_find_next(param_4,uVar1)) {
+    iVar2 = cluster_map2_get_a(param_4,uVar1);
     if (iVar2 == 1) {
       uVar5 = uVar1 & 0xffff;
     }

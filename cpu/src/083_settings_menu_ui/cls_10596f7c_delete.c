@@ -25,7 +25,7 @@ void cls_10596f7c_delete(cls_10596f7c *param_1,uint param_2)
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
-    free_heap_if_flag_set_1047e5d2(&param_1->field_0x37,2);
+    fat_drive_desc_delete(&param_1->field_0x37,2);
     cls_105a2af8_delete(&param_1->field_0x20,2);
     cls_105a2a8c_delete(&param_1->field_0x18,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

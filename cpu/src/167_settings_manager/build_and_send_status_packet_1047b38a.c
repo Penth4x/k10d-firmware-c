@@ -4,7 +4,7 @@
  * purpose:
  *   Constructs a 2-byte status packet from object flags and sends it via a helper function.
  * summary:
- *   The function checks a condition via check_flag_and_null_byte. If true, it retrieves a
+ *   The function checks a condition via fat_drive_desc_is_ready. If true, it retrieves a
  *   sub-object pointer and initializes a local structure (_cfg_18.uStack_18) using
  *   init_small_struct_or_alloc. It then populates the structure with boolean flags derived
  *   from calls to settings_getter with various IDs (0xc2, 0x9c, 0xa3, 0x3d) and values from
@@ -32,7 +32,7 @@ void build_and_send_status_packet_1047b38a(int param_1)
   int iVar1;
   char cVar2;
   int iVar3;
-  iVar1 = check_flag_and_null_byte(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
     init_small_struct_or_alloc(&_cfg_18.uStack_18);

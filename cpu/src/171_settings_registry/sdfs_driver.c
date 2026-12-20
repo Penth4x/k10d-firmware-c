@@ -529,8 +529,8 @@ bool sdfs_driver_copy(SdFsDriver *self,void *param_2,void *param_3)
  *   calls sdfs_driver_raw_stat_path with param_1, param_2, and this buffer. If
  *   that call returns true, it calls sd_file_info_set_name to populate a local
  *   structure, copies specific fields to param_3, and invokes a sequence of helper
- *   functions (alloc_and_init_small_struct_1045c524, get_or_init_global_buffer,
- *   write_six_fields_to_param4, copy_eight_bytes_1045c584, free_heap_if_flag_set_1045c56c)
+ *   functions (alloc_and_init_small_struct_1045c524, fat_codec_get_instance,
+ *   fat_codec_decode_datetime, copy_eight_bytes_1045c584, free_heap_if_flag_set_1045c56c)
  *   that appear to initialize and process a 16-byte object. The specific camera subsystem
  *   is not identifiable from the available callee names.
  * @end */
@@ -556,8 +556,8 @@ bool sdfs_driver_stat(SdFsDriver *self,void *param_2,void *param_3)
     *(uint8_t *)((int)param_3 + 0xd) = *((uint8_t *)info + 0x20d);
     *(uint32_t *)((int)param_3 + 0x10) = info[0x214 / 4];
     alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-    uVar1 = get_or_init_global_buffer();
-    write_six_fields_to_param4(uVar1,(uint)*(uint16_t *)((uint8_t *)info + 0x20e),
+    uVar1 = fat_codec_get_instance();
+    fat_codec_decode_datetime(uVar1,(uint)*(uint16_t *)((uint8_t *)info + 0x20e),
                                (uint)*(uint16_t *)((uint8_t *)info + 0x210),auStack_10);
     copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),auStack_10);
     free_heap_if_flag_set_1045c56c(auStack_10,2);
@@ -610,8 +610,8 @@ bool sdfs_driver_fstat(SdFsDriver *self,uint32_t param_2,void *param_3)
     puVar5[0xb] = 0;
     puVar5[0xf] = 0;
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
-    uVar1 = get_or_init_global_buffer();
-    write_six_fields_to_param4(uVar1,(uint)frame_.uStack_1a,(uint)frame_.uStack_18,frame_.auStack_10);
+    uVar1 = fat_codec_get_instance();
+    fat_codec_decode_datetime(uVar1,(uint)frame_.uStack_1a,(uint)frame_.uStack_18,frame_.auStack_10);
     copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),frame_.auStack_10);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   }
@@ -1127,22 +1127,22 @@ bool sdfs_driver_mount_drive_slot(SdFsDriver *self, void *entry_key)
      (vret = (((vtbl_entry*)(*(int *)(obj + 4)))[7].fn)
                     (((vtbl_entry*)(*(int *)(obj + 4)))[7].adj + obj,0,1,block), vret != 0)) {
     bVar1 = false;
-    alloc_and_store_pointer(&sub_obj,block);
-    alloc_and_zero_16_bytes_1047f12a(zero_buf);
-    vret = scan_buffer_for_termination(&sub_obj,zero_buf);
+    mbr_sector_new(&sub_obj,block);
+    mbr_part_new(zero_buf);
+    vret = mbr_sector_find_partition(&sub_obj,zero_buf);
     if (vret == 0) {
       vret = sdfs_driver_lookup_drive_slot(self,entry_key);
       *(uint32_t *)(vret + 4) = 0;
     }
     else {
       vret = sdfs_driver_lookup_drive_slot(self,entry_key);
-      le_word = read_little_endian_word_1047f216(zero_buf,le_buf);
+      le_word = mbr_part_get_le32(zero_buf,le_buf);
       *(uint32_t *)(vret + 4) = le_word;
     }
     vret = process_buffer_state_transition_1053f676(entry_key,(char *)&self->read_cb,vret);
     self->last_err = vret;
-    free_heap_block_if_flagged_1047f182(zero_buf,2);
-    free_heap_if_flag_set_1047f3b6(&sub_obj,2);
+    mbr_part_delete(zero_buf,2);
+    mbr_sector_delete(&sub_obj,2);
   }
   if (bVar1) {
     obj = (((vtbl_entry*)(*(int *)(obj + 4)))[12].fn)(((vtbl_entry*)(*(int *)(obj + 4)))[12].adj + obj)

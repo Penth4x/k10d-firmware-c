@@ -44,17 +44,17 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     *(uint16_t *)((int)param_1 + 0x46) = 0;
     param_1[0x12] = 0;
     sd_file_info_new((SdFileInfo *)(uintptr_t)((cls_105ab468 *)(param_1 + 0x13)));
-    zero_init_six_bytes(param_1 + 0x1b);
+    fat_drive_desc_new(param_1 + 0x1b);
     cls_105b572c_new((cls_105b572c *)(param_1 + 0x1d));
     param_1[0x8b] = 0;
-    cls_105aae7c_new((cls_105aae7c *)(param_1 + 0x8c));
+    fat_dev_ctx_new((cls_105aae7c *)(param_1 + 0x8c));
     cls_105aadf4_new((cls_105aadf4 *)(param_1 + 0xd4));
     param_1[0x120] = 0;
     param_1[0x121] = 0;
     param_1[0x122] = 0;
-    init_small_struct_fields(param_1 + 0x123);
+    fat_geom_req_new(param_1 + 0x123);
     param_1[0x129] = 0;
-    zero_four_byte_buffer((uint16_t *)(param_1 + 0x12a));
+    fat_dirent_pos_new((uint16_t *)(param_1 + 0x12a));
     cls_105d67cc_new((cls_105d67cc *)(param_1 + 299));
     alloc_and_init_small_object(param_1 + 0x137);
     cls_105b9a6c_new((cls_105b9a6c *)(param_1 + 0x13c));
@@ -65,9 +65,9 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     puVar3[0xf] = 0;
     alloc_and_init_small_struct_1045c524((uint16_t *)(param_1 + 0x21b),(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],
                  puVar3[0xb],puVar3[0xf]);
-    cls_105aae94_new((cls_105aae94 *)(param_1 + 0x21d));
+    cluster_map2_new((cls_105aae94 *)(param_1 + 0x21d));
     *(uint8_t *)(param_1 + 0x223) = 0;
-    cls_105aae94_new((cls_105aae94 *)(param_1 + 0x224));
+    cluster_map2_new((cls_105aae94 *)(param_1 + 0x224));
     *(uint8_t *)(param_1 + 0x22a) = 0;
     cls_105b934c_new((cls_105b934c *)(param_1 + 0x22b));
     param_1[0x231] = 0;

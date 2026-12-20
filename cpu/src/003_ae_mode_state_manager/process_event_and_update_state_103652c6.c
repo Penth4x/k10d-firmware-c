@@ -23,14 +23,14 @@ uint32_t process_event_and_update_state_103652c6(int *obj)
   elem_ptr = (ushort *)read_array_element_at_offset((int)(obj + 7),(uint)elem_index);
   elem_value = *elem_ptr;
   sub_obj = (cls_105aae94 *)(obj + 0x89);
-  check_and_zero_two_buffers(sub_obj);
-  store_value_at_offset_eight_1047e480(sub_obj,1);
+  cluster_map2_clear(sub_obj);
+  cluster_map_set_cursor(sub_obj,1);
   event_result = process_event_and_return_field_1036bc82(obj,(uint)elem_value,sub_obj);
   if (event_result == 1) {
     if (*(char *)(obj + 0x88) != '\0') {
-      iterate_over_array_count((int *)sub_obj,1);
+      cluster_map2_fill_a((int *)sub_obj,1);
       *(ushort *)(obj + 0x87) = elem_value;
-      slot_result = FUN_1047e4e6((int *)(sub_obj));
+      slot_result = cluster_map_count_set((int *)(sub_obj));
       *(uint16_t *)((int)obj + 0x21e) = slot_result;
     }
     init_object_and_call_virtual_slot_10364b70((cls_105aae94 *)obj);

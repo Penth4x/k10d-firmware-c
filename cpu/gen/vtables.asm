@@ -5336,7 +5336,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_destructor_free_if_flagged_1047e01a
+	.DATA.L	_fat_dev_iface_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -5349,45 +5349,45 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aae7c_delete
+	.DATA.L	_fat_dev_ctx_delete
 	.SECTION	VT_105aae94, CONST, LOCATE=0x105aae94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aae94_delete
+	.DATA.L	_cluster_map2_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_dual_buffers_for_object
+	.DATA.L	_cluster_map2_alloc
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_heap_blocks_1047e1ec
+	.DATA.L	_cluster_map2_release
 	.DATA.L	0x00000000
-	.DATA.L	_check_and_zero_two_buffers
+	.DATA.L	_cluster_map2_clear
 	.SECTION	VT_105aaebc, CONST, LOCATE=0x105aaebc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aaebc_delete
+	.DATA.L	_cluster_map_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_pool_block_if_null
+	.DATA.L	_cluster_map_alloc
 	.DATA.L	0x00000000
-	.DATA.L	_release_heap_block_if_set
+	.DATA.L	_cluster_map_release
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_if_allocated_1047e45e
+	.DATA.L	_cluster_map_clear
 	.SECTION	VT_105aaf18, CONST, LOCATE=0x105aaf18
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_1047e708
+	.DATA.L	_fat_formatter_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_copy_data_in_chunks
+	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	VT_105aaf60, CONST, LOCATE=0x105aaf60
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aaf60_delete
+	.DATA.L	_fat_bpb_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_header
+	.DATA.L	_fat_bpb_init_defaults
 	.SECTION	VT_105aaf78, CONST, LOCATE=0x105aaf78
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5499,7 +5499,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_init_object_from_source_and_flags
 	.DATA.L	0x00000000
-	.DATA.L	_copy_data_in_chunks
+	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	VT_105ab6c0, CONST, LOCATE=0x105ab6c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5508,7 +5508,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_initialize_object_with_size_check
 	.DATA.L	0x00000000
-	.DATA.L	_copy_data_in_chunks
+	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	VT_105ab720, CONST, LOCATE=0x105ab720
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

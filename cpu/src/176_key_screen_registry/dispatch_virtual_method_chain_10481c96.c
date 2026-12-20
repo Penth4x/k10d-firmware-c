@@ -40,7 +40,7 @@ uint32_t dispatch_virtual_method_chain_10481c96(int param_1, uint32_t param_x1)
       _cfg_18.iStack_14 = param_1 + 4;
       _cfg_18.iStack_18 = iVar1;
       uVar3 = read_struct_field_by_index_10481d78(param_1,*(uint32_t *)(iVar1 + 0x10));
-      uVar3 = dispatch_virtual_then_table((void*)(uVar3),&_cfg_18.iStack_18);
+      uVar3 = fat_formatter_format((void*)(uVar3),&_cfg_18.iStack_18);
     }
   }
   return uVar3;

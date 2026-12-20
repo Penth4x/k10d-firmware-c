@@ -16,7 +16,7 @@ void cls_105ab6a0_delete(cls_105ab6a0 *param_1,uint param_2)
 {
   if (param_1 != (cls_105ab6a0 *)0x0) {
     param_1->field_0x30 = 0x105ab6a0/*ROM*/;
-    reset_vtable_and_free_if_flagged_1047e708((int)param_1,0);
+    fat_formatter_delete((int)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

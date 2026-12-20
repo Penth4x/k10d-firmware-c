@@ -25,7 +25,7 @@ void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
     cls_105a2af8_delete(&param_1->field_0x328,2);
     cls_105a2be0_delete(&param_1->field_0x308,2);
     free_heap_if_flagged_104a2a0c(&param_1->field_0x2e4,2);
-    cls_105aae7c_delete((cls_105aae7c *)&param_1->field_0x1c4, 2);
+    fat_dev_ctx_delete((cls_105aae7c *)&param_1->field_0x1c4, 2);
     cls_105aadf4_delete((cls_105aadf4 *)&param_1->field_0x94,2);
     *puVar1 = 0;
     puVar1[1] = 0;

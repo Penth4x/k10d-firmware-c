@@ -18,11 +18,11 @@ int iterate_and_apply_list_entries(int param_1,uint32_t param_2,int *param_3)
   iVar4 = 0;
   if (iVar1 != 0) {
     iVar4 = 1;
-    uVar2 = call_helper_with_zero_arg_1047e48c(param_3);
+    uVar2 = cluster_map_find_first(param_3);
     iVar1 = 0;
     if (0 < (int)uVar2) {
       do {
-        iVar3 = read_table_entry_if_valid(param_3,uVar2);
+        iVar3 = cluster_map2_get_a(param_3,uVar2);
         if (iVar3 == 1) {
           iVar1 = iVar1 + 1;
           iVar3 = process_event_with_retry_10473fae(param_1,uVar2 & 0xffff);
@@ -31,10 +31,10 @@ int iterate_and_apply_list_entries(int param_1,uint32_t param_2,int *param_3)
             iVar4 = 0;
           }
         }
-        uVar2 = increment_and_call_helper(param_3,uVar2);
+        uVar2 = cluster_map_find_next(param_3,uVar2);
       } while ((0 < (int)uVar2) && (iVar4 == 1));
     }
-    iVar3 = FUN_1047e4e6((int *)(param_3));
+    iVar3 = cluster_map_count_set((int *)(param_3));
     if (iVar1 == iVar3) {
       process_event_with_callback_104742be(param_1,param_2);
     }

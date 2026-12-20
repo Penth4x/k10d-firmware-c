@@ -5,7 +5,7 @@
  *   Checks a flag, then registers a pointer within a target object and calls a helper,
  *   setting a status code based on the result.
  * summary:
- *   The function first calls check_flag_and_null_byte with a pointer offset by 0x48. If the
+ *   The function first calls fat_drive_desc_is_ready with a pointer offset by 0x48. If the
  *   result is non-zero, it dereferences a pointer chain from offset 0x70 to get a target
  *   object. It stores the address of param_1+0x20 into the target object at offset 0x14. It
  *   then calls unlink_node_and_call_handler with a value from param_1+0x50 and the target
@@ -21,7 +21,7 @@ void register_object_with_callback(int param_1)
 {
   int iVar1;
   
-  iVar1 = check_flag_and_null_byte(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
   if (iVar1 != 0) {
     iVar1 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
     *(int *)(iVar1 + 0x14) = param_1 + 0x20;

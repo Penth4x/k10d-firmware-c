@@ -5,7 +5,7 @@
  *   Copies four bytes from a pointer derived from an object field and conditionally calls a
  *   handler if a stack value differs.
  * summary:
- *   The function first calls check_six_char_pattern with an offset (param_1 + 0x48) and
+ *   The function first calls fat_drive_desc_is_valid with an offset (param_1 + 0x48) and
  *   proceeds only if the result is non-zero. It then dereferences a nested pointer
  *   structure starting at param_1 + 0x70 to obtain a source address, copies four bytes from
  *   that address to the stack, and calls forward_field_at_offset_0x10 with the value at
@@ -28,7 +28,7 @@ void copy_four_bytes_and_check_state(int param_1, uint32_t param_2)
   int i;
 
   (void)param_2;
-  if (check_six_char_pattern((char *)(param_1 + 0x48)) == 0) {
+  if (fat_drive_desc_is_valid((char *)(param_1 + 0x48)) == 0) {
     return;
   }
   key = **(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);

@@ -92,7 +92,7 @@ Fat16Bpb *fat16_bpb_new(Fat16Bpb *self, uint8_t *sector_buf)
 {
   if ((self != NULL) ||
       (self = (Fat16Bpb *)heap_alloc((void *)sizeof(Fat16Bpb)), self != NULL)) {
-    cls_105aaf60_new((cls_105aaf60 *)self, (void *)sector_buf);
+    fat_bpb_new((cls_105aaf60 *)self, (void *)sector_buf);
     self->vtable = 0x105aaf78/*ROM*/;
   }
   return self;
@@ -111,7 +111,7 @@ void fat16_bpb_delete(Fat16Bpb *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = 0x105aaf78/*ROM*/;
-    cls_105aaf60_delete((int)(uintptr_t)self, 0);
+    fat_bpb_delete((int)(uintptr_t)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -127,7 +127,7 @@ void fat16_bpb_delete(Fat16Bpb *self, uint flags)
  *   member fields.
  * summary:
  *   This function is virtual slot 2 of cls_105aaf78. It first calls the base class virtual
- *   slot 2 (initialize_object_header) to perform base-class initialization. It then calls
+ *   slot 2 (fat_bpb_init_defaults) to perform base-class initialization. It then calls
  *   four helper functions (fat16_bpb_set_drv_num, fat16_bpb_set_boot_sig,
  *   fat16_bpb_set_vol_id, fat16_bpb_set_vol_label) passing the object
  *   pointer and specific constants (0x80, 0x29, 0, 0x105aaf54) to configure its state. The
@@ -136,7 +136,7 @@ void fat16_bpb_delete(Fat16Bpb *self, uint flags)
 void fat16_bpb_init_defaults(Fat16Bpb *self)
 
 {
-  initialize_object_header((cls_105aaf60 *)self);
+  fat_bpb_init_defaults((cls_105aaf60 *)self);
   fat16_bpb_set_drv_num(self,0x80);
   fat16_bpb_set_boot_sig(self,0x29);
   fat16_bpb_set_vol_id(self,0);
@@ -220,8 +220,8 @@ void fat16_bpb_set_fs_type(Fat16Bpb *self,uint32_t param_2)
   int iVar4;
   
   iVar3 = (int)(uintptr_t)self->buf;
-  uVar1 = get_or_init_global_buffer();
-  iVar2 = get_ram_value_by_index(uVar1,param_2);
+  uVar1 = fat_codec_get_instance();
+  iVar2 = fat_codec_fs_type_label(uVar1,param_2);
   iVar4 = 8;
   do {
     iVar4 = iVar4 + -1;

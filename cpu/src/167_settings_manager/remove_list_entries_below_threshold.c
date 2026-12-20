@@ -13,7 +13,7 @@ void remove_list_entries_below_threshold(int param_1,int *param_2)
   ushort *puVar2;
   ushort *puVar3;
   
-  uVar1 = call_helper_with_zero_arg_1047e48c(param_2);
+  uVar1 = cluster_map_find_first(param_2);
   uVar1 = uVar1 & 0xffff;
   puVar3 = *(ushort **)(param_1 + 0xea4c);
   while (puVar3 != (ushort *)0x0) {
@@ -26,7 +26,7 @@ void remove_list_entries_below_threshold(int param_1,int *param_2)
       puVar3 = *(ushort **)(puVar3 + 0x1c);
     }
     else {
-      uVar1 = increment_and_call_helper(param_2,uVar1);
+      uVar1 = cluster_map_find_next(param_2,uVar1);
       uVar1 = uVar1 & 0xffff;
     }
   }

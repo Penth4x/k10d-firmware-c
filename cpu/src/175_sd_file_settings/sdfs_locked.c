@@ -863,8 +863,8 @@ code_r0x10481484:
               puVar7[0xf] = 0;
               alloc_and_init_small_struct_1045c524(frame_.c28.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],
                            puVar7[0xf]);
-              uVar4 = get_or_init_global_buffer();
-              write_six_fields_to_param4(uVar4,(uint)frame_.c28.uStack_1a,(uint)frame_.c28.uStack_18,frame_.c28.auStack_10);
+              uVar4 = fat_codec_get_instance();
+              fat_codec_decode_datetime(uVar4,(uint)frame_.c28.uStack_1a,(uint)frame_.c28.uStack_18,frame_.c28.auStack_10);
               copy_eight_bytes_1045c584((uint16_t *)(param_2 + 0xb),frame_.c28.auStack_10);
               iVar6 = 1;
               free_heap_if_flag_set_1045c56c(frame_.c28.auStack_10,2);

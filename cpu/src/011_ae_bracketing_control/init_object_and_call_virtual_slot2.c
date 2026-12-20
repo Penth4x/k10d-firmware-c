@@ -9,7 +9,7 @@
  *   pointer and two 16-bit fields at offsets 0x16 and 0x18. It then performs a single
  *   iteration of a loop that calls virtual slot 2 (offset 0x14) on three distinct global
  *   objects located at fixed stack-relative addresses. Finally, it calls
- *   release_object_heap_blocks_1047e1ec (virtual slot 3 of cls_105aae94) on a sub-structure
+ *   cluster_map2_release (virtual slot 3 of cls_105aae94) on a sub-structure
  *   at offset 0x118 and calls empty_stub_10368836 on the main object.
  * @end */
 #include "frv_intrinsics.h"
@@ -35,7 +35,7 @@ void init_object_and_call_virtual_slot2(cls_10557a18 *param_1)
     iVar1 = iVar1 + 0x63c;
     iStack_10 = iStack_10 + -1;
   } while (-1 < iStack_10);
-  release_object_heap_blocks_1047e1ec((cls_105aae94 *)&param_1->field_0x118);
+  cluster_map2_release((cls_105aae94 *)&param_1->field_0x118);
   empty_stub_10368836((uint32_t)(param_1));
   return;
 }

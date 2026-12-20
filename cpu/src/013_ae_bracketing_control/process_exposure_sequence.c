@@ -80,14 +80,14 @@ uint32_t process_exposure_sequence(void *param_1)
         }
         *(uint *)((int)param_1 + 0x13c) = uVar13;
         pcVar2 = (cls_105aae94 *)((int)param_1 + 0x118);
-        check_and_zero_two_buffers(pcVar2);
+        cluster_map2_clear(pcVar2);
         iVar12 = (int)param_1 + 0x1c;
         uVar4 = read_pointer_from_table(iVar12,uVar13);
         iVar5 = process_event_and_return_field_1036bc82(param_1,uVar4,pcVar2);
         if (iVar5 != 1) {
           return 0;
         }
-        uVar4 = call_helper_with_zero_arg_1047e48c((int *)pcVar2);
+        uVar4 = cluster_map_find_first((int *)pcVar2);
         *(short *)((int)param_1 + uVar13 * 2 + 0x130) = (short)uVar4;
         uVar4 = read_pointer_from_table(iVar12,uVar13);
         iVar5 = dispatch_three_params_and_return_offset(param_1,uVar4,(uint)*(ushort *)((int)param_1 + uVar13 * 2 + 0x130));

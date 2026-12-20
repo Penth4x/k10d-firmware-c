@@ -32,7 +32,7 @@ int cls_10596f7c_new(cls_10596f7c *_self_p1,uint32_t param_2,void *r6_in,void *r
     *(uint8_t *)(param_1 + 0xd) = 0;
     *(uint8_t *)((int)param_1 + 0x35) = 0;
     *(uint8_t *)((int)param_1 + 0x36) = 0;
-    zero_init_six_bytes((uint8_t *)((int)param_1 + 0x37));
+    fat_drive_desc_new((uint8_t *)((int)param_1 + 0x37));
     param_1[0x10] = 0;
     param_1[0x11] = 0;
     *(uint8_t *)(param_1 + 0x12) = 0;

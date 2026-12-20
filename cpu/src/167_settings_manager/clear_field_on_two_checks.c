@@ -5,7 +5,7 @@
  *   Checks two derived values from an object and clears a 4-byte field if both are non-
  *   zero.
  * summary:
- *   Reads a pointer at param_1+0x48 and passes it to check_six_char_pattern. If the result
+ *   Reads a pointer at param_1+0x48 and passes it to fat_drive_desc_is_valid. If the result
  *   is non-zero, it calls call_two_helpers_and_combine with a value from param_1+0x54 and a
  *   double-dereferenced value from param_1+0x70. If that second call also returns non-zero,
  *   it writes 0 to the 4-byte field at param_1+0x34. The specific subsystem is not
@@ -20,7 +20,7 @@ void clear_field_on_two_checks(int param_1)
 {
   int iVar1;
   
-  iVar1 = check_six_char_pattern((char *)(param_1 + 0x48));
+  iVar1 = fat_drive_desc_is_valid((char *)(param_1 + 0x48));
   if ((iVar1 != 0) &&
      (iVar1 = call_two_helpers_and_combine(*(int *)(param_1 + 0x54),
                            **(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc)), iVar1 != 0)) {

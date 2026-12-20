@@ -17,7 +17,7 @@ bool check_and_cleanup_object_field(void *param_1)
     call_two_helpers_on_field_c(*(uint32_t *)((int)param_1 + 0x50));
     sdfs_locked_unmount((SdFsLocked *)(uintptr_t)(*(int *)((int)param_1 + 0x58)), *(void **)((int)param_1 + 100));
     *(uint8_t *)((int)param_1 + 0x48) = 0;
-    FUN_1047e67a((uint8_t *)((int)param_1 + 0x48));
+    fat_drive_desc_reset((uint8_t *)((int)param_1 + 0x48));
   }
   return iVar1 == 0;
 }

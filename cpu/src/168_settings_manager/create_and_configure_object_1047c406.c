@@ -23,15 +23,15 @@ void create_and_configure_object_1047c406(void *param_1)
 
   iVar1 = allocate_and_init_buffer_1047a5b8(*(uint32_t *)((int)param_1 + 0x54));
   if (iVar1 != 0) {
-    cls_105aaebc_new((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
-    allocate_pool_block_if_null((cls_105aaebc *)((uint8_t *)stk_frame + 0x0),2,(void *)0x3e8);
-    release_object_if_allocated_1047e45e((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
+    cluster_map_new((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
+    cluster_map_alloc((cls_105aaebc *)((uint8_t *)stk_frame + 0x0),2,(void *)0x3e8);
+    cluster_map_clear((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
     iVar1 = call_helper_with_offset_c_10477f30(*(int *)((int)param_1 + 0x50),(uint32_t)((cls_105aaebc *)((uint8_t *)stk_frame + 0x0)));
     if (iVar1 != 0) {
       call_helper_with_second_field_1047a6ac((int)(*(uint32_t *)((int)param_1 + 0x54)),(uint32_t)((cls_105aaebc *)((uint8_t *)stk_frame + 0x0)));
     }
-    release_heap_block_if_set((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
-    cls_105aaebc_delete((cls_105aaebc *)((uint8_t *)stk_frame + 0x0),2);
+    cluster_map_release((cls_105aaebc *)((uint8_t *)stk_frame + 0x0));
+    cluster_map_delete((cls_105aaebc *)((uint8_t *)stk_frame + 0x0),2);
   }
   return;
 }

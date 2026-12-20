@@ -17,7 +17,7 @@ void cls_105575b0_delete(cls_105575b0 *param_1,uint param_2)
   if (param_1 != (cls_105575b0 *)0x0) {
     param_1->field_0x0 = (uintptr_t)(&DAT_105575b0/*ROM*/);
     destroy_five_member_objects(&param_1->field_0x23c,2);
-    cls_105aae94_delete((cls_105aae94 *)&param_1->field_0x224,2);
+    cluster_map2_delete((cls_105aae94 *)&param_1->field_0x224,2);
     cls_10558a60_delete((cls_10558a60 *)&param_1->field_0x1dc,2);
     cls_10559218_delete((cls_10559218 *)&param_1->field_0x1b4,2);
     cls_10558568_delete((cls_10558568 *)&param_1->field_0x144,2);
