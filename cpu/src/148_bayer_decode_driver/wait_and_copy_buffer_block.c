@@ -13,10 +13,10 @@ bool wait_and_copy_buffer_block(void *param_1)
 {
   int iVar1;
   
-  iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
+  iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
   while (iVar1 != 0) {
-    iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
+    iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
   }
-  iVar1 = read_bytes_via_transfer_loop(*(int *)((int)param_1 + 0x240),0xf0,_DAT_800042c0/*SDRAM*/ + 0x840000,0x40000);
+  iVar1 = cpucom_spi_read_block(*(int *)((int)param_1 + 0x240),0xf0,_DAT_800042c0/*SDRAM*/ + 0x840000,0x40000);
   return iVar1 == (int)_DAT_105a7ce8/*ROM*/;
 }

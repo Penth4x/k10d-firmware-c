@@ -7,7 +7,7 @@
  * summary:
  *   The function takes a single pointer argument and dereferences two fields at offsets
  *   0x240 and 0x244. It passes each dereferenced pointer to a separate callee
- *   (destroy_class_105a7d14_members and release_transaction_context_members). The pattern
+ *   (cpucom_spi_driver_reset_hw and cpucom_poll_timeout_reset_hw). The pattern
  *   suggests releasing, stopping, or deinitializing two sub-objects or resources held by
  *   the parent structure. The specific subsystem is not identifiable from the available
  *   information.
@@ -19,7 +19,7 @@
 void release_two_object_slots_10468866(void *param_1)
 
 {
-  destroy_class_105a7d14_members(*(void **)((int)param_1 + 0x240));
-  release_transaction_context_members(*(void **)((int)param_1 + 0x244));
+  cpucom_spi_driver_reset_hw(*(void **)((int)param_1 + 0x240));
+  cpucom_poll_timeout_reset_hw(*(void **)((int)param_1 + 0x244));
   return;
 }

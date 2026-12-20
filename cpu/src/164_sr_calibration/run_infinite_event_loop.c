@@ -54,22 +54,22 @@ void run_infinite_event_loop(int param_1)
     puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
     dispatch_actuator_drive_command(param_1,3,2,frame_.auStack_58,puVar4_h[1],puVar4_h[3], puVar4[0xb]);
-    release_struct_fields_10466d8a(*(void **)(param_1 + 0x1c));
+    cpucom_poll_timeout_req_high(*(void **)(param_1 + 0x1c));
     dispatch_timer_callback((int)(param_1),(uint8_t)(uintptr_t)(pvVar1));
-    release_three_sub_objects(*(uint32_t *)(param_1 + 0x1c));
+    cpucom_poll_timeout_req_low(*(uint32_t *)(param_1 + 0x1c));
     iVar2 = check_mode_in_valid_set(param_1,pvVar1);
     if (iVar2 != 0) {
-      iVar2 = check_transaction_context_valid(*(int *)(param_1 + 0x1c));
+      iVar2 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x1c));
       while (iVar2 == 0) {
         check_kernel_call_success_10459fea(0x1);
-        iVar2 = check_transaction_context_valid(*(int *)(param_1 + 0x1c));
+        iVar2 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x1c));
       }
     }
-    release_struct_fields_10466d8a(*(void **)(param_1 + 0x1c));
+    cpucom_poll_timeout_req_high(*(void **)(param_1 + 0x1c));
     if (pvVar1 != 0) {
       dispatch_virtual_slot_six(param_1,pvVar1);
     }
-    release_three_sub_objects(*(uint32_t *)(param_1 + 0x1c));
+    cpucom_poll_timeout_req_low(*(uint32_t *)(param_1 + 0x1c));
     release_object_at_offset_0x24_104717e6(param_1);
     puVar4_h[1] = 6;
     puVar4_h[3] = 0xff;

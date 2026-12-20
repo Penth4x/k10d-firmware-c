@@ -40,7 +40,7 @@ uint32_t populate_object_fields_from_globals(FwUpdater *self)
   void *vptr2;
   uint32_t uval3;
 
-  val1 = get_cls_105a7db4_singleton();
+  val1 = cpucom_mgr_get_instance();
   self->cpucom_ctx   = *(void **)(val1 + 0xc);
   self->release_obj  = *(void **)(val1 + 8);
   vptr2 = (void *)get_or_init_sram_buffer_104277bc();
@@ -156,7 +156,7 @@ void fw_updater_delete(FwUpdater *self, uint flags)
  *   sequence of helper calls.
  * summary:
  *   This function is a virtual method (slot 3) of class cls_105a8040. It first calls
- *   release_struct_fields_10466d8a on a member at offset 0x244, then queries a status via
+ *   cpucom_poll_timeout_req_high on a member at offset 0x244, then queries a status via
  *   fwupdate_mode_flag_test. Depending on the result, it branches into two distinct paths:
  *   one involving rear_pathA_inner and populate_struct_with_obfuscated_bytes, and the other
  *   directly calling populate_struct_with_obfuscated_bytes. Both paths then call
@@ -170,7 +170,7 @@ uint32_t firmware_update_handler(FwUpdater *self, uint32_t arg2, uint32_t r6_in,
   uint uval1;
   int val2;
 
-  release_struct_fields_10466d8a(self->release_obj);
+  cpucom_poll_timeout_req_high(self->release_obj);
   uval1 = fwupdater_is_factory_mode(self);
   if (uval1 == 0) {
     val2 = fwupdater_is_cpucom_ready(self);
@@ -881,14 +881,14 @@ uint fwupdater_is_factory_mode(FwUpdater *self)
 }
 
 /* @k10d fwupdater_is_cpucom_ready @ 0x10468608
- * name: verified (structural evidence: calls release_pointer_at_offset_0xc on cpucom_ctx at +0x240, which traces to test_flag_set(spi+0x14))
+ * name: verified (structural evidence: calls cpucom_spi_hw_read_status on cpucom_ctx at +0x240, which traces to test_flag_set(spi+0x14))
  * unit: 146_firmware_update
  * purpose:
  *   Tests whether the companion CPUCOM SPI channel flag is set, indicating the companion
- *   MCU is ready for firmware update. Traces: release_pointer_at_offset_0xc →
+ *   MCU is ready for firmware update. Traces: cpucom_spi_hw_read_status →
  *   call_subroutine_on_object_field → test_flag_set(*(void **)(spi + 0x14)).
  * @end */
 uint32_t fwupdater_is_cpucom_ready(FwUpdater *self)
 {
-  return release_pointer_at_offset_0xc((int)self->cpucom_ctx);
+  return cpucom_spi_hw_read_status((int)self->cpucom_ctx);
 }

@@ -6,8 +6,8 @@
  *   input object.
  * summary:
  *   The function dereferences param_1 + 0x18 to obtain a sub-object pointer and passes it
- *   to three callees: dispatch_object_virtual_command (with an additional argument of 2),
- *   release_three_sub_objects, and release_context_two_fields. The sequence suggests a
+ *   to three callees: cpucom_poll_timeout_rdy_set_edge (with an additional argument of 2),
+ *   cpucom_poll_timeout_req_low, and cpucom_poll_timeout_rst_low. The sequence suggests a
  *   cleanup or deinitialization routine for a component embedded within a larger structure.
  *   No camera-specific subsystem is identifiable from the available information.
  * @end */
@@ -18,8 +18,8 @@
 void release_object_at_offset_0x18_10506bda(int param_1)
 
 {
-  dispatch_object_virtual_command(*(uint32_t *)(param_1 + 0x18),2);
-  release_three_sub_objects(*(uint32_t *)(param_1 + 0x18));
-  release_context_two_fields(*(void **)(param_1 + 0x18));
+  cpucom_poll_timeout_rdy_set_edge(*(uint32_t *)(param_1 + 0x18),2);
+  cpucom_poll_timeout_req_low(*(uint32_t *)(param_1 + 0x18));
+  cpucom_poll_timeout_rst_low(*(void **)(param_1 + 0x18));
   return;
 }

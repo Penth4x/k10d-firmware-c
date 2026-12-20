@@ -9,6 +9,6 @@
 void release_object_at_offset_four_10501766(int param_1)
 
 {
-  release_struct_fields_10466d06(*(void **)(param_1 + 4));
+  cpucom_poll_timeout_rst_high(*(void **)(param_1 + 4));
   return;
 }

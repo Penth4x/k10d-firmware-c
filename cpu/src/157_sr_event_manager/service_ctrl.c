@@ -1386,8 +1386,8 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   rel_ctx = self->release_ctx;
   self->cancel_flag = 0;
   svc_display_mgr_post_event(self,1);
-  release_context_two_fields(rel_ctx);
-  release_three_sub_objects((uint32_t)rel_ctx);
+  cpucom_poll_timeout_rst_low(rel_ctx);
+  cpucom_poll_timeout_req_low((uint32_t)rel_ctx);
   configure_object_subsystem((int)(uintptr_t)self,0);
   cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cfg));
 
@@ -1422,44 +1422,44 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
     }
 
     /* Release cycle */
-    release_three_sub_objects((uint32_t)rel_ctx);
+    cpucom_poll_timeout_req_low((uint32_t)rel_ctx);
     if (finite) {
       dispatch_mode_transition_104b7cd0((int)(dispatcher),(char *)self->listener_cb,0);
     }
 
     /* Wait for transaction completion */
-    while (check_transaction_context_flag((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_low((int)rel_ctx) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    release_struct_fields_10466d06(rel_ctx);
+    cpucom_poll_timeout_rst_high(rel_ctx);
 
-    while (check_transaction_context_valid((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_high((int)rel_ctx) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    release_context_two_fields(rel_ctx);
+    cpucom_poll_timeout_rst_low(rel_ctx);
 
-    while (check_transaction_context_flag((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_low((int)rel_ctx) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    release_struct_fields_10466d06(rel_ctx);
+    cpucom_poll_timeout_rst_high(rel_ctx);
 
-    while (check_transaction_context_valid((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_high((int)rel_ctx) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    release_context_two_fields(rel_ctx);
-    release_struct_fields_10466d8a(rel_ctx);
+    cpucom_poll_timeout_rst_low(rel_ctx);
+    cpucom_poll_timeout_req_high(rel_ctx);
     check_kernel_call_success_10459fea(0x64);
 
   } while (!finite || cycle < (int)arg2);
 
   /* Teardown */
   configure_object_subsystem((int)(uintptr_t)self,1);
-  release_struct_fields_10466d8a(rel_ctx);
-  release_context_two_fields(rel_ctx);
+  cpucom_poll_timeout_req_high(rel_ctx);
+  cpucom_poll_timeout_rst_low(rel_ctx);
   svc_display_mgr_post_event(self,0);
 
   /* Show "END" if requested */
@@ -2152,9 +2152,9 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
   osd_cfg_h = (uint16_t *)frame_.auStack_38;
   success = false;
   frame_.cStack_9 = '\0';
-  singleton = get_cls_105a7db4_singleton();
+  singleton = cpucom_mgr_get_instance();
   handler = *(int *)(singleton + 0xc);
-  invoke_virtual_slot_on_nested_object_10466170(handler);
+  cpucom_spi_req_disable_irq(handler);
 
   /* ===LENS CPU F/W UPDATE=== */
   osd_cfg_h[1] = 6;
@@ -2167,8 +2167,8 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
   sr_dma_command((int)(uintptr_t)self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   void *release_ctx = self->release_ctx;
-  release_struct_fields_10466d06(release_ctx);
-  int poll_result = poll_context_flag_until_status_set(release_ctx, 5000);
+  cpucom_poll_timeout_rst_high(release_ctx);
+  int poll_result = cpucom_wait_line_set(release_ctx, 5000);
 
   if (poll_result == 0) {
     /* progress dots after UPDATING */
@@ -2176,7 +2176,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
     osd_cfg_h[3] = 0xff;
     sr_dma_command((int)(uintptr_t)self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
-    int xfer_result = execute_multi_byte_transfer(handler, 0xf1, arg2, arg3);
+    int xfer_result = cpucom_spi_write_block(handler, 0xf1, arg2, arg3);
     transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
 
     /* progress dots after UPDATING */
@@ -2186,7 +2186,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
     success = false;
     if (transfer_ok) {
-      int read_result = read_bytes_via_transfer_loop(handler, 0xf1, (int)&frame_.cStack_9, 1);
+      int read_result = cpucom_spi_read_block(handler, 0xf1, (int)&frame_.cStack_9, 1);
       transfer_ok = read_result == (int)_DAT_105a7ce8/*ROM*/;
 
       /* progress dots after UPDATING */
@@ -2230,10 +2230,10 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
   success = false;
 LAB_104709a6:
-  release_struct_fields_10466d06(release_ctx);
+  cpucom_poll_timeout_rst_high(release_ctx);
   osd_cfg_h[1] = 4;
   osd_cfg_h[3] = 0xff;
   sr_dma_command((int)(uintptr_t)self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
-  invoke_virtual_slot_10_with_one(handler);
+  cpucom_spi_req_enable_irq(handler);
   return success;
 }

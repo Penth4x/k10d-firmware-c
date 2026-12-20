@@ -6,7 +6,7 @@ only vtable slot with this problem"): a tiny helper loads a member pointer and d
 runtime vtable — `call @rN` — but between its entry and that dispatch it NEVER writes r5/r6/r7. So
 whatever argument register the CALLER set up flows straight through to the vtable target. The Ghidra
 decompile gave the helper a 1-parameter C signature (just the object), so fcc is free to clobber r5
-before the call and the forwarded argument arrives as garbage. invoke_virtual_slot_3_on_member_10466604
+before the call and the forwarded argument arrives as garbage. cpucom_task6_notify_event
 was the first instance (menu-blocking: dropped the mode EVENT in r5).
 
 STRUCTURAL, model-independent test (reads only the original FWDC162B.BIN, no decompiler judgement):

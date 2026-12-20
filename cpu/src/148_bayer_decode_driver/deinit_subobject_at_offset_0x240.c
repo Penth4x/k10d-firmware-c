@@ -6,12 +6,12 @@
  *   0x240 of the input object.
  * summary:
  *   The function takes a pointer to a parent object and extracts two sub-object pointers
- *   from offsets 0x240 and 0x244. It calls release_pointer_at_offset_c_1046601a and
- *   release_context_fields on the first sub-object, then calls
- *   release_struct_fields_10466d06 on the second. It then enters two polling loops,
- *   repeatedly calling check_transaction_context_flag and check_transaction_context_valid
+ *   from offsets 0x240 and 0x244. It calls cpucom_spi_hw_op_18_a and
+ *   cpucom_spi_cs_deassert on the first sub-object, then calls
+ *   cpucom_poll_timeout_rst_high on the second. It then enters two polling loops,
+ *   repeatedly calling cpucom_poll_timeout_rdy_is_low and cpucom_poll_timeout_rdy_is_high
  *   on the second sub-object until they return zero. Finally, it calls
- *   release_context_two_fields on the second sub-object. The pattern suggests a shutdown or
+ *   cpucom_poll_timeout_rst_low on the second sub-object. The pattern suggests a shutdown or
  *   cleanup sequence for a hardware module or driver state, possibly waiting for operations
  *   to complete before finalizing.
  * @end */
@@ -24,17 +24,17 @@ void deinit_subobject_at_offset_0x240(void *param_1)
 {
   int iVar1;
   
-  release_pointer_at_offset_c_1046601a(*(int *)((int)param_1 + 0x240));
-  release_context_fields(*(void **)((int)param_1 + 0x240));
-  release_struct_fields_10466d06(*(void **)((int)param_1 + 0x244));
-  iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
+  cpucom_spi_hw_op_18_a(*(int *)((int)param_1 + 0x240));
+  cpucom_spi_cs_deassert(*(void **)((int)param_1 + 0x240));
+  cpucom_poll_timeout_rst_high(*(void **)((int)param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
   while (iVar1 != 0) {
-    iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
   }
-  release_context_two_fields(*(void **)((int)param_1 + 0x244));
-  iVar1 = check_transaction_context_valid(*(int *)((int)param_1 + 0x244));
+  cpucom_poll_timeout_rst_low(*(void **)((int)param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
   while (iVar1 != 0) {
-    iVar1 = check_transaction_context_valid(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
   }
   return;
 }

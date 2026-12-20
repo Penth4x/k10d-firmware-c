@@ -4778,42 +4778,42 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7d14_delete
+	.DATA.L	_cpucom_spi_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_transfer_context
+	.DATA.L	_cpucom_spi_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10465706
+	.DATA.L	_cpucom_spi_driver_stub_true
 	.SECTION	VT_105a7d6c, CONST, LOCATE=0x105a7d6c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7d6c_delete
+	.DATA.L	_cpucom_task6_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_virtual_slot_two_object
+	.DATA.L	_cpucom_task6_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_104663c4
+	.DATA.L	_cpucom_task6_stub_true
 	.SECTION	VT_105a7db4, CONST, LOCATE=0x105a7db4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7db4_delete
+	.DATA.L	_cpucom_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_context_with_four_objects
+	.DATA.L	_cpucom_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_2_on_members
+	.DATA.L	_cpucom_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_four_member_objects
+	.DATA.L	_cpucom_mgr_shutdown
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_member_objects_10466960
+	.DATA.L	_cpucom_mgr_diag_stacks
 	.SECTION	VT_105a7df8, CONST, LOCATE=0x105a7df8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7df8_delete
+	.DATA.L	_cpucom_poll_timeout_delete
 	.DATA.L	0x00000000
-	.DATA.L	_populate_context_from_global_state
+	.DATA.L	_cpucom_poll_timeout_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10466bba
+	.DATA.L	_cpucom_poll_timeout_stub_true
 	.SECTION	VT_105a7ea0, CONST, LOCATE=0x105a7ea0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

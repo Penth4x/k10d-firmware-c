@@ -21,22 +21,22 @@ void reset_two_subobjects(void *param_1,int param_2)
 {
   int iVar1;
   
-  release_pointer_at_offset_c_1046602c(*(uint32_t *)((int)param_1 + 0x240));
-  release_three_struct_fields(*(uint32_t *)((int)param_1 + 0x240));
-  release_struct_fields_10466d06(*(void **)((int)param_1 + 0x244));
-  iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
+  cpucom_spi_hw_op_18_b(*(uint32_t *)((int)param_1 + 0x240));
+  cpucom_spi_cs_assert(*(uint32_t *)((int)param_1 + 0x240));
+  cpucom_poll_timeout_rst_high(*(void **)((int)param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
   while (iVar1 != 0) {
-    iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
   }
-  release_context_fields(*(void **)((int)param_1 + 0x240));
+  cpucom_spi_cs_deassert(*(void **)((int)param_1 + 0x240));
   if (param_2 == 1) {
-    release_pointer_at_offset_c_1046601a(*(int *)((int)param_1 + 0x240));
+    cpucom_spi_hw_op_18_a(*(int *)((int)param_1 + 0x240));
   }
-  release_context_two_fields(*(void **)((int)param_1 + 0x244));
-  iVar1 = check_transaction_context_valid(*(int *)((int)param_1 + 0x244));
+  cpucom_poll_timeout_rst_low(*(void **)((int)param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
   while (iVar1 != 0) {
-    iVar1 = check_transaction_context_valid(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
   }
-  release_pointer_at_offset_c_1046601a(*(int *)((int)param_1 + 0x240));
+  cpucom_spi_hw_op_18_a(*(int *)((int)param_1 + 0x240));
   return;
 }

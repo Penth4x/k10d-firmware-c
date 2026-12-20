@@ -8,9 +8,9 @@
  *   Calls cpucom_spi_xfer using pointers stored in the transaction context (param_1). If
  *   the transfer fails (non-zero return), it invokes error handling routines
  *   (cpucom_msg_get_cmd, cpucom_msg_get_data_len,
- *   invoke_virtual_slot_3_on_member_10466604). On success or failure, it retrieves a
+ *   cpucom_task6_notify_event). On success or failure, it retrieves a
  *   handler object and calls a virtual method (slot 2) with the response data and status
- *   flag. Finally, it updates the context state and calls release_context_fields.
+ *   flag. Finally, it updates the context state and calls cpucom_spi_cs_deassert.
  * @end */
 #include <stddef.h>
 #include "frv_intrinsics.h"
@@ -59,7 +59,7 @@ void cpucom_poll_driver(void *param_1,uint8_t *param_2)
     evt.out_size = cpucom_msg_get_data_len((CpucomMsg *)(uintptr_t)(param_2));
     evt.in_cmd = cpucom_msg_get_cmd((CpucomMsg *)(uintptr_t)((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28))));
     evt.in_size = cpucom_msg_get_data_len((CpucomMsg *)(uintptr_t)(*(void **)((int)param_1 + 0x28)));
-    invoke_virtual_slot_3_on_member_10466604(param_1, 0x10001, (uint32_t)&evt);
+    cpucom_task6_notify_event(param_1, 0x10001, (uint32_t)&evt);
   }
   piVar3 = (int *)cpucom_msg_get_reply_ctx((CpucomMsg *)(uintptr_t)(param_2));
   iVar2 = *piVar3;
@@ -70,6 +70,6 @@ void cpucom_poll_driver(void *param_1,uint8_t *param_2)
   if (!bVar5) {
     cpucom_registry_dispatch_rx((CpucomRegistry *)(uintptr_t)(*(void **)((int)param_1 + 0x13c)), (CpucomMsg *)(uintptr_t)(*(uint8_t **)((int)param_1 + 0x28)));
   }
-  release_context_fields(*(void **)((int)param_1 + 0x24));
+  cpucom_spi_cs_deassert(*(void **)((int)param_1 + 0x24));
   return;
 }

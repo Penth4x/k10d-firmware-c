@@ -5,7 +5,7 @@
  *   Polls a queue until empty, then processes a single character event and conditionally
  *   updates state.
  * summary:
- *   The function first calls check_flag_via_helper in a loop to drain a queue or buffer
+ *   The function first calls cpucom_spi_req_is_low in a loop to drain a queue or buffer
  *   associated with param_1+0x240. It then sets up a local structure with pointers to a
  *   character flag and a counter, and calls cpucom_spi_transaction with this structure and
  *   other parameters from param_1. If cpucom_spi_transaction returns a specific value
@@ -35,10 +35,10 @@ uint32_t poll_and_process_char_event(void *param_1)
     char cStack_9;
   } frame_;
   piVar3 = (int *)frame_.auStack_28;
-  iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
+  iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
   uVar2 = 0;
   while (iVar1 != 0) {
-    iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
+    iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
   }
   frame_.cStack_9 = '\0';
   frame_.uStack_10 = 0;

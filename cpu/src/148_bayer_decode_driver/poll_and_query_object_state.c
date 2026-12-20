@@ -5,7 +5,7 @@
  *   Polls a counter until zero, then queries an object state and conditionally updates a
  *   field.
  * summary:
- *   The function first calls check_flag_via_helper in a loop until it returns 0,
+ *   The function first calls cpucom_spi_req_is_low in a loop until it returns 0,
  *   effectively waiting for a condition or draining a queue. It then constructs a local
  *   structure with pointers to the input object and stack variables, and calls
  *   cpucom_spi_transaction with the object's field at offset 0x240. If the return value
@@ -36,10 +36,10 @@ uint32_t poll_and_query_object_state(void *param_1)
     char cStack_9;
   } frame_;
   piVar3 = (int *)frame_.auStack_28;
-  iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
+  iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
   uVar2 = 0;
   while (iVar1 != 0) {
-    iVar1 = check_flag_via_helper(*(int *)((int)param_1 + 0x240));
+    iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
   }
   frame_.cStack_9 = '\0';
   frame_.uStack_10 = 0;

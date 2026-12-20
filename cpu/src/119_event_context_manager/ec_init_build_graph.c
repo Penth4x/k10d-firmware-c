@@ -75,7 +75,7 @@ void ec_init_build_graph(void *param_1)
     iVar5 = *(int *)((int)param_1 + 4) + 0x1c;
   }
   screen_mgr_add_input_sink(*(ScreenManager **)(iVar1 + 4), iVar5);
-  iVar1 = get_cls_105a7db4_singleton();
+  iVar1 = cpucom_mgr_get_instance();
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;
   }

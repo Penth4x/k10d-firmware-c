@@ -10,7 +10,7 @@
  *   0x330 bytes), initializes them with specific class constructors (e.g.,
  *   cls_105d4190_new, cls_105d4ce8_new), and stores their pointers into the parent object's
  *   memory layout. It also establishes cross-references between these sub-objects and
- *   copies values from helper functions like get_cls_105a7db4_singleton and
+ *   copies values from helper functions like cpucom_mgr_get_instance and
  *   get_or_create_sram_object_104ecffc into specific member fields.
  * @end */
 #include "frv_intrinsics.h"
@@ -40,7 +40,7 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   param_1->field_0x28 = (uintptr_t)(puVar2);
   if (puVar2 != (void *)0x0) {
     cls_105d4ce8_new(puVar2);
-    iVar3 = get_cls_105a7db4_singleton();
+    iVar3 = cpucom_mgr_get_instance();
     *(uint32_t *)((char*)puVar2 + 4) = *(uint32_t *)(iVar3 + 8);
     iVar3 = *(int *)param_1->field_0x28;
     (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x28 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
@@ -50,7 +50,7 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   param_1->field_0x48 = iVar3;
   if (iVar3 != 0) {
     cls_105d5104_new((uint32_t *)(iVar3));
-    iVar4 = get_cls_105a7db4_singleton();
+    iVar4 = cpucom_mgr_get_instance();
     *(uint32_t *)(iVar3 + 0x18) = *(uint32_t *)(iVar4 + 8);
     iVar4 = param_1->field_0x48;
     iVar3 = cpucom_channel_mgr_get_instance();

@@ -690,7 +690,7 @@
 	.SECTION	FP_10011f74, CONST, LOCATE=0x10011f74
 	.DATA.L	_populate_sram_lookup_table
 	.SECTION	FP_10011f78, CONST, LOCATE=0x10011f78
-	.DATA.L	_copy_two_rodata_words_to_sram
+	.DATA.L	_cpucom_static_init
 	.SECTION	FP_10011f7c, CONST, LOCATE=0x10011f7c
 	.DATA.L	_compute_two_derived_values
 	.SECTION	FP_10011f80, CONST, LOCATE=0x10011f80
@@ -8816,53 +8816,53 @@
 	.SECTION	FP_105a7c94, CONST, LOCATE=0x105a7c94
 	.DATA.L	_cpucom_ch_base_notify_slot15
 	.SECTION	FP_105a7d38, CONST, LOCATE=0x105a7d38
-	.DATA.L	_empty_stub_1046570a
+	.DATA.L	_cpucom_spi_driver_stub_noop
 	.SECTION	FP_105a7d40, CONST, LOCATE=0x105a7d40
-	.DATA.L	_dispatch_virtual_slot_two_on_offset
+	.DATA.L	_cpucom_spi_driver_on_irq
 	.SECTION	FP_105a7d50, CONST, LOCATE=0x105a7d50
-	.DATA.L	_cls_105a7d14_delete
+	.DATA.L	_cpucom_spi_driver_delete
 	.SECTION	FP_105a7d58, CONST, LOCATE=0x105a7d58
-	.DATA.L	_dispatch_virtual_slot_two_on_offset
+	.DATA.L	_cpucom_spi_driver_on_irq
 	.SECTION	FP_105a7d60, CONST, LOCATE=0x105a7d60
 	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105a7d68, CONST, LOCATE=0x105a7d68
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105a7d90, CONST, LOCATE=0x105a7d90
-	.DATA.L	_empty_stub_104663c8
+	.DATA.L	_cpucom_task6_stub_noop
 	.SECTION	FP_105a7d98, CONST, LOCATE=0x105a7d98
 	.DATA.L	_ui_task6_body
 	.SECTION	FP_105a7da8, CONST, LOCATE=0x105a7da8
-	.DATA.L	_cls_105a7d6c_delete
+	.DATA.L	_cpucom_task6_delete
 	.SECTION	FP_105a7db0, CONST, LOCATE=0x105a7db0
 	.DATA.L	_ui_task6_body
 	.SECTION	FP_105a7e1c, CONST, LOCATE=0x105a7e1c
-	.DATA.L	_empty_stub_10466bbe
+	.DATA.L	_cpucom_poll_timeout_stub_noop
 	.SECTION	FP_105a7e24, CONST, LOCATE=0x105a7e24
-	.DATA.L	_dispatch_event_if_type_14
+	.DATA.L	_cpucom_poll_timeout_on_irq
 	.SECTION	FP_105a7e2c, CONST, LOCATE=0x105a7e2c
-	.DATA.L	_return_1_stub_10466bd4
+	.DATA.L	_cpucom_poll_timeout_stub_one
 	.SECTION	FP_105a7e34, CONST, LOCATE=0x105a7e34
-	.DATA.L	_dispatch_command_0xb0007
+	.DATA.L	_cpucom_poll_timeout_on_ctrl_cmd
 	.SECTION	FP_105a7e3c, CONST, LOCATE=0x105a7e3c
 	.DATA.L	_cpucom_timeout_on_expire
 	.SECTION	FP_105a7e4c, CONST, LOCATE=0x105a7e4c
-	.DATA.L	_cls_105a7df8_delete
+	.DATA.L	_cpucom_poll_timeout_delete
 	.SECTION	FP_105a7e54, CONST, LOCATE=0x105a7e54
-	.DATA.L	_dispatch_event_if_type_14
+	.DATA.L	_cpucom_poll_timeout_on_irq
 	.SECTION	FP_105a7e5c, CONST, LOCATE=0x105a7e5c
 	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105a7e64, CONST, LOCATE=0x105a7e64
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105a7e74, CONST, LOCATE=0x105a7e74
-	.DATA.L	_cls_105a7df8_delete
+	.DATA.L	_cpucom_poll_timeout_delete
 	.SECTION	FP_105a7e7c, CONST, LOCATE=0x105a7e7c
 	.DATA.L	_cpucom_timeout_on_expire
 	.SECTION	FP_105a7e8c, CONST, LOCATE=0x105a7e8c
-	.DATA.L	_cls_105a7df8_delete
+	.DATA.L	_cpucom_poll_timeout_delete
 	.SECTION	FP_105a7e94, CONST, LOCATE=0x105a7e94
-	.DATA.L	_return_1_stub_10466bd4
+	.DATA.L	_cpucom_poll_timeout_stub_one
 	.SECTION	FP_105a7e9c, CONST, LOCATE=0x105a7e9c
-	.DATA.L	_dispatch_command_0xb0007
+	.DATA.L	_cpucom_poll_timeout_on_ctrl_cmd
 	.SECTION	FP_105a7ec4, CONST, LOCATE=0x105a7ec4
 	.DATA.L	_cpucom_irq15_task_noop_stub
 	.SECTION	FP_105a7ecc, CONST, LOCATE=0x105a7ecc

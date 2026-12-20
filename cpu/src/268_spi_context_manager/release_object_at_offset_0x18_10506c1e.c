@@ -9,6 +9,6 @@
 void release_object_at_offset_0x18_10506c1e(int param_1)
 
 {
-  release_context_two_fields(*(void **)(param_1 + 0x18));
+  cpucom_poll_timeout_rst_low(*(void **)(param_1 + 0x18));
   return;
 }

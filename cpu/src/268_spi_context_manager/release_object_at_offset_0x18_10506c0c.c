@@ -9,6 +9,6 @@
 void release_object_at_offset_0x18_10506c0c(int param_1)
 
 {
-  release_struct_fields_10466d8a(*(void **)(param_1 + 0x18));
+  cpucom_poll_timeout_req_high(*(void **)(param_1 + 0x18));
   return;
 }

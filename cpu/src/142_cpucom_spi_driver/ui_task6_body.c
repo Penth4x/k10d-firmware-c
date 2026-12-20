@@ -5,9 +5,9 @@
  *   Initializes a context object and enters an infinite loop receiving mailbox messages and
  *   dispatching each payload to a handler.
  * summary:
- *   The function calls destroy_class_105a7d14_members on the pointer at offset 0x24 of
+ *   The function calls cpucom_spi_driver_reset_hw on the pointer at offset 0x24 of
  *   param_1, stores the result of cpucom_execute_transaction(offset 0x20) at offset 0x12c,
- *   and calls invoke_virtual_slot_3_on_member_10466604. It then loops, blocking on
+ *   and calls cpucom_task6_notify_event. It then loops, blocking on
  *   mbx_receive_message using the mailbox ID at offset 0x18, and passes the received
  *   payload to cpucom_poll_driver for processing. The module context suggests a driver
  *   task, but the code itself only shows generic mailbox receive/dispatch mechanics.
@@ -23,12 +23,12 @@ void ui_task6_body(void *param_1)
   int iVar2;
   uint8_t *puStack_c;
   
-  destroy_class_105a7d14_members(*(void **)((int)param_1 + 0x24));
+  cpucom_spi_driver_reset_hw(*(void **)((int)param_1 + 0x24));
   uVar1 = cpucom_execute_transaction((char *)(*(uint32_t *)((int)param_1 + 0x20)));
   *(uint32_t *)((int)param_1 + 300) = uVar1;
   /* stock 0x104664ce: cmp #0,r6 / beq -> event 0x10002 when the transaction result is 0, else
    * 0x10003; the result itself is forwarded in r6 (qemu FRN_ARITY: callee arity 3) */
-  invoke_virtual_slot_3_on_member_10466604(param_1, uVar1 == 0 ? 0x10002 : 0x10003, uVar1);
+  cpucom_task6_notify_event(param_1, uVar1 == 0 ? 0x10002 : 0x10003, uVar1);
   puStack_c = (uint8_t *)0x0;
   do {
     do {

@@ -6,8 +6,8 @@
  *   helper's result.
  * summary:
  *   The function reads the 32-bit value at offset 4 of the object pointed to by param_1 and
- *   passes it as the sole argument to check_transaction_context_flag. It returns whatever
- *   check_transaction_context_flag returns. No other side effects or globals are touched.
+ *   passes it as the sole argument to cpucom_poll_timeout_rdy_is_low. It returns whatever
+ *   cpucom_poll_timeout_rdy_is_low returns. No other side effects or globals are touched.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -18,6 +18,6 @@ uint32_t call_with_second_field(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = check_transaction_context_flag(*(int *)(param_1 + 4));
+  uVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)(param_1 + 4));
   return uVar1;
 }

@@ -6,9 +6,9 @@
  *   in param_1.
  * summary:
  *   The function takes a pointer to an object and invokes
- *   release_pointer_at_offset_c_1046601a and release_three_struct_fields on the integer at
- *   offset 0x240. It then calls release_struct_fields_10466d06 on the pointer at offset
- *   0x244, followed by a loop that repeatedly calls check_transaction_context_flag on the
+ *   cpucom_spi_hw_op_18_a and cpucom_spi_cs_assert on the integer at
+ *   offset 0x240. It then calls cpucom_poll_timeout_rst_high on the pointer at offset
+ *   0x244, followed by a loop that repeatedly calls cpucom_poll_timeout_rdy_is_low on the
  *   same pointer until it returns zero. The callees are not named, so the specific
  *   subsystem or resource being managed is not determinable from the provided information.
  * @end */
@@ -21,12 +21,12 @@ void teardown_object_at_offset_0x240(void *param_1)
 {
   int iVar1;
   
-  release_pointer_at_offset_c_1046601a(*(int *)((int)param_1 + 0x240));
-  release_three_struct_fields(*(uint32_t *)((int)param_1 + 0x240));
-  release_struct_fields_10466d06(*(void **)((int)param_1 + 0x244));
-  iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
+  cpucom_spi_hw_op_18_a(*(int *)((int)param_1 + 0x240));
+  cpucom_spi_cs_assert(*(uint32_t *)((int)param_1 + 0x240));
+  cpucom_poll_timeout_rst_high(*(void **)((int)param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
   while (iVar1 != 0) {
-    iVar1 = check_transaction_context_flag(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
   }
   return;
 }

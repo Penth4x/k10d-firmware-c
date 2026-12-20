@@ -6,8 +6,8 @@
  *   until it returns zero.
  * summary:
  *   The function takes an object pointer in param_1 and operates on the pointer stored at
- *   offset 0x244. It first calls release_context_two_fields with that pointer, then
- *   repeatedly calls check_transaction_context_valid with the same pointer until the return
+ *   offset 0x244. It first calls cpucom_poll_timeout_rst_low with that pointer, then
+ *   repeatedly calls cpucom_poll_timeout_rdy_is_high with the same pointer until the return
  *   value is zero. This pattern is consistent with resetting a queue or list and then
  *   draining all remaining entries. The specific subsystem is not identifiable from the
  *   available information.
@@ -21,10 +21,10 @@ void drain_queue_at_offset_0x244(int param_1)
 {
   int iVar1;
   
-  release_context_two_fields(*(void **)(param_1 + 0x244));
-  iVar1 = check_transaction_context_valid(*(int *)(param_1 + 0x244));
+  cpucom_poll_timeout_rst_low(*(void **)(param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x244));
   while (iVar1 != 0) {
-    iVar1 = check_transaction_context_valid(*(int *)(param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x244));
   }
   return;
 }
