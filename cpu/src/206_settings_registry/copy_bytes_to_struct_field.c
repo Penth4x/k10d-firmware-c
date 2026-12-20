@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_vec_alloc.h"
 
 void copy_bytes_to_struct_field(int param_1,void *param_2,uint32_t param_3)
 

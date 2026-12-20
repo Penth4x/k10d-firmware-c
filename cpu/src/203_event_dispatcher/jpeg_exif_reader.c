@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 #include "tiff_byte_order_util.h"
 #include "tiff_header_reader.h"
 #include "exif_image_reader_base.h"

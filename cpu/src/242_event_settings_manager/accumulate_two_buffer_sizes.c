@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 
 uint32_t accumulate_two_buffer_sizes(int param_1,int param_2)
 

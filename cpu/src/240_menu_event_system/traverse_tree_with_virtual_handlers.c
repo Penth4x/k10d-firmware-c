@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 
 uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uint32_t param_4)
 

@@ -10,6 +10,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
+#include "exif_makernote_wrapper.h"
 #include "exif_builder_base.h"
 #include "exif_ifd_tag_filler_base.h"
 

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 
 uint32_t process_sequential_event_ids(int param_1,void *param_2)
 

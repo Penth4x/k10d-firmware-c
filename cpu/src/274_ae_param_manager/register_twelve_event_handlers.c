@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
+#include "exif_ifd_tag_factory.h"
 
 void register_twelve_event_handlers(int param_1)
 

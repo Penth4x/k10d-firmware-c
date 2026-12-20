@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 
 uint32_t invoke_virtual_method_on_allocated_object(uint32_t param_1,int param_2,int param_3)
 

@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
+#include "exif_makernote_wrapper.h"
 
 void compute_cumulative_offsets_10519cb4(cls_105d65d0 *_self_p1)
 

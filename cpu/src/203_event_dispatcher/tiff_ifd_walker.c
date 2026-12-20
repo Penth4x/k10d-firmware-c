@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 #include "tiff_ifd_walker.h"
 
 /* @k10d tiff_ifd_walker_new @ 0x10499ffa

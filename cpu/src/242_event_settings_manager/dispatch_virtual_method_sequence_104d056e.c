@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_table.h"
 
 uint32_t dispatch_virtual_method_sequence_104d056e(int param_1, int param_2, uint32_t param_x2)
 

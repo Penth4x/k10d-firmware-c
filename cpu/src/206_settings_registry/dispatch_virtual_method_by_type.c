@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_vec_alloc.h"
 #include "tiff_byte_order_util.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

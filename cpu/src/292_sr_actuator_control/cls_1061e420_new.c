@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_factory_base.h"
 
 cls_105b6a50 * cls_1061e420_new(cls_1061e420 *param_1)
 
