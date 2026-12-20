@@ -18,27 +18,26 @@
  * summary:
  *   VERIFIED: heap_alloc(0x64) when NULL; stores vtable 0x105aaa50; returns param_1
  * @end */
-uint32_t * dcf_host_handler_new(cls_105aaa50 *_self_p1)
+DcfHostHandler *dcf_host_handler_new(DcfHostHandler *self)
 
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)100), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4b0_new((cls_1059e4b0 *)param_1);
-    dcf_req_handler_new((DcfReqHandler *)(param_1 + 1));
-    cls_105a2b50_new((cls_105a2b50 *)(param_1 + 2));
-    *param_1 = 0x105aaa50/*ROM*/;
-    param_1[1] = 0x105aaac0/*ROM*/;
-    param_1[6] = 0x105aab98/*ROM*/;
-    param_1[9] = 0xffffffff;
-    param_1[10] = 0;
-    alloc_and_zero_20_bytes(param_1 + 0xb);
-    param_1[0x10] = 0;
-    fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x11));
-    alloc_and_init_small_object(param_1 + 0x13);
-    param_1[0x18] = 0xffffffff;
+  if ((self != (DcfHostHandler *)0x0) ||
+     (self = (DcfHostHandler *)heap_alloc((void *)sizeof(DcfHostHandler)), self != (DcfHostHandler *)0x0)) {
+    cls_1059e4b0_new((cls_1059e4b0 *)self);
+    dcf_req_handler_new(&self->req_iface);
+    cls_105a2b50_new((cls_105a2b50 *)self->task_base);
+    self->vtable = 0x105aaa50/*ROM*/;
+    self->req_iface.vtable = 0x105aaac0/*ROM*/;
+    self->task_vtable = 0x105aab98/*ROM*/;
+    self->task_state = 0xffffffff;
+    self->host_iface = 0;
+    alloc_and_zero_20_bytes(self->reply_buf);
+    self->cur_msg = 0;
+    fat_drive_desc_new(&self->drive_desc);
+    alloc_and_init_small_object(&self->vol_w4c);
+    self->media_type = 0xffffffff;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d dcf_host_handler_delete @ 0x1047cb2a
@@ -50,21 +49,21 @@ uint32_t * dcf_host_handler_new(cls_105aaa50 *_self_p1)
  * summary:
  *   VERIFIED: stores vtable 0x105aaa50 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_host_handler_delete(cls_105aaa50 *param_1, uint param_2)
+void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
 
 {
-  if (param_1 != (cls_105aaa50 *)0x0) {
-    param_1->field_0x0 = 0x105aaa50/*ROM*/;
-    param_1->field_0x4 = 0x105aaac0/*ROM*/;
-    param_1->field_0x18 = 0x105aab98/*ROM*/;
-    destroy_and_maybe_free_object(((char *)param_1 + 0x4c),2);
-    fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x44)), 2);
-    free_heap_if_flagged_10482f3c(((char *)param_1 + 0x2c),2);
-    cls_105a2b50_delete((cls_105a2b50 *)(void *)((char *)param_1 + 0x8),0);
-    dcf_req_handler_delete((DcfReqHandler *)&param_1->base_105aacd8,0);
-    reset_vtable_and_free_if_flagged_10428202(&param_1->base_1059e4b0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfHostHandler *)0x0) {
+    self->vtable = 0x105aaa50/*ROM*/;
+    self->req_iface.vtable = 0x105aaac0/*ROM*/;
+    self->task_vtable = 0x105aab98/*ROM*/;
+    destroy_and_maybe_free_object(&self->vol_w4c,2);
+    fat_drive_desc_delete(&self->drive_desc, 2);
+    free_heap_if_flagged_10482f3c(self->reply_buf,2);
+    cls_105a2b50_delete((cls_105a2b50 *)self->task_base,0);
+    dcf_req_handler_delete(&self->req_iface,0);
+    reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -83,13 +82,13 @@ void dcf_host_handler_delete(cls_105aaa50 *param_1, uint param_2)
  *   returns a positive integer. The role of alloc_pool_and_init_task is not established, so
  *   the specific subsystem is unknown.
  * @end */
-bool dcf_host_handler_init(cls_105aaa50 *param_1,uint32_t *param_2)
+bool dcf_host_handler_init(DcfHostHandler *self, uint32_t *iface_ptr)
 
 {
   int iVar1;
   
-  param_1->field_0x28 = *param_2;
-  iVar1 = alloc_pool_and_init_task(&param_1->base_105a2c1c,0x14,0x800,4);
+  self->host_iface = *iface_ptr;
+  iVar1 = alloc_pool_and_init_task((cls_105a2c1c *)self->task_base,0x14,0x800,4);
   return 0 < iVar1;
 }
 
@@ -104,19 +103,19 @@ bool dcf_host_handler_init(cls_105aaa50 *param_1,uint32_t *param_2)
  *   and 0x8000 to 32-bit fields. It returns 1. No callees are present, and the specific
  *   meaning of the fields is not determinable from the pseudocode alone.
  * @end */
-uint32_t dcf_host_handler_start(cls_105aaa50 *param_1)
+uint32_t dcf_host_handler_start(DcfHostHandler *self)
 
 {
-  param_1->field_0x46 = 0;
-  param_1->field_0x45 = 1;
-  param_1->field_0x47 = 1;
-  param_1->field_0x48 = 0;
-  param_1->field_0x44 = 1;
-  param_1->field_0x49 = 0;
-  param_1->field_0x54 = 0x8000;
-  param_1->field_0x50 = 0xffffffff;
-  param_1->field_0x4c = 0xffffffff;
-  param_1->field_0x58 = 1;
+  self->drive_desc.b[2] = 0;
+  self->drive_desc.b[1] = 1;
+  self->drive_desc.b[3] = 1;
+  self->drive_desc.b[4] = 0;
+  self->drive_desc.b[0] = 1;
+  self->drive_desc.b[5] = 0;
+  self->vol_w54 = 0x8000;
+  self->vol_w50 = 0xffffffff;
+  self->vol_w4c = 0xffffffff;
+  self->vol_flag_58 = 1;
   return 1;
 }
 
@@ -127,23 +126,23 @@ uint32_t dcf_host_handler_start(cls_105aaa50 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t dcf_host_handler_stop(uint32_t param_1)
+DcfHostHandler *dcf_host_handler_stop(DcfHostHandler *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d dcf_host_handler_flush @ 0x1047cc20
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_host_handler_flush(cls_105aaa50 *param_1)
+void dcf_host_handler_flush(DcfHostHandler *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)param_1->field_0x28;
-  (((vtbl_entry*)(iVar1))[10].fn)((int)param_1->field_0x28 + (int)((vtbl_entry*)(iVar1))[10].adj);
+  iVar1 = *(int *)self->host_iface;
+  (((vtbl_entry*)(iVar1))[10].fn)((int)self->host_iface + (int)((vtbl_entry*)(iVar1))[10].adj);
   return;
 }
 
@@ -162,31 +161,31 @@ void dcf_host_handler_flush(cls_105aaa50 *param_1)
  *   returning the helper's result or the default 0x82. The callees are unnamed, so the
  *   specific camera subsystem is not determinable from this code alone.
  * @end */
-uint32_t dcf_host_handler_dispatch_write(cls_105aaa50 *param_1,uint32_t param_2,int param_3)
+uint32_t dcf_host_handler_dispatch_write(DcfHostHandler *self, uint32_t param_2, int param_3)
 
 {
   char cVar1;
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = (((vtbl_entry*)(param_1->field_0x0))[2].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj,param_2,param_3);
+  iVar2 = (((vtbl_entry*)(self->vtable))[2].fn)
+                    ((int)&self->vtable + (int)((vtbl_entry*)(self->vtable))[2].adj,param_2,param_3);
   uVar3 = 0x82;
   if (iVar2 != 0) {
     cVar1 = *(char *)(param_3 + 0x859);
     if (cVar1 == '\0') {
-      uVar3 = dcf_host_handler_write_header((int)param_1,param_2,param_3);
+      uVar3 = dcf_host_handler_write_header(self,param_2,param_3);
     }
     else if (cVar1 == '\x01') {
-      uVar3 = dcf_host_handler_write_chunk((int)param_1,param_2,param_3);
+      uVar3 = dcf_host_handler_write_chunk(self,param_2,param_3);
     }
     else if (cVar1 == 0xff) {
-      uVar3 = dcf_host_handler_write_tail((int)param_1,param_2,param_3);
+      uVar3 = dcf_host_handler_write_tail(self,param_2,param_3);
     }
     else {
       uVar3 = 0x81;
     }
-    dcf_host_handler_post_write((uint32_t)(param_1),param_3);
+    dcf_host_handler_post_write(self,param_3);
   }
   return uVar3;
 }
@@ -203,7 +202,7 @@ uint32_t dcf_host_handler_dispatch_write(cls_105aaa50 *param_1,uint32_t param_2,
  *   address of param_3 to offset 0xc of the allocated object. Finally, calls
  *   reg_framework_send with param_1 + 8 as an argument.
  * @end */
-void dcf_host_handler_cmd_open(cls_105aaa50 *param_1,uint32_t param_2,uint32_t param_3)
+void dcf_host_handler_cmd_open(DcfHostHandler *self, uint32_t param_2, uint32_t param_3)
 
 {
   int *pIVar1;
@@ -212,7 +211,7 @@ void dcf_host_handler_cmd_open(cls_105aaa50 *param_1,uint32_t param_2,uint32_t p
   *(uint32_t *)((int)pIVar1 + 8) = param_2;
   *(uint32_t *)((int)pIVar1 + 4) = 0;
   **(uint32_t **)((int)pIVar1 + 0xc) = param_3;
-  reg_framework_send((int)&param_1->field_0x8, (void *)pIVar1, 0x2);
+  reg_framework_send((int)self->task_base, (void *)pIVar1, 0x2);
   return;
 }
 
@@ -229,7 +228,7 @@ void dcf_host_handler_cmd_open(cls_105aaa50 *param_1,uint32_t param_2,uint32_t p
  *   the argument. The specific subsystem is not identifiable from the provided pseudocode
  *   and unknown callees.
  * @end */
-void dcf_host_handler_cmd_close(cls_105aaa50 *param_1,uint32_t param_2,uint32_t param_3)
+void dcf_host_handler_cmd_close(DcfHostHandler *self, uint32_t param_2, uint32_t param_3)
 
 {
   int * iVar1;
@@ -238,7 +237,7 @@ void dcf_host_handler_cmd_close(cls_105aaa50 *param_1,uint32_t param_2,uint32_t 
   *(uint32_t *)((int)iVar1 + 8) = param_2;
   *(uint32_t *)((int)iVar1 + 4) = 1;
   **(uint32_t **)((int)iVar1 + 0xc) = param_3;
-  reg_framework_send((int)&param_1->field_0x8, (void *)iVar1, 0x2);
+  reg_framework_send((int)self->task_base, (void *)iVar1, 0x2);
   return;
 }
 
@@ -254,16 +253,17 @@ void dcf_host_handler_cmd_close(cls_105aaa50 *param_1,uint32_t param_2,uint32_t 
  *   offset 0xc. Finally, calls reg_framework_send with param_1 + 8 as the argument. The
  *   specific subsystem is not identifiable from the provided information.
  * @end */
-void dcf_host_handler_cmd_get_drive(cls_105aaa50 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_host_handler_cmd_get_drive(DcfHostHandler *self, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 
 {
   int *pVar1;
-  
+  (void)param_3;
+
   pVar1 = alloc_dynamic_array_header(0,1);
   *(uint32_t *)((int)pVar1 + 8) = param_2;
   *(uint32_t *)((int)pVar1 + 4) = 2;
   **(uint32_t **)((int)pVar1 + 0xc) = param_4;
-  reg_framework_send((int)&param_1->field_0x8, (void *)pVar1, 0x2);
+  reg_framework_send((int)self->task_base, (void *)pVar1, 0x2);
   return;
 }
 
@@ -281,16 +281,17 @@ void dcf_host_handler_cmd_get_drive(cls_105aaa50 *param_1,uint32_t param_2,uint3
  *   parameters and the subsystem are not determinable from the provided pseudocode and
  *   unknown callees.
  * @end */
-void dcf_host_handler_cmd_get_vol(cls_105aaa50 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_host_handler_cmd_get_vol(DcfHostHandler *self, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 
 {
   int iVar1;
-  
+  (void)param_3;
+
   iVar1 = (uintptr_t)(alloc_dynamic_array_header(0,1));
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 3;
   **(uint32_t **)(iVar1 + 0xc) = param_4;
-  reg_framework_send((int)&param_1->field_0x8, (void *)iVar1, 0x2);
+  reg_framework_send((int)self->task_base, (void *)iVar1, 0x2);
   return;
 }
 
@@ -298,10 +299,10 @@ void dcf_host_handler_cmd_get_vol(cls_105aaa50 *param_1,uint32_t param_2,uint32_
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_host_handler_lock(cls_105aaa50 *param_1)
+void dcf_host_handler_lock(DcfHostHandler *self)
 
 {
-  set_flag_and_call_helper_10482dbc(param_1->field_0x28);
+  set_flag_and_call_helper_10482dbc(self->host_iface);
   return;
 }
 
@@ -316,10 +317,10 @@ void dcf_host_handler_lock(cls_105aaa50 *param_1)
  *   wrapper or thunk for a specific operation on a sub-object. No other side effects or
  *   state modifications are visible in the pseudocode.
  * @end */
-void dcf_host_handler_unlock(cls_105aaa50 *param_1)
+void dcf_host_handler_unlock(DcfHostHandler *self)
 
 {
-  clear_flag_and_call_helper_10482dda((char*)(param_1) ->field_0x28);
+  clear_flag_and_call_helper_10482dda((char *)self->host_iface);
   return;
 }
 
@@ -340,39 +341,39 @@ void dcf_host_handler_unlock(cls_105aaa50 *param_1)
  *   offset 0x2c. Finally, it calls free_object_if_flag_set_1052107a with argument 3 and
  *   clears the pointer at offset 0x40.
  * @end */
-void dcf_host_handler_on_msg(cls_105aaa50 *param_1,uint32_t param_2)
+void dcf_host_handler_on_msg(DcfHostHandler *self, uint32_t msg)
 
 {
   int iVar1;
   int *piVar2;
   uint32_t uVar3;
   
-  param_1->field_0x40 = param_2;
-  initialize_struct_header(&param_1->field_0x2c);
-  iVar1 = *(int *)(param_1->field_0x40 + 4);
+  self->cur_msg = msg;
+  initialize_struct_header(self->reply_buf);
+  iVar1 = *(int *)(self->cur_msg + 4);
   uVar3 = 0;
   if (iVar1 == 0) {
     uVar3 = 0x10000;
-    dcf_host_handler_do_open((int)(param_1));
+    dcf_host_handler_do_open(self);
   }
   else if (iVar1 == 1) {
     uVar3 = 0x10002;
-    dcf_host_handler_do_close((int)(param_1));
+    dcf_host_handler_do_close(self);
   }
   else if (iVar1 == 2) {
     uVar3 = 0x10036;
-    dcf_host_handler_do_get_drive((int)(param_1));
+    dcf_host_handler_do_get_drive(self);
   }
   else if (iVar1 == 3) {
     uVar3 = 0x1000f;
-    dcf_host_handler_do_get_vol((int)(param_1));
+    dcf_host_handler_do_get_vol(self);
   }
-  piVar2 = *(int **)(param_1->field_0x40 + 8);
+  piVar2 = *(int **)(self->cur_msg + 8);
   iVar1 = *piVar2;
   (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,uVar3,&param_1->field_0x2c);
-  free_object_if_flag_set_1052107a((char*)(param_1) ->field_0x40,3);
-  param_1->field_0x40 = 0;
+            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,uVar3,self->reply_buf);
+  free_object_if_flag_set_1052107a((char *)self->cur_msg,3);
+  self->cur_msg = 0;
   return;
 }
 
@@ -388,18 +389,18 @@ void dcf_host_handler_on_msg(cls_105aaa50 *param_1,uint32_t param_2)
  *   invokes the virtual method at offset 0x5c (slot 11) with param_2 and param_3 as
  *   arguments. The return value of the virtual call is returned to the caller.
  * @end */
-uint32_t dcf_host_handler_write_header(int param_1,uint32_t param_2,int param_3)
+uint32_t dcf_host_handler_write_header(DcfHostHandler *self, uint32_t param_2, int param_3)
 
 {
   uint32_t uVar1;
   int iVar2;
   
   settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 4);
-  uVar1 = dcf_host_handler_map_media_type(param_1);
+  uVar1 = dcf_host_handler_map_media_type(self);
   settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar1, 0);
-  iVar2 = **(int **)(param_1 + 0x28);
+  iVar2 = *(int *)self->host_iface;
   uVar1 = (((vtbl_entry*)(iVar2))[11].fn)
-                    ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3)
+                    ((int)self->host_iface + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3)
   ;
   return uVar1;
 }
@@ -415,15 +416,15 @@ uint32_t dcf_host_handler_write_header(int param_1,uint32_t param_2,int param_3)
  *   offset 0x58. It returns the result of that virtual call. No specific camera subsystem
  *   behavior is evident from the pseudocode alone.
  * @end */
-uint32_t dcf_host_handler_write_chunk(int param_1, uint32_t param_2, int param_3)
+uint32_t dcf_host_handler_write_chunk(DcfHostHandler *self, uint32_t param_2, int param_3)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x28);
+  iVar2 = *(int *)self->host_iface;
   uVar1 = (((vtbl_entry*)(iVar2))[11].fn)
-                    ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3);
+                    ((int)self->host_iface + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3);
   return uVar1;
 }
 
@@ -439,15 +440,15 @@ uint32_t dcf_host_handler_write_chunk(int param_1, uint32_t param_2, int param_3
  *   offset 0x58. It returns the value produced by that virtual call. No specific camera
  *   subsystem behavior is evident from the pseudocode alone.
  * @end */
-uint32_t dcf_host_handler_write_tail(int param_1, uint32_t param_2, int param_3)
+uint32_t dcf_host_handler_write_tail(DcfHostHandler *self, uint32_t param_2, int param_3)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x28);
+  iVar2 = *(int *)self->host_iface;
   uVar1 = (((vtbl_entry*)(iVar2))[11].fn)
-                    ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3);
+                    ((int)self->host_iface + (int)((vtbl_entry*)(iVar2))[11].adj,param_2,param_3);
   return uVar1;
 }
 
@@ -465,32 +466,32 @@ uint32_t dcf_host_handler_write_tail(int param_1, uint32_t param_2, int param_3)
  *   copy_null_terminated_string with a pointer offset by 0x19 and 0, then updates an index
  *   field at param_1 + 0x28 + 4.
  * @end */
-void dcf_host_handler_do_open(int param_1)
+void dcf_host_handler_do_open(DcfHostHandler *self)
 
 {
   uint32_t *puVar1;
   int iVar2;
   uint32_t uStack_c;
   
-  puVar1 = (uint32_t *)**(int **)(*(int *)(param_1 + 0x40) + 0xc);
-  *(uint32_t *)(param_1 + 0x60) = puVar1[1];
+  puVar1 = (uint32_t *)**(int **)(self->cur_msg + 0xc);
+  self->media_type = puVar1[1];
   uStack_c = 0;
-  iVar2 = **(int **)(param_1 + 0x28);
+  iVar2 = *(int *)self->host_iface;
   iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
-                    ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[5].adj,0,0,&uStack_c);
+                    ((int)self->host_iface + (int)((vtbl_entry*)(iVar2))[5].adj,0,0,&uStack_c);
   if (iVar2 == 0) {
-    *(uint32_t *)(param_1 + 0x2c) = 1;
+    self->reply_buf[0] = 1;
   }
   else {
-    *(uint32_t *)(param_1 + 0x2c) = 0;
+    self->reply_buf[0] = 0;
   }
   copy_null_terminated_string((char *)((int)puVar1 + 0x19),(void *)0x0);
   *puVar1 = uStack_c;
-  if (*(int *)(param_1 + 0x28) == 0) {
+  if (self->host_iface == 0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(param_1 + 0x28) + 4;
+    iVar2 = (int)self->host_iface + 4;
   }
   puVar1[4] = iVar2;
   return;
@@ -509,20 +510,20 @@ void dcf_host_handler_do_open(int param_1)
  *   return value is converted to a boolean (1 if zero, 0 otherwise) and written to param_1
  *   + 0x2c. No specific camera subsystem behavior is evident from the pseudocode alone.
  * @end */
-void dcf_host_handler_do_close(int param_1)
+void dcf_host_handler_do_close(DcfHostHandler *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x28);
+  iVar1 = *(int *)self->host_iface;
   iVar1 = (((vtbl_entry*)(iVar1))[6].fn)
-                    ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar1))[6].adj,
-                     *(uint32_t *)**(uint32_t **)(*(int *)(param_1 + 0x40) + 0xc));
+                    ((int)self->host_iface + (int)((vtbl_entry*)(iVar1))[6].adj,
+                     *(uint32_t *)**(uint32_t **)(self->cur_msg + 0xc));
   if (iVar1 == 0) {
-    *(uint32_t *)(param_1 + 0x2c) = 1;
+    self->reply_buf[0] = 1;
   }
   else {
-    *(uint32_t *)(param_1 + 0x2c) = 0;
+    self->reply_buf[0] = 0;
   }
   return;
 }
@@ -531,19 +532,19 @@ void dcf_host_handler_do_close(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_host_handler_do_get_drive(int param_1)
+void dcf_host_handler_do_get_drive(DcfHostHandler *self)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = **(int **)(*(int *)(param_1 + 0x40) + 0xc);
+  iVar1 = **(int **)(self->cur_msg + 0xc);
   iVar2 = 6;
   do {
     iVar2 = iVar2 + -1;
-    *(uint8_t *)(iVar2 + iVar1) = *(uint8_t *)(iVar2 + param_1 + 0x44);
+    *(uint8_t *)(iVar2 + iVar1) = self->drive_desc.b[iVar2];
   } while (iVar2 != 0);
-  *(uint32_t *)(param_1 + 0x2c) = 0;
+  self->reply_buf[0] = 0;
   return;
 }
 
@@ -559,19 +560,19 @@ void dcf_host_handler_do_get_drive(int param_1)
  *   starting at offset 0x10. Finally, it writes 0 to param_1+0x2c. No callees are used, and
  *   the specific data structures are not identified.
  * @end */
-void dcf_host_handler_do_get_vol(int param_1)
+void dcf_host_handler_do_get_vol(DcfHostHandler *self)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = **(int **)(*(int *)(param_1 + 0x40) + 0xc);
+  iVar1 = **(int **)(self->cur_msg + 0xc);
   iVar2 = 0x14;
   do {
     iVar2 = iVar2 + -4;
-    *(uint32_t *)(iVar2 + iVar1) = *(uint32_t *)(iVar2 + param_1 + 0x4c);
+    *(uint32_t *)(iVar2 + iVar1) = *(uint32_t *)((char *)&self->vol_w4c + iVar2);
   } while (iVar2 != 0);
-  *(uint32_t *)(param_1 + 0x2c) = 0;
+  self->reply_buf[0] = 0;
   return;
 }
 
@@ -579,13 +580,13 @@ void dcf_host_handler_do_get_vol(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t dcf_host_handler_map_media_type(int param_1)
+uint32_t dcf_host_handler_map_media_type(DcfHostHandler *self)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0xffffffff;
-  switch(*(uint32_t *)(param_1 + 0x60)) {
+  switch(self->media_type) {
   case 0:
   case 1:
     uVar1 = 2;
@@ -615,8 +616,9 @@ uint32_t dcf_host_handler_map_media_type(int param_1)
  *   as virtual method slot 3 of class cls_105aaa50. No side effects or data access are
  *   observed.
  * @end */
-uint32_t dcf_host_handler_post_write(uint32_t param_x0, uint32_t param_x1)
+DcfHostHandler *dcf_host_handler_post_write(DcfHostHandler *self, uint32_t param_x1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_x0;
+  (void)param_x1;
+  return self;
 }

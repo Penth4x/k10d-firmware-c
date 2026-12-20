@@ -60,7 +60,7 @@ void dcf_subsystem_init(DcfSubsystem *self)
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   iVar2 = dcf_host_handler_mgr_get_instance();
   self->media_mgr = *(void **)(iVar2 + 4);
-  piVar1 = (int *)dcf_req_router_new((cls_105aac00 *)0x0);
+  piVar1 = (int *)dcf_req_router_new((DcfReqRouter *)0x0);
   self->req_handler = (void *)piVar1;
   iVar2 = dcf_media_mgr_get_instance();
   piVar1[2] = *(int *)(iVar2 + 4);

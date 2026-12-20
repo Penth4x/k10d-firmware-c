@@ -18,21 +18,20 @@
  * summary:
  *   VERIFIED: heap_alloc(0x18) when NULL; stores vtable 0x105aac00; returns param_1
  * @end */
-uint32_t * dcf_req_router_new(cls_105aac00 *_self_p1)
+DcfReqRouter *dcf_req_router_new(DcfReqRouter *self)
 
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x18), param_1 != (uint32_t *)0x0)) {
-    dcf_req_handler_new((DcfReqHandler *)param_1);
-    *param_1 = 0x105aac00/*ROM*/;
-    param_1[1] = 0;
-    param_1[3] = 0;
-    dcf_req_handler_new((DcfReqHandler *)(param_1 + 4));
-    param_1[5] = 0;
-    param_1[2] = 0;
+  if ((self != (DcfReqRouter *)0x0) ||
+     (self = (DcfReqRouter *)heap_alloc((void *)sizeof(DcfReqRouter)), self != (DcfReqRouter *)0x0)) {
+    dcf_req_handler_new(&self->base_iface);
+    self->base_iface.vtable = 0x105aac00/*ROM*/;
+    self->field_0x4 = 0;
+    self->host_handler = (void *)0x0;
+    dcf_req_handler_new(&self->fallback_handler);
+    self->status_ctx = (CpucomStatusCtx *)0x0;
+    self->media_handler = (void *)0x0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d dcf_req_router_delete @ 0x1047d1b2
@@ -44,15 +43,15 @@ uint32_t * dcf_req_router_new(cls_105aac00 *_self_p1)
  * summary:
  *   VERIFIED: stores vtable 0x105aac00 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_req_router_delete(cls_105aac00 *param_1, uint param_2)
+void dcf_req_router_delete(DcfReqRouter *self, uint flags)
 
 {
-  if (param_1 != (cls_105aac00 *)0x0) {
-    param_1->field_0x0 = 0x105aac00/*ROM*/;
-    dcf_req_handler_delete((DcfReqHandler *)&param_1->base_105aacd8,2);
-    dcf_req_handler_delete((DcfReqHandler *)&param_1->member_105aacd8_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfReqRouter *)0x0) {
+    self->base_iface.vtable = 0x105aac00/*ROM*/;
+    dcf_req_handler_delete(&self->fallback_handler,2);
+    dcf_req_handler_delete(&self->base_iface,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -69,13 +68,13 @@ void dcf_req_router_delete(cls_105aac00 *param_1, uint param_2)
  *   at offset 8 of that structure, and stores it into the calling object at offset 0x14.
  *   Returns 1 unconditionally. This is virtual slot 2 of cls_105aac00.
  * @end */
-uint32_t dcf_req_router_init(cls_105aac00 *param_1)
+uint32_t dcf_req_router_init(DcfReqRouter *self)
 
 {
   int iVar1;
   
   iVar1 = cpucom_channel_mgr_get_instance();
-  param_1->field_0x14 = *(uint32_t *)(iVar1 + 8);
+  self->status_ctx = *(CpucomStatusCtx **)(iVar1 + 8);
   return 1;
 }
 
@@ -96,10 +95,10 @@ uint32_t dcf_req_router_start(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t dcf_req_router_stop(uint32_t param_1)
+DcfReqRouter *dcf_req_router_stop(DcfReqRouter *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d dcf_req_router_cmd_0x10000 @ 0x1047d21a
@@ -114,12 +113,12 @@ uint32_t dcf_req_router_stop(uint32_t param_1)
  *   object, passing the this-adjusted pointer, param_2, and param_3. The specific subsystem
  *   is not identifiable from the available information.
  * @end */
-void dcf_req_router_cmd_0x10000(cls_105aac00 *param_1,uint32_t param_2,int param_3)
+void dcf_req_router_cmd_0x10000(DcfReqRouter *self,uint32_t param_2,int param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,*(uint32_t *)(param_3 + 0xc));
+  piVar1 = (int *)dcf_req_router_select_handler(self,*(uint32_t *)(param_3 + 0xc));
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj,param_2,param_3);
   return;
 }
@@ -135,12 +134,12 @@ void dcf_req_router_cmd_0x10000(cls_105aac00 *param_1,uint32_t param_2,int param
  *   object, passing the this-adjusted object pointer, param_2, and param_3. The specific
  *   subsystem is not identifiable from the available information.
  * @end */
-void dcf_req_router_cmd_0x10001(cls_105aac00 *param_1,uint32_t param_2,int param_3)
+void dcf_req_router_cmd_0x10001(DcfReqRouter *self,uint32_t param_2,int param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,*(uint32_t *)(param_3 + 0xc));
+  piVar1 = (int *)dcf_req_router_select_handler(self,*(uint32_t *)(param_3 + 0xc));
   (((vtbl_entry*)(*piVar1))[6].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[6].adj,param_2,param_3);
   return;
 }
@@ -156,12 +155,12 @@ void dcf_req_router_cmd_0x10001(cls_105aac00 *param_1,uint32_t param_2,int param
  *   that object, passing the this-adjusted pointer, param_2, and param_3. The specific
  *   subsystem is not identifiable from the available information.
  * @end */
-void dcf_req_router_cmd_0x10002(cls_105aac00 *param_1,uint32_t param_2,int param_3)
+void dcf_req_router_cmd_0x10002(DcfReqRouter *self,uint32_t param_2,int param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,*(uint32_t *)(param_3 + 0xc));
+  piVar1 = (int *)dcf_req_router_select_handler(self,*(uint32_t *)(param_3 + 0xc));
   (((vtbl_entry*)(*piVar1))[7].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[7].adj,param_2,param_3);
   return;
 }
@@ -177,12 +176,12 @@ void dcf_req_router_cmd_0x10002(cls_105aac00 *param_1,uint32_t param_2,int param
  *   that object, passing the this-adjusted pointer, param_2, and param_3. The specific
  *   subsystem is not identifiable from the available information.
  * @end */
-void dcf_req_router_cmd_0x10003(cls_105aac00 *param_1,uint32_t param_2,int param_3)
+void dcf_req_router_cmd_0x10003(DcfReqRouter *self,uint32_t param_2,int param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,*(uint32_t *)(param_3 + 0xc));
+  piVar1 = (int *)dcf_req_router_select_handler(self,*(uint32_t *)(param_3 + 0xc));
   (((vtbl_entry*)(*piVar1))[8].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[8].adj,param_2,param_3);
   return;
 }
@@ -191,7 +190,7 @@ void dcf_req_router_cmd_0x10003(cls_105aac00 *param_1,uint32_t param_2,int param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10004(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void dcf_req_router_cmd_0x10004(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -202,7 +201,7 @@ void dcf_req_router_cmd_0x10004(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
   uint32_t auStack_18[1];
   
   puVar4 = (uint32_t *)auStack_18;
-  piVar3 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar3 = (int *)dcf_req_router_select_handler(self,param_3);
   sVar1 = *(short *)(*piVar3 + 0x48);
   pcVar2 = *(code **)(*piVar3 + 0x4c);
   *puVar4 = param_5;
@@ -214,7 +213,7 @@ void dcf_req_router_cmd_0x10004(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10005(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void dcf_req_router_cmd_0x10005(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -225,7 +224,7 @@ void dcf_req_router_cmd_0x10005(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
   uint32_t auStack_18[1];
   
   puVar4 = (uint32_t *)auStack_18;
-  piVar3 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar3 = (int *)dcf_req_router_select_handler(self,param_3);
   sVar1 = *(short *)(*piVar3 + 0x50);
   pcVar2 = *(code **)(*piVar3 + 0x54);
   *puVar4 = param_5;
@@ -237,7 +236,7 @@ void dcf_req_router_cmd_0x10005(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10006(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void dcf_req_router_cmd_0x10006(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5,uint32_t param_6)
 
 {
@@ -248,7 +247,7 @@ void dcf_req_router_cmd_0x10006(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
   uint32_t auStack_1c[2];
   
   puVar4 = (uint32_t *)auStack_1c;
-  piVar3 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar3 = (int *)dcf_req_router_select_handler(self,param_3);
   sVar1 = *(short *)(*piVar3 + 0x58);
   pcVar2 = *(code **)(*piVar3 + 0x5c);
   *puVar4 = param_5;
@@ -261,7 +260,7 @@ void dcf_req_router_cmd_0x10006(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10007(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void dcf_req_router_cmd_0x10007(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -272,7 +271,7 @@ void dcf_req_router_cmd_0x10007(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
   uint32_t auStack_18[1];
   
   puVar4 = (uint32_t *)auStack_18;
-  piVar3 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar3 = (int *)dcf_req_router_select_handler(self,param_3);
   sVar1 = *(short *)(*piVar3 + 0x60);
   pcVar2 = *(code **)(*piVar3 + 100);
   *puVar4 = param_5;
@@ -284,12 +283,12 @@ void dcf_req_router_cmd_0x10007(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10009(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x10009(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[13].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[13].adj,param_2,param_3,param_4);
   return;
@@ -299,12 +298,12 @@ void dcf_req_router_cmd_0x10009(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10008_a(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x10008_a(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[14].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[14].adj,param_2,param_3,param_4);
   return;
@@ -314,12 +313,12 @@ void dcf_req_router_cmd_0x10008_a(cls_105aac00 *param_1,uint32_t param_2,uint32_
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10008_b(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x10008_b(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[15].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[15].adj,param_2,param_3,param_4);
   return;
@@ -337,14 +336,14 @@ void dcf_req_router_cmd_0x10008_b(cls_105aac00 *param_1,uint32_t param_2,uint32_
  *   offsets 0x8c and 0x84 respectively, passing param_2 and param_3 as arguments. The this-
  *   pointer is adjusted by the short value stored at vtable offsets 0x88 and 0x80.
  * @end */
-void dcf_req_router_cmd_0x10032(cls_105aac00 *param_1,uint32_t param_2,int param_3)
+void dcf_req_router_cmd_0x10032(DcfReqRouter *self,uint32_t param_2,int param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_get_host_handler(param_1);
+  piVar1 = (int *)dcf_req_router_get_host_handler(self);
   (((vtbl_entry*)(*piVar1))[17].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[17].adj,param_2,param_3);
-  piVar1 = (int *)dcf_req_router_get_media_or_fallback(param_1,param_3);
+  piVar1 = (int *)dcf_req_router_get_media_or_fallback(self,param_3);
   (((vtbl_entry*)(*piVar1))[16].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[16].adj,param_2,param_3);
   return;
 }
@@ -353,14 +352,14 @@ void dcf_req_router_cmd_0x10032(cls_105aac00 *param_1,uint32_t param_2,int param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10033(cls_105aac00 *param_1,uint32_t param_2,int param_3)
+void dcf_req_router_cmd_0x10033(DcfReqRouter *self,uint32_t param_2,int param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_get_media_or_fallback(param_1,param_3);
+  piVar1 = (int *)dcf_req_router_get_media_or_fallback(self,param_3);
   (((vtbl_entry*)(*piVar1))[17].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[17].adj,param_2,param_3);
-  piVar1 = (int *)dcf_req_router_get_host_handler(param_1);
+  piVar1 = (int *)dcf_req_router_get_host_handler(self);
   (((vtbl_entry*)(*piVar1))[16].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[16].adj,param_2,param_3);
   return;
 }
@@ -369,12 +368,12 @@ void dcf_req_router_cmd_0x10033(cls_105aac00 *param_1,uint32_t param_2,int param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10034(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3)
+void dcf_req_router_cmd_0x10034(DcfReqRouter *self,uint32_t param_2,uint32_t param_3)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[18].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[18].adj,param_2,param_3);
   return;
 }
@@ -383,12 +382,12 @@ void dcf_req_router_cmd_0x10034(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10036(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x10036(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[19].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[19].adj,param_2,param_3,param_4);
   return;
@@ -405,7 +404,7 @@ void dcf_req_router_cmd_0x10036(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  *   0xac of the object. Invokes the virtual method with the adjusted this pointer and
  *   params 2-4. param_5 is stored on the stack but not used in the call.
  * @end */
-void dcf_req_router_cmd_0x1000a(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void dcf_req_router_cmd_0x1000a(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -416,7 +415,7 @@ void dcf_req_router_cmd_0x1000a(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
   uint32_t auStack_18[1];
   
   puVar4 = (uint32_t *)auStack_18;
-  piVar3 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar3 = (int *)dcf_req_router_select_handler(self,param_3);
   sVar1 = *(short *)(*piVar3 + 0xa8);
   pcVar2 = *(code **)(*piVar3 + 0xac);
   *puVar4 = param_5;
@@ -436,12 +435,12 @@ void dcf_req_router_cmd_0x1000a(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  *   returned object, passing the this-adjusted object pointer along with param_2, param_3,
  *   and param_4. The specific subsystem is not identifiable from the available information.
  * @end */
-void dcf_req_router_cmd_0x1000b(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x1000b(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[22].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[22].adj,param_2,param_3,param_4);
   return;
@@ -451,7 +450,7 @@ void dcf_req_router_cmd_0x1000b(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x1000c(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void dcf_req_router_cmd_0x1000c(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -462,7 +461,7 @@ void dcf_req_router_cmd_0x1000c(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
   uint32_t auStack_18[1];
   
   puVar4 = (uint32_t *)auStack_18;
-  piVar3 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar3 = (int *)dcf_req_router_select_handler(self,param_3);
   sVar1 = *(short *)(*piVar3 + 0xb8);
   pcVar2 = *(code **)(*piVar3 + 0xbc);
   *puVar4 = param_5;
@@ -474,12 +473,12 @@ void dcf_req_router_cmd_0x1000c(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x1000d(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x1000d(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[24].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[24].adj,param_2,param_3,param_4);
   return;
@@ -498,12 +497,12 @@ void dcf_req_router_cmd_0x1000d(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  *   adjusted object pointer and params 2, 3, and 4. The specific subsystem is not
  *   identifiable from the available information.
  * @end */
-void dcf_req_router_cmd_0x1000e(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x1000e(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[25].fn)
             ((int)piVar1 + (int)*(short *)(*piVar1 + 200),param_2,param_3,param_4);
   return;
@@ -513,12 +512,12 @@ void dcf_req_router_cmd_0x1000e(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x10035(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x10035(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[20].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[20].adj,param_2,param_3,param_4);
   return;
@@ -528,12 +527,12 @@ void dcf_req_router_cmd_0x10035(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_router_cmd_0x1000f(cls_105aac00 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void dcf_req_router_cmd_0x1000f(DcfReqRouter *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)dcf_req_router_select_handler((int)param_1,param_3);
+  piVar1 = (int *)dcf_req_router_select_handler(self,param_3);
   (((vtbl_entry*)(*piVar1))[26].fn)
             ((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[26].adj,param_2,param_3,param_4);
   return;
@@ -552,17 +551,17 @@ void dcf_req_router_cmd_0x1000f(cls_105aac00 *param_1,uint32_t param_2,uint32_t 
  *   with param_1; otherwise, it invokes dcf_req_router_get_media_or_fallback with param_1 and param_2. The
  *   return value is passed through from the selected handler.
  * @end */
-int dcf_req_router_select_handler(int param_1,int param_2)
+int dcf_req_router_select_handler(DcfReqRouter *self, int slot)
 
 {
   int iVar1;
   
-  iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), 1);
-  if ((iVar1 == 2) && (iVar1 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((void *)(*(uint32_t *)(param_1 + 0x14))), 5), iVar1 != 1)) {
-    iVar1 = dcf_req_router_get_host_handler((void *)param_1);
+  iVar1 = cpucom_status_ctx_get_field(self->status_ctx, 1);
+  if ((iVar1 == 2) && (iVar1 = cpucom_status_ctx_get_field(self->status_ctx, 5), iVar1 != 1)) {
+    iVar1 = dcf_req_router_get_host_handler(self);
   }
   else {
-    iVar1 = dcf_req_router_get_media_or_fallback((void *)param_1,param_2);
+    iVar1 = dcf_req_router_get_media_or_fallback(self, slot);
   }
   return iVar1;
 }
@@ -571,16 +570,16 @@ int dcf_req_router_select_handler(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 168_settings_manager (unit names are model-proposed)
  * @end */
-int dcf_req_router_get_media_or_fallback(void *param_1,int param_2)
+int dcf_req_router_get_media_or_fallback(DcfReqRouter *self, int slot)
 
 {
   int iVar1;
   
-  if (param_2 < 1) {
-    iVar1 = *(int *)((int)param_1 + param_2 * 4 + 8);
+  if (slot < 1) {
+    iVar1 = *(int *)((char *)&self->media_handler + slot * 4);
   }
   else {
-    iVar1 = (int)param_1 + 0x10;
+    iVar1 = (int)&self->fallback_handler;
   }
   return iVar1;
 }
@@ -596,8 +595,8 @@ int dcf_req_router_get_media_or_fallback(void *param_1,int param_2)
  *   at offset 0xc cannot be determined from this function alone without knowledge of the
  *   structure layout.
  * @end */
-uint32_t dcf_req_router_get_host_handler(void *param_1)
+uint32_t dcf_req_router_get_host_handler(DcfReqRouter *self)
 
 {
-  return *(uint32_t *)((int)param_1 + 0xc);
+  return (uint32_t)(uintptr_t)self->host_handler;
 }

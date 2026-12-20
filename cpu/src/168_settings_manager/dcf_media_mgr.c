@@ -16,7 +16,7 @@ uint32_t dcf_media_mgr_get_instance(void)
 {
   if (iRam800487f4 == 0) {
     iRam800487f4 = 1;
-    dcf_media_mgr_new((cls_105aa9dc *)0x800487ec/*SDRAM*/);
+    dcf_media_mgr_new((DcfMediaMgr *)0x800487ec/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8000ffc4/*SDRAM*/);
   }
   return 0x800487ec/*SDRAM*/;
@@ -37,22 +37,21 @@ uint32_t dcf_media_mgr_get_instance(void)
  *   returning the virtual call's result. The specific camera subsystem role is not
  *   determinable from the provided callees.
  * @end */
-uint32_t dcf_media_mgr_init(void *param_1)
+uint32_t dcf_media_mgr_init(DcfMediaMgr *self)
 
 {
   uint32_t uVar1;
   int iVar2;
   int aiStack_10 [2];
   
-  uVar1 = (uint32_t)(cls_105aa8bc_new(0));
-  *(uint32_t *)((int)param_1 + 4) = uVar1;
+  self->media_handler = (void *)cls_105aa8bc_new(0);
   init_pair_zero_minus_one(aiStack_10);
   iVar2 = get_or_create_sram_object_104816ee();
   aiStack_10[0] = sdfs_locked_get_drive_offset((SdFsLocked *)(uintptr_t)(*(void **)(iVar2 + 0xc)), 0);
   aiStack_10[1] = 0;
-  iVar2 = **(int **)((int)param_1 + 4);
+  iVar2 = *(int *)self->media_handler;
   uVar1 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)((int)param_1 + 4) + (int)((vtbl_entry*)(iVar2))[2].adj,aiStack_10);
+                    ((int)self->media_handler + (int)((vtbl_entry*)(iVar2))[2].adj,aiStack_10);
   free_if_flag_set_1047c8f8(aiStack_10,2);
   return uVar1;
 }
@@ -69,14 +68,14 @@ uint32_t dcf_media_mgr_init(void *param_1)
  *   (offset 0x1c in the vtable) with a this-adjustment from offset 0x18 and a single
  *   argument of 0. No other side effects or memory writes are visible in the pseudocode.
  * @end */
-void dcf_media_mgr_start(cls_105aa9dc *param_1)
+void dcf_media_mgr_start(DcfMediaMgr *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)param_1->field_0x4;
+  iVar1 = *(int *)self->media_handler;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+            ((void *)((int)self->media_handler + (int)((vtbl_entry*)(iVar1))[3].adj),0);
   return;
 }
 
@@ -93,16 +92,16 @@ void dcf_media_mgr_start(cls_105aa9dc *param_1)
  *   non-null, invokes virtual slot 1 (vtable offset 0xc) with argument 3. No camera-
  *   specific subsystem is identifiable from the code or callees.
  * @end */
-void dcf_media_mgr_stop(cls_105aa9dc *param_1)
+void dcf_media_mgr_stop(DcfMediaMgr *self)
 
 {
   int *piVar1;
   int iVar2;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->media_handler;
   iVar2 = *piVar1;
   (((vtbl_entry*)(iVar2))[4].fn)((void *)((int)piVar1 + (int)((vtbl_entry*)(iVar2))[4].adj));
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->media_handler;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
@@ -120,10 +119,10 @@ void dcf_media_mgr_stop(cls_105aa9dc *param_1)
  *   4 to it, and passes the result as the sole argument to kernel_diag_taskstack. It is
  *   virtual slot 5 of cls_105aa9dc. No other side effects are visible.
  * @end */
-void dcf_media_mgr_diag_stack(cls_105aa9dc *param_1)
+void dcf_media_mgr_diag_stack(DcfMediaMgr *self)
 
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 4)));
+  kernel_diag_taskstack((cls_105a2c1c *)((char *)self->media_handler + 4));
   return;
 }
 
@@ -136,15 +135,15 @@ void dcf_media_mgr_diag_stack(cls_105aa9dc *param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105aa9dc; returns param_1
  * @end */
-cls_1059e380 * dcf_media_mgr_new(cls_105aa9dc *param_1)
+DcfMediaMgr *dcf_media_mgr_new(DcfMediaMgr *self)
 
 {
-  if ((param_1 != (cls_105aa9dc *)0x0) || (param_1 = (cls_105aa9dc *)heap_alloc((void *)8), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uint32_t)((void *)0x105aa9dc/*ROM*/);
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uint32_t)((void *)0x0);
+  if ((self != (DcfMediaMgr *)0x0) || (self = (DcfMediaMgr *)heap_alloc((void *)sizeof(DcfMediaMgr)), self != (DcfMediaMgr *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = 0x105aa9dc/*ROM*/;
+    self->media_handler = (void *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d dcf_media_mgr_delete @ 0x1047ca5a
@@ -156,14 +155,14 @@ cls_1059e380 * dcf_media_mgr_new(cls_105aa9dc *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105aa9dc to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_media_mgr_delete(cls_105aa9dc *param_1,uint param_2)
+void dcf_media_mgr_delete(DcfMediaMgr *self, uint flags)
 
 {
-  if (param_1 != (cls_105aa9dc *)0x0) {
-    *(void **)(&param_1->field_0x0) = (void *)0x105aa9dc/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfMediaMgr *)0x0) {
+    self->vtable = 0x105aa9dc/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
