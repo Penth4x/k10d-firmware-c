@@ -6812,33 +6812,6 @@ void loop_call_two_helpers(uint32_t param_1,uint32_t param_2,uint32_t param_3);
 void loop_call_helper_52_times(uint32_t param_1,uint param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5);
 void call_helper_with_fixed_args_10485f16(uint32_t param_1,uint32_t param_2);
-int gui_yuv_bitmap_new(cls_105b3e0c *param_1);
-uint16_t * gui_yuv_bitmap_new_init(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
-                  uint32_t param_5,uint8_t param_6,uint8_t param_7);
-void gui_yuv_bitmap_delete(cls_105b3e0c *param_1,uint param_2);
-void gui_yuv_bitmap_draw(cls_105b3e0c *param_1);
-void gui_yuv_bitmap_draw_clipped(int param_1);
-void gui_yuv_bitmap_set_desc(int param_1,uint32_t param_2);
-void gui_yuv_bitmap_draw_hw(ushort *param_1);
-void gui_yuv_bitmap_draw_sw(ushort *param_1);
-cls_105b3d9c * gui_bevel_rect_new(cls_105b3e68 *param_1);
-int gui_bevel_rect_new_init(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6,uint32_t param_7,byte param_8,byte param_9);
-void gui_bevel_rect_delete(cls_105b3e68 *param_1,uint param_2);
-void gui_bevel_rect_draw(cls_105b3e68 *param_1);
-void gui_bevel_rect_set_rect(int param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4);
-void gui_bevel_rect_draw_hw(ushort *param_1);
-void gui_bevel_rect_draw_sw(ushort *param_1);
-void gui_bevel_rect_fill_plane(void *param_1,uint8_t *param_2,uint8_t param_3,int param_4,ushort param_5,
-                 ushort param_6);
-int gui_rle_icon_new(cls_105b3ea0 *param_1);
-int gui_rle_icon_new_init(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
-                      uint16_t param_5,uint8_t param_6,uint8_t param_7);
-void gui_rle_icon_delete(cls_105b3ea0 *param_1,uint param_2);
-void gui_rle_icon_draw(cls_105b3ea0 *param_1);
-void gui_rle_icon_set_id(int param_1,uint16_t param_2);
-short * gui_rle_icon_lookup_entry(int param_1);
-void gui_rle_icon_draw_alpha(ushort *param_1);
-void gui_rle_icon_draw_opaque(ushort *param_1);
 cls_105b3cdc * cls_105b3ec0_new(cls_105b3ec0 *param_1);
 ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                            ushort param_5,ushort param_6,uint8_t param_7,uint8_t param_8);
@@ -12505,7 +12478,6 @@ void write_status_byte_to_task_block(void);
 void write_word_to_memory(void);
 uint32_t zero_if_flag_set(uint32_t param_1);
 /* recovered from the original code region (add_recovered_functions.py) */
-void gui_rle_icon_get_bounds(int param_1,uint16_t *param_2);
 uint32_t return_1_stub_103905b6(void);
 uint32_t empty_stub_10390a08(uint32_t param_1);
 uint32_t return_1_stub_1039e3d4(void);
@@ -14988,7 +14960,6 @@ uint32_t empty_stub_10485f34(uint32_t param_1);
 uint32_t empty_stub_10485f36(uint32_t param_1);
 uint32_t empty_stub_10485f38(uint32_t param_1);
 uint32_t empty_stub_10485f3a(uint32_t param_1);
-void gui_yuv_bitmap_get_bounds(int param_1,uint16_t *param_2);
 void copy_virtual_result_to_buffer_1048ebce(int param_1,int param_2);
 uint32_t empty_stub_1048f438(uint32_t param_1);
 uint32_t empty_stub_10492b64(uint32_t param_1);
@@ -15618,7 +15589,6 @@ void transform_and_write_vector(int param_1,int param_2);
 void transform_and_store_vector_10387478(int param_1,int param_2);
 int FUN_104516b8(void);
 uint32_t return_3_stub_1045b05a(void);
-void gui_bevel_rect_get_bounds(int param_1,uint16_t *param_2);
 void copy_twelve_bytes_to_param5(int param_1,uint16_t *param_2);
 uint32_t return_0x18_stub_104f1c36(void);
 void empty_stub_104f7eb4(void);

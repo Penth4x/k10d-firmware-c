@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_yuv_bitmap.h"
 #include "gui_leaf.h"
 #include "gui_box.h"
 
@@ -20,7 +21,7 @@
  * @end */
 void gui_box_set_fill_color(GuiBox *self, uint32_t color)
 {
-  gui_yuv_bitmap_set_desc((uint32_t)(uintptr_t)self->drawable, color);
+  gui_yuv_bitmap_set_desc((GuiYuvBitmap *)(uintptr_t)((uint32_t)(uintptr_t)self->drawable), color);
   self->dirty = 1;
 }
 

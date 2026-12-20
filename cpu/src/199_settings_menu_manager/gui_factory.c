@@ -55,6 +55,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_yuv_bitmap.h"
+#include "gui_bevel_rect.h"
+#include "gui_rle_icon.h"
 #include "gui_filled_rect.h"
 #include "gui_drawable.h"
 #include "gui_rect_frame.h"
@@ -1053,13 +1056,13 @@ int gui_factory_new_icon_drawable(GuiComponentFactory *self, int field_value, vo
     obj = (cls_105b3ea0 *)0x0;
   }
   else {
-    gui_rle_icon_new(obj);
+    gui_rle_icon_new((GuiRleIcon *)(uintptr_t)(obj));
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, (uint32_t)(pos_x), (uint32_t)(pos_y)));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (field_value != 0) {
-    gui_rle_icon_set_id((int)obj, (short)field_value);
+    gui_rle_icon_set_id((GuiRleIcon *)(uintptr_t)((int)obj), (short)field_value);
   }
   return (int)obj;
 }
@@ -1123,12 +1126,12 @@ int gui_factory_new_rounded_rect_drawable(GuiComponentFactory *self, uint32_t co
     obj = (cls_105b3e68 *)0x0;
   }
   else {
-    gui_bevel_rect_new(obj);
+    gui_bevel_rect_new((GuiBevelRect *)(uintptr_t)(obj));
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
-  gui_bevel_rect_set_rect((int)(obj), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
+  gui_bevel_rect_set_rect((GuiBevelRect *)(uintptr_t)((int)(obj)), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
   return (int)obj;
 }
 
@@ -1216,13 +1219,13 @@ int gui_factory_new_box_drawable(GuiComponentFactory *self, int fill_color, uint
     obj = (cls_105b3e0c *)0x0;
   }
   else {
-    gui_yuv_bitmap_new(obj);
+    gui_yuv_bitmap_new((GuiYuvBitmap *)(uintptr_t)(obj));
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (fill_color != 0) {
-    gui_yuv_bitmap_set_desc((int)obj, fill_color);
+    gui_yuv_bitmap_set_desc((GuiYuvBitmap *)(uintptr_t)((int)obj), fill_color);
   }
   return (int)obj;
 }
