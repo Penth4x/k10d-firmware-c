@@ -20,7 +20,7 @@ uint32_t media_root_mgr_get_instance(void)
    * set the flag, construct it in place, and link it into the registry list. */
   if (_DAT_8004886c == 0) {
     _DAT_8004886c = 1;
-    media_root_mgr_new((cls_105ab7d8 *)0x80048858);
+    media_root_mgr_new((MediaRootMgr *)0x80048858);
     prepend_to_singly_linked_list((void *)0x80010054);
   }
   return 0x80048858;
@@ -40,7 +40,7 @@ uint32_t media_root_mgr_get_instance(void)
  *   destination parameter at offsets 0x4, 0x8, 0xc, and 0x10 respectively. The return value
  *   is the result of the fourth virtual call.
  * @end */
-uint32_t media_root_mgr_init(cls_105ab7d8 *param_1)
+uint32_t media_root_mgr_init(MediaRootMgr *self)
 
 {
   int iVar1;
@@ -60,13 +60,13 @@ uint32_t media_root_mgr_init(cls_105ab7d8 *param_1)
   piVar2 = (int *)dcf_subsystem_get_instance();
   uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   iVar1 = storage_subsystem_get_instance();
-  param_1->field_0xc = (uint32_t)(*(void **)(iVar1 + 0xc));
+  self->fs_locked = *(void **)(iVar1 + 0xc);
   iVar1 = get_or_create_sram_object_104a79b2();
-  param_1->field_0x8 = (uint32_t)(*(void **)(iVar1 + 4));
+  self->exif_mgr = *(void **)(iVar1 + 4);
   iVar1 = dcf_subsystem_get_instance();
-  param_1->field_0x4 = (uint32_t)(*(void **)(iVar1 + 4));
+  self->dcf_req_router = *(void **)(iVar1 + 4);
   iVar1 = dcf_subsystem_get_instance();
-  param_1->field_0x10 = (uint32_t)(*(void **)(iVar1 + 8));
+  self->dcf_media_mgr = *(void **)(iVar1 + 8);
   return uVar3;
 }
 
@@ -143,20 +143,19 @@ void media_root_mgr_diag_all(void)
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105ab7d8; returns param_1
  * @end */
-cls_1059e380 * media_root_mgr_new(cls_105ab7d8 *obj)
+MediaRootMgr *media_root_mgr_new(MediaRootMgr *self)
 
 {
-  if ((obj != (cls_105ab7d8 *)0x0) ||
-     (obj = (cls_105ab7d8 *)heap_alloc((void *)0x14), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
-    cls_1059e380 *base = (cls_1059e380 *)obj;
-    cls_1059e380_new(base);
-    base->field_0x0 = (uint32_t)&DAT_105ab7d8/*ROM*/;
-    base->field1_0x4 = (uint32_t)(void *)0x0;
-    base->field2_0x8 = (uint32_t)(void *)0x0;
-    base->field3_0xc = (uint32_t)(void *)0x0;
-    base->field4_0x10 = (uint32_t)(void *)0x0;
+  if ((self != (MediaRootMgr *)0x0) ||
+     (self = (MediaRootMgr *)heap_alloc((void *)sizeof(MediaRootMgr)), self != (MediaRootMgr *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105ab7d8/*ROM*/;
+    self->dcf_req_router = (void *)0x0;
+    self->exif_mgr = (void *)0x0;
+    self->fs_locked = (void *)0x0;
+    self->dcf_media_mgr = (void *)0x0;
   }
-  return (cls_1059e380 *)obj;
+  return self;
 }
 
 /* @k10d media_root_mgr_delete @ 0x104831d0
@@ -168,14 +167,14 @@ cls_1059e380 * media_root_mgr_new(cls_105ab7d8 *obj)
  * summary:
  *   VERIFIED: stores vtable 0x105ab7d8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void media_root_mgr_delete(cls_105ab7d8 *param_1,uint param_2)
+void media_root_mgr_delete(MediaRootMgr *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab7d8 *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105ab7d8/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (MediaRootMgr *)0x0) {
+    self->vtable = (uint32_t)&DAT_105ab7d8/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

@@ -21,7 +21,7 @@ uint32_t storage_subsystem_get_instance(void)
 {
   if (iRam80048854 == 0) {
     iRam80048854 = 1;
-    storage_subsystem_new((cls_105ab50c *)0x8004883c/*SDRAM*/);
+    storage_subsystem_new((StorageSubsystem *)0x8004883c/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010040/*SDRAM*/);
   }
   return 0x8004883c/*SDRAM*/;
@@ -31,7 +31,7 @@ uint32_t storage_subsystem_get_instance(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t storage_subsystem_init(void *param_1)
+uint32_t storage_subsystem_init(StorageSubsystem *self)
 
 {
   struct {
@@ -49,8 +49,8 @@ uint32_t storage_subsystem_init(void *param_1)
   uint32_t uVar7;
   char cVar8;
   char acStack_1a [2];
-  piVar1 = (int *)drive_mount_table_new(0,1);
-  *(int **)((int)param_1 + 4) = piVar1;
+  piVar1 = (int *)drive_mount_table_new((DriveMountTable *)0x0, 1);
+  self->mount_table = (void *)piVar1;
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   if (0 < iRam105ab504) {
     cVar8 = 'C';
@@ -60,12 +60,12 @@ uint32_t storage_subsystem_init(void *param_1)
       iVar3 = read_table_entry_field(pvVar2,*(int *)(iVar5 + 0x105ab504/*ROM*/));
       acStack_1a[1] = 0;
       acStack_1a[0] = cVar8;
-      drive_mount_table_register(*(void **)((int)param_1 + 4),iVar3,acStack_1a);
-      if (*(int *)((int)param_1 + 4) == 0) {
+      drive_mount_table_register((DriveMountTable *)self->mount_table,iVar3,(uint8_t *)acStack_1a);
+      if (self->mount_table == (void *)0x0) {
         iVar6 = 0;
       }
       else {
-        iVar6 = *(int *)((int)param_1 + 4) + 4;
+        iVar6 = (int)self->mount_table + 4;
       }
       cVar8 = cVar8 + '\x01';
       (((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].fn)
@@ -74,32 +74,29 @@ uint32_t storage_subsystem_init(void *param_1)
       iVar5 = iVar5 + 4;
     } while (0 < *piVar1);
   }
-  uVar4 = (uint32_t)(sdfs_driver_new((SdFsDriver *)(uintptr_t)(0)));
-  *(uint32_t *)((int)param_1 + 8) = uVar4;
+  self->fs_driver = sdfs_driver_new((SdFsDriver *)0x0);
   iVar5 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   uVar7 = *(uint32_t *)(iVar5 + 4);
   pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
   uVar4 = read_table_entry_field(pvVar2,0xcd);
   sdfs_drive_table_new(&_cfg_18.uStack_18);
-  _cfg_18.uStack_18 = *(uint32_t *)((int)param_1 + 4);
-  iVar5 = **(int **)((int)param_1 + 8);
+  _cfg_18.uStack_18 = (uint32_t)(uintptr_t)self->mount_table;
+  iVar5 = *(int *)self->fs_driver;
   _cfg_18.uStack_14 = uVar7;
   _cfg_18.uStack_10 = uVar4;
   (((vtbl_entry*)(iVar5))[2].fn)
-            ((int)*(int **)((int)param_1 + 8) + (int)((vtbl_entry*)(iVar5))[2].adj,&_cfg_18.uStack_18);
-  iVar5 = (uint32_t)(sdfs_locked_new((SdFsLocked *)(uintptr_t)(0)));
-  *(int *)((int)param_1 + 0xc) = iVar5;
-  *(uint32_t *)(iVar5 + 8) = *(uint32_t *)((int)param_1 + 8);
-  iVar5 = **(int **)((int)param_1 + 0xc);
-  (((vtbl_entry*)(iVar5))[2].fn)((int)*(int **)((int)param_1 + 0xc) + (int)((vtbl_entry*)(iVar5))[2].adj,0);
-  uVar4 = (uint32_t)(format_service_new(0));
-  *(uint32_t *)((int)param_1 + 0x10) = uVar4;
-  _cfg_18.uStack_c = *(uint32_t *)((int)param_1 + 4);
-  iVar5 = **(int **)((int)param_1 + 0x10);
+            ((int)self->fs_driver + (int)((vtbl_entry*)(iVar5))[2].adj,&_cfg_18.uStack_18);
+  self->fs_locked = sdfs_locked_new((SdFsLocked *)0x0);
+  self->fs_locked->fs_driver = self->fs_driver;
+  iVar5 = *(int *)self->fs_locked;
+  (((vtbl_entry*)(iVar5))[2].fn)((int)self->fs_locked + (int)((vtbl_entry*)(iVar5))[2].adj,0);
+  self->format_svc = (void *)format_service_new((FormatService *)0x0);
+  _cfg_18.uStack_c = (uint32_t)(uintptr_t)self->mount_table;
+  iVar5 = *(int *)self->format_svc;
   (((vtbl_entry*)(iVar5))[2].fn)
-            ((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar5))[2].adj,&_cfg_18.uStack_c);
-  piVar1 = (int *)usb_host_channel_new(0);
-  *(int **)((int)param_1 + 0x14) = piVar1;
+            ((int)self->format_svc + (int)((vtbl_entry*)(iVar5))[2].adj,&_cfg_18.uStack_c);
+  piVar1 = (int *)usb_host_channel_new((UsbHostChannel *)0x0);
+  self->usb_channel = (void *)piVar1;
   uVar4 = (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   sdfs_drive_table_delete(&_cfg_18.uStack_18,2);
   return uVar4;
@@ -109,26 +106,26 @@ uint32_t storage_subsystem_init(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void storage_subsystem_start(cls_105ab50c *param_1)
+void storage_subsystem_start(StorageSubsystem *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)param_1->field_0x4;
+  iVar1 = *(int *)self->mount_table;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[3].adj),0);
-  iVar1 = *(int *)param_1->field_0x8;
+            ((void *)((int)self->mount_table + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+  iVar1 = *(int *)self->fs_driver;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar1))[3].adj),0);
-  iVar1 = *(int *)param_1->field_0xc;
+            ((void *)((int)self->fs_driver + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+  iVar1 = *(int *)self->fs_locked;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar1))[3].adj),0);
-  iVar1 = *(int *)param_1->field_0x10;
+            ((void *)((int)self->fs_locked + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+  iVar1 = *(int *)self->format_svc;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[3].adj),0);
-  iVar1 = *(int *)param_1->field_0x14;
+            ((void *)((int)self->format_svc + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+  iVar1 = *(int *)self->usb_channel;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x14 + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+            ((void *)((int)self->usb_channel + (int)((vtbl_entry*)(iVar1))[3].adj),0);
   return;
 }
 
@@ -136,44 +133,44 @@ void storage_subsystem_start(cls_105ab50c *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void storage_subsystem_stop(cls_105ab50c *param_1)
+void storage_subsystem_stop(StorageSubsystem *self)
 
 {
   int *piVar1;
   int iVar2;
   
-  iVar2 = *(int *)param_1->field_0x14;
+  iVar2 = *(int *)self->usb_channel;
   (((vtbl_entry*)(iVar2))[4].fn)
-            ((void *)((int)param_1->field_0x14 + (int)((vtbl_entry*)(iVar2))[4].adj));
-  iVar2 = *(int *)param_1->field_0x10;
+            ((void *)((int)self->usb_channel + (int)((vtbl_entry*)(iVar2))[4].adj));
+  iVar2 = *(int *)self->format_svc;
   (((vtbl_entry*)(iVar2))[4].fn)
-            ((void *)((int)param_1->field_0x10 + (int)((vtbl_entry*)(iVar2))[4].adj));
-  iVar2 = *(int *)param_1->field_0xc;
+            ((void *)((int)self->format_svc + (int)((vtbl_entry*)(iVar2))[4].adj));
+  iVar2 = *(int *)self->fs_locked;
   (((vtbl_entry*)(iVar2))[4].fn)
-            ((void *)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar2))[4].adj));
-  iVar2 = *(int *)param_1->field_0x8;
+            ((void *)((int)self->fs_locked + (int)((vtbl_entry*)(iVar2))[4].adj));
+  iVar2 = *(int *)self->fs_driver;
   (((vtbl_entry*)(iVar2))[4].fn)
-            ((void *)((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar2))[4].adj));
-  iVar2 = *(int *)param_1->field_0x4;
+            ((void *)((int)self->fs_driver + (int)((vtbl_entry*)(iVar2))[4].adj));
+  iVar2 = *(int *)self->mount_table;
   (((vtbl_entry*)(iVar2))[4].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[4].adj));
-  piVar1 = (int *)param_1->field_0x14;
+            ((void *)((int)self->mount_table + (int)((vtbl_entry*)(iVar2))[4].adj));
+  piVar1 = (int *)self->usb_channel;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  piVar1 = (int *)param_1->field_0x10;
+  piVar1 = (int *)self->format_svc;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  piVar1 = (int *)param_1->field_0xc;
+  piVar1 = (int *)self->fs_locked;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  piVar1 = (int *)param_1->field_0x8;
+  piVar1 = (int *)self->fs_driver;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->mount_table;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
@@ -190,10 +187,10 @@ void storage_subsystem_stop(cls_105ab50c *param_1)
  *   cls_105ab50c (object size 0x18, derives from cls_1059e380). No callees, no memory
  *   accesses, and no observable behavior are present in the pseudocode.
  * @end */
-uint32_t storage_subsystem_diag(uint32_t param_1)
+StorageSubsystem *storage_subsystem_diag(StorageSubsystem *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d storage_subsystem_new @ 0x10481a46
@@ -205,20 +202,20 @@ uint32_t storage_subsystem_diag(uint32_t param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x18) when NULL; stores vtable 0x105ab50c; returns param_1
  * @end */
-cls_1059e380 * storage_subsystem_new(cls_105ab50c *param_1)
+StorageSubsystem *storage_subsystem_new(StorageSubsystem *self)
 
 {
-  if ((param_1 != (cls_105ab50c *)0x0) ||
-     (param_1 = (cls_105ab50c *)heap_alloc((void *)0x18), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105ab50c/*ROM*/);
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field2_0x8 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field3_0xc = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field4_0x10 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field5_0x14 = (uintptr_t)((void *)0x0);
+  if ((self != (StorageSubsystem *)0x0) ||
+     (self = (StorageSubsystem *)heap_alloc((void *)sizeof(StorageSubsystem)), self != (StorageSubsystem *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = 0x105ab50c/*ROM*/;
+    self->mount_table = (void *)0x0;
+    self->fs_driver = (SdFsDriver *)0x0;
+    self->fs_locked = (SdFsLocked *)0x0;
+    self->format_svc = (void *)0x0;
+    self->usb_channel = (void *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d storage_subsystem_delete @ 0x10481a90
@@ -230,14 +227,14 @@ cls_1059e380 * storage_subsystem_new(cls_105ab50c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab50c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void storage_subsystem_delete(cls_105ab50c *param_1,uint param_2)
+void storage_subsystem_delete(StorageSubsystem *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab50c *)0x0) {
-    *(void **)(&param_1->field_0x0) = (void *)0x105ab50c/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (StorageSubsystem *)0x0) {
+    self->vtable = 0x105ab50c/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

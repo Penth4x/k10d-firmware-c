@@ -21,23 +21,23 @@
  * summary:
  *   VERIFIED: heap_alloc(0x30) when NULL; stores vtable 0x105ab560; returns param_1
  * @end */
-uint32_t * format_service_new(uint32_t *param_1)
+FormatService *format_service_new(FormatService *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x30), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    cls_1059e478_new(param_1 + 1);
-    *param_1 = 0x105ab560/*ROM*/;
-    param_1[1] = 0x105ab590/*ROM*/;
-    param_1[2] = 0;
-    param_1[6] = 0;
-    dcf_reply_buf_new(param_1 + 7);
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
+  if ((self != (FormatService *)0x0) ||
+     (self = (FormatService *)heap_alloc((void *)sizeof(FormatService)), self != (FormatService *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    cls_1059e478_new(&self->evt_vtable);
+    self->vtable = 0x105ab560/*ROM*/;
+    self->evt_vtable = 0x105ab590/*ROM*/;
+    self->mount_table = (DriveMountTable *)0x0;
+    self->listener = (void *)0x0;
+    dcf_reply_buf_new(self->reply_buf);
+    self->null_fmt = (FatNullFormatter *)0x0;
+    self->fat16_fmt = (void *)0x0;
+    self->sd_fmt = (void *)0x0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d format_service_delete @ 0x10481b36
@@ -49,17 +49,17 @@ uint32_t * format_service_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab560 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void format_service_delete(cls_105ab560 *param_1, uint param_2)
+void format_service_delete(FormatService *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab560 *)0x0) {
-    param_1->field_0x0 = 0x105ab560/*ROM*/;
-    param_1->field_0x4 = 0x105ab590/*ROM*/;
-    dcf_reply_buf_delete(((char *)param_1 + 0x1c),2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (FormatService *)0x0) {
+    self->vtable = 0x105ab560/*ROM*/;
+    self->evt_vtable = 0x105ab590/*ROM*/;
+    dcf_reply_buf_delete(self->reply_buf,2);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->evt_vtable,0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -79,18 +79,17 @@ void format_service_delete(cls_105ab560 *param_1, uint param_2)
  *   the initialized sub-objects are not determinable from the provided pseudocode and
  *   callees.
  * @end */
-uint32_t format_service_init(void *param_1,uint32_t *param_2)
+uint32_t format_service_init(FormatService *self, uint32_t *mount_table_ptr)
 
 {
   int iVar1;
   
-  *(uint32_t *)((int)param_1 + 8) = *param_2;
-  iVar1 = fat_null_formatter_new((cls_105ab540 *)0x0);
-  *(int *)((int)param_1 + 0xc) = iVar1;
+  self->mount_table = (DriveMountTable *)(uintptr_t)*mount_table_ptr;
+  self->null_fmt = fat_null_formatter_new((FatNullFormatter *)0x0);
   iVar1 = fat16_formatter_new((cls_105ab6a0 *)0x0);
-  *(int *)((int)param_1 + 0x10) = iVar1;
+  self->fat16_fmt = (void *)(uintptr_t)iVar1;
   iVar1 = sd_card_formatter_new((cls_105ab6c0 *)0x0);
-  *(int *)((int)param_1 + 0x14) = iVar1;
+  self->sd_fmt = (void *)(uintptr_t)iVar1;
   return 1;
 }
 
@@ -108,16 +107,16 @@ uint32_t format_service_start(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void format_service_stop(int param_1)
+void format_service_stop(FormatService *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1 + 0xc);
+  iVar1 = (int)self->null_fmt;
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0x30)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x30) + 8) + iVar1,3);
   }
-  iVar1 = *(int *)(param_1 + 0x10);
+  iVar1 = (int)self->fat16_fmt;
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0x30)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x30) + 8) + iVar1,3);
   }
@@ -135,14 +134,14 @@ void format_service_stop(int param_1)
  *   *(param_1+0x28). For 0x51001 it calls format_service_notify_progress with param_1
  *   and param_3. Returns 0. This is virtual slot 5 of cls_105ab560.
  * @end */
-uint32_t format_service_on_event(int param_1,int param_2,uint32_t param_3)
+uint32_t format_service_on_event(FormatService *self, int event_id, uint32_t value)
 
 {
-  if (param_2 == 0x51000) {
-    *(uint32_t *)(param_1 + 0x28) = param_3;
+  if (event_id == 0x51000) {
+    self->reply_buf[3] = value;
   }
-  else if (param_2 == 0x51001) {
-    format_service_notify_progress(param_1,param_3);
+  else if (event_id == 0x51001) {
+    format_service_notify_progress(self, (int)value);
   }
   return 0;
 }
@@ -161,24 +160,24 @@ uint32_t format_service_on_event(int param_1,int param_2,uint32_t param_3)
  *   call to slot 2 (offset 0x14) with the value 0x50000 and the sub-structure pointer as
  *   arguments.
  * @end */
-void format_service_run_format(int param_1,uint32_t param_2,uint32_t param_3)
+void format_service_run_format(FormatService *self, uint32_t listener, uint32_t drive_key)
 
 {
   int *piVar1;
   int iVar2;
   uint32_t *puVar3;
   
-  *(uint32_t *)(param_1 + 0x18) = param_2;
-  puVar3 = (uint32_t *)(param_1 + 0x1c);
+  self->listener = (void *)(uintptr_t)listener;
+  puVar3 = self->reply_buf;
   dcf_reply_buf_reset(puVar3);
-  iVar2 = format_service_format_drive(param_1,param_3);
+  iVar2 = format_service_format_drive(self, drive_key);
   if (iVar2 == 0) {
     *puVar3 = 1;
   }
   else {
     *puVar3 = 0;
   }
-  piVar1 = *(int **)(param_1 + 0x18);
+  piVar1 = (int *)self->listener;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x50000,puVar3);
   }
@@ -189,7 +188,7 @@ void format_service_run_format(int param_1,uint32_t param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t format_service_format_drive(int param_1, uint32_t param_x1)
+uint32_t format_service_format_drive(FormatService *self, uint32_t drive_key)
 
 {
   struct {
@@ -203,7 +202,7 @@ uint32_t format_service_format_drive(int param_1, uint32_t param_x1)
   int iVar2;
   uint32_t uVar3;
   
-  iVar1 = drive_mount_table_get_dev(*(void **)(param_1 + 8),(uint8_t *)(param_x1));
+  iVar1 = drive_mount_table_get_dev(self->mount_table, (uint8_t *)(uintptr_t)drive_key);
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if ((iVar2 == 0) ||
      (iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].fn)
@@ -220,9 +219,9 @@ uint32_t format_service_format_drive(int param_1, uint32_t param_x1)
       _cfg_18.uStack_10 = *(uint32_t *)(iVar1 + 0x14);
       _cfg_18.uStack_c = *(uint16_t *)(iVar1 + 0x18);
       _cfg_18.uStack_a = *(uint16_t *)(iVar1 + 0x1a);
-      _cfg_18.iStack_14 = param_1 + 4;
+      _cfg_18.iStack_14 = (int)&self->evt_vtable;
       _cfg_18.iStack_18 = iVar1;
-      uVar3 = format_service_get_formatter(param_1,*(uint32_t *)(iVar1 + 0x10));
+      uVar3 = format_service_get_formatter(self, *(int *)(iVar1 + 0x10));
       uVar3 = fat_formatter_format((FatFormatter *)(uintptr_t)((void*)(uVar3)), &_cfg_18.iStack_18);
     }
   }
@@ -233,21 +232,21 @@ uint32_t format_service_format_drive(int param_1, uint32_t param_x1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t format_service_notify_progress(int param_1,int param_2)
+uint32_t format_service_notify_progress(FormatService *self, int delta)
 
 {
   int *piVar1;
   uint32_t uVar2;
   
-  *(uint32_t *)(param_1 + 0x1c) = 3;
-  *(int *)(param_1 + 0x24) = *(int *)(param_1 + 0x24) + param_2;
-  piVar1 = *(int **)(param_1 + 0x18);
+  self->reply_buf[0] = 3;
+  self->reply_buf[2] = (uint32_t)((int)self->reply_buf[2] + delta);
+  piVar1 = (int *)self->listener;
   if (piVar1 == (int *)0x0) {
     uVar2 = 0;
   }
   else {
     uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)
-              ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x50000,(uint32_t *)(param_1 + 0x1c));
+              ((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0x50000,self->reply_buf);
   }
   return uVar2;
 }
@@ -256,19 +255,19 @@ uint32_t format_service_notify_progress(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t format_service_get_formatter(int param_1,int param_2)
+uint32_t format_service_get_formatter(FormatService *self, int fs_kind)
 
 {
   uint32_t uVar1;
   
-  if (param_2 == 0) {
-    uVar1 = *(uint32_t *)(param_1 + 0x14);
+  if (fs_kind == 0) {
+    uVar1 = (uint32_t)(uintptr_t)self->sd_fmt;
   }
-  else if (param_2 == 1) {
-    uVar1 = *(uint32_t *)(param_1 + 0x10);
+  else if (fs_kind == 1) {
+    uVar1 = (uint32_t)(uintptr_t)self->fat16_fmt;
   }
   else {
-    uVar1 = *(uint32_t *)(param_1 + 0xc);
+    uVar1 = (uint32_t)(uintptr_t)self->null_fmt;
   }
   return uVar1;
 }

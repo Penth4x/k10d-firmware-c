@@ -304,7 +304,7 @@ void dcf_host_handler_cmd_get_vol(DcfHostHandler *self, uint32_t param_2, uint32
 void dcf_host_handler_lock(DcfHostHandler *self)
 
 {
-  usb_host_channel_lock(self->host_iface);
+  usb_host_channel_lock((UsbHostChannel *)(uintptr_t)self->host_iface);
   return;
 }
 
@@ -322,7 +322,7 @@ void dcf_host_handler_lock(DcfHostHandler *self)
 void dcf_host_handler_unlock(DcfHostHandler *self)
 
 {
-  usb_host_channel_unlock((char *)self->host_iface);
+  usb_host_channel_unlock((UsbHostChannel *)(uintptr_t)self->host_iface);
   return;
 }
 

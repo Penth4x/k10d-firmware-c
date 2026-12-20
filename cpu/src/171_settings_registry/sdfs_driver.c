@@ -234,17 +234,17 @@ bool sdfs_driver_mount(SdFsDriver *self, uint8_t *entry_key)
   /* _DAT_80010030 is the registry base word; the original re-reads it fresh as the
      1st argument of each of these three calls (an intervening call may mutate it),
      so the read is intentionally repeated rather than hoisted. */
-  cur_enabled = drive_mount_table_is_mounted((void *)(_DAT_80010030), entry_key);
+  cur_enabled = drive_mount_table_is_mounted((DriveMountTable *)(uintptr_t)(_DAT_80010030), entry_key);
   enabled = true;
   if (cur_enabled == '\0') {
-    key_ok = drive_mount_table_mount((void *)(_DAT_80010030), entry_key);
+    key_ok = drive_mount_table_mount((DriveMountTable *)(uintptr_t)(_DAT_80010030), entry_key);
     if (key_ok == 0) {
       enabled = false;
     }
     else {
       enabled = sdfs_driver_mount_drive_slot(self, entry_key);
       if (!enabled) {
-        drive_mount_table_unmount((void *)(_DAT_80010030), entry_key);
+        drive_mount_table_unmount((DriveMountTable *)(uintptr_t)(_DAT_80010030), entry_key);
       }
     }
   }
@@ -273,7 +273,7 @@ uint32_t sdfs_driver_unmount(SdFsDriver *self,uint8_t *param_2)
   
   uVar1 = process_data_with_retry_flag((void *)(param_2));
   self->last_err = uVar1;
-  uVar1 = drive_mount_table_unmount((void *)_DAT_80010030/*SDRAM*/,param_2);
+  uVar1 = drive_mount_table_unmount((DriveMountTable *)(uintptr_t)_DAT_80010030/*SDRAM*/,param_2);
   return uVar1;
 }
 
@@ -679,7 +679,7 @@ bool sdfs_driver_is_write_protected(SdFsDriver *self, uint32_t drive_idx)
 {
   int iVar1;
   
-  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(drive_idx));
+  iVar1 = drive_mount_table_get_dev((DriveMountTable *)(uintptr_t)(_DAT_80010030/*SDRAM*/),(uint8_t *)(drive_idx));
   iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].adj);
   return iVar1 == 0;
 }
@@ -704,7 +704,7 @@ bool sdfs_driver_is_mounted(SdFsDriver *self, uint32_t key_out)
 {
   int iVar1;
   
-  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(key_out));
+  iVar1 = drive_mount_table_get_dev((DriveMountTable *)(uintptr_t)(_DAT_80010030/*SDRAM*/),(uint8_t *)(key_out));
   iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj);
   return iVar1 != 0;
 }
@@ -863,7 +863,7 @@ uint32_t sdfs_driver_read_sectors(void *param_1,int param_2,uint32_t param_3,uin
   int iVar3;
   uint32_t uStack_10;
   
-  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
+  iVar1 = drive_mount_table_get_dev((DriveMountTable *)(uintptr_t)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if (iVar2 == 0) {
     uStack_10 = 0xffffffed;
@@ -900,7 +900,7 @@ uint32_t sdfs_driver_write_sectors(int param_1,int param_2,uint32_t param_3,uint
   int iVar3;
   uint32_t uStack_10;
   
-  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
+  iVar1 = drive_mount_table_get_dev((DriveMountTable *)(uintptr_t)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if (iVar2 == 0) {
     uStack_10 = 0xffffffed;
@@ -1122,7 +1122,7 @@ bool sdfs_driver_mount_drive_slot(SdFsDriver *self, void *entry_key)
 
   block = (void *)get_system_heap();
   block = (void *)mempool_get_block(block,(void *)0x200,2);
-  obj = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),entry_key);
+  obj = drive_mount_table_get_dev((DriveMountTable *)(uintptr_t)(_DAT_80010030/*SDRAM*/),entry_key);
   bVar1 = true;
   vret = (((vtbl_entry*)(*(int *)(obj + 4)))[3].fn)
                  (((vtbl_entry*)(*(int *)(obj + 4)))[3].adj + obj,0);
@@ -1349,7 +1349,7 @@ int sdfs_driver_lookup_drive_slot(SdFsDriver *self, uint8_t *key)
   int index;
   int base_offset;
 
-  index = drive_mount_table_find_slot((void *)_DAT_80010030/*SDRAM*/, key);
+  index = drive_mount_table_find_slot((DriveMountTable *)(uintptr_t)_DAT_80010030/*SDRAM*/, key);
   if (index < 0) {
     return 0;
   }

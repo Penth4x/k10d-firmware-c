@@ -554,7 +554,7 @@ uint32_t sdfs_locked_find_first(SdFsLocked *self,void *param_2,char *param_3,uin
   puVar2 = (uint32_t *)auStack_20;
   call_kernel_with_short_id(self->mutex);
   *puVar2 = param_5;
-  uVar1 = sdfs_locked_find_open_unlocked((int)(uintptr_t)self,param_2,param_3,param_4,(uint32_t *)*puVar2);
+  uVar1 = sdfs_locked_find_open_unlocked(self,param_2,param_3,param_4,(uint32_t *)*puVar2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -606,7 +606,7 @@ void sdfs_locked_find_close(SdFsLocked *self,void *param_2)
 
 {
   call_kernel_with_short_id(self->mutex);
-  sdfs_locked_find_close_unlocked((int)(uintptr_t)self,param_2);
+  sdfs_locked_find_close_unlocked(self,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return;
 }
@@ -637,7 +637,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
   sd_file_info_new((SdFileInfo *)&_cfg_40.cStack_28);
   _cfg_40.uStack_38 = 0;
   *puVar3 = (uintptr_t)(&_cfg_40.auStack_40[0]);
-  iVar1 = sdfs_locked_find_open_unlocked((int)(uintptr_t)self,param_2,param_3,0,(uint32_t *)*puVar3);
+  iVar1 = sdfs_locked_find_open_unlocked(self,param_2,param_3,0,(uint32_t *)*puVar3);
   if (iVar1 != 0) {
     sd_file_info_assign((SdFileInfo *)(uintptr_t)param_5, (SdFileInfo *)&_cfg_40.cStack_28);
     uVar2 = 1;
@@ -645,7 +645,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
       uVar2 = 2;
     }
     uVar2 = sdfs_driver_open_entry(self->fs_driver, _cfg_40.auStack_40[1], uVar2, param_4);
-    sdfs_locked_find_close_unlocked((int)(uintptr_t)self,&_cfg_40.auStack_40[0]);
+    sdfs_locked_find_close_unlocked(self,&_cfg_40.auStack_40[0]);
   }
   check_kernel_call_success_10459d88(self->mutex);
   sd_file_info_delete((SdFileInfo *)&_cfg_40.cStack_28, 2);
@@ -894,12 +894,12 @@ code_r0x10481484:
  *   argument, and then sets the field at offset 4 of param_2 to zero. This pattern is
  *   typical for releasing or invalidating a resource or pointer stored in a structure.
  * @end */
-void sdfs_locked_find_close_unlocked(int param_1,void *param_2)
+void sdfs_locked_find_close_unlocked(SdFsLocked *self, void *find_ctx)
 
 {
-  if (*(int *)((int)param_2 + 4) != 0) {
-    sdfs_driver_closedir((SdFsDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 8)), *(uint32_t *)((int)param_2 + 4));
-    *(uint32_t *)((int)param_2 + 4) = 0;
+  if (*(int *)((int)find_ctx + 4) != 0) {
+    sdfs_driver_closedir(self->fs_driver, *(uint32_t *)((int)find_ctx + 4));
+    *(uint32_t *)((int)find_ctx + 4) = 0;
   }
   return;
 }
@@ -920,7 +920,7 @@ void sdfs_locked_find_close_unlocked(int param_1,void *param_2)
  *   Otherwise, it returns 0.
  * @end */
 uint32_t
-sdfs_locked_find_open_unlocked(int param_1,void *param_2,char *param_3,uint32_t param_4,uint32_t *param_5)
+sdfs_locked_find_open_unlocked(SdFsLocked *self, void *dir_path, char *pattern, uint32_t param_4, uint32_t *find_ctx)
 
 {
   int iVar1;
@@ -928,10 +928,10 @@ sdfs_locked_find_open_unlocked(int param_1,void *param_2,char *param_3,uint32_t 
   uint32_t uVar3;
   
   uVar3 = 0;
-  *param_5 = param_4;
-  if (((param_5[1] == 0) && (iVar1 = sd_dir_find_set_pattern(param_5,param_3), iVar1 != 0)) &&
-     (bVar2 = sdfs_driver_opendir((SdFsDriver *)(uintptr_t)(*(int *)(param_1 + 8)), param_2, param_5 + 1), bVar2)) {
-    uVar3 = sdfs_locked_match_dir_entry((SdFsLocked *)(uintptr_t)(param_1), param_5);
+  *find_ctx = param_4;
+  if (((find_ctx[1] == 0) && (iVar1 = sd_dir_find_set_pattern(find_ctx, pattern), iVar1 != 0)) &&
+     (bVar2 = sdfs_driver_opendir(self->fs_driver, dir_path, find_ctx + 1), bVar2)) {
+    uVar3 = sdfs_locked_match_dir_entry(self, (int *)find_ctx);
   }
   return uVar3;
 }

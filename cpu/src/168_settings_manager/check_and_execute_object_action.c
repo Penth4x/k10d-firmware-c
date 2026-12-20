@@ -29,7 +29,7 @@ int check_and_execute_object_action(void *param_1)
   iVar3 = 0;
   if ((((iVar1 == 0) && (iVar1 = fat_drive_desc_is_present((FatDriveDesc *)(uintptr_t)((int)param_1 + 0x48)), iVar1 != 0)) &&
       (bVar2 = check_and_cleanup_object_field(param_1), bVar2)) &&
-     (format_service_run_format(*(uint32_t *)((int)param_1 + 0x5c),(int)param_1 + 0x20,
+     (format_service_run_format((FormatService *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x5c)),(int)param_1 + 0x20,
                    *(uint32_t *)((int)param_1 + 100)), *(int *)((int)param_1 + 0x34) == 0)) {
     iVar3 = process_status_flags_and_dispatch(param_1);
   }

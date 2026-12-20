@@ -16,15 +16,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105ab540; returns param_1
  * @end */
-int fat_null_formatter_new(cls_105ab540 *param_1)
+FatNullFormatter *fat_null_formatter_new(FatNullFormatter *self)
 
 {
-  if ((param_1 != (cls_105ab540 *)0x0) ||
-     (param_1 = (cls_105ab540 *)heap_alloc((void *)0x34), param_1 != (cls_105ab540 *)0x0)) {
-    fat_formatter_new((FatFormatter *)(uintptr_t)((cls_105aaf18 *)param_1));
-    ((cls_105aaf18 *)param_1)->field_0x30 = 0x105ab540/*ROM*/;
+  if ((self != (FatNullFormatter *)0x0) ||
+     (self = (FatNullFormatter *)heap_alloc((void *)sizeof(FatNullFormatter)), self != (FatNullFormatter *)0x0)) {
+    fat_formatter_new(&self->base);
+    self->base.vtable = 0x105ab540/*ROM*/;
   }
-  return (int)(cls_105aaf18 *)param_1;
+  return self;
 }
 
 /* @k10d fat_null_formatter_delete @ 0x10481dce
@@ -36,14 +36,14 @@ int fat_null_formatter_new(cls_105ab540 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab540 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void fat_null_formatter_delete(cls_105ab540 *param_1,uint param_2)
+void fat_null_formatter_delete(FatNullFormatter *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab540 *)0x0) {
-    param_1->field_0x30 = 0x105ab540/*ROM*/;
-    fat_formatter_delete((FatFormatter *)(uintptr_t)((int)param_1), 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (FatNullFormatter *)0x0) {
+    self->base.vtable = 0x105ab540/*ROM*/;
+    fat_formatter_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

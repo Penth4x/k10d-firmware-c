@@ -18,16 +18,16 @@
 /* WARNING: Instruction at (ram,0x104821aa) overlaps instruction at (ram,0x104821a8)
     */
 
-int block_dev_base_new(cls_105ab600 *param_1,uint32_t param_2)
+BlockDevBase *block_dev_base_new(BlockDevBase *self, uint32_t param_2)
 
 {
-  if ((param_1 != (cls_105ab600 *)0x0) ||
-     (param_1 = (cls_105ab600 *)heap_alloc((void *)0x1c), (cls_105a1798 *)param_1 != (cls_105a1798 *)0x0)) {
-    cls_105a1798_new((cls_105a1798 *)param_1,param_2);
-    ((cls_105a1798 *)param_1)->field_0x4 = 0x105ab600/*ROM*/;
-    ((uint32_t *)&((((cls_105a1798 *)param_1)->field_0x8)))[0] = 0x105ab678/*ROM*/;
+  if ((self != (BlockDevBase *)0x0) ||
+     (self = (BlockDevBase *)heap_alloc((void *)sizeof(BlockDevBase)), self != (BlockDevBase *)0x0)) {
+    cls_105a1798_new((cls_105a1798 *)self,param_2);
+    self->vtable = 0x105ab600/*ROM*/;
+    self->iface_vtable = 0x105ab678/*ROM*/;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d block_dev_base_delete @ 0x104821d2
@@ -39,15 +39,15 @@ int block_dev_base_new(cls_105ab600 *param_1,uint32_t param_2)
  * summary:
  *   VERIFIED: stores vtable 0x105ab600 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void block_dev_base_delete(cls_105ab600 *param_1,uint param_2)
+void block_dev_base_delete(BlockDevBase *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab600 *)0x0) {
-    param_1->field_0x4 = 0x105ab600/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105ab678/*ROM*/;
-    cls_105a1798_delete((cls_105a1798 *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (BlockDevBase *)0x0) {
+    self->vtable = 0x105ab600/*ROM*/;
+    self->iface_vtable = 0x105ab678/*ROM*/;
+    cls_105a1798_delete((cls_105a1798 *)self,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -86,10 +86,10 @@ uint32_t block_dev_base_slot_3(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t block_dev_base_slot_4(uint32_t param_1)
+BlockDevBase *block_dev_base_slot_4(BlockDevBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d block_dev_base_slot_5 @ 0x1048221e
@@ -99,10 +99,10 @@ uint32_t block_dev_base_slot_4(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t block_dev_base_slot_5(uint32_t param_1)
+BlockDevBase *block_dev_base_slot_5(BlockDevBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d block_dev_base_slot_6 @ 0x10482220
@@ -173,10 +173,10 @@ uint32_t block_dev_base_slot_10(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t block_dev_base_slot_11(uint32_t param_1)
+BlockDevBase *block_dev_base_slot_11(BlockDevBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d block_dev_base_get_capacity @ 0x10482236

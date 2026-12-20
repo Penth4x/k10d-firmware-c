@@ -5,20 +5,33 @@
 #define BLOCK_DEV_BASE_H
 
 #include "frv_intrinsics.h"
+#include <stddef.h>
+#include <stdint.h>
 #include "structs.h"
 
-int block_dev_base_new(cls_105ab600 *param_1,uint32_t param_2);
-void block_dev_base_delete(cls_105ab600 *param_1,uint param_2);
+typedef struct BlockDevBase {
+  uint32_t field_0x0;     /* +0x00: base cls_105a1798 header word */
+  uint32_t vtable;        /* +0x04: primary vtable (0x105ab600) */
+  uint32_t iface_vtable;  /* +0x08: secondary vtable (0x105ab678) */
+  uint8_t  _tail[0x10];   /* +0x0c..+0x1b */
+} BlockDevBase;
+
+_Static_assert(offsetof(BlockDevBase, vtable) == 0x04, "BlockDevBase.vtable");
+_Static_assert(offsetof(BlockDevBase, iface_vtable) == 0x08, "BlockDevBase.iface_vtable");
+_Static_assert(sizeof(BlockDevBase) == 0x1c, "BlockDevBase size");
+
+BlockDevBase *block_dev_base_new(BlockDevBase *self, uint32_t param_2);
+void block_dev_base_delete(BlockDevBase *self, uint flags);
 uint32_t block_dev_base_slot_2(void);
 uint32_t block_dev_base_slot_3(void);
-uint32_t block_dev_base_slot_4(uint32_t param_1);
-uint32_t block_dev_base_slot_5(uint32_t param_1);
+BlockDevBase *block_dev_base_slot_4(BlockDevBase *self);
+BlockDevBase *block_dev_base_slot_5(BlockDevBase *self);
 uint32_t block_dev_base_slot_6(void);
 uint32_t block_dev_base_slot_7(void);
 uint32_t block_dev_base_slot_8(void);
 uint32_t block_dev_base_slot_9(void);
 uint32_t block_dev_base_slot_10(void);
-uint32_t block_dev_base_slot_11(uint32_t param_1);
+BlockDevBase *block_dev_base_slot_11(BlockDevBase *self);
 uint32_t block_dev_base_get_capacity(void);
 uint32_t block_dev_base_get_sector_size(void);
 uint32_t block_dev_base_is_write_protected(void);
