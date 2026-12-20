@@ -27,7 +27,7 @@ void dispatch_virtual_call_with_four_args(uint32_t param_1,uint32_t *param_2)
   
   puVar3 = (uint32_t *)*param_2;
   piVar2 = (int *)puVar3[4];
-  iVar1 = exif_image_slot_table_get_slot(param_2,2);
+  iVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),2);
   iVar4 = *piVar2;
   (((vtbl_entry*)(iVar4))[5].fn)
             ((int)piVar2 + (int)((vtbl_entry*)(iVar4))[5].adj,*puVar3,*(uint32_t *)(iVar1 + 0x2c),

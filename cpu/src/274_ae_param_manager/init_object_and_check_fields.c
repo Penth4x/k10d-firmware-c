@@ -29,10 +29,10 @@ void init_object_and_check_fields(cls_105d65d0 *param_1,int *param_2,void *param
   
   compute_four_buffer_offsets(param_1,param_3);
   puVar4 = &param_1->field_0x140;
-  exif_tag_filler_base_set_source(puVar4,param_3);
-  exif_tag_filler_base_set_source(&((uint32_t *)&(param_1->field_0x1b4))[0],param_3);
+  exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(puVar4),param_3);
+  exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x1b4))[0]),param_3);
   puVar3 = &((uint32_t *)&(param_1->field_0x1b4))[12];
-  exif_tag_filler_base_set_source(puVar3,param_3);
+  exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(puVar3),param_3);
   iVar1 = write_two_byte_status_to_object((int)param_1,param_2);
   if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0xc,param_2,(int)puVar4), bVar2))
       && (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0x44,param_2,(int)puVar4), bVar2)) &&

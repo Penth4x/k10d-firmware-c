@@ -10,27 +10,27 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t * exif_image_slot_table_new(uint32_t *param_1)
+ExifImageSlotTable *exif_image_slot_table_new(ExifImageSlotTable *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x18), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    exif_image_slot_table_clear(param_1);
+  if ((self != (ExifImageSlotTable *)0x0) ||
+     (self = (ExifImageSlotTable *)heap_alloc((void *)sizeof(ExifImageSlotTable)), self != (ExifImageSlotTable *)0x0)) {
+    self->photo_info = (void *)0x0;
+    self->capture_meta = 0;
+    exif_image_slot_table_clear(self);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d exif_image_slot_table_delete @ 0x104a2a0c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_image_slot_table_delete(void *param_1,uint param_2)
+void exif_image_slot_table_delete(ExifImageSlotTable *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (ExifImageSlotTable *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -47,21 +47,21 @@ void exif_image_slot_table_delete(void *param_1,uint param_2)
  *   a this-adjusted pointer. It then unconditionally clears the next five integer fields of
  *   param_1. No other callees or MMIO operations are present.
  * @end */
-void exif_image_slot_table_clear(int *param_1)
+void exif_image_slot_table_clear(ExifImageSlotTable *self)
 
 {
   int iVar1;
   
-  iVar1 = *param_1;
+  iVar1 = (int)(uintptr_t)self->photo_info;
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0x11c)))[2].fn)
               (((vtbl_entry*)(*(int *)(iVar1 + 0x11c)))[2].adj + iVar1);
   }
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
+  self->capture_meta = 0;
+  self->slots[0] = (void *)0x0;
+  self->slots[1] = (void *)0x0;
+  self->slots[2] = (void *)0x0;
+  self->slots[3] = (void *)0x0;
   return;
 }
 
@@ -75,11 +75,11 @@ void exif_image_slot_table_clear(int *param_1)
  *   memory location at param_1 + 8 + param_2 * 4. No callees are invoked. The role of the
  *   specific array or pointer type is not determinable from the pseudocode alone.
  * @end */
-void exif_image_slot_table_set_slot(int param_1,int param_2,void *param_3)
+void exif_image_slot_table_set_slot(ExifImageSlotTable *self, int index, void *entry)
 
 {
-  if ((-1 < param_2) && (param_2 < 4)) {
-    *(void **)(param_1 + 8 + param_2 * 4) = param_3;
+  if ((-1 < index) && (index < 4)) {
+    self->slots[index] = entry;
   }
   return;
 }
@@ -96,16 +96,16 @@ void exif_image_slot_table_set_slot(int param_1,int param_2,void *param_3)
  *   Otherwise it returns 0. No callees are invoked. The callers are unnamed, so the
  *   specific data structure being indexed is not determinable from this function alone.
  * @end */
-uint32_t exif_image_slot_table_get_slot(void *param_1,int param_2)
+uint32_t exif_image_slot_table_get_slot(ExifImageSlotTable *self, int index)
 
 {
   uint32_t uVar1;
   
-  if ((param_2 < 0) || (3 < param_2)) {
+  if ((index < 0) || (3 < index)) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(uint32_t *)((int)param_1 + param_2 * 4 + 8);
+    uVar1 = (uint32_t)(uintptr_t)self->slots[index];
   }
   return uVar1;
 }

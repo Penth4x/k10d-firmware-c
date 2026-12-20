@@ -15,13 +15,13 @@
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b6320; returns param_1
  * @end */
-void exif_tag_filler_base_new(cls_105b6320 *param_1)
+void exif_tag_filler_base_new(ExifTagFillerBase *self)
 
 {
-  if ((param_1 != (cls_105b6320 *)0x0) ||
-     (param_1 = (cls_105b6320 *)heap_alloc((void *)8), param_1 != (cls_105b6320 *)0x0)) {
-    param_1->field_0x4 = 0x105b6320/*ROM*/;
-    param_1->field_0x0 = 0;
+  if ((self != (ExifTagFillerBase *)0x0) ||
+     (self = (ExifTagFillerBase *)heap_alloc((void *)sizeof(ExifTagFillerBase)), self != (ExifTagFillerBase *)0x0)) {
+    self->vtable = 0x105b6320/*ROM*/;
+    self->source = (void *)0x0;
   }
   return;
 }
@@ -39,11 +39,11 @@ void exif_tag_filler_base_new(cls_105b6320 *param_1)
  *   called by the deleting destructors of derived classes cls_105b6174, cls_105b6554, and
  *   cls_105d6c2c.
  * @end */
-void exif_tag_filler_base_delete(int param_1,uint param_2)
+void exif_tag_filler_base_delete(ExifTagFillerBase *self, uint flags)
 
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 4) = 0x105b6320/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ExifTagFillerBase *)0x0) && (self->vtable = 0x105b6320/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)(self));
   }
   return;
 }
@@ -104,11 +104,11 @@ uint32_t exif_tag_filler_base_bind(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_tag_filler_base_set_source(uint32_t *param_1,void *param_2)
+void exif_tag_filler_base_set_source(ExifTagFillerBase *self, void *source)
 
 {
-  *param_1 = (uintptr_t)(param_2);
-  (((vtbl_entry*)(param_1[1]))[6].fn)((int)((vtbl_entry*)(param_1[1]))[6].adj + (int)param_1,param_2);
+  self->source = source;
+  (((vtbl_entry*)(self->vtable))[6].fn)((int)((vtbl_entry*)(self->vtable))[6].adj + (int)(uintptr_t)self, source);
   return;
 }
 
@@ -119,10 +119,10 @@ void exif_tag_filler_base_set_source(uint32_t *param_1,void *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_tag_filler_base_get_source(uint32_t *param_1)
+void *exif_tag_filler_base_get_source(ExifTagFillerBase *self)
 
 {
-  return *param_1;
+  return self->source;
 }
 
 /* @k10d exif_tag_filler_base_has_source @ 0x104a29d0
@@ -132,8 +132,8 @@ uint32_t exif_tag_filler_base_get_source(uint32_t *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool exif_tag_filler_base_has_source(int *param_1)
+bool exif_tag_filler_base_has_source(ExifTagFillerBase *self)
 
 {
-  return *param_1 != 0;
+  return self->source != (void *)0x0;
 }

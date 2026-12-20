@@ -21,7 +21,7 @@ PefExifIfdTagFiller *pef_exif_ifd_tag_filler_new(PefExifIfdTagFiller *self)
 {
   if ((self != (PefExifIfdTagFiller *)0x0) ||
      (self = (PefExifIfdTagFiller *)heap_alloc((void *)sizeof(PefExifIfdTagFiller)), self != (PefExifIfdTagFiller *)0x0)) {
-    exif_ifd_tag_filler_base_new((cls_105b6174 *)self);
+    exif_ifd_tag_filler_base_new((ExifIfdTagFillerBase *)(uintptr_t)((cls_105b6174 *)self));
     self->vtable = 0x105b5cbc/*ROM*/;
   }
   return self;
@@ -41,7 +41,7 @@ void pef_exif_ifd_tag_filler_delete(PefExifIfdTagFiller *self, uint flags)
 {
   if (self != (PefExifIfdTagFiller *)0x0) {
     self->vtable = 0x105b5cbc/*ROM*/;
-    exif_ifd_tag_filler_base_delete((cls_105b6174 *)self,0);
+    exif_ifd_tag_filler_base_delete((ExifIfdTagFillerBase *)(uintptr_t)((cls_105b6174 *)self),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -61,7 +61,7 @@ uint32_t pef_exif_ifd_tag_filler_prepare(PefExifIfdTagFiller *self)
   
   (((vtbl_entry*)(self->vtable))[7].fn)
             ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[7].adj);
-  iVar1 = exif_ifd_tag_filler_base_bind_photo((cls_105b6174 *)self);
+  iVar1 = exif_ifd_tag_filler_base_bind_photo((ExifIfdTagFillerBase *)(uintptr_t)((cls_105b6174 *)self));
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -117,7 +117,7 @@ uint32_t pef_exif_ifd_tag_filler_on_tag(PefExifIfdTagFiller *self, short *param_
   uint32_t uVar2;
   
   uVar2 = 1;
-  iVar1 = exif_ifd_tag_filler_base_on_exif_tag((uint32_t)self,(ushort *)(uint32_t)param_2);
+  iVar1 = exif_ifd_tag_filler_base_on_exif_tag((ExifIfdTagFillerBase *)(uintptr_t)((uint32_t)self),(ushort *)(uint32_t)param_2);
   if (iVar1 == 0) {
     if (*param_2 == -0x5cfe) {
       pef_exif_ifd_tag_filler_set_cfa_pattern(self, param_2);

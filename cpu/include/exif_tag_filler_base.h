@@ -6,15 +6,25 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include <stddef.h>
+#include <stdint.h>
 
-void exif_tag_filler_base_new(cls_105b6320 *param_1);
-void exif_tag_filler_base_delete(int param_1,uint param_2);
+typedef struct ExifTagFillerBase {
+  void *source;    /* +0x00: image descriptor / ExifImageSlotTable * */
+  uint32_t vtable; /* +0x04: 0x105b6320 */
+} ExifTagFillerBase;
+
+_Static_assert(sizeof(ExifTagFillerBase) == 0x08, "ExifTagFillerBase size");
+_Static_assert(offsetof(ExifTagFillerBase, vtable) == 0x04, "vtable offset");
+
+void exif_tag_filler_base_new(ExifTagFillerBase *self);
+void exif_tag_filler_base_delete(ExifTagFillerBase *self, uint flags);
 uint32_t exif_tag_filler_base_init(void);
 uint32_t exif_tag_filler_base_prepare(void);
 uint32_t exif_tag_filler_base_reset(uint32_t param_1);
 uint32_t exif_tag_filler_base_bind(void);
-void exif_tag_filler_base_set_source(uint32_t *param_1,void *param_2);
-uint32_t exif_tag_filler_base_get_source(uint32_t *param_1);
-bool exif_tag_filler_base_has_source(int *param_1);
+void exif_tag_filler_base_set_source(ExifTagFillerBase *self, void *source);
+void *exif_tag_filler_base_get_source(ExifTagFillerBase *self);
+bool exif_tag_filler_base_has_source(ExifTagFillerBase *self);
 
 #endif /* EXIF_TAG_FILLER_BASE_H */

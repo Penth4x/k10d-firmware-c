@@ -153,9 +153,9 @@ void pef_raw_exif_builder_emit_tiff(PefRawExifBuilder *self, int *param_2, void 
   
   pef_raw_exif_builder_set_image_offsets(self,param_3);
   puVar3 = &self->ifd0_filler_base;
-  exif_tag_filler_base_set_source(puVar3,param_3);
-  exif_tag_filler_base_set_source(&self->exif_filler_base,param_3);
-  exif_tag_filler_base_set_source(self->mn_filler,param_3);
+  exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(puVar3),param_3);
+  exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(&self->exif_filler_base),param_3);
+  exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(self->mn_filler),param_3);
   iVar1 = write_two_byte_status_to_object((int)self,param_2);
   if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)self->ifd0_tbl,param_2,(int)puVar3), bVar2))
       && (bVar2 = dispatch_event_to_subscribers((int)self->exif_ifd_tbl,param_2,(int)&self->exif_filler_base), bVar2)
@@ -735,15 +735,15 @@ void pef_raw_exif_builder_set_image_offsets(PefRawExifBuilder *self, void *param
   int iVar3;
   int iVar4;
   
-  iVar1 = exif_image_slot_table_get_slot(param_2,0);
+  iVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),0);
   *(int *)(iVar1 + 0x30) = (int)self->total_size;
-  iVar2 = exif_image_slot_table_get_slot(param_2,1);
+  iVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),1);
   iVar4 = *(int *)((char *)self->makernote_tag + 8);
   iVar3 = sum_two_helper_results((cls_105b6aa0 *)&self->mn_hdr_base);
   *(int *)(iVar2 + 0x30) = iVar4 + iVar3;
-  iVar2 = exif_image_slot_table_get_slot(param_2,3);
+  iVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),3);
   *(uint *)(iVar2 + 0x30) = (int)self->total_size + (*(int *)(iVar1 + 0x18) + 3U & 0xfffffffc);
-  iVar1 = exif_image_slot_table_get_slot(param_2,2);
+  iVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),2);
   *(uint *)(iVar1 + 0x30) = *(int *)(iVar2 + 0x30) + (*(int *)(iVar2 + 0x18) + 3U & 0xfffffffc);
   return;
 }

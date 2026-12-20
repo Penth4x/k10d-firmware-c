@@ -19,29 +19,29 @@
  * summary:
  *   VERIFIED: heap_alloc(0x30) when NULL; stores vtable 0x105b6174; returns param_1
  * @end */
-int exif_ifd_tag_filler_base_new(cls_105b6174 *param_1)
+ExifIfdTagFillerBase *exif_ifd_tag_filler_base_new(ExifIfdTagFillerBase *self)
 
 {
   uint32_t uVar1;
   
-  if ((param_1 != (cls_105b6174 *)0x0) ||
-     (param_1 = (cls_105b6174 *)heap_alloc((void *)0x30), param_1 != (cls_105b6174 *)0x0)) {
-    exif_tag_filler_base_new((cls_105b6320 *)param_1);
-    param_1->field_0x4 = 0x105b6174/*ROM*/;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    param_1->field_0x10 = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x18 = 0;
-    param_1->field_0x1c = 0;
-    param_1->field_0x20 = 0;
-    param_1->field_0x24 = 0;
-    param_1->field_0x28 = 0;
-    param_1->field_0x2c = 0;
+  if ((self != (ExifIfdTagFillerBase *)0x0) ||
+     (self = (ExifIfdTagFillerBase *)heap_alloc((void *)sizeof(ExifIfdTagFillerBase)), self != (ExifIfdTagFillerBase *)0x0)) {
+    exif_tag_filler_base_new(&self->base);
+    self->base.vtable = 0x105b6174/*ROM*/;
+    self->capture_meta = 0;
+    self->hdr_info = 0;
+    self->ae_info = 0;
+    self->time_info = 0;
+    self->lens_info = 0;
+    self->flash_info = 0;
+    self->custom_info = 0;
+    self->color_info = 0;
+    self->mode_info = (void *)0x0;
+    self->helper_singleton = 0;
     uVar1 = get_or_init_heap_block();
-    param_1->field_0x2c = uVar1;
+    self->helper_singleton = uVar1;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d exif_ifd_tag_filler_base_delete @ 0x104a1960
@@ -53,14 +53,14 @@ int exif_ifd_tag_filler_base_new(cls_105b6174 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6174 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_ifd_tag_filler_base_delete(cls_105b6174 *param_1,uint param_2)
+void exif_ifd_tag_filler_base_delete(ExifIfdTagFillerBase *self, uint flags)
 
 {
-  if (param_1 != (cls_105b6174 *)0x0) {
-    param_1->field_0x4 = 0x105b6174/*ROM*/;
-    exif_tag_filler_base_delete((int)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ExifIfdTagFillerBase *)0x0) {
+    self->base.vtable = 0x105b6174/*ROM*/;
+    exif_tag_filler_base_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -96,19 +96,19 @@ uint32_t exif_ifd_tag_filler_base_noop(uint32_t param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t exif_ifd_tag_filler_base_fill_tag(cls_105b6174 *param_1,uint32_t param_2,int param_3)
+uint32_t exif_ifd_tag_filler_base_fill_tag(ExifIfdTagFillerBase *self, uint32_t param_2, int param_3)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
   if (param_3 == 1) {
-    uVar1 = (((vtbl_entry*)(param_1->field_0x4))[9].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[9].adj,param_2,param_3);
+    uVar1 = (((vtbl_entry*)(self->base.vtable))[9].fn)
+                      ((int)&self->base.source + (int)((vtbl_entry*)(self->base.vtable))[9].adj,param_2,param_3);
   }
   else if (param_3 == 2) {
-    uVar1 = (((vtbl_entry*)(param_1->field_0x4))[10].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[10].adj,param_2,param_3);
+    uVar1 = (((vtbl_entry*)(self->base.vtable))[10].fn)
+                      ((int)&self->base.source + (int)((vtbl_entry*)(self->base.vtable))[10].adj,param_2,param_3);
   }
   return uVar1;
 }
@@ -126,19 +126,19 @@ uint32_t exif_ifd_tag_filler_base_fill_tag(cls_105b6174 *param_1,uint32_t param_
  *   returns its result. The specific roles of the callees are unknown, so the behavior is
  *   described mechanically as a conditional dispatch based on a status check.
  * @end */
-uint32_t exif_ifd_tag_filler_base_bind_photo(cls_105b6174 *param_1)
+uint32_t exif_ifd_tag_filler_base_bind_photo(ExifIfdTagFillerBase *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  exif_ifd_tag_filler_base_clear_ptrs(param_1);
-  iVar1 = exif_tag_filler_base_has_source((int *)(param_1));
+  exif_ifd_tag_filler_base_clear_ptrs(self);
+  iVar1 = exif_tag_filler_base_has_source(&self->base);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = exif_ifd_tag_filler_base_cache_ptrs(param_1);
+    uVar2 = exif_ifd_tag_filler_base_cache_ptrs(self);
   }
   return uVar2;
 }
@@ -154,18 +154,18 @@ uint32_t exif_ifd_tag_filler_base_bind_photo(cls_105b6174 *param_1)
  *   param_1. It does not touch the first 8 bytes of the structure. No other side effects or
  *   callees are present.
  * @end */
-void exif_ifd_tag_filler_base_clear_ptrs(cls_105b6174 *param_1)
+void exif_ifd_tag_filler_base_clear_ptrs(ExifIfdTagFillerBase *self)
 
 {
-  param_1->field_0x8 = 0;
-  param_1->field_0xc = 0;
-  param_1->field_0x10 = 0;
-  param_1->field_0x14 = 0;
-  param_1->field_0x18 = 0;
-  param_1->field_0x1c = 0;
-  param_1->field_0x20 = 0;
-  param_1->field_0x24 = 0;
-  param_1->field_0x28 = 0;
+  self->capture_meta = 0;
+  self->hdr_info = 0;
+  self->ae_info = 0;
+  self->time_info = 0;
+  self->lens_info = 0;
+  self->flash_info = 0;
+  self->custom_info = 0;
+  self->color_info = 0;
+  self->mode_info = (void *)0x0;
   return;
 }
 
@@ -181,21 +181,21 @@ void exif_ifd_tag_filler_base_clear_ptrs(cls_105b6174 *param_1)
  *   by adding fixed hexadecimal offsets (0x30, 0x1c, 0x7c, 0xfc, 0x4bc, 0x164, 0x4a8) to
  *   the value stored in field 2. It returns 1. No callees are invoked.
  * @end */
-uint32_t exif_ifd_tag_filler_base_cache_ptrs(cls_105b6174 *param_1)
+uint32_t exif_ifd_tag_filler_base_cache_ptrs(ExifIfdTagFillerBase *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = *(uint32_t *)(param_1->field_0x0 + 4);
-  param_1->field_0x8 = uVar1;
-  param_1->field_0xc = uVar1;
-  param_1->field_0x10 = param_1->field_0x8 + 0x30;
-  param_1->field_0x14 = param_1->field_0x8 + 0x1c;
-  param_1->field_0x18 = param_1->field_0x8 + 0x7c;
-  param_1->field_0x1c = param_1->field_0x8 + 0xfc;
-  param_1->field_0x20 = param_1->field_0x8 + 0x4bc;
-  param_1->field_0x24 = param_1->field_0x8 + 0x164;
-  param_1->field_0x28 = param_1->field_0x8 + 0x4a8;
+  uVar1 = *(uint32_t *)((char *)self->base.source + 4);
+  self->capture_meta = uVar1;
+  self->hdr_info = uVar1;
+  self->ae_info = self->capture_meta + 0x30;
+  self->time_info = self->capture_meta + 0x1c;
+  self->lens_info = self->capture_meta + 0x7c;
+  self->flash_info = self->capture_meta + 0xfc;
+  self->custom_info = self->capture_meta + 0x4bc;
+  self->color_info = self->capture_meta + 0x164;
+  self->mode_info = (void *)(uintptr_t)(self->capture_meta + 0x4a8);
   return 1;
 }
 
@@ -214,69 +214,69 @@ uint32_t exif_ifd_tag_filler_base_cache_ptrs(cls_105b6174 *param_1)
 /* WARNING: Instruction at (ram,0x104a1aac) overlaps instruction at (ram,0x104a1aaa)
     */
 
-uint32_t exif_ifd_tag_filler_base_on_exif_tag(uint32_t param_1,ushort *param_2)
+uint32_t exif_ifd_tag_filler_base_on_exif_tag(ExifIfdTagFillerBase *self,ushort *param_2)
 
 {
   ushort uVar1;
   
   uVar1 = *param_2;
   if (uVar1 == 0xa001) {
-    exif_ifd_fill_color_space((uint32_t)param_1, (uint32_t)param_2);
+    exif_ifd_fill_color_space(self, (uint32_t)param_2);
     return 1;
   }
   if (uVar1 < 0xa002) {
     if (uVar1 == 0x9004) {
-      exif_ifd_fill_datetime_digitized((uint32_t)param_1, (uint32_t)param_2);
+      exif_ifd_fill_datetime_digitized(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 < 0x9005) {
       if (uVar1 == 0x8822) {
-        exif_ifd_fill_exposure_program((uint32_t)param_1, (uint32_t)param_2);
+        exif_ifd_fill_exposure_program(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0x8823) {
         if (uVar1 == 0x829a) {
-          exif_ifd_fill_exposure_time((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_exposure_time(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x829d) {
-          exif_ifd_fill_fnumber((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_fnumber(self, (uint32_t)param_2);
           return 1;
         }
       }
       else {
         if (uVar1 == 0x8827) {
-          exif_ifd_fill_iso_speed((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_iso_speed(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x9000) {
-          exif_ifd_fill_exif_version((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_exif_version(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x9003) {
-          exif_ifd_fill_datetime_orig((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_datetime_orig(self, (uint32_t)param_2);
           return 1;
         }
       }
     }
     else {
       if (uVar1 == 0x9209) {
-        exif_ifd_fill_flash((uint32_t)param_1, (uint32_t)param_2);
+        exif_ifd_fill_flash(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0x920a) {
         if (uVar1 == 0x9204) {
-          exif_ifd_fill_exposure_bias((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_exposure_bias(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x9207) {
-          exif_ifd_fill_metering_mode((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_metering_mode(self, (uint32_t)param_2);
           return 1;
         }
       }
       else {
         if (uVar1 == 0x920a) {
-          exif_ifd_fill_focal_length((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_focal_length(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x927c) {
@@ -284,7 +284,7 @@ uint32_t exif_ifd_tag_filler_base_on_exif_tag(uint32_t param_1,ushort *param_2)
           return 1;
         }
         if (uVar1 == 0xa000) {
-          exif_ifd_fill_flashpix_version((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_flashpix_version(self, (uint32_t)param_2);
           return 1;
         }
       }
@@ -292,65 +292,65 @@ uint32_t exif_ifd_tag_filler_base_on_exif_tag(uint32_t param_1,ushort *param_2)
   }
   else {
     if (uVar1 == 0xa405) {
-      exif_ifd_fill_focal_len_35mm((uint32_t)param_1, (uint32_t)param_2);
+      exif_ifd_fill_focal_len_35mm(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 < 0xa406) {
       if (uVar1 == 0xa301) {
-        exif_ifd_fill_scene_type((uint32_t)param_1, (uint32_t)param_2);
+        exif_ifd_fill_scene_type(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0xa302) {
         if (uVar1 == 0xa217) {
-          exif_ifd_fill_sensing_method((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_sensing_method(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xa300) {
-          exif_ifd_fill_file_source((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_file_source(self, (uint32_t)param_2);
           return 1;
         }
       }
       else {
         if (uVar1 == 0xa401) {
-          exif_ifd_fill_custom_rendered((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_custom_rendered(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xa402) {
-          exif_ifd_fill_exposure_mode((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_exposure_mode(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xa403) {
-          exif_ifd_fill_white_balance((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_white_balance(self, (uint32_t)param_2);
           return 1;
         }
       }
     }
     else {
       if (uVar1 == 0xa409) {
-        exif_ifd_fill_saturation((uint32_t)param_1, (uint32_t)param_2);
+        exif_ifd_fill_saturation(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0xa40a) {
         if (uVar1 == 0xa406) {
-          exif_ifd_fill_scene_capture_type((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_scene_capture_type(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xa408) {
-          exif_ifd_fill_contrast((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_contrast(self, (uint32_t)param_2);
           return 1;
         }
       }
       else {
         if (uVar1 == 0xa40a) {
-          exif_ifd_fill_sharpness((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_sharpness(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xa40c) {
-          exif_ifd_fill_subject_dist_range((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_subject_dist_range(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xa500) {
-          exif_ifd_fill_gamma((uint32_t)param_1, (uint32_t)param_2);
+          exif_ifd_fill_gamma(self, (uint32_t)param_2);
           return 1;
         }
       }
@@ -371,17 +371,17 @@ uint32_t exif_ifd_tag_filler_base_on_exif_tag(uint32_t param_1,ushort *param_2)
  *   both matching cases it returns 1, and returns 0 for any other value. param_1 is unused
  *   in the visible logic.
  * @end */
-uint32_t exif_ifd_tag_filler_base_on_interop_tag(uint32_t param_1,short *param_2)
+uint32_t exif_ifd_tag_filler_base_on_interop_tag(ExifIfdTagFillerBase *self,short *param_2)
 
 {
   uint32_t uVar1;
   
   if (*param_2 == 1) {
-    exif_ifd_fill_interop_index((uint32_t)param_1, (uint32_t)param_2);
+    exif_ifd_fill_interop_index(self, (uint32_t)param_2);
     uVar1 = 1;
   }
   else if (*param_2 == 2) {
-    exif_ifd_fill_interop_version((uint32_t)param_1, (uint32_t)param_2);
+    exif_ifd_fill_interop_version(self, (uint32_t)param_2);
     uVar1 = 1;
   }
   else {
@@ -404,7 +404,7 @@ uint32_t exif_ifd_tag_filler_base_on_interop_tag(uint32_t param_1,short *param_2
  *   validate_and_lookup_pair. Finally, it writes the two resulting bytes to param_2 using
  *   write_to_dynamic_array.
  * @end */
-void exif_ifd_fill_exposure_time(int param_1,int param_2)
+void exif_ifd_fill_exposure_time(ExifIfdTagFillerBase *self,int param_2)
 
 {
   int iVar1;
@@ -420,9 +420,9 @@ void exif_ifd_fill_exposure_time(int param_1,int param_2)
     ushort auStack_c[2];
   } frame_;
   piVar6 = (int *)frame_.auStack_30;
-  iVar1 = exif_ifd_get_capture_mode((uint32_t)param_1);
+  iVar1 = exif_ifd_get_capture_mode(self);
   if ((iVar1 == 9) || (iVar1 == 0xc)) {
-    uVar3 = (*(int *)(*(int *)(param_1 + 8) + 0x508) + 5U) / 10;
+    uVar3 = (*(int *)((int)self->capture_meta + 0x508) + 5U) / 10;
     uVar4 = 100;
   }
   else if ((iVar1 == 0x10) || (iVar1 == 0x11)) {
@@ -432,15 +432,15 @@ void exif_ifd_fill_exposure_time(int param_1,int param_2)
   else {
     frame_.auStack_c[0] = 0;
     frame_.auStack_c[1] = 0;
-    uVar2 = *(uint32_t *)(param_1 + 0x2c);
-    iVar1 = **(int **)(param_1 + 0x14);
+    uVar2 = self->helper_singleton;
+    iVar1 = (*(int *)(uintptr_t)self->time_info);
     uVar3 = (((vtbl_entry*)(iVar1))[2].fn)
-                      ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[2].adj,0);
-    uVar4 = exif_ifd_is_green_mode(param_1);
-    iVar1 = **(int **)(param_1 + 0x14);
+                      ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar1))[2].adj,0);
+    uVar4 = exif_ifd_is_green_mode(self);
+    iVar1 = (*(int *)(uintptr_t)self->time_info);
     uVar5 = (((vtbl_entry*)(iVar1))[2].fn)
-                      ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[2].adj,5);
-    iVar1 = *(int *)(param_1 + 0x18);
+                      ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar1))[2].adj,5);
+    iVar1 = (int)self->lens_info;
     *piVar6 = (int)&frame_.auStack_c[0];
     piVar6[1] = (int)&frame_.auStack_c[1];
     piVar6[2] = iVar1;
@@ -467,7 +467,7 @@ void exif_ifd_fill_exposure_time(int param_1,int param_2)
  *   dispatch_rtos_call_with_conditional_args. The result is then sent to param_2 via two
  *   calls to write_to_dynamic_array (indices 0 and 1).
  * @end */
-void exif_ifd_fill_fnumber(int param_1,int param_2)
+void exif_ifd_fill_fnumber(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint uVar1;
@@ -487,29 +487,29 @@ void exif_ifd_fill_fnumber(int param_1,int param_2)
   puVar11 = (uint8_t *)auStack_48;
   
   puVar11_h = (uint16_t *)auStack_48;
-  uVar8 = *(uint32_t *)(param_1 + 0x2c);
-  iVar9 = **(int **)(param_1 + 0x14);
+  uVar8 = self->helper_singleton;
+  iVar9 = (*(int *)(uintptr_t)self->time_info);
   uVar1 = (((vtbl_entry*)(iVar9))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar9))[2].adj,1);
-  uVar2 = exif_ifd_is_green_mode(param_1);
-  iVar9 = **(int **)(param_1 + 0x14);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar9))[2].adj,1);
+  uVar2 = exif_ifd_is_green_mode(self);
+  iVar9 = (*(int *)(uintptr_t)self->time_info);
   iVar9 = (((vtbl_entry*)(iVar9))[3].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar9))[3].adj,0x10);
-  iVar10 = **(int **)(param_1 + 0x14);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar9))[3].adj,0x10);
+  iVar10 = (*(int *)(uintptr_t)self->time_info);
   uVar4 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar10))[2].adj,0x12);
-  iVar10 = **(int **)(param_1 + 0x10);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar10))[2].adj,0x12);
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar5 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,0x29);
-  iVar10 = **(int **)(param_1 + 0x10);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,0x29);
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar6 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
-  iVar10 = **(int **)(param_1 + 0x10);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar3 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,8);
-  iVar10 = **(int **)(param_1 + 0x14);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,8);
+  iVar10 = (*(int *)(uintptr_t)self->time_info);
   uVar7 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar10))[2].adj,0x13);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar10))[2].adj,0x13);
   puVar11[3] = uVar4;
   puVar11[7] = uVar5;
   puVar11[0xb] = uVar6;
@@ -526,7 +526,7 @@ void exif_ifd_fill_fnumber(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_fill_exposure_program(int param_1,int param_2)
+void exif_ifd_fill_exposure_program(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -534,14 +534,14 @@ void exif_ifd_fill_exposure_program(int param_1,int param_2)
   int iVar3;
   
   uVar2 = 0;
-  uVar1 = exif_ifd_get_capture_mode((uint32_t)param_1);
+  uVar1 = exif_ifd_get_capture_mode(self);
   switch(uVar1) {
   case 0:
   case 1:
   case 2:
-    iVar3 = **(int **)(param_1 + 0x14);
+    iVar3 = (*(int *)(uintptr_t)self->time_info);
     uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                      ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
+                      ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
     switch(uVar1) {
     case 0:
     case 4:
@@ -625,7 +625,7 @@ switchD_104a1faa_caseD_3:
  *   lookup_two_byte_table_entry_1045a6c0, and the result is passed to
  *   write_word_to_dynamic_array along with param_2 and 0.
  * @end */
-void exif_ifd_fill_iso_speed(int param_1,int param_2)
+void exif_ifd_fill_iso_speed(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -639,15 +639,15 @@ void exif_ifd_fill_iso_speed(int param_1,int param_2)
   uint8_t auStack_28 [4];
   
   puVar8 = auStack_28;
-  uVar1 = *(uint32_t *)(param_1 + 0x2c);
-  iVar6 = **(int **)(param_1 + 0x14);
+  uVar1 = self->helper_singleton;
+  iVar6 = (*(int *)(uintptr_t)self->time_info);
   uVar2 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj,2);
-  iVar6 = exif_ifd_get_scene_mode(param_1);
-  bVar4 = settings_getter(*(int *)(param_1 + 0x24),0xb2);
-  iVar7 = **(int **)(param_1 + 0xc);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar6))[2].adj,2);
+  iVar6 = exif_ifd_get_scene_mode(self);
+  bVar4 = settings_getter((int)self->color_info,0xb2);
+  iVar7 = (*(int *)(uintptr_t)self->hdr_info);
   uVar5 = (((vtbl_entry*)(iVar7))[2].fn)
-                    ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar7))[2].adj,0);
+                    ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar7))[2].adj,0);
   puVar8[3] = uVar5;
   uVar3 = lookup_two_byte_table_entry_1045a6c0(uVar1,uVar2 & 0xff,iVar6,(uint)bVar4,puVar8[3]);
   write_word_to_dynamic_array(param_2,0,uVar3);
@@ -666,7 +666,7 @@ void exif_ifd_fill_iso_speed(int param_1,int param_2)
  *   immediately. The specific role of the helper and the data at the fixed address are
  *   unknown.
  * @end */
-void exif_ifd_fill_exif_version(uint32_t param_1,int param_2)
+void exif_ifd_fill_exif_version(ExifIfdTagFillerBase *self,int param_2)
 
 {
   copy_bytes_to_struct_field(param_2,(void *)0x105b5aac/*ROM*/,4);
@@ -684,14 +684,14 @@ void exif_ifd_fill_exif_version(uint32_t param_1,int param_2)
  *   copy_bytes_to_struct_field to process that buffer with param_2 and length 0x14. The
  *   specific subsystem is unclear without callee details.
  * @end */
-void exif_ifd_fill_datetime_orig(int param_1,int param_2)
+void exif_ifd_fill_datetime_orig(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t uVar1;
   char acStack_1c [20];
   
   uVar1 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
-  exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),*(void **)(param_1 + 0x28),acStack_1c);
+  exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),self->mode_info,acStack_1c);
   copy_bytes_to_struct_field(param_2,acStack_1c,0x14);
   return;
 }
@@ -707,14 +707,14 @@ void exif_ifd_fill_datetime_orig(int param_1,int param_2)
  *   passes param_2, the local buffer, and the constant 0x14 to copy_bytes_to_struct_field.
  *   The specific roles of the callees and the data being manipulated are unknown.
  * @end */
-void exif_ifd_fill_datetime_digitized(int param_1,int param_2)
+void exif_ifd_fill_datetime_digitized(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t uVar1;
   char acStack_1c [20];
   
   uVar1 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
-  exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),*(void **)(param_1 + 0x28),acStack_1c);
+  exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),self->mode_info,acStack_1c);
   copy_bytes_to_struct_field(param_2,acStack_1c,0x14);
   return;
 }
@@ -731,12 +731,12 @@ void exif_ifd_fill_datetime_digitized(int param_1,int param_2)
  *   argument, the index (0 then 1) as the second, and the retrieved values as the third.
  *   This pattern suggests setting two fields in a structure or array pointed to by param_2.
  * @end */
-void exif_ifd_fill_exposure_bias(uint32_t param_1,int param_2)
+void exif_ifd_fill_exposure_bias(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t auStack_10[2];
   
-  exif_ifd_calc_sv_apex(param_1,&auStack_10[0]);
+  exif_ifd_calc_sv_apex(self,&auStack_10[0]);
   write_to_dynamic_array(param_2,0,auStack_10[0]);
   write_to_dynamic_array(param_2,1,auStack_10[1]);
   return;
@@ -755,27 +755,27 @@ void exif_ifd_fill_exposure_bias(uint32_t param_1,int param_2)
  *   param_2 and 0. The specific meaning of the flags and the target of
  *   write_word_to_dynamic_array are not determinable from the provided context.
  * @end */
-void exif_ifd_fill_flash(int param_1,int param_2)
+void exif_ifd_fill_flash(ExifIfdTagFillerBase *self,int param_2)
 
 {
   ushort uVar1;
   int iVar2;
   
   uVar1 = 0;
-  iVar2 = **(int **)(param_1 + 0x18);
+  iVar2 = (*(int *)(uintptr_t)self->lens_info);
   iVar2 = (((vtbl_entry*)(iVar2))[3].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar2))[3].adj,4);
+                    ((int)((int *)(uintptr_t)self->lens_info) + (int)((vtbl_entry*)(iVar2))[3].adj,4);
   if ((iVar2 == 0) &&
-     (iVar2 = **(int **)(param_1 + 0x18),
+     (iVar2 = (*(int *)(uintptr_t)self->lens_info),
      iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                       ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar2))[2].adj,10),
+                       ((int)((int *)(uintptr_t)self->lens_info) + (int)((vtbl_entry*)(iVar2))[2].adj,10),
      iVar2 == 0)) {
     uVar1 = 0x10;
   }
   else {
-    iVar2 = **(int **)(param_1 + 0x18);
+    iVar2 = (*(int *)(uintptr_t)self->lens_info);
     iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                      ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar2))[2].adj,6);
+                      ((int)((int *)(uintptr_t)self->lens_info) + (int)((vtbl_entry*)(iVar2))[2].adj,6);
     switch(iVar2) {
     case 0:
     case 1:
@@ -799,9 +799,9 @@ void exif_ifd_fill_flash(int param_1,int param_2)
     if (((iVar2 == 1) || (iVar2 == 3)) || (iVar2 == 9)) {
       uVar1 = uVar1 | 0x40;
     }
-    iVar2 = **(int **)(param_1 + 0x18);
+    iVar2 = (*(int *)(uintptr_t)self->lens_info);
     iVar2 = (((vtbl_entry*)(iVar2))[3].fn)
-                      ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar2))[3].adj,3);
+                      ((int)((int *)(uintptr_t)self->lens_info) + (int)((vtbl_entry*)(iVar2))[3].adj,3);
     if (iVar2 != 0) {
       uVar1 = uVar1 | 1;
     }
@@ -814,7 +814,7 @@ void exif_ifd_fill_flash(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_fill_metering_mode(int param_1,int param_2)
+void exif_ifd_fill_metering_mode(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -822,9 +822,9 @@ void exif_ifd_fill_metering_mode(int param_1,int param_2)
   int iVar3;
   
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x14);
+  iVar3 = (*(int *)(uintptr_t)self->time_info);
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,0x15);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar3))[2].adj,0x15);
   switch(uVar1) {
   case 0:
     uVar2 = 5;
@@ -863,12 +863,12 @@ void exif_ifd_fill_metering_mode(int param_1,int param_2)
  *   index (0 and 1) along with the computed values. The specific roles of the callees and
  *   the data are unknown, so the function acts as a generic two-element writer.
  * @end */
-void exif_ifd_fill_focal_length(uint32_t param_1,int param_2)
+void exif_ifd_fill_focal_length(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t auStack_10[2];
   
-  exif_ifd_calc_ev_bias_rational(param_1,&auStack_10[0]);
+  exif_ifd_calc_ev_bias_rational(self,&auStack_10[0]);
   write_to_dynamic_array(param_2,0,auStack_10[0]);
   write_to_dynamic_array(param_2,1,auStack_10[1]);
   return;
@@ -900,7 +900,7 @@ uint32_t exif_ifd_fill_makernote_noop(uint32_t param_1)
  *   The callee's specific behavior is unknown, but the pattern suggests a memory write or
  *   configuration operation.
  * @end */
-void exif_ifd_fill_flashpix_version(uint32_t param_1,int param_2)
+void exif_ifd_fill_flashpix_version(ExifIfdTagFillerBase *self,int param_2)
 
 {
   copy_bytes_to_struct_field(param_2,(void *)0x105b5ab8/*ROM*/,4);
@@ -918,13 +918,13 @@ void exif_ifd_fill_flashpix_version(uint32_t param_1,int param_2)
  *   write_word_to_dynamic_array. No camera-specific subsystem is evident from the code or
  *   callees.
  * @end */
-void exif_ifd_fill_color_space(int param_1,int param_2)
+void exif_ifd_fill_color_space(ExifIfdTagFillerBase *self,int param_2)
 
 {
   bool bVar1;
   uint16_t uVar2;
   
-  bVar1 = exif_ifd_is_adobe_rgb(param_1);
+  bVar1 = exif_ifd_is_adobe_rgb(self);
   uVar2 = 1;
   if (!bVar1) {
     uVar2 = 0xffff;
@@ -944,7 +944,7 @@ void exif_ifd_fill_color_space(int param_1,int param_2)
  *   local computation or memory access. The role of the callee is unknown, so the specific
  *   subsystem cannot be determined.
  * @end */
-void exif_ifd_fill_sensing_method(uint32_t param_1,int param_2)
+void exif_ifd_fill_sensing_method(ExifIfdTagFillerBase *self,int param_2)
 
 {
   write_word_to_dynamic_array(param_2,0,2);
@@ -962,7 +962,7 @@ void exif_ifd_fill_sensing_method(uint32_t param_1,int param_2)
  *   third argument. It does not use param_1. The specific role of the helper and the data
  *   at the fixed address are unknown.
  * @end */
-void exif_ifd_fill_file_source(uint32_t param_1,int param_2)
+void exif_ifd_fill_file_source(ExifIfdTagFillerBase *self,int param_2)
 
 {
   copy_bytes_to_struct_field(param_2,(void *)0x105b5abc/*ROM*/,1);
@@ -979,7 +979,7 @@ void exif_ifd_fill_file_source(uint32_t param_1,int param_2)
  *   fixed pointer 0x105b5abd and the integer 1. It performs no other operations and returns
  *   immediately. The role of the callee and the fixed string is unknown.
  * @end */
-void exif_ifd_fill_scene_type(uint32_t param_1,int param_2)
+void exif_ifd_fill_scene_type(ExifIfdTagFillerBase *self,int param_2)
 
 {
   copy_bytes_to_struct_field(param_2,(void *)0x105b5abd/*ROM*/,1);
@@ -997,7 +997,7 @@ void exif_ifd_fill_scene_type(uint32_t param_1,int param_2)
  *   computation or memory access. The specific role of the callee is unknown, so the
  *   wrapper's behavior is described mechanically.
  * @end */
-void exif_ifd_fill_custom_rendered(uint32_t param_1,int param_2)
+void exif_ifd_fill_custom_rendered(ExifIfdTagFillerBase *self,int param_2)
 
 {
   write_word_to_dynamic_array(param_2,0,0);
@@ -1008,7 +1008,7 @@ void exif_ifd_fill_custom_rendered(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_fill_exposure_mode(int param_1,int param_2)
+void exif_ifd_fill_exposure_mode(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1016,17 +1016,17 @@ void exif_ifd_fill_exposure_mode(int param_1,int param_2)
   int iVar3;
   int aiStack_10 [2];
   
-  iVar3 = **(int **)(param_1 + 0xc);
+  iVar3 = (*(int *)(uintptr_t)self->hdr_info);
   iVar3 = (((vtbl_entry*)(iVar3))[3].fn)
-                    ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar3))[3].adj,0xf);
+                    ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar3))[3].adj,0xf);
   if (iVar3 == 0) {
-    exif_ifd_calc_sv_apex(param_1,aiStack_10);
+    exif_ifd_calc_sv_apex(self,aiStack_10);
     if ((aiStack_10[0] == 0) &&
-       (iVar3 = **(int **)(param_1 + 0xc),
+       (iVar3 = (*(int *)(uintptr_t)self->hdr_info),
        iVar3 = (((vtbl_entry*)(iVar3))[3].fn)
-                         ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar3))[3].adj,0x10),
+                         ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar3))[3].adj,0x10),
        iVar3 == 0)) {
-      uVar1 = exif_ifd_get_capture_mode(param_1);
+      uVar1 = exif_ifd_get_capture_mode(self);
       switch(uVar1) {
       case 8:
       case 9:
@@ -1065,23 +1065,23 @@ void exif_ifd_fill_exposure_mode(int param_1,int param_2)
  *   with argument 0xd and sets the flag based on whether the result is non-zero. Finally,
  *   it calls write_word_to_dynamic_array with param_2, 0, and the computed flag.
  * @end */
-void exif_ifd_fill_white_balance(int param_1,int param_2)
+void exif_ifd_fill_white_balance(ExifIfdTagFillerBase *self,int param_2)
 
 {
   char cVar1;
   ushort uVar2;
   int iVar3;
   
-  if (((*(char *)(*(int *)(param_1 + 8) + 0x50c) == '\0') &&
-      (cVar1 = settings_getter(*(int *)(param_1 + 0x24),0xba), cVar1 == '\x01')) &&
-     (iVar3 = **(int **)(param_1 + 0x18),
+  if (((*(char *)((int)self->capture_meta + 0x50c) == '\0') &&
+      (cVar1 = settings_getter((int)self->color_info,0xba), cVar1 == '\x01')) &&
+     (iVar3 = (*(int *)(uintptr_t)self->lens_info),
      iVar3 = (((vtbl_entry*)(iVar3))[3].fn)
-                       ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[3].adj,3),
+                       ((int)((int *)(uintptr_t)self->lens_info) + (int)((vtbl_entry*)(iVar3))[3].adj,3),
      iVar3 != 0)) {
     uVar2 = 1;
   }
   else {
-    cVar1 = settings_getter(*(int *)(param_1 + 0x24),0xd);
+    cVar1 = settings_getter((int)self->color_info,0xd);
     uVar2 = (ushort)(cVar1 != '\0');
   }
   write_word_to_dynamic_array(param_2,0,uVar2);
@@ -1100,14 +1100,14 @@ void exif_ifd_fill_white_balance(int param_1,int param_2)
  *   write_word_to_dynamic_array along with param_2 and a zero argument. The specific camera
  *   subsystem is not identifiable from the available information.
  * @end */
-void exif_ifd_fill_focal_len_35mm(int param_1,int param_2)
+void exif_ifd_fill_focal_len_35mm(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint16_t uVar1;
   uint32_t auStack_10[2];
   
-  exif_ifd_calc_ev_bias_rational(param_1,(int *)&auStack_10[0]);
-  uVar1 = allocate_heap_block_and_mask_result(*(uint32_t *)(param_1 + 0x2c),
+  exif_ifd_calc_ev_bias_rational(self,(int *)&auStack_10[0]);
+  uVar1 = allocate_heap_block_and_mask_result(self->helper_singleton,
                        ((*(int *)&auStack_10[0]) + (auStack_10[1] >> 1)) / auStack_10[1] & 0xffff);
   write_word_to_dynamic_array(param_2,0,uVar1);
   return;
@@ -1117,16 +1117,16 @@ void exif_ifd_fill_focal_len_35mm(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_fill_scene_capture_type(int param_1,int param_2)
+void exif_ifd_fill_scene_capture_type(ExifIfdTagFillerBase *self,int param_2)
 
 {
   int iVar1;
   uint16_t uVar2;
   
   /* stock passes the member's VALUE: ld @(0xc,r9),r4 / ld @(0x14,r9),r4 in each call's delay slot */
-  iVar1 = cpucom_body_status_get_mode((CpucomBodyStatus *)(uintptr_t)((int *)*(int *)(param_1 + 0xc)));
+  iVar1 = cpucom_body_status_get_mode((CpucomBodyStatus *)(uintptr_t)((int *)(int)self->hdr_info));
   if (((iVar1 == 0) || (iVar1 == 1)) || (uVar2 = 0, iVar1 == 2)) {
-    iVar1 = cpucom_ae_get_aeb_xvd((CpucomAeInfo *)((int *)*(int *)(param_1 + 0x14)));
+    iVar1 = cpucom_ae_get_aeb_xvd((CpucomAeInfo *)((int *)(int)self->time_info));
     if (iVar1 == 5) {
       uVar2 = 2;
     }
@@ -1158,7 +1158,7 @@ void exif_ifd_fill_scene_capture_type(int param_1,int param_2)
  *   meaning of the flags and the target state is not determinable from the provided
  *   pseudocode and unknown callees.
  * @end */
-void exif_ifd_fill_contrast(int param_1,int param_2)
+void exif_ifd_fill_contrast(ExifIfdTagFillerBase *self,int param_2)
 
 {
   char cVar1;
@@ -1166,7 +1166,7 @@ void exif_ifd_fill_contrast(int param_1,int param_2)
   int iVar3;
   uint16_t uVar4;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x24),0x50);
+  cVar1 = settings_getter((int)self->color_info,0x50);
   uVar4 = 0;
   if (cVar1 == '\0') {
     iVar3 = 0x5a;
@@ -1174,7 +1174,7 @@ void exif_ifd_fill_contrast(int param_1,int param_2)
   else {
     iVar3 = 0x57;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x24),iVar3);
+  uVar2 = settings_getter((int)self->color_info,iVar3);
   switch(uVar2) {
   case 0:
   case 1:
@@ -1205,7 +1205,7 @@ void exif_ifd_fill_contrast(int param_1,int param_2)
  *   along with param_2. The specific camera subsystem (e.g., APEX mode) is not explicitly
  *   confirmed by the callees.
  * @end */
-void exif_ifd_fill_saturation(int param_1,int param_2)
+void exif_ifd_fill_saturation(ExifIfdTagFillerBase *self,int param_2)
 
 {
   char cVar1;
@@ -1213,7 +1213,7 @@ void exif_ifd_fill_saturation(int param_1,int param_2)
   int iVar3;
   uint16_t uVar4;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x24),0x50);
+  cVar1 = settings_getter((int)self->color_info,0x50);
   uVar4 = 0;
   if (cVar1 == '\0') {
     iVar3 = 0x58;
@@ -1221,7 +1221,7 @@ void exif_ifd_fill_saturation(int param_1,int param_2)
   else {
     iVar3 = 0x55;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x24),iVar3);
+  uVar2 = settings_getter((int)self->color_info,iVar3);
   switch(uVar2) {
   case 0:
   case 1:
@@ -1243,7 +1243,7 @@ void exif_ifd_fill_saturation(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_fill_sharpness(int param_1,int param_2)
+void exif_ifd_fill_sharpness(ExifIfdTagFillerBase *self,int param_2)
 
 {
   char cVar1;
@@ -1251,7 +1251,7 @@ void exif_ifd_fill_sharpness(int param_1,int param_2)
   int iVar3;
   uint16_t uVar4;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x24),0x50);
+  cVar1 = settings_getter((int)self->color_info,0x50);
   uVar4 = 0;
   if (cVar1 == '\0') {
     iVar3 = 0x59;
@@ -1259,7 +1259,7 @@ void exif_ifd_fill_sharpness(int param_1,int param_2)
   else {
     iVar3 = 0x56;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x24),iVar3);
+  uVar2 = settings_getter((int)self->color_info,iVar3);
   switch(uVar2) {
   case 0:
   case 1:
@@ -1289,7 +1289,7 @@ void exif_ifd_fill_sharpness(int param_1,int param_2)
  *   from param_1+0x2c. Finally, it calls write_word_to_dynamic_array with param_2, 0, and
  *   the result from the previous step (or 0 if the first query failed).
  * @end */
-void exif_ifd_fill_subject_dist_range(int param_1,int param_2)
+void exif_ifd_fill_subject_dist_range(ExifIfdTagFillerBase *self,int param_2)
 
 {
   uint8_t uVar2;
@@ -1297,14 +1297,14 @@ void exif_ifd_fill_subject_dist_range(int param_1,int param_2)
   int iVar3;
   
   uVar1 = 0;
-  iVar3 = **(int **)(param_1 + 0x10);
+  iVar3 = (*(int *)(uintptr_t)self->ae_info);
   iVar3 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[2].adj,1);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar3))[2].adj,1);
   if (iVar3 != 0) {
-    iVar3 = **(int **)(param_1 + 0x10);
+    iVar3 = (*(int *)(uintptr_t)self->ae_info);
     uVar2 = (((vtbl_entry*)(iVar3))[2].fn)
-                      ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[2].adj,0xc);
-    uVar1 = classify_heap_alloc_result(*(uint32_t *)(param_1 + 0x2c),uVar2);
+                      ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar3))[2].adj,0xc);
+    uVar1 = classify_heap_alloc_result(self->helper_singleton,uVar2);
   }
   write_word_to_dynamic_array(param_2,0,uVar1);
   return;
@@ -1323,7 +1323,7 @@ void exif_ifd_fill_subject_dist_range(int param_1,int param_2)
  *   * 2 times, suggesting each table entry might correspond to two operations or the count
  *   is in a different unit. No camera-specific subsystem is evident from the code alone.
  * @end */
-void exif_ifd_fill_gamma(int param_1,int param_2)
+void exif_ifd_fill_gamma(ExifIfdTagFillerBase *self,int param_2)
 
 {
   bool bVar1;
@@ -1331,7 +1331,7 @@ void exif_ifd_fill_gamma(int param_1,int param_2)
   int iVar3;
   int iVar4;
   
-  bVar1 = exif_ifd_is_adobe_rgb(param_1);
+  bVar1 = exif_ifd_is_adobe_rgb(self);
   if (bVar1) {
     iVar4 = 0x105b60dc/*ROM*/;
   }
@@ -1354,13 +1354,13 @@ void exif_ifd_fill_gamma(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_fill_interop_index(int param_1,int param_2)
+void exif_ifd_fill_interop_index(ExifIfdTagFillerBase *self,int param_2)
 
 {
   bool bVar1;
   void *puVar2;
   
-  bVar1 = exif_ifd_is_adobe_rgb(param_1);
+  bVar1 = exif_ifd_is_adobe_rgb(self);
   if (bVar1) {
     puVar2 = &DAT_105b5aa4/*ROM*/;
   }
@@ -1382,7 +1382,7 @@ void exif_ifd_fill_interop_index(int param_1,int param_2)
  *   role of the helper and the data at DAT_105b5aa8 is unknown, so the function is named
  *   for its mechanical action of delegating a four-byte operation.
  * @end */
-void exif_ifd_fill_interop_version(uint32_t param_1,int param_2)
+void exif_ifd_fill_interop_version(ExifIfdTagFillerBase *self,int param_2)
 
 {
   copy_bytes_to_struct_field(param_2,&DAT_105b5aa8/*ROM*/,4);
@@ -1402,7 +1402,7 @@ void exif_ifd_fill_interop_version(uint32_t param_1,int param_2)
  *   of these two return values is passed to lookup_two_byte_table_entry_1045a89c along with
  *   the other two values. The result is stored in *param_2, and param_2[1] is set to 10.
  * @end */
-void exif_ifd_calc_sv_apex(int param_1,uint32_t *param_2)
+void exif_ifd_calc_sv_apex(ExifIfdTagFillerBase *self,uint32_t *param_2)
 
 {
   uint32_t uVar1;
@@ -1411,14 +1411,14 @@ void exif_ifd_calc_sv_apex(int param_1,uint32_t *param_2)
   uint32_t uVar4;
   int iVar5;
   
-  uVar4 = *(uint32_t *)(param_1 + 0x2c);
-  uVar1 = exif_ifd_is_green_mode((uint32_t)param_1);
-  iVar5 = **(int **)(param_1 + 0x14);
+  uVar4 = self->helper_singleton;
+  uVar1 = exif_ifd_is_green_mode(self);
+  iVar5 = (*(int *)(uintptr_t)self->time_info);
   cVar2 = (((vtbl_entry*)(iVar5))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar5))[2].adj,3);
-  iVar5 = **(int **)(param_1 + 0x14);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar5))[2].adj,3);
+  iVar5 = (*(int *)(uintptr_t)self->time_info);
   cVar3 = (((vtbl_entry*)(iVar5))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar5))[2].adj,4);
+                    ((int)((int *)(uintptr_t)self->time_info) + (int)((vtbl_entry*)(iVar5))[2].adj,4);
   uVar1 = lookup_two_byte_table_entry_1045a89c(uVar4,uVar1,cVar2 + cVar3);
   *param_2 = uVar1;
   param_2[1] = 10;
@@ -1429,7 +1429,7 @@ void exif_ifd_calc_sv_apex(int param_1,uint32_t *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_calc_ev_bias_rational(int param_1,int *param_2)
+void exif_ifd_calc_ev_bias_rational(ExifIfdTagFillerBase *self,int *param_2)
 
 {
   uint32_t uVar1;
@@ -1447,37 +1447,37 @@ void exif_ifd_calc_ev_bias_rational(int param_1,int *param_2)
   
   
   puVar11_h = (uint16_t *)auStack_34;
-  uVar1 = *(uint32_t *)(param_1 + 0x2c);
-  iVar10 = **(int **)(param_1 + 0x10);
+  uVar1 = self->helper_singleton;
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar2 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,0x14);
-  iVar10 = **(int **)(param_1 + 0x10);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,0x14);
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar3 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,0x36);
-  iVar10 = **(int **)(param_1 + 0x10);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,0x36);
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar4 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
-  iVar10 = **(int **)(param_1 + 0x10);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
+  iVar10 = (*(int *)(uintptr_t)self->ae_info);
   uVar7 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,8);
+                    ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,8);
   puVar11_h[1] = uVar7;
   iVar10 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,((int16_t *)puVar11_h)[1]);
   *param_2 = iVar10;
   if (iVar10 == 0) {
-    iVar10 = **(int **)(param_1 + 0x20);
+    iVar10 = (*(int *)(uintptr_t)self->custom_info);
     iVar5 = (((vtbl_entry*)(iVar10))[3].fn)
-                      ((int)*(int **)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar10))[3].adj,7);
+                      ((int)((int *)(uintptr_t)self->custom_info) + (int)((vtbl_entry*)(iVar10))[3].adj,7);
     iVar10 = 0;
     if (iVar5 != 0) {
-      iVar10 = **(int **)(param_1 + 0x10);
+      iVar10 = (*(int *)(uintptr_t)self->ae_info);
       cVar8 = (((vtbl_entry*)(iVar10))[2].fn)
-                        ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
-      iVar10 = **(int **)(param_1 + 0xc);
+                        ((int)((int *)(uintptr_t)self->ae_info) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
+      iVar10 = (*(int *)(uintptr_t)self->hdr_info);
       iVar5 = (((vtbl_entry*)(iVar10))[3].fn)
-                        ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar10))[3].adj,5);
-      iVar10 = **(int **)(param_1 + 0x1c);
+                        ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar10))[3].adj,5);
+      iVar10 = (*(int *)(uintptr_t)self->flash_info);
       iVar6 = (((vtbl_entry*)(iVar10))[3].fn)
-                        ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar10))[3].adj,0x22);
+                        ((int)((int *)(uintptr_t)self->flash_info) + (int)((vtbl_entry*)(iVar10))[3].adj,0x22);
       iVar10 = iVar5;
       if ((((cVar8 != '\0') && (cVar8 != '\x01')) && (iVar10 = 0, cVar8 == '\x02')) &&
          ((iVar10 = 0, iVar6 == 0 || (iVar5 != 0)))) {
@@ -1485,7 +1485,7 @@ void exif_ifd_calc_ev_bias_rational(int param_1,int *param_2)
       }
     }
     if (iVar10 != 0) {
-      bVar9 = settings_getter(*(int *)(param_1 + 0x24),99);
+      bVar9 = settings_getter((int)self->color_info,99);
       *param_2 = *(int *)((uint)bVar9 * 4 + 0x105b60ec/*ROM*/) * 100;
     }
   }
@@ -1505,12 +1505,12 @@ void exif_ifd_calc_ev_bias_rational(int param_1,int *param_2)
  *   role of the flag or the object is not determinable from the provided pseudocode and
  *   unknown callee.
  * @end */
-bool exif_ifd_is_adobe_rgb(int param_1)
+bool exif_ifd_is_adobe_rgb(ExifIfdTagFillerBase *self)
 
 {
   char cVar1;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x24),0xc2);
+  cVar1 = settings_getter((int)self->color_info,0xc2);
   return cVar1 == '\0';
 }
 
@@ -1518,14 +1518,14 @@ bool exif_ifd_is_adobe_rgb(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-bool exif_ifd_is_green_mode(int param_1)
+bool exif_ifd_is_green_mode(ExifIfdTagFillerBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0xc);
+  iVar1 = (*(int *)(uintptr_t)self->hdr_info);
   iVar1 = (((vtbl_entry*)(iVar1))[3].fn)
-                    ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar1))[3].adj,3);
+                    ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar1))[3].adj,3);
   return iVar1 != 0;
 }
 
@@ -1533,15 +1533,15 @@ bool exif_ifd_is_green_mode(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint8_t exif_ifd_get_capture_mode(int param_1)
+uint8_t exif_ifd_get_capture_mode(ExifIfdTagFillerBase *self)
 
 {
   uint8_t uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0xc);
+  iVar2 = (*(int *)(uintptr_t)self->hdr_info);
   uVar1 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar2))[2].adj,0);
+                    ((int)((int *)(uintptr_t)self->hdr_info) + (int)((vtbl_entry*)(iVar2))[2].adj,0);
   return uVar1;
 }
 
@@ -1549,18 +1549,18 @@ uint8_t exif_ifd_get_capture_mode(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint8_t exif_ifd_get_scene_mode(int param_1)
+uint8_t exif_ifd_get_scene_mode(ExifIfdTagFillerBase *self)
 
 {
   int iVar1;
   uint8_t uVar2;
   
-  iVar1 = exif_ifd_get_capture_mode((uint32_t)param_1);
+  iVar1 = exif_ifd_get_capture_mode(self);
   if (((iVar1 == 0xd) || (iVar1 == 0xe)) || (iVar1 == 0xf)) {
     uVar2 = 1;
   }
   else {
-    uVar2 = settings_getter(*(int *)(param_1 + 0x24),0xb3);
+    uVar2 = settings_getter((int)self->color_info,0xb3);
   }
   return uVar2;
 }

@@ -27,7 +27,7 @@ void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
     ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d524c/*ROM*/);
     cls_105a2af8_delete(&param_1->field_0x328,2);
     cls_105a2be0_delete(&param_1->field_0x308,2);
-    exif_image_slot_table_delete(&param_1->field_0x2e4,2);
+    exif_image_slot_table_delete((ExifImageSlotTable *)(uintptr_t)(&param_1->field_0x2e4),2);
     fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)&param_1->field_0x1c4), 2);
     dcf_file_info_delete((DcfFileInfo *)&param_1->field_0x94,2);
     *puVar1 = 0;

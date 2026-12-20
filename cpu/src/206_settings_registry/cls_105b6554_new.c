@@ -19,7 +19,7 @@ int cls_105b6554_new(cls_105b6554 *param_1)
   
   if ((param_1 != (cls_105b6554 *)0x0) ||
      (param_1 = (cls_105b6554 *)heap_alloc((void *)0x70), param_1 != (cls_105b6554 *)0x0)) {
-    exif_tag_filler_base_new((cls_105b6320 *)param_1);
+    exif_tag_filler_base_new((ExifTagFillerBase *)(uintptr_t)((cls_105b6320 *)param_1));
     param_1->field_0x4 = 0x105b6554/*ROM*/;
     param_1->field_0x8 = 0;
     param_1->field_0xc = 0;

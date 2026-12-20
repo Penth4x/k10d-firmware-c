@@ -140,11 +140,11 @@ uint32_t pef_ifd0_tag_filler_bind_images(PefIfd0TagFiller *self)
 {
   uint32_t uVar1;
   
-  uVar1 = exif_image_slot_table_get_slot(self->img_desc,3);
+  uVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->img_desc),3);
   self->preview_img = uVar1;
-  uVar1 = exif_image_slot_table_get_slot(self->img_desc,0);
+  uVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->img_desc),0);
   self->thumb_img = uVar1;
-  uVar1 = exif_image_slot_table_get_slot(self->img_desc,2);
+  uVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->img_desc),2);
   self->raw_img = uVar1;
   return 1;
 }

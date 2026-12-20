@@ -25,15 +25,15 @@ void compute_four_buffer_offsets(cls_105d65d0 *_self_p1,void *param_2)
   int iVar3;
   int iVar4;
   
-  iVar1 = exif_image_slot_table_get_slot(param_2,0);
+  iVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),0);
   *(uint32_t *)(iVar1 + 0x30) = *param_1;
-  iVar2 = exif_image_slot_table_get_slot(param_2,1);
+  iVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),1);
   iVar4 = *(int *)(param_1[0x4f] + 8);
   iVar3 = sum_two_helper_results((cls_105b6aa0 *)(param_1 + 0x3b));
   *(int *)(iVar2 + 0x30) = iVar4 + iVar3;
-  iVar2 = exif_image_slot_table_get_slot(param_2,3);
+  iVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),3);
   *(uint *)(iVar2 + 0x30) = *(int *)(iVar1 + 0x30) + (*(int *)(iVar1 + 0x18) + 3U & 0xfffffffc);
-  iVar1 = exif_image_slot_table_get_slot(param_2,2);
+  iVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(param_2),2);
   *(uint *)(iVar1 + 0x30) = *(int *)(iVar2 + 0x30) + (*(int *)(iVar2 + 0x18) + 3U & 0xfffffffc);
   return;
 }

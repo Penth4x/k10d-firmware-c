@@ -31,7 +31,7 @@ int cls_105d65d0_new(cls_105d65d0 *param_1)
     param_1->field_0x138 = 0;
     param_1->field_0x13c = 0;
     cls_105d6608_new((cls_105d6608 *)&param_1->field_0x140);
-    exif_ifd_tag_filler_base_new((cls_105b6174 *)&param_1->field_0x1b4);
+    exif_ifd_tag_filler_base_new((ExifIfdTagFillerBase *)(uintptr_t)((cls_105b6174 *)&param_1->field_0x1b4));
     cls_105b6554_new((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12]);
   }
   return (int)param_1;

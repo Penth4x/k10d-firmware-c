@@ -15,7 +15,7 @@ uint32_t init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1)
   uint32_t uVar1;
   
   alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x15,0x1000,4);
-  iVar2 = (int)(exif_packer_base_new((cls_105b6358 *)0x0));
+  iVar2 = (int)(exif_packer_base_new((ExifPackerBase *)(uintptr_t)((cls_105b6358 *)0x0)));
   param_1->field_0x3c = iVar2;
   uVar1 = (((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].adj,0);
   iVar1 = 1;

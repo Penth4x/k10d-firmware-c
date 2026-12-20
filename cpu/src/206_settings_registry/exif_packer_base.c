@@ -15,21 +15,21 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b6358; returns param_1
  * @end */
-cls_105b6358 * exif_packer_base_new(cls_105b6358 *param_1)
+ExifPackerBase *exif_packer_base_new(ExifPackerBase *self)
 
 {
-  if ((param_1 != (cls_105b6358 *)0x0) ||
-     (param_1 = (cls_105b6358 *)heap_alloc((void *)0x20), param_1 != (cls_105b6358 *)0x0)) {
-    param_1->field_0x1c = 0x105b6358/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = (uintptr_t)((uint32_t *)0x0);
-    param_1->field_0x10 = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x18 = 0;
+  if ((self != (ExifPackerBase *)0x0) ||
+     (self = (ExifPackerBase *)heap_alloc((void *)sizeof(ExifPackerBase)), self != (ExifPackerBase *)0x0)) {
+    self->vtable = 0x105b6358/*ROM*/;
+    self->field_00 = 0;
+    self->capture_desc = (void *)0x0;
+    self->reencode_desc = 0;
+    self->photo_info = (void *)0x0;
+    self->file_handle = 0;
+    self->out_buf = (void *)0x0;
+    self->out_cap = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d exif_packer_base_delete @ 0x104a2acc
@@ -45,11 +45,11 @@ cls_105b6358 * exif_packer_base_new(cls_105b6358 *param_1)
  *   to release the object. This is virtual slot 1 of cls_105b6358 and follows the standard
  *   Cfront deleting-destructor pattern seen in the other verified callers.
  * @end */
-void exif_packer_base_delete(int param_1,uint param_2)
+void exif_packer_base_delete(ExifPackerBase *self, uint flags)
 
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 0x1c) = 0x105b6358/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ExifPackerBase *)0x0) && (self->vtable = 0x105b6358/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)(self));
   }
   return;
 }
@@ -136,7 +136,7 @@ uint32_t exif_packer_base_get_hdr_size(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint exif_packer_base_write_segments(cls_105d6574 *param_1)
+uint exif_packer_base_write_segments(ExifPackerBase *self)
 
 {
   int iVar1;
@@ -146,37 +146,37 @@ uint exif_packer_base_write_segments(cls_105d6574 *param_1)
   uint uVar5;
   uint32_t uVar6;
   
-  uVar6 = *(uint32_t*)(param_1->field_0xc);
-  iVar1 = (((vtbl_entry*)(param_1->field_0x1c))[10].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x1c))[10].adj);
+  uVar6 = *(uint32_t*)(self->photo_info);
+  iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)
+                    ((int)&self->field_00 + (int)((vtbl_entry*)(self->vtable))[10].adj);
   uVar3 = (uint)(iVar1 != 0);
   uVar5 = 0;
   if ((uVar3 == 1) &&
-     (iVar1 = (((vtbl_entry*)(param_1->field_0x1c))[10].fn)
-                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x1c))[10].adj),
+     (iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)
+                        ((int)&self->field_00 + (int)((vtbl_entry*)(self->vtable))[10].adj),
      iVar1 != 0)) {
     do {
       puVar2 = (uint32_t *)
-               (**(code **)(param_1->field_0x1c + 0x4c))
-                         ((int)&param_1->field_0x0 + (int)*(short *)(param_1->field_0x1c + 0x48),
+               (**(code **)(self->vtable + 0x4c))
+                         ((int)&self->field_00 + (int)*(short *)(self->vtable + 0x48),
                           uVar5);
-      iVar1 = *(int *)param_1->field_0x10;
+      iVar1 = *(int *)self->file_handle;
       iVar1 = (((vtbl_entry*)(iVar1))[6].fn)
-                        ((int)param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[6].adj,uVar6,*puVar2,0);
+                        ((int)self->file_handle + (int)((vtbl_entry*)(iVar1))[6].adj,uVar6,*puVar2,0);
       if (iVar1 == 0) {
         uVar3 = 0;
       }
       else {
-        iVar1 = *(int *)param_1->field_0x10;
+        iVar1 = *(int *)self->file_handle;
         uVar3 = (((vtbl_entry*)(iVar1))[5].fn)
-                          ((int)param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[5].adj,uVar6,puVar2[1],
+                          ((int)self->file_handle + (int)((vtbl_entry*)(iVar1))[5].adj,uVar6,puVar2[1],
                            puVar2[2]);
       }
       uVar5 = uVar5 + 1;
     } while ((uVar3 == 1) &&
-            (uVar4 = (((vtbl_entry*)(param_1->field_0x1c))[10].fn)
-                               ((int)&param_1->field_0x0 +
-                                (int)((vtbl_entry*)(param_1->field_0x1c))[10].adj), uVar5 < uVar4));
+            (uVar4 = (((vtbl_entry*)(self->vtable))[10].fn)
+                               ((int)&self->field_00 +
+                                (int)((vtbl_entry*)(self->vtable))[10].adj), uVar5 < uVar4));
   }
   return uVar3;
 }
@@ -219,9 +219,9 @@ uint32_t exif_packer_base_get_seg_count(void)
  *   performs no other operations and returns void. The specific role of the object or the
  *   callee is not determinable from the provided pseudocode and unknown callee name.
  * @end */
-void exif_packer_base_zero_out_buf(int param_1)
+void exif_packer_base_zero_out_buf(ExifPackerBase *self)
 
 {
-  fill_byte_array(*(void **)(param_1 + 0x14),0,*(int *)(param_1 + 0x18));
+  fill_byte_array(self->out_buf, 0, (int)self->out_cap);
   return;
 }

@@ -20,9 +20,9 @@ uint32_t read_two_status_words(cls_105d6ce0 *param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = exif_image_slot_table_get_slot(*(void **)param_1,0);
+  uVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(*(void **)param_1),0);
   param_1->field_0x5c = uVar1;
-  uVar1 = exif_image_slot_table_get_slot(*(void **)param_1,2);
+  uVar1 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(*(void **)param_1),2);
   param_1->field_0x58 = uVar1;
   return 1;
 }

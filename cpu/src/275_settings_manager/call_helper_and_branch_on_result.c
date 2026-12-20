@@ -23,7 +23,7 @@ uint32_t call_helper_and_branch_on_result(cls_105d6c2c *param_1)
   uint32_t uVar2;
   
   clear_four_word_fields(param_1);
-  iVar1 = exif_tag_filler_base_has_source((int *)(param_1));
+  iVar1 = exif_tag_filler_base_has_source((ExifTagFillerBase *)(uintptr_t)((int *)(param_1)));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

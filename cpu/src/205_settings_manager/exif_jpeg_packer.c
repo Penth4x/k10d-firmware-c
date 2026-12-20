@@ -59,7 +59,7 @@ ExifJpegPacker *exif_jpeg_packer_new(ExifJpegPacker *self)
 {
   if ((self != (ExifJpegPacker *)0x0) ||
      (self = (ExifJpegPacker *)heap_alloc((void *)sizeof(ExifJpegPacker)), self != (ExifJpegPacker *)0x0)) {
-    exif_packer_base_new((cls_105b6358 *)self);
+    exif_packer_base_new((ExifPackerBase *)(uintptr_t)((cls_105b6358 *)self));
     self->vtable = 0x105b5bd0/*ROM*/;
     self->capture_builder = (void *)0x0;
     self->reencode_builder = (void *)0x0;
@@ -87,7 +87,7 @@ void exif_jpeg_packer_delete(ExifJpegPacker *self, uint flags)
     self->vtable = 0x105b5bd0/*ROM*/;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->segments,0x2,0xc,(void *)exif_jpeg_segment_delete,0);
     cls_105b68e8_delete((cls_105b68e8 *)&self->stream_vtbl,2);
-    exif_packer_base_delete((int)self,0);
+    exif_packer_base_delete((ExifPackerBase *)(uintptr_t)((int)self),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -279,7 +279,7 @@ uint32_t exif_jpeg_packer_build_capture(ExifJpegPacker *self)
   int iVar2;
   
   uVar1 = 0;
-  exif_packer_base_zero_out_buf((uint32_t)(uintptr_t)self);
+  exif_packer_base_zero_out_buf((ExifPackerBase *)(uintptr_t)((uint32_t)(uintptr_t)self));
   iVar2 = *(int *)((char *)self->capture_builder + 8);
   iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
                     ((int)(uintptr_t)self->capture_builder + (int)((vtbl_entry*)(iVar2))[5].adj,(int)(uintptr_t)&self->stream_vtbl,
@@ -316,7 +316,7 @@ void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
   int iVar6;
   int iVar7;
   
-  iVar3 = exif_image_slot_table_get_slot(self->capture_desc,1);
+  iVar3 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->capture_desc),1);
   iVar1 = (int)self->out_buf;
   iVar6 = *(int *)(iVar3 + 0x30);
   iVar2 = *(int *)(iVar3 + 0x2c);
@@ -325,7 +325,7 @@ void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
     iVar3 = iVar3 + -1;
     *(uint8_t *)(iVar3 + iVar1 + 0xc + iVar6) = *(uint8_t *)(iVar3 + iVar2);
   }
-  iVar6 = exif_image_slot_table_get_slot(self->capture_desc,0);
+  iVar6 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->capture_desc),0);
   iVar1 = (int)self->out_buf;
   iVar7 = *(int *)(iVar6 + 0x30);
   iVar2 = *(int *)(iVar6 + 0x2c);
@@ -339,7 +339,7 @@ void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
   self->segments[0].data_ptr = self->out_buf;
   uVar5 = uVar4 & 0xffff;
   self->segments[0].byte_len = uVar5;
-  iVar3 = exif_image_slot_table_get_slot(self->capture_desc,2);
+  iVar3 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->capture_desc),2);
   self->segments[1].file_offset = uVar5;
   self->segments[1].data_ptr = *(uint32_t *)(iVar3 + 0x2c);
   self->segments[1].byte_len = *(uint32_t *)(iVar3 + 0x18);

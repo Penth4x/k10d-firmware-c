@@ -47,17 +47,17 @@ bool map_exposure_mode_to_index(int param_1,uint32_t *param_2)
   *(uint32_t *)(param_1 + 0x90) = uVar1;
 LAB_10507ef0:
   iVar2 = param_1 + 0x2e4;
-  exif_image_slot_table_set_slot(iVar2,2,param_2 + 1);
-  exif_image_slot_table_set_slot(iVar2,1,param_2 + 0xf);
-  exif_image_slot_table_set_slot(iVar2,0,param_2 + 0x1d);
+  exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),2,param_2 + 1);
+  exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),1,param_2 + 0xf);
+  exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),0,param_2 + 0x1d);
   if ((*(int *)(param_1 + 0x90) == 2) || (*(int *)(param_1 + 0x90) == 3)) {
-    exif_image_slot_table_set_slot(iVar2,3,param_2 + 0x2b);
+    exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),3,param_2 + 0x2b);
   }
   if (*(int *)(param_1 + 0x90) == 4) {
-    exif_image_slot_table_set_slot(iVar2,2,param_2 + 0x1d);
+    exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),2,param_2 + 0x1d);
   }
   else if (*(int *)(param_1 + 0x90) == 5) {
-    exif_image_slot_table_set_slot(iVar2,2,param_2 + 0xf);
+    exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),2,param_2 + 0xf);
   }
   iVar2 = 0;
   if (*(int *)(param_1 + 0x8c) < 2) {

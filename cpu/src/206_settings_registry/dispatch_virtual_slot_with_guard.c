@@ -24,7 +24,7 @@ uint32_t dispatch_virtual_slot_with_guard(cls_105b6554 *param_1)
   
   (((vtbl_entry*)(param_1->field_0x4))[7].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[7].adj);
-  iVar1 = exif_tag_filler_base_has_source((int *)(param_1));
+  iVar1 = exif_tag_filler_base_has_source((ExifTagFillerBase *)(uintptr_t)((int *)(param_1)));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

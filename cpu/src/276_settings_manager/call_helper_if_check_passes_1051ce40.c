@@ -23,7 +23,7 @@ uint32_t call_helper_if_check_passes_1051ce40(cls_105d6c88 *param_1)
   uint32_t uVar2;
   
   clear_field_at_offset_0x30(param_1);
-  iVar1 = exif_ifd_tag_filler_base_bind_photo((cls_105b6174 *)param_1);
+  iVar1 = exif_ifd_tag_filler_base_bind_photo((ExifIfdTagFillerBase *)(uintptr_t)((cls_105b6174 *)param_1));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

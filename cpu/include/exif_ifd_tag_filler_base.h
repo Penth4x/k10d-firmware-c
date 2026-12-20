@@ -6,51 +6,74 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "exif_tag_filler_base.h"
+#include <stddef.h>
+#include <stdint.h>
 
-int exif_ifd_tag_filler_base_new(cls_105b6174 *param_1);
-void exif_ifd_tag_filler_base_delete(cls_105b6174 *param_1,uint param_2);
+typedef struct ExifIfdTagFillerBase {
+  ExifTagFillerBase base;    /* +0x00: source@+0x00, vtable@+0x04 (0x105b6174) */
+  uint32_t capture_meta;     /* +0x08: *(source + 4) capture metadata block */
+  uint32_t hdr_info;         /* +0x0c: capture_meta + 0x00 */
+  uint32_t ae_info;          /* +0x10: capture_meta + 0x30 */
+  uint32_t time_info;        /* +0x14: capture_meta + 0x1c */
+  uint32_t lens_info;        /* +0x18: capture_meta + 0x7c */
+  uint32_t flash_info;       /* +0x1c: capture_meta + 0xfc */
+  uint32_t custom_info;      /* +0x20: capture_meta + 0x4bc */
+  uint32_t color_info;       /* +0x24: capture_meta + 0x164 */
+  void *mode_info;           /* +0x28: capture_meta + 0x4a8 */
+  uint32_t helper_singleton; /* +0x2c: get_or_init_heap_block() */
+} ExifIfdTagFillerBase;
+
+_Static_assert(sizeof(ExifIfdTagFillerBase) == 0x30, "ExifIfdTagFillerBase size");
+_Static_assert(offsetof(ExifIfdTagFillerBase, capture_meta) == 0x08, "capture_meta offset");
+_Static_assert(offsetof(ExifIfdTagFillerBase, ae_info) == 0x10, "ae_info offset");
+_Static_assert(offsetof(ExifIfdTagFillerBase, color_info) == 0x24, "color_info offset");
+_Static_assert(offsetof(ExifIfdTagFillerBase, helper_singleton) == 0x2c, "helper_singleton offset");
+
+ExifIfdTagFillerBase *exif_ifd_tag_filler_base_new(ExifIfdTagFillerBase *self);
+void exif_ifd_tag_filler_base_delete(ExifIfdTagFillerBase *self, uint flags);
 uint32_t exif_ifd_tag_filler_base_init(uint32_t param_x0, uint32_t param_x1);
 uint32_t exif_ifd_tag_filler_base_noop(uint32_t param_1);
-uint32_t exif_ifd_tag_filler_base_fill_tag(cls_105b6174 *param_1,uint32_t param_2,int param_3);
-uint32_t exif_ifd_tag_filler_base_bind_photo(cls_105b6174 *param_1);
-void exif_ifd_tag_filler_base_clear_ptrs(cls_105b6174 *param_1);
-uint32_t exif_ifd_tag_filler_base_cache_ptrs(cls_105b6174 *param_1);
-uint32_t exif_ifd_tag_filler_base_on_exif_tag(uint32_t param_1,ushort *param_2);
-uint32_t exif_ifd_tag_filler_base_on_interop_tag(uint32_t param_1,short *param_2);
-void exif_ifd_fill_exposure_time(int param_1,int param_2);
-void exif_ifd_fill_fnumber(int param_1,int param_2);
-void exif_ifd_fill_exposure_program(int param_1,int param_2);
-void exif_ifd_fill_iso_speed(int param_1,int param_2);
-void exif_ifd_fill_exif_version(uint32_t param_1,int param_2);
-void exif_ifd_fill_datetime_orig(int param_1,int param_2);
-void exif_ifd_fill_datetime_digitized(int param_1,int param_2);
-void exif_ifd_fill_exposure_bias(uint32_t param_1,int param_2);
-void exif_ifd_fill_flash(int param_1,int param_2);
-void exif_ifd_fill_metering_mode(int param_1,int param_2);
-void exif_ifd_fill_focal_length(uint32_t param_1,int param_2);
+uint32_t exif_ifd_tag_filler_base_fill_tag(ExifIfdTagFillerBase *self, uint32_t tag, int ifd_group);
+uint32_t exif_ifd_tag_filler_base_bind_photo(ExifIfdTagFillerBase *self);
+void exif_ifd_tag_filler_base_clear_ptrs(ExifIfdTagFillerBase *self);
+uint32_t exif_ifd_tag_filler_base_cache_ptrs(ExifIfdTagFillerBase *self);
+uint32_t exif_ifd_tag_filler_base_on_exif_tag(ExifIfdTagFillerBase *self, ushort *tag);
+uint32_t exif_ifd_tag_filler_base_on_interop_tag(ExifIfdTagFillerBase *self, short *tag);
+void exif_ifd_fill_exposure_time(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_fnumber(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_exposure_program(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_iso_speed(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_exif_version(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_datetime_orig(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_datetime_digitized(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_exposure_bias(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_flash(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_metering_mode(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_focal_length(ExifIfdTagFillerBase *self, int tag);
 uint32_t exif_ifd_fill_makernote_noop(uint32_t param_1);
-void exif_ifd_fill_flashpix_version(uint32_t param_1,int param_2);
-void exif_ifd_fill_color_space(int param_1,int param_2);
-void exif_ifd_fill_sensing_method(uint32_t param_1,int param_2);
-void exif_ifd_fill_file_source(uint32_t param_1,int param_2);
-void exif_ifd_fill_scene_type(uint32_t param_1,int param_2);
-void exif_ifd_fill_custom_rendered(uint32_t param_1,int param_2);
-void exif_ifd_fill_exposure_mode(int param_1,int param_2);
-void exif_ifd_fill_white_balance(int param_1,int param_2);
-void exif_ifd_fill_focal_len_35mm(int param_1,int param_2);
-void exif_ifd_fill_scene_capture_type(int param_1,int param_2);
-void exif_ifd_fill_contrast(int param_1,int param_2);
-void exif_ifd_fill_saturation(int param_1,int param_2);
-void exif_ifd_fill_sharpness(int param_1,int param_2);
-void exif_ifd_fill_subject_dist_range(int param_1,int param_2);
-void exif_ifd_fill_gamma(int param_1,int param_2);
-void exif_ifd_fill_interop_index(int param_1,int param_2);
-void exif_ifd_fill_interop_version(uint32_t param_1,int param_2);
-void exif_ifd_calc_sv_apex(int param_1,uint32_t *param_2);
-void exif_ifd_calc_ev_bias_rational(int param_1,int *param_2);
-bool exif_ifd_is_adobe_rgb(int param_1);
-bool exif_ifd_is_green_mode(int param_1);
-uint8_t exif_ifd_get_capture_mode(int param_1);
-uint8_t exif_ifd_get_scene_mode(int param_1);
+void exif_ifd_fill_flashpix_version(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_color_space(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_sensing_method(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_file_source(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_scene_type(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_custom_rendered(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_exposure_mode(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_white_balance(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_focal_len_35mm(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_scene_capture_type(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_contrast(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_saturation(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_sharpness(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_subject_dist_range(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_gamma(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_interop_index(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_fill_interop_version(ExifIfdTagFillerBase *self, int tag);
+void exif_ifd_calc_sv_apex(ExifIfdTagFillerBase *self, uint32_t *out_sv);
+void exif_ifd_calc_ev_bias_rational(ExifIfdTagFillerBase *self, int *out_pair);
+bool exif_ifd_is_adobe_rgb(ExifIfdTagFillerBase *self);
+bool exif_ifd_is_green_mode(ExifIfdTagFillerBase *self);
+uint8_t exif_ifd_get_capture_mode(ExifIfdTagFillerBase *self);
+uint8_t exif_ifd_get_scene_mode(ExifIfdTagFillerBase *self);
 
 #endif /* EXIF_IFD_TAG_FILLER_BASE_H */

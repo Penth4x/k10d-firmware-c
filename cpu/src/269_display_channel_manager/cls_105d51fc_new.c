@@ -30,7 +30,7 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
     param_1[0x24] = 0;
     dcf_file_info_new((DcfFileInfo *)(param_1 + 0x25));
     fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x71)));
-    exif_image_slot_table_new(param_1 + 0xb9);
+    exif_image_slot_table_new((ExifImageSlotTable *)(uintptr_t)(param_1 + 0xb9));
     param_1[0xbf] = 0;
     param_1[0xc0] = 0;
     param_1[0xc1] = 0;
