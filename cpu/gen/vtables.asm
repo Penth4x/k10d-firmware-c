@@ -4954,7 +4954,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a9920_delete
+	.DATA.L	_factory_test_iface_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -5062,15 +5062,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aa2f4_delete
+	.DATA.L	_factory_test_host_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_child_1047319e
+	.DATA.L	_factory_test_host_mgr_create_host
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_nested_object_104731e0
+	.DATA.L	_factory_test_host_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_10473208
+	.DATA.L	_factory_test_host_mgr_destroy_host
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_at_offset_four_1047324e
+	.DATA.L	_factory_test_host_mgr_diag_taskstack
 	.SECTION	VT_105aa324, CONST, LOCATE=0x105aa324
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

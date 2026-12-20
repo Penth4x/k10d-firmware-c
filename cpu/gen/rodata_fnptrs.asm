@@ -8964,7 +8964,7 @@
 	.SECTION	FP_105a90dc, CONST, LOCATE=0x105a90dc
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105a9a9c, CONST, LOCATE=0x105a9a9c
-	.DATA.L	_cls_105a9920_delete
+	.DATA.L	_factory_test_iface_base_delete
 	.SECTION	FP_105a9aa4, CONST, LOCATE=0x105a9aa4
 	.DATA.L	_dispatch_single_subobj
 	.SECTION	FP_105a9aac, CONST, LOCATE=0x105a9aac
@@ -8972,7 +8972,7 @@
 	.SECTION	FP_105a9ab4, CONST, LOCATE=0x105a9ab4
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105a9ac4, CONST, LOCATE=0x105a9ac4
-	.DATA.L	_free_object_if_flag_set_1047314a
+	.DATA.L	_factory_test_task_base_delete
 	.SECTION	FP_105a9b0c, CONST, LOCATE=0x105a9b0c
 	.DATA.L	_factory_test_host_delete
 	.SECTION	FP_105a9b14, CONST, LOCATE=0x105a9b14

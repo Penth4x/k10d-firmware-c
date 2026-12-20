@@ -334,7 +334,7 @@
 	.SECTION	DP_1001dbdc, CONST, LOCATE=0x1001dbdc
 	.DATA.L	_service_ctrl_mgr_delete
 	.SECTION	DP_1001dbf0, CONST, LOCATE=0x1001dbf0
-	.DATA.L	_cls_105aa2f4_delete
+	.DATA.L	_factory_test_host_mgr_delete
 	.SECTION	DP_1001dc08, CONST, LOCATE=0x1001dc08
 	.DATA.L	_cls_105aa448_delete
 	.SECTION	DP_1001dc1c, CONST, LOCATE=0x1001dc1c

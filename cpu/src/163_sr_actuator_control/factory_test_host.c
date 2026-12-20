@@ -123,7 +123,7 @@ uint32_t factory_test_host_init(FactoryTestHost *self)
  * @end */
 uint32_t factory_test_host_start(FactoryTestHost *self)
 {
-  call_two_methods_on_field_0x20((void *)self);
+  factory_test_host_cfg_pin_input((void *)self);
   return 1;
 }
 
@@ -183,11 +183,11 @@ void factory_test_host_task_loop(FactoryTestHost *self)
 
   eventflag_wai_flg(self->evflag, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(self->evflag, 1);
-  dispatch_seven_subroutines((int)(uintptr_t)self);
+  factory_test_host_init_jig_pins((int)(uintptr_t)self);
   factory_test_host_alloc_osd(self);
   factory_test_host_clear_osd(self);
   factory_test_host_draw_text(self, 1, 2, (byte *)0x105a9b30/*ROM*/, 6, 0xff, 0);
-  dispatch_on_flag_with_context((int)(uintptr_t)self, 1);
+  factory_test_host_set_cam_test_mode((int)(uintptr_t)self, 1);
   done_str = (void *)0x105a9b58/*ROM*/;
   frame_.saved_done_str = (void *)0x105a9b58/*ROM*/;
   do {
@@ -196,7 +196,7 @@ void factory_test_host_task_loop(FactoryTestHost *self)
     format_string_to_buffer_10545140(frame_.line_buf, (char *)0x105a9b44/*ROM*/, cmd_id, done_str);
     factory_test_host_draw_text(self, 3, 2, frame_.line_buf, 6, 0xff, 0);
     cpucom_poll_timeout_req_high((CpucomPollTimeout *)self->cpucom_poll);
-    dispatch_timer_callback((int)(uintptr_t)self, (uint8_t)(uintptr_t)cmd_id);
+    factory_test_host_send_cpucom_cmd((int)(uintptr_t)self, (uint8_t)(uintptr_t)cmd_id);
     cpucom_poll_timeout_req_low((CpucomPollTimeout *)self->cpucom_poll);
     status = factory_test_host_needs_rdy_wait(self, cmd_id);
     if (status != 0) {
@@ -211,7 +211,7 @@ void factory_test_host_task_loop(FactoryTestHost *self)
       factory_test_host_dispatch_cmd(self, cmd_id);
     }
     cpucom_poll_timeout_req_low((CpucomPollTimeout *)self->cpucom_poll);
-    release_object_at_offset_0x24_104717e6((int)(uintptr_t)self);
+    factory_test_host_clear_ack_pin((int)(uintptr_t)self);
     done_str = frame_.saved_done_str;
     factory_test_host_draw_text(self, 7, 2, (byte *)0x105a9b58/*ROM*/, 6, 0xff, 0);
   } while (true);
@@ -463,7 +463,7 @@ void factory_test_host_draw_text(FactoryTestHost *self, uint32_t row, uint32_t c
  *   Polls a value from a helper until it stabilizes, then stores it at offset 0x44 of the
  *   object.
  * summary:
- *   The function repeatedly calls build_status_bitmask(param_1) until the returned value
+ *   The function repeatedly calls factory_test_host_read_bus_bits(param_1) until the returned value
  *   differs from the current value at param_1+0x44. It then calls
  *   check_kernel_call_success_10459fea(10), re-reads the value, and calls
  *   factory_test_host_is_valid_cmd(param_1, value) until the value remains stable and
@@ -479,10 +479,10 @@ uint factory_test_host_poll_cmd(FactoryTestHost *self)
 
   do {
     do {
-      cur_val = build_status_bitmask((int)(uintptr_t)self);
+      cur_val = factory_test_host_read_bus_bits((int)(uintptr_t)self);
     } while ((uint)self->cur_cmd == cur_val);
     check_kernel_call_success_10459fea(10);
-    next_val = build_status_bitmask((int)(uintptr_t)self);
+    next_val = factory_test_host_read_bus_bits((int)(uintptr_t)self);
     valid = (int)factory_test_host_is_valid_cmd(self, next_val);
   } while ((cur_val != next_val) || (valid == 0));
   self->cur_cmd = (uint8_t)next_val;
@@ -603,97 +603,97 @@ void factory_test_host_dispatch_cmd(FactoryTestHost *self, void *cmd_id)
   factory_test_host_draw_text(self, 5, 2, (byte *)0x105a9b5c/*ROM*/, 6, 0xff, 0);
   switch ((uintptr_t)cmd_id) {
   case 0x0:
-    release_object_at_offset_0x2c_104718e2(self_addr);
+    factory_test_host_clear_result_pin(self_addr);
     break;
   case 0x1:
-    issue_sequential_command_updates(self_addr);
+    factory_test_host_test_10_rtc1(self_addr);
     break;
   case 0x2:
-    write_two_config_records_10471eae(self_addr);
+    factory_test_host_test_12_eeprom(self_addr);
     break;
   case 0x3:
-    report_status_with_optional_lookup(self_addr, __frv_reg_unset(5), __frv_reg_unset(6), (void *)__frv_reg_unset(7));
+    factory_test_host_test_11_sd_card(self_addr, __frv_reg_unset(5), __frv_reg_unset(6), (void *)__frv_reg_unset(7));
     break;
   case 0x4:
-    write_two_config_entries_1047203c(self_addr);
+    factory_test_host_test_16_cpu_port2(self_addr);
     break;
   case 0x5:
-    write_two_config_entries_10471fe2(self_addr);
+    factory_test_host_test_15_cpu_port1(self_addr);
     break;
   case 0x6:
-    write_two_config_records_10471f08(self_addr);
+    factory_test_host_test_13_sdram(self_addr);
     break;
   case 0x7:
-    send_two_config_blocks_10471f74(self_addr);
+    factory_test_host_test_14_flash_memory(self_addr);
     break;
   case 0x8:
-    write_two_config_entries_1047230c(self_addr);
+    factory_test_host_test_24_dpu_in8(self_addr);
     break;
   case 0x9:
-    write_two_config_records_104722b2(self_addr);
+    factory_test_host_test_23_dpu_in7(self_addr);
     break;
   case 0xa:
-    write_two_config_entries_104721fe(self_addr);
+    factory_test_host_test_21_dpu_in5(self_addr);
     break;
   case 0xb:
-    write_two_config_entries_10472258(self_addr);
+    factory_test_host_test_22_dpu_in6(self_addr);
     break;
   case 0xc:
-    write_two_config_records_10472096(self_addr);
+    factory_test_host_test_17_dpu_in1(self_addr);
     break;
   case 0xd:
-    write_two_config_entries_104720f0(self_addr);
+    factory_test_host_test_18_dpu_in2(self_addr);
     break;
   case 0xe:
-    write_two_config_entries_104721a4(self_addr);
+    factory_test_host_test_20_dpu_in4(self_addr);
     break;
   case 0xf:
-    write_two_config_records_1047214a(self_addr);
+    factory_test_host_test_19_dpu_in3(self_addr);
     break;
   case 0x10:
   case 0x11:
     break;
   case 0x12:
-    send_two_config_packets_104728ce(self_addr);
+    factory_test_host_test_37_eep_init(self_addr);
     break;
   case 0x13:
-    send_two_config_blocks_and_compare(self_addr);
+    factory_test_host_test_38_rtc2(self_addr);
     break;
   case 0x14:
-    write_two_config_records_10472660(self_addr);
+    factory_test_host_test_33_sric_in2(self_addr);
     break;
   case 0x15:
-    send_two_config_blocks_104726c0(self_addr);
+    factory_test_host_test_34_afe(self_addr);
     break;
   case 0x16:
-    send_two_config_packets_10472824(self_addr);
+    factory_test_host_test_36_flash_init(self_addr);
     break;
   case 0x17:
-    send_two_config_blocks_1047276a(self_addr);
+    factory_test_host_test_35_o300_sdled(self_addr);
     break;
   case 0x18:
-    write_two_config_entries_10472366(self_addr);
+    factory_test_host_test_25_dpu_in9(self_addr);
     break;
   case 0x19:
-    write_two_config_entries_104723c0(self_addr);
+    factory_test_host_test_26_dpu_in10(self_addr);
     break;
   case 0x1a:
-    write_two_config_entries_10472480(self_addr);
+    factory_test_host_test_28_dpu_out2(self_addr);
     break;
   case 0x1b:
-    write_two_config_records_10472420(self_addr);
+    factory_test_host_test_27_dpu_out1(self_addr);
     break;
   case 0x1c:
-    write_two_config_entries_10472600(self_addr);
+    factory_test_host_test_32_sric_in1(self_addr);
     break;
   case 0x1d:
-    write_two_config_records_104725a0(self_addr);
+    factory_test_host_test_31_sric_out2(self_addr);
     break;
   case 0x1e:
-    write_two_config_entries_104724e0(self_addr);
+    factory_test_host_test_29_dpu_analog(self_addr);
     break;
   case 0x1f:
-    write_two_config_records_10472540(self_addr);
+    factory_test_host_test_30_sric_out1(self_addr);
     break;
   default:
     break;

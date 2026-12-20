@@ -5,7 +5,7 @@
  *   Retrieves a byte value from the second field of a structure returned by an unknown
  *   helper.
  * summary:
- *   Calls get_or_init_singleton_object_1047316c to obtain a pointer to a structure. It then
+ *   Calls factory_test_host_mgr_get_instance to obtain a pointer to a structure. It then
  *   accesses the second field of that structure (offset +4) and passes it to
  *   factory_test_host_check_pin, which returns a byte value. This byte is returned as the
  *   function's result. The specific subsystem or data type is not identifiable from the
@@ -22,7 +22,7 @@ uint get_byte_from_struct_field(void)
   int iVar1;
   byte bVar2;
   
-  iVar1 = get_or_init_singleton_object_1047316c();
+  iVar1 = factory_test_host_mgr_get_instance();
   bVar2 = factory_test_host_check_pin((FactoryTestHost *)(uintptr_t)(*(void **)(iVar1 + 4)));
   return (uint)bVar2;
 }
