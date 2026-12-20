@@ -18,6 +18,6 @@
 void store_result_in_global_104a93ba(void)
 
 {
-  _DAT_80049080/*SDRAM*/ = makernote_sig_matcher_get_instance();
+  _DAT_80049080/*SDRAM*/ = (uint32_t)(uintptr_t)makernote_sig_matcher_get_instance();
   return;
 }

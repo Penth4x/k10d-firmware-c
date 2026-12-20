@@ -27,7 +27,7 @@ RawTiffReader *raw_tiff_reader_new(RawTiffReader *self)
     exif_image_reader_base_new(&self->base);
     self->base.vtable = 0x105b5694/*ROM*/;
     cls_105d677c_new(&self->tiff_io);
-    tiff_header_reader_new(&self->ifd_walker);
+    tiff_header_reader_new((TiffHeaderReader *)(uintptr_t)(&self->ifd_walker));
     self->tag_parser = (void *)0x0;
     self->makernote_codec_hdr = (void *)0x0;
     self->makernote_codec_full = (void *)0x0;
@@ -52,7 +52,7 @@ void raw_tiff_reader_delete(RawTiffReader *self, uint flags)
 {
   if (self != (RawTiffReader *)0x0) {
     self->base.vtable = 0x105b5694/*ROM*/;
-    tiff_header_reader_delete(&self->ifd_walker, 2);
+    tiff_header_reader_delete((TiffHeaderReader *)(uintptr_t)(&self->ifd_walker), 2);
     cls_105d677c_delete(&self->tiff_io, 2);
     exif_image_reader_base_delete(&self->base, 0);
     if ((flags & 1) != 0) {
@@ -196,7 +196,7 @@ void raw_tiff_reader_read_stream(RawTiffReader *self, int param_2)
   int *piVar1;
   int iVar2;
   
-  tiff_header_reader_free_tree(&self->ifd_walker, *(uint32_t *)(param_2 + 8));
+  tiff_header_reader_free_tree((TiffHeaderReader *)(uintptr_t)(&self->ifd_walker), *(uint32_t *)(param_2 + 8));
   piVar1 = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);
   iVar2 = *piVar1;
   (((vtbl_entry*)(iVar2))[3].fn)
@@ -380,7 +380,7 @@ int raw_tiff_reader_walk_ifds(RawTiffReader *self, int param_2)
   int iVar3;
   
   uVar1 = get_or_create_singleton_object_10516ff2();
-  iVar2 = tiff_header_reader_read_ifd0((char *)&self->ifd_walker, (int *)&self->tiff_io, uVar1);
+  iVar2 = tiff_header_reader_read_ifd0((TiffHeaderReader *)(uintptr_t)((char *)&self->ifd_walker), (int *)&self->tiff_io, uVar1);
   iVar3 = 0;
   if (iVar2 != 0) {
     *(int *)(param_2 + 8) = iVar2;
@@ -486,8 +486,8 @@ uint32_t raw_tiff_reader_parse_tiff_header(RawTiffReader *self)
     store_two_words_at_offset((uint32_t)(pcVar3),self->base.record->header[3],
                  self->base.record->header[4]);
     store_three_words_at_offset_0x14((uint32_t)(pcVar3),(uint32_t)(uintptr_t)self->base.file_io,uVar4,0);
-    uVar2 = tiff_byte_order_util_get_instance();
-    iVar5 = tiff_byte_order_util_decode(uVar2,auStack_a);
+    uVar2 = (uint32_t)(uintptr_t)tiff_byte_order_util_get_instance();
+    iVar5 = tiff_byte_order_util_decode((TiffByteOrderUtil *)(uintptr_t)(uVar2),auStack_a);
     if (iVar5 == 1) {
       uVar1 = 1;
     }

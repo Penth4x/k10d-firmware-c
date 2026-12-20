@@ -20,8 +20,8 @@ void copy_field_to_buffer_104a20c8(int param_1,int param_2)
   uint32_t uVar1;
   char acStack_1c [20];
   
-  uVar1 = exif_datetime_codec_get_instance();
-  exif_datetime_codec_format(uVar1,*(void **)(param_1 + 0x28),acStack_1c);
+  uVar1 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
+  exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar1),*(void **)(param_1 + 0x28),acStack_1c);
   copy_bytes_to_struct_field(param_2,acStack_1c,0x14);
   return;
 }

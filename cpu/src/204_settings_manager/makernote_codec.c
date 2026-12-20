@@ -165,9 +165,9 @@ uint32_t makernote_codec_detect_format(MakerNoteCodec *self, uint32_t offset, vo
   max_len = (pentax_len < aoc_len) ? aoc_len : pentax_len;
   vt[2].fn((int)stream + (int)vt[2].adj, buf, max_len, offset);
 
-  if (makernote_sig_matcher_match_aoc(_DAT_80048fe8/*SDRAM*/, buf) != 0) {
+  if (makernote_sig_matcher_match_aoc((MakernoteSigMatcher *)(uintptr_t)(_DAT_80048fe8/*SDRAM*/), buf) != 0) {
     fmt = 1u;
-  } else if (makernote_sig_matcher_check_header((int)_DAT_80048fe8/*SDRAM*/, buf) != 0) {
+  } else if (makernote_sig_matcher_check_header((MakernoteSigMatcher *)(uintptr_t)((int)_DAT_80048fe8/*SDRAM*/), buf) != 0) {
     fmt = 2u;
   }
   heap_free_2(buf);
@@ -268,8 +268,8 @@ void makernote_codec_push_byte_order(MakerNoteCodec *self, uint32_t offset, void
 
   self->saved_endian = (uint8_t)vt[8].fn((int)stream + (int)vt[8].adj, offset, stream);
   vt[2].fn((int)stream + (int)vt[2].adj, marker, 2, offset);
-  matcher = tiff_byte_order_util_get_instance();
-  order = tiff_byte_order_util_decode(matcher, marker);
+  matcher = (uint32_t)(uintptr_t)tiff_byte_order_util_get_instance();
+  order = tiff_byte_order_util_decode((TiffByteOrderUtil *)(uintptr_t)(matcher), marker);
   if (order == 1) {
     vt[7].fn((int)stream + (int)vt[7].adj, 1);
   } else if (order == 2) {
@@ -307,5 +307,5 @@ void makernote_codec_pop_byte_order(MakerNoteCodec *self, void *stream)
  * @end */
 void makernote_codec_static_init(void)
 {
-  _DAT_80048fe8 = makernote_sig_matcher_get_instance();
+  _DAT_80048fe8 = (uint32_t)(uintptr_t)makernote_sig_matcher_get_instance();
 }

@@ -137,34 +137,33 @@ bool exif_makernote_visitor_begin_ifd(ExifMakerNoteVisitor *self)
  * @end */
 uint32_t exif_makernote_visitor_on_tag(ExifMakerNoteVisitor *self, uint16_t *tag_entry, int ifd_id)
 {
-  uint32_t ctx = (uint32_t)(uintptr_t)self;
   uint32_t tag_arg = (uint32_t)(uintptr_t)tag_entry;
 
   if (ifd_id != 4) {
     return 0;
   }
   switch (*tag_entry) {
-  case 0x0002: exif_mn_parse_preview_size(ctx, tag_arg); break;
-  case 0x0003: exif_mn_parse_preview_len(ctx, tag_entry); break;
-  case 0x0004: exif_mn_parse_preview_start(ctx, tag_entry); break;
-  case 0x0008: exif_mn_parse_quality(ctx, tag_arg); break;
-  case 0x000c: exif_mn_parse_flash_mode(ctx, tag_arg); break;
-  case 0x000d: exif_mn_parse_focus_mode(ctx, tag_arg); break;
-  case 0x000e: exif_mn_parse_af_point(ctx, tag_arg); break;
-  case 0x0018: exif_mn_parse_exposure_mode(ctx, tag_arg); break;
-  case 0x0019: exif_mn_parse_white_balance(ctx, tag_arg); break;
-  case 0x001f: exif_mn_parse_saturation(ctx, tag_arg); break;
-  case 0x0020: exif_mn_parse_contrast(ctx, tag_arg); break;
-  case 0x0021: exif_mn_parse_sharpness(ctx, tag_arg); break;
-  case 0x0033: exif_mn_parse_picture_mode(ctx, tag_arg); break;
-  case 0x0034: exif_mn_parse_drive_mode(ctx, tag_arg); break;
-  case 0x0037: exif_mn_parse_color_space(ctx, tag_arg); break;
-  case 0x003e: exif_mn_parse_preview_borders(ctx, tag_arg); break;
-  case 0x003f: exif_mn_parse_lens_type(ctx, tag_arg); break;
-  case 0x004d: exif_mn_parse_tag_004d(ctx, tag_entry); break;
-  case 0x004f: exif_mn_parse_image_tone(ctx, tag_arg); break;
-  case 0x0050: exif_mn_parse_tag_0050(ctx, tag_arg); break;
-  case 0x0222: exif_mn_parse_tag_0222(ctx, tag_arg); break;
+  case 0x0002: exif_mn_parse_preview_size(self, tag_arg); break;
+  case 0x0003: exif_mn_parse_preview_len(self, tag_entry); break;
+  case 0x0004: exif_mn_parse_preview_start(self, tag_entry); break;
+  case 0x0008: exif_mn_parse_quality(self, tag_arg); break;
+  case 0x000c: exif_mn_parse_flash_mode(self, tag_arg); break;
+  case 0x000d: exif_mn_parse_focus_mode(self, tag_arg); break;
+  case 0x000e: exif_mn_parse_af_point(self, tag_arg); break;
+  case 0x0018: exif_mn_parse_exposure_mode(self, tag_arg); break;
+  case 0x0019: exif_mn_parse_white_balance(self, tag_arg); break;
+  case 0x001f: exif_mn_parse_saturation(self, tag_arg); break;
+  case 0x0020: exif_mn_parse_contrast(self, tag_arg); break;
+  case 0x0021: exif_mn_parse_sharpness(self, tag_arg); break;
+  case 0x0033: exif_mn_parse_picture_mode(self, tag_arg); break;
+  case 0x0034: exif_mn_parse_drive_mode(self, tag_arg); break;
+  case 0x0037: exif_mn_parse_color_space(self, tag_arg); break;
+  case 0x003e: exif_mn_parse_preview_borders(self, tag_arg); break;
+  case 0x003f: exif_mn_parse_lens_type(self, tag_arg); break;
+  case 0x004d: exif_mn_parse_tag_004d(self, tag_entry); break;
+  case 0x004f: exif_mn_parse_image_tone(self, tag_arg); break;
+  case 0x0050: exif_mn_parse_tag_0050(self, tag_arg); break;
+  case 0x0222: exif_mn_parse_tag_0222(self, tag_arg); break;
   default: break;
   }
   return 1;
@@ -195,17 +194,17 @@ uint32_t exif_makernote_visitor_end_ifd(void)
  *   read_u16_from_struct_array is unnamed, so the specific data being stored is unknown.
  *   This is a virtual method slot 4 of cls_105b5834.
  * @end */
-void exif_mn_parse_preview_size(int param_1,int param_2)
+void exif_mn_parse_preview_size(ExifMakerNoteVisitor *self,int param_2)
 
 {
   ushort uVar1;
   int iVar2;
   uint *puVar3;
   
-  puVar3 = *(uint **)(param_1 + 0x14);
+  puVar3 = (uint *)self->thumb_subimage;
   uVar1 = read_u16_from_struct_array(param_2,0);
   *puVar3 = (uint)uVar1;
-  iVar2 = *(int *)(param_1 + 0x14);
+  iVar2 = (int)(uintptr_t)self->thumb_subimage;
   uVar1 = read_u16_from_struct_array(param_2,1);
   *(uint *)(iVar2 + 4) = (uint)uVar1;
   return;
@@ -225,19 +224,19 @@ void exif_mn_parse_preview_size(int param_1,int param_2)
  *   (via a pointer at param_1+0x14). The specific camera subsystem role is not determinable
  *   from the provided pseudocode and unknown callee.
  * @end */
-void exif_mn_parse_preview_start(int param_1,void *param_2)
+void exif_mn_parse_preview_start(ExifMakerNoteVisitor *self,void *param_2)
 
 {
   int iVar1;
   
-  if (*(char *)(*(int *)(param_1 + 0xc) + 0xc) == '\0') {
+  if (*(char *)((int)(uintptr_t)self->ifd_wrapper + 0xc) == '\0') {
     iVar1 = read_table_entry_by_index(param_2,0);
   }
   else {
     iVar1 = read_table_entry_by_index(param_2,0);
-    iVar1 = iVar1 + *(int *)(*(int *)(param_1 + 0xc) + 8);
+    iVar1 = iVar1 + *(int *)((int)(uintptr_t)self->ifd_wrapper + 8);
   }
-  *(int *)(*(int *)(param_1 + 0x14) + 0x30) = iVar1;
+  *(int *)((int)(uintptr_t)self->thumb_subimage + 0x30) = iVar1;
   return;
 }
 
@@ -245,13 +244,13 @@ void exif_mn_parse_preview_start(int param_1,void *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_mn_parse_preview_len(int param_1,void *param_2)
+void exif_mn_parse_preview_len(ExifMakerNoteVisitor *self,void *param_2)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 0x14);
+  iVar2 = (int)(uintptr_t)self->thumb_subimage;
   uVar1 = read_table_entry_by_index(param_2,0);
   *(uint32_t *)(iVar2 + 0x18) = uVar1;
   return;
@@ -268,7 +267,7 @@ void exif_mn_parse_preview_len(int param_1,void *param_2)
  *   0. Writes the resulting value to the memory location at *(param_1 + 0x10) + 8. The
  *   specific camera subsystem role is unclear without more context on the callee or struct.
  * @end */
-void exif_mn_parse_saturation(int param_1,int param_2)
+void exif_mn_parse_saturation(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -318,7 +317,7 @@ void exif_mn_parse_saturation(int param_1,int param_2)
   default:
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 8) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 8) = uVar1;
   return;
 }
 
@@ -333,7 +332,7 @@ void exif_mn_parse_saturation(int param_1,int param_2)
  *   0. Writes the resulting value to the memory location at *(param_1 + 0x10) + 0x10. The
  *   caller is a virtual method of an unknown class.
  * @end */
-void exif_mn_parse_sharpness(int param_1,int param_2)
+void exif_mn_parse_sharpness(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -383,7 +382,7 @@ void exif_mn_parse_sharpness(int param_1,int param_2)
   default:
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x10) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x10) = uVar1;
   return;
 }
 
@@ -399,7 +398,7 @@ void exif_mn_parse_sharpness(int param_1,int param_2)
  *   specific role of the stored value is unclear without knowing the struct layout or the
  *   purpose of read_u16_from_struct_array.
  * @end */
-void exif_mn_parse_contrast(int param_1,int param_2)
+void exif_mn_parse_contrast(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -449,7 +448,7 @@ void exif_mn_parse_contrast(int param_1,int param_2)
   default:
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0xc) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0xc) = uVar1;
   return;
 }
 
@@ -466,7 +465,7 @@ void exif_mn_parse_contrast(int param_1,int param_2)
  *   specific meaning of the stored value and the object structure is not determinable from
  *   the pseudocode alone.
  * @end */
-void exif_mn_parse_quality(int param_1,int param_2)
+void exif_mn_parse_quality(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -491,7 +490,7 @@ void exif_mn_parse_quality(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x14) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x14) = uVar1;
   return;
 }
 
@@ -505,7 +504,7 @@ void exif_mn_parse_quality(int param_1,int param_2)
  *   statement to map indices 0-10 and 17 to values 1-11 and 12 respectively, defaulting to
  *   0. Writes the resulting value to the memory location at *(param_1 + 0x10) + 0x1c.
  * @end */
-void exif_mn_parse_white_balance(int param_1,int param_2)
+void exif_mn_parse_white_balance(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -552,7 +551,7 @@ void exif_mn_parse_white_balance(int param_1,int param_2)
   case 0x11:
     uVar1 = 0xc;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x1c) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x1c) = uVar1;
   return;
 }
 
@@ -569,12 +568,12 @@ void exif_mn_parse_white_balance(int param_1,int param_2)
  *   called as virtual method slot 4 of class cls_105b5834. No specific camera subsystem
  *   behavior is evident from the pseudocode alone.
  * @end */
-void exif_mn_parse_picture_mode(uint32_t param_1,uint32_t param_2)
+void exif_mn_parse_picture_mode(ExifMakerNoteVisitor *self,uint32_t param_2)
 
 {
-  exif_mn_parse_picture_mode_a((uint32_t)param_1, (uint32_t)param_2);
-  exif_mn_parse_picture_mode_b(param_1,param_2);
-  exif_mn_parse_picture_mode_c(param_1,param_2);
+  exif_mn_parse_picture_mode_a(self, (uint32_t)param_2);
+  exif_mn_parse_picture_mode_b(self,param_2);
+  exif_mn_parse_picture_mode_c(self,param_2);
   return;
 }
 
@@ -591,7 +590,7 @@ void exif_mn_parse_picture_mode(uint32_t param_1,uint32_t param_2)
  *   specific meaning of the stored value and the object layout is not determinable from the
  *   pseudocode alone.
  * @end */
-void exif_mn_parse_picture_mode_a(int param_1,int param_2)
+void exif_mn_parse_picture_mode_a(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -656,7 +655,7 @@ void exif_mn_parse_picture_mode_a(int param_1,int param_2)
   default:
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x50) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x50) = uVar1;
   return;
 }
 
@@ -672,7 +671,7 @@ void exif_mn_parse_picture_mode_a(int param_1,int param_2)
  *   + 0x10) + 0x54. The specific camera subsystem role is not determinable from the
  *   provided pseudocode and unknown callee.
  * @end */
-void exif_mn_parse_picture_mode_b(int param_1,int param_2)
+void exif_mn_parse_picture_mode_b(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -740,7 +739,7 @@ void exif_mn_parse_picture_mode_b(int param_1,int param_2)
   default:
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x54) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x54) = uVar1;
   return;
 }
 
@@ -755,7 +754,7 @@ void exif_mn_parse_picture_mode_b(int param_1,int param_2)
  *   code is stored at offset 0x58 of the object pointed to by *(param_1 + 0x10). The
  *   callee's role is unknown, so the specific subsystem is not determinable.
  * @end */
-void exif_mn_parse_picture_mode_c(int param_1,int param_2)
+void exif_mn_parse_picture_mode_c(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -771,7 +770,7 @@ void exif_mn_parse_picture_mode_c(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x58) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x58) = uVar1;
   return;
 }
 
@@ -788,7 +787,7 @@ void exif_mn_parse_picture_mode_c(int param_1,int param_2)
  *   value of 1 or 2 at *(param_1+0x10)+0x94. The specific meaning of the status bits and
  *   the object structure is not determinable from the provided context.
  * @end */
-void exif_mn_parse_flash_mode(int param_1,int param_2)
+void exif_mn_parse_flash_mode(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -835,13 +834,13 @@ void exif_mn_parse_flash_mode(int param_1,int param_2)
   default:
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x90) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x90) = uVar1;
   uVar2 = read_u16_from_struct_array(param_2,0);
   uVar1 = 2;
   if ((uVar2 & 0x100) == 0) {
     uVar1 = 1;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x94) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x94) = uVar1;
   return;
 }
 
@@ -849,7 +848,7 @@ void exif_mn_parse_flash_mode(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_mn_parse_focus_mode(int param_1,int param_2)
+void exif_mn_parse_focus_mode(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -884,7 +883,7 @@ void exif_mn_parse_focus_mode(int param_1,int param_2)
   case 0x11:
     uVar1 = 8;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x6c) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x6c) = uVar1;
   return;
 }
 
@@ -901,13 +900,13 @@ void exif_mn_parse_focus_mode(int param_1,int param_2)
  *   specific data being stored cannot be determined. This function is called as virtual
  *   method slot 4 of class cls_105b5834.
  * @end */
-void exif_mn_parse_af_point(int param_1,int param_2)
+void exif_mn_parse_af_point(ExifMakerNoteVisitor *self,int param_2)
 
 {
   ushort uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 0x10);
+  iVar2 = (int)(uintptr_t)self->photo_info;
   uVar1 = read_u16_from_struct_array(param_2,0);
   *(uint *)(iVar2 + 0x70) = (uint)uVar1;
   return;
@@ -927,13 +926,13 @@ void exif_mn_parse_af_point(int param_1,int param_2)
  *   invoked as virtual method slot 4 of class cls_105b5834. No specific camera subsystem
  *   behavior is evident from the pseudocode alone.
  * @end */
-void exif_mn_parse_drive_mode(uint32_t param_1,uint32_t param_2)
+void exif_mn_parse_drive_mode(ExifMakerNoteVisitor *self,uint32_t param_2)
 
 {
-  exif_mn_parse_drive_mode_a((uint32_t)param_1, (uint32_t)param_2);
-  exif_mn_parse_drive_mode_b(param_1,param_2);
-  exif_mn_parse_drive_mode_c(param_1,param_2);
-  exif_mn_parse_drive_mode_d(param_1,param_2);
+  exif_mn_parse_drive_mode_a(self, (uint32_t)param_2);
+  exif_mn_parse_drive_mode_b(self,param_2);
+  exif_mn_parse_drive_mode_c(self,param_2);
+  exif_mn_parse_drive_mode_d(self,param_2);
   return;
 }
 
@@ -941,7 +940,7 @@ void exif_mn_parse_drive_mode(uint32_t param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_mn_parse_drive_mode_a(int param_1,int param_2)
+void exif_mn_parse_drive_mode_a(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -957,7 +956,7 @@ void exif_mn_parse_drive_mode_a(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x5c) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x5c) = uVar1;
   return;
 }
 
@@ -972,7 +971,7 @@ void exif_mn_parse_drive_mode_a(int param_1,int param_2)
  *   at offset 0x60 of the object pointed to by the pointer at param_1+0x10. The specific
  *   camera subsystem role is not determinable from the pseudocode alone.
  * @end */
-void exif_mn_parse_drive_mode_b(int param_1,int param_2)
+void exif_mn_parse_drive_mode_b(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -991,7 +990,7 @@ void exif_mn_parse_drive_mode_b(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x60) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x60) = uVar1;
   return;
 }
 
@@ -1007,7 +1006,7 @@ void exif_mn_parse_drive_mode_b(int param_1,int param_2)
  *   param_1+0x10. The specific camera subsystem or meaning of the status code is not
  *   determinable from the provided pseudocode and unknown callee.
  * @end */
-void exif_mn_parse_drive_mode_c(int param_1,int param_2)
+void exif_mn_parse_drive_mode_c(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1029,7 +1028,7 @@ void exif_mn_parse_drive_mode_c(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 100) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 100) = uVar1;
   return;
 }
 
@@ -1046,7 +1045,7 @@ void exif_mn_parse_drive_mode_c(int param_1,int param_2)
  *   param_1+0x10. The callee read_byte_from_struct_offset_104a8c54 is not named, so the
  *   specific subsystem role is not determinable.
  * @end */
-void exif_mn_parse_drive_mode_d(int param_1,int param_2)
+void exif_mn_parse_drive_mode_d(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1062,7 +1061,7 @@ void exif_mn_parse_drive_mode_d(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x68) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x68) = uVar1;
   return;
 }
 
@@ -1078,7 +1077,7 @@ void exif_mn_parse_drive_mode_d(int param_1,int param_2)
  *   (*(param_1 + 0x10) + 0x18). The function acts as a virtual method (slot 4) for an
  *   object, updating a specific state field based on the helper's return value.
  * @end */
-void exif_mn_parse_color_space(int param_1,int param_2)
+void exif_mn_parse_color_space(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1094,7 +1093,7 @@ void exif_mn_parse_color_space(int param_1,int param_2)
   else {
     uVar1 = 0;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x18) = uVar1;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x18) = uVar1;
   return;
 }
 
@@ -1113,7 +1112,7 @@ void exif_mn_parse_color_space(int param_1,int param_2)
  *   0. The specific role of the data (e.g., image buffer, sensor data) is not determinable
  *   from the pseudocode alone.
  * @end */
-void exif_mn_parse_preview_borders(int param_1,int param_2)
+void exif_mn_parse_preview_borders(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint uVar1;
@@ -1153,11 +1152,11 @@ void exif_mn_parse_preview_borders(int param_1,int param_2)
     uVar11 = (uint)uVar2;
     uStack_c = (uint)uVar3;
   }
-  *(uint *)(*(int *)(param_1 + 0x14) + 0xc) = uVar11;
-  *(uint *)(*(int *)(param_1 + 0x14) + 0x14) =
-       *(int *)(*(int *)(param_1 + 0x14) + 4) - (uVar11 + uStack_c);
-  *(uint *)(*(int *)(param_1 + 0x14) + 8) = uVar10;
-  (*(int **)(param_1 + 0x14))[4] = **(int **)(param_1 + 0x14) - (uVar10 + uVar1);
+  *(uint *)((int)(uintptr_t)self->thumb_subimage + 0xc) = uVar11;
+  *(uint *)((int)(uintptr_t)self->thumb_subimage + 0x14) =
+       *(int *)((int)(uintptr_t)self->thumb_subimage + 4) - (uVar11 + uStack_c);
+  *(uint *)((int)(uintptr_t)self->thumb_subimage + 8) = uVar10;
+  ((int *)self->thumb_subimage)[4] = (*(int *)self->thumb_subimage) - (uVar10 + uVar1);
   return;
 }
 
@@ -1175,7 +1174,7 @@ void exif_mn_parse_preview_borders(int param_1,int param_2)
  *   offset 0x78 of the same object. This appears to be a state synchronization or copy
  *   operation between two object instances.
  * @end */
-void exif_mn_parse_lens_type(int param_1,int param_2)
+void exif_mn_parse_lens_type(ExifMakerNoteVisitor *self,int param_2)
 
 {
   uint8_t uVar1;
@@ -1215,8 +1214,8 @@ void exif_mn_parse_lens_type(int param_1,int param_2)
   default:
     break;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x74) = uVar3;
-  iVar4 = *(int *)(param_1 + 0x10);
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x74) = uVar3;
+  iVar4 = (int)(uintptr_t)self->photo_info;
   uVar1 = read_byte_from_struct_offset_104a8c54(param_2,2);
   uVar2 = read_byte_from_struct_offset_104a8c54(param_2,1);
   *(uint *)(iVar4 + 0x78) = (uint)CONCAT11(uVar1,uVar2);
@@ -1236,7 +1235,7 @@ void exif_mn_parse_lens_type(int param_1,int param_2)
  *   offset 0x84 and conditional sub-modes to offsets 0x88 and 0x8c of the struct pointed to
  *   by *(param_1 + 0x10).
  * @end */
-void exif_mn_parse_exposure_mode(int param_1,int param_2)
+void exif_mn_parse_exposure_mode(ExifMakerNoteVisitor *self,int param_2)
 
 {
   ushort uVar2;
@@ -1303,7 +1302,7 @@ void exif_mn_parse_exposure_mode(int param_1,int param_2)
   else if (uVar2 == 0x103) {
     uVar4 = 0x11;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x84) = uVar4;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x84) = uVar4;
   if (*(int *)(param_2 + 4) == 2) {
     uVar2 = read_u16_from_struct_array(param_2,1);
     iVar1 = (int)(uint)uVar2 >> 8;
@@ -1323,7 +1322,7 @@ void exif_mn_parse_exposure_mode(int param_1,int param_2)
     else if (iVar1 == 5) {
       uVar4 = 6;
     }
-    *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x88) = uVar4;
+    *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x88) = uVar4;
     uVar2 = read_u16_from_struct_array(param_2,1);
     uVar3 = uVar2 & 0xff;
     uVar4 = 0;
@@ -1339,7 +1338,7 @@ void exif_mn_parse_exposure_mode(int param_1,int param_2)
     else if (uVar3 == 3) {
       uVar4 = 4;
     }
-    *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x8c) = uVar4;
+    *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x8c) = uVar4;
   }
   return;
 }
@@ -1348,16 +1347,16 @@ void exif_mn_parse_exposure_mode(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_mn_parse_tag_004d(int param_1,void *param_2)
+void exif_mn_parse_tag_004d(ExifMakerNoteVisitor *self,void *param_2)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 0x10);
+  iVar2 = (int)(uintptr_t)self->photo_info;
   uVar1 = read_table_entry_by_index(param_2,0);
   *(uint32_t *)(iVar2 + 0x98) = uVar1;
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 0x9c) = 0x100;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 0x9c) = 0x100;
   return;
 }
 
@@ -1373,7 +1372,7 @@ void exif_mn_parse_tag_004d(int param_1,void *param_2)
  *   resulting 32-bit value is written to *(int *)(param_1 + 0x10) + 4. No other side
  *   effects or camera-specific registers are touched in this snippet.
  * @end */
-void exif_mn_parse_image_tone(int param_1,int param_2)
+void exif_mn_parse_image_tone(ExifMakerNoteVisitor *self,int param_2)
 
 {
   short sVar1;
@@ -1387,7 +1386,7 @@ void exif_mn_parse_image_tone(int param_1,int param_2)
   else if (sVar1 == 1) {
     uVar2 = 2;
   }
-  *(uint32_t *)(*(int *)(param_1 + 0x10) + 4) = uVar2;
+  *(uint32_t *)((int)(uintptr_t)self->photo_info + 4) = uVar2;
   return;
 }
 
@@ -1395,14 +1394,14 @@ void exif_mn_parse_image_tone(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_mn_parse_tag_0050(int param_1,int param_2)
+void exif_mn_parse_tag_0050(ExifMakerNoteVisitor *self,int param_2)
 
 {
   ushort uVar1;
   
   uVar1 = read_u16_from_struct_array(param_2,0);
   if (uVar1 != 0) {
-    *(uint *)(*(int *)(param_1 + 0x10) + 0x28) = (uVar1 ^ 0xffff) - 0x3039;
+    *(uint *)((int)(uintptr_t)self->photo_info + 0x28) = (uVar1 ^ 0xffff) - 0x3039;
   }
   return;
 }
@@ -1420,16 +1419,16 @@ void exif_mn_parse_tag_0050(int param_1,int param_2)
  *   of read_byte_from_struct_offset_104a8c54 is unknown, so the specific data being copied
  *   cannot be determined.
  * @end */
-void exif_mn_parse_tag_0222(int param_1,int param_2)
+void exif_mn_parse_tag_0222(ExifMakerNoteVisitor *self,int param_2)
 
 {
   signed char cVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1 + 0x10);
+  iVar2 = (int)(uintptr_t)self->photo_info;
   cVar1 = read_byte_from_struct_offset_104a8c54(param_2,0x10);
   *(int *)(iVar2 + 0x20) = (int)cVar1;
-  iVar2 = *(int *)(param_1 + 0x10);
+  iVar2 = (int)(uintptr_t)self->photo_info;
   cVar1 = read_byte_from_struct_offset_104a8c54(param_2,0x11);
   *(int *)(iVar2 + 0x24) = (int)cVar1;
   return;

@@ -32,15 +32,15 @@ void format_and_send_message_1051c894(int param_1,int param_2)
     uint16_t auStack_10[4];
   } frame_;
   if (*(char *)(*(int *)(param_1 + 8) + 0x50c) == '\0') {
-    uVar2 = exif_datetime_codec_get_instance();
-    exif_datetime_codec_format(uVar2,*(void **)(param_1 + 0xc),frame_.acStack_24);
+    uVar2 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
+    exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar2),*(void **)(param_1 + 0xc),frame_.acStack_24);
   }
   else {
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
     rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
-    uVar2 = exif_datetime_codec_get_instance();
-    exif_datetime_codec_format(uVar2,frame_.auStack_10,frame_.acStack_24);
+    uVar2 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
+    exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar2),frame_.auStack_10,frame_.acStack_24);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   }
   copy_bytes_to_struct_field(param_2,frame_.acStack_24,0x14);

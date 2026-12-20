@@ -16,6 +16,6 @@ int compute_weighted_value(int param_1)
   int iVar2;
   
   iVar2 = *(int *)(param_1 + 4);
-  iVar1 = tiff_byte_order_util_type_size(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
+  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)(param_1 + 2));
   return iVar1 * iVar2;
 }

@@ -21,13 +21,14 @@
  *   suggesting it is a shared base-class constructor or a common initialization routine for
  *   these related classes.
  * @end */
-int tiff_header_reader_new(void *param_1)
+TiffHeaderReader *tiff_header_reader_new(TiffHeaderReader *self)
 
 {
-  if ((param_1 != 0) || (param_1 = (void *)heap_alloc((void *)1), param_1 != 0)) {
-    tiff_ifd_walker_new((TiffIfdWalker *)(uintptr_t)(param_1));
+  if ((self != (TiffHeaderReader *)0x0) ||
+     (self = (TiffHeaderReader *)heap_alloc((void *)sizeof(TiffHeaderReader)), self != (TiffHeaderReader *)0x0)) {
+    tiff_ifd_walker_new(&self->walker);
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d tiff_header_reader_delete @ 0x1049c308
@@ -43,11 +44,11 @@ int tiff_header_reader_new(void *param_1)
  *   matches a C++ deleting destructor that performs member cleanup before freeing the
  *   allocation.
  * @end */
-void tiff_header_reader_delete(void *param_1,uint param_2)
+void tiff_header_reader_delete(TiffHeaderReader *self, uint flags)
 
 {
-  if ((param_1 != 0) && (tiff_ifd_walker_delete((TiffIfdWalker *)(uintptr_t)(param_1),2), (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (TiffHeaderReader *)0x0) && (tiff_ifd_walker_delete(&self->walker, 2), (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -67,7 +68,7 @@ void tiff_header_reader_delete(void *param_1,uint param_2)
  *   virtual call's return value, the second argument, and a pointer to the stored param_3.
  *   The final return value is either 0 or the result of tiff_ifd_walker_walk_ifd.
  * @end */
-int tiff_header_reader_read_ifd0(char *param_1,int *param_2,uint32_t param_3)
+int tiff_header_reader_read_ifd0(TiffHeaderReader *self, int *stream, uint32_t tag_factory)
 
 {
   bool bVar1;
@@ -78,13 +79,13 @@ int tiff_header_reader_read_ifd0(char *param_1,int *param_2,uint32_t param_3)
   
   puVar3 = (uint32_t *)local_20;
   iVar2 = 0;
-  bVar1 = tiff_header_reader_match_magic(param_1,param_2);
+  bVar1 = tiff_header_reader_match_magic(self, stream);
   if (bVar1) {
     iStack_c = 0;
-    (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&iStack_c,1,4);
+    (((vtbl_entry*)(*stream))[4].fn)((int)((vtbl_entry*)(*stream))[4].adj + (int)stream, &iStack_c, 1, 4);
     if (iStack_c != 0) {
-      *puVar3 = param_3;
-      iVar2 = tiff_ifd_walker_walk_ifd((TiffIfdWalker *)(uintptr_t)(param_1),(int *)0x0,iStack_c,param_2,(int *)*puVar3);
+      *puVar3 = tag_factory;
+      iVar2 = tiff_ifd_walker_walk_ifd(&self->walker, (int *)0x0, iStack_c, stream, (int *)*puVar3);
     }
   }
   return iVar2;
@@ -94,10 +95,10 @@ int tiff_header_reader_read_ifd0(char *param_1,int *param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void tiff_header_reader_free_tree(void *param_1,uint32_t param_2)
+void tiff_header_reader_free_tree(TiffHeaderReader *self, uint32_t root_node)
 
 {
-  tiff_ifd_walker_free_tree((TiffIfdWalker *)(uintptr_t)(param_1),param_2);
+  tiff_ifd_walker_free_tree(&self->walker, (int)root_node);
   return;
 }
 
@@ -107,12 +108,13 @@ void tiff_header_reader_free_tree(void *param_1,uint32_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool tiff_header_reader_match_magic(void *param_1,int *param_2)
+bool tiff_header_reader_match_magic(TiffHeaderReader *self, int *stream)
 
 {
   short sStack_a;
   
+  (void)self;
   sStack_a = 0;
-  (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&sStack_a,1,2);
+  (((vtbl_entry*)(*stream))[3].fn)((int)((vtbl_entry*)(*stream))[3].adj + (int)stream, &sStack_a, 1, 2);
   return _DAT_105b5acc/*ROM*/ == sStack_a;
 }

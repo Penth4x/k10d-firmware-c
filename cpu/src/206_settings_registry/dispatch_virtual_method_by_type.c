@@ -25,7 +25,7 @@ uint32_t dispatch_virtual_method_by_type(int param_1,int *param_2,uint32_t param
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = tiff_byte_order_util_type_size(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
+  iVar2 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)(param_1 + 2));
   if (iVar2 == 1) {
     iVar2 = *param_2;
     sVar1 = *(short *)(iVar2 + 0x10);

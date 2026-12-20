@@ -22,7 +22,7 @@ uint32_t dispatch_virtual_by_type(int param_1,int *param_2,uint32_t param_3,uint
   int iVar1;
   uint32_t uStack_c;
   
-  iVar1 = tiff_byte_order_util_type_size(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
+  iVar1 = tiff_byte_order_util_type_size((TiffByteOrderUtil *)(uintptr_t)(_DAT_80049078/*SDRAM*/),*(uint16_t *)(param_1 + 2));
   if (iVar1 == 1) {
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,param_4,*(uint32_t *)(param_1 + 4),

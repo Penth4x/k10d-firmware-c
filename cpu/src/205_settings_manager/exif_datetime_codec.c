@@ -12,22 +12,22 @@
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t exif_datetime_codec_get_instance(void)
+ExifDatetimeCodec *exif_datetime_codec_get_instance(void)
 
 {
   if (_DAT_80049014/*SDRAM*/ == 0) {
     _DAT_80049014/*SDRAM*/ = 1;
-    exif_datetime_codec_new(0x80049010/*SDRAM*/);
+    exif_datetime_codec_new((ExifDatetimeCodec *)0x80049010/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010588/*SDRAM*/);
   }
-  return 0x80049010/*SDRAM*/;
+  return (ExifDatetimeCodec *)0x80049010/*SDRAM*/;
 }
 
 /* @k10d exif_datetime_codec_parse @ 0x1049c676
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_datetime_codec_parse(uint32_t param_1,byte *param_2,uint16_t *param_3)
+void exif_datetime_codec_parse(ExifDatetimeCodec *self, byte *param_2, uint16_t *param_3)
 
 {
   byte bVar1;
@@ -65,7 +65,7 @@ void exif_datetime_codec_parse(uint32_t param_1,byte *param_2,uint16_t *param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_datetime_codec_format(uint32_t param_1,void *param_2,char *param_3)
+void exif_datetime_codec_format(ExifDatetimeCodec *self, void *param_2, char *param_3)
 
 {
   char cVar1;
@@ -110,11 +110,11 @@ void exif_datetime_codec_format(uint32_t param_1,void *param_2,char *param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_datetime_codec_new(int param_1)
+void exif_datetime_codec_new(ExifDatetimeCodec *self)
 
 {
-  if (param_1 == 0) {
-    heap_alloc((void *)1);
+  if (self == (ExifDatetimeCodec *)0x0) {
+    heap_alloc((void *)sizeof(ExifDatetimeCodec));
   }
   return;
 }
@@ -123,11 +123,11 @@ void exif_datetime_codec_new(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_datetime_codec_delete(int param_1,uint param_2)
+void exif_datetime_codec_delete(ExifDatetimeCodec *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ExifDatetimeCodec *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

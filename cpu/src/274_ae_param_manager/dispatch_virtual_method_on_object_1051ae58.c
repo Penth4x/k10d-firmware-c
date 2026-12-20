@@ -43,8 +43,8 @@ uint32_t dispatch_virtual_method_on_object_1051ae58(int param_1)
     store_two_words_at_offset((uint32_t)(pcVar3),*(uint32_t *)(*(int *)(param_1 + 4) + 0xc),
                  *(uint32_t *)(*(int *)(param_1 + 4) + 0x10));
     store_three_words_at_offset_0x14((uint32_t)(pcVar3),*(uint32_t *)(param_1 + 8),uVar4,0);
-    uVar2 = tiff_byte_order_util_get_instance();
-    iVar5 = tiff_byte_order_util_decode(uVar2,auStack_a);
+    uVar2 = (uint32_t)(uintptr_t)tiff_byte_order_util_get_instance();
+    iVar5 = tiff_byte_order_util_decode((TiffByteOrderUtil *)(uintptr_t)(uVar2),auStack_a);
     if (iVar5 == 1) {
       uVar1 = 1;
     }

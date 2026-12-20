@@ -21,7 +21,7 @@ void initialize_heap_pointers(void)
 
 {
   void *pv_alloc_;
-  _DAT_80049078/*SDRAM*/ = tiff_byte_order_util_get_instance();
+  _DAT_80049078/*SDRAM*/ = (uint32_t)(uintptr_t)tiff_byte_order_util_get_instance();
   pv_alloc_ = get_system_heap();
   _DAT_8004907c/*SDRAM*/ = (uintptr_t)pv_alloc_;
   return;

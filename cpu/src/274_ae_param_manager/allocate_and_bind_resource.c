@@ -25,7 +25,7 @@ int allocate_and_bind_resource(int param_1,int param_2)
   int iVar3;
   
   uVar1 = get_or_init_singleton_object_10517512();
-  iVar2 = tiff_header_reader_read_ifd0((char *)(param_1 + 0x3c),(int *)(param_1 + 0x14),(uint32_t)(uVar1));
+  iVar2 = tiff_header_reader_read_ifd0((TiffHeaderReader *)(uintptr_t)((char *)(param_1 + 0x3c)),(int *)(param_1 + 0x14),(uint32_t)(uVar1));
   iVar3 = 0;
   if (iVar2 != 0) {
     *(int *)(param_2 + 8) = iVar2;
