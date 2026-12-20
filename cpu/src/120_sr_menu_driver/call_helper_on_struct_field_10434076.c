@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host_mgr.h"
 #include "factory_test_host.h"
 
 void call_helper_on_struct_field_10434076(uint32_t param_x0)
@@ -18,7 +19,7 @@ void call_helper_on_struct_field_10434076(uint32_t param_x0)
 {
   int iVar1;
   
-  iVar1 = factory_test_host_mgr_get_instance();
+  iVar1 = (uint32_t)(uintptr_t)factory_test_host_mgr_get_instance();
   factory_test_host_trigger_and_wait((FactoryTestHost *)(uintptr_t)(*(void **)(iVar1 + 4)));
   return;
 }

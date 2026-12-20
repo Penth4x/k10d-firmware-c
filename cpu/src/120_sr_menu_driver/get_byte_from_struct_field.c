@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host_mgr.h"
 #include "factory_test_host.h"
 
 uint get_byte_from_struct_field(void)
@@ -22,7 +23,7 @@ uint get_byte_from_struct_field(void)
   int iVar1;
   byte bVar2;
   
-  iVar1 = factory_test_host_mgr_get_instance();
+  iVar1 = (uint32_t)(uintptr_t)factory_test_host_mgr_get_instance();
   bVar2 = factory_test_host_check_pin((FactoryTestHost *)(uintptr_t)(*(void **)(iVar1 + 4)));
   return (uint)bVar2;
 }
