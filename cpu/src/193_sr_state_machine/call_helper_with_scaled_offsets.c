@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 void call_helper_with_scaled_offsets(uint32_t param_1,void *param_2,short param_3,short param_4,uint32_t param_5,
                  uint16_t param_6,uint16_t param_7,uint16_t param_8,uint16_t param_9,

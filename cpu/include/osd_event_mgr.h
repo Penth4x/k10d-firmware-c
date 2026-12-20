@@ -35,6 +35,14 @@ _Static_assert(offsetof(OsdEventMgr, handlers) == 0x0c, "handlers at +0x0c");
 /* ── OsdEventEntry methods ──────────────────────────────────────────── */
 OsdEventEntry *osd_event_entry_new(OsdEventEntry *self);
 void osd_event_entry_delete(OsdEventEntry *self, uint flags);
+void osd_event_entry_set_id(OsdEventEntry *self, uint32_t id);
+uint32_t osd_event_entry_get_id(OsdEventEntry *self);
+void osd_event_entry_set_callback(OsdEventEntry *self, uint32_t callback);
+uint32_t osd_event_entry_dispatch(OsdEventEntry *self, int evt);
+void osd_event_entry_invoke_slot6(OsdEventEntry *self, uint32_t arg);
+void osd_event_entry_invoke_slot7(OsdEventEntry *self, uint32_t arg);
+void osd_event_entry_alloc_record(uint32_t *ptr);
+void osd_event_entry_destroy(int *self, uint flags);
 
 /* ── OsdEventMgr methods ────────────────────────────────────────────── */
 uint32_t osd_event_mgr_get_instance(void);

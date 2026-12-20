@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 void cls_105a8a1c_delete(cls_105a8a1c *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105a8a1c *)0x0) {
     *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105a8a1c/*ROM*/;
-    osd_base_delete(&param_1->base_105b40c4,0);
+    osd_base_delete((OsdBase *)&param_1->base_105b40c4,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

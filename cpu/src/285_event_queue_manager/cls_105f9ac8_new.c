@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 cls_105b40c4 * cls_105f9ac8_new(cls_105f9ac8 *param_1)
 
 {
   if ((param_1 != (cls_105f9ac8 *)0x0) ||
      (param_1 = (cls_105f9ac8 *)heap_alloc((void *)4), param_1 != (cls_105f9ac8 *)0x0)) {
-    osd_base_new((cls_105b40c4 *)param_1);
+    osd_base_new((OsdBase *)param_1);
     ((cls_105b40c4 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105f9ac8/*ROM*/);
   }
   return (cls_105b40c4 *)param_1;

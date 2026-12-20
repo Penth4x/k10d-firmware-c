@@ -16,18 +16,18 @@
 #include "funcs.h"
 
 #include "osd_triple_buffer.h"
-
 #include "osd_event_mgr.h"
+#include "osd_blitter.h"
 
 
 /* @k10d osd_blitter_set_stride @ 0x10490064
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * @end */
-void osd_blitter_set_stride(int param_1)
+void osd_blitter_set_stride(void *disp_ctx)
 
 {
-  store_param2_to_dat_400403d4(*(uint32_t *)(param_1 + 0x14),0xff00);
+  store_param2_to_dat_400403d4(*(uint32_t *)((char *)disp_ctx + 0x14),0xff00);
   return;
 }
 
@@ -52,7 +52,7 @@ void osd_blitter_set_stride(int param_1)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
+uint32_t osd_blitter_configure_readout(void *disp_ctx,int mode,int submode)
 
 {
   uint32_t uVar1;
@@ -78,34 +78,34 @@ uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
   } frame_;
   puVar6 = (uint8_t *)frame_.auStack_a0;
   puVar6_h = (uint16_t *)frame_.auStack_a0;
-  deactivate_display_state(param_1);
-  frame_.iStack_88 = set_high_bit_of_field(param_1);
+  deactivate_display_state((int)disp_ctx);
+  frame_.iStack_88 = set_high_bit_of_field((int)disp_ctx);
   frame_.iStack_84 = frame_.iStack_88 + 0x4b000;
   iVar5 = frame_.iStack_88 + 0x5dc00;
-  uVar1 = set_high_bit_of_read_value(param_1);
+  uVar1 = set_high_bit_of_read_value((int)disp_ctx);
   frame_.uStack_20 = 1;
-  if (param_3 == 0) {
-    bVar2 = test_flag_set(*(void **)(param_1 + 0x1c));
+  if (submode == 0) {
+    bVar2 = test_flag_set(*(void **)((char *)disp_ctx + 0x1c));
     if (bVar2) {
-      init_object_with_two_ids_1048fe52(param_1,uVar1,frame_.iStack_88);
+      init_object_with_two_ids_1048fe52((int)disp_ctx,uVar1,frame_.iStack_88);
     }
     else {
-      activate_sr_mode_state(param_1,uVar1,frame_.iStack_88);
+      activate_sr_mode_state((int)disp_ctx,uVar1,frame_.iStack_88);
     }
   }
-  else if (param_3 == 1) {
-    activate_sr_mode_state(param_1,uVar1,frame_.iStack_88);
+  else if (submode == 1) {
+    activate_sr_mode_state((int)disp_ctx,uVar1,frame_.iStack_88);
   }
-  else if (param_3 == 2) {
-    init_object_with_two_flags_1048fed8(param_1,uVar1,frame_.iStack_88);
+  else if (submode == 2) {
+    init_object_with_two_flags_1048fed8((int)disp_ctx,uVar1,frame_.iStack_88);
   }
-  else if (param_3 == 3) {
-    init_object_with_two_ids_1048fe52(param_1,uVar1,frame_.iStack_88);
+  else if (submode == 3) {
+    init_object_with_two_ids_1048fe52((int)disp_ctx,uVar1,frame_.iStack_88);
   }
-  else if (param_3 == 4) {
-    init_object_state_and_callers(param_1,uVar1,frame_.iStack_88);
+  else if (submode == 4) {
+    init_object_state_and_callers((int)disp_ctx,uVar1,frame_.iStack_88);
   }
-  switch(param_2) {
+  switch(mode) {
   case 0:
     frame_.iStack_3c = 1;
     iVar3 = 0;
@@ -113,43 +113,43 @@ uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
       uVar1 = *(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       puVar6_h[3] = 0x50;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)((uint)uVar1 >> 8);
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)uVar1;
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,iVar5,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,iVar5,puVar6[3],puVar6_h[3]);
       uVar1 = *(uint32_t *)(DAT_105b3f98/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       puVar6_h[3] = 0x50;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88 + 0x50,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88 + 0x50,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)((uint)uVar1 >> 8);
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84 + 0x28,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84 + 0x28,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)uVar1;
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,iVar5 + 0x28,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,iVar5 + 0x28,puVar6[3],puVar6_h[3]);
       uVar1 = *(uint32_t *)(DAT_105b3f9c/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       puVar6_h[3] = 0x50;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88 + 0xa0,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88 + 0xa0,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)((uint)uVar1 >> 8);
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84 + 0x50,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84 + 0x50,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)uVar1;
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,iVar5 + 0x50,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,iVar5 + 0x50,puVar6[3],puVar6_h[3]);
       uVar1 = *(uint32_t *)(DAT_105b3fa0/*ROM*/ + iVar3);
       puVar6[3] = (char)((uint)uVar1 >> 0x10);
       puVar6_h[3] = 0x50;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88 + 0xf0,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88 + 0xf0,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)((uint)uVar1 >> 8);
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84 + 0x78,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84 + 0x78,puVar6[3],puVar6_h[3]);
       puVar6[3] = (char)uVar1;
       puVar6_h[3] = 0x28;
-      osd_blitter_fill_2d(param_1,0x140,0xf0,iVar5 + 0x78,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,iVar5 + 0x78,puVar6[3],puVar6_h[3]);
       iVar5 = iVar5 + 0xa0;
       frame_.iStack_84 = frame_.iStack_84 + 0xa0;
       frame_.iStack_88 = frame_.iStack_88 + 0x140;
@@ -164,23 +164,23 @@ uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
     do {
       puVar6[3] = cVar4;
       puVar6_h[3] = 0x38;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,iVar5,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,iVar5,puVar6[3],puVar6_h[3]);
       puVar6[3] = cVar4 + '\x1a';
       puVar6_h[3] = 0x38;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,iVar5 + 0x38,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,iVar5 + 0x38,puVar6[3],puVar6_h[3]);
       puVar6[3] = cVar4 + '4';
       puVar6_h[3] = 0x38;
-      osd_blitter_fill_2d(param_1,0x280,0x1e0,iVar5 + 0x70,puVar6[3],puVar6_h[3]);
+      osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,iVar5 + 0x70,puVar6[3],puVar6_h[3]);
       iVar5 = iVar5 + 0xa8;
       cVar4 = cVar4 + 'N';
       frame_.iStack_78 = frame_.iStack_78 + -1;
     } while (-1 < frame_.iStack_78);
     puVar6[3] = 0;
     puVar6_h[3] = 0x44;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xff;
     puVar6_h[3] = 0x44;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88 + 0x23c,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88 + 0x23c,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x80;
     iVar3 = 0x1e0;
     puVar6_h[3] = 0x1e0;
@@ -194,77 +194,77 @@ uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
   case 8:
   case 9:
   case 10:
-    iVar3 = (param_2 + -2) * 4;
+    iVar3 = (mode + -2) * 4;
     puVar6[3] = (char)((uint)*(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3) >> 0x10);
     puVar6_h[3] = 0x280;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
     puVar6[3] = (char)((uint)*(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3) >> 8);
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
     puVar6[3] = (char)*(uint32_t *)(DAT_105b3f94/*ROM*/ + iVar3);
     puVar6_h[3] = 0x140;
     break;
   case 0xb:
     puVar6[3] = 0;
     puVar6_h[3] = 0x280;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x80;
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x80;
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x140,0xf0,iVar5,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,iVar5,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xff;
     puVar6_h[3] = 0x280;
-    osd_blitter_fill_2d(param_1,0x280,0xf0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0xf0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0;
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x280,0x32,frame_.iStack_88 + 0x1dba0,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x32,frame_.iStack_88 + 0x1dba0,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xa9;
     puVar6_h[3] = 200;
-    osd_blitter_fill_2d(param_1,0x280,0x50,frame_.iStack_88 + 0x96dc,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x50,frame_.iStack_88 + 0x96dc,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x14;
     puVar6_h[3] = 200;
-    osd_blitter_fill_2d(param_1,0x280,0x50,frame_.iStack_88 + 0x352dc,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x50,frame_.iStack_88 + 0x352dc,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x4c;
     puVar6_h[3] = 0x48;
-    osd_blitter_fill_2d(param_1,0x280,0x50,frame_.iStack_88 + 0x1f408,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x50,frame_.iStack_88 + 0x1f408,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x96;
     puVar6_h[3] = 0x28;
-    osd_blitter_fill_2d(param_1,0x280,0x50,frame_.iStack_88 + 0x1f460,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x50,frame_.iStack_88 + 0x1f460,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x96;
     puVar6_h[3] = 0x28;
-    osd_blitter_fill_2d(param_1,0x280,0x50,frame_.iStack_88 + 0x1f5f8,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x50,frame_.iStack_88 + 0x1f5f8,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x1d;
     puVar6_h[3] = 0x48;
-    osd_blitter_fill_2d(param_1,0x280,0x50,frame_.iStack_88 + 0x1f630,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x50,frame_.iStack_88 + 0x1f630,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xff;
     puVar6_h[3] = 8;
-    osd_blitter_fill_2d(param_1,0x280,0x18,frame_.iStack_88 + 0x23b3c,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x18,frame_.iStack_88 + 0x23b3c,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xff;
     puVar6_h[3] = 0x18;
-    osd_blitter_fill_2d(param_1,0x280,8,frame_.iStack_88 + 0x24f34,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,8,frame_.iStack_88 + 0x24f34,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x55;
     puVar6_h[3] = 0x24;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x52d04,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x52d04,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xff;
     puVar6_h[3] = 0x24;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x52e18,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x52e18,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x2c;
     puVar6_h[3] = 0x14;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x52d30,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x52d30,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x2c;
     puVar6_h[3] = 0x14;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x52dfc,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x52dfc,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0xff;
     puVar6_h[3] = 0x24;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x65904,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x65904,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x6b;
     puVar6_h[3] = 0x24;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x65a18,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x65a18,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x15;
     puVar6_h[3] = 0x14;
-    osd_blitter_fill_2d(param_1,0x140,0x28,frame_.iStack_88 + 0x65930,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0x28,frame_.iStack_88 + 0x65930,puVar6[3],puVar6_h[3]);
     frame_.iStack_84 = frame_.iStack_88 + 0x659fc;
     puVar6[3] = 0x15;
     puVar6_h[3] = 0x14;
@@ -273,23 +273,23 @@ uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
   case 0xc:
     puVar6[3] = 0xff;
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0;
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88 + 0x140,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88 + 0x140,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x80;
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
     puVar6[3] = 0x80;
     puVar6_h[3] = 0x140;
     break;
   case 0xd:
     puVar6[3] = (char)((uint)_DAT_105b3fb8/*ROM*/ >> 0x10);
     puVar6_h[3] = 0x280;
-    osd_blitter_fill_2d(param_1,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x280,0x1e0,frame_.iStack_88,puVar6[3],puVar6_h[3]);
     puVar6[3] = (char)((uint)_DAT_105b3fb8/*ROM*/ >> 8);
     puVar6_h[3] = 0x140;
-    osd_blitter_fill_2d(param_1,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
+    osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,0xf0,frame_.iStack_84,puVar6[3],puVar6_h[3]);
     puVar6[3] = (char)_DAT_105b3fb8/*ROM*/;
     puVar6_h[3] = 0x140;
     break;
@@ -300,11 +300,11 @@ uint32_t osd_blitter_configure_readout(int param_1,int param_2,int param_3)
   iVar3 = 0xf0;
   frame_.iStack_84 = iVar5;
 LAB_1049075a:
-  osd_blitter_fill_2d(param_1,0x140,iVar3,frame_.iStack_84,puVar6[3],puVar6_h[3]);
+  osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,iVar3,frame_.iStack_84,puVar6[3],puVar6_h[3]);
 LAB_1049076e:
-  sr_enable_channels(param_1,0);
+  sr_enable_channels((int)disp_ctx,0);
 LAB_10490778:
-  display_output_enable(param_1);
+  display_output_enable((int)disp_ctx);
   return frame_.uStack_20;
 }
 
@@ -466,7 +466,7 @@ uint32_t osd_blitter_get_sensor(void)
 {
   if (_DAT_80048ee8/*SDRAM*/ == 0) {
     _DAT_80048ee8/*SDRAM*/ = 1;
-    osd_blitter_new((cls_105b4094 *)0x80048ee0/*SDRAM*/);
+    osd_blitter_new((OsdBlitter *)0x80048ee0/*SDRAM*/);
     prepend_to_singly_linked_list((uint32_t *)0x80010464/*SDRAM*/);
   }
   return 0x80048ee0/*SDRAM*/;
@@ -487,17 +487,17 @@ uint32_t osd_blitter_get_sensor(void)
  *   the argument. The specific role of the constructed object is not determinable from the
  *   provided pseudocode and callees.
  * @end */
-void osd_blitter_alloc_subobject(cls_105b4094 *param_1,uint32_t param_2)
+void osd_blitter_alloc_subobject(OsdBlitter *self,uint32_t arg)
 
 {
   int *piVar1;
   
   piVar1 = (int *)heap_alloc((void *)0x38);
-  param_1->field_0x4 = (uintptr_t)((void *)piVar1);
+  self->child = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
     cls_105b3fbc_new(piVar1);
     (((vtbl_entry*)(*piVar1))[3].fn)
-              ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),param_2);
+              ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),arg);
   }
   return;
 }
@@ -508,14 +508,14 @@ void osd_blitter_alloc_subobject(cls_105b4094 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * @end */
-uint32_t osd_blitter_invalidate(cls_105b4094 *param_1)
+uint32_t osd_blitter_invalidate(OsdBlitter *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)param_1->field_0x4;
+  iVar1 = *(int *)self->child;
   (((vtbl_entry*)(iVar1))[4].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[4].adj),0);
+            ((void *)((int)self->child + (int)((vtbl_entry*)(iVar1))[4].adj),0);
   return 1;
 }
 
@@ -533,16 +533,16 @@ uint32_t osd_blitter_invalidate(cls_105b4094 *param_1)
  *   writes 0 to param_1+4 to clear the reference. This is a standard C++ member cleanup or
  *   release pattern.
  * @end */
-void osd_blitter_release_child(cls_105b4094 *param_1)
+void osd_blitter_release_child(OsdBlitter *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->child;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  param_1->field_0x4 = (uintptr_t)((void *)0x0);
+  self->child = (void *)0x0;
   return;
 }
 
@@ -557,16 +557,16 @@ void osd_blitter_release_child(cls_105b4094 *param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b4094; returns param_1
  * @end */
-cls_1059e380 * osd_blitter_new(cls_105b4094 *obj)
+OsdBlitter * osd_blitter_new(OsdBlitter *obj)
 
 {
-  if ((obj != (cls_105b4094 *)0x0) ||
-     (obj = (cls_105b4094 *)heap_alloc((void *)8), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
+  if ((obj != (OsdBlitter *)0x0) ||
+     (obj = (OsdBlitter *)heap_alloc((void *)8), (OsdBlitter *)obj != (OsdBlitter *)0x0)) {
     cls_1059e380_new((cls_1059e380 *)obj);
-    ((cls_1059e380 *)obj)->field_0x0 = (uint32_t)&DAT_105b4094/*ROM*/;
-    ((cls_1059e380 *)obj)->field1_0x4 = (uint32_t)(void *)0x0;
+    obj->vtable = (const vtbl_entry *)&DAT_105b4094/*ROM*/;
+    obj->child = (void *)0x0;
   }
-  return (cls_1059e380 *)obj;
+  return obj;
 }
 
 
@@ -580,20 +580,20 @@ cls_1059e380 * osd_blitter_new(cls_105b4094 *obj)
  * summary:
  *   VERIFIED: stores vtable 0x105b4094 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void osd_blitter_delete(cls_105b4094 *param_1,uint param_2)
+void osd_blitter_delete(OsdBlitter *self,uint flags)
 
 {
   int *piVar1;
   
-  if (param_1 != (cls_105b4094 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)(&DAT_105b4094/*ROM*/);
-    piVar1 = (int *)param_1->field_0x4;
+  if (self != (OsdBlitter *)0x0) {
+    self->vtable = (const vtbl_entry *)&DAT_105b4094/*ROM*/;
+    piVar1 = (int *)self->child;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
-    reset_vtable_and_free_if_owned_1042792a(&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    reset_vtable_and_free_if_owned_1042792a((uint32_t *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -641,12 +641,12 @@ void osd_idle_task(void)
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b40c4; returns param_1
  * @end */
-void osd_base_new(cls_105b40c4 *obj)
+void osd_base_new(OsdBase *obj)
 
 {
-  if ((obj != 0) ||
-     (obj = (cls_105b40c4 *)heap_alloc((void *)4), obj != 0)) {
-    obj->field_0x0 = (uint32_t)&DAT_105b40c4/*ROM*/;
+  if ((obj != (OsdBase *)0x0) ||
+     (obj = (OsdBase *)heap_alloc((void *)4), obj != (OsdBase *)0x0)) {
+    obj->vtable = (const vtbl_entry *)&DAT_105b40c4/*ROM*/;
   }
   return;
 }
@@ -665,11 +665,11 @@ void osd_base_new(cls_105b40c4 *obj)
  *   vtable pointer. If param_2 has bit 0 set, it calls heap_free to deallocate the object.
  *   It is called by deleting destructors of other classes to clean up this base/member.
  * @end */
-void osd_base_delete(cls_105b40c4 *param_1, uint param_2)
+void osd_base_delete(OsdBase *self, uint flags)
 
 {
-  if ((param_1 != (cls_105b40c4 *)0x0) && (param_1->field_0x0 = (uint32_t)&DAT_105b40c4/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (OsdBase *)0x0) && (self->vtable = (const vtbl_entry *)&DAT_105b40c4/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

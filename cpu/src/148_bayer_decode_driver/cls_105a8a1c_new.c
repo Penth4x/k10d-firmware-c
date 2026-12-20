@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 cls_105b40c4 * cls_105a8a1c_new(cls_105a8a1c *obj_ptr)
 
@@ -19,7 +20,7 @@ cls_105b40c4 * cls_105a8a1c_new(cls_105a8a1c *obj_ptr)
 
   if ((obj_ptr != (cls_105a8a1c *)0x0) ||
      (obj_ptr = (cls_105a8a1c *)heap_alloc((void *)0x40), obj_ptr != (cls_105a8a1c *)0x0)) {
-    osd_base_new((cls_105b40c4 *)obj_ptr);
+    osd_base_new((OsdBase *)obj_ptr);
     ((cls_105b40c4 *)obj_ptr)->field_0x0 = (uintptr_t)(&DAT_105a8a1c/*ROM*/);
     byte_offset = 0;
     loop_count = 2;

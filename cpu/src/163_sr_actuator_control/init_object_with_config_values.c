@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 uint32_t init_object_with_config_values(void *param_1)
 

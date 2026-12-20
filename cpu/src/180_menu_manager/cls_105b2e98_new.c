@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 cls_105b2e98 * cls_105b2e98_new(cls_105b2e98 *param_1)
 

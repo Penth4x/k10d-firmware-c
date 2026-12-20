@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_event_mgr.h"
 
 void wait_for_flag_then_toggle_state(int param_1)
 

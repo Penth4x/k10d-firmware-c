@@ -231,14 +231,14 @@ uint32_t osd_tb_stub_false(void)
  *   cls_105b4130. The specific roles of the callees are unknown, so the behavior is
  *   described mechanically.
  * @end */
-void osd_tb_yuv_alpha_flush_read(cls_105b4130 *param_1)
+void osd_tb_yuv_alpha_flush_read(OsdTripleBufferYuvAlpha *self)
 
 {
   uint32_t uVar1;
   uint32_t uVar2;
   
   uVar1 = get_or_init_sram_block_1052b6fc();
-  uVar2 = osd_tb_select_channel((void *)param_1);
+  uVar2 = osd_tb_select_channel((void *)self);
   transfer_sr_calibration_data((void *)uVar1, uVar2, 1);
   return;
 }
@@ -257,14 +257,14 @@ void osd_tb_yuv_alpha_flush_read(cls_105b4130 *param_1)
  *   1. It is virtual method slot 3 of class cls_105b4130. The specific roles of the callees
  *   are unknown, so the operation is described mechanically.
  * @end */
-void osd_tb_yuv_alpha_flush_active(cls_105b4130 *param_1)
+void osd_tb_yuv_alpha_flush_active(OsdTripleBufferYuvAlpha *self)
 
 {
   uint32_t uVar1;
   uint32_t uVar2;
   
   uVar1 = get_or_init_sram_block_1052b6fc();
-  uVar2 = osd_tb_select_buffer((void *)param_1);
+  uVar2 = osd_tb_select_buffer((void *)self);
   transfer_sr_calibration_data((void *)uVar1, uVar2, 1);
   return;
 }
@@ -297,14 +297,14 @@ uint32_t osd_tb_stub_true(void)
  *   transfer_sr_calibration_data along with a zero. It is virtual slot 2 of cls_105b4160.
  *   No camera-specific behavior is evident from the pseudocode or callee names.
  * @end */
-void osd_tb_yuv420_flush_read(cls_105b4160 *param_1)
+void osd_tb_yuv420_flush_read(OsdTripleBufferYuv420 *self)
 
 {
   uint32_t uVar1;
   uint32_t uVar2;
   
   uVar1 = get_or_init_sram_block_1052b6fc();
-  uVar2 = osd_tb_select_channel((void *)param_1);
+  uVar2 = osd_tb_select_channel((void *)self);
   transfer_sr_calibration_data((void *)uVar1, uVar2, 0);
   return;
 }
@@ -322,14 +322,14 @@ void osd_tb_yuv420_flush_read(cls_105b4160 *param_1)
  *   transfer_sr_calibration_data along with a zero. It is virtual slot 3 of cls_105b4160.
  *   No camera-specific behavior is evident from the pseudocode or callee names.
  * @end */
-void osd_tb_yuv420_flush_active(cls_105b4160 *param_1)
+void osd_tb_yuv420_flush_active(OsdTripleBufferYuv420 *self)
 
 {
   uint32_t uVar1;
   uint32_t uVar2;
   
   uVar1 = get_or_init_sram_block_1052b6fc();
-  uVar2 = osd_tb_select_buffer((void *)param_1);
+  uVar2 = osd_tb_select_buffer((void *)self);
   transfer_sr_calibration_data((void *)uVar1, uVar2, 0);
   return;
 }

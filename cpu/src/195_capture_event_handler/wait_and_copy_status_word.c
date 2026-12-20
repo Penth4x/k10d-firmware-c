@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_event_mgr.h"
 
 void wait_and_copy_status_word(int param_1)
 

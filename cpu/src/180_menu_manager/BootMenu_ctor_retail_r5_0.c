@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "si_all_on_screen.h"
 #include "lens_com_check_screen.h"
+#include "osd_blitter.h"
 #include "modset_parser.h"
 
 /* WARNING: Struct "cls_105b2b70": ignoring overlapping field "field_0x8" */

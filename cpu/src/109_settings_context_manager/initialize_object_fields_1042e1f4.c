@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t initialize_object_fields_1042e1f4(int param_1, uint32_t param_x1)

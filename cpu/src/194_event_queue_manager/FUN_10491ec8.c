@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_event_mgr.h"
 void FUN_10491ec8(uint32_t *param_1,uint32_t param_2)
 
 {

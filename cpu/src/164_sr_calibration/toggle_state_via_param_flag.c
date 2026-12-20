@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 void toggle_state_via_param_flag(int param_1,int param_2)
 
@@ -26,7 +27,7 @@ void toggle_state_via_param_flag(int param_1,int param_2)
   }
   else {
     allocate_display_buffers_and_enable(param_1);
-    osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0x54),0,0);
+    osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0x54),0,0);
   }
   return;
 }

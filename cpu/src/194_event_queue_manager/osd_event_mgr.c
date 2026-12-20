@@ -122,7 +122,7 @@ void osd_event_mgr_dispatch_all(OsdEventMgr *self, uint32_t arg1)
   int *begin;
   int *end;
 
-  osd_event_entry_set_callback((int)self, (uint32_t)arg1);
+  osd_event_entry_set_callback(&self->base, (uint32_t)arg1);
   begin = (int *)(uintptr_t)self->handlers.begin;
   end   = (int *)(uintptr_t)self->handlers.end;
   if (begin != end) {
@@ -210,10 +210,10 @@ void osd_event_mgr_delete(OsdEventMgr *self, uint flags)
  *   (cls_105b4188 and cls_105b41d0), suggesting it is a simple setter or state-update
  *   operation within a polymorphic interface. No other side effects or callees are present.
  * @end */
-void osd_event_entry_set_id(cls_105b41d0 *param_1,uint32_t param_2)
+void osd_event_entry_set_id(OsdEventEntry *self,uint32_t id)
 
 {
-  param_1->field_0x0 = param_2;
+  self->handler_id = id;
   return;
 }
 
@@ -226,10 +226,10 @@ void osd_event_entry_set_id(cls_105b41d0 *param_1,uint32_t param_2)
  *   Reached from the candidate only through 2 vtable slots; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t osd_event_entry_get_id(uint32_t *param_1)
+uint32_t osd_event_entry_get_id(OsdEventEntry *self)
 
 {
-  return *param_1;
+  return self->handler_id;
 }
 
 
@@ -241,10 +241,10 @@ uint32_t osd_event_entry_get_id(uint32_t *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void osd_event_entry_set_callback(int param_1,uint32_t param_2)
+void osd_event_entry_set_callback(OsdEventEntry *self,uint32_t callback)
 
 {
-  *(uint32_t *)(param_1 + 4) = param_2;
+  self->callback_ptr = callback;
   return;
 }
 
@@ -254,21 +254,21 @@ void osd_event_entry_set_callback(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * @end */
-uint32_t osd_event_entry_dispatch(cls_105b41d0 *param_1,int param_2)
+uint32_t osd_event_entry_dispatch(OsdEventEntry *self,int evt)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = param_1->field_0x0;
-  if (iVar1 == param_2) {
-    (((vtbl_entry*)(param_1->field_0x8))[6].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x8))[6].adj,iVar1);
+  iVar1 = self->handler_id;
+  if (iVar1 == evt) {
+    (((vtbl_entry*)(self->vtable))[6].fn)
+              ((int)&self->handler_id + (int)((vtbl_entry*)(self->vtable))[6].adj,iVar1);
     uVar2 = 1;
   }
-  else if (iVar1 + 200 == param_2) {
-    (((vtbl_entry*)(param_1->field_0x8))[7].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x8))[7].adj,iVar1);
+  else if (iVar1 + 200 == evt) {
+    (((vtbl_entry*)(self->vtable))[7].fn)
+              ((int)&self->handler_id + (int)((vtbl_entry*)(self->vtable))[7].adj,iVar1);
     uVar2 = 1;
   }
   else {
@@ -283,14 +283,14 @@ uint32_t osd_event_entry_dispatch(cls_105b41d0 *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * @end */
-void osd_event_entry_invoke_slot6(cls_105b41d0 *param_1,uint32_t param_2)
+void osd_event_entry_invoke_slot6(OsdEventEntry *self,uint32_t arg)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->callback_ptr;
   if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1,param_2);
+    (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1,arg);
   }
   return;
 }
@@ -301,14 +301,14 @@ void osd_event_entry_invoke_slot6(cls_105b41d0 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 194_event_queue_manager (unit names are model-proposed)
  * @end */
-void osd_event_entry_invoke_slot7(cls_105b41d0 *param_1,uint32_t param_2)
+void osd_event_entry_invoke_slot7(OsdEventEntry *self,uint32_t arg)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->callback_ptr;
   if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,param_2);
+    (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1,arg);
   }
   return;
 }

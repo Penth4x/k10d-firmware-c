@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 void invoke_three_callbacks_if_valid(int param_1)
 
 {
   if ((*(int *)(param_1 + 0xa4) != 0) && (*(int *)(param_1 + 0xa8) != 0)) {
     sr_state_machine(*(int *)(param_1 + 0xa0),*(int *)(param_1 + 0xa4),*(int *)(param_1 + 0xa8));
-    osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0xa0),9,0);
+    osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0xa0),9,0);
     trigger_sr_cal_transfer_104864a0(param_1);
   }
   return;

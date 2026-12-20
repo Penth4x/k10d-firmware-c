@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 void call_helper_with_field_0x20_10470d22(int param_1)
 
 {
-  osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0x20),0,0);
+  osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0x20),0,0);
   return;
 }

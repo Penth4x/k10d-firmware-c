@@ -79,4 +79,12 @@ uint32_t osd_tb_select_buffer(OsdTripleBuffer *self);
 uint32_t osd_tb_select_channel(OsdTripleBuffer *self);
 void osd_tb_toggle_state(OsdTripleBuffer *self);
 
+/* ── OsdTripleBuffer vtable slots ───────────────────────────────────── */
+uint32_t osd_tb_stub_false(void);
+uint32_t osd_tb_stub_true(void);
+void osd_tb_yuv_alpha_flush_read(OsdTripleBufferYuvAlpha *self);
+void osd_tb_yuv_alpha_flush_active(OsdTripleBufferYuvAlpha *self);
+void osd_tb_yuv420_flush_read(OsdTripleBufferYuv420 *self);
+void osd_tb_yuv420_flush_active(OsdTripleBufferYuv420 *self);
+
 #endif /* OSD_TRIPLE_BUFFER_H */

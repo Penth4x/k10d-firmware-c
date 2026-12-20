@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -39,7 +40,7 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
       set_struct_field_at_offset_4(param_3,0);
       uVar5 = read_struct_field_at_index_1046c7ca(param_3,0);
       if (uVar5 < 0xe) {
-        osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0xc),uVar5 & 0xffff,0);
+        osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0xc),uVar5 & 0xffff,0);
         uVar4 = 0;
       }
       else {

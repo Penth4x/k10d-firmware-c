@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_event_mgr.h"
 
 uint32_t ui_post_input(cls_105b4254 *param_1,uint32_t param_2)
 

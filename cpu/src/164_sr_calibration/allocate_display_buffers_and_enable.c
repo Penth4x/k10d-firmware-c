@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 void allocate_display_buffers_and_enable(int param_1)
 
@@ -22,7 +23,7 @@ void allocate_display_buffers_and_enable(int param_1)
     *(int *)(param_1 + 0x5c) = iVar3;
     if ((*(int *)(param_1 + 0x58) != 0) && (iVar3 != 0)) {
       sr_state_machine(*(int *)(param_1 + 0x54),*(int *)(param_1 + 0x58),iVar3);
-      osd_blitter_configure_readout(*(uint32_t *)(param_1 + 0x54),9,0);
+      osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0x54),9,0);
       trigger_sr_cal_transfer_1047142a(param_1);
       display_output_enable(*(uint32_t *)(param_1 + 0x54));
     }

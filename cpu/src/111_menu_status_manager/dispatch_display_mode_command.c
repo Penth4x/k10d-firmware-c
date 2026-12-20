@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 
 uint32_t * allocate_and_init_object_1052ba8e(uint32_t *obj_buf)
 

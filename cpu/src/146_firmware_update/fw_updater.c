@@ -24,6 +24,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_blitter.h"
 #include "fw_version.h"
 #include "cpucom_ring.h"
 #include "fw_updater.h"
