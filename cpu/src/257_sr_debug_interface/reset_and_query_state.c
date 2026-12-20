@@ -5,7 +5,7 @@
  *   Resets a state object via a helper call and returns a status value from a query
  *   function.
  * summary:
- *   Calls sr_driver_singleton to obtain a pointer, then calls module_array_getter with the
+ *   Calls nv_settings_subsystem_get_instance to obtain a pointer, then calls nv_settings_mgr_get_module with the
  *   second field of that structure and zero. Subsequently calls
  *   return_sram_address_0x8001e720 and returns the result of read_offset_0x14. The specific
  *   subsystem is not identifiable from the provided pseudocode and unknown callees.
@@ -20,8 +20,8 @@ uint32_t reset_and_query_state(void)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = sr_driver_singleton();
-  module_array_getter(*(void **)(iVar1 + 4),0);
+  iVar1 = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(void **)(iVar1 + 4),0);
   uVar2 = read_offset_0x14(return_sram_address_0x8001e720());
   return uVar2;
 }

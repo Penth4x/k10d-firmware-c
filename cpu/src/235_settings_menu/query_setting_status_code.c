@@ -35,9 +35,9 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
   puVar4 = frame_.auStack_24;
   puVar3 = (uint32_t *)frame_.auStack_24;
   if (param_5 == 0) {
-    iVar1 = get_or_create_singleton_object_10485138();
+    iVar1 = camera_settings_mgr_get_instance();
     settings_refresh_working_copy(*(void **)(iVar1 + 0x14));
-    iVar1 = get_or_create_singleton_object_10485138();
+    iVar1 = camera_settings_mgr_get_instance();
     iFlagSrc = (int)setting_get(*(int *)(iVar1 + 0x14),0xc2);
     puVar3 = (uint32_t *)puVar4;
   }

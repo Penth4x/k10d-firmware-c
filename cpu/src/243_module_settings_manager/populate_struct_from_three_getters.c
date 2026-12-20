@@ -17,7 +17,7 @@ uint32_t populate_struct_from_three_getters(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 0x10) = *(uint32_t *)(iVar1 + 8);
   iVar1 = get_or_create_singleton_object_104bb22a();
   *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   *(uint32_t *)(param_1 + 0x14) = *(uint32_t *)(iVar1 + 4);
   return 1;
 }

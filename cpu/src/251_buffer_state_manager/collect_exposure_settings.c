@@ -35,7 +35,7 @@ uint32_t collect_exposure_settings(void)
     uint8_t uStack_9;
   } frame_;
   puVar10 = frame_.auStack_34;
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   pvVar9 = *(void **)(iVar1 + 0x18);
   settings_refresh_working_copy(pvVar9);
   iVar1 = get_or_create_singleton_object_104fb12e();

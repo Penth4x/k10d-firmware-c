@@ -31,8 +31,8 @@ void init_sensor_readout_params(int param_1)
   uint uVar9;
   uint uStack_c;
   
-  iVar1 = sr_driver_singleton();
-  module_array_getter(*(void **)(iVar1 + 4),5);
+  iVar1 = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(void **)(iVar1 + 4),5);
   uVar2 = FUN_10435ec2();
   uVar4 = FUN_10435d02((int)uVar2);
   *(uint16_t *)(param_1 + 0x7e) = uVar4;

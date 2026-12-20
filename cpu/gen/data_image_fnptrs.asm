@@ -360,9 +360,9 @@
 	.SECTION	DP_1001dd54, CONST, LOCATE=0x1001dd54
 	.DATA.L	_media_root_mgr_delete
 	.SECTION	DP_1001dd68, CONST, LOCATE=0x1001dd68
-	.DATA.L	_cls_105ab808_delete
+	.DATA.L	_dcf_settings_proxy_delete
 	.SECTION	DP_1001dd7c, CONST, LOCATE=0x1001dd7c
-	.DATA.L	_cls_105ab8d4_delete
+	.DATA.L	_nv_settings_subsystem_delete
 	.SECTION	DP_1001dd8c, CONST, LOCATE=0x1001dd8c
 	.DATA.L	_cls_1059e508_delete
 	.SECTION	DP_1001dd9c, CONST, LOCATE=0x1001dd9c
@@ -428,7 +428,7 @@
 	.SECTION	DP_1001df7c, CONST, LOCATE=0x1001df7c
 	.DATA.L	_cls_105a00f4_delete
 	.SECTION	DP_1001df90, CONST, LOCATE=0x1001df90
-	.DATA.L	_cls_105ab92c_delete
+	.DATA.L	_camera_settings_mgr_delete
 	.SECTION	DP_1001dfe8, CONST, LOCATE=0x1001dfe8
 	.DATA.L	_svc_menu_mgr_delete
 	.SECTION	DP_1001dffc, CONST, LOCATE=0x1001dffc

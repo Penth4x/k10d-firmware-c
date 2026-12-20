@@ -34,7 +34,7 @@ uint32_t build_settings_output_array(int param_1,int *param_2)
   
   puVar8 = auStack_44;
   settings_refresh_working_copy(*(void **)(param_1 + 0x14));
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   iVar1 = *(int *)(iVar1 + 4);
   uVar2 = get_or_init_heap_block();
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));

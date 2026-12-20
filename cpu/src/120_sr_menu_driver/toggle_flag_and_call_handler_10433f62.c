@@ -5,8 +5,8 @@
  *   Sets a flag on an object, calls a handler with a related value, then clears the flag.
  * summary:
  *   The function writes the value 1 to a field at offset 0x28 of the object in param_1 via
- *   dispatch_context_request. It then obtains a pointer from sr_driver_singleton and passes
- *   the value at offset 4 of that pointer to invoke_virtual_methods_on_object_array.
+ *   dispatch_context_request. It then obtains a pointer from nv_settings_subsystem_get_instance and passes
+ *   the value at offset 4 of that pointer to nv_settings_mgr_save_modules.
  *   Finally, it writes 0 to the same field at offset 0x28 via dispatch_context_request,
  *   effectively bracketing the handler call with a set/clear operation on the object's
  *   state.
@@ -21,8 +21,8 @@ void toggle_flag_and_call_handler_10433f62(int param_1)
   int iVar1;
   
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,1,1);
-  iVar1 = sr_driver_singleton();
-  invoke_virtual_methods_on_object_array((char *)(*(uint32_t *)(iVar1 + 4)));
+  iVar1 = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_save_modules((char *)(*(uint32_t *)(iVar1 + 4)));
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,0,1);
   return;
 }

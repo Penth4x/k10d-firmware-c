@@ -9,7 +9,7 @@
  *   accessor functions (debug_flag_reader_0x08, debug_flag_reader_0x0c,
  *   check_magic_at_offset_0xc, check_magic_at_offset_0x10, debug_flag_writer_0x18) to get
  *   boolean values. It writes these values to offsets 0x14 through 0x18 of the structure
- *   pointed to by param_1. It also calls sr_driver_singleton and module_array_getter with a
+ *   pointed to by param_1. It also calls nv_settings_subsystem_get_instance and nv_settings_mgr_get_module with a
  *   constant argument of 3, likely for logging or state management, but the specific
  *   subsystem (e.g., AE, AF) is not identifiable from the provided callees.
  * @end */
@@ -25,8 +25,8 @@ void copy_sr_debug_flags_to_struct(void *dest_struct)
   bool flag_val;
   uint8_t *dest;
 
-  sr_driver = sr_driver_singleton();
-  module_array_getter(*(cls_105ab8ac **)(sr_driver + 4), 3);
+  sr_driver = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(cls_105ab8ac **)(sr_driver + 4), 3);
   sram_obj = (void *)return_sram_address_10435ae4();
   dest = (uint8_t *)dest_struct;
   flag_val = debug_flag_reader_0x08(sram_obj);

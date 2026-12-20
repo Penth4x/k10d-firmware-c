@@ -6,8 +6,8 @@
  *   boolean status.
  * summary:
  *   The function initializes local buffers and calls several helpers
- *   (get_or_init_sram_object_10483206, check_setting_0x9c_is_one,
- *   check_setting_0x3d_is_zero) to gather state. It then calls
+ *   (dcf_settings_proxy_get_instance, dcf_settings_proxy_is_file_num_mem_on,
+ *   dcf_settings_proxy_is_folder_date_mode) to gather state. It then calls
  *   call_function_at_offset_8_104767f8 with a parameter derived from param_1 to obtain an
  *   integer value. If this value is greater than 0x3e5 (997), it calls
  *   increment_file_number_if_needed to get a second value and checks if it is within the
@@ -40,8 +40,8 @@ uint32_t check_value_in_range_100_999(int param_1)
   
   puVar3 = auStack_40;
   init_small_struct_or_alloc(_cfg_20.auStack_20);
-  _cfg_20.auStack_20[0] = check_setting_0x9c_is_one((uint32_t)get_or_init_sram_object_10483206());
-  _cfg_20.uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
+  _cfg_20.auStack_20[0] = dcf_settings_proxy_is_file_num_mem_on((uint32_t)dcf_settings_proxy_get_instance());
+  _cfg_20.uStack_18 = dcf_settings_proxy_is_folder_date_mode((uint32_t)dcf_settings_proxy_get_instance());
   puVar3[3] = 0;
   puVar3[7] = 0;
   puVar3[0xb] = 0;

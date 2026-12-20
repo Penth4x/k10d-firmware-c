@@ -5,7 +5,7 @@
  *   Populates fields at offsets 8, 0xc, and 0x14 of the object pointed to by param_1 using
  *   values from two global state structures.
  * summary:
- *   The function retrieves pointers to two global structures via sr_driver_singleton and
+ *   The function retrieves pointers to two global structures via nv_settings_subsystem_get_instance and
  *   cpucom_channel_mgr_get_instance. It copies a 4-byte value from offset 4 of the
  *   first structure to offset 8 of the target object. It then calls wait_flg_obj with the
  *   address of offset 0xc in the target object and an argument of 0, likely initializing
@@ -22,7 +22,7 @@ uint32_t initialize_object_from_globals(int param_1, uint32_t param_x1)
 {
   int iVar1;
   
-  iVar1 = sr_driver_singleton();
+  iVar1 = nv_settings_subsystem_get_instance();
   *(uint32_t *)(param_1 + 8) = *(uint32_t *)(iVar1 + 4);
   wait_flg_obj((char *)(param_1 + 0xc),0);
   iVar1 = cpucom_channel_mgr_get_instance();

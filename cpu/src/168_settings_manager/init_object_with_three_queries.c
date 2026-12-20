@@ -6,12 +6,12 @@
  *   are non-zero.
  * summary:
  *   The function first calls eventflag_wai_flg with a pointer to offset 0x2c of the input
- *   object. If that call fails, it proceeds to call get_or_init_sram_object_10483206 to get
- *   a handle, then calls refresh_settings_and_compute_value_104832fc,
- *   refresh_settings_and_compute_value_1048332c, and refresh_and_compute_settings with that
+ *   object. If that call fails, it proceeds to call dcf_settings_proxy_get_instance to get
+ *   a handle, then calls dcf_settings_proxy_get_slot_field_a,
+ *   dcf_settings_proxy_get_slot_field_b, and dcf_settings_proxy_get_slot_field_c with that
  *   handle and a value from offset 0x68. If all three results are non-zero, it sets several
  *   byte flags at offsets 0x48-0x49 and stores the three results at offsets 0x74, 0x78, and
- *   0x7c. It also calls refresh_and_apply_settings and stores the result at 0x84. Finally,
+ *   0x7c. It also calls dcf_settings_proxy_get_slot_state and stores the result at 0x84. Finally,
  *   it calls set_flg_obj on the pointer at offset 0x2c.
  * @end */
 #include "frv_intrinsics.h"
@@ -33,10 +33,10 @@ void init_object_with_three_queries(int param_1)
   puVar1 = (uint32_t *)(param_1 + 0x2c);
   bVar6 = eventflag_wai_flg(puVar1,2,&uStack_c,iRam105a2af4);
   if (!bVar6) {
-    iVar2 = get_or_init_sram_object_10483206();
-    iVar3 = refresh_settings_and_compute_value_104832fc(iVar2,*(uint32_t *)(param_1 + 0x68));
-    iVar4 = refresh_settings_and_compute_value_1048332c(iVar2,*(uint32_t *)(param_1 + 0x68));
-    iVar5 = refresh_and_compute_settings(iVar2,*(uint32_t *)(param_1 + 0x68));
+    iVar2 = dcf_settings_proxy_get_instance();
+    iVar3 = dcf_settings_proxy_get_slot_field_a(iVar2,*(uint32_t *)(param_1 + 0x68));
+    iVar4 = dcf_settings_proxy_get_slot_field_b(iVar2,*(uint32_t *)(param_1 + 0x68));
+    iVar5 = dcf_settings_proxy_get_slot_field_c(iVar2,*(uint32_t *)(param_1 + 0x68));
     if (((iVar3 != 0) && (iVar4 != 0)) && (iVar5 != 0)) {
       *(uint8_t *)(param_1 + 0x49) = 1;
       *(uint8_t *)(param_1 + 0x4c) = 0;
@@ -46,7 +46,7 @@ void init_object_with_three_queries(int param_1)
       *(int *)(param_1 + 0x74) = iVar3;
       *(int *)(param_1 + 0x78) = iVar4;
       *(int *)(param_1 + 0x7c) = iVar5;
-      iVar2 = refresh_and_apply_settings(iVar2,*(uint32_t *)(param_1 + 0x68));
+      iVar2 = dcf_settings_proxy_get_slot_state(iVar2,*(uint32_t *)(param_1 + 0x68));
       *(int *)(param_1 + 0x84) = iVar2;
       *(bool *)(param_1 + 0x80) = iVar2 != 0;
       set_flg_obj(puVar1, 0x1);

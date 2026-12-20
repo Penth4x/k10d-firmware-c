@@ -18,7 +18,7 @@ cls_105ab830 * cls_1059f8d4_new(cls_1059f8d4 *this)
   if ((this != (cls_1059f8d4 *)0x0) ||
      (this = (cls_1059f8d4 *)heap_alloc((void *)4), this != (cls_1059f8d4 *)0x0)) {
     /* Base-class constructor, then install the derived vtable at offset 0. */
-    cls_105ab830_new((cls_105ab830 *)this);
+    nv_settings_block_base_new((cls_105ab830 *)this);
     ((cls_105ab830 *)this)->field_0x0 = (uint32_t)&DAT_1059f8d4/*ROM*/;
   }
   return (cls_105ab830 *)this;

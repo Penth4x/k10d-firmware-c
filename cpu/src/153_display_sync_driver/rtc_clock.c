@@ -57,7 +57,7 @@ void rtc_clock_delete(RtcClock *self, uint flags)
  * summary:
  *   The function takes a pointer to an object (param_1) and writes the return value of
  *   read_table_entry_field (called with the result of get_or_init_sram_buffer_104277bc and
- *   constant 0xb1) to offset +4. It then calls get_or_create_singleton_object_10485138 and
+ *   constant 0xb1) to offset +4. It then calls camera_settings_mgr_get_instance and
  *   copies the value at offset 0x20 of the returned pointer to offset +8 of the object. It
  *   returns 1. The specific roles of the callees are unknown, so the exact semantic meaning
  *   of the fields is indeterminate.
@@ -69,7 +69,7 @@ uint32_t rtc_clock_init(RtcClock *self)
 
   dev_tbl = (void *)get_or_init_sram_buffer_104277bc();
   self->rtc_hw = (void *)read_table_entry_field(dev_tbl, 0xb1);
-  settings_mgr = get_or_create_singleton_object_10485138();
+  settings_mgr = camera_settings_mgr_get_instance();
   self->settings = *(void **)(settings_mgr + 0x20);
   return 1;
 }

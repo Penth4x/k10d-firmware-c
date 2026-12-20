@@ -18,7 +18,7 @@ void copy_settings_to_destination_buffer(uint32_t param_1,int param_2)
   uint16_t uVar4;
   void *pvVar5;
   
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   pvVar5 = *(void **)(iVar1 + 8);
   settings_refresh_working_copy(pvVar5);
   iVar1 = get_or_create_singleton_object_104fb12e();

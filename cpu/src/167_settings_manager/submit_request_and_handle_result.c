@@ -10,7 +10,7 @@
  *   param_1+0x34. On failure, calls cleanup/error handlers
  *   (allocate_and_init_buffer_1047a664, call_helper_with_offset_0x1c), potentially sets a
  *   flag at param_1+0x80, and manipulates a queue or list via
- *   get_or_init_sram_object_10483206/5a/48. Finally, calls fat_geom_req_delete
+ *   dcf_settings_proxy_get_instance/5a/48. Finally, calls fat_geom_req_delete
  *   to finalize the local struct.
  * @end */
 #include "frv_intrinsics.h"
@@ -54,11 +54,11 @@ void submit_request_and_handle_result(int param_1)
       if (iVar1 != 0) {
         *(uint8_t *)(param_1 + 0x80) = 1;
       }
-      iVar1 = get_or_init_sram_object_10483206();
-      iVar1 = call_helper_with_second_field_1048325a(iVar1);
+      iVar1 = dcf_settings_proxy_get_instance();
+      iVar1 = dcf_settings_proxy_get_file_num(iVar1);
       if (0 < iVar1) {
-        uVar2 = get_or_init_sram_object_10483206();
-        call_subroutine_with_offset_field_10483248(uVar2,iVar1 - 1U & 0xffff);
+        uVar2 = dcf_settings_proxy_get_instance();
+        dcf_settings_proxy_set_file_num(uVar2,iVar1 - 1U & 0xffff);
       }
       *(uint32_t *)(param_1 + 0x34) = 0;
     }

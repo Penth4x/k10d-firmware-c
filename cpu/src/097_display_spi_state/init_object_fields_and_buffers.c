@@ -6,7 +6,7 @@
  *   functions to set up internal buffers and fields.
  * summary:
  *   The function takes a pointer to an object (param_1) and performs initialization. It
- *   calls get_or_create_singleton_object_10485138 to get a base address, copies a 4-byte
+ *   calls camera_settings_mgr_get_instance to get a base address, copies a 4-byte
  *   value from offset 8 of that address to offset 0x7c of the object. It then calls
  *   alloc_pool_and_init_task with parameters suggesting buffer setup (offset 0x1c, size
  *   0xc, 0x2000, 4). It calls wait_flg_obj three times to zero out or initialize fields at
@@ -24,7 +24,7 @@ uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
 {
   int iVar1;
   
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   param_1->field_0x7c = *(uint32_t *)(iVar1 + 8);
   alloc_pool_and_init_task(&param_1->base_105a2c1c,0xc,0x2000,4);
   wait_flg_obj(&param_1[1].field_0x580,0);

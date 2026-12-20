@@ -30,7 +30,7 @@ void apply_setting_pair_to_target(int param_1,uint8_t param_2,int param_3)
   if (param_3 == 0) {
     iVar1 = get_or_create_singleton_object_104fb12e();
     uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
-    iVar1 = get_or_create_singleton_object_10485138();
+    iVar1 = camera_settings_mgr_get_instance();
     pvVar5 = *(void **)(iVar1 + 8);
     settings_refresh_working_copy(pvVar5);
     if (uVar2 == 0) {

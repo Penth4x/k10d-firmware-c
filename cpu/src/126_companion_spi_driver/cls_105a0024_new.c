@@ -16,7 +16,7 @@ cls_105ab830 * cls_105a0024_new(cls_105a0024 *obj)
 {
   if ((obj != (cls_105a0024 *)0x0) ||
      (obj = (cls_105a0024 *)heap_alloc((void *)4), obj != (cls_105a0024 *)0x0)) {
-    cls_105ab830_new((cls_105ab830 *)obj);
+    nv_settings_block_base_new((cls_105ab830 *)obj);
     ((cls_105ab830 *)obj)->field_0x0 = (uint32_t)&DAT_105a0024/*ROM*/;
   }
   return (cls_105ab830 *)obj;

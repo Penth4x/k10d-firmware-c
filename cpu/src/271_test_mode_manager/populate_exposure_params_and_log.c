@@ -90,10 +90,10 @@ void populate_exposure_params_and_log(int param_1)
   *(uint16_t *)(*(int *)(param_1 + 0x7e4) + 0x16) = uVar14;
   auStack_10[0] = 0x20002000;
   auStack_10[1] = 0x20002000;
-  iVar25 = sr_driver_singleton();
+  iVar25 = nv_settings_subsystem_get_instance();
   pvVar7 = *(void **)(iVar25 + 4);
-  module_array_getter(pvVar7,9);
-  module_array_getter(pvVar7,8);
+  nv_settings_mgr_get_module(pvVar7,9);
+  nv_settings_mgr_get_module(pvVar7,8);
   iVar25 = return_sram_address_0x8001e320();
   uVar13 = get_field_at_offset_four_10435b56(iVar25);
   iVar25 = return_sram_address_104357ec();

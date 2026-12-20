@@ -94,7 +94,7 @@ uint32_t osd_display_driver_wait_idle(OsdDisplayDriver *self)
  *   get_or_init_sram_buffer_104277bc and get_or_create_singleton_object_104fb12e to obtain
  *   base pointers, then uses read_table_entry_field to retrieve specific fields (indices
  *   0xa9, 0xa2, 0xa3, 0x30, 0x4c) from the first pointer. It also reads from a pointer at
- *   offset 0x2c and a pointer returned by get_or_create_singleton_object_10485138. Finally,
+ *   offset 0x2c and a pointer returned by camera_settings_mgr_get_instance. Finally,
  *   it calls three functions (clear_four_status_flags, reset_object_fields_to_defaults,
  *   call_subroutine_with_zero) with the retrieved pointers as arguments and sets two byte
  *   fields at the end of the structure.
@@ -114,7 +114,7 @@ uint32_t osd_display_driver_init(OsdDisplayDriver *self)
   self->backlight_ctl = (void *)(uintptr_t)read_table_entry_field(self->dev_registry, 0x30);
   self->tv_cable_det = read_table_entry_field(self->dev_registry, 0x4c);
   self->dma_queue = *(uint32_t *)(self->blitter_mgr + 0x18);
-  mgr = get_or_create_singleton_object_10485138();
+  mgr = camera_settings_mgr_get_instance();
   self->settings_store = *(uint32_t *)(mgr + 0x10);
   clear_four_status_flags(self->disp_ctrl_drv);
   reset_object_fields_to_defaults(self->disp_layer_drv);
@@ -315,8 +315,8 @@ void osd_display_driver_init_lcd_panel(OsdDisplayDriver *self)
   bright_tbl[12] = 5;
   bright_tbl[13] = 6;
   bright_tbl[14] = 7;
-  tmp = sr_driver_singleton();
-  module_array_getter(*(void **)(tmp + 4), 7);
+  tmp = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(void **)(tmp + 4), 7);
   cal_addr = return_sram_address_10436cf4();
   dirty = check_object_field_via_helper((void *)(uintptr_t)self->settings_store);
   if (dirty) {

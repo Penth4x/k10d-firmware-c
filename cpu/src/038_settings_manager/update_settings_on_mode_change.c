@@ -51,7 +51,7 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
   uVar1 = get_or_create_singleton_object_1036c796();
   iVar2 = read_array_element_bounded((uint32_t *)uVar1,0xf);
   if (iVar7 != iVar2) {
-    iVar7 = get_or_create_singleton_object_10485138();
+    iVar7 = camera_settings_mgr_get_instance();
     pvVar8 = *(void **)(iVar7 + 0x14);
     bVar6 = check_object_field_via_helper(pvVar8);
     if (bVar6) {

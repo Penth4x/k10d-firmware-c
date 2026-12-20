@@ -16,7 +16,7 @@ cls_10597b5c * set_state_and_timeout(cls_10597b5c *param_1,int param_2)
   cls_10597b5c *pcVar2;
   void *pvVar3;
   
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   pvVar3 = *(void **)(iVar1 + 0x24);
   param_1->field_0x14 = param_2;
   pcVar2 = param_1;

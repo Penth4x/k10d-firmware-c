@@ -55,9 +55,9 @@ configure_capture_mode_params(int param_1,uint32_t param_2,int param_3,uint32_t 
     iVar3 = 0;
     goto code_r0x104bee14;
   }
-  iVar3 = get_or_create_singleton_object_10485138();
+  iVar3 = camera_settings_mgr_get_instance();
   settings_refresh_working_copy(*(void **)(iVar3 + 0x14));
-  iVar3 = get_or_create_singleton_object_10485138();
+  iVar3 = camera_settings_mgr_get_instance();
   copy_836_bytes(*(uint32_t *)(iVar3 + 0x14),param_1 + 0x528);
   iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(param_1 + 0x86c));

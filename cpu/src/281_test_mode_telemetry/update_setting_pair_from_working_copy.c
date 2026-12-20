@@ -6,7 +6,7 @@
  *   object.
  * summary:
  *   The function first clears a byte at offset 5 of the input parameter. It retrieves a
- *   settings object via get_or_create_singleton_object_10485138 and calls
+ *   settings object via camera_settings_mgr_get_instance and calls
  *   settings_refresh_working_copy to synchronize the working copy. It then uses
  *   get_or_create_singleton_object_104fb12e and check_object_property_43 to determine a
  *   mode flag (uVar2), which selects between two pairs of setting IDs (0x51/0x54 or
@@ -31,7 +31,7 @@ void update_setting_pair_from_working_copy(int param_1)
   *(uint8_t *)(param_1 + 5) = 0;
   iVar1 = get_or_create_singleton_object_104fb12e();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   pvVar5 = *(void **)(iVar1 + 8);
   settings_refresh_working_copy(pvVar5);
   if (uVar2 == 0) {

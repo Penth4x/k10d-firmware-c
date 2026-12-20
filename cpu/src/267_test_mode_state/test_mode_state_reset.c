@@ -33,7 +33,7 @@ void test_mode_state_reset(void *param_1)
   
                     /* Purpose: Test mode state reset (shared helper for handlers 0-3, 5). Resets
                        capture state machine: calls 6 FUN_1045exxx functions (state clear/notify),
-                       sr_driver_singleton + module_array_getter(0, __frv_reg_unset(5)) (SR reset), copies 0x40 bytes
+                       nv_settings_subsystem_get_instance + nv_settings_mgr_get_module(0, __frv_reg_unset(5)) (SR reset), copies 0x40 bytes
                        from FUN_10436eda() to [obj+0x4d0] (default config block), reads 3 values via
                        FUN_104592xx (sensor params â [obj+0x4d4/0x4d8/0x4da]), sets up callback
                        args on stack.\nParams: param_1 = state object base (caller_r8 +
@@ -48,17 +48,17 @@ void test_mode_state_reset(void *param_1)
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0x1c));
   cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xb0));
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xa4));
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   settings_refresh_working_copy(*(void **)(iVar1 + 8));
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   copy_836_bytes(*(uint32_t *)(iVar1 + 8),(int)param_1 + 0x164);
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), (char *)((int)param_1 + 0x4a8));
   cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar5),(char *)((int)param_1 + 0x4b0));
   *(uint32_t *)((int)param_1 + 0x500) = 0;
   *(uint32_t *)((int)param_1 + 0x504) = 0;
-  iVar1 = sr_driver_singleton();
-  module_array_getter(*(void **)(iVar1 + 4),0);
+  iVar1 = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(void **)(iVar1 + 4),0);
   iVar4 = *(int *)((int)param_1 + 0x4d0);
   iVar1 = return_sram_address_0x8001e720();
   iVar5 = 0x40;

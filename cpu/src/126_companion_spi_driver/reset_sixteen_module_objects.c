@@ -33,9 +33,9 @@ void reset_sixteen_module_objects(uint32_t param_x0, uint32_t param_x1)
   
   piVar1 = (int *)ui_screen_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)sr_driver_singleton();
+  piVar1 = (int *)nv_settings_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_create_singleton_object_10485138();
+  piVar1 = (int *)camera_settings_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)rtc_clock_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);

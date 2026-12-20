@@ -44,7 +44,7 @@ cls_10597680 * dispatch_mode_state_change_103e8a78(cls_10597680 *param_1,int par
         *(uint32_t *)&param_1->field_0x28 = uVar3;
         update_setting_and_refresh_copy_10485072((void *)(param_1->field_0x8),(uint32_t)(0));
         apply_mode_setting_defaults_103e8d02((int)(param_1));
-        iVar1 = get_or_create_singleton_object_10485138();
+        iVar1 = camera_settings_mgr_get_instance();
         write_structured_data_blocks(*(void **)(iVar1 + 0x24));
       }
       send_two_settings_and_state((int)(param_1));

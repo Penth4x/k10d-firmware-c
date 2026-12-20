@@ -62,7 +62,7 @@ uint32_t * init_font_context_struct(uint32_t *param_1)
     param_1[9] = 0;
     param_1[7] = 0;
     *(uint16_t *)(param_1 + 0xb) = 0;
-    iVar2 = get_or_create_singleton_object_10485138();
+    iVar2 = camera_settings_mgr_get_instance();
     pvVar3 = *(void **)(iVar2 + 0x10);
     param_1[0x14] = (uintptr_t)(pvVar3);
     settings_refresh_working_copy(pvVar3);

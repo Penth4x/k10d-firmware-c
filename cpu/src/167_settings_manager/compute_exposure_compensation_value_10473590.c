@@ -32,8 +32,8 @@ int compute_exposure_compensation_value_10473590(int param_1,char *param_2)
     iVar2 = increment_file_number_if_needed(param_1,param_2);
     uVar7 = (uint)*(ushort *)(*(int *)(param_1 + 8) + 0x14);
     cVar1 = param_2[8];
-    iVar3 = get_or_init_sram_object_10483206();
-    iVar3 = call_helper_with_second_field_1048325a(iVar3);
+    iVar3 = dcf_settings_proxy_get_instance();
+    iVar3 = dcf_settings_proxy_get_file_num(iVar3);
     get_or_init_sram_buffer_10478858();
     if ((iVar2 < 100) || (999 < iVar2)) {
       iVar2 = 0;

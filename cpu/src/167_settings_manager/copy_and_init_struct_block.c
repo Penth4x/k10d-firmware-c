@@ -9,10 +9,10 @@
  *   bytes which are copied into param_1+0x74 and then forwarded to a sub-object at
  *   param_1+0x70+0xc. It initializes a local 16-byte buffer to zero, calls
  *   alloc_and_init_small_struct_1045c524 with a constant, and performs several small helper
- *   calls (get_or_init_sram_object_10483206, check_setting_0x9c_is_one,
- *   check_setting_0xa3_not_two, check_setting_0x3d_is_zero) to populate local variables.
+ *   calls (dcf_settings_proxy_get_instance, dcf_settings_proxy_is_file_num_mem_on,
+ *   dcf_settings_proxy_is_color_srgb, dcf_settings_proxy_is_folder_date_mode) to populate local variables.
  *   Finally it calls call_helper_with_field_0x1c, stores the result and a boolean flag into
- *   the sub-object, and calls forward_param_with_fetched_value. The function appears to be
+ *   the sub-object, and calls dcf_settings_proxy_set_slot_value. The function appears to be
  *   a setup/initialization routine for a data structure.
  * @end */
 #include "frv_intrinsics.h"
@@ -74,16 +74,16 @@ void copy_and_init_struct_block(int param_1)
       apuStack_30[0] = &_cfg_20.auStack_20[0];
       init_small_struct_or_alloc(_cfg_20.auStack_20);
       _cfg_20.puStack_1c = auStack_10;
-      _cfg_20.auStack_20[0] = check_setting_0x9c_is_one((uint32_t)get_or_init_sram_object_10483206());
-      _cfg_20.auStack_20[1] = check_setting_0xa3_not_two((uint32_t)get_or_init_sram_object_10483206());
-      _cfg_20.uStack_18 = check_setting_0x3d_is_zero((uint32_t)get_or_init_sram_object_10483206());
+      _cfg_20.auStack_20[0] = dcf_settings_proxy_is_file_num_mem_on((uint32_t)dcf_settings_proxy_get_instance());
+      _cfg_20.auStack_20[1] = dcf_settings_proxy_is_color_srgb((uint32_t)dcf_settings_proxy_get_instance());
+      _cfg_20.uStack_18 = dcf_settings_proxy_is_folder_date_mode((uint32_t)dcf_settings_proxy_get_instance());
       _cfg_20.uStack_14 = 0;
       _cfg_20.uStack_16 = 0;
       iVar3 = call_helper_with_field_0x1c(*(int *)(param_1 + 0x50),(char *)apuStack_30[0]);
       *(int *)(iVar1 + 0x10) = iVar3;
       *(bool *)(iVar1 + 0xc) = iVar3 != 0;
-      uVar2 = get_or_init_sram_object_10483206();
-      forward_param_with_fetched_value(uVar2,*(uint32_t *)(param_1 + 0x68),iVar3);
+      uVar2 = dcf_settings_proxy_get_instance();
+      dcf_settings_proxy_set_slot_value(uVar2,*(uint32_t *)(param_1 + 0x68),iVar3);
       *(uint32_t *)(param_1 + 0x34) = 0;
       free_if_flag_set_1051d1de(apuStack_30[0],2);
       free_heap_if_flag_set_1045c56c(auStack_10,2);

@@ -9,8 +9,8 @@
  *   condition. If true, it dereferences a pointer chain to get a node (iVar3) and calls
  *   decrement_counter_on_nonzero_result on a field at offset 0x50. If that second check
  *   passes, it inspects a byte at offset 0x18 of the node. If the byte is zero, it reads a
- *   short at offset 0x0a (clamping 9999 to 0), calls get_or_init_sram_object_10483206, and
- *   passes the result and the short to call_subroutine_with_offset_field_10483248. If the
+ *   short at offset 0x0a (clamping 9999 to 0), calls dcf_settings_proxy_get_instance, and
+ *   passes the result and the short to dcf_settings_proxy_set_file_num. If the
  *   byte is non-zero, it clears the byte and calls send_struct_via_handler with the object,
  *   a pointer to node+8, and a value from node+4. Finally, it clears a field at offset 0x34
  *   of the object.
@@ -38,8 +38,8 @@ void process_event_queue_entry_1047b4d8(int param_1)
         if (uVar4 == 9999) {
           uVar4 = 0;
         }
-        uVar2 = get_or_init_sram_object_10483206();
-        call_subroutine_with_offset_field_10483248(uVar2,uVar4);
+        uVar2 = dcf_settings_proxy_get_instance();
+        dcf_settings_proxy_set_file_num(uVar2,uVar4);
       }
       else {
         *(uint8_t *)(iVar3 + 0x18) = 0;

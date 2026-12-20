@@ -36,7 +36,7 @@ uint32_t query_exposure_status_block(int param_1,int param_2,uint32_t *param_3,i
   int iStack_14;
   
   uVar2 = get_or_init_heap_block();
-  iVar3 = get_or_create_singleton_object_10485138();
+  iVar3 = camera_settings_mgr_get_instance();
   if (param_2 < 1) {
     *param_3 = 0;
     return 0x83;

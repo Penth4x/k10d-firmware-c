@@ -35,7 +35,7 @@ uint32_t media_root_mgr_get_instance(void)
  * summary:
  *   The function retrieves four object pointers via helper functions and invokes their
  *   second virtual method (slot 2). The first call passes a value read from a structure
- *   returned by get_or_create_singleton_object_10485138, while the others pass zero. It
+ *   returned by camera_settings_mgr_get_instance, while the others pass zero. It
  *   then copies fields at offsets 0x4, 0x8, 0xc, and 0x10 from these objects into the
  *   destination parameter at offsets 0x4, 0x8, 0xc, and 0x10 respectively. The return value
  *   is the result of the fourth virtual call.
@@ -49,9 +49,9 @@ uint32_t media_root_mgr_init(MediaRootMgr *self)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   uStack_c = *(uint32_t *)(iVar1 + 0x1c);
-  piVar2 = (int *)get_or_init_sram_object_10483206();
+  piVar2 = (int *)dcf_settings_proxy_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,&uStack_c);
   piVar2 = (int *)storage_subsystem_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
@@ -111,7 +111,7 @@ void media_root_mgr_stop(void)
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
   piVar1 = (int *)storage_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
-  piVar1 = (int *)get_or_init_sram_object_10483206();
+  piVar1 = (int *)dcf_settings_proxy_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
   return;
 }

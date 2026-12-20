@@ -47,7 +47,7 @@ uint32_t initialize_mode_context(int param_1,int *param_2,int param_3,int param_
   field_setter((int)piVar5,0x53,0);
   field_setter((int)piVar5,0x52,0);
   if (param_4 != 0) {
-    iVar8 = get_or_create_singleton_object_10485138();
+    iVar8 = camera_settings_mgr_get_instance();
     pvVar7 = *(void **)(iVar8 + 8);
     settings_refresh_working_copy(pvVar7);
     iVar8 = get_or_create_singleton_object_104fb12e();

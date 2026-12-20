@@ -5,7 +5,7 @@
  *   Retrieves an object pointer, sets a field to 3, and returns a boolean state from a
  *   helper.
  * summary:
- *   Calls sr_driver_singleton to get a base pointer, then calls module_array_getter with
+ *   Calls nv_settings_subsystem_get_instance to get a base pointer, then calls nv_settings_mgr_get_module with
  *   the pointer at offset +4 and the constant 3. It then calls return_sram_address_10435ae4
  *   to get another pointer and passes it to debug_flag_reader_0x0c, returning the boolean
  *   result. The specific subsystem is not identifiable from the provided callees.
@@ -21,8 +21,8 @@ uint query_object_state_flag_104f357a(void)
   void *pvVar2;
   bool bVar3;
   
-  iVar1 = sr_driver_singleton();
-  module_array_getter(*(void **)(iVar1 + 4),3);
+  iVar1 = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(void **)(iVar1 + 4),3);
   pvVar2 = (void *)return_sram_address_10435ae4();
   bVar3 = debug_flag_reader_0x0c(pvVar2);
   return (uint)bVar3;

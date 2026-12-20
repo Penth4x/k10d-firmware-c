@@ -83,22 +83,22 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
       }
       goto LAB_104e8d86;
     case '\x02':
-      iVar11 = sr_driver_singleton();
-      module_array_getter(*(void **)(iVar11 + 4),8);
+      iVar11 = nv_settings_subsystem_get_instance();
+      nv_settings_mgr_get_module(*(void **)(iVar11 + 4),8);
       uVar4 = return_sram_address_0x8001e320();
       uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       store_value_at_offset_four_10435b50(uVar4,uVar9);
       break;
     case '\x03':
       settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-      iVar11 = sr_driver_singleton();
-      module_array_getter(*(void **)(iVar11 + 4),8);
+      iVar11 = nv_settings_subsystem_get_instance();
+      nv_settings_mgr_get_module(*(void **)(iVar11 + 4),8);
       iVar11 = return_sram_address_0x8001e320();
       uVar7 = get_field_at_offset_four_10435b56(iVar11);
       goto LAB_104e8d86;
     case '\x04':
-      iVar11 = sr_driver_singleton();
-      module_array_getter(*(void **)(iVar11 + 4),9);
+      iVar11 = nv_settings_subsystem_get_instance();
+      nv_settings_mgr_get_module(*(void **)(iVar11 + 4),9);
       uVar4 = return_sram_address_104357ec();
       uVar7 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       write_two_bytes_at_offset_four_1043561e(uVar4,uVar7 & 0xffff);
@@ -114,8 +114,8 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
       break;
     case '\x05':
       settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 4);
-      iVar11 = sr_driver_singleton();
-      module_array_getter(*(void **)(iVar11 + 4),9);
+      iVar11 = nv_settings_subsystem_get_instance();
+      nv_settings_mgr_get_module(*(void **)(iVar11 + 4),9);
       iVar11 = return_sram_address_104357ec();
       uVar10 = read_offset_four_10435660(iVar11);
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)uVar10, 0);
@@ -413,7 +413,7 @@ LAB_104e8dbe:
       eventflag_clr_flg(puVar3,0x40);
       cVar1 = *(char *)(*(int *)(iVar11 + 0x7f8) + 0x216c);
       if (cVar1 != '\0') {
-        iVar6 = get_or_create_singleton_object_10485138();
+        iVar6 = camera_settings_mgr_get_instance();
         pvVar12 = *(void **)(iVar6 + 8);
         settings_refresh_working_copy(pvVar12);
         iVar6 = get_or_create_singleton_object_104fb12e();

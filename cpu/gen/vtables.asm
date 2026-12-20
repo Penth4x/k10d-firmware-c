@@ -5535,9 +5535,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab808_delete
+	.DATA.L	_dcf_settings_proxy_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_object_field_at_offset_4_10483238
+	.DATA.L	_dcf_settings_proxy_init
 	.SECTION	VT_105ab830, CONST, LOCATE=0x105ab830
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5547,22 +5547,22 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab8ac_delete
+	.DATA.L	_nv_settings_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_lookup_result_at_offset
+	.DATA.L	_nv_settings_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_helpers_and_return_one_104834cc
+	.DATA.L	_nv_settings_mgr_start
 	.SECTION	VT_105ab8d4, CONST, LOCATE=0x105ab8d4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab8d4_delete
+	.DATA.L	_nv_settings_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_event_handler_table
+	.DATA.L	_nv_settings_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_nested_object_104842ba
+	.DATA.L	_nv_settings_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_104842e2
+	.DATA.L	_nv_settings_subsystem_stop
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105ab904, CONST, LOCATE=0x105ab904
@@ -5578,13 +5578,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab92c_delete
+	.DATA.L	_camera_settings_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_array_1048516a
+	.DATA.L	_camera_settings_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_children_104852d2
+	.DATA.L	_camera_settings_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_three_member_objects
+	.DATA.L	_camera_settings_mgr_stop
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105b2b70, CONST, LOCATE=0x105b2b70

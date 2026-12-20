@@ -13,7 +13,7 @@ int compute_setting_offset_value(void)
   int iVar2;
   void *pvVar3;
   
-  iVar1 = get_or_create_singleton_object_10485138();
+  iVar1 = camera_settings_mgr_get_instance();
   pvVar3 = *(void **)(iVar1 + 8);
   settings_refresh_working_copy(pvVar3);
   iVar1 = setting_get((int)pvVar3,0x52);

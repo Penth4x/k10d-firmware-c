@@ -694,7 +694,7 @@
 	.SECTION	FP_10011f7c, CONST, LOCATE=0x10011f7c
 	.DATA.L	_rtc_clock_static_init
 	.SECTION	FP_10011f80, CONST, LOCATE=0x10011f80
-	.DATA.L	_initialize_object_array_1048439c
+	.DATA.L	_nv_settings_subsystem_init_blocks
 	.SECTION	FP_10011f84, CONST, LOCATE=0x10011f84
 	.DATA.L	_ui_init_event_flag_objects
 	.SECTION	FP_10011f88, CONST, LOCATE=0x10011f88
@@ -6986,11 +6986,11 @@
 	.SECTION	FP_1059e454, CONST, LOCATE=0x1059e454
 	.DATA.L	_FUN_10427ef6
 	.SECTION	FP_1059e524, CONST, LOCATE=0x1059e524
-	.DATA.L	_return_0_stub_1048349c
+	.DATA.L	_nv_settings_block_base_is_dirty
 	.SECTION	FP_1059e52c, CONST, LOCATE=0x1059e52c
-	.DATA.L	_empty_stub_104834a0
+	.DATA.L	_nv_settings_block_base_reset
 	.SECTION	FP_1059e534, CONST, LOCATE=0x1059e534
-	.DATA.L	_return_0xffffffff_stub_104834a2
+	.DATA.L	_nv_settings_block_base_get_status
 	.SECTION	FP_1059e53c, CONST, LOCATE=0x1059e53c
 	.DATA.L	_FUN_10429916
 	.SECTION	FP_1059e544, CONST, LOCATE=0x1059e544
@@ -7196,7 +7196,7 @@
 	.SECTION	FP_1059f5e0, CONST, LOCATE=0x1059f5e0
 	.DATA.L	_free_object_if_flag_set_104355c4
 	.SECTION	FP_1059f610, CONST, LOCATE=0x1059f610
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f618, CONST, LOCATE=0x1059f618
 	.DATA.L	_call_init_with_static_arg
 	.SECTION	FP_1059f620, CONST, LOCATE=0x1059f620
@@ -7218,7 +7218,7 @@
 	.SECTION	FP_1059f660, CONST, LOCATE=0x1059f660
 	.DATA.L	_call_helper_with_sram_address_10435812
 	.SECTION	FP_1059f678, CONST, LOCATE=0x1059f678
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f680, CONST, LOCATE=0x1059f680
 	.DATA.L	_call_single_address_helper_10435a76
 	.SECTION	FP_1059f688, CONST, LOCATE=0x1059f688
@@ -7240,7 +7240,7 @@
 	.SECTION	FP_1059f6c8, CONST, LOCATE=0x1059f6c8
 	.DATA.L	_call_helper_with_sram_address_10435b0a
 	.SECTION	FP_1059f6e0, CONST, LOCATE=0x1059f6e0
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f6e8, CONST, LOCATE=0x1059f6e8
 	.DATA.L	_call_helper_with_constant_arg_10435bdc
 	.SECTION	FP_1059f6f0, CONST, LOCATE=0x1059f6f0
@@ -7262,7 +7262,7 @@
 	.SECTION	FP_1059f730, CONST, LOCATE=0x1059f730
 	.DATA.L	_call_helper_with_sram_address_10435c70
 	.SECTION	FP_1059f748, CONST, LOCATE=0x1059f748
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f750, CONST, LOCATE=0x1059f750
 	.DATA.L	_call_single_address_helper_10435e54
 	.SECTION	FP_1059f758, CONST, LOCATE=0x1059f758
@@ -7284,7 +7284,7 @@
 	.SECTION	FP_1059f798, CONST, LOCATE=0x1059f798
 	.DATA.L	_call_helper_with_sram_address_10435ee8
 	.SECTION	FP_1059f7b0, CONST, LOCATE=0x1059f7b0
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f7b8, CONST, LOCATE=0x1059f7b8
 	.DATA.L	_call_single_address_helper_10435f60
 	.SECTION	FP_1059f7c0, CONST, LOCATE=0x1059f7c0
@@ -7306,7 +7306,7 @@
 	.SECTION	FP_1059f800, CONST, LOCATE=0x1059f800
 	.DATA.L	_call_helper_with_sram_address_10435ff4
 	.SECTION	FP_1059f818, CONST, LOCATE=0x1059f818
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f820, CONST, LOCATE=0x1059f820
 	.DATA.L	_call_single_helper_with_constant_1043628a
 	.SECTION	FP_1059f828, CONST, LOCATE=0x1059f828
@@ -7328,7 +7328,7 @@
 	.SECTION	FP_1059f868, CONST, LOCATE=0x1059f868
 	.DATA.L	_call_init_with_sram_address_10436324
 	.SECTION	FP_1059f880, CONST, LOCATE=0x1059f880
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f888, CONST, LOCATE=0x1059f888
 	.DATA.L	_call_helper_with_address_0x10006040
 	.SECTION	FP_1059f890, CONST, LOCATE=0x1059f890
@@ -7350,7 +7350,7 @@
 	.SECTION	FP_1059f8d0, CONST, LOCATE=0x1059f8d0
 	.DATA.L	_call_helper_with_sram_address_10436490
 	.SECTION	FP_1059f8e8, CONST, LOCATE=0x1059f8e8
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f8f0, CONST, LOCATE=0x1059f8f0
 	.DATA.L	_call_single_helper_with_constant_10436c86
 	.SECTION	FP_1059f8f8, CONST, LOCATE=0x1059f8f8
@@ -7372,7 +7372,7 @@
 	.SECTION	FP_1059f938, CONST, LOCATE=0x1059f938
 	.DATA.L	_call_helper_with_sram_address_10436d1a
 	.SECTION	FP_1059f950, CONST, LOCATE=0x1059f950
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f958, CONST, LOCATE=0x1059f958
 	.DATA.L	_call_init_with_rodata_ptr
 	.SECTION	FP_1059f960, CONST, LOCATE=0x1059f960
@@ -7394,7 +7394,7 @@
 	.SECTION	FP_1059f9a0, CONST, LOCATE=0x1059f9a0
 	.DATA.L	_call_helper_with_sram_address_10436f00
 	.SECTION	FP_1059f9b8, CONST, LOCATE=0x1059f9b8
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059f9c0, CONST, LOCATE=0x1059f9c0
 	.DATA.L	_call_single_helper_with_constant_10437036
 	.SECTION	FP_1059f9c8, CONST, LOCATE=0x1059f9c8
@@ -7416,7 +7416,7 @@
 	.SECTION	FP_1059fa08, CONST, LOCATE=0x1059fa08
 	.DATA.L	_call_helper_with_sram_address_104370ca
 	.SECTION	FP_1059fa20, CONST, LOCATE=0x1059fa20
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fa28, CONST, LOCATE=0x1059fa28
 	.DATA.L	_call_single_helper_with_constant_10437142
 	.SECTION	FP_1059fa30, CONST, LOCATE=0x1059fa30
@@ -7438,7 +7438,7 @@
 	.SECTION	FP_1059fa70, CONST, LOCATE=0x1059fa70
 	.DATA.L	_call_single_helper_with_sram_arg_104371d6
 	.SECTION	FP_1059fa88, CONST, LOCATE=0x1059fa88
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fa90, CONST, LOCATE=0x1059fa90
 	.DATA.L	_call_helper_with_address_0x10006600
 	.SECTION	FP_1059fa98, CONST, LOCATE=0x1059fa98
@@ -7460,7 +7460,7 @@
 	.SECTION	FP_1059fad8, CONST, LOCATE=0x1059fad8
 	.DATA.L	_call_single_helper_with_sram_arg_104372e2
 	.SECTION	FP_1059faf0, CONST, LOCATE=0x1059faf0
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059faf8, CONST, LOCATE=0x1059faf8
 	.DATA.L	_call_single_address_helper_1043735a
 	.SECTION	FP_1059fb00, CONST, LOCATE=0x1059fb00
@@ -7482,7 +7482,7 @@
 	.SECTION	FP_1059fb40, CONST, LOCATE=0x1059fb40
 	.DATA.L	_call_helper_with_sram_address_104373ee
 	.SECTION	FP_1059fb58, CONST, LOCATE=0x1059fb58
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fb60, CONST, LOCATE=0x1059fb60
 	.DATA.L	_call_single_helper_with_constant_10437466
 	.SECTION	FP_1059fb68, CONST, LOCATE=0x1059fb68
@@ -7504,7 +7504,7 @@
 	.SECTION	FP_1059fba8, CONST, LOCATE=0x1059fba8
 	.DATA.L	_call_helper_with_sram_address_104374fa
 	.SECTION	FP_1059fbc0, CONST, LOCATE=0x1059fbc0
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fbc8, CONST, LOCATE=0x1059fbc8
 	.DATA.L	_call_single_helper_with_address_10437572
 	.SECTION	FP_1059fbd0, CONST, LOCATE=0x1059fbd0
@@ -7526,7 +7526,7 @@
 	.SECTION	FP_1059fc10, CONST, LOCATE=0x1059fc10
 	.DATA.L	_call_single_helper_with_sram_arg_10437606
 	.SECTION	FP_1059fc28, CONST, LOCATE=0x1059fc28
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fc30, CONST, LOCATE=0x1059fc30
 	.DATA.L	_call_single_argument_helper_1043767e
 	.SECTION	FP_1059fc38, CONST, LOCATE=0x1059fc38
@@ -7548,7 +7548,7 @@
 	.SECTION	FP_1059fc78, CONST, LOCATE=0x1059fc78
 	.DATA.L	_call_single_helper_with_sram_arg_10437712
 	.SECTION	FP_1059fc90, CONST, LOCATE=0x1059fc90
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fc98, CONST, LOCATE=0x1059fc98
 	.DATA.L	_call_single_address_helper_1043778a
 	.SECTION	FP_1059fca0, CONST, LOCATE=0x1059fca0
@@ -7570,7 +7570,7 @@
 	.SECTION	FP_1059fce0, CONST, LOCATE=0x1059fce0
 	.DATA.L	_call_single_helper_with_sram_arg_10437836
 	.SECTION	FP_1059fcf8, CONST, LOCATE=0x1059fcf8
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fd00, CONST, LOCATE=0x1059fd00
 	.DATA.L	_call_single_helper_with_address_104378b4
 	.SECTION	FP_1059fd08, CONST, LOCATE=0x1059fd08
@@ -7592,7 +7592,7 @@
 	.SECTION	FP_1059fd48, CONST, LOCATE=0x1059fd48
 	.DATA.L	_call_single_helper_with_sram_arg_10437960
 	.SECTION	FP_1059fd60, CONST, LOCATE=0x1059fd60
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fd68, CONST, LOCATE=0x1059fd68
 	.DATA.L	_call_single_helper_with_constant_104379de
 	.SECTION	FP_1059fd70, CONST, LOCATE=0x1059fd70
@@ -7614,7 +7614,7 @@
 	.SECTION	FP_1059fdb0, CONST, LOCATE=0x1059fdb0
 	.DATA.L	_call_single_sdr_address_10437a8a
 	.SECTION	FP_1059fdc8, CONST, LOCATE=0x1059fdc8
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fdd0, CONST, LOCATE=0x1059fdd0
 	.DATA.L	_call_single_address_helper_10437b08
 	.SECTION	FP_1059fdd8, CONST, LOCATE=0x1059fdd8
@@ -7636,7 +7636,7 @@
 	.SECTION	FP_1059fe18, CONST, LOCATE=0x1059fe18
 	.DATA.L	_call_single_helper_with_sram_arg_10437bb4
 	.SECTION	FP_1059fe30, CONST, LOCATE=0x1059fe30
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fe38, CONST, LOCATE=0x1059fe38
 	.DATA.L	_call_single_helper_with_constant_10437c32
 	.SECTION	FP_1059fe40, CONST, LOCATE=0x1059fe40
@@ -7658,7 +7658,7 @@
 	.SECTION	FP_1059fe80, CONST, LOCATE=0x1059fe80
 	.DATA.L	_call_single_helper_with_sram_arg_10437cde
 	.SECTION	FP_1059fe98, CONST, LOCATE=0x1059fe98
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059fea0, CONST, LOCATE=0x1059fea0
 	.DATA.L	_call_single_helper_with_address_10437d5c
 	.SECTION	FP_1059fea8, CONST, LOCATE=0x1059fea8
@@ -7680,7 +7680,7 @@
 	.SECTION	FP_1059fee8, CONST, LOCATE=0x1059fee8
 	.DATA.L	_call_single_helper_with_sram_arg_10437e08
 	.SECTION	FP_1059ff00, CONST, LOCATE=0x1059ff00
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059ff08, CONST, LOCATE=0x1059ff08
 	.DATA.L	_call_single_helper_with_address_10437e86
 	.SECTION	FP_1059ff10, CONST, LOCATE=0x1059ff10
@@ -7702,7 +7702,7 @@
 	.SECTION	FP_1059ff50, CONST, LOCATE=0x1059ff50
 	.DATA.L	_call_single_helper_with_sram_arg_10437f32
 	.SECTION	FP_1059ff68, CONST, LOCATE=0x1059ff68
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059ff70, CONST, LOCATE=0x1059ff70
 	.DATA.L	_call_single_address_helper_10437fb0
 	.SECTION	FP_1059ff78, CONST, LOCATE=0x1059ff78
@@ -7724,7 +7724,7 @@
 	.SECTION	FP_1059ffb8, CONST, LOCATE=0x1059ffb8
 	.DATA.L	_call_single_helper_with_sram_arg_1043805c
 	.SECTION	FP_1059ffd0, CONST, LOCATE=0x1059ffd0
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_1059ffd8, CONST, LOCATE=0x1059ffd8
 	.DATA.L	_call_single_address_helper_104380da
 	.SECTION	FP_1059ffe0, CONST, LOCATE=0x1059ffe0
@@ -7746,7 +7746,7 @@
 	.SECTION	FP_105a0020, CONST, LOCATE=0x105a0020
 	.DATA.L	_call_single_helper_with_sram_arg_10438186
 	.SECTION	FP_105a0038, CONST, LOCATE=0x105a0038
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_105a0040, CONST, LOCATE=0x105a0040
 	.DATA.L	_call_helper_with_constant_arg_10438242
 	.SECTION	FP_105a0048, CONST, LOCATE=0x105a0048
@@ -7768,7 +7768,7 @@
 	.SECTION	FP_105a0088, CONST, LOCATE=0x105a0088
 	.DATA.L	_call_helper_with_sram_address_104382d6
 	.SECTION	FP_105a00a0, CONST, LOCATE=0x105a00a0
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_105a00a8, CONST, LOCATE=0x105a00a8
 	.DATA.L	_query_status_at_0x107e0000
 	.SECTION	FP_105a00b0, CONST, LOCATE=0x105a00b0
@@ -7790,7 +7790,7 @@
 	.SECTION	FP_105a00f0, CONST, LOCATE=0x105a00f0
 	.DATA.L	_call_init_with_sram_address_10438776
 	.SECTION	FP_105a0108, CONST, LOCATE=0x105a0108
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_105a0110, CONST, LOCATE=0x105a0110
 	.DATA.L	_query_status_at_0x107e3848
 	.SECTION	FP_105a0118, CONST, LOCATE=0x105a0118
@@ -7812,7 +7812,7 @@
 	.SECTION	FP_105a0158, CONST, LOCATE=0x105a0158
 	.DATA.L	_call_helper_with_sram_address_10438888
 	.SECTION	FP_105a0170, CONST, LOCATE=0x105a0170
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_105a0178, CONST, LOCATE=0x105a0178
 	.DATA.L	_call_helper_with_address_0x10006100
 	.SECTION	FP_105a0180, CONST, LOCATE=0x105a0180
@@ -9412,17 +9412,17 @@
 	.SECTION	FP_105ab7d4, CONST, LOCATE=0x105ab7d4
 	.DATA.L	_usb_host_channel_on_transfer
 	.SECTION	FP_105ab824, CONST, LOCATE=0x105ab824
-	.DATA.L	_return_1_stub_10483242
+	.DATA.L	_dcf_settings_proxy_start
 	.SECTION	FP_105ab82c, CONST, LOCATE=0x105ab82c
-	.DATA.L	_empty_stub_10483246
+	.DATA.L	_dcf_settings_proxy_stop
 	.SECTION	FP_105ab844, CONST, LOCATE=0x105ab844
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_105ab84c, CONST, LOCATE=0x105ab84c
-	.DATA.L	_return_0_stub_1048349c
+	.DATA.L	_nv_settings_block_base_is_dirty
 	.SECTION	FP_105ab854, CONST, LOCATE=0x105ab854
-	.DATA.L	_empty_stub_104834a0
+	.DATA.L	_nv_settings_block_base_reset
 	.SECTION	FP_105ab85c, CONST, LOCATE=0x105ab85c
-	.DATA.L	_return_0xffffffff_stub_104834a2
+	.DATA.L	_nv_settings_block_base_get_status
 	.SECTION	FP_105ab864, CONST, LOCATE=0x105ab864
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105ab86c, CONST, LOCATE=0x105ab86c
@@ -9438,7 +9438,7 @@
 	.SECTION	FP_105ab894, CONST, LOCATE=0x105ab894
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105ab8d0, CONST, LOCATE=0x105ab8d0
-	.DATA.L	_empty_stub_104834de
+	.DATA.L	_nv_settings_mgr_stop
 	.SECTION	FP_105ab928, CONST, LOCATE=0x105ab928
 	.DATA.L	_empty_stub_10484772
 	.SECTION	FP_105b2b8c, CONST, LOCATE=0x105b2b8c
@@ -9462,17 +9462,17 @@
 	.SECTION	FP_105b2bd4, CONST, LOCATE=0x105b2bd4
 	.DATA.L	_svc_menu_host_task_loop
 	.SECTION	FP_105b2bdc, CONST, LOCATE=0x105b2bdc
-	.DATA.L	_return_0_stub_10485f2e
+	.DATA.L	_svc_menu_host_stub_false_b
 	.SECTION	FP_105b2be4, CONST, LOCATE=0x105b2be4
-	.DATA.L	_empty_stub_10485f32
+	.DATA.L	_svc_menu_host_stub_noop_f
 	.SECTION	FP_105b2bec, CONST, LOCATE=0x105b2bec
-	.DATA.L	_empty_stub_10485f34
+	.DATA.L	_svc_menu_host_stub_noop_g
 	.SECTION	FP_105b2bf4, CONST, LOCATE=0x105b2bf4
-	.DATA.L	_empty_stub_10485f36
+	.DATA.L	_svc_menu_host_stub_noop_h
 	.SECTION	FP_105b2bfc, CONST, LOCATE=0x105b2bfc
-	.DATA.L	_empty_stub_10485f38
+	.DATA.L	_svc_menu_host_stub_noop_i
 	.SECTION	FP_105b2c04, CONST, LOCATE=0x105b2c04
-	.DATA.L	_empty_stub_10485f3a
+	.DATA.L	_svc_menu_host_stub_noop_j
 	.SECTION	FP_105b2c0c, CONST, LOCATE=0x105b2c0c
 	.DATA.L	_svc_menu_host_stub_true_b
 	.SECTION	FP_105b2c14, CONST, LOCATE=0x105b2c14
@@ -9512,17 +9512,17 @@
 	.SECTION	FP_105b2cc4, CONST, LOCATE=0x105b2cc4
 	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2ccc, CONST, LOCATE=0x105b2ccc
-	.DATA.L	_return_0_stub_10485f2e
+	.DATA.L	_svc_menu_host_stub_false_b
 	.SECTION	FP_105b2cd4, CONST, LOCATE=0x105b2cd4
-	.DATA.L	_empty_stub_10485f32
+	.DATA.L	_svc_menu_host_stub_noop_f
 	.SECTION	FP_105b2cdc, CONST, LOCATE=0x105b2cdc
-	.DATA.L	_empty_stub_10485f34
+	.DATA.L	_svc_menu_host_stub_noop_g
 	.SECTION	FP_105b2ce4, CONST, LOCATE=0x105b2ce4
-	.DATA.L	_empty_stub_10485f36
+	.DATA.L	_svc_menu_host_stub_noop_h
 	.SECTION	FP_105b2cec, CONST, LOCATE=0x105b2cec
-	.DATA.L	_empty_stub_10485f38
+	.DATA.L	_svc_menu_host_stub_noop_i
 	.SECTION	FP_105b2cf4, CONST, LOCATE=0x105b2cf4
-	.DATA.L	_empty_stub_10485f3a
+	.DATA.L	_svc_menu_host_stub_noop_j
 	.SECTION	FP_105b2d04, CONST, LOCATE=0x105b2d04
 	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2d0c, CONST, LOCATE=0x105b2d0c
@@ -13374,11 +13374,11 @@
 	.SECTION	FP_105d7164, CONST, LOCATE=0x105d7164
 	.DATA.L	_invoke_virtual_slot_and_conditional_callback_105204fe
 	.SECTION	FP_105d7184, CONST, LOCATE=0x105d7184
-	.DATA.L	_return_0_stub_1048349c
+	.DATA.L	_nv_settings_block_base_is_dirty
 	.SECTION	FP_105d718c, CONST, LOCATE=0x105d718c
-	.DATA.L	_empty_stub_104834a0
+	.DATA.L	_nv_settings_block_base_reset
 	.SECTION	FP_105d7194, CONST, LOCATE=0x105d7194
-	.DATA.L	_return_0xffffffff_stub_104834a2
+	.DATA.L	_nv_settings_block_base_get_status
 	.SECTION	FP_105d719c, CONST, LOCATE=0x105d719c
 	.DATA.L	_FUN_10520a94
 	.SECTION	FP_105d71a4, CONST, LOCATE=0x105d71a4
@@ -13710,7 +13710,7 @@
 	.SECTION	FP_105fa6f8, CONST, LOCATE=0x105fa6f8
 	.DATA.L	_FUN_1052ca58
 	.SECTION	FP_105fa7d4, CONST, LOCATE=0x105fa7d4
-	.DATA.L	_return_0_stub_10483498
+	.DATA.L	_nv_settings_block_base_verify
 	.SECTION	FP_105fa7dc, CONST, LOCATE=0x105fa7dc
 	.DATA.L	_call_single_address_helper_1052e87a
 	.SECTION	FP_105fa7e4, CONST, LOCATE=0x105fa7e4

@@ -91,7 +91,7 @@ typedef char _svc_ctrl_off_blink_timer_state_check[(offsetof(ServiceCtrl, blink_
 typedef char _svc_ctrl_off_blink_counter_check[(offsetof(ServiceCtrl, blink_counter) == 0x50) ? 1 : -1];
 typedef char _svc_ctrl_off_blink_flag_check[(offsetof(ServiceCtrl, blink_flag) == 0x54) ? 1 : -1];
 
-/* SettingsRootSingleton — camera settings root returned by get_or_create_singleton_object_10485138 */
+/* SettingsRootSingleton — camera settings root returned by camera_settings_mgr_get_instance */
 typedef struct SettingsRootSingleton {
   uint32_t vtable;          /* +0x00 */
   void    *working_copy;    /* +0x04 */

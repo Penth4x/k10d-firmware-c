@@ -99,7 +99,7 @@ void gui_text_label_get_bounds(int out_rect, GuiTextLabel *self)
     uint8_t  tail_[4];
   } frame_;
 
-  off = get_or_create_singleton_object_10485138();
+  off = camera_settings_mgr_get_instance();
   off = setting_get(*(int *)(off + 0x10), 0xa9);
   str_ptr = *(uint32_t *)((int)self->str_table + off * 4);
   font_eng = get_or_init_static_buffer_103fe528();
@@ -200,7 +200,7 @@ void gui_text_label_set_v_layout(GuiTextLabel *self, uint16_t min_h, uint16_t v_
  *   Copies a 28-byte block from a local buffer into a structure at param_1 and passes it to
  *   a helper.
  * summary:
- *   The function calls get_or_create_singleton_object_10485138 and setting_get with ID
+ *   The function calls camera_settings_mgr_get_instance and setting_get with ID
  *   0xa9, likely to initialize or validate a setting context. It then copies 28 bytes (7
  *   words) from a local stack buffer (auStack_24) into a region starting at param_1+0x24,
  *   overwriting two 16-bit fields at offsets 0x24 and 0x2c. Finally, it calls
@@ -230,7 +230,7 @@ void gui_text_label_render(GuiTextLabel *self)
     uint16_t color_idx;
   } rec, arg;
 
-  settings_mgr = get_or_create_singleton_object_10485138();
+  settings_mgr = camera_settings_mgr_get_instance();
   lang = setting_get(*(int *)(settings_mgr + 0x10), 0xa9);
   font_eng = get_or_init_static_buffer_103fe528();
   rec.text = ((uint32_t *)(uintptr_t)self->str_table)[lang];

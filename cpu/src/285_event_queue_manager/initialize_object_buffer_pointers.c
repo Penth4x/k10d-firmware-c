@@ -5,8 +5,8 @@
  *   Populates an object with pointers to a shared buffer and conditionally initializes sub-
  *   components based on status checks.
  * summary:
- *   The function retrieves a context via sr_driver_singleton and allocates or queries a
- *   buffer using module_array_getter. It writes a base pointer and four offsets (0x40,
+ *   The function retrieves a context via nv_settings_subsystem_get_instance and allocates or queries a
+ *   buffer using nv_settings_mgr_get_module. It writes a base pointer and four offsets (0x40,
  *   0x2b40, 0x5640, 0x8140) into the object at param_1. It then performs two conditional
  *   blocks: if check_magic_value_104382e4 returns true, it calls
  *   store_clamped_value_at_offset; if check_magic_sentinel_104384a6 returns true, it calls
@@ -28,10 +28,10 @@ uint32_t initialize_object_buffer_pointers(cls_105f9a64 *param_1)
   bool bVar5;
   void *pvVar6;
   
-  iVar1 = sr_driver_singleton();
+  iVar1 = nv_settings_subsystem_get_instance();
   pvVar6 = *(void **)(iVar1 + 4);
-  uVar2 = module_array_getter(pvVar6,0x1c);
-  module_array_getter(pvVar6,0x1d);
+  uVar2 = nv_settings_mgr_get_module(pvVar6,0x1c);
+  nv_settings_mgr_get_module(pvVar6,0x1d);
   iVar1 = return_sram_address_10438862();
   puVar3 = (uint32_t *)add_offset_to_pointer_1043860c(iVar1);
   param_1->field_0x28 = (int)puVar3;

@@ -207,7 +207,7 @@ LAB_104d4914:
   }
   setting_set(*(int *)(param_1 + 0x14),iVar3 + iVar13,uVar6);
   if (iVar15 == 0) {
-    iVar3 = get_or_create_singleton_object_10485138();
+    iVar3 = camera_settings_mgr_get_instance();
     write_per_entry_buffer_blocks(*(uint32_t *)(iVar3 + 0x24),iVar1);
   }
   return iVar15;

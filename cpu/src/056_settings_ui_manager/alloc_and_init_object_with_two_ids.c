@@ -8,7 +8,7 @@
  *   Allocates 0x20 bytes via heap_alloc. On success, calls ui_screen_new to construct
  *   the object and invokes virtual slot 7 (offset 0x3c) with argument 0. Stores the return
  *   values of gui_factory_get_instance and a field from
- *   get_or_create_singleton_object_10485138 into param_1[1] and param_1[2]. On allocation
+ *   camera_settings_mgr_get_instance into param_1[1] and param_1[2]. On allocation
  *   failure, sets *param_1 to 0.
  * @end */
 #include "frv_intrinsics.h"
@@ -32,7 +32,7 @@ void alloc_and_init_object_with_two_ids(cls_1059e078 *param_1)
   }
   pvVar2 = (void *)gui_factory_get_instance();
   param_1->field_0x4 = (uintptr_t)(pvVar2);
-  iVar3 = get_or_create_singleton_object_10485138();
+  iVar3 = camera_settings_mgr_get_instance();
   param_1->field_0x8 = *(uint32_t *)(iVar3 + 0xc);
   return;
 }

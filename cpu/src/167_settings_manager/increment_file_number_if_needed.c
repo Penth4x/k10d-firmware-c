@@ -28,14 +28,14 @@ uint increment_file_number_if_needed(int param_1,char *param_2)
     if (param_2[8] == '\0') {
       return uVar1;
     }
-    iVar2 = get_or_init_sram_object_10483206();
-    iVar2 = call_helper_with_second_field_1048325a(iVar2);
+    iVar2 = dcf_settings_proxy_get_instance();
+    iVar2 = dcf_settings_proxy_get_file_num(iVar2);
     if ((uint)*(ushort *)(param_2 + 10) <= (9999U - iVar2 & 0xffff)) {
       return uVar1;
     }
 code_r0x10473a32:
-    uVar3 = get_or_init_sram_object_10483206();
-    call_subroutine_with_offset_field_10483248(uVar3,0);
+    uVar3 = dcf_settings_proxy_get_instance();
+    dcf_settings_proxy_set_file_num(uVar3,0);
   }
   else {
     iVar2 = call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8),(uint32_t)uVar1);   /* stock: mov r8,r5 in the delay slot (0x10473926) */

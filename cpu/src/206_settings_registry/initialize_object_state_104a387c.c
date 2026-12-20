@@ -5,8 +5,8 @@
  *   Initializes object fields by calling setup routines and storing results from two getter
  *   functions.
  * summary:
- *   The function calls sr_driver_singleton and passes a pointer offset by 4 to
- *   module_array_getter with argument 9. It then stores the return values of
+ *   The function calls nv_settings_subsystem_get_instance and passes a pointer offset by 4 to
+ *   nv_settings_mgr_get_module with argument 9. It then stores the return values of
  *   return_sram_address_104357ec and get_or_init_sram_buffer_1052c5b8 into offsets 0x5c and
  *   0x64 of the object. Finally, it calls initialize_two_entry_table and
  *   initialize_parameter_table on the object and returns 1. The specific roles of the
@@ -22,8 +22,8 @@ uint32_t initialize_object_state_104a387c(cls_105b6554 *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = sr_driver_singleton();
-  module_array_getter(*(void **)(iVar1 + 4),9);
+  iVar1 = nv_settings_subsystem_get_instance();
+  nv_settings_mgr_get_module(*(void **)(iVar1 + 4),9);
   uVar2 = return_sram_address_104357ec();
   param_1->field_0x5c = uVar2;
   uVar2 = get_or_init_sram_buffer_1052c5b8();

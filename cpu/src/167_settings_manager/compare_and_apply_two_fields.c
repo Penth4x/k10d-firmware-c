@@ -6,7 +6,7 @@
  *   buffer.
  * summary:
  *   The function first checks if param_3 is non-null and calls
- *   get_or_init_sram_object_10483206 and check_setting_0xa3_not_two to determine an initial
+ *   dcf_settings_proxy_get_instance and dcf_settings_proxy_is_color_srgb to determine an initial
  *   offset or mode (iVar1). It then checks if the first character of param_2 is an
  *   underscore. If so, it compares three properties of param_3 and param_4 using
  *   read_first_word_1045c66c, read_byte_at_offset_two, and read_byte_at_offset_three. If
@@ -32,7 +32,7 @@ uint32_t compare_and_apply_two_fields(uint32_t param_1,char *param_2,uint16_t *p
   
   uStack_18 = 0;
   if (param_3 != (uint16_t *)0x0) {
-    iVar1 = check_setting_0xa3_not_two((uint32_t)get_or_init_sram_object_10483206());
+    iVar1 = dcf_settings_proxy_is_color_srgb((uint32_t)dcf_settings_proxy_get_instance());
     iVar7 = 1;
     if (iVar1 == 0) {
       iVar7 = 3;

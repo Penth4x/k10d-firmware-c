@@ -141,10 +141,10 @@ ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
     self->blink_counter = 0;
     words[0x15] = 0;
 
-    mgr = sr_driver_singleton();
+    mgr = nv_settings_subsystem_get_instance();
     ptr = *(void **)(mgr + 4);
     self->settings_store = (int *)ptr;
-    val = module_array_getter(ptr, 3);
+    val = nv_settings_mgr_get_module(ptr, 3);
     self->debug_observer = (int *)(uintptr_t)val;
     val = return_sram_address_10435ae4();
     self->debug_flags = (void *)(uintptr_t)val;
@@ -426,24 +426,24 @@ void svc_settings_sync_all_entry(ServiceCtrl *self)
 }
 
 /* @k10d svc_settings_sync_all @ 0x1046d81a
- * ServiceCtrl: wraps invoke_virtual_methods_on_object_array(settings_store) between svc_ctrl_post_display_event 1/0.
+ * ServiceCtrl: wraps nv_settings_mgr_save_modules(settings_store) between svc_ctrl_post_display_event 1/0.
  * @end */
 void svc_settings_sync_all(ServiceCtrl *self)
 
 {
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
-  invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_modules((char *)(uintptr_t)self->settings_store);
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
 /* @k10d svc_settings_save_block0 @ 0x1046d848
- * ServiceCtrl: wraps settings_save_block0 between svc_ctrl_post_display_event 1/0.
+ * ServiceCtrl: wraps nv_settings_mgr_save_block0 between svc_ctrl_post_display_event 1/0.
  * @end */
 void svc_settings_save_block0(ServiceCtrl *self)
 
 {
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
-  settings_save_block0((int)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_block0((int)(uintptr_t)self->settings_store);
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
@@ -454,9 +454,9 @@ void svc_settings_sync_and_save_all(ServiceCtrl *self)
 
 {
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
-  invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
-  settings_save_block0((int)(uintptr_t)self->settings_store);
-  settings_save_block1((int)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_modules((char *)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_block0((int)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_block1((int)(uintptr_t)self->settings_store);
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
@@ -481,10 +481,10 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   svc_ctrl_notify_debug_changed(self, 0);
 
   /* Reset/sync settings store */
-  invoke_virtual_slot_13_104835f0((uint32_t)(uintptr_t)self->settings_store);
-  settings_root = (SettingsRootSingleton *)(void *)get_or_create_singleton_object_10485138();
+  nv_settings_mgr_reset_block0((uint32_t)(uintptr_t)self->settings_store);
+  settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
   write_structured_data_blocks(settings_root->data_blocks);
-  invoke_virtual_slot_6_104836e4(self->settings_store);
+  nv_settings_mgr_reset_block1(self->settings_store);
 
   /* Save all settings blocks */
   svc_settings_sync_and_save_all(self);
@@ -495,7 +495,7 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 
   /* Refresh working copy & update +0x3c display/mode mgr */
-  settings_root = (SettingsRootSingleton *)(void *)get_or_create_singleton_object_10485138();
+  settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
   working_copy = settings_root->working_copy;
   settings_refresh_working_copy(working_copy);
   call_helper_with_two_offsets_104b9984((int)(uintptr_t)self->display_mode_mgr, working_copy);
@@ -537,7 +537,7 @@ void eeprom_svc_clear_iccd_pint(ServiceCtrl *self)
 bool eeprom_svc_check_body_integrity(ServiceCtrl *self)
 
 {
-  return verify_settings_flash_integrity((uint32_t)self->settings_store) != 0;
+  return nv_settings_mgr_verify_flash((uint32_t)self->settings_store) != 0;
 }
 
 /* @k10d eeprom_svc_save_body_csv @ 0x1046da70

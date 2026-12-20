@@ -166,7 +166,7 @@ code_r0x1050b9be:
         cVar3 = '\x01';
         if ((*param_2 == '\x01') &&
            (cVar3 = *(char *)(*(int *)(iVar9 + 0x7f8) + 0x216c), cVar3 != '\0')) {
-          iVar6 = get_or_create_singleton_object_10485138();
+          iVar6 = camera_settings_mgr_get_instance();
           pvVar8 = *(void **)(iVar6 + 8);
           settings_refresh_working_copy(pvVar8);
           iVar6 = *(int *)(iVar9 + 0x244);
