@@ -41,7 +41,7 @@ PefRawExifBuilder *pef_raw_exif_builder_new(PefRawExifBuilder *self)
     self->makernote_tag = (void *)0x0;
     pef_ifd0_tag_filler_new((PefIfd0TagFiller *)&self->ifd0_filler_base);
     pef_exif_ifd_tag_filler_new((PefExifIfdTagFiller *)&self->exif_filler_base);
-    exif_mn_tag_filler_new((cls_105b6554 *)self->mn_filler);
+    exif_mn_tag_filler_new((ExifMakerNoteTagFiller *)(uintptr_t)((cls_105b6554 *)self->mn_filler));
   }
   return self;
 }
@@ -60,7 +60,7 @@ void pef_raw_exif_builder_delete(PefRawExifBuilder *self, uint flags)
 {
   if (self != (PefRawExifBuilder *)0x0) {
     self->vtable = 0x105b5c34/*ROM*/;
-    exif_mn_tag_filler_delete((cls_105b6554 *)self->mn_filler,2);
+    exif_mn_tag_filler_delete((ExifMakerNoteTagFiller *)(uintptr_t)((cls_105b6554 *)self->mn_filler),2);
     pef_exif_ifd_tag_filler_delete((PefExifIfdTagFiller *)&self->exif_filler_base, 2);
     pef_ifd0_tag_filler_delete((PefIfd0TagFiller *)&self->ifd0_filler_base, 2);
     exif_ifd_table_delete((ExifIfdTable *)(uintptr_t)(self->makernote_tbl),2);
@@ -104,7 +104,7 @@ void pef_raw_exif_builder_init_schema(PefRawExifBuilder *self)
             ((int)&self->ifd0_filler_base + (int)((vtbl_entry*)(self->ifd0_filler_vtbl))[2].adj,0);
   (((vtbl_entry*)(self->exif_filler_vtbl))[2].fn)
             ((int)&self->exif_filler_base + (int)((vtbl_entry*)(self->exif_filler_vtbl))[2].adj,0);
-  exif_mn_tag_filler_init((cls_105b6554 *)self->mn_filler);
+  exif_mn_tag_filler_init((ExifMakerNoteTagFiller *)self->mn_filler);
   return;
 }
 

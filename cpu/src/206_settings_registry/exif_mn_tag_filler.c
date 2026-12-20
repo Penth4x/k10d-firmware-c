@@ -19,45 +19,45 @@
  * summary:
  *   VERIFIED: heap_alloc(0x70) when NULL; stores vtable 0x105b6554; returns param_1
  * @end */
-int exif_mn_tag_filler_new(cls_105b6554 *param_1)
+ExifMakerNoteTagFiller * exif_mn_tag_filler_new(ExifMakerNoteTagFiller *self)
 
 {
   uint32_t uVar1;
   
-  if ((param_1 != (cls_105b6554 *)0x0) ||
-     (param_1 = (cls_105b6554 *)heap_alloc((void *)0x70), param_1 != (cls_105b6554 *)0x0)) {
-    exif_tag_filler_base_new((ExifTagFillerBase *)(uintptr_t)((cls_105b6320 *)param_1));
-    param_1->field_0x4 = 0x105b6554/*ROM*/;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    param_1->field_0x10 = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x18 = 0;
-    param_1->field_0x1c = 0;
-    param_1->field_0x20 = 0;
-    param_1->field_0x24 = 0;
-    param_1->field_0x28 = 0;
-    param_1->field_0x2c = 0;
-    param_1->field_0x30 = 0;
-    param_1->field_0x34 = 0;
-    param_1->field_0x38 = 0;
-    param_1->field_0x3c = 0;
-    param_1->field_0x40 = 0;
-    param_1->field_0x44 = 0;
-    param_1->field_0x48 = 0;
-    param_1->field_0x4c = 0;
-    param_1->field_0x50 = 0;
-    param_1->field_0x54 = 0;
-    param_1->field_0x58 = 0;
-    param_1->field_0x5c = 0;
-    param_1->field_0x60 = 0;
-    param_1->field_0x64 = 0;
-    param_1->field_0x68 = 0;
-    param_1->field_0x6c = 0;
+  if ((self != (ExifMakerNoteTagFiller *)0x0) ||
+     (self = (ExifMakerNoteTagFiller *)heap_alloc((void *)0x70), self != (ExifMakerNoteTagFiller *)0x0)) {
+    exif_tag_filler_base_new(&self->base);
+    self->base.vtable = 0x105b6554/*ROM*/;
+    self->slot_1_info = 0;
+    self->slot_3_info = 0;
+    self->meta_00 = 0;
+    self->meta_1c = 0;
+    self->meta_30 = 0;
+    self->meta_7c = 0;
+    self->meta_9c = 0;
+    self->meta_a4 = 0;
+    self->meta_b0 = 0;
+    self->meta_c4 = 0;
+    self->meta_d8 = 0;
+    self->meta_ec = 0;
+    self->meta_fc = 0;
+    self->meta_10c = 0;
+    self->meta_4bc = 0;
+    self->meta_164 = 0;
+    self->meta_4a8 = 0;
+    self->meta_4b0 = 0;
+    self->iso_table = 0;
+    self->meta_4d0_val = 0;
+    self->meta_root = 0;
+    self->sram_5c = 0;
+    self->meta_4c4_val = 0;
+    self->cal_data = 0;
+    self->raw_dev_table = 0;
+    self->custom_table = 0;
     uVar1 = get_or_init_heap_block();
-    param_1->field_0x50 = uVar1;
+    self->iso_table = uVar1;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b6554_delete @ 0x104a3844
@@ -69,14 +69,14 @@ int exif_mn_tag_filler_new(cls_105b6554 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6554 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_mn_tag_filler_delete(cls_105b6554 *param_1,uint param_2)
+void exif_mn_tag_filler_delete(ExifMakerNoteTagFiller *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6554 *)0x0) {
-    param_1->field_0x4 = 0x105b6554/*ROM*/;
-    exif_tag_filler_base_delete((ExifTagFillerBase *)(uintptr_t)((int)param_1),0);
+  if (self != (ExifMakerNoteTagFiller *)0x0) {
+    self->base.vtable = 0x105b6554/*ROM*/;
+    exif_tag_filler_base_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -96,7 +96,7 @@ void exif_mn_tag_filler_delete(cls_105b6554 *param_1,uint param_2)
  *   initialize_parameter_table on the object and returns 1. The specific roles of the
  *   callees are unknown, preventing a more specific camera-subsystem name.
  * @end */
-uint32_t exif_mn_tag_filler_init(cls_105b6554 *param_1)
+uint32_t exif_mn_tag_filler_init(ExifMakerNoteTagFiller *self)
 
 {
   int iVar1;
@@ -105,11 +105,11 @@ uint32_t exif_mn_tag_filler_init(cls_105b6554 *param_1)
   iVar1 = nv_settings_subsystem_get_instance();
   nv_settings_mgr_get_module(*(void **)(iVar1 + 4),9);
   uVar2 = return_sram_address_104357ec();
-  param_1->field_0x5c = uVar2;
+  self->sram_5c = uVar2;
   uVar2 = get_or_init_sram_buffer_1052c5b8();
-  param_1->field_0x64 = uVar2;
-  exif_mn_tag_filler_init_raw_dev_table((int)(param_1));
-  exif_mn_tag_filler_init_custom_table((int)(param_1));
+  self->cal_data = uVar2;
+  exif_mn_tag_filler_init_raw_dev_table(self);
+  exif_mn_tag_filler_init_custom_table(self);
   return 1;
 }
 
@@ -124,11 +124,11 @@ uint32_t exif_mn_tag_filler_init(cls_105b6554 *param_1)
  *   described mechanically as two sequential calls on adjacent fields. No other side
  *   effects are visible.
  * @end */
-void exif_mn_tag_filler_release_tables(cls_105b6554 *param_1)
+void exif_mn_tag_filler_release_tables(ExifMakerNoteTagFiller *self)
 
 {
-  heap_free_2((void *)(uintptr_t)(param_1->field_0x68));
-  heap_free_2((void *)(uintptr_t)(param_1->field_0x6c));
+  heap_free_2((void *)(uintptr_t)(self->raw_dev_table));
+  heap_free_2((void *)(uintptr_t)(self->custom_table));
   return;
 }
 
@@ -148,7 +148,7 @@ void exif_mn_tag_filler_release_tables(cls_105b6554 *param_1)
 /* WARNING: Instruction at (ram,0x104a3904) overlaps instruction at (ram,0x104a3902)
     */
 
-uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
+uint32_t exif_mn_tag_filler_fill_tag(ExifMakerNoteTagFiller *self,ushort *param_2)
 
 {
   ushort uVar1;
@@ -156,242 +156,242 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
   
   uVar1 = *param_2;
   if (uVar1 == 0x49) {
-    exif_mn_tag_filler_fill_noise_reduction((uint32_t)param_1, (uint32_t)param_2);
+    exif_mn_tag_filler_fill_noise_reduction(self, (uint32_t)param_2);
     return 1;
   }
   if (uVar1 < 0x4a) {
     if (uVar1 == 0x20) {
-      exif_mn_tag_filler_fill_contrast((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_contrast(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 < 0x21) {
       if (uVar1 == 0xd) {
-        exif_mn_tag_filler_fill_focus_mode((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_focus_mode(self, (uint32_t)param_2);
         return 1;
       }
       if (0xd < uVar1) {
         if (uVar1 == 0x17) {
-          exif_mn_tag_filler_fill_metering_mode((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_metering_mode(self, (uint32_t)param_2);
           return 1;
         }
         if (0x17 < uVar1) {
           if (uVar1 == 0x1a) {
-            exif_mn_tag_filler_fill_wb_mode((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_wb_mode(self, (uint32_t)param_2);
             return 1;
           }
           if (0x1a < uVar1) {
             if (uVar1 == 0x1d) {
-              exif_mn_tag_filler_fill_focal_length((uint32_t)param_1, (uint32_t)param_2);
+              exif_mn_tag_filler_fill_focal_length(self, (uint32_t)param_2);
               return 1;
             }
             if (uVar1 != 0x1f) {
               return 0;
             }
-            exif_mn_tag_filler_fill_saturation((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_saturation(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x18) {
-            exif_mn_tag_filler_fill_auto_bracketing((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_auto_bracketing(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 != 0x19) {
             return 0;
           }
-          exif_mn_tag_filler_fill_white_balance((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_white_balance(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x13) {
-          exif_mn_tag_filler_fill_fnumber((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_fnumber(self, (uint32_t)param_2);
           return 1;
         }
         if (0x13 < uVar1) {
           if (uVar1 == 0x14) {
-            exif_mn_tag_filler_fill_iso((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_iso(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 != 0x16) {
             return 0;
           }
-          exif_mn_tag_filler_fill_exposure_comp((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_exposure_comp(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0xe) {
-          exif_mn_tag_filler_fill_af_point((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_af_point(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 != 0x12) {
           return 0;
         }
-        exif_mn_tag_filler_fill_exposure_time((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_exposure_time(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 4) {
-        exif_mn_tag_filler_fill_preview_start((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_preview_start(self, (uint32_t)param_2);
         return 1;
       }
       if (4 < uVar1) {
         if (uVar1 == 7) {
-          exif_mn_tag_filler_fill_time((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_time(self, (uint32_t)param_2);
           return 1;
         }
         if (7 < uVar1) {
           if (uVar1 == 8) {
-            exif_mn_tag_filler_fill_quality((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_quality(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 != 0xc) {
             return 0;
           }
-          exif_mn_tag_filler_fill_flash_mode((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_flash_mode(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 5) {
-          exif_mn_tag_filler_fill_model_id((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_model_id(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 != 6) {
           return 0;
         }
-        exif_mn_tag_filler_fill_date((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_date(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 0) {
-        exif_mn_tag_filler_fill_version((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_version(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 1) {
-        exif_mn_tag_filler_fill_mode((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_mode(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 2) {
-        exif_mn_tag_filler_fill_preview_size((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_preview_size(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 != 3) {
         return 0;
       }
-      exif_mn_tag_filler_fill_preview_len((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_preview_len(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 == 0x34) {
-      exif_mn_tag_filler_fill_drive_mode((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_drive_mode(self, (uint32_t)param_2);
       return 1;
     }
     if (0x34 < uVar1) {
       if (uVar1 == 0x3e) {
-        exif_mn_tag_filler_fill_preview_borders((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_preview_borders(self, (uint32_t)param_2);
         return 1;
       }
       if (0x3e < uVar1) {
         if (uVar1 == 0x41) {
-          exif_mn_tag_filler_fill_img_proc_count((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_img_proc_count(self, (uint32_t)param_2);
           return 1;
         }
         if (0x41 < uVar1) {
           if (uVar1 == 0x47) {
-            exif_mn_tag_filler_fill_camera_temp((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_camera_temp(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 != 0x48) {
             return 0;
           }
-          exif_mn_tag_filler_fill_ae_lock((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_ae_lock(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 == 0x3f) {
-          exif_mn_tag_filler_fill_lens_type((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_lens_type(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 != 0x40) {
           return 0;
         }
-        exif_mn_tag_filler_fill_sensitivity_adj((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_sensitivity_adj(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 0x38) {
-        exif_mn_tag_filler_fill_image_area_offset((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_image_area_offset(self, (uint32_t)param_2);
         return 1;
       }
       if (0x38 < uVar1) {
         if (uVar1 == 0x39) {
-          exif_mn_tag_filler_fill_raw_image_size((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_raw_image_size(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 != 0x3d) {
           return 0;
         }
-        exif_mn_tag_filler_fill_data_scaling((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_data_scaling(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 0x35) {
-        exif_mn_tag_filler_fill_sensor_size((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_sensor_size(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 != 0x37) {
         return 0;
       }
-      exif_mn_tag_filler_fill_color_space((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_color_space(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 == 0x26) {
-      exif_mn_tag_filler_fill_dest_dst((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_dest_dst(self, (uint32_t)param_2);
       return 1;
     }
     if (0x26 < uVar1) {
       if (uVar1 == 0x2d) {
-        exif_mn_tag_filler_fill_effective_lv((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_effective_lv(self, (uint32_t)param_2);
         return 1;
       }
       if (0x2d < uVar1) {
         if (uVar1 == 0x32) {
-          exif_mn_tag_filler_fill_image_processing((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_image_processing(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 != 0x33) {
           return 0;
         }
-        exif_mn_tag_filler_fill_picture_mode((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_picture_mode(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 == 0x27) {
-        exif_mn_tag_filler_fill_dsp_fw_ver((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_dsp_fw_ver(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 != 0x28) {
         return 0;
       }
-      exif_mn_tag_filler_fill_cpu_fw_ver((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_cpu_fw_ver(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 == 0x23) {
-      exif_mn_tag_filler_fill_hometown_city((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_hometown_city(self, (uint32_t)param_2);
       return 1;
     }
     if (0x23 < uVar1) {
       if (uVar1 == 0x24) {
-        exif_mn_tag_filler_fill_dest_city((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_dest_city(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 != 0x25) {
         return 0;
       }
-      exif_mn_tag_filler_fill_hometown_dst((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_hometown_dst(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 == 0x21) {
-      exif_mn_tag_filler_fill_sharpness((uint32_t)param_1, (uint32_t)param_2);
+      exif_mn_tag_filler_fill_sharpness(self, (uint32_t)param_2);
       return 1;
     }
     if (uVar1 != 0x22) {
       return 0;
     }
-    exif_mn_tag_filler_fill_world_time_loc((uint32_t)param_1, (uint32_t)param_2);
+    exif_mn_tag_filler_fill_world_time_loc(self, (uint32_t)param_2);
     return 1;
   }
   if (uVar1 != 0x20d) {
     if (uVar1 < 0x20e) {
       if (uVar1 == 0x5c) {
-        exif_mn_tag_filler_fill_sr_info((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_sr_info(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0x5d) {
@@ -400,18 +400,18 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
         }
         else if (uVar1 < 0x56) {
           if (uVar1 == 0x50) {
-            exif_mn_tag_filler_fill_color_temp((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_color_temp(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 < 0x51) {
             if (uVar1 == 0x4d) {
-              exif_mn_tag_filler_fill_flash_exp_comp((uint32_t)param_1, (uint32_t)param_2);
+              exif_mn_tag_filler_fill_flash_exp_comp(self, (uint32_t)param_2);
               return 1;
             }
             if (uVar1 != 0x4f) {
               return 0;
             }
-            exif_mn_tag_filler_fill_image_tone((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_image_tone(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x53) {
@@ -447,61 +447,61 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
           }
           uVar2 = 7;
         }
-        exif_mn_tag_filler_fill_color_temp_preset((uint32_t)(param_1),(void *)(param_2),(uint32_t)(uVar2));
+        exif_mn_tag_filler_fill_color_temp_preset(self,(void *)(param_2),(uint32_t)(uVar2));
         return 1;
       }
       if (uVar1 == 0x206) {
-        exif_mn_tag_filler_fill_ae_info((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_ae_info(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0x207) {
         if (uVar1 == 0x200) {
-          exif_mn_tag_filler_fill_black_point((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_black_point(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 < 0x201) {
           if (uVar1 == 0x5d) {
-            exif_mn_tag_filler_fill_shutter_count((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_shutter_count(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x62) {
-            exif_mn_tag_filler_fill_raw_dev_proc((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_raw_dev_proc(self, (uint32_t)param_2);
             return 1;
           }
         }
         else {
           if (uVar1 == 0x201) {
-            exif_mn_tag_filler_fill_white_point((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_white_point(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x205) {
-            exif_mn_tag_filler_fill_shot_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_shot_info(self, (uint32_t)param_2);
             return 1;
           }
         }
       }
       else {
         if (uVar1 == 0x209) {
-          exif_mn_tag_filler_fill_ae_metering_segs((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_ae_metering_segs(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 < 0x20a) {
           if (uVar1 == 0x207) {
-            exif_mn_tag_filler_fill_lens_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_lens_info(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x208) {
-            exif_mn_tag_filler_fill_flash_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_flash_info(self, (uint32_t)param_2);
             return 1;
           }
         }
         else {
           if (uVar1 == 0x20a) {
-            exif_mn_tag_filler_fill_flash_metering_segs((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_flash_metering_segs(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x20b) {
-            exif_mn_tag_filler_fill_slave_flash_segs((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_slave_flash_segs(self, (uint32_t)param_2);
             return 1;
           }
         }
@@ -509,7 +509,7 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
     }
     else {
       if (uVar1 == 0x21c) {
-        exif_mn_tag_filler_fill_saturation_info((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_saturation_info(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0x21d) {
@@ -543,25 +543,25 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
         }
         else {
           if (uVar1 == 0x216) {
-            exif_mn_tag_filler_fill_filter_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_filter_info(self, (uint32_t)param_2);
             return 1;
           }
           if (0x216 < uVar1) {
             if (uVar1 == 0x21a) {
-              exif_mn_tag_filler_fill_custom_levels((uint32_t)param_1, (uint32_t)param_2);
+              exif_mn_tag_filler_fill_custom_levels(self, (uint32_t)param_2);
               return 1;
             }
             if (uVar1 != 0x21b) {
               return 0;
             }
-            exif_mn_tag_filler_fill_color_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_color_info(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 != 0x214) {
             if (uVar1 != 0x215) {
               return 0;
             }
-            exif_mn_tag_filler_fill_camera_batt_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_camera_batt_info(self, (uint32_t)param_2);
             return 1;
           }
           uVar2 = 7;
@@ -569,57 +569,57 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
         goto code_r0x104a4486;
       }
       if (uVar1 == 0x222) {
-        exif_mn_tag_filler_fill_color_matrix((uint32_t)param_1, (uint32_t)param_2);
+        exif_mn_tag_filler_fill_color_matrix(self, (uint32_t)param_2);
         return 1;
       }
       if (uVar1 < 0x223) {
         if (uVar1 == 0x21f) {
-          exif_mn_tag_filler_fill_lens_corr((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_lens_corr(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 < 0x220) {
           if (uVar1 == 0x21d) {
-            exif_mn_tag_filler_fill_contrast_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_contrast_info(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x21e) {
-            exif_mn_tag_filler_fill_sharpness_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_sharpness_info(self, (uint32_t)param_2);
             return 1;
           }
         }
         else {
           if (uVar1 == 0x220) {
-            exif_mn_tag_filler_fill_camera_settings((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_camera_settings(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x221) {
-            exif_mn_tag_filler_fill_ae_info2((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_ae_info2(self, (uint32_t)param_2);
             return 1;
           }
         }
       }
       else {
         if (uVar1 == 0x3ff) {
-          exif_mn_tag_filler_fill_unknown_3ff((uint32_t)param_1, (uint32_t)param_2);
+          exif_mn_tag_filler_fill_unknown_3ff(self, (uint32_t)param_2);
           return 1;
         }
         if (uVar1 < 0x400) {
           if (uVar1 == 0x223) {
-            exif_mn_tag_filler_fill_raw_dev_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_raw_dev_info(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x224) {
-            exif_mn_tag_filler_fill_tone_curves((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_tone_curves(self, (uint32_t)param_2);
             return 1;
           }
         }
         else {
           if (uVar1 == 0x404) {
-            exif_mn_tag_filler_fill_sensor_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_sensor_info(self, (uint32_t)param_2);
             return 1;
           }
           if (uVar1 == 0x405) {
-            exif_mn_tag_filler_fill_debug_info((uint32_t)param_1, (uint32_t)param_2);
+            exif_mn_tag_filler_fill_debug_info(self, (uint32_t)param_2);
             return 1;
           }
         }
@@ -629,7 +629,7 @@ uint32_t exif_mn_tag_filler_fill_tag(cls_105b6554 *param_1,ushort *param_2)
   }
   uVar2 = 0;
 code_r0x104a4486:
-  exif_mn_tag_filler_fill_wb_rggb_levels((int)param_1,param_2,uVar2);
+  exif_mn_tag_filler_fill_wb_rggb_levels(self,param_2,uVar2);
   return 1;
 }
 
@@ -646,21 +646,21 @@ code_r0x104a4486:
  *   object and returns its result; otherwise, it returns 0. No camera-specific subsystems
  *   are identifiable from the available information.
  * @end */
-uint32_t exif_mn_tag_filler_bind_source(cls_105b6554 *param_1)
+uint32_t exif_mn_tag_filler_bind_source(ExifMakerNoteTagFiller *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  (((vtbl_entry*)(param_1->field_0x4))[7].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[7].adj);
-  iVar1 = exif_tag_filler_base_has_source((ExifTagFillerBase *)(uintptr_t)((int *)(param_1)));
+  (((vtbl_entry*)(self->base.vtable))[7].fn)
+            ((int)self + (int)((vtbl_entry*)(self->base.vtable))[7].adj);
+  iVar1 = exif_tag_filler_base_has_source(&self->base);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(param_1->field_0x4))[8].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[8].adj);
+    uVar2 = (((vtbl_entry*)(self->base.vtable))[8].fn)
+                      ((int)self + (int)((vtbl_entry*)(self->base.vtable))[8].adj);
   }
   return uVar2;
 }
@@ -672,30 +672,30 @@ uint32_t exif_mn_tag_filler_bind_source(cls_105b6554 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void exif_mn_tag_filler_clear_ptrs(int param_1)
+void exif_mn_tag_filler_clear_ptrs(ExifMakerNoteTagFiller *self)
 
 {
-  *(uint32_t *)(param_1 + 8) = 0;
-  *(uint32_t *)(param_1 + 0xc) = 0;
-  *(uint32_t *)(param_1 + 0x10) = 0;
-  *(uint32_t *)(param_1 + 0x14) = 0;
-  *(uint32_t *)(param_1 + 0x18) = 0;
-  *(uint32_t *)(param_1 + 0x1c) = 0;
-  *(uint32_t *)(param_1 + 0x20) = 0;
-  *(uint32_t *)(param_1 + 0x24) = 0;
-  *(uint32_t *)(param_1 + 0x28) = 0;
-  *(uint32_t *)(param_1 + 0x2c) = 0;
-  *(uint32_t *)(param_1 + 0x30) = 0;
-  *(uint32_t *)(param_1 + 0x34) = 0;
-  *(uint32_t *)(param_1 + 0x38) = 0;
-  *(uint32_t *)(param_1 + 0x3c) = 0;
-  *(uint32_t *)(param_1 + 0x40) = 0;
-  *(uint32_t *)(param_1 + 0x44) = 0;
-  *(uint32_t *)(param_1 + 0x48) = 0;
-  *(uint32_t *)(param_1 + 0x4c) = 0;
-  *(uint32_t *)(param_1 + 0x60) = 0;
-  *(uint32_t *)(param_1 + 0x58) = 0;
-  *(uint32_t *)(param_1 + 0x54) = 0;
+  self->slot_1_info = 0;
+  self->slot_3_info = 0;
+  self->meta_00 = 0;
+  self->meta_1c = 0;
+  self->meta_30 = 0;
+  self->meta_7c = 0;
+  self->meta_9c = 0;
+  self->meta_a4 = 0;
+  self->meta_b0 = 0;
+  self->meta_c4 = 0;
+  self->meta_d8 = 0;
+  self->meta_ec = 0;
+  self->meta_fc = 0;
+  self->meta_10c = 0;
+  self->meta_4bc = 0;
+  self->meta_164 = 0;
+  self->meta_4a8 = 0;
+  self->meta_4b0 = 0;
+  self->meta_4c4_val = 0;
+  self->meta_root = 0;
+  self->meta_4d0_val = 0;
   return;
 }
 
@@ -703,38 +703,38 @@ void exif_mn_tag_filler_clear_ptrs(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_mn_tag_filler_bind_metadata(cls_105b6554 *param_1)
+uint32_t exif_mn_tag_filler_bind_metadata(ExifMakerNoteTagFiller *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  param_1->field_0x58 = *(uint32_t *)((int)param_1->field_0x0 + 4);
-  uVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)((char*)(param_1) ->field_0x0),1);
-  param_1->field_0x8 = uVar2;
-  iVar1 = *(int *)(*(int *)param_1->field_0x0 + 4);
+  self->meta_root = *(uint32_t *)((int)(uintptr_t)self->base.source + 4);
+  uVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->base.source),1);
+  self->slot_1_info = uVar2;
+  iVar1 = *(int *)(*(int *)self->base.source + 4);
   if ((iVar1 == 2) || (iVar1 == 3)) {
-    uVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)((int *)param_1->field_0x0),3);
-    param_1->field_0xc = uVar2;
+    uVar2 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(self->base.source),3);
+    self->slot_3_info = uVar2;
   }
-  param_1->field_0x10 = param_1->field_0x58;
-  param_1->field_0x14 = param_1->field_0x58 + 0x1c;
-  param_1->field_0x18 = param_1->field_0x58 + 0x30;
-  param_1->field_0x1c = param_1->field_0x58 + 0x7c;
-  param_1->field_0x20 = param_1->field_0x58 + 0x9c;
-  param_1->field_0x24 = param_1->field_0x58 + 0xa4;
-  param_1->field_0x28 = param_1->field_0x58 + 0xb0;
-  param_1->field_0x2c = param_1->field_0x58 + 0xc4;
-  param_1->field_0x30 = param_1->field_0x58 + 0xd8;
-  param_1->field_0x34 = param_1->field_0x58 + 0xec;
-  param_1->field_0x38 = param_1->field_0x58 + 0xfc;
-  param_1->field_0x3c = param_1->field_0x58 + 0x10c;
-  param_1->field_0x40 = param_1->field_0x58 + 0x4bc;
-  param_1->field_0x44 = param_1->field_0x58 + 0x164;
-  param_1->field_0x48 = param_1->field_0x58 + 0x4a8;
-  param_1->field_0x4c = param_1->field_0x58 + 0x4b0;
-  param_1->field_0x60 = *(uint32_t *)(param_1->field_0x58 + 0x4c4);
-  param_1->field_0x54 = *(uint32_t *)(param_1->field_0x58 + 0x4d0);
+  self->meta_00 = self->meta_root;
+  self->meta_1c = self->meta_root + 0x1c;
+  self->meta_30 = self->meta_root + 0x30;
+  self->meta_7c = self->meta_root + 0x7c;
+  self->meta_9c = self->meta_root + 0x9c;
+  self->meta_a4 = self->meta_root + 0xa4;
+  self->meta_b0 = self->meta_root + 0xb0;
+  self->meta_c4 = self->meta_root + 0xc4;
+  self->meta_d8 = self->meta_root + 0xd8;
+  self->meta_ec = self->meta_root + 0xec;
+  self->meta_fc = self->meta_root + 0xfc;
+  self->meta_10c = self->meta_root + 0x10c;
+  self->meta_4bc = self->meta_root + 0x4bc;
+  self->meta_164 = self->meta_root + 0x164;
+  self->meta_4a8 = self->meta_root + 0x4a8;
+  self->meta_4b0 = self->meta_root + 0x4b0;
+  self->meta_4c4_val = *(uint32_t *)(self->meta_root + 0x4c4);
+  self->meta_4d0_val = *(uint32_t *)(self->meta_root + 0x4d0);
   return 1;
 }
 
@@ -742,18 +742,18 @@ uint32_t exif_mn_tag_filler_bind_metadata(cls_105b6554 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_encode_date(int param_1,uint8_t *param_2)
+void exif_mn_tag_filler_encode_date(ExifMakerNoteTagFiller *self,uint8_t *param_2)
 
 {
   uint8_t uVar1;
 
   /* the year's high byte: stock asr #8 of the 16-bit year */
-  *param_2 = (uint8_t)((int)read_first_word_1045c66c((uint16_t *)(*(uint32_t *)(param_1 + 0x48))) >> 8);
-  uVar1 = read_first_word_1045c66c((uint16_t *)(*(uint32_t *)(param_1 + 0x48)));
+  *param_2 = (uint8_t)((int)read_first_word_1045c66c((uint16_t *)(self->meta_4a8)) >> 8);
+  uVar1 = read_first_word_1045c66c((uint16_t *)(self->meta_4a8));
   param_2[1] = uVar1;
-  uVar1 = read_byte_at_offset_two(*(void **)(param_1 + 0x48));
+  uVar1 = read_byte_at_offset_two((void *)(uintptr_t)self->meta_4a8);
   param_2[2] = uVar1;
-  uVar1 = read_byte_at_offset_three(*(void **)(param_1 + 0x48));
+  uVar1 = read_byte_at_offset_three((void *)(uintptr_t)self->meta_4a8);
   param_2[3] = uVar1;
   return;
 }
@@ -771,16 +771,16 @@ void exif_mn_tag_filler_encode_date(int param_1,uint8_t *param_2)
  *   param_2[2], respectively, and sets param_2[3] to 0. The specific role of the data at
  *   offset 0x48 is not determinable from the provided pseudocode and unnamed callees.
  * @end */
-void exif_mn_tag_filler_encode_time(int param_1,uint8_t *param_2)
+void exif_mn_tag_filler_encode_time(ExifMakerNoteTagFiller *self,uint8_t *param_2)
 
 {
   uint8_t uVar1;
   
-  uVar1 = read_byte_at_offset_5(*(void **)(param_1 + 0x48));
+  uVar1 = read_byte_at_offset_5((void *)(uintptr_t)self->meta_4a8);
   *param_2 = uVar1;
-  uVar1 = read_byte_at_offset_six(*(void **)(param_1 + 0x48));
+  uVar1 = read_byte_at_offset_six((void *)(uintptr_t)self->meta_4a8);
   param_2[1] = uVar1;
-  uVar1 = read_byte_at_offset_seven(*(void **)(param_1 + 0x48));
+  uVar1 = read_byte_at_offset_seven((void *)(uintptr_t)self->meta_4a8);
   param_2[2] = uVar1;
   param_2[3] = 0;
   return;
@@ -796,7 +796,7 @@ void exif_mn_tag_filler_encode_time(int param_1,uint8_t *param_2)
  *   copy_bytes_to_struct_field, along with the integer 4. It contains no other logic or
  *   side effects. The role of the callee and the data pointer is unknown.
  * @end */
-void exif_mn_tag_filler_fill_version(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_version(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),&DAT_105b5ac8/*ROM*/,4);
@@ -815,7 +815,7 @@ void exif_mn_tag_filler_fill_version(uint32_t param_1,int param_2)
  *   write_word_to_dynamic_array is unknown, so the camera subsystem context cannot be
  *   determined.
  * @end */
-void exif_mn_tag_filler_fill_mode(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,0);
@@ -836,11 +836,11 @@ void exif_mn_tag_filler_fill_mode(uint32_t param_1,int param_2)
  *   specific role of write_word_to_dynamic_array is unknown, so the mechanical behavior is
  *   described as sending or passing two short values.
  * @end */
-void exif_mn_tag_filler_fill_preview_size(int param_1,int param_2)
+void exif_mn_tag_filler_fill_preview_size(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)**(uint32_t **)(param_1 + 8));
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)(*(int *)(param_1 + 8) + 4));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)(uintptr_t)self->slot_1_info);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)((int)self->slot_1_info + 4));
   return;
 }
 
@@ -855,10 +855,10 @@ void exif_mn_tag_filler_fill_preview_size(int param_1,int param_2)
  *   write_to_dynamic_array. It acts as a thin wrapper or adapter for the callee. No other
  *   operations or side effects are visible in the pseudocode.
  * @end */
-void exif_mn_tag_filler_fill_preview_len(int param_1,int param_2)
+void exif_mn_tag_filler_fill_preview_len(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)(*(int *)(param_1 + 8) + 0x18));
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)((int)self->slot_1_info + 0x18));
   return;
 }
 
@@ -872,10 +872,10 @@ void exif_mn_tag_filler_fill_preview_len(int param_1,int param_2)
  *   pointed to by *(param_1 + 8). It then calls write_to_dynamic_array with param_2, 0, and
  *   the loaded value. No other operations or side effects are visible.
  * @end */
-void exif_mn_tag_filler_fill_preview_start(int param_1,int param_2)
+void exif_mn_tag_filler_fill_preview_start(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)(*(int *)(param_1 + 8) + 0x30));
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)((int)self->slot_1_info + 0x30));
   return;
 }
 
@@ -889,10 +889,10 @@ void exif_mn_tag_filler_fill_preview_start(int param_1,int param_2)
  *   32-bit value. It calls write_to_dynamic_array with param_2, 0, and the loaded value as
  *   arguments. No other operations or side effects are visible.
  * @end */
-void exif_mn_tag_filler_fill_model_id(int param_1,int param_2)
+void exif_mn_tag_filler_fill_model_id(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)(*(int *)(param_1 + 0x58) + 0x4d4));
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint32_t *)((int)self->meta_root + 0x4d4));
   return;
 }
 
@@ -908,12 +908,12 @@ void exif_mn_tag_filler_fill_model_id(int param_1,int param_2)
  *   copy_bytes_to_struct_field with param_2, the buffer, and the constant 4. The buffer
  *   likely serves as an intermediate data exchange between the two callees.
  * @end */
-void exif_mn_tag_filler_fill_date(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_date(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t auStack_c [4];
   
-  exif_mn_tag_filler_encode_date(param_1,auStack_c);
+  exif_mn_tag_filler_encode_date(self,auStack_c);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),auStack_c,4);
   return;
 }
@@ -930,12 +930,12 @@ void exif_mn_tag_filler_fill_date(uint32_t param_1,int param_2)
  *   of the callees are unknown, but the pattern suggests a data preparation and output
  *   operation.
  * @end */
-void exif_mn_tag_filler_fill_time(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_time(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t auStack_c [4];
   
-  exif_mn_tag_filler_encode_time(param_1,auStack_c);
+  exif_mn_tag_filler_encode_time(self,auStack_c);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),auStack_c,4);
   return;
 }
@@ -952,15 +952,15 @@ void exif_mn_tag_filler_fill_time(uint32_t param_1,int param_2)
  *   zero, it sets the state code to 4. Finally, it calls write_word_to_dynamic_array with
  *   the second argument, 0, and the determined state code.
  * @end */
-void exif_mn_tag_filler_fill_quality(int param_1,int param_2)
+void exif_mn_tag_filler_fill_quality(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
   uint16_t uVar2;
   
   uVar2 = 0;
-  if (*(int *)(param_1 + 0xc) == 0) {
-    cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x53);
+  if ((int)self->slot_3_info == 0) {
+    cVar1 = settings_getter((int)self->meta_164,0x53);
     if (cVar1 == '\0') {
       uVar2 = 2;
     }
@@ -992,7 +992,7 @@ void exif_mn_tag_filler_fill_quality(int param_1,int param_2)
  *   Finally, it calls write_word_to_dynamic_array to write the status code to param_2, and
  *   if a specific condition is met, writes a combined value from queries 10 and 9.
  * @end */
-void exif_mn_tag_filler_fill_flash_mode(int param_1,int param_2)
+void exif_mn_tag_filler_fill_flash_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1001,20 +1001,20 @@ void exif_mn_tag_filler_fill_flash_mode(int param_1,int param_2)
   int iVar4;
   
   uVar3 = 0;
-  iVar4 = **(int **)(param_1 + 0x1c);
+  iVar4 = *(int *)(uintptr_t)self->meta_7c;
   iVar4 = (((vtbl_entry*)(iVar4))[2].fn)
-                    ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,4);
+                    ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[2].adj,4);
   if ((iVar4 == 0) &&
-     (iVar4 = **(int **)(param_1 + 0x1c),
+     (iVar4 = *(int *)(uintptr_t)self->meta_7c,
      iVar4 = (((vtbl_entry*)(iVar4))[2].fn)
-                       ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,10),
+                       ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[2].adj,10),
      iVar4 == 0)) {
     uVar3 = 1;
   }
   else {
-    iVar4 = **(int **)(param_1 + 0x1c);
+    iVar4 = *(int *)(uintptr_t)self->meta_7c;
     uVar1 = (((vtbl_entry*)(iVar4))[2].fn)
-                      ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,6);
+                      ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[2].adj,6);
     switch(uVar1) {
     case 0:
       uVar3 = 2;
@@ -1038,9 +1038,9 @@ void exif_mn_tag_filler_fill_flash_mode(int param_1,int param_2)
       uVar3 = 6;
       break;
     case 7:
-      iVar4 = **(int **)(param_1 + 0x1c);
+      iVar4 = *(int *)(uintptr_t)self->meta_7c;
       iVar4 = (((vtbl_entry*)(iVar4))[2].fn)
-                        ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,7);
+                        ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[2].adj,7);
       if (iVar4 == 8) {
         uVar3 = 6;
       }
@@ -1059,21 +1059,21 @@ void exif_mn_tag_filler_fill_flash_mode(int param_1,int param_2)
     default:
       break;
     }
-    iVar4 = **(int **)(param_1 + 0x1c);
+    iVar4 = *(int *)(uintptr_t)self->meta_7c;
     iVar4 = (((vtbl_entry*)(iVar4))[3].fn)
-                      ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[3].adj,3);
+                      ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[3].adj,3);
     if (iVar4 != 0) {
       uVar3 = uVar3 | 0x100;
     }
   }
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar3);
   if (*(int *)(param_2 + 4) == 2) {
-    iVar4 = **(int **)(param_1 + 0x1c);
+    iVar4 = *(int *)(uintptr_t)self->meta_7c;
     sVar2 = (((vtbl_entry*)(iVar4))[2].fn)
-                      ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,10);
-    iVar4 = **(int **)(param_1 + 0x1c);
+                      ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[2].adj,10);
+    iVar4 = *(int *)(uintptr_t)self->meta_7c;
     uVar3 = (((vtbl_entry*)(iVar4))[2].fn)
-                      ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,9);
+                      ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[2].adj,9);
     exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,sVar2 << 8 | uVar3);
   }
   return;
@@ -1091,16 +1091,16 @@ void exif_mn_tag_filler_fill_flash_mode(int param_1,int param_2)
  *   or 0x11) and passed to write_word_to_dynamic_array along with param_2 and 0. The
  *   specific meaning of the state codes and the reporting function is unknown.
  * @end */
-void exif_mn_tag_filler_fill_focus_mode(int param_1,int param_2)
+void exif_mn_tag_filler_fill_focus_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint16_t uVar1;
   int iVar2;
   
   uVar1 = 0;
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,8);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,8);
   if (iVar2 == 0) {
     uVar1 = 3;
   }
@@ -1118,19 +1118,19 @@ void exif_mn_tag_filler_fill_focus_mode(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_af_point(int param_1,int param_2)
+void exif_mn_tag_filler_fill_af_point(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint16_t uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,9);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,9);
   if (iVar2 == 1) {
-    iVar2 = **(int **)(param_1 + 0x10);
+    iVar2 = *(int *)(uintptr_t)self->meta_00;
     iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                      ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,10);
+                      ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,10);
     if (iVar2 == 0x20) {
       uVar1 = 6;
     }
@@ -1205,7 +1205,7 @@ LAB_104a4b58:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_exposure_time(int param_1,int param_2)
+void exif_mn_tag_filler_fill_exposure_time(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1224,11 +1224,11 @@ void exif_mn_tag_filler_fill_exposure_time(int param_1,int param_2)
   } frame_;
   piVar8 = (int *)frame_.auStack_34;
   uVar6 = 0;
-  iVar7 = **(int **)(param_1 + 0x10);
+  iVar7 = *(int *)(uintptr_t)self->meta_00;
   cVar5 = (((vtbl_entry*)(iVar7))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar7))[2].adj,0);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar7))[2].adj,0);
   if ((cVar5 == '\t') || (cVar5 == '\f')) {
-    uVar6 = *(int *)(*(int *)(param_1 + 0x58) + 0x508) * 100;
+    uVar6 = *(int *)((int)self->meta_root + 0x508) * 100;
     if (0xa7c4 < uVar6) {
       uVar6 = 0xffffffff;
     }
@@ -1239,15 +1239,15 @@ void exif_mn_tag_filler_fill_exposure_time(int param_1,int param_2)
   else {
     frame_.auStack_c[0] = 0;
     frame_.auStack_c[1] = 0;
-    uVar1 = *(uint32_t *)(param_1 + 0x50);
-    iVar7 = **(int **)(param_1 + 0x14);
+    uVar1 = self->iso_table;
+    iVar7 = *(int *)(uintptr_t)self->meta_1c;
     uVar2 = (((vtbl_entry*)(iVar7))[2].fn)
-                      ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar7))[2].adj,0);
-    uVar3 = exif_mn_tag_filler_is_manual_mode(param_1);
-    iVar7 = **(int **)(param_1 + 0x14);
+                      ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar7))[2].adj,0);
+    uVar3 = exif_mn_tag_filler_is_manual_mode(self);
+    iVar7 = *(int *)(uintptr_t)self->meta_1c;
     uVar4 = (((vtbl_entry*)(iVar7))[2].fn)
-                      ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar7))[2].adj,5);
-    iVar7 = *(int *)(param_1 + 0x1c);
+                      ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar7))[2].adj,5);
+    iVar7 = (int)self->meta_7c;
     *piVar8 = (int)&frame_.auStack_c[0];
     piVar8[1] = (int)&frame_.auStack_c[1];
     piVar8[2] = iVar7;
@@ -1278,7 +1278,7 @@ void exif_mn_tag_filler_fill_exposure_time(int param_1,int param_2)
  *   dispatch_rtos_call_with_conditional_args is then passed to
  *   write_word_to_dynamic_array(param_2, 0, result).
  * @end */
-void exif_mn_tag_filler_fill_fnumber(int param_1,int param_2)
+void exif_mn_tag_filler_fill_fnumber(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1298,29 +1298,29 @@ void exif_mn_tag_filler_fill_fnumber(int param_1,int param_2)
   puVar11 = (uint8_t *)auStack_48;
   
   puVar11_h = (uint16_t *)auStack_48;
-  uVar1 = *(uint32_t *)(param_1 + 0x50);
-  iVar9 = **(int **)(param_1 + 0x14);
+  uVar1 = self->iso_table;
+  iVar9 = *(int *)(uintptr_t)self->meta_1c;
   uVar2 = (((vtbl_entry*)(iVar9))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar9))[2].adj,1);
-  uVar3 = exif_mn_tag_filler_is_manual_mode(param_1);
-  iVar9 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar9))[2].adj,1);
+  uVar3 = exif_mn_tag_filler_is_manual_mode(self);
+  iVar9 = *(int *)(uintptr_t)self->meta_1c;
   iVar9 = (((vtbl_entry*)(iVar9))[3].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar9))[3].adj,0x10);
-  iVar10 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar9))[3].adj,0x10);
+  iVar10 = *(int *)(uintptr_t)self->meta_1c;
   uVar5 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar10))[2].adj,0x12);
-  iVar10 = **(int **)(param_1 + 0x18);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar10))[2].adj,0x12);
+  iVar10 = *(int *)(uintptr_t)self->meta_30;
   uVar6 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar10))[2].adj,0x29);
-  iVar10 = **(int **)(param_1 + 0x18);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar10))[2].adj,0x29);
+  iVar10 = *(int *)(uintptr_t)self->meta_30;
   uVar7 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar10))[2].adj,1);
-  iVar10 = **(int **)(param_1 + 0x18);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar10))[2].adj,1);
+  iVar10 = *(int *)(uintptr_t)self->meta_30;
   uVar4 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar10))[2].adj,8);
-  iVar10 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar10))[2].adj,8);
+  iVar10 = *(int *)(uintptr_t)self->meta_1c;
   uVar8 = (((vtbl_entry*)(iVar10))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar10))[2].adj,0x13);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar10))[2].adj,0x13);
   puVar11[3] = uVar5;
   puVar11[7] = uVar6;
   puVar11[0xb] = uVar7;
@@ -1344,18 +1344,18 @@ void exif_mn_tag_filler_fill_fnumber(int param_1,int param_2)
  *   and the selected value. The specific subsystem is not identifiable from the provided
  *   information.
  * @end */
-void exif_mn_tag_filler_fill_iso(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_iso(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   int iVar1;
   uint16_t uVar2;
   
-  iVar1 = exif_mn_tag_filler_get_drive_mode_flags((uint32_t)param_1);
+  iVar1 = exif_mn_tag_filler_get_drive_mode_flags(self);
   if (iVar1 == 0) {
-    uVar2 = exif_mn_tag_filler_map_iso_to_index(param_1);
+    uVar2 = exif_mn_tag_filler_map_iso_to_index(self);
   }
   else {
-    uVar2 = exif_mn_tag_filler_map_iso_to_tag((uint32_t)param_1);
+    uVar2 = exif_mn_tag_filler_map_iso_to_tag(self);
   }
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   return;
@@ -1373,7 +1373,7 @@ void exif_mn_tag_filler_fill_iso(uint32_t param_1,int param_2)
  *   the results to lookup_two_byte_table_entry_1045a89c, adds 0x32, and passes the final
  *   value to write_word_to_dynamic_array with param_2 and 0.
  * @end */
-void exif_mn_tag_filler_fill_exposure_comp(int param_1,int param_2)
+void exif_mn_tag_filler_fill_exposure_comp(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1383,14 +1383,14 @@ void exif_mn_tag_filler_fill_exposure_comp(int param_1,int param_2)
   short sVar3;
   int iVar6;
   
-  uVar1 = *(uint32_t *)(param_1 + 0x50);
-  uVar2 = exif_mn_tag_filler_is_manual_mode(param_1);
-  iVar6 = **(int **)(param_1 + 0x14);
+  uVar1 = self->iso_table;
+  uVar2 = exif_mn_tag_filler_is_manual_mode(self);
+  iVar6 = *(int *)(uintptr_t)self->meta_1c;
   cVar4 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj,3);
-  iVar6 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar6))[2].adj,3);
+  iVar6 = *(int *)(uintptr_t)self->meta_1c;
   cVar5 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj,4);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar6))[2].adj,4);
   sVar3 = lookup_two_byte_table_entry_1045a89c(uVar1,uVar2,cVar4 + cVar5);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,sVar3 + 0x32);
   return;
@@ -1400,7 +1400,7 @@ void exif_mn_tag_filler_fill_exposure_comp(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_metering_mode(int param_1,int param_2)
+void exif_mn_tag_filler_fill_metering_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1408,9 +1408,9 @@ void exif_mn_tag_filler_fill_metering_mode(int param_1,int param_2)
   int iVar3;
   
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x14);
+  iVar3 = *(int *)(uintptr_t)self->meta_1c;
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,0x15);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar3))[2].adj,0x15);
   switch(uVar1) {
   case 0:
     uVar2 = 0;
@@ -1450,7 +1450,7 @@ void exif_mn_tag_filler_fill_metering_mode(int param_1,int param_2)
  *   query_two_byte_status_flags and passes the result to write_word_to_dynamic_array with
  *   index 1.
  * @end */
-void exif_mn_tag_filler_fill_auto_bracketing(int param_1,int param_2)
+void exif_mn_tag_filler_fill_auto_bracketing(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1458,13 +1458,13 @@ void exif_mn_tag_filler_fill_auto_bracketing(int param_1,int param_2)
   int iVar3;
   
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x10);
+  iVar3 = *(int *)(uintptr_t)self->meta_00;
   iVar3 = (((vtbl_entry*)(iVar3))[3].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[3].adj,0xf);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar3))[3].adj,0xf);
   if (iVar3 != 0) {
-    iVar3 = **(int **)(param_1 + 0x10);
+    iVar3 = *(int *)(uintptr_t)self->meta_00;
     uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                      ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[2].adj,0x11);
+                      ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar3))[2].adj,0x11);
     switch(uVar1) {
     case 0:
       uVar2 = 0;
@@ -1498,7 +1498,7 @@ void exif_mn_tag_filler_fill_auto_bracketing(int param_1,int param_2)
   }
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   if (*(int *)(param_2 + 4) == 2) {
-    uVar2 = exif_mn_tag_filler_get_picture_mode_code(param_1);
+    uVar2 = exif_mn_tag_filler_get_picture_mode_code(self);
     exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,uVar2);
   }
   return;
@@ -1508,7 +1508,7 @@ void exif_mn_tag_filler_fill_auto_bracketing(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_white_balance(int param_1,int param_2)
+void exif_mn_tag_filler_fill_white_balance(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
@@ -1517,16 +1517,16 @@ void exif_mn_tag_filler_fill_white_balance(int param_1,int param_2)
   int iVar4;
   
   uVar3 = 0;
-  if (((*(char *)(*(int *)(param_1 + 0x58) + 0x50c) == '\0') &&
-      (cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xba), cVar1 == '\x01')) &&
-     (iVar4 = **(int **)(param_1 + 0x1c),
+  if (((*(char *)((int)self->meta_root + 0x50c) == '\0') &&
+      (cVar1 = settings_getter((int)self->meta_164,0xba), cVar1 == '\x01')) &&
+     (iVar4 = *(int *)(uintptr_t)self->meta_7c,
      iVar4 = (((vtbl_entry*)(iVar4))[3].fn)
-                       ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[3].adj,3),
+                       ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar4))[3].adj,3),
      iVar4 != 0)) {
     uVar3 = 9;
   }
   else {
-    uVar2 = settings_getter(*(int *)(param_1 + 0x44),0xd);
+    uVar2 = settings_getter((int)self->meta_164,0xd);
     switch(uVar2) {
     case 0:
       uVar3 = 0;
@@ -1576,17 +1576,17 @@ void exif_mn_tag_filler_fill_white_balance(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_wb_mode(int param_1,int param_2)
+void exif_mn_tag_filler_fill_wb_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   ushort uVar1;
   char cVar2;
   uint16_t uVar3;
   
-  cVar2 = settings_getter(*(int *)(param_1 + 0x44),0xd);
+  cVar2 = settings_getter((int)self->meta_164,0xd);
   uVar3 = 0;
   if (cVar2 == '\0') {
-    uVar1 = *(ushort *)(*(int *)(param_1 + 0x60) + 0x10);
+    uVar1 = *(ushort *)((int)self->meta_4c4_val + 0x10);
     if (uVar1 == 4) {
       uVar3 = 7;
     }
@@ -1639,7 +1639,7 @@ void exif_mn_tag_filler_fill_wb_mode(int param_1,int param_2)
  *   0, and the return value of the first helper. The specific camera subsystem is not
  *   identifiable from the pseudocode or callee names.
  * @end */
-void exif_mn_tag_filler_fill_focal_length(int param_1,int param_2)
+void exif_mn_tag_filler_fill_focal_length(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -1653,19 +1653,19 @@ void exif_mn_tag_filler_fill_focal_length(int param_1,int param_2)
   
   
   puVar7_h = (uint16_t *)auStack_28;
-  uVar1 = *(uint32_t *)(param_1 + 0x50);
-  iVar6 = **(int **)(param_1 + 0x18);
+  uVar1 = self->iso_table;
+  iVar6 = *(int *)(uintptr_t)self->meta_30;
   uVar2 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar6))[2].adj,0x14);
-  iVar6 = **(int **)(param_1 + 0x18);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar6))[2].adj,0x14);
+  iVar6 = *(int *)(uintptr_t)self->meta_30;
   uVar3 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar6))[2].adj,0x36);
-  iVar6 = **(int **)(param_1 + 0x18);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar6))[2].adj,0x36);
+  iVar6 = *(int *)(uintptr_t)self->meta_30;
   uVar4 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar6))[2].adj,1);
-  iVar6 = **(int **)(param_1 + 0x18);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar6))[2].adj,1);
+  iVar6 = *(int *)(uintptr_t)self->meta_30;
   uVar5 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar6))[2].adj,8);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar6))[2].adj,8);
   puVar7_h[1] = uVar5;
   iVar6 = compute_exposure_value_from_table(uVar1,uVar2 & 0xff,uVar3 & 0xff,uVar4 & 0xff,((int16_t *)puVar7_h)[1]);
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,iVar6);
@@ -1686,7 +1686,7 @@ void exif_mn_tag_filler_fill_focal_length(int param_1,int param_2)
  *   param_2 and 0. The specific camera subsystem is not identifiable from the provided
  *   callees.
  * @end */
-void exif_mn_tag_filler_fill_saturation(int param_1,int param_2)
+void exif_mn_tag_filler_fill_saturation(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
@@ -1694,7 +1694,7 @@ void exif_mn_tag_filler_fill_saturation(int param_1,int param_2)
   int iVar3;
   uint16_t uVar4;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x50);
+  cVar1 = settings_getter((int)self->meta_164,0x50);
   uVar4 = 1;
   if (cVar1 == '\0') {
     iVar3 = 0x58;
@@ -1702,7 +1702,7 @@ void exif_mn_tag_filler_fill_saturation(int param_1,int param_2)
   else {
     iVar3 = 0x55;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x44),iVar3);
+  uVar2 = settings_getter((int)self->meta_164,iVar3);
   switch(uVar2) {
   case 0:
     uVar4 = 5;
@@ -1735,7 +1735,7 @@ void exif_mn_tag_filler_fill_saturation(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_contrast(int param_1,int param_2)
+void exif_mn_tag_filler_fill_contrast(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
@@ -1743,7 +1743,7 @@ void exif_mn_tag_filler_fill_contrast(int param_1,int param_2)
   int iVar3;
   uint16_t uVar4;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x50);
+  cVar1 = settings_getter((int)self->meta_164,0x50);
   uVar4 = 1;
   if (cVar1 == '\0') {
     iVar3 = 0x5a;
@@ -1751,7 +1751,7 @@ void exif_mn_tag_filler_fill_contrast(int param_1,int param_2)
   else {
     iVar3 = 0x57;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x44),iVar3);
+  uVar2 = settings_getter((int)self->meta_164,iVar3);
   switch(uVar2) {
   case 0:
     uVar4 = 5;
@@ -1784,7 +1784,7 @@ void exif_mn_tag_filler_fill_contrast(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_sharpness(int param_1,int param_2)
+void exif_mn_tag_filler_fill_sharpness(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
@@ -1792,7 +1792,7 @@ void exif_mn_tag_filler_fill_sharpness(int param_1,int param_2)
   int iVar3;
   uint16_t uVar4;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x50);
+  cVar1 = settings_getter((int)self->meta_164,0x50);
   uVar4 = 1;
   if (cVar1 == '\0') {
     iVar3 = 0x59;
@@ -1800,7 +1800,7 @@ void exif_mn_tag_filler_fill_sharpness(int param_1,int param_2)
   else {
     iVar3 = 0x56;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x44),iVar3);
+  uVar2 = settings_getter((int)self->meta_164,iVar3);
   switch(uVar2) {
   case 0:
     uVar4 = 5;
@@ -1843,12 +1843,12 @@ void exif_mn_tag_filler_fill_sharpness(int param_1,int param_2)
  *   The specific roles of the objects and the callees are not determinable from the
  *   provided information.
  * @end */
-void exif_mn_tag_filler_fill_world_time_loc(int param_1,int param_2)
+void exif_mn_tag_filler_fill_world_time_loc(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x96);
+  cVar1 = settings_getter((int)self->meta_164,0x96);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(cVar1 == '\x01'));
   return;
 }
@@ -1864,12 +1864,12 @@ void exif_mn_tag_filler_fill_world_time_loc(int param_1,int param_2)
  *   passes it to write_word_to_dynamic_array along with param_2 and 0. The specific roles
  *   of the callees and the data are unknown.
  * @end */
-void exif_mn_tag_filler_fill_hometown_city(int param_1,int param_2)
+void exif_mn_tag_filler_fill_hometown_city(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   byte bVar1;
   
-  bVar1 = settings_getter(*(int *)(param_1 + 0x44),0xa5);
+  bVar1 = settings_getter((int)self->meta_164,0xa5);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)*(byte *)(bVar1 + 0x105b6458/*ROM*/));
   return;
 }
@@ -1886,12 +1886,12 @@ void exif_mn_tag_filler_fill_hometown_city(int param_1,int param_2)
  *   specific roles of the callees are unknown, so the operation is described mechanically
  *   as a read-and-write sequence.
  * @end */
-void exif_mn_tag_filler_fill_dest_city(int param_1,int param_2)
+void exif_mn_tag_filler_fill_dest_city(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   byte bVar1;
   
-  bVar1 = settings_getter(*(int *)(param_1 + 0x44),0xa6);
+  bVar1 = settings_getter((int)self->meta_164,0xa6);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)*(byte *)(bVar1 + 0x105b6458/*ROM*/));
   return;
 }
@@ -1907,12 +1907,12 @@ void exif_mn_tag_filler_fill_dest_city(int param_1,int param_2)
  *   indicating if the first call returned 1. The specific roles of the callees and the data
  *   structures are unknown.
  * @end */
-void exif_mn_tag_filler_fill_hometown_dst(int param_1,int param_2)
+void exif_mn_tag_filler_fill_hometown_dst(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xa7);
+  cVar1 = settings_getter((int)self->meta_164,0xa7);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(cVar1 == '\x01'));
   return;
 }
@@ -1930,12 +1930,12 @@ void exif_mn_tag_filler_fill_hometown_dst(int param_1,int param_2)
  *   result of the first call was equal to 1. The specific roles of the objects and the
  *   callees are not determinable from the provided information.
  * @end */
-void exif_mn_tag_filler_fill_dest_dst(int param_1,int param_2)
+void exif_mn_tag_filler_fill_dest_dst(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xa8);
+  cVar1 = settings_getter((int)self->meta_164,0xa8);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(cVar1 == '\x01'));
   return;
 }
@@ -1944,15 +1944,15 @@ void exif_mn_tag_filler_fill_dest_dst(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_dsp_fw_ver(int param_1,int param_2)
+void exif_mn_tag_filler_fill_dsp_fw_ver(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,
-               (byte)((ushort)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4d8) >> 8) ^ 0xff);
-  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,(byte)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4d8) ^ 0xff);
+               (byte)((ushort)*(uint16_t *)((int)self->meta_root + 0x4d8) >> 8) ^ 0xff);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,(byte)*(uint16_t *)((int)self->meta_root + 0x4d8) ^ 0xff);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,
-               (byte)((ushort)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4da) >> 8) ^ 0xff);
-  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),3,(byte)*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4da) ^ 0xff);
+               (byte)((ushort)*(uint16_t *)((int)self->meta_root + 0x4da) >> 8) ^ 0xff);
+  exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),3,(byte)*(uint16_t *)((int)self->meta_root + 0x4da) ^ 0xff);
   return;
 }
 
@@ -1960,18 +1960,18 @@ void exif_mn_tag_filler_fill_dsp_fw_ver(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_cpu_fw_ver(int param_1,int param_2)
+void exif_mn_tag_filler_fill_cpu_fw_ver(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
+  uVar1 = cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)((int *)(uintptr_t)self->meta_a4));
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,(byte)uVar1 ^ 0xff);
-  uVar1 = cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
+  uVar1 = cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)((int *)(uintptr_t)self->meta_a4));
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,(byte)uVar1 ^ 0xff);
-  uVar1 = cpucom_pkt_n_get_byte2((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
+  uVar1 = cpucom_pkt_n_get_byte2((CpucomPktN *)(uintptr_t)((int *)(uintptr_t)self->meta_a4));
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,(byte)uVar1 ^ 0xff);
-  uVar1 = cpucom_pkt_n_get_byte3((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
+  uVar1 = cpucom_pkt_n_get_byte3((CpucomPktN *)(uintptr_t)((int *)(uintptr_t)self->meta_a4));
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),3,(byte)uVar1 ^ 0xff);
   return;
 }
@@ -1980,7 +1980,7 @@ void exif_mn_tag_filler_fill_cpu_fw_ver(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_effective_lv(int param_1,int param_2)
+void exif_mn_tag_filler_fill_effective_lv(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   signed char cVar1;
@@ -1990,21 +1990,21 @@ void exif_mn_tag_filler_fill_effective_lv(int param_1,int param_2)
   int iVar5;
   int iVar6;
   
-  iVar2 = **(int **)(param_1 + 0x14);
+  iVar2 = *(int *)(uintptr_t)self->meta_1c;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar2))[2].adj,0);
-  iVar3 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar2))[2].adj,0);
+  iVar3 = *(int *)(uintptr_t)self->meta_1c;
   iVar3 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,1);
-  iVar4 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar3))[2].adj,1);
+  iVar4 = *(int *)(uintptr_t)self->meta_1c;
   iVar4 = (((vtbl_entry*)(iVar4))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar4))[2].adj,2);
-  iVar5 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar4))[2].adj,2);
+  iVar5 = *(int *)(uintptr_t)self->meta_1c;
   iVar5 = (((vtbl_entry*)(iVar5))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar5))[2].adj,3);
-  iVar6 = **(int **)(param_1 + 0x14);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar5))[2].adj,3);
+  iVar6 = *(int *)(uintptr_t)self->meta_1c;
   cVar1 = (((vtbl_entry*)(iVar6))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj,4);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar6))[2].adj,4);
   iVar2 = (((((iVar2 + iVar3) - iVar4) - iVar5) - (int)cVar1 & 0xffU) - 0x28) * 0x400;
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)((int)(((uint)(iVar2 >> 2) >> 0x1d) + iVar2) >> 3));
   return;
@@ -2021,7 +2021,7 @@ void exif_mn_tag_filler_fill_effective_lv(int param_1,int param_2)
  *   at all. The role of write_to_dynamic_array is unknown, so the specific subsystem cannot
  *   be determined.
  * @end */
-void exif_mn_tag_filler_fill_image_processing(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_image_processing(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,0);
@@ -2042,7 +2042,7 @@ void exif_mn_tag_filler_fill_image_processing(uint32_t param_1,int param_2)
  *   1. Finally, it calls query_object_slot_three_104a6a48 to get a third value (clamped to
  *   0 or 1) and passes it with index 2, and passes 0 with index 3.
  * @end */
-void exif_mn_tag_filler_fill_picture_mode(int param_1,int param_2)
+void exif_mn_tag_filler_fill_picture_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -2050,9 +2050,9 @@ void exif_mn_tag_filler_fill_picture_mode(int param_1,int param_2)
   int iVar3;
   
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x10);
+  iVar3 = *(int *)(uintptr_t)self->meta_00;
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
   switch(uVar1) {
   case 0:
     uVar2 = 0;
@@ -2061,9 +2061,9 @@ void exif_mn_tag_filler_fill_picture_mode(int param_1,int param_2)
     uVar2 = 1;
     break;
   case 2:
-    iVar3 = **(int **)(param_1 + 0x10);
+    iVar3 = *(int *)(uintptr_t)self->meta_00;
     iVar3 = (((vtbl_entry*)(iVar3))[3].fn)
-                      ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[3].adj,4);
+                      ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar3))[3].adj,4);
     uVar2 = 0;
     if (iVar3 == 0) {
       uVar2 = 2;
@@ -2118,9 +2118,9 @@ void exif_mn_tag_filler_fill_picture_mode(int param_1,int param_2)
   }
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x14);
+  iVar3 = *(int *)(uintptr_t)self->meta_1c;
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar3))[2].adj,8);
   switch(uVar1) {
   case 0:
     uVar2 = 0;
@@ -2182,7 +2182,7 @@ void exif_mn_tag_filler_fill_picture_mode(int param_1,int param_2)
     break;
   }
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,uVar2);
-  iVar3 = exif_mn_tag_filler_is_manual_mode(param_1);
+  iVar3 = exif_mn_tag_filler_is_manual_mode(self);
   uVar2 = 0;
   if (iVar3 == 0) {
     uVar2 = 0;
@@ -2199,16 +2199,16 @@ void exif_mn_tag_filler_fill_picture_mode(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_drive_mode(int param_1,int param_2)
+void exif_mn_tag_filler_fill_drive_mode(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t uVar1;
   int iVar2;
   
   uVar1 = 0;
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,0xc);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,0xc);
   if (iVar2 == 0) {
     uVar1 = 0;
   }
@@ -2217,9 +2217,9 @@ void exif_mn_tag_filler_fill_drive_mode(int param_1,int param_2)
   }
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   uVar1 = 0;
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,0xd);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd);
   if (iVar2 == 0) {
     uVar1 = 0;
   }
@@ -2231,9 +2231,9 @@ void exif_mn_tag_filler_fill_drive_mode(int param_1,int param_2)
   }
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,uVar1);
   uVar1 = 0;
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,0xe);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,0xe);
   if (iVar2 == 0) {
     uVar1 = 0;
   }
@@ -2248,9 +2248,9 @@ void exif_mn_tag_filler_fill_drive_mode(int param_1,int param_2)
   }
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,uVar1);
   uVar1 = 0;
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[2].adj,0x10);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[2].adj,0x10);
   if (iVar2 == 0) {
     uVar1 = 0;
   }
@@ -2265,15 +2265,15 @@ void exif_mn_tag_filler_fill_drive_mode(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_sensor_size(int param_1,int param_2)
+void exif_mn_tag_filler_fill_sensor_size(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,
-               (short)((*(int *)(*(int *)(param_1 + 0xc) + 0x10) *
-                       (uint)*(ushort *)(*(int *)(param_1 + 0x58) + 0x4e4)) / 2000));
+               (short)((*(int *)((int)self->slot_3_info + 0x10) *
+                       (uint)*(ushort *)((int)self->meta_root + 0x4e4)) / 2000));
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,
-               (short)((*(int *)(*(int *)(param_1 + 0xc) + 0x14) *
-                       (uint)*(ushort *)(*(int *)(param_1 + 0x58) + 0x4e4)) / 2000));
+               (short)((*(int *)((int)self->slot_3_info + 0x14) *
+                       (uint)*(ushort *)((int)self->meta_root + 0x4e4)) / 2000));
   return;
 }
 
@@ -2288,12 +2288,12 @@ void exif_mn_tag_filler_fill_sensor_size(int param_1,int param_2)
  *   result indicating whether the first call returned non-zero. The specific roles of the
  *   helpers and the data structures are unknown.
  * @end */
-void exif_mn_tag_filler_fill_color_space(int param_1,int param_2)
+void exif_mn_tag_filler_fill_color_space(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xc2);
+  cVar1 = settings_getter((int)self->meta_164,0xc2);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(cVar1 != '\0'));
   return;
 }
@@ -2312,11 +2312,11 @@ void exif_mn_tag_filler_fill_color_space(int param_1,int param_2)
  *   specific role of write_word_to_dynamic_array is unknown, but the pattern suggests
  *   transmitting or setting two consecutive fields.
  * @end */
-void exif_mn_tag_filler_fill_image_area_offset(int param_1,int param_2)
+void exif_mn_tag_filler_fill_image_area_offset(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 8));
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0xc));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)((int)self->slot_3_info + 8));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)((int)self->slot_3_info + 0xc));
   return;
 }
 
@@ -2333,11 +2333,11 @@ void exif_mn_tag_filler_fill_image_area_offset(int param_1,int param_2)
  *   respective 16-bit value. The specific role of the data or the helper is not
  *   determinable from the provided context.
  * @end */
-void exif_mn_tag_filler_fill_raw_image_size(int param_1,int param_2)
+void exif_mn_tag_filler_fill_raw_image_size(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0x10));
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0x14));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)((int)self->slot_3_info + 0x10));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,(short)*(uint32_t *)((int)self->slot_3_info + 0x14));
   return;
 }
 
@@ -2352,10 +2352,10 @@ void exif_mn_tag_filler_fill_raw_image_size(int param_1,int param_2)
  *   write_word_to_dynamic_array with param_2, 0, and this 16-bit value. No other operations
  *   are performed.
  * @end */
-void exif_mn_tag_filler_fill_data_scaling(int param_1,int param_2)
+void exif_mn_tag_filler_fill_data_scaling(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x22));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint16_t *)((int)self->meta_4c4_val + 0x22));
   return;
 }
 
@@ -2371,7 +2371,7 @@ void exif_mn_tag_filler_fill_data_scaling(int param_1,int param_2)
  *   address of this 4-byte buffer. The role of copy_bytes_to_struct_field is unknown, so
  *   the specific subsystem (e.g., lens comm, sensor) cannot be determined.
  * @end */
-void exif_mn_tag_filler_fill_preview_borders(int param_1,int param_2)
+void exif_mn_tag_filler_fill_preview_borders(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   struct {
@@ -2380,12 +2380,12 @@ void exif_mn_tag_filler_fill_preview_borders(int param_1,int param_2)
     char cStack_a;
     char cStack_9;
   } _cfg_c;
-  _cfg_c.cStack_c = (char)*(uint32_t *)(*(int *)(param_1 + 8) + 0xc);
-  _cfg_c.cStack_b = (char)*(uint32_t *)(*(int *)(param_1 + 8) + 4) -
-             (_cfg_c.cStack_c + (char)*(uint32_t *)(*(int *)(param_1 + 8) + 0x14));
-  _cfg_c.cStack_a = (char)*(uint32_t *)(*(int *)(param_1 + 8) + 8);
-  _cfg_c.cStack_9 = (char)**(uint32_t **)(param_1 + 8) -
-             (_cfg_c.cStack_a + (char)(*(uint32_t **)(param_1 + 8))[4]);
+  _cfg_c.cStack_c = (char)*(uint32_t *)((int)self->slot_1_info + 0xc);
+  _cfg_c.cStack_b = (char)*(uint32_t *)((int)self->slot_1_info + 4) -
+             (_cfg_c.cStack_c + (char)*(uint32_t *)((int)self->slot_1_info + 0x14));
+  _cfg_c.cStack_a = (char)*(uint32_t *)((int)self->slot_1_info + 8);
+  _cfg_c.cStack_9 = (char)*(uint32_t *)(uintptr_t)self->slot_1_info -
+             (_cfg_c.cStack_a + (char)((uint32_t *)(uintptr_t)self->slot_1_info)[4]);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),&_cfg_c.cStack_c,4);
   return;
 }
@@ -2405,7 +2405,7 @@ void exif_mn_tag_filler_fill_preview_borders(int param_1,int param_2)
  *   index 2 and a constant 0 with index 3. The specific camera subsystem is not
  *   identifiable from the pseudocode alone.
  * @end */
-void exif_mn_tag_filler_fill_lens_type(int param_1,int param_2)
+void exif_mn_tag_filler_fill_lens_type(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -2413,9 +2413,9 @@ void exif_mn_tag_filler_fill_lens_type(int param_1,int param_2)
   int iVar3;
   
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x18);
+  iVar3 = *(int *)(uintptr_t)self->meta_30;
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,1);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar3))[2].adj,1);
   switch(uVar1) {
   case 0:
     uVar2 = 0;
@@ -2447,12 +2447,12 @@ void exif_mn_tag_filler_fill_lens_type(int param_1,int param_2)
     break;
   }
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
-  iVar3 = **(int **)(param_1 + 0x18);
+  iVar3 = *(int *)(uintptr_t)self->meta_30;
   uVar2 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
+                    ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar3))[2].adj,8);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,uVar2);
-  iVar3 = **(int **)(param_1 + 0x18);
-  uVar1 = (((vtbl_entry*)(iVar3))[2].fn)((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
+  iVar3 = *(int *)(uintptr_t)self->meta_30;
+  uVar1 = (((vtbl_entry*)(iVar3))[2].fn)((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar3))[2].adj,8);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,(uint8_t)((int)uVar1 >> 8));   /* stock asr #8 */
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),3,0);
   return;
@@ -2470,10 +2470,10 @@ void exif_mn_tag_filler_fill_lens_type(int param_1,int param_2)
  *   along with param_2 and 0. The specific role of the data or the helper function is not
  *   determinable from the provided context.
  * @end */
-void exif_mn_tag_filler_fill_sensitivity_adj(int param_1,int param_2)
+void exif_mn_tag_filler_fill_sensitivity_adj(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)(*(int *)(param_1 + 0x60) + 0x2048) + 0x32);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(short)*(uint32_t *)((int)self->meta_4c4_val + 0x2048) + 0x32);
   return;
 }
 
@@ -2488,7 +2488,7 @@ void exif_mn_tag_filler_fill_sensitivity_adj(int param_1,int param_2)
  *   The specific role of write_to_dynamic_array is unknown, so the camera subsystem cannot
  *   be determined.
  * @end */
-void exif_mn_tag_filler_fill_img_proc_count(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_img_proc_count(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,0);
@@ -2499,15 +2499,15 @@ void exif_mn_tag_filler_fill_img_proc_count(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_camera_temp(int param_1,int param_2)
+void exif_mn_tag_filler_fill_camera_temp(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x20);
+  iVar2 = *(int *)(uintptr_t)self->meta_9c;
   uVar1 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar2))[2].adj,0);
+                    ((int)(int *)(uintptr_t)self->meta_9c + (int)((vtbl_entry*)(iVar2))[2].adj,0);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,0);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,0);
@@ -2519,14 +2519,14 @@ void exif_mn_tag_filler_fill_camera_temp(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_ae_lock(int param_1,int param_2)
+void exif_mn_tag_filler_fill_ae_lock(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x14);
+  iVar1 = *(int *)(uintptr_t)self->meta_1c;
   iVar1 = (((vtbl_entry*)(iVar1))[3].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[3].adj,0xc);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar1))[3].adj,0xc);
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(iVar1 != 0));
   return;
 }
@@ -2535,10 +2535,10 @@ void exif_mn_tag_filler_fill_ae_lock(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_noise_reduction(int param_1,int param_2)
+void exif_mn_tag_filler_fill_noise_reduction(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(*(char *)(*(int *)(param_1 + 0x58) + 0x4e6) != '\0'));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,(ushort)(*(char *)((int)self->meta_root + 0x4e6) != '\0'));
   return;
 }
 
@@ -2556,7 +2556,7 @@ void exif_mn_tag_filler_fill_noise_reduction(int param_1,int param_2)
  *   with param_2, 0, and the computed result. The specific camera subsystem is not
  *   identifiable from the provided pseudocode and unknown callees.
  * @end */
-void exif_mn_tag_filler_fill_flash_exp_comp(int param_1,int param_2)
+void exif_mn_tag_filler_fill_flash_exp_comp(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t uVar1;
@@ -2565,15 +2565,15 @@ void exif_mn_tag_filler_fill_flash_exp_comp(int param_1,int param_2)
   int iVar4;
   
   uVar2 = 0;
-  iVar4 = **(int **)(param_1 + 0x10);
+  iVar4 = *(int *)(uintptr_t)self->meta_00;
   iVar4 = (((vtbl_entry*)(iVar4))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar4))[2].adj,0);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar4))[2].adj,0);
   if (iVar4 != 3) {
-    uVar3 = *(uint32_t *)(param_1 + 0x50);
-    uVar2 = exif_mn_tag_filler_is_manual_mode(param_1);
-    iVar4 = **(int **)(param_1 + 0x14);
+    uVar3 = self->iso_table;
+    uVar2 = exif_mn_tag_filler_is_manual_mode(self);
+    iVar4 = *(int *)(uintptr_t)self->meta_1c;
     uVar1 = (((vtbl_entry*)(iVar4))[2].fn)
-                      ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar4))[2].adj,0x17);
+                      ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar4))[2].adj,0x17);
     uVar2 = lookup_exposure_compensation_table(uVar3,uVar2,uVar1);
   }
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,uVar2);
@@ -2591,13 +2591,13 @@ void exif_mn_tag_filler_fill_flash_exp_comp(int param_1,int param_2)
  *   calls write_word_to_dynamic_array with param_2, 0, and the normalized value. The
  *   specific subsystem is not identifiable from the available information.
  * @end */
-void exif_mn_tag_filler_fill_image_tone(int param_1,int param_2)
+void exif_mn_tag_filler_fill_image_tone(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar1;
   uint16_t uVar2;
   
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x50);
+  cVar1 = settings_getter((int)self->meta_164,0x50);
   uVar2 = 0;
   if (cVar1 == '\0') {
     uVar2 = 0;
@@ -2620,7 +2620,7 @@ void exif_mn_tag_filler_fill_image_tone(int param_1,int param_2)
  *   function pointer from a table at 0x105b64a0. Calls the resolved handler with the object
  *   and passes the result to write_word_to_dynamic_array.
  * @end */
-void exif_mn_tag_filler_fill_color_temp(int param_1,int param_2)
+void exif_mn_tag_filler_fill_color_temp(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   char cVar2;
@@ -2628,7 +2628,7 @@ void exif_mn_tag_filler_fill_color_temp(int param_1,int param_2)
   int iVar3;
   byte bVar4;
   
-  cVar2 = settings_getter(*(int *)(param_1 + 0x44),0xd);
+  cVar2 = settings_getter((int)self->meta_164,0xd);
   iVar3 = -1;
   if (cVar2 == '\f') {
     iVar3 = 0x2b;
@@ -2647,8 +2647,8 @@ void exif_mn_tag_filler_fill_color_temp(int param_1,int param_2)
 LAB_104a5c62:
   uVar1 = 0;
   if (!(bool)(bVar4 | iVar3 == 0)) {
-    bVar4 = settings_getter(*(int *)(param_1 + 0x44),iVar3);
-    uVar1 = exif_mn_tag_filler_encode_obfuscated_u16((uint32_t)(param_1), (short)(*(uint16_t *)((uint)bVar4 * 2 + 0x105b64a0/*ROM*/)));
+    bVar4 = settings_getter((int)self->meta_164,iVar3);
+    uVar1 = exif_mn_tag_filler_encode_obfuscated_u16(self, (short)(*(uint16_t *)((uint)bVar4 * 2 + 0x105b64a0/*ROM*/)));
   }
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
   return;
@@ -2658,16 +2658,16 @@ LAB_104a5c62:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_color_temp_preset(uint32_t param_1,void *param_2,uint32_t param_3)
+void exif_mn_tag_filler_fill_color_temp_preset(ExifMakerNoteTagFiller *self,void *param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
   uint16_t uVar2;
   uint16_t uVar3;
   
-  uVar1 = exif_mn_tag_filler_get_cal_table_a((int)(param_1), (int)(param_3));
-  uVar2 = exif_mn_tag_filler_encode_obfuscated_u16((uint32_t)(param_1), (short)(uVar1));
-  uVar3 = exif_mn_tag_filler_get_cal_table_b((int)(param_1), (int)(param_3));
+  uVar1 = exif_mn_tag_filler_get_cal_table_a(self, (int)(param_3));
+  uVar2 = exif_mn_tag_filler_encode_obfuscated_u16(self, (short)(uVar1));
+  uVar3 = exif_mn_tag_filler_get_cal_table_b(self, (int)(param_3));
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),0,(char)((ushort)uVar2 >> 8));
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),1,(char)uVar2);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)((int)param_2),2,(char)((ushort)uVar3 >> 8));
@@ -2688,15 +2688,15 @@ void exif_mn_tag_filler_fill_color_temp_preset(uint32_t param_1,void *param_2,ui
  *   copy_bytes_to_struct_field. No camera-specific behavior is evident from the pseudocode
  *   or the single unnamed callee.
  * @end */
-void exif_mn_tag_filler_fill_sr_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_sr_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x40);
+  iVar2 = *(int *)(uintptr_t)self->meta_4bc;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x40) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_4bc + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,4);
   return;
 }
@@ -2705,7 +2705,7 @@ void exif_mn_tag_filler_fill_sr_info(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_shutter_count(int param_1,int param_2)
+void exif_mn_tag_filler_fill_shutter_count(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   struct {
@@ -2719,9 +2719,9 @@ void exif_mn_tag_filler_fill_shutter_count(int param_1,int param_2)
     byte bStack_9;
   } _cfg_10;
   uint uVar1;
-  uVar1 = cpucom_release_count_get_value((CpucomReleaseCount *)(uintptr_t)(*(int **)(param_1 + 0x3c)));
-  exif_mn_tag_filler_encode_date(param_1,&_cfg_10.bStack_10);
-  exif_mn_tag_filler_encode_time(param_1,&_cfg_10.bStack_c);
+  uVar1 = cpucom_release_count_get_value((CpucomReleaseCount *)(uintptr_t)((int *)(uintptr_t)self->meta_10c));
+  exif_mn_tag_filler_encode_date(self,&_cfg_10.bStack_10);
+  exif_mn_tag_filler_encode_time(self,&_cfg_10.bStack_c);
   uVar1 = uVar1 ^ ((uint)_cfg_10.bStack_10 << 0x18 | (uint)_cfg_10.bStack_f << 0x10 | (uint)_cfg_10.bStack_e << 8 |
                   (uint)_cfg_10.bStack_d) ^ 0xffffffff ^
           ((uint)_cfg_10.bStack_c << 0x18 | (uint)_cfg_10.bStack_b << 0x10 | (uint)_cfg_10.bStack_a << 8 | (uint)_cfg_10.bStack_9);
@@ -2743,7 +2743,7 @@ void exif_mn_tag_filler_fill_shutter_count(int param_1,int param_2)
  *   operations and returns immediately. The specific role of the callee is unknown, so the
  *   wrapper's behavior is described mechanically.
  * @end */
-void exif_mn_tag_filler_fill_raw_dev_proc(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_raw_dev_proc(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,1);
@@ -2754,13 +2754,13 @@ void exif_mn_tag_filler_fill_raw_dev_proc(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_black_point(int param_1,int param_2)
+void exif_mn_tag_filler_fill_black_point(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4dc));
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4de));
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),2,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4e0));
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),3,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4e2));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(uint16_t *)((int)self->meta_root + 0x4dc));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,*(uint16_t *)((int)self->meta_root + 0x4de));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),2,*(uint16_t *)((int)self->meta_root + 0x4e0));
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),3,*(uint16_t *)((int)self->meta_root + 0x4e2));
   return;
 }
 
@@ -2768,13 +2768,13 @@ void exif_mn_tag_filler_fill_black_point(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_white_point(int param_1,int param_2)
+void exif_mn_tag_filler_fill_white_point(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(short *)(*(int *)(param_1 + 0x60) + 8) << 5);
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,*(short *)(*(int *)(param_1 + 0x60) + 10) << 5);
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),2,*(short *)(*(int *)(param_1 + 0x60) + 0xc) << 5);
-  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),3,*(short *)(*(int *)(param_1 + 0x60) + 0xe) << 5);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),0,*(short *)((int)self->meta_4c4_val + 8) << 5);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),1,*(short *)((int)self->meta_4c4_val + 10) << 5);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),2,*(short *)((int)self->meta_4c4_val + 0xc) << 5);
+  exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)(param_2),3,*(short *)((int)self->meta_4c4_val + 0xe) << 5);
   return;
 }
 
@@ -2790,15 +2790,15 @@ void exif_mn_tag_filler_fill_white_point(int param_1,int param_2)
  *   adjusted pointer. The return value of this virtual call is passed as the second
  *   argument to copy_bytes_to_struct_field, along with param_2 and the constant 0x17.
  * @end */
-void exif_mn_tag_filler_fill_shot_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_shot_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x10);
+  iVar2 = *(int *)(uintptr_t)self->meta_00;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x17);
   return;
 }
@@ -2816,15 +2816,15 @@ void exif_mn_tag_filler_fill_shot_info(int param_1,int param_2)
  *   copy_bytes_to_struct_field along with param_2 and a constant 0x10. The role of the
  *   virtual method and the helper function is not determinable from the provided context.
  * @end */
-void exif_mn_tag_filler_fill_ae_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_ae_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x14);
+  iVar2 = *(int *)(uintptr_t)self->meta_1c;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x10);
   return;
 }
@@ -2841,15 +2841,15 @@ void exif_mn_tag_filler_fill_ae_info(int param_1,int param_2)
  *   0x45. The function acts as a thin wrapper that bridges an object method call to a
  *   downstream handler.
  * @end */
-void exif_mn_tag_filler_fill_lens_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_lens_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x18);
+  iVar2 = *(int *)(uintptr_t)self->meta_30;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_30 + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x45);
   return;
 }
@@ -2868,15 +2868,15 @@ void exif_mn_tag_filler_fill_lens_info(int param_1,int param_2)
  *   role of the specific subsystem is not determinable from the provided pseudocode and
  *   unknown callees.
  * @end */
-void exif_mn_tag_filler_fill_flash_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_flash_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x1c);
+  iVar2 = *(int *)(uintptr_t)self->meta_7c;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_7c + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x1b);
   return;
 }
@@ -2894,15 +2894,15 @@ void exif_mn_tag_filler_fill_flash_info(int param_1,int param_2)
  *   the second argument to copy_bytes_to_struct_field, along with param_1 and a constant
  *   0x10.
  * @end */
-void exif_mn_tag_filler_fill_ae_metering_segs(int param_1,int param_2)
+void exif_mn_tag_filler_fill_ae_metering_segs(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x28);
+  iVar2 = *(int *)(uintptr_t)self->meta_b0;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_b0 + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x10);
   return;
 }
@@ -2911,15 +2911,15 @@ void exif_mn_tag_filler_fill_ae_metering_segs(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_flash_metering_segs(int param_1,int param_2)
+void exif_mn_tag_filler_fill_flash_metering_segs(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x2c);
+  iVar2 = *(int *)(uintptr_t)self->meta_c4;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_c4 + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x10);
   return;
 }
@@ -2937,15 +2937,15 @@ void exif_mn_tag_filler_fill_flash_metering_segs(int param_1,int param_2)
  *   passed as the second argument to copy_bytes_to_struct_field, along with param_1 and a
  *   constant 0x10.
  * @end */
-void exif_mn_tag_filler_fill_slave_flash_segs(int param_1,int param_2)
+void exif_mn_tag_filler_fill_slave_flash_segs(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x30);
+  iVar2 = *(int *)(uintptr_t)self->meta_d8;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_d8 + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0x10);
   return;
 }
@@ -2966,7 +2966,7 @@ void exif_mn_tag_filler_fill_slave_flash_segs(int param_1,int param_2)
  *   not determinable without knowing the contents of these tables or the purpose of
  *   write_word_to_dynamic_array.
  * @end */
-void exif_mn_tag_filler_fill_wb_rggb_levels(int param_1,void *param_2,uint32_t param_3)
+void exif_mn_tag_filler_fill_wb_rggb_levels(ExifMakerNoteTagFiller *self,void *param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -2976,35 +2976,35 @@ void exif_mn_tag_filler_fill_wb_rggb_levels(int param_1,void *param_2,uint32_t p
   puVar2 = (ushort *)0x0;
   switch(param_3) {
   case 0:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x40;
     break;
   case 1:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x44;
     break;
   case 2:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x48;
     break;
   case 3:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x4c;
     break;
   case 4:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x50;
     break;
   case 5:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x54;
     break;
   case 6:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x58;
     break;
   case 7:
-    iVar1 = *(int *)(param_1 + 100);
+    iVar1 = (int)self->cal_data;
     iVar3 = 0x5c;
     break;
   default:
@@ -3016,17 +3016,17 @@ LAB_104a608c:
     return;
   }
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),0,
-               (short)((int)((uint)*puVar2 * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1a)) /
-                      (int)(uint)**(ushort **)(*(int *)(param_1 + 100) + 0x38)));
+               (short)((int)((uint)*puVar2 * (uint)*(ushort *)((int)self->meta_4c4_val + 0x1a)) /
+                      (int)(uint)**(ushort **)((int)self->cal_data + 0x38)));
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),1,
-               (short)((int)((uint)puVar2[1] * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1c)) /
-                      (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 2)));
+               (short)((int)((uint)puVar2[1] * (uint)*(ushort *)((int)self->meta_4c4_val + 0x1c)) /
+                      (int)(uint)*(ushort *)(*(int *)((int)self->cal_data + 0x38) + 2)));
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),2,
-               (short)((int)((uint)puVar2[2] * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1e)) /
-                      (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 4)));
+               (short)((int)((uint)puVar2[2] * (uint)*(ushort *)((int)self->meta_4c4_val + 0x1e)) /
+                      (int)(uint)*(ushort *)(*(int *)((int)self->cal_data + 0x38) + 4)));
   exif_tag_entry_set_u16((ExifTagEntry *)(uintptr_t)((int)param_2),3,
-               (short)((int)((uint)puVar2[3] * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x20)) /
-                      (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 6)));
+               (short)((int)((uint)puVar2[3] * (uint)*(ushort *)((int)self->meta_4c4_val + 0x20)) /
+                      (int)(uint)*(ushort *)(*(int *)((int)self->cal_data + 0x38) + 6)));
   return;
 }
 
@@ -3044,20 +3044,20 @@ LAB_104a608c:
  *   the data and the target of write_to_dynamic_array are unknown as the callees are not
  *   named.
  * @end */
-void exif_mn_tag_filler_fill_camera_batt_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_camera_batt_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_field_at_offset_four_10436d7e(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = read_field_at_offset_four_10436d7e(self->meta_4d0_val);
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
-  uVar1 = read_field_at_offset_8_10436d84(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = read_field_at_offset_8_10436d84(self->meta_4d0_val);
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),1,uVar1);
-  uVar1 = get_offset_c_from_struct(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = get_offset_c_from_struct(self->meta_4d0_val);
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),2,uVar1);
-  uVar1 = get_field_at_offset_0x10_10436d90(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = get_field_at_offset_0x10_10436d90(self->meta_4d0_val);
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),3,uVar1);
-  uVar1 = read_offset_0x14(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = read_offset_0x14(self->meta_4d0_val);
   exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),4,uVar1);
   return;
 }
@@ -3076,15 +3076,15 @@ void exif_mn_tag_filler_fill_camera_batt_info(int param_1,int param_2)
  *   The specific subsystem or camera role is not determinable from the provided pseudocode
  *   and unknown callee.
  * @end */
-void exif_mn_tag_filler_fill_filter_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_filter_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x4c);
+  iVar2 = *(int *)(uintptr_t)self->meta_4b0;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_4b0 + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,6);
   return;
 }
@@ -3101,10 +3101,10 @@ void exif_mn_tag_filler_fill_filter_info(int param_1,int param_2)
  *   copy_bytes_to_struct_field. It performs no other operations. The role of
  *   copy_bytes_to_struct_field is unknown, so the specific subsystem cannot be determined.
  * @end */
-void exif_mn_tag_filler_fill_custom_levels(int param_1,int param_2)
+void exif_mn_tag_filler_fill_custom_levels(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),*(void **)(param_1 + 0x6c),0x26);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)(uintptr_t)self->custom_table,0x26);
   return;
 }
 
@@ -3123,7 +3123,7 @@ void exif_mn_tag_filler_fill_custom_levels(int param_1,int param_2)
  *   to the destination specified by param_2. The specific camera subsystem (e.g., sensor
  *   readout, metering) is not identifiable from the provided callees.
  * @end */
-void exif_mn_tag_filler_fill_color_info(uint32_t param_1,int param_2)
+void exif_mn_tag_filler_fill_color_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   int iVar1;
@@ -3133,19 +3133,19 @@ void exif_mn_tag_filler_fill_color_info(uint32_t param_1,int param_2)
   int iStack_3c;
   uint8_t auStack_30 [40];
   
-  exif_mn_tag_filler_pack_u32((uint32_t)(param_1), (uint8_t *)(auStack_30), (uint)(2), (int)(1));
+  exif_mn_tag_filler_pack_u32(self, (uint8_t *)(auStack_30), (uint)(2), (int)(1));
   iVar2 = 4;
   iStack_3c = 0;
   do {
-    iVar1 = exif_mn_tag_filler_get_sensor_dim((int)(param_1), (int)(iStack_3c));
+    iVar1 = exif_mn_tag_filler_get_sensor_dim(self, (int)(iStack_3c));
     if (iVar1 != 0) {
       iStack_40 = 2;
       iVar3 = 0;
       do {
-        exif_mn_tag_filler_pack_u16(param_1,auStack_30 + iVar2,(*(ushort *)(iVar1 + iVar3) & 0x7ff) << 5,1);
-        exif_mn_tag_filler_pack_u16(param_1,auStack_30 + iVar2 + 2,(*(ushort *)(iVar1 + iVar3 + 2) & 0x7ff) << 5,1)
+        exif_mn_tag_filler_pack_u16(self,auStack_30 + iVar2,(*(ushort *)(iVar1 + iVar3) & 0x7ff) << 5,1);
+        exif_mn_tag_filler_pack_u16(self,auStack_30 + iVar2 + 2,(*(ushort *)(iVar1 + iVar3 + 2) & 0x7ff) << 5,1)
         ;
-        exif_mn_tag_filler_pack_u16(param_1,auStack_30 + iVar2 + 4,(*(ushort *)(iVar1 + iVar3 + 4) & 0x7ff) << 5,1)
+        exif_mn_tag_filler_pack_u16(self,auStack_30 + iVar2 + 4,(*(ushort *)(iVar1 + iVar3 + 4) & 0x7ff) << 5,1)
         ;
         iVar3 = iVar3 + 6;
         iVar2 = iVar2 + 6;
@@ -3172,7 +3172,7 @@ void exif_mn_tag_filler_fill_color_info(uint32_t param_1,int param_2)
  *   param_2, effectively copying 6 bytes of data from the source buffer pointed to by the
  *   dereferenced pointer.
  * @end */
-void exif_mn_tag_filler_fill_saturation_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_saturation_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   int iVar1;
@@ -3181,7 +3181,7 @@ void exif_mn_tag_filler_fill_saturation_info(int param_1,int param_2)
   int iVar4;
   int uStack_c;
   
-  iVar4 = **(int **)(param_1 + 100);
+  iVar4 = *(int *)(uintptr_t)self->cal_data;
   iVar3 = 0;
   uStack_c = 2;
   iVar1 = 0;
@@ -3214,7 +3214,7 @@ void exif_mn_tag_filler_fill_saturation_info(int param_1,int param_2)
  *   write_byte_to_struct_offset_104a8be2 is not named, but the pattern suggests a byte-wise
  *   write or set operation.
  * @end */
-void exif_mn_tag_filler_fill_contrast_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_contrast_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   int iVar1;
@@ -3223,7 +3223,7 @@ void exif_mn_tag_filler_fill_contrast_info(int param_1,int param_2)
   int iVar4;
   int uStack_c;
   
-  iVar4 = *(int *)(*(int *)(param_1 + 100) + 4);
+  iVar4 = *(int *)((int)self->cal_data + 4);
   iVar3 = 0;
   uStack_c = 2;
   iVar1 = 0;
@@ -3257,7 +3257,7 @@ void exif_mn_tag_filler_fill_contrast_info(int param_1,int param_2)
  *   local buffer, and a size of 8. The specific camera subsystem is not identifiable from
  *   the pseudocode alone.
  * @end */
-void exif_mn_tag_filler_fill_sharpness_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_sharpness_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
@@ -3267,10 +3267,10 @@ void exif_mn_tag_filler_fill_sharpness_info(int param_1,int param_2)
     uint8_t auStack_c[2];
     uint8_t auStack_a[2];
   } frame_;
-  exif_mn_tag_filler_pack_u16(param_1,frame_.auStack_10,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x12),1);
-  exif_mn_tag_filler_pack_u16(param_1,frame_.auStack_e,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x14),1);
-  exif_mn_tag_filler_pack_u16(param_1,frame_.auStack_c,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x16),1);
-  exif_mn_tag_filler_pack_u16(param_1,frame_.auStack_a,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x18),1);
+  exif_mn_tag_filler_pack_u16(self,frame_.auStack_10,*(uint16_t *)((int)self->meta_4c4_val + 0x12),1);
+  exif_mn_tag_filler_pack_u16(self,frame_.auStack_e,*(uint16_t *)((int)self->meta_4c4_val + 0x14),1);
+  exif_mn_tag_filler_pack_u16(self,frame_.auStack_c,*(uint16_t *)((int)self->meta_4c4_val + 0x16),1);
+  exif_mn_tag_filler_pack_u16(self,frame_.auStack_a,*(uint16_t *)((int)self->meta_4c4_val + 0x18),1);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),frame_.auStack_10,8);
   return;
 }
@@ -3288,15 +3288,15 @@ void exif_mn_tag_filler_fill_sharpness_info(int param_1,int param_2)
  *   copy_bytes_to_struct_field along with param_2 and the constant 0xc. The function itself
  *   returns void.
  * @end */
-void exif_mn_tag_filler_fill_lens_corr(int param_1,int param_2)
+void exif_mn_tag_filler_fill_lens_corr(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x34);
+  iVar2 = *(int *)(uintptr_t)self->meta_ec;
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
-                             ((int)*(int **)(param_1 + 0x34) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
+                             ((int)(int *)(uintptr_t)self->meta_ec + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,0xc);
   return;
 }
@@ -3315,18 +3315,18 @@ void exif_mn_tag_filler_fill_lens_corr(int param_1,int param_2)
  *   copy_bytes_to_struct_field with param_2 and the new buffer, and frees the buffer via
  *   heap_free_2.
  * @end */
-void exif_mn_tag_filler_fill_camera_settings(int param_1,int param_2)
+void exif_mn_tag_filler_fill_camera_settings(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   int iVar1;
   int iVar2;
   void *pvVar3;
   
-  if (*(int *)(*(int *)(param_1 + 0x58) + 0x4e8) != 0) {
-    pvVar3 = (void *)heap_alloc_2(*(int *)(*(int *)(param_1 + 0x58) + 0x4ec) + 2);
-    exif_mn_tag_filler_pack_u16(param_1,pvVar3,1,1);
-    iVar2 = *(int *)(*(int *)(param_1 + 0x58) + 0x4e8);
-    iVar1 = *(int *)(*(int *)(param_1 + 0x58) + 0x4ec);
+  if (*(int *)((int)self->meta_root + 0x4e8) != 0) {
+    pvVar3 = (void *)heap_alloc_2(*(int *)((int)self->meta_root + 0x4ec) + 2);
+    exif_mn_tag_filler_pack_u16(self,pvVar3,1,1);
+    iVar2 = *(int *)((int)self->meta_root + 0x4e8);
+    iVar1 = *(int *)((int)self->meta_root + 0x4ec);
     while (iVar1 != 0) {
       *(uint8_t *)((int)pvVar3 + iVar1 + 1) = *(uint8_t *)(iVar1 + -1 + iVar2);
       iVar1 = iVar1 + -1;
@@ -3356,7 +3356,7 @@ void exif_mn_tag_filler_fill_camera_settings(int param_1,int param_2)
 /* WARNING: Instruction at (ram,0x104a684e) overlaps instruction at (ram,0x104a684c)
     */
 
-void exif_mn_tag_filler_fill_ae_info2(int param_1,int param_2)
+void exif_mn_tag_filler_fill_ae_info2(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
@@ -3369,7 +3369,7 @@ void exif_mn_tag_filler_fill_ae_info2(int param_1,int param_2)
   int iStack_10;
   
   pvVar1 = (void *)heap_alloc_2(0x8a);
-  exif_mn_tag_filler_pack_u16(param_1,pvVar1,0x11,1);
+  exif_mn_tag_filler_pack_u16(self,pvVar1,0x11,1);
   iStack_10 = 2;
   uStack_20 = 0;
   iStack_1c = 4;
@@ -3378,11 +3378,11 @@ void exif_mn_tag_filler_fill_ae_info2(int param_1,int param_2)
   do {
     iVar3 = uStack_20 * 2;
     uVar2 = exif_mn_tag_filler_encode_obfuscated_u16
-                      (param_1,*(uint16_t *)(*(int *)(*(int *)(param_1 + 100) + 0x20) + iVar3));
-    exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)((int)pvVar1 + iStack_10),(int)(uVar2),(int)(1));
-    exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)((int)pvVar1 + iStack_1c), (int)(*(uint16_t *)(*(int *)(*(int *)(param_1 + 100) + 0x2c) + iVar3)),(int)(1));
-    exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)((int)pvVar1 + iStack_18), (int)((uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x24) + iVar3) * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x1a)) / (int)(uint)**(ushort **)(*(int *)(param_1 + 100) + 0x38) >> 5 & 0xffff,(int)(1));
-    exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)((int)pvVar1 + iStack_14), (int)((uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x28) + iVar3) * (uint)*(ushort *)(*(int *)(param_1 + 0x60) + 0x20)) / (int)(uint)*(ushort *)(*(int *)(*(int *)(param_1 + 100) + 0x38) + 6) >> 5 & 0xffff, (int)(1));
+                      (self,*(uint16_t *)(*(int *)((int)self->cal_data + 0x20) + iVar3));
+    exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)pvVar1 + iStack_10),(int)(uVar2),(int)(1));
+    exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)pvVar1 + iStack_1c), (int)(*(uint16_t *)(*(int *)((int)self->cal_data + 0x2c) + iVar3)),(int)(1));
+    exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)pvVar1 + iStack_18), (int)((uint)*(ushort *)(*(int *)((int)self->cal_data + 0x24) + iVar3) * (uint)*(ushort *)((int)self->meta_4c4_val + 0x1a)) / (int)(uint)**(ushort **)((int)self->cal_data + 0x38) >> 5 & 0xffff,(int)(1));
+    exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)pvVar1 + iStack_14), (int)((uint)*(ushort *)(*(int *)((int)self->cal_data + 0x28) + iVar3) * (uint)*(ushort *)((int)self->meta_4c4_val + 0x20)) / (int)(uint)*(ushort *)(*(int *)((int)self->cal_data + 0x38) + 6) >> 5 & 0xffff, (int)(1));
     iStack_10 = iStack_10 + 8;
     iStack_14 = iStack_14 + 8;
     iStack_18 = iStack_18 + 8;
@@ -3409,7 +3409,7 @@ void exif_mn_tag_filler_fill_ae_info2(int param_1,int param_2)
  *   copy_bytes_to_struct_field with param_2, the first collected value, and a size of 0x12
  *   (18). The specific subsystem is not identifiable from the available callee names.
  * @end */
-void exif_mn_tag_filler_fill_color_matrix(int param_1,int param_2)
+void exif_mn_tag_filler_fill_color_matrix(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t auStack_1a [2];
@@ -3425,16 +3425,16 @@ void exif_mn_tag_filler_fill_color_matrix(int param_1,int param_2)
     uint8_t uStack_9;
   } _cfg_c;
   
-  exif_mn_tag_filler_pack_u16(param_1,auStack_1a,*(uint16_t *)(*(int *)(param_1 + 100) + 0x10),1);
-  exif_mn_tag_filler_pack_u16(param_1,auStack_18,*(uint16_t *)(*(int *)(param_1 + 100) + 0x12),1);
-  exif_mn_tag_filler_pack_u16(param_1,auStack_16,*(uint16_t *)(*(int *)(param_1 + 100) + 0x14),1);
-  exif_mn_tag_filler_pack_u16(param_1,auStack_14,*(uint16_t *)(*(int *)(param_1 + 100) + 0x16),1);
-  exif_mn_tag_filler_pack_u16(param_1,auStack_12,*(uint16_t *)(*(int *)(param_1 + 100) + 0x18),1);
-  exif_mn_tag_filler_pack_u16(param_1,auStack_10,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1a),1);
-  exif_mn_tag_filler_pack_u16(param_1,auStack_e,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1c),1);
-  exif_mn_tag_filler_pack_u16(param_1,_cfg_c.auStack_c,*(uint16_t *)(*(int *)(param_1 + 100) + 0x1e),1);
-  _cfg_c.uStack_a = exif_mn_tag_filler_get_wb_shift_ab(param_1);
-  _cfg_c.uStack_9 = exif_mn_tag_filler_get_wb_shift_gm(param_1);
+  exif_mn_tag_filler_pack_u16(self,auStack_1a,*(uint16_t *)((int)self->cal_data + 0x10),1);
+  exif_mn_tag_filler_pack_u16(self,auStack_18,*(uint16_t *)((int)self->cal_data + 0x12),1);
+  exif_mn_tag_filler_pack_u16(self,auStack_16,*(uint16_t *)((int)self->cal_data + 0x14),1);
+  exif_mn_tag_filler_pack_u16(self,auStack_14,*(uint16_t *)((int)self->cal_data + 0x16),1);
+  exif_mn_tag_filler_pack_u16(self,auStack_12,*(uint16_t *)((int)self->cal_data + 0x18),1);
+  exif_mn_tag_filler_pack_u16(self,auStack_10,*(uint16_t *)((int)self->cal_data + 0x1a),1);
+  exif_mn_tag_filler_pack_u16(self,auStack_e,*(uint16_t *)((int)self->cal_data + 0x1c),1);
+  exif_mn_tag_filler_pack_u16(self,_cfg_c.auStack_c,*(uint16_t *)((int)self->cal_data + 0x1e),1);
+  _cfg_c.uStack_a = exif_mn_tag_filler_get_wb_shift_ab(self);
+  _cfg_c.uStack_9 = exif_mn_tag_filler_get_wb_shift_gm(self);
   exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),auStack_1a,0x12);
   return;
 }
@@ -3451,11 +3451,11 @@ void exif_mn_tag_filler_fill_color_matrix(int param_1,int param_2)
  *   function has no other side effects. The role of the pointer and the helper is not
  *   determinable from the provided context.
  * @end */
-void exif_mn_tag_filler_fill_raw_dev_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_raw_dev_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  if (*(void **)(param_1 + 0x68) != 0) {
-    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),*(void **)(param_1 + 0x68),0xc6);
+  if ((void *)(uintptr_t)self->raw_dev_table != 0) {
+    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(void *)(uintptr_t)self->raw_dev_table,0xc6);
   }
   return;
 }
@@ -3473,16 +3473,16 @@ void exif_mn_tag_filler_fill_raw_dev_info(int param_1,int param_2)
  *   pattern suggests extracting three consecutive or related fields from a structure and
  *   storing them in an array or list.
  * @end */
-void exif_mn_tag_filler_fill_tone_curves(int param_1,int param_2)
+void exif_mn_tag_filler_fill_tone_curves(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint8_t uVar1;
   
-  uVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb2);
+  uVar1 = settings_getter((int)self->meta_164,0xb2);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),0,uVar1);
-  uVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb3);
+  uVar1 = settings_getter((int)self->meta_164,0xb3);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),1,uVar1);
-  uVar1 = settings_getter(*(int *)(param_1 + 0x44),99);
+  uVar1 = settings_getter((int)self->meta_164,99);
   exif_tag_entry_set_u8((ExifTagEntry *)(uintptr_t)(param_2),2,uVar1);
   return;
 }
@@ -3491,10 +3491,10 @@ void exif_mn_tag_filler_fill_tone_curves(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_fill_unknown_3ff(int param_1,int param_2)
+void exif_mn_tag_filler_fill_unknown_3ff(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(char *)(*(int *)(param_1 + 0x58) + 0x510),0x20);
+  exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),(char *)((int)self->meta_root + 0x510),0x20);
   return;
 }
 
@@ -3510,14 +3510,14 @@ void exif_mn_tag_filler_fill_unknown_3ff(int param_1,int param_2)
  *   value at offset 0x4f4. This appears to be a conditional dispatch or callback invocation
  *   based on the presence of a specific object member.
  * @end */
-void exif_mn_tag_filler_fill_sensor_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_sensor_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   
-  pvVar1 = *(void **)(*(int *)(param_1 + 0x58) + 0x4f0);
+  pvVar1 = *(void **)((int)self->meta_root + 0x4f0);
   if (pvVar1 != 0) {
-    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,*(uint32_t *)(*(int *)(param_1 + 0x58) + 0x4f4));
+    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,*(uint32_t *)((int)self->meta_root + 0x4f4));
   }
   return;
 }
@@ -3534,14 +3534,14 @@ void exif_mn_tag_filler_fill_sensor_info(int param_1,int param_2)
  *   it calls copy_bytes_to_struct_field with param_2, the function pointer, and the
  *   argument. The specific role of the handler is unknown as the callee is not named.
  * @end */
-void exif_mn_tag_filler_fill_debug_info(int param_1,int param_2)
+void exif_mn_tag_filler_fill_debug_info(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   void *pvVar1;
   
-  pvVar1 = *(void **)(*(int *)(param_1 + 0x58) + 0x4f8);
+  pvVar1 = *(void **)((int)self->meta_root + 0x4f8);
   if (pvVar1 != 0) {
-    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,*(uint32_t *)(*(int *)(param_1 + 0x58) + 0x4fc));
+    exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),pvVar1,*(uint32_t *)((int)self->meta_root + 0x4fc));
   }
   return;
 }
@@ -3559,14 +3559,14 @@ void exif_mn_tag_filler_fill_debug_info(int param_1,int param_2)
  *   whether the virtual method returned a non-zero value. No specific camera subsystem or
  *   MMIO interaction is evident from the pseudocode alone.
  * @end */
-bool exif_mn_tag_filler_is_manual_mode(int param_1)
+bool exif_mn_tag_filler_is_manual_mode(ExifMakerNoteTagFiller *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
+  iVar1 = *(int *)(uintptr_t)self->meta_00;
   iVar1 = (((vtbl_entry*)(iVar1))[3].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[3].adj,3);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar1))[3].adj,3);
   return iVar1 != 0;
 }
 
@@ -3582,7 +3582,7 @@ bool exif_mn_tag_filler_is_manual_mode(int param_1)
  *   specific meaning of the status bytes and the device at param_1+0x44 is not determinable
  *   from the provided context.
  * @end */
-uint exif_mn_tag_filler_get_picture_mode_code(int param_1)
+uint exif_mn_tag_filler_get_picture_mode_code(ExifMakerNoteTagFiller *self)
 
 {
   char cVar1;
@@ -3593,9 +3593,9 @@ uint exif_mn_tag_filler_get_picture_mode_code(int param_1)
   
   iVar4 = 0;
   uVar3 = 0;
-  cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x5b);
+  cVar1 = settings_getter((int)self->meta_164,0x5b);
   if (cVar1 != '\x01') {
-    cVar1 = settings_getter(*(int *)(param_1 + 0x44),0x5b);
+    cVar1 = settings_getter((int)self->meta_164,0x5b);
     iVar5 = -1;
     if (cVar1 == '\0') {
       iVar4 = 0;
@@ -3617,7 +3617,7 @@ LAB_104a6afe:
       iVar4 = 5;
       iVar5 = 0x5f;
     }
-    cVar1 = settings_getter(*(int *)(param_1 + 0x44),iVar5);
+    cVar1 = settings_getter((int)self->meta_164,iVar5);
     if (cVar1 == '\0') goto LAB_104a6b1e;
     if (cVar1 == '\x01') goto LAB_104a6b22;
     if (cVar1 != '\x02') {
@@ -3626,7 +3626,7 @@ LAB_104a6afe:
     }
     goto LAB_104a6b26;
   }
-  uVar2 = settings_getter(*(int *)(param_1 + 0x44),0x5c);
+  uVar2 = settings_getter((int)self->meta_164,0x5c);
   switch(uVar2) {
   case 0:
     iVar4 = 2;
@@ -3674,7 +3674,7 @@ switchD_104a6aaa_default:
 /* WARNING: Instruction at (ram,0x104a6b64) overlaps instruction at (ram,0x104a6b62)
     */
 
-uint32_t exif_mn_tag_filler_get_drive_mode_flags(int param_1)
+uint32_t exif_mn_tag_filler_get_drive_mode_flags(ExifMakerNoteTagFiller *self)
 
 {
   char cVar1;
@@ -3682,20 +3682,20 @@ uint32_t exif_mn_tag_filler_get_drive_mode_flags(int param_1)
   int iVar3;
   
   uVar2 = 0;
-  iVar3 = **(int **)(param_1 + 0x10);
+  iVar3 = *(int *)(uintptr_t)self->meta_00;
   iVar3 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[2].adj,0);
+                    ((int)(int *)(uintptr_t)self->meta_00 + (int)((vtbl_entry*)(iVar3))[2].adj,0);
   if (((iVar3 == 0xd) || (iVar3 == 0xe)) || (iVar3 == 0xf)) {
-    cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb2);
+    cVar1 = settings_getter((int)self->meta_164,0xb2);
     uVar2 = 1;
     if (cVar1 != '\0') {
       uVar2 = 0;
     }
   }
   else {
-    cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb3);
+    cVar1 = settings_getter((int)self->meta_164,0xb3);
     if (cVar1 != '\0') {
-      cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb2);
+      cVar1 = settings_getter((int)self->meta_164,0xb2);
       uVar2 = 1;
       if (cVar1 != '\0') {
         uVar2 = 0;
@@ -3709,17 +3709,17 @@ uint32_t exif_mn_tag_filler_get_drive_mode_flags(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_mn_tag_filler_map_iso_to_tag(int param_1)
+uint32_t exif_mn_tag_filler_map_iso_to_tag(ExifMakerNoteTagFiller *self)
 
 {
   uint8_t uVar1;
   uint32_t uVar2;
   int iVar3;
   
-  uVar2 = *(uint32_t *)(param_1 + 0x50);
-  iVar3 = **(int **)(param_1 + 0x14);
+  uVar2 = self->iso_table;
+  iVar3 = *(int *)(uintptr_t)self->meta_1c;
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,2);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar3))[2].adj,2);
   iVar3 = lookup_two_byte_table_entry_1045a690(uVar2,uVar1,1,0);
   if (iVar3 == 400) {
     uVar2 = 0x108;
@@ -3797,17 +3797,17 @@ uint32_t exif_mn_tag_filler_map_iso_to_tag(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_mn_tag_filler_map_iso_to_index(int param_1)
+uint32_t exif_mn_tag_filler_map_iso_to_index(ExifMakerNoteTagFiller *self)
 
 {
   uint8_t uVar1;
   uint32_t uVar2;
   int iVar3;
   
-  uVar2 = *(uint32_t *)(param_1 + 0x50);
-  iVar3 = **(int **)(param_1 + 0x14);
+  uVar2 = self->iso_table;
+  iVar3 = *(int *)(uintptr_t)self->meta_1c;
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar3))[2].adj,2);
+                    ((int)(int *)(uintptr_t)self->meta_1c + (int)((vtbl_entry*)(iVar3))[2].adj,2);
   iVar3 = lookup_two_byte_table_entry_1045a690(uVar2,uVar1,1,1);
   if (iVar3 == 400) {
     uVar2 = 0xc;
@@ -3937,7 +3937,7 @@ uint32_t exif_mn_tag_filler_map_iso_to_index(int param_1)
  *   passes the result to compute_bitwise_not_offset, returning the negated result of that
  *   call.
  * @end */
-int exif_mn_tag_filler_get_wb_shift_ab(int param_1)
+int exif_mn_tag_filler_get_wb_shift_ab(ExifMakerNoteTagFiller *self)
 
 {
   bool bVar1;
@@ -3946,13 +3946,13 @@ int exif_mn_tag_filler_get_wb_shift_ab(int param_1)
   int iVar4;
   
   iVar4 = 0;
-  uVar2 = settings_getter(*(int *)(param_1 + 0x44),0xd);
+  uVar2 = settings_getter((int)self->meta_164,0xd);
   bVar1 = false;
   switch(uVar2) {
   case 0:
-    cVar3 = settings_getter(*(int *)(param_1 + 0x44),0xbb);
+    cVar3 = settings_getter((int)self->meta_164,0xbb);
     iVar4 = 0x12;
-    if ((cVar3 == '\0') && (cVar3 = settings_getter(*(int *)(param_1 + 0x44),0x5b), cVar3 != '\x01')
+    if ((cVar3 == '\0') && (cVar3 = settings_getter((int)self->meta_164,0x5b), cVar3 != '\x01')
        ) {
       bVar1 = true;
     }
@@ -4005,8 +4005,8 @@ int exif_mn_tag_filler_get_wb_shift_ab(int param_1)
     iVar4 = 0;
   }
   else {
-    uVar2 = settings_getter(*(int *)(param_1 + 0x44),iVar4);
-    cVar3 = exif_mn_tag_filler_map_signed_ev_step(param_1,uVar2);
+    uVar2 = settings_getter((int)self->meta_164,iVar4);
+    cVar3 = exif_mn_tag_filler_map_signed_ev_step(self,uVar2);
     iVar4 = (int)(signed char)(-cVar3);
   }
   return iVar4;
@@ -4027,7 +4027,7 @@ int exif_mn_tag_filler_get_wb_shift_ab(int param_1)
  *   role of settings_getter and compute_bitwise_not_offset is unknown, preventing specific
  *   subsystem identification.
  * @end */
-uint32_t exif_mn_tag_filler_get_wb_shift_gm(int param_1)
+uint32_t exif_mn_tag_filler_get_wb_shift_gm(ExifMakerNoteTagFiller *self)
 
 {
   bool bVar1;
@@ -4037,13 +4037,13 @@ uint32_t exif_mn_tag_filler_get_wb_shift_gm(int param_1)
   int iVar5;
   
   iVar5 = 0;
-  uVar3 = settings_getter(*(int *)(param_1 + 0x44),0xd);
+  uVar3 = settings_getter((int)self->meta_164,0xd);
   bVar1 = false;
   switch(uVar3) {
   case 0:
-    cVar4 = settings_getter(*(int *)(param_1 + 0x44),0xbb);
+    cVar4 = settings_getter((int)self->meta_164,0xbb);
     iVar5 = 0x11;
-    if ((cVar4 == '\0') && (cVar4 = settings_getter(*(int *)(param_1 + 0x44),0x5b), cVar4 != '\x01')
+    if ((cVar4 == '\0') && (cVar4 = settings_getter((int)self->meta_164,0x5b), cVar4 != '\x01')
        ) {
       bVar1 = true;
     }
@@ -4094,8 +4094,8 @@ uint32_t exif_mn_tag_filler_get_wb_shift_gm(int param_1)
   }
   uVar2 = 0;
   if (!bVar1) {
-    uVar3 = settings_getter(*(int *)(param_1 + 0x44),iVar5);
-    uVar2 = exif_mn_tag_filler_map_signed_ev_step(param_1,uVar3);
+    uVar3 = settings_getter((int)self->meta_164,iVar5);
+    uVar2 = exif_mn_tag_filler_map_signed_ev_step(self,uVar3);
   }
   return uVar2;
 }
@@ -4112,7 +4112,7 @@ uint32_t exif_mn_tag_filler_get_wb_shift_gm(int param_1)
  *   0xfffffff9 for 1). For inputs 8 through 14, it returns the input value unchanged. Input
  *   0 returns 0. No memory accesses or callees are involved.
  * @end */
-uint32_t exif_mn_tag_filler_map_signed_ev_step(uint32_t param_1,uint32_t param_2)
+uint32_t exif_mn_tag_filler_map_signed_ev_step(ExifMakerNoteTagFiller *self,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -4176,10 +4176,10 @@ uint32_t exif_mn_tag_filler_map_signed_ev_step(uint32_t param_1,uint32_t param_2
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t exif_mn_tag_filler_get_cal_table_a(int param_1,int param_2)
+uint16_t exif_mn_tag_filler_get_cal_table_a(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  return *(uint16_t *)(*(int *)(*(int *)(param_1 + 100) + 0x30) + param_2 * 2);
+  return *(uint16_t *)(*(int *)((int)self->cal_data + 0x30) + param_2 * 2);
 }
 
 /* @k10d FUN_104a7066 @ 0x104a7066
@@ -4189,10 +4189,10 @@ uint16_t exif_mn_tag_filler_get_cal_table_a(int param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t exif_mn_tag_filler_get_cal_table_b(int param_1,int param_2)
+uint16_t exif_mn_tag_filler_get_cal_table_b(ExifMakerNoteTagFiller *self,int param_2)
 
 {
-  return *(uint16_t *)(*(int *)(*(int *)(param_1 + 100) + 0x34) + param_2 * 2);
+  return *(uint16_t *)(*(int *)((int)self->cal_data + 0x34) + param_2 * 2);
 }
 
 /* @k10d FUN_104a7076 @ 0x104a7076
@@ -4202,7 +4202,7 @@ uint16_t exif_mn_tag_filler_get_cal_table_b(int param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-ushort exif_mn_tag_filler_encode_obfuscated_u16(uint32_t param_1,short param_2)
+ushort exif_mn_tag_filler_encode_obfuscated_u16(ExifMakerNoteTagFiller *self,short param_2)
 
 {
   return param_2 + 0x3039U ^ 0xffff;
@@ -4222,7 +4222,7 @@ ushort exif_mn_tag_filler_encode_obfuscated_u16(uint32_t param_1,short param_2)
  *   function appears to be a constructor or initialization routine for a data structure
  *   containing two fixed-size arrays.
  * @end */
-void exif_mn_tag_filler_init_raw_dev_table(int param_1)
+void exif_mn_tag_filler_init_raw_dev_table(ExifMakerNoteTagFiller *self)
 
 {
   ushort uVar1;
@@ -4232,18 +4232,18 @@ void exif_mn_tag_filler_init_raw_dev_table(int param_1)
   int iVar5;
   
   uVar2 = heap_alloc_2(0xc6);
-  *(uint32_t *)(param_1 + 0x68) = uVar2;
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(uVar2),(int)(2),(int)(1));
+  self->raw_dev_table = uVar2;
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)(uVar2),(int)(2),(int)(1));
   iVar5 = 2;
   uVar1 = 0;
   do {
-    exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x68) + iVar5),(int)(8),(int)(1));
-    iVar3 = exif_mn_tag_filler_get_cal_word(param_1,uVar1);
+    exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->raw_dev_table + iVar5),(int)(8),(int)(1));
+    iVar3 = exif_mn_tag_filler_get_cal_word(self,uVar1);
     iVar5 = iVar5 + 2;
     if (iVar3 != 0) {
       uVar4 = 0;
       do {
-        exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x68) + iVar5),(int)(*(uint16_t *)(iVar3 + uVar4 * 2)),(int)(1));
+        exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->raw_dev_table + iVar5),(int)(*(uint16_t *)(iVar3 + uVar4 * 2)),(int)(1));
         uVar4 = uVar4 + 1 & 0xffff;
         iVar5 = iVar5 + 2;
       } while (uVar4 < 0x30);
@@ -4266,7 +4266,7 @@ void exif_mn_tag_filler_init_raw_dev_table(int param_1)
  *   from a stack array into the allocated buffer. The caller is a virtual method of class
  *   cls_105b6554.
  * @end */
-void exif_mn_tag_filler_init_custom_table(int param_1)
+void exif_mn_tag_filler_init_custom_table(ExifMakerNoteTagFiller *self)
 
 {
   int ptrs[2];
@@ -4278,18 +4278,18 @@ void exif_mn_tag_filler_init_custom_table(int param_1)
   int iVar5;
   
   uVar1 = heap_alloc_2(0x26);
-  *(uint32_t *)(param_1 + 0x6c) = uVar1;
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(uVar1),(int)(5),(int)(1));
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + 2),(int)(1),(int)(1));
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + 4),(int)(2),(int)(1));
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + 6),(int)(3),(int)(1));
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + 8),(int)(0x80),(int)(1));
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + 10),(int)(0x81),(int)(1));
-  exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + 0xc),(int)(2),(int)(1));
-  /* Stock 0x104a7176..0x104a7186: loads *(param_1+0x64), then stores its +0x60
+  self->custom_table = uVar1;
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)(uVar1),(int)(5),(int)(1));
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + 2),(int)(1),(int)(1));
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + 4),(int)(2),(int)(1));
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + 6),(int)(3),(int)(1));
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + 8),(int)(0x80),(int)(1));
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + 10),(int)(0x81),(int)(1));
+  exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + 0xc),(int)(2),(int)(1));
+  /* Stock 0x104a7176..0x104a7186: loads *(self+0x64), then stores its +0x60
    * and +0x64 pointer fields into @(r14,-8) and @(r14,-4). Ghidra dropped both
    * stores and read uninitialized stack garbage as iVar4. */
-  iVar5 = *(int *)(param_1 + 0x64);
+  iVar5 = (int)self->cal_data;
   ptrs[0] = *(int *)(iVar5 + 0x60);
   ptrs[1] = *(int *)(iVar5 + 0x64);
   iVar3 = 0xe;
@@ -4298,9 +4298,9 @@ void exif_mn_tag_filler_init_custom_table(int param_1)
     iVar4 = ptrs[p_idx];
     iVar2 = 0;
     do {
-      exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + iVar3),(int)(*(uint16_t *)(iVar4 + iVar2)),(int)(1));
-      exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + iVar3 + 2),(int)(*(uint16_t *)(iVar4 + iVar2 + 2)),(int)(1));
-      exif_mn_tag_filler_pack_u16((uint32_t)(param_1),(uint8_t *)(*(int *)(param_1 + 0x6c) + iVar3 + 4),(int)(*(uint16_t *)(iVar4 + iVar2 + 4)),(int)(1));
+      exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + iVar3),(int)(*(uint16_t *)(iVar4 + iVar2)),(int)(1));
+      exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + iVar3 + 2),(int)(*(uint16_t *)(iVar4 + iVar2 + 2)),(int)(1));
+      exif_mn_tag_filler_pack_u16(self,(uint8_t *)((int)self->custom_table + iVar3 + 4),(int)(*(uint16_t *)(iVar4 + iVar2 + 4)),(int)(1));
       iVar2 = iVar2 + 6;
       rep = rep + -1;
       iVar3 = iVar3 + 6;
@@ -4316,17 +4316,17 @@ void exif_mn_tag_filler_init_custom_table(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_mn_tag_filler_get_sensor_dim(int param_1,int param_2)
+uint32_t exif_mn_tag_filler_get_sensor_dim(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
   if (param_2 == 0) {
-    uVar1 = *(uint32_t *)(*(int *)(param_1 + 0x60) + 0x202c);
+    uVar1 = *(uint32_t *)((int)self->meta_4c4_val + 0x202c);
   }
   else if (param_2 == 1) {
-    uVar1 = *(uint32_t *)(*(int *)(param_1 + 0x60) + 0x2030);
+    uVar1 = *(uint32_t *)((int)self->meta_4c4_val + 0x2030);
   }
   return uVar1;
 }
@@ -4344,17 +4344,17 @@ uint32_t exif_mn_tag_filler_get_sensor_dim(int param_1,int param_2)
  *   and the specific meaning of the data or the structure layout is not determinable from
  *   the pseudocode alone.
  * @end */
-uint32_t exif_mn_tag_filler_get_cal_word(int param_1,int param_2)
+uint32_t exif_mn_tag_filler_get_cal_word(ExifMakerNoteTagFiller *self,int param_2)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
   if (param_2 == 0) {
-    uVar1 = *(uint32_t *)(*(int *)(param_1 + 100) + 8);
+    uVar1 = *(uint32_t *)((int)self->cal_data + 8);
   }
   else if (param_2 == 1) {
-    uVar1 = *(uint32_t *)(*(int *)(param_1 + 100) + 0xc);
+    uVar1 = *(uint32_t *)((int)self->cal_data + 0xc);
   }
   return uVar1;
 }
@@ -4363,7 +4363,7 @@ uint32_t exif_mn_tag_filler_get_cal_word(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_mn_tag_filler_pack_u16(uint32_t param_1,uint8_t *param_2,int param_3,int param_4)
+void exif_mn_tag_filler_pack_u16(ExifMakerNoteTagFiller *self,uint8_t *param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -4387,7 +4387,7 @@ void exif_mn_tag_filler_pack_u16(uint32_t param_1,uint8_t *param_2,int param_3,i
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void exif_mn_tag_filler_pack_u32(uint32_t param_1,uint8_t *param_2,uint param_3,int param_4)
+void exif_mn_tag_filler_pack_u32(ExifMakerNoteTagFiller *self,uint8_t *param_2,uint param_3,int param_4)
 
 {
   int iVar1;
