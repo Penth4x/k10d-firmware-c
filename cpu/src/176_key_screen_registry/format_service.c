@@ -32,7 +32,7 @@ FormatService *format_service_new(FormatService *self)
     self->evt_vtable = 0x105ab590/*ROM*/;
     self->mount_table = (DriveMountTable *)0x0;
     self->listener = (void *)0x0;
-    dcf_reply_buf_new(self->reply_buf);
+    dcf_reply_buf_new((DcfReplyBuf *)self->reply_buf);
     self->null_fmt = (FatNullFormatter *)0x0;
     self->fat16_fmt = (void *)0x0;
     self->sd_fmt = (void *)0x0;
@@ -55,7 +55,7 @@ void format_service_delete(FormatService *self, uint flags)
   if (self != (FormatService *)0x0) {
     self->vtable = 0x105ab560/*ROM*/;
     self->evt_vtable = 0x105ab590/*ROM*/;
-    dcf_reply_buf_delete(self->reply_buf,2);
+    dcf_reply_buf_delete((DcfReplyBuf *)self->reply_buf,2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->evt_vtable,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
     if ((flags & 1) != 0) {
@@ -82,14 +82,10 @@ void format_service_delete(FormatService *self, uint flags)
 uint32_t format_service_init(FormatService *self, uint32_t *mount_table_ptr)
 
 {
-  int iVar1;
-  
   self->mount_table = (DriveMountTable *)(uintptr_t)*mount_table_ptr;
   self->null_fmt = fat_null_formatter_new((FatNullFormatter *)0x0);
-  iVar1 = fat16_formatter_new((cls_105ab6a0 *)0x0);
-  self->fat16_fmt = (void *)(uintptr_t)iVar1;
-  iVar1 = sd_card_formatter_new((cls_105ab6c0 *)0x0);
-  self->sd_fmt = (void *)(uintptr_t)iVar1;
+  self->fat16_fmt = (void *)fat16_formatter_new((Fat16Formatter *)0x0);
+  self->sd_fmt = (void *)sd_card_formatter_new((SdCardFormatter *)0x0);
   return 1;
 }
 
@@ -169,7 +165,7 @@ void format_service_run_format(FormatService *self, uint32_t listener, uint32_t 
   
   self->listener = (void *)(uintptr_t)listener;
   puVar3 = self->reply_buf;
-  dcf_reply_buf_reset(puVar3);
+  dcf_reply_buf_reset((DcfReplyBuf *)puVar3);
   iVar2 = format_service_format_drive(self, drive_key);
   if (iVar2 == 0) {
     *puVar3 = 1;

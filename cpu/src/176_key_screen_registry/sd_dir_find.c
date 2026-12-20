@@ -11,14 +11,14 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void sd_dir_find_new(uint32_t *param_1)
+void sd_dir_find_new(SdDirFind *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0xc), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
+  if ((self != (SdDirFind *)0x0) ||
+     (self = (SdDirFind *)heap_alloc((void *)0xc), self != (SdDirFind *)0x0)) {
+    self->flags = 0;
+    self->dir_handle = 0;
+    *(uint32_t *)self->pattern = 0;
   }
   return;
 }
@@ -27,11 +27,11 @@ void sd_dir_find_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void sd_dir_find_delete(void *param_1,uint param_2)
+void sd_dir_find_delete(SdDirFind *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (SdDirFind *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -40,7 +40,7 @@ void sd_dir_find_delete(void *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t sd_dir_find_set_pattern(void *param_1,char *param_2)
+uint32_t sd_dir_find_set_pattern(SdDirFind *self, char *pattern)
 
 {
   int iVar1;
@@ -48,32 +48,32 @@ uint32_t sd_dir_find_set_pattern(void *param_1,char *param_2)
   uint8_t uVar3;
   int iVar4;
   
-  iVar1 = count_string_bytes(param_2);
+  iVar1 = count_string_bytes(pattern);
   if (iVar1 < 0xd) {
-    iVar1 = count_string_bytes(param_2);
+    iVar1 = count_string_bytes(pattern);
     iVar1 = sd_int_min((int)(iVar1), (int)(0xc));
     iVar4 = 0;
     if (0 < iVar1) {
       iVar1 = iVar1 + -3;
       if (2 < iVar1) {
         do {
-          uVar3 = sd_ascii_toupper((uint)(param_2[iVar4]));
-          *(uint8_t *)((int)param_1 + iVar4 + 8) = uVar3;
-          uVar3 = sd_ascii_toupper((uint)(param_2[iVar4 + 1]));
-          *(uint8_t *)((int)param_1 + iVar4 + 9) = uVar3;
-          uVar3 = sd_ascii_toupper((uint)(param_2[iVar4 + 2]));
-          *(uint8_t *)((int)param_1 + iVar4 + 10) = uVar3;
+          uVar3 = sd_ascii_toupper((uint)(pattern[iVar4]));
+          self->pattern[iVar4] = uVar3;
+          uVar3 = sd_ascii_toupper((uint)(pattern[iVar4 + 1]));
+          self->pattern[iVar4 + 1] = uVar3;
+          uVar3 = sd_ascii_toupper((uint)(pattern[iVar4 + 2]));
+          self->pattern[iVar4 + 2] = uVar3;
           iVar1 = iVar1 + -3;
           iVar4 = iVar4 + 3;
         } while (-1 < iVar1);
       }
       for (iVar1 = iVar1 + 2; -1 < iVar1; iVar1 = iVar1 + -1) {
-        uVar3 = sd_ascii_toupper((uint)(param_2[iVar4]));
-        *(uint8_t *)((int)param_1 + iVar4 + 8) = uVar3;
+        uVar3 = sd_ascii_toupper((uint)(pattern[iVar4]));
+        self->pattern[iVar4] = uVar3;
         iVar4 = iVar4 + 1;
       }
     }
-    *(uint8_t *)((int)param_1 + iVar4 + 8) = 0;
+    self->pattern[iVar4] = 0;
     uVar2 = 1;
   }
   else {

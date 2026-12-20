@@ -10,16 +10,16 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void dcf_reply_buf_new(uint32_t *param_1)
+void dcf_reply_buf_new(DcfReplyBuf *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x14), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    *(uint8_t *)(param_1 + 4) = 0;
+  if ((self != (DcfReplyBuf *)0x0) ||
+     (self = (DcfReplyBuf *)heap_alloc((void *)sizeof(DcfReplyBuf)), self != (DcfReplyBuf *)0x0)) {
+    self->status = 0;
+    self->err_code = 0;
+    self->w8 = 0;
+    self->wc = 0;
+    self->flag_10 = 0;
   }
   return;
 }
@@ -28,11 +28,11 @@ void dcf_reply_buf_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-void dcf_reply_buf_delete(void *param_1,uint param_2)
+void dcf_reply_buf_delete(DcfReplyBuf *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (DcfReplyBuf *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -48,13 +48,13 @@ void dcf_reply_buf_delete(void *param_1,uint param_2)
  *   the following byte, clearing a total of 17 bytes after the initial flag. No other side
  *   effects or memory accesses are performed.
  * @end */
-void dcf_reply_buf_reset(uint32_t *header)
+void dcf_reply_buf_reset(DcfReplyBuf *self)
 
 {
-  *header = 1;
-  header[1] = 0;
-  header[2] = 0;
-  header[3] = 0;
-  *(uint8_t *)&header[4] = 0;
+  self->status = 1;
+  self->err_code = 0;
+  self->w8 = 0;
+  self->wc = 0;
+  self->flag_10 = 0;
   return;
 }

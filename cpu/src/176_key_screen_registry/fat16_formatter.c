@@ -16,15 +16,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105ab6a0; returns param_1
  * @end */
-int fat16_formatter_new(cls_105ab6a0 *param_1)
+Fat16Formatter *fat16_formatter_new(Fat16Formatter *self)
 
 {
-  if ((param_1 != (cls_105ab6a0 *)0x0) ||
-     (param_1 = (cls_105ab6a0 *)heap_alloc((void *)0x34), param_1 != (cls_105ab6a0 *)0x0)) {
-    fat_formatter_new((FatFormatter *)(uintptr_t)((cls_105aaf18 *)param_1));
-    ((cls_105aaf18 *)param_1)->field_0x30 = 0x105ab6a0/*ROM*/;
+  if ((self != (Fat16Formatter *)0x0) ||
+     (self = (Fat16Formatter *)heap_alloc((void *)sizeof(Fat16Formatter)), self != (Fat16Formatter *)0x0)) {
+    fat_formatter_new(&self->base);
+    self->base.vtable = 0x105ab6a0/*ROM*/;
   }
-  return (int)(cls_105aaf18 *)param_1;
+  return self;
 }
 
 /* @k10d fat16_formatter_delete @ 0x1048227c
@@ -36,14 +36,14 @@ int fat16_formatter_new(cls_105ab6a0 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab6a0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void fat16_formatter_delete(cls_105ab6a0 *param_1,uint param_2)
+void fat16_formatter_delete(Fat16Formatter *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab6a0 *)0x0) {
-    param_1->field_0x30 = 0x105ab6a0/*ROM*/;
-    fat_formatter_delete((FatFormatter *)(uintptr_t)((int)param_1), 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (Fat16Formatter *)0x0) {
+    self->base.vtable = 0x105ab6a0/*ROM*/;
+    fat_formatter_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -65,7 +65,7 @@ void fat16_formatter_delete(cls_105ab6a0 *param_1,uint param_2)
  *   fat16_formatter_calc_fat_sectors. It sets flags at 0x1e, 0x20, and 0x22 based on
  *   whether the value at 0x1d equals 0x0b.
  * @end */
-uint32_t fat16_formatter_prepare(cls_105ab6a0 *param_1,int param_2)
+uint32_t fat16_formatter_prepare(Fat16Formatter *self, int param_2)
 
 {
   ushort uVar1;
@@ -75,32 +75,32 @@ uint32_t fat16_formatter_prepare(cls_105ab6a0 *param_1,int param_2)
   uint16_t uVar4;
   
   iVar2 = *(int *)(param_2 + 8);
-  param_1->field_0xc = iVar2;
+  self->base.reserved_0c = iVar2;
   uVar3 = (uint)*(ushort *)(param_2 + 0xe);
-  param_1->field_0x10 = *(ushort *)(param_2 + 0xe);
+  self->base.sec_per_trk = *(ushort *)(param_2 + 0xe);
   uVar1 = *(ushort *)(param_2 + 0xc);
-  param_1->field_0x12 = uVar1;
-  param_1->field_0x14 = uVar3;
+  self->base.num_heads = uVar1;
+  self->base.hidden_sec = uVar3;
   iVar2 = (iVar2 - uVar3) - uVar1 * uVar3;
-  param_1->field_0x18 = iVar2;
-  uVar5 = fat16_formatter_calc_fat_bits((uint32_t)(param_1),(uint)(iVar2));
-  param_1->field_0x1d = uVar5;
-  uVar5 = fat16_formatter_calc_spc((uint32_t)(param_1),(uint)(param_1->field_0x18));
-  param_1->field_0x1c = uVar5;
-  uVar4 = fat16_formatter_calc_rsvd_sectors((uint32_t)(param_1),(uint)(param_1->field_0x18));
-  param_1->field_0x28 = uVar4;
-  if (param_1->field_0x1d == '\v') {
-    param_1->field_0x1e = 0x20;
-    param_1->field_0x20 = 2;
+  self->base.total_sec = iVar2;
+  uVar5 = fat16_formatter_calc_fat_bits(self, (uint)(iVar2));
+  self->base.part_type = uVar5;
+  uVar5 = fat16_formatter_calc_spc(self, (uint)(self->base.total_sec));
+  self->base.sec_per_clus = uVar5;
+  uVar4 = fat16_formatter_calc_rsvd_sectors(self, (uint)(self->base.total_sec));
+  self->base.fat_bits = uVar4;
+  if (self->base.part_type == '\v') {
+    self->base.rsvd_sec_cnt = 0x20;
+    self->base.num_fats = 2;
     uVar4 = 0;
   }
   else {
-    param_1->field_0x1e = 1;
-    param_1->field_0x20 = 2;
+    self->base.rsvd_sec_cnt = 1;
+    self->base.num_fats = 2;
     uVar4 = 0x200;
   }
-  param_1->field_0x22 = uVar4;
-  fat16_formatter_calc_fat_sectors((int)(param_1));
+  self->base.root_ent_cnt = uVar4;
+  fat16_formatter_calc_fat_sectors(self);
   return 1;
 }
 
@@ -108,7 +108,7 @@ uint32_t fat16_formatter_prepare(cls_105ab6a0 *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t fat16_formatter_calc_spc(uint32_t param_1,uint param_2)
+uint32_t fat16_formatter_calc_spc(Fat16Formatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -142,7 +142,7 @@ uint32_t fat16_formatter_calc_spc(uint32_t param_1,uint param_2)
  *   of cls_105ab6a0. No callees are present, and the specific meaning of the returned
  *   values is not determinable from the pseudocode alone.
  * @end */
-uint32_t fat16_formatter_calc_fat_bits(uint32_t param_1,uint param_2)
+uint32_t fat16_formatter_calc_fat_bits(Fat16Formatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -171,14 +171,14 @@ uint32_t fat16_formatter_calc_fat_bits(uint32_t param_1,uint param_2)
 /* WARNING: Instruction at (ram,0x104823e2) overlaps instruction at (ram,0x104823e0)
     */
 
-uint fat16_formatter_calc_fat_sectors(int param_1)
+uint fat16_formatter_calc_fat_sectors(Fat16Formatter *self)
 
 {
   char cVar1;
   uint uVar2;
   int iVar3;
   
-  cVar1 = *(char *)(param_1 + 0x1d);
+  cVar1 = (char)self->base.part_type;
   if (cVar1 == '\x01') {
     uVar2 = 3;
     iVar3 = 2;
@@ -191,13 +191,13 @@ uint fat16_formatter_calc_fat_sectors(int param_1)
     uVar2 = 4;
     iVar3 = 1;
   }
-  uVar2 = ((uint)*(byte *)(param_1 + 0x1c) * 0x200 * iVar3) / uVar2 +
-          (uint)*(byte *)(param_1 + 0x20);
+  uVar2 = ((uint)self->base.sec_per_clus * 0x200 * iVar3) / uVar2 +
+          (uint)self->base.num_fats;
   uVar2 = ((uVar2 - 1) +
-          ((uint)*(byte *)(param_1 + 0x1c) * 2 -
-          ((int)((uint)*(ushort *)(param_1 + 0x22) * 0x20 + 0x1ff) >> 9)) +
-          (*(int *)(param_1 + 0x18) - (uint)*(ushort *)(param_1 + 0x1e))) / uVar2;
-  *(uint *)(param_1 + 0x24) = uVar2;
+          ((uint)self->base.sec_per_clus * 2 -
+          ((int)((uint)self->base.root_ent_cnt * 0x20 + 0x1ff) >> 9)) +
+          ((int)self->base.total_sec - (uint)self->base.rsvd_sec_cnt)) / uVar2;
+  self->base.fatsz = uVar2;
   return uVar2 & 0xffff;
 }
 
@@ -205,7 +205,7 @@ uint fat16_formatter_calc_fat_sectors(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t fat16_formatter_calc_rsvd_sectors(uint32_t param_1,uint param_2)
+uint32_t fat16_formatter_calc_rsvd_sectors(Fat16Formatter *self, uint param_2)
 
 {
   uint32_t uVar1;

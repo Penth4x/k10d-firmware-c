@@ -33,7 +33,7 @@ DcfHostHandler *dcf_host_handler_new(DcfHostHandler *self)
     self->task_vtable = 0x105aab98/*ROM*/;
     self->task_state = 0xffffffff;
     self->host_iface = 0;
-    dcf_reply_buf_new(self->reply_buf);
+    dcf_reply_buf_new((DcfReplyBuf *)self->reply_buf);
     self->cur_msg = 0;
     fat_drive_desc_new(&self->drive_desc);
     alloc_and_init_small_object(&self->vol_w4c);
@@ -60,7 +60,7 @@ void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
     self->task_vtable = 0x105aab98/*ROM*/;
     destroy_and_maybe_free_object(&self->vol_w4c,2);
     fat_drive_desc_delete(&self->drive_desc, 2);
-    dcf_reply_buf_delete(self->reply_buf,2);
+    dcf_reply_buf_delete((DcfReplyBuf *)self->reply_buf,2);
     cls_105a2b50_delete((cls_105a2b50 *)self->task_base,0);
     dcf_req_handler_delete(&self->req_iface,0);
     reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->vtable,0);
@@ -351,7 +351,7 @@ void dcf_host_handler_on_msg(DcfHostHandler *self, uint32_t msg)
   uint32_t uVar3;
   
   self->cur_msg = msg;
-  dcf_reply_buf_reset(self->reply_buf);
+  dcf_reply_buf_reset((DcfReplyBuf *)self->reply_buf);
   iVar1 = *(int *)(self->cur_msg + 4);
   uVar3 = 0;
   if (iVar1 == 0) {

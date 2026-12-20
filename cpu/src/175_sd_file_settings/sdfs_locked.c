@@ -929,7 +929,7 @@ sdfs_locked_find_open_unlocked(SdFsLocked *self, void *dir_path, char *pattern, 
   
   uVar3 = 0;
   *find_ctx = param_4;
-  if (((find_ctx[1] == 0) && (iVar1 = sd_dir_find_set_pattern(find_ctx, pattern), iVar1 != 0)) &&
+  if (((find_ctx[1] == 0) && (iVar1 = sd_dir_find_set_pattern((SdDirFind *)find_ctx, pattern), iVar1 != 0)) &&
      (bVar2 = sdfs_driver_opendir(self->fs_driver, dir_path, find_ctx + 1), bVar2)) {
     uVar3 = sdfs_locked_match_dir_entry(self, (int *)find_ctx);
   }

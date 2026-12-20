@@ -16,15 +16,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105ab6c0; returns param_1
  * @end */
-int sd_card_formatter_new(cls_105ab6c0 *param_1)
+SdCardFormatter *sd_card_formatter_new(SdCardFormatter *self)
 
 {
-  if ((param_1 != (cls_105ab6c0 *)0x0) ||
-     (param_1 = (cls_105ab6c0 *)heap_alloc((void *)0x34), param_1 != (cls_105ab6c0 *)0x0)) {
-    fat_formatter_new((FatFormatter *)(uintptr_t)((cls_105aaf18 *)param_1));
-    ((cls_105aaf18 *)param_1)->field_0x30 = 0x105ab6c0/*ROM*/;
+  if ((self != (SdCardFormatter *)0x0) ||
+     (self = (SdCardFormatter *)heap_alloc((void *)sizeof(SdCardFormatter)), self != (SdCardFormatter *)0x0)) {
+    fat_formatter_new(&self->base);
+    self->base.vtable = 0x105ab6c0/*ROM*/;
   }
-  return (int)(cls_105aaf18 *)param_1;
+  return self;
 }
 
 /* @k10d sd_card_formatter_delete @ 0x10482502
@@ -36,14 +36,14 @@ int sd_card_formatter_new(cls_105ab6c0 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab6c0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void sd_card_formatter_delete(cls_105ab6c0 *param_1,uint param_2)
+void sd_card_formatter_delete(SdCardFormatter *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab6c0 *)0x0) {
-    param_1->field_0x30 = 0x105ab6c0/*ROM*/;
-    fat_formatter_delete((FatFormatter *)(uintptr_t)((int)param_1), 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (SdCardFormatter *)0x0) {
+    self->base.vtable = 0x105ab6c0/*ROM*/;
+    fat_formatter_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -64,31 +64,31 @@ void sd_card_formatter_delete(cls_105ab6c0 *param_1,uint param_2)
  *   sd_card_formatter_layout_fat32 and setting specific fields (0x1e, 0x20, 0x22). It returns 1 if
  *   the initial size check passes, 0 otherwise.
  * @end */
-uint32_t sd_card_formatter_prepare(cls_105ab6c0 *param_1,int param_2)
+uint32_t sd_card_formatter_prepare(SdCardFormatter *self, int param_2)
 
 {
   uint16_t uVar2;
   uint32_t uVar1;
   uint8_t uVar3;
   
-  param_1->field_0xc = *(uint32_t *)(param_2 + 8);
-  uVar2 = sd_card_formatter_calc_sec_per_track((uint32_t)param_1,(uint32_t)(*(uint32_t *)((uint8_t *)param_2 + 0x8)));
-  param_1->field_0x10 = uVar2;
-  uVar2 = sd_card_formatter_calc_heads((uint32_t)(param_1),(uint)(param_1->field_0xc));
-  param_1->field_0x12 = uVar2;
-  if ((uint)param_1->field_0xc < 0x4000001) {
-    uVar3 = sd_card_formatter_calc_bu_sectors((uint32_t)(param_1), (uint)(param_1->field_0xc));
-    param_1->field_0x1c = uVar3;
-    if ((uint)param_1->field_0xc < 0x400001) {
-      sd_card_formatter_layout_fat12_16((uint32_t)param_1);
-      param_1->field_0x1e = 1;
-      param_1->field_0x20 = 2;
-      param_1->field_0x22 = 0x200;
+  self->base.reserved_0c = *(uint32_t *)(param_2 + 8);
+  uVar2 = sd_card_formatter_calc_sec_per_track(self, *(uint32_t *)((uint8_t *)param_2 + 0x8));
+  self->base.sec_per_trk = uVar2;
+  uVar2 = sd_card_formatter_calc_heads(self, (uint)(self->base.reserved_0c));
+  self->base.num_heads = uVar2;
+  if ((uint)self->base.reserved_0c < 0x4000001) {
+    uVar3 = sd_card_formatter_calc_bu_sectors(self, (uint)(self->base.reserved_0c));
+    self->base.sec_per_clus = uVar3;
+    if ((uint)self->base.reserved_0c < 0x400001) {
+      sd_card_formatter_layout_fat12_16(self);
+      self->base.rsvd_sec_cnt = 1;
+      self->base.num_fats = 2;
+      self->base.root_ent_cnt = 0x200;
     }
     else {
-      sd_card_formatter_layout_fat32((int)(param_1));
-      param_1->field_0x22 = 0;
-      param_1->field_0x20 = 2;
+      sd_card_formatter_layout_fat32(self);
+      self->base.root_ent_cnt = 0;
+      self->base.num_fats = 2;
     }
     uVar1 = 1;
   }
@@ -112,7 +112,7 @@ uint32_t sd_card_formatter_prepare(cls_105ab6c0 *param_1,int param_2)
  *   The caller is a virtual method, indicating this is part of a larger object's state
  *   management.
  * @end */
-void sd_card_formatter_layout_fat12_16(int param_1)
+void sd_card_formatter_layout_fat12_16(SdCardFormatter *self)
 
 {
   uint uVar1;
@@ -124,26 +124,26 @@ void sd_card_formatter_layout_fat12_16(int param_1)
   int iVar7;
   uint uVar8;
   
-  iVar7 = *(uint *)(param_1 + 0xc) / (uint)*(byte *)(param_1 + 0x1c) +
-          (uint)(*(uint *)(param_1 + 0xc) % (uint)*(byte *)(param_1 + 0x1c) != 0);
-  iVar2 = sd_card_formatter_calc_rsvd_sectors(param_1,iVar7);
-  uVar3 = sd_card_formatter_calc_spc(param_1,*(uint32_t *)(param_1 + 0xc));
-  uVar4 = sd_card_formatter_calc_fat12_16_sec(param_1,iVar7,iVar2);
+  iVar7 = self->base.reserved_0c / (uint)self->base.sec_per_clus +
+          (uint)(self->base.reserved_0c % (uint)self->base.sec_per_clus != 0);
+  iVar2 = sd_card_formatter_calc_rsvd_sectors(self, iVar7);
+  uVar3 = sd_card_formatter_calc_spc(self, self->base.reserved_0c);
+  uVar4 = sd_card_formatter_calc_fat12_16_sec(self, iVar7, iVar2);
   do {
     uVar8 = uVar4;
-    iVar7 = sd_card_formatter_calc_nom_hidden(param_1,uVar8);
-    iVar5 = sd_card_formatter_align_up(param_1,iVar7,uVar3);
-    uVar4 = ((uint)((*(int *)(param_1 + 0xc) - iVar5) - iVar7) / (uint)*(byte *)(param_1 + 0x1c) + 2
+    iVar7 = sd_card_formatter_calc_nom_hidden(self, uVar8);
+    iVar5 = sd_card_formatter_align_up(self, iVar7, uVar3);
+    uVar4 = ((uint)(((int)self->base.reserved_0c - iVar5) - iVar7) / (uint)self->base.sec_per_clus + 2
             ) * iVar2;
     uVar1 = uVar4 >> 0xc;
     uVar4 = uVar1 + (uVar4 + uVar1 * -0x1000 != 0) & 0xffff;
   } while (uVar8 != uVar4);
-  *(uint *)(param_1 + 0x24) = uVar8;
-  *(int *)(param_1 + 0x14) = iVar5;
-  *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0xc) - iVar5;
-  uVar6 = sd_card_formatter_calc_fat_bits(param_1,uVar4);
-  *(uint8_t *)(param_1 + 0x1d) = uVar6;
-  *(short *)(param_1 + 0x28) = (short)iVar2;
+  self->base.fatsz = uVar8;
+  self->base.hidden_sec = iVar5;
+  self->base.total_sec = (int)self->base.reserved_0c - iVar5;
+  uVar6 = sd_card_formatter_calc_fat_bits(self, uVar4);
+  self->base.part_type = uVar6;
+  self->base.fat_bits = (uint16_t)iVar2;
   return;
 }
 
@@ -160,7 +160,7 @@ void sd_card_formatter_layout_fat12_16(int param_1)
  *   structure's fields. Finally, it stores the calculated offset, base, and range back into
  *   the structure at offsets 0x14, 0x18, and 0x24.
  * @end */
-void sd_card_formatter_layout_fat32(int param_1)
+void sd_card_formatter_layout_fat32(SdCardFormatter *self)
 
 {
   uint uVar1;
@@ -172,18 +172,18 @@ void sd_card_formatter_layout_fat32(int param_1)
   uint uVar7;
   int iVar8;
   
-  iVar8 = *(uint *)(param_1 + 0xc) / (uint)*(byte *)(param_1 + 0x1c) +
-          (uint)(*(uint *)(param_1 + 0xc) % (uint)*(byte *)(param_1 + 0x1c) != 0);
-  iVar3 = sd_card_formatter_calc_rsvd_sectors(param_1,iVar8);
-  iVar4 = sd_card_formatter_calc_spc(param_1,*(uint32_t *)(param_1 + 0xc));
-  uVar5 = sd_card_formatter_calc_fat12_16_sec(param_1,iVar8,iVar3);
+  iVar8 = self->base.reserved_0c / (uint)self->base.sec_per_clus +
+          (uint)(self->base.reserved_0c % (uint)self->base.sec_per_clus != 0);
+  iVar3 = sd_card_formatter_calc_rsvd_sectors(self, iVar8);
+  iVar4 = sd_card_formatter_calc_spc(self, self->base.reserved_0c);
+  uVar5 = sd_card_formatter_calc_fat12_16_sec(self, iVar8, iVar3);
   while( true ) {
-    uVar6 = sd_card_formatter_calc_fat32_sec(param_1,iVar4,uVar5);
+    uVar6 = sd_card_formatter_calc_fat32_sec(self, iVar4, uVar5);
     if ((int)uVar6 < 9) {
       uVar6 = uVar6 + iVar4 & 0xffff;
     }
-    uVar7 = sd_card_formatter_calc_au_offset(param_1,uVar6,uVar5);
-    while (uVar2 = (((*(int *)(param_1 + 0xc) - iVar4) - uVar7) / (uint)*(byte *)(param_1 + 0x1c) +
+    uVar7 = sd_card_formatter_calc_au_offset(self, uVar6, uVar5);
+    while (uVar2 = ((((int)self->base.reserved_0c - iVar4) - uVar7) / (uint)self->base.sec_per_clus +
                    2) * iVar3, uVar1 = uVar2 >> 0xc,
           uVar2 = uVar1 + (uVar2 + uVar1 * -0x1000 != 0) & 0xffff, (int)uVar5 < (int)uVar2) {
       uVar7 = uVar7 + iVar4 & 0xffff;
@@ -192,12 +192,12 @@ void sd_card_formatter_layout_fat32(int param_1)
     if (uVar5 == uVar2) break;
     uVar5 = uVar5 - 1 & 0xffff;
   }
-  *(uint *)(param_1 + 0x24) = uVar5;
-  *(int *)(param_1 + 0x14) = iVar4;
-  *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0xc) - iVar4;
-  *(uint8_t *)(param_1 + 0x1d) = 0xb;
-  *(short *)(param_1 + 0x28) = (short)iVar3;
-  *(short *)(param_1 + 0x1e) = (short)uVar6;
+  self->base.fatsz = uVar5;
+  self->base.hidden_sec = iVar4;
+  self->base.total_sec = (int)self->base.reserved_0c - iVar4;
+  self->base.part_type = 0xb;
+  self->base.fat_bits = (uint16_t)iVar3;
+  self->base.rsvd_sec_cnt = (uint16_t)uVar6;
   return;
 }
 
@@ -213,7 +213,7 @@ void sd_card_formatter_layout_fat32(int param_1)
  *   sd_card_formatter_layout_fat12_16 is not named, so the specific domain meaning of the
  *   returned categories is not determinable from the given information.
  * @end */
-uint32_t sd_card_formatter_calc_fat_bits(uint32_t param_1,uint param_2)
+uint32_t sd_card_formatter_calc_fat_bits(SdCardFormatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -234,7 +234,7 @@ uint32_t sd_card_formatter_calc_fat_bits(uint32_t param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t sd_card_formatter_calc_heads(uint32_t param_1,uint param_2)
+uint32_t sd_card_formatter_calc_heads(SdCardFormatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -274,7 +274,7 @@ uint32_t sd_card_formatter_calc_heads(uint32_t param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t sd_card_formatter_calc_sec_per_track(uint32_t param_1,uint param_2)
+uint32_t sd_card_formatter_calc_sec_per_track(SdCardFormatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -305,7 +305,7 @@ uint32_t sd_card_formatter_calc_sec_per_track(uint32_t param_1,uint param_2)
  *   or buffer sizing, but the specific camera subsystem is not identifiable from the code
  *   alone.
  * @end */
-uint32_t sd_card_formatter_calc_bu_sectors(uint32_t param_1,uint param_2)
+uint32_t sd_card_formatter_calc_bu_sectors(SdCardFormatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -326,7 +326,7 @@ uint32_t sd_card_formatter_calc_bu_sectors(uint32_t param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint32_t sd_card_formatter_calc_spc(uint32_t param_1,uint param_2)
+uint32_t sd_card_formatter_calc_spc(SdCardFormatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -361,7 +361,7 @@ uint32_t sd_card_formatter_calc_spc(uint32_t param_1,uint param_2)
  *   inclusive, it returns 0x10. If it is greater than 0xfff4, it returns 0x20. No memory
  *   access or side effects are observed.
  * @end */
-uint32_t sd_card_formatter_calc_rsvd_sectors(uint32_t param_1,uint param_2)
+uint32_t sd_card_formatter_calc_rsvd_sectors(SdCardFormatter *self, uint param_2)
 
 {
   uint32_t uVar1;
@@ -382,7 +382,7 @@ uint32_t sd_card_formatter_calc_rsvd_sectors(uint32_t param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint sd_card_formatter_calc_fat12_16_sec(uint32_t param_1,int param_2,int param_3)
+uint sd_card_formatter_calc_fat12_16_sec(SdCardFormatter *self, int param_2, int param_3)
 
 {
   uint uVar1;
@@ -401,7 +401,7 @@ uint sd_card_formatter_calc_fat12_16_sec(uint32_t param_1,int param_2,int param_
  *   (param_2), doubles it, and adds the constant 0x21 (33). The first argument (param_1) is
  *   unused. There are no callees or side effects.
  * @end */
-short sd_card_formatter_calc_nom_hidden(uint32_t param_1,short param_2)
+short sd_card_formatter_calc_nom_hidden(SdCardFormatter *self, short param_2)
 
 {
   return param_2 * 2 + 0x21;
@@ -411,7 +411,7 @@ short sd_card_formatter_calc_nom_hidden(uint32_t param_1,short param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-uint sd_card_formatter_align_up(uint32_t param_1,int param_2,uint param_3)
+uint sd_card_formatter_align_up(SdCardFormatter *self, int param_2, uint param_3)
 
 {
   uint uVar1;
@@ -436,7 +436,7 @@ uint sd_card_formatter_align_up(uint32_t param_1,int param_2,uint param_3)
  *   16 bits. The logic appears to be a specific arithmetic calculation, possibly for buffer
  *   indexing or timing, but the exact domain role is not clear from the code alone.
  * @end */
-uint sd_card_formatter_calc_fat32_sec(uint32_t param_1,int param_2,int param_3)
+uint sd_card_formatter_calc_fat32_sec(SdCardFormatter *self, int param_2, int param_3)
 
 {
   int iVar1;
@@ -453,7 +453,7 @@ uint sd_card_formatter_calc_fat32_sec(uint32_t param_1,int param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 176_key_screen_registry (unit names are model-proposed)
  * @end */
-short sd_card_formatter_calc_au_offset(uint32_t param_1,short param_2,short param_3)
+short sd_card_formatter_calc_au_offset(SdCardFormatter *self, short param_2, short param_3)
 
 {
   return param_3 * 2 + param_2;

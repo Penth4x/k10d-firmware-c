@@ -28,7 +28,7 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
     param_1[8] = 0x105aa9c4/*ROM*/;
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 9));
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xb));
-    dcf_reply_buf_new(param_1 + 0xd);
+    dcf_reply_buf_new((DcfReplyBuf *)(param_1 + 0xd));
     fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x12));
     param_1[0x14] = 0;
     param_1[0x15] = 0;

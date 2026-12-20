@@ -28,7 +28,7 @@ ExifFileTask *exif_file_task_new(ExifFileTask *self)
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
     self->default_codec = NULL;
-    dcf_reply_buf_new(&self->status);
+    dcf_reply_buf_new((DcfReplyBuf *)&self->status);
     self->active_req = NULL;
     for (i = 0; i < 6; i++) {
       self->codecs[i] = NULL;
@@ -52,7 +52,7 @@ void exif_file_task_delete(ExifFileTask *self, uint flags)
     self->vtable = EXIF_FILE_TASK_VTABLE_MAIN;
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
-    dcf_reply_buf_delete(&self->status, 2);
+    dcf_reply_buf_delete((DcfReplyBuf *)&self->status, 2);
     cls_105a2b50_delete((cls_105a2b50 *)self->task_head, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->progress_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
@@ -264,7 +264,7 @@ void exif_file_task_exec_read(ExifFileTask *self)
   int ok;
 
   *(void **)self->codecs[codec_idx] = &self->progress_vtable;
-  dcf_reply_buf_reset(&self->status);
+  dcf_reply_buf_reset((DcfReplyBuf *)&self->status);
   sub_idx = read_req[1];
   if ((sub_idx != -1) && (sub_idx != -2)) {
     self->progress_bytes_total =

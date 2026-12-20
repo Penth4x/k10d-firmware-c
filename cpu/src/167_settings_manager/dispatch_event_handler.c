@@ -24,7 +24,7 @@ void dispatch_event_handler(void *param_1,void *param_2)
     do {
       if (*(int *)((int)param_2 + 4) == *(int *)(iVar2 + 0x105aa740/*ROM*/)) {
         piVar5 = (int *)((int)param_1 + 0x34);
-        dcf_reply_buf_reset(piVar5);
+        dcf_reply_buf_reset((DcfReplyBuf *)piVar5);
         iVar4 = iVar4 * 0x10;
         iVar2 = (int)*(short *)(iVar4 + 0x105aa748/*ROM*/) + (int)param_1;
         pcVar1 = *(code **)(iVar4 + 0x105aa74c/*ROM*/);

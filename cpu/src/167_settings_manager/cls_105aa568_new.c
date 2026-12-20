@@ -34,7 +34,7 @@ uint32_t * cls_105aa568_new(uint32_t *param_1)
     param_1[0x1a] = 0;
     param_1[0x1b] = 0;
     param_1[0x1c] = 0;
-    dcf_reply_buf_new(param_1 + 0x1d);
+    dcf_reply_buf_new((DcfReplyBuf *)(param_1 + 0x1d));
     param_1[0x22] = 0;
   }
   return param_1;

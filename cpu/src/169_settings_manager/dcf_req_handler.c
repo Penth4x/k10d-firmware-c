@@ -516,11 +516,11 @@ void dcf_req_handler_reply_unsupported(DcfReqHandler *self, int *resp_sink, uint
   uint32_t auStack_1c[2];
   (void)self;
 
-  dcf_reply_buf_new(&auStack_1c[0]);
+  dcf_reply_buf_new((DcfReplyBuf *)&auStack_1c[0]);
   auStack_1c[0] = 1;
   auStack_1c[1] = 0x14;
   (((vtbl_entry*)(*resp_sink))[2].fn)((int)((vtbl_entry*)(*resp_sink))[2].adj + (int)resp_sink,cmd_id,&auStack_1c[0])
   ;
-  dcf_reply_buf_delete(&auStack_1c[0],2);
+  dcf_reply_buf_delete((DcfReplyBuf *)&auStack_1c[0],2);
   return;
 }

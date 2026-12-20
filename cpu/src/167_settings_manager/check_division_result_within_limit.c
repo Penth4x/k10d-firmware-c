@@ -27,12 +27,12 @@ uint32_t check_division_result_within_limit(int param_1)
     uint auStack_14[2];
     uint uStack_c;
   } frame_;
-  sd_dir_find_new(frame_.auStack_14);
+  sd_dir_find_new((SdDirFind *)frame_.auStack_14);
   iVar1 = sdfs_locked_get_free_space((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint32_t *)(param_1 + 4), frame_.auStack_14);
   uVar2 = 0;
   if ((iVar1 != 0) && (uVar2 = 1, frame_.uStack_c <= 150000 / frame_.auStack_14[0] + 1)) {
     uVar2 = 0;
   }
-  sd_dir_find_delete(frame_.auStack_14,2);
+  sd_dir_find_delete((SdDirFind *)frame_.auStack_14,2);
   return uVar2;
 }

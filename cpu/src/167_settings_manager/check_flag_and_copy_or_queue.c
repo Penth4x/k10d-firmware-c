@@ -36,11 +36,11 @@ void check_flag_and_copy_or_queue(int param_1,int *param_2,uint32_t param_3,int 
       iVar2 = iVar2 + -1;
       *(uint8_t *)(iVar2 + param_4) = *(uint8_t *)(iVar2 + param_1 + 0x48);
     } while (iVar2 != 0);
-    dcf_reply_buf_new(frame_.auStack_20);
+    dcf_reply_buf_new((DcfReplyBuf *)frame_.auStack_20);
     frame_.auStack_20[0] = 0;
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0x10036,frame_.auStack_20);
-    dcf_reply_buf_delete(frame_.auStack_20,2);
+    dcf_reply_buf_delete((DcfReplyBuf *)frame_.auStack_20,2);
   }
   else {
     iVar2 = (uintptr_t)(alloc_dynamic_array_header(0,1));

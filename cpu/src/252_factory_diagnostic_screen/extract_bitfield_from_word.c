@@ -21,7 +21,7 @@ uint32_t extract_bitfield_from_word(int param_1,uint *param_2)
   int iVar3;
   uint32_t uVar4;
   uint uVar5;
-  sd_dir_find_new(&_cfg_14.iStack_14);
+  sd_dir_find_new((SdDirFind *)&_cfg_14.iStack_14);
   iVar3 = sdfs_locked_get_free_space((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), uRam80010bb8, &_cfg_14.iStack_14);
   uVar4 = 0;
   if (iVar3 != 0) {
@@ -38,6 +38,6 @@ uint32_t extract_bitfield_from_word(int param_1,uint *param_2)
     param_2[3] = _cfg_14.uStack_c << (bVar1 & 0xf);
     uVar4 = 1;
   }
-  sd_dir_find_delete(&_cfg_14.iStack_14,2);
+  sd_dir_find_delete((SdDirFind *)&_cfg_14.iStack_14,2);
   return uVar4;
 }

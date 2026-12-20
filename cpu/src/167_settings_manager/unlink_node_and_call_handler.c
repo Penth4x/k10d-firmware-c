@@ -21,7 +21,7 @@ uint32_t unlink_node_and_call_handler(int param_1,int param_2)
 {
   uint32_t uVar1;
   
-  dcf_reply_buf_reset((uint32_t *)(param_1 + 0x74));
+  dcf_reply_buf_reset((DcfReplyBuf *)(param_1 + 0x74));
   *(uint32_t *)(param_1 + 0x88) = *(uint32_t *)(param_2 + 0x14);
   *(int *)(param_2 + 0x14) = param_1 + 4;
   uVar1 = dispatch_param_by_type_id(*(uint32_t *)(param_1 + 0x14),param_2);
