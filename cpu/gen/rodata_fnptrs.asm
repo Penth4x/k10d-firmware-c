@@ -10426,43 +10426,43 @@
 	.SECTION	FP_105b5620, CONST, LOCATE=0x105b5620
 	.DATA.L	_FUN_10498c66
 	.SECTION	FP_105b563c, CONST, LOCATE=0x105b563c
-	.DATA.L	_FUN_10499016
+	.DATA.L	_jpeg_exif_reader_reset_state
 	.SECTION	FP_105b5644, CONST, LOCATE=0x105b5644
-	.DATA.L	_return_1_stub_10499024
+	.DATA.L	_jpeg_exif_reader_stub_true
 	.SECTION	FP_105b564c, CONST, LOCATE=0x105b564c
-	.DATA.L	_empty_stub_10499028
+	.DATA.L	_jpeg_exif_reader_stub_noop
 	.SECTION	FP_105b5654, CONST, LOCATE=0x105b5654
-	.DATA.L	_dispatch_event_by_type_1049902a
+	.DATA.L	_jpeg_exif_reader_read_image
 	.SECTION	FP_105b565c, CONST, LOCATE=0x105b565c
-	.DATA.L	_init_object_with_callback_104990dc
+	.DATA.L	_jpeg_exif_reader_parse_header
 	.SECTION	FP_105b5664, CONST, LOCATE=0x105b5664
-	.DATA.L	_dispatch_virtual_method_on_object_10499132
+	.DATA.L	_jpeg_exif_reader_read_stream
 	.SECTION	FP_105b568c, CONST, LOCATE=0x105b568c
-	.DATA.L	_FUN_10499674
+	.DATA.L	_tiff_ifd_tag_parser_is_sub_ifd_tag
 	.SECTION	FP_105b56a8, CONST, LOCATE=0x105b56a8
-	.DATA.L	_FUN_10499aee
+	.DATA.L	_raw_tiff_reader_reset_state
 	.SECTION	FP_105b56b0, CONST, LOCATE=0x105b56b0
-	.DATA.L	_return_1_stub_10499afc
+	.DATA.L	_raw_tiff_reader_stub_true
 	.SECTION	FP_105b56b8, CONST, LOCATE=0x105b56b8
-	.DATA.L	_empty_stub_10499b00
+	.DATA.L	_raw_tiff_reader_stub_noop
 	.SECTION	FP_105b56c0, CONST, LOCATE=0x105b56c0
-	.DATA.L	_dispatch_mode_transition_10499b02
+	.DATA.L	_raw_tiff_reader_read_image
 	.SECTION	FP_105b56c8, CONST, LOCATE=0x105b56c8
-	.DATA.L	_init_object_and_call_constructor
+	.DATA.L	_raw_tiff_reader_parse_header
 	.SECTION	FP_105b56d0, CONST, LOCATE=0x105b56d0
-	.DATA.L	_dispatch_virtual_method_on_object_10499c06
+	.DATA.L	_raw_tiff_reader_read_stream
 	.SECTION	FP_105b5700, CONST, LOCATE=0x105b5700
-	.DATA.L	_return_1_stub_1049a3be
+	.DATA.L	_exif_image_reader_base_stub_true_a
 	.SECTION	FP_105b5708, CONST, LOCATE=0x105b5708
-	.DATA.L	_return_1_stub_1049a3c2
+	.DATA.L	_exif_image_reader_base_stub_true_b
 	.SECTION	FP_105b5710, CONST, LOCATE=0x105b5710
-	.DATA.L	_empty_stub_1049a3c6
+	.DATA.L	_exif_image_reader_base_stub_noop_a
 	.SECTION	FP_105b5718, CONST, LOCATE=0x105b5718
-	.DATA.L	_return_0_stub_1049a3c8
+	.DATA.L	_exif_image_reader_base_stub_false_a
 	.SECTION	FP_105b5720, CONST, LOCATE=0x105b5720
-	.DATA.L	_return_0_stub_1049a3cc
+	.DATA.L	_exif_image_reader_base_stub_false_b
 	.SECTION	FP_105b5728, CONST, LOCATE=0x105b5728
-	.DATA.L	_empty_stub_1049a3d0
+	.DATA.L	_exif_image_reader_base_stub_noop_b
 	.SECTION	FP_105b5780, CONST, LOCATE=0x105b5780
 	.DATA.L	_exif_file_task_delete
 	.SECTION	FP_105b5788, CONST, LOCATE=0x105b5788

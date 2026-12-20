@@ -58,7 +58,7 @@ MakerNoteCodec *makernote_codec_new(MakerNoteCodec *self)
       (self = (MakerNoteCodec *)heap_alloc((void *)sizeof(MakerNoteCodec)), self != NULL)) {
     makernote_codec_base_new((MakerNoteCodecBase *)self);
     self->vtable = MAKERNOTE_CODEC_VTABLE;
-    alloc_and_zero_byte(&self->ifd_parser_flag);
+    tiff_ifd_walker_new(&self->ifd_parser_flag);
     self->tag_table = NULL;
     self->saved_endian = 1;
   }
@@ -78,7 +78,7 @@ void makernote_codec_delete(MakerNoteCodec *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = MAKERNOTE_CODEC_VTABLE;
-    free_heap_if_flagged_1049a016(&self->ifd_parser_flag, 2);
+    tiff_ifd_walker_delete(&self->ifd_parser_flag, 2);
     makernote_codec_base_delete((MakerNoteCodecBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
@@ -133,7 +133,7 @@ void makernote_codec_release_ifd(MakerNoteCodec *self, void *ifd_wrapper)
   if (ifd_wrapper != NULL) {
     uint32_t *w = (uint32_t *)ifd_wrapper;
     const vtbl_entry *vt = *(const vtbl_entry **)ifd_wrapper;
-    forward_two_args_to_helper_1049a1c4(&self->ifd_parser_flag, (int)w[1]);
+    tiff_ifd_walker_free_tree(&self->ifd_parser_flag, (int)w[1]);
     vt[1].fn((int)ifd_wrapper + (int)vt[1].adj, 3);
   }
 }
@@ -175,16 +175,16 @@ uint32_t makernote_codec_detect_format(MakerNoteCodec *self, uint32_t offset, vo
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 204_settings_manager (unit names are model-proposed)
  * purpose:
- *   Calls a virtual method on param_3, invokes helper iterate_and_process_object_list, and
+ *   Calls a virtual method on param_3, invokes helper tiff_ifd_walker_walk_ifd, and
  *   returns its result.
  * summary:
  *   The function first calls makernote_codec_push_byte_order with param_1 and a value derived
  *   from _DAT_80048fe8 and param_2. It then invokes virtual slot 6 (offset 0x34) on the
  *   object pointed to by param_3, storing the result in uVar2. It calls virtual slot 5
- *   (offset 0x2c) on param_3, then calls iterate_and_process_object_list with several
+ *   (offset 0x2c) on param_3, then calls tiff_ifd_walker_walk_ifd with several
  *   arguments including data from param_1 and param_3. Finally, it calls virtual slot 5
  *   again with the stored result uVar2, calls makernote_codec_pop_byte_order, and returns
- *   the result of iterate_and_process_object_list. The specific camera subsystem is not
+ *   the result of tiff_ifd_walker_walk_ifd. The specific camera subsystem is not
  *   identifiable from the available information.
  * @end */
 void *makernote_codec_parse_aoc(MakerNoteCodec *self, int offset, void *stream)
@@ -199,7 +199,7 @@ void *makernote_codec_parse_aoc(MakerNoteCodec *self, int offset, void *stream)
   saved_base = (uint32_t)vt[6].fn((int)stream + (int)vt[6].adj);
   ifd_off = *(uint16_t *)(uintptr_t)(_DAT_80048fe8 + 8);
   vt[5].fn((int)stream + (int)vt[5].adj, saved_base);
-  ifd = iterate_and_process_object_list(
+  ifd = tiff_ifd_walker_walk_ifd(
       (char *)&self->ifd_parser_flag, (int *)4, (uint)ifd_off + (uint)offset,
       (int *)stream, (int *)self->tag_table);
   vt[5].fn((int)stream + (int)vt[5].adj, saved_base);
@@ -211,16 +211,16 @@ void *makernote_codec_parse_aoc(MakerNoteCodec *self, int offset, void *stream)
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 204_settings_manager (unit names are model-proposed)
  * purpose:
- *   Calls a virtual method on param_3, invokes helper iterate_and_process_object_list, and
+ *   Calls a virtual method on param_3, invokes helper tiff_ifd_walker_walk_ifd, and
  *   calls another virtual method with the result.
  * summary:
  *   The function first calls makernote_codec_push_byte_order with param_1 and a computed
  *   offset from a global. It then invokes virtual slot 6 (offset 0x34) on the object
  *   pointed to by param_3, storing the result. It calls virtual slot 5 (offset 0x2c) with
- *   param_2, then calls iterate_and_process_object_list with several arguments including
+ *   param_2, then calls tiff_ifd_walker_walk_ifd with several arguments including
  *   data from param_1 and the global. Finally, it calls virtual slot 5 again with the
  *   result from the first virtual call, calls makernote_codec_pop_byte_order, and returns
- *   the result of iterate_and_process_object_list. The specific camera subsystem is not
+ *   the result of tiff_ifd_walker_walk_ifd. The specific camera subsystem is not
  *   determinable from the pseudocode and unknown callees.
  * @end */
 void *makernote_codec_parse_pentax(MakerNoteCodec *self, int offset, void *stream)
@@ -235,7 +235,7 @@ void *makernote_codec_parse_pentax(MakerNoteCodec *self, int offset, void *strea
   saved_base = (uint32_t)vt[6].fn((int)stream + (int)vt[6].adj);
   ifd_off = *(uint16_t *)(uintptr_t)(_DAT_80048fe8 + 0x12);
   vt[5].fn((int)stream + (int)vt[5].adj, offset);
-  ifd = iterate_and_process_object_list(
+  ifd = tiff_ifd_walker_walk_ifd(
       (char *)&self->ifd_parser_flag, (int *)4, (uint)ifd_off,
       (int *)stream, (int *)self->tag_table);
   vt[5].fn((int)stream + (int)vt[5].adj, saved_base);

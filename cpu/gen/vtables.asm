@@ -6162,31 +6162,31 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5628_delete
+	.DATA.L	_jpeg_exif_reader_delete
 	.SECTION	VT_105b5668, CONST, LOCATE=0x105b5668
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5668_delete
+	.DATA.L	_tiff_ifd_tag_parser_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_three_offsets_10499604
+	.DATA.L	_tiff_ifd_tag_parser_bind_record
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_mode_two_variants
+	.DATA.L	_tiff_ifd_tag_parser_on_tag
 	.SECTION	VT_105b5694, CONST, LOCATE=0x105b5694
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5694_delete
+	.DATA.L	_raw_tiff_reader_delete
 	.SECTION	VT_105b56ec, CONST, LOCATE=0x105b56ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b56ec_delete
+	.DATA.L	_exif_image_reader_base_delete
 	.SECTION	VT_105b572c, CONST, LOCATE=0x105b572c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b572c_delete
+	.DATA.L	_exif_image_rec_delete
 	.SECTION	VT_105b573c, CONST, LOCATE=0x105b573c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

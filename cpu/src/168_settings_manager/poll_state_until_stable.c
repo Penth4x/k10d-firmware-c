@@ -11,7 +11,7 @@
  *   values (_cfg_e.sStack_c/_cfg_e.sStack_a). It increments a counter at param_1+0x3c and invokes a
  *   virtual method (slot 2) on an object retrieved from param_1+0x70. The loop continues as
  *   long as the state values change, a local flag (iStack_1d0) is 1, and a byte at
- *   param_1+0x44 is 0. It uses cls_105b572c_new/delete for object lifecycle management
+ *   param_1+0x44 is 0. It uses exif_image_rec_new/delete for object lifecycle management
  *   within the loop.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,7 +43,7 @@ void poll_state_until_stable(int param_1,ushort *param_2)
     _cfg_e.sStack_c = _cfg_e.sStack_10;
     _cfg_e.sStack_a = (short)_cfg_e.uStack_e;
     do {
-      cls_105b572c_new(&cStack_1c8);
+      exif_image_rec_new(&cStack_1c8);
       iVar1 = configure_and_dispatch_event(param_1,(uint16_t *)&_cfg_e.sStack_10,0,(int *)&cStack_1c8);
       if (iVar1 != 0) {
         *puVar4 = (uintptr_t)(&cStack_1c8);
@@ -55,7 +55,7 @@ void poll_state_until_stable(int param_1,ushort *param_2)
       (((vtbl_entry*)(iVar1))[2].fn)
                 ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0x1000d,param_1 + 0x34);
       forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,(void *)&_cfg_e.sStack_10);
-      cls_105b572c_delete(&cStack_1c8,2);
+      exif_image_rec_delete(&cStack_1c8,2);
     } while ((((_cfg_e.sStack_c != _cfg_e.sStack_10) || (_cfg_e.sStack_a != (short)_cfg_e.uStack_e)) && (iStack_1d0 == 1)) &&
             (*(char *)(param_1 + 0x44) == '\0'));
   }

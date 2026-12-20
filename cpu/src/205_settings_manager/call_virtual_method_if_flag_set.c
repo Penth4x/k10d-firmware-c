@@ -9,9 +9,9 @@
  *   arguments to determine a boolean condition. If true, it performs a virtual call (slot
  *   4) on the object pointed to by param_2, passing a local integer initialized to 0. If
  *   the virtual call returns a non-zero value, it stores param_3 into a local variable and
- *   calls iterate_and_process_object_list with the first argument, a null pointer, the
+ *   calls tiff_ifd_walker_walk_ifd with the first argument, a null pointer, the
  *   virtual call's return value, the second argument, and a pointer to the stored param_3.
- *   The final return value is either 0 or the result of iterate_and_process_object_list.
+ *   The final return value is either 0 or the result of tiff_ifd_walker_walk_ifd.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -34,7 +34,7 @@ int call_virtual_method_if_flag_set(char *param_1,int *param_2,uint32_t param_3)
     (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&iStack_c,1,4);
     if (iStack_c != 0) {
       *puVar3 = param_3;
-      iVar2 = iterate_and_process_object_list(param_1,(int *)0x0,iStack_c,param_2,(int *)*puVar3);
+      iVar2 = tiff_ifd_walker_walk_ifd(param_1,(int *)0x0,iStack_c,param_2,(int *)*puVar3);
     }
   }
   return iVar2;

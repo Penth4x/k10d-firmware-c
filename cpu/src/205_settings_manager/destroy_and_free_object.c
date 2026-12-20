@@ -6,7 +6,7 @@
  *   is set.
  * summary:
  *   Takes an object pointer and a flags word. If the pointer is non-null, it calls
- *   free_heap_if_flagged_1049a016 with the object and the constant 2, then checks bit 0 of
+ *   tiff_ifd_walker_delete with the object and the constant 2, then checks bit 0 of
  *   the flags parameter. If set, it calls heap_free to release the object. This pattern
  *   matches a C++ deleting destructor that performs member cleanup before freeing the
  *   allocation.
@@ -18,7 +18,7 @@
 void destroy_and_free_object(void *param_1,uint param_2)
 
 {
-  if ((param_1 != 0) && (free_heap_if_flagged_1049a016(param_1,2), (param_2 & 1) != 0)) {
+  if ((param_1 != 0) && (tiff_ifd_walker_delete(param_1,2), (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
   }
   return;
