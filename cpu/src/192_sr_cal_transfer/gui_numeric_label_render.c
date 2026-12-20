@@ -1,4 +1,4 @@
-/* @k10d format_and_send_message_1048f158 @ 0x1048f158
+/* @k10d gui_numeric_label_render @ 0x1048f158
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 192_sr_cal_transfer (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void format_and_send_message_1048f158(uint16_t *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
+void gui_numeric_label_render(uint16_t *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
 {
   struct {   /* the stock frame: SP-0x58 .. SP+0x0, every local at its stock offset */

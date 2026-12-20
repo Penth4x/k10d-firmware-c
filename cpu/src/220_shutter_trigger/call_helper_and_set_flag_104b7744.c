@@ -9,7 +9,7 @@
 void call_helper_and_set_flag_104b7744(uint32_t *obj_ptr_slot, uint16_t word_a, uint16_t word_b)
 
 {
-  write_two_words_to_struct_1048ef2a((void *)*obj_ptr_slot, word_a, word_b);
+  gui_text_label_set_v_layout((void *)*obj_ptr_slot, word_a, word_b);
   ((uint8_t *)obj_ptr_slot)[9] = 1;
   return;
 }

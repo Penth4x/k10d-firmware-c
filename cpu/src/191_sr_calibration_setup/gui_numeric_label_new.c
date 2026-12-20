@@ -1,4 +1,4 @@
-/* @k10d cls_105b3f00_new @ 0x1048efd2
+/* @k10d gui_numeric_label_new @ 0x1048efd2
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105b3f00; returns param_1)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-int cls_105b3f00_new(cls_105b3f00 *param_1)
+int gui_numeric_label_new(cls_105b3f00 *param_1)
 
 {
   if ((param_1 != (cls_105b3f00 *)0x0) ||

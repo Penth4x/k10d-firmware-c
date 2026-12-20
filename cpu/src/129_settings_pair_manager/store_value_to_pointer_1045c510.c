@@ -6,7 +6,7 @@
  * summary:
  *   This function performs a simple 32-bit store operation, assigning param_2 to the
  *   address in param_1. It has no callees and no other side effects. It is called by
- *   text_widget_layout and several other functions, likely serving as a helper to update a
+ *   gui_text_label_get_bounds and several other functions, likely serving as a helper to update a
  *   specific field or variable.
  * @end */
 #include "frv_intrinsics.h"

@@ -1,6 +1,6 @@
-/* @k10d copy_twelve_bytes_to_param5 @ 0x1048f070
+/* @k10d gui_numeric_label_get_bounds @ 0x1048f070
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 191_sr_calibration_setup (address-natural: after call_helper_if_field_nonzero_1048f060 0x1048f060)
+ * unit: 191_sr_calibration_setup (address-natural: after gui_numeric_label_draw 0x1048f060)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void copy_twelve_bytes_to_param5(int param_1,uint16_t *param_2)
+void gui_numeric_label_get_bounds(int param_1,uint16_t *param_2)
 
 {
   int iVar1;

@@ -24,7 +24,7 @@
 void gui_numeric_set_format(GuiNumeric *self, uint16_t *format_flags,
                             uint8_t min_digits, uint8_t max_digits)
 {
-  store_three_field_record((int)self->drawable, format_flags, min_digits, max_digits);
+  gui_numeric_label_set_value((int)self->drawable, format_flags, min_digits, max_digits);
   self->dirty = 1;
 }
 
@@ -36,7 +36,7 @@ void gui_numeric_set_format(GuiNumeric *self, uint16_t *format_flags,
  * @end */
 void gui_numeric_set_value(GuiNumeric *self, uint16_t value)
 {
-  FUN_1048f148((int)self->drawable, value);
+  gui_numeric_label_set_color((int)self->drawable, value);
   self->dirty = 1;
 }
 
@@ -48,7 +48,7 @@ void gui_numeric_set_value(GuiNumeric *self, uint16_t value)
  * @end */
 void gui_numeric_set_range(GuiNumeric *self, uint32_t min_value, uint16_t max_value)
 {
-  FUN_1048f14e((int)self->drawable, (uint16_t)min_value, max_value);
+  gui_numeric_label_set_h_layout((int)self->drawable, (uint16_t)min_value, max_value);
   self->dirty = 1;
 }
 

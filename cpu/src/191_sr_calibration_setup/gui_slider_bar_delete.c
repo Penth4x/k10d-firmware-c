@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ec0_delete @ 0x1048eb4e
+/* @k10d gui_slider_bar_delete @ 0x1048eb4e
  * name: verified (structural evidence: stores vtable 0x105b3ec0 to *this; heap_free(this) under (param_2 & 1))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-void cls_105b3ec0_delete(cls_105b3ec0 *param_1,uint param_2)
+void gui_slider_bar_delete(cls_105b3ec0 *param_1,uint param_2)
 
 {
   int iVar1;

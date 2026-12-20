@@ -5847,23 +5847,23 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3ec0_delete
+	.DATA.L	_gui_slider_bar_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_if_field4_set
+	.DATA.L	_gui_slider_bar_draw
 	.SECTION	VT_105b3ee0, CONST, LOCATE=0x105b3ee0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3ee0_delete
+	.DATA.L	_gui_text_label_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_if_flag_set_1048edc6
+	.DATA.L	_gui_text_label_draw
 	.SECTION	VT_105b3f00, CONST, LOCATE=0x105b3f00
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3f00_delete
+	.DATA.L	_gui_numeric_label_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_if_field_nonzero_1048f060
+	.DATA.L	_gui_numeric_label_draw
 	.SECTION	VT_105b3fbc, CONST, LOCATE=0x105b3fbc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

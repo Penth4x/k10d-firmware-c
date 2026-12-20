@@ -9614,11 +9614,11 @@
 	.SECTION	FP_105b3ebc, CONST, LOCATE=0x105b3ebc
 	.DATA.L	_gui_rle_icon_get_bounds
 	.SECTION	FP_105b3edc, CONST, LOCATE=0x105b3edc
-	.DATA.L	_copy_virtual_result_to_buffer_1048ebce
+	.DATA.L	_gui_slider_bar_get_bounds
 	.SECTION	FP_105b3efc, CONST, LOCATE=0x105b3efc
-	.DATA.L	_text_widget_layout
+	.DATA.L	_gui_text_label_get_bounds
 	.SECTION	FP_105b3f1c, CONST, LOCATE=0x105b3f1c
-	.DATA.L	_copy_twelve_bytes_to_param5
+	.DATA.L	_gui_numeric_label_get_bounds
 	.SECTION	FP_105b3fe8, CONST, LOCATE=0x105b3fe8
 	.DATA.L	_empty_stub_1048f438
 	.SECTION	FP_105b3ff8, CONST, LOCATE=0x105b3ff8

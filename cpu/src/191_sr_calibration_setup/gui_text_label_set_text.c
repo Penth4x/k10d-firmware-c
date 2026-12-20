@@ -1,4 +1,4 @@
-/* @k10d write_two_fields_to_struct @ 0x1048ef10
+/* @k10d gui_text_label_set_text @ 0x1048ef10
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_fields_to_struct(cls_105b3ee0 *_self_p1,uint32_t word_val,uint16_t half_val)
+void gui_text_label_set_text(cls_105b3ee0 *_self_p1,uint32_t word_val,uint16_t half_val)
 
 {
   uint8_t *obj = (uint8_t *)(void *)_self_p1;

@@ -9,7 +9,7 @@
  *   free_heap_if_flagged_1045c402 on the member at offset 8 (likely the string buffer) and
  *   free_heap_block_if_flagged_1045bc54 on the widget itself. If the low bit of the second
  *   parameter is set, it frees the widget object via heap_free. The caller
- *   text_widget_layout suggests this is part of the UI widget lifecycle.
+ *   gui_text_label_get_bounds suggests this is part of the UI widget lifecycle.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

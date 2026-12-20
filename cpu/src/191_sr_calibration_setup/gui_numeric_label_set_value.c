@@ -1,4 +1,4 @@
-/* @k10d store_three_field_record @ 0x1048f138
+/* @k10d gui_numeric_label_set_value @ 0x1048f138
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_three_field_record(int param_1,uint16_t *param_2,uint8_t param_3,uint8_t param_4)
+void gui_numeric_label_set_value(int param_1,uint16_t *param_2,uint8_t param_3,uint8_t param_4)
 
 {
   *(uint8_t *)(param_1 + 0x27) = param_4;

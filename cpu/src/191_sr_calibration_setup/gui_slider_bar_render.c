@@ -1,4 +1,4 @@
-/* @k10d compute_and_write_scaled_offset @ 0x1048ec14
+/* @k10d gui_slider_bar_render @ 0x1048ec14
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -20,7 +20,7 @@
 #include "gui_filled_rect.h"
 #include "gui_drawable.h"
 
-void compute_and_write_scaled_offset(ushort *param_1)
+void gui_slider_bar_render(ushort *param_1)
 
 {
   ushort uVar1;

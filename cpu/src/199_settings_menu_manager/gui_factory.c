@@ -1010,7 +1010,7 @@ int gui_factory_wrap_sprite_leaf(GuiComponentFactory *self, uint32_t drawable_pt
 }
 
 /* @k10d gui_factory_new_bitmap_drawable @ 0x104962ea
- * name: verified (structural evidence: heap_alloc(0x34); cls_105b3ee0_new; alloc_two_word_pair; copy_two_shorts; write_two_fields)
+ * name: verified (structural evidence: heap_alloc(0x34); gui_text_label_new; alloc_two_word_pair; copy_two_shorts; write_two_fields)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs a bitmap drawable (0x34 bytes), initializing its dimensions
@@ -1027,13 +1027,13 @@ int gui_factory_new_bitmap_drawable(GuiComponentFactory *self, int field_value, 
     obj = (cls_105b3ee0 *)0x0;
   }
   else {
-    cls_105b3ee0_new(obj);
+    gui_text_label_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pair_arg_lo, pair_arg_hi));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (field_value != 0) {
-    write_two_fields_to_struct(obj, field_value, 7);
+    gui_text_label_set_text(obj, field_value, 7);
   }
   return (int)obj;
 }
@@ -1136,7 +1136,7 @@ int gui_factory_new_rounded_rect_drawable(GuiComponentFactory *self, uint32_t co
 }
 
 /* @k10d gui_factory_new_numeric_drawable @ 0x104964de
- * name: verified (structural evidence: heap_alloc(0x30); cls_105b3f00_new; alloc_two_word_pair; copy_two_shorts; store_three_field_record)
+ * name: verified (structural evidence: heap_alloc(0x30); gui_numeric_label_new; alloc_two_word_pair; copy_two_shorts; gui_numeric_label_set_value)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs a numeric drawable (0x30 bytes), initializing its dimensions
@@ -1154,13 +1154,13 @@ int gui_factory_new_numeric_drawable(GuiComponentFactory *self, int format_ptr, 
     obj = (cls_105b3f00 *)0x0;
   }
   else {
-    cls_105b3f00_new(obj);
+    gui_numeric_label_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (format_ptr != 0) {
-    store_three_field_record((int)obj, (uint16_t *)format_ptr, min_digits, max_digits == '\0');
+    gui_numeric_label_set_value((int)obj, (uint16_t *)format_ptr, min_digits, max_digits == '\0');
   }
   return (int)obj;
 }
@@ -1231,7 +1231,7 @@ int gui_factory_new_box_drawable(GuiComponentFactory *self, int fill_color, uint
 }
 
 /* @k10d gui_factory_new_overlay_drawable @ 0x10496644
- * name: verified (structural evidence: heap_alloc(0x30); cls_105b3ec0_new; alloc_two_word_pair; copy_two_shorts)
+ * name: verified (structural evidence: heap_alloc(0x30); gui_slider_bar_new; alloc_two_word_pair; copy_two_shorts)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs an overlay drawable (0x30 bytes), initializing its dimensions.
@@ -1247,7 +1247,7 @@ int gui_factory_new_overlay_drawable(GuiComponentFactory *self, uint32_t pos_x, 
     obj = (cls_105b3ec0 *)0x0;
   }
   else {
-    cls_105b3ec0_new(obj);
+    gui_slider_bar_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));

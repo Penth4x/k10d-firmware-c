@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ee0_delete @ 0x1048ed8e
+/* @k10d gui_text_label_delete @ 0x1048ed8e
  * name: verified (structural evidence: stores vtable 0x105b3ee0 to *this; heap_free(this) under (param_2 & 1))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-void cls_105b3ee0_delete(cls_105b3ee0 *param_1,uint param_2)
+void gui_text_label_delete(cls_105b3ee0 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3ee0 *)0x0) {

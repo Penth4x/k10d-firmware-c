@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ec0_new_2 @ 0x1048ea7e
+/* @k10d gui_slider_bar_new_init @ 0x1048ea7e
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105b3ec0; returns param_1)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "gui_filled_rect.h"
 #include "gui_drawable.h"
 
-ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+ushort * gui_slider_bar_new_init(ushort *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                            ushort param_5,ushort param_6,uint8_t param_7,uint8_t param_8)
 
 {

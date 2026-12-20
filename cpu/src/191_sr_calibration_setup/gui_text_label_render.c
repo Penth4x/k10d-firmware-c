@@ -1,4 +1,4 @@
-/* @k10d copy_setting_into_buffer @ 0x1048ef34
+/* @k10d gui_text_label_render @ 0x1048ef34
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_setting_into_buffer(int param_1)
+void gui_text_label_render(int param_1)
 
 {
   int iVar1;

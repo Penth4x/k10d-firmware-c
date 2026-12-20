@@ -8,7 +8,7 @@
  *   If param_1 is NULL, it heap_allocates 0x10 bytes; on allocation failure it returns
  *   NULL. It then calls alloc_and_zero_two_words_1045bc0e on the object base and
  *   alloc_and_zero_two_words_1045c3bc on the object at offset 8 (param_1 + 2), likely
- *   initializing two sub-objects or members. The caller text_widget_layout suggests this
+ *   initializing two sub-objects or members. The caller gui_text_label_get_bounds suggests this
  *   constructs a text widget instance, but the callee roles are unverified.
  * @end */
 #include "frv_intrinsics.h"

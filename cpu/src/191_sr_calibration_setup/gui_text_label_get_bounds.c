@@ -1,6 +1,6 @@
-/* @k10d text_widget_layout @ 0x1048edd6
+/* @k10d gui_text_label_get_bounds @ 0x1048edd6
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 224 bytes)
- * unit: 191_sr_calibration_setup (address-natural: after call_helper_if_flag_set_1048edc6 0x1048edc6)
+ * unit: 191_sr_calibration_setup (address-natural: after gui_text_label_draw 0x1048edc6)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void text_widget_layout(int param_1,ushort *param_2)
+void gui_text_label_get_bounds(int param_1,ushort *param_2)
 
 {
   ushort uVar1;

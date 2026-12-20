@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ee0_new @ 0x1048ed3c
+/* @k10d gui_text_label_new @ 0x1048ed3c
  * name: verified (structural evidence: heap_alloc(0x34) when NULL; stores vtable 0x105b3ee0; returns param_1)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-int cls_105b3ee0_new(cls_105b3ee0 *self)
+int gui_text_label_new(cls_105b3ee0 *self)
 
 {
   if ((self != NULL) ||

@@ -1,6 +1,6 @@
-/* @k10d copy_virtual_result_to_buffer_1048ebce @ 0x1048ebce
+/* @k10d gui_slider_bar_get_bounds @ 0x1048ebce
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 191_sr_calibration_setup (address-natural: after call_helper_if_field4_set 0x1048ebbe)
+ * unit: 191_sr_calibration_setup (address-natural: after gui_slider_bar_draw 0x1048ebbe)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
@@ -10,7 +10,7 @@
 #include "funcs.h"
 /* WARNING: Type propagation algorithm not settling */
 
-void copy_virtual_result_to_buffer_1048ebce(int param_1,int param_2)
+void gui_slider_bar_get_bounds(int param_1,int param_2)
 
 {
   int iVar1;
