@@ -16,6 +16,6 @@
 void call_single_param_helper(uint32_t param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,0);
+  exif_tag_entry_set_u32(param_2,0,0);
   return;
 }

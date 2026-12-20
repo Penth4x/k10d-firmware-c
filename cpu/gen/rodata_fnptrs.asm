@@ -702,7 +702,7 @@
 	.SECTION	FP_10011f8c, CONST, LOCATE=0x10011f8c
 	.DATA.L	_makernote_codec_static_init
 	.SECTION	FP_10011f90, CONST, LOCATE=0x10011f90
-	.DATA.L	_initialize_heap_pointers
+	.DATA.L	_exif_tag_entry_init_statics
 	.SECTION	FP_10011f94, CONST, LOCATE=0x10011f94
 	.DATA.L	_store_result_in_global_104a93ba
 	.SECTION	FP_10011f98, CONST, LOCATE=0x10011f98

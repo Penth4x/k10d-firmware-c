@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_or_reset_object_field(int param_1)
+void exif_tag_entry_clear_data(int param_1)
 
 {
   if (*(void **)(param_1 + 0xc) == 0) {

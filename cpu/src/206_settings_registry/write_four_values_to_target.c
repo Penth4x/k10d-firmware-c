@@ -9,9 +9,9 @@
 void write_four_values_to_target(int param_1,int param_2)
 
 {
-  write_word_to_dynamic_array(param_2,0,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4dc));
-  write_word_to_dynamic_array(param_2,1,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4de));
-  write_word_to_dynamic_array(param_2,2,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4e0));
-  write_word_to_dynamic_array(param_2,3,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4e2));
+  exif_tag_entry_set_u16(param_2,0,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4dc));
+  exif_tag_entry_set_u16(param_2,1,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4de));
+  exif_tag_entry_set_u16(param_2,2,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4e0));
+  exif_tag_entry_set_u16(param_2,3,*(uint16_t *)(*(int *)(param_1 + 0x58) + 0x4e2));
   return;
 }

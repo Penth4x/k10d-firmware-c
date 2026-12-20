@@ -21,10 +21,10 @@ void copy_three_values_from_struct(int param_1,int param_2)
   uint8_t uVar1;
   
   uVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb2);
-  write_byte_to_struct_offset_104a8be2(param_2,0,uVar1);
+  exif_tag_entry_set_u8(param_2,0,uVar1);
   uVar1 = settings_getter(*(int *)(param_1 + 0x44),0xb3);
-  write_byte_to_struct_offset_104a8be2(param_2,1,uVar1);
+  exif_tag_entry_set_u8(param_2,1,uVar1);
   uVar1 = settings_getter(*(int *)(param_1 + 0x44),99);
-  write_byte_to_struct_offset_104a8be2(param_2,2,uVar1);
+  exif_tag_entry_set_u8(param_2,2,uVar1);
   return;
 }

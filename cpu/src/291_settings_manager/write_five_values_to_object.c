@@ -23,15 +23,15 @@ void write_five_values_to_object(int param_1,void *param_2)
   uint32_t uVar2;
   
   uVar2 = *(uint32_t *)(*(int *)(param_1 + 0x14) + 0x4d0);
-  uVar1 = read_table_entry_by_index(param_2,0);
+  uVar1 = exif_tag_entry_get_u32(param_2,0);
   store_value_at_offset_four_10436d60(uVar2,uVar1);
-  uVar1 = read_table_entry_by_index(param_2,1);
+  uVar1 = exif_tag_entry_get_u32(param_2,1);
   store_value_at_offset_8_10436d66(uVar2,uVar1);
-  uVar1 = read_table_entry_by_index(param_2,2);
+  uVar1 = exif_tag_entry_get_u32(param_2,2);
   store_value_at_offset_0xc_10436d6c(uVar2,uVar1);
-  uVar1 = read_table_entry_by_index(param_2,3);
+  uVar1 = exif_tag_entry_get_u32(param_2,3);
   store_value_at_offset_0x10_10436d72(uVar2,uVar1);
-  uVar1 = read_table_entry_by_index(param_2,4);
+  uVar1 = exif_tag_entry_get_u32(param_2,4);
   store_value_at_offset_0x14(uVar2,uVar1);
   return;
 }

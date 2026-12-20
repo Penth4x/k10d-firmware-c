@@ -18,7 +18,7 @@
 void write_two_shorts_from_struct(int param_1,int param_2)
 
 {
-  write_word_to_dynamic_array(param_2,0,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0x10));
-  write_word_to_dynamic_array(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0x14));
+  exif_tag_entry_set_u16(param_2,0,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0x10));
+  exif_tag_entry_set_u16(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 0xc) + 0x14));
   return;
 }

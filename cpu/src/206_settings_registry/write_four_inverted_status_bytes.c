@@ -13,12 +13,12 @@ void write_four_inverted_status_bytes(int param_1,int param_2)
   uint32_t uVar1;
   
   uVar1 = cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
-  write_byte_to_struct_offset_104a8be2(param_2,0,(byte)uVar1 ^ 0xff);
+  exif_tag_entry_set_u8(param_2,0,(byte)uVar1 ^ 0xff);
   uVar1 = cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
-  write_byte_to_struct_offset_104a8be2(param_2,1,(byte)uVar1 ^ 0xff);
+  exif_tag_entry_set_u8(param_2,1,(byte)uVar1 ^ 0xff);
   uVar1 = cpucom_pkt_n_get_byte2((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
-  write_byte_to_struct_offset_104a8be2(param_2,2,(byte)uVar1 ^ 0xff);
+  exif_tag_entry_set_u8(param_2,2,(byte)uVar1 ^ 0xff);
   uVar1 = cpucom_pkt_n_get_byte3((CpucomPktN *)(uintptr_t)(*(int **)(param_1 + 0x24)));
-  write_byte_to_struct_offset_104a8be2(param_2,3,(byte)uVar1 ^ 0xff);
+  exif_tag_entry_set_u8(param_2,3,(byte)uVar1 ^ 0xff);
   return;
 }

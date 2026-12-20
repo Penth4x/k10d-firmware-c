@@ -9,9 +9,9 @@
 void write_four_shifted_values(int param_1,int param_2)
 
 {
-  write_word_to_dynamic_array(param_2,0,*(short *)(*(int *)(param_1 + 0x60) + 8) << 5);
-  write_word_to_dynamic_array(param_2,1,*(short *)(*(int *)(param_1 + 0x60) + 10) << 5);
-  write_word_to_dynamic_array(param_2,2,*(short *)(*(int *)(param_1 + 0x60) + 0xc) << 5);
-  write_word_to_dynamic_array(param_2,3,*(short *)(*(int *)(param_1 + 0x60) + 0xe) << 5);
+  exif_tag_entry_set_u16(param_2,0,*(short *)(*(int *)(param_1 + 0x60) + 8) << 5);
+  exif_tag_entry_set_u16(param_2,1,*(short *)(*(int *)(param_1 + 0x60) + 10) << 5);
+  exif_tag_entry_set_u16(param_2,2,*(short *)(*(int *)(param_1 + 0x60) + 0xc) << 5);
+  exif_tag_entry_set_u16(param_2,3,*(short *)(*(int *)(param_1 + 0x60) + 0xe) << 5);
   return;
 }

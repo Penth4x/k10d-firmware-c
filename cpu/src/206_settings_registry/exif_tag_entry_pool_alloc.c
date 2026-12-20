@@ -15,7 +15,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_pool2_block(void *param_1)
+uint32_t exif_tag_entry_pool_alloc(void *param_1)
 
 {
   uint32_t uVar1;

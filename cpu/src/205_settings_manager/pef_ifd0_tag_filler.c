@@ -209,6 +209,6 @@ void pef_ifd0_tag_filler_set_compression(PefIfd0TagFiller *self, int param_2, in
   else if (iVar1 == 0) {
     uVar2 = 1;
   }
-  write_word_to_dynamic_array(param_2,0,uVar2);
+  exif_tag_entry_set_u16(param_2,0,uVar2);
   return;
 }

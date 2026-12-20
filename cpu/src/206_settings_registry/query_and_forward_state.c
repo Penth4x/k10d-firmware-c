@@ -38,6 +38,6 @@ void query_and_forward_state(int param_1,int param_2)
   default:
     break;
   }
-  write_word_to_dynamic_array(param_2,0,uVar2);
+  exif_tag_entry_set_u16(param_2,0,uVar2);
   return;
 }

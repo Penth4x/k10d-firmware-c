@@ -47,6 +47,6 @@ void map_mode_index_to_state(int param_1,int param_2)
   default:
     break;
   }
-  write_word_to_dynamic_array(param_2,0,uVar4);
+  exif_tag_entry_set_u16(param_2,0,uVar4);
   return;
 }

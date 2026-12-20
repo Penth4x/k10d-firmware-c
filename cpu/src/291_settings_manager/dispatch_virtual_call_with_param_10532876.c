@@ -27,7 +27,7 @@ void dispatch_virtual_call_with_param_10532876(int param_1,uint32_t param_2)
   piVar3 = (int *)(*(int *)(param_1 + 0x14) + 0xd8);
   iVar4 = *piVar3;
   sVar1 = *(short *)(iVar4 + 0x40);
-  uVar2 = FUN_104a8c94((int)(param_2));
+  uVar2 = exif_tag_entry_get_data_ptr((int)(param_2));
   (((vtbl_entry*)(iVar4))[8].fn)((int)piVar3 + (int)sVar1,uVar2);
   return;
 }

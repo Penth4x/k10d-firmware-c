@@ -90,7 +90,7 @@ void query_exposure_mode_state_104a4900(int param_1,int param_2)
       uVar3 = uVar3 | 0x100;
     }
   }
-  write_word_to_dynamic_array(param_2,0,uVar3);
+  exif_tag_entry_set_u16(param_2,0,uVar3);
   if (*(int *)(param_2 + 4) == 2) {
     iVar4 = **(int **)(param_1 + 0x1c);
     sVar2 = (((vtbl_entry*)(iVar4))[2].fn)
@@ -98,7 +98,7 @@ void query_exposure_mode_state_104a4900(int param_1,int param_2)
     iVar4 = **(int **)(param_1 + 0x1c);
     uVar3 = (((vtbl_entry*)(iVar4))[2].fn)
                       ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[2].adj,9);
-    write_word_to_dynamic_array(param_2,1,sVar2 << 8 | uVar3);
+    exif_tag_entry_set_u16(param_2,1,sVar2 << 8 | uVar3);
   }
   return;
 }

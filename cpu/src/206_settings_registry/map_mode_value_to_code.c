@@ -50,6 +50,6 @@ void map_mode_value_to_code(int param_1,int param_2)
   else {
     uVar3 = 0xffff;
   }
-  write_word_to_dynamic_array(param_2,0,uVar3);
+  exif_tag_entry_set_u16(param_2,0,uVar3);
   return;
 }

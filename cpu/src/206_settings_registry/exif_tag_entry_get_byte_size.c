@@ -9,7 +9,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int compute_weighted_value(int param_1)
+int exif_tag_entry_get_byte_size(int param_1)
 
 {
   int iVar1;

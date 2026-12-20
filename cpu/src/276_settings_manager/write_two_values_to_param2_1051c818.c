@@ -16,7 +16,7 @@
 void write_two_values_to_param2_1051c818(uint32_t param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,0x48);
-  write_to_dynamic_array(param_2,1,1);
+  exif_tag_entry_set_u32(param_2,0,0x48);
+  exif_tag_entry_set_u32(param_2,1,1);
   return;
 }

@@ -19,12 +19,12 @@ void dispatch_two_value_update(int param_1,int param_2)
 
 {
   if (*(short *)(param_2 + 2) == 3) {
-    write_word_to_dynamic_array(param_2,0,(short)*(uint32_t *)(*(int *)(param_1 + 0x5c) + 8));
-    write_word_to_dynamic_array(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 0x5c) + 0xc));
+    exif_tag_entry_set_u16(param_2,0,(short)*(uint32_t *)(*(int *)(param_1 + 0x5c) + 8));
+    exif_tag_entry_set_u16(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 0x5c) + 0xc));
   }
   else if (*(short *)(param_2 + 2) == 4) {
-    write_to_dynamic_array(param_2,0,*(uint32_t *)(*(int *)(param_1 + 0x5c) + 8));
-    write_to_dynamic_array(param_2,1,*(uint32_t *)(*(int *)(param_1 + 0x5c) + 0xc));
+    exif_tag_entry_set_u32(param_2,0,*(uint32_t *)(*(int *)(param_1 + 0x5c) + 8));
+    exif_tag_entry_set_u32(param_2,1,*(uint32_t *)(*(int *)(param_1 + 0x5c) + 0xc));
   }
   return;
 }

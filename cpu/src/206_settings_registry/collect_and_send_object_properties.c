@@ -69,6 +69,6 @@ void collect_and_send_object_properties(int param_1,int param_2)
   puVar11[0x13] = uVar8;
   uVar1 = dispatch_rtos_call_with_conditional_args(uVar1,uVar2 & 0xff,uVar3,iVar9,puVar11[3],puVar11[7],puVar11[0xb],
                        puVar11_h[7],puVar11[0x13]);
-  write_word_to_dynamic_array(param_2,0,(short)uVar1);
+  exif_tag_entry_set_u16(param_2,0,(short)uVar1);
   return;
 }

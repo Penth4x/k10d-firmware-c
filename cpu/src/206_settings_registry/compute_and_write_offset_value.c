@@ -33,6 +33,6 @@ void compute_and_write_offset_value(int param_1,int param_2)
   cVar5 = (((vtbl_entry*)(iVar6))[2].fn)
                     ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj,4);
   sVar3 = lookup_two_byte_table_entry_1045a89c(uVar1,uVar2,cVar4 + cVar5);
-  write_word_to_dynamic_array(param_2,0,sVar3 + 0x32);
+  exif_tag_entry_set_u16(param_2,0,sVar3 + 0x32);
   return;
 }

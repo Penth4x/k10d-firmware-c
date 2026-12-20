@@ -17,6 +17,6 @@
 void call_helper_with_param2_and_offset_0x30(int param_1,void *param_2)
 
 {
-  write_to_dynamic_array((int)param_2,0,**(uint32_t **)(param_1 + 0x30));
+  exif_tag_entry_set_u32((int)param_2,0,**(uint32_t **)(param_1 + 0x30));
   return;
 }

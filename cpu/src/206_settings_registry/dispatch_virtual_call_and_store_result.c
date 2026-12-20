@@ -36,6 +36,6 @@ void dispatch_virtual_call_and_store_result(int param_1,int param_2)
                       ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar4))[2].adj,0x17);
     uVar2 = lookup_exposure_compensation_table(uVar3,uVar2,uVar1);
   }
-  write_to_dynamic_array(param_2,0,uVar2);
+  exif_tag_entry_set_u32(param_2,0,uVar2);
   return;
 }

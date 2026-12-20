@@ -19,7 +19,7 @@ bool call_helper_if_param2_nonzero_104d06ba(int param_1, int param_2, uint32_t p
 
 {
   if (param_2 != 0) {
-    write_to_dynamic_array(param_2,0,*(uint32_t *)(*(int *)(*(int *)(param_1 + 4) + 0x18) + 0x18));
+    exif_tag_entry_set_u32(param_2,0,*(uint32_t *)(*(int *)(*(int *)(param_1 + 4) + 0x18) + 0x18));
   }
   return param_2 != 0;
 }

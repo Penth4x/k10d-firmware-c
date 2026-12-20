@@ -24,9 +24,9 @@ bool check_type_and_copy_two_values_1051e0ac(uint32_t param_1,int param_2,void *
   
   bVar2 = *(short *)((int)param_3 + 2) == 5;
   if (bVar2) {
-    uVar1 = read_table_entry_by_index(param_3,0);
+    uVar1 = exif_tag_entry_get_u32(param_3,0);
     *(uint32_t *)(param_2 + 0x34) = uVar1;
-    uVar1 = read_table_entry_by_index(param_3,1);
+    uVar1 = exif_tag_entry_get_u32(param_3,1);
     *(uint32_t *)(param_2 + 0x38) = uVar1;
   }
   return bVar2;

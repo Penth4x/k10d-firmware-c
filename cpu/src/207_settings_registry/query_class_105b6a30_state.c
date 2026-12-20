@@ -19,11 +19,11 @@ uint query_class_105b6a30_state(uint32_t param_1,int param_2)
 
 {
   uint uVar1;
-  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
+  uint32_t uVar2;   /* holds exif_tag_entry_new\'s pointer */
   
   uVar1 = 0;
   if (param_2 == 0x62) {
-    uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,0x62,3,1,0);
+    uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,0x62,3,1,0);
     uVar1 = (uint)uVar2;
   }
   return uVar1;

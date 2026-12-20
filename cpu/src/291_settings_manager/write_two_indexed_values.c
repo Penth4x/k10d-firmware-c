@@ -25,8 +25,8 @@ void write_two_indexed_values(int param_1,int param_2)
   uint8_t uVar4;
   int iVar5;
   
-  cVar2 = read_byte_from_struct_offset_104a8c54(param_2,0x10);
-  cVar3 = read_byte_from_struct_offset_104a8c54(param_2,0x11);
+  cVar2 = exif_tag_entry_get_u8(param_2,0x10);
+  cVar3 = exif_tag_entry_get_u8(param_2,0x11);
   iVar1 = map_mode_index_to_value(param_1);
   if (0 < iVar1) {
     iVar5 = *(int *)(param_1 + 0x14);

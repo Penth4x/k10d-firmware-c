@@ -16,7 +16,7 @@
 void enable_two_channels_1051a7dc(uint32_t param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,1);
-  write_to_dynamic_array(param_2,1,1);
+  exif_tag_entry_set_u32(param_2,0,1);
+  exif_tag_entry_set_u32(param_2,1,1);
   return;
 }

@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_word_to_dynamic_array(int param_1,int param_2,uint16_t param_3)
+void exif_tag_entry_set_u16(int param_1,int param_2,uint16_t param_3)
 
 {
   int iVar1;

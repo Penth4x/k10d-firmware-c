@@ -16,6 +16,6 @@
 void write_four_bytes_to_fixed_address(uint32_t param_1,int param_2)
 
 {
-  copy_bytes_to_struct_field(param_2,(void *)0x105d6480/*ROM*/,4);
+  exif_tag_entry_set_bytes(param_2,(void *)0x105d6480/*ROM*/,4);
   return;
 }

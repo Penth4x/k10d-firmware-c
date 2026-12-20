@@ -58,14 +58,14 @@ void query_and_report_object_state_104a59c2(int param_1,int param_2)
   default:
     break;
   }
-  write_byte_to_struct_offset_104a8be2(param_2,0,uVar2);
+  exif_tag_entry_set_u8(param_2,0,uVar2);
   iVar3 = **(int **)(param_1 + 0x18);
   uVar2 = (((vtbl_entry*)(iVar3))[2].fn)
                     ((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
-  write_byte_to_struct_offset_104a8be2(param_2,1,uVar2);
+  exif_tag_entry_set_u8(param_2,1,uVar2);
   iVar3 = **(int **)(param_1 + 0x18);
   uVar1 = (((vtbl_entry*)(iVar3))[2].fn)((int)*(int **)(param_1 + 0x18) + (int)((vtbl_entry*)(iVar3))[2].adj,8);
-  write_byte_to_struct_offset_104a8be2(param_2,2,(uint8_t)((int)uVar1 >> 8));   /* stock asr #8 */
-  write_byte_to_struct_offset_104a8be2(param_2,3,0);
+  exif_tag_entry_set_u8(param_2,2,(uint8_t)((int)uVar1 >> 8));   /* stock asr #8 */
+  exif_tag_entry_set_u8(param_2,3,0);
   return;
 }

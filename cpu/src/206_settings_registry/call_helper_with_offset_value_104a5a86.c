@@ -17,6 +17,6 @@
 void call_helper_with_offset_value_104a5a86(int param_1,int param_2)
 
 {
-  write_word_to_dynamic_array(param_2,0,(short)*(uint32_t *)(*(int *)(param_1 + 0x60) + 0x2048) + 0x32);
+  exif_tag_entry_set_u16(param_2,0,(short)*(uint32_t *)(*(int *)(param_1 + 0x60) + 0x2048) + 0x32);
   return;
 }

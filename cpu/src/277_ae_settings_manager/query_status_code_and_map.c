@@ -25,7 +25,7 @@ uint32_t query_status_code_and_map(uint32_t param_1,int param_2,int param_3)
   
   uVar1 = 0;
   if (*(short *)(param_3 + 2) == 3) {
-    uVar2 = read_u16_from_struct_array(param_3,0);
+    uVar2 = exif_tag_entry_get_u16(param_3,0);
     uVar1 = 0xffffffff;
     if (uVar2 == 7) {
       uVar1 = 1;

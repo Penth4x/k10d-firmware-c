@@ -18,7 +18,7 @@
 void call_helper_with_shifted_mask(int param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,(1 << ((byte)*(uint16_t *)(*(int *)(param_1 + 0x5c) + 0x24) & 0xf)) + -1)
+  exif_tag_entry_set_u32(param_2,0,(1 << ((byte)*(uint16_t *)(*(int *)(param_1 + 0x5c) + 0x24) & 0xf)) + -1)
   ;
   return;
 }

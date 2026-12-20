@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void allocate_and_init_buffer_104a906e(void *param_1,void *param_2)
+void exif_tag_entry_alloc_ext_buf(void *param_1,void *param_2)
 
 {
   void *pvVar1;

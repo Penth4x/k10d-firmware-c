@@ -17,6 +17,6 @@
 void call_helper_with_param_and_zeros_104a47c8(uint32_t param_1,int param_2)
 
 {
-  write_word_to_dynamic_array(param_2,0,0);
+  exif_tag_entry_set_u16(param_2,0,0);
   return;
 }

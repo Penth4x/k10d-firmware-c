@@ -18,7 +18,7 @@ bool call_helper_if_param_nonzero_104d04a6(uint32_t param_1, int param_2, uint32
 
 {
   if (param_2 != 0) {
-    write_word_to_dynamic_array(param_2,0,1);
+    exif_tag_entry_set_u16(param_2,0,1);
   }
   return param_2 != 0;
 }

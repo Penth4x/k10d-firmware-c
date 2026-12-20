@@ -326,7 +326,7 @@ void exif_ifd_table_layout_offsets(ExifIfdTable *self)
   if (piVar3 != self->entries.end) {
     do {
       iVar4 = (int)(uintptr_t)*piVar3;
-      iVar2 = compute_weighted_value(iVar4);
+      iVar2 = exif_tag_entry_get_byte_size(iVar4);
       iVar2 = exif_ifd_table_ext_data_size(self,iVar2);
       if (iVar2 != 0) {
         *(int *)(iVar4 + 8) = iVar1;
@@ -444,7 +444,7 @@ int exif_ifd_table_get_ext_data_bytes(ExifIfdTable *self)
   iVar3 = 0;
   if (piVar2 != self->entries.end) {
     do {
-      iVar1 = compute_weighted_value((int)(uintptr_t)*piVar2);
+      iVar1 = exif_tag_entry_get_byte_size((int)(uintptr_t)*piVar2);
       iVar1 = exif_ifd_table_ext_data_size(self,iVar1);
       iVar3 = iVar1 + iVar3;
       piVar2 = piVar2 + 1;

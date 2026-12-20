@@ -19,6 +19,6 @@ void check_flag_and_set_bit(int param_1,int param_2)
   char cVar1;
   
   cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xa7);
-  write_word_to_dynamic_array(param_2,0,(ushort)(cVar1 == '\x01'));
+  exif_tag_entry_set_u16(param_2,0,(ushort)(cVar1 == '\x01'));
   return;
 }

@@ -14,7 +14,7 @@ uint32_t alloc_and_zero_array_field(int param_1,int *param_2,int param_3)
   uint32_t uVar3;
   
   uVar3 = 0;
-  iVar2 = dispatch_three_virtual_writes(param_1,param_2,param_3);
+  iVar2 = exif_tag_entry_read(param_1,param_2,param_3);
   if ((iVar2 != 0) && (*(int *)(param_1 + 4) != 0)) {
     iVar2 = heap_alloc_2(*(int *)(param_1 + 4) << 2);
     *(int *)(param_1 + 0x14) = iVar2;

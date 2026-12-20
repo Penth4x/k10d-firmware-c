@@ -30,6 +30,6 @@ void copy_four_words_from_struct(int param_1,int param_2)
   write_two_byte_value_104a7246(param_1,frame_.auStack_e,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x14),1);
   write_two_byte_value_104a7246(param_1,frame_.auStack_c,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x16),1);
   write_two_byte_value_104a7246(param_1,frame_.auStack_a,*(uint16_t *)(*(int *)(param_1 + 0x60) + 0x18),1);
-  copy_bytes_to_struct_field(param_2,frame_.auStack_10,8);
+  exif_tag_entry_set_bytes(param_2,frame_.auStack_10,8);
   return;
 }

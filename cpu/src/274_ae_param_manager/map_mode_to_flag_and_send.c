@@ -20,6 +20,6 @@ void map_mode_to_flag_and_send(uint32_t param_1,int param_2,int param_3)
   else if (iVar2 == 1) {
     uVar1 = 7;
   }
-  write_word_to_dynamic_array(param_2,0,uVar1);
+  exif_tag_entry_set_u16(param_2,0,uVar1);
   return;
 }

@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool check_product_exceeds_threshold(void *param_1)
+bool exif_tag_entry_is_external(void *param_1)
 
 {
   int iVar1;

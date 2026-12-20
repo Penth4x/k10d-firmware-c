@@ -43,6 +43,6 @@ void format_and_send_message_1051c894(int param_1,int param_2)
     exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar2),frame_.auStack_10,frame_.acStack_24);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   }
-  copy_bytes_to_struct_field(param_2,frame_.acStack_24,0x14);
+  exif_tag_entry_set_bytes(param_2,frame_.acStack_24,0x14);
   return;
 }

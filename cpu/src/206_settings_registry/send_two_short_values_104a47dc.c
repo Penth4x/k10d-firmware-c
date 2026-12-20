@@ -19,7 +19,7 @@
 void send_two_short_values_104a47dc(int param_1,int param_2)
 
 {
-  write_word_to_dynamic_array(param_2,0,(short)**(uint32_t **)(param_1 + 8));
-  write_word_to_dynamic_array(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 8) + 4));
+  exif_tag_entry_set_u16(param_2,0,(short)**(uint32_t **)(param_1 + 8));
+  exif_tag_entry_set_u16(param_2,1,(short)*(uint32_t *)(*(int *)(param_1 + 8) + 4));
   return;
 }

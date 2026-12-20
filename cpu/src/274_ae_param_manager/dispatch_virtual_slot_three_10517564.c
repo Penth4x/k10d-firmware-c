@@ -33,7 +33,7 @@ void dispatch_virtual_slot_three_10517564(cls_105d6524 *param_1,uint32_t param_2
                       );
     if (iVar1 == 0) {
       *puVar2 = param_5;
-      construct_object_with_vtable((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);
+      exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);
     }
     else {
       *puVar2 = param_5;

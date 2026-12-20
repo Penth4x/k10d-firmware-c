@@ -23,11 +23,11 @@ void write_three_bytes_to_object(int param_1,int param_2)
   void *pvVar2;
   
   pvVar2 = (void *)(*(int *)(param_1 + 0x14) + 0x4a8);
-  bVar1 = read_byte_from_struct_offset_104a8c54(param_2,0);
+  bVar1 = exif_tag_entry_get_u8(param_2,0);
   store_capped_byte_at_offset(pvVar2,(uint)bVar1);
-  bVar1 = read_byte_from_struct_offset_104a8c54(param_2,1);
+  bVar1 = exif_tag_entry_get_u8(param_2,1);
   store_clamped_byte_at_offset_6(pvVar2,(uint)bVar1);
-  bVar1 = read_byte_from_struct_offset_104a8c54(param_2,2);
+  bVar1 = exif_tag_entry_get_u8(param_2,2);
   store_clamped_byte_at_offset_7(pvVar2,(uint)bVar1);
   return;
 }

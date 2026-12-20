@@ -17,7 +17,7 @@
 void call_helper_twice_with_indices_1051a804(uint32_t param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,1);
-  write_to_dynamic_array(param_2,1,1);
+  exif_tag_entry_set_u32(param_2,0,1);
+  exif_tag_entry_set_u32(param_2,1,1);
   return;
 }

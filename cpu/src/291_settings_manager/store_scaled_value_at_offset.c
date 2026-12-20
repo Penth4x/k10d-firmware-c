@@ -22,7 +22,7 @@ void store_scaled_value_at_offset(int param_1,void *param_2)
   int iVar2;
   
   iVar2 = *(int *)(param_1 + 0x14);
-  uVar1 = read_table_entry_by_index(param_2,0);
+  uVar1 = exif_tag_entry_get_u32(param_2,0);
   *(uint *)(iVar2 + 0x508) = uVar1 / 100;
   return;
 }

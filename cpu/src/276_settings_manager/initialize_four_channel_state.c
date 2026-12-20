@@ -17,10 +17,10 @@ void initialize_four_channel_state(uint32_t param_1,void *param_2,int param_3)
 
 {
   if (param_3 == 0) {
-    write_byte_to_struct_offset_104a8be2((int)param_2,0,0);
-    write_byte_to_struct_offset_104a8be2((int)param_2,1,1);
-    write_byte_to_struct_offset_104a8be2((int)param_2,2,1);
-    write_byte_to_struct_offset_104a8be2((int)param_2,3,2);
+    exif_tag_entry_set_u8((int)param_2,0,0);
+    exif_tag_entry_set_u8((int)param_2,1,1);
+    exif_tag_entry_set_u8((int)param_2,2,1);
+    exif_tag_entry_set_u8((int)param_2,3,2);
   }
   return;
 }

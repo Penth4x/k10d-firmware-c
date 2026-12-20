@@ -15,7 +15,7 @@ void copy_bytes_from_buffer_10532c4e(int param_1,uint32_t param_2)
   
   iVar3 = *(int *)(*(int *)(param_1 + 0x14) + 0x4e8);
   if (iVar3 != 0) {
-    iVar2 = FUN_104a8c94((int)(param_2));
+    iVar2 = exif_tag_entry_get_data_ptr((int)(param_2));
     iVar1 = *(int *)(*(int *)(param_1 + 0x14) + 0x4ec);
     while (iVar1 != 0) {
       iVar1 = iVar1 + -1;

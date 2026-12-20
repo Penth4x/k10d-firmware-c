@@ -43,6 +43,6 @@ LAB_104a5c62:
     bVar4 = settings_getter(*(int *)(param_1 + 0x44),iVar3);
     uVar1 = FUN_104a7076((uint32_t)(param_1), (short)(*(uint16_t *)((uint)bVar4 * 2 + 0x105b64a0/*ROM*/)));
   }
-  write_word_to_dynamic_array(param_2,0,uVar1);
+  exif_tag_entry_set_u16(param_2,0,uVar1);
   return;
 }

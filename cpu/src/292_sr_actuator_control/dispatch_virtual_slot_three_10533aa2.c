@@ -37,7 +37,7 @@ uint dispatch_virtual_slot_three_10533aa2(cls_1061e3d0 *param_1,int param_2,uint
       iVar1 = check_event_id_allowed(param_1,param_2);
       if (iVar1 != 0) {
         *puVar4 = param_5;
-        uVar3 = (uint)construct_object_with_vtable((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar4);
+        uVar3 = (uint)exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar4);
       }
     }
     else {

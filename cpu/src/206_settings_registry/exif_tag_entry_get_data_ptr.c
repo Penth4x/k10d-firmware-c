@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-int FUN_104a8c94(int param_1)
+int exif_tag_entry_get_data_ptr(int param_1)
 
 {
   int iVar1;

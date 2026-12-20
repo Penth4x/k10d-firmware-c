@@ -14,10 +14,10 @@ bool read_value_by_type_1051e246(uint32_t param_1,int param_2,void *param_3)
   
   uVar1 = 0;
   if (*(short *)((int)param_3 + 2) == 4) {
-    uVar1 = read_table_entry_by_index(param_3,0);
+    uVar1 = exif_tag_entry_get_u32(param_3,0);
   }
   else if (*(short *)((int)param_3 + 2) == 3) {
-    uVar2 = read_u16_from_struct_array((int)param_3,0);
+    uVar2 = exif_tag_entry_get_u16((int)param_3,0);
     uVar1 = (uint)uVar2;
   }
   *(uint *)(param_2 + 4) = uVar1;

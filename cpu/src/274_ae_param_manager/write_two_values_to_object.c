@@ -17,7 +17,7 @@
 void write_two_values_to_object(int param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,**(uint32_t **)(*(int *)(param_1 + 0x6c) + 0x70));
-  write_to_dynamic_array(param_2,1,*(uint32_t *)(*(int *)(*(int *)(param_1 + 0x6c) + 0x70) + 4));
+  exif_tag_entry_set_u32(param_2,0,**(uint32_t **)(*(int *)(param_1 + 0x6c) + 0x70));
+  exif_tag_entry_set_u32(param_2,1,*(uint32_t *)(*(int *)(*(int *)(param_1 + 0x6c) + 0x70) + 4));
   return;
 }

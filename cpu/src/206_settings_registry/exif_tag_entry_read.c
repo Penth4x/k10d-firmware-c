@@ -19,7 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_three_virtual_writes(int param_1,int *param_2,int param_3)
+uint32_t exif_tag_entry_read(int param_1,int *param_2,int param_3)
 
 {
   bool bVar3;
@@ -32,12 +32,12 @@ uint32_t dispatch_three_virtual_writes(int param_1,int *param_2,int param_3)
             ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,param_1 + 2,1,param_3 + 2);
   (((vtbl_entry*)(*param_2))[4].fn)
             ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 4,1,param_3 + 4);
-  bVar3 = check_product_exceeds_threshold((void *)param_1);
+  bVar3 = exif_tag_entry_is_external((void *)param_1);
   if (bVar3) {
     (((vtbl_entry*)(*param_2))[4].fn)
               ((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 8,1,param_3 + 8);
-    iVar1 = compute_weighted_value(param_1);
-    allocate_and_init_buffer_104a906e((void *)param_1,(void *)(iVar1));
+    iVar1 = exif_tag_entry_get_byte_size(param_1);
+    exif_tag_entry_alloc_ext_buf((void *)param_1,(void *)(iVar1));
     iVar1 = *(int *)(param_1 + 8);
     iVar4 = *(int *)(param_1 + 0xc);
   }
@@ -45,6 +45,6 @@ uint32_t dispatch_three_virtual_writes(int param_1,int *param_2,int param_3)
     iVar1 = param_3 + 8;
     iVar4 = param_1 + 8;
   }
-  uVar2 = dispatch_virtual_by_type(param_1,param_2,iVar1,iVar4);
+  uVar2 = exif_tag_entry_read_payload(param_1,param_2,iVar1,iVar4);
   return uVar2;
 }

@@ -16,7 +16,7 @@
 #include "funcs.h"
 
 uint16_t *
-construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+exif_tag_entry_new(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
             uint32_t param_5)
 
 {
@@ -24,17 +24,17 @@ construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3
   int iVar1;
   
   if ((param_1 != (uint16_t *)0x0) ||
-     (param_1 = (uint16_t *)get_pool2_block((void *)0x14), param_1 != (uint16_t *)0x0)) {
+     (param_1 = (uint16_t *)exif_tag_entry_pool_alloc((void *)0x14), param_1 != (uint16_t *)0x0)) {
     *(void **)(param_1 + 8) = &DAT_105b6a30/*ROM*/;
     *param_1 = param_2;
     param_1[1] = param_3;
     *(uint32_t *)(param_1 + 2) = param_4;
     *(uint32_t *)(param_1 + 6) = 0;
     *(uint32_t *)(param_1 + 4) = param_5;
-    bVar2 = check_product_exceeds_threshold(param_1);
+    bVar2 = exif_tag_entry_is_external(param_1);
     if (bVar2) {
-      iVar1 = compute_weighted_value((int)param_1);
-      allocate_and_init_buffer_104a906e((void *)(param_1),(void *)(iVar1));
+      iVar1 = exif_tag_entry_get_byte_size((int)param_1);
+      exif_tag_entry_alloc_ext_buf((void *)(param_1),(void *)(iVar1));
     }
   }
   return param_1;

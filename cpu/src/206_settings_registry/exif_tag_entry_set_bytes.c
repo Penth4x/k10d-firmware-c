@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "exif_ifd_vec_alloc.h"
 
-void copy_bytes_to_struct_field(int param_1,void *param_2,uint32_t param_3)
+void exif_tag_entry_set_bytes(int param_1,void *param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -31,7 +31,7 @@ void copy_bytes_to_struct_field(int param_1,void *param_2,uint32_t param_3)
     } while (iVar2 != 0);
   }
   else {
-    iVar1 = compute_weighted_value(param_1);
+    iVar1 = exif_tag_entry_get_byte_size(param_1);
     iVar1 = exif_ifd_vec_alloc_min(iVar1,param_3);
     while (iVar1 != 0) {
       iVar1 = iVar1 + -1;

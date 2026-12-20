@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_to_dynamic_array(int param_1,int param_2,uint32_t param_3)
+void exif_tag_entry_set_u32(int param_1,int param_2,uint32_t param_3)
 
 {
   int iVar1;

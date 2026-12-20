@@ -21,7 +21,7 @@ bool check_object_type_and_query(uint32_t param_1,int param_2,void *param_3)
   int iVar1;
   
   if (*(short *)((int)param_3 + 2) == 4) {
-    iVar1 = read_table_entry_by_index(param_3,0);
+    iVar1 = exif_tag_entry_get_u32(param_3,0);
   }
   else {
     iVar1 = 0;

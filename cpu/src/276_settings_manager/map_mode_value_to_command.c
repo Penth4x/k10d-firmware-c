@@ -23,6 +23,6 @@ void map_mode_value_to_command(uint32_t param_1,void *param_2,int param_3)
   else if (iVar1 == 0) {
     uVar2 = 2;
   }
-  write_word_to_dynamic_array((int)param_2,0,uVar2);
+  exif_tag_entry_set_u16((int)param_2,0,uVar2);
   return;
 }

@@ -27,9 +27,9 @@ void compute_and_store_checksum(int param_1,int param_2)
   uVar1 = uVar1 ^ ((uint)_cfg_10.bStack_10 << 0x18 | (uint)_cfg_10.bStack_f << 0x10 | (uint)_cfg_10.bStack_e << 8 |
                   (uint)_cfg_10.bStack_d) ^ 0xffffffff ^
           ((uint)_cfg_10.bStack_c << 0x18 | (uint)_cfg_10.bStack_b << 0x10 | (uint)_cfg_10.bStack_a << 8 | (uint)_cfg_10.bStack_9);
-  write_byte_to_struct_offset_104a8be2(param_2,0,(char)(uVar1 >> 0x18));
-  write_byte_to_struct_offset_104a8be2(param_2,1,(char)(uVar1 >> 0x10));
-  write_byte_to_struct_offset_104a8be2(param_2,2,(char)(uVar1 >> 8));
-  write_byte_to_struct_offset_104a8be2(param_2,3,(char)uVar1);
+  exif_tag_entry_set_u8(param_2,0,(char)(uVar1 >> 0x18));
+  exif_tag_entry_set_u8(param_2,1,(char)(uVar1 >> 0x10));
+  exif_tag_entry_set_u8(param_2,2,(char)(uVar1 >> 8));
+  exif_tag_entry_set_u8(param_2,3,(char)uVar1);
   return;
 }

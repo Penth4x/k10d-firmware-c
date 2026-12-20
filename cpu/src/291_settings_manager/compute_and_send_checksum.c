@@ -36,10 +36,10 @@ void compute_and_send_checksum(int param_1,int param_2)
   bVar6 = read_byte_at_offset_5(pvVar13);
   bVar7 = read_byte_at_offset_six(pvVar13);
   bVar8 = read_byte_at_offset_seven(pvVar13);
-  bVar9 = read_byte_from_struct_offset_104a8c54(param_2,0);
-  bVar10 = read_byte_from_struct_offset_104a8c54(param_2,1);
-  bVar11 = read_byte_from_struct_offset_104a8c54(param_2,2);
-  bVar12 = read_byte_from_struct_offset_104a8c54(param_2,3);
+  bVar9 = exif_tag_entry_get_u8(param_2,0);
+  bVar10 = exif_tag_entry_get_u8(param_2,1);
+  bVar11 = exif_tag_entry_get_u8(param_2,2);
+  bVar12 = exif_tag_entry_get_u8(param_2,3);
   uVar2 = ((uint)bVar9 << 0x18 | (uint)bVar10 << 0x10 | (uint)bVar11 << 8 | (uint)bVar12) ^
           ((uint)bVar6 << 0x18 | (uint)bVar7 << 0x10 | (uint)bVar8 << 8) ^ 0xffffffff ^
           ((iVar1 >> 8) << 0x18 | (uVar2 & 0xff) << 0x10 | (uint)bVar4 << 8 | (uint)bVar5);

@@ -61,7 +61,7 @@ void exif_ifd_tag_factory_create_tag_raw(ExifIfdTagFactory *self,uint32_t param_
                       );
     if (iVar1 == 0) {
       *puVar2 = param_5;
-      construct_object_with_vtable((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);
+      exif_tag_entry_new((uint16_t *)0x0,(short)param_2,(short)param_3,param_4,*puVar2);
     }
     else {
       *puVar2 = param_5;
@@ -207,15 +207,15 @@ uint exif_ifd_tag_factory_create_interop_tag(ExifIfdTagFactory *self,int param_2
 
 {
   uint uVar1;
-  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
+  uint32_t uVar2;   /* holds exif_tag_entry_new\'s pointer */
   
   uVar1 = 0;
   if (param_2 == 1) {
-    uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,1,2,4,0);
+    uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,1,2,4,0);
     uVar1 = (uint)uVar2;
   }
   else if (param_2 == 2) {
-    uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,2,7,4,0);
+    uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,2,7,4,0);
     uVar1 = (uint)uVar2;
   }
   return uVar1;
@@ -237,7 +237,7 @@ uint exif_ifd_tag_factory_create_interop_tag(ExifIfdTagFactory *self,int param_2
 uint exif_ifd_tag_factory_create_tag_8xxx(ExifIfdTagFactory *self,int param_2)
 
 {
-  uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
+  uint32_t uVar1;   /* holds exif_tag_entry_new\'s pointer */
   uint16_t uVar2;
   uint16_t uVar3;
   uint32_t uVar4;
@@ -280,7 +280,7 @@ uint exif_ifd_tag_factory_create_tag_8xxx(ExifIfdTagFactory *self,int param_2)
   }
   uVar4 = 1;
 LAB_104a7f0e:
-  uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar2,uVar3,uVar4,0);
+  uVar1 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar2,uVar3,uVar4,0);
   return (uint)uVar1;
 }
 
@@ -303,7 +303,7 @@ uint exif_ifd_tag_factory_create_tag_9xxx(ExifIfdTagFactory *self,int param_2)
 
 {
   int iVar1;
-  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
+  uint32_t uVar2;   /* holds exif_tag_entry_new\'s pointer */
   uint16_t uVar3;
   uint16_t uVar4;
   uint32_t uVar5;
@@ -433,7 +433,7 @@ code_r0x104a81cc:
 code_r0x104a8102:
   uVar5 = 1;
 code_r0x104a81d0:
-  uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }
 
@@ -456,7 +456,7 @@ uint exif_ifd_tag_factory_create_tag_axxx(ExifIfdTagFactory *self,int param_2)
 
 {
   int iVar1;
-  uint32_t uVar2;   /* holds construct_object_with_vtable\'s pointer */
+  uint32_t uVar2;   /* holds exif_tag_entry_new\'s pointer */
   uint16_t uVar3;
   uint16_t uVar4;
   uint32_t uVar5;
@@ -639,7 +639,7 @@ code_r0x104a860a:
 code_r0x104a8460:
   uVar5 = 1;
 code_r0x104a8614:
-  uVar2 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
+  uVar2 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar3,uVar4,uVar5,0);
   return (uint)uVar2;
 }
 

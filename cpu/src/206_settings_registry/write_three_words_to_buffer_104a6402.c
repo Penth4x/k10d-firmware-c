@@ -30,14 +30,14 @@ void write_three_words_to_buffer_104a6402(int param_1,int param_2)
   uStack_c = 2;
   iVar1 = 0;
   do {
-    write_byte_to_struct_offset_104a8be2(param_2,iVar3 * 2,(char)((ushort)*(uint16_t *)(iVar4 + iVar1) >> 8));
-    write_byte_to_struct_offset_104a8be2(param_2,iVar3 * 2 + 1,(char)*(uint16_t *)(iVar4 + iVar1));
+    exif_tag_entry_set_u8(param_2,iVar3 * 2,(char)((ushort)*(uint16_t *)(iVar4 + iVar1) >> 8));
+    exif_tag_entry_set_u8(param_2,iVar3 * 2 + 1,(char)*(uint16_t *)(iVar4 + iVar1));
     iVar2 = (iVar3 + 1) * 2;
-    write_byte_to_struct_offset_104a8be2(param_2,iVar2,(char)((ushort)*(uint16_t *)(iVar4 + iVar1 + 2) >> 8));
-    write_byte_to_struct_offset_104a8be2(param_2,iVar2 + 1,(char)*(uint16_t *)(iVar4 + iVar1 + 2));
+    exif_tag_entry_set_u8(param_2,iVar2,(char)((ushort)*(uint16_t *)(iVar4 + iVar1 + 2) >> 8));
+    exif_tag_entry_set_u8(param_2,iVar2 + 1,(char)*(uint16_t *)(iVar4 + iVar1 + 2));
     iVar2 = (iVar3 + 2) * 2;
-    write_byte_to_struct_offset_104a8be2(param_2,iVar2,(char)((ushort)*(uint16_t *)(iVar4 + iVar1 + 4) >> 8));
-    write_byte_to_struct_offset_104a8be2(param_2,iVar2 + 1,(char)*(uint16_t *)(iVar4 + iVar1 + 4));
+    exif_tag_entry_set_u8(param_2,iVar2,(char)((ushort)*(uint16_t *)(iVar4 + iVar1 + 4) >> 8));
+    exif_tag_entry_set_u8(param_2,iVar2 + 1,(char)*(uint16_t *)(iVar4 + iVar1 + 4));
     iVar3 = iVar3 + 3;
     uStack_c = uStack_c + -1;
     iVar1 = iVar1 + 6;

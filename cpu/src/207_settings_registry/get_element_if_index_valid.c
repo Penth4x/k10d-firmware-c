@@ -20,7 +20,7 @@ uint32_t get_element_if_index_valid(void *param_1,uint param_2)
   uint32_t uVar1;
   
   if (param_2 < *(uint *)((int)param_1 + 4)) {
-    uVar1 = read_table_entry_by_index(param_1,param_2);
+    uVar1 = exif_tag_entry_get_u32(param_1,param_2);
   }
   else {
     uVar1 = 0;

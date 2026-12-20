@@ -6439,11 +6439,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_and_free_payload
+	.DATA.L	_exif_tag_entry_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_three_virtual_writes
+	.DATA.L	_exif_tag_entry_read
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_three_virtual_calls_104a8d94
+	.DATA.L	_exif_tag_entry_write
 	.SECTION	VT_105b6a50, CONST, LOCATE=0x105b6a50
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6495,7 +6495,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_alloc_and_zero_array_field
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_three_virtual_calls_104a8d94
+	.DATA.L	_exif_tag_entry_write
 	.SECTION	VT_105b6d94, CONST, LOCATE=0x105b6d94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

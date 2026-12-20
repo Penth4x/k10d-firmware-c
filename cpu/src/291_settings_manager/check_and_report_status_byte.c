@@ -19,9 +19,9 @@ void check_and_report_status_byte(int param_1,int param_2)
 {
   ushort uVar1;
   
-  uVar1 = read_u16_from_struct_array(param_2,0);
+  uVar1 = exif_tag_entry_get_u16(param_2,0);
   if (uVar1 < 0x48) {
-    uVar1 = read_u16_from_struct_array(param_2,0);
+    uVar1 = exif_tag_entry_get_u16(param_2,0);
     field_setter(*(int *)(param_1 + 0x1c),0xa5,*(uint8_t *)(uVar1 + 0x1061e1e4));
   }
   return;

@@ -34,7 +34,7 @@ void write_array_from_table(int param_1,void *param_2)
   if ((*(uint *)((int)param_2 + 4) & 0x7fffffff) != 0) {
     iVar3 = 0;
     do {
-      write_to_dynamic_array((int)param_2,uVar2,*(uint32_t *)(iVar4 + iVar3));
+      exif_tag_entry_set_u32((int)param_2,uVar2,*(uint32_t *)(iVar4 + iVar3));
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 4;
     } while (uVar2 < (uint)(*(int *)((int)param_2 + 4) << 1));

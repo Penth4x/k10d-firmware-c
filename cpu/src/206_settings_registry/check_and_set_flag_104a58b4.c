@@ -19,6 +19,6 @@ void check_and_set_flag_104a58b4(int param_1,int param_2)
   char cVar1;
   
   cVar1 = settings_getter(*(int *)(param_1 + 0x44),0xc2);
-  write_word_to_dynamic_array(param_2,0,(ushort)(cVar1 != '\0'));
+  exif_tag_entry_set_u16(param_2,0,(ushort)(cVar1 != '\0'));
   return;
 }

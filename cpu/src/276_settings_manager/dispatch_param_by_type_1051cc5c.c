@@ -17,10 +17,10 @@ void dispatch_param_by_type_1051cc5c(uint32_t param_1,void *param_2,int param_3)
 
 {
   if (*(short *)((int)param_2 + 2) == 4) {
-    write_to_dynamic_array((int)param_2,0,*(uint32_t *)(param_3 + 0x30));
+    exif_tag_entry_set_u32((int)param_2,0,*(uint32_t *)(param_3 + 0x30));
   }
   else if (*(short *)((int)param_2 + 2) == 3) {
-    write_word_to_dynamic_array((int)param_2,0,(short)*(uint32_t *)(param_3 + 0x30));
+    exif_tag_entry_set_u16((int)param_2,0,(short)*(uint32_t *)(param_3 + 0x30));
   }
   return;
 }

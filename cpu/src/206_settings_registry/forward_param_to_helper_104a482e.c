@@ -15,6 +15,6 @@
 void forward_param_to_helper_104a482e(int param_1,int param_2)
 
 {
-  write_to_dynamic_array(param_2,0,*(uint32_t *)(*(int *)(param_1 + 8) + 0x30));
+  exif_tag_entry_set_u32(param_2,0,*(uint32_t *)(*(int *)(param_1 + 8) + 0x30));
   return;
 }

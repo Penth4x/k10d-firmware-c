@@ -21,7 +21,7 @@ void call_handler_if_present(int param_1,int param_2)
   
   pvVar1 = *(void **)(*(int *)(param_1 + 0x58) + 0x4f8);
   if (pvVar1 != 0) {
-    copy_bytes_to_struct_field(param_2,pvVar1,*(uint32_t *)(*(int *)(param_1 + 0x58) + 0x4fc));
+    exif_tag_entry_set_bytes(param_2,pvVar1,*(uint32_t *)(*(int *)(param_1 + 0x58) + 0x4fc));
   }
   return;
 }

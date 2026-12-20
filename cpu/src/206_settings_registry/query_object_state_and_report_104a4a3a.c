@@ -33,6 +33,6 @@ void query_object_state_and_report_104a4a3a(int param_1,int param_2)
   else if (iVar2 == 2) {
     uVar1 = 0x11;
   }
-  write_word_to_dynamic_array(param_2,0,uVar1);
+  exif_tag_entry_set_u16(param_2,0,uVar1);
   return;
 }

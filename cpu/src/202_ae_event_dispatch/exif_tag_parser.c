@@ -355,14 +355,14 @@ void exif_tag_parser_parse_interop_index(ExifTagParser *self, uint32_t param_2)
   int iVar3;
   int iVar4;
   
-  pvVar2 = (void *)FUN_104a8c94((int)(param_2));
+  pvVar2 = (void *)exif_tag_entry_get_data_ptr((int)(param_2));
   iVar3 = compare_byte_arrays(pvVar2,&DAT_105b5aa4/*ROM*/,4);
   if (iVar3 == 0) {
     iVar3 = (int)(uintptr_t)self->photo_info;
     uVar1 = 1;
   }
   else {
-    pvVar2 = (void *)FUN_104a8c94((int)(param_2));
+    pvVar2 = (void *)exif_tag_entry_get_data_ptr((int)(param_2));
     iVar4 = compare_byte_arrays(pvVar2,&DAT_105b5aa0/*ROM*/,4);
     iVar3 = (int)(uintptr_t)self->photo_info;
     if (iVar4 == 0) {

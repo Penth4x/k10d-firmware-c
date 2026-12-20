@@ -1,4 +1,4 @@
-/* @k10d read_byte_from_struct_offset_104a8c54 @ 0x104a8c54
+/* @k10d write_byte_to_struct_offset_104a8be2 @ 0x104a8be2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_byte_from_struct_offset_104a8c54(int param_1,int param_2)
+void exif_tag_entry_set_u8(int param_1,int param_2,uint8_t param_3)
 
 {
   int iVar1;
@@ -15,5 +15,6 @@ uint8_t read_byte_from_struct_offset_104a8c54(int param_1,int param_2)
   if (iVar1 == 0) {
     iVar1 = param_1 + 8;
   }
-  return *(uint8_t *)(iVar1 + param_2);
+  *(uint8_t *)(iVar1 + param_2) = param_3;
+  return;
 }

@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_three_virtual_calls_104a8d94(int param_1,int *param_2,int param_3)
+uint32_t exif_tag_entry_write(int param_1,int *param_2,int param_3)
 
 {
   int iVar1;
@@ -34,7 +34,7 @@ uint32_t dispatch_three_virtual_calls_104a8d94(int param_1,int *param_2,int para
                         ((int)*(short *)(*param_2 + 0x20) + (int)param_2,param_1 + 4,1,param_3 + 4),
      uVar2 = 0, iVar1 != 0)) {
     if (*(int *)(param_1 + 0xc) == 0) {
-      uVar2 = dispatch_virtual_method_by_type(param_1,param_2,param_3 + 8,param_1 + 8);
+      uVar2 = exif_tag_entry_write_payload(param_1,param_2,param_3 + 8,param_1 + 8);
     }
     else {
       iVar1 = (((vtbl_entry*)(*param_2))[4].fn)
@@ -43,7 +43,7 @@ uint32_t dispatch_three_virtual_calls_104a8d94(int param_1,int *param_2,int para
         uVar2 = 0;
       }
       else {
-        uVar2 = dispatch_virtual_method_by_type(param_1,param_2,*(uint32_t *)(param_1 + 8),
+        uVar2 = exif_tag_entry_write_payload(param_1,param_2,*(uint32_t *)(param_1 + 8),
                              *(uint32_t *)(param_1 + 0xc));
       }
     }

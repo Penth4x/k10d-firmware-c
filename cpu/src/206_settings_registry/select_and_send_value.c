@@ -27,6 +27,6 @@ void select_and_send_value(uint32_t param_1,int param_2)
   else {
     uVar2 = map_status_code_to_enum((uint32_t)param_1);
   }
-  write_word_to_dynamic_array(param_2,0,uVar2);
+  exif_tag_entry_set_u16(param_2,0,uVar2);
   return;
 }

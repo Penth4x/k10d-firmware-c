@@ -20,6 +20,6 @@ void read_byte_from_buffer_and_write_104a5300(int param_1,int param_2)
   byte bVar1;
   
   bVar1 = settings_getter(*(int *)(param_1 + 0x44),0xa6);
-  write_word_to_dynamic_array(param_2,0,(ushort)*(byte *)(bVar1 + 0x105b6458/*ROM*/));
+  exif_tag_entry_set_u16(param_2,0,(ushort)*(byte *)(bVar1 + 0x105b6458/*ROM*/));
   return;
 }

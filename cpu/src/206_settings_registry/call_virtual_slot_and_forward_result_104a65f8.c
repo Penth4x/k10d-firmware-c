@@ -24,6 +24,6 @@ void call_virtual_slot_and_forward_result_104a65f8(int param_1,int param_2)
   iVar2 = **(int **)(param_1 + 0x34);
   pvVar1 = (void *)(((vtbl_entry*)(iVar2))[5].fn)
                              ((int)*(int **)(param_1 + 0x34) + (int)((vtbl_entry*)(iVar2))[5].adj,param_2);
-  copy_bytes_to_struct_field(param_2,pvVar1,0xc);
+  exif_tag_entry_set_bytes(param_2,pvVar1,0xc);
   return;
 }

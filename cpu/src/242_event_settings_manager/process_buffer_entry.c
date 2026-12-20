@@ -27,7 +27,7 @@ uint32_t process_buffer_entry(int param_1,int param_2)
   
   uVar1 = 1;
   if (param_2 != 0) {
-    write_to_dynamic_array(param_2,0,*(uint32_t *)(param_1 + 0xc));
+    exif_tag_entry_set_u32(param_2,0,*(uint32_t *)(param_1 + 0xc));
     pvVar2 = (void *)read_array_element_by_index(param_2,0);
     *(uint32_t *)((int)pvVar2 + 0x28) = *(uint32_t *)(param_1 + 0xc);
     exif_ifd_table_layout_offsets((ExifIfdTable *)(uintptr_t)((int)pvVar2));

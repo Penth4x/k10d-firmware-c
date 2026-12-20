@@ -26,11 +26,11 @@ uint32_t check_uniform_array_values(uint32_t param_1,int param_2,int param_3)
   
   uVar1 = 0;
   if (*(short *)(param_3 + 2) == 3) {
-    sVar2 = read_u16_from_struct_array(param_3,0);
+    sVar2 = exif_tag_entry_get_u16(param_3,0);
     uVar4 = 1;
     if (1 < *(uint *)(param_3 + 4)) {
       do {
-        sVar3 = read_u16_from_struct_array(param_3,uVar4);
+        sVar3 = exif_tag_entry_get_u16(param_3,uVar4);
         if (sVar3 != sVar2) {
           sVar2 = 0;
           break;

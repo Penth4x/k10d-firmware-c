@@ -32,6 +32,6 @@ void compute_and_write_checksum(int param_1,int param_2)
   cVar1 = (((vtbl_entry*)(iVar6))[2].fn)
                     ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar6))[2].adj,4);
   iVar2 = (((((iVar2 + iVar3) - iVar4) - iVar5) - (int)cVar1 & 0xffU) - 0x28) * 0x400;
-  write_word_to_dynamic_array(param_2,0,(short)((int)(((uint)(iVar2 >> 2) >> 0x1d) + iVar2) >> 3));
+  exif_tag_entry_set_u16(param_2,0,(short)((int)(((uint)(iVar2 >> 2) >> 0x1d) + iVar2) >> 3));
   return;
 }

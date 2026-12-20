@@ -25,7 +25,7 @@ void iterate_and_call_with_deref_values_1051a67c(int param_1,int param_2)
   if ((*(uint *)(param_2 + 4) & 0x7fffffff) != 0) {
     iVar2 = 0;
     do {
-      write_to_dynamic_array(param_2,uVar1,*(uint32_t *)(*(int *)(*(int *)(param_1 + 0x6c) + 0x68) + iVar2))
+      exif_tag_entry_set_u32(param_2,uVar1,*(uint32_t *)(*(int *)(*(int *)(param_1 + 0x6c) + 0x68) + iVar2))
       ;
       uVar1 = uVar1 + 1;
       iVar2 = iVar2 + 4;

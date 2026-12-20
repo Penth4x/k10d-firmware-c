@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint16_t read_u16_from_struct_array(int param_1,int param_2)
+uint16_t exif_tag_entry_get_u16(int param_1,int param_2)
 
 {
   int iVar1;

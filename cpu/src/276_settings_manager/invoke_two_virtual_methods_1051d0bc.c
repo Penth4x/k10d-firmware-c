@@ -28,6 +28,6 @@ void invoke_two_virtual_methods_1051d0bc(int param_1,int param_2)
   iVar3 = **(int **)(param_1 + 0x60);
   uVar2 = (((vtbl_entry*)(iVar3))[2].fn)
                     ((int)*(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[2].adj);
-  copy_bytes_to_struct_field(param_2,pvVar1,uVar2);
+  exif_tag_entry_set_bytes(param_2,pvVar1,uVar2);
   return;
 }

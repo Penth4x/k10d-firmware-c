@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_table_entry_by_index(void *param_1,int param_2)
+uint32_t exif_tag_entry_get_u32(void *param_1,int param_2)
 
 {
   uint32_t uVar1;

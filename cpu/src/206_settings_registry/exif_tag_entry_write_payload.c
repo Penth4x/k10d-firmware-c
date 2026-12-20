@@ -19,7 +19,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t dispatch_virtual_method_by_type(int param_1,int *param_2,uint32_t param_3,uint32_t param_4)
+uint32_t exif_tag_entry_write_payload(int param_1,int *param_2,uint32_t param_3,uint32_t param_4)
 
 {
   short sVar1;

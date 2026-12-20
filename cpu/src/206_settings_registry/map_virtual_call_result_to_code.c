@@ -85,6 +85,6 @@ void map_virtual_call_result_to_code(int param_1,int param_2)
     uVar1 = 0xffff;
   }
 LAB_104a4b58:
-  write_word_to_dynamic_array(param_2,0,uVar1);
+  exif_tag_entry_set_u16(param_2,0,uVar1);
   return;
 }

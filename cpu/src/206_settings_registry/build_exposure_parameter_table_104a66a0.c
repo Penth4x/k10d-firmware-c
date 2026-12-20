@@ -54,7 +54,7 @@ void build_exposure_parameter_table_104a66a0(int param_1,int param_2)
     iStack_1c = iStack_1c + 8;
     uStack_20 = uStack_20 + 1 & 0xffff;
   } while (uStack_20 < 0x11);
-  copy_bytes_to_struct_field(param_2,pvVar1,*(uint32_t *)(param_2 + 4));
+  exif_tag_entry_set_bytes(param_2,pvVar1,*(uint32_t *)(param_2 + 4));
   heap_free_2((void *)pvVar1);
   return;
 }

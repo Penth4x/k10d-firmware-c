@@ -64,7 +64,7 @@ uint32_t format_version_string_104d0298(uint32_t param_1, int param_2, uint32_t 
       iVar4 = iVar4 + -1;
     }
     frame_.uStack_d = 0;
-    copy_bytes_to_struct_field(param_2,frame_.acStack_2e + 10,0x18);
+    exif_tag_entry_set_bytes(param_2,frame_.acStack_2e + 10,0x18);
     heap_free_if_flagged(&frame_.uStack_9,2);
     uVar5 = 1;
   }

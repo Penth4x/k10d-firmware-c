@@ -66,6 +66,6 @@ void map_state_to_code_and_write(int param_1,int param_2)
       break;
     }
   }
-  write_word_to_dynamic_array(param_2,0,uVar3);
+  exif_tag_entry_set_u16(param_2,0,uVar3);
   return;
 }

@@ -18,7 +18,7 @@
 uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
 
 {
-  uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
+  uint32_t uVar1;   /* holds exif_tag_entry_new\'s pointer */
   int iVar2;
   uint32_t *puVar3;
   /* stock frame offsets 0x14..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
@@ -57,6 +57,6 @@ uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2)
     puVar3 = (uint32_t *)frame_.auStack_14;
   }
   *puVar3 = 0;
-  uVar1 = (uint32_t)construct_object_with_vtable((uint16_t *)0x0,uVar1,7,iVar2,*puVar3);
+  uVar1 = (uint32_t)exif_tag_entry_new((uint16_t *)0x0,uVar1,7,iVar2,*puVar3);
   return uVar1;
 }

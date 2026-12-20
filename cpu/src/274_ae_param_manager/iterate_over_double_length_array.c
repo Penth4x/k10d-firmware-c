@@ -22,7 +22,7 @@ void iterate_over_double_length_array(uint32_t param_1,int param_2)
   uVar1 = 0;
   if ((*(uint *)(param_2 + 4) & 0x7fffffff) != 0) {
     do {
-      write_to_dynamic_array(param_2,uVar1,1);
+      exif_tag_entry_set_u32(param_2,uVar1,1);
       uVar1 = uVar1 + 1;
     } while (uVar1 < (uint)(*(int *)(param_2 + 4) << 1));
   }

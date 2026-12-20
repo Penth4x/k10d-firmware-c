@@ -209,7 +209,7 @@ int tiff_ifd_walker_walk_sub_ifds(TiffIfdWalker *self, uint16_t *param_2, int *p
                         ((int)((vtbl_entry*)(*param_4))[9].adj + (int)param_4,*param_2,param_3,param_4);
       piVar2 = (int *)(((vtbl_entry*)(*param_4))[7].fn)
                                 ((int)((vtbl_entry*)(*param_4))[7].adj + (int)param_4,*param_2);
-      iVar3 = read_table_entry_by_index(param_2,uVar5);
+      iVar3 = exif_tag_entry_get_u32(param_2,uVar5);
       if (((iVar1 != 0) && (piVar2 != (int *)0xffffffff)) && (iVar3 != 0)) {
         *piVar6 = iVar1;
         pvVar4 = (void *)tiff_ifd_walker_walk_ifd(self, piVar2,iVar3,param_3,(int *)*piVar6);

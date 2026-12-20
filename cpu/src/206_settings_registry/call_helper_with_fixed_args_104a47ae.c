@@ -15,6 +15,6 @@
 void call_helper_with_fixed_args_104a47ae(uint32_t param_1,int param_2)
 
 {
-  copy_bytes_to_struct_field(param_2,&DAT_105b5ac8/*ROM*/,4);
+  exif_tag_entry_set_bytes(param_2,&DAT_105b5ac8/*ROM*/,4);
   return;
 }

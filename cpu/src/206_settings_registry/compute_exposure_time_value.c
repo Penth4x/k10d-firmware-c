@@ -58,6 +58,6 @@ void compute_exposure_time_value(int param_1,int param_2)
       uVar6 = (int)((uint)frame_.auStack_c[0] * 100000) / (int)(uint)frame_.auStack_c[1];
     }
   }
-  write_to_dynamic_array(param_2,0,uVar6);
+  exif_tag_entry_set_u32(param_2,0,uVar6);
   return;
 }

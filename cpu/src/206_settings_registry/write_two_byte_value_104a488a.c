@@ -20,6 +20,6 @@ void write_two_byte_value_104a488a(uint32_t param_1,int param_2)
   uint8_t auStack_c [4];
   
   read_three_byte_status(param_1,auStack_c);
-  copy_bytes_to_struct_field(param_2,auStack_c,4);
+  exif_tag_entry_set_bytes(param_2,auStack_c,4);
   return;
 }
