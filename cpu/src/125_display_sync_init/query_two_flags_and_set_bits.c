@@ -5,7 +5,7 @@
  *   Reads two flags from a handle and sets corresponding bits in a status word.
  * summary:
  *   The function calls check_and_acquire_resource twice with indices 0 and 1 on the value
- *   at param_1+0x5c. It then calls write_object_field_byte on the value at param_1+0x1c,
+ *   at param_1+0x5c. It then calls cpucom_status_ctx_set_field on the value at param_1+0x1c,
  *   setting bit 0x11 if the first query is non-zero and bit 0xf if the second query is non-
  *   zero. The specific meaning of the flags and the status word is not determinable from
  *   the provided pseudocode and unnamed callees.
@@ -20,8 +20,8 @@ void query_two_flags_and_set_bits(int param_1)
   int iVar1;
   
   iVar1 = check_and_acquire_resource(*(uint32_t *)(param_1 + 0x5c),0);
-  write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x1c)),0x11,iVar1 != 0);
+  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),0x11,iVar1 != 0);
   iVar1 = check_and_acquire_resource(*(uint32_t *)(param_1 + 0x5c),1);
-  write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x1c)),0xf,iVar1 != 0);
+  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),0xf,iVar1 != 0);
   return;
 }

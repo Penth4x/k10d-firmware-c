@@ -6,7 +6,7 @@
  *   returning status codes.
  * summary:
  *   Reads a flag byte at offset 0x859 of param_3 and calls set_struct_field_at_offset_4 to
- *   reset it. Calls read_virtual_property_field with a pointer from param_1+0x14 to get a
+ *   reset it. Calls cpucom_status_ctx_get_field with a pointer from param_1+0x14 to get a
  *   state value. If the state is 2 or 3, it branches on the flag: if 0, calls
  *   populate_eight_entry_array; if 1, calls extract_three_values_from_object. Both branches
  *   pass the result of add_eight_to_param(param_3) to the handler and write the result back
@@ -27,7 +27,7 @@ uint32_t dispatch_mode_transition_10429c9a(int param_1,uint32_t param_2,int para
   
   cVar1 = *(char *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

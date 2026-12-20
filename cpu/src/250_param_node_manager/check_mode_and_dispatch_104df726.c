@@ -6,7 +6,7 @@
  *   otherwise returns 0x84.
  * summary:
  *   The function reads a 32-bit value from param_1 + 0xc and passes it to
- *   read_virtual_property_field with a second argument of 1. If the result is 2 or 3, it
+ *   cpucom_status_ctx_get_field with a second argument of 1. If the result is 2 or 3, it
  *   invokes invoke_virtual_slot_7_104df79e with the original parameters. If the result is
  *   anything else, it returns the constant 0x84. The specific subsystem is not identifiable
  *   from the available information.
@@ -22,7 +22,7 @@ uint32_t check_mode_and_dispatch_104df726(cls_105bb69c *param_1,uint32_t param_2
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = read_virtual_property_field((void *)param_1->field_0xc,1);
+  iVar2 = cpucom_status_ctx_get_field((void *)param_1->field_0xc,1);
   bVar1 = false;
   if ((iVar2 == 2) || (iVar2 == 3)) {
     bVar1 = true;

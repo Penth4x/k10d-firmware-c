@@ -6,7 +6,7 @@
  *   destination buffer.
  * summary:
  *   Reads a mode selector from param_3+0x859 and validates a status code from
- *   read_virtual_property_field. Depending on the mode (0-7), it initializes a temporary
+ *   cpucom_status_ctx_get_field. Depending on the mode (0-7), it initializes a temporary
  *   buffer object, calls a mode-specific data retrieval function, and copies the resulting
  *   bytes into param_3 via write_word_to_struct_array. Modes 0-3 handle bulk pixel data (48
  *   or 24 bytes), while modes 4-7 handle single-byte or specific status reads.
@@ -49,7 +49,7 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
   } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

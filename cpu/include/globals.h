@@ -7124,11 +7124,11 @@ extern uint8_t uRam105a71ec;  /* B-12 FIX (d329): byte companion-command/data co
 extern uint8_t uRam105a72fe;  /* Bug #19 FIX: byte companion cmd 0x61 at 0x105a72fe, stock uses ldub (was uint32_t -> misaligned ld at 0x105a72fc truncated to 0xff) */
 extern uint8_t uRam105a7814;  /* B-12 FIX (d329): byte companion-command/data const, was uint32_t -> word-read truncated */
 /* B-12 FIX (d329): byte-wide ROM const (the companion POST command, =0x04 at 0x105a7b44; the next byte
- * 0x105a7b45 is bRam105a7b45=0x05, the POST insize). Was declared uint32_t -> execute_cpucom_transaction
+ * 0x105a7b45 is bRam105a7b45=0x05, the POST insize). Was declared uint32_t -> cpucom_fwinfo_channel_send
  * read the big-endian word 0x04050000 and truncated to the LOW byte (0x00) when passing it to
  * cpucom_msg_set_cmd(uint8_t), so the candidate sent companion command 0 (-> Cmd:80 / empty) instead of
  * the 0x04 POST. The original does a byte load (0x04). Declare uint8_t so the C reads the byte. THE MENU
- * LAYER-2 ROOT (the Cmd:04 POST was never produced). Only use: execute_cpucom_transaction. */
+ * LAYER-2 ROOT (the Cmd:04 POST was never produced). Only use: cpucom_fwinfo_channel_send. */
 extern uint8_t uRam105a7b44;
 extern uint32_t uRam105a7f70;
 extern uint8_t uRam105a7f74;

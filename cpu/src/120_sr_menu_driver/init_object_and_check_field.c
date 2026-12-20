@@ -6,7 +6,7 @@
  *   check of offset 0x20.
  * summary:
  *   The function takes a pointer to an object and calls eventflag_clr_flg on the field at
- *   offset 0x38 with argument 4. It then calls execute_cpucom_transaction using the field
+ *   offset 0x38 with argument 4. It then calls cpucom_fwinfo_channel_send using the field
  *   at offset 0x20 and the address at offset 4. If the result is non-zero, it calls
  *   twai_flg_obj on the field at offset 0x38 with arguments 4, 0, and _DAT_105a2af0. The
  *   specific roles of the object fields and the callees are not determinable from the
@@ -24,7 +24,7 @@ void init_object_and_check_field(void *param_1)
   int iVar1;
   
   eventflag_clr_flg((uint32_t *)((int)param_1 + 0x38),4);
-  iVar1 = execute_cpucom_transaction((int *)(*(uint32_t *)((int)param_1 + 0x20)),(char *)((int)param_1 + 4));
+  iVar1 = cpucom_fwinfo_channel_send((int *)(*(uint32_t *)((int)param_1 + 0x20)),(char *)((int)param_1 + 4));
   if (iVar1 != 0) {
     twai_flg_obj((uint32_t *)((int)param_1 + 0x38),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }

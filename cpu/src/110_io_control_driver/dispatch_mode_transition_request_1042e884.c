@@ -32,7 +32,7 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   } frame_;
   cVar1 = *(char *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(param_1[0x1a]),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;
@@ -124,10 +124,10 @@ LAB_1042ead0:
     set_struct_field_at_offset_4(param_3,iVar3);
     break;
   case '\t':
-    iVar3 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(2));
-    iVar7 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xd));
-    iVar8 = read_virtual_property_field((int *)(param_1[0x1a]),(int)(0x15));
-    read_virtual_property_field((int *)(param_1[0x1a]),(int)(0xb));
+    iVar3 = cpucom_status_ctx_get_field((int *)(param_1[0x1a]),(int)(2));
+    iVar7 = cpucom_status_ctx_get_field((int *)(param_1[0x1a]),(int)(0xd));
+    iVar8 = cpucom_status_ctx_get_field((int *)(param_1[0x1a]),(int)(0x15));
+    cpucom_status_ctx_get_field((int *)(param_1[0x1a]),(int)(0xb));
     cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)frame_.auStack_10));
     cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(param_1[0x18]),frame_.auStack_10);
     iVar9 = cpucom_status_at_pkt_get_field((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)frame_.auStack_10), 0);

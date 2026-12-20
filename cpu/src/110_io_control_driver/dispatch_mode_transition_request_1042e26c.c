@@ -6,7 +6,7 @@
  *   handler or return an error code.
  * summary:
  *   The function reads a flag byte from param_3 and queries a state via
- *   read_virtual_property_field. If the state is 2 or 3, it branches based on the flag: 0
+ *   cpucom_status_ctx_get_field. If the state is 2 or 3, it branches based on the flag: 0
  *   triggers a check via read_struct_field_at_index_1046c7ca and a call to
  *   osd_blitter_configure_readout, while 1 updates fields in param_1, calls a virtual
  *   method on an object at param_1+0x10, and invokes twai_flg_obj. Other states or flags
@@ -30,7 +30,7 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
   
   cVar1 = *(char *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x34)),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x34)),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

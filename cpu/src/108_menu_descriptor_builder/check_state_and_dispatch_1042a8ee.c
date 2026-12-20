@@ -6,7 +6,7 @@
  *   error code.
  * summary:
  *   The function reads a byte at offset 0x859 from param_3 and calls
- *   set_struct_field_at_offset_4 with 0. It calls read_virtual_property_field with a value
+ *   set_struct_field_at_offset_4 with 0. It calls cpucom_status_ctx_get_field with a value
  *   from param_1+0x10 and checks if the result is 2 or 3. If true and the flag byte is 0,
  *   it calls add_eight_to_param and build_exposure_parameter_table_1042af90, then updates
  *   param_3 via set_struct_field_at_offset_4. It returns 0 on success, 0x83 if the flag is
@@ -26,7 +26,7 @@ uint32_t check_state_and_dispatch_1042a8ee(cls_1059e728 *param_1,uint32_t param_
   
   cVar1 = *(char *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(param_1->field_0x10),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

@@ -9,8 +9,8 @@
  *   updates it if so. For index 0x19, it extracts a byte and short from param_3, updates
  *   fields at offsets 0x68 and 0x6a, and calls a series of functions (0x104bb1da,
  *   0x104bb1e4, etc.) to configure a subsystem. For index 0, it calls
- *   write_object_field_byte with flags 0x15 and 8 based on bits in param_3. For index 0x18,
- *   it calls write_object_field_byte with flags 0x17, 0xd, 0xc, and 0xb based on bits in
+ *   cpucom_status_ctx_set_field with flags 0x15 and 8 based on bits in param_3. For index 0x18,
+ *   it calls cpucom_status_ctx_set_field with flags 0x17, 0xd, 0xc, and 0xb based on bits in
  *   param_3. The specific subsystems are not identified by the callees.
  * @end */
 #include "frv_intrinsics.h"
@@ -67,14 +67,14 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
       bit_is_clear = (new_val & 2) == 0;
       singleton = cpucom_channel_mgr_get_instance();
     
-      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x15, (uint)(!bit_is_clear));
+      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0x15, (uint)(!bit_is_clear));
       if ((new_val & 4) == 0) {
         singleton = cpucom_channel_mgr_get_instance();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 8, 0);
+        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 8, 0);
       }
       else {
         singleton = cpucom_channel_mgr_get_instance();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 8, 1);
+        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 8, 1);
       }
     }
     if (entry_idx == 0x18) {
@@ -90,22 +90,22 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
         singleton = cpucom_channel_mgr_get_instance();
         sub_flag = 1;
       }
-      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0x17, (uint)sub_flag);
+      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0x17, (uint)sub_flag);
       bit_is_clear = (new_val & 4) == 0;
       singleton = cpucom_channel_mgr_get_instance();
     
-      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xd, (uint)(!bit_is_clear));
+      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xd, (uint)(!bit_is_clear));
       bit_is_clear = (new_val & 8) == 0;
       singleton = cpucom_channel_mgr_get_instance();
     
-      write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xc, (uint)(!bit_is_clear));
+      cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xc, (uint)(!bit_is_clear));
       if ((new_val & 0x10) == 0) {
         singleton = cpucom_channel_mgr_get_instance();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xb, 0);
+        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xb, 0);
       }
       else {
         singleton = cpucom_channel_mgr_get_instance();
-        write_object_field_byte((int *)(*(uint32_t *)(singleton + 8)), 0xb, 1);
+        cpucom_status_ctx_set_field((int *)(*(uint32_t *)(singleton + 8)), 0xb, 1);
       }
     }
   }

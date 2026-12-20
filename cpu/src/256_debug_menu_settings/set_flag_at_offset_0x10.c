@@ -6,8 +6,8 @@
  *   param_1.
  * summary:
  *   The function dereferences param_1 + 0x10 and passes it, along with the constant 0x14
- *   and the non-zero test of param_2, to write_object_field_byte. It acts as a thin setter
- *   for a specific field within a structure. The role of write_object_field_byte is
+ *   and the non-zero test of param_2, to cpucom_status_ctx_set_field. It acts as a thin setter
+ *   for a specific field within a structure. The role of cpucom_status_ctx_set_field is
  *   unknown, so the specific meaning of the field at 0x10 cannot be determined.
  * @end */
 #include "frv_intrinsics.h"
@@ -17,6 +17,6 @@
 void set_flag_at_offset_0x10(int param_1,int param_2)
 
 {
-  write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x10)),0x14,param_2 != 0);
+  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x10)),0x14,param_2 != 0);
   return;
 }

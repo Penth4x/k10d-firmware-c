@@ -7,9 +7,9 @@
  * summary:
  *   The function first checks a condition via set_pointer_and_clear_flag and sets a flag
  *   via eventflag_clr_flg. It then branches on param_2 to call different dispatch functions
- *   (write_byte_to_virtual_object, write_object_field_byte) with specific codes (5, 10, 2,
+ *   (write_byte_to_virtual_object, cpucom_status_ctx_set_field) with specific codes (5, 10, 2,
  *   0xe) and a boolean derived from param_3. If param_4 is non-zero, it calls a resubmit
- *   function (send_data_via_cpucom or cpucom_ctx_resubmit) on the context pointer. Finally,
+ *   function (cpucom_cmd02_channel_send or cpucom_ctx_resubmit) on the context pointer. Finally,
  *   it updates a flag object and calls delete_signal_semaphore before returning the result
  *   of the resubmit operation.
  * @end */
@@ -37,7 +37,7 @@ int dispatch_context_request(int param_1,int param_2,int param_3,int param_4)
 joined_r0x104b7ea4:
     if (param_4 != 0) {
 LAB_104b7ea8:
-      iVar2 = send_data_via_cpucom(*(int **)(param_1 + 0x10),(char *)(param_1 + 4));
+      iVar2 = cpucom_cmd02_channel_send(*(int **)(param_1 + 0x10),(char *)(param_1 + 4));
     }
   }
   else {
@@ -54,7 +54,7 @@ LAB_104b7ea8:
       if (param_4 == 0) goto LAB_104b7f26;
       goto LAB_104b7ea8;
     }
-    write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x20)),(int)(0xe),(uint)(param_3 != 0));
+    cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x20)),(int)(0xe),(uint)(param_3 != 0));
     if (param_4 != 0) {
       iVar2 = cpucom_ctx_resubmit((CpucomStatusCtx *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),(char *)(param_1 + 4));
     }

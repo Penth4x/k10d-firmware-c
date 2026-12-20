@@ -27,7 +27,7 @@ uint32_t dispatch_command_by_type_1042e402(int param_1,uint32_t param_2,int para
   } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

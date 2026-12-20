@@ -6,7 +6,7 @@
  *   status codes.
  * summary:
  *   Reads a command type from param_3+0x859 and checks a state via
- *   read_virtual_property_field. If the state is 2 or 3, it switches on the command type
+ *   cpucom_status_ctx_get_field. If the state is 2 or 3, it switches on the command type
  *   (0-0x11) to call one of many handler functions (cpucom_cam_cmd_0x90
  *   through cpucom_cam_cmd_0xa0) with parameters derived from param_1
  *   and param_3. Returns 0 on success, 0x82 on handler failure, 0x83 for unknown command,
@@ -37,7 +37,7 @@ int dispatch_command_by_type_1042b546(cls_1059e7c8 *param_1,uint32_t param_2,int
   } frame_;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(param_1->field_0x10),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

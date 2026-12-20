@@ -131,7 +131,7 @@ uint32_t cpucom_poll_on_irq15(CpucomIrq15Task *self, int irq_num)
 uint32_t cpucom_irq15_on_status_dirty_event(CpucomIrq15Task *self, int event_id, int is_dirty)
 {
   if (event_id == 0x1090001 && is_dirty != 0) {
-    set_object_flag_at_offset_0x60((char *)self->status_ctx, 1);
+    cpucom_status_ctx_set_dirty((char *)self->status_ctx, 1);
   }
   return 0;
 }

@@ -52,28 +52,28 @@ void cpucom_channel_mgr_init_channels(CpucomChannelMgr *self)
   ch = heap_alloc((void *)0x64);
   self->ch_08 = ch;
   if (ch != (void *)0x0) {
-    cls_105a7994_new(ch);
+    cpucom_status_ctx_new(ch);
     cpucom_subch_init(ch);
   }
 
   ch = heap_alloc((void *)0x58);
   self->ch_0c = ch;
   if (ch != (void *)0x0) {
-    cls_105a7818_new(ch);
+    cpucom_cmd03_channel_new(ch);
     cpucom_subch_init(ch);
   }
 
   ch = heap_alloc((void *)0x48);
   self->ch_10 = ch;
   if (ch != (void *)0x0) {
-    cls_105a7b48_new(ch);
+    cpucom_fwinfo_channel_new(ch);
     cpucom_subch_init(ch);
   }
 
   ch = heap_alloc((void *)0x4c);
   self->ch_14 = ch;
   if (ch != (void *)0x0) {
-    cls_105a776c_new(ch);
+    cpucom_cmd02_channel_new(ch);
     cpucom_subch_init(ch);
   }
 

@@ -4,7 +4,7 @@
  * purpose:
  *   Writes a boolean to an object field and conditionally invokes a helper on the object.
  * summary:
- *   The function calls write_object_field_byte with the value at param_1+0x1c, the constant
+ *   The function calls cpucom_status_ctx_set_field with the value at param_1+0x1c, the constant
  *   2, and a boolean derived from param_2. If param_3 is non-zero, it then calls
  *   resubmit_cpucom_context with param_1. The specific roles of the callees and the object
  *   structure are unknown.
@@ -16,7 +16,7 @@
 void set_flag_and_conditional_call(int param_1,int param_2,int param_3)
 
 {
-  write_object_field_byte((int *)(*(uint32_t *)(param_1 + 0x1c)),2,param_2 != 0);
+  cpucom_status_ctx_set_field((int *)(*(uint32_t *)(param_1 + 0x1c)),2,param_2 != 0);
   if (param_3 != 0) {
     resubmit_cpucom_context(param_1);
   }

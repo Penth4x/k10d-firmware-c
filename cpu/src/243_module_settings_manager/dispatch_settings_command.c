@@ -28,7 +28,7 @@ uint32_t dispatch_settings_command(cls_105b9bd0 *param_1,uint32_t param_2,int pa
   puVar11 = (uint32_t *)auStack_64;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar2 = read_virtual_property_field((int *)(param_1->field_0x18),(int)(1));
+  iVar2 = cpucom_status_ctx_get_field((int *)(param_1->field_0x18),(int)(1));
   bVar7 = false;
   if ((iVar2 == 2) || (iVar2 == 3)) {
     bVar7 = true;

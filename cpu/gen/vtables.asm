@@ -4572,7 +4572,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a776c_delete
+	.DATA.L	_cpucom_cmd02_channel_delete
 	.DATA.L	0x00000000
 	.DATA.L	_override_parent_slot2
 	.DATA.L	0x00000000
@@ -4605,9 +4605,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7818_delete
+	.DATA.L	_cpucom_cmd03_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_and_set_field
+	.DATA.L	_cpucom_cmd03_channel_init
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
@@ -4638,9 +4638,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7994_delete
+	.DATA.L	_cpucom_status_ctx_delete
 	.DATA.L	0x00000000
-	.DATA.L	_register_cpucom_command
+	.DATA.L	_cpucom_status_ctx_register_cmd
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
@@ -4712,9 +4712,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7b48_delete
+	.DATA.L	_cpucom_fwinfo_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_populate_virtual_buffer_bytes
+	.DATA.L	_cpucom_fwinfo_channel_init
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000

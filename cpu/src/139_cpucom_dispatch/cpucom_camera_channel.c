@@ -1278,11 +1278,11 @@ int cpucom_cam_cmd_0xbd(CpucomCameraChannel *self)
  * unit: 139_cpucom_dispatch (unit names are model-proposed)
  * purpose:
  *   Calls cpucom_cam_send_cmd with a zeroed local flag and a value from
- *   return_r4_passthrough_10463852.
+ *   cpucom_be16_req_data_ptr.
  * summary:
- *   Initializes a local 4-byte variable to 0. Calls return_r4_passthrough_10463852 to
+ *   Initializes a local 4-byte variable to 0. Calls cpucom_be16_req_data_ptr to
  *   obtain a pointer. Calls cpucom_cam_send_cmd passing param_1, param_1+1,
- *   0x38, the pointer from return_r4_passthrough_10463852, and the zeroed local variable.
+ *   0x38, the pointer from cpucom_be16_req_data_ptr, and the zeroed local variable.
  *   Returns the result of cpucom_cam_send_cmd.
  * @end */
 int cpucom_cam_cmd_0xbe(CpucomCameraChannel *self, uint32_t arg1)
@@ -1293,7 +1293,7 @@ int cpucom_cam_cmd_0xbe(CpucomCameraChannel *self, uint32_t arg1)
   uint8_t local_10 [4];
   
   rx_slot = (int *)local_10;
-  tx_ptr = (void *)return_r4_passthrough_10463852(arg1);
+  tx_ptr = (void *)cpucom_be16_req_data_ptr(arg1);
   *rx_slot = 0;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x38,tx_ptr,*rx_slot);
   return ret;
@@ -1695,9 +1695,9 @@ int cpucom_cam_cmd_0xd0(CpucomCameraChannel *self,int arg1)
  *   Calls an unnamed helper with param_1, a derived pointer, a constant, and two computed
  *   values.
  * summary:
- *   The function calls return_r4_passthrough_10463a38 and add_offset_to_param_10463b5c to
- *   obtain two values. It stores the result of add_offset_to_param_10463b5c in a local
- *   variable and passes it, along with the result of return_r4_passthrough_10463a38,
+ *   The function calls cpucom_d1_packet_tx_ptr and cpucom_d1_packet_rx_ptr to
+ *   obtain two values. It stores the result of cpucom_d1_packet_rx_ptr in a local
+ *   variable and passes it, along with the result of cpucom_d1_packet_tx_ptr,
  *   param_1, param_1+1, and the constant 0x49, to cpucom_cam_send_cmd. The
  *   return value of cpucom_cam_send_cmd is returned directly. The specific roles
  *   of the callees are unknown, so the mechanical behavior is a wrapper around a five-
@@ -1711,8 +1711,8 @@ int cpucom_cam_cmd_0xd1(CpucomCameraChannel *self,void *arg1)
   uint8_t local_18 [4];
   
   rx_slot = (int *)local_18;
-  tx_ptr = (void *)return_r4_passthrough_10463a38((uint32_t)arg1);
-  ret = add_offset_to_param_10463b5c((int)arg1);
+  tx_ptr = (void *)cpucom_d1_packet_tx_ptr((uint32_t)arg1);
+  ret = cpucom_d1_packet_rx_ptr((int)arg1);
   *rx_slot = ret;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x49,tx_ptr,*rx_slot);
   return ret;

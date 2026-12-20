@@ -5,7 +5,7 @@
  *   Validates a mode transition by checking state flags and updates the mode byte at offset
  *   0x50 if conditions are met.
  * summary:
- *   The function first calls read_virtual_property_field multiple times with different
+ *   The function first calls cpucom_status_ctx_get_field multiple times with different
  *   arguments (2, 0x14, 0) to check the value at param_1+0x1c, aborting if specific
  *   conditions are not met. It then compares the current value at param_1+0x50 with param_2
  *   (0x12) to determine if a state change is needed. If a change is required, it calls
@@ -26,11 +26,11 @@ uint32_t update_mode_state_if_valid(int param_1,int param_2)
   uint32_t uVar3;
   bool bVar4;
   
-  iVar1 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(2));
+  iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(2));
   uVar3 = 0;
-  if ((((iVar1 != 1) && (iVar1 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0x14)), iVar1 != 1)) &&
-      (iVar1 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0)), iVar1 != 1)) &&
-     (iVar1 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0)), iVar1 != 4)) {
+  if ((((iVar1 != 1) && (iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0x14)), iVar1 != 1)) &&
+      (iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0)), iVar1 != 1)) &&
+     (iVar1 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x1c)),(int)(0)), iVar1 != 4)) {
     uVar2 = 0;
     if ((*(char *)(param_1 + 0x50) == '\x12') && (param_2 != 0x12)) {
       uVar2 = 0;

@@ -29,7 +29,7 @@ uint32_t get_registered_reply_code(void *param_1,uint32_t param_2)
      * so the recompiled code reposted garbage (0x80) -> the spurious companion command before the POST ->
      * B-6 crash (MENU LAYER-3). The message is NOT a fresh register: it is this context's message field
      * param_1[6] (every companion sender builds it via cpucom_msg_set_cmd(param_1[6],..)). VERIFIED vs stock:
-     * invoke_context_handler r5 = execute_cpucom_transaction's param_1[6]. Pass it explicitly. */
+     * invoke_context_handler r5 = cpucom_fwinfo_channel_send's param_1[6]. Pass it explicitly. */
     uVar1 = invoke_context_handler(*(int *)((int)param_1 + 0x44), (uint8_t *)param_2);   /* stock forwards r5 unchanged */
   }
   return uVar1;

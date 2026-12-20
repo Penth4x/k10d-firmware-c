@@ -6,7 +6,7 @@
  *   a default code.
  * summary:
  *   The function reads a pointer from offset 0xc of the object in param_1 and passes it to
- *   read_virtual_property_field with argument 1. If the returned integer is 2 or 3, it
+ *   cpucom_status_ctx_get_field with argument 1. If the returned integer is 2 or 3, it
  *   calls invoke_virtual_slot_3_1042e726 with the original parameters; otherwise, it
  *   returns the constant 0x84. The specific subsystem is not identifiable from the
  *   available information.
@@ -22,7 +22,7 @@ uint32_t check_mode_and_dispatch_1042e6ae(int param_1,uint32_t param_2,uint32_t 
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0xc)),1);
+  iVar2 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0xc)),1);
   bVar1 = false;
   if ((iVar2 == 2) || (iVar2 == 3)) {
     bVar1 = true;

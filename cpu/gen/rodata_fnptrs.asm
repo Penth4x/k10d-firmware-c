@@ -8780,7 +8780,7 @@
 	.SECTION	FP_105a77f8, CONST, LOCATE=0x105a77f8
 	.DATA.L	_empty_stub_104651f0
 	.SECTION	FP_105a7808, CONST, LOCATE=0x105a7808
-	.DATA.L	_cls_105a776c_delete
+	.DATA.L	_cpucom_cmd02_channel_delete
 	.SECTION	FP_105a7810, CONST, LOCATE=0x105a7810
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a789c, CONST, LOCATE=0x105a789c
@@ -8788,11 +8788,11 @@
 	.SECTION	FP_105a78a4, CONST, LOCATE=0x105a78a4
 	.DATA.L	_empty_stub_104651f0
 	.SECTION	FP_105a78b4, CONST, LOCATE=0x105a78b4
-	.DATA.L	_cls_105a7818_delete
+	.DATA.L	_cpucom_cmd03_channel_delete
 	.SECTION	FP_105a78bc, CONST, LOCATE=0x105a78bc
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a7a30, CONST, LOCATE=0x105a7a30
-	.DATA.L	_cls_105a7994_delete
+	.DATA.L	_cpucom_status_ctx_delete
 	.SECTION	FP_105a7a38, CONST, LOCATE=0x105a7a38
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a7b38, CONST, LOCATE=0x105a7b38
@@ -8804,7 +8804,7 @@
 	.SECTION	FP_105a7bd4, CONST, LOCATE=0x105a7bd4
 	.DATA.L	_empty_stub_104651f0
 	.SECTION	FP_105a7be4, CONST, LOCATE=0x105a7be4
-	.DATA.L	_cls_105a7b48_delete
+	.DATA.L	_cpucom_fwinfo_channel_delete
 	.SECTION	FP_105a7bec, CONST, LOCATE=0x105a7bec
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a7c74, CONST, LOCATE=0x105a7c74

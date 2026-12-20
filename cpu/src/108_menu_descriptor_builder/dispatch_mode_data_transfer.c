@@ -6,7 +6,7 @@
  *   source object to a destination buffer.
  * summary:
  *   The function reads a mode selector from param_3 and checks a status code from
- *   read_virtual_property_field. If the status is 2 or 3, it dispatches to one of eight
+ *   cpucom_status_ctx_get_field. If the status is 2 or 3, it dispatches to one of eight
  *   cases. Each case initializes a specific object, calls a helper to populate a stack
  *   buffer, and then loops to copy 12 or 28 bytes to param_3 via
  *   write_word_to_struct_array. It returns 0 on success or specific error codes (0x82,
@@ -44,7 +44,7 @@ uint32_t dispatch_mode_data_transfer(cls_1059e728 *param_1,uint32_t param_2,int 
   
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(param_1->field_0x10),(int)(1));
+  iVar3 = cpucom_status_ctx_get_field((int *)(param_1->field_0x10),(int)(1));
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;

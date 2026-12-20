@@ -28,7 +28,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
   
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   set_struct_field_at_offset_4(param_3,0);
-  iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x18)),1);
+  iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x18)),1);
   bVar2 = false;
   if ((iVar3 == 2) || (iVar3 == 3)) {
     bVar2 = true;
@@ -83,8 +83,8 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     }
     break;
   case 5:
-    iVar3 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x18)),2);
-    if ((iVar3 == 0) && (iVar3 = read_virtual_property_field((void*)(*(uint32_t *)(param_1 + 0x18)),0), iVar3 == 2)) {
+    iVar3 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x18)),2);
+    if ((iVar3 == 0) && (iVar3 = cpucom_status_ctx_get_field((void*)(*(uint32_t *)(param_1 + 0x18)),0), iVar3 == 2)) {
       iVar3 = **(int **)(param_1 + 0x28);
       iVar3 = (((vtbl_entry*)(iVar3))[8].fn)
                         ((int)*(int **)(param_1 + 0x28) + (int)((vtbl_entry*)(iVar3))[8].adj);

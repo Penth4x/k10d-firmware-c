@@ -31,8 +31,8 @@ PAIR_FNS_8 = (
     "copy_two_words_from_param2",
 )
 PAIR_FNS_16 = (
-    "alloc_and_zero_16_bytes_10463790",
-    "free_if_flag_set_104637cc",
+    "cpucom_be16_req_new",
+    "cpucom_be16_req_delete",
 )
 
 ESIZE = {

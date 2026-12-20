@@ -4,7 +4,7 @@
  * purpose:
  *   Sets a property on an object retrieved from a container if a status check passes.
  * summary:
- *   Checks if param_2 is less than 0x1e and if read_virtual_property_field returns 1. If
+ *   Checks if param_2 is less than 0x1e and if cpucom_status_ctx_get_field returns 1. If
  *   so, it retrieves an object via module_array_getter and calls a virtual method (slot 11)
  *   on it with param_3. Returns 0 on success, 0x82 if the status check fails, or 0x83 if
  *   the index is out of range.
@@ -22,7 +22,7 @@ uint32_t set_property_on_object(int param_1,int param_2,uint32_t param_3)
   
   uVar1 = 0x83;
   if (param_2 < 0x1e) {
-    iVar2 = read_virtual_property_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(0));
+    iVar2 = cpucom_status_ctx_get_field((int *)(*(uint32_t *)(param_1 + 0x14)),(int)(0));
     if (iVar2 == 1) {
       piVar3 = (int *)module_array_getter(*(void **)(param_1 + 8),param_2);
       (((vtbl_entry*)(*piVar3))[11].fn)((int)piVar3 + (int)((vtbl_entry*)(*piVar3))[11].adj,param_3);
