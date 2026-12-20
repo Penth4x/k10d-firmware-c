@@ -54,7 +54,7 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
   if (iVar7 != iVar2) {
     iVar7 = camera_settings_mgr_get_instance();
     pvVar8 = *(void **)(iVar7 + 0x14);
-    bVar6 = check_object_field_via_helper(pvVar8);
+    bVar6 = camera_settings_store_is_dirty(pvVar8);
     if (bVar6) {
       settings_refresh_working_copy(pvVar8);
     }

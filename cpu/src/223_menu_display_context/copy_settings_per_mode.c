@@ -8,8 +8,8 @@
  *   Iterates through a single mode (loop runs once) and uses a table of setting IDs to copy
  *   values from the current mode's settings to other modes. It calls setting_get to read
  *   source values and setting_set to write them to destination IDs, which are offset by
- *   0x80 per iteration. It also conditionally calls call_helper_on_two_pointers_10484ba2
- *   and call_helper_with_offset_arg_10484e00 for specific mode values.
+ *   0x80 per iteration. It also conditionally calls camera_settings_store_copy_bank_table_rows
+ *   and camera_settings_store_get_table38_row_ptr for specific mode values.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -115,19 +115,19 @@ void copy_settings_per_mode(uint32_t param_1,int param_2)
         uVar2 = setting_get(param_2,0x32);
         setting_set(param_2,iStack_10,uVar2);
       }
-      uVar2 = call_helper_with_offset_arg_10484e00(param_2,0);
+      uVar2 = camera_settings_store_get_table38_row_ptr(param_2,0);
       *piVar5 = iStack_20;
-      call_helper_on_two_pointers_10484ba2(param_2,0,uVar2,4,*piVar5);
+      camera_settings_store_copy_bank_table_rows(param_2,0,uVar2,4,*piVar5);
     }
     if (iVar1 != 10) {
-      uVar2 = call_helper_with_offset_arg_10484e00(param_2,1);
+      uVar2 = camera_settings_store_get_table38_row_ptr(param_2,1);
       *piVar5 = iStack_20;
-      call_helper_on_two_pointers_10484ba2(param_2,1,uVar2,4,*piVar5);
+      camera_settings_store_copy_bank_table_rows(param_2,1,uVar2,4,*piVar5);
     }
     if (iVar1 != 0xb) {
-      uVar2 = call_helper_with_offset_arg_10484e00(param_2,2);
+      uVar2 = camera_settings_store_get_table38_row_ptr(param_2,2);
       *piVar5 = iStack_20;
-      call_helper_on_two_pointers_10484ba2(param_2,2,uVar2,4,*piVar5);
+      camera_settings_store_copy_bank_table_rows(param_2,2,uVar2,4,*piVar5);
     }
     if (((iVar1 != 0xc) && (iVar1 != 0xd)) && (iVar1 != 0xe)) {
       uVar2 = setting_get(param_2,0x10);

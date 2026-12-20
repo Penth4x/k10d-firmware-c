@@ -7,7 +7,7 @@
  * summary:
  *   Writes param_2 to offset 0x14 of the object. If param_2 is 0xc or 0x11, it performs
  *   setup involving setting updates and first-run flags before calling
- *   check_init_magic_at_offset_0x14. If param_2 is 0xd, it checks a specific ID at offset
+ *   camera_settings_store_is_init_magic_08. If param_2 is 0xd, it checks a specific ID at offset
  *   0x18 and calls get_language_select_screen. For other values, it sets a byte at offset
  *   0x25 to 0x8c.
  * @end */
@@ -24,7 +24,7 @@ cls_10596808 * dispatch_mode_change_request_103dd22e(cls_10596808 *param_1,int p
   
   param_1->field_0x14 = param_2;
   if (param_2 == 0xc) {
-    iVar1 = check_init_magic_at_offset_0x14(param_1->field_0x8);
+    iVar1 = camera_settings_store_is_init_magic_08(param_1->field_0x8);
     if (iVar1 == 0) {
       pcVar2 = (cls_10596808 *)get_or_init_screen_object();
       return pcVar2;
@@ -34,14 +34,14 @@ cls_10596808 * dispatch_mode_change_request_103dd22e(cls_10596808 *param_1,int p
     setting_set(param_1->field_0x8,0xa7,(uint)(byte)param_1->field_0x22);
     setting_set(param_1->field_0x8,0xa5,(uint)(byte)param_1->field_0x24);
     first_run_set_flag_b(param_1->field_0x8,1);
-    iVar1 = check_init_magic_at_offset_14(param_1->field_0x8);
+    iVar1 = camera_settings_store_is_init_magic_14(param_1->field_0x8);
     if (iVar1 == 0) {
       setting_set(param_1->field_0x8,0xaa,(uint)*(byte *)((byte)param_1->field_0x24 + 0x105967be/*ROM*/));
       puVar3 = (uint32_t *)get_or_init_sram_block_1052b6fc();
       call_three_helpers_on_struct_1052b8d6(puVar3);
-      init_two_magic_fields_104849d8(param_1->field_0x8,1);
+      camera_settings_store_set_init_magic_14(param_1->field_0x8,1);
     }
-    iVar1 = check_init_magic_at_offset_0x14(param_1->field_0x8);
+    iVar1 = camera_settings_store_is_init_magic_08(param_1->field_0x8);
     if (iVar1 == 0) {
       pcVar2 = (cls_10596808 *)get_or_init_screen_object();
       return pcVar2;

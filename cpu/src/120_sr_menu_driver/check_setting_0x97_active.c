@@ -21,7 +21,7 @@ uint32_t check_setting_0x97_active(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  bVar3 = check_object_field_via_helper(*(void **)(param_1 + 0xc));
+  bVar3 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
   if (bVar3) {
     settings_refresh_working_copy(*(void **)(param_1 + 0xc));
   }

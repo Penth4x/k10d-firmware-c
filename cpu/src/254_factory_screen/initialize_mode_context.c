@@ -144,13 +144,13 @@ uint32_t initialize_mode_context(int param_1,int *param_2,int param_3,int param_
       field_setter((int)piVar5,0x2e,(char)uVar2);
       uVar2 = setting_get((int)pvVar7,0x31);
       field_setter((int)piVar5,0x31,(char)uVar2);
-      uVar3 = call_method_at_offset_0x14(pvVar7,0,0);
+      uVar3 = camera_settings_store_get_table38_u16(pvVar7,0,0);
       write_two_byte_field((int)piVar5,0,0,uVar3);
-      uVar3 = call_method_at_offset_0x14(pvVar7,0,2);
+      uVar3 = camera_settings_store_get_table38_u16(pvVar7,0,2);
       write_two_byte_field((int)piVar5,0,2,uVar3);
-      uVar3 = call_method_at_offset_0x14(pvVar7,0,3);
+      uVar3 = camera_settings_store_get_table38_u16(pvVar7,0,3);
       write_two_byte_field((int)piVar5,0,3,uVar3);
-      uVar3 = call_method_at_offset_0x14(pvVar7,0,1);
+      uVar3 = camera_settings_store_get_table38_u16(pvVar7,0,1);
     }
     else {
       uVar2 = setting_get((int)pvVar7,0x160);
@@ -243,13 +243,13 @@ uint32_t initialize_mode_context(int param_1,int *param_2,int param_3,int param_
       field_setter((int)piVar5,0x2e,(char)uVar2);
       uVar2 = setting_get((int)pvVar7,0x159);
       field_setter((int)piVar5,0x31,(char)uVar2);
-      uVar3 = forward_call_with_offset(pvVar7,0,0,0);
+      uVar3 = camera_settings_store_get_bank_table_u16(pvVar7,0,0,0);
       write_two_byte_field((int)piVar5,0,0,uVar3);
-      uVar3 = forward_call_with_offset(pvVar7,0,2,0);
+      uVar3 = camera_settings_store_get_bank_table_u16(pvVar7,0,2,0);
       write_two_byte_field((int)piVar5,0,2,uVar3);
-      uVar3 = forward_call_with_offset(pvVar7,0,3,0);
+      uVar3 = camera_settings_store_get_bank_table_u16(pvVar7,0,3,0);
       write_two_byte_field((int)piVar5,0,3,uVar3);
-      uVar3 = forward_call_with_offset(pvVar7,0,1,0);
+      uVar3 = camera_settings_store_get_bank_table_u16(pvVar7,0,1,0);
     }
     write_two_byte_field((int)piVar5,0,1,uVar3);
     iVar8 = setting_get((int)pvVar7,0xbb);

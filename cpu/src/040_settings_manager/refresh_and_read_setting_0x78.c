@@ -12,7 +12,7 @@ uint32_t refresh_and_read_setting_0x78(int *param_1)
   bool bVar2;
   uint32_t uVar1;
   
-  bVar2 = check_object_field_via_helper((void *)*param_1);
+  bVar2 = camera_settings_store_is_dirty((void *)*param_1);
   if (bVar2) {
     settings_refresh_working_copy((void *)*param_1);
   }

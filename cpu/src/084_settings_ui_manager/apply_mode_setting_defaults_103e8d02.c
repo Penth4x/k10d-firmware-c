@@ -8,7 +8,7 @@
  *   Iterates over four mode-specific setting groups, copying default values from ROM tables
  *   into the working settings via setting_set when the mode ID differs from a stored value.
  *   Applies additional conditional defaults for specific mode ranges (4-6, 9-11, 12-14) and
- *   calls call_helper_on_two_pointers_10484ba2 for modes 9-11. Finally, copies four
+ *   calls camera_settings_store_copy_bank_table_rows for modes 9-11. Finally, copies four
  *   additional settings from RAM globals if the mode ID at offset 0x28 differs.
  * @end */
 #include "frv_intrinsics.h"
@@ -96,21 +96,21 @@ void apply_mode_setting_defaults_103e8d02(int param_1)
   }
   if (*(int *)(param_1 + 0x24) != 9) {
     iVar2 = *(int *)(param_1 + 8);
-    uVar1 = call_helper_with_offset_arg_10484e00(iVar2,0);
+    uVar1 = camera_settings_store_get_table38_row_ptr(iVar2,0);
     *puVar5 = 0;
-    call_helper_on_two_pointers_10484ba2(iVar2,0,uVar1,4,*puVar5);
+    camera_settings_store_copy_bank_table_rows(iVar2,0,uVar1,4,*puVar5);
   }
   if (*(int *)(param_1 + 0x24) != 10) {
     iVar2 = *(int *)(param_1 + 8);
-    uVar1 = call_helper_with_offset_arg_10484e00(iVar2,1);
+    uVar1 = camera_settings_store_get_table38_row_ptr(iVar2,1);
     *puVar5 = 0;
-    call_helper_on_two_pointers_10484ba2(iVar2,1,uVar1,4,*puVar5);
+    camera_settings_store_copy_bank_table_rows(iVar2,1,uVar1,4,*puVar5);
   }
   if (*(int *)(param_1 + 0x24) != 0xb) {
     iVar2 = *(int *)(param_1 + 8);
-    uVar1 = call_helper_with_offset_arg_10484e00(iVar2,2);
+    uVar1 = camera_settings_store_get_table38_row_ptr(iVar2,2);
     *puVar5 = 0;
-    call_helper_on_two_pointers_10484ba2(iVar2,2,uVar1,4,*puVar5);
+    camera_settings_store_copy_bank_table_rows(iVar2,2,uVar1,4,*puVar5);
   }
   iVar2 = *(int *)(param_1 + 0x24);
   if (((iVar2 != 0xc) && (iVar2 != 0xd)) && (iVar2 != 0xe)) {

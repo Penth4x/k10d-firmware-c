@@ -205,7 +205,7 @@ LAB_103d65f2:
     setting_set(param_1->field_0x8,0xa3,(uint)(byte)param_1->field_0x23);
     setting_set(param_1->field_0x8,0xa4,(uint)(byte)param_1->field_0x22);
     copy_struct_to_buffer(param_1);
-    init_two_magic_fields_10484960(param_1->field_0x8,1);
+    camera_settings_store_set_init_magic_08(param_1->field_0x8,1);
     if (param_1->field_0x21 == '>') {
       pcVar4 = (cls_1059639c *)0x0;
     }

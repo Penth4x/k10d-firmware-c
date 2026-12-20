@@ -10,7 +10,7 @@
  *   value from offset 0x20 or 0x23. For certain IDs and values, it also sets a flag at
  *   offset 0x22 to 0x8c and calls helper functions get_or_init_sram_block_1052b6fc,
  *   call_three_helpers_on_struct_1052b8d6, call_three_helpers_on_struct_1052b7f2, and
- *   init_two_magic_fields_104849d8.
+ *   camera_settings_store_set_init_magic_14.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -53,7 +53,7 @@ cls_105958e8 * apply_setting_change_by_id(cls_105958e8 *param_1,int param_2,int 
       setting_set(param_1->field_0x8,0xaa,(uint)(byte)param_1->field_0x20);
       puVar2 = (uint32_t *)get_or_init_sram_block_1052b6fc();
       call_three_helpers_on_struct_1052b8d6(puVar2);
-      init_two_magic_fields_104849d8(param_1->field_0x8,1);
+      camera_settings_store_set_init_magic_14(param_1->field_0x8,1);
     }
     else if ((((iVar1 == 7) || (iVar1 == 0)) || (iVar1 == 1)) || (iVar1 == 3)) {
       setting_set(param_1->field_0x8,0xaa,(uint)(byte)param_1->field_0x20);
@@ -61,7 +61,7 @@ cls_105958e8 * apply_setting_change_by_id(cls_105958e8 *param_1,int param_2,int 
       call_three_helpers_on_struct_1052b8d6(puVar2);
       param_1->field_0x22 = 0x8c;
       pcVar4 = (cls_105958e8 *)0x0;
-      init_two_magic_fields_104849d8(param_1->field_0x8,1);
+      camera_settings_store_set_init_magic_14(param_1->field_0x8,1);
     }
   }
   if (param_2 == 0x105005d) {

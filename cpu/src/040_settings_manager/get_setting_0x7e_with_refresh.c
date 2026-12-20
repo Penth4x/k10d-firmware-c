@@ -6,7 +6,7 @@
  *   returns setting 0x7e.
  * summary:
  *   The function takes a pointer to a settings object. It calls
- *   check_object_field_via_helper to check a condition; if true, it calls
+ *   camera_settings_store_is_dirty to check a condition; if true, it calls
  *   settings_refresh_working_copy to update the local copy from the master block. Finally,
  *   it retrieves and returns the value of setting ID 0x7e using setting_get.
  * @end */
@@ -20,7 +20,7 @@ uint32_t get_setting_0x7e_with_refresh(int *param_1)
   bool bVar2;
   uint32_t uVar1;
   
-  bVar2 = check_object_field_via_helper((void *)*param_1);
+  bVar2 = camera_settings_store_is_dirty((void *)*param_1);
   if (bVar2) {
     settings_refresh_working_copy((void *)*param_1);
   }

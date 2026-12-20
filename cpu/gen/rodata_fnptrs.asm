@@ -9440,7 +9440,7 @@
 	.SECTION	FP_105ab8d0, CONST, LOCATE=0x105ab8d0
 	.DATA.L	_nv_settings_mgr_stop
 	.SECTION	FP_105ab928, CONST, LOCATE=0x105ab928
-	.DATA.L	_empty_stub_10484772
+	.DATA.L	_camera_settings_store_stop
 	.SECTION	FP_105b2b8c, CONST, LOCATE=0x105b2b8c
 	.DATA.L	_svc_menu_host_stub_true_a
 	.SECTION	FP_105b2b94, CONST, LOCATE=0x105b2b94

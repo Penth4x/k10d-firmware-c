@@ -70,15 +70,15 @@ uint32_t dcf_settings_proxy_stop(uint32_t param_1)
  * unit: 177_module_state_manager (unit names are model-proposed)
  * purpose:
  *   Passes the 4-byte value at offset 4 of the object pointed to by param_1 to
- *   write_two_struct_fields.
+ *   camera_settings_store_set_file_num.
  * summary:
  *   The function dereferences param_1, reads the 32-bit field at offset +4, and passes it
- *   as the sole argument to write_two_struct_fields. It performs no other operations and
+ *   as the sole argument to camera_settings_store_set_file_num. It performs no other operations and
  *   returns void. The role of the field and the callee is unknown.
  * @end */
 void dcf_settings_proxy_set_file_num(DcfSettingsProxy *self, uint32_t file_num)
 {
-  write_two_struct_fields((uint32_t)(uintptr_t)self->store, file_num);
+  camera_settings_store_set_file_num((uint32_t)(uintptr_t)self->store, file_num);
   return;
 }
 
@@ -87,11 +87,11 @@ void dcf_settings_proxy_set_file_num(DcfSettingsProxy *self, uint32_t file_num)
  * unit: 177_module_state_manager (unit names are model-proposed)
  * purpose:
  *   Reads the 4-byte field at offset 4 of the object pointed to by param_1 and passes it to
- *   read_field_at_offset_0x14, returning the result.
+ *   camera_settings_store_get_file_num, returning the result.
  * summary:
  *   A one-line wrapper that dereferences param_1, extracts the integer at offset +4, and
- *   forwards it as the sole argument to read_field_at_offset_0x14. The return value of
- *   read_field_at_offset_0x14 is returned directly to the caller. No other side effects or
+ *   forwards it as the sole argument to camera_settings_store_get_file_num. The return value of
+ *   camera_settings_store_get_file_num is returned directly to the caller. No other side effects or
  *   globals are touched.
  * @end */
 uint32_t dcf_settings_proxy_get_file_num(DcfSettingsProxy *self)
@@ -99,7 +99,7 @@ uint32_t dcf_settings_proxy_get_file_num(DcfSettingsProxy *self)
 {
   uint32_t uVar1;
   
-  uVar1 = read_field_at_offset_0x14((int)(uintptr_t)self->store);
+  uVar1 = camera_settings_store_get_file_num((int)(uintptr_t)self->store);
   return uVar1;
 }
 
@@ -155,8 +155,8 @@ bool dcf_settings_proxy_is_color_srgb(DcfSettingsProxy *self)
  *   The function first calls settings_refresh_working_copy on the object at param_1+4 to
  *   update the local settings state. It then calls dcf_settings_proxy_map_slot with the
  *   original parameters and passes the result, along with the settings pointer, to
- *   call_helper_with_offset_arg_10484d74. The final return value comes from
- *   call_helper_with_offset_arg_10484d74. The specific camera subsystem is not identifiable
+ *   camera_settings_store_get_slot_field_a. The final return value comes from
+ *   camera_settings_store_get_slot_field_a. The specific camera subsystem is not identifiable
  *   from the available callee names.
  * @end */
 uint32_t dcf_settings_proxy_get_slot_field_a(DcfSettingsProxy *self, uint32_t slot)
@@ -169,7 +169,7 @@ uint32_t dcf_settings_proxy_get_slot_field_a(DcfSettingsProxy *self, uint32_t sl
   settings_refresh_working_copy(self->store);
   iVar3 = (int)(uintptr_t)self->store;
   iVar1 = dcf_settings_proxy_map_slot(self, slot);
-  uVar2 = call_helper_with_offset_arg_10484d74(iVar3, iVar1);
+  uVar2 = camera_settings_store_get_slot_field_a(iVar3, iVar1);
   return uVar2;
 }
 
@@ -183,8 +183,8 @@ uint32_t dcf_settings_proxy_get_slot_field_a(DcfSettingsProxy *self, uint32_t sl
  *   The function first calls settings_refresh_working_copy on the object at param_1+4 to
  *   update the local settings state. It then calls dcf_settings_proxy_map_slot with the
  *   original parameters and passes the result, along with the settings pointer, to
- *   call_helper_with_offset_arg_10484d88. The final return value comes from
- *   call_helper_with_offset_arg_10484d88. The specific camera subsystem is not identifiable
+ *   camera_settings_store_get_slot_field_b. The final return value comes from
+ *   camera_settings_store_get_slot_field_b. The specific camera subsystem is not identifiable
  *   from the available callee names.
  * @end */
 uint32_t dcf_settings_proxy_get_slot_field_b(DcfSettingsProxy *self, uint32_t slot)
@@ -197,7 +197,7 @@ uint32_t dcf_settings_proxy_get_slot_field_b(DcfSettingsProxy *self, uint32_t sl
   settings_refresh_working_copy(self->store);
   iVar3 = (int)(uintptr_t)self->store;
   iVar1 = dcf_settings_proxy_map_slot(self, slot);
-  uVar2 = call_helper_with_offset_arg_10484d88(iVar3, iVar1);
+  uVar2 = camera_settings_store_get_slot_field_b(iVar3, iVar1);
   return uVar2;
 }
 
@@ -206,13 +206,13 @@ uint32_t dcf_settings_proxy_get_slot_field_b(DcfSettingsProxy *self, uint32_t sl
  * unit: 177_module_state_manager (unit names are model-proposed)
  * purpose:
  *   Refreshes the settings working copy, computes a derived value via
- *   dcf_settings_proxy_map_slot, and passes both to call_helper_with_offset_arg_10484d9c.
+ *   dcf_settings_proxy_map_slot, and passes both to camera_settings_store_get_slot_field_c.
  * summary:
  *   The function takes an object pointer (param_1) and an argument (param_2). It first
  *   calls settings_refresh_working_copy on the pointer stored at param_1+4 to update the
  *   local settings state. It then calls dcf_settings_proxy_map_slot with the original
  *   parameters to obtain an intermediate value. Finally, it calls
- *   call_helper_with_offset_arg_10484d9c with the settings pointer and the intermediate
+ *   camera_settings_store_get_slot_field_c with the settings pointer and the intermediate
  *   value, returning the result. The specific camera subsystem is not identifiable from the
  *   available callee names.
  * @end */
@@ -226,7 +226,7 @@ uint32_t dcf_settings_proxy_get_slot_field_c(DcfSettingsProxy *self, uint32_t sl
   settings_refresh_working_copy(self->store);
   iVar3 = (int)(uintptr_t)self->store;
   iVar1 = dcf_settings_proxy_map_slot(self, slot);
-  uVar2 = call_helper_with_offset_arg_10484d9c(iVar3, iVar1);
+  uVar2 = camera_settings_store_get_slot_field_c(iVar3, iVar1);
   return uVar2;
 }
 
@@ -239,7 +239,7 @@ uint32_t dcf_settings_proxy_get_slot_field_c(DcfSettingsProxy *self, uint32_t sl
  * summary:
  *   The function loads a 32-bit value from offset 4 of the object pointed to by param_1. It
  *   calls dcf_settings_proxy_map_slot to obtain a second value. It then calls
- *   dispatch_two_callbacks with the loaded field, param_3, and the fetched value as
+ *   camera_settings_store_set_slot_state with the loaded field, param_3, and the fetched value as
  *   arguments. The specific roles of the callees and the object are unknown.
  * @end */
 void dcf_settings_proxy_set_slot_value(DcfSettingsProxy *self, uint32_t slot, uint16_t value)
@@ -250,7 +250,7 @@ void dcf_settings_proxy_set_slot_value(DcfSettingsProxy *self, uint32_t slot, ui
   
   uVar2 = (uint32_t)(uintptr_t)self->store;
   uVar1 = dcf_settings_proxy_map_slot(self, slot);
-  dispatch_two_callbacks(uVar2, value, uVar1);
+  camera_settings_store_set_slot_state(uVar2, value, uVar1);
   return;
 }
 
@@ -264,9 +264,9 @@ void dcf_settings_proxy_set_slot_value(DcfSettingsProxy *self, uint32_t slot, ui
  *   The function takes an object pointer and a second parameter. It first calls
  *   settings_refresh_working_copy on the pointer stored at offset 4 of the object. It then
  *   calls dcf_settings_proxy_map_slot with the original object and parameter, and finally
- *   passes the result along with the pointer from offset 4 to call_virtual_slot_2_10484db0,
+ *   passes the result along with the pointer from offset 4 to camera_settings_store_get_slot_state,
  *   returning the final value. The specific roles of dcf_settings_proxy_map_slot and
- *   call_virtual_slot_2_10484db0 are unknown, so the exact camera subsystem context is not
+ *   camera_settings_store_get_slot_state are unknown, so the exact camera subsystem context is not
  *   determinable.
  * @end */
 uint32_t dcf_settings_proxy_get_slot_state(DcfSettingsProxy *self, uint32_t slot)
@@ -277,7 +277,7 @@ uint32_t dcf_settings_proxy_get_slot_state(DcfSettingsProxy *self, uint32_t slot
   
   settings_refresh_working_copy(self->store);
   iVar2 = (int)(uintptr_t)self->store;
-  uVar1 = call_virtual_slot_2_10484db0(iVar2, (int)dcf_settings_proxy_map_slot(self, slot));
+  uVar1 = camera_settings_store_get_slot_state(iVar2, (int)dcf_settings_proxy_map_slot(self, slot));
   return uVar1;
 }
 

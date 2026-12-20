@@ -37,7 +37,7 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
     uint8_t uStack_9;
   } frame_;
   puVar9 = frame_.auStack_30;
-  bVar4 = check_object_field_via_helper(*(void **)(param_1 + 0xc));
+  bVar4 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
   if (bVar4) {
     settings_refresh_working_copy(*(void **)(param_1 + 0xc));
   }

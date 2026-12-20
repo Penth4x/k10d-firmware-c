@@ -5,7 +5,7 @@
  *   Checks a flag on the settings object and refreshes the working copy if set, then reads
  *   setting 0x84.
  * summary:
- *   The function calls check_object_field_via_helper with the object pointer to test a
+ *   The function calls camera_settings_store_is_dirty with the object pointer to test a
  *   condition. If true, it invokes settings_refresh_working_copy to copy the master
  *   settings block to the working copy. Finally, it calls setting_get to read setting ID
  *   0x84 from the working copy, though the return value is discarded.
@@ -19,7 +19,7 @@ void refresh_settings_if_dirty_1039d40a(int *param_1)
 {
   bool bVar1;
   
-  bVar1 = check_object_field_via_helper((void *)*param_1);
+  bVar1 = camera_settings_store_is_dirty((void *)*param_1);
   if (bVar1) {
     settings_refresh_working_copy((void *)*param_1);
   }

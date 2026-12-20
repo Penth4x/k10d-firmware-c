@@ -175,22 +175,22 @@ code_r0x1050b9be:
           if (iVar6 == 0x12) {
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x120);
             *piVar14 = 0;
-            call_helper_on_two_pointers_10484b60((int)pvVar8,0,0,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((int)pvVar8,0,0,(uint)uVar2,*piVar14);
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x126);
             *piVar14 = 0;
-            call_helper_on_two_pointers_10484b60((int)pvVar8,0,1,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((int)pvVar8,0,1,(uint)uVar2,*piVar14);
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x122);
             *piVar14 = 0;
-            call_helper_on_two_pointers_10484b60((int)pvVar8,0,2,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((int)pvVar8,0,2,(uint)uVar2,*piVar14);
             uVar2 = *(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x124);
             *piVar14 = 0;
-            call_helper_on_two_pointers_10484b60((int)pvVar8,0,3,(uint)uVar2,*piVar14);
+            camera_settings_store_set_bank_table_u16((int)pvVar8,0,3,(uint)uVar2,*piVar14);
           }
           else {
-            call_helper_on_two_pointers_10484b00(pvVar8,0,0,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x120));
-            call_helper_on_two_pointers_10484b00(pvVar8,0,1,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x126));
-            call_helper_on_two_pointers_10484b00(pvVar8,0,2,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x122));
-            call_helper_on_two_pointers_10484b00(pvVar8,0,3,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x124));
+            camera_settings_store_set_table38_u16(pvVar8,0,0,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x120));
+            camera_settings_store_set_table38_u16(pvVar8,0,1,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x126));
+            camera_settings_store_set_table38_u16(pvVar8,0,2,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x122));
+            camera_settings_store_set_table38_u16(pvVar8,0,3,*(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x124));
           }
         }
         _cfg_6c.uStack_5c = (short)((int)(uint)*(ushort *)(*(int *)(iVar9 + 0x7f8) + 0x22) >> 3);

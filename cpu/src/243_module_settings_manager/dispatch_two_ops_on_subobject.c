@@ -7,7 +7,7 @@
  * summary:
  *   Calls check_field_at_offset_0x18(param_1) as a gate. When the gate is true, it
  *   dereferences the field at offset 8 of param_1 and passes that pointer plus param_2 to
- *   call_helper_on_two_object_fields and call_helper_on_two_offsets_10484910 in sequence,
+ *   camera_settings_store_set_header_magic and camera_settings_store_set_footer_magic in sequence,
  *   then returns 0. When the gate is false, it skips both helper calls and returns 0x82.
  *   The callee roles are unknown, so the specific subsystem cannot be determined.
  * @end */
@@ -23,8 +23,8 @@ uint32_t dispatch_two_ops_on_subobject(int param_1,uint32_t param_2)
   
   bVar2 = check_field_at_offset_0x18(param_1);
   if (bVar2) {
-    call_helper_on_two_object_fields(*(uint32_t *)(param_1 + 8),param_2);
-    call_helper_on_two_offsets_10484910(*(uint32_t *)(param_1 + 8),param_2);
+    camera_settings_store_set_header_magic(*(uint32_t *)(param_1 + 8),param_2);
+    camera_settings_store_set_footer_magic(*(uint32_t *)(param_1 + 8),param_2);
     uVar1 = 0;
   }
   else {

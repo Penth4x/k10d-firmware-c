@@ -30,7 +30,7 @@ uint32_t process_settings_event(int param_1,int *param_2)
   uint32_t uVar3;
   cls_105a6cfc acStack_54 [19];
   
-  bVar2 = check_object_field_via_helper(*(void **)(param_1 + 0xc));
+  bVar2 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
   uVar3 = 0;
   if (bVar2) {
     settings_refresh_working_copy(*(void **)(param_1 + 0xc));

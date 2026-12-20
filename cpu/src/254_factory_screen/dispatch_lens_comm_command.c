@@ -422,24 +422,24 @@ LAB_104e8dbe:
         iVar6 = get_or_create_singleton_object_104fb12e();
         uVar7 = check_object_property_43(*(int *)(iVar6 + 0x74));
         if (uVar7 == 0) {
-          call_helper_on_two_pointers_10484b00(pvVar12,0,0,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x120));
-          call_helper_on_two_pointers_10484b00(pvVar12,0,1,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x126));
-          call_helper_on_two_pointers_10484b00(pvVar12,0,2,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x122));
-          call_helper_on_two_pointers_10484b00(pvVar12,0,3,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x124));
+          camera_settings_store_set_table38_u16(pvVar12,0,0,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x120));
+          camera_settings_store_set_table38_u16(pvVar12,0,1,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x126));
+          camera_settings_store_set_table38_u16(pvVar12,0,2,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x122));
+          camera_settings_store_set_table38_u16(pvVar12,0,3,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x124));
         }
         else {
           uVar10 = *(ushort *)(*(int *)(iVar11 + 0x7f8) + 0x120);
           *puVar13 = 0;
-          call_helper_on_two_pointers_10484b60((int)pvVar12,0,0,(uint)uVar10,*puVar13);
+          camera_settings_store_set_bank_table_u16((int)pvVar12,0,0,(uint)uVar10,*puVar13);
           uVar10 = *(ushort *)(*(int *)(iVar11 + 0x7f8) + 0x126);
           *puVar13 = 0;
-          call_helper_on_two_pointers_10484b60((int)pvVar12,0,1,(uint)uVar10,*puVar13);
+          camera_settings_store_set_bank_table_u16((int)pvVar12,0,1,(uint)uVar10,*puVar13);
           uVar10 = *(ushort *)(*(int *)(iVar11 + 0x7f8) + 0x122);
           *puVar13 = 0;
-          call_helper_on_two_pointers_10484b60((int)pvVar12,0,2,(uint)uVar10,*puVar13);
+          camera_settings_store_set_bank_table_u16((int)pvVar12,0,2,(uint)uVar10,*puVar13);
           uVar10 = *(ushort *)(*(int *)(iVar11 + 0x7f8) + 0x124);
           *puVar13 = 0;
-          call_helper_on_two_pointers_10484b60((int)pvVar12,0,3,(uint)uVar10,*puVar13);
+          camera_settings_store_set_bank_table_u16((int)pvVar12,0,3,(uint)uVar10,*puVar13);
         }
       }
       uVar7 = (uint)(cVar1 != '\0');

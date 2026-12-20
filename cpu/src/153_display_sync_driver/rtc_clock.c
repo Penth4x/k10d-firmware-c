@@ -419,7 +419,7 @@ void rtc_clock_get_sys_ms_fwd(RtcClock *self, uint16_t *out_ms)
  *   reads setting 0xa5.
  * summary:
  *   The function takes a pointer to a settings object (param_1) and accesses the sub-object
- *   at offset 8. It calls check_object_field_via_helper to check a condition (likely a
+ *   at offset 8. It calls camera_settings_store_is_dirty to check a condition (likely a
  *   dirty/modified flag). If true, it calls settings_refresh_working_copy to update the
  *   local working copy from the master block. Finally, it calls setting_get to read setting
  *   ID 0xa5 from the working copy, though the return value is discarded.
@@ -428,7 +428,7 @@ uint32_t rtc_clock_get_home_city(RtcClock *self)
 {
   bool bv1;
   
-  bv1 = check_object_field_via_helper(self->settings);
+  bv1 = camera_settings_store_is_dirty(self->settings);
   if (bv1) {
     settings_refresh_working_copy(self->settings);
   }
@@ -443,7 +443,7 @@ uint32_t rtc_clock_get_home_city(RtcClock *self)
  *   reads setting 0xa6.
  * summary:
  *   The function takes a pointer to a settings object (param_1) and accesses the sub-object
- *   at offset 8. It calls check_object_field_via_helper to check a condition (likely a
+ *   at offset 8. It calls camera_settings_store_is_dirty to check a condition (likely a
  *   dirty/modified flag). If true, it calls settings_refresh_working_copy to update the
  *   local working copy from the master block. Finally, it calls setting_get to read setting
  *   ID 0xa6 from the working copy, though the return value is discarded.
@@ -452,7 +452,7 @@ uint32_t rtc_clock_get_dest_city(RtcClock *self)
 {
   bool bv1;
   
-  bv1 = check_object_field_via_helper(self->settings);
+  bv1 = camera_settings_store_is_dirty(self->settings);
   if (bv1) {
     settings_refresh_working_copy(self->settings);
   }
@@ -466,7 +466,7 @@ uint32_t rtc_clock_get_dest_city(RtcClock *self)
  *   Refreshes the settings working copy if needed and returns whether setting 0xa7 is non-
  *   zero.
  * summary:
- *   The function takes an object pointer, calls check_object_field_via_helper on the sub-
+ *   The function takes an object pointer, calls camera_settings_store_is_dirty on the sub-
  *   object at offset 8. If that call returns true, it invokes settings_refresh_working_copy
  *   to update the local settings copy. It then reads setting ID 0xa7 via setting_get and
  *   returns whether the value is non-zero. The specific camera subsystem for setting 0xa7
@@ -477,7 +477,7 @@ bool rtc_clock_is_home_dst(RtcClock *self)
   bool bv2;
   int iv1;
   
-  bv2 = check_object_field_via_helper(self->settings);
+  bv2 = camera_settings_store_is_dirty(self->settings);
   if (bv2) {
     settings_refresh_working_copy(self->settings);
   }
@@ -503,7 +503,7 @@ bool rtc_clock_is_dest_dst(RtcClock *self)
   bool bv2;
   int iv1;
   
-  bv2 = check_object_field_via_helper(self->settings);
+  bv2 = camera_settings_store_is_dirty(self->settings);
   if (bv2) {
     settings_refresh_working_copy(self->settings);
   }
@@ -519,7 +519,7 @@ bool rtc_clock_is_dest_dst(RtcClock *self)
  *   zero.
  * summary:
  *   The function takes an object pointer, calls an unknown helper
- *   (check_object_field_via_helper) on the sub-object at offset 8. If that helper returns
+ *   (camera_settings_store_is_dirty) on the sub-object at offset 8. If that helper returns
  *   true, it calls settings_refresh_working_copy to update the local settings cache. It
  *   then reads setting ID 0x96 from the working copy via setting_get and returns whether
  *   the value is non-zero.
@@ -529,7 +529,7 @@ bool rtc_clock_is_dest_active(RtcClock *self)
   bool bv2;
   int iv1;
   
-  bv2 = check_object_field_via_helper(self->settings);
+  bv2 = camera_settings_store_is_dirty(self->settings);
   if (bv2) {
     settings_refresh_working_copy(self->settings);
   }

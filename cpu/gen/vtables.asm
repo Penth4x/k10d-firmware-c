@@ -5569,11 +5569,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab904_delete
+	.DATA.L	_camera_settings_store_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_three_helpers_10484722
+	.DATA.L	_camera_settings_store_init
 	.DATA.L	0x00000000
-	.DATA.L	_set_setting_field_and_refresh
+	.DATA.L	_camera_settings_store_start
 	.SECTION	VT_105ab92c, CONST, LOCATE=0x105ab92c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

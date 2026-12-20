@@ -8,7 +8,7 @@
  *   The function writes param_2 to offset 0xc of the object. It retrieves two pointers via
  *   menu_item_register and calls virtual slot 9 (offset 0x74) on the objects pointed to by
  *   offset 0xc of those pointers, passing 0 or 1 based on bit 1 of the stored flag. It then
- *   checks the validity of the object at offset 8 using check_object_field_via_helper; if
+ *   checks the validity of the object at offset 8 using camera_settings_store_is_dirty; if
  *   valid, it calls settings_refresh_working_copy to update the local settings copy.
  *   Finally, it calls check_mode_transition_validity with the object and 0.
  * @end */
@@ -35,7 +35,7 @@ void register_and_activate_menu_item(cls_10595788 *param_1,uint16_t param_2)
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,1);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[14].adj + iVar2,1);
   }
-  bVar3 = check_object_field_via_helper((char*)(param_1) ->field_0x8);
+  bVar3 = camera_settings_store_is_dirty((char*)(param_1) ->field_0x8);
   if (bVar3) {
     settings_refresh_working_copy((char*)(param_1) ->field_0x8);
   }

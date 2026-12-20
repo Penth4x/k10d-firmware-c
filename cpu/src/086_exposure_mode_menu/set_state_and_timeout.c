@@ -26,7 +26,7 @@ cls_10597b5c * set_state_and_timeout(cls_10597b5c *param_1,int param_2)
   }
   if (param_1->field_0x14 == 0x11) {
     if ((param_1->field_0xc & 1) != 1) {
-      call_two_helpers_on_struct_10485110(param_1->field_0x8,0);
+      camera_settings_store_sync_fields_to_master(param_1->field_0x8,0);
     }
     write_structured_data_blocks(pvVar3);
     param_1->field_0x22 = 0x50;

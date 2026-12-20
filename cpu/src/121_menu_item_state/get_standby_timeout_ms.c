@@ -5,7 +5,7 @@
  *   Returns the standby timeout duration in milliseconds based on the current setting
  *   value.
  * summary:
- *   The function first checks a condition via check_object_field_via_helper and refreshes
+ *   The function first checks a condition via camera_settings_store_is_dirty and refreshes
  *   the settings working copy if true. It then reads setting ID 0x9b using setting_get and
  *   maps the value to a specific timeout duration: 60s, 180s, 300s, 600s, or 1800s
  *   (converted to milliseconds), or 0 if disabled/unknown. This behavior is consistent with
@@ -21,7 +21,7 @@ uint32_t get_standby_timeout_ms(int param_1)
   bool bVar2;
   uint32_t uVar1;
   
-  bVar2 = check_object_field_via_helper(*(void **)(param_1 + 0xc));
+  bVar2 = camera_settings_store_is_dirty(*(void **)(param_1 + 0xc));
   if (bVar2) {
     settings_refresh_working_copy(*(void **)(param_1 + 0xc));
   }

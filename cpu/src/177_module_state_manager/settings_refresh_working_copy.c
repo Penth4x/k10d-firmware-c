@@ -27,6 +27,6 @@ void settings_refresh_working_copy(void *settings_ctx)
     *(uint8_t *)((int)settings_ctx + remaining + 0x13) = *(uint8_t *)(idx + src_block);
     remaining = idx;
   } while (idx != 0);
-  notify_settings_changed(settings_ctx);
+  camera_settings_store_apply_brand_overrides(settings_ctx);
   return;
 }

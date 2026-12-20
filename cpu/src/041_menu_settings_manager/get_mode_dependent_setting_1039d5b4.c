@@ -5,7 +5,7 @@
  *   Selects and returns a setting value based on a mode index and a boolean state flag.
  * summary:
  *   The function takes a settings object pointer and a mode index (0, 1, or 2). It checks a
- *   condition via check_object_field_via_helper and refreshes the working copy if true. It
+ *   condition via camera_settings_store_is_dirty and refreshes the working copy if true. It
  *   then determines a setting ID (0x2b/0x153, 0x2e/0x156, or 0x31/0x159) based on the mode
  *   index and the result of check_object_property_43. Finally, it calls setting_get with
  *   the selected ID and returns the value from a lookup table at DAT_10563e90.
@@ -22,7 +22,7 @@ uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
   uint uVar2;
   int iVar4;
   
-  bVar3 = check_object_field_via_helper((void *)*param_1);
+  bVar3 = camera_settings_store_is_dirty((void *)*param_1);
   if (bVar3) {
     settings_refresh_working_copy((void *)*param_1);
   }

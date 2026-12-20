@@ -5,7 +5,7 @@
  *   Refreshes the settings working copy if needed and returns the value of setting ID 0x81.
  * summary:
  *   The function takes a pointer to a settings object. It calls an unknown function
- *   (check_object_field_via_helper) which likely checks if the settings are dirty or valid.
+ *   (camera_settings_store_is_dirty) which likely checks if the settings are dirty or valid.
  *   If that check returns true, it calls settings_refresh_working_copy to update the local
  *   working copy from the master block. Finally, it retrieves and returns the specific
  *   setting with ID 0x81 using setting_get.
@@ -20,7 +20,7 @@ uint32_t get_setting_0x81_with_refresh(int *param_1)
   bool bVar2;
   uint32_t uVar1;
   
-  bVar2 = check_object_field_via_helper((void *)*param_1);
+  bVar2 = camera_settings_store_is_dirty((void *)*param_1);
   if (bVar2) {
     settings_refresh_working_copy((void *)*param_1);
   }

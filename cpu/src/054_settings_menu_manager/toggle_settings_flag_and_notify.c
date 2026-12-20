@@ -6,7 +6,7 @@
  *   virtual notifications based on the flag state.
  * summary:
  *   The function writes param_2 to offset 0x06 of the object. It checks if the object is
- *   valid via check_object_field_via_helper and refreshes the settings working copy if so.
+ *   valid via camera_settings_store_is_dirty and refreshes the settings working copy if so.
  *   It then compares the new flag (bit 0 of offset 0x06) with a state byte at offset 0x0e.
  *   If the state changes, it calls write_value_to_seventy_ids and
  *   register_menu_item_with_value with specific parameters, and issues a sequence of
@@ -31,7 +31,7 @@ void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)
   int iVar4;
   
   param_1->field_0xc = param_2;
-  bVar3 = check_object_field_via_helper((char*)(param_1) ->field_0x8);
+  bVar3 = camera_settings_store_is_dirty((char*)(param_1) ->field_0x8);
   if (bVar3) {
     settings_refresh_working_copy((char*)(param_1) ->field_0x8);
   }

@@ -17,7 +17,7 @@ uint32_t validate_and_set_setting(int param_1,int param_2,uint param_3)
   if (!bVar2) {
     return 0x82;
   }
-  bVar3 = check_object_field_via_helper(*(void **)(param_1 + 8));
+  bVar3 = camera_settings_store_is_dirty(*(void **)(param_1 + 8));
   bVar2 = false;
   if (bVar3) {
     settings_refresh_working_copy(*(void **)(param_1 + 8));

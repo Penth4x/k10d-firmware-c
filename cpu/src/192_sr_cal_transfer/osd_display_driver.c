@@ -321,7 +321,7 @@ void osd_display_driver_init_lcd_panel(OsdDisplayDriver *self)
   tmp = nv_settings_subsystem_get_instance();
   nv_settings_mgr_get_module(*(void **)(tmp + 4), 7);
   cal_addr = return_sram_address_10436cf4();
-  dirty = check_object_field_via_helper((void *)(uintptr_t)self->settings_store);
+  dirty = camera_settings_store_is_dirty((void *)(uintptr_t)self->settings_store);
   if (dirty) {
     settings_refresh_working_copy((void *)(uintptr_t)self->settings_store);
   }
@@ -793,7 +793,7 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
   int status;
 
   if (self->output_mode != 3) {
-    flag = check_object_field_via_helper((void *)(uintptr_t)self->settings_store);
+    flag = camera_settings_store_is_dirty((void *)(uintptr_t)self->settings_store);
     if (flag) {
       settings_refresh_working_copy((void *)(uintptr_t)self->settings_store);
     }
@@ -878,7 +878,7 @@ void osd_display_driver_configure_output(OsdDisplayDriver *self, uint32_t layer_
   bool flag;
   int tv_std;
 
-  flag = check_object_field_via_helper((void *)(uintptr_t)self->settings_store);
+  flag = camera_settings_store_is_dirty((void *)(uintptr_t)self->settings_store);
   if (flag) {
     settings_refresh_working_copy((void *)(uintptr_t)self->settings_store);
   }

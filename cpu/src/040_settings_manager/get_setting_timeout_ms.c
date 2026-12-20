@@ -13,7 +13,7 @@ uint32_t get_setting_timeout_ms(int *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  bVar3 = check_object_field_via_helper((void *)*param_1);
+  bVar3 = camera_settings_store_is_dirty((void *)*param_1);
   if (bVar3) {
     settings_refresh_working_copy((void *)*param_1);
   }
