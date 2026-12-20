@@ -9564,15 +9564,15 @@
 	.SECTION	FP_105b303c, CONST, LOCATE=0x105b303c
 	.DATA.L	_modset_parser_stub_false
 	.SECTION	FP_105b38a4, CONST, LOCATE=0x105b38a4
-	.DATA.L	_empty_stub_104899d8
+	.DATA.L	_konami_fail_on_key
 	.SECTION	FP_105b38ac, CONST, LOCATE=0x105b38ac
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	FP_105b3904, CONST, LOCATE=0x105b3904
-	.DATA.L	_empty_stub_10489a6a
+	.DATA.L	_konami_match_on_key
 	.SECTION	FP_105b390c, CONST, LOCATE=0x105b390c
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	FP_105b3964, CONST, LOCATE=0x105b3964
-	.DATA.L	_cls_105b3928_delete
+	.DATA.L	_release_aging_screen_delete
 	.SECTION	FP_105b396c, CONST, LOCATE=0x105b396c
 	.DATA.L	_release_aging_screen_task_loop
 	.SECTION	FP_105b3ac0, CONST, LOCATE=0x105b3ac0

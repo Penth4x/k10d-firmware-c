@@ -231,8 +231,8 @@ int svc_menu_host_check_modset(ServiceMenuHost *self, uint32_t *out_exists)
  *   Calls a helper to get a value, then passes it with param_2 to a second helper,
  *   returning the result.
  * summary:
- *   The function calls get_or_init_singleton_104895da with no arguments to obtain an
- *   initial value. It then calls check_all_virtual_slots, passing the result from the first
+ *   The function calls konami_s0_get_instance with no arguments to obtain an
+ *   initial value. It then calls konami_seq_check_hold_keys, passing the result from the first
  *   call and the input pointer param_2. The return value of the second call is returned
  *   directly. The specific roles of the callees are unknown, so the operation is described
  *   mechanically as a two-step chain.
@@ -242,8 +242,8 @@ uint32_t svc_menu_host_check_konami(ServiceMenuHost *self, int *key_event)
   uint32_t konami_obj;
 
   (void)self;
-  konami_obj = get_or_init_singleton_104895da();
-  return check_all_virtual_slots(konami_obj, key_event);
+  konami_obj = konami_s0_get_instance();
+  return konami_seq_check_hold_keys(konami_obj, key_event);
 }
 
 /* @k10d svc_menu_host_set_timer_flag @ 0x10486194

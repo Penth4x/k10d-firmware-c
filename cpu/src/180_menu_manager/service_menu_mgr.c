@@ -43,7 +43,7 @@ ServiceMenuMgr *svc_menu_mgr_get_instance(void)
  *   svc_menu_host_new. It stores the resulting pointer at offset 4 of the input parameter.
  *   It then copies a value from osd_blitter_get_sensor into the sub-object at offset 0xa0 and
  *   calls virtual slot 2 of the sub-object with argument 0. Finally, it calls
- *   modset_parser_singleton and four other functions (get_or_init_singleton_10489b4e,
+ *   modset_parser_singleton and four other functions (release_aging_screen_get_instance,
  *   lens_com_check_screen_get_instance, af_pint_disp_screen_get_instance, get_or_create_singleton_object_1048a800)
  *   before returning the result of the virtual call.
  * @end */
@@ -65,7 +65,7 @@ uint32_t svc_menu_mgr_init(ServiceMenuMgr *self)
                   ((void *)((int)(uintptr_t)self->host + (int)((vtbl_entry *)(vt))[2].adj), 0);
   }
   modset_parser_singleton();
-  get_or_init_singleton_10489b4e();
+  release_aging_screen_get_instance();
   lens_com_check_screen_get_instance();
   af_pint_disp_screen_get_instance();
   si_all_on_screen_get_instance();
@@ -143,7 +143,7 @@ void svc_menu_mgr_diag_stack(ServiceMenuMgr *self)
 
   scr = (int)(uintptr_t)modset_parser_singleton();
   kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
-  scr = get_or_init_singleton_10489b4e();
+  scr = release_aging_screen_get_instance();
   kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
   scr = (int)lens_com_check_screen_get_instance();
   kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));

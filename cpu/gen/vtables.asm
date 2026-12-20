@@ -5693,68 +5693,68 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_owned_1048951e
+	.DATA.L	_konami_state_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	VT_105b3850, CONST, LOCATE=0x105b3850
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3850_delete
+	.DATA.L	_konami_s0_delete
 	.DATA.L	0x00000000
-	.DATA.L	_check_and_execute_virtual_sequence
+	.DATA.L	_konami_s0_on_key
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	VT_105b3870, CONST, LOCATE=0x105b3870
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3870_delete
+	.DATA.L	_konami_s1_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_two_virtual_calls_1048974a
+	.DATA.L	_konami_s1_on_key
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	VT_105b3890, CONST, LOCATE=0x105b3890
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3890_delete
+	.DATA.L	_konami_fail_delete
 	.SECTION	VT_105b38b0, CONST, LOCATE=0x105b38b0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b38b0_delete
+	.DATA.L	_konami_s2_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_two_10489824
+	.DATA.L	_konami_s2_on_key
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	VT_105b38d0, CONST, LOCATE=0x105b38d0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b38d0_delete
+	.DATA.L	_konami_s3_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_two_104898fe
+	.DATA.L	_konami_s3_on_key
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_virtual_method_on_array
+	.DATA.L	_konami_state_any_key_pressed
 	.SECTION	VT_105b38f0, CONST, LOCATE=0x105b38f0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b38f0_delete
+	.DATA.L	_konami_match_delete
 	.SECTION	VT_105b3928, CONST, LOCATE=0x105b3928
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3928_delete
+	.DATA.L	_release_aging_screen_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_and_call_virtual
+	.DATA.L	_release_aging_screen_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_10489bd6
+	.DATA.L	_release_aging_screen_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_wait_for_flag_then_call_two_methods
+	.DATA.L	_release_aging_screen_on_exit
 	.DATA.L	0x00000000
 	.DATA.L	_release_aging_screen_task_loop
 	.SECTION	VT_105b3998, CONST, LOCATE=0x105b3998

@@ -7,7 +7,7 @@
  * summary:
  *   The function reads a mode code from param_1[0x11] and branches on values 3 through 7.
  *   For each branch, it calls svc_screen_clear_osd and then specific helpers
- *   like get_or_init_singleton_10489b4e, lens_com_check_screen_get_instance, or af_pint_disp_screen_get_instance.
+ *   like release_aging_screen_get_instance, lens_com_check_screen_get_instance, or af_pint_disp_screen_get_instance.
  *   It also calls svc_screen_draw_text repeatedly with various parameters, likely
  *   to update display or state registers. The function concludes by calling
  *   clear_flag_at_offset_0x4c_10488f62 and clear_byte_at_offset_0x4d_10488f82 and returning
@@ -61,9 +61,9 @@ classic_menu_item_render(uint32_t *param_1,uint32_t param_2,uint32_t param_3,voi
   else {
     if (uVar2 == 3) {
       svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
-      iVar3 = get_or_init_singleton_10489b4e();
+      iVar3 = release_aging_screen_get_instance();
       *(uint *)(iVar3 + 0x6c) = (uint)(*(char *)((int)param_1 + 0x4e) != '\0');
-      frame_.puStack_68 = (uint32_t *)get_or_init_singleton_10489b4e();
+      frame_.puStack_68 = (uint32_t *)release_aging_screen_get_instance();
     }
     else if (uVar2 == 4) {
       svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));

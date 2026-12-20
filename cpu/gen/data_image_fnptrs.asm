@@ -446,19 +446,19 @@
 	.SECTION	DP_1001e074, CONST, LOCATE=0x1001e074
 	.DATA.L	_cls_105b3658_delete
 	.SECTION	DP_1001e088, CONST, LOCATE=0x1001e088
-	.DATA.L	_cls_105b3850_delete
+	.DATA.L	_konami_s0_delete
 	.SECTION	DP_1001e098, CONST, LOCATE=0x1001e098
-	.DATA.L	_cls_105b3870_delete
+	.DATA.L	_konami_s1_delete
 	.SECTION	DP_1001e0a8, CONST, LOCATE=0x1001e0a8
-	.DATA.L	_cls_105b38b0_delete
+	.DATA.L	_konami_s2_delete
 	.SECTION	DP_1001e0b8, CONST, LOCATE=0x1001e0b8
-	.DATA.L	_cls_105b38d0_delete
+	.DATA.L	_konami_s3_delete
 	.SECTION	DP_1001e0c8, CONST, LOCATE=0x1001e0c8
-	.DATA.L	_cls_105b3890_delete
+	.DATA.L	_konami_fail_delete
 	.SECTION	DP_1001e0d8, CONST, LOCATE=0x1001e0d8
-	.DATA.L	_cls_105b38f0_delete
+	.DATA.L	_konami_match_delete
 	.SECTION	DP_1001e0ec, CONST, LOCATE=0x1001e0ec
-	.DATA.L	_cls_105b3928_delete
+	.DATA.L	_release_aging_screen_delete
 	.SECTION	DP_1001e100, CONST, LOCATE=0x1001e100
 	.DATA.L	_body_eeprom_editor_delete
 	.SECTION	DP_1001e114, CONST, LOCATE=0x1001e114

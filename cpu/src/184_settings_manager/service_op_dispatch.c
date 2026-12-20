@@ -131,7 +131,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                         }
                         else {
                           svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
-                          frame_.uStack_d8 = get_or_init_singleton_10489b4e();
+                          frame_.uStack_d8 = release_aging_screen_get_instance();
                         }
                       }
                       else {

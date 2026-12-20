@@ -39,7 +39,7 @@ int fw_ver_screen_new(FwVerScreen *self)
     self->vtable = ((uintptr_t)&DAT_105b2f20/*ROM*/);
     self->timer_obj[1] = ((uintptr_t)&DAT_105b2f50/*ROM*/);
     self->timeout_flag = '\0';
-    konami_obj = (int *)get_or_init_singleton_104895da();
+    konami_obj = (int *)konami_s0_get_instance();
     self->konami_seq = (uint32_t)konami_obj;
     create_kernel_object(self->timer_obj);
   }
@@ -105,14 +105,14 @@ FwVerScreen * fw_ver_screen_on_event(FwVerScreen *self, int event_type, uint32_t
     konami_obj = self->konami_seq;
     konami_result = fw_ver_screen_konami_seq_handle_event(konami_obj, event_data, event_data);
     self->konami_seq = (uint32_t)(konami_result);
-    singleton_a = (int *)get_or_create_singleton_object_10489a38();
+    singleton_a = (int *)konami_match_get_instance();
     if (konami_result == singleton_a) {
       next_screen = (FwVerScreen *)get_or_create_singleton_object_104882d0();
       ((FwVerScreen *)(void *)next_screen)->menu_cursor = 2;
     }
     else {
       singleton_a = (void*)self->konami_seq;
-      konami_result = (int *)get_or_create_sram_object_104899a6();
+      konami_result = (int *)konami_fail_get_instance();
       if (singleton_a == konami_result) {
         next_screen = (FwVerScreen *)0x0;
       }
@@ -141,7 +141,7 @@ FwVerScreen * fw_ver_screen_on_enter(FwVerScreen *self)
   int debug_mode;
   int dispatch_param;
 
-  konami_obj = (int *)get_or_init_singleton_104895da();
+  konami_obj = (int *)konami_s0_get_instance();
   self->konami_seq = (uintptr_t)(konami_obj);
   svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(self));
   debug_mode = svc_is_debug_mode_enabled(self->svc_ctx);
