@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_pint_shift_pkt.h"
 #include "cpucom_af_pint_pkt.h"
@@ -585,10 +586,10 @@ uint32_t eeprom_svc_size_code_to_bytes(ServiceCtrl *self)
   uint32_t size_code;
   cls_105a6f84 eeprom_cfg;
 
-  cpucom_pkt_n_new(&eeprom_cfg);
+  cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(&eeprom_cfg));
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)((int)self->eeprom_cfg),&eeprom_cfg);
-  size_code = cpucom_pkt_n_get_byte7((void *)&eeprom_cfg);
-  cpucom_pkt_n_delete(&eeprom_cfg,2);
+  size_code = cpucom_pkt_n_get_byte7((CpucomPktN *)(uintptr_t)((void *)&eeprom_cfg));
+  cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(&eeprom_cfg), 2);
 
   switch(size_code) {
     case 1:  return 0x80;

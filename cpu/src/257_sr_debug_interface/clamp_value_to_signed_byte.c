@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_temp_pkt.h"
 #include "cpucom_status_channel.h"
 
 int clamp_value_to_signed_byte(int param_1)
@@ -21,12 +22,12 @@ int clamp_value_to_signed_byte(int param_1)
   int iVar1;
   cls_105a6f3c cStack_10;
   
-  cpucom_temp_pkt_new(&cStack_10);
+  cpucom_temp_pkt_new((CpucomTempPkt *)(uintptr_t)(&cStack_10));
   cpucom_status_get_pkt_s((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),&cStack_10);
-  iVar1 = cpucom_temp_pkt_get_field(&cStack_10,0);
+  iVar1 = cpucom_temp_pkt_get_field((CpucomTempPkt *)(uintptr_t)(&cStack_10), 0);
   if (0x7f < iVar1) {
     iVar1 = iVar1 + -0x100;
   }
-  cpucom_temp_pkt_delete(&cStack_10,2);
+  cpucom_temp_pkt_delete((CpucomTempPkt *)(uintptr_t)(&cStack_10), 2);
   return iVar1;
 }

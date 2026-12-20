@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_strobe_info.h"
 #include "cpucom_lens_info.h"
 #include "cpucom_body_status.h"
 #include "cpucom_ae_info.h"
@@ -79,7 +80,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_90);
   cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_7c));
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_7c);
-  cpucom_strobe_info_new(acStack_30);
+  cpucom_strobe_info_new((CpucomStrobeInfo *)(uintptr_t)(acStack_30));
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
   uVar18 = (uint8_t)uVar6;
   if (0 < iVar8) {
@@ -526,7 +527,7 @@ LAB_104d3406:
   uVar12 = setting_get(iVar8,iVar5);
   iVar5 = read_two_byte_table_entry(uVar2,uVar12);
   param_2[0x35] = iVar5;
-  cpucom_strobe_info_delete(acStack_30,2);
+  cpucom_strobe_info_delete((CpucomStrobeInfo *)(uintptr_t)(acStack_30), 2);
   cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_7c), 2);
   cpucom_ae_info_delete((CpucomAeInfo *)(acStack_90),2);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 2);

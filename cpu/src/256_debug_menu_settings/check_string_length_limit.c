@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_button_status.h"
 #include "cpucom_status_channel.h"
 
 bool check_string_length_limit(int param_1)
@@ -21,9 +22,9 @@ bool check_string_length_limit(int param_1)
   int iVar1;
   cls_105a705c acStack_18 [4];
   
-  cpucom_button_status_new(acStack_18);
+  cpucom_button_status_new((CpucomButtonStatus *)(uintptr_t)(acStack_18));
   cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
-  iVar1 = cpucom_button_status_has_field((int)(acStack_18), (int)(0x22));
-  cpucom_button_status_delete(acStack_18,2);
+  iVar1 = cpucom_button_status_has_field((CpucomButtonStatus *)(uintptr_t)((int)(acStack_18)), (int)(0x22));
+  cpucom_button_status_delete((CpucomButtonStatus *)(uintptr_t)(acStack_18), 2);
   return iVar1 == 0;
 }

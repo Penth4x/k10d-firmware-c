@@ -6,6 +6,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_pkt_z.h"
+#include "cpucom_sr_status.h"
+#include "cpucom_button_status.h"
+#include "cpucom_pkt_x.h"
+#include "cpucom_pkt_u.h"
+#include "cpucom_pkt_n.h"
+#include "cpucom_temp_pkt.h"
+#include "cpucom_strobe_info.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_release_count.h"
 #include "cpucom_strobe_pre_bch.h"
@@ -192,42 +200,42 @@ uint32_t cpucom_status_channel_register_cmds(CpucomStatusChannel *self)
   self->pkt_at = pkt;
   pkt = heap_alloc((void *)0x20);
   if (pkt != (void *)0x0) {
-    cpucom_strobe_info_new((cls_105a6ef4 *)pkt);
+    cpucom_strobe_info_new((CpucomStrobeInfo *)pkt);
   }
   self->pkt_gi = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_temp_pkt_new((cls_105a6f3c *)pkt);
+    cpucom_temp_pkt_new((CpucomTempPkt *)pkt);
   }
   self->pkt_s = pkt;
   pkt = heap_alloc((void *)0xc);
   if (pkt != (void *)0x0) {
-    cpucom_pkt_n_new((cls_105a6f84 *)pkt);
+    cpucom_pkt_n_new((CpucomPktN *)pkt);
   }
   self->pkt_n = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_pkt_u_new((cls_105a6fcc *)pkt);
+    cpucom_pkt_u_new((CpucomPktU *)pkt);
   }
   self->pkt_u = pkt;
   pkt = heap_alloc((void *)0xc);
   if (pkt != (void *)0x0) {
-    cpucom_pkt_x_new((cls_105a7014 *)pkt);
+    cpucom_pkt_x_new((CpucomPktX *)pkt);
   }
   self->pkt_x = pkt;
   pkt = heap_alloc((void *)0x10);
   if (pkt != (void *)0x0) {
-    cpucom_button_status_new((cls_105a705c *)pkt);
+    cpucom_button_status_new((CpucomButtonStatus *)pkt);
   }
   self->pkt_a = pkt;
   pkt = heap_alloc((void *)8);
   if (pkt != (void *)0x0) {
-    cpucom_sr_status_new((cls_105a70a4 *)pkt);
+    cpucom_sr_status_new((CpucomSrStatus *)pkt);
   }
   self->pkt_y = pkt;
   pkt = heap_alloc((void *)0xc);
   if (pkt != (void *)0x0) {
-    cpucom_pkt_z_new((cls_105a70ec *)pkt);
+    cpucom_pkt_z_new((CpucomPktZ *)pkt);
   }
   self->pkt_z = pkt;
   return last_reg;
@@ -928,7 +936,7 @@ void cpucom_status_update_pkt_gi(CpucomStatusChannel *self, uint32_t rx_buf, int
   call_kernel_with_short_id(self->data_lock);
   pkt = self->pkt_gi;
   if (is_full == 0) {
-    cpucom_strobe_info_apply_delta((int *)pkt, (int)rx_buf);
+    cpucom_strobe_info_apply_delta((CpucomStrobeInfo *)(uintptr_t)((int *)pkt), (void *)(uintptr_t)((int)rx_buf));
   }
   else {
     cpucom_status_pkt_unpack(pkt, rx_buf);

@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_temp_pkt.h"
+#include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_ram_dump_pkt.h"
 #include "cpucom_status_channel.h"
@@ -86,25 +88,25 @@ int dispatch_command_by_id_1042c170(int param_1,uint32_t param_2,int param_3)
   case 0:
     set_struct_field_at_offset_4(param_3,3);
     p_f84 = &aiStack_88;
-    cpucom_pkt_n_new(p_f84);
+    cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(p_f84));
     cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),p_f84);
-    uVar12 = cpucom_pkt_n_get_word2(p_f84);
+    uVar12 = cpucom_pkt_n_get_word2((CpucomPktN *)(uintptr_t)(p_f84));
     write_word_to_struct_array(param_3,uVar12,0);
-    uVar12 = cpucom_pkt_n_get_byte6(p_f84);
+    uVar12 = cpucom_pkt_n_get_byte6((CpucomPktN *)(uintptr_t)(p_f84));
     write_word_to_struct_array(param_3,uVar12,1);
-    uVar12 = cpucom_pkt_n_get_byte7(p_f84);
+    uVar12 = cpucom_pkt_n_get_byte7((CpucomPktN *)(uintptr_t)(p_f84));
     iVar6 = 2;
     goto LAB_1042c27a;
   case 1:
     set_struct_field_at_offset_4(param_3,1);
     p_f84 = &aiStack_7c;
-    cpucom_pkt_n_new(p_f84);
+    cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(p_f84));
     cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),p_f84);
-    uVar12 = cpucom_pkt_n_get_u32_0(p_f84);
+    uVar12 = cpucom_pkt_n_get_u32_0((CpucomPktN *)(uintptr_t)(p_f84));
     iVar6 = 0;
 LAB_1042c27a:
     write_word_to_struct_array(param_3,uVar12,iVar6);
-    cpucom_pkt_n_delete(p_f84,2);
+    cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(p_f84), 2);
     iStack_100 = 0;
     break;
   case 2:
@@ -166,11 +168,11 @@ LAB_1042c27a:
     break;
   case 6:
     set_struct_field_at_offset_4(param_3,1);
-    cpucom_temp_pkt_new(&auStack_4c);
+    cpucom_temp_pkt_new((CpucomTempPkt *)(uintptr_t)(&auStack_4c));
     cpucom_status_get_pkt_s((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),&auStack_4c);
-    iVar6 = cpucom_temp_pkt_get_field(&auStack_4c,0);
+    iVar6 = cpucom_temp_pkt_get_field((CpucomTempPkt *)(uintptr_t)(&auStack_4c), 0);
     write_word_to_struct_array(param_3,iVar6,0);
-    cpucom_temp_pkt_delete(&auStack_4c,2);
+    cpucom_temp_pkt_delete((CpucomTempPkt *)(uintptr_t)(&auStack_4c), 2);
     iStack_100 = 0;
     break;
   case 7:

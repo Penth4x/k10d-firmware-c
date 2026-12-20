@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_pkt_n.h"
 #include "cpucom_status_channel.h"
 
 void issue_sr_dma_command(int param_1,int param_2)
@@ -33,18 +34,18 @@ void issue_sr_dma_command(int param_1,int param_2)
   cls_105a6f84 cStack_14;
   
   puVar6 = (uint32_t *)local_88;
-  cpucom_pkt_n_new(&cStack_14);
+  cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(&cStack_14));
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x30)),&cStack_14);
   if (param_2 == 0) {
-    pvVar1 = (void *)cpucom_pkt_n_get_byte0((int *)&cStack_14);
-    pvVar2 = (void *)cpucom_pkt_n_get_byte1((int *)&cStack_14);
+    pvVar1 = (void *)cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    pvVar2 = (void *)cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
     pcVar5 = &DAT_105a974c/*ROM*/;
   }
   else {
-    pvVar1 = (void *)cpucom_pkt_n_get_byte0((int *)&cStack_14);
-    pvVar2 = (void *)cpucom_pkt_n_get_byte1((int *)&cStack_14);
-    uVar3 = cpucom_pkt_n_get_byte2((int *)&cStack_14);
-    uVar4 = cpucom_pkt_n_get_byte3((int *)&cStack_14);
+    pvVar1 = (void *)cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    pvVar2 = (void *)cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    uVar3 = cpucom_pkt_n_get_byte2((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    uVar4 = cpucom_pkt_n_get_byte3((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
     *puVar6 = uVar3;
     puVar6[1] = uVar4;
     pcVar5 = &DAT_105a9730/*ROM*/;
@@ -54,6 +55,6 @@ void issue_sr_dma_command(int param_1,int param_2)
   *(uint16_t *)((int)puVar6 + 6) = 0xff;
   sr_dma_command(param_1,5,5,auStack_64,*(uint16_t *)((int)puVar6 + 2),
                  *(uint16_t *)((int)puVar6 + 6));
-  cpucom_pkt_n_delete(&cStack_14,2);
+  cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(&cStack_14), 2);
   return;
 }

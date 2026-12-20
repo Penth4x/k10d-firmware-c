@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_strobe_info.h"
 #include "cpucom_lens_info.h"
 #include "cpucom_body_status.h"
 #include "cpucom_ae_info.h"
@@ -61,7 +62,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_98);
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_4c));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_4c);
-  cpucom_strobe_info_new(acStack_30);
+  cpucom_strobe_info_new((CpucomStrobeInfo *)(uintptr_t)(acStack_30));
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
   uVar9 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 3);
   uVar9 = uVar9 & 0xff;
@@ -200,7 +201,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   uVar9 = lookup_two_byte_table_entry_1045a89c(uVar8,uVar9,uVar10 & 0xff);
   param_2[0x14] = uVar9;
   param_2[0x15] = 10;
-  cpucom_strobe_info_delete(acStack_30,2);
+  cpucom_strobe_info_delete((CpucomStrobeInfo *)(uintptr_t)(acStack_30), 2);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_4c), 2);
   cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_98), 2);
   cpucom_ae_info_delete((CpucomAeInfo *)(acStack_ac),2);

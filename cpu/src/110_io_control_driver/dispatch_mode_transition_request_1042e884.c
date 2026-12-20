@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 
@@ -111,11 +112,11 @@ LAB_1042ead0:
     break;
   case '\a':
     set_struct_field_at_offset_4(param_3,1);
-    cpucom_pkt_n_new(&frame_.aiStack_1c);
+    cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(&frame_.aiStack_1c));
     cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(param_1[0x18]),&frame_.aiStack_1c);
-    uVar11 = cpucom_pkt_n_get_u32_0(&frame_.aiStack_1c);
+    uVar11 = cpucom_pkt_n_get_u32_0((CpucomPktN *)(uintptr_t)(&frame_.aiStack_1c));
     write_word_to_struct_array(param_3,uVar11,0);
-    cpucom_pkt_n_delete(&frame_.aiStack_1c,2);
+    cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(&frame_.aiStack_1c), 2);
     return 0;
   case '\b':
     puVar6 = (uint32_t *)add_eight_to_param(param_3);

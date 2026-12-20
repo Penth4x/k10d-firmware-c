@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_pkt_n.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 
@@ -28,25 +29,25 @@ void build_and_send_two_param_message(int param_1,int param_2)
   uint32_t uVar5;
   byte abStack_64 [80];
   cls_105a6f84 cStack_14;
-  cpucom_pkt_n_new(&cStack_14);
+  cpucom_pkt_n_new((CpucomPktN *)(uintptr_t)(&cStack_14));
   iVar1 = cpucom_channel_mgr_get_instance();
   cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)(*(int *)(iVar1 + 0x1c)),&cStack_14);
   if (param_2 == 0) {
-    pvVar2 = (void *)cpucom_pkt_n_get_byte0((int *)&cStack_14);
-    pvVar3 = (void *)cpucom_pkt_n_get_byte1((int *)&cStack_14);
+    pvVar2 = (void *)cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    pvVar3 = (void *)cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
     format_string_to_buffer_10545140(abStack_64,(char *)0x105b9828/*ROM*/,pvVar2,pvVar3);
   }
   else {
-    pvVar2 = (void *)cpucom_pkt_n_get_byte0((int *)&cStack_14);
-    pvVar3 = (void *)cpucom_pkt_n_get_byte1((int *)&cStack_14);
-    uVar4 = cpucom_pkt_n_get_byte2((int *)&cStack_14);
-    uVar5 = cpucom_pkt_n_get_byte3((int *)&cStack_14);
+    pvVar2 = (void *)cpucom_pkt_n_get_byte0((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    pvVar3 = (void *)cpucom_pkt_n_get_byte1((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    uVar4 = cpucom_pkt_n_get_byte2((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
+    uVar5 = cpucom_pkt_n_get_byte3((CpucomPktN *)(uintptr_t)((int *)&cStack_14));
     format_string_to_buffer_10545140(abStack_64,(char *)0x105b980c/*ROM*/,pvVar2,pvVar3,uVar4,uVar5);
   }
   pvVar2 = (void *)menu_item_register(*(int *)(param_1 + 0x38),0x4000002);
   glyph_draw(pvVar2,abStack_64);
   (((vtbl_entry*)(*(int *)((int)pvVar2 + 0xc)))[1].fn)
             ((int)pvVar2 + (int)*(short *)(*(int *)((int)pvVar2 + 0xc) + 8),1);
-  cpucom_pkt_n_delete(&cStack_14,2);
+  cpucom_pkt_n_delete((CpucomPktN *)(uintptr_t)(&cStack_14), 2);
   return;
 }
