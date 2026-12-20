@@ -1,4 +1,4 @@
-/* @k10d dispatch_ui_request_handler @ 0x104925fe
+/* @k10d ui_dispatch_request_handler @ 0x104925fe
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 #include "osd_triple_buffer.h"
 #include "osd_surface_mgr.h"
 
-uint32_t dispatch_ui_request_handler(void *param_1)
+uint32_t ui_dispatch_request_handler(void *param_1)
 
 {
   int iVar1;

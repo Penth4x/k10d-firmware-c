@@ -1,4 +1,4 @@
-/* @k10d set_field_at_offset_0x18 @ 0x104927e2
+/* @k10d ui_screen_stub_ret @ 0x104928e0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * @end */
@@ -6,9 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t set_field_at_offset_0x18(void *param_1,uint8_t param_2)
-
+uint32_t ui_screen_stub_ret(uint32_t param_1)
 {
-  set_byte_at_offset_0x20_10492b6e(*(int *)((int)param_1 + 0x18),param_2);
-  return 1;
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
 }

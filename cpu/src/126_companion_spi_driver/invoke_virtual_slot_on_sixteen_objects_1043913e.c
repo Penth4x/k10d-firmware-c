@@ -18,7 +18,7 @@ void invoke_virtual_slot_on_sixteen_objects_1043913e(uint32_t param_x0)
 {
   int *piVar1;
   
-  piVar1 = (int *)get_or_init_singleton_object_104929a0();
+  piVar1 = (int *)ui_screen_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   piVar1 = (int *)sr_driver_singleton();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);

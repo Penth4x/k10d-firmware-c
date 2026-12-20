@@ -1,4 +1,4 @@
-/* @k10d invoke_virtual_method_on_nested_object_1049273c @ 0x1049273c
+/* @k10d ui_invalidate_active_view @ 0x1049273c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "osd_surface_mgr.h"
 
-uint32_t invoke_virtual_method_on_nested_object_1049273c(void *param_1)
+uint32_t ui_invalidate_active_view(void *param_1)
 
 {
   int iVar1;

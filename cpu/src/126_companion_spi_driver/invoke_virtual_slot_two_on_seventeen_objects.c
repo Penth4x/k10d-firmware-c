@@ -24,7 +24,7 @@ void invoke_virtual_slot_two_on_seventeen_objects(uint32_t this_ptr, uint32_t un
    * The "this" pointer is adjusted by the 16-bit signed adj field in the
    * vtable entry; the second argument is always 0. */
 
-  obj = (int *)get_or_init_singleton_object_104929a0();
+  obj = (int *)ui_screen_mgr_get_instance();
   vt = (vtbl_entry *)(*obj);
   vt[2].fn((int)obj + (int)vt[2].adj, 0);
 

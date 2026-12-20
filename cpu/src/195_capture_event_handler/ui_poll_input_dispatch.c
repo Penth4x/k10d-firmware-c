@@ -1,4 +1,4 @@
-/* @k10d poll_input_and_dispatch_event @ 0x10492824
+/* @k10d ui_poll_input_dispatch @ 0x10492824
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -10,13 +10,13 @@
  *   using pop_stack_frame_and_swap and copies 8 bytes to a stack structure. It then
  *   performs a virtual call on param_1 (slot 2) and, if successful, checks additional
  *   object fields. If specific event codes (0x1e or 0xe6) are detected, it calls
- *   get_and_process_pointer. The function returns 1 upon completion.
+ *   ui_process_pointer_event. The function returns 1 upon completion.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t poll_input_and_dispatch_event(int *param_1,int *param_2)
+uint32_t ui_poll_input_dispatch(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -43,7 +43,7 @@ uint32_t poll_input_and_dispatch_event(int *param_1,int *param_2)
              (**(code **)(iVar2 + 0x2c))
                        (param_1[3] + (int)*(short *)(iVar2 + 0x28),iVar1,aiStack_1c[2]),
              iVar1 == 0x1e || (iVar1 == 0xe6)))) {
-        get_and_process_pointer((uint32_t)(param_1));
+        ui_process_pointer_event((uint32_t)(param_1));
       }
     }
   }

@@ -1,11 +1,11 @@
-/* @k10d check_virtual_slot2_condition @ 0x104929d2
+/* @k10d ui_screen_mgr_check_ready @ 0x104929d2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
  *   Returns true if a virtual method result and two other function results share a common
  *   set bit.
  * summary:
- *   Retrieves an object pointer via get_or_create_singleton_object_10492ade, invokes
+ *   Retrieves an object pointer via ui_event_task_get_instance, invokes
  *   virtual slot 2 with argument 0, and combines the result with values from
  *   ui_screen_init_sram_regions and reset_sram_flag_at_0x8005a15c using bitwise AND. The
  *   final boolean indicates whether all three values have at least one bit in common. The
@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 
-bool check_virtual_slot2_condition(void)
+bool ui_screen_mgr_check_ready(void)
 
 {
   int *piVar1;
@@ -24,7 +24,7 @@ bool check_virtual_slot2_condition(void)
   uint uVar3;
   byte bVar4;
   
-  piVar1 = (int *)get_or_create_singleton_object_10492ade();
+  piVar1 = (int *)ui_event_task_get_instance();
   uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   uVar3 = ui_screen_init_sram_regions();
   bVar4 = reset_sram_flag_at_0x8005a15c();

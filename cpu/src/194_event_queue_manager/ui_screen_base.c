@@ -139,7 +139,7 @@ uint32_t menu_item_register(int screen_ctx, uint32_t item_desc)
 uint32_t ui_screen_request_sync_code8(UiScreenBase *self)
 
 {
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   ui_request_sync((int)(uintptr_t)self,8);
   return 1;
 }
@@ -153,7 +153,7 @@ uint32_t ui_screen_request_sync_pair_a(UiScreenBase *self, int arg)
 {
   int code;
 
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   if (arg == 0) {
     code = 0x40;
   }
@@ -173,7 +173,7 @@ uint32_t ui_screen_request_sync_pair_b(UiScreenBase *self, int arg)
 {
   int code;
 
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   if (arg == 0) {
     code = 0x100;
   }
@@ -204,7 +204,7 @@ uint32_t ui_screen_set_active_byte(UiScreenBase *self,uint8_t value)
 uint32_t ui_screen_request_sync_code4(UiScreenBase *self)
 
 {
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   ui_request_sync((int)(uintptr_t)self,4);
   check_kernel_call_success_10459fea(0x8);
   return 1;
@@ -217,8 +217,8 @@ uint32_t ui_screen_request_sync_code4(UiScreenBase *self)
  *   Calls an initialization helper, conditionally updates a parameter, and forwards a
  *   struct field to a second helper.
  * summary:
- *   The function first calls empty_stub_104928e0 unconditionally. If param_2 is non-zero,
- *   it calls call_subroutine_on_field_0x18_104924d4 with param_1. Finally, it reads the
+ *   The function first calls ui_screen_stub_ret unconditionally. If param_2 is non-zero,
+ *   it calls ui_screen_destroy_event_ctx with param_1. Finally, it reads the
  *   4-byte value at offset 0x18 of the object pointed to by param_1 and passes it along
  *   with param_2 to signal_or_wait_on_semaphore. The specific roles of the callees and the
  *   object structure are unknown.
@@ -227,9 +227,9 @@ uint32_t ui_screen_request_sync_code4(UiScreenBase *self)
 void ui_screen_dispatch_state_update(UiScreenBase *self,uint32_t arg)
 
 {
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   if (arg != 0) {
-    call_subroutine_on_field_0x18_104924d4((int)(uintptr_t)self);
+    ui_screen_destroy_event_ctx((int)(uintptr_t)self);
   }
   signal_or_wait_on_semaphore((uint32_t)(uintptr_t)self->event_ctx,arg);
   return;
@@ -491,9 +491,9 @@ void ui_screen_delete(UiScreenBase *self, uint flags)
  *   Calls an unknown helper, posts a UI sync request with code 2, and sets byte offset 0x1d
  *   of the context to 1.
  * summary:
- *   The function takes a context pointer, calls empty_stub_104928e0, then calls
+ *   The function takes a context pointer, calls ui_screen_stub_ret, then calls
  *   ui_request_sync with the context and code 2. It sets the byte at offset 0x1d of the
- *   context to 1 and returns 1. The role of empty_stub_104928e0 is unknown, and the
+ *   context to 1 and returns 1. The role of ui_screen_stub_ret is unknown, and the
  *   specific meaning of the context structure is not determinable from the pseudocode
  *   alone.
  * @end */
@@ -501,7 +501,7 @@ void ui_screen_delete(UiScreenBase *self, uint flags)
 uint32_t ui_screen_request_sync_set_active(UiScreenBase *self)
 
 {
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   ui_request_sync((int)self,2);
   self->active_byte = 1;
   return 1;
@@ -514,8 +514,8 @@ uint32_t ui_screen_request_sync_set_active(UiScreenBase *self)
  *   Clears a byte at offset 0x1d in the object, calls two helpers, and posts a UI sync
  *   request with code 0x10.
  * summary:
- *   The function first calls empty_stub_104928e0, then writes 0 to the byte at self +
- *   0x1d. It subsequently calls call_subroutine_on_field_0x18_104924d4 with the object
+ *   The function first calls ui_screen_stub_ret, then writes 0 to the byte at self +
+ *   0x1d. It subsequently calls ui_screen_destroy_event_ctx with the object
  *   pointer and finally invokes ui_request_sync with code 0x10. It returns 1
  *   unconditionally.
  * @end */
@@ -523,9 +523,9 @@ uint32_t ui_screen_request_sync_set_active(UiScreenBase *self)
 uint32_t ui_screen_reset_active_sync(UiScreenBase *self)
 
 {
-  empty_stub_104928e0(0);
+  ui_screen_stub_ret(0);
   self->active_byte = 0;
-  call_subroutine_on_field_0x18_104924d4((int)self);
+  ui_screen_destroy_event_ctx((int)self);
   ui_request_sync((int)self,0x10);
   return 1;
 }
@@ -599,7 +599,7 @@ uint32_t ui_screen_init_sram_regions(void)
  * purpose:
  *   Writes return values of two helper functions into a struct at offsets 0x14 and 0x18.
  * summary:
- *   The function calls get_or_create_singleton_object_10492ade and stores the result at
+ *   The function calls ui_event_task_get_instance and stores the result at
  *   self + 0x18. It then calls osd_surface_mgr_get_instance and stores the result at
  *   self + 0x14. It returns 1 unconditionally. The specific roles of the callee
  *   functions and the struct fields are not determinable from the provided pseudocode.
@@ -610,7 +610,7 @@ uint32_t ui_screen_bind_singletons(UiScreenBase *self)
   int evt_ctx;
   uint32_t *surf_mgr;
 
-  evt_ctx = get_or_create_singleton_object_10492ade();
+  evt_ctx = ui_event_task_get_instance();
   self->event_ctx = (void *)evt_ctx;
   surf_mgr = (uint32_t *)osd_surface_mgr_get_instance();
   self->surface_mgr = (void *)surf_mgr;
@@ -690,37 +690,37 @@ uint32_t ui_request_dispatch(UiScreenBase *self, uint32_t arg, UiRequestMsg *msg
   (void)arg;
   matched = ui_screen_test_flag(msg, 2);
   if (matched) {
-    dispatch_ui_request_handler(self);
+    ui_dispatch_request_handler(self);
     bit = 0x2;
   }
   else {
     matched = ui_screen_test_flag(msg, 4);
     if (matched) {
-      invoke_virtual_method_on_nested_object_1049273c(self);
+      ui_invalidate_active_view(self);
       bit = 0x4;
     }
     else {
       matched = ui_screen_test_flag(msg, 8);
       if (matched) {
-        deactivate_ui_request_object(self);
+        ui_deactivate_request(self);
         bit = 0x8;
       }
       else {
         matched = ui_screen_test_flag(msg, 0x10);
         if (matched) {
-          deactivate_ui_screen(self);
+          ui_deactivate_screen(self);
           bit = 0x10;
         }
         else {
           matched = ui_screen_test_flag(msg, 0x20);
           if (matched) {
-            set_field_at_offset_0x18(self, 1);
+            ui_set_event_ctx_byte(self, 1);
             bit = 0x20;
           }
           else {
             matched = ui_screen_test_flag(msg, 0x40);
             if (matched) {
-              set_field_at_offset_0x18(self, 0);
+              ui_set_event_ctx_byte(self, 0);
               bit = 0x40;
             }
             else {
@@ -737,7 +737,7 @@ uint32_t ui_request_dispatch(UiScreenBase *self, uint32_t arg, UiRequestMsg *msg
                                      (int)((vtbl_entry *)(uintptr_t)(const void *)self->vtable)[2].adj);
                   if (ready != 0) {
                     payload_ptr = (int *)ui_screen_get_msg_ptr(msg);
-                    poll_input_and_dispatch_event((int *)self, payload_ptr);
+                    ui_poll_input_dispatch((int *)self, payload_ptr);
                   }
                   goto done_dispatch;
                 }
@@ -754,7 +754,7 @@ uint32_t ui_request_dispatch(UiScreenBase *self, uint32_t arg, UiRequestMsg *msg
 done_dispatch:
   matched = ui_screen_test_flag(msg, 0x10);
   if (!matched) {
-    invoke_virtual_method_on_nested_object_1049273c(self);
+    ui_invalidate_active_view(self);
   }
   return 1;
 }

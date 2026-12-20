@@ -1,4 +1,4 @@
-/* @k10d init_two_objects_with_ids @ 0x10492962
+/* @k10d ui_init_event_flag_objects @ 0x10492962
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void init_two_objects_with_ids(void)
+void ui_init_event_flag_objects(void)
 
 {
   cls_105a2af8_new((cls_105a2af8 *)0x80048f20/*SDRAM*/);

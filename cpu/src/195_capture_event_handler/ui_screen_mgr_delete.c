@@ -1,4 +1,4 @@
-/* @k10d cls_105b42fc_delete @ 0x10492aa8
+/* @k10d ui_screen_mgr_delete @ 0x10492aa8
  * name: verified (structural evidence: stores vtable 0x105b42fc to *this; heap_free(this) under (param_2 & 1))
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b42fc_delete(cls_105b42fc *param_1,uint param_2)
+void ui_screen_mgr_delete(cls_105b42fc *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b42fc *)0x0) {

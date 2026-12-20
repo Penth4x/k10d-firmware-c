@@ -1,4 +1,4 @@
-/* @k10d get_and_process_pointer @ 0x104927ca
+/* @k10d ui_process_pointer_event @ 0x104927ca
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_and_process_pointer(uint32_t param_x0)
+uint32_t ui_process_pointer_event(uint32_t param_x0)
 
 {
   uint32_t *puVar1;

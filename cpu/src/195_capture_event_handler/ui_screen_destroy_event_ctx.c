@@ -1,4 +1,4 @@
-/* @k10d call_subroutine_on_field_0x18_104924d4 @ 0x104924d4
+/* @k10d ui_screen_destroy_event_ctx @ 0x104924d4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_subroutine_on_field_0x18_104924d4(int param_1)
+void ui_screen_destroy_event_ctx(int param_1)
 
 {
   destroy_twai_sem_object(*(uint32_t *)(param_1 + 0x18));

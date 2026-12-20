@@ -5955,24 +5955,24 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b42fc_delete
+	.DATA.L	_ui_screen_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_check_virtual_slot2_condition
+	.DATA.L	_ui_screen_mgr_check_ready
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_with_zero
+	.DATA.L	_ui_screen_mgr_invalidate
 	.DATA.L	0x00000000
-	.DATA.L	_call_virtual_slot_4_on_object
+	.DATA.L	_ui_screen_mgr_dispatch
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_10492a5c
+	.DATA.L	_ui_screen_mgr_diag_taskstack
 	.SECTION	VT_105b432c, CONST, LOCATE=0x105b432c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105b432c_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_with_defaults
+	.DATA.L	_ui_event_task_init_fields
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10492b60
+	.DATA.L	_ui_event_task_stub_true
 	.SECTION	VT_105b43cc, CONST, LOCATE=0x105b43cc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

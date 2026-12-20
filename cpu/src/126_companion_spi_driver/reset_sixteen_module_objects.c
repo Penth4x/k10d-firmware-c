@@ -6,7 +6,7 @@
  *   object with argument 0.
  * summary:
  *   The function calls 16 distinct accessor functions
- *   (get_or_init_singleton_object_104929a0 through get_or_init_singleton_object_10516bf2)
+ *   (ui_screen_mgr_get_instance through get_or_init_singleton_object_10516bf2)
  *   to obtain object pointers. For each pointer, it performs a Cfront-style virtual call to
  *   slot 2 (offset 0x1c in the vtable) with the object as 'this' and 0 as the first
  *   argument. This pattern typically indicates a reset, clear, or initialization operation
@@ -28,7 +28,7 @@ void reset_sixteen_module_objects(uint32_t param_x0, uint32_t param_x1)
 {
   int *piVar1;
   
-  piVar1 = (int *)get_or_init_singleton_object_104929a0();
+  piVar1 = (int *)ui_screen_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)sr_driver_singleton();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);

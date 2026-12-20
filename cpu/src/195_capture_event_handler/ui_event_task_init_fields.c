@@ -1,4 +1,4 @@
-/* @k10d init_object_fields_with_defaults @ 0x10492b10
+/* @k10d ui_event_task_init_fields @ 0x10492b10
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t init_object_fields_with_defaults(cls_105b432c *param_1)
+uint32_t ui_event_task_init_fields(cls_105b432c *param_1)
 
 {
   alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x10,0x1000,4);

@@ -696,7 +696,7 @@
 	.SECTION	FP_10011f80, CONST, LOCATE=0x10011f80
 	.DATA.L	_initialize_object_array_1048439c
 	.SECTION	FP_10011f84, CONST, LOCATE=0x10011f84
-	.DATA.L	_init_two_objects_with_ids
+	.DATA.L	_ui_init_event_flag_objects
 	.SECTION	FP_10011f88, CONST, LOCATE=0x10011f88
 	.DATA.L	_init_object_and_call_helper
 	.SECTION	FP_10011f8c, CONST, LOCATE=0x10011f8c
@@ -9692,7 +9692,7 @@
 	.SECTION	FP_105b42f8, CONST, LOCATE=0x105b42f8
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_105b4350, CONST, LOCATE=0x105b4350
-	.DATA.L	_empty_stub_10492b64
+	.DATA.L	_ui_event_task_stub_ret
 	.SECTION	FP_105b4358, CONST, LOCATE=0x105b4358
 	.DATA.L	_process_object_event_with_semaphores
 	.SECTION	FP_105b4368, CONST, LOCATE=0x105b4368

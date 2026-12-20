@@ -1,4 +1,4 @@
-/* @k10d wait_and_copy_status_word @ 0x104928e2
+/* @k10d ui_wait_copy_status @ 0x104928e2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 #include "funcs.h"
 #include "osd_event_mgr.h"
 
-void wait_and_copy_status_word(int param_1)
+void ui_wait_copy_status(int param_1)
 
 {
   int iVar1;
