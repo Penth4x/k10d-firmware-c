@@ -6,7 +6,7 @@
  *   data from two string sources.
  * summary:
  *   The function allocates a 0xa4-byte block from the heap if param_1 is NULL. It
- *   initializes the first field from a global pointer (via get_or_create_camera_object) and
+ *   initializes the first field from a global pointer (via media_root_mgr_get_instance) and
  *   zero-fills two 15-byte arrays at offsets 0x04 and 0x54. It then calls
  *   format_string_to_buffer_10545140 twice to copy data from static strings at 0x105b87dc
  *   and 0x105b87ec into the structure, using a context object managed by
@@ -29,7 +29,7 @@ uint32_t * allocate_and_init_struct_104b5828(uint32_t *param_1,uint32_t param_2,
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0xa4), param_1 != (uint32_t *)0x0)) {
     heap_alloc_one_byte_1045926e((int)&uStack_9);
-    iVar2 = get_or_create_camera_object();
+    iVar2 = media_root_mgr_get_instance();
     iVar1 = 0;
     *param_1 = *(uint32_t *)(iVar2 + 0xc);
     iVar2 = 0xf;

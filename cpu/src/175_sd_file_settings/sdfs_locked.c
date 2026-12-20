@@ -537,9 +537,9 @@ uint32_t sdfs_locked_get_last_error(SdFsLocked *self)
  *   0xc.
  * summary:
  *   The function calls call_kernel_with_short_id on the pointer (param_1 + 0xc), then
- *   invokes dispatch_param_if_valid with param_1 through param_5 (passing param_5 via a
+ *   invokes sdfs_locked_find_open_unlocked with param_1 through param_5 (passing param_5 via a
  *   stack slot), and finally calls check_kernel_call_success_10459d88 on the same (param_1
- *   + 0xc) pointer. It returns the value produced by dispatch_param_if_valid. The paired
+ *   + 0xc) pointer. It returns the value produced by sdfs_locked_find_open_unlocked. The paired
  *   calls on the 0xc field resemble a lock/unlock or enter/exit pair around the inner
  *   operation, but the specific role of those helpers is not established.
  * @end */
@@ -553,7 +553,7 @@ uint32_t sdfs_locked_find_first(SdFsLocked *self,void *param_2,char *param_3,uin
   puVar2 = (uint32_t *)auStack_20;
   call_kernel_with_short_id(self->mutex);
   *puVar2 = param_5;
-  uVar1 = dispatch_param_if_valid((int)(uintptr_t)self,param_2,param_3,param_4,(uint32_t *)*puVar2);
+  uVar1 = sdfs_locked_find_open_unlocked((int)(uintptr_t)self,param_2,param_3,param_4,(uint32_t *)*puVar2);
   check_kernel_call_success_10459d88(self->mutex);
   return uVar1;
 }
@@ -596,7 +596,7 @@ uint32_t sdfs_locked_find_next(SdFsLocked *self,void *param_2)
  *   them.
  * summary:
  *   The function takes two parameters and calls call_kernel_with_short_id with a pointer to
- *   param_1+0xc, then calls clear_pointer_if_set with both original parameters, and finally
+ *   param_1+0xc, then calls sdfs_locked_find_close_unlocked with both original parameters, and finally
  *   calls check_kernel_call_success_10459d88 with the same pointer to param_1+0xc. The
  *   specific roles of the callees are unknown, so the overall purpose is a sequence of
  *   three helper invocations.
@@ -605,7 +605,7 @@ void sdfs_locked_find_close(SdFsLocked *self,void *param_2)
 
 {
   call_kernel_with_short_id(self->mutex);
-  clear_pointer_if_set((int)(uintptr_t)self,param_2);
+  sdfs_locked_find_close_unlocked((int)(uintptr_t)self,param_2);
   check_kernel_call_success_10459d88(self->mutex);
   return;
 }
@@ -621,7 +621,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
   uint32_t uVar2;
   uint32_t *puVar3;
   uint32_t auStack_64[1];
-  struct {   /* stock S0-0x40 .. S0-0x8: the 0x18-byte record dispatch_param_if_valid fills, then the 0x20 object */
+  struct {   /* stock S0-0x40 .. S0-0x8: the 0x18-byte record sdfs_locked_find_open_unlocked fills, then the 0x20 object */
     uint32_t auStack_40[2];
     uint8_t uStack_38;
     uint8_t pad_0_[0x18 - 9];
@@ -636,7 +636,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
   sd_file_info_new((SdFileInfo *)&_cfg_40.cStack_28);
   _cfg_40.uStack_38 = 0;
   *puVar3 = (uintptr_t)(&_cfg_40.auStack_40[0]);
-  iVar1 = dispatch_param_if_valid((int)(uintptr_t)self,param_2,param_3,0,(uint32_t *)*puVar3);
+  iVar1 = sdfs_locked_find_open_unlocked((int)(uintptr_t)self,param_2,param_3,0,(uint32_t *)*puVar3);
   if (iVar1 != 0) {
     sd_file_info_assign((SdFileInfo *)(uintptr_t)param_5, (SdFileInfo *)&_cfg_40.cStack_28);
     uVar2 = 1;
@@ -644,7 +644,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
       uVar2 = 2;
     }
     uVar2 = sdfs_driver_open_entry(self->fs_driver, _cfg_40.auStack_40[1], uVar2, param_4);
-    clear_pointer_if_set((int)(uintptr_t)self,&_cfg_40.auStack_40[0]);
+    sdfs_locked_find_close_unlocked((int)(uintptr_t)self,&_cfg_40.auStack_40[0]);
   }
   check_kernel_call_success_10459d88(self->mutex);
   sd_file_info_delete((SdFileInfo *)&_cfg_40.cStack_28, 2);

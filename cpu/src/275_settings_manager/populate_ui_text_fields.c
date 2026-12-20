@@ -59,14 +59,14 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   frame_.acStack_16[7] = frame_.acStack_16[7] + '0';
   puVar5 = &param_1->field_0x40;
   fill_byte_array(puVar5,0x20,0x18);
-  iVar1 = return_ptr_1000008a(&frame_.uStack_9);
-  pcVar2 = (char *)return_ptr_1000008a(&frame_.uStack_9);
+  iVar1 = rom_info_get_model_name(&frame_.uStack_9);
+  pcVar2 = (char *)rom_info_get_model_name(&frame_.uStack_9);
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
     puVar5[iVar3] = *(uint8_t *)(iVar3 + iVar1);
   }
-  pcVar2 = (char *)return_ptr_1000008a(&frame_.uStack_9);
+  pcVar2 = (char *)rom_info_get_model_name(&frame_.uStack_9);
   iVar1 = count_string_bytes(pcVar2);
   iVar3 = count_string_bytes(frame_.acStack_16 + 1);
   while (iVar3 != 0) {

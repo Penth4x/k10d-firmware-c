@@ -9328,49 +9328,49 @@
 	.SECTION	FP_105ab500, CONST, LOCATE=0x105ab500
 	.DATA.L	_sdfs_locked_seek
 	.SECTION	FP_105ab554, CONST, LOCATE=0x105ab554
-	.DATA.L	_return_0_stub_10481e06
+	.DATA.L	_fat_null_formatter_prepare
 	.SECTION	FP_105ab55c, CONST, LOCATE=0x105ab55c
 	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	FP_105ab59c, CONST, LOCATE=0x105ab59c
-	.DATA.L	_cls_105ab560_delete
+	.DATA.L	_format_service_delete
 	.SECTION	FP_105ab5a4, CONST, LOCATE=0x105ab5a4
-	.DATA.L	_dispatch_two_case_handler
+	.DATA.L	_format_service_on_event
 	.SECTION	FP_105ab5e4, CONST, LOCATE=0x105ab5e4
-	.DATA.L	_cls_105ab5a8_delete
+	.DATA.L	_drive_mount_table_delete
 	.SECTION	FP_105ab5ec, CONST, LOCATE=0x105ab5ec
-	.DATA.L	_call_slot2_on_offset4
+	.DATA.L	_drive_mount_table_notify
 	.SECTION	FP_105ab5f4, CONST, LOCATE=0x105ab5f4
 	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105ab5fc, CONST, LOCATE=0x105ab5fc
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105ab614, CONST, LOCATE=0x105ab614
-	.DATA.L	_return_0_stub_10482214
+	.DATA.L	_block_dev_base_slot_2
 	.SECTION	FP_105ab61c, CONST, LOCATE=0x105ab61c
-	.DATA.L	_return_0_stub_10482218
+	.DATA.L	_block_dev_base_slot_3
 	.SECTION	FP_105ab624, CONST, LOCATE=0x105ab624
-	.DATA.L	_empty_stub_1048221c
+	.DATA.L	_block_dev_base_slot_4
 	.SECTION	FP_105ab62c, CONST, LOCATE=0x105ab62c
-	.DATA.L	_empty_stub_1048221e
+	.DATA.L	_block_dev_base_slot_5
 	.SECTION	FP_105ab634, CONST, LOCATE=0x105ab634
-	.DATA.L	_return_0_stub_10482220
+	.DATA.L	_block_dev_base_slot_6
 	.SECTION	FP_105ab63c, CONST, LOCATE=0x105ab63c
-	.DATA.L	_return_0_stub_10482224
+	.DATA.L	_block_dev_base_slot_7
 	.SECTION	FP_105ab644, CONST, LOCATE=0x105ab644
-	.DATA.L	_return_0_stub_10482228
+	.DATA.L	_block_dev_base_slot_8
 	.SECTION	FP_105ab64c, CONST, LOCATE=0x105ab64c
-	.DATA.L	_FUN_1048222c
+	.DATA.L	_block_dev_base_slot_9
 	.SECTION	FP_105ab654, CONST, LOCATE=0x105ab654
-	.DATA.L	_return_0_stub_10482230
+	.DATA.L	_block_dev_base_slot_10
 	.SECTION	FP_105ab65c, CONST, LOCATE=0x105ab65c
-	.DATA.L	_empty_stub_10482234
+	.DATA.L	_block_dev_base_slot_11
 	.SECTION	FP_105ab664, CONST, LOCATE=0x105ab664
-	.DATA.L	_return_0xffffffff_stub_10482236
+	.DATA.L	_block_dev_base_get_capacity
 	.SECTION	FP_105ab66c, CONST, LOCATE=0x105ab66c
-	.DATA.L	_return_0x200_stub_1048223c
+	.DATA.L	_block_dev_base_get_sector_size
 	.SECTION	FP_105ab674, CONST, LOCATE=0x105ab674
-	.DATA.L	_return_0_stub_10482242
+	.DATA.L	_block_dev_base_is_write_protected
 	.SECTION	FP_105ab684, CONST, LOCATE=0x105ab684
-	.DATA.L	_cls_105ab600_delete
+	.DATA.L	_block_dev_base_delete
 	.SECTION	FP_105ab68c, CONST, LOCATE=0x105ab68c
 	.DATA.L	_dispatch_single_subobj
 	.SECTION	FP_105ab694, CONST, LOCATE=0x105ab694
@@ -9378,39 +9378,39 @@
 	.SECTION	FP_105ab69c, CONST, LOCATE=0x105ab69c
 	.DATA.L	_FUN_10427d64
 	.SECTION	FP_105ab744, CONST, LOCATE=0x105ab744
-	.DATA.L	_empty_stub_10482bc2
+	.DATA.L	_usb_host_channel_stop
 	.SECTION	FP_105ab74c, CONST, LOCATE=0x105ab74c
-	.DATA.L	_dispatch_virtual_slot_10_10482bc4
+	.DATA.L	_usb_host_channel_open_file
 	.SECTION	FP_105ab754, CONST, LOCATE=0x105ab754
-	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c14
+	.DATA.L	_usb_host_channel_close_file
 	.SECTION	FP_105ab75c, CONST, LOCATE=0x105ab75c
-	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c62
+	.DATA.L	_usb_host_channel_abort
 	.SECTION	FP_105ab764, CONST, LOCATE=0x105ab764
-	.DATA.L	_dispatch_virtual_slot_10_10482cb0
+	.DATA.L	_usb_host_channel_read
 	.SECTION	FP_105ab76c, CONST, LOCATE=0x105ab76c
-	.DATA.L	_dispatch_virtual_slot_10_10482d06
+	.DATA.L	_usb_host_channel_write
 	.SECTION	FP_105ab774, CONST, LOCATE=0x105ab774
-	.DATA.L	_FUN_10482d5c
+	.DATA.L	_usb_host_channel_is_locked
 	.SECTION	FP_105ab77c, CONST, LOCATE=0x105ab77c
-	.DATA.L	_dispatch_virtual_state_handler
+	.DATA.L	_usb_host_channel_on_transfer
 	.SECTION	FP_105ab78c, CONST, LOCATE=0x105ab78c
-	.DATA.L	_cls_105ab720_delete
+	.DATA.L	_usb_host_channel_delete
 	.SECTION	FP_105ab794, CONST, LOCATE=0x105ab794
-	.DATA.L	_dispatch_virtual_slot_10_10482bc4
+	.DATA.L	_usb_host_channel_open_file
 	.SECTION	FP_105ab79c, CONST, LOCATE=0x105ab79c
-	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c14
+	.DATA.L	_usb_host_channel_close_file
 	.SECTION	FP_105ab7a4, CONST, LOCATE=0x105ab7a4
-	.DATA.L	_invoke_virtual_slot_10_with_guard_10482c62
+	.DATA.L	_usb_host_channel_abort
 	.SECTION	FP_105ab7ac, CONST, LOCATE=0x105ab7ac
-	.DATA.L	_dispatch_virtual_slot_10_10482cb0
+	.DATA.L	_usb_host_channel_read
 	.SECTION	FP_105ab7b4, CONST, LOCATE=0x105ab7b4
-	.DATA.L	_dispatch_virtual_slot_10_10482d06
+	.DATA.L	_usb_host_channel_write
 	.SECTION	FP_105ab7c4, CONST, LOCATE=0x105ab7c4
-	.DATA.L	_cls_105ab720_delete
+	.DATA.L	_usb_host_channel_delete
 	.SECTION	FP_105ab7cc, CONST, LOCATE=0x105ab7cc
-	.DATA.L	_FUN_10482d5c
+	.DATA.L	_usb_host_channel_is_locked
 	.SECTION	FP_105ab7d4, CONST, LOCATE=0x105ab7d4
-	.DATA.L	_dispatch_virtual_state_handler
+	.DATA.L	_usb_host_channel_on_transfer
 	.SECTION	FP_105ab824, CONST, LOCATE=0x105ab824
 	.DATA.L	_return_1_stub_10483242
 	.SECTION	FP_105ab82c, CONST, LOCATE=0x105ab82c

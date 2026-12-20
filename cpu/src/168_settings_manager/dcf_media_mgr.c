@@ -31,7 +31,7 @@ uint32_t dcf_media_mgr_get_instance(void)
  * summary:
  *   The function calls cls_105aa8bc_new(0) and stores the result in param_1+4. It then
  *   calls init_pair_zero_minus_one, retrieves a pointer via
- *   get_or_create_sram_object_104816ee, and uses sdfs_locked_get_drive_offset to populate a
+ *   storage_subsystem_get_instance, and uses sdfs_locked_get_drive_offset to populate a
  *   local array. Finally, it performs a virtual call to slot 2 of the newly allocated sub-
  *   object (using the this-adjustment idiom) and calls free_if_flag_set_1047c8f8 before
  *   returning the virtual call's result. The specific camera subsystem role is not
@@ -46,7 +46,7 @@ uint32_t dcf_media_mgr_init(DcfMediaMgr *self)
   
   self->media_handler = (void *)cls_105aa8bc_new(0);
   init_pair_zero_minus_one(aiStack_10);
-  iVar2 = get_or_create_sram_object_104816ee();
+  iVar2 = storage_subsystem_get_instance();
   aiStack_10[0] = sdfs_locked_get_drive_offset((SdFsLocked *)(uintptr_t)(*(void **)(iVar2 + 0xc)), 0);
   aiStack_10[1] = 0;
   iVar2 = *(int *)self->media_handler;

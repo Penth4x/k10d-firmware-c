@@ -6,7 +6,7 @@
  *   completion.
  * summary:
  *   The function blocks on a semaphore at param_1+0x18, initializes a local buffer, and
- *   fetches a pointer via get_or_create_camera_object. It performs a virtual call on the
+ *   fetches a pointer via media_root_mgr_get_instance. It performs a virtual call on the
  *   retrieved object, passing param_1 and the local buffer, then signals a flag and the
  *   semaphore. The return value is 1 or 2 based on the first byte of the local buffer.
  * @end */
@@ -27,7 +27,7 @@ uint32_t wait_for_event_and_dispatch(int param_1)
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(acStack_e));
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   eventflag_clr_flg((uint32_t *)(param_1 + 8),4);
   iVar1 = *piVar2;

@@ -226,7 +226,7 @@ void fwupdater_init_kb_paths(FwUpdater *self, uint32_t arg2, uint32_t arg3, void
   int i;
 
   /* Populate SD filesystem object from camera object (+0xc). */
-  self->sd_fs_obj = *(void **)(get_or_create_camera_object() + 0xc);
+  self->sd_fs_obj = *(void **)(media_root_mgr_get_instance() + 0xc);
 
   /* Populate notify_obj and table_0x8a_val from SRAM config table entries 0x7f and 0x8a. */
   self->notify_obj = (void *)read_table_entry_field(get_or_init_sram_buffer_104277bc(), 0x7f);

@@ -51,7 +51,7 @@ void parse_sysparam_store_sections(int param_1)
   int iVar11;
   bool bVar12;
   
-  iVar6 = get_or_create_camera_object();
+  iVar6 = media_root_mgr_get_instance();
   piVar4 = *(int **)(iVar6 + 0xc);
   _frm.uStack_c = 0;
   _frm.uStack_bb0 = (uint32_t)(&_frm.cStack_2c);

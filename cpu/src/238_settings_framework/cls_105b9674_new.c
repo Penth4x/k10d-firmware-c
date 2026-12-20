@@ -26,7 +26,7 @@ uint32_t * cls_105b9674_new(uint32_t *param_1)
     param_1[0xb] = 0;
     param_1[0xc] = 0;
     param_1[0xd] = 0;
-    alloc_and_zero_20_bytes(param_1 + 0xe);
+    dcf_reply_buf_new(param_1 + 0xe);
     param_1[0x13] = 0;
     param_1[0x19] = 0;
     param_1[0x14] = 0;

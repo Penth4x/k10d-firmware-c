@@ -216,9 +216,9 @@ void sdfs_driver_shutdown(SdFsDriver *self)
  *   gate status.
  * summary:
  *   The function first checks if the screen is already enabled via
- *   screen_registry_cur_enabled. If not, it checks a condition via screen_enable_by_key; if
+ *   drive_mount_table_is_mounted. If not, it checks a condition via drive_mount_table_mount; if
  *   that passes, it attempts activation via sdfs_driver_mount_drive_slot. If activation fails,
- *   it calls clear_entry_flags_in_table, likely to reset or disable the screen state.
+ *   it calls drive_mount_table_unmount, likely to reset or disable the screen state.
  *   Returns true if the screen is active or successfully activated.
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -233,17 +233,17 @@ bool sdfs_driver_mount(SdFsDriver *self, uint8_t *entry_key)
   /* _DAT_80010030 is the registry base word; the original re-reads it fresh as the
      1st argument of each of these three calls (an intervening call may mutate it),
      so the read is intentionally repeated rather than hoisted. */
-  cur_enabled = screen_registry_cur_enabled((void *)(_DAT_80010030), entry_key);
+  cur_enabled = drive_mount_table_is_mounted((void *)(_DAT_80010030), entry_key);
   enabled = true;
   if (cur_enabled == '\0') {
-    key_ok = screen_enable_by_key((void *)(_DAT_80010030), entry_key);
+    key_ok = drive_mount_table_mount((void *)(_DAT_80010030), entry_key);
     if (key_ok == 0) {
       enabled = false;
     }
     else {
       enabled = sdfs_driver_mount_drive_slot(self, entry_key);
       if (!enabled) {
-        clear_entry_flags_in_table((void *)(_DAT_80010030), entry_key);
+        drive_mount_table_unmount((void *)(_DAT_80010030), entry_key);
       }
     }
   }
@@ -259,7 +259,7 @@ bool sdfs_driver_mount(SdFsDriver *self, uint8_t *entry_key)
  * summary:
  *   The function invokes an external function at 0x10544148 with param_2 and writes the
  *   32-bit result to offset 4 of the object pointed to by param_1. It then calls
- *   clear_entry_flags_in_table with a global pointer _DAT_80010030 and param_2, returning
+ *   drive_mount_table_unmount with a global pointer _DAT_80010030 and param_2, returning
  *   that result. The specific roles of the helpers and the struct layout are not
  *   determinable from the provided pseudocode and callees.
  * @end */
@@ -272,7 +272,7 @@ uint32_t sdfs_driver_unmount(SdFsDriver *self,uint8_t *param_2)
   
   uVar1 = process_data_with_retry_flag((void *)(param_2));
   self->last_err = uVar1;
-  uVar1 = clear_entry_flags_in_table((void *)_DAT_80010030/*SDRAM*/,param_2);
+  uVar1 = drive_mount_table_unmount((void *)_DAT_80010030/*SDRAM*/,param_2);
   return uVar1;
 }
 
@@ -665,7 +665,7 @@ bool sdfs_driver_format_drive(SdFsDriver *self,void *param_2,char *param_3)
  *   Queries a virtual method on an object retrieved from a global pointer and returns true
  *   if the result is zero.
  * summary:
- *   The function calls lookup_table_entry_by_index_10482026 with the global pointer
+ *   The function calls drive_mount_table_get_dev with the global pointer
  *   _DAT_80010030 to obtain an object handle. It then performs a virtual call to slot 10
  *   (offset 0x54) of that object's vtable, passing the object as the 'this' pointer. The
  *   return value is compared to zero, indicating a boolean check on the object's state or a
@@ -678,7 +678,7 @@ bool sdfs_driver_is_write_protected(SdFsDriver *self, uint32_t drive_idx)
 {
   int iVar1;
   
-  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(drive_idx));
+  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(drive_idx));
   iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].adj);
   return iVar1 == 0;
 }
@@ -690,7 +690,7 @@ bool sdfs_driver_is_write_protected(SdFsDriver *self, uint32_t drive_idx)
  *   Resolves an object from a global pointer and invokes a virtual method to return a
  *   boolean result.
  * summary:
- *   The function calls lookup_table_entry_by_index_10482026 with the global _DAT_80010030
+ *   The function calls drive_mount_table_get_dev with the global _DAT_80010030
  *   as an argument to obtain an object pointer. It then performs a virtual function call on
  *   this object, specifically accessing the vtable at offset 0x4c (slot 9) and applying a
  *   this-adjustment from offset 0x48. The return value of this virtual call is tested
@@ -703,7 +703,7 @@ bool sdfs_driver_is_mounted(SdFsDriver *self, uint32_t key_out)
 {
   int iVar1;
   
-  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(key_out));
+  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(key_out));
   iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj);
   return iVar1 != 0;
 }
@@ -862,7 +862,7 @@ uint32_t sdfs_driver_read_sectors(void *param_1,int param_2,uint32_t param_3,uin
   int iVar3;
   uint32_t uStack_10;
   
-  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
+  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if (iVar2 == 0) {
     uStack_10 = 0xffffffed;
@@ -899,7 +899,7 @@ uint32_t sdfs_driver_write_sectors(int param_1,int param_2,uint32_t param_3,uint
   int iVar3;
   uint32_t uStack_10;
   
-  iVar1 = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
+  iVar1 = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),(uint8_t *)(*(int *)((int)_DAT_80010030 + 0xc) + *(int *)param_1 * 8 + 4));
   iVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].fn)(((vtbl_entry*)(*(int *)(iVar1 + 4)))[9].adj + iVar1);
   if (iVar2 == 0) {
     uStack_10 = 0xffffffed;
@@ -1097,7 +1097,7 @@ bool sdfs_driver_raw_truncate(SdFsDriver *self,uint32_t param_2,uint32_t param_3
  *   stores the result or an error code in the container.
  * summary:
  *   The function retrieves a block from the system heap and looks up an entry using
- *   lookup_table_entry_by_index_10482026. It invokes virtual methods at offsets 0x1c and
+ *   drive_mount_table_get_dev. It invokes virtual methods at offsets 0x1c and
  *   0x3c to build and activate the object. On success, it initializes a sub-object via
  *   sdfs_driver_lookup_drive_slot and registers it with
  *   process_buffer_state_transition_1053f676; on failure, it sets the container's status
@@ -1121,7 +1121,7 @@ bool sdfs_driver_mount_drive_slot(SdFsDriver *self, void *entry_key)
 
   block = (void *)get_system_heap();
   block = (void *)mempool_get_block(block,(void *)0x200,2);
-  obj = lookup_table_entry_by_index_10482026((void*)(_DAT_80010030/*SDRAM*/),entry_key);
+  obj = drive_mount_table_get_dev((void*)(_DAT_80010030/*SDRAM*/),entry_key);
   bVar1 = true;
   vret = (((vtbl_entry*)(*(int *)(obj + 4)))[3].fn)
                  (((vtbl_entry*)(*(int *)(obj + 4)))[3].adj + obj,0);
@@ -1335,7 +1335,7 @@ uint32_t sdfs_driver_map_error(SdFsDriver *self,int param_2)
  *   Returns a byte offset computed as a base value plus an index times 8, or zero if the
  *   index lookup fails.
  * summary:
- *   Calls screen_key_find with a global pointer and param_2 to obtain an index. If the
+ *   Calls drive_mount_table_find_slot with a global pointer and param_2 to obtain an index. If the
  *   result is negative, returns 0. Otherwise, adds the result multiplied by 8 to the
  *   integer stored at offset 8 of param_1. The function appears to be a simple offset
  *   calculator for an 8-byte-stride table or array.
@@ -1348,7 +1348,7 @@ int sdfs_driver_lookup_drive_slot(SdFsDriver *self, uint8_t *key)
   int index;
   int base_offset;
 
-  index = screen_key_find((void *)_DAT_80010030/*SDRAM*/, key);
+  index = drive_mount_table_find_slot((void *)_DAT_80010030/*SDRAM*/, key);
   if (index < 0) {
     return 0;
   }

@@ -67,9 +67,9 @@ uint32_t initialize_camera_state_object(void *param_1)
   uint32_t uVar7;
   int *piVar8;
   void *pvVar9;
-  iVar5 = get_or_create_sram_object_104816ee();
+  iVar5 = storage_subsystem_get_instance();
   pvVar9 = *(void **)(iVar5 + 0xc);
-  get_or_create_sram_object_104816ee();
+  storage_subsystem_get_instance();
   piVar6 = (int *)get_or_create_ram_object();
   (((vtbl_entry*)(*piVar6))[2].fn)((int)piVar6 + (int)((vtbl_entry*)(*piVar6))[2].adj,0);
   piVar6 = (int *)get_or_create_singleton_10475f06();

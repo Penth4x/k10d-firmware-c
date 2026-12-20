@@ -356,9 +356,9 @@
 	.SECTION	DP_1001dd20, CONST, LOCATE=0x1001dd20
 	.DATA.L	_fat_codec_delete
 	.SECTION	DP_1001dd40, CONST, LOCATE=0x1001dd40
-	.DATA.L	_cls_105ab50c_delete
+	.DATA.L	_storage_subsystem_delete
 	.SECTION	DP_1001dd54, CONST, LOCATE=0x1001dd54
-	.DATA.L	_cls_105ab7d8_delete
+	.DATA.L	_media_root_mgr_delete
 	.SECTION	DP_1001dd68, CONST, LOCATE=0x1001dd68
 	.DATA.L	_cls_105ab808_delete
 	.SECTION	DP_1001dd7c, CONST, LOCATE=0x1001dd7c

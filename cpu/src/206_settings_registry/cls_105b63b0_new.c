@@ -26,7 +26,7 @@ uint32_t * cls_105b63b0_new(uint32_t *param_1)
     param_1[1] = 0x105b63e8/*ROM*/;
     param_1[6] = 0x105b6400/*ROM*/;
     param_1[0xf] = 0;
-    alloc_and_zero_20_bytes(param_1 + 0x10);
+    dcf_reply_buf_new(param_1 + 0x10);
     param_1[0x15] = 0;
     iVar2 = 1;
     iVar1 = 0;

@@ -50,7 +50,7 @@ void invoke_virtual_slot_two_on_seventeen_objects(uint32_t this_ptr, uint32_t un
   vt = (vtbl_entry *)(*obj);
   vt[2].fn((int)obj + (int)vt[2].adj, 0);
 
-  obj = (int *)get_or_create_camera_object();
+  obj = (int *)media_root_mgr_get_instance();
   vt = (vtbl_entry *)(*obj);
   vt[2].fn((int)obj + (int)vt[2].adj, 0);
 

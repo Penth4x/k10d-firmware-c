@@ -36,7 +36,7 @@ void dcf_host_handler_mgr_init(DcfHostHandlerMgr *self)
   handler = dcf_host_handler_new((DcfHostHandler *)0x0);
   self->host_handler = handler;
   uStack_c = 0;
-  iVar2 = get_or_create_sram_object_104816ee();
+  iVar2 = storage_subsystem_get_instance();
   uStack_c = *(uint32_t *)(iVar2 + 0x14);
   iVar2 = *(int *)self->host_handler;
   (((vtbl_entry*)(iVar2))[4].fn)

@@ -42,7 +42,7 @@ void reset_sixteen_module_objects(uint32_t param_x0, uint32_t param_x1)
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)cpucom_channel_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_create_camera_object();
+  piVar1 = (int *)media_root_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)cpucom_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);

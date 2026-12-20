@@ -40,7 +40,7 @@ static inline int sdfs_write(void *sd_fs, uint32_t handle, const void *buf, uint
 /* Get the SD filesystem object from the camera singleton */
 static inline void *sdfs_from_camera(void)
 {
-  return *(void **)((uint8_t *)get_or_create_camera_object() + 0xc);
+  return *(void **)((uint8_t *)media_root_mgr_get_instance() + 0xc);
 }
 
 #include "sd_file_info.h"

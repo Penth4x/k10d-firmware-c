@@ -13,7 +13,7 @@ void dispatch_event_to_object_104a2e78(cls_105b63b0 *param_1,int param_2)
   uint32_t uVar2;
   int iVar3;
   
-  initialize_struct_header(&param_1->field_0x40);
+  dcf_reply_buf_reset(&param_1->field_0x40);
   param_1->field_0x54 = (uintptr_t)((void *)param_2);
   uVar2 = 0;
   if (*(int *)(param_2 + 4) == 0) {

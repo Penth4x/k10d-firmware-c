@@ -24,7 +24,7 @@ void cls_105aa8bc_delete(cls_105aa8bc *param_1, uint param_2)
     fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)((char *)param_1 + 0x88)), 2);
     destroy_and_maybe_free_object(((char *)param_1 + 0x74),2);
     fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x48)), 2);
-    free_heap_if_flagged_10482f3c(((char *)param_1 + 0x34),2);
+    dcf_reply_buf_delete(((char *)param_1 + 0x34),2);
     cls_105a2af8_delete(((char *)param_1 + 0x2c),2);
     cls_105a2af8_delete(((char *)param_1 + 0x24),2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

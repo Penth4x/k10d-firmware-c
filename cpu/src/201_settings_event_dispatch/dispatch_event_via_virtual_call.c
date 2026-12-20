@@ -6,7 +6,7 @@
  *   signals completion.
  * summary:
  *   The function synchronizes using twai_sem_obj and sig_sem_obj on a semaphore at offset
- *   0x18. It calls get_or_create_camera_object to get a base pointer, dereferences offset 4
+ *   0x18. It calls media_root_mgr_get_instance to get a base pointer, dereferences offset 4
  *   to get an object, and performs a virtual call to slot 0x9c/8 (slot 19) passing the
  *   object, param_1, and a value from param_1+4. It also calls eventflag_clr_flg and
  *   twai_flg_obj to manage flags.
@@ -27,7 +27,7 @@ uint8_t dispatch_event_via_virtual_call(int param_1)
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(&auStack_e[0]));
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   eventflag_clr_flg((uint32_t *)(param_1 + 8),4);
   iVar1 = *piVar2;

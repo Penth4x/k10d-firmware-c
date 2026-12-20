@@ -243,13 +243,13 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
   param_1->field_0x4c = iVar3;
   if (iVar3 != 0) {
     cls_105d51fc_new((uint32_t *)(iVar3));
-    iVar4 = get_or_create_camera_object();
+    iVar4 = media_root_mgr_get_instance();
     *(uint32_t *)(iVar3 + 0x300) = *(uint32_t *)(iVar4 + 0xc);
     iVar4 = param_1->field_0x4c;
-    iVar3 = get_or_create_camera_object();
+    iVar3 = media_root_mgr_get_instance();
     *(uint32_t *)(iVar4 + 0x2fc) = *(uint32_t *)(iVar3 + 4);
     iVar4 = param_1->field_0x4c;
-    iVar3 = get_or_create_camera_object();
+    iVar3 = media_root_mgr_get_instance();
     *(uint32_t *)(iVar4 + 0x304) = *(uint32_t *)(iVar3 + 8);
     iVar3 = *(int *)param_1->field_0x4c;
     (((vtbl_entry*)(iVar3))[2].fn)((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar3))[2].adj,0);

@@ -6,7 +6,7 @@
  *   and builds an OSD info screen.
  * summary:
  *   Part of the lens_firmware_update module. It displays a 'NOW LOADING' string, then calls
- *   a virtual method on an object obtained from get_or_create_camera_object to read lens
+ *   a virtual method on an object obtained from media_root_mgr_get_instance to read lens
  *   data into a 0x10-byte buffer. If a size check (0x1c40) passes, it allocates a buffer
  *   and reads the full firmware image via virtual slots. It then parses the data to extract
  *   product number, serial number, and firmware version bytes into the object's fields.
@@ -65,7 +65,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   
   puVar14 = (uint *)auStackY_138;
   svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,7,s_Si6NOW_LOADING_10621d65 + 3,7,0xff,'\0');
-  iVar4 = get_or_create_camera_object();
+  iVar4 = media_root_mgr_get_instance();
   piVar11 = *(int **)(iVar4 + 0xc);
   sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_8c.cStack_8c));
   frame_.auStack_9c[0] = 0x6a;

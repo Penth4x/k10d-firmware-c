@@ -9,7 +9,7 @@
  *   offsets 0xc through 0x44. It retrieves these values by calling
  *   cpucom_channel_mgr_get_instance (five times),
  *   get_or_create_singleton_object_104bb22a, get_or_create_singleton_object_10485138,
- *   get_or_create_camera_object, and get_or_init_heap_block. It also calls wait_flg_obj to
+ *   media_root_mgr_get_instance, and get_or_init_heap_block. It also calls wait_flg_obj to
  *   initialize a sub-structure at offset 0x28 with a zero argument. The function returns 1
  *   upon completion.
  * @end */
@@ -38,7 +38,7 @@ uint32_t populate_object_from_globals(cls_105c2e90 *param_1)
   param_1->field_0x1c = *(uint32_t *)(iVar1 + 0x20);
   iVar1 = get_or_create_singleton_object_10485138();
   param_1->field_0xc = *(uint32_t *)(iVar1 + 8);
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   param_1->field_0x30 = *(uint32_t *)(iVar1 + 4);
   uVar2 = get_or_init_heap_block();
   param_1->field_0x44 = uVar2;

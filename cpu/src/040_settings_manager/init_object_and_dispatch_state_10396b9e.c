@@ -36,12 +36,12 @@ cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
   iVar1 = get_value_from_object();
   clear_flag_and_call_two_helpers_104d8346((uint32_t)add_offset_to_pointer_104df392(iVar1));
   heap_alloc_one_byte_1045926e((int)frame_.auStack_d);
-  uVar2 = FUN_10459356((uint32_t)(frame_.auStack_d));
+  uVar2 = rom_info_get_dcf_version((uint32_t)(frame_.auStack_d));
   format_string_to_buffer_10545140(frame_.auStack_1a,(char *)0x10562fe0/*ROM*/,(void *)((int)uVar2 >> 8),(void *)(uVar2 & 0xff));
   iVar1 = get_value_from_object();
   iVar1 = add_offset_to_pointer_104df392(iVar1);
   pcVar3 = (char *)return_pentax_corp_string_ptr((uint32_t)(frame_.auStack_d));
-  pcVar4 = (char *)return_ptr_1000008a(frame_.auStack_d);
+  pcVar4 = (char *)rom_info_get_model_name(frame_.auStack_d);
   set_three_object_properties(iVar1,pcVar3,frame_.auStack_1a,pcVar4);
   frame_.cStack_9 = '\0';
   iVar1 = get_value_from_object();

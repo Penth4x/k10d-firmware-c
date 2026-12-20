@@ -117,11 +117,11 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x3f66) = 0;
     *(uint8_t *)((int)param_1 + 0xfd99) = 0;
     wait_flg_obj(param_1 + 8,0);
-    iVar1 = get_or_create_camera_object();
+    iVar1 = media_root_mgr_get_instance();
     param_1[0x120] = *(uint32_t *)(iVar1 + 4);
-    iVar1 = get_or_create_camera_object();
+    iVar1 = media_root_mgr_get_instance();
     param_1[0x122] = *(uint32_t *)(iVar1 + 8);
-    iVar1 = get_or_create_camera_object();
+    iVar1 = media_root_mgr_get_instance();
     param_1[0x121] = *(uint32_t *)(iVar1 + 0xc);
     forward_three_args_to_helper_10459edc(param_1 + 2,1,1);
   }

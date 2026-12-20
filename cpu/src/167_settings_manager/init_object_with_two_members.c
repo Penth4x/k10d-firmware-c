@@ -23,9 +23,9 @@ uint32_t init_object_with_two_members(void *param_1)
   uVar1 = (uint32_t)(cls_105aa6e8_new(0));
   *(uint32_t *)((int)param_1 + 4) = uVar1;
   alloc_two_word_pair_1047a414(&_cfg_14.uStack_14);
-  iVar2 = get_or_create_sram_object_104816ee();
+  iVar2 = storage_subsystem_get_instance();
   _cfg_14.uStack_14 = *(uint32_t *)(iVar2 + 0xc);
-  iVar2 = get_or_create_sram_object_104816ee();
+  iVar2 = storage_subsystem_get_instance();
   _cfg_14.iStack_10 = sdfs_locked_get_drive_offset((SdFsLocked *)(uintptr_t)(*(void **)(iVar2 + 0xc)), 0);
   piVar3 = *(int **)((int)param_1 + 8);
   iVar2 = *piVar3;

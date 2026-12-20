@@ -31,7 +31,7 @@ DcfHostHandler *dcf_host_handler_new(DcfHostHandler *self)
     self->task_vtable = 0x105aab98/*ROM*/;
     self->task_state = 0xffffffff;
     self->host_iface = 0;
-    alloc_and_zero_20_bytes(self->reply_buf);
+    dcf_reply_buf_new(self->reply_buf);
     self->cur_msg = 0;
     fat_drive_desc_new(&self->drive_desc);
     alloc_and_init_small_object(&self->vol_w4c);
@@ -58,7 +58,7 @@ void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
     self->task_vtable = 0x105aab98/*ROM*/;
     destroy_and_maybe_free_object(&self->vol_w4c,2);
     fat_drive_desc_delete(&self->drive_desc, 2);
-    free_heap_if_flagged_10482f3c(self->reply_buf,2);
+    dcf_reply_buf_delete(self->reply_buf,2);
     cls_105a2b50_delete((cls_105a2b50 *)self->task_base,0);
     dcf_req_handler_delete(&self->req_iface,0);
     reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->vtable,0);
@@ -302,7 +302,7 @@ void dcf_host_handler_cmd_get_vol(DcfHostHandler *self, uint32_t param_2, uint32
 void dcf_host_handler_lock(DcfHostHandler *self)
 
 {
-  set_flag_and_call_helper_10482dbc(self->host_iface);
+  usb_host_channel_lock(self->host_iface);
   return;
 }
 
@@ -313,14 +313,14 @@ void dcf_host_handler_lock(DcfHostHandler *self)
  *   Invokes a single function on an object field at offset 0x28.
  * summary:
  *   The function dereferences param_1, reads the pointer stored at offset 0x28, and passes
- *   it as the sole argument to clear_flag_and_call_helper_10482dda. It acts as a thin
+ *   it as the sole argument to usb_host_channel_unlock. It acts as a thin
  *   wrapper or thunk for a specific operation on a sub-object. No other side effects or
  *   state modifications are visible in the pseudocode.
  * @end */
 void dcf_host_handler_unlock(DcfHostHandler *self)
 
 {
-  clear_flag_and_call_helper_10482dda((char *)self->host_iface);
+  usb_host_channel_unlock((char *)self->host_iface);
   return;
 }
 
@@ -332,7 +332,7 @@ void dcf_host_handler_unlock(DcfHostHandler *self)
  *   event with a computed code.
  * summary:
  *   The function writes param_2 to offset 0x40 of the object and calls
- *   initialize_struct_header on offset 0x2c. It reads a state value from the object pointed
+ *   dcf_reply_buf_reset on offset 0x2c. It reads a state value from the object pointed
  *   to by param_2 and selects one of four helper functions
  *   (dcf_host_handler_do_open, dcf_host_handler_do_close,
  *   dcf_host_handler_do_get_drive, dcf_host_handler_do_get_vol) along with a specific code
@@ -349,7 +349,7 @@ void dcf_host_handler_on_msg(DcfHostHandler *self, uint32_t msg)
   uint32_t uVar3;
   
   self->cur_msg = msg;
-  initialize_struct_header(self->reply_buf);
+  dcf_reply_buf_reset(self->reply_buf);
   iVar1 = *(int *)(self->cur_msg + 4);
   uVar3 = 0;
   if (iVar1 == 0) {

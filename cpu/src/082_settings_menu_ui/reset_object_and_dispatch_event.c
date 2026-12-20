@@ -8,7 +8,7 @@
  *   The function repeatedly calls menu_item_register to retrieve a sub-object and invokes a
  *   virtual method (slot 3) with argument 0. It stores param_2 into the object, calls
  *   check_mode_transition_validity, and retrieves a global object via
- *   get_or_create_camera_object to invoke a virtual method (slot 19). Based on the return
+ *   media_root_mgr_get_instance to invoke a virtual method (slot 19). Based on the return
  *   value of eventflag_wai_flg, it either calls check_heap_alloc_success, iterates a list
  *   calling check_kernel_call_success_10459fea and a virtual method (slot 18), or clears a
  *   flag.
@@ -46,7 +46,7 @@ void reset_object_and_dispatch_event(cls_10596f7c *param_1,uint16_t param_2)
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   param_1->field_0xc = param_2;
   check_mode_transition_validity(&param_1->field_0x0,0);
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   param_1->field_0x44 = (uintptr_t)(piVar2);
   (((vtbl_entry*)(*piVar2))[19].fn)

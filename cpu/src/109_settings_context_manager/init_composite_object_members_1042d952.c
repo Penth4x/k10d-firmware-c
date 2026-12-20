@@ -118,7 +118,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
     cls_1059ed94_new((uint32_t *)(iVar1));
   }
   *(int *)(param_1 + 0x24) = iVar1;
-  iVar2 = get_or_create_camera_object();
+  iVar2 = media_root_mgr_get_instance();
   *(uint32_t *)(iVar1 + 8) = *(uint32_t *)(iVar2 + 0x10);
   copy_word_from_global_1042e68a(*(uint32_t *)(param_1 + 0x24),0);
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(4), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x24))));

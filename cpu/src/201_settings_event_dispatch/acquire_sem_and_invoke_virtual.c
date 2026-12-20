@@ -6,7 +6,7 @@
  *   flag is set.
  * summary:
  *   The function acquires a semaphore at param_1+0x18, initializes output pointers, and
- *   retrieves an object pointer via get_or_create_camera_object. It then invokes a virtual
+ *   retrieves an object pointer via media_root_mgr_get_instance. It then invokes a virtual
  *   method (slot at offset 0xd4) on that object, passing param_1 and a stack buffer.
  *   Finally, it releases the semaphore and returns a byte from the stack buffer if a
  *   specific flag (bit 3) is set in uStack_c.
@@ -39,7 +39,7 @@ char acquire_sem_and_invoke_virtual(int param_1,uint32_t *param_2,uint32_t *para
   *param_3 = 0;
   *param_4 = 0;
   alloc_and_init_small_object(&_cfg_20.uStack_20);
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   eventflag_clr_flg((uint32_t *)(param_1 + 8),0x18);
   iVar1 = *piVar2;

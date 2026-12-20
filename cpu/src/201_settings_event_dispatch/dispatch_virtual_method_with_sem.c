@@ -7,7 +7,7 @@
  * summary:
  *   The function locks a semaphore at param_1+0x18, initializes a local buffer via
  *   alloc_and_init_small_object, and retrieves an object pointer from a global structure
- *   (get_or_create_camera_object). It then invokes a virtual method (slot at offset 0xd4)
+ *   (media_root_mgr_get_instance). It then invokes a virtual method (slot at offset 0xd4)
  *   on that object, passing param_1 and a local buffer. After the call, it checks a flag in
  *   the local buffer; if set, it calls combine_two_helper_results. Finally, it signals the
  *   semaphore and cleans up the local buffer via destroy_and_maybe_free_object.
@@ -32,7 +32,7 @@ uint32_t dispatch_virtual_method_with_sem(int param_1, uint32_t param_x1, uint32
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
   frame_.uStack_c = 0;
   alloc_and_init_small_object(frame_.auStack_20);
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   piVar3 = *(int **)(iVar1 + 4);
   eventflag_clr_flg((uint32_t *)(param_1 + 8),0x18);
   iVar1 = *piVar3;

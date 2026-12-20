@@ -66,7 +66,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
       wait_flg_obj(piVar3,0);
     }
     if (param_1[0xb] == 0) {
-      iVar2 = get_or_create_camera_object();
+      iVar2 = media_root_mgr_get_instance();
       param_1[0xb] = *(uint32_t *)(iVar2 + 4);
     }
     wait_flg_obj(param_1 + 0x18,2);

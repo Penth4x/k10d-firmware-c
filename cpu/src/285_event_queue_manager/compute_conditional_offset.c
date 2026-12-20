@@ -19,16 +19,16 @@ int compute_conditional_offset(void *param_1,int param_2,int param_3,int param_4
   int iVar7;
   cls_1059e05c cStack_c;
   
-  iVar3 = get_or_create_camera_object();
+  iVar3 = media_root_mgr_get_instance();
   iVar5 = **(int **)(iVar3 + 8);
   iVar4 = (((vtbl_entry*)(iVar5))[6].fn)((int)*(int **)(iVar3 + 8) + (int)((vtbl_entry*)(iVar5))[6].adj,0);
-  iVar3 = get_or_create_camera_object();
+  iVar3 = media_root_mgr_get_instance();
   iVar5 = **(int **)(iVar3 + 8);
   iVar3 = (((vtbl_entry*)(iVar5))[6].fn)((int)*(int **)(iVar3 + 8) + (int)((vtbl_entry*)(iVar5))[6].adj,1);
-  iVar5 = get_or_create_camera_object();
+  iVar5 = media_root_mgr_get_instance();
   iVar6 = **(int **)(iVar5 + 8);
   iVar6 = (((vtbl_entry*)(iVar6))[6].fn)((int)*(int **)(iVar5 + 8) + (int)((vtbl_entry*)(iVar6))[6].adj,2);
-  iVar5 = get_or_create_camera_object();
+  iVar5 = media_root_mgr_get_instance();
   iVar7 = **(int **)(iVar5 + 8);
   iVar5 = (((vtbl_entry*)(iVar7))[6].fn)((int)*(int **)(iVar5 + 8) + (int)((vtbl_entry*)(iVar7))[6].adj,3);
   cls_1059e05c_new(&cStack_c);

@@ -27,7 +27,7 @@ ExifFileTask *exif_file_task_new(ExifFileTask *self)
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
     self->default_codec = NULL;
-    alloc_and_zero_20_bytes(&self->status);
+    dcf_reply_buf_new(&self->status);
     self->active_req = NULL;
     for (i = 0; i < 6; i++) {
       self->codecs[i] = NULL;
@@ -51,7 +51,7 @@ void exif_file_task_delete(ExifFileTask *self, uint flags)
     self->vtable = EXIF_FILE_TASK_VTABLE_MAIN;
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
-    free_heap_if_flagged_10482f3c(&self->status, 2);
+    dcf_reply_buf_delete(&self->status, 2);
     cls_105a2b50_delete((cls_105a2b50 *)self->task_head, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->progress_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
@@ -248,7 +248,7 @@ void exif_file_task_handle_request(ExifFileTask *self, ExifFileReq *req)
  *   Resolves a virtual method on a list node and stores the result in a status field.
  * summary:
  *   The function navigates a linked structure via param_1+0x54 to find a node. It calls an
- *   unknown helper initialize_struct_header, then conditionally calls
+ *   unknown helper dcf_reply_buf_reset, then conditionally calls
  *   exif_image_rec_get_subimage_size. It performs a virtual call (slot 5) on an object
  *   found at param_1+0x24+offset, passing the node as an argument. The return value of this
  *   virtual call determines the value written to param_1+0x40 (0, 1, or 2).
@@ -263,7 +263,7 @@ void exif_file_task_exec_read(ExifFileTask *self)
   int ok;
 
   *(void **)self->codecs[codec_idx] = &self->progress_vtable;
-  initialize_struct_header(&self->status);
+  dcf_reply_buf_reset(&self->status);
   sub_idx = read_req[1];
   if ((sub_idx != -1) && (sub_idx != -2)) {
     self->progress_bytes_total =

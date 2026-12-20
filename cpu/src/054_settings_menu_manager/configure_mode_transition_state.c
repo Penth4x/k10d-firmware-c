@@ -13,7 +13,7 @@
  *   performs a series of virtual calls with argument 0 and registers the object's sub-
  *   structure at offset 0x14 with a global manager
  *   (get_or_create_singleton_object_1050b118) and another object
- *   (get_or_create_camera_object).
+ *   (media_root_mgr_get_instance).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -115,7 +115,7 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
   check_mode_transition_validity(&param_1->field_0x0,0);
   iVar2 = get_or_create_singleton_object_1050b118();
   *(uint32_t **)(iVar2 + 0x58) = &param_1->field_0x14;
-  iVar2 = get_or_create_camera_object();
+  iVar2 = media_root_mgr_get_instance();
   iVar9 = **(int **)(iVar2 + 4);
   (((vtbl_entry*)(iVar9))[19].fn)
             ((int)*(int **)(iVar2 + 4) + (int)((vtbl_entry*)(iVar9))[19].adj,&param_1->field_0x14,

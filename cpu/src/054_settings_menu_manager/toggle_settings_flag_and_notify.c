@@ -14,7 +14,7 @@
  *   it issues a long sequence of virtual calls with 0 arguments, calls
  *   check_mode_transition_validity, and registers the object's offset 0x14 with a global
  *   manager (get_or_create_singleton_object_1050b118) and another object
- *   (get_or_create_camera_object).
+ *   (media_root_mgr_get_instance).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -84,7 +84,7 @@ void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)
   check_mode_transition_validity(&param_1->field_0x0,0);
   iVar1 = get_or_create_singleton_object_1050b118();
   *(uint32_t **)(iVar1 + 0x58) = &param_1->field_0x14;
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   iVar4 = **(int **)(iVar1 + 4);
   (((vtbl_entry*)(iVar4))[19].fn)
             ((int)*(int **)(iVar1 + 4) + (int)((vtbl_entry*)(iVar4))[19].adj,&param_1->field_0x14,

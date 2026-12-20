@@ -25,11 +25,11 @@ void copy_block_and_dispatch_or_queue(int param_1,int *param_2,uint32_t param_3,
       iVar2 = iVar2 + -4;
       *(uint32_t *)(iVar2 + param_4) = *(uint32_t *)(iVar2 + param_1 + 0x74);
     } while (iVar2 != 0);
-    alloc_and_zero_20_bytes(frame_.auStack_20);
+    dcf_reply_buf_new(frame_.auStack_20);
     frame_.auStack_20[0] = 0;
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0x1000f,frame_.auStack_20);
-    free_heap_if_flagged_10482f3c(frame_.auStack_20,2);
+    dcf_reply_buf_delete(frame_.auStack_20,2);
   }
   else {
     iVar2 = (uintptr_t)(alloc_dynamic_array_header(0,1));

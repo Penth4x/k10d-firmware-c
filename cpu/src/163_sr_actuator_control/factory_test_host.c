@@ -1313,7 +1313,7 @@ void factory_test_host_test_10_rtc1(FactoryTestHost *self)
  *   Queries a status code, optionally performs a lookup and object construction, then
  *   reports the result and four fixed status entries.
  * summary:
- *   The function retrieves a pointer via get_or_create_camera_object and calls
+ *   The function retrieves a pointer via media_root_mgr_get_instance and calls
  *   sdfs_locked_mount to obtain a status code. If the code is non-zero, it initializes
  *   a temporary object (heap_alloc_one_byte_1045926e), extracts a value
  *   (get_kernel_object_id), constructs a buffer (format_string_to_buffer_10545140), and
@@ -1340,7 +1340,7 @@ void factory_test_host_test_11_sd_card(FactoryTestHost *self,uint32_t unused2, u
   puVar4 = (uint8_t *)auStack_a0;
   
   puVar4_h = (uint16_t *)auStack_a0;
-  iVar2 = get_or_create_camera_object();
+  iVar2 = media_root_mgr_get_instance();
   pvVar1 = *(void **)(iVar2 + 0xc);
   iStack_84 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(pvVar1), &DAT_105a9bb4/*ROM*/);
   if (iStack_84 != 0) {
@@ -2274,7 +2274,7 @@ void factory_test_host_test_37_eep_init(FactoryTestHost *self)
   puVar5_h = (uint16_t *)auStackY_88;
   puVar4 = &DAT_105a9f94/*ROM*/;
   factory_test_host_draw_text(self,4,2,&DAT_105a9f94/*ROM*/,6,0xff,'\0');
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   iVar2 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(*(void **)(iVar1 + 0xc)), &DAT_105a9fa4/*ROM*/);
   iVar1 = 0;
   if (iVar2 != 0) {

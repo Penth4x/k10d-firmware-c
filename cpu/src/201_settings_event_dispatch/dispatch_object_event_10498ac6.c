@@ -6,7 +6,7 @@
  *   context, branching on a mode parameter.
  * summary:
  *   The function first calls twai_sem_obj on a semaphore at offset 0x10 of param_1. It then
- *   retrieves an object pointer via get_or_create_camera_object and calls eventflag_clr_flg
+ *   retrieves an object pointer via media_root_mgr_get_instance and calls eventflag_clr_flg
  *   with a mode value (2 if param_2 is 0, else 1). Finally, it performs a virtual call on
  *   the retrieved object, selecting slot 10 (offset 0x8c) or slot 9 (offset 0x84) based on
  *   the same condition, passing param_1 and a value from param_1+4 as arguments. The
@@ -25,7 +25,7 @@ uint32_t dispatch_object_event_10498ac6(void *param_1,int param_2)
   int *piVar2;
   
   twai_sem_obj((uint32_t *)((int)param_1 + 0x10),(int)(_DAT_105a2bf0/*ROM*/));
-  iVar1 = get_or_create_camera_object();
+  iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   if (param_2 == 0) {
     eventflag_clr_flg((uint32_t *)((int)param_1 + 8),(uint)(2));

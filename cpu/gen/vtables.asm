@@ -5446,91 +5446,91 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab50c_delete
+	.DATA.L	_storage_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_five_members
+	.DATA.L	_storage_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_five_members
+	.DATA.L	_storage_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_on_five_slots
+	.DATA.L	_storage_subsystem_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_10481a44
+	.DATA.L	_storage_subsystem_diag
 	.SECTION	VT_105ab540, CONST, LOCATE=0x105ab540
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab540_delete
+	.DATA.L	_fat_null_formatter_delete
 	.SECTION	VT_105ab560, CONST, LOCATE=0x105ab560
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab560_delete
+	.DATA.L	_format_service_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_fields_10481b92
+	.DATA.L	_format_service_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10481bcc
+	.DATA.L	_format_service_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_two_members_10481bd0
+	.DATA.L	_format_service_stop
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_two_case_handler
+	.DATA.L	_format_service_on_event
 	.SECTION	VT_105ab5a8, CONST, LOCATE=0x105ab5a8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab5a8_delete
+	.DATA.L	_drive_mount_table_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_member_at_offset_0x10
+	.DATA.L	_drive_mount_table_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10481f3e
+	.DATA.L	_drive_mount_table_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_object_refs_10481f42
+	.DATA.L	_drive_mount_table_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_slot2_on_offset4
+	.DATA.L	_drive_mount_table_notify
 	.SECTION	VT_105ab600, CONST, LOCATE=0x105ab600
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab600_delete
+	.DATA.L	_block_dev_base_delete
 	.SECTION	VT_105ab6a0, CONST, LOCATE=0x105ab6a0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab6a0_delete
+	.DATA.L	_fat16_formatter_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_from_source_and_flags
+	.DATA.L	_fat16_formatter_prepare
 	.DATA.L	0x00000000
 	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	VT_105ab6c0, CONST, LOCATE=0x105ab6c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab6c0_delete
+	.DATA.L	_sd_card_formatter_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_with_size_check
+	.DATA.L	_sd_card_formatter_prepare
 	.DATA.L	0x00000000
 	.DATA.L	_fat_formatter_zero_sectors
 	.SECTION	VT_105ab720, CONST, LOCATE=0x105ab720
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab720_delete
+	.DATA.L	_usb_host_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_check_field_after_init
+	.DATA.L	_usb_host_channel_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10482bbe
+	.DATA.L	_usb_host_channel_start
 	.SECTION	VT_105ab7d8, CONST, LOCATE=0x105ab7d8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab7d8_delete
+	.DATA.L	_media_root_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_four_objects_10482fa0
+	.DATA.L	_media_root_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_reset_three_objects_via_virtual
+	.DATA.L	_media_root_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_four_objects_104830ca
+	.DATA.L	_media_root_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_three_objects_10483136
+	.DATA.L	_media_root_mgr_diag_all
 	.SECTION	VT_105ab808, CONST, LOCATE=0x105ab808
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

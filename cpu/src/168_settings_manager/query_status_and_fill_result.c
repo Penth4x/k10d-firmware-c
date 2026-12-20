@@ -17,7 +17,7 @@ uint32_t query_status_and_fill_result(int param_1,uint32_t *param_2)
   } _cfg_14;
   int iVar1;
   uint32_t uVar2;
-  alloc_zeroed_struct_104815e0(&_cfg_14.uStack_14);
+  sd_dir_find_new(&_cfg_14.uStack_14);
   uVar2 = 1;
   if (*(char *)(param_1 + 0x4c) == '\0') {
     iVar1 = sdfs_locked_get_free_space((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)), *(uint32_t *)(param_1 + 100), &_cfg_14.uStack_14);
@@ -41,6 +41,6 @@ uint32_t query_status_and_fill_result(int param_1,uint32_t *param_2)
     param_2[1] = 0;
     param_2[2] = 0;
   }
-  free_heap_if_flagged_10481604(&_cfg_14.uStack_14,2);
+  sd_dir_find_delete(&_cfg_14.uStack_14,2);
   return uVar2;
 }
