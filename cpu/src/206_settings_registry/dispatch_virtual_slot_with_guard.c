@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_filler_base.h"
 
 uint32_t dispatch_virtual_slot_with_guard(cls_105b6554 *param_1)
 

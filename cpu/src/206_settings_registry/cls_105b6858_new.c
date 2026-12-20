@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_packer_base.h"
 
 cls_105b6358 * cls_105b6858_new(cls_105b6858 *param_1)
 

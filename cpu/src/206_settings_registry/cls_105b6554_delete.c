@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_filler_base.h"
 
 void cls_105b6554_delete(cls_105b6554 *param_1,uint param_2)
 

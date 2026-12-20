@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
 #include "dcf_file_info.h"
 #include "fat_dev_ctx.h"
 

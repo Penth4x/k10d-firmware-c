@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_filler_base.h"
 
 uint32_t call_helper_and_branch_on_result(cls_105d6c2c *param_1)
 

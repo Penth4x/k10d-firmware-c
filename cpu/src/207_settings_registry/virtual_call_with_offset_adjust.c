@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
+#include "exif_tag_filler_base.h"
 
 bool virtual_call_with_offset_adjust(void *param_1,int *param_2,void *param_3)
 

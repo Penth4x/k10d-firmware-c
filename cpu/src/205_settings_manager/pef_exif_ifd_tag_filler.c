@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_tag_filler_base.h"
 #include "pef_exif_ifd_tag_filler.h"
 
 /* @k10d pef_exif_ifd_tag_filler_new @ 0x104a135e

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
 
 uint32_t read_two_status_words(cls_105d6ce0 *param_1)
 

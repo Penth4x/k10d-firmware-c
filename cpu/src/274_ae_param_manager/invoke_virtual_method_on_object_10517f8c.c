@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_packer_base.h"
 
 bool invoke_virtual_method_on_object_10517f8c(int param_1)
 

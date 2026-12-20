@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_tag_filler_base.h"
 
 uint32_t call_helper_if_check_passes_1051ce40(cls_105d6c88 *param_1)
 

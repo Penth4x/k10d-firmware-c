@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_tag_filler_base.h"
 
 uint32_t dispatch_three_short_codes(cls_105d6c88 *param_1,short *param_2)
 

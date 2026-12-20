@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_ifd_tag_filler_base.h"
 
 /* WARNING: Struct "cls_105d65d0": ignoring overlapping field "field_0x1e4" */
 

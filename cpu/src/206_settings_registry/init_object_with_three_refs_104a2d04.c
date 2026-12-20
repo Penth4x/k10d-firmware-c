@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_packer_base.h"
 
 uint32_t init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1)
 

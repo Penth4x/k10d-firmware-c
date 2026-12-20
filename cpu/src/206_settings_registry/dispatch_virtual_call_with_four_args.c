@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
 
 void dispatch_virtual_call_with_four_args(uint32_t param_1,uint32_t *param_2)
 

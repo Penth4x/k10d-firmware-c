@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
 
 uint32_t init_struct_with_offset_table(cls_105b6554 *param_1)
 

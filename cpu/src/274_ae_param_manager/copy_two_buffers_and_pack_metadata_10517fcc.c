@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
 
 void copy_two_buffers_and_pack_metadata_10517fcc(int param_1)
 

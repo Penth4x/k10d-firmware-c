@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
 
 uint32_t populate_struct_from_object(cls_105d6608 *param_1)
 

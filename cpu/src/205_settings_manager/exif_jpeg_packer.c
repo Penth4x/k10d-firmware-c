@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_slot_table.h"
+#include "exif_packer_base.h"
 #include "exif_jpeg_packer.h"
 
 /* @k10d exif_jpeg_segment_new @ 0x1049f548
