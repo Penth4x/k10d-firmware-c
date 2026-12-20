@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
- * fw_updater.h — FwUpdater class (vtable 0x105a8040, 0x294 bytes, 18 methods)
+ * fw_updater.h — FwUpdater class (vtable 0x105a8040, 0x294 bytes, 94 methods)
  *
  * K10D firmware update controller (user FWDC162*.BIN + factory KB421*.BIN).
  * Loads firmware files from SD, verifies headers/versions, and invokes flashers.
@@ -110,4 +110,83 @@ uint32_t   fwupdater_flash_companion_blocks(FwUpdater *self, int target, int mod
 uint       fwupdater_is_factory_mode(FwUpdater *self);
 uint32_t   fwupdater_is_cpucom_ready(FwUpdater *self);
 
+/* ── Units 147+148 FwUpdater methods (0x1046861c..0x1046a808) ─────────── */
+uint32_t fwupdater_check_markers(FwUpdater *self,int arg2);
+uint32_t fwupdater_check_wordsum(FwUpdater *self,int arg2);
+uint32_t fwupdater_check_version(FwUpdater *self,int arg2);
+uint32_t fwupdater_verify_companion_ram(void);
+int fwupdater_confirm_prompt(FwUpdater *self,int arg2);
+void fwupdater_reset_spi_hw(FwUpdater *self);
+void fwupdater_shutdown_spi_hw(FwUpdater *self);
+void fwupdater_configure_spi_hw(FwUpdater *self);
+uint32_t fwupdater_poll_cpu_info(FwUpdater *self);
+uint32_t fwupdater_poll_switch_info(FwUpdater *self);
+int fwupdater_write_companion_blocks(FwUpdater *self,int arg2);
+bool fwupdater_read_companion_verify(FwUpdater *self);
+void fwupdater_isp_enter_wait(FwUpdater *self,int arg2);
+void fwupdater_isp_enter_timeout(FwUpdater *self,int arg2);
+void fwupdater_isp_exit_wait(FwUpdater *self,int arg2);
+void fwupdater_isp_exit_timeout(FwUpdater *self,int arg2);
+void fwupdater_wait_rdy_high_a(FwUpdater *self);
+void fwupdater_wait_rdy_high_timeout(FwUpdater *self);
+void fwupdater_wait_rdy_low_a(FwUpdater *self);
+void fwupdater_wait_rdy_low_timeout(FwUpdater *self);
+void fwupdater_isp_assert_wait(FwUpdater *self);
+void fwupdater_isp_assert_timeout(FwUpdater *self);
+void fwupdater_isp_pulse_rst(FwUpdater *self);
+void fwupdater_isp_reset_cycle(FwUpdater *self,int arg2);
+void fwupdater_wait_rdy_high_b(FwUpdater *self);
+void fwupdater_wait_rdy_low_b(FwUpdater *self);
+void fwupdater_isp_release_lines(FwUpdater *self);
+void fwupdater_draw_title(FwUpdater *self);
+void fwupdater_draw_yes_no(FwUpdater *self,int arg2);
+void fwupdater_draw_dsp_versions(FwUpdater *self,int arg2,int arg3,int arg4);
+void fwupdater_draw_cpu_versions(FwUpdater *self,int arg2,int arg3,int arg4);
+void fwupdater_draw_updating_banner(FwUpdater *self,void *arg2,int arg3,int arg4);
+void fwupdater_draw_progress_step(FwUpdater *self,uint arg2,int arg3);
+void fwupdater_draw_erase_program(FwUpdater *self,int arg2);
+void fwupdater_draw_verify(FwUpdater *self,int arg2);
+void fwupdater_draw_version_line(FwUpdater *self,int arg2,int arg3);
+void fwupdater_draw_card_error(FwUpdater *self,int arg2);
+void fwupdater_draw_fw_data_error(FwUpdater *self,int arg2);
+void fwupdater_draw_version_old_error(FwUpdater *self,int arg2);
+void fwupdater_draw_cpu_verify_error(FwUpdater *self,int arg2);
+void fwupdater_draw_com_err_switch(FwUpdater *self,int arg2);
+void fwupdater_draw_com_err_cpu_info(FwUpdater *self,int arg2);
+void fwupdater_draw_com_err_verify_data(FwUpdater *self,int arg2);
+void fwupdater_draw_com_err_update_data(FwUpdater *self,int arg2);
+void fwupdater_delay_us(FwUpdater *self,uint32_t arg2);
+void fwupdater_delay_ms(FwUpdater *self,uint32_t arg2);
+void fwupdater_delay_200ms(FwUpdater *self);
+void fwupdater_delay_500ms(FwUpdater *self);
+void fwupdater_timer_start_ms(FwUpdater *self,uint32_t arg2);
+void fwupdater_timer_stop(FwUpdater *self);
+uint32_t fwupdater_timer_expired(FwUpdater *self);
+bool fwupdater_load_kb_file(FwUpdater *self,int arg2,int arg3);
+bool fwupdater_stat_kb_file(FwUpdater *self,void *arg2,uint32_t *arg3);
+uint fwupdater_load_kb_main(FwUpdater *self,int arg2);
+uint fwupdater_stat_kb_main(FwUpdater *self,void *arg2);
+uint fwupdater_load_kb_both(FwUpdater *self,int arg2);
+uint fwupdater_stat_kb_both(FwUpdater *self,void *arg2);
+uint fwupdater_load_kb_companion(FwUpdater *self,int arg2);
+uint fwupdater_stat_kb_companion(FwUpdater *self,void *arg2);
+bool fwupdater_load_user_file(FwUpdater *self,int arg2,int arg3);
+bool fwupdater_stat_user_file(FwUpdater *self,void *arg2,uint32_t *arg3);
+uint fwupdater_load_user_main(FwUpdater *self,int arg2);
+uint fwupdater_stat_user_main(FwUpdater *self,void *arg2);
+uint fwupdater_load_user_both(FwUpdater *self,int arg2);
+uint fwupdater_stat_user_both(FwUpdater *self,void *arg2);
+uint fwupdater_load_user_companion(FwUpdater *self,int arg2);
+uint fwupdater_stat_user_companion(FwUpdater *self,void *arg2);
+uint32_t fwupdater_prompt_eject_card(FwUpdater *self,uint32_t arg2,uint32_t arg3);
+void fwupdater_alloc_mem_pools(FwUpdater *self);
+void fwupdater_draw_text_default(FwUpdater *self,uint32_t arg2,uint32_t arg3,byte *arg4, uint16_t arg5);
+void fwupdater_draw_text_color(FwUpdater *self,uint32_t arg2,uint32_t arg3,byte *arg4, uint16_t arg5,uint16_t arg6);
+void fwupdater_draw_formatted_text(FwUpdater *self,uint32_t arg2,uint32_t arg3,void *arg4,char *arg5, uint16_t arg6);
+void fwupdater_clear_screen(FwUpdater *self);
+void fwupdater_clear_framebuffers(uint32_t arg0);
+void fwupdater_draw_string(FwUpdater *self,byte *arg2,short arg3,short arg4,int arg5, uint16_t arg6,uint16_t arg7);
+void fwupdater_draw_glyph_bitmap(uint32_t arg1,byte *arg2,int arg3,uint arg4,int arg5, ushort arg6,ushort arg7);
+
 #endif /* FW_UPDATER_H */
+
