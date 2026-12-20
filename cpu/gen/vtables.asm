@@ -6480,20 +6480,20 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6ac8_delete
+	.DATA.L	_exif_mn_tag_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_two_values_into_object
+	.DATA.L	_exif_mn_tag_factory_init
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_forward_to_base
+	.DATA.L	_exif_mn_tag_factory_create_tag_raw
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_by_range_id
+	.DATA.L	_exif_mn_tag_factory_create_tag
 	.SECTION	VT_105b6d0c, CONST, LOCATE=0x105b6d0c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_destructor_cls_105b6d0c
+	.DATA.L	_exif_subifd_tag_entry_delete
 	.DATA.L	0x00000000
-	.DATA.L	_alloc_and_zero_array_field
+	.DATA.L	_exif_subifd_tag_entry_read
 	.DATA.L	0x00000000
 	.DATA.L	_exif_tag_entry_write
 	.SECTION	VT_105b6d94, CONST, LOCATE=0x105b6d94

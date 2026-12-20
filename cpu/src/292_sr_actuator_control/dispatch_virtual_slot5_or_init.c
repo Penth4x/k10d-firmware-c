@@ -38,7 +38,7 @@ uint dispatch_virtual_slot5_or_init(cls_1061e470 *param_1,int param_2,uint32_t p
   }
   else {
     *puVar4 = param_5;
-    uVar3 = construct_cls_105b6d0c(0,param_2,param_3,param_4,*puVar4);
+    uVar3 = exif_subifd_tag_entry_new(0,param_2,param_3,param_4,*puVar4);
   }
   return uVar3;
 }

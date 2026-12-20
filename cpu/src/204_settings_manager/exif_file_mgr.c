@@ -46,7 +46,7 @@ uint32_t exif_file_mgr_init(ExifFileMgr *self)
   self->mn_codec_b = makernote_codec_new(NULL);
   self->mn_visitor = exif_makernote_visitor_new(NULL);
   self->tag_visitor_ext = (void *)cls_1061e22c_new((cls_1061e22c *)0);
-  self->mn_codec_a->tag_table = (void *)(uintptr_t)get_or_create_singleton_object_104a93d0();
+  self->mn_codec_a->tag_table = (void *)(uintptr_t)exif_mn_tag_factory_get_instance();
   self->mn_codec_b->tag_table = (void *)(uintptr_t)get_or_create_singleton_object_10533ca8();
   exif_file_mgr_init_jpeg_codec(self);
   exif_file_mgr_init_pef_codec(self);

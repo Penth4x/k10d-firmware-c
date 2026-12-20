@@ -41,7 +41,7 @@ uint dispatch_class_constructor_by_id_10517404(uint32_t param_1,int param_2)
         }
         uVar3 = 0x8825;
       }
-      iVar1 = construct_cls_105b6d0c(0,uVar3,4,1,0);
+      iVar1 = exif_subifd_tag_entry_new(0,uVar3,4,1,0);
       return iVar1;
     }
     uVar4 = 0x828e;

@@ -118,7 +118,7 @@ uint32_t exif_subsystem_facade_init_factories(void)
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)get_or_init_singleton_object_10517512();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_singleton_object_104a93d0();
+  piVar2 = (int *)exif_mn_tag_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)get_or_create_singleton_object_10533e2c();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);

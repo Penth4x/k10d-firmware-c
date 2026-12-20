@@ -28,7 +28,7 @@ uint32_t process_event_sequence_with_callbacks(void *param_1,int *param_2,int pa
   uStack_c = 0;
   iVar2 = accumulate_value_if_valid(param_1,param_2,param_3);
   if (((iVar2 != 0) && (iVar2 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(param_3),0x8769)), iVar2 != 0)) &&
-     (iVar2 = read_array_element_by_index(iVar2,0), iVar2 != 0)) {
+     (iVar2 = exif_subifd_tag_entry_get_subifd(iVar2,0), iVar2 != 0)) {
     accumulate_value_if_valid(param_1,param_2,iVar2);
     iVar3 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(iVar2),0x927c));
     if ((iVar3 != 0) &&
@@ -37,12 +37,12 @@ uint32_t process_event_sequence_with_callbacks(void *param_1,int *param_2,int pa
     }
     iVar3 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(iVar2),0xa005));
     if (iVar3 != 0) {
-      iVar3 = read_array_element_by_index(iVar3,0);
+      iVar3 = exif_subifd_tag_entry_get_subifd(iVar3,0);
       accumulate_value_if_valid(param_1,param_2,iVar3);
     }
     iVar2 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(iVar2),0x8825));
     if (iVar2 != 0) {
-      iVar2 = read_array_element_by_index(iVar2,0);
+      iVar2 = exif_subifd_tag_entry_get_subifd(iVar2,0);
       accumulate_value_if_valid(param_1,param_2,iVar2);
     }
     iVar2 = (((vtbl_entry*)(*param_2))[9].fn)((int)((vtbl_entry*)(*param_2))[9].adj + (int)param_2);

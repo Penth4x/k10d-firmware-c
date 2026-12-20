@@ -30,7 +30,7 @@ uint32_t dispatch_virtual_call_on_param1_1051ad02(int param_1,int param_2,uint32
   iVar1 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(param_3),0x8769));
   uVar3 = 0;
   if (iVar1 != 0) {
-    uVar2 = read_array_element_by_index(iVar1,0);
+    uVar2 = exif_subifd_tag_entry_get_subifd(iVar1,0);
     iVar1 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(uVar2),0x927c));
     if (iVar1 != 0) {
       iVar5 = 0x48;

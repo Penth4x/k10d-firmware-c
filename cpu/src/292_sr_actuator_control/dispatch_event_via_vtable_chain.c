@@ -60,7 +60,7 @@ void dispatch_event_via_vtable_chain(cls_1061e380 *param_1,uint32_t param_2,uint
   }
   else {
     *puVar5 = param_5;
-    construct_cls_105b6d0c(0,param_2,param_3,param_4,*puVar5);
+    exif_subifd_tag_entry_new(0,param_2,param_3,param_4,*puVar5);
   }
   return;
 }

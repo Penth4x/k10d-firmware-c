@@ -68,12 +68,12 @@ uint exif_makernote_wrapper_write(ExifMakerNoteWrapper *self,int *param_2,void *
   bool bVar3;
   uint uVar2;
   
-  iVar1 = query_and_log_object_state((uint32_t)(uintptr_t)self,(int *)(uint32_t)param_2);
+  iVar1 = exif_makernote_wrapper_write_header((uint32_t)(uintptr_t)self,(int *)(uint32_t)param_2);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    bVar3 = virtual_call_with_offset_adjust((cls_105b6aa0 *)self,param_2,param_3);
+    bVar3 = exif_makernote_wrapper_write_ifd((cls_105b6aa0 *)self,param_2,param_3);
     uVar2 = (uint)bVar3;
   }
   return uVar2;
@@ -99,7 +99,7 @@ void exif_makernote_wrapper_set_offset(ExifMakerNoteWrapper *self,int param_2)
   int iVar1;
   
   self->base_offset = (uint32_t)param_2;
-  iVar1 = read_two_bytes_from_heap_offset((int)(uintptr_t)self/* B-3: stock r4 = param_1 */);
+  iVar1 = exif_makernote_wrapper_get_header_size((int)(uintptr_t)self/* B-3: stock r4 = param_1 */);
   if (self->is_relative != '\0') {
     param_2 = 0;
   }
@@ -127,7 +127,7 @@ int exif_makernote_wrapper_get_total_size(ExifMakerNoteWrapper *self)
   int iVar1;
   int iVar2;
   
-  iVar1 = read_two_bytes_from_heap_offset((uint32_t)(uintptr_t)self);
+  iVar1 = exif_makernote_wrapper_get_header_size((uint32_t)(uintptr_t)self);
   iVar2 = exif_ifd_table_get_total_size(self->ifd_table);
   return iVar1 + iVar2;
 }

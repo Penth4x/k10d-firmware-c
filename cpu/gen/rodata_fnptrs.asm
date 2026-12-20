@@ -704,7 +704,7 @@
 	.SECTION	FP_10011f90, CONST, LOCATE=0x10011f90
 	.DATA.L	_exif_tag_entry_init_statics
 	.SECTION	FP_10011f94, CONST, LOCATE=0x10011f94
-	.DATA.L	_store_result_in_global_104a93ba
+	.DATA.L	_exif_makernote_wrapper_init_statics
 	.SECTION	FP_10011f98, CONST, LOCATE=0x10011f98
 	.DATA.L	_initialize_sram_pointer_block
 	.SECTION	FP_10011f9c, CONST, LOCATE=0x10011f9c
@@ -10706,15 +10706,15 @@
 	.SECTION	FP_105b69fc, CONST, LOCATE=0x105b69fc
 	.DATA.L	_exif_ifd_tag_factory_get_subifd_factory
 	.SECTION	FP_105b6af4, CONST, LOCATE=0x105b6af4
-	.DATA.L	_return_0_stub_104a9520
+	.DATA.L	_exif_mn_tag_factory_is_subifd_tag
 	.SECTION	FP_105b6afc, CONST, LOCATE=0x105b6afc
-	.DATA.L	_return_0_stub_104a9524
+	.DATA.L	_exif_mn_tag_factory_is_makernote_tag
 	.SECTION	FP_105b6b04, CONST, LOCATE=0x105b6b04
-	.DATA.L	_return_0xffffffff_stub_104a9528
+	.DATA.L	_exif_mn_tag_factory_get_subifd_id
 	.SECTION	FP_105b6b0c, CONST, LOCATE=0x105b6b0c
-	.DATA.L	_return_0_stub_104a9532
+	.DATA.L	_exif_mn_tag_factory_set_subifd_factory
 	.SECTION	FP_105b6b14, CONST, LOCATE=0x105b6b14
-	.DATA.L	_return_0_stub_104a952e
+	.DATA.L	_exif_mn_tag_factory_get_subifd_factory
 	.SECTION	FP_105b6db8, CONST, LOCATE=0x105b6db8
 	.DATA.L	_empty_stub_104a9e82
 	.SECTION	FP_105b6dc0, CONST, LOCATE=0x105b6dc0

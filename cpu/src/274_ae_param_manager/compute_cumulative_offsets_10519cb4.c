@@ -48,9 +48,9 @@ void compute_cumulative_offsets_10519cb4(cls_105d65d0 *_self_p1)
   piVar4 = param_1 + 0x2d;
   param_1[0x37] = iVar3 + iVar2;
   exif_ifd_table_layout_offsets((ExifIfdTable *)(uintptr_t)((int)piVar4));
-  store_pointer_in_array_and_notify((void *)param_1[0x4d],piVar8,iVar6,0);
-  store_pointer_in_array_and_notify((void *)param_1[0x4d],piVar7,iVar2,1);
-  store_pointer_in_array_and_notify((void *)param_1[0x4e],piVar4,iVar3 + iVar2,0);
+  exif_subifd_tag_entry_set_subifd((void *)param_1[0x4d],piVar8,iVar6,0);
+  exif_subifd_tag_entry_set_subifd((void *)param_1[0x4d],piVar7,iVar2,1);
+  exif_subifd_tag_entry_set_subifd((void *)param_1[0x4e],piVar4,iVar3 + iVar2,0);
   exif_makernote_wrapper_set_offset((ExifMakerNoteWrapper *)(uintptr_t)((cls_105b6aa0 *)(param_1 + 0x3b)),*(int *)(param_1[0x4f] + 8));
   iVar2 = exif_ifd_table_get_total_size((ExifIfdTable *)(uintptr_t)(piVar1));
   iVar3 = exif_ifd_table_get_total_size((ExifIfdTable *)(uintptr_t)(piVar8));

@@ -29,7 +29,7 @@ void populate_struct_from_virtual_slots(int param_1)
   int iVar4;
   int iVar5;
   
-  piVar1 = (int *)get_or_create_singleton_object_104a93d0();
+  piVar1 = (int *)exif_mn_tag_factory_get_instance();
   iVar4 = param_1 + 0xfc;
   iVar3 = 8;
   do {
