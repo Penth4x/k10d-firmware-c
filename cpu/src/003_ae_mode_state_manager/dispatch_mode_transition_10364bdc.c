@@ -89,7 +89,7 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
       register_menu_item_with_data_10385198(menu_item, 1, &menu_cfg.uStack_28);
       sub_obj_ptr = read_array_element_at_offset(sub_obj_ptr, state_byte_u);
       state_byte = *(byte *)(sub_obj_ptr + 4);
-      sub_obj_ptr = cluster_map2_get_a((int *)((int)obj + 0x224), (int)(entry_half));
+      sub_obj_ptr = cluster_map2_get_a((ClusterMap2 *)(uintptr_t)((int *)((int)obj + 0x224)), (int)(entry_half));
       set_menu_item_flags(menu_item, (uint)state_byte, (uint)(sub_obj_ptr == 1));
       *(uint32_t *)((int)obj + 0x204) = 2;
       call_helper_on_struct_field_1036c46c();

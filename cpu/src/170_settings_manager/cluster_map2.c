@@ -16,17 +16,17 @@
  * summary:
  *   VERIFIED: heap_alloc(0x18) when NULL; stores vtable 0x105aae94; returns param_1
  * @end */
-int cluster_map2_new(cls_105aae94 *param_1)
+ClusterMap2 *cluster_map2_new(ClusterMap2 *self)
 
 {
-  if ((param_1 != (cls_105aae94 *)0x0) ||
-     (param_1 = (cls_105aae94 *)heap_alloc((void *)0x18), (cls_105aaebc *)param_1 != (cls_105aaebc *)0x0)) {
-    cluster_map_new((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1));
-    ((cls_105aaebc *)param_1)->field_0xc = (uint32_t)&DAT_105aae94/*ROM*/;
-    param_1->field_0x10 = 0x0;
-    param_1->field_0x14 = 0x0;
+  if ((self != NULL) ||
+     (self = (ClusterMap2 *)heap_alloc((void *)sizeof(ClusterMap2)), self != NULL)) {
+    cluster_map_new(&self->base);
+    self->base.vtable = (uint32_t)&DAT_105aae94/*ROM*/;
+    self->arr_a = NULL;
+    self->arr_b = NULL;
   }
-  return (int)(cls_105aaebc *)param_1;
+  return self;
 }
 
 /* @k10d cluster_map2_delete @ 0x1047e13e
@@ -38,14 +38,14 @@ int cluster_map2_new(cls_105aae94 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105aae94 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void cluster_map2_delete(cls_105aae94 *param_1,uint param_2)
+void cluster_map2_delete(ClusterMap2 *self, uint flags)
 
 {
-  if (param_1 != (cls_105aae94 *)0x0) {
-    param_1->field_0xc = (uint32_t)&DAT_105aae94/*ROM*/;
-    cluster_map_delete((ClusterMap *)(uintptr_t)(param_1), 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != NULL) {
+    self->base.vtable = (uint32_t)&DAT_105aae94/*ROM*/;
+    cluster_map_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -65,7 +65,7 @@ void cluster_map2_delete(cls_105aae94 *param_1,uint param_2)
  *   virtual method (slot 3, offset 0x1c) on the object at offset 0xc, likely for cleanup or
  *   error handling. Returns 1 on success, 0 on failure.
  * @end */
-uint32_t cluster_map2_alloc(cls_105aae94 *param_1,int param_2,int param_3)
+uint32_t cluster_map2_alloc(ClusterMap2 *self,int pool_flags,int count)
 
 {
   int iVar1;
@@ -74,17 +74,17 @@ uint32_t cluster_map2_alloc(cls_105aae94 *param_1,int param_2,int param_3)
   uint32_t uVar4;
   
   uVar4 = 0;
-  iVar1 = cluster_map_alloc((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1), param_2, (void *)param_3);
+  iVar1 = cluster_map_alloc(&self->base, pool_flags, (void *)count);
   if (iVar1 != 0) {
     pvVar2 = (void *)get_system_heap();
-    uVar3 = mempool_get_block(pvVar2,(void *)(param_3 << 2),param_2);
-    param_1->field_0x10 = uVar3;
+    uVar3 = mempool_get_block(pvVar2,(void *)(count << 2),pool_flags);
+    self->arr_a = (uint32_t *)(uintptr_t)uVar3;
     pvVar2 = (void *)get_system_heap();
-    iVar1 = mempool_get_block(pvVar2,(void *)(param_3 << 2),param_2);
-    param_1->field_0x14 = iVar1;
-    if ((param_1->field_0x10 == 0) || (iVar1 == 0)) {
-      (((vtbl_entry*)(param_1->field_0xc))[3].fn)
-                ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0xc))[3].adj);
+    iVar1 = mempool_get_block(pvVar2,(void *)(count << 2),pool_flags);
+    self->arr_b = (uint32_t *)(uintptr_t)iVar1;
+    if ((self->arr_a == NULL) || (iVar1 == 0)) {
+      (((vtbl_entry*)(self->base.vtable))[3].fn)
+                ((int)(uintptr_t)self + (int)((vtbl_entry*)(self->base.vtable))[3].adj);
     }
     else {
       uVar4 = 1;
@@ -104,16 +104,16 @@ uint32_t cluster_map2_alloc(cls_105aae94 *param_1,int param_2,int param_3)
  *   and param_1+0x14. Returns 1. This is virtual slot 3 of cls_105aae94, which derives from
  *   cls_105aaebc.
  * @end */
-uint32_t cluster_map2_release(cls_105aae94 *param_1)
+uint32_t cluster_map2_release(ClusterMap2 *self)
 
 {
   void *pvVar1;
   
-  cluster_map_release((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1));
+  cluster_map_release(&self->base);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,(char*)(param_1) ->field_0x10);
+  mempool_release_block(pvVar1,self->arr_a);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,(char*)(param_1) ->field_0x14);
+  mempool_release_block(pvVar1,self->arr_b);
   return 1;
 }
 
@@ -121,15 +121,15 @@ uint32_t cluster_map2_release(cls_105aae94 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-bool cluster_map2_clear(cls_105aae94 *param_1)
+bool cluster_map2_clear(ClusterMap2 *self)
 
 {
   bool bVar1;
   
-  bVar1 = cluster_map_clear((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1));
+  bVar1 = cluster_map_clear(&self->base);
   if (bVar1) {
-    fill_byte_array((char*)(param_1) ->field_0x10,0,param_1->field_0x4 << 2);
-    fill_byte_array((char*)(param_1) ->field_0x14,0,param_1->field_0x4 << 2);
+    fill_byte_array(self->arr_a,0,self->base.count << 2);
+    fill_byte_array(self->arr_b,0,self->base.count << 2);
   }
   return bVar1;
 }
@@ -145,14 +145,14 @@ bool cluster_map2_clear(cls_105aae94 *param_1)
  *   param_3 at address param_1[4] + param_2 * 4. The callee's role is unknown, so the
  *   specific subsystem cannot be determined.
  * @end */
-void cluster_map2_set_a(int *param_1,int param_2,uint32_t param_3)
+void cluster_map2_set_a(ClusterMap2 *self,int param_2,uint32_t param_3)
 
 {
   char cVar1;
   
-  cVar1 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
+  cVar1 = cluster_map_get(&self->base, param_2);
   if (cVar1 != '\0') {
-    *(uint32_t *)(param_1[4] + param_2 * 4) = param_3;
+    self->arr_a[param_2] = param_3;
   }
   return;
 }
@@ -167,14 +167,14 @@ void cluster_map2_set_a(int *param_1,int param_2,uint32_t param_3)
  *   zero, it stores the third parameter at the address calculated as object[5] + index*4.
  *   This appears to be a guarded setter for an array member of a struct.
  * @end */
-void cluster_map2_set_b(int *param_1,int param_2,uint32_t param_3)
+void cluster_map2_set_b(ClusterMap2 *self,int param_2,uint32_t param_3)
 
 {
   char cVar1;
   
-  cVar1 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
+  cVar1 = cluster_map_get(&self->base, param_2);
   if (cVar1 != '\0') {
-    *(uint32_t *)(param_1[5] + param_2 * 4) = param_3;
+    self->arr_b[param_2] = param_3;
   }
   return;
 }
@@ -190,18 +190,18 @@ void cluster_map2_set_b(int *param_1,int param_2,uint32_t param_3)
  *   offset to fetch a 32-bit word. If the flag is zero, it returns 0. The specific nature
  *   of the table and the validity check are unknown because the callee is not named.
  * @end */
-uint32_t cluster_map2_get_a(int *param_1,int param_2)
+uint32_t cluster_map2_get_a(ClusterMap2 *self,int param_2)
 
 {
   char cVar2;
   uint32_t uVar1;
   
-  cVar2 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
+  cVar2 = cluster_map_get(&self->base, param_2);
   if (cVar2 == '\0') {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(uint32_t *)(param_1[4] + param_2 * 4);
+    uVar1 = self->arr_a[param_2];
   }
   return uVar1;
 }
@@ -217,18 +217,18 @@ uint32_t cluster_map2_get_a(int *param_1,int param_2)
  *   param_2*4 and returns that 32-bit value. If the status is zero, it returns 0. The
  *   function acts as a guarded accessor for an array of 32-bit entries.
  * @end */
-uint32_t cluster_map2_get_b(int *param_1,int param_2)
+uint32_t cluster_map2_get_b(ClusterMap2 *self,int param_2)
 
 {
   char cVar2;
   uint32_t uVar1;
   
-  cVar2 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
+  cVar2 = cluster_map_get(&self->base, param_2);
   if (cVar2 == '\0') {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(uint32_t *)(param_1[5] + param_2 * 4);
+    uVar1 = self->arr_b[param_2];
   }
   return uVar1;
 }
@@ -237,25 +237,25 @@ uint32_t cluster_map2_get_b(int *param_1,int param_2)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 170_settings_manager (unit names are model-proposed)
  * purpose:
- *   Loops from index 0 to param_1[1]-1, calling cluster_map2_set_a with the
+ *   Loops from index 0 to self->base.count-1, calling cluster_map2_set_a with the
  *   array, index, and param_2.
  * summary:
- *   Reads a count from param_1[1] and, if positive, iterates that many times invoking
+ *   Reads a count from self->base.count and, if positive, iterates that many times invoking
  *   cluster_map2_set_a with the base pointer, the current index, and the second
  *   argument. No other side effects are visible in this function. The caller is
  *   process_event_and_update_state_103652c6.
  * @end */
-void cluster_map2_fill_a(int *param_1,uint32_t param_2)
+void cluster_map2_fill_a(ClusterMap2 *self,uint32_t param_2)
 
 {
   int iVar1;
   
   iVar1 = 0;
-  if (0 < param_1[1]) {
+  if (0 < self->base.count) {
     do {
-      cluster_map2_set_a(param_1,iVar1,param_2);
+      cluster_map2_set_a(self,iVar1,param_2);
       iVar1 = iVar1 + 1;
-    } while (iVar1 < param_1[1]);
+    } while (iVar1 < self->base.count);
   }
   return;
 }
@@ -264,25 +264,25 @@ void cluster_map2_fill_a(int *param_1,uint32_t param_2)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 170_settings_manager (unit names are model-proposed)
  * purpose:
- *   Loops over param_1[1] elements, calling cluster_map2_set_b with the array,
+ *   Loops over self->base.count elements, calling cluster_map2_set_b with the array,
  *   index, and param_2.
  * summary:
- *   Reads a count from param_1[1] and, if positive, iterates from 0 to count-1. Each
+ *   Reads a count from self->base.count and, if positive, iterates from 0 to count-1. Each
  *   iteration calls cluster_map2_set_b with the array pointer, the current
  *   index, and the second argument. The role of the array and the callee is not
  *   determinable from the provided information.
  * @end */
-void cluster_map2_fill_b(int *param_1,uint32_t param_2)
+void cluster_map2_fill_b(ClusterMap2 *self,uint32_t param_2)
 
 {
   int iVar1;
   
   iVar1 = 0;
-  if (0 < param_1[1]) {
+  if (0 < self->base.count) {
     do {
-      cluster_map2_set_b(param_1,iVar1,param_2);
+      cluster_map2_set_b(self,iVar1,param_2);
       iVar1 = iVar1 + 1;
-    } while (iVar1 < param_1[1]);
+    } while (iVar1 < self->base.count);
   }
   return;
 }

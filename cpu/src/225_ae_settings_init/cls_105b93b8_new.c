@@ -70,9 +70,9 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     puVar3[0xf] = 0;
     alloc_and_init_small_struct_1045c524((uint16_t *)(param_1 + 0x21b),(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],
                  puVar3[0xb],puVar3[0xf]);
-    cluster_map2_new((cls_105aae94 *)(param_1 + 0x21d));
+    cluster_map2_new((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x21d)));
     *(uint8_t *)(param_1 + 0x223) = 0;
-    cluster_map2_new((cls_105aae94 *)(param_1 + 0x224));
+    cluster_map2_new((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x224)));
     *(uint8_t *)(param_1 + 0x22a) = 0;
     cls_105b934c_new((cls_105b934c *)(param_1 + 0x22b));
     param_1[0x231] = 0;

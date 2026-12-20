@@ -36,9 +36,9 @@ cls_10557a18 * init_object_with_timeout_and_callback(cls_10557a18 *obj)
     if ((status == 1) && (event_offset != 0)) {
       obj->field_0x16 = *(uint16_t *)(event_offset + 4);
       *(uint16_t *)&obj->field_0x18 = *(uint16_t *)(event_offset + 6);
-      status = cluster_map2_alloc((cls_105aae94 *)&obj->field_0x118, 0, 10000);
+      status = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&obj->field_0x118), 0, 10000);
       if (status != 0) {
-        cluster_map2_clear((cls_105aae94 *)&obj->field_0x118);
+        cluster_map2_clear((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&obj->field_0x118));
         allocate_and_init_buffer_1036bd76(obj, 0, &obj->field_0x1c);
         status = check_and_get_value_if_ready(obj);
         if (status != 0) {

@@ -82,7 +82,7 @@ uint32_t process_exposure_sequence(void *param_1)
         }
         *(uint *)((int)param_1 + 0x13c) = uVar13;
         pcVar2 = (cls_105aae94 *)((int)param_1 + 0x118);
-        cluster_map2_clear(pcVar2);
+        cluster_map2_clear((ClusterMap2 *)(uintptr_t)(pcVar2));
         iVar12 = (int)param_1 + 0x1c;
         uVar4 = read_pointer_from_table(iVar12,uVar13);
         iVar5 = process_event_and_return_field_1036bc82(param_1,uVar4,pcVar2);

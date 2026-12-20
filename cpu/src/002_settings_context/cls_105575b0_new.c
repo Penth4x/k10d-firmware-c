@@ -42,7 +42,7 @@ cls_10557c88 * cls_105575b0_new(cls_105575b0 *obj)
     ((cls_10557c88 *)obj)->field_0x21c = 0;
     ((cls_10557c88 *)obj)->field_0x21e = 0;
     ((cls_10557c88 *)obj)->field_0x220 = 0;
-    cluster_map2_new((cls_105aae94 *)&((cls_10557c88 *)obj)->field_0x224);
+    cluster_map2_new((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&((cls_10557c88 *)obj)->field_0x224));
     alloc_and_zero_struct_104bb416(&((cls_10557c88 *)obj)->field_0x23c);
   }
   return (cls_10557c88 *)obj;

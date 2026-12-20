@@ -53,7 +53,7 @@ void reset_state_on_mode_change(cls_105575b0 *obj)
       loop_count = loop_count + -1;
     } while (-1 < loop_count);
   }
-  cluster_map2_release((cls_105aae94 *)&obj->field_0x224);
+  cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&obj->field_0x224));
   empty_virtual_slot_10363f36((uint32_t)(obj));
   obj->field_0x70 = 0;
   return;

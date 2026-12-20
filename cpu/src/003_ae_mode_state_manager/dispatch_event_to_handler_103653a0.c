@@ -31,7 +31,7 @@ void dispatch_event_to_handler_103653a0(int param_1,int param_2,uint param_3,int
   uVar4 = 0;
   if (param_3 == *(ushort *)(param_1 + 0x21c)) {
     cVar3 = cluster_map_get((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x224)), param_4);
-    if ((cVar3 != '\0') && (iVar2 = cluster_map2_get_a((int *)(param_1 + 0x224),param_4), iVar2 == 1)) {
+    if ((cVar3 != '\0') && (iVar2 = cluster_map2_get_a((ClusterMap2 *)(uintptr_t)((int *)(param_1 + 0x224)), param_4), iVar2 == 1)) {
       uVar4 = 1;
     }
   }

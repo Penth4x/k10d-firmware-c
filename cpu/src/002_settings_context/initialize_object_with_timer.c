@@ -32,9 +32,9 @@ cls_105575b0 * initialize_object_with_timer(cls_105575b0 *self)
     flag_pair[1] = 0;
     state_result = dispatch_event_and_return_offset(&self->base_10557c88, flag_pair + 1, 0xffffffff);
     if (state_result == 1) {
-      state_result = cluster_map2_alloc((cls_105aae94 *)&self->field_0x224, 0, 10000);
+      state_result = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&self->field_0x224), 0, 10000);
       if (state_result != 0) {
-        cluster_map2_clear((cls_105aae94 *)&self->field_0x224);
+        cluster_map2_clear((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&self->field_0x224));
         dispatch_event_with_buffer_lock(self, 0, &self->field_0x1c);
         *(uint16_t*)&self->field_0x21c = 0; /* B-12s: sth halfword store, zeroes 0x21c-0x21d */
         *(uint16_t*)&self->field_0x21e = 0; /* B-12s: sth halfword store, zeroes 0x21e-0x21f */

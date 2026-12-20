@@ -36,7 +36,7 @@ void init_object_and_call_virtual_slot2(cls_10557a18 *param_1)
     iVar1 = iVar1 + 0x63c;
     iStack_10 = iStack_10 + -1;
   } while (-1 < iStack_10);
-  cluster_map2_release((cls_105aae94 *)&param_1->field_0x118);
+  cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)&param_1->field_0x118));
   empty_stub_10368836((uint32_t)(param_1));
   return;
 }

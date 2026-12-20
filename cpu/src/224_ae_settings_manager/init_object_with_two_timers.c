@@ -25,9 +25,9 @@ void init_object_with_two_timers(int param_1,uint8_t param_2)
   reset_struct_fields_and_zero_tail(param_1);
   *(uint8_t *)(param_1 + 0xfd99) = 1;
   if (*(char *)(param_1 + 0x88c) != '\0') {
-    cluster_map2_release((cls_105aae94 *)(param_1 + 0x874));
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x874)));
   }
-  iVar1 = cluster_map2_alloc((cls_105aae94 *)(param_1 + 0x874),0,1000);
+  iVar1 = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x874)), 0, 1000);
   if (iVar1 == 0) {
     *(uint8_t *)(param_1 + 0x88c) = 0;
   }
@@ -35,9 +35,9 @@ void init_object_with_two_timers(int param_1,uint8_t param_2)
     *(uint8_t *)(param_1 + 0x88c) = 1;
   }
   if (*(char *)(param_1 + 0x8a8) != '\0') {
-    cluster_map2_release((cls_105aae94 *)(param_1 + 0x890));
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x890)));
   }
-  iVar1 = cluster_map2_alloc((cls_105aae94 *)(param_1 + 0x890),0,10000);
+  iVar1 = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x890)), 0, 10000);
   if (iVar1 == 0) {
     *(uint8_t *)(param_1 + 0x8a8) = 0;
   }

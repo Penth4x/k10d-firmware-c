@@ -68,7 +68,7 @@ LAB_104bd932:
     if (iVar13 == 0) {
       pcVar7 = (cls_105aae94 *)(param_1 + 0x890);
       *(short *)(param_1 + 0xeb92) = sVar1;
-      cluster_map2_clear(pcVar7);
+      cluster_map2_clear((ClusterMap2 *)(uintptr_t)(pcVar7));
       iStack_1c = invoke_object_method_with_lock((int)(param_1),(uint32_t)(sVar1),(uint32_t)(pcVar7));
       if (iStack_1c != 0) {
         uVar5 = cluster_map_count_set((ClusterMap *)(uintptr_t)((int *)(pcVar7)));

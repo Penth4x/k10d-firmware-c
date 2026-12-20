@@ -43,7 +43,7 @@ uint32_t process_short_value_change(int *obj)
   if (*(short *)((int)obj + 0x21e) == 0) {
     *(short *)((int)obj + 0x21c) = new_value;
     sub_obj = (cls_105aae94 *)((int)obj + 0x224);
-    cluster_map2_clear(sub_obj);
+    cluster_map2_clear((ClusterMap2 *)(uintptr_t)(sub_obj));
     cluster_map_set_cursor((ClusterMap *)(uintptr_t)(sub_obj), 1);
     ret_val = process_event_and_return_field_1036bc82(obj, (uint)*(ushort *)((int)obj + 0x21c), sub_obj);
     if (ret_val != 1) {
@@ -52,17 +52,17 @@ uint32_t process_short_value_change(int *obj)
   }
   if (new_value == *(short *)((int)obj + 0x21c)) {
     sub_obj_ptr = (int *)((int)obj + 0x224);
-    ret_val = cluster_map2_get_a(sub_obj_ptr, sub_value);
+    ret_val = cluster_map2_get_a((ClusterMap2 *)(uintptr_t)(sub_obj_ptr), sub_value);
     if (ret_val == 0) {
       ret_val = read_array_element_at_offset((int)src_ptr, src_byte_u);
       if (*(char *)(ret_val + 4) != '\0') {
         return 1;
       }
-      cluster_map2_set_a(sub_obj_ptr, sub_value, 1);
+      cluster_map2_set_a((ClusterMap2 *)(uintptr_t)(sub_obj_ptr), sub_value, 1);
       new_value = *(short *)((int)obj + 0x21e) + 1;
     }
     else {
-      cluster_map2_set_a(sub_obj_ptr, sub_value, 0);
+      cluster_map2_set_a((ClusterMap2 *)(uintptr_t)(sub_obj_ptr), sub_value, 0);
       new_value = *(short *)((int)obj + 0x21e) + -1;
     }
     *(short *)((int)obj + 0x21e) = new_value;
@@ -77,7 +77,7 @@ uint32_t process_short_value_change(int *obj)
       buf_byte = cluster_map_get((ClusterMap *)(uintptr_t)(sub_obj_ptr), sub_value);
       ret_val = 0;
       if (buf_byte != '\0') {
-        tbl_result = cluster_map2_get_a(sub_obj_ptr, sub_value);
+        tbl_result = cluster_map2_get_a((ClusterMap2 *)(uintptr_t)(sub_obj_ptr), sub_value);
         if (tbl_result == 1) {
           ret_val = 1;
         }

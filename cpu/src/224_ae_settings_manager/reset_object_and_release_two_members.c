@@ -23,11 +23,11 @@ void reset_object_and_release_two_members(int param_1)
   process_three_string_slots_per_entry(param_1);
   *(uint8_t *)(param_1 + 0xfd99) = 0;
   if (*(char *)(param_1 + 0x88c) != '\0') {
-    cluster_map2_release((cls_105aae94 *)(param_1 + 0x874));
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x874)));
     *(uint8_t *)(param_1 + 0x88c) = 0;
   }
   if (*(char *)(param_1 + 0x8a8) != '\0') {
-    cluster_map2_release((cls_105aae94 *)(param_1 + 0x890));
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x890)));
     *(uint8_t *)(param_1 + 0x8a8) = 0;
   }
   *(uint8_t *)(param_1 + 0x1e) = 1;

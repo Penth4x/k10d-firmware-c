@@ -30,7 +30,7 @@ int count_entries_with_value_one(int param_1)
   iVar1 = cluster_map_find_first((ClusterMap *)(uintptr_t)(piVar3));
   iVar4 = 0;
   for (; 0 < iVar1; iVar1 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar3), iVar1)) {
-    iVar2 = cluster_map2_get_a(piVar3,iVar1);
+    iVar2 = cluster_map2_get_a((ClusterMap2 *)(uintptr_t)(piVar3), iVar1);
     if (iVar2 == 1) {
       iVar4 = iVar4 + 1;
     }

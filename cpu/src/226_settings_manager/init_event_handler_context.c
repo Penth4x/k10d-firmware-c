@@ -34,7 +34,7 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   uVar1 = cluster_map_find_first((ClusterMap *)(uintptr_t)(param_4));
   uVar5 = 0;
   for (; 0 < (int)uVar1; uVar1 = cluster_map_find_next((ClusterMap *)(uintptr_t)(param_4), uVar1)) {
-    iVar2 = cluster_map2_get_a(param_4,uVar1);
+    iVar2 = cluster_map2_get_a((ClusterMap2 *)(uintptr_t)(param_4), uVar1);
     if (iVar2 == 1) {
       uVar5 = uVar1 & 0xffff;
     }
