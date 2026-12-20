@@ -4,7 +4,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "fat16_bpb.h"
 #include "fat_bpb.h"
 
 /* @k10d fat_bpb_new @ 0x1047f532
@@ -16,13 +15,13 @@
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105aaf60; returns param_1
  * @end */
-void fat_bpb_new(cls_105aaf60 *param_1,void *param_2)
+void fat_bpb_new(FatBpb *self, uint8_t *sector_buf)
 
 {
-  if ((param_1 != (cls_105aaf60 *)0x0) ||
-     (param_1 = (cls_105aaf60 *)heap_alloc((void *)8), param_1 != (cls_105aaf60 *)0x0)) {
-    param_1->field_0x4 = 0x105aaf60/*ROM*/;
-    param_1->field_0x0 = (uintptr_t)(param_2);
+  if ((self != NULL) ||
+     (self = (FatBpb *)heap_alloc((void *)sizeof(FatBpb)), self != NULL)) {
+    self->vtable = 0x105aaf60/*ROM*/;
+    self->buf = sector_buf;
   }
   return;
 }
@@ -39,11 +38,11 @@ void fat_bpb_new(cls_105aaf60 *param_1,void *param_2)
  *   cls_105aaf60, matching the standard C++ deleting destructor pattern seen in sibling
  *   classes.
  * @end */
-void fat_bpb_delete(int param_1,uint param_2)
+void fat_bpb_delete(FatBpb *self, uint flags)
 
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 4) = 0x105aaf60/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != NULL) && (self->vtable = 0x105aaf60/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -52,15 +51,15 @@ void fat_bpb_delete(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_bpb_init_defaults(cls_105aaf60 *param_1)
+void fat_bpb_init_defaults(FatBpb *self)
 
 {
-  fill_byte_array((void *)param_1->field_0x0,0,0x200);
-  fat_bpb_set_jmp_boot((void *)param_1,0x105aaf40/*ROM*/);
-  fat_bpb_set_oem_name((void *)param_1,0x105aaf43/*ROM*/);
-  fat_bpb_set_media((Fat16Bpb *)(uintptr_t)((void *)param_1), 0xf8);
-  *(uint8_t *)((int)param_1->field_0x0 + 0x1fe) = 0x55;
-  *(uint8_t *)((int)param_1->field_0x0 + 0x1ff) = 0xaa;
+  fill_byte_array(self->buf,0,0x200);
+  fat_bpb_set_jmp_boot(self,0x105aaf40/*ROM*/);
+  fat_bpb_set_oem_name(self,0x105aaf43/*ROM*/);
+  fat_bpb_set_media(self, 0xf8);
+  self->buf[0x1fe] = 0x55;
+  self->buf[0x1ff] = 0xaa;
   return;
 }
 
@@ -68,17 +67,17 @@ void fat_bpb_init_defaults(cls_105aaf60 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_bpb_set_jmp_boot(int *param_1,int param_2)
+void fat_bpb_set_jmp_boot(FatBpb *self,int src)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = *param_1;
+  iVar1 = (int)(uintptr_t)self->buf;
   iVar2 = 3;
   do {
     iVar2 = iVar2 + -1;
-    *(uint8_t *)(iVar2 + iVar1) = *(uint8_t *)(iVar2 + param_2);
+    *(uint8_t *)(iVar2 + iVar1) = *(uint8_t *)(iVar2 + src);
   } while (iVar2 != 0);
   return;
 }
@@ -87,17 +86,17 @@ void fat_bpb_set_jmp_boot(int *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_bpb_set_oem_name(int *param_1,int param_2)
+void fat_bpb_set_oem_name(FatBpb *self,int src)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = *param_1;
+  iVar1 = (int)(uintptr_t)self->buf;
   iVar2 = 8;
   do {
     iVar2 = iVar2 + -1;
-    *(uint8_t *)(iVar2 + iVar1 + 3) = *(uint8_t *)(iVar2 + param_2);
+    *(uint8_t *)(iVar2 + iVar1 + 3) = *(uint8_t *)(iVar2 + src);
   } while (iVar2 != 0);
   return;
 }
@@ -109,11 +108,11 @@ void fat_bpb_set_oem_name(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void fat_bpb_set_bytes_per_sec(int *param_1,uint32_t param_2)
+void fat_bpb_set_bytes_per_sec(FatBpb *self,uint32_t param_2)
 
 {
-  *(char *)(*param_1 + 0xb) = (char)param_2;
-  *(char *)(*param_1 + 0xc) = (char)((uint)param_2 >> 8);
+  *(char *)(self->buf + 0xb) = (char)param_2;
+  *(char *)(self->buf + 0xc) = (char)((uint)param_2 >> 8);
   return;
 }
 
@@ -124,10 +123,10 @@ void fat_bpb_set_bytes_per_sec(int *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void fat_bpb_set_sec_per_clus(int *param_1,uint8_t param_2)
+void fat_bpb_set_sec_per_clus(FatBpb *self,uint8_t param_2)
 
 {
-  *(uint8_t *)(*param_1 + 0xd) = param_2;
+  *(uint8_t *)(self->buf + 0xd) = param_2;
   return;
 }
 
@@ -138,11 +137,11 @@ void fat_bpb_set_sec_per_clus(int *param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void fat_bpb_set_rsvd_sec_cnt(int *param_1,uint32_t param_2)
+void fat_bpb_set_rsvd_sec_cnt(FatBpb *self,uint32_t param_2)
 
 {
-  *(char *)(*param_1 + 0xe) = (char)param_2;
-  *(char *)(*param_1 + 0xf) = (char)((uint)param_2 >> 8);
+  *(char *)(self->buf + 0xe) = (char)param_2;
+  *(char *)(self->buf + 0xf) = (char)((uint)param_2 >> 8);
   return;
 }
 
@@ -153,10 +152,10 @@ void fat_bpb_set_rsvd_sec_cnt(int *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void fat_bpb_set_num_fats(int *param_1,uint8_t param_2)
+void fat_bpb_set_num_fats(FatBpb *self,uint8_t param_2)
 
 {
-  *(uint8_t *)(*param_1 + 0x10) = param_2;
+  *(uint8_t *)(self->buf + 0x10) = param_2;
   return;
 }
 
@@ -167,11 +166,11 @@ void fat_bpb_set_num_fats(int *param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void fat_bpb_set_root_ent_cnt(int *param_1,uint32_t param_2)
+void fat_bpb_set_root_ent_cnt(FatBpb *self,uint32_t param_2)
 
 {
-  *(char *)(*param_1 + 0x11) = (char)param_2;
-  *(char *)(*param_1 + 0x12) = (char)((uint)param_2 >> 8);
+  *(char *)(self->buf + 0x11) = (char)param_2;
+  *(char *)(self->buf + 0x12) = (char)((uint)param_2 >> 8);
   return;
 }
 
@@ -182,24 +181,97 @@ void fat_bpb_set_root_ent_cnt(int *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void fat_bpb_set_tot_sec(int *param_1,uint param_2)
+void fat_bpb_set_tot_sec(FatBpb *self,uint param_2)
 
 {
   if (param_2 < 0x10000) {
-    *(char *)(*param_1 + 0x13) = (char)(param_2 & 0xffff);
-    *(char *)(*param_1 + 0x14) = (char)((param_2 & 0xffff) >> 8);
-    *(uint8_t *)(*param_1 + 0x20) = 0;
-    *(uint8_t *)(*param_1 + 0x21) = 0;
-    *(uint8_t *)(*param_1 + 0x22) = 0;
-    *(uint8_t *)(*param_1 + 0x23) = 0;
+    *(char *)(self->buf + 0x13) = (char)(param_2 & 0xffff);
+    *(char *)(self->buf + 0x14) = (char)((param_2 & 0xffff) >> 8);
+    *(uint8_t *)(self->buf + 0x20) = 0;
+    *(uint8_t *)(self->buf + 0x21) = 0;
+    *(uint8_t *)(self->buf + 0x22) = 0;
+    *(uint8_t *)(self->buf + 0x23) = 0;
   }
   else {
-    *(uint8_t *)(*param_1 + 0x13) = 0;
-    *(uint8_t *)(*param_1 + 0x14) = 0;
-    *(char *)(*param_1 + 0x20) = (char)param_2;
-    *(char *)(*param_1 + 0x21) = (char)(param_2 >> 8);
-    *(char *)(*param_1 + 0x22) = (char)(param_2 >> 0x10);
-    *(char *)(*param_1 + 0x23) = (char)(param_2 >> 0x18);
+    *(uint8_t *)(self->buf + 0x13) = 0;
+    *(uint8_t *)(self->buf + 0x14) = 0;
+    *(char *)(self->buf + 0x20) = (char)param_2;
+    *(char *)(self->buf + 0x21) = (char)(param_2 >> 8);
+    *(char *)(self->buf + 0x22) = (char)(param_2 >> 0x10);
+    *(char *)(self->buf + 0x23) = (char)(param_2 >> 0x18);
   }
+  return;
+}
+
+/* @k10d fat_bpb_set_media @ 0x1047f688
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 171_settings_registry (unit names are model-proposed)
+ * @end */
+void fat_bpb_set_media(FatBpb *self,uint8_t param_2)
+
+{
+  self->buf[0x15] = param_2;
+  return;
+}
+
+/* @k10d fat_bpb_set_fatsz16 @ 0x1047f690
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
+ * unit: 171_settings_registry (address-natural: after fat_bpb_set_media 0x1047f688)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void fat_bpb_set_fatsz16(FatBpb *self,uint32_t param_2)
+
+{
+  *(char *)(self->buf + 0x16) = (char)param_2;
+  *(char *)(self->buf + 0x17) = (char)((uint)param_2 >> 8);
+  return;
+}
+
+/* @k10d fat_bpb_set_sec_per_trk @ 0x1047f6a0
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
+ * unit: 171_settings_registry (address-natural: after fat_bpb_set_media 0x1047f688)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void fat_bpb_set_sec_per_trk(FatBpb *self,uint32_t param_2)
+
+{
+  *(char *)(self->buf + 0x18) = (char)param_2;
+  *(char *)(self->buf + 0x19) = (char)((uint)param_2 >> 8);
+  return;
+}
+
+/* @k10d fat_bpb_set_num_heads @ 0x1047f6b0
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
+ * unit: 171_settings_registry (address-natural: after fat_bpb_set_media 0x1047f688)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void fat_bpb_set_num_heads(FatBpb *self,uint32_t param_2)
+
+{
+  *(char *)(self->buf + 0x1a) = (char)param_2;
+  *(char *)(self->buf + 0x1b) = (char)((uint)param_2 >> 8);
+  return;
+}
+
+/* @k10d fat_bpb_set_hidden_sec @ 0x1047f6c0
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 36 bytes)
+ * unit: 171_settings_registry (address-natural: after fat_bpb_set_media 0x1047f688)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void fat_bpb_set_hidden_sec(FatBpb *self,uint32_t param_2)
+
+{
+  *(char *)(self->buf + 0x1c) = (char)param_2;
+  *(char *)(self->buf + 0x1d) = (char)((uint)param_2 >> 8);
+  *(char *)(self->buf + 0x1e) = (char)((uint)param_2 >> 0x10);
+  *(char *)(self->buf + 0x1f) = (char)((uint)param_2 >> 0x18);
   return;
 }

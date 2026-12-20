@@ -21,7 +21,7 @@ Fat32Bpb *fat32_bpb_new(Fat32Bpb *self, uint8_t *sector_buf)
 {
   if ((self != NULL) ||
       (self = (Fat32Bpb *)heap_alloc((void *)sizeof(Fat32Bpb)), self != NULL)) {
-    fat_bpb_new((cls_105aaf60 *)self, (void *)sector_buf);
+    fat_bpb_new((FatBpb *)self, sector_buf);
     self->vtable = 0x105aaf90/*ROM*/;
   }
   return self;
@@ -40,8 +40,8 @@ void fat32_bpb_delete(Fat32Bpb *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = 0x105aaf90/*ROM*/;
-    fat_bpb_init_defaults((cls_105aaf60 *)self);
-    fat_bpb_delete((int)(uintptr_t)self, 0);
+    fat_bpb_init_defaults((FatBpb *)self);
+    fat_bpb_delete((FatBpb *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -61,7 +61,7 @@ void fat32_bpb_init_defaults(Fat32Bpb *self)
   int iVar3;
   int iVar4;
   
-  fat_bpb_init_defaults((cls_105aaf60 *)self);
+  fat_bpb_init_defaults((FatBpb *)self);
   fat32_bpb_set_ext_flags(self,0);
   fat32_bpb_set_fs_ver(self,0,0);
   fat32_bpb_set_root_clus(self,2);
