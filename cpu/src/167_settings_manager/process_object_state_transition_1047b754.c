@@ -12,7 +12,7 @@ void process_object_state_transition_1047b754(int param_1)
 {
   int iVar1;
   
-  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready((FatDriveDesc *)(uintptr_t)(param_1 + 0x48));
   if (iVar1 != 0) {
     iVar1 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
     *(int *)(iVar1 + 0x14) = param_1 + 0x20;

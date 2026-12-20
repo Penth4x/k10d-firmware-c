@@ -33,7 +33,7 @@ void build_and_send_status_packet_1047b38a(int param_1)
   int iVar1;
   char cVar2;
   int iVar3;
-  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready((FatDriveDesc *)(uintptr_t)(param_1 + 0x48));
   if (iVar1 != 0) {
     iVar3 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
     init_small_struct_or_alloc(&_cfg_18.uStack_18);

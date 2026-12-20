@@ -29,7 +29,7 @@ void copy_four_bytes_and_check_state(int param_1, uint32_t param_2)
   int i;
 
   (void)param_2;
-  if (fat_drive_desc_is_valid((char *)(param_1 + 0x48)) == 0) {
+  if (fat_drive_desc_is_valid((FatDriveDesc *)(uintptr_t)((char *)(param_1 + 0x48))) == 0) {
     return;
   }
   key = **(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);

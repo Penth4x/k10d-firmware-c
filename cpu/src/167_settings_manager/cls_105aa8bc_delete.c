@@ -22,7 +22,7 @@ void cls_105aa8bc_delete(cls_105aa8bc *param_1, uint param_2)
     param_1->field_0x20 = 0x105aa9c4/*ROM*/;
     fat_dev_ctx_delete((cls_105aae7c *)((char *)param_1 + 0x88), 2);
     destroy_and_maybe_free_object(((char *)param_1 + 0x74),2);
-    fat_drive_desc_delete(((char *)param_1 + 0x48),2);
+    fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x48)), 2);
     free_heap_if_flagged_10482f3c(((char *)param_1 + 0x34),2);
     cls_105a2af8_delete(((char *)param_1 + 0x2c),2);
     cls_105a2af8_delete(((char *)param_1 + 0x24),2);

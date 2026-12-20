@@ -13,7 +13,7 @@ void process_object_state_change_1047b99e(int param_1, uint32_t param_2, uint32_
   bool bVar2;
   uint16_t auStack_c[2];
   
-  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready((FatDriveDesc *)(uintptr_t)(param_1 + 0x48));
   if (iVar1 != 0) {
     iVar1 = **(int **)(*(int *)(param_1 + 0x70) + 0xc);
     auStack_c[0] = *(uint16_t *)(iVar1 + 8);

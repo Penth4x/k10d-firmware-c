@@ -16,7 +16,7 @@ void process_object_event_1047b918(int param_1)
   uint16_t *src;
   uint8_t *dst;
 
-  if (fat_drive_desc_is_valid((char *)(param_1 + 0x48)) == 0) {
+  if (fat_drive_desc_is_valid((FatDriveDesc *)(uintptr_t)((char *)(param_1 + 0x48))) == 0) {
     return;
   }
   src = (uint16_t *)**(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);

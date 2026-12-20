@@ -25,7 +25,7 @@ void set_mode_flag_from_state(void *param_1)
   }
   else {
     if (iVar2 == 0xf) {
-      fat_drive_desc_clear((char *)((int)param_1 + 0x48));
+      fat_drive_desc_clear((FatDriveDesc *)(uintptr_t)((char *)((int)param_1 + 0x48)));
       return;
     }
     if ((iVar2 != 0xd) && (iVar2 != 0x16)) {

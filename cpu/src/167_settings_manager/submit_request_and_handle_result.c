@@ -35,7 +35,7 @@ void submit_request_and_handle_result(int param_1)
   uint32_t uVar2;
   uint16_t *puVar3;
   
-  iVar1 = fat_drive_desc_is_ready(param_1 + 0x48);
+  iVar1 = fat_drive_desc_is_ready((FatDriveDesc *)(uintptr_t)(param_1 + 0x48));
   if (iVar1 != 0) {
     puVar3 = (uint16_t *)**(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
     fat_geom_req_new(&_cfg_20.uStack_20);

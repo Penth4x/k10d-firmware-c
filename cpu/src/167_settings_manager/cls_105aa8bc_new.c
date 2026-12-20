@@ -27,7 +27,7 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 9));
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xb));
     alloc_and_zero_20_bytes(param_1 + 0xd);
-    fat_drive_desc_new(param_1 + 0x12);
+    fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x12));
     param_1[0x14] = 0;
     param_1[0x15] = 0;
     param_1[0x16] = 0;

@@ -18,7 +18,7 @@ void cls_105c2e90_delete(cls_105c2e90 *param_1,uint param_2)
   if (param_1 != (cls_105c2e90 *)0x0) {
     param_1->field_0x0 = (uintptr_t)((void *)0x105c2e90/*ROM*/);
     param_1->field_0x4 = 0x105c2ec0/*ROM*/;
-    fat_drive_desc_delete(&param_1->field_0x34,2);
+    fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(&param_1->field_0x34), 2);
     cls_105a2af8_delete(&param_1->field_0x28,2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);

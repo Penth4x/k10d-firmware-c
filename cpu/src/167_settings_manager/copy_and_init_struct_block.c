@@ -47,7 +47,7 @@ void copy_and_init_struct_block(int param_1)
   uint16_t auStack_10 [4];
   
   puVar4 = auStack_54;
-  iVar1 = fat_drive_desc_is_valid((char *)(param_1 + 0x48));
+  iVar1 = fat_drive_desc_is_valid((FatDriveDesc *)(uintptr_t)((char *)(param_1 + 0x48)));
   if (iVar1 != 0) {
     alloc_zeroed_struct_104ce600((uint32_t *)(apuStack_30 + 1));
     iVar1 = query_status_and_fill_result(param_1, (uint32_t *)(apuStack_30 + 1));

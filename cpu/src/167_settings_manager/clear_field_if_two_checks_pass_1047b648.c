@@ -22,7 +22,7 @@ void clear_field_if_two_checks_pass_1047b648(int param_1)
   int iVar1;
   uint32_t *puVar2;
   
-  iVar1 = fat_drive_desc_is_valid((char *)(param_1 + 0x48));
+  iVar1 = fat_drive_desc_is_valid((FatDriveDesc *)(uintptr_t)((char *)(param_1 + 0x48)));
   if (iVar1 != 0) {
     puVar2 = *(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
     iVar1 = call_subroutine_with_offset_c_10477e8c(*(int *)(param_1 + 0x50),puVar2[0],puVar2[1],puVar2[2]);

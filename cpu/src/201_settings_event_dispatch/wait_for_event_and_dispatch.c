@@ -26,7 +26,7 @@ uint32_t wait_for_event_and_dispatch(int param_1)
   char acStack_e [6];
   
   twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
-  fat_drive_desc_new(acStack_e);
+  fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(acStack_e));
   iVar1 = get_or_create_camera_object();
   piVar2 = *(int **)(iVar1 + 4);
   eventflag_clr_flg((uint32_t *)(param_1 + 8),4);
@@ -40,6 +40,6 @@ uint32_t wait_for_event_and_dispatch(int param_1)
     uVar3 = 2;
   }
   sig_sem_obj((uint32_t *)(param_1 + 0x18));
-  fat_drive_desc_delete(acStack_e,2);
+  fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(acStack_e), 2);
   return uVar3;
 }

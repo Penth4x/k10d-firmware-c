@@ -13,11 +13,11 @@ void copy_structured_record_10507034(uint8_t *param_1,void *param_2)
   uint8_t uVar2;
   uint32_t uVar1;
   
-  uVar2 = fat_drive_desc_is_valid(param_2);
+  uVar2 = fat_drive_desc_is_valid((FatDriveDesc *)(uintptr_t)(param_2));
   *param_1 = uVar2;
-  uVar1 = fat_drive_desc_is_ready((int)param_2);
+  uVar1 = fat_drive_desc_is_ready((FatDriveDesc *)(uintptr_t)((int)param_2));
   param_1[1] = (char)uVar1;
-  uVar2 = fat_drive_desc_is_present((int)(param_2));
+  uVar2 = fat_drive_desc_is_present((FatDriveDesc *)(uintptr_t)((int)(param_2)));
   param_1[2] = uVar2;
   param_1[3] = *(uint8_t *)((int)param_2 + 1);
   param_1[4] = *(uint8_t *)((int)param_2 + 2);

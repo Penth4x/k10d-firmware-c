@@ -26,7 +26,7 @@ bool update_subobject_state(int param_1,int param_2)
   uint32_t *puVar2;
   uint8_t auStack_e [6];
   
-  fat_drive_desc_new(auStack_e);
+  fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(auStack_e));
   puVar2 = (uint32_t *)(param_1 + 0x328);
   *(int *)(param_1 + 0x8c) = param_2;
   eventflag_clr_flg(puVar2,0x10);
@@ -53,6 +53,6 @@ bool update_subobject_state(int param_1,int param_2)
     iVar1 = param_1 + 0x24 + param_2 * 0x34;
   }
   iVar1 = check_struct_has_nonzero_bytes(iVar1 + 0x1c);
-  fat_drive_desc_delete(auStack_e,2);
+  fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(auStack_e), 2);
   return iVar1 == 0;
 }

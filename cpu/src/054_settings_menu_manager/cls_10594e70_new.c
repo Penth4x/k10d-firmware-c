@@ -27,7 +27,7 @@ int cls_10594e70_new(cls_10594e70 *_self_p1,uint32_t param_2,void *r6_in,void *r
     param_1[7] = 0;
     param_1[8] = 0;
     param_1[9] = 0;
-    fat_drive_desc_new(param_1 + 10);
+    fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 10));
     param_1[0xc] = 0;
     *(uint8_t *)(param_1 + 0xd) = 0;
     *(uint8_t *)((int)param_1 + 0x35) = 0;
