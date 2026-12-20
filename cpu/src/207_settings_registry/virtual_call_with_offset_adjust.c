@@ -28,21 +28,21 @@ bool virtual_call_with_offset_adjust(void *param_1,int *param_2,void *param_3)
   int iVar5;
   
   if (*(char *)((int)param_1 + 0xc) == '\0') {
-    bVar4 = dispatch_event_to_subscribers(*(int *)((int)param_1 + 4),param_2,(int)param_3);
+    bVar4 = exif_ifd_table_write(*(int *)((int)param_1 + 4),param_2,(int)param_3);
   }
   else {
     uVar1 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,param_2,param_3);
     (((vtbl_entry*)(*param_2))[5].fn)
               ((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,*(uint32_t *)((int)param_1 + 8));
     if (param_3 == 0) {
-      bVar4 = dispatch_event_to_subscribers(*(int *)((int)param_1 + 4),param_2,0);
+      bVar4 = exif_ifd_table_write(*(int *)((int)param_1 + 4),param_2,0);
     }
     else {
       pvVar2 = (void *)exif_tag_filler_base_get_source((ExifTagFillerBase *)(uintptr_t)((uint32_t *)(param_3)));
       iVar3 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(pvVar2),1);
       iVar5 = *(int *)(iVar3 + 0x30);
       *(int *)(iVar3 + 0x30) = iVar5 - *(int *)((int)param_1 + 8);
-      bVar4 = dispatch_event_to_subscribers(*(int *)((int)param_1 + 4),param_2,(int)param_3);
+      bVar4 = exif_ifd_table_write(*(int *)((int)param_1 + 4),param_2,(int)param_3);
       *(int *)(iVar3 + 0x30) = iVar5;
     }
     (((vtbl_entry*)(*param_2))[5].fn)((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,uVar1);

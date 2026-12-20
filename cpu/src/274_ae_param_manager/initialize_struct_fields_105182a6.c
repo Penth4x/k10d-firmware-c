@@ -22,11 +22,11 @@
 void initialize_struct_fields_105182a6(cls_105d65d0 *param_1)
 
 {
-  iterate_and_invoke_virtual_method((int)(&param_1->field_0xc));
-  iterate_and_invoke_virtual_method((int)(&param_1->field_0x44));
-  iterate_and_invoke_virtual_method((int)(&param_1->field_0x7c));
-  iterate_and_invoke_virtual_method((int)(&param_1->field_0xb4));
-  iterate_and_invoke_virtual_method(param_1->field_0xf0);
+  exif_ifd_table_destroy_entries((int)(&param_1->field_0xc));
+  exif_ifd_table_destroy_entries((int)(&param_1->field_0x44));
+  exif_ifd_table_destroy_entries((int)(&param_1->field_0x7c));
+  exif_ifd_table_destroy_entries((int)(&param_1->field_0xb4));
+  exif_ifd_table_destroy_entries(param_1->field_0xf0);
   call_with_field_at_offset_0x70((cls_105d6608 *)&param_1->field_0x140);
   exif_ifd_tag_filler_base_noop((uint32_t)(&param_1->field_0x1b4));
   release_two_handles((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12]);

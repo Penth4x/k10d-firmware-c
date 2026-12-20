@@ -16,7 +16,7 @@ cls_105b6a50 * cls_105d6524_new(cls_105d6524 *obj)
 {
   if ((obj != (cls_105d6524 *)0x0) ||
      (obj = (cls_105d6524 *)heap_alloc((void *)8), obj != (cls_105d6524 *)0x0)) {
-    cls_105b6a50_new(&obj->base_105b6a50);
+    exif_tag_factory_base_new(&obj->base_105b6a50);
     obj->field_0x0 = (uint32_t)&DAT_105d6524/*ROM*/;
     obj->field_0x4 = (uint32_t)(void *)0x0;
   }

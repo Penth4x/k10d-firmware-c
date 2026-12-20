@@ -91,7 +91,7 @@ int tiff_ifd_walker_walk_ifd(TiffIfdWalker *self, int *param_2, int param_3, int
     return _cfg_20.auStack_14[0];
   }
   iVar6 = param_3 + 2;
-  _cfg_20.auStack_14[0] = cls_105b6a00_new((uint32_t *)0x0,(uint)_cfg_20.auStack_c[0]);
+  _cfg_20.auStack_14[0] = exif_ifd_table_new((uint32_t *)0x0,(uint)_cfg_20.auStack_c[0]);
   _cfg_20.piStack_1c = param_2;
   iVar4 = 8;
   do {
@@ -115,7 +115,7 @@ int tiff_ifd_walker_walk_ifd(TiffIfdWalker *self, int *param_2, int param_3, int
       if (iVar8 != 0) {
         (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].fn)
                   (((vtbl_entry*)(*(int *)(iVar8 + 0x10)))[2].adj + iVar8,param_4,iVar4);
-        forward_two_params_to_helper_104a874a(_cfg_20.auStack_14[0],iVar8);
+        exif_ifd_table_add_entry(_cfg_20.auStack_14[0],iVar8);
         iVar6 = iVar4 + 0xc;
         iVar5 = (((vtbl_entry*)(*param_5))[5].fn)
                           ((int)((vtbl_entry*)(*param_5))[5].adj + (int)param_5,_cfg_20.auStack_c[1]);
@@ -274,7 +274,7 @@ void tiff_ifd_walker_destroy_node(TiffIfdWalker *self, int *param_2)
   
   iVar1 = *param_2;
   if ((iVar1 != 0) && (piVar4 = *(int **)(iVar1 + 0x30), piVar4 != (int *)0x0)) {
-    puVar2 = (uint16_t *)peek_queue_head(iVar1);
+    puVar2 = (uint16_t *)exif_ifd_table_first(iVar1);
     if (puVar2 != (uint16_t *)0x0) {
       do {
         iVar1 = (((vtbl_entry*)(*piVar4))[5].fn)((int)((vtbl_entry*)(*piVar4))[5].adj + (int)piVar4,*puVar2)
@@ -286,12 +286,12 @@ void tiff_ifd_walker_destroy_node(TiffIfdWalker *self, int *param_2)
             uVar3 = uVar3 + 1;
           } while (uVar3 < *(uint *)(puVar2 + 2));
         }
-        puVar2 = (uint16_t *)pop_queue_head(*param_2);
+        puVar2 = (uint16_t *)exif_ifd_table_next(*param_2);
       } while (puVar2 != (uint16_t *)0x0);
     }
     auStack_10[1] = *(int *)(*param_2 + 0x2c);
     tiff_ifd_walker_destroy_node(self, &auStack_10[1]);
-    iterate_and_invoke_virtual_method(*param_2);
+    exif_ifd_table_destroy_entries(*param_2);
     iVar1 = *param_2;
     if (iVar1 != 0) {
       (((vtbl_entry*)(*(int *)(iVar1 + 0x34)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x34) + 8) + iVar1,3);

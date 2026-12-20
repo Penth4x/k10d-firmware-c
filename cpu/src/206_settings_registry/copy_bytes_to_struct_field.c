@@ -31,7 +31,7 @@ void copy_bytes_to_struct_field(int param_1,void *param_2,uint32_t param_3)
   }
   else {
     iVar1 = compute_weighted_value(param_1);
-    iVar1 = clamp_value_to_max_104a8b40(iVar1,param_3);
+    iVar1 = exif_ifd_vec_alloc_min(iVar1,param_3);
     while (iVar1 != 0) {
       iVar1 = iVar1 + -1;
       *(uint8_t *)(iVar1 + iVar2) = *(uint8_t *)(iVar1 + (int)param_2);

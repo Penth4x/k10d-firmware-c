@@ -36,7 +36,7 @@ uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uin
   iVar3 = (((vtbl_entry*)(*(int *)(param_1 + 4)))[2].fn)
                     (((vtbl_entry*)(*(int *)(param_1 + 4)))[2].adj + param_1,param_2,param_3,param_4);
   if ((iVar3 != 0) && (param_2 != 0)) {
-    puVar4 = (uint16_t *)peek_queue_head(param_2);
+    puVar4 = (uint16_t *)exif_ifd_table_first(param_2);
     while (puVar4 != (uint16_t *)0x0) {
       iVar3 = (((vtbl_entry*)(*(int *)(param_1 + 4)))[4].fn)
                         (((vtbl_entry*)(*(int *)(param_1 + 4)))[4].adj + param_1,*puVar4);
@@ -59,7 +59,7 @@ uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uin
         }
       }
       if (uVar8 == 0) break;
-      puVar4 = (uint16_t *)pop_queue_head(param_2);
+      puVar4 = (uint16_t *)exif_ifd_table_next(param_2);
     }
     uVar8 = (uint)(puVar4 == (uint16_t *)0x0);
     if ((uVar8 != 0) && (*(int *)(param_2 + 0x2c) != 0)) {

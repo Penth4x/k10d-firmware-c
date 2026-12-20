@@ -6414,27 +6414,27 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b69b0_delete
+	.DATA.L	_exif_ifd_tag_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_104a7d2a
+	.DATA.L	_exif_ifd_tag_factory_is_ready
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_three_104a7d2e
+	.DATA.L	_exif_ifd_tag_factory_create_tag_raw
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_by_param_range
+	.DATA.L	_exif_ifd_tag_factory_create_tag
 	.SECTION	VT_105b6a00, CONST, LOCATE=0x105b6a00
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_cls_105b6a00_members
+	.DATA.L	_exif_ifd_table_delete
 	.SECTION	VT_105b6a10, CONST, LOCATE=0x105b6a10
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6a10_delete
+	.DATA.L	_exif_ifd_vec_alloc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_heap_block_by_index
+	.DATA.L	_exif_ifd_vec_alloc_alloc
 	.DATA.L	0x00000000
-	.DATA.L	_release_heap_block_104a8b22
+	.DATA.L	_exif_ifd_vec_alloc_free
 	.SECTION	VT_105b6a30, CONST, LOCATE=0x105b6a30
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6448,7 +6448,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_owned_104a90ee
+	.DATA.L	_exif_tag_factory_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6469,13 +6469,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6aa0_delete
+	.DATA.L	_exif_makernote_wrapper_delete
 	.DATA.L	0x00000000
-	.DATA.L	_check_flag_then_delegate
+	.DATA.L	_exif_makernote_wrapper_write
 	.DATA.L	0x00000000
-	.DATA.L	_update_object_field_and_notify_104a91aa
+	.DATA.L	_exif_makernote_wrapper_set_offset
 	.DATA.L	0x00000000
-	.DATA.L	_sum_two_helper_results
+	.DATA.L	_exif_makernote_wrapper_get_total_size
 	.SECTION	VT_105b6ac8, CONST, LOCATE=0x105b6ac8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

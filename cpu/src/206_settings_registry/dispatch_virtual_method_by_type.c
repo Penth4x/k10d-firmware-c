@@ -29,13 +29,13 @@ uint32_t dispatch_virtual_method_by_type(int param_1,int *param_2,uint32_t param
   if (iVar2 == 1) {
     iVar2 = *param_2;
     sVar1 = *(short *)(iVar2 + 0x10);
-    uVar3 = return_max_of_two_104a8b48(4,*(uint32_t *)(param_1 + 4));
+    uVar3 = exif_ifd_vec_alloc_max(4,*(uint32_t *)(param_1 + 4));
     uVar3 = (((vtbl_entry*)(iVar2))[2].fn)((int)sVar1 + (int)param_2,param_4,uVar3,param_3);
   }
   else if (iVar2 == 2) {
     iVar2 = *param_2;
     sVar1 = *(short *)(iVar2 + 0x18);
-    uVar3 = return_max_of_two_104a8b48(2,*(uint32_t *)(param_1 + 4));
+    uVar3 = exif_ifd_vec_alloc_max(2,*(uint32_t *)(param_1 + 4));
     uVar3 = (((vtbl_entry*)(iVar2))[3].fn)((int)sVar1 + (int)param_2,param_4,uVar3,param_3);
   }
   else if (iVar2 == 4) {

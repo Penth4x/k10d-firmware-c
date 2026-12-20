@@ -10696,15 +10696,15 @@
 	.SECTION	FP_105b6934, CONST, LOCATE=0x105b6934
 	.DATA.L	_exif_mem_stream_get_error_flag
 	.SECTION	FP_105b69dc, CONST, LOCATE=0x105b69dc
-	.DATA.L	_FUN_104a7e04
+	.DATA.L	_exif_ifd_tag_factory_is_subifd_tag
 	.SECTION	FP_105b69e4, CONST, LOCATE=0x105b69e4
-	.DATA.L	_FUN_104a7e12
+	.DATA.L	_exif_ifd_tag_factory_is_makernote_tag
 	.SECTION	FP_105b69ec, CONST, LOCATE=0x105b69ec
-	.DATA.L	_FUN_104a7e20
+	.DATA.L	_exif_ifd_tag_factory_get_subifd_id
 	.SECTION	FP_105b69f4, CONST, LOCATE=0x105b69f4
-	.DATA.L	_handle_message_0xa005_104a7e30
+	.DATA.L	_exif_ifd_tag_factory_set_subifd_factory
 	.SECTION	FP_105b69fc, CONST, LOCATE=0x105b69fc
-	.DATA.L	_FUN_104a7e44
+	.DATA.L	_exif_ifd_tag_factory_get_subifd_factory
 	.SECTION	FP_105b6af4, CONST, LOCATE=0x105b6af4
 	.DATA.L	_return_0_stub_104a9520
 	.SECTION	FP_105b6afc, CONST, LOCATE=0x105b6afc

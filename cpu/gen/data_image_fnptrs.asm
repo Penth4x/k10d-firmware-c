@@ -498,7 +498,7 @@
 	.SECTION	DP_1001e2c4, CONST, LOCATE=0x1001e2c4
 	.DATA.L	_exif_subsystem_facade_delete
 	.SECTION	DP_1001e2d8, CONST, LOCATE=0x1001e2d8
-	.DATA.L	_cls_105b69b0_delete
+	.DATA.L	_exif_ifd_tag_factory_delete
 	.SECTION	DP_1001e2ec, CONST, LOCATE=0x1001e2ec
 	.DATA.L	_cls_105b6ac8_delete
 	.SECTION	DP_1001e300, CONST, LOCATE=0x1001e300
