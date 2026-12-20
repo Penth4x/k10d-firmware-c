@@ -16,19 +16,19 @@
  * summary:
  *   VERIFIED: heap_alloc(0x18) when NULL; stores vtable 0x105b55fc; returns param_1
  * @end */
-int exif_tag_parser_new(cls_105b55fc *param_1)
+ExifTagParser *exif_tag_parser_new(ExifTagParser *self)
 
 {
-  if ((param_1 != (cls_105b55fc *)0x0) ||
-     (param_1 = (cls_105b55fc *)heap_alloc((void *)0x18), param_1 != (cls_105b55fc *)0x0)) {
-    cls_105b9734_new((cls_105b9734 *)param_1);
-    param_1->field_0x4 = 0x105b55fc/*ROM*/;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    param_1->field_0x10 = 0;
-    cls_105d6dc8_new((cls_105d6dc8 *)&param_1->field_0x14);
+  if ((self != (ExifTagParser *)0x0) ||
+     (self = (ExifTagParser *)heap_alloc((void *)sizeof(ExifTagParser)), self != (ExifTagParser *)0x0)) {
+    cls_105b9734_new((cls_105b9734 *)self);
+    self->vtable = 0x105b55fc/*ROM*/;
+    self->photo_info = (ExifPhotoInfo *)0x0;
+    self->sub2 = (ExifSubImage *)0x0;
+    self->sub0 = (ExifSubImage *)0x0;
+    cls_105d6dc8_new(&self->tag_helper);
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d exif_tag_parser_delete @ 0x10498bb8
@@ -40,15 +40,15 @@ int exif_tag_parser_new(cls_105b55fc *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b55fc to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_tag_parser_delete(cls_105b55fc *param_1,uint param_2)
+void exif_tag_parser_delete(ExifTagParser *self, uint flags)
 
 {
-  if (param_1 != (cls_105b55fc *)0x0) {
-    param_1->field_0x4 = 0x105b55fc/*ROM*/;
-    cls_105d6dc8_delete((void *)&param_1->field_0x14,2);
-    reset_vtable_and_free_if_flagged_104cee74(param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ExifTagParser *)0x0) {
+    self->vtable = 0x105b55fc/*ROM*/;
+    cls_105d6dc8_delete((void *)&self->tag_helper, 2);
+    reset_vtable_and_free_if_flagged_104cee74((cls_105b55fc *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -65,21 +65,18 @@ void exif_tag_parser_delete(cls_105b55fc *param_1,uint param_2)
  *   first field and indices 2 and 0, storing the results in the fourth and fifth fields
  *   respectively. Returns true if the first field was non-zero.
  * @end */
-bool exif_tag_parser_bind_record(cls_105b55fc *param_1)
+bool exif_tag_parser_bind_record(ExifTagParser *self)
 
 {
-  int iVar1;
-  int iVar2;
+  ExifImageRecord *rec;
   
-  iVar1 = param_1->field_0x0;
-  if (iVar1 != 0) {
-    param_1->field_0x8 = iVar1 + 0xf4;
-    iVar2 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)iVar1,2);
-    param_1->field_0xc = iVar2;
-    iVar2 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)param_1->field_0x0,0);
-    param_1->field_0x10 = iVar2;
+  rec = self->record;
+  if (rec != (ExifImageRecord *)0x0) {
+    self->photo_info = &rec->photo_info;
+    self->sub2 = exif_image_rec_get_subimage(rec, 2);
+    self->sub0 = exif_image_rec_get_subimage(self->record, 0);
   }
-  return iVar1 != 0;
+  return rec != (ExifImageRecord *)0x0;
 }
 
 /* @k10d exif_tag_parser_on_tag @ 0x10498c3c
@@ -95,19 +92,19 @@ bool exif_tag_parser_bind_record(cls_105b55fc *param_1)
  *   exif_tag_parser_on_interop_tag; otherwise it returns 1. It is virtual method slot
  *   3 of class cls_105b55fc.
  * @end */
-uint32_t exif_tag_parser_on_tag(cls_105b55fc *param_1,uint32_t param_2,int param_3,uint32_t param_4)
+uint32_t exif_tag_parser_on_tag(ExifTagParser *self, uint32_t tag, int ifd_group, uint32_t ifd_idx)
 
 {
   uint32_t uVar1;
   
-  if (param_3 == 0) {
-    uVar1 = exif_tag_parser_on_ifd0_ifd1_tag((uint32_t)(param_1),(uint32_t)(param_2),(int)(param_4));
+  if (ifd_group == 0) {
+    uVar1 = exif_tag_parser_on_ifd0_ifd1_tag(self, tag, (int)ifd_idx);
   }
-  else if (param_3 == 1) {
-    uVar1 = exif_tag_parser_on_exif_ifd_tag((uint32_t)param_1,(ushort *)(uint32_t)param_2,(uint32_t)param_4);   /* stock: mov r7,r6 in the beq:d delay slot, every arm */
+  else if (ifd_group == 1) {
+    uVar1 = exif_tag_parser_on_exif_ifd_tag(self, (ushort *)(uintptr_t)tag, (int)ifd_idx);   /* stock: mov r7,r6 in the beq:d delay slot, every arm */
   }
-  else if (param_3 == 2) {
-    uVar1 = exif_tag_parser_on_interop_tag((uint32_t)param_1,(short *)(uint32_t)param_2,(uint32_t)param_4);
+  else if (ifd_group == 2) {
+    uVar1 = exif_tag_parser_on_interop_tag(self, (short *)(uintptr_t)tag, (int)ifd_idx);
   }
   else {
     uVar1 = 1;
@@ -122,12 +119,13 @@ uint32_t exif_tag_parser_on_tag(cls_105b55fc *param_1,uint32_t param_2,int param
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_tag_parser_is_sub_ifd_tag(uint32_t param_1,int param_2)
+uint32_t exif_tag_parser_is_sub_ifd_tag(ExifTagParser *self, int tag_id)
 
 {
   uint32_t uVar1;
   
-  if ((param_2 == 0x8769) || (param_2 == 0xa005)) {
+  (void)self;
+  if ((tag_id == 0x8769) || (tag_id == 0xa005)) {
     uVar1 = 1;
   }
   else {
@@ -148,16 +146,16 @@ uint32_t exif_tag_parser_is_sub_ifd_tag(uint32_t param_1,int param_2)
  *   return value of the selected helper is passed back to the caller. It is invoked as
  *   virtual method slot 3 of class cls_105b55fc.
  * @end */
-uint32_t exif_tag_parser_on_ifd0_ifd1_tag(uint32_t param_1,uint32_t param_2,int param_3)
+uint32_t exif_tag_parser_on_ifd0_ifd1_tag(ExifTagParser *self, uint32_t tag, int ifd_idx)
 
 {
   uint32_t uVar1;
   
-  if (param_3 == 0) {
-    uVar1 = exif_tag_parser_on_ifd0_tag((uint32_t)param_1,(short *)(uint32_t)param_2);
+  if (ifd_idx == 0) {
+    uVar1 = exif_tag_parser_on_ifd0_tag(self, (short *)(uintptr_t)tag);
   }
-  else if (param_3 == 1) {
-    uVar1 = exif_tag_parser_on_ifd1_tag((uint32_t)param_1,(short *)(uint32_t)param_2);
+  else if (ifd_idx == 1) {
+    uVar1 = exif_tag_parser_on_ifd1_tag(self, (short *)(uintptr_t)tag);
   }
   else {
     uVar1 = 1;
@@ -177,20 +175,20 @@ uint32_t exif_tag_parser_on_ifd0_ifd1_tag(uint32_t param_1,uint32_t param_2,int 
  *   dispatch_param3_handler), passing param_1 + 0x14 and the value at param_1 + 8 as
  *   arguments. Returns 1 unconditionally.
  * @end */
-uint32_t exif_tag_parser_on_ifd0_tag(int param_1,short *param_2)
+uint32_t exif_tag_parser_on_ifd0_tag(ExifTagParser *self, short *param_2)
 
 {
   short sVar1;
   
   sVar1 = *param_2;
   if (sVar1 == 0x112) {
-    query_mode_state_if_type_three((uint32_t)(param_1 + 0x14),(int *)(*(uint32_t *)(param_1 + 8)),(uint)param_2);
+    query_mode_state_if_type_three((uint32_t)(uintptr_t)&self->tag_helper,(int *)self->photo_info,(uint)param_2);
   }
   else if (sVar1 == 0x110) {
-    process_type2_event_and_store_result(param_1 + 0x14,*(uint32_t *)(param_1 + 8),(int)param_2);
+    process_type2_event_and_store_result((uint32_t)(uintptr_t)&self->tag_helper,(uint32_t)(uintptr_t)self->photo_info,(int)param_2);
   }
   else if (sVar1 == 0x131) {
-    dispatch_param3_handler(param_1 + 0x14,*(uint32_t *)(param_1 + 8),(int)param_2);
+    dispatch_param3_handler((uint32_t)(uintptr_t)&self->tag_helper,(uint32_t)(uintptr_t)self->photo_info,(int)param_2);
   }
   return 1;
 }
@@ -208,20 +206,20 @@ uint32_t exif_tag_parser_on_ifd0_tag(int param_1,short *param_2)
  *   pointer and 0. If the code is 0x202, it calls check_object_type_and_query. It returns 1
  *   in all cases. The callees are not named, so the specific subsystem is unknown.
  * @end */
-uint32_t exif_tag_parser_on_ifd1_tag(int param_1,short *param_2)
+uint32_t exif_tag_parser_on_ifd1_tag(ExifTagParser *self, short *param_2)
 
 {
   short sVar1;
   
   sVar1 = *param_2;
   if (sVar1 == 0x103) {
-    query_status_code_and_map(param_1 + 0x14,*(uint32_t *)(param_1 + 0x10),(int)param_2);
+    query_status_code_and_map((uint32_t)(uintptr_t)&self->tag_helper,(uint32_t)(uintptr_t)self->sub0,(int)param_2);
   }
   else if (sVar1 == 0x201) {
-    compute_offset_if_type_four(param_1 + 0x14,*(int *)(param_1 + 0x10),param_2,0);
+    compute_offset_if_type_four((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->sub0,param_2,0);
   }
   else if (sVar1 == 0x202) {
-    check_object_type_and_query(param_1 + 0x14,*(uint32_t *)(param_1 + 0x10),param_2);
+    check_object_type_and_query((uint32_t)(uintptr_t)&self->tag_helper,(uint32_t)(uintptr_t)self->sub0,param_2);
   }
   return 1;
 }
@@ -241,7 +239,7 @@ uint32_t exif_tag_parser_on_ifd1_tag(int param_1,short *param_2)
 /* WARNING: Instruction at (ram,0x10498d7a) overlaps instruction at (ram,0x10498d78)
     */
 
-uint32_t exif_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3)
+uint32_t exif_tag_parser_on_exif_ifd_tag(ExifTagParser *self, ushort *param_2, int param_3)
 
 {
   ushort uVar1;
@@ -250,24 +248,24 @@ uint32_t exif_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3
   if (param_3 == 0) {
     uVar1 = *param_2;
     if (uVar1 == 0x9003) {
-      check_and_copy_if_type_two(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+      check_and_copy_if_type_two((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
       uVar2 = 1;
     }
     else if (uVar1 < 0x9004) {
       if (uVar1 == 0x829a) {
-        check_type_and_copy_two_values_1051e070(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+        check_type_and_copy_two_values_1051e070((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
         uVar2 = 1;
       }
       else if (uVar1 == 0x829d) {
-        check_type_and_copy_two_values_1051e0ac(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+        check_type_and_copy_two_values_1051e0ac((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
         uVar2 = 1;
       }
       else if (uVar1 == 0x8827) {
-        check_type_and_store_result(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+        check_type_and_store_result((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
         uVar2 = 1;
       }
       else if (uVar1 == 0x9000) {
-        parse_two_byte_ascii_values(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+        parse_two_byte_ascii_values((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
         uVar2 = 1;
       }
       else {
@@ -275,16 +273,16 @@ uint32_t exif_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3
       }
     }
     else if (uVar1 == 0x920a) {
-      check_and_copy_two_values(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+      check_and_copy_two_values((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
       uVar2 = 1;
     }
     else if (uVar1 < 0x920b) {
       if (uVar1 == 0x9204) {
-        check_and_extract_pair_values(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+        check_and_extract_pair_values((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
         uVar2 = 1;
       }
       else if (uVar1 == 0x9207) {
-        map_mode_status_to_code(param_1 + 0x14,*(int *)(param_1 + 8),param_2);
+        map_mode_status_to_code((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->photo_info,param_2);
         uVar2 = 1;
       }
       else {
@@ -292,11 +290,11 @@ uint32_t exif_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3
       }
     }
     else if (uVar1 == 0xa002) {
-      query_param_by_type(param_1 + 0x14,*(int **)(param_1 + 0xc),param_2);
+      query_param_by_type((uint32_t)(uintptr_t)&self->tag_helper,(int *)self->sub2,param_2);
       uVar2 = 1;
     }
     else if (uVar1 == 0xa003) {
-      read_value_by_type_1051e246(param_1 + 0x14,*(int *)(param_1 + 0xc),param_2);
+      read_value_by_type_1051e246((uint32_t)(uintptr_t)&self->tag_helper,(int)(uintptr_t)self->sub2,param_2);
       uVar2 = 1;
     }
     else {
@@ -320,7 +318,7 @@ uint32_t exif_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3
  *   it calls exif_tag_parser_parse_interop_index. It then returns 1 in that case, otherwise 0. It is
  *   invoked as virtual method slot 3 of cls_105b55fc.
  * @end */
-uint32_t exif_tag_parser_on_interop_tag(uint32_t param_1,short *param_2,int param_3)
+uint32_t exif_tag_parser_on_interop_tag(ExifTagParser *self, short *param_2, int param_3)
 
 {
   uint32_t uVar1;
@@ -328,7 +326,7 @@ uint32_t exif_tag_parser_on_interop_tag(uint32_t param_1,short *param_2,int para
   uVar1 = 0;
   if (param_3 == 0) {
     if (*param_2 == 1) {
-      exif_tag_parser_parse_interop_index((uint32_t)param_1, (uint32_t)param_2);
+      exif_tag_parser_parse_interop_index(self, (uint32_t)(uintptr_t)param_2);
     }
     uVar1 = 1;
   }
@@ -349,7 +347,7 @@ uint32_t exif_tag_parser_on_interop_tag(uint32_t param_1,short *param_2,int para
  *   pointed to by *(param_1 + 8). The specific meaning of the status flags and the object
  *   structure is not determinable from the provided pseudocode and callees.
  * @end */
-void exif_tag_parser_parse_interop_index(int param_1,uint32_t param_2)
+void exif_tag_parser_parse_interop_index(ExifTagParser *self, uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -360,13 +358,13 @@ void exif_tag_parser_parse_interop_index(int param_1,uint32_t param_2)
   pvVar2 = (void *)FUN_104a8c94((int)(param_2));
   iVar3 = compare_byte_arrays(pvVar2,&DAT_105b5aa4/*ROM*/,4);
   if (iVar3 == 0) {
-    iVar3 = *(int *)(param_1 + 8);
+    iVar3 = (int)(uintptr_t)self->photo_info;
     uVar1 = 1;
   }
   else {
     pvVar2 = (void *)FUN_104a8c94((int)(param_2));
     iVar4 = compare_byte_arrays(pvVar2,&DAT_105b5aa0/*ROM*/,4);
-    iVar3 = *(int *)(param_1 + 8);
+    iVar3 = (int)(uintptr_t)self->photo_info;
     if (iVar4 == 0) {
       uVar1 = 2;
     }

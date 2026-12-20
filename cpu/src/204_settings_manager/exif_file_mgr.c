@@ -204,8 +204,8 @@ ExifFileTask *exif_file_mgr_get_task(ExifFileMgr *self)
  * @end */
 void exif_file_mgr_init_jpeg_codec(ExifFileMgr *self)
 {
-  uint32_t *codec = (uint32_t *)jpeg_exif_reader_new((JpegExifReader *)(uintptr_t)((cls_105b5628 *)0));
-  void *cfg = (void *)(uintptr_t)exif_tag_parser_new((cls_105b55fc *)0);
+  uint32_t *codec = (uint32_t *)jpeg_exif_reader_new((JpegExifReader *)0);
+  void *cfg = (void *)exif_tag_parser_new((ExifTagParser *)0);
   const vtbl_entry *vt;
 
   self->jpeg_cfg = cfg;
