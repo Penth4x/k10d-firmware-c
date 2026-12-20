@@ -1130,9 +1130,9 @@ bool sdfs_driver_mount_drive_slot(SdFsDriver *self, void *entry_key)
      (vret = (((vtbl_entry*)(*(int *)(obj + 4)))[7].fn)
                     (((vtbl_entry*)(*(int *)(obj + 4)))[7].adj + obj,0,1,block), vret != 0)) {
     bVar1 = false;
-    mbr_sector_new(&sub_obj,block);
+    mbr_sector_new((MbrSector *)(uintptr_t)(&sub_obj), block);
     mbr_part_new(zero_buf);
-    vret = mbr_sector_find_partition(&sub_obj,zero_buf);
+    vret = mbr_sector_find_partition((MbrSector *)(uintptr_t)(&sub_obj), zero_buf);
     if (vret == 0) {
       vret = sdfs_driver_lookup_drive_slot(self,entry_key);
       *(uint32_t *)(vret + 4) = 0;
@@ -1145,7 +1145,7 @@ bool sdfs_driver_mount_drive_slot(SdFsDriver *self, void *entry_key)
     vret = process_buffer_state_transition_1053f676(entry_key,(char *)&self->read_cb,vret);
     self->last_err = vret;
     mbr_part_delete(zero_buf,2);
-    mbr_sector_delete(&sub_obj,2);
+    mbr_sector_delete((MbrSector *)(uintptr_t)(&sub_obj), 2);
   }
   if (bVar1) {
     obj = (((vtbl_entry*)(*(int *)(obj + 4)))[12].fn)(((vtbl_entry*)(*(int *)(obj + 4)))[12].adj + obj)
