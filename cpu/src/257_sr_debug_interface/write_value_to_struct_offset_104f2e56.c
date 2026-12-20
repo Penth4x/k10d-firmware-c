@@ -7,7 +7,7 @@
  * summary:
  *   Calls cpucom_channel_mgr_get_instance to obtain a pointer to a data structure.
  *   Passes the value at offset 0x28 of that structure and param_2 to
- *   write_two_byte_value_via_helper_104630d0. The specific roles of the callees and the
+ *   cpucom_cam_cmd_0xa6. The specific roles of the callees and the
  *   data structure are unknown.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,6 +21,6 @@ void write_value_to_struct_offset_104f2e56(uint32_t param_1,uint16_t param_2)
   int iVar1;
   
   iVar1 = cpucom_channel_mgr_get_instance();
-  write_two_byte_value_via_helper_104630d0((int *)(*(uint32_t *)(iVar1 + 0x28)),param_2);
+  cpucom_cam_cmd_0xa6((int *)(*(uint32_t *)(iVar1 + 0x28)),param_2);
   return;
 }

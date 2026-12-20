@@ -4537,9 +4537,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7640_delete
+	.DATA.L	_cpucom_cam_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_register_cpucom_command_table_10462bc0
+	.DATA.L	_cpucom_cam_register_cmds
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
@@ -4567,7 +4567,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_return_zero_stub_104651e8
 	.DATA.L	0x00000000
-	.DATA.L	_find_char_in_table_and_set_flag
+	.DATA.L	_cpucom_cam_dispatch_reply
 	.SECTION	VT_105a776c, CONST, LOCATE=0x105a776c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -79,7 +79,7 @@ uint32_t dispatch_sensor_readout_mode(int param_1,uint32_t param_2,int param_3)
     set_struct_field_at_offset_4(param_3,0x45);
     puVar4 = &frame_.obj_a4;
     cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(puVar4));
-    call_virtual_slot_and_forward_result_104633ec((int *)(*(uint32_t *)(param_1 + 0x10)),(int *)(puVar4));
+    cpucom_cam_cmd_0xc5((int *)(*(uint32_t *)(param_1 + 0x10)),(int *)(puVar4));
     uVar6 = 0;
     iVar3 = 0x16;
     do {
@@ -117,7 +117,7 @@ LAB_10429ebe:
     set_struct_field_at_offset_4(param_3,0x1b);
     puVar5 = &frame_.obj_38;
     cpucom_strobe_info_new((CpucomStrobeInfo *)(uintptr_t)(puVar5));
-    call_virtual_slot_and_forward_result_1046341e((int *)(*(uint32_t *)(param_1 + 0x10)),(int *)(puVar5));
+    cpucom_cam_cmd_0xc6((int *)(*(uint32_t *)(param_1 + 0x10)),(int *)(puVar5));
     uVar6 = 0;
     iVar3 = 8;
     do {
@@ -138,18 +138,18 @@ LAB_1042a008:
     frame_.uStack_a = 0;
     uVar7 = *(uint32_t *)(param_1 + 0x10);
     uVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
-    read_two_byte_value_104634a0((int *)(uVar7),(uint32_t)(uVar6 & 0xff),(ushort *)(&frame_.uStack_a));
+    cpucom_cam_cmd_0xca((int *)(uVar7),(uint32_t)(uVar6 & 0xff),(ushort *)(&frame_.uStack_a));
     write_word_to_struct_array(param_3,(uint)frame_.uStack_a,0);
     break;
   case 5:
     uVar7 = *(uint32_t *)(param_1 + 0x10);
     uVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
-    call_helper_with_stack_param_104630f2((int *)(uVar7),(uint32_t)(uVar6 & 0xff));
+    cpucom_cam_cmd_0xa7((int *)(uVar7),(uint32_t)(uVar6 & 0xff));
     break;
   case 6:
     uVar7 = *(uint32_t *)(param_1 + 0x10);
     uVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
-    call_helper_with_offset_args_10463110((int *)(uVar7),(uint32_t)(uVar6 & 0xff));
+    cpucom_cam_cmd_0xa8((int *)(uVar7),(uint32_t)(uVar6 & 0xff));
     break;
   case 7:
     set_struct_field_at_offset_4(param_3,2);

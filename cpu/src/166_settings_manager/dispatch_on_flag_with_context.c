@@ -6,8 +6,8 @@
  *   helper.
  * summary:
  *   Retrieves a pointer from cpucom_channel_mgr_get_instance. If param_2 is 0, it
- *   passes the value at offset 0x28 of that pointer to call_helper_with_self_and_one.
- *   Otherwise, it calls initialize_object_with_defaults with no arguments. The specific
+ *   passes the value at offset 0x28 of that pointer to cpucom_cam_cmd_0x81.
+ *   Otherwise, it calls cpucom_cam_cmd_0x80 with no arguments. The specific
  *   subsystem is not identifiable from the available information.
  * @end */
 #include "frv_intrinsics.h"
@@ -22,10 +22,10 @@ void dispatch_on_flag_with_context(uint32_t param_1,int param_2)
   
   iVar1 = cpucom_channel_mgr_get_instance();
   if (param_2 == 0) {
-    call_helper_with_self_and_one((int *)(*(uint32_t *)(iVar1 + 0x28)));
+    cpucom_cam_cmd_0x81((int *)(*(uint32_t *)(iVar1 + 0x28)));
   }
   else {
-    initialize_object_with_defaults((int *)(*(uint32_t *)(iVar1 + 0x28)));
+    cpucom_cam_cmd_0x80((int *)(*(uint32_t *)(iVar1 + 0x28)));
   }
   return;
 }

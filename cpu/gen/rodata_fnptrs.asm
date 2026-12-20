@@ -8770,9 +8770,9 @@
 	.SECTION	FP_105a73c4, CONST, LOCATE=0x105a73c4
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a76cc, CONST, LOCATE=0x105a76cc
-	.DATA.L	_empty_stub_10463668
+	.DATA.L	_cpucom_cam_noop_stub
 	.SECTION	FP_105a76dc, CONST, LOCATE=0x105a76dc
-	.DATA.L	_cls_105a7640_delete
+	.DATA.L	_cpucom_cam_channel_delete
 	.SECTION	FP_105a76e4, CONST, LOCATE=0x105a76e4
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a77f0, CONST, LOCATE=0x105a77f0

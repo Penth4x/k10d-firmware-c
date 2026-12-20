@@ -61,7 +61,7 @@ void process_mode_event_flags_10416f34(int param_1)
     uVar2 = test_mode_config_singleton();
     apply_setting_pair_to_target(uVar2,iVar1 == 0,0);
     iVar1 = cpucom_channel_mgr_get_instance();
-    call_helper_with_stack_param_10462c8e(*(int **)(iVar1 + 0x28),1);
+    cpucom_cam_cmd_0x83(*(int **)(iVar1 + 0x28),1);
     check_kernel_call_success_10459fea(0x80);
     uVar3 = check_object_property_43(*(int *)(param_1 + 0x5c));
     if (uVar3 == 0) {

@@ -1,0 +1,26 @@
+/* @k10d cpucom_cam_cmd_0xa6 @ 0x104630d0
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 139_cpucom_dispatch (unit names are model-proposed)
+ * purpose:
+ *   Packs a 16-bit value from param_2 into a local buffer and passes it to
+ *   cpucom_cam_send_cmd with a fixed length of 0x26.
+ * summary:
+ *   The function stores the low and high bytes of param_2 into a stack buffer. It then
+ *   calls cpucom_cam_send_cmd with param_1, param_1+1, the constant 0x26, the
+ *   pointer to the stack buffer, and 0. The specific role of cpucom_cam_send_cmd
+ *   is unknown, so the broader subsystem context cannot be determined.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+
+void cpucom_cam_cmd_0xa6(int *param_1,uint32_t param_2)
+
+{
+  uint8_t auStack_a[2];
+  
+  auStack_a[1] = (uint8_t)param_2;
+  auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
+  cpucom_cam_send_cmd(param_1,param_1 + 1,0x26,&auStack_a[0],0);
+  return;
+}

@@ -7,7 +7,7 @@
  * summary:
  *   Calls cpucom_channel_mgr_get_instance to obtain a pointer (likely a context or
  *   singleton). It then dereferences the pointer at offset 0x28 and passes that value along
- *   with param_2 to compute_two_byte_result. The return value of compute_two_byte_result is
+ *   with param_2 to cpucom_cam_cmd_0xc3. The return value of cpucom_cam_cmd_0xc3 is
  *   returned directly. The specific roles of the callees and the data at offset 0x28 are
  *   unknown.
  * @end */
@@ -23,6 +23,6 @@ uint32_t get_field_from_context(uint32_t param_1,void *param_2)
   uint32_t uVar2;
   
   iVar1 = cpucom_channel_mgr_get_instance();
-  uVar2 = compute_two_byte_result((int *)(*(uint32_t *)(iVar1 + 0x28)),(ushort *)(param_2));
+  uVar2 = cpucom_cam_cmd_0xc3((int *)(*(uint32_t *)(iVar1 + 0x28)),(ushort *)(param_2));
   return uVar2;
 }

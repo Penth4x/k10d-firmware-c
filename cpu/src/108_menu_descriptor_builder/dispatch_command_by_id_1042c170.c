@@ -114,7 +114,7 @@ LAB_1042c27a:
     set_struct_field_at_offset_4(param_3,1);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     _cfg_b.bStack_b = 0;
-    iVar6 = call_helper_with_stack_arg_1046354a(*(int **)(param_1 + 0x20),uVar11 & 0xff,(int)&_cfg_b.bStack_b);
+    iVar6 = cpucom_cam_cmd_0xcf(*(int **)(param_1 + 0x20),uVar11 & 0xff,(int)&_cfg_b.bStack_b);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -477,10 +477,10 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,0);
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     if (iVar6 == 0) {
-      call_helper_with_self_and_one((int *)(*(uint32_t *)(param_1 + 0x20)));
+      cpucom_cam_cmd_0x81((int *)(*(uint32_t *)(param_1 + 0x20)));
     }
     else {
-      initialize_object_with_defaults((int *)(*(uint32_t *)(param_1 + 0x20)));
+      cpucom_cam_cmd_0x80((int *)(*(uint32_t *)(param_1 + 0x20)));
     }
     goto LAB_1042c5c2;
   case 0x27:
@@ -495,7 +495,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,0);
     piVar5 = *(int **)(param_1 + 0x20);
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar6 = set_flag_in_struct_10462c64(piVar5,(uint)(iVar6 != 0));
+    iVar6 = cpucom_cam_cmd_0x82(piVar5,(uint)(iVar6 != 0));
     if (iVar6 == 0) {
       iStack_100 = 0x82;
     }
@@ -511,7 +511,7 @@ LAB_1042ccc6:
     if ((4 < uVar11) && (uVar11 < 0x10)) {
       piVar5 = *(int **)(param_1 + 0x20);
       uVar9 = read_struct_field_at_index_1046c7ca(param_3,1);
-      iVar6 = send_three_byte_command(piVar5,(char)uVar11,uVar9 & 0xffff);
+      iVar6 = cpucom_cam_cmd_0x87(piVar5,(char)uVar11,uVar9 & 0xffff);
       if (iVar6 != 0) {
         return 0;
       }
@@ -523,7 +523,7 @@ LAB_1042ccc6:
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     if (5 < uVar11) goto LAB_1042ce6c;
     _cfg_b.bStack_a = 0;
-    iVar6 = call_helper_with_offset_args_10463468(*(int **)(param_1 + 0x20),uVar11 & 0xff,(int)&_cfg_b.bStack_a);
+    iVar6 = cpucom_cam_cmd_0xc8(*(int **)(param_1 + 0x20),uVar11 & 0xff,(int)&_cfg_b.bStack_a);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -534,7 +534,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,0);
     piVar5 = *(int **)(param_1 + 0x20);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar6 = call_helper_with_stack_param_10462c8e(piVar5,uVar11 & 0xff);
+    iVar6 = cpucom_cam_cmd_0x83(piVar5,uVar11 & 0xff);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -544,7 +544,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     if ((uVar11 < 0xb) || (uVar11 == 0xff)) {
-      iVar6 = call_helper_with_stack_param_10462cb2(*(int **)(param_1 + 0x20),uVar11 & 0xff);
+      iVar6 = cpucom_cam_cmd_0x84(*(int **)(param_1 + 0x20),uVar11 & 0xff);
       if (iVar6 != 0) {
         return 0;
       }
@@ -555,7 +555,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     if ((uVar11 < 4) || (uVar11 == 0xff)) {
-      iVar6 = call_helper_with_stack_param_10462cd6(*(int **)(param_1 + 0x20),uVar11 & 0xff);
+      iVar6 = cpucom_cam_cmd_0x85_buf(*(int **)(param_1 + 0x20),uVar11 & 0xff);
       if (iVar6 != 0) {
         return 0;
       }
@@ -578,7 +578,7 @@ LAB_1042ccc6:
       iVar10 = iVar10 + -1;
       iVar6 = iVar6 + 4;
     } while (-1 < iVar10);
-    iVar6 = call_helper_with_five_args(*(int **)(param_1 + 0x20),auStack_f2);
+    iVar6 = cpucom_cam_cmd_0x85(*(int **)(param_1 + 0x20),auStack_f2);
     if (iVar6 == 0) {
       iStack_100 = 0x82;
     }
@@ -588,7 +588,7 @@ LAB_1042ccc6:
     break;
   case 0x30:
     set_struct_field_at_offset_4(param_3,0x10);
-    iVar6 = call_helper_with_fixed_args_10463334(*(int **)(param_1 + 0x20),(int)abStack_e2);
+    iVar6 = cpucom_cam_cmd_0xc0(*(int **)(param_1 + 0x20),(int)abStack_e2);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -608,7 +608,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,0);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     if (uVar11 < 8) {
-      iVar6 = write_two_bytes_to_param(*(int **)(param_1 + 0x20),uVar11 & 0xff);
+      iVar6 = cpucom_cam_cmd_0x88(*(int **)(param_1 + 0x20),uVar11 & 0xff);
       if (iVar6 != 0) {
         return 0;
       }
@@ -617,7 +617,7 @@ LAB_1042ccc6:
     goto LAB_1042ce6c;
   case 0x32:
     set_struct_field_at_offset_4(param_3,0x12);
-    iVar6 = call_helper_with_fixed_args_1046334c(*(int **)(param_1 + 0x20),(int)abStack_d2);
+    iVar6 = cpucom_cam_cmd_0xc1(*(int **)(param_1 + 0x20),(int)abStack_d2);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -658,7 +658,7 @@ LAB_1042ccc6:
     goto LAB_1042d71c;
   case 0x33:
     set_struct_field_at_offset_4(param_3,0x12);
-    iVar6 = call_helper_with_fixed_args_10463450(*(int **)(param_1 + 0x20),(int)abStack_b0);
+    iVar6 = cpucom_cam_cmd_0xc7(*(int **)(param_1 + 0x20),(int)abStack_b0);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -701,7 +701,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,2);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
     if (7 < uVar11) goto LAB_1042ce6c;
-    iVar6 = call_helper_with_stack_byte(*(int **)(param_1 + 0x20),(char)uVar11,(int)&_cfg_8e.bStack_8e);
+    iVar6 = cpucom_cam_cmd_0xcc(*(int **)(param_1 + 0x20),(char)uVar11,(int)&_cfg_8e.bStack_8e);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -717,7 +717,7 @@ LAB_1042ccc6:
     set_struct_field_at_offset_4(param_3,1);
     piVar5 = *(int **)(param_1 + 0x20);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar6 = call_helper_with_offset_args_10463484(piVar5,uVar11 & 0xff,(int)&_cfg_8e.bStack_8a);
+    iVar6 = cpucom_cam_cmd_0xc9(piVar5,uVar11 & 0xff,(int)&_cfg_8e.bStack_8a);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -728,7 +728,7 @@ LAB_1042ccc6:
   case 0x36:
     set_struct_field_at_offset_4(param_3,1);
     _cfg_b.bStack_9 = 0;
-    iVar6 = call_helper_with_fixed_args_10463364(*(int **)(param_1 + 0x20),(int)&_cfg_b.bStack_9);
+    iVar6 = cpucom_cam_cmd_0xc2(*(int **)(param_1 + 0x20),(int)&_cfg_b.bStack_9);
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;
@@ -744,7 +744,7 @@ LAB_1042d71c:
     piVar5 = *(int **)(param_1 + 0x20);
     iVar6 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,1);
-    iVar6 = build_two_byte_stack_arg(piVar5,(uint)(iVar6 != 0),(char)uVar12);
+    iVar6 = cpucom_cam_cmd_0x8e(piVar5,(uint)(iVar6 != 0),(char)uVar12);
     if (iVar6 == 0) {
       iStack_100 = 0x82;
     }
@@ -754,7 +754,7 @@ LAB_1042d71c:
     break;
   case 0x38:
     set_struct_field_at_offset_4(param_3,0);
-    iVar6 = call_helper_with_fixed_args_10462e46(*(int **)(param_1 + 0x20));
+    iVar6 = cpucom_cam_cmd_0x8f(*(int **)(param_1 + 0x20));
     iStack_100 = 0;
     if (iVar6 == 0) {
       iStack_100 = 0x82;

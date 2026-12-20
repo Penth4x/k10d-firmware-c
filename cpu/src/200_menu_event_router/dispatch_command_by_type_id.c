@@ -126,7 +126,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
   switch(uVar1) {
   case 0:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_fixed_args_10463146((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xb0((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -139,7 +139,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,1);
     uVar13 = read_struct_field_at_index_1046c7ca(param_3,2);
-    iVar7 = call_helper_with_packed_args((int *)(param_1->field_0x8),(uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
+    iVar7 = cpucom_cam_cmd_0xb1((int *)(param_1->field_0x8),(uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -147,7 +147,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 2:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_four_args_1046318e((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xb2((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -168,7 +168,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
       iVar17 = iVar17 + -1;
       iVar7 = iVar7 + 5;
     } while (-1 < iVar17);
-    iVar7 = call_helper_with_offset_and_size_10463566((int *)(param_1->field_0x8),(int)abStack_dc);
+    iVar7 = cpucom_cam_cmd_0xd0((int *)(param_1->field_0x8),(int)abStack_dc);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -197,7 +197,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     uVar10 = read_struct_field_at_index_1046c7ca(param_3,3);
     piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
     puVar18[3] = (char)uVar10;
-    if (pack_and_call_helper(piVar16,(char)uVar11,(char)uVar8,(char)uVar9,puVar18[3]) == 0) {
+    if (cpucom_cam_cmd_0xb3(piVar16,(char)uVar11,(char)uVar8,(char)uVar9,puVar18[3]) == 0) {
       uStack_f8 = 0x82;
     }
     else {
@@ -206,7 +206,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 6:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_offset_and_zero_104631ca((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xb4((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -216,7 +216,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 8:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_four_args_104631e2((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xb5((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -226,7 +226,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 9:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_fixed_args_104631fa((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xb6((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -236,7 +236,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     break;
   case 10:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_subroutine_with_fixed_args_10463212((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xb7((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -285,7 +285,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     store_word_big_endian(_cfg_74.auStack_5e,uVar11);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,0x12);
     store_word_at_offset_0x2a(_cfg_74.auStack_5e,uVar11);
-    iVar7 = call_helper_with_two_params_1046357e((int *)(param_1->field_0x8),(void *)(_cfg_74.auStack_5e));
+    iVar7 = cpucom_cam_cmd_0xd1((int *)(param_1->field_0x8),(void *)(_cfg_74.auStack_5e));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -362,7 +362,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     _cfg_d2.uStack_b4 = (uint8_t)((uint)uVar11 >> 8);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,9);
     _cfg_d2.uStack_b3 = (char)uVar11;
-    iVar7 = call_helper_with_offset_and_length((int *)(param_1->field_0x8),(void *)(_cfg_d2.auStack_d2),(int)&_cfg_b2.uStack_b2);
+    iVar7 = cpucom_cam_cmd_0xd2((int *)(param_1->field_0x8),(void *)(_cfg_d2.auStack_d2),(int)&_cfg_b2.uStack_b2);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -432,7 +432,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     abStack_90[4 + (0)] = (byte)((uint)uVar11 >> 8);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,9);
     abStack_90[4 + (1)] = (char)uVar11;
-    iVar7 = call_helper_with_offset_and_size_104635c0((int *)(param_1->field_0x8),(void *)(_cfg_aa.auStack_aa),(int)abStack_90);
+    iVar7 = cpucom_cam_cmd_0xd3((int *)(param_1->field_0x8),(void *)(_cfg_aa.auStack_aa),(int)abStack_90);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -501,7 +501,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     _cfg_74.uStack_6e = (uint8_t)((uint)uVar11 >> 8);
     uVar11 = read_struct_field_at_index_1046c7ca(param_3,4);
     _cfg_74.uStack_6d = (char)uVar11;
-    iVar7 = call_helper_with_offset_args_104635d6((int *)(param_1->field_0x8),(void *)(&_cfg_74.uStack_74),(int)&_cfg_74.uStack_6c);
+    iVar7 = cpucom_cam_cmd_0xd4((int *)(param_1->field_0x8),(void *)(&_cfg_74.uStack_74),(int)&_cfg_74.uStack_6c);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -517,7 +517,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     set_struct_field_at_offset_4(param_3,1);
     piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar7 = call_helper_with_stack_param_104635ec(piVar16,uVar14 & 0xff,(int)&_cfg_74.bStack_64);
+    iVar7 = cpucom_cam_cmd_0xd5(piVar16,uVar14 & 0xff,(int)&_cfg_74.bStack_64);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -530,7 +530,7 @@ uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int 
     set_struct_field_at_offset_4(param_3,1);
     piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar7 = call_helper_with_offset_args_10463608(piVar16,uVar14 & 0xff,(int)&_cfg_74.bStack_62);
+    iVar7 = cpucom_cam_cmd_0xd6(piVar16,uVar14 & 0xff,(int)&_cfg_74.bStack_62);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -545,7 +545,7 @@ LAB_104980cc:
     set_struct_field_at_offset_4(param_3,0);
     piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar7 = write_two_bytes_to_buffer(piVar16,uVar14 & 0xffff);
+    iVar7 = cpucom_cam_cmd_0xb8(piVar16,uVar14 & 0xffff);
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -557,7 +557,7 @@ LAB_104980cc:
     set_struct_field_at_offset_4(param_3,0);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,1);
-    iVar7 = send_two_word_command((int *)(param_1->field_0x8),(uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff));
+    iVar7 = cpucom_cam_cmd_0xb9((int *)(param_1->field_0x8),(uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -570,7 +570,7 @@ LAB_104980cc:
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
     uVar12 = read_struct_field_at_index_1046c7ca(param_3,1);
     uVar13 = read_struct_field_at_index_1046c7ca(param_3,2);
-    iVar7 = pack_two_u16_into_buffer((int *)(param_1->field_0x8),(uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
+    iVar7 = cpucom_cam_cmd_0xba((int *)(param_1->field_0x8),(uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -580,7 +580,7 @@ LAB_104980cc:
     break;
   case 0x15:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_53((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xbb((int *)(param_1->field_0x8));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -588,7 +588,7 @@ LAB_104980cc:
     break;
   case 0x16:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_fixed_args_104632c0((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xbc((int *)(param_1->field_0x8));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -598,7 +598,7 @@ LAB_104980cc:
     break;
   case 0x17:
     set_struct_field_at_offset_4(param_3,0);
-    iVar7 = call_helper_with_fixed_args_104632d8((int *)(param_1->field_0x8));
+    iVar7 = cpucom_cam_cmd_0xbd((int *)(param_1->field_0x8));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -623,7 +623,7 @@ LAB_104980cc:
     write_two_bytes_to_offset_0xc_10463836(_cfg_74.auStack_18,uVar14 & 0xffff);
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,7);
     write_two_bytes_to_offset_14_10463844(_cfg_74.auStack_18,uVar14 & 0xffff);
-    iVar7 = call_helper_with_zeroed_flag((int *)(param_1->field_0x8),(uint)_cfg_74.auStack_18);
+    iVar7 = cpucom_cam_cmd_0xbe((int *)(param_1->field_0x8),(uint)_cfg_74.auStack_18);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -634,7 +634,7 @@ LAB_104980cc:
     set_struct_field_at_offset_4(param_3,0);
     piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
     uVar14 = read_struct_field_at_index_1046c7ca(param_3,0);
-    iVar7 = call_helper_with_offset_args_10463316(piVar16,uVar14 & 0xff);
+    iVar7 = cpucom_cam_cmd_0xbf(piVar16,uVar14 & 0xff);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
