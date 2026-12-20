@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
 #include "dcf_req_handler.h"
 
 /* @k10d dcf_req_handler_new @ 0x1047d6ac

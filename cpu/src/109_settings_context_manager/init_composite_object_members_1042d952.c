@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 #include "settings_dispatcher_mgr.h"
 #include "settings_dispatcher.h"
 

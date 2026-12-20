@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "drive_mount_table.h"
 #include "fat_codec.h"
 #include "mbr_part.h"
 #include "mbr_sector.h"

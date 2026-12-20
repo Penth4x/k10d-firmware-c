@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 #include "ui_screen_base.h"
 
 void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)

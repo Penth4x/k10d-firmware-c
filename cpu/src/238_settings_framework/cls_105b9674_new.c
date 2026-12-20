@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
 
 uint32_t * cls_105b9674_new(uint32_t *param_1)
 

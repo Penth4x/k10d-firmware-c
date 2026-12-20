@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
 
 void copy_block_and_dispatch_or_queue(int param_1,int *param_2,uint32_t param_3,int param_4)
 

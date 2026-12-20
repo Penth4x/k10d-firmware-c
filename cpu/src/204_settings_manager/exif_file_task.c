@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
 #include "exif_photo_info.h"
 #include "exif_file_task.h"
 

@@ -7,6 +7,7 @@
 #include "fat_codec.h"
 #include "sdfs_driver.h"
 #include "sd_file_info.h"
+#include "sd_dir_find.h"
 #include "sdfs_locked.h"
 
 /* @k10d sdfs_locked_new @ 0x10480c00
@@ -879,4 +880,58 @@ code_r0x10481484:
       return iVar6;
     }
   } while( true );
+}
+
+/* @k10d sdfs_locked_find_close_unlocked @ 0x10481570
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 176_key_screen_registry (unit names are model-proposed)
+ * purpose:
+ *   Calls a helper on a value from param_1 if a pointer field in param_2 is non-null, then
+ *   nulls that field.
+ * summary:
+ *   Checks the 4-byte field at offset 4 of param_2. If it is non-zero, it calls
+ *   sdfs_driver_closedir with the value at offset 8 of param_1 as an
+ *   argument, and then sets the field at offset 4 of param_2 to zero. This pattern is
+ *   typical for releasing or invalidating a resource or pointer stored in a structure.
+ * @end */
+void sdfs_locked_find_close_unlocked(int param_1,void *param_2)
+
+{
+  if (*(int *)((int)param_2 + 4) != 0) {
+    sdfs_driver_closedir((SdFsDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 8)), *(uint32_t *)((int)param_2 + 4));
+    *(uint32_t *)((int)param_2 + 4) = 0;
+  }
+  return;
+}
+
+/* @k10d sdfs_locked_find_open_unlocked @ 0x10481596
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 176_key_screen_registry (unit names are model-proposed)
+ * purpose:
+ *   Stores param_4 into param_5, validates it via sd_dir_find_set_pattern and
+ *   sdfs_driver_opendir, then calls sdfs_locked_match_dir_entry if checks
+ *   pass.
+ * summary:
+ *   The function writes param_4 to the first element of the param_5 array. It then checks
+ *   if the second element is zero and calls sd_dir_find_set_pattern with param_5 and
+ *   param_3. If that returns non-zero, it calls sdfs_driver_opendir with a value
+ *   from param_1+8, param_2, and param_5+1. If both conditions are met, it calls
+ *   sdfs_locked_match_dir_entry with param_1 and param_5, returning its result.
+ *   Otherwise, it returns 0.
+ * @end */
+uint32_t
+sdfs_locked_find_open_unlocked(int param_1,void *param_2,char *param_3,uint32_t param_4,uint32_t *param_5)
+
+{
+  int iVar1;
+  bool bVar2;
+  uint32_t uVar3;
+  
+  uVar3 = 0;
+  *param_5 = param_4;
+  if (((param_5[1] == 0) && (iVar1 = sd_dir_find_set_pattern(param_5,param_3), iVar1 != 0)) &&
+     (bVar2 = sdfs_driver_opendir((SdFsDriver *)(uintptr_t)(*(int *)(param_1 + 8)), param_2, param_5 + 1), bVar2)) {
+    uVar3 = sdfs_locked_match_dir_entry((SdFsLocked *)(uintptr_t)(param_1), param_5);
+  }
+  return uVar3;
 }

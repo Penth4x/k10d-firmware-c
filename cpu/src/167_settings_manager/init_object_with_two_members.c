@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "storage_subsystem.h"
 #include "sdfs_locked.h"
 
 uint32_t init_object_with_two_members(void *param_1)

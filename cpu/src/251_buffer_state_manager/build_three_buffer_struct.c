@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 void build_three_buffer_struct(uint32_t param_1,uint32_t param_2)
 

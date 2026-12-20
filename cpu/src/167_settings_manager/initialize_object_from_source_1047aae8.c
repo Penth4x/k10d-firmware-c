@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "storage_subsystem.h"
 
 bool initialize_object_from_source_1047aae8(void *param_1,uint32_t *param_2)
 

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
 

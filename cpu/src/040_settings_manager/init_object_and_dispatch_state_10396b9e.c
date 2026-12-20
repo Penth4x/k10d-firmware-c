@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
 

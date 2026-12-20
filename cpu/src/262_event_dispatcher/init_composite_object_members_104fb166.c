@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 #include "cpucom_mgr.h"
 #include "cpucom_channel_mgr.h"
 

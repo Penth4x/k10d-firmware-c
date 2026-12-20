@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 #include "dcf_file_info.h"
 #include "cluster_map2.h"
 #include "fat_dev_ctx.h"

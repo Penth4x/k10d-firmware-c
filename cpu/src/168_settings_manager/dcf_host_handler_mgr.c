@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "storage_subsystem.h"
 #include "dcf_host_handler.h"
 #include "dcf_host_handler_mgr.h"
 

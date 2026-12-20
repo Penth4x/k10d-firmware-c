@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_dir_find.h"
 #include "sdfs_locked.h"
 
 uint32_t query_status_and_fill_result(int param_1,uint32_t *param_2)

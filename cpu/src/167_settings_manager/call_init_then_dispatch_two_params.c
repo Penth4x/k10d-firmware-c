@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 void call_init_then_dispatch_two_params(int param_1,int param_2, uint32_t param_3)
 

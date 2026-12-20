@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 void copy_four_bytes_from_source(int param_1,int param_2,int param_3,int param_4)
 

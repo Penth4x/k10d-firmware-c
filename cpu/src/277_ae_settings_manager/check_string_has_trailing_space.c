@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 uint32_t check_string_has_trailing_space(uint32_t param_1,void *param_2,int param_3)
 

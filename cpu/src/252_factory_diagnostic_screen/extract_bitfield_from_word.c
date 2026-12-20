@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_dir_find.h"
 #include "sdfs_locked.h"
 
 uint32_t extract_bitfield_from_word(int param_1,uint *param_2)

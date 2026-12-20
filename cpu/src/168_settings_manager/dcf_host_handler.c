@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
+#include "usb_host_channel.h"
 #include "dcf_req_handler.h"
 #include "fat_drive_desc.h"
 #include "settings_snapshot.h"

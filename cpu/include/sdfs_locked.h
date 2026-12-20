@@ -59,4 +59,7 @@ uint32_t sdfs_locked_is_write_protected(SdFsLocked *self,uint32_t param_2);
 int sdfs_locked_get_drive_offset(SdFsLocked *self, int index);
 int sdfs_locked_match_dir_entry(SdFsLocked *self, int *param_2);
 
+void sdfs_locked_find_close_unlocked(int param_1,void *param_2);
+uint32_t sdfs_locked_find_open_unlocked(int param_1,void *param_2,char *param_3,uint32_t param_4,uint32_t *param_5);
+
 #endif /* SDFS_LOCKED_H */

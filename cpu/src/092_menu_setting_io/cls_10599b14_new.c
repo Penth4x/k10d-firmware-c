@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 #include "fat_dirent_pos.h"
 
 uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)

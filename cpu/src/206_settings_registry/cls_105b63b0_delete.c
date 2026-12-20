@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
 
 void cls_105b63b0_delete(cls_105b63b0 *param_1,uint param_2)
 

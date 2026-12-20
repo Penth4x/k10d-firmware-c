@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 
 int compute_conditional_offset(void *param_1,int param_2,int param_3,int param_4,byte param_5,char param_6,
                 char param_7)

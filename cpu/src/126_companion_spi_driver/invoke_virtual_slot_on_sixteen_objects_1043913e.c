@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_root_mgr.h"
 #include "factory_test_host_mgr.h"
 #include "service_ctrl_mgr.h"
 #include "rtc_clock_mgr.h"

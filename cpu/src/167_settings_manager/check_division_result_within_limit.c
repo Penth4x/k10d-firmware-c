@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_dir_find.h"
 #include "sdfs_locked.h"
 
 uint32_t check_division_result_within_limit(int param_1)

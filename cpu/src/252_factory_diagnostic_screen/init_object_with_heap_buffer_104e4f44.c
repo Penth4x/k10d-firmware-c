@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "storage_subsystem.h"
 #include "sdfs_locked.h"
 
 void init_object_with_heap_buffer_104e4f44(void *param_1)

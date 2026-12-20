@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_reply_buf.h"
 
 void dispatch_event_to_object_104a2e78(cls_105b63b0 *param_1,int param_2)
 

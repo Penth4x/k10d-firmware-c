@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "storage_subsystem.h"
 #include "sdfs_locked.h"
 
 uint32_t initialize_camera_state_object(void *param_1)

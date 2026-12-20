@@ -12,6 +12,7 @@
 
 #include <stddef.h>
 #include "frv_intrinsics.h"
+#include "media_root_mgr.h"
 
 static inline int sdfs_open(void *sd_fs, const void *path, int mode, uint32_t *handle_out)
 {

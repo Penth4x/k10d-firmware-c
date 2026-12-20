@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rom_product_info.h"
 
 /* WARNING: Instruction at (ram,0x104d02ac) overlaps instruction at (ram,0x104d02aa)
     */
