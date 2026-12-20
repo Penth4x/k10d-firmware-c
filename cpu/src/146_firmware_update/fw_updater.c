@@ -24,6 +24,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 #include "osd_display_driver.h"
 #include "cpucom_spi_driver.h"
 #include "cpucom_poll_timeout.h"
@@ -180,25 +182,25 @@ uint32_t firmware_update_handler(FwUpdater *self, uint32_t arg2, uint32_t r6_in,
     val2 = fwupdater_is_cpucom_ready(self);
     if (val2 != 0) {
       fwupdater_init_kb_paths(self, 0, r6_in, r7_in);
-      val2 = sdfs_locked_mount(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+      val2 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), &DAT_1054739e/*ROM*/);
       if (val2 != 0) {
         fwupdater_delay_200ms(self);
         fwupdater_flash_user_both(self);
         fwupdater_flash_user_main(self);
         fwupdater_flash_user_companion(self);
-        sdfs_locked_unmount((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+        sdfs_locked_unmount((SdFsLocked *)(uintptr_t)((int)self->sd_fs_obj), &DAT_1054739e/*ROM*/);
       }
     }
   }
   else {
     fwupdater_init_kb_paths(self, 0, r6_in, r7_in);
-    val2 = sdfs_locked_mount(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+    val2 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), &DAT_1054739e/*ROM*/);
     if (val2 != 0) {
       fwupdater_delay_200ms(self);
       fwupdater_flash_factory_both(self);
       fwupdater_flash_factory_main(self);
       fwupdater_flash_factory_companion(self);
-      sdfs_locked_unmount((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+      sdfs_locked_unmount((SdFsLocked *)(uintptr_t)((int)self->sd_fs_obj), &DAT_1054739e/*ROM*/);
     }
   }
   return 0;
@@ -2855,12 +2857,12 @@ bool fwupdater_stat_kb_file(FwUpdater *self,void *arg2,uint32_t *arg3)
   int iv1;
   cls_105ab468 cStack_28;
   
-  sd_file_info_new(&cStack_28);
-  iv1 = sdfs_locked_stat(self->sd_fs_obj,arg2,&cStack_28);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&cStack_28));
+  iv1 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), arg2, &cStack_28);
   if (iv1 != 0) {
     *arg3 = ((const SdFileInfo *)&cStack_28)->file_size;
   }
-  sd_file_info_delete(&cStack_28,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&cStack_28), 2);
   return iv1 != 0;
 }
 
@@ -3055,12 +3057,12 @@ bool fwupdater_stat_user_file(FwUpdater *self,void *arg2,uint32_t *arg3)
   int iv1;
   cls_105ab468 cStack_28;
   
-  sd_file_info_new(&cStack_28);
-  iv1 = sdfs_locked_stat(self->sd_fs_obj,arg2,&cStack_28);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&cStack_28));
+  iv1 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), arg2, &cStack_28);
   if (iv1 != 0) {
     *arg3 = ((const SdFileInfo *)&cStack_28)->file_size;
   }
-  sd_file_info_delete(&cStack_28,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&cStack_28), 2);
   return iv1 != 0;
 }
 
@@ -3208,17 +3210,17 @@ uint32_t fwupdater_prompt_eject_card(FwUpdater *self,uint32_t arg2,uint32_t arg3
   
   
   puh2 = (uint16_t *)auStack_3c;
-  sd_file_info_new(&cStack_28);
-  iv1 = sdfs_locked_stat(self->sd_fs_obj,s_C__NOWAIT_10547400,&cStack_28);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&cStack_28));
+  iv1 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), s_C__NOWAIT_10547400, &cStack_28);
   if (iv1 == 0) {
     puh2[1] = 6;
     fwupdater_draw_text_default(self,arg2,arg3,&DAT_105a8530/*ROM*/,puh2[1]);
-    iv1 = sdfs_locked_is_mounted(self->sd_fs_obj,&DAT_1054739e/*ROM*/);
+    iv1 = sdfs_locked_is_mounted((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), &DAT_1054739e/*ROM*/);
     while (iv1 == 1) {
-      iv1 = sdfs_locked_is_mounted(self->sd_fs_obj,&DAT_1054739e/*ROM*/);
+      iv1 = sdfs_locked_is_mounted((SdFsLocked *)(uintptr_t)(self->sd_fs_obj), &DAT_1054739e/*ROM*/);
     }
   }
-  sd_file_info_delete(&cStack_28,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&cStack_28), 2);
   return 1;
 }
 

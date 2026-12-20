@@ -16,15 +16,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 bool check_and_cleanup_on_success(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = sdfs_locked_remove(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc));
+  iVar1 = sdfs_locked_remove((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 0x14)), *(void **)(param_1 + 0xc));
   if (iVar1 != 0) {
-    sdfs_locked_rmdir(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 8));
+    sdfs_locked_rmdir((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint32_t *)(param_1 + 8));
     clear_struct_fields_and_subblock(param_1);
   }
   return iVar1 != 0;

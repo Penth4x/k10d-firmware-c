@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 uint32_t write_data_to_stream_object(int param_1)
 
@@ -28,8 +30,8 @@ uint32_t write_data_to_stream_object(int param_1)
   
   uVar2 = 0;
   clear_struct_fields_and_subblock(param_1);
-  sd_file_info_new(&_cfg_2c.cStack_2c);
-  iVar1 = sdfs_locked_stat(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc),&_cfg_2c.cStack_2c);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_2c.cStack_2c));
+  iVar1 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 0x14)), *(void **)(param_1 + 0xc), &_cfg_2c.cStack_2c);
   if ((iVar1 != 0) && (_cfg_2c.cStack_2c.field_0x10 < 150000)) {
     _cfg_2c.uStack_c = 0;
     iVar1 = **(int **)(param_1 + 0x14);
@@ -55,6 +57,6 @@ uint32_t write_data_to_stream_object(int param_1)
                 ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2c.uStack_c);
     }
   }
-  sd_file_info_delete(&_cfg_2c.cStack_2c,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_2c.cStack_2c), 2);
   return uVar2;
 }

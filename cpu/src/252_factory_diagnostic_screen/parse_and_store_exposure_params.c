@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 /* WARNING: Instruction at (ram,0x104e345c) overlaps instruction at (ram,0x104e345a)
     */
@@ -37,8 +39,8 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
   (((vtbl_entry*)(param_1->field_0x18))[11].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x18))[11].adj,frame_.auStack_140);
   uVar1 = (int)frame_.acStack_41 + 1;
-  sd_file_info_new((cls_105ab468 *)uVar1);
-  iVar2 = sdfs_locked_stat((char*)(param_1) ->field_0x8,frame_.auStack_140,(void *)uVar1);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)((cls_105ab468 *)uVar1));
+  iVar2 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)((char*)(param_1) ->field_0x8), frame_.auStack_140, (void *)uVar1);
   if (iVar2 == 0) {
     uVar5 = 0;
   }
@@ -94,6 +96,6 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
                        frame_.auStack_140,uVar1,param_2);
     free_heap_if_flag_set_1045c56c(frame_.auStack_20,2);
   }
-  sd_file_info_delete((cls_105ab468 *)uVar1,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)((cls_105ab468 *)uVar1), 2);
   return uVar5;
 }

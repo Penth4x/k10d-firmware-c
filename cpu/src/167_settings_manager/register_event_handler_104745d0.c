@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
 
@@ -52,12 +54,12 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
     uVar7 = (uint32_t)(find_entry_in_pointer_list(uVar5,uVar7));
     FUN_104778ee((int)(frame_.auStack_48), (int)(uVar7), (int)(3));
     frame_.uStack_c = 0;
-    sd_file_info_new(&frame_.cStack_68);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&frame_.cStack_68));
     iVar3 = *(int *)(param_1 + 4);
     uVar7 = FUN_104779aa((int)(iVar2));
     uVar5 = FUN_10477aaa((int)(frame_.auStack_48));
     *puVar8 = (uint32_t)(&frame_.cStack_68);
-    iVar3 = sdfs_locked_find_file_info(iVar3,(void*)(uVar7),(void*)(uVar5),&frame_.uStack_c,*puVar8);
+    iVar3 = sdfs_locked_find_file_info((SdFsLocked *)(uintptr_t)(iVar3), (void*)(uVar7), (void*)(uVar5), &frame_.uStack_c, *puVar8);
     if (iVar3 != 0) {
       copy_12_bytes_if_length_12(iVar2,(void*)(&frame_.cStack_68));
       *param_2 = frame_.uStack_c;
@@ -71,11 +73,11 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
       param_2[5] = frame_.cStack_68.field_0x10;
       pvVar6 = (void *)FUN_10477a62((int)(iVar2));
       copy_null_terminated_string((char *)((int)param_2 + 0x19),pvVar6);
-      sd_file_info_delete(&frame_.cStack_68,2);
+      sd_file_info_delete((SdFileInfo *)(uintptr_t)(&frame_.cStack_68), 2);
       free_heap_if_flag_set_1047740c(frame_.auStack_48,2);
       return 1;
     }
-    sd_file_info_delete(&frame_.cStack_68,2);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&frame_.cStack_68), 2);
     free_heap_if_flag_set_1047740c(frame_.auStack_48,2);
   }
   return 0;

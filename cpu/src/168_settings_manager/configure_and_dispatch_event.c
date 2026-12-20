@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_file_info.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -28,7 +29,7 @@ uint8_t configure_and_dispatch_event(int param_1,uint16_t *param_2,uint32_t para
   cls_105ab468 cStack_28;
   
   uVar1 = 0;
-  sd_file_info_new(&cStack_28);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&cStack_28));
   iVar2 = call_subroutine_with_offset_c_10477e8c(*(int *)(param_1 + 0x50),(uint32_t)param_2,param_3,(uint32_t)&cStack_28);
   if (iVar2 != 0) {
     if ((uint16_t *)(param_1 + 0x90) != param_2) {
@@ -53,6 +54,6 @@ uint8_t configure_and_dispatch_event(int param_1,uint16_t *param_2,uint32_t para
       uVar1 = *(uint8_t *)(param_1 + 0x6c);
     }
   }
-  sd_file_info_delete(&cStack_28,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&cStack_28), 2);
   return uVar1;
 }

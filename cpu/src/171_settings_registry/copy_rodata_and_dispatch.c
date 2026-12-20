@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_file_info.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -36,7 +37,7 @@ bool copy_rodata_and_dispatch(int param_1,void *param_2,void *param_3)
     info[i] = ((const uint32_t *)0x105ab000)[i];
   bVar2 = call_helper_and_store_result_10480496(param_1,param_2,info);
   if (bVar2) {
-    sd_file_info_set_name(param_3,(char *)info + 0x200);
+    sd_file_info_set_name((SdFileInfo *)(uintptr_t)(param_3), (char *)info + 0x200);
     *(uint8_t *)((int)param_3 + 0xd) = *((uint8_t *)info + 0x20d);
     *(uint32_t *)((int)param_3 + 0x10) = info[0x214 / 4];
     alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 int toggle_object_flag_bit(int param_1,int param_2)
 
@@ -27,7 +28,7 @@ int toggle_object_flag_bit(int param_1,int param_2)
   (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].fn)
             (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,auStack_10c);
   local_9 = 0;
-  iVar1 = sdfs_locked_get_attr(*(int *)(param_1 + 8),auStack_10c,&local_9);
+  iVar1 = sdfs_locked_get_attr((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 8)), auStack_10c, &local_9);
   if (iVar1 != 0) {
     if (param_2 == 0) {
       local_9 = local_9 & 0xfe;
@@ -35,7 +36,7 @@ int toggle_object_flag_bit(int param_1,int param_2)
     else if (param_2 == 1) {
       local_9 = local_9 | 1;
     }
-    sdfs_locked_set_attr(*(int *)(param_1 + 8),auStack_10c,(uint)local_9);
+    sdfs_locked_set_attr((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 8)), auStack_10c, (uint)local_9);
   }
   return iVar1;
 }

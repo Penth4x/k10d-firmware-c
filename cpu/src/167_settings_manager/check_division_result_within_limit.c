@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 uint32_t check_division_result_within_limit(int param_1)
 
@@ -26,7 +27,7 @@ uint32_t check_division_result_within_limit(int param_1)
     uint uStack_c;
   } frame_;
   alloc_zeroed_struct_104815e0(frame_.auStack_14);
-  iVar1 = sdfs_locked_get_free_space(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 4),frame_.auStack_14);
+  iVar1 = sdfs_locked_get_free_space((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint32_t *)(param_1 + 4), frame_.auStack_14);
   uVar2 = 0;
   if ((iVar1 != 0) && (uVar2 = 1, frame_.uStack_c <= 150000 / frame_.auStack_14[0] + 1)) {
     uVar2 = 0;

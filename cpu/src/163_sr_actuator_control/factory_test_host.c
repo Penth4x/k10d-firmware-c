@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 #include "cpucom_mgr.h"
 #include "cpucom_poll_timeout.h"
 #include "osd_blitter.h"
@@ -1340,14 +1342,14 @@ void factory_test_host_test_11_sd_card(FactoryTestHost *self,uint32_t unused2, u
   puVar4_h = (uint16_t *)auStack_a0;
   iVar2 = get_or_create_camera_object();
   pvVar1 = *(void **)(iVar2 + 0xc);
-  iStack_84 = sdfs_locked_mount(pvVar1,&DAT_105a9bb4/*ROM*/);
+  iStack_84 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(pvVar1), &DAT_105a9bb4/*ROM*/);
   if (iStack_84 != 0) {
     heap_alloc_one_byte_1045926e((int)&uStack_9);
     pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
     format_string_to_buffer_10545140(auStack_7c,&DAT_105a9bb8/*ROM*/,pvVar3,unused4);
-    sd_file_info_new(&cStack_2c);
-    iStack_84 = sdfs_locked_stat(pvVar1,auStack_7c,&cStack_2c);
-    sd_file_info_delete(&cStack_2c,2);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&cStack_2c));
+    iStack_84 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(pvVar1), auStack_7c, &cStack_2c);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&cStack_2c), 2);
     heap_free_if_flagged(&uStack_9,2);
   }
   puVar4_h[1] = 6;
@@ -2273,7 +2275,7 @@ void factory_test_host_test_37_eep_init(FactoryTestHost *self)
   puVar4 = &DAT_105a9f94/*ROM*/;
   factory_test_host_draw_text(self,4,2,&DAT_105a9f94/*ROM*/,6,0xff,'\0');
   iVar1 = get_or_create_camera_object();
-  iVar2 = sdfs_locked_mount(*(void **)(iVar1 + 0xc),&DAT_105a9fa4/*ROM*/);
+  iVar2 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(*(void **)(iVar1 + 0xc)), &DAT_105a9fa4/*ROM*/);
   iVar1 = 0;
   if (iVar2 != 0) {
     iVar1 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();

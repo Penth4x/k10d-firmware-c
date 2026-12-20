@@ -12,6 +12,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 /* WARNING: Instruction at (ram,0x1053513c) overlaps instruction at (ram,0x1053513a)
     */
@@ -53,8 +55,8 @@ void parse_sysparam_store_sections(int param_1)
   piVar4 = *(int **)(iVar6 + 0xc);
   _frm.uStack_c = 0;
   _frm.uStack_bb0 = (uint32_t)(&_frm.cStack_2c);
-  sd_file_info_new((void*)(_frm.uStack_bb0));
-  iVar6 = sdfs_locked_stat(piVar4,s_S_TC__SYSPARAM_TXT_10621139 + 3,(void*)(_frm.uStack_bb0));
+  sd_file_info_new((SdFileInfo *)(uintptr_t)((void*)(_frm.uStack_bb0)));
+  iVar6 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(piVar4), s_S_TC__SYSPARAM_TXT_10621139 + 3, (void*)(_frm.uStack_bb0));
   if (iVar6 != 0) {
     _frm.iStack_bb8 = _frm.cStack_2c.field_0x10;
     if (0x400 < _frm.cStack_2c.field_0x10) {
@@ -388,6 +390,6 @@ LAB_105359d0:
     }
     (((vtbl_entry*)(*piVar4))[6].fn)((int)((vtbl_entry*)(*piVar4))[6].adj + (int)piVar4,_frm.uStack_c);
   }
-  sd_file_info_delete((void*)(_frm.uStack_bb0),2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)((void*)(_frm.uStack_bb0)), 2);
   return;
 }

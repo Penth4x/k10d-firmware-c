@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 void set_mode_flag_from_state(void *param_1)
 
@@ -12,7 +13,7 @@ void set_mode_flag_from_state(void *param_1)
   uint8_t uVar1;
   int iVar2;
   
-  iVar2 = sdfs_locked_get_last_error(*(void **)((int)param_1 + 0x58));
+  iVar2 = sdfs_locked_get_last_error((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x58)));
   if (iVar2 == 0x10) {
     uVar1 = 1;
     iVar2 = 4;

@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
 
@@ -35,12 +37,12 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
   uint8_t tail_[28];
 } _cfg_48;
   
-  sd_file_info_new(&_cfg_48.cStack_48);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_48.cStack_48));
   bVar6 = false;
   copy_null_terminated_string((void *)(acStack_88),(void *)(pvRam80010bb8));
   copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bc4));
   copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bbc));
-  iVar1 = sdfs_locked_stat(*(void **)(param_1 + 0x4c),acStack_88,&_cfg_48.cStack_48);
+  iVar1 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 0x4c)), acStack_88, &_cfg_48.cStack_48);
   if (iVar1 != 0) {
     uVar2 = allocate_queue_slot(param_1);
     pvVar3 = (void *)insert_node_into_array(param_1,100, uVar2);
@@ -50,8 +52,8 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
     copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bc8));
     copy_string_to_buffer((char *)(acStack_88),(void *)(pvRam80010bc0));
     invoke_virtual_slot_14_104e6148((void *)param_1,pvVar3);
-    sd_file_info_new(&_cfg_48.cStack_28);
-    iVar1 = sdfs_locked_stat(*(void **)(param_1 + 0x4c),acStack_88,&_cfg_48.cStack_28);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_48.cStack_28));
+    iVar1 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 0x4c)), acStack_88, &_cfg_48.cStack_28);
     bVar6 = iVar1 != 0;
     if (bVar6) {
       uVar4 = allocate_queue_slot(param_1);
@@ -67,8 +69,8 @@ bool process_two_event_objects(int param_1,int *param_2,int *param_3)
       FUN_104e62b2((int)(pvVar3), (int)(*(uint32_t *)(param_1 + 0x48)));
     }
     FUN_104e62b2((int)(**(uint32_t **)(param_1 + 0x40)), (int)(pvVar3));
-    sd_file_info_delete(&_cfg_48.cStack_28,2);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_48.cStack_28), 2);
   }
-  sd_file_info_delete(&_cfg_48.cStack_48,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_48.cStack_48), 2);
   return bVar6;
 }

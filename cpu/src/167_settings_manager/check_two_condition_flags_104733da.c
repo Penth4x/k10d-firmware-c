@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 uint32_t check_two_condition_flags_104733da(int param_1)
 
@@ -23,9 +24,9 @@ uint32_t check_two_condition_flags_104733da(int param_1)
   
   uVar3 = *(uint32_t *)(param_1 + 4);
   uVar1 = (uint32_t)FUN_1047796e((int)(param_1 + 0x14));
-  iVar2 = sdfs_locked_mkdir(uVar3,uVar1);
+  iVar2 = sdfs_locked_mkdir((SdFsLocked *)(uintptr_t)(uVar3), uVar1);
   if (iVar2 == 0) {
-    iVar2 = sdfs_locked_get_last_error(*(void **)(param_1 + 4));
+    iVar2 = sdfs_locked_get_last_error((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 4)));
     uVar1 = 1;
     if (iVar2 != 8) {
       uVar1 = 0;

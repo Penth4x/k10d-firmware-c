@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_file_info.h"
 
 uint32_t decode_string_into_buffer(void *param_1,char *param_2)
 

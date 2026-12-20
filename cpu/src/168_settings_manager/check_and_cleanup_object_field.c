@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 bool check_and_cleanup_object_field(void *param_1)
 
@@ -14,7 +15,7 @@ bool check_and_cleanup_object_field(void *param_1)
   iVar1 = FUN_10477f54((int)(*(uint32_t *)((int)param_1 + 0x50)));
   if (iVar1 == 0) {
     call_two_helpers_on_field_c(*(uint32_t *)((int)param_1 + 0x50));
-    sdfs_locked_unmount(*(int *)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
+    sdfs_locked_unmount((SdFsLocked *)(uintptr_t)(*(int *)((int)param_1 + 0x58)), *(void **)((int)param_1 + 100));
     *(uint8_t *)((int)param_1 + 0x48) = 0;
     FUN_1047e67a((uint8_t *)((int)param_1 + 0x48));
   }

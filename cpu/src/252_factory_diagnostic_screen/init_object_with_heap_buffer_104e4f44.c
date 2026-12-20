@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 void init_object_with_heap_buffer_104e4f44(void *param_1)
 
@@ -30,7 +31,7 @@ void init_object_with_heap_buffer_104e4f44(void *param_1)
   *(uint32_t *)((int)param_1 + 0x78) = *(uint32_t *)(iVar1 + 4);
   uVar2 = get_or_init_sram_buffer_10478858();
   *(uint32_t *)((int)param_1 + 0x50) = uVar2;
-  puRam80010bb8 = (uint8_t *)sdfs_locked_get_drive_offset(*(void **)((int)param_1 + 0x4c),0);
+  puRam80010bb8 = (uint8_t *)sdfs_locked_get_drive_offset((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x4c)), 0);
   iVar1 = alloc_and_init_0x3c_object((void *)0x0);
   *(int *)((int)param_1 + 0x7c) = iVar1;
   pv_alloc_ = heap_alloc((void *)0x4c);

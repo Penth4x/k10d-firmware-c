@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 /* WARNING: Instruction at (ram,0x10474a58) overlaps instruction at (ram,0x10474a56)
     */
@@ -45,13 +47,13 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
     format_integer_as_four_digits_10477702(*(void **)(param_1 + 0x14),param_2);
     _cfg_40.auStack_40[0] = 0;
     _cfg_40.auStack_40[1] = 0;
-    sd_file_info_new(&_cfg_40.cStack_28);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_40.cStack_28));
     _cfg_40.uStack_38 = 0;
     iVar6 = *(int *)(param_1 + 4);
     pvVar2 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
     uVar3 = FUN_10477aaa((int)(*(uint32_t *)(param_1 + 0x14)));
     *puVar7 = (uintptr_t)(&_cfg_40.auStack_40[0]);
-    iVar6 = sdfs_locked_find_first((int)(iVar6),(void *)(pvVar2),(char *)(uVar3),(uint32_t)(0),(uint32_t)(*puVar7));
+    iVar6 = sdfs_locked_find_first((SdFsLocked *)(uintptr_t)((int)(iVar6)), (void *)(pvVar2), (char *)(uVar3), (uint32_t)(0), (uint32_t)(*puVar7));
     if (iVar6 != 0) {
       iVar6 = 1;
       do {
@@ -66,9 +68,9 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
           }
           iVar6 = *(int *)(param_1 + 4);
           pvVar2 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
-          iVar6 = sdfs_locked_set_attr(iVar6,pvVar2,(uint)bVar5);
+          iVar6 = sdfs_locked_set_attr((SdFsLocked *)(uintptr_t)(iVar6), pvVar2, (uint)bVar5);
         }
-        iVar4 = sdfs_locked_find_next(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+        iVar4 = sdfs_locked_find_next((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 4)), &_cfg_40.auStack_40[0]);
       } while ((iVar4 != 0) && (iVar6 == 1));
       if (iVar6 != 0) {
         *(char *)(iVar1 + 0xc) = (char)param_3;
@@ -80,8 +82,8 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
         }
       }
     }
-    sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
-    sd_file_info_delete(&_cfg_40.cStack_28,2);
+    sdfs_locked_find_close((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 4)), &_cfg_40.auStack_40[0]);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_40.cStack_28), 2);
   }
   return uStack_48;
 }

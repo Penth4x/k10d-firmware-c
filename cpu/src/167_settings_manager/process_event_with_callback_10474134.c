@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 /* WARNING: Instruction at (ram,0x1047415a) overlaps instruction at (ram,0x10474158)
     */
@@ -55,24 +57,24 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       FUN_104778ee((int)(uVar5), (int)(uVar4), (int)(3));
       _cfg_40.auStack_40[0] = 0;
       _cfg_40.auStack_40[1] = 0;
-      sd_file_info_new(&_cfg_40.cStack_28);
+      sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_40.cStack_28));
       _cfg_40.uStack_38 = 0;
       iStack_4c = 0;
       iVar2 = *(int *)(param_1 + 4);
       pvVar3 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
       uVar4 = FUN_10477aaa((int)(*(uint32_t *)(param_1 + 0x14)));
       *puVar7 = (uint32_t)(&_cfg_40.auStack_40[0]);
-      iVar2 = sdfs_locked_find_first(iVar2,pvVar3,(void*)(uVar4),0,*puVar7);
+      iVar2 = sdfs_locked_find_first((SdFsLocked *)(uintptr_t)(iVar2), pvVar3, (void*)(uVar4), 0, *puVar7);
       if (iVar2 != 0) {
         iVar2 = validate_iso_code_string(*(uint32_t *)(param_1 + 0xc),&_cfg_40.cStack_28,(ushort *)0x0);
         if (iVar2 != 0) {
           copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10),(void*)(&_cfg_40.cStack_28));
           pvVar6 = *(void **)(param_1 + 4);
           pvVar3 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
-          iStack_4c = sdfs_locked_remove(pvVar6,pvVar3);
+          iStack_4c = sdfs_locked_remove((SdFsLocked *)(uintptr_t)(pvVar6), pvVar3);
         }
       }
-      sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+      sdfs_locked_find_close((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 4)), &_cfg_40.auStack_40[0]);
       if (iStack_4c == 0) {
         uVar4 = 1;
       }
@@ -87,7 +89,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
           uVar4 = 0;
         }
       }
-      sd_file_info_delete(&_cfg_40.cStack_28,2);
+      sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_40.cStack_28), 2);
     }
   }
   return uVar4;

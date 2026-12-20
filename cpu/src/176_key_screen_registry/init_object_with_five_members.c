@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 #include "rtc_clock_mgr.h"
 
 uint32_t init_object_with_five_members(void *param_1)
@@ -63,7 +64,7 @@ uint32_t init_object_with_five_members(void *param_1)
   _cfg_18.uStack_10 = uVar4;
   (((vtbl_entry*)(iVar5))[2].fn)
             ((int)*(int **)((int)param_1 + 8) + (int)((vtbl_entry*)(iVar5))[2].adj,&_cfg_18.uStack_18);
-  iVar5 = (uint32_t)(sdfs_locked_new(0));
+  iVar5 = (uint32_t)(sdfs_locked_new((SdFsLocked *)(uintptr_t)(0)));
   *(int *)((int)param_1 + 0xc) = iVar5;
   *(uint32_t *)(iVar5 + 8) = *(uint32_t *)((int)param_1 + 8);
   iVar5 = **(int **)((int)param_1 + 0xc);

@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint32_t param_3,int param_4)
 
@@ -49,17 +51,17 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
     FUN_104778ee((int)(_cfg_7c.auStack_44), (int)(uVar3), (int)(3));
     _cfg_7c.auStack_7c[0] = 0;
     _cfg_7c.auStack_7c[1] = 0;
-    sd_file_info_new(&_cfg_7c.cStack_64);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_7c.cStack_64));
     _cfg_7c.uStack_74 = 0;
     iVar1 = *(int *)(param_1 + 4);
     pvVar4 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
     uVar3 = FUN_10477aaa((int)(_cfg_7c.auStack_44));
     *puVar5 = (uint32_t)(&_cfg_7c.auStack_7c[0]);
-    sdfs_locked_find_first(iVar1,pvVar4,(void*)(uVar3),0,*puVar5);
-    sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_7c.auStack_7c[0]);
-    sd_file_info_assign(param_4,&_cfg_7c.cStack_64);
+    sdfs_locked_find_first((SdFsLocked *)(uintptr_t)(iVar1), pvVar4, (void*)(uVar3), 0, *puVar5);
+    sdfs_locked_find_close((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 4)), &_cfg_7c.auStack_7c[0]);
+    sd_file_info_assign((SdFileInfo *)(uintptr_t)(param_4), (SdFileInfo *)(uintptr_t)(&_cfg_7c.cStack_64));
     uStack_8c = 1;
-    sd_file_info_delete(&_cfg_7c.cStack_64,2);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_7c.cStack_64), 2);
     free_heap_if_flag_set_1047740c(_cfg_7c.auStack_44,2);
   }
   return uStack_8c;

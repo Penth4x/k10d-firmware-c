@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 int dispatch_virtual_method_sequence_10478f3a(int param_1,char *param_2)
 
@@ -27,8 +28,8 @@ int dispatch_virtual_method_sequence_10478f3a(int param_1,char *param_2)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  sdfs_locked_remove(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc));
-  sdfs_locked_mkdir(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 8));
+  sdfs_locked_remove((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 0x14)), *(void **)(param_1 + 0xc));
+  sdfs_locked_mkdir((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint32_t *)(param_1 + 8));
   iVar4 = **(int **)(param_1 + 0x14);
   iVar4 = (((vtbl_entry*)(iVar4))[5].fn)
                     ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar4))[5].adj,

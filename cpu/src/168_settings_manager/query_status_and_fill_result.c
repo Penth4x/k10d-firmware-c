@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 uint32_t query_status_and_fill_result(int param_1,uint32_t *param_2)
 
@@ -19,7 +20,7 @@ uint32_t query_status_and_fill_result(int param_1,uint32_t *param_2)
   alloc_zeroed_struct_104815e0(&_cfg_14.uStack_14);
   uVar2 = 1;
   if (*(char *)(param_1 + 0x4c) == '\0') {
-    iVar1 = sdfs_locked_get_free_space(*(uint32_t *)(param_1 + 0x58),*(uint32_t *)(param_1 + 100),&_cfg_14.uStack_14);
+    iVar1 = sdfs_locked_get_free_space((SdFsLocked *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)), *(uint32_t *)(param_1 + 100), &_cfg_14.uStack_14);
     if (iVar1 == 0) {
       uVar2 = 0;
     }

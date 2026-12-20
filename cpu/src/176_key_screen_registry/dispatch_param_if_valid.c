@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 uint32_t
 dispatch_param_if_valid(int param_1,void *param_2,char *param_3,uint32_t param_4,uint32_t *param_5)
@@ -29,7 +30,7 @@ dispatch_param_if_valid(int param_1,void *param_2,char *param_3,uint32_t param_4
   *param_5 = param_4;
   if (((param_5[1] == 0) && (iVar1 = decode_string_into_buffer(param_5,param_3), iVar1 != 0)) &&
      (bVar2 = call_function_and_store_result(*(int *)(param_1 + 8),param_2,param_5 + 1), bVar2)) {
-    uVar3 = sdfs_locked_match_dir_entry(param_1,param_5);
+    uVar3 = sdfs_locked_match_dir_entry((SdFsLocked *)(uintptr_t)(param_1), param_5);
   }
   return uVar3;
 }

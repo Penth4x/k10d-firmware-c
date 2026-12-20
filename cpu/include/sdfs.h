@@ -43,17 +43,6 @@ static inline void *sdfs_from_camera(void)
   return *(void **)((uint8_t *)get_or_create_camera_object() + 0xc);
 }
 
-typedef struct SdFileInfo {
-  uint8_t  vtable_byte; /* +0x00 */
-  uint8_t  _pad_01[12]; /* +0x01..+0x0c */
-  uint8_t  attr;        /* +0x0d */
-  uint8_t  _pad_0e[2];  /* +0x0e..+0x0f */
-  uint32_t file_size;   /* +0x10 */
-  uint32_t mtime;       /* +0x14 */
-  uint8_t  _pad_18[4];  /* +0x18..+0x1b */
-  uint32_t flags;       /* +0x1c */
-} SdFileInfo;
-_Static_assert(sizeof(SdFileInfo) == 0x20, "SdFileInfo size");
-_Static_assert(offsetof(SdFileInfo, file_size) == 0x10, "SdFileInfo.file_size");
+#include "sd_file_info.h"
 
 #endif /* SDFS_H */

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 uint32_t initialize_subobject_and_invoke_slot2(void *param_1)
 
@@ -28,7 +29,7 @@ uint32_t initialize_subobject_and_invoke_slot2(void *param_1)
   *(uint32_t *)((int)param_1 + 4) = uVar1;
   init_pair_zero_minus_one(aiStack_10);
   iVar2 = get_or_create_sram_object_104816ee();
-  aiStack_10[0] = sdfs_locked_get_drive_offset(*(void **)(iVar2 + 0xc), 0);
+  aiStack_10[0] = sdfs_locked_get_drive_offset((SdFsLocked *)(uintptr_t)(*(void **)(iVar2 + 0xc)), 0);
   aiStack_10[1] = 0;
   iVar2 = **(int **)((int)param_1 + 4);
   uVar1 = (((vtbl_entry*)(iVar2))[2].fn)

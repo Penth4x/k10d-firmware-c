@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 int invoke_virtual_and_check_result(uint32_t *param_1,int *param_2)
 
@@ -26,7 +27,7 @@ int invoke_virtual_and_check_result(uint32_t *param_1,int *param_2)
   
   fill_byte_array(auStack_108,0,0x100);
   (((vtbl_entry*)(param_1[6]))[11].fn)((int)((vtbl_entry*)(param_1[6]))[11].adj + (int)param_1,auStack_108);
-  iVar1 = sdfs_locked_remove((void *)param_1[2],auStack_108);
+  iVar1 = sdfs_locked_remove((SdFsLocked *)(uintptr_t)((void *)param_1[2]), auStack_108);
   if (iVar1 != 0) {
     (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,2,*param_1);
     *(uint8_t *)((int)param_1 + 0x17) = 1;

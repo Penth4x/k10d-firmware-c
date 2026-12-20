@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 uint32_t process_file_path_entry(int param_1)
 
@@ -33,12 +35,12 @@ uint32_t process_file_path_entry(int param_1)
   uint8_t tail_[28];
 } _cfg_68;
   
-  sd_file_info_new(&_cfg_68.cStack_28);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_68.cStack_28));
   fill_byte_array(&_cfg_68.cStack_68,0,0x40);
   uStack_6c = 0;
   pvVar2 = (void *)FUN_1047796e((int)(*(uint32_t *)(param_1 + 0x7c)));
   copy_null_terminated_string(&_cfg_68.cStack_68,pvVar2);
-  iVar3 = sdfs_locked_stat(*(void **)(param_1 + 0x4c),&_cfg_68.cStack_68,&_cfg_68.cStack_28);
+  iVar3 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 0x4c)), &_cfg_68.cStack_68, &_cfg_68.cStack_28);
   if (iVar3 != 0) {
     uVar4 = allocate_queue_slot(param_1);
     *(uint *)(param_1 + 0x30) = uVar4 + 100;
@@ -55,6 +57,6 @@ uint32_t process_file_path_entry(int param_1)
     invoke_virtual_slot_14_104e6148((void *)param_1,pvVar2);
     FUN_104e62b2((int)(**(uint32_t **)(param_1 + 0x40)), (int)(pvVar2));
   }
-  sd_file_info_delete(&_cfg_68.cStack_28,2);
+  sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_68.cStack_28), 2);
   return uStack_6c;
 }

@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -52,11 +54,11 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
     uVar1 = 0;
   }
   else {
-    sd_file_info_new(&_cfg_32c.cStack_32c);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_32c.cStack_32c));
     fill_byte_array(frame_.auStack_42c,0,0x100);
     (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].fn)
               (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,frame_.auStack_42c);
-    iVar2 = sdfs_locked_stat(*(void **)(param_1 + 8),frame_.auStack_42c,&_cfg_32c.cStack_32c);
+    iVar2 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(*(void **)(param_1 + 8)), frame_.auStack_42c, &_cfg_32c.cStack_32c);
     if (iVar2 == 0) {
       uVar1 = 0;
     }
@@ -88,7 +90,7 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
       store_clamped_byte_at_offset_6(param_2,(uint)_cfg_32c.bStack_59);
       store_clamped_byte_at_offset_7(param_2,(uint)_cfg_32c.bStack_57);
     }
-    sd_file_info_delete(&_cfg_32c.cStack_32c,2);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_32c.cStack_32c), 2);
   }
   return uVar1;
 }

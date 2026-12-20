@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 uint32_t query_object_via_virtual_call_104b56da(int *param_1,uint32_t *param_2)
 
@@ -17,28 +19,28 @@ uint32_t query_object_via_virtual_call_104b56da(int *param_1,uint32_t *param_2)
   } _cfg_2c;
   
   _cfg_2c.uStack_c = 0;
-  sd_file_info_new(&_cfg_2c.cStack_2c);
+  sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_2c.cStack_2c));
   *param_2 = 0;
   iVar2 = *(int *)*param_1;
   iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
                     (*param_1 + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 1,1,&_cfg_2c.uStack_c);
   if (iVar2 == 0) {
-    sd_file_info_delete(&_cfg_2c.cStack_2c,2);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_2c.cStack_2c), 2);
     uVar1 = 0;
   }
   else {
-    iVar2 = sdfs_locked_stat((void *)*param_1,param_1 + 1,&_cfg_2c.cStack_2c);
+    iVar2 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)((void *)*param_1), param_1 + 1, &_cfg_2c.cStack_2c);
     if (iVar2 == 0) {
       iVar2 = *(int *)*param_1;
       (((vtbl_entry*)(iVar2))[6].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[6].adj,_cfg_2c.uStack_c);
-      sd_file_info_delete(&_cfg_2c.cStack_2c,2);
+      sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_2c.cStack_2c), 2);
       uVar1 = 0;
     }
     else {
       *param_2 = _cfg_2c.cStack_2c.field_0x10;
       iVar2 = *(int *)*param_1;
       (((vtbl_entry*)(iVar2))[6].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[6].adj,_cfg_2c.uStack_c);
-      sd_file_info_delete(&_cfg_2c.cStack_2c,2);
+      sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_2c.cStack_2c), 2);
       uVar1 = 1;
     }
   }

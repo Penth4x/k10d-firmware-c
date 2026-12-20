@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
+#include "sd_file_info.h"
 
 uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
 
@@ -43,21 +45,21 @@ uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
     *(uint16_t *)(param_1 + 0x2c) = uVar5;
     _cfg_40.auStack_40[0] = 0;
     _cfg_40.auStack_40[1] = 0;
-    sd_file_info_new(&_cfg_40.cStack_28);
+    sd_file_info_new((SdFileInfo *)(uintptr_t)(&_cfg_40.cStack_28));
     _cfg_40.uStack_38 = 0;
     pvVar3 = (void *)FUN_104779aa((int)(param_2));
     iVar4 = *(int *)(param_1 + 4);
     *puVar6 = (uintptr_t)(&_cfg_40.auStack_40[0]);
-    iVar4 = sdfs_locked_find_first((int)(iVar4),(void *)(pvVar3),(char *)(uRam8000ff2c),(uint32_t)(0),(uint32_t)(*puVar6));
+    iVar4 = sdfs_locked_find_first((SdFsLocked *)(uintptr_t)((int)(iVar4)), (void *)(pvVar3), (char *)(uRam8000ff2c), (uint32_t)(0), (uint32_t)(*puVar6));
     if (iVar4 != 0) {
       do {
         allocate_and_link_event_object(param_1,&_cfg_40.cStack_28);
-        iVar4 = sdfs_locked_find_next(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+        iVar4 = sdfs_locked_find_next((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 4)), &_cfg_40.auStack_40[0]);
       } while (iVar4 != 0);
     }
-    sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+    sdfs_locked_find_close((SdFsLocked *)(uintptr_t)(*(int *)(param_1 + 4)), &_cfg_40.auStack_40[0]);
     iterate_and_process_range_items(param_1);
-    sd_file_info_delete(&_cfg_40.cStack_28,2);
+    sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_40.cStack_28), 2);
   }
   return 1;
 }

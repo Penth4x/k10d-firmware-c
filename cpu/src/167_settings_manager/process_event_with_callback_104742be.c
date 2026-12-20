@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 
 uint32_t process_event_with_callback_104742be(int param_1,uint32_t param_2)
 
@@ -37,7 +38,7 @@ uint32_t process_event_with_callback_104742be(int param_1,uint32_t param_2)
     copy_8_byte_block_if_valid(uVar4,(void*)(uVar3));
     uVar4 = *(uint32_t *)(param_1 + 4);
     uVar3 = FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
-    iVar1 = sdfs_locked_rmdir(uVar4,uVar3);
+    iVar1 = sdfs_locked_rmdir((SdFsLocked *)(uintptr_t)(uVar4), uVar3);
     if (iVar1 != 0) {
       call_helper_with_field_at_offset_8_10476852(*(uint32_t *)(param_1 + 8),param_2);
       uVar5 = 1;

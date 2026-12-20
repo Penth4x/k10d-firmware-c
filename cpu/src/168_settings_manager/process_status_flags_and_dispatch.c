@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_locked.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_channel_mgr.h"
 
@@ -25,22 +26,22 @@ int process_status_flags_and_dispatch(void *param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = sdfs_locked_is_mounted(*(void **)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
+  iVar1 = sdfs_locked_is_mounted((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x58)), *(void **)((int)param_1 + 100));
   iVar2 = 0;
   if (iVar1 != 0) {
     *(uint8_t *)((int)param_1 + 0x49) = 1;
-    iVar1 = sdfs_locked_is_write_protected(*(void **)((int)param_1 + 0x58),*(uint32_t *)((int)param_1 + 100));
+    iVar1 = sdfs_locked_is_write_protected((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x58)), *(uint32_t *)((int)param_1 + 100));
     if (iVar1 == 0) {
       *(uint8_t *)((int)param_1 + 0x4c) = 1;
     }
-    iVar1 = sdfs_locked_mount(*(void **)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
+    iVar1 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x58)), *(void **)((int)param_1 + 100));
     if (iVar1 == 0) {
-      iVar1 = sdfs_locked_get_last_error(*(void **)((int)param_1 + 0x58));
+      iVar1 = sdfs_locked_get_last_error((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x58)));
       if (iVar1 == 1) {
         *(uint8_t *)((int)param_1 + 0x4a) = 0;
       }
       else {
-        iVar1 = sdfs_locked_get_last_error(*(void **)((int)param_1 + 0x58));
+        iVar1 = sdfs_locked_get_last_error((SdFsLocked *)(uintptr_t)(*(void **)((int)param_1 + 0x58)));
         if (iVar1 == 0x13) {
           *(uint8_t *)((int)param_1 + 0x4d) = 1;
           *(uint8_t *)((int)param_1 + 0x4a) = 0;
