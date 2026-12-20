@@ -23,7 +23,7 @@ ExifJpegSrgbBuilder *exif_jpeg_srgb_builder_new(ExifJpegSrgbBuilder *self)
 {
   if ((self != (ExifJpegSrgbBuilder *)0x0) ||
      (self = (ExifJpegSrgbBuilder *)heap_alloc((void *)sizeof(ExifJpegSrgbBuilder)), self != (ExifJpegSrgbBuilder *)0x0)) {
-    cls_105b68b0_new((cls_105b68b0 *)self);
+    exif_builder_base_new((cls_105b68b0 *)self);
     self->vtable = 0x105b5b6c/*ROM*/;
     cls_105b6a00_new(self->ifd0_tbl,0xb);
     cls_105b6a00_new(self->exif_ifd_tbl,0x1e);
@@ -66,7 +66,7 @@ void exif_jpeg_srgb_builder_delete(ExifJpegSrgbBuilder *self, uint flags)
     destroy_cls_105b6a00_members(self->interop_ifd_tbl,2);
     destroy_cls_105b6a00_members(self->exif_ifd_tbl,2);
     destroy_cls_105b6a00_members(self->ifd0_tbl,2);
-    cls_105b68b0_delete((int)(self),(uint)(0));
+    exif_builder_base_delete((int)(self),(uint)(0));
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -160,7 +160,7 @@ void exif_jpeg_srgb_builder_emit_exif(ExifJpegSrgbBuilder *self, int *param_2, v
   puVar3 = &self->exif_filler_base;
   exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(puVar3),param_3);
   exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(self->mn_filler),param_3);
-  iVar1 = write_two_byte_status_to_object((int)self,param_2);
+  iVar1 = exif_builder_base_write_tiff_header((int)self,param_2);
   if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)self->ifd0_tbl,param_2,(int)puVar4), bVar2))
       && (bVar2 = dispatch_event_to_subscribers((int)self->exif_ifd_tbl,param_2,(int)puVar3), bVar2)) &&
      ((bVar2 = dispatch_event_to_subscribers((int)self->interop_ifd_tbl,param_2,(int)puVar3), bVar2 &&

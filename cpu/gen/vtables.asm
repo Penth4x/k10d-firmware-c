@@ -6367,49 +6367,49 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6858_delete
+	.DATA.L	_exif_raw_packer_delete
 	.SECTION	VT_105b68b0, CONST, LOCATE=0x105b68b0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b68b0_delete
+	.DATA.L	_exif_builder_base_delete
 	.SECTION	VT_105b68e8, CONST, LOCATE=0x105b68e8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b68e8_delete
+	.DATA.L	_exif_mem_stream_delete
 	.SECTION	VT_105b6938, CONST, LOCATE=0x105b6938
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6938_delete
+	.DATA.L	_exif_service_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_104a7836
+	.DATA.L	_exif_service_client_is_ready
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_104a783a
+	.DATA.L	_exif_service_client_is_valid
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_three_objects_104a783e
+	.DATA.L	_exif_service_client_shutdown
 	.DATA.L	0x00000000
-	.DATA.L	_call_subroutine_with_offset_arg_104a78b0
+	.DATA.L	_exif_service_client_post_write_capture
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_helpers_with_offset_arg_104a78d2
+	.DATA.L	_exif_service_client_get_write_hdr_size
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_object_offset
+	.DATA.L	_exif_service_client_post_file_read
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_object_field_104a7912
+	.DATA.L	_exif_service_client_post_edit_req
 	.SECTION	VT_105b6980, CONST, LOCATE=0x105b6980
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6980_delete
+	.DATA.L	_exif_subsystem_facade_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_new_child_104a79e4
+	.DATA.L	_exif_subsystem_facade_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_member_104a7a12
+	.DATA.L	_exif_subsystem_facade_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_two_virtual_methods_104a7a2c
+	.DATA.L	_exif_subsystem_facade_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_104a7a66
+	.DATA.L	_exif_subsystem_facade_noop
 	.SECTION	VT_105b69b0, CONST, LOCATE=0x105b69b0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -63,7 +63,7 @@ ExifJpegPacker *exif_jpeg_packer_new(ExifJpegPacker *self)
     self->vtable = 0x105b5bd0/*ROM*/;
     self->capture_builder = (void *)0x0;
     self->reencode_builder = (void *)0x0;
-    cls_105b68e8_new((cls_105b68e8 *)&self->stream_vtbl);
+    exif_mem_stream_new((cls_105b68e8 *)&self->stream_vtbl);
     self->app1_len = 0;
     get_lens_fw_update_status(self->segments, 2, 0xc, (vec_ctor_fn)exif_jpeg_segment_new);
     initialize_lens_update_object(self->app1_hdr,0xc);
@@ -86,7 +86,7 @@ void exif_jpeg_packer_delete(ExifJpegPacker *self, uint flags)
   if (self != (ExifJpegPacker *)0x0) {
     self->vtable = 0x105b5bd0/*ROM*/;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->segments,0x2,0xc,(void *)exif_jpeg_segment_delete,0);
-    cls_105b68e8_delete((cls_105b68e8 *)&self->stream_vtbl,2);
+    exif_mem_stream_delete((cls_105b68e8 *)&self->stream_vtbl,2);
     exif_packer_base_delete((ExifPackerBase *)(uintptr_t)((int)self),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -111,7 +111,7 @@ uint32_t exif_jpeg_packer_set_buffer(ExifJpegPacker *self, int *param_2)
   self->out_cap = iVar1;
   self->stream_buf = iVar2 + 0xc;
   self->stream_cap = iVar1 + -0xc;
-  FUN_104a77a0((int)(&self->stream_vtbl), (uint8_t)(1));
+  exif_mem_stream_set_big_endian((int)(&self->stream_vtbl), (uint8_t)(1));
   return 1;
 }
 

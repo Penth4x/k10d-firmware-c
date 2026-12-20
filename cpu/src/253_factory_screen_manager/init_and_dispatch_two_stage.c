@@ -26,7 +26,7 @@ uint32_t init_and_dispatch_two_stage(cls_105c1268 *param_1,int *param_2,int para
   param_1->field_0xc = iVar2;
   param_1->field_0x4 = *(uint32_t *)(*(int *)(iVar2 + 8) + 0x28);
   param_1->field_0x0 = 0;
-  iVar2 = write_two_byte_status_to_object((int)param_1,param_2);
+  iVar2 = exif_builder_base_write_tiff_header((int)param_1,param_2);
   uVar1 = 0;
   if (iVar2 != 0) {
     param_1->field_0x0 = param_1->field_0x0 + 8;

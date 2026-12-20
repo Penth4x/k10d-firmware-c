@@ -61,7 +61,7 @@ PefTiffPacker *pef_tiff_packer_new(PefTiffPacker *self)
     exif_packer_base_new((ExifPackerBase *)(uintptr_t)((cls_105b6358 *)self));
     self->vtable = 0x105b5d3c/*ROM*/;
     self->builder = (void *)0x0;
-    cls_105b68e8_new((cls_105b68e8 *)&self->stream_vtbl);
+    exif_mem_stream_new((cls_105b68e8 *)&self->stream_vtbl);
     get_lens_fw_update_status(self->segments, 3, 0xc, (vec_ctor_fn)pef_tiff_segment_new);
   }
   return self;
@@ -82,7 +82,7 @@ void pef_tiff_packer_delete(PefTiffPacker *self, uint flags)
   if (self != (PefTiffPacker *)0x0) {
     self->vtable = 0x105b5d3c/*ROM*/;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->segments,0x3,0xc,(void *)pef_tiff_segment_delete,0);
-    cls_105b68e8_delete((cls_105b68e8 *)&self->stream_vtbl,2);
+    exif_mem_stream_delete((cls_105b68e8 *)&self->stream_vtbl,2);
     exif_packer_base_delete((ExifPackerBase *)(uintptr_t)((int)self),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -105,7 +105,7 @@ uint32_t pef_tiff_packer_set_buffer(PefTiffPacker *self, uint32_t *param_2)
   self->out_cap = uVar1;
   self->stream_buf = self->out_buf;
   self->stream_cap = uVar1;
-  FUN_104a77a0((int)(&self->stream_vtbl), (uint8_t)(1));
+  exif_mem_stream_set_big_endian((int)(&self->stream_vtbl), (uint8_t)(1));
   return 1;
 }
 

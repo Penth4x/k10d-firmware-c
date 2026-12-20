@@ -10490,7 +10490,7 @@
 	.SECTION	FP_105b5b38, CONST, LOCATE=0x105b5b38
 	.DATA.L	_exif_jpeg_adobergb_builder_emit_exif
 	.SECTION	FP_105b5b40, CONST, LOCATE=0x105b5b40
-	.DATA.L	_return_0_stub_104a739a
+	.DATA.L	_exif_builder_base_get_aux_1
 	.SECTION	FP_105b5b88, CONST, LOCATE=0x105b5b88
 	.DATA.L	_exif_jpeg_srgb_builder_is_ready
 	.SECTION	FP_105b5b90, CONST, LOCATE=0x105b5b90
@@ -10498,7 +10498,7 @@
 	.SECTION	FP_105b5b98, CONST, LOCATE=0x105b5b98
 	.DATA.L	_exif_jpeg_srgb_builder_emit_exif
 	.SECTION	FP_105b5ba0, CONST, LOCATE=0x105b5ba0
-	.DATA.L	_return_0_stub_104a739a
+	.DATA.L	_exif_builder_base_get_aux_1
 	.SECTION	FP_105b5bec, CONST, LOCATE=0x105b5bec
 	.DATA.L	_exif_jpeg_packer_init_app1_hdr
 	.SECTION	FP_105b5bf4, CONST, LOCATE=0x105b5bf4
@@ -10522,7 +10522,7 @@
 	.SECTION	FP_105b5c60, CONST, LOCATE=0x105b5c60
 	.DATA.L	_pef_raw_exif_builder_emit_tiff
 	.SECTION	FP_105b5c68, CONST, LOCATE=0x105b5c68
-	.DATA.L	_return_0_stub_104a739a
+	.DATA.L	_exif_builder_base_get_aux_1
 	.SECTION	FP_105b5c88, CONST, LOCATE=0x105b5c88
 	.DATA.L	_exif_tag_filler_base_prepare
 	.SECTION	FP_105b5c90, CONST, LOCATE=0x105b5c90
@@ -10652,13 +10652,13 @@
 	.SECTION	FP_105b6598, CONST, LOCATE=0x105b6598
 	.DATA.L	_init_struct_with_offset_table
 	.SECTION	FP_105b686c, CONST, LOCATE=0x105b686c
-	.DATA.L	_return_1_stub_104a72fa
+	.DATA.L	_exif_raw_packer_is_ready
 	.SECTION	FP_105b6874, CONST, LOCATE=0x105b6874
-	.DATA.L	_return_1_stub_104a72fe
+	.DATA.L	_exif_raw_packer_is_valid
 	.SECTION	FP_105b687c, CONST, LOCATE=0x105b687c
-	.DATA.L	_empty_stub_104a7302
+	.DATA.L	_exif_raw_packer_reset
 	.SECTION	FP_105b6884, CONST, LOCATE=0x105b6884
-	.DATA.L	_dispatch_virtual_call_with_four_args
+	.DATA.L	_exif_raw_packer_pack
 	.SECTION	FP_105b688c, CONST, LOCATE=0x105b688c
 	.DATA.L	_exif_packer_base_pack_reencode
 	.SECTION	FP_105b6894, CONST, LOCATE=0x105b6894
@@ -10670,31 +10670,31 @@
 	.SECTION	FP_105b68ac, CONST, LOCATE=0x105b68ac
 	.DATA.L	_exif_packer_base_get_seg_count
 	.SECTION	FP_105b68c4, CONST, LOCATE=0x105b68c4
-	.DATA.L	_return_1_stub_104a738c
+	.DATA.L	_exif_builder_base_is_ready
 	.SECTION	FP_105b68cc, CONST, LOCATE=0x105b68cc
-	.DATA.L	_return_1_stub_104a7390
+	.DATA.L	_exif_builder_base_is_valid
 	.SECTION	FP_105b68d4, CONST, LOCATE=0x105b68d4
-	.DATA.L	_empty_stub_104a7394
+	.DATA.L	_exif_builder_base_reset
 	.SECTION	FP_105b68dc, CONST, LOCATE=0x105b68dc
-	.DATA.L	_return_0_stub_104a7396
+	.DATA.L	_exif_builder_base_get_aux_0
 	.SECTION	FP_105b68e4, CONST, LOCATE=0x105b68e4
-	.DATA.L	_return_0_stub_104a739a
+	.DATA.L	_exif_builder_base_get_aux_1
 	.SECTION	FP_105b68fc, CONST, LOCATE=0x105b68fc
-	.DATA.L	_FUN_104a74a4
+	.DATA.L	_exif_mem_stream_write_bytes
 	.SECTION	FP_105b6904, CONST, LOCATE=0x105b6904
-	.DATA.L	_FUN_104a7500
+	.DATA.L	_exif_mem_stream_write_u16
 	.SECTION	FP_105b690c, CONST, LOCATE=0x105b690c
-	.DATA.L	_FUN_104a75f4
+	.DATA.L	_exif_mem_stream_write_u32
 	.SECTION	FP_105b6914, CONST, LOCATE=0x105b6914
-	.DATA.L	_FUN_104a77b2
+	.DATA.L	_exif_mem_stream_set_base_offset
 	.SECTION	FP_105b691c, CONST, LOCATE=0x105b691c
-	.DATA.L	_FUN_104a77b8
+	.DATA.L	_exif_mem_stream_get_base_offset
 	.SECTION	FP_105b6924, CONST, LOCATE=0x105b6924
-	.DATA.L	_FUN_104a77a0
+	.DATA.L	_exif_mem_stream_set_big_endian
 	.SECTION	FP_105b692c, CONST, LOCATE=0x105b692c
-	.DATA.L	_FUN_104a77a6
+	.DATA.L	_exif_mem_stream_is_big_endian
 	.SECTION	FP_105b6934, CONST, LOCATE=0x105b6934
-	.DATA.L	_FUN_104a77ac
+	.DATA.L	_exif_mem_stream_get_error_flag
 	.SECTION	FP_105b69dc, CONST, LOCATE=0x105b69dc
 	.DATA.L	_FUN_104a7e04
 	.SECTION	FP_105b69e4, CONST, LOCATE=0x105b69e4
@@ -11882,13 +11882,13 @@
 	.SECTION	FP_105c1264, CONST, LOCATE=0x105c1264
 	.DATA.L	_FUN_104e6a08
 	.SECTION	FP_105c127c, CONST, LOCATE=0x105c127c
-	.DATA.L	_return_1_stub_104a738c
+	.DATA.L	_exif_builder_base_is_ready
 	.SECTION	FP_105c1284, CONST, LOCATE=0x105c1284
-	.DATA.L	_return_1_stub_104a7390
+	.DATA.L	_exif_builder_base_is_valid
 	.SECTION	FP_105c128c, CONST, LOCATE=0x105c128c
-	.DATA.L	_empty_stub_104a7394
+	.DATA.L	_exif_builder_base_reset
 	.SECTION	FP_105c1294, CONST, LOCATE=0x105c1294
-	.DATA.L	_return_0_stub_104a7396
+	.DATA.L	_exif_builder_base_get_aux_0
 	.SECTION	FP_105c129c, CONST, LOCATE=0x105c129c
 	.DATA.L	_init_and_dispatch_two_stage
 	.SECTION	FP_105c1340, CONST, LOCATE=0x105c1340
@@ -13182,7 +13182,7 @@
 	.SECTION	FP_105d65fc, CONST, LOCATE=0x105d65fc
 	.DATA.L	_init_object_and_check_fields
 	.SECTION	FP_105d6604, CONST, LOCATE=0x105d6604
-	.DATA.L	_return_0_stub_104a739a
+	.DATA.L	_exif_builder_base_get_aux_1
 	.SECTION	FP_105d6624, CONST, LOCATE=0x105d6624
 	.DATA.L	_exif_tag_filler_base_prepare
 	.SECTION	FP_105d662c, CONST, LOCATE=0x105d662c

@@ -57,13 +57,13 @@ uint32_t media_root_mgr_init(MediaRootMgr *self)
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,&uStack_c);
   piVar2 = (int *)storage_subsystem_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_sram_object_104a79b2();
+  piVar2 = (int *)exif_subsystem_facade_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)dcf_subsystem_get_instance();
   uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   iVar1 = storage_subsystem_get_instance();
   self->fs_locked = *(void **)(iVar1 + 0xc);
-  iVar1 = get_or_create_sram_object_104a79b2();
+  iVar1 = exif_subsystem_facade_get_instance();
   self->exif_mgr = *(void **)(iVar1 + 4);
   iVar1 = dcf_subsystem_get_instance();
   self->dcf_req_router = *(void **)(iVar1 + 4);
@@ -91,7 +91,7 @@ void media_root_mgr_start(void)
   
   piVar1 = (int *)storage_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_create_sram_object_104a79b2();
+  piVar1 = (int *)exif_subsystem_facade_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)dcf_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
@@ -109,7 +109,7 @@ void media_root_mgr_stop(void)
   
   piVar1 = (int *)dcf_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
-  piVar1 = (int *)get_or_create_sram_object_104a79b2();
+  piVar1 = (int *)exif_subsystem_facade_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
   piVar1 = (int *)storage_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
@@ -129,7 +129,7 @@ void media_root_mgr_diag_all(void)
   
   piVar1 = (int *)storage_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  piVar1 = (int *)get_or_create_sram_object_104a79b2();
+  piVar1 = (int *)exif_subsystem_facade_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   piVar1 = (int *)dcf_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
