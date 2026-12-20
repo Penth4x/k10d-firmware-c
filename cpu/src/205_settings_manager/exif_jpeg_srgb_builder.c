@@ -154,10 +154,10 @@ void exif_jpeg_srgb_builder_emit_exif(ExifJpegSrgbBuilder *self, int *param_2, v
   
   exif_jpeg_srgb_builder_set_image_offsets(self,param_3);
   puVar4 = &self->ifd0_filler_base;
-  set_object_field_and_invoke_virtual_104a29b0(puVar4,param_3);
+  exif_tag_filler_base_set_source(puVar4,param_3);
   puVar3 = &self->exif_filler_base;
-  set_object_field_and_invoke_virtual_104a29b0(puVar3,param_3);
-  set_object_field_and_invoke_virtual_104a29b0(self->mn_filler,param_3);
+  exif_tag_filler_base_set_source(puVar3,param_3);
+  exif_tag_filler_base_set_source(self->mn_filler,param_3);
   iVar1 = write_two_byte_status_to_object((int)self,param_2);
   if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)self->ifd0_tbl,param_2,(int)puVar4), bVar2))
       && (bVar2 = dispatch_event_to_subscribers((int)self->exif_ifd_tbl,param_2,(int)puVar3), bVar2)) &&
@@ -682,11 +682,11 @@ void exif_jpeg_srgb_builder_set_image_offsets(ExifJpegSrgbBuilder *self, void *p
   int iVar2;
   int iVar3;
   
-  iVar1 = read_struct_field_by_index_104a2a78(param_2,1);
+  iVar1 = exif_image_slot_table_get_slot(param_2,1);
   iVar3 = *(int *)((char *)self->makernote_tag + 8);
   iVar2 = sum_two_helper_results((cls_105b6aa0 *)&self->mn_hdr_base);
   *(int *)(iVar1 + 0x30) = iVar3 + iVar2;
-  iVar1 = read_struct_field_by_index_104a2a78(param_2,0);
+  iVar1 = exif_image_slot_table_get_slot(param_2,0);
   *(uint32_t *)(iVar1 + 0x30) = self->total_size;
   return;
 }

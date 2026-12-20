@@ -16,7 +16,7 @@ cls_105b6358 * cls_105b6858_new(cls_105b6858 *param_1)
 {
   if ((param_1 != (cls_105b6858 *)0x0) ||
      (param_1 = (cls_105b6858 *)heap_alloc((void *)0x20), param_1 != (cls_105b6858 *)0x0)) {
-    cls_105b6358_new((cls_105b6358 *)param_1);
+    exif_packer_base_new((cls_105b6358 *)param_1);
     ((cls_105b6358 *)param_1)->field_0x1c = 0x105b6858/*ROM*/;
   }
   return (cls_105b6358 *)param_1;

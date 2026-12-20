@@ -20,7 +20,7 @@ PefExifIfdTagFiller *pef_exif_ifd_tag_filler_new(PefExifIfdTagFiller *self)
 {
   if ((self != (PefExifIfdTagFiller *)0x0) ||
      (self = (PefExifIfdTagFiller *)heap_alloc((void *)sizeof(PefExifIfdTagFiller)), self != (PefExifIfdTagFiller *)0x0)) {
-    cls_105b6174_new((cls_105b6174 *)self);
+    exif_ifd_tag_filler_base_new((cls_105b6174 *)self);
     self->vtable = 0x105b5cbc/*ROM*/;
   }
   return self;
@@ -40,7 +40,7 @@ void pef_exif_ifd_tag_filler_delete(PefExifIfdTagFiller *self, uint flags)
 {
   if (self != (PefExifIfdTagFiller *)0x0) {
     self->vtable = 0x105b5cbc/*ROM*/;
-    cls_105b6174_delete((cls_105b6174 *)self,0);
+    exif_ifd_tag_filler_base_delete((cls_105b6174 *)self,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -60,7 +60,7 @@ uint32_t pef_exif_ifd_tag_filler_prepare(PefExifIfdTagFiller *self)
   
   (((vtbl_entry*)(self->vtable))[7].fn)
             ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[7].adj);
-  iVar1 = call_init_then_query_param((cls_105b6174 *)self);
+  iVar1 = exif_ifd_tag_filler_base_bind_photo((cls_105b6174 *)self);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -103,7 +103,7 @@ uint32_t pef_exif_ifd_tag_filler_bind_images(void)
  * purpose:
  *   Checks a status flag and a magic value, then conditionally calls a handler.
  * summary:
- *   The function calls dispatch_event_by_code_104a1a96 to retrieve a status value. If the
+ *   The function calls exif_ifd_tag_filler_base_on_exif_tag to retrieve a status value. If the
  *   status is zero and the first short of param_2 equals 0xa302 (two's complement of
  *   -0x5cfe), it calls pef_exif_ifd_tag_filler_set_cfa_pattern with the original parameters and returns 1.
  *   Otherwise, it returns 0. The specific subsystem is not identifiable from the provided
@@ -116,7 +116,7 @@ uint32_t pef_exif_ifd_tag_filler_on_tag(PefExifIfdTagFiller *self, short *param_
   uint32_t uVar2;
   
   uVar2 = 1;
-  iVar1 = dispatch_event_by_code_104a1a96((uint32_t)self,(ushort *)(uint32_t)param_2);
+  iVar1 = exif_ifd_tag_filler_base_on_exif_tag((uint32_t)self,(ushort *)(uint32_t)param_2);
   if (iVar1 == 0) {
     if (*param_2 == -0x5cfe) {
       pef_exif_ifd_tag_filler_set_cfa_pattern(self, param_2);

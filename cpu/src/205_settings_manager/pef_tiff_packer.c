@@ -56,7 +56,7 @@ PefTiffPacker *pef_tiff_packer_new(PefTiffPacker *self)
 {
   if ((self != (PefTiffPacker *)0x0) ||
      (self = (PefTiffPacker *)heap_alloc((void *)sizeof(PefTiffPacker)), self != (PefTiffPacker *)0x0)) {
-    cls_105b6358_new((cls_105b6358 *)self);
+    exif_packer_base_new((cls_105b6358 *)self);
     self->vtable = 0x105b5d3c/*ROM*/;
     self->builder = (void *)0x0;
     cls_105b68e8_new((cls_105b68e8 *)&self->stream_vtbl);
@@ -81,7 +81,7 @@ void pef_tiff_packer_delete(PefTiffPacker *self, uint flags)
     self->vtable = 0x105b5d3c/*ROM*/;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->segments,0x3,0xc,(void *)pef_tiff_segment_delete,0);
     cls_105b68e8_delete((cls_105b68e8 *)&self->stream_vtbl,2);
-    cls_105b6358_delete((int)self,0);
+    exif_packer_base_delete((int)self,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -220,7 +220,7 @@ bool pef_tiff_packer_build_capture(PefTiffPacker *self)
 {
   int iVar1;
   
-  call_subroutine_with_object_fields((uint32_t)(uintptr_t)self);
+  exif_packer_base_zero_out_buf((uint32_t)(uintptr_t)self);
   iVar1 = *(int *)((char *)self->builder + 8);
   iVar1 = (((vtbl_entry*)(iVar1))[5].fn)
                     ((int)(uintptr_t)self->builder + (int)((vtbl_entry*)(iVar1))[5].adj,(int)(uintptr_t)&self->stream_vtbl,
@@ -244,7 +244,7 @@ void pef_tiff_packer_copy_segments(PefTiffPacker *self)
   int iVar4;
   int iVar5;
   
-  iVar4 = read_struct_field_by_index_104a2a78(self->capture_desc,1);
+  iVar4 = exif_image_slot_table_get_slot(self->capture_desc,1);
   iVar1 = *(int *)(iVar4 + 0x30);
   iVar2 = (int)self->out_buf;
   iVar3 = *(int *)(iVar4 + 0x2c);
@@ -253,7 +253,7 @@ void pef_tiff_packer_copy_segments(PefTiffPacker *self)
     iVar4 = iVar4 + -1;
     *(uint8_t *)(iVar4 + iVar2 + iVar1) = *(uint8_t *)(iVar4 + iVar3);
   }
-  iVar5 = read_struct_field_by_index_104a2a78(self->capture_desc,0);
+  iVar5 = exif_image_slot_table_get_slot(self->capture_desc,0);
   iVar1 = *(int *)(iVar5 + 0x30);
   iVar2 = (int)self->out_buf;
   iVar3 = *(int *)(iVar5 + 0x2c);
@@ -267,11 +267,11 @@ void pef_tiff_packer_copy_segments(PefTiffPacker *self)
   self->segments[0].file_offset = 0;
   self->segments[0].data_ptr = self->out_buf;
   self->segments[0].byte_len = iVar4 + (iVar1 + 3U & 0xfffffffc);
-  iVar4 = read_struct_field_by_index_104a2a78(self->capture_desc,3);
+  iVar4 = exif_image_slot_table_get_slot(self->capture_desc,3);
   self->segments[1].file_offset = *(uint32_t *)(iVar4 + 0x30);
   self->segments[1].data_ptr = *(uint32_t *)(iVar4 + 0x2c);
   self->segments[1].byte_len = *(int *)(iVar4 + 0x18) + 3U & 0xfffffffc;
-  iVar4 = read_struct_field_by_index_104a2a78(self->capture_desc,2);
+  iVar4 = exif_image_slot_table_get_slot(self->capture_desc,2);
   self->segments[2].file_offset = *(uint32_t *)(iVar4 + 0x30);
   self->segments[2].data_ptr = *(uint32_t *)(iVar4 + 0x2c);
   self->segments[2].byte_len = *(uint32_t *)(iVar4 + 0x18);

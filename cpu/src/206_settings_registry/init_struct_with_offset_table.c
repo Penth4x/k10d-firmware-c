@@ -13,11 +13,11 @@ uint32_t init_struct_with_offset_table(cls_105b6554 *param_1)
   uint32_t uVar2;
   
   param_1->field_0x58 = *(uint32_t *)((int)param_1->field_0x0 + 4);
-  uVar2 = read_struct_field_by_index_104a2a78((char*)(param_1) ->field_0x0,1);
+  uVar2 = exif_image_slot_table_get_slot((char*)(param_1) ->field_0x0,1);
   param_1->field_0x8 = uVar2;
   iVar1 = *(int *)(*(int *)param_1->field_0x0 + 4);
   if ((iVar1 == 2) || (iVar1 == 3)) {
-    uVar2 = read_struct_field_by_index_104a2a78((int *)param_1->field_0x0,3);
+    uVar2 = exif_image_slot_table_get_slot((int *)param_1->field_0x0,3);
     param_1->field_0xc = uVar2;
   }
   param_1->field_0x10 = param_1->field_0x58;

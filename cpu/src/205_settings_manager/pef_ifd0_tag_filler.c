@@ -128,7 +128,7 @@ void pef_ifd0_tag_filler_reset(PefIfd0TagFiller *self)
  *   struct fields.
  * summary:
  *   The function takes a pointer to a struct (param_1), dereferences its first word as an
- *   object pointer, and calls read_struct_field_by_index_104a2a78 three times with that
+ *   object pointer, and calls exif_image_slot_table_get_slot three times with that
  *   object and indices 3, 0, and 2. The return values are stored at offsets 0x58, 0x5c, and
  *   0x60 (indices 0x16, 0x17, 0x18) of the struct. It returns 1 unconditionally. The
  *   specific role of the helper and the struct fields is not determinable from the provided
@@ -139,11 +139,11 @@ uint32_t pef_ifd0_tag_filler_bind_images(PefIfd0TagFiller *self)
 {
   uint32_t uVar1;
   
-  uVar1 = read_struct_field_by_index_104a2a78(self->img_desc,3);
+  uVar1 = exif_image_slot_table_get_slot(self->img_desc,3);
   self->preview_img = uVar1;
-  uVar1 = read_struct_field_by_index_104a2a78(self->img_desc,0);
+  uVar1 = exif_image_slot_table_get_slot(self->img_desc,0);
   self->thumb_img = uVar1;
-  uVar1 = read_struct_field_by_index_104a2a78(self->img_desc,2);
+  uVar1 = exif_image_slot_table_get_slot(self->img_desc,2);
   self->raw_img = uVar1;
   return 1;
 }

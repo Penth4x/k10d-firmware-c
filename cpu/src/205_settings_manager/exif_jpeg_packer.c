@@ -57,7 +57,7 @@ ExifJpegPacker *exif_jpeg_packer_new(ExifJpegPacker *self)
 {
   if ((self != (ExifJpegPacker *)0x0) ||
      (self = (ExifJpegPacker *)heap_alloc((void *)sizeof(ExifJpegPacker)), self != (ExifJpegPacker *)0x0)) {
-    cls_105b6358_new((cls_105b6358 *)self);
+    exif_packer_base_new((cls_105b6358 *)self);
     self->vtable = 0x105b5bd0/*ROM*/;
     self->capture_builder = (void *)0x0;
     self->reencode_builder = (void *)0x0;
@@ -85,7 +85,7 @@ void exif_jpeg_packer_delete(ExifJpegPacker *self, uint flags)
     self->vtable = 0x105b5bd0/*ROM*/;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->segments,0x2,0xc,(void *)exif_jpeg_segment_delete,0);
     cls_105b68e8_delete((cls_105b68e8 *)&self->stream_vtbl,2);
-    cls_105b6358_delete((int)self,0);
+    exif_packer_base_delete((int)self,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -262,7 +262,7 @@ uint32_t exif_jpeg_packer_get_seg_count(void)
  *   Calls a virtual method on a sub-object at offset 0x20 and conditionally executes
  *   follow-up handlers.
  * summary:
- *   The function first calls call_subroutine_with_object_fields, then dereferences a
+ *   The function first calls exif_packer_base_zero_out_buf, then dereferences a
  *   pointer at param_1+0x20 to access a vtable-like structure. It invokes a virtual
  *   function (slot at offset 0x2c) with the sub-object, a pointer at param_1+0x28, and a
  *   value from param_1+4. If the virtual call returns non-zero, it calls
@@ -277,7 +277,7 @@ uint32_t exif_jpeg_packer_build_capture(ExifJpegPacker *self)
   int iVar2;
   
   uVar1 = 0;
-  call_subroutine_with_object_fields((uint32_t)(uintptr_t)self);
+  exif_packer_base_zero_out_buf((uint32_t)(uintptr_t)self);
   iVar2 = *(int *)((char *)self->capture_builder + 8);
   iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
                     ((int)(uintptr_t)self->capture_builder + (int)((vtbl_entry*)(iVar2))[5].adj,(int)(uintptr_t)&self->stream_vtbl,
@@ -294,12 +294,12 @@ uint32_t exif_jpeg_packer_build_capture(ExifJpegPacker *self)
  * unit: 205_settings_manager (unit names are model-proposed)
  * purpose:
  *   Copies two variable-length byte blocks from objects retrieved via
- *   read_struct_field_by_index_104a2a78 into a destination buffer.
+ *   exif_image_slot_table_get_slot into a destination buffer.
  * summary:
- *   The function calls read_struct_field_by_index_104a2a78 with indices 1 and 0 to retrieve
+ *   The function calls exif_image_slot_table_get_slot with indices 1 and 0 to retrieve
  *   source objects, then copies byte arrays defined by offsets 0x18 (length), 0x2c
  *   (source), and 0x30 (destination offset) into a buffer at param_1+0x14. It subsequently
- *   calls read_struct_field_by_index_104a2a78 with index 2 to retrieve a third object and
+ *   calls exif_image_slot_table_get_slot with index 2 to retrieve a third object and
  *   stores its fields at offsets 0x2c and 0x18 into param_1+0x50 and 0x54, along with
  *   calculated length/offset values in other fields of param_1.
  * @end */
@@ -314,7 +314,7 @@ void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
   int iVar6;
   int iVar7;
   
-  iVar3 = read_struct_field_by_index_104a2a78(self->capture_desc,1);
+  iVar3 = exif_image_slot_table_get_slot(self->capture_desc,1);
   iVar1 = (int)self->out_buf;
   iVar6 = *(int *)(iVar3 + 0x30);
   iVar2 = *(int *)(iVar3 + 0x2c);
@@ -323,7 +323,7 @@ void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
     iVar3 = iVar3 + -1;
     *(uint8_t *)(iVar3 + iVar1 + 0xc + iVar6) = *(uint8_t *)(iVar3 + iVar2);
   }
-  iVar6 = read_struct_field_by_index_104a2a78(self->capture_desc,0);
+  iVar6 = exif_image_slot_table_get_slot(self->capture_desc,0);
   iVar1 = (int)self->out_buf;
   iVar7 = *(int *)(iVar6 + 0x30);
   iVar2 = *(int *)(iVar6 + 0x2c);
@@ -337,7 +337,7 @@ void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
   self->segments[0].data_ptr = self->out_buf;
   uVar5 = uVar4 & 0xffff;
   self->segments[0].byte_len = uVar5;
-  iVar3 = read_struct_field_by_index_104a2a78(self->capture_desc,2);
+  iVar3 = exif_image_slot_table_get_slot(self->capture_desc,2);
   self->segments[1].file_offset = uVar5;
   self->segments[1].data_ptr = *(uint32_t *)(iVar3 + 0x2c);
   self->segments[1].byte_len = *(uint32_t *)(iVar3 + 0x18);

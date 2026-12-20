@@ -16,7 +16,7 @@ cls_105b6358 * cls_105d6574_new(cls_105d6574 *param_1)
 {
   if ((param_1 != (cls_105d6574 *)0x0) ||
      (param_1 = (cls_105d6574 *)heap_alloc((void *)0x5c), (cls_105b6358 *)param_1 != (cls_105b6358 *)0x0)) {
-    cls_105b6358_new((cls_105b6358 *)param_1);
+    exif_packer_base_new((cls_105b6358 *)param_1);
     ((cls_105b6358 *)param_1)->field_0x1c = 0x105d6574/*ROM*/;
     ((cls_105b6358 *)param_1)->field_0x20 = 0;
     cls_105b68e8_new((cls_105b68e8 *)&((cls_105b6358 *)param_1)->field_0x24);

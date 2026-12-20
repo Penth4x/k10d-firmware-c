@@ -6,7 +6,7 @@
  * summary:
  *   The function switches on the value pointed to by param_2 to determine an internal index
  *   (0-5) and stores it at offset 0x90 in the structure pointed to by param_1. It then
- *   calls set_pointer_in_array_slot multiple times with different offsets from param_2,
+ *   calls exif_image_slot_table_set_slot multiple times with different offsets from param_2,
  *   likely copying configuration data based on the determined mode. Finally, it calls
  *   check_struct_has_nonzero_bytes on a calculated pointer and returns the result.
  * @end */
@@ -46,17 +46,17 @@ bool map_exposure_mode_to_index(int param_1,uint32_t *param_2)
   *(uint32_t *)(param_1 + 0x90) = uVar1;
 LAB_10507ef0:
   iVar2 = param_1 + 0x2e4;
-  set_pointer_in_array_slot(iVar2,2,param_2 + 1);
-  set_pointer_in_array_slot(iVar2,1,param_2 + 0xf);
-  set_pointer_in_array_slot(iVar2,0,param_2 + 0x1d);
+  exif_image_slot_table_set_slot(iVar2,2,param_2 + 1);
+  exif_image_slot_table_set_slot(iVar2,1,param_2 + 0xf);
+  exif_image_slot_table_set_slot(iVar2,0,param_2 + 0x1d);
   if ((*(int *)(param_1 + 0x90) == 2) || (*(int *)(param_1 + 0x90) == 3)) {
-    set_pointer_in_array_slot(iVar2,3,param_2 + 0x2b);
+    exif_image_slot_table_set_slot(iVar2,3,param_2 + 0x2b);
   }
   if (*(int *)(param_1 + 0x90) == 4) {
-    set_pointer_in_array_slot(iVar2,2,param_2 + 0x1d);
+    exif_image_slot_table_set_slot(iVar2,2,param_2 + 0x1d);
   }
   else if (*(int *)(param_1 + 0x90) == 5) {
-    set_pointer_in_array_slot(iVar2,2,param_2 + 0xf);
+    exif_image_slot_table_set_slot(iVar2,2,param_2 + 0xf);
   }
   iVar2 = 0;
   if (*(int *)(param_1 + 0x8c) < 2) {

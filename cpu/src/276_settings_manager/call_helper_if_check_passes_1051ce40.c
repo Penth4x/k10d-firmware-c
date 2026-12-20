@@ -6,7 +6,7 @@
  *   result of a check function.
  * summary:
  *   The function first calls clear_field_at_offset_0x30 unconditionally. It then calls
- *   call_init_then_query_param with the input parameter. If call_init_then_query_param
+ *   exif_ifd_tag_filler_base_bind_photo with the input parameter. If exif_ifd_tag_filler_base_bind_photo
  *   returns 0, the function returns 0. Otherwise, it calls store_second_field_result with
  *   the input parameter and returns its result. The specific roles of the callees are
  *   unknown, so the behavior is described mechanically as a conditional dispatch.
@@ -22,7 +22,7 @@ uint32_t call_helper_if_check_passes_1051ce40(cls_105d6c88 *param_1)
   uint32_t uVar2;
   
   clear_field_at_offset_0x30(param_1);
-  iVar1 = call_init_then_query_param((cls_105b6174 *)param_1);
+  iVar1 = exif_ifd_tag_filler_base_bind_photo((cls_105b6174 *)param_1);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
