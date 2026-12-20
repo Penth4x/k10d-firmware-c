@@ -37,12 +37,12 @@ void init_object_and_check_fields(cls_105d65d0 *param_1,int *param_2,void *param
   puVar3 = &((uint32_t *)&(param_1->field_0x1b4))[12];
   exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(puVar3),param_3);
   iVar1 = exif_builder_base_write_tiff_header((ExifBuilderBase *)(uintptr_t)param_1,param_2);
-  if ((((iVar1 != 0) && (bVar2 = exif_ifd_table_write((int)&param_1->field_0xc,param_2,(int)puVar4), bVar2))
-      && (bVar2 = exif_ifd_table_write((int)&param_1->field_0x44,param_2,(int)puVar4), bVar2)) &&
-     ((bVar2 = exif_ifd_table_write((int)&param_1->field_0x7c,param_2,(int)puVar4), bVar2 &&
-      (bVar2 = exif_ifd_table_write((int)&param_1->field_0xb4,param_2,(int)&param_1->field_0x1b4), bVar2))))
+  if ((((iVar1 != 0) && (bVar2 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)((int)&param_1->field_0xc),param_2,(int)puVar4), bVar2))
+      && (bVar2 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)((int)&param_1->field_0x44),param_2,(int)puVar4), bVar2)) &&
+     ((bVar2 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)((int)&param_1->field_0x7c),param_2,(int)puVar4), bVar2 &&
+      (bVar2 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)((int)&param_1->field_0xb4),param_2,(int)&param_1->field_0x1b4), bVar2))))
   {
-    exif_makernote_wrapper_write((cls_105b6aa0 *)&param_1->field_0xec,param_2,puVar3);
+    exif_makernote_wrapper_write((ExifMakerNoteWrapper *)(uintptr_t)((cls_105b6aa0 *)&param_1->field_0xec),param_2,puVar3);
   }
   return;
 }

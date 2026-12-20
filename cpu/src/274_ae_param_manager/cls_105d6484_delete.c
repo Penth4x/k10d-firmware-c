@@ -17,7 +17,7 @@ void cls_105d6484_delete(cls_105d6484 *param_1,uint param_2)
 {
   if (param_1 != (cls_105d6484 *)0x0) {
     *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105d6484/*ROM*/;
-    exif_tag_factory_base_delete(&param_1->base_105b6a50,0);
+    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

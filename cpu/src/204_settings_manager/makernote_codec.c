@@ -122,7 +122,7 @@ void *makernote_codec_parse(MakerNoteCodec *self, uint32_t offset, void *stream)
   if (ifd == NULL) {
     return NULL;
   }
-  uint32_t *wrapper = (uint32_t *)exif_makernote_wrapper_new((cls_105b6aa0 *)0, fmt_flag == 2u);
+  uint32_t *wrapper = (uint32_t *)exif_makernote_wrapper_new((ExifMakerNoteWrapper *)(uintptr_t)((cls_105b6aa0 *)0), fmt_flag == 2u);
   wrapper[1] = (uint32_t)(uintptr_t)ifd;
   wrapper[2] = offset;
   return wrapper;

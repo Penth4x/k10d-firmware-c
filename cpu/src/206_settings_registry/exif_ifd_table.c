@@ -1,8 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "exif_ifd_vec_alloc.h"
 #include "ptr_vec.h"
+#include "exif_ifd_vec_alloc.h"
 #include "exif_ifd_table.h"
 
 /* @k10d cls_105b6a00_new @ 0x104a8692
@@ -18,26 +18,26 @@
  *   param_2 and a value from get_or_create_singleton_1051b824, and sets several other
  *   fields to zero or 0xffffffff. Returns the object pointer in r4.
  * @end */
-int exif_ifd_table_new(uint32_t *param_1,uint32_t param_2)
+ExifIfdTable * exif_ifd_table_new(ExifIfdTable *self,uint32_t param_2)
 
 {
   uint32_t uVar1;
   
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)exif_ifd_table_pool_alloc((void *)0x38), (cls_105b6a10 *)param_1 != (cls_105b6a10 *)0x0)) {
-    ((cls_105b6a10 *)(param_1 + 0xd))->field_0x0 = (uintptr_t)((void *)0x105b6a00/*ROM*/);
-    exif_ifd_vec_alloc_new((cls_105b6a10 *)param_1);
+  if ((self != (ExifIfdTable *)0x0) ||
+     (self = (ExifIfdTable *)exif_ifd_table_pool_alloc((void *)0x38), self != (ExifIfdTable *)0x0)) {
+    self->vtable = 0x105b6a00/*ROM*/;
+    exif_ifd_vec_alloc_new(&self->alloc);
     uVar1 = get_or_create_singleton_1051b824();
-    ptr_vec_new_with_capacity((PtrVec *)(param_1 + 1), param_2, (PtrVecAllocator *)uVar1);
-    ((cls_105b6a10 *)(param_1 + 7))->field_0x0 = (uintptr_t)((void *)0x0);
-    initialize_lens_update_object((cls_105b6a10 *)(param_1 + 8),8);
-    ((cls_105b6a10 *)(param_1 + 10))->field_0x0 = (uintptr_t)((void *)0x0);
-    ((cls_105b6a10 *)(param_1 + 0xb))->field_0x0 = (uintptr_t)((void *)0x0);
-    ((cls_105b6a10 *)(param_1 + 0xc))->field_0x0 = (uintptr_t)((void *)0x0);
-    ((cls_105b6a10 *)(param_1 + 8))->field_0x0 = (uintptr_t)((void *)0xffffffff);
-    ((cls_105b6a10 *)(param_1 + 9))->field_0x0 = (uintptr_t)((void *)0x0);
+    ptr_vec_new_with_capacity(&self->entries, param_2, (PtrVecAllocator *)uVar1);
+    self->iter = (void **)0x0;
+    initialize_lens_update_object((cls_105b6a10 *)&self->ifd_type,8);
+    self->base_offset = 0;
+    self->next_ifd = (ExifIfdTable *)0x0;
+    self->field_30 = 0;
+    self->ifd_type = 0xffffffff;
+    self->ifd_index = 0;
   }
-  return (int)(cls_105b6a10 *)param_1;
+  return self;
 }
 
 /* @k10d destroy_cls_105b6a00_members @ 0x104a8704
@@ -53,16 +53,16 @@ int exif_ifd_table_new(uint32_t *param_1,uint32_t param_2)
  *   has bit 0 set, it calls release_heap_block_104a89ce, likely for additional cleanup or
  *   deallocation.
  * @end */
-void exif_ifd_table_delete(uint32_t *param_1,uint param_2)
+void exif_ifd_table_delete(ExifIfdTable *self,uint param_2)
 
 {
-  if (param_1 != (uint32_t *)0x0) {
-    param_1[0xd] = 0x105b6a00/*ROM*/;
-    ptr_vec_clear((PtrVec *)(param_1 + 1));
-    ptr_vec_delete((PtrVec *)(param_1 + 1),2);
-    exif_ifd_vec_alloc_delete((cls_105b6a10 *)param_1,2);
+  if (self != (ExifIfdTable *)0x0) {
+    self->vtable = 0x105b6a00/*ROM*/;
+    ptr_vec_clear(&self->entries);
+    ptr_vec_delete(&self->entries,2);
+    exif_ifd_vec_alloc_delete(&self->alloc,2);
     if ((param_2 & 1) != 0) {
-      exif_ifd_table_pool_free(param_1);
+      exif_ifd_table_pool_free((void *)self);
     }
   }
   return;
@@ -72,13 +72,13 @@ void exif_ifd_table_delete(uint32_t *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_table_add_entry(int param_1,uint32_t param_2)
+void exif_ifd_table_add_entry(ExifIfdTable *self,uint32_t param_2)
 
 {
   uint32_t uStack_c;
   
   uStack_c = param_2;
-  ptr_vec_push_back((PtrVec *)(param_1 + 4),&uStack_c);
+  ptr_vec_push_back(&self->entries,&uStack_c);
   return;
 }
 
@@ -93,19 +93,19 @@ void exif_ifd_table_add_entry(int param_1,uint32_t param_2)
  *   returned. Otherwise, the value stored at the head pointer is returned. No pointers are
  *   advanced, so this is a non-destructive peek operation.
  * @end */
-uint32_t exif_ifd_table_first(int param_1)
+uint32_t exif_ifd_table_first(ExifIfdTable *self)
 
 {
-  uint32_t *puVar1;
+  void **puVar1;
   uint32_t uVar2;
   
-  puVar1 = *(uint32_t **)(param_1 + 4);
-  *(uint32_t **)(param_1 + 0x1c) = puVar1;
-  if (puVar1 == *(uint32_t **)(param_1 + 8)) {
+  puVar1 = self->entries.begin;
+  self->iter = puVar1;
+  if (puVar1 == self->entries.end) {
     uVar2 = 0;
   }
   else {
-    uVar2 = *puVar1;
+    uVar2 = (uint32_t)(uintptr_t)*puVar1;
   }
   return uVar2;
 }
@@ -123,21 +123,21 @@ uint32_t exif_ifd_table_first(int param_1)
  *   operation for a singly-linked list or circular buffer where 0x1c is the head/tail
  *   pointer and 0x8 is the other boundary.
  * @end */
-uint32_t exif_ifd_table_next(int param_1)
+uint32_t exif_ifd_table_next(ExifIfdTable *self)
 
 {
   uint32_t uVar1;
-  uint32_t *puVar2;
+  void **puVar2;
   
   uVar1 = 0;
-  if (*(int *)(param_1 + 0x1c) != *(int *)(param_1 + 8)) {
-    puVar2 = (uint32_t *)(*(int *)(param_1 + 0x1c) + 4);
-    *(uint32_t **)(param_1 + 0x1c) = puVar2;
-    if (puVar2 == *(uint32_t **)(param_1 + 8)) {
+  if (self->iter != self->entries.end) {
+    puVar2 = self->iter + 1;
+    self->iter = puVar2;
+    if (puVar2 == self->entries.end) {
       uVar1 = 0;
     }
     else {
-      uVar1 = *puVar2;
+      uVar1 = (uint32_t)(uintptr_t)*puVar2;
     }
   }
   return uVar1;
@@ -147,19 +147,19 @@ uint32_t exif_ifd_table_next(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-ushort * exif_ifd_table_find_tag(int param_1,uint param_2)
+ushort * exif_ifd_table_find_tag(ExifIfdTable *self,uint param_2)
 
 {
-  uint32_t *puVar1;
+  void **puVar1;
   
-  puVar1 = *(uint32_t **)(param_1 + 4);
-  if (puVar1 != *(uint32_t **)(param_1 + 8)) {
+  puVar1 = self->entries.begin;
+  if (puVar1 != self->entries.end) {
     do {
       if (param_2 == *(ushort *)*puVar1) {
         return (ushort *)*puVar1;
       }
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(uint32_t **)(param_1 + 8));
+    } while (puVar1 != self->entries.end);
   }
   return (ushort *)0x0;
 }
@@ -168,22 +168,22 @@ ushort * exif_ifd_table_find_tag(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-int exif_ifd_table_get_tag_entry_offset(int param_1,uint param_2)
+int exif_ifd_table_get_tag_entry_offset(ExifIfdTable *self,uint param_2)
 
 {
-  uint32_t *puVar1;
+  void **puVar1;
   int iVar2;
   
-  puVar1 = *(uint32_t **)(param_1 + 4);
-  iVar2 = *(int *)(param_1 + 0x28) + 2;
-  if (puVar1 != *(uint32_t **)(param_1 + 8)) {
+  puVar1 = self->entries.begin;
+  iVar2 = (int)self->base_offset + 2;
+  if (puVar1 != self->entries.end) {
     do {
       if (param_2 == *(ushort *)*puVar1) {
         return iVar2;
       }
       puVar1 = puVar1 + 1;
       iVar2 = iVar2 + 0xc;
-    } while (puVar1 != *(uint32_t **)(param_1 + 8));
+    } while (puVar1 != self->entries.end);
   }
   return iVar2;
 }
@@ -192,22 +192,22 @@ int exif_ifd_table_get_tag_entry_offset(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_table_destroy_entries(int param_1)
+void exif_ifd_table_destroy_entries(ExifIfdTable *self)
 
 {
   int iVar1;
-  int *piVar2;
+  void **piVar2;
   
-  piVar2 = *(int **)(param_1 + 4);
-  if (piVar2 != *(int **)(param_1 + 8)) {
+  piVar2 = self->entries.begin;
+  if (piVar2 != self->entries.end) {
     do {
-      iVar1 = *piVar2;
+      iVar1 = (int)(uintptr_t)*piVar2;
       if (iVar1 != 0) {
         (((vtbl_entry*)(*(int *)(iVar1 + 0x10)))[1].fn)
                   (*(short *)(*(int *)(iVar1 + 0x10) + 8) + iVar1,3);
       }
       piVar2 = piVar2 + 1;
-    } while (piVar2 != *(int **)(param_1 + 8));
+    } while (piVar2 != self->entries.end);
   }
   return;
 }
@@ -223,14 +223,14 @@ void exif_ifd_table_destroy_entries(int param_1)
  *   this function itself. The role of the two callees is unknown, so the camera subsystem
  *   cannot be determined.
  * @end */
-int exif_ifd_table_get_total_size(void *param_1)
+int exif_ifd_table_get_total_size(ExifIfdTable *self)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = exif_ifd_table_get_dir_bytes((int)param_1);
-  iVar2 = exif_ifd_table_get_ext_data_bytes((int)param_1);
+  iVar1 = exif_ifd_table_get_dir_bytes(self);
+  iVar2 = exif_ifd_table_get_ext_data_bytes(self);
   return iVar1 + 6 + iVar2;
 }
 
@@ -250,12 +250,12 @@ int exif_ifd_table_get_total_size(void *param_1)
  *   status. The structure strongly resembles a C++ event dispatch or observer pattern
  *   implementation.
  * @end */
-bool exif_ifd_table_write(int param_1,int *param_2,int param_3)
+bool exif_ifd_table_write(ExifIfdTable *self,int *param_2,int param_3)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
+  void **piVar3;
   int iVar4;
   /* stock frame offsets 0x10..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
   struct {
@@ -263,34 +263,34 @@ bool exif_ifd_table_write(int param_1,int *param_2,int param_3)
     uint8_t pad_0_[2];
     uint16_t uStack_a;
   } frame_;
-  iVar1 = *(int *)(param_1 + 8) - *(int *)(param_1 + 4);
+  iVar1 = (int)(uintptr_t)self->entries.end - (int)(uintptr_t)self->entries.begin;
   frame_.uStack_a = (uint16_t)((int)(((uint)(iVar1 >> 1) >> 0x1e) + iVar1) >> 2);
   (((vtbl_entry*)(*param_2))[3].fn)
             ((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&frame_.uStack_a,1,
-             *(uint32_t *)(param_1 + 0x28));
-  iVar4 = *(int *)(param_1 + 0x28) + 2;
-  iVar1 = exif_ifd_table_get_dir_bytes(param_1);
+             self->base_offset);
+  iVar4 = (int)self->base_offset + 2;
+  iVar1 = exif_ifd_table_get_dir_bytes(self);
   iVar1 = iVar1 + iVar4;
-  piVar3 = *(int **)(param_1 + 4);
-  if (piVar3 != *(int **)(param_1 + 8)) {
+  piVar3 = self->entries.begin;
+  if (piVar3 != self->entries.end) {
     do {
-      iVar2 = *piVar3;
+      iVar2 = (int)(uintptr_t)*piVar3;
       if (param_3 != 0) {
         (((vtbl_entry*)(*(int *)(param_3 + 4)))[5].fn)
                   (((vtbl_entry*)(*(int *)(param_3 + 4)))[5].adj + param_3,iVar2,
-                   *(uint32_t *)(param_1 + 0x20),*(uint32_t *)(param_1 + 0x24));
+                   self->ifd_type,self->ifd_index);
       }
       (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[3].fn)
                 (((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[3].adj + iVar2,param_2,iVar4);
       piVar3 = piVar3 + 1;
       iVar4 = iVar4 + 0xc;
-    } while (piVar3 != *(int **)(param_1 + 8));
+    } while (piVar3 != self->entries.end);
   }
-  if (*(int *)(param_1 + 0x2c) == 0) {
+  if (self->next_ifd == (ExifIfdTable *)0x0) {
     frame_.uStack_10 = 0;
   }
   else {
-    frame_.uStack_10 = *(uint32_t *)(*(int *)(param_1 + 0x2c) + 0x28);
+    frame_.uStack_10 = self->next_ifd->base_offset;
   }
   (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&frame_.uStack_10,1,iVar1)
   ;
@@ -311,29 +311,29 @@ bool exif_ifd_table_write(int param_1,int *param_2,int param_3)
  *   then stores the current cursor into element+8 and advances the cursor by that size.
  *   This is a classic sequential layout/packing pass over a list of objects.
  * @end */
-void exif_ifd_table_layout_offsets(int param_1)
+void exif_ifd_table_layout_offsets(ExifIfdTable *self)
 
 {
   int iVar1;
   int iVar2;
-  int *piVar3;
+  void **piVar3;
   int iVar4;
   
-  iVar2 = *(int *)(param_1 + 0x28);
-  iVar1 = exif_ifd_table_get_dir_bytes(param_1);
+  iVar2 = (int)self->base_offset;
+  iVar1 = exif_ifd_table_get_dir_bytes(self);
   iVar1 = iVar1 + iVar2 + 6;
-  piVar3 = *(int **)(param_1 + 4);
-  if (piVar3 != *(int **)(param_1 + 8)) {
+  piVar3 = self->entries.begin;
+  if (piVar3 != self->entries.end) {
     do {
-      iVar4 = *piVar3;
+      iVar4 = (int)(uintptr_t)*piVar3;
       iVar2 = compute_weighted_value(iVar4);
-      iVar2 = exif_ifd_table_ext_data_size(param_1,iVar2);
+      iVar2 = exif_ifd_table_ext_data_size(self,iVar2);
       if (iVar2 != 0) {
         *(int *)(iVar4 + 8) = iVar1;
         iVar1 = iVar1 + iVar2;
       }
       piVar3 = piVar3 + 1;
-    } while (piVar3 != *(int **)(param_1 + 8));
+    } while (piVar3 != self->entries.end);
   }
   return;
 }
@@ -412,12 +412,12 @@ void exif_ifd_table_pool_free_v(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-int exif_ifd_table_get_dir_bytes(int param_1)
+int exif_ifd_table_get_dir_bytes(ExifIfdTable *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1 + 8) - *(int *)(param_1 + 4);
+  iVar1 = (int)(uintptr_t)self->entries.end - (int)(uintptr_t)self->entries.begin;
   return ((int)(((uint)(iVar1 >> 1) >> 0x1e) + iVar1) >> 2) * 0xc;
 }
 
@@ -433,22 +433,22 @@ int exif_ifd_table_get_dir_bytes(int param_1)
  *   align_size_to_four_bytes with the struct and the first result, adding the second result
  *   to a running total. Returns the accumulated sum.
  * @end */
-int exif_ifd_table_get_ext_data_bytes(int param_1)
+int exif_ifd_table_get_ext_data_bytes(ExifIfdTable *self)
 
 {
   int iVar1;
-  int *piVar2;
+  void **piVar2;
   int iVar3;
   
-  piVar2 = *(int **)(param_1 + 4);
+  piVar2 = self->entries.begin;
   iVar3 = 0;
-  if (piVar2 != *(int **)(param_1 + 8)) {
+  if (piVar2 != self->entries.end) {
     do {
-      iVar1 = compute_weighted_value(*piVar2);
-      iVar1 = exif_ifd_table_ext_data_size(param_1,iVar1);
+      iVar1 = compute_weighted_value((int)(uintptr_t)*piVar2);
+      iVar1 = exif_ifd_table_ext_data_size(self,iVar1);
       iVar3 = iVar1 + iVar3;
       piVar2 = piVar2 + 1;
-    } while (piVar2 != *(int **)(param_1 + 8));
+    } while (piVar2 != self->entries.end);
   }
   return iVar3;
 }
@@ -463,7 +463,7 @@ int exif_ifd_table_get_ext_data_bytes(int param_1)
  *   to param_2 and masks with 0xfffffffc to round up to the nearest 4-byte boundary. It
  *   does not call any other functions and has no side effects.
  * @end */
-uint exif_ifd_table_ext_data_size(uint32_t param_1,uint param_2)
+uint exif_ifd_table_ext_data_size(ExifIfdTable *self,uint param_2)
 
 {
   uint uVar1;

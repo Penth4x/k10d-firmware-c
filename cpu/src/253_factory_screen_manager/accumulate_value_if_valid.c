@@ -15,8 +15,8 @@ uint32_t accumulate_value_if_valid(int *param_1,void *param_2,int param_3)
   uint32_t uVar3;
   
   uVar3 = 0;
-  if ((param_3 != 0) && (bVar2 = exif_ifd_table_write(param_3,param_2,0), bVar2)) {
-    iVar1 = exif_ifd_table_get_total_size((void *)param_3);
+  if ((param_3 != 0) && (bVar2 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)(param_3),param_2,0), bVar2)) {
+    iVar1 = exif_ifd_table_get_total_size((ExifIfdTable *)(uintptr_t)((void *)param_3));
     uVar3 = 1;
     *param_1 = *param_1 + iVar1;
   }

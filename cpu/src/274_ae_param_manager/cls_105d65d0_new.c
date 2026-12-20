@@ -24,12 +24,12 @@ int cls_105d65d0_new(cls_105d65d0 *param_1)
      (param_1 = (cls_105d65d0 *)heap_alloc((void *)0x254), param_1 != (cls_105d65d0 *)0x0)) {
     exif_builder_base_new((ExifBuilderBase *)param_1);
     param_1->field_0x8 = 0x105d65d0/*ROM*/;
-    exif_ifd_table_new(&param_1->field_0xc,0x25);
-    exif_ifd_table_new(&param_1->field_0x44,0x1c);
-    exif_ifd_table_new(&param_1->field_0x7c,0x13);
-    exif_ifd_table_new(&param_1->field_0xb4,0x14);
-    exif_makernote_wrapper_new((cls_105b6aa0 *)&param_1->field_0xec,1);
-    exif_ifd_table_new(&param_1->field_0xfc,0x5a);
+    exif_ifd_table_new((ExifIfdTable *)(uintptr_t)(&param_1->field_0xc),0x25);
+    exif_ifd_table_new((ExifIfdTable *)(uintptr_t)(&param_1->field_0x44),0x1c);
+    exif_ifd_table_new((ExifIfdTable *)(uintptr_t)(&param_1->field_0x7c),0x13);
+    exif_ifd_table_new((ExifIfdTable *)(uintptr_t)(&param_1->field_0xb4),0x14);
+    exif_makernote_wrapper_new((ExifMakerNoteWrapper *)(uintptr_t)((cls_105b6aa0 *)&param_1->field_0xec),1);
+    exif_ifd_table_new((ExifIfdTable *)(uintptr_t)(&param_1->field_0xfc),0x5a);
     param_1->field_0x134 = 0;
     param_1->field_0x138 = 0;
     param_1->field_0x13c = 0;

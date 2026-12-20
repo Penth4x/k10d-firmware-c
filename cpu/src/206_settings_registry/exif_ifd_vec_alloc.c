@@ -13,15 +13,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b6a10; returns param_1
  * @end */
-cls_105a5c3c * exif_ifd_vec_alloc_new(cls_105b6a10 *param_1)
+ExifIfdVecAlloc * exif_ifd_vec_alloc_new(ExifIfdVecAlloc *self)
 
 {
-  if ((param_1 != (cls_105b6a10 *)0x0) ||
-     (param_1 = (cls_105b6a10 *)heap_alloc((void *)4), param_1 != (cls_105b6a10 *)0x0)) {
-    ptr_vec_alloc_new((PtrVecAllocator *)param_1);
-    ((cls_105a5c3c *)param_1)->field_0x0 = (uintptr_t)((void *)0x105b6a10/*ROM*/);
+  if ((self != (ExifIfdVecAlloc *)0x0) ||
+     (self = (ExifIfdVecAlloc *)heap_alloc((void *)4), self != (ExifIfdVecAlloc *)0x0)) {
+    ptr_vec_alloc_new((PtrVecAllocator *)self);
+    self->vtable = 0x105b6a10/*ROM*/;
   }
-  return (cls_105a5c3c *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b6a10_delete @ 0x104a8aca
@@ -33,14 +33,14 @@ cls_105a5c3c * exif_ifd_vec_alloc_new(cls_105b6a10 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6a10 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_ifd_vec_alloc_delete(cls_105b6a10 *param_1,uint param_2)
+void exif_ifd_vec_alloc_delete(ExifIfdVecAlloc *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6a10 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b6a10/*ROM*/);
-    ptr_vec_alloc_delete((PtrVecAllocator *)param_1, 0);
+  if (self != (ExifIfdVecAlloc *)0x0) {
+    self->vtable = 0x105b6a10/*ROM*/;
+    ptr_vec_alloc_delete((PtrVecAllocator *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -50,7 +50,7 @@ void exif_ifd_vec_alloc_delete(cls_105b6a10 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_vec_alloc_alloc(uint32_t param_1,int param_2)
+void exif_ifd_vec_alloc_alloc(ExifIfdVecAlloc *self,int param_2)
 
 {
   void *pvVar1;
@@ -64,7 +64,7 @@ void exif_ifd_vec_alloc_alloc(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_ifd_vec_alloc_free(uint32_t param_1,void *param_2)
+void exif_ifd_vec_alloc_free(ExifIfdVecAlloc *self,void *param_2)
 
 {
   void *pvVar1;

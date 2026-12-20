@@ -25,7 +25,7 @@ uint32_t dispatch_virtual_event_handler(int param_1,int param_2,uint32_t param_3
   int iVar3;
   int iVar4;
   
-  iVar1 = (uint32_t)(exif_ifd_table_find_tag(param_3,0xc634));
+  iVar1 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(param_3),0xc634));
   uVar2 = 0;
   if (iVar1 != 0) {
     iVar4 = 0x48;

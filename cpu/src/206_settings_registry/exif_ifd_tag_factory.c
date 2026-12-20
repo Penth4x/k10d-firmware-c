@@ -8,15 +8,15 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_ifd_tag_factory_get_instance(void)
+ExifIfdTagFactory * exif_ifd_tag_factory_get_instance(void)
 
 {
   if (iRam80049074 == 0) {
     iRam80049074 = 1;
-    exif_ifd_tag_factory_new((cls_105b69b0 *)0x8004906c/*SDRAM*/);
+    exif_ifd_tag_factory_new((ExifIfdTagFactory *)0x8004906c/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800105d8/*SDRAM*/);
   }
-  return 0x8004906c/*SDRAM*/;
+  return (ExifIfdTagFactory *)0x8004906c/*SDRAM*/;
 }
 
 /* @k10d return_one_stub_104a7d2a @ 0x104a7d2a
@@ -44,7 +44,7 @@ uint32_t exif_ifd_tag_factory_is_ready(void)
  *   constructor/destructor bodies for different classes, suggesting this function manages
  *   object lifecycle or state transitions based on internal object state.
  * @end */
-void exif_ifd_tag_factory_create_tag_raw(cls_105b69b0 *param_1,uint32_t param_2,uint32_t param_3,int param_4,
+void exif_ifd_tag_factory_create_tag_raw(ExifIfdTagFactory *self,uint32_t param_2,uint32_t param_3,int param_4,
                  uint32_t param_5)
 
 {
@@ -53,11 +53,11 @@ void exif_ifd_tag_factory_create_tag_raw(cls_105b69b0 *param_1,uint32_t param_2,
   uint32_t auStack_1c[1];
   
   puVar2 = (uint32_t *)auStack_1c;
-  iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
+  iVar1 = (((vtbl_entry*)(self->base.vtable))[5].fn)
+                    ((int)self + (int)((vtbl_entry*)(self->base.vtable))[5].adj,param_2,param_3,param_4);
   if (iVar1 == 0) {
-    iVar1 = (((vtbl_entry*)(param_1->field_0x0))[6].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj,param_2
+    iVar1 = (((vtbl_entry*)(self->base.vtable))[6].fn)
+                      ((int)self + (int)((vtbl_entry*)(self->base.vtable))[6].adj,param_2
                       );
     if (iVar1 == 0) {
       *puVar2 = param_5;
@@ -79,27 +79,27 @@ void exif_ifd_tag_factory_create_tag_raw(cls_105b69b0 *param_1,uint32_t param_2,
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_ifd_tag_factory_create_tag(cls_105b69b0 *param_1,int param_2)
+uint32_t exif_ifd_tag_factory_create_tag(ExifIfdTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
   if (param_2 < 0x1000) {
-    uVar1 = exif_ifd_tag_factory_create_interop_tag((uint32_t)param_1,param_2);
+    uVar1 = exif_ifd_tag_factory_create_interop_tag(self,param_2);
   }
   else if ((param_2 < 0x8000) || (0x8fff < param_2)) {
     if ((param_2 < 0x9000) || (0x9fff < param_2)) {
       if ((0x9fff < param_2) && (param_2 < 0xb000)) {
-        uVar1 = exif_ifd_tag_factory_create_tag_axxx((uint32_t)param_1,param_2);
+        uVar1 = exif_ifd_tag_factory_create_tag_axxx(self,param_2);
       }
     }
     else {
-      uVar1 = exif_ifd_tag_factory_create_tag_9xxx((uint32_t)param_1,param_2);
+      uVar1 = exif_ifd_tag_factory_create_tag_9xxx(self,param_2);
     }
   }
   else {
-    uVar1 = exif_ifd_tag_factory_create_tag_8xxx((uint32_t)param_1,param_2);
+    uVar1 = exif_ifd_tag_factory_create_tag_8xxx(self,param_2);
   }
   return uVar1;
 }
@@ -111,7 +111,7 @@ uint32_t exif_ifd_tag_factory_create_tag(cls_105b69b0 *param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool exif_ifd_tag_factory_is_subifd_tag(uint32_t param_1,int param_2)
+bool exif_ifd_tag_factory_is_subifd_tag(ExifIfdTagFactory *self,int param_2)
 
 {
   return param_2 == 0xa005;
@@ -124,7 +124,7 @@ bool exif_ifd_tag_factory_is_subifd_tag(uint32_t param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool exif_ifd_tag_factory_is_makernote_tag(uint32_t param_1,int param_2)
+bool exif_ifd_tag_factory_is_makernote_tag(ExifIfdTagFactory *self,int param_2)
 
 {
   return param_2 == 0x927c;
@@ -137,7 +137,7 @@ bool exif_ifd_tag_factory_is_makernote_tag(uint32_t param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_ifd_tag_factory_get_subifd_id(uint32_t param_1,int param_2)
+uint32_t exif_ifd_tag_factory_get_subifd_id(ExifIfdTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -160,11 +160,11 @@ uint32_t exif_ifd_tag_factory_get_subifd_id(uint32_t param_1,int param_2)
  *   location at offset 4 of the object pointed to by param_1. It returns true if the
  *   message ID matches, false otherwise. No other side effects or callees are present.
  * @end */
-bool exif_ifd_tag_factory_set_subifd_factory(cls_105b69b0 *param_1,int param_2,void *param_3)
+bool exif_ifd_tag_factory_set_subifd_factory(ExifIfdTagFactory *self,int param_2,void *param_3)
 
 {
   if (param_2 == 0xa005) {
-    *(void **)((char *)param_1 + 4) = param_3;
+    self->interop_factory = param_3;
   }
   return param_2 == 0xa005;
 }
@@ -176,13 +176,13 @@ bool exif_ifd_tag_factory_set_subifd_factory(cls_105b69b0 *param_1,int param_2,v
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_ifd_tag_factory_get_subifd_factory(int param_1,int param_2)
+uint32_t exif_ifd_tag_factory_get_subifd_factory(ExifIfdTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;
   
   if (param_2 == 0xa005) {
-    uVar1 = *(uint32_t *)(param_1 + 4);
+    uVar1 = (uint32_t)(uintptr_t)self->interop_factory;
   }
   else {
     uVar1 = 0;
@@ -203,7 +203,7 @@ uint32_t exif_ifd_tag_factory_get_subifd_factory(int param_1,int param_2)
  *   (0, 2, 7, 4, 0). Otherwise, it returns 0. The return value is the 16-bit result from
  *   the callee, zero-extended.
  * @end */
-uint exif_ifd_tag_factory_create_interop_tag(uint32_t param_1,int param_2)
+uint exif_ifd_tag_factory_create_interop_tag(ExifIfdTagFactory *self,int param_2)
 
 {
   uint uVar1;
@@ -234,7 +234,7 @@ uint exif_ifd_tag_factory_create_interop_tag(uint32_t param_1,int param_2)
  *   meaning of the codes and the cls_105b6a30 class is not determinable from the pseudocode
  *   alone.
  * @end */
-uint exif_ifd_tag_factory_create_tag_8xxx(uint32_t param_1,int param_2)
+uint exif_ifd_tag_factory_create_tag_8xxx(ExifIfdTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;   /* holds construct_object_with_vtable\'s pointer */
@@ -299,7 +299,7 @@ LAB_104a7f0e:
 /* WARNING: Instruction at (ram,0x104a7f30) overlaps instruction at (ram,0x104a7f2e)
     */
 
-uint exif_ifd_tag_factory_create_tag_9xxx(uint32_t param_1,int param_2)
+uint exif_ifd_tag_factory_create_tag_9xxx(ExifIfdTagFactory *self,int param_2)
 
 {
   int iVar1;
@@ -452,7 +452,7 @@ code_r0x104a81d0:
 /* WARNING: Instruction at (ram,0x104a81f2) overlaps instruction at (ram,0x104a81f0)
     */
 
-uint exif_ifd_tag_factory_create_tag_axxx(uint32_t param_1,int param_2)
+uint exif_ifd_tag_factory_create_tag_axxx(ExifIfdTagFactory *self,int param_2)
 
 {
   int iVar1;
@@ -652,16 +652,16 @@ code_r0x104a8614:
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b69b0; returns param_1
  * @end */
-cls_105b6a50 * exif_ifd_tag_factory_new(cls_105b69b0 *param_1)
+ExifIfdTagFactory * exif_ifd_tag_factory_new(ExifIfdTagFactory *self)
 
 {
-  if ((param_1 != (cls_105b69b0 *)0x0) ||
-     (param_1 = (cls_105b69b0 *)heap_alloc((void *)8), param_1 != (cls_105b69b0 *)0x0)) {
-    exif_tag_factory_base_new(&param_1->base_105b6a50);
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b69b0/*ROM*/);
-    param_1->field_0x4 = (uintptr_t)((void *)0x0);
+  if ((self != (ExifIfdTagFactory *)0x0) ||
+     (self = (ExifIfdTagFactory *)heap_alloc((void *)8), self != (ExifIfdTagFactory *)0x0)) {
+    exif_tag_factory_base_new(&self->base);
+    self->base.vtable = 0x105b69b0/*ROM*/;
+    self->interop_factory = (void *)0x0;
   }
-  return (param_1 != (cls_105b69b0 *)0x0) ? &param_1->base_105b6a50 : (cls_105b6a50 *)0x0;
+  return self;
 }
 
 /* @k10d cls_105b69b0_delete @ 0x104a865c
@@ -673,14 +673,14 @@ cls_105b6a50 * exif_ifd_tag_factory_new(cls_105b69b0 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b69b0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_ifd_tag_factory_delete(cls_105b69b0 *param_1,uint param_2)
+void exif_ifd_tag_factory_delete(ExifIfdTagFactory *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b69b0 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b69b0/*ROM*/);
-    exif_tag_factory_base_delete(&param_1->base_105b6a50,0);
+  if (self != (ExifIfdTagFactory *)0x0) {
+    self->base.vtable = 0x105b69b0/*ROM*/;
+    exif_tag_factory_base_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

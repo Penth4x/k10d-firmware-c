@@ -12,12 +12,12 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b6a50; returns param_1
  * @end */
-void exif_tag_factory_base_new(cls_105b6a50 *obj)
+void exif_tag_factory_base_new(ExifTagFactoryBase *self)
 
 {
-  if ((obj != NULL) ||
-     (obj = (cls_105b6a50 *)heap_alloc((void *)4), obj != NULL)) {
-    obj->field_0x0 = (uint32_t)&DAT_105b6a50/*ROM*/;
+  if ((self != (ExifTagFactoryBase *)0x0) ||
+     (self = (ExifTagFactoryBase *)heap_alloc((void *)4), self != (ExifTagFactoryBase *)0x0)) {
+    self->vtable = (uint32_t)&DAT_105b6a50/*ROM*/;
   }
   return;
 }
@@ -36,11 +36,11 @@ void exif_tag_factory_base_new(cls_105b6a50 *obj)
  *   release the memory. This pattern is typical for C++ deleting destructors that manage
  *   their own heap allocation.
  * @end */
-void exif_tag_factory_base_delete(cls_105b6a50 *param_1, uint param_2)
+void exif_tag_factory_base_delete(ExifTagFactoryBase *self, uint param_2)
 
 {
-  if ((param_1 != (cls_105b6a50 *)0x0) && (param_1->field_0x0 = (uint32_t)&DAT_105b6a50/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (ExifTagFactoryBase *)0x0) && (self->vtable = (uint32_t)&DAT_105b6a50/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

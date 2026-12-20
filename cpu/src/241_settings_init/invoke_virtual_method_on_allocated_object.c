@@ -29,7 +29,7 @@ uint32_t invoke_virtual_method_on_allocated_object(uint32_t param_1,int param_2,
   cls_105b9aac cStack_1c;
   
   iVar3 = *(int *)(param_3 + 8);
-  iVar4 = (uint32_t)(exif_ifd_table_find_tag(iVar3,0x112));
+  iVar4 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(iVar3),0x112));
   uVar6 = 0;
   if (iVar4 != 0) {
     iVar2 = *(int *)(param_2 + 0x2c);
@@ -54,7 +54,7 @@ uint32_t invoke_virtual_method_on_allocated_object(uint32_t param_1,int param_2,
     cStack_1c.field_0x10 = *(uint32_t *)(param_3 + 0x14);
     iVar2 = *(int *)(iVar4 + 0x10);
     sVar1 = *(short *)(iVar2 + 0x18);
-    iVar3 = exif_ifd_table_get_tag_entry_offset(iVar3,0x112);
+    iVar3 = exif_ifd_table_get_tag_entry_offset((ExifIfdTable *)(uintptr_t)(iVar3),0x112);
     uVar6 = (((vtbl_entry*)(iVar2))[3].fn)(sVar1 + iVar4,&cStack_1c,iVar3);
     cls_105b9aac_delete(&cStack_1c,2);
   }

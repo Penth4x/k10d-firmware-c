@@ -30,12 +30,12 @@ uint32_t process_buffer_entry(int param_1,int param_2)
     write_to_dynamic_array(param_2,0,*(uint32_t *)(param_1 + 0xc));
     pvVar2 = (void *)read_array_element_by_index(param_2,0);
     *(uint32_t *)((int)pvVar2 + 0x28) = *(uint32_t *)(param_1 + 0xc);
-    exif_ifd_table_layout_offsets((int)pvVar2);
+    exif_ifd_table_layout_offsets((ExifIfdTable *)(uintptr_t)((int)pvVar2));
     if (*(int *)((int)pvVar2 + 0x20) == 1) {
       uVar1 = process_sequential_event_ids(param_1,pvVar2);
     }
     else {
-      iVar3 = exif_ifd_table_get_total_size(pvVar2);
+      iVar3 = exif_ifd_table_get_total_size((ExifIfdTable *)(uintptr_t)(pvVar2));
       *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + iVar3;
       uVar1 = 1;
     }

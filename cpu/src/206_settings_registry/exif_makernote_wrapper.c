@@ -13,18 +13,18 @@
  * summary:
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105b6aa0; returns param_1
  * @end */
-cls_105b6aa0 * exif_makernote_wrapper_new(cls_105b6aa0 *param_1,uint8_t param_2)
+ExifMakerNoteWrapper * exif_makernote_wrapper_new(ExifMakerNoteWrapper *self,uint8_t param_2)
 
 {
-  if ((param_1 != (cls_105b6aa0 *)0x0) ||
-     (param_1 = (cls_105b6aa0 *)heap_alloc((void *)0x10), param_1 != (cls_105b6aa0 *)0x0)) {
-    cls_105fa798_new((cls_105fa798 *)param_1);
-    param_1->field_0x0 = 0x105b6aa0/*ROM*/;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = param_2;
+  if ((self != (ExifMakerNoteWrapper *)0x0) ||
+     (self = (ExifMakerNoteWrapper *)heap_alloc((void *)0x10), self != (ExifMakerNoteWrapper *)0x0)) {
+    cls_105fa798_new((cls_105fa798 *)self);
+    self->vtable = 0x105b6aa0/*ROM*/;
+    self->ifd_table = (ExifIfdTable *)0x0;
+    self->base_offset = 0;
+    self->is_relative = param_2;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b6aa0_delete @ 0x104a9152
@@ -36,14 +36,14 @@ cls_105b6aa0 * exif_makernote_wrapper_new(cls_105b6aa0 *param_1,uint8_t param_2)
  * summary:
  *   VERIFIED: stores vtable 0x105b6aa0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_makernote_wrapper_delete(cls_105b6aa0 *param_1,uint param_2)
+void exif_makernote_wrapper_delete(ExifMakerNoteWrapper *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6aa0 *)0x0) {
-    param_1->field_0x0 = 0x105b6aa0/*ROM*/;
-    cls_105fa798_delete((uint32_t *)param_1, 0);
+  if (self != (ExifMakerNoteWrapper *)0x0) {
+    self->vtable = 0x105b6aa0/*ROM*/;
+    cls_105fa798_delete((uint32_t *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -61,19 +61,19 @@ void exif_makernote_wrapper_delete(cls_105b6aa0 *param_1,uint param_2)
  *   and returns that result as a uint. The function acts as a simple conditional wrapper
  *   around virtual_call_with_offset_adjust.
  * @end */
-uint exif_makernote_wrapper_write(cls_105b6aa0 *param_1,int *param_2,void *param_3)
+uint exif_makernote_wrapper_write(ExifMakerNoteWrapper *self,int *param_2,void *param_3)
 
 {
   int iVar1;
   bool bVar3;
   uint uVar2;
   
-  iVar1 = query_and_log_object_state((uint32_t)param_1,(int *)(uint32_t)param_2);
+  iVar1 = query_and_log_object_state((uint32_t)(uintptr_t)self,(int *)(uint32_t)param_2);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    bVar3 = virtual_call_with_offset_adjust(param_1,param_2,param_3);
+    bVar3 = virtual_call_with_offset_adjust((cls_105b6aa0 *)self,param_2,param_3);
     uVar2 = (uint)bVar3;
   }
   return uVar2;
@@ -93,18 +93,18 @@ uint exif_makernote_wrapper_write(cls_105b6aa0 *param_1,int *param_2,void *param
  *   with the pointer at offset 4 as an argument. The specific roles of the objects and
  *   helpers are not determinable from the pseudocode alone.
  * @end */
-void exif_makernote_wrapper_set_offset(cls_105b6aa0 *param_1,int param_2)
+void exif_makernote_wrapper_set_offset(ExifMakerNoteWrapper *self,int param_2)
 
 {
   int iVar1;
   
-  param_1->field_0x8 = param_2;
-  iVar1 = read_two_bytes_from_heap_offset((int)(param_1)/* B-3: stock r4 = param_1 */);
-  if (param_1->field_0xc != '\0') {
+  self->base_offset = (uint32_t)param_2;
+  iVar1 = read_two_bytes_from_heap_offset((int)(uintptr_t)self/* B-3: stock r4 = param_1 */);
+  if (self->is_relative != '\0') {
     param_2 = 0;
   }
-  *(int *)(param_1->field_0x4 + 0x28) = iVar1 + param_2;
-  exif_ifd_table_layout_offsets(param_1->field_0x4);
+  self->ifd_table->base_offset = (uint32_t)(iVar1 + param_2);
+  exif_ifd_table_layout_offsets(self->ifd_table);
   return;
 }
 
@@ -121,13 +121,13 @@ void exif_makernote_wrapper_set_offset(cls_105b6aa0 *param_1,int param_2)
  *   field at offset 4. No camera subsystem is identifiable from the pseudocode or the
  *   unnamed callees.
  * @end */
-int exif_makernote_wrapper_get_total_size(cls_105b6aa0 *param_1)
+int exif_makernote_wrapper_get_total_size(ExifMakerNoteWrapper *self)
 
 {
   int iVar1;
   int iVar2;
   
-  iVar1 = read_two_bytes_from_heap_offset((uint32_t)param_1);
-  iVar2 = exif_ifd_table_get_total_size((char*)(param_1) ->field_0x4);
+  iVar1 = read_two_bytes_from_heap_offset((uint32_t)(uintptr_t)self);
+  iVar2 = exif_ifd_table_get_total_size(self->ifd_table);
   return iVar1 + iVar2;
 }
