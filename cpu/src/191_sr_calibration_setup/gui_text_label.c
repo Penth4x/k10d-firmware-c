@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
 #include "gui_text_label.h"
 
 /* @k10d gui_text_label_new @ 0x1048ed3c

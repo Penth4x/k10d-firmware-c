@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 #include "cpucom_ae_info.h"
 
 void populate_exposure_params_and_log(int param_1)

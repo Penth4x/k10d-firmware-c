@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_settings_proxy.h"
 
 uint32_t compare_and_apply_two_fields(uint32_t param_1,char *param_2,uint16_t *param_3,uint16_t *param_4)
 

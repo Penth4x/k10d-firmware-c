@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 
 uint32_t initialize_object_state_104a387c(cls_105b6554 *param_1)
 

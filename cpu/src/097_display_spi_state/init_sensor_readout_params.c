@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 
 void init_sensor_readout_params(int param_1)
 

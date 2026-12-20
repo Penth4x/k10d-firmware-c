@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_block_base.h"
 
 cls_105ab830 * cls_105a015c_new(cls_105a015c *this)
 

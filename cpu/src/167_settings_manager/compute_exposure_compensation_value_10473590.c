@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_settings_proxy.h"
 
 int compute_exposure_compensation_value_10473590(int param_1,char *param_2)
 

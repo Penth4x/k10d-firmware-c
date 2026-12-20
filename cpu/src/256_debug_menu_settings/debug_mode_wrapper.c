@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 
 /* DEBUG_MODE query wrapper: singleton->array[3]->transform 0x10435ae4->reader; RETURN = reader's
    return. Gate behind all 8 debug gate sites. */

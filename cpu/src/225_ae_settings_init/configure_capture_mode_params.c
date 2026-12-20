@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
 #include "dcf_file_info.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
 
 uint32_t copy_word_from_helper(cls_10594c54 *param_1)
 

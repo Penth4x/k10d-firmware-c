@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 
 void toggle_flag_and_call_handler_10433f62(int param_1)
 

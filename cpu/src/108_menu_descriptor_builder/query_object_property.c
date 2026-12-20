@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
 
 uint32_t query_object_property(int param_1,int param_2,uint *param_3)
 

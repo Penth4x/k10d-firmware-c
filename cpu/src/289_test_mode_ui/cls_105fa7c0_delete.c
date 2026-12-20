@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_block_base.h"
 
 void cls_105fa7c0_delete(cls_105fa7c0 *param_1,uint param_2)
 

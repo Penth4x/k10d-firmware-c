@@ -1,0 +1,335 @@
+/* ---------------------------------------------------------------------------
+ * dcf_settings_proxy.c — DcfSettingsProxy (vtable 0x105ab808, 0x08 bytes, singleton 0x80048870: DCF adapter onto CameraSettingsStore), 17 functions (Unit 177)
+ * --------------------------------------------------------------------------- */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "dcf_settings_proxy.h"
+
+/* @k10d dcf_settings_proxy_get_instance @ 0x10483206
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * @end */
+uint32_t dcf_settings_proxy_get_instance(void)
+
+{
+  if (iRam80048878 == 0) {
+    iRam80048878 = 1;
+    dcf_settings_proxy_new((void *)0x80048870/*SDRAM*/);
+    prepend_to_singly_linked_list((void *)0x80010068/*SDRAM*/);
+  }
+  return 0x80048870/*SDRAM*/;
+}
+
+/* @k10d dcf_settings_proxy_init @ 0x10483238
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Writes the value from param_2 into the 4-byte field at offset 4 of the object pointed
+ *   to by param_1.
+ * summary:
+ *   This is virtual slot 2 of cls_105ab808. It performs a single 32-bit store from *param_2
+ *   to *(param_1 + 4) and returns 1. No other memory accesses or callees are present. The
+ *   specific meaning of the field at offset 4 is not determinable from this code alone.
+ * @end */
+uint32_t dcf_settings_proxy_init(void *param_1,uint32_t *param_2)
+
+{
+  *(uint32_t *)((int)param_1 + 4) = *param_2;
+  return 1;
+}
+
+/* @k10d dcf_settings_proxy_start @ 0x10483242
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 177_module_state_manager (address-natural: after dcf_settings_proxy_init 0x10483238)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t dcf_settings_proxy_start(void)
+
+{
+  return 1;
+}
+
+/* @k10d dcf_settings_proxy_stop @ 0x10483246
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 177_module_state_manager (address-natural: after dcf_settings_proxy_init 0x10483238)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t dcf_settings_proxy_stop(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d dcf_settings_proxy_set_file_num @ 0x10483248
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Passes the 4-byte value at offset 4 of the object pointed to by param_1 to
+ *   write_two_struct_fields.
+ * summary:
+ *   The function dereferences param_1, reads the 32-bit field at offset +4, and passes it
+ *   as the sole argument to write_two_struct_fields. It performs no other operations and
+ *   returns void. The role of the field and the callee is unknown.
+ * @end */
+void dcf_settings_proxy_set_file_num(int param_1, uint32_t param_x1)
+{
+  write_two_struct_fields(*(uint32_t *)(param_1 + 4), (uint32_t)param_x1);
+  return;
+}
+
+/* @k10d dcf_settings_proxy_get_file_num @ 0x1048325a
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Reads the 4-byte field at offset 4 of the object pointed to by param_1 and passes it to
+ *   read_field_at_offset_0x14, returning the result.
+ * summary:
+ *   A one-line wrapper that dereferences param_1, extracts the integer at offset +4, and
+ *   forwards it as the sole argument to read_field_at_offset_0x14. The return value of
+ *   read_field_at_offset_0x14 is returned directly to the caller. No other side effects or
+ *   globals are touched.
+ * @end */
+uint32_t dcf_settings_proxy_get_file_num(int param_1)
+
+{
+  uint32_t uVar1;
+  
+  uVar1 = read_field_at_offset_0x14(*(int *)(param_1 + 4));
+  return uVar1;
+}
+
+/* @k10d dcf_settings_proxy_is_folder_date_mode @ 0x1048326c
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * @end */
+bool dcf_settings_proxy_is_folder_date_mode(int param_1)
+
+{
+  int iVar1;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar1 = setting_get(*(int *)(param_1 + 4),0x3d);
+  return iVar1 == 0;
+}
+
+/* @k10d dcf_settings_proxy_is_file_num_mem_on @ 0x1048329c
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * @end */
+bool dcf_settings_proxy_is_file_num_mem_on(int param_1)
+
+{
+  int iVar1;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar1 = setting_get(*(int *)(param_1 + 4),0x9c);
+  return iVar1 == 1;
+}
+
+/* @k10d dcf_settings_proxy_is_color_srgb @ 0x104832cc
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * @end */
+bool dcf_settings_proxy_is_color_srgb(int param_1)
+
+{
+  int iVar1;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar1 = setting_get(*(int *)(param_1 + 4),0xa3);
+  return iVar1 != 2;
+}
+
+/* @k10d dcf_settings_proxy_get_slot_field_a @ 0x104832fc
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Refreshes the settings working copy, calls an unknown helper with param_2, and passes
+ *   the result to another helper.
+ * summary:
+ *   The function first calls settings_refresh_working_copy on the object at param_1+4 to
+ *   update the local settings state. It then calls dcf_settings_proxy_map_slot with the
+ *   original parameters and passes the result, along with the settings pointer, to
+ *   call_helper_with_offset_arg_10484d74. The final return value comes from
+ *   call_helper_with_offset_arg_10484d74. The specific camera subsystem is not identifiable
+ *   from the available callee names.
+ * @end */
+uint32_t dcf_settings_proxy_get_slot_field_a(int param_1,uint32_t param_2)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  int iVar3;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar3 = *(int *)(param_1 + 4);
+  iVar1 = dcf_settings_proxy_map_slot(param_1,param_2);
+  uVar2 = call_helper_with_offset_arg_10484d74(iVar3,iVar1);
+  return uVar2;
+}
+
+/* @k10d dcf_settings_proxy_get_slot_field_b @ 0x1048332c
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Refreshes the settings working copy, calls an unknown helper with param_2, and passes
+ *   the result to another helper.
+ * summary:
+ *   The function first calls settings_refresh_working_copy on the object at param_1+4 to
+ *   update the local settings state. It then calls dcf_settings_proxy_map_slot with the
+ *   original parameters and passes the result, along with the settings pointer, to
+ *   call_helper_with_offset_arg_10484d88. The final return value comes from
+ *   call_helper_with_offset_arg_10484d88. The specific camera subsystem is not identifiable
+ *   from the available callee names.
+ * @end */
+uint32_t dcf_settings_proxy_get_slot_field_b(int param_1,uint32_t param_2)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  int iVar3;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar3 = *(int *)(param_1 + 4);
+  iVar1 = dcf_settings_proxy_map_slot(param_1,param_2);
+  uVar2 = call_helper_with_offset_arg_10484d88(iVar3,iVar1);
+  return uVar2;
+}
+
+/* @k10d dcf_settings_proxy_get_slot_field_c @ 0x1048335c
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Refreshes the settings working copy, computes a derived value via
+ *   dcf_settings_proxy_map_slot, and passes both to call_helper_with_offset_arg_10484d9c.
+ * summary:
+ *   The function takes an object pointer (param_1) and an argument (param_2). It first
+ *   calls settings_refresh_working_copy on the pointer stored at param_1+4 to update the
+ *   local settings state. It then calls dcf_settings_proxy_map_slot with the original
+ *   parameters to obtain an intermediate value. Finally, it calls
+ *   call_helper_with_offset_arg_10484d9c with the settings pointer and the intermediate
+ *   value, returning the result. The specific camera subsystem is not identifiable from the
+ *   available callee names.
+ * @end */
+uint32_t dcf_settings_proxy_get_slot_field_c(int param_1,uint32_t param_2)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  int iVar3;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar3 = *(int *)(param_1 + 4);
+  iVar1 = dcf_settings_proxy_map_slot(param_1,param_2);
+  uVar2 = call_helper_with_offset_arg_10484d9c(iVar3,iVar1);
+  return uVar2;
+}
+
+/* @k10d dcf_settings_proxy_set_slot_value @ 0x1048338c
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Reads a field from an object, fetches a value from an unknown helper, and forwards both
+ *   to another function.
+ * summary:
+ *   The function loads a 32-bit value from offset 4 of the object pointed to by param_1. It
+ *   calls dcf_settings_proxy_map_slot to obtain a second value. It then calls
+ *   dispatch_two_callbacks with the loaded field, param_3, and the fetched value as
+ *   arguments. The specific roles of the callees and the object are unknown.
+ * @end */
+void dcf_settings_proxy_set_slot_value(int param_1,uint32_t param_2,uint16_t param_3)
+
+{
+  uint32_t uVar1;
+  uint32_t uVar2;
+  
+  uVar2 = *(uint32_t *)(param_1 + 4);
+  uVar1 = dcf_settings_proxy_map_slot((uint32_t)param_1, (uint32_t)param_2);
+  dispatch_two_callbacks(uVar2,param_3,uVar1);
+  return;
+}
+
+/* @k10d dcf_settings_proxy_get_slot_state @ 0x104833ae
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Refreshes the settings working copy and passes the result through two subsequent
+ *   processing steps.
+ * summary:
+ *   The function takes an object pointer and a second parameter. It first calls
+ *   settings_refresh_working_copy on the pointer stored at offset 4 of the object. It then
+ *   calls dcf_settings_proxy_map_slot with the original object and parameter, and finally
+ *   passes the result along with the pointer from offset 4 to call_virtual_slot_2_10484db0,
+ *   returning the final value. The specific roles of dcf_settings_proxy_map_slot and
+ *   call_virtual_slot_2_10484db0 are unknown, so the exact camera subsystem context is not
+ *   determinable.
+ * @end */
+uint32_t dcf_settings_proxy_get_slot_state(int param_1,uint32_t param_2)
+
+{
+  uint32_t uVar1;
+  int iVar2;
+  
+  settings_refresh_working_copy(*(void **)(param_1 + 4));
+  iVar2 = *(int *)(param_1 + 4);
+  uVar1 = call_virtual_slot_2_10484db0(iVar2,(int)dcf_settings_proxy_map_slot(param_1,param_2));
+  return uVar1;
+}
+
+/* @k10d dcf_settings_proxy_map_slot @ 0x104833de
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * @end */
+bool dcf_settings_proxy_map_slot(uint32_t param_1,int param_2)
+
+{
+  return param_2 == 0;
+}
+
+/* @k10d dcf_settings_proxy_new @ 0x104833e8
+ * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105ab808; returns param_1)
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105ab808 (vtable 0x105ab808, 0x8 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105ab808; returns param_1
+ * @end */
+uint32_t * dcf_settings_proxy_new(uint32_t *param_1)
+
+{
+  if ((param_1 != (uint32_t *)0x0) ||
+     (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
+    cls_1059e4e0_new(param_1);
+    *param_1 = 0x105ab808/*ROM*/;
+    param_1[1] = 0;
+  }
+  return param_1;
+}
+
+/* @k10d dcf_settings_proxy_delete @ 0x10483422
+ * name: verified (structural evidence: stores vtable 0x105ab808 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 177_module_state_manager (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105ab808 (vtable 0x105ab808): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105ab808 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+void dcf_settings_proxy_delete(cls_105ab808 *param_1, uint param_2)
+
+{
+  if (param_1 != (cls_105ab808 *)0x0) {
+    param_1->field_0x0 = 0x105ab808/*ROM*/;
+    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    if ((param_2 & 1) != 0) {
+      heap_free((void *)param_1);
+    }
+  }
+  return;
+}

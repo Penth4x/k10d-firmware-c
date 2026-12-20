@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
 
 uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
 

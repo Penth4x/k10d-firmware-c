@@ -13,6 +13,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 
 void call_helper_on_struct_field_10433fa6(uint32_t param_x0)
 

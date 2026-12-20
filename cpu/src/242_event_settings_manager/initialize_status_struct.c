@@ -15,6 +15,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t initialize_status_struct(int param_1, uint32_t param_x1)

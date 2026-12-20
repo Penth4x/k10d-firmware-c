@@ -81,4 +81,11 @@ uint32_t         svc_menu_host_dispatch_event(ServiceMenuHost *self, uint32_t ev
 void             svc_menu_host_setup_osd(ServiceMenuHost *self);
 void             svc_menu_host_clear_osd(ServiceMenuHost *self);
 
+uint32_t svc_menu_host_stub_false_b(void);
+uint32_t svc_menu_host_stub_noop_f(uint32_t param_1);
+uint32_t svc_menu_host_stub_noop_g(uint32_t param_1);
+uint32_t svc_menu_host_stub_noop_h(uint32_t param_1);
+uint32_t svc_menu_host_stub_noop_i(uint32_t param_1);
+uint32_t svc_menu_host_stub_noop_j(uint32_t param_1);
+
 #endif /* SERVICE_MENU_HOST_H */

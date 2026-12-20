@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_subsystem.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t initialize_object_from_globals(int param_1, uint32_t param_x1)

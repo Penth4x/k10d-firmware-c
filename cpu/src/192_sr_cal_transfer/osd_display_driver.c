@@ -4,6 +4,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
+#include "nv_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 #include "osd_blitter.h"
 #include "osd_display_driver.h"
 

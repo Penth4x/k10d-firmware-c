@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_mgr.h"
 #include "cpucom_status_ctx.h"
 
 uint32_t set_property_on_object(int param_1,int param_2,uint32_t param_3)

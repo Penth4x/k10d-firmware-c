@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_settings_proxy.h"
 
 void init_object_with_three_queries(int param_1)
 

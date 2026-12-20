@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
 
 void apply_setting_pair_to_target(int param_1,uint8_t param_2,int param_3)
 

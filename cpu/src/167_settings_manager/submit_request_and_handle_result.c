@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_settings_proxy.h"
 #include "fat_drive_desc.h"
 #include "fat_geom_req.h"
 

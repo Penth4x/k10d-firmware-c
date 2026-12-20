@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
+#include "nv_settings_subsystem.h"
 #include "media_root_mgr.h"
 #include "factory_test_host_mgr.h"
 #include "service_ctrl_mgr.h"

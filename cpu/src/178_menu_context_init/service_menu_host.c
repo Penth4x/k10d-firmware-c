@@ -550,3 +550,81 @@ void svc_menu_host_clear_osd(ServiceMenuHost *self)
   uint32_t fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx));
   osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx), fb_addr, 1);
 }
+
+/* @k10d svc_menu_host_stub_false_b @ 0x10485f2e
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
+ * unit: 177_module_state_manager (address-natural: after dbg_lcd_console_clear_line 0x10485f16)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t svc_menu_host_stub_false_b(void)
+
+{
+  return 0;
+}
+
+/* @k10d svc_menu_host_stub_noop_f @ 0x10485f32
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 177_module_state_manager (address-natural: after dbg_lcd_console_clear_line 0x10485f16)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t svc_menu_host_stub_noop_f(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d svc_menu_host_stub_noop_g @ 0x10485f34
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 177_module_state_manager (address-natural: after dbg_lcd_console_clear_line 0x10485f16)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t svc_menu_host_stub_noop_g(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d svc_menu_host_stub_noop_h @ 0x10485f36
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 177_module_state_manager (address-natural: after dbg_lcd_console_clear_line 0x10485f16)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t svc_menu_host_stub_noop_h(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d svc_menu_host_stub_noop_i @ 0x10485f38
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 177_module_state_manager (address-natural: after dbg_lcd_console_clear_line 0x10485f16)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t svc_menu_host_stub_noop_i(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d svc_menu_host_stub_noop_j @ 0x10485f3a
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 177_module_state_manager (address-natural: after dbg_lcd_console_clear_line 0x10485f16)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+uint32_t svc_menu_host_stub_noop_j(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}

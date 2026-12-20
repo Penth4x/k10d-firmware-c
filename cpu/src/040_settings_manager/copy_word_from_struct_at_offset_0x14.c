@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_mgr.h"
 
 uint32_t copy_word_from_struct_at_offset_0x14(uint32_t *param_1, uint32_t param_x1)
 
