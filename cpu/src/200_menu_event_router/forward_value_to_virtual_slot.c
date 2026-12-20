@@ -14,10 +14,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 void forward_value_to_virtual_slot(cls_105b5410 *param_1,int param_2)
 
 {
-  status_item_released((void *)(&param_1->field_0x4),*(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+  status_item_released((KeyRecord *)(uintptr_t)((void *)(&param_1->field_0x4)), *(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));
   return;
 }

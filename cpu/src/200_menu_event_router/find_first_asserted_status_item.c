@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -19,8 +20,7 @@ uint32_t find_first_asserted_status_item(cls_105b5410 *param_1)
     iVar3 = 0;
     iVar2 = 0;
     do {
-      iVar1 = status_item_asserted(&param_1->sub_105a8a1c,
-                           *(int *)(*(int *)(iVar2 + 0x105b5400/*ROM*/) * 4 + 0x105b52c4/*ROM*/));
+      iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), *(int *)(*(int *)(iVar2 + 0x105b5400/*ROM*/) * 4 + 0x105b52c4/*ROM*/));
       if (iVar1 != 0) {
         _DAT_8001053c/*SDRAM*/ = *(uint32_t *)(iVar3 * 4 + 0x105b5400/*ROM*/);
         return _DAT_8001053c/*SDRAM*/;

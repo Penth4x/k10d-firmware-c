@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 #include "cpucom_button_status.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_body_status.h"
@@ -52,7 +53,7 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
     self->refs[1] = NULL;
     self->refs[2] = NULL;
     self->active_flag = 1;
-    key_record_new((cls_105a8a1c *)self->key_record);
+    key_record_new((KeyRecord *)(uintptr_t)((cls_105a8a1c *)self->key_record));
     self->cpucom_ctx = NULL;
     get_lens_fw_update_status((char *)self->sub_bc, 2, 0x10, (vec_ctor_fn)cpucom_button_status_new);
     get_lens_fw_update_status((char *)self->sub_dc, 2, 0x1c, (vec_ctor_fn)cpucom_body_status_new);
@@ -100,7 +101,7 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     *uptr1 = 0;
     uptr1[1] = 0;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_bc, 0x2, 0x10, (void *)cpucom_button_status_delete, 0);
-    key_record_delete((cls_105a8a1c *)self->key_record, 2);
+    key_record_delete((KeyRecord *)(uintptr_t)((cls_105a8a1c *)self->key_record), 2);
     cls_105a2c1c_delete((cls_105a2c1c *)self->task_obj, 0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);
@@ -301,7 +302,7 @@ void screen_mgr_render(ScreenManager *self)
   byte resolved_mask;
   byte item_32_mask;
   uint8_t seg_code;
-  int *loc_ptr;
+  const StatusItemDesc *loc_ptr;
   int *frame_slot;
   /* stock frame offsets 0x74..0x8: preserved exact layout (frame_struct.py) */
   struct {
@@ -355,19 +356,19 @@ void screen_mgr_render(ScreenManager *self)
   }
 
   resolved_mask = resolve_status_segment_mask(self, self->seg_prev[iRam105a6934]);
-  loc_ptr = (int *)status_item_location(0x2b);
-  item_idx = *loc_ptr;
+  loc_ptr = status_item_location(0x2b);
+  item_idx = loc_ptr->byte_offset;
   if (gpio_input_item_2b(self) == 0) {
     gpio_mask = 0xff;
   }
   else {
-    gpio_mask = (byte)(*(byte *)(status_item_location(0x2b) + 4) ^ 0xff);
+    gpio_mask = (byte)(status_item_location(0x2b)->bit_mask ^ 0xff);
   }
   if (gpio_input_item_2c(self) != 0) {
-    gpio_mask = (byte)((*(byte *)(status_item_location(0x2c) + 4) ^ 0xff) & gpio_mask);
+    gpio_mask = (byte)((status_item_location(0x2c)->bit_mask ^ 0xff) & gpio_mask);
   }
   if (gpio_input_item_2d(self) != 0) {
-    gpio_mask = (byte)((*(byte *)(status_item_location(0x2d) + 4) ^ 0xff) & gpio_mask);
+    gpio_mask = (byte)((status_item_location(0x2d)->bit_mask ^ 0xff) & gpio_mask);
   }
 
   self->seg_cur[item_idx] = (uint8_t)((gpio_mask ^ 0xff) & self->seg_prev[item_idx]);
@@ -375,10 +376,10 @@ void screen_mgr_render(ScreenManager *self)
   self->seg_blink_b[item_idx] = self->seg_prev[item_idx] ^ gpio_mask;
   self->seg_prev[item_idx] = gpio_mask;
 
-  loc_ptr = (int *)status_item_location(0x2e);
-  item_idx_2e = *loc_ptr;
-  loc_ptr = (int *)status_item_location(0x2f);
-  item_idx_2f = *loc_ptr;
+  loc_ptr = status_item_location(0x2e);
+  item_idx_2e = loc_ptr->byte_offset;
+  loc_ptr = status_item_location(0x2f);
+  item_idx_2f = loc_ptr->byte_offset;
   if (self->seg_prev[item_idx_2e] == resolved_mask) {
     self->seg_blink_b[item_idx_2e] = 0;
     self->seg_blink_b[item_idx_2f] = 0;
@@ -403,23 +404,23 @@ void screen_mgr_render(ScreenManager *self)
   frame_.bStack_b = screen_subobj_read_byte(self->sub_114 + 0x4c, 1);
   frame_.auStack_a[1] = screen_subobj_read_byte(self->sub_114 + 0x4c, 5);
 
-  loc_ptr = (int *)status_item_location(0x30);
-  item_idx = *loc_ptr;
+  loc_ptr = status_item_location(0x30);
+  item_idx = loc_ptr->byte_offset;
   self->seg_prev[item_idx] = frame_.bStack_e;
   self->seg_cur[item_idx] = 0;
   self->seg_blink_a[item_idx] = 0;
   self->seg_blink_b[item_idx] = frame_.bStack_e ^ frame_.bStack_d;
 
-  loc_ptr = (int *)status_item_location(0x31);
-  item_idx = *loc_ptr;
+  loc_ptr = status_item_location(0x31);
+  item_idx = loc_ptr->byte_offset;
   self->seg_prev[item_idx] = frame_.bStack_c;
   self->seg_cur[item_idx] = 0;
   self->seg_blink_a[item_idx] = 0;
   self->seg_blink_b[item_idx] = frame_.bStack_c ^ frame_.bStack_b;
 
-  loc_ptr = (int *)status_item_location(0x32);
-  item_idx = *loc_ptr;
-  item_32_mask = *(byte *)(status_item_location(0x32) + 4);
+  loc_ptr = status_item_location(0x32);
+  item_idx = loc_ptr->byte_offset;
+  item_32_mask = status_item_location(0x32)->bit_mask;
   self->seg_prev[item_idx] = frame_.auStack_a[0];
   self->seg_cur[item_idx] = (uint8_t)((frame_.auStack_a[0] ^ item_32_mask) & frame_.auStack_a[1]);
   self->seg_blink_a[item_idx] = (uint8_t)((item_32_mask ^ frame_.auStack_a[1]) & frame_.auStack_a[0]);
@@ -450,13 +451,13 @@ byte resolve_status_segment_mask(ScreenManager *self, byte seg_mask)
 {
   byte mask = bRam105a6938;
   uint32_t valid;
-  int *loc_ptr;
+  const StatusItemDesc *loc_ptr;
 
   seg_mask = seg_mask & mask;
   valid = check_even_value_in_set(self, (uint32_t)seg_mask);
   if (valid == 0) {
-    loc_ptr = (int *)status_item_location(0x2e);
-    seg_mask = self->seg_prev[*loc_ptr] & mask;
+    loc_ptr = status_item_location(0x2e);
+    seg_mask = self->seg_prev[loc_ptr->byte_offset] & mask;
     valid = check_even_value_in_set(self, seg_mask);
     if (valid == 0) {
       seg_mask = 8;
@@ -520,7 +521,7 @@ void screen_mgr_store_key_record_locked(ScreenManager *self,
 
   call_kernel_with_short_id((uint32_t *)self->lock_sem);
   *uptr1 = seg_blink_b;
-  key_record_store((int)(uintptr_t)self->key_record, (int)seg_prev, (int)seg_cur, (int)seg_blink_a, (int)(*uptr1));
+  key_record_store((KeyRecord *)(uintptr_t)((int)(uintptr_t)self->key_record), (const uint8_t *)(uintptr_t)((int)seg_prev), (const uint8_t *)(uintptr_t)((int)seg_cur), (const uint8_t *)(uintptr_t)((int)seg_blink_a), (const uint8_t *)(uintptr_t)((int)(*uptr1)));
   check_kernel_call_success_10459d88((uint32_t *)self->lock_sem);
 }
 

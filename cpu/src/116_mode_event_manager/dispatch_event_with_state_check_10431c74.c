@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
 
@@ -26,7 +27,7 @@ uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
   iVar1 = get_field_at_offset_four_1042ff1c(*(uint32_t *)(param_1 + 0x38),0);
   iVar2 = select_value_by_two_indices(*(uint32_t *)(param_1 + 0x30),2);
   if (iVar1 == iVar2) {
-    key_record_new(acStack_48);
+    key_record_new((KeyRecord *)(uintptr_t)(acStack_48));
     copy_struct_under_semaphore(param_1,acStack_48);
     iVar1 = process_settings_event(*(uint32_t *)(param_1 + 0x30), (int *)acStack_48);
     if (iVar1 == 0) {
@@ -41,7 +42,7 @@ uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
     else {
       init_and_set_value_10434d94(*(uint32_t *)(param_1 + 0x30),param_2,5);
     }
-    key_record_delete(acStack_48,2);
+    key_record_delete((KeyRecord *)(uintptr_t)(acStack_48), 2);
   }
   else {
     iVar1 = read_field_at_offset_0x6c(*(uint32_t *)(param_1 + 0x38));

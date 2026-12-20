@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 void evaluate_status_and_dispatch_result(void *param_1)
 
@@ -30,10 +31,10 @@ void evaluate_status_and_dispatch_result(void *param_1)
   uint32_t uVar7;
   cls_105a8a1c acStack_48 [16];
   
-  key_record_new(acStack_48);
+  key_record_new((KeyRecord *)(uintptr_t)(acStack_48));
   copy_struct_under_semaphore((int)param_1,acStack_48);
   uVar7 = *(uint32_t *)((int)param_1 + 0x30);
-  uVar1 = status_item_asserted(acStack_48,5);
+  uVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(acStack_48), 5);
   set_two_flags_on_object_10435344(uVar7,uVar1,0);
   cVar6 = read_byte_at_offset_0x40(param_1);
   if (cVar6 != '\0') goto LAB_10432f66;
@@ -92,6 +93,6 @@ LAB_10432f62:
   store_value_at_offset_0x3c(param_1,uVar1);
 LAB_10432f66:
   store_byte_at_offset_0x40(param_1,0);
-  key_record_delete(acStack_48,2);
+  key_record_delete((KeyRecord *)(uintptr_t)(acStack_48), 2);
   return;
 }

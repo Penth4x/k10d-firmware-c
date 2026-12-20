@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 
@@ -40,7 +41,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
     heap_ptr = 0;
   }
   else {
-    key_record_new((cls_105a8a1c *)heap_ptr);
+    key_record_new((KeyRecord *)(uintptr_t)((cls_105a8a1c *)heap_ptr));
   }
   *(int *)((int)obj + 0x98) = heap_ptr;
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x90), 1, 1);

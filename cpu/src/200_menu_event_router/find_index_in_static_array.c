@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 /* WARNING: Instruction at (ram,0x10496f76) overlaps instruction at (ram,0x10496f74)
     */
@@ -68,14 +69,14 @@ int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
     break;
   case 0x25:
   case 0x26:
-    iVar3 = extract_status_bitfield(&param_1->sub_105a8a1c,0x29);
+    iVar3 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x29);
     if (iVar3 < 0) {
       iVar3 = -iVar3;
     }
     break;
   case 0x27:
   case 0x28:
-    iVar3 = extract_status_bitfield(&param_1->sub_105a8a1c,0x2a);
+    iVar3 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2a);
     if (iVar3 < 0) {
       iVar3 = -iVar3;
     }

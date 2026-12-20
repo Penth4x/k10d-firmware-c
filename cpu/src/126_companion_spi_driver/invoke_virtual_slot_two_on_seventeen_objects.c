@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fw_update_mgr.h"
 #include "cpucom_mgr.h"
 #include "cpucom_channel_mgr.h"
 #include "osd_blitter.h"

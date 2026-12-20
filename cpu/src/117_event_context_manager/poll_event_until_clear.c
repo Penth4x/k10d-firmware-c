@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 uint32_t poll_event_until_clear(void *param_1,int param_2)
 
@@ -23,7 +24,7 @@ uint32_t poll_event_until_clear(void *param_1,int param_2)
     bVar1 = false;
     do {
       if (!bVar1) {
-        key_record_new(acStack_48);
+        key_record_new((KeyRecord *)(uintptr_t)(acStack_48));
         copy_struct_under_semaphore((int)param_1,acStack_48);
         iVar2 = check_object_state_and_invoke_slot(*(uint32_t *)((int)param_1 + 0x30), (int *)acStack_48);
         if (iVar2 != 0) {
@@ -31,7 +32,7 @@ uint32_t poll_event_until_clear(void *param_1,int param_2)
           invoke_virtual_method_with_id((uint32_t)(param_1));
           mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x3);
         }
-        key_record_delete(acStack_48,2);
+        key_record_delete((KeyRecord *)(uintptr_t)(acStack_48), 2);
         if (((!bVar1) && (param_2 != 0)) && (*(char *)((int)param_1 + 0x9d) != '\0')) {
           uStack_4c = 0;
           break;

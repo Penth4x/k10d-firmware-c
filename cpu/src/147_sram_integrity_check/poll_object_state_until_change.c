@@ -45,11 +45,11 @@ int poll_object_state_until_change(void *param_1,int param_2)
     iVar2 = (int)param_1 + 0x210;
     iVar1 = cpucom_ring_test_cancel_key((CpucomRing *)(uintptr_t)iVar2);
     if (iVar1 != 0) break;
-    iVar1 = cpucom_ring_test_ok_edge(iVar2);
+    iVar1 = cpucom_ring_test_ok_edge((CpucomRing *)(uintptr_t)iVar2);
     if (iVar1 != 0) goto LAB_1046884e;
-    iVar1 = cpucom_ring_test_up_edge(iVar2);
+    iVar1 = cpucom_ring_test_up_edge((CpucomRing *)(uintptr_t)iVar2);
     if (iVar1 == 0) {
-      iVar2 = cpucom_ring_test_down_edge(iVar2);
+      iVar2 = cpucom_ring_test_down_edge((CpucomRing *)(uintptr_t)iVar2);
       iVar1 = iVar3;
       if (iVar2 != 0) {
         iVar1 = 1;

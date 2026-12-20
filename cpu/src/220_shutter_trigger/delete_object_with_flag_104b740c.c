@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 void delete_object_with_flag_104b740c(uint32_t *param_1,uint param_2)
 
 {
   if ((param_1 != (uint32_t *)0x0) &&
-     (key_record_delete((cls_105a8a1c *)param_1,2), (param_2 & 1) != 0)) {
+     (key_record_delete((KeyRecord *)(uintptr_t)((cls_105a8a1c *)param_1), 2), (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
   }
   return;

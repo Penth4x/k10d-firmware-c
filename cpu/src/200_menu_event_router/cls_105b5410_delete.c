@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 void cls_105b5410_delete(cls_105b5410 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b5410 *)0x0) {
     param_1->field_0x0 = (uintptr_t)((void *)0x105b5410/*ROM*/);
-    key_record_delete((cls_105a8a1c *)&param_1->field_0x4, 2);
+    key_record_delete((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&param_1->field_0x4), 2);
     cls_105f9ac8_delete((cls_105f9ac8 *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_record.h"
 
 /* WARNING: Instruction at (ram,0x10430960) overlaps instruction at (ram,0x1043095e)
     */
@@ -79,23 +80,23 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         bVar9 = false;
       }
       if (*(char *)((int)param_1 + 0x41) == '\0') {
-        key_record_new((void*)(frame_.auStack_130));
+        key_record_new((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)));
         copy_struct_under_semaphore((int)param_1,frame_.auStack_130);
         if (((iVar4 == 4) && (iVar5 == 0)) && (*(int *)((int)param_1 + 0xa0) != 0)) {
           iVar4 = *(int *)((int)param_1 + 0x30);
-          uVar6 = extract_status_bitfield((void*)(frame_.auStack_130),0x2e);
+          uVar6 = extract_status_bitfield((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)), 0x2e);
           apply_settings_and_dispatch(iVar4,uVar6 & 0xff,iVar11);
           bVar9 = true;
         }
         else {
           uVar7 = *(uint32_t *)((int)param_1 + 0x30);
-          uVar6 = extract_status_bitfield((void*)(frame_.auStack_130),0x2e);
+          uVar6 = extract_status_bitfield((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)), 0x2e);
           apply_settings_change(uVar7,uVar6 & 0xff,iVar11);
         }
         if (bVar9) {
           set_flag_at_offset_0x7c_1043209a(param_1,1);
         }
-        key_record_delete((void*)(frame_.auStack_130),2);
+        key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)), 2);
       }
       if ((iVar3 == 4) && ((iVar2 == 3 || (iVar2 == 0)))) {
         dispatch_event_with_timeout_10435380(*(uint32_t *)((int)param_1 + 0x30),0,0);
@@ -104,14 +105,14 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       uVar7 = FUN_1042fe0a((int)(uVar10));
       uVar6 = get_field_at_offset_eight(uVar10,uVar7);
       if (((uVar6 & 1) != 0) && (iVar3 = dispatch_power_off_steps(param_1,uVar6), iVar3 != 0)) {
-        key_record_new((void*)(frame_.auStack_f0));
+        key_record_new((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)));
         copy_struct_under_semaphore((int)param_1,frame_.auStack_f0);
         iVar3 = *(int *)((int)param_1 + 0x30);
-        uVar6 = extract_status_bitfield((void*)(frame_.auStack_f0),0x2e);
+        uVar6 = extract_status_bitfield((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)), 0x2e);
         apply_settings_and_dispatch(iVar3,uVar6 & 0xff,0);
         set_flag_at_offset_0x7c_1043209a(param_1,1);
         bVar9 = true;
-        key_record_delete((void*)(frame_.auStack_f0),2);
+        key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)), 2);
       }
       copy_sr_debug_flags_to_struct(*(void **)((int)param_1 + 0x30));
       evaluate_status_and_dispatch_result(param_1);
@@ -201,10 +202,10 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
           piVar8 != (int *)0x0)) &&
          (iVar2 = (((vtbl_entry*)(*piVar8))[5].fn)((int)((vtbl_entry*)(*piVar8))[5].adj + (int)piVar8),
          iVar2 != 0)) {
-        key_record_new((void*)(frame_.auStack_48));
+        key_record_new((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_48)));
         copy_struct_under_semaphore((int)param_1,frame_.auStack_48);
         (((vtbl_entry*)(*piVar8))[6].fn)((int)((vtbl_entry*)(*piVar8))[6].adj + (int)piVar8,frame_.auStack_48);
-        key_record_delete((void*)(frame_.auStack_48),2);
+        key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_48)), 2);
       }
       set_flg_obj((uint32_t *)((int)param_1 + 0x7c), 0x8);
       cls_1059f170_destructor(frame_.auStack_68,2);
