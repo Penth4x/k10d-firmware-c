@@ -13,7 +13,7 @@ void ensure_subobject_initialized(int param_1)
   uint32_t uVar1;
   
   if (*(int *)(param_1 + 8) == 0) {
-    uVar1 = exif_write_subsystem_ensure_ready((int *)exif_write_subsystem_get_instance());
+    uVar1 = (uint32_t)(uintptr_t)exif_write_subsystem_ensure_ready(exif_write_subsystem_get_instance());
     *(uint32_t *)(param_1 + 8) = uVar1;
   }
   return;

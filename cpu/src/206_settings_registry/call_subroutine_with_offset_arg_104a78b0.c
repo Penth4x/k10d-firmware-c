@@ -19,6 +19,6 @@ void call_subroutine_with_offset_arg_104a78b0(cls_105b6938 *param_1,uint32_t par
 
 {
   ensure_subobject_initialized((uint32_t)param_1);
-  exif_write_task_post_capture(param_1->field_0x8,param_2,param_3);
+  exif_write_task_post_capture((ExifWriteTask *)(uintptr_t)param_1->field_0x8, param_2, param_3);
   return;
 }

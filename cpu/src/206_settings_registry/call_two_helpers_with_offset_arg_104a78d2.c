@@ -19,6 +19,6 @@ void call_two_helpers_with_offset_arg_104a78d2(cls_105b6938 *param_1,uint32_t pa
 
 {
   ensure_subobject_initialized((int)(param_1)/* B-3: stock r4 = param_1 */);
-  exif_write_task_get_hdr_size(param_1->field_0x8,param_2);
+  exif_write_task_get_hdr_size((ExifWriteTask *)(uintptr_t)param_1->field_0x8, (int)param_2);
   return;
 }

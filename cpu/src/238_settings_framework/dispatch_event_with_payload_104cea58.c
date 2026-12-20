@@ -47,7 +47,7 @@ uint32_t dispatch_event_with_payload_104cea58(int param_1)
     _cfg_24.uStack_10 = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0x1c);
     _cfg_24.uStack_c = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0x20);
     _cfg_24.uStack_1c = *(uint32_t *)(param_1 + 0x4c);
-    exif_write_task_post_reencode(*(int *)(param_1 + 0x30),param_1 + 4,&_cfg_24.uStack_24);
+    exif_write_task_post_reencode((ExifWriteTask *)(uintptr_t)(*(int *)(param_1 + 0x30)),param_1 + 4,&_cfg_24.uStack_24);
     uVar2 = query_flag_with_timeout(param_1,8);
     free_if_heap_flag_set_104df672(&_cfg_24.uStack_24,2);
   }

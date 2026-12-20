@@ -18,15 +18,15 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_write_subsystem_get_instance(void)
+ExifWriteSubsystem *exif_write_subsystem_get_instance(void)
 
 {
   if (iRam8004905c == 0) {
     iRam8004905c = 1;
-    exif_write_subsystem_new((cls_105b6424 *)0x80049020/*SDRAM*/);
+    exif_write_subsystem_new((ExifWriteSubsystem *)0x80049020/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800105b0/*SDRAM*/);
   }
-  return 0x80049020/*SDRAM*/;
+  return (ExifWriteSubsystem *)0x80049020/*SDRAM*/;
 }
 
 /* @k10d exif_write_subsystem_init @ 0x104a3010
@@ -44,7 +44,7 @@ uint32_t exif_write_subsystem_get_instance(void)
  *   initialization routine that sets up a large memory buffer and configures associated
  *   state.
  * @end */
-void exif_write_subsystem_init(cls_105b6424 *param_1)
+void exif_write_subsystem_init(ExifWriteSubsystem *self)
 
 {
   void *pvVar1;
@@ -52,12 +52,12 @@ void exif_write_subsystem_init(cls_105b6424 *param_1)
   
   pvVar1 = (void *)get_system_heap();
   puVar2 = (void *)mempool_get_block(pvVar1,(void *)0x30000,2);
-  param_1->field_0x38 = (uintptr_t)(puVar2);
-  exif_write_subsystem_init_jpegs((int)(param_1));
-  exif_write_subsystem_init_pef((int)(param_1));
-  exif_write_subsystem_init_dng((int)(param_1));
-  exif_write_subsystem_init_raw_packer((int)(param_1));
-  exif_write_subsystem_init_task((int)(param_1));
+  self->work_buf = puVar2;
+  exif_write_subsystem_init_jpegs(self);
+  exif_write_subsystem_init_pef(self);
+  exif_write_subsystem_init_dng(self);
+  exif_write_subsystem_init_raw_packer(self);
+  exif_write_subsystem_init_task(self);
   return;
 }
 
@@ -65,24 +65,24 @@ void exif_write_subsystem_init(cls_105b6424 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_write_subsystem_start(cls_105b6424 *param_1)
+void exif_write_subsystem_start(ExifWriteSubsystem *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1->field_0x8 + 0x1c);
-  (((vtbl_entry*)(iVar1))[3].fn)(param_1->field_0x8 + ((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = *(int *)(param_1->field_0xc + 0x1c);
-  (((vtbl_entry*)(iVar1))[3].fn)(param_1->field_0xc + ((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = *(int *)(param_1->field_0x10 + 0x1c);
-  (((vtbl_entry*)(iVar1))[3].fn)(param_1->field_0x10 + ((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = *(int *)(param_1->field_0x14 + 0x1c);
-  (((vtbl_entry*)(iVar1))[3].fn)(param_1->field_0x14 + ((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = *(int *)(param_1->field_0x18 + 0x1c);
-  (((vtbl_entry*)(iVar1))[3].fn)(param_1->field_0x18 + ((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = *(int *)param_1->field_0x4;
+  iVar1 = *(int *)((char *)self->srgb_packer + 0x1c);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->srgb_packer + ((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = *(int *)((char *)self->adobergb_packer + 0x1c);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->adobergb_packer + ((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = *(int *)((char *)self->pef_packer + 0x1c);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->pef_packer + ((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = *(int *)((char *)self->dng_packer + 0x1c);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->dng_packer + ((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = *(int *)((char *)self->raw_packer + 0x1c);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->raw_packer + ((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = (int)self->task->vtable;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[3].adj),0);
+            ((void *)((int)(int)(uintptr_t)self->task + (int)((vtbl_entry*)(iVar1))[3].adj),0);
   return;
 }
 
@@ -90,7 +90,7 @@ void exif_write_subsystem_start(cls_105b6424 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_write_subsystem_stop(cls_105b6424 *param_1)
+void exif_write_subsystem_stop(ExifWriteSubsystem *self)
 
 {
   int *piVar1;
@@ -98,86 +98,86 @@ void exif_write_subsystem_stop(cls_105b6424 *param_1)
   void *pvVar3;
   int iVar4;
   
-  iVar4 = *(int *)(param_1->field_0x24 + 8);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x24 + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x20 + 8);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x20 + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0xc + 0x1c);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0xc + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x1c + 8);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x1c + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x8 + 0x1c);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x8 + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x28 + 8);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x28 + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x10 + 0x1c);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x10 + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x2c + 8);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x2c + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)(param_1->field_0x14 + 0x1c);
-  (((vtbl_entry*)(iVar4))[4].fn)(param_1->field_0x14 + ((vtbl_entry*)(iVar4))[4].adj);
-  iVar4 = *(int *)param_1->field_0x4;
+  iVar4 = *(int *)((int)(uintptr_t)self->reencode_builder + 8);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->reencode_builder + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->adobergb_builder + 8);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->adobergb_builder + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->adobergb_packer + 0x1c);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->adobergb_packer + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->srgb_builder + 8);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->srgb_builder + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->srgb_packer + 0x1c);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->srgb_packer + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->pef_builder + 8);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->pef_builder + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->pef_packer + 0x1c);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->pef_packer + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->dng_builder + 8);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->dng_builder + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)((int)(uintptr_t)self->dng_packer + 0x1c);
+  (((vtbl_entry*)(iVar4))[4].fn)((int)(uintptr_t)self->dng_packer + ((vtbl_entry*)(iVar4))[4].adj);
+  iVar4 = *(int *)(int)(uintptr_t)self->task;
   (((vtbl_entry*)(iVar4))[4].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar4))[4].adj));
-  piVar1 = (int *)param_1->field_0x30;
+            ((void *)((int)(int)(uintptr_t)self->task + (int)((vtbl_entry*)(iVar4))[4].adj));
+  piVar1 = (int *)(int)(uintptr_t)self->srgb_printim;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  piVar1 = (int *)param_1->field_0x34;
+  piVar1 = (int *)(int)(uintptr_t)self->adobergb_printim;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x24));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->reencode_builder));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 8)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 8) + 8),3);
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x20));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->adobergb_builder));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 8)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 8) + 8),3);
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->adobergb_packer));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x1c)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x1c) + 8),3)
     ;
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x1c));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->srgb_builder));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 8)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 8) + 8),3);
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x8));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->srgb_packer));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x1c)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x1c) + 8),3)
     ;
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x28));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->pef_builder));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 8)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 8) + 8),3);
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x10));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->pef_packer));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x1c)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x1c) + 8),3)
     ;
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x2c));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->dng_builder));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 8)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 8) + 8),3);
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x14));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->dng_packer));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x1c)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x1c) + 8),3)
     ;
   }
-  puVar2 = (void *)((uintptr_t)(param_1->field_0x18));
+  puVar2 = (void *)((uintptr_t)((int)(uintptr_t)self->raw_packer));
   if (puVar2 != 0) {
     (((vtbl_entry*)(*(int *)((char*)puVar2 + 0x1c)))[1].fn)((char*)puVar2 + *(short *)(*(int *)((char*)puVar2 + 0x1c) + 8),3)
     ;
   }
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)(int)(uintptr_t)self->task;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
   pvVar3 = (void *)get_system_heap();
-  mempool_release_block((void *)(pvVar3),(void *)(param_1->field_0x38));
+  mempool_release_block((void *)(pvVar3),(void *)((int)(uintptr_t)self->work_buf));
   return;
 }
 
@@ -192,10 +192,10 @@ void exif_write_subsystem_stop(cls_105b6424 *param_1)
  *   it, and passes the resulting address as the sole argument to kernel_diag_taskstack. The
  *   function acts as a thin wrapper that forwards a derived pointer to a callee.
  * @end */
-void exif_write_subsystem_diag_stack(cls_105b6424 *param_1)
+void exif_write_subsystem_diag_stack(ExifWriteSubsystem *self)
 
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));
+  kernel_diag_taskstack(&self->task->base_105a2b50.base_105a2c1c);
   return;
 }
 
@@ -203,21 +203,21 @@ void exif_write_subsystem_diag_stack(cls_105b6424 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-int exif_write_subsystem_ensure_ready(int *param_1)
+ExifWriteTask *exif_write_subsystem_ensure_ready(ExifWriteSubsystem *self)
 
 {
   int iVar1;
   
-  if (param_1[1] == 0) {
-    iVar1 = (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1,0);
+  if (self->task == (ExifWriteTask *)0x0) {
+    iVar1 = (((vtbl_entry*)(self->vtable))[2].fn)((int)((vtbl_entry*)(self->vtable))[2].adj + (int)(uintptr_t)self,0);
     if ((iVar1 == 0) ||
-       (iVar1 = (((vtbl_entry*)(*param_1))[3].fn)((int)((vtbl_entry*)(*param_1))[3].adj + (int)param_1,0),
+       (iVar1 = (((vtbl_entry*)(self->vtable))[3].fn)((int)((vtbl_entry*)(self->vtable))[3].adj + (int)(uintptr_t)self,0),
        iVar1 == 0)) {
-      return 0;
+      return (ExifWriteTask *)0x0;
     }
-    (((vtbl_entry*)(*param_1))[5].fn)((int)((vtbl_entry*)(*param_1))[5].adj + (int)param_1);
+    (((vtbl_entry*)(self->vtable))[5].fn)((int)((vtbl_entry*)(self->vtable))[5].adj + (int)(uintptr_t)self);
   }
-  return param_1[1];
+  return self->task;
 }
 
 /* @k10d exif_write_subsystem_init_jpegs @ 0x104a33b8
@@ -234,15 +234,15 @@ int exif_write_subsystem_ensure_ready(int *param_1)
  *   steps on the object. The caller is a virtual method (slot 2) of class cls_105b6424,
  *   suggesting this is a constructor or initialization routine for that class.
  * @end */
-void exif_write_subsystem_init_jpegs(int param_1)
+void exif_write_subsystem_init_jpegs(ExifWriteSubsystem *self)
 
 {
   int iVar1;
   
   iVar1 = cls_105c1268_new((cls_105c1268 *)0x0);
-  *(int *)(param_1 + 0x24) = iVar1;
-  exif_write_subsystem_init_srgb(param_1);
-  exif_write_subsystem_init_adobergb(param_1);
+  self->reencode_builder = (void *)(uintptr_t)iVar1;
+  exif_write_subsystem_init_srgb(self);
+  exif_write_subsystem_init_adobergb(self);
   return;
 }
 
@@ -260,7 +260,7 @@ void exif_write_subsystem_init_jpegs(int param_1)
  *   returns 1. If initialization fails, it returns 0 but still stores the pointers. The
  *   specific subsystem is not identifiable from the provided pseudocode and callees.
  * @end */
-uint32_t exif_write_subsystem_init_srgb(int param_1)
+uint32_t exif_write_subsystem_init_srgb(ExifWriteSubsystem *self)
 
 {
   int iVar1;
@@ -273,7 +273,7 @@ uint32_t exif_write_subsystem_init_srgb(int param_1)
   iVar1 = (uint32_t)(exif_jpeg_packer_new((ExifJpegPacker *)0x0));
   iVar2 = (int)(uintptr_t)exif_jpeg_srgb_builder_new((ExifJpegSrgbBuilder *)0x0);
   uVar3 = (uint32_t)(print_im_srgb_block_new((PrintImSrgbBlock *)0x0));
-  auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
+  auStack_10[0] = (uint32_t)(uintptr_t)self->work_buf;
   uVar5 = 0;
   auStack_10[1] = 0x30000;
   iVar4 = (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)
@@ -285,12 +285,12 @@ uint32_t exif_write_subsystem_init_srgb(int param_1)
     if (iVar4 != 0) {
       *(int *)(iVar1 + 0x20) = iVar2;
       uVar5 = 1;
-      *(uint32_t *)(iVar1 + 0x24) = *(uint32_t *)(param_1 + 0x24);
+      *(uint32_t *)(iVar1 + 0x24) = (uint32_t)(uintptr_t)self->reencode_builder;
     }
   }
-  *(int *)(param_1 + 8) = iVar1;
-  *(int *)(param_1 + 0x1c) = iVar2;
-  *(uint32_t *)(param_1 + 0x30) = uVar3;
+  self->srgb_packer = (ExifJpegPacker *)(uintptr_t)iVar1;
+  self->srgb_builder = (ExifJpegSrgbBuilder *)(uintptr_t)iVar2;
+  self->srgb_printim = (PrintImSrgbBlock *)(uintptr_t)uVar3;
   return uVar5;
 }
 
@@ -308,7 +308,7 @@ uint32_t exif_write_subsystem_init_srgb(int param_1)
  *   returns 1; otherwise, it returns 0. The specific subsystem is not identifiable from the
  *   provided pseudocode and lack of named callees.
  * @end */
-uint32_t exif_write_subsystem_init_adobergb(int param_1)
+uint32_t exif_write_subsystem_init_adobergb(ExifWriteSubsystem *self)
 
 {
   int iVar1;
@@ -321,7 +321,7 @@ uint32_t exif_write_subsystem_init_adobergb(int param_1)
   iVar1 = (uint32_t)(exif_jpeg_packer_new((ExifJpegPacker *)0x0));
   iVar2 = (int)(uintptr_t)exif_jpeg_adobergb_builder_new((ExifJpegAdobeRgbBuilder *)0x0);
   uVar3 = (uint32_t)(print_im_adobergb_block_new((PrintImAdobeRgbBlock *)0x0));
-  auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
+  auStack_10[0] = (uint32_t)(uintptr_t)self->work_buf;
   uVar5 = 0;
   auStack_10[1] = 0x30000;
   iVar4 = (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)
@@ -333,12 +333,12 @@ uint32_t exif_write_subsystem_init_adobergb(int param_1)
     if (iVar4 != 0) {
       *(int *)(iVar1 + 0x20) = iVar2;
       uVar5 = 1;
-      *(uint32_t *)(iVar1 + 0x24) = *(uint32_t *)(param_1 + 0x24);
+      *(uint32_t *)(iVar1 + 0x24) = (uint32_t)(uintptr_t)self->reencode_builder;
     }
   }
-  *(int *)(param_1 + 0xc) = iVar1;
-  *(int *)(param_1 + 0x20) = iVar2;
-  *(uint32_t *)(param_1 + 0x34) = uVar3;
+  self->adobergb_packer = (ExifJpegPacker *)(uintptr_t)iVar1;
+  self->adobergb_builder = (ExifJpegAdobeRgbBuilder *)(uintptr_t)iVar2;
+  self->adobergb_printim = (PrintImAdobeRgbBlock *)(uintptr_t)uVar3;
   return uVar5;
 }
 
@@ -356,7 +356,7 @@ uint32_t exif_write_subsystem_init_adobergb(int param_1)
  *   non-zero), it links the second object into the first at offset 0x20 and returns 1,
  *   otherwise 0.
  * @end */
-uint32_t exif_write_subsystem_init_pef(int param_1)
+uint32_t exif_write_subsystem_init_pef(ExifWriteSubsystem *self)
 
 {
   int iVar1;
@@ -367,9 +367,9 @@ uint32_t exif_write_subsystem_init_pef(int param_1)
   
   iVar1 = (uint32_t)(pef_tiff_packer_new((PefTiffPacker *)0x0));
   iVar2 = (int)(uintptr_t)pef_raw_exif_builder_new((PefRawExifBuilder *)0x0);
-  *(int *)(param_1 + 0x10) = iVar1;
-  *(int *)(param_1 + 0x28) = iVar2;
-  auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
+  self->pef_packer = (PefTiffPacker *)(uintptr_t)iVar1;
+  self->pef_builder = (PefRawExifBuilder *)(uintptr_t)iVar2;
+  auStack_10[0] = (uint32_t)(uintptr_t)self->work_buf;
   uVar4 = 0;
   auStack_10[1] = 0x30000;
   iVar3 = (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)
@@ -397,7 +397,7 @@ uint32_t exif_write_subsystem_init_pef(int param_1)
  * @end */
 /* WARNING: Struct "cls_105d65d0": ignoring overlapping field "field_0x1e4" */
 
-uint32_t exif_write_subsystem_init_dng(int param_1)
+uint32_t exif_write_subsystem_init_dng(ExifWriteSubsystem *self)
 
 {
   int iVar1;
@@ -408,9 +408,9 @@ uint32_t exif_write_subsystem_init_dng(int param_1)
   
   iVar1 = (uint32_t)(cls_105d6574_new((cls_105d6574 *)0x0));
   iVar2 = cls_105d65d0_new((cls_105d65d0 *)0x0);
-  *(int *)(param_1 + 0x14) = iVar1;
-  *(int *)(param_1 + 0x2c) = iVar2;
-  auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
+  self->dng_packer = (void *)(uintptr_t)iVar1;
+  self->dng_builder = (void *)(uintptr_t)iVar2;
+  auStack_10[0] = (uint32_t)(uintptr_t)self->work_buf;
   uVar4 = 0;
   auStack_10[1] = 0x30000;
   iVar3 = (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)
@@ -437,13 +437,13 @@ uint32_t exif_write_subsystem_init_dng(int param_1)
  *   object, passing 0 as the second argument. This appears to be a constructor or
  *   initialization routine for a composite object.
  * @end */
-void exif_write_subsystem_init_raw_packer(int param_1)
+void exif_write_subsystem_init_raw_packer(ExifWriteSubsystem *self)
 
 {
   int iVar1;
   
   iVar1 = (uintptr_t)(cls_105b6858_new((cls_105b6858 *)0x0));
-  *(int *)(param_1 + 0x18) = iVar1;
+  self->raw_packer = (void *)(uintptr_t)iVar1;
   (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].adj,0);
   return;
 }
@@ -460,22 +460,22 @@ void exif_write_subsystem_init_raw_packer(int param_1)
  *   the function at 0x104a2dd6 five times to set values at indices 0-4 (and 5) using data
  *   from param_1. Returns the success status of the virtual call.
  * @end */
-bool exif_write_subsystem_init_task(int param_1)
+bool exif_write_subsystem_init_task(ExifWriteSubsystem *self)
 
 {
   int *piVar1;
   int iVar2;
   
-  piVar1 = (int *)exif_write_task_new(0);
-  *(int **)(param_1 + 4) = piVar1;
+  piVar1 = (int *)exif_write_task_new((ExifWriteTask *)0x0);
+  self->task = (ExifWriteTask *)piVar1;
   iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   if (iVar2 != 0) {
-    exif_write_task_register_packer((int)(*(uint32_t *)(param_1 + 4)), (int)(0), (uint32_t)(*(uint32_t *)(param_1 + 8)));
-    exif_write_task_register_packer((int)(*(uint32_t *)(param_1 + 4)), (int)(1), (uint32_t)(*(uint32_t *)(param_1 + 0xc)));
-    exif_write_task_register_packer((int)(*(uint32_t *)(param_1 + 4)), (int)(2), (uint32_t)(*(uint32_t *)(param_1 + 0x10)));
-    exif_write_task_register_packer((int)(*(uint32_t *)(param_1 + 4)), (int)(3), (uint32_t)(*(uint32_t *)(param_1 + 0x14)));
-    exif_write_task_register_packer((int)(*(uint32_t *)(param_1 + 4)), (int)(4), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
-    exif_write_task_register_packer((int)(*(uint32_t *)(param_1 + 4)), (int)(5), (uint32_t)(*(uint32_t *)(param_1 + 0x18)));
+    exif_write_task_register_packer(self->task, 0, self->srgb_packer);
+    exif_write_task_register_packer(self->task, 1, self->adobergb_packer);
+    exif_write_task_register_packer(self->task, 2, self->pef_packer);
+    exif_write_task_register_packer(self->task, 3, self->dng_packer);
+    exif_write_task_register_packer(self->task, 4, self->raw_packer);
+    exif_write_task_register_packer(self->task, 5, self->raw_packer);
   }
   return iVar2 != 0;
 }
@@ -489,29 +489,29 @@ bool exif_write_subsystem_init_task(int param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x3c) when NULL; stores vtable 0x105b6424; returns param_1
  * @end */
-cls_1059e380 * exif_write_subsystem_new(cls_105b6424 *param_1)
+ExifWriteSubsystem *exif_write_subsystem_new(ExifWriteSubsystem *self)
 
 {
-  if ((param_1 != (cls_105b6424 *)0x0) ||
-     (param_1 = (cls_105b6424 *)heap_alloc((void *)0x3c), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105b6424/*ROM*/);
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field2_0x8 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field3_0xc = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field4_0x10 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field5_0x14 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field6_0x18 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field7_0x1c = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field8_0x20 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field9_0x24 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field10_0x28 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field11_0x2c = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field12_0x30 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field13_0x34 = (uintptr_t)((void *)0x0);
-    ((cls_1059e380 *)param_1)->field14_0x38 = (uintptr_t)((void *)0x0);
+  if ((self != (ExifWriteSubsystem *)0x0) ||
+     (self = (ExifWriteSubsystem *)heap_alloc((void *)sizeof(ExifWriteSubsystem)), self != (ExifWriteSubsystem *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = 0x105b6424/*ROM*/;
+    self->task = (ExifWriteTask *)0x0;
+    self->srgb_packer = (ExifJpegPacker *)0x0;
+    self->adobergb_packer = (ExifJpegPacker *)0x0;
+    self->pef_packer = (PefTiffPacker *)0x0;
+    self->dng_packer = (void *)0x0;
+    self->raw_packer = (void *)0x0;
+    self->srgb_builder = (ExifJpegSrgbBuilder *)0x0;
+    self->adobergb_builder = (ExifJpegAdobeRgbBuilder *)0x0;
+    self->reencode_builder = (void *)0x0;
+    self->pef_builder = (PefRawExifBuilder *)0x0;
+    self->dng_builder = (void *)0x0;
+    self->srgb_printim = (PrintImSrgbBlock *)0x0;
+    self->adobergb_printim = (PrintImAdobeRgbBlock *)0x0;
+    self->work_buf = (void *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d exif_write_subsystem_delete @ 0x104a3762
@@ -523,14 +523,14 @@ cls_1059e380 * exif_write_subsystem_new(cls_105b6424 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6424 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_write_subsystem_delete(cls_105b6424 *param_1,uint param_2)
+void exif_write_subsystem_delete(ExifWriteSubsystem *self, uint flags)
 
 {
-  if (param_1 != (cls_105b6424 *)0x0) {
-    *(void **)&param_1->field_0x0 = (void *)0x105b6424/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ExifWriteSubsystem *)0x0) {
+    self->vtable = 0x105b6424/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
