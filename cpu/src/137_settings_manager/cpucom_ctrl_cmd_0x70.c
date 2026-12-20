@@ -1,4 +1,4 @@
-/* @k10d dispatch_cpucom_command_1046111e @ 0x1046111e
+/* @k10d cpucom_ctrl_cmd_0x70 @ 0x1046111e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 137_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_cpucom_command_1046111e(int *param_1,void *param_2,uint32_t param_3)
+uint32_t cpucom_ctrl_cmd_0x70(int *param_1,void *param_2,uint32_t param_3)
 
 {
   bool bVar2;

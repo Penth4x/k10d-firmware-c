@@ -7,7 +7,7 @@
  * summary:
  *   The function calls set_pointer_and_clear_flag to acquire a lock on the object at
  *   param_1+0x2c. If successful, it sets a flag at param_1+0x24, then calls either
- *   cpucom_ctrl_cmd_0x77 or send_cpucom_command_sequence_10461286 based on
+ *   cpucom_ctrl_cmd_0x77 or cpucom_ctrl_cmd_0x72 based on
  *   param_2, passing a pointer from param_1+0xc and param_1+4. If the handler returns non-
  *   zero, it calls twai_flg_obj. Finally, it releases the lock via delete_signal_semaphore.
  *   The specific subsystem is not identifiable from the provided callees.
@@ -35,7 +35,7 @@ int process_event_with_lock_104b7b50(int param_1,int param_2)
       iVar3 = cpucom_ctrl_cmd_0x77(*(CpucomSvcChannel **)(param_1 + 0xc),pvVar2);
     }
     else {
-      iVar3 = send_cpucom_command_sequence_10461286(*(int **)(param_1 + 0xc),pvVar2);
+      iVar3 = cpucom_ctrl_cmd_0x72(*(int **)(param_1 + 0xc),pvVar2);
     }
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);

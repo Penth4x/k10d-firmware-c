@@ -1,4 +1,4 @@
-/* @k10d cls_105a7230_delete @ 0x10461066
+/* @k10d cpucom_ctrl_channel_delete @ 0x10461066
  * name: verified (structural evidence: stores vtable 0x105a7230 to *this; heap_free(this) under (param_2 & 1))
  * unit: 137_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a7230_delete(cls_105a7230 *param_1, uint param_2)
+void cpucom_ctrl_channel_delete(cls_105a7230 *param_1, uint param_2)
 
 {
   if (param_1 != (cls_105a7230 *)0x0) {

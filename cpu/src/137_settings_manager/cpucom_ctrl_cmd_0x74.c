@@ -1,4 +1,4 @@
-/* @k10d dispatch_cpucom_command_104613ce @ 0x104613ce
+/* @k10d cpucom_ctrl_cmd_0x74 @ 0x104613ce
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 137_settings_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_cpucom_command_104613ce(int *param_1,void *param_2)
+uint32_t cpucom_ctrl_cmd_0x74(int *param_1,void *param_2)
 
 {
   bool bVar2;

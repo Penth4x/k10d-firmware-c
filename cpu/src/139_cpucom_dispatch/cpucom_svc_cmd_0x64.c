@@ -1,4 +1,4 @@
-/* @k10d send_cpucom_command_sequence_104628be @ 0x104628be
+/* @k10d cpucom_svc_cmd_0x64 @ 0x104628be
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 139_cpucom_dispatch (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int send_cpucom_command_sequence_104628be(void *param_1,void *param_2)
+int cpucom_svc_cmd_0x64(void *param_1,void *param_2)
 
 {
   bool bVar1;

@@ -4465,9 +4465,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a7230_delete
+	.DATA.L	_cpucom_ctrl_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_register_cpucom_cmd_pairs
+	.DATA.L	_cpucom_ctrl_register_cmds
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10464dcc
 	.DATA.L	0x00000000
@@ -4530,9 +4530,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_resp_handler_type1
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_at_offset_0x34_10462b0a
+	.DATA.L	_cpucom_svc_signal_event_bit0
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_at_offset_0x34_10462b22
+	.DATA.L	_cpucom_svc_signal_event_bit1
 	.SECTION	VT_105a7640, CONST, LOCATE=0x105a7640
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

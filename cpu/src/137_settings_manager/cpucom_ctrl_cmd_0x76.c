@@ -1,4 +1,4 @@
-/* @k10d send_command_and_get_result @ 0x10461516
+/* @k10d cpucom_ctrl_cmd_0x76 @ 0x10461516
  * name: model (proposed by the local model from the decompile, confidence 0.50)
  * unit: 137_settings_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t send_command_and_get_result(int *param_1,void *param_2)
+uint32_t cpucom_ctrl_cmd_0x76(int *param_1,void *param_2)
 
 {
   bool bVar2;

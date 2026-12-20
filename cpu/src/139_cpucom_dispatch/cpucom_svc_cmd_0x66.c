@@ -1,4 +1,4 @@
-/* @k10d send_cpucom_command_sequence_10462a46 @ 0x10462a46
+/* @k10d cpucom_svc_cmd_0x66 @ 0x10462a46
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 139_cpucom_dispatch (unit names are model-proposed)
  * @end */
@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int send_cpucom_command_sequence_10462a46(void *param_1,void *param_2)
+int cpucom_svc_cmd_0x66(void *param_1,void *param_2)
 
 {
   bool bVar1;

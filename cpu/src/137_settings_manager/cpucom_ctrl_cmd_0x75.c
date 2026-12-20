@@ -1,4 +1,4 @@
-/* @k10d send_cpucom_command_sequence_10461472 @ 0x10461472
+/* @k10d cpucom_ctrl_cmd_0x75 @ 0x10461472
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 137_settings_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t send_cpucom_command_sequence_10461472(int *param_1,void *param_2)
+uint32_t cpucom_ctrl_cmd_0x75(int *param_1,void *param_2)
 
 {
   bool bVar2;

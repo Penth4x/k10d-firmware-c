@@ -1,4 +1,4 @@
-/* @k10d register_cpucom_cmd_pairs @ 0x104610b4
+/* @k10d cpucom_ctrl_register_cmds @ 0x104610b4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 137_settings_manager (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void register_cpucom_cmd_pairs(void *param_1)
+void cpucom_ctrl_register_cmds(void *param_1)
 
 {
   int iVar1;

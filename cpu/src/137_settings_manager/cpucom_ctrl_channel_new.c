@@ -1,4 +1,4 @@
-/* @k10d cls_105a7230_new @ 0x10460fe2
+/* @k10d cpucom_ctrl_channel_new @ 0x10460fe2
  * name: verified (structural evidence: heap_alloc(0xe4) when NULL; stores vtable 0x105a7230; returns param_1)
  * unit: 137_settings_manager (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 /* WARNING: Instruction at (ram,0x10460ffc) overlaps instruction at (ram,0x10460ffa)
     */
 
-uint32_t * cls_105a7230_new(uint32_t *param_1)
+uint32_t * cpucom_ctrl_channel_new(uint32_t *param_1)
 
 {
   int iVar1;

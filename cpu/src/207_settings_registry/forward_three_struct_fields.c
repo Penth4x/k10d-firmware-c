@@ -5,7 +5,7 @@
  *   Passes three fields from a struct to a helper function.
  * summary:
  *   The function reads a pointer from offset 0x1c of the input struct and passes it along
- *   with pointers to offsets 8 and 0x34 to dispatch_cpucom_command_1046111e. It acts as a
+ *   with pointers to offsets 8 and 0x34 to cpucom_ctrl_cmd_0x70. It acts as a
  *   thin wrapper that forwards specific struct members to a callee. No other side effects
  *   or global state modifications are visible in the pseudocode.
  * @end */
@@ -16,6 +16,6 @@
 void forward_three_struct_fields(int param_1)
 
 {
-  dispatch_cpucom_command_1046111e((int *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 8),(uint32_t)(param_1 + 0x34));
+  cpucom_ctrl_cmd_0x70((int *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 8),(uint32_t)(param_1 + 0x34));
   return;
 }

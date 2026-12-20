@@ -8760,7 +8760,7 @@
 	.SECTION	FP_105a7130, CONST, LOCATE=0x105a7130
 	.DATA.L	_cpucom_pkt_z_copy_in
 	.SECTION	FP_105a72cc, CONST, LOCATE=0x105a72cc
-	.DATA.L	_cls_105a7230_delete
+	.DATA.L	_cpucom_ctrl_channel_delete
 	.SECTION	FP_105a72d4, CONST, LOCATE=0x105a72d4
 	.DATA.L	_invoke_virtual_slot_15_10464df4
 	.SECTION	FP_105a73ac, CONST, LOCATE=0x105a73ac
