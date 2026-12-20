@@ -52,7 +52,7 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
     self->refs[1] = NULL;
     self->refs[2] = NULL;
     self->active_flag = 1;
-    cls_105a8a1c_new((cls_105a8a1c *)self->key_record);
+    key_record_new((cls_105a8a1c *)self->key_record);
     self->cpucom_ctx = NULL;
     get_lens_fw_update_status((char *)self->sub_bc, 2, 0x10, (vec_ctor_fn)cpucom_button_status_new);
     get_lens_fw_update_status((char *)self->sub_dc, 2, 0x1c, (vec_ctor_fn)cpucom_body_status_new);
@@ -100,7 +100,7 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     *uptr1 = 0;
     uptr1[1] = 0;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_bc, 0x2, 0x10, (void *)cpucom_button_status_delete, 0);
-    cls_105a8a1c_delete((cls_105a8a1c *)self->key_record, 2);
+    key_record_delete((cls_105a8a1c *)self->key_record, 2);
     cls_105a2c1c_delete((cls_105a2c1c *)self->task_obj, 0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);

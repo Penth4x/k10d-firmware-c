@@ -4836,30 +4836,30 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8994_delete
+	.DATA.L	_fw_update_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_child_1046af6c
+	.DATA.L	_fw_update_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_member_1046afb0
+	.DATA.L	_fw_update_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_1046afd8
+	.DATA.L	_fw_update_mgr_shutdown
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a8a1c, CONST, LOCATE=0x105a8a1c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a8a1c_delete
+	.DATA.L	_key_record_delete
 	.DATA.L	0x00000000
 	.DATA.L	_status_item_asserted
 	.DATA.L	0x00000000
-	.DATA.L	_test_status_item_bit_1046b1a2
+	.DATA.L	_status_item_released
 	.DATA.L	0x00000000
 	.DATA.L	_status_item_newly_asserted
 	.DATA.L	0x00000000
 	.DATA.L	_status_item_newly_released
 	.DATA.L	0x00000000
-	.DATA.L	_test_status_item_bit_1046b236
+	.DATA.L	_status_item_changed
 	.DATA.L	0x00000000
 	.DATA.L	_extract_status_bitfield
 	.SECTION	VT_105a8b34, CONST, LOCATE=0x105a8b34

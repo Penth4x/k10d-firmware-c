@@ -1,4 +1,4 @@
-/* @k10d release_owned_object_slot_1046afd8 @ 0x1046afd8
+/* @k10d fw_update_mgr_shutdown @ 0x1046afd8
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_owned_object_slot_1046afd8(cls_105a8994 *param_1)
+void fw_update_mgr_shutdown(cls_105a8994 *param_1)
 
 {
   int *piVar1;

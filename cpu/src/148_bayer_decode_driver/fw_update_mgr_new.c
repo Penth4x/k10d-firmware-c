@@ -1,4 +1,4 @@
-/* @k10d cls_105a8994_new @ 0x1046b01e
+/* @k10d fw_update_mgr_new @ 0x1046b01e
  * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105a8994; returns param_1)
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e380 * cls_105a8994_new(cls_105a8994 *obj)
+cls_1059e380 * fw_update_mgr_new(cls_105a8994 *obj)
 
 {
   if ((obj != (cls_105a8994 *)0x0) ||

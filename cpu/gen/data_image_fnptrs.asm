@@ -324,7 +324,7 @@
 	.SECTION	DP_1001db78, CONST, LOCATE=0x1001db78
 	.DATA.L	_cpucom_mgr_delete
 	.SECTION	DP_1001db8c, CONST, LOCATE=0x1001db8c
-	.DATA.L	_cls_105a8994_delete
+	.DATA.L	_fw_update_mgr_delete
 	.SECTION	DP_1001dba0, CONST, LOCATE=0x1001dba0
 	.DATA.L	_cls_105a8c94_delete
 	.SECTION	DP_1001dbb4, CONST, LOCATE=0x1001dbb4

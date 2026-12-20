@@ -55,7 +55,7 @@ void fw_cpucom_rx_ring_delete(CpucomRing *self, uint flags)
  * @end */
 uint32_t cpucom_ring_test_cancel_key(CpucomRing *self)
 {
-  return test_bit_in_offset_array((uint32_t)(uintptr_t)self, _DAT_105a7f68/*ROM*/ & 0xff, DAT_105a7f6c/*ROM*/);
+  return cpucom_ring_is_key_released((uint32_t)(uintptr_t)self, _DAT_105a7f68/*ROM*/ & 0xff, DAT_105a7f6c/*ROM*/);
 }
 
 /* @k10d cpucom_ring_push @ 0x104675d2

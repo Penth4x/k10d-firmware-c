@@ -1,4 +1,4 @@
-/* @k10d invoke_virtual_slot_3_on_member_1046afb0 @ 0x1046afb0
+/* @k10d fw_update_mgr_start @ 0x1046afb0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_virtual_slot_3_on_member_1046afb0(cls_105a8994 *param_1)
+uint32_t fw_update_mgr_start(cls_105a8994 *param_1)
 
 {
   int *piVar1;

@@ -79,7 +79,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
   }
   iVar2 = check_first_run_flags(*(uint32_t *)((int)param_1 + 0x30));
   wait_for_flag_and_clear(param_1,1);
-  cls_105a8a1c_new(_cfg_84.acStack_50);
+  key_record_new(_cfg_84.acStack_50);
   bVar6 = check_buffer_flag_bit6(param_1,1);
   pcVar7 = (cls_105a8a1c *)0x0;
   if (bVar6) {
@@ -228,7 +228,7 @@ code_r0x104326a8:
     call_subroutine_with_offset_0x34(*(uint32_t *)((int)param_1 + 0x30));
   }
   mode_ctrl_unlock(param_1);
-  cls_105a8a1c_delete(_cfg_84.acStack_50,2);
+  key_record_delete(_cfg_84.acStack_50,2);
   cls_1059f170_destructor(&_cfg_84.cStack_70,2);
   cls_1059f170_destructor(&_cfg_84.cStack_84,2);
   return 1;

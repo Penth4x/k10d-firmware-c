@@ -18,7 +18,7 @@ cls_105b5410 * cls_105b5410_new(cls_105b5410 *param_1)
      (param_1 = (cls_105b5410 *)heap_alloc((void *)0x44), param_1 != (cls_105b5410 *)0x0)) {
     cls_105f9ac8_new((cls_105f9ac8 *)param_1);
     param_1->field_0x0 = (uintptr_t)((void *)0x105b5410/*ROM*/);
-    cls_105a8a1c_new((cls_105a8a1c *)&param_1->field_0x4);
+    key_record_new((cls_105a8a1c *)&param_1->field_0x4);
   }
   return param_1;
 }

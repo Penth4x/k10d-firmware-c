@@ -5,7 +5,7 @@
  *   Evaluates a status item and several object fields to compute a result code, then
  *   dispatches that code to a handler.
  * summary:
- *   The function constructs a temporary object on the stack (cls_105a8a1c_new) and
+ *   The function constructs a temporary object on the stack (key_record_new) and
  *   initializes it via copy_struct_under_semaphore. It checks if status item 5 is asserted
  *   and calls set_two_flags_on_object_10435344 with the result. It then performs a complex
  *   series of checks on fields at offsets 0x30, 0x38, 0x41, and 0xa0 of param_1, calling
@@ -30,7 +30,7 @@ void evaluate_status_and_dispatch_result(void *param_1)
   uint32_t uVar7;
   cls_105a8a1c acStack_48 [16];
   
-  cls_105a8a1c_new(acStack_48);
+  key_record_new(acStack_48);
   copy_struct_under_semaphore((int)param_1,acStack_48);
   uVar7 = *(uint32_t *)((int)param_1 + 0x30);
   uVar1 = status_item_asserted(acStack_48,5);
@@ -92,6 +92,6 @@ LAB_10432f62:
   store_value_at_offset_0x3c(param_1,uVar1);
 LAB_10432f66:
   store_byte_at_offset_0x40(param_1,0);
-  cls_105a8a1c_delete(acStack_48,2);
+  key_record_delete(acStack_48,2);
   return;
 }

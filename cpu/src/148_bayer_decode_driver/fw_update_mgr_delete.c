@@ -1,4 +1,4 @@
-/* @k10d cls_105a8994_delete @ 0x1046b058
+/* @k10d fw_update_mgr_delete @ 0x1046b058
  * name: verified (structural evidence: stores vtable 0x105a8994 to *this; heap_free(this) under (param_2 & 1))
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * purpose:
@@ -11,12 +11,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105a8994_delete(cls_105a8994 *param_1,uint param_2)
+void fw_update_mgr_delete(cls_105a8994 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105a8994 *)0x0) {
     param_1->field_0x0 = (uint)(uintptr_t)&DAT_105a8994/*ROM*/;
-    release_owned_object_slot_1046afd8(param_1);
+    fw_update_mgr_shutdown(param_1);
     reset_vtable_and_free_if_owned_1042792a(&param_1->field_0x0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

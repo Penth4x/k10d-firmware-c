@@ -1,4 +1,4 @@
-/* @k10d check_bit_in_indexed_byte @ 0x104673fa
+/* @k10d cpucom_ring_is_key_pressed @ 0x104673fa
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 144_table_bitmask_check (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool check_bit_in_indexed_byte(int param_1,int param_2,uint param_3)
+bool cpucom_ring_is_key_pressed(int param_1,int param_2,uint param_3)
 
 {
   return ((*(byte *)(param_1 + *(int *)(param_1 + 0x18) * 9 + param_2) ^ param_3) & param_3) != 0;

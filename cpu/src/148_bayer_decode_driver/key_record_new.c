@@ -1,4 +1,4 @@
-/* @k10d cls_105a8a1c_new @ 0x1046b092
+/* @k10d key_record_new @ 0x1046b092
  * name: verified (structural evidence: heap_alloc(0x40) when NULL; stores vtable 0x105a8a1c; returns param_1)
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "osd_blitter.h"
 
-cls_105b40c4 * cls_105a8a1c_new(cls_105a8a1c *obj_ptr)
+cls_105b40c4 * key_record_new(cls_105a8a1c *obj_ptr)
 
 {
   int byte_offset;

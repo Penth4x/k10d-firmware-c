@@ -25,7 +25,7 @@ void cls_105b2b70_delete(cls_105b2b70 *param_1,uint param_2)
     ((uint32_t *)&(param_1->field_0x30))[0] = (uint32_t)(&DAT_105b2c98/*ROM*/);
     param_1->field_0x34 = (uintptr_t)(&DAT_105b2cb8/*ROM*/);
     param_1->field_0x44 = (uintptr_t)(&DAT_105b2cf8/*ROM*/);
-    cls_105a8a1c_delete((cls_105a8a1c *)&param_1->field_0x5c,2);
+    key_record_delete((cls_105a8a1c *)&param_1->field_0x5c,2);
     cls_105a2af8_delete(&param_1->field_0x48,2);
     cls_105a2a8c_delete(&param_1->field_0x40,0);
     cls_1059e128_delete((cls_1059e128 *)param_1,0);

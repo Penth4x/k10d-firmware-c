@@ -1,4 +1,4 @@
-/* @k10d FUN_1046b2ee @ 0x1046b2ee
+/* @k10d key_record_copy_newly_asserted @ 0x1046b2ee
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
  * unit: 148_bayer_decode_driver (address-natural: after status_item_location 0x1046b2c0)
  * purpose:
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void FUN_1046b2ee(int param_1,int param_2)
+void key_record_copy_newly_asserted(int param_1,int param_2)
 
 {
   int iVar1;

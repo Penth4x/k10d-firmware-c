@@ -1,4 +1,4 @@
-/* @k10d init_object_with_heap_child_1046af6c @ 0x1046af6c
+/* @k10d fw_update_mgr_init @ 0x1046af6c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "fw_updater.h"
 
-void init_object_with_heap_child_1046af6c(void *param_1)
+void fw_update_mgr_init(void *param_1)
 
 {
   int *piVar1;

@@ -1,4 +1,4 @@
-/* @k10d test_status_item_bit_1046b236 @ 0x1046b236
+/* @k10d status_item_changed @ 0x1046b236
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 148_bayer_decode_driver (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool test_status_item_bit_1046b236(cls_105a8a1c *param_1,uint32_t param_2)
+bool status_item_changed(cls_105a8a1c *param_1,uint32_t param_2)
 
 {
   int *piVar1;

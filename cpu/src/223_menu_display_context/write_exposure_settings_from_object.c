@@ -36,13 +36,13 @@ void write_exposure_settings_from_object(int param_1,int param_2)
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_64);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_64), 0x2b);
   if (iVar1 < 1) {
-    cls_105a8a1c_new(acStack_48);
+    key_record_new(acStack_48);
     iVar2 = 0;
     iVar3 = (int)(uintptr_t)screen_mgr_holder_get_instance();
     copy_four_byte_blocks_reversed(*(ScreenManager **)(iVar3 + 4), acStack_48);
     uVar4 = extract_status_bitfield(acStack_48,0x2f);
     setting_set(param_2,uRam105b9064,uVar4 & 0xff);
-    cls_105a8a1c_delete(acStack_48,2);
+    key_record_delete(acStack_48,2);
   }
   else {
     iVar2 = (iVar1 + -1) * 0x80;

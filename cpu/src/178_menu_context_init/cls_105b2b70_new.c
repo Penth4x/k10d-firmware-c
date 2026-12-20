@@ -31,7 +31,7 @@ cls_1059e128 * cls_105b2b70_new(cls_105b2b70 *param_1)
     *(uint8_t *)&((cls_1059e128 *)param_1)->field_0x50 = 0;
     ((cls_1059e128 *)param_1)->field_0x54 = 0;
     *(uint8_t *)&((cls_1059e128 *)param_1)->field_0x58 = 0;
-    cls_105a8a1c_new((cls_105a8a1c *)&((cls_1059e128 *)param_1)->field_0x5c);
+    key_record_new((cls_105a8a1c *)&((cls_1059e128 *)param_1)->field_0x5c);
     ((cls_1059e128 *)param_1)->field_0x9c = 0;
     ((cls_1059e128 *)param_1)->field72_0xa0 = 0;
     ((cls_1059e128 *)param_1)->field73_0xa4 = 0;
