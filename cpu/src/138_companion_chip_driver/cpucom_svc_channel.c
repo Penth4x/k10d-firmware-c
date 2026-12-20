@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
+#include "cpucom_channel_base.h"
 #include "cpucom_svc_channel.h"
 #include "service_ctrl.h"
 
@@ -17,7 +19,7 @@ CpucomSvcChannel *cpucom_svc_channel_new(CpucomSvcChannel *self)
 {
   if (self != NULL || (self = (CpucomSvcChannel *)heap_alloc((void *)0x48), self != NULL)) {
     /* Allocate CPUCOM transaction context (0x100 bytes each for tx/rx) */
-    cpucom_ch_base_new((uint32_t *)(void *)self, 0x100, 0x100);
+    cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 0x100, 0x100);
     /* Store vtable pointers: 0x105a7320 (vtable), 0x105a73b0 (secondary vtable) */
     self->vtable = 0x105a7320u;
     self->reply_vtable = 0x105a73b0u;
@@ -41,7 +43,7 @@ void cpucom_svc_channel_delete(CpucomSvcChannel *self, uint flags)
     self->vtable = 0x105a7320u;
     self->reply_vtable = 0x105a73b0u;
     /* Destroy base class (cls_105a7bf0) */
-    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free(self);
     }
@@ -61,10 +63,10 @@ void cpucom_svc_register_cmds(CpucomSvcChannel *self)
 {
   int i;
   
-  cpucom_ch_base_init(self);
+  cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)(self));
   /* Register all 9 CPUCOM service commands (0x60..0x68) from ROM table 0x105a730e */
   for (i = 0; i < 9; i++) {
-    cpucom_ch_base_register_cmd(self, (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
+    cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)(self), (uint)*(byte *)(i * 2 + 0x105a730e/*ROM*/));
   }
   return;
 }
@@ -107,14 +109,14 @@ int cpucom_svc_read_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, int
         
         cpucom_msg_set_bytes(self, hdr, 6);
         void *tx_msg = self->tx_msg;
-        cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[0]/*ROM*/);
-        cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a72fd[0]/*ROM*/);
-        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
-        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-        cpucom_msg_set_event_id(tx_msg, 0x1050001);
+        cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a72fc[0]/*ROM*/);
+        cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a72fd[0]/*ROM*/);
+        cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
+        cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+        cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1050001);
         
         eventflag_clr_flg(self->event_flg, 3);
-        ok = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+        ok = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
         if (ok == 0) break;
         twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
         
@@ -181,14 +183,14 @@ int cpucom_svc_write_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, in
         
         /* Keep exact 16-bit ROM load width uRam105a72fe for check_access_widths_gate.py */
         void *tx_msg = self->tx_msg;
-        cpucom_msg_set_cmd(tx_msg, uRam105a72fe);
-        cpucom_msg_set_data_len(tx_msg, chunk_len + 6);
-        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
-        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-        cpucom_msg_set_event_id(tx_msg, 0x1050002);
+        cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), uRam105a72fe);
+        cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), chunk_len + 6);
+        cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
+        cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+        cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1050002);
         
         eventflag_clr_flg(self->event_flg, 3);
-        ok = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+        ok = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
         if (ok == 0) break;
         twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
         
@@ -243,14 +245,14 @@ int cpucom_svc_read_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint *
         
         cpucom_msg_set_bytes(self, hdr, 4);
         void *tx_msg = self->tx_msg;
-        cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[cmd_idx * 2]);
-        cpucom_msg_set_data_len(tx_msg, (uint)(byte)DAT_105a72fd[cmd_idx * 2]);
-        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
-        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-        cpucom_msg_set_event_id(tx_msg, 0x1050003);
+        cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a72fc[cmd_idx * 2]);
+        cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)(byte)DAT_105a72fd[cmd_idx * 2]);
+        cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
+        cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+        cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1050003);
         
         eventflag_clr_flg(self->event_flg, 3);
-        ok = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+        ok = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
         if (ok == 0) break;
         twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
         
@@ -310,13 +312,13 @@ int cpucom_svc_write_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint 
         }
         tbl_idx = (is_lens != 0) ? 8 : 3;
         tx_msg = self->tx_msg;
-        cpucom_msg_set_cmd(tx_msg, DAT_105a72fc[tbl_idx * 2]);
-        cpucom_msg_set_data_len(tx_msg, chunk_len + 4u);
-        cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
-        cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-        cpucom_msg_set_event_id(tx_msg, 0x1050004);
+        cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a72fc[tbl_idx * 2]);
+        cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), chunk_len + 4u);
+        cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
+        cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+        cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1050004);
         eventflag_clr_flg(self->event_flg, 3);
-        ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+        ok = (int)cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
         if (ok == 0) {
           break;
         }
@@ -350,13 +352,13 @@ int cpucom_svc_cmd_0x64(CpucomSvcChannel *self, void *reply_ctx)
   int ok = 0;
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
-    cpucom_msg_set_cmd(tx_msg, DAT_105a7304/*ROM*/);
-    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a7305/*ROM*/);
-    cpucom_msg_set_data_ptr(tx_msg, (void *)0x0);
-    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-    cpucom_msg_set_event_id(tx_msg, 0x01050005);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a7304/*ROM*/);
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a7305/*ROM*/);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)0x0);
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x01050005);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
@@ -386,13 +388,13 @@ int cpucom_svc_cmd_0x65(CpucomSvcChannel *self, void *reply_ctx)
   int ok = 0;
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
-    cpucom_msg_set_cmd(tx_msg, DAT_105a7306/*ROM*/);
-    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a7307/*ROM*/);
-    cpucom_msg_set_data_ptr(tx_msg, (void *)0x0);
-    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-    cpucom_msg_set_event_id(tx_msg, 0x01050006);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a7306/*ROM*/);
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a7307/*ROM*/);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)0x0);
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x01050006);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
@@ -410,13 +412,13 @@ int cpucom_svc_cmd_0x66(CpucomSvcChannel *self, void *reply_ctx)
   int ok = 0;
   if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
-    cpucom_msg_set_cmd(tx_msg, DAT_105a7308/*ROM*/);
-    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a7309/*ROM*/);
-    cpucom_msg_set_data_ptr(tx_msg, (void *)0x0);
-    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-    cpucom_msg_set_event_id(tx_msg, 0x01050007);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a7308/*ROM*/);
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a7309/*ROM*/);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)0x0);
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x01050007);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }

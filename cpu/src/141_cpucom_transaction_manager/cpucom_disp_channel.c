@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
+#include "cpucom_channel_base.h"
 #include "cpucom_disp_channel.h"
 
 /* @k10d cpucom_disp_channel_new @ 0x10464732
@@ -28,7 +30,7 @@ CpucomDispChannel *cpucom_disp_channel_new(CpucomDispChannel *self)
   int slot;
 
   if (self != NULL || (self = (CpucomDispChannel *)heap_alloc((void *)sizeof(CpucomDispChannel)), self != NULL)) {
-    cpucom_ch_base_new((uint32_t *)(void *)self, 1, 0x3d);
+    cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 1, 0x3d);
     self->vtable = 0x105a7a9cu;
     self->sub_vtable = 0x105a7b2cu;
     for (slot = 0; slot < 4; slot++) {
@@ -47,7 +49,7 @@ void cpucom_disp_channel_delete(CpucomDispChannel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7a9cu;
     self->sub_vtable = 0x105a7b2cu;
-    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free(self);
     }
@@ -60,8 +62,8 @@ void cpucom_disp_channel_delete(CpucomDispChannel *self, uint flags)
  * @end */
 void cpucom_register_cmd_slot(CpucomDispChannel *self)
 {
-  cpucom_ch_base_init(self);
-  cpucom_ch_base_register_cmd(self, (uint)bRam105a7a44);
+  cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)(self));
+  cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)(self), (uint)bRam105a7a44);
 }
 
 /* @k10d cpucom_disp_send_cmd_0x05 @ 0x104647fe
@@ -171,7 +173,7 @@ uint32_t cpucom_send_transaction(CpucomDispChannel *self, int reply_ctx, int tab
   acquired = set_pointer_and_clear_flag(self->lock_obj, (void *)reply_ctx);
   if (acquired) {
     tx_msg = self->tx_msg;
-    cpucom_msg_set_cmd(tx_msg, *(uint8_t *)(table_idx * 2 + 0x105a7a3c/*ROM*/));
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), *(uint8_t *)(table_idx * 2 + 0x105a7a3c/*ROM*/));
     len = (uint)(byte)DAT_105a7a3d[table_idx * 2];
     if (len == 0xff) {
       var_len = *(uint *)(DAT_105a7a48/*ROM*/ + sub_cmd * 4) & 0xff;
@@ -185,11 +187,11 @@ uint32_t cpucom_send_transaction(CpucomDispChannel *self, int reply_ctx, int tab
     } else {
       cpucom_msg_set_bytes(self, payload, (int)len);
     }
-    cpucom_msg_set_data_len(tx_msg, len);
-    cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
-    cpucom_msg_set_reply_ctx(tx_msg, (void *)reply_ctx);
-    cpucom_msg_set_event_id(tx_msg, 0x10a0001);
-    ret = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), len);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)reply_ctx);
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x10a0001);
+    ret = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     delete_signal_semaphore(self->lock_obj);
   }
   return ret;

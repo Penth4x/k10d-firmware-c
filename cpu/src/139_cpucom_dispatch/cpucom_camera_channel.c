@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
+#include "cpucom_channel_base.h"
 #include "cpucom_d1_packet.h"
 #include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
@@ -19,7 +21,7 @@ CpucomCameraChannel *cpucom_cam_channel_new(CpucomCameraChannel *self)
 {
   if ((self != NULL) ||
       (self = (CpucomCameraChannel *)heap_alloc((void *)sizeof(CpucomCameraChannel)), self != NULL)) {
-    cpucom_ch_base_new((uint32_t *)(void *)self, 0x100, 0x100);
+    cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 0x100, 0x100);
     self->vtable = 0x105a7640u/*ROM*/;
     self->reply_vtable = 0x105a76d0u/*ROM*/;
   }
@@ -40,7 +42,7 @@ void cpucom_cam_channel_delete(CpucomCameraChannel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7640u/*ROM*/;
     self->reply_vtable = 0x105a76d0u/*ROM*/;
-    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -54,9 +56,9 @@ void cpucom_cam_channel_delete(CpucomCameraChannel *self, uint flags)
 void cpucom_cam_register_cmds(CpucomCameraChannel *self)
 {
   int i;
-  cpucom_ch_base_init(self);
+  cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)(self));
   for (i = 0; i < 79; i++) {
-    cpucom_ch_base_register_cmd(self, (uint)*(byte *)(i * 2 + 0x105a7466/*ROM*/));
+    cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)(self), (uint)*(byte *)(i * 2 + 0x105a7466/*ROM*/));
   }
 }
 
@@ -1407,7 +1409,7 @@ int cpucom_cam_cmd_0xc3(CpucomCameraChannel *self,ushort *arg1)
   
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x3d,(void *)0x0,(int)&auStack_a[0]);
   if (ret != 0) {
-    packed = cpucom_ch_base_pack_u16(self,(ushort)auStack_a[1],(ushort)auStack_a[0]);
+    packed = cpucom_ch_base_pack_u16((CpucomChannelBase *)(uintptr_t)(self), (ushort)auStack_a[1], (ushort)auStack_a[0]);
     *arg1 = packed;
   }
   return ret;
@@ -1585,7 +1587,7 @@ int cpucom_cam_cmd_0xca(CpucomCameraChannel *self,uint32_t arg1,ushort *arg2)
   frame_.uStack_4 = arg1;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x44,(char *)((int)&frame_.uStack_4 + 3),(int)&frame_.auStack_e[0]);
   if (ret != 0) {
-    packed = cpucom_ch_base_pack_u16(self,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
+    packed = cpucom_ch_base_pack_u16((CpucomChannelBase *)(uintptr_t)(self), (ushort)frame_.auStack_e[1], (ushort)frame_.auStack_e[0]);
     *arg2 = packed;
   }
   return ret;
@@ -1618,7 +1620,7 @@ int cpucom_cam_cmd_0xcb(CpucomCameraChannel *self,int arg1,ushort *arg2)
   frame_.uStack_9 = arg1 != 0;
   ret = cpucom_cam_send_cmd(self,self->reply_ctx,0x45,&frame_.uStack_9,(int)&frame_.auStack_e[0]);
   if (ret != 0) {
-    packed = cpucom_ch_base_pack_u16(self,(ushort)frame_.auStack_e[1],(ushort)frame_.auStack_e[0]);
+    packed = cpucom_ch_base_pack_u16((CpucomChannelBase *)(uintptr_t)(self), (ushort)frame_.auStack_e[1], (ushort)frame_.auStack_e[0]);
     *arg2 = packed;
   }
   return ret;
@@ -1883,13 +1885,13 @@ int cpucom_cam_send_cmd(CpucomCameraChannel *self, void *reply_ctx, int cmd_idx,
     int tbl_off = cmd_idx * 2;
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_bytes(self, tx_data, (int)DAT_105a73c9[tbl_off]);
-    cpucom_msg_set_cmd(tx_msg, *(uint8_t *)(tbl_off + 0x105a73c8/*ROM*/));
-    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a73c9[tbl_off]);
-    cpucom_msg_set_data_ptr(tx_msg, cpucom_get_tx_buf(self));
-    cpucom_msg_set_reply_ctx(tx_msg, self->reply_ctx);
-    cpucom_msg_set_event_id(tx_msg, 0x1060000);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), *(uint8_t *)(tbl_off + 0x105a73c8/*ROM*/));
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a73c9[tbl_off]);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1060000);
     eventflag_clr_flg(self->event_flg, 3);
-    ok = (int)cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+    ok = (int)cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
       if (rx_buf != 0) {

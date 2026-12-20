@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
+#include "cpucom_channel_base.h"
 #include "cpucom_cmd02_channel.h"
 
 /* @k10d cpucom_cmd02_channel_new @ 0x10463b78
@@ -17,7 +19,7 @@ CpucomCmd02Channel *cpucom_cmd02_channel_new(CpucomCmd02Channel *self)
 {
   if ((self != NULL) ||
       (self = (CpucomCmd02Channel *)heap_alloc((void *)sizeof(CpucomCmd02Channel)), self != NULL)) {
-    cpucom_ch_base_new((uint32_t *)(void *)self, 0, 2);
+    cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 0, 2);
     self->vtable = 0x105a776cu/*ROM*/;
     self->reply_vtable = 0x105a77fcu/*ROM*/;
     self->shadow_buf[0] = 0;
@@ -40,7 +42,7 @@ void cpucom_cmd02_channel_delete(CpucomCmd02Channel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a776cu/*ROM*/;
     self->reply_vtable = 0x105a77fcu/*ROM*/;
-    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -68,18 +70,18 @@ uint32_t cpucom_cmd02_channel_send(CpucomCmd02Channel *self, void *reply_ctx)
     void *tx_msg = self->tx_msg;
     const uint8_t *tx_buf;
     uint count;
-    cpucom_msg_set_cmd(tx_msg, DAT_105a76e8/*ROM*/);
-    cpucom_msg_set_data_len(tx_msg, (uint)DAT_105a76e9/*ROM*/);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a76e8/*ROM*/);
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a76e9/*ROM*/);
     tx_buf = (const uint8_t *)cpucom_get_tx_buf(self);
     count = (uint)DAT_105a76e9/*ROM*/;
     while (count != 0) {
       count--;
       self->shadow_buf[count] = tx_buf[count];
     }
-    cpucom_msg_set_data_ptr(tx_msg, self->shadow_buf);
-    cpucom_msg_set_reply_ctx(tx_msg, reply_ctx);
-    cpucom_msg_set_event_id(tx_msg, 0x1070001);
-    ret = cpucom_ch_base_submit_msg((int *)(void *)self, (uint32_t)tx_msg);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->shadow_buf));
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(reply_ctx));
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1070001);
+    ret = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     delete_signal_semaphore(self->lock_obj);
   }
   return ret;

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
 
 uint32_t cpucom_repost_request(void *param_1,uint8_t *param_2)
 
@@ -25,13 +26,13 @@ uint32_t cpucom_repost_request(void *param_1,uint8_t *param_2)
   int iVar7;
   void *pvVar8;
   
-  iVar3 = cpucom_msg_get_data_len(param_2);
-  pvVar4 = (void *)cpucom_msg_new(0,iVar3);
-  uVar5 = cpucom_msg_get_cmd(param_2);
-  cpucom_msg_set_cmd(pvVar4,uVar5);
-  cpucom_msg_set_data_len(pvVar4,iVar3);
-  iVar6 = cpucom_msg_get_data_ptr(pvVar4);
-  iVar7 = cpucom_msg_get_data_ptr(param_2);
+  iVar3 = cpucom_msg_get_data_len((CpucomMsg *)(uintptr_t)(param_2));
+  pvVar4 = (void *)cpucom_msg_new((CpucomMsg *)(uintptr_t)(0), iVar3);
+  uVar5 = cpucom_msg_get_cmd((CpucomMsg *)(uintptr_t)(param_2));
+  cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(pvVar4), uVar5);
+  cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(pvVar4), iVar3);
+  iVar6 = (uint32_t)(uintptr_t)cpucom_msg_get_data_ptr((CpucomMsg *)(uintptr_t)(pvVar4));
+  iVar7 = (uint32_t)(uintptr_t)cpucom_msg_get_data_ptr((CpucomMsg *)(uintptr_t)(param_2));
   iVar1 = 0;
   if (iVar3 != 0) {
     iVar3 = iVar3 + -3;
@@ -50,9 +51,9 @@ uint32_t cpucom_repost_request(void *param_1,uint8_t *param_2)
       iVar1 = iVar1 + 1;
     }
   }
-  pvVar8 = (void *)cpucom_msg_get_reply_ctx(param_2);
-  cpucom_msg_set_reply_ctx(pvVar4,pvVar8);
-  uVar5 = cpucom_msg_get_event_id(param_2);
-  cpucom_msg_set_event_id(pvVar4,uVar5);
+  pvVar8 = (void *)cpucom_msg_get_reply_ctx((CpucomMsg *)(uintptr_t)(param_2));
+  cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(pvVar4), (void *)(uintptr_t)(pvVar8));
+  uVar5 = cpucom_msg_get_event_id((CpucomMsg *)(uintptr_t)(param_2));
+  cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(pvVar4), uVar5);
   return (uint32_t)mbx_send_message((uint32_t *)((int)param_1 + 0x18),pvVar4,2);
 }

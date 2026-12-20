@@ -6,6 +6,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
+#include "cpucom_channel_base.h"
 #include "cpucom_pkt_z.h"
 #include "cpucom_sr_status.h"
 #include "cpucom_button_status.h"
@@ -50,7 +52,7 @@ CpucomStatusChannel *cpucom_status_channel_new(CpucomStatusChannel *self)
 
   if ((self != (CpucomStatusChannel *)0x0) ||
       (self = (CpucomStatusChannel *)heap_alloc((void *)0x33c), self != (CpucomStatusChannel *)0x0)) {
-    cpucom_ch_base_new((uint32_t *)(void *)self, 0xff, 0xff);
+    cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 0xff, 0xff);
     self->vtable = 0x105a6a14/*ROM*/;
     self->reply_vtable = 0x105a6aa4/*ROM*/;
     self->pkt_c = (void *)0x0;
@@ -100,7 +102,7 @@ void cpucom_status_channel_delete(CpucomStatusChannel *self, uint flags)
     self->vtable = 0x105a6a14/*ROM*/;
     self->reply_vtable = 0x105a6aa4/*ROM*/;
     cls_105a2be0_delete((void *)self->data_lock, 2);
-    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -117,11 +119,11 @@ uint32_t cpucom_status_channel_register_cmds(CpucomStatusChannel *self)
   uint32_t last_reg;
   int idx;
 
-  cpucom_ch_base_init((void *)self);
+  cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)((void *)self));
   forward_three_args_to_helper_10459d64((char *)self->data_lock, 1, 0x1f);
   last_reg = 0;
   for (idx = 0; idx < CPUCOM_STATUS_PKT_COUNT; idx++) {
-    last_reg = cpucom_ch_base_register_cmd((void *)self, (uint)*(const byte *)(idx * 2 + 0x105a5e06/*ROM*/));
+    last_reg = cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)((void *)self), (uint)*(const byte *)(idx * 2 + 0x105a5e06/*ROM*/));
   }
   pkt = heap_alloc((void *)0x14);
   if (pkt != (void *)0x0) {
@@ -670,31 +672,31 @@ char cpucom_status_dispatch_cmd_letter(CpucomStatusChannel *self, char cmd_lette
     }
   }
   switch (matched) {
-  case 0:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_c(self, rx_buf); break;
-  case 1:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_d(self, rx_buf); break;
-  case 2:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_w(self, rx_buf); break;
-  case 3:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_t(self, rx_buf); break;
-  case 4:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_m(self, rx_buf); break;
-  case 5:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_o(self, rx_buf); break;
-  case 6:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_q(self, rx_buf); break;
-  case 7:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_v(self, rx_buf); break;
-  case 8:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_fh(self, rx_buf, 0); break;
-  case 9:  rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_fh(self, rx_buf, 1); break;
-  case 10: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_j(self, rx_buf); break;
-  case 11: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_b(self, rx_buf); break;
-  case 12: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_k(self, rx_buf); break;
-  case 13: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_l(self, rx_buf); break;
-  case 14: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_r(self, rx_buf); break;
-  case 15: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_at(self, rx_buf); break;
-  case 16: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_gi(self, rx_buf, 0); break;
-  case 17: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_gi(self, rx_buf, 1); break;
-  case 18: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_s(self, rx_buf); break;
-  case 19: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_n(self, rx_buf); break;
-  case 20: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_u(self, rx_buf); break;
-  case 21: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_x(self, rx_buf); break;
-  case 22: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_a(self, rx_buf); break;
-  case 23: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_y(self, rx_buf); break;
-  case 24: rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self); cpucom_status_update_pkt_z(self, rx_buf); break;
+  case 0:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_c(self, rx_buf); break;
+  case 1:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_d(self, rx_buf); break;
+  case 2:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_w(self, rx_buf); break;
+  case 3:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_t(self, rx_buf); break;
+  case 4:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_m(self, rx_buf); break;
+  case 5:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_o(self, rx_buf); break;
+  case 6:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_q(self, rx_buf); break;
+  case 7:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_v(self, rx_buf); break;
+  case 8:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_fh(self, rx_buf, 0); break;
+  case 9:  rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_fh(self, rx_buf, 1); break;
+  case 10: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_j(self, rx_buf); break;
+  case 11: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_b(self, rx_buf); break;
+  case 12: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_k(self, rx_buf); break;
+  case 13: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_l(self, rx_buf); break;
+  case 14: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_r(self, rx_buf); break;
+  case 15: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_at(self, rx_buf); break;
+  case 16: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_gi(self, rx_buf, 0); break;
+  case 17: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_gi(self, rx_buf, 1); break;
+  case 18: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_s(self, rx_buf); break;
+  case 19: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_n(self, rx_buf); break;
+  case 20: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_u(self, rx_buf); break;
+  case 21: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_x(self, rx_buf); break;
+  case 22: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_a(self, rx_buf); break;
+  case 23: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_y(self, rx_buf); break;
+  case 24: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_z(self, rx_buf); break;
   default: break;
   }
   set_flg_obj(self->event_flg, 0x2);
@@ -1048,11 +1050,11 @@ int cpucom_status_send_request(CpucomStatusChannel *self, void *req_buf, int cmd
   result = 0;
   if (locked) {
     self->pending_req_id = cmd_idx + 1;
-    cpucom_msg_set_cmd(self->tx_msg, *(const uint8_t *)(cmd_idx * 2 + 0x105a5dd4/*ROM*/));
-    cpucom_msg_set_data_len(self->tx_msg, (uint)*(const byte *)(cmd_idx * 2 + 0x105a5dd5/*ROM*/));
-    cpucom_msg_set_reply_ctx(self->tx_msg, req_buf);
-    cpucom_msg_set_event_id(self->tx_msg, 0x1030001);
-    result = cpucom_ch_base_submit_msg((void *)self, (uint32_t)(uintptr_t)self->tx_msg);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(self->tx_msg), *(const uint8_t *)(cmd_idx * 2 + 0x105a5dd4/*ROM*/));
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(self->tx_msg), (uint)*(const byte *)(cmd_idx * 2 + 0x105a5dd5/*ROM*/));
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(self->tx_msg), (void *)(uintptr_t)(req_buf));
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(self->tx_msg), 0x1030001);
+    result = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)(uintptr_t)self->tx_msg));
     if (result == 0) {
       delete_signal_semaphore(self->lock_obj);
     }

@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "frv_intrinsics.h"
+#include "cpucom_channel_base.h"
 
 /* Genuine virtual-call inline helpers (ZERO field-getter pointer math) */
 

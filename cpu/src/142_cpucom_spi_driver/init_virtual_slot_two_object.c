@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_registry.h"
+#include "cpucom_msg.h"
 
 uint32_t init_virtual_slot_two_object(void *param_1)
 
@@ -27,12 +29,12 @@ uint32_t init_virtual_slot_two_object(void *param_1)
     pvVar1 = (void *)0x0;
   }
   else {
-    cpucom_msg_new(pvVar1,0);
+    cpucom_msg_new((CpucomMsg *)(uintptr_t)(pvVar1), 0);
   }
   *(void **)((int)param_1 + 0x28) = pvVar1;
-  cpucom_msg_set_data_ptr(pvVar1,(char *)((int)param_1 + 0x2c));
+  cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(pvVar1), (void *)(uintptr_t)((char *)((int)param_1 + 0x2c)));
   send_mailbox_message((int *)((int)param_1 + 0x18));
-  iVar2 = cpucom_registry_get_instance();
+  iVar2 = (uint32_t)(uintptr_t)cpucom_registry_get_instance();
   *(int *)((int)param_1 + 0x13c) = iVar2;
   *(void **)(iVar2 + 0x400) = param_1;
   return 1;

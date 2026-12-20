@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_base.h"
 
 uint32_t get_cpucom_context_field_2c(void *param_1)
 

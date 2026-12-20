@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_base.h"
 
 uint32_t override_parent_slot2(void *param_1)
 
 {
-  cpucom_ch_base_init(param_1);
+  cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)(param_1));
   return 1;
 }

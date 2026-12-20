@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
 
 /* WARNING: Instruction at (ram,0x10465a18) overlaps instruction at (ram,0x10465a16)
     */
@@ -38,18 +39,18 @@ uint32_t cpucom_spi_xfer(void *param_1,uint8_t *param_2,uint8_t *param_3)
   store_word_at_offset_0x20(param_1,1);
   invoke_virtual_transfer_on_context(param_1,0x32);
   pvVar8 = *(void **)((int)param_1 + 0xc);
-  uVar5 = cpucom_msg_get_cmd(param_2);
+  uVar5 = cpucom_msg_get_cmd((CpucomMsg *)(uintptr_t)(param_2));
   spi_write_byte(pvVar8,uVar5);
   set_flag_with_notify(*(void **)((int)param_1 + 0x10));
   cpucom_spi_wait_handshake(param_1);
   uVar5 = spi_read_byte(*(void **)((int)param_1 + 0xc));
-  cpucom_msg_set_cmd(param_3,uVar5);
+  cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(param_3), uVar5);
   spi_wait_flag_set(param_1);
   bVar6 = cpucom_handshake_ok(param_1);
   if (bVar6) {
     clear_flag_with_notify(*(void **)((int)param_1 + 0x10));
     store_word_at_offset_0x20(param_1,2);
-    uVar2 = cpucom_msg_get_data_len(param_2);
+    uVar2 = cpucom_msg_get_data_len((CpucomMsg *)(uintptr_t)(param_2));
     if (0xfe < uVar2) {
       uVar2 = 0;
     }
@@ -65,11 +66,11 @@ uint32_t cpucom_spi_xfer(void *param_1,uint8_t *param_2,uint8_t *param_3)
       if (bVar7 < 0xff) {
         uVar10 = (uint)bVar7;
       }
-      cpucom_msg_set_data_len((uint32_t *)param_3, uVar10);
+      cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)((uint32_t *)param_3), uVar10);
       spi_wait_flag_set(param_1);
       store_word_at_offset_0x20(param_1,3);
-      iVar11 = cpucom_msg_get_data_ptr(param_2);
-      iVar3 = cpucom_msg_get_data_ptr(param_3);
+      iVar11 = (uint32_t)(uintptr_t)cpucom_msg_get_data_ptr((CpucomMsg *)(uintptr_t)(param_2));
+      iVar3 = (uint32_t)(uintptr_t)cpucom_msg_get_data_ptr((CpucomMsg *)(uintptr_t)(param_3));
       uVar1 = uVar10;
       if (uVar10 <= uVar2) {
         uVar1 = uVar2;

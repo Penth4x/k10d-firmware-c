@@ -6,6 +6,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_msg.h"
+#include "cpucom_channel_base.h"
 #include "cpucom_batt_info.h"
 #include "cpucom_batt_channel.h"
 
@@ -25,7 +27,7 @@ CpucomBattChannel *cpucom_batt_channel_new(CpucomBattChannel *self)
 {
   if ((self != (CpucomBattChannel *)0x0) ||
       (self = (CpucomBattChannel *)heap_alloc((void *)0x6c), self != (CpucomBattChannel *)0x0)) {
-    cpucom_ch_base_new((uint32_t *)(void *)self, 6, 1);
+    cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 6, 1);
     self->vtable = 0x105a5cb4/*ROM*/;
     self->reply_vtable = 0x105a5d44/*ROM*/;
     cpucom_batt_info_new(&self->cached_info);
@@ -48,7 +50,7 @@ void cpucom_batt_channel_delete(CpucomBattChannel *self, uint flags)
     self->reply_vtable = 0x105a5d44/*ROM*/;
     cls_105a2be0_delete((void *)self->data_lock, 2);
     cpucom_batt_info_delete(&self->cached_info, 2);
-    cpucom_ch_base_delete((cls_105a7bf0 *)(void *)self, 0);
+    cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -60,10 +62,10 @@ void cpucom_batt_channel_delete(CpucomBattChannel *self, uint flags)
  * @end */
 void cpucom_batt_channel_register_cmds(CpucomBattChannel *self)
 {
-  cpucom_ch_base_init((void *)self);
+  cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)((void *)self));
   forward_three_args_to_helper_10459d64((char *)self->data_lock, 1, 0x1f);
-  cpucom_ch_base_register_cmd((void *)self, (uint)bRam105a5c60);
-  cpucom_ch_base_register_cmd((void *)self, (uint)bRam105a5c62);
+  cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)((void *)self), (uint)bRam105a5c60);
+  cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)((void *)self), (uint)bRam105a5c62);
 }
 
 /* @k10d cpucom_batt_get_info @ 0x1045cf74
@@ -114,14 +116,14 @@ uint32_t cpucom_batt_send_cmd(CpucomBattChannel *self, void *req_ctx, int cmd_se
     ok = 1;
     cpucom_msg_set_byte((void *)self, 0, payload_byte, 0xff);
     tbl_off = (int)((uint)(cmd_sel != 0) * 2);
-    cpucom_msg_set_cmd(self->tx_msg, DAT_105a5c5c[tbl_off]);
-    cpucom_msg_set_data_len(self->tx_msg, (uint)(byte)DAT_105a5c5d[tbl_off]);
+    cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(self->tx_msg), DAT_105a5c5c[tbl_off]);
+    cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(self->tx_msg), (uint)(byte)DAT_105a5c5d[tbl_off]);
     tx_buf = cpucom_get_tx_buf((void *)self);
-    cpucom_msg_set_data_ptr(self->tx_msg, tx_buf);
-    cpucom_msg_set_reply_ctx(self->tx_msg, (void *)self->reply_ctx);
-    cpucom_msg_set_event_id(self->tx_msg, 0x1020001);
+    cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(self->tx_msg), (void *)(uintptr_t)(tx_buf));
+    cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(self->tx_msg), (void *)self->reply_ctx);
+    cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(self->tx_msg), 0x1020001);
     eventflag_clr_flg(self->event_flg, 1);
-    sent = cpucom_ch_base_submit_msg((void *)self, (uint32_t)(uintptr_t)self->tx_msg);
+    sent = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)(uintptr_t)self->tx_msg));
     if (sent == 0) {
       invoke_virtual_slot_two_104272e4(self->lock_obj, 0x1020001, 0);
       invoke_listener_slot_two(self->lock_obj, 0x01020002, 0);
@@ -162,7 +164,7 @@ char cpucom_batt_dispatch_cmd_letter(CpucomBattChannel *self, char cmd_letter)
     }
   }
   if ((matched == 0) || (matched == 1)) {
-    rx_buf = cpucom_ch_base_get_rx_buf((int)(uintptr_t)self);
+    rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self));
     cpucom_batt_update_cached_info(self, (const void *)(uintptr_t)rx_buf);
     invoke_listener_slot_two(self->lock_obj, 0x01020002, 0);
   }

@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_registry.h"
+#include "cpucom_msg.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -53,20 +55,20 @@ void cpucom_poll_driver(void *param_1,uint8_t *param_2)
     /* Stock 0x1046654a..0x1046658c: 20-byte event record at r14-20 with byte fields
      * stored via stb at +0x04 (r14-16) and +0x0c (r14-8) for mode_ctrl_on_event 0x10001. */
     evt.status = *(uint32_t *)((int)param_1 + 0x130);
-    evt.out_cmd = cpucom_msg_get_cmd(param_2);
-    evt.out_size = cpucom_msg_get_data_len(param_2);
-    evt.in_cmd = cpucom_msg_get_cmd((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28)));
-    evt.in_size = cpucom_msg_get_data_len(*(void **)((int)param_1 + 0x28));
+    evt.out_cmd = cpucom_msg_get_cmd((CpucomMsg *)(uintptr_t)(param_2));
+    evt.out_size = cpucom_msg_get_data_len((CpucomMsg *)(uintptr_t)(param_2));
+    evt.in_cmd = cpucom_msg_get_cmd((CpucomMsg *)(uintptr_t)((uint8_t *)(*(uint32_t *)((int)param_1 + 0x28))));
+    evt.in_size = cpucom_msg_get_data_len((CpucomMsg *)(uintptr_t)(*(void **)((int)param_1 + 0x28)));
     invoke_virtual_slot_3_on_member_10466604(param_1, 0x10001, (uint32_t)&evt);
   }
-  piVar3 = (int *)cpucom_msg_get_reply_ctx(param_2);
+  piVar3 = (int *)cpucom_msg_get_reply_ctx((CpucomMsg *)(uintptr_t)(param_2));
   iVar2 = *piVar3;
   sVar1 = *(short *)(iVar2 + 0x10);
-  uVar4 = cpucom_msg_get_event_id(param_2);
+  uVar4 = cpucom_msg_get_event_id((CpucomMsg *)(uintptr_t)(param_2));
   (((vtbl_entry*)(iVar2))[2].fn)((int)piVar3 + (int)sVar1,uVar4,bVar5);
-  cpucom_msg_delete(param_2,3);
+  cpucom_msg_delete((CpucomMsg *)(uintptr_t)(param_2), 3);
   if (!bVar5) {
-    cpucom_registry_dispatch_rx(*(void **)((int)param_1 + 0x13c),*(uint8_t **)((int)param_1 + 0x28));
+    cpucom_registry_dispatch_rx((CpucomRegistry *)(uintptr_t)(*(void **)((int)param_1 + 0x13c)), (CpucomMsg *)(uintptr_t)(*(uint8_t **)((int)param_1 + 0x28)));
   }
   release_context_fields(*(void **)((int)param_1 + 0x24));
   return;

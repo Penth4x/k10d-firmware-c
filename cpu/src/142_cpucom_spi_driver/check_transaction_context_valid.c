@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_base.h"
 
 uint check_transaction_context_valid(int param_1)
 

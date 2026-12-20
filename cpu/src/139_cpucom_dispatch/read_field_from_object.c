@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_channel_base.h"
 
 uint read_field_from_object(int *param_1,int param_2)
 
@@ -17,7 +18,7 @@ uint read_field_from_object(int *param_1,int param_2)
   if (param_2 == 0xf) {
     uVar3 = (((vtbl_entry*)(*param_1))[11].fn)((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,1,0xff);
     sVar4 = (((vtbl_entry*)(*param_1))[11].fn)((int)((vtbl_entry*)(*param_1))[11].adj + (int)param_1,0,0xff);
-    uVar3 = cpucom_ch_base_pack_u16(param_1,uVar3,sVar4);
+    uVar3 = cpucom_ch_base_pack_u16((CpucomChannelBase *)(uintptr_t)(param_1), uVar3, sVar4);
     uVar2 = (uint)uVar3;
   }
   else {
