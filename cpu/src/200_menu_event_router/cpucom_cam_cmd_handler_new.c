@@ -1,4 +1,4 @@
-/* @k10d cls_105b5524_new @ 0x10497208
+/* @k10d cpucom_cam_cmd_handler_new @ 0x10497208
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b5524; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 /* WARNING: Instruction at (ram,0x10497222) overlaps instruction at (ram,0x10497220)
     */
 
-uint32_t * cls_105b5524_new(uint32_t *param_1)
+uint32_t * cpucom_cam_cmd_handler_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||

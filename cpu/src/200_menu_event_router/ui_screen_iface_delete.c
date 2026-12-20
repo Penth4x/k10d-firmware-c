@@ -1,4 +1,4 @@
-/* @k10d cls_105b51ec_delete @ 0x1049689c
+/* @k10d ui_screen_iface_delete @ 0x1049689c
  * name: verified (structural evidence: stores vtable 0x105b51ec to *this; heap_free(this) under (param_2 & 1))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b51ec_delete(cls_105b51ec *param_1,uint param_2)
+void ui_screen_iface_delete(cls_105b51ec *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b51ec *)0x0) {

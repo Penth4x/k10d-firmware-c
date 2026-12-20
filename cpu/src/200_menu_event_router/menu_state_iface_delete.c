@@ -1,4 +1,4 @@
-/* @k10d reset_vtable_and_free_if_flagged_104968f2 @ 0x104968f2
+/* @k10d menu_state_iface_delete @ 0x104968f2
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void reset_vtable_and_free_if_flagged_104968f2(cls_105b5224 *param_1, uint param_2)
+void menu_state_iface_delete(cls_105b5224 *param_1, uint param_2)
 
 {
   if ((param_1 != (cls_105b5224 *)0x0) && (param_1->field_0x0 = (uint32_t)&DAT_105b5224/*ROM*/, (param_2 & 1) != 0)) {

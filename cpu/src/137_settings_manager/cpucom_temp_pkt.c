@@ -17,7 +17,7 @@ CpucomTempPkt *cpucom_temp_pkt_new(CpucomTempPkt *self)
 {
   if ((self != NULL) ||
       (self = (CpucomTempPkt *)heap_alloc((void *)sizeof(CpucomTempPkt)), self != NULL)) {
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6f3c/*ROM*/;
     self->data[0] = 0;
   }
@@ -37,7 +37,7 @@ void cpucom_temp_pkt_delete(CpucomTempPkt *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6f3c/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

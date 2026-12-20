@@ -17,7 +17,7 @@ CpucomButtonStatus *cpucom_button_status_new(CpucomButtonStatus *self)
 {
   if ((self != NULL) ||
       (self = (CpucomButtonStatus *)heap_alloc((void *)sizeof(CpucomButtonStatus)), self != NULL)) {
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a705c/*ROM*/;
     int i;
     for (i = 0; i < 9; i++) {
@@ -40,7 +40,7 @@ void cpucom_button_status_delete(CpucomButtonStatus *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a705c/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

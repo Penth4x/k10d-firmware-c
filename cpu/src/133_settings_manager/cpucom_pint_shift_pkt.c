@@ -18,7 +18,7 @@ CpucomPintShiftPkt *cpucom_pint_shift_pkt_new(CpucomPintShiftPkt *self)
   if ((self != NULL) ||
       (self = (CpucomPintShiftPkt *)heap_alloc((void *)sizeof(CpucomPintShiftPkt)), self != NULL)) {
     int i;
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6b4c/*ROM*/;
     for (i = 0; i < 2; i++) {
       self->data[i] = 0;
@@ -40,7 +40,7 @@ void cpucom_pint_shift_pkt_delete(CpucomPintShiftPkt *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6b4c/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -53,7 +53,7 @@ void cpucom_pint_shift_pkt_delete(CpucomPintShiftPkt *self, uint flags)
  * @end */
 int cpucom_pint_shift_pkt_get_field(CpucomPintShiftPkt *self)
 {
-  ushort val = pack_two_byte_value_10496952(self, (ushort)self->data[1], (ushort)self->data[0]);
+  ushort val = cpucom_packet_pack_u16(self, (ushort)self->data[1], (ushort)self->data[0]);
   return (int)(short)val;
 }
 

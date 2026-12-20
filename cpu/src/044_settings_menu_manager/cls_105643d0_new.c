@@ -17,7 +17,7 @@ cls_105643d0 * cls_105643d0_new(cls_105643d0 *param_1)
 {
   if ((param_1 != (cls_105643d0 *)0x0) ||
      (param_1 = (cls_105643d0 *)heap_alloc((void *)0x40), param_1 != (cls_105643d0 *)0x0)) {
-    cls_105b5224_new((cls_105b5224 *)param_1);
+    menu_state_iface_new((cls_105b5224 *)param_1);
     param_1->field_0x0 = (uintptr_t)((void *)0x105643d0/*ROM*/);
     param_1->field_0x4 = 0;
     ui_screen_new((UiScreenBase *)(uintptr_t)&param_1->field5_0x8);

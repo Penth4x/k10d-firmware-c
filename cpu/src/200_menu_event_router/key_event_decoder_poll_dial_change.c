@@ -1,11 +1,11 @@
-/* @k10d poll_keypad_state_change @ 0x10496c82
+/* @k10d key_event_decoder_poll_dial_change @ 0x10496c82
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
  *   Polls specific keypad key states and returns true if a tracked key state has changed.
  * summary:
  *   Dispatches on param_2 (key ID 0x22-0x2d) to query key state via extract_status_bitfield
- *   or check_status_item_asserted. Compares the result against cached values in SDRAM
+ *   or key_event_decoder_is_changed_and_pressed. Compares the result against cached values in SDRAM
  *   (0x8001051c-0x80010540) and updates the cache if changed. Returns true if the state
  *   differs from the previous cached value (or is not 0xffff).
  * @end */
@@ -18,7 +18,7 @@
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
+bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
 
 {
   int iVar1;
@@ -51,7 +51,7 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x25:
-      iVar1 = check_status_item_asserted((int)(param_1),(int)(0x29));
+      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x29));
       if (iVar1 != 0) {
         iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x29);
         if (iVar1 < 1) {
@@ -63,7 +63,7 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x26:
-      iVar1 = check_status_item_asserted((int)(param_1),(int)(0x29));
+      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x29));
       if (iVar1 != 0) {
         iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x29);
         if (iVar1 < 0) {
@@ -75,7 +75,7 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x27:
-      iVar1 = check_status_item_asserted((int)(param_1),(int)(0x2a));
+      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x2a));
       if (iVar1 != 0) {
         iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2a);
         if (iVar1 < 1) {
@@ -87,7 +87,7 @@ bool poll_keypad_state_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x28:
-      iVar1 = check_status_item_asserted((int)(param_1),(int)(0x2a));
+      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x2a));
       if (iVar1 != 0) {
         iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2a);
         if (iVar1 < 0) {

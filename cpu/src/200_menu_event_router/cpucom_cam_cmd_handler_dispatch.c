@@ -1,4 +1,4 @@
-/* @k10d dispatch_command_by_type_id @ 0x104972aa
+/* @k10d cpucom_cam_cmd_handler_dispatch @ 0x104972aa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
@@ -14,7 +14,7 @@
 /* WARNING: Instruction at (ram,0x10497d18) overlaps instruction at (ram,0x10497d16)
     */
 
-uint32_t dispatch_command_by_type_id(cls_105b5524 *param_1,uint32_t param_2,int param_3)
+uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,int param_3)
 
 {
   struct {

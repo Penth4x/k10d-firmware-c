@@ -1,4 +1,4 @@
-/* @k10d check_status_item_and_notify @ 0x10496aa2
+/* @k10d key_event_decoder_is_newly_pressed @ 0x10496aa2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-bool check_status_item_and_notify(cls_105b5410 *param_1,int param_2)
+bool key_event_decoder_is_newly_pressed(cls_105b5410 *param_1,int param_2)
 
 {
   int iVar1;

@@ -1,4 +1,4 @@
-/* @k10d pack_two_byte_value_10496952 @ 0x10496952
+/* @k10d cpucom_packet_pack_u16 @ 0x10496952
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-ushort pack_two_byte_value_10496952(void *param_1,ushort param_2,short param_3)
+ushort cpucom_packet_pack_u16(void *param_1,ushort param_2,short param_3)
 
 {
   return param_3 << 8 | param_2;

@@ -17,7 +17,7 @@ CpucomPktU *cpucom_pkt_u_new(CpucomPktU *self)
 {
   if ((self != NULL) ||
       (self = (CpucomPktU *)heap_alloc((void *)sizeof(CpucomPktU)), self != NULL)) {
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)0x105a6fcc/*ROM*/;
     self->data[0] = 0;
   }
@@ -37,7 +37,7 @@ void cpucom_pkt_u_delete(CpucomPktU *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)0x105a6fcc/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

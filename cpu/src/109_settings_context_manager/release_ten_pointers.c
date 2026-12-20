@@ -16,7 +16,7 @@ uint32_t release_ten_pointers(cls_1059ebd0 *param_1)
     return_1_stub_1042a3c0((uint32_t)(param_1->field_0x8), (uint32_t)(0));
   }
   if (param_1->field_0xc != 0) {
-    return_1_stub_104972a4((uint32_t)(param_1->field_0xc), (uint32_t)(0));
+    cpucom_cam_cmd_handler_start((uint32_t)(param_1->field_0xc), (uint32_t)(0));
   }
   if (param_1->field_0x10 != 0) {
     return_1_stub_1042bc22((uint32_t)(param_1->field_0x10), (uint32_t)(0));

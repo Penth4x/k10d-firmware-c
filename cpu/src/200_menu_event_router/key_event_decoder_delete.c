@@ -1,4 +1,4 @@
-/* @k10d cls_105b5410_delete @ 0x104969b8
+/* @k10d key_event_decoder_delete @ 0x104969b8
  * name: verified (structural evidence: stores vtable 0x105b5410 to *this; heap_free(this) under (param_2 & 1))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-void cls_105b5410_delete(cls_105b5410 *param_1,uint param_2)
+void key_event_decoder_delete(cls_105b5410 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b5410 *)0x0) {

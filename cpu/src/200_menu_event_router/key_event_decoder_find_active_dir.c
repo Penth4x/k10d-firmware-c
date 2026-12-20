@@ -1,4 +1,4 @@
-/* @k10d find_first_asserted_status_item @ 0x1049712c
+/* @k10d key_event_decoder_find_active_dir @ 0x1049712c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
@@ -9,7 +9,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t find_first_asserted_status_item(cls_105b5410 *param_1)
+uint32_t key_event_decoder_find_active_dir(cls_105b5410 *param_1)
 
 {
   int iVar1;

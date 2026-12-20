@@ -6068,7 +6068,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b51ec_delete
+	.DATA.L	_ui_screen_iface_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6083,7 +6083,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_104968f2
+	.DATA.L	_menu_state_iface_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6100,7 +6100,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_10496932
+	.DATA.L	_cpucom_packet_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6119,24 +6119,24 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5410_delete
+	.DATA.L	_key_event_decoder_delete
 	.DATA.L	0x00000000
-	.DATA.L	_query_status_item_by_index
+	.DATA.L	_key_event_decoder_is_pressed
 	.DATA.L	0x00000000
-	.DATA.L	_forward_value_to_virtual_slot
+	.DATA.L	_key_event_decoder_is_released
 	.DATA.L	0x00000000
-	.DATA.L	_check_status_item_and_notify
+	.DATA.L	_key_event_decoder_is_newly_pressed
 	.DATA.L	0x00000000
-	.DATA.L	_check_status_item_release
+	.DATA.L	_key_event_decoder_is_newly_released
 	.DATA.L	0x00000000
-	.DATA.L	_poll_keypad_state_change
+	.DATA.L	_key_event_decoder_poll_dial_change
 	.DATA.L	0x00000000
-	.DATA.L	_find_index_in_static_array
+	.DATA.L	_key_event_decoder_get_dial_index
 	.SECTION	VT_105b5524, CONST, LOCATE=0x105b5524
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5524_delete
+	.DATA.L	_cpucom_cam_cmd_handler_delete
 	.SECTION	VT_105b55bc, CONST, LOCATE=0x105b55bc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

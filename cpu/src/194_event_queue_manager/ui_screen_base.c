@@ -436,7 +436,7 @@ UiScreenBase * ui_screen_new(UiScreenBase *obj)
 
   if ((obj != (UiScreenBase *)0x0) ||
      (obj = (UiScreenBase *)heap_alloc((void *)0x20), obj != (UiScreenBase *)0x0)) {
-    cls_105b51ec_new((void *)obj);
+    ui_screen_iface_new((void *)obj);
     cls_1059e4e0_new((uint32_t *)((char *)obj + 4));
     cls_1059e458_new((cls_1059e458 *)((char *)obj + 8));
     *(uint32_t *)((char *)obj + 0) = (uint32_t)&DAT_105b4254/*ROM*/;
@@ -479,7 +479,7 @@ void ui_screen_delete(UiScreenBase *self, uint flags)
     }
     reset_vtable_and_free_if_owned_10428142(&self->base_1059e458, 0);
     reset_vtable_and_free_if_flagged_10428264(&self->base_1059e4e0, 0);
-    cls_105b51ec_delete((cls_105b51ec *)self, 0);
+    ui_screen_iface_delete((cls_105b51ec *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

@@ -1,4 +1,4 @@
-/* @k10d poll_virtual_status_flag @ 0x10497198
+/* @k10d key_event_decoder_poll_released_dir @ 0x10497198
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int poll_virtual_status_flag(cls_105b5410 *param_1)
+int key_event_decoder_poll_released_dir(cls_105b5410 *param_1)
 
 {
   int iVar1;

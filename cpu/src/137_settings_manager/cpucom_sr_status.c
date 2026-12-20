@@ -17,7 +17,7 @@ CpucomSrStatus *cpucom_sr_status_new(CpucomSrStatus *self)
 {
   if ((self != NULL) ||
       (self = (CpucomSrStatus *)heap_alloc((void *)sizeof(CpucomSrStatus)), self != NULL)) {
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a70a4/*ROM*/;
     int i;
     for (i = 0; i < 4; i++) {
@@ -40,7 +40,7 @@ void cpucom_sr_status_delete(CpucomSrStatus *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a70a4/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

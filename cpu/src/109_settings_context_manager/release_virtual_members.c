@@ -37,7 +37,7 @@ void release_virtual_members(cls_1059ebd0 *param_1)
   }
   param_1->field_0x8 = (uintptr_t)((void *)0x0);
   if (param_1->field_0xc != 0) {
-    empty_stub_104972a8((uint32_t)(0));
+    cpucom_cam_cmd_handler_stop((uint32_t)(0));
     piVar1 = (int *)param_1->field_0xc;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);

@@ -1,4 +1,4 @@
-/* @k10d find_index_in_static_array @ 0x10496f62
+/* @k10d key_event_decoder_get_dial_index @ 0x10496f62
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -23,7 +23,7 @@
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int find_index_in_static_array(cls_105b5410 *param_1,uint32_t param_2)
+int key_event_decoder_get_dial_index(cls_105b5410 *param_1,uint32_t param_2)
 
 {
   int iVar1;

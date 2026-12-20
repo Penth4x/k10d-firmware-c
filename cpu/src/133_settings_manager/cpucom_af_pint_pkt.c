@@ -18,7 +18,7 @@ CpucomAfPintPkt *cpucom_af_pint_pkt_new(CpucomAfPintPkt *self)
   if ((self != NULL) ||
       (self = (CpucomAfPintPkt *)heap_alloc((void *)sizeof(CpucomAfPintPkt)), self != NULL)) {
     int i;
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6cb4/*ROM*/;
     for (i = 0; i < 4; i++) {
       self->data[i] = 0;
@@ -40,7 +40,7 @@ void cpucom_af_pint_pkt_delete(CpucomAfPintPkt *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6cb4/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -56,7 +56,7 @@ void cpucom_af_pint_pkt_delete(CpucomAfPintPkt *self, uint flags)
  * summary:
  *   The function branches on param_2: if 0 it reads bytes at offsets 4 and 5 of param_1, if
  *   1 it reads bytes at offsets 6 and 7, otherwise it returns 0. The high and low bytes are
- *   passed to pack_two_byte_value_10496952 along with the object pointer, and the 16-bit
+ *   passed to cpucom_packet_pack_u16 along with the object pointer, and the 16-bit
  *   result is returned. It is virtual slot 2 of a small 8-byte class, suggesting it exposes
  *   one of two stored 16-bit fields.
  * @end */
@@ -69,11 +69,11 @@ int cpucom_af_pint_pkt_get_field(CpucomAfPintPkt *self, int index)
   if (index == 0) {
     lo = self->data[1];
     hi = self->data[0];
-    val = pack_two_byte_value_10496952(self, (ushort)lo, (ushort)hi);
+    val = cpucom_packet_pack_u16(self, (ushort)lo, (ushort)hi);
   } else if (index == 1) {
     lo = self->data[3];
     hi = self->data[2];
-    val = pack_two_byte_value_10496952(self, (ushort)lo, (ushort)hi);
+    val = cpucom_packet_pack_u16(self, (ushort)lo, (ushort)hi);
   }
   return (int)(short)val;
 }

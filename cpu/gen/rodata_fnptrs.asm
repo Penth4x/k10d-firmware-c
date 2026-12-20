@@ -10408,13 +10408,13 @@
 	.SECTION	FP_105b50d4, CONST, LOCATE=0x105b50d4
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b5454, CONST, LOCATE=0x105b5454
-	.DATA.L	_FUN_104969fc
+	.DATA.L	_key_event_decoder_copy_record
 	.SECTION	FP_105b545c, CONST, LOCATE=0x105b545c
-	.DATA.L	_FUN_10496a46
+	.DATA.L	_key_event_decoder_get_record
 	.SECTION	FP_105b5464, CONST, LOCATE=0x105b5464
-	.DATA.L	_find_first_asserted_status_item
+	.DATA.L	_key_event_decoder_find_active_dir
 	.SECTION	FP_105b546c, CONST, LOCATE=0x105b546c
-	.DATA.L	_poll_virtual_status_flag
+	.DATA.L	_key_event_decoder_poll_released_dir
 	.SECTION	FP_105b5538, CONST, LOCATE=0x105b5538
 	.DATA.L	_FUN_1042b9c6
 	.SECTION	FP_105b5540, CONST, LOCATE=0x105b5540
@@ -10422,7 +10422,7 @@
 	.SECTION	FP_105b5548, CONST, LOCATE=0x105b5548
 	.DATA.L	_return_0x81_stub_1042b9e6
 	.SECTION	FP_105b5550, CONST, LOCATE=0x105b5550
-	.DATA.L	_dispatch_command_by_type_id
+	.DATA.L	_cpucom_cam_cmd_handler_dispatch
 	.SECTION	FP_105b5620, CONST, LOCATE=0x105b5620
 	.DATA.L	_exif_tag_parser_is_sub_ifd_tag
 	.SECTION	FP_105b563c, CONST, LOCATE=0x105b563c

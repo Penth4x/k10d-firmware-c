@@ -1,6 +1,6 @@
-/* @k10d FUN_104969fc @ 0x104969fc
+/* @k10d key_event_decoder_copy_record @ 0x104969fc
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 74 bytes)
- * unit: 200_menu_event_router (address-natural: after cls_105b5410_delete 0x104969b8)
+ * unit: 200_menu_event_router (address-natural: after key_event_decoder_delete 0x104969b8)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void FUN_104969fc(int param_1,int param_2)
+void key_event_decoder_copy_record(int param_1,int param_2)
 
 {
   int iVar1;

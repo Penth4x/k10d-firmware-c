@@ -18,7 +18,7 @@ CpucomPktM *cpucom_pkt_m_new(CpucomPktM *self)
   if ((self != NULL) ||
       (self = (CpucomPktM *)heap_alloc((void *)sizeof(CpucomPktM)), self != NULL)) {
     int i;
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6bdc/*ROM*/;
     for (i = 0; i < 32; i++) {
       self->data[i] = 0;
@@ -40,7 +40,7 @@ void cpucom_pkt_m_delete(CpucomPktM *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6bdc/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -57,13 +57,13 @@ void cpucom_pkt_m_delete(CpucomPktM *self, uint flags)
  *   The function indexes a global array of 4-byte entries at param_2 to get an offset. It
  *   adds this offset to the object pointer param_1 and reads two consecutive bytes (at
  *   offset+5 and offset+4) as unsigned shorts. These two values are passed as arguments to
- *   pack_two_byte_value_10496952 along with the object pointer. The function is virtual
+ *   cpucom_packet_pack_u16 along with the object pointer. The function is virtual
  *   slot 2 of class cls_105a6bdc.
  * @end */
 uint cpucom_pkt_m_get_field(CpucomPktM *self, int field_idx)
 {
   int byte_off = *(int *)(field_idx * 8 + 0x105a60c4/*ROM*/);
-  ushort val = pack_two_byte_value_10496952(
+  ushort val = cpucom_packet_pack_u16(
       self, (ushort)self->data[byte_off + 1], (ushort)self->data[byte_off]);
   return (uint)val;
 }

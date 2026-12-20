@@ -14,7 +14,7 @@
  *   The function accepts a pointer to a 0x46-byte structure. If the pointer is NULL, it
  *   allocates 0x46 bytes using heap_alloc. It then zero-fills the first 0x2e bytes (23
  *   words) and the last 0x18 bytes (6 words), leaving the bytes at offsets 0x2e through
- *   0x3d uninitialized. The caller is dispatch_command_by_type_id.
+ *   0x3d uninitialized. The caller is cpucom_cam_cmd_handler_dispatch.
  * @end */
 void cpucom_d1_packet_new(CpucomD1Packet *self)
 {

@@ -1,4 +1,4 @@
-/* @k10d forward_value_to_virtual_slot @ 0x10496a88
+/* @k10d key_event_decoder_is_released @ 0x10496a88
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-void forward_value_to_virtual_slot(cls_105b5410 *param_1,int param_2)
+void key_event_decoder_is_released(cls_105b5410 *param_1,int param_2)
 
 {
   status_item_released((KeyRecord *)(uintptr_t)((void *)(&param_1->field_0x4)), *(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));

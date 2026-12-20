@@ -1034,7 +1034,7 @@ int cpucom_cam_cmd_0xb2(CpucomCameraChannel *self)
  * summary:
  *   The function stores param_2 through param_5 into a local stack array. It then calls
  *   cpucom_cam_send_cmd with param_1, param_1+1, the constant 0x2d, a pointer to
- *   the stack buffer, and 0. The caller is dispatch_command_by_type_id. The specific role
+ *   the stack buffer, and 0. The caller is cpucom_cam_cmd_handler_dispatch. The specific role
  *   of the helper and the meaning of the constant 0x2d are not determinable from the
  *   provided context.
  * @end */

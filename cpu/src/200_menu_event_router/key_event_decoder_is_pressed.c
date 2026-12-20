@@ -1,4 +1,4 @@
-/* @k10d query_status_item_by_index @ 0x10496a4a
+/* @k10d key_event_decoder_is_pressed @ 0x10496a4a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
@@ -9,7 +9,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t query_status_item_by_index(cls_105b5410 *param_1,int param_2)
+uint32_t key_event_decoder_is_pressed(cls_105b5410 *param_1,int param_2)
 
 {
   uint32_t uVar1;

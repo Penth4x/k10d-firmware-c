@@ -18,7 +18,7 @@ CpucomReleaseCount *cpucom_release_count_new(CpucomReleaseCount *self)
   if ((self != NULL) ||
       (self = (CpucomReleaseCount *)heap_alloc((void *)sizeof(CpucomReleaseCount)), self != NULL)) {
     int i;
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6e64/*ROM*/;
     for (i = 0; i < 4; i++) {
       self->data[i] = 0;
@@ -40,7 +40,7 @@ void cpucom_release_count_delete(CpucomReleaseCount *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6e64/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -53,7 +53,7 @@ void cpucom_release_count_delete(CpucomReleaseCount *self, uint flags)
  * @end */
 uint cpucom_release_count_get_field(CpucomReleaseCount *self)
 {
-  return pack_bytes_into_uint32(
+  return cpucom_packet_pack_u32(
       self, (uint)self->data[3], (uint)self->data[2],
       (uint)self->data[1], self->data[0]);
 }

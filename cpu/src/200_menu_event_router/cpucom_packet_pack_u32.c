@@ -1,4 +1,4 @@
-/* @k10d pack_bytes_into_uint32 @ 0x10496964
+/* @k10d cpucom_packet_pack_u32 @ 0x10496964
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint pack_bytes_into_uint32(void *param_1,uint param_2,int param_3,int param_4,byte param_5)
+uint cpucom_packet_pack_u32(void *param_1,uint param_2,int param_3,int param_4,byte param_5)
 
 {
   return (uint)param_5 << 0x18 | param_4 << 0x10 | param_3 << 8 | param_2;

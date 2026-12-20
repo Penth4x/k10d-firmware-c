@@ -1,4 +1,4 @@
-/* @k10d cls_105b5264_new @ 0x10496912
+/* @k10d cpucom_packet_base_new @ 0x10496912
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b5264; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b5264_new(cls_105b5264 *obj)
+void cpucom_packet_base_new(cls_105b5264 *obj)
 
 {
   if ((obj != 0) ||

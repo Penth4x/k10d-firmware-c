@@ -18,7 +18,7 @@ CpucomEepromDumpPkt *cpucom_eeprom_dump_pkt_new(CpucomEepromDumpPkt *self)
   if ((self != NULL) ||
       (self = (CpucomEepromDumpPkt *)heap_alloc((void *)sizeof(CpucomEepromDumpPkt)), self != NULL)) {
     int i;
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6c24/*ROM*/;
     for (i = 0; i < 32; i++) {
       self->data[i] = 0;
@@ -40,7 +40,7 @@ void cpucom_eeprom_dump_pkt_delete(CpucomEepromDumpPkt *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6c24/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -57,14 +57,14 @@ void cpucom_eeprom_dump_pkt_delete(CpucomEepromDumpPkt *self, uint flags)
  *   The function retrieves an integer offset from the global array at 0x105a6144 using
  *   param_2 as the index. It then reads two consecutive bytes from the buffer pointed to by
  *   param_1 at the calculated offset (param_1 + 4 + offset). These two bytes are passed as
- *   arguments to pack_two_byte_value_10496952, and the result is returned. The role of
- *   pack_two_byte_value_10496952 is unknown, so the specific data being processed cannot be
+ *   arguments to cpucom_packet_pack_u16, and the result is returned. The role of
+ *   cpucom_packet_pack_u16 is unknown, so the specific data being processed cannot be
  *   determined.
  * @end */
 uint cpucom_eeprom_dump_pkt_get_field(CpucomEepromDumpPkt *self, int field_idx)
 {
   int byte_off = *(int *)(field_idx * 8 + 0x105a6144/*ROM*/);
-  ushort val = pack_two_byte_value_10496952(
+  ushort val = cpucom_packet_pack_u16(
       self, (ushort)self->data[byte_off + 1], (ushort)self->data[byte_off]);
   return (uint)val;
 }

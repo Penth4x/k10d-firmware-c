@@ -1,4 +1,4 @@
-/* @k10d cls_105b5410_new @ 0x10496978
+/* @k10d key_event_decoder_new @ 0x10496978
  * name: verified (structural evidence: heap_alloc(0x44) when NULL; stores vtable 0x105b5410; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-cls_105b5410 * cls_105b5410_new(cls_105b5410 *param_1)
+cls_105b5410 * key_event_decoder_new(cls_105b5410 *param_1)
 
 {
   if ((param_1 != (cls_105b5410 *)0x0) ||

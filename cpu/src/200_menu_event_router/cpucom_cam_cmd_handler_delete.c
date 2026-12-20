@@ -1,4 +1,4 @@
-/* @k10d cls_105b5524_delete @ 0x1049724a
+/* @k10d cpucom_cam_cmd_handler_delete @ 0x1049724a
  * name: verified (structural evidence: stores vtable 0x105b5524 to *this; heap_free(this) under (param_2 & 1))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b5524_delete(cls_105b5524 *param_1, uint param_2)
+void cpucom_cam_cmd_handler_delete(cls_105b5524 *param_1, uint param_2)
 
 {
   if (param_1 != (cls_105b5524 *)0x0) {

@@ -1,4 +1,4 @@
-/* @k10d cls_105b51ec_new @ 0x10496868
+/* @k10d ui_screen_iface_new @ 0x10496868
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b51ec; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e490 * cls_105b51ec_new(cls_105b51ec *obj)
+cls_1059e490 * ui_screen_iface_new(cls_105b51ec *obj)
 {
   if (obj == NULL) {
     obj = (cls_105b51ec *)heap_alloc((void *)4);

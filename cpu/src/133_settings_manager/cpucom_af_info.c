@@ -18,7 +18,7 @@ CpucomAfInfo *cpucom_af_info_new(CpucomAfInfo *self)
   if ((self != NULL) ||
       (self = (CpucomAfInfo *)heap_alloc((void *)sizeof(CpucomAfInfo)), self != NULL)) {
     int i;
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6b04/*ROM*/;
     for (i = 0; i < 12; i++) {
       self->data[i] = 0;
@@ -40,7 +40,7 @@ void cpucom_af_info_delete(CpucomAfInfo *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6b04/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -54,9 +54,9 @@ void cpucom_af_info_delete(CpucomAfInfo *self, uint flags)
  *   Extracts a bitfield from a parameter table entry and passes it to a helper function.
  * summary:
  *   The function selects a table entry based on param_2, extracts a byte and a mask/shift
- *   value from the entry, and calls pack_two_byte_value_10496952 with the extracted values.
+ *   value from the entry, and calls cpucom_packet_pack_u16 with the extracted values.
  *   It handles special cases for param_2 values 0, 3, and 8, using different offsets and
- *   masks. The result of pack_two_byte_value_10496952 is returned.
+ *   masks. The result of cpucom_packet_pack_u16 is returned.
  * @end */
 int cpucom_af_info_get_field(CpucomAfInfo *self, int field_idx)
 {
@@ -78,7 +78,7 @@ int cpucom_af_info_get_field(CpucomAfInfo *self, int field_idx)
     return (int)(uint)(self->data[byte_off] & DAT_105a5fd0/*ROM*/[row]) >>
            (DAT_105a5fd1/*ROM*/[row] & 0x1fu);
   }
-  val = pack_two_byte_value_10496952(self, (ushort)lo, (ushort)hi);
+  val = cpucom_packet_pack_u16(self, (ushort)lo, (ushort)hi);
   return (int)(uint)val;
 }
 

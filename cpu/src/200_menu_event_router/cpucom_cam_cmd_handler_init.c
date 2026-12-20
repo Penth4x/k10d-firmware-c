@@ -1,4 +1,4 @@
-/* @k10d copy_two_fields_from_global @ 0x10497280
+/* @k10d cpucom_cam_cmd_handler_init @ 0x10497280
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "cpucom_channel_mgr.h"
 
-uint32_t copy_two_fields_from_global(int param_1, uint32_t param_x1)
+uint32_t cpucom_cam_cmd_handler_init(int param_1, uint32_t param_x1)
 
 {
   int iVar1;

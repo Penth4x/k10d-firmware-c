@@ -17,7 +17,7 @@ CpucomPktZ *cpucom_pkt_z_new(CpucomPktZ *self)
 {
   if ((self != NULL) ||
       (self = (CpucomPktZ *)heap_alloc((void *)sizeof(CpucomPktZ)), self != NULL)) {
-    cls_105b5264_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((cls_105b5264 *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a70ec/*ROM*/;
     int i;
     for (i = 0; i < 6; i++) {
@@ -40,7 +40,7 @@ void cpucom_pkt_z_delete(CpucomPktZ *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a70ec/*ROM*/;
-    reset_vtable_and_free_if_flagged_10496932((uint32_t *)self, 0);
+    cpucom_packet_base_delete((uint32_t *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -56,8 +56,8 @@ void cpucom_pkt_z_delete(CpucomPktZ *self, uint flags)
  * summary:
  *   The function branches on param_2 to select two bytes from the object pointed to by
  *   param_1. For indices 0, 1, and 3, it reads a specific byte pair and calls
- *   pack_two_byte_value_10496952. For index 2, it reads four bytes and calls
- *   pack_bytes_into_uint32. The return value is the result of the called helper function.
+ *   cpucom_packet_pack_u16. For index 2, it reads four bytes and calls
+ *   cpucom_packet_pack_u32. The return value is the result of the called helper function.
  * @end */
 uint cpucom_pkt_z_get_field(CpucomPktZ *self, int field_idx)
 {
@@ -70,7 +70,7 @@ uint cpucom_pkt_z_get_field(CpucomPktZ *self, int field_idx)
     hi = (ushort)self->data[3];
     lo = (ushort)self->data[2];
   } else if (field_idx == 2) {
-    return pack_bytes_into_uint32(
+    return cpucom_packet_pack_u32(
         self, (uint)self->data[3], (uint)self->data[2], (uint)self->data[1], self->data[0]);
   } else if (field_idx == 3) {
     hi = (ushort)self->data[5];
@@ -78,7 +78,7 @@ uint cpucom_pkt_z_get_field(CpucomPktZ *self, int field_idx)
   } else {
     return 0u;
   }
-  return (uint)pack_two_byte_value_10496952(self, hi, lo);
+  return (uint)cpucom_packet_pack_u16(self, hi, lo);
 }
 
 /* @k10d cpucom_pkt_z_has_field @ 0x10460f1c

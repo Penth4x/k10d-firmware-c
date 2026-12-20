@@ -1,4 +1,4 @@
-/* @k10d check_status_item_asserted @ 0x104971d4
+/* @k10d key_event_decoder_is_changed_and_pressed @ 0x104971d4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-uint32_t check_status_item_asserted(int param_1,int param_2)
+uint32_t key_event_decoder_is_changed_and_pressed(int param_1,int param_2)
 
 {
   bool bVar2;
