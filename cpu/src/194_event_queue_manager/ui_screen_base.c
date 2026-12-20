@@ -9,6 +9,7 @@
 #include "osd_event_mgr.h"
 #include "osd_surface_mgr.h"
 #include "ui_screen_base.h"
+#include "osd_triple_buffer.h"
 
 /* @k10d ui_screen_set_record @ 0x10491ec8
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
@@ -771,4 +772,408 @@ uint32_t ui_screen_stub_true_noarg(void)
 
 {
   return 1;
+}
+
+/* @k10d ui_screen_destroy_event_ctx @ 0x104924d4
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Reads the 32-bit value at offset 0x18 of the object in param_1 and passes it to
+ *   destroy_twai_sem_object.
+ * summary:
+ *   A one-line wrapper that dereferences param_1 + 0x18 and forwards that value as the sole
+ *   argument to destroy_twai_sem_object. No other side effects or state changes are visible
+ *   in this function. The role of the callee and the meaning of the 0x18 field are not
+ *   established by the available information.
+ * @end */
+
+void ui_screen_destroy_event_ctx(int param_1)
+
+{
+  destroy_twai_sem_object(*(uint32_t *)(param_1 + 0x18));
+  return;
+}
+
+/* @k10d ui_request_sync @ 0x104924e6
+ * name: verified (structural evidence: decomp + emulator flag log: set by 0x1049248a in ui_request_dispatch, waited here)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Posts a UI request (code 2/4/8/0x10/0x20/0x40/0x80/0x100) to the UI task queue and
+ *   waits on flag 0x80048f20 for that code to complete.
+ * summary:
+ *   VERIFIED: decomp + emulator flag log: set by 0x1049248a in ui_request_dispatch, waited
+ *   here
+ * @end */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void ui_request_sync(int param_1,int param_2)
+
+{
+  void *pv_alloc_;
+  int iVar1;
+  int iVar2;
+  uint32_t uVar3;
+  uint32_t uStack_c;
+  
+  uVar3 = 0;
+  iVar2 = 1;
+  iVar1 = 0;
+  do {
+    if (*(int *)(DAT_105b4214/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4218/*ROM*/ + iVar1);
+    }
+    if (*(int *)(DAT_105b421c/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4220/*ROM*/ + iVar1);
+    }
+    if (*(int *)(DAT_105b4224/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4228/*ROM*/ + iVar1);
+    }
+    if (*(int *)(DAT_105b422c/*ROM*/ + iVar1) == param_2) {
+      uVar3 = *(uint32_t *)(DAT_105b4230/*ROM*/ + iVar1);
+    }
+    iVar2 = iVar2 + -1;
+    iVar1 = iVar1 + 0x20;
+  } while (-1 < iVar2);
+  pv_alloc_ = heap_alloc((void *)0xc);
+  iVar1 = (uintptr_t)pv_alloc_;
+  if (iVar1 == 0) {
+    iVar1 = 0;
+  }
+  else {
+    osd_event_entry_alloc_record((uint32_t *)(iVar1));
+  }
+  ui_screen_set_flags((UiRequestMsg *)(uintptr_t)iVar1,uVar3);
+  ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)iVar1,(char *)(param_1 + 8));
+  call_kernel_with_short_id((uint32_t *)0x80048f28/*SDRAM*/);
+  set_flag_at_offset_0x21(*(uint32_t *)(param_1 + 0x18));
+  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(param_2));
+  if ((param_2 == 2) || (param_2 == 0x10)) {
+    uVar3 = 1;
+  }
+  else {
+    uVar3 = 0;
+  }
+  read_ui_state_field(*(uint32_t *)(param_1 + 0x18),iVar1,uVar3);
+  uStack_c = 0;
+  eventflag_wai_flg((uint32_t *)0x80048f20/*SDRAM*/,param_2,&uStack_c,_DAT_105a2af0/*ROM*/);
+  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(param_2));
+  check_kernel_call_success_10459d88((uint32_t *)0x80048f28/*SDRAM*/);
+  return;
+}
+
+/* @k10d ui_dispatch_request_handler @ 0x104925fe
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Executes a UI request by branching on a state field and invoking virtual methods or
+ *   helper functions.
+ * summary:
+ *   The function reads a state pointer from offset 0x10 of the input object. If the state
+ *   is null, it calls three helper functions (get_or_init_sram_block_1052b6fc,
+ *   osd_tb_select_buffer, transfer_sr_calibration_data/run_sr_state_machine) with
+ *   arguments derived from offset 0x14. If the state is non-null, it performs virtual calls
+ *   on the state object (slots at 0xac, 0x3c, 0x54), sets a global flag DAT_8001049c, and
+ *   calls osd_surface_mgr_invalidate_both and osd_surface_mgr_dispatch. It
+ *   always returns 1.
+ * @end */
+
+uint32_t ui_dispatch_request_handler(void *param_1)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+  uint32_t uVar4;
+  
+  iVar1 = *(int *)((int)param_1 + 0x10);
+  if (iVar1 == 0) {
+    uVar2 = get_or_init_sram_block_1052b6fc();
+    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)(*(int *)((int)param_1 + 0x14) + 4)));
+    transfer_sr_calibration_data((uint32_t *)(uVar2),(uint32_t)(uVar3),(uint32_t)(1));
+    uVar2 = get_or_init_sram_block_1052b6fc();
+    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(**(uint32_t **)((int)param_1 + 0x14)));
+    transfer_sr_calibration_data((uint32_t *)(uVar2),(uint32_t)(uVar3),(uint32_t)(0));
+    uVar2 = get_or_init_sram_block_1052b6fc();
+    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)(*(int *)((int)param_1 + 0x14) + 4)));
+    uVar4 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(**(uint32_t **)((int)param_1 + 0x14)));
+    run_sr_state_machine((int *)(uVar2),(uint32_t)(uVar3),(uint32_t)(uVar4));
+  }
+  else {
+    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[21].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[21].adj + iVar1,0);
+    if (DAT_8001049c/*SDRAM*/ == '\0') {
+      osd_surface_mgr_invalidate_both((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)));
+      DAT_8001049c/*SDRAM*/ = '\x01';
+    }
+    iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
+    (((vtbl_entry*)(iVar1))[7].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[7].adj);
+    iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
+    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
+    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)),(int)(1));
+  }
+  return 1;
+}
+
+/* @k10d ui_deactivate_request @ 0x1049270e
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Invokes a virtual method on a sub-object and calls a cleanup helper if the object is
+ *   active.
+ * summary:
+ *   Checks if the field at offset 0x10 of the input object is non-zero. If so, it performs
+ *   a virtual call on the sub-object at offset 0xc (slot 7) and then calls
+ *   ui_invalidate_active_view with the original object. Returns 1
+ *   unconditionally. Likely part of a UI request lifecycle management.
+ * @end */
+
+uint32_t ui_deactivate_request(void *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)((int)param_1 + 0x10);
+  if (iVar1 != 0) {
+    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[7].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[7].adj + iVar1);
+    ui_invalidate_active_view(param_1);
+  }
+  return 1;
+}
+
+/* @k10d ui_invalidate_active_view @ 0x1049273c
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Checks a nested object pointer and invokes two virtual methods on it if a condition is
+ *   met.
+ * summary:
+ *   Reads a pointer from offset 0x10 of the input parameter. If non-null, it performs a
+ *   virtual call on the object at offset 0xc of that nested pointer. If the result is non-
+ *   zero, it performs a second virtual call on the nested pointer and calls
+ *   osd_surface_mgr_dispatch with the value at offset 0x14 of the input parameter and
+ *   0. Returns 1 unconditionally.
+ * @end */
+
+uint32_t ui_invalidate_active_view(void *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)((int)param_1 + 0x10);
+  if ((iVar1 != 0) &&
+     (iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[9].fn)
+                        (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[9].adj + iVar1), iVar1 != 0)) {
+    iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
+    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
+    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)),0);
+  }
+  return 1;
+}
+
+/* @k10d ui_deactivate_screen @ 0x10492790
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Deactivates a UI screen object by calling two helpers and invoking a virtual method on
+ *   a sub-object.
+ * summary:
+ *   The function takes a pointer to a UI screen object. It calls clear_byte_at_offset_0x21
+ *   with the value at offset 0x18, then calls ui_wait_copy_status with the object
+ *   pointer. It then checks the pointer at offset 0x10; if non-null, it performs a virtual
+ *   call on the object at that pointer using the vtable entry at offset 0x5c. The caller is
+ *   ui_request_dispatch, suggesting this handles a screen deactivation or close request.
+ * @end */
+
+uint32_t ui_deactivate_screen(void *param_1)
+
+{
+  int iVar1;
+  
+  clear_byte_at_offset_0x21(*(uint32_t *)((int)param_1 + 0x18));
+  ui_wait_copy_status((int)param_1);
+  iVar1 = *(int *)((int)param_1 + 0x10);
+  if (iVar1 != 0) {
+    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[11].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[11].adj + iVar1);
+  }
+  return 1;
+}
+
+/* @k10d ui_process_pointer_event @ 0x104927ca
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Retrieves a pointer from an unknown helper and passes it to a second unknown helper.
+ * summary:
+ *   The function calls get_or_init_sram_block_1052b6fc to obtain a pointer, then passes
+ *   that pointer as an argument to call_three_helpers_on_struct_1052b8d6. It finally
+ *   returns the constant 1. The specific roles of the callees are unknown, so the
+ *   mechanical behavior is a simple get-and-process sequence.
+ * @end */
+
+uint32_t ui_process_pointer_event(uint32_t param_x0)
+
+{
+  uint32_t *puVar1;
+  
+  puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
+  call_three_helpers_on_struct_1052b8d6(puVar1);
+  return 1;
+}
+
+/* @k10d ui_set_event_ctx_byte @ 0x104927e2
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * @end */
+
+uint32_t ui_set_event_ctx_byte(void *param_1,uint8_t param_2)
+
+{
+  set_byte_at_offset_0x20_10492b6e(*(int *)((int)param_1 + 0x18),param_2);
+  return 1;
+}
+
+/* @k10d ui_set_display @ 0x104927f6
+ * name: verified (structural evidence: decomp: display_on_locked / display_off_locked on the global display object (0x1052b6fc))
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   UI request handler for codes 0x80/0x100: display on (param_2 != 0) or off.
+ * summary:
+ *   VERIFIED: decomp: display_on_locked / display_off_locked on the global display object
+ *   (0x1052b6fc)
+ * @end */
+
+uint32_t ui_set_display(void *param_1,int param_2)
+
+{
+  uint32_t *puVar1;
+  
+  puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
+  if (param_2 == 0) {
+    display_off_locked(puVar1);
+  }
+  else {
+    display_on_locked(puVar1);
+  }
+  return 1;
+}
+
+/* @k10d ui_poll_input_dispatch @ 0x10492824
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Polls an input source in a loop, dispatches valid events to the UI object, and triggers
+ *   a state change on specific event codes.
+ * summary:
+ *   The function initializes an input context via get_ui_root_object and checks readiness
+ *   with build_key_event_queue. It enters a loop that reads input data into a local buffer
+ *   using pop_stack_frame_and_swap and copies 8 bytes to a stack structure. It then
+ *   performs a virtual call on param_1 (slot 2) and, if successful, checks additional
+ *   object fields. If specific event codes (0x1e or 0xe6) are detected, it calls
+ *   ui_process_pointer_event. The function returns 1 upon completion.
+ * @end */
+
+uint32_t ui_poll_input_dispatch(int *param_1,int *param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  int aiStack_1c [3];
+  uint8_t local_10 [8];
+  
+  aiStack_1c[0] = get_ui_root_object();
+  iVar2 = build_key_event_queue(aiStack_1c[0],param_2);
+  if (iVar2 != 0) {
+    while( true ) {
+      pop_stack_frame_and_swap(local_10,aiStack_1c[0]);
+      aiStack_1c[2] = *(int *)(local_10 + 4);
+      aiStack_1c[1] = *(int *)local_10;
+      iVar1 = aiStack_1c[1];
+      if ((aiStack_1c[1] == 0xffff) ||
+         (iVar2 = (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1),
+         iVar2 == 0)) break;
+      iVar2 = param_1[4];
+      if (((iVar2 == 0) ||
+          (iVar2 = (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[20].fn)
+                             (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[20].adj + iVar2,iVar1), iVar2 == 0))
+         && ((iVar2 = *(int *)(param_1[3] + 8),
+             (**(code **)(iVar2 + 0x2c))
+                       (param_1[3] + (int)*(short *)(iVar2 + 0x28),iVar1,aiStack_1c[2]),
+             iVar1 == 0x1e || (iVar1 == 0xe6)))) {
+        ui_process_pointer_event((uint32_t)(param_1));
+      }
+    }
+  }
+  return 1;
+}
+
+/* @k10d ui_screen_stub_ret @ 0x104928e0
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * @end */
+
+uint32_t ui_screen_stub_ret(uint32_t param_1)
+{
+  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+  return (uint32_t)param_1;
+}
+
+/* @k10d ui_wait_copy_status @ 0x104928e2
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Polls a status flag until clear, then loops reading and copying an 8-byte value until a
+ *   sentinel is reached.
+ * summary:
+ *   The function first calls call_kernel_with_offset_arg with an offset from param_1 in a
+ *   loop until it returns 0, calling osd_event_entry_destroy in between. It then enters a
+ *   do-while loop that calls get_ui_root_object to get a value, passes it to
+ *   pop_stack_frame_and_swap to fill a local buffer, and copies 8 bytes from that buffer to
+ *   the stack. The loop continues until local_1c equals 0xffff. The specific subsystem is
+ *   not identifiable from the provided callees.
+ * @end */
+
+void ui_wait_copy_status(int param_1)
+
+{
+  int iVar1;
+  int local_1c;
+  uint8_t local_14 [8];
+  uint32_t uStack_c;
+  
+  uStack_c = 0;
+  iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
+  while (iVar1 != 0) {
+    osd_event_entry_destroy((int *)(uStack_c),(uint)(3));
+    iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
+  }
+  do {
+    iVar1 = get_ui_root_object();
+    pop_stack_frame_and_swap(local_14,iVar1);
+    local_1c = *(int *)(local_14 + 0);
+  } while (local_1c != 0xffff);
+  return;
+}
+
+/* @k10d ui_init_event_flag_objects @ 0x10492962
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 195_capture_event_handler (unit names are model-proposed)
+ * purpose:
+ *   Constructs two objects at fixed SDRAM addresses and passes two other SDRAM addresses to
+ *   an unknown helper.
+ * summary:
+ *   The function calls cls_105a2af8_new and cls_105a2be0_new with pointers 0x80048f20 and
+ *   0x80048f28 respectively, likely initializing object instances in SDRAM. It also calls
+ *   prepend_to_singly_linked_list twice with addresses 0x800104a4 and 0x800104b4. The
+ *   specific roles of these objects and the helper function are not determinable from the
+ *   provided pseudocode and callee list.
+ * @end */
+
+void ui_init_event_flag_objects(void)
+
+{
+  cls_105a2af8_new((cls_105a2af8 *)0x80048f20/*SDRAM*/);
+  prepend_to_singly_linked_list((void *)0x800104a4/*SDRAM*/);
+  cls_105a2be0_new((cls_105a2be0 *)0x80048f28/*SDRAM*/);
+  prepend_to_singly_linked_list((void *)0x800104b4/*SDRAM*/);
+  return;
 }
