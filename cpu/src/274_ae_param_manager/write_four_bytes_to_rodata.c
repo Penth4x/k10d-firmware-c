@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void write_four_bytes_to_rodata(uint32_t param_1,int param_2)
 

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool invoke_callback_if_param2_set(int param_1, int param_2, uint32_t param_x2)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void dispatch_virtual_slot5_with_branch(cls_105d6484 *param_1,uint32_t param_2,uint32_t param_3,int param_4,
                  uint32_t param_5)

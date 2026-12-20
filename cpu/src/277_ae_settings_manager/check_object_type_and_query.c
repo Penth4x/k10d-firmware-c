@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool check_object_type_and_query(uint32_t param_1,int param_2,void *param_3)
 

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void call_helper_twice_with_indices_1051a398(uint32_t param_1,int param_2)
 

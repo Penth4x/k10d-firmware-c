@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void loop_call_helper_with_index(uint32_t param_1,void *param_2,int param_3)
 

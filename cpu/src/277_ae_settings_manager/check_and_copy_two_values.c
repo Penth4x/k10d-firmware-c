@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool check_and_copy_two_values(uint32_t param_1,int param_2,void *param_3)
 

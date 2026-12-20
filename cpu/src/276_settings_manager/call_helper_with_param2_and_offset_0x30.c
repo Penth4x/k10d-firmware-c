@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void call_helper_with_param2_and_offset_0x30(int param_1,void *param_2)
 

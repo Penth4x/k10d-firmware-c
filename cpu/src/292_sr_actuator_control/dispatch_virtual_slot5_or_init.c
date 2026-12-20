@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 uint dispatch_virtual_slot5_or_init(cls_1061e470 *param_1,int param_2,uint32_t param_3,int param_4,
                  uint32_t param_5)

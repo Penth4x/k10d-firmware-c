@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 #include "cpucom_release_count.h"
 
 void compute_and_store_checksum(int param_1,int param_2)

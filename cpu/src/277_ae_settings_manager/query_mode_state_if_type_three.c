@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 uint32_t query_mode_state_if_type_three(uint32_t param_1,int *param_2,int param_3)
 

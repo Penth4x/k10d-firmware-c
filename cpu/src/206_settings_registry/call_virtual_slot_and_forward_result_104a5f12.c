@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void call_virtual_slot_and_forward_result_104a5f12(int param_1,int param_2)
 

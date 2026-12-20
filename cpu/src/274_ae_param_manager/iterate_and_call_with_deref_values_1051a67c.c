@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void iterate_and_call_with_deref_values_1051a67c(int param_1,int param_2)
 

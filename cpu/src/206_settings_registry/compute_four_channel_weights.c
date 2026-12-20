@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void compute_four_channel_weights(int param_1,void *param_2,uint32_t param_3)
 

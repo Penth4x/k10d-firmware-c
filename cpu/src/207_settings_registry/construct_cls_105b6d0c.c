@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 int construct_cls_105b6d0c(int param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)
 

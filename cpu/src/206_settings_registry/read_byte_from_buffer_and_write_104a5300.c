@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void read_byte_from_buffer_and_write_104a5300(int param_1,int param_2)
 

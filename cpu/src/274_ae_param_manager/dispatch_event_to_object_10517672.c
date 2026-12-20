@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 uint32_t dispatch_event_to_object_10517672(uint32_t param_1,int param_2)
 

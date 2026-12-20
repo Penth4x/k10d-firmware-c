@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool check_type_and_store_result(uint32_t param_1,int param_2,void *param_3)
 

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 #include "exif_makernote_visitor.h"
 
 /* @k10d exif_tag_visitor_base_new @ 0x1049b30c

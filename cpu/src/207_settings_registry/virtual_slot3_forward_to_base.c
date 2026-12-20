@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 uint32_t
 virtual_slot3_forward_to_base(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,

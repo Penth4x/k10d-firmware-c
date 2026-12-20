@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool call_helper_if_param2_nonzero_104d0666(int param_1, int param_2, uint32_t param_x2)
 

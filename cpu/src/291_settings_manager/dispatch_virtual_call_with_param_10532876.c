@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void dispatch_virtual_call_with_param_10532876(int param_1,uint32_t param_2)
 

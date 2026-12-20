@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void call_helper_if_flag_set_10533cde(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
                  uint32_t param_5)

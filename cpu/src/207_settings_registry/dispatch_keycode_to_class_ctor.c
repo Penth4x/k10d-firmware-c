@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 uint dispatch_keycode_to_class_ctor(uint32_t param_1,uint32_t param_2)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void map_mode_value_to_command(uint32_t param_1,void *param_2,int param_3)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 #include "exif_datetime_codec.h"
 
 bool check_and_copy_if_type_two(uint32_t param_1,int param_2,void *param_3)

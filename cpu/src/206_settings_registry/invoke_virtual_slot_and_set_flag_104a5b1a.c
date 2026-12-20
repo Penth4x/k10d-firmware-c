@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void invoke_virtual_slot_and_set_flag_104a5b1a(int param_1,int param_2)
 

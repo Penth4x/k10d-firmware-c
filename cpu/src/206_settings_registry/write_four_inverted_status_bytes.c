@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 #include "cpucom_pkt_n.h"
 
 void write_four_inverted_status_bytes(int param_1,int param_2)

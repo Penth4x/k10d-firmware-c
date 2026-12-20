@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void invoke_two_virtual_methods_1051d0bc(int param_1,int param_2)
 

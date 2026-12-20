@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool read_value_by_type_1051de34(uint32_t param_1,int param_2,void *param_3)
 

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void call_helper_with_zero_and_two_1051c868(uint32_t param_1,void *param_2)
 

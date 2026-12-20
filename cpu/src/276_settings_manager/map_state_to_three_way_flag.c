@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void map_state_to_three_way_flag(uint32_t param_1,void *param_2,int param_3)
 

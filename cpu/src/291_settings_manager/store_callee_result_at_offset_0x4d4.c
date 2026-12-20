@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void store_callee_result_at_offset_0x4d4(int param_1,void *param_2)
 

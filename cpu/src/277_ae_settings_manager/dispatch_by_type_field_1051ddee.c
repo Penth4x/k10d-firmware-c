@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 bool dispatch_by_type_field_1051ddee(uint32_t param_1,uint *param_2,void *param_3)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void write_four_bytes_to_mmio_block_104a5c9c(uint32_t param_1,void *param_2,uint32_t param_3)
 

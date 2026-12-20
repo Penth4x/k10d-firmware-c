@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void dispatch_param_by_type_1051cc98(uint32_t param_1,void *param_2,int param_3)
 

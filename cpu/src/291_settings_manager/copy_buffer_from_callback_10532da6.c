@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void copy_buffer_from_callback_10532da6(int param_1,uint32_t param_2)
 

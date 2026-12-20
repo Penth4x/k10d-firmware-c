@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 #include "exif_tag_filler_base.h"
 #include "exif_datetime_codec.h"
 #include "cpucom_body_status.h"

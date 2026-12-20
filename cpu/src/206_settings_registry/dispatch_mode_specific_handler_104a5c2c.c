@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void dispatch_mode_specific_handler_104a5c2c(int param_1,int param_2)
 

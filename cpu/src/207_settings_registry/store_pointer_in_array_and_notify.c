@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void store_pointer_in_array_and_notify(void *param_1,void *param_2,uint32_t param_3,int param_4)
 

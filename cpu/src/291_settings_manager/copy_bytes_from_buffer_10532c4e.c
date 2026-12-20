@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void copy_bytes_from_buffer_10532c4e(int param_1,uint32_t param_2)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 void invoke_virtual_method_on_nested_object_105327a6(int param_1,uint32_t param_2)
 

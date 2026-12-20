@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_tag_entry.h"
 
 uint32_t map_mode_status_to_code(uint32_t param_1,int param_2,void *param_3)
 
