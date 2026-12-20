@@ -1,0 +1,44 @@
+/* @k10d fwupdater_draw_com_err_switch @ 0x10469c80
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 148_bayer_decode_driver (unit names are model-proposed)
+ * purpose:
+ *   Writes two small configuration blocks to a device via a helper, selecting block content
+ *   based on a mode flag.
+ * summary:
+ *   The function calls fwupdater_draw_text_default twice with param_1 as the first
+ *   argument. It uses a global counter at 0x800042d0 (incremented) as the third argument.
+ *   If param_2 is 1, it first writes a 4-byte block from 0x105a83e4 using a value from
+ *   param_1+0x262, then writes a second block from 0x105a83fc. Otherwise, it writes a
+ *   single 9-byte block from 0x105a8408. The exact role of
+ *   fwupdater_draw_text_default and the data blocks is unknown.
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void fwupdater_draw_com_err_switch(void *param_1,int param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  byte *pbVar3;
+  uint16_t u5;
+  
+  uVar2 = (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1);
+  if (param_2 == 1) {
+    fwupdater_draw_text_default(param_1,(uint)*(ushort *)((int)param_1 + 0x262),uVar2,&DAT_105a83e4/*ROM*/,4);
+    uVar1 = (uint)(ushort)(*(short *)((int)param_1 + 0x262) + 1);
+    uVar2 = (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1);
+    pbVar3 = &DAT_105a83fc/*ROM*/;
+    u5 = 4;
+  }
+  else {
+    pbVar3 = &DAT_105a8408/*ROM*/;
+    uVar1 = 9;
+    u5 = 7; /* stock 0x10469cd8: ldi:8 0x7,r0; sth r0,@(r13,r15) */
+  }
+  fwupdater_draw_text_default(param_1,uVar1,uVar2,pbVar3,u5);
+  return;
+}
