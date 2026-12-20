@@ -140,7 +140,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                       }
                     }
                     else {
-                      frame_.uStack_d8 = get_or_create_singleton_object_104882d0();
+                      frame_.uStack_d8 = ura1_menu_get_instance();
                     }
                   }
                   else {

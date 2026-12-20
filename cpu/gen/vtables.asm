@@ -5660,35 +5660,35 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3370_delete
+	.DATA.L	_ura1_menu_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_mode_transition_10488302
+	.DATA.L	_ura1_menu_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_seven_helpers_104883fc
+	.DATA.L	_ura1_menu_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_reset_object_state_and_call_helpers
+	.DATA.L	_ura1_menu_on_exit
 	.SECTION	VT_105b34ec, CONST, LOCATE=0x105b34ec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b34ec_delete
+	.DATA.L	_ura2_menu_delete
 	.DATA.L	0x00000000
-	.DATA.L	_cycling_page_keyhandler
+	.DATA.L	_ura2_menu_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_menu_item_object
+	.DATA.L	_ura2_menu_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_four_object_methods
+	.DATA.L	_ura2_menu_on_exit
 	.SECTION	VT_105b3658, CONST, LOCATE=0x105b3658
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3658_delete
+	.DATA.L	_ura3_menu_delete
 	.DATA.L	0x00000000
-	.DATA.L	_adjust_state_counter_and_dispatch
+	.DATA.L	_ura3_menu_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_with_four_helpers_10489112
+	.DATA.L	_ura3_menu_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_initializers_1048913a
+	.DATA.L	_ura3_menu_on_exit
 	.SECTION	VT_105b3830, CONST, LOCATE=0x105b3830
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -42,7 +42,7 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
     }
     else {
       if (6 < iVar2) {
-        iVar1 = get_or_create_singleton_object_104882d0();
+        iVar1 = ura1_menu_get_instance();
         *(uint32_t *)(iVar1 + 0x44) = 2;
         return iVar1;
       }
@@ -51,7 +51,7 @@ int dispatch_state_transition_1051f14e(cls_105d6e14 *param_1,int param_2,int *pa
   }
   else {
     if (iVar2 < 3) {
-      iVar1 = backup_eep_opener();
+      iVar1 = ura3_menu_get_instance();
       *(uint32_t *)(iVar1 + 0x44) = 6;
       return iVar1;
     }

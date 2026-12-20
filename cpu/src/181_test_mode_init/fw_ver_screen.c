@@ -108,7 +108,7 @@ FwVerScreen * fw_ver_screen_on_event(FwVerScreen *self, int event_type, uint32_t
     self->konami_seq = (uint32_t)(konami_result);
     singleton_a = (int *)konami_match_get_instance();
     if (konami_result == singleton_a) {
-      next_screen = (FwVerScreen *)get_or_create_singleton_object_104882d0();
+      next_screen = (FwVerScreen *)ura1_menu_get_instance();
       ((FwVerScreen *)(void *)next_screen)->menu_cursor = 2;
     }
     else {

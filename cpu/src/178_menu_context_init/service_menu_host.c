@@ -388,7 +388,7 @@ void svc_menu_host_enter_mode(ServiceMenuHost *self, int mode)
       self->active_screen = (void *)0x0;
       goto enter_screen;
     }
-    blk = get_or_create_singleton_object_104882d0();
+    blk = ura1_menu_get_instance();
   }
   self->active_screen = (void *)(uintptr_t)blk;
 enter_screen:

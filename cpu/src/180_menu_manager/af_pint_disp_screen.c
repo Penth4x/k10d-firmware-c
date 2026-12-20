@@ -89,7 +89,7 @@ AfPintDispScreen *af_pint_disp_screen_get_instance(void)
  *   The function branches on param_2. If 2, it calls virtual slot 4 of the object at
  *   param_3 with argument 0x17. If the call returns non-zero, it sets a flag at offset
  *   0x31, calls set_flag_at_offset_0x12, and conditionally stores the result of
- *   get_or_create_singleton_10488998 or 0 into offset 0x1c. If param_2 is 1, it clears
+ *   ura2_menu_get_instance or 0 into offset 0x1c. If param_2 is 1, it clears
  *   offset 0x1c, sets the flag, and calls set_flag_at_offset_0x12. Finally, it may redirect
  *   param_1 to the value at offset 0x1c if a byte at 0x1a is non-zero.
  * @end */
@@ -103,7 +103,7 @@ AfPintDispScreen *af_pint_disp_screen_on_event(AfPintDispScreen *self, int event
       self->base.event_ready = 1;
       svc_af_pint_monitor_cancel((ServiceCtrl *)self->base.svc_ctrl);
       if (self->exit_mode == 0) {
-        self->next_screen = get_or_create_singleton_10488998();
+        self->next_screen = ura2_menu_get_instance();
       }
       else {
         self->next_screen = 0;

@@ -131,7 +131,7 @@ int body_eeprom_editor_handle_input(BodyEepromEditor *self, int event_type, int 
           if (state_result == 0) {
             state_result = input_evt_key_pressed(input_evt, KEY_MENU);
             if (state_result != 0) {
-              state_result = backup_eep_opener();
+              state_result = ura3_menu_get_instance();
               *(uint32_t *)(state_result + 0x44) = 4;
               return state_result;
             }
