@@ -33,7 +33,7 @@ void gui_glyph_text_draw(GuiGlyphText *self, const char *glyph_str)
   int offset_steps;
   void *table_entry;
 
-  ptr_vec_clear((PtrVec *)&self->glyph_vec_start);
+  ptr_vec_clear(&self->glyph_vec);
   if (glyph_str != (const char *)0x0) {
     cur_glyph = *glyph_str;
     while (glyph_code = (uint)cur_glyph, glyph_code != 0) {
@@ -45,13 +45,13 @@ void gui_glyph_text_draw(GuiGlyphText *self, const char *glyph_str)
           table_entry = (void *)((int)table_entry + 4);
         } while (offset_steps < (int)(glyph_code - 0x20));
       }
-      ptr_vec_push_back((PtrVec *)&self->glyph_vec_start, table_entry);
+      ptr_vec_push_back(&self->glyph_vec, table_entry);
       glyph_str = glyph_str + 1;
       if (glyph_str == NULL) break;
       cur_glyph = *glyph_str;
     }
   }
-  self->dirty_byte = 1;
+  self->base.dirty = 1;
   return;
 }
 
@@ -69,11 +69,10 @@ void gui_glyph_text_copy_and_set_dirty(GuiGlyphText *self, void *src)
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    /* +0xc compensates for GuiGlyphText.vtable being declared at +0x00; real copy region is the GuiComponent base +0x10/+0x14 */
-    *(uint32_t *)((char *)self + 0xc + iVar2) = *(uint32_t *)(iVar1 + (char *)src);
+    *(uint32_t *)((char *)self->origin + iVar1) = *(uint32_t *)((char *)src + iVar1);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  self->dirty_byte = 1;
+  self->base.dirty = 1;
   return;
 }
 
@@ -107,7 +106,7 @@ void gui_glyph_text_set_mode_and_flag(GuiGlyphText *self, uint16_t mode, uint32_
 {
   self->mode_word = mode;
   self->field_0x38 = field_0x38;
-  self->dirty_byte = 1;
+  self->base.dirty = 1;
   return;
 }
 
@@ -127,10 +126,10 @@ GuiGlyphText *gui_glyph_text_new(GuiGlyphText *obj)
   if ((obj != (GuiGlyphText *)0x0) ||
      (obj = (GuiGlyphText *)heap_alloc((void *)0x40), obj != (GuiGlyphText *)0x0)) {
     
-    gui_leaf_new((GuiLeaf *)(void *)(obj));
-    ((uint32_t *)obj)[3] = (uint32_t)&DAT_105b43cc/*ROM*/;  /* vtable at +0x0c */
-    alloc_and_zero_two_words_1045bc0e(&obj->field_0x10);
-    ptr_vec_new((PtrVec *)&obj->glyph_vec_start, NULL);
+    gui_leaf_new(&obj->base);
+    obj->base.vtable = (const vtbl_entry *)&DAT_105b43cc/*ROM*/;
+    alloc_and_zero_two_words_1045bc0e(&obj->origin[0]);
+    ptr_vec_new(&obj->glyph_vec, NULL);
     obj->scroll_offset = 0;
     obj->mode_word = 0;
     obj->field_0x38 = 0;
@@ -153,10 +152,10 @@ void gui_glyph_text_delete(GuiGlyphText *self, uint flags)
 
 {
   if (self != (GuiGlyphText *)0x0) {
-    ((uint32_t *)self)[3] = (uint32_t)&DAT_105b43cc/*ROM*/;  /* vtable at +0x0c */
-    ptr_vec_delete((PtrVec *)&self->glyph_vec_start,2);
-    free_heap_block_if_flagged_1045bc54(&self->field_0x10,2);
-    gui_leaf_delete((GuiLeaf *)(void *)(self),0);
+    self->base.vtable = (const vtbl_entry *)&DAT_105b43cc/*ROM*/;
+    ptr_vec_delete(&self->glyph_vec,2);
+    free_heap_block_if_flagged_1045bc54(&self->origin[0],2);
+    gui_leaf_delete(&self->base,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -216,10 +215,10 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
   uint32_t pair_18[2];             /* 0x1045bc90 writes TWO words here */
   uint32_t auStack_14 [3];
   
-  apuStack_44[0] = (uint32_t *)&gt->glyph_vec_start;
+  apuStack_44[0] = (uint32_t *)&gt->glyph_vec;
   piStack_6c = (int *)*apuStack_44[0];
   iVar5 = 0;
-  if ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec_end) {
+  if ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec.end) {
     ppuVar3 = apuStack_44 + 1;
     do {
       iVar4 = *piStack_6c;
@@ -235,7 +234,7 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
       free_heap_if_flagged_1045c402(ppuVar3,2);
       dispatch_event_with_flag((int *)(iVar4),(void *)(gt->field_0x3c & 0xffff),(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
       piStack_6c = piStack_6c + 1;
-    } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec_end);
+    } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec.end);
   }
   uStack_50 = 0;
   if (gt->field_0x38 == 1) {
@@ -255,7 +254,7 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
       iVar4 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
       uVar2 = alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0);
-      add_two_point_structs((int)(pair_18), (int *)(&gt->field_0x10), (int *)(uVar2));
+      add_two_point_structs((int)(pair_18), (int *)gt->origin, (int *)(uVar2));
       *(uint32_t *)auStack_28 = pair_18[0];
       *(uint32_t *)((uint8_t *)auStack_28 + 4) = pair_18[1];
       *(uint32_t *)auStack_30 = *(uint32_t *)auStack_28;
@@ -281,7 +280,7 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
       iStack_64 = iVar5 + iStack_64;
       free_heap_if_flagged_1045c402(auStack_14 + 1,2);
       piStack_6c = piStack_6c + 1;
-    } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec_end);
+    } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec.end);
   }
   return;
 }
