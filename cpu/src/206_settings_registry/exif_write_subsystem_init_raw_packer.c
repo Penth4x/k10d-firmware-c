@@ -1,4 +1,4 @@
-/* @k10d initialize_subobject_at_offset_0x18 @ 0x104a3622
+/* @k10d exif_write_subsystem_init_raw_packer @ 0x104a3622
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void initialize_subobject_at_offset_0x18(int param_1)
+void exif_write_subsystem_init_raw_packer(int param_1)
 
 {
   int iVar1;

@@ -9,7 +9,7 @@
  *   function at 0x104ce65e to check a condition. If the condition is true, it initializes a
  *   local structure (via alloc_and_init_seven_word_struct), populates it with several
  *   fields from the object (offsets 0x04, 0x14, 0x18, 0x1c, 0x20) and the object's offset
- *   0x4c, then calls allocate_and_enqueue_event with the object's offset 0x30 and the local
+ *   0x4c, then calls exif_write_task_post_reencode with the object's offset 0x30 and the local
  *   structure. It finally calls query_flag_with_timeout and cleans up the local structure
  *   via free_if_heap_flag_set_104df672. The specific camera subsystem is not identifiable
  *   from the available callees.
@@ -46,7 +46,7 @@ uint32_t dispatch_event_with_payload_104cea58(int param_1)
     _cfg_24.uStack_10 = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0x1c);
     _cfg_24.uStack_c = *(uint32_t *)(*(int *)(param_1 + 0x34) + 0x20);
     _cfg_24.uStack_1c = *(uint32_t *)(param_1 + 0x4c);
-    allocate_and_enqueue_event(*(int *)(param_1 + 0x30),param_1 + 4,&_cfg_24.uStack_24);
+    exif_write_task_post_reencode(*(int *)(param_1 + 0x30),param_1 + 4,&_cfg_24.uStack_24);
     uVar2 = query_flag_with_timeout(param_1,8);
     free_if_heap_flag_set_104df672(&_cfg_24.uStack_24,2);
   }

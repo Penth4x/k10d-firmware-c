@@ -12,7 +12,7 @@ void ensure_subobject_initialized(int param_1)
   uint32_t uVar1;
   
   if (*(int *)(param_1 + 8) == 0) {
-    uVar1 = invoke_virtual_slots_on_object_104a335a((int *)get_or_create_singleton_object_104a2fde());
+    uVar1 = exif_write_subsystem_ensure_ready((int *)exif_write_subsystem_get_instance());
     *(uint32_t *)(param_1 + 8) = uVar1;
   }
   return;

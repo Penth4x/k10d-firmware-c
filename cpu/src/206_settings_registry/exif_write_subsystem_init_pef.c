@@ -1,4 +1,4 @@
-/* @k10d initialize_object_subcomponents_104a3522 @ 0x104a3522
+/* @k10d exif_write_subsystem_init_pef @ 0x104a3522
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -18,7 +18,7 @@
 #include "pef_raw_exif_builder.h"
 #include "pef_tiff_packer.h"
 
-uint32_t initialize_object_subcomponents_104a3522(int param_1)
+uint32_t exif_write_subsystem_init_pef(int param_1)
 
 {
   int iVar1;

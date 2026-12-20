@@ -1,4 +1,4 @@
-/* @k10d cls_105b6424_new @ 0x104a36f4
+/* @k10d exif_write_subsystem_new @ 0x104a36f4
  * name: verified (structural evidence: heap_alloc(0x3c) when NULL; stores vtable 0x105b6424; returns param_1)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e380 * cls_105b6424_new(cls_105b6424 *param_1)
+cls_1059e380 * exif_write_subsystem_new(cls_105b6424 *param_1)
 
 {
   if ((param_1 != (cls_105b6424 *)0x0) ||

@@ -494,7 +494,7 @@
 	.SECTION	DP_1001e29c, CONST, LOCATE=0x1001e29c
 	.DATA.L	_pentax_oem_check_delete
 	.SECTION	DP_1001e2b0, CONST, LOCATE=0x1001e2b0
-	.DATA.L	_cls_105b6424_delete
+	.DATA.L	_exif_write_subsystem_delete
 	.SECTION	DP_1001e2c4, CONST, LOCATE=0x1001e2c4
 	.DATA.L	_cls_105b6980_delete
 	.SECTION	DP_1001e2d8, CONST, LOCATE=0x1001e2d8

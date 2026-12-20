@@ -1,4 +1,4 @@
-/* @k10d initialize_object_subsystem_104a33da @ 0x104a33da
+/* @k10d exif_write_subsystem_init_srgb @ 0x104a33da
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 #include "exif_jpeg_packer.h"
 #include "exif_jpeg_srgb_builder.h"
 
-uint32_t initialize_object_subsystem_104a33da(int param_1)
+uint32_t exif_write_subsystem_init_srgb(int param_1)
 
 {
   int iVar1;

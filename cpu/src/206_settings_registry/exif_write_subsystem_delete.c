@@ -1,4 +1,4 @@
-/* @k10d cls_105b6424_delete @ 0x104a3762
+/* @k10d exif_write_subsystem_delete @ 0x104a3762
  * name: verified (structural evidence: stores vtable 0x105b6424 to *this; heap_free(this) under (param_2 & 1))
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b6424_delete(cls_105b6424 *param_1,uint param_2)
+void exif_write_subsystem_delete(cls_105b6424 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b6424 *)0x0) {

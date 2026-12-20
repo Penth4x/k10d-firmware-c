@@ -1,4 +1,4 @@
-/* @k10d allocate_and_init_event_struct_104a2de4 @ 0x104a2de4
+/* @k10d exif_write_task_post_capture @ 0x104a2de4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void allocate_and_init_event_struct_104a2de4(int param_1,uint32_t param_2,uint32_t param_3)
+void exif_write_task_post_capture(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
   int iVar1;

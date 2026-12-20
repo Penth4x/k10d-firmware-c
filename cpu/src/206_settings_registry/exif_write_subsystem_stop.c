@@ -1,4 +1,4 @@
-/* @k10d release_composite_object_members @ 0x104a30e4
+/* @k10d exif_write_subsystem_stop @ 0x104a30e4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_composite_object_members(cls_105b6424 *param_1)
+void exif_write_subsystem_stop(cls_105b6424 *param_1)
 
 {
   int *piVar1;

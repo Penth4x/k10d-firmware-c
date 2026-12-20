@@ -1,4 +1,4 @@
-/* @k10d allocate_and_enqueue_event @ 0x104a2e20
+/* @k10d exif_write_task_post_reencode @ 0x104a2e20
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void allocate_and_enqueue_event(int param_1,uint32_t param_2,void *param_3)
+void exif_write_task_post_reencode(int param_1,uint32_t param_2,void *param_3)
 
 {
   int iVar1;

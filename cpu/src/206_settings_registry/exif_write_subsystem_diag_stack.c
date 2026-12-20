@@ -1,4 +1,4 @@
-/* @k10d call_helper_on_nested_object @ 0x104a3346
+/* @k10d exif_write_subsystem_diag_stack @ 0x104a3346
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_on_nested_object(cls_105b6424 *param_1)
+void exif_write_subsystem_diag_stack(cls_105b6424 *param_1)
 
 {
   kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));

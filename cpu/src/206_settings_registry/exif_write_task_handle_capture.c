@@ -1,4 +1,4 @@
-/* @k10d invoke_object_method_and_set_status_104a2ef0 @ 0x104a2ef0
+/* @k10d exif_write_task_handle_capture @ 0x104a2ef0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_object_method_and_set_status_104a2ef0(int param_1)
+void exif_write_task_handle_capture(int param_1)
 
 {
   int *piVar1;
@@ -16,9 +16,9 @@ void invoke_object_method_and_set_status_104a2ef0(int param_1)
   
   piVar4 = (int *)**(uint32_t **)(*(int *)(param_1 + 0x54) + 0xc);
   uVar3 = *(uint32_t *)(*piVar4 + 4);
-  piVar1 = (int *)read_struct_field_or_array(param_1,uVar3);
+  piVar1 = (int *)exif_write_task_get_packer(param_1,uVar3);
   *piVar1 = param_1 + 4;
-  iVar2 = read_struct_field_or_array(param_1,uVar3);
+  iVar2 = exif_write_task_get_packer(param_1,uVar3);
   iVar2 = (((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[5].fn)
                     (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[5].adj,piVar4);
   if (iVar2 == 0) {

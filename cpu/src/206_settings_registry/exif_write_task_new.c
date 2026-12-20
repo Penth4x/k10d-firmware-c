@@ -1,4 +1,4 @@
-/* @k10d cls_105b63b0_new @ 0x104a2bf8
+/* @k10d exif_write_task_new @ 0x104a2bf8
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105b63b0; returns param_1)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "dcf_reply_buf.h"
 
-uint32_t * cls_105b63b0_new(uint32_t *param_1)
+uint32_t * exif_write_task_new(uint32_t *param_1)
 
 {
   int iVar1;

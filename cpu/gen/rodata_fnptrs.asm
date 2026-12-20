@@ -10626,19 +10626,19 @@
 	.SECTION	FP_105b63ac, CONST, LOCATE=0x105b63ac
 	.DATA.L	_exif_packer_base_get_seg_count
 	.SECTION	FP_105b63dc, CONST, LOCATE=0x105b63dc
-	.DATA.L	_return_0_stub_104a2dd2
+	.DATA.L	_exif_write_task_noop
 	.SECTION	FP_105b63e4, CONST, LOCATE=0x105b63e4
-	.DATA.L	_dispatch_event_to_object_104a2e78
+	.DATA.L	_exif_write_task_on_msg
 	.SECTION	FP_105b63f4, CONST, LOCATE=0x105b63f4
-	.DATA.L	_cls_105b63b0_delete
+	.DATA.L	_exif_write_task_delete
 	.SECTION	FP_105b63fc, CONST, LOCATE=0x105b63fc
-	.DATA.L	_return_0_stub_104a2dd2
+	.DATA.L	_exif_write_task_noop
 	.SECTION	FP_105b640c, CONST, LOCATE=0x105b640c
-	.DATA.L	_cls_105b63b0_delete
+	.DATA.L	_exif_write_task_delete
 	.SECTION	FP_105b6414, CONST, LOCATE=0x105b6414
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105b641c, CONST, LOCATE=0x105b641c
-	.DATA.L	_dispatch_event_to_object_104a2e78
+	.DATA.L	_exif_write_task_on_msg
 	.SECTION	FP_105b6570, CONST, LOCATE=0x105b6570
 	.DATA.L	_exif_tag_filler_base_prepare
 	.SECTION	FP_105b6578, CONST, LOCATE=0x105b6578

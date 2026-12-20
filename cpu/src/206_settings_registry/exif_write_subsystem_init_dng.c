@@ -1,4 +1,4 @@
-/* @k10d initialize_object_subcomponents_104a35a2 @ 0x104a35a2
+/* @k10d exif_write_subsystem_init_dng @ 0x104a35a2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -16,7 +16,7 @@
 
 /* WARNING: Struct "cls_105d65d0": ignoring overlapping field "field_0x1e4" */
 
-uint32_t initialize_object_subcomponents_104a35a2(int param_1)
+uint32_t exif_write_subsystem_init_dng(int param_1)
 
 {
   int iVar1;

@@ -6336,26 +6336,26 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b63b0_delete
+	.DATA.L	_exif_write_task_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_three_refs_104a2d04
+	.DATA.L	_exif_write_task_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_with_zero_104a2d72
+	.DATA.L	_exif_write_task_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_two_virtual_methods_104a2d92
+	.DATA.L	_exif_write_task_stop
 	.SECTION	VT_105b6424, CONST, LOCATE=0x105b6424
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6424_delete
+	.DATA.L	_exif_write_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_pool_block_and_init
+	.DATA.L	_exif_write_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_on_six_members
+	.DATA.L	_exif_write_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_composite_object_members
+	.DATA.L	_exif_write_subsystem_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_on_nested_object
+	.DATA.L	_exif_write_subsystem_diag_stack
 	.SECTION	VT_105b6554, CONST, LOCATE=0x105b6554
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

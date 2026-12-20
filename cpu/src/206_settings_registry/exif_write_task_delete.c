@@ -1,4 +1,4 @@
-/* @k10d cls_105b63b0_delete @ 0x104a2c90
+/* @k10d exif_write_task_delete @ 0x104a2c90
  * name: verified (structural evidence: stores vtable 0x105b63b0 to *this; heap_free(this) under (param_2 & 1))
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "dcf_reply_buf.h"
 
-void cls_105b63b0_delete(cls_105b63b0 *param_1,uint param_2)
+void exif_write_task_delete(cls_105b63b0 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b63b0 *)0x0) {

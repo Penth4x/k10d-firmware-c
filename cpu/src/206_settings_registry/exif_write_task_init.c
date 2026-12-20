@@ -1,4 +1,4 @@
-/* @k10d init_object_with_three_refs_104a2d04 @ 0x104a2d04
+/* @k10d exif_write_task_init @ 0x104a2d04
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "exif_packer_base.h"
 
-uint32_t init_object_with_three_refs_104a2d04(cls_105b63b0 *param_1)
+uint32_t exif_write_task_init(cls_105b63b0 *param_1)
 
 {
   int iVar1;

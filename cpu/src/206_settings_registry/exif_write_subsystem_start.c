@@ -1,4 +1,4 @@
-/* @k10d invoke_virtual_slot_on_six_members @ 0x104a304a
+/* @k10d exif_write_subsystem_start @ 0x104a304a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_on_six_members(cls_105b6424 *param_1)
+void exif_write_subsystem_start(cls_105b6424 *param_1)
 
 {
   int iVar1;

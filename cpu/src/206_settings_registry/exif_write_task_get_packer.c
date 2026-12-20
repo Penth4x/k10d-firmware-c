@@ -1,4 +1,4 @@
-/* @k10d read_struct_field_or_array @ 0x104a2fca
+/* @k10d exif_write_task_get_packer @ 0x104a2fca
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_struct_field_or_array(int param_1,int param_2)
+uint32_t exif_write_task_get_packer(int param_1,int param_2)
 
 {
   uint32_t uVar1;
