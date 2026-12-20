@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 
 void report_status_with_optional_lookup(int param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
@@ -51,25 +52,25 @@ void report_status_with_optional_lookup(int param_1,uint32_t param_2,uint32_t pa
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9bc8/*ROM*/,puVar4_h[1],puVar4_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9bc8/*ROM*/,puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   if (iStack_84 == 0) {
     puVar4_h[1] = 6;
     puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
-    factory_test_host_draw_text(param_1,5,2,&DAT_105a9bd8/*ROM*/,puVar4_h[1],puVar4_h[3],
+    factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),5,2,&DAT_105a9bd8/*ROM*/,puVar4_h[1],puVar4_h[3],
                  puVar4[0xb]);
   }
   wait_for_state_two_with_optional_delay(param_1,iStack_84);
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9bec/*ROM*/,puVar4_h[1],puVar4_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9bec/*ROM*/,puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  factory_test_host_draw_text(param_1,5,2,&DAT_105a9c00/*ROM*/,puVar4_h[1],puVar4_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),5,2,&DAT_105a9c00/*ROM*/,puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   return;
 }

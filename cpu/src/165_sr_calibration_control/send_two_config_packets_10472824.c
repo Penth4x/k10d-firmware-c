@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl_mgr.h"
+#include "factory_test_host.h"
 #include "service_ctrl.h"
 
 void send_two_config_packets_10472824(int param_1)
@@ -31,8 +33,8 @@ void send_two_config_packets_10472824(int param_1)
   puVar3 = (uint8_t *)auStackY_28;
   
   puVar3_h = (uint16_t *)auStackY_28;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f70/*ROM*/,6,0xff,'\0');
-  iVar1 = service_ctrl_mgr_get_instance();
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9f70/*ROM*/,6,0xff,'\0');
+  iVar1 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
   uVar2 = *(uint32_t *)(iVar1 + 4);
   svc_usr_dat_clear_reset_all((ServiceCtrl *)(uintptr_t)(uVar2));
   check_kernel_call_success_10459fea(0x5);
@@ -43,7 +45,7 @@ void send_two_config_packets_10472824(int param_1)
   puVar3_h[1] = 6;
   puVar3_h[3] = 0xff;
   puVar3[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f80/*ROM*/,puVar3_h[1],puVar3_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9f80/*ROM*/,puVar3_h[1],puVar3_h[3],
                puVar3[0xb]);
   return;
 }

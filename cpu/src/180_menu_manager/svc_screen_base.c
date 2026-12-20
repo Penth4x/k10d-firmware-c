@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl_mgr.h"
 #include "osd_display_driver.h"
 #include "osd_blitter.h"
 #include "svc_screen_base.h"
@@ -35,7 +36,7 @@ SvcScreenBase *svc_screen_base_new(SvcScreenBase *self)
     self->repeat_cnt_12 = 0;
     self->repeat_cnt_11 = 0;
     self->menu_cursor = 0;
-    mgr = service_ctrl_mgr_get_instance();
+    mgr = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     self->svc_ctrl = *(void **)(mgr + 4);
     mgr = osd_blitter_get_sensor();
     self->osd_ctx = *(void **)(mgr + 4);

@@ -429,9 +429,9 @@ void svc_settings_sync_all_entry(ServiceCtrl *self)
 void svc_settings_sync_all(ServiceCtrl *self)
 
 {
-  svc_ctrl_post_display_event((int)(uintptr_t)self, 1);
+  svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
   invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
-  svc_ctrl_post_display_event((int)(uintptr_t)self, 0);
+  svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
 /* @k10d svc_settings_save_block0 @ 0x1046d848
@@ -440,9 +440,9 @@ void svc_settings_sync_all(ServiceCtrl *self)
 void svc_settings_save_block0(ServiceCtrl *self)
 
 {
-  svc_ctrl_post_display_event((int)(uintptr_t)self, 1);
+  svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
   settings_save_block0((int)(uintptr_t)self->settings_store);
-  svc_ctrl_post_display_event((int)(uintptr_t)self, 0);
+  svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
 /* @k10d svc_settings_sync_and_save_all @ 0x1046d876
@@ -451,11 +451,11 @@ void svc_settings_save_block0(ServiceCtrl *self)
 void svc_settings_sync_and_save_all(ServiceCtrl *self)
 
 {
-  svc_ctrl_post_display_event((int)(uintptr_t)self, 1);
+  svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
   invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
   settings_save_block0((int)(uintptr_t)self->settings_store);
   settings_save_block1((int)(uintptr_t)self->settings_store);
-  svc_ctrl_post_display_event((int)(uintptr_t)self, 0);
+  svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
 /* @k10d svc_usr_dat_clear_reset_all @ 0x1046d8bc
@@ -521,8 +521,8 @@ void eeprom_svc_clear_iccd_pint(ServiceCtrl *self)
 
 {
   svc_display_mgr_post_event(self,1);
-  svc_ctrl_set_mode_flag_0d((int)(uintptr_t)self,1);
-  svc_ctrl_draw_text_line((int)(uintptr_t)self,3,1,&DAT_105a90e0/*ROM*/,3,0xff);
+  svc_ctrl_set_mode_flag_0d((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),1);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,1,&DAT_105a90e0/*ROM*/,3,0xff);
   check_kernel_call_success_10459fea(0x3e8);
 }
 
@@ -649,7 +649,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
   if (show_osd != 0) {
-    svc_ctrl_draw_text_line((int)(uintptr_t)self,3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
   }
   cls_105ab468_new((cls_105ab468 *)&file_info);
   ok = call_with_offset_lock_1048101c(sd_fs,(void *)arg2,(cls_105ab468 *)&file_info);
@@ -672,7 +672,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
         if (ok == 0) {
           if (show_osd != 0) {
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a938c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
-            svc_ctrl_draw_text_line((int)(uintptr_t)self,5,3,osd_buf,4,7);
+            svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),5,3,osd_buf,4,7);
           }
         }
         else {
@@ -692,16 +692,16 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
           for (i = 0; i < eeprom_size / 2; i++) {
             if (show_osd != 0) {
               format_string_to_buffer_10545140(osd_buf,(char *)0x105a9348/*ROM: "Verify Address:%04X"*/,(void *)(uintptr_t)i,eeprom_buf);
-              svc_ctrl_draw_text_line((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
+              svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,1,osd_buf,7,0xff);
             }
             if ((eeprom_buf[i] != verify_buf[i]) || (eeprom_buf[i+1] != verify_buf[i+1])) {
               if (show_osd != 0) {
                 format_string_to_buffer_10545140(osd_buf,(char *)0x105a935c/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-                svc_ctrl_draw_text_line((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
+                svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),4,1,osd_buf,7,0xff);
                 format_string_to_buffer_10545140(osd_buf,(char *)0x105a9370/*ROM*/,
                   (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)verify_buf[i+1],
                   (void *)(uintptr_t)eeprom_buf[i],(void *)(uintptr_t)eeprom_buf[i+1]);
-                svc_ctrl_draw_text_line((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
+                svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),5,1,osd_buf,7,0xff);
               }
               ok = 0;
               break;
@@ -716,11 +716,11 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
     }
   }
   if ((ok != 0) && (show_osd != 0)) {
-    svc_ctrl_draw_text_line((int)(uintptr_t)self,4,5,(void*)(0x105a93a4/*ROM*/),0,0xff);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),4,5,(void*)(0x105a93a4/*ROM*/),0,0xff);
   }
   check_kernel_call_success_10459fea(0x7d0);
   if (show_osd != 0) {
-    svc_ctrl_clear_osd_fb((int)(uintptr_t)self);
+    svc_ctrl_clear_osd_fb((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self));
   }
   cls_105ab468_delete((cls_105ab468 *)&file_info,2);
   return ok;
@@ -859,7 +859,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   cfg.size = 0;
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
-  svc_ctrl_draw_text_line((int)(uintptr_t)self,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
   cls_105ab468_new((cls_105ab468 *)&file_info);
   if (call_with_offset_lock_1048101c(sd_fs,arg2,(cls_105ab468 *)&file_info) != 0) {
     if (sdfs_open(sd_fs, arg2, 1, &handle) != 0) {
@@ -889,13 +889,13 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
         /* Exact stock verify loop: compare byte-by-byte */
         for (i = 0; i < eeprom_size; i++) {
           format_string_to_buffer_10545140(osd_buf,(char *)0x105a9560/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-          svc_ctrl_draw_text_line((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
+          svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,1,osd_buf,7,0xff);
           if (eeprom_buf[i] != verify_buf[i]) {
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a9574/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-            svc_ctrl_draw_text_line((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
+            svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),4,1,osd_buf,7,0xff);
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a9588/*ROM*/,
               (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)eeprom_buf[i]);
-            svc_ctrl_draw_text_line((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
+            svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),5,1,osd_buf,7,0xff);
             verified = false;
             break;
           }
@@ -904,7 +904,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
       }
       else {
         format_string_to_buffer_10545140(osd_buf,(char *)0x105a959c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
-        svc_ctrl_draw_text_line((int)(uintptr_t)self,5,3,osd_buf,4,7);
+        svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),5,3,osd_buf,4,7);
       }
       heap_free_2((void *)eeprom_buf);
       heap_free_2((void *)csv_buf);
@@ -912,10 +912,10 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
     }
   }
   if (verified) {
-    svc_ctrl_draw_text_line((int)(uintptr_t)self,4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
   }
   check_kernel_call_success_10459fea(0x7d0);
-  svc_ctrl_clear_osd_fb((int)(uintptr_t)self);
+  svc_ctrl_clear_osd_fb((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self));
   cls_105ab468_delete((cls_105ab468 *)&file_info,2);
   return verified;
 }
@@ -1081,7 +1081,7 @@ int rom_dump_companion_to_sd(ServiceCtrl *self, void *arg2)
     svc_diag_ctrl_exit_service_mode(self);
   }
   if (ok == 0) {
-    svc_ctrl_draw_text_line((int)(uintptr_t)self,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
   }
   return ok;
 }
@@ -1499,18 +1499,18 @@ void svc_menu_display_dispatch(ServiceCtrl *self, int arg2, uint32_t arg3, uint3
 
 {
   if (arg2 == 0) {
-    svc_ctrl_draw_fw_version((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_fw_version((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),arg3);
   }
   else if (arg2 == 1) {
-    svc_ctrl_draw_pkt_n_info((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_pkt_n_info((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),arg3);
   }
   else if (arg2 == 2) {
-    svc_ctrl_draw_fw_version((int)(uintptr_t)self,arg3);
-    svc_ctrl_draw_pkt_n_info((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_fw_version((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),arg3);
+    svc_ctrl_draw_pkt_n_info((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),arg3);
   }
   else if (arg2 == 3) {
     /* r7_in passthrough — critical for FRV calling convention */
-    svc_ctrl_draw_hw_rev((int)(uintptr_t)self,(uint32_t)(3),(uint32_t)(arg3),(void *)(r7_in));
+    svc_ctrl_draw_hw_rev((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),(uint32_t)(3),(uint32_t)(arg3),(void *)(r7_in));
   }
 }
 
@@ -1539,7 +1539,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   svc_display_mgr_post_event(self,1);
   cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   cpucom_poll_timeout_req_low((CpucomPollTimeout *)(uintptr_t)((uint32_t)rel_ctx));
-  svc_ctrl_set_mode_flag_02((int)(uintptr_t)self,0);
+  svc_ctrl_set_mode_flag_02((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),0);
   cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cfg));
 
   /* Wait for initial state */
@@ -1553,7 +1553,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
 
   /* Show "RELEASE TIMES" header if requested */
   if (arg3 != 0) {
-    svc_ctrl_draw_text_line((int)(uintptr_t)self,2,5,(byte *)(0x105a95d8/*ROM*/),7,0xff);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),2,5,(byte *)(0x105a95d8/*ROM*/),7,0xff);
   }
 
   /* Main release cycle loop */
@@ -1569,7 +1569,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
       } else {
         format_string_to_buffer_10545140(osd_buf,(char *)0x105a95e8/*ROM: "%4d"*/,(void *)(uintptr_t)cycle,arg2);
       }
-      svc_ctrl_draw_text_line((int)(uintptr_t)self,4,7,(byte *)osd_buf,7,0xff);
+      svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),4,7,(byte *)osd_buf,7,0xff);
     }
 
     /* Release cycle */
@@ -1608,14 +1608,14 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   } while (!finite || cycle < (int)arg2);
 
   /* Teardown */
-  svc_ctrl_set_mode_flag_02((int)(uintptr_t)self,1);
+  svc_ctrl_set_mode_flag_02((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),1);
   cpucom_poll_timeout_req_high((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   svc_display_mgr_post_event(self,0);
 
   /* Show "END" if requested */
   if (arg3 != 0) {
-    svc_ctrl_draw_text_line((int)(uintptr_t)self,6,8,(byte *)(0x105a95f8/*ROM: "END"*/),2,0xff);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),6,8,(byte *)(0x105a95f8/*ROM: "END"*/),2,0xff);
   }
 
   self->cancel_flag = 0;
@@ -1730,7 +1730,7 @@ void svc_lens_comm_check(ServiceCtrl *self)
   /* Show "LENS COMUNICATION CHECK" OSD */
   cfg_h[1] = 7;
   cfg_h[3] = 0xff;
-  svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 3, (byte *)(0x105a95fc/*ROM*/), cfg_h[1], cfg_h[3]);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 3, (byte *)(0x105a95fc/*ROM*/), cfg_h[1], cfg_h[3]);
   /* Wait 200ms */
   check_kernel_call_success_10459fea(0xc8);
   /* Run lens comm check via diag_ctrl */
@@ -1782,7 +1782,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
   osd_buf = &DAT_105a9614/*ROM*/;
   cfg_h[1] = 3;
   cfg_h[3] = 0xff;
-  svc_ctrl_draw_text_line((int)(uintptr_t)self, 2, 6, &DAT_105a9614/*ROM*/, cfg_h[1], cfg_h[3]);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 2, 6, &DAT_105a9614/*ROM*/, cfg_h[1], cfg_h[3]);
 
   /* Live monitor loop: poll volatile +0x12 cancel flag */
   if (self->af_pint_cancel == 0) {
@@ -1796,7 +1796,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
       osd_buf = frame_.auStack_68;
-      svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+      svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       /* OBJ 2M : %4d[MM] */
       val = (void *)cpucom_af_pint_pkt_get_field(&_cfg_18.cStack_18, 1);
@@ -1804,7 +1804,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
       osd_buf = frame_.auStack_68;
-      svc_ctrl_draw_text_line((int)(uintptr_t)self, 5, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+      svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 5, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       /* PINT SHIFT:%5d[UM] */
       val = (void *)cpucom_pint_shift_pkt_get_field(&_cfg_18.cStack_10);
@@ -1812,7 +1812,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
       osd_buf = frame_.auStack_68;
-      svc_ctrl_draw_text_line((int)(uintptr_t)self, 7, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+      svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 7, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       check_kernel_call_success_10459fea(0x80);
     } while (self->af_pint_cancel == 0);
@@ -1848,11 +1848,11 @@ void svc_superimpose_all_on_test(ServiceCtrl *self)
   cfg_h = (uint16_t *)auStack_14;
   self->superimpose_cancel = 0;
   svc_display_mgr_post_event(self, 1);
-  svc_ctrl_set_mode_flag_0a((int)(uintptr_t)self, 1);
+  svc_ctrl_set_mode_flag_0a((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
   /* Show " SUPERIMPOSE ALL ON..." OSD */
   cfg_h[1] = 3;
   cfg_h[3] = 0xff;
-  svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
   /* Enable superimpose */
   svc_diag_set_superimpose_all_on(self, 1);
 
@@ -2080,14 +2080,14 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
     format_string_to_buffer_10545140(msg_buf, (char *)0x105a96b4/*ROM*/, result_ptr, (void *)src_size);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     err_buf = auStack_60;
     format_string_to_buffer_10545140(err_buf, (char *)0x105a9678/*ROM*/, result_ptr, (void *)src_size);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
 
     void *mismatch_ptr = (void *)0x0;
     int mismatch_offset = 0;
@@ -2097,13 +2097,13 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
         format_string_to_buffer_10545140(msg_buf, (char *)0x105a9688/*ROM*/, mismatch_ptr, err_buf);
         osd_cfg_h[1] = 7;
         osd_cfg_h[3] = 0xff;
-        svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
         format_string_to_buffer_10545140(msg_buf, (char *)0x105a969c/*ROM*/,
           *(void **)((int)mismatch_ptr * 4 + (int)src_buf),
           *(void **)((int)mismatch_ptr * 4 + (int)dst_buf));
         osd_cfg_h[1] = 7;
         osd_cfg_h[3] = 0xff;
-        svc_ctrl_draw_text_line((int)(uintptr_t)self, 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
         compare_ok = 0;
         break;
       }
@@ -2117,7 +2117,7 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
     format_string_to_buffer_10545140(auStack_60, (char *)0x105a96bc/*ROM*/, elapsed_ptr, msg_buf);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
   }
 
   mempool_release_block((void *)get_system_heap(), src_buf);
@@ -2310,12 +2310,12 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
   /* ===LENS CPU F/W UPDATE=== */
   osd_cfg_h[1] = 6;
   osd_cfg_h[3] = 0xff;
-  svc_ctrl_draw_text_line((int)(uintptr_t)self, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   /* UPDATING */
   osd_cfg_h[1] = 3;
   osd_cfg_h[3] = 0xff;
-  svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   void *release_ctx = self->release_ctx;
   cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(release_ctx));
@@ -2325,7 +2325,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
     /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
     int xfer_result = cpucom_spi_write_block((CpucomSpiDriver *)(uintptr_t)(handler), 0xf1, (const uint8_t *)(uintptr_t)(arg2), arg3);
     transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
@@ -2333,7 +2333,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
     /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
     success = false;
     if (transfer_ok) {
@@ -2343,7 +2343,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
       /* progress dots after UPDATING */
       osd_cfg_h[1] = 3;
       osd_cfg_h[3] = 0xff;
-      svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
       success = false;
       if (transfer_ok) {
@@ -2352,31 +2352,31 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
         osd_cfg_h[1] = 3;
         osd_cfg_h[3] = 0xff;
-        svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+        svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       }
     }
   }
 
-  svc_ctrl_clear_osd_fb((int)(uintptr_t)self);
+  svc_ctrl_clear_osd_fb((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self));
 
   if (success == false) {
     /* ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     if (frame_.cStack_9 == '\x01') {
       /* COMPLETE */
       osd_cfg_h[1] = 1;
       osd_cfg_h[3] = 0xff;
-      svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       goto LAB_104709a6;
     }
     /* VERIFY ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
-    svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
 
   success = false;
@@ -2384,7 +2384,293 @@ LAB_104709a6:
   cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(release_ctx));
   osd_cfg_h[1] = 4;
   osd_cfg_h[3] = 0xff;
-  svc_ctrl_draw_text_line((int)(uintptr_t)self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   cpucom_spi_req_enable_irq((CpucomSpiDriver *)(uintptr_t)(handler));
   return success;
+}
+
+/* @k10d svc_ctrl_post_display_event @ 0x104709de
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 162_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Forwards a two-argument event to the sub-object pointer stored at offset 0x3c of the
+ *   given structure.
+ * summary:
+ *   Reads a pointer from param_1 + 0x3c and calls dispatch_context_request with that
+ *   pointer, a constant 0, param_2, and a constant 1. The callee's role is unknown, so the
+ *   specific event type or subsystem cannot be determined. The function acts as a thin
+ *   wrapper around the callee.
+ * @end */
+void svc_ctrl_post_display_event(ServiceCtrl *self, uint32_t event_id)
+{
+  dispatch_context_request((uint32_t)(uintptr_t)self->display_mode_mgr, 0, event_id, 1);
+  return;
+}
+
+/* @k10d svc_ctrl_set_mode_flag_02 @ 0x104709f6
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 162_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Initializes or configures a subsystem within an object by calling four helper functions
+ *   on its fields.
+ * summary:
+ *   The function takes an object pointer (param_1) and a flag (param_2). It calls
+ *   eventflag_clr_flg on the field at offset 0x44 with argument 1. It calls
+ *   write_byte_to_virtual_object with the field at offset 0x40, argument 2, and the boolean
+ *   value of param_2. It calls cpucom_cmd02_channel_send with the field at offset 0x40 and the
+ *   field at offset 4. Finally, it calls twai_flg_obj on the field at offset 0x44 with
+ *   arguments 1, 0, and a global data pointer. The specific roles of the callees are
+ *   unknown, but the pattern suggests a multi-step configuration or state transition of an
+ *   object's internal components.
+ * @end */
+void svc_ctrl_set_mode_flag_02(ServiceCtrl *self, int enable)
+{
+  eventflag_clr_flg(self->done_flg, 1);
+  write_byte_to_virtual_object((int *)self->cpucom_transport, 2, (uint)(enable != 0));
+  cpucom_cmd02_channel_send((CpucomCmd02Channel *)self->cpucom_transport, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  return;
+}
+
+/* @k10d svc_ctrl_set_mode_flag_0a @ 0x10470a50
+ * name: model (proposed by the local model from the decompile, confidence 0.65)
+ * unit: 162_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Initializes and starts a timer object by setting its period, callback, and enabling it.
+ * summary:
+ *   The function takes a pointer to a timer object structure (param_1) and a period value
+ *   (param_2). It calls eventflag_clr_flg to likely reset or initialize a sub-field at
+ *   offset 0x44. It then calls write_byte_to_virtual_object with the object pointer at
+ *   offset 0x40, the period param_2, and a boolean flag derived from param_2. Next,
+ *   cpucom_cmd02_channel_send is called to set a callback or handler pointer at offset 4 of the
+ *   object. Finally, twai_flg_obj is called to enable the timer flag/object. The sequence
+ *   suggests a standard timer setup and activation routine.
+ * @end */
+void svc_ctrl_set_mode_flag_0a(ServiceCtrl *self, int enable)
+{
+  eventflag_clr_flg(self->done_flg, 1);
+  write_byte_to_virtual_object((int *)self->cpucom_transport, 10, (uint)(enable != 0));
+  cpucom_cmd02_channel_send((CpucomCmd02Channel *)self->cpucom_transport, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  return;
+}
+
+/* @k10d svc_ctrl_set_mode_flag_0d @ 0x10470aaa
+ * name: model (proposed by the local model from the decompile, confidence 0.60)
+ * unit: 162_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Configures a state object by setting flags, mode, and callback pointers at specific
+ *   offsets.
+ * summary:
+ *   The function takes a base pointer and an integer flag. It calls eventflag_clr_flg to
+ *   set a value at offset 0x44, write_byte_to_virtual_object to configure a mode (0xd) and
+ *   boolean state at offset 0x40, cpucom_cmd02_channel_send to set a callback or pointer at
+ *   offset 0x40, and twai_flg_obj to register a flag object. The specific subsystem is not
+ *   identifiable from the provided callees.
+ * @end */
+void svc_ctrl_set_mode_flag_0d(ServiceCtrl *self, int enable)
+{
+  eventflag_clr_flg(self->done_flg, 1);
+  write_byte_to_virtual_object((int *)self->cpucom_transport, 0xd, (uint)(enable != 0));
+  cpucom_cmd02_channel_send((CpucomCmd02Channel *)self->cpucom_transport, (char *)self->listener_cb);
+  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  return;
+}
+
+/* @k10d svc_ctrl_clear_osd_fb @ 0x10470b04
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 162_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Reads a value from param_1+0x20, transforms it via osd_display_driver_get_layer_b_fb, and
+ *   writes the result back to the same location.
+ * summary:
+ *   The function extracts a 32-bit value from offset 0x20 of the object pointed to by
+ *   param_1. It passes this value to osd_display_driver_get_layer_b_fb to compute a new value. It
+ *   then calls osd_display_driver_clear_fb with the original field address, the computed value, and the
+ *   constant 1, likely to store or update the field. The specific roles of the callees are
+ *   unknown, so the operation is described mechanically as a read-transform-write cycle on
+ *   a specific struct member.
+ * @end */
+void svc_ctrl_clear_osd_fb(ServiceCtrl *self)
+{
+  uint32_t fb_addr;
+
+  fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)self->sr_state_mgr);
+  osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)self->sr_state_mgr, (int)fb_addr, 1);
+  return;
+}
+
+/* @k10d svc_ctrl_draw_text_line @ 0x10470b2c
+ * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed build_and_send_dma_command)
+ * unit: 162_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Constructs a 20-byte command structure on the stack and passes it to a transmission
+ *   function.
+ * summary:
+ *   The function initializes a local 20-byte buffer with values derived from param_1,
+ *   param_5, and param_6, along with fixed constants 0x280 and 0x1e0. It calls
+ *   osd_display_driver_get_layer_b_fb and get_or_init_sram_block_105343c4 to obtain additional
+ *   parameters, then invokes actuator_drive with the buffer contents and other arguments.
+ *   The specific subsystem (e.g., SR actuator) is not verifiable from the provided callee
+ *   names.
+ * @end */
+void svc_ctrl_draw_text_line(ServiceCtrl *self, uint32_t row, uint32_t col, byte *text,
+                             uint16_t fg_color, uint16_t bg_color)
+{
+  uint32_t fb_addr;
+  uint32_t renderer;
+
+  fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)self->sr_state_mgr);
+  renderer = get_or_init_sram_block_105343c4();
+  actuator_drive(renderer, text, (uint16_t)col, (uint16_t)row, fb_addr,
+                 0x280, 0x1e0, fg_color, bg_color);
+  return;
+}
+
+/* @k10d svc_ctrl_draw_pkt_n_info @ 0x10470b86
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 163_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Constructs a small packet from two values extracted via helper calls and sends it
+ *   through a dispatch routine.
+ * summary:
+ *   The function allocates a temporary object (cpucom_pkt_n_new), initializes it with a
+ *   value from param_1+0x30, and extracts two primary values (pvVar1, pvVar2) using
+ *   cpucom_pkt_n_get_byte0 and cpucom_pkt_n_get_byte1. Depending on
+ *   param_2, it either uses a default constant or extracts two additional values (uVar3,
+ *   uVar4) to form a 4-byte payload. It then calls format_string_to_buffer_10545140 to
+ *   process this data into a buffer, sets two 16-bit fields in the buffer to 7 and 0xff,
+ *   and finally calls svc_ctrl_draw_text_line to transmit the constructed packet. The temporary
+ *   object is deleted at the end.
+ * @end */
+void svc_ctrl_draw_pkt_n_info(ServiceCtrl *self, int extended)
+{
+  void *b0;
+  void *b1;
+  uint32_t b2;
+  uint32_t b3;
+  char *fmt;
+  uint32_t *extra_p;
+  uint8_t extra_buf[8];
+  uint8_t text_buf[80];
+  CpucomPktN pkt;
+
+  extra_p = (uint32_t *)extra_buf;
+  cpucom_pkt_n_new(&pkt);
+  cpucom_status_get_pkt_n((CpucomStatusChannel *)(uintptr_t)self->eeprom_cfg, &pkt);
+  if (extended == 0) {
+    b0 = (void *)cpucom_pkt_n_get_byte0(&pkt);
+    b1 = (void *)cpucom_pkt_n_get_byte1(&pkt);
+    fmt = &DAT_105a974c/*ROM*/;
+  }
+  else {
+    b0 = (void *)cpucom_pkt_n_get_byte0(&pkt);
+    b1 = (void *)cpucom_pkt_n_get_byte1(&pkt);
+    b2 = cpucom_pkt_n_get_byte2(&pkt);
+    b3 = cpucom_pkt_n_get_byte3(&pkt);
+    extra_p[0] = b2;
+    extra_p[1] = b3;
+    fmt = &DAT_105a9730/*ROM*/;
+  }
+  format_string_to_buffer_10545140(text_buf, fmt, b0, b1);
+  svc_ctrl_draw_text_line(self, 5, 5, text_buf, 7, 0xff);
+  cpucom_pkt_n_delete(&pkt, 2);
+  return;
+}
+
+/* @k10d svc_ctrl_draw_fw_version @ 0x10470c54
+ * name: model (proposed by the local model from the decompile, confidence 0.65)
+ * unit: 163_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Constructs a small payload from two 16-bit values and dispatches it via a helper.
+ * summary:
+ *   The function initializes a local buffer, reads two 16-bit values (via
+ *   return_global_word_104592ce or return_global_word_104592d8 depending on param_2), and
+ *   passes them to format_string_to_buffer_10545140 along with a pointer to a static data
+ *   block. It then sets two fields in the local buffer (7 and 0xff) and calls
+ *   svc_ctrl_draw_text_line with the constructed payload. Finally, it calls heap_free_if_flagged to
+ *   clean up or finalize the state.
+ * @end */
+void svc_ctrl_draw_fw_version(ServiceCtrl *self, int extended)
+{
+  ushort v_hi;
+  ushort v_lo;
+  int sub_hi;
+  uint sub_lo;
+  char *fmt;
+  /* stock frame offsets 0x5c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint8_t text_buf[83];
+    uint8_t ver_obj;
+  } frame_;
+
+  heap_alloc_one_byte_1045926e((int)&frame_.ver_obj);
+  if (extended == 0) {
+    v_hi = return_global_word_104592ce();
+    v_lo = return_global_word_104592ce();
+    fmt = &DAT_105a9778/*ROM*/;
+    format_string_to_buffer_10545140(frame_.text_buf, fmt, (int)(uint)v_hi >> 8, (int)(v_lo & 0xff));
+  }
+  else {
+    v_hi = return_global_word_104592ce();
+    v_lo = return_global_word_104592ce();
+    sub_hi = return_global_word_104592d8((uint32_t)&frame_.ver_obj);
+    sub_lo = return_global_word_104592d8((uint32_t)&frame_.ver_obj);
+    fmt = &DAT_105a975c/*ROM*/;
+    format_string_to_buffer_10545140(frame_.text_buf, fmt,
+                                     (int)(uint)v_hi >> 8, (int)(v_lo & 0xff),
+                                     sub_hi >> 8, (int)(sub_lo & 0xff));
+  }
+  svc_ctrl_draw_text_line(self, 4, 5, frame_.text_buf, 7, 0xff);
+  heap_free_if_flagged(&frame_.ver_obj, 2);
+  return;
+}
+
+/* @k10d svc_ctrl_configure_readout @ 0x10470d22
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 163_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Passes the 4-byte field at offset 0x20 of param_1 to osd_blitter_configure_readout with
+ *   two zero arguments.
+ * summary:
+ *   The function dereferences param_1 + 0x20 and forwards that value as the first argument
+ *   to osd_blitter_configure_readout, along with two zero arguments. No other operations or
+ *   side effects are visible in the pseudocode. The role of osd_blitter_configure_readout
+ *   is unknown, so the specific subsystem cannot be determined.
+ * @end */
+void svc_ctrl_configure_readout(ServiceCtrl *self)
+{
+  osd_blitter_configure_readout((void *)(uintptr_t)self->sr_state_mgr, 0, 0);
+  return;
+}
+
+/* @k10d svc_ctrl_draw_hw_rev @ 0x10470d38
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 163_sr_actuator_control (unit names are model-proposed)
+ * purpose:
+ *   Constructs a small 8-byte buffer with fixed fields and passes it to a helper function.
+ * summary:
+ *   The function calls read_dat_50000000_upper_nibble to obtain a pointer, then calls
+ *   format_string_to_buffer_10545140 to populate an 80-byte stack buffer using that
+ *   pointer, a global constant, and param_4. It sets two 16-bit fields in a separate 8-byte
+ *   stack buffer to 7 and 0xff, then calls svc_ctrl_draw_text_line with param_1, constants 3 and 5,
+ *   the 80-byte buffer, and the two 16-bit values. The specific subsystem is not
+ *   identifiable from the provided information.
+ * @end */
+void svc_ctrl_draw_hw_rev(ServiceCtrl *self, uint32_t unused_2, uint32_t unused_3, void *fmt_extra)
+{
+  void *hw_rev;
+  /* stock frame offsets 0x6c..0x8: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
+  struct {
+    uint32_t arg_words[2];
+    uint8_t  pad_0_[12];
+    uint8_t  text_buf[80];
+  } frame_;
+
+  (void)unused_2;
+  (void)unused_3;
+  hw_rev = (void *)(uintptr_t)read_dat_50000000_upper_nibble();
+  format_string_to_buffer_10545140(frame_.text_buf, &DAT_105a9788/*ROM*/, hw_rev, fmt_extra);
+  svc_ctrl_draw_text_line(self, 3, 5, frame_.text_buf, 7, 0xff);
+  return;
 }

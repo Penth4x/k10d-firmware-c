@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl_mgr.h"
+#include "factory_test_host.h"
 #include "service_ctrl.h"
 
 void send_two_config_blocks_10471f74(int param_1)
@@ -30,14 +32,14 @@ void send_two_config_blocks_10471f74(int param_1)
   puVar3 = (uint8_t *)auStackY_20;
   
   puVar3_h = (uint16_t *)auStackY_20;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9c54/*ROM*/,6,0xff,'\0');
-  iVar1 = service_ctrl_mgr_get_instance();
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9c54/*ROM*/,6,0xff,'\0');
+  iVar1 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
   uVar2 = eeprom_svc_check_body_integrity((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)));
   wait_for_state_two_with_optional_delay(param_1,uVar2);
   puVar3_h[1] = 6;
   puVar3_h[3] = 0xff;
   puVar3[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9c68/*ROM*/,puVar3_h[1],puVar3_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9c68/*ROM*/,puVar3_h[1],puVar3_h[3],
                puVar3[0xb]);
   return;
 }

@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 
 void poll_state_and_dispatch(int param_1)
 
@@ -26,7 +27,7 @@ void poll_state_and_dispatch(int param_1)
   
   iVar1 = get_field_at_offset_0x48(param_1);
   if ((iVar1 == 0) && (iVar1 = query_object_flag_at_offset_0x28(param_1), iVar1 != 0)) {
-    factory_test_host_led_on(param_1,1000);
+    factory_test_host_led_on((FactoryTestHost *)(uintptr_t)(param_1),1000);
     iVar1 = query_object_flag_at_offset_0x28(param_1);
     if (iVar1 != 0) {
       store_value_at_offset_0x48(param_1,1);
@@ -34,7 +35,7 @@ void poll_state_and_dispatch(int param_1)
   }
   iVar1 = get_field_at_offset_0x48(param_1);
   if ((iVar1 == 1) && (iVar1 = query_object_flag_at_offset_0x28(param_1), iVar1 == 0)) {
-    factory_test_host_led_on(param_1,1000);
+    factory_test_host_led_on((FactoryTestHost *)(uintptr_t)(param_1),1000);
     iVar1 = query_object_flag_at_offset_0x28(param_1);
     if (iVar1 == 0) {
       store_value_at_offset_0x48(param_1,2);

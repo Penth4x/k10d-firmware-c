@@ -207,4 +207,18 @@ uint32_t     service_ctrl_init(ServiceCtrl *self);
 uint32_t     service_ctrl_stub_true(void);
 uint32_t     service_ctrl_stub_noop(uint32_t arg);
 
+
+/* Units 162-163 ServiceCtrl tail (10 methods folded into service_ctrl.c) */
+void svc_ctrl_post_display_event(ServiceCtrl *self, uint32_t event_id);
+void svc_ctrl_set_mode_flag_02(ServiceCtrl *self, int enable);
+void svc_ctrl_set_mode_flag_0a(ServiceCtrl *self, int enable);
+void svc_ctrl_set_mode_flag_0d(ServiceCtrl *self, int enable);
+void svc_ctrl_clear_osd_fb(ServiceCtrl *self);
+void svc_ctrl_draw_text_line(ServiceCtrl *self, uint32_t row, uint32_t col, byte *text,
+                             uint16_t fg_color, uint16_t bg_color);
+void svc_ctrl_draw_pkt_n_info(ServiceCtrl *self, int extended);
+void svc_ctrl_draw_fw_version(ServiceCtrl *self, int extended);
+void svc_ctrl_configure_readout(ServiceCtrl *self);
+void svc_ctrl_draw_hw_rev(ServiceCtrl *self, uint32_t unused_2, uint32_t unused_3, void *fmt_extra);
+
 #endif /* SERVICE_CTRL_H */

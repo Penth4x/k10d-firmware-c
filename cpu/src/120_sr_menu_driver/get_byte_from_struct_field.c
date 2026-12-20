@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 
 uint get_byte_from_struct_field(void)
 
@@ -22,6 +23,6 @@ uint get_byte_from_struct_field(void)
   byte bVar2;
   
   iVar1 = get_or_init_singleton_object_1047316c();
-  bVar2 = factory_test_host_check_pin(*(void **)(iVar1 + 4));
+  bVar2 = factory_test_host_check_pin((FactoryTestHost *)(uintptr_t)(*(void **)(iVar1 + 4)));
   return (uint)bVar2;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl_mgr.h"
 #include "service_ctrl.h"
 
 void call_helper_on_struct_field_10433ff4(uint32_t param_x0)
@@ -20,7 +21,7 @@ void call_helper_on_struct_field_10433ff4(uint32_t param_x0)
 {
   int iVar1;
   
-  iVar1 = service_ctrl_mgr_get_instance();
+  iVar1 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
   svc_usr_dat_clear_reset_all((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)));
   return;
 }

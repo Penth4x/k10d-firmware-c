@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_ctrl_mgr.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_cmd02_channel.h"
@@ -390,7 +391,7 @@ LAB_1042ccc6:
   case 0x20:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
-    iVar10 = service_ctrl_mgr_get_instance();
+    iVar10 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     uVar13 = *(uint32_t *)(iVar10 + 4);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
@@ -413,7 +414,7 @@ LAB_1042ccc6:
     empty_stub_function_103b76f0(0);
     empty_noop_stub_103b76f2(0);
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), uVar11);
-    iVar6 = service_ctrl_mgr_get_instance();
+    iVar6 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     uVar15 = *(uint32_t *)(iVar6 + 4);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
@@ -431,7 +432,7 @@ LAB_1042ccc6:
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     if (uVar11 == (uVar11 & 0xfffffffe)) {
       iVar6 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
-      iVar10 = service_ctrl_mgr_get_instance();
+      iVar10 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
       uVar12 = *(uint32_t *)(iVar10 + 4);
       uVar13 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
@@ -455,7 +456,7 @@ LAB_1042ccc6:
         uVar11 = (uVar11 >> 2) + 1;
       }
       settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), uVar11);
-      iVar6 = service_ctrl_mgr_get_instance();
+      iVar6 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
       uVar15 = *(uint32_t *)(iVar6 + 4);
       uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
@@ -469,12 +470,12 @@ LAB_1042ccc6:
     goto LAB_1042ce6c;
   case 0x24:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar6 = service_ctrl_mgr_get_instance();
+    iVar6 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     svc_eeprom_commit_reload((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar6 + 4)));
     goto LAB_1042c5c2;
   case 0x25:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar6 = service_ctrl_mgr_get_instance();
+    iVar6 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     svc_cpu_adj_flg_clear((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar6 + 4)));
     goto LAB_1042c5c2;
   case 0x26:
@@ -767,7 +768,7 @@ LAB_1042d71c:
   case 0x39:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
-    iVar10 = service_ctrl_mgr_get_instance();
+    iVar10 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     uVar13 = *(uint32_t *)(iVar10 + 4);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
@@ -788,7 +789,7 @@ LAB_1042d71c:
       uVar11 = (uVar11 >> 2) + 1;
     }
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), uVar11);
-    iVar6 = service_ctrl_mgr_get_instance();
+    iVar6 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     uVar15 = *(uint32_t *)(iVar6 + 4);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);

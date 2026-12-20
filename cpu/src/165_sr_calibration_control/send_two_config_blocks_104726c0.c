@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 
 void send_two_config_blocks_104726c0(int param_1)
 
@@ -27,7 +28,7 @@ void send_two_config_blocks_104726c0(int param_1)
   puVar3 = (uint8_t *)auStackY_2c;
   
   puVar3_h = (uint16_t *)auStackY_2c;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f28/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9f28/*ROM*/,6,0xff,'\0');
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   iVar2 = read_table_entry_field(pvVar1,0xb8);
   (((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].fn)(((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].adj + iVar2,1);
@@ -36,7 +37,7 @@ void send_two_config_blocks_104726c0(int param_1)
   puVar3_h[1] = 6;
   puVar3_h[3] = 0xff;
   puVar3[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f34/*ROM*/,puVar3_h[1],puVar3_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9f34/*ROM*/,puVar3_h[1],puVar3_h[3],
                puVar3[0xb]);
   return;
 }

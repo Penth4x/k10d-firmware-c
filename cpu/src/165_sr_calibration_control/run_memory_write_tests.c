@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -60,16 +61,16 @@ uint run_memory_write_tests(int param_1)
     uVar6 = uVar6 + 1;
   } while ((uVar6 < 4) && (uVar12 == 7));
   check_kernel_call_success_10459fea(0x3e8);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   puVar13_h[1] = 5;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,0,3,&DAT_105aa018/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),0,3,&DAT_105aa018/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,2,0,&DAT_105aa028/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),2,0,&DAT_105aa028/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if (uVar12 == 7) {
     uVar6 = 0;
@@ -87,16 +88,16 @@ uint run_memory_write_tests(int param_1)
     } while (uVar6 < 0x1000);
   }
   check_kernel_call_success_10459fea(0x3e8);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   puVar13_h[1] = 5;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,0,3,&DAT_105aa040/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),0,3,&DAT_105aa040/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,2,0,&DAT_105aa050/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),2,0,&DAT_105aa050/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   uVar6 = 0;
   if (uVar12 == 7) {
@@ -125,16 +126,16 @@ uint run_memory_write_tests(int param_1)
     } while ((uVar6 < 4) && (uVar12 == 7));
   }
   check_kernel_call_success_10459fea(0x3e8);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   puVar13_h[1] = 5;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,0,3,&DAT_105aa064/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),0,3,&DAT_105aa064/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,2,0,&DAT_105aa074/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),2,0,&DAT_105aa074/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if (uVar12 == 7) {
     uVar6 = 0;
@@ -156,16 +157,16 @@ uint run_memory_write_tests(int param_1)
     } while (uVar6 < 0x800);
   }
   check_kernel_call_success_10459fea(0x3e8);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   puVar13_h[1] = 5;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,0,3,&DAT_105aa08c/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),0,3,&DAT_105aa08c/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,2,0,&DAT_105aa09c/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),2,0,&DAT_105aa09c/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   uVar6 = 0;
   if (uVar12 == 7) {
@@ -194,16 +195,16 @@ uint run_memory_write_tests(int param_1)
     } while ((uVar6 < 4) && (uVar12 == 7));
   }
   check_kernel_call_success_10459fea(0x3e8);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   puVar13_h[1] = 5;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,0,3,&DAT_105aa0b4/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),0,3,&DAT_105aa0b4/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,2,0,&DAT_105aa0c4/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),2,0,&DAT_105aa0c4/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if (uVar12 == 7) {
     uVar6 = 0;
@@ -225,11 +226,11 @@ uint run_memory_write_tests(int param_1)
     } while (uVar6 < 0x400);
   }
   check_kernel_call_success_10459fea(0x3e8);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   puVar13_h[1] = 5;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,0,3,&DAT_105aa0dc/*ROM*/,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),0,3,&DAT_105aa0dc/*ROM*/,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if ((uVar12 & 1) == 1) {
     puVar10 = &DAT_105aa0ec/*ROM*/;
@@ -240,7 +241,7 @@ uint run_memory_write_tests(int param_1)
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,2,1,puVar10,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),2,1,puVar10,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if ((uVar12 & 2) == 2) {
     puVar10 = &DAT_105aa11c/*ROM*/;
@@ -251,7 +252,7 @@ uint run_memory_write_tests(int param_1)
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,3,1,puVar10,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),3,1,puVar10,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   if ((uVar12 & 4) == 4) {
     puVar10 = &DAT_105aa14c/*ROM*/;
@@ -262,7 +263,7 @@ uint run_memory_write_tests(int param_1)
   puVar13_h[1] = 4;
   puVar13_h[3] = 0xff;
   puVar13[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,1,puVar10,puVar13_h[1],puVar13_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,1,puVar10,puVar13_h[1],puVar13_h[3],
                puVar13[0xb]);
   return uVar12;
 }

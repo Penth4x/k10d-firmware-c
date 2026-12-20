@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 
 void send_two_config_blocks_1047276a(int param_1)
 
@@ -29,20 +30,20 @@ void send_two_config_blocks_1047276a(int param_1)
   puVar2 = (uint8_t *)auStackY_28;
   
   puVar2_h = (uint16_t *)auStackY_28;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f48/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9f48/*ROM*/,6,0xff,'\0');
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   pvVar1 = (void *)read_table_entry_field(pvVar1,0xcd);
   call_subroutine_on_field_16_104ea70a(pvVar1);
-  factory_test_host_alloc_osd(param_1);
-  factory_test_host_set_osd_mode(param_1,1);
+  factory_test_host_alloc_osd((FactoryTestHost *)(uintptr_t)(param_1));
+  factory_test_host_set_osd_mode((FactoryTestHost *)(uintptr_t)(param_1),1);
   wait_for_state_two_with_optional_delay(param_1,0);
-  factory_test_host_set_osd_mode(param_1,0);
-  factory_test_host_clear_osd(param_1);
+  factory_test_host_set_osd_mode((FactoryTestHost *)(uintptr_t)(param_1),0);
+  factory_test_host_clear_osd((FactoryTestHost *)(uintptr_t)(param_1));
   invoke_object_method_at_offset_0x10_104ea71c(pvVar1);
   puVar2_h[1] = 6;
   puVar2_h[3] = 0xff;
   puVar2[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f5c/*ROM*/,puVar2_h[1],puVar2_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9f5c/*ROM*/,puVar2_h[1],puVar2_h[3],
                puVar2[0xb]);
   return;
 }

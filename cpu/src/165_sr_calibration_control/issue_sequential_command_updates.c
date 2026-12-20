@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "factory_test_host.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 
@@ -43,7 +44,7 @@ void issue_sequential_command_updates(int param_1)
   } frame_;
   puVar8 = (uint8_t *)auStackY_a0;
   puVar8_h = (uint16_t *)auStackY_a0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
   iVar2 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   iVar1 = *(int *)(iVar2 + 4);
   rtc_clock_set_epoch_default((RtcClock *)(uintptr_t)(iVar1));
@@ -68,18 +69,18 @@ void issue_sequential_command_updates(int param_1)
   puVar8_h[1] = 6;
   puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  factory_test_host_draw_text(param_1,5,2,frame_.auStack_68,puVar8_h[1],puVar8_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),5,2,frame_.auStack_68,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   wait_for_state_two_with_optional_delay(param_1,uVar3);
   puVar8_h[1] = 6;
   puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  factory_test_host_draw_text(param_1,4,2,&DAT_105a9b8c/*ROM*/,puVar8_h[1],puVar8_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),4,2,&DAT_105a9b8c/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   puVar8_h[1] = 6;
   puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  factory_test_host_draw_text(param_1,5,2,&DAT_105a9ba0/*ROM*/,puVar8_h[1],puVar8_h[3],
+  factory_test_host_draw_text((FactoryTestHost *)(uintptr_t)(param_1),5,2,&DAT_105a9ba0/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   free_heap_if_flag_set_1045c56c(puVar6,2);
   return;
