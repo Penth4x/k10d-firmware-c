@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include "frv_intrinsics.h"
 #include "cpucom_svc_channel.h"
+#include "cpucom_ctrl_channel.h"
 #include "cpucom_disp_channel.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_batt_channel.h"
@@ -28,7 +29,7 @@ typedef struct CpucomChannelMgr {
   void              *ch_14;      /* +0x14: cls_105a776c (alloc 0x4c) */
   CpucomDispChannel *disp_ch;    /* +0x18: cls_105a7a9c (alloc 0x58) */
   CpucomStatusChannel *status_ch; /* +0x1c: cls_105a6a14 (alloc 0x33c) */
-  void              *ch_20;      /* +0x20: cls_105a7230 (alloc 0xe4) */
+  CpucomCtrlChannel *ctrl_ch;    /* +0x20: CpucomCtrlChannel (alloc 0xe4) */
   CpucomBattChannel *batt_ch;    /* +0x24: cls_105a5cb4 (alloc 0x6c) */
   void              *ch_28;      /* +0x28: cls_105a7640 (alloc 0x48) */
 } CpucomChannelMgr;

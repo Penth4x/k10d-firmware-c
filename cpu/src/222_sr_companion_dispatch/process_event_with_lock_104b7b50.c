@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ctrl_channel.h"
 #include "cpucom_svc_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -32,10 +33,10 @@ int process_event_with_lock_104b7b50(int param_1,int param_2)
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
     if (param_2 == 0) {
-      iVar3 = cpucom_ctrl_cmd_0x77(*(CpucomSvcChannel **)(param_1 + 0xc),pvVar2);
+      iVar3 = cpucom_ctrl_cmd_0x77((CpucomCtrlChannel *)(uintptr_t)(*(CpucomSvcChannel **)(param_1 + 0xc)), pvVar2);
     }
     else {
-      iVar3 = cpucom_ctrl_cmd_0x72(*(int **)(param_1 + 0xc),pvVar2);
+      iVar3 = cpucom_ctrl_cmd_0x72((CpucomCtrlChannel *)(uintptr_t)(*(int **)(param_1 + 0xc)), pvVar2);
     }
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);

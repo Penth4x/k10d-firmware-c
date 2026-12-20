@@ -336,7 +336,7 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
 
   /* Clear +0x44 bit 1, send CPUCOM cmd 0x66 via 10462a46, wait +0x44 bit 1 */
   eventflag_clr_flg(self->done_flg, 1);
-  cpucom_svc_cmd_0x66((char *)(uintptr_t)self->cpucom_drv, (char *)self->listener_cb);
+  cpucom_svc_cmd_0x66((CpucomSvcChannel *)self->cpucom_drv, (char *)self->listener_cb);
   twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 
   /* Refresh working copy & update +0x3c display/mode mgr */
@@ -354,7 +354,7 @@ void svc_cpu_adj_flg_clear(ServiceCtrl *self)
 
 {
   eventflag_clr_flg(self->done_flg, 1);
-  cpucom_svc_cmd_0x65((char *)(uintptr_t)self->cpucom_drv, (char *)self->listener_cb);
+  cpucom_svc_cmd_0x65((CpucomSvcChannel *)self->cpucom_drv, (char *)self->listener_cb);
   twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
 }
 
@@ -1173,7 +1173,7 @@ int svc_eeprom_raw_write(ServiceCtrl *self, void *arg2, uint32_t arg3)
   int ok;
 
   eventflag_clr_flg(self->done_flg,1);
-  ok = cpucom_svc_write_eeprom_chunk((int *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
+  ok = cpucom_svc_write_eeprom_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
   if (ok != 0) {
     twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
@@ -1236,7 +1236,7 @@ int svc_eeprom_commit_reload(ServiceCtrl *self)
   int ok;
 
   eventflag_clr_flg(self->done_flg,1);
-  ok = cpucom_svc_cmd_0x64((char *)self->cpucom_drv,self->listener_cb);
+  ok = cpucom_svc_cmd_0x64((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb);
   if (ok != 0) {
     twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }

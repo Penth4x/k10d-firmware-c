@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ctrl_channel.h"
 
 void forward_three_struct_fields(int param_1)
 
 {
-  cpucom_ctrl_cmd_0x70((int *)(*(uint32_t *)(param_1 + 0x1c)),(char *)(param_1 + 8),(uint32_t)(param_1 + 0x34));
+  cpucom_ctrl_cmd_0x70((CpucomCtrlChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (char *)(param_1 + 8),(uint32_t)(param_1 + 0x34));
   return;
 }

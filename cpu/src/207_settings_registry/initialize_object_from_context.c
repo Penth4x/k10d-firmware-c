@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ctrl_channel.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "cpucom_svc_channel.h"
@@ -30,8 +31,8 @@ uint32_t initialize_object_from_context(cls_105b6d94 *param_1)
   pvVar2 = *(void **)(iVar1 + 0x20);
   puVar3 = &param_1->field_0x4;
   param_1->field_0x1c = (uintptr_t)(pvVar2);
-  cpucom_listener_alloc_slot((void *)(pvVar2),(int)(0),(uint32_t)(puVar3));
-  cpucom_listener_alloc_slot((void *)(param_1->field_0x1c),(int)(1),(uint32_t)(puVar3));
+  cpucom_listener_alloc_slot((CpucomCtrlChannel *)(uintptr_t)((void *)(pvVar2)), (int)(0),(uint32_t)(puVar3));
+  cpucom_listener_alloc_slot((CpucomCtrlChannel *)(uintptr_t)((void *)(param_1->field_0x1c)), (int)(1),(uint32_t)(puVar3));
   pvVar2 = *(void **)(iVar1 + 0x1c);
   param_1->field_0x20 = (uintptr_t)(pvVar2);
   cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)((void *)(pvVar2)),(int)(0x15),(uint32_t)(puVar3));

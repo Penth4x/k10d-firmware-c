@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_ctrl_channel.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 #include "service_ctrl.h"
@@ -53,11 +54,11 @@ uint32_t build_status_word_from_flags(int param_1,uint32_t *param_2)
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x60)),&cStack_10);
   iVar3 = cpucom_status_at_pkt_get_field((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10), 0x1b);
   param_2[3] = iVar3;
-  iVar3 = cpucom_ctrl_get_flag((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100)));
+  iVar3 = cpucom_ctrl_get_flag((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100))));
   if (iVar3 != 0) {
     param_2[3] = param_2[3] | (uint)DAT_105a66b4/*ROM*/ << (3U - (char)_DAT_105a66b0/*ROM*/ & 0xf);
   }
-  iVar3 = cpucom_ctrl_get_busy_flag((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100)));
+  iVar3 = cpucom_ctrl_get_busy_flag((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100))));
   if (iVar3 != 0) {
     param_2[3] = param_2[3] | (uint)DAT_105a66cc/*ROM*/ << (3U - (char)_DAT_105a66c8/*ROM*/ & 0xf);
   }
