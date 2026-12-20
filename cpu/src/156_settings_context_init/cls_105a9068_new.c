@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_mgr.h"
 #include "cpucom_channel_mgr.h"
 #include "osd_blitter.h"
 
@@ -62,7 +63,7 @@ uint32_t * cls_105a9068_new(uint32_t *param_1)
     param_1[0xc] = *(uint32_t *)(iVar1 + 0x1c);
     param_1[0xd] = *(uint32_t *)(iVar1 + 4);
     param_1[0x10] = *(uint32_t *)(iVar1 + 0x14);
-    iVar1 = cpucom_mgr_get_instance();
+    iVar1 = (uint32_t)(uintptr_t)cpucom_mgr_get_instance();
     param_1[0xe] = *(uint32_t *)(iVar1 + 8);
     iVar1 = get_or_create_singleton_object_104bb22a();
     param_1[0xf] = *(uint32_t *)(iVar1 + 4);

@@ -3,6 +3,25 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_registry.h"
+#include "cpucom_task6.h"
+
+/* @k10d cpucom_static_init @ 0x10464a6a
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 142_cpucom_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Copies two 32-bit constants from ROM into two adjacent SDRAM locations.
+ * summary:
+ *   The function performs two simple memory assignments, loading 32-bit values from ROM
+ *   addresses 0x105a7a3d and 0x105a7a41 into SDRAM addresses 0x80048310 and 0x80048314. It
+ *   has no callees and no other side effects. The specific role of these constants or the
+ *   SDRAM locations is not determinable from the pseudocode alone.
+ * @end */
+uint32_t cpucom_static_init(uint32_t arg)
+{
+  _DAT_80048310/*SDRAM*/ = (uint)DAT_105a7a3d[0]/*ROM*/;
+  _DAT_80048314/*SDRAM*/ = (uint)DAT_105a7a41/*ROM*/;
+  return arg;
+}
 
 /* @k10d cpucom_registry_get_instance @ 0x104652a6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -84,7 +103,7 @@ uint32_t cpucom_registry_submit_tx(CpucomRegistry *self, CpucomMsg *msg)
   if (self->transport == NULL) {
     return 0;
   }
-  return cpucom_repost_request(self->transport, (uint8_t *)msg);
+  return cpucom_repost_request(self->transport, msg);
 }
 
 /* @k10d cpucom_registry_lookup @ 0x1046534e

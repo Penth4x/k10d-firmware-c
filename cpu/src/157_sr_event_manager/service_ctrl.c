@@ -75,6 +75,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
+#include "cpucom_poll_timeout.h"
+#include "cpucom_mgr.h"
 #include "cpucom_cmd02_channel.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_pkt_n.h"
@@ -1386,8 +1389,8 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   rel_ctx = self->release_ctx;
   self->cancel_flag = 0;
   svc_display_mgr_post_event(self,1);
-  cpucom_poll_timeout_rst_low(rel_ctx);
-  cpucom_poll_timeout_req_low((uint32_t)rel_ctx);
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
+  cpucom_poll_timeout_req_low((CpucomPollTimeout *)(uintptr_t)((uint32_t)rel_ctx));
   configure_object_subsystem((int)(uintptr_t)self,0);
   cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cfg));
 
@@ -1422,44 +1425,44 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
     }
 
     /* Release cycle */
-    cpucom_poll_timeout_req_low((uint32_t)rel_ctx);
+    cpucom_poll_timeout_req_low((CpucomPollTimeout *)(uintptr_t)((uint32_t)rel_ctx));
     if (finite) {
       dispatch_mode_transition_104b7cd0((int)(dispatcher),(char *)self->listener_cb,0);
     }
 
     /* Wait for transaction completion */
-    while (cpucom_poll_timeout_rdy_is_low((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)((int)rel_ctx)) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    cpucom_poll_timeout_rst_high(rel_ctx);
+    cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
 
-    while (cpucom_poll_timeout_rdy_is_high((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)((int)rel_ctx)) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    cpucom_poll_timeout_rst_low(rel_ctx);
+    cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
 
-    while (cpucom_poll_timeout_rdy_is_low((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)((int)rel_ctx)) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    cpucom_poll_timeout_rst_high(rel_ctx);
+    cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
 
-    while (cpucom_poll_timeout_rdy_is_high((int)rel_ctx) != 0 &&
+    while (cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)((int)rel_ctx)) != 0 &&
            self->cancel_flag == '\0') {
       check_kernel_call_success_10459fea(0x1);
     }
-    cpucom_poll_timeout_rst_low(rel_ctx);
-    cpucom_poll_timeout_req_high(rel_ctx);
+    cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
+    cpucom_poll_timeout_req_high((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
     check_kernel_call_success_10459fea(0x64);
 
   } while (!finite || cycle < (int)arg2);
 
   /* Teardown */
   configure_object_subsystem((int)(uintptr_t)self,1);
-  cpucom_poll_timeout_req_high(rel_ctx);
-  cpucom_poll_timeout_rst_low(rel_ctx);
+  cpucom_poll_timeout_req_high((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   svc_display_mgr_post_event(self,0);
 
   /* Show "END" if requested */
@@ -2152,9 +2155,9 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
   osd_cfg_h = (uint16_t *)frame_.auStack_38;
   success = false;
   frame_.cStack_9 = '\0';
-  singleton = cpucom_mgr_get_instance();
+  singleton = (uint32_t)(uintptr_t)cpucom_mgr_get_instance();
   handler = *(int *)(singleton + 0xc);
-  cpucom_spi_req_disable_irq(handler);
+  cpucom_spi_req_disable_irq((CpucomSpiDriver *)(uintptr_t)(handler));
 
   /* ===LENS CPU F/W UPDATE=== */
   osd_cfg_h[1] = 6;
@@ -2167,8 +2170,8 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
   sr_dma_command((int)(uintptr_t)self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   void *release_ctx = self->release_ctx;
-  cpucom_poll_timeout_rst_high(release_ctx);
-  int poll_result = cpucom_wait_line_set(release_ctx, 5000);
+  cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(release_ctx));
+  int poll_result = cpucom_wait_line_set((CpucomPollTimeout *)(uintptr_t)(release_ctx), 5000);
 
   if (poll_result == 0) {
     /* progress dots after UPDATING */
@@ -2176,7 +2179,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
     osd_cfg_h[3] = 0xff;
     sr_dma_command((int)(uintptr_t)self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
-    int xfer_result = cpucom_spi_write_block(handler, 0xf1, arg2, arg3);
+    int xfer_result = cpucom_spi_write_block((CpucomSpiDriver *)(uintptr_t)(handler), 0xf1, (const uint8_t *)(uintptr_t)(arg2), arg3);
     transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
 
     /* progress dots after UPDATING */
@@ -2186,7 +2189,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
     success = false;
     if (transfer_ok) {
-      int read_result = cpucom_spi_read_block(handler, 0xf1, (int)&frame_.cStack_9, 1);
+      int read_result = cpucom_spi_read_block((CpucomSpiDriver *)(uintptr_t)(handler), 0xf1, (uint8_t *)(uintptr_t)((int)&frame_.cStack_9), 1);
       transfer_ok = read_result == (int)_DAT_105a7ce8/*ROM*/;
 
       /* progress dots after UPDATING */
@@ -2196,7 +2199,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
       success = false;
       if (transfer_ok) {
-        int wait_result = cpucom_wait_line_clear((char *)release_ctx, 5000);
+        int wait_result = cpucom_wait_line_clear((CpucomPollTimeout *)(uintptr_t)((char *)release_ctx), 5000);
         success = wait_result == 0;
 
         osd_cfg_h[1] = 3;
@@ -2230,10 +2233,10 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
   success = false;
 LAB_104709a6:
-  cpucom_poll_timeout_rst_high(release_ctx);
+  cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(release_ctx));
   osd_cfg_h[1] = 4;
   osd_cfg_h[3] = 0xff;
   sr_dma_command((int)(uintptr_t)self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
-  cpucom_spi_req_enable_irq(handler);
+  cpucom_spi_req_enable_irq((CpucomSpiDriver *)(uintptr_t)(handler));
   return success;
 }

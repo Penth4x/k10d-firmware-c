@@ -5,10 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void release_object_at_offset_0x18_10506c0c(int param_1)
 
 {
-  cpucom_poll_timeout_req_high(*(void **)(param_1 + 0x18));
+  cpucom_poll_timeout_req_high((CpucomPollTimeout *)(uintptr_t)(*(void **)(param_1 + 0x18)));
   return;
 }

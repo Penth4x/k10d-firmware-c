@@ -15,11 +15,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
+#include "cpucom_poll_timeout.h"
 
 void release_two_object_slots_10468866(void *param_1)
 
 {
-  cpucom_spi_driver_reset_hw(*(void **)((int)param_1 + 0x240));
-  cpucom_poll_timeout_reset_hw(*(void **)((int)param_1 + 0x244));
+  cpucom_spi_driver_reset_hw((CpucomSpiDriver *)(uintptr_t)(*(void **)((int)param_1 + 0x240)));
+  cpucom_poll_timeout_reset_hw((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
   return;
 }

@@ -13,16 +13,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void wait_for_subobject_flag_clear_10468dce(void *param_1)
 
 {
   int iVar1;
   
-  cpucom_poll_timeout_rst_low(*(void **)((int)param_1 + 0x244));
-  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
+  iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   while (iVar1 != 0) {
-    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   }
   return;
 }

@@ -15,16 +15,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void drain_queue_at_offset_0x244(int param_1)
 
 {
   int iVar1;
   
-  cpucom_poll_timeout_rst_low(*(void **)(param_1 + 0x244));
-  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x244));
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(*(void **)(param_1 + 0x244)));
+  iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)(param_1 + 0x244)));
   while (iVar1 != 0) {
-    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)(param_1 + 0x244)));
   }
   return;
 }

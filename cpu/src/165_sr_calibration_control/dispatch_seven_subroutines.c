@@ -14,12 +14,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void dispatch_seven_subroutines(int param_1)
 
 {
   release_five_object_slots((uint32_t)param_1);
-  cpucom_poll_timeout_req_low(*(uint32_t *)(param_1 + 0x1c));
+  cpucom_poll_timeout_req_low((CpucomPollTimeout *)(uintptr_t)(*(uint32_t *)(param_1 + 0x1c)));
   release_object_at_offset_0x24_104717e6(param_1);
   call_two_ops_on_subobject_1047181c(param_1);
   release_object_at_offset_0x28(param_1);

@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void call_helper_on_field_0x18_10506c50(int param_1)
 
 {
-  cpucom_poll_timeout_rdy_disable_irq(*(uint32_t *)(param_1 + 0x18));
+  cpucom_poll_timeout_rdy_disable_irq((CpucomPollTimeout *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)));
   return;
 }

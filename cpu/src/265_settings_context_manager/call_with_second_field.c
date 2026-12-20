@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 uint32_t call_with_second_field(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)(param_1 + 4));
+  uVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)(param_1 + 4)));
   return uVar1;
 }

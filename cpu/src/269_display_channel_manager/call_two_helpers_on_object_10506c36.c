@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void call_two_helpers_on_object_10506c36(int param_1)
 
 {
   release_object_at_offset_0x18_10506c0c(param_1);
-  cpucom_poll_timeout_rst_low(*(void **)(param_1 + 0x18));
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(*(void **)(param_1 + 0x18)));
   return;
 }

@@ -16,17 +16,18 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_poll_timeout.h"
 
 void poll_subobject_until_idle_10468d6c(void *param_1)
 
 {
   int iVar1;
   
-  cpucom_poll_timeout_rst_high(*(void **)((int)param_1 + 0x244));
+  cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
   invoke_two_virtual_methods_10469fb6(param_1,10);
-  iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   while ((iVar1 != 0 && (iVar1 = invoke_virtual_slot_10_1046a018((int)param_1), iVar1 == 0))) {
-    iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   }
   invoke_virtual_slot_4_10469ffa(param_1);
   return;

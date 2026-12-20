@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
 #include "fw_version.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -36,10 +37,10 @@ uint32_t poll_and_query_object_state(void *param_1)
     char cStack_9;
   } frame_;
   piVar3 = (int *)frame_.auStack_28;
-  iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
+  iVar1 = cpucom_spi_req_is_low((CpucomSpiDriver *)(uintptr_t)(*(int *)((int)param_1 + 0x240)));
   uVar2 = 0;
   while (iVar1 != 0) {
-    iVar1 = cpucom_spi_req_is_low(*(int *)((int)param_1 + 0x240));
+    iVar1 = cpucom_spi_req_is_low((CpucomSpiDriver *)(uintptr_t)(*(int *)((int)param_1 + 0x240)));
   }
   frame_.cStack_9 = '\0';
   frame_.uStack_10 = 0;
@@ -47,7 +48,7 @@ uint32_t poll_and_query_object_state(void *param_1)
   *piVar3 = (int)&frame_.cStack_9;
   piVar3[1] = (int)param_1 + 4;
   piVar3[2] = (int)&frame_.uStack_10;
-  status = cpucom_spi_transaction(iVar1,0,(int)param_1 + 0x104,0,(uint8_t *)*piVar3,piVar3[1],(uint *)piVar3[2]);
+  status = cpucom_spi_transaction((CpucomSpiDriver *)(uintptr_t)(iVar1), 0, (const uint8_t *)(uintptr_t)((int)param_1 + 0x104), 0, (uint8_t *)*piVar3, (uint8_t *)(uintptr_t)(piVar3[1]), (uint *)piVar3[2]);
   if ((status == _DAT_105a7ce8/*ROM*/) && (frame_.cStack_9 == 'N')) {
     uVar2 = 1;
     copy_bytes_unaligned((FwVersion *)((int)param_1 + 0x205), (const void *)((int)param_1 + 4), 0x4e, frame_.uStack_10);

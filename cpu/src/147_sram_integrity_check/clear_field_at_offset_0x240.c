@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
 
 void clear_field_at_offset_0x240(void *param_1)
 
 {
-  cpucom_spi_driver_configure_hw(*(void **)((int)param_1 + 0x240),0);
+  cpucom_spi_driver_configure_hw((CpucomSpiDriver *)(uintptr_t)(*(void **)((int)param_1 + 0x240)), 0);
   return;
 }

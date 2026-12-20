@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_task6.h"
+#include "cpucom_spi_driver.h"
 #include "cpucom_msg.h"
 #include "cpucom_irq15_task.h"
 #include "cpucom_status_ctx.h"
@@ -119,7 +121,7 @@ uint32_t cpucom_irq15_task_noop_stub(uint32_t val)
  * @end */
 uint32_t cpucom_poll_on_irq15(CpucomIrq15Task *self, int irq_num)
 {
-  if (irq_num == 0xf && cpucom_request_line_asserted((int)(uintptr_t)self->irq_drv) != 0) {
+  if (irq_num == 0xf && cpucom_request_line_asserted((CpucomSpiDriver *)(uintptr_t)((int)(uintptr_t)self->irq_drv)) != 0) {
     cpucom_irq15_task_wake(self, 0);
   }
   return 0;
@@ -180,6 +182,6 @@ void ui_task5_body(CpucomIrq15Task *self)
       }
       cpucom_ctx_resubmit((CpucomStatusCtx *)self->status_ctx, (char *)&self->cb_vtable);
     }
-    cpucom_repost_request(self->transport, self->idle_req);
+    cpucom_repost_request((CpucomTask6 *)(uintptr_t)(self->transport), (CpucomMsg *)(uintptr_t)(self->idle_req));
   } while (true);
 }

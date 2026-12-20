@@ -24,6 +24,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
+#include "cpucom_poll_timeout.h"
+#include "cpucom_mgr.h"
 #include "osd_blitter.h"
 #include "fw_version.h"
 #include "cpucom_ring.h"
@@ -40,7 +43,7 @@ uint32_t populate_object_fields_from_globals(FwUpdater *self)
   void *vptr2;
   uint32_t uval3;
 
-  val1 = cpucom_mgr_get_instance();
+  val1 = (uint32_t)(uintptr_t)cpucom_mgr_get_instance();
   self->cpucom_ctx   = *(void **)(val1 + 0xc);
   self->release_obj  = *(void **)(val1 + 8);
   vptr2 = (void *)get_or_init_sram_buffer_104277bc();
@@ -170,7 +173,7 @@ uint32_t firmware_update_handler(FwUpdater *self, uint32_t arg2, uint32_t r6_in,
   uint uval1;
   int val2;
 
-  cpucom_poll_timeout_req_high(self->release_obj);
+  cpucom_poll_timeout_req_high((CpucomPollTimeout *)(uintptr_t)(self->release_obj));
   uval1 = fwupdater_is_factory_mode(self);
   if (uval1 == 0) {
     val2 = fwupdater_is_cpucom_ready(self);
@@ -890,5 +893,5 @@ uint fwupdater_is_factory_mode(FwUpdater *self)
  * @end */
 uint32_t fwupdater_is_cpucom_ready(FwUpdater *self)
 {
-  return cpucom_spi_hw_read_status((int)self->cpucom_ctx);
+  return cpucom_spi_hw_read_status((CpucomSpiDriver *)(uintptr_t)((int)self->cpucom_ctx));
 }

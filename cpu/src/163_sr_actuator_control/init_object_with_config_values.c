@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_mgr.h"
 #include "osd_blitter.h"
 
 uint32_t init_object_with_config_values(void *param_1)
@@ -45,7 +46,7 @@ uint32_t init_object_with_config_values(void *param_1)
   *(uint32_t *)((int)param_1 + 0x28) = uVar2;
   uVar2 = read_table_entry_field(pvVar1,0x29);
   *(uint32_t *)((int)param_1 + 0x2c) = uVar2;
-  iVar3 = cpucom_mgr_get_instance();
+  iVar3 = (uint32_t)(uintptr_t)cpucom_mgr_get_instance();
   *(uint32_t *)((int)param_1 + 0x1c) = *(uint32_t *)(iVar3 + 8);
   iVar3 = osd_blitter_get_sensor();
   *(uint32_t *)((int)param_1 + 0x54) = *(uint32_t *)(iVar3 + 4);

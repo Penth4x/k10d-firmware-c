@@ -18,23 +18,25 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
+#include "cpucom_poll_timeout.h"
 
 void deinit_subobject_at_offset_0x240(void *param_1)
 
 {
   int iVar1;
   
-  cpucom_spi_hw_op_18_a(*(int *)((int)param_1 + 0x240));
-  cpucom_spi_cs_deassert(*(void **)((int)param_1 + 0x240));
-  cpucom_poll_timeout_rst_high(*(void **)((int)param_1 + 0x244));
-  iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
+  cpucom_spi_hw_op_18_a((CpucomSpiDriver *)(uintptr_t)(*(int *)((int)param_1 + 0x240)));
+  cpucom_spi_cs_deassert((CpucomSpiDriver *)(uintptr_t)(*(void **)((int)param_1 + 0x240)));
+  cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
+  iVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   while (iVar1 != 0) {
-    iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   }
-  cpucom_poll_timeout_rst_low(*(void **)((int)param_1 + 0x244));
-  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
+  iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   while (iVar1 != 0) {
-    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
   }
   return;
 }

@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
+#include "cpucom_poll_timeout.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,20 +35,20 @@ int loop_write_32_blocks(void *param_1,int param_2)
   uVar2 = 0;
   do {
     update_state_and_call_helper(param_1,uVar2,param_2);
-    cpucom_poll_timeout_rst_high(*(void **)((int)param_1 + 0x244));
-    iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
+    cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
+    iVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
     while (iVar1 != 0) {
-      iVar1 = cpucom_poll_timeout_rdy_is_low(*(int *)((int)param_1 + 0x244));
+      iVar1 = cpucom_poll_timeout_rdy_is_low((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
     }
-    iVar1 = cpucom_spi_write_block(*(int *)((int)param_1 + 0x240),0xf0,iVar4,0x2000);
+    iVar1 = cpucom_spi_write_block((CpucomSpiDriver *)(uintptr_t)(*(int *)((int)param_1 + 0x240)), 0xf0, (const uint8_t *)(uintptr_t)(iVar4), 0x2000);
     if (iVar1 != (int)_DAT_105a7ce8/*ROM*/) {
       iVar3 = 0;
     }
-    cpucom_poll_timeout_rst_low(*(void **)((int)param_1 + 0x244));
+    cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(*(void **)((int)param_1 + 0x244)));
     if (iVar3 != 0) {
-      iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
+      iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
       while (iVar1 != 0) {
-        iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)((int)param_1 + 0x244));
+        iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)((int)param_1 + 0x244)));
       }
       iVar4 = iVar4 + 0x2000;
     }

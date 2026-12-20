@@ -14,10 +14,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
 
 void call_subroutine_on_struct_field(void *param_1)
 
 {
-  cpucom_spi_driver_shutdown_hw(*(uint32_t *)((int)param_1 + 0x240));
+  cpucom_spi_driver_shutdown_hw((CpucomSpiDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x240)));
   return;
 }

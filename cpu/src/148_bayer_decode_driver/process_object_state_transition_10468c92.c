@@ -19,26 +19,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_spi_driver.h"
+#include "cpucom_poll_timeout.h"
 
 void process_object_state_transition_10468c92(int param_1,int param_2)
 
 {
   int iVar1;
   
-  cpucom_spi_cs_deassert(*(void **)(param_1 + 0x240));
+  cpucom_spi_cs_deassert((CpucomSpiDriver *)(uintptr_t)(*(void **)(param_1 + 0x240)));
   if (param_2 == 1) {
-    cpucom_spi_hw_op_18_a(*(int *)(param_1 + 0x240));
+    cpucom_spi_hw_op_18_a((CpucomSpiDriver *)(uintptr_t)(*(int *)(param_1 + 0x240)));
   }
   else {
-    cpucom_spi_hw_op_18_b(*(int *)(param_1 + 0x240));
+    cpucom_spi_hw_op_18_b((CpucomSpiDriver *)(uintptr_t)(*(int *)(param_1 + 0x240)));
   }
-  cpucom_poll_timeout_rst_low(*(void **)(param_1 + 0x244));
+  cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(*(void **)(param_1 + 0x244)));
   invoke_two_virtual_methods_10469fb6((void *)param_1,10);
-  iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x244));
+  iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)(param_1 + 0x244)));
   while ((iVar1 != 0 && (iVar1 = invoke_virtual_slot_10_1046a018(param_1), iVar1 == 0))) {
-    iVar1 = cpucom_poll_timeout_rdy_is_high(*(int *)(param_1 + 0x244));
+    iVar1 = cpucom_poll_timeout_rdy_is_high((CpucomPollTimeout *)(uintptr_t)(*(int *)(param_1 + 0x244)));
   }
   invoke_virtual_slot_4_10469ffa((void *)param_1);
-  cpucom_spi_hw_op_18_a(*(int *)(param_1 + 0x240));
+  cpucom_spi_hw_op_18_a((CpucomSpiDriver *)(uintptr_t)(*(int *)(param_1 + 0x240)));
   return;
 }
