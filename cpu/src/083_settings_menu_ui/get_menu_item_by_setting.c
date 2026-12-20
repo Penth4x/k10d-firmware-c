@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "ui_screen_base.h"
 
 uint32_t get_menu_item_by_setting(cls_10597214 *param_1,int param_2)

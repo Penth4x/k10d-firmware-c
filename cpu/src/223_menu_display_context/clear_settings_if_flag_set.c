@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 void clear_settings_if_flag_set(uint32_t param_1,int param_2,int param_3)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "ui_screen_base.h"
 
 uint32_t resolve_setting_value_id(cls_105977ac *param_1,int param_2)

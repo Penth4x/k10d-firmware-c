@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 

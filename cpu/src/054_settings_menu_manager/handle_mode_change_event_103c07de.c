@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 cls_10594f8c * handle_mode_change_event_103c07de(cls_10594f8c *param_1,int param_2,int param_3)
 

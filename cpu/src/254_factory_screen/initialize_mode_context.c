@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
 /* WARNING: Instruction at (ram,0x104e904a) overlaps instruction at (ram,0x104e9048)

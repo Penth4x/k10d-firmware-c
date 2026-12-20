@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 uint32_t get_setting_mode_value_103e595c(cls_105970e8 *param_1,int param_2)
 

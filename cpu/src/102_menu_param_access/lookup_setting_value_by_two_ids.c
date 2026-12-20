@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
 uint32_t lookup_setting_value_by_two_ids(void)

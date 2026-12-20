@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "ui_screen_base.h"
 
 void render_two_objects_by_setting_103d9b2a(cls_1059656c *_self_p1)

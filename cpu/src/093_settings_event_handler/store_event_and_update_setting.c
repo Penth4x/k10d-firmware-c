@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 void store_event_and_update_setting(cls_10599b9c *param_1,int param_2)
 

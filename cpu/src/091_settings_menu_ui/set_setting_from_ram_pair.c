@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 void set_setting_from_ram_pair(cls_10599a88 *param_1,int param_2)
 

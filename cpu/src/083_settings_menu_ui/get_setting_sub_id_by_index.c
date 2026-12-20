@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 uint32_t get_setting_sub_id_by_index(cls_10597054 *param_1,int param_2)
 

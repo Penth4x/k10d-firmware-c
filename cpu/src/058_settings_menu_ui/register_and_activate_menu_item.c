@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "ui_screen_base.h"
 
 void register_and_activate_menu_item(cls_10595788 *param_1,uint16_t param_2)

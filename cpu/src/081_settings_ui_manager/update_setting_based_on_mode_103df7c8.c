@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 /* WARNING: Instruction at (ram,0x103df8c8) overlaps instruction at (ram,0x103df8c6)
     */

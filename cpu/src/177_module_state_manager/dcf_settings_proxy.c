@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "dcf_settings_proxy.h"
 
 /* @k10d dcf_settings_proxy_get_instance @ 0x10483206

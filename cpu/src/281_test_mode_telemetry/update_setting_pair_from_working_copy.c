@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
 void update_setting_pair_from_working_copy(int param_1)

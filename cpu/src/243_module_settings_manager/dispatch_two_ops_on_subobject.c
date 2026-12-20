@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 uint32_t dispatch_two_ops_on_subobject(int param_1,uint32_t param_2)
 

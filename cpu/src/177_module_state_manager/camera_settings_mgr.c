@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
 /* @k10d camera_settings_mgr_get_instance @ 0x10485138

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 cls_10595e74 * update_setting_0x9d_on_event(cls_10595e74 *param_1,int param_2,int param_3)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 cls_105958e8 * apply_setting_change_by_id(cls_105958e8 *param_1,int param_2,int param_3)
 

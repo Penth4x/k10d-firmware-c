@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 cls_105977ac * update_setting_and_apply(cls_105977ac *param_1,int param_2,int param_3)
 

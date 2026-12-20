@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
 uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param_4,int param_5)

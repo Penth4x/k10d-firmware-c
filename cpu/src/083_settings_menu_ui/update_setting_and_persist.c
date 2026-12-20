@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_settings_store.h"
 
 cls_10597214 * update_setting_and_persist(cls_10597214 *param_1,int param_2,int param_3)
 
