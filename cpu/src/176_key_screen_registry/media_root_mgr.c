@@ -64,7 +64,7 @@ uint32_t media_root_mgr_init(MediaRootMgr *self)
   uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   iVar1 = storage_subsystem_get_instance();
   self->fs_locked = *(void **)(iVar1 + 0xc);
-  iVar1 = exif_subsystem_facade_get_instance();
+  iVar1 = (int)(uintptr_t)exif_subsystem_facade_get_instance();
   self->exif_mgr = *(void **)(iVar1 + 4);
   iVar1 = dcf_subsystem_get_instance();
   self->dcf_req_router = *(void **)(iVar1 + 4);

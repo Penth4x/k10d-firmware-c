@@ -35,7 +35,7 @@ bool initialize_object_from_source_1047aae8(void *param_1,uint32_t *param_2)
   *(uint32_t *)((int)param_1 + 0x58) = *(uint32_t *)(iVar1 + 0xc);
   iVar1 = storage_subsystem_get_instance();
   *(uint32_t *)((int)param_1 + 0x5c) = *(uint32_t *)(iVar1 + 0x10);
-  iVar1 = exif_subsystem_facade_get_instance();
+  iVar1 = (int)(uintptr_t)exif_subsystem_facade_get_instance();
   *(uint32_t *)((int)param_1 + 0x60) = *(uint32_t *)(iVar1 + 4);
   wait_flg_obj((char *)((int)param_1 + 0x24),0);
   wait_flg_obj((char *)((int)param_1 + 0x2c),0x80000000/*SDRAM*/);

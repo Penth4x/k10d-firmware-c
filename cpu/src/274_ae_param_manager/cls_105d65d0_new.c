@@ -20,7 +20,7 @@ int cls_105d65d0_new(cls_105d65d0 *param_1)
 {
   if ((param_1 != (cls_105d65d0 *)0x0) ||
      (param_1 = (cls_105d65d0 *)heap_alloc((void *)0x254), param_1 != (cls_105d65d0 *)0x0)) {
-    exif_builder_base_new((cls_105b68b0 *)param_1);
+    exif_builder_base_new((ExifBuilderBase *)param_1);
     param_1->field_0x8 = 0x105d65d0/*ROM*/;
     cls_105b6a00_new(&param_1->field_0xc,0x25);
     cls_105b6a00_new(&param_1->field_0x44,0x1c);

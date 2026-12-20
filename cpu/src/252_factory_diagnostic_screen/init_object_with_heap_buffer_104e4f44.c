@@ -29,7 +29,7 @@ void init_object_with_heap_buffer_104e4f44(void *param_1)
   *(uint32_t *)((int)param_1 + 0x4c) = *(uint32_t *)(iVar1 + 0xc);
   iVar1 = get_or_create_sram_object_10478100();
   *(uint32_t *)((int)param_1 + 0x70) = *(uint32_t *)(iVar1 + 0xc);
-  iVar1 = exif_subsystem_facade_get_instance();
+  iVar1 = (int)(uintptr_t)exif_subsystem_facade_get_instance();
   *(uint32_t *)((int)param_1 + 0x78) = *(uint32_t *)(iVar1 + 4);
   uVar2 = get_or_init_sram_buffer_10478858();
   *(uint32_t *)((int)param_1 + 0x50) = uVar2;

@@ -8,29 +8,29 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_subsystem_facade_get_instance(void)
+ExifSubsystemFacade * exif_subsystem_facade_get_instance(void)
 
 {
   if (iRam80049068 == 0) {
     iRam80049068 = 1;
-    exif_subsystem_facade_new((cls_105b6980 *)0x80049060/*SDRAM*/);
+    exif_subsystem_facade_new((ExifSubsystemFacade *)0x80049060/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800105c4/*SDRAM*/);
   }
-  return 0x80049060/*SDRAM*/;
+  return (ExifSubsystemFacade *)0x80049060/*SDRAM*/;
 }
 
 /* @k10d init_object_with_new_child_104a79e4 @ 0x104a79e4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_subsystem_facade_init(cls_105b6980 *param_1)
+void exif_subsystem_facade_init(ExifSubsystemFacade *self)
 
 {
   int *piVar1;
   
   exif_subsystem_facade_init_factories();
-  piVar1 = (int *)exif_service_client_new(0);
-  param_1->field_0x4 = (uintptr_t)((void *)piVar1);
+  piVar1 = (int *)exif_service_client_new((ExifServiceClient *)0x0);
+  self->client = (ExifServiceClient *)piVar1;
   (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj),0);
   return;
 }
@@ -39,14 +39,14 @@ void exif_subsystem_facade_init(cls_105b6980 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_subsystem_facade_start(cls_105b6980 *param_1)
+void exif_subsystem_facade_start(ExifSubsystemFacade *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)param_1->field_0x4;
+  iVar1 = *(int *)self->client;
   (((vtbl_entry*)(iVar1))[3].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[3].adj));
+            ((void *)((int)(uintptr_t)self->client + (int)((vtbl_entry*)(iVar1))[3].adj));
   return;
 }
 
@@ -54,16 +54,16 @@ void exif_subsystem_facade_start(cls_105b6980 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 206_settings_registry (unit names are model-proposed)
  * @end */
-void exif_subsystem_facade_stop(cls_105b6980 *param_1)
+void exif_subsystem_facade_stop(ExifSubsystemFacade *self)
 
 {
   int *piVar1;
   int iVar2;
   
-  iVar2 = *(int *)param_1->field_0x4;
+  iVar2 = *(int *)self->client;
   (((vtbl_entry*)(iVar2))[4].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[4].adj));
-  piVar1 = (int *)param_1->field_0x4;
+            ((void *)((int)(uintptr_t)self->client + (int)((vtbl_entry*)(iVar2))[4].adj));
+  piVar1 = (int *)self->client;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
@@ -173,16 +173,16 @@ uint32_t exif_subsystem_facade_init_factories(void)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b6980; returns param_1
  * @end */
-cls_1059e380 * exif_subsystem_facade_new(cls_105b6980 *param_1)
+ExifSubsystemFacade * exif_subsystem_facade_new(ExifSubsystemFacade *self)
 
 {
-  if ((param_1 != (cls_105b6980 *)0x0) ||
-     (param_1 = (cls_105b6980 *)heap_alloc((void *)8), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105b6980/*ROM*/);
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uintptr_t)((void *)0x0);
+  if ((self != (ExifSubsystemFacade *)0x0) ||
+     (self = (ExifSubsystemFacade *)heap_alloc((void *)8), self != (ExifSubsystemFacade *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = 0x105b6980/*ROM*/;
+    self->client = (ExifServiceClient *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b6980_delete @ 0x104a7cbc
@@ -194,14 +194,14 @@ cls_1059e380 * exif_subsystem_facade_new(cls_105b6980 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6980 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_subsystem_facade_delete(cls_105b6980 *param_1,uint param_2)
+void exif_subsystem_facade_delete(ExifSubsystemFacade *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6980 *)0x0) {
-    *(void **)&param_1->field_0x0 = (void *)0x105b6980/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
+  if (self != (ExifSubsystemFacade *)0x0) {
+    self->vtable = 0x105b6980/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

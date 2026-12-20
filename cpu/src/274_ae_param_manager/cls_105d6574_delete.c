@@ -19,7 +19,7 @@ void cls_105d6574_delete(cls_105d6574 *param_1,uint param_2)
   if (param_1 != (cls_105d6574 *)0x0) {
     param_1->field_0x1c = 0x105d6574/*ROM*/;
     lens_fw_update_teardown(0x38 + (uint32_t)param_1,0x3,0xc,(void *)free_heap_if_flag_set_10517e1e,0);
-    exif_mem_stream_delete((cls_105b68e8 *)&param_1->field_0x24,2);
+    exif_mem_stream_delete((ExifMemStream *)&param_1->field_0x24,2);
     exif_packer_base_delete((ExifPackerBase *)(uintptr_t)((int)param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

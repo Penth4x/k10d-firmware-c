@@ -443,7 +443,7 @@ void exif_write_subsystem_init_raw_packer(ExifWriteSubsystem *self)
 {
   int iVar1;
   
-  iVar1 = (uintptr_t)(exif_raw_packer_new((cls_105b6858 *)0x0));
+  iVar1 = (uintptr_t)(exif_raw_packer_new((ExifRawPacker *)0x0));
   self->raw_packer = (void *)(uintptr_t)iVar1;
   (((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].fn)(iVar1 + ((vtbl_entry*)(*(int *)(iVar1 + 0x1c)))[2].adj,0);
   return;

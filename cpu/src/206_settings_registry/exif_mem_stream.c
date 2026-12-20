@@ -12,20 +12,20 @@
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105b68e8; returns param_1
  * @end */
-cls_105b99ec * exif_mem_stream_new(cls_105b68e8 *param_1)
+ExifMemStream * exif_mem_stream_new(ExifMemStream *self)
 
 {
-  if ((param_1 != (cls_105b68e8 *)0x0) ||
-     (param_1 = (cls_105b68e8 *)heap_alloc((void *)0x14), (cls_105b99ec *)param_1 != (cls_105b99ec *)0x0)) {
-    cls_105b99ec_new((cls_105b99ec *)param_1);
-    ((cls_105b99ec *)param_1)->field_0x0 = 0x105b68e8/*ROM*/;
-    *(uint32_t *)((uint8_t *)param_1 + 0x4) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x8) = 0x0;
-    *(uint8_t *)((uint8_t *)param_1 + 0xc) = 0x1;
-    *(uint8_t *)((uint8_t *)param_1 + 0xd) = 0x0;
-    *(uint32_t *)((uint8_t *)param_1 + 0x10) = 0x0;
+  if ((self != (ExifMemStream *)0x0) ||
+     (self = (ExifMemStream *)heap_alloc((void *)0x14), self != (ExifMemStream *)0x0)) {
+    cls_105b99ec_new((cls_105b99ec *)self);
+    self->vtable = 0x105b68e8/*ROM*/;
+    self->buf = (uint8_t *)0x0;
+    self->capacity = 0x0;
+    self->is_big_endian = 0x1;
+    self->error_flag = 0x0;
+    self->base_offset = 0x0;
   }
-  return (cls_105b99ec *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b68e8_delete @ 0x104a746e
@@ -37,14 +37,14 @@ cls_105b99ec * exif_mem_stream_new(cls_105b68e8 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b68e8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_mem_stream_delete(cls_105b68e8 *param_1,uint param_2)
+void exif_mem_stream_delete(ExifMemStream *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b68e8 *)0x0) {
-    param_1->field_0x0 = 0x105b68e8/*ROM*/;
-    cls_105b99ec_delete((void *)param_1,0);
+  if (self != (ExifMemStream *)0x0) {
+    self->vtable = 0x105b68e8/*ROM*/;
+    cls_105b99ec_delete((void *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -57,7 +57,7 @@ void exif_mem_stream_delete(cls_105b68e8 *param_1,uint param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_mem_stream_write_bytes(int param_1,int param_2,int param_3,int param_4)
+uint32_t exif_mem_stream_write_bytes(ExifMemStream *self,int param_2,int param_3,int param_4)
 
 {
   uint32_t uVar1;
@@ -65,10 +65,10 @@ uint32_t exif_mem_stream_write_bytes(int param_1,int param_2,int param_3,int par
   int iVar3;
   
   uVar1 = 0;
-  param_4 = *(int *)(param_1 + 0x10) + param_4;
-  if ((uint)(param_4 + param_3) < *(uint *)(param_1 + 8)) {
+  param_4 = (int)self->base_offset + param_4;
+  if ((uint)(param_4 + param_3) < self->capacity) {
     iVar2 = 0;
-    param_4 = *(int *)(param_1 + 4) + param_4;
+    param_4 = (int)(uintptr_t)self->buf + param_4;
     if (param_3 != 0) {
       param_3 = param_3 + -3;
       if (2 < param_3) {
@@ -98,18 +98,18 @@ uint32_t exif_mem_stream_write_bytes(int param_1,int param_2,int param_3,int par
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_mem_stream_write_u16(int param_1,int param_2,int param_3,int param_4)
+uint32_t exif_mem_stream_write_u16(ExifMemStream *self,int param_2,int param_3,int param_4)
 
 {
   uint32_t uVar1;
   uint8_t *puVar2;
   int iVar3;
   
-  param_4 = *(int *)(param_1 + 0x10) + param_4;
+  param_4 = (int)self->base_offset + param_4;
   uVar1 = 0;
-  if ((uint)(param_3 * 2 + param_4) < *(uint *)(param_1 + 8)) {
-    puVar2 = (uint8_t *)(*(int *)(param_1 + 4) + param_4);
-    if (*(char *)(param_1 + 0xc) == '\0') {
+  if ((uint)(param_3 * 2 + param_4) < self->capacity) {
+    puVar2 = (uint8_t *)((int)(uintptr_t)self->buf + param_4);
+    if ((char)self->is_big_endian == '\0') {
       if (param_3 != 0) {
         param_3 = param_3 + -3;
         iVar3 = 0;
@@ -177,7 +177,7 @@ uint32_t exif_mem_stream_write_u16(int param_1,int param_2,int param_3,int param
 /* WARNING: Instruction at (ram,0x104a7610) overlaps instruction at (ram,0x104a760e)
     */
 
-uint32_t exif_mem_stream_write_u32(int param_1,int param_2,int param_3,int param_4)
+uint32_t exif_mem_stream_write_u32(ExifMemStream *self,int param_2,int param_3,int param_4)
 
 {
   uint32_t uVar1;
@@ -185,10 +185,10 @@ uint32_t exif_mem_stream_write_u32(int param_1,int param_2,int param_3,int param
   int iVar3;
   int iVar4;
   
-  param_4 = *(int *)(param_1 + 0x10) + param_4;
-  if ((uint)(param_3 * 4 + param_4) < *(uint *)(param_1 + 8)) {
-    puVar2 = (uint8_t *)(*(int *)(param_1 + 4) + param_4);
-    if (*(char *)(param_1 + 0xc) == '\0') {
+  param_4 = (int)self->base_offset + param_4;
+  if ((uint)(param_3 * 4 + param_4) < self->capacity) {
+    puVar2 = (uint8_t *)((int)(uintptr_t)self->buf + param_4);
+    if ((char)self->is_big_endian == '\0') {
       if (param_3 != 0) {
         param_3 = param_3 + -3;
         iVar3 = 0;
@@ -276,10 +276,10 @@ uint32_t exif_mem_stream_write_u32(int param_1,int param_2,int param_3,int param
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void exif_mem_stream_set_big_endian(int param_1,uint8_t param_2)
+void exif_mem_stream_set_big_endian(ExifMemStream *self,uint8_t param_2)
 
 {
-  *(uint8_t *)(param_1 + 0xc) = param_2;
+  self->is_big_endian = param_2;
   return;
 }
 
@@ -290,10 +290,10 @@ void exif_mem_stream_set_big_endian(int param_1,uint8_t param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t exif_mem_stream_is_big_endian(int param_1)
+uint8_t exif_mem_stream_is_big_endian(ExifMemStream *self)
 
 {
-  return *(uint8_t *)(param_1 + 0xc);
+  return self->is_big_endian;
 }
 
 /* @k10d FUN_104a77ac @ 0x104a77ac
@@ -303,10 +303,10 @@ uint8_t exif_mem_stream_is_big_endian(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t exif_mem_stream_get_error_flag(int param_1)
+uint8_t exif_mem_stream_get_error_flag(ExifMemStream *self)
 
 {
-  return *(uint8_t *)(param_1 + 0xd);
+  return self->error_flag;
 }
 
 /* @k10d FUN_104a77b2 @ 0x104a77b2
@@ -316,10 +316,10 @@ uint8_t exif_mem_stream_get_error_flag(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void exif_mem_stream_set_base_offset(int param_1,uint32_t param_2)
+void exif_mem_stream_set_base_offset(ExifMemStream *self,uint32_t param_2)
 
 {
-  *(uint32_t *)(param_1 + 0x10) = param_2;
+  self->base_offset = param_2;
   return;
 }
 
@@ -330,8 +330,8 @@ void exif_mem_stream_set_base_offset(int param_1,uint32_t param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_mem_stream_get_base_offset(int param_1)
+uint32_t exif_mem_stream_get_base_offset(ExifMemStream *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x10);
+  return self->base_offset;
 }

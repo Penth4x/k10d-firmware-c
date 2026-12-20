@@ -25,7 +25,7 @@ PefRawExifBuilder *pef_raw_exif_builder_new(PefRawExifBuilder *self)
 {
   if ((self != (PefRawExifBuilder *)0x0) ||
      (self = (PefRawExifBuilder *)heap_alloc((void *)sizeof(PefRawExifBuilder)), self != (PefRawExifBuilder *)0x0)) {
-    exif_builder_base_new((cls_105b68b0 *)self);
+    exif_builder_base_new((ExifBuilderBase *)self);
     self->vtable = 0x105b5c34/*ROM*/;
     cls_105b6a00_new(self->ifd0_tbl,0x13);
     cls_105b6a00_new(self->exif_ifd_tbl,0x16);
@@ -65,7 +65,7 @@ void pef_raw_exif_builder_delete(PefRawExifBuilder *self, uint flags)
     destroy_cls_105b6a00_members(self->ifd1_tbl,2);
     destroy_cls_105b6a00_members(self->exif_ifd_tbl,2);
     destroy_cls_105b6a00_members(self->ifd0_tbl,2);
-    exif_builder_base_delete((int)(self),(uint)(0));
+    exif_builder_base_delete((ExifBuilderBase *)self,(uint)(0));
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -157,7 +157,7 @@ void pef_raw_exif_builder_emit_tiff(PefRawExifBuilder *self, int *param_2, void 
   exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(puVar3),param_3);
   exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(&self->exif_filler_base),param_3);
   exif_tag_filler_base_set_source((ExifTagFillerBase *)(uintptr_t)(self->mn_filler),param_3);
-  iVar1 = exif_builder_base_write_tiff_header((int)self,param_2);
+  iVar1 = exif_builder_base_write_tiff_header((ExifBuilderBase *)self,param_2);
   if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)self->ifd0_tbl,param_2,(int)puVar3), bVar2))
       && (bVar2 = dispatch_event_to_subscribers((int)self->exif_ifd_tbl,param_2,(int)&self->exif_filler_base), bVar2)
       ) && ((bVar2 = dispatch_event_to_subscribers((int)self->ifd1_tbl,param_2,(int)puVar3), bVar2 &&

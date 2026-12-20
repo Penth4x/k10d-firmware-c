@@ -14,15 +14,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b6858; returns param_1
  * @end */
-cls_105b6358 * exif_raw_packer_new(cls_105b6858 *param_1)
+ExifRawPacker * exif_raw_packer_new(ExifRawPacker *self)
 
 {
-  if ((param_1 != (cls_105b6858 *)0x0) ||
-     (param_1 = (cls_105b6858 *)heap_alloc((void *)0x20), param_1 != (cls_105b6858 *)0x0)) {
-    exif_packer_base_new((ExifPackerBase *)(uintptr_t)((cls_105b6358 *)param_1));
-    ((cls_105b6358 *)param_1)->field_0x1c = 0x105b6858/*ROM*/;
+  if ((self != (ExifRawPacker *)0x0) ||
+     (self = (ExifRawPacker *)heap_alloc((void *)0x20), self != (ExifRawPacker *)0x0)) {
+    exif_packer_base_new(&self->base);
+    self->base.vtable = 0x105b6858/*ROM*/;
   }
-  return (cls_105b6358 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b6858_delete @ 0x104a72c2
@@ -34,14 +34,14 @@ cls_105b6358 * exif_raw_packer_new(cls_105b6858 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6858 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_raw_packer_delete(cls_105b6858 *param_1,uint param_2)
+void exif_raw_packer_delete(ExifRawPacker *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6858 *)0x0) {
-    param_1->field_0x1c = 0x105b6858/*ROM*/;
-    exif_packer_base_delete((ExifPackerBase *)(uintptr_t)((int)(param_1)),(uint)(0));
+  if (self != (ExifRawPacker *)0x0) {
+    self->base.vtable = 0x105b6858/*ROM*/;
+    exif_packer_base_delete(&self->base,(uint)(0));
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -100,7 +100,7 @@ uint32_t exif_raw_packer_reset(uint32_t param_1)
  *   helper's return value. The specific subsystem is not identifiable from the available
  *   information.
  * @end */
-void exif_raw_packer_pack(uint32_t param_1,uint32_t *param_2)
+void exif_raw_packer_pack(ExifRawPacker *self,uint32_t *param_2)
 
 {
   int iVar1;

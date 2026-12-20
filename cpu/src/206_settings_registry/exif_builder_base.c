@@ -12,14 +12,14 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b68b0; returns param_1
  * @end */
-void exif_builder_base_new(cls_105b68b0 *param_1)
+void exif_builder_base_new(ExifBuilderBase *self)
 
 {
-  if ((param_1 != (cls_105b68b0 *)0x0) ||
-     (param_1 = (cls_105b68b0 *)heap_alloc((void *)0xc), param_1 != (cls_105b68b0 *)0x0)) {
-    param_1->field_0x8 = 0x105b68b0/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 8;
+  if ((self != (ExifBuilderBase *)0x0) ||
+     (self = (ExifBuilderBase *)heap_alloc((void *)0xc), self != (ExifBuilderBase *)0x0)) {
+    self->vtable = 0x105b68b0/*ROM*/;
+    self->flags = 0;
+    self->ifd0_offset = 8;
   }
   return;
 }
@@ -38,11 +38,11 @@ void exif_builder_base_new(cls_105b68b0 *param_1)
  *   slot, making this the deleting destructor. The class is small (0xc bytes) and the
  *   vtable reset is the only member cleanup performed.
  * @end */
-void exif_builder_base_delete(int param_1,uint param_2)
+void exif_builder_base_delete(ExifBuilderBase *self,uint param_2)
 
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 8) = 0x105b68b0/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ExifBuilderBase *)0x0) && (self->vtable = 0x105b68b0/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -126,7 +126,7 @@ uint32_t exif_builder_base_get_aux_1(void)
  *   meaning of the constants and the object's role are not determinable from the provided
  *   context.
  * @end */
-uint32_t exif_builder_base_write_tiff_header(int param_1,int *param_2)
+uint32_t exif_builder_base_write_tiff_header(ExifBuilderBase *self,int *param_2)
 
 {
   int iVar1;
@@ -143,6 +143,6 @@ uint32_t exif_builder_base_write_tiff_header(int param_1,int *param_2)
   }
   (((vtbl_entry*)(iVar1))[2].fn)((int)((vtbl_entry*)(iVar1))[2].adj + (int)param_2,puVar2,2,0);
   (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,&DAT_105b5acc/*ROM*/,1,2);
-  (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,param_1 + 4,1,4);
+  (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&self->ifd0_offset,1,4);
   return 1;
 }
