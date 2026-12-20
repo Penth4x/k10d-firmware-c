@@ -38,7 +38,7 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x1b) = 0;
     param_1[0x1c] = 0;
     alloc_and_init_small_object(param_1 + 0x1d);
-    fat_dev_ctx_new((cls_105aae7c *)(param_1 + 0x22));
+    fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x22)));
   }
   return param_1;
 }

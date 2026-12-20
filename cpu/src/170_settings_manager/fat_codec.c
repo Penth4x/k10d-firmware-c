@@ -26,7 +26,7 @@ uint32_t fat_codec_get_instance(void)
 {
   if (_DAT_80048838/*SDRAM*/ == 0) {
     _DAT_80048838/*SDRAM*/ = 1;
-    fat_codec_new(0x80048834/*SDRAM*/);
+    fat_codec_new((FatCodec *)0x80048834/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010020/*SDRAM*/);
   }
   return 0x80048834/*SDRAM*/;
@@ -36,14 +36,14 @@ uint32_t fat_codec_get_instance(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t fat_codec_fs_type_label(uint32_t param_1,int param_2)
+uint32_t fat_codec_fs_type_label(FatCodec *self,int fat_bits)
 
 {
   uint32_t uVar1;
   
   uVar1 = uRam80010010;
-  if (((param_2 != 0xc) && (uVar1 = uRam80010014, param_2 != 0x10)) &&
-     (uVar1 = uRam80010018, param_2 != 0x20)) {
+  if (((fat_bits != 0xc) && (uVar1 = uRam80010014, fat_bits != 0x10)) &&
+     (uVar1 = uRam80010018, fat_bits != 0x20)) {
     uVar1 = 0;
   }
   return uVar1;
@@ -53,15 +53,15 @@ uint32_t fat_codec_fs_type_label(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_codec_decode_datetime(uint32_t param_1,uint param_2,uint param_3,void *param_4)
+void fat_codec_decode_datetime(FatCodec *self,uint fat_date,uint fat_time,void *out)
 
 {
-  store_second_word(param_4,((int)param_2 >> 9) + 0x7bcU & 0xffff);
-  set_clamped_byte_field(param_4,(int)param_2 >> 5 & 0xf);
-  clamp_and_store_byte_at_offset3(param_4,param_2 & 0x1f,0);
-  store_capped_byte_at_offset(param_4,(int)param_3 >> 0xb & 0xff);
-  store_clamped_byte_at_offset_6(param_4,(int)param_3 >> 5 & 0x3f);
-  store_clamped_byte_at_offset_7(param_4,(param_3 & 0x1f) << 1);
+  store_second_word(out,((int)fat_date >> 9) + 0x7bcU & 0xffff);
+  set_clamped_byte_field(out,(int)fat_date >> 5 & 0xf);
+  clamp_and_store_byte_at_offset3(out,fat_date & 0x1f,0);
+  store_capped_byte_at_offset(out,(int)fat_time >> 0xb & 0xff);
+  store_clamped_byte_at_offset_6(out,(int)fat_time >> 5 & 0x3f);
+  store_clamped_byte_at_offset_7(out,(fat_time & 0x1f) << 1);
   return;
 }
 
@@ -69,10 +69,10 @@ void fat_codec_decode_datetime(uint32_t param_1,uint param_2,uint param_3,void *
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_codec_new(int ptr)
+void fat_codec_new(FatCodec *self)
 
 {
-  if (ptr == 0) {
+  if (self == NULL) {
     heap_alloc((void *)1);
   }
   return;
@@ -82,11 +82,11 @@ void fat_codec_new(int ptr)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_codec_delete(int param_1,uint param_2)
+void fat_codec_delete(FatCodec *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != NULL) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

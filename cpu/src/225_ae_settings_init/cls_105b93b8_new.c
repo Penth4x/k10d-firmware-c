@@ -52,14 +52,14 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x1b));
     cls_105b572c_new((cls_105b572c *)(param_1 + 0x1d));
     param_1[0x8b] = 0;
-    fat_dev_ctx_new((cls_105aae7c *)(param_1 + 0x8c));
+    fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x8c)));
     cls_105aadf4_new((cls_105aadf4 *)(param_1 + 0xd4));
     param_1[0x120] = 0;
     param_1[0x121] = 0;
     param_1[0x122] = 0;
-    fat_geom_req_new(param_1 + 0x123);
+    fat_geom_req_new((FatGeomReq *)(uintptr_t)(param_1 + 0x123));
     param_1[0x129] = 0;
-    fat_dirent_pos_new((uint16_t *)(param_1 + 0x12a));
+    fat_dirent_pos_new((FatDirentPos *)(uintptr_t)((uint16_t *)(param_1 + 0x12a)));
     cls_105d67cc_new((cls_105d67cc *)(param_1 + 299));
     alloc_and_init_small_object(param_1 + 0x137);
     cls_105b9a6c_new((cls_105b9a6c *)(param_1 + 0x13c));

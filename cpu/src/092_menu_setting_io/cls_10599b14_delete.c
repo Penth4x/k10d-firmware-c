@@ -18,7 +18,7 @@ void cls_10599b14_delete(cls_10599b14 *param_1,uint param_2)
   if (param_1 != (cls_10599b14 *)0x0) {
     param_1->field_0x0 = (uintptr_t)((void *)0x10599b14/*ROM*/);
     param_1->field_0x14 = 0x10599b34/*ROM*/;
-    fat_dirent_pos_delete((char *)param_1 + 0x6e,2);
+    fat_dirent_pos_delete((FatDirentPos *)(uintptr_t)((char *)param_1 + 0x6e), 2);
     cls_105a2af8_delete(&param_1->field_0x60,2);
     free_heap_if_flagged_104df482(&param_1->field_0x48,2);
     cls_105a2af8_delete(&param_1->field_0x18,2);

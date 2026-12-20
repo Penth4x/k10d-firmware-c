@@ -73,7 +73,7 @@ void fat32_bpb_init_defaults(Fat32Bpb *self)
   fat32_bpb_set_vol_label(self,0x105aaf54/*ROM*/);
   iVar3 = (int)(uintptr_t)self->buf;
   uVar1 = fat_codec_get_instance();
-  iVar2 = fat_codec_fs_type_label(uVar1,0x20);
+  iVar2 = fat_codec_fs_type_label((FatCodec *)(uintptr_t)(uVar1), 0x20);
   iVar4 = 8;
   do {
     iVar4 = iVar4 + -1;

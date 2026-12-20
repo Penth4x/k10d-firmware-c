@@ -38,7 +38,7 @@ void submit_request_and_handle_result(int param_1)
   iVar1 = fat_drive_desc_is_ready((FatDriveDesc *)(uintptr_t)(param_1 + 0x48));
   if (iVar1 != 0) {
     puVar3 = (uint16_t *)**(uint32_t **)(*(int *)(param_1 + 0x70) + 0xc);
-    fat_geom_req_new(&_cfg_20.uStack_20);
+    fat_geom_req_new((FatGeomReq *)(uintptr_t)(&_cfg_20.uStack_20));
     _cfg_20.iStack_c = param_1 + 0x20;
     _cfg_20.uStack_20 = 1;
     _cfg_20.uStack_1c = 1;
@@ -62,7 +62,7 @@ void submit_request_and_handle_result(int param_1)
       }
       *(uint32_t *)(param_1 + 0x34) = 0;
     }
-    fat_geom_req_delete(&_cfg_20.uStack_20,2);
+    fat_geom_req_delete((FatGeomReq *)(uintptr_t)(&_cfg_20.uStack_20), 2);
   }
   return;
 }

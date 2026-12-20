@@ -15,15 +15,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x120) when NULL; stores vtable 0x105aae7c; returns param_1
  * @end */
-int fat_dev_ctx_new(cls_105aae7c *param_1)
+FatDevCtx *fat_dev_ctx_new(FatDevCtx *self)
 
 {
-  if ((param_1 != (cls_105aae7c *)0x0) ||
-     (param_1 = (cls_105aae7c *)heap_alloc((void *)0x120), param_1 != (cls_105aae7c *)0x0)) {
-    cls_105aae34_new((cls_105aae34 *)param_1);
-    ((cls_105aae34 *)param_1)->field_0x11c = 0x105aae7c/*ROM*/;
+  if ((self != NULL) ||
+     (self = (FatDevCtx *)heap_alloc((void *)sizeof(FatDevCtx)), self != NULL)) {
+    cls_105aae34_new((cls_105aae34 *)self);
+    self->vtable = 0x105aae7c/*ROM*/;
   }
-  return (int)(cls_105aae34 *)param_1;
+  return self;
 }
 
 /* @k10d fat_dev_ctx_delete @ 0x1047e074
@@ -35,14 +35,14 @@ int fat_dev_ctx_new(cls_105aae7c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105aae7c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void fat_dev_ctx_delete(cls_105aae7c *param_1,uint param_2)
+void fat_dev_ctx_delete(FatDevCtx *self, uint flags)
 
 {
-  if (param_1 != (cls_105aae7c *)0x0) {
-    param_1->field_0x11c = 0x105aae7c/*ROM*/;
-    cls_105aae34_delete(param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != NULL) {
+    self->vtable = 0x105aae7c/*ROM*/;
+    cls_105aae34_delete((cls_105aae7c *)self,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

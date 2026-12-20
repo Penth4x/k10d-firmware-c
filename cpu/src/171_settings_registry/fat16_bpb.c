@@ -150,7 +150,7 @@ void fat16_bpb_set_fs_type(Fat16Bpb *self,uint32_t param_2)
   
   iVar3 = (int)(uintptr_t)self->buf;
   uVar1 = fat_codec_get_instance();
-  iVar2 = fat_codec_fs_type_label(uVar1,param_2);
+  iVar2 = fat_codec_fs_type_label((FatCodec *)(uintptr_t)(uVar1), param_2);
   iVar4 = 8;
   do {
     iVar4 = iVar4 + -1;

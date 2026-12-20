@@ -5,9 +5,17 @@
 #define FAT_DEV_IFACE_H
 
 #include "frv_intrinsics.h"
+#include <stddef.h>
+#include <stdint.h>
 #include "structs.h"
 
-void fat_dev_iface_new(cls_105aae4c *param_1);
-void fat_dev_iface_delete(uint32_t *param_1,uint param_2);
+typedef struct FatDevIface {
+  uint32_t vtable;  /* +0x00: vtable pointer (0x105aae4c) */
+} FatDevIface;
+
+_Static_assert(sizeof(FatDevIface) == 4, "FatDevIface size");
+
+void fat_dev_iface_new(FatDevIface *self);
+void fat_dev_iface_delete(FatDevIface *self, uint flags);
 
 #endif /* FAT_DEV_IFACE_H */

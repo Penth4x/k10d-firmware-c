@@ -560,8 +560,7 @@ bool sdfs_driver_stat(SdFsDriver *self,void *param_2,void *param_3)
     *(uint32_t *)((int)param_3 + 0x10) = info[0x214 / 4];
     alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     uVar1 = fat_codec_get_instance();
-    fat_codec_decode_datetime(uVar1,(uint)*(uint16_t *)((uint8_t *)info + 0x20e),
-                               (uint)*(uint16_t *)((uint8_t *)info + 0x210),auStack_10);
+    fat_codec_decode_datetime((FatCodec *)(uintptr_t)(uVar1), (uint)*(uint16_t *)((uint8_t *)info + 0x20e), (uint)*(uint16_t *)((uint8_t *)info + 0x210), auStack_10);
     copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),auStack_10);
     free_heap_if_flag_set_1045c56c(auStack_10,2);
   }
@@ -614,7 +613,7 @@ bool sdfs_driver_fstat(SdFsDriver *self,uint32_t param_2,void *param_3)
     puVar5[0xf] = 0;
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
     uVar1 = fat_codec_get_instance();
-    fat_codec_decode_datetime(uVar1,(uint)frame_.uStack_1a,(uint)frame_.uStack_18,frame_.auStack_10);
+    fat_codec_decode_datetime((FatCodec *)(uintptr_t)(uVar1), (uint)frame_.uStack_1a, (uint)frame_.uStack_18, frame_.auStack_10);
     copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),frame_.auStack_10);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   }

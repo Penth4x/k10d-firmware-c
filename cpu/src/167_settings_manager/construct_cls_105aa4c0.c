@@ -22,7 +22,7 @@ cls_105aae4c * construct_cls_105aa4c0(cls_105aae4c *param_1)
 {
   if ((param_1 != (cls_105aae4c *)0x0) ||
      (param_1 = (cls_105aae4c *)allocate_heap_pool_block_10477182((void *)0x10), param_1 != (cls_105aae4c *)0x0)) {
-    fat_dev_iface_new(param_1);
+    fat_dev_iface_new((FatDevIface *)(uintptr_t)(param_1));
     param_1->field_0x0 = 0x105aa4c0/*ROM*/;
     *(uint16_t *)&param_1[1].field_0x0 = 0;
     *(uint16_t *)((int)&param_1[1].field_0x0 + 2) = 0xffff;

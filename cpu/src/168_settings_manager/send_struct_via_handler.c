@@ -30,7 +30,7 @@ uint32_t send_struct_via_handler(int param_1,uint16_t *param_2,uint32_t param_3)
   } _cfg_20;
   uint32_t uVar1;
   
-  fat_geom_req_new(&_cfg_20.uStack_20);
+  fat_geom_req_new((FatGeomReq *)(uintptr_t)(&_cfg_20.uStack_20));
   _cfg_20.iStack_c = param_1 + 0x20;
   _cfg_20.uStack_20 = 1;
   _cfg_20.uStack_1c = 0;
@@ -38,6 +38,6 @@ uint32_t send_struct_via_handler(int param_1,uint16_t *param_2,uint32_t param_3)
   _cfg_20.uStack_16 = param_2[1];
   _cfg_20.uStack_14 = param_3;
   uVar1 = link_object_into_list_10477ee6(*(int *)(param_1 + 0x50),(int)&_cfg_20.uStack_20);
-  fat_geom_req_delete(&_cfg_20.uStack_20,2);
+  fat_geom_req_delete((FatGeomReq *)(uintptr_t)(&_cfg_20.uStack_20), 2);
   return uVar1;
 }

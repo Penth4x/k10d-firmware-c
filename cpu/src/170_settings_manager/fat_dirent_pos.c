@@ -17,14 +17,14 @@
  *   buffer. Called from two class constructors as an initialization step for a small 4-byte
  *   field.
  * @end */
-void fat_dirent_pos_new(uint16_t *param_1)
+void fat_dirent_pos_new(FatDirentPos *self)
 
 {
-  if ((param_1 != (uint16_t *)0x0) ||
-     (param_1 = (uint16_t *)heap_alloc((void *)4), param_1 != (uint16_t *)0x0)) {
-    *param_1 = 0;
-    *(uint8_t *)(param_1 + 1) = 0;
-    *(uint8_t *)((int)param_1 + 3) = 0;
+  if ((self != NULL) ||
+     (self = (FatDirentPos *)heap_alloc((void *)sizeof(FatDirentPos)), self != NULL)) {
+    self->h0 = 0;
+    self->b2 = 0;
+    self->b3 = 0;
   }
   return;
 }
@@ -33,11 +33,11 @@ void fat_dirent_pos_new(uint16_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void fat_dirent_pos_delete(void *param_1,uint param_2)
+void fat_dirent_pos_delete(FatDirentPos *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != NULL) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

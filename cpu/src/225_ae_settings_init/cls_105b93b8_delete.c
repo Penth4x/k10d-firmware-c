@@ -56,10 +56,10 @@ void cls_105b93b8_delete(cls_105b93b8 *param_1, uint param_2)
     cls_105b9a6c_delete((cls_105b9a6c *)((char *)param_1 + 0x4f0), 2);
     destroy_and_maybe_free_object(((char *)param_1 + 0x4dc),2);
     cls_105d67cc_delete((cls_105d67cc *)((char *)param_1 + 0x4ac), 2);
-    fat_dirent_pos_delete(((char *)param_1 + 0x4a8),2);
-    fat_geom_req_delete(((char *)param_1 + 0x48c),2);
+    fat_dirent_pos_delete((FatDirentPos *)(uintptr_t)(((char *)param_1 + 0x4a8)), 2);
+    fat_geom_req_delete((FatGeomReq *)(uintptr_t)(((char *)param_1 + 0x48c)), 2);
     cls_105aadf4_delete((cls_105aadf4 *)((char *)param_1 + 0x350), 2);
-    fat_dev_ctx_delete((cls_105aae7c *)((char *)param_1 + 0x230), 2);
+    fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)((char *)param_1 + 0x230)), 2);
     cls_105b572c_delete((cls_105b572c *)((char *)param_1 + 0x74), 2);
     fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x6c)), 2);
     sd_file_info_delete((SdFileInfo *)(uintptr_t)((cls_105ab468 *)((char *)param_1 + 0x4c)), 2);
