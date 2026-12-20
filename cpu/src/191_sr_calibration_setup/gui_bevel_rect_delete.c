@@ -1,4 +1,4 @@
-/* @k10d cls_105b3e68_delete @ 0x1048dc64
+/* @k10d gui_bevel_rect_delete @ 0x1048dc64
  * name: verified (structural evidence: stores vtable 0x105b3e68 to *this; heap_free(this) under (param_2 & 1))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_filled_rect.h"
 
-void cls_105b3e68_delete(cls_105b3e68 *param_1,uint param_2)
+void gui_bevel_rect_delete(cls_105b3e68 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3e68 *)0x0) {

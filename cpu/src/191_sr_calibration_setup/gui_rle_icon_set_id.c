@@ -1,4 +1,4 @@
-/* @k10d write_two_bytes_to_offset_0x24 @ 0x1048e500
+/* @k10d gui_rle_icon_set_id @ 0x1048e500
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_bytes_to_offset_0x24(int param_1,uint16_t param_2)
+void gui_rle_icon_set_id(int param_1,uint16_t param_2)
 
 {
   *(uint16_t *)(param_1 + 0x24) = param_2;

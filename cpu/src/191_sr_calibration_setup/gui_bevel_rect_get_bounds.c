@@ -1,6 +1,6 @@
-/* @k10d build_and_copy_twenty_byte_record_1048dcd2 @ 0x1048dcd2
+/* @k10d gui_bevel_rect_get_bounds @ 0x1048dcd2
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 191_sr_calibration_setup (address-natural: after dispatch_on_two_state_fields 0x1048dc9c)
+ * unit: 191_sr_calibration_setup (address-natural: after gui_bevel_rect_draw 0x1048dc9c)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void build_and_copy_twenty_byte_record_1048dcd2(int param_1,uint16_t *param_2)
+void gui_bevel_rect_get_bounds(int param_1,uint16_t *param_2)
 
 {
   int iVar1;

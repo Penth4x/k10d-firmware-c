@@ -1,4 +1,4 @@
-/* @k10d dispatch_on_two_state_fields @ 0x1048dc9c
+/* @k10d gui_bevel_rect_draw @ 0x1048dc9c
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -7,8 +7,8 @@
  * summary:
  *   The function reads an int at offset 8 (param_1+2) as a guard; if non-zero it inspects
  *   the low 5 bits of the first ushort and the low 5 bits of the ushort at offset 0x26. If
- *   both are zero (or the first is exactly 4) it calls issue_nine_region_draw_commands,
- *   otherwise it calls configure_metering_regions. It is virtual slot 2 of cls_105b3e68.
+ *   both are zero (or the first is exactly 4) it calls gui_bevel_rect_draw_hw,
+ *   otherwise it calls gui_bevel_rect_draw_sw. It is virtual slot 2 of cls_105b3e68.
  *   The callees are unnamed, so the specific subsystem role is not determinable from this
  *   code alone.
  * @end */
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void dispatch_on_two_state_fields(cls_105b3e68 *param_1)
+void gui_bevel_rect_draw(cls_105b3e68 *param_1)
 
 {
   uint uVar1;
@@ -25,14 +25,14 @@ void dispatch_on_two_state_fields(cls_105b3e68 *param_1)
     uVar1 = (ushort)param_1->field_0x0 - 4;
     if (((uVar1 & 0x1f) == 0) || (uVar1 == 0)) {
       if ((param_1->field_0x26 - 4 & 0x1f) == 0) {
-        issue_nine_region_draw_commands((ushort *)(uint32_t)param_1);
+        gui_bevel_rect_draw_hw((ushort *)(uint32_t)param_1);
       }
       else {
-        configure_metering_regions((ushort *)(uint32_t)param_1);
+        gui_bevel_rect_draw_sw((ushort *)(uint32_t)param_1);
       }
     }
     else {
-      configure_metering_regions((ushort *)(uint32_t)param_1);
+      gui_bevel_rect_draw_sw((ushort *)(uint32_t)param_1);
     }
   }
   return;

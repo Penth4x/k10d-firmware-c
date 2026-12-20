@@ -1,4 +1,4 @@
-/* @k10d decode_rle_image_rows @ 0x1048e7b8
+/* @k10d gui_rle_icon_draw_opaque @ 0x1048e7b8
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -7,7 +7,7 @@
  * summary:
  *   The function iterates through rows of a destination buffer defined by param_1 (width,
  *   height, stride). It reads encoded tokens from three separate source streams (pointed to
- *   by offsets in the object returned by search_short_table_for_value). Each token consists
+ *   by offsets in the object returned by gui_rle_icon_lookup_entry). Each token consists
  *   of a value and a length; if the value matches a specific skip code ('i', 0xd4, 0xea),
  *   the destination pointer is advanced without writing, otherwise the value is repeated
  *   for the specified length. This is a standard RLE decompression routine, likely for a
@@ -20,7 +20,7 @@
 /* WARNING: Instruction at (ram,0x1048e888) overlaps instruction at (ram,0x1048e886)
     */
 
-void decode_rle_image_rows(ushort *param_1)
+void gui_rle_icon_draw_opaque(ushort *param_1)
 
 {
   int iVar1;
@@ -46,7 +46,7 @@ void decode_rle_image_rows(ushort *param_1)
   char *pcStack_18;
   int iStack_14;
   
-  iVar10 = (uintptr_t)(search_short_table_for_value((int)(param_1)/* B-3: stock r4 = param_1 */));
+  iVar10 = (uintptr_t)(gui_rle_icon_lookup_entry((int)(param_1)/* B-3: stock r4 = param_1 */));
   uVar4 = (uint)*(ushort *)(iVar10 + 0x14);
   uVar2 = *(ushort *)(iVar10 + 0x16);
   iVar11 = *(int *)(iVar10 + 0x10);

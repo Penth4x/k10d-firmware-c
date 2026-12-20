@@ -1,4 +1,4 @@
-/* @k10d cls_105b3e68_new @ 0x1048dbc6
+/* @k10d gui_bevel_rect_new @ 0x1048dbc6
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105b3e68; returns param_1)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_filled_rect.h"
 
-cls_105b3d9c * cls_105b3e68_new(cls_105b3e68 *param_1)
+cls_105b3d9c * gui_bevel_rect_new(cls_105b3e68 *param_1)
 
 {
   if ((param_1 != (cls_105b3e68 *)0x0) ||

@@ -1,4 +1,4 @@
-/* @k10d configure_metering_regions @ 0x1048e088
+/* @k10d gui_bevel_rect_draw_sw @ 0x1048e088
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -6,7 +6,7 @@
  *   region configuration helper.
  * summary:
  *   The function calculates offsets and dimensions for up to nine rectangular regions based
- *   on a structure passed in param_1. It calls fill_2d_region_with_byte_1048e314
+ *   on a structure passed in param_1. It calls gui_bevel_rect_fill_plane
  *   repeatedly, passing calculated pointers, dimensions, and specific region IDs (stored in
  *   uRam1059852x globals) to define these areas. The logic includes conditional handling
  *   for a flag at param_1+0xc and arithmetic involving offsets of 4 and 8, suggesting a
@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void configure_metering_regions(ushort *param_1)
+void gui_bevel_rect_draw_sw(ushort *param_1)
 
 {
   int iVar1;
@@ -64,19 +64,19 @@ void configure_metering_regions(ushort *param_1)
   uVar2 = param_1[10];
   iVar1 = ((int)(uint)param_1[1] >> 1) * ((int)(uint)uVar2 >> 1);
   iVar15 = (int)(uint)*param_1 >> 1;
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)((uint)param_1[1] * (uint)uVar2 + iVar14 + (uint)*param_1),
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)((uint)param_1[1] * (uint)uVar2 + iVar14 + (uint)*param_1),
                uRam1059852d,(uint)param_1[0x13],param_1[0x14],uVar2);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
   ((int16_t *)puVar17_h)[1] = (short)((int)(uint)param_1[0x14] >> 1);
   ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iVar16 + iVar15),uVar13,(int)(uint)uVar2 >> 1,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)(iVar1 + iVar16 + iVar15),uVar13,(int)(uint)uVar2 >> 1,
                puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
   ((int16_t *)puVar17_h)[1] = (short)((int)(uint)param_1[0x14] >> 1);
   ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar12,(int)(uint)uVar2 >> 1,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar12,(int)(uint)uVar2 >> 1,
                puVar17_h[1],puVar17_h[3]);
   uVar3 = param_1[1];
   uVar4 = param_1[10];
@@ -86,19 +86,19 @@ void configure_metering_regions(ushort *param_1)
   puVar17_h[1] = param_1[0x14] - 4;
   iVar15 = (int)(uint)uVar2 >> 1;
   puVar17_h[3] = uVar4;
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)((uint)uVar3 * (uint)uVar4 + iVar14 + (uint)uVar2),uVar6,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)((uint)uVar3 * (uint)uVar4 + iVar14 + (uint)uVar2),uVar6,
                (uint)(ushort)(uVar5 - 4),puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
   ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 4) >> 1);
   ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iVar16 + iVar15),uVar8,(int)(uVar2 - 4) >> 1 & 0xffff,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)(iVar1 + iVar16 + iVar15),uVar8,(int)(uVar2 - 4) >> 1 & 0xffff,
                puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
   ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 4) >> 1);
   ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar7,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar7,
                (int)(uVar2 - 4) >> 1 & 0xffff,puVar17_h[1],puVar17_h[3]);
   uVar3 = param_1[1];
   uVar4 = param_1[10];
@@ -108,19 +108,19 @@ void configure_metering_regions(ushort *param_1)
   puVar17_h[1] = param_1[0x14] - 8;
   iVar15 = (int)(uVar2 + 4) >> 1;
   puVar17_h[3] = uVar4;
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)((uVar3 + 4) * (uint)uVar4 + 4 + iVar14 + (uint)uVar2),uVar9,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)((uVar3 + 4) * (uint)uVar4 + 4 + iVar14 + (uint)uVar2),uVar9,
                (uint)(ushort)(uVar5 - 8),puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
   ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 8) >> 1);
   ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar16 + iVar1 + iVar15),uVar11,(int)(uVar2 - 8) >> 1 & 0xffff
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)(iVar16 + iVar1 + iVar15),uVar11,(int)(uVar2 - 8) >> 1 & 0xffff
                ,puVar17_h[1],puVar17_h[3]);
   uVar2 = param_1[0x13];
   uVar3 = param_1[10];
   ((int16_t *)puVar17_h)[1] = (short)((int)(param_1[0x14] - 8) >> 1);
   ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar3 >> 1);
-  fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar10,
+  gui_bevel_rect_fill_plane(param_1,(uint8_t *)(iVar1 + iStack_34 + iVar15),uVar10,
                (int)(uVar2 - 8) >> 1 & 0xffff,puVar17_h[1],puVar17_h[3]);
   if (*(char *)(param_1 + 0xc) != '\0') {
     uVar3 = param_1[1];
@@ -129,7 +129,7 @@ void configure_metering_regions(ushort *param_1)
     uVar2 = *param_1;
     puVar17_h[1] = param_1[0x14];
     ((int16_t *)puVar17_h)[3] = (short)((int)(uint)uVar4 >> 1);
-    fill_2d_region_with_byte_1048e314(param_1,(uint8_t *)
+    gui_bevel_rect_fill_plane(param_1,(uint8_t *)
                          ((uint)uVar3 * ((int)(uint)uVar4 >> 1) + iStack_2c +
                          ((int)(uint)uVar2 >> 1)),0xee,(int)(uint)uVar5 >> 1,
                  puVar17_h[1],puVar17_h[3]);

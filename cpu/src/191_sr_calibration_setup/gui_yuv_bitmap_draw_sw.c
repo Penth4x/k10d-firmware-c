@@ -1,4 +1,4 @@
-/* @k10d deinterlace_rgb_to_yuv @ 0x1048da82
+/* @k10d gui_yuv_bitmap_draw_sw @ 0x1048da82
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void deinterlace_rgb_to_yuv(ushort *param_1)
+void gui_yuv_bitmap_draw_sw(ushort *param_1)
 
 {
   uint8_t uVar1;

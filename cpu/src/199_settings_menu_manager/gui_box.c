@@ -20,7 +20,7 @@
  * @end */
 void gui_box_set_fill_color(GuiBox *self, uint32_t color)
 {
-  store_value_at_offset_0x24_1048d938((uint32_t)(uintptr_t)self->drawable, color);
+  gui_yuv_bitmap_set_desc((uint32_t)(uintptr_t)self->drawable, color);
   self->dirty = 1;
 }
 

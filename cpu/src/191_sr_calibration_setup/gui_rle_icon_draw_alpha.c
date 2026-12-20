@@ -1,4 +1,4 @@
-/* @k10d decode_rle_pattern_to_buffer @ 0x1048e538
+/* @k10d gui_rle_icon_draw_alpha @ 0x1048e538
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void decode_rle_pattern_to_buffer(ushort *param_1)
+void gui_rle_icon_draw_alpha(ushort *param_1)
 
 {
   int iVar1;
@@ -38,7 +38,7 @@ void decode_rle_pattern_to_buffer(ushort *param_1)
   char *pcStack_18;
   int iStack_14;
   
-  iVar12 = (uintptr_t)(search_short_table_for_value((int)(param_1)/* B-3: stock r4 = param_1 */));
+  iVar12 = (uintptr_t)(gui_rle_icon_lookup_entry((int)(param_1)/* B-3: stock r4 = param_1 */));
   uVar4 = (uint)*(ushort *)(iVar12 + 0x14);
   uVar2 = *(ushort *)(iVar12 + 0x16);
   iVar19 = *(int *)(iVar12 + 0x10);

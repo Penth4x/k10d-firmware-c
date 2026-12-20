@@ -5826,23 +5826,23 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3e0c_delete
+	.DATA.L	_gui_yuv_bitmap_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_if_two_fields_set
+	.DATA.L	_gui_yuv_bitmap_draw
 	.SECTION	VT_105b3e68, CONST, LOCATE=0x105b3e68
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3e68_delete
+	.DATA.L	_gui_bevel_rect_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_two_state_fields
+	.DATA.L	_gui_bevel_rect_draw
 	.SECTION	VT_105b3ea0, CONST, LOCATE=0x105b3ea0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3ea0_delete
+	.DATA.L	_gui_rle_icon_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_flag_byte
+	.DATA.L	_gui_rle_icon_draw
 	.SECTION	VT_105b3ec0, CONST, LOCATE=0x105b3ec0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -1,6 +1,6 @@
-/* @k10d build_and_copy_struct @ 0x1048d85c
+/* @k10d gui_yuv_bitmap_get_bounds @ 0x1048d85c
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 191_sr_calibration_setup (address-natural: after call_helper_if_two_fields_set 0x1048d844)
+ * unit: 191_sr_calibration_setup (address-natural: after gui_yuv_bitmap_draw 0x1048d844)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void build_and_copy_struct(int param_1,uint16_t *param_2)
+void gui_yuv_bitmap_get_bounds(int param_1,uint16_t *param_2)
 
 {
   int iVar1;

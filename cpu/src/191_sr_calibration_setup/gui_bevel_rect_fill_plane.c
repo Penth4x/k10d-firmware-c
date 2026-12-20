@@ -1,4 +1,4 @@
-/* @k10d fill_2d_region_with_byte_1048e314 @ 0x1048e314
+/* @k10d gui_bevel_rect_fill_plane @ 0x1048e314
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_2d_region_with_byte_1048e314(void *param_1,uint8_t *param_2,uint8_t param_3,int param_4,ushort param_5,
+void gui_bevel_rect_fill_plane(void *param_1,uint8_t *param_2,uint8_t param_3,int param_4,ushort param_5,
                  ushort param_6)
 
 {

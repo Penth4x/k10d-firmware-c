@@ -39,7 +39,7 @@ cls_105b3cdc * cls_105b3ec0_new(cls_105b3ec0 *param_1)
     *(uint16_t *)(puVar5 + 2) = 0x103;
     puVar5[7] = 1;
     puVar5[0xb] = 0;
-    iVar3 = cls_105b3ea0_new_2(0,&((cls_105b3cdc *)param_1)->field_0x4,(uint)uVar1,(uint)uVar2,
+    iVar3 = gui_rle_icon_new_init(0,&((cls_105b3cdc *)param_1)->field_0x4,(uint)uVar1,(uint)uVar2,
                                *(uint16_t *)(puVar5 + 2),puVar5[7],puVar5[0xb]);
     param_1->field_0x28 = (uint32_t)iVar3;
     uVar1 = ((cls_105b3cdc *)param_1)->field_0x0;

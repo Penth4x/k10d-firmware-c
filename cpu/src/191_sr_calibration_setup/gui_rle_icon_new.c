@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ea0_new @ 0x1048e340
+/* @k10d gui_rle_icon_new @ 0x1048e340
  * name: verified (structural evidence: heap_alloc(0x28) when NULL; stores vtable 0x105b3ea0; returns param_1)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-int cls_105b3ea0_new(cls_105b3ea0 *param_1)
+int gui_rle_icon_new(cls_105b3ea0 *param_1)
 
 {
   if ((param_1 != (cls_105b3ea0 *)0x0) ||

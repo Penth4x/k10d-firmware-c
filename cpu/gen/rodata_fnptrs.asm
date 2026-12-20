@@ -9602,9 +9602,9 @@
 	.SECTION	FP_105b3dd0, CONST, LOCATE=0x105b3dd0
 	.DATA.L	_gui_filled_rect_draw_hw
 	.SECTION	FP_105b3e28, CONST, LOCATE=0x105b3e28
-	.DATA.L	_build_and_copy_struct
+	.DATA.L	_gui_yuv_bitmap_get_bounds
 	.SECTION	FP_105b3e84, CONST, LOCATE=0x105b3e84
-	.DATA.L	_build_and_copy_twenty_byte_record_1048dcd2
+	.DATA.L	_gui_bevel_rect_get_bounds
 	.SECTION	FP_105b3e8c, CONST, LOCATE=0x105b3e8c
 	.DATA.L	_gui_filled_rect_set_rect
 	.SECTION	FP_105b3e94, CONST, LOCATE=0x105b3e94
@@ -9612,7 +9612,7 @@
 	.SECTION	FP_105b3e9c, CONST, LOCATE=0x105b3e9c
 	.DATA.L	_gui_filled_rect_draw_hw
 	.SECTION	FP_105b3ebc, CONST, LOCATE=0x105b3ebc
-	.DATA.L	_copy_struct_with_two_fields
+	.DATA.L	_gui_rle_icon_get_bounds
 	.SECTION	FP_105b3edc, CONST, LOCATE=0x105b3edc
 	.DATA.L	_copy_virtual_result_to_buffer_1048ebce
 	.SECTION	FP_105b3efc, CONST, LOCATE=0x105b3efc

@@ -1,4 +1,4 @@
-/* @k10d cls_105b3e0c_new @ 0x1048d774
+/* @k10d gui_yuv_bitmap_new @ 0x1048d774
  * name: verified (structural evidence: heap_alloc(0x28) when NULL; stores vtable 0x105b3e0c; returns param_1)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-int cls_105b3e0c_new(cls_105b3e0c *param_1)
+int gui_yuv_bitmap_new(cls_105b3e0c *param_1)
 
 {
   if ((param_1 != (cls_105b3e0c *)0x0) ||

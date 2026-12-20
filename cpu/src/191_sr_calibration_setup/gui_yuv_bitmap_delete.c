@@ -1,4 +1,4 @@
-/* @k10d cls_105b3e0c_delete @ 0x1048d80c
+/* @k10d gui_yuv_bitmap_delete @ 0x1048d80c
  * name: verified (structural evidence: stores vtable 0x105b3e0c to *this; heap_free(this) under (param_2 & 1))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-void cls_105b3e0c_delete(cls_105b3e0c *param_1,uint param_2)
+void gui_yuv_bitmap_delete(cls_105b3e0c *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3e0c *)0x0) {

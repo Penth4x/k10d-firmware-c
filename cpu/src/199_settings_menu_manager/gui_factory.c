@@ -1036,7 +1036,7 @@ int gui_factory_new_bitmap_drawable(GuiComponentFactory *self, int field_value, 
 }
 
 /* @k10d gui_factory_new_icon_drawable @ 0x1049635c
- * name: verified (structural evidence: heap_alloc(0x28); cls_105b3ea0_new; alloc_two_word_pair; copy_two_shorts; write_two_bytes)
+ * name: verified (structural evidence: heap_alloc(0x28); gui_rle_icon_new; alloc_two_word_pair; copy_two_shorts; write_two_bytes)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs an icon drawable (0x28 bytes), initializing its dimensions
@@ -1053,13 +1053,13 @@ int gui_factory_new_icon_drawable(GuiComponentFactory *self, int field_value, vo
     obj = (cls_105b3ea0 *)0x0;
   }
   else {
-    cls_105b3ea0_new(obj);
+    gui_rle_icon_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, (uint32_t)(pos_x), (uint32_t)(pos_y)));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (field_value != 0) {
-    write_two_bytes_to_offset_0x24((int)obj, (short)field_value);
+    gui_rle_icon_set_id((int)obj, (short)field_value);
   }
   return (int)obj;
 }
@@ -1099,7 +1099,7 @@ int gui_factory_new_rect_drawable(GuiComponentFactory *self, uint32_t color, uin
 }
 
 /* @k10d gui_factory_new_rounded_rect_drawable @ 0x1049645a
- * name: verified (structural evidence: heap_alloc(0x2c); cls_105b3e68_new; alloc_two_word_pair; copy_two_shorts; store_three_words)
+ * name: verified (structural evidence: heap_alloc(0x2c); gui_bevel_rect_new; alloc_two_word_pair; copy_two_shorts; store_three_words)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs a rounded rect drawable (0x2c bytes), clamping dimensions to
@@ -1123,12 +1123,12 @@ int gui_factory_new_rounded_rect_drawable(GuiComponentFactory *self, uint32_t co
     obj = (cls_105b3e68 *)0x0;
   }
   else {
-    cls_105b3e68_new(obj);
+    gui_bevel_rect_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
-  store_three_words_at_offset_0x24((int)(obj), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
+  gui_bevel_rect_set_rect((int)(obj), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
   return (int)obj;
 }
 
@@ -1199,7 +1199,7 @@ int gui_factory_new_progress_drawable(GuiComponentFactory *self, uint16_t fill_c
 }
 
 /* @k10d gui_factory_new_box_drawable @ 0x104965d4
- * name: verified (structural evidence: heap_alloc(0x28); cls_105b3e0c_new; alloc_two_word_pair; copy_two_shorts; store_value_at_offset)
+ * name: verified (structural evidence: heap_alloc(0x28); gui_yuv_bitmap_new; alloc_two_word_pair; copy_two_shorts; store_value_at_offset)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs a box drawable (0x28 bytes), initializing its dimensions and
@@ -1216,13 +1216,13 @@ int gui_factory_new_box_drawable(GuiComponentFactory *self, int fill_color, uint
     obj = (cls_105b3e0c *)0x0;
   }
   else {
-    cls_105b3e0c_new(obj);
+    gui_yuv_bitmap_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (fill_color != 0) {
-    store_value_at_offset_0x24_1048d938((int)obj, fill_color);
+    gui_yuv_bitmap_set_desc((int)obj, fill_color);
   }
   return (int)obj;
 }

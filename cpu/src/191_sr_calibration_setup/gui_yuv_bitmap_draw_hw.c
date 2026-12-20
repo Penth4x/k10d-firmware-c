@@ -1,4 +1,4 @@
-/* @k10d issue_three_region_commands @ 0x1048d93e
+/* @k10d gui_yuv_bitmap_draw_hw @ 0x1048d93e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "osd_blitter.h"
 
-void issue_three_region_commands(ushort *param_1)
+void gui_yuv_bitmap_draw_hw(ushort *param_1)
 
 {
   int iVar1;

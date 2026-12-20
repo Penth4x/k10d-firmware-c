@@ -1,4 +1,4 @@
-/* @k10d search_short_table_for_value @ 0x1048e506
+/* @k10d gui_rle_icon_lookup_entry @ 0x1048e506
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 191_sr_calibration_setup (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-short * search_short_table_for_value(int param_1)
+short * gui_rle_icon_lookup_entry(int param_1)
 
 {
   short *psVar1;

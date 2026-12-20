@@ -47,7 +47,7 @@ ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_
     *(uint16_t *)(puVar7 + 2) = 0x103;
     puVar7[7] = uVar3;
     puVar7[0xb] = uVar4;
-    iVar5 = cls_105b3ea0_new_2(0,param_1 + 2,(uint)uVar1,(uint)uVar2,*(uint16_t *)(puVar7 + 2),
+    iVar5 = gui_rle_icon_new_init(0,param_1 + 2,(uint)uVar1,(uint)uVar2,*(uint16_t *)(puVar7 + 2),
                                puVar7[7],puVar7[0xb]);
     *(int *)(param_1 + 0x14) = iVar5;
     uVar1 = *param_1;
