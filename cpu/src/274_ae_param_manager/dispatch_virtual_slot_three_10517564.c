@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_subifd_tag_entry.h"
 #include "exif_tag_entry.h"
 
 void dispatch_virtual_slot_three_10517564(cls_105d6524 *param_1,uint32_t param_2,uint32_t param_3,int param_4,

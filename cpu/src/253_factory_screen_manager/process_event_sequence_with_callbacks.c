@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_subifd_tag_entry.h"
 #include "exif_ifd_table.h"
 
 uint32_t process_event_sequence_with_callbacks(void *param_1,int *param_2,int param_3)

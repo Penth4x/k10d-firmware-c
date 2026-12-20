@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_subifd_tag_entry.h"
 #include "exif_tag_entry.h"
 #include "exif_ifd_table.h"
 

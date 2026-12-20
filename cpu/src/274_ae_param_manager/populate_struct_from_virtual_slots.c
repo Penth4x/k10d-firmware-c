@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_mn_tag_factory.h"
 #include "exif_ifd_table.h"
 
 void populate_struct_from_virtual_slots(int param_1)

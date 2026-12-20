@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_subifd_tag_entry.h"
 
 uint32_t call_helper_if_param_nonzero_104e708e(int *param_1,void *param_2,int param_3)
 

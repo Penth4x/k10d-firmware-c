@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_mn_tag_factory.h"
 #include "exif_ifd_tag_factory.h"
 #include "exif_service_client.h"
 #include "exif_subsystem_facade.h"

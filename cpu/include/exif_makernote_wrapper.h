@@ -26,4 +26,9 @@ uint exif_makernote_wrapper_write(ExifMakerNoteWrapper *self, int *param_2, void
 void exif_makernote_wrapper_set_offset(ExifMakerNoteWrapper *self, int param_2);
 int exif_makernote_wrapper_get_total_size(ExifMakerNoteWrapper *self);
 
+bool exif_makernote_wrapper_write_header(int param_1,int *param_2);
+bool exif_makernote_wrapper_write_ifd(void *param_1,int *param_2,void *param_3);
+uint16_t exif_makernote_wrapper_get_header_size(int param_1);
+void exif_makernote_wrapper_init_statics(void);
+
 #endif /* K10D_EXIF_MAKERNOTE_WRAPPER_H */
