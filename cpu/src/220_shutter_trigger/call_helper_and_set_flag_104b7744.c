@@ -5,11 +5,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_text_label.h"
 
 void call_helper_and_set_flag_104b7744(uint32_t *obj_ptr_slot, uint16_t word_a, uint16_t word_b)
 
 {
-  gui_text_label_set_v_layout((void *)*obj_ptr_slot, word_a, word_b);
+  gui_text_label_set_v_layout((GuiTextLabel *)(uintptr_t)((void *)*obj_ptr_slot), word_a, word_b);
   ((uint8_t *)obj_ptr_slot)[9] = 1;
   return;
 }

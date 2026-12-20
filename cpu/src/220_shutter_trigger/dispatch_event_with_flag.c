@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_text_label.h"
 
 void dispatch_event_with_flag(int *param_1,void *param_2,void *param_3,void *param_4)
 
@@ -19,7 +20,7 @@ void dispatch_event_with_flag(int *param_1,void *param_2,void *param_3,void *par
   if (*param_1 == 0) {
     console_printf((void *)0x105b8b84/*ROM*/,param_2,param_3,param_4);
   }
-  gui_text_label_set_color((int)(*param_1), (uint16_t)(uintptr_t)(param_2));
+  gui_text_label_set_color((GuiTextLabel *)(uintptr_t)((int)(*param_1)), (uint16_t)(uintptr_t)(param_2));
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;
 }

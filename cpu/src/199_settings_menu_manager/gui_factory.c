@@ -55,6 +55,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_slider_bar.h"
+#include "gui_text_label.h"
+#include "gui_numeric_label.h"
 #include "gui_yuv_bitmap.h"
 #include "gui_bevel_rect.h"
 #include "gui_rle_icon.h"
@@ -1027,13 +1030,13 @@ int gui_factory_new_bitmap_drawable(GuiComponentFactory *self, int field_value, 
     obj = (cls_105b3ee0 *)0x0;
   }
   else {
-    gui_text_label_new(obj);
+    gui_text_label_new((GuiTextLabel *)(uintptr_t)(obj));
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pair_arg_lo, pair_arg_hi));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (field_value != 0) {
-    gui_text_label_set_text(obj, field_value, 7);
+    gui_text_label_set_text((GuiTextLabel *)(uintptr_t)(obj), field_value, 7);
   }
   return (int)obj;
 }
@@ -1154,13 +1157,13 @@ int gui_factory_new_numeric_drawable(GuiComponentFactory *self, int format_ptr, 
     obj = (cls_105b3f00 *)0x0;
   }
   else {
-    gui_numeric_label_new(obj);
+    gui_numeric_label_new((GuiNumericLabel *)(uintptr_t)(obj));
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (format_ptr != 0) {
-    gui_numeric_label_set_value((int)obj, (uint16_t *)format_ptr, min_digits, max_digits == '\0');
+    gui_numeric_label_set_value((GuiNumericLabel *)(uintptr_t)((int)obj), (uint16_t *)format_ptr, min_digits, max_digits == '\0');
   }
   return (int)obj;
 }
@@ -1247,7 +1250,7 @@ int gui_factory_new_overlay_drawable(GuiComponentFactory *self, uint32_t pos_x, 
     obj = (cls_105b3ec0 *)0x0;
   }
   else {
-    gui_slider_bar_new(obj);
+    gui_slider_bar_new((GuiSliderBar *)(uintptr_t)(obj));
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
   gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));

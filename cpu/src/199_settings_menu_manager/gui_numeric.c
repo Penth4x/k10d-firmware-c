@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_numeric_label.h"
 #include "gui_leaf.h"
 #include "gui_numeric.h"
 
@@ -24,7 +25,7 @@
 void gui_numeric_set_format(GuiNumeric *self, uint16_t *format_flags,
                             uint8_t min_digits, uint8_t max_digits)
 {
-  gui_numeric_label_set_value((int)self->drawable, format_flags, min_digits, max_digits);
+  gui_numeric_label_set_value((GuiNumericLabel *)(uintptr_t)((int)self->drawable), format_flags, min_digits, max_digits);
   self->dirty = 1;
 }
 
@@ -36,7 +37,7 @@ void gui_numeric_set_format(GuiNumeric *self, uint16_t *format_flags,
  * @end */
 void gui_numeric_set_value(GuiNumeric *self, uint16_t value)
 {
-  gui_numeric_label_set_color((int)self->drawable, value);
+  gui_numeric_label_set_color((GuiNumericLabel *)(uintptr_t)((int)self->drawable), value);
   self->dirty = 1;
 }
 
@@ -48,7 +49,7 @@ void gui_numeric_set_value(GuiNumeric *self, uint16_t value)
  * @end */
 void gui_numeric_set_range(GuiNumeric *self, uint32_t min_value, uint16_t max_value)
 {
-  gui_numeric_label_set_h_layout((int)self->drawable, (uint16_t)min_value, max_value);
+  gui_numeric_label_set_h_layout((GuiNumericLabel *)(uintptr_t)((int)self->drawable), (uint16_t)min_value, max_value);
   self->dirty = 1;
 }
 
