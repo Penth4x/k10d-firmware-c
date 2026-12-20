@@ -22,6 +22,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_file_info_base.h"
 #include "exif_photo_info.h"
 
 /* WARNING: Instruction at (ram,0x104e3ad4) overlaps instruction at (ram,0x104e3ad2)

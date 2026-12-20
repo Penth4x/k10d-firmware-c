@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_req_handler.h"
 
 uint32_t * cls_105aac00_new(cls_105aac00 *_self_p1)
 

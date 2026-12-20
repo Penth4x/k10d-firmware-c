@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_ext_registry.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
 

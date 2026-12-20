@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_subsystem.h"
 
 uint32_t invoke_virtual_slot_two_on_four_objects_10482fa0(cls_105ab7d8 *param_1)
 

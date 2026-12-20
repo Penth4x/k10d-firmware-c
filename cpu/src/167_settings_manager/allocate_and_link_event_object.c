@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_ext_registry.h"
 
 uint32_t allocate_and_link_event_object(int param_1,void *param_2)
 

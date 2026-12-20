@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_subsystem.h"
 
 void invoke_virtual_slot_4_on_three_objects_10483136(void)
 

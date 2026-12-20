@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_file_info.h"
 #include "fat_dev_ctx.h"
 
 void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)

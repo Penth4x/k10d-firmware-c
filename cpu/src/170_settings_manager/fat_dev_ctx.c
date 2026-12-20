@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_file_info_base.h"
 #include "fat_dev_ctx.h"
 
 /* @k10d fat_dev_ctx_new @ 0x1047e03a

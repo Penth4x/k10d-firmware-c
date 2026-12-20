@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_file_info.h"
 #include "fat_dev_ctx.h"
 
 uint32_t * cls_105d51fc_new(uint32_t *param_1)

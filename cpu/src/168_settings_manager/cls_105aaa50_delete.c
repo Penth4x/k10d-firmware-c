@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_req_handler.h"
 #include "fat_drive_desc.h"
 
 void cls_105aaa50_delete(cls_105aaa50 *param_1, uint param_2)

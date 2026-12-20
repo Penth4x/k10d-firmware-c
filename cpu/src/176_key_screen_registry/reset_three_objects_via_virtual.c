@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_subsystem.h"
 
 void reset_three_objects_via_virtual(void)
 

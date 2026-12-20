@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_req_handler.h"
 #include "fat_dev_ctx.h"
 #include "fat_drive_desc.h"
 
