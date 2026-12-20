@@ -1,4 +1,4 @@
-/* @k10d cls_105b3d34_new_2 @ 0x1048d094
+/* @k10d gui_histogram_base_new_init @ 0x1048d094
  * name: verified (structural evidence: heap_alloc(0x34) when NULL; stores vtable 0x105b3d34; returns param_1)
  * unit: 189_settings_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "gui_drawable.h"
 
 uint16_t *
-cls_105b3d34_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+gui_histogram_base_new_init(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                   uint32_t param_5,uint16_t param_6,uint16_t param_7,uint16_t param_8,
                   uint8_t param_9,uint8_t param_10)
 
@@ -40,7 +40,7 @@ cls_105b3d34_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param
       pcVar1 = (cls_105b3d9c *)0x0;
     }
     else {
-      cls_105b3d9c_new(pcVar1);
+      gui_filled_rect_new(pcVar1);
     }
     *(cls_105b3d9c **)(param_1 + 0x18) = pcVar1;
   }

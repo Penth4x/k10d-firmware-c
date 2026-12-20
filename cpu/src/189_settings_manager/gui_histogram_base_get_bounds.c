@@ -1,6 +1,6 @@
-/* @k10d copy_struct_with_two_subobjects_1048d17a @ 0x1048d17a
+/* @k10d gui_histogram_base_get_bounds @ 0x1048d17a
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 189_settings_manager (address-natural: after cls_105b3d34_delete 0x1048d126)
+ * unit: 189_settings_manager (address-natural: after gui_histogram_base_delete 0x1048d126)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void copy_struct_with_two_subobjects_1048d17a(int param_1,uint16_t *param_2)
+void gui_histogram_base_get_bounds(int param_1,uint16_t *param_2)
 
 {
   int iVar1;

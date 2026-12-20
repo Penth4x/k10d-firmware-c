@@ -9582,35 +9582,35 @@
 	.SECTION	FP_105b3d18, CONST, LOCATE=0x105b3d18
 	.DATA.L	_gui_rect_frame_get_bounds
 	.SECTION	FP_105b3d20, CONST, LOCATE=0x105b3d20
-	.DATA.L	_FUN_1048d4c2
+	.DATA.L	_gui_filled_rect_set_rect
 	.SECTION	FP_105b3d28, CONST, LOCATE=0x105b3d28
-	.DATA.L	_FUN_1048d4d0
+	.DATA.L	_gui_filled_rect_set_color
 	.SECTION	FP_105b3d30, CONST, LOCATE=0x105b3d30
-	.DATA.L	_issue_three_region_draw_commands
+	.DATA.L	_gui_filled_rect_draw_hw
 	.SECTION	FP_105b3d50, CONST, LOCATE=0x105b3d50
-	.DATA.L	_copy_struct_with_two_subobjects_1048d17a
+	.DATA.L	_gui_histogram_base_get_bounds
 	.SECTION	FP_105b3d58, CONST, LOCATE=0x105b3d58
-	.DATA.L	_FUN_1048d246
+	.DATA.L	_gui_histogram_base_set_data
 	.SECTION	FP_105b3d60, CONST, LOCATE=0x105b3d60
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b3db8, CONST, LOCATE=0x105b3db8
-	.DATA.L	_copy_struct_with_two_subobjects_1048d3e6
+	.DATA.L	_gui_filled_rect_get_bounds
 	.SECTION	FP_105b3dc0, CONST, LOCATE=0x105b3dc0
-	.DATA.L	_FUN_1048d4c2
+	.DATA.L	_gui_filled_rect_set_rect
 	.SECTION	FP_105b3dc8, CONST, LOCATE=0x105b3dc8
-	.DATA.L	_FUN_1048d4d0
+	.DATA.L	_gui_filled_rect_set_color
 	.SECTION	FP_105b3dd0, CONST, LOCATE=0x105b3dd0
-	.DATA.L	_issue_three_region_draw_commands
+	.DATA.L	_gui_filled_rect_draw_hw
 	.SECTION	FP_105b3e28, CONST, LOCATE=0x105b3e28
 	.DATA.L	_build_and_copy_struct
 	.SECTION	FP_105b3e84, CONST, LOCATE=0x105b3e84
 	.DATA.L	_build_and_copy_twenty_byte_record_1048dcd2
 	.SECTION	FP_105b3e8c, CONST, LOCATE=0x105b3e8c
-	.DATA.L	_FUN_1048d4c2
+	.DATA.L	_gui_filled_rect_set_rect
 	.SECTION	FP_105b3e94, CONST, LOCATE=0x105b3e94
-	.DATA.L	_FUN_1048d4d0
+	.DATA.L	_gui_filled_rect_set_color
 	.SECTION	FP_105b3e9c, CONST, LOCATE=0x105b3e9c
-	.DATA.L	_issue_three_region_draw_commands
+	.DATA.L	_gui_filled_rect_draw_hw
 	.SECTION	FP_105b3ebc, CONST, LOCATE=0x105b3ebc
 	.DATA.L	_copy_struct_with_two_fields
 	.SECTION	FP_105b3edc, CONST, LOCATE=0x105b3edc
@@ -13280,7 +13280,7 @@
 	.SECTION	FP_105d68f8, CONST, LOCATE=0x105d68f8
 	.DATA.L	_empty_stub_1051b982
 	.SECTION	FP_105d6b18, CONST, LOCATE=0x105d6b18
-	.DATA.L	_copy_struct_with_two_subobjects_1048d3e6
+	.DATA.L	_gui_filled_rect_get_bounds
 	.SECTION	FP_105d6b20, CONST, LOCATE=0x105d6b20
 	.DATA.L	_empty_stub_1051ba8e
 	.SECTION	FP_105d6b28, CONST, LOCATE=0x105d6b28
@@ -13394,15 +13394,15 @@
 	.SECTION	FP_105d71cc, CONST, LOCATE=0x105d71cc
 	.DATA.L	_call_single_sdram_address_10520b36
 	.SECTION	FP_105d7200, CONST, LOCATE=0x105d7200
-	.DATA.L	_copy_struct_with_two_subobjects_1048d17a
+	.DATA.L	_gui_histogram_base_get_bounds
 	.SECTION	FP_105d7208, CONST, LOCATE=0x105d7208
-	.DATA.L	_FUN_1048d246
+	.DATA.L	_gui_histogram_base_set_data
 	.SECTION	FP_105d7210, CONST, LOCATE=0x105d7210
 	.DATA.L	_copy_stack_bytes_via_helper
 	.SECTION	FP_105d7248, CONST, LOCATE=0x105d7248
-	.DATA.L	_copy_struct_with_two_subobjects_1048d17a
+	.DATA.L	_gui_histogram_base_get_bounds
 	.SECTION	FP_105d7250, CONST, LOCATE=0x105d7250
-	.DATA.L	_FUN_1048d246
+	.DATA.L	_gui_histogram_base_set_data
 	.SECTION	FP_105d7258, CONST, LOCATE=0x105d7258
 	.DATA.L	_copy_stack_buffer_via_helper
 	.SECTION	FP_105d77e8, CONST, LOCATE=0x105d77e8

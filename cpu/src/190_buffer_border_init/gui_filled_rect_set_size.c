@@ -1,4 +1,4 @@
-/* @k10d write_two_words_to_struct_1048d4d6 @ 0x1048d4d6
+/* @k10d gui_filled_rect_set_size @ 0x1048d4d6
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 190_buffer_border_init (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_two_words_to_struct_1048d4d6(int param_1,uint16_t param_2,uint16_t param_3)
+void gui_filled_rect_set_size(int param_1,uint16_t param_2,uint16_t param_3)
 
 {
   *(uint16_t *)(param_1 + 0x26) = param_2;

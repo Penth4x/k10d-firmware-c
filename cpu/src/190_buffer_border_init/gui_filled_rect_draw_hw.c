@@ -1,4 +1,4 @@
-/* @k10d issue_three_region_draw_commands @ 0x1048d4e0
+/* @k10d gui_filled_rect_draw_hw @ 0x1048d4e0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 190_buffer_border_init (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "osd_blitter.h"
 
-void issue_three_region_draw_commands(cls_105b3e68 *param_1)
+void gui_filled_rect_draw_hw(cls_105b3e68 *param_1)
 
 {
   int iVar1;

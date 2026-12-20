@@ -1,4 +1,4 @@
-/* @k10d fill_buffer_with_pattern @ 0x1048d63c
+/* @k10d gui_filled_rect_draw_sw @ 0x1048d63c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 190_buffer_border_init (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_buffer_with_pattern(ushort *param_1)
+void gui_filled_rect_draw_sw(ushort *param_1)
 
 {
   int iVar1;

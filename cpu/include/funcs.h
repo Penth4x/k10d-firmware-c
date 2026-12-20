@@ -6812,23 +6812,23 @@ void loop_call_two_helpers(uint32_t param_1,uint32_t param_2,uint32_t param_3);
 void loop_call_helper_52_times(uint32_t param_1,uint param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5);
 void call_helper_with_fixed_args_10485f16(uint32_t param_1,uint32_t param_2);
-int cls_105b3d34_new(cls_105b3d34 *param_1);
-uint16_t * cls_105b3d34_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+int gui_histogram_base_new(cls_105b3d34 *param_1);
+uint16_t * gui_histogram_base_new_init(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                   uint32_t param_5,uint16_t param_6,uint16_t param_7,uint16_t param_8,
                   uint8_t param_9,uint8_t param_10);
-void cls_105b3d34_delete(cls_105b3d34 *param_1,uint param_2);
-void dispatch_virtual_call_via_vtable(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void gui_histogram_base_delete(cls_105b3d34 *param_1,uint param_2);
+void gui_histogram_base_draw_bar(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5,uint16_t param_6);
-int cls_105b3d9c_new(cls_105b3d9c *param_1);
-int cls_105b3d9c_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
+int gui_filled_rect_new(cls_105b3d9c *param_1);
+int gui_filled_rect_new_init(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
                       uint16_t param_5,uint16_t param_6,uint16_t param_7,uint8_t param_8,
                       uint8_t param_9);
-void cls_105b3d9c_delete(cls_105b3d9c *param_1,uint param_2);
-void dispatch_virtual_slot_if_flags_clear(cls_105b3d9c *param_1);
-void call_helper_if_field_nonzero_1048d4b2(int param_1, uint32_t param_x1);
-void write_two_words_to_struct_1048d4d6(int param_1,uint16_t param_2,uint16_t param_3);
-void issue_three_region_draw_commands(cls_105b3e68 *param_1);
-void fill_buffer_with_pattern(ushort *param_1);
+void gui_filled_rect_delete(cls_105b3d9c *param_1,uint param_2);
+void gui_filled_rect_draw(cls_105b3d9c *param_1);
+void gui_filled_rect_draw_clipped(int param_1, uint32_t param_x1);
+void gui_filled_rect_set_size(int param_1,uint16_t param_2,uint16_t param_3);
+void gui_filled_rect_draw_hw(cls_105b3e68 *param_1);
+void gui_filled_rect_draw_sw(ushort *param_1);
 int cls_105b3e0c_new(cls_105b3e0c *param_1);
 uint16_t * cls_105b3e0c_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                   uint32_t param_5,uint8_t param_6,uint8_t param_7);
@@ -12622,7 +12622,7 @@ byte FUN_1045c808(int param_1);
 void FUN_1047bc36(int param_1);
 uint32_t FUN_1047e63e(int param_1);
 uint32_t FUN_104836de(int param_1);
-void FUN_1048d4c2(int param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4);
+void gui_filled_rect_set_rect(int param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4);
 void FUN_1048ef1a(int param_1,uint16_t param_2);
 
 void FUN_104969fc(int param_1,int param_2);
@@ -15006,8 +15006,8 @@ uint32_t empty_stub_10485f34(uint32_t param_1);
 uint32_t empty_stub_10485f36(uint32_t param_1);
 uint32_t empty_stub_10485f38(uint32_t param_1);
 uint32_t empty_stub_10485f3a(uint32_t param_1);
-void FUN_1048d246(int param_1,uint32_t param_2,uint16_t param_3);
-void FUN_1048d4d0(int param_1,uint16_t param_2);
+void gui_histogram_base_set_data(int param_1,uint32_t param_2,uint16_t param_3);
+void gui_filled_rect_set_color(int param_1,uint16_t param_2);
 void build_and_copy_struct(int param_1,uint16_t *param_2);
 void copy_virtual_result_to_buffer_1048ebce(int param_1,int param_2);
 uint32_t empty_stub_1048f438(uint32_t param_1);
@@ -15638,8 +15638,8 @@ void transform_and_write_vector(int param_1,int param_2);
 void transform_and_store_vector_10387478(int param_1,int param_2);
 int FUN_104516b8(void);
 uint32_t return_3_stub_1045b05a(void);
-void copy_struct_with_two_subobjects_1048d17a(int param_1,uint16_t *param_2);
-void copy_struct_with_two_subobjects_1048d3e6(int param_1,uint16_t *param_2);
+void gui_histogram_base_get_bounds(int param_1,uint16_t *param_2);
+void gui_filled_rect_get_bounds(int param_1,uint16_t *param_2);
 void build_and_copy_twenty_byte_record_1048dcd2(int param_1,uint16_t *param_2);
 void copy_twelve_bytes_to_param5(int param_1,uint16_t *param_2);
 uint32_t return_0x18_stub_104f1c36(void);

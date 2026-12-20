@@ -1,4 +1,4 @@
-/* @k10d cls_105b3d9c_delete @ 0x1048d368
+/* @k10d gui_filled_rect_delete @ 0x1048d368
  * name: verified (structural evidence: stores vtable 0x105b3d9c to *this; heap_free(this) under (param_2 & 1))
  * unit: 189_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-void cls_105b3d9c_delete(cls_105b3d9c *param_1,uint param_2)
+void gui_filled_rect_delete(cls_105b3d9c *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3d9c *)0x0) {

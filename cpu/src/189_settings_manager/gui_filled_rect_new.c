@@ -1,4 +1,4 @@
-/* @k10d cls_105b3d9c_new @ 0x1048d2ba
+/* @k10d gui_filled_rect_new @ 0x1048d2ba
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105b3d9c; returns param_1)
  * unit: 189_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-int cls_105b3d9c_new(cls_105b3d9c *param_1)
+int gui_filled_rect_new(cls_105b3d9c *param_1)
 
 {
   if ((param_1 != (cls_105b3d9c *)0x0) ||

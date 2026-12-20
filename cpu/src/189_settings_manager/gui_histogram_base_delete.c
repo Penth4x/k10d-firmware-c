@@ -1,4 +1,4 @@
-/* @k10d cls_105b3d34_delete @ 0x1048d126
+/* @k10d gui_histogram_base_delete @ 0x1048d126
  * name: verified (structural evidence: stores vtable 0x105b3d34 to *this; heap_free(this) under (param_2 & 1))
  * unit: 189_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-void cls_105b3d34_delete(cls_105b3d34 *param_1,uint param_2)
+void gui_histogram_base_delete(cls_105b3d34 *param_1,uint param_2)
 
 {
   uint16_t *puVar1;

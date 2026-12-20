@@ -1,4 +1,4 @@
-/* @k10d cls_105b3d9c_new_2 @ 0x1048d300
+/* @k10d gui_filled_rect_new_init @ 0x1048d300
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105b3d9c; returns param_1)
  * unit: 189_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-int cls_105b3d9c_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
+int gui_filled_rect_new_init(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
                       uint16_t param_5,uint16_t param_6,uint16_t param_7,uint8_t param_8,
                       uint8_t param_9)
 

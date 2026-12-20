@@ -10,7 +10,7 @@
  *   at param_1+0x14. It then calculates a new value (uVar3) based on param_1[0x12] and
  *   param_1[0x13], applying a scaling factor if the index is within bounds. This calculated
  *   value is passed to 0x1048cc66 again. Finally, it calls
- *   call_helper_if_field_nonzero_1048d4b2 with the value at param_1+0x16 and the constant
+ *   gui_filled_rect_draw_clipped with the value at param_1+0x16 and the constant
  *   1. The logic suggests updating a position or offset within a range defined by
  *   param_1[0x13].
  * @end */
@@ -52,6 +52,6 @@ void compute_and_write_scaled_offset(ushort *param_1)
   uVar2 = *(uint8_t *)((int)param_1 + 0x19);
   gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(uVar4)), (int)(param_1 + 2), (uint16_t)(uVar3), (uint16_t)(sVar5), (uint8_t)(*(uint8_t *)(param_1 + 0xc)), (uint8_t)(uVar2));   /* stack args: stock stores them at @(r15+3/+7) */
 LAB_1048ed26:
-  call_helper_if_field_nonzero_1048d4b2(*(uint32_t *)(param_1 + 0x16),1);
+  gui_filled_rect_draw_clipped(*(uint32_t *)(param_1 + 0x16),1);
   return;
 }

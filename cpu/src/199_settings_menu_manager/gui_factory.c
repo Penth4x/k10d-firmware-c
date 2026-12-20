@@ -1064,7 +1064,7 @@ int gui_factory_new_icon_drawable(GuiComponentFactory *self, int field_value, vo
 }
 
 /* @k10d gui_factory_new_rect_drawable @ 0x104963cc
- * name: verified (structural evidence: heap_alloc(0x2c); cls_105b3d9c_new; alloc_two_word_pair; copy_two_shorts; drawable vt[4])
+ * name: verified (structural evidence: heap_alloc(0x2c); gui_filled_rect_new; alloc_two_word_pair; copy_two_shorts; drawable vt[4])
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs a rect drawable (0x2c bytes), clamping dimensions to minimum
@@ -1085,7 +1085,7 @@ int gui_factory_new_rect_drawable(GuiComponentFactory *self, uint32_t color, uin
   }
   obj = (cls_105b3d9c *)heap_alloc((void *)0x2c);
   if (obj != (cls_105b3d9c *)0x0) {
-    cls_105b3d9c_new(obj);
+    gui_filled_rect_new(obj);
     pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
     gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)(obj)), (uint32_t *)(pair_result));
     free_heap_block_if_flagged_1045bc54(pair_buf, 2);

@@ -46,7 +46,7 @@ void gui_rect_set_size(GuiRect *self, uint32_t *size_words)
   height = (uint16_t)read_struct_field_at_offset_4(size_words);
   vt = self->vtable;
   vt[31].fn((int)(uintptr_t)self + (int)vt[31].adj, &width, &height);
-  write_two_words_to_struct_1048d4d6((uint32_t)(uintptr_t)self->drawable, width, height);
+  gui_filled_rect_set_size((uint32_t)(uintptr_t)self->drawable, width, height);
   self->dirty = 1;
 }
 

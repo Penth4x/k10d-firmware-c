@@ -2,15 +2,15 @@
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 279_settings_handle_manager (unit names are model-proposed)
  * purpose:
- *   Fills a computed memory region with 0x66 and calls dispatch_virtual_call_via_vtable
+ *   Fills a computed memory region with 0x66 and calls gui_histogram_base_draw_bar
  *   multiple times with varying offsets and sizes.
  * summary:
  *   The function checks a flag at param_1+2 and, if set, calls
- *   dispatch_virtual_call_via_vtable once. If another flag is set, it calculates a pointer
+ *   gui_histogram_base_draw_bar once. If another flag is set, it calculates a pointer
  *   and fills a region with the byte 0x66 in a loop. It then calls
- *   dispatch_virtual_call_via_vtable seven more times with hardcoded offsets and sizes, and
+ *   gui_histogram_base_draw_bar seven more times with hardcoded offsets and sizes, and
  *   finally loops over a count stored in the object to call
- *   dispatch_virtual_call_via_vtable for each entry, adjusting parameters based on byte
+ *   gui_histogram_base_draw_bar for each entry, adjusting parameters based on byte
  *   values from a pointer array.
  * @end */
 #include "frv_intrinsics.h"
@@ -38,7 +38,7 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
   
   puVar13_h = (uint16_t *)auStackY_28;
   if (param_1->field_0x4 != 0) {
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
+    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)param_1->field_0x0,(uint)(ushort)param_1->field_0x2,
                  0x1e0,0xa8,0);
     if (param_1->field_0x18 != '\0') {
       iVar7 = (int)(uint)(ushort)param_1->field_0x14 >> 1;
@@ -68,43 +68,43 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
     uVar9 = param_1->field_0x2;
     puVar13_h[1] = 4;
     puVar13_h[3] = 8;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)uVar9,0x1e0,puVar13_h[1],
+    gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)uVar9,0x1e0,puVar13_h[1],
                  puVar13_h[3]);
     sVar1 = param_1->field_0x2;
     uVar11 = param_1->field_0x0;
     puVar13_h[1] = 4;
     puVar13_h[3] = 8;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)(ushort)(sVar1 + 0xa4),0x1e0,
+    gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)(ushort)(sVar1 + 0xa4),0x1e0,
                  puVar13_h[1],puVar13_h[3]);
     uVar11 = param_1->field_0x0;
     uVar9 = param_1->field_0x2;
     puVar13_h[1] = 0xa8;
     puVar13_h[3] = 6;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)uVar9,8,puVar13_h[1],
+    gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)uVar9,8,puVar13_h[1],
                  puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     uVar11 = param_1->field_0x2;
     puVar13_h[1] = 0xa8;
     puVar13_h[3] = 4;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0x1d8),(uint)uVar11,8,
+    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x1d8),(uint)uVar11,8,
                  puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
     puVar13_h[1] = 0xa0;
     puVar13_h[3] = 0;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0x78),(uint)(ushort)(sVar2 + 4),2,
+    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x78),(uint)(ushort)(sVar2 + 4),2,
                  puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
     puVar13_h[1] = 0xa0;
     puVar13_h[3] = 0;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0xf0),(uint)(ushort)(sVar2 + 4),2,
+    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0xf0),(uint)(ushort)(sVar2 + 4),2,
                  puVar13_h[1],puVar13_h[3]);
     sVar1 = param_1->field_0x0;
     sVar2 = param_1->field_0x2;
     puVar13_h[1] = 0xa0;
     puVar13_h[3] = 0;
-    dispatch_virtual_call_via_vtable((int)param_1,(uint)(ushort)(sVar1 + 0x168),(uint)(ushort)(sVar2 + 4),2,
+    gui_histogram_base_draw_bar((int)param_1,(uint)(ushort)(sVar1 + 0x168),(uint)(ushort)(sVar2 + 4),2,
                  puVar13_h[1],puVar13_h[3]);
     uVar6 = (uint)*(ushort *)((int)*(uint32_t **)&param_1->field_0x24 + 6);
     pbVar12 = (byte *)**(uint32_t **)&param_1->field_0x24;
@@ -122,7 +122,7 @@ void fill_and_configure_object_regions(cls_105d722c *param_1)
         uVar3 = param_1->field_0x2c;
         puVar13_h[1] = uVar9;
         puVar13_h[3] = uVar3;
-        dispatch_virtual_call_via_vtable((int)param_1,(uint)uVar11,(uint)(ushort)((sVar1 - uVar9) + 0xa0),2,
+        gui_histogram_base_draw_bar((int)param_1,(uint)uVar11,(uint)(ushort)((sVar1 - uVar9) + 0xa0),2,
                      puVar13_h[1],puVar13_h[3]);
         uVar11 = uVar11 + 1;
         iVar7 = iVar7 + 1;

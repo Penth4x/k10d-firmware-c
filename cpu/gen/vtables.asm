@@ -5812,16 +5812,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3d34_delete
+	.DATA.L	_gui_histogram_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b3d9c, CONST, LOCATE=0x105b3d9c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3d9c_delete
+	.DATA.L	_gui_filled_rect_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_if_flags_clear
+	.DATA.L	_gui_filled_rect_draw
 	.SECTION	VT_105b3e0c, CONST, LOCATE=0x105b3e0c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -1,4 +1,4 @@
-/* @k10d dispatch_virtual_call_via_vtable @ 0x1048d250
+/* @k10d gui_histogram_base_draw_bar @ 0x1048d250
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 189_settings_manager (unit names are model-proposed)
  * purpose:
@@ -7,7 +7,7 @@
  *   The function first calls a helper at 0x1048cc66 with the object pointer and three
  *   parameters. It then dereferences the object's vtable pointer at offset 0x20, retrieves
  *   the function pointer at vtable offset 0x24, and performs a virtual call with a this-
- *   adjustment. Finally, it calls call_helper_if_field_nonzero_1048d4b2 with the object
+ *   adjustment. Finally, it calls gui_filled_rect_draw_clipped with the object
  *   pointer and the constant 1.
  * @end */
 #include "frv_intrinsics.h"
@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "gui_drawable.h"
 
-void dispatch_virtual_call_via_vtable(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void gui_histogram_base_draw_bar(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5,uint16_t param_6)
 
 {
@@ -25,6 +25,6 @@ void dispatch_virtual_call_via_vtable(int param_1,uint32_t param_2,uint32_t para
   iVar1 = *(int *)(*(int *)(param_1 + 0x30) + 0x20);
   (((vtbl_entry*)(iVar1))[4].fn)
             (*(int *)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[4].adj,param_4,param_5,param_6);
-  call_helper_if_field_nonzero_1048d4b2(*(uint32_t *)(param_1 + 0x30),1);
+  gui_filled_rect_draw_clipped(*(uint32_t *)(param_1 + 0x30),1);
   return;
 }
