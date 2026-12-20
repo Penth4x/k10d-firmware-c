@@ -5,13 +5,25 @@
 #define CAMERA_SETTINGS_MGR_H
 
 #include "frv_intrinsics.h"
+#include <stddef.h>
+#include <stdint.h>
 #include "structs.h"
 
+typedef struct CameraSettingsMgr {
+  uint32_t vtable;       /* +0x00: &DAT_105ab92c (derives cls_1059e380) */
+  int     *stores[8];    /* +0x04..+0x23: 8 CameraSettingsStore instances (0x358 B each) */
+  int     *extra_store;  /* +0x24: cls_105d6da0 instance (0x1d4 B) */
+} CameraSettingsMgr;
+
+_Static_assert(offsetof(CameraSettingsMgr, stores) == 0x04, "CameraSettingsMgr.stores");
+_Static_assert(offsetof(CameraSettingsMgr, extra_store) == 0x24, "CameraSettingsMgr.extra_store");
+_Static_assert(sizeof(CameraSettingsMgr) == 0x28, "CameraSettingsMgr size");
+
 uint32_t camera_settings_mgr_get_instance(void);
-void camera_settings_mgr_init(void *param_1);
-uint32_t camera_settings_mgr_start(cls_105ab92c *param_1);
-void camera_settings_mgr_stop(cls_105ab92c *param_1);
-cls_1059e380 * camera_settings_mgr_new(cls_105ab92c *obj);
-void camera_settings_mgr_delete(cls_105ab92c *param_1,uint param_2);
+void camera_settings_mgr_init(CameraSettingsMgr *self);
+uint32_t camera_settings_mgr_start(CameraSettingsMgr *self);
+void camera_settings_mgr_stop(CameraSettingsMgr *self);
+CameraSettingsMgr *camera_settings_mgr_new(CameraSettingsMgr *self);
+void camera_settings_mgr_delete(CameraSettingsMgr *self, uint flags);
 
 #endif /* CAMERA_SETTINGS_MGR_H */

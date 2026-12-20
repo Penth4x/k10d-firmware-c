@@ -30,7 +30,7 @@ uint32_t initialize_status_struct(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 8) = *(uint32_t *)(iVar1 + 4);
   iVar1 = nv_settings_subsystem_get_instance();
   *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
-  nv_settings_mgr_get_block1(*(int *)(param_1 + 0xc));
+  nv_settings_mgr_get_block1(*(NvSettingsMgr **)(param_1 + 0xc));
   uVar2 = FUN_10520adc();
   *(uint32_t *)(param_1 + 0x1c) = uVar2;
   wait_flg_obj((char *)(param_1 + 0x10),0);

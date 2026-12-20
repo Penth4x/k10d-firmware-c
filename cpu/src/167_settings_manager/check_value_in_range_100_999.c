@@ -41,8 +41,8 @@ uint32_t check_value_in_range_100_999(int param_1)
   
   puVar3 = auStack_40;
   init_small_struct_or_alloc(_cfg_20.auStack_20);
-  _cfg_20.auStack_20[0] = dcf_settings_proxy_is_file_num_mem_on((uint32_t)dcf_settings_proxy_get_instance());
-  _cfg_20.uStack_18 = dcf_settings_proxy_is_folder_date_mode((uint32_t)dcf_settings_proxy_get_instance());
+  _cfg_20.auStack_20[0] = dcf_settings_proxy_is_file_num_mem_on((DcfSettingsProxy *)(uintptr_t)dcf_settings_proxy_get_instance());
+  _cfg_20.uStack_18 = dcf_settings_proxy_is_folder_date_mode((DcfSettingsProxy *)(uintptr_t)dcf_settings_proxy_get_instance());
   puVar3[3] = 0;
   puVar3[7] = 0;
   puVar3[0xb] = 0;

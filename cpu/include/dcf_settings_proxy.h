@@ -5,24 +5,34 @@
 #define DCF_SETTINGS_PROXY_H
 
 #include "frv_intrinsics.h"
+#include <stddef.h>
+#include <stdint.h>
 #include "structs.h"
 
+typedef struct DcfSettingsProxy {
+  uint32_t vtable;  /* +0x00: 0x105ab808 (derives cls_1059e4e0) */
+  void    *store;   /* +0x04: CameraSettingsStore * */
+} DcfSettingsProxy;
+
+_Static_assert(offsetof(DcfSettingsProxy, store) == 0x04, "DcfSettingsProxy.store");
+_Static_assert(sizeof(DcfSettingsProxy) == 0x08, "DcfSettingsProxy size");
+
 uint32_t dcf_settings_proxy_get_instance(void);
-uint32_t dcf_settings_proxy_init(void *param_1,uint32_t *param_2);
+uint32_t dcf_settings_proxy_init(DcfSettingsProxy *self, uint32_t *store_ptr);
 uint32_t dcf_settings_proxy_start(void);
 uint32_t dcf_settings_proxy_stop(uint32_t param_1);
-void dcf_settings_proxy_set_file_num(int param_1, uint32_t param_x1);
-uint32_t dcf_settings_proxy_get_file_num(int param_1);
-bool dcf_settings_proxy_is_folder_date_mode(int param_1);
-bool dcf_settings_proxy_is_file_num_mem_on(int param_1);
-bool dcf_settings_proxy_is_color_srgb(int param_1);
-uint32_t dcf_settings_proxy_get_slot_field_a(int param_1,uint32_t param_2);
-uint32_t dcf_settings_proxy_get_slot_field_b(int param_1,uint32_t param_2);
-uint32_t dcf_settings_proxy_get_slot_field_c(int param_1,uint32_t param_2);
-void dcf_settings_proxy_set_slot_value(int param_1,uint32_t param_2,uint16_t param_3);
-uint32_t dcf_settings_proxy_get_slot_state(int param_1,uint32_t param_2);
-bool dcf_settings_proxy_map_slot(uint32_t param_1,int param_2);
-uint32_t * dcf_settings_proxy_new(uint32_t *param_1);
-void dcf_settings_proxy_delete(cls_105ab808 *param_1, uint param_2);
+void dcf_settings_proxy_set_file_num(DcfSettingsProxy *self, uint32_t file_num);
+uint32_t dcf_settings_proxy_get_file_num(DcfSettingsProxy *self);
+bool dcf_settings_proxy_is_folder_date_mode(DcfSettingsProxy *self);
+bool dcf_settings_proxy_is_file_num_mem_on(DcfSettingsProxy *self);
+bool dcf_settings_proxy_is_color_srgb(DcfSettingsProxy *self);
+uint32_t dcf_settings_proxy_get_slot_field_a(DcfSettingsProxy *self, uint32_t slot);
+uint32_t dcf_settings_proxy_get_slot_field_b(DcfSettingsProxy *self, uint32_t slot);
+uint32_t dcf_settings_proxy_get_slot_field_c(DcfSettingsProxy *self, uint32_t slot);
+void dcf_settings_proxy_set_slot_value(DcfSettingsProxy *self, uint32_t slot, uint16_t value);
+uint32_t dcf_settings_proxy_get_slot_state(DcfSettingsProxy *self, uint32_t slot);
+bool dcf_settings_proxy_map_slot(DcfSettingsProxy *self, int slot);
+DcfSettingsProxy *dcf_settings_proxy_new(DcfSettingsProxy *self);
+void dcf_settings_proxy_delete(DcfSettingsProxy *self, uint flags);
 
 #endif /* DCF_SETTINGS_PROXY_H */

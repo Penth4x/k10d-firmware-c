@@ -23,8 +23,8 @@ void power_off_save_settings(int param_1)
   initialize_settings_block(*(uint32_t *)(param_1 + 0x10));
   iVar1 = nv_settings_subsystem_get_instance();
   iVar1 = *(int *)(iVar1 + 4);
-  nv_settings_mgr_save_block0(iVar1);
-  nv_settings_mgr_save_block1(iVar1);
+  nv_settings_mgr_save_block0((NvSettingsMgr *)(uintptr_t)iVar1);
+  nv_settings_mgr_save_block1((NvSettingsMgr *)(uintptr_t)iVar1);
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,0,1);
   return;
 }

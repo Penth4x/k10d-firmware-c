@@ -35,9 +35,9 @@ void init_object_with_three_queries(int param_1)
   bVar6 = eventflag_wai_flg(puVar1,2,&uStack_c,iRam105a2af4);
   if (!bVar6) {
     iVar2 = dcf_settings_proxy_get_instance();
-    iVar3 = dcf_settings_proxy_get_slot_field_a(iVar2,*(uint32_t *)(param_1 + 0x68));
-    iVar4 = dcf_settings_proxy_get_slot_field_b(iVar2,*(uint32_t *)(param_1 + 0x68));
-    iVar5 = dcf_settings_proxy_get_slot_field_c(iVar2,*(uint32_t *)(param_1 + 0x68));
+    iVar3 = dcf_settings_proxy_get_slot_field_a((DcfSettingsProxy *)(uintptr_t)iVar2,*(uint32_t *)(param_1 + 0x68));
+    iVar4 = dcf_settings_proxy_get_slot_field_b((DcfSettingsProxy *)(uintptr_t)iVar2,*(uint32_t *)(param_1 + 0x68));
+    iVar5 = dcf_settings_proxy_get_slot_field_c((DcfSettingsProxy *)(uintptr_t)iVar2,*(uint32_t *)(param_1 + 0x68));
     if (((iVar3 != 0) && (iVar4 != 0)) && (iVar5 != 0)) {
       *(uint8_t *)(param_1 + 0x49) = 1;
       *(uint8_t *)(param_1 + 0x4c) = 0;
@@ -47,7 +47,7 @@ void init_object_with_three_queries(int param_1)
       *(int *)(param_1 + 0x74) = iVar3;
       *(int *)(param_1 + 0x78) = iVar4;
       *(int *)(param_1 + 0x7c) = iVar5;
-      iVar2 = dcf_settings_proxy_get_slot_state(iVar2,*(uint32_t *)(param_1 + 0x68));
+      iVar2 = dcf_settings_proxy_get_slot_state((DcfSettingsProxy *)(uintptr_t)iVar2,*(uint32_t *)(param_1 + 0x68));
       *(int *)(param_1 + 0x84) = iVar2;
       *(bool *)(param_1 + 0x80) = iVar2 != 0;
       set_flg_obj(puVar1, 0x1);

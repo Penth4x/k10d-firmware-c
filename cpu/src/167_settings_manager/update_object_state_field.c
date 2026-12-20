@@ -18,7 +18,7 @@ uint32_t update_object_state_field(int param_1,int param_2,void *param_3,uint32_
   if (*(short *)((int)param_3 + 2) == 0) {
     uVar1 = call_with_offset_c_field_10476678(*(int *)(param_1 + 8));
     iVar2 = dcf_settings_proxy_get_instance();
-    iVar2 = dcf_settings_proxy_get_file_num(iVar2);
+    iVar2 = dcf_settings_proxy_get_file_num((DcfSettingsProxy *)(uintptr_t)iVar2);
     if ((*(char *)(param_2 + 8) == '\0') || (iVar2 == 9999)) {
       *(short *)((int)param_3 + 2) = (short)uVar1;
     }

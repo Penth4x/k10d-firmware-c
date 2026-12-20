@@ -22,6 +22,6 @@ void call_helper_on_struct_field_1043400e(uint32_t param_x0)
   int iVar1;
   
   iVar1 = nv_settings_subsystem_get_instance();
-  nv_settings_mgr_reset_modules((char *)(*(uint32_t *)(iVar1 + 4)));
+  nv_settings_mgr_reset_modules(*(NvSettingsMgr **)(iVar1 + 4));
   return;
 }

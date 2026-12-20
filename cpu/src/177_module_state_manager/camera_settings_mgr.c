@@ -20,7 +20,7 @@ uint32_t camera_settings_mgr_get_instance(void)
    * 0x80010290 onto the global list.  Always returns the object address. */
   if (_DAT_80048930/*SDRAM*/ == 0) {
     _DAT_80048930/*SDRAM*/ = 1;
-    camera_settings_mgr_new((cls_105ab92c *)0x80048908/*SDRAM*/);
+    camera_settings_mgr_new((CameraSettingsMgr *)0x80048908/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010290/*SDRAM*/);
   }
   return 0x80048908/*SDRAM*/;
@@ -33,7 +33,7 @@ uint32_t camera_settings_mgr_get_instance(void)
 /* WARNING: Instruction at (ram,0x1048528c) overlaps instruction at (ram,0x1048528a)
     */
 
-void camera_settings_mgr_init(void *param_1)
+void camera_settings_mgr_init(CameraSettingsMgr *self)
 
 {
   void *pv_alloc_;
@@ -53,10 +53,10 @@ void camera_settings_mgr_init(void *param_1)
     else {
       cls_105ab904_new((uint32_t *)(iVar1));
     }
-    *(int *)((int)param_1 + iVar3 + 4) = iVar1;
-    piVar2 = *(int **)((int)param_1 + iVar3 + 4);
+    *(int *)((int)self + iVar3 + 4) = iVar1;
+    piVar2 = *(int **)((int)self + iVar3 + 4);
     iVar1 = *piVar2;
-    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
+    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj, 0);
     pv_alloc_ = heap_alloc((void *)0x358);
     iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
@@ -65,10 +65,10 @@ void camera_settings_mgr_init(void *param_1)
     else {
       cls_105ab904_new((uint32_t *)(iVar1));
     }
-    *(int *)((int)param_1 + iVar3 + 8) = iVar1;
-    piVar2 = *(int **)((int)param_1 + iVar3 + 8);
+    *(int *)((int)self + iVar3 + 8) = iVar1;
+    piVar2 = *(int **)((int)self + iVar3 + 8);
     iVar1 = *piVar2;
-    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
+    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj, 0);
     pv_alloc_ = heap_alloc((void *)0x358);
     iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
@@ -77,10 +77,10 @@ void camera_settings_mgr_init(void *param_1)
     else {
       cls_105ab904_new((uint32_t *)(iVar1));
     }
-    *(int *)((int)param_1 + iVar3 + 0xc) = iVar1;
-    piVar2 = *(int **)((int)param_1 + iVar3 + 0xc);
+    *(int *)((int)self + iVar3 + 0xc) = iVar1;
+    piVar2 = *(int **)((int)self + iVar3 + 0xc);
     iVar1 = *piVar2;
-    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
+    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj, 0);
     pv_alloc_ = heap_alloc((void *)0x358);
     iVar1 = (uintptr_t)pv_alloc_;
     if (iVar1 == 0) {
@@ -89,19 +89,19 @@ void camera_settings_mgr_init(void *param_1)
     else {
       cls_105ab904_new((uint32_t *)(iVar1));
     }
-    *(int *)((int)param_1 + iVar3 + 0x10) = iVar1;
-    piVar2 = *(int **)((int)param_1 + iVar3 + 0x10);
+    *(int *)((int)self + iVar3 + 0x10) = iVar1;
+    piVar2 = *(int **)((int)self + iVar3 + 0x10);
     iVar1 = *piVar2;
-    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0);
+    (((vtbl_entry*)(iVar1))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj, 0);
     iStack_10 = iStack_10 + -1;
     if (iStack_10 < 0) break;
     iVar3 = iVar3 + 0x10;
   }
   piVar2 = (int *)heap_alloc((void *)0x1d4);
-  *(int **)((int)param_1 + 0x24) = piVar2;
+  self->extra_store = piVar2;
   if (piVar2 != (int *)0x0) {
     cls_105d6da0_new(piVar2);
-    (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,0);
+    (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2, 0);
   }
   return;
 }
@@ -120,7 +120,7 @@ void camera_settings_mgr_init(void *param_1)
  *   object with the flag. Finally, it calls virtual slot 3 on the object at offset 0x24
  *   with 0 and returns the result.
  * @end */
-uint32_t camera_settings_mgr_start(cls_105ab92c *param_1)
+uint32_t camera_settings_mgr_start(CameraSettingsMgr *self)
 
 {
   int *piVar1;
@@ -133,34 +133,34 @@ uint32_t camera_settings_mgr_start(cls_105ab92c *param_1)
   
   heap_alloc_one_byte_1045926e((int)&uStack_9);
   pvVar2 = (void *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
-  iVar3 = compare_buffer_bytes(pvVar2,(void *)0x105ab95c/*ROM*/,6);
+  iVar3 = compare_buffer_bytes(pvVar2, (void *)0x105ab95c/*ROM*/, 6);
   bVar6 = iVar3 != 0;
   iVar5 = 1;
   iVar3 = 0;
   do {
-    piVar1 = *(int **)((int)&param_1->field_0x4 + iVar3);
+    piVar1 = *(int **)((int)&self->stores[0] + iVar3);
     if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,bVar6);
+      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, bVar6);
     }
-    piVar1 = *(int **)((int)&param_1->field_0x8 + iVar3);
+    piVar1 = *(int **)((int)&self->stores[1] + iVar3);
     if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,bVar6);
+      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, bVar6);
     }
-    piVar1 = *(int **)((int)&param_1->field_0xc + iVar3);
+    piVar1 = *(int **)((int)&self->stores[2] + iVar3);
     if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,bVar6);
+      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, bVar6);
     }
-    piVar1 = *(int **)((int)&param_1->field_0x10 + iVar3);
+    piVar1 = *(int **)((int)&self->stores[3] + iVar3);
     if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,bVar6);
+      (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1, bVar6);
     }
     iVar5 = iVar5 + -1;
     iVar3 = iVar3 + 0x10;
   } while (-1 < iVar5);
-  iVar3 = *(int *)param_1->field_0x24;
+  iVar3 = *self->extra_store;
   uVar4 = (((vtbl_entry*)(iVar3))[3].fn)
-                    ((void *)((int)param_1->field_0x24 + (int)((vtbl_entry*)(iVar3))[3].adj),0);
-  heap_free_if_flagged(&uStack_9,2);
+                    ((void *)((int)self->extra_store + (int)((vtbl_entry*)(iVar3))[3].adj), 0);
+  heap_free_if_flagged(&uStack_9, 2);
   return uVar4;
 }
 
@@ -179,7 +179,7 @@ uint32_t camera_settings_mgr_start(cls_105ab92c *param_1)
  *   member objects, but the specific camera subsystem role is not determinable from the
  *   pseudocode alone.
  * @end */
-void camera_settings_mgr_stop(cls_105ab92c *param_1)
+void camera_settings_mgr_stop(CameraSettingsMgr *self)
 
 {
   int *piVar1;
@@ -189,28 +189,28 @@ void camera_settings_mgr_stop(cls_105ab92c *param_1)
   iVar3 = 3;
   iVar2 = 0;
   do {
-    piVar1 = *(int **)((int)&param_1->field_0x4 + iVar2);
+    piVar1 = *(int **)((int)&self->stores[0] + iVar2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1);
-      piVar1 = *(int **)((int)&param_1->field_0x4 + iVar2);
+      piVar1 = *(int **)((int)&self->stores[0] + iVar2);
       if (piVar1 != (int *)0x0) {
-        (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
+        (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1, 3);
       }
     }
-    *(uint32_t *)((int)&param_1->field_0x4 + iVar2) = 0;
-    piVar1 = *(int **)((int)&param_1->field_0x8 + iVar2);
+    *(uint32_t *)((int)&self->stores[0] + iVar2) = 0;
+    piVar1 = *(int **)((int)&self->stores[1] + iVar2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1);
-      piVar1 = *(int **)((int)&param_1->field_0x8 + iVar2);
+      piVar1 = *(int **)((int)&self->stores[1] + iVar2);
       if (piVar1 != (int *)0x0) {
-        (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
+        (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1, 3);
       }
     }
-    *(uint32_t *)((int)&param_1->field_0x8 + iVar2) = 0;
+    *(uint32_t *)((int)&self->stores[1] + iVar2) = 0;
     iVar3 = iVar3 + -1;
     iVar2 = iVar2 + 8;
   } while (-1 < iVar3);
-  param_1->field_0x24 = (uintptr_t)((void *)0x0);
+  self->extra_store = (int *)0x0;
   return;
 }
 
@@ -223,29 +223,29 @@ void camera_settings_mgr_stop(cls_105ab92c *param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x28) when NULL; stores vtable 0x105ab92c; returns param_1
  * @end */
-cls_1059e380 * camera_settings_mgr_new(cls_105ab92c *obj)
+CameraSettingsMgr *camera_settings_mgr_new(CameraSettingsMgr *self)
 
 {
   int byte_offset;
   int iter_count;
 
-  if ((obj != (cls_105ab92c *)0x0) ||
-     (obj = (cls_105ab92c *)heap_alloc((void *)0x28), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)obj);
-    ((cls_1059e380 *)obj)->field_0x0 = (uintptr_t)(&DAT_105ab92c/*ROM*/);
+  if ((self != (CameraSettingsMgr *)0x0) ||
+     (self = (CameraSettingsMgr *)heap_alloc((void *)sizeof(CameraSettingsMgr)), self != (CameraSettingsMgr *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uintptr_t)(&DAT_105ab92c/*ROM*/);
     iter_count = 1;
     byte_offset = 0;
     do {
-      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field1_0x4 + byte_offset) = 0;
-      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field2_0x8 + byte_offset) = 0;
-      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field3_0xc + byte_offset) = 0;
-      *(uint32_t *)((uint8_t *)&((cls_1059e380 *)obj)->field4_0x10 + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&self->stores[0] + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&self->stores[1] + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&self->stores[2] + byte_offset) = 0;
+      *(uint32_t *)((uint8_t *)&self->stores[3] + byte_offset) = 0;
       iter_count = iter_count + -1;
       byte_offset = byte_offset + 0x10;
     } while (-1 < iter_count);
-    ((cls_1059e380 *)obj)->field9_0x24 = (uintptr_t)((void *)0x0);
+    self->extra_store = (int *)0x0;
   }
-  return (cls_1059e380 *)obj;
+  return self;
 }
 
 /* @k10d camera_settings_mgr_delete @ 0x104854c2
@@ -257,15 +257,15 @@ cls_1059e380 * camera_settings_mgr_new(cls_105ab92c *obj)
  * summary:
  *   VERIFIED: stores vtable 0x105ab92c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void camera_settings_mgr_delete(cls_105ab92c *param_1,uint param_2)
+void camera_settings_mgr_delete(CameraSettingsMgr *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab92c *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105ab92c/*ROM*/;
-    camera_settings_mgr_stop(param_1);
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (CameraSettingsMgr *)0x0) {
+    self->vtable = (uint32_t)&DAT_105ab92c/*ROM*/;
+    camera_settings_mgr_stop(self);
+    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

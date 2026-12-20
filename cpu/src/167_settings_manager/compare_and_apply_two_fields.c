@@ -33,7 +33,7 @@ uint32_t compare_and_apply_two_fields(uint32_t param_1,char *param_2,uint16_t *p
   
   uStack_18 = 0;
   if (param_3 != (uint16_t *)0x0) {
-    iVar1 = dcf_settings_proxy_is_color_srgb((uint32_t)dcf_settings_proxy_get_instance());
+    iVar1 = dcf_settings_proxy_is_color_srgb((DcfSettingsProxy *)(uintptr_t)dcf_settings_proxy_get_instance());
     iVar7 = 1;
     if (iVar1 == 0) {
       iVar7 = 3;

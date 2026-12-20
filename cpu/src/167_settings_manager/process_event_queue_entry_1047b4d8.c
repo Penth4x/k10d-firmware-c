@@ -40,7 +40,7 @@ void process_event_queue_entry_1047b4d8(int param_1)
           uVar4 = 0;
         }
         uVar2 = dcf_settings_proxy_get_instance();
-        dcf_settings_proxy_set_file_num(uVar2,uVar4);
+        dcf_settings_proxy_set_file_num((DcfSettingsProxy *)(uintptr_t)uVar2,uVar4);
       }
       else {
         *(uint8_t *)(iVar3 + 0x18) = 0;

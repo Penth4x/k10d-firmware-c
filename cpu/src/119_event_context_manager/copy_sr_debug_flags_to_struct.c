@@ -28,7 +28,7 @@ void copy_sr_debug_flags_to_struct(void *dest_struct)
   uint8_t *dest;
 
   sr_driver = nv_settings_subsystem_get_instance();
-  nv_settings_mgr_get_module(*(cls_105ab8ac **)(sr_driver + 4), 3);
+  nv_settings_mgr_get_module(*(NvSettingsMgr **)(sr_driver + 4), 3);
   sram_obj = (void *)return_sram_address_10435ae4();
   dest = (uint8_t *)dest_struct;
   flag_val = debug_flag_reader_0x08(sram_obj);

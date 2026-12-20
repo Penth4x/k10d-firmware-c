@@ -19,15 +19,15 @@
  *   returns 1. The specific subsystem role of the lookup is not determinable from the
  *   provided callees.
  * @end */
-uint32_t nv_settings_mgr_init(void *param_1)
+uint32_t nv_settings_mgr_init(NvSettingsMgr *self)
 
 {
   void *pvVar1;
   uint32_t uVar2;
   
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar2 = read_table_entry_field(pvVar1,0xa7);
-  *(uint32_t *)((int)param_1 + 4) = uVar2;
+  uVar2 = read_table_entry_field(pvVar1, 0xa7);
+  self->flash_dev = uVar2;
   return 1;
 }
 
@@ -44,10 +44,10 @@ uint32_t nv_settings_mgr_init(void *param_1)
  *   so the function's behavior is described mechanically as a sequence of two calls
  *   followed by a constant return.
  * @end */
-uint32_t nv_settings_mgr_start(void *param_1)
+uint32_t nv_settings_mgr_start(NvSettingsMgr *self)
 
 {
-  nv_settings_mgr_validate_all(param_1);
+  nv_settings_mgr_validate_all(self);
   copy_564_bytes_to_sram();
   return 1;
 }
@@ -74,32 +74,32 @@ uint32_t nv_settings_mgr_stop(uint32_t param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x88) when NULL; stores vtable 0x105ab8ac; returns param_1
  * @end */
-uint32_t * nv_settings_mgr_new(uint32_t *param_1)
+NvSettingsMgr *nv_settings_mgr_new(NvSettingsMgr *self)
 
 {
   int iVar1;
   int iVar2;
   
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x88), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    *param_1 = 0x105ab8ac/*ROM*/;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
+  if ((self != (NvSettingsMgr *)0x0) ||
+     (self = (NvSettingsMgr *)heap_alloc((void *)sizeof(NvSettingsMgr)), self != (NvSettingsMgr *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    self->vtable = 0x105ab8ac/*ROM*/;
+    self->flash_dev = 0;
+    self->block0 = (int *)0x0;
+    self->block1 = (int *)0x0;
     iVar2 = 5;
     iVar1 = 0;
     do {
-      *(uint32_t *)((int)param_1 + iVar1 + 0x10) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x14) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x18) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x1c) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x20) = 0;
+      *(uint32_t *)((int)self + iVar1 + 0x10) = 0;
+      *(uint32_t *)((int)self + iVar1 + 0x14) = 0;
+      *(uint32_t *)((int)self + iVar1 + 0x18) = 0;
+      *(uint32_t *)((int)self + iVar1 + 0x1c) = 0;
+      *(uint32_t *)((int)self + iVar1 + 0x20) = 0;
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 0x14;
     } while (-1 < iVar2);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d nv_settings_mgr_delete @ 0x10483550
@@ -111,14 +111,14 @@ uint32_t * nv_settings_mgr_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab8ac to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void nv_settings_mgr_delete(cls_105ab8ac *param_1, uint param_2)
+void nv_settings_mgr_delete(NvSettingsMgr *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab8ac *)0x0) {
-    param_1->field_0x0 = 0x105ab8ac/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (NvSettingsMgr *)0x0) {
+    self->vtable = 0x105ab8ac/*ROM*/;
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -136,12 +136,12 @@ void nv_settings_mgr_delete(cls_105ab8ac *param_1, uint param_2)
  *   specific roles of the callees are unknown, so the operation is described mechanically
  *   as a sequence of three calls.
  * @end */
-void nv_settings_mgr_reset_all_defaults(void *param_1)
+void nv_settings_mgr_reset_all_defaults(NvSettingsMgr *self)
 
 {
-  nv_settings_mgr_reset_block0((uint32_t)param_1);
-  nv_settings_mgr_reset_block1(param_1);
-  nv_settings_mgr_reset_modules(param_1);
+  nv_settings_mgr_reset_block0(self);
+  nv_settings_mgr_reset_block1(self);
+  nv_settings_mgr_reset_modules(self);
   return;
 }
 
@@ -157,12 +157,12 @@ void nv_settings_mgr_reset_all_defaults(void *param_1)
  *   roles of the callees are unknown, so the overall purpose is a sequential initialization
  *   or setup routine.
  * @end */
-void nv_settings_mgr_load_all(void *param_1)
+void nv_settings_mgr_load_all(NvSettingsMgr *self)
 
 {
-  nv_settings_mgr_load_block0((uint32_t)param_1);
-  nv_settings_mgr_load_block1(param_1);
-  nv_settings_mgr_load_modules(param_1);
+  nv_settings_mgr_load_block0(self);
+  nv_settings_mgr_load_block1(self);
+  nv_settings_mgr_load_modules(self);
   return;
 }
 
@@ -178,12 +178,12 @@ void nv_settings_mgr_load_all(void *param_1)
  *   cls_105ab8ac. No return value is produced and no other side effects are visible in the
  *   pseudocode.
  * @end */
-void nv_settings_mgr_validate_all(void *param_1)
+void nv_settings_mgr_validate_all(NvSettingsMgr *self)
 
 {
-  nv_settings_mgr_validate_block0(param_1);
-  nv_settings_mgr_validate_block1(param_1);
-  nv_settings_mgr_validate_modules(param_1);
+  nv_settings_mgr_validate_block0(self);
+  nv_settings_mgr_validate_block1(self);
+  nv_settings_mgr_validate_modules(self);
   return;
 }
 
@@ -199,16 +199,16 @@ void nv_settings_mgr_validate_all(void *param_1)
  *   it, likely indicating the worst-case status or the largest number of bytes/units
  *   written.
  * @end */
-int nv_settings_mgr_save_all(void *param_1)
+int nv_settings_mgr_save_all(NvSettingsMgr *self)
 
 {
   int iVar1;
   int iVar2;
   int iVar3;
   
-  iVar1 = nv_settings_mgr_save_block0((int)param_1);
-  iVar2 = nv_settings_mgr_save_modules(param_1);
-  iVar3 = nv_settings_mgr_save_block1((int)param_1);
+  iVar1 = nv_settings_mgr_save_block0(self);
+  iVar2 = nv_settings_mgr_save_modules(self);
+  iVar3 = nv_settings_mgr_save_block1(self);
   if (iVar2 < iVar3) {
     iVar2 = iVar3;
   }
@@ -222,13 +222,13 @@ int nv_settings_mgr_save_all(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_reset_block0(int param_1)
+void nv_settings_mgr_reset_block0(NvSettingsMgr *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 8);
-  (((vtbl_entry*)(iVar1))[6].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[6].adj);
+  iVar1 = *self->block0;
+  (((vtbl_entry*)(iVar1))[6].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar1))[6].adj);
   return;
 }
 
@@ -236,13 +236,13 @@ void nv_settings_mgr_reset_block0(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_load_block0(int param_1)
+void nv_settings_mgr_load_block0(NvSettingsMgr *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 8);
-  (((vtbl_entry*)(iVar1))[7].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[7].adj);
+  iVar1 = *self->block0;
+  (((vtbl_entry*)(iVar1))[7].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar1))[7].adj);
   return;
 }
 
@@ -258,16 +258,16 @@ void nv_settings_mgr_load_block0(int param_1)
  *   virtual slot 6 (offset 0x34) or slot 7 (offset 0x3c) on the same object. No specific
  *   camera subsystem behavior is evident from the generic virtual dispatch pattern.
  * @end */
-void nv_settings_mgr_validate_block0(void *param_1)
+void nv_settings_mgr_validate_block0(NvSettingsMgr *self)
 
 {
   int *piVar1;
   int iVar2;
   
-  iVar2 = **(int **)((int)param_1 + 8);
+  iVar2 = *self->block0;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)((int)param_1 + 8) + (int)((vtbl_entry*)(iVar2))[2].adj);
-  piVar1 = *(int **)((int)param_1 + 8);
+                    ((int)self->block0 + (int)((vtbl_entry*)(iVar2))[2].adj);
+  piVar1 = self->block0;
   if (iVar2 == 0) {
     (((vtbl_entry*)(*piVar1))[6].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[6].adj);
   }
@@ -286,7 +286,7 @@ void nv_settings_mgr_validate_block0(void *param_1)
  * summary:
  *   VERIFIED: emulator call: flash_program_block(0x805507b4, 0x10004000, 0x8001dedc, 0x1a2)
  * @end */
-uint32_t nv_settings_mgr_save_block0(int param_1)
+uint32_t nv_settings_mgr_save_block0(NvSettingsMgr *self)
 
 {
   uint32_t uVar1;
@@ -295,14 +295,14 @@ uint32_t nv_settings_mgr_save_block0(int param_1)
   uint32_t uVar4;
   int iVar5;
   
-  uVar4 = *(uint32_t *)(param_1 + 4);
-  iVar5 = **(int **)(param_1 + 8);
-  uVar1 = (((vtbl_entry*)(iVar5))[9].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[9].adj);
-  iVar5 = **(int **)(param_1 + 8);
-  uVar2 = (((vtbl_entry*)(iVar5))[8].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[8].adj);
-  iVar5 = **(int **)(param_1 + 8);
-  uVar3 = (((vtbl_entry*)(iVar5))[10].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[10].adj);
-  uVar1 = flash_program_block(uVar4,(void*)(uVar1),uVar2,uVar3);
+  uVar4 = self->flash_dev;
+  iVar5 = *self->block0;
+  uVar1 = (((vtbl_entry*)(iVar5))[9].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar5))[9].adj);
+  iVar5 = *self->block0;
+  uVar2 = (((vtbl_entry*)(iVar5))[8].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar5))[8].adj);
+  iVar5 = *self->block0;
+  uVar3 = (((vtbl_entry*)(iVar5))[10].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar5))[10].adj);
+  uVar1 = flash_program_block(uVar4, (void *)(uVar1), uVar2, uVar3);
   return uVar1;
 }
 
@@ -313,23 +313,23 @@ uint32_t nv_settings_mgr_save_block0(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t nv_settings_mgr_get_block1(int param_1)
+uint32_t nv_settings_mgr_get_block1(NvSettingsMgr *self)
 
 {
-  return *(uint32_t *)(param_1 + 0xc);
+  return (uint32_t)(uintptr_t)self->block1;
 }
 
 /* @k10d nv_settings_mgr_reset_block1 @ 0x104836e4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_reset_block1(void *param_1)
+void nv_settings_mgr_reset_block1(NvSettingsMgr *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0xc);
-  (((vtbl_entry*)(iVar1))[6].fn)((int)*(int **)((int)param_1 + 0xc) + (int)((vtbl_entry*)(iVar1))[6].adj);
+  iVar1 = *self->block1;
+  (((vtbl_entry*)(iVar1))[6].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar1))[6].adj);
   return;
 }
 
@@ -337,13 +337,13 @@ void nv_settings_mgr_reset_block1(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_load_block1(void *param_1)
+void nv_settings_mgr_load_block1(NvSettingsMgr *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0xc);
-  (((vtbl_entry*)(iVar1))[7].fn)((int)*(int **)((int)param_1 + 0xc) + (int)((vtbl_entry*)(iVar1))[7].adj);
+  iVar1 = *self->block1;
+  (((vtbl_entry*)(iVar1))[7].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar1))[7].adj);
   return;
 }
 
@@ -359,16 +359,16 @@ void nv_settings_mgr_load_block1(void *param_1)
  *   either virtual slot 6 (offset 0x34) or virtual slot 7 (offset 0x3c) on the same object.
  *   No specific camera subsystem behavior is evident from the pseudocode alone.
  * @end */
-void nv_settings_mgr_validate_block1(void *param_1)
+void nv_settings_mgr_validate_block1(NvSettingsMgr *self)
 
 {
   int *piVar1;
   int iVar2;
   
-  iVar2 = **(int **)((int)param_1 + 0xc);
+  iVar2 = *self->block1;
   iVar2 = (((vtbl_entry*)(iVar2))[2].fn)
-                    ((int)*(int **)((int)param_1 + 0xc) + (int)((vtbl_entry*)(iVar2))[2].adj);
-  piVar1 = *(int **)((int)param_1 + 0xc);
+                    ((int)self->block1 + (int)((vtbl_entry*)(iVar2))[2].adj);
+  piVar1 = self->block1;
   if (iVar2 == 0) {
     (((vtbl_entry*)(*piVar1))[6].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[6].adj);
   }
@@ -386,7 +386,7 @@ void nv_settings_mgr_validate_block1(void *param_1)
  * summary:
  *   VERIFIED: emulator call: flash_program_block(.., 0x10005000, 0x8005a2bc, 0x84)
  * @end */
-uint32_t nv_settings_mgr_save_block1(int param_1)
+uint32_t nv_settings_mgr_save_block1(NvSettingsMgr *self)
 
 {
   uint32_t uVar1;
@@ -395,17 +395,14 @@ uint32_t nv_settings_mgr_save_block1(int param_1)
   uint32_t uVar4;
   int iVar5;
   
-  uVar4 = *(uint32_t *)(param_1 + 4);
-  iVar5 = **(int **)(param_1 + 0xc);
-  uVar1 = (((vtbl_entry*)(iVar5))[9].fn)((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar5))[9].adj)
-  ;
-  iVar5 = **(int **)(param_1 + 0xc);
-  uVar2 = (((vtbl_entry*)(iVar5))[8].fn)((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar5))[8].adj)
-  ;
-  iVar5 = **(int **)(param_1 + 0xc);
-  uVar3 = (((vtbl_entry*)(iVar5))[10].fn)((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar5))[10].adj)
-  ;
-  uVar1 = flash_program_block(uVar4,(void*)(uVar1),uVar2,uVar3);
+  uVar4 = self->flash_dev;
+  iVar5 = *self->block1;
+  uVar1 = (((vtbl_entry*)(iVar5))[9].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar5))[9].adj);
+  iVar5 = *self->block1;
+  uVar2 = (((vtbl_entry*)(iVar5))[8].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar5))[8].adj);
+  iVar5 = *self->block1;
+  uVar3 = (((vtbl_entry*)(iVar5))[10].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar5))[10].adj);
+  uVar1 = flash_program_block(uVar4, (void *)(uVar1), uVar2, uVar3);
   return uVar1;
 }
 
@@ -425,19 +422,19 @@ uint32_t nv_settings_mgr_save_block1(int param_1)
  * @end */
 /* Module array getter: bounds idx<=0x1e, returns [base+idx*4]. Used with SR-driver array. */
 
-uint32_t nv_settings_mgr_get_module(cls_105ab8ac *obj, int idx)
+uint32_t nv_settings_mgr_get_module(NvSettingsMgr *self, int idx)
 {
     if (0x1e < idx) {
         idx = 0x1e;
     }
-    return ((uint32_t *)obj)[idx + 4];
+    return ((uint32_t *)self)[idx + 4];
 }
 
 /* @k10d nv_settings_mgr_reset_modules @ 0x104837e6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_reset_modules(void *param_1)
+void nv_settings_mgr_reset_modules(NvSettingsMgr *self)
 
 {
   int *piVar1;
@@ -447,23 +444,23 @@ void nv_settings_mgr_reset_modules(void *param_1)
   iVar2 = 0;
   iVar3 = 5;
   do {
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 1);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 1);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 4);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 4);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[6].fn)((int)((vtbl_entry*)(*piVar1))[6].adj + (int)piVar1);
     }
@@ -477,7 +474,7 @@ void nv_settings_mgr_reset_modules(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_load_modules(void *param_1)
+void nv_settings_mgr_load_modules(NvSettingsMgr *self)
 
 {
   int *piVar1;
@@ -487,23 +484,23 @@ void nv_settings_mgr_load_modules(void *param_1)
   iVar2 = 0;
   iVar3 = 5;
   do {
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 1);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 1);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar2 + 4);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar2 + 4);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
     }
@@ -527,7 +524,7 @@ void nv_settings_mgr_load_modules(void *param_1)
  *   (e.g., AE, AF, WB) is not determinable from the generic virtual dispatch pattern and
  *   the single unknown callee.
  * @end */
-void nv_settings_mgr_validate_modules(void *param_1)
+void nv_settings_mgr_validate_modules(NvSettingsMgr *self)
 
 {
   int *piVar1;
@@ -538,7 +535,7 @@ void nv_settings_mgr_validate_modules(void *param_1)
   iVar3 = 0;
   iVar4 = 9;
   do {
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3);
     if (piVar1 != (int *)0x0) {
       iVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1);
       if (iVar2 == 0) {
@@ -548,7 +545,7 @@ void nv_settings_mgr_validate_modules(void *param_1)
         (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
       }
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3 + 1);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3 + 1);
     if (piVar1 != (int *)0x0) {
       iVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1);
       if (iVar2 == 0) {
@@ -558,7 +555,7 @@ void nv_settings_mgr_validate_modules(void *param_1)
         (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
       }
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3 + 2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3 + 2);
     if (piVar1 != (int *)0x0) {
       iVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1);
       if (iVar2 == 0) {
@@ -590,7 +587,7 @@ void nv_settings_mgr_validate_modules(void *param_1)
 /* WARNING: Instruction at (ram,0x10483be6) overlaps instruction at (ram,0x10483be4)
     */
 
-int nv_settings_mgr_save_modules(void *param_1)
+int nv_settings_mgr_save_modules(NvSettingsMgr *self)
 
 {
   int *piVar1;
@@ -602,37 +599,37 @@ int nv_settings_mgr_save_modules(void *param_1)
   uint32_t uVar7;
   int iStack_38;
   
-  dispatch_param_based_on_check(*(uint32_t *)((int)param_1 + 4),(void*)(&DAT_10006000/*ROM*/));
+  dispatch_param_based_on_check(self->flash_dev,(void*)(&DAT_10006000/*ROM*/));
   iVar6 = 0;
   iStack_38 = 6;
   while( true ) {
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar6);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6);
     if (piVar1 != (int *)0x0) {
-      uVar7 = *(uint32_t *)((int)param_1 + 4);
+      uVar7 = self->flash_dev;
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
       copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar6 + 1);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6 + 1);
     if (piVar1 != (int *)0x0) {
-      uVar7 = *(uint32_t *)((int)param_1 + 4);
+      uVar7 = self->flash_dev;
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
       copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar6 + 2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6 + 2);
     if (piVar1 != (int *)0x0) {
-      uVar7 = *(uint32_t *)((int)param_1 + 4);
+      uVar7 = self->flash_dev;
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
       copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar6 + 3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6 + 3);
     if (piVar1 != (int *)0x0) {
-      uVar7 = *(uint32_t *)((int)param_1 + 4);
+      uVar7 = self->flash_dev;
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
@@ -642,25 +639,25 @@ int nv_settings_mgr_save_modules(void *param_1)
     if (iStack_38 < 0) break;
     iVar6 = iVar6 + 4;
   }
-  iVar6 = dispatch_param_with_fallback(*(uint32_t *)((int)param_1 + 4),(void*)(&DAT_10006000/*ROM*/));
-  dispatch_param_based_on_check(*(uint32_t *)((int)param_1 + 4),(char *)0x107e0000);
-  piVar1 = (int *)nv_settings_mgr_get_module(param_1,0x1c);
+  iVar6 = dispatch_param_with_fallback(self->flash_dev,(void*)(&DAT_10006000/*ROM*/));
+  dispatch_param_based_on_check(self->flash_dev,(char *)0x107e0000);
+  piVar1 = (int *)nv_settings_mgr_get_module(self,0x1c);
   if (piVar1 != (int *)0x0) {
-    uVar7 = *(uint32_t *)((int)param_1 + 4);
+    uVar7 = self->flash_dev;
     uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
     uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
     uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
     copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
   }
-  piVar1 = (int *)nv_settings_mgr_get_module(param_1,0x1d);
+  piVar1 = (int *)nv_settings_mgr_get_module(self,0x1d);
   if (piVar1 != (int *)0x0) {
-    uVar7 = *(uint32_t *)((int)param_1 + 4);
+    uVar7 = self->flash_dev;
     uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
     uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
     uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
     copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
   }
-  iVar5 = dispatch_param_with_fallback(*(uint32_t *)((int)param_1 + 4),(char *)0x107e0000);
+  iVar5 = dispatch_param_with_fallback(self->flash_dev,(char *)0x107e0000);
   if (iVar5 < iVar6) {
     iVar5 = iVar6;
   }
@@ -671,7 +668,7 @@ int nv_settings_mgr_save_modules(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_mgr_apply_module_flags(void *param_1,int param_2)
+void nv_settings_mgr_apply_module_flags(NvSettingsMgr *self, int param_2)
 
 {
   int *piVar1;
@@ -683,30 +680,30 @@ void nv_settings_mgr_apply_module_flags(void *param_1,int param_2)
   uStack_c = 5;
   iVar2 = 0;
   do {
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)
                 ((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,*(uint32_t *)(param_2 + iVar2));
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3 + 1);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3 + 1);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)
                 ((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,*(uint32_t *)(param_2 + iVar2 + 4))
       ;
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3 + 2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3 + 2);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)
                 ((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,*(uint32_t *)(param_2 + iVar2 + 8))
       ;
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3 + 3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3 + 3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)
                 ((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,
                  *(uint32_t *)(param_2 + iVar2 + 0xc));
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar3 + 4);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar3 + 4);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[4].fn)
                 ((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,
@@ -723,7 +720,7 @@ void nv_settings_mgr_apply_module_flags(void *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
+uint32_t nv_settings_mgr_collect_module_status(NvSettingsMgr *self, int param_2)
 
 {
   int *piVar1;
@@ -736,7 +733,7 @@ uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
   uStack_c = 5;
   iVar3 = 0;
   do {
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar4);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar4);
     if (piVar1 == (int *)0x0) {
       *(uint32_t *)(param_2 + iVar3) = 0;
     }
@@ -744,7 +741,7 @@ uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
       uVar2 = (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1);
       *(uint32_t *)(param_2 + iVar3) = uVar2;
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar4 + 1);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar4 + 1);
     if (piVar1 == (int *)0x0) {
       *(uint32_t *)(param_2 + iVar3 + 4) = 0;
     }
@@ -752,7 +749,7 @@ uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
       uVar2 = (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1);
       *(uint32_t *)(param_2 + iVar3 + 4) = uVar2;
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar4 + 2);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar4 + 2);
     if (piVar1 == (int *)0x0) {
       *(uint32_t *)(param_2 + iVar3 + 8) = 0;
     }
@@ -760,7 +757,7 @@ uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
       uVar2 = (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1);
       *(uint32_t *)(param_2 + iVar3 + 8) = uVar2;
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar4 + 3);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar4 + 3);
     if (piVar1 == (int *)0x0) {
       *(uint32_t *)(param_2 + iVar3 + 0xc) = 0;
     }
@@ -768,7 +765,7 @@ uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
       uVar2 = (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1);
       *(uint32_t *)(param_2 + iVar3 + 0xc) = uVar2;
     }
-    piVar1 = (int *)nv_settings_mgr_get_module(param_1,iVar4 + 4);
+    piVar1 = (int *)nv_settings_mgr_get_module(self,iVar4 + 4);
     if (piVar1 == (int *)0x0) {
       *(uint32_t *)(param_2 + iVar3 + 0x10) = 0;
     }
@@ -797,7 +794,7 @@ uint32_t nv_settings_mgr_collect_module_status(void *param_1,int param_2)
  *   any mismatch occurs, it calls nv_settings_mgr_reset_block0, re-saves settings, and
  *   returns 0; otherwise returns 1.
  * @end */
-int nv_settings_mgr_verify_flash(int param_1)
+int nv_settings_mgr_verify_flash(NvSettingsMgr *self)
 
 {
   uint32_t uVar1;
@@ -811,10 +808,10 @@ int nv_settings_mgr_verify_flash(int param_1)
   uVar4 = 0;
   iVar3 = 0;
   do {
-    write_field_at_offset_four_104282f8(uVar1,*(uint32_t *)(DAT_105ab898/*ROM*/ + iVar3));
-    nv_settings_mgr_save_block0(param_1);
-    write_field_at_offset_four_104282f8(uVar1,0xa55a5aa5);
-    nv_settings_mgr_load_block0(param_1);
+    write_field_at_offset_four_104282f8(uVar1, *(uint32_t *)(DAT_105ab898/*ROM*/ + iVar3));
+    nv_settings_mgr_save_block0(self);
+    write_field_at_offset_four_104282f8(uVar1, 0xa55a5aa5);
+    nv_settings_mgr_load_block0(self);
     iVar2 = get_field_at_offset_four_104282fe(uVar1);
     if (iVar2 != *(int *)(DAT_105ab898/*ROM*/ + iVar3)) {
       iStack_c = 0;
@@ -824,8 +821,8 @@ int nv_settings_mgr_verify_flash(int param_1)
     iVar3 = iVar3 + 4;
   } while (uVar4 < 4);
   if (iStack_c == 0) {
-    nv_settings_mgr_reset_block0(param_1);
-    nv_settings_mgr_save_block0(param_1);
+    nv_settings_mgr_reset_block0(self);
+    nv_settings_mgr_save_block0(self);
   }
   return iStack_c;
 }
@@ -842,14 +839,14 @@ int nv_settings_mgr_verify_flash(int param_1)
  *   returns 0. No callees are invoked, and the specific role of the object at param_1 is
  *   not determinable from the code alone.
  * @end */
-uint32_t nv_settings_mgr_set_block0(void *param_1,int param_2)
+uint32_t nv_settings_mgr_set_block0(NvSettingsMgr *self, int block)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
-  if ((param_2 != 0) && (*(int *)((int)param_1 + 8) == 0)) {
-    *(int *)((int)param_1 + 8) = param_2;
+  if ((block != 0) && (self->block0 == (int *)0x0)) {
+    self->block0 = (int *)(uintptr_t)block;
     uVar1 = 1;
   }
   return uVar1;
@@ -866,14 +863,14 @@ uint32_t nv_settings_mgr_set_block0(void *param_1,int param_2)
  *   and if param_2 is non-zero, it writes param_2 to that location and returns 1.
  *   Otherwise, it returns 0. No other side effects or callees are present.
  * @end */
-uint32_t nv_settings_mgr_set_block1(void *param_1,int param_2)
+uint32_t nv_settings_mgr_set_block1(NvSettingsMgr *self, int block)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
-  if ((param_2 != 0) && (*(int *)((int)param_1 + 0xc) == 0)) {
-    *(int *)((int)param_1 + 0xc) = param_2;
+  if ((block != 0) && (self->block1 == (int *)0x0)) {
+    self->block1 = (int *)(uintptr_t)block;
     uVar1 = 1;
   }
   return uVar1;
@@ -883,15 +880,15 @@ uint32_t nv_settings_mgr_set_block1(void *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t nv_settings_mgr_set_module(void *param_1,int param_2,int param_3)
+uint32_t nv_settings_mgr_set_module(NvSettingsMgr *self, int idx, int block)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
-  if ((param_2 < 0x1e) && (param_3 != 0)) {
-    if (*(int *)((int)param_1 + param_2 * 4 + 0x10) == 0) {
-      *(int *)((int)param_1 + param_2 * 4 + 0x10) = param_3;
+  if ((idx < 0x1e) && (block != 0)) {
+    if (self->modules[idx] == (int *)0x0) {
+      self->modules[idx] = (int *)(uintptr_t)block;
       uVar1 = 1;
     }
   }
@@ -902,8 +899,8 @@ uint32_t nv_settings_mgr_set_module(void *param_1,int param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-uint32_t nv_settings_mgr_get_block0(void *param_1)
+uint32_t nv_settings_mgr_get_block0(NvSettingsMgr *self)
 
 {
-  return *(uint32_t *)((int)param_1 + 8);
+  return (uint32_t)(uintptr_t)self->block0;
 }

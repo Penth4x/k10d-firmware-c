@@ -30,13 +30,13 @@ uint increment_file_number_if_needed(int param_1,char *param_2)
       return uVar1;
     }
     iVar2 = dcf_settings_proxy_get_instance();
-    iVar2 = dcf_settings_proxy_get_file_num(iVar2);
+    iVar2 = dcf_settings_proxy_get_file_num((DcfSettingsProxy *)(uintptr_t)iVar2);
     if ((uint)*(ushort *)(param_2 + 10) <= (9999U - iVar2 & 0xffff)) {
       return uVar1;
     }
 code_r0x10473a32:
     uVar3 = dcf_settings_proxy_get_instance();
-    dcf_settings_proxy_set_file_num(uVar3,0);
+    dcf_settings_proxy_set_file_num((DcfSettingsProxy *)(uintptr_t)uVar3,0);
   }
   else {
     iVar2 = call_helper_with_field_at_offset_8_10476864(*(int *)(param_1 + 8),(uint32_t)uVar1);   /* stock: mov r8,r5 in the delay slot (0x10473926) */

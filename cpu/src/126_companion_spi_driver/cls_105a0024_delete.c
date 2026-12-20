@@ -17,7 +17,7 @@ void cls_105a0024_delete(cls_105a0024 *param_1,uint param_2)
 {
   if (param_1 != (cls_105a0024 *)0x0) {
     param_1->field_0x0 = (uintptr_t)(&DAT_105a0024/*ROM*/);
-    nv_settings_block_base_delete(&param_1->base_105ab830,0);
+    nv_settings_block_base_delete((NvSettingsBlockBase *)&param_1->base_105ab830, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

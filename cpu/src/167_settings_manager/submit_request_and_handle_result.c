@@ -56,10 +56,10 @@ void submit_request_and_handle_result(int param_1)
         *(uint8_t *)(param_1 + 0x80) = 1;
       }
       iVar1 = dcf_settings_proxy_get_instance();
-      iVar1 = dcf_settings_proxy_get_file_num(iVar1);
+      iVar1 = dcf_settings_proxy_get_file_num((DcfSettingsProxy *)(uintptr_t)iVar1);
       if (0 < iVar1) {
         uVar2 = dcf_settings_proxy_get_instance();
-        dcf_settings_proxy_set_file_num(uVar2,iVar1 - 1U & 0xffff);
+        dcf_settings_proxy_set_file_num((DcfSettingsProxy *)(uintptr_t)uVar2,iVar1 - 1U & 0xffff);
       }
       *(uint32_t *)(param_1 + 0x34) = 0;
     }

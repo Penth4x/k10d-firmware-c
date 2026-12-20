@@ -15,7 +15,7 @@ uint32_t dcf_settings_proxy_get_instance(void)
 {
   if (iRam80048878 == 0) {
     iRam80048878 = 1;
-    dcf_settings_proxy_new((void *)0x80048870/*SDRAM*/);
+    dcf_settings_proxy_new((DcfSettingsProxy *)0x80048870/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010068/*SDRAM*/);
   }
   return 0x80048870/*SDRAM*/;
@@ -32,10 +32,10 @@ uint32_t dcf_settings_proxy_get_instance(void)
  *   to *(param_1 + 4) and returns 1. No other memory accesses or callees are present. The
  *   specific meaning of the field at offset 4 is not determinable from this code alone.
  * @end */
-uint32_t dcf_settings_proxy_init(void *param_1,uint32_t *param_2)
+uint32_t dcf_settings_proxy_init(DcfSettingsProxy *self, uint32_t *store_ptr)
 
 {
-  *(uint32_t *)((int)param_1 + 4) = *param_2;
+  self->store = (void *)(uintptr_t)*store_ptr;
   return 1;
 }
 
@@ -76,9 +76,9 @@ uint32_t dcf_settings_proxy_stop(uint32_t param_1)
  *   as the sole argument to write_two_struct_fields. It performs no other operations and
  *   returns void. The role of the field and the callee is unknown.
  * @end */
-void dcf_settings_proxy_set_file_num(int param_1, uint32_t param_x1)
+void dcf_settings_proxy_set_file_num(DcfSettingsProxy *self, uint32_t file_num)
 {
-  write_two_struct_fields(*(uint32_t *)(param_1 + 4), (uint32_t)param_x1);
+  write_two_struct_fields((uint32_t)(uintptr_t)self->store, file_num);
   return;
 }
 
@@ -94,12 +94,12 @@ void dcf_settings_proxy_set_file_num(int param_1, uint32_t param_x1)
  *   read_field_at_offset_0x14 is returned directly to the caller. No other side effects or
  *   globals are touched.
  * @end */
-uint32_t dcf_settings_proxy_get_file_num(int param_1)
+uint32_t dcf_settings_proxy_get_file_num(DcfSettingsProxy *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_field_at_offset_0x14(*(int *)(param_1 + 4));
+  uVar1 = read_field_at_offset_0x14((int)(uintptr_t)self->store);
   return uVar1;
 }
 
@@ -107,13 +107,13 @@ uint32_t dcf_settings_proxy_get_file_num(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-bool dcf_settings_proxy_is_folder_date_mode(int param_1)
+bool dcf_settings_proxy_is_folder_date_mode(DcfSettingsProxy *self)
 
 {
   int iVar1;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar1 = setting_get(*(int *)(param_1 + 4),0x3d);
+  settings_refresh_working_copy(self->store);
+  iVar1 = setting_get((int)(uintptr_t)self->store, 0x3d);
   return iVar1 == 0;
 }
 
@@ -121,13 +121,13 @@ bool dcf_settings_proxy_is_folder_date_mode(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-bool dcf_settings_proxy_is_file_num_mem_on(int param_1)
+bool dcf_settings_proxy_is_file_num_mem_on(DcfSettingsProxy *self)
 
 {
   int iVar1;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar1 = setting_get(*(int *)(param_1 + 4),0x9c);
+  settings_refresh_working_copy(self->store);
+  iVar1 = setting_get((int)(uintptr_t)self->store, 0x9c);
   return iVar1 == 1;
 }
 
@@ -135,13 +135,13 @@ bool dcf_settings_proxy_is_file_num_mem_on(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-bool dcf_settings_proxy_is_color_srgb(int param_1)
+bool dcf_settings_proxy_is_color_srgb(DcfSettingsProxy *self)
 
 {
   int iVar1;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar1 = setting_get(*(int *)(param_1 + 4),0xa3);
+  settings_refresh_working_copy(self->store);
+  iVar1 = setting_get((int)(uintptr_t)self->store, 0xa3);
   return iVar1 != 2;
 }
 
@@ -159,17 +159,17 @@ bool dcf_settings_proxy_is_color_srgb(int param_1)
  *   call_helper_with_offset_arg_10484d74. The specific camera subsystem is not identifiable
  *   from the available callee names.
  * @end */
-uint32_t dcf_settings_proxy_get_slot_field_a(int param_1,uint32_t param_2)
+uint32_t dcf_settings_proxy_get_slot_field_a(DcfSettingsProxy *self, uint32_t slot)
 
 {
   int iVar1;
   uint32_t uVar2;
   int iVar3;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar3 = *(int *)(param_1 + 4);
-  iVar1 = dcf_settings_proxy_map_slot(param_1,param_2);
-  uVar2 = call_helper_with_offset_arg_10484d74(iVar3,iVar1);
+  settings_refresh_working_copy(self->store);
+  iVar3 = (int)(uintptr_t)self->store;
+  iVar1 = dcf_settings_proxy_map_slot(self, slot);
+  uVar2 = call_helper_with_offset_arg_10484d74(iVar3, iVar1);
   return uVar2;
 }
 
@@ -187,17 +187,17 @@ uint32_t dcf_settings_proxy_get_slot_field_a(int param_1,uint32_t param_2)
  *   call_helper_with_offset_arg_10484d88. The specific camera subsystem is not identifiable
  *   from the available callee names.
  * @end */
-uint32_t dcf_settings_proxy_get_slot_field_b(int param_1,uint32_t param_2)
+uint32_t dcf_settings_proxy_get_slot_field_b(DcfSettingsProxy *self, uint32_t slot)
 
 {
   int iVar1;
   uint32_t uVar2;
   int iVar3;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar3 = *(int *)(param_1 + 4);
-  iVar1 = dcf_settings_proxy_map_slot(param_1,param_2);
-  uVar2 = call_helper_with_offset_arg_10484d88(iVar3,iVar1);
+  settings_refresh_working_copy(self->store);
+  iVar3 = (int)(uintptr_t)self->store;
+  iVar1 = dcf_settings_proxy_map_slot(self, slot);
+  uVar2 = call_helper_with_offset_arg_10484d88(iVar3, iVar1);
   return uVar2;
 }
 
@@ -216,17 +216,17 @@ uint32_t dcf_settings_proxy_get_slot_field_b(int param_1,uint32_t param_2)
  *   value, returning the result. The specific camera subsystem is not identifiable from the
  *   available callee names.
  * @end */
-uint32_t dcf_settings_proxy_get_slot_field_c(int param_1,uint32_t param_2)
+uint32_t dcf_settings_proxy_get_slot_field_c(DcfSettingsProxy *self, uint32_t slot)
 
 {
   int iVar1;
   uint32_t uVar2;
   int iVar3;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar3 = *(int *)(param_1 + 4);
-  iVar1 = dcf_settings_proxy_map_slot(param_1,param_2);
-  uVar2 = call_helper_with_offset_arg_10484d9c(iVar3,iVar1);
+  settings_refresh_working_copy(self->store);
+  iVar3 = (int)(uintptr_t)self->store;
+  iVar1 = dcf_settings_proxy_map_slot(self, slot);
+  uVar2 = call_helper_with_offset_arg_10484d9c(iVar3, iVar1);
   return uVar2;
 }
 
@@ -242,15 +242,15 @@ uint32_t dcf_settings_proxy_get_slot_field_c(int param_1,uint32_t param_2)
  *   dispatch_two_callbacks with the loaded field, param_3, and the fetched value as
  *   arguments. The specific roles of the callees and the object are unknown.
  * @end */
-void dcf_settings_proxy_set_slot_value(int param_1,uint32_t param_2,uint16_t param_3)
+void dcf_settings_proxy_set_slot_value(DcfSettingsProxy *self, uint32_t slot, uint16_t value)
 
 {
   uint32_t uVar1;
   uint32_t uVar2;
   
-  uVar2 = *(uint32_t *)(param_1 + 4);
-  uVar1 = dcf_settings_proxy_map_slot((uint32_t)param_1, (uint32_t)param_2);
-  dispatch_two_callbacks(uVar2,param_3,uVar1);
+  uVar2 = (uint32_t)(uintptr_t)self->store;
+  uVar1 = dcf_settings_proxy_map_slot(self, slot);
+  dispatch_two_callbacks(uVar2, value, uVar1);
   return;
 }
 
@@ -269,15 +269,15 @@ void dcf_settings_proxy_set_slot_value(int param_1,uint32_t param_2,uint16_t par
  *   call_virtual_slot_2_10484db0 are unknown, so the exact camera subsystem context is not
  *   determinable.
  * @end */
-uint32_t dcf_settings_proxy_get_slot_state(int param_1,uint32_t param_2)
+uint32_t dcf_settings_proxy_get_slot_state(DcfSettingsProxy *self, uint32_t slot)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  settings_refresh_working_copy(*(void **)(param_1 + 4));
-  iVar2 = *(int *)(param_1 + 4);
-  uVar1 = call_virtual_slot_2_10484db0(iVar2,(int)dcf_settings_proxy_map_slot(param_1,param_2));
+  settings_refresh_working_copy(self->store);
+  iVar2 = (int)(uintptr_t)self->store;
+  uVar1 = call_virtual_slot_2_10484db0(iVar2, (int)dcf_settings_proxy_map_slot(self, slot));
   return uVar1;
 }
 
@@ -285,10 +285,11 @@ uint32_t dcf_settings_proxy_get_slot_state(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-bool dcf_settings_proxy_map_slot(uint32_t param_1,int param_2)
+bool dcf_settings_proxy_map_slot(DcfSettingsProxy *self, int slot)
 
 {
-  return param_2 == 0;
+  (void)self;
+  return slot == 0;
 }
 
 /* @k10d dcf_settings_proxy_new @ 0x104833e8
@@ -300,16 +301,16 @@ bool dcf_settings_proxy_map_slot(uint32_t param_1,int param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105ab808; returns param_1
  * @end */
-uint32_t * dcf_settings_proxy_new(uint32_t *param_1)
+DcfSettingsProxy *dcf_settings_proxy_new(DcfSettingsProxy *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    *param_1 = 0x105ab808/*ROM*/;
-    param_1[1] = 0;
+  if ((self != (DcfSettingsProxy *)0x0) ||
+     (self = (DcfSettingsProxy *)heap_alloc((void *)sizeof(DcfSettingsProxy)), self != (DcfSettingsProxy *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    self->vtable = 0x105ab808/*ROM*/;
+    self->store = (void *)0x0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d dcf_settings_proxy_delete @ 0x10483422
@@ -321,14 +322,14 @@ uint32_t * dcf_settings_proxy_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105ab808 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_settings_proxy_delete(cls_105ab808 *param_1, uint param_2)
+void dcf_settings_proxy_delete(DcfSettingsProxy *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab808 *)0x0) {
-    param_1->field_0x0 = 0x105ab808/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfSettingsProxy *)0x0) {
+    self->vtable = 0x105ab808/*ROM*/;
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

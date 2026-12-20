@@ -24,7 +24,7 @@ void toggle_flag_and_call_handler_10433f62(int param_1)
   
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,1,1);
   iVar1 = nv_settings_subsystem_get_instance();
-  nv_settings_mgr_save_modules((char *)(*(uint32_t *)(iVar1 + 4)));
+  nv_settings_mgr_save_modules(*(NvSettingsMgr **)(iVar1 + 4));
   dispatch_context_request(*(uint32_t *)(param_1 + 0x28),0,0,1);
   return;
 }

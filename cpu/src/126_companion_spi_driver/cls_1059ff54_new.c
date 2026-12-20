@@ -17,7 +17,7 @@ cls_105ab830 * cls_1059ff54_new(cls_1059ff54 *this)
 {
   if ((this != NULL) ||
      (this = (cls_1059ff54 *)heap_alloc((void *)4), this != NULL)) {
-    nv_settings_block_base_new((cls_105ab830 *)this);
+    nv_settings_block_base_new((NvSettingsBlockBase *)this);
     ((cls_105ab830 *)this)->field_0x0 = (uint32_t)&DAT_1059ff54/*ROM*/;
   }
   return (cls_105ab830 *)this;

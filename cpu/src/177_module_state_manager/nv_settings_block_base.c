@@ -15,12 +15,12 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105ab830; returns param_1
  * @end */
-void nv_settings_block_base_new(cls_105ab830 *this)
+void nv_settings_block_base_new(NvSettingsBlockBase *self)
 
 {
-  if ((this != NULL) ||
-     (this = (cls_105ab830 *)heap_alloc((void *)4), this != NULL)) {
-    this->field_0x0 = (uint32_t)&DAT_105ab830/*ROM*/;
+  if ((self != NULL) ||
+     (self = (NvSettingsBlockBase *)heap_alloc((void *)sizeof(NvSettingsBlockBase)), self != NULL)) {
+    self->vtable = (uint32_t)&DAT_105ab830/*ROM*/;
   }
 }
 
@@ -28,11 +28,11 @@ void nv_settings_block_base_new(cls_105ab830 *this)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * @end */
-void nv_settings_block_base_delete(cls_105ab830 *param_1, uint param_2)
+void nv_settings_block_base_delete(NvSettingsBlockBase *self, uint flags)
 
 {
-  if ((param_1 != (cls_105ab830 *)0x0) && (param_1->field_0x0 = (uint32_t)&DAT_105ab830/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (NvSettingsBlockBase *)0x0) && (self->vtable = (uint32_t)&DAT_105ab830/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

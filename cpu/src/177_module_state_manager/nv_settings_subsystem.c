@@ -24,7 +24,7 @@ uint32_t nv_settings_subsystem_get_instance(void)
 {
     if (_DAT_80048904 == 0) {
         _DAT_80048904 = 1;
-        nv_settings_subsystem_new((cls_105ab8d4 *)0x800488fc);
+        nv_settings_subsystem_new((NvSettingsSubsystem *)0x800488fc);
         prepend_to_singly_linked_list((void *)0x8001007c);
     }
     return 0x800488fc;
@@ -44,50 +44,50 @@ uint32_t nv_settings_subsystem_get_instance(void)
  *   are unnamed, preventing definitive identification of the specific camera subsystem
  *   (e.g., AE, AF, or OSDC) being configured.
  * @end */
-uint32_t nv_settings_subsystem_init(void *param_1)
+uint32_t nv_settings_subsystem_init(NvSettingsSubsystem *self)
 
 {
-  int *piVar1;
+  NvSettingsMgr *mgr;
   uint32_t uVar2 = 0;
   
-  piVar1 = (int *)heap_alloc((void *)0x88);
-  *(int **)((int)param_1 + 4) = piVar1;
-  if (piVar1 != (int *)0x0) {
-    nv_settings_mgr_new(piVar1);
-    uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
+  mgr = (NvSettingsMgr *)heap_alloc((void *)sizeof(NvSettingsMgr));
+  self->mgr = mgr;
+  if (mgr != (NvSettingsMgr *)0x0) {
+    nv_settings_mgr_new(mgr);
+    uVar2 = (((vtbl_entry*)(mgr->vtable))[2].fn)((int)((vtbl_entry*)(mgr->vtable))[2].adj + (int)mgr, 0);
   }
-  nv_settings_mgr_set_block0(*(void **)((int)param_1 + 4),-0x7ffb7784);
-  nv_settings_mgr_set_block1(*(void **)((int)param_1 + 4),-0x7ffb7780);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0,-0x7ffb777c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),1,-0x7ffb7778);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),2,-0x7ffb7774);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),3,-0x7ffb7770);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),4,-0x7ffb776c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),5,-0x7ffb7768);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),6,-0x7ffb7764);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),7,-0x7ffb7760);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),8,-0x7ffb775c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),9,-0x7ffb7758);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),10,-0x7ffb7754);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0xb,-0x7ffb7750);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0xc,-0x7ffb774c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0xd,-0x7ffb7748);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0xe,-0x7ffb7744);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0xf,-0x7ffb7740);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x10,-0x7ffb773c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x11,-0x7ffb7738);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x12,-0x7ffb7734);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x13,-0x7ffb7730);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x14,-0x7ffb772c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x15,-0x7ffb7728);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x16,-0x7ffb7724);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x17,-0x7ffb7720);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x18,-0x7ffb771c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x19,-0x7ffb7718);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x1a,-0x7ffb7714);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x1b,-0x7ffb7710);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x1c,-0x7ffb770c);
-  nv_settings_mgr_set_module(*(void **)((int)param_1 + 4),0x1d,-0x7ffb7708);
+  nv_settings_mgr_set_block0(self->mgr, -0x7ffb7784);
+  nv_settings_mgr_set_block1(self->mgr, -0x7ffb7780);
+  nv_settings_mgr_set_module(self->mgr, 0,-0x7ffb777c);
+  nv_settings_mgr_set_module(self->mgr, 1,-0x7ffb7778);
+  nv_settings_mgr_set_module(self->mgr, 2,-0x7ffb7774);
+  nv_settings_mgr_set_module(self->mgr, 3,-0x7ffb7770);
+  nv_settings_mgr_set_module(self->mgr, 4,-0x7ffb776c);
+  nv_settings_mgr_set_module(self->mgr, 5,-0x7ffb7768);
+  nv_settings_mgr_set_module(self->mgr, 6,-0x7ffb7764);
+  nv_settings_mgr_set_module(self->mgr, 7,-0x7ffb7760);
+  nv_settings_mgr_set_module(self->mgr, 8,-0x7ffb775c);
+  nv_settings_mgr_set_module(self->mgr, 9,-0x7ffb7758);
+  nv_settings_mgr_set_module(self->mgr, 10,-0x7ffb7754);
+  nv_settings_mgr_set_module(self->mgr, 0xb,-0x7ffb7750);
+  nv_settings_mgr_set_module(self->mgr, 0xc,-0x7ffb774c);
+  nv_settings_mgr_set_module(self->mgr, 0xd,-0x7ffb7748);
+  nv_settings_mgr_set_module(self->mgr, 0xe,-0x7ffb7744);
+  nv_settings_mgr_set_module(self->mgr, 0xf,-0x7ffb7740);
+  nv_settings_mgr_set_module(self->mgr, 0x10,-0x7ffb773c);
+  nv_settings_mgr_set_module(self->mgr, 0x11,-0x7ffb7738);
+  nv_settings_mgr_set_module(self->mgr, 0x12,-0x7ffb7734);
+  nv_settings_mgr_set_module(self->mgr, 0x13,-0x7ffb7730);
+  nv_settings_mgr_set_module(self->mgr, 0x14,-0x7ffb772c);
+  nv_settings_mgr_set_module(self->mgr, 0x15,-0x7ffb7728);
+  nv_settings_mgr_set_module(self->mgr, 0x16,-0x7ffb7724);
+  nv_settings_mgr_set_module(self->mgr, 0x17,-0x7ffb7720);
+  nv_settings_mgr_set_module(self->mgr, 0x18,-0x7ffb771c);
+  nv_settings_mgr_set_module(self->mgr, 0x19,-0x7ffb7718);
+  nv_settings_mgr_set_module(self->mgr, 0x1a,-0x7ffb7714);
+  nv_settings_mgr_set_module(self->mgr, 0x1b,-0x7ffb7710);
+  nv_settings_mgr_set_module(self->mgr, 0x1c,-0x7ffb770c);
+  nv_settings_mgr_set_module(self->mgr, 0x1d,-0x7ffb7708);
   return uVar2;
 }
 
@@ -104,19 +104,19 @@ uint32_t nv_settings_subsystem_init(void *param_1)
  *   virtual call is returned; otherwise, 0 is returned. No specific camera subsystem
  *   behavior is evident from the pseudocode alone.
  * @end */
-uint32_t nv_settings_subsystem_start(cls_105ab8d4 *param_1)
+uint32_t nv_settings_subsystem_start(NvSettingsSubsystem *self)
 
 {
   int *piVar1;
   uint32_t uVar2;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->mgr;
   if (piVar1 == (int *)0x0) {
     uVar2 = 0;
   }
   else {
     uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)
-                      ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
+                      ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1), 0);
   }
   return uVar2;
 }
@@ -132,20 +132,20 @@ uint32_t nv_settings_subsystem_start(cls_105ab8d4 *param_1)
  *   (offset 0xc) with argument 3. Finally writes 0 to param_1+4. No other side effects are
  *   visible.
  * @end */
-void nv_settings_subsystem_stop(cls_105ab8d4 *param_1)
+void nv_settings_subsystem_stop(NvSettingsSubsystem *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->mgr;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x4;
+    piVar1 = (int *)self->mgr;
     if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
+      (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1), 3);
     }
   }
-  param_1->field_0x4 = (uintptr_t)((void *)0x0);
+  self->mgr = (NvSettingsMgr *)0x0;
   return;
 }
 
@@ -158,16 +158,16 @@ void nv_settings_subsystem_stop(cls_105ab8d4 *param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105ab8d4; returns param_1
  * @end */
-cls_1059e380 * nv_settings_subsystem_new(cls_105ab8d4 *obj)
+NvSettingsSubsystem *nv_settings_subsystem_new(NvSettingsSubsystem *self)
 
 {
-  if ((obj != (cls_105ab8d4 *)0x0) ||
-     (obj = (cls_105ab8d4 *)heap_alloc((void *)8), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)obj);
-    ((cls_1059e380 *)obj)->field_0x0 = (uint32_t)&DAT_105ab8d4/*ROM*/;
-    ((cls_1059e380 *)obj)->field1_0x4 = (uint32_t)(void *)0x0;
+  if ((self != (NvSettingsSubsystem *)0x0) ||
+     (self = (NvSettingsSubsystem *)heap_alloc((void *)sizeof(NvSettingsSubsystem)), self != (NvSettingsSubsystem *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105ab8d4/*ROM*/;
+    self->mgr = (NvSettingsMgr *)0x0;
   }
-  return (cls_1059e380 *)obj;
+  return self;
 }
 
 /* @k10d nv_settings_subsystem_delete @ 0x10484362
@@ -179,15 +179,15 @@ cls_1059e380 * nv_settings_subsystem_new(cls_105ab8d4 *obj)
  * summary:
  *   VERIFIED: stores vtable 0x105ab8d4 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void nv_settings_subsystem_delete(cls_105ab8d4 *param_1,uint param_2)
+void nv_settings_subsystem_delete(NvSettingsSubsystem *self, uint flags)
 
 {
-  if (param_1 != (cls_105ab8d4 *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105ab8d4/*ROM*/;
-    nv_settings_subsystem_stop(param_1);
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (NvSettingsSubsystem *)0x0) {
+    self->vtable = (uint32_t)&DAT_105ab8d4/*ROM*/;
+    nv_settings_subsystem_stop(self);
+    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

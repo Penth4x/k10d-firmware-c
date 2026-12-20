@@ -435,7 +435,7 @@ void svc_settings_sync_all(ServiceCtrl *self)
 
 {
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
-  nv_settings_mgr_save_modules((char *)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_modules((NvSettingsMgr *)self->settings_store);
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
@@ -446,7 +446,7 @@ void svc_settings_save_block0(ServiceCtrl *self)
 
 {
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
-  nv_settings_mgr_save_block0((int)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_block0((NvSettingsMgr *)self->settings_store);
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
@@ -457,9 +457,9 @@ void svc_settings_sync_and_save_all(ServiceCtrl *self)
 
 {
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 1);
-  nv_settings_mgr_save_modules((char *)(uintptr_t)self->settings_store);
-  nv_settings_mgr_save_block0((int)(uintptr_t)self->settings_store);
-  nv_settings_mgr_save_block1((int)(uintptr_t)self->settings_store);
+  nv_settings_mgr_save_modules((NvSettingsMgr *)self->settings_store);
+  nv_settings_mgr_save_block0((NvSettingsMgr *)self->settings_store);
+  nv_settings_mgr_save_block1((NvSettingsMgr *)self->settings_store);
   svc_ctrl_post_display_event((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self), 0);
 }
 
@@ -484,10 +484,10 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   svc_ctrl_notify_debug_changed(self, 0);
 
   /* Reset/sync settings store */
-  nv_settings_mgr_reset_block0((uint32_t)(uintptr_t)self->settings_store);
+  nv_settings_mgr_reset_block0((NvSettingsMgr *)self->settings_store);
   settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
   write_structured_data_blocks(settings_root->data_blocks);
-  nv_settings_mgr_reset_block1(self->settings_store);
+  nv_settings_mgr_reset_block1((NvSettingsMgr *)self->settings_store);
 
   /* Save all settings blocks */
   svc_settings_sync_and_save_all(self);
@@ -540,7 +540,7 @@ void eeprom_svc_clear_iccd_pint(ServiceCtrl *self)
 bool eeprom_svc_check_body_integrity(ServiceCtrl *self)
 
 {
-  return nv_settings_mgr_verify_flash((uint32_t)self->settings_store) != 0;
+  return nv_settings_mgr_verify_flash((NvSettingsMgr *)self->settings_store) != 0;
 }
 
 /* @k10d eeprom_svc_save_body_csv @ 0x1046da70
