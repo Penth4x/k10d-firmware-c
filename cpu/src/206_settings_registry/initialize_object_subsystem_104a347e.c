@@ -28,8 +28,8 @@ uint32_t initialize_object_subsystem_104a347e(int param_1)
   uint32_t uVar5;
   uint32_t auStack_10[2];
   
-  iVar1 = (uint32_t)(exif_jpeg_packer_new((cls_105b5bd0 *)0x0));
-  iVar2 = exif_jpeg_adobergb_builder_new((cls_105b5b0c *)0x0);
+  iVar1 = (uint32_t)(exif_jpeg_packer_new((ExifJpegPacker *)0x0));
+  iVar2 = (int)(uintptr_t)exif_jpeg_adobergb_builder_new((ExifJpegAdobeRgbBuilder *)0x0);
   uVar3 = (uint32_t)(cls_105b5f18_new((cls_105b5f18 *)0x0));
   auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
   uVar5 = 0;

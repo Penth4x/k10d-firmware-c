@@ -18,14 +18,14 @@
  *   first three 32-bit words of the buffer. The allocated pointer is returned in r4 even
  *   though the function is typed void.
  * @end */
-void exif_jpeg_segment_new(uint32_t *param_1)
+void exif_jpeg_segment_new(ExifJpegSegment *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0xc), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
+  if ((self != (ExifJpegSegment *)0x0) ||
+     (self = (ExifJpegSegment *)heap_alloc((void *)sizeof(ExifJpegSegment)), self != (ExifJpegSegment *)0x0)) {
+    self->file_offset = 0;
+    self->data_ptr = 0;
+    self->byte_len = 0;
   }
   return;
 }
@@ -34,11 +34,11 @@ void exif_jpeg_segment_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_jpeg_segment_delete(int param_1,uint param_2)
+void exif_jpeg_segment_delete(ExifJpegSegment *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ExifJpegSegment *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)(self));
   }
   return;
 }
@@ -52,21 +52,21 @@ void exif_jpeg_segment_delete(int param_1,uint param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x64) when NULL; stores vtable 0x105b5bd0; returns param_1
  * @end */
-cls_105b5bd0 * exif_jpeg_packer_new(cls_105b5bd0 *param_1)
+ExifJpegPacker *exif_jpeg_packer_new(ExifJpegPacker *self)
 
 {
-  if ((param_1 != (cls_105b5bd0 *)0x0) ||
-     (param_1 = (cls_105b5bd0 *)heap_alloc((void *)100), param_1 != (cls_105b5bd0 *)0x0)) {
-    cls_105b6358_new((cls_105b6358 *)param_1);
-    param_1->field_0x1c = 0x105b5bd0/*ROM*/;
-    param_1->field_0x20 = 0;
-    param_1->field_0x24 = 0;
-    cls_105b68e8_new((cls_105b68e8 *)&param_1->field_0x28);
-    param_1->field_0x3c = 0;
-    get_lens_fw_update_status((char *)param_1 + 0x40, 2, 0xc, (vec_ctor_fn)exif_jpeg_segment_new);
-    initialize_lens_update_object(&param_1->field_0x58,0xc);
+  if ((self != (ExifJpegPacker *)0x0) ||
+     (self = (ExifJpegPacker *)heap_alloc((void *)sizeof(ExifJpegPacker)), self != (ExifJpegPacker *)0x0)) {
+    cls_105b6358_new((cls_105b6358 *)self);
+    self->vtable = 0x105b5bd0/*ROM*/;
+    self->capture_builder = (void *)0x0;
+    self->reencode_builder = (void *)0x0;
+    cls_105b68e8_new((cls_105b68e8 *)&self->stream_vtbl);
+    self->app1_len = 0;
+    get_lens_fw_update_status(self->segments, 2, 0xc, (vec_ctor_fn)exif_jpeg_segment_new);
+    initialize_lens_update_object(self->app1_hdr,0xc);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d exif_jpeg_packer_delete @ 0x1049f5fa
@@ -78,16 +78,16 @@ cls_105b5bd0 * exif_jpeg_packer_new(cls_105b5bd0 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5bd0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_jpeg_packer_delete(cls_105b5bd0 *param_1,uint param_2)
+void exif_jpeg_packer_delete(ExifJpegPacker *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5bd0 *)0x0) {
-    param_1->field_0x1c = 0x105b5bd0/*ROM*/;
-    lens_fw_update_teardown(0x40 + (uint32_t)param_1,0x2,0xc,(void *)exif_jpeg_segment_delete,0);
-    cls_105b68e8_delete((cls_105b68e8 *)&param_1->field_0x28,2);
-    cls_105b6358_delete((int)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ExifJpegPacker *)0x0) {
+    self->vtable = 0x105b5bd0/*ROM*/;
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->segments,0x2,0xc,(void *)exif_jpeg_segment_delete,0);
+    cls_105b68e8_delete((cls_105b68e8 *)&self->stream_vtbl,2);
+    cls_105b6358_delete((int)self,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -97,19 +97,19 @@ void exif_jpeg_packer_delete(cls_105b5bd0 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t exif_jpeg_packer_set_buffer(cls_105b5bd0 *param_1,int *param_2)
+uint32_t exif_jpeg_packer_set_buffer(ExifJpegPacker *self, int *param_2)
 
 {
   int iVar1;
   int iVar2;
   
   iVar2 = *param_2;
-  param_1->field_0x14 = iVar2;
+  self->out_buf = iVar2;
   iVar1 = param_2[1];
-  param_1->field_0x18 = iVar1;
-  param_1->field_0x2c = iVar2 + 0xc;
-  param_1->field_0x30 = iVar1 + -0xc;
-  FUN_104a77a0((int)(&param_1->field_0x28), (uint8_t)(1));
+  self->out_cap = iVar1;
+  self->stream_buf = iVar2 + 0xc;
+  self->stream_cap = iVar1 + -0xc;
+  FUN_104a77a0((int)(&self->stream_vtbl), (uint8_t)(1));
   return 1;
 }
 
@@ -120,22 +120,22 @@ uint32_t exif_jpeg_packer_set_buffer(cls_105b5bd0 *param_1,int *param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_jpeg_packer_init_app1_hdr(int param_1)
+uint32_t exif_jpeg_packer_init_app1_hdr(ExifJpegPacker *self)
 
 {
   int iVar1;
   int iVar2;
   
-  *(uint8_t *)(param_1 + 0x58) = 0xff;
-  *(uint8_t *)(param_1 + 0x59) = 0xd8;
-  *(uint8_t *)(param_1 + 0x5a) = 0xff;
-  *(uint8_t *)(param_1 + 0x5b) = 0xe1;
-  *(uint8_t *)(param_1 + 0x5c) = 0;
-  *(uint8_t *)(param_1 + 0x5d) = 0;
+  self->app1_hdr[0] = 0xff;
+  self->app1_hdr[1] = 0xd8;
+  self->app1_hdr[2] = 0xff;
+  self->app1_hdr[3] = 0xe1;
+  self->app1_hdr[4] = 0;
+  self->app1_hdr[5] = 0;
   iVar2 = 6;
   do {
     iVar1 = iVar2 + -1;
-    *(uint8_t *)(iVar1 + param_1 + 0x5e) = *(uint8_t *)(iVar2 + 0x105b5abd/*ROM*/);
+    self->app1_hdr[iVar1 + 6] = *(uint8_t *)(iVar2 + 0x105b5abd/*ROM*/);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return 1;
@@ -158,24 +158,24 @@ uint32_t exif_jpeg_packer_noop(uint32_t param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t exif_jpeg_packer_pack_capture(cls_105b5bd0 *param_1,int *param_2)
+uint32_t exif_jpeg_packer_pack_capture(ExifJpegPacker *self, int *param_2)
 
 {
   int iVar1;
   uint32_t uVar2;
   uint32_t *puVar3;
   
-  param_1->field_0x4 = (uint32_t)(param_2);
+  self->capture_desc = (void *)param_2;
   puVar3 = (uint32_t *)*param_2;
-  param_1->field_0xc = (uint32_t)(puVar3);
-  param_1->field_0x10 = puVar3[4];
-  iVar1 = exif_jpeg_packer_build_capture((uint32_t)param_1);
+  self->photo_info = (void *)puVar3;
+  self->field_10 = puVar3[4];
+  iVar1 = exif_jpeg_packer_build_capture(self);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(param_1->field_0x1c))[8].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x1c))[8].adj);
+    uVar2 = (((vtbl_entry*)(self->vtable))[8].fn)
+                      ((int)&self->field_00 + (int)((vtbl_entry*)(self->vtable))[8].adj);
   }
   return uVar2;
 }
@@ -194,24 +194,24 @@ uint32_t exif_jpeg_packer_pack_capture(cls_105b5bd0 *param_1,int *param_2)
  *   adjustment). The return value is 0 if the helper returned 0, otherwise the result of
  *   the virtual call.
  * @end */
-uint32_t exif_jpeg_packer_pack_reencode(cls_105b5bd0 *param_1,int param_2)
+uint32_t exif_jpeg_packer_pack_reencode(ExifJpegPacker *self, int param_2)
 
 {
   int iVar1;
   uint32_t uVar2;
   uint32_t *puVar3;
   
-  param_1->field_0x8 = param_2;
+  self->reencode_desc = param_2;
   puVar3 = *(uint32_t **)(param_2 + 4);
-  param_1->field_0xc = (uint32_t)(puVar3);
-  param_1->field_0x10 = puVar3[4];
-  iVar1 = exif_jpeg_packer_build_reencode((uint32_t)param_1);
+  self->photo_info = (void *)puVar3;
+  self->field_10 = puVar3[4];
+  iVar1 = exif_jpeg_packer_build_reencode(self);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(param_1->field_0x1c))[8].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x1c))[8].adj);
+    uVar2 = (((vtbl_entry*)(self->vtable))[8].fn)
+                      ((int)&self->field_00 + (int)((vtbl_entry*)(self->vtable))[8].adj);
   }
   return uVar2;
 }
@@ -223,10 +223,10 @@ uint32_t exif_jpeg_packer_pack_reencode(cls_105b5bd0 *param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int exif_jpeg_packer_get_hdr_size(int param_1)
+int exif_jpeg_packer_get_hdr_size(ExifJpegPacker *self)
 
 {
-  return **(int **)(param_1 + 0x20) + 0xc;
+  return *(int *)self->capture_builder + 0xc;
 }
 
 /* @k10d exif_jpeg_packer_get_segment @ 0x1049f752
@@ -236,10 +236,10 @@ int exif_jpeg_packer_get_hdr_size(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int exif_jpeg_packer_get_segment(int param_1,int param_2)
+ExifJpegSegment *exif_jpeg_packer_get_segment(ExifJpegPacker *self, int index)
 
 {
-  return param_1 + 0x40 + param_2 * 0xc;
+  return &self->segments[index];
 }
 
 /* @k10d exif_jpeg_packer_get_seg_count @ 0x1049f762
@@ -270,21 +270,21 @@ uint32_t exif_jpeg_packer_get_seg_count(void)
  *   value from param_1+0x3c. The return value is 0 or the result of
  *   exif_jpeg_packer_write_app1_hdr.
  * @end */
-uint32_t exif_jpeg_packer_build_capture(int param_1)
+uint32_t exif_jpeg_packer_build_capture(ExifJpegPacker *self)
 
 {
   uint32_t uVar1;
   int iVar2;
   
   uVar1 = 0;
-  call_subroutine_with_object_fields((uint32_t)param_1);
-  iVar2 = *(int *)(*(int *)(param_1 + 0x20) + 8);
+  call_subroutine_with_object_fields((uint32_t)(uintptr_t)self);
+  iVar2 = *(int *)((char *)self->capture_builder + 8);
   iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
-                    (*(int *)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 0x28,
-                     *(uint32_t *)(param_1 + 4));
+                    ((int)(uintptr_t)self->capture_builder + (int)((vtbl_entry*)(iVar2))[5].adj,(int)(uintptr_t)&self->stream_vtbl,
+                     (uint32_t)(uintptr_t)self->capture_desc);
   if (iVar2 != 0) {
-    exif_jpeg_packer_copy_capture_segs(param_1);
-    uVar1 = exif_jpeg_packer_write_app1_hdr(param_1,*(uint16_t *)(param_1 + 0x3c));
+    exif_jpeg_packer_copy_capture_segs(self);
+    uVar1 = exif_jpeg_packer_write_app1_hdr(self,self->app1_len);
   }
   return uVar1;
 }
@@ -303,7 +303,7 @@ uint32_t exif_jpeg_packer_build_capture(int param_1)
  *   stores its fields at offsets 0x2c and 0x18 into param_1+0x50 and 0x54, along with
  *   calculated length/offset values in other fields of param_1.
  * @end */
-void exif_jpeg_packer_copy_capture_segs(int param_1)
+void exif_jpeg_packer_copy_capture_segs(ExifJpegPacker *self)
 
 {
   int iVar1;
@@ -314,8 +314,8 @@ void exif_jpeg_packer_copy_capture_segs(int param_1)
   int iVar6;
   int iVar7;
   
-  iVar3 = read_struct_field_by_index_104a2a78(*(void **)(param_1 + 4),1);
-  iVar1 = *(int *)(param_1 + 0x14);
+  iVar3 = read_struct_field_by_index_104a2a78(self->capture_desc,1);
+  iVar1 = (int)self->out_buf;
   iVar6 = *(int *)(iVar3 + 0x30);
   iVar2 = *(int *)(iVar3 + 0x2c);
   iVar3 = *(int *)(iVar3 + 0x18);
@@ -323,8 +323,8 @@ void exif_jpeg_packer_copy_capture_segs(int param_1)
     iVar3 = iVar3 + -1;
     *(uint8_t *)(iVar3 + iVar1 + 0xc + iVar6) = *(uint8_t *)(iVar3 + iVar2);
   }
-  iVar6 = read_struct_field_by_index_104a2a78(*(void **)(param_1 + 4),0);
-  iVar1 = *(int *)(param_1 + 0x14);
+  iVar6 = read_struct_field_by_index_104a2a78(self->capture_desc,0);
+  iVar1 = (int)self->out_buf;
   iVar7 = *(int *)(iVar6 + 0x30);
   iVar2 = *(int *)(iVar6 + 0x2c);
   iVar3 = *(int *)(iVar6 + 0x18);
@@ -333,15 +333,15 @@ void exif_jpeg_packer_copy_capture_segs(int param_1)
     *(uint8_t *)(iVar3 + iVar1 + 0xc + iVar7) = *(uint8_t *)(iVar3 + iVar2);
   }
   uVar4 = *(int *)(iVar6 + 0x30) + 0xc + (*(int *)(iVar6 + 0x18) + 3U & 0xfffffffc);
-  *(uint32_t *)(param_1 + 0x40) = 0;
-  *(uint32_t *)(param_1 + 0x44) = *(uint32_t *)(param_1 + 0x14);
+  self->segments[0].file_offset = 0;
+  self->segments[0].data_ptr = self->out_buf;
   uVar5 = uVar4 & 0xffff;
-  *(uint *)(param_1 + 0x48) = uVar5;
-  iVar3 = read_struct_field_by_index_104a2a78(*(void **)(param_1 + 4),2);
-  *(uint *)(param_1 + 0x4c) = uVar5;
-  *(uint32_t *)(param_1 + 0x50) = *(uint32_t *)(iVar3 + 0x2c);
-  *(uint32_t *)(param_1 + 0x54) = *(uint32_t *)(iVar3 + 0x18);
-  *(short *)(param_1 + 0x3c) = (short)uVar4 + -2;
+  self->segments[0].byte_len = uVar5;
+  iVar3 = read_struct_field_by_index_104a2a78(self->capture_desc,2);
+  self->segments[1].file_offset = uVar5;
+  self->segments[1].data_ptr = *(uint32_t *)(iVar3 + 0x2c);
+  self->segments[1].byte_len = *(uint32_t *)(iVar3 + 0x18);
+  self->app1_len = (uint16_t)(uVar4 - 2);
   return;
 }
 
@@ -358,20 +358,20 @@ void exif_jpeg_packer_copy_capture_segs(int param_1)
  *   exif_jpeg_packer_write_app1_hdr, returning the latter's result; otherwise it returns 0. The
  *   specific subsystem is not identifiable from the pseudocode alone.
  * @end */
-uint32_t exif_jpeg_packer_build_reencode(int param_1)
+uint32_t exif_jpeg_packer_build_reencode(ExifJpegPacker *self)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(*(int *)(param_1 + 0x24) + 8);
+  iVar2 = *(int *)((char *)self->reencode_builder + 8);
   iVar2 = (((vtbl_entry*)(iVar2))[6].fn)
-                    (*(int *)(param_1 + 0x24) + (int)((vtbl_entry*)(iVar2))[6].adj,param_1 + 0x28,
-                     *(uint32_t *)(param_1 + 8));
+                    ((int)(uintptr_t)self->reencode_builder + (int)((vtbl_entry*)(iVar2))[6].adj,(int)(uintptr_t)&self->stream_vtbl,
+                     (uint32_t)self->reencode_desc);
   uVar1 = 0;
   if (iVar2 != 0) {
-    exif_jpeg_packer_copy_reencode_segs(param_1);
-    uVar1 = exif_jpeg_packer_write_app1_hdr(param_1,*(uint16_t *)(param_1 + 0x3c));
+    exif_jpeg_packer_copy_reencode_segs(self);
+    uVar1 = exif_jpeg_packer_write_app1_hdr(self,self->app1_len);
   }
   return uVar1;
 }
@@ -389,7 +389,7 @@ uint32_t exif_jpeg_packer_build_reencode(int param_1)
  *   plus an offset (0x30). It then writes the length, source pointer, and a calculated size
  *   value into fields at param_1+0x40 through 0x54. No callees are invoked.
  * @end */
-void exif_jpeg_packer_copy_reencode_segs(int param_1)
+void exif_jpeg_packer_copy_reencode_segs(ExifJpegPacker *self)
 
 {
   int iVar1;
@@ -400,8 +400,8 @@ void exif_jpeg_packer_copy_reencode_segs(int param_1)
   int iVar6;
   int iVar7;
   
-  iVar6 = *(int *)(*(int *)(param_1 + 8) + 0x10);
-  iVar4 = *(int *)(param_1 + 0x14);
+  iVar6 = *(int *)(self->reencode_desc + 0x10);
+  iVar4 = (int)self->out_buf;
   iVar1 = *(int *)(iVar6 + 0x30);
   iVar5 = *(int *)(iVar6 + 0x2c);
   iVar6 = *(int *)(iVar6 + 0x18);
@@ -409,8 +409,8 @@ void exif_jpeg_packer_copy_reencode_segs(int param_1)
     iVar6 = iVar6 + -1;
     *(uint8_t *)(iVar6 + iVar4 + 0xc + iVar1) = *(uint8_t *)(iVar6 + iVar5);
   }
-  iVar1 = *(int *)(param_1 + 0x14);
-  iVar5 = *(int *)(*(int *)(param_1 + 8) + 0xc);
+  iVar1 = (int)self->out_buf;
+  iVar5 = *(int *)(self->reencode_desc + 0xc);
   iVar7 = *(int *)(iVar5 + 0x30);
   iVar4 = *(int *)(iVar5 + 0x2c);
   iVar6 = *(int *)(iVar5 + 0x18);
@@ -419,15 +419,15 @@ void exif_jpeg_packer_copy_reencode_segs(int param_1)
     *(uint8_t *)(iVar6 + iVar1 + 0xc + iVar7) = *(uint8_t *)(iVar6 + iVar4);
   }
   uVar2 = *(int *)(iVar5 + 0x30) + 0xc + (*(int *)(iVar5 + 0x18) + 3U & 0xfffffffc);
-  *(uint32_t *)(param_1 + 0x40) = 0;
-  *(uint32_t *)(param_1 + 0x44) = *(uint32_t *)(param_1 + 0x14);
+  self->segments[0].file_offset = 0;
+  self->segments[0].data_ptr = self->out_buf;
   uVar3 = uVar2 & 0xffff;
-  *(uint *)(param_1 + 0x48) = uVar3;
-  iVar6 = *(int *)(*(int *)(param_1 + 8) + 0x14);
-  *(uint *)(param_1 + 0x4c) = uVar3;
-  *(uint32_t *)(param_1 + 0x50) = *(uint32_t *)(iVar6 + 0x2c);
-  *(uint32_t *)(param_1 + 0x54) = *(uint32_t *)(iVar6 + 0x18);
-  *(short *)(param_1 + 0x3c) = (short)uVar2 + -2;
+  self->segments[0].byte_len = uVar3;
+  iVar6 = *(int *)(self->reencode_desc + 0x14);
+  self->segments[1].file_offset = uVar3;
+  self->segments[1].data_ptr = *(uint32_t *)(iVar6 + 0x2c);
+  self->segments[1].byte_len = *(uint32_t *)(iVar6 + 0x18);
+  self->app1_len = (uint16_t)(uVar2 - 2);
   return;
 }
 
@@ -435,21 +435,21 @@ void exif_jpeg_packer_copy_reencode_segs(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t exif_jpeg_packer_write_app1_hdr(int param_1,uint param_2)
+uint32_t exif_jpeg_packer_write_app1_hdr(ExifJpegPacker *self, uint app1_len)
 
 {
   int iVar1;
   uint32_t uVar2;
   int iVar3;
   
-  if (param_2 < 0xf7ff) {
-    *(char *)(param_1 + 0x5c) = (char)(param_2 >> 8);
-    *(char *)(param_1 + 0x5d) = (char)param_2;
-    iVar1 = *(int *)(param_1 + 0x14);
+  if (app1_len < 0xf7ff) {
+    self->app1_hdr[4] = (uint8_t)(app1_len >> 8);
+    self->app1_hdr[5] = (uint8_t)app1_len;
+    iVar1 = (int)self->out_buf;
     iVar3 = 0xc;
     do {
       iVar3 = iVar3 + -1;
-      *(uint8_t *)(iVar3 + iVar1) = *(uint8_t *)(iVar3 + param_1 + 0x58);
+      *(uint8_t *)(iVar3 + iVar1) = self->app1_hdr[iVar3];
     } while (iVar3 != 0);
     uVar2 = 1;
   }

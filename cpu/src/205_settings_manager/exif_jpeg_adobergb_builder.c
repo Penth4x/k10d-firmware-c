@@ -15,29 +15,29 @@
  * summary:
  *   VERIFIED: heap_alloc(0x250) when NULL; stores vtable 0x105b5b0c; returns param_1
  * @end */
-int exif_jpeg_adobergb_builder_new(cls_105b5b0c *param_1)
+ExifJpegAdobeRgbBuilder *exif_jpeg_adobergb_builder_new(ExifJpegAdobeRgbBuilder *self)
 
 {
-  if ((param_1 != (cls_105b5b0c *)0x0) ||
-     (param_1 = (cls_105b5b0c *)heap_alloc((void *)0x250), param_1 != (cls_105b5b0c *)0x0)) {
-    cls_105b68b0_new((cls_105b68b0 *)param_1);
-    param_1->field_0x8 = 0x105b5b0c/*ROM*/;
-    cls_105b6a00_new(&param_1->field_0xc,0xe);
-    cls_105b6a00_new(&param_1->field_0x44,0x1f);
-    cls_105b6a00_new(&param_1->field_0x7c,2);
-    cls_105b6a00_new(&param_1->field_0xb4,6);
-    cls_105b6aa0_new((cls_105b6aa0 *)&param_1->field_0xec,0);
-    cls_105b6a00_new(&param_1->field_0xfc,0x48);
-    param_1->field_0x134 = 0;
-    param_1->field_0x138 = 0;
-    param_1->field_0x13c = 0;
-    param_1->field_0x140 = 0;
-    cls_105d6ce0_new((cls_105d6ce0 *)&param_1->field_0x144);
-    cls_105d6c88_new((cls_105d6c88 *)&param_1->field_0x1a8);
-    cls_105b6554_new((cls_105b6554 *)&param_1->field_0x1dc);
-    param_1->field_0x24c = 0;
+  if ((self != (ExifJpegAdobeRgbBuilder *)0x0) ||
+     (self = (ExifJpegAdobeRgbBuilder *)heap_alloc((void *)sizeof(ExifJpegAdobeRgbBuilder)), self != (ExifJpegAdobeRgbBuilder *)0x0)) {
+    cls_105b68b0_new((cls_105b68b0 *)self);
+    self->vtable = 0x105b5b0c/*ROM*/;
+    cls_105b6a00_new(self->ifd0_tbl,0xe);
+    cls_105b6a00_new(self->exif_ifd_tbl,0x1f);
+    cls_105b6a00_new(self->interop_ifd_tbl,2);
+    cls_105b6a00_new(self->ifd1_tbl,6);
+    cls_105b6aa0_new((cls_105b6aa0 *)&self->mn_hdr_base,0);
+    cls_105b6a00_new(self->makernote_tbl,0x48);
+    self->exif_ifd_tag = (void *)0x0;
+    self->interop_ifd_tag = (void *)0x0;
+    self->makernote_tag = (void *)0x0;
+    self->printim_block = (void *)0x0;
+    cls_105d6ce0_new((cls_105d6ce0 *)&self->ifd0_filler_base);
+    cls_105d6c88_new((cls_105d6c88 *)&self->exif_filler_base);
+    cls_105b6554_new((cls_105b6554 *)self->mn_filler);
+    self->max_app1_size = 0;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d exif_jpeg_adobergb_builder_delete @ 0x1049cbec
@@ -49,23 +49,23 @@ int exif_jpeg_adobergb_builder_new(cls_105b5b0c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5b0c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_jpeg_adobergb_builder_delete(cls_105b5b0c *param_1,uint param_2)
+void exif_jpeg_adobergb_builder_delete(ExifJpegAdobeRgbBuilder *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5b0c *)0x0) {
-    param_1->field_0x8 = 0x105b5b0c/*ROM*/;
-    cls_105b6554_delete((cls_105b6554 *)&param_1->field_0x1dc,2);
-    cls_105d6c88_delete((cls_105d6c88 *)&param_1->field_0x1a8,2);
-    cls_105d6ce0_delete((cls_105d6ce0 *)&param_1->field_0x144,2);
-    destroy_cls_105b6a00_members(&param_1->field_0xfc,2);
-    cls_105b6aa0_delete((cls_105b6aa0 *)&param_1->field_0xec,2);
-    destroy_cls_105b6a00_members(&param_1->field_0xb4,2);
-    destroy_cls_105b6a00_members(&param_1->field_0x7c,2);
-    destroy_cls_105b6a00_members(&param_1->field_0x44,2);
-    destroy_cls_105b6a00_members(&param_1->field_0xc,2);
-    cls_105b68b0_delete((int)(param_1),(uint)(0));
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ExifJpegAdobeRgbBuilder *)0x0) {
+    self->vtable = 0x105b5b0c/*ROM*/;
+    cls_105b6554_delete((cls_105b6554 *)self->mn_filler,2);
+    cls_105d6c88_delete((cls_105d6c88 *)&self->exif_filler_base,2);
+    cls_105d6ce0_delete((cls_105d6ce0 *)&self->ifd0_filler_base,2);
+    destroy_cls_105b6a00_members(self->makernote_tbl,2);
+    cls_105b6aa0_delete((cls_105b6aa0 *)&self->mn_hdr_base,2);
+    destroy_cls_105b6a00_members(self->ifd1_tbl,2);
+    destroy_cls_105b6a00_members(self->interop_ifd_tbl,2);
+    destroy_cls_105b6a00_members(self->exif_ifd_tbl,2);
+    destroy_cls_105b6a00_members(self->ifd0_tbl,2);
+    cls_105b68b0_delete((int)(self),(uint)(0));
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -84,21 +84,21 @@ void exif_jpeg_adobergb_builder_delete(cls_105b5b0c *param_1,uint param_2)
  *   adjusted this pointers. Finally calls initialize_object_state_104a387c on a sub-object
  *   at offset 0x77.
  * @end */
-void exif_jpeg_adobergb_builder_init_schema(cls_105b5b0c *param_1)
+void exif_jpeg_adobergb_builder_init_schema(ExifJpegAdobeRgbBuilder *self)
 
 {
-  param_1->field_0x24c = 45000;
-  exif_jpeg_adobergb_builder_build_ifd0((int)(param_1)/* B-3: stock r4 = param_1 */);
-  exif_jpeg_adobergb_builder_build_exif_ifd((int)param_1);
-  exif_jpeg_adobergb_builder_build_interop_ifd((int)param_1);
-  exif_jpeg_adobergb_builder_build_ifd1((int)param_1);
-  exif_jpeg_adobergb_builder_build_makernote_ifd((int)param_1);
-  exif_jpeg_adobergb_builder_layout_offsets(param_1);
-  (((vtbl_entry*)(param_1->field_0x148))[2].fn)
-            ((int)&param_1->field_0x144 + (int)((vtbl_entry*)(param_1->field_0x148))[2].adj,0);
-  (((vtbl_entry*)(param_1->field_0x1ac))[2].fn)
-            ((int)&param_1->field_0x1a8 + (int)((vtbl_entry*)(param_1->field_0x1ac))[2].adj,0);
-  initialize_object_state_104a387c((cls_105b6554 *)&param_1->field_0x1dc);
+  self->max_app1_size = 45000;
+  exif_jpeg_adobergb_builder_build_ifd0(self);
+  exif_jpeg_adobergb_builder_build_exif_ifd(self);
+  exif_jpeg_adobergb_builder_build_interop_ifd(self);
+  exif_jpeg_adobergb_builder_build_ifd1(self);
+  exif_jpeg_adobergb_builder_build_makernote_ifd(self);
+  exif_jpeg_adobergb_builder_layout_offsets(self);
+  (((vtbl_entry*)(self->ifd0_filler_vtbl))[2].fn)
+            ((int)&self->ifd0_filler_base + (int)((vtbl_entry*)(self->ifd0_filler_vtbl))[2].adj,0);
+  (((vtbl_entry*)(self->exif_filler_vtbl))[2].fn)
+            ((int)&self->exif_filler_base + (int)((vtbl_entry*)(self->exif_filler_vtbl))[2].adj,0);
+  initialize_object_state_104a387c((cls_105b6554 *)self->mn_filler);
   return;
 }
 
@@ -129,14 +129,14 @@ uint32_t exif_jpeg_adobergb_builder_is_ready(void)
  *   determined. The pattern suggests initializing or processing five distinct members of a
  *   larger data structure.
  * @end */
-void exif_jpeg_adobergb_builder_reset_ifds(cls_105b5b0c *param_1)
+void exif_jpeg_adobergb_builder_reset_ifds(ExifJpegAdobeRgbBuilder *self)
 
 {
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0xc);
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0x44);
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0x7c);
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0xb4);
-  iterate_and_invoke_virtual_method(param_1->field_0xf0);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->ifd0_tbl);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->exif_ifd_tbl);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->interop_ifd_tbl);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->ifd1_tbl);
+  iterate_and_invoke_virtual_method(self->mn_ifd_ptr);
   return;
 }
 
@@ -154,7 +154,7 @@ void exif_jpeg_adobergb_builder_reset_ifds(cls_105b5b0c *param_1)
  *   various fields. If all checks succeed, it calls the virtual method slot 2
  *   (check_flag_then_delegate) on the object.
  * @end */
-void exif_jpeg_adobergb_builder_emit_exif(cls_105b5b0c *param_1,int *param_2,void *param_3)
+void exif_jpeg_adobergb_builder_emit_exif(ExifJpegAdobeRgbBuilder *self, int *param_2, void *param_3)
 
 {
   int iVar1;
@@ -162,18 +162,18 @@ void exif_jpeg_adobergb_builder_emit_exif(cls_105b5b0c *param_1,int *param_2,voi
   uint32_t *puVar3;
   uint32_t *puVar4;
   
-  exif_jpeg_adobergb_builder_set_image_offsets(param_1,param_3);
-  puVar4 = &param_1->field_0x144;
+  exif_jpeg_adobergb_builder_set_image_offsets(self,param_3);
+  puVar4 = &self->ifd0_filler_base;
   set_object_field_and_invoke_virtual_104a29b0(puVar4,param_3);
-  puVar3 = &param_1->field_0x1a8;
+  puVar3 = &self->exif_filler_base;
   set_object_field_and_invoke_virtual_104a29b0(puVar3,param_3);
-  set_object_field_and_invoke_virtual_104a29b0(&param_1->field_0x1dc,param_3);
-  iVar1 = write_two_byte_status_to_object((int)param_1,param_2);
-  if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0xc,param_2,(int)puVar4), bVar2))
-      && (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0x44,param_2,(int)puVar3), bVar2)) &&
-     ((bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0x7c,param_2,(int)puVar3), bVar2 &&
-      (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0xb4,param_2,(int)puVar4), bVar2)))) {
-    check_flag_then_delegate((cls_105b6aa0 *)&param_1->field_0xec,param_2,&param_1->field_0x1dc);
+  set_object_field_and_invoke_virtual_104a29b0(self->mn_filler,param_3);
+  iVar1 = write_two_byte_status_to_object((int)self,param_2);
+  if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)self->ifd0_tbl,param_2,(int)puVar4), bVar2))
+      && (bVar2 = dispatch_event_to_subscribers((int)self->exif_ifd_tbl,param_2,(int)puVar3), bVar2)) &&
+     ((bVar2 = dispatch_event_to_subscribers((int)self->interop_ifd_tbl,param_2,(int)puVar3), bVar2 &&
+      (bVar2 = dispatch_event_to_subscribers((int)self->ifd1_tbl,param_2,(int)puVar4), bVar2)))) {
+    check_flag_then_delegate((cls_105b6aa0 *)&self->mn_hdr_base,param_2,self->mn_filler);
   }
   return;
 }
@@ -182,7 +182,7 @@ void exif_jpeg_adobergb_builder_emit_exif(cls_105b5b0c *param_1,int *param_2,voi
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_jpeg_adobergb_builder_build_ifd0(int param_1)
+void exif_jpeg_adobergb_builder_build_ifd0(ExifJpegAdobeRgbBuilder *self)
 
 {
   short sVar1;
@@ -204,11 +204,11 @@ void exif_jpeg_adobergb_builder_build_ifd0(int param_1)
   frame_.auStack_14[0] = 0;
   frame_.auStack_14[1] = 0;
   frame_.auStack_14[2] = 0;
-  iVar6 = param_1 + 0xc;
+  iVar6 = (int)(uintptr_t)self->ifd0_tbl;
   iVar5 = 8;
   do {
     iVar7 = iVar5 + -4;
-    *(uint32_t *)(iVar7 + param_1 + 0x2c) = *(uint32_t *)((int)frame_.auStack_14 + iVar5);
+    *(uint32_t *)(iVar7 + (int)(uintptr_t)&self->ifd0_tbl[8]) = *(uint32_t *)((int)frame_.auStack_14 + iVar5);
     iVar5 = iVar7;
   } while (iVar7 != 0);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x10f);
@@ -236,21 +236,21 @@ void exif_jpeg_adobergb_builder_build_ifd0(int param_1)
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x213);
   forward_two_params_to_helper_104a874a(iVar6,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x8769);
-  *(uint32_t *)(param_1 + 0x134) = uVar4;
+  self->exif_ifd_tag = (void *)(uintptr_t)(uVar4);
   forward_two_params_to_helper_104a874a(iVar6,uVar4);
   get_or_init_sram_block_104a184c();
   iVar5 = check_file_exists();
   if (iVar5 != 0) {
     iVar5 = *piVar3;
-    iVar7 = **(int **)(param_1 + 0x140);
+    iVar7 = *(int *)self->printim_block;
     sVar1 = *(short *)(iVar5 + 0x18);
     uVar4 = (((vtbl_entry*)(iVar7))[2].fn)
-                      ((int)*(int **)(param_1 + 0x140) + (int)((vtbl_entry*)(iVar7))[2].adj);
+                      ((int)(uintptr_t)self->printim_block + (int)((vtbl_entry*)(iVar7))[2].adj);
     pcVar2 = *(code **)(iVar5 + 0x1c);
     *puVar8 = frame_.auStack_14[0];
     uVar4 = (*pcVar2)((int)sVar1 + (int)piVar3,0xc4a5,7,uVar4,*puVar8);
     forward_two_params_to_helper_104a874a(iVar6,uVar4);
-    *(uint32_t *)(param_1 + 0x1a4) = *(uint32_t *)(param_1 + 0x140);
+    self->ifd0_printim_slot = self->printim_block;
   }
   return;
 }
@@ -259,7 +259,7 @@ void exif_jpeg_adobergb_builder_build_ifd0(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_jpeg_adobergb_builder_build_exif_ifd(int param_1)
+void exif_jpeg_adobergb_builder_build_exif_ifd(ExifJpegAdobeRgbBuilder *self)
 
 {
   short sVar1;
@@ -282,11 +282,11 @@ void exif_jpeg_adobergb_builder_build_exif_ifd(int param_1)
   frame_.auStack_14[1] = 1;
   frame_.auStack_14[0] = 0;
   frame_.auStack_14[2] = 0;
-  iVar5 = param_1 + 0x44;
+  iVar5 = (int)(uintptr_t)self->exif_ifd_tbl;
   iVar7 = 8;
   do {
     iVar6 = iVar7 + -4;
-    *(uint32_t *)(iVar6 + param_1 + 100) = *(uint32_t *)((int)frame_.auStack_14 + iVar7);
+    *(uint32_t *)((char *)&self->exif_ifd_tbl[8] + iVar6) = *(uint32_t *)((int)frame_.auStack_14 + iVar7);
     iVar7 = iVar6;
   } while (iVar6 != 0);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x829a);
@@ -313,12 +313,12 @@ void exif_jpeg_adobergb_builder_build_exif_ifd(int param_1)
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0x920a);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
-  uVar4 = *(uint32_t *)(param_1 + 0x24c);
+  uVar4 = *(uint32_t *)((int)(uintptr_t)&self->max_app1_size);
   sVar1 = *(short *)(*piVar3 + 0x18);
   pcVar2 = *(code **)(*piVar3 + 0x1c);
   *puVar8 = frame_.auStack_14[0];
   uVar4 = (*pcVar2)((int)sVar1 + (int)piVar3,0x927c,7,uVar4,*puVar8);
-  *(uint32_t *)(param_1 + 0x13c) = uVar4;
+  self->makernote_tag = (void *)(uintptr_t)(uVar4);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa000);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
@@ -329,7 +329,7 @@ void exif_jpeg_adobergb_builder_build_exif_ifd(int param_1)
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa003);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa005);
-  *(uint32_t *)(param_1 + 0x138) = uVar4;
+  self->interop_ifd_tag = (void *)(uintptr_t)(uVar4);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
   uVar4 = (((vtbl_entry*)(*piVar3))[4].fn)((int)((vtbl_entry*)(*piVar3))[4].adj + (int)piVar3,0xa217);
   forward_two_params_to_helper_104a874a(iVar5,uVar4);
@@ -364,7 +364,7 @@ void exif_jpeg_adobergb_builder_build_exif_ifd(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void exif_jpeg_adobergb_builder_build_interop_ifd(int param_1)
+void exif_jpeg_adobergb_builder_build_interop_ifd(ExifJpegAdobeRgbBuilder *self)
 
 {
   /* stock stores this pair at fp-8, fp-4 and copies it to the field pair below */
@@ -378,13 +378,13 @@ void exif_jpeg_adobergb_builder_build_interop_ifd(int param_1)
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
-    *(uint32_t *)(iVar3 + param_1 + 0x9c) = *(uint32_t *)((uint8_t *)pair_ + (iVar4 - 4));
+    *(uint32_t *)(iVar3 + (int)(uintptr_t)&self->interop_ifd_tbl[8]) = *(uint32_t *)((uint8_t *)pair_ + (iVar4 - 4));
     iVar4 = iVar3;
   } while (iVar3 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,1);
-  forward_two_params_to_helper_104a874a(param_1 + 0x7c,uVar2);
+  forward_two_params_to_helper_104a874a((int)(uintptr_t)self->interop_ifd_tbl,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,2);
-  forward_two_params_to_helper_104a874a(param_1 + 0x7c,uVar2);
+  forward_two_params_to_helper_104a874a((int)(uintptr_t)self->interop_ifd_tbl,uVar2);
   return;
 }
 
@@ -403,7 +403,7 @@ void exif_jpeg_adobergb_builder_build_interop_ifd(int param_1)
  *   forward_two_params_to_helper_104a874a. The specific camera subsystem is not
  *   identifiable from the available context.
  * @end */
-void exif_jpeg_adobergb_builder_build_ifd1(int param_1)
+void exif_jpeg_adobergb_builder_build_ifd1(ExifJpegAdobeRgbBuilder *self)
 
 {
   /* stock stores this pair at fp-8, fp-4 and copies it to the field pair below */
@@ -415,11 +415,11 @@ void exif_jpeg_adobergb_builder_build_ifd1(int param_1)
   int iVar5;
   
   piVar1 = (int *)get_or_create_singleton_object_10516ff2();
-  iVar3 = param_1 + 0xb4;
+  iVar3 = (int)(uintptr_t)self->ifd1_tbl;
   iVar5 = 8;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(iVar4 + param_1 + 0xd4) = *(uint32_t *)((uint8_t *)pair_ + (iVar5 - 4));
+    *(uint32_t *)(iVar4 + (int)(uintptr_t)&self->ifd1_tbl[8]) = *(uint32_t *)((uint8_t *)pair_ + (iVar5 - 4));
     iVar5 = iVar4;
   } while (iVar4 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x103);
@@ -452,7 +452,7 @@ void exif_jpeg_adobergb_builder_build_ifd1(int param_1)
  *   appears to be a serialization or state-snapshot operation for a complex object
  *   structure.
  * @end */
-void exif_jpeg_adobergb_builder_build_makernote_ifd(int param_1)
+void exif_jpeg_adobergb_builder_build_makernote_ifd(ExifJpegAdobeRgbBuilder *self)
 
 {
   /* stock stores this pair at fp-8, fp-4 and copies it to the field pair below */
@@ -464,11 +464,11 @@ void exif_jpeg_adobergb_builder_build_makernote_ifd(int param_1)
   int iVar5;
   
   piVar1 = (int *)get_or_create_singleton_object_104a93d0();
-  iVar4 = param_1 + 0xfc;
+  iVar4 = (int)(uintptr_t)self->makernote_tbl;
   iVar3 = 8;
   do {
     iVar5 = iVar3 + -4;
-    *(uint32_t *)(iVar5 + param_1 + 0x11c) = *(uint32_t *)((uint8_t *)pair_ + (iVar3 - 4));
+    *(uint32_t *)(iVar5 + (int)(uintptr_t)&self->makernote_tbl[8]) = *(uint32_t *)((uint8_t *)pair_ + (iVar3 - 4));
     iVar3 = iVar5;
   } while (iVar5 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0);
@@ -585,7 +585,7 @@ void exif_jpeg_adobergb_builder_build_makernote_ifd(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x209);
   forward_two_params_to_helper_104a874a(iVar4,uVar2);
-  iVar3 = param_1 + 0xfc;
+  iVar3 = (int)(uintptr_t)self->makernote_tbl;
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x20a);
   forward_two_params_to_helper_104a874a(iVar3,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x20b);
@@ -616,7 +616,7 @@ void exif_jpeg_adobergb_builder_build_makernote_ifd(int param_1)
   forward_two_params_to_helper_104a874a(iVar3,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x3ff);
   forward_two_params_to_helper_104a874a(iVar3,uVar2);
-  *(int *)(param_1 + 0xf0) = iVar3;
+  self->mn_ifd_ptr = (uint32_t)iVar3;
   return;
 }
 
@@ -634,10 +634,9 @@ void exif_jpeg_adobergb_builder_build_makernote_ifd(int param_1)
  *   also calls store_pointer_in_array_and_notify twice with these offsets and updates the
  *   total size in param_1[0] by summing the four sizes plus 8.
  * @end */
-void exif_jpeg_adobergb_builder_layout_offsets(cls_105b5b0c *_self_p1)
+void exif_jpeg_adobergb_builder_layout_offsets(ExifJpegAdobeRgbBuilder *self)
 
 {
-  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int *piVar2;
   int iVar3;
@@ -647,33 +646,33 @@ void exif_jpeg_adobergb_builder_layout_offsets(cls_105b5b0c *_self_p1)
   int *piVar7;
   int *piVar8;
   
-  iVar6 = param_1[1];
-  piVar5 = param_1 + 3;
-  param_1[0xd] = iVar6;
+  iVar6 = (int)self->tiff_hdr_size;
+  piVar5 = (int *)self->ifd0_tbl;
+  self->ifd0_tbl[10] = iVar6;
   layout_list_items_sequentially((int)piVar5);
   iVar1 = sum_two_values_plus_six(piVar5);
   iVar6 = iVar6 + iVar1;
-  piVar2 = param_1 + 0x11;
-  param_1[0x1b] = iVar6;
+  piVar2 = (int *)self->exif_ifd_tbl;
+  self->exif_ifd_tbl[10] = iVar6;
   layout_list_items_sequentially((int)piVar2);
   iVar1 = sum_two_values_plus_six(piVar2);
   iVar1 = iVar1 + iVar6;
-  piVar7 = param_1 + 0x1f;
-  param_1[0x29] = iVar1;
+  piVar7 = (int *)self->interop_ifd_tbl;
+  self->interop_ifd_tbl[10] = iVar1;
   layout_list_items_sequentially((int)piVar7);
   iVar3 = sum_two_values_plus_six(piVar7);
-  piVar8 = param_1 + 0x2d;
-  param_1[0x37] = iVar3 + iVar1;
+  piVar8 = (int *)self->ifd1_tbl;
+  self->ifd1_tbl[10] = iVar3 + iVar1;
   layout_list_items_sequentially((int)piVar8);
-  store_pointer_in_array_and_notify((void *)param_1[0x4d],piVar2,iVar6,0);
-  store_pointer_in_array_and_notify((void *)param_1[0x4e],piVar7,iVar1,0);
-  param_1[0xe] = (int)piVar8;
-  update_object_field_and_notify_104a91aa((cls_105b6aa0 *)(param_1 + 0x3b),*(int *)(param_1[0x4f] + 8));
+  store_pointer_in_array_and_notify(self->exif_ifd_tag,piVar2,iVar6,0);
+  store_pointer_in_array_and_notify(self->interop_ifd_tag,piVar7,iVar1,0);
+  self->ifd0_tbl[11] = (int)piVar8;
+  update_object_field_and_notify_104a91aa((cls_105b6aa0 *)&self->mn_hdr_base,*(int *)((char *)self->makernote_tag + 8));
   iVar1 = sum_two_values_plus_six(piVar5);
   iVar3 = sum_two_values_plus_six(piVar2);
   iVar6 = sum_two_values_plus_six(piVar7);
   iVar4 = sum_two_values_plus_six(piVar8);
-  *param_1 = iVar1 + 8 + iVar3 + iVar6 + iVar4;
+  self->total_size = iVar1 + 8 + iVar3 + iVar6 + iVar4;
   return;
 }
 
@@ -689,19 +688,18 @@ void exif_jpeg_adobergb_builder_layout_offsets(cls_105b5b0c *_self_p1)
  *   param_1+0x3b at offset 0x30. For the second buffer, it stores the first word of param_1
  *   at offset 0x30.
  * @end */
-void exif_jpeg_adobergb_builder_set_image_offsets(cls_105b5b0c *_self_p1,void *param_2)
+void exif_jpeg_adobergb_builder_set_image_offsets(ExifJpegAdobeRgbBuilder *self, void *param_2)
 
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   int iVar3;
   
   iVar1 = read_struct_field_by_index_104a2a78(param_2,1);
-  iVar3 = *(int *)(param_1[0x4f] + 8);
-  iVar2 = sum_two_helper_results((cls_105b6aa0 *)(param_1 + 0x3b));
+  iVar3 = *(int *)((char *)self->makernote_tag + 8);
+  iVar2 = sum_two_helper_results((cls_105b6aa0 *)&self->mn_hdr_base);
   *(int *)(iVar1 + 0x30) = iVar3 + iVar2;
   iVar1 = read_struct_field_by_index_104a2a78(param_2,0);
-  *(uint32_t *)(iVar1 + 0x30) = *param_1;
+  *(uint32_t *)(iVar1 + 0x30) = self->total_size;
   return;
 }
