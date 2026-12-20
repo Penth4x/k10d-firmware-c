@@ -5295,43 +5295,43 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aacd8_delete
+	.DATA.L	_dcf_req_handler_delete
 	.SECTION	VT_105aadb0, CONST, LOCATE=0x105aadb0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aadb0_delete
+	.DATA.L	_dcf_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_class_members
+	.DATA.L	_dcf_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_subsystem_objects
+	.DATA.L	_dcf_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_and_reset_vtable_refs
+	.DATA.L	_dcf_subsystem_stop
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_four_objects_1047db7e
+	.DATA.L	_dcf_subsystem_reset_all
 	.SECTION	VT_105aadf4, CONST, LOCATE=0x105aadf4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aadf4_delete
+	.DATA.L	_dcf_file_info_delete
 	.DATA.L	0x00000000
-	.DATA.L	_reset_object_state_fields_1047dd22
+	.DATA.L	_dcf_file_info_reset
 	.SECTION	VT_105aae0c, CONST, LOCATE=0x105aae0c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aae0c_delete
+	.DATA.L	_dcf_ext_registry_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1047ddac
+	.DATA.L	_dcf_ext_registry_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1047ddb0
+	.DATA.L	_dcf_ext_registry_start
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_and_call_on_list
+	.DATA.L	_dcf_ext_registry_stop
 	.SECTION	VT_105aae34, CONST, LOCATE=0x105aae34
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aae34_delete
+	.DATA.L	_dcf_file_info_base_delete
 	.SECTION	VT_105aae4c, CONST, LOCATE=0x105aae4c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

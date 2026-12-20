@@ -350,9 +350,9 @@
 	.SECTION	DP_1001dcd8, CONST, LOCATE=0x1001dcd8
 	.DATA.L	_cls_105aabd0_delete
 	.SECTION	DP_1001dcec, CONST, LOCATE=0x1001dcec
-	.DATA.L	_cls_105aadb0_delete
+	.DATA.L	_dcf_subsystem_delete
 	.SECTION	DP_1001dd00, CONST, LOCATE=0x1001dd00
-	.DATA.L	_cls_105aae0c_delete
+	.DATA.L	_dcf_ext_registry_delete
 	.SECTION	DP_1001dd20, CONST, LOCATE=0x1001dd20
 	.DATA.L	_fat_codec_delete
 	.SECTION	DP_1001dd40, CONST, LOCATE=0x1001dd40

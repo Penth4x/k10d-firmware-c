@@ -17,11 +17,11 @@ uint32_t * cls_105aac00_new(cls_105aac00 *_self_p1)
   uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x18), param_1 != (uint32_t *)0x0)) {
-    cls_105aacd8_new(param_1);
+    dcf_req_handler_new(param_1);
     *param_1 = 0x105aac00/*ROM*/;
     param_1[1] = 0;
     param_1[3] = 0;
-    cls_105aacd8_new(param_1 + 4);
+    dcf_req_handler_new(param_1 + 4);
     param_1[5] = 0;
     param_1[2] = 0;
   }

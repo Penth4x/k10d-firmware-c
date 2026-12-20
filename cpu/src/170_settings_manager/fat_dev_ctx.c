@@ -20,7 +20,7 @@ FatDevCtx *fat_dev_ctx_new(FatDevCtx *self)
 {
   if ((self != NULL) ||
      (self = (FatDevCtx *)heap_alloc((void *)sizeof(FatDevCtx)), self != NULL)) {
-    cls_105aae34_new((cls_105aae34 *)self);
+    dcf_file_info_base_new((cls_105aae34 *)self);
     self->vtable = 0x105aae7c/*ROM*/;
   }
   return self;
@@ -40,7 +40,7 @@ void fat_dev_ctx_delete(FatDevCtx *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = 0x105aae7c/*ROM*/;
-    cls_105aae34_delete((cls_105aae7c *)self,0);
+    dcf_file_info_base_delete((cls_105aae7c *)self,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

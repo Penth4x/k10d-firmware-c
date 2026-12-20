@@ -52,8 +52,8 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       format_integer_as_four_digits_10477702(*(void **)(param_1 + 0x14),param_2);
       copy_string_to_offset_10477b94(*(void **)(param_1 + 0x14));
       uVar5 = *(uint32_t *)(param_1 + 0x14);
-      uVar4 = get_or_create_sram_object_1047dd7a();
-      uVar4 = (uint32_t)(find_entry_in_pointer_list(uVar4,param_3));
+      uVar4 = dcf_ext_registry_get_instance();
+      uVar4 = (uint32_t)(dcf_ext_registry_find_by_type(uVar4,param_3));
       FUN_104778ee((int)(uVar5), (int)(uVar4), (int)(3));
       _cfg_40.auStack_40[0] = 0;
       _cfg_40.auStack_40[1] = 0;

@@ -68,14 +68,14 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
         uStack_a = 0;
         iVar4 = call_two_step_helper(param_1,&_cfg_48.cStack_30,&uStack_a);
         if (iVar4 == 1) {
-          pvVar2 = (void *)get_or_create_sram_object_1047dd7a();
+          pvVar2 = (void *)dcf_ext_registry_get_instance();
           iVar4 = 0;
           cVar1 = _cfg_48.cStack_30.field_0x0;
           while (cVar1 != '.') {
             cVar1 = ((uint8_t *)&_cfg_48.cStack_30 + 1)[iVar4];
             iVar4 = iVar4 + 1;
           }
-          iVar4 = search_linked_list_for_match(pvVar2,((uint8_t *)&_cfg_48.cStack_30 + 1) + iVar4);
+          iVar4 = dcf_ext_registry_find_by_ext(pvVar2,((uint8_t *)&_cfg_48.cStack_30 + 1) + iVar4);
           if (iVar4 == 0) {
             uVar3 = allocate_queue_slot((int)param_1);
             if (uVar3 == 0xffffffff) {

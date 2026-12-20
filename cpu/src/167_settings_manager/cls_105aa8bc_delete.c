@@ -28,7 +28,7 @@ void cls_105aa8bc_delete(cls_105aa8bc *param_1, uint param_2)
     cls_105a2af8_delete(((char *)param_1 + 0x24),2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     cls_105a2b50_delete((cls_105a2b50 *)(void *)((char *)param_1 + 0x4),0);
-    cls_105aacd8_delete(&param_1->base_105aacd8,0);
+    dcf_req_handler_delete(&param_1->base_105aacd8,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

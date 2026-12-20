@@ -5,7 +5,7 @@
  *   Retrieves three object pointers and invokes virtual slot 3 on each with argument 0.
  * summary:
  *   The function calls three unnamed getters (get_or_create_sram_object_104816ee,
- *   get_or_create_sram_object_104a79b2, get_or_create_singleton_object_1047d890) to obtain
+ *   get_or_create_sram_object_104a79b2, dcf_subsystem_get_instance) to obtain
  *   object pointers. For each pointer, it performs a virtual call to slot 3 (offset 0x1c in
  *   the vtable) with the object as 'this' and 0 as the first argument. The specific
  *   subsystem is not identifiable from the provided callees or code structure.
@@ -23,7 +23,7 @@ void reset_three_objects_via_virtual(void)
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)get_or_create_sram_object_104a79b2();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_create_singleton_object_1047d890();
+  piVar1 = (int *)dcf_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   return;
 }

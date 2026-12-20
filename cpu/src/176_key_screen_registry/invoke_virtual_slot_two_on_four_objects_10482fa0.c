@@ -33,15 +33,15 @@ uint32_t invoke_virtual_slot_two_on_four_objects_10482fa0(cls_105ab7d8 *param_1)
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)get_or_create_sram_object_104a79b2();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_singleton_object_1047d890();
+  piVar2 = (int *)dcf_subsystem_get_instance();
   uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   iVar1 = get_or_create_sram_object_104816ee();
   param_1->field_0xc = (uint32_t)(*(void **)(iVar1 + 0xc));
   iVar1 = get_or_create_sram_object_104a79b2();
   param_1->field_0x8 = (uint32_t)(*(void **)(iVar1 + 4));
-  iVar1 = get_or_create_singleton_object_1047d890();
+  iVar1 = dcf_subsystem_get_instance();
   param_1->field_0x4 = (uint32_t)(*(void **)(iVar1 + 4));
-  iVar1 = get_or_create_singleton_object_1047d890();
+  iVar1 = dcf_subsystem_get_instance();
   param_1->field_0x10 = (uint32_t)(*(void **)(iVar1 + 8));
   return uVar3;
 }

@@ -7,7 +7,7 @@
  * summary:
  *   The function writes several fields from param_2 (offsets 0xe4, 0x4a8, 0x500, 0x504)
  *   into param_1 (offsets 0x1b4, 0x1b8, 0x1c0, 0x1c2). It calls
- *   reset_object_state_fields_1047dd22 (virtual slot 2) on param_1+0x94 if param_3 is zero.
+ *   dcf_file_info_reset (virtual slot 2) on param_1+0x94 if param_3 is zero.
  *   It performs a virtual call on an object pointer at param_1+0x2fc, passing param_1+4 and
  *   param_1+0x94 as arguments. Finally, it checks a bit in a sub-structure at param_1+0x24
  *   (indexed by param_1+0x8c) and returns the inverse of bit 0.
@@ -25,7 +25,7 @@ bool initialize_exposure_state_block(int param_1,int param_2,int param_3)
   int iVar2;
   
   if (param_3 == 0) {
-    reset_object_state_fields_1047dd22((cls_105aadf4 *)(param_1 + 0x94));
+    dcf_file_info_reset((cls_105aadf4 *)(param_1 + 0x94));
   }
   *(int *)(param_1 + 0x1b4) = *(int *)(param_2 + 0xe4) + 0x164;
   copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x1b8),(uint16_t *)(*(int *)(param_2 + 0xe4) + 0x4a8));

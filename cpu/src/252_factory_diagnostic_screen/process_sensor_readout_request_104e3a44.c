@@ -66,7 +66,7 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         _cfg_2e4.cStack_2e4.field_0x4 = 0xffffffff;
         _cfg_2e4.cStack_2e4.field_0xc = param_1[8];
         _cfg_2e4.cStack_2e4.field_0x10 = param_1[9];
-        cls_105aae34_new(&_cfg_2e4.cStack_12c);
+        dcf_file_info_base_new(&_cfg_2e4.cStack_12c);
         _cfg_2e4.cStack_12c.field_0x4 = 0;
         _cfg_2e4.cStack_12c.field_0x0 = _cfg_2e4.uStack_c;
         if (param_1[2] == 0) {
@@ -116,7 +116,7 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         else {
           uVar2 = 0;
         }
-        cls_105aae34_delete(&_cfg_2e4.cStack_12c,2);
+        dcf_file_info_base_delete(&_cfg_2e4.cStack_12c,2);
         cls_105b572c_delete(&_cfg_2e4.cStack_2e4,2);
       }
       if (param_1[2] != 0) {

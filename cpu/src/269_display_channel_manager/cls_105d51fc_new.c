@@ -26,7 +26,7 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
     get_lens_fw_update_status((char *)param_1 + 0x24, 2, 0x34, (vec_ctor_fn)alloc_and_zero_struct_10508a50);
     param_1[0x23] = 0;
     param_1[0x24] = 0;
-    cls_105aadf4_new((cls_105aadf4 *)(param_1 + 0x25));
+    dcf_file_info_new((cls_105aadf4 *)(param_1 + 0x25));
     fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x71)));
     alloc_and_init_0x18_object(param_1 + 0xb9);
     param_1[0xbf] = 0;

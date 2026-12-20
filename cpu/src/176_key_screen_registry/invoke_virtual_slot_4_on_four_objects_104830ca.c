@@ -11,7 +11,7 @@ void invoke_virtual_slot_4_on_four_objects_104830ca(void)
 {
   int *piVar1;
   
-  piVar1 = (int *)get_or_create_singleton_object_1047d890();
+  piVar1 = (int *)dcf_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
   piVar1 = (int *)get_or_create_sram_object_104a79b2();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
