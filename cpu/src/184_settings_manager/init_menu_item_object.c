@@ -6,7 +6,7 @@
  * summary:
  *   The function takes a single object pointer (param_1) and passes it to five distinct
  *   callee functions in a fixed order: set_byte_at_offset_0x4f (with a second argument of
- *   0), set_two_fields_to_four, enable_display_output, clear_flag_at_offset_0x4c_10488f62,
+ *   0), svc_screen_reset_repeat, svc_screen_enable_display, clear_flag_at_offset_0x4c_10488f62,
  *   clear_byte_at_offset_0x4d_10488f82, and classic_menu_item_render. It then returns the
  *   original pointer. This pattern is typical of an initialization or setup routine for a
  *   class instance, where each helper configures a specific subsystem or field of the
@@ -19,8 +19,8 @@
 cls_105b34ec * init_menu_item_object(cls_105b34ec *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
   set_byte_at_offset_0x4f(param_1,0);
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
+  svc_screen_reset_repeat((int)param_1);
+  svc_screen_enable_display(param_1);
   clear_flag_at_offset_0x4c_10488f62(param_1);
   clear_byte_at_offset_0x4d_10488f82(param_1);
   classic_menu_item_render((uint32_t *)param_1, (uint32_t)param_2, (uint32_t)param_3, (void *)(uint32_t)param_4);

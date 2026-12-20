@@ -5,7 +5,7 @@
  *   Calls three helper functions on the object pointer and returns the pointer unchanged.
  * summary:
  *   The function takes a single object pointer (param_1), passes it to three callees
- *   (set_two_fields_to_four, enable_display_output, call_0x1048c3f4) in sequence, and
+ *   (svc_screen_reset_repeat, svc_screen_enable_display, call_0x1048c3f4) in sequence, and
  *   returns the same pointer. It is virtual slot 3 of class cls_105b3ae4. The specific
  *   roles of the callees are unknown, so the operation is described mechanically as a
  *   three-step initialization or setup sequence.
@@ -17,8 +17,8 @@
 cls_105b3ae4 * initialize_object_three_steps(cls_105b3ae4 *param_1)
 
 {
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
+  svc_screen_reset_repeat((int)param_1);
+  svc_screen_enable_display(param_1);
   call_0x1048c3f4((int)param_1);
   return param_1;
 }

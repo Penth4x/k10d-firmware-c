@@ -29,7 +29,7 @@ int si_all_on_screen_new(SiAllOnScreen *self)
   if ((self != (SiAllOnScreen *)0x0) ||
      (self = (SiAllOnScreen *)heap_alloc((void *)0x6c), self != (SiAllOnScreen *)0x0)) {
 
-    cls_105b2e98_new((cls_105b2e98 *)self);
+    svc_screen_base_new((cls_105b2e98 *)self);
     cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
     self->vtable = ((uintptr_t)&DAT_105b3a84/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
@@ -57,7 +57,7 @@ void si_all_on_screen_delete(SiAllOnScreen *self, uint flags)
     self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
     cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
     cls_105a2c1c_delete((cls_105a2c1c *)self->task_base, 0);
-    classic_menu_reg((int)self, 0);
+    svc_screen_base_delete((int)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -110,14 +110,14 @@ SiAllOnScreen * si_all_on_screen_on_event(SiAllOnScreen *self, int event_type)
  * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
  * purpose:
  *   Initializes the SI_ALL_ON Superimpose Screen on enter.
- *   Calls set_two_fields_to_four and enable_display_output, then zeros +0x68 and sets +0x60 flag.
+ *   Calls svc_screen_reset_repeat and svc_screen_enable_display, then zeros +0x68 and sets +0x60 flag.
  * @end */
 SiAllOnScreen * si_all_on_screen_on_enter(SiAllOnScreen *self)
 
 {
 
-  set_two_fields_to_four((int)self);
-  enable_display_output(self);
+  svc_screen_reset_repeat((int)self);
+  svc_screen_enable_display(self);
   self->done_flag = 0;
   set_flg_obj(self->wake_flg, 0x1);
   return self;
@@ -128,13 +128,13 @@ SiAllOnScreen * si_all_on_screen_on_enter(SiAllOnScreen *self)
  * unit: 186_sr_calibration_ui (URA3 Body EEPROM Hex Editor + SI_ALL_ON Superimpose Screen)
  * purpose:
  *   Handles exit for the SI_ALL_ON Superimpose Screen.
- *   Calls trigger_sr_cal_transfer_104867c0 and call_helper_with_second_field_104867ae.
+ *   Calls svc_screen_clear_osd and svc_screen_disable_display.
  * @end */
 void si_all_on_screen_on_exit(SiAllOnScreen *self)
 
 {
-  trigger_sr_cal_transfer_104867c0((int)self);
-  call_helper_with_second_field_104867ae((int)self);
+  svc_screen_clear_osd((int)self);
+  svc_screen_disable_display((int)self);
 }
 
 /* @k10d si_all_on_screen_task_loop @ 0x1048a8ba

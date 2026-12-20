@@ -13,7 +13,7 @@ uint32_t * init_lens_update_context_10536ffe(uint32_t *param_1)
   int iVar1;
   
   *(uint8_t *)(param_1 + 0x1b) = 1;
-  trigger_sr_cal_transfer_104867c0((int)param_1);
+  svc_screen_clear_osd((int)param_1);
   iVar1 = svc_lens_fw_poll_ready_and_init((ServiceCtrl *)(uintptr_t)(*param_1));
   if ((iVar1 != 0) && (param_1[0x15] != 0)) {
     send_lens_fw_update_command(param_1);

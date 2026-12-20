@@ -33,7 +33,7 @@ int fw_ver_screen_new(FwVerScreen *self)
   if ((self != (FwVerScreen *)0x0) ||
      (self = (FwVerScreen *)heap_alloc((void *)0x5c), self != (FwVerScreen *)0x0)) {
 
-    cls_105b2e98_new((cls_105b2e98 *)self);
+    svc_screen_base_new((cls_105b2e98 *)self);
     cls_105a2a8c_new((cls_105a2a8c *)self->timer_obj);
     self->vtable = ((uintptr_t)&DAT_105b2f20/*ROM*/);
     self->timer_obj[1] = ((uintptr_t)&DAT_105b2f50/*ROM*/);
@@ -60,7 +60,7 @@ void fw_ver_screen_delete(FwVerScreen *self, uint flags)
     self->vtable = ((uintptr_t)&DAT_105b2f20/*ROM*/);
     self->timer_obj[1] = ((uintptr_t)&DAT_105b2f50/*ROM*/);
     cls_105a2a8c_delete((cls_105a2a8c *)self->timer_obj, 0);
-    classic_menu_reg((uint)self, 0);
+    svc_screen_base_delete((uint)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -142,7 +142,7 @@ FwVerScreen * fw_ver_screen_on_enter(FwVerScreen *self)
 
   konami_obj = (int *)get_or_init_singleton_104895da();
   self->konami_seq = (uintptr_t)(konami_obj);
-  enable_display_output(self);
+  svc_screen_enable_display(self);
   debug_mode = svc_is_debug_mode_enabled(self->svc_ctx);
   if (debug_mode == 0) {
     dispatch_param = 0;
@@ -165,9 +165,9 @@ void fw_ver_screen_on_exit(FwVerScreen *self)
 
 {
   fw_ver_screen_stop_timeout(self);
-  set_two_fields_to_four((int)self);
-  trigger_sr_cal_transfer_104867c0((int)self);
-  call_helper_with_second_field_104867ae((int)self);
+  svc_screen_reset_repeat((int)self);
+  svc_screen_clear_osd((int)self);
+  svc_screen_disable_display((int)self);
   return;
 }
 

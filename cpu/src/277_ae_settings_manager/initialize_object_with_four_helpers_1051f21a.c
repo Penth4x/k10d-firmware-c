@@ -5,7 +5,7 @@
  *   Calls four helper functions on the object pointer and returns the pointer.
  * summary:
  *   The function takes a single object pointer (param_1) and sequentially calls four
- *   callees: set_two_fields_to_four, enable_display_output,
+ *   callees: svc_screen_reset_repeat, svc_screen_enable_display,
  *   clear_flag_at_offset_0x50_1051f602, and dispatch_mode_transition_sequence, passing the
  *   pointer to each. It then returns the original pointer. This pattern is typical of an
  *   initialization or setup routine for an object, possibly a virtual method (slot 3) that
@@ -19,8 +19,8 @@
 
 int initialize_object_with_four_helpers_1051f21a(cls_105d6e14 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
+  svc_screen_reset_repeat((int)param_1);
+  svc_screen_enable_display(param_1);
   ura4_menu_clear_exec_armed((Ura4MenuScreen *)(void *)param_1);
   ura4_menu_render_and_exec((Ura4MenuScreen *)(void *)param_1, (uint32_t)param_2, (uint32_t)param_3, (void *)(uint32_t)param_4);
   return (int)param_1;

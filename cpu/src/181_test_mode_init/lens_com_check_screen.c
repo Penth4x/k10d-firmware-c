@@ -30,7 +30,7 @@ int lens_com_check_screen_new(LensComCheckScreen *self)
   if ((self != (LensComCheckScreen *)0x0) ||
      (self = (LensComCheckScreen *)heap_alloc((void *)0x6c), self != (LensComCheckScreen *)0x0)) {
 
-    cls_105b2e98_new((cls_105b2e98 *)self);
+    svc_screen_base_new((cls_105b2e98 *)self);
     cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
     self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
@@ -58,7 +58,7 @@ void lens_com_check_screen_delete(LensComCheckScreen *self, uint flags)
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
     cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
     cls_105a2c1c_delete((cls_105a2c1c *)self->task_base, 0);
-    classic_menu_reg((int)self, 0);
+    svc_screen_base_delete((int)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -116,8 +116,8 @@ LensComCheckScreen * lens_com_check_screen_on_enter(LensComCheckScreen *self)
 
 {
 
-  set_two_fields_to_four((int)self);
-  enable_display_output(self);
+  svc_screen_reset_repeat((int)self);
+  svc_screen_enable_display(self);
   self->done_flag = 0;
   set_flg_obj(self->wake_flg, 0x1);
   return self;
@@ -133,8 +133,8 @@ LensComCheckScreen * lens_com_check_screen_on_enter(LensComCheckScreen *self)
 void lens_com_check_screen_on_exit(LensComCheckScreen *self)
 
 {
-  trigger_sr_cal_transfer_104867c0((int)self);
-  call_helper_with_second_field_104867ae((int)self);
+  svc_screen_clear_osd((int)self);
+  svc_screen_disable_display((int)self);
   return;
 }
 

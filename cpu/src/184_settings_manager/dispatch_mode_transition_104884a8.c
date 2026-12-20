@@ -60,7 +60,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       svc_set_write_cf_vndr_flag((ServiceCtrl *)(uintptr_t)(*param_1),*(uint8_t *)(param_1 + 0x14));
       svc_set_script_en_mode_flag((ServiceCtrl *)(uintptr_t)(*param_1),*(uint8_t *)((int)param_1 + 0x51));
       svc_settings_sync_all_entry((ServiceCtrl *)(uintptr_t)(*param_1));
-      trigger_sr_cal_transfer_104867c0((int)param_1);
+      svc_screen_clear_osd((int)param_1);
       set_byte_at_offset_0x52(param_1,1);
       frame_.puStack_14 = (uint32_t *)0x0;
       break;
@@ -68,12 +68,12 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       *(uint8_t *)((int)param_1 + 0x53) = 1;
       svc_usr_dat_clear_reset_all((ServiceCtrl *)(uintptr_t)(*param_1));
       store_four_status_bytes(param_1);
-      trigger_sr_cal_transfer_104867c0((int)param_1);
+      svc_screen_clear_osd((int)param_1);
       svc_menu_display_dispatch((ServiceCtrl *)(uintptr_t)(*param_1),2,1,__frv_reg_unset(7));
       set_byte_at_offset_0x52(param_1,1);
       break;
     case 7:
-      trigger_sr_cal_transfer_104867c0((int)param_1);
+      svc_screen_clear_osd((int)param_1);
       svc_cpucom_send_cmd_0x0b_sync((ServiceCtrl *)(uintptr_t)(*param_1));
       set_byte_at_offset_0x52(param_1,1);
       frame_.puStack_14 = (uint32_t *)0x0;
@@ -89,17 +89,17 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
       puVar8_h[1] = 7;
       puVar8_h[3] = 0xff;
       puVar8[0xb] = 0;
-      build_and_dispatch_draw_params((int)param_1,uVar7 & 0xffff,0,&DAT_105b3398/*ROM*/,puVar8_h[1],
+      svc_screen_draw_text((int)param_1,uVar7 & 0xffff,0,&DAT_105b3398/*ROM*/,puVar8_h[1],
                    puVar8_h[3],puVar8[0xb]);
       puVar8_h[1] = 7;
       puVar8_h[3] = 0xff;
       puVar8[0xb] = 0;
-      build_and_dispatch_draw_params((int)param_1,uVar7 + 1 & 0xffff,0,&DAT_105b3398/*ROM*/,puVar8_h[1],
+      svc_screen_draw_text((int)param_1,uVar7 + 1 & 0xffff,0,&DAT_105b3398/*ROM*/,puVar8_h[1],
                    puVar8_h[3],puVar8[0xb]);
       puVar8_h[1] = 7;
       puVar8_h[3] = 0xff;
       puVar8[0xb] = 0;
-      build_and_dispatch_draw_params((int)param_1,uVar7 + 2 & 0xffff,0,&DAT_105b3398/*ROM*/,puVar8_h[1],
+      svc_screen_draw_text((int)param_1,uVar7 + 2 & 0xffff,0,&DAT_105b3398/*ROM*/,puVar8_h[1],
                    puVar8_h[3],puVar8[0xb]);
       uVar7 = uVar7 + 3;
       frame_.iStack_18 = frame_.iStack_18 + -1;
@@ -107,12 +107,12 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
     puVar8_h[1] = 7;
     puVar8_h[3] = 0xff;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,uVar2 & 0xffff,0,&DAT_105b339c/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,uVar2 & 0xffff,0,&DAT_105b339c/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     puVar8_h[1] = 7;
     puVar8_h[3] = 0xff;
     puVar8[0xb] = 0xd;
-    build_and_dispatch_draw_params((int)param_1,1,7,&DAT_105b33a0/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,1,7,&DAT_105b33a0/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     if (*(char *)((int)param_1 + 0x4e) == '\0') {
       puVar6 = &DAT_105b33c8/*ROM*/;
@@ -125,7 +125,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
     puVar8_h[1] = 7;
     puVar8_h[3] = uVar1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,2,2,puVar6,puVar8_h[1],puVar8_h[3],
+    svc_screen_draw_text((int)param_1,2,2,puVar6,puVar8_h[1],puVar8_h[3],
                  puVar8[0xb]);
     if (*(char *)((int)param_1 + 0x4f) == '\0') {
       puVar6 = &DAT_105b33f8/*ROM*/;
@@ -137,7 +137,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
     puVar8_h[1] = 7;
     puVar8_h[3] = uVar1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,3,2,puVar6,puVar8_h[1],puVar8_h[3],
+    svc_screen_draw_text((int)param_1,3,2,puVar6,puVar8_h[1],puVar8_h[3],
                  puVar8[0xb]);
     if (*(char *)(param_1 + 0x14) == '\0') {
       puVar6 = &DAT_105b3428/*ROM*/;
@@ -149,7 +149,7 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
     puVar8_h[1] = 7;
     puVar8_h[3] = uVar1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,4,2,puVar6,puVar8_h[1],puVar8_h[3],
+    svc_screen_draw_text((int)param_1,4,2,puVar6,puVar8_h[1],puVar8_h[3],
                  puVar8[0xb]);
     if (*(char *)((int)param_1 + 0x51) == '\0') {
       puVar6 = &DAT_105b3458/*ROM*/;
@@ -161,39 +161,39 @@ uint32_t * dispatch_mode_transition_104884a8(uint32_t *param_1)
     puVar8_h[1] = 7;
     puVar8_h[3] = uVar1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,5,2,puVar6,puVar8_h[1],puVar8_h[3],
+    svc_screen_draw_text((int)param_1,5,2,puVar6,puVar8_h[1],puVar8_h[3],
                  puVar8[0xb]);
     uVar1 = *(uint16_t *)(DAT_105b2e40/*ROM*/ + iVar3);
     puVar8_h[1] = 7;
     puVar8_h[3] = uVar1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,6,2,&DAT_105b3470/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,6,2,&DAT_105b3470/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     uVar1 = *(uint16_t *)(DAT_105b2e54/*ROM*/ + iVar3);
     puVar8_h[1] = 7;
     puVar8_h[3] = uVar1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,7,2,&DAT_105b3488/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,7,2,&DAT_105b3488/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     puVar8_h[1] = 7;
     puVar8_h[3] = 1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,8,2,&DAT_105b34a0/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,8,2,&DAT_105b34a0/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     puVar8_h[1] = 7;
     puVar8_h[3] = 0xff;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,8,8,&DAT_105b34a8/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,8,8,&DAT_105b34a8/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     puVar8_h[1] = 7;
     puVar8_h[3] = 1;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,8,0x12,&DAT_105b34b0/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,8,0x12,&DAT_105b34b0/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
     puVar8_h[1] = 7;
     puVar8_h[3] = 0xff;
     puVar8[0xb] = 0;
-    build_and_dispatch_draw_params((int)param_1,8,0x16,&DAT_105b34b8/*ROM*/,puVar8_h[1],
+    svc_screen_draw_text((int)param_1,8,0x16,&DAT_105b34b8/*ROM*/,puVar8_h[1],
                  puVar8_h[3],puVar8[0xb]);
   }
   clear_flag_at_offset_0x4c_104888d2(param_1);

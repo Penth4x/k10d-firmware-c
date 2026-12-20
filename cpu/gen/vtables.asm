@@ -5591,42 +5591,42 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_and_flags
+	.DATA.L	_svc_menu_host_init
 	.SECTION	VT_105b2d48, CONST, LOCATE=0x105b2d48
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b2d48_delete
+	.DATA.L	_svc_menu_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_BootMenu_ctor_retail_r5_0
+	.DATA.L	_svc_menu_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_BootMenu_ctor_service_r5_3
+	.DATA.L	_svc_menu_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_object
+	.DATA.L	_svc_menu_mgr_shutdown
 	.DATA.L	0x00000000
-	.DATA.L	_reset_five_module_objects
+	.DATA.L	_svc_menu_mgr_diag_stack
 	.SECTION	VT_105b2e98, CONST, LOCATE=0x105b2e98
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_classic_menu_reg
+	.DATA.L	_svc_screen_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b2ed8, CONST, LOCATE=0x105b2ed8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b2ed8_delete
+	.DATA.L	_af_pint_disp_screen_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_4
+	.DATA.L	_af_pint_disp_screen_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_tail_fields
+	.DATA.L	_af_pint_disp_screen_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_init_helpers_10486c68
+	.DATA.L	_af_pint_disp_screen_on_exit
 	.DATA.L	0x00000000
-	.DATA.L	_poll_flag_and_dispatch_10486c86
+	.DATA.L	_af_pint_disp_screen_task_loop
 	.SECTION	VT_105b2f20, CONST, LOCATE=0x105b2f20
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -16,7 +16,7 @@ void cls_10621c8c_delete(cls_10621c8c *param_1,uint param_2)
 {
   if (param_1 != (cls_10621c8c *)0x0) {
     param_1->field_0x48 = (uint)(uintptr_t)&DAT_10621c8c;
-    classic_menu_reg((int)(uintptr_t)param_1,0);
+    svc_screen_base_delete((int)(uintptr_t)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

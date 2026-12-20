@@ -5,7 +5,7 @@
  *   Calls four helper functions on the object pointer and returns the pointer.
  * summary:
  *   The function takes an object pointer (param_1) and sequentially calls four other
- *   functions (set_two_fields_to_four, enable_display_output,
+ *   functions (svc_screen_reset_repeat, svc_screen_enable_display,
  *   clear_flag_at_offset_0x50_104894f6, sibling_item_register) passing the same pointer to
  *   each. It then returns the original pointer. This pattern is typical of an
  *   initialization or setup routine for an object, where each helper configures a different
@@ -17,8 +17,8 @@
 
 int initialize_object_with_four_helpers_10489112(cls_105b3658 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
-  set_two_fields_to_four((int)param_1);
-  enable_display_output(param_1);
+  svc_screen_reset_repeat((int)param_1);
+  svc_screen_enable_display(param_1);
   clear_flag_at_offset_0x50_104894f6(param_1);
   sibling_item_register((void *)param_1,(uint32_t)param_2,(uint32_t)param_3,(void *)(uint32_t)param_4);
   return (int)param_1;

@@ -430,9 +430,9 @@
 	.SECTION	DP_1001df90, CONST, LOCATE=0x1001df90
 	.DATA.L	_cls_105ab92c_delete
 	.SECTION	DP_1001dfe8, CONST, LOCATE=0x1001dfe8
-	.DATA.L	_cls_105b2d48_delete
+	.DATA.L	_svc_menu_mgr_delete
 	.SECTION	DP_1001dffc, CONST, LOCATE=0x1001dffc
-	.DATA.L	_cls_105b2ed8_delete
+	.DATA.L	_af_pint_disp_screen_delete
 	.SECTION	DP_1001e010, CONST, LOCATE=0x1001e010
 	.DATA.L	_fw_ver_screen_delete
 	.SECTION	DP_1001e024, CONST, LOCATE=0x1001e024

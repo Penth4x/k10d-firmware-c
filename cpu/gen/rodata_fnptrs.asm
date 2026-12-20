@@ -9442,25 +9442,25 @@
 	.SECTION	FP_105ab928, CONST, LOCATE=0x105ab928
 	.DATA.L	_empty_stub_10484772
 	.SECTION	FP_105b2b8c, CONST, LOCATE=0x105b2b8c
-	.DATA.L	_return_1_stub_104860d4
+	.DATA.L	_svc_menu_host_stub_true_a
 	.SECTION	FP_105b2b94, CONST, LOCATE=0x105b2b94
-	.DATA.L	_empty_stub_104860d8
+	.DATA.L	_svc_menu_host_stub_noop_a
 	.SECTION	FP_105b2b9c, CONST, LOCATE=0x105b2b9c
-	.DATA.L	_FUN_104860e2
+	.DATA.L	_svc_menu_host_is_ready
 	.SECTION	FP_105b2ba4, CONST, LOCATE=0x105b2ba4
-	.DATA.L	_copy_fourteen_byte_blocks
+	.DATA.L	_svc_menu_host_post_keys
 	.SECTION	FP_105b2bac, CONST, LOCATE=0x105b2bac
-	.DATA.L	_return_0_stub_1048614a
+	.DATA.L	_svc_menu_host_stub_false
 	.SECTION	FP_105b2bb4, CONST, LOCATE=0x105b2bb4
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_105b2bbc, CONST, LOCATE=0x105b2bbc
-	.DATA.L	_empty_stub_104861b4
+	.DATA.L	_svc_menu_host_stub_noop_c
 	.SECTION	FP_105b2bc4, CONST, LOCATE=0x105b2bc4
-	.DATA.L	_empty_stub_104861b6
+	.DATA.L	_svc_menu_host_stub_noop_d
 	.SECTION	FP_105b2bcc, CONST, LOCATE=0x105b2bcc
-	.DATA.L	_empty_stub_10486236
+	.DATA.L	_svc_menu_host_stub_noop_e
 	.SECTION	FP_105b2bd4, CONST, LOCATE=0x105b2bd4
-	.DATA.L	_poll_event_loop_with_timeout
+	.DATA.L	_svc_menu_host_task_loop
 	.SECTION	FP_105b2bdc, CONST, LOCATE=0x105b2bdc
 	.DATA.L	_return_0_stub_10485f2e
 	.SECTION	FP_105b2be4, CONST, LOCATE=0x105b2be4
@@ -9474,43 +9474,43 @@
 	.SECTION	FP_105b2c04, CONST, LOCATE=0x105b2c04
 	.DATA.L	_empty_stub_10485f3a
 	.SECTION	FP_105b2c0c, CONST, LOCATE=0x105b2c0c
-	.DATA.L	_return_1_stub_104860da
+	.DATA.L	_svc_menu_host_stub_true_b
 	.SECTION	FP_105b2c14, CONST, LOCATE=0x105b2c14
-	.DATA.L	_return_1_stub_104860de
+	.DATA.L	_svc_menu_host_stub_true_c
 	.SECTION	FP_105b2c1c, CONST, LOCATE=0x105b2c1c
-	.DATA.L	_FUN_10486194
+	.DATA.L	_svc_menu_host_set_timer_flag
 	.SECTION	FP_105b2c24, CONST, LOCATE=0x105b2c24
-	.DATA.L	_set_flag_at_offset_0x48_1048619c
+	.DATA.L	_svc_menu_host_request_exit
 	.SECTION	FP_105b2c2c, CONST, LOCATE=0x105b2c2c
-	.DATA.L	_empty_stub_104861b2
+	.DATA.L	_svc_menu_host_stub_noop_b
 	.SECTION	FP_105b2c3c, CONST, LOCATE=0x105b2c3c
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2c44, CONST, LOCATE=0x105b2c44
-	.DATA.L	_return_1_stub_104860da
+	.DATA.L	_svc_menu_host_stub_true_b
 	.SECTION	FP_105b2c4c, CONST, LOCATE=0x105b2c4c
-	.DATA.L	_return_1_stub_104860de
+	.DATA.L	_svc_menu_host_stub_true_c
 	.SECTION	FP_105b2c5c, CONST, LOCATE=0x105b2c5c
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2c64, CONST, LOCATE=0x105b2c64
-	.DATA.L	_set_flag_at_offset_0x48_1048619c
+	.DATA.L	_svc_menu_host_request_exit
 	.SECTION	FP_105b2c6c, CONST, LOCATE=0x105b2c6c
 	.DATA.L	_empty_stub_10427c70
 	.SECTION	FP_105b2c74, CONST, LOCATE=0x105b2c74
-	.DATA.L	_empty_stub_104861b2
+	.DATA.L	_svc_menu_host_stub_noop_b
 	.SECTION	FP_105b2c7c, CONST, LOCATE=0x105b2c7c
 	.DATA.L	_empty_stub_10427c74
 	.SECTION	FP_105b2c8c, CONST, LOCATE=0x105b2c8c
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2c94, CONST, LOCATE=0x105b2c94
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_105b2ca4, CONST, LOCATE=0x105b2ca4
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2cac, CONST, LOCATE=0x105b2cac
-	.DATA.L	_FUN_104860e2
+	.DATA.L	_svc_menu_host_is_ready
 	.SECTION	FP_105b2cb4, CONST, LOCATE=0x105b2cb4
-	.DATA.L	_copy_fourteen_byte_blocks
+	.DATA.L	_svc_menu_host_post_keys
 	.SECTION	FP_105b2cc4, CONST, LOCATE=0x105b2cc4
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2ccc, CONST, LOCATE=0x105b2ccc
 	.DATA.L	_return_0_stub_10485f2e
 	.SECTION	FP_105b2cd4, CONST, LOCATE=0x105b2cd4
@@ -9524,17 +9524,17 @@
 	.SECTION	FP_105b2cf4, CONST, LOCATE=0x105b2cf4
 	.DATA.L	_empty_stub_10485f3a
 	.SECTION	FP_105b2d04, CONST, LOCATE=0x105b2d04
-	.DATA.L	_cls_105b2b70_delete
+	.DATA.L	_svc_menu_host_delete
 	.SECTION	FP_105b2d0c, CONST, LOCATE=0x105b2d0c
-	.DATA.L	_FUN_10486194
+	.DATA.L	_svc_menu_host_set_timer_flag
 	.SECTION	FP_105b2eb4, CONST, LOCATE=0x105b2eb4
-	.DATA.L	_empty_stub_10486792
+	.DATA.L	_svc_screen_base_stub_noop
 	.SECTION	FP_105b2ebc, CONST, LOCATE=0x105b2ebc
-	.DATA.L	_call_single_helper_10486794
+	.DATA.L	_svc_screen_base_on_exit
 	.SECTION	FP_105b2f14, CONST, LOCATE=0x105b2f14
-	.DATA.L	_cls_105b2ed8_delete
+	.DATA.L	_af_pint_disp_screen_delete
 	.SECTION	FP_105b2f1c, CONST, LOCATE=0x105b2f1c
-	.DATA.L	_poll_flag_and_dispatch_10486c86
+	.DATA.L	_af_pint_disp_screen_task_loop
 	.SECTION	FP_105b2f4c, CONST, LOCATE=0x105b2f4c
 	.DATA.L	_fw_ver_screen_on_timeout
 	.SECTION	FP_105b2f5c, CONST, LOCATE=0x105b2f5c

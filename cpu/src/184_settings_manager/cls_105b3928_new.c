@@ -16,7 +16,7 @@ int cls_105b3928_new(cls_105b3928 *param_1)
 {
   if ((param_1 != (cls_105b3928 *)0x0) ||
      (param_1 = (cls_105b3928 *)heap_alloc((void *)0x70), param_1 != (cls_105b3928 *)0x0)) {
-    cls_105b2e98_new((cls_105b2e98 *)param_1);
+    svc_screen_base_new((cls_105b2e98 *)param_1);
     cls_105a2c1c_new((cls_105a2c1c *)&param_1->field_0x4c);
     param_1->field_0x48 = (uintptr_t)(&DAT_105b3928/*ROM*/);
     param_1->field_0x5c = (uintptr_t)(&DAT_105b3958/*ROM*/);

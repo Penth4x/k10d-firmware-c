@@ -19,7 +19,7 @@ void cls_105b3928_delete(cls_105b3928 *param_1,uint param_2)
     param_1->field_0x5c = (uint)(uint32_t *)&DAT_105b3958/*ROM*/;
     cls_105a2af8_delete(&param_1->field_0x60,2);
     cls_105a2c1c_delete(&param_1->field_0x4c,0);
-    classic_menu_reg((int)param_1,0);
+    svc_screen_base_delete((int)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

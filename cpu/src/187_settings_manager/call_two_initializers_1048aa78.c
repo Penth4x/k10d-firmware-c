@@ -5,7 +5,7 @@
  *   Invokes two helper functions sequentially with the same object pointer argument.
  * summary:
  *   This function takes a single pointer argument and passes it to
- *   trigger_sr_cal_transfer_104867c0 followed by call_helper_with_second_field_104867ae. It
+ *   svc_screen_clear_osd followed by svc_screen_disable_display. It
  *   is virtual method slot 4 of class cls_105b3ae4. The specific roles of the two callees
  *   are unknown, so the behavior is described mechanically as a sequential call to two
  *   helpers.
@@ -17,7 +17,7 @@
 void call_two_initializers_1048aa78(cls_105b3ae4 *param_1)
 
 {
-  trigger_sr_cal_transfer_104867c0((int)param_1);
-  call_helper_with_second_field_104867ae((int)param_1);
+  svc_screen_clear_osd((int)param_1);
+  svc_screen_disable_display((int)param_1);
   return;
 }

@@ -7,7 +7,7 @@
  * summary:
  *   The function acts as a key handler for a UI page or menu. It first checks param_2,
  *   returning early if it is not 2. It then attempts a series of checks via callees
- *   advance_state_on_virtual_ok through advance_state_on_virtual_call. If these fail, it
+ *   svc_screen_key_repeat_14 through svc_screen_key_repeat_11. If these fail, it
  *   invokes a virtual method (slot 3) on the object pointed to by param_3 with arguments
  *   0x15 and 0x17, likely representing specific key codes. Based on the result and the
  *   current value at param_1+0x44, it either increments, decrements, or resets this value,
@@ -31,12 +31,12 @@ cls_105b34ec * cycling_page_keyhandler(cls_105b34ec *param_1,int param_2,int *pa
     return (cls_105b34ec *)0x0;
   }
   iVar3 = param_1->field_0x44;
-  iVar1 = advance_state_on_virtual_ok((int)param_1,param_3);
+  iVar1 = svc_screen_key_repeat_14((int)param_1,param_3);
   if (iVar1 == 0) {
-    iVar1 = advance_state_on_virtual_event((int)param_1,param_3);
+    iVar1 = svc_screen_key_repeat_13((int)param_1,param_3);
     if (iVar1 == 0) {
-      iVar1 = advance_state_counter_on_event((int)param_1,param_3);
-      if ((iVar1 == 0) && (iVar1 = advance_state_on_virtual_call((int)param_1,param_3), iVar1 == 0)) {
+      iVar1 = svc_screen_key_repeat_12((int)param_1,param_3);
+      if ((iVar1 == 0) && (iVar1 = svc_screen_key_repeat_11((int)param_1,param_3), iVar1 == 0)) {
         iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x15)
         ;
         if (iVar1 == 0) {

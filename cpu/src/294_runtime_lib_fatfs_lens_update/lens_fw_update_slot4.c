@@ -8,8 +8,8 @@
  *   This function is the fourth virtual method of class cls_10621c8c, which resides in the
  *   lens_firmware_update module. It takes the object pointer as its first argument and
  *   sequentially calls three unnamed helper functions
- *   (reset_subobject_at_offset_0x2c_104706b2, trigger_sr_cal_transfer_104867c0,
- *   call_helper_with_second_field_104867ae) passing the object or its address. The specific
+ *   (reset_subobject_at_offset_0x2c_104706b2, svc_screen_clear_osd,
+ *   svc_screen_disable_display) passing the object or its address. The specific
  *   behavior of these helpers is unknown, but the module context indicates this is part of
  *   the lens CPU firmware update process.
  * @end */
@@ -22,7 +22,7 @@ void lens_fw_update_slot4(cls_10621c8c *param_1)
 
 {
   svc_diag_ctrl_exit_service_mode((ServiceCtrl *)(uintptr_t)(param_1->field_0x0));
-  trigger_sr_cal_transfer_104867c0((int)param_1);
-  call_helper_with_second_field_104867ae((int)param_1);
+  svc_screen_clear_osd((int)param_1);
+  svc_screen_disable_display((int)param_1);
   return;
 }

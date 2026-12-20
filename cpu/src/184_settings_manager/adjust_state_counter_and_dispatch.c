@@ -6,8 +6,8 @@
  *   dispatches to virtual methods or other functions.
  * summary:
  *   The function checks param_2 and returns early if it is not 2. It reads a value from
- *   offset 0x11 of param_1 and calls advance_state_on_virtual_ok and
- *   advance_state_on_virtual_event. Depending on their return values and the state counter,
+ *   offset 0x11 of param_1 and calls svc_screen_key_repeat_14 and
+ *   svc_screen_key_repeat_13. Depending on their return values and the state counter,
  *   it either calls virtual methods on param_3, increments/decrements the state counter, or
  *   calls other helper functions like get_or_init_ram_object_10489d88,
  *   set_flag_at_offset_0x50_104894e8, get_or_create_singleton_1051f11c, or
@@ -30,9 +30,9 @@ int adjust_state_counter_and_dispatch(cls_105b3658 *param_1,int param_2,int *par
     return 0;
   }
   iVar2 = param_1->field_0x44;
-  iVar1 = advance_state_on_virtual_ok((int)param_1,param_3);
+  iVar1 = svc_screen_key_repeat_14((int)param_1,param_3);
   if (iVar1 == 0) {
-    iVar1 = advance_state_on_virtual_event((int)param_1,param_3);
+    iVar1 = svc_screen_key_repeat_13((int)param_1,param_3);
     if (iVar1 == 0) {
       iVar1 = (((vtbl_entry*)(*param_3))[4].fn)((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0x15);
       if (iVar1 == 0) {

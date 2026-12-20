@@ -16,7 +16,7 @@ void wait_for_flag_then_call_two_methods(cls_105b3928 *param_1)
     check_kernel_call_success_10459fea(0x1);
     cVar1 = param_1->field_0x68;
   }
-  trigger_sr_cal_transfer_104867c0((int)param_1);
-  call_helper_with_second_field_104867ae((int)param_1);
+  svc_screen_clear_osd((int)param_1);
+  svc_screen_disable_display((int)param_1);
   return;
 }

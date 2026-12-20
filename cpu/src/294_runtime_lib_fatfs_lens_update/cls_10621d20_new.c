@@ -16,7 +16,7 @@ int cls_10621d20_new(uint32_t *param_1)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x78), param_1 != (uint32_t *)0x0)) {
-    cls_105b2e98_new((cls_105b2e98 *)param_1);
+    svc_screen_base_new((cls_105b2e98 *)param_1);
     cls_1059e478_new((uint32_t *)(param_1 + 0x13));
     param_1[0x12] = (uintptr_t)(&DAT_10621d20);
     param_1[0x13] = (uintptr_t)(&DAT_10621d50);

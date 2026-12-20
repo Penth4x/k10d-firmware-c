@@ -16,7 +16,7 @@ int cls_10621c8c_new(cls_10621c8c *param_1)
 {
   if ((param_1 != (cls_10621c8c *)0x0) ||
      (param_1 = (cls_10621c8c *)heap_alloc((void *)0x50), param_1 != (cls_10621c8c *)0x0)) {
-    cls_105b2e98_new((cls_105b2e98 *)param_1);
+    svc_screen_base_new((cls_105b2e98 *)param_1);
     param_1->field_0x48 = (uint32_t)&DAT_10621c8c;
     param_1->field_0x4c = 0;
     param_1->field_0x4d = 0;

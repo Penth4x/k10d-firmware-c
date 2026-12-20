@@ -31,7 +31,7 @@ int lens_rom_editor_new(LensRomEditor *self)
   if ((self != (LensRomEditor *)0x0) ||
      (self = (LensRomEditor *)heap_alloc((void *)0x88), self != (LensRomEditor *)0x0)) {
 
-    cls_105b2e98_new((cls_105b2e98 *)self);
+    svc_screen_base_new((cls_105b2e98 *)self);
     self->vtable = 0x105d6fa0u;
     self->xfer_offset = 0;
     self->xfer_size = 0;
@@ -68,7 +68,7 @@ void lens_rom_editor_delete(LensRomEditor *self, uint flags)
 
   if (self != (LensRomEditor *)0x0) {
     self->vtable = 0x105d6fa0u;
-    classic_menu_reg((int)self, 0);
+    svc_screen_base_delete((int)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -112,13 +112,13 @@ int lens_rom_editor_handle_input(LensRomEditor *self, int event_type, int *input
   addr_col = self->addr_col;
   data_col = self->data_col;
 
-  state_result = advance_state_on_virtual_ok((int)self, input_evt);
+  state_result = svc_screen_key_repeat_14((int)self, input_evt);
   if (state_result == 0) {
-    state_result = advance_state_on_virtual_event((int)self, input_evt);
+    state_result = svc_screen_key_repeat_13((int)self, input_evt);
     if (state_result == 0) {
-      state_result = advance_state_counter_on_event((int)self, input_evt);
+      state_result = svc_screen_key_repeat_12((int)self, input_evt);
       if (state_result == 0) {
-        state_result = advance_state_on_virtual_call((int)self, input_evt);
+        state_result = svc_screen_key_repeat_11((int)self, input_evt);
         if (state_result == 0) {
           state_result = input_evt_key_pressed(input_evt, KEY_OK);
           if (state_result == 0) {
@@ -254,8 +254,8 @@ int lens_rom_editor_on_enter(LensRomEditor *self)
 
 {
 
-  set_two_fields_to_four((int)self);
-  enable_display_output(self);
+  svc_screen_reset_repeat((int)self);
+  svc_screen_enable_display(self);
   lens_rom_editor_clear_exec_armed(self);
   self->cursor_row = 0;
   lens_rom_editor_render_and_exec(self);
@@ -268,8 +268,8 @@ int lens_rom_editor_on_enter(LensRomEditor *self)
 void lens_rom_editor_on_exit(LensRomEditor *self)
 
 {
-  trigger_sr_cal_transfer_104867c0((int)self);
-  call_helper_with_second_field_104867ae((int)self);
+  svc_screen_clear_osd((int)self);
+  svc_screen_disable_display((int)self);
 }
 
 /* @k10d lens_rom_editor_render_and_exec @ 0x1051fa1e
@@ -322,7 +322,7 @@ LensRomEditor * lens_rom_editor_render_and_exec(LensRomEditor *self)
   data_col = (int)self->data_col;
   exec_armed = lens_rom_editor_is_exec_armed(self);
   if (exec_armed != 0) {
-    trigger_sr_cal_transfer_104867c0((int)self);
+    svc_screen_clear_osd((int)self);
     self->xfer_offset = (self->addr_nibbles[3] & 0xfU) << 12 |
                         (self->addr_nibbles[2] & 0xffU) << 8 |
                         (self->addr_nibbles[1] & 0xfffU) << 4 |
@@ -345,32 +345,32 @@ LensRomEditor * lens_rom_editor_render_and_exec(LensRomEditor *self)
     style_words[1] = 7;
     style_words[3] = 0xff;
     style_bytes[0xb] = 0;
-    build_and_dispatch_draw_params((int)self, (uint32_t)(row_idx & 0xffff), 0, (byte *)(0x105d6fe8/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+    svc_screen_draw_text((int)self, (uint32_t)(row_idx & 0xffff), 0, (byte *)(0x105d6fe8/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   }
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, (uint32_t)(active_row & 0xffff), 0, (byte *)(0x105d6fec/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, (uint32_t)(active_row & 0xffff), 0, (byte *)(0x105d6fec/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 3, 0x12, (byte *)(0x105d6ff0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 3, 0x12, (byte *)(0x105d6ff0/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 3, (uint32_t)(0x15U - (uint)addr_col & 0xffff), (byte *)(0x105d6ff8/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 3, (uint32_t)(0x15U - (uint)addr_col & 0xffff), (byte *)(0x105d6ff8/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 5, 0x12, (byte *)(0x105d6ffc/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 5, 0x12, (byte *)(0x105d6ffc/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 5, (uint32_t)(0x13U - (uint)data_col & 0xffff), (byte *)(0x105d7000/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 5, (uint32_t)(0x13U - (uint)data_col & 0xffff), (byte *)(0x105d7000/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
   style_words[1] = 0;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 1, 3, (byte *)(0x105d7004/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 1, 3, (byte *)(0x105d7004/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7018/*ROM*/, (void *)0x3, (void *)0x105d7004/*ROM*/);
   row_off = (int)(active_row * 2);
@@ -378,78 +378,78 @@ LensRomEditor * lens_rom_editor_render_and_exec(LensRomEditor *self)
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 2, 2, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 2, 2, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7020/*ROM*/, (void *)self->addr_nibbles[3], _frm.text_buf);
   bg_color = (active_row == 2) ? _frm.highlight_tbl[addr_col + 12] : *(uint16_t *)(DAT_105b2df0/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 2, 0x12, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 2, 0x12, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7028/*ROM*/, (void *)self->addr_nibbles[2], _frm.text_buf);
   bg_color = (active_row == 2) ? _frm.highlight_tbl[addr_col + 8] : *(uint16_t *)(DAT_105b2df0/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 2, 0x13, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 2, 0x13, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7030/*ROM*/, (void *)self->addr_nibbles[1], _frm.text_buf);
   bg_color = (active_row == 2) ? _frm.highlight_tbl[addr_col + 4] : *(uint16_t *)(DAT_105b2df0/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 2, 0x14, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 2, 0x14, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7038/*ROM*/, (void *)self->addr_nibbles[0], _frm.text_buf);
   bg_color = (active_row == 2) ? _frm.highlight_tbl[addr_col] : *(uint16_t *)(DAT_105b2df0/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 2, 0x15, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 2, 0x15, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7040/*ROM*/, (void *)0x15, _frm.text_buf);
   bg_color = *(uint16_t *)(DAT_105b2e18/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 4, 2, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 4, 2, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7048/*ROM*/, (void *)self->data_nibbles[1], _frm.text_buf);
   bg_color = (active_row == 4) ? _frm.highlight_tbl[data_col + 4] : *(uint16_t *)(DAT_105b2e18/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 4, 0x12, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 4, 0x12, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   format_string_to_buffer_10545140(_frm.text_buf, (char *)0x105d7050/*ROM*/, (void *)self->data_nibbles[0], _frm.text_buf);
   bg_color = (active_row == 4) ? _frm.highlight_tbl[data_col] : *(uint16_t *)(DAT_105b2e18/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 4, 0x13, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 4, 0x13, _frm.text_buf, style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   bg_color = *(uint16_t *)(DAT_105b2e40/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 6, 2, (byte *)(0x105d7058/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 6, 2, (byte *)(0x105d7058/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   bg_color = *(uint16_t *)(DAT_105b2e54/*ROM*/ + row_off);
   style_words[1] = 7;
   style_words[3] = bg_color;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 7, 2, (byte *)(0x105d7060/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 7, 2, (byte *)(0x105d7060/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   style_words[1] = 7;
   style_words[3] = 1;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 8, 2, (byte *)(0x105d7068/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 8, 2, (byte *)(0x105d7068/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   style_words[1] = 7;
   style_words[3] = 0xff;
   style_bytes[0xb] = 0;
-  build_and_dispatch_draw_params((int)self, 8, 8, (byte *)(0x105d7070/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
+  svc_screen_draw_text((int)self, 8, 8, (byte *)(0x105d7070/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
 
   lens_rom_editor_clear_exec_armed(self);
   return self;
