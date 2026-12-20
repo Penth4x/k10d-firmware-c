@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ae4_new @ 0x1048a932
+/* @k10d key_check_screen_new @ 0x1048a932
  * name: verified (structural evidence: heap_alloc(0x124) when NULL; stores vtable 0x105b3ae4; returns param_1)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "svc_screen_base.h"
 #include "cpucom_channel_mgr.h"
 
-int cls_105b3ae4_new(cls_105b3ae4 *param_1)
+int key_check_screen_new(cls_105b3ae4 *param_1)
 
 {
   int iVar1;

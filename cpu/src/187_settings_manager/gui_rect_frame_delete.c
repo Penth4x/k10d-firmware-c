@@ -1,4 +1,4 @@
-/* @k10d cls_105b3cfc_delete @ 0x1048cd48
+/* @k10d gui_rect_frame_delete @ 0x1048cd48
  * name: verified (structural evidence: stores vtable 0x105b3cfc to *this; heap_free(this) under (param_2 & 1))
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b3cfc_delete(cls_105b3cfc *param_1,uint param_2)
+void gui_rect_frame_delete(cls_105b3cfc *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3cfc *)0x0) {

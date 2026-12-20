@@ -9,7 +9,7 @@
  *   param_1 + 0x10 and calls a virtual method (slot 9) on the object at that pointer's
  *   offset 0xc. If non-zero, it calls gui_component_is_visible, and if successful, calls a
  *   virtual method (slot 18) on the object at param_1 + 0x10 + 0xc, followed by
- *   init_object_with_two_ids_1048caee. Finally, it calls a virtual method (slot 21) on the
+ *   gui_drawable_bind_surface. Finally, it calls a virtual method (slot 21) on the
  *   object at param_1 + 0xc with argument 0. The return value is 0 in the non-zero branch,
  *   otherwise undefined.
  * @end */
@@ -32,7 +32,7 @@ uint32_t dispatch_object_state_change_10534156(cls_1061e4c0 *param_1)
     iVar1 = gui_component_is_visible((GuiComponent *)(uintptr_t)(param_1));
     if ((iVar1 != 0) && (iVar1 = param_1->field_0x10, iVar1 != 0)) {
       uVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
-      init_object_with_two_ids_1048caee(uVar2);
+      gui_drawable_bind_surface(uVar2);
     }
     (((vtbl_entry*)(param_1->field_0xc))[21].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0xc))[21].adj,0);

@@ -1,4 +1,4 @@
-/* @k10d init_object_with_two_ids_1048caee @ 0x1048caee
+/* @k10d gui_drawable_bind_surface @ 0x1048caee
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 187_settings_manager (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "osd_triple_buffer.h"
 
-void init_object_with_two_ids_1048caee(int param_1)
+void gui_drawable_bind_surface(int param_1)
 
 {
   int iVar1;
@@ -50,7 +50,7 @@ void init_object_with_two_ids_1048caee(int param_1)
   free_heap_if_flagged_1045c402(&_cfg_18.uStack_18,2);
   iVar3 = *(int *)(*(int *)(param_1 + 0x1c) + 0x18);
   uVar2 = (((vtbl_entry*)(iVar3))[4].fn)(*(int *)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar3))[4].adj);
-  set_byte_at_offset_0x18(param_1,uVar2);
+  gui_drawable_set_visible(param_1,uVar2);
   (((vtbl_entry*)(*(int *)(param_1 + 0x20)))[2].fn)
             (((vtbl_entry*)(*(int *)(param_1 + 0x20)))[2].adj + param_1);
   return;

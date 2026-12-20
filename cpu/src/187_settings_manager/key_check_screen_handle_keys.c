@@ -1,11 +1,11 @@
-/* @k10d dispatch_virtual_event_flags @ 0x1048aa96
+/* @k10d key_check_screen_handle_keys @ 0x1048aa96
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
  *   Queries a virtual object for specific event flags and sets corresponding state bits in
  *   a context structure.
  * summary:
- *   The function calls poll_key_states_and_update_counters, then uses virtual calls on
+ *   The function calls key_check_screen_poll_counters, then uses virtual calls on
  *   param_2 to check for the presence of several integer identifiers (0xd, 0xe, 0x10, 0x17,
  *   1, 0xc, 0). Depending on which identifiers are found, it calls specific helper
  *   functions (set_flag_from_bool_1046fd0c, set_object_flag_from_bool, etc.) and sets
@@ -18,13 +18,13 @@
 #include "funcs.h"
 #include "service_ctrl.h"
 
-void dispatch_virtual_event_flags(int *param_1,int *param_2)
+void key_check_screen_handle_keys(int *param_1,int *param_2)
 
 {
   int iVar1;
   int iVar2;
   
-  poll_key_states_and_update_counters((int)param_1,param_2);
+  key_check_screen_poll_counters((int)param_1,param_2);
   iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0xd);
   if (iVar1 == 0) {
     iVar1 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0xe);

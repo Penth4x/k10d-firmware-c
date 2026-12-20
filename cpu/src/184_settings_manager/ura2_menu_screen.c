@@ -117,7 +117,7 @@ Ura2MenuScreen *ura2_menu_on_event(Ura2MenuScreen *self, int event_type, int *ke
           return (Ura2MenuScreen *)0x0;
         }
         if (row == 2) {
-          return (Ura2MenuScreen *)(uintptr_t)get_singleton_object_ptr();
+          return (Ura2MenuScreen *)(uintptr_t)key_check_screen_get_instance();
         }
         ura2_menu_set_ok_flag(self);
       }

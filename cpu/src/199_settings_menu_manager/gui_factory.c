@@ -1024,7 +1024,7 @@ int gui_factory_new_bitmap_drawable(GuiComponentFactory *self, int field_value, 
     cls_105b3ee0_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pair_arg_lo, pair_arg_hi));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (field_value != 0) {
     write_two_fields_to_struct(obj, field_value, 7);
@@ -1053,7 +1053,7 @@ int gui_factory_new_icon_drawable(GuiComponentFactory *self, int field_value, vo
     cls_105b3ea0_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, (uint32_t)(pos_x), (uint32_t)(pos_y)));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (field_value != 0) {
     write_two_bytes_to_offset_0x24((int)obj, (short)field_value);
@@ -1085,7 +1085,7 @@ int gui_factory_new_rect_drawable(GuiComponentFactory *self, uint32_t color, uin
   if (obj != (cls_105b3d9c *)0x0) {
     cls_105b3d9c_new(obj);
     pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
-    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
     free_heap_block_if_flagged_1045bc54(pair_buf, 2);
     {
       vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);
@@ -1123,7 +1123,7 @@ int gui_factory_new_rounded_rect_drawable(GuiComponentFactory *self, uint32_t co
     cls_105b3e68_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   store_three_words_at_offset_0x24((int)(obj), (uint16_t)(width), (uint16_t)(height), (uint16_t)(color));
   return (int)obj;
@@ -1151,7 +1151,7 @@ int gui_factory_new_numeric_drawable(GuiComponentFactory *self, int format_ptr, 
     cls_105b3f00_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (format_ptr != 0) {
     store_three_field_record((int)obj, (uint16_t *)format_ptr, min_digits, max_digits == '\0');
@@ -1160,7 +1160,7 @@ int gui_factory_new_numeric_drawable(GuiComponentFactory *self, int format_ptr, 
 }
 
 /* @k10d gui_factory_new_progress_drawable @ 0x1049655a
- * name: verified (structural evidence: heap_alloc(0x30); cls_105b3cfc_new; alloc_two_word_pair; copy_two_shorts; store_four_words)
+ * name: verified (structural evidence: heap_alloc(0x30); gui_rect_frame_new; alloc_two_word_pair; copy_two_shorts; store_four_words)
  * unit: 199_settings_menu_manager
  * purpose:
  *   Allocates and constructs a progress drawable (0x30 bytes), initializing its dimensions,
@@ -1185,13 +1185,13 @@ int gui_factory_new_progress_drawable(GuiComponentFactory *self, uint16_t fill_c
     obj = (cls_105b3cfc *)0x0;
   }
   else {
-    cls_105b3cfc_new(obj);
+    gui_rect_frame_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(frame_.auStack_10, pos_x, pos_y));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(frame_.auStack_10, 2);
   fill_ptr[1] = fill_color;
-  store_four_words_at_struct_offsets((int)obj, width, height, 4, fill_ptr[1]);
+  gui_rect_frame_set_size_color((int)obj, width, height, 4, fill_ptr[1]);
   return (int)obj;
 }
 
@@ -1216,7 +1216,7 @@ int gui_factory_new_box_drawable(GuiComponentFactory *self, int fill_color, uint
     cls_105b3e0c_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   if (fill_color != 0) {
     store_value_at_offset_0x24_1048d938((int)obj, fill_color);
@@ -1244,7 +1244,7 @@ int gui_factory_new_overlay_drawable(GuiComponentFactory *self, uint32_t pos_x, 
     cls_105b3ec0_new(obj);
   }
   pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, pos_y));
-  copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+  gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
   free_heap_block_if_flagged_1045bc54(pair_buf, 2);
   return (int)obj;
 }
@@ -1266,7 +1266,7 @@ int gui_factory_new_text_left_drawable(GuiComponentFactory *self, int font_ptr, 
   if (obj != (cls_105d722c *)0x0) {
     cls_105d722c_new(obj);
     pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, (uint)pos_y));
-    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
     free_heap_block_if_flagged_1045bc54(pair_buf, 2);
     if (font_ptr != 0) {
       vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);
@@ -1293,7 +1293,7 @@ int gui_factory_new_text_centered_drawable(GuiComponentFactory *self, int font_p
   if (obj != (cls_105d71e4 *)0x0) {
     cls_105d71e4_new(obj);
     pair_result = (uintptr_t)(alloc_two_word_pair_1045bc2e(pair_buf, pos_x, (uint)pos_y));
-    copy_two_shorts_from_source((uint16_t *)(obj), (uint32_t *)(pair_result));
+    gui_drawable_set_pos((uint16_t *)(obj), (uint32_t *)(pair_result));
     free_heap_block_if_flagged_1045bc54(pair_buf, 2);
     if (font_ptr != 0) {
       vtbl_entry *vt = (vtbl_entry *)(uintptr_t)gui_drawable_vtable((void *)obj);

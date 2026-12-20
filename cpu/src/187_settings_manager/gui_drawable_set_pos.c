@@ -1,4 +1,4 @@
-/* @k10d copy_two_shorts_from_source @ 0x1048cc3e
+/* @k10d gui_drawable_set_pos @ 0x1048cc3e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 187_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void copy_two_shorts_from_source(uint16_t *dst, uint32_t *src)
+void gui_drawable_set_pos(uint16_t *dst, uint32_t *src)
 {
     uint32_t first_word;
     uint32_t second_word;

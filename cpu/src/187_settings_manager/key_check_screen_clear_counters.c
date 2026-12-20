@@ -1,6 +1,6 @@
-/* @k10d FUN_1048c3f4 @ 0x1048c3f4
+/* @k10d key_check_screen_clear_counters @ 0x1048c3f4
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 70 bytes)
- * unit: 187_settings_manager (address-natural: after register_visible_ui_items 0x1048b532)
+ * unit: 187_settings_manager (address-natural: after key_check_screen_render 0x1048b532)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void FUN_1048c3f4(int param_1)
+void key_check_screen_clear_counters(int param_1)
 
 {
   int iVar1;

@@ -1,4 +1,4 @@
-/* @k10d apply_bayer_pixel_mask @ 0x1048c506
+/* @k10d gui_drawable_draw_clipped @ 0x1048c506
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -18,7 +18,7 @@
 /* WARNING: Instruction at (ram,0x1048c606) overlaps instruction at (ram,0x1048c604)
     */
 
-void apply_bayer_pixel_mask(int param_1,int param_2)
+void gui_drawable_draw_clipped(int param_1,int param_2)
 
 {
   ushort uVar1;
@@ -87,7 +87,7 @@ void apply_bayer_pixel_mask(int param_1,int param_2)
   free_heap_if_flagged_1045c402(piVar6,2);
   iVar8 = *(int *)(*(int *)(param_1 + 0x1c) + 0x18);
   uVar3 = (((vtbl_entry*)(iVar8))[4].fn)(*(int *)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar8))[4].adj);
-  set_byte_at_offset_0x18(param_1,uVar3);
+  gui_drawable_set_visible(param_1,uVar3);
   (((vtbl_entry*)(*(int *)(param_1 + 0x20)))[2].fn)
             (((vtbl_entry*)(*(int *)(param_1 + 0x20)))[2].adj + param_1);
   if (frame_.aiStack_6c[0] == 0) {

@@ -1,4 +1,4 @@
-/* @k10d set_byte_at_offset_0x18 @ 0x1048cc98
+/* @k10d key_check_screen_reset_state @ 0x1048acd8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 187_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_byte_at_offset_0x18(int param_1,uint8_t param_2)
+void key_check_screen_reset_state(uint32_t param_x0)
 
 {
-  *(uint8_t *)(param_1 + 0x18) = param_2;
+  key_check_screen_clear_counters((int)(param_x0));
   return;
 }

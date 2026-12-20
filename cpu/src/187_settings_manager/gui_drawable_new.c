@@ -1,4 +1,4 @@
-/* @k10d cls_105b3cdc_new @ 0x1048c43a
+/* @k10d gui_drawable_new @ 0x1048c43a
  * name: verified (structural evidence: heap_alloc(0x24) when NULL; stores vtable 0x105b3cdc; returns param_1)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b3cdc_new(cls_105b3cdc *self)
+void gui_drawable_new(cls_105b3cdc *self)
 
 {
   /* Use existing object, or heap-allocate 0x24 bytes if self is NULL.

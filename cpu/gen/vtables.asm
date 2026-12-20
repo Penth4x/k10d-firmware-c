@@ -5785,18 +5785,18 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3ae4_delete
+	.DATA.L	_key_check_screen_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_two_mode_action
+	.DATA.L	_key_check_screen_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_three_steps
+	.DATA.L	_key_check_screen_on_enter
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_initializers_1048aa78
+	.DATA.L	_key_check_screen_on_exit
 	.SECTION	VT_105b3cdc, CONST, LOCATE=0x105b3cdc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_owned_1048c4e4
+	.DATA.L	_gui_drawable_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -5805,9 +5805,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3cfc_delete
+	.DATA.L	_gui_rect_frame_delete
 	.DATA.L	0x00000000
-	.DATA.L	_update_four_corner_positions
+	.DATA.L	_gui_rect_frame_draw
 	.SECTION	VT_105b3d34, CONST, LOCATE=0x105b3d34
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

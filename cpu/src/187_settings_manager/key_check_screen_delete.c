@@ -1,4 +1,4 @@
-/* @k10d cls_105b3ae4_delete @ 0x1048a9c4
+/* @k10d key_check_screen_delete @ 0x1048a9c4
  * name: verified (structural evidence: stores vtable 0x105b3ae4 to *this; heap_free(this) under (param_2 & 1))
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "svc_screen_base.h"
 
-void cls_105b3ae4_delete(cls_105b3ae4 *param_1,uint param_2)
+void key_check_screen_delete(cls_105b3ae4 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b3ae4 *)0x0) {

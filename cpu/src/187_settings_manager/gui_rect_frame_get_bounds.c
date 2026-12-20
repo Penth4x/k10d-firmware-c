@@ -1,6 +1,6 @@
-/* @k10d build_and_copy_twenty_byte_record_1048ce08 @ 0x1048ce08
+/* @k10d gui_rect_frame_get_bounds @ 0x1048ce08
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 187_settings_manager (address-natural: after update_four_corner_positions 0x1048cd80)
+ * unit: 187_settings_manager (address-natural: after gui_rect_frame_draw 0x1048cd80)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void build_and_copy_twenty_byte_record_1048ce08(int param_1,uint16_t *param_2)
+void gui_rect_frame_get_bounds(int param_1,uint16_t *param_2)
 
 {
   int iVar1;

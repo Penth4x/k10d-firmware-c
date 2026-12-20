@@ -9580,7 +9580,7 @@
 	.SECTION	FP_105b3ac8, CONST, LOCATE=0x105b3ac8
 	.DATA.L	_si_all_on_screen_task_loop
 	.SECTION	FP_105b3d18, CONST, LOCATE=0x105b3d18
-	.DATA.L	_build_and_copy_twenty_byte_record_1048ce08
+	.DATA.L	_gui_rect_frame_get_bounds
 	.SECTION	FP_105b3d20, CONST, LOCATE=0x105b3d20
 	.DATA.L	_FUN_1048d4c2
 	.SECTION	FP_105b3d28, CONST, LOCATE=0x105b3d28

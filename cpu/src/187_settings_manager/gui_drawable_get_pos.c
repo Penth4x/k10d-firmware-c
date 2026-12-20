@@ -1,6 +1,6 @@
-/* @k10d copy_two_words_to_buffer @ 0x1048cbd4
+/* @k10d gui_drawable_get_pos @ 0x1048cbd4
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 106 bytes)
- * unit: 187_settings_manager (address-natural: after init_object_with_two_ids_1048caee 0x1048caee)
+ * unit: 187_settings_manager (address-natural: after gui_drawable_bind_surface 0x1048caee)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void copy_two_words_to_buffer(int param_1,ushort *param_2)
+void gui_drawable_get_pos(int param_1,ushort *param_2)
 
 {
   /* Cfront struct-return temporary at stock FP-0x20 (Ghidra: stack0xffffffe0); bytes 4..11 are used,

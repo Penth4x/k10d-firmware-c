@@ -382,7 +382,7 @@ void svc_menu_host_enter_mode(ServiceMenuHost *self, int mode)
     blk = (uint32_t)(uintptr_t)modset_parser_singleton();
   }
   else if (mode == 2) {
-    blk = get_singleton_object_ptr();
+    blk = key_check_screen_get_instance();
   }
   else {
     if (mode != 3) {

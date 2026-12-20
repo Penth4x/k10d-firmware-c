@@ -1,4 +1,4 @@
-/* @k10d cls_105b3cfc_new_2 @ 0x1048ccda
+/* @k10d gui_rect_frame_new_init @ 0x1048ccda
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105b3cfc; returns param_1)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b3cfc_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
+int gui_rect_frame_new_init(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
                       uint32_t param_5,uint32_t param_6,uint16_t param_7,uint32_t param_8,
                       byte param_9,byte param_10)
 

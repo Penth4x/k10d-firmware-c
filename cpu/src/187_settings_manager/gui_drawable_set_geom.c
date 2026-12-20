@@ -1,6 +1,6 @@
-/* @k10d FUN_1048cc66 @ 0x1048cc66
+/* @k10d gui_drawable_set_geom @ 0x1048cc66
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 38 bytes)
- * unit: 187_settings_manager (address-natural: after copy_two_shorts_from_source 0x1048cc3e)
+ * unit: 187_settings_manager (address-natural: after gui_drawable_set_pos 0x1048cc3e)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void FUN_1048cc66(uint16_t *param_1,int param_2,uint16_t param_3,uint16_t param_4,
+void gui_drawable_set_geom(uint16_t *param_1,int param_2,uint16_t param_3,uint16_t param_4,
                  uint8_t param_5,uint8_t param_6)
 
 {

@@ -16,7 +16,7 @@ int cls_105b3ea0_new(cls_105b3ea0 *param_1)
 {
   if ((param_1 != (cls_105b3ea0 *)0x0) ||
      (param_1 = (cls_105b3ea0 *)heap_alloc((void *)0x28), (cls_105b3cdc *)param_1 != (cls_105b3cdc *)0x0)) {
-    cls_105b3cdc_new((cls_105b3cdc *)param_1);
+    gui_drawable_new((cls_105b3cdc *)param_1);
     ((cls_105b3cdc *)param_1)->field_0x20 = (uint32_t)&DAT_105b3ea0/*ROM*/;
     ((cls_105b3cdc *)param_1)->field14_0x24 = 0;
   }

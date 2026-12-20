@@ -30,7 +30,7 @@ ushort * cls_105b3ec0_new_2(ushort *param_1,int param_2,uint32_t param_3,uint32_
      (param_1 = (ushort *)heap_alloc((void *)0x30), puVar7 = puVar6, param_1 != (ushort *)0x0)) {
     puVar7[3] = param_7;
     puVar7[7] = param_8;
-    cls_105b3cdc_new_2(param_1,param_2,param_3,param_4,puVar7[3],puVar7[7]);
+    gui_drawable_new_init(param_1,param_2,param_3,param_4,puVar7[3],puVar7[7]);
     *(void **)(param_1 + 0x10) = &DAT_105b3ec0/*ROM*/;
     param_1[0x12] = param_5;
     param_1[0x13] = param_6;

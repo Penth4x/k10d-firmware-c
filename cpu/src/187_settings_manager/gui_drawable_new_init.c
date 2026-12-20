@@ -1,4 +1,4 @@
-/* @k10d cls_105b3cdc_new_2 @ 0x1048c48e
+/* @k10d gui_drawable_new_init @ 0x1048c48e
  * name: verified (structural evidence: heap_alloc(0x24) when NULL; stores vtable 0x105b3cdc; returns param_1)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b3cdc_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+void gui_drawable_new_init(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                        uint8_t param_5,uint8_t param_6)
 
 {

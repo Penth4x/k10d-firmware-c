@@ -1,4 +1,4 @@
-/* @k10d call_two_initializers_1048aa78 @ 0x1048aa78
+/* @k10d key_check_screen_on_exit @ 0x1048aa78
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "svc_screen_base.h"
 
-void call_two_initializers_1048aa78(cls_105b3ae4 *param_1)
+void key_check_screen_on_exit(cls_105b3ae4 *param_1)
 
 {
   svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));

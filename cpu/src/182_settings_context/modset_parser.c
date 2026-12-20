@@ -732,7 +732,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
                         }
                       }
                       else {
-                        frame_.next_scr = get_singleton_object_ptr();
+                        frame_.next_scr = key_check_screen_get_instance();
                       }
                     }
                     else {

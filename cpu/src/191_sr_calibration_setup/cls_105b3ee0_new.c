@@ -16,7 +16,7 @@ int cls_105b3ee0_new(cls_105b3ee0 *self)
 {
   if ((self != NULL) ||
      (self = (cls_105b3ee0 *)heap_alloc((void *)0x34), self != NULL)) {
-    cls_105b3cdc_new((cls_105b3cdc *)self);
+    gui_drawable_new((cls_105b3cdc *)self);
     self->field_0x20 = (uint32_t)&DAT_105b3ee0/*ROM*/;
     self->field_0x24 = 0x7;
     self->field_0x26 = 0x0;

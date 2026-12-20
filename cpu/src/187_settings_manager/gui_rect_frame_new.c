@@ -1,4 +1,4 @@
-/* @k10d cls_105b3cfc_new @ 0x1048cc9e
+/* @k10d gui_rect_frame_new @ 0x1048cc9e
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105b3cfc; returns param_1)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b3d9c * cls_105b3cfc_new(cls_105b3cfc *param_1)
+cls_105b3d9c * gui_rect_frame_new(cls_105b3cfc *param_1)
 
 {
   if ((param_1 != (cls_105b3cfc *)0x0) ||

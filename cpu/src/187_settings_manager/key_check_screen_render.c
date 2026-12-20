@@ -1,4 +1,4 @@
-/* @k10d register_visible_ui_items @ 0x1048b532
+/* @k10d key_check_screen_render @ 0x1048b532
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 187_settings_manager (unit names are model-proposed)
  * purpose:
@@ -21,7 +21,7 @@
 #include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
-void register_visible_ui_items(int param_1,int *param_2,int param_3,char *param_4)
+void key_check_screen_render(int param_1,int *param_2,int param_3,char *param_4)
 
 {
   uint16_t uVar1;

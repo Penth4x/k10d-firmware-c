@@ -464,7 +464,7 @@
 	.SECTION	DP_1001e114, CONST, LOCATE=0x1001e114
 	.DATA.L	_si_all_on_screen_delete
 	.SECTION	DP_1001e128, CONST, LOCATE=0x1001e128
-	.DATA.L	_cls_105b3ae4_delete
+	.DATA.L	_key_check_screen_delete
 	.SECTION	DP_1001e164, CONST, LOCATE=0x1001e164
 	.DATA.L	_osd_blitter_delete
 	.SECTION	DP_1001e178, CONST, LOCATE=0x1001e178

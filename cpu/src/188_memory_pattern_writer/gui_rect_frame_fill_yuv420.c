@@ -1,4 +1,4 @@
-/* @k10d fill_bayer_pattern_region @ 0x1048cef2
+/* @k10d gui_rect_frame_fill_yuv420 @ 0x1048cef2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 188_memory_pattern_writer (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void fill_bayer_pattern_region(int param_1,int param_2,int param_3,int param_4,ushort param_5)
+void gui_rect_frame_fill_yuv420(int param_1,int param_2,int param_3,int param_4,ushort param_5)
 
 {
   int iVar1;

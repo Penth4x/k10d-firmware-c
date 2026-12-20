@@ -1,4 +1,4 @@
-/* @k10d call_0x1048c3f4 @ 0x1048acd8
+/* @k10d gui_drawable_set_surface @ 0x1048cc92
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 187_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,9 +6,9 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_0x1048c3f4(uint32_t param_x0)
+void gui_drawable_set_surface(void *param_1,uint32_t param_2)
 
 {
-  FUN_1048c3f4((int)(param_x0));
+  *(uint32_t *)((int)param_1 + 0x1c) = param_2;
   return;
 }

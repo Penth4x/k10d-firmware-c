@@ -26,7 +26,7 @@ cls_105b3e0c_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param
      (param_1 = (uint16_t *)heap_alloc((void *)0x28), puVar2 = puVar1, param_1 != (uint16_t *)0x0)) {
     puVar2[3] = param_6;
     puVar2[7] = param_7;
-    cls_105b3cdc_new_2(param_1,param_2,param_3,param_4,puVar2[3],puVar2[7]);
+    gui_drawable_new_init(param_1,param_2,param_3,param_4,puVar2[3],puVar2[7]);
     *(void **)(param_1 + 0x10) = &DAT_105b3e0c/*ROM*/;
     *(uint32_t *)(param_1 + 0x12) = param_5;
   }

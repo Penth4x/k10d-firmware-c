@@ -58,7 +58,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
       pcVar7 = (cls_105b3cfc *)0x0;
     }
     else {
-      cls_105b3cfc_new(pcVar7);
+      gui_rect_frame_new(pcVar7);
     }
     (*(code *)piVar11[0x21])((int)piVar9 + (int)sVar1,pcVar7,0);
     iVar12 = *(int *)&((cls_105b49ec *)param_1)->field_0x2c;

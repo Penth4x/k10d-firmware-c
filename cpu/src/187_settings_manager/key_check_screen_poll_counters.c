@@ -1,4 +1,4 @@
-/* @k10d poll_key_states_and_update_counters @ 0x1048ace6
+/* @k10d key_check_screen_poll_counters @ 0x1048ace6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 187_settings_manager (unit names are model-proposed)
  * @end */
@@ -8,7 +8,7 @@
 #include "cpucom_lens_info.h"
 #include "cpucom_status_channel.h"
 
-void poll_key_states_and_update_counters(int param_1,int *param_2)
+void key_check_screen_poll_counters(int param_1,int *param_2)
 
 {
   byte bVar1;
@@ -411,7 +411,7 @@ LAB_1048ad20:
     *(char *)(param_1 + 0x11c) = (char)iVar2;
   }
   empty_stub_function_103b76f0(0);
-  register_visible_ui_items(param_1,param_2,*(char *)(param_1 + 0x11d) == '\0',(char *)__frv_reg_unset(7));
+  key_check_screen_render(param_1,param_2,*(char *)(param_1 + 0x11d) == '\0',(char *)__frv_reg_unset(7));
   empty_noop_stub_103b76f2(0);
   *(uint8_t *)(param_1 + 0x11d) = 1;
   cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(acStack_54), 2);
