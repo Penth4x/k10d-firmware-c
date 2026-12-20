@@ -26,8 +26,8 @@ uint32_t initialize_object_subsystem_104a33da(int param_1)
   uint32_t uVar5;
   uint32_t auStack_10[2];
   
-  iVar1 = (uint32_t)(cls_105b5bd0_new((cls_105b5bd0 *)0x0));
-  iVar2 = cls_105b5b6c_new((cls_105b5b6c *)0x0);
+  iVar1 = (uint32_t)(exif_jpeg_packer_new((cls_105b5bd0 *)0x0));
+  iVar2 = exif_jpeg_srgb_builder_new((cls_105b5b6c *)0x0);
   uVar3 = (uint32_t)(cls_105b609c_new((cls_105b609c *)0x0));
   auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
   uVar5 = 0;

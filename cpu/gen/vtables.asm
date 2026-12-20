@@ -6255,23 +6255,23 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5b0c_delete
+	.DATA.L	_exif_jpeg_adobergb_builder_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_timer_and_vcalls_1049cca8
+	.DATA.L	_exif_jpeg_adobergb_builder_init_schema
 	.SECTION	VT_105b5b6c, CONST, LOCATE=0x105b5b6c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5b6c_delete
+	.DATA.L	_exif_jpeg_srgb_builder_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_timer_and_vcalls_1049e204
+	.DATA.L	_exif_jpeg_srgb_builder_init_schema
 	.SECTION	VT_105b5bd0, CONST, LOCATE=0x105b5bd0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b5bd0_delete
+	.DATA.L	_exif_jpeg_packer_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_range_from_pair
+	.DATA.L	_exif_jpeg_packer_set_buffer
 	.SECTION	VT_105b5c34, CONST, LOCATE=0x105b5c34
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

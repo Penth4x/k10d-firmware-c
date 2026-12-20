@@ -10484,37 +10484,37 @@
 	.SECTION	FP_105b5888, CONST, LOCATE=0x105b5888
 	.DATA.L	_exif_makernote_visitor_end_ifd
 	.SECTION	FP_105b5b28, CONST, LOCATE=0x105b5b28
-	.DATA.L	_return_1_stub_1049cd36
+	.DATA.L	_exif_jpeg_adobergb_builder_is_ready
 	.SECTION	FP_105b5b30, CONST, LOCATE=0x105b5b30
-	.DATA.L	_call_helper_on_five_struct_fields
+	.DATA.L	_exif_jpeg_adobergb_builder_reset_ifds
 	.SECTION	FP_105b5b38, CONST, LOCATE=0x105b5b38
-	.DATA.L	_init_and_validate_object_fields
+	.DATA.L	_exif_jpeg_adobergb_builder_emit_exif
 	.SECTION	FP_105b5b40, CONST, LOCATE=0x105b5b40
 	.DATA.L	_return_0_stub_104a739a
 	.SECTION	FP_105b5b88, CONST, LOCATE=0x105b5b88
-	.DATA.L	_return_1_stub_1049e286
+	.DATA.L	_exif_jpeg_srgb_builder_is_ready
 	.SECTION	FP_105b5b90, CONST, LOCATE=0x105b5b90
-	.DATA.L	_call_helper_on_five_offsets_1049e28a
+	.DATA.L	_exif_jpeg_srgb_builder_reset_ifds
 	.SECTION	FP_105b5b98, CONST, LOCATE=0x105b5b98
-	.DATA.L	_init_object_and_dispatch_slot2_1049e2d4
+	.DATA.L	_exif_jpeg_srgb_builder_emit_exif
 	.SECTION	FP_105b5ba0, CONST, LOCATE=0x105b5ba0
 	.DATA.L	_return_0_stub_104a739a
 	.SECTION	FP_105b5bec, CONST, LOCATE=0x105b5bec
-	.DATA.L	_FUN_1049f692
+	.DATA.L	_exif_jpeg_packer_init_app1_hdr
 	.SECTION	FP_105b5bf4, CONST, LOCATE=0x105b5bf4
-	.DATA.L	_empty_stub_1049f6cc
+	.DATA.L	_exif_jpeg_packer_noop
 	.SECTION	FP_105b5bfc, CONST, LOCATE=0x105b5bfc
-	.DATA.L	_init_object_with_pointer_and_vcall_1049f6ce
+	.DATA.L	_exif_jpeg_packer_pack_capture
 	.SECTION	FP_105b5c04, CONST, LOCATE=0x105b5c04
-	.DATA.L	_init_object_with_pointer_and_vcall_1049f70a
+	.DATA.L	_exif_jpeg_packer_pack_reencode
 	.SECTION	FP_105b5c0c, CONST, LOCATE=0x105b5c0c
-	.DATA.L	_FUN_1049f748
+	.DATA.L	_exif_jpeg_packer_get_hdr_size
 	.SECTION	FP_105b5c14, CONST, LOCATE=0x105b5c14
 	.DATA.L	_iterate_and_apply_virtual_ops
 	.SECTION	FP_105b5c1c, CONST, LOCATE=0x105b5c1c
-	.DATA.L	_FUN_1049f752
+	.DATA.L	_exif_jpeg_packer_get_segment
 	.SECTION	FP_105b5c24, CONST, LOCATE=0x105b5c24
-	.DATA.L	_return_2_stub_1049f762
+	.DATA.L	_exif_jpeg_packer_get_seg_count
 	.SECTION	FP_105b5c50, CONST, LOCATE=0x105b5c50
 	.DATA.L	_return_1_stub_1049fb7c
 	.SECTION	FP_105b5c58, CONST, LOCATE=0x105b5c58
