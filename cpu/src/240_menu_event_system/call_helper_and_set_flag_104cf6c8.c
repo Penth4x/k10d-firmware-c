@@ -14,11 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect_frame.h"
 
 void call_helper_and_set_flag_104cf6c8(int *param_1,uint16_t param_2)
 
 {
-  gui_rect_frame_set_border_width(*param_1,param_2);
+  gui_rect_frame_set_border_width((GuiRectFrame *)(uintptr_t)(*param_1),param_2);
   *(uint8_t *)((int)param_1 + 9) = 1;
   return;
 }

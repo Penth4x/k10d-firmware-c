@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_check_screen.h"
 #include "service_ctrl.h"
 #include "svc_screen_base.h"
 #include "release_aging_screen.h"

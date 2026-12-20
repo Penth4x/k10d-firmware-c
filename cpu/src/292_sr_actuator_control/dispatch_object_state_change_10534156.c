@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_drawable.h"
 #include "gui_component.h"
 
 uint32_t dispatch_object_state_change_10534156(cls_1061e4c0 *param_1)
@@ -32,7 +33,7 @@ uint32_t dispatch_object_state_change_10534156(cls_1061e4c0 *param_1)
     iVar1 = gui_component_is_visible((GuiComponent *)(uintptr_t)(param_1));
     if ((iVar1 != 0) && (iVar1 = param_1->field_0x10, iVar1 != 0)) {
       uVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
-      gui_drawable_bind_surface(uVar2);
+      gui_drawable_bind_surface((GuiDrawable *)(uintptr_t)(uVar2));
     }
     (((vtbl_entry*)(param_1->field_0xc))[21].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0xc))[21].adj,0);

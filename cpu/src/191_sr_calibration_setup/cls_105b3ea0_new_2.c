@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_drawable.h"
 
 int cls_105b3ea0_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
                       uint16_t param_5,uint8_t param_6,uint8_t param_7)
@@ -26,7 +27,7 @@ int cls_105b3ea0_new_2(int param_1,void *param_2,uint32_t param_3,uint32_t param
      (pv_alloc_ = heap_alloc((void *)0x28), param_1 = (uintptr_t)pv_alloc_, puVar2 = puVar1, (uint16_t *)param_1 != (uint16_t *)0x0)) {
     puVar2[3] = param_6;
     puVar2[7] = param_7;
-    gui_drawable_new_init((uint16_t *)param_1,(int)param_2,param_3,param_4,puVar2[3],puVar2[7]);
+    gui_drawable_new_init((GuiDrawable *)(uintptr_t)((uint16_t *)param_1),(int)param_2,param_3,param_4,puVar2[3],puVar2[7]);
     *(void **)(param_1 + 0x20) = &DAT_105b3ea0/*ROM*/;
     *(uint16_t *)(param_1 + 0x24) = param_5;
   }

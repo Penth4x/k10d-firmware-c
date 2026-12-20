@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_rect_frame.h"
 #include "gui_rect.h"
 #include "gui_leaf.h"
 
@@ -58,7 +59,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
       pcVar7 = (cls_105b3cfc *)0x0;
     }
     else {
-      gui_rect_frame_new(pcVar7);
+      gui_rect_frame_new((GuiRectFrame *)(uintptr_t)(pcVar7));
     }
     (*(code *)piVar11[0x21])((int)piVar9 + (int)sVar1,pcVar7,0);
     iVar12 = *(int *)&((cls_105b49ec *)param_1)->field_0x2c;

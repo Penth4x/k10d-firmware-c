@@ -6812,36 +6812,6 @@ void loop_call_two_helpers(uint32_t param_1,uint32_t param_2,uint32_t param_3);
 void loop_call_helper_52_times(uint32_t param_1,uint param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5);
 void call_helper_with_fixed_args_10485f16(uint32_t param_1,uint32_t param_2);
-int key_check_screen_new(cls_105b3ae4 *param_1);
-void key_check_screen_delete(cls_105b3ae4 *param_1,uint param_2);
-uint32_t key_check_screen_get_instance(void);
-cls_105b3ae4 * key_check_screen_on_event(cls_105b3ae4 *param_1,int param_2,int *param_3);
-cls_105b3ae4 * key_check_screen_on_enter(cls_105b3ae4 *param_1);
-void key_check_screen_on_exit(cls_105b3ae4 *param_1);
-void key_check_screen_handle_keys(int *param_1,int *param_2);
-void key_check_screen_reset_state(uint32_t param_x0);
-void key_check_screen_poll_counters(int param_1,int *param_2);
-void key_check_screen_render(int param_1,int *param_2,int param_3,char *param_4);
-void gui_drawable_new(cls_105b3cdc *self);
-void gui_drawable_new_init(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
-                       uint8_t param_5,uint8_t param_6);
-void gui_drawable_delete(int param_1,uint param_2);
-void gui_drawable_draw_clipped(int param_1,int param_2);
-void gui_drawable_bind_surface(int param_1);
-void gui_drawable_set_pos(uint16_t *dst, uint32_t *src);
-void gui_drawable_set_dirty(int param_1,uint8_t param_2);
-void gui_drawable_set_surface(void *param_1,uint32_t param_2);
-void gui_drawable_set_visible(int param_1,uint8_t param_2);
-cls_105b3d9c * gui_rect_frame_new(cls_105b3cfc *param_1);
-int gui_rect_frame_new_init(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,
-                      uint32_t param_5,uint32_t param_6,uint16_t param_7,uint32_t param_8,
-                      byte param_9,byte param_10);
-void gui_rect_frame_delete(cls_105b3cfc *param_1,uint param_2);
-void gui_rect_frame_draw(cls_105b3cfc *param_1);
-void gui_rect_frame_set_size_color(int param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4,
-                 uint16_t param_5);
-void gui_rect_frame_set_border_width(int param_1,uint16_t param_2);
-void gui_rect_frame_fill_yuv420(int param_1,int param_2,int param_3,int param_4,ushort param_5);
 int cls_105b3d34_new(cls_105b3d34 *param_1);
 uint16_t * cls_105b3d34_new_2(uint16_t *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                   uint32_t param_5,uint16_t param_6,uint16_t param_7,uint16_t param_8,
@@ -12652,7 +12622,6 @@ byte FUN_1045c808(int param_1);
 void FUN_1047bc36(int param_1);
 uint32_t FUN_1047e63e(int param_1);
 uint32_t FUN_104836de(int param_1);
-void gui_drawable_set_geom(uint16_t *param_1,int param_2,uint16_t param_3,uint16_t param_4, uint8_t param_5,uint8_t param_6);
 void FUN_1048d4c2(int param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4);
 void FUN_1048ef1a(int param_1,uint16_t param_2);
 
@@ -13487,7 +13456,6 @@ void FUN_1047f6b0(int *param_1,uint32_t param_2);
 void FUN_1047f6c0(int *param_1,uint32_t param_2);
 void FUN_1047f8b2(int *param_1,uint32_t param_2);
 uint FUN_10480be4(uint param_1);
-void key_check_screen_clear_counters(int param_1);
 void FUN_1048f148(int param_1,uint16_t param_2);
 void FUN_1048f14e(int param_1,uint16_t param_2,uint16_t param_3);
 bool FUN_1048f94e(int param_1);
@@ -15038,7 +15006,6 @@ uint32_t empty_stub_10485f34(uint32_t param_1);
 uint32_t empty_stub_10485f36(uint32_t param_1);
 uint32_t empty_stub_10485f38(uint32_t param_1);
 uint32_t empty_stub_10485f3a(uint32_t param_1);
-void gui_drawable_stub_noop(void);
 void FUN_1048d246(int param_1,uint32_t param_2,uint16_t param_3);
 void FUN_1048d4d0(int param_1,uint16_t param_2);
 void build_and_copy_struct(int param_1,uint16_t *param_2);
@@ -15645,7 +15612,6 @@ void transform_and_copy_six_words(int param_1,int param_2);
 void copy_two_word_block_via_helper(int param_1, uint32_t param_x1);
 void copy_two_word_blocks_via_helper(int param_1, uint32_t param_x1);
 void compute_and_store_vector_delta(int param_1,int *param_2,int *param_3);
-void gui_drawable_get_pos(int param_1,ushort *param_2);
 void copy_two_words_from_struct(int param_1,int param_2);
 void transform_and_copy_two_words(int param_1,int param_2);
 void copy_two_word_pair_to_buffer(int param_1,uint32_t *param_2);
@@ -15672,7 +15638,6 @@ void transform_and_write_vector(int param_1,int param_2);
 void transform_and_store_vector_10387478(int param_1,int param_2);
 int FUN_104516b8(void);
 uint32_t return_3_stub_1045b05a(void);
-void gui_rect_frame_get_bounds(int param_1,uint16_t *param_2);
 void copy_struct_with_two_subobjects_1048d17a(int param_1,uint16_t *param_2);
 void copy_struct_with_two_subobjects_1048d3e6(int param_1,uint16_t *param_2);
 void build_and_copy_twenty_byte_record_1048dcd2(int param_1,uint16_t *param_2);

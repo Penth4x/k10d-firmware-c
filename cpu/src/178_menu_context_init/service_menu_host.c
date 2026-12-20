@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_check_screen.h"
 #include "fw_ver_screen.h"
 #include "modset_parser.h"
 #include "osd_blitter.h"
@@ -382,7 +383,7 @@ void svc_menu_host_enter_mode(ServiceMenuHost *self, int mode)
     blk = (uint32_t)(uintptr_t)modset_parser_singleton();
   }
   else if (mode == 2) {
-    blk = key_check_screen_get_instance();
+    blk = (uint32_t)(uintptr_t)key_check_screen_get_instance();
   }
   else {
     if (mode != 3) {

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_drawable.h"
 
 void cls_105b3ec0_delete(cls_105b3ec0 *param_1,uint param_2)
 
@@ -26,7 +27,7 @@ void cls_105b3ec0_delete(cls_105b3ec0 *param_1,uint param_2)
     if (iVar1 != 0) {
       (((vtbl_entry*)(*(int *)(iVar1 + 0x20)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x20) + 8) + iVar1,3);
     }
-    gui_drawable_delete((int)(param_1),(uint)(0));
+    gui_drawable_delete((GuiDrawable *)(uintptr_t)((int)(param_1)),(uint)(0));
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

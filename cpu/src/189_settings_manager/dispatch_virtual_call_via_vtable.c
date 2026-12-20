@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_drawable.h"
 
 void dispatch_virtual_call_via_vtable(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5,uint16_t param_6)
@@ -20,7 +21,7 @@ void dispatch_virtual_call_via_vtable(int param_1,uint32_t param_2,uint32_t para
 {
   int iVar1;
   
-  gui_drawable_set_geom((uint16_t *)(*(uint32_t *)(param_1 + 0x30)), (int)(param_1 + 4), (uint16_t)(param_2), (uint16_t)(param_3), (uint8_t)(*(uint8_t *)(param_1 + 0x18)), (uint8_t)(*(uint8_t *)(param_1 + 0x19)));   /* stack args: stock stb @(r15+3/+7) */
+  gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(*(uint32_t *)(param_1 + 0x30))), (int)(param_1 + 4), (uint16_t)(param_2), (uint16_t)(param_3), (uint8_t)(*(uint8_t *)(param_1 + 0x18)), (uint8_t)(*(uint8_t *)(param_1 + 0x19)));   /* stack args: stock stb @(r15+3/+7) */
   iVar1 = *(int *)(*(int *)(param_1 + 0x30) + 0x20);
   (((vtbl_entry*)(iVar1))[4].fn)
             (*(int *)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[4].adj,param_4,param_5,param_6);

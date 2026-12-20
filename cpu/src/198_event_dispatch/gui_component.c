@@ -29,6 +29,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_drawable.h"
 #include "gui_component.h"
 
 /* @k10d gui_component_set_drawable_flag @ 0x10493bf8
@@ -39,7 +40,7 @@
  * @end */
 void gui_component_set_drawable_flag(GuiComponent *self, uint8_t flag)
 {
-  gui_drawable_set_dirty((uint32_t)(uintptr_t)self->drawable, flag);
+  gui_drawable_set_dirty((GuiDrawable *)(uintptr_t)((uint32_t)(uintptr_t)self->drawable), flag);
 }
 
 /* @k10d gui_component_set_pos @ 0x10493c08
@@ -48,7 +49,7 @@ void gui_component_set_drawable_flag(GuiComponent *self, uint8_t flag)
  * @end */
 void gui_component_set_pos(GuiComponent *self, uint32_t pos_ptr)
 {
-  gui_drawable_set_pos((uint16_t *)self->drawable, (uint32_t *)(uintptr_t)pos_ptr);
+  gui_drawable_set_pos((GuiDrawable *)(uintptr_t)((uint16_t *)self->drawable), (uint32_t *)(uintptr_t)pos_ptr);
   self->dirty = 1;
 }
 
@@ -63,7 +64,7 @@ void gui_component_get_pos(void *out_pos, GuiComponent *self)
   uint32_t *out = (uint32_t *)out_pos;
   uint32_t pos_pair[2];
 
-  gui_drawable_get_pos((int)pos_pair, (ushort *)self->drawable);
+  gui_drawable_get_pos((int)pos_pair,(GuiDrawable *)(uintptr_t)((ushort *)self->drawable));
   out[1] = pos_pair[1];
   out[0] = pos_pair[0];
 }
@@ -293,7 +294,7 @@ GuiComponent *gui_component_match_id(GuiComponent *self, int id)
 void gui_component_set_drawable_style(GuiComponent *self, uint32_t style)
 {
   if (self->drawable != NULL) {
-    gui_drawable_set_surface(self->drawable, style);
+    gui_drawable_set_surface((GuiDrawable *)(uintptr_t)(self->drawable), style);
   }
 }
 
@@ -304,6 +305,6 @@ void gui_component_set_drawable_style(GuiComponent *self, uint32_t style)
 void gui_component_set_drawable_mask(GuiComponent *self, uint32_t mask)
 {
   if (self->drawable != NULL) {
-    gui_drawable_draw_clipped((uint32_t)(uintptr_t)self->drawable, mask);
+    gui_drawable_draw_clipped((GuiDrawable *)(uintptr_t)((uint32_t)(uintptr_t)self->drawable), mask);
   }
 }

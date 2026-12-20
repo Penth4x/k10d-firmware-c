@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "key_check_screen.h"
 #include "svc_screen_base.h"
 #include "service_ctrl.h"
 #include "sdfs.h"
@@ -732,7 +733,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
                         }
                       }
                       else {
-                        frame_.next_scr = key_check_screen_get_instance();
+                        frame_.next_scr = (uint32_t)(uintptr_t)key_check_screen_get_instance();
                       }
                     }
                     else {

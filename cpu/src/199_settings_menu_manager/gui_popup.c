@@ -27,6 +27,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_drawable.h"
 #include "gui_container.h"
 #include "gui_component.h"
 #include "gui_item.h"
@@ -397,7 +398,7 @@ void gui_popup_move_focus_to_preview(GuiPopupWindow *self)
   destroy_text_widget(frame_.aiStack_2c + 1, 2);
   pos_x = read_first_word_1045bd4c((uint32_t *)self->preview_pos);
   pos_y = get_second_word_of_struct((uint32_t *)self->preview_pos);
-  gui_drawable_set_geom((uint16_t *)(drawable), (int)(frame_.aiStack_2c[0]), (uint16_t)(pos_x & 0xffff), (uint16_t)(pos_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
+  gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(drawable)), (int)(frame_.aiStack_2c[0]), (uint16_t)(pos_x & 0xffff), (uint16_t)(pos_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
 }
 
 /* @k10d gui_popup_restore_focus_rect @ 0x10495120
@@ -418,7 +419,7 @@ void gui_popup_restore_focus_rect(GuiPopupWindow *self)
   drawable = (int)vt[18].fn((int)(uintptr_t)focused + (int)vt[18].adj);
   saved_x = call_single_helper_1045c0f2((uint32_t *)self->saved_rect);
   saved_y = call_single_helper_with_param_1045c10e((int)self->saved_rect);
-  gui_drawable_set_geom((uint16_t *)(drawable), (int)(drawable + 4), (uint16_t)(saved_x & 0xffff), (uint16_t)(saved_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
+  gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(drawable)), (int)(drawable + 4), (uint16_t)(saved_x & 0xffff), (uint16_t)(saved_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
 }
 
 /* @k10d gui_popup_clear_osd_region @ 0x10495188
