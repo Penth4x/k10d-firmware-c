@@ -29,7 +29,7 @@ JpegExifReader *jpeg_exif_reader_new(JpegExifReader *self)
     self->makernote_codec_hdr = (void *)0x0;
     self->makernote_visitor = (void *)0x0;
     cls_105d677c_new(&self->tiff_io);
-    alloc_and_init_object_1049c2dc(&self->ifd_walker);
+    tiff_header_reader_new(&self->ifd_walker);
     self->active_subimage = -1;
   }
   return self;
@@ -49,7 +49,7 @@ void jpeg_exif_reader_delete(JpegExifReader *self, uint flags)
 {
   if (self != (JpegExifReader *)0x0) {
     self->base.vtable = 0x105b5628/*ROM*/;
-    destroy_and_free_object(&self->ifd_walker, 2);
+    tiff_header_reader_delete(&self->ifd_walker, 2);
     cls_105d677c_delete(&self->tiff_io, 2);
     exif_image_reader_base_delete(&self->base, 0);
     if ((flags & 1) != 0) {
@@ -199,7 +199,7 @@ void jpeg_exif_reader_read_stream(JpegExifReader *self, int param_2)
   int *piVar1;
   int iVar2;
   
-  forward_two_args_to_helper_1049c38e(&self->ifd_walker, *(uint32_t *)(param_2 + 8));
+  tiff_header_reader_free_tree(&self->ifd_walker, *(uint32_t *)(param_2 + 8));
   piVar1 = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);
   iVar2 = *piVar1;
   (((vtbl_entry*)(iVar2))[3].fn)
@@ -342,11 +342,11 @@ uint32_t jpeg_exif_reader_parse_app1(JpegExifReader *self, int param_2)
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * purpose:
- *   Allocates a resource via call_virtual_method_if_flag_set, links it into the object at
+ *   Allocates a resource via tiff_header_reader_read_ifd0, links it into the object at
  *   param_1, and initializes it via traverse_tree_with_virtual_handlers.
  * summary:
  *   Calls get_or_create_singleton_object_10516ff2 to get a parameter, then calls
- *   call_virtual_method_if_flag_set with offsets from param_1. If successful, stores the
+ *   tiff_header_reader_read_ifd0 with offsets from param_1. If successful, stores the
  *   result in param_2+8, updates a pointer at param_1+0x14, and calls
  *   traverse_tree_with_virtual_handlers. Finally calls jpeg_exif_reader_parse_makernote
  *   if the initialization succeeds. The specific subsystem is not identifiable from the
@@ -360,7 +360,7 @@ int jpeg_exif_reader_walk_ifds(JpegExifReader *self, int param_2)
   int iVar3;
   
   uVar1 = get_or_create_singleton_object_10516ff2();
-  iVar2 = call_virtual_method_if_flag_set((char *)&self->ifd_walker, (int *)&self->tiff_io, uVar1);
+  iVar2 = tiff_header_reader_read_ifd0((char *)&self->ifd_walker, (int *)&self->tiff_io, uVar1);
   iVar3 = 0;
   if (iVar2 != 0) {
     *(int *)(param_2 + 8) = iVar2;
@@ -494,7 +494,7 @@ uint32_t jpeg_exif_reader_match_exif_header(JpegExifReader *self)
  *   The function takes an object pointer, extracts a data pointer and a handler object, and
  *   invokes two virtual methods (slots 5 and 3) on the handler. If the second call returns
  *   non-zero, it initializes a state object (param_1+0x24) using data from the event, calls
- *   an unknown handler (match_two_byte_pattern), and updates the state object's status
+ *   an unknown handler (tiff_byte_order_util_decode), and updates the state object's status
  *   based on whether the handler returned 1 or 2. The specific camera subsystem is not
  *   identifiable from the provided callees.
  * @end */
@@ -522,8 +522,8 @@ uint32_t jpeg_exif_reader_parse_tiff_header(JpegExifReader *self)
     store_two_words_at_offset((uint32_t)(pcVar3),self->base.record->header[3],
                  self->base.record->header[4]);
     store_three_words_at_offset_0x14((uint32_t)(pcVar3),(uint32_t)(uintptr_t)self->base.file_io,uVar4,0xc);
-    uVar2 = get_or_init_sram_buffer_1049c57c();
-    iVar5 = match_two_byte_pattern(uVar2,auStack_a);
+    uVar2 = tiff_byte_order_util_get_instance();
+    iVar5 = tiff_byte_order_util_decode(uVar2,auStack_a);
     if (iVar5 == 1) {
       uVar1 = 1;
     }

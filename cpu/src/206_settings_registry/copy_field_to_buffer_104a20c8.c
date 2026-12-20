@@ -4,8 +4,8 @@
  * purpose:
  *   Reads a field from an object and copies it into a local buffer via helper calls.
  * summary:
- *   Calls get_or_init_sram_block_1049c644 to obtain a handle, then passes that handle, the
- *   value at param_1+0x28, and a local stack buffer to format_timestamp_string. Finally, it
+ *   Calls exif_datetime_codec_get_instance to obtain a handle, then passes that handle, the
+ *   value at param_1+0x28, and a local stack buffer to exif_datetime_codec_format. Finally, it
  *   passes param_2, the local buffer, and the constant 0x14 to copy_bytes_to_struct_field.
  *   The specific roles of the callees and the data being manipulated are unknown.
  * @end */
@@ -19,8 +19,8 @@ void copy_field_to_buffer_104a20c8(int param_1,int param_2)
   uint32_t uVar1;
   char acStack_1c [20];
   
-  uVar1 = get_or_init_sram_block_1049c644();
-  format_timestamp_string(uVar1,*(void **)(param_1 + 0x28),acStack_1c);
+  uVar1 = exif_datetime_codec_get_instance();
+  exif_datetime_codec_format(uVar1,*(void **)(param_1 + 0x28),acStack_1c);
   copy_bytes_to_struct_field(param_2,acStack_1c,0x14);
   return;
 }

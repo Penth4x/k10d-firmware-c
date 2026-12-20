@@ -2,12 +2,12 @@
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 206_settings_registry (unit names are model-proposed)
  * purpose:
- *   Stores the system heap descriptor and a value from get_or_init_sram_buffer_1049c57c
+ *   Stores the system heap descriptor and a value from tiff_byte_order_util_get_instance
  *   into two adjacent globals.
  * summary:
  *   The function calls get_system_heap to obtain the heap descriptor and writes it to
- *   _DAT_8004907c. It also calls get_or_init_sram_buffer_1049c57c and stores the result in
- *   _DAT_80049078. The role of get_or_init_sram_buffer_1049c57c is unknown, so the specific
+ *   _DAT_8004907c. It also calls tiff_byte_order_util_get_instance and stores the result in
+ *   _DAT_80049078. The role of tiff_byte_order_util_get_instance is unknown, so the specific
  *   subsystem context is not determinable.
  * @end */
 #include "frv_intrinsics.h"
@@ -20,7 +20,7 @@ void initialize_heap_pointers(void)
 
 {
   void *pv_alloc_;
-  _DAT_80049078/*SDRAM*/ = get_or_init_sram_buffer_1049c57c();
+  _DAT_80049078/*SDRAM*/ = tiff_byte_order_util_get_instance();
   pv_alloc_ = get_system_heap();
   _DAT_8004907c/*SDRAM*/ = (uintptr_t)pv_alloc_;
   return;

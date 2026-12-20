@@ -144,27 +144,27 @@ uint32_t exif_makernote_visitor_on_tag(ExifMakerNoteVisitor *self, uint16_t *tag
     return 0;
   }
   switch (*tag_entry) {
-  case 0x0002: store_two_word_values(ctx, tag_arg); break;
-  case 0x0003: store_result_at_offset_0x18(ctx, tag_entry); break;
-  case 0x0004: store_adjusted_value(ctx, tag_entry); break;
-  case 0x0008: store_mapped_index_value_1049bb38(ctx, tag_arg); break;
-  case 0x000c: store_status_flags_to_object(ctx, tag_arg); break;
-  case 0x000d: map_mode_code_to_index_1049bdba(ctx, tag_arg); break;
-  case 0x000e: store_query_result_at_offset_0x70(ctx, tag_arg); break;
-  case 0x0018: map_exposure_mode_codes(ctx, tag_arg); break;
-  case 0x0019: store_mapped_index_value_1049bb84(ctx, tag_arg); break;
-  case 0x001f: store_mapped_index_value_1049ba08(ctx, tag_arg); break;
-  case 0x0020: store_mapped_index_in_struct(ctx, tag_arg); break;
-  case 0x0021: store_mapped_index_value_1049ba6e(ctx, tag_arg); break;
-  case 0x0033: call_three_unnamed_helpers_1049bbe8(ctx, tag_arg); break;
-  case 0x0034: dispatch_four_substeps(ctx, tag_arg); break;
-  case 0x0037: store_mapped_status_code_1049bf36(ctx, tag_arg); break;
-  case 0x003e: update_pointer_offsets_from_source(ctx, tag_arg); break;
-  case 0x003f: store_three_byte_flags(ctx, tag_arg); break;
-  case 0x004d: store_result_at_offset_0x98(ctx, tag_entry); break;
-  case 0x004f: store_query_result_as_enum(ctx, tag_arg); break;
-  case 0x0050: write_inverted_value_to_struct_field(ctx, tag_arg); break;
-  case 0x0222: store_two_byte_values_from_source(ctx, tag_arg); break;
+  case 0x0002: exif_mn_parse_preview_size(ctx, tag_arg); break;
+  case 0x0003: exif_mn_parse_preview_len(ctx, tag_entry); break;
+  case 0x0004: exif_mn_parse_preview_start(ctx, tag_entry); break;
+  case 0x0008: exif_mn_parse_quality(ctx, tag_arg); break;
+  case 0x000c: exif_mn_parse_flash_mode(ctx, tag_arg); break;
+  case 0x000d: exif_mn_parse_focus_mode(ctx, tag_arg); break;
+  case 0x000e: exif_mn_parse_af_point(ctx, tag_arg); break;
+  case 0x0018: exif_mn_parse_exposure_mode(ctx, tag_arg); break;
+  case 0x0019: exif_mn_parse_white_balance(ctx, tag_arg); break;
+  case 0x001f: exif_mn_parse_saturation(ctx, tag_arg); break;
+  case 0x0020: exif_mn_parse_contrast(ctx, tag_arg); break;
+  case 0x0021: exif_mn_parse_sharpness(ctx, tag_arg); break;
+  case 0x0033: exif_mn_parse_picture_mode(ctx, tag_arg); break;
+  case 0x0034: exif_mn_parse_drive_mode(ctx, tag_arg); break;
+  case 0x0037: exif_mn_parse_color_space(ctx, tag_arg); break;
+  case 0x003e: exif_mn_parse_preview_borders(ctx, tag_arg); break;
+  case 0x003f: exif_mn_parse_lens_type(ctx, tag_arg); break;
+  case 0x004d: exif_mn_parse_tag_004d(ctx, tag_entry); break;
+  case 0x004f: exif_mn_parse_image_tone(ctx, tag_arg); break;
+  case 0x0050: exif_mn_parse_tag_0050(ctx, tag_arg); break;
+  case 0x0222: exif_mn_parse_tag_0222(ctx, tag_arg); break;
   default: break;
   }
   return 1;

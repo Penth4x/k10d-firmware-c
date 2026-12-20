@@ -17,7 +17,7 @@ void cls_105d6684_delete(cls_105d6684 *param_1,uint param_2)
 {
   if (param_1 != (cls_105d6684 *)0x0) {
     param_1->field_0x10 = 0x105d6684/*ROM*/;
-    destroy_and_free_object(&param_1->field_0x3c,2);
+    tiff_header_reader_delete(&param_1->field_0x3c,2);
     cls_105d677c_delete((cls_105d677c *)&param_1->field_0x14,2);
     exif_image_reader_base_delete((ExifImageReaderBase *)(uintptr_t)((int)param_1),0);
     if ((param_2 & 1) != 0) {

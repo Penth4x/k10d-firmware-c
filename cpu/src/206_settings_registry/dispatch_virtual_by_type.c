@@ -4,7 +4,7 @@
  * purpose:
  *   Dispatches a virtual call on param_2 based on a type code derived from param_1.
  * summary:
- *   Calls map_mode_to_bitmask with a global and a 16-bit field from param_1 to obtain a
+ *   Calls tiff_byte_order_util_type_size with a global and a 16-bit field from param_1 to obtain a
  *   type code. Depending on the code (1, 2, 4, or 8), it invokes a specific virtual method
  *   slot on the object in param_2, passing param_4, a field from param_1, and param_3.
  *   Returns 1 if a dispatch occurred, 0 otherwise.
@@ -21,7 +21,7 @@ uint32_t dispatch_virtual_by_type(int param_1,int *param_2,uint32_t param_3,uint
   int iVar1;
   uint32_t uStack_c;
   
-  iVar1 = map_mode_to_bitmask(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
+  iVar1 = tiff_byte_order_util_type_size(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
   if (iVar1 == 1) {
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,param_4,*(uint32_t *)(param_1 + 4),

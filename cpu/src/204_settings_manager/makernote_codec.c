@@ -163,9 +163,9 @@ uint32_t makernote_codec_detect_format(MakerNoteCodec *self, uint32_t offset, vo
   max_len = (pentax_len < aoc_len) ? aoc_len : pentax_len;
   vt[2].fn((int)stream + (int)vt[2].adj, buf, max_len, offset);
 
-  if (check_string_at_fixed_address(_DAT_80048fe8/*SDRAM*/, buf) != 0) {
+  if (makernote_sig_matcher_match_aoc(_DAT_80048fe8/*SDRAM*/, buf) != 0) {
     fmt = 1u;
-  } else if (check_virtual_method_result((int)_DAT_80048fe8/*SDRAM*/, buf) != 0) {
+  } else if (makernote_sig_matcher_check_header((int)_DAT_80048fe8/*SDRAM*/, buf) != 0) {
     fmt = 2u;
   }
   heap_free_2(buf);
@@ -252,7 +252,7 @@ void *makernote_codec_parse_pentax(MakerNoteCodec *self, int offset, void *strea
  *   The function performs a virtual call on the object in param_3 at vtable offset 0x44 to
  *   retrieve a status byte, storing it at param_1 + 0xc. It then calls another virtual
  *   method at offset 0x14, passing a local 2-byte buffer and param_2. The buffer is passed
- *   to match_two_byte_pattern (after a call to get_or_init_sram_buffer_1049c57c), and the
+ *   to tiff_byte_order_util_decode (after a call to tiff_byte_order_util_get_instance), and the
  *   result determines whether a third virtual method (offset 0x3c) is called with argument
  *   1 or 0. The specific camera subsystem is not identifiable from the provided pseudocode
  *   and unknown callees.
@@ -266,8 +266,8 @@ void makernote_codec_push_byte_order(MakerNoteCodec *self, uint32_t offset, void
 
   self->saved_endian = (uint8_t)vt[8].fn((int)stream + (int)vt[8].adj, offset, stream);
   vt[2].fn((int)stream + (int)vt[2].adj, marker, 2, offset);
-  matcher = get_or_init_sram_buffer_1049c57c();
-  order = match_two_byte_pattern(matcher, marker);
+  matcher = tiff_byte_order_util_get_instance();
+  order = tiff_byte_order_util_decode(matcher, marker);
   if (order == 1) {
     vt[7].fn((int)stream + (int)vt[7].adj, 1);
   } else if (order == 2) {
@@ -299,11 +299,11 @@ void makernote_codec_pop_byte_order(MakerNoteCodec *self, void *stream)
  * purpose:
  *   Calls an unknown helper and stores its return value into a global variable.
  * summary:
- *   The function invokes get_or_init_sram_buffer_1049c3d6 and assigns the returned value to
+ *   The function invokes makernote_sig_matcher_get_instance and assigns the returned value to
  *   the global variable _DAT_80048fe8. No other operations or side effects are visible in
  *   the pseudocode.
  * @end */
 void makernote_codec_static_init(void)
 {
-  _DAT_80048fe8 = get_or_init_sram_buffer_1049c3d6();
+  _DAT_80048fe8 = makernote_sig_matcher_get_instance();
 }

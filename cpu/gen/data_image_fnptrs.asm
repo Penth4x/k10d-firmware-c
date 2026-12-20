@@ -486,11 +486,11 @@
 	.SECTION	DP_1001e24c, CONST, LOCATE=0x1001e24c
 	.DATA.L	_exif_file_mgr_delete
 	.SECTION	DP_1001e260, CONST, LOCATE=0x1001e260
-	.DATA.L	_free_object_if_flag_set_1049c54e
+	.DATA.L	_makernote_sig_matcher_delete
 	.SECTION	DP_1001e274, CONST, LOCATE=0x1001e274
-	.DATA.L	_free_heap_if_flag_set_1049c62c
+	.DATA.L	_tiff_byte_order_util_delete
 	.SECTION	DP_1001e288, CONST, LOCATE=0x1001e288
-	.DATA.L	_free_heap_block_if_flagged_1049cb04
+	.DATA.L	_exif_datetime_codec_delete
 	.SECTION	DP_1001e29c, CONST, LOCATE=0x1001e29c
 	.DATA.L	_free_heap_if_flag_set_104a18dc
 	.SECTION	DP_1001e2b0, CONST, LOCATE=0x1001e2b0

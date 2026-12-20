@@ -8,7 +8,7 @@
  *   The function extracts an object pointer from param_1 and calls a virtual method at
  *   offset 0x24. If the call returns non-zero, it invokes several helper functions
  *   (zero_struct_and_set_flag, store_two_words_at_offset, store_three_words_at_offset_0x14)
- *   and checks the result of match_two_byte_pattern to determine the return value. It also
+ *   and checks the result of tiff_byte_order_util_decode to determine the return value. It also
  *   calls a virtual method at offset 0x34 before and after the main logic.
  * @end */
 #include "frv_intrinsics.h"
@@ -42,8 +42,8 @@ uint32_t dispatch_virtual_method_on_object_1051ae58(int param_1)
     store_two_words_at_offset((uint32_t)(pcVar3),*(uint32_t *)(*(int *)(param_1 + 4) + 0xc),
                  *(uint32_t *)(*(int *)(param_1 + 4) + 0x10));
     store_three_words_at_offset_0x14((uint32_t)(pcVar3),*(uint32_t *)(param_1 + 8),uVar4,0);
-    uVar2 = get_or_init_sram_buffer_1049c57c();
-    iVar5 = match_two_byte_pattern(uVar2,auStack_a);
+    uVar2 = tiff_byte_order_util_get_instance();
+    iVar5 = tiff_byte_order_util_decode(uVar2,auStack_a);
     if (iVar5 == 1) {
       uVar1 = 1;
     }

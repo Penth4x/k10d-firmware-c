@@ -4,7 +4,7 @@
  * purpose:
  *   Calls an unknown function and stores its return value into a global variable.
  * summary:
- *   The function invokes get_or_init_sram_buffer_1049c3d6 and assigns the returned value to
+ *   The function invokes makernote_sig_matcher_get_instance and assigns the returned value to
  *   the global variable at 0x80049080. No other operations or side effects are visible in
  *   the pseudocode.
  * @end */
@@ -17,6 +17,6 @@
 void store_result_in_global_104a93ba(void)
 
 {
-  _DAT_80049080/*SDRAM*/ = get_or_init_sram_buffer_1049c3d6();
+  _DAT_80049080/*SDRAM*/ = makernote_sig_matcher_get_instance();
   return;
 }

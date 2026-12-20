@@ -7,8 +7,8 @@
  *   Checks if param_2 is non-zero. If so, it initializes a local structure via
  *   alloc_and_init_small_struct_1045c524, retrieves a context pointer from
  *   rtc_clock_mgr_get_instance, and passes the structure to
- *   rtc_clock_get_local_time. It then calls get_or_init_sram_block_1049c644 and
- *   format_timestamp_string to process the structure into a buffer, and finally calls
+ *   rtc_clock_get_local_time. It then calls exif_datetime_codec_get_instance and
+ *   exif_datetime_codec_format to process the structure into a buffer, and finally calls
  *   copy_bytes_to_struct_field with param_2 and the buffer. Returns true if param_2 was
  *   non-zero.
  * @end */
@@ -34,8 +34,8 @@ bool send_message_if_valid_id(uint32_t param_1, int param_2, uint32_t param_x2)
     alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
     rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
-    uVar2 = get_or_init_sram_block_1049c644();
-    format_timestamp_string(uVar2,frame_.auStack_10,frame_.acStack_24);
+    uVar2 = exif_datetime_codec_get_instance();
+    exif_datetime_codec_format(uVar2,frame_.auStack_10,frame_.acStack_24);
     copy_bytes_to_struct_field(param_2,frame_.acStack_24,0x14);
     free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   }

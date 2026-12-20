@@ -12,7 +12,7 @@ void dispatch_virtual_method_on_object_1051aa68(cls_105d6684 *param_1,int param_
   int *piVar1;
   int iVar2;
   
-  forward_two_args_to_helper_1049c38e(&param_1->field_0x3c,*(uint32_t *)(param_2 + 8));
+  tiff_header_reader_free_tree(&param_1->field_0x3c,*(uint32_t *)(param_2 + 8));
   iVar2 = 0x48;
   if (param_1->field_0x54 != 0xffffffffu) {
     iVar2 = 0x44;

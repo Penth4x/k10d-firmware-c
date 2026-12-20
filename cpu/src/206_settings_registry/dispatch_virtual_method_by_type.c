@@ -5,7 +5,7 @@
  *   Dispatches a virtual method call on an object based on a type code returned by a helper
  *   function.
  * summary:
- *   The function calls map_mode_to_bitmask with a global pointer and a 16-bit value from
+ *   The function calls tiff_byte_order_util_type_size with a global pointer and a 16-bit value from
  *   param_1 to obtain a type code. Depending on the code (1, 2, 4, or 8), it performs a
  *   virtual method call on the object pointed to by *param_2 using different vtable offsets
  *   (0x14, 0x1c, or 0x24). For codes 1 and 2, it first calls return_max_of_two_104a8b48 to
@@ -24,7 +24,7 @@ uint32_t dispatch_virtual_method_by_type(int param_1,int *param_2,uint32_t param
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = map_mode_to_bitmask(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
+  iVar2 = tiff_byte_order_util_type_size(_DAT_80049078/*SDRAM*/,*(uint16_t *)(param_1 + 2));
   if (iVar2 == 1) {
     iVar2 = *param_2;
     sVar1 = *(short *)(iVar2 + 0x10);
