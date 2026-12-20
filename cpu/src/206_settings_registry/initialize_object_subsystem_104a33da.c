@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_jpeg_packer.h"
+#include "exif_jpeg_srgb_builder.h"
 
 uint32_t initialize_object_subsystem_104a33da(int param_1)
 
