@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_reader_base.h"
 #include "exif_photo_info.h"
 
 uint dispatch_mode_transition_1051a964(cls_105d6684 *param_1,int param_2)

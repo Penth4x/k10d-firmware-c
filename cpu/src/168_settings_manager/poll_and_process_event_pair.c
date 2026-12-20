@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
 

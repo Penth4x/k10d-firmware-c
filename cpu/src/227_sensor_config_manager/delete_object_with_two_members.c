@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 #include "fat_dev_ctx.h"
 
 void delete_object_with_two_members(int param_1,uint param_2)

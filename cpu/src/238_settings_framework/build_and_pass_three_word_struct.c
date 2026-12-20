@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 #include "exif_file_task.h"
 
 uint32_t build_and_pass_three_word_struct(int param_1)

@@ -9,6 +9,7 @@
 #define EXIF_PHOTO_INFO_H
 
 #include "frv_intrinsics.h"
+#include "structs.h"
 #include "calendar_date.h"
 #include <stddef.h>
 
@@ -49,5 +50,11 @@ uint32_t       exif_image_rec_get_subimage_size(ExifImageRecord *self, int index
 ExifPhotoInfo *exif_photo_info_new(ExifPhotoInfo *self);
 void           exif_photo_info_delete(ExifPhotoInfo *self, uint flags);
 void           exif_photo_info_reset(ExifPhotoInfo *self);
+
+void exif_subimage_new(uint32_t *param_1);
+void exif_subimage_delete(int param_1,uint param_2);
+cls_105b572c * exif_image_rec_new(cls_105b572c *param_1);
+void exif_image_rec_delete(cls_105b572c *param_1,uint param_2);
+void exif_image_rec_reset(void *param_1);
 
 #endif /* EXIF_PHOTO_INFO_H */

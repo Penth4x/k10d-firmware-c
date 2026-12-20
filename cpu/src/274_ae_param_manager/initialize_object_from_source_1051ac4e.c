@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint32_t initialize_object_from_source_1051ac4e(int param_1,int param_2)
 

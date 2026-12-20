@@ -2,6 +2,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "jpeg_exif_reader.h"
+#include "raw_tiff_reader.h"
+#include "tiff_ifd_tag_parser.h"
 #include "exif_file_mgr.h"
 
 /* @k10d exif_file_mgr_get_instance @ 0x1049aca6

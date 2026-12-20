@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_ifd_walker.h"
 
 int call_virtual_method_if_flag_set(char *param_1,int *param_2,uint32_t param_3)
 

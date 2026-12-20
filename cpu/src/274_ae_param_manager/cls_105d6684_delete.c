@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_image_reader_base.h"
 
 void cls_105d6684_delete(cls_105d6684 *param_1,uint param_2)
 

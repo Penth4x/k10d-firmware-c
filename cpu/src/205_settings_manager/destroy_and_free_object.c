@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_ifd_walker.h"
 
 void destroy_and_free_object(void *param_1,uint param_2)
 

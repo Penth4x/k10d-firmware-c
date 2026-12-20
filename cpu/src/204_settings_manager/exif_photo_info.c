@@ -4,6 +4,170 @@
 #include "funcs.h"
 #include "exif_photo_info.h"
 
+/* @k10d exif_subimage_new @ 0x1049a55e
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 203_event_dispatcher (unit names are model-proposed)
+ * @end */
+void exif_subimage_new(uint32_t *param_1)
+
+{
+  if ((param_1 != (uint32_t *)0x0) ||
+     (param_1 = (uint32_t *)heap_alloc((void *)0x38), param_1 != (uint32_t *)0x0)) {
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+    param_1[3] = 0;
+    param_1[4] = 0;
+    param_1[5] = 0;
+    param_1[6] = 0;
+    param_1[7] = 0xffffffff;
+    param_1[8] = 0xffffffff;
+    *(uint16_t *)(param_1 + 9) = 0;
+    param_1[10] = 0xffffffff;
+    param_1[0xb] = 0;
+    param_1[0xc] = 0;
+    *(uint8_t *)(param_1 + 0xd) = 0;
+  }
+  return;
+}
+
+/* @k10d exif_subimage_delete @ 0x1049a5b6
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 203_event_dispatcher (unit names are model-proposed)
+ * @end */
+void exif_subimage_delete(int param_1,uint param_2)
+
+{
+  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)(param_1));
+  }
+  return;
+}
+
+/* @k10d exif_image_rec_new @ 0x1049a5ce
+ * name: verified (structural evidence: heap_alloc(0x1b8) when NULL; stores vtable 0x105b572c; returns param_1)
+ * unit: 203_event_dispatcher (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105b572c (vtable 0x105b572c, 0x1b8 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x1b8) when NULL; stores vtable 0x105b572c; returns param_1
+ * @end */
+cls_105b572c * exif_image_rec_new(cls_105b572c *param_1)
+
+{
+  if ((param_1 != (cls_105b572c *)0x0) ||
+     (param_1 = (cls_105b572c *)heap_alloc((void *)0x1b8), param_1 != (cls_105b572c *)0x0)) {
+    param_1->field_0x1b4 = 0x105b572c/*ROM*/;
+    param_1->field_0x0 = 0;
+    param_1->field_0x4 = 0;
+    param_1->field_0x8 = 0;
+    param_1->field_0xc = 0;
+    param_1->field_0x10 = 0;
+    get_lens_fw_update_status((char *)param_1 + 0x14, 4, 0x38, (vec_ctor_fn)exif_subimage_new);
+    exif_photo_info_new((ExifPhotoInfo *)&param_1->field_0xf4);
+    param_1->field_0x1b0 = 0;
+    exif_image_rec_reset(param_1);
+  }
+  return param_1;
+}
+
+/* @k10d exif_image_rec_delete @ 0x1049a640
+ * name: verified (structural evidence: stores vtable 0x105b572c to *this; heap_free(this) under (param_2 & 1))
+ * unit: 203_event_dispatcher (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105b572c (vtable 0x105b572c): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105b572c to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+void exif_image_rec_delete(cls_105b572c *param_1,uint param_2)
+
+{
+  uint32_t *puVar1;
+  uint32_t auStack_14[2];
+  
+  puVar1 = (uint32_t *)auStack_14;
+  if (param_1 != (cls_105b572c *)0x0) {
+    param_1->field_0x1b4 = 0x105b572c/*ROM*/;
+    exif_photo_info_delete((ExifPhotoInfo *)&param_1->field_0xf4,2);
+    *puVar1 = 0;
+    puVar1[1] = 0;
+    lens_fw_update_teardown(0x14 + (uint32_t)param_1,0x4,0x38,(void *)exif_subimage_delete,0);
+    if ((param_2 & 1) != 0) {
+      heap_free((void *)param_1);
+    }
+  }
+  return;
+}
+
+/* @k10d exif_image_rec_reset @ 0x1049a69c
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 203_event_dispatcher (unit names are model-proposed)
+ * @end */
+void exif_image_rec_reset(void *param_1)
+
+{
+  *(uint32_t *)((int)param_1 + 0x14) = 0;
+  *(uint32_t *)((int)param_1 + 0x18) = 0;
+  *(uint32_t *)((int)param_1 + 0x1c) = 0;
+  *(uint32_t *)((int)param_1 + 0x20) = 0;
+  *(uint32_t *)((int)param_1 + 0x24) = 0;
+  *(uint32_t *)((int)param_1 + 0x28) = 0;
+  *(uint32_t *)((int)param_1 + 0x2c) = 0;
+  *(uint32_t *)((int)param_1 + 0x30) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0x34) = 0xffffffff;
+  *(uint16_t *)((int)param_1 + 0x38) = 0;
+  *(uint32_t *)((int)param_1 + 0x3c) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0x40) = 0;
+  *(uint32_t *)((int)param_1 + 0x44) = 0;
+  *(uint8_t *)((int)param_1 + 0x48) = 0;
+  *(uint32_t *)((int)param_1 + 0x4c) = 0;
+  *(uint32_t *)((int)param_1 + 0x50) = 0;
+  *(uint32_t *)((int)param_1 + 0x54) = 0;
+  *(uint32_t *)((int)param_1 + 0x58) = 0;
+  *(uint32_t *)((int)param_1 + 0x5c) = 0;
+  *(uint32_t *)((int)param_1 + 0x60) = 0;
+  *(uint32_t *)((int)param_1 + 100) = 0;
+  *(uint32_t *)((int)param_1 + 0x68) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0x6c) = 0xffffffff;
+  *(uint16_t *)((int)param_1 + 0x70) = 0;
+  *(uint32_t *)((int)param_1 + 0x74) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0x78) = 0;
+  *(uint32_t *)((int)param_1 + 0x7c) = 0;
+  *(uint8_t *)((int)param_1 + 0x80) = 0;
+  *(uint32_t *)((int)param_1 + 0x84) = 0;
+  *(uint32_t *)((int)param_1 + 0x88) = 0;
+  *(uint32_t *)((int)param_1 + 0x8c) = 0;
+  *(uint32_t *)((int)param_1 + 0x90) = 0;
+  *(uint32_t *)((int)param_1 + 0x94) = 0;
+  *(uint32_t *)((int)param_1 + 0x98) = 0;
+  *(uint32_t *)((int)param_1 + 0x9c) = 0;
+  *(uint32_t *)((int)param_1 + 0xa0) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0xa4) = 0xffffffff;
+  *(uint16_t *)((int)param_1 + 0xa8) = 0;
+  *(uint32_t *)((int)param_1 + 0xac) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0xb0) = 0;
+  *(uint32_t *)((int)param_1 + 0xb4) = 0;
+  *(uint8_t *)((int)param_1 + 0xb8) = 0;
+  *(uint32_t *)((int)param_1 + 0xbc) = 0;
+  *(uint32_t *)((int)param_1 + 0xc0) = 0;
+  *(uint32_t *)((int)param_1 + 0xc4) = 0;
+  *(uint32_t *)((int)param_1 + 200) = 0;
+  *(uint32_t *)((int)param_1 + 0xcc) = 0;
+  *(uint32_t *)((int)param_1 + 0xd0) = 0;
+  *(uint32_t *)((int)param_1 + 0xd4) = 0;
+  *(uint32_t *)((int)param_1 + 0xd8) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0xdc) = 0xffffffff;
+  *(uint16_t *)((int)param_1 + 0xe0) = 0;
+  *(uint32_t *)((int)param_1 + 0xe4) = 0xffffffff;
+  *(uint32_t *)((int)param_1 + 0xe8) = 0;
+  *(uint32_t *)((int)param_1 + 0xec) = 0;
+  *(uint8_t *)((int)param_1 + 0xf0) = 0;
+  exif_photo_info_reset((ExifPhotoInfo *)((int)param_1 + 0xf4));
+  return;
+}
+
 /* @k10d exif_image_rec_is_subimage_valid @ 0x1049a7a2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 204_settings_manager (unit names are model-proposed)

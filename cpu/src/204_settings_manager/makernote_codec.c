@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_ifd_walker.h"
 #include "makernote_codec.h"
 
 /* @k10d makernote_codec_base_new @ 0x1049b34c

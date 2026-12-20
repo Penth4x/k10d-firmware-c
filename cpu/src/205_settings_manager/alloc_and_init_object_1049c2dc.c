@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "tiff_ifd_walker.h"
 
 int alloc_and_init_object_1049c2dc(void *param_1)
 

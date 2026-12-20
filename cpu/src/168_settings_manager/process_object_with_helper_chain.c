@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_photo_info.h"
 
 uint32_t process_object_with_helper_chain(int param_1,uint16_t *param_2,ushort *param_3)
 
