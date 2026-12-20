@@ -4,6 +4,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dcf_host_handler_mgr.h"
+#include "dcf_media_mgr.h"
+#include "dcf_req_router.h"
 #include "dcf_ext_registry.h"
 #include "dcf_subsystem.h"
 
