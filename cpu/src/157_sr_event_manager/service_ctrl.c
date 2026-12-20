@@ -424,38 +424,38 @@ void svc_settings_sync_all_entry(ServiceCtrl *self)
 }
 
 /* @k10d svc_settings_sync_all @ 0x1046d81a
- * ServiceCtrl: wraps invoke_virtual_methods_on_object_array(settings_store) between post_event_to_subobject 1/0.
+ * ServiceCtrl: wraps invoke_virtual_methods_on_object_array(settings_store) between svc_ctrl_post_display_event 1/0.
  * @end */
 void svc_settings_sync_all(ServiceCtrl *self)
 
 {
-  post_event_to_subobject((int)(uintptr_t)self, 1);
+  svc_ctrl_post_display_event((int)(uintptr_t)self, 1);
   invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
-  post_event_to_subobject((int)(uintptr_t)self, 0);
+  svc_ctrl_post_display_event((int)(uintptr_t)self, 0);
 }
 
 /* @k10d svc_settings_save_block0 @ 0x1046d848
- * ServiceCtrl: wraps settings_save_block0 between post_event_to_subobject 1/0.
+ * ServiceCtrl: wraps settings_save_block0 between svc_ctrl_post_display_event 1/0.
  * @end */
 void svc_settings_save_block0(ServiceCtrl *self)
 
 {
-  post_event_to_subobject((int)(uintptr_t)self, 1);
+  svc_ctrl_post_display_event((int)(uintptr_t)self, 1);
   settings_save_block0((int)(uintptr_t)self->settings_store);
-  post_event_to_subobject((int)(uintptr_t)self, 0);
+  svc_ctrl_post_display_event((int)(uintptr_t)self, 0);
 }
 
 /* @k10d svc_settings_sync_and_save_all @ 0x1046d876
- * ServiceCtrl: wraps sync + save_block0 + save_block1 between post_event_to_subobject 1/0.
+ * ServiceCtrl: wraps sync + save_block0 + save_block1 between svc_ctrl_post_display_event 1/0.
  * @end */
 void svc_settings_sync_and_save_all(ServiceCtrl *self)
 
 {
-  post_event_to_subobject((int)(uintptr_t)self, 1);
+  svc_ctrl_post_display_event((int)(uintptr_t)self, 1);
   invoke_virtual_methods_on_object_array((char *)(uintptr_t)self->settings_store);
   settings_save_block0((int)(uintptr_t)self->settings_store);
   settings_save_block1((int)(uintptr_t)self->settings_store);
-  post_event_to_subobject((int)(uintptr_t)self, 0);
+  svc_ctrl_post_display_event((int)(uintptr_t)self, 0);
 }
 
 /* @k10d svc_usr_dat_clear_reset_all @ 0x1046d8bc
@@ -521,8 +521,8 @@ void eeprom_svc_clear_iccd_pint(ServiceCtrl *self)
 
 {
   svc_display_mgr_post_event(self,1);
-  initialize_adjustment_state((int)(uintptr_t)self,1);
-  sr_dma_command((int)(uintptr_t)self,3,1,&DAT_105a90e0/*ROM*/,3,0xff);
+  svc_ctrl_set_mode_flag_0d((int)(uintptr_t)self,1);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self,3,1,&DAT_105a90e0/*ROM*/,3,0xff);
   check_kernel_call_success_10459fea(0x3e8);
 }
 
@@ -649,7 +649,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
   if (show_osd != 0) {
-    sr_dma_command((int)(uintptr_t)self,3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self,3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
   }
   cls_105ab468_new((cls_105ab468 *)&file_info);
   ok = call_with_offset_lock_1048101c(sd_fs,(void *)arg2,(cls_105ab468 *)&file_info);
@@ -672,7 +672,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
         if (ok == 0) {
           if (show_osd != 0) {
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a938c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
-            sr_dma_command((int)(uintptr_t)self,5,3,osd_buf,4,7);
+            svc_ctrl_draw_text_line((int)(uintptr_t)self,5,3,osd_buf,4,7);
           }
         }
         else {
@@ -692,16 +692,16 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
           for (i = 0; i < eeprom_size / 2; i++) {
             if (show_osd != 0) {
               format_string_to_buffer_10545140(osd_buf,(char *)0x105a9348/*ROM: "Verify Address:%04X"*/,(void *)(uintptr_t)i,eeprom_buf);
-              sr_dma_command((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
+              svc_ctrl_draw_text_line((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
             }
             if ((eeprom_buf[i] != verify_buf[i]) || (eeprom_buf[i+1] != verify_buf[i+1])) {
               if (show_osd != 0) {
                 format_string_to_buffer_10545140(osd_buf,(char *)0x105a935c/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-                sr_dma_command((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
+                svc_ctrl_draw_text_line((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
                 format_string_to_buffer_10545140(osd_buf,(char *)0x105a9370/*ROM*/,
                   (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)verify_buf[i+1],
                   (void *)(uintptr_t)eeprom_buf[i],(void *)(uintptr_t)eeprom_buf[i+1]);
-                sr_dma_command((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
+                svc_ctrl_draw_text_line((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
               }
               ok = 0;
               break;
@@ -716,11 +716,11 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
     }
   }
   if ((ok != 0) && (show_osd != 0)) {
-    sr_dma_command((int)(uintptr_t)self,4,5,(void*)(0x105a93a4/*ROM*/),0,0xff);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self,4,5,(void*)(0x105a93a4/*ROM*/),0,0xff);
   }
   check_kernel_call_success_10459fea(0x7d0);
   if (show_osd != 0) {
-    update_field_at_offset_0x20((int)(uintptr_t)self);
+    svc_ctrl_clear_osd_fb((int)(uintptr_t)self);
   }
   cls_105ab468_delete((cls_105ab468 *)&file_info,2);
   return ok;
@@ -859,7 +859,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   cfg.size = 0;
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
-  sr_dma_command((int)(uintptr_t)self,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self,3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
   cls_105ab468_new((cls_105ab468 *)&file_info);
   if (call_with_offset_lock_1048101c(sd_fs,arg2,(cls_105ab468 *)&file_info) != 0) {
     if (sdfs_open(sd_fs, arg2, 1, &handle) != 0) {
@@ -889,13 +889,13 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
         /* Exact stock verify loop: compare byte-by-byte */
         for (i = 0; i < eeprom_size; i++) {
           format_string_to_buffer_10545140(osd_buf,(char *)0x105a9560/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-          sr_dma_command((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
+          svc_ctrl_draw_text_line((int)(uintptr_t)self,3,1,osd_buf,7,0xff);
           if (eeprom_buf[i] != verify_buf[i]) {
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a9574/*ROM*/,(void *)(uintptr_t)i,eeprom_buf);
-            sr_dma_command((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
+            svc_ctrl_draw_text_line((int)(uintptr_t)self,4,1,osd_buf,7,0xff);
             format_string_to_buffer_10545140(osd_buf,(char *)0x105a9588/*ROM*/,
               (void *)(uintptr_t)verify_buf[i],(void *)(uintptr_t)eeprom_buf[i]);
-            sr_dma_command((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
+            svc_ctrl_draw_text_line((int)(uintptr_t)self,5,1,osd_buf,7,0xff);
             verified = false;
             break;
           }
@@ -904,7 +904,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
       }
       else {
         format_string_to_buffer_10545140(osd_buf,(char *)0x105a959c/*ROM*/,(void *)(uintptr_t)eeprom_size,csv_buf);
-        sr_dma_command((int)(uintptr_t)self,5,3,osd_buf,4,7);
+        svc_ctrl_draw_text_line((int)(uintptr_t)self,5,3,osd_buf,4,7);
       }
       heap_free_2((void *)eeprom_buf);
       heap_free_2((void *)csv_buf);
@@ -912,10 +912,10 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
     }
   }
   if (verified) {
-    sr_dma_command((int)(uintptr_t)self,4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self,4,5,(void*)(0x105a95b4/*ROM*/),0,0xff);
   }
   check_kernel_call_success_10459fea(0x7d0);
-  update_field_at_offset_0x20((int)(uintptr_t)self);
+  svc_ctrl_clear_osd_fb((int)(uintptr_t)self);
   cls_105ab468_delete((cls_105ab468 *)&file_info,2);
   return verified;
 }
@@ -1081,7 +1081,7 @@ int rom_dump_companion_to_sd(ServiceCtrl *self, void *arg2)
     svc_diag_ctrl_exit_service_mode(self);
   }
   if (ok == 0) {
-    sr_dma_command((int)(uintptr_t)self,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self,5,3,(void*)(&DAT_105a95cc/*ROM*/),7,0xff);
   }
   return ok;
 }
@@ -1499,18 +1499,18 @@ void svc_menu_display_dispatch(ServiceCtrl *self, int arg2, uint32_t arg3, uint3
 
 {
   if (arg2 == 0) {
-    build_and_send_two_byte_payload_10470c54((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_fw_version((int)(uintptr_t)self,arg3);
   }
   else if (arg2 == 1) {
-    issue_sr_dma_command((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_pkt_n_info((int)(uintptr_t)self,arg3);
   }
   else if (arg2 == 2) {
-    build_and_send_two_byte_payload_10470c54((int)(uintptr_t)self,arg3);
-    issue_sr_dma_command((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_fw_version((int)(uintptr_t)self,arg3);
+    svc_ctrl_draw_pkt_n_info((int)(uintptr_t)self,arg3);
   }
   else if (arg2 == 3) {
     /* r7_in passthrough — critical for FRV calling convention */
-    build_and_send_two_byte_payload_10470d38((int)(uintptr_t)self,(uint32_t)(3),(uint32_t)(arg3),(void *)(r7_in));
+    svc_ctrl_draw_hw_rev((int)(uintptr_t)self,(uint32_t)(3),(uint32_t)(arg3),(void *)(r7_in));
   }
 }
 
@@ -1539,7 +1539,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   svc_display_mgr_post_event(self,1);
   cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   cpucom_poll_timeout_req_low((CpucomPollTimeout *)(uintptr_t)((uint32_t)rel_ctx));
-  configure_object_subsystem((int)(uintptr_t)self,0);
+  svc_ctrl_set_mode_flag_02((int)(uintptr_t)self,0);
   cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cfg));
 
   /* Wait for initial state */
@@ -1553,7 +1553,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
 
   /* Show "RELEASE TIMES" header if requested */
   if (arg3 != 0) {
-    sr_dma_command((int)(uintptr_t)self,2,5,(byte *)(0x105a95d8/*ROM*/),7,0xff);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self,2,5,(byte *)(0x105a95d8/*ROM*/),7,0xff);
   }
 
   /* Main release cycle loop */
@@ -1569,7 +1569,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
       } else {
         format_string_to_buffer_10545140(osd_buf,(char *)0x105a95e8/*ROM: "%4d"*/,(void *)(uintptr_t)cycle,arg2);
       }
-      sr_dma_command((int)(uintptr_t)self,4,7,(byte *)osd_buf,7,0xff);
+      svc_ctrl_draw_text_line((int)(uintptr_t)self,4,7,(byte *)osd_buf,7,0xff);
     }
 
     /* Release cycle */
@@ -1608,14 +1608,14 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   } while (!finite || cycle < (int)arg2);
 
   /* Teardown */
-  configure_object_subsystem((int)(uintptr_t)self,1);
+  svc_ctrl_set_mode_flag_02((int)(uintptr_t)self,1);
   cpucom_poll_timeout_req_high((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   cpucom_poll_timeout_rst_low((CpucomPollTimeout *)(uintptr_t)(rel_ctx));
   svc_display_mgr_post_event(self,0);
 
   /* Show "END" if requested */
   if (arg3 != 0) {
-    sr_dma_command((int)(uintptr_t)self,6,8,(byte *)(0x105a95f8/*ROM: "END"*/),2,0xff);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self,6,8,(byte *)(0x105a95f8/*ROM: "END"*/),2,0xff);
   }
 
   self->cancel_flag = 0;
@@ -1730,7 +1730,7 @@ void svc_lens_comm_check(ServiceCtrl *self)
   /* Show "LENS COMUNICATION CHECK" OSD */
   cfg_h[1] = 7;
   cfg_h[3] = 0xff;
-  sr_dma_command((int)(uintptr_t)self, 4, 3, (byte *)(0x105a95fc/*ROM*/), cfg_h[1], cfg_h[3]);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 3, (byte *)(0x105a95fc/*ROM*/), cfg_h[1], cfg_h[3]);
   /* Wait 200ms */
   check_kernel_call_success_10459fea(0xc8);
   /* Run lens comm check via diag_ctrl */
@@ -1782,7 +1782,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
   osd_buf = &DAT_105a9614/*ROM*/;
   cfg_h[1] = 3;
   cfg_h[3] = 0xff;
-  sr_dma_command((int)(uintptr_t)self, 2, 6, &DAT_105a9614/*ROM*/, cfg_h[1], cfg_h[3]);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self, 2, 6, &DAT_105a9614/*ROM*/, cfg_h[1], cfg_h[3]);
 
   /* Live monitor loop: poll volatile +0x12 cancel flag */
   if (self->af_pint_cancel == 0) {
@@ -1796,7 +1796,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
       osd_buf = frame_.auStack_68;
-      sr_dma_command((int)(uintptr_t)self, 4, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+      svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       /* OBJ 2M : %4d[MM] */
       val = (void *)cpucom_af_pint_pkt_get_field(&_cfg_18.cStack_18, 1);
@@ -1804,7 +1804,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
       osd_buf = frame_.auStack_68;
-      sr_dma_command((int)(uintptr_t)self, 5, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+      svc_ctrl_draw_text_line((int)(uintptr_t)self, 5, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       /* PINT SHIFT:%5d[UM] */
       val = (void *)cpucom_pint_shift_pkt_get_field(&_cfg_18.cStack_10);
@@ -1812,7 +1812,7 @@ void svc_af_pint_offset_monitor(ServiceCtrl *self)
       cfg_h[1] = 7;
       cfg_h[3] = 0xff;
       osd_buf = frame_.auStack_68;
-      sr_dma_command((int)(uintptr_t)self, 7, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
+      svc_ctrl_draw_text_line((int)(uintptr_t)self, 7, 2, frame_.auStack_68, cfg_h[1], cfg_h[3]);
 
       check_kernel_call_success_10459fea(0x80);
     } while (self->af_pint_cancel == 0);
@@ -1848,11 +1848,11 @@ void svc_superimpose_all_on_test(ServiceCtrl *self)
   cfg_h = (uint16_t *)auStack_14;
   self->superimpose_cancel = 0;
   svc_display_mgr_post_event(self, 1);
-  configure_timer_object((int)(uintptr_t)self, 1);
+  svc_ctrl_set_mode_flag_0a((int)(uintptr_t)self, 1);
   /* Show " SUPERIMPOSE ALL ON..." OSD */
   cfg_h[1] = 3;
   cfg_h[3] = 0xff;
-  sr_dma_command((int)(uintptr_t)self, 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 1, (byte *)(0x105a9660/*ROM*/), cfg_h[1], cfg_h[3]);
   /* Enable superimpose */
   svc_diag_set_superimpose_all_on(self, 1);
 
@@ -2080,14 +2080,14 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
     format_string_to_buffer_10545140(msg_buf, (char *)0x105a96b4/*ROM*/, result_ptr, (void *)src_size);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     err_buf = auStack_60;
     format_string_to_buffer_10545140(err_buf, (char *)0x105a9678/*ROM*/, result_ptr, (void *)src_size);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 1, err_buf, osd_cfg_h[1], osd_cfg_h[3]);
 
     void *mismatch_ptr = (void *)0x0;
     int mismatch_offset = 0;
@@ -2097,13 +2097,13 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
         format_string_to_buffer_10545140(msg_buf, (char *)0x105a9688/*ROM*/, mismatch_ptr, err_buf);
         osd_cfg_h[1] = 7;
         osd_cfg_h[3] = 0xff;
-        sr_dma_command((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
         format_string_to_buffer_10545140(msg_buf, (char *)0x105a969c/*ROM*/,
           *(void **)((int)mismatch_ptr * 4 + (int)src_buf),
           *(void **)((int)mismatch_ptr * 4 + (int)dst_buf));
         osd_cfg_h[1] = 7;
         osd_cfg_h[3] = 0xff;
-        sr_dma_command((int)(uintptr_t)self, 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
+        svc_ctrl_draw_text_line((int)(uintptr_t)self, 5, 1, msg_buf, osd_cfg_h[1], osd_cfg_h[3]);
         compare_ok = 0;
         break;
       }
@@ -2117,7 +2117,7 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
     format_string_to_buffer_10545140(auStack_60, (char *)0x105a96bc/*ROM*/, elapsed_ptr, msg_buf);
     osd_cfg_h[1] = 7;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 3, auStack_60, osd_cfg_h[1], osd_cfg_h[3]);
   }
 
   mempool_release_block((void *)get_system_heap(), src_buf);
@@ -2310,12 +2310,12 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
   /* ===LENS CPU F/W UPDATE=== */
   osd_cfg_h[1] = 6;
   osd_cfg_h[3] = 0xff;
-  sr_dma_command((int)(uintptr_t)self, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self, 1, 0, (byte *)(0x105a96c8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   /* UPDATING */
   osd_cfg_h[1] = 3;
   osd_cfg_h[3] = 0xff;
-  sr_dma_command((int)(uintptr_t)self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 8, (byte *)(0x105a96e4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
   void *release_ctx = self->release_ctx;
   cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(release_ctx));
@@ -2325,7 +2325,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
     /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x10, (byte *)(0x105a96f0/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
     int xfer_result = cpucom_spi_write_block((CpucomSpiDriver *)(uintptr_t)(handler), 0xf1, (const uint8_t *)(uintptr_t)(arg2), arg3);
     transfer_ok = xfer_result == (int)_DAT_105a7ce8/*ROM*/;
@@ -2333,7 +2333,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
     /* progress dots after UPDATING */
     osd_cfg_h[1] = 3;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x11, (byte *)(0x105a96f4/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
     success = false;
     if (transfer_ok) {
@@ -2343,7 +2343,7 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
       /* progress dots after UPDATING */
       osd_cfg_h[1] = 3;
       osd_cfg_h[3] = 0xff;
-      sr_dma_command((int)(uintptr_t)self, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x12, (byte *)(0x105a96f8/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
 
       success = false;
       if (transfer_ok) {
@@ -2352,31 +2352,31 @@ bool svc_lens_cpu_fw_update(ServiceCtrl *self, int arg2, uint arg3)
 
         osd_cfg_h[1] = 3;
         osd_cfg_h[3] = 0xff;
-        sr_dma_command((int)(uintptr_t)self, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+        svc_ctrl_draw_text_line((int)(uintptr_t)self, 4, 0x13, (byte *)(0x105a96fc/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       }
     }
   }
 
-  update_field_at_offset_0x20((int)(uintptr_t)self);
+  svc_ctrl_clear_osd_fb((int)(uintptr_t)self);
 
   if (success == false) {
     /* ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 10, (byte *)(0x105a971c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
   else {
     if (frame_.cStack_9 == '\x01') {
       /* COMPLETE */
       osd_cfg_h[1] = 1;
       osd_cfg_h[3] = 0xff;
-      sr_dma_command((int)(uintptr_t)self, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+      svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 9, (byte *)(0x105a9700/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
       goto LAB_104709a6;
     }
     /* VERIFY ERROR */
     osd_cfg_h[1] = 6;
     osd_cfg_h[3] = 0xff;
-    sr_dma_command((int)(uintptr_t)self, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+    svc_ctrl_draw_text_line((int)(uintptr_t)self, 3, 7, (byte *)(0x105a970c/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   }
 
   success = false;
@@ -2384,7 +2384,7 @@ LAB_104709a6:
   cpucom_poll_timeout_rst_high((CpucomPollTimeout *)(uintptr_t)(release_ctx));
   osd_cfg_h[1] = 4;
   osd_cfg_h[3] = 0xff;
-  sr_dma_command((int)(uintptr_t)self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
+  svc_ctrl_draw_text_line((int)(uintptr_t)self, 7, 10, (byte *)(0x105a9724/*ROM*/), osd_cfg_h[1], osd_cfg_h[3]);
   cpucom_spi_req_enable_irq((CpucomSpiDriver *)(uintptr_t)(handler));
   return success;
 }

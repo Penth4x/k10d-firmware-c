@@ -8974,13 +8974,13 @@
 	.SECTION	FP_105a9ac4, CONST, LOCATE=0x105a9ac4
 	.DATA.L	_free_object_if_flag_set_1047314a
 	.SECTION	FP_105a9b0c, CONST, LOCATE=0x105a9b0c
-	.DATA.L	_cls_105a9ac8_delete
+	.DATA.L	_factory_test_host_delete
 	.SECTION	FP_105a9b14, CONST, LOCATE=0x105a9b14
-	.DATA.L	_set_flag_if_event_id_matches_10471116
+	.DATA.L	_factory_test_host_on_event
 	.SECTION	FP_105a9b24, CONST, LOCATE=0x105a9b24
-	.DATA.L	_cls_105a9ac8_delete
+	.DATA.L	_factory_test_host_delete
 	.SECTION	FP_105a9b2c, CONST, LOCATE=0x105a9b2c
-	.DATA.L	_run_infinite_event_loop
+	.DATA.L	_factory_test_host_task_loop
 	.SECTION	FP_105aa348, CONST, LOCATE=0x105aa348
 	.DATA.L	_empty_stub_104733d8
 	.SECTION	FP_105aa398, CONST, LOCATE=0x105aa398

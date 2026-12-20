@@ -2,12 +2,12 @@
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 165_sr_calibration_control (unit names are model-proposed)
  * purpose:
- *   Sends two configuration blocks via dispatch_actuator_drive_command, compares two values
+ *   Sends two configuration blocks via factory_test_host_draw_text, compares two values
  *   from alloc_and_init_small_struct_1045c524 objects, and reports the result.
  * summary:
  *   The function initializes two local structures using
  *   alloc_and_init_small_struct_1045c524 with parameters from DAT_105a5c18. It sends a
- *   block with ID 4 and another with ID 5 using dispatch_actuator_drive_command, passing
+ *   block with ID 4 and another with ID 5 using factory_test_host_draw_text, passing
  *   data from DAT_105a9fcc and a buffer prepared by format_string_to_buffer_10545140. It
  *   then compares values retrieved via read_byte_at_offset_six and
  *   read_byte_at_offset_seven from the two structures. The comparison result (0 or 1) is
@@ -41,7 +41,7 @@ void send_two_config_blocks_and_compare(int param_1)
   } frame_;
   puVar5 = (uint8_t *)auStackY_a8;
   puVar5_h = (uint16_t *)auStackY_a8;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9fcc/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9fcc/*ROM*/,6,0xff,'\0');
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   iVar1 = *(int *)(iVar1 + 4);
   puVar5[3] = 0;
@@ -56,7 +56,7 @@ void send_two_config_blocks_and_compare(int param_1)
   puVar5_h[1] = 6;
   puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,frame_.auStack_68,puVar5_h[1],puVar5_h[3],
+  factory_test_host_draw_text(param_1,5,2,frame_.auStack_68,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   puVar5[3] = 0;
   puVar5[7] = 0;
@@ -81,12 +81,12 @@ LAB_10472af8:
   puVar5_h[1] = 6;
   puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9ff0/*ROM*/,puVar5_h[1],puVar5_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9ff0/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   puVar5_h[1] = 6;
   puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,&DAT_105aa004/*ROM*/,puVar5_h[1],puVar5_h[3],
+  factory_test_host_draw_text(param_1,5,2,&DAT_105aa004/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
   free_heap_if_flag_set_1045c56c(frame_.auStack_18,2);

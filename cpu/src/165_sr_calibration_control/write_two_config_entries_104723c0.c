@@ -4,7 +4,7 @@
  * purpose:
  *   Writes two 6-byte configuration records to a target object via a helper function.
  * summary:
- *   The function calls dispatch_actuator_drive_command twice to write data from static
+ *   The function calls factory_test_host_draw_text twice to write data from static
  *   addresses DAT_105a9e08 and DAT_105a9e18 into the object pointed to by param_1. Between
  *   the writes, it calls wait_for_state_two_with_optional_delay with a zero argument. The
  *   second write uses parameters (6, 0xff, 0) which are also stored on the stack,
@@ -24,12 +24,12 @@ void write_two_config_entries_104723c0(int param_1)
   puVar1 = (uint8_t *)auStackY_20;
   
   puVar1_h = (uint16_t *)auStackY_20;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9e08/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9e08/*ROM*/,6,0xff,'\0');
   wait_for_state_two_with_optional_delay(param_1,0);
   puVar1_h[1] = 6;
   puVar1_h[3] = 0xff;
   puVar1[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9e18/*ROM*/,puVar1_h[1],puVar1_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9e18/*ROM*/,puVar1_h[1],puVar1_h[3],
                puVar1[0xb]);
   return;
 }

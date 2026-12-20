@@ -4,11 +4,11 @@
  * purpose:
  *   Sends two 6-byte configuration blocks to a peripheral via a shared write helper.
  * summary:
- *   The function calls dispatch_actuator_drive_command twice with the same first three
+ *   The function calls factory_test_host_draw_text twice with the same first three
  *   arguments (param_1, 4, 2) but different data pointers and trailing parameters. The
  *   first call uses a static data pointer and fixed values 6, 0xff, and 0. The second call
  *   constructs a small local struct on the stack with values 6, 0xff, and 0, and passes
- *   those to the same helper. It also calls get_or_create_singleton_object_10470d84 and
+ *   those to the same helper. It also calls service_ctrl_mgr_get_instance and
  *   check_flag_at_offset_0x14 to retrieve a value that is passed to
  *   wait_for_state_two_with_optional_delay, which likely performs a related state update or
  *   transmission.
@@ -30,14 +30,14 @@ void send_two_config_blocks_10471f74(int param_1)
   puVar3 = (uint8_t *)auStackY_20;
   
   puVar3_h = (uint16_t *)auStackY_20;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9c54/*ROM*/,6,0xff,'\0');
-  iVar1 = get_or_create_singleton_object_10470d84();
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9c54/*ROM*/,6,0xff,'\0');
+  iVar1 = service_ctrl_mgr_get_instance();
   uVar2 = eeprom_svc_check_body_integrity((ServiceCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)));
   wait_for_state_two_with_optional_delay(param_1,uVar2);
   puVar3_h[1] = 6;
   puVar3_h[3] = 0xff;
   puVar3[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9c68/*ROM*/,puVar3_h[1],puVar3_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9c68/*ROM*/,puVar3_h[1],puVar3_h[3],
                puVar3[0xb]);
   return;
 }

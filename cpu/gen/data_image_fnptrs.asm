@@ -332,7 +332,7 @@
 	.SECTION	DP_1001dbc8, CONST, LOCATE=0x1001dbc8
 	.DATA.L	_rtc_clock_mgr_delete
 	.SECTION	DP_1001dbdc, CONST, LOCATE=0x1001dbdc
-	.DATA.L	_cls_105a97bc_delete
+	.DATA.L	_service_ctrl_mgr_delete
 	.SECTION	DP_1001dbf0, CONST, LOCATE=0x1001dbf0
 	.DATA.L	_cls_105aa2f4_delete
 	.SECTION	DP_1001dc08, CONST, LOCATE=0x1001dc08

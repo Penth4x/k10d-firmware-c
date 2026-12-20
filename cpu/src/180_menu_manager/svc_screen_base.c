@@ -35,7 +35,7 @@ SvcScreenBase *svc_screen_base_new(SvcScreenBase *self)
     self->repeat_cnt_12 = 0;
     self->repeat_cnt_11 = 0;
     self->menu_cursor = 0;
-    mgr = get_or_create_singleton_object_10470d84();
+    mgr = service_ctrl_mgr_get_instance();
     self->svc_ctrl = *(void **)(mgr + 4);
     mgr = osd_blitter_get_sensor();
     self->osd_ctx = *(void **)(mgr + 4);

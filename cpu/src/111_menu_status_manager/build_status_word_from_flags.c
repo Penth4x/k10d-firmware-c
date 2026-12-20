@@ -26,7 +26,7 @@ uint32_t build_status_word_from_flags(int param_1,uint32_t *param_2)
   get_or_init_heap_block();
   uVar2 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x68))), (int)(1));
   *param_2 = uVar2;
-  iVar3 = get_or_create_singleton_object_10470d84();
+  iVar3 = service_ctrl_mgr_get_instance();
   iVar4 = *(int *)(iVar3 + 4);
   param_2[1] = 0;
   iVar3 = svc_is_script_en_mode_enabled((ServiceCtrl *)(uintptr_t)(iVar4));

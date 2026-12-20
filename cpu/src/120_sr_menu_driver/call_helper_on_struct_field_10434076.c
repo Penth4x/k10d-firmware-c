@@ -6,7 +6,7 @@
  * summary:
  *   Calls get_or_init_singleton_object_1047316c to obtain a pointer, then dereferences the
  *   second word (offset +4) of that structure and passes it as the sole argument to
- *   init_object_at_offset_0x4c. No other side effects are visible in the pseudocode.
+ *   factory_test_host_trigger_and_wait. No other side effects are visible in the pseudocode.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -18,6 +18,6 @@ void call_helper_on_struct_field_10434076(uint32_t param_x0)
   int iVar1;
   
   iVar1 = get_or_init_singleton_object_1047316c();
-  init_object_at_offset_0x4c(*(void **)(iVar1 + 4));
+  factory_test_host_trigger_and_wait(*(void **)(iVar1 + 4));
   return;
 }

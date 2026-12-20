@@ -14,7 +14,7 @@ void init_object_with_heap_child_1047319e(void *param_1)
   piVar1 = (int *)heap_alloc((void *)100);
   *(int **)((int)param_1 + 4) = piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_105a9ac8_new(piVar1);
+    factory_test_host_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   }
   return;

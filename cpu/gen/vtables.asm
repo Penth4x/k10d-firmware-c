@@ -4941,15 +4941,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a97bc_delete
+	.DATA.L	_service_ctrl_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_child_10470db6
+	.DATA.L	_service_ctrl_mgr_create_ctrl
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_child_10470df8
+	.DATA.L	_service_ctrl_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_10470e20
+	.DATA.L	_service_ctrl_mgr_destroy_ctrl
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_10470e66
+	.DATA.L	_service_ctrl_mgr_stub_noop
 	.SECTION	VT_105a9920, CONST, LOCATE=0x105a9920
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5047,17 +5047,17 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a9ac8_delete
+	.DATA.L	_factory_test_host_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_config_values
+	.DATA.L	_factory_test_host_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_one
+	.DATA.L	_factory_test_host_start
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_1047110e
+	.DATA.L	_factory_test_host_stop
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_if_event_id_matches_10471116
+	.DATA.L	_factory_test_host_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_run_infinite_event_loop
+	.DATA.L	_factory_test_host_task_loop
 	.SECTION	VT_105aa2f4, CONST, LOCATE=0x105aa2f4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

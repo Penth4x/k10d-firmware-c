@@ -11,7 +11,7 @@
  *   (get_kernel_object_id), constructs a buffer (format_string_to_buffer_10545140), and
  *   creates a temporary object (cls_105ab468_new) before calling
  *   call_with_offset_lock_1048101c to update the status. It then reports the status via
- *   wait_for_state_two_with_optional_delay and calls dispatch_actuator_drive_command four
+ *   wait_for_state_two_with_optional_delay and calls factory_test_host_draw_text four
  *   times with fixed parameters (6, 0xff, 0) and different data pointers, likely logging or
  *   updating status fields.
  * @end */
@@ -51,25 +51,25 @@ void report_status_with_optional_lookup(int param_1,uint32_t param_2,uint32_t pa
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9bc8/*ROM*/,puVar4_h[1],puVar4_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9bc8/*ROM*/,puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   if (iStack_84 == 0) {
     puVar4_h[1] = 6;
     puVar4_h[3] = 0xff;
     puVar4[0xb] = 0;
-    dispatch_actuator_drive_command(param_1,5,2,&DAT_105a9bd8/*ROM*/,puVar4_h[1],puVar4_h[3],
+    factory_test_host_draw_text(param_1,5,2,&DAT_105a9bd8/*ROM*/,puVar4_h[1],puVar4_h[3],
                  puVar4[0xb]);
   }
   wait_for_state_two_with_optional_delay(param_1,iStack_84);
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9bec/*ROM*/,puVar4_h[1],puVar4_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9bec/*ROM*/,puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
   puVar4[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,&DAT_105a9c00/*ROM*/,puVar4_h[1],puVar4_h[3],
+  factory_test_host_draw_text(param_1,5,2,&DAT_105a9c00/*ROM*/,puVar4_h[1],puVar4_h[3],
                puVar4[0xb]);
   return;
 }

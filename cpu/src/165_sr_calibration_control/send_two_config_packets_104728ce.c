@@ -5,7 +5,7 @@
  *   Sends two configuration packets to a peripheral, optionally including a computed
  *   payload.
  * summary:
- *   The function calls dispatch_actuator_drive_command twice with different data pointers
+ *   The function calls factory_test_host_draw_text twice with different data pointers
  *   (DAT_105a9f94 and a stack buffer). Between the calls, it conditionally constructs a
  *   payload using format_string_to_buffer_10545140 and passes it to
  *   wait_for_state_two_with_optional_delay. It also calls
@@ -35,12 +35,12 @@ void send_two_config_packets_104728ce(int param_1)
   puVar5 = (uint8_t *)auStackY_88;
   puVar5_h = (uint16_t *)auStackY_88;
   puVar4 = &DAT_105a9f94/*ROM*/;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9f94/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9f94/*ROM*/,6,0xff,'\0');
   iVar1 = get_or_create_camera_object();
   iVar2 = sd_file_lookup_locked(*(void **)(iVar1 + 0xc),&DAT_105a9fa4/*ROM*/);
   iVar1 = 0;
   if (iVar2 != 0) {
-    iVar1 = get_or_create_singleton_object_10470d84();
+    iVar1 = service_ctrl_mgr_get_instance();
     iVar1 = *(int *)(iVar1 + 4);
     heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
     pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
@@ -53,7 +53,7 @@ void send_two_config_packets_104728ce(int param_1)
   puVar5_h[1] = 6;
   puVar5_h[3] = 0xff;
   puVar5[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9fb8/*ROM*/,puVar5_h[1],puVar5_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9fb8/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
   return;
 }

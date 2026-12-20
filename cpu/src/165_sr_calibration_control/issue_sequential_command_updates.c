@@ -5,13 +5,13 @@
  *   Reads two state bytes, transforms a local buffer, and issues a sequence of command
  *   updates via a helper.
  * summary:
- *   The function initializes a local buffer and calls dispatch_actuator_drive_command with
+ *   The function initializes a local buffer and calls factory_test_host_draw_text with
  *   specific parameters. It retrieves a pointer via
  *   rtc_clock_mgr_get_instance, processes data through
  *   alloc_and_init_small_struct_1045c524 and rtc_clock_hw_read_time, and reads
  *   two bytes via read_byte_at_offset_six and read_byte_at_offset_seven. These values are
  *   passed to format_string_to_buffer_10545140, followed by multiple calls to
- *   dispatch_actuator_drive_command with different command codes (4 and 5) and data
+ *   factory_test_host_draw_text with different command codes (4 and 5) and data
  *   pointers, suggesting a sequence of state updates or command transmissions.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,7 +43,7 @@ void issue_sequential_command_updates(int param_1)
   } frame_;
   puVar8 = (uint8_t *)auStackY_a0;
   puVar8_h = (uint16_t *)auStackY_a0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9b68/*ROM*/,6,0xff,'\0');
   iVar2 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   iVar1 = *(int *)(iVar2 + 4);
   rtc_clock_set_epoch_default((RtcClock *)(uintptr_t)(iVar1));
@@ -68,18 +68,18 @@ void issue_sequential_command_updates(int param_1)
   puVar8_h[1] = 6;
   puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,frame_.auStack_68,puVar8_h[1],puVar8_h[3],
+  factory_test_host_draw_text(param_1,5,2,frame_.auStack_68,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   wait_for_state_two_with_optional_delay(param_1,uVar3);
   puVar8_h[1] = 6;
   puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,4,2,&DAT_105a9b8c/*ROM*/,puVar8_h[1],puVar8_h[3],
+  factory_test_host_draw_text(param_1,4,2,&DAT_105a9b8c/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   puVar8_h[1] = 6;
   puVar8_h[3] = 0xff;
   puVar8[0xb] = 0;
-  dispatch_actuator_drive_command(param_1,5,2,&DAT_105a9ba0/*ROM*/,puVar8_h[1],puVar8_h[3],
+  factory_test_host_draw_text(param_1,5,2,&DAT_105a9ba0/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
   free_heap_if_flag_set_1045c56c(puVar6,2);
   return;
