@@ -5,7 +5,7 @@
  *   Calls a getter on the object, a no-arg function, and a setter with the two results and
  *   a constant.
  * summary:
- *   The function takes a pointer to an object, calls set_high_bit_of_read_value with the
+ *   The function takes a pointer to an object, calls osd_display_driver_get_layer_b_fb with the
  *   object's first field, calls get_or_init_sram_block_1052b6fc with no arguments, and then
  *   calls transfer_sr_calibration_data passing the result of the second call, the result of
  *   the first call, and the constant 1. The specific roles of the callees are unknown, so
@@ -21,7 +21,7 @@ void call_three_step_helper(uint32_t *param_1)
   uint32_t uVar1;
   uint32_t uVar2;
   
-  uVar1 = set_high_bit_of_read_value(*param_1);
+  uVar1 = osd_display_driver_get_layer_b_fb(*param_1);
   uVar2 = get_or_init_sram_block_1052b6fc();
   transfer_sr_calibration_data((void *)uVar2,uVar1,1);
   return;

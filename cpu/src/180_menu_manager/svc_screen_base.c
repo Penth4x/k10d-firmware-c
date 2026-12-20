@@ -110,7 +110,7 @@ void svc_screen_base_on_exit(SvcScreenBase *self)
  * @end */
 void svc_screen_enable_display(SvcScreenBase *self)
 {
-  display_output_enable((uint32_t)(uintptr_t)self->osd_ctx);
+  osd_display_driver_enable((uint32_t)(uintptr_t)self->osd_ctx);
 }
 
 /* @k10d svc_screen_disable_display @ 0x104867ae
@@ -120,13 +120,13 @@ void svc_screen_enable_display(SvcScreenBase *self)
  *   Passes the integer at offset 4 of the object to a single helper function.
  * summary:
  *   The function dereferences param_1 + 4 and passes that value as the sole argument to
- *   deactivate_display_state. It is invoked as virtual method slot 4 by several classes,
+ *   osd_display_driver_disable. It is invoked as virtual method slot 4 by several classes,
  *   suggesting it is a common interface operation. No other side effects or state
  *   modifications are visible in the pseudocode.
  * @end */
 void svc_screen_disable_display(SvcScreenBase *self)
 {
-  deactivate_display_state((int)(uintptr_t)self->osd_ctx);
+  osd_display_driver_disable((int)(uintptr_t)self->osd_ctx);
 }
 
 /* @k10d svc_screen_clear_osd @ 0x104867c0
@@ -136,14 +136,14 @@ void svc_screen_disable_display(SvcScreenBase *self)
  *   Reads a value from an object field and writes it back with a flag set.
  * summary:
  *   The function takes an object pointer, reads the 4-byte field at offset 4, passes it to
- *   set_high_bit_of_read_value to compute a new value, and then calls sr_cal_transfer to
+ *   osd_display_driver_get_layer_b_fb to compute a new value, and then calls osd_display_driver_clear_fb to
  *   write that value back to the same field with a third argument of 1. It acts as a simple
  *   getter-setter wrapper for a specific object member.
  * @end */
 void svc_screen_clear_osd(SvcScreenBase *self)
 {
-  uint32_t fb_addr = set_high_bit_of_read_value((uint32_t)(uintptr_t)self->osd_ctx);
-  sr_cal_transfer((uint32_t)(uintptr_t)self->osd_ctx, fb_addr, 1);
+  uint32_t fb_addr = osd_display_driver_get_layer_b_fb((uint32_t)(uintptr_t)self->osd_ctx);
+  osd_display_driver_clear_fb((uint32_t)(uintptr_t)self->osd_ctx, fb_addr, 1);
 }
 
 /* @k10d svc_screen_draw_text @ 0x104867e8
@@ -160,7 +160,7 @@ void svc_screen_draw_text(SvcScreenBase *self, uint32_t row, uint32_t col,
   uint8_t cfg_buf[24];
 
   draw_cfg = (uint32_t *)cfg_buf;
-  fb_addr = set_high_bit_of_read_value((uint32_t)(uintptr_t)self->osd_ctx);
+  fb_addr = osd_display_driver_get_layer_b_fb((uint32_t)(uintptr_t)self->osd_ctx);
   if (draw_mode == '\0') {
     target = get_or_init_sram_block_105343c4();
     *draw_cfg = fb_addr;
@@ -180,7 +180,7 @@ void svc_screen_draw_text(SvcScreenBase *self, uint32_t row, uint32_t col,
     *(uint16_t *)((int)draw_cfg + 0xe) = fg_color;
     *(uint16_t *)((int)draw_cfg + 0x12) = bg_color;
     *(char *)((int)draw_cfg + 0x17) = draw_mode;
-    call_helper_with_scaled_offsets(target, text, (uint16_t)col, (uint16_t)row, *draw_cfg,
+    osd_display_driver_draw_text_grid(target, text, (uint16_t)col, (uint16_t)row, *draw_cfg,
                                     *(uint16_t *)((int)draw_cfg + 6), *(uint16_t *)((int)draw_cfg + 10),
                                     *(uint16_t *)((int)draw_cfg + 0xe),
                                     *(uint16_t *)((int)draw_cfg + 0x12),

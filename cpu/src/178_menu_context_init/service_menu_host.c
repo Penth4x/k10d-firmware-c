@@ -516,7 +516,7 @@ uint32_t svc_menu_host_dispatch_event(ServiceMenuHost *self, uint32_t event_type
  *   null.
  * summary:
  *   Checks that the integers at offsets 0xa4 and 0xa8 of the object pointed to by param_1
- *   are non-zero. If both are set, it calls sr_state_machine with the values at offsets
+ *   are non-zero. If both are set, it calls osd_display_driver_configure_output with the values at offsets
  *   0xa0, 0xa4, and 0xa8, then calls osd_blitter_configure_readout with the value at 0xa0
  *   and constants 9 and 0, and finally calls svc_menu_host_clear_osd with param_1.
  *   The specific roles of the callees and the object structure are unknown.
@@ -524,7 +524,7 @@ uint32_t svc_menu_host_dispatch_event(ServiceMenuHost *self, uint32_t event_type
 void svc_menu_host_setup_osd(ServiceMenuHost *self)
 {
   if ((self->fb_front != (void *)0x0) && (self->fb_back != (void *)0x0)) {
-    sr_state_machine((int)(uintptr_t)self->osd_ctx,
+    osd_display_driver_configure_output((int)(uintptr_t)self->osd_ctx,
                      (int)(uintptr_t)self->fb_front,
                      (int)(uintptr_t)self->fb_back);
     osd_blitter_configure_readout(self->osd_ctx, 9, 0);
@@ -540,12 +540,12 @@ void svc_menu_host_setup_osd(ServiceMenuHost *self)
  *   back to the same field.
  * summary:
  *   The function dereferences the pointer at param_1 + 0xa0 and passes it to
- *   set_high_bit_of_read_value to compute a new value. It then calls sr_cal_transfer with
+ *   osd_display_driver_get_layer_b_fb to compute a new value. It then calls osd_display_driver_clear_fb with
  *   the original pointer, the computed value, and the constant 1, likely to store or update
  *   the field. The specific roles of the callees and the object structure are unknown.
  * @end */
 void svc_menu_host_clear_osd(ServiceMenuHost *self)
 {
-  uint32_t fb_addr = set_high_bit_of_read_value((uint32_t)(uintptr_t)self->osd_ctx);
-  sr_cal_transfer((uint32_t)(uintptr_t)self->osd_ctx, fb_addr, 1);
+  uint32_t fb_addr = osd_display_driver_get_layer_b_fb((uint32_t)(uintptr_t)self->osd_ctx);
+  osd_display_driver_clear_fb((uint32_t)(uintptr_t)self->osd_ctx, fb_addr, 1);
 }

@@ -6,7 +6,7 @@
  * summary:
  *   The function takes a pointer to a structure (param_1). It calls
  *   call_kernel_with_short_id with the second field (param_1 + 1), then calls
- *   update_sr_state_machine with the first field (*param_1), and finally calls
+ *   osd_display_driver_poll_tv_out with the first field (*param_1), and finally calls
  *   check_kernel_call_success_10459d88 with the second field again. The specific roles of
  *   the helpers and the structure are unknown.
  * @end */
@@ -18,7 +18,7 @@ void call_three_helpers_on_struct_1052b8d6(uint32_t *param_1)
 
 {
   call_kernel_with_short_id(param_1 + 1);
-  update_sr_state_machine(*param_1);
+  osd_display_driver_poll_tv_out(*param_1);
   check_kernel_call_success_10459d88(param_1 + 1);
   return;
 }

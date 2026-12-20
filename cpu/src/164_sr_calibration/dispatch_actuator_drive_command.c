@@ -6,9 +6,9 @@
  *   callees based on a flag.
  * summary:
  *   The function initializes a 24-byte local structure using a value derived from param_1
- *   (via set_high_bit_of_read_value) and fixed constants 0x280 and 0x1e0. It branches on
+ *   (via osd_display_driver_get_layer_b_fb) and fixed constants 0x280 and 0x1e0. It branches on
  *   param_7: if zero, it calls actuator_drive with the struct and other parameters;
- *   otherwise, it sets a flag byte in the struct and calls call_helper_with_scaled_offsets.
+ *   otherwise, it sets a flag byte in the struct and calls osd_display_driver_draw_text_grid.
  *   The caller is a virtual method, suggesting this is part of an object's interface, but
  *   the specific subsystem is not identifiable from the code.
  * @end */
@@ -26,7 +26,7 @@ void dispatch_actuator_drive_command(int param_1,uint32_t param_2,uint32_t param
   uint8_t local_34 [24];
   
   puVar3 = (uint32_t *)local_34;
-  uVar1 = set_high_bit_of_read_value(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = osd_display_driver_get_layer_b_fb(*(uint32_t *)(param_1 + 0x54));
   if (param_7 == '\0') {
     uVar2 = get_or_init_sram_block_105343c4();
     *puVar3 = uVar1;
@@ -46,7 +46,7 @@ void dispatch_actuator_drive_command(int param_1,uint32_t param_2,uint32_t param
     *(uint16_t *)((int)puVar3 + 0xe) = param_5;
     *(uint16_t *)((int)puVar3 + 0x12) = param_6;
     *(char *)((int)puVar3 + 0x17) = param_7;
-    call_helper_with_scaled_offsets(uVar2,param_4,((uint16_t)param_3),((uint16_t)param_2),*puVar3,*(uint16_t *)((int)puVar3 + 6),
+    osd_display_driver_draw_text_grid(uVar2,param_4,((uint16_t)param_3),((uint16_t)param_2),*puVar3,*(uint16_t *)((int)puVar3 + 6),
                  *(uint16_t *)((int)puVar3 + 10),*(uint16_t *)((int)puVar3 + 0xe),
                  *(uint16_t *)((int)puVar3 + 0x12),*(uint8_t *)((int)puVar3 + 0x17));
   }

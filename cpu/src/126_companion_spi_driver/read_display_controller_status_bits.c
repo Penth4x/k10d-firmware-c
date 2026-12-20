@@ -5,7 +5,7 @@
  *   Reads and masks bits 14-15 of the display controller status register at 0x40040004.
  * summary:
  *   The function performs a single MMIO read from 0x40040004 and returns the result masked
- *   with 0xc000. The caller display_output_enable uses this value to check the controller
+ *   with 0xc000. The caller osd_display_driver_enable uses this value to check the controller
  *   state before enabling the rear display. The specific meaning of bits 14-15 in the
  *   display controller status word is not defined in the provided brief.
  * @end */

@@ -22,10 +22,10 @@ void allocate_display_buffers_and_enable(int param_1)
     iVar3 = mempool_get_block(pvVar1,(void *)0x96000,0);
     *(int *)(param_1 + 0x5c) = iVar3;
     if ((*(int *)(param_1 + 0x58) != 0) && (iVar3 != 0)) {
-      sr_state_machine(*(int *)(param_1 + 0x54),*(int *)(param_1 + 0x58),iVar3);
+      osd_display_driver_configure_output(*(int *)(param_1 + 0x54),*(int *)(param_1 + 0x58),iVar3);
       osd_blitter_configure_readout((void *)(uintptr_t)*(uint32_t *)(param_1 + 0x54),9,0);
       trigger_sr_cal_transfer_1047142a(param_1);
-      display_output_enable(*(uint32_t *)(param_1 + 0x54));
+      osd_display_driver_enable(*(uint32_t *)(param_1 + 0x54));
     }
   }
   return;

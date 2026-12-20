@@ -5868,13 +5868,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b3fbc_delete
+	.DATA.L	_osd_display_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_event_code
+	.DATA.L	_osd_display_driver_on_dma_done
 	.DATA.L	0x00000000
-	.DATA.L	_reset_field_at_offset_0x24_1048f352
+	.DATA.L	_osd_display_driver_wait_idle
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_state_1048f36a
+	.DATA.L	_osd_display_driver_init
 	.SECTION	VT_105b4094, CONST, LOCATE=0x105b4094
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

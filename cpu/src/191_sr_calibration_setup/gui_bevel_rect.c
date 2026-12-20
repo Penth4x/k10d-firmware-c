@@ -238,19 +238,19 @@ void gui_bevel_rect_draw_hw(GuiBevelRect *self)
   reg_18[1] = self_h[0x14];
   reg_15 = (int)(uint)reg_19 >> 1;
   reg_18[3] = reg_21;
-  init_object_with_two_ids_1048f478(reg_17,(uint)reg_20 * (uint)reg_21 + reg_16 + (uint)reg_19,(ushort)reg_4,reg_22,
+  osd_display_driver_fill_rect(reg_17,(uint)reg_20 * (uint)reg_21 + reg_16 + (uint)reg_19,(ushort)reg_4,reg_22,
                reg_18[1],reg_18[3]);
   reg_19 = self_h[0x13];
   reg_20 = self_h[10];
   ((int16_t *)reg_18)[1] = (short)((int)(uint)self_h[0x14] >> 1);
   ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_20 >> 1);
-  init_object_with_two_ids_1048f478(reg_17,reg_14 + frame_.reg_12 + reg_15,(ushort)reg_6,(short)((int)(uint)reg_19 >> 1),
+  osd_display_driver_fill_rect(reg_17,reg_14 + frame_.reg_12 + reg_15,(ushort)reg_6,(short)((int)(uint)reg_19 >> 1),
                reg_18[1],reg_18[3]);
   reg_19 = self_h[0x13];
   reg_20 = self_h[10];
   ((int16_t *)reg_18)[1] = (short)((int)(uint)self_h[0x14] >> 1);
   ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_20 >> 1);
-  init_object_with_two_ids_1048f478(reg_17,reg_14 + frame_.reg_13 + reg_15,(ushort)reg_5,(short)((int)(uint)reg_19 >> 1),
+  osd_display_driver_fill_rect(reg_17,reg_14 + frame_.reg_13 + reg_15,(ushort)reg_5,(short)((int)(uint)reg_19 >> 1),
                reg_18[1],reg_18[3]);
   reg_20 = self_h[1];
   reg_21 = self_h[10];
@@ -260,19 +260,19 @@ void gui_bevel_rect_draw_hw(GuiBevelRect *self)
   reg_18[1] = self_h[0x14] - 4;
   reg_15 = (int)(uint)reg_19 >> 1;
   reg_18[3] = reg_21;
-  init_object_with_two_ids_1048f478(reg_17,(uint)reg_20 * (uint)reg_21 + reg_16 + (uint)reg_19,(ushort)reg_7,reg_22 - 4,
+  osd_display_driver_fill_rect(reg_17,(uint)reg_20 * (uint)reg_21 + reg_16 + (uint)reg_19,(ushort)reg_7,reg_22 - 4,
                reg_18[1],reg_18[3]);
   reg_19 = self_h[0x13];
   reg_20 = self_h[10];
   ((int16_t *)reg_18)[1] = (short)((int)(self_h[0x14] - 4) >> 1);
   ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_20 >> 1);
-  init_object_with_two_ids_1048f478(reg_17,reg_14 + frame_.reg_12 + reg_15,(ushort)reg_9,(short)((int)(reg_19 - 4) >> 1),
+  osd_display_driver_fill_rect(reg_17,reg_14 + frame_.reg_12 + reg_15,(ushort)reg_9,(short)((int)(reg_19 - 4) >> 1),
                reg_18[1],reg_18[3]);
   reg_19 = self_h[0x13];
   reg_20 = self_h[10];
   ((int16_t *)reg_18)[1] = (short)((int)(self_h[0x14] - 4) >> 1);
   ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_20 >> 1);
-  init_object_with_two_ids_1048f478(reg_17,reg_14 + frame_.reg_13 + reg_15,(ushort)reg_8,(short)((int)(reg_19 - 4) >> 1),
+  osd_display_driver_fill_rect(reg_17,reg_14 + frame_.reg_13 + reg_15,(ushort)reg_8,(short)((int)(reg_19 - 4) >> 1),
                reg_18[1],reg_18[3]);
   reg_20 = self_h[1];
   reg_21 = self_h[10];
@@ -282,19 +282,19 @@ void gui_bevel_rect_draw_hw(GuiBevelRect *self)
   reg_18[1] = self_h[0x14] - 8;
   reg_15 = (int)(reg_19 + 4) >> 1;
   reg_18[3] = reg_21;
-  init_object_with_two_ids_1048f478(reg_17,(reg_20 + 4) * (uint)reg_21 + 4 + reg_16 + (uint)reg_19,(ushort)reg_10,reg_22 - 8,
+  osd_display_driver_fill_rect(reg_17,(reg_20 + 4) * (uint)reg_21 + 4 + reg_16 + (uint)reg_19,(ushort)reg_10,reg_22 - 8,
                reg_18[1],reg_18[3]);
   reg_19 = self_h[0x13];
   reg_20 = self_h[10];
   ((int16_t *)reg_18)[1] = (short)((int)(self_h[0x14] - 8) >> 1);
   ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_20 >> 1);
-  init_object_with_two_ids_1048f478(reg_17,frame_.reg_12 + reg_14 + reg_15,(ushort)reg_3,(short)((int)(reg_19 - 8) >> 1),
+  osd_display_driver_fill_rect(reg_17,frame_.reg_12 + reg_14 + reg_15,(ushort)reg_3,(short)((int)(reg_19 - 8) >> 1),
                reg_18[1],reg_18[3]);
   reg_19 = self_h[0x13];
   reg_20 = self_h[10];
   ((int16_t *)reg_18)[1] = (short)((int)(self_h[0x14] - 8) >> 1);
   ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_20 >> 1);
-  init_object_with_two_ids_1048f478(reg_17,reg_14 + frame_.reg_13 + reg_15,(ushort)reg_2,(short)((int)(reg_19 - 8) >> 1),
+  osd_display_driver_fill_rect(reg_17,reg_14 + frame_.reg_13 + reg_15,(ushort)reg_2,(short)((int)(reg_19 - 8) >> 1),
                reg_18[1],reg_18[3]);
   if (*(char *)(self_h + 0xc) != '\0') {
     reg_20 = self_h[1];
@@ -303,7 +303,7 @@ void gui_bevel_rect_draw_hw(GuiBevelRect *self)
     reg_19 = *self_h;
     reg_18[1] = self_h[0x14];
     ((int16_t *)reg_18)[3] = (short)((int)(uint)reg_21 >> 1);
-    init_object_with_two_ids_1048f478(reg_17,(uint)reg_20 * ((int)(uint)reg_21 >> 1) + frame_.reg_11 + ((int)(uint)reg_19 >> 1),
+    osd_display_driver_fill_rect(reg_17,(uint)reg_20 * ((int)(uint)reg_21 >> 1) + frame_.reg_11 + ((int)(uint)reg_19 >> 1),
                  0xee,(short)((int)(uint)reg_22 >> 1),reg_18[1],
                  reg_18[3]);
   }

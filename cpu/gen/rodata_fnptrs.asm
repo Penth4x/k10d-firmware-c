@@ -9620,15 +9620,15 @@
 	.SECTION	FP_105b3f1c, CONST, LOCATE=0x105b3f1c
 	.DATA.L	_gui_numeric_label_get_bounds
 	.SECTION	FP_105b3fe8, CONST, LOCATE=0x105b3fe8
-	.DATA.L	_empty_stub_1048f438
+	.DATA.L	_osd_display_driver_stub_noop
 	.SECTION	FP_105b3ff8, CONST, LOCATE=0x105b3ff8
-	.DATA.L	_cls_105b3fbc_delete
+	.DATA.L	_osd_display_driver_delete
 	.SECTION	FP_105b4000, CONST, LOCATE=0x105b4000
-	.DATA.L	_reset_field_at_offset_0x24_1048f352
+	.DATA.L	_osd_display_driver_wait_idle
 	.SECTION	FP_105b4008, CONST, LOCATE=0x105b4008
-	.DATA.L	_initialize_object_state_1048f36a
+	.DATA.L	_osd_display_driver_init
 	.SECTION	FP_105b4010, CONST, LOCATE=0x105b4010
-	.DATA.L	_empty_stub_1048f438
+	.DATA.L	_osd_display_driver_stub_noop
 	.SECTION	FP_105b4128, CONST, LOCATE=0x105b4128
 	.DATA.L	_osd_tb_stub_false
 	.SECTION	FP_105b4154, CONST, LOCATE=0x105b4154

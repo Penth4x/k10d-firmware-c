@@ -6,11 +6,11 @@
  *   the full parameter set to the middle one.
  * summary:
  *   The function takes a pointer (param_1) and two scalar values. It invokes
- *   call_kernel_with_short_id with param_1+1, then sr_cal_transfer with all three original
+ *   call_kernel_with_short_id with param_1+1, then osd_display_driver_clear_fb with all three original
  *   arguments, and finally check_kernel_call_success_10459d88 with param_1+1. The first and
  *   third callees are adjacent in memory (0x10459d74 and 0x10459d88), suggesting they may
  *   be paired operations (e.g., lock/unlock or enable/disable) bracketing the main
- *   operation in sr_cal_transfer. No camera-specific behavior is evident from the
+ *   operation in osd_display_driver_clear_fb. No camera-specific behavior is evident from the
  *   pseudocode alone.
  * @end */
 #include "frv_intrinsics.h"
@@ -21,7 +21,7 @@ void transfer_sr_calibration_data(uint32_t *param_1,uint32_t param_2,uint32_t pa
 
 {
   call_kernel_with_short_id(param_1 + 1);
-  sr_cal_transfer(*param_1,param_2,param_3);
+  osd_display_driver_clear_fb(*param_1,param_2,param_3);
   check_kernel_call_success_10459d88(param_1 + 1);
   return;
 }

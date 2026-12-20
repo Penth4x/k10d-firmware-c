@@ -227,7 +227,7 @@ void gui_yuv_bitmap_draw_hw(GuiYuvBitmap *self)
   reg_11[1] = reg_16;
   reg_11[3] = reg_15;
   reg_11[5] = reg_17;
-  dispatch_virtual_method_one(reg_6,reg_20,reg_13 * reg_17 + reg_4 + (uint)reg_14,reg_15,reg_11[1]
+  osd_display_driver_blit_plane(reg_6,reg_20,reg_13 * reg_17 + reg_4 + (uint)reg_14,reg_15,reg_11[1]
                ,reg_11[3],reg_11[5]);
   reg_19 = (uint16_t)((int)(uint)reg_15 >> 1);
   reg_15 = self_h[10];
@@ -235,19 +235,19 @@ void gui_yuv_bitmap_draw_hw(GuiYuvBitmap *self)
   reg_11[1] = reg_18;
   reg_11[3] = reg_19;
   ((int16_t *)reg_11)[5] = (short)((int)(uint)reg_15 >> 1);
-  dispatch_virtual_method_one(reg_6,reg_21,reg_8 + reg_2 + reg_3,reg_19,reg_11[1],
+  osd_display_driver_blit_plane(reg_6,reg_21,reg_8 + reg_2 + reg_3,reg_19,reg_11[1],
                reg_11[3],reg_11[5]);
   reg_15 = self_h[10];
   reg_11[1] = reg_18;
   reg_11[3] = reg_19;
   ((int16_t *)reg_11)[5] = (short)((int)(uint)reg_15 >> 1);
-  dispatch_virtual_method_one(reg_6,reg_12,reg_2 + reg_7 + reg_3,reg_19,reg_11[1],
+  osd_display_driver_blit_plane(reg_6,reg_12,reg_2 + reg_7 + reg_3,reg_19,reg_11[1],
                reg_11[3],reg_11[5]);
   if (*(char *)(self_h + 0xc) != '\0') {
     reg_15 = self_h[10];
     reg_11[1] = reg_16;
     ((int16_t *)reg_11)[3] = (short)((int)(uint)reg_15 >> 1);
-    init_object_with_two_ids_1048f478(reg_6,reg_13 * reg_5 + reg_9 + reg_3,0xee,reg_19,reg_11[1],
+    osd_display_driver_fill_rect(reg_6,reg_13 * reg_5 + reg_9 + reg_3,0xee,reg_19,reg_11[1],
                  reg_11[3]);
   }
   return;

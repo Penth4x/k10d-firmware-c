@@ -8,7 +8,7 @@
  *   The function takes a single parameter (likely a base address or object pointer) and
  *   passes it along with specific constants to eleven different helper functions. The
  *   constants include 0x280, 0x1e0, 0x4000, and 0, suggesting it is configuring specific
- *   display layers, offsets, or control flags. It is called by display_output_enable,
+ *   display layers, offsets, or control flags. It is called by osd_display_driver_enable,
  *   indicating it is part of the display initialization or state reset sequence.
  * @end */
 #include "frv_intrinsics.h"

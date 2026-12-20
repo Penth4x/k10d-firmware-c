@@ -40,13 +40,13 @@ void osd_blitter_set_stride(void *disp_ctx)
  *   Configures sensor readout parameters and display state based on mode and sub-mode
  *   indices.
  * summary:
- *   The function initializes sensor-related state via deactivate_display_state and
- *   set_high_bit_of_field, then dispatches to specific configuration routines
- *   (init_object_state_and_callers, etc.) based on param_3. It then uses param_2 to select
+ *   The function initializes sensor-related state via osd_display_driver_disable and
+ *   osd_display_driver_get_layer_a_fb, then dispatches to specific configuration routines
+ *   (osd_display_driver_set_mode_lcd_alt, etc.) based on param_3. It then uses param_2 to select
  *   a specific sensor configuration profile, writing a series of values to memory addresses
  *   derived from a base pointer (likely SDRAM or sensor registers) via
  *   osd_blitter_fill_2d. Finally, it enables the display output using
- *   display_output_enable.
+ *   osd_display_driver_enable.
  * @end */
 /* WARNING: Instruction at (ram,0x10490128) overlaps instruction at (ram,0x10490126)
     */
@@ -78,32 +78,32 @@ uint32_t osd_blitter_configure_readout(void *disp_ctx,int mode,int submode)
   } frame_;
   puVar6 = (uint8_t *)frame_.auStack_a0;
   puVar6_h = (uint16_t *)frame_.auStack_a0;
-  deactivate_display_state((int)disp_ctx);
-  frame_.iStack_88 = set_high_bit_of_field((int)disp_ctx);
+  osd_display_driver_disable((int)disp_ctx);
+  frame_.iStack_88 = osd_display_driver_get_layer_a_fb((int)disp_ctx);
   frame_.iStack_84 = frame_.iStack_88 + 0x4b000;
   iVar5 = frame_.iStack_88 + 0x5dc00;
-  uVar1 = set_high_bit_of_read_value((int)disp_ctx);
+  uVar1 = osd_display_driver_get_layer_b_fb((int)disp_ctx);
   frame_.uStack_20 = 1;
   if (submode == 0) {
     bVar2 = test_flag_set(*(void **)((char *)disp_ctx + 0x1c));
     if (bVar2) {
-      init_object_with_two_ids_1048fe52((int)disp_ctx,uVar1,frame_.iStack_88);
+      osd_display_driver_set_mode_lcd((int)disp_ctx,uVar1,frame_.iStack_88);
     }
     else {
-      activate_sr_mode_state((int)disp_ctx,uVar1,frame_.iStack_88);
+      osd_display_driver_set_mode_ntsc((int)disp_ctx,uVar1,frame_.iStack_88);
     }
   }
   else if (submode == 1) {
-    activate_sr_mode_state((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_ntsc((int)disp_ctx,uVar1,frame_.iStack_88);
   }
   else if (submode == 2) {
-    init_object_with_two_flags_1048fed8((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_pal((int)disp_ctx,uVar1,frame_.iStack_88);
   }
   else if (submode == 3) {
-    init_object_with_two_ids_1048fe52((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_lcd((int)disp_ctx,uVar1,frame_.iStack_88);
   }
   else if (submode == 4) {
-    init_object_state_and_callers((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_lcd_alt((int)disp_ctx,uVar1,frame_.iStack_88);
   }
   switch(mode) {
   case 0:
@@ -302,9 +302,9 @@ uint32_t osd_blitter_configure_readout(void *disp_ctx,int mode,int submode)
 LAB_1049075a:
   osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,iVar3,frame_.iStack_84,puVar6[3],puVar6_h[3]);
 LAB_1049076e:
-  sr_enable_channels((int)disp_ctx,0);
+  osd_display_driver_enable_layers((int)disp_ctx,0);
 LAB_10490778:
-  display_output_enable((int)disp_ctx);
+  osd_display_driver_enable((int)disp_ctx);
   return frame_.uStack_20;
 }
 
@@ -482,7 +482,7 @@ uint32_t osd_blitter_get_sensor(void)
  *   its virtual slot 3 with param_2.
  * summary:
  *   The function allocates 0x38 bytes via heap_alloc. If successful, it calls
- *   cls_105b3fbc_new to construct the object. It then stores the pointer at offset 4 of
+ *   osd_display_driver_new to construct the object. It then stores the pointer at offset 4 of
  *   param_1 and invokes virtual slot 3 (offset 0x1c) of the new object, passing param_2 as
  *   the argument. The specific role of the constructed object is not determinable from the
  *   provided pseudocode and callees.
@@ -495,7 +495,7 @@ void osd_blitter_alloc_subobject(OsdBlitter *self,uint32_t arg)
   piVar1 = (int *)heap_alloc((void *)0x38);
   self->child = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_105b3fbc_new(piVar1);
+    osd_display_driver_new(piVar1);
     (((vtbl_entry*)(*piVar1))[3].fn)
               ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),arg);
   }

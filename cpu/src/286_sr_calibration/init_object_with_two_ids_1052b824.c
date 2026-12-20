@@ -6,7 +6,7 @@
  *   temporaries and then into the target.
  * summary:
  *   The function takes a target pointer (param_1) and a source pointer (param_2). It calls
- *   build_mode_config_block and initialize_mode_dependent_context to populate local stack
+ *   osd_display_driver_get_layer_b_rect and osd_display_driver_get_layer_a_rect to populate local stack
  *   buffers, copies 16 bytes between them, and then calls
  *   check_call_result_is_zero_1045bf0e, destroy_text_widget, and copy_struct_via_stack to
  *   process the data. Finally, it copies 8 bytes from the processed local buffer to the
@@ -31,8 +31,8 @@ void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
   uint8_t tmp_buf[20];
   uint32_t ctx_block[7];
 
-  build_mode_config_block(id_buf, (void *)*id_ptr);
-  initialize_mode_dependent_context(ctx_block + 1, (void *)*id_ptr);
+  osd_display_driver_get_layer_b_rect(id_buf, (void *)*id_ptr);
+  osd_display_driver_get_layer_a_rect(ctx_block + 1, (void *)*id_ptr);
   off = 0x10;
   do {
     next_off = off + -4;
@@ -43,7 +43,7 @@ void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
   check_call_result_is_zero_1045bf0e(id_buf, cfg_word1);
   destroy_text_widget(cfg_word1, 2);
   destroy_text_widget(id_buf, 2);
-  build_mode_config_block(cfg_block + 1, (void *)*id_ptr);
+  osd_display_driver_get_layer_b_rect(cfg_block + 1, (void *)*id_ptr);
   copy_struct_via_stack(tmp_buf, cfg_word1);
   destroy_text_widget(cfg_word1, 2);
   /* the result is the 8-byte struct copy_struct_via_stack left in tmp_buf (stock: cfg_block and

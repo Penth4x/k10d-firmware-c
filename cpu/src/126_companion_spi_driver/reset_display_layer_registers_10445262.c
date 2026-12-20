@@ -8,7 +8,7 @@
  *   The function takes a single parameter (likely a base address or object pointer) and
  *   passes it along with specific constants to eleven different helper functions. The
  *   constants include 0x280, 0x1e0, 0, and 0x4004, which appear to be register offsets or
- *   configuration values. Given the caller 'display_output_enable' and the brief's mention
+ *   configuration values. Given the caller 'osd_display_driver_enable' and the brief's mention
  *   of display-controller I/O at 0x5c000000, this function likely configures the display
  *   layers or channels before enabling output. The specific roles of the individual helper
  *   functions are unknown, but they collectively set up the display state.

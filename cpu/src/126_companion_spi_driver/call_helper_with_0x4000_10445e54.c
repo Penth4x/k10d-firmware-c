@@ -6,7 +6,7 @@
  *   argument of 0x4000.
  * summary:
  *   One-line wrapper that calls write_high_bits_to_40040004(param_1, 0x4000). No local
- *   state is touched and no return value is used. The caller display_output_enable suggests
+ *   state is touched and no return value is used. The caller osd_display_driver_enable suggests
  *   a display-related context, but the callee's role is unknown, so the subsystem is not
  *   asserted.
  * @end */

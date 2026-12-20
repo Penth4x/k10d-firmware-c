@@ -1898,10 +1898,10 @@ void svc_osd_alloc_and_enable_display(ServiceCtrl *self)
   self->osd_buf_b = buf_b;
 
   if (((int)self->osd_buf_a != 0) && (buf_b != 0)) {
-    sr_state_machine((int)self->sr_state_mgr, (int)self->osd_buf_a, buf_b);
-    sr_enable_channels(self->sr_state_mgr, 0x7fff);
-    sr_cal_transfer(self->sr_state_mgr, self->osd_buf_a, 1);
-    sr_cal_transfer(self->sr_state_mgr, self->osd_buf_b, 0);
+    osd_display_driver_configure_output((int)self->sr_state_mgr, (int)self->osd_buf_a, buf_b);
+    osd_display_driver_enable_layers(self->sr_state_mgr, 0x7fff);
+    osd_display_driver_clear_fb(self->sr_state_mgr, self->osd_buf_a, 1);
+    osd_display_driver_clear_fb(self->sr_state_mgr, self->osd_buf_b, 0);
 
     debug_mode = svc_is_debug_mode_enabled(self);
     if (debug_mode == 0) {
@@ -1913,9 +1913,9 @@ void svc_osd_alloc_and_enable_display(ServiceCtrl *self)
       debug_mode = 2;
     }
     svc_menu_display_dispatch(self, debug_mode, display_state, __frv_reg_unset(7));
-    display_output_enable(self->sr_state_mgr);
+    osd_display_driver_enable(self->sr_state_mgr);
     check_kernel_call_success_10459fea(0x1388);
-    deactivate_display_state((int)self->sr_state_mgr);
+    osd_display_driver_disable((int)self->sr_state_mgr);
   }
 
   heap = (void *)get_system_heap();

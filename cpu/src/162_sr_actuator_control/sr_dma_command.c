@@ -7,7 +7,7 @@
  * summary:
  *   The function initializes a local 20-byte buffer with values derived from param_1,
  *   param_5, and param_6, along with fixed constants 0x280 and 0x1e0. It calls
- *   set_high_bit_of_read_value and get_or_init_sram_block_105343c4 to obtain additional
+ *   osd_display_driver_get_layer_b_fb and get_or_init_sram_block_105343c4 to obtain additional
  *   parameters, then invokes actuator_drive with the buffer contents and other arguments.
  *   The specific subsystem (e.g., SR actuator) is not verifiable from the provided callee
  *   names.
@@ -28,7 +28,7 @@ void sr_dma_command(int param_1,uint32_t param_2,uint32_t param_3,byte *param_4,
   uint8_t local_2c [20];
   
   puVar3 = (uint32_t *)local_2c;
-  uVar1 = set_high_bit_of_read_value(*(uint32_t *)(param_1 + 0x20));
+  uVar1 = osd_display_driver_get_layer_b_fb(*(uint32_t *)(param_1 + 0x20));
   uVar2 = get_or_init_sram_block_105343c4();
   *puVar3 = uVar1;
   *(uint16_t *)((int)puVar3 + 6) = 0x280;
