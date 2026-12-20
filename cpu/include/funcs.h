@@ -6812,42 +6812,6 @@ void loop_call_two_helpers(uint32_t param_1,uint32_t param_2,uint32_t param_3);
 void loop_call_helper_52_times(uint32_t param_1,uint param_2,uint32_t param_3,uint32_t param_4,
                  uint16_t param_5);
 void call_helper_with_fixed_args_10485f16(uint32_t param_1,uint32_t param_2);
-uint32_t * osd_display_driver_new(uint32_t *param_1);
-void osd_display_driver_delete(cls_105b3fbc *param_1,uint param_2);
-uint32_t osd_display_driver_wait_idle(cls_105b3fbc *param_1);
-uint32_t osd_display_driver_init(cls_105b3fbc *param_1);
-uint32_t osd_display_driver_on_dma_done(cls_105b3fbc *param_1,int param_2);
-void osd_display_driver_fill_rect(int param_1,uint32_t param_2,uint16_t param_3,uint16_t param_4,
-                 uint16_t param_5,uint16_t param_6);
-void osd_display_driver_blit_plane(int param_1,uint32_t param_2,uint32_t param_3,uint16_t param_4,
-                 uint16_t param_5,uint16_t param_6,uint16_t param_7);
-void osd_display_driver_init_lcd_panel(int param_1);
-void osd_display_driver_set_brightness(int param_1, uint32_t param_x1);
-void osd_display_driver_clear_fb(int param_1,int param_2,int param_3);
-void osd_display_driver_clear_planes(int param_1,int param_2,int param_3,int param_4,uint32_t param_5,char param_6);
-void osd_display_driver_enable(int param_1);
-void osd_display_driver_disable(int param_1);
-uint8_t osd_display_driver_is_on(int param_1);
-void osd_display_driver_set_layer_a_fb(int param_1,uint param_2);
-void osd_display_driver_set_layer_b_fb(int param_1,int param_2);
-void osd_display_driver_set_layer_a_regs(int param_1, uint32_t, uint32_t, uint32_t);
-void osd_display_driver_set_layer_b_regs(int param_1,uint param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5);
-void osd_display_driver_enable_layers(int param_1, uint32_t param_x1);
-uint osd_display_driver_get_layer_b_fb(uint32_t param_x0);
-uint osd_display_driver_get_layer_a_fb(int param_1);
-void osd_display_driver_get_layer_a_rect(void *dest_base, void *mode_desc);
-void osd_display_driver_get_layer_b_rect(void *dest_cfg_ptr, void *mode_desc_ptr);
-void osd_display_driver_poll_tv_out(int param_1);
-void osd_display_driver_configure_output(int param_1,uint32_t param_2,uint32_t param_3);
-void osd_display_driver_set_mode_lcd_alt(int param_1,uint32_t param_2,uint32_t param_3);
-void osd_display_driver_set_mode_lcd(int param_1,uint32_t param_2,uint32_t param_3);
-void osd_display_driver_set_mode_ntsc(int param_1,uint32_t param_2,uint32_t param_3);
-void osd_display_driver_set_mode_pal(int param_1,uint32_t param_2,uint32_t param_3);
-void osd_display_driver_draw_text_grid(uint32_t param_1,void *param_2,short param_3,short param_4,uint32_t param_5,
-                 uint16_t param_6,uint16_t param_7,uint16_t param_8,uint16_t param_9,
-                 uint8_t param_10);
-void osd_display_driver_set_layer_a_alpha_key(int param_1,uint param_2,int param_3,uint param_4);
-void osd_display_driver_set_layer_b_alpha_key(int param_1,ushort param_2,int param_3,uint param_4);
 void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort param_5,ushort param_6,int param_7,ushort param_8,ushort param_9,ushort param_10,ushort param_11,char param_12,char param_13,char param_14);
 uint64_t isr_vec31_periph(void);
 uint64_t isr_stub_vec41_maintimer(void);
@@ -13389,7 +13353,6 @@ void FUN_1047f6b0(int *param_1,uint32_t param_2);
 void FUN_1047f6c0(int *param_1,uint32_t param_2);
 void FUN_1047f8b2(int *param_1,uint32_t param_2);
 uint FUN_10480be4(uint param_1);
-bool osd_display_driver_is_lcd_mode(int param_1);
 uint32_t empty_stub_104972a8(uint32_t param_1);
 uint32_t FUN_1049a528(int param_1);
 uint32_t empty_stub_104a199c(uint32_t param_1);
@@ -14937,7 +14900,6 @@ uint32_t empty_stub_10485f34(uint32_t param_1);
 uint32_t empty_stub_10485f36(uint32_t param_1);
 uint32_t empty_stub_10485f38(uint32_t param_1);
 uint32_t empty_stub_10485f3a(uint32_t param_1);
-uint32_t osd_display_driver_stub_noop(uint32_t param_1);
 uint32_t empty_stub_10492b64(uint32_t param_1);
 void FUN_10493056(int param_1,int param_2);
 void FUN_104934ce(int param_1,uint8_t param_2);

@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "cpucom_spi_driver.h"
 #include "cpucom_poll_timeout.h"
 #include "cpucom_mgr.h"
@@ -1898,10 +1899,10 @@ void svc_osd_alloc_and_enable_display(ServiceCtrl *self)
   self->osd_buf_b = buf_b;
 
   if (((int)self->osd_buf_a != 0) && (buf_b != 0)) {
-    osd_display_driver_configure_output((int)self->sr_state_mgr, (int)self->osd_buf_a, buf_b);
-    osd_display_driver_enable_layers(self->sr_state_mgr, 0x7fff);
-    osd_display_driver_clear_fb(self->sr_state_mgr, self->osd_buf_a, 1);
-    osd_display_driver_clear_fb(self->sr_state_mgr, self->osd_buf_b, 0);
+    osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)((int)self->sr_state_mgr), (int)self->osd_buf_a, buf_b);
+    osd_display_driver_enable_layers((OsdDisplayDriver *)(uintptr_t)(self->sr_state_mgr), 0x7fff);
+    osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)(self->sr_state_mgr), self->osd_buf_a, 1);
+    osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)(self->sr_state_mgr), self->osd_buf_b, 0);
 
     debug_mode = svc_is_debug_mode_enabled(self);
     if (debug_mode == 0) {
@@ -1913,9 +1914,9 @@ void svc_osd_alloc_and_enable_display(ServiceCtrl *self)
       debug_mode = 2;
     }
     svc_menu_display_dispatch(self, debug_mode, display_state, __frv_reg_unset(7));
-    osd_display_driver_enable(self->sr_state_mgr);
+    osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(self->sr_state_mgr));
     check_kernel_call_success_10459fea(0x1388);
-    osd_display_driver_disable((int)self->sr_state_mgr);
+    osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)((int)self->sr_state_mgr));
   }
 
   heap = (void *)get_system_heap();

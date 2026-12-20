@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void call_single_helper_with_arg(int *param_1)
 
 {
-  osd_display_driver_disable(*param_1);
+  osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)(*param_1));
   return;
 }

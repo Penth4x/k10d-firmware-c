@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "key_check_screen.h"
 #include "fw_ver_screen.h"
 #include "modset_parser.h"
@@ -524,7 +525,7 @@ uint32_t svc_menu_host_dispatch_event(ServiceMenuHost *self, uint32_t event_type
 void svc_menu_host_setup_osd(ServiceMenuHost *self)
 {
   if ((self->fb_front != (void *)0x0) && (self->fb_back != (void *)0x0)) {
-    osd_display_driver_configure_output((int)(uintptr_t)self->osd_ctx,
+    osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)((int)(uintptr_t)self->osd_ctx),
                      (int)(uintptr_t)self->fb_front,
                      (int)(uintptr_t)self->fb_back);
     osd_blitter_configure_readout(self->osd_ctx, 9, 0);
@@ -546,6 +547,6 @@ void svc_menu_host_setup_osd(ServiceMenuHost *self)
  * @end */
 void svc_menu_host_clear_osd(ServiceMenuHost *self)
 {
-  uint32_t fb_addr = osd_display_driver_get_layer_b_fb((uint32_t)(uintptr_t)self->osd_ctx);
-  osd_display_driver_clear_fb((uint32_t)(uintptr_t)self->osd_ctx, fb_addr, 1);
+  uint32_t fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx));
+  osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx), fb_addr, 1);
 }

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "settings_snapshot.h"
 #include "cpucom_fwinfo_channel.h"
 #include "cpucom_status_ctx.h"
@@ -54,7 +55,7 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
   case 3:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar3 = osd_blitter_get_sensor();
-    osd_display_driver_init_lcd_panel(*(uint32_t *)(iVar3 + 4));
+    osd_display_driver_init_lcd_panel((OsdDisplayDriver *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)));
     break;
   case 4:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
@@ -62,10 +63,10 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     iVar6 = *(int *)(iVar3 + 4);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
-      osd_display_driver_disable(iVar6);
+      osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)(iVar6));
     }
     else {
-      osd_display_driver_enable((uint32_t)iVar6);
+      osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)((uint32_t)iVar6));
     }
     break;
   case 5:

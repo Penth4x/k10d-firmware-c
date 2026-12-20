@@ -14,6 +14,7 @@
 #include "globals.h"
 
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 #include "osd_triple_buffer.h"
 #include "osd_event_mgr.h"
@@ -78,32 +79,32 @@ uint32_t osd_blitter_configure_readout(void *disp_ctx,int mode,int submode)
   } frame_;
   puVar6 = (uint8_t *)frame_.auStack_a0;
   puVar6_h = (uint16_t *)frame_.auStack_a0;
-  osd_display_driver_disable((int)disp_ctx);
-  frame_.iStack_88 = osd_display_driver_get_layer_a_fb((int)disp_ctx);
+  osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx));
+  frame_.iStack_88 = osd_display_driver_get_layer_a_fb((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx));
   frame_.iStack_84 = frame_.iStack_88 + 0x4b000;
   iVar5 = frame_.iStack_88 + 0x5dc00;
-  uVar1 = osd_display_driver_get_layer_b_fb((int)disp_ctx);
+  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx));
   frame_.uStack_20 = 1;
   if (submode == 0) {
     bVar2 = test_flag_set(*(void **)((char *)disp_ctx + 0x1c));
     if (bVar2) {
-      osd_display_driver_set_mode_lcd((int)disp_ctx,uVar1,frame_.iStack_88);
+      osd_display_driver_set_mode_lcd((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
     }
     else {
-      osd_display_driver_set_mode_ntsc((int)disp_ctx,uVar1,frame_.iStack_88);
+      osd_display_driver_set_mode_ntsc((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
     }
   }
   else if (submode == 1) {
-    osd_display_driver_set_mode_ntsc((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_ntsc((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
   }
   else if (submode == 2) {
-    osd_display_driver_set_mode_pal((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_pal((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
   }
   else if (submode == 3) {
-    osd_display_driver_set_mode_lcd((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_lcd((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
   }
   else if (submode == 4) {
-    osd_display_driver_set_mode_lcd_alt((int)disp_ctx,uVar1,frame_.iStack_88);
+    osd_display_driver_set_mode_lcd_alt((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
   }
   switch(mode) {
   case 0:
@@ -302,9 +303,9 @@ uint32_t osd_blitter_configure_readout(void *disp_ctx,int mode,int submode)
 LAB_1049075a:
   osd_blitter_fill_2d((uint32_t)disp_ctx,0x140,iVar3,frame_.iStack_84,puVar6[3],puVar6_h[3]);
 LAB_1049076e:
-  osd_display_driver_enable_layers((int)disp_ctx,0);
+  osd_display_driver_enable_layers((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),0);
 LAB_10490778:
-  osd_display_driver_enable((int)disp_ctx);
+  osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx));
   return frame_.uStack_20;
 }
 
@@ -495,7 +496,7 @@ void osd_blitter_alloc_subobject(OsdBlitter *self,uint32_t arg)
   piVar1 = (int *)heap_alloc((void *)0x38);
   self->child = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
-    osd_display_driver_new(piVar1);
+    osd_display_driver_new((OsdDisplayDriver *)(uintptr_t)(piVar1));
     (((vtbl_entry*)(*piVar1))[3].fn)
               ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),arg);
   }

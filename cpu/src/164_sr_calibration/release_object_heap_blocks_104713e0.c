@@ -12,13 +12,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void release_object_heap_blocks_104713e0(int param_1)
 
 {
   void *pvVar1;
   
-  osd_display_driver_disable(*(int *)(param_1 + 0x54));
+  osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)(*(int *)(param_1 + 0x54)));
   pvVar1 = (void *)get_system_heap();
   mempool_release_block(pvVar1,*(void **)(param_1 + 0x58));
   pvVar1 = (void *)get_system_heap();

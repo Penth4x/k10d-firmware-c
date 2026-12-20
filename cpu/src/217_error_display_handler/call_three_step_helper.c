@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void call_three_step_helper(uint32_t *param_1)
 
@@ -21,7 +22,7 @@ void call_three_step_helper(uint32_t *param_1)
   uint32_t uVar1;
   uint32_t uVar2;
   
-  uVar1 = osd_display_driver_get_layer_b_fb(*param_1);
+  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)(*param_1));
   uVar2 = get_or_init_sram_block_1052b6fc();
   transfer_sr_calibration_data((void *)uVar2,uVar1,1);
   return;

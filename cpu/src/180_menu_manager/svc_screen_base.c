@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "osd_blitter.h"
 #include "svc_screen_base.h"
 
@@ -110,7 +111,7 @@ void svc_screen_base_on_exit(SvcScreenBase *self)
  * @end */
 void svc_screen_enable_display(SvcScreenBase *self)
 {
-  osd_display_driver_enable((uint32_t)(uintptr_t)self->osd_ctx);
+  osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx));
 }
 
 /* @k10d svc_screen_disable_display @ 0x104867ae
@@ -126,7 +127,7 @@ void svc_screen_enable_display(SvcScreenBase *self)
  * @end */
 void svc_screen_disable_display(SvcScreenBase *self)
 {
-  osd_display_driver_disable((int)(uintptr_t)self->osd_ctx);
+  osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)((int)(uintptr_t)self->osd_ctx));
 }
 
 /* @k10d svc_screen_clear_osd @ 0x104867c0
@@ -142,8 +143,8 @@ void svc_screen_disable_display(SvcScreenBase *self)
  * @end */
 void svc_screen_clear_osd(SvcScreenBase *self)
 {
-  uint32_t fb_addr = osd_display_driver_get_layer_b_fb((uint32_t)(uintptr_t)self->osd_ctx);
-  osd_display_driver_clear_fb((uint32_t)(uintptr_t)self->osd_ctx, fb_addr, 1);
+  uint32_t fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx));
+  osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx), fb_addr, 1);
 }
 
 /* @k10d svc_screen_draw_text @ 0x104867e8
@@ -160,7 +161,7 @@ void svc_screen_draw_text(SvcScreenBase *self, uint32_t row, uint32_t col,
   uint8_t cfg_buf[24];
 
   draw_cfg = (uint32_t *)cfg_buf;
-  fb_addr = osd_display_driver_get_layer_b_fb((uint32_t)(uintptr_t)self->osd_ctx);
+  fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx));
   if (draw_mode == '\0') {
     target = get_or_init_sram_block_105343c4();
     *draw_cfg = fb_addr;

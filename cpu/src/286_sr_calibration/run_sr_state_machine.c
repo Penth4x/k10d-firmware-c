@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void run_sr_state_machine(int *param_1,uint32_t param_2,uint32_t param_3)
 
 {
   call_kernel_with_short_id(param_1 + 1);
-  osd_display_driver_configure_output(*param_1,param_2,param_3);
+  osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)(*param_1),param_2,param_3);
   check_kernel_call_success_10459d88(param_1 + 1);
   return;
 }

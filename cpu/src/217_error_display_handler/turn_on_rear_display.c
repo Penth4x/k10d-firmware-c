@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void turn_on_rear_display(uint32_t *param_1)
 
 {
-  osd_display_driver_enable(*param_1);
+  osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(*param_1));
   return;
 }

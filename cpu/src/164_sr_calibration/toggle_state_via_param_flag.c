@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "osd_blitter.h"
 
 void toggle_state_via_param_flag(int param_1,int param_2)
@@ -22,8 +23,8 @@ void toggle_state_via_param_flag(int param_1,int param_2)
   uint32_t uVar1;
   
   if (param_2 == 0) {
-    uVar1 = osd_display_driver_get_layer_a_fb(*(uint32_t *)(param_1 + 0x54));
-    osd_display_driver_clear_fb(*(uint32_t *)(param_1 + 0x54),uVar1,0);
+    uVar1 = osd_display_driver_get_layer_a_fb((OsdDisplayDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x54)));
+    osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x54)),uVar1,0);
   }
   else {
     allocate_display_buffers_and_enable(param_1);

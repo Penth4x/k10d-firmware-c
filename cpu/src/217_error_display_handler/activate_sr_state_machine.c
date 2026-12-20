@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void activate_sr_state_machine(int *param_1,int param_2,int param_3)
 
@@ -20,8 +21,8 @@ void activate_sr_state_machine(int *param_1,int param_2,int param_3)
   uint32_t uVar1;
   
   if ((param_2 != 0) && (param_3 != 0)) {
-    osd_display_driver_configure_output(*param_1,param_2,param_3);
-    osd_display_driver_enable_layers(*param_1,0x7fff);
+    osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)(*param_1),param_2,param_3);
+    osd_display_driver_enable_layers((OsdDisplayDriver *)(uintptr_t)(*param_1),0x7fff);
     uVar1 = get_or_init_sram_block_1052b6fc();
     transfer_sr_calibration_data((void *)uVar1,param_3,1);
     uVar1 = get_or_init_sram_block_1052b6fc();

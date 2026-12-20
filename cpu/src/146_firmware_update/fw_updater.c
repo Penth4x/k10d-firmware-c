@@ -24,6 +24,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "cpucom_spi_driver.h"
 #include "cpucom_poll_timeout.h"
 #include "cpucom_mgr.h"
@@ -2797,8 +2798,8 @@ bool fwupdater_load_kb_file(FwUpdater *self,int arg2,int arg3)
                        ((int)*(int **)((int)(int)self + 0x248) + (int)((vtbl_entry*)(iv7))[5].adj,
                         (void *)(iv6 + (int)self),1,&frame_.auStack_10[0]), iv6 != 0)) {
     fwupdater_clear_framebuffers((uint32_t)(self));
-    osd_display_driver_configure_output(self->sensor_field,_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
-    osd_display_driver_enable(self->sensor_field);
+    osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)(self->sensor_field),_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
+    osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(self->sensor_field));
     uv4 = _DAT_800042d0/*SDRAM*/ + 1;
     puh8[1] = 3;
     fwupdater_draw_text_default(self,1,(uint)uv4,frame_.pbStack_68,puh8[1]);
@@ -3016,8 +3017,8 @@ LAB_1046a310:
                        ((int)*(int **)((int)(int)self + 0x248) + (int)((vtbl_entry*)(iv6))[5].adj,pcv4,
                         1,&frame_.auStack_10[0]), iv6 != 0)) {
     fwupdater_clear_framebuffers((uint32_t)(self));
-    osd_display_driver_configure_output(self->sensor_field,_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
-    osd_display_driver_enable(self->sensor_field);
+    osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)(self->sensor_field),_DAT_800042c8/*SDRAM*/,_DAT_800042c4/*SDRAM*/);
+    osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(self->sensor_field));
     uv3 = _DAT_800042d0/*SDRAM*/ + 1;
     puh7[1] = 7;
     fwupdater_draw_text_default(self,0,(uint)uv3,(void*)(&DAT_105a8524/*ROM*/),puh7[1]);

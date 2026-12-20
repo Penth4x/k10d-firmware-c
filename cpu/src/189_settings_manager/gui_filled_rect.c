@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 #include "osd_blitter.h"
 #include "gui_filled_rect.h"
 
@@ -282,20 +283,20 @@ void gui_filled_rect_draw_hw(GuiFilledRect *self)
   rect_w = self->width;
   args_h[1] = self->height;
   args_h[3] = surf_w;
-  osd_display_driver_fill_rect(blitter_drv, y_pos * surf_w + y_base + (uint)x_pos,
+  osd_display_driver_fill_rect((OsdDisplayDriver *)(uintptr_t)(blitter_drv), y_pos * surf_w + y_base + (uint)x_pos,
                                     (ushort)y_val, rect_w, args_h[1], args_h[3]);
   x_pos = self->width;
   surf_w = self->base.surf_w;
   ((int16_t *)args_h)[1] = (short)((int)(uint)self->height >> 1);
   ((int16_t *)args_h)[3] = (short)((int)(uint)surf_w >> 1);
-  osd_display_driver_fill_rect(blitter_drv, u_base + chroma_row_off + half_x,
+  osd_display_driver_fill_rect((OsdDisplayDriver *)(uintptr_t)(blitter_drv), u_base + chroma_row_off + half_x,
                                     (ushort)u_val, (short)((int)(uint)x_pos >> 1),
                                     args_h[1], args_h[3]);
   x_pos = self->width;
   surf_w = self->base.surf_w;
   ((int16_t *)args_h)[1] = (short)((int)(uint)self->height >> 1);
   ((int16_t *)args_h)[3] = (short)((int)(uint)surf_w >> 1);
-  osd_display_driver_fill_rect(blitter_drv, chroma_row_off + v_base + half_x,
+  osd_display_driver_fill_rect((OsdDisplayDriver *)(uintptr_t)(blitter_drv), chroma_row_off + v_base + half_x,
                                     (ushort)v_val, (short)((int)(uint)x_pos >> 1),
                                     args_h[1], args_h[3]);
   if (self->base.alpha_en != 0) {
@@ -303,7 +304,7 @@ void gui_filled_rect_draw_hw(GuiFilledRect *self)
     surf_w = self->base.surf_w;
     args_h[1] = self->height;
     ((int16_t *)args_h)[3] = (short)((int)(uint)surf_w >> 1);
-    osd_display_driver_fill_rect(blitter_drv, y_pos * half_surf_w + frame_.alpha_base + half_x,
+    osd_display_driver_fill_rect((OsdDisplayDriver *)(uintptr_t)(blitter_drv), y_pos * half_surf_w + frame_.alpha_base + half_x,
                                       0xee, (short)((int)(uint)x_pos >> 1),
                                       args_h[1], args_h[3]);
   }

@@ -15,13 +15,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void update_field_at_offset_0x20(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = osd_display_driver_get_layer_b_fb(*(uint32_t *)(param_1 + 0x20));
-  osd_display_driver_clear_fb(*(uint32_t *)(param_1 + 0x20),uVar1,1);
+  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)));
+  osd_display_driver_clear_fb((OsdDisplayDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),uVar1,1);
   return;
 }

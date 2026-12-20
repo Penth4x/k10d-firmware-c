@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -31,8 +32,8 @@ void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
   uint8_t tmp_buf[20];
   uint32_t ctx_block[7];
 
-  osd_display_driver_get_layer_b_rect(id_buf, (void *)*id_ptr);
-  osd_display_driver_get_layer_a_rect(ctx_block + 1, (void *)*id_ptr);
+  osd_display_driver_get_layer_b_rect(id_buf,(OsdDisplayDriver *)(uintptr_t)((void *)*id_ptr));
+  osd_display_driver_get_layer_a_rect(ctx_block + 1,(OsdDisplayDriver *)(uintptr_t)((void *)*id_ptr));
   off = 0x10;
   do {
     next_off = off + -4;
@@ -43,7 +44,7 @@ void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
   check_call_result_is_zero_1045bf0e(id_buf, cfg_word1);
   destroy_text_widget(cfg_word1, 2);
   destroy_text_widget(id_buf, 2);
-  osd_display_driver_get_layer_b_rect(cfg_block + 1, (void *)*id_ptr);
+  osd_display_driver_get_layer_b_rect(cfg_block + 1,(OsdDisplayDriver *)(uintptr_t)((void *)*id_ptr));
   copy_struct_via_stack(tmp_buf, cfg_word1);
   destroy_text_widget(cfg_word1, 2);
   /* the result is the 8-byte struct copy_struct_via_stack left in tmp_buf (stock: cfg_block and

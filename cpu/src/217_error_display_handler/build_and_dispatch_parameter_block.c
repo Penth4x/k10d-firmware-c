@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void build_and_dispatch_parameter_block(uint32_t *param_1,uint32_t param_2,uint32_t param_3,byte *param_4,
                  uint16_t param_5,uint16_t param_6,char param_7)
@@ -26,7 +27,7 @@ void build_and_dispatch_parameter_block(uint32_t *param_1,uint32_t param_2,uint3
   uint8_t local_30 [24];
   
   puVar3 = (uint32_t *)local_30;
-  uVar1 = osd_display_driver_get_layer_b_fb(*param_1);
+  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)(*param_1));
   if (param_7 == '\0') {
     uVar2 = param_1[1];
     *puVar3 = uVar1;

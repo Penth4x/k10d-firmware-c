@@ -11,9 +11,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 uint8_t call_single_helper_on_param(uint32_t *param_1)
 
 {
-  return osd_display_driver_is_on(*param_1);
+  return osd_display_driver_is_on((OsdDisplayDriver *)(uintptr_t)(*param_1));
 }

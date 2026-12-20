@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "osd_display_driver.h"
 
 void dispatch_actuator_drive_command(int param_1,uint32_t param_2,uint32_t param_3,byte *param_4,uint16_t param_5
                  ,uint16_t param_6,char param_7)
@@ -26,7 +27,7 @@ void dispatch_actuator_drive_command(int param_1,uint32_t param_2,uint32_t param
   uint8_t local_34 [24];
   
   puVar3 = (uint32_t *)local_34;
-  uVar1 = osd_display_driver_get_layer_b_fb(*(uint32_t *)(param_1 + 0x54));
+  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x54)));
   if (param_7 == '\0') {
     uVar2 = get_or_init_sram_block_105343c4();
     *puVar3 = uVar1;
