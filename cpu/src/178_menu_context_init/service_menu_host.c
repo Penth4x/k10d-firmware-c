@@ -7,6 +7,7 @@
 #include "fw_ver_screen.h"
 #include "modset_parser.h"
 #include "osd_blitter.h"
+#include "konami_seq.h"
 #include "service_menu_host.h"
 
 /* @k10d svc_menu_host_new @ 0x10485f3c
@@ -239,7 +240,7 @@ int svc_menu_host_check_modset(ServiceMenuHost *self, uint32_t *out_exists)
  * @end */
 uint32_t svc_menu_host_check_konami(ServiceMenuHost *self, int *key_event)
 {
-  uint32_t konami_obj;
+  KonamiState *konami_obj;
 
   (void)self;
   konami_obj = konami_s0_get_instance();

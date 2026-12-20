@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "release_aging_screen.h"
 #include "svc_screen_base.h"
 #include "af_pint_disp_screen.h"
 #include "lens_com_check_screen.h"
@@ -61,7 +62,7 @@ classic_menu_item_render(uint32_t *param_1,uint32_t param_2,uint32_t param_3,voi
   else {
     if (uVar2 == 3) {
       svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
-      iVar3 = release_aging_screen_get_instance();
+      iVar3 = (int)(uintptr_t)release_aging_screen_get_instance();
       *(uint *)(iVar3 + 0x6c) = (uint)(*(char *)((int)param_1 + 0x4e) != '\0');
       frame_.puStack_68 = (uint32_t *)release_aging_screen_get_instance();
     }

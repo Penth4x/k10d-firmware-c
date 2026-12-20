@@ -9,6 +9,7 @@
 #include "lens_com_check_screen.h"
 #include "si_all_on_screen.h"
 #include "af_pint_disp_screen.h"
+#include "release_aging_screen.h"
 #include "service_menu_mgr.h"
 
 /* @k10d svc_menu_mgr_get_instance @ 0x104864c8
@@ -143,7 +144,7 @@ void svc_menu_mgr_diag_stack(ServiceMenuMgr *self)
 
   scr = (int)(uintptr_t)modset_parser_singleton();
   kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
-  scr = release_aging_screen_get_instance();
+  scr = (int)(uintptr_t)release_aging_screen_get_instance();
   kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
   scr = (int)lens_com_check_screen_get_instance();
   kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));

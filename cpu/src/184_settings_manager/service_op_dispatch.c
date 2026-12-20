@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "release_aging_screen.h"
 #include "svc_screen_base.h"
 #include "af_pint_disp_screen.h"
 #include "cpucom_cmd02_channel.h"
@@ -131,7 +132,7 @@ uint32_t service_op_dispatch(int *param_1,char *param_2,void *param_3,void *para
                         }
                         else {
                           svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)param_1));
-                          frame_.uStack_d8 = release_aging_screen_get_instance();
+                          frame_.uStack_d8 = (uint32_t)(uintptr_t)release_aging_screen_get_instance();
                         }
                       }
                       else {
