@@ -10642,15 +10642,15 @@
 	.SECTION	FP_105b6570, CONST, LOCATE=0x105b6570
 	.DATA.L	_exif_tag_filler_base_prepare
 	.SECTION	FP_105b6578, CONST, LOCATE=0x105b6578
-	.DATA.L	_release_two_handles
+	.DATA.L	_exif_mn_tag_filler_release_tables
 	.SECTION	FP_105b6580, CONST, LOCATE=0x105b6580
-	.DATA.L	_dispatch_event_by_code_104a38f0
+	.DATA.L	_exif_mn_tag_filler_fill_tag
 	.SECTION	FP_105b6588, CONST, LOCATE=0x105b6588
-	.DATA.L	_dispatch_virtual_slot_with_guard
+	.DATA.L	_exif_mn_tag_filler_bind_source
 	.SECTION	FP_105b6590, CONST, LOCATE=0x105b6590
-	.DATA.L	_FUN_104a45a0
+	.DATA.L	_exif_mn_tag_filler_clear_ptrs
 	.SECTION	FP_105b6598, CONST, LOCATE=0x105b6598
-	.DATA.L	_init_struct_with_offset_table
+	.DATA.L	_exif_mn_tag_filler_bind_metadata
 	.SECTION	FP_105b686c, CONST, LOCATE=0x105b686c
 	.DATA.L	_exif_raw_packer_is_ready
 	.SECTION	FP_105b6874, CONST, LOCATE=0x105b6874

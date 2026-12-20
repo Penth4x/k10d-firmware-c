@@ -41,7 +41,7 @@ ExifJpegAdobeRgbBuilder *exif_jpeg_adobergb_builder_new(ExifJpegAdobeRgbBuilder 
     self->printim_block = (void *)0x0;
     cls_105d6ce0_new((cls_105d6ce0 *)&self->ifd0_filler_base);
     cls_105d6c88_new((cls_105d6c88 *)&self->exif_filler_base);
-    cls_105b6554_new((cls_105b6554 *)self->mn_filler);
+    exif_mn_tag_filler_new((cls_105b6554 *)self->mn_filler);
     self->max_app1_size = 0;
   }
   return self;
@@ -61,7 +61,7 @@ void exif_jpeg_adobergb_builder_delete(ExifJpegAdobeRgbBuilder *self, uint flags
 {
   if (self != (ExifJpegAdobeRgbBuilder *)0x0) {
     self->vtable = 0x105b5b0c/*ROM*/;
-    cls_105b6554_delete((cls_105b6554 *)self->mn_filler,2);
+    exif_mn_tag_filler_delete((cls_105b6554 *)self->mn_filler,2);
     cls_105d6c88_delete((cls_105d6c88 *)&self->exif_filler_base,2);
     cls_105d6ce0_delete((cls_105d6ce0 *)&self->ifd0_filler_base,2);
     exif_ifd_table_delete((ExifIfdTable *)(uintptr_t)(self->makernote_tbl),2);
@@ -105,7 +105,7 @@ void exif_jpeg_adobergb_builder_init_schema(ExifJpegAdobeRgbBuilder *self)
             ((int)&self->ifd0_filler_base + (int)((vtbl_entry*)(self->ifd0_filler_vtbl))[2].adj,0);
   (((vtbl_entry*)(self->exif_filler_vtbl))[2].fn)
             ((int)&self->exif_filler_base + (int)((vtbl_entry*)(self->exif_filler_vtbl))[2].adj,0);
-  initialize_object_state_104a387c((cls_105b6554 *)self->mn_filler);
+  exif_mn_tag_filler_init((cls_105b6554 *)self->mn_filler);
   return;
 }
 

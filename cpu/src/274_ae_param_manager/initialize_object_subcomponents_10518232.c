@@ -27,7 +27,7 @@ uint32_t initialize_object_subcomponents_10518232(cls_105d65d0 *param_1)
   
   copy_string_to_heap_field((cls_105d6608 *)&param_1->field_0x140);
   exif_ifd_tag_filler_base_init((uint32_t)(&param_1->field_0x1b4), (uint32_t)(0));
-  uVar1 = initialize_object_state_104a387c((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12]);
+  uVar1 = exif_mn_tag_filler_init((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12]);
   query_camera_property_table((int)param_1);
   populate_event_handler_table((int)param_1);
   populate_struct_with_virtual_queries((int)param_1);

@@ -6360,9 +6360,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6554_delete
+	.DATA.L	_exif_mn_tag_filler_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_state_104a387c
+	.DATA.L	_exif_mn_tag_filler_init
 	.SECTION	VT_105b6858, CONST, LOCATE=0x105b6858
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
