@@ -35,7 +35,7 @@ int call_virtual_method_if_flag_set(char *param_1,int *param_2,uint32_t param_3)
     (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,&iStack_c,1,4);
     if (iStack_c != 0) {
       *puVar3 = param_3;
-      iVar2 = tiff_ifd_walker_walk_ifd(param_1,(int *)0x0,iStack_c,param_2,(int *)*puVar3);
+      iVar2 = tiff_ifd_walker_walk_ifd((TiffIfdWalker *)(uintptr_t)(param_1),(int *)0x0,iStack_c,param_2,(int *)*puVar3);
     }
   }
   return iVar2;

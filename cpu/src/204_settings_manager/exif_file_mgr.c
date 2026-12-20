@@ -203,7 +203,7 @@ ExifFileTask *exif_file_mgr_get_task(ExifFileMgr *self)
  * @end */
 void exif_file_mgr_init_jpeg_codec(ExifFileMgr *self)
 {
-  uint32_t *codec = (uint32_t *)jpeg_exif_reader_new((cls_105b5628 *)0);
+  uint32_t *codec = (uint32_t *)jpeg_exif_reader_new((JpegExifReader *)(uintptr_t)((cls_105b5628 *)0));
   void *cfg = (void *)(uintptr_t)cls_105b55fc_new((cls_105b55fc *)0);
   const vtbl_entry *vt;
 
@@ -231,8 +231,8 @@ void exif_file_mgr_init_jpeg_codec(ExifFileMgr *self)
  * @end */
 void exif_file_mgr_init_pef_codec(ExifFileMgr *self)
 {
-  uint32_t *codec = (uint32_t *)raw_tiff_reader_new((cls_105b5694 *)0);
-  void *cfg = (void *)(uintptr_t)tiff_ifd_tag_parser_new((cls_105b5668 *)0);
+  uint32_t *codec = (uint32_t *)raw_tiff_reader_new((RawTiffReader *)(uintptr_t)((cls_105b5694 *)0));
+  void *cfg = (void *)(uintptr_t)tiff_ifd_tag_parser_new((TiffIfdTagParser *)(uintptr_t)((cls_105b5668 *)0));
   const vtbl_entry *vt;
 
   self->pef_cfg = cfg;

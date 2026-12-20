@@ -6,16 +6,38 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "exif_photo_info.h"
+#include <stddef.h>
+#include <stdint.h>
 
-int tiff_ifd_tag_parser_new(cls_105b5668 *param_1);
-void tiff_ifd_tag_parser_delete(cls_105b5668 *param_1,uint param_2);
-bool tiff_ifd_tag_parser_bind_record(cls_105b5668 *param_1);
-uint32_t tiff_ifd_tag_parser_on_tag(cls_105b5668 *param_1,ushort *param_2,int param_3,int param_4);
-bool tiff_ifd_tag_parser_is_sub_ifd_tag(uint32_t param_1,int param_2);
-uint32_t tiff_ifd_tag_parser_on_main_ifd_tag(uint32_t param_1,void *param_2,int param_3);
-uint32_t tiff_ifd_tag_parser_on_ifd0_tag(int param_1,ushort *param_2);
-uint32_t tiff_ifd_tag_parser_on_ifd1_tag(int param_1,short *param_2);
-uint32_t tiff_ifd_tag_parser_on_ifd2_tag(int param_1,short *param_2);
-uint32_t tiff_ifd_tag_parser_on_exif_ifd_tag(int param_1,ushort *param_2,int param_3);
+typedef struct TiffIfdTagParser {
+  ExifImageRecord *record;     /* +0x00: base cls_105b9734 target record */
+  uint32_t         vtable;     /* +0x04: 0x105b5668 */
+  ExifPhotoInfo   *photo_info; /* +0x08: &record->photo_info (+0xf4) */
+  ExifSubImage    *sub2;       /* +0x0c: &record->sub_images[2] */
+  ExifSubImage    *sub0;       /* +0x10: &record->sub_images[0] */
+  ExifSubImage    *sub3;       /* +0x14: &record->sub_images[3] */
+  cls_105d6dc8     tag_helper; /* +0x18..+0x1b: tag value decoder helper */
+} TiffIfdTagParser;
+
+_Static_assert(offsetof(TiffIfdTagParser, record) == 0x00, "TiffIfdTagParser.record");
+_Static_assert(offsetof(TiffIfdTagParser, vtable) == 0x04, "TiffIfdTagParser.vtable");
+_Static_assert(offsetof(TiffIfdTagParser, photo_info) == 0x08, "TiffIfdTagParser.photo_info");
+_Static_assert(offsetof(TiffIfdTagParser, sub2) == 0x0c, "TiffIfdTagParser.sub2");
+_Static_assert(offsetof(TiffIfdTagParser, sub0) == 0x10, "TiffIfdTagParser.sub0");
+_Static_assert(offsetof(TiffIfdTagParser, sub3) == 0x14, "TiffIfdTagParser.sub3");
+_Static_assert(offsetof(TiffIfdTagParser, tag_helper) == 0x18, "TiffIfdTagParser.tag_helper");
+_Static_assert(sizeof(TiffIfdTagParser) == 0x1c, "TiffIfdTagParser size");
+
+TiffIfdTagParser *tiff_ifd_tag_parser_new(TiffIfdTagParser *self);
+void tiff_ifd_tag_parser_delete(TiffIfdTagParser *self, uint flags);
+bool tiff_ifd_tag_parser_bind_record(TiffIfdTagParser *self);
+uint32_t tiff_ifd_tag_parser_on_tag(TiffIfdTagParser *self, ushort *tag, int ifd_group, int ifd_idx);
+bool tiff_ifd_tag_parser_is_sub_ifd_tag(TiffIfdTagParser *self, int tag_id);
+uint32_t tiff_ifd_tag_parser_on_main_ifd_tag(TiffIfdTagParser *self, void *tag, int ifd_idx);
+uint32_t tiff_ifd_tag_parser_on_ifd0_tag(TiffIfdTagParser *self, ushort *tag);
+uint32_t tiff_ifd_tag_parser_on_ifd1_tag(TiffIfdTagParser *self, short *tag);
+uint32_t tiff_ifd_tag_parser_on_ifd2_tag(TiffIfdTagParser *self, short *tag);
+uint32_t tiff_ifd_tag_parser_on_exif_ifd_tag(TiffIfdTagParser *self, ushort *tag, int ifd_idx);
 
 #endif /* TIFF_IFD_TAG_PARSER_H */

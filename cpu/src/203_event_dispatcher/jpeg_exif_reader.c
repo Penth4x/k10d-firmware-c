@@ -17,22 +17,22 @@
  * summary:
  *   VERIFIED: heap_alloc(0x54) when NULL; stores vtable 0x105b5628; returns param_1
  * @end */
-cls_105b56ec * jpeg_exif_reader_new(cls_105b5628 *param_1)
+JpegExifReader *jpeg_exif_reader_new(JpegExifReader *self)
 
 {
-  if ((param_1 != (cls_105b5628 *)0x0) ||
-     (param_1 = (cls_105b5628 *)heap_alloc((void *)0x54), (cls_105b56ec *)param_1 != (cls_105b56ec *)0x0)) {
-    exif_image_reader_base_new((cls_105b56ec *)param_1);
-    ((cls_105b56ec *)param_1)->field_0x10 = 0x105b5628/*ROM*/;
-    *(uint32_t *)&((cls_105b56ec *)param_1)->field_0x14 = 0;
-    *(uint32_t *)&((cls_105b56ec *)param_1)->field_0x18 = 0;
-    *(uint32_t *)&((cls_105b56ec *)param_1)->field_0x1c = 0;
-    *(uint32_t *)&((cls_105b56ec *)param_1)->field_0x20 = 0;
-    cls_105d677c_new((cls_105d677c *)&((cls_105b56ec *)param_1)->field_0x24);
-    alloc_and_init_object_1049c2dc(&((cls_105b56ec *)param_1)->field52_0x4c);
-    ((cls_105b56ec *)param_1)->field53_0x50 = 0xffffffff;
+  if ((self != (JpegExifReader *)0x0) ||
+     (self = (JpegExifReader *)heap_alloc((void *)sizeof(JpegExifReader)), self != (JpegExifReader *)0x0)) {
+    exif_image_reader_base_new(&self->base);
+    self->base.vtable = 0x105b5628/*ROM*/;
+    self->tag_parser = (void *)0x0;
+    self->makernote_codec_full = (void *)0x0;
+    self->makernote_codec_hdr = (void *)0x0;
+    self->makernote_visitor = (void *)0x0;
+    cls_105d677c_new(&self->tiff_io);
+    alloc_and_init_object_1049c2dc(&self->ifd_walker);
+    self->active_subimage = -1;
   }
-  return (cls_105b56ec *)param_1;
+  return self;
 }
 
 /* @k10d jpeg_exif_reader_delete @ 0x10498fc2
@@ -44,16 +44,16 @@ cls_105b56ec * jpeg_exif_reader_new(cls_105b5628 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5628 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void jpeg_exif_reader_delete(cls_105b5628 *param_1,uint param_2)
+void jpeg_exif_reader_delete(JpegExifReader *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5628 *)0x0) {
-    param_1->field_0x10 = 0x105b5628/*ROM*/;
-    destroy_and_free_object(&param_1->field_0x4c,2);
-    cls_105d677c_delete((cls_105d677c *)&param_1->field_0x24,2);
-    exif_image_reader_base_delete((int)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (JpegExifReader *)0x0) {
+    self->base.vtable = 0x105b5628/*ROM*/;
+    destroy_and_free_object(&self->ifd_walker, 2);
+    cls_105d677c_delete(&self->tiff_io, 2);
+    exif_image_reader_base_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -66,10 +66,10 @@ void jpeg_exif_reader_delete(cls_105b5628 *param_1,uint param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t jpeg_exif_reader_reset_state(int param_1)
+uint32_t jpeg_exif_reader_reset_state(JpegExifReader *self)
 
 {
-  *(uint32_t *)(param_1 + 0xc) = 0x100000;
+  self->base.chunk_size = 0x100000;
   return 1;
 }
 
@@ -112,7 +112,7 @@ uint32_t jpeg_exif_reader_stub_noop(uint32_t param_1)
  *   specific handlers (exif_image_reader_base_read_direct or exif_image_reader_base_read_chunked)
  *   after a check via exif_image_rec_is_subimage_valid. Returns a status code.
  * @end */
-uint jpeg_exif_reader_read_image(cls_105b5628 *param_1,int param_2)
+uint jpeg_exif_reader_read_image(JpegExifReader *self, ExifImageRecord *record)
 
 {
   int iVar1;
@@ -120,28 +120,28 @@ uint jpeg_exif_reader_read_image(cls_105b5628 *param_1,int param_2)
   bool bVar3;
   uint uVar4;
   
-  param_1->field_0x4 = param_2;
-  iVar1 = exif_image_reader_base_is_ready((int)(param_1));
+  self->base.record = record;
+  iVar1 = exif_image_reader_base_is_ready(&self->base);
   uVar4 = 0;
   if (iVar1 != 0) {
-    iVar1 = *(int *)(param_1->field_0x4 + 4);
-    param_1->field_0x50 = iVar1;
+    iVar1 = (int)self->base.record->header[1];
+    self->active_subimage = iVar1;
     if ((iVar1 == -2) || (iVar1 == -1)) {
       iVar1 = cls_105b9724_new((cls_105b9724 *)0x0);
-      uVar4 = jpeg_exif_reader_parse_app1((int)param_1,iVar1);
-      (((vtbl_entry*)(param_1->field_0x10))[7].fn)
-                ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[7].adj,iVar1);
+      uVar4 = jpeg_exif_reader_parse_app1(self, iVar1);
+      (((vtbl_entry*)(self->base.vtable))[7].fn)
+                ((int)(uintptr_t)self + (int)((vtbl_entry*)(self->base.vtable))[7].adj, iVar1);
     }
     else if ((iVar1 == 0) || (iVar1 == 1)) {
-      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid(self->base.record, iVar1);
       if (cVar2 != '\0') {
-        uVar4 = exif_image_reader_base_read_direct((int)param_1,param_1->field_0x50);
+        uVar4 = exif_image_reader_base_read_direct(&self->base, self->active_subimage);
       }
     }
     else if (iVar1 == 2) {
-      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,2);
+      cVar2 = exif_image_rec_is_subimage_valid(self->base.record, 2);
       if (cVar2 != '\0') {
-        bVar3 = exif_image_reader_base_read_chunked((int *)param_1,param_1->field_0x50);
+        bVar3 = exif_image_reader_base_read_chunked(&self->base, self->active_subimage);
         uVar4 = (uint)bVar3;
       }
     }
@@ -166,19 +166,19 @@ uint jpeg_exif_reader_read_image(cls_105b5628 *param_1,int param_2)
  *   invokes a virtual method (slot 1) on the sub-object with argument 3. Returns the
  *   pointer to the new sub-object or 0.
  * @end */
-int jpeg_exif_reader_parse_header(cls_105b5628 *param_1,uint32_t param_2)
+int jpeg_exif_reader_parse_header(JpegExifReader *self, ExifImageRecord *record)
 
 {
   int iVar1;
   int iVar2;
   
-  param_1->field_0x50 = 0xfffffffe;
-  param_1->field_0x4 = param_2;
+  self->active_subimage = -2;
+  self->base.record = record;
   iVar2 = 0;
-  iVar1 = exif_image_reader_base_is_ready((int)(param_1));
+  iVar1 = exif_image_reader_base_is_ready(&self->base);
   if (iVar1 != 0) {
     iVar2 = cls_105b9724_new((cls_105b9724 *)0x0);
-    iVar1 = jpeg_exif_reader_parse_app1((int)param_1,iVar2);
+    iVar1 = jpeg_exif_reader_parse_app1(self, iVar2);
     if (iVar1 == 0) {
       if (iVar2 != 0) {
         (((vtbl_entry*)(*(int *)(iVar2 + 4)))[1].fn)(*(short *)(*(int *)(iVar2 + 4) + 8) + iVar2,3);
@@ -193,18 +193,14 @@ int jpeg_exif_reader_parse_header(cls_105b5628 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-void jpeg_exif_reader_read_stream(cls_105b5628 *param_1,int param_2)
+void jpeg_exif_reader_read_stream(JpegExifReader *self, int param_2)
 
 {
   int *piVar1;
   int iVar2;
   
-  forward_two_args_to_helper_1049c38e(&param_1->field_0x4c,*(uint32_t *)(param_2 + 8));
-  iVar2 = 0x18;
-  if (param_1->field_0x50 != 0xffffffffu) {
-    iVar2 = 0x1c;
-  }
-  piVar1 = *(int **)((int)&param_1->field_0x0 + iVar2);
+  forward_two_args_to_helper_1049c38e(&self->ifd_walker, *(uint32_t *)(param_2 + 8));
+  piVar1 = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);
   iVar2 = *piVar1;
   (((vtbl_entry*)(iVar2))[3].fn)
             ((int)((vtbl_entry*)(iVar2))[3].adj + (int)piVar1,*(uint32_t *)(param_2 + 0xc));
@@ -227,12 +223,12 @@ void jpeg_exif_reader_read_stream(cls_105b5628 *param_1,int param_2)
  *   The specific subsystem is not identifiable from the provided pseudocode and unknown
  *   callees.
  * @end */
-uint32_t jpeg_exif_reader_validate_subimages(uint32_t param_1)
+uint32_t jpeg_exif_reader_validate_subimages(JpegExifReader *self)
 
 {
-  jpeg_exif_reader_check_subimage0((uint32_t)param_1);
-  jpeg_exif_reader_check_subimage1(param_1);
-  jpeg_exif_reader_check_subimage2(param_1);
+  jpeg_exif_reader_check_subimage0(self);
+  jpeg_exif_reader_check_subimage1(self);
+  jpeg_exif_reader_check_subimage2(self);
   return 1;
 }
 
@@ -249,14 +245,14 @@ uint32_t jpeg_exif_reader_validate_subimages(uint32_t param_1)
  *   result structure and sets several fields (indices 6, 7, 8, 10, and 0xd) to specific
  *   values. Finally, it returns the byte at offset 0xd of the result structure.
  * @end */
-uint8_t jpeg_exif_reader_check_subimage0(int param_1)
+uint8_t jpeg_exif_reader_check_subimage0(JpegExifReader *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),2);
+  piVar1 = (int *)exif_image_rec_get_subimage(self->base.record, 2);
   if ((*piVar1 != 0) && (piVar1[1] != 0)) {
-    piVar1[6] = *(int *)(**(int **)(param_1 + 4) + 0x14);
+    piVar1[6] = *(int *)((uintptr_t)self->base.record->header[0] + 0x14);
     piVar1[7] = 1;
     piVar1[8] = -1;
     piVar1[10] = 1;
@@ -269,12 +265,12 @@ uint8_t jpeg_exif_reader_check_subimage0(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-uint8_t jpeg_exif_reader_check_subimage1(int param_1)
+uint8_t jpeg_exif_reader_check_subimage1(JpegExifReader *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),1);
+  piVar1 = (int *)exif_image_rec_get_subimage(self->base.record, 1);
   if ((((*piVar1 != 0) && (piVar1[1] != 0)) && (piVar1[6] != 0)) && (piVar1[0xc] != 0)) {
     piVar1[0xc] = piVar1[0xc] + 0xc;
     piVar1[7] = 1;
@@ -289,12 +285,12 @@ uint8_t jpeg_exif_reader_check_subimage1(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-uint8_t jpeg_exif_reader_check_subimage2(int param_1)
+uint8_t jpeg_exif_reader_check_subimage2(JpegExifReader *self)
 
 {
   uint32_t *puVar1;
   
-  puVar1 = (uint32_t *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),0);
+  puVar1 = (uint32_t *)exif_image_rec_get_subimage(self->base.record, 0);
   if (((puVar1[6] != 0) && (puVar1[0xc] != 0)) && (puVar1[7] == 1)) {
     *puVar1 = 0xa0;
     puVar1[1] = 0x78;
@@ -320,7 +316,7 @@ uint8_t jpeg_exif_reader_check_subimage2(int param_1)
  *   jpeg_exif_reader_walk_ifds, and finally jpeg_exif_reader_validate_subimages if the previous
  *   step succeeded. Returns the result of jpeg_exif_reader_validate_subimages or 0.
  * @end */
-uint32_t jpeg_exif_reader_parse_app1(int param_1,int param_2)
+uint32_t jpeg_exif_reader_parse_app1(JpegExifReader *self, int param_2)
 
 {
   int iVar1;
@@ -328,15 +324,15 @@ uint32_t jpeg_exif_reader_parse_app1(int param_1,int param_2)
   uint32_t uVar3;
   
   uVar3 = 0;
-  iVar1 = jpeg_exif_reader_match_exif_header((uint32_t)param_1);
-  if ((iVar1 != 0) && (iVar1 = jpeg_exif_reader_parse_tiff_header(param_1), iVar1 != 0)) {
+  iVar1 = jpeg_exif_reader_match_exif_header(self);
+  if ((iVar1 != 0) && (iVar1 = jpeg_exif_reader_parse_tiff_header(self), iVar1 != 0)) {
     *(uint32_t *)(param_2 + 0x14) = 0xc;
-    uVar2 = read_byte_at_offset_0x20_1051b650((cls_105d677c *)(param_1 + 0x24));
+    uVar2 = read_byte_at_offset_0x20_1051b650(&self->tiff_io);
     *(uint8_t *)(param_2 + 0x10) = uVar2;
-    exif_image_rec_reset(*(void **)(param_1 + 4));
-    iVar1 = jpeg_exif_reader_walk_ifds(param_1,param_2);
+    exif_image_rec_reset(self->base.record);
+    iVar1 = jpeg_exif_reader_walk_ifds(self, param_2);
     if (iVar1 != 0) {
-      uVar3 = jpeg_exif_reader_validate_subimages(param_1);
+      uVar3 = jpeg_exif_reader_validate_subimages(self);
     }
   }
   return uVar3;
@@ -356,7 +352,7 @@ uint32_t jpeg_exif_reader_parse_app1(int param_1,int param_2)
  *   if the initialization succeeds. The specific subsystem is not identifiable from the
  *   provided callees.
  * @end */
-int jpeg_exif_reader_walk_ifds(int param_1,int param_2)
+int jpeg_exif_reader_walk_ifds(JpegExifReader *self, int param_2)
 
 {
   uint32_t uVar1;
@@ -364,14 +360,14 @@ int jpeg_exif_reader_walk_ifds(int param_1,int param_2)
   int iVar3;
   
   uVar1 = get_or_create_singleton_object_10516ff2();
-  iVar2 = call_virtual_method_if_flag_set((char *)(param_1 + 0x4c),(int *)(param_1 + 0x24),(uint32_t)(uVar1));
+  iVar2 = call_virtual_method_if_flag_set((char *)&self->ifd_walker, (int *)&self->tiff_io, uVar1);
   iVar3 = 0;
   if (iVar2 != 0) {
     *(int *)(param_2 + 8) = iVar2;
-    **(uint32_t **)(param_1 + 0x14) = *(uint32_t *)(param_1 + 4);
-    iVar3 = traverse_tree_with_virtual_handlers(*(uint32_t *)(param_1 + 0x14),iVar2,0,0);
+    *(ExifImageRecord **)self->tag_parser = self->base.record;
+    iVar3 = traverse_tree_with_virtual_handlers((uint32_t)(uintptr_t)self->tag_parser, iVar2, 0, 0);
     if (iVar3 != 0) {
-      jpeg_exif_reader_parse_makernote(param_1,param_2,iVar2);
+      jpeg_exif_reader_parse_makernote(self, param_2, iVar2);
     }
   }
   return iVar3;
@@ -393,7 +389,7 @@ int jpeg_exif_reader_walk_ifds(int param_1,int param_2)
  *   param_1+0x20, passing the stored result and a value from param_1+4. Returns 1 on
  *   success or 0 on failure.
  * @end */
-uint32_t jpeg_exif_reader_parse_makernote(int param_1,int param_2,uint32_t param_3)
+uint32_t jpeg_exif_reader_parse_makernote(JpegExifReader *self, int param_2, uint32_t param_3)
 
 {
   int iVar1;
@@ -401,27 +397,25 @@ uint32_t jpeg_exif_reader_parse_makernote(int param_1,int param_2,uint32_t param
   uint32_t uVar3;
   int iVar4;
   int iVar5;
+  int *codec;
   
-  iVar1 = (uint32_t)(find_entry_by_ushort_key(param_3,0x8769));
+  iVar1 = (uint32_t)(find_entry_by_ushort_key(param_3, 0x8769));
   uVar3 = 1;
   if (iVar1 != 0) {
-    uVar2 = read_array_element_by_index(iVar1,0);
-    iVar1 = (uint32_t)(find_entry_by_ushort_key(uVar2,0x927c));
+    uVar2 = read_array_element_by_index(iVar1, 0);
+    iVar1 = (uint32_t)(find_entry_by_ushort_key(uVar2, 0x927c));
     if (iVar1 != 0) {
-      iVar5 = 0x18;
-      if (*(int *)(param_1 + 0x50) != -1) {
-        iVar5 = 0x1c;
-      }
-      iVar4 = **(int **)(iVar5 + param_1);
+      codec = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);
+      iVar4 = *codec;
       iVar1 = (((vtbl_entry*)(iVar4))[2].fn)
-                        ((int)((vtbl_entry*)(iVar4))[2].adj + (int)*(int **)(iVar5 + param_1),
-                         *(uint32_t *)(iVar1 + 8),param_1 + 0x24);
+                        ((int)((vtbl_entry*)(iVar4))[2].adj + (int)codec,
+                         *(uint32_t *)(iVar1 + 8), (int)(uintptr_t)&self->tiff_io);
       if (iVar1 != 0) {
         *(int *)(param_2 + 0xc) = iVar1;
-        iVar5 = **(int **)(param_1 + 0x20);
+        iVar5 = *(int *)self->makernote_visitor;
         uVar3 = (((vtbl_entry*)(iVar5))[2].fn)
-                          ((int)*(int **)(param_1 + 0x20) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1,
-                           *(uint32_t *)(param_1 + 4));
+                          ((int)(uintptr_t)self->makernote_visitor + (int)((vtbl_entry*)(iVar5))[2].adj, iVar1,
+                           (uint32_t)(uintptr_t)self->base.record);
       }
     }
   }
@@ -441,7 +435,7 @@ uint32_t jpeg_exif_reader_parse_makernote(int param_1,int param_2,uint32_t param
  *   unknown function compare_byte_arrays with a pointer to 0x105b5abe. Returns 1 if all
  *   conditions are met and the callee returns 0, otherwise 0.
  * @end */
-uint32_t jpeg_exif_reader_match_exif_header(int param_1)
+uint32_t jpeg_exif_reader_match_exif_header(JpegExifReader *self)
 
 {
   struct {
@@ -461,13 +455,13 @@ uint32_t jpeg_exif_reader_match_exif_header(int param_1)
   int iVar6;
   
   uVar5 = 0;
-  uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);
-  iVar6 = **(int **)(param_1 + 8);
-  (((vtbl_entry*)(iVar6))[6].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[6].adj,uVar4,0,0)
+  uVar4 = *(uint32_t *)(uintptr_t)self->base.record->header[0];
+  iVar6 = *(int *)self->base.file_io;
+  (((vtbl_entry*)(iVar6))[6].fn)((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar6))[6].adj,uVar4,0,0)
   ;
-  iVar6 = **(int **)(param_1 + 8);
+  iVar6 = *(int *)self->base.file_io;
   iVar6 = (((vtbl_entry*)(iVar6))[4].fn)
-                    ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar6))[4].adj,uVar4,&_cfg_14.cStack_14,
+                    ((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar6))[4].adj,uVar4,&_cfg_14.cStack_14,
                      0xc);
   if (iVar6 != 0) {
     bVar1 = true;
@@ -504,7 +498,7 @@ uint32_t jpeg_exif_reader_match_exif_header(int param_1)
  *   based on whether the handler returned 1 or 2. The specific camera subsystem is not
  *   identifiable from the provided callees.
  * @end */
-uint32_t jpeg_exif_reader_parse_tiff_header(int param_1)
+uint32_t jpeg_exif_reader_parse_tiff_header(JpegExifReader *self)
 
 {
   uint8_t uVar1;
@@ -515,19 +509,19 @@ uint32_t jpeg_exif_reader_parse_tiff_header(int param_1)
   uint8_t auStack_a [2];
   
   uVar2 = 0;
-  uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);
-  iVar5 = **(int **)(param_1 + 8);
+  uVar4 = *(uint32_t *)(uintptr_t)self->base.record->header[0];
+  iVar5 = *(int *)self->base.file_io;
   (((vtbl_entry*)(iVar5))[6].fn)
-            ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[6].adj,uVar4,0xc,0);
-  iVar5 = **(int **)(param_1 + 8);
+            ((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar5))[6].adj,uVar4,0xc,0);
+  iVar5 = *(int *)self->base.file_io;
   iVar5 = (((vtbl_entry*)(iVar5))[4].fn)
-                    ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[4].adj,uVar4,auStack_a,2);
+                    ((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar5))[4].adj,uVar4,auStack_a,2);
   if (iVar5 != 0) {
-    pcVar3 = (cls_105d677c *)(param_1 + 0x24);
+    pcVar3 = &self->tiff_io;
     zero_struct_and_set_flag((uint32_t)(pcVar3));
-    store_two_words_at_offset((uint32_t)(pcVar3),*(uint32_t *)(*(int *)(param_1 + 4) + 0xc),
-                 *(uint32_t *)(*(int *)(param_1 + 4) + 0x10));
-    store_three_words_at_offset_0x14((uint32_t)(pcVar3),*(uint32_t *)(param_1 + 8),uVar4,0xc);
+    store_two_words_at_offset((uint32_t)(pcVar3),self->base.record->header[3],
+                 self->base.record->header[4]);
+    store_three_words_at_offset_0x14((uint32_t)(pcVar3),(uint32_t)(uintptr_t)self->base.file_io,uVar4,0xc);
     uVar2 = get_or_init_sram_buffer_1049c57c();
     iVar5 = match_two_byte_pattern(uVar2,auStack_a);
     if (iVar5 == 1) {

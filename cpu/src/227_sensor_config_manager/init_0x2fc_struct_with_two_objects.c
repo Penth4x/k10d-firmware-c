@@ -30,7 +30,7 @@ uint8_t * init_0x2fc_struct_with_two_objects(uint8_t *param_1)
     *(uint16_t *)(param_1 + 0x14) = 0;
     *(uint16_t *)(param_1 + 0x16) = 0;
     fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x18)));
-    exif_image_rec_new((cls_105b572c *)(param_1 + 0x138));
+    exif_image_rec_new((ExifImageRecord *)(uintptr_t)((cls_105b572c *)(param_1 + 0x138)));
     *(uint32_t *)(param_1 + 0x2f0) = 0;
     *(uint32_t *)(param_1 + 0x2f4) = 0;
     *(uint32_t *)(param_1 + 0x2f8) = 0;

@@ -51,10 +51,10 @@ ExifPhotoInfo *exif_photo_info_new(ExifPhotoInfo *self);
 void           exif_photo_info_delete(ExifPhotoInfo *self, uint flags);
 void           exif_photo_info_reset(ExifPhotoInfo *self);
 
-void exif_subimage_new(uint32_t *param_1);
-void exif_subimage_delete(int param_1,uint param_2);
-cls_105b572c * exif_image_rec_new(cls_105b572c *param_1);
-void exif_image_rec_delete(cls_105b572c *param_1,uint param_2);
-void exif_image_rec_reset(void *param_1);
+void exif_subimage_new(ExifSubImage *self);
+void exif_subimage_delete(ExifSubImage *self, uint flags);
+ExifImageRecord *exif_image_rec_new(ExifImageRecord *self);
+void exif_image_rec_delete(ExifImageRecord *self, uint flags);
+void exif_image_rec_reset(ExifImageRecord *self);
 
 #endif /* EXIF_PHOTO_INFO_H */

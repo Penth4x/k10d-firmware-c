@@ -44,7 +44,7 @@ void poll_state_until_stable(int param_1,ushort *param_2)
     _cfg_e.sStack_c = _cfg_e.sStack_10;
     _cfg_e.sStack_a = (short)_cfg_e.uStack_e;
     do {
-      exif_image_rec_new(&cStack_1c8);
+      exif_image_rec_new((ExifImageRecord *)(uintptr_t)(&cStack_1c8));
       iVar1 = configure_and_dispatch_event(param_1,(uint16_t *)&_cfg_e.sStack_10,0,(int *)&cStack_1c8);
       if (iVar1 != 0) {
         *puVar4 = (uintptr_t)(&cStack_1c8);
@@ -56,7 +56,7 @@ void poll_state_until_stable(int param_1,ushort *param_2)
       (((vtbl_entry*)(iVar1))[2].fn)
                 ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[2].adj,0x1000d,param_1 + 0x34);
       forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,(void *)&_cfg_e.sStack_10);
-      exif_image_rec_delete(&cStack_1c8,2);
+      exif_image_rec_delete((ExifImageRecord *)(uintptr_t)(&cStack_1c8),2);
     } while ((((_cfg_e.sStack_c != _cfg_e.sStack_10) || (_cfg_e.sStack_a != (short)_cfg_e.uStack_e)) && (iStack_1d0 == 1)) &&
             (*(char *)(param_1 + 0x44) == '\0'));
   }

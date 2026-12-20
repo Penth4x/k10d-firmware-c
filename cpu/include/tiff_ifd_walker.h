@@ -6,14 +6,22 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include <stddef.h>
+#include <stdint.h>
 
-void tiff_ifd_walker_new(uint8_t *param_1);
-void tiff_ifd_walker_delete(void *param_1,uint param_2);
-int tiff_ifd_walker_walk_ifd(char *param_1,int *param_2,int param_3,int *param_4,int *param_5);
-void tiff_ifd_walker_free_tree(void *param_1,int param_2);
-int tiff_ifd_walker_walk_sub_ifds(char *param_1,uint16_t *param_2,int *param_3,int *param_4);
-uint32_t tiff_ifd_walker_is_valid_count(void *param_1,int param_2);
-void tiff_ifd_walker_destroy_node(void *param_1,int *param_2);
-uint exif_reader_min_u32(uint param_1,uint param_2);
+typedef struct TiffIfdWalker {
+  uint8_t stop_next_ifd; /* +0x00: nonzero suppresses chaining to next-IFD offset */
+} TiffIfdWalker;
+
+_Static_assert(sizeof(TiffIfdWalker) == 0x01, "TiffIfdWalker size");
+
+void tiff_ifd_walker_new(TiffIfdWalker *self);
+void tiff_ifd_walker_delete(TiffIfdWalker *self, uint flags);
+int tiff_ifd_walker_walk_ifd(TiffIfdWalker *self, int *param_2, int param_3, int *param_4, int *param_5);
+void tiff_ifd_walker_free_tree(TiffIfdWalker *self, int root_node);
+int tiff_ifd_walker_walk_sub_ifds(TiffIfdWalker *self, uint16_t *param_2, int *param_3, int *param_4);
+uint32_t tiff_ifd_walker_is_valid_count(TiffIfdWalker *self, int count);
+void tiff_ifd_walker_destroy_node(TiffIfdWalker *self, int *node_ptr);
+uint exif_reader_min_u32(uint a, uint b);
 
 #endif /* TIFF_IFD_WALKER_H */

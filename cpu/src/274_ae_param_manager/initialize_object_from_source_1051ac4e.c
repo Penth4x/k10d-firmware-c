@@ -28,7 +28,7 @@ uint32_t initialize_object_from_source_1051ac4e(int param_1,int param_2)
     *(uint32_t *)(param_2 + 0x14) = 0;
     uVar2 = read_byte_at_offset_0x20_1051b650((cls_105d677c *)(param_1 + 0x14));
     *(uint8_t *)(param_2 + 0x10) = uVar2;
-    exif_image_rec_reset(*(void **)(param_1 + 4));
+    exif_image_rec_reset((ExifImageRecord *)(uintptr_t)(*(void **)(param_1 + 4)));
     iVar1 = allocate_and_bind_resource(param_1,param_2);
     if (iVar1 != 0) {
       uVar3 = call_four_initializers_1051aac0(param_1);

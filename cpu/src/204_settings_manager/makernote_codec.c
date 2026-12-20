@@ -59,7 +59,7 @@ MakerNoteCodec *makernote_codec_new(MakerNoteCodec *self)
       (self = (MakerNoteCodec *)heap_alloc((void *)sizeof(MakerNoteCodec)), self != NULL)) {
     makernote_codec_base_new((MakerNoteCodecBase *)self);
     self->vtable = MAKERNOTE_CODEC_VTABLE;
-    tiff_ifd_walker_new(&self->ifd_parser_flag);
+    tiff_ifd_walker_new((TiffIfdWalker *)(uintptr_t)(&self->ifd_parser_flag));
     self->tag_table = NULL;
     self->saved_endian = 1;
   }
@@ -79,7 +79,7 @@ void makernote_codec_delete(MakerNoteCodec *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = MAKERNOTE_CODEC_VTABLE;
-    tiff_ifd_walker_delete(&self->ifd_parser_flag, 2);
+    tiff_ifd_walker_delete((TiffIfdWalker *)(uintptr_t)(&self->ifd_parser_flag), 2);
     makernote_codec_base_delete((MakerNoteCodecBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
@@ -134,7 +134,7 @@ void makernote_codec_release_ifd(MakerNoteCodec *self, void *ifd_wrapper)
   if (ifd_wrapper != NULL) {
     uint32_t *w = (uint32_t *)ifd_wrapper;
     const vtbl_entry *vt = *(const vtbl_entry **)ifd_wrapper;
-    tiff_ifd_walker_free_tree(&self->ifd_parser_flag, (int)w[1]);
+    tiff_ifd_walker_free_tree((TiffIfdWalker *)(uintptr_t)(&self->ifd_parser_flag), (int)w[1]);
     vt[1].fn((int)ifd_wrapper + (int)vt[1].adj, 3);
   }
 }
@@ -200,8 +200,7 @@ void *makernote_codec_parse_aoc(MakerNoteCodec *self, int offset, void *stream)
   saved_base = (uint32_t)vt[6].fn((int)stream + (int)vt[6].adj);
   ifd_off = *(uint16_t *)(uintptr_t)(_DAT_80048fe8 + 8);
   vt[5].fn((int)stream + (int)vt[5].adj, saved_base);
-  ifd = tiff_ifd_walker_walk_ifd(
-      (char *)&self->ifd_parser_flag, (int *)4, (uint)ifd_off + (uint)offset,
+  ifd = tiff_ifd_walker_walk_ifd((TiffIfdWalker *)(uintptr_t)((char *)&self->ifd_parser_flag), (int *)4, (uint)ifd_off + (uint)offset,
       (int *)stream, (int *)self->tag_table);
   vt[5].fn((int)stream + (int)vt[5].adj, saved_base);
   makernote_codec_pop_byte_order(self, stream);
@@ -236,8 +235,7 @@ void *makernote_codec_parse_pentax(MakerNoteCodec *self, int offset, void *strea
   saved_base = (uint32_t)vt[6].fn((int)stream + (int)vt[6].adj);
   ifd_off = *(uint16_t *)(uintptr_t)(_DAT_80048fe8 + 0x12);
   vt[5].fn((int)stream + (int)vt[5].adj, offset);
-  ifd = tiff_ifd_walker_walk_ifd(
-      (char *)&self->ifd_parser_flag, (int *)4, (uint)ifd_off,
+  ifd = tiff_ifd_walker_walk_ifd((TiffIfdWalker *)(uintptr_t)((char *)&self->ifd_parser_flag), (int *)4, (uint)ifd_off,
       (int *)stream, (int *)self->tag_table);
   vt[5].fn((int)stream + (int)vt[5].adj, saved_base);
   makernote_codec_pop_byte_order(self, stream);

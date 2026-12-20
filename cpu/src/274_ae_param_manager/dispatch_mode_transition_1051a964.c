@@ -17,7 +17,7 @@ uint dispatch_mode_transition_1051a964(cls_105d6684 *param_1,int param_2)
   uint uVar4;
   
   param_1->field_0x4 = param_2;
-  iVar1 = exif_image_reader_base_is_ready((int)(param_1));
+  iVar1 = exif_image_reader_base_is_ready((ExifImageReaderBase *)(uintptr_t)((int)(param_1)));
   uVar4 = 0;
   if (iVar1 != 0) {
     iVar1 = *(int *)(param_1->field_0x4 + 4);
@@ -27,14 +27,14 @@ uint dispatch_mode_transition_1051a964(cls_105d6684 *param_1,int param_2)
     case 1:
       cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
       if (cVar2 != '\0') {
-        uVar4 = exif_image_reader_base_read_direct((int)param_1,param_1->field_0x54);
+        uVar4 = exif_image_reader_base_read_direct((ExifImageReaderBase *)(uintptr_t)((int)param_1),param_1->field_0x54);
       }
       break;
     case 2:
     case 3:
       cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
       if (cVar2 != '\0') {
-        bVar3 = exif_image_reader_base_read_chunked((int *)param_1,param_1->field_0x54);
+        bVar3 = exif_image_reader_base_read_chunked((ExifImageReaderBase *)(uintptr_t)((int *)param_1),param_1->field_0x54);
         uVar4 = (uint)bVar3;
       }
       break;

@@ -10,12 +10,12 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-void tiff_ifd_walker_new(uint8_t *param_1)
+void tiff_ifd_walker_new(TiffIfdWalker *self)
 
 {
-  if ((param_1 != (uint8_t *)0x0) ||
-     (param_1 = (uint8_t *)heap_alloc((void *)1), param_1 != (uint8_t *)0x0)) {
-    *param_1 = 0;
+  if ((self != (TiffIfdWalker *)0x0) ||
+     (self = (TiffIfdWalker *)heap_alloc((void *)sizeof(TiffIfdWalker)), self != (TiffIfdWalker *)0x0)) {
+    self->stop_next_ifd = 0;
   }
   return;
 }
@@ -31,11 +31,11 @@ void tiff_ifd_walker_new(uint8_t *param_1)
  *   heap_free on param_1. This matches the C++ operator delete idiom where the low flag bit
  *   indicates the object was heap-allocated. No other side effects.
  * @end */
-void tiff_ifd_walker_delete(void *param_1,uint param_2)
+void tiff_ifd_walker_delete(TiffIfdWalker *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (TiffIfdWalker *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -58,7 +58,7 @@ void tiff_ifd_walker_delete(void *param_1,uint param_2)
 /* WARNING: Instruction at (ram,0x1049a076) overlaps instruction at (ram,0x1049a074)
     */
 
-int tiff_ifd_walker_walk_ifd(char *param_1,int *param_2,int param_3,int *param_4,int *param_5)
+int tiff_ifd_walker_walk_ifd(TiffIfdWalker *self, int *param_2, int param_3, int *param_4, int *param_5)
 
 {
   short sVar1;
@@ -86,7 +86,7 @@ int tiff_ifd_walker_walk_ifd(char *param_1,int *param_2,int param_3,int *param_4
   _cfg_20.auStack_c[0] = 0;
   (((vtbl_entry*)(*param_4))[3].fn)((int)((vtbl_entry*)(*param_4))[3].adj + (int)param_4,&_cfg_20.auStack_c[0],1,param_3)
   ;
-  iVar4 = tiff_ifd_walker_is_valid_count(param_1,(uint)_cfg_20.auStack_c[0]);
+  iVar4 = tiff_ifd_walker_is_valid_count(self,(uint)_cfg_20.auStack_c[0]);
   if (iVar4 == 0) {
     return _cfg_20.auStack_14[0];
   }
@@ -119,7 +119,7 @@ int tiff_ifd_walker_walk_ifd(char *param_1,int *param_2,int param_3,int *param_4
         iVar6 = iVar4 + 0xc;
         iVar5 = (((vtbl_entry*)(*param_5))[5].fn)
                           ((int)((vtbl_entry*)(*param_5))[5].adj + (int)param_5,_cfg_20.auStack_c[1]);
-        if ((iVar5 != 0) && (iVar8 = tiff_ifd_walker_walk_sub_ifds(param_1,(void*)(iVar8),param_4,param_5), iVar8 == 0)) {
+        if ((iVar5 != 0) && (iVar8 = tiff_ifd_walker_walk_sub_ifds(self,(void*)(iVar8),param_4,param_5), iVar8 == 0)) {
           bVar2 = true;
           break;
         }
@@ -133,9 +133,9 @@ int tiff_ifd_walker_walk_ifd(char *param_1,int *param_2,int param_3,int *param_4
     _cfg_20.auStack_14[1] = _cfg_20.iStack_20;
     (((vtbl_entry*)(*param_4))[4].fn)
               ((int)((vtbl_entry*)(*param_4))[4].adj + (int)param_4,&_cfg_20.auStack_14[1],1,iVar6);
-    if ((_cfg_20.auStack_14[1] != 0) && (*param_1 == '\0')) {
+    if ((_cfg_20.auStack_14[1] != 0) && (self->stop_next_ifd == 0)) {
       *puVar9 = (uint32_t)(param_5);
-      iVar4 = tiff_ifd_walker_walk_ifd(param_1,(int *)0x0,_cfg_20.auStack_14[1],param_4,(int *)*puVar9);
+      iVar4 = tiff_ifd_walker_walk_ifd(self, (int *)0x0,_cfg_20.auStack_14[1],param_4,(int *)*puVar9);
       if (iVar4 == 0) goto code_r0x1049a1b0;
       *(int *)(_cfg_20.auStack_14[0] + 0x2c) = iVar4;
     }
@@ -144,7 +144,7 @@ int tiff_ifd_walker_walk_ifd(char *param_1,int *param_2,int param_3,int *param_4
     return _cfg_20.auStack_14[0];
   }
 code_r0x1049a1b0:
-  tiff_ifd_walker_destroy_node(param_1,&_cfg_20.auStack_14[0]);
+  tiff_ifd_walker_destroy_node(self, &_cfg_20.auStack_14[0]);
   return _cfg_20.auStack_14[0];
 }
 
@@ -159,13 +159,13 @@ code_r0x1049a1b0:
  *   It acts as a thin wrapper or thunk around tiff_ifd_walker_destroy_node. No other side effects or
  *   globals are touched.
  * @end */
-void tiff_ifd_walker_free_tree(void *param_1,int param_2)
+void tiff_ifd_walker_free_tree(TiffIfdWalker *self, int root_node)
 
 {
   int iStack_4;
   
-  iStack_4 = param_2;
-  tiff_ifd_walker_destroy_node(param_1,&iStack_4);
+  iStack_4 = root_node;
+  tiff_ifd_walker_destroy_node(self, &iStack_4);
   return;
 }
 
@@ -183,7 +183,7 @@ void tiff_ifd_walker_free_tree(void *param_1,int param_2)
  *   loop. Otherwise, it calls store_pointer_in_array_and_notify with the result. Returns 1
  *   on success/completion, 0 on failure.
  * @end */
-int tiff_ifd_walker_walk_sub_ifds(char *param_1,uint16_t *param_2,int *param_3,int *param_4)
+int tiff_ifd_walker_walk_sub_ifds(TiffIfdWalker *self, uint16_t *param_2, int *param_3, int *param_4)
 
 {
   int iVar1;
@@ -211,7 +211,7 @@ int tiff_ifd_walker_walk_sub_ifds(char *param_1,uint16_t *param_2,int *param_3,i
       iVar3 = read_table_entry_by_index(param_2,uVar5);
       if (((iVar1 != 0) && (piVar2 != (int *)0xffffffff)) && (iVar3 != 0)) {
         *piVar6 = iVar1;
-        pvVar4 = (void *)tiff_ifd_walker_walk_ifd(param_1,piVar2,iVar3,param_3,(int *)*piVar6);
+        pvVar4 = (void *)tiff_ifd_walker_walk_ifd(self, piVar2,iVar3,param_3,(int *)*piVar6);
         if (pvVar4 == 0) {
           frame_.iStack_14 = 0;
         }
@@ -235,12 +235,13 @@ int tiff_ifd_walker_walk_sub_ifds(char *param_1,uint16_t *param_2,int *param_3,i
  *   returns 1 (true) if the value is >= 1 and <= 100, and 0 (false) otherwise. The first
  *   parameter param_1 is unused in the logic. No callees are invoked.
  * @end */
-uint32_t tiff_ifd_walker_is_valid_count(void *param_1,int param_2)
+uint32_t tiff_ifd_walker_is_valid_count(TiffIfdWalker *self, int count)
 
 {
   uint32_t uVar1;
   
-  if ((param_2 < 1) || (uVar1 = 1, 100 < param_2)) {
+  (void)self;
+  if ((count < 1) || (uVar1 = 1, 100 < count)) {
     uVar1 = 0;
   }
   return uVar1;
@@ -262,7 +263,7 @@ uint32_t tiff_ifd_walker_is_valid_count(void *param_1,int param_2)
  *   argument 3, and finally nulls out the pointer in param_2. The pattern is consistent
  *   with a recursive destructor or cleanup routine for a tree-like data structure.
  * @end */
-void tiff_ifd_walker_destroy_node(void *param_1,int *param_2)
+void tiff_ifd_walker_destroy_node(TiffIfdWalker *self, int *param_2)
 
 {
   int iVar1;
@@ -281,7 +282,7 @@ void tiff_ifd_walker_destroy_node(void *param_1,int *param_2)
         if ((iVar1 != 0) && (uVar3 = 0, *(int *)(puVar2 + 2) != 0)) {
           do {
             auStack_10[0] = read_array_element_by_index((int)puVar2,uVar3);
-            tiff_ifd_walker_destroy_node(param_1,&auStack_10[0]);
+            tiff_ifd_walker_destroy_node(self, &auStack_10[0]);
             uVar3 = uVar3 + 1;
           } while (uVar3 < *(uint *)(puVar2 + 2));
         }
@@ -289,7 +290,7 @@ void tiff_ifd_walker_destroy_node(void *param_1,int *param_2)
       } while (puVar2 != (uint16_t *)0x0);
     }
     auStack_10[1] = *(int *)(*param_2 + 0x2c);
-    tiff_ifd_walker_destroy_node(param_1,&auStack_10[1]);
+    tiff_ifd_walker_destroy_node(self, &auStack_10[1]);
     iterate_and_invoke_virtual_method(*param_2);
     iVar1 = *param_2;
     if (iVar1 != 0) {

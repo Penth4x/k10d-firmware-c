@@ -63,7 +63,7 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
         uVar2 = 0;
       }
       else {
-        exif_image_rec_new(&_cfg_2e4.cStack_2e4);
+        exif_image_rec_new((ExifImageRecord *)(uintptr_t)(&_cfg_2e4.cStack_2e4));
         _cfg_2e4.cStack_2e4.field_0x4 = 0xffffffff;
         _cfg_2e4.cStack_2e4.field_0xc = param_1[8];
         _cfg_2e4.cStack_2e4.field_0x10 = param_1[9];
@@ -118,7 +118,7 @@ uint32_t process_sensor_readout_request_104e3a44(int *param_1,uint32_t param_2,i
           uVar2 = 0;
         }
         dcf_file_info_base_delete((DcfFileInfoBase *)&_cfg_2e4.cStack_12c,2);
-        exif_image_rec_delete(&_cfg_2e4.cStack_2e4,2);
+        exif_image_rec_delete((ExifImageRecord *)(uintptr_t)(&_cfg_2e4.cStack_2e4),2);
       }
       if (param_1[2] != 0) {
         iVar1 = *(int *)param_1[2];

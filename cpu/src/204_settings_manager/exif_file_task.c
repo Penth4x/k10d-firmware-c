@@ -74,7 +74,7 @@ void exif_file_task_init(ExifFileTask *self)
   int i;
 
   alloc_pool_and_init_task((cls_105a2c1c *)self->task_head, 0x14, 0x2000, 4);
-  codec = (void *)exif_image_reader_base_new((cls_105b56ec *)0);
+  codec = (void *)exif_image_reader_base_new((ExifImageReaderBase *)(uintptr_t)((cls_105b56ec *)0));
   self->default_codec = codec;
   vt = *(const vtbl_entry **)((char *)codec + 0x10);
   vt[2].fn((int)codec + (int)vt[2].adj, 0);

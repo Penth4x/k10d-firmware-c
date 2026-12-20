@@ -17,18 +17,18 @@
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105b56ec; returns param_1
  * @end */
-cls_105b56ec * exif_image_reader_base_new(cls_105b56ec *param_1)
+ExifImageReaderBase *exif_image_reader_base_new(ExifImageReaderBase *self)
 
 {
-  if ((param_1 != (cls_105b56ec *)0x0) ||
-     (param_1 = (cls_105b56ec *)heap_alloc((void *)0x14), param_1 != (cls_105b56ec *)0x0)) {
-    param_1->field_0x10 = 0x105b56ec/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
+  if ((self != (ExifImageReaderBase *)0x0) ||
+     (self = (ExifImageReaderBase *)heap_alloc((void *)sizeof(ExifImageReaderBase)), self != (ExifImageReaderBase *)0x0)) {
+    self->vtable = 0x105b56ec/*ROM*/;
+    self->progress_cb = (void *)0x0;
+    self->record = (ExifImageRecord *)0x0;
+    self->file_io = (void *)0x0;
+    self->chunk_size = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d exif_image_reader_base_delete @ 0x1049a39c
@@ -46,11 +46,11 @@ cls_105b56ec * exif_image_reader_base_new(cls_105b56ec *param_1)
  *   by the deleting destructors of cls_105b5628, cls_105b5694, and cls_105d6684, indicating
  *   cls_105b56ec is a base class of those types.
  * @end */
-void exif_image_reader_base_delete(int param_1,uint param_2)
+void exif_image_reader_base_delete(ExifImageReaderBase *self, uint flags)
 
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 0x10) = 0x105b56ec/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ExifImageReaderBase *)0x0) && (self->vtable = 0x105b56ec/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -147,7 +147,7 @@ uint32_t exif_image_reader_base_stub_noop_b(uint32_t param_1)
  *   the second virtual call or zero if the first failed. The specific subsystem or role is
  *   not determinable from the pseudocode alone.
  * @end */
-uint32_t exif_image_reader_base_read_direct(int param_1,int param_2)
+uint32_t exif_image_reader_base_read_direct(ExifImageReaderBase *self, int subimage_idx)
 
 {
   int iVar1;
@@ -156,21 +156,21 @@ uint32_t exif_image_reader_base_read_direct(int param_1,int param_2)
   uint32_t uVar4;
   uint32_t uVar5;
   
-  uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);
-  iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)*(uint32_t **)(param_1 + 4),param_2);
+  uVar4 = *(uint32_t *)(uintptr_t)self->record->header[0];
+  iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage(self->record, subimage_idx);
   uVar5 = *(uint32_t *)(iVar1 + 0x30);
-  uVar3 = *(uint32_t *)((int)*(void **)(param_1 + 4) + 8);
-  uVar2 = exif_image_rec_get_subimage_size((ExifImageRecord *)*(void **)(param_1 + 4),param_2);
-  iVar1 = **(int **)(param_1 + 8);
+  uVar3 = self->record->header[2];
+  uVar2 = exif_image_rec_get_subimage_size(self->record, subimage_idx);
+  iVar1 = *(int *)self->file_io;
   iVar1 = (((vtbl_entry*)(iVar1))[6].fn)
-                    ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[6].adj,uVar4,uVar5,0);
+                    ((int)(uintptr_t)self->file_io + (int)((vtbl_entry*)(iVar1))[6].adj, uVar4, uVar5, 0);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    iVar1 = **(int **)(param_1 + 8);
+    iVar1 = *(int *)self->file_io;
     uVar2 = (((vtbl_entry*)(iVar1))[4].fn)
-                      ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar1))[4].adj,uVar4,uVar3,uVar2
+                      ((int)(uintptr_t)self->file_io + (int)((vtbl_entry*)(iVar1))[4].adj, uVar4, uVar3, uVar2
                       );
   }
   return uVar2;
@@ -189,7 +189,7 @@ uint32_t exif_image_reader_base_read_direct(int param_1,int param_2)
  *   param_1[2] to perform the transfer. It updates offsets and continues until the total
  *   size is reached or an error occurs.
  * @end */
-bool exif_image_reader_base_read_chunked(int *param_1,int param_2)
+bool exif_image_reader_base_read_chunked(ExifImageReaderBase *self, int subimage_idx)
 
 {
   uint32_t uVar1;
@@ -201,21 +201,21 @@ bool exif_image_reader_base_read_chunked(int *param_1,int param_2)
   bool bVar7;
   
   bVar7 = false;
-  uVar1 = **(uint32_t **)param_1[1];
-  iVar3 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)param_1[1],param_2);
+  uVar1 = *(uint32_t *)(uintptr_t)self->record->header[0];
+  iVar3 = (int)(uintptr_t)exif_image_rec_get_subimage(self->record, subimage_idx);
   uVar2 = *(uint32_t *)(iVar3 + 0x30);
-  iVar4 = *(int *)(param_1[1] + 8);
-  iVar3 = exif_image_rec_get_subimage_size((ExifImageRecord *)param_1[1],param_2);
-  iVar5 = *(int *)param_1[2];
-  iVar5 = (((vtbl_entry*)(iVar5))[6].fn)(param_1[2] + (int)((vtbl_entry*)(iVar5))[6].adj,uVar1,uVar2,0);
+  iVar4 = (int)self->record->header[2];
+  iVar3 = exif_image_rec_get_subimage_size(self->record, subimage_idx);
+  iVar5 = *(int *)self->file_io;
+  iVar5 = (((vtbl_entry*)(iVar5))[6].fn)((int)(uintptr_t)self->file_io + (int)((vtbl_entry*)(iVar5))[6].adj, uVar1, uVar2, 0);
   if (iVar5 != 0) {
     while( true ) {
-      iVar5 = exif_reader_min_u32(iVar3,param_1[3]);
-      iVar6 = *(int *)param_1[2];
+      iVar5 = exif_reader_min_u32(iVar3, self->chunk_size);
+      iVar6 = *(int *)self->file_io;
       iVar6 = (((vtbl_entry*)(iVar6))[4].fn)
-                        (param_1[2] + (int)((vtbl_entry*)(iVar6))[4].adj,uVar1,iVar4,iVar5);
+                        ((int)(uintptr_t)self->file_io + (int)((vtbl_entry*)(iVar6))[4].adj, uVar1, iVar4, iVar5);
       if (iVar6 == 0) break;
-      iVar6 = exif_image_reader_base_write_chunk(param_1,iVar5);
+      iVar6 = exif_image_reader_base_write_chunk(self, iVar5);
       iVar3 = iVar3 - iVar5;
       iVar4 = iVar5 + iVar4;
       if ((iVar3 == 0) || (iVar6 == 0)) break;
@@ -229,17 +229,18 @@ bool exif_image_reader_base_read_chunked(int *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-uint32_t exif_image_reader_base_write_chunk(int *param_1,uint32_t param_2)
+uint32_t exif_image_reader_base_write_chunk(ExifImageReaderBase *self, uint32_t chunk_len)
 
 {
   uint32_t uVar1;
   int iVar2;
+  int *cb;
   
-  param_1 = (int *)*param_1;
+  cb = (int *)self->progress_cb;
   uVar1 = 1;
-  if (param_1 != (int *)0x0) {
-    iVar2 = (((vtbl_entry*)(*param_1))[2].fn)
-                      ((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1,0x41100,param_2);
+  if (cb != (int *)0x0) {
+    iVar2 = (((vtbl_entry*)(*cb))[2].fn)
+                      ((int)((vtbl_entry*)(*cb))[2].adj + (int)cb, 0x41100, chunk_len);
     uVar1 = 1;
     if (iVar2 != 0) {
       uVar1 = 0;
@@ -255,19 +256,19 @@ uint32_t exif_image_reader_base_write_chunk(int *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t exif_image_reader_base_is_ready(int param_1)
+uint32_t exif_image_reader_base_is_ready(ExifImageReaderBase *self)
 
 {
   uint32_t uVar1;
-  int iVar2;
+  void *io;
   
   uVar1 = 0;
-  if (*(int **)(param_1 + 4) != (int *)0x0) {
-    iVar2 = *(int *)(**(int **)(param_1 + 4) + 0x10);
-    *(int *)(param_1 + 8) = iVar2;
+  if (self->record != (ExifImageRecord *)0x0) {
+    io = *(void **)((uintptr_t)self->record->header[0] + 0x10);
+    self->file_io = io;
     uVar1 = 0;
-    if (((iVar2 != 0) && (*(int *)(*(int *)(param_1 + 4) + 0xc) != 0)) &&
-       (*(int *)(*(int *)(param_1 + 4) + 0x10) != 0)) {
+    if (((io != (void *)0x0) && (self->record->header[3] != 0)) &&
+       (self->record->header[4] != 0)) {
       uVar1 = 1;
     }
   }

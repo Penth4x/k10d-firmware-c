@@ -53,7 +53,7 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     param_1[0x12] = 0;
     sd_file_info_new((SdFileInfo *)(uintptr_t)((cls_105ab468 *)(param_1 + 0x13)));
     fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x1b));
-    exif_image_rec_new((cls_105b572c *)(param_1 + 0x1d));
+    exif_image_rec_new((ExifImageRecord *)(uintptr_t)((cls_105b572c *)(param_1 + 0x1d)));
     param_1[0x8b] = 0;
     fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x8c)));
     dcf_file_info_new((DcfFileInfo *)(param_1 + 0xd4));

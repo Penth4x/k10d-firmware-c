@@ -21,7 +21,7 @@ int alloc_and_init_object_1049c2dc(void *param_1)
 
 {
   if ((param_1 != 0) || (param_1 = (void *)heap_alloc((void *)1), param_1 != 0)) {
-    tiff_ifd_walker_new(param_1);
+    tiff_ifd_walker_new((TiffIfdWalker *)(uintptr_t)(param_1));
   }
   return (int)param_1;
 }

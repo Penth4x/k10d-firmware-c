@@ -10,6 +10,6 @@
 void forward_two_args_to_helper_1049c38e(void *param_1,uint32_t param_2)
 
 {
-  tiff_ifd_walker_free_tree(param_1,param_2);
+  tiff_ifd_walker_free_tree((TiffIfdWalker *)(uintptr_t)(param_1),param_2);
   return;
 }

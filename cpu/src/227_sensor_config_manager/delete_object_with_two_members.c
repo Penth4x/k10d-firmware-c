@@ -20,7 +20,7 @@ void delete_object_with_two_members(int param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    exif_image_rec_delete((cls_105b572c *)(param_1 + 0x138),2);
+    exif_image_rec_delete((ExifImageRecord *)(uintptr_t)((cls_105b572c *)(param_1 + 0x138)),2);
     fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x18)), 2);
     if ((param_2 & 1) != 0) {
       heap_free((void *)(param_1));

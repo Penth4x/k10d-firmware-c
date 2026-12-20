@@ -43,7 +43,7 @@ void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
   } while (iVar4 != 0);
   iVar3 = 1;
   while( true ) {
-    exif_image_rec_new(&_cfg_37c.cStack_37c);
+    exif_image_rec_new((ExifImageRecord *)(uintptr_t)(&_cfg_37c.cStack_37c));
     iVar4 = configure_and_dispatch_event(param_1, &_cfg_37c.auStack_c[0], 0, (int *)&_cfg_37c.cStack_37c);
     if (iVar4 != 0) {
       *puVar5 = (uintptr_t)(&_cfg_37c.cStack_37c);
@@ -56,7 +56,7 @@ void poll_and_process_event_pair(int param_1,ushort *param_2,ushort *param_3)
     }
     forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x1,(void *)_cfg_37c.auStack_c);
     if ((_cfg_37c.auStack_c[0] <= *param_2) && (_cfg_37c.auStack_c[1] <= param_2[1])) break;
-    exif_image_rec_delete(&_cfg_37c.cStack_37c,2);
+    exif_image_rec_delete((ExifImageRecord *)(uintptr_t)(&_cfg_37c.cStack_37c),2);
     if ((iVar3 != 1) || (*(char *)(param_1 + 0x44) != '\0')) {
       uVar1 = *param_2;
 LAB_1047c25c:
@@ -68,7 +68,7 @@ LAB_1047c25c:
         forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,(void *)_cfg_37c.auStack_c);
         iVar3 = 1;
         while( true ) {
-          exif_image_rec_new(&_cfg_37c.cStack_1c4);
+          exif_image_rec_new((ExifImageRecord *)(uintptr_t)(&_cfg_37c.cStack_1c4));
           iVar4 = configure_and_dispatch_event(param_1, &_cfg_37c.auStack_c[0], 0, (int *)&_cfg_37c.cStack_1c4);
           if (iVar4 != 0) {
             *puVar5 = (uintptr_t)(&_cfg_37c.cStack_1c4);
@@ -81,7 +81,7 @@ LAB_1047c25c:
           }
           forward_field_at_offset_0x10(*(int *)(param_1 + 0x50),0x2,(void *)_cfg_37c.auStack_c);
           if ((*param_2 == _cfg_37c.auStack_c[0]) && (param_2[1] == _cfg_37c.auStack_c[1])) break;
-          exif_image_rec_delete(&_cfg_37c.cStack_1c4,2);
+          exif_image_rec_delete((ExifImageRecord *)(uintptr_t)(&_cfg_37c.cStack_1c4),2);
           if (iVar3 != 1) {
             return;
           }
@@ -89,12 +89,12 @@ LAB_1047c25c:
             return;
           }
         }
-        exif_image_rec_delete(&_cfg_37c.cStack_1c4,2);
+        exif_image_rec_delete((ExifImageRecord *)(uintptr_t)(&_cfg_37c.cStack_1c4),2);
       }
       return;
     }
   }
-  exif_image_rec_delete(&_cfg_37c.cStack_37c,2);
+  exif_image_rec_delete((ExifImageRecord *)(uintptr_t)(&_cfg_37c.cStack_37c),2);
   uVar1 = *param_2;
   goto LAB_1047c25c;
 }

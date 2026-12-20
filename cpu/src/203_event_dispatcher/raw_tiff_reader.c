@@ -17,23 +17,23 @@
  * summary:
  *   VERIFIED: heap_alloc(0x58) when NULL; stores vtable 0x105b5694; returns param_1
  * @end */
-cls_105b5694 * raw_tiff_reader_new(cls_105b5694 *param_1)
+RawTiffReader *raw_tiff_reader_new(RawTiffReader *self)
 
 {
-  if ((param_1 != (cls_105b5694 *)0x0) ||
-     (param_1 = (cls_105b5694 *)heap_alloc((void *)0x58), param_1 != (cls_105b5694 *)0x0)) {
-    exif_image_reader_base_new((cls_105b56ec *)param_1);
-    param_1->field_0x10 = 0x105b5694/*ROM*/;
-    cls_105d677c_new((cls_105d677c *)&param_1->field_0x14);
-    alloc_and_init_object_1049c2dc(&param_1->field_0x3c);
-    param_1->field_0x40 = 0;
-    param_1->field_0x44 = 0;
-    param_1->field_0x48 = 0;
-    param_1->field_0x4c = 0;
-    param_1->field_0x50 = 0;
-    param_1->field_0x54 = 0xffffffff;
+  if ((self != (RawTiffReader *)0x0) ||
+     (self = (RawTiffReader *)heap_alloc((void *)sizeof(RawTiffReader)), self != (RawTiffReader *)0x0)) {
+    exif_image_reader_base_new(&self->base);
+    self->base.vtable = 0x105b5694/*ROM*/;
+    cls_105d677c_new(&self->tiff_io);
+    alloc_and_init_object_1049c2dc(&self->ifd_walker);
+    self->tag_parser = (void *)0x0;
+    self->makernote_codec_hdr = (void *)0x0;
+    self->makernote_codec_full = (void *)0x0;
+    self->makernote_visitor = (void *)0x0;
+    self->makernote_extra_visitor = (void *)0x0;
+    self->active_subimage = -1;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d raw_tiff_reader_delete @ 0x10499a9a
@@ -45,16 +45,16 @@ cls_105b5694 * raw_tiff_reader_new(cls_105b5694 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5694 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void raw_tiff_reader_delete(cls_105b5694 *param_1,uint param_2)
+void raw_tiff_reader_delete(RawTiffReader *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5694 *)0x0) {
-    param_1->field_0x10 = 0x105b5694/*ROM*/;
-    destroy_and_free_object(&param_1->field_0x3c,2);
-    cls_105d677c_delete((cls_105d677c *)&param_1->field_0x14,2);
-    exif_image_reader_base_delete((int)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (RawTiffReader *)0x0) {
+    self->base.vtable = 0x105b5694/*ROM*/;
+    destroy_and_free_object(&self->ifd_walker, 2);
+    cls_105d677c_delete(&self->tiff_io, 2);
+    exif_image_reader_base_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -67,10 +67,10 @@ void raw_tiff_reader_delete(cls_105b5694 *param_1,uint param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t raw_tiff_reader_reset_state(int param_1)
+uint32_t raw_tiff_reader_reset_state(RawTiffReader *self)
 
 {
-  *(uint32_t *)(param_1 + 0xc) = 0x100000;
+  self->base.chunk_size = 0x100000;
   return 1;
 }
 
@@ -114,7 +114,7 @@ uint32_t raw_tiff_reader_stub_noop(uint32_t param_1)
  *   cls_105b9724_new and invoke a virtual method on param_1[4]. Returns a status or boolean
  *   result.
  * @end */
-uint raw_tiff_reader_read_image(cls_105b5694 *param_1,int param_2)
+uint raw_tiff_reader_read_image(RawTiffReader *self, ExifImageRecord *record)
 
 {
   int iVar1;
@@ -122,34 +122,34 @@ uint raw_tiff_reader_read_image(cls_105b5694 *param_1,int param_2)
   bool bVar3;
   uint uVar4;
   
-  param_1->field_0x4 = param_2;
-  iVar1 = exif_image_reader_base_is_ready((int)(param_1));
+  self->base.record = record;
+  iVar1 = exif_image_reader_base_is_ready(&self->base);
   uVar4 = 0;
   if (iVar1 != 0) {
-    iVar1 = *(int *)(param_1->field_0x4 + 4);
-    param_1->field_0x54 = iVar1;
+    iVar1 = (int)self->base.record->header[1];
+    self->active_subimage = iVar1;
     switch(iVar1) {
     case 0:
     case 1:
-      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid(self->base.record, iVar1);
       if (cVar2 != '\0') {
-        uVar4 = exif_image_reader_base_read_direct((int)param_1,param_1->field_0x54);
+        uVar4 = exif_image_reader_base_read_direct(&self->base, self->active_subimage);
       }
       break;
     case 2:
     case 3:
-      cVar2 = exif_image_rec_is_subimage_valid((ExifImageRecord *)(uintptr_t)param_1->field_0x4,iVar1);
+      cVar2 = exif_image_rec_is_subimage_valid(self->base.record, iVar1);
       if (cVar2 != '\0') {
-        bVar3 = exif_image_reader_base_read_chunked((int *)param_1,param_1->field_0x54);
+        bVar3 = exif_image_reader_base_read_chunked(&self->base, self->active_subimage);
         uVar4 = (uint)bVar3;
       }
       break;
     case -2:
     case -1:
       iVar1 = cls_105b9724_new((cls_105b9724 *)0x0);
-      uVar4 = raw_tiff_reader_parse_tiff((int)param_1,iVar1);
-      (((vtbl_entry*)(param_1->field_0x10))[7].fn)
-                ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[7].adj,iVar1);
+      uVar4 = raw_tiff_reader_parse_tiff(self, iVar1);
+      (((vtbl_entry*)(self->base.vtable))[7].fn)
+                ((int)(uintptr_t)self + (int)((vtbl_entry*)(self->base.vtable))[7].adj, iVar1);
     default:
       break;
     }
@@ -161,19 +161,19 @@ uint raw_tiff_reader_read_image(cls_105b5694 *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-int raw_tiff_reader_parse_header(cls_105b5694 *param_1,uint32_t param_2)
+int raw_tiff_reader_parse_header(RawTiffReader *self, ExifImageRecord *record)
 
 {
   int iVar1;
   int iVar2;
   
-  param_1->field_0x54 = 0xfffffffe;
-  param_1->field_0x4 = param_2;
+  self->active_subimage = -2;
+  self->base.record = record;
   iVar2 = 0;
-  iVar1 = exif_image_reader_base_is_ready((int)(param_1));
+  iVar1 = exif_image_reader_base_is_ready(&self->base);
   if (iVar1 != 0) {
     iVar2 = cls_105b9724_new((cls_105b9724 *)0x0);
-    iVar1 = raw_tiff_reader_parse_tiff((int)param_1,iVar2);
+    iVar1 = raw_tiff_reader_parse_tiff(self, iVar2);
     if (iVar1 == 0) {
       if (iVar2 != 0) {
         (((vtbl_entry*)(*(int *)(iVar2 + 4)))[1].fn)(*(short *)(*(int *)(iVar2 + 4) + 8) + iVar2,3);
@@ -188,18 +188,14 @@ int raw_tiff_reader_parse_header(cls_105b5694 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-void raw_tiff_reader_read_stream(cls_105b5694 *param_1,int param_2)
+void raw_tiff_reader_read_stream(RawTiffReader *self, int param_2)
 
 {
   int *piVar1;
   int iVar2;
   
-  forward_two_args_to_helper_1049c38e(&param_1->field_0x3c,*(uint32_t *)(param_2 + 8));
-  iVar2 = 0x48;
-  if (param_1->field_0x54 != 0xffffffffu) {
-    iVar2 = 0x44;
-  }
-  piVar1 = *(int **)((int)&param_1->field_0x0 + iVar2);
+  forward_two_args_to_helper_1049c38e(&self->ifd_walker, *(uint32_t *)(param_2 + 8));
+  piVar1 = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);
   iVar2 = *piVar1;
   (((vtbl_entry*)(iVar2))[3].fn)
             ((int)((vtbl_entry*)(iVar2))[3].adj + (int)piVar1,*(uint32_t *)(param_2 + 0xc));
@@ -221,13 +217,13 @@ void raw_tiff_reader_read_stream(cls_105b5694 *param_1,int param_2)
  *   then returns the constant value 1. No other operations or side effects are visible in
  *   the pseudocode.
  * @end */
-uint32_t raw_tiff_reader_validate_subimages(int param_1)
+uint32_t raw_tiff_reader_validate_subimages(RawTiffReader *self)
 
 {
-  raw_tiff_reader_check_subimage0(param_1);
-  raw_tiff_reader_check_subimage1(param_1);
-  raw_tiff_reader_check_subimage2(param_1);
-  raw_tiff_reader_check_subimage3(param_1);
+  raw_tiff_reader_check_subimage0(self);
+  raw_tiff_reader_check_subimage1(self);
+  raw_tiff_reader_check_subimage2(self);
+  raw_tiff_reader_check_subimage3(self);
   return 1;
 }
 
@@ -243,12 +239,12 @@ uint32_t raw_tiff_reader_validate_subimages(int param_1)
  *   1. If conditions are met, writes 0xffffffff to offset 0x20, 1 to offset 0x28, and 1 to
  *   offset 0x34. Returns the value at offset 0x34.
  * @end */
-uint8_t raw_tiff_reader_check_subimage0(int param_1)
+uint8_t raw_tiff_reader_check_subimage0(RawTiffReader *self)
 
 {
   int iVar1;
   
-  iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),2);
+  iVar1 = (int)(uintptr_t)exif_image_rec_get_subimage(self->base.record, 2);
   if (((*(int *)(iVar1 + 0x30) != 0) && (*(int *)(iVar1 + 0x18) != 0)) &&
      (*(int *)(iVar1 + 0x1c) == 1)) {
     *(uint32_t *)(iVar1 + 0x20) = 0xffffffff;
@@ -262,12 +258,12 @@ uint8_t raw_tiff_reader_check_subimage0(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-uint8_t raw_tiff_reader_check_subimage1(int param_1)
+uint8_t raw_tiff_reader_check_subimage1(RawTiffReader *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),1);
+  piVar1 = (int *)exif_image_rec_get_subimage(self->base.record, 1);
   if ((((*piVar1 != 0) && (piVar1[1] != 0)) && (piVar1[0xc] != 0)) && (piVar1[6] != 0)) {
     piVar1[7] = 1;
     piVar1[8] = -1;
@@ -281,12 +277,12 @@ uint8_t raw_tiff_reader_check_subimage1(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 203_event_dispatcher (unit names are model-proposed)
  * @end */
-uint8_t raw_tiff_reader_check_subimage2(int param_1)
+uint8_t raw_tiff_reader_check_subimage2(RawTiffReader *self)
 
 {
   uint32_t *puVar1;
   
-  puVar1 = (uint32_t *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),0);
+  puVar1 = (uint32_t *)exif_image_rec_get_subimage(self->base.record, 0);
   if (((puVar1[0xc] != 0) && (puVar1[6] != 0)) && (puVar1[7] == 1)) {
     *puVar1 = 0xa0;
     puVar1[1] = 0x78;
@@ -310,12 +306,12 @@ uint8_t raw_tiff_reader_check_subimage2(int param_1)
  *   0x20 equals 3, field at 0x28 equals 1). If all conditions are met, it sets the byte at
  *   offset 0x34 to 1. Finally, it returns the current value of the byte at offset 0x34.
  * @end */
-uint8_t raw_tiff_reader_check_subimage3(int param_1)
+uint8_t raw_tiff_reader_check_subimage3(RawTiffReader *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)exif_image_rec_get_subimage((ExifImageRecord *)(uintptr_t)*(int *)(param_1 + 4),3);
+  piVar1 = (int *)exif_image_rec_get_subimage(self->base.record, 3);
   if ((((*piVar1 != 0) && (piVar1[1] != 0)) && (piVar1[0xc] != 0)) &&
      (((piVar1[6] != 0 && (piVar1[7] != -1)) && ((piVar1[8] == 3 && (piVar1[10] == 1)))))) {
     *(uint8_t *)(piVar1 + 0xd) = 1;
@@ -338,7 +334,7 @@ uint8_t raw_tiff_reader_check_subimage3(int param_1)
  *   raw_tiff_reader_validate_subimages and returns its result. The specific subsystem is not
  *   identifiable from the provided callees.
  * @end */
-uint32_t raw_tiff_reader_parse_tiff(int param_1,int param_2)
+uint32_t raw_tiff_reader_parse_tiff(RawTiffReader *self, int param_2)
 
 {
   int iVar1;
@@ -346,15 +342,15 @@ uint32_t raw_tiff_reader_parse_tiff(int param_1,int param_2)
   uint32_t uVar3;
   
   uVar3 = 0;
-  iVar1 = raw_tiff_reader_parse_tiff_header(param_1);
+  iVar1 = raw_tiff_reader_parse_tiff_header(self);
   if (iVar1 != 0) {
     *(uint32_t *)(param_2 + 0x14) = 0;
-    uVar2 = read_byte_at_offset_0x20_1051b650((cls_105d677c *)(param_1 + 0x14));
+    uVar2 = read_byte_at_offset_0x20_1051b650(&self->tiff_io);
     *(uint8_t *)(param_2 + 0x10) = uVar2;
-    exif_image_rec_reset(*(void **)(param_1 + 4));
-    iVar1 = raw_tiff_reader_walk_ifds(param_1,param_2);
+    exif_image_rec_reset(self->base.record);
+    iVar1 = raw_tiff_reader_walk_ifds(self, param_2);
     if (iVar1 != 0) {
-      uVar3 = raw_tiff_reader_validate_subimages(param_1);
+      uVar3 = raw_tiff_reader_validate_subimages(self);
     }
   }
   return uVar3;
@@ -374,7 +370,7 @@ uint32_t raw_tiff_reader_parse_tiff(int param_1,int param_2)
  *   calls raw_tiff_reader_parse_makernote. The return value is the result of
  *   traverse_tree_with_virtual_handlers or 0.
  * @end */
-int raw_tiff_reader_walk_ifds(int param_1,int param_2)
+int raw_tiff_reader_walk_ifds(RawTiffReader *self, int param_2)
 
 {
   uint32_t uVar1;
@@ -382,14 +378,14 @@ int raw_tiff_reader_walk_ifds(int param_1,int param_2)
   int iVar3;
   
   uVar1 = get_or_create_singleton_object_10516ff2();
-  iVar2 = call_virtual_method_if_flag_set((char *)(param_1 + 0x3c),(int *)(param_1 + 0x14),(uint32_t)(uVar1));
+  iVar2 = call_virtual_method_if_flag_set((char *)&self->ifd_walker, (int *)&self->tiff_io, uVar1);
   iVar3 = 0;
   if (iVar2 != 0) {
     *(int *)(param_2 + 8) = iVar2;
-    **(uint32_t **)(param_1 + 0x40) = *(uint32_t *)(param_1 + 4);
-    iVar3 = traverse_tree_with_virtual_handlers(*(uint32_t *)(param_1 + 0x40),iVar2,0,0);
+    *(ExifImageRecord **)self->tag_parser = self->base.record;
+    iVar3 = traverse_tree_with_virtual_handlers((uint32_t)(uintptr_t)self->tag_parser, iVar2, 0, 0);
     if (iVar3 != 0) {
-      raw_tiff_reader_parse_makernote(param_1,param_2,iVar2);
+      raw_tiff_reader_parse_makernote(self, param_2, iVar2);
     }
   }
   return iVar3;
@@ -408,7 +404,7 @@ int raw_tiff_reader_walk_ifds(int param_1,int param_2)
  *   call is made conditionally if a specific field in param_1 is non-zero. The return value
  *   is the result of the last virtual call executed.
  * @end */
-uint32_t raw_tiff_reader_parse_makernote(int param_1,int param_2,uint32_t param_3)
+uint32_t raw_tiff_reader_parse_makernote(RawTiffReader *self, int param_2, uint32_t param_3)
 
 {
   int iVar1;
@@ -416,32 +412,30 @@ uint32_t raw_tiff_reader_parse_makernote(int param_1,int param_2,uint32_t param_
   uint32_t uVar3;
   int iVar4;
   int iVar5;
+  int *codec;
   
-  iVar1 = (uint32_t)(find_entry_by_ushort_key(param_3,0x8769));
+  iVar1 = (uint32_t)(find_entry_by_ushort_key(param_3, 0x8769));
   uVar3 = 1;
   if (iVar1 != 0) {
-    uVar2 = read_array_element_by_index(iVar1,0);
-    iVar1 = (uint32_t)(find_entry_by_ushort_key(uVar2,0x927c));
+    uVar2 = read_array_element_by_index(iVar1, 0);
+    iVar1 = (uint32_t)(find_entry_by_ushort_key(uVar2, 0x927c));
     if (iVar1 != 0) {
-      iVar5 = 0x48;
-      if (*(int *)(param_1 + 0x54) != -1) {
-        iVar5 = 0x44;
-      }
-      iVar4 = **(int **)(iVar5 + param_1);
+      codec = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);
+      iVar4 = *codec;
       iVar1 = (((vtbl_entry*)(iVar4))[2].fn)
-                        ((int)((vtbl_entry*)(iVar4))[2].adj + (int)*(int **)(iVar5 + param_1),
-                         *(uint32_t *)(iVar1 + 8),param_1 + 0x14);
+                        ((int)((vtbl_entry*)(iVar4))[2].adj + (int)codec,
+                         *(uint32_t *)(iVar1 + 8), (int)(uintptr_t)&self->tiff_io);
       if (iVar1 != 0) {
         *(int *)(param_2 + 0xc) = iVar1;
-        iVar5 = **(int **)(param_1 + 0x4c);
+        iVar5 = *(int *)self->makernote_visitor;
         uVar3 = (((vtbl_entry*)(iVar5))[2].fn)
-                          ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1,
-                           *(uint32_t *)(param_1 + 4));
-        if (*(int *)(*(int *)(param_1 + 4) + 0x1b0) != 0) {
-          iVar5 = **(int **)(param_1 + 0x50);
+                          ((int)(uintptr_t)self->makernote_visitor + (int)((vtbl_entry*)(iVar5))[2].adj, iVar1,
+                           (uint32_t)(uintptr_t)self->base.record);
+        if (self->base.record->tail[0] != 0) {
+          iVar5 = *(int *)self->makernote_extra_visitor;
           uVar3 = (((vtbl_entry*)(iVar5))[2].fn)
-                            ((int)*(int **)(param_1 + 0x50) + (int)((vtbl_entry*)(iVar5))[2].adj,iVar1,
-                             *(uint32_t *)(param_1 + 4));
+                            ((int)(uintptr_t)self->makernote_extra_visitor + (int)((vtbl_entry*)(iVar5))[2].adj, iVar1,
+                             (uint32_t)(uintptr_t)self->base.record);
         }
       }
     }
@@ -463,7 +457,7 @@ uint32_t raw_tiff_reader_parse_makernote(int param_1,int param_2,uint32_t param_
  *   updates the structure's state via set_byte_at_offset_0x20_1051b64a. The specific
  *   subsystem is not identifiable from the provided callees.
  * @end */
-uint32_t raw_tiff_reader_parse_tiff_header(int param_1)
+uint32_t raw_tiff_reader_parse_tiff_header(RawTiffReader *self)
 
 {
   uint8_t uVar1;
@@ -474,22 +468,22 @@ uint32_t raw_tiff_reader_parse_tiff_header(int param_1)
   uint8_t auStack_a [2];
   
   uVar2 = 0;
-  uVar4 = *(uint32_t *)**(uint32_t **)(param_1 + 4);
-  iVar5 = **(int **)(param_1 + 8);
-  (((vtbl_entry*)(iVar5))[6].fn)((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[6].adj,uVar4,0,0)
+  uVar4 = *(uint32_t *)(uintptr_t)self->base.record->header[0];
+  iVar5 = *(int *)self->base.file_io;
+  (((vtbl_entry*)(iVar5))[6].fn)((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar5))[6].adj,uVar4,0,0)
   ;
-  iVar5 = **(int **)(param_1 + 8);
+  iVar5 = *(int *)self->base.file_io;
   iVar5 = (((vtbl_entry*)(iVar5))[4].fn)
-                    ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[4].adj,uVar4,auStack_a,2);
+                    ((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar5))[4].adj,uVar4,auStack_a,2);
   if (iVar5 != 0) {
-    iVar5 = **(int **)(param_1 + 8);
+    iVar5 = *(int *)self->base.file_io;
     (((vtbl_entry*)(iVar5))[6].fn)
-              ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar5))[6].adj,uVar4,0,0);
-    pcVar3 = (cls_105d677c *)(param_1 + 0x14);
+              ((int)(uintptr_t)self->base.file_io + (int)((vtbl_entry*)(iVar5))[6].adj,uVar4,0,0);
+    pcVar3 = &self->tiff_io;
     zero_struct_and_set_flag((uint32_t)(pcVar3));
-    store_two_words_at_offset((uint32_t)(pcVar3),*(uint32_t *)(*(int *)(param_1 + 4) + 0xc),
-                 *(uint32_t *)(*(int *)(param_1 + 4) + 0x10));
-    store_three_words_at_offset_0x14((uint32_t)(pcVar3),*(uint32_t *)(param_1 + 8),uVar4,0);
+    store_two_words_at_offset((uint32_t)(pcVar3),self->base.record->header[3],
+                 self->base.record->header[4]);
+    store_three_words_at_offset_0x14((uint32_t)(pcVar3),(uint32_t)(uintptr_t)self->base.file_io,uVar4,0);
     uVar2 = get_or_init_sram_buffer_1049c57c();
     iVar5 = match_two_byte_pattern(uVar2,auStack_a);
     if (iVar5 == 1) {
