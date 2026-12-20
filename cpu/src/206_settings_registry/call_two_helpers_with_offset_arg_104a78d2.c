@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_write_task.h"
 
 void call_two_helpers_with_offset_arg_104a78d2(cls_105b6938 *param_1,uint32_t param_2)
 

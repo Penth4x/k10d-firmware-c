@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_write_task.h"
 
 uint32_t dispatch_event_with_payload_104cea58(int param_1)
 

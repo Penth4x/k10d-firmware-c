@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_write_subsystem.h"
 #include "exif_file_mgr.h"
 
 void invoke_virtual_slot_4_on_three_objects_104a783e(cls_105b6938 *param_1)

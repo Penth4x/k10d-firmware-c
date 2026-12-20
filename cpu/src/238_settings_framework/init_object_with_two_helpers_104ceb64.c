@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_write_subsystem.h"
 #include "exif_file_mgr.h"
 
 void init_object_with_two_helpers_104ceb64(cls_105b96e4 *param_1)

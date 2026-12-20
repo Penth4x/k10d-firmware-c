@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_write_subsystem.h"
 
 void ensure_subobject_initialized(int param_1)
 
