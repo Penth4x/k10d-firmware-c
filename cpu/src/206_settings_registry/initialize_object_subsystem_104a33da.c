@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "print_im_srgb_block.h"
 #include "exif_jpeg_packer.h"
 #include "exif_jpeg_srgb_builder.h"
 

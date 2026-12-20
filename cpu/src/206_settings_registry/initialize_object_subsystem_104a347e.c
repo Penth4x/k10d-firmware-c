@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "print_im_adobergb_block.h"
 #include "exif_jpeg_adobergb_builder.h"
 #include "exif_jpeg_packer.h"
 

@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "pef_raw_exif_builder.h"
+#include "pef_tiff_packer.h"
 
 uint32_t initialize_object_subcomponents_104a3522(int param_1)
 

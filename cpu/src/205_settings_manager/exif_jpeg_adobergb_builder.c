@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "pentax_oem_check.h"
 #include "exif_jpeg_adobergb_builder.h"
 
 /* @k10d exif_jpeg_adobergb_builder_new @ 0x1049cb1c
