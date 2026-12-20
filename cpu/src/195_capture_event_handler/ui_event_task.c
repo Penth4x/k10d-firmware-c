@@ -7,6 +7,7 @@
 #include "globals.h"
 #include "structs.h"
 #include "funcs.h"
+#include "ui_event_task.h"
 
 /* @k10d ui_event_task_get_instance @ 0x10492ade
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -40,13 +41,13 @@ uint32_t ui_event_task_get_instance(void)
  *   pattern suggests field initialization or configuration.
  * @end */
 
-uint32_t ui_event_task_init_fields(cls_105b432c *param_1)
+uint32_t ui_event_task_init_fields(UiEventTask *self)
 
 {
-  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0x10,0x1000,4);
-  forward_three_args_to_helper_10459d64(&param_1->field_0x24,1,0x1f);
-  forward_three_args_to_helper_10459edc(&param_1->field_0x2c,1,1);
-  forward_three_args_to_helper_10459edc(&param_1->field_0x34,1,1);
+  alloc_pool_and_init_task((cls_105a2c1c *)self->task_base,0x10,0x1000,4);
+  forward_three_args_to_helper_10459d64(self->evflag,1,0x1f);
+  forward_three_args_to_helper_10459edc(self->sem_a,1,1);
+  forward_three_args_to_helper_10459edc(self->sem_b,1,1);
   return 1;
 }
 

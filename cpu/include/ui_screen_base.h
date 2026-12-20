@@ -104,4 +104,19 @@ uint32_t ui_post_input(UiScreenBase *self, uint32_t arg);
 uint32_t ui_request_dispatch(UiScreenBase *self, uint32_t arg, UiRequestMsg *msg);
 uint32_t ui_screen_stub_true_noarg(void);
 
+/* ── Unit 195: 13 additional UiScreenBase methods (0x104924d4..0x10492962) ── */
+void ui_screen_destroy_event_ctx(UiScreenBase *self);
+void ui_request_sync(UiScreenBase *self, int code);
+uint32_t ui_dispatch_request_handler(UiScreenBase *self);
+uint32_t ui_deactivate_request(UiScreenBase *self);
+uint32_t ui_invalidate_active_view(UiScreenBase *self);
+uint32_t ui_process_pointer_event(UiScreenBase *self);
+uint32_t ui_deactivate_screen(UiScreenBase *self);
+uint32_t ui_set_event_ctx_byte(UiScreenBase *self, uint8_t value);
+uint32_t ui_set_display(UiScreenBase *self, int on);
+uint32_t ui_poll_input_dispatch(UiScreenBase *self, int *input_ctx);
+uint32_t ui_screen_stub_ret(uint32_t param_1);
+void ui_wait_copy_status(UiScreenBase *self);
+void ui_init_event_flag_objects(void);
+
 #endif /* UI_SCREEN_BASE_H */

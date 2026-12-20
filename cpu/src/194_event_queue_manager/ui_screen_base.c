@@ -10,6 +10,7 @@
 #include "osd_surface_mgr.h"
 #include "ui_screen_base.h"
 #include "osd_triple_buffer.h"
+#include "ui_event_task.h"
 
 /* @k10d ui_screen_set_record @ 0x10491ec8
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
@@ -141,7 +142,7 @@ uint32_t ui_screen_request_sync_code8(UiScreenBase *self)
 
 {
   ui_screen_stub_ret(0);
-  ui_request_sync((int)(uintptr_t)self,8);
+  ui_request_sync(self, 8);
   return 1;
 }
 
@@ -161,7 +162,7 @@ uint32_t ui_screen_request_sync_pair_a(UiScreenBase *self, int arg)
   else {
     code = 0x20;
   }
-  ui_request_sync((int)(uintptr_t)self, code);
+  ui_request_sync(self, code);
   return 1;
 }
 
@@ -181,7 +182,7 @@ uint32_t ui_screen_request_sync_pair_b(UiScreenBase *self, int arg)
   else {
     code = 0x80;
   }
-  ui_request_sync((int)(uintptr_t)self, code);
+  ui_request_sync(self, code);
   return 1;
 }
 
@@ -206,7 +207,7 @@ uint32_t ui_screen_request_sync_code4(UiScreenBase *self)
 
 {
   ui_screen_stub_ret(0);
-  ui_request_sync((int)(uintptr_t)self,4);
+  ui_request_sync(self, 4);
   check_kernel_call_success_10459fea(0x8);
   return 1;
 }
@@ -230,7 +231,7 @@ void ui_screen_dispatch_state_update(UiScreenBase *self,uint32_t arg)
 {
   ui_screen_stub_ret(0);
   if (arg != 0) {
-    ui_screen_destroy_event_ctx((int)(uintptr_t)self);
+    ui_screen_destroy_event_ctx(self);
   }
   signal_or_wait_on_semaphore((uint32_t)(uintptr_t)self->event_ctx,arg);
   return;
@@ -503,7 +504,7 @@ uint32_t ui_screen_request_sync_set_active(UiScreenBase *self)
 
 {
   ui_screen_stub_ret(0);
-  ui_request_sync((int)self,2);
+  ui_request_sync(self, 2);
   self->active_byte = 1;
   return 1;
 }
@@ -526,8 +527,8 @@ uint32_t ui_screen_reset_active_sync(UiScreenBase *self)
 {
   ui_screen_stub_ret(0);
   self->active_byte = 0;
-  ui_screen_destroy_event_ctx((int)self);
-  ui_request_sync((int)self,0x10);
+  ui_screen_destroy_event_ctx(self);
+  ui_request_sync(self, 0x10);
   return 1;
 }
 
@@ -738,7 +739,7 @@ uint32_t ui_request_dispatch(UiScreenBase *self, uint32_t arg, UiRequestMsg *msg
                                      (int)((vtbl_entry *)(uintptr_t)(const void *)self->vtable)[2].adj);
                   if (ready != 0) {
                     payload_ptr = (int *)ui_screen_get_msg_ptr(msg);
-                    ui_poll_input_dispatch((int *)self, payload_ptr);
+                    ui_poll_input_dispatch(self, payload_ptr);
                   }
                   goto done_dispatch;
                 }
@@ -787,10 +788,10 @@ uint32_t ui_screen_stub_true_noarg(void)
  *   established by the available information.
  * @end */
 
-void ui_screen_destroy_event_ctx(int param_1)
+void ui_screen_destroy_event_ctx(UiScreenBase *self)
 
 {
-  destroy_twai_sem_object(*(uint32_t *)(param_1 + 0x18));
+  destroy_twai_sem_object(*(uint32_t *)&self->event_ctx);
   return;
 }
 
@@ -807,7 +808,7 @@ void ui_screen_destroy_event_ctx(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void ui_request_sync(int param_1,int param_2)
+void ui_request_sync(UiScreenBase *self, int code)
 
 {
   void *pv_alloc_;
@@ -820,16 +821,16 @@ void ui_request_sync(int param_1,int param_2)
   iVar2 = 1;
   iVar1 = 0;
   do {
-    if (*(int *)(DAT_105b4214/*ROM*/ + iVar1) == param_2) {
+    if (*(int *)(DAT_105b4214/*ROM*/ + iVar1) == code) {
       uVar3 = *(uint32_t *)(DAT_105b4218/*ROM*/ + iVar1);
     }
-    if (*(int *)(DAT_105b421c/*ROM*/ + iVar1) == param_2) {
+    if (*(int *)(DAT_105b421c/*ROM*/ + iVar1) == code) {
       uVar3 = *(uint32_t *)(DAT_105b4220/*ROM*/ + iVar1);
     }
-    if (*(int *)(DAT_105b4224/*ROM*/ + iVar1) == param_2) {
+    if (*(int *)(DAT_105b4224/*ROM*/ + iVar1) == code) {
       uVar3 = *(uint32_t *)(DAT_105b4228/*ROM*/ + iVar1);
     }
-    if (*(int *)(DAT_105b422c/*ROM*/ + iVar1) == param_2) {
+    if (*(int *)(DAT_105b422c/*ROM*/ + iVar1) == code) {
       uVar3 = *(uint32_t *)(DAT_105b4230/*ROM*/ + iVar1);
     }
     iVar2 = iVar2 + -1;
@@ -837,27 +838,24 @@ void ui_request_sync(int param_1,int param_2)
   } while (-1 < iVar2);
   pv_alloc_ = heap_alloc((void *)0xc);
   iVar1 = (uintptr_t)pv_alloc_;
-  if (iVar1 == 0) {
-    iVar1 = 0;
-  }
-  else {
+  if (iVar1 != 0) {
     osd_event_entry_alloc_record((uint32_t *)(iVar1));
+    ui_screen_set_flags((UiRequestMsg *)(uintptr_t)iVar1,uVar3);
+    ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)iVar1,(char *)self + 8);
   }
-  ui_screen_set_flags((UiRequestMsg *)(uintptr_t)iVar1,uVar3);
-  ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)iVar1,(char *)(param_1 + 8));
   call_kernel_with_short_id((uint32_t *)0x80048f28/*SDRAM*/);
-  set_flag_at_offset_0x21(*(uint32_t *)(param_1 + 0x18));
-  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(param_2));
-  if ((param_2 == 2) || (param_2 == 0x10)) {
+  set_flag_at_offset_0x21(*(uint32_t *)&self->event_ctx);
+  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
+  if ((code == 2) || (code == 0x10)) {
     uVar3 = 1;
   }
   else {
     uVar3 = 0;
   }
-  read_ui_state_field(*(uint32_t *)(param_1 + 0x18),iVar1,uVar3);
+  read_ui_state_field(*(uint32_t *)&self->event_ctx,iVar1,uVar3);
   uStack_c = 0;
-  eventflag_wai_flg((uint32_t *)0x80048f20/*SDRAM*/,param_2,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(param_2));
+  eventflag_wai_flg((uint32_t *)0x80048f20/*SDRAM*/,code,&uStack_c,_DAT_105a2af0/*ROM*/);
+  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
   check_kernel_call_success_10459d88((uint32_t *)0x80048f28/*SDRAM*/);
   return;
 }
@@ -878,7 +876,7 @@ void ui_request_sync(int param_1,int param_2)
  *   always returns 1.
  * @end */
 
-uint32_t ui_dispatch_request_handler(void *param_1)
+uint32_t ui_dispatch_request_handler(UiScreenBase *self)
 
 {
   int iVar1;
@@ -886,30 +884,30 @@ uint32_t ui_dispatch_request_handler(void *param_1)
   uint32_t uVar3;
   uint32_t uVar4;
   
-  iVar1 = *(int *)((int)param_1 + 0x10);
+  iVar1 = *(int *)&self->active_view;
   if (iVar1 == 0) {
     uVar2 = get_or_init_sram_block_1052b6fc();
-    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)(*(int *)((int)param_1 + 0x14) + 4)));
+    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)((char *)self->surface_mgr + 4)));
     transfer_sr_calibration_data((uint32_t *)(uVar2),(uint32_t)(uVar3),(uint32_t)(1));
     uVar2 = get_or_init_sram_block_1052b6fc();
-    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(**(uint32_t **)((int)param_1 + 0x14)));
+    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)self->surface_mgr));
     transfer_sr_calibration_data((uint32_t *)(uVar2),(uint32_t)(uVar3),(uint32_t)(0));
     uVar2 = get_or_init_sram_block_1052b6fc();
-    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)(*(int *)((int)param_1 + 0x14) + 4)));
-    uVar4 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(**(uint32_t **)((int)param_1 + 0x14)));
+    uVar3 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)((char *)self->surface_mgr + 4)));
+    uVar4 = osd_tb_select_buffer((OsdTripleBuffer *)(void *)(*(uint32_t *)self->surface_mgr));
     run_sr_state_machine((int *)(uVar2),(uint32_t)(uVar3),(uint32_t)(uVar4));
   }
   else {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[21].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[21].adj + iVar1,0);
     if (DAT_8001049c/*SDRAM*/ == '\0') {
-      osd_surface_mgr_invalidate_both((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)));
+      osd_surface_mgr_invalidate_both((OsdSurfaceMgr *)(void *)(*(uint32_t *)&self->surface_mgr));
       DAT_8001049c/*SDRAM*/ = '\x01';
     }
-    iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
-    (((vtbl_entry*)(iVar1))[7].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[7].adj);
-    iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
-    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
-    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)),(int)(1));
+    iVar1 = *(int *)(*(int *)&self->active_view + 0xc);
+    (((vtbl_entry*)(iVar1))[7].fn)(*(int *)&self->active_view + (int)((vtbl_entry*)(iVar1))[7].adj);
+    iVar1 = *(int *)(*(int *)&self->active_view + 0xc);
+    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)&self->active_view + (int)((vtbl_entry*)(iVar1))[10].adj);
+    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)&self->surface_mgr),(int)(1));
   }
   return 1;
 }
@@ -927,15 +925,15 @@ uint32_t ui_dispatch_request_handler(void *param_1)
  *   unconditionally. Likely part of a UI request lifecycle management.
  * @end */
 
-uint32_t ui_deactivate_request(void *param_1)
+uint32_t ui_deactivate_request(UiScreenBase *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)((int)param_1 + 0x10);
+  iVar1 = *(int *)&self->active_view;
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[7].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[7].adj + iVar1);
-    ui_invalidate_active_view(param_1);
+    ui_invalidate_active_view(self);
   }
   return 1;
 }
@@ -954,18 +952,18 @@ uint32_t ui_deactivate_request(void *param_1)
  *   0. Returns 1 unconditionally.
  * @end */
 
-uint32_t ui_invalidate_active_view(void *param_1)
+uint32_t ui_invalidate_active_view(UiScreenBase *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)((int)param_1 + 0x10);
+  iVar1 = *(int *)&self->active_view;
   if ((iVar1 != 0) &&
      (iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[9].fn)
                         (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[9].adj + iVar1), iVar1 != 0)) {
-    iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
-    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
-    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)((int)param_1 + 0x14)),0);
+    iVar1 = *(int *)(*(int *)&self->active_view + 0xc);
+    (((vtbl_entry*)(iVar1))[10].fn)(*(int *)&self->active_view + (int)((vtbl_entry*)(iVar1))[10].adj);
+    osd_surface_mgr_dispatch((OsdSurfaceMgr *)(void *)(*(uint32_t *)&self->surface_mgr),0);
   }
   return 1;
 }
@@ -984,14 +982,14 @@ uint32_t ui_invalidate_active_view(void *param_1)
  *   ui_request_dispatch, suggesting this handles a screen deactivation or close request.
  * @end */
 
-uint32_t ui_deactivate_screen(void *param_1)
+uint32_t ui_deactivate_screen(UiScreenBase *self)
 
 {
   int iVar1;
   
-  clear_byte_at_offset_0x21(*(uint32_t *)((int)param_1 + 0x18));
-  ui_wait_copy_status((int)param_1);
-  iVar1 = *(int *)((int)param_1 + 0x10);
+  clear_byte_at_offset_0x21(*(uint32_t *)&self->event_ctx);
+  ui_wait_copy_status(self);
+  iVar1 = *(int *)&self->active_view;
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[11].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[11].adj + iVar1);
   }
@@ -1010,7 +1008,7 @@ uint32_t ui_deactivate_screen(void *param_1)
  *   mechanical behavior is a simple get-and-process sequence.
  * @end */
 
-uint32_t ui_process_pointer_event(uint32_t param_x0)
+uint32_t ui_process_pointer_event(UiScreenBase *self)
 
 {
   uint32_t *puVar1;
@@ -1025,10 +1023,10 @@ uint32_t ui_process_pointer_event(uint32_t param_x0)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * @end */
 
-uint32_t ui_set_event_ctx_byte(void *param_1,uint8_t param_2)
+uint32_t ui_set_event_ctx_byte(UiScreenBase *self, uint8_t value)
 
 {
-  set_byte_at_offset_0x20_10492b6e(*(int *)((int)param_1 + 0x18),param_2);
+  set_byte_at_offset_0x20_10492b6e(*(int *)&self->event_ctx, value);
   return 1;
 }
 
@@ -1042,13 +1040,13 @@ uint32_t ui_set_event_ctx_byte(void *param_1,uint8_t param_2)
  *   (0x1052b6fc)
  * @end */
 
-uint32_t ui_set_display(void *param_1,int param_2)
+uint32_t ui_set_display(UiScreenBase *self, int on)
 
 {
   uint32_t *puVar1;
   
   puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
-  if (param_2 == 0) {
+  if (on == 0) {
     display_off_locked(puVar1);
   }
   else {
@@ -1072,16 +1070,17 @@ uint32_t ui_set_display(void *param_1,int param_2)
  *   ui_process_pointer_event. The function returns 1 upon completion.
  * @end */
 
-uint32_t ui_poll_input_dispatch(int *param_1,int *param_2)
+uint32_t ui_poll_input_dispatch(UiScreenBase *self, int *input_ctx)
 
 {
   int iVar1;
   int iVar2;
   int aiStack_1c [3];
   uint8_t local_10 [8];
+  char *event_mgr;
   
   aiStack_1c[0] = get_ui_root_object();
-  iVar2 = build_key_event_queue(aiStack_1c[0],param_2);
+  iVar2 = build_key_event_queue(aiStack_1c[0],input_ctx);
   if (iVar2 != 0) {
     while( true ) {
       pop_stack_frame_and_swap(local_10,aiStack_1c[0]);
@@ -1089,17 +1088,18 @@ uint32_t ui_poll_input_dispatch(int *param_1,int *param_2)
       aiStack_1c[1] = *(int *)local_10;
       iVar1 = aiStack_1c[1];
       if ((aiStack_1c[1] == 0xffff) ||
-         (iVar2 = (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1),
+         (iVar2 = (((vtbl_entry*)(*(int *)self))[2].fn)((int)((vtbl_entry*)(*(int *)self))[2].adj + (int)(uintptr_t)self),
          iVar2 == 0)) break;
-      iVar2 = param_1[4];
+      iVar2 = *(int *)&self->active_view;
       if (((iVar2 == 0) ||
           (iVar2 = (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[20].fn)
                              (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[20].adj + iVar2,iVar1), iVar2 == 0))
-         && ((iVar2 = *(int *)(param_1[3] + 8),
+         && ((event_mgr = (char *)self->event_mgr,
+             iVar2 = *(int *)(event_mgr + 8),
              (**(code **)(iVar2 + 0x2c))
-                       (param_1[3] + (int)*(short *)(iVar2 + 0x28),iVar1,aiStack_1c[2]),
+                       (event_mgr + (int)*(short *)(iVar2 + 0x28),iVar1,aiStack_1c[2]),
              iVar1 == 0x1e || (iVar1 == 0xe6)))) {
-        ui_process_pointer_event((uint32_t)(param_1));
+        ui_process_pointer_event(self);
       }
     }
   }
@@ -1132,7 +1132,7 @@ uint32_t ui_screen_stub_ret(uint32_t param_1)
  *   not identifiable from the provided callees.
  * @end */
 
-void ui_wait_copy_status(int param_1)
+void ui_wait_copy_status(UiScreenBase *self)
 
 {
   int iVar1;
@@ -1141,10 +1141,10 @@ void ui_wait_copy_status(int param_1)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
+  iVar1 = call_kernel_with_offset_arg(*(int *)&self->event_ctx + 4,&uStack_c);
   while (iVar1 != 0) {
     osd_event_entry_destroy((int *)(uStack_c),(uint)(3));
-    iVar1 = call_kernel_with_offset_arg(*(int *)(param_1 + 0x18) + 4,&uStack_c);
+    iVar1 = call_kernel_with_offset_arg(*(int *)&self->event_ctx + 4,&uStack_c);
   }
   do {
     iVar1 = get_ui_root_object();

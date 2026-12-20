@@ -8,6 +8,8 @@
 #include "structs.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "ui_screen_mgr.h"
+#include "ui_event_task.h"
 
 /* @k10d ui_screen_mgr_get_instance @ 0x104929a0
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -22,7 +24,7 @@ void * ui_screen_mgr_get_instance(void)
    * object at 0x80048f30 and link the list node at 0x800104c8. */
   if (_DAT_80048f34/*SDRAM*/ == 0) {
     _DAT_80048f34/*SDRAM*/ = 1;
-    ui_screen_mgr_new((cls_105b42fc *)0x80048f30/*SDRAM*/);
+    ui_screen_mgr_new((UiScreenMgr *)0x80048f30/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800104c8/*SDRAM*/);
   }
   return (void *)0x80048f30/*SDRAM*/;
@@ -42,7 +44,7 @@ void * ui_screen_mgr_get_instance(void)
  *   specific subsystem role is unclear due to unnamed callees.
  * @end */
 
-bool ui_screen_mgr_check_ready(void)
+bool ui_screen_mgr_check_ready(UiScreenMgr *self)
 
 {
   int *piVar1;
@@ -71,7 +73,7 @@ bool ui_screen_mgr_check_ready(void)
  *   method is not determinable from the provided pseudocode and unknown callee.
  * @end */
 
-void ui_screen_mgr_invalidate(void)
+void ui_screen_mgr_invalidate(UiScreenMgr *self)
 
 {
   int *piVar1;
@@ -86,7 +88,7 @@ void ui_screen_mgr_invalidate(void)
  * unit: 195_capture_event_handler (unit names are model-proposed)
  * @end */
 
-void ui_screen_mgr_dispatch(void)
+void ui_screen_mgr_dispatch(UiScreenMgr *self)
 
 {
   int *piVar1;
@@ -109,7 +111,7 @@ void ui_screen_mgr_dispatch(void)
  *   accesses are visible in the pseudocode.
  * @end */
 
-void ui_screen_mgr_diag_taskstack(void)
+void ui_screen_mgr_diag_taskstack(UiScreenMgr *self)
 
 {
   int iVar1;
@@ -129,15 +131,15 @@ void ui_screen_mgr_diag_taskstack(void)
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b42fc; returns param_1
  * @end */
 
-cls_1059e380 * ui_screen_mgr_new(cls_105b42fc *obj)
+UiScreenMgr * ui_screen_mgr_new(UiScreenMgr *obj)
 
 {
-  if ((obj != (cls_105b42fc *)0x0) ||
-     (obj = (cls_105b42fc *)heap_alloc((void *)4), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
+  if ((obj != (UiScreenMgr *)0x0) ||
+     (obj = (UiScreenMgr *)heap_alloc((void *)4), obj != (UiScreenMgr *)0x0)) {
     cls_1059e380_new((cls_1059e380 *)obj);
     ((cls_1059e380 *)obj)->field_0x0 = (uint32_t)&DAT_105b42fc/*ROM*/;
   }
-  return (cls_1059e380 *)obj;
+  return obj;
 }
 
 /* @k10d ui_screen_mgr_delete @ 0x10492aa8
@@ -150,14 +152,14 @@ cls_1059e380 * ui_screen_mgr_new(cls_105b42fc *obj)
  *   VERIFIED: stores vtable 0x105b42fc to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void ui_screen_mgr_delete(cls_105b42fc *param_1,uint param_2)
+void ui_screen_mgr_delete(UiScreenMgr *self, uint flags)
 
 {
-  if (param_1 != (cls_105b42fc *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105b42fc/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (UiScreenMgr *)0x0) {
+    *(uint32_t *)&self->vtable = (uint32_t)&DAT_105b42fc/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
