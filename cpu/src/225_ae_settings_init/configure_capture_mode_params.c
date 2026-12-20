@@ -62,7 +62,7 @@ configure_capture_mode_params(int param_1,uint32_t param_2,int param_3,uint32_t 
   iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(param_1 + 0x86c));
   pcVar5 = (cls_105aadf4 *)(param_1 + 0x350);
-  dcf_file_info_reset(pcVar5);
+  dcf_file_info_reset((DcfFileInfo *)pcVar5);
   *(int *)(param_1 + 0x470) = param_1 + 0x528;
   copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x474),(uint16_t *)(param_1 + 0x86c));
   *(uint32_t *)(param_1 + 0x35c) = *(uint32_t *)(param_1 + 0x34);

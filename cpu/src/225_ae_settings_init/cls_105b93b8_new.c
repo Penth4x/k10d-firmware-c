@@ -54,7 +54,7 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     cls_105b572c_new((cls_105b572c *)(param_1 + 0x1d));
     param_1[0x8b] = 0;
     fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x8c)));
-    dcf_file_info_new((cls_105aadf4 *)(param_1 + 0xd4));
+    dcf_file_info_new((DcfFileInfo *)(param_1 + 0xd4));
     param_1[0x120] = 0;
     param_1[0x121] = 0;
     param_1[0x122] = 0;

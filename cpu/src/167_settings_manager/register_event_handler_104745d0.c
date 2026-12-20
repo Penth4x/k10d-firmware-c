@@ -52,7 +52,7 @@ uint32_t register_event_handler_104745d0(int param_1,uint32_t *param_2)
     copy_string_to_offset_10477b94(frame_.auStack_48);
     format_integer_as_four_digits_10477702(frame_.auStack_48,(uint)uVar1);
     uVar5 = dcf_ext_registry_get_instance();
-    uVar7 = (uint32_t)(dcf_ext_registry_find_by_type(uVar5,uVar7));
+    uVar7 = (uint32_t)(dcf_ext_registry_find_by_type((DcfExtRegistry *)(uintptr_t)uVar5,uVar7));
     FUN_104778ee((int)(frame_.auStack_48), (int)(uVar7), (int)(3));
     frame_.uStack_c = 0;
     sd_file_info_new((SdFileInfo *)(uintptr_t)(&frame_.cStack_68));

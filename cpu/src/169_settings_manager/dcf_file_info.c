@@ -18,7 +18,7 @@
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int dcf_file_info_new(cls_105aadf4 *param_1)
+DcfFileInfo *dcf_file_info_new(DcfFileInfo *self)
 
 {
   uint8_t *puVar1;
@@ -27,22 +27,22 @@ int dcf_file_info_new(cls_105aadf4 *param_1)
   
   puVar1 = auStack_18;
   puVar2 = auStack_18;
-  if ((param_1 != (cls_105aadf4 *)0x0) ||
-     (param_1 = (cls_105aadf4 *)heap_alloc((void *)0x130), puVar2 = puVar1, param_1 != (cls_105aadf4 *)0x0))
+  if ((self != (DcfFileInfo *)0x0) ||
+     (self = (DcfFileInfo *)heap_alloc((void *)sizeof(DcfFileInfo)), puVar2 = puVar1, self != (DcfFileInfo *)0x0))
   {
-    dcf_file_info_base_new((cls_105aae34 *)param_1);
-    param_1->field_0x11c = 0x105aadf4/*ROM*/;
-    param_1->field_0x120 = 0;
+    dcf_file_info_base_new(&self->base);
+    self->base.vtable = 0x105aadf4/*ROM*/;
+    self->field_0x120 = 0;
     puVar2[3] = 0;
     puVar2[7] = 0;
     puVar2[0xb] = 0;
     puVar2[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(&param_1->field_0x124,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar2[3],puVar2[7],puVar2[0xb],
+    alloc_and_init_small_struct_1045c524(&self->timestamp[0],(uint)_DAT_105a5c18/*ROM*/,1,1,puVar2[3],puVar2[7],puVar2[0xb],
                  puVar2[0xf]);
-    param_1->field_0x12c = 0;
-    param_1->field_0x12e = 0;
+    self->field_0x12c = 0;
+    self->field_0x12e = 0;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d dcf_file_info_delete @ 0x1047dcd8
@@ -54,15 +54,15 @@ int dcf_file_info_new(cls_105aadf4 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105aadf4 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_file_info_delete(cls_105aadf4 *param_1,uint param_2)
+void dcf_file_info_delete(DcfFileInfo *self, uint flags)
 
 {
-  if (param_1 != (cls_105aadf4 *)0x0) {
-    param_1->field_0x11c = 0x105aadf4/*ROM*/;
-    free_heap_if_flag_set_1045c56c(&param_1->field_0x124,2);
-    dcf_file_info_base_delete(param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfFileInfo *)0x0) {
+    self->base.vtable = 0x105aadf4/*ROM*/;
+    free_heap_if_flag_set_1045c56c(&self->timestamp[0],2);
+    dcf_file_info_base_delete(&self->base,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -81,12 +81,12 @@ void dcf_file_info_delete(cls_105aadf4 *param_1,uint param_2)
  *   size is 0x130 bytes, so these are the last 8 bytes of the structure. No camera-specific
  *   subsystem behavior is evident from the code alone.
  * @end */
-void dcf_file_info_reset(cls_105aadf4 *param_1)
+void dcf_file_info_reset(DcfFileInfo *self)
 
 {
-  dcf_file_info_base_reset((uint32_t *)(param_1));
-  param_1->field_0x120 = 0;
-  param_1->field_0x12c = 0;
-  param_1->field_0x12e = 0;
+  dcf_file_info_base_reset(&self->base);
+  self->field_0x120 = 0;
+  self->field_0x12c = 0;
+  self->field_0x12e = 0;
   return;
 }

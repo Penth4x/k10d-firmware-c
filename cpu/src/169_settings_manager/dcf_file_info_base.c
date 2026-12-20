@@ -15,21 +15,21 @@
  * summary:
  *   VERIFIED: heap_alloc(0x120) when NULL; stores vtable 0x105aae34; returns param_1
  * @end */
-void dcf_file_info_base_new(cls_105aae34 *param_1)
+void dcf_file_info_base_new(DcfFileInfoBase *self)
 
 {
-  if ((param_1 != (cls_105aae34 *)0x0) ||
-     (param_1 = (cls_105aae34 *)heap_alloc((void *)0x120), param_1 != (cls_105aae34 *)0x0)) {
-    param_1->field_0x11c = 0x105aae34/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0xffffffff;
-    param_1->field_0x8 = 0;
-    param_1->field_0xa = 0;
-    param_1->field_0xc = 0xffffffff;
-    param_1->field_0x10 = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x18 = 0;
-    param_1->field_0x19 = 0;
+  if ((self != (DcfFileInfoBase *)0x0) ||
+     (self = (DcfFileInfoBase *)heap_alloc((void *)sizeof(DcfFileInfoBase)), self != (DcfFileInfoBase *)0x0)) {
+    self->vtable = 0x105aae34/*ROM*/;
+    self->field_0x0 = 0;
+    self->field_0x4 = 0xffffffff;
+    self->field_0x8 = 0;
+    self->field_0xa = 0;
+    self->field_0xc = 0xffffffff;
+    self->field_0x10 = 0;
+    self->field_0x14 = 0;
+    self->field_0x18 = 0;
+    self->field_0x19 = 0;
   }
   return;
 }
@@ -46,12 +46,12 @@ void dcf_file_info_base_new(cls_105aae34 *param_1)
  *   object memory. This is virtual slot 1 of cls_105aae34, consistent with a C++ deleting
  *   destructor pattern.
  * @end */
-void dcf_file_info_base_delete(void *param_1,uint param_2)
+void dcf_file_info_base_delete(DcfFileInfoBase *self, uint flags)
 
 {
-  if ((param_1 != 0) &&
-     (*(uint32_t *)((int)param_1 + 0x11c) = 0x105aae34/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (DcfFileInfoBase *)0x0) &&
+     (self->vtable = 0x105aae34/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -63,17 +63,17 @@ void dcf_file_info_base_delete(void *param_1,uint param_2)
  *   Reached from the candidate only through 2 vtable slots; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void dcf_file_info_base_reset(uint32_t *param_1)
+void dcf_file_info_base_reset(DcfFileInfoBase *self)
 
 {
-  *param_1 = 0;
-  param_1[1] = 0xffffffff;
-  param_1[3] = 0xffffffff;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  *(uint8_t *)(param_1 + 6) = 0;
-  *(uint8_t *)((int)param_1 + 0x19) = 0;
-  *(uint16_t *)(param_1 + 2) = 0;
-  *(uint16_t *)((int)param_1 + 10) = 0;
+  self->field_0x0 = 0;
+  self->field_0x4 = 0xffffffff;
+  self->field_0xc = 0xffffffff;
+  self->field_0x10 = 0;
+  self->field_0x14 = 0;
+  self->field_0x18 = 0;
+  self->field_0x19 = 0;
+  self->field_0x8 = 0;
+  self->field_0xa = 0;
   return;
 }

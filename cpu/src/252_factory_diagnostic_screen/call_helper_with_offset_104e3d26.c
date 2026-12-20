@@ -23,6 +23,6 @@ uint32_t call_helper_with_offset_104e3d26(void *param_1,int param_2)
   uint32_t uVar2;
   
   pvVar1 = (void *)dcf_ext_registry_get_instance();
-  uVar2 = dcf_ext_registry_find_by_ext(pvVar1,(char *)(param_2 + 9));
+  uVar2 = dcf_ext_registry_find_by_ext((DcfExtRegistry *)pvVar1,(char *)(param_2 + 9));
   return uVar2;
 }

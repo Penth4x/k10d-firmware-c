@@ -25,7 +25,7 @@ bool allocate_and_init_buffer_10476180(uint32_t param_1,int param_2,int param_3)
     param_3 = 0;
   }
   uVar1 = dcf_ext_registry_get_instance();
-  pvVar2 = (void *)dcf_ext_registry_find_by_type(uVar1,param_3);
+  pvVar2 = (void *)dcf_ext_registry_find_by_type((DcfExtRegistry *)(uintptr_t)uVar1,param_3);
   if (pvVar2 != 0) {
     *(uint8_t *)(param_2 + 8) = 0x2e;
     copy_null_terminated_string((char *)(param_2 + 9),pvVar2);

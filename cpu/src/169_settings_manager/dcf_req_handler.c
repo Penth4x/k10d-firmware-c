@@ -15,15 +15,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105aacd8; returns param_1
  * @end */
-uint32_t * dcf_req_handler_new(uint32_t *param_1)
+DcfReqHandler *dcf_req_handler_new(DcfReqHandler *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    *param_1 = 0x105aacd8/*ROM*/;
+  if ((self != (DcfReqHandler *)0x0) ||
+     (self = (DcfReqHandler *)heap_alloc((void *)sizeof(DcfReqHandler)), self != (DcfReqHandler *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    self->vtable = 0x105aacd8/*ROM*/;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d dcf_req_handler_delete @ 0x1047d6e0
@@ -35,14 +35,14 @@ uint32_t * dcf_req_handler_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105aacd8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_req_handler_delete(cls_105aacd8 *param_1, uint param_2)
+void dcf_req_handler_delete(DcfReqHandler *self, uint flags)
 
 {
-  if (param_1 != (cls_105aacd8 *)0x0) {
-    param_1->field_0x0 = 0x105aacd8/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfReqHandler *)0x0) {
+    self->vtable = 0x105aacd8/*ROM*/;
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -81,10 +81,10 @@ uint32_t dcf_req_handler_start(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t dcf_req_handler_stop(uint32_t param_1)
+DcfReqHandler *dcf_req_handler_stop(DcfReqHandler *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d dcf_req_handler_cmd_0x10000 @ 0x1047d720
@@ -97,10 +97,10 @@ uint32_t dcf_req_handler_stop(uint32_t param_1)
  *   dcf_req_handler_reply_unsupported, appending the constant 0x10000 as a third argument.
  *   No other operations or side effects are visible in the pseudocode.
  * @end */
-void dcf_req_handler_cmd_0x10000(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10000(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10000);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10000);
   return;
 }
 
@@ -114,10 +114,10 @@ void dcf_req_handler_cmd_0x10000(uint32_t param_1,int *param_2)
  *   dcf_req_handler_reply_unsupported, appending the constant 0x10001 as a third parameter.
  *   No other operations or side effects are visible in the pseudocode.
  * @end */
-void dcf_req_handler_cmd_0x10001(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10001(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10001);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10001);
   return;
 }
 
@@ -132,10 +132,10 @@ void dcf_req_handler_cmd_0x10001(uint32_t param_1,int *param_2)
  *   No local state is modified and no other side effects are visible. The role of the
  *   callee is unknown, so the camera subsystem cannot be determined.
  * @end */
-void dcf_req_handler_cmd_0x10002(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10002(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10002);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10002);
   return;
 }
 
@@ -150,10 +150,10 @@ void dcf_req_handler_cmd_0x10002(uint32_t param_1,int *param_2)
  *   dcf_req_handler_reply_unsupported, appending the constant 0x10003 as the third argument.
  *   No other operations or side effects are visible in the pseudocode.
  * @end */
-void dcf_req_handler_cmd_0x10003(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10003(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10003);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10003);
   return;
 }
 
@@ -168,10 +168,10 @@ void dcf_req_handler_cmd_0x10003(uint32_t param_1,int *param_2)
  *   dcf_req_handler_reply_unsupported, appending the constant 0x10004 as the third argument.
  *   No other operations or side effects are visible in the pseudocode.
  * @end */
-void dcf_req_handler_cmd_0x10004(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10004(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10004);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10004);
   return;
 }
 
@@ -188,10 +188,10 @@ void dcf_req_handler_cmd_0x10004(uint32_t param_1,int *param_2)
  *   of dcf_req_handler_reply_unsupported and the meaning of 0x10005 are not determinable
  *   from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10005(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10005(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10005);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10005);
   return;
 }
 
@@ -206,10 +206,10 @@ void dcf_req_handler_cmd_0x10005(uint32_t param_1,int *param_2)
  *   argument. It performs no other operations or side effects. The specific role of the
  *   helper and the meaning of the constant are not determinable from this code alone.
  * @end */
-void dcf_req_handler_cmd_0x10006(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10006(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10006);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10006);
   return;
 }
 
@@ -226,10 +226,10 @@ void dcf_req_handler_cmd_0x10006(uint32_t param_1,int *param_2)
  *   The role of the callee and the meaning of the 0x10007 flag are not determinable from
  *   the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10007(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10007(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10007);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10007);
   return;
 }
 
@@ -246,10 +246,10 @@ void dcf_req_handler_cmd_0x10007(uint32_t param_1,int *param_2)
  *   The role of dcf_req_handler_reply_unsupported and the meaning of 0x10009 are not
  *   determinable from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10009(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10009(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10009);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10009);
   return;
 }
 
@@ -265,10 +265,10 @@ void dcf_req_handler_cmd_0x10009(uint32_t param_1,int *param_2)
  *   itself. The role of the underlying helper is not described, so the camera subsystem
  *   cannot be determined from this code alone.
  * @end */
-void dcf_req_handler_cmd_0x10008_a(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10008_a(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10008);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10008);
   return;
 }
 
@@ -283,10 +283,10 @@ void dcf_req_handler_cmd_0x10008_a(uint32_t param_1,int *param_2)
  *   dcf_req_handler_reply_unsupported, appending the constant 0x10008 as a third argument.
  *   No other operations or side effects are visible in the pseudocode.
  * @end */
-void dcf_req_handler_cmd_0x10008_b(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10008_b(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10008);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10008);
   return;
 }
 
@@ -303,10 +303,10 @@ void dcf_req_handler_cmd_0x10008_b(uint32_t param_1,int *param_2)
  *   role of dcf_req_handler_reply_unsupported and the meaning of 0x10032 are not
  *   determinable from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10032(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10032(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10032);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10032);
   return;
 }
 
@@ -323,10 +323,10 @@ void dcf_req_handler_cmd_0x10032(uint32_t param_1,int *param_2)
  *   function itself. The role of the callee and the meaning of the constant are not
  *   determinable from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10033(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10033(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10033);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10033);
   return;
 }
 
@@ -343,10 +343,10 @@ void dcf_req_handler_cmd_0x10033(uint32_t param_1,int *param_2)
  *   role of dcf_req_handler_reply_unsupported is unknown, so the camera subsystem cannot be
  *   determined.
  * @end */
-void dcf_req_handler_cmd_0x10034(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10034(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10034);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10034);
   return;
 }
 
@@ -363,10 +363,10 @@ void dcf_req_handler_cmd_0x10034(uint32_t param_1,int *param_2)
  *   itself. The role of dcf_req_handler_reply_unsupported and the meaning of 0x10036 are not
  *   determinable from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10036(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10036(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10036);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10036);
   return;
 }
 
@@ -383,10 +383,10 @@ void dcf_req_handler_cmd_0x10036(uint32_t param_1,int *param_2)
  *   function. The role of dcf_req_handler_reply_unsupported and the meaning of 0x10035 are
  *   not determinable from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x10035(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x10035(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x10035);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x10035);
   return;
 }
 
@@ -402,10 +402,10 @@ void dcf_req_handler_cmd_0x10035(uint32_t param_1,int *param_2)
  *   other operations, side effects, or state changes are visible in this function itself.
  *   The role of the callee is unknown, so the camera subsystem cannot be inferred.
  * @end */
-void dcf_req_handler_cmd_0x1000a(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x1000a(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x1000a);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x1000a);
   return;
 }
 
@@ -422,10 +422,10 @@ void dcf_req_handler_cmd_0x1000a(uint32_t param_1,int *param_2)
  *   The role of dcf_req_handler_reply_unsupported is unknown, so the camera subsystem cannot
  *   be determined from this code alone.
  * @end */
-void dcf_req_handler_cmd_0x1000b(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x1000b(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x1000b);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x1000b);
   return;
 }
 
@@ -442,10 +442,10 @@ void dcf_req_handler_cmd_0x1000b(uint32_t param_1,int *param_2)
  *   role of dcf_req_handler_reply_unsupported is unknown, so the camera subsystem cannot be
  *   determined.
  * @end */
-void dcf_req_handler_cmd_0x1000c(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x1000c(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x1000c);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x1000c);
   return;
 }
 
@@ -461,10 +461,10 @@ void dcf_req_handler_cmd_0x1000c(uint32_t param_1,int *param_2)
  *   returns void. The role of the callee and the meaning of the constant are not
  *   determinable from the provided information.
  * @end */
-void dcf_req_handler_cmd_0x1000d(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x1000d(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x1000d);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x1000d);
   return;
 }
 
@@ -481,10 +481,10 @@ void dcf_req_handler_cmd_0x1000d(uint32_t param_1,int *param_2)
  *   role of dcf_req_handler_reply_unsupported is unknown, so the camera subsystem cannot be
  *   determined from this code alone.
  * @end */
-void dcf_req_handler_cmd_0x1000e(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x1000e(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x1000e);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x1000e);
   return;
 }
 
@@ -498,10 +498,10 @@ void dcf_req_handler_cmd_0x1000e(uint32_t param_1,int *param_2)
  *   dcf_req_handler_reply_unsupported, appending the constant 0x1000f as the third
  *   parameter. No other operations or side effects are visible in the pseudocode.
  * @end */
-void dcf_req_handler_cmd_0x1000f(uint32_t param_1,int *param_2)
+void dcf_req_handler_cmd_0x1000f(DcfReqHandler *self, int *resp_sink)
 
 {
-  dcf_req_handler_reply_unsupported(param_1,param_2,0x1000f);
+  dcf_req_handler_reply_unsupported(self, resp_sink, 0x1000f);
   return;
 }
 
@@ -509,15 +509,16 @@ void dcf_req_handler_cmd_0x1000f(uint32_t param_1,int *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 169_settings_manager (unit names are model-proposed)
  * @end */
-void dcf_req_handler_reply_unsupported(uint32_t param_1,int *param_2,uint32_t param_3)
+void dcf_req_handler_reply_unsupported(DcfReqHandler *self, int *resp_sink, uint32_t cmd_id)
 
 {
   uint32_t auStack_1c[2];
-  
+  (void)self;
+
   alloc_and_zero_20_bytes(&auStack_1c[0]);
   auStack_1c[0] = 1;
   auStack_1c[1] = 0x14;
-  (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,param_3,&auStack_1c[0])
+  (((vtbl_entry*)(*resp_sink))[2].fn)((int)((vtbl_entry*)(*resp_sink))[2].adj + (int)resp_sink,cmd_id,&auStack_1c[0])
   ;
   free_heap_if_flagged_10482f3c(&auStack_1c[0],2);
   return;

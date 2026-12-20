@@ -47,7 +47,7 @@ uint32_t allocate_and_link_event_object(int param_1,void *param_2)
       *(uint8_t *)(iVar1 + 0xc) = 1;
     }
     pvVar2 = (void *)dcf_ext_registry_get_instance();
-    uVar3 = dcf_ext_registry_find_by_ext(pvVar2,(char *)((int)param_2 + 9));
+    uVar3 = dcf_ext_registry_find_by_ext((DcfExtRegistry *)pvVar2,(char *)((int)param_2 + 9));
     iVar1 = toggle_bit_in_two_word_flags((void *)(iVar1),(int)(uVar3));
     if (iVar1 == 0) {
       update_short_max_value(param_1,uStack_a);

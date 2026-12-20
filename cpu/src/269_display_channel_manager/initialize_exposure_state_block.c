@@ -26,7 +26,7 @@ bool initialize_exposure_state_block(int param_1,int param_2,int param_3)
   int iVar2;
   
   if (param_3 == 0) {
-    dcf_file_info_reset((cls_105aadf4 *)(param_1 + 0x94));
+    dcf_file_info_reset((DcfFileInfo *)(param_1 + 0x94));
   }
   *(int *)(param_1 + 0x1b4) = *(int *)(param_2 + 0xe4) + 0x164;
   copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x1b8),(uint16_t *)(*(int *)(param_2 + 0xe4) + 0x4a8));

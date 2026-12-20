@@ -54,7 +54,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       copy_string_to_offset_10477b94(*(void **)(param_1 + 0x14));
       uVar5 = *(uint32_t *)(param_1 + 0x14);
       uVar4 = dcf_ext_registry_get_instance();
-      uVar4 = (uint32_t)(dcf_ext_registry_find_by_type(uVar4,param_3));
+      uVar4 = (uint32_t)(dcf_ext_registry_find_by_type((DcfExtRegistry *)(uintptr_t)uVar4,param_3));
       FUN_104778ee((int)(uVar5), (int)(uVar4), (int)(3));
       _cfg_40.auStack_40[0] = 0;
       _cfg_40.auStack_40[1] = 0;

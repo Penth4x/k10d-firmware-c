@@ -59,7 +59,7 @@ void cls_105b93b8_delete(cls_105b93b8 *param_1, uint param_2)
     cls_105d67cc_delete((cls_105d67cc *)((char *)param_1 + 0x4ac), 2);
     fat_dirent_pos_delete((FatDirentPos *)(uintptr_t)(((char *)param_1 + 0x4a8)), 2);
     fat_geom_req_delete((FatGeomReq *)(uintptr_t)(((char *)param_1 + 0x48c)), 2);
-    dcf_file_info_delete((cls_105aadf4 *)((char *)param_1 + 0x350), 2);
+    dcf_file_info_delete((DcfFileInfo *)((char *)param_1 + 0x350), 2);
     fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)((char *)param_1 + 0x230)), 2);
     cls_105b572c_delete((cls_105b572c *)((char *)param_1 + 0x74), 2);
     fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x6c)), 2);

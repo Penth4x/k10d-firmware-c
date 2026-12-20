@@ -41,7 +41,7 @@ uint32_t dcf_ext_registry_get_instance(void)
 {
   if (iRam80048830 == 0) {
     iRam80048830 = 1;
-    dcf_ext_registry_new((void *)0x80048814/*SDRAM*/);
+    dcf_ext_registry_new((DcfExtRegistry *)0x80048814/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010000/*SDRAM*/);
   }
   return 0x80048814/*SDRAM*/;
@@ -91,17 +91,17 @@ uint32_t dcf_ext_registry_start(void)
  *   sentinel. This is a standard virtual method (slot 4) that performs a per-element
  *   operation over an internal list.
  * @end */
-void dcf_ext_registry_stop(int param_1)
+void dcf_ext_registry_stop(DcfExtRegistry *self)
 
 {
-  int *piVar1;
+  void **it;
   
-  piVar1 = *(int **)(param_1 + 4);
-  if (piVar1 != *(int **)(param_1 + 8)) {
+  it = self->entries.begin;
+  if (it != self->entries.end) {
     do {
-      heap_free_2((void *)(uintptr_t)(*piVar1));
-      piVar1 = (int *)ptr_vec_erase((PtrVec *)(param_1 + 4),(void **)piVar1);
-    } while (piVar1 != *(int **)(param_1 + 8));
+      heap_free_2(*it);
+      it = ptr_vec_erase(&self->entries, it);
+    } while (it != self->entries.end);
   }
   return;
 }
@@ -110,19 +110,19 @@ void dcf_ext_registry_stop(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 169_settings_manager (unit names are model-proposed)
  * @end */
-int * dcf_ext_registry_find_by_type(int param_1,int param_2)
+int *dcf_ext_registry_find_by_type(DcfExtRegistry *self, int type_id)
 
 {
-  int *piVar1;
+  void **it;
   
-  piVar1 = *(int **)(param_1 + 4);
-  if (piVar1 != *(int **)(param_1 + 8)) {
+  it = self->entries.begin;
+  if (it != self->entries.end) {
     do {
-      if (param_2 == *(int *)*piVar1) {
-        return (int *)*piVar1 + 1;
+      if (type_id == *(int *)*it) {
+        return (int *)*it + 1;
       }
-      piVar1 = piVar1 + 1;
-    } while (piVar1 != *(int **)(param_1 + 8));
+      it = it + 1;
+    } while (it != self->entries.end);
   }
   return (int *)0x0;
 }
@@ -139,23 +139,23 @@ int * dcf_ext_registry_find_by_type(int param_1,int param_2)
  *   the second word of each node. If the callee returns 0, the first word of the node is
  *   returned; otherwise it continues. Returns 0xffffffff if no match is found.
  * @end */
-uint32_t dcf_ext_registry_find_by_ext(void *param_1,void *param_2)
+uint32_t dcf_ext_registry_find_by_ext(DcfExtRegistry *self, void *ext)
 
 {
   int iVar1;
-  int *piVar2;
-  uint32_t *puVar3;
+  void **it;
+  uint32_t *entry;
   
-  piVar2 = *(int **)((int)param_1 + 4);
-  if (piVar2 != *(int **)((int)param_1 + 8)) {
+  it = self->entries.begin;
+  if (it != self->entries.end) {
     do {
-      puVar3 = (uint32_t *)*piVar2;
-      iVar1 = dcf_ext_strcasecmp(param_2,(char *)(puVar3 + 1));
+      entry = (uint32_t *)*it;
+      iVar1 = dcf_ext_strcasecmp(ext, (byte *)(entry + 1));
       if (iVar1 == 0) {
-        return *puVar3;
+        return *entry;
       }
-      piVar2 = piVar2 + 1;
-    } while (piVar2 != *(int **)((int)param_1 + 8));
+      it = it + 1;
+    } while (it != self->entries.end);
   }
   return 0xffffffff;
 }
@@ -174,7 +174,7 @@ uint32_t dcf_ext_registry_find_by_ext(void *param_1,void *param_2)
  *   and passes the pointer to ptr_vec_push_back along with a pointer derived
  *   from param_1. The return value of ptr_vec_push_back is returned.
  * @end */
-uint32_t dcf_ext_registry_register(void *param_1,int param_2,char *param_3)
+uint32_t dcf_ext_registry_register(DcfExtRegistry *self, int type_id, char *ext)
 
 {
   int iVar1;
@@ -182,15 +182,15 @@ uint32_t dcf_ext_registry_register(void *param_1,int param_2,char *param_3)
   uint32_t uVar3;
   int *piStack_c;
   
-  iVar1 = count_string_bytes(param_3);
+  iVar1 = count_string_bytes(ext);
   uVar3 = 0;
-  if ((((iVar1 == 3) && (param_2 != -1)) && (iVar1 = dcf_ext_registry_find_by_ext(param_1,param_3), iVar1 == -1)) &&
-     (iVar1 = (int)dcf_ext_registry_find_by_type((int)(param_1),(int)(param_2)), iVar1 == 0)) {
-    piVar2 = (int *)heap_alloc((void *)8);
-    *piVar2 = param_2;
-    copy_null_terminated_string(piVar2 + 1,param_3);
+  if ((((iVar1 == 3) && (type_id != -1)) && (iVar1 = dcf_ext_registry_find_by_ext(self, ext), iVar1 == -1)) &&
+     (iVar1 = (int)dcf_ext_registry_find_by_type(self, type_id), iVar1 == 0)) {
+    piVar2 = (int *)heap_alloc((void *)sizeof(DcfExtEntry));
+    *piVar2 = type_id;
+    copy_null_terminated_string(piVar2 + 1, ext);
     piStack_c = piVar2;
-    uVar3 = ptr_vec_push_back((PtrVec *)((int)param_1 + 4),&piStack_c);
+    uVar3 = ptr_vec_push_back(&self->entries, &piStack_c);
   }
   return uVar3;
 }
@@ -204,16 +204,16 @@ uint32_t dcf_ext_registry_register(void *param_1,int param_2,char *param_3)
  * summary:
  *   VERIFIED: heap_alloc(0x1c) when NULL; stores vtable 0x105aae0c; returns param_1
  * @end */
-uint32_t * dcf_ext_registry_new(uint32_t *param_1)
+DcfExtRegistry *dcf_ext_registry_new(DcfExtRegistry *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    *param_1 = 0x105aae0c/*ROM*/;
-    ptr_vec_new((PtrVec *)(param_1 + 1), NULL);
+  if ((self != (DcfExtRegistry *)0x0) ||
+     (self = (DcfExtRegistry *)heap_alloc((void *)sizeof(DcfExtRegistry)), self != (DcfExtRegistry *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    self->vtable = 0x105aae0c/*ROM*/;
+    ptr_vec_new(&self->entries, NULL);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d dcf_ext_registry_delete @ 0x1047df0a
@@ -225,15 +225,15 @@ uint32_t * dcf_ext_registry_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105aae0c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void dcf_ext_registry_delete(cls_105aae0c *param_1, uint param_2)
+void dcf_ext_registry_delete(DcfExtRegistry *self, uint flags)
 
 {
-  if (param_1 != (cls_105aae0c *)0x0) {
-    param_1->field_0x0 = 0x105aae0c/*ROM*/;
-    ptr_vec_delete((PtrVec *)((char *)param_1 + 0x4), 2);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (DcfExtRegistry *)0x0) {
+    self->vtable = 0x105aae0c/*ROM*/;
+    ptr_vec_delete(&self->entries, 2);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

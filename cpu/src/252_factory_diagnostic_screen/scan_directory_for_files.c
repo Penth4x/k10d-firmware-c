@@ -76,7 +76,7 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
             cVar1 = ((uint8_t *)&_cfg_48.cStack_30 + 1)[iVar4];
             iVar4 = iVar4 + 1;
           }
-          iVar4 = dcf_ext_registry_find_by_ext(pvVar2,((uint8_t *)&_cfg_48.cStack_30 + 1) + iVar4);
+          iVar4 = dcf_ext_registry_find_by_ext((DcfExtRegistry *)pvVar2,((uint8_t *)&_cfg_48.cStack_30 + 1) + iVar4);
           if (iVar4 == 0) {
             uVar3 = allocate_queue_slot((int)param_1);
             if (uVar3 == 0xffffffff) {

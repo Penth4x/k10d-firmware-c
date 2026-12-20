@@ -20,7 +20,7 @@ uint32_t * cls_105aaa50_new(cls_105aaa50 *_self_p1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)100), param_1 != (uint32_t *)0x0)) {
     cls_1059e4b0_new((cls_1059e4b0 *)param_1);
-    dcf_req_handler_new(param_1 + 1);
+    dcf_req_handler_new((DcfReqHandler *)(param_1 + 1));
     cls_105a2b50_new((cls_105a2b50 *)(param_1 + 2));
     *param_1 = 0x105aaa50/*ROM*/;
     param_1[1] = 0x105aaac0/*ROM*/;

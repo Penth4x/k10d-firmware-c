@@ -48,7 +48,7 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
     copy_string_to_offset_10477b94(_cfg_7c.auStack_44);
     format_integer_as_four_digits_10477702(_cfg_7c.auStack_44,(uint)(ushort)param_2[1]);
     uVar3 = dcf_ext_registry_get_instance();
-    uVar3 = (uint32_t)(dcf_ext_registry_find_by_type(uVar3,param_3));
+    uVar3 = (uint32_t)(dcf_ext_registry_find_by_type((DcfExtRegistry *)(uintptr_t)uVar3,param_3));
     FUN_104778ee((int)(_cfg_7c.auStack_44), (int)(uVar3), (int)(3));
     _cfg_7c.auStack_7c[0] = 0;
     _cfg_7c.auStack_7c[1] = 0;
