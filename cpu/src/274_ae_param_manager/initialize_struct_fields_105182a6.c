@@ -31,6 +31,6 @@ void initialize_struct_fields_105182a6(cls_105d65d0 *param_1)
   exif_ifd_table_destroy_entries((ExifIfdTable *)(uintptr_t)(param_1->field_0xf0));
   call_with_field_at_offset_0x70((cls_105d6608 *)&param_1->field_0x140);
   exif_ifd_tag_filler_base_noop((uint32_t)(&param_1->field_0x1b4));
-  exif_mn_tag_filler_release_tables((cls_105b6554 *)&((uint32_t *)&(param_1->field_0x1b4))[12]);
+  exif_mn_tag_filler_release_tables((ExifMakerNoteTagFiller *)&((uint32_t *)&(param_1->field_0x1b4))[12]);
   return;
 }
