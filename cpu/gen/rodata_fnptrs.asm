@@ -9120,35 +9120,35 @@
 	.SECTION	FP_105aa9d8, CONST, LOCATE=0x105aa9d8
 	.DATA.L	_dispatch_command_by_type_1047abb6
 	.SECTION	FP_105aaa84, CONST, LOCATE=0x105aaa84
-	.DATA.L	_empty_stub_1047cc1e
+	.DATA.L	_dcf_host_handler_stop
 	.SECTION	FP_105aaa8c, CONST, LOCATE=0x105aaa8c
-	.DATA.L	_allocate_and_init_struct_1047cca4
+	.DATA.L	_dcf_host_handler_cmd_open
 	.SECTION	FP_105aaa94, CONST, LOCATE=0x105aaa94
-	.DATA.L	_allocate_and_init_struct_with_params_1047cce0
+	.DATA.L	_dcf_host_handler_cmd_close
 	.SECTION	FP_105aaa9c, CONST, LOCATE=0x105aaa9c
-	.DATA.L	_init_struct_and_notify_1047cd1c
+	.DATA.L	_dcf_host_handler_cmd_get_drive
 	.SECTION	FP_105aaaa4, CONST, LOCATE=0x105aaaa4
-	.DATA.L	_allocate_and_init_struct_with_params_1047cd58
+	.DATA.L	_dcf_host_handler_cmd_get_vol
 	.SECTION	FP_105aaaac, CONST, LOCATE=0x105aaaac
-	.DATA.L	_call_helper_with_field_0x28
+	.DATA.L	_dcf_host_handler_lock
 	.SECTION	FP_105aaab4, CONST, LOCATE=0x105aaab4
-	.DATA.L	_call_subobject_method_1047cda6
+	.DATA.L	_dcf_host_handler_unlock
 	.SECTION	FP_105aaabc, CONST, LOCATE=0x105aaabc
-	.DATA.L	_dispatch_mode_change_event_1047cdb8
+	.DATA.L	_dcf_host_handler_on_msg
 	.SECTION	FP_105aaacc, CONST, LOCATE=0x105aaacc
-	.DATA.L	_cls_105aaa50_delete
+	.DATA.L	_dcf_host_handler_delete
 	.SECTION	FP_105aaad4, CONST, LOCATE=0x105aaad4
-	.DATA.L	_store_value_and_check_allocation
+	.DATA.L	_dcf_host_handler_init
 	.SECTION	FP_105aaadc, CONST, LOCATE=0x105aaadc
-	.DATA.L	_reset_object_state_fields_1047cbe2
+	.DATA.L	_dcf_host_handler_start
 	.SECTION	FP_105aaae4, CONST, LOCATE=0x105aaae4
-	.DATA.L	_empty_stub_1047cc1e
+	.DATA.L	_dcf_host_handler_stop
 	.SECTION	FP_105aaaec, CONST, LOCATE=0x105aaaec
-	.DATA.L	_allocate_and_init_struct_1047cca4
+	.DATA.L	_dcf_host_handler_cmd_open
 	.SECTION	FP_105aaaf4, CONST, LOCATE=0x105aaaf4
 	.DATA.L	_dcf_req_handler_cmd_0x10001
 	.SECTION	FP_105aaafc, CONST, LOCATE=0x105aaafc
-	.DATA.L	_allocate_and_init_struct_with_params_1047cce0
+	.DATA.L	_dcf_host_handler_cmd_close
 	.SECTION	FP_105aab04, CONST, LOCATE=0x105aab04
 	.DATA.L	_dcf_req_handler_cmd_0x10003
 	.SECTION	FP_105aab0c, CONST, LOCATE=0x105aab0c
@@ -9166,13 +9166,13 @@
 	.SECTION	FP_105aab3c, CONST, LOCATE=0x105aab3c
 	.DATA.L	_dcf_req_handler_cmd_0x10008_b
 	.SECTION	FP_105aab44, CONST, LOCATE=0x105aab44
-	.DATA.L	_call_helper_with_field_0x28
+	.DATA.L	_dcf_host_handler_lock
 	.SECTION	FP_105aab4c, CONST, LOCATE=0x105aab4c
-	.DATA.L	_call_subobject_method_1047cda6
+	.DATA.L	_dcf_host_handler_unlock
 	.SECTION	FP_105aab54, CONST, LOCATE=0x105aab54
 	.DATA.L	_dcf_req_handler_cmd_0x10034
 	.SECTION	FP_105aab5c, CONST, LOCATE=0x105aab5c
-	.DATA.L	_init_struct_and_notify_1047cd1c
+	.DATA.L	_dcf_host_handler_cmd_get_drive
 	.SECTION	FP_105aab64, CONST, LOCATE=0x105aab64
 	.DATA.L	_dcf_req_handler_cmd_0x10035
 	.SECTION	FP_105aab6c, CONST, LOCATE=0x105aab6c
@@ -9186,59 +9186,59 @@
 	.SECTION	FP_105aab8c, CONST, LOCATE=0x105aab8c
 	.DATA.L	_dcf_req_handler_cmd_0x1000e
 	.SECTION	FP_105aab94, CONST, LOCATE=0x105aab94
-	.DATA.L	_allocate_and_init_struct_with_params_1047cd58
+	.DATA.L	_dcf_host_handler_cmd_get_vol
 	.SECTION	FP_105aaba4, CONST, LOCATE=0x105aaba4
-	.DATA.L	_cls_105aaa50_delete
+	.DATA.L	_dcf_host_handler_delete
 	.SECTION	FP_105aabac, CONST, LOCATE=0x105aabac
 	.DATA.L	_app_task_generic_waitloop
 	.SECTION	FP_105aabb4, CONST, LOCATE=0x105aabb4
-	.DATA.L	_dispatch_mode_change_event_1047cdb8
+	.DATA.L	_dcf_host_handler_on_msg
 	.SECTION	FP_105aac24, CONST, LOCATE=0x105aac24
-	.DATA.L	_empty_stub_1047d218
+	.DATA.L	_dcf_req_router_stop
 	.SECTION	FP_105aac2c, CONST, LOCATE=0x105aac2c
-	.DATA.L	_dispatch_virtual_call_via_helper_1047d21a
+	.DATA.L	_dcf_req_router_cmd_0x10000
 	.SECTION	FP_105aac34, CONST, LOCATE=0x105aac34
-	.DATA.L	_dispatch_virtual_call_via_helper_1047d244
+	.DATA.L	_dcf_req_router_cmd_0x10001
 	.SECTION	FP_105aac3c, CONST, LOCATE=0x105aac3c
-	.DATA.L	_dispatch_virtual_call_via_helper_1047d26e
+	.DATA.L	_dcf_req_router_cmd_0x10002
 	.SECTION	FP_105aac44, CONST, LOCATE=0x105aac44
-	.DATA.L	_dispatch_virtual_method_on_object_1047d298
+	.DATA.L	_dcf_req_router_cmd_0x10003
 	.SECTION	FP_105aac4c, CONST, LOCATE=0x105aac4c
-	.DATA.L	_invoke_virtual_method_on_object_1047d2c2
+	.DATA.L	_dcf_req_router_cmd_0x10004
 	.SECTION	FP_105aac54, CONST, LOCATE=0x105aac54
-	.DATA.L	_invoke_virtual_method_with_offset_1047d2fa
+	.DATA.L	_dcf_req_router_cmd_0x10005
 	.SECTION	FP_105aac5c, CONST, LOCATE=0x105aac5c
-	.DATA.L	_invoke_virtual_method_with_offset_1047d332
+	.DATA.L	_dcf_req_router_cmd_0x10006
 	.SECTION	FP_105aac64, CONST, LOCATE=0x105aac64
-	.DATA.L	_invoke_virtual_method_with_offset_1047d36e
+	.DATA.L	_dcf_req_router_cmd_0x10007
 	.SECTION	FP_105aac6c, CONST, LOCATE=0x105aac6c
-	.DATA.L	_dispatch_virtual_slot_13
+	.DATA.L	_dcf_req_router_cmd_0x10009
 	.SECTION	FP_105aac74, CONST, LOCATE=0x105aac74
-	.DATA.L	_dispatch_virtual_slot_14
+	.DATA.L	_dcf_req_router_cmd_0x10008_a
 	.SECTION	FP_105aac7c, CONST, LOCATE=0x105aac7c
-	.DATA.L	_dispatch_virtual_slot_15_1047d3fe
+	.DATA.L	_dcf_req_router_cmd_0x10008_b
 	.SECTION	FP_105aac84, CONST, LOCATE=0x105aac84
-	.DATA.L	_dispatch_two_virtual_calls_1047d42a
+	.DATA.L	_dcf_req_router_cmd_0x10032
 	.SECTION	FP_105aac8c, CONST, LOCATE=0x105aac8c
-	.DATA.L	_dispatch_virtual_call_on_two_objects
+	.DATA.L	_dcf_req_router_cmd_0x10033
 	.SECTION	FP_105aac94, CONST, LOCATE=0x105aac94
-	.DATA.L	_dispatch_virtual_slot_18
+	.DATA.L	_dcf_req_router_cmd_0x10034
 	.SECTION	FP_105aac9c, CONST, LOCATE=0x105aac9c
-	.DATA.L	_dispatch_virtual_slot_15_1047d4da
+	.DATA.L	_dcf_req_router_cmd_0x10036
 	.SECTION	FP_105aaca4, CONST, LOCATE=0x105aaca4
-	.DATA.L	_dispatch_virtual_slot_20
+	.DATA.L	_dcf_req_router_cmd_0x10035
 	.SECTION	FP_105aacac, CONST, LOCATE=0x105aacac
-	.DATA.L	_dispatch_virtual_call_via_object_1047d506
+	.DATA.L	_dcf_req_router_cmd_0x1000a
 	.SECTION	FP_105aacb4, CONST, LOCATE=0x105aacb4
-	.DATA.L	_dispatch_virtual_method_slot_45
+	.DATA.L	_dcf_req_router_cmd_0x1000b
 	.SECTION	FP_105aacbc, CONST, LOCATE=0x105aacbc
-	.DATA.L	_dispatch_virtual_call_with_offset
+	.DATA.L	_dcf_req_router_cmd_0x1000c
 	.SECTION	FP_105aacc4, CONST, LOCATE=0x105aacc4
-	.DATA.L	_dispatch_virtual_method_slot_24
+	.DATA.L	_dcf_req_router_cmd_0x1000d
 	.SECTION	FP_105aaccc, CONST, LOCATE=0x105aaccc
-	.DATA.L	_dispatch_virtual_method_via_vtable
+	.DATA.L	_dcf_req_router_cmd_0x1000e
 	.SECTION	FP_105aacd4, CONST, LOCATE=0x105aacd4
-	.DATA.L	_dispatch_virtual_slot_21
+	.DATA.L	_dcf_req_router_cmd_0x1000f
 	.SECTION	FP_105aacec, CONST, LOCATE=0x105aacec
 	.DATA.L	_dcf_req_handler_init
 	.SECTION	FP_105aacf4, CONST, LOCATE=0x105aacf4

@@ -346,9 +346,9 @@
 	.SECTION	DP_1001dcb0, CONST, LOCATE=0x1001dcb0
 	.DATA.L	_cls_105aa710_delete
 	.SECTION	DP_1001dcc4, CONST, LOCATE=0x1001dcc4
-	.DATA.L	_cls_105aa9dc_delete
+	.DATA.L	_dcf_media_mgr_delete
 	.SECTION	DP_1001dcd8, CONST, LOCATE=0x1001dcd8
-	.DATA.L	_cls_105aabd0_delete
+	.DATA.L	_dcf_host_handler_mgr_delete
 	.SECTION	DP_1001dcec, CONST, LOCATE=0x1001dcec
 	.DATA.L	_dcf_subsystem_delete
 	.SECTION	DP_1001dd00, CONST, LOCATE=0x1001dd00

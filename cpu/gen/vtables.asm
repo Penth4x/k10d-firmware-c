@@ -5247,50 +5247,50 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aa9dc_delete
+	.DATA.L	_dcf_media_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_subobject_and_invoke_slot2
+	.DATA.L	_dcf_media_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_nested_object_1047c9b4
+	.DATA.L	_dcf_media_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slots_on_nested_object
+	.DATA.L	_dcf_media_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_arg_1047ca0c
+	.DATA.L	_dcf_media_mgr_diag_stack
 	.SECTION	VT_105aaa50, CONST, LOCATE=0x105aaa50
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aaa50_delete
+	.DATA.L	_dcf_host_handler_delete
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_10_on_subobject
+	.DATA.L	_dcf_host_handler_flush
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_two_by_flag
+	.DATA.L	_dcf_host_handler_dispatch_write
 	.DATA.L	0x00000000
-	.DATA.L	_store_value_and_check_allocation
+	.DATA.L	_dcf_host_handler_init
 	.DATA.L	0x00000000
-	.DATA.L	_reset_object_state_fields_1047cbe2
+	.DATA.L	_dcf_host_handler_start
 	.SECTION	VT_105aabd0, CONST, LOCATE=0x105aabd0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aabd0_delete
+	.DATA.L	_dcf_host_handler_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_new_child_1047d03c
+	.DATA.L	_dcf_host_handler_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_with_zero
+	.DATA.L	_dcf_host_handler_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_and_1
+	.DATA.L	_dcf_host_handler_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_arg_1047d0da
+	.DATA.L	_dcf_host_handler_mgr_diag_stack
 	.SECTION	VT_105aac00, CONST, LOCATE=0x105aac00
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105aac00_delete
+	.DATA.L	_dcf_req_router_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_word_from_helper_result
+	.DATA.L	_dcf_req_router_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_1047d214
+	.DATA.L	_dcf_req_router_start
 	.SECTION	VT_105aacd8, CONST, LOCATE=0x105aacd8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

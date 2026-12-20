@@ -31,11 +31,11 @@ uint32_t dcf_subsystem_get_instance(void)
  * summary:
  *   The function retrieves five objects via accessor functions
  *   (dcf_ext_registry_get_instance, get_or_create_sram_object_10478100,
- *   get_or_create_singleton_object_1047a73e, get_or_create_singleton_object_1047c910,
- *   get_or_create_singleton_object_1047d00a) and calls their virtual method at offset 0x14
+ *   get_or_create_singleton_object_1047a73e, dcf_media_mgr_get_instance,
+ *   dcf_host_handler_mgr_get_instance) and calls their virtual method at offset 0x14
  *   (slot 2) with argument 0. It then allocates a new object of class cls_105aac00, stores
  *   it at offset 4 of the this pointer, and copies data from the singletons returned by
- *   get_or_create_singleton_object_1047c910 and get_or_create_singleton_object_1047d00a
+ *   dcf_media_mgr_get_instance and dcf_host_handler_mgr_get_instance
  *   into the new object's fields. The specific subsystem is not identifiable from the
  *   provided callees.
  * @end */
@@ -51,17 +51,17 @@ void dcf_subsystem_init(DcfSubsystem *self)
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
   piVar1 = (int *)get_or_create_singleton_object_1047a73e();
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  piVar1 = (int *)get_or_create_singleton_object_1047c910();
+  piVar1 = (int *)dcf_media_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  piVar1 = (int *)get_or_create_singleton_object_1047d00a();
+  piVar1 = (int *)dcf_host_handler_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,0);
-  iVar2 = get_or_create_singleton_object_1047d00a();
+  iVar2 = dcf_host_handler_mgr_get_instance();
   self->media_mgr = *(void **)(iVar2 + 4);
-  piVar1 = (int *)cls_105aac00_new((cls_105aac00 *)0x0);
+  piVar1 = (int *)dcf_req_router_new((cls_105aac00 *)0x0);
   self->req_handler = (void *)piVar1;
-  iVar2 = get_or_create_singleton_object_1047c910();
+  iVar2 = dcf_media_mgr_get_instance();
   piVar1[2] = *(int *)(iVar2 + 4);
-  iVar2 = get_or_create_singleton_object_1047d00a();
+  iVar2 = dcf_host_handler_mgr_get_instance();
   if (*(int *)(iVar2 + 4) == 0) {
     iVar2 = 0;
   }
@@ -94,9 +94,9 @@ void dcf_subsystem_start(DcfSubsystem *self)
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)get_or_create_singleton_object_1047a73e();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_create_singleton_object_1047c910();
+  piVar1 = (int *)dcf_media_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_create_singleton_object_1047d00a();
+  piVar1 = (int *)dcf_host_handler_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   iVar2 = *(int *)self->req_handler;
   (((vtbl_entry*)(iVar2))[3].fn)
@@ -133,9 +133,9 @@ void dcf_subsystem_stop(DcfSubsystem *self)
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
   self->req_handler = (void *)0x0;
-  piVar1 = (int *)get_or_create_singleton_object_1047d00a();
+  piVar1 = (int *)dcf_host_handler_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
-  piVar1 = (int *)get_or_create_singleton_object_1047c910();
+  piVar1 = (int *)dcf_media_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
   piVar1 = (int *)get_or_create_singleton_object_1047a73e();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
@@ -159,9 +159,9 @@ void dcf_subsystem_reset_all(void)
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   piVar1 = (int *)get_or_create_singleton_object_1047a73e();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  piVar1 = (int *)get_or_create_singleton_object_1047c910();
+  piVar1 = (int *)dcf_media_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  piVar1 = (int *)get_or_create_singleton_object_1047d00a();
+  piVar1 = (int *)dcf_host_handler_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   return;
 }
