@@ -566,7 +566,7 @@ int eeprom_svc_save_body_csv(ServiceCtrl *self, void *arg2)
   line_buf = (char *)heap_alloc_2(0x400);
   cell_buf = (uint8_t *)heap_alloc_2(0x200);
   sd_fs = sdfs_from_camera();
-  call_with_offset_lock_10480e32(sd_fs,arg2);
+  sdfs_locked_remove(sd_fs,arg2);
   ok = sdfs_open(sd_fs, arg2, 0, &handle);
   if (ok != 0) {
     eeprom_size = eeprom_svc_size_code_to_bytes(self);
@@ -651,8 +651,8 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   if (show_osd != 0) {
     svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,5,(void*)(0x105a9340/*ROM: "Wait..."*/),7,0xff);
   }
-  cls_105ab468_new((cls_105ab468 *)&file_info);
-  ok = call_with_offset_lock_1048101c(sd_fs,(void *)arg2,(cls_105ab468 *)&file_info);
+  sd_file_info_new((cls_105ab468 *)&file_info);
+  ok = sdfs_locked_stat(sd_fs,(void *)arg2,(cls_105ab468 *)&file_info);
   if (ok != 0) {
     ok = sdfs_open(sd_fs, (void *)arg2, 1, &handle);
     if (ok != 0) {
@@ -722,7 +722,7 @@ int eeprom_svc_load_verify_body_csv(ServiceCtrl *self, int arg2, int show_osd)
   if (show_osd != 0) {
     svc_ctrl_clear_osd_fb((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self));
   }
-  cls_105ab468_delete((cls_105ab468 *)&file_info,2);
+  sd_file_info_delete((cls_105ab468 *)&file_info,2);
   return ok;
 }
 
@@ -785,7 +785,7 @@ int eeprom_svc_save_lens_csv(ServiceCtrl *self, void *arg2)
   line_buf = (char *)heap_alloc_2(0x400);
   cell_buf = (uint8_t *)heap_alloc_2(0x200);
   sd_fs = sdfs_from_camera();
-  call_with_offset_lock_10480e32(sd_fs,arg2);
+  sdfs_locked_remove(sd_fs,arg2);
   ok = sdfs_open(sd_fs, arg2, 0, &handle);
   if (ok != 0) {
     eeprom_buf = (uint8_t *)heap_alloc_2(eeprom_size);
@@ -860,8 +860,8 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   cfg.buffer = 0;
   sd_fs = sdfs_from_camera();
   svc_ctrl_draw_text_line((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self),3,5,(void*)(0x105a9558/*ROM*/),7,0xff);
-  cls_105ab468_new((cls_105ab468 *)&file_info);
-  if (call_with_offset_lock_1048101c(sd_fs,arg2,(cls_105ab468 *)&file_info) != 0) {
+  sd_file_info_new((cls_105ab468 *)&file_info);
+  if (sdfs_locked_stat(sd_fs,arg2,(cls_105ab468 *)&file_info) != 0) {
     if (sdfs_open(sd_fs, arg2, 1, &handle) != 0) {
       csv_buf = (uint8_t *)heap_alloc_2(file_info.file_size + 1);
       sdfs_read(sd_fs, handle, csv_buf, file_info.file_size);
@@ -916,7 +916,7 @@ bool eeprom_svc_load_verify_lens_csv(ServiceCtrl *self, void *arg2)
   }
   check_kernel_call_success_10459fea(0x7d0);
   svc_ctrl_clear_osd_fb((ServiceCtrl *)(uintptr_t)((int)(uintptr_t)self));
-  cls_105ab468_delete((cls_105ab468 *)&file_info,2);
+  sd_file_info_delete((cls_105ab468 *)&file_info,2);
   return verified;
 }
 
@@ -1973,8 +1973,8 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
   } _cfg_2c;
 
   sdfs = sdfs_from_camera();
-  cls_105ab468_new((cls_105ab468 *)&_cfg_2c.file_info);
-  handle = call_with_offset_lock_1048101c(sdfs, arg2, (cls_105ab468 *)&_cfg_2c.file_info);
+  sd_file_info_new((cls_105ab468 *)&_cfg_2c.file_info);
+  handle = sdfs_locked_stat(sdfs, arg2, (cls_105ab468 *)&_cfg_2c.file_info);
   ok = false;
   if ((handle != 0) && (_cfg_2c.file_info.file_size == 0x12000)) {
     _cfg_2c.handle = 0;
@@ -1989,7 +1989,7 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
       heap_free_2((cls_105c0074 *)(heap_buf));
     }
   }
-  cls_105ab468_delete((cls_105ab468 *)&_cfg_2c.file_info, 2);
+  sd_file_info_delete((cls_105ab468 *)&_cfg_2c.file_info, 2);
   return ok;
 }
 

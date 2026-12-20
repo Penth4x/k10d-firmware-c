@@ -23,21 +23,21 @@ uint32_t process_event_with_retry_10475438(int param_1)
   puVar3 = (uint32_t *)auStack_5c;
   _cfg_40.auStack_40[0] = 0;
   _cfg_40.auStack_40[1] = 0;
-  cls_105ab468_new(&_cfg_40.cStack_28);
+  sd_file_info_new(&_cfg_40.cStack_28);
   _cfg_40.uStack_38 = 0;
   iterate_and_invoke_object_list(param_1);
   iVar2 = *(int *)(param_1 + 4);
   pvVar1 = (void *)FUN_1047796e((int)(param_1 + 0x2c));
   *puVar3 = (uint32_t)&_cfg_40.auStack_40[0];
-  iVar2 = call_inner_with_lock_pair(iVar2,pvVar1,(void *)uRam8000ff00,1,*puVar3);
+  iVar2 = sdfs_locked_find_first(iVar2,pvVar1,(void *)uRam8000ff00,1,*puVar3);
   if (iVar2 != 0) {
     do {
       allocate_and_bind_object_104751dc(param_1,&_cfg_40.cStack_28,1);
-      iVar2 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+      iVar2 = sdfs_locked_find_next(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
     } while (iVar2 != 0);
     iterate_and_invoke_virtual_methods(param_1);
   }
-  call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
-  cls_105ab468_delete(&_cfg_40.cStack_28,2);
+  sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+  sd_file_info_delete(&_cfg_40.cStack_28,2);
   return 1;
 }

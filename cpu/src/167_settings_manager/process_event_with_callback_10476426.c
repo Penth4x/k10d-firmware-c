@@ -9,7 +9,7 @@
  *   and calls its virtual method at offset 0x1c. Upon success, it constructs a temporary
  *   object (auStack_44), initializes it with alloc_and_init_0x3c_object and
  *   copy_string_to_offset_10477b94, and sets a parameter from param_2. It then calls
- *   call_inner_with_lock_pair to dispatch the event data and finally cleans up the
+ *   sdfs_locked_find_first to dispatch the event data and finally cleans up the
  *   temporary objects. Returns 1 on success, 0 on failure.
  * @end */
 #include "frv_intrinsics.h"
@@ -49,17 +49,17 @@ uint32_t process_event_with_callback_10476426(int param_1,uint16_t *param_2,uint
     FUN_104778ee((int)(_cfg_7c.auStack_44), (int)(uVar3), (int)(3));
     _cfg_7c.auStack_7c[0] = 0;
     _cfg_7c.auStack_7c[1] = 0;
-    cls_105ab468_new(&_cfg_7c.cStack_64);
+    sd_file_info_new(&_cfg_7c.cStack_64);
     _cfg_7c.uStack_74 = 0;
     iVar1 = *(int *)(param_1 + 4);
     pvVar4 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
     uVar3 = FUN_10477aaa((int)(_cfg_7c.auStack_44));
     *puVar5 = (uint32_t)(&_cfg_7c.auStack_7c[0]);
-    call_inner_with_lock_pair(iVar1,pvVar4,(void*)(uVar3),0,*puVar5);
-    call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_7c.auStack_7c[0]);
-    copy_struct_with_offset(param_4,&_cfg_7c.cStack_64);
+    sdfs_locked_find_first(iVar1,pvVar4,(void*)(uVar3),0,*puVar5);
+    sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_7c.auStack_7c[0]);
+    sd_file_info_assign(param_4,&_cfg_7c.cStack_64);
     uStack_8c = 1;
-    cls_105ab468_delete(&_cfg_7c.cStack_64,2);
+    sd_file_info_delete(&_cfg_7c.cStack_64,2);
     free_heap_if_flag_set_1047740c(_cfg_7c.auStack_44,2);
   }
   return uStack_8c;

@@ -17,28 +17,28 @@ uint32_t query_object_via_virtual_call_104b56da(int *param_1,uint32_t *param_2)
   } _cfg_2c;
   
   _cfg_2c.uStack_c = 0;
-  cls_105ab468_new(&_cfg_2c.cStack_2c);
+  sd_file_info_new(&_cfg_2c.cStack_2c);
   *param_2 = 0;
   iVar2 = *(int *)*param_1;
   iVar2 = (((vtbl_entry*)(iVar2))[5].fn)
                     (*param_1 + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 1,1,&_cfg_2c.uStack_c);
   if (iVar2 == 0) {
-    cls_105ab468_delete(&_cfg_2c.cStack_2c,2);
+    sd_file_info_delete(&_cfg_2c.cStack_2c,2);
     uVar1 = 0;
   }
   else {
-    iVar2 = call_with_offset_lock_1048101c((void *)*param_1,param_1 + 1,&_cfg_2c.cStack_2c);
+    iVar2 = sdfs_locked_stat((void *)*param_1,param_1 + 1,&_cfg_2c.cStack_2c);
     if (iVar2 == 0) {
       iVar2 = *(int *)*param_1;
       (((vtbl_entry*)(iVar2))[6].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[6].adj,_cfg_2c.uStack_c);
-      cls_105ab468_delete(&_cfg_2c.cStack_2c,2);
+      sd_file_info_delete(&_cfg_2c.cStack_2c,2);
       uVar1 = 0;
     }
     else {
       *param_2 = _cfg_2c.cStack_2c.field_0x10;
       iVar2 = *(int *)*param_1;
       (((vtbl_entry*)(iVar2))[6].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[6].adj,_cfg_2c.uStack_c);
-      cls_105ab468_delete(&_cfg_2c.cStack_2c,2);
+      sd_file_info_delete(&_cfg_2c.cStack_2c,2);
       uVar1 = 1;
     }
   }

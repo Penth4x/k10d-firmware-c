@@ -43,7 +43,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     acStack_14c[iVar1] = '\\';
     _cfg_4c.uStack_4c = 0;
     _cfg_4c.uStack_48 = 0;
-    cls_105ab468_new(&_cfg_4c.cStack_34);
+    sd_file_info_new(&_cfg_4c.cStack_34);
     _cfg_4c.uStack_44 = 0;
     auStack_14[0] = 0;
     uStack_170 = 0;
@@ -51,7 +51,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     if (*(int *)(param_1 + 0x38) < *(int *)(param_1 + 0x34)) {
       iVar3 = *(int *)(param_1 + 0x4c);
       *puVar6 = (uintptr_t)(&_cfg_4c.uStack_4c);
-      iVar3 = call_inner_with_lock_pair((int)(iVar3),(void *)(param_2),(char *)(uRam80010b98),(uint32_t)(1),(uint32_t)(*puVar6));
+      iVar3 = sdfs_locked_find_first((int)(iVar3),(void *)(param_2),(char *)(uRam80010b98),(uint32_t)(1),(uint32_t)(*puVar6));
       if (iVar3 == 1) {
         do {
           uStack_a = 0;
@@ -80,9 +80,9 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
             iVar3 = recursively_traverse_directory_tree(param_1,acStack_14c,uVar4,(int *)&auStack_14[0],(int *)*puVar6);
             if (iVar3 == 0) break;
           }
-          iVar3 = call_helper_with_lock_guard(*(int *)(param_1 + 0x4c),&_cfg_4c.uStack_4c);
+          iVar3 = sdfs_locked_find_next(*(int *)(param_1 + 0x4c),&_cfg_4c.uStack_4c);
         } while (iVar3 != 0);
-        call_three_helpers_on_param(*(int *)(param_1 + 0x4c),&_cfg_4c.uStack_4c);
+        sdfs_locked_find_close(*(int *)(param_1 + 0x4c),&_cfg_4c.uStack_4c);
       }
     }
     empty_noop_stub_104e6164(param_1,uStack_170,auStack_14[0]);
@@ -90,7 +90,7 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
     *param_5 = *param_5 + (*(int *)&auStack_14[1]);
     process_pending_event_list((void *)param_1,param_3,uStack_170,auStack_14[0]);
     *(int *)(param_1 + 0x38) = *(int *)(param_1 + 0x38) + -1;
-    cls_105ab468_delete(&_cfg_4c.cStack_34,2);   /* fp-8 + (-0x2c) = fp-0x34, the object built above */
+    sd_file_info_delete(&_cfg_4c.cStack_34,2);   /* fp-8 + (-0x2c) = fp-0x34, the object built above */
     uVar2 = 1;
   }
   else {

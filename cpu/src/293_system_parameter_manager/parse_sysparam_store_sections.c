@@ -53,8 +53,8 @@ void parse_sysparam_store_sections(int param_1)
   piVar4 = *(int **)(iVar6 + 0xc);
   _frm.uStack_c = 0;
   _frm.uStack_bb0 = (uint32_t)(&_frm.cStack_2c);
-  cls_105ab468_new((void*)(_frm.uStack_bb0));
-  iVar6 = call_with_offset_lock_1048101c(piVar4,s_S_TC__SYSPARAM_TXT_10621139 + 3,(void*)(_frm.uStack_bb0));
+  sd_file_info_new((void*)(_frm.uStack_bb0));
+  iVar6 = sdfs_locked_stat(piVar4,s_S_TC__SYSPARAM_TXT_10621139 + 3,(void*)(_frm.uStack_bb0));
   if (iVar6 != 0) {
     _frm.iStack_bb8 = _frm.cStack_2c.field_0x10;
     if (0x400 < _frm.cStack_2c.field_0x10) {
@@ -388,6 +388,6 @@ LAB_105359d0:
     }
     (((vtbl_entry*)(*piVar4))[6].fn)((int)((vtbl_entry*)(*piVar4))[6].adj + (int)piVar4,_frm.uStack_c);
   }
-  cls_105ab468_delete((void*)(_frm.uStack_bb0),2);
+  sd_file_info_delete((void*)(_frm.uStack_bb0),2);
   return;
 }

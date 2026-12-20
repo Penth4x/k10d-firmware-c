@@ -20,7 +20,7 @@ uint32_t extract_bitfield_from_word(int param_1,uint *param_2)
   uint32_t uVar4;
   uint uVar5;
   alloc_zeroed_struct_104815e0(&_cfg_14.iStack_14);
-  iVar3 = query_state_with_lock(*(uint32_t *)(param_1 + 0x4c),uRam80010bb8,&_cfg_14.iStack_14);
+  iVar3 = sdfs_locked_get_free_space(*(uint32_t *)(param_1 + 0x4c),uRam80010bb8,&_cfg_14.iStack_14);
   uVar4 = 0;
   if (iVar3 != 0) {
     uVar2 = 0x1f;

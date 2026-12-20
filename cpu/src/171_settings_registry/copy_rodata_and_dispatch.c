@@ -7,7 +7,7 @@
  * summary:
  *   The function first copies 0x80 bytes from 0x105aaffc to a local stack buffer. It then
  *   calls call_helper_and_store_result_10480496 with param_1, param_2, and this buffer. If
- *   that call returns true, it calls copy_string_with_length_limit to populate a local
+ *   that call returns true, it calls sd_file_info_set_name to populate a local
  *   structure, copies specific fields to param_3, and invokes a sequence of helper
  *   functions (alloc_and_init_small_struct_1045c524, get_or_init_global_buffer,
  *   write_six_fields_to_param4, copy_eight_bytes_1045c584, free_heap_if_flag_set_1045c56c)
@@ -36,7 +36,7 @@ bool copy_rodata_and_dispatch(int param_1,void *param_2,void *param_3)
     info[i] = ((const uint32_t *)0x105ab000)[i];
   bVar2 = call_helper_and_store_result_10480496(param_1,param_2,info);
   if (bVar2) {
-    copy_string_with_length_limit(param_3,(char *)info + 0x200);
+    sd_file_info_set_name(param_3,(char *)info + 0x200);
     *(uint8_t *)((int)param_3 + 0xd) = *((uint8_t *)info + 0x20d);
     *(uint32_t *)((int)param_3 + 0x10) = info[0x214 / 4];
     alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);

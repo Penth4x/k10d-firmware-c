@@ -10,7 +10,7 @@
  *   call_helper_with_field_at_offset_8_10476864 and calls virtual slot 2 (offset 0x14) on
  *   it. The result is passed to copy_8_byte_block_if_valid along with a field from param_1.
  *   It then calls a function at 0x104779aa and passes the result to
- *   call_handler_with_lock_10480ea2. If the final check succeeds, it calls
+ *   sdfs_locked_rmdir. If the final check succeeds, it calls
  *   call_helper_with_field_at_offset_8_10476852 and returns 1, otherwise 0.
  * @end */
 #include "frv_intrinsics.h"
@@ -37,7 +37,7 @@ uint32_t process_event_with_callback_104742be(int param_1,uint32_t param_2)
     copy_8_byte_block_if_valid(uVar4,(void*)(uVar3));
     uVar4 = *(uint32_t *)(param_1 + 4);
     uVar3 = FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
-    iVar1 = call_handler_with_lock_10480ea2(uVar4,uVar3);
+    iVar1 = sdfs_locked_rmdir(uVar4,uVar3);
     if (iVar1 != 0) {
       call_helper_with_field_at_offset_8_10476852(*(uint32_t *)(param_1 + 8),param_2);
       uVar5 = 1;

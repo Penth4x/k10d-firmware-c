@@ -5432,16 +5432,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab468_delete
+	.DATA.L	_sd_file_info_delete
 	.SECTION	VT_105ab47c, CONST, LOCATE=0x105ab47c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105ab47c_delete
+	.DATA.L	_sdfs_locked_delete
 	.DATA.L	0x00000000
-	.DATA.L	_check_field_at_offset_0xc
+	.DATA.L	_sdfs_locked_init_mutex
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10480cd6
+	.DATA.L	_sdfs_locked_stub_true
 	.SECTION	VT_105ab50c, CONST, LOCATE=0x105ab50c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

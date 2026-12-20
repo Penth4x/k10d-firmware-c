@@ -8,8 +8,8 @@
  *   The function reads a 16-bit value from offset 0x2c of the object in param_1 and
  *   compares it to the result of a helper call on param_2. If they do not match, it calls
  *   iterate_and_invoke_slot_two, updates the field, initializes a local object, and enters
- *   a loop calling allocate_and_link_event_object and call_helper_with_lock_guard until a
- *   success condition is met. It then finalizes with call_three_helpers_on_param and
+ *   a loop calling allocate_and_link_event_object and sdfs_locked_find_next until a
+ *   success condition is met. It then finalizes with sdfs_locked_find_close and
  *   iterate_and_process_range_items. The specific camera subsystem is not identifiable from
  *   the provided callees.
  * @end */
@@ -43,21 +43,21 @@ uint32_t update_state_on_mismatch(int param_1,uint32_t param_2)
     *(uint16_t *)(param_1 + 0x2c) = uVar5;
     _cfg_40.auStack_40[0] = 0;
     _cfg_40.auStack_40[1] = 0;
-    cls_105ab468_new(&_cfg_40.cStack_28);
+    sd_file_info_new(&_cfg_40.cStack_28);
     _cfg_40.uStack_38 = 0;
     pvVar3 = (void *)FUN_104779aa((int)(param_2));
     iVar4 = *(int *)(param_1 + 4);
     *puVar6 = (uintptr_t)(&_cfg_40.auStack_40[0]);
-    iVar4 = call_inner_with_lock_pair((int)(iVar4),(void *)(pvVar3),(char *)(uRam8000ff2c),(uint32_t)(0),(uint32_t)(*puVar6));
+    iVar4 = sdfs_locked_find_first((int)(iVar4),(void *)(pvVar3),(char *)(uRam8000ff2c),(uint32_t)(0),(uint32_t)(*puVar6));
     if (iVar4 != 0) {
       do {
         allocate_and_link_event_object(param_1,&_cfg_40.cStack_28);
-        iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+        iVar4 = sdfs_locked_find_next(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
       } while (iVar4 != 0);
     }
-    call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+    sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
     iterate_and_process_range_items(param_1);
-    cls_105ab468_delete(&_cfg_40.cStack_28,2);
+    sd_file_info_delete(&_cfg_40.cStack_28,2);
   }
   return 1;
 }

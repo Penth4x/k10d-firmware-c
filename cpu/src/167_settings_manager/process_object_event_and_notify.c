@@ -9,10 +9,10 @@
  *   calls dispatch_on_first_char to process the event into a local buffer, then
  *   copy_8_byte_block_if_valid to update the object's state at offset 0x14. It retrieves a
  *   value from offset 4 and calls an unknown function at 0x104779aa on the state, passing
- *   the result to call_handler_with_lock_10480e6a. If call_handler_with_lock_10480e6a
+ *   the result to sdfs_locked_mkdir. If sdfs_locked_mkdir
  *   returns non-zero, it calls forward_three_args_to_helper_10476840 with the object's
  *   offset 8 value and the event buffer. Returns the result of
- *   call_handler_with_lock_10480e6a.
+ *   sdfs_locked_mkdir.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -30,7 +30,7 @@ bool process_object_event_and_notify(int param_1,uint32_t param_2,void *param_3)
   copy_8_byte_block_if_valid(param_1 + 0x14,auStack_11);
   uVar3 = *(uint32_t *)(param_1 + 4);
   uVar1 = FUN_104779aa((int)(param_1 + 0x14));
-  iVar2 = call_handler_with_lock_10480e6a(uVar3,uVar1);
+  iVar2 = sdfs_locked_mkdir(uVar3,uVar1);
   if (iVar2 != 0) {
     forward_three_args_to_helper_10476840(*(uint32_t *)(param_1 + 8),auStack_11,0);
   }

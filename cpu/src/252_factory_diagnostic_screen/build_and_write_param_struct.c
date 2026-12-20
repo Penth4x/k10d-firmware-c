@@ -7,7 +7,7 @@
  * summary:
  *   The function checks if param_2 is null, then allocates a temporary object and calls a
  *   virtual method on param_1 (slot at offset 0x5c) to populate a buffer. It processes this
- *   buffer with call_with_offset_lock_1048101c, performs a byte-reversal or copy operation
+ *   buffer with sdfs_locked_stat, performs a byte-reversal or copy operation
  *   on the result, and writes the data to param_2 using copy_eight_bytes_1045c584 and
  *   free_heap_if_flag_set_1045c56c. It then calls another virtual method (slot at offset
  *   0x24) to populate a second buffer, and if successful, writes six additional fields to
@@ -52,11 +52,11 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
     uVar1 = 0;
   }
   else {
-    cls_105ab468_new(&_cfg_32c.cStack_32c);
+    sd_file_info_new(&_cfg_32c.cStack_32c);
     fill_byte_array(frame_.auStack_42c,0,0x100);
     (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].fn)
               (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[11].adj + param_1,frame_.auStack_42c);
-    iVar2 = call_with_offset_lock_1048101c(*(void **)(param_1 + 8),frame_.auStack_42c,&_cfg_32c.cStack_32c);
+    iVar2 = sdfs_locked_stat(*(void **)(param_1 + 8),frame_.auStack_42c,&_cfg_32c.cStack_32c);
     if (iVar2 == 0) {
       uVar1 = 0;
     }
@@ -88,7 +88,7 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
       store_clamped_byte_at_offset_6(param_2,(uint)_cfg_32c.bStack_59);
       store_clamped_byte_at_offset_7(param_2,(uint)_cfg_32c.bStack_57);
     }
-    cls_105ab468_delete(&_cfg_32c.cStack_32c,2);
+    sd_file_info_delete(&_cfg_32c.cStack_32c,2);
   }
   return uVar1;
 }

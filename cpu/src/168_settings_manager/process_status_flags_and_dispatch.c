@@ -6,8 +6,8 @@
  *   conditionally calls a handler.
  * summary:
  *   The function takes an object pointer and reads fields at offsets 0x58 and 0x64 to call
- *   a series of status-checking functions (call_helper_with_lock_104812d0,
- *   call_handler_with_lock_10481308, sd_file_lookup_locked, call_vtable_slot_two). Based on
+ *   a series of status-checking functions (sdfs_locked_is_mounted,
+ *   sdfs_locked_is_write_protected, sdfs_locked_mount, sdfs_locked_get_last_error). Based on
  *   the return values, it sets specific flag bytes at offsets 0x49 through 0x4d and 0x80.
  *   If a specific error path is taken (call_with_offset_0x1c returns non-zero), it calls
  *   create_and_configure_object_1047c406. Finally, it sets a completion flag at offset 0x48
@@ -25,22 +25,22 @@ int process_status_flags_and_dispatch(void *param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = call_helper_with_lock_104812d0(*(void **)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
+  iVar1 = sdfs_locked_is_mounted(*(void **)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
   iVar2 = 0;
   if (iVar1 != 0) {
     *(uint8_t *)((int)param_1 + 0x49) = 1;
-    iVar1 = call_handler_with_lock_10481308(*(void **)((int)param_1 + 0x58),*(uint32_t *)((int)param_1 + 100));
+    iVar1 = sdfs_locked_is_write_protected(*(void **)((int)param_1 + 0x58),*(uint32_t *)((int)param_1 + 100));
     if (iVar1 == 0) {
       *(uint8_t *)((int)param_1 + 0x4c) = 1;
     }
-    iVar1 = sd_file_lookup_locked(*(void **)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
+    iVar1 = sdfs_locked_mount(*(void **)((int)param_1 + 0x58),*(void **)((int)param_1 + 100));
     if (iVar1 == 0) {
-      iVar1 = call_vtable_slot_two(*(void **)((int)param_1 + 0x58));
+      iVar1 = sdfs_locked_get_last_error(*(void **)((int)param_1 + 0x58));
       if (iVar1 == 1) {
         *(uint8_t *)((int)param_1 + 0x4a) = 0;
       }
       else {
-        iVar1 = call_vtable_slot_two(*(void **)((int)param_1 + 0x58));
+        iVar1 = sdfs_locked_get_last_error(*(void **)((int)param_1 + 0x58));
         if (iVar1 == 0x13) {
           *(uint8_t *)((int)param_1 + 0x4d) = 1;
           *(uint8_t *)((int)param_1 + 0x4a) = 0;

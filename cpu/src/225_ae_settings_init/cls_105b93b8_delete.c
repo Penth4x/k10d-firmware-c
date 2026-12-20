@@ -56,7 +56,7 @@ void cls_105b93b8_delete(cls_105b93b8 *param_1, uint param_2)
     cls_105aae7c_delete((cls_105aae7c *)((char *)param_1 + 0x230), 2);
     cls_105b572c_delete((cls_105b572c *)((char *)param_1 + 0x74), 2);
     free_heap_if_flag_set_1047e5d2(((char *)param_1 + 0x6c),2);
-    cls_105ab468_delete((cls_105ab468 *)((char *)param_1 + 0x4c), 2);
+    sd_file_info_delete((cls_105ab468 *)((char *)param_1 + 0x4c), 2);
     cls_105a2af8_delete(((char *)param_1 + 0x20),2);
     cls_1059e288_delete((cls_1059e288 *)(void *)((char *)param_1 + 0x4),2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

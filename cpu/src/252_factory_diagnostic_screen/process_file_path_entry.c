@@ -6,7 +6,7 @@
  *   handler.
  * summary:
  *   The function constructs a string buffer (likely a path) using fill_byte_array and
- *   copy_null_terminated_string. It calls call_with_offset_lock_1048101c to process the
+ *   copy_null_terminated_string. It calls sdfs_locked_stat to process the
  *   path; if successful, it calculates a timeout (allocate_queue_slot + 100), retrieves a
  *   target object (insert_node_into_array), and parses the string to find the last
  *   backslash ('\') to isolate the filename. It then invokes a virtual method on the target
@@ -33,12 +33,12 @@ uint32_t process_file_path_entry(int param_1)
   uint8_t tail_[28];
 } _cfg_68;
   
-  cls_105ab468_new(&_cfg_68.cStack_28);
+  sd_file_info_new(&_cfg_68.cStack_28);
   fill_byte_array(&_cfg_68.cStack_68,0,0x40);
   uStack_6c = 0;
   pvVar2 = (void *)FUN_1047796e((int)(*(uint32_t *)(param_1 + 0x7c)));
   copy_null_terminated_string(&_cfg_68.cStack_68,pvVar2);
-  iVar3 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x4c),&_cfg_68.cStack_68,&_cfg_68.cStack_28);
+  iVar3 = sdfs_locked_stat(*(void **)(param_1 + 0x4c),&_cfg_68.cStack_68,&_cfg_68.cStack_28);
   if (iVar3 != 0) {
     uVar4 = allocate_queue_slot(param_1);
     *(uint *)(param_1 + 0x30) = uVar4 + 100;
@@ -55,6 +55,6 @@ uint32_t process_file_path_entry(int param_1)
     invoke_virtual_slot_14_104e6148((void *)param_1,pvVar2);
     FUN_104e62b2((int)(**(uint32_t **)(param_1 + 0x40)), (int)(pvVar2));
   }
-  cls_105ab468_delete(&_cfg_68.cStack_28,2);
+  sd_file_info_delete(&_cfg_68.cStack_28,2);
   return uStack_6c;
 }

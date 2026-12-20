@@ -5,8 +5,8 @@
  *   Returns 1 if either of two condition checks on the object succeeds, else 0.
  * summary:
  *   Reads a pointer at offset 4 and a value at offset 0x14 from the object in param_1.
- *   Calls call_handler_with_lock_10480e6a with those two values; if it returns non-zero,
- *   the function returns 1. If it returns 0, it calls call_vtable_slot_two on the pointer
+ *   Calls sdfs_locked_mkdir with those two values; if it returns non-zero,
+ *   the function returns 1. If it returns 0, it calls sdfs_locked_get_last_error on the pointer
  *   at offset 4 and returns 1 only if that call returns 8, otherwise 0. The function acts
  *   as a boolean gate combining two helper checks.
  * @end */
@@ -23,9 +23,9 @@ uint32_t check_two_condition_flags_104733da(int param_1)
   
   uVar3 = *(uint32_t *)(param_1 + 4);
   uVar1 = (uint32_t)FUN_1047796e((int)(param_1 + 0x14));
-  iVar2 = call_handler_with_lock_10480e6a(uVar3,uVar1);
+  iVar2 = sdfs_locked_mkdir(uVar3,uVar1);
   if (iVar2 == 0) {
-    iVar2 = call_vtable_slot_two(*(void **)(param_1 + 4));
+    iVar2 = sdfs_locked_get_last_error(*(void **)(param_1 + 4));
     uVar1 = 1;
     if (iVar2 != 8) {
       uVar1 = 0;

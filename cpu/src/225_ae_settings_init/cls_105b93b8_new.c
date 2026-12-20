@@ -42,7 +42,7 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     *(uint16_t *)(param_1 + 0x11) = 0;
     *(uint16_t *)((int)param_1 + 0x46) = 0;
     param_1[0x12] = 0;
-    cls_105ab468_new((cls_105ab468 *)(param_1 + 0x13));
+    sd_file_info_new((cls_105ab468 *)(param_1 + 0x13));
     zero_init_six_bytes(param_1 + 0x1b);
     cls_105b572c_new((cls_105b572c *)(param_1 + 0x1d));
     param_1[0x8b] = 0;

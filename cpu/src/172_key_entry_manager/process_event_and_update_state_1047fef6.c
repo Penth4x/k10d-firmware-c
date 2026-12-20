@@ -39,7 +39,7 @@ bool process_event_and_update_state_1047fef6(int param_1,uint32_t param_2,void *
   } while (iVar3 != 0);
   bVar2 = store_result_and_check_zero_104804bc(param_1,param_2,frame_.auStack_228);
   if (bVar2) {
-    copy_string_with_length_limit(param_3,frame_.acStack_28);
+    sd_file_info_set_name(param_3,frame_.acStack_28);
     *(uint8_t *)((int)param_3 + 0xd) = frame_.uStack_1b;
     *(uint32_t *)((int)param_3 + 0x10) = frame_.uStack_14;
     puVar5[3] = 0;

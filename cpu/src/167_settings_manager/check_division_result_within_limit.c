@@ -6,7 +6,7 @@
  *   from that value.
  * summary:
  *   Calls alloc_zeroed_struct_104815e0 to initialize a local array. Calls
- *   query_state_with_lock with fields from param_1 and the local array, storing the result
+ *   sdfs_locked_get_free_space with fields from param_1 and the local array, storing the result
  *   in iVar1. If iVar1 is non-zero, it checks if uStack_c is less than or equal to 150000
  *   divided by the first element of the local array plus 1. Returns 1 if the condition
  *   holds, 0 otherwise. Calls free_heap_if_flagged_10481604 before returning.
@@ -26,7 +26,7 @@ uint32_t check_division_result_within_limit(int param_1)
     uint uStack_c;
   } frame_;
   alloc_zeroed_struct_104815e0(frame_.auStack_14);
-  iVar1 = query_state_with_lock(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 4),frame_.auStack_14);
+  iVar1 = sdfs_locked_get_free_space(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 4),frame_.auStack_14);
   uVar2 = 0;
   if ((iVar1 != 0) && (uVar2 = 1, frame_.uStack_c <= 150000 / frame_.auStack_14[0] + 1)) {
     uVar2 = 0;

@@ -7,7 +7,7 @@
  * summary:
  *   The function fetches a pointer via call_subroutine_with_offset_c_104766ae and calls
  *   virtual slot 2 on the resulting object. If the check passes, it initializes a local
- *   object (cls_105ab468), calls call_inner_with_lock_pair with parameters derived from the
+ *   object (cls_105ab468), calls sdfs_locked_find_first with parameters derived from the
  *   input struct, and conditionally calls validate_iso_code_string and
  *   copy_12_bytes_if_length_12. It returns a status code (0, 1, or 2) based on the success
  *   of these operations.
@@ -55,24 +55,24 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
       FUN_104778ee((int)(uVar5), (int)(uVar4), (int)(3));
       _cfg_40.auStack_40[0] = 0;
       _cfg_40.auStack_40[1] = 0;
-      cls_105ab468_new(&_cfg_40.cStack_28);
+      sd_file_info_new(&_cfg_40.cStack_28);
       _cfg_40.uStack_38 = 0;
       iStack_4c = 0;
       iVar2 = *(int *)(param_1 + 4);
       pvVar3 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
       uVar4 = FUN_10477aaa((int)(*(uint32_t *)(param_1 + 0x14)));
       *puVar7 = (uint32_t)(&_cfg_40.auStack_40[0]);
-      iVar2 = call_inner_with_lock_pair(iVar2,pvVar3,(void*)(uVar4),0,*puVar7);
+      iVar2 = sdfs_locked_find_first(iVar2,pvVar3,(void*)(uVar4),0,*puVar7);
       if (iVar2 != 0) {
         iVar2 = validate_iso_code_string(*(uint32_t *)(param_1 + 0xc),&_cfg_40.cStack_28,(ushort *)0x0);
         if (iVar2 != 0) {
           copy_12_bytes_if_length_12(*(uint32_t *)(param_1 + 0x10),(void*)(&_cfg_40.cStack_28));
           pvVar6 = *(void **)(param_1 + 4);
           pvVar3 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
-          iStack_4c = call_with_offset_lock_10480e32(pvVar6,pvVar3);
+          iStack_4c = sdfs_locked_remove(pvVar6,pvVar3);
         }
       }
-      call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+      sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
       if (iStack_4c == 0) {
         uVar4 = 1;
       }
@@ -87,7 +87,7 @@ uint32_t process_event_with_callback_10474134(int param_1,int param_2,uint32_t p
           uVar4 = 0;
         }
       }
-      cls_105ab468_delete(&_cfg_40.cStack_28,2);
+      sd_file_info_delete(&_cfg_40.cStack_28,2);
     }
   }
   return uVar4;

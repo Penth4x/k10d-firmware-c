@@ -164,9 +164,9 @@ void fw_updater_delete(FwUpdater *self, uint flags)
  *   fwupdate_mode_flag_test. Depending on the result, it branches into two distinct paths:
  *   one involving rear_pathA_inner and populate_struct_with_obfuscated_bytes, and the other
  *   directly calling populate_struct_with_obfuscated_bytes. Both paths then call
- *   sd_file_lookup_locked with a member at offset 0x248 and a global pointer, and if
+ *   sdfs_locked_mount with a member at offset 0x248 and a global pointer, and if
  *   successful, execute a series of four helper functions (fwupdater_delay_200ms, and
- *   three others) before finalizing with call_helper_with_lock_10481298. The specific
+ *   three others) before finalizing with sdfs_locked_unmount. The specific
  *   subsystem (firmware update, UI, etc.) is not determinable from the code alone.
  * @end */
 uint32_t firmware_update_handler(FwUpdater *self, uint32_t arg2, uint32_t r6_in, void *r7_in)
@@ -180,25 +180,25 @@ uint32_t firmware_update_handler(FwUpdater *self, uint32_t arg2, uint32_t r6_in,
     val2 = fwupdater_is_cpucom_ready(self);
     if (val2 != 0) {
       fwupdater_init_kb_paths(self, 0, r6_in, r7_in);
-      val2 = sd_file_lookup_locked(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+      val2 = sdfs_locked_mount(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
       if (val2 != 0) {
         fwupdater_delay_200ms(self);
         fwupdater_flash_user_both(self);
         fwupdater_flash_user_main(self);
         fwupdater_flash_user_companion(self);
-        call_helper_with_lock_10481298((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+        sdfs_locked_unmount((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
       }
     }
   }
   else {
     fwupdater_init_kb_paths(self, 0, r6_in, r7_in);
-    val2 = sd_file_lookup_locked(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+    val2 = sdfs_locked_mount(self->sd_fs_obj, &DAT_1054739e/*ROM*/);
     if (val2 != 0) {
       fwupdater_delay_200ms(self);
       fwupdater_flash_factory_both(self);
       fwupdater_flash_factory_main(self);
       fwupdater_flash_factory_companion(self);
-      call_helper_with_lock_10481298((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
+      sdfs_locked_unmount((int)self->sd_fs_obj, &DAT_1054739e/*ROM*/);
     }
   }
   return 0;
@@ -2844,8 +2844,8 @@ bool fwupdater_load_kb_file(FwUpdater *self,int arg2,int arg3)
  *   Constructs a temporary object, calls a helper with it and a pointer from param_1, and
  *   stores the result if successful.
  * summary:
- *   The function allocates a temporary object on the stack using cls_105ab468_new. It then
- *   calls call_with_offset_lock_1048101c, passing a pointer derived from param_1 (offset
+ *   The function allocates a temporary object on the stack using sd_file_info_new. It then
+ *   calls sdfs_locked_stat, passing a pointer derived from param_1 (offset
  *   0x248), param_2, and the temporary object. If the helper returns non-zero, the value at
  *   uStack_18 is written to *param_3. Finally, the temporary object is destroyed and the
  *   success status is returned.
@@ -2855,12 +2855,12 @@ bool fwupdater_stat_kb_file(FwUpdater *self,void *arg2,uint32_t *arg3)
   int iv1;
   cls_105ab468 cStack_28;
   
-  cls_105ab468_new(&cStack_28);
-  iv1 = call_with_offset_lock_1048101c(self->sd_fs_obj,arg2,&cStack_28);
+  sd_file_info_new(&cStack_28);
+  iv1 = sdfs_locked_stat(self->sd_fs_obj,arg2,&cStack_28);
   if (iv1 != 0) {
     *arg3 = ((const SdFileInfo *)&cStack_28)->file_size;
   }
-  cls_105ab468_delete(&cStack_28,2);
+  sd_file_info_delete(&cStack_28,2);
   return iv1 != 0;
 }
 
@@ -3044,23 +3044,23 @@ LAB_1046a310:
  *   Invokes a helper with a member pointer and two args, storing the helper's output into a
  *   caller-provided slot on success.
  * summary:
- *   Constructs a temporary object via cls_105ab468_new, passes it along with param_2 and a
- *   member at param_1+0x248 to call_with_offset_lock_1048101c. If the helper returns non-
+ *   Constructs a temporary object via sd_file_info_new, passes it along with param_2 and a
+ *   member at param_1+0x248 to sdfs_locked_stat. If the helper returns non-
  *   zero, the value in uStack_18 is written to *param_3. The temporary object is then
  *   destroyed and the success flag is returned. The specific role of
- *   call_with_offset_lock_1048101c is unknown.
+ *   sdfs_locked_stat is unknown.
  * @end */
 bool fwupdater_stat_user_file(FwUpdater *self,void *arg2,uint32_t *arg3)
 {
   int iv1;
   cls_105ab468 cStack_28;
   
-  cls_105ab468_new(&cStack_28);
-  iv1 = call_with_offset_lock_1048101c(self->sd_fs_obj,arg2,&cStack_28);
+  sd_file_info_new(&cStack_28);
+  iv1 = sdfs_locked_stat(self->sd_fs_obj,arg2,&cStack_28);
   if (iv1 != 0) {
     *arg3 = ((const SdFileInfo *)&cStack_28)->file_size;
   }
-  cls_105ab468_delete(&cStack_28,2);
+  sd_file_info_delete(&cStack_28,2);
   return iv1 != 0;
 }
 
@@ -3208,17 +3208,17 @@ uint32_t fwupdater_prompt_eject_card(FwUpdater *self,uint32_t arg2,uint32_t arg3
   
   
   puh2 = (uint16_t *)auStack_3c;
-  cls_105ab468_new(&cStack_28);
-  iv1 = call_with_offset_lock_1048101c(self->sd_fs_obj,s_C__NOWAIT_10547400,&cStack_28);
+  sd_file_info_new(&cStack_28);
+  iv1 = sdfs_locked_stat(self->sd_fs_obj,s_C__NOWAIT_10547400,&cStack_28);
   if (iv1 == 0) {
     puh2[1] = 6;
     fwupdater_draw_text_default(self,arg2,arg3,&DAT_105a8530/*ROM*/,puh2[1]);
-    iv1 = call_helper_with_lock_104812d0(self->sd_fs_obj,&DAT_1054739e/*ROM*/);
+    iv1 = sdfs_locked_is_mounted(self->sd_fs_obj,&DAT_1054739e/*ROM*/);
     while (iv1 == 1) {
-      iv1 = call_helper_with_lock_104812d0(self->sd_fs_obj,&DAT_1054739e/*ROM*/);
+      iv1 = sdfs_locked_is_mounted(self->sd_fs_obj,&DAT_1054739e/*ROM*/);
     }
   }
-  cls_105ab468_delete(&cStack_28,2);
+  sd_file_info_delete(&cStack_28,2);
   return 1;
 }
 

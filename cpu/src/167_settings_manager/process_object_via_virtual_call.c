@@ -28,10 +28,10 @@ uint32_t process_object_via_virtual_call(int param_1,uint32_t param_2,uint16_t *
   if (piVar1 != (int *)0x0) {
     uVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
     copy_8_byte_block_if_valid(param_1 + 0x2c,(void*)(uVar2));
-    cls_105ab468_new(&_cfg_38.cStack_38);
+    sd_file_info_new(&_cfg_38.cStack_38);
     pvVar5 = *(void **)(param_1 + 4);
     pvVar3 = (void *)FUN_104779aa((int)(param_1 + 0x2c));
-    iVar4 = call_with_offset_lock_1048101c(pvVar5,pvVar3,&_cfg_38.cStack_38);
+    iVar4 = sdfs_locked_stat(pvVar5,pvVar3,&_cfg_38.cStack_38);
     if (iVar4 != 0) {
       iVar4 = 8;
       do {
@@ -51,7 +51,7 @@ uint32_t process_object_via_virtual_call(int param_1,uint32_t param_2,uint16_t *
       free_heap_if_flag_set_1045c56c(_cfg_38.auStack_18,2);
       uVar6 = 1;
     }
-    cls_105ab468_delete(&_cfg_38.cStack_38,2);
+    sd_file_info_delete(&_cfg_38.cStack_38,2);
   }
   return uVar6;
 }

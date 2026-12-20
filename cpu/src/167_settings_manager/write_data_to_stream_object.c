@@ -5,7 +5,7 @@
  *   Writes a buffer to a stream object via virtual calls, gated by a size check.
  * summary:
  *   The function calls clear_struct_fields_and_subblock, then constructs a temporary object
- *   (cls_105ab468). It calls call_with_offset_lock_1048101c with fields from param_1 and
+ *   (cls_105ab468). It calls sdfs_locked_stat with fields from param_1 and
  *   the temporary object. If the result is non-zero and a size field (uStack_1c) is less
  *   than 150000, it performs a sequence of virtual calls on the object at param_1+0x14
  *   (slots 5, 7, and 6) to process data, passing a pointer to a local variable. Finally, it
@@ -28,8 +28,8 @@ uint32_t write_data_to_stream_object(int param_1)
   
   uVar2 = 0;
   clear_struct_fields_and_subblock(param_1);
-  cls_105ab468_new(&_cfg_2c.cStack_2c);
-  iVar1 = call_with_offset_lock_1048101c(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc),&_cfg_2c.cStack_2c);
+  sd_file_info_new(&_cfg_2c.cStack_2c);
+  iVar1 = sdfs_locked_stat(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc),&_cfg_2c.cStack_2c);
   if ((iVar1 != 0) && (_cfg_2c.cStack_2c.field_0x10 < 150000)) {
     _cfg_2c.uStack_c = 0;
     iVar1 = **(int **)(param_1 + 0x14);
@@ -55,6 +55,6 @@ uint32_t write_data_to_stream_object(int param_1)
                 ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar1))[6].adj,_cfg_2c.uStack_c);
     }
   }
-  cls_105ab468_delete(&_cfg_2c.cStack_2c,2);
+  sd_file_info_delete(&_cfg_2c.cStack_2c,2);
   return uVar2;
 }

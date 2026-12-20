@@ -9304,29 +9304,29 @@
 	.SECTION	FP_105aaf08, CONST, LOCATE=0x105aaf08
 	.DATA.L	_build_and_verify_buffer_header
 	.SECTION	FP_105ab4a0, CONST, LOCATE=0x105ab4a0
-	.DATA.L	_empty_stub_10480cda
+	.DATA.L	_sdfs_locked_stub_noop
 	.SECTION	FP_105ab4a8, CONST, LOCATE=0x105ab4a8
-	.DATA.L	_call_with_two_byte_lock
+	.DATA.L	_sdfs_locked_open
 	.SECTION	FP_105ab4b0, CONST, LOCATE=0x105ab4b0
-	.DATA.L	_call_helper_with_lock_pair
+	.DATA.L	_sdfs_locked_close
 	.SECTION	FP_105ab4b8, CONST, LOCATE=0x105ab4b8
-	.DATA.L	_call_helper_with_lock_10480d58
+	.DATA.L	_sdfs_locked_read
 	.SECTION	FP_105ab4c0, CONST, LOCATE=0x105ab4c0
-	.DATA.L	_call_handler_with_lock_10480da2
+	.DATA.L	_sdfs_locked_write
 	.SECTION	FP_105ab4c8, CONST, LOCATE=0x105ab4c8
-	.DATA.L	_call_with_critical_section_10480dee
+	.DATA.L	_sdfs_locked_seek
 	.SECTION	FP_105ab4d8, CONST, LOCATE=0x105ab4d8
-	.DATA.L	_cls_105ab47c_delete
+	.DATA.L	_sdfs_locked_delete
 	.SECTION	FP_105ab4e0, CONST, LOCATE=0x105ab4e0
-	.DATA.L	_call_with_two_byte_lock
+	.DATA.L	_sdfs_locked_open
 	.SECTION	FP_105ab4e8, CONST, LOCATE=0x105ab4e8
-	.DATA.L	_call_helper_with_lock_pair
+	.DATA.L	_sdfs_locked_close
 	.SECTION	FP_105ab4f0, CONST, LOCATE=0x105ab4f0
-	.DATA.L	_call_helper_with_lock_10480d58
+	.DATA.L	_sdfs_locked_read
 	.SECTION	FP_105ab4f8, CONST, LOCATE=0x105ab4f8
-	.DATA.L	_call_handler_with_lock_10480da2
+	.DATA.L	_sdfs_locked_write
 	.SECTION	FP_105ab500, CONST, LOCATE=0x105ab500
-	.DATA.L	_call_with_critical_section_10480dee
+	.DATA.L	_sdfs_locked_seek
 	.SECTION	FP_105ab554, CONST, LOCATE=0x105ab554
 	.DATA.L	_return_0_stub_10481e06
 	.SECTION	FP_105ab55c, CONST, LOCATE=0x105ab55c

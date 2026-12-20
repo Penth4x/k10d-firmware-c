@@ -65,7 +65,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),4,7,s_Si6NOW_LOADING_10621d65 + 3,7,0xff,'\0');
   iVar4 = get_or_create_camera_object();
   piVar11 = *(int **)(iVar4 + 0xc);
-  cls_105ab468_new(&_cfg_8c.cStack_8c);
+  sd_file_info_new(&_cfg_8c.cStack_8c);
   frame_.auStack_9c[0] = 0x6a;
   frame_.auStack_9c[1] = 0x13;
   frame_.auStack_9c[2] = 0x75;
@@ -84,7 +84,7 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   frame_.auStack_9c[15] = 0x29;
   pvVar5 = (void *)heap_alloc_2(0x10);
   svc_screen_xor_cipher((SvcScreenBase *)(uintptr_t)((uint32_t)(param_1)), (int)(&frame_.auStack_9c[0]), (int)(pvVar5), (int)(0x10));
-  frame_.uStack_11c = call_with_offset_lock_1048101c(piVar11,pvVar5,&_cfg_8c.cStack_8c);
+  frame_.uStack_11c = sdfs_locked_stat(piVar11,pvVar5,&_cfg_8c.cStack_8c);
   *(uint16_t *)((int)puVar14 + 2) = 7;
   *(uint16_t *)((int)puVar14 + 6) = 0xff;
   *(uint8_t *)((int)puVar14 + 0xb) = 0;
@@ -273,6 +273,6 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
   svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)param_1),uVar6,uVar8,pcVar9,*(uint16_t *)((int)puVar14 + 2),
                *(uint16_t *)((int)puVar14 + 6),*(char *)((int)puVar14 + 0xb));
   clear_lens_update_flag(param_1);
-  cls_105ab468_delete(&_cfg_8c.cStack_8c,2);
+  sd_file_info_delete(&_cfg_8c.cStack_8c,2);
   return frame_.uStack_11c;
 }

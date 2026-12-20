@@ -6,7 +6,7 @@
  *   a string parameter and a computed offset.
  * summary:
  *   The function accesses a pointer at offset 0x14 of param_1 and calls two helper
- *   functions (call_with_offset_lock_10480e32, call_handler_with_lock_10480e6a) with fields
+ *   functions (sdfs_locked_remove, sdfs_locked_mkdir) with fields
  *   from param_1. It then performs a virtual call via the vtable at offset 0x2c. If
  *   successful, it calculates a this-adjustment from offset 0x40, calls count_string_bytes
  *   on param_2, and performs another virtual call via offset 0x44. Finally, it calls a
@@ -27,8 +27,8 @@ int dispatch_virtual_method_sequence_10478f3a(int param_1,char *param_2)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  call_with_offset_lock_10480e32(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc));
-  call_handler_with_lock_10480e6a(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 8));
+  sdfs_locked_remove(*(void **)(param_1 + 0x14),*(void **)(param_1 + 0xc));
+  sdfs_locked_mkdir(*(uint32_t *)(param_1 + 0x14),*(uint32_t *)(param_1 + 8));
   iVar4 = **(int **)(param_1 + 0x14);
   iVar4 = (((vtbl_entry*)(iVar4))[5].fn)
                     ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar4))[5].adj,

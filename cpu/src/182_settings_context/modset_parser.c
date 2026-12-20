@@ -171,10 +171,10 @@ uint32_t modset_file_exists_check(ModsetParser *self)
   svc_screen_xor_cipher((SvcScreenBase *)(uintptr_t)((uint32_t)(uintptr_t)self), (int)MODSET_FILENAME_XOR_ROM,
                (int)(uintptr_t)filename_buf, (int)MODSET_FILENAME_LEN);
   sd_fs = sdfs_from_camera();
-  cls_105ab468_new(&lock_obj);
-  exists_result = call_with_offset_lock_1048101c(sd_fs, filename_buf, &lock_obj);
+  sd_file_info_new(&lock_obj);
+  exists_result = sdfs_locked_stat(sd_fs, filename_buf, &lock_obj);
   heap_free_2(filename_buf);
-  cls_105ab468_delete(&lock_obj, 2);
+  sd_file_info_delete(&lock_obj, 2);
   return exists_result;
 }
 
@@ -250,8 +250,8 @@ uint32_t modset_tokenise(ModsetParser *self, uint8_t *token_flags)
   svc_screen_xor_cipher((SvcScreenBase *)(uintptr_t)((uint32_t)(uintptr_t)self), (int)MODSET_FILENAME_XOR_ROM,
                (int)(uintptr_t)filename_buf, (int)MODSET_FILENAME_LEN);
   sd_fs = sdfs_from_camera();
-  cls_105ab468_new((cls_105ab468 *)&_cfg_48.file_info);
-  fs_result = call_with_offset_lock_1048101c(sd_fs, filename_buf, (cls_105ab468 *)&_cfg_48.file_info);
+  sd_file_info_new((cls_105ab468 *)&_cfg_48.file_info);
+  fs_result = sdfs_locked_stat(sd_fs, filename_buf, (cls_105ab468 *)&_cfg_48.file_info);
   if (fs_result == 0) {
     read_result = 0;
   }
@@ -311,7 +311,7 @@ uint32_t modset_tokenise(ModsetParser *self, uint8_t *token_flags)
   heap_free_2((void *)line_buf);
   heap_free_2((cls_105c0074 *)tok_buf);
   heap_free_2(filename_buf);
-  cls_105ab468_delete((cls_105ab468 *)&_cfg_48.file_info, 2);
+  sd_file_info_delete((cls_105ab468 *)&_cfg_48.file_info, 2);
   return read_result;
 }
 

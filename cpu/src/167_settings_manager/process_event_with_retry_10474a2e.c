@@ -7,8 +7,8 @@
  * summary:
  *   The function validates the input object, initializes a local state structure, and
  *   enters a loop that repeatedly calls validate_iso_code_string and
- *   call_helper_with_lock_guard. It updates a flag byte based on param_3 and calls
- *   call_with_critical_section_10480f2c during the loop. If the loop completes
+ *   sdfs_locked_find_next. It updates a flag byte based on param_3 and calls
+ *   sdfs_locked_set_attr during the loop. If the loop completes
  *   successfully, it calls invoke_virtual_method_0x62001 and sets the return value to 2,
  *   otherwise 1. It cleans up local resources before returning.
  * @end */
@@ -45,13 +45,13 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
     format_integer_as_four_digits_10477702(*(void **)(param_1 + 0x14),param_2);
     _cfg_40.auStack_40[0] = 0;
     _cfg_40.auStack_40[1] = 0;
-    cls_105ab468_new(&_cfg_40.cStack_28);
+    sd_file_info_new(&_cfg_40.cStack_28);
     _cfg_40.uStack_38 = 0;
     iVar6 = *(int *)(param_1 + 4);
     pvVar2 = (void *)FUN_104779aa((int)(*(uint32_t *)(param_1 + 0x10)));
     uVar3 = FUN_10477aaa((int)(*(uint32_t *)(param_1 + 0x14)));
     *puVar7 = (uintptr_t)(&_cfg_40.auStack_40[0]);
-    iVar6 = call_inner_with_lock_pair((int)(iVar6),(void *)(pvVar2),(char *)(uVar3),(uint32_t)(0),(uint32_t)(*puVar7));
+    iVar6 = sdfs_locked_find_first((int)(iVar6),(void *)(pvVar2),(char *)(uVar3),(uint32_t)(0),(uint32_t)(*puVar7));
     if (iVar6 != 0) {
       iVar6 = 1;
       do {
@@ -66,9 +66,9 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
           }
           iVar6 = *(int *)(param_1 + 4);
           pvVar2 = (void *)FUN_10477a62((int)(*(uint32_t *)(param_1 + 0x10)));
-          iVar6 = call_with_critical_section_10480f2c(iVar6,pvVar2,(uint)bVar5);
+          iVar6 = sdfs_locked_set_attr(iVar6,pvVar2,(uint)bVar5);
         }
-        iVar4 = call_helper_with_lock_guard(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+        iVar4 = sdfs_locked_find_next(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
       } while ((iVar4 != 0) && (iVar6 == 1));
       if (iVar6 != 0) {
         *(char *)(iVar1 + 0xc) = (char)param_3;
@@ -80,8 +80,8 @@ uint32_t process_event_with_retry_10474a2e(int param_1,int param_2,int param_3)
         }
       }
     }
-    call_three_helpers_on_param(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
-    cls_105ab468_delete(&_cfg_40.cStack_28,2);
+    sdfs_locked_find_close(*(int *)(param_1 + 4),&_cfg_40.auStack_40[0]);
+    sd_file_info_delete(&_cfg_40.cStack_28,2);
   }
   return uStack_48;
 }

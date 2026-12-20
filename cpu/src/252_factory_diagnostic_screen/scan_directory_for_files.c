@@ -51,14 +51,14 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
     uStack_150 = 1;
     _cfg_48.auStack_48[0] = 0;
     _cfg_48.auStack_48[1] = 0;
-    cls_105ab468_new(&_cfg_48.cStack_30);
+    sd_file_info_new(&_cfg_48.cStack_30);
     _cfg_48.uStack_40 = 0;
     uStack_164 = 0;
     uStack_160 = 0;
     iStack_10 = 0;
     iVar4 = *(int *)((int)param_1 + 0x4c);
     *puVar6 = (uintptr_t)(&_cfg_48.auStack_48[0]);
-    iVar4 = call_inner_with_lock_pair((int)(iVar4),(void *)(acStack_148),(char *)(uRam80010b9c),(uint32_t)(0),(uint32_t)(*puVar6));
+    iVar4 = sdfs_locked_find_first((int)(iVar4),(void *)(acStack_148),(char *)(uRam80010b9c),(uint32_t)(0),(uint32_t)(*puVar6));
     if (iVar4 == 1) {
       uStack_164 = 0;
       uStack_160 = 0;
@@ -93,13 +93,13 @@ uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
             insert_sorted_list_entry(param_1,uStack_164,uVar3,&iStack_10);
           }
         }
-        iVar4 = call_helper_with_lock_guard(*(int *)((int)param_1 + 0x4c),&_cfg_48.auStack_48[0]);
+        iVar4 = sdfs_locked_find_next(*(int *)((int)param_1 + 0x4c),&_cfg_48.auStack_48[0]);
       } while (iVar4 != 0);
-      call_three_helpers_on_param(*(int *)((int)param_1 + 0x4c),&_cfg_48.auStack_48[0]);
+      sdfs_locked_find_close(*(int *)((int)param_1 + 0x4c),&_cfg_48.auStack_48[0]);
     }
     *param_3 = (*param_3 + uStack_164) - iStack_10;
     process_pending_event_list(param_1,param_2,uStack_160,uStack_164);
-    cls_105ab468_delete(&_cfg_48.cStack_30,2);
+    sd_file_info_delete(&_cfg_48.cStack_30,2);
   }
   else {
     uStack_150 = 0;
