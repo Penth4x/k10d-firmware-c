@@ -15,15 +15,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105aaebc; returns param_1
  * @end */
-void cluster_map_new(cls_105aaebc *param_1)
+void cluster_map_new(ClusterMap *self)
 
 {
-  if ((param_1 != (cls_105aaebc *)0x0) ||
-     (param_1 = (cls_105aaebc *)heap_alloc((void *)0x10), param_1 != (cls_105aaebc *)0x0)) {
-    param_1->field_0xc = (uint32_t)&DAT_105aaebc/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
-    param_1->field_0x8 = 0;
+  if ((self != NULL) ||
+     (self = (ClusterMap *)heap_alloc((void *)sizeof(ClusterMap)), self != NULL)) {
+    self->vtable = (uint32_t)&DAT_105aaebc/*ROM*/;
+    self->map = NULL;
+    self->count = 0;
+    self->cursor = 0;
   }
   return;
 }
@@ -40,12 +40,12 @@ void cluster_map_new(cls_105aaebc *param_1)
  *   flags parameter is set, it calls heap_free on the object. This matches the standard C++
  *   deleting destructor pattern (store vtable, then free if heap-allocated).
  * @end */
-void cluster_map_delete(void *param_1,uint param_2)
+void cluster_map_delete(ClusterMap *self, uint flags)
 
 {
-  if ((param_1 != 0) &&
-     (*(void **)((int)param_1 + 0xc) = &DAT_105aaebc/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != NULL) &&
+     (self->vtable = (uint32_t)&DAT_105aaebc/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -54,7 +54,7 @@ void cluster_map_delete(void *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t cluster_map_alloc(cls_105aaebc *param_1,int param_2,void *param_3)
+uint32_t cluster_map_alloc(ClusterMap *self,int pool_flags,void *size)
 
 {
   void *pvVar1;
@@ -62,12 +62,12 @@ uint32_t cluster_map_alloc(cls_105aaebc *param_1,int param_2,void *param_3)
   uint32_t uVar3;
   
   uVar3 = 0;
-  if ((param_1->field_0x0 == 0) && (param_3 != 0)) {
+  if ((self->map == NULL) && (size != 0)) {
     pvVar1 = (void *)get_system_heap();
-    iVar2 = mempool_get_block(pvVar1,param_3,param_2);
-    param_1->field_0x0 = iVar2;
+    iVar2 = mempool_get_block(pvVar1,size,pool_flags);
+    self->map = (uint8_t *)(uintptr_t)iVar2;
     if (iVar2 != 0) {
-      param_1->field_0x4 = (uintptr_t)(param_3);
+      self->count = (int)(uintptr_t)size;
       uVar3 = 1;
     }
   }
@@ -78,7 +78,7 @@ uint32_t cluster_map_alloc(cls_105aaebc *param_1,int param_2,void *param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t cluster_map_release(cls_105aaebc *param_1)
+uint32_t cluster_map_release(ClusterMap *self)
 
 {
   void *pvVar1;
@@ -86,12 +86,12 @@ uint32_t cluster_map_release(cls_105aaebc *param_1)
   uint32_t uVar3;
   
   uVar3 = 0;
-  if (param_1->field_0x0 != 0) {
+  if (self->map != NULL) {
     pvVar1 = (void *)get_system_heap();
-    iVar2 = mempool_release_block(pvVar1,(char*)(param_1) ->field_0x0);
+    iVar2 = mempool_release_block(pvVar1,self->map);
     if (iVar2 != 0) {
-      param_1->field_0x0 = 0;
-      param_1->field_0x4 = 0;
+      self->map = NULL;
+      self->count = 0;
       uVar3 = 1;
     }
   }
@@ -106,18 +106,18 @@ uint32_t cluster_map_release(cls_105aaebc *param_1)
  *   release it, returning whether it was set.
  * summary:
  *   Reads the pointer at offset 0 of the object (param_1). If non-null, it invokes
- *   fill_byte_array with that pointer, 0, and the value at offset 4 (param_1[1]). Returns
+ *   fill_byte_array with that pointer, 0, and the value at offset 4 (self->count). Returns
  *   true if the pointer was non-null. The callee fill_byte_array is not named, so the
  *   specific resource being released is unknown.
  * @end */
-bool cluster_map_clear(cls_105aaebc *param_1)
+bool cluster_map_clear(ClusterMap *self)
 
 {
   void *pvVar1;
   
-  pvVar1 = (char*)(param_1) ->field_0x0;
+  pvVar1 = self->map;
   if (pvVar1 != 0) {
-    fill_byte_array(pvVar1,0,param_1->field_0x4);
+    fill_byte_array(pvVar1,0,self->count);
   }
   return pvVar1 != 0;
 }
@@ -126,10 +126,10 @@ bool cluster_map_clear(cls_105aaebc *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-void cluster_map_set_cursor(void *param_1,uint32_t param_2)
+void cluster_map_set_cursor(ClusterMap *self,uint32_t cursor)
 
 {
-  *(uint32_t *)((int)param_1 + 8) = param_2;
+  self->cursor = cursor;
   return;
 }
 
@@ -140,10 +140,10 @@ void cluster_map_set_cursor(void *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t cluster_map_get_cursor(int param_1)
+uint32_t cluster_map_get_cursor(ClusterMap *self)
 
 {
-  return *(uint32_t *)(param_1 + 8);
+  return self->cursor;
 }
 
 /* @k10d cluster_map_find_first @ 0x1047e48c
@@ -158,12 +158,12 @@ uint32_t cluster_map_get_cursor(int param_1)
  *   directly in r4. No other side effects or state modifications are visible in this
  *   function.
  * @end */
-uint32_t cluster_map_find_first(int *param_1)
+uint32_t cluster_map_find_first(ClusterMap *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = cluster_map_scan_fwd(param_1,0);
+  uVar1 = cluster_map_scan_fwd(self,0);
   return uVar1;
 }
 
@@ -179,12 +179,12 @@ uint32_t cluster_map_find_first(int *param_1)
  *   directly back to the caller. No other side effects or memory accesses are visible in
  *   this function.
  * @end */
-uint32_t cluster_map_find_next(int *param_1,int param_2)
+uint32_t cluster_map_find_next(ClusterMap *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = cluster_map_scan_fwd(param_1,param_2 + 1);
+  uVar1 = cluster_map_scan_fwd(self,param_2 + 1);
   return uVar1;
 }
 
@@ -199,12 +199,12 @@ uint32_t cluster_map_find_next(int *param_1,int param_2)
  *   with param_1 to cluster_map_scan_back. It returns whatever cluster_map_scan_back
  *   returns. No other side effects or memory accesses are visible in this function.
  * @end */
-uint32_t cluster_map_find_prev(int *param_1,int param_2)
+uint32_t cluster_map_find_prev(ClusterMap *self,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = cluster_map_scan_back(param_1,param_2 + -1);
+  uVar1 = cluster_map_scan_back(self,param_2 + -1);
   return uVar1;
 }
 
@@ -215,16 +215,16 @@ uint32_t cluster_map_find_prev(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int cluster_map_rank_of(int *param_1,int param_2)
+int cluster_map_rank_of(ClusterMap *self,int param_2)
 
 {
   int iVar1;
   int iVar2;
   int iVar3;
   
-  iVar3 = *param_1;
+  iVar3 = (int)(uintptr_t)self->map;
   iVar1 = 0;
-  if ((iVar3 != 0) && (iVar2 = 0, 0 < param_1[1])) {
+  if ((iVar3 != 0) && (iVar2 = 0, 0 < self->count)) {
     do {
       if (*(char *)(iVar3 + iVar2) == '\x01') {
         iVar1 = iVar1 + 1;
@@ -236,7 +236,7 @@ int cluster_map_rank_of(int *param_1,int param_2)
         return iVar1;
       }
       iVar2 = iVar2 + 1;
-    } while (iVar2 < param_1[1]);
+    } while (iVar2 < self->count);
   }
   return -1;
 }
@@ -248,22 +248,22 @@ int cluster_map_rank_of(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int cluster_map_count_set(int *param_1)
+int cluster_map_count_set(ClusterMap *self)
 
 {
   int iVar1;
   int iVar2;
   
   iVar1 = 0;
-  if (*param_1 != 0) {
+  if (self->map != NULL) {
     iVar2 = 0;
-    if (0 < param_1[1]) {
+    if (0 < self->count) {
       do {
-        if (*(char *)(*param_1 + iVar2) == '\x01') {
+        if (*(char *)(self->map + iVar2) == '\x01') {
           iVar1 = iVar1 + 1;
         }
         iVar2 = iVar2 + 1;
-      } while (iVar2 < param_1[1]);
+      } while (iVar2 < self->count);
     }
   }
   return iVar1;
@@ -276,17 +276,17 @@ int cluster_map_count_set(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t cluster_map_set(int *param_1,int param_2,uint8_t param_3)
+uint32_t cluster_map_set(ClusterMap *self,int param_2,uint8_t param_3)
 
 {
   uint32_t uVar1;
   
-  if ((param_2 < 0) || (param_1[1] <= param_2)) {
+  if ((param_2 < 0) || (self->count <= param_2)) {
     uVar1 = 0;
   }
   else {
     uVar1 = 1;
-    *(uint8_t *)(*param_1 + param_2) = param_3;
+    *(uint8_t *)(self->map + param_2) = param_3;
   }
   return uVar1;
 }
@@ -295,16 +295,16 @@ uint32_t cluster_map_set(int *param_1,int param_2,uint8_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t cluster_map_get(int *param_1,int param_2)
+uint8_t cluster_map_get(ClusterMap *self,int param_2)
 
 {
   uint8_t uVar1;
   
-  if ((param_2 < 0) || (param_1[1] <= param_2)) {
+  if ((param_2 < 0) || (self->count <= param_2)) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(uint8_t *)(*param_1 + param_2);
+    uVar1 = *(uint8_t *)(self->map + param_2);
   }
   return uVar1;
 }
@@ -313,16 +313,16 @@ uint8_t cluster_map_get(int *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-int cluster_map_scan_fwd(int *param_1,int param_2)
+int cluster_map_scan_fwd(ClusterMap *self,int param_2)
 
 {
-  if (((-1 < param_2) && (param_2 < param_1[1])) && (*param_1 != 0)) {
+  if (((-1 < param_2) && (param_2 < self->count)) && (self->map != NULL)) {
     do {
-      if (*(char *)(*param_1 + param_2) == '\x01') {
+      if (*(char *)(self->map + param_2) == '\x01') {
         return param_2;
       }
       param_2 = param_2 + 1;
-    } while (param_2 < param_1[1]);
+    } while (param_2 < self->count);
   }
   return -1;
 }
@@ -331,7 +331,7 @@ int cluster_map_scan_fwd(int *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 170_settings_manager (unit names are model-proposed)
  * @end */
-int cluster_map_scan_back(int *param_1,int param_2)
+int cluster_map_scan_back(ClusterMap *self,int param_2)
 
 {
   int iVar1;
@@ -339,9 +339,9 @@ int cluster_map_scan_back(int *param_1,int param_2)
   
   iVar1 = -1;
   iVar2 = iVar1;
-  if (((-1 < param_2) && (param_2 < param_1[1])) && (*param_1 != 0)) {
+  if (((-1 < param_2) && (param_2 < self->count)) && (self->map != NULL)) {
     for (; (iVar2 = iVar1, -1 < param_2 &&
-           (iVar2 = param_2, *(char *)(*param_1 + param_2) != '\x01')); param_2 = param_2 + -1) {
+           (iVar2 = param_2, *(char *)(self->map + param_2) != '\x01')); param_2 = param_2 + -1) {
     }
   }
   return iVar2;

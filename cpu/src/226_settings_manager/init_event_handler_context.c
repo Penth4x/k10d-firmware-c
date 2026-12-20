@@ -31,9 +31,9 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   
   process_three_string_slots_per_entry(param_1);
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  uVar1 = cluster_map_find_first(param_4);
+  uVar1 = cluster_map_find_first((ClusterMap *)(uintptr_t)(param_4));
   uVar5 = 0;
-  for (; 0 < (int)uVar1; uVar1 = cluster_map_find_next(param_4,uVar1)) {
+  for (; 0 < (int)uVar1; uVar1 = cluster_map_find_next((ClusterMap *)(uintptr_t)(param_4), uVar1)) {
     iVar2 = cluster_map2_get_a(param_4,uVar1);
     if (iVar2 == 1) {
       uVar5 = uVar1 & 0xffff;

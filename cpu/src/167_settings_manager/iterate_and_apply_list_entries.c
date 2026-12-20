@@ -20,7 +20,7 @@ int iterate_and_apply_list_entries(int param_1,uint32_t param_2,int *param_3)
   iVar4 = 0;
   if (iVar1 != 0) {
     iVar4 = 1;
-    uVar2 = cluster_map_find_first(param_3);
+    uVar2 = cluster_map_find_first((ClusterMap *)(uintptr_t)(param_3));
     iVar1 = 0;
     if (0 < (int)uVar2) {
       do {
@@ -33,10 +33,10 @@ int iterate_and_apply_list_entries(int param_1,uint32_t param_2,int *param_3)
             iVar4 = 0;
           }
         }
-        uVar2 = cluster_map_find_next(param_3,uVar2);
+        uVar2 = cluster_map_find_next((ClusterMap *)(uintptr_t)(param_3), uVar2);
       } while ((0 < (int)uVar2) && (iVar4 == 1));
     }
-    iVar3 = cluster_map_count_set((int *)(param_3));
+    iVar3 = cluster_map_count_set((ClusterMap *)(uintptr_t)((int *)(param_3)));
     if (iVar1 == iVar3) {
       process_event_with_callback_104742be(param_1,param_2);
     }

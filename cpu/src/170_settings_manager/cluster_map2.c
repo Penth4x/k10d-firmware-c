@@ -21,7 +21,7 @@ int cluster_map2_new(cls_105aae94 *param_1)
 {
   if ((param_1 != (cls_105aae94 *)0x0) ||
      (param_1 = (cls_105aae94 *)heap_alloc((void *)0x18), (cls_105aaebc *)param_1 != (cls_105aaebc *)0x0)) {
-    cluster_map_new((cls_105aaebc *)param_1);
+    cluster_map_new((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1));
     ((cls_105aaebc *)param_1)->field_0xc = (uint32_t)&DAT_105aae94/*ROM*/;
     param_1->field_0x10 = 0x0;
     param_1->field_0x14 = 0x0;
@@ -43,7 +43,7 @@ void cluster_map2_delete(cls_105aae94 *param_1,uint param_2)
 {
   if (param_1 != (cls_105aae94 *)0x0) {
     param_1->field_0xc = (uint32_t)&DAT_105aae94/*ROM*/;
-    cluster_map_delete(param_1,0);
+    cluster_map_delete((ClusterMap *)(uintptr_t)(param_1), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }
@@ -74,7 +74,7 @@ uint32_t cluster_map2_alloc(cls_105aae94 *param_1,int param_2,int param_3)
   uint32_t uVar4;
   
   uVar4 = 0;
-  iVar1 = cluster_map_alloc((cls_105aaebc *)param_1,param_2,(void *)param_3);
+  iVar1 = cluster_map_alloc((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1), param_2, (void *)param_3);
   if (iVar1 != 0) {
     pvVar2 = (void *)get_system_heap();
     uVar3 = mempool_get_block(pvVar2,(void *)(param_3 << 2),param_2);
@@ -109,7 +109,7 @@ uint32_t cluster_map2_release(cls_105aae94 *param_1)
 {
   void *pvVar1;
   
-  cluster_map_release((cls_105aaebc *)param_1);
+  cluster_map_release((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1));
   pvVar1 = (void *)get_system_heap();
   mempool_release_block(pvVar1,(char*)(param_1) ->field_0x10);
   pvVar1 = (void *)get_system_heap();
@@ -126,7 +126,7 @@ bool cluster_map2_clear(cls_105aae94 *param_1)
 {
   bool bVar1;
   
-  bVar1 = cluster_map_clear((cls_105aaebc *)param_1);
+  bVar1 = cluster_map_clear((ClusterMap *)(uintptr_t)((cls_105aaebc *)param_1));
   if (bVar1) {
     fill_byte_array((char*)(param_1) ->field_0x10,0,param_1->field_0x4 << 2);
     fill_byte_array((char*)(param_1) ->field_0x14,0,param_1->field_0x4 << 2);
@@ -150,7 +150,7 @@ void cluster_map2_set_a(int *param_1,int param_2,uint32_t param_3)
 {
   char cVar1;
   
-  cVar1 = cluster_map_get(param_1,param_2);
+  cVar1 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
   if (cVar1 != '\0') {
     *(uint32_t *)(param_1[4] + param_2 * 4) = param_3;
   }
@@ -172,7 +172,7 @@ void cluster_map2_set_b(int *param_1,int param_2,uint32_t param_3)
 {
   char cVar1;
   
-  cVar1 = cluster_map_get(param_1,param_2);
+  cVar1 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
   if (cVar1 != '\0') {
     *(uint32_t *)(param_1[5] + param_2 * 4) = param_3;
   }
@@ -196,7 +196,7 @@ uint32_t cluster_map2_get_a(int *param_1,int param_2)
   char cVar2;
   uint32_t uVar1;
   
-  cVar2 = cluster_map_get(param_1,param_2);
+  cVar2 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
   if (cVar2 == '\0') {
     uVar1 = 0;
   }
@@ -223,7 +223,7 @@ uint32_t cluster_map2_get_b(int *param_1,int param_2)
   char cVar2;
   uint32_t uVar1;
   
-  cVar2 = cluster_map_get(param_1,param_2);
+  cVar2 = cluster_map_get((ClusterMap *)(uintptr_t)(param_1), param_2);
   if (cVar2 == '\0') {
     uVar1 = 0;
   }

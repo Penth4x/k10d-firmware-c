@@ -89,7 +89,7 @@ uint32_t process_exposure_sequence(void *param_1)
         if (iVar5 != 1) {
           return 0;
         }
-        uVar4 = cluster_map_find_first((int *)pcVar2);
+        uVar4 = cluster_map_find_first((ClusterMap *)(uintptr_t)((int *)pcVar2));
         *(short *)((int)param_1 + uVar13 * 2 + 0x130) = (short)uVar4;
         uVar4 = read_pointer_from_table(iVar12,uVar13);
         iVar5 = dispatch_three_params_and_return_offset(param_1,uVar4,(uint)*(ushort *)((int)param_1 + uVar13 * 2 + 0x130));

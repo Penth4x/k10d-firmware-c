@@ -31,7 +31,7 @@ uint32_t iterate_and_process_list_entries(int param_1,int param_2)
       else {
         iVar4 = FUN_10476cca((int)(*(uint32_t *)(param_1 + 0xc)));
         if (iVar4 != 0) {
-          cluster_map_set((int *)(param_2), (int)(iVar2), (uint8_t)(1));
+          cluster_map_set((ClusterMap *)(uintptr_t)((int *)(param_2)), (int)(iVar2), (uint8_t)(1));
         }
         iVar2 = get_value_from_struct_field(*(uint32_t *)(param_1 + 8),iVar2);
       }

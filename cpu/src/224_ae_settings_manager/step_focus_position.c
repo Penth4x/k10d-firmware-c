@@ -51,9 +51,9 @@ int step_focus_position(int param_1,int param_2)
         return 0;
       }
       uVar1 = *(uint16_t *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34);
-      uVar6 = cluster_map_count_set((int *)(iVar8));
+      uVar6 = cluster_map_count_set((ClusterMap *)(uintptr_t)((int *)(iVar8)));
       *(uint16_t *)(param_1 + 0xeb80) = uVar6;
-      uVar7 = cluster_map_rank_of((int *)(iVar8), (int)(uVar1));
+      uVar7 = cluster_map_rank_of((ClusterMap *)(uintptr_t)((int *)(iVar8)), (int)(uVar1));
       *(ushort *)(param_1 + 0xeb84) = uVar7;
       uVar3 = (uint)*(byte *)(param_1 + 0xeb98);
       uVar11 = (int)(*(ushort *)(param_1 + 0xeb80) - 1) / (int)uVar3;
@@ -85,20 +85,20 @@ int step_focus_position(int param_1,int param_2)
 LAB_104be494:
   if (iVar12 != 0) {
     iVar8 = (uint)*(ushort *)(param_1 + 0xeb9c) * (uint)*(byte *)(param_1 + 0xeb98);
-    uVar3 = cluster_map_find_first((int *)(param_1 + 0x874));
+    uVar3 = cluster_map_find_first((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x874)));
     if (iVar8 != 0) {
       iVar8 = iVar8 + -3;
       if (2 < iVar8) {
         do {
           piVar9 = (int *)(param_1 + 0x874);
-          iVar4 = cluster_map_find_next(piVar9,uVar3);
-          iVar4 = cluster_map_find_next(piVar9,iVar4);
-          uVar3 = cluster_map_find_next(piVar9,iVar4);
+          iVar4 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar9), uVar3);
+          iVar4 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar9), iVar4);
+          uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar9), iVar4);
           iVar8 = iVar8 + -3;
         } while (-1 < iVar8);
       }
       for (iVar8 = iVar8 + 2; -1 < iVar8; iVar8 = iVar8 + -1) {
-        uVar3 = cluster_map_find_next((int *)(param_1 + 0x874),uVar3);
+        uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x874)), uVar3);
       }
     }
     iVar8 = 0;
@@ -118,7 +118,7 @@ LAB_104be494:
         iVar8 = iVar8 + 1;
         iStack_10 = iStack_10 + 0xc;
       } while ((((int)uVar3 < 999) &&
-               (uVar3 = cluster_map_find_next((int *)(param_1 + 0x874),uVar3), 0 < (int)uVar3)) &&
+               (uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x874)), uVar3), 0 < (int)uVar3)) &&
               (iVar8 < (int)(uint)*(byte *)(param_1 + 0xeb98)));
     }
     *(char *)(param_1 + 0xeb9e) = (char)iVar8;

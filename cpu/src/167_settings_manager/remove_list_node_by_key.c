@@ -15,7 +15,7 @@ void remove_list_node_by_key(int param_1,int param_2,int *param_3)
   ushort *puVar3;
   ushort *puVar4;
   
-  uVar2 = cluster_map_find_first(param_3);
+  uVar2 = cluster_map_find_first((ClusterMap *)(uintptr_t)(param_3));
   uVar2 = uVar2 & 0xffff;
   puVar3 = *(ushort **)(param_1 + 0xea4c);
   if (puVar3 != (ushort *)0x0) {
@@ -30,7 +30,7 @@ void remove_list_node_by_key(int param_1,int param_2,int *param_3)
         puVar3 = puVar4;
       }
       else {
-        uVar2 = cluster_map_find_next(param_3,uVar2);
+        uVar2 = cluster_map_find_next((ClusterMap *)(uintptr_t)(param_3), uVar2);
         uVar2 = uVar2 & 0xffff;
       }
       if (puVar3 == (ushort *)0x0) {

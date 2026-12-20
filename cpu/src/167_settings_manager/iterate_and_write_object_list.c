@@ -27,7 +27,7 @@ uint32_t iterate_and_write_object_list(int param_1,int param_2)
             (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[4].adj + param_2);
   iVar2 = iVar1;
   do {
-    cluster_map_set((int *)(param_2), (int)(iVar2), (uint8_t)(1));
+    cluster_map_set((ClusterMap *)(uintptr_t)((int *)(param_2)), (int)(iVar2), (uint8_t)(1));
     iVar2 = lookup_value_by_key(*(uint32_t *)(param_1 + 0xc),iVar2);
   } while (iVar2 != iVar1);
   return 1;
