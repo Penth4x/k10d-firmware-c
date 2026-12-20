@@ -31,7 +31,7 @@ uint32_t initialize_object_subsystem_104a347e(int param_1)
   
   iVar1 = (uint32_t)(exif_jpeg_packer_new((ExifJpegPacker *)0x0));
   iVar2 = (int)(uintptr_t)exif_jpeg_adobergb_builder_new((ExifJpegAdobeRgbBuilder *)0x0);
-  uVar3 = (uint32_t)(print_im_adobergb_block_new((cls_105b5f18 *)0x0));
+  uVar3 = (uint32_t)(print_im_adobergb_block_new((PrintImAdobeRgbBlock *)0x0));
   auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
   uVar5 = 0;
   auStack_10[1] = 0x30000;

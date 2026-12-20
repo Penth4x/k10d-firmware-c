@@ -17,26 +17,26 @@
  * summary:
  *   VERIFIED: heap_alloc(0x240) when NULL; stores vtable 0x105b5c34; returns param_1
  * @end */
-int pef_raw_exif_builder_new(cls_105b5c34 *param_1)
+PefRawExifBuilder *pef_raw_exif_builder_new(PefRawExifBuilder *self)
 
 {
-  if ((param_1 != (cls_105b5c34 *)0x0) ||
-     (param_1 = (cls_105b5c34 *)heap_alloc((void *)0x240), param_1 != (cls_105b5c34 *)0x0)) {
-    cls_105b68b0_new((cls_105b68b0 *)param_1);
-    param_1->field_0x8 = 0x105b5c34/*ROM*/;
-    cls_105b6a00_new(&param_1->field_0xc,0x13);
-    cls_105b6a00_new(&param_1->field_0x44,0x16);
-    cls_105b6a00_new(&param_1->field_0x7c,8);
-    cls_105b6a00_new(&param_1->field_0xb4,8);
-    cls_105b6aa0_new((cls_105b6aa0 *)&param_1->field_0xec,0);
-    cls_105b6a00_new(&param_1->field_0xfc,0x5b);
-    param_1->field_0x134 = 0;
-    param_1->field_0x138 = 0;
-    pef_ifd0_tag_filler_new((cls_105b5c6c *)&param_1->field_0x13c);
-    pef_exif_ifd_tag_filler_new((cls_105b5cbc *)&param_1->field_0x1a0);
-    cls_105b6554_new((cls_105b6554 *)&param_1->field_0x1d0);
+  if ((self != (PefRawExifBuilder *)0x0) ||
+     (self = (PefRawExifBuilder *)heap_alloc((void *)sizeof(PefRawExifBuilder)), self != (PefRawExifBuilder *)0x0)) {
+    cls_105b68b0_new((cls_105b68b0 *)self);
+    self->vtable = 0x105b5c34/*ROM*/;
+    cls_105b6a00_new(self->ifd0_tbl,0x13);
+    cls_105b6a00_new(self->exif_ifd_tbl,0x16);
+    cls_105b6a00_new(self->ifd1_tbl,8);
+    cls_105b6a00_new(self->ifd2_tbl,8);
+    cls_105b6aa0_new((cls_105b6aa0 *)&self->mn_hdr_base,0);
+    cls_105b6a00_new(self->makernote_tbl,0x5b);
+    self->exif_ifd_tag = (void *)0x0;
+    self->makernote_tag = (void *)0x0;
+    pef_ifd0_tag_filler_new((PefIfd0TagFiller *)&self->ifd0_filler_base);
+    pef_exif_ifd_tag_filler_new((PefExifIfdTagFiller *)&self->exif_filler_base);
+    cls_105b6554_new((cls_105b6554 *)self->mn_filler);
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d pef_raw_exif_builder_delete @ 0x1049fa42
@@ -48,23 +48,23 @@ int pef_raw_exif_builder_new(cls_105b5c34 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5c34 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void pef_raw_exif_builder_delete(cls_105b5c34 *param_1,uint param_2)
+void pef_raw_exif_builder_delete(PefRawExifBuilder *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5c34 *)0x0) {
-    param_1->field_0x8 = 0x105b5c34/*ROM*/;
-    cls_105b6554_delete((cls_105b6554 *)&param_1->field_0x1d0,2);
-    pef_exif_ifd_tag_filler_delete((cls_105b5cbc *)&param_1->field_0x1a0,2);
-    pef_ifd0_tag_filler_delete((cls_105b5c6c *)&param_1->field_0x13c,2);
-    destroy_cls_105b6a00_members(&param_1->field_0xfc,2);
-    cls_105b6aa0_delete((cls_105b6aa0 *)&param_1->field_0xec,2);
-    destroy_cls_105b6a00_members(&param_1->field_0xb4,2);
-    destroy_cls_105b6a00_members(&param_1->field_0x7c,2);
-    destroy_cls_105b6a00_members(&param_1->field_0x44,2);
-    destroy_cls_105b6a00_members(&param_1->field_0xc,2);
-    cls_105b68b0_delete((int)(param_1),(uint)(0));
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PefRawExifBuilder *)0x0) {
+    self->vtable = 0x105b5c34/*ROM*/;
+    cls_105b6554_delete((cls_105b6554 *)self->mn_filler,2);
+    pef_exif_ifd_tag_filler_delete((PefExifIfdTagFiller *)&self->exif_filler_base, 2);
+    pef_ifd0_tag_filler_delete((PefIfd0TagFiller *)&self->ifd0_filler_base, 2);
+    destroy_cls_105b6a00_members(self->makernote_tbl,2);
+    cls_105b6aa0_delete((cls_105b6aa0 *)&self->mn_hdr_base,2);
+    destroy_cls_105b6a00_members(self->ifd2_tbl,2);
+    destroy_cls_105b6a00_members(self->ifd1_tbl,2);
+    destroy_cls_105b6a00_members(self->exif_ifd_tbl,2);
+    destroy_cls_105b6a00_members(self->ifd0_tbl,2);
+    cls_105b68b0_delete((int)(self),(uint)(0));
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -84,20 +84,20 @@ void pef_raw_exif_builder_delete(cls_105b5c34 *param_1,uint param_2)
  *   at offset 0x74. The pattern suggests a comprehensive initialization or reset sequence
  *   for a composite object with multiple embedded components.
  * @end */
-void pef_raw_exif_builder_init_schema(cls_105b5c34 *param_1)
+void pef_raw_exif_builder_init_schema(PefRawExifBuilder *self)
 
 {
-  pef_raw_exif_builder_build_ifd0((int)(param_1)/* B-3: stock r4 = param_1 */);
-  pef_raw_exif_builder_build_exif_ifd((int)param_1);
-  pef_raw_exif_builder_build_ifd1((int)param_1);
-  pef_raw_exif_builder_build_ifd2((int)param_1);
-  pef_raw_exif_builder_build_makernote_ifd((int)param_1);
-  pef_raw_exif_builder_layout_offsets(param_1);
-  (((vtbl_entry*)(param_1->field_0x140))[2].fn)
-            ((int)&param_1->field_0x13c + (int)((vtbl_entry*)(param_1->field_0x140))[2].adj,0);
-  (((vtbl_entry*)(param_1->field_0x1a4))[2].fn)
-            ((int)&param_1->field_0x1a0 + (int)((vtbl_entry*)(param_1->field_0x1a4))[2].adj,0);
-  initialize_object_state_104a387c((cls_105b6554 *)&param_1->field_0x1d0);
+  pef_raw_exif_builder_build_ifd0(self);
+  pef_raw_exif_builder_build_exif_ifd(self);
+  pef_raw_exif_builder_build_ifd1(self);
+  pef_raw_exif_builder_build_ifd2(self);
+  pef_raw_exif_builder_build_makernote_ifd(self);
+  pef_raw_exif_builder_layout_offsets(self);
+  (((vtbl_entry*)(self->ifd0_filler_vtbl))[2].fn)
+            ((int)&self->ifd0_filler_base + (int)((vtbl_entry*)(self->ifd0_filler_vtbl))[2].adj,0);
+  (((vtbl_entry*)(self->exif_filler_vtbl))[2].fn)
+            ((int)&self->exif_filler_base + (int)((vtbl_entry*)(self->exif_filler_vtbl))[2].adj,0);
+  initialize_object_state_104a387c((cls_105b6554 *)self->mn_filler);
   return;
 }
 
@@ -127,14 +127,14 @@ uint32_t pef_raw_exif_builder_is_ready(void)
  *   iterate_and_invoke_virtual_method is unknown, so the specific subsystem or operation
  *   cannot be determined. No other side effects are visible in this function.
  * @end */
-void pef_raw_exif_builder_reset_ifds(cls_105b5c34 *param_1)
+void pef_raw_exif_builder_reset_ifds(PefRawExifBuilder *self)
 
 {
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0xc);
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0x44);
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0x7c);
-  iterate_and_invoke_virtual_method((uint)(uintptr_t)&param_1->field_0xb4);
-  iterate_and_invoke_virtual_method(param_1->field_0xf0);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->ifd0_tbl);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->exif_ifd_tbl);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->ifd1_tbl);
+  iterate_and_invoke_virtual_method((uint)(uintptr_t)self->ifd2_tbl);
+  iterate_and_invoke_virtual_method(self->mn_ifd_ptr);
   return;
 }
 
@@ -142,24 +142,24 @@ void pef_raw_exif_builder_reset_ifds(cls_105b5c34 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void pef_raw_exif_builder_emit_tiff(cls_105b5c34 *param_1,int *param_2,void *param_3)
+void pef_raw_exif_builder_emit_tiff(PefRawExifBuilder *self, int *param_2, void *param_3)
 
 {
   int iVar1;
   bool bVar2;
   uint32_t *puVar3;
   
-  pef_raw_exif_builder_set_image_offsets(param_1,param_3);
-  puVar3 = &param_1->field_0x13c;
+  pef_raw_exif_builder_set_image_offsets(self,param_3);
+  puVar3 = &self->ifd0_filler_base;
   set_object_field_and_invoke_virtual_104a29b0(puVar3,param_3);
-  set_object_field_and_invoke_virtual_104a29b0(&param_1->field_0x1a0,param_3);
-  set_object_field_and_invoke_virtual_104a29b0(&param_1->field_0x1d0,param_3);
-  iVar1 = write_two_byte_status_to_object((int)param_1,param_2);
-  if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0xc,param_2,(int)puVar3), bVar2))
-      && (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0x44,param_2,(int)&param_1->field_0x1a0), bVar2)
-      ) && ((bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0x7c,param_2,(int)puVar3), bVar2 &&
-            (bVar2 = dispatch_event_to_subscribers((int)&param_1->field_0xb4,param_2,(int)puVar3), bVar2)))) {
-    check_flag_then_delegate((cls_105b6aa0 *)&param_1->field_0xec,param_2,&param_1->field_0x1d0);
+  set_object_field_and_invoke_virtual_104a29b0(&self->exif_filler_base,param_3);
+  set_object_field_and_invoke_virtual_104a29b0(self->mn_filler,param_3);
+  iVar1 = write_two_byte_status_to_object((int)self,param_2);
+  if ((((iVar1 != 0) && (bVar2 = dispatch_event_to_subscribers((int)self->ifd0_tbl,param_2,(int)puVar3), bVar2))
+      && (bVar2 = dispatch_event_to_subscribers((int)self->exif_ifd_tbl,param_2,(int)&self->exif_filler_base), bVar2)
+      ) && ((bVar2 = dispatch_event_to_subscribers((int)self->ifd1_tbl,param_2,(int)puVar3), bVar2 &&
+            (bVar2 = dispatch_event_to_subscribers((int)self->ifd2_tbl,param_2,(int)puVar3), bVar2)))) {
+    check_flag_then_delegate((cls_105b6aa0 *)&self->mn_hdr_base,param_2,self->mn_filler);
   }
   return;
 }
@@ -180,7 +180,7 @@ void pef_raw_exif_builder_emit_tiff(cls_105b5c34 *param_1,int *param_2,void *par
  *   structure at offset 0xc. The final call to forward_two_params_to_helper_104a874a is
  *   made without an argument, possibly to finalize or flush the structure.
  * @end */
-void pef_raw_exif_builder_build_ifd0(int param_1)
+void pef_raw_exif_builder_build_ifd0(PefRawExifBuilder *self)
 
 {
   short sVar1;
@@ -199,7 +199,7 @@ void pef_raw_exif_builder_build_ifd0(int param_1)
   int iVar7;
   
   puVar8 = (uint32_t *)frame_.auStack_28;
-  frame_.aiStack_14[0] = param_1;
+  frame_.aiStack_14[0] = (int)(uintptr_t)self;
   piVar2 = (int *)get_or_create_singleton_object_10516ff2();
   frame_.aiStack_14[1] = 0;
   frame_.aiStack_14[2] = 0;
@@ -259,7 +259,7 @@ void pef_raw_exif_builder_build_ifd0(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void pef_raw_exif_builder_build_exif_ifd(int param_1)
+void pef_raw_exif_builder_build_exif_ifd(PefRawExifBuilder *self)
 
 {
   short sVar1;
@@ -278,7 +278,7 @@ void pef_raw_exif_builder_build_exif_ifd(int param_1)
   int iVar7;
   
   puVar8 = (uint32_t *)frame_.auStack_28;
-  frame_.aiStack_14[0] = param_1;
+  frame_.aiStack_14[0] = (int)(uintptr_t)self;
   piVar2 = (int *)get_or_init_sram_object_104a7cf2();
   frame_.aiStack_14[1] = 1;
   frame_.aiStack_14[2] = 0;
@@ -353,7 +353,7 @@ void pef_raw_exif_builder_build_exif_ifd(int param_1)
  *   0x11b, 0x128, 0x201, and 0x202. The return value of each virtual call is passed to
  *   forward_two_params_to_helper_104a874a along with param_1 + 0x7c.
  * @end */
-void pef_raw_exif_builder_build_ifd1(int param_1)
+void pef_raw_exif_builder_build_ifd1(PefRawExifBuilder *self)
 
 {
   /* stock stores this pair at fp-8, fp-4 and copies it to the field pair below */
@@ -365,11 +365,11 @@ void pef_raw_exif_builder_build_ifd1(int param_1)
   int iVar5;
   
   piVar1 = (int *)get_or_create_singleton_object_10516ff2();
-  iVar3 = param_1 + 0x7c;
+  iVar3 = (int)(uintptr_t)self->ifd1_tbl;
   iVar5 = 8;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(iVar4 + param_1 + 0x9c) = *(uint32_t *)((uint8_t *)pair_ + (iVar5 - 4));
+    *(uint32_t *)((char *)&self->ifd1_tbl[8] + iVar4) = *(uint32_t *)((uint8_t *)pair_ + (iVar5 - 4));
     iVar5 = iVar4;
   } while (iVar4 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x100);
@@ -395,7 +395,7 @@ void pef_raw_exif_builder_build_ifd1(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void pef_raw_exif_builder_build_ifd2(int param_1)
+void pef_raw_exif_builder_build_ifd2(PefRawExifBuilder *self)
 
 {
   /* stock stores this pair at fp-8, fp-4 and copies it to the field pair below */
@@ -407,11 +407,11 @@ void pef_raw_exif_builder_build_ifd2(int param_1)
   int iVar5;
   
   piVar1 = (int *)get_or_create_singleton_object_10516ff2();
-  iVar3 = param_1 + 0xb4;
+  iVar3 = (int)(uintptr_t)self->ifd2_tbl;
   iVar5 = 8;
   do {
     iVar4 = iVar5 + -4;
-    *(uint32_t *)(iVar4 + param_1 + 0xd4) = *(uint32_t *)((uint8_t *)pair_ + (iVar5 - 4));
+    *(uint32_t *)((char *)&self->ifd2_tbl[8] + iVar4) = *(uint32_t *)((uint8_t *)pair_ + (iVar5 - 4));
     iVar5 = iVar4;
   } while (iVar4 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x100);
@@ -449,7 +449,7 @@ void pef_raw_exif_builder_build_ifd2(int param_1)
  *   This appears to be a constructor or initializer that populates a large structure with
  *   data retrieved from a virtual interface.
  * @end */
-void pef_raw_exif_builder_build_makernote_ifd(int param_1)
+void pef_raw_exif_builder_build_makernote_ifd(PefRawExifBuilder *self)
 
 {
   /* stock stores this pair at fp-8, fp-4 and copies it to the field pair below */
@@ -461,11 +461,11 @@ void pef_raw_exif_builder_build_makernote_ifd(int param_1)
   int iVar5;
   
   piVar1 = (int *)get_or_create_singleton_object_104a93d0();
-  iVar4 = param_1 + 0xfc;
+  iVar4 = (int)(uintptr_t)self->makernote_tbl;
   iVar3 = 8;
   do {
     iVar5 = iVar3 + -4;
-    *(uint32_t *)(iVar5 + param_1 + 0x11c) = *(uint32_t *)((uint8_t *)pair_ + (iVar3 - 4));
+    *(uint32_t *)((char *)&self->makernote_tbl[8] + iVar5) = *(uint32_t *)((uint8_t *)pair_ + (iVar3 - 4));
     iVar3 = iVar5;
   } while (iVar5 != 0);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0);
@@ -582,7 +582,7 @@ void pef_raw_exif_builder_build_makernote_ifd(int param_1)
   forward_two_params_to_helper_104a874a(iVar4,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x5d);
   forward_two_params_to_helper_104a874a(iVar4,uVar2);
-  iVar3 = param_1 + 0xfc;
+  iVar3 = (int)(uintptr_t)self->makernote_tbl;
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x62);
   forward_two_params_to_helper_104a874a(iVar3,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x200);
@@ -651,7 +651,7 @@ void pef_raw_exif_builder_build_makernote_ifd(int param_1)
   forward_two_params_to_helper_104a874a(iVar3,uVar2);
   uVar2 = (((vtbl_entry*)(*piVar1))[4].fn)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1,0x405);
   forward_two_params_to_helper_104a874a(iVar3,uVar2);
-  *(int *)(param_1 + 0xf0) = iVar3;
+  self->mn_ifd_ptr = (uint32_t)iVar3;
   return;
 }
 
@@ -670,10 +670,9 @@ void pef_raw_exif_builder_build_makernote_ifd(int param_1)
  *   first cumulative sum, and finally sets the first field of the structure to the total
  *   size (sum of all four sub-block sizes plus 8).
  * @end */
-void pef_raw_exif_builder_layout_offsets(cls_105b5c34 *_self_p1)
+void pef_raw_exif_builder_layout_offsets(PefRawExifBuilder *self)
 
 {
-  int *param_1 = (int *)(void *)_self_p1;
   int *piVar1;
   int iVar2;
   int *piVar3;
@@ -683,32 +682,32 @@ void pef_raw_exif_builder_layout_offsets(cls_105b5c34 *_self_p1)
   int iVar7;
   int *piVar8;
   
-  iVar7 = param_1[1];
-  piVar1 = param_1 + 3;
-  param_1[0xd] = iVar7;
+  iVar7 = (int)self->tiff_hdr_size;
+  piVar1 = (int *)self->ifd0_tbl;
+  self->ifd0_tbl[10] = iVar7;
   layout_list_items_sequentially((int)piVar1);
   iVar2 = sum_two_values_plus_six(piVar1);
   iVar7 = iVar7 + iVar2;
-  piVar3 = param_1 + 0x11;
-  param_1[0x1b] = iVar7;
+  piVar3 = (int *)self->exif_ifd_tbl;
+  self->exif_ifd_tbl[10] = iVar7;
   layout_list_items_sequentially((int)piVar3);
   iVar2 = sum_two_values_plus_six(piVar3);
-  piVar8 = param_1 + 0x1f;
-  param_1[0x29] = iVar2 + iVar7;
+  piVar8 = (int *)self->ifd1_tbl;
+  self->ifd1_tbl[10] = iVar2 + iVar7;
   layout_list_items_sequentially((int)piVar8);
   iVar4 = sum_two_values_plus_six(piVar8);
-  piVar5 = param_1 + 0x2d;
-  param_1[0x37] = iVar2 + iVar7 + iVar4;
+  piVar5 = (int *)self->ifd2_tbl;
+  self->ifd2_tbl[10] = iVar2 + iVar7 + iVar4;
   layout_list_items_sequentially((int)piVar5);
-  store_pointer_in_array_and_notify((void *)param_1[0x4d],piVar3,iVar7,0);
-  param_1[0xe] = (int)piVar8;
-  param_1[0x2a] = (int)piVar5;
-  update_object_field_and_notify_104a91aa((cls_105b6aa0 *)(param_1 + 0x3b),*(int *)(param_1[0x4e] + 8));
+  store_pointer_in_array_and_notify(self->exif_ifd_tag,piVar3,iVar7,0);
+  self->ifd0_tbl[11] = (int)piVar8;
+  self->ifd1_tbl[11] = (int)piVar5;
+  update_object_field_and_notify_104a91aa((cls_105b6aa0 *)&self->mn_hdr_base,*(int *)((char *)self->makernote_tag + 8));
   iVar2 = sum_two_values_plus_six(piVar1);
   iVar4 = sum_two_values_plus_six(piVar3);
   iVar7 = sum_two_values_plus_six(piVar8);
   iVar6 = sum_two_values_plus_six(piVar5);
-  *param_1 = iVar2 + 8 + iVar4 + iVar7 + iVar6;
+  self->total_size = iVar2 + 8 + iVar4 + iVar7 + iVar6;
   return;
 }
 
@@ -726,23 +725,22 @@ void pef_raw_exif_builder_layout_offsets(cls_105b5c34 *_self_p1)
  *   objects (with a +3 & 0xfffffffc alignment). No camera-specific subsystem is evident
  *   from the code alone.
  * @end */
-void pef_raw_exif_builder_set_image_offsets(cls_105b5c34 *_self_p1,void *param_2)
+void pef_raw_exif_builder_set_image_offsets(PefRawExifBuilder *self, void *param_2)
 
 {
-  int *param_1 = (int *)(void *)_self_p1;
   int iVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   
   iVar1 = read_struct_field_by_index_104a2a78(param_2,0);
-  *(int *)(iVar1 + 0x30) = *param_1;
+  *(int *)(iVar1 + 0x30) = (int)self->total_size;
   iVar2 = read_struct_field_by_index_104a2a78(param_2,1);
-  iVar4 = *(int *)(param_1[0x4e] + 8);
-  iVar3 = sum_two_helper_results((cls_105b6aa0 *)(param_1 + 0x3b));
+  iVar4 = *(int *)((char *)self->makernote_tag + 8);
+  iVar3 = sum_two_helper_results((cls_105b6aa0 *)&self->mn_hdr_base);
   *(int *)(iVar2 + 0x30) = iVar4 + iVar3;
   iVar2 = read_struct_field_by_index_104a2a78(param_2,3);
-  *(uint *)(iVar2 + 0x30) = *param_1 + (*(int *)(iVar1 + 0x18) + 3U & 0xfffffffc);
+  *(uint *)(iVar2 + 0x30) = (int)self->total_size + (*(int *)(iVar1 + 0x18) + 3U & 0xfffffffc);
   iVar1 = read_struct_field_by_index_104a2a78(param_2,2);
   *(uint *)(iVar1 + 0x30) = *(int *)(iVar2 + 0x30) + (*(int *)(iVar2 + 0x18) + 3U & 0xfffffffc);
   return;

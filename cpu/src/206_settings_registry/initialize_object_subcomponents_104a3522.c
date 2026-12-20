@@ -27,8 +27,8 @@ uint32_t initialize_object_subcomponents_104a3522(int param_1)
   uint32_t uVar4;
   uint32_t auStack_10[2];
   
-  iVar1 = (uint32_t)(pef_tiff_packer_new((cls_105b5d3c *)0x0));
-  iVar2 = pef_raw_exif_builder_new((cls_105b5c34 *)0x0);
+  iVar1 = (uint32_t)(pef_tiff_packer_new((PefTiffPacker *)0x0));
+  iVar2 = (int)(uintptr_t)pef_raw_exif_builder_new((PefRawExifBuilder *)0x0);
   *(int *)(param_1 + 0x10) = iVar1;
   *(int *)(param_1 + 0x28) = iVar2;
   auStack_10[0] = *(uint32_t *)(param_1 + 0x38);

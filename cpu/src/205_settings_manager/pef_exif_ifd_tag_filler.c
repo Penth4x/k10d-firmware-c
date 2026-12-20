@@ -15,15 +15,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x30) when NULL; stores vtable 0x105b5cbc; returns param_1
  * @end */
-cls_105b6174 * pef_exif_ifd_tag_filler_new(cls_105b5cbc *param_1)
+PefExifIfdTagFiller *pef_exif_ifd_tag_filler_new(PefExifIfdTagFiller *self)
 
 {
-  if ((param_1 != (cls_105b5cbc *)0x0) ||
-     (param_1 = (cls_105b5cbc *)heap_alloc((void *)0x30), (cls_105b6174 *)param_1 != (cls_105b6174 *)0x0)) {
-    cls_105b6174_new((cls_105b6174 *)param_1);
-    ((cls_105b6174 *)param_1)->field_0x4 = 0x105b5cbc/*ROM*/;
+  if ((self != (PefExifIfdTagFiller *)0x0) ||
+     (self = (PefExifIfdTagFiller *)heap_alloc((void *)sizeof(PefExifIfdTagFiller)), self != (PefExifIfdTagFiller *)0x0)) {
+    cls_105b6174_new((cls_105b6174 *)self);
+    self->vtable = 0x105b5cbc/*ROM*/;
   }
-  return (cls_105b6174 *)param_1;
+  return self;
 }
 
 /* @k10d pef_exif_ifd_tag_filler_delete @ 0x104a1394
@@ -35,14 +35,14 @@ cls_105b6174 * pef_exif_ifd_tag_filler_new(cls_105b5cbc *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5cbc to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void pef_exif_ifd_tag_filler_delete(cls_105b5cbc *param_1,uint param_2)
+void pef_exif_ifd_tag_filler_delete(PefExifIfdTagFiller *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5cbc *)0x0) {
-    param_1->field_0x4 = 0x105b5cbc/*ROM*/;
-    cls_105b6174_delete((cls_105b6174 *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PefExifIfdTagFiller *)0x0) {
+    self->vtable = 0x105b5cbc/*ROM*/;
+    cls_105b6174_delete((cls_105b6174 *)self,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -52,21 +52,21 @@ void pef_exif_ifd_tag_filler_delete(cls_105b5cbc *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t pef_exif_ifd_tag_filler_prepare(cls_105b5cbc *param_1)
+uint32_t pef_exif_ifd_tag_filler_prepare(PefExifIfdTagFiller *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  (((vtbl_entry*)(param_1->field_0x4))[7].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[7].adj);
-  iVar1 = call_init_then_query_param((cls_105b6174 *)param_1);
+  (((vtbl_entry*)(self->vtable))[7].fn)
+            ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[7].adj);
+  iVar1 = call_init_then_query_param((cls_105b6174 *)self);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(param_1->field_0x4))[8].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[8].adj);
+    uVar2 = (((vtbl_entry*)(self->vtable))[8].fn)
+                      ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[8].adj);
   }
   return uVar2;
 }
@@ -109,17 +109,17 @@ uint32_t pef_exif_ifd_tag_filler_bind_images(void)
  *   Otherwise, it returns 0. The specific subsystem is not identifiable from the provided
  *   pseudocode and unknown callees.
  * @end */
-uint32_t pef_exif_ifd_tag_filler_on_tag(cls_105b5cbc *param_1,short *param_2)
+uint32_t pef_exif_ifd_tag_filler_on_tag(PefExifIfdTagFiller *self, short *param_2)
 
 {
   int iVar1;
   uint32_t uVar2;
   
   uVar2 = 1;
-  iVar1 = dispatch_event_by_code_104a1a96((uint32_t)param_1,(ushort *)(uint32_t)param_2);
+  iVar1 = dispatch_event_by_code_104a1a96((uint32_t)self,(ushort *)(uint32_t)param_2);
   if (iVar1 == 0) {
     if (*param_2 == -0x5cfe) {
-      pef_exif_ifd_tag_filler_set_cfa_pattern((uint32_t)param_1,param_2);
+      pef_exif_ifd_tag_filler_set_cfa_pattern(self, param_2);
       uVar2 = 1;
     }
     else {
@@ -133,9 +133,10 @@ uint32_t pef_exif_ifd_tag_filler_on_tag(cls_105b5cbc *param_1,short *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void pef_exif_ifd_tag_filler_set_cfa_pattern(uint32_t param_1,void *param_2)
+void pef_exif_ifd_tag_filler_set_cfa_pattern(PefExifIfdTagFiller *self, void *param_2)
 
 {
+  (void)self;
   copy_bytes_to_struct_field((int)param_2,(void *)0x105b5c2c/*ROM*/,8);
   return;
 }

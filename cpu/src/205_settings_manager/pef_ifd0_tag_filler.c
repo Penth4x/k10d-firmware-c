@@ -15,18 +15,18 @@
  * summary:
  *   VERIFIED: heap_alloc(0x64) when NULL; stores vtable 0x105b5c6c; returns param_1
  * @end */
-cls_105b5c6c * pef_ifd0_tag_filler_new(cls_105b5c6c *param_1)
+PefIfd0TagFiller *pef_ifd0_tag_filler_new(PefIfd0TagFiller *self)
 
 {
-  if ((param_1 != (cls_105b5c6c *)0x0) ||
-     (param_1 = (cls_105b5c6c *)heap_alloc((void *)100), param_1 != (cls_105b5c6c *)0x0)) {
-    cls_105d6c2c_new((cls_105d6c2c *)param_1);
-    param_1->field_0x4 = 0x105b5c6c/*ROM*/;
-    param_1->field_0x58 = 0;
-    param_1->field_0x5c = 0;
-    param_1->field_0x60 = 0;
+  if ((self != (PefIfd0TagFiller *)0x0) ||
+     (self = (PefIfd0TagFiller *)heap_alloc((void *)sizeof(PefIfd0TagFiller)), self != (PefIfd0TagFiller *)0x0)) {
+    cls_105d6c2c_new((cls_105d6c2c *)self);
+    self->vtable = 0x105b5c6c/*ROM*/;
+    self->preview_img = 0;
+    self->thumb_img = 0;
+    self->raw_img = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d pef_ifd0_tag_filler_delete @ 0x104a11b8
@@ -38,14 +38,14 @@ cls_105b5c6c * pef_ifd0_tag_filler_new(cls_105b5c6c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b5c6c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void pef_ifd0_tag_filler_delete(cls_105b5c6c *param_1,uint param_2)
+void pef_ifd0_tag_filler_delete(PefIfd0TagFiller *self, uint flags)
 
 {
-  if (param_1 != (cls_105b5c6c *)0x0) {
-    param_1->field_0x4 = 0x105b5c6c/*ROM*/;
-    cls_105d6c2c_delete((cls_105d6c2c *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PefIfd0TagFiller *)0x0) {
+    self->vtable = 0x105b5c6c/*ROM*/;
+    cls_105d6c2c_delete((cls_105d6c2c *)self,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -55,28 +55,28 @@ void pef_ifd0_tag_filler_delete(cls_105b5c6c *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t pef_ifd0_tag_filler_fill_tag(cls_105b5c6c *param_1,uint32_t param_2,int param_3,int param_4)
+uint32_t pef_ifd0_tag_filler_fill_tag(PefIfd0TagFiller *self, uint32_t param_2, int param_3, int param_4)
 
 {
   uint32_t uVar1;
   
   if (param_3 == 0) {
     if (param_4 == 0) {
-      uVar1 = (((vtbl_entry*)(param_1->field_0x4))[9].fn)
-                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[9].adj,
-                         param_2,param_1->field_0x58,0);
+      uVar1 = (((vtbl_entry*)(self->vtable))[9].fn)
+                        ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[9].adj,
+                         param_2,self->preview_img,0);
       return uVar1;
     }
     if (param_4 == 1) {
-      uVar1 = (((vtbl_entry*)(param_1->field_0x4))[9].fn)
-                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[9].adj,
-                         param_2,param_1->field_0x5c,1);
+      uVar1 = (((vtbl_entry*)(self->vtable))[9].fn)
+                        ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[9].adj,
+                         param_2,self->thumb_img,1);
       return uVar1;
     }
     if (param_4 == 2) {
-      uVar1 = (((vtbl_entry*)(param_1->field_0x4))[9].fn)
-                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[9].adj,
-                         param_2,param_1->field_0x60,0);
+      uVar1 = (((vtbl_entry*)(self->vtable))[9].fn)
+                        ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[9].adj,
+                         param_2,self->raw_img,0);
       return uVar1;
     }
   }
@@ -87,21 +87,21 @@ uint32_t pef_ifd0_tag_filler_fill_tag(cls_105b5c6c *param_1,uint32_t param_2,int
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t pef_ifd0_tag_filler_prepare(cls_105b5c6c *param_1)
+uint32_t pef_ifd0_tag_filler_prepare(PefIfd0TagFiller *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  (((vtbl_entry*)(param_1->field_0x4))[7].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[7].adj);
-  iVar1 = call_helper_and_branch_on_result((cls_105d6c2c *)param_1);
+  (((vtbl_entry*)(self->vtable))[7].fn)
+            ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[7].adj);
+  iVar1 = call_helper_and_branch_on_result((cls_105d6c2c *)self);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = (((vtbl_entry*)(param_1->field_0x4))[8].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[8].adj);
+    uVar2 = (((vtbl_entry*)(self->vtable))[8].fn)
+                      ((int)&self->img_desc + (int)((vtbl_entry*)(self->vtable))[8].adj);
   }
   return uVar2;
 }
@@ -113,10 +113,10 @@ uint32_t pef_ifd0_tag_filler_prepare(cls_105b5c6c *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void pef_ifd0_tag_filler_reset(int param_1)
+void pef_ifd0_tag_filler_reset(PefIfd0TagFiller *self)
 
 {
-  *(uint32_t *)(param_1 + 0x58) = 0;
+  self->preview_img = 0;
   return;
 }
 
@@ -134,17 +134,17 @@ void pef_ifd0_tag_filler_reset(int param_1)
  *   specific role of the helper and the struct fields is not determinable from the provided
  *   information.
  * @end */
-uint32_t pef_ifd0_tag_filler_bind_images(cls_105b5c6c *param_1)
+uint32_t pef_ifd0_tag_filler_bind_images(PefIfd0TagFiller *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_struct_field_by_index_104a2a78((char*)(param_1) ->field_0x0,3);
-  param_1->field_0x58 = uVar1;
-  uVar1 = read_struct_field_by_index_104a2a78((char*)(param_1) ->field_0x0,0);
-  param_1->field_0x5c = uVar1;
-  uVar1 = read_struct_field_by_index_104a2a78((char*)(param_1) ->field_0x0,2);
-  param_1->field_0x60 = uVar1;
+  uVar1 = read_struct_field_by_index_104a2a78(self->img_desc,3);
+  self->preview_img = uVar1;
+  uVar1 = read_struct_field_by_index_104a2a78(self->img_desc,0);
+  self->thumb_img = uVar1;
+  uVar1 = read_struct_field_by_index_104a2a78(self->img_desc,2);
+  self->raw_img = uVar1;
   return 1;
 }
 
@@ -159,17 +159,17 @@ uint32_t pef_ifd0_tag_filler_bind_images(cls_105b5c6c *param_1)
  *   dispatch_command_by_id_1051c540 and returns its result. The specific subsystem is not
  *   identifiable from the provided callees or constants.
  * @end */
-uint32_t pef_ifd0_tag_filler_on_tag(cls_105b5c6c *param_1,ushort *param_2,uint *param_3,uint32_t param_4)
+uint32_t pef_ifd0_tag_filler_on_tag(PefIfd0TagFiller *self, ushort *param_2, uint *param_3, uint32_t param_4)
 
 {
   uint32_t uVar1;
   
   if (*param_2 == 0x103) {
-    pef_ifd0_tag_filler_set_compression((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+    pef_ifd0_tag_filler_set_compression(self, (uint32_t)param_2, (uint32_t)param_3);
     uVar1 = 1;
   }
   else {
-    uVar1 = dispatch_command_by_id_1051c540((cls_105d6c2c *)param_1,param_2,param_3,param_4);
+    uVar1 = dispatch_command_by_id_1051c540((cls_105d6c2c *)self,param_2,param_3,param_4);
   }
   return uVar1;
 }
@@ -187,12 +187,13 @@ uint32_t pef_ifd0_tag_filler_on_tag(cls_105b5c6c *param_1,ushort *param_2,uint *
  *   The specific subsystem (e.g., exposure mode, flash mode) is not identifiable from the
  *   code alone.
  * @end */
-void pef_ifd0_tag_filler_set_compression(uint32_t param_1,int param_2,int param_3)
+void pef_ifd0_tag_filler_set_compression(PefIfd0TagFiller *self, int param_2, int param_3)
 
 {
   int iVar1;
   uint16_t uVar2;
   
+  (void)self;
   iVar1 = *(int *)(param_3 + 0x1c);
   uVar2 = 1;
   if (iVar1 == 1) {

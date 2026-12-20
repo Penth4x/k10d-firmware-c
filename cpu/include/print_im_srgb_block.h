@@ -6,9 +6,18 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "print_im_block_base.h"
+#include <stddef.h>
+#include <stdint.h>
 
-cls_105b5d94 * print_im_srgb_block_new(cls_105b609c *param_1);
-void print_im_srgb_block_delete(cls_105b609c *param_1,uint param_2);
+typedef struct PrintImSrgbBlock {
+  PrintImBlockBase base; /* +0x00: vtable 0x105b609c */
+} PrintImSrgbBlock;
+
+_Static_assert(sizeof(PrintImSrgbBlock) == 0x04, "PrintImSrgbBlock size");
+
+PrintImSrgbBlock *print_im_srgb_block_new(PrintImSrgbBlock *self);
+void print_im_srgb_block_delete(PrintImSrgbBlock *self, uint flags);
 uint32_t print_im_srgb_block_get_size(void);
 uint32_t print_im_srgb_block_get_data(void);
 

@@ -6,13 +6,24 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include <stddef.h>
+#include <stdint.h>
 
-cls_105b6174 * pef_exif_ifd_tag_filler_new(cls_105b5cbc *param_1);
-void pef_exif_ifd_tag_filler_delete(cls_105b5cbc *param_1,uint param_2);
-uint32_t pef_exif_ifd_tag_filler_prepare(cls_105b5cbc *param_1);
+typedef struct PefExifIfdTagFiller {
+  void *img_desc;       /* +0x00: base cls_105b6174 image descriptor */
+  uint32_t vtable;      /* +0x04: 0x105b5cbc */
+  uint8_t base_body[0x28]; /* +0x08..+0x2f */
+} PefExifIfdTagFiller;
+
+_Static_assert(sizeof(PefExifIfdTagFiller) == 0x30, "PefExifIfdTagFiller size");
+_Static_assert(offsetof(PefExifIfdTagFiller, vtable) == 0x04, "vtable offset");
+
+PefExifIfdTagFiller *pef_exif_ifd_tag_filler_new(PefExifIfdTagFiller *self);
+void pef_exif_ifd_tag_filler_delete(PefExifIfdTagFiller *self, uint flags);
+uint32_t pef_exif_ifd_tag_filler_prepare(PefExifIfdTagFiller *self);
 uint32_t pef_exif_ifd_tag_filler_reset(uint32_t param_1);
 uint32_t pef_exif_ifd_tag_filler_bind_images(void);
-uint32_t pef_exif_ifd_tag_filler_on_tag(cls_105b5cbc *param_1,short *param_2);
-void pef_exif_ifd_tag_filler_set_cfa_pattern(uint32_t param_1,void *param_2);
+uint32_t pef_exif_ifd_tag_filler_on_tag(PefExifIfdTagFiller *self, short *tag);
+void pef_exif_ifd_tag_filler_set_cfa_pattern(PefExifIfdTagFiller *self, void *tag);
 
 #endif /* PEF_EXIF_IFD_TAG_FILLER_H */

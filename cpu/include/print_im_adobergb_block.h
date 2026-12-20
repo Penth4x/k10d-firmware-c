@@ -6,9 +6,18 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "print_im_block_base.h"
+#include <stddef.h>
+#include <stdint.h>
 
-cls_105b5d94 * print_im_adobergb_block_new(cls_105b5f18 *param_1);
-void print_im_adobergb_block_delete(cls_105b5f18 *param_1,uint param_2);
+typedef struct PrintImAdobeRgbBlock {
+  PrintImBlockBase base; /* +0x00: vtable 0x105b5f18 */
+} PrintImAdobeRgbBlock;
+
+_Static_assert(sizeof(PrintImAdobeRgbBlock) == 0x04, "PrintImAdobeRgbBlock size");
+
+PrintImAdobeRgbBlock *print_im_adobergb_block_new(PrintImAdobeRgbBlock *self);
+void print_im_adobergb_block_delete(PrintImAdobeRgbBlock *self, uint flags);
 uint32_t print_im_adobergb_block_get_size(void);
 uint32_t print_im_adobergb_block_get_data(void);
 

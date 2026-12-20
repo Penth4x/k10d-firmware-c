@@ -17,15 +17,15 @@
  *   (0x80049018 and 0x8001059c), and then returns the address 0x80049018. This is a
  *   standard lazy-initialization pattern for a memory buffer or state structure.
  * @end */
-uint32_t pentax_oem_check_get_instance(void)
+PentaxOemCheck *pentax_oem_check_get_instance(void)
 
 {
   if (iRam8004901c == 0) {
     iRam8004901c = 1;
-    pentax_oem_check_new(0x80049018/*SDRAM*/);
+    pentax_oem_check_new((PentaxOemCheck *)0x80049018/*SDRAM*/);
     prepend_to_singly_linked_list((void*)0x8001059c/*SDRAM*/);
   }
-  return 0x80049018/*SDRAM*/;
+  return (PentaxOemCheck *)0x80049018/*SDRAM*/;
 }
 
 /* @k10d pentax_oem_check_is_pentax_make @ 0x104a187e
@@ -57,11 +57,11 @@ bool pentax_oem_check_is_pentax_make(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void pentax_oem_check_new(int param_1)
+void pentax_oem_check_new(PentaxOemCheck *self)
 
 {
-  if (param_1 == 0) {
-    heap_alloc((void *)1);
+  if (self == (PentaxOemCheck *)0x0) {
+    heap_alloc((void *)sizeof(PentaxOemCheck));
   }
   return;
 }
@@ -70,11 +70,11 @@ void pentax_oem_check_new(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 205_settings_manager (unit names are model-proposed)
  * @end */
-void pentax_oem_check_delete(int param_1,uint param_2)
+void pentax_oem_check_delete(PentaxOemCheck *self, uint flags)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (PentaxOemCheck *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

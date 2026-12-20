@@ -31,7 +31,7 @@ uint32_t initialize_object_subsystem_104a33da(int param_1)
   
   iVar1 = (uint32_t)(exif_jpeg_packer_new((ExifJpegPacker *)0x0));
   iVar2 = (int)(uintptr_t)exif_jpeg_srgb_builder_new((ExifJpegSrgbBuilder *)0x0);
-  uVar3 = (uint32_t)(print_im_srgb_block_new((cls_105b609c *)0x0));
+  uVar3 = (uint32_t)(print_im_srgb_block_new((PrintImSrgbBlock *)0x0));
   auStack_10[0] = *(uint32_t *)(param_1 + 0x38);
   uVar5 = 0;
   auStack_10[1] = 0x30000;
