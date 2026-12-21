@@ -298,6 +298,105 @@ void k10d_layer_a_normalize_hist(const uint32_t bins[16], uint8_t hist16[16]) {
     }
 }
 
+/* Compute real 3-channel R/G/B 16-bin histograms (normalized 0..28) + mean luma +
+ * highlight-clipping % + shadow-crush % directly from Hardware Layer A (0x8FA7AC00). */
+void k10d_layer_a_compute_rgb_stats(uint8_t hr[16], uint8_t hg[16], uint8_t hb[16],
+                                    uint32_t *out_mean_y, uint32_t *out_clip_pct, uint32_t *out_shad_pct) {
+    const uint8_t *ya  = (const uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_Y_OFF);
+    const uint8_t *cba = (const uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CB_OFF);
+    const uint8_t *cra = (const uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CR_OFF);
+
+    uint32_t br[16], bg[16], bb[16];
+    memset(br, 0, sizeof(br));
+    memset(bg, 0, sizeof(bg));
+    memset(bb, 0, sizeof(bb));
+    uint32_t sum_y = 0, clip_n = 0, shad_n = 0, total = 0;
+
+    for (int hy = 0; hy < 240; hy += 2) {
+        const uint8_t *y0 = ya + (hy << 1) * K10D_LCD_W;
+        const uint8_t *cb = cba + hy * 320;
+        const uint8_t *cr = cra + hy * 320;
+        for (int hx = 0; hx < 320; hx += 2) {
+            int32_t c = (int32_t)y0[hx << 1];
+            int32_t d = (int32_t)cb[hx] - 128;
+            int32_t e = (int32_t)cr[hx] - 128;
+            uint8_t r = clamp_u8(c + ((359 * e) >> 8));
+            uint8_t g = clamp_u8(c - ((88 * d + 183 * e) >> 8));
+            uint8_t b = clamp_u8(c + ((454 * d) >> 8));
+            br[r >> 4]++;
+            bg[g >> 4]++;
+            bb[b >> 4]++;
+            sum_y += (uint32_t)c;
+            if (c >= 235) clip_n++;
+            if (c <= 20)  shad_n++;
+            total++;
+        }
+    }
+    uint32_t mr = 1, mg = 1, mb = 1;
+    for (int i = 0; i < 16; i++) {
+        if (br[i] > mr) mr = br[i];
+        if (bg[i] > mg) mg = bg[i];
+        if (bb[i] > mb) mb = bb[i];
+    }
+    for (int i = 0; i < 16; i++) {
+        hr[i] = (uint8_t)((br[i] * 28U) / mr); if (br[i] > 0 && hr[i] == 0) hr[i] = 1;
+        hg[i] = (uint8_t)((bg[i] * 28U) / mg); if (bg[i] > 0 && hg[i] == 0) hg[i] = 1;
+        hb[i] = (uint8_t)((bb[i] * 28U) / mb); if (bb[i] > 0 && hb[i] == 0) hb[i] = 1;
+    }
+    if (out_mean_y)   *out_mean_y   = total ? (sum_y / total) : 0U;
+    if (out_clip_pct) *out_clip_pct = total ? ((clip_n * 100U) / total) : 0U;
+    if (out_shad_pct) *out_shad_pct = total ? ((shad_n * 100U) / total) : 0U;
+}
+
+/* Pentax In-Camera Photo Re-Development: transform existing Hardware Layer A (0x8FA7AC00)
+ * in-place through the live Milbeaut PRIME 3x3 Q2.10 CCM MMIO (0x40100402..0x40100412). */
+void k10d_layer_a_redevelop_ccm(uint8_t hist16[16]) {
+    int32_t m[9];
+    for (int i = 0; i < 9; i++) {
+        uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
+        m[i] = (raw & 0x800U) ? (int32_t)(raw | 0xfffff000U) : (int32_t)raw;
+    }
+    uint8_t *ya  = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_Y_OFF);
+    uint8_t *cba = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CB_OFF);
+    uint8_t *cra = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CR_OFF);
+
+    uint32_t bins[16];
+    memset(bins, 0, sizeof(bins));
+
+    for (int hy = 0; hy < 240; hy++) {
+        uint8_t *y0 = ya + (hy << 1) * K10D_LCD_W;
+        uint8_t *y1 = ya + ((hy << 1) + 1) * K10D_LCD_W;
+        uint8_t *cb = cba + hy * 320;
+        uint8_t *cr = cra + hy * 320;
+        for (int hx = 0; hx < 320; hx++) {
+            int x = hx << 1;
+            int32_t c = (int32_t)y0[x];
+            int32_t d = (int32_t)cb[hx] - 128;
+            int32_t e = (int32_t)cr[hx] - 128;
+            int32_t r = clamp_u8(c + ((359 * e) >> 8));
+            int32_t g = clamp_u8(c - ((88 * d + 183 * e) >> 8));
+            int32_t b = clamp_u8(c + ((454 * d) >> 8));
+
+            int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
+            int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
+            int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+            if (ro < 0) ro = 0; else if (ro > 255) ro = 255;
+            if (go < 0) go = 0; else if (go > 255) go = 255;
+            if (bo < 0) bo = 0; else if (bo > 255) bo = 255;
+
+            uint8_t yv = clamp_u8(( 77 * ro + 150 * go +  29 * bo) >> 8);
+            y0[x] = yv; y0[x + 1] = yv;
+            y1[x] = yv; y1[x + 1] = yv;
+            cb[hx] = clamp_u8(((-43 * ro -  85 * go + 128 * bo) >> 8) + 128);
+            cr[hx] = clamp_u8(((128 * ro - 107 * go -  21 * bo) >> 8) + 128);
+            bins[yv >> 4]++;
+        }
+    }
+    if (hist16) {
+        k10d_layer_a_normalize_hist(bins, hist16);
+    }
+}
+
 static inline void rgb565_to_rgb888(uint16_t px, int32_t *r, int32_t *g, int32_t *b) {
     int32_t r5 = (px >> 11) & 0x1f;
     int32_t g6 = (px >> 5)  & 0x3f;

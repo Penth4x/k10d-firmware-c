@@ -97,6 +97,9 @@ extern void          k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx
 extern void          k10d_layer_a_read_bgr_row(int y_half, uint8_t bgr_row[320 * 3]);
 extern void          k10d_layer_a_write_bgr_row(int y_half, const uint8_t bgr_row[320 * 3], uint32_t bins[16]);
 extern void          k10d_layer_a_normalize_hist(const uint32_t bins[16], uint8_t hist16[16]);
+extern void          k10d_layer_a_compute_rgb_stats(uint8_t hr[16], uint8_t hg[16], uint8_t hb[16],
+                                                    uint32_t *out_mean_y, uint32_t *out_clip_pct, uint32_t *out_shad_pct);
+extern void          k10d_layer_a_redevelop_ccm(uint8_t hist16[16]);
 extern void          cpucom_status_get_pkt_s(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_v(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_fh(void *status_ch, void *dst_pkt);
@@ -583,6 +586,38 @@ static int l_cam_load_bmp_layer_a(lua_State *L) {
         lua_rawseti(L, -2, i + 1);
     }
     return 3;
+}
+
+static int l_cam_layer_a_rgb_stats(lua_State *L) {
+    uint8_t hr[16], hg[16], hb[16];
+    uint32_t mean_y = 0, clip_pct = 0, shad_pct = 0;
+    k10d_layer_a_compute_rgb_stats(hr, hg, hb, &mean_y, &clip_pct, &shad_pct);
+    lua_newtable(L);
+    const char *names[3] = { "r", "g", "b" };
+    uint8_t *arrs[3] = { hr, hg, hb };
+    for (int c = 0; c < 3; c++) {
+        lua_createtable(L, 16, 0);
+        for (int i = 0; i < 16; i++) {
+            lua_pushinteger(L, (lua_Integer)arrs[c][i]);
+            lua_rawseti(L, -2, i + 1);
+        }
+        lua_setfield(L, -2, names[c]);
+    }
+    lua_pushinteger(L, (lua_Integer)mean_y);   lua_setfield(L, -2, "mean_y");
+    lua_pushinteger(L, (lua_Integer)clip_pct); lua_setfield(L, -2, "clip_pct");
+    lua_pushinteger(L, (lua_Integer)shad_pct); lua_setfield(L, -2, "shad_pct");
+    return 1;
+}
+
+static int l_cam_layer_a_redevelop(lua_State *L) {
+    uint8_t hist16[16];
+    k10d_layer_a_redevelop_ccm(hist16);
+    lua_createtable(L, 16, 0);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, (lua_Integer)hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
 }
 
 static int l_cam_list_dir(lua_State *L) {
@@ -1121,6 +1156,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"layer_a_preview",   l_cam_layer_a_preview},
     {"capture_bmp",       l_cam_capture_bmp},
     {"load_bmp_layer_a",  l_cam_load_bmp_layer_a},
+    {"layer_a_rgb_stats", l_cam_layer_a_rgb_stats},
+    {"layer_a_redevelop", l_cam_layer_a_redevelop},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -1435,6 +1472,9 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local photo_info = ''\n"
 "local photo_bytes = 0\n"
 "local photo_hist = nil\n"
+"local photo_rgb = nil\n"
+"local photo_view_mode = 1 -- 1=EXIF+Luma, 2=RGB 3-Ch Parade+Stats, 3=Clean Fullscreen\n"
+"local photo_dev_msg = ''\n"
 "\n"
 "local function load_shot_log()\n"
 "  shot_lines = {}\n"
@@ -1466,6 +1506,8 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    photo_info = ln\n"
 "    photo_bytes = fsz or 0\n"
 "    photo_hist = h\n"
+"    photo_rgb = cam.layer_a_rgb_stats()\n"
+"    photo_dev_msg = ''\n"
 "    screen = 'photo'\n"
 "    return true\n"
 "  end\n"
@@ -1475,24 +1517,54 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local function draw_photo_view()\n"
 "  ui.clear()\n"
 "  ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit alpha 0x0 showing real SD .BMP decoded in Layer A!\n"
+"  if photo_view_mode == 3 then\n"
+"    -- Clean borderless fullscreen playback (ZERO HUD over Hardware Layer A!)\n"
+"    ui.render()\n"
+"    return\n"
+"  end\n"
 "  ui.box(0, 0, 640, 44, 0x080810, 0x2E8B57, 0, 1)\n"
-"  ui.label('SD PLAYBACK [BMP -> LAYER A]', 16, 12, 0x7ED321, 16)\n"
-"  ui.label(string.format('%s  (%d KB)', photo_path, (photo_bytes // 1024)), 340, 12, 0xF5C76B, 16)\n"
-"  -- Live 16-bin Luma Histogram computed directly from decoded SD .BMP pixels\n"
-"  ui.box(464, 356, 164, 60, 0x080810, 0x2E8B57, 0, 1)\n"
-"  ui.label('LUMA HIST [BMP]', 470, 360, 0x7ED321, 14)\n"
-"  if photo_hist then\n"
-"    for i = 1, 16 do\n"
-"      local h = photo_hist[i] or 0\n"
-"      if h > 0 then\n"
-"        local bcol = (i >= 14) and 0xF5C76B or ((i <= 3) and 0x60A5FA or 0xE2E8F0)\n"
-"        ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)\n"
+"  ui.label(photo_view_mode == 2 and 'SD PLAYBACK [RGB PARADE]' or 'SD PLAYBACK [BMP -> LAYER A]', 16, 12, 0x7ED321, 16)\n"
+"  ui.label(string.format('%s (%d KB)', photo_path, (photo_bytes // 1024)), 340, 12, 0xF5C76B, 16)\n"
+"  if photo_view_mode == 2 and photo_rgb then\n"
+"    -- Frosted-glass 3-Channel R / G / B Histogram + Exposure Telemetry panel\n"
+"    ui.box(446, 56, 182, 238, 0x080810, 0x38BDF8, 0, 1)\n"
+"    ui.label('RGB HISTOGRAM [BMP]', 456, 62, 0x38BDF8, 14)\n"
+"    local chs = {\n"
+"      { lbl = 'R', arr = photo_rgb.r, col = 0xEF4444, y0 = 114 },\n"
+"      { lbl = 'G', arr = photo_rgb.g, col = 0x22C55E, y0 = 158 },\n"
+"      { lbl = 'B', arr = photo_rgb.b, col = 0x3B82F6, y0 = 202 },\n"
+"    }\n"
+"    for _, ch in ipairs(chs) do\n"
+"      ui.label(ch.lbl, 454, ch.y0 - 20, ch.col, 14)\n"
+"      for i = 1, 16 do\n"
+"        local h = ch.arr[i] or 0\n"
+"        if h > 0 then ui.box(472 + (i - 1) * 9, ch.y0 - h, 7, h, ch.col, ch.col, 0, 0) end\n"
+"      end\n"
+"    end\n"
+"    ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, 0xECEFF4, 14)\n"
+"    ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, 0xF5C76B, 14)\n"
+"    ui.label('G: Re-Dev -> ' .. recipes[3].tag, 456, 264, 0x7ED321, 14)\n"
+"  else\n"
+"    -- Live 16-bin Luma Histogram computed directly from decoded SD .BMP pixels\n"
+"    ui.box(464, 356, 164, 60, 0x080810, 0x2E8B57, 0, 1)\n"
+"    ui.label('LUMA HIST [BMP]', 470, 360, 0x7ED321, 14)\n"
+"    if photo_hist then\n"
+"      for i = 1, 16 do\n"
+"        local h = photo_hist[i] or 0\n"
+"        if h > 0 then\n"
+"          local bcol = (i >= 14) and 0xF5C76B or ((i <= 3) and 0x60A5FA or 0xE2E8F0)\n"
+"          ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)\n"
+"        end\n"
 "      end\n"
 "    end\n"
 "  end\n"
 "  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)\n"
-"  ui.label(string.sub(photo_info, 1, 74), 16, 434, 0xFFFFFF, 14)\n"
-"  ui.label('L/R: Prev/Next SD Photo  |  OK / MENU: Back to Shot Log', 16, 456, 0x9AA5B4, 14)\n"
+"  if photo_dev_msg ~= '' then\n"
+"    ui.label(photo_dev_msg, 16, 434, 0x00FF88, 14)\n"
+"  else\n"
+"    ui.label(string.sub(photo_info, 1, 74), 16, 434, 0xFFFFFF, 14)\n"
+"  end\n"
+"  ui.label('U/D: RGB/Full | L/R: Photo | G: Re-Dev PRIME B&W | OK: Back', 16, 456, 0x9AA5B4, 14)\n"
 "  ui.render()\n"
 "end\n"
 "\n"
@@ -1901,6 +1973,28 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  if screen == 'photo' then\n"
 "    if ev.menu or ev.info or ev.ok then load_shot_log(); screen = 'shots'; on_draw(); return end\n"
+"    if ev.up   then photo_view_mode = (photo_view_mode % 3) + 1; on_draw(); return end\n"
+"    if ev.down then photo_view_mode = ((photo_view_mode - 2) % 3) + 1; on_draw(); return end\n"
+"    if ev.green then\n"
+"      -- Authentic Pentax In-Camera PRIME CCM Re-Development -> saves new .BMP to SD!\n"
+"      cam.prime_set_ccm(1, recipes[3].ccm)\n"
+"      photo_hist = cam.layer_a_redevelop()\n"
+"      photo_rgb  = cam.layer_a_rgb_stats()\n"
+"      shot_count = shot_count + 1\n"
+"      local bname = string.format('K10D_%03d.BMP', shot_count)\n"
+"      local bpath = 'C:\\\\' .. bname\n"
+"      local bok, bsz = cam.capture_bmp(bpath)\n"
+"      if bok then\n"
+"        photo_path = bpath\n"
+"        photo_bytes = bsz or 0\n"
+"        local rec = string.format('#%04d %s | IN-CAM RE-DEV Tri-X 400 B&W | BW %s CCM=233/166/066\\n', shot_count, cam.rtc_now(), bname)\n"
+"        cam.append_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
+"        photo_dev_msg = string.format('RE-DEVELOPED -> %s (%d KB) [Tri-X 400 B&W PRIME CCM]', bpath, (photo_bytes // 1024))\n"
+"      end\n"
+"      apply_recipe_hw()\n"
+"      on_draw()\n"
+"      return\n"
+"    end\n"
 "    if ev.left  and shot_sel > 1 then open_shot_photo(shot_sel - 1); on_draw(); return end\n"
 "    if ev.right and shot_sel < #shot_lines then open_shot_photo(shot_sel + 1); on_draw(); return end\n"
 "    return\n"
