@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "osd_display_driver.h"
 
 /* WARNING: Type propagation algorithm not settling */
@@ -41,12 +42,12 @@ void init_object_with_two_ids_1052b824(void *obj, uint32_t *id_ptr)
     off = next_off;
   } while (next_off != 0);
   cfg_word1 = cfg_block + 1;
-  check_call_result_is_zero_1045bf0e(id_buf, cfg_word1);
-  destroy_text_widget(cfg_word1, 2);
-  destroy_text_widget(id_buf, 2);
+  gui_bounds_not_equals((const GuiBounds *)(const void *)id_buf, (const GuiBounds *)(const void *)cfg_word1);
+  gui_bounds_delete((GuiBounds *)(void *)cfg_word1, 2);
+  gui_bounds_delete((GuiBounds *)(void *)id_buf, 2);
   osd_display_driver_get_layer_b_rect(cfg_block + 1,(OsdDisplayDriver *)(uintptr_t)((void *)*id_ptr));
-  copy_struct_via_stack(tmp_buf, cfg_word1);
-  destroy_text_widget(cfg_word1, 2);
+  gui_bounds_get_size((GuiSize *)(void *)tmp_buf, (const GuiBounds *)(const void *)cfg_word1);
+  gui_bounds_delete((GuiBounds *)(void *)cfg_word1, 2);
   /* the result is the 8-byte struct copy_struct_via_stack left in tmp_buf (stock: cfg_block and
    * tmp_buf are adjacent frame slots, and the decompile read it as cfg_block + 0x14 / + 0x18) */
   ((uint32_t *)obj)[1] = ((uint32_t *)tmp_buf)[1];

@@ -27,6 +27,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "gui_drawable.h"
@@ -76,7 +77,7 @@ GuiPopupWindow *gui_popup_new(GuiPopupWindow *self, void *rect_src,
     self->popup_rect[3] = src_words[3];
     self->popup_rect[2] = src_words[2];
 
-    allocate_and_init_widget(&self->saved_rect[0]);
+    gui_bounds_new_default((GuiBounds *)(void *)(uintptr_t)(&self->saved_rect[0]));
     self->has_preview = preview_flag;
     self->preview_pos[0] = pos_pair[0];
     self->preview_pos[1] = pos_pair[1];
@@ -104,8 +105,8 @@ void gui_popup_delete(GuiPopupWindow *self, uint flags)
   if (self != (GuiPopupWindow *)0) {
     self->base.base.base.vtable = (const vtbl_entry *)GUI_VTABLE_POPUP;
     gui_point_delete((GuiPoint *)(void *)(uintptr_t)(&self->preview_pos[0]), 2);
-    destroy_text_widget(&self->saved_rect[0], 2);
-    destroy_text_widget(&self->popup_rect[0], 2);
+    gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(&self->saved_rect[0]), 2);
+    gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(&self->popup_rect[0]), 2);
     gui_container_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -299,7 +300,7 @@ void gui_popup_set_rect(GuiPopupWindow *self, void *rect_src)
   } while (prev_off != 0);
   gui_point_delete((GuiPoint *)(void *)auStack_30, 2);
   gui_point_delete((GuiPoint *)(void *)_cfg_2c.auStack_28, 2);
-  copy_eight_bytes_1045bf68(rect_ptr, rect_src);
+  gui_bounds_set_origin((GuiBounds *)(void *)rect_ptr, (const GuiPoint *)(const void *)rect_src);
   gui_point_add((GuiPoint *)(void *)_cfg_2c.auStack_28, (const GuiPoint *)(const void *)self->preview_pos, (const GuiPoint *)(const void *)_cfg_2c.auStack_20);
   copy_off = 8;
   do {
@@ -397,7 +398,7 @@ void gui_popup_move_focus_to_preview(GuiPopupWindow *self)
     *(uint32_t *)(prev_off + (int)self->saved_rect) = *(uint32_t *)((int)frame_.aiStack_2c + copy_off);
     copy_off = prev_off;
   } while (prev_off != 0);
-  destroy_text_widget(frame_.aiStack_2c + 1, 2);
+  gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(frame_.aiStack_2c + 1), 2);
   pos_x = gui_point_get_x((const GuiPoint *)(const void *)self->preview_pos);
   pos_y = gui_point_get_y((const GuiPoint *)(const void *)self->preview_pos);
   gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(drawable)), (int)(frame_.aiStack_2c[0]), (uint16_t)(pos_x & 0xffff), (uint16_t)(pos_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */

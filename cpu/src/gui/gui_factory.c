@@ -55,6 +55,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "gui_slider_bar_widget.h"
@@ -202,7 +203,7 @@ void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, v
   *local_base = 0;
   tmp_c = (void *)0x0;
   tmp_b = (void *)0x0;
-  allocate_and_init_object_1045bd94(obj_fields_plus1,0,0,0,*local_base);
+  gui_bounds_new_ltrb((GuiBounds *)(void *)obj_fields_plus1, 0, 0, 0, *local_base);
   result = (void *)0;
   off = 0x14;
   do {
@@ -293,11 +294,11 @@ void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, v
     break;
   case 0xe:
     tmp_c = (void *)gui_point_new((GuiPoint *)(void *)pair_buf, (uint32_t)(arg_c), (uint32_t)(arg_d));
-    copy_eight_bytes_1045bf68(obj_fields_plus1,tmp_c);
+    gui_bounds_set_origin((GuiBounds *)(void *)obj_fields_plus1, (const GuiPoint *)(const void *)tmp_c);
     gui_point_delete((GuiPoint *)(void *)pair_buf, 2);
     arg_c = (void *)(uint)(*((ushort *)&obj_fields[9] + 1));
     tmp_c = (void *)gui_size_new((GuiSize *)(void *)pair_lo, (uint32_t)((uint)(*(ushort *)&obj_fields[9])), (uint32_t)(arg_c));
-    copy_and_dispatch_two_params(obj_fields_plus1,tmp_c);
+    gui_bounds_set_size((GuiBounds *)(void *)obj_fields_plus1, (const GuiSize *)(const void *)tmp_c);
     gui_size_delete((GuiSize *)(void *)pair_lo, 2);
     count = 0x10;
     do {
@@ -306,7 +307,7 @@ void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, v
       count = off;
     } while (off != 0);
     ctor_ret = gui_factory_build_popup(self,copy_dst + 1);
-    destroy_text_widget(copy_dst + 1,2);
+    gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(copy_dst + 1), 2);
     result = (void *)ctor_ret;
     arg_d = tmp_b;
     break;
@@ -367,7 +368,7 @@ void * gui_factory_create_component(GuiComponentFactory *self, void *type_tag, v
   else {
     gui_comp_vcall1((GuiComponent *)(void *)tmp_c, 27, *(uint32_t *)(uintptr_t)self->osd_ctx);
   }
-  destroy_text_widget(obj_fields_plus1,2);
+  gui_bounds_delete((GuiBounds *)(void *)obj_fields_plus1, 2);
   return tmp_c;
 }
 
@@ -651,7 +652,7 @@ int gui_factory_build_popup(GuiComponentFactory *self, void *rect_src)
   pair_18[0] = pair_10[0];
   popup_ret = gui_factory_new_popup_with_preview(self, rect_copy, 0, pair_18);
   gui_point_delete((GuiPoint *)(void *)pair_18, 2);
-  destroy_text_widget(rect_copy, 2);
+  gui_bounds_delete((GuiBounds *)(void *)rect_copy, 2);
   gui_point_delete((GuiPoint *)(void *)pair_10, 2);
   return popup_ret;
 }
@@ -687,7 +688,7 @@ int gui_factory_new_popup_with_preview(GuiComponentFactory *self, void *rect_src
   } while (copy_idx != 0);
   popup_ret = (int)(uintptr_t)gui_popup_new((GuiPopupWindow *)0x0, _frm.auStack_20, (uint8_t)flags, _frm.auStack_20 + 4);
   gui_point_delete((GuiPoint *)(void *)(uintptr_t)(_frm.auStack_20 + 4), 2);
-  destroy_text_widget(_frm.auStack_20, 2);
+  gui_bounds_delete((GuiBounds *)(void *)_frm.auStack_20, 2);
   return popup_ret;
 }
 

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "rtos_msg_task.h"
@@ -666,11 +667,11 @@ void osd_display_driver_get_layer_a_rect(void *out_rect, OsdDisplayDriver *self)
   uint32_t heap_pair_b[2];
 
   ctx_arr[0] = (uint32_t ***)(ctx_arr + 5);
-  allocate_and_init_widget((uint32_t *)ctx_arr[0]);
+  gui_bounds_new_default((GuiBounds *)(void *)(uintptr_t)((uint32_t *)ctx_arr[0]));
   gui_point_new_default((GuiPoint *)(void *)heap_pair_a);
   gui_size_new_default((GuiSize *)(void *)heap_pair_b);
   gui_point_set((GuiPoint *)(void *)heap_pair_a, 0, 0);
-  copy_eight_bytes_1045bf68((uint32_t *)ctx_arr[0], heap_pair_a);
+  gui_bounds_set_origin((GuiBounds *)(void *)(uintptr_t)((uint32_t *)ctx_arr[0]), (const GuiPoint *)(const void *)heap_pair_a);
 
   mode_sel = self->tv_standard;
   if ((mode_sel == 0) || (mode_sel == 1)) {
@@ -687,7 +688,7 @@ void osd_display_driver_get_layer_a_rect(void *out_rect, OsdDisplayDriver *self)
   }
 
   gui_size_set((GuiSize *)(void *)heap_pair_b, out_width, out_height);
-  copy_and_dispatch_two_params(ctx_arr[0], heap_pair_b);
+  gui_bounds_set_size((GuiBounds *)(void *)(uintptr_t)(ctx_arr[0]), (const GuiSize *)(const void *)heap_pair_b);
 
   off = 0x10;
   do {
@@ -698,7 +699,7 @@ void osd_display_driver_get_layer_a_rect(void *out_rect, OsdDisplayDriver *self)
 
   gui_size_delete((GuiSize *)(void *)heap_pair_b, 2);
   gui_point_delete((GuiPoint *)(void *)heap_pair_a, 2);
-  destroy_text_widget(ctx_arr[0], 2);
+  gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(ctx_arr[0]), 2);
 
   off = 0x10;
   do {
@@ -735,11 +736,11 @@ void osd_display_driver_get_layer_b_rect(void *out_rect, OsdDisplayDriver *self)
   uint32_t buf_b[2];
 
   cfg_local[0] = (uint32_t ***)&cfg_local[5];
-  allocate_and_init_widget((uint32_t *)cfg_local[0]);
+  gui_bounds_new_default((GuiBounds *)(void *)(uintptr_t)((uint32_t *)cfg_local[0]));
   gui_point_new_default((GuiPoint *)(void *)buf_a);
   gui_size_new_default((GuiSize *)(void *)buf_b);
   gui_point_set((GuiPoint *)(void *)buf_a, 0, 0);
-  copy_eight_bytes_1045bf68((uint32_t *)cfg_local[0], buf_a);
+  gui_bounds_set_origin((GuiBounds *)(void *)(uintptr_t)((uint32_t *)cfg_local[0]), (const GuiPoint *)(const void *)buf_a);
 
   mode_sel = self->tv_standard;
   if ((mode_sel == 0) || (mode_sel == 1)) {
@@ -756,7 +757,7 @@ void osd_display_driver_get_layer_b_rect(void *out_rect, OsdDisplayDriver *self)
   }
 
   gui_size_set((GuiSize *)(void *)buf_b, out_width, out_height);
-  copy_and_dispatch_two_params(cfg_local[0], buf_b);
+  gui_bounds_set_size((GuiBounds *)(void *)(uintptr_t)(cfg_local[0]), (const GuiSize *)(const void *)buf_b);
 
   loop_idx = 0x10;
   do {
@@ -767,7 +768,7 @@ void osd_display_driver_get_layer_b_rect(void *out_rect, OsdDisplayDriver *self)
 
   gui_size_delete((GuiSize *)(void *)buf_b, 2);
   gui_point_delete((GuiPoint *)(void *)buf_a, 2);
-  destroy_text_widget(cfg_local[0], 2);
+  gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(cfg_local[0]), 2);
 
   loop_idx = 0x10;
   do {

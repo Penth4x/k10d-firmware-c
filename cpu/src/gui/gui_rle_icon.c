@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "gui_rle_icon.h"
@@ -116,15 +117,15 @@ void gui_rle_icon_get_bounds(int out_rect, GuiRleIcon *self)
 
   gui_point_new_default((GuiPoint *)(void *)pt);
   gui_point_set((GuiPoint *)(void *)pt, (uint32_t)self->base.x, (uint32_t)self->base.y);
-  allocate_and_init_widget(rect);
-  copy_eight_bytes_1045bf68(rect, pt);
+  gui_bounds_new_default((GuiBounds *)(void *)rect);
+  gui_bounds_set_origin((GuiBounds *)(void *)rect, (const GuiPoint *)(const void *)pt);
   entry = gui_rle_icon_lookup_entry(self);
   gui_size_new_default((GuiSize *)(void *)sz);
   gui_size_set((GuiSize *)(void *)sz, (uint32_t)*(uint16_t *)((int)entry + 0x14), (uint32_t)*(uint16_t *)((int)entry + 0x16));
-  copy_four_words(rect, sz);
+  gui_bounds_set_extent((GuiBounds *)(void *)rect, (const GuiSize *)(const void *)sz);
   for (idx = 3; idx >= 0; idx--) snap[idx] = rect[idx];
   gui_size_delete((GuiSize *)(void *)sz, 2);
-  destroy_text_widget(rect, 2);
+  gui_bounds_delete((GuiBounds *)(void *)rect, 2);
   gui_point_delete((GuiPoint *)(void *)pt, 2);
   for (idx = 3; idx >= 0; idx--) ((uint32_t *)out_rect)[idx] = snap[idx];
   return;

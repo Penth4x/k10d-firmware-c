@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 
 uint32_t compute_min_of_four_values(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 
@@ -60,12 +61,12 @@ uint32_t compute_min_of_four_values(uint32_t *param_1,uint32_t *param_2,uint32_t
   iVar4 = sum_two_object_fields(param_2);
   if ((iVar3 < iVar1) || (iVar4 < iVar2)) {
     *piVar8 = 0;
-    set_two_point_deltas(param_1,0,0,0,*piVar8);
+    gui_bounds_set_ltrb((GuiBounds *)(void *)param_1, 0, 0, 0, *piVar8);
     uVar7 = 0;
   }
   else {
     *piVar8 = iVar4;
-    set_two_point_deltas(param_1,iVar1,iVar2,iVar3,*piVar8);
+    gui_bounds_set_ltrb((GuiBounds *)(void *)param_1, iVar1, iVar2, iVar3, *piVar8);
     uVar7 = 1;
   }
   return uVar7;

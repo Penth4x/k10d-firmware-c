@@ -29,6 +29,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_drawable.h"
 #include "gui_component.h"
 
@@ -84,8 +85,8 @@ void gui_component_get_bounds_a(void *out_bounds, GuiComponent *self)
 
   vt = gui_drawable_vtable(self->drawable);
   vt[3].fn((uint8_t *)tmp_rect, (int)self->drawable + (int)vt[3].adj);
-  copy_struct_via_stack((uint8_t *)converted, (uint8_t *)tmp_rect);
-  destroy_text_widget((uint8_t *)tmp_rect, 2);
+  gui_bounds_get_size((GuiSize *)(void *)(uintptr_t)((uint8_t *)converted), (const GuiBounds *)(const void *)(uintptr_t)((uint8_t *)tmp_rect));
+  gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)((uint8_t *)tmp_rect), 2);
   out[1] = converted[1];
   out[0] = converted[0];
 }
@@ -105,8 +106,8 @@ void gui_component_get_bounds_b(void *out_bounds, GuiComponent *self)
 
   vt = gui_drawable_vtable(self->drawable);
   vt[3].fn((uint8_t *)tmp_rect, (int)self->drawable + (int)vt[3].adj);
-  copy_four_words_from_source_1045bfe8(converted, tmp_rect);
-  destroy_text_widget(tmp_rect, 2);
+  gui_bounds_get_extent((GuiSize *)(void *)converted, (const GuiBounds *)(const void *)tmp_rect);
+  gui_bounds_delete((GuiBounds *)(void *)tmp_rect, 2);
   out[1] = converted[1];
   out[0] = converted[0];
 }

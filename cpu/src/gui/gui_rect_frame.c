@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "gui_filled_rect.h"
@@ -165,11 +166,11 @@ void gui_rect_frame_get_bounds(int out_rect, GuiRectFrame *self)
   gui_point_new_default((GuiPoint *)(void *)frame_.pt_buf);
   gui_point_set((GuiPoint *)(void *)frame_.pt_buf, *self_u16, self_u16[1]);
   frame_.ptr_slots[0] = (uint8_t *)0xffffffe8;
-  allocate_and_init_widget(frame_.rect_buf);
-  copy_eight_bytes_1045bf68(frame_.rect_buf,frame_.pt_buf);
+  gui_bounds_new_default((GuiBounds *)(void *)frame_.rect_buf);
+  gui_bounds_set_origin((GuiBounds *)(void *)frame_.rect_buf, (const GuiPoint *)(const void *)frame_.pt_buf);
   gui_size_new_default((GuiSize *)(void *)frame_.tail_buf);
   gui_size_set((GuiSize *)(void *)frame_.tail_buf, self_u16[0x13], self_u16[0x14]);
-  copy_four_words(frame_.rect_buf,frame_.tail_buf);
+  gui_bounds_set_extent((GuiBounds *)(void *)frame_.rect_buf, (const GuiSize *)(const void *)frame_.tail_buf);
   frame_.ptr_slots[0] = ((uint8_t *)stk_frame + 0x0) + (int)frame_.ptr_slots[0];
   off = 0x10;
   do {
@@ -178,7 +179,7 @@ void gui_rect_frame_get_bounds(int out_rect, GuiRectFrame *self)
     off = next;
   } while (next != 0);
   gui_size_delete((GuiSize *)(void *)frame_.tail_buf, 2);
-  destroy_text_widget(frame_.rect_buf,2);
+  gui_bounds_delete((GuiBounds *)(void *)frame_.rect_buf, 2);
   gui_point_delete((GuiPoint *)(void *)frame_.pt_buf, 2);
   off = 0x10;
   do {

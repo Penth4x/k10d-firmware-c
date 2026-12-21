@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 
 uint32_t pick_min_of_four_fields(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 
@@ -56,6 +57,6 @@ uint32_t pick_min_of_four_fields(uint32_t *param_1,uint32_t *param_2,uint32_t *p
   }
   iVar4 = sum_two_object_fields(param_2);
   *piVar7 = iVar4;
-  set_two_point_deltas(param_1,iVar1,iVar2,iVar3,*piVar7);
+  gui_bounds_set_ltrb((GuiBounds *)(void *)param_1, iVar1, iVar2, iVar3, *piVar7);
   return 1;
 }

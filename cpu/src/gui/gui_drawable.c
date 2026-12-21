@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "osd_triple_buffer.h"
@@ -222,7 +223,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
         tmp_2 = read_field_at_offset_8_1045c1b4((int)rect_ptr);
         tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)rect_ptr);
         obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_38, tmp_2 + tmp_8, tmp_3);
-        copy_four_words(rect_ptr,obj_ptr);
+        gui_bounds_set_extent((GuiBounds *)(void *)rect_ptr, (const GuiSize *)(const void *)obj_ptr);
         gui_size_delete((GuiSize *)(void *)frame_.buf_38, 2);
       }
       tmp_4 = read_field_at_offset_8_1045c1b4((int)rect_ptr);
@@ -236,7 +237,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
       }
       tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)rect_ptr);
       obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_30, tmp_8, tmp_3);
-      copy_four_words(rect_ptr,obj_ptr);
+      gui_bounds_set_extent((GuiBounds *)(void *)rect_ptr, (const GuiSize *)(const void *)obj_ptr);
       gui_size_delete((GuiSize *)(void *)frame_.buf_30, 2);
       w_val = *(ushort *)(self_addr + 0x14);
       tmp_11 = abs_uint32(*(uint16_t *)(self_addr + 0x16));
@@ -268,7 +269,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
         } while (frame_.stk_84 < tmp_4);
       }
     }
-    destroy_text_widget(frame_.rect_arr + 5,2);
+    gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(frame_.rect_arr + 5), 2);
   }
   if (*(char *)(self_addr + 0x19) != '\0') {
     (((vtbl_entry*)(*(int *)(self_addr + 0x20)))[3].fn)
@@ -280,7 +281,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
       tmp_2 = read_field_at_offset_8_1045c1b4((int)frame_.buf_28);
       tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)frame_.buf_28);
       obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_18, tmp_2 + tmp_8, tmp_3);
-      copy_four_words(frame_.buf_28,obj_ptr);
+      gui_bounds_set_extent((GuiBounds *)(void *)frame_.buf_28, (const GuiSize *)(const void *)obj_ptr);
       gui_size_delete((GuiSize *)(void *)frame_.buf_18, 2);
     }
     tmp_4 = read_field_at_offset_8_1045c1b4((int)frame_.buf_28);
@@ -294,7 +295,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
     }
     tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)frame_.buf_28);
     obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_10, tmp_8, tmp_3);
-    copy_four_words(frame_.buf_28,obj_ptr);
+    gui_bounds_set_extent((GuiBounds *)(void *)frame_.buf_28, (const GuiSize *)(const void *)obj_ptr);
     gui_size_delete((GuiSize *)(void *)frame_.buf_10, 2);
     w_val = *(ushort *)(self_addr + 0x14);
     tmp_11 = abs_uint32(*(uint16_t *)(self_addr + 0x16));
@@ -325,7 +326,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
         tmp_4 = increment_callee_result_1045c1de(frame_.buf_28);
       } while (frame_.stk_88 < tmp_4);
     }
-    destroy_text_widget(frame_.buf_28,2);
+    gui_bounds_delete((GuiBounds *)(void *)frame_.buf_28, 2);
   }
   return;
 }

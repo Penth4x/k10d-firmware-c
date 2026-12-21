@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "camera_settings_store.h"
@@ -122,10 +123,10 @@ void gui_text_label_get_bounds(int out_rect, GuiTextLabel *self)
     gui_size_set_height((GuiSize *)(void *)&frame_.sz_w, (uint)self->min_h);
   }
   rect_ptr = frame_.rect_words + 1;
-  allocate_and_init_widget(rect_ptr);
-  copy_four_words(rect_ptr, &frame_.sz_w);
+  gui_bounds_new_default((GuiBounds *)(void *)rect_ptr);
+  gui_bounds_set_extent((GuiBounds *)(void *)rect_ptr, (const GuiSize *)(const void *)&frame_.sz_w);
   pt_ptr = (void *)gui_point_new((GuiPoint *)(void *)&frame_.pt_buf, (uint)self->base.x, (uint)self->base.y);
-  copy_eight_bytes_1045bf68(rect_ptr, pt_ptr);
+  gui_bounds_set_origin((GuiBounds *)(void *)rect_ptr, (const GuiPoint *)(const void *)pt_ptr);
   gui_point_delete((GuiPoint *)(void *)&frame_.pt_buf, 2);
   off = 0x10;
   do {
@@ -133,7 +134,7 @@ void gui_text_label_get_bounds(int out_rect, GuiTextLabel *self)
     *(uint32_t *)((int)frame_.copy_buf + off) = *(uint32_t *)((int)frame_.rect_words + off);
     off = next_off;
   } while (next_off != 0);
-  destroy_text_widget(rect_ptr, 2);
+  gui_bounds_delete((GuiBounds *)(void *)rect_ptr, 2);
   gui_size_delete((GuiSize *)(void *)&frame_.sz_w, 2);
   off = 0x10;
   do {

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "gui_histogram_base.h"
@@ -126,11 +127,11 @@ void gui_histogram_base_get_bounds(int out_rect, GuiHistogramBase *self)
   gui_point_new_default((GuiPoint *)(void *)frame_.pt_obj);
   gui_point_set((GuiPoint *)(void *)frame_.pt_obj, self->base.x, self->base.y);
   frame_.copy_buf[0] = (uint8_t *)0xffffffe8;
-  allocate_and_init_widget(frame_.rect_obj);
-  copy_eight_bytes_1045bf68(frame_.rect_obj, frame_.pt_obj);
+  gui_bounds_new_default((GuiBounds *)(void *)frame_.rect_obj);
+  gui_bounds_set_origin((GuiBounds *)(void *)frame_.rect_obj, (const GuiPoint *)(const void *)frame_.pt_obj);
   gui_size_new_default((GuiSize *)(void *)frame_.sz_obj);
   gui_size_set((GuiSize *)(void *)frame_.sz_obj, self->width, self->height);
-  copy_four_words(frame_.rect_obj, frame_.sz_obj);
+  gui_bounds_set_extent((GuiBounds *)(void *)frame_.rect_obj, (const GuiSize *)(const void *)frame_.sz_obj);
   frame_.copy_buf[0] = (stk_frame + 0x0) + (int)frame_.copy_buf[0];
   off = 0x10;
   do {
@@ -139,7 +140,7 @@ void gui_histogram_base_get_bounds(int out_rect, GuiHistogramBase *self)
     off = next_off;
   } while (next_off != 0);
   gui_size_delete((GuiSize *)(void *)frame_.sz_obj, 2);
-  destroy_text_widget(frame_.rect_obj, 2);
+  gui_bounds_delete((GuiBounds *)(void *)frame_.rect_obj, 2);
   gui_point_delete((GuiPoint *)(void *)frame_.pt_obj, 2);
   off = 0x10;
   do {

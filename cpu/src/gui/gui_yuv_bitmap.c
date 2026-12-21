@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "osd_display_driver.h"
@@ -115,14 +116,14 @@ void gui_yuv_bitmap_get_bounds(int out_rect, GuiYuvBitmap *self)
   gui_point_new_default((GuiPoint *)(void *)frame_.pt_obj);
   gui_point_set((GuiPoint *)(void *)frame_.pt_obj, self->base.x, self->base.y);
   frame_.copy_buf[0] = frame_.rect_obj + 1;
-  allocate_and_init_widget(frame_.copy_buf[0]);
-  copy_eight_bytes_1045bf68(frame_.copy_buf[0], frame_.pt_obj);
+  gui_bounds_new_default((GuiBounds *)(void *)(uintptr_t)(frame_.copy_buf[0]));
+  gui_bounds_set_origin((GuiBounds *)(void *)(uintptr_t)(frame_.copy_buf[0]), (const GuiPoint *)(const void *)frame_.pt_obj);
   gui_size_new_default((GuiSize *)(void *)frame_.sz_obj);
   desc_addr = (int)self->img_desc;
   if (desc_addr != 0) {
     gui_size_set((GuiSize *)(void *)frame_.sz_obj, *(uint16_t *)(desc_addr + 0xc), *(uint16_t *)(desc_addr + 0xe));
   }
-  copy_four_words(frame_.copy_buf[0], frame_.sz_obj);
+  gui_bounds_set_extent((GuiBounds *)(void *)(uintptr_t)(frame_.copy_buf[0]), (const GuiSize *)(const void *)frame_.sz_obj);
   desc_addr = 0x10;
   do {
     next_off = desc_addr + -4;
@@ -130,7 +131,7 @@ void gui_yuv_bitmap_get_bounds(int out_rect, GuiYuvBitmap *self)
     desc_addr = next_off;
   } while (next_off != 0);
   gui_size_delete((GuiSize *)(void *)frame_.sz_obj, 2);
-  destroy_text_widget(frame_.copy_buf[0], 2);
+  gui_bounds_delete((GuiBounds *)(void *)(uintptr_t)(frame_.copy_buf[0]), 2);
   gui_point_delete((GuiPoint *)(void *)frame_.pt_obj, 2);
   desc_addr = 0x10;
   do {
