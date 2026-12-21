@@ -15,6 +15,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 uint32_t sd_acmd51_read_scr(void *param_1,uint32_t *param_2)
 
 {

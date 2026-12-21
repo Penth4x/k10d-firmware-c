@@ -16,6 +16,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int sdhc_command_transfer(void *param_1,int param_2,uint32_t param_3)
 
 {
@@ -26,7 +27,7 @@ int sdhc_command_transfer(void *param_1,int param_2,uint32_t param_3)
   iVar1 = sdhc_virtual_write(param_1,param_3,1);
   iVar3 = 0;
   if (iVar1 != 0) {
-    iVar1 = shift_value_if_flag_clear(param_1,param_2);
+    iVar1 = sdhc_block_to_card_addr(param_1,param_2);
     iVar1 = sdhc_send_command_183a(param_1,iVar1);
     if ((iVar1 != 0) && (iVar1 = sdhc_wait_data_ready(param_1,1000), iVar1 != 0)) {
       iVar3 = 1;

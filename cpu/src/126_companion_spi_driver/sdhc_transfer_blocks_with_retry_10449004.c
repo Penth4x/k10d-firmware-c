@@ -9,6 +9,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int sdhc_transfer_blocks_with_retry_10449004(void *param_1,int param_2,uint param_3,int param_4)
 
 {
@@ -28,7 +29,7 @@ LAB_1044907a:
     }
   }
   else {
-    iVar1 = shift_value_if_flag_clear(param_1,param_2);
+    iVar1 = sdhc_block_to_card_addr(param_1,param_2);
     iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,2);
     if (iVar1 == 0) goto LAB_1044907a;
     do {

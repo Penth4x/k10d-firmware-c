@@ -9,6 +9,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int sdhc_transfer_blocks_with_retry_1044958a(void *param_1,int param_2,uint param_3,int param_4,int param_5)
 
 {
@@ -17,7 +18,7 @@ int sdhc_transfer_blocks_with_retry_1044958a(void *param_1,int param_2,uint para
   int iVar2;
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
-  iVar1 = shift_value_if_flag_clear(param_1,param_2);
+  iVar1 = sdhc_block_to_card_addr(param_1,param_2);
   iVar1 = sdhc_send_cmd18_read_multi(param_1,iVar1,param_5);
   if (iVar1 == 0) {
 LAB_104495f2:

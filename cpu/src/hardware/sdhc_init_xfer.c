@@ -1,4 +1,4 @@
-/* Target #95 Phase A: SdhcInitXfer verbatim consolidation (31 -> 1).
+/* Target #95 Phase B: SdhcInitXfer typed consolidation (31 -> 1).
  * 0x10449984..0x1044a4dc from cpu/src/126_companion_spi_driver/.
  */
 #include "frv_intrinsics.h"
@@ -7,13 +7,14 @@
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
 #include "sdhc_cmd_transfer.h"
+#include "sdhc_init_xfer.h"
 
 /* @k10d invoke_sdhc_buffer_write @ 0x10449984
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t invoke_sdhc_buffer_write(void *param_1,uint32_t param_2,uint32_t param_3)
+uint32_t sdhc_dma_transfer_buffer(void *param_1,uint32_t param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -41,7 +42,7 @@ uint32_t invoke_sdhc_buffer_write(void *param_1,uint32_t param_2,uint32_t param_
  *   8-byte SCR
  * @end */
 
-uint32_t sdhc_read_buffer(void *param_1,uint32_t *param_2,uint param_3)
+uint32_t sdhc_read_buffer(void *param_1,uint32_t *param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -94,7 +95,7 @@ uint32_t sdhc_read_buffer(void *param_1,uint32_t *param_2,uint param_3)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-int shift_value_if_flag_clear(void *param_1,int param_2)
+int32_t sdhc_block_to_card_addr(void *param_1,int32_t param_2)
 
 {
   if (*(char *)((int)param_1 + 0xf6) == '\0') {
@@ -108,7 +109,7 @@ int shift_value_if_flag_clear(void *param_1,int param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void wait_for_flag_clear(void *param_1)
+void sdhc_reset_cmd_line(void *param_1)
 
 {
   int iVar1;
@@ -126,7 +127,7 @@ void wait_for_flag_clear(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void wait_for_flag_at_offset_0x110(void *param_1)
+void sdhc_reset_dat_line(void *param_1)
 
 {
   int iVar1;
@@ -144,7 +145,7 @@ void wait_for_flag_at_offset_0x110(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void wait_for_subobject_flag_clear_10449af0(void *param_1)
+void sdhc_reset_all(void *param_1)
 
 {
   bool bVar1;
@@ -164,13 +165,13 @@ void wait_for_subobject_flag_clear_10449af0(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void update_object_field_with_guard(void *param_1,uint param_2)
+void sdhc_set_bus_clock_khz(void *param_1,uint32_t param_2)
 
 {
   uint uVar1;
   bool bVar2;
   
-  uVar1 = compute_bit_mask_from_threshold(param_1,param_2);
+  uVar1 = sdhc_calc_clock_divider(param_1,param_2);
   bVar2 = sdhc_is_sd_clock_enabled((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if (bVar2) {
     sdhc_set_sd_clock_enable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0);
@@ -187,7 +188,7 @@ void update_object_field_with_guard(void *param_1,uint param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint compute_bit_mask_from_threshold(void *param_1,uint param_2)
+uint32_t sdhc_calc_clock_divider(void *param_1,uint32_t param_2)
 
 {
   uint uVar1;
@@ -210,7 +211,7 @@ uint compute_bit_mask_from_threshold(void *param_1,uint param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void toggle_and_wait_for_subsystem(void *param_1,int param_2)
+void sdhc_set_internal_clock(void *param_1,int32_t param_2)
 
 {
   bool bVar1;
@@ -242,11 +243,11 @@ void toggle_and_wait_for_subsystem(void *param_1,int param_2)
  *   roles of the callees and the object at offset 0x110 are unknown.
  * @end */
 
-void set_flag_and_notify_object(void *param_1,int param_2)
+void sdhc_set_sd_clock(void *param_1,int32_t param_2)
 
 {
   if (param_2 != 0) {
-    toggle_and_wait_for_subsystem(param_1,1);
+    sdhc_set_internal_clock(param_1,1);
   }
   sdhc_set_sd_clock_enable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),(uint)(param_2 != 0));
   return;
@@ -269,7 +270,7 @@ void set_flag_and_notify_object(void *param_1,int param_2)
  *   not identifiable from the generic callee names.
  * @end */
 
-uint32_t select_and_set_mode_value(void *param_1,int param_2)
+uint32_t sdhc_set_bus_power_auto(void *param_1,int32_t param_2)
 
 {
   bool bVar1;
@@ -321,7 +322,7 @@ LAB_10449ca2:
  *   0x1044b222 with the found index and returns 1 on success, 0 otherwise.
  * @end */
 
-uint32_t find_exposure_index_by_value(void *param_1,uint param_2)
+uint32_t sdhc_set_data_timeout_ms(void *param_1,uint32_t param_2)
 
 {
   byte bVar1;
@@ -359,7 +360,7 @@ uint32_t find_exposure_index_by_value(void *param_1,uint param_2)
  *   0x1a4; if that helper returns 1, the function returns 1. Otherwise, it returns 0.
  * @end */
 
-uint32_t check_mode_condition(void *param_1,int param_2)
+uint32_t sdhc_supports_cmd_class(void *param_1,int32_t param_2)
 
 {
   int iVar1;
@@ -395,20 +396,20 @@ uint32_t check_mode_condition(void *param_1,int param_2)
  *   display, or sensor) is not identifiable from the provided callee names.
  * @end */
 
-void menu_build_prestep(void *param_1)
+void sdhc_host_hw_init(void *param_1)
 
 {
   bool bVar1;
   
-  wait_for_subobject_flag_clear_10449af0(param_1);
+  sdhc_reset_all(param_1);
   bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   while (!bVar1) {
     bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   }
-  update_object_field_with_guard(param_1,400);
-  toggle_and_wait_for_subsystem(param_1,1);
-  select_and_set_mode_value(param_1,1);
-  find_exposure_index_by_value(param_1,2000);
+  sdhc_set_bus_clock_khz(param_1,400);
+  sdhc_set_internal_clock(param_1,1);
+  sdhc_set_bus_power_auto(param_1,1);
+  sdhc_set_data_timeout_ms(param_1,2000);
   reset_sdhc_controller_regs(param_1);
   return;
 }
@@ -427,7 +428,7 @@ void menu_build_prestep(void *param_1)
  *   display) cannot be determined from the provided information.
  * @end */
 
-void screen_submod_reset(void *param_1)
+void sdhc_reset_card_state(void *param_1)
 
 {
   clear_sixteen_bytes((char *)((int)param_1 + 0x165));
@@ -458,10 +459,10 @@ uint32_t sd_card_init_worker(void *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  set_flag_and_notify_object(param_1,1);
+  sdhc_set_sd_clock(param_1,1);
   sdhc_delay_ms(param_1,1);
   sdhc_send_cmd0(param_1);
-  iVar1 = menu_build_hw_gate(param_1);
+  iVar1 = sdhc_probe_cmd8_select_table(param_1);
   uVar2 = 0;
   if (iVar1 != 0) {
     iVar1 = sd_cmd55_app_cmd(param_1,0);
@@ -469,11 +470,11 @@ uint32_t sd_card_init_worker(void *param_1)
       uVar2 = menu_build_path_A((int)param_1);
     }
     else {
-      uVar2 = menu_build_pathB_substep_driver(param_1);
+      uVar2 = sdhc_run_sd_init_steps(param_1);
     }
     *(char *)((int)param_1 + 0xdd) = (char)uVar2;
   }
-  set_flag_and_notify_object(param_1,0);
+  sdhc_set_sd_clock(param_1,0);
   return uVar2;
 }
 
@@ -492,7 +493,7 @@ uint32_t sd_card_init_worker(void *param_1)
  *   supports the required voltage.
  * @end */
 
-uint32_t menu_build_hw_gate(void *param_1)
+uint32_t sdhc_probe_cmd8_select_table(void *param_1)
 
 {
   int iVar1;
@@ -540,7 +541,7 @@ uint32_t menu_build_hw_gate(void *param_1)
  *   card initialization sequences (CMD8, ACMD41, etc.).
  * @end */
 
-uint32_t menu_build_pathB_substep_driver(void *param_1)
+uint32_t sdhc_run_sd_init_steps(void *param_1)
 
 {
   struct { int16_t adj; int16_t idx; uint32_t fn_or_off; } *pmf1;
@@ -582,7 +583,7 @@ uint32_t menu_build_pathB_substep_driver(void *param_1)
  *   it returns true.
  * @end */
 
-bool menu_build_substep0(void *param_1)
+bool sdhc_init_acmd41_sd1(void *param_1)
 
 {
   short sVar1;
@@ -629,7 +630,7 @@ bool menu_build_substep0(void *param_1)
  *   param_1+0x120, and calls free_heap_if_flagged_1044b898 to finalize the context.
  * @end */
 
-bool poll_sd_card_response(void *param_1)
+bool sdhc_init_acmd41_sd2(void *param_1)
 
 {
   short sVar1;
@@ -682,7 +683,7 @@ LAB_1044a144:
  *   second function.
  * @end */
 
-uint32_t query_value_if_flag_set(uint8_t *param_1)
+uint32_t sdhc_init_cmd2_read_cid(void *param_1)
 
 {
   int iVar1;
@@ -693,7 +694,7 @@ uint32_t query_value_if_flag_set(uint8_t *param_1)
     uVar2 = 0;
   }
   else {
-    uVar2 = init_subobject_at_offset_0x165(param_1);
+    uVar2 = sdhc_parse_cid_fields(param_1);
   }
   return uVar2;
 }
@@ -734,7 +735,7 @@ bool sd_cmd3_get_rca(void *param_1)
  *   information.
  * @end */
 
-uint32_t dispatch_on_short_field(void *param_1)
+uint32_t sdhc_init_cmd9_read_csd(void *param_1)
 
 {
   int iVar1;
@@ -745,7 +746,7 @@ uint32_t dispatch_on_short_field(void *param_1)
     uVar2 = 0;
   }
   else {
-    uVar2 = copy_two_fields_from_offset_0x17d(param_1);
+    uVar2 = sdhc_parse_csd_capacity_clock(param_1);
   }
   return uVar2;
 }
@@ -761,7 +762,7 @@ uint32_t dispatch_on_short_field(void *param_1)
  *   calls sd_acmd51_read_scr to fetch the SCR data. Returns 1 on success, 0 otherwise.
  * @end */
 
-uint32_t build_substep_371a(void *param_1)
+uint32_t sdhc_init_acmd51_read_scr(void *param_1)
 
 {
   int iVar1;
@@ -793,7 +794,7 @@ uint32_t build_substep_371a(void *param_1)
  *   is determined by the unknown callee sdhc_check_card_present.
  * @end */
 
-uint32_t sd_send_acmd_after_app_cmd(void *param_1)
+uint32_t sdhc_init_acmd42_set_cd(void *param_1)
 
 {
   int iVar1;
@@ -823,7 +824,7 @@ uint32_t sd_send_acmd_after_app_cmd(void *param_1)
  *   the context object. The specific ACMD number is not visible in the pseudocode.
  * @end */
 
-int send_sd_acmd_after_app_cmd(void *param_1)
+int32_t sdhc_init_acmd13_sd_status(void *param_1)
 
 {
   int iVar1;
@@ -903,7 +904,7 @@ uint32_t sd_select_bus_width(void *param_1)
  *   if it is.
  * @end */
 
-uint32_t build_substep_lens_query(void *param_1)
+uint32_t sdhc_init_cmd6_high_speed(void *param_1)
 
 {
   struct {
@@ -958,7 +959,7 @@ uint32_t build_substep_lens_query(void *param_1)
     uVar2 = 1;
   }
   else {
-    uVar2 = check_three_conditions_on_object(param_1);
+    uVar2 = sdhc_reread_csd_deselect_reselect(param_1);
   }
   return uVar2;
 }
@@ -976,7 +977,7 @@ uint32_t build_substep_lens_query(void *param_1)
  *   callees are unnamed, so the specific data being copied is unknown.
  * @end */
 
-uint32_t copy_two_fields_from_offset_0x17d(void *param_1)
+uint32_t sdhc_parse_csd_capacity_clock(void *param_1)
 
 {
   uint32_t uVar1;
@@ -1002,12 +1003,12 @@ uint32_t copy_two_fields_from_offset_0x17d(void *param_1)
  *   success. The specific subsystem is not identifiable from the provided information.
  * @end */
 
-uint32_t init_subobject_at_offset_0x165(uint8_t *param_1)
+uint32_t sdhc_parse_cid_fields(void *param_1)
 
 {
   uint8_t *puVar1;
   
-  puVar1 = param_1 + 0x165;
+  puVar1 = (uint8_t *)param_1 + 0x165;
   read_first_byte_1044ba24(puVar1);
   compute_value_from_high_nibble((int)puVar1);
   get_low_three_bits((int)puVar1);
@@ -1026,7 +1027,7 @@ uint32_t init_subobject_at_offset_0x165(uint8_t *param_1)
  *   subsystem is not identifiable from the available information.
  * @end */
 
-uint32_t check_three_conditions_on_object(void *param_1)
+uint32_t sdhc_reread_csd_deselect_reselect(void *param_1)
 
 {
   int iVar1;
@@ -1034,7 +1035,7 @@ uint32_t check_three_conditions_on_object(void *param_1)
   
   iVar1 = sdhc_select_card(param_1,0);
   uVar2 = 0;
-  if (((iVar1 != 0) && (iVar1 = dispatch_on_short_field(param_1), iVar1 != 0)) &&
+  if (((iVar1 != 0) && (iVar1 = sdhc_init_cmd9_read_csd(param_1), iVar1 != 0)) &&
      (iVar1 = sdhc_select_card(param_1,*(uint16_t *)((int)param_1 + 0xe0)), iVar1 != 0)) {
     uVar2 = 1;
   }

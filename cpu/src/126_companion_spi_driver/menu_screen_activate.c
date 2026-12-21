@@ -17,6 +17,7 @@
 #include "funcs.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint param_4)
 
 {
@@ -29,7 +30,7 @@ int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint para
     }
     else {
       param_1->field_0x120 = 0;
-      set_flag_and_notify_object(param_1,1);
+      sdhc_set_sd_clock(param_1,1);
       sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x1ff);
       sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x200);
       if (param_3 == 1) {
@@ -41,7 +42,7 @@ int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint para
       else {
         iVar1 = dispatch_mode_state_update_104494dc(param_1,param_2,param_3,param_4);
       }
-      set_flag_and_notify_object(param_1,0);
+      sdhc_set_sd_clock(param_1,0);
       if (iVar1 == 0) {
         param_1->field_0x120 = 1;
       }

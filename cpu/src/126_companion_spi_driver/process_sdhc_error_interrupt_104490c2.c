@@ -22,6 +22,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3,uint32_t param_4)
 
 {
@@ -34,7 +35,7 @@ int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3
   iVar1 = sdhc_virtual_write(param_1,param_4,param_3);
   iVar3 = 0;
   if (iVar1 != 0) {
-    iVar1 = shift_value_if_flag_clear(param_1,param_2);
+    iVar1 = sdhc_block_to_card_addr(param_1,param_2);
     iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,2);
     if (iVar1 != 0) {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));

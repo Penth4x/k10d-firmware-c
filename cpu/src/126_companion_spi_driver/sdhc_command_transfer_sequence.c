@@ -19,6 +19,7 @@
 #include "sdhc_cmd_transfer.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
 
 {
@@ -27,7 +28,7 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
   bool bVar3;
   int iVar4;
   
-  set_flag_and_notify_object(param_1,1);
+  sdhc_set_sd_clock(param_1,1);
   iVar4 = 0;
   if ((param_3 != (uint8_t *)0x0) &&
      (iVar1 = FUN_1044c03a((uint32_t *)((int)param_1 + 0x15c)), iVar1 == 0)) {
@@ -36,7 +37,7 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
   iVar1 = FUN_1044bfc8((int *)((int)param_1 + 0x15c), (uint32_t)(param_2));
   if (iVar1 != 0) {
     iVar1 = build_two_string_concat_buffer((uint8_t *)((int)param_1 + 0x138),param_2,param_3,param_4);
-    if ((iVar1 != 0) && (iVar1 = check_mode_condition(param_1,param_2), iVar1 == 0)) {
+    if ((iVar1 != 0) && (iVar1 = sdhc_supports_cmd_class(param_1,param_2), iVar1 == 0)) {
       uVar2 = FUN_1044bfc2((int)((uint8_t *)((int)param_1 + 0x138)));
       iVar1 = sdhc_send_cmd16_set_blklen(param_1,uVar2);
       if ((iVar1 != 0) &&
@@ -50,7 +51,7 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
         }
       }
       if ((param_2 == 8) && (iVar4 == 1)) {
-        iVar4 = check_three_conditions_on_object(param_1);
+        iVar4 = sdhc_reread_csd_deselect_reselect(param_1);
       }
       bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if ((bVar3) || (iVar4 == 0)) {
@@ -59,6 +60,6 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
       }
     }
   }
-  set_flag_and_notify_object(param_1,0);
+  sdhc_set_sd_clock(param_1,0);
   return iVar4;
 }

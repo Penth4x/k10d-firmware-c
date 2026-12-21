@@ -9,6 +9,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 uint32_t sdhc_read_block_with_retry(int param_1,uint32_t *param_2,uint param_3)
 
 {

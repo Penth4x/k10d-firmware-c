@@ -8170,23 +8170,23 @@
 	.SECTION	FP_105a1834, CONST, LOCATE=0x105a1834
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a19e0, CONST, LOCATE=0x105a19e0
-	.DATA.L	_menu_build_substep0
+	.DATA.L	_sdhc_init_acmd41_sd1
 	.SECTION	FP_105a19e8, CONST, LOCATE=0x105a19e8
-	.DATA.L	_query_value_if_flag_set
+	.DATA.L	_sdhc_init_cmd2_read_cid
 	.SECTION	FP_105a19f0, CONST, LOCATE=0x105a19f0
 	.DATA.L	_sd_cmd3_get_rca
 	.SECTION	FP_105a19f8, CONST, LOCATE=0x105a19f8
-	.DATA.L	_dispatch_on_short_field
+	.DATA.L	_sdhc_init_cmd9_read_csd
 	.SECTION	FP_105a1a00, CONST, LOCATE=0x105a1a00
 	.DATA.L	_check_and_set_state_flag
 	.SECTION	FP_105a1a08, CONST, LOCATE=0x105a1a08
-	.DATA.L	_build_substep_371a
+	.DATA.L	_sdhc_init_acmd51_read_scr
 	.SECTION	FP_105a1a10, CONST, LOCATE=0x105a1a10
-	.DATA.L	_build_substep_lens_query
+	.DATA.L	_sdhc_init_cmd6_high_speed
 	.SECTION	FP_105a1a18, CONST, LOCATE=0x105a1a18
-	.DATA.L	_sd_send_acmd_after_app_cmd
+	.DATA.L	_sdhc_init_acmd42_set_cd
 	.SECTION	FP_105a1a20, CONST, LOCATE=0x105a1a20
-	.DATA.L	_send_sd_acmd_after_app_cmd
+	.DATA.L	_sdhc_init_acmd13_sd_status
 	.SECTION	FP_105a1a28, CONST, LOCATE=0x105a1a28
 	.DATA.L	_set_sdhc_block_size_512
 	.SECTION	FP_105a1a30, CONST, LOCATE=0x105a1a30
@@ -8210,7 +8210,7 @@
 	.SECTION	FP_105a1a78, CONST, LOCATE=0x105a1a78
 	.DATA.L	_init_sdhc_data_width
 	.SECTION	FP_105a1a80, CONST, LOCATE=0x105a1a80
-	.DATA.L	_poll_sd_card_response
+	.DATA.L	_sdhc_init_acmd41_sd2
 	.SECTION	FP_105a1ac8, CONST, LOCATE=0x105a1ac8
 	.DATA.L	_return_1_stub_10447b5c
 	.SECTION	FP_105a1ad0, CONST, LOCATE=0x105a1ad0

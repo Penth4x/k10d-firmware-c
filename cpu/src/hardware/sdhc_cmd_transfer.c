@@ -9,6 +9,7 @@
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
 #include "sdhc_cmd_transfer.h"
+#include "sdhc_init_xfer.h"
 
 #define SD_CARD_STATUS_ERR_MASK 0xfdf90008U
 

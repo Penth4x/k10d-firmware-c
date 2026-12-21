@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 uint32_t process_object_state_transition_10448bfc(void *param_1)
 
 {
@@ -30,15 +31,15 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
         }
         else {
           *(uint8_t *)((int)param_1 + 0xdd) = 0;
-          set_flag_and_notify_object(param_1,0);
+          sdhc_set_sd_clock(param_1,0);
           if (*(char *)((int)param_1 + 0xf8) != '\0') {
             if (*(int *)((int)param_1 + 0x3c4) == 0) {
               *(uint8_t *)((int)param_1 + 0xf8) = 0;
               sdhc_set_high_speed((SdhcRegs *)(void *)(uintptr_t)((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110))),(int)(0));
-              update_object_field_with_guard(param_1,*(uint *)((int)param_1 + 0xec) >> 1);
+              sdhc_set_bus_clock_khz(param_1,*(uint *)((int)param_1 + 0xec) >> 1);
             }
             else if (*(int *)((int)param_1 + 0x3c4) == 1) {
-              update_object_field_with_guard(param_1,26000);
+              sdhc_set_bus_clock_khz(param_1,26000);
             }
           }
         }

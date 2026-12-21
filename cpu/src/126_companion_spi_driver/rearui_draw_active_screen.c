@@ -17,6 +17,7 @@
 #include "funcs.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 uint32_t rearui_draw_active_screen(void *param_1)
 
 {
@@ -26,10 +27,10 @@ uint32_t rearui_draw_active_screen(void *param_1)
   
   uVar2 = sdhc_read_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((uVar2 & 0xf) != 0) {
-    wait_for_flag_clear(param_1);
+    sdhc_reset_cmd_line(param_1);
   }
   if ((uVar2 & 0x70) != 0) {
-    wait_for_flag_at_offset_0x110(param_1);
+    sdhc_reset_dat_line(param_1);
   }
   iVar3 = *(int *)(*(int *)((int)param_1 + 0x11c) + 4);
   iVar3 = (((vtbl_entry*)(iVar3))[9].fn)
@@ -39,9 +40,9 @@ uint32_t rearui_draw_active_screen(void *param_1)
     (((vtbl_entry*)(iVar3))[8].fn)(*(int *)((int)param_1 + 0x11c) + (int)((vtbl_entry*)(iVar3))[8].adj);
   }
   if (*(char *)((int)param_1 + 0xdc) != '\0') {
-    toggle_and_wait_for_subsystem(param_1,0);
-    select_and_set_mode_value(param_1,0);
-    wait_for_subobject_flag_clear_10449af0(param_1);
+    sdhc_set_internal_clock(param_1,0);
+    sdhc_set_bus_power_auto(param_1,0);
+    sdhc_reset_all(param_1);
     *(uint8_t *)((int)param_1 + 0xdc) = 0;
   }
   uVar1 = process_object_state_transition_10448bfc(param_1);

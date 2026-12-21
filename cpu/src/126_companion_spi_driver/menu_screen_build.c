@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_init_xfer.h"
 
 void menu_screen_build(cls_105a1a84 *param_1)
 
@@ -25,8 +26,8 @@ void menu_screen_build(cls_105a1a84 *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[5].adj,0);
     (((vtbl_entry*)(param_1->field_0x4))[5].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[5].adj,1);
-    screen_submod_reset(param_1);
-    menu_build_prestep(param_1);
+    sdhc_reset_card_state(param_1);
+    sdhc_host_hw_init(param_1);
     iVar1 = sd_card_init_worker(param_1);
   }
   else {

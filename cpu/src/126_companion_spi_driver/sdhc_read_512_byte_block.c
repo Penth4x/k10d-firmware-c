@@ -17,6 +17,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 uint32_t sdhc_read_512_byte_block(int param_1,uint32_t *param_2)
 
 {

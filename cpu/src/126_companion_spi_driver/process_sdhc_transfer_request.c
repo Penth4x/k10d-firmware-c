@@ -20,6 +20,7 @@
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
+#include "sdhc_init_xfer.h"
 int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_t param_4)
 
 {
@@ -30,8 +31,8 @@ int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
   iVar1 = send_sdhc_command_170a(param_1,param_3);
   iVar3 = 0;
-  if ((iVar1 != 0) && (iVar1 = invoke_sdhc_buffer_write(param_1,param_4,param_3), iVar1 != 0)) {
-    iVar1 = shift_value_if_flag_clear(param_1,param_2);
+  if ((iVar1 != 0) && (iVar1 = sdhc_dma_transfer_buffer(param_1,param_4,param_3), iVar1 != 0)) {
+    iVar1 = sdhc_block_to_card_addr(param_1,param_2);
     iVar1 = sdhc_send_cmd18_read_multi(param_1,iVar1,2);
     if (iVar1 != 0) {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
