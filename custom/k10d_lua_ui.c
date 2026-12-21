@@ -456,8 +456,12 @@ static int l_cam_poll_input(lua_State *L) {
     uint8_t press5 = (uint8_t)(g_prev_btn[5] & (uint8_t)~pkt.data[5]);
     uint8_t lever_chg = (uint8_t)(((g_prev_btn[4] ^ pkt.data[4]) & 0x7eU) |
                                   ((g_prev_btn[3] ^ pkt.data[3]) & 0x60U));
-    int8_t  fdial  = (int8_t)((int8_t)pkt.data[7] - (int8_t)g_prev_btn[7]);
-    int8_t  rdial  = (int8_t)((int8_t)pkt.data[8] - (int8_t)g_prev_btn[8]);
+    /* Packet 'A' bytes 7/8 carry signed per-event dial deltas (returning to 0 after each tick):
+     * emit only on transition to non-zero (or delta change) so the return-to-0 never undoes the click! */
+    int8_t  cur_f  = (int8_t)pkt.data[7];
+    int8_t  cur_r  = (int8_t)pkt.data[8];
+    int8_t  fdial  = (cur_f != 0 && cur_f != (int8_t)g_prev_btn[7]) ? cur_f : 0;
+    int8_t  rdial  = (cur_r != 0 && cur_r != (int8_t)g_prev_btn[8]) ? cur_r : 0;
     memcpy(g_prev_btn, pkt.data, 9);
 
     if ((press0 | press2 | press3 | press5 | lever_chg) == 0 && fdial == 0 && rdial == 0) {
@@ -849,6 +853,20 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local mf_locked = false\n"
 "local tv_table = {'1/4000','1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8','1/4','1/2','1s'}\n"
 "\n"
+"local function load_m42_state()\n"
+"  local txt = cam.read_sd_file('C:\\\\M42LENS.TXT')\n"
+"  if not txt then return end\n"
+"  for i, l in ipairs(m42_lenses) do\n"
+"    if string.find(txt, l.name, 1, true) then\n"
+"      m42_idx = i\n"
+"      for si, st in ipairs(l.stops) do\n"
+"        if string.find(txt, '@ F' .. st .. ' ', 1, true) then l.stop_i = si; break end\n"
+"      end\n"
+"      break\n"
+"    end\n"
+"  end\n"
+"end\n"
+"\n"
 "local function save_m42_state()\n"
 "  local l = m42_lenses[m42_idx]\n"
 "  cam.write_sd_file('C:\\\\M42LENS.TXT', l.name .. ' @ F' .. l.stops[l.stop_i] .. ' (' .. l.fl .. ')\\n')\n"
@@ -1036,7 +1054,6 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "      local d = (ev.front_dial < 0) and -1 or 1\n"
 "      l.stop_i = l.stop_i + d\n"
 "      if l.stop_i < l.min_i then l.stop_i = l.min_i elseif l.stop_i > #l.stops then l.stop_i = #l.stops end\n"
-"      save_m42_state()\n"
 "      on_draw()\n"
 "      return\n"
 "    end\n"
@@ -1085,6 +1102,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "end\n"
 "\n"
+"load_m42_state()\n"
 "on_draw()\n";
 
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {
