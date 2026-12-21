@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 int construct_0x254_byte_object(void *param_1)
 

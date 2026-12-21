@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *param_3)
 

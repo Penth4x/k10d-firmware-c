@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 cls_105b9458 * cls_105b9458_new(cls_105b9458 *self)
 

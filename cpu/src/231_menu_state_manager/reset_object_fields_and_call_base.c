@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 void reset_object_fields_and_call_base(cls_105b9458 *param_1)
 

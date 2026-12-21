@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 bool init_buffer_with_size_0x10000(int param_1)
 

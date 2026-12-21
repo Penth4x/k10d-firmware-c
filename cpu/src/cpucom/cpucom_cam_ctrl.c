@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cmd03_param.h"
 #include "cpucom_channel_mgr.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_svc_channel.h"

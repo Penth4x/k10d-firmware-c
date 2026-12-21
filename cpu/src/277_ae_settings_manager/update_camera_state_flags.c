@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl_mgr.h"
+#include "cpucom_cmd03_param.h"
 #include "cpucom_cam_ctrl.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_channel_mgr.h"

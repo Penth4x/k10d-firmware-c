@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"

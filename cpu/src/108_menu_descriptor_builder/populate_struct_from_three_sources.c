@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t populate_struct_from_three_sources(int param_1, uint32_t param_x1)

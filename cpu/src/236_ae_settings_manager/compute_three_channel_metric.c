@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *param_4,int *param_5)
 

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 void cls_105b9458_delete(cls_105b9458 *param_1,uint param_2)
 

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 uint32_t compute_and_store_interval_params(int param_1,uint32_t *param_2,int param_3)
 

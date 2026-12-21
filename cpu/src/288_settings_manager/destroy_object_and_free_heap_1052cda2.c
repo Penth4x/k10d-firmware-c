@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "aligned_pool_buf.h"
 
 void destroy_object_and_free_heap_1052cda2(void *param_1,uint param_2)
 
