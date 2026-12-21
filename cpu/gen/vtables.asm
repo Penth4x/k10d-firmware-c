@@ -3392,11 +3392,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a04cc_delete
+	.DATA.L	_base_timer_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1043bcec
+	.DATA.L	_base_timer_channel_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_on_subobject
+	.DATA.L	_base_timer_channel_start
 	.SECTION	VT_105a05a0, CONST, LOCATE=0x105a05a0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

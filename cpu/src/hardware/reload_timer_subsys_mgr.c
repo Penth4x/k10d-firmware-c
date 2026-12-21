@@ -4,6 +4,7 @@
 #include "object_base.h"
 #include "reload_timer_subsys_mgr.h"
 #include "reload_timer_channel.h"
+#include "base_timer_channel.h"
 #include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -68,7 +69,10 @@ uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
         base_cfg.tmr_addr = reg_base + 2U;
         base_cfg.service_id = (int32_t)(0x8aU + i);
         base_cfg.irq_num = 9U + i;
-        drv = (ServiceBase *)(void *)cls_105a04cc_new((cls_105a04cc *)0, (uint32_t *)(void *)&base_cfg);
+        {
+            BaseTimerChannel *ch = base_timer_channel_new((BaseTimerChannel *)0, &base_cfg);
+            drv = (ch != (BaseTimerChannel *)0) ? &ch->base.base.base : (ServiceBase *)0;
+        }
         self->channels[i] = drv;
         if (drv != (ServiceBase *)0) {
             ret = drv_vcall_init(drv);

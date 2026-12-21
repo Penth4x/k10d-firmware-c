@@ -7850,33 +7850,33 @@
 	.SECTION	FP_105a0288, CONST, LOCATE=0x105a0288
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a04f0, CONST, LOCATE=0x105a04f0
-	.DATA.L	_empty_stub_1043bd0c
+	.DATA.L	_base_timer_channel_stop_noop
 	.SECTION	FP_105a04f8, CONST, LOCATE=0x105a04f8
-	.DATA.L	_clear_word_at_offset_0x18
+	.DATA.L	_base_timer_channel_stop
 	.SECTION	FP_105a0500, CONST, LOCATE=0x105a0500
-	.DATA.L	_cpucom_sci_seek_cmd
+	.DATA.L	_base_timer_channel_delay_us
 	.SECTION	FP_105a0508, CONST, LOCATE=0x105a0508
-	.DATA.L	_dispatch_virtual_and_call_helper
+	.DATA.L	_base_timer_channel_delay_ms
 	.SECTION	FP_105a0510, CONST, LOCATE=0x105a0510
-	.DATA.L	_configure_object_if_below_threshold
+	.DATA.L	_base_timer_channel_start_us
 	.SECTION	FP_105a0518, CONST, LOCATE=0x105a0518
-	.DATA.L	_configure_object_with_six_params
+	.DATA.L	_base_timer_channel_start_ms
 	.SECTION	FP_105a0520, CONST, LOCATE=0x105a0520
-	.DATA.L	_call_single_helper_1043be78
+	.DATA.L	_base_timer_channel_is_underflow
 	.SECTION	FP_105a0528, CONST, LOCATE=0x105a0528
-	.DATA.L	_call_helper_and_return_one_1043be80
+	.DATA.L	_base_timer_channel_clear_underflow
 	.SECTION	FP_105a0530, CONST, LOCATE=0x105a0530
-	.DATA.L	_call_helper_with_zero_arg_1043be8a
+	.DATA.L	_base_timer_channel_disable_irq
 	.SECTION	FP_105a0538, CONST, LOCATE=0x105a0538
-	.DATA.L	_return_constant_0x3f
+	.DATA.L	_base_timer_channel_get_max_ms
 	.SECTION	FP_105a0540, CONST, LOCATE=0x105a0540
-	.DATA.L	_return_0x7c1_stub_1043be9a
+	.DATA.L	_base_timer_channel_get_max_us
 	.SECTION	FP_105a0548, CONST, LOCATE=0x105a0548
-	.DATA.L	_cpucom_rx_isr_method
+	.DATA.L	_base_timer_channel_irq_handler
 	.SECTION	FP_105a0558, CONST, LOCATE=0x105a0558
-	.DATA.L	_cls_105a04cc_delete
+	.DATA.L	_base_timer_channel_delete
 	.SECTION	FP_105a0560, CONST, LOCATE=0x105a0560
-	.DATA.L	_cpucom_rx_isr_method
+	.DATA.L	_base_timer_channel_irq_handler
 	.SECTION	FP_105a0568, CONST, LOCATE=0x105a0568
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0570, CONST, LOCATE=0x105a0570
