@@ -41,10 +41,15 @@ extern void          settings_refresh_working_copy(void *store);
 extern uint32_t      setting_get(void *store, int id);
 extern void          setting_set(void *store, int id, uint32_t val);
 
-/* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus (cleaned) */
+/* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus/BodyStatus/SrStatus (cleaned) */
 extern uint32_t      cpucom_channel_mgr_get_instance(void);
 extern void          cpucom_status_get_pkt_a(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_b(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_y(void *status_ch, void *dst_pkt);
 extern void         *cpucom_button_status_new(void *self);
+extern void         *cpucom_body_status_new(void *self);
+extern uint8_t       cpucom_body_status_get_mode(void *self);
+extern void         *cpucom_sr_status_new(void *self);
 
 /* MediaRootMgr + SDFS + SdFileInfo (cleaned) */
 extern void         *media_root_mgr_get_instance(void);
@@ -66,6 +71,17 @@ typedef struct {
     uint8_t  data[9];
     uint8_t  pad[3];
 } k10d_btn_pkt_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[23];
+    uint8_t  pad[1];
+} k10d_body_pkt_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[4];
+} k10d_sr_pkt_t;
 
 typedef struct {
     char     name[13];
@@ -262,16 +278,18 @@ static int l_cam_poll_input(lua_State *L) {
         return 1;
     }
 
-    /* Newly pressed (active-low: was 1, now 0) */
+    /* Newly pressed (active-low: was 1, now 0) + lever/dial state changes */
     uint8_t press0 = (uint8_t)(g_prev_btn[0] & (uint8_t)~pkt.data[0]);
     uint8_t press2 = (uint8_t)(g_prev_btn[2] & (uint8_t)~pkt.data[2]);
     uint8_t press3 = (uint8_t)(g_prev_btn[3] & (uint8_t)~pkt.data[3]);
     uint8_t press5 = (uint8_t)(g_prev_btn[5] & (uint8_t)~pkt.data[5]);
+    uint8_t lever_chg = (uint8_t)(((g_prev_btn[4] ^ pkt.data[4]) & 0x7eU) |
+                                  ((g_prev_btn[3] ^ pkt.data[3]) & 0x60U));
     int8_t  fdial  = (int8_t)((int8_t)pkt.data[7] - (int8_t)g_prev_btn[7]);
     int8_t  rdial  = (int8_t)((int8_t)pkt.data[8] - (int8_t)g_prev_btn[8]);
     memcpy(g_prev_btn, pkt.data, 9);
 
-    if ((press0 | press2 | press3 | press5) == 0 && fdial == 0 && rdial == 0) {
+    if ((press0 | press2 | press3 | press5 | lever_chg) == 0 && fdial == 0 && rdial == 0) {
         lua_pushnil(L);
         return 1;
     }
@@ -289,8 +307,47 @@ static int l_cam_poll_input(lua_State *L) {
     if (press5 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "raw"); }
     if (press5 & 0x04) { lua_pushboolean(L, 1); lua_setfield(L, -2, "sr"); }
     if (press0 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_half"); }
+    if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
     if (fdial != 0)    { lua_pushinteger(L, fdial); lua_setfield(L, -2, "front_dial"); }
     if (rdial != 0)    { lua_pushinteger(L, rdial); lua_setfield(L, -2, "rear_dial"); }
+    return 1;
+}
+
+static int l_cam_telemetry(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+
+    k10d_btn_pkt_t btn;
+    memset(&btn, 0, sizeof(btn));
+    cpucom_button_status_new(&btn);
+    cpucom_status_get_pkt_a(st, &btn);
+
+    k10d_body_pkt_t body;
+    memset(&body, 0, sizeof(body));
+    cpucom_body_status_new(&body);
+    cpucom_status_get_pkt_b(st, &body);
+
+    k10d_sr_pkt_t sr;
+    memset(&sr, 0, sizeof(sr));
+    cpucom_sr_status_new(&sr);
+    cpucom_status_get_pkt_y(st, &sr);
+
+    int mode_code = (btn.data[4] >> 1) & 0x0f;
+    int meter_raw = btn.data[4] & 0x60;
+    const char *meter_str = (meter_raw == 0x20) ? "Spot" :
+                            (meter_raw == 0x40) ? "Center-Weighted" : "Multi-Segment";
+    int af_raw = btn.data[3] & 0x60;
+    const char *af_str = (af_raw == 0x60) ? "Center" :
+                         (af_raw == 0x20) ? "Select" : "Auto (11-pt)";
+    int sr_switch = ((btn.data[5] & 0x04) == 0) ? 1 : 0;
+
+    lua_pushinteger(L, mode_code);                          lua_setfield(L, -2, "mode_code");
+    lua_pushstring(L, meter_str);                           lua_setfield(L, -2, "metering");
+    lua_pushstring(L, af_str);                              lua_setfield(L, -2, "af_point");
+    lua_pushboolean(L, sr_switch);                          lua_setfield(L, -2, "sr_switch");
+    lua_pushinteger(L, (int)cpucom_body_status_get_mode(&body)); lua_setfield(L, -2, "body_mode");
+    lua_pushinteger(L, (int)sr.data[0]);                    lua_setfield(L, -2, "sr_status");
     return 1;
 }
 
@@ -385,6 +442,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"setting_set",     l_cam_setting_set},
     {"read_sd_file",    l_cam_read_sd_file},
     {"poll_input",      l_cam_poll_input},
+    {"telemetry",       l_cam_telemetry},
     {"sleep",           l_cam_sleep},
     {NULL, NULL}
 };
@@ -437,7 +495,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  {\n"
 "    name = 'Set-up', short = 'SETUP', accent = 0xD49B2A,\n"
 "    items = {\n"
-"      { name = 'LCD Brightness',      sid = 0x98, vals = {'-3','-2','-1','0','+1','+2','+3'}, idx = 4, offset = 4 },\n"
+"      { name = 'LCD Brightness',      sid = 0x98, vals = {'-7','-6','-5','-4','-3','-2','-1','0','+1','+2','+3','+4','+5','+6','+7'}, idx = 8, offset = 0 },\n"
 "      { name = 'Language',            vals = {'English','Deutsch','Francais','Japanese'}, idx = 1 },\n"
 "      { name = 'Video Out',           sid = 0xaa, vals = {'NTSC', 'PAL'}, idx = 1 },\n"
 "      { name = 'Text Size',           vals = {'Standard', 'Large'}, idx = 1 },\n"
@@ -511,9 +569,43 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.render()\n"
 "end\n"
 "\n"
+"local fn_items = {\n"
+"  up    = { title = 'Drive Mode',    vals = {'Single', 'Continuous', 'Self-Timer 12s', 'Self-Timer 2s', 'Auto Bracket'}, idx = 1 },\n"
+"  down  = { title = 'White Balance', vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Manual K'}, idx = 1 },\n"
+"  left  = { title = 'Flash Mode',    vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5 },\n"
+"  right = { title = 'ISO Speed',     vals = {'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600'}, idx = 2 },\n"
+"}\n"
+"local fn_sel = 'right'\n"
+"\n"
+"local function draw_fn()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0x0E1218)\n"
+"  ui.box(14, 14, 612, 50, 0x1A202C, 0xD49B2A, 6, 2)\n"
+"  ui.label(cam.model() .. '  Fn MENU', 28, 26, 0xFFFFFF, 20)\n"
+"  ui.label('4-Way: Pick  |  E-Dial/OK: Change', 378, 30, 0xF5C76B, 14)\n"
+"  local layout = {\n"
+"    { key = 'up',    x = 180, y = 84,  w = 280, h = 92, tag = '[UP]' },\n"
+"    { key = 'left',  x = 20,  y = 194, w = 280, h = 92, tag = '[LEFT]' },\n"
+"    { key = 'right', x = 340, y = 194, w = 280, h = 92, tag = '[RIGHT]' },\n"
+"    { key = 'down',  x = 180, y = 304, w = 280, h = 92, tag = '[DOWN]' },\n"
+"  }\n"
+"  for _, b in ipairs(layout) do\n"
+"    local it = fn_items[b.key]\n"
+"    local sel = (fn_sel == b.key)\n"
+"    ui.box(b.x, b.y, b.w, b.h, sel and 0xC97A10 or 0x1B212C, sel and 0xFFD27D or 0x3A4354, 8, sel and 3 or 1)\n"
+"    ui.label(b.tag .. ' ' .. it.title, b.x + 14, b.y + 14, sel and 0x101216 or 0x9AA5B4, 14)\n"
+"    local v = it.vals[it.idx]\n"
+"    ui.label(sel and ('< ' .. v .. ' >') or v, b.x + 14, b.y + 44, sel and 0xFFFFFF or 0xF5C76B, 20)\n"
+"  end\n"
+"  ui.box(14, 424, 612, 44, 0x1D212A, 0x3A404D, 6, 1)\n"
+"  ui.label('OK / E-Dial: Step Value   |   Fn / INFO: Shooting Info   |   MENU: Main Menu', 26, 437, 0xD0D7E2, 14)\n"
+"  ui.render()\n"
+"end\n"
+"\n"
 "local function draw_info()\n"
 "  ui.clear()\n"
 "  ui.set_bg(0x0D1117)\n"
+"  local tel = cam.telemetry()\n"
 "  ui.box(14, 14, 612, 54, 0x1A202C, 0xD49B2A, 6, 2)\n"
 "  ui.label(cam.model() .. '   SHOOTING INFO   [Av]', 28, 28, 0xFFFFFF, 20)\n"
 "  ui.label('FW ' .. cam.fw_version() .. ' Lua/LVGL', 440, 32, 0xF5C76B, 14)\n"
@@ -521,41 +613,70 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.box(14, 78, 360, 178, 0x161B24, 0x3A404D, 6, 2)\n"
 "  ui.label('1/250', 34, 96, 0xFFFFFF, 20)\n"
 "  ui.label('F 2.8', 150, 96, 0xF5C76B, 20)\n"
-"  ui.label('ISO 200', 260, 96, 0x88C0D0, 20)\n"
-"  ui.label('EV Comp  0.0', 34, 142, 0xB8C0CC, 16)\n"
-"  ui.bar(34, 170, 316, 18, 50, 0xF5A623)\n"
-"  ui.label('-2      -1       0      +1      +2', 34, 196, 0x9AA5B4, 14)\n"
-"  ui.label('Focus: MF  (SAFOX Confirm Ready)', 34, 224, 0x7ED321, 14)\n"
-"  -- Status badges right column\n"
+"  ui.label(fn_items.right.vals[fn_items.right.idx], 250, 96, 0x88C0D0, 20)\n"
+"  ui.label('EV Comp  0.0   WB: ' .. fn_items.down.vals[fn_items.down.idx], 34, 140, 0xB8C0CC, 14)\n"
+"  ui.bar(34, 168, 316, 18, 50, 0xF5A623)\n"
+"  ui.label('-2      -1       0      +1      +2', 34, 194, 0x9AA5B4, 14)\n"
+"  ui.label('AF-Pt: ' .. (tel.af_point or 'Center') .. '  |  MF Confirm Ready', 34, 222, 0x7ED321, 14)\n"
+"  -- Status badges right column (live Companion CPU + settings!)\n"
 "  ui.box(386, 78, 240, 178, 0x161B24, 0x3A404D, 6, 2)\n"
 "  local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]\n"
 "  local cs = tabs[1].items[5].vals[get_item_idx(tabs[1].items[5])]\n"
 "  local fl = tabs[4].items[6].vals[get_item_idx(tabs[4].items[6])]\n"
-"  local ap = tabs[4].items[3].vals[get_item_idx(tabs[4].items[3])]\n"
-"  ui.label('Format:  ' .. ff, 402, 96, 0xECEFF4, 16)\n"
-"  ui.label('Color:   ' .. cs, 402, 126, 0xECEFF4, 16)\n"
-"  ui.label('SR Lens: ' .. fl, 402, 156, 0x88C0D0, 16)\n"
-"  ui.label('Ap Ring: ' .. ap, 402, 186, 0xF5C76B, 14)\n"
-"  ui.label('Meter:   Center-Weighted', 402, 214, 0xD0D7E2, 14)\n"
+"  ui.label('Format: ' .. ff, 400, 94, 0xECEFF4, 16)\n"
+"  ui.label('Drive:  ' .. fn_items.up.vals[fn_items.up.idx], 400, 122, 0xECEFF4, 14)\n"
+"  ui.label('Meter:  ' .. (tel.metering or 'Multi'), 400, 148, 0xF5C76B, 14)\n"
+"  ui.label('SR:     ' .. (tel.sr_switch and 'ON' or 'OFF') .. ' (' .. fl .. ')', 400, 174, 0x88C0D0, 14)\n"
+"  ui.label('Color:  ' .. cs, 400, 200, 0xD0D7E2, 14)\n"
+"  ui.label('Dial#:  ' .. tostring(tel.mode_code or 0) .. '  Body: ' .. tostring(tel.body_mode or 0), 400, 226, 0x9AA5B4, 14)\n"
 "  -- Bottom quick status strip\n"
 "  ui.box(14, 268, 612, 148, 0x161B24, 0x3A404D, 6, 1)\n"
 "  ui.label('SD Override: ' .. cam.override_status(), 28, 286, 0x88C0D0, 14)\n"
 "  ui.label('LCD Brightness Setting (0x98): ' .. tostring(cam.setting_get(0x98)), 28, 316, 0xECEFF4, 16)\n"
 "  ui.label('Video Out Setting      (0xAA): ' .. tostring(cam.setting_get(0xaa)), 28, 346, 0xECEFF4, 16)\n"
-"  ui.label('Press MENU to return to 4-Tab Pentax K10D Main Menu', 28, 382, 0xF5C76B, 14)\n"
+"  ui.label('Live Hardware Telemetry: F5=Meter Lever, F6=AF-Pt Lever, Fn=Quick Menu', 28, 382, 0xF5C76B, 14)\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('MENU: Main Menu   |   INFO: Toggle Info   |   E-Dial: Adjust', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.label('MENU: Main Menu   |   Fn: Quick Menu   |   INFO: Toggle Info', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
 "end\n"
 "\n"
 "function on_draw()\n"
-"  if screen == 'info' then draw_info() else draw_menu() end\n"
+"  if screen == 'info' then draw_info()\n"
+"  elseif screen == 'fn' then draw_fn()\n"
+"  else draw_menu() end\n"
 "end\n"
 "\n"
 "function on_input(ev)\n"
-"  if ev.menu or ev.info then\n"
+"  if ev.fn then\n"
+"    screen = (screen == 'fn') and 'info' or 'fn'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if ev.menu then\n"
 "    screen = (screen == 'menu') and 'info' or 'menu'\n"
 "    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if ev.info then\n"
+"    screen = (screen == 'info') and 'menu' or 'info'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if ev.lever and screen == 'info' then\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if screen == 'fn' then\n"
+"    if ev.up    then fn_sel = 'up';    on_draw(); return end\n"
+"    if ev.down  then fn_sel = 'down';  on_draw(); return end\n"
+"    if ev.left  then fn_sel = 'left';  on_draw(); return end\n"
+"    if ev.right then fn_sel = 'right'; on_draw(); return end\n"
+"    if ev.ok or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then\n"
+"      local it = fn_items[fn_sel]\n"
+"      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1\n"
+"      it.idx = ((it.idx - 1 + d) % #it.vals) + 1\n"
+"      on_draw()\n"
+"    end\n"
 "    return\n"
 "  end\n"
 "  if screen ~= 'menu' then return end\n"
