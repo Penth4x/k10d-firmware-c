@@ -339,3 +339,158 @@ uint32_t sdhc_send_cmd18_read_multi(void *host, uint32_t addr, int32_t no_auto_c
     }
     return ok;
 }
+
+/* @k10d sd_cmd55_app_cmd @ 0x10448490
+ * name: verified (structural evidence: decomp: command word 0x371a (index 0x37 = 55), arg param_2<<16; callers pass host+0xe0 (RCA))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   SD CMD55 APP_CMD with the card's RCA in the upper 16 bits of the argument (prefix for
+ *   the following ACMD).
+ * summary:
+ *   VERIFIED: decomp: command word 0x371a (index 0x37 = 55), arg param_2<<16; callers pass
+ *   host+0xe0 (RCA)
+ * @end */
+
+uint32_t sd_cmd55_app_cmd(void *param_1,int param_2)
+
+{
+  uint32_t uVar1;
+  
+  uVar1 = sdhc_send_command(param_1,0x371a,param_2 << 0x10,0);
+  return uVar1;
+}
+
+/* @k10d sd_acmd6_set_bus_width @ 0x104484a2
+ * name: verified (structural evidence: decomp: command word 0x61a, R1 status host+0x3c8 & 0xfdf90008 == 0)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   SD ACMD6 SET_BUS_WIDTH (argument 0 = 1-bit, 2 = 4-bit); succeeds when the R1 card
+ *   status has no error bits (mask 0xfdf90008).
+ * summary:
+ *   VERIFIED: decomp: command word 0x61a, R1 status host+0x3c8 & 0xfdf90008 == 0
+ * @end */
+
+uint32_t sd_acmd6_set_bus_width(void *param_1,uint32_t param_2)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  
+  iVar1 = sdhc_send_command(param_1,0x61a,param_2,0);
+  uVar2 = 0;
+  if ((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) {
+    uVar2 = 1;
+  }
+  return uVar2;
+}
+
+/* @k10d sdhc_read_single_block @ 0x104484d6
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+uint32_t sdhc_read_single_block(void *param_1,uint32_t *param_2)
+
+{
+  int iVar1;
+  bool bVar2;
+  uint32_t uVar3;
+  
+  sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0x40);
+  iVar1 = sdhc_send_command(param_1,0xd3a,0,0x10);
+  uVar3 = 0;
+  if (((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) &&
+     (bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar2)) {
+    sdhc_read_buffer(param_1,param_2,0x40);
+    iVar1 = sdhc_wait_data_ready(param_1,100);
+    if (iVar1 != 0) {
+      uVar3 = 1;
+    }
+  }
+  return uVar3;
+}
+
+/* @k10d p67_query_check @ 0x10448546
+ * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed send_sdhc_command_0x2902)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Issues SDHCI command 0x2902 with a 32-bit argument from param_2 and latches the
+ *   response on failure.
+ * summary:
+ *   Packs the four bytes of param_2 into a big-endian 32-bit argument and calls
+ *   sdhc_send_command with command code 0x2902 and transfer mode 0. If sdhc_send_command
+ *   returns non-zero (error), it calls copy_four_bytes with host offsets 0x161 and 0x3b4,
+ *   likely to latch or clear the response/error state. Returns the success/failure status
+ *   from sdhc_send_command.
+ * @end */
+
+bool p67_query_check(void *param_1,byte *param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = sdhc_send_command(param_1,0x2902,
+                       (uint)*param_2 << 0x18 | (uint)param_2[1] << 0x10 | (uint)param_2[2] << 8 |
+                       (uint)param_2[3],0);
+  if (iVar1 != 0) {
+    copy_four_bytes((char *)((int)param_1 + 0x161),(char *)((int)param_1 + 0x3b4));
+  }
+  return iVar1 != 0;
+}
+
+/* @k10d sdhc_check_card_present @ 0x10448592
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Sends an SDHC command and checks a host status flag to determine if a card is present.
+ * summary:
+ *   Calls sdhc_send_command with a specific command code (0x2a1a) and a flag derived from
+ *   param_2. It then checks a specific bit in the host status register at offset 0x3c8.
+ *   Returns 1 if the command succeeded and the status bit is clear, otherwise 0.
+ * @end */
+
+uint32_t sdhc_check_card_present(void *param_1,int param_2)
+
+{
+  int iVar1;
+  uint32_t uVar2;
+  
+  uVar2 = 0;
+  iVar1 = sdhc_send_command(param_1,0x2a1a,(uint)(param_2 != 0),0);
+  if ((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) {
+    uVar2 = 1;
+  }
+  return uVar2;
+}
+
+/* @k10d sd_acmd51_read_scr @ 0x104485ce
+ * name: verified (structural evidence: decomp: block size 8 (+0x04), command word 0x333a (index 0x33 = 51), sdhc_read_buffer(…, 8), wait transfer-complete)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   SD ACMD51 SEND_SCR: sets block size 8, issues the command and reads the 8-byte SCR
+ *   register from the buffer data port into param_2 (host+0x175).
+ * summary:
+ *   VERIFIED: decomp: block size 8 (+0x04), command word 0x333a (index 0x33 = 51),
+ *   sdhc_read_buffer(…, 8), wait transfer-complete
+ * @end */
+
+uint32_t sd_acmd51_read_scr(void *param_1,uint32_t *param_2)
+
+{
+  int iVar1;
+  bool bVar2;
+  uint32_t uVar3;
+  
+  sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),8);
+  iVar1 = sdhc_send_command(param_1,0x333a,0,0x10);
+  uVar3 = 0;
+  if (((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) &&
+     (bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar2)) {
+    sdhc_read_buffer(param_1,param_2,8);
+    iVar1 = sdhc_wait_data_ready(param_1,100);
+    if (iVar1 != 0) {
+      uVar3 = 1;
+    }
+  }
+  return uVar3;
+}
