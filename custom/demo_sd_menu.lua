@@ -44,11 +44,15 @@ local function draw()
   ui.bar(396, 360, 214, 18, 56, 0x4EC9B0)
 
   ui.box(14, 424, 612, 44, 0x1A2332, 0x3A4559, 6, 1)
-  ui.label('U/D: Select Lens  |  L/R or E-Dial: Set F-Stop  |  Hot-loaded from SD!', 28, 437, 0xD4D9E2, 14)
+  ui.label('U/D: Lens  |  E-Dial/L/R: F-Stop  |  MENU: Stock K10D Menus', 28, 437, 0xD4D9E2, 14)
   ui.render()
 end
 
 function on_input(ev)
+  if ev.menu then
+    cam.reload_default_ui()
+    return
+  end
   if ev.down or (ev.rear_dial and ev.rear_dial > 0) then
     sel = (sel % #lenses) + 1
     draw()

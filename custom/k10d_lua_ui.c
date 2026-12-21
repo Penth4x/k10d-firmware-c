@@ -235,6 +235,41 @@ static int l_cam_read_sd_file(lua_State *L) {
     return 1;
 }
 
+static const char K10D_STOCK_MENUS_LUA[];
+
+static int l_cam_reload_default_ui(lua_State *L) {
+    if (luaL_dostring(L, K10D_STOCK_MENUS_LUA) != LUA_OK) {
+        lua_pushboolean(L, 0);
+        lua_insert(L, -2);
+        return 2;
+    }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_run_sd_script(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    size_t len = 0;
+    char *src = read_sd_text_file(path, &len);
+    if (!src || len == 0) {
+        if (src) free(src);
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "file not found");
+        return 2;
+    }
+    int st = luaL_loadbuffer(L, src, len, path);
+    free(src);
+    if (st == LUA_OK) st = lua_pcall(L, 0, 0, 0);
+    if (st != LUA_OK) {
+        lua_pushboolean(L, 0);
+        lua_insert(L, -2);
+        return 2;
+    }
+    snprintf(g_sd_override_status, sizeof(g_sd_override_status), "ACTIVE (%s, %u B)", path, (unsigned)len);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
 static int l_cam_sleep(lua_State *L) {
     uint32_t ms = (uint32_t)luaL_optinteger(L, 1, 20);
     if (ms < 1U) ms = 1U;
@@ -435,15 +470,17 @@ static int l_ui_render(lua_State *L) {
 }
 
 static const luaL_Reg k10d_cam_lib[] = {
-    {"model",           l_cam_model},
-    {"fw_version",      l_cam_fw_version},
-    {"override_status", l_cam_override_status},
-    {"setting_get",     l_cam_setting_get},
-    {"setting_set",     l_cam_setting_set},
-    {"read_sd_file",    l_cam_read_sd_file},
-    {"poll_input",      l_cam_poll_input},
-    {"telemetry",       l_cam_telemetry},
-    {"sleep",           l_cam_sleep},
+    {"model",             l_cam_model},
+    {"fw_version",        l_cam_fw_version},
+    {"override_status",   l_cam_override_status},
+    {"setting_get",       l_cam_setting_get},
+    {"setting_set",       l_cam_setting_set},
+    {"read_sd_file",      l_cam_read_sd_file},
+    {"run_sd_script",     l_cam_run_sd_script},
+    {"reload_default_ui", l_cam_reload_default_ui},
+    {"poll_input",        l_cam_poll_input},
+    {"telemetry",         l_cam_telemetry},
+    {"sleep",             l_cam_sleep},
     {NULL, NULL}
 };
 
@@ -647,6 +684,12 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "end\n"
 "\n"
 "function on_input(ev)\n"
+"  if ev.green then\n"
+"    if not cam.run_sd_script('C:\\\\LUA\\\\MENU.LUA') then\n"
+"      cam.run_sd_script('C:\\\\MENU.LUA')\n"
+"    end\n"
+"    return\n"
+"  end\n"
 "  if ev.fn then\n"
 "    screen = (screen == 'fn') and 'info' or 'fn'\n"
 "    on_draw()\n"
