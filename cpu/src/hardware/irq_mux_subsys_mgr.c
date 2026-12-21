@@ -6,6 +6,7 @@
 #include "irq_mux_subsys_mgr.h"
 #include "multi_timer_irq_mux.h"
 #include "service_registry.h"
+#include "reload_timer_irq_mux.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -95,11 +96,11 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
     }
 
     {
-        cls_105a071c *m0 = (cls_105a071c *)heap_alloc((void *)0x10c);
-        if (m0 != (cls_105a071c *)0) {
-            cls_105a071c_new(m0);
+        ReloadTimerIrqMux *m0 = (ReloadTimerIrqMux *)heap_alloc((void *)sizeof(ReloadTimerIrqMux));
+        if (m0 != (ReloadTimerIrqMux *)0) {
+            reload_timer_irq_mux_new(m0);
         }
-        mux = (IrqMuxDriverBase *)(void *)m0;
+        mux = (m0 != (ReloadTimerIrqMux *)0) ? &m0->base : (IrqMuxDriverBase *)0;
         self->mux_dispatchers[0] = mux;
         irq_mux_driver_base_register_service(mux, 0x0c);
         irq_mux_driver_base_bind_irq(self->mux_dispatchers[0], 0x25);

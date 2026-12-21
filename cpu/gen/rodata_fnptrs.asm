@@ -7922,13 +7922,13 @@
 	.SECTION	FP_105a06e4, CONST, LOCATE=0x105a06e4
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0740, CONST, LOCATE=0x105a0740
-	.DATA.L	_empty_stub_1043ce4e
+	.DATA.L	_reload_timer_irq_mux_stop_noop
 	.SECTION	FP_105a0748, CONST, LOCATE=0x105a0748
-	.DATA.L	_reload_timer_irq_dispatch
+	.DATA.L	_reload_timer_irq_mux_irq_handler
 	.SECTION	FP_105a0758, CONST, LOCATE=0x105a0758
-	.DATA.L	_cls_105a071c_delete
+	.DATA.L	_reload_timer_irq_mux_delete
 	.SECTION	FP_105a0760, CONST, LOCATE=0x105a0760
-	.DATA.L	_reload_timer_irq_dispatch
+	.DATA.L	_reload_timer_irq_mux_irq_handler
 	.SECTION	FP_105a0768, CONST, LOCATE=0x105a0768
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a0770, CONST, LOCATE=0x105a0770

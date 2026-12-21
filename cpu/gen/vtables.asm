@@ -3454,11 +3454,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a071c_delete
+	.DATA.L	_reload_timer_irq_mux_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043ce46
+	.DATA.L	_reload_timer_irq_mux_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043ce4a
+	.DATA.L	_reload_timer_irq_mux_start
 	.SECTION	VT_105a0774, CONST, LOCATE=0x105a0774
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
