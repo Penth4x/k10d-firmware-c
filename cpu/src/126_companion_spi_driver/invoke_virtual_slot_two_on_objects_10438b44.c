@@ -5,6 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "core_periph_subsys_mgr.h"
+#include "spi_reg_subsys_mgr.h"
+#include "nor_flash_subsys_mgr.h"
+#include "eeprom_subsys_mgr.h"
+#include "display_engine_subsys_mgr.h"
 #include "camera_hw_subsystem_mgr.h"
 #include "usb_hdc_subsystem.h"
 
@@ -14,7 +19,7 @@ void invoke_virtual_slot_two_on_objects_10438b44(uint32_t caller_obj_ptr, uint32
   int *singleton_obj;
   vtbl_entry *vtable;
 
-  singleton_obj = (int *)get_or_create_singleton_object_10443050();
+  singleton_obj = (int *)core_periph_subsys_mgr_get_instance();
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
@@ -26,19 +31,19 @@ void invoke_virtual_slot_two_on_objects_10438b44(uint32_t caller_obj_ptr, uint32
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  singleton_obj = (int *)initialize_singleton_object_10445b64();
+  singleton_obj = (int *)display_engine_subsys_mgr_get_instance();
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  singleton_obj = (int *)get_or_init_singleton_object_10444792();
+  singleton_obj = (int *)nor_flash_subsys_mgr_get_instance();
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  singleton_obj = (int *)get_or_init_sram_object_10443fc0();
+  singleton_obj = (int *)spi_reg_subsys_mgr_get_instance();
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  singleton_obj = (int *)initialize_singleton_object_10444fc4();
+  singleton_obj = (int *)eeprom_subsys_mgr_get_instance();
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 

@@ -296,15 +296,15 @@
 	.SECTION	DP_1001da58, CONST, LOCATE=0x1001da58
 	.DATA.L	_cls_105a0e48_delete
 	.SECTION	DP_1001da6c, CONST, LOCATE=0x1001da6c
-	.DATA.L	_cls_105a0e78_delete
+	.DATA.L	_core_periph_subsys_mgr_delete
 	.SECTION	DP_1001da80, CONST, LOCATE=0x1001da80
-	.DATA.L	_cls_105a0f58_delete
+	.DATA.L	_spi_reg_subsys_mgr_delete
 	.SECTION	DP_1001da94, CONST, LOCATE=0x1001da94
-	.DATA.L	_cls_105a1418_delete
+	.DATA.L	_nor_flash_subsys_mgr_delete
 	.SECTION	DP_1001daa8, CONST, LOCATE=0x1001daa8
-	.DATA.L	_cls_105a1698_delete
+	.DATA.L	_eeprom_subsys_mgr_delete
 	.SECTION	DP_1001dabc, CONST, LOCATE=0x1001dabc
-	.DATA.L	_cls_105a1718_delete
+	.DATA.L	_display_engine_subsys_mgr_delete
 	.SECTION	DP_1001dad0, CONST, LOCATE=0x1001dad0
 	.DATA.L	_cls_105a18b4_delete
 	.SECTION	DP_1001dae4, CONST, LOCATE=0x1001dae4

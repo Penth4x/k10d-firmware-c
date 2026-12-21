@@ -3697,13 +3697,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0e78_delete
+	.DATA.L	_core_periph_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_reset_twelve_subsystem_objects
+	.DATA.L	_core_periph_subsys_mgr_init_subsystems
 	.DATA.L	0x00000000
-	.DATA.L	_reset_eleven_subsystem_objects
+	.DATA.L	_core_periph_subsys_mgr_start_subsystems
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_members_104432d6
+	.DATA.L	_core_periph_subsys_mgr_stop_subsystems
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0f08, CONST, LOCATE=0x105a0f08
@@ -3719,13 +3719,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0f58_delete
+	.DATA.L	_spi_reg_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_subobject_slot_one_10443ff2
+	.DATA.L	_spi_reg_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_with_zero_10444034
+	.DATA.L	_spi_reg_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_member
+	.DATA.L	_spi_reg_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a13c8, CONST, LOCATE=0x105a13c8
@@ -3741,13 +3741,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1418_delete
+	.DATA.L	_nor_flash_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_subobject_slot_104447c4
+	.DATA.L	_nor_flash_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_10444818
+	.DATA.L	_nor_flash_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_reference_10444840
+	.DATA.L	_nor_flash_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a1648, CONST, LOCATE=0x105a1648
@@ -3763,13 +3763,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1698_delete
+	.DATA.L	_eeprom_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_subobject_slot_one_10444ff6
+	.DATA.L	_eeprom_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_with_zero_10445038
+	.DATA.L	_eeprom_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_1044505c
+	.DATA.L	_eeprom_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a16c8, CONST, LOCATE=0x105a16c8
@@ -3785,13 +3785,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1718_delete
+	.DATA.L	_display_engine_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_dual_object_members
+	.DATA.L	_display_engine_subsys_mgr_init_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_two_members_10445c30
+	.DATA.L	_display_engine_subsys_mgr_start_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_member_objects_10445c76
+	.DATA.L	_display_engine_subsys_mgr_stop_drivers
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a1748, CONST, LOCATE=0x105a1748

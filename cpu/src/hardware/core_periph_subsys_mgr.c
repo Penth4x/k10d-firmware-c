@@ -1,0 +1,125 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "core_periph_subsys_mgr.h"
+
+static inline void subsys_vcall_slot2(void *obj)
+{
+    vtbl_entry *vt = *(vtbl_entry **)obj;
+    vt[2].fn((uint32_t)(uintptr_t)obj + (uint32_t)(int32_t)vt[2].adj, 0U);
+}
+
+static inline void subsys_vcall_slot3(void *obj)
+{
+    vtbl_entry *vt = *(vtbl_entry **)obj;
+    vt[3].fn((uint32_t)(uintptr_t)obj + (uint32_t)(int32_t)vt[3].adj, 0U);
+}
+
+static inline void subsys_vcall_slot4(void *obj)
+{
+    vtbl_entry *vt = *(vtbl_entry **)obj;
+    vt[4].fn((uint32_t)(uintptr_t)obj + (uint32_t)(int32_t)vt[4].adj);
+}
+
+/* @k10d get_or_create_singleton_object_10443050 @ 0x10443050
+ * name: verified (CorePeriphSubsysMgr singleton accessor at SDRAM 0x8001ef6c)
+ * unit: hardware
+ * @end */
+CorePeriphSubsysMgr *core_periph_subsys_mgr_get_instance(void)
+{
+    if (_DAT_8001ef70/*SDRAM*/ == 0U) {
+        _DAT_8001ef70/*SDRAM*/ = 1U;
+        core_periph_subsys_mgr_new((CorePeriphSubsysMgr *)(void *)0x8001ef6c/*SDRAM*/);
+        prepend_to_singly_linked_list((uint32_t *)(void *)0x8000fd6c/*SDRAM*/);
+    }
+    return (CorePeriphSubsysMgr *)(void *)0x8001ef6c/*SDRAM*/;
+}
+
+/* @k10d reset_twelve_subsystem_objects @ 0x10443082
+ * name: verified (CorePeriphSubsysMgr vslot[2]: init 11 peripheral sub-singletons in boot order)
+ * unit: hardware
+ * @end */
+void core_periph_subsys_mgr_init_subsystems(void)
+{
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_10439b82());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_1043d906());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_1043c90e());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_104418f8());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_10442b98());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_10442ecc());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_1044229a());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_10440164());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_1043effc());
+    subsys_vcall_slot2((void *)get_or_create_object_at_8001ef10());
+    subsys_vcall_slot2((void *)get_or_create_singleton_object_104414a2());
+}
+
+/* @k10d reset_eleven_subsystem_objects @ 0x104431ac
+ * name: verified (CorePeriphSubsysMgr vslot[3]: start 11 peripheral sub-singletons in boot order)
+ * unit: hardware
+ * @end */
+void core_periph_subsys_mgr_start_subsystems(void)
+{
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_10439b82());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_1043d906());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_1043c90e());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_104418f8());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_10442b98());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_10442ecc());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_1044229a());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_10440164());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_1043effc());
+    subsys_vcall_slot3((void *)get_or_create_object_at_8001ef10());
+    subsys_vcall_slot3((void *)get_or_create_singleton_object_104414a2());
+}
+
+/* @k10d invoke_virtual_slot_3_on_members_104432d6 @ 0x104432d6
+ * name: verified (CorePeriphSubsysMgr vslot[4]: stop 11 peripheral sub-singletons in reverse order)
+ * unit: hardware
+ * @end */
+void core_periph_subsys_mgr_stop_subsystems(CorePeriphSubsysMgr *self)
+{
+    (void)self;
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_104414a2());
+    subsys_vcall_slot4((void *)get_or_create_object_at_8001ef10());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_1043effc());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_10440164());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_1044229a());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_10442ecc());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_10442b98());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_104418f8());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_1043c90e());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_1043d906());
+    subsys_vcall_slot4((void *)get_or_create_singleton_object_10439b82());
+}
+
+/* @k10d cls_105a0e78_new @ 0x104433ea
+ * name: verified (CorePeriphSubsysMgr ctor; SubsystemBase, vtable 0x105a0e78)
+ * unit: hardware
+ * @end */
+CorePeriphSubsysMgr *core_periph_subsys_mgr_new(CorePeriphSubsysMgr *self)
+{
+    if ((self != (CorePeriphSubsysMgr *)0) ||
+        (self = (CorePeriphSubsysMgr *)heap_alloc((void *)sizeof(CorePeriphSubsysMgr)),
+         self != (CorePeriphSubsysMgr *)0)) {
+        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        self->vtable = (uint32_t)(void *)0x105a0e78/*ROM*/;
+    }
+    return self;
+}
+
+/* @k10d cls_105a0e78_delete @ 0x1044341e
+ * name: verified (CorePeriphSubsysMgr deleting dtor; stops sub-singletons and destroys SubsystemBase)
+ * unit: hardware
+ * @end */
+void core_periph_subsys_mgr_delete(CorePeriphSubsysMgr *self, uint32_t flags)
+{
+    if (self != (CorePeriphSubsysMgr *)0) {
+        self->vtable = (uint32_t)(void *)0x105a0e78/*ROM*/;
+        core_periph_subsys_mgr_stop_subsystems(self);
+        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
