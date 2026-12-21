@@ -34,14 +34,14 @@ uint32_t compute_and_store_interval_params(int param_1,uint32_t *param_2,int par
   }
   else {
     if (param_3 == 1) {
-      uVar2 = aligned_pool_buf_get_ptr(param_1);
+      uVar2 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(param_1));
       iVar3 = return_first_word_1045c514(param_2);
       iVar4 = read_struct_field_at_offset_4(param_2);
       iVar3 = iVar3 * iVar4 + uVar2;
       uVar5 = return_first_word_1045c514(param_2);
     }
     else {
-      uVar2 = aligned_pool_buf_get_ptr(param_1);
+      uVar2 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(param_1));
       iVar3 = return_first_word_1045c514(param_2);
       iVar4 = read_struct_field_at_offset_4(param_2);
       iVar3 = iVar3 * iVar4 + uVar2;

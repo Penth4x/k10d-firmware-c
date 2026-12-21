@@ -8,18 +8,17 @@
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void cpucom_cmd03_param_new(uint16_t *param_1)
-
+void cpucom_cmd03_param_new(CpucomCmd03Param *self)
 {
-  if ((param_1 != (uint16_t *)0x0) ||
-     (param_1 = (uint16_t *)heap_alloc((void *)10), param_1 != (uint16_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    *(uint8_t *)(param_1 + 2) = 0;
-    *(uint8_t *)((int)param_1 + 5) = 0;
-    *(uint8_t *)(param_1 + 3) = 0;
-    *(uint8_t *)((int)param_1 + 7) = 0;
-    *(uint8_t *)(param_1 + 4) = 0;
+  if ((self != (CpucomCmd03Param *)0x0) ||
+     (self = (CpucomCmd03Param *)heap_alloc((void *)sizeof(CpucomCmd03Param)), self != (CpucomCmd03Param *)0x0)) {
+    self->val_00 = 0;
+    self->val_02 = 0;
+    self->bits_0_1 = 0;
+    self->bit_2 = 0;
+    self->bits_3_4 = 0;
+    self->bit_5 = 0;
+    self->bits_6_7 = 0;
   }
   return;
 }
@@ -29,11 +28,10 @@ void cpucom_cmd03_param_new(uint16_t *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void cpucom_cmd03_param_delete(void *param_1,uint param_2)
-
+void cpucom_cmd03_param_delete(CpucomCmd03Param *self, uint flags)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (CpucomCmd03Param *)0x0) && ((flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -45,10 +43,10 @@ void cpucom_cmd03_param_delete(void *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void cpucom_cmd03_param_set_val00(uint16_t *param_1,uint16_t param_2)
 
+void cpucom_cmd03_param_set_val00(CpucomCmd03Param *self, uint16_t val)
 {
-  *param_1 = param_2;
+  self->val_00 = val;
   return;
 }
 
@@ -59,10 +57,10 @@ void cpucom_cmd03_param_set_val00(uint16_t *param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void cpucom_cmd03_param_set_bits_0_1(int param_1,uint8_t param_2)
 
+void cpucom_cmd03_param_set_bits_0_1(CpucomCmd03Param *self, uint8_t val)
 {
-  *(uint8_t *)(param_1 + 4) = param_2;
+  self->bits_0_1 = val;
   return;
 }
 
@@ -73,10 +71,10 @@ void cpucom_cmd03_param_set_bits_0_1(int param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void cpucom_cmd03_param_set_bit_2(int param_1,uint8_t param_2)
 
+void cpucom_cmd03_param_set_bit_2(CpucomCmd03Param *self, uint8_t val)
 {
-  *(uint8_t *)(param_1 + 5) = param_2;
+  self->bit_2 = val;
   return;
 }
 
@@ -87,10 +85,10 @@ void cpucom_cmd03_param_set_bit_2(int param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void cpucom_cmd03_param_set_bits_3_4(int param_1,uint8_t param_2)
 
+void cpucom_cmd03_param_set_bits_3_4(CpucomCmd03Param *self, uint8_t val)
 {
-  *(uint8_t *)(param_1 + 6) = param_2;
+  self->bits_3_4 = val;
   return;
 }
 
@@ -101,10 +99,10 @@ void cpucom_cmd03_param_set_bits_3_4(int param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void cpucom_cmd03_param_set_bit_5(int param_1,uint8_t param_2)
 
+void cpucom_cmd03_param_set_bit_5(CpucomCmd03Param *self, uint8_t val)
 {
-  *(uint8_t *)(param_1 + 7) = param_2;
+  self->bit_5 = val;
   return;
 }
 
@@ -115,10 +113,10 @@ void cpucom_cmd03_param_set_bit_5(int param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void cpucom_cmd03_param_set_bits_6_7(int param_1,uint8_t param_2)
 
+void cpucom_cmd03_param_set_bits_6_7(CpucomCmd03Param *self, uint8_t val)
 {
-  *(uint8_t *)(param_1 + 8) = param_2;
+  self->bits_6_7 = val;
   return;
 }
 
@@ -129,10 +127,10 @@ void cpucom_cmd03_param_set_bits_6_7(int param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t cpucom_cmd03_param_get_val00(uint16_t *param_1)
 
+uint16_t cpucom_cmd03_param_get_val00(CpucomCmd03Param *self)
 {
-  return *param_1;
+  return self->val_00;
 }
 
 /* @k10d cpucom_cmd03_param_get_bits_0_1 @ 0x104bb20c
@@ -142,10 +140,10 @@ uint16_t cpucom_cmd03_param_get_val00(uint16_t *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t cpucom_cmd03_param_get_bits_0_1(int param_1)
 
+uint8_t cpucom_cmd03_param_get_bits_0_1(CpucomCmd03Param *self)
 {
-  return *(uint8_t *)(param_1 + 4);
+  return self->bits_0_1;
 }
 
 /* @k10d cpucom_cmd03_param_get_bit_2 @ 0x104bb212
@@ -155,10 +153,10 @@ uint8_t cpucom_cmd03_param_get_bits_0_1(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t cpucom_cmd03_param_get_bit_2(int param_1)
 
+uint8_t cpucom_cmd03_param_get_bit_2(CpucomCmd03Param *self)
 {
-  return *(uint8_t *)(param_1 + 5);
+  return self->bit_2;
 }
 
 /* @k10d cpucom_cmd03_param_get_bits_3_4 @ 0x104bb218
@@ -168,10 +166,10 @@ uint8_t cpucom_cmd03_param_get_bit_2(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t cpucom_cmd03_param_get_bits_3_4(int param_1)
 
+uint8_t cpucom_cmd03_param_get_bits_3_4(CpucomCmd03Param *self)
 {
-  return *(uint8_t *)(param_1 + 6);
+  return self->bits_3_4;
 }
 
 /* @k10d cpucom_cmd03_param_get_bit_5 @ 0x104bb21e
@@ -181,10 +179,10 @@ uint8_t cpucom_cmd03_param_get_bits_3_4(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t cpucom_cmd03_param_get_bit_5(int param_1)
 
+uint8_t cpucom_cmd03_param_get_bit_5(CpucomCmd03Param *self)
 {
-  return *(uint8_t *)(param_1 + 7);
+  return self->bit_5;
 }
 
 /* @k10d cpucom_cmd03_param_get_bits_6_7 @ 0x104bb224
@@ -194,8 +192,8 @@ uint8_t cpucom_cmd03_param_get_bit_5(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t cpucom_cmd03_param_get_bits_6_7(int param_1)
 
+uint8_t cpucom_cmd03_param_get_bits_6_7(CpucomCmd03Param *self)
 {
-  return *(uint8_t *)(param_1 + 8);
+  return self->bits_6_7;
 }

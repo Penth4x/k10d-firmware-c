@@ -46,7 +46,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
   }
   else {
     uVar1 = FUN_104c287e((int)((void *)((int)param_2 + 0x34)), (int)(iVar5));
-    iVar2 = aligned_pool_buf_alloc(param_2,uVar1);
+    iVar2 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)(param_2),uVar1);
     if (iVar2 == 0) {
       if (*(int *)((int)param_2 + 0x10) == 2) {
         *(uint8_t *)(param_1 + 0x219) = 1;
@@ -58,8 +58,8 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
       if (*(int *)(param_1 + 0x50) == 0) {
         eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
         iVar2 = *(int *)(param_1 + 0x48);
-        uVar3 = aligned_pool_buf_get_ptr((int)param_2);
-        uVar1 = aligned_pool_buf_get_size((int *)(param_2));
+        uVar3 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)param_2));
+        uVar1 = aligned_pool_buf_get_size((AlignedPoolBuf *)(uintptr_t)((int *)(param_2)));
         uVar6 = *(uint32_t *)((int)param_2 + 0x3c);
         *puVar7 = uVar1;
         puVar7[1] = uVar6;
@@ -82,8 +82,8 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
       }
       else {
         iVar2 = *(int *)(param_1 + 0x48);
-        uVar3 = aligned_pool_buf_get_ptr((int)param_2);
-        uVar1 = aligned_pool_buf_get_size((int *)(param_2));
+        uVar3 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)param_2));
+        uVar1 = aligned_pool_buf_get_size((AlignedPoolBuf *)(uintptr_t)((int *)(param_2)));
         *puVar7 = *(uint32_t *)((int)param_2 + 0x3c);
         iVar5 = init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
       }

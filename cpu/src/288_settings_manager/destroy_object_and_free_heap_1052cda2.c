@@ -20,7 +20,7 @@ void destroy_object_and_free_heap_1052cda2(void *param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    aligned_pool_buf_delete((cls_105b934c *)((int)param_1 + 0x1dc),2);
+    aligned_pool_buf_delete((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)((int)param_1 + 0x1dc)),2);
     cls_105b9400_delete(param_1,2);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

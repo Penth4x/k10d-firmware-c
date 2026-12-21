@@ -49,22 +49,22 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
          ((uint)*(ushort *)((int)state_obj + 0x68) != (new_val & 0xffff))) {
         *(char *)((int)state_obj + 0x6a) = (char)packed_field;
         *(short *)((int)state_obj + 0x68) = (short)new_val;
-        cpucom_cmd03_param_new((uint16_t *)cfg_buf);
-        cpucom_cmd03_param_set_val00((uint16_t *)(cfg_buf), (uint16_t)(*(uint16_t *)((int)state_obj + 0x68)));
+        cpucom_cmd03_param_new((CpucomCmd03Param *)(uintptr_t)((uint16_t *)cfg_buf));
+        cpucom_cmd03_param_set_val00((CpucomCmd03Param *)(uintptr_t)((uint16_t *)(cfg_buf)), (uint16_t)(*(uint16_t *)((int)state_obj + 0x68)));
         sub_flag = 2;
         if ((new_val & 0x80000000) == 0) {
           sub_flag = 1;
         }
-        cpucom_cmd03_param_set_bits_0_1((int)(cfg_buf), (uint8_t)(sub_flag));
-        cpucom_cmd03_param_set_bit_2((int)(cfg_buf), (uint8_t)(0));
-        cpucom_cmd03_param_set_bits_3_4((int)(cfg_buf), (uint8_t)(1));
-        cpucom_cmd03_param_set_bit_5((int)(cfg_buf), (uint8_t)(1));
-        cpucom_cmd03_param_set_bits_6_7((int)(cfg_buf), (uint8_t)(2));
+        cpucom_cmd03_param_set_bits_0_1((CpucomCmd03Param *)(uintptr_t)((int)(cfg_buf)), (uint8_t)(sub_flag));
+        cpucom_cmd03_param_set_bit_2((CpucomCmd03Param *)(uintptr_t)((int)(cfg_buf)), (uint8_t)(0));
+        cpucom_cmd03_param_set_bits_3_4((CpucomCmd03Param *)(uintptr_t)((int)(cfg_buf)), (uint8_t)(1));
+        cpucom_cmd03_param_set_bit_5((CpucomCmd03Param *)(uintptr_t)((int)(cfg_buf)), (uint8_t)(1));
+        cpucom_cmd03_param_set_bits_6_7((CpucomCmd03Param *)(uintptr_t)((int)(cfg_buf)), (uint8_t)(2));
         singleton = cpucom_cam_ctrl_mgr_instance();
         cpucom_cam_ctrl_config_cmd03((CpucomCamCtrl *)(uintptr_t)(*(int *)(singleton + 4)),
                                                  (uint)*(byte *)((int)state_obj + 0x6a),
                                                  cfg_buf, 0);
-        cpucom_cmd03_param_delete(cfg_buf, 2);
+        cpucom_cmd03_param_delete((CpucomCmd03Param *)(uintptr_t)(cfg_buf), 2);
       }
     }
     if (entry_idx == 0) {

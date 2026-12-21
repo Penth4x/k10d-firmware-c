@@ -84,11 +84,11 @@ void init_object_with_seven_allocs(int param_1)
     *(uint32_t *)(param_1 + 0x114) = uVar2;
     uVar2 = (uintptr_t)(cls_105b9458_new((cls_105b9458 *)0x0));
     *(uint32_t *)(param_1 + 0x118) = uVar2;
-    uVar2 = (uintptr_t)(aligned_pool_buf_new((cls_105b934c *)0x0));
+    uVar2 = (uintptr_t)(aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)0x0)));
     *(uint32_t *)(param_1 + 0x11c) = uVar2;
-    uVar2 = (uintptr_t)(aligned_pool_buf_new((cls_105b934c *)0x0));
+    uVar2 = (uintptr_t)(aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)0x0)));
     *(uint32_t *)(param_1 + 0x120) = uVar2;
-    uVar2 = (uintptr_t)(aligned_pool_buf_new((cls_105b934c *)0x0));
+    uVar2 = (uintptr_t)(aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)0x0)));
     *(uint32_t *)(param_1 + 0x124) = uVar2;
     compute_orientation_adjustment(param_1);
     iVar1 = *(int *)(param_1 + 0xf4);

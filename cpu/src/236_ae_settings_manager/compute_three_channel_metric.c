@@ -50,9 +50,9 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
   iVar4 = return_first_word_1045c514(frame_.auStack_18);
   iVar5 = read_struct_field_at_offset_4(frame_.auStack_18);
   iVar4 = iVar4 * iVar5;
-  iVar5 = aligned_pool_buf_alloc(param_3,iVar4);
-  iVar6 = aligned_pool_buf_alloc(param_4,iVar4);
-  iVar7 = aligned_pool_buf_alloc(param_5,iVar4);
+  iVar5 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)(param_3),iVar4);
+  iVar6 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)(param_4),iVar4);
+  iVar7 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)(param_5),iVar4);
   *(uint8_t *)(param_1 + 0x219) = 0;
   if (((iVar5 == 0) || (iVar6 == 0)) || (iVar7 == 0)) {
     if (iVar4 != 0) {
@@ -66,9 +66,9 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
     uVar1 = *(uint32_t *)(param_2 + 0x20);
     uVar2 = *(uint32_t *)(param_2 + 0x24);
     uVar3 = *(uint32_t *)(param_2 + 0x28);
-    uVar9 = aligned_pool_buf_get_ptr((int)param_3);
-    uVar10 = aligned_pool_buf_get_ptr((int)param_4);
-    uVar11 = aligned_pool_buf_get_ptr((int)param_5);
+    uVar9 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)param_3));
+    uVar10 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)param_4));
+    uVar11 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)param_5));
     uVar12 = return_first_word_1045c514(frame_.auStack_18);
     uVar13 = read_struct_field_at_offset_4(frame_.auStack_18);
     *puVar14 = uVar9;

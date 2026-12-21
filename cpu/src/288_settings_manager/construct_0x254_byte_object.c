@@ -21,7 +21,7 @@ int construct_0x254_byte_object(void *param_1)
   if ((param_1 != 0) ||
      (param_1 = (void *)heap_alloc((void *)0x254), param_1 != (cls_105b9400 *)0x0)) {
     cls_105b9400_new(param_1);
-    aligned_pool_buf_new((cls_105b934c *)((int)param_1 + 0x1dc));
+    aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)((int)param_1 + 0x1dc)));
     *(uint32_t *)((uint32_t *)(((cls_105b9400 *)((int)param_1 + 0x1dc))) + 6) = 0;
     ((cls_105b9400 *)((int)param_1 + 0x1dc))->field_0x1c = 0;
     *(uint32_t *)&((cls_105b9400 *)((int)param_1 + 0x1dc))->field_0x20 = 0;

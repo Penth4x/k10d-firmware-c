@@ -42,8 +42,8 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
   frame_.uStack_c = 2;
   *(uint8_t *)(param_1 + 0x219) = 0;
   uVar5 = *(uint32_t *)(param_1 + 0x4c);
-  uVar1 = aligned_pool_buf_get_ptr(param_2);
-  uVar2 = aligned_pool_buf_get_size((int *)(param_2));
+  uVar1 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(param_2));
+  uVar2 = aligned_pool_buf_get_size((AlignedPoolBuf *)(uintptr_t)((int *)(param_2)));
   *piVar8 = (int)&frame_.uStack_c;
   bVar4 = init_struct_and_call_two_helpers(uVar5,uVar1,uVar2,frame_.auStack_14,(uint32_t *)*piVar8);
   if (bVar4) {
@@ -58,8 +58,8 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
     }
     else {
       uVar6 = *(uint32_t *)(param_1 + 0x4c);
-      uVar1 = aligned_pool_buf_get_ptr(param_2);
-      uVar5 = aligned_pool_buf_get_size((int *)(param_2));
+      uVar1 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(param_2));
+      uVar5 = aligned_pool_buf_get_size((AlignedPoolBuf *)(uintptr_t)((int *)(param_2)));
       uVar2 = *(uint32_t *)((int)param_3 + 0x24);
       uVar7 = *(uint32_t *)((int)param_3 + 0x28);
       *piVar8 = *(uint32_t *)((int)param_3 + 0x20);

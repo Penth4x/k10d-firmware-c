@@ -126,7 +126,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
           write_struct_fields_to_target_1052d6d8(*(uint32_t *)(param_1 + 0x1e0));
           iVar4 = get_or_create_singleton_object_1050b118();
           iVar6 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
-          uVar7 = aligned_pool_buf_get_ptr(iVar6);
+          uVar7 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(iVar6));
           uVar3 = FUN_1052d626((int)(*(uint32_t *)(param_1 + 0x1e0)));
           *piVar12 = uVar3;
           bVar10 = initialize_sensor_object_from_config(iVar4,iStack_514,uVar7,(int)&_cfg_2cc.auStack_2cc[0],*piVar12);

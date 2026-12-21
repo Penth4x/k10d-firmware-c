@@ -78,7 +78,7 @@ uint32_t * cls_105b93b8_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x223) = 0;
     cluster_map2_new((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x224)));
     *(uint8_t *)(param_1 + 0x22a) = 0;
-    aligned_pool_buf_new((cls_105b934c *)(param_1 + 0x22b));
+    aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)(param_1 + 0x22b)));
     param_1[0x231] = 0;
     param_1[0x232] = 0;
     param_1[0x233] = 0xffffffff;

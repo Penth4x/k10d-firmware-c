@@ -155,18 +155,18 @@ void process_sensor_readout_buffers(int param_1)
     }
     if ((*(uint *)(param_1 + 0x1fc) & 0xe) != 0) {
       pcVar4 = (cls_105b934c *)(_cfg_304.auStack_88 + 5);
-      aligned_pool_buf_new(pcVar4);
+      aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)(pcVar4));
       pcVar5 = (cls_105b934c *)(_cfg_304.auStack_88 + 0xb);
-      aligned_pool_buf_new(pcVar5);
+      aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)(pcVar5));
       pcVar6 = (cls_105b934c *)(_cfg_304.auStack_88 + 0x11);
-      aligned_pool_buf_new(pcVar6);
+      aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)(pcVar6));
       *piVar17 = (int)pcVar6;
       iVar13 = compute_three_channel_metric(param_1,(int)&_cfg_304.cStack_304,(int *)pcVar4,(int *)pcVar5,(int *)*piVar17);
       if (iVar13 != 0) {
         uVar11 = 0;
         if (((*(uint *)(param_1 + 0x1fc) & 2) != 0) && (*(int *)(param_1 + 0x204) != 0)) {
           uVar3 = *(uint32_t *)(param_1 + 0x4c);
-          uVar12 = aligned_pool_buf_get_ptr((int)pcVar4);
+          uVar12 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)pcVar4));
           copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
           iVar15 = 8;
           do {
@@ -183,7 +183,7 @@ void process_sensor_readout_buffers(int param_1)
         }
         if (((*(uint *)(param_1 + 0x1fc) & 4) != 0) && (*(int *)(param_1 + 0x208) != 0)) {
           uVar3 = *(uint32_t *)(param_1 + 0x4c);
-          uVar12 = aligned_pool_buf_get_ptr((int)pcVar5);
+          uVar12 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)pcVar5));
           copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
           iVar15 = 8;
           do {
@@ -201,7 +201,7 @@ void process_sensor_readout_buffers(int param_1)
         }
         if (((*(uint *)(param_1 + 0x1fc) & 8) != 0) && (*(int *)(param_1 + 0x20c) != 0)) {
           frame_.auStack_310[0] = *(uint32_t *)(param_1 + 0x4c);
-          uVar12 = aligned_pool_buf_get_ptr((int)pcVar6);
+          uVar12 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)pcVar6));
           copy_two_words_from_param2((int)(_cfg_304.auStack_30 + 5),(int)&_cfg_304.cStack_304);
           *piVar17 = (int)&frame_.auStack_10[3];
           build_exposure_param_block(frame_.auStack_310[0],uVar12,_cfg_304.auStack_30 + 5,piVar10,(uint16_t *)*piVar17);
@@ -241,9 +241,9 @@ void process_sensor_readout_buffers(int param_1)
                        *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
         }
       }
-      aligned_pool_buf_delete(pcVar6,2);
-      aligned_pool_buf_delete(pcVar5,2);
-      aligned_pool_buf_delete(pcVar4,2);
+      aligned_pool_buf_delete((AlignedPoolBuf *)(uintptr_t)(pcVar6),2);
+      aligned_pool_buf_delete((AlignedPoolBuf *)(uintptr_t)(pcVar5),2);
+      aligned_pool_buf_delete((AlignedPoolBuf *)(uintptr_t)(pcVar4),2);
     }
   }
   heap_free_2((void *)piVar7);

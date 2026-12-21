@@ -9,17 +9,11 @@
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-/* Singleton getter: if the created-flag at 0x80049e44 is clear,
-   set it, construct the object at 0x80049e38, and link the node
-   at 0x8001078c into the global list.  Always returns the object
-   address 0x80049e38. */
 uint32_t cpucom_cam_ctrl_mgr_instance(void)
 {
   if (_DAT_80049e44/*SDRAM*/ == 0) {
     _DAT_80049e44/*SDRAM*/ = 1;
-    cpucom_cam_ctrl_mgr_new((cls_105b931c *)0x80049e38/*SDRAM*/);
+    cpucom_cam_ctrl_mgr_new((CpucomCamCtrlMgr *)0x80049e38/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8001078c/*SDRAM*/);
   }
   return 0x80049e38/*SDRAM*/;
@@ -30,19 +24,18 @@ uint32_t cpucom_cam_ctrl_mgr_instance(void)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void cpucom_cam_ctrl_mgr_init_children(cls_105b931c *param_1)
-
+void cpucom_cam_ctrl_mgr_init_children(CpucomCamCtrlMgr *self)
 {
   int *piVar1;
-  
-  piVar1 = (int *)heap_alloc((void *)0x50);
-  param_1->field_0x4 = (uintptr_t)((void *)piVar1);
+
+  piVar1 = (int *)heap_alloc((void *)sizeof(CpucomCamCtrl));
+  self->cam_ctrl = (CpucomCamCtrl *)piVar1;
   if (piVar1 != (int *)0x0) {
-    cpucom_cam_ctrl_new((CpucomCamCtrl *)(uintptr_t)(piVar1));
+    cpucom_cam_ctrl_new(self->cam_ctrl);
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   piVar1 = (int *)heap_alloc((void *)0x14);
-  param_1->field_0x8 = (uintptr_t)((void *)piVar1);
+  self->aux_ctrl = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
     cls_1061e19c_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
@@ -55,13 +48,12 @@ void cpucom_cam_ctrl_mgr_init_children(cls_105b931c *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint32_t cpucom_cam_ctrl_mgr_start_children(cls_105b931c *param_1)
-
+uint32_t cpucom_cam_ctrl_mgr_start_children(CpucomCamCtrlMgr *self)
 {
   int *piVar1;
   uint32_t uVar2;
-  
-  piVar1 = (int *)param_1->field_0x4;
+
+  piVar1 = (int *)self->cam_ctrl;
   if (piVar1 == (int *)0x0) {
     uVar2 = 0;
   }
@@ -69,7 +61,7 @@ uint32_t cpucom_cam_ctrl_mgr_start_children(cls_105b931c *param_1)
     uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)
                       ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
   }
-  piVar1 = (int *)param_1->field_0x8;
+  piVar1 = (int *)self->aux_ctrl;
   if (piVar1 != (int *)0x0) {
     uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)
                       ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
@@ -91,29 +83,28 @@ uint32_t cpucom_cam_ctrl_mgr_start_children(cls_105b931c *param_1)
  *   objects before the object itself is freed.
  * @end */
 
-void cpucom_cam_ctrl_mgr_release_children(cls_105b931c *param_1)
-
+void cpucom_cam_ctrl_mgr_release_children(CpucomCamCtrlMgr *self)
 {
   int *piVar1;
-  
-  piVar1 = (int *)param_1->field_0x4;
+
+  piVar1 = (int *)self->cam_ctrl;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x4;
+    piVar1 = (int *)self->cam_ctrl;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
   }
-  param_1->field_0x4 = (uintptr_t)((void *)0x0);
-  piVar1 = (int *)param_1->field_0x8;
+  self->cam_ctrl = (CpucomCamCtrl *)0x0;
+  piVar1 = (int *)self->aux_ctrl;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x8;
+    piVar1 = (int *)self->aux_ctrl;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
   }
-  param_1->field_0x8 = (uintptr_t)((void *)0x0);
+  self->aux_ctrl = (void *)0x0;
   return;
 }
 
@@ -129,10 +120,10 @@ void cpucom_cam_ctrl_mgr_release_children(cls_105b931c *param_1)
  *   interface method that this specific class does not need to override.
  * @end */
 
-uint32_t cpucom_cam_ctrl_mgr_noop_slot5(uint32_t param_1)
+uint32_t cpucom_cam_ctrl_mgr_noop_slot5(CpucomCamCtrlMgr *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d cpucom_cam_ctrl_mgr_new @ 0x104bb39e
@@ -145,18 +136,16 @@ uint32_t cpucom_cam_ctrl_mgr_noop_slot5(uint32_t param_1)
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b931c; returns param_1
  * @end */
 
-cls_1059e380 * cpucom_cam_ctrl_mgr_new(cls_105b931c *obj)
-
+CpucomCamCtrlMgr * cpucom_cam_ctrl_mgr_new(CpucomCamCtrlMgr *self)
 {
-  if ((obj != (cls_105b931c *)0x0) ||
-     (obj = (cls_105b931c *)heap_alloc((void *)0xc), (cls_1059e380 *)obj != (cls_1059e380 *)0x0)) {
-    cls_1059e380 *base = (cls_1059e380 *)obj;
-    cls_1059e380_new(base);
-    base->field_0x0   = (uint32_t)&DAT_105b931c/*ROM*/;
-    base->field1_0x4  = (uint32_t)(void *)0x0;
-    base->field2_0x8  = (uint32_t)(void *)0x0;
+  if ((self != (CpucomCamCtrlMgr *)0x0) ||
+     (self = (CpucomCamCtrlMgr *)heap_alloc((void *)sizeof(CpucomCamCtrlMgr)), self != (CpucomCamCtrlMgr *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable   = (uint32_t)&DAT_105b931c/*ROM*/;
+    self->cam_ctrl = (CpucomCamCtrl *)0x0;
+    self->aux_ctrl = (void *)0x0;
   }
-  return (cls_1059e380 *)obj;
+  return self;
 }
 
 /* @k10d cpucom_cam_ctrl_mgr_delete @ 0x104bb3dc
@@ -169,15 +158,14 @@ cls_1059e380 * cpucom_cam_ctrl_mgr_new(cls_105b931c *obj)
  *   VERIFIED: stores vtable 0x105b931c to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cpucom_cam_ctrl_mgr_delete(cls_105b931c *param_1,uint param_2)
-
+void cpucom_cam_ctrl_mgr_delete(CpucomCamCtrlMgr *self, uint flags)
 {
-  if (param_1 != (cls_105b931c *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105b931c/*ROM*/;
-    cpucom_cam_ctrl_mgr_release_children(param_1);
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (CpucomCamCtrlMgr *)0x0) {
+    self->vtable = (uint32_t)&DAT_105b931c/*ROM*/;
+    cpucom_cam_ctrl_mgr_release_children(self);
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;

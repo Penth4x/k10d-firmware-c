@@ -18,6 +18,6 @@
 void invoke_virtual_slot_two_104bf5b6(int param_1)
 
 {
-  aligned_pool_buf_release((cls_105b934c *)(param_1 + 0x8ac));
+  aligned_pool_buf_release((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)(param_1 + 0x8ac)));
   return;
 }
