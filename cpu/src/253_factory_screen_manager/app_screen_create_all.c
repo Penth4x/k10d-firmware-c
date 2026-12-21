@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "script_runner_mgr.h"
 #include "usb_subsystem.h"
 
 /* WARNING: Instruction at (ram,0x104e737e) overlaps instruction at (ram,0x104e737c)

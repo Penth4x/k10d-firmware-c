@@ -13,6 +13,8 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_runner_mgr.h"
+#include "script_runner_task.h"
 uint32_t get_value_if_flag_set_1042fdbe(uint32_t param_1)
 
 {
