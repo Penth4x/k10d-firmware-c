@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 void dispatch_virtual_slot_3(cls_105d7078 *param_1,uint param_2,uint32_t param_3,uint param_4,
                  uint32_t param_5)

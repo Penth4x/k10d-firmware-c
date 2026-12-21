@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 uint32_t query_child_flag_zero(cls_105b7f20 *param_1)
 

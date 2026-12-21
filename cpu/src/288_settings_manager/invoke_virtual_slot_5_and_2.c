@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 void invoke_virtual_slot_5_and_2(cls_105fa6fc *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 

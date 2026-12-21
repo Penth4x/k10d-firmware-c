@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 void copy_clamped_length_bytes(cls_105d6d30 *param_1,int *param_2,uint param_3)
 

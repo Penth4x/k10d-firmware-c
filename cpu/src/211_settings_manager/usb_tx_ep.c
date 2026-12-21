@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_tx_ep_base.h"
+#include "usb_xfer_buf.h"
 #include "usb_reg_bitfield.h"
 #include "usb_dma_channel.h"
 #include "usb_ep_ctrl_reg.h"

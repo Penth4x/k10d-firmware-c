@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 void init_buffer_and_dispatch_event_1052c8fa(cls_105fa6ac *param_1,uint32_t param_2,uint32_t param_3,int param_4,
                  int param_5)

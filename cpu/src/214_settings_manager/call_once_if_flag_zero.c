@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 bool call_once_if_flag_zero(int param_1,uint32_t param_2,uint32_t param_3)
 

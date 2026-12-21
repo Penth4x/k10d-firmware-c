@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_tx_ep_base.h"
 
 void cls_106210ec_delete(cls_106210ec *param_1,uint param_2)
 

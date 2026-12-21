@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 uint32_t invoke_virtual_slot_and_clear_fields_105316ce(cls_1061e14c *param_1)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 uint32_t reset_field_and_call_helper_10520170(cls_105d7078 *param_1,uint32_t param_2)
 

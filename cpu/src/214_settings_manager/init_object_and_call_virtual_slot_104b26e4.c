@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 uint32_t init_object_and_call_virtual_slot_104b26e4(int param_1,uint32_t param_2)
 

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 void dispatch_buffer_update_event(cls_1061e14c *param_1,int param_2,int param_3)
 

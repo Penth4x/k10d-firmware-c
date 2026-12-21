@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 #include "usb_buf_util.h"
 
 int * allocate_and_init_six_field_struct(int *param_1)

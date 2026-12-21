@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 void invoke_virtual_method_on_object_10520240(cls_105d70a0 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 

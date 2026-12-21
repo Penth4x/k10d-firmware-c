@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_xfer_buf.h"
 
 cls_105b81b0 *
 cls_1061e14c_new(cls_1061e14c *param_1,uint32_t param_2,uint32_t param_3,int param_4)
