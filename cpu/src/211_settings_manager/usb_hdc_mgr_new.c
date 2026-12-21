@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_and_zero_struct_104abf8c(uint8_t *param_1)
+void usb_hdc_mgr_new(uint8_t *param_1)
 
 {
   if ((param_1 != (uint8_t *)0x0) ||

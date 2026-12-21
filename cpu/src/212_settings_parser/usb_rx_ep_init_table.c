@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t copy_three_words_from_rom(uint32_t param_1)
+uint32_t usb_rx_ep_init_table(uint32_t param_1)
 
 {
   _DAT_800491a8/*SDRAM*/ = _DAT_105b8d08/*ROM*/;

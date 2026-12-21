@@ -19,7 +19,7 @@
 #include "funcs.h"
 #include "usb_dma_channel.h"
 
-bool check_and_update_timer_state(cls_105b72e0 *param_1)
+bool usb_rx_ep_on_irq(cls_105b72e0 *param_1)
 
 {
   uint32_t *puVar1;

@@ -504,7 +504,7 @@
 	.SECTION	DP_1001e300, CONST, LOCATE=0x1001e300
 	.DATA.L	_top_lcd_subsystem_delete
 	.SECTION	DP_1001e33c, CONST, LOCATE=0x1001e33c
-	.DATA.L	_free_heap_if_flag_set_104abfd2
+	.DATA.L	_usb_hdc_mgr_delete
 	.SECTION	DP_1001e350, CONST, LOCATE=0x1001e350
 	.DATA.L	_cls_105b7418_delete
 	.SECTION	DP_1001e374, CONST, LOCATE=0x1001e374

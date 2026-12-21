@@ -6567,20 +6567,20 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7288_delete
+	.DATA.L	_usb_tx_ep_delete
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_and_copy_field_104ac0fe
+	.DATA.L	_usb_tx_ep_on_speed_change
 	.DATA.L	0x00000000
-	.DATA.L	_evaluate_state_transition_flags
+	.DATA.L	_usb_tx_ep_on_irq
 	.SECTION	VT_105b72e0, CONST, LOCATE=0x105b72e0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b72e0_delete
+	.DATA.L	_usb_rx_ep_delete
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_and_copy_field_104ac4ee
+	.DATA.L	_usb_rx_ep_on_speed_change
 	.DATA.L	0x00000000
-	.DATA.L	_check_and_update_timer_state
+	.DATA.L	_usb_rx_ep_on_irq
 	.SECTION	VT_105b73a8, CONST, LOCATE=0x105b73a8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

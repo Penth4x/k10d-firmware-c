@@ -25,7 +25,7 @@
 #include "usb_ep_ctrl_reg.h"
 #include "usb_ep_status_reg.h"
 
-uint32_t initialize_exposure_metering_state(byte *param_1)
+uint32_t usb_hdc_mgr_init(byte *param_1)
 
 {
   uint32_t uVar1;
@@ -136,7 +136,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
         *puVar8 = *(uint32_t *)(*(int *)(param_1 + 0x14) + iVar5);
         puVar8[1] = 2;
         puVar8[2] = (uint32_t)(puVar7);
-        uVar2 = (uint32_t)(cls_105b7288_new((cls_105b7288 *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]));
+        uVar2 = (uint32_t)(usb_tx_ep_new((cls_105b7288 *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]));
         *(uint32_t *)(iVar6 + iVar5) = uVar2;
       }
       *(uint32_t *)(*(int *)(param_1 + 0x24) + iVar5) = 0;
@@ -147,7 +147,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
         *puVar8 = *(uint32_t *)(*(int *)(param_1 + 0x18) + iVar5);
         puVar8[1] = 2;
         puVar8[2] = (uint32_t)(puVar7);
-        uVar2 = (uint32_t)(cls_105b72e0_new((cls_105b72e0 *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]));
+        uVar2 = (uint32_t)(usb_rx_ep_new((cls_105b72e0 *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]));
         *(uint32_t *)(iVar6 + iVar5) = uVar2;
       }
       uVar4 = uVar4 + 1 & 0xff;

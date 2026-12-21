@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_seventh_vtable_slot(int param_1)
+void usb_tx_ep_abort(int param_1)
 
 {
   uint uVar1;

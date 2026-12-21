@@ -20,7 +20,7 @@
 /* WARNING: Instruction at (ram,0x104ac6cc) overlaps instruction at (ram,0x104ac6ca)
     */
 
-void update_object_state_and_dispatch_104ac69a(int param_1,int param_2)
+void usb_rx_ep_start_xfer(int param_1,int param_2)
 
 {
   uint uVar1;

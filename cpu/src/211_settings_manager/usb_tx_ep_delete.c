@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b7288_delete(cls_105b7288 *param_1,uint param_2)
+void usb_tx_ep_delete(cls_105b7288 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b7288 *)0x0) {

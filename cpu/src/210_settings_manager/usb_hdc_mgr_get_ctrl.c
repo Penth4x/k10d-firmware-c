@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t FUN_104abed0(int param_1)
+uint32_t usb_hdc_mgr_get_ctrl(int param_1)
 
 {
   return *(uint32_t *)(param_1 + 0x28);

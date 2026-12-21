@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t iterate_virtual_object_arrays(void *param_1)
+uint32_t usb_hdc_mgr_enable_all(void *param_1)
 
 {
   int *piVar1;

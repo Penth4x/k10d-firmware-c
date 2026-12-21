@@ -19,7 +19,7 @@
 /* WARNING: Instruction at (ram,0x104ac1fc) overlaps instruction at (ram,0x104ac1fa)
     */
 
-uint32_t evaluate_state_transition_flags(cls_105b7288 *param_1)
+uint32_t usb_tx_ep_on_irq(cls_105b7288 *param_1)
 
 {
   uint32_t *puVar1;

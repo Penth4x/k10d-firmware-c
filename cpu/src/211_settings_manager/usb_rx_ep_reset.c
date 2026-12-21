@@ -20,7 +20,7 @@
 #include "usb_dma_channel.h"
 #include "usb_ep_ctrl_reg.h"
 
-uint32_t reset_object_state_and_release_refs(cls_105b72e0 *param_1)
+uint32_t usb_rx_ep_reset(cls_105b72e0 *param_1)
 
 {
   param_1->field_0x24 = 0;

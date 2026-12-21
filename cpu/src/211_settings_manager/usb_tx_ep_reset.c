@@ -18,7 +18,7 @@
 #include "usb_dma_channel.h"
 #include "usb_ep_ctrl_reg.h"
 
-uint32_t reset_and_unlink_list_nodes(cls_105b7288 *param_1)
+uint32_t usb_tx_ep_reset(cls_105b7288 *param_1)
 
 {
   param_1->field_0x24 = 0;

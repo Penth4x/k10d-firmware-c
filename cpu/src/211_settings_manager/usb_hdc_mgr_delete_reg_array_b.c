@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_on_array_104abf48(uint32_t param_1,int param_2,uint param_3)
+void usb_hdc_mgr_delete_reg_array_b(uint32_t param_1,int param_2,uint param_3)
 
 {
   int iVar1;

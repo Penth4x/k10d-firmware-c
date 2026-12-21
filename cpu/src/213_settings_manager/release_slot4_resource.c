@@ -17,7 +17,7 @@
 void release_slot4_resource(cls_105b7418 *param_1)
 
 {
-  release_object_slot_references(param_1->field_0x4);
+  usb_hdc_mgr_teardown(param_1->field_0x4);
   param_1->field_0x4 = 0;
   return;
 }

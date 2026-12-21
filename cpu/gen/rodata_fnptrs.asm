@@ -714,9 +714,9 @@
 	.SECTION	FP_10011fa4, CONST, LOCATE=0x10011fa4
 	.DATA.L	_usb_dma_channel_init_table
 	.SECTION	FP_10011fa8, CONST, LOCATE=0x10011fa8
-	.DATA.L	_copy_two_words_to_sram
+	.DATA.L	_usb_tx_ep_init_table
 	.SECTION	FP_10011fac, CONST, LOCATE=0x10011fac
-	.DATA.L	_copy_three_words_from_rom
+	.DATA.L	_usb_rx_ep_init_table
 	.SECTION	FP_10011fb0, CONST, LOCATE=0x10011fb0
 	.DATA.L	_store_byte_from_helper
 	.SECTION	FP_10011fb4, CONST, LOCATE=0x10011fb4
@@ -10768,19 +10768,19 @@
 	.SECTION	FP_105b72ac, CONST, LOCATE=0x105b72ac
 	.DATA.L	_FUN_104ad10a
 	.SECTION	FP_105b72b4, CONST, LOCATE=0x105b72b4
-	.DATA.L	_reset_and_unlink_list_nodes
+	.DATA.L	_usb_tx_ep_reset
 	.SECTION	FP_105b72bc, CONST, LOCATE=0x105b72bc
-	.DATA.L	_set_state_flag_and_dispatch
+	.DATA.L	_usb_tx_ep_submit
 	.SECTION	FP_105b72c4, CONST, LOCATE=0x105b72c4
-	.DATA.L	_FUN_104ac30e
+	.DATA.L	_usb_tx_ep_take_status
 	.SECTION	FP_105b7304, CONST, LOCATE=0x105b7304
 	.DATA.L	_FUN_104ad250
 	.SECTION	FP_105b730c, CONST, LOCATE=0x105b730c
-	.DATA.L	_reset_object_state_and_release_refs
+	.DATA.L	_usb_rx_ep_reset
 	.SECTION	FP_105b7314, CONST, LOCATE=0x105b7314
-	.DATA.L	_dispatch_on_param_two
+	.DATA.L	_usb_rx_ep_submit
 	.SECTION	FP_105b731c, CONST, LOCATE=0x105b731c
-	.DATA.L	_FUN_104ac68e
+	.DATA.L	_usb_rx_ep_take_status
 	.SECTION	FP_105b73fc, CONST, LOCATE=0x105b73fc
 	.DATA.L	_cls_105b73a8_delete
 	.SECTION	FP_105b7404, CONST, LOCATE=0x105b7404

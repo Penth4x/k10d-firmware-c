@@ -40,7 +40,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   piVar12 = (int *)frame_.auStack_24;
   uVar2 = get_or_init_sram_block_104b0a5e();
   init_pipeline_object_array((uint32_t *)(uVar2),(int)(param_2));
-  pbVar3 = (byte *)get_or_init_ram_buffer_104aba0c();
+  pbVar3 = (byte *)usb_hdc_mgr_get_instance();
   uVar2 = get_or_init_sram_block_1052b652();
   iVar4 = (uintptr_t)(cls_105d70a0_new((cls_105d70a0 *)0x0));
   param_1[9] = iVar4;
@@ -108,7 +108,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
     piVar7 = (int *)param_1[0x12];
     iVar4 = *piVar7;
     sVar1 = *(short *)(iVar4 + 0xa8);
-    uVar2 = FUN_104abed0((int)(pbVar3));
+    uVar2 = usb_hdc_mgr_get_ctrl((int)(pbVar3));
     (((vtbl_entry*)(iVar4))[21].fn)((int)piVar7 + (int)sVar1,uVar2);
     *(int *)(param_1[0x12] + 0x28) = param_1[0xf];
     *(int *)(param_1[0x12] + 0x2c) = param_1[0x10];

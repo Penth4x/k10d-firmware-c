@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t set_state_flag_and_dispatch(cls_105b7288 *param_1,int param_2,int *param_3)
+uint32_t usb_tx_ep_submit(cls_105b7288 *param_1,int param_2,int *param_3)
 
 {
   uint32_t uVar1;
@@ -24,11 +24,11 @@ uint32_t set_state_flag_and_dispatch(cls_105b7288 *param_1,int param_2,int *para
     if (param_2 == 0) {
       param_1->field_0x34 = 0;
       uVar1 = 4;
-      call_seventh_vtable_slot((uint32_t)param_1);
+      usb_tx_ep_abort((uint32_t)param_1);
     }
     else {
       param_1->field_0x34 = 1;
-      store_and_dispatch_buffer_update((int)param_1,param_3);
+      usb_tx_ep_start_xfer((int)param_1,param_3);
       uVar1 = 1;
     }
   }

@@ -17,6 +17,6 @@
 uint32_t invoke_virtual_slot_one_104aceb4(cls_105b7418 *param_1)
 
 {
-  iterate_virtual_object_arrays((void *)param_1->field_0x4);
+  usb_hdc_mgr_enable_all((void *)param_1->field_0x4);
   return 1;
 }

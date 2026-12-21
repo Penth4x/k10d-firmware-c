@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void wait_for_flag_clear_with_timeout(int param_1)
+void usb_rx_ep_abort_and_wait(int param_1)
 
 {
   uint uVar1;

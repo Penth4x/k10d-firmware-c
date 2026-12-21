@@ -15,7 +15,7 @@
     */
 
 cls_105b72e0 *
-cls_105b72e0_new(cls_105b72e0 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+usb_rx_ep_new(cls_105b72e0 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                 uint32_t param_5,int param_6,int param_7)
 
 {

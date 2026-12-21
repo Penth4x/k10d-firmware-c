@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint16_t FUN_104ac858(uint16_t param_1)
+uint16_t usb_bswap16(uint16_t param_1)
 
 {
   uint16_t uStack_6;

@@ -15,7 +15,7 @@
     */
 
 cls_105b7288 *
-cls_105b7288_new(cls_105b7288 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+usb_tx_ep_new(cls_105b7288 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
                 uint32_t param_5,int param_6,int param_7)
 
 {

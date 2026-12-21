@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t copy_two_words_to_sram(uint32_t param_1)
+uint32_t usb_tx_ep_init_table(uint32_t param_1)
 
 {
   _DAT_800491a0/*SDRAM*/ = _DAT_105b8d14/*ROM*/;

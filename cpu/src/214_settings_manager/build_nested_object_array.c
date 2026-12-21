@@ -42,7 +42,7 @@ build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_
   frame_.puStack_24 = puVar1;
   if (0 < param_2) {
     do {
-      uVar5 = FUN_104ac858(*param_4);
+      uVar5 = usb_bswap16(*param_4);
       param_4 = param_4 + 1;
       *frame_.puStack_24 = uVar5;
       frame_.puStack_24 = frame_.puStack_24 + 1;

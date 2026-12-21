@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_slot_5_and_copy_field_104ac4ee(cls_105b72e0 *param_1,int param_2)
+void usb_rx_ep_on_speed_change(cls_105b72e0 *param_1,int param_2)
 
 {
   (((vtbl_entry*)(param_1->field_0x0))[5].fn)

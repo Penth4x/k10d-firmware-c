@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-char FUN_104ac894(char *param_1)
+char usb_strlen8(char *param_1)
 
 {
   char cVar1;
