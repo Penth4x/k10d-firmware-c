@@ -1,4 +1,4 @@
-/* @k10d destructor_free_if_flagged_1049843e @ 0x1049843e
+/* @k10d media_drive_mgr_delete @ 0x1049843e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void destructor_free_if_flagged_1049843e(int param_1,uint param_2)
+void media_drive_mgr_delete(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(void **)(param_1 + 8) = &DAT_105b55d4/*ROM*/, (param_2 & 1) != 0)) {

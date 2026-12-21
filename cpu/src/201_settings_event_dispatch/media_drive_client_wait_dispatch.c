@@ -1,4 +1,4 @@
-/* @k10d wait_for_event_and_dispatch @ 0x104987ea
+/* @k10d media_drive_client_wait_dispatch @ 0x104987ea
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 201_settings_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -18,7 +18,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t wait_for_event_and_dispatch(int param_1)
+uint32_t media_drive_client_wait_dispatch(int param_1)
 
 {
   int iVar1;

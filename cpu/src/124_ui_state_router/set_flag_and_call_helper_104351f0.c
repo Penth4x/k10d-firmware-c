@@ -16,6 +16,6 @@ void set_flag_and_call_helper_104351f0(void *param_1,int param_2)
     uVar1 = 2;
   }
   *(uint32_t *)((int)param_1 + 0x40) = uVar1;
-  call_helper_with_flag(*(int **)((int)param_1 + 0x5c),param_2,2);
+  media_drive_mgr_dispatch_cmd1(*(int **)((int)param_1 + 0x5c),param_2,2);
   return;
 }

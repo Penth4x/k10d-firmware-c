@@ -4,7 +4,7 @@
  * purpose:
  *   Reads two flags from a handle and sets corresponding bits in a status word.
  * summary:
- *   The function calls check_and_acquire_resource twice with indices 0 and 1 on the value
+ *   The function calls media_drive_mgr_acquire_drive twice with indices 0 and 1 on the value
  *   at param_1+0x5c. It then calls cpucom_status_ctx_set_field on the value at param_1+0x1c,
  *   setting bit 0x11 if the first query is non-zero and bit 0xf if the second query is non-
  *   zero. The specific meaning of the flags and the status word is not determinable from
@@ -20,9 +20,9 @@ void query_two_flags_and_set_bits(int param_1)
 {
   int iVar1;
   
-  iVar1 = check_and_acquire_resource(*(uint32_t *)(param_1 + 0x5c),0);
+  iVar1 = media_drive_mgr_acquire_drive(*(uint32_t *)(param_1 + 0x5c),0);
   cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), 0x11,iVar1 != 0);
-  iVar1 = check_and_acquire_resource(*(uint32_t *)(param_1 + 0x5c),1);
+  iVar1 = media_drive_mgr_acquire_drive(*(uint32_t *)(param_1 + 0x5c),1);
   cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), 0xf,iVar1 != 0);
   return;
 }

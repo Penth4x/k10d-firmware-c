@@ -1,4 +1,4 @@
-/* @k10d dispatch_virtual_method_with_sem @ 0x10498926
+/* @k10d media_drive_client_call_locked @ 0x10498926
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 201_settings_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t dispatch_virtual_method_with_sem(int param_1, uint32_t param_x1, uint32_t param_x2)
+uint32_t media_drive_client_call_locked(int param_1, uint32_t param_x1, uint32_t param_x2)
 
 {
   int iVar1;

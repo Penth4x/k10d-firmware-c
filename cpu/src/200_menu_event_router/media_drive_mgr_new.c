@@ -1,4 +1,4 @@
-/* @k10d cls_105b55d4_new @ 0x104983ca
+/* @k10d media_drive_mgr_new @ 0x104983ca
  * name: verified (structural evidence: heap_alloc(0xc) when NULL; stores vtable 0x105b55d4; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b55d4 * cls_105b55d4_new(cls_105b55d4 *param_1,int param_2)
+cls_105b55d4 * media_drive_mgr_new(cls_105b55d4 *param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -22,17 +22,17 @@ cls_105b55d4 * cls_105b55d4_new(cls_105b55d4 *param_1,int param_2)
     param_1->field_0x0 = 0;
     param_1->field_0x4 = 0;
     if (param_2 == 0) {
-      uVar1 = (uintptr_t)(cls_105b55bc_new((cls_105b55bc *)0x0,1));
+      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,1));
       param_1->field_0x0 = uVar1;
     }
     else if (param_2 == 1) {
-      uVar1 = (uintptr_t)(cls_105b55bc_new((cls_105b55bc *)0x0,0));
+      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,0));
       param_1->field_0x4 = uVar1;
     }
     else if (param_2 == 2) {
-      uVar1 = (uintptr_t)(cls_105b55bc_new((cls_105b55bc *)0x0,1));
+      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,1));
       param_1->field_0x0 = uVar1;
-      uVar1 = (uintptr_t)(cls_105b55bc_new((cls_105b55bc *)0x0,0));
+      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,0));
       param_1->field_0x4 = uVar1;
     }
     else {

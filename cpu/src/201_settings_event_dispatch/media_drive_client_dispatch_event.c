@@ -1,4 +1,4 @@
-/* @k10d dispatch_event_via_virtual_call @ 0x1049888c
+/* @k10d media_drive_client_dispatch_event @ 0x1049888c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 201_settings_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint8_t dispatch_event_via_virtual_call(int param_1)
+uint8_t media_drive_client_dispatch_event(int param_1)
 
 {
   int iVar1;

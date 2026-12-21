@@ -1,4 +1,4 @@
-/* @k10d read_entry_or_zero_outputs @ 0x104985aa
+/* @k10d media_drive_mgr_get_slot_info @ 0x104985aa
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -7,7 +7,7 @@
  * summary:
  *   The function indexes an array at param_1 + param_2*4. If the fetched value is zero, it
  *   writes zero to the three output pointers param_3, param_4, and param_5 and returns 0.
- *   Otherwise, it calls acquire_sem_and_invoke_virtual with the fetched value and the three
+ *   Otherwise, it calls media_drive_client_query_locked with the fetched value and the three
  *   output pointers, returning the helper's result. The caller is
  *   update_settings_status_flags.
  * @end */
@@ -16,7 +16,7 @@
 #include "funcs.h"
 
 uint32_t
-read_entry_or_zero_outputs(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5)
+media_drive_mgr_get_slot_info(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5)
 
 {
   int iVar1;
@@ -30,7 +30,7 @@ read_entry_or_zero_outputs(int param_1,int param_2,uint32_t *param_3,uint32_t *p
     *param_5 = 0;
   }
   else {
-    uVar2 = acquire_sem_and_invoke_virtual(iVar1,param_3,param_4,param_5);
+    uVar2 = media_drive_client_query_locked(iVar1,param_3,param_4,param_5);
   }
   return uVar2;
 }

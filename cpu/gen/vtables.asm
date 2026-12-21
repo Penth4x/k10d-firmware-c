@@ -6141,14 +6141,14 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b55bc_delete
+	.DATA.L	_media_drive_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_handle_event_flags_and_signal
+	.DATA.L	_media_drive_client_signal_event
 	.SECTION	VT_105b55d4, CONST, LOCATE=0x105b55d4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_destructor_free_if_flagged_1049843e
+	.DATA.L	_media_drive_mgr_delete
 	.SECTION	VT_105b55fc, CONST, LOCATE=0x105b55fc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

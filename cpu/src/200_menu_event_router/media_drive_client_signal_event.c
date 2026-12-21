@@ -1,4 +1,4 @@
-/* @k10d handle_event_flags_and_signal @ 0x10498702
+/* @k10d media_drive_client_signal_event @ 0x10498702
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t handle_event_flags_and_signal(cls_105b55bc *param_1,int param_2,int *param_3)
+uint32_t media_drive_client_signal_event(cls_105b55bc *param_1,int param_2,int *param_3)
 
 {
   if (param_2 == 0x10032) {

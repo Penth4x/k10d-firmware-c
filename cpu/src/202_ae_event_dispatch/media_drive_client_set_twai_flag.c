@@ -1,4 +1,4 @@
-/* @k10d set_twai_flag_via_helper @ 0x10498b42
+/* @k10d media_drive_client_set_twai_flag @ 0x10498b42
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * @end */
@@ -8,7 +8,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t set_twai_flag_via_helper(void *param_1,int param_2)
+uint32_t media_drive_client_set_twai_flag(void *param_1,int param_2)
 
 {
   uint32_t uVar1;

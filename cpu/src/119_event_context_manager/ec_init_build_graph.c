@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_drive_mgr.h"
 #include "battery_monitor.h"
 #include "top_lcd_ctrl.h"
 #include "top_lcd_subsystem.h"
@@ -154,7 +155,7 @@ void ec_init_build_graph(void *param_1)
     iVar5 = *(int *)((int)param_1 + 4) + 4;
   }
   battery_monitor_set_listener((BatteryMonitor *)(uintptr_t)(*(void **)(iVar1 + 8)),iVar5);
-  uVar2 = (uintptr_t)(cls_105b55d4_new(0,1));
+  uVar2 = (uintptr_t)(media_drive_mgr_new(0,1));
   *(uint32_t *)((int)param_1 + 0x34) = uVar2;
   piVar3 = (int *)heap_alloc((void *)0x40);
   *(int **)((int)param_1 + 0x38) = piVar3;

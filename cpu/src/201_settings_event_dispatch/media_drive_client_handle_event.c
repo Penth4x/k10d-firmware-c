@@ -1,4 +1,4 @@
-/* @k10d dispatch_object_event_10498ac6 @ 0x10498ac6
+/* @k10d media_drive_client_handle_event @ 0x10498ac6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 201_settings_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t dispatch_object_event_10498ac6(void *param_1,int param_2)
+uint32_t media_drive_client_handle_event(void *param_1,int param_2)
 
 {
   int iVar1;

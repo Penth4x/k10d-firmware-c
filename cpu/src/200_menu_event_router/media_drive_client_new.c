@@ -1,4 +1,4 @@
-/* @k10d cls_105b55bc_new @ 0x10498616
+/* @k10d media_drive_client_new @ 0x10498616
  * name: verified (structural evidence: heap_alloc(0x20) when NULL; stores vtable 0x105b55bc; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_105b55bc_new(cls_105b55bc *_self_p1,uint32_t param_2)
+uint32_t * media_drive_client_new(cls_105b55bc *_self_p1,uint32_t param_2)
 
 {
   uint32_t *param_1 = (uint32_t *)(void *)_self_p1;

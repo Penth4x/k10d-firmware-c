@@ -1,4 +1,4 @@
-/* @k10d cls_105b55bc_delete @ 0x104986a2
+/* @k10d media_drive_client_delete @ 0x104986a2
  * name: verified (structural evidence: stores vtable 0x105b55bc to *this; heap_free(this) under (param_2 & 1))
  * unit: 200_menu_event_router (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b55bc_delete(cls_105b55bc *param_1,uint param_2)
+void media_drive_client_delete(cls_105b55bc *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b55bc *)0x0) {

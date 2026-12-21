@@ -1,4 +1,4 @@
-/* @k10d acquire_sem_and_invoke_virtual @ 0x104989e6
+/* @k10d media_drive_client_query_locked @ 0x104989e6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 201_settings_event_dispatch (unit names are model-proposed)
  * purpose:
@@ -18,7 +18,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-char acquire_sem_and_invoke_virtual(int param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
+char media_drive_client_query_locked(int param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
 
 {
   struct {
