@@ -1,0 +1,472 @@
+/* Minimal freestanding libc + libm shim for PUC Lua 5.4 (LUA_32BITS) on Pentax K10D (FR30).
+ * Self-contained: links cleanly with K10D firmware without requiring newlib.
+ */
+#include <stddef.h>
+#include <stdint.h>
+#include <stdarg.h>
+#include <limits.h>
+#include <float.h>
+#include <errno.h>
+#include <ctype.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
+#include <locale.h>
+#include <time.h>
+
+int errno = 0;
+
+static struct lconv k10d_lconv = { "." };
+struct lconv *localeconv(void) { return &k10d_lconv; }
+char *setlocale(int category, const char *locale) {
+    (void)category; (void)locale;
+    return "C";
+}
+
+/* ---- ctype ---- */
+int isspace(int c) { return c == ' ' || (c >= '\t' && c <= '\r'); }
+int isdigit(int c) { return c >= '0' && c <= '9'; }
+int isxdigit(int c) { return isdigit(c) || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'); }
+int islower(int c) { return c >= 'a' && c <= 'z'; }
+int isupper(int c) { return c >= 'A' && c <= 'Z'; }
+int isalpha(int c) { return islower(c) || isupper(c); }
+int isalnum(int c) { return isalpha(c) || isdigit(c); }
+int iscntrl(int c) { return (c >= 0 && c < 0x20) || c == 0x7f; }
+int isgraph(int c) { return c > 0x20 && c < 0x7f; }
+int isprint(int c) { return c >= 0x20 && c < 0x7f; }
+int ispunct(int c) { return isgraph(c) && !isalnum(c); }
+int tolower(int c) { return isupper(c) ? c + ('a' - 'A') : c; }
+int toupper(int c) { return islower(c) ? c - ('a' - 'A') : c; }
+
+/* ---- string/mem helpers (prefixed/weak so K10D's own memcpy/memset/strlen win when linked) ---- */
+__attribute__((weak)) void *memcpy(void *dst, const void *src, size_t n) {
+    unsigned char *d = (unsigned char *)dst;
+    const unsigned char *s = (const unsigned char *)src;
+    while (n--) *d++ = *s++;
+    return dst;
+}
+__attribute__((weak)) void *memmove(void *dst, const void *src, size_t n) {
+    unsigned char *d = (unsigned char *)dst;
+    const unsigned char *s = (const unsigned char *)src;
+    if (d < s) {
+        while (n--) *d++ = *s++;
+    } else if (d > s) {
+        d += n; s += n;
+        while (n--) *--d = *--s;
+    }
+    return dst;
+}
+__attribute__((weak)) void *memset(void *dst, int c, size_t n) {
+    unsigned char *d = (unsigned char *)dst;
+    while (n--) *d++ = (unsigned char)c;
+    return dst;
+}
+__attribute__((weak)) int memcmp(const void *a, const void *b, size_t n) {
+    const unsigned char *pa = (const unsigned char *)a;
+    const unsigned char *pb = (const unsigned char *)b;
+    while (n--) {
+        if (*pa != *pb) return (int)*pa - (int)*pb;
+        pa++; pb++;
+    }
+    return 0;
+}
+void *memchr(const void *s, int c, size_t n) {
+    const unsigned char *p = (const unsigned char *)s;
+    unsigned char uc = (unsigned char)c;
+    while (n--) {
+        if (*p == uc) return (void *)p;
+        p++;
+    }
+    return NULL;
+}
+__attribute__((weak)) size_t strlen(const char *s) {
+    const char *p = s;
+    while (*p) p++;
+    return (size_t)(p - s);
+}
+__attribute__((weak)) int strcmp(const char *a, const char *b) {
+    while (*a && *a == *b) { a++; b++; }
+    return (int)(unsigned char)*a - (int)(unsigned char)*b;
+}
+__attribute__((weak)) int strncmp(const char *a, const char *b, size_t n) {
+    while (n && *a && *a == *b) { a++; b++; n--; }
+    return n ? ((int)(unsigned char)*a - (int)(unsigned char)*b) : 0;
+}
+int strcoll(const char *a, const char *b) { return strcmp(a, b); }
+__attribute__((weak)) char *strcpy(char *d, const char *s) {
+    char *r = d;
+    while ((*d++ = *s++) != 0) {}
+    return r;
+}
+char *strchr(const char *s, int c) {
+    char ch = (char)c;
+    for (;;) {
+        if (*s == ch) return (char *)s;
+        if (!*s) return NULL;
+        s++;
+    }
+}
+char *strstr(const char *hay, const char *ndl) {
+    size_t nl = strlen(ndl);
+    if (nl == 0) return (char *)hay;
+    for (; *hay; hay++) {
+        if (*hay == *ndl && strncmp(hay, ndl, nl) == 0) return (char *)hay;
+    }
+    return NULL;
+}
+char *strpbrk(const char *s, const char *accept) {
+    for (; *s; s++) {
+        if (strchr(accept, (unsigned char)*s)) return (char *)s;
+    }
+    return NULL;
+}
+size_t strspn(const char *s, const char *accept) {
+    size_t n = 0;
+    while (*s && strchr(accept, (unsigned char)*s)) { s++; n++; }
+    return n;
+}
+char *strerror(int errnum) {
+    (void)errnum;
+    return "error";
+}
+
+/* ---- numeric conversions ---- */
+long strtol(const char *nptr, char **endptr, int base) {
+    const char *s = nptr;
+    int neg = 0;
+    unsigned long acc = 0;
+    while (isspace((unsigned char)*s)) s++;
+    if (*s == '-') { neg = 1; s++; }
+    else if (*s == '+') { s++; }
+    if (base == 0) {
+        if (s[0] == '0' && (s[1] == 'x' || s[1] == 'X')) { base = 16; s += 2; }
+        else if (s[0] == '0') { base = 8; s++; }
+        else { base = 10; }
+    } else if (base == 16 && s[0] == '0' && (s[1] == 'x' || s[1] == 'X')) {
+        s += 2;
+    }
+    const char *start = s;
+    for (; *s; s++) {
+        int d;
+        if (*s >= '0' && *s <= '9') d = *s - '0';
+        else if (*s >= 'a' && *s <= 'z') d = *s - 'a' + 10;
+        else if (*s >= 'A' && *s <= 'Z') d = *s - 'A' + 10;
+        else break;
+        if (d >= base) break;
+        acc = acc * (unsigned long)base + (unsigned long)d;
+    }
+    if (endptr) *endptr = (char *)(s == start ? nptr : s);
+    return neg ? -(long)acc : (long)acc;
+}
+
+float strtof(const char *nptr, char **endptr) {
+    const char *s = nptr;
+    int neg = 0;
+    while (isspace((unsigned char)*s)) s++;
+    if (*s == '-') { neg = 1; s++; }
+    else if (*s == '+') { s++; }
+    const char *start = s;
+    double val = 0.0;
+    int any = 0;
+    while (isdigit((unsigned char)*s)) {
+        val = val * 10.0 + (*s - '0');
+        s++; any = 1;
+    }
+    if (*s == '.') {
+        s++;
+        double frac = 0.1;
+        while (isdigit((unsigned char)*s)) {
+            val += (*s - '0') * frac;
+            frac *= 0.1;
+            s++; any = 1;
+        }
+    }
+    if (any && (*s == 'e' || *s == 'E')) {
+        const char *es = s + 1;
+        int eneg = 0;
+        if (*es == '-') { eneg = 1; es++; }
+        else if (*es == '+') { es++; }
+        if (isdigit((unsigned char)*es)) {
+            int exp = 0;
+            while (isdigit((unsigned char)*es)) { exp = exp * 10 + (*es - '0'); es++; }
+            double p = 1.0;
+            while (exp > 0) { p *= 10.0; exp--; }
+            val = eneg ? (val / p) : (val * p);
+            s = es;
+        }
+    }
+    if (!any) {
+        if (endptr) *endptr = (char *)nptr;
+        return 0.0f;
+    }
+    if (endptr) *endptr = (char *)s;
+    return (float)(neg ? -val : val);
+}
+double strtod(const char *nptr, char **endptr) { return (double)strtof(nptr, endptr); }
+int abs(int x) { return x < 0 ? -x : x; }
+
+/* ---- minimal float math for Lua LUA_32BITS (32-bit float lua_Number) ---- */
+float floorf(float x) {
+    if (x != x) return x;
+    int32_t i = (int32_t)x;
+    if ((float)i > x) i--;
+    return (float)i;
+}
+float ceilf(float x) {
+    if (x != x) return x;
+    int32_t i = (int32_t)x;
+    if ((float)i < x) i++;
+    return (float)i;
+}
+float fabsf(float x) { return x < 0.0f ? -x : x; }
+float fmodf(float x, float y) {
+    if (y == 0.0f) return 0.0f / 0.0f;
+    int32_t q = (int32_t)(x / y);
+    return x - (float)q * y;
+}
+float frexpf(float x, int *exp) {
+    union { float f; uint32_t u; } v;
+    v.f = x;
+    if (x == 0.0f) { *exp = 0; return 0.0f; }
+    int e = (int)((v.u >> 23) & 0xff) - 126;
+    *exp = e;
+    v.u = (v.u & 0x807fffffu) | (126u << 23);
+    return v.f;
+}
+float ldexpf(float x, int exp) {
+    while (exp > 0) { x *= 2.0f; exp--; }
+    while (exp < 0) { x *= 0.5f; exp++; }
+    return x;
+}
+float sqrtf(float x) {
+    if (x <= 0.0f) return x == 0.0f ? 0.0f : (0.0f / 0.0f);
+    float g = x * 0.5f + 0.5f;
+    for (int i = 0; i < 12; i++) g = 0.5f * (g + x / g);
+    return g;
+}
+float logf(float x) {
+    if (x <= 0.0f) return -1e38f;
+    int e = 0;
+    float m = frexpf(x, &e);
+    /* ln(m) around 1 via artanh series: y = (m-1)/(m+1) */
+    float y = (m - 1.0f) / (m + 1.0f);
+    float y2 = y * y;
+    float s = y;
+    float term = y;
+    for (int k = 3; k <= 15; k += 2) {
+        term *= y2;
+        s += term / (float)k;
+    }
+    return 2.0f * s + (float)e * 0.69314718f;
+}
+float log10f(float x) { return logf(x) * 0.43429448f; }
+float log2f(float x)  { return logf(x) * 1.44269504f; }
+float expf(float x) {
+    if (x > 88.0f) return 1e38f;
+    if (x < -88.0f) return 0.0f;
+    int k = (int)(x * 1.44269504f + (x >= 0.0f ? 0.5f : -0.5f));
+    float r = x - (float)k * 0.69314718f;
+    float s = 1.0f, term = 1.0f;
+    for (int i = 1; i <= 10; i++) {
+        term *= r / (float)i;
+        s += term;
+    }
+    return ldexpf(s, k);
+}
+float powf(float a, float b) {
+    if (b == 0.0f) return 1.0f;
+    if (a == 0.0f) return 0.0f;
+    int bi = (int)b;
+    if ((float)bi == b && bi >= -32 && bi <= 32) {
+        float res = 1.0f, base = a;
+        int n = bi < 0 ? -bi : bi;
+        while (n) {
+            if (n & 1) res *= base;
+            base *= base;
+            n >>= 1;
+        }
+        return bi < 0 ? 1.0f / res : res;
+    }
+    if (a < 0.0f) return 0.0f / 0.0f;
+    return expf(b * logf(a));
+}
+static float reduce_pi(float x) {
+    const float two_pi = 6.2831853f;
+    int32_t k = (int32_t)(x / two_pi);
+    x -= (float)k * two_pi;
+    if (x > 3.14159265f) x -= two_pi;
+    if (x < -3.14159265f) x += two_pi;
+    return x;
+}
+float sinf(float x) {
+    x = reduce_pi(x);
+    float x2 = x * x, s = x, t = x;
+    for (int k = 1; k <= 6; k++) {
+        t = -t * x2 / (float)((2 * k) * (2 * k + 1));
+        s += t;
+    }
+    return s;
+}
+float cosf(float x) { return sinf(x + 1.5707963f); }
+float tanf(float x) { return sinf(x) / cosf(x); }
+float atanf(float x) {
+    int neg = 0, inv = 0;
+    if (x < 0.0f) { neg = 1; x = -x; }
+    if (x > 1.0f) { inv = 1; x = 1.0f / x; }
+    float x2 = x * x, s = x, t = x;
+    for (int k = 1; k <= 10; k++) {
+        t = -t * x2;
+        s += t / (float)(2 * k + 1);
+    }
+    if (inv) s = 1.5707963f - s;
+    return neg ? -s : s;
+}
+float atan2f(float y, float x) {
+    if (x > 0.0f) return atanf(y / x);
+    if (x < 0.0f) return atanf(y / x) + (y >= 0.0f ? 3.14159265f : -3.14159265f);
+    return y > 0.0f ? 1.5707963f : (y < 0.0f ? -1.5707963f : 0.0f);
+}
+float asinf(float x) { return atan2f(x, sqrtf(1.0f - x * x)); }
+float acosf(float x) { return 1.5707963f - asinf(x); }
+
+/* ---- minimal snprintf for Lua string.format & number-to-string ---- */
+static void put_ch(char *buf, size_t sz, size_t *pos, char c) {
+    if (*pos + 1 < sz) buf[*pos] = c;
+    (*pos)++;
+}
+static void put_str(char *buf, size_t sz, size_t *pos, const char *s, int width, int left, char pad) {
+    int len = (int)strlen(s);
+    int padn = width > len ? width - len : 0;
+    if (!left) while (padn-- > 0) put_ch(buf, sz, pos, pad);
+    while (*s) put_ch(buf, sz, pos, *s++);
+    if (left) while (padn-- > 0) put_ch(buf, sz, pos, ' ');
+}
+int vsnprintf(char *buf, size_t sz, const char *fmt, va_list ap) {
+    size_t pos = 0;
+    if (sz == 0) buf = NULL;
+    for (; *fmt; fmt++) {
+        if (*fmt != '%') { put_ch(buf, sz, &pos, *fmt); continue; }
+        fmt++;
+        int left = 0, width = 0, prec = -1;
+        char pad = ' ';
+        while (*fmt == '-' || *fmt == '0' || *fmt == '+' || *fmt == ' ' || *fmt == '#') {
+            if (*fmt == '-') left = 1;
+            else if (*fmt == '0') pad = '0';
+            fmt++;
+        }
+        while (isdigit((unsigned char)*fmt)) { width = width * 10 + (*fmt - '0'); fmt++; }
+        if (*fmt == '.') {
+            fmt++; prec = 0;
+            while (isdigit((unsigned char)*fmt)) { prec = prec * 10 + (*fmt - '0'); fmt++; }
+        }
+        while (*fmt == 'l' || *fmt == 'h' || *fmt == 'z') fmt++;
+        char tmp[64];
+        switch (*fmt) {
+        case '%': put_ch(buf, sz, &pos, '%'); break;
+        case 'c': put_ch(buf, sz, &pos, (char)va_arg(ap, int)); break;
+        case 's': {
+            const char *s = va_arg(ap, const char *);
+            if (!s) s = "(null)";
+            if (prec >= 0) {
+                int i = 0;
+                while (s[i] && i < prec) { put_ch(buf, sz, &pos, s[i++]); }
+            } else {
+                put_str(buf, sz, &pos, s, width, left, ' ');
+            }
+            break;
+        }
+        case 'd': case 'i': {
+            long v = va_arg(ap, long);
+            unsigned long uv = v < 0 ? (unsigned long)(-v) : (unsigned long)v;
+            int idx = 63; tmp[idx] = '\0';
+            do { tmp[--idx] = (char)('0' + (uv % 10)); uv /= 10; } while (uv);
+            if (v < 0) tmp[--idx] = '-';
+            put_str(buf, sz, &pos, &tmp[idx], width, left, pad);
+            break;
+        }
+        case 'u': case 'x': case 'X': case 'o': case 'p': {
+            unsigned long uv = (*fmt == 'p') ? (uintptr_t)va_arg(ap, void *) : va_arg(ap, unsigned long);
+            unsigned base = (*fmt == 'o') ? 8u : ((*fmt == 'u') ? 10u : 16u);
+            const char *digs = (*fmt == 'X') ? "0123456789ABCDEF" : "0123456789abcdef";
+            int idx = 63; tmp[idx] = '\0';
+            do { tmp[--idx] = digs[uv % base]; uv /= base; } while (uv);
+            if (*fmt == 'p') { tmp[--idx] = 'x'; tmp[--idx] = '0'; }
+            put_str(buf, sz, &pos, &tmp[idx], width, left, pad);
+            break;
+        }
+        case 'f': case 'g': case 'G': case 'e': case 'E': {
+            double dv = va_arg(ap, double);
+            int p = (prec >= 0) ? prec : 6;
+            if (p > 6) p = 6;
+            int idx = 0;
+            if (dv < 0.0) { tmp[idx++] = '-'; dv = -dv; }
+            unsigned long ip = (unsigned long)dv;
+            double fp = dv - (double)ip;
+            char ibuf[24]; int ii = 23; ibuf[ii] = '\0';
+            do { ibuf[--ii] = (char)('0' + (ip % 10)); ip /= 10; } while (ip);
+            while (ibuf[ii]) tmp[idx++] = ibuf[ii++];
+            if (p > 0) {
+                tmp[idx++] = '.';
+                for (int k = 0; k < p; k++) {
+                    fp *= 10.0;
+                    int d = (int)fp;
+                    if (d > 9) d = 9;
+                    tmp[idx++] = (char)('0' + d);
+                    fp -= (double)d;
+                }
+                if (*fmt == 'g' || *fmt == 'G') {
+                    while (idx > 1 && tmp[idx - 1] == '0') idx--;
+                    if (tmp[idx - 1] == '.') idx--;
+                }
+            }
+            tmp[idx] = '\0';
+            put_str(buf, sz, &pos, tmp, width, left, pad);
+            break;
+        }
+        default:
+            put_ch(buf, sz, &pos, '%');
+            put_ch(buf, sz, &pos, *fmt);
+            break;
+        }
+    }
+    if (buf && sz > 0) buf[pos < sz ? pos : sz - 1] = '\0';
+    return (int)pos;
+}
+int snprintf(char *buf, size_t sz, const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    int r = vsnprintf(buf, sz, fmt, ap);
+    va_end(ap);
+    return r;
+}
+
+/* Stubs for Lua panic/exit/stdio */
+void abort(void) { for (;;) {} }
+void exit(int code) { (void)code; for (;;) {} }
+char *getenv(const char *name) { (void)name; return NULL; }
+static int k10d_stderr_dummy;
+FILE *stdin  = (FILE *)&k10d_stderr_dummy;
+FILE *stderr = (FILE *)&k10d_stderr_dummy;
+FILE *stdout = (FILE *)&k10d_stderr_dummy;
+__attribute__((weak)) void *malloc(size_t n) { (void)n; return NULL; }
+__attribute__((weak)) void *realloc(void *p, size_t n) { (void)p; (void)n; return NULL; }
+__attribute__((weak)) void  free(void *p) { (void)p; }
+int fprintf(FILE *f, const char *fmt, ...) { (void)f; (void)fmt; return 0; }
+size_t fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream) {
+    (void)ptr; (void)size; (void)stream; return nmemb;
+}
+int fflush(FILE *stream) { (void)stream; return 0; }
+int getc(FILE *stream) { (void)stream; return EOF; }
+int ungetc(int c, FILE *stream) { (void)c; (void)stream; return EOF; }
+char *fgets(char *s, int size, FILE *stream) { (void)s; (void)size; (void)stream; return NULL; }
+int ferror(FILE *stream) { (void)stream; return 1; }
+int feof(FILE *stream) { (void)stream; return 1; }
+FILE *fopen(const char *path, const char *mode) { (void)path; (void)mode; return NULL; }
+FILE *freopen(const char *path, const char *mode, FILE *f) { (void)path; (void)mode; (void)f; return NULL; }
+int fclose(FILE *f) { (void)f; return 0; }
+size_t fread(void *ptr, size_t size, size_t nmemb, FILE *stream) {
+    (void)ptr; (void)size; (void)nmemb; (void)stream; return 0;
+}
+time_t time(time_t *t) { if (t) *t = 0; return 0; }
+clock_t clock(void) { return 0; }
