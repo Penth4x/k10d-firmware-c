@@ -112,15 +112,16 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
     }
     /* True anamorphic de-squeeze (horizontal stretch with ZERO horizontal cropping):
      * Full sensor width (sx = x, 0..639) fills the 640px LCD while the full 480px sensor
-     * height maps cleanly into the letterbox height (480 / 1.00, 1.33, 1.50, 1.80):
+     * height maps cleanly into the letterbox height (480 / 1.00, 1.33, 1.50, 1.80, 2.00):
      *   1.00x (4:3):    height 480 (y=0..480),   y_scale = 256/256 (1.00x)
      *   1.33x (16:9):   height 360 (y=60..420),  y_scale = 341/256 (1.33x)
      *   1.50x (2.00:1): height 320 (y=80..400),  y_scale = 384/256 (1.50x)
-     *   1.80x (2.40:1): height 268 (y=106..374), y_scale = 458/256 (1.79x) */
-    static const int32_t y_scale_q8[4] = { 256, 341, 384, 458 };
-    static const int32_t matte_top[4]  = {   0,  60,  80, 106 };
-    static const int32_t matte_bot[4]  = { 480, 420, 400, 374 };
-    if (desq_idx < 0) desq_idx = 0; else if (desq_idx > 3) desq_idx = 3;
+     *   1.80x (2.40:1): height 268 (y=106..374), y_scale = 458/256 (1.79x)
+     *   2.00x (2.67:1): height 240 (y=120..360), y_scale = 512/256 (2.00x exact: B&L/Kowa 8Z/Panatar) */
+    static const int32_t y_scale_q8[5] = { 256, 341, 384, 458, 512 };
+    static const int32_t matte_top[5]  = {   0,  60,  80, 106, 120 };
+    static const int32_t matte_bot[5]  = { 480, 420, 400, 374, 360 };
+    if (desq_idx < 0) desq_idx = 0; else if (desq_idx > 4) desq_idx = 4;
     int32_t y_scale = y_scale_q8[desq_idx];
     int32_t m_top   = matte_top[desq_idx];
     int32_t m_bot   = matte_bot[desq_idx];
