@@ -9,13 +9,14 @@
  *   virtual method (slot 3) with argument 0. It stores param_2 into the object, calls
  *   check_mode_transition_validity, and retrieves a global object via
  *   media_root_mgr_get_instance to invoke a virtual method (slot 19). Based on the return
- *   value of eventflag_wai_flg, it either calls check_heap_alloc_success, iterates a list
+ *   value of eventflag_wai_flg, it either calls rtos_alarm_start, iterates a list
  *   calling check_kernel_call_success_10459fea and a virtual method (slot 18), or clears a
  *   flag.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 #include "media_root_mgr.h"
 #include "ui_screen_base.h"
 
@@ -58,7 +59,7 @@ void reset_object_and_dispatch_event(cls_10596f7c *param_1,uint16_t param_2)
   eventflag_wai_flg((uint32_t *)&param_1->field_0x20,3,&iStack_c,_DAT_105a2af0/*ROM*/);
   if (iStack_c == 1) {
     param_1->field_0x36 = 0;
-    check_heap_alloc_success(&param_1->field_0x18,2000);
+    rtos_alarm_start(&param_1->field_0x18,2000);
   }
   else if (iStack_c == 2) {
     iVar1 = get_or_create_singleton_object_1050b118();

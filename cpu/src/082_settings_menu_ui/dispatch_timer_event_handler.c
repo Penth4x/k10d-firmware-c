@@ -10,11 +10,12 @@
  *   2) via menu_item_register, then calls set_flg_obj. For 0x10034, it branches on *param_3
  *   (0, 1, or 3) to perform similar virtual state toggles, call
  *   init_object_with_hash_and_flag with a duration, and schedule a callback via
- *   check_heap_alloc_success with a timeout value (1000 or 2000).
+ *   rtos_alarm_start with a timeout value (1000 or 2000).
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 #include "ui_screen_base.h"
 
 uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *param_3)
@@ -83,7 +84,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
         iVar1 = 2000;
       }
       param_1->field_0x36 = 0;
-      check_heap_alloc_success(&param_1->field_0x18,iVar1);
+      rtos_alarm_start(&param_1->field_0x18,iVar1);
     }
   }
   return 0;

@@ -11,13 +11,14 @@
  *   populate_menu_with_eight_items, build_and_register_menu_items) and setting a
  *   corresponding offset constant (0x380, 0x50, 0x17c, 0x228, 0x518, 0x2d4). For unknown
  *   IDs it calls invoke_virtual_slot_one_1040de5a and returns early. After the handler, it
- *   calls check_heap_alloc_success with param_1+0x40 and the value at param_1+offset. The
+ *   calls rtos_alarm_start with param_1+0x40 and the value at param_1+offset. The
  *   caller is a virtual method slot 5 of cls_10564150, suggesting this is a polymorphic
  *   state transition or mode activation routine.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 void dispatch_mode_by_state_id(int param_1)
 
@@ -53,6 +54,6 @@ void dispatch_mode_by_state_id(int param_1)
     build_and_register_menu_items(param_1,__frv_reg_unset(5),__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     iVar1 = 0x2d4;
   }
-  check_heap_alloc_success((int *)(param_1 + 0x40),*(int *)(iVar1 + param_1));
+  rtos_alarm_start((int *)(param_1 + 0x40),*(int *)(iVar1 + param_1));
   return;
 }

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"
@@ -29,7 +30,7 @@ TopLcdCtrl * top_lcd_ctrl_new(TopLcdCtrl *self)
     cls_1059e4e0_new((uint32_t *)self);
     cls_1059e458_new((cls_1059e458 *)&self->vtable_listener);
     cls_1059e478_new(&self->vtable_reply);
-    cls_105a2a8c_new(&self->timer);
+    rtos_alarm_new(&self->timer);
     self->vtable = 0x105b6d94/*ROM*/;
     self->vtable_listener = 0x105b6ddc/*ROM*/;
     self->vtable_reply = 0x105b6dfc/*ROM*/;
@@ -77,7 +78,7 @@ void top_lcd_ctrl_delete(TopLcdCtrl *self,uint param_2)
     self->vtable_listener = 0x105b6ddc/*ROM*/;
     self->vtable_reply = 0x105b6dfc/*ROM*/;
     self->vtable_timer = 0x105b6e14/*ROM*/;
-    cls_105a2a8c_delete((uint32_t *)&self->timer,0);
+    rtos_alarm_delete((uint32_t *)&self->timer,0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_reply,0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_listener,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
@@ -99,7 +100,7 @@ void top_lcd_ctrl_delete(TopLcdCtrl *self,uint param_2)
  *   sub-objects from offsets 0x1c and 0x20. It stores these into the target object
  *   (param_1) at corresponding offsets and invokes cpucom_listener_alloc_slot and
  *   cpucom_status_alloc_listener_slot with specific flags (0, 1, and 0x15) to configure
- *   them. Finally, it calls create_kernel_object on a sub-structure at offset 0xc of the
+ *   them. Finally, it calls rtos_alarm_create on a sub-structure at offset 0xc of the
  *   target.
  * @end */
 uint32_t top_lcd_ctrl_init(TopLcdCtrl *self)
@@ -118,7 +119,7 @@ uint32_t top_lcd_ctrl_init(TopLcdCtrl *self)
   pvVar2 = *(void **)(iVar1 + 0x1c);
   self->status_ch = (CpucomStatusChannel *)pvVar2;
   cpucom_status_alloc_listener_slot((CpucomStatusChannel *)pvVar2,(int)(0x15),(uint32_t)(puVar3));
-  create_kernel_object((uint32_t *)&self->timer);
+  rtos_alarm_create((uint32_t *)&self->timer);
   return 1;
 }
 
@@ -232,8 +233,8 @@ uint32_t top_lcd_ctrl_set_listener(TopLcdCtrl *self,int param_2,uint32_t param_3
  *   Calls a helper on a sub-structure based on a count field, then clears a trailing byte.
  * summary:
  *   Checks the integer at offset 0x14 of the object passed in param_1. If it is less than
- *   1, it calls check_kernel_object_id_valid with the pointer at offset 0xc; otherwise, it
- *   calls check_heap_alloc_success with that pointer and the count value. Finally, it
+ *   1, it calls rtos_alarm_stop with the pointer at offset 0xc; otherwise, it
+ *   calls rtos_alarm_start with that pointer and the count value. Finally, it
  *   writes 0 to the byte at offset 0x18. The specific roles of the callees and the object
  *   structure are not determinable from the provided information.
  * @end */
@@ -241,10 +242,10 @@ void top_lcd_ctrl_start_timer(TopLcdCtrl *self)
 
 {
   if (self->timer_ms < 1) {
-    check_kernel_object_id_valid((int *)&self->timer);
+    rtos_alarm_stop((int *)&self->timer);
   }
   else {
-    check_heap_alloc_success((int *)&self->timer,self->timer_ms);
+    rtos_alarm_start((int *)&self->timer,self->timer_ms);
   }
   self->timer_expired = 0;
   return;
@@ -257,14 +258,14 @@ void top_lcd_ctrl_start_timer(TopLcdCtrl *self)
  *   Passes a pointer offset by 0xc from the input argument to a single helper function.
  * summary:
  *   The function takes a single integer parameter, adds 0xc to it, and passes the result to
- *   check_kernel_object_id_valid. It acts as a thin wrapper or thunk that adjusts the
+ *   rtos_alarm_stop. It acts as a thin wrapper or thunk that adjusts the
  *   pointer before delegating to the callee. No other operations or side effects are
  *   visible in this function itself.
  * @end */
 void top_lcd_ctrl_stop_timer(TopLcdCtrl *self)
 
 {
-  check_kernel_object_id_valid((int *)&self->timer);
+  rtos_alarm_stop((int *)&self->timer);
   return;
 }
 

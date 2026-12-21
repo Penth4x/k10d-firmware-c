@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 uint32_t * cls_10562400_new(uint32_t *param_1)
 
@@ -20,7 +21,7 @@ uint32_t * cls_10562400_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x2c68), param_1 != (uint32_t *)0x0)) {
     cls_105bb314_new((cls_105bb314 *)param_1);
     cls_1059e478_new(param_1 + 0xb07);
-    cls_105a2a8c_new((cls_105a2a8c *)(param_1 + 0xb08));
+    rtos_alarm_new((cls_105a2a8c *)(param_1 + 0xb08));
     *param_1 = 0x10562400/*ROM*/;
     param_1[1] = 0x10562540/*ROM*/;
     param_1[6] = 0x10562560/*ROM*/;

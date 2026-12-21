@@ -5,7 +5,7 @@
  *   Invokes two helper functions on the given object pointer, passing a derived offset to
  *   the first.
  * summary:
- *   The function takes a single pointer argument. It calls check_kernel_object_id_valid
+ *   The function takes a single pointer argument. It calls rtos_alarm_stop
  *   with the argument plus 0x40, then calls clear_struct_field_at_offset_8 with the
  *   original argument. It returns 0. The roles of the callees are unknown, so the specific
  *   subsystem cannot be determined.
@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 uint32_t call_two_helpers_on_object_1040db9a(cls_10564e90 *param_1)
 
 {
-  check_kernel_object_id_valid((void *)(&param_1->field_0x40));
+  rtos_alarm_stop((void *)(&param_1->field_0x40));
   clear_struct_field_at_offset_8(param_1);
   return 0;
 }

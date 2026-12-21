@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 /* WARNING: Instruction at (ram,0x1039e1d2) overlaps instruction at (ram,0x1039e1d0)
     */
@@ -159,7 +160,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         uVar5 = 0;
       }
       else {
-        check_kernel_object_id_valid((int *)(param_1->field_0x94 + 0x40));
+        rtos_alarm_stop((int *)(param_1->field_0x94 + 0x40));
         uVar5 = 0;
       }
     }
@@ -169,7 +170,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         invoke_virtual_slot_and_dispatch(pvVar2,uVar5,puVar8,pvVar9);
       }
       else {
-        check_kernel_object_id_valid((int *)((int)pvVar2 + 0x40));
+        rtos_alarm_stop((int *)((int)pvVar2 + 0x40));
       }
     }
     if ((uStack_c & 0x8000) != 0) {
@@ -177,7 +178,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         check_and_dispatch_state_change_103ac0ee((int *)(*(uint32_t *)((int)param_1 + 0x84)));
       }
       else {
-        check_kernel_object_id_valid((int *)(param_1->field_0x84 + 0x40));
+        rtos_alarm_stop((int *)(param_1->field_0x84 + 0x40));
       }
     }
     if (((uStack_c & 0x2000) != 0) &&

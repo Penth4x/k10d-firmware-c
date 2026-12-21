@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 cls_105643d0 * cls_10565d08_new(cls_10565d08 *param_1)
 
@@ -17,7 +18,7 @@ cls_105643d0 * cls_10565d08_new(cls_10565d08 *param_1)
   if ((param_1 != (cls_10565d08 *)0x0) ||
      (param_1 = (cls_10565d08 *)heap_alloc((void *)0x58), (cls_105643d0 *)param_1 != (cls_105643d0 *)0x0)) {
     cls_105643d0_new((cls_105643d0 *)param_1);
-    cls_105a2a8c_new((cls_105a2a8c *)&((cls_105643d0 *)param_1)->field40_0x40);
+    rtos_alarm_new((cls_105a2a8c *)&((cls_105643d0 *)param_1)->field40_0x40);
     ((cls_105643d0 *)param_1)->field_0x0 = (uintptr_t)((void *)0x10565d08/*ROM*/);
     param_1->field_0x44 = 0x10565da8;
     *(uint8_t *)((uint8_t *)param_1 + 0x48) = 0x0;

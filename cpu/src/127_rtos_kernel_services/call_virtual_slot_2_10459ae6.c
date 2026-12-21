@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mailbox.h"
 
 uint32_t call_virtual_slot_2_10459ae6(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_104599ac((uint32_t *)(param_1 + 0x14));
+  uVar1 = rtos_mailbox_has_pending((uint32_t *)(param_1 + 0x14));
   return uVar1;
 }

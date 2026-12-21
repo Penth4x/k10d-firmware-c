@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 /* WARNING: Struct "cls_105d4c70": ignoring multiple overlapping fields */
 
@@ -34,7 +35,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,0x10);
     }
     if (param_1->field_0x3c == 1) {
-      check_heap_alloc_success((int *)&((uint32_t *)&(param_1->field_0x4))[2],5);
+      rtos_alarm_start((int *)&((uint32_t *)&(param_1->field_0x4))[2],5);
     }
   }
   if ((param_2 == -0x7ffffff1) && ((param_3 & 0x80) != 0)) {
@@ -60,7 +61,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x42 = '\0';
       toggle_pointer_field_flags((int)(param_1));
       invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,0x10);
-      check_kernel_object_id_valid(&((uint32_t *)&(param_1->field_0x4))[2]);
+      rtos_alarm_stop(&((uint32_t *)&(param_1->field_0x4))[2]);
     }
     if ((param_3 & 8) != 0) {
       uVar3 = FUN_1045361a((uint32_t)(param_1->field_0x14 + 0x11));
@@ -90,7 +91,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x41 = '\0';
       param_1->field_0x42 = '\0';
       toggle_pointer_field_flags((int)(param_1));
-      check_kernel_object_id_valid(&((uint32_t *)&(param_1->field_0x4))[2]);
+      rtos_alarm_stop(&((uint32_t *)&(param_1->field_0x4))[2]);
       invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,0xd);
     }
     if ((param_3 & 0x40) != 0) {
@@ -111,7 +112,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
     param_1->field_0x42 = '\0';
     uVar1 = clamp_index_to_fifteen_105015dc((int)(param_1));
     invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00003,uVar1);
-    check_kernel_object_id_valid(&((uint32_t *)&(param_1->field_0x4))[2]);
+    rtos_alarm_stop(&((uint32_t *)&(param_1->field_0x4))[2]);
   }
   return 0;
 }

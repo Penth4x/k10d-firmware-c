@@ -6,21 +6,22 @@
  *   that pointer.
  * summary:
  *   Checks if the int at offset 0x38 of param_1 is non-zero. If so, it calls
- *   check_kernel_object_id_valid with the pointer at offset 0x20, then calls
- *   check_heap_alloc_success with that same pointer and a value read from offset 0x34 of
+ *   rtos_alarm_stop with the pointer at offset 0x20, then calls
+ *   rtos_alarm_start with that same pointer and a value read from offset 0x34 of
  *   the object pointed to by the 0x38 field. The specific roles of the helpers and the data
  *   structures are unknown.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 void update_object_from_pointer(int param_1)
 
 {
   if (*(int *)(param_1 + 0x38) != 0) {
-    check_kernel_object_id_valid((int *)(param_1 + 0x20));
-    check_heap_alloc_success((int *)(param_1 + 0x20),*(int *)(*(int *)(param_1 + 0x38) + 0x34));
+    rtos_alarm_stop((int *)(param_1 + 0x20));
+    rtos_alarm_start((int *)(param_1 + 0x20),*(int *)(*(int *)(param_1 + 0x38) + 0x34));
   }
   return;
 }

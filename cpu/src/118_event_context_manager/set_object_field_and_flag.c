@@ -6,18 +6,19 @@
  * summary:
  *   The function takes an object pointer (param_1) and a value (param_2). It calls
  *   eventflag_clr_flg with the address of the field at offset 0x84 and the constant 1,
- *   likely setting a boolean flag or state bit. It then calls check_heap_alloc_success with
+ *   likely setting a boolean flag or state bit. It then calls rtos_alarm_start with
  *   the address of the field at offset 0x24 and param_2, likely storing the value into that
  *   field. The specific subsystem is unknown as the callees are not named.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 void set_object_field_and_flag(int param_1,int param_2)
 
 {
   eventflag_clr_flg((uint32_t *)(param_1 + 0x84),1);
-  check_heap_alloc_success((int *)(param_1 + 0x24),param_2);
+  rtos_alarm_start((int *)(param_1 + 0x24),param_2);
   return;
 }

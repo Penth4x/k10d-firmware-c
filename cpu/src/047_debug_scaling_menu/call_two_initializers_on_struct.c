@@ -6,17 +6,18 @@
  * summary:
  *   The function takes a single pointer argument and passes it to
  *   init_subobject_at_offset_8. It then passes the same pointer plus an offset of 0x40 to
- *   create_kernel_object. No other operations or side effects are visible in the
+ *   rtos_alarm_create. No other operations or side effects are visible in the
  *   pseudocode.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 void call_two_initializers_on_struct(cls_10565770 *param_1)
 
 {
   init_subobject_at_offset_8((cls_105992d4 *)param_1);
-  create_kernel_object((void *)&param_1->field_0x40);
+  rtos_alarm_create((void *)&param_1->field_0x40);
   return;
 }

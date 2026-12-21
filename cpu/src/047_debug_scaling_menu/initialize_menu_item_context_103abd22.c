@@ -14,12 +14,13 @@
  *   subsystems or states. It also populates several byte fields (offsets 0x4e, 0x49, 0x4b,
  *   0x13, 0x4d) and an integer field (0x34) using values returned from functions in the
  *   0x104f0000 range based on the value at object offset 0x28. Finally, it performs further
- *   setup on the sub-structure and conditionally calls check_heap_alloc_success if the
+ *   setup on the sub-structure and conditionally calls rtos_alarm_start if the
  *   second parameter's least significant bit is set.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 #include "ui_screen_base.h"
 
 void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
@@ -77,7 +78,7 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar5);
   ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar5,1);
   if ((param_2 & 1) != 0) {
-    check_heap_alloc_success((int *)&param_1->field_0x40,0x96);
+    rtos_alarm_start((int *)&param_1->field_0x40,0x96);
   }
   return;
 }

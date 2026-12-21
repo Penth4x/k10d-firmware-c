@@ -9,11 +9,12 @@
  *   then allocates a 0x96100-byte block from the system heap pool 0. It stores the pointer
  *   at offset 0x98 and sets up a series of offsets and dimensions (0x280, 0x1e0) at offsets
  *   0xa0-0xb8, resembling a framebuffer or buffer descriptor initialization. Finally, it
- *   calls create_kernel_object on offset 0x20 and returns 1.
+ *   calls rtos_alarm_create on offset 0x20 and returns 1.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
 
@@ -35,6 +36,6 @@ uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
   param_1->field_0xb4 = 0x280;
   param_1->field_0xb6 = 0;
   param_1->field_0xb8 = 0;
-  create_kernel_object(&param_1->field_0x20);
+  rtos_alarm_create(&param_1->field_0x20);
   return 1;
 }

@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
+#include "rtos_cyclic.h"
 #include "script_parser.h"
 #include "script_file_loader.h"
 #include "script_key_monitor.h"
@@ -23,8 +25,8 @@ ScriptRunnerTask *script_runner_task_new(ScriptRunnerTask *self)
   if ((self != (ScriptRunnerTask *)0x0) ||
      (self = (ScriptRunnerTask *)heap_alloc((void *)0x78), self != (ScriptRunnerTask *)0x0)) {
     cls_1059e128_new((cls_1059e128 *)self);
-    cls_105a2a8c_new(&self->timer_obj);
-    cls_105a2ab0_new(&self->msg_box);
+    rtos_alarm_new(&self->timer_obj);
+    rtos_cyclic_new(&self->msg_box);
     self->vtable_00 = (uintptr_t)(&DAT_105b8354/*ROM*/);
     self->vtable_04 = (uint32_t)(&DAT_105b841c/*ROM*/);
     self->vtable_18 = (uintptr_t)(&DAT_105b843c/*ROM*/);
@@ -69,8 +71,8 @@ void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
     self->timer_obj.field_0x4 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
     self->msg_box.field_0x8 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
     cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
-    cls_105a2ab0_delete((uint32_t *)&self->msg_box, 0);
-    cls_105a2a8c_delete((uint32_t *)&self->timer_obj, 0);
+    rtos_cyclic_delete((uint32_t *)&self->msg_box, 0);
+    rtos_alarm_delete((uint32_t *)&self->timer_obj, 0);
     cls_1059e128_delete((cls_1059e128 *)self, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
@@ -90,7 +92,7 @@ void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
  *   0x1c, then calls wait_flg_obj to zero out a field at offset 0x64. It retrieves three
  *   values from get_or_init_sram_buffer_104b7278, get_or_init_ram_buffer_104b590a, and
  *   get_or_init_sram_buffer_104b55a6, storing them at offsets 0x58, 0x5c, and 0x60
- *   respectively. Finally, it calls create_kernel_object and create_message_box_104594ea to
+ *   respectively. Finally, it calls rtos_alarm_create and rtos_cyclic_create to
  *   complete the initialization, returning 1 on success.
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
@@ -104,9 +106,9 @@ uint32_t script_runner_task_init(ScriptRunnerTask *self)
   self->engine = script_key_monitor_get_instance();
   self->parser = script_parser_get_instance();
   self->loader = script_file_loader_get_instance();
-  create_kernel_object((uint32_t *)&self->timer_obj);
+  rtos_alarm_create((uint32_t *)&self->timer_obj);
   iVar2 = script_parser_get_tick_ms(self->parser);
-  create_message_box_104594ea((uint32_t *)&self->msg_box, iVar2);
+  rtos_cyclic_create((uint32_t *)&self->msg_box, iVar2);
   return 1;
 }
 
@@ -369,14 +371,14 @@ ScriptRunnerTask *script_runner_task_noop_d(ScriptRunnerTask *self)
  *   param_1.
  * summary:
  *   The function dereferences param_1+0x5c and passes it to clear_struct_field_at_0x6c,
- *   then passes the pointer param_1+0x40 along with param_2 to check_heap_alloc_success. It
+ *   then passes the pointer param_1+0x40 along with param_2 to rtos_alarm_start. It
  *   performs no other operations or state modifications. The specific roles of the callees
  *   and the object structure are not provided.
  * @end */
 void script_runner_task_start_timer(ScriptRunnerTask *self, int param_2)
 {
   script_parser_clear_timer_flag(self->parser);
-  check_heap_alloc_success((int *)&self->timer_obj, param_2);
+  rtos_alarm_start((int *)&self->timer_obj, param_2);
   return;
 }
 
@@ -387,12 +389,12 @@ void script_runner_task_start_timer(ScriptRunnerTask *self, int param_2)
  *   Passes param_1 plus 0x40 to a single callee and returns.
  * summary:
  *   One-line wrapper that forwards its argument (offset by 0x40) to
- *   check_kernel_object_id_valid. No other operations, no globals touched. The callee's
+ *   rtos_alarm_stop. No other operations, no globals touched. The callee's
  *   role is unknown, so no subsystem can be inferred.
  * @end */
 void script_runner_task_stop_timer(ScriptRunnerTask *self)
 {
-  check_kernel_object_id_valid((int *)&self->timer_obj);
+  rtos_alarm_stop((int *)&self->timer_obj);
   return;
 }
 
@@ -400,17 +402,17 @@ void script_runner_task_stop_timer(ScriptRunnerTask *self)
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 216_settings_validation (unit names are model-proposed)
  * purpose:
- *   Calls manage_kernel_object_handle with param_1+0x48 and param_2, returning its result.
+ *   Calls rtos_cyclic_start with param_1+0x48 and param_2, returning its result.
  * summary:
  *   This function is a thin wrapper that passes a pointer offset by 0x48 from param_1 along
- *   with param_2 to manage_kernel_object_handle. It returns the boolean result of that
+ *   with param_2 to rtos_cyclic_start. It returns the boolean result of that
  *   callee directly. No other operations or side effects are visible in the pseudocode.
  * @end */
 bool script_runner_task_start_msg_box(ScriptRunnerTask *self, int param_2)
 {
   bool bVar1;
 
-  bVar1 = manage_kernel_object_handle((int *)&self->msg_box, param_2);
+  bVar1 = rtos_cyclic_start((int *)&self->msg_box, param_2);
   return bVar1;
 }
 
@@ -420,7 +422,7 @@ bool script_runner_task_start_msg_box(ScriptRunnerTask *self, int param_2)
  * @end */
 void script_runner_task_stop_msg_box(ScriptRunnerTask *self)
 {
-  FUN_10459608((int *)&self->msg_box);
+  rtos_cyclic_stop((int *)&self->msg_box);
   return;
 }
 

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 #include "osd_display_driver.h"
 #include "key_check_screen.h"
 #include "fw_ver_screen.h"
@@ -28,7 +29,7 @@ ServiceMenuHost *svc_menu_host_new(ServiceMenuHost *self)
       (self = (ServiceMenuHost *)heap_alloc((void *)sizeof(ServiceMenuHost)),
        self != (ServiceMenuHost *)0x0)) {
     cls_1059e128_new((cls_1059e128 *)self);
-    cls_105a2a8c_new(&self->timer);
+    rtos_alarm_new(&self->timer);
     self->vtable = (uint32_t)(uintptr_t)&DAT_105b2b70/*ROM*/;
     self->sub_vt_04 = (uint32_t)(uintptr_t)&DAT_105b2c30/*ROM*/;
     self->sub_vt_18 = (uint32_t)(uintptr_t)&DAT_105b2c50/*ROM*/;
@@ -70,7 +71,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
     *(uint32_t *)((char *)self + 0x44) = (uint32_t)(uintptr_t)&DAT_105b2cf8/*ROM*/;
     key_record_delete(&self->key_record, 2);
     cls_105a2af8_delete(&self->evflag, 2);
-    cls_105a2a8c_delete(&self->timer, 0);
+    rtos_alarm_delete(&self->timer, 0);
     cls_1059e128_delete((cls_1059e128 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -88,7 +89,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
  *   The function takes a pointer to an object (param_1) and performs initialization on
  *   several offsets. It calls alloc_pool_and_init_task on offset 0x1c with parameters 0xf,
  *   0x1800, and 4. It calls wait_flg_obj on offset 0x48 with 0. It calls
- *   create_kernel_object on offset 0x40. Finally, it retrieves a value from
+ *   rtos_alarm_create on offset 0x40. Finally, it retrieves a value from
  *   fw_ver_screen_get_instance and stores it at offset 0x54. It returns 1. The
  *   specific roles of the callees are unknown, so the operation is described mechanically
  *   as field initialization.
@@ -97,7 +98,7 @@ uint32_t svc_menu_host_init(ServiceMenuHost *self)
 {
   alloc_pool_and_init_task(&self->task, 0xf, 0x1800, 4);
   wait_flg_obj(&self->evflag, 0);
-  create_kernel_object((int *)&self->timer);
+  rtos_alarm_create((int *)&self->timer);
   self->active_screen = (void *)(uintptr_t)fw_ver_screen_get_instance();
   return 1;
 }
@@ -446,7 +447,7 @@ void svc_menu_host_free_fbs(ServiceMenuHost *self, uint32_t unused_arg)
 bool svc_menu_host_start_timer(ServiceMenuHost *self, int timeout_ms)
 {
   self->timer_fired = 0;
-  return check_heap_alloc_success((int *)&self->timer, timeout_ms);
+  return rtos_alarm_start((int *)&self->timer, timeout_ms);
 }
 
 /* @k10d svc_menu_host_stop_timer @ 0x104863a8
@@ -456,7 +457,7 @@ bool svc_menu_host_start_timer(ServiceMenuHost *self, int timeout_ms)
 void svc_menu_host_stop_timer(ServiceMenuHost *self)
 {
   self->timer_fired = 0;
-  check_kernel_object_id_valid((int *)&self->timer);
+  rtos_alarm_stop((int *)&self->timer);
 }
 
 /* @k10d svc_menu_host_dispatch_event @ 0x104863c2

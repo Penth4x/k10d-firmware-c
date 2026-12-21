@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 #include "cpucom_spi_driver.h"
 #include "cpucom_poll_timeout.h"
 
@@ -25,7 +26,7 @@ CpucomPollTimeout *cpucom_poll_timeout_new(CpucomPollTimeout *self)
        self != (CpucomPollTimeout *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
     cls_1059e408_new((cls_1059e408 *)&self->irq_vtable);
-    cls_105a2a8c_new((cls_105a2a8c *)&self->timer_id);
+    rtos_alarm_new((cls_105a2a8c *)&self->timer_id);
     cls_1059e458_new((cls_1059e458 *)&self->listener_vtbl);
     self->vtable = 0x105a7df8/*ROM*/;
     self->irq_vtable = 0x105a7e40/*ROM*/;
@@ -62,7 +63,7 @@ void cpucom_poll_timeout_delete(CpucomPollTimeout *self, uint flags)
     self->timer_vtable = 0x105a7e68/*ROM*/;
     self->listener_vtbl = 0x105a7e80/*ROM*/;
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->listener_vtbl, 0);
-    cls_105a2a8c_delete((cls_105a2a8c *)&self->timer_id, 0);
+    rtos_alarm_delete((cls_105a2a8c *)&self->timer_id, 0);
     cls_1059e408_delete((cls_1059e408 *)&self->irq_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
@@ -82,7 +83,7 @@ void cpucom_poll_timeout_delete(CpucomPollTimeout *self, uint flags)
  *   object via get_or_init_sram_buffer_104277bc and uses read_table_entry_field to extract
  *   values at indices 0x44, 0x46, and 8, storing them at offsets 0x18, 0x1c, and 0x20 of
  *   the input object. It then invokes a virtual method (slot 3) on the object stored at
- *   offset 0x20 and calls create_kernel_object on offset 0xc before returning 1. The
+ *   offset 0x20 and calls rtos_alarm_create on offset 0xc before returning 1. The
  *   specific subsystem (e.g., CPUcom) is not confirmed by the code itself.
  * @end */
 uint32_t cpucom_poll_timeout_init(CpucomPollTimeout *self)
@@ -97,7 +98,7 @@ uint32_t cpucom_poll_timeout_init(CpucomPollTimeout *self)
   self->gpio_rdy = dev;
   (((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].fn)
             ((char *)dev + 8 + (int)((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].adj, (cls_1059e408 *)&self->irq_vtable, 0xe);
-  create_kernel_object((int *)&self->timer_id);
+  rtos_alarm_create((int *)&self->timer_id);
   return 1;
 }
 
@@ -557,7 +558,7 @@ void cpucom_timeout_start(CpucomPollTimeout *self, int duration)
   cpucom_timeout_clear_expired(self);
   if (duration != -1) {
     self->armed = 1;
-    check_heap_alloc_success((int *)&self->timer_id, duration);
+    rtos_alarm_start((int *)&self->timer_id, duration);
   }
 }
 
@@ -568,7 +569,7 @@ void cpucom_timeout_start(CpucomPollTimeout *self, int duration)
 void cpucom_timeout_stop(CpucomPollTimeout *self)
 {
   if (self->armed != '\0') {
-    check_kernel_object_id_valid((int *)&self->timer_id);
+    rtos_alarm_stop((int *)&self->timer_id);
     self->armed = 0;
   }
 }

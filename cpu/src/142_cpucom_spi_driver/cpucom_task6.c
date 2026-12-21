@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mailbox.h"
 #include "cpucom_msg.h"
 #include "cpucom_registry.h"
 #include "cpucom_spi_driver.h"
@@ -31,7 +32,7 @@ CpucomTask6 *cpucom_task6_new(CpucomTask6 *self)
     cls_105a2c1c_new((cls_105a2c1c *)self->task_ctx);
     self->vtable = 0x105a7d6c/*ROM*/;
     self->task_vtable = 0x105a7d9c/*ROM*/;
-    cls_105a2b30_new(&self->mailbox);
+    rtos_mailbox_new(&self->mailbox);
     self->poll_timeout = (CpucomPollTimeout *)0x0;
     self->spi_driver = (CpucomSpiDriver *)0x0;
     self->rx_msg = (CpucomMsg *)0x0;
@@ -68,7 +69,7 @@ void cpucom_task6_delete(CpucomTask6 *self, uint flags)
   if (self != (CpucomTask6 *)0x0) {
     self->vtable = 0x105a7d6c/*ROM*/;
     self->task_vtable = 0x105a7d9c/*ROM*/;
-    cls_105a2b30_delete(&self->mailbox, 2);
+    rtos_mailbox_delete(&self->mailbox, 2);
     cls_105a2c1c_delete((cls_105a2c1c *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
@@ -102,7 +103,7 @@ uint32_t cpucom_task6_init(CpucomTask6 *self)
   }
   self->rx_msg = msg;
   cpucom_msg_set_data_ptr(msg, self->rx_buf);
-  send_mailbox_message((int *)&self->mailbox);
+  rtos_mailbox_init_default((int *)&self->mailbox);
   reg = cpucom_registry_get_instance();
   self->registry = reg;
   reg->transport = self;
@@ -145,7 +146,7 @@ uint32_t cpucom_task6_stub_noop(uint32_t arg)
  * summary:
  *   The function allocates a new message object using cpucom_msg_new, copies the
  *   command, size, and data payload from the source object (param_2) to the new object, and
- *   then sends the new object to the mailbox specified by param_1 via mbx_send_message. It
+ *   then sends the new object to the mailbox specified by param_1 via rtos_mailbox_send. It
  *   acts as a clone-and-dispatch operation for CPUCOM transactions.
  * @end */
 uint32_t cpucom_repost_request(CpucomTask6 *self, CpucomMsg *msg)
@@ -189,7 +190,7 @@ uint32_t cpucom_repost_request(CpucomTask6 *self, CpucomMsg *msg)
   cpucom_msg_set_reply_ctx(clone, reply_ctx);
   event_id = cpucom_msg_get_event_id(msg);
   cpucom_msg_set_event_id(clone, event_id);
-  return (uint32_t)mbx_send_message((uint32_t *)&self->mailbox, clone, 2);
+  return (uint32_t)rtos_mailbox_send((uint32_t *)&self->mailbox, clone, 2);
 }
 
 /* @k10d ui_task6_body @ 0x104664a8
@@ -221,7 +222,7 @@ void ui_task6_body(CpucomTask6 *self)
   tx_msg = (CpucomMsg *)0x0;
   do {
     do {
-      got = mbx_receive_message_104598e8((uint32_t *)&self->mailbox, (uint32_t *)&tx_msg, (uint32_t)uRam105a2b18);
+      got = rtos_mailbox_recv_timed((uint32_t *)&self->mailbox, (uint32_t *)&tx_msg, (uint32_t)uRam105a2b18);
     } while (got == 0);
     cpucom_poll_driver(self, tx_msg);
   } while (true);

@@ -7,7 +7,7 @@
  * summary:
  *   This function acts as a virtual method (slot 2) for class cls_1059d1d8. It first calls
  *   the base class virtual method (initialize_object_state_1041ad18) and two other helper
- *   functions (create_kernel_object, wait_flg_obj) on specific object offsets. It then
+ *   functions (rtos_alarm_create, wait_flg_obj) on specific object offsets. It then
  *   populates a series of integer fields (0xd4 through 0xf0) with values calculated by
  *   adding fixed offsets to the integer stored at offset 0x4c of the object. The function
  *   returns 1.
@@ -15,12 +15,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
 
 {
   initialize_object_state_1041ad18((cls_1059cbf0 *)param_1);
-  create_kernel_object(&param_1->field_0x90);
+  rtos_alarm_create(&param_1->field_0x90);
   wait_flg_obj(&param_1->field_0xc4,0);
   wait_flg_obj(&param_1->field_0xcc,0);
   param_1->field_0xd4 = param_1->field_0x4c + 0x68;

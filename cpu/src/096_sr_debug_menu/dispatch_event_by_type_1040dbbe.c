@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 void dispatch_event_by_type_1040dbbe(cls_105643d0 *param_1,int param_2,uint32_t param_3)
 
@@ -17,7 +18,7 @@ void dispatch_event_by_type_1040dbbe(cls_105643d0 *param_1,int param_2,uint32_t 
   dispatch_event_0x29_via_vtable(param_1,param_2,param_3);
   uVar2 = 0;
   if (param_2 == 1) {
-    check_kernel_object_id_valid((int *)&param_1->field40_0x40);
+    rtos_alarm_stop((int *)&param_1->field40_0x40);
     bVar1 = true;
   }
   else if (param_2 == 0xc) {

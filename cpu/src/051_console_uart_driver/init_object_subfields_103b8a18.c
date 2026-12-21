@@ -7,19 +7,20 @@
  * summary:
  *   The function takes a pointer to an object and calls alloc_pool_and_init_task on the
  *   field at offset 0x1c with parameters 0x10, 0x2000, and 4. It then calls wait_flg_obj on
- *   the field at offset 0x48 with a zero argument, and finally calls create_kernel_object
+ *   the field at offset 0x48 with a zero argument, and finally calls rtos_alarm_create
  *   on the field at offset 0x40. It returns 1. The specific roles of the callees are
  *   unknown, but the pattern suggests initialization or configuration of object members.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 uint32_t init_object_subfields_103b8a18(cls_10594c54 *param_1)
 
 {
   alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x2000,4);
   wait_flg_obj(&param_1->field_0x48,0);
-  create_kernel_object(&param_1->field_0x40);
+  rtos_alarm_create(&param_1->field_0x40);
   return 1;
 }

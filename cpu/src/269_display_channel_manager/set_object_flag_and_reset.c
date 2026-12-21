@@ -5,18 +5,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_cyclic.h"
 
 void set_object_flag_and_reset(int *param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    FUN_10459608((int *)(param_1));
+    rtos_cyclic_stop((int *)(param_1));
   }
   else {
     param_1[5] = 0;
     param_1[7] = 0;
     param_1[8] = 0;
-    manage_kernel_object_handle(param_1,0);
+    rtos_cyclic_start(param_1,0);
   }
   *(char *)(param_1 + 3) = (char)param_2;
   return;

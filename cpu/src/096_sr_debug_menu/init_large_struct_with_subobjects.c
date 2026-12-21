@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 /* WARNING: Instruction at (ram,0x1040c50c) overlaps instruction at (ram,0x1040c50a)
     */
@@ -23,7 +24,7 @@ cls_105643d0 * init_large_struct_with_subobjects(cls_105643d0 *param_1,uint32_t 
   if ((param_1 != (cls_105643d0 *)0x0) ||
      (_cfg_14.pcStack_14 = (cls_105643d0 *)heap_alloc((void *)0x638), _cfg_14.pcStack_14 != (cls_105643d0 *)0x0)) {
     cls_105643d0_new(_cfg_14.pcStack_14);
-    cls_105a2a8c_new((cls_105a2a8c *)&_cfg_14.pcStack_14->field40_0x40);
+    rtos_alarm_new((cls_105a2a8c *)&_cfg_14.pcStack_14->field40_0x40);
     _cfg_14.pcStack_14->field_0x0 = (uintptr_t)((void *)0x1059a3b4/*ROM*/);
     /* constant initialisation exactly as stock 0x1040c4e6 stores it (offset, width, value) */
     *(uint32_t *)((uint8_t *)_cfg_14.pcStack_14 + 0x44) = 0x1059a454;

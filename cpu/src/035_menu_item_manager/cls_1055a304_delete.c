@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 
@@ -27,7 +28,7 @@ void cls_1055a304_delete(cls_1055a304 *param_1,uint param_2)
     param_1->field_0x48 = 0x1055a4ac/*ROM*/;
     cls_1055a4c4_delete((cls_1055a4c4 *)&param_1->field_0x68,2);
     cls_105a2af8_delete(&param_1->field_0x4c,2);
-    cls_105a2a8c_delete(&param_1->field_0x44,0);
+    rtos_alarm_delete(&param_1->field_0x44,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     cls_1059e128_delete((cls_1059e128 *)param_1,0);
     if ((param_2 & 1) != 0) {

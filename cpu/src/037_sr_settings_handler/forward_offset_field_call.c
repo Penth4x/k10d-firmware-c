@@ -7,18 +7,19 @@
  * summary:
  *   The function takes two integer parameters, computes a pointer to the field at offset
  *   0x44 of the first parameter, and passes it along with the second parameter to
- *   check_heap_alloc_success. It returns the boolean result of that call directly. No other
+ *   rtos_alarm_start. It returns the boolean result of that call directly. No other
  *   side effects or global state modifications are visible in the pseudocode.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 bool forward_offset_field_call(int param_1,int param_2)
 
 {
   bool bVar1;
   
-  bVar1 = check_heap_alloc_success((int *)(param_1 + 0x44),param_2);
+  bVar1 = rtos_alarm_start((int *)(param_1 + 0x44),param_2);
   return bVar1;
 }

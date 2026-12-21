@@ -6,18 +6,19 @@
  *   boolean result.
  * summary:
  *   The function computes a pointer by adding 0x2c20 to param_1 and calls
- *   check_heap_alloc_success with that pointer and param_2. It returns the boolean value
+ *   rtos_alarm_start with that pointer and param_2. It returns the boolean value
  *   from the callee directly. No other side effects or globals are touched.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 bool forward_two_params_to_helper_1039154c(int param_1,int param_2)
 
 {
   bool bVar1;
   
-  bVar1 = check_heap_alloc_success((int *)(param_1 + 0x2c20),param_2);
+  bVar1 = rtos_alarm_start((int *)(param_1 + 0x2c20),param_2);
   return bVar1;
 }

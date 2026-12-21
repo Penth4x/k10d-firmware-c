@@ -1,5 +1,5 @@
 /* @k10d twai_flg_obj @ 0x1045975a
- * name: verified (structural evidence: d313: body converts the timeout and calls 0x100112a4 (kernel twai_flg service); TCB shows state 3 + ticks remaining (+0x34) while blocked here; old name send_mailbox_message was wrong)
+ * name: verified (structural evidence: d313: body converts the timeout and calls 0x100112a4 (kernel twai_flg service); TCB shows state 3 + ticks remaining (+0x34) while blocked here; old name rtos_mailbox_init_default was wrong)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * purpose:
  *   Wait for event-flag bits with a timeout (ticks; negative = forever, 0 = poll) via
@@ -7,7 +7,7 @@
  * summary:
  *   VERIFIED: d313: body converts the timeout and calls 0x100112a4 (kernel twai_flg
  *   service); TCB shows state 3 + ticks remaining (+0x34) while blocked here; old name
- *   send_mailbox_message was wrong
+ *   rtos_mailbox_init_default was wrong
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

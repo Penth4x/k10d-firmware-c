@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 
@@ -18,7 +19,7 @@ cls_1059e128 * cls_10594c54_new(cls_10594c54 *param_1)
 {
   if ((param_1 != (cls_10594c54 *)0x0) || (param_1 = (cls_10594c54 *)heap_alloc((void *)0x6c), (cls_1059e128 *)param_1 != (cls_1059e128 *)0x0)) {
     cls_1059e128_new((cls_1059e128 *)param_1);
-    cls_105a2a8c_new((cls_105a2a8c *)&((cls_1059e128 *)param_1)->field_0x40);
+    rtos_alarm_new((cls_105a2a8c *)&((cls_1059e128 *)param_1)->field_0x40);
     ((cls_1059e128 *)param_1)->field_0x0 = (uintptr_t)((void *)0x10594c54/*ROM*/);
     ((cls_1059e128 *)param_1)->field_0x4 = (uintptr_t)((void *)0x10594d24/*ROM*/);
     ((cls_1059e128 *)param_1)->field_0x18 = (uintptr_t)((void *)0x10594d44/*ROM*/);

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
 
 /* WARNING: Struct "cls_105d4c70": ignoring multiple overlapping fields */
 
@@ -30,6 +31,6 @@ uint32_t init_object_with_virtual_calls_105000fa(cls_105d4c70 *param_1)
   (((vtbl_entry*)(iVar4))[3].fn)
             (param_1->field_0x18 + 4 + (int)((vtbl_entry*)(iVar4))[3].adj,pcVar3,0x80000010/*SDRAM*/);
   forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x1c))[1],1,1);
-  create_kernel_object(&((uint32_t *)&(param_1->field_0x4))[2]);
+  rtos_alarm_create(&((uint32_t *)&(param_1->field_0x4))[2]);
   return 1;
 }

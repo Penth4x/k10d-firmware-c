@@ -10,6 +10,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_alarm.h"
+#include "rtos_mailbox.h"
 
 /* WARNING: Instruction at (ram,0x10430340) overlaps instruction at (ram,0x1043033e)
     */
@@ -29,9 +31,9 @@ void cls_1059f088_delete(cls_1059f088 *param_1, uint param_2)
     cls_105a2af8_delete(((char *)param_1 + 0x7c),2);
     cls_105a2bf8_delete(((char *)param_1 + 0x74),2);
     cls_105a2bf8_delete(((char *)param_1 + 0x6c),2);
-    cls_105a2b30_delete(((char *)param_1 + 0x64),2);
+    rtos_mailbox_delete(((char *)param_1 + 0x64),2);
     cls_1059e298_delete((cls_1059e298 *)((char *)param_1 + 0x44), 2);
-    cls_105a2a8c_delete(((char *)param_1 + 0x24),0);
+    rtos_alarm_delete(((char *)param_1 + 0x24),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
     cls_105a2c1c_delete(((char *)param_1 + 0x8),0);
