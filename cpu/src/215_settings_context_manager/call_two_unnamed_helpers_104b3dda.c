@@ -10,6 +10,6 @@
 void call_two_unnamed_helpers_104b3dda(void)
 
 {
-  usb_device_mgr_diag_stack(usb_device_mgr_get_instance());
+  usb_device_mgr_diag_stack((UsbDeviceMgr *)(uintptr_t)(usb_device_mgr_get_instance()));
   return;
 }

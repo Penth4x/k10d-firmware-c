@@ -20,6 +20,6 @@ uint32_t call_two_helpers_and_return_104b3df8(void)
 {
   uint32_t uVar1;
   
-  uVar1 = usb_device_mgr_get_hdc_iface((int)(usb_device_mgr_get_instance()));
+  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_hdc_iface((UsbDeviceMgr *)(uintptr_t)((int)(usb_device_mgr_get_instance())));
   return uVar1;
 }

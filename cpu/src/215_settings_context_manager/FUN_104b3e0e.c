@@ -12,7 +12,7 @@ void FUN_104b3e0e(uint32_t param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = usb_device_mgr_get_instance();
-  usb_device_mgr_set_ep_cb(uVar1,param_2);
+  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
+  usb_device_mgr_set_ep_cb((UsbDeviceMgr *)(uintptr_t)(uVar1),(void *)(uintptr_t)param_2);
   return;
 }

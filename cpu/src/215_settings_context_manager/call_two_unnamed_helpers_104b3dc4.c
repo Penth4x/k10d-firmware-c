@@ -16,6 +16,6 @@
 void call_two_unnamed_helpers_104b3dc4(uint32_t param_x0)
 
 {
-  usb_device_mgr_teardown((int *)usb_device_mgr_get_instance());
+  usb_device_mgr_teardown((UsbDeviceMgr *)(uintptr_t)((int *)usb_device_mgr_get_instance()));
   return;
 }

@@ -22,15 +22,14 @@
  *   Always returns the constant pointer 0x80049234. The callees' roles are unknown, so the
  *   specific subsystem cannot be determined.
  * @end */
-uint32_t usb_device_mgr_get_instance(void)
-
+UsbDeviceMgr *usb_device_mgr_get_instance(void)
 {
   if (iRam80049280 == 0) {
     iRam80049280 = 1;
-    usb_device_mgr_new((void *)0x80049234/*SDRAM*/);
+    usb_device_mgr_new((UsbDeviceMgr *)0x80049234/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800106d8/*SDRAM*/);
   }
-  return 0x80049234/*SDRAM*/;
+  return (UsbDeviceMgr *)0x80049234/*SDRAM*/;
 }
 
 /* @k10d init_object_with_subobjects_104b1762 @ 0x104b1762
@@ -47,7 +46,7 @@ uint32_t usb_device_mgr_get_instance(void)
  *   up virtual method pointers and internal links between these sub-objects, returning 1 on
  *   success.
  * @end */
-uint32_t usb_device_mgr_init(int *param_1,uint32_t param_2)
+uint32_t usb_device_mgr_init(UsbDeviceMgr *self,uint32_t param_2)
 
 {
   short sVar1;
@@ -74,41 +73,41 @@ uint32_t usb_device_mgr_init(int *param_1,uint32_t param_2)
   pbVar3 = (byte *)usb_hdc_mgr_get_instance();
   uVar2 = get_or_init_sram_block_1052b652();
   iVar4 = (uintptr_t)(cls_105d70a0_new((cls_105d70a0 *)0x0));
-  param_1[9] = iVar4;
+  self->req_get_max_lun = (void *)(uintptr_t)(iVar4);
   iVar4 = (uintptr_t)(cls_105fa6fc_new((cls_105fa6fc *)0x0));
-  param_1[10] = iVar4;
+  self->req_ptp_cancel = (void *)(uintptr_t)(iVar4);
   iVar4 = (uintptr_t)(cls_105fa6d4_new((cls_105fa6d4 *)0x0));
-  param_1[0xb] = iVar4;
+  self->req_ptp_reset = (void *)(uintptr_t)(iVar4);
   iVar4 = (uintptr_t)(cls_105fa6ac_new((cls_105fa6ac *)0x0));
-  param_1[0xc] = iVar4;
+  self->req_ptp_status = (void *)(uintptr_t)(iVar4);
   frame_.auStack_10[0] = 0;
   frame_.auStack_10[1] = 1;
-  iVar4 = usb_device_mgr_build_ep_array(param_1,0,&frame_.auStack_10[0],2);
-  *param_1 = iVar4;
-  iVar4 = usb_device_mgr_build_ep_array(param_1,1,&frame_.auStack_10[0],2);
-  param_1[1] = iVar4;
+  iVar4 = usb_device_mgr_build_ep_array(self,0,&frame_.auStack_10[0],2);
+  self->ep_set_0 = (void **)(uintptr_t)(iVar4);
+  iVar4 = usb_device_mgr_build_ep_array(self,1,&frame_.auStack_10[0],2);
+  self->ep_set_1 = (void **)(uintptr_t)(iVar4);
   uVar8 = lookup_table_entry_by_key(uVar2,0,0,1);
   uVar9 = lookup_table_entry_by_key(uVar2,0,1,1);
-  iVar4 = usb_device_mgr_build_ctrl_pipes(param_1,uVar8,uVar9);
-  param_1[2] = iVar4;
+  iVar4 = usb_device_mgr_build_ctrl_pipes(self,uVar8,uVar9);
+  self->ctrl_pipes_0 = (void **)(uintptr_t)(iVar4);
   uVar8 = lookup_table_entry_by_key(uVar2,2,0,1);
   uVar9 = lookup_table_entry_by_key(uVar2,2,1,1);
-  iVar4 = usb_device_mgr_build_ctrl_pipes(param_1,uVar8,uVar9);
-  param_1[3] = iVar4;
+  iVar4 = usb_device_mgr_build_ctrl_pipes(self,uVar8,uVar9);
+  self->ctrl_pipes_1 = (void **)(uintptr_t)(iVar4);
   uVar8 = lookup_table_entry_by_key(uVar2,3,0,1);
   uVar9 = lookup_table_entry_by_key(uVar2,3,1,1);
-  iVar4 = usb_device_mgr_build_ctrl_pipes(param_1,uVar8,uVar9);
-  param_1[4] = iVar4;
+  iVar4 = usb_device_mgr_build_ctrl_pipes(self,uVar8,uVar9);
+  self->ctrl_pipes_2 = (void **)(uintptr_t)(iVar4);
   uVar8 = lookup_table_entry_by_key(uVar2,2,0,1);
   iVar4 = lookup_table_entry_by_key(uVar2,2,1,1);
-  iVar4 = usb_device_mgr_build_ep0_handlers(param_1,uVar8,iVar4,0x80);
-  param_1[0xd] = iVar4;
-  iVar4 = usb_device_mgr_build_std_reqs(param_1,pbVar3);
-  param_1[5] = iVar4;
-  iVar4 = (uintptr_t)(usb_device_mgr_build_class_reqs((int *)(param_1),(uint32_t)(pbVar3)));
-  param_1[7] = iVar4;
+  iVar4 = usb_device_mgr_build_ep0_handlers(self,uVar8,iVar4,0x80);
+  self->ep0_handlers = (void **)(uintptr_t)(iVar4);
+  iVar4 = usb_device_mgr_build_std_reqs(self,pbVar3);
+  self->std_reqs = (void **)(uintptr_t)(iVar4);
+  iVar4 = (uintptr_t)(usb_device_mgr_build_class_reqs(self,(uint32_t)(pbVar3)));
+  self->mode_tables = (void **)(uintptr_t)(iVar4);
   iVar4 = (uintptr_t)(usb_ep0_pipe_new((UsbEp0Pipe *)(uintptr_t)((cls_105b7f20 *)0x0),0x200));
-  param_1[0xf] = iVar4;
+  self->ep0_pipe = (UsbEp0Pipe *)(uintptr_t)(iVar4);
   pcVar5 = (cls_105b7f38 *)heap_alloc((void *)0x1c);
   if (pcVar5 == (cls_105b7f38 *)0x0) {
     pcVar5 = (cls_105b7f38 *)0x0;
@@ -116,7 +115,7 @@ uint32_t usb_device_mgr_init(int *param_1,uint32_t param_2)
   else {
     usb_msc_data_pipe_new((UsbMscDataPipe *)(uintptr_t)(pcVar5));
   }
-  param_1[0x10] = (int)pcVar5;
+  self->msc_pipe = (UsbMscDataPipe *)(uintptr_t)((int)pcVar5);
   pcVar6 = (cls_105b7f50 *)heap_alloc((void *)0x1c);
   if (pcVar6 == (cls_105b7f50 *)0x0) {
     pcVar6 = (cls_105b7f50 *)0x0;
@@ -124,49 +123,49 @@ uint32_t usb_device_mgr_init(int *param_1,uint32_t param_2)
   else {
     usb_ptp_data_pipe_new((UsbPtpDataPipe *)(uintptr_t)(pcVar6));
   }
-  param_1[0x11] = (int)pcVar6;
-  iVar4 = param_1[7];
-  iVar10 = param_1[0xf];
-  iVar11 = param_1[0x10];
+  self->ptp_pipe = (UsbPtpDataPipe *)(uintptr_t)((int)pcVar6);
+  iVar4 = (int)(uintptr_t)self->mode_tables;
+  iVar10 = (int)(uintptr_t)self->ep0_pipe;
+  iVar11 = (int)(uintptr_t)self->msc_pipe;
   *piVar12 = (int)pcVar6;
-  iVar4 = usb_device_mgr_register_all_reqs((int)param_1,iVar4,iVar10,iVar11,*piVar12);
-  param_1[8] = iVar4;
+  iVar4 = usb_device_mgr_register_all_reqs(self,iVar4,iVar10,iVar11,*piVar12);
+  self->mode_ring = (void *)(uintptr_t)(iVar4);
   piVar7 = (int *)heap_alloc((void *)0x4c);
-  param_1[0x12] = (int)piVar7;
+  self->dev_task = (UsbDeviceTask *)(uintptr_t)((int)piVar7);
   if (piVar7 != (int *)0x0) {
-    usb_device_task_new(piVar7);
+    usb_device_task_new((UsbDeviceTask *)piVar7);
     (((vtbl_entry*)(*piVar7))[2].fn)((int)((vtbl_entry*)(*piVar7))[2].adj + (int)piVar7,0);
-    piVar7 = (int *)param_1[0x12];
+    piVar7 = (int *)(int)(uintptr_t)self->dev_task;
     iVar4 = *piVar7;
     sVar1 = *(short *)(iVar4 + 0xa8);
     uVar2 = (uint32_t)(uintptr_t)usb_hdc_mgr_get_ctrl((UsbHdcMgr *)(uintptr_t)((int)(pbVar3)));
     (((vtbl_entry*)(iVar4))[21].fn)((int)piVar7 + (int)sVar1,uVar2);
-    *(int *)(param_1[0x12] + 0x28) = param_1[0xf];
-    *(int *)(param_1[0x12] + 0x2c) = param_1[0x10];
-    *(int *)(param_1[0x12] + 0x30) = param_1[0x11];
-    *(int *)(param_1[0x12] + 0x34) = param_1[8];
+    *(int *)((int)(uintptr_t)&self->dev_task->ep0_pipe) = (int)(uintptr_t)self->ep0_pipe;
+    *(int *)((int)(uintptr_t)&self->dev_task->msc_pipe) = (int)(uintptr_t)self->msc_pipe;
+    *(int *)((int)(uintptr_t)&self->dev_task->ptp_pipe) = (int)(uintptr_t)self->ptp_pipe;
+    *(int *)((int)(uintptr_t)&self->dev_task->mode_ring) = (int)(uintptr_t)self->mode_ring;
   }
-  if (param_1[0x12] == 0) {
+  if (self->dev_task == (UsbDeviceTask *)0x0) {
     iVar4 = 0;
   }
   else {
-    iVar4 = param_1[0x12] + 0x1c;
+    iVar4 = (int)(uintptr_t)&self->dev_task->vtable_1c;
   }
-  usb_ep0_pipe_set_cb((UsbEp0Pipe *)(uintptr_t)(param_1[0xf]),(void *)(uintptr_t)iVar4);
-  if (param_1[0x12] == 0) {
+  usb_ep0_pipe_set_cb((UsbEp0Pipe *)(uintptr_t)((int)(uintptr_t)self->ep0_pipe),(void *)(uintptr_t)iVar4);
+  if (self->dev_task == (UsbDeviceTask *)0x0) {
     iVar4 = 0;
   }
   else {
-    iVar4 = param_1[0x12] + 0x18;
+    iVar4 = (int)(uintptr_t)&self->dev_task->vtable_18;
   }
-  *(int *)(param_1[10] + 8) = iVar4;
-  if (param_1[0x12] == 0) {
+  *(int *)((int)(uintptr_t)self->req_ptp_cancel + 8) = iVar4;
+  if (self->dev_task == (UsbDeviceTask *)0x0) {
     iVar4 = 0;
   }
   else {
-    iVar4 = param_1[0x12] + 0x18;
+    iVar4 = (int)(uintptr_t)&self->dev_task->vtable_18;
   }
-  *(int *)(param_1[0xb] + 4) = iVar4;
+  *(int *)((int)(uintptr_t)self->req_ptp_reset + 4) = iVar4;
   return 1;
 }
 
@@ -174,7 +173,7 @@ uint32_t usb_device_mgr_init(int *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_mgr_start(int *param_1, uint32_t param_x1)
+void usb_device_mgr_start(UsbDeviceMgr *self, uint32_t param_x1)
 
 {
   int iVar1;
@@ -184,50 +183,50 @@ void usb_device_mgr_start(int *param_1, uint32_t param_x1)
   uVar2 = 0;
   do {
     iVar1 = uVar2 * 4;
-    iVar3 = **(int **)(*param_1 + iVar1);
-    (((vtbl_entry*)(iVar3))[5].fn)((int)*(int **)(*param_1 + iVar1) + (int)((vtbl_entry*)(iVar3))[5].adj,0);
-    iVar3 = **(int **)(param_1[1] + iVar1);
+    iVar3 = **(int **)((int)(uintptr_t)self->ep_set_0 + iVar1);
+    (((vtbl_entry*)(iVar3))[5].fn)((int)*(int **)((int)(uintptr_t)self->ep_set_0 + iVar1) + (int)((vtbl_entry*)(iVar3))[5].adj,0);
+    iVar3 = **(int **)((int)(uintptr_t)self->ep_set_1 + iVar1);
     uVar2 = uVar2 + 1 & 0xff;
     (((vtbl_entry*)(iVar3))[5].fn)
-              ((int)*(int **)(param_1[1] + iVar1) + (int)((vtbl_entry*)(iVar3))[5].adj,0);
-    iVar3 = **(int **)(*param_1 + iVar1);
-    (((vtbl_entry*)(iVar3))[3].fn)((int)*(int **)(*param_1 + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
-    iVar3 = **(int **)(param_1[1] + iVar1);
+              ((int)*(int **)((int)(uintptr_t)self->ep_set_1 + iVar1) + (int)((vtbl_entry*)(iVar3))[5].adj,0);
+    iVar3 = **(int **)((int)(uintptr_t)self->ep_set_0 + iVar1);
+    (((vtbl_entry*)(iVar3))[3].fn)((int)*(int **)((int)(uintptr_t)self->ep_set_0 + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+    iVar3 = **(int **)((int)(uintptr_t)self->ep_set_1 + iVar1);
     (((vtbl_entry*)(iVar3))[3].fn)
-              ((int)*(int **)(param_1[1] + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+              ((int)*(int **)((int)(uintptr_t)self->ep_set_1 + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
   } while (uVar2 < 2);
   uVar2 = 0;
   do {
     iVar1 = uVar2 * 4;
-    iVar3 = **(int **)(param_1[2] + iVar1);
+    iVar3 = **(int **)((int)(uintptr_t)self->ctrl_pipes_0 + iVar1);
     (((vtbl_entry*)(iVar3))[3].fn)
-              ((int)*(int **)(param_1[2] + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
-    iVar3 = **(int **)(param_1[3] + iVar1);
+              ((int)*(int **)((int)(uintptr_t)self->ctrl_pipes_0 + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+    iVar3 = **(int **)((int)(uintptr_t)self->ctrl_pipes_1 + iVar1);
     uVar2 = uVar2 + 1 & 0xff;
     (((vtbl_entry*)(iVar3))[3].fn)
-              ((int)*(int **)(param_1[3] + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
-    iVar3 = **(int **)(param_1[4] + iVar1);
+              ((int)*(int **)((int)(uintptr_t)self->ctrl_pipes_1 + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+    iVar3 = **(int **)((int)(uintptr_t)self->ctrl_pipes_2 + iVar1);
     (((vtbl_entry*)(iVar3))[3].fn)
-              ((int)*(int **)(param_1[4] + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
-    iVar3 = **(int **)(param_1[0xd] + iVar1);
+              ((int)*(int **)((int)(uintptr_t)self->ctrl_pipes_2 + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+    iVar3 = **(int **)((int)(uintptr_t)self->ep0_handlers + iVar1);
     (((vtbl_entry*)(iVar3))[3].fn)
-              ((int)*(int **)(param_1[0xd] + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+              ((int)*(int **)((int)(uintptr_t)self->ep0_handlers + iVar1) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
   } while (uVar2 < 2);
-  iVar1 = **(int **)param_1[5];
-  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)param_1[5] + (int)((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = **(int **)(param_1[5] + 4);
-  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)(param_1[5] + 4) + (int)((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = **(int **)(param_1[5] + 8);
-  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)(param_1[5] + 8) + (int)((vtbl_entry*)(iVar1))[3].adj,0);
-  iVar1 = *(int *)param_1[0xf];
-  (((vtbl_entry*)(iVar1))[2].fn)(param_1[0xf] + (int)((vtbl_entry*)(iVar1))[2].adj);
-  iVar1 = *(int *)param_1[0x10];
-  (((vtbl_entry*)(iVar1))[2].fn)(param_1[0x10] + (int)((vtbl_entry*)(iVar1))[2].adj);
-  iVar1 = *(int *)param_1[0x11];
-  (((vtbl_entry*)(iVar1))[2].fn)(param_1[0x11] + (int)((vtbl_entry*)(iVar1))[2].adj);
-  return_1_stub_104b423a((uint32_t)(param_1[8]));
-  iVar1 = *(int *)param_1[0x12];
-  (((vtbl_entry*)(iVar1))[3].fn)(param_1[0x12] + (int)((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = **(int **)(int)(uintptr_t)self->std_reqs;
+  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)(int)(uintptr_t)self->std_reqs + (int)((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = **(int **)((int)(uintptr_t)self->std_reqs + 4);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)((int)(uintptr_t)self->std_reqs + 4) + (int)((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = **(int **)((int)(uintptr_t)self->std_reqs + 8);
+  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)((int)(uintptr_t)self->std_reqs + 8) + (int)((vtbl_entry*)(iVar1))[3].adj,0);
+  iVar1 = *(int *)(int)(uintptr_t)self->ep0_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->ep0_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
+  iVar1 = *(int *)(int)(uintptr_t)self->msc_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->msc_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
+  iVar1 = *(int *)(int)(uintptr_t)self->ptp_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->ptp_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
+  return_1_stub_104b423a((uint32_t)((int)(uintptr_t)self->mode_ring));
+  iVar1 = *(int *)(int)(uintptr_t)self->dev_task;
+  (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->dev_task + (int)((vtbl_entry*)(iVar1))[3].adj,0);
   return;
 }
 
@@ -245,125 +244,125 @@ void usb_device_mgr_start(int *param_1, uint32_t param_x1)
  *   for the container pointers. All processed fields are set to zero to prevent double-
  *   frees.
  * @end */
-void usb_device_mgr_teardown(int *param_1)
+void usb_device_mgr_teardown(UsbDeviceMgr *self)
 
 {
   int *piVar1;
   uint uVar2;
   int iVar3;
   
-  piVar1 = (int *)param_1[0xb];
+  piVar1 = (int *)(int)(uintptr_t)self->req_ptp_reset;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[0xb] = 0;
-  piVar1 = (int *)param_1[10];
+  self->req_ptp_reset = (void *)(uintptr_t)(0);
+  piVar1 = (int *)(int)(uintptr_t)self->req_ptp_cancel;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[10] = 0;
-  piVar1 = (int *)param_1[9];
+  self->req_ptp_cancel = (void *)(uintptr_t)(0);
+  piVar1 = (int *)(int)(uintptr_t)self->req_get_max_lun;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[9] = 0;
-  piVar1 = (int *)param_1[0x12];
+  self->req_get_max_lun = (void *)(uintptr_t)(0);
+  piVar1 = (int *)(int)(uintptr_t)self->dev_task;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[0x12] = 0;
-  free_heap_block_if_flagged_104b4186(param_1[8],3);
-  param_1[8] = 0;
-  heap_free_2((void *)(uintptr_t)(param_1[7]));
-  param_1[7] = 0;
-  piVar1 = (int *)param_1[0x11];
+  self->dev_task = (UsbDeviceTask *)(uintptr_t)(0);
+  free_heap_block_if_flagged_104b4186((int)(uintptr_t)self->mode_ring,3);
+  self->mode_ring = (void *)(uintptr_t)(0);
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->mode_tables));
+  self->mode_tables = (void **)(uintptr_t)(0);
+  piVar1 = (int *)(int)(uintptr_t)self->ptp_pipe;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[0x11] = 0;
-  piVar1 = (int *)param_1[0x10];
+  self->ptp_pipe = (UsbPtpDataPipe *)(uintptr_t)(0);
+  piVar1 = (int *)(int)(uintptr_t)self->msc_pipe;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[0x10] = 0;
-  piVar1 = (int *)param_1[0xf];
+  self->msc_pipe = (UsbMscDataPipe *)(uintptr_t)(0);
+  piVar1 = (int *)(int)(uintptr_t)self->ep0_pipe;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
-  param_1[0xf] = 0;
-  heap_free_2((void *)(uintptr_t)(param_1[0xe]));
+  self->ep0_pipe = (UsbEp0Pipe *)(uintptr_t)(0);
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->field_38));
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
-    piVar1 = *(int **)(param_1[0xd] + iVar3);
+    piVar1 = *(int **)((int)(uintptr_t)self->ep0_handlers + iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     uVar2 = uVar2 - 1 & 0xff;
-    *(uint32_t *)(param_1[0xd] + iVar3) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->ep0_handlers + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[0xd]));
-  param_1[0xd] = 0;
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->ep0_handlers));
+  self->ep0_handlers = (void **)(uintptr_t)(0);
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
-    piVar1 = *(int **)(param_1[4] + iVar3);
+    piVar1 = *(int **)((int)(uintptr_t)self->ctrl_pipes_2 + iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     uVar2 = uVar2 - 1 & 0xff;
-    *(uint32_t *)(param_1[4] + iVar3) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_2 + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[4]));
-  param_1[4] = 0;
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->ctrl_pipes_2));
+  self->ctrl_pipes_2 = (void **)(uintptr_t)(0);
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
-    piVar1 = *(int **)(param_1[3] + iVar3);
+    piVar1 = *(int **)((int)(uintptr_t)self->ctrl_pipes_1 + iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     uVar2 = uVar2 - 1 & 0xff;
-    *(uint32_t *)(param_1[3] + iVar3) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_1 + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[3]));
-  param_1[3] = 0;
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->ctrl_pipes_1));
+  self->ctrl_pipes_1 = (void **)(uintptr_t)(0);
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
-    piVar1 = *(int **)(param_1[2] + iVar3);
+    piVar1 = *(int **)((int)(uintptr_t)self->ctrl_pipes_0 + iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     uVar2 = uVar2 - 1 & 0xff;
-    *(uint32_t *)(param_1[2] + iVar3) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[2]));
-  param_1[2] = 0;
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->ctrl_pipes_0));
+  self->ctrl_pipes_0 = (void **)(uintptr_t)(0);
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
-    piVar1 = *(int **)(*param_1 + iVar3);
+    piVar1 = *(int **)((int)(uintptr_t)self->ep_set_0 + iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     uVar2 = uVar2 - 1 & 0xff;
-    *(uint32_t *)(*param_1 + iVar3) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->ep_set_0 + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2((void *)(uintptr_t)(*param_1));
-  *param_1 = 0;
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->ep_set_0));
+  self->ep_set_0 = (void **)(uintptr_t)(0);
   uVar2 = 2;
   do {
     iVar3 = (uVar2 - 1) * 4;
-    piVar1 = *(int **)(param_1[1] + iVar3);
+    piVar1 = *(int **)((int)(uintptr_t)self->ep_set_1 + iVar3);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
     }
     uVar2 = uVar2 - 1 & 0xff;
-    *(uint32_t *)(param_1[1] + iVar3) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->ep_set_1 + iVar3) = 0;
   } while (uVar2 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[1]));
-  param_1[1] = 0;
+  heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->ep_set_1));
+  self->ep_set_1 = (void **)(uintptr_t)(0);
   return;
 }
 
@@ -379,10 +378,9 @@ void usb_device_mgr_teardown(int *param_1)
  *   and returns void. The role of the object field and the callee is not determinable from
  *   the provided information.
  * @end */
-void usb_device_mgr_diag_stack(int param_1)
-
+void usb_device_mgr_diag_stack(UsbDeviceMgr *self)
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((*(int *)(param_1 + 0x48) + 4)));
+  kernel_diag_taskstack((cls_105a2c1c *)self->dev_task->task_base);
   return;
 }
 
@@ -390,12 +388,11 @@ void usb_device_mgr_diag_stack(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_mgr_set_ep_cb(int param_1,uint32_t param_2)
-
+void usb_device_mgr_set_ep_cb(UsbDeviceMgr *self, void *cb)
 {
-  usb_msc_data_pipe_set_cb((UsbMscDataPipe *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x40))), (void *)(uintptr_t)(param_2));
-  usb_ptp_data_pipe_set_cb((UsbPtpDataPipe *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x44))), (void *)(uintptr_t)(param_2));
-  *(uint32_t *)(*(int *)(param_1 + 0x30) + 4) = param_2;
+  usb_msc_data_pipe_set_cb(self->msc_pipe, cb);
+  usb_ptp_data_pipe_set_cb(self->ptp_pipe, cb);
+  *(uint32_t *)((uint8_t *)self->req_ptp_status + 4) = (uint32_t)(uintptr_t)cb;
   return;
 }
 
@@ -410,13 +407,12 @@ void usb_device_mgr_set_ep_cb(int param_1,uint32_t param_2)
  *   object, passing the nested object as the 'this' pointer. No other side effects or
  *   specific camera subsystem behavior are evident from the pseudocode alone.
  * @end */
-void usb_device_mgr_on_vbus(int param_1, uint32_t param_x1)
-
+void usb_device_mgr_on_vbus(UsbDeviceMgr *self, uint32_t param_x1)
 {
   int iVar1;
-  
-  iVar1 = **(int **)(param_1 + 0x48);
-  (((vtbl_entry*)(iVar1))[20].fn)((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[20].adj,param_x1);
+
+  iVar1 = (int)self->dev_task->vtable;
+  (((vtbl_entry *)iVar1)[20].fn)((int)(uintptr_t)self->dev_task + (int)((vtbl_entry *)iVar1)[20].adj, param_x1);
   return;
 }
 
@@ -427,18 +423,12 @@ void usb_device_mgr_on_vbus(int param_1, uint32_t param_x1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int usb_device_mgr_get_hdc_iface(int param_1)
-
+void *usb_device_mgr_get_hdc_iface(UsbDeviceMgr *self)
 {
-  int iVar1;
-  
-  if (*(int *)(param_1 + 0x48) == 0) {
-    iVar1 = 0;
+  if (self->dev_task == (UsbDeviceTask *)0x0) {
+    return (void *)0x0;
   }
-  else {
-    iVar1 = *(int *)(param_1 + 0x48) + 0x1c;
-  }
-  return iVar1;
+  return (void *)&self->dev_task->vtable_1c;
 }
 
 /* @k10d FUN_104b1ed4 @ 0x104b1ed4
@@ -448,10 +438,9 @@ int usb_device_mgr_get_hdc_iface(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void usb_device_mgr_set_max_lun(int param_1,char param_2)
-
+void usb_device_mgr_set_max_lun(UsbDeviceMgr *self, char num_luns)
 {
-  **(char **)(*(int *)(param_1 + 0x24) + 0xc) = param_2 + -1;
+  **(char **)((uint8_t *)self->req_get_max_lun + 0xc) = (char)(num_luns - 1);
   return;
 }
 
@@ -466,7 +455,7 @@ void usb_device_mgr_set_max_lun(int param_1,char param_2)
  *   build_object_with_nested_refs with param_1, param_2, and the i-th element of the array
  *   at param_3. Stores the result in the newly allocated array and returns the pointer.
  * @end */
-int usb_device_mgr_build_ep_array(void *param_1,uint32_t param_2,void *param_3,int param_4)
+int usb_device_mgr_build_ep_array(UsbDeviceMgr *self,uint32_t param_2,void *param_3,int param_4)
 
 {
   int iVar1;
@@ -479,7 +468,7 @@ int usb_device_mgr_build_ep_array(void *param_1,uint32_t param_2,void *param_3,i
   if (0 < param_4) {
     do {
       iVar3 = uVar4 * 4;
-      iVar2 = usb_device_mgr_build_get_desc_req((int)param_1,param_2,*(uint32_t *)((int)param_3 + iVar3));
+      iVar2 = usb_device_mgr_build_get_desc_req(self,param_2,*(uint32_t *)((int)param_3 + iVar3));
       uVar4 = uVar4 + 1 & 0xff;
       *(int *)(iVar1 + iVar3) = iVar2;
     } while ((int)uVar4 < param_4);
@@ -491,7 +480,7 @@ int usb_device_mgr_build_ep_array(void *param_1,uint32_t param_2,void *param_3,i
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-int usb_device_mgr_build_ctrl_pipes(void *param_1,ushort param_2,uint16_t param_3)
+int usb_device_mgr_build_ctrl_pipes(UsbDeviceMgr *self,ushort param_2,uint16_t param_3)
 
 {
   int iVar1;
@@ -526,7 +515,7 @@ int usb_device_mgr_build_ctrl_pipes(void *param_1,ushort param_2,uint16_t param_
  *   buffer and dimensions as arguments, and stores the resulting pointers in the allocated
  *   array. The function returns the pointer to the array of object pointers.
  * @end */
-int usb_device_mgr_build_ep0_handlers(void *param_1,ushort param_2,int param_3,int param_4)
+int usb_device_mgr_build_ep0_handlers(UsbDeviceMgr *self,ushort param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -540,11 +529,11 @@ int usb_device_mgr_build_ep0_handlers(void *param_1,ushort param_2,int param_3,i
   auStack_c[1] = (ushort)param_3;
   auStack_c[0] = param_2;
   uVar2 = heap_alloc_2(param_4 * param_3 * 4);
-  *(uint32_t *)((int)param_1 + 0x38) = uVar2;
+  self->field_38 = (void *)(uintptr_t)(uVar2);
   uVar3 = 0;
   do {
     iVar4 = uVar3 * 4;
-    uVar2 = (uint32_t)(cls_1061e14c_new((cls_1061e14c *)0x0,(uint)auStack_c[uVar3], *(uint32_t *)((int)param_1 + 0x38),param_4 * param_3));
+    uVar2 = (uint32_t)(cls_1061e14c_new((cls_1061e14c *)0x0,(uint)auStack_c[uVar3], (uint32_t)(uintptr_t)self->field_38,param_4 * param_3));
     uVar3 = uVar3 + 1 & 0xff;
     *(uint32_t *)(iVar1 + iVar4) = uVar2;
   } while (uVar3 < 2);
@@ -555,7 +544,7 @@ int usb_device_mgr_build_ep0_handlers(void *param_1,ushort param_2,int param_3,i
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-int usb_device_mgr_build_get_desc_req(int param_1,uint32_t param_2,uint32_t param_3)
+int usb_device_mgr_build_get_desc_req(UsbDeviceMgr *self,uint32_t param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -569,11 +558,11 @@ int usb_device_mgr_build_get_desc_req(int param_1,uint32_t param_2,uint32_t para
   uVar4 = (uint32_t)(uintptr_t)usb_desc_mgr_get_instance();
   usb_desc_mgr_select_speed((UsbDescMgr *)(uintptr_t)((uint32_t *)(uVar4)),uVar1,param_2,param_3);
   usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)uVar1,6);
-  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)*(uint32_t *)(param_1 + 0x24),0xfe);
-  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)*(uint32_t *)(param_1 + 0x28),100);
-  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)*(uint32_t *)(param_1 + 0x2c),0x66);
-  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)*(uint32_t *)(param_1 + 0x2c),0xff);
-  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)*(uint32_t *)(param_1 + 0x30),0x67);
+  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)(uint32_t)(uintptr_t)self->req_get_max_lun,0xfe);
+  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)(uint32_t)(uintptr_t)self->req_ptp_cancel,100);
+  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)(uint32_t)(uintptr_t)self->req_ptp_reset,0x66);
+  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)(uint32_t)(uintptr_t)self->req_ptp_reset,0xff);
+  usb_ctrl_dispatcher_register_req((UsbCtrlDispatcher *)(uintptr_t)((int *)(iVar2)),(void *)(uintptr_t)(uint32_t)(uintptr_t)self->req_ptp_status,0x67);
   uVar1 = (uintptr_t)(cls_105d70c8_new((cls_105d70c8 *)0x0));
   uVar4 = (uintptr_t)(cls_105d70f0_new((cls_105d70f0 *)0x0));
   **(uint32_t **)(iVar2 + 0x10) = uVar1;
@@ -595,7 +584,7 @@ int usb_device_mgr_build_get_desc_req(int param_1,uint32_t param_2,uint32_t para
  *   array at *(param_2+0x24) into offset 8 of the new object, storing the object pointer in
  *   the result array. Returns the pointer to the allocated array.
  * @end */
-int usb_device_mgr_build_std_reqs(void *param_1,byte *param_2)
+int usb_device_mgr_build_std_reqs(UsbDeviceMgr *self,byte *param_2)
 
 {
   int iVar1;
@@ -624,52 +613,52 @@ int usb_device_mgr_build_std_reqs(void *param_1,byte *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t * usb_device_mgr_build_class_reqs(int *param_1, uint32_t param_x1)
+uint32_t * usb_device_mgr_build_class_reqs(UsbDeviceMgr *self, uint32_t param_x1)
 
 {
   uint32_t *puVar1;
   uint32_t uVar2;
   
-  *(uint8_t *)(param_1 + 6) = 4;
+  self->mode_count = 4;
   puVar1 = (uint32_t *)heap_alloc_2(0x10);
   uVar2 = (uintptr_t)(alloc_and_init_28_byte_struct((uint8_t *)0x0,3,1,1));
   *puVar1 = uVar2;
   allocate_struct_buffers((byte *)uVar2);
-  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)param_1[5]);
-  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)param_1[2]);
-  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)*param_1);
-  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)(param_1[5] + 4));
-  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)(param_1[5] + 8));
+  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
+  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_0);
+  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)(int)(uintptr_t)self->ep_set_0);
+  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
   uVar2 = (uintptr_t)(alloc_and_init_28_byte_struct((uint8_t *)0x0,3,1,1));
   puVar1[1] = uVar2;
   allocate_struct_buffers((byte *)uVar2);
-  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)param_1[5]);
-  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)(param_1[2] + 4));
-  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)param_1[1]);
-  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)(param_1[5] + 4));
-  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)(param_1[5] + 8));
+  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
+  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + 4));
+  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)(int)(uintptr_t)self->ep_set_1);
+  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
   uVar2 = (uintptr_t)(alloc_and_init_28_byte_struct((uint8_t *)0x0,3,3,2));
   puVar1[2] = uVar2;
   allocate_struct_buffers((byte *)uVar2);
-  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)param_1[5]);
-  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)param_1[2]);
-  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)(*param_1 + 4));
-  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)(param_1[5] + 4));
-  cond_store_indexed_f14_104b3fd8(uVar2,1,*(uint32_t *)param_1[0xd]);
-  cond_store_indexed_f14_104b3fd8(uVar2,2,*(uint32_t *)param_1[3]);
-  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)(param_1[5] + 8));
-  cond_store_indexed_f18_104b3ff4(uVar2,1,*(uint32_t *)param_1[4]);
+  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
+  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_0);
+  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)((int)(uintptr_t)self->ep_set_0 + 4));
+  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  cond_store_indexed_f14_104b3fd8(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ep0_handlers);
+  cond_store_indexed_f14_104b3fd8(uVar2,2,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_1);
+  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
+  cond_store_indexed_f18_104b3ff4(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_2);
   uVar2 = (uintptr_t)(alloc_and_init_28_byte_struct((uint8_t *)0x0,3,3,2));
   puVar1[3] = uVar2;
   allocate_struct_buffers((byte *)uVar2);
-  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)param_1[5]);
-  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)(param_1[2] + 4));
-  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)(param_1[1] + 4));
-  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)(param_1[5] + 4));
-  cond_store_indexed_f14_104b3fd8(uVar2,1,*(uint32_t *)(param_1[0xd] + 4));
-  cond_store_indexed_f14_104b3fd8(uVar2,2,*(uint32_t *)(param_1[3] + 4));
-  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)(param_1[5] + 8));
-  cond_store_indexed_f18_104b3ff4(uVar2,1,*(uint32_t *)(param_1[4] + 4));
+  cond_store_indexed_f10_104b3fbc(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
+  cond_store_indexed_f10_104b3fbc(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + 4));
+  cond_store_indexed_f10_104b3fbc(uVar2,2,*(uint32_t *)((int)(uintptr_t)self->ep_set_1 + 4));
+  cond_store_indexed_f14_104b3fd8(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  cond_store_indexed_f14_104b3fd8(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ep0_handlers + 4));
+  cond_store_indexed_f14_104b3fd8(uVar2,2,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_1 + 4));
+  cond_store_indexed_f18_104b3ff4(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
+  cond_store_indexed_f18_104b3ff4(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_2 + 4));
   return puVar1;
 }
 
@@ -688,7 +677,7 @@ uint32_t * usb_device_mgr_build_class_reqs(int *param_1, uint32_t param_x1)
  *   param_1+0x1c, using indices (1,1), (1,2), (2,1), and (2,2). The handle is returned.
  * @end */
 uint32_t
-usb_device_mgr_register_all_reqs(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
+usb_device_mgr_register_all_reqs(UsbDeviceMgr *self,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
 
 {
   uint32_t uVar1;
@@ -696,23 +685,23 @@ usb_device_mgr_register_all_reqs(int param_1,int param_2,uint32_t param_3,uint32
   uint uVar3;
   
   uVar1 = (uintptr_t)(alloc_two_byte_pair_record((uint8_t *)0x0,2,2));
-  *(uint32_t *)(param_1 + 0x20) = uVar1;
+  self->mode_ring = (void *)(uintptr_t)uVar1;
   uVar3 = 0;
   alloc_and_zero_2d_array((byte *)uVar1);
-  if (*(char *)(param_1 + 0x18) != '\0') {
+  if ((char)self->mode_count != '\0') {
     do {
       iVar2 = uVar3 * 4;
       cond_store_field_0x4_104b3f8c(*(uint32_t *)(param_2 + iVar2),param_3);
       cond_store_field_0x8_104b3f9c(*(uint32_t *)(param_2 + iVar2),param_4);
       cond_store_field_0xc_104b3fac(*(uint32_t *)(param_2 + iVar2),param_5);
       uVar3 = uVar3 + 1 & 0xff;
-    } while (uVar3 < *(byte *)(param_1 + 0x18));
+    } while (uVar3 < self->mode_count);
   }
-  insert_entry_into_ring_buffer((byte *)(*(uint32_t *)(param_1 + 0x20)),(int)(**(uint32_t **)(param_1 + 0x1c)),(ushort)(1),(short)(1));
-  insert_entry_into_ring_buffer((byte *)(*(uint32_t *)(param_1 + 0x20)),(int)(*(uint32_t *)(*(int *)(param_1 + 0x1c) + 4)),(ushort)(1),(short)(2));
-  insert_entry_into_ring_buffer((byte *)(*(uint32_t *)(param_1 + 0x20)),(int)(*(uint32_t *)(*(int *)(param_1 + 0x1c) + 8)),(ushort)(2),(short)(1));
-  insert_entry_into_ring_buffer((byte *)(*(uint32_t *)(param_1 + 0x20)),(int)(*(uint32_t *)(*(int *)(param_1 + 0x1c) + 0xc)),(ushort)(2),(short)(2));
-  return *(uint32_t *)(param_1 + 0x20);
+  insert_entry_into_ring_buffer((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)self->mode_tables),(ushort)(1),(short)(1));
+  insert_entry_into_ring_buffer((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)((int)(uintptr_t)self->mode_tables + 4)),(ushort)(1),(short)(2));
+  insert_entry_into_ring_buffer((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)((int)(uintptr_t)self->mode_tables + 8)),(ushort)(2),(short)(1));
+  insert_entry_into_ring_buffer((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)((int)(uintptr_t)self->mode_tables + 0xc)),(ushort)(2),(short)(2));
+  return (uint32_t)(uintptr_t)self->mode_ring;
 }
 
 /* @k10d alloc_and_zero_struct_104b247a @ 0x104b247a
@@ -727,30 +716,29 @@ usb_device_mgr_register_all_reqs(int param_1,int param_2,uint32_t param_3,uint32
  *   0..0x12) plus one explicit byte at offset 0x18, fully clearing the structure. No other
  *   side effects or device I/O are performed.
  * @end */
-void usb_device_mgr_new(uint32_t *param_1)
-
+void usb_device_mgr_new(UsbDeviceMgr *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x4c), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    *(uint8_t *)(param_1 + 6) = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-    param_1[0xd] = 0;
-    param_1[0xe] = 0;
-    param_1[0xf] = 0;
-    param_1[0x10] = 0;
-    param_1[0x11] = 0;
-    param_1[0x12] = 0;
+  if ((self != (UsbDeviceMgr *)0x0) ||
+     (self = (UsbDeviceMgr *)heap_alloc((void *)sizeof(UsbDeviceMgr)), self != (UsbDeviceMgr *)0x0)) {
+    self->ep_set_0 = (void **)0x0;
+    self->ep_set_1 = (void **)0x0;
+    self->ctrl_pipes_0 = (void **)0x0;
+    self->ctrl_pipes_1 = (void **)0x0;
+    self->ctrl_pipes_2 = (void **)0x0;
+    self->std_reqs = (void **)0x0;
+    self->mode_count = 0;
+    self->mode_tables = (void **)0x0;
+    self->mode_ring = (void *)0x0;
+    self->req_get_max_lun = (void *)0x0;
+    self->req_ptp_cancel = (void *)0x0;
+    self->req_ptp_reset = (void *)0x0;
+    self->req_ptp_status = (void *)0x0;
+    self->ep0_handlers = (void **)0x0;
+    self->field_38 = (void *)0x0;
+    self->ep0_pipe = (UsbEp0Pipe *)0x0;
+    self->msc_pipe = (UsbMscDataPipe *)0x0;
+    self->ptp_pipe = (UsbPtpDataPipe *)0x0;
+    self->dev_task = (UsbDeviceTask *)0x0;
   }
   return;
 }
@@ -759,11 +747,10 @@ void usb_device_mgr_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_mgr_delete(int param_1,uint param_2)
-
+void usb_device_mgr_delete(UsbDeviceMgr *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbDeviceMgr *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

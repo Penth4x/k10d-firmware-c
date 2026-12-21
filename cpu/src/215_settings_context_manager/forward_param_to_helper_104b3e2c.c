@@ -22,7 +22,7 @@ void forward_param_to_helper_104b3e2c(uint32_t param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = usb_device_mgr_get_instance();
-  usb_device_mgr_on_vbus(uVar1,param_2);
+  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
+  usb_device_mgr_on_vbus((UsbDeviceMgr *)(uintptr_t)(uVar1),param_2);
   return;
 }

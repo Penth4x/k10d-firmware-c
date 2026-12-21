@@ -16,32 +16,31 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4c) when NULL; stores vtable 0x105b7f68; returns param_1
  * @end */
-uint32_t * usb_device_task_new(uint32_t *param_1)
-
+UsbDeviceTask *usb_device_task_new(UsbDeviceTask *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x4c), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 1));
-    scsi_handler_base_new((ScsiHandlerBase *)(uintptr_t)((cls_105b7500 *)(param_1 + 6)));
-    cls_105b82fc_new((cls_105b82fc *)(param_1 + 7));
-    *param_1 = 0x105b7f68/*ROM*/;
-    param_1[5] = 0x105b8068/*ROM*/;
-    param_1[6] = 0x105b8080/*ROM*/;
-    param_1[7] = 0x105b8108/*ROM*/;
-    *(uint8_t *)(param_1 + 8) = 0xff;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-    param_1[0xd] = 0;
-    param_1[0xe] = 0;
-    param_1[0xf] = 0;
-    param_1[0x10] = 0;
-    param_1[0x11] = 0;
-    param_1[0x12] = 0;
+  if ((self != (UsbDeviceTask *)0x0) ||
+     (self = (UsbDeviceTask *)heap_alloc((void *)sizeof(UsbDeviceTask)), self != (UsbDeviceTask *)0x0)) {
+    cls_1059e4e0_new(&self->vtable);
+    cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
+    scsi_handler_base_new((ScsiHandlerBase *)&self->vtable_18);
+    cls_105b82fc_new((cls_105b82fc *)&self->vtable_1c);
+    self->vtable = 0x105b7f68/*ROM*/;
+    self->vtable_14 = 0x105b8068/*ROM*/;
+    self->vtable_18 = 0x105b8080/*ROM*/;
+    self->vtable_1c = 0x105b8108/*ROM*/;
+    self->bus_state = 0xff;
+    self->hdc_ctrl = (void *)0x0;
+    self->ep0_pipe = (UsbEp0Pipe *)0x0;
+    self->msc_pipe = (UsbMscDataPipe *)0x0;
+    self->ptp_pipe = (UsbPtpDataPipe *)0x0;
+    self->mode_ring = (void *)0x0;
+    self->cur_mode = 0;
+    self->pending_speed = 0;
+    self->cur_speed = 0;
+    self->evt_flag = (void *)0x0;
+    self->event_cb = (void *)0x0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b7f68_delete @ 0x104b32bc
@@ -53,20 +52,19 @@ uint32_t * usb_device_task_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7f68 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_device_task_delete(cls_105b7f68 *param_1,uint param_2)
-
+void usb_device_task_delete(UsbDeviceTask *self, uint param_2)
 {
-  if (param_1 != (cls_105b7f68 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b7f68/*ROM*/);
-    param_1->field_0x14 = 0x105b8068/*ROM*/;
-    param_1->field_0x18 = 0x105b8080/*ROM*/;
-    param_1->field_0x1c = 0x105b8108/*ROM*/;
-    cls_105b82fc_delete((cls_105b82fc *)&param_1->field_0x1c,0);
-    scsi_handler_base_delete((ScsiHandlerBase *)(uintptr_t)(&param_1->field_0x18),0);
-    cls_105a2c1c_delete(&param_1->field_0x4,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+  if (self != (UsbDeviceTask *)0x0) {
+    self->vtable = 0x105b7f68/*ROM*/;
+    self->vtable_14 = 0x105b8068/*ROM*/;
+    self->vtable_18 = 0x105b8080/*ROM*/;
+    self->vtable_1c = 0x105b8108/*ROM*/;
+    cls_105b82fc_delete((cls_105b82fc *)&self->vtable_1c, 0);
+    scsi_handler_base_delete((ScsiHandlerBase *)&self->vtable_18, 0);
+    cls_105a2c1c_delete((void *)self->task_base, 0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -84,16 +82,16 @@ void usb_device_task_delete(cls_105b7f68 *param_1,uint param_2)
  *   alloc_pool_and_init_task with parameters derived from param_1. Returns true if
  *   allocation succeeded.
  * @end */
-bool usb_device_task_alloc(cls_105b7f68 *param_1)
+bool usb_device_task_alloc(UsbDeviceTask *self)
 
 {
   void *pvVar1;
   
   pvVar1 = (void *)cls_105a2af8_new((cls_105a2af8 *)0x0);
-  param_1->field_0x44 = (uintptr_t)(pvVar1);
+  self->evt_flag = pvVar1;
   if (pvVar1 != 0) {
     wait_flg_obj(pvVar1,0);
-    alloc_pool_and_init_task(&param_1->base_105a2c1c,0x13,0x2000,4);
+    alloc_pool_and_init_task((cls_105a2c1c *)self->task_base,0x13,0x2000,4);
   }
   return pvVar1 != 0;
 }
@@ -111,18 +109,18 @@ bool usb_device_task_alloc(cls_105b7f68 *param_1)
  *   with argument 0. If the virtual call returns 0, the function returns 0; otherwise, it
  *   returns 1. The specific role of eventflag_clr_flg and the sub-object is unknown.
  * @end */
-uint32_t usb_device_task_start(cls_105b7f68 *param_1)
+uint32_t usb_device_task_start(UsbDeviceTask *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = eventflag_clr_flg((void*)(param_1->field_0x44),0xffffffff);
+  iVar1 = eventflag_clr_flg((void*)(self->evt_flag),0xffffffff);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    iVar1 = param_1->field_0x24;
+    iVar1 = (int)(uintptr_t)self->hdc_ctrl;
     if ((iVar1 != 0) &&
        (iVar1 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[3].fn)
                           (((vtbl_entry*)(*(int *)(iVar1 + 4)))[3].adj + iVar1,0), iVar1 == 0)) {
@@ -145,14 +143,14 @@ uint32_t usb_device_task_start(cls_105b7f68 *param_1)
  *   the object at that pointer with argument 3. This appears to be a cleanup or release
  *   operation for a sub-object.
  * @end */
-void usb_device_task_teardown(cls_105b7f68 *param_1)
+void usb_device_task_teardown(UsbDeviceTask *self)
 
 {
   void *pvVar1;
   
-  if (param_1->field_0x44 != 0) {
-    eventflag_clr_flg((uint32_t *)(param_1->field_0x44),(uint)(0xffffffff));
-    pvVar1 = (void *)(param_1->field_0x44);
+  if (self->evt_flag != 0) {
+    eventflag_clr_flg((uint32_t *)(self->evt_flag),(uint)(0xffffffff));
+    pvVar1 = (void *)(self->evt_flag);
     if (pvVar1 != 0) {
       (((vtbl_entry*)(*(int *)((int)pvVar1 + 4)))[1].fn)
                 ((int)*(short *)(*(int *)((int)pvVar1 + 4) + 8) + (int)pvVar1,3);
@@ -165,11 +163,11 @@ void usb_device_task_teardown(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_040000(cls_105b7f68 *param_1,uint32_t param_2)
+void usb_device_task_sig_040000(UsbDeviceTask *self,uint32_t param_2)
 
 {
-  param_1->field_0x3c = param_2;
-  set_flg_obj((void *)param_1->field_0x44, 0x40000);
+  self->pending_speed = param_2;
+  set_flg_obj((void *)self->evt_flag, 0x40000);
   return;
 }
 
@@ -177,10 +175,10 @@ void usb_device_task_sig_040000(cls_105b7f68 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_080000(cls_105b7f68 *param_1)
+void usb_device_task_sig_080000(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x80000);
+  set_flg_obj((void *)self->evt_flag, 0x80000);
   return;
 }
 
@@ -188,10 +186,10 @@ void usb_device_task_sig_080000(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_100000(cls_105b7f68 *param_1)
+void usb_device_task_sig_100000(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x100000);
+  set_flg_obj((void *)self->evt_flag, 0x100000);
   return;
 }
 
@@ -199,11 +197,11 @@ void usb_device_task_sig_100000(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_200000(cls_105b7f68 *param_1,uint32_t param_2)
+void usb_device_task_sig_200000(UsbDeviceTask *self,uint32_t param_2)
 
 {
-  param_1->field_0x3c = param_2;
-  set_flg_obj((void *)param_1->field_0x44, 0x200000);
+  self->pending_speed = param_2;
+  set_flg_obj((void *)self->evt_flag, 0x200000);
   return;
 }
 
@@ -211,11 +209,11 @@ void usb_device_task_sig_200000(cls_105b7f68 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_400000(cls_105b7f68 *param_1)
+void usb_device_task_sig_400000(UsbDeviceTask *self)
 
 {
-  usb_device_task_abort_pipes((uint32_t)param_1);
-  set_flg_obj((void *)param_1->field_0x44, 0x400000);
+  usb_device_task_abort_pipes(self);
+  set_flg_obj((void *)self->evt_flag, 0x400000);
   return;
 }
 
@@ -223,10 +221,10 @@ void usb_device_task_sig_400000(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000001(cls_105b7f68 *param_1)
+void usb_device_task_sig_000001(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x1);
+  set_flg_obj((void *)self->evt_flag, 0x1);
   return;
 }
 
@@ -234,10 +232,10 @@ void usb_device_task_sig_000001(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000002(cls_105b7f68 *param_1)
+void usb_device_task_sig_000002(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x2);
+  set_flg_obj((void *)self->evt_flag, 0x2);
   return;
 }
 
@@ -245,10 +243,10 @@ void usb_device_task_sig_000002(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000004(cls_105b7f68 *param_1)
+void usb_device_task_sig_000004(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x4);
+  set_flg_obj((void *)self->evt_flag, 0x4);
   return;
 }
 
@@ -256,10 +254,10 @@ void usb_device_task_sig_000004(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000008(cls_105b7f68 *param_1)
+void usb_device_task_sig_000008(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x8);
+  set_flg_obj((void *)self->evt_flag, 0x8);
   return;
 }
 
@@ -267,10 +265,10 @@ void usb_device_task_sig_000008(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000010(cls_105b7f68 *param_1)
+void usb_device_task_sig_000010(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x10);
+  set_flg_obj((void *)self->evt_flag, 0x10);
   return;
 }
 
@@ -278,10 +276,10 @@ void usb_device_task_sig_000010(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000020(cls_105b7f68 *param_1)
+void usb_device_task_sig_000020(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x20);
+  set_flg_obj((void *)self->evt_flag, 0x20);
   return;
 }
 
@@ -297,16 +295,16 @@ void usb_device_task_sig_000020(cls_105b7f68 *param_1)
  *   call returns non-zero, it calls set_flg_obj on the pointer at offset 0x44. Returns true
  *   if the flag was set, false otherwise.
  * @end */
-bool usb_device_task_msc_stage_ctrl(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t param_3)
+bool usb_device_task_msc_stage_ctrl(UsbDeviceTask *self,uint32_t *param_2,uint32_t param_3)
 
 {
   int iVar1;
   bool bVar2;
   
   bVar2 = false;
-  if ((param_1->field_0x2c != 0) &&
-     (iVar1 = usb_msc_data_pipe_stage_buf((UsbMscDataPipe *)(uintptr_t)(param_1->field_0x2c),param_2,param_3), iVar1 != 0)) {
-    bVar2 = set_flg_obj((void *)param_1->field_0x44, 0x40);
+  if ((self->msc_pipe != 0) &&
+     (iVar1 = usb_msc_data_pipe_stage_buf((UsbMscDataPipe *)(uintptr_t)(self->msc_pipe),param_2,param_3), iVar1 != 0)) {
+    bVar2 = set_flg_obj((void *)self->evt_flag, 0x40);
   }
   return bVar2;
 }
@@ -315,10 +313,10 @@ bool usb_device_task_msc_stage_ctrl(cls_105b7f68 *param_1,uint32_t *param_2,uint
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000080(cls_105b7f68 *param_1)
+void usb_device_task_sig_000080(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x80);
+  set_flg_obj((void *)self->evt_flag, 0x80);
   return;
 }
 
@@ -326,10 +324,10 @@ void usb_device_task_sig_000080(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_000100(cls_105b7f68 *param_1)
+void usb_device_task_sig_000100(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x100);
+  set_flg_obj((void *)self->evt_flag, 0x100);
   return;
 }
 
@@ -345,16 +343,16 @@ void usb_device_task_sig_000100(cls_105b7f68 *param_1)
  *   helper returns non-zero, it calls set_flg_obj on the object pointer at offset 0x44.
  *   Returns true if the flag was set, false otherwise.
  * @end */
-bool usb_device_task_ptp_stage_ctrl(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t param_3)
+bool usb_device_task_ptp_stage_ctrl(UsbDeviceTask *self,uint32_t *param_2,uint32_t param_3)
 
 {
   int iVar1;
   bool bVar2;
   
   bVar2 = false;
-  if ((param_1->field_0x30 != 0) &&
-     (iVar1 = usb_ptp_data_pipe_stage_buf((UsbPtpDataPipe *)(uintptr_t)(param_1->field_0x30),param_2,param_3), iVar1 != 0)) {
-    bVar2 = set_flg_obj((void *)param_1->field_0x44, 0x200);
+  if ((self->ptp_pipe != 0) &&
+     (iVar1 = usb_ptp_data_pipe_stage_buf((UsbPtpDataPipe *)(uintptr_t)(self->ptp_pipe),param_2,param_3), iVar1 != 0)) {
+    bVar2 = set_flg_obj((void *)self->evt_flag, 0x200);
   }
   return bVar2;
 }
@@ -366,23 +364,23 @@ bool usb_device_task_ptp_stage_ctrl(cls_105b7f68 *param_1,uint32_t *param_2,uint
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool usb_device_task_set_hdc(int param_1,int param_2)
+bool usb_device_task_set_hdc(UsbDeviceTask *self, void *event_cb)
 
 {
-  if (param_2 != 0) {
-    *(int *)(param_1 + 0x48) = param_2;
+  if (event_cb != (void *)0x0) {
+    self->event_cb = event_cb;
   }
-  return param_2 != 0;
+  return event_cb != (void *)0x0;
 }
 
 /* @k10d FUN_104b359e @ 0x104b359e
  * unit: 214_settings_manager (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-uint32_t usb_device_task_set_desc_mgr(int param_1,int param_2)
+uint32_t usb_device_task_set_desc_mgr(UsbDeviceTask *self, void *hdc_ctrl)
 
 {
-  *(int *)(param_1 + 0x24) = param_2;
-  *(int *)(param_2 + 0x10) = param_1 + 0x18;
+  self->hdc_ctrl = hdc_ctrl;
+  *(uint32_t *)((uint8_t *)hdc_ctrl + 0x10) = (uint32_t)(uintptr_t)&self->vtable_18;
   return 1;
 }
 
@@ -398,11 +396,11 @@ uint32_t usb_device_task_set_desc_mgr(int param_1,int param_2)
  *   set_flg_obj. No other operations or side effects are visible in the pseudocode.
  * @end */
 /* virtual method; forwards its incoming r5..r7 to usb_msc_data_pipe_prep_rx ((UsbMscDataPipe *)(uintptr_t)(stock never sets them)) */
-void usb_device_task_msc_rx(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+void usb_device_task_msc_rx(UsbDeviceTask *self,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  usb_msc_data_pipe_prep_rx((UsbMscDataPipe *)(uintptr_t)(param_1->field_0x2c),param_2,param_3,param_4);
-  set_flg_obj((void *)param_1->field_0x44, 0x400);
+  usb_msc_data_pipe_prep_rx((UsbMscDataPipe *)(uintptr_t)(self->msc_pipe),param_2,param_3,param_4);
+  set_flg_obj((void *)self->evt_flag, 0x400);
   return;
 }
 
@@ -418,11 +416,11 @@ void usb_device_task_msc_rx(cls_105b7f68 *param_1,uint32_t param_2,uint32_t para
  *   check_and_set_flag_if_zero_104b2c9a is unknown, and the specific flag set by
  *   set_flg_obj is not identifiable from the provided context.
  * @end */
-void usb_device_task_msc_tx(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+void usb_device_task_msc_tx(UsbDeviceTask *self,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  usb_msc_data_pipe_prep_tx((UsbMscDataPipe *)(uintptr_t)(param_1->field_0x2c),param_2,param_3,param_4);
-  set_flg_obj((void *)param_1->field_0x44, 0x800);
+  usb_msc_data_pipe_prep_tx((UsbMscDataPipe *)(uintptr_t)(self->msc_pipe),param_2,param_3,param_4);
+  set_flg_obj((void *)self->evt_flag, 0x800);
   return;
 }
 
@@ -430,10 +428,10 @@ void usb_device_task_msc_tx(cls_105b7f68 *param_1,uint32_t param_2,uint32_t para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_001000(cls_105b7f68 *param_1)
+void usb_device_task_sig_001000(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x1000);
+  set_flg_obj((void *)self->evt_flag, 0x1000);
   return;
 }
 
@@ -441,10 +439,10 @@ void usb_device_task_sig_001000(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_002000(cls_105b7f68 *param_1)
+void usb_device_task_sig_002000(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x2000);
+  set_flg_obj((void *)self->evt_flag, 0x2000);
   return;
 }
 
@@ -461,10 +459,10 @@ void usb_device_task_sig_002000(cls_105b7f68 *param_1)
  *   fields and the callees are not determinable from the provided pseudocode and callee
  *   list.
  * @end */
-void usb_device_task_ptp_rx(cls_105b7f68 *param_1, uint32_t param_2, uint32_t param_3)
+void usb_device_task_ptp_rx(UsbDeviceTask *self, uint32_t param_2, uint32_t param_3)
 {
-  usb_ptp_data_pipe_prep_tx((UsbPtpDataPipe *)(uintptr_t)(param_1->field_0x30), (uint32_t)param_2, (uint32_t)param_3);
-  set_flg_obj((void *)param_1->field_0x44, 0x10000);
+  usb_ptp_data_pipe_prep_tx((UsbPtpDataPipe *)(uintptr_t)(self->ptp_pipe), (uint32_t)param_2, (uint32_t)param_3);
+  set_flg_obj((void *)self->evt_flag, 0x10000);
   return;
 }
 
@@ -472,10 +470,10 @@ void usb_device_task_ptp_rx(cls_105b7f68 *param_1, uint32_t param_2, uint32_t pa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_ptp_tx(cls_105b7f68 *param_1, uint32_t param_2, uint32_t param_3)
+void usb_device_task_ptp_tx(UsbDeviceTask *self, uint32_t param_2, uint32_t param_3)
 {
-  usb_ptp_data_pipe_prep_rx((UsbPtpDataPipe *)(uintptr_t)(param_1->field_0x30), (uint32_t)param_2, (uint32_t)param_3);
-  set_flg_obj((void *)param_1->field_0x44, 0x8000);
+  usb_ptp_data_pipe_prep_rx((UsbPtpDataPipe *)(uintptr_t)(self->ptp_pipe), (uint32_t)param_2, (uint32_t)param_3);
+  set_flg_obj((void *)self->evt_flag, 0x8000);
   return;
 }
 
@@ -483,11 +481,11 @@ void usb_device_task_ptp_tx(cls_105b7f68 *param_1, uint32_t param_2, uint32_t pa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_40000000(cls_105b7f68 *param_1,uint32_t param_2)
+void usb_device_task_sig_40000000(UsbDeviceTask *self,uint32_t param_2)
 
 {
-  param_1->field_0x40 = param_2;
-  set_flg_obj((void *)param_1->field_0x44, 0x40000000);
+  self->cur_speed = param_2;
+  set_flg_obj((void *)self->evt_flag, 0x40000000);
   return;
 }
 
@@ -495,10 +493,10 @@ void usb_device_task_sig_40000000(cls_105b7f68 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_sig_80000000(cls_105b7f68 *param_1)
+void usb_device_task_sig_80000000(UsbDeviceTask *self)
 
 {
-  set_flg_obj((void *)param_1->field_0x44, 0x80000000);
+  set_flg_obj((void *)self->evt_flag, 0x80000000);
   return;
 }
 
@@ -506,12 +504,12 @@ void usb_device_task_sig_80000000(cls_105b7f68 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_set_mode_speed(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3)
+void usb_device_task_set_mode_speed(UsbDeviceTask *self,uint32_t param_2,uint32_t param_3)
 
 {
-  param_1->field_0x38 = param_2;
-  param_1->field_0x40 = param_3;
-  set_flg_obj((void *)param_1->field_0x44, 0x20000000);
+  self->cur_mode = param_2;
+  self->cur_speed = param_3;
+  set_flg_obj((void *)self->evt_flag, 0x20000000);
   return;
 }
 
@@ -530,7 +528,7 @@ void usb_device_task_set_mode_speed(cls_105b7f68 *param_1,uint32_t param_2,uint3
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void usb_device_task_run(cls_105b7f68 *param_1, uint32_t param_2)
+void usb_device_task_run(UsbDeviceTask *self, uint32_t param_2)
 {
   bool bVar2;
   int iVar1;
@@ -539,14 +537,14 @@ void usb_device_task_run(cls_105b7f68 *param_1, uint32_t param_2)
   iVar1 = _DAT_105a2af0/*ROM*/;
   while( true ) {
     iStack_c = 0;
-    bVar2 = eventflag_wai_flg((uint32_t *)(param_1->field_0x44),(uint32_t)(0xffffffff),(uint32_t *)(&iStack_c),(int)(iVar1));
-    if ((iStack_c != 0) && (iVar1 = eventflag_clr_flg((uint32_t *)(param_1->field_0x44), (uint)iStack_c), iVar1 == 0)) break;
+    bVar2 = eventflag_wai_flg((uint32_t *)(self->evt_flag),(uint32_t)(0xffffffff),(uint32_t *)(&iStack_c),(int)(iVar1));
+    if ((iStack_c != 0) && (iVar1 = eventflag_clr_flg((uint32_t *)(self->evt_flag), (uint)iStack_c), iVar1 == 0)) break;
     iVar1 = _DAT_105a2af0/*ROM*/;
     if (bVar2) {
-      iVar1 = usb_device_task_dispatch_ctrl((uint32_t)(param_1),(uint)(iStack_c));
+      iVar1 = usb_device_task_dispatch_ctrl(self,(uint)(iStack_c));
     }
   }
-  usb_device_task_stub_one((uint32_t)(param_1));
+  usb_device_task_stub_one(self);
   return;
 }
 
@@ -554,7 +552,7 @@ void usb_device_task_run(cls_105b7f68 *param_1, uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_device_task_stub_one(uint32_t param_x0)
+uint32_t usb_device_task_stub_one(UsbDeviceTask *self)
 
 {
   return 1;
@@ -574,26 +572,26 @@ uint32_t usb_device_task_stub_one(uint32_t param_x0)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t usb_device_task_dispatch_ctrl(uint32_t param_1,uint param_2)
+uint32_t usb_device_task_dispatch_ctrl(UsbDeviceTask *self,uint param_2)
 
 {
   uint32_t uVar1;
   
   uVar1 = _DAT_105a2af0/*ROM*/;
   if ((param_2 & 0x3ff) != 0) {
-    usb_device_task_dispatch_bus(param_1,param_2 & 0x3ff);
+    usb_device_task_dispatch_bus(self,param_2 & 0x3ff);
   }
   if ((param_2 & 0x7c0000) != 0) {
-    usb_device_task_dispatch_vbus(param_1, param_2 & 0x7c0000);
+    usb_device_task_dispatch_vbus(self, param_2 & 0x7c0000);
   }
   if ((param_2 & 0x3fc00) != 0) {
-    usb_device_task_dispatch_pipes(param_1, param_2 & 0x3fc00);
+    usb_device_task_dispatch_pipes(self, param_2 & 0x3fc00);
   }
   if ((param_2 & 0xc0000000) != 0) {
-    usb_device_task_dispatch_mode(param_1, param_2 & 0xc0000000);
+    usb_device_task_dispatch_mode(self, param_2 & 0xc0000000);
   }
   if ((param_2 & 0x20000000) != 0) {
-    usb_device_task_dispatch_cfg(param_1, param_2 & 0x20000000);
+    usb_device_task_dispatch_cfg(self, param_2 & 0x20000000);
   }
   return uVar1;
 }
@@ -614,7 +612,7 @@ uint32_t usb_device_task_dispatch_ctrl(uint32_t param_1,uint param_2)
 /* WARNING: Instruction at (ram,0x104b37a6) overlaps instruction at (ram,0x104b37a4)
     */
 
-void usb_device_task_dispatch_bus(int param_1,uint param_2)
+void usb_device_task_dispatch_bus(UsbDeviceTask *self,uint param_2)
 
 {
   bool bVar1;
@@ -632,37 +630,37 @@ void usb_device_task_dispatch_bus(int param_1,uint param_2)
                       if ((param_2 & 0x100) == 0) {
                         if ((param_2 & 0x200) != 0) {
                           param_2 = param_2 & 0xfffffdff;
-                          usb_ptp_data_pipe_notify_ctrl((UsbPtpDataPipe *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x30))));
+                          usb_ptp_data_pipe_notify_ctrl((UsbPtpDataPipe *)(uintptr_t)((int *)((uint32_t)(uintptr_t)self->ptp_pipe)));
                         }
                         bVar1 = param_2 == 0;
                       }
                       else {
                         param_2 = param_2 & 0xfffffeff;
-                        usb_ptp_data_pipe_on_tx_done((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
+                        usb_ptp_data_pipe_on_tx_done((UsbPtpDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->ptp_pipe));
                         bVar1 = param_2 == 0;
                       }
                     }
                     else {
                       param_2 = param_2 & 0xffffff7f;
-                      usb_ptp_data_pipe_on_rx_done((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
+                      usb_ptp_data_pipe_on_rx_done((UsbPtpDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->ptp_pipe));
                       bVar1 = param_2 == 0;
                     }
                   }
                   else {
                     param_2 = param_2 & 0xffffffbf;
-                    usb_msc_data_pipe_notify_ctrl((UsbMscDataPipe *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x2c))));
+                    usb_msc_data_pipe_notify_ctrl((UsbMscDataPipe *)(uintptr_t)((int *)((uint32_t)(uintptr_t)self->msc_pipe)));
                     bVar1 = param_2 == 0;
                   }
                 }
                 else {
                   param_2 = param_2 & 0xffffffdf;
-                  usb_msc_data_pipe_on_tx_done((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
+                  usb_msc_data_pipe_on_tx_done((UsbMscDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->msc_pipe));
                   bVar1 = param_2 == 0;
                 }
               }
               else {
                 param_2 = param_2 & 0xffffffef;
-                usb_msc_data_pipe_on_rx_done((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
+                usb_msc_data_pipe_on_rx_done((UsbMscDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->msc_pipe));
                 bVar1 = param_2 == 0;
               }
             }
@@ -678,13 +676,13 @@ void usb_device_task_dispatch_bus(int param_1,uint param_2)
         }
         else {
           param_2 = param_2 & 0xfffffffd;
-          usb_ep0_pipe_clear_stall((UsbEp0Pipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+          usb_ep0_pipe_clear_stall((UsbEp0Pipe *)(uintptr_t)((uint32_t)(uintptr_t)self->ep0_pipe));
           bVar1 = param_2 == 0;
         }
       }
       else {
         param_2 = param_2 & 0xfffffffe;
-        usb_ep0_pipe_stall((UsbEp0Pipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+        usb_ep0_pipe_stall((UsbEp0Pipe *)(uintptr_t)((uint32_t)(uintptr_t)self->ep0_pipe));
         bVar1 = param_2 == 0;
       }
     } while (!bVar1);
@@ -696,7 +694,7 @@ void usb_device_task_dispatch_bus(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_dispatch_vbus(int param_1,uint param_2)
+void usb_device_task_dispatch_vbus(UsbDeviceTask *self,uint param_2)
 
 {
   int iVar1;
@@ -704,35 +702,35 @@ void usb_device_task_dispatch_vbus(int param_1,uint param_2)
   while (param_2 != 0) {
     if ((param_2 & 0x40000) != 0) {
       param_2 = param_2 & 0xfffbffff;
-      usb_device_task_set_speed(param_1,*(uint32_t *)(param_1 + 0x3c));
-      iVar1 = **(int **)(param_1 + 0x48);
+      usb_device_task_set_speed(self,self->pending_speed);
+      iVar1 = *(int *)self->event_cb;
       (((vtbl_entry*)(iVar1))[3].fn)
-                ((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[3].adj,
-                 *(uint32_t *)(param_1 + 0x3c));
+                ((int)(uintptr_t)self->event_cb + (int)((vtbl_entry*)(iVar1))[3].adj,
+                 self->pending_speed);
     }
     if ((param_2 & 0x80000) != 0) {
       param_2 = param_2 & 0xfff7ffff;
     }
     if ((param_2 & 0x100000) != 0) {
       param_2 = param_2 & 0xffefffff;
-      usb_device_task_reset_all(param_1);
-      iVar1 = **(int **)(param_1 + 0x48);
-      (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[2].adj);
+      usb_device_task_reset_all(self);
+      iVar1 = *(int *)self->event_cb;
+      (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->event_cb + (int)((vtbl_entry*)(iVar1))[2].adj);
     }
     if ((param_2 & 0x200000) != 0) {
       param_2 = param_2 & 0xffdfffff;
-      usb_device_task_set_speed(param_1,*(uint32_t *)(param_1 + 0x3c));
-      iVar1 = **(int **)(param_1 + 0x48);
+      usb_device_task_set_speed(self,self->pending_speed);
+      iVar1 = *(int *)self->event_cb;
       (((vtbl_entry*)(iVar1))[1].fn)
-                ((int)*(int **)(param_1 + 0x48) + (int)*(short *)(iVar1 + 8),
-                 *(uint32_t *)(param_1 + 0x3c));
+                ((int)(uintptr_t)self->event_cb + (int)*(short *)(iVar1 + 8),
+                 self->pending_speed);
     }
     if ((param_2 & 0x400000) != 0) {
       param_2 = param_2 & 0xffbfffff;
-      iVar1 = **(int **)(param_1 + 0x48);
+      iVar1 = *(int *)self->event_cb;
       (((vtbl_entry*)(iVar1))[3].fn)
-                ((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[3].adj,
-                 *(uint32_t *)(param_1 + 0x3c));
+                ((int)(uintptr_t)self->event_cb + (int)((vtbl_entry*)(iVar1))[3].adj,
+                 self->pending_speed);
     }
   }
   return;
@@ -751,26 +749,26 @@ void usb_device_task_dispatch_vbus(int param_1,uint param_2)
  *   unnamed, so the specific subsystems being initialized are not identifiable from the
  *   provided context.
  * @end */
-void usb_device_task_dispatch_pipes(int param_1,uint param_2)
+void usb_device_task_dispatch_pipes(UsbDeviceTask *self,uint param_2)
 
 {
   if ((param_2 & 0x400) != 0) {
-    usb_msc_data_pipe_start_rx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
+    usb_msc_data_pipe_start_rx((UsbMscDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->msc_pipe));
   }
   if ((param_2 & 0x800) != 0) {
-    usb_msc_data_pipe_start_tx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
+    usb_msc_data_pipe_start_tx((UsbMscDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->msc_pipe));
   }
   if ((param_2 & 0x1000) != 0) {
-    usb_msc_data_pipe_stall_rx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
+    usb_msc_data_pipe_stall_rx((UsbMscDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->msc_pipe));
   }
   if ((param_2 & 0x2000) != 0) {
-    usb_msc_data_pipe_stall_tx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
+    usb_msc_data_pipe_stall_tx((UsbMscDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->msc_pipe));
   }
   if ((param_2 & 0x8000) != 0) {
-    usb_ptp_data_pipe_start_rx((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
+    usb_ptp_data_pipe_start_rx((UsbPtpDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->ptp_pipe));
   }
   if ((param_2 & 0x10000) != 0) {
-    usb_ptp_data_pipe_start_tx((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
+    usb_ptp_data_pipe_start_tx((UsbPtpDataPipe *)(uintptr_t)((uint32_t)(uintptr_t)self->ptp_pipe));
   }
   return;
 }
@@ -789,7 +787,7 @@ void usb_device_task_dispatch_pipes(int param_1,uint param_2)
  *   calls virtual slot 2 (offset 0x14) on the object at *(param_1+0x48) with a this-
  *   adjusted pointer. The specific subsystem is not identifiable from the pseudocode alone.
  * @end */
-void usb_device_task_dispatch_mode(int param_1,uint param_2)
+void usb_device_task_dispatch_mode(UsbDeviceTask *self,uint param_2)
 
 {
   int iVar1;
@@ -797,16 +795,16 @@ void usb_device_task_dispatch_mode(int param_1,uint param_2)
   while (param_2 != 0) {
     if ((param_2 & 0x40000000) != 0) {
       param_2 = param_2 & 0xbfffffff;
-      iVar1 = *(int *)(*(int *)(param_1 + 0x24) + 4);
+      iVar1 = *(int *)((int)(uintptr_t)self->hdc_ctrl + 4);
       (((vtbl_entry*)(iVar1))[5].fn)
-                (*(int *)(param_1 + 0x24) + (int)((vtbl_entry*)(iVar1))[5].adj,
-                 *(uint32_t *)(param_1 + 0x40));
+                ((int)(uintptr_t)self->hdc_ctrl + (int)((vtbl_entry*)(iVar1))[5].adj,
+                 self->cur_speed);
     }
     if ((param_2 & 0x80000000/*SDRAM*/) != 0) {
       param_2 = param_2 & 0x7fffffff;
-      usb_device_task_reset_all(param_1);
-      iVar1 = **(int **)(param_1 + 0x48);
-      (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[2].adj);
+      usb_device_task_reset_all(self);
+      iVar1 = *(int *)self->event_cb;
+      (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->event_cb + (int)((vtbl_entry*)(iVar1))[2].adj);
     }
   }
   return;
@@ -816,20 +814,20 @@ void usb_device_task_dispatch_mode(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_set_speed(int param_1,int param_2)
+void usb_device_task_set_speed(UsbDeviceTask *self,int param_2)
 
 {
   int iVar1;
   
-  if (param_2 != *(int *)(param_1 + 0x40)) {
-    *(int *)(param_1 + 0x40) = param_2;
-    check_entry_condition_in_table(*(byte **)(param_1 + 0x34),(ushort)(*(uint *)(param_1 + 0x38)),(short)(param_2));
+  if (param_2 != (int)self->cur_speed) {
+    self->cur_speed = (uint32_t)param_2;
+    check_entry_condition_in_table((byte *)self->mode_ring,(ushort)(self->cur_mode),(short)(param_2));
   }
-  usb_ep0_pipe_send_status((UsbEp0Pipe *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x28))));
-  iVar1 = **(int **)(param_1 + 0x2c);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar1))[2].adj);
-  iVar1 = **(int **)(param_1 + 0x30);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[2].adj);
+  usb_ep0_pipe_send_status((UsbEp0Pipe *)(uintptr_t)((int *)((uint32_t)(uintptr_t)self->ep0_pipe)));
+  iVar1 = *(int *)self->msc_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->msc_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
+  iVar1 = *(int *)self->ptp_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->ptp_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
   return;
 }
 
@@ -837,15 +835,15 @@ void usb_device_task_set_speed(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_reset_all(int param_1)
+void usb_device_task_reset_all(UsbDeviceTask *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(*(int *)(param_1 + 0x24) + 4);
-  (((vtbl_entry*)(iVar1))[6].fn)(*(int *)(param_1 + 0x24) + (int)((vtbl_entry*)(iVar1))[6].adj);
-  *(uint32_t *)(param_1 + 0x3c) = 0;
-  *(uint32_t *)(param_1 + 0x40) = 0;
+  iVar1 = *(int *)((int)(uintptr_t)self->hdc_ctrl + 4);
+  (((vtbl_entry*)(iVar1))[6].fn)((int)(uintptr_t)self->hdc_ctrl + (int)((vtbl_entry*)(iVar1))[6].adj);
+  self->pending_speed = 0;
+  self->cur_speed = 0;
   return;
 }
 
@@ -862,7 +860,7 @@ void usb_device_task_reset_all(int param_1)
  *   object at param_1+0x48, passing arguments from param_1+0x38 and param_1+0x40. The role
  *   of the specific event or object is not determinable from the provided context.
  * @end */
-void usb_device_task_dispatch_cfg(int param_1,uint param_2)
+void usb_device_task_dispatch_cfg(UsbDeviceTask *self,uint param_2)
 
 {
   int iVar1;
@@ -870,12 +868,12 @@ void usb_device_task_dispatch_cfg(int param_1,uint param_2)
   while (param_2 != 0) {
     if ((param_2 & 0x20000000) != 0) {
       param_2 = param_2 & 0xdfffffff;
-      iVar1 = check_entry_condition_in_table(*(byte **)(param_1 + 0x34),(ushort)(*(uint *)(param_1 + 0x38)),(short)(*(uint *)(param_1 + 0x40)));
+      iVar1 = check_entry_condition_in_table((byte *)self->mode_ring,(ushort)(self->cur_mode),(short)(self->cur_speed));
       if (iVar1 != 0) {
-        iVar1 = **(int **)(param_1 + 0x48);
+        iVar1 = *(int *)self->event_cb;
         (((vtbl_entry*)(iVar1))[4].fn)
-                  ((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar1))[4].adj,
-                   *(uint32_t *)(param_1 + 0x38),*(uint32_t *)(param_1 + 0x40));
+                  ((int)(uintptr_t)self->event_cb + (int)((vtbl_entry*)(iVar1))[4].adj,
+                   self->cur_mode,self->cur_speed);
       }
     }
   }
@@ -886,14 +884,14 @@ void usb_device_task_dispatch_cfg(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_task_abort_pipes(int param_1)
+void usb_device_task_abort_pipes(UsbDeviceTask *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x2c);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar1))[2].adj);
-  iVar1 = **(int **)(param_1 + 0x30);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar1))[2].adj);
+  iVar1 = *(int *)self->msc_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->msc_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
+  iVar1 = *(int *)self->ptp_pipe;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->ptp_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
   return;
 }
