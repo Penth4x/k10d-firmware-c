@@ -83,10 +83,11 @@ extern void          top_lcd_ctrl_flush(void *top_lcd);
 /* MediaRootMgr + SDFS + SdFileInfo (cleaned) */
 extern void         *media_root_mgr_get_instance(void);
 /* Milbeaut PRIME B2Y / Color LUT hardware driver (kept stock routines) */
-extern void          FUN_1044e668(uint32_t self, uint16_t ctrl);
-extern void          FUN_1044e67c(uint32_t self, uint16_t *ccm9);
-extern void          set_dat_40100b00_flag(uint32_t self, int enable);
-extern void          FUN_1044ec74(uint32_t self, uint16_t *chroma9);
+/* Clean typed Milbeaut PRIME B2Y/LUT hardware driver APIs (from OG master #102B) */
+extern void          prime_b2y_lut_set_ccm_ctrl(uint32_t self, uint16_t ctrl);
+extern void          prime_b2y_lut_set_ccm_matrix(uint32_t self, uint16_t *ccm9);
+extern void          prime_b2y_lut_set_chroma_enable(uint32_t self, int enable);
+extern void          prime_b2y_lut_set_chroma_matrix(uint32_t self, uint16_t *chroma9);
 /* OsdDisplayDriver + extra Companion CPU telemetry packets (cleaned) */
 extern uint32_t      osd_blitter_get_sensor(void);
 extern uint32_t      osd_display_driver_get_layer_a_fb(void *self);
@@ -962,8 +963,8 @@ static int l_cam_prime_set_ccm(lua_State *L) {
         mat[i] = (uint16_t)(lua_tointeger(L, -1) & 0xfff);
         lua_pop(L, 1);
     }
-    FUN_1044e668(0U, ctrl);
-    FUN_1044e67c(0U, mat);
+    prime_b2y_lut_set_ccm_ctrl(0U, ctrl);
+    prime_b2y_lut_set_ccm_matrix(0U, mat);
     return 0;
 }
 
@@ -976,8 +977,8 @@ static int l_cam_prime_set_chroma(lua_State *L) {
         mat[i] = (uint16_t)(lua_tointeger(L, -1) & 0x1ff);
         lua_pop(L, 1);
     }
-    set_dat_40100b00_flag(0U, en ? 1 : 0);
-    FUN_1044ec74(0U, mat);
+    prime_b2y_lut_set_chroma_enable(0U, en ? 1 : 0);
+    prime_b2y_lut_set_chroma_matrix(0U, mat);
     return 0;
 }
 
