@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Instruction at (ram,0x1037121e) overlaps instruction at (ram,0x1037121c)
     */

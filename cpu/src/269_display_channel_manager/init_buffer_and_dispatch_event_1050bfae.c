@@ -6,7 +6,7 @@
  *   resource check passes.
  * summary:
  *   The function first calls call_kernel_with_short_id on param_1+0x60. It then checks a
- *   value derived from param_1+0x28 via get_value_if_flag_set_10514eb4. If non-zero, it
+ *   value derived from param_1+0x28 via arw_get_value_if_flag_set_10514eb4. If non-zero, it
  *   constructs a local structure on the stack, initializes a buffer at param_1+0x68 using
  *   eventflag_clr_flg and eventflag_wai_flg, and calls virtual_destructor_free_10428222
  *   (virtual slot 1) with a pointer to the local structure. Finally, it calls
@@ -19,6 +19,7 @@
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -56,7 +57,7 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
   uint8_t tail_[2];
 } _cfg_50;
   rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar1 != 0) {
     _cfg_50.uStack_24 = 0;
     _cfg_50.uStack_22 = 0x80;

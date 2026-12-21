@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "img_pipeline_subsys_mgr.h"
 #include "key_record.h"
+#include "ae_register_writer_ops.h"
 
 uint32_t poll_event_until_clear(void *param_1,int param_2)
 
@@ -20,7 +21,7 @@ uint32_t poll_event_until_clear(void *param_1,int param_2)
   uStack_4c = 1;
   iVar2 = (int)(uintptr_t)img_pipeline_subsys_mgr_get_instance();
   uVar3 = *(uint32_t *)(iVar2 + 4);
-  iVar2 = check_mode_flag_or_byte(uVar3);
+  iVar2 = arw_check_mode_flag_or_byte(uVar3);
   if (iVar2 != 0) {
     bVar1 = false;
     do {
@@ -40,7 +41,7 @@ uint32_t poll_event_until_clear(void *param_1,int param_2)
         }
       }
       check_kernel_call_success_10459fea(0x14);
-      iVar2 = check_mode_flag_or_byte(uVar3);
+      iVar2 = arw_check_mode_flag_or_byte(uVar3);
     } while (iVar2 != 0);
   }
   *(uint8_t *)((int)param_1 + 0x9d) = 0;

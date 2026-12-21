@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_register_writer_ops.h"
 
 void init_object_and_call_virtual_slot_1036701e(cls_105577f8 *mode_obj)
 

@@ -18,6 +18,7 @@
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Instruction at (ram,0x1050c234) overlaps instruction at (ram,0x1050c232)
     */
@@ -49,7 +50,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
   uint32_t *puVar3;
   uint32_t auStack_44[2];
   rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar2 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  iVar2 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar2 != 0) {
     (*(int *)&auStack_44[0]) = iVar2 + 0x704;
     auStack_44[1] = *(uint32_t *)(param_1 + 0x5c);

@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "cluster_map.h"
 #include "cluster_map2.h"
+#include "ae_register_writer_ops.h"
 
 uint32_t process_event_and_update_state_103652c6(int *obj)
 

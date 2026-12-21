@@ -5,12 +5,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_register_writer_ops.h"
 
 uint32_t get_field_at_offset_0x28(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x28));
+  uVar1 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x28));
   return uVar1;
 }

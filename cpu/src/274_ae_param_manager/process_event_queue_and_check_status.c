@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_register_writer_ops.h"
 
 bool process_event_queue_and_check_status(int param_1,int param_2)
 
@@ -26,14 +27,14 @@ bool process_event_queue_and_check_status(int param_1,int param_2)
       sVar1 = *(short *)(iVar3 + iVar2 * 2);
       while (sVar1 != 0x14) {
         if (*(short *)(iVar3 + iVar2 * 2) == 1) {
-          release_buffer_slot_by_index(param_1,(int)pvVar4,(uint)*(ushort *)(iVar3 + 0xa0 + iVar2 * 2));
+          arw_release_buffer_slot_by_index(param_1,(int)pvVar4,(uint)*(ushort *)(iVar3 + 0xa0 + iVar2 * 2));
         }
         iVar2 = *(int *)((int)pvVar4 + 0x24) + 1;
         *(int *)((int)pvVar4 + 0x24) = iVar2;
         iVar3 = *(int *)((int)pvVar4 + 0x20);
         sVar1 = *(short *)(iVar3 + iVar2 * 2);
       }
-      forward_param_to_callee_10515fbc(param_1,pvVar4);
+      arw_forward_param_to_callee_10515fbc(param_1,pvVar4);
       iVar5 = iVar5 + 4;
     } while (iVar5 < param_2 * 4);
   }

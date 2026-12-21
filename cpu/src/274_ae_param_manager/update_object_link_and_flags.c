@@ -8,7 +8,7 @@
  *   The function reads a value from param_1+0x2b8 via get_field_at_offset_four_10516bec and
  *   compares it to param_2. If they match and param_2 is non-zero, it clears the byte at
  *   param_1+0x354. In both branches, if the int at param_1+700 is non-zero, it either loops
- *   through ushort entries at param_1+0x2c8 calling release_buffer_slot_by_index or calls
+ *   through ushort entries at param_1+0x2c8 calling arw_release_buffer_slot_by_index or calls
  *   iterate_and_release_entry_list, followed by zero_initialize_struct_fields. In the
  *   mismatch branch, it may also assign param_2 to param_1+700 if specific conditions on
  *   param_2 and param_1+0x355 are met.
@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_register_writer_ops.h"
 
 void update_object_link_and_flags(int param_1,int param_2)
 
@@ -34,7 +35,7 @@ void update_object_link_and_flags(int param_1,int param_2)
         do {
           uVar2 = (uint)*(ushort *)(param_1 + 0x2c8 + iVar1);
           if (uVar2 == 0) break;
-          release_buffer_slot_by_index(param_1,*(int *)(param_1 + 700),uVar2);
+          arw_release_buffer_slot_by_index(param_1,*(int *)(param_1 + 700),uVar2);
           iVar1 = iVar1 + 2;
         } while (iVar1 < 0x20);
         zero_initialize_struct_fields((char *)(param_1 + 0x2b8));
@@ -51,7 +52,7 @@ void update_object_link_and_flags(int param_1,int param_2)
         do {
           uVar2 = (uint)*(ushort *)(param_1 + 0x2c8 + iVar1);
           if (uVar2 == 0) break;
-          release_buffer_slot_by_index(param_1,*(int *)(param_1 + 700),uVar2);
+          arw_release_buffer_slot_by_index(param_1,*(int *)(param_1 + 700),uVar2);
           iVar1 = iVar1 + 2;
         } while (iVar1 < 0x20);
         zero_initialize_struct_fields(pvVar3);

@@ -18,6 +18,7 @@
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Instruction at (ram,0x1050c4ae) overlaps instruction at (ram,0x1050c4ac)
     */
@@ -368,7 +369,7 @@ LAB_1050cf78:
     uint32_t *evflg = (uint32_t *)(param_1 + 0x68);
     *(uint8_t *)(param_1 + 0x80) = 0;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(evflg), 0x200000);
-    call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),(uint)puVar1);
+    arw_call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),(uint)puVar1);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(evflg), 0x200000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(evflg), 0x200000);
     if (param_4 != 0) {
@@ -376,7 +377,7 @@ LAB_1050cf78:
     }
     bVar10 = *(char *)(param_1 + 0x80) == '\0';
     *(uint8_t *)(*(int *)(param_1 + 0x28) + 0x354) = 1;
-    set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x28));
+    arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x28));
   }
 LAB_1050d02a:
   rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));

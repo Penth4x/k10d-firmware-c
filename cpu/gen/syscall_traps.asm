@@ -226,3 +226,8 @@ ___trap_get_task_timeout_value:
 	LDI:32	#_get_task_timeout_value, R12		; -> packed service
 	.DATA.B	0x1f,0x40		; INT #0x40
 	.DATA.B	0x97,0x20		; RET
+	.GLOBAL	___trap_terminate_task_by_id_100108f0
+___trap_terminate_task_by_id_100108f0:
+	LDI:32	#_terminate_task_by_id_100108f0, R12		; -> packed byte-faithful service
+	.DATA.B	0x1f,0x40		; INT #0x40
+	.DATA.B	0x97,0x20		; RET

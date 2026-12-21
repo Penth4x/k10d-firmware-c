@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cluster_map2.h"
+#include "ae_register_writer_ops.h"
 
 void init_object_and_call_virtual_slot2(cls_10557a18 *param_1)
 

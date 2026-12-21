@@ -9,7 +9,7 @@
  *   eventflag_clr_flg and eventflag_wai_flg with a size of 0x80000, likely for memory
  *   management or buffer setup. Finally, it invokes virtual method slot 1
  *   (virtual_destructor_free_10428222) on the constructed structure, passing a count of 2,
- *   and returns a boolean indicating if the initial lookup (get_value_if_flag_set_10514eb4)
+ *   and returns a boolean indicating if the initial lookup (arw_get_value_if_flag_set_10514eb4)
  *   succeeded.
  * @end */
 #include "frv_intrinsics.h"
@@ -18,6 +18,7 @@
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -50,7 +51,7 @@ bool dispatch_event_with_payload_1050c0e0(int param_1,uint32_t param_2,uint *par
   uint8_t tail_[4];
 } _cfg_3c;
   rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar1 != 0) {
     _cfg_3c.uStack_2c = 0;
     _cfg_3c.uStack_2a = 0x20;

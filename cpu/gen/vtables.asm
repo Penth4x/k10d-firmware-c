@@ -8659,9 +8659,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105d624c_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_four_helpers_10513fda
+	.DATA.L	_arw_init_object_with_four_helpers_10513fda
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_constant_0x17
+	.DATA.L	_arw_call_helper_with_constant_0x17
 	.SECTION	VT_105d6450, CONST, LOCATE=0x105d6450
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -4,6 +4,7 @@
 #include "usb_xfer_buf.h"
 #include "usb_buf_util.h"
 #include "usb_ctrl_dispatcher.h"
+#include "ae_register_writer_ops.h"
 
 /* @k10d allocate_and_init_six_field_struct @ 0x104b24f8
  * name: model (proposed by the local model from the decompile, confidence 0.95)

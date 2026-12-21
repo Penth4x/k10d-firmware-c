@@ -13102,33 +13102,33 @@
 	.SECTION	FP_105d5ee0, CONST, LOCATE=0x105d5ee0
 	.DATA.L	_return_0_stub_10513228
 	.SECTION	FP_105d6270, CONST, LOCATE=0x105d6270
-	.DATA.L	_empty_stub_10514050
+	.DATA.L	_arw_empty_stub_10514050
 	.SECTION	FP_105d6278, CONST, LOCATE=0x105d6278
-	.DATA.L	_return_0_stub_10514052
+	.DATA.L	_arw_return_0_stub_10514052
 	.SECTION	FP_105d6280, CONST, LOCATE=0x105d6280
-	.DATA.L	_dispatch_event_by_id_10514056
+	.DATA.L	_arw_dispatch_event_by_id_10514056
 	.SECTION	FP_105d6288, CONST, LOCATE=0x105d6288
-	.DATA.L	_return_1_stub_105143bc
+	.DATA.L	_arw_return_1_stub_105143bc
 	.SECTION	FP_105d6290, CONST, LOCATE=0x105d6290
-	.DATA.L	_set_two_flags_and_call_helper_twice
+	.DATA.L	_arw_set_two_flags_and_call_helper_twice
 	.SECTION	FP_105d6298, CONST, LOCATE=0x105d6298
-	.DATA.L	_dispatch_event_queue_items
+	.DATA.L	_arw_dispatch_event_queue_items
 	.SECTION	FP_105d62a0, CONST, LOCATE=0x105d62a0
-	.DATA.L	_FUN_10514cd4
+	.DATA.L	_arw_FUN_10514cd4
 	.SECTION	FP_105d62b0, CONST, LOCATE=0x105d62b0
 	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d62b8, CONST, LOCATE=0x105d62b8
-	.DATA.L	_dispatch_event_by_id_10514056
+	.DATA.L	_arw_dispatch_event_by_id_10514056
 	.SECTION	FP_105d62c8, CONST, LOCATE=0x105d62c8
 	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d62d0, CONST, LOCATE=0x105d62d0
-	.DATA.L	_return_1_stub_105143bc
+	.DATA.L	_arw_return_1_stub_105143bc
 	.SECTION	FP_105d62d8, CONST, LOCATE=0x105d62d8
-	.DATA.L	_set_two_flags_and_call_helper_twice
+	.DATA.L	_arw_set_two_flags_and_call_helper_twice
 	.SECTION	FP_105d62e8, CONST, LOCATE=0x105d62e8
 	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d62f0, CONST, LOCATE=0x105d62f0
-	.DATA.L	_return_0_stub_10514052
+	.DATA.L	_arw_return_0_stub_10514052
 	.SECTION	FP_105d62f8, CONST, LOCATE=0x105d62f8
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d6300, CONST, LOCATE=0x105d6300
@@ -13136,11 +13136,11 @@
 	.SECTION	FP_105d6310, CONST, LOCATE=0x105d6310
 	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d6318, CONST, LOCATE=0x105d6318
-	.DATA.L	_dispatch_event_queue_items
+	.DATA.L	_arw_dispatch_event_queue_items
 	.SECTION	FP_105d6328, CONST, LOCATE=0x105d6328
 	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d6330, CONST, LOCATE=0x105d6330
-	.DATA.L	_FUN_10514cd4
+	.DATA.L	_arw_FUN_10514cd4
 	.SECTION	FP_105d64b0, CONST, LOCATE=0x105d64b0
 	.DATA.L	_FUN_105170ec
 	.SECTION	FP_105d64b8, CONST, LOCATE=0x105d64b8

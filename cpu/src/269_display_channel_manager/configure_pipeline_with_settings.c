@@ -20,6 +20,7 @@
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Instruction at (ram,0x1050b97e) overlaps instruction at (ram,0x1050b97c)
     */
@@ -87,7 +88,7 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
     puVar5 = (uint32_t *)(param_1 + 0x60);
     rtos_mutex_lock((RtosMutex *)(void *)puVar5);
     *(uint8_t *)(param_1 + 0x81) = 1;
-    iVar9 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
+    iVar9 = arw_FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
     if (iVar9 != 0) {
       if (*(char *)(iVar9 + 0x2d) != '\0') {
         *(uint8_t *)(param_1 + 0x81) = 0;
@@ -158,7 +159,7 @@ code_r0x1050b9be:
         *(int *)(iVar9 + 0x14) = iVar9;
         _cfg_6c.iStack_68 = iVar6;
         _cfg_6c.uStack_58 = _cfg_6c.uStack_5c;
-        iVar6 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
+        iVar6 = arw_FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
         if (iVar9 != iVar6) {
           *(uint8_t *)(param_1 + 0x81) = 0;
           goto code_r0x1050b9be;
@@ -232,7 +233,7 @@ code_r0x1050b9be:
         _cfg_6c.puStack_30 = &_cfg_6c.uStack_50;
         _cfg_6c.uStack_28 = _cfg_6c.uStack_2a;
         _cfg_6c.iStack_24 = param_1 + 4;
-        iVar6 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
+        iVar6 = arw_FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
         if (iVar9 != iVar6) {
           *(uint8_t *)(param_1 + 0x81) = 0;
           rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));

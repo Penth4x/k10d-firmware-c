@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_register_writer_ops.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
@@ -806,7 +807,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   uint uVar4;
   int iVar5;
   _cfg_14.uStack_14 = 0;
-  set_mode_state_and_notify(param_1->field_0x50,1,0);
+  arw_set_mode_state_and_notify(param_1->field_0x50,1,0);
   *(uint *)&param_1[1].field_0x578 =
        *(uint *)&param_1[1].field_0x578 &
        (*(uint *)&param_1[1].field_0x578 & 0xfffffffe ^ 0xffffffff);
@@ -846,7 +847,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
       iVar3 = check_state_mismatch(*(uint32_t *)&param_1->field_0x5c);
     } while (iVar3 == 0);
   }
-  iVar5 = check_mode_flag_or_byte(param_1->field_0x50);
+  iVar5 = arw_check_mode_flag_or_byte(param_1->field_0x50);
   if (iVar5 == 0) {
     init_mode_state_and_check((uint32_t)(param_1));
   }
@@ -1009,7 +1010,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   param_1[1].field_0x557 = 0;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1[1].field_0x580), 1);
   *(uint32_t *)&param_1[1].field_0x578 = 0;
-  set_mode_state_and_notify(param_1->field_0x50,0,0);
+  arw_set_mode_state_and_notify(param_1->field_0x50,0,0);
   return;
 }
 
@@ -1141,9 +1142,9 @@ void init_object_state_once(int param_1)
     _cfg_24.uStack_14 = _cfg_50.uStack_3c;
     _cfg_24.uStack_c = _cfg_50.uStack_4c;
     _cfg_24.uStack_a = _cfg_50.uStack_4a;
-    init_three_buffer_pools(*(int *)(param_1 + 0x50),_cfg_34.auStack_34,&_cfg_24.uStack_24);
+    arw_init_three_buffer_pools(*(int *)(param_1 + 0x50),_cfg_34.auStack_34,&_cfg_24.uStack_24);
     *(int *)(*(int *)(param_1 + 0x50) + 0x68) = param_1 + 0x40;
-    FUN_10514e52((int)(*(uint32_t *)(param_1 + 0x50)), (uint8_t)(1));
+    arw_FUN_10514e52((int)(*(uint32_t *)(param_1 + 0x50)), (uint8_t)(1));
   }
   return;
 }
@@ -1879,7 +1880,7 @@ LAB_10416762:
   *(uint32_t *)(*(int *)(param_1 + 0x84) + 0x8c8) = *(uint32_t *)(param_1 + 0x1514);
   rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x2);
   *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
-  set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
+  arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
   *(uint32_t *)(param_1 + 0x14d8) = 0;
   if ((*(char *)(param_1 + 0x14f4) != '\0') || (*(int *)(param_1 + 0x1564) == 1)) {
     if (*(int *)(param_1 + 0x1564) == 1) {
@@ -2291,7 +2292,7 @@ void finalize_and_clear_object_state(int param_1)
   uVar3 = (((vtbl_entry*)(iVar5))[13].fn)
                     ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[13].adj);
   *(uint32_t *)(iVar4 + 0x674) = uVar3;
-  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),*(uint *)(param_1 + 0x8c));
+  arw_call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),*(uint *)(param_1 + 0x8c));
   *(uint32_t *)(param_1 + 0x8c) = 0;
   return;
 }
@@ -2631,7 +2632,7 @@ void process_mode_event_flags_1041745e(int param_1)
     if ((*(uint *)(param_1 + 0x152c) & 0x40000) != 0) {
       *(uint8_t *)(param_1 + 0x91) = 1;
       *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xffffbfff;
-      iVar1 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+      iVar1 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
       if (iVar1 != 0) {
         *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) | 0x10000;
       }
@@ -3007,7 +3008,7 @@ void check_and_set_flag_if_zero_10417ce6(int param_1)
 {
   int iVar1;
   
-  iVar1 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+  iVar1 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   if (iVar1 == 0) {
     compute_image_size_divisor(param_1,1);
   }
@@ -3136,7 +3137,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
     puVar13_w[1] = uVar6;
     puVar13_w[2] = uVar5;
     puVar13_w[3] = uVar3;
-    extraout_r4 = prepare_and_dispatch_event_10515402(iVar7,(int *)(param_1 + 0x40),0,iVar8,puVar13[3],((int *)puVar13_w)[1],
+    extraout_r4 = arw_prepare_and_dispatch_event_10515402(iVar7,(int *)(param_1 + 0x40),0,iVar8,puVar13[3],((int *)puVar13_w)[1],
                  ((int *)puVar13_w)[2],puVar13_w[3]);
     *(uint32_t *)(param_1 + 0x14e4) = extraout_r4;
   }
@@ -3373,7 +3374,7 @@ bool init_mode_state_and_check(int param_1)
   uint32_t uVar1;
   int iVar2;
   
-  uVar1 = build_feature_flag_mask(*(uint32_t *)(param_1 + 0x50),0);
+  uVar1 = arw_build_feature_flag_mask(*(uint32_t *)(param_1 + 0x50),0);
   *(uint32_t *)(param_1 + 0x1508) = uVar1;
   iVar2 = check_state_flag_at_offset(param_1);
   return iVar2 == 0;
@@ -3923,7 +3924,7 @@ void reset_state_and_copy_buffer(int param_1)
   uint uVar3;
   
   *(uint8_t *)(param_1 + 0x14f4) = 0;
-  process_event_if_type_three(*(uint32_t *)(param_1 + 0x50),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
+  arw_process_event_if_type_three(*(uint32_t *)(param_1 + 0x50),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
   *(uint32_t *)(param_1 + 0x14f8) = 0;
   *(uint32_t *)(param_1 + 0x88) = 0;
   *(uint32_t *)(param_1 + 0x84) = 0;
@@ -3961,9 +3962,9 @@ void wait_for_event_and_update_setting(int param_1)
   uint uVar4;
   
   *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
-  set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
+  arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
   check_kernel_call_success_10459fea(0xfa);
-  process_entry_list_until_sentinel((int)(*(uint32_t *)(param_1 + 0x50)),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
+  arw_process_entry_list_until_sentinel((int)(*(uint32_t *)(param_1 + 0x50)),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
   while( true ) {
     iVar1 = (uintptr_t)(alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x54),param_1 + 0x40));
     *(int *)(param_1 + 0x84) = iVar1;
@@ -3971,10 +3972,10 @@ void wait_for_event_and_update_setting(int param_1)
     check_kernel_call_success_10459fea(0xa);
   }
   set_object_field_0x20(*(int *)(param_1 + 0x84),(char *)(param_1 + 0x137a));
-  call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),*(uint *)(param_1 + 0x84));
+  arw_call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x50),*(uint *)(param_1 + 0x84));
   check_kernel_call_success_10459fea(0xfa);
   *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
-  set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
+  arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
   *(uint8_t *)(param_1 + 0x14f4) = 0;
   *(uint32_t *)(param_1 + 0x14f8) = 0;
   *(uint32_t *)(param_1 + 0x88) = 0;
@@ -4071,7 +4072,7 @@ void process_mode_event_flags_10418c04(int param_1)
   if (*(int *)(param_1 + 0x1564) == 0) {
     if (*(int *)(param_1 + 0x1560) == 1) {
       *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
-      set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
+      arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
       release_mode_event_resources(param_1,(uint32_t *)(*(uint32_t *)(param_1 + 0x84)));
       *(uint32_t *)(param_1 + 0x84) = 0;
       init_object_and_wait_for_idle(param_1);
@@ -4283,10 +4284,10 @@ void init_object_and_wait_for_idle(int param_1)
     iVar3 = iVar3 + 8;
     *(uint8_t *)(piVar5 + 1) = 1;
   } while (iVar3 < 0x48);
-  iVar3 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+  iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   while (iVar3 != 0) {
     check_kernel_call_success_10459fea(0xa);
-    iVar3 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+    iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   }
   _cfg_50.uStack_40 = 1;
   _cfg_50.uStack_3e = 0x80;
@@ -4321,7 +4322,7 @@ void init_object_and_wait_for_idle(int param_1)
   _cfg_24.uStack_14 = _cfg_50.uStack_3c;
   _cfg_24.uStack_c = _cfg_50.uStack_4c;
   _cfg_24.uStack_a = _cfg_50.uStack_4a;
-  init_three_buffer_pools(*(int *)(param_1 + 0x50),_cfg_34.auStack_34,&_cfg_24.uStack_24);
+  arw_init_three_buffer_pools(*(int *)(param_1 + 0x50),_cfg_34.auStack_34,&_cfg_24.uStack_24);
   *(uint32_t *)(param_1 + 0x15d0) = 100;
   return;
 }
@@ -4353,10 +4354,10 @@ void release_object_resources_10419108(int param_1)
   int iVar5;
   int iVar6;
   
-  iVar3 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+  iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   while (iVar3 != 0) {
     check_kernel_call_success_10459fea(0xa);
-    iVar3 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+    iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   }
   release_mode_entry_objects(param_1,0xffffffff,0);
   if (*(int *)(param_1 + 0x1568) != 0) {
@@ -4411,10 +4412,10 @@ void release_object_resources_10419108(int param_1)
     iVar6 = iVar6 + -1;
     iVar3 = iVar3 + 0x18;
   } while (-1 < iVar6);
-  iVar3 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+  iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   while (iVar3 != 0) {
     check_kernel_call_success_10459fea(0xa);
-    iVar3 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+    iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   }
   *(uint8_t *)(param_1 + 0x80) = 0;
   init_object_state_once(param_1);
@@ -4873,7 +4874,7 @@ LAB_10419a26:
     cVar1 = *(char *)(param_1 + 0x93);
   }
 LAB_10419a4c:
-  check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+  arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   iVar3 = check_object_flag_at_offset_0x14(*(uint32_t *)(param_1 + 0x5c));
   if ((iVar3 == 0) && (bVar2)) {
     if (*(int *)(param_1 + 0x1504) != 2) {
@@ -5197,10 +5198,10 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
         check_kernel_call_success_10459fea(0x32);
         iVar9 = *(int *)(param_1 + 0x1500);
       }
-      iVar9 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+      iVar9 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
       while (iVar9 != 0) {
         check_kernel_call_success_10459fea(0x32);
-        iVar9 = check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
+        iVar9 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
       }
     }
     piVar7 = (int *)(param_1 + 0x1588 + param_2 * 8);

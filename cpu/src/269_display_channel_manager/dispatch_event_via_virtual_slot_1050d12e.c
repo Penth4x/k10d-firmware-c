@@ -4,7 +4,7 @@
  * purpose:
  *   Builds a stack event structure and invokes virtual method slot 1 of a class object.
  * summary:
- *   The function retrieves a pointer from param_1+0x28 via get_value_if_flag_set_10514eb4.
+ *   The function retrieves a pointer from param_1+0x28 via arw_get_value_if_flag_set_10514eb4.
  *   If non-null, it constructs a stack-based structure containing fields from the retrieved
  *   object and param_2, then calls virtual_destructor_free_10428222 (virtual slot 1) with a
  *   pointer to this structure and the value 2. It also calls several other helpers
@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
+#include "ae_register_writer_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -47,7 +48,7 @@ uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int 
     void * puStack_c;
   } _cfg_48;
   
-  iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   uVar3 = 0;
   if (iVar1 != 0) {
     _cfg_48.ppuStack_18 = &_cfg_48.puStack_48;
