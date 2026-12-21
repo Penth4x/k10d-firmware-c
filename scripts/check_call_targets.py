@@ -26,6 +26,7 @@ Modes:
                         #include-line-0 enumeration via k10d_headers).
 """
 import argparse
+import bisect
 import os
 import re
 import struct
@@ -49,6 +50,59 @@ LIBGCC_NAMES = {
     "strncmp", "strlen", "sprintf", "vsprintf", "snprintf", "vsnprintf",
     "k10d_sprintf", "format_value_into_buffer", "memcpy_bytes",
 }
+
+
+def _is_fr30_prologue(hi: int, lo: int) -> bool:
+    """Return True if FR30 16-bit opcode (hi, lo) starts a standard function frame prologue:
+    enter #u10 (0x0F), stm0/stm1 (0x8E/0x8F), or st rp, @-r15 (0x17 0x81)."""
+    return (hi in (0x0F, 0x8E, 0x8F)) or (hi == 0x17 and lo == 0x81)
+
+
+def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
+                         base: int = 0x10000000) -> int:
+    """Extend a stock function's scan extent past Ghidra-mis-split interior epilogues.
+
+    Large FR30 switch functions (e.g. dispatch_settings_ui_command @ 0x104d0870) exceed
+    the +/-256B `bra` range, so Softune FCC emits `ldi:32 #epilogue, rN; jmp/jmp:d @rN`
+    to jump to shared case epilogues later in the same function. Ghidra sometimes splits
+    those tiny non-prologue epilogues into separate stub entries in stock_at, truncating
+    the enclosing function's extent. If [sva, end) contains `ldi:32 #imm, rN` followed
+    immediately by `jmp @rN` (0x97 0x0N) or `jmp:d @rN` (0x9F 0x0N) targeting a
+    non-prologue address in [end, sva+0x2000), extend end to the next stock VA past imm.
+    Never swallows targets starting with a real FR30 function prologue.
+    """
+    end = sva + init_len
+    cap = sva + 0x2000
+    while True:
+        off = sva - base
+        eoff = min(end - base, len(data))
+        if off < 0 or off >= len(data):
+            break
+        max_tgt = end
+        p = off
+        while p + 8 <= eoff:
+            hi, lo = data[p], data[p + 1]
+            if hi == 0x9F and (lo & 0xF0) == 0x80:
+                reg = lo & 0x0F
+                nhi, nlo = data[p + 6], data[p + 7]
+                if nhi in (0x97, 0x9F) and nlo == reg:
+                    imm = struct.unpack(">I", data[p + 2:p + 6])[0]
+                    if end <= imm < cap and (imm & 1) == 0:
+                        toff = imm - base
+                        if 0 <= toff + 2 <= len(data) and not _is_fr30_prologue(data[toff], data[toff + 1]):
+                            idx = bisect.bisect_right(sorted_vas, imm)
+                            nxt = sorted_vas[idx] if idx < len(sorted_vas) else min(imm + 0x20, cap)
+                            if nxt > max_tgt:
+                                max_tgt = min(nxt, cap)
+                p += 6
+            elif hi == 0x9B and p + 4 <= eoff:
+                p += 4
+            else:
+                p += 2
+        if max_tgt <= end:
+            break
+        end = max_tgt
+    return end - sva
 
 
 def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set, base: int = 0x10000000):
@@ -113,7 +167,7 @@ def _compare_targets(targets, stock_at, tu_stock_vas, s_direct, c_direct):
         cd = set(c_direct.get(n, set()))
         tu_vas = tu_stock_vas.get(n, set())
 
-        # 1. Same-TU -Os inlining: stock callee B in same TU omitted in cand.
+        # 1a. Full same-TU -Os inlining: stock callee B in same TU omitted in cand.
         # B's own callees become ALLOWED (may appear if inlined, or be DCE'd if
         # GCC constant-propagated a non-NULL arg like irq_table_new(0x8001ded4)).
         req_sd = set(sd)
@@ -121,6 +175,13 @@ def _compare_targets(targets, stock_at, tu_stock_vas, s_direct, c_direct):
         for inl_va in (sd - cd) & tu_vas:
             req_sd.discard(inl_va)
             allowed_sd |= _expand_tu_callees(inl_va, sva_to_target, s_direct, tu_vas)
+
+        # 1b. Partial same-TU -Os inlining: stock callee B called BOTH out-of-line
+        # AND inlined at another call site (e.g. constant-arg specialization like
+        # factory_test_host_set_osd_mode(self, 1) + inlined (self, 0)). B stays
+        # strictly required in req_sd, while B's stock callees become ALLOWED.
+        for part_va in (sd & cd) & tu_vas:
+            allowed_sd |= _expand_tu_callees(part_va, sva_to_target, s_direct, tu_vas)
 
         # 2. Same-TU -fipa-icf folding: cand tail-calls sibling B in same TU
         # whose transitive external callees are all allowed for A.
@@ -270,7 +331,55 @@ def run_self_test(repo: Path):
     assert _compare_targets(["execute_capture_sequence"], sym_stock_at, sym_tu, sym_sd, {"execute_capture_sequence": {0x1041DA14}}) == []
     assert len(_compare_targets(["execute_capture_sequence"], sym_stock_at, sym_tu, sym_sd, {"execute_capture_sequence": {0x1041DA6C}})) == 1
 
-    print("check_call_targets --self-test: PASS (5/5: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry)")
+    # 6. Partial same-TU -Os inlining (factory_test_host_test_35_o300_sdled class)
+    #    + scoped BAD controls (unrelated extra & missing non-TU callee still FAIL)
+    pi_stock_at = {
+        "test_35": (0x1047276A, "cpu/src/service_menu/factory_test_host.c"),
+        "set_osd_mode": (0x10471452, "cpu/src/service_menu/factory_test_host.c"),
+    }
+    pi_tu = {k: {0x1047276A, 0x10471452} for k in pi_stock_at}
+    pi_sd = {
+        "test_35": {0x10471452, 0x10471496},              # set_osd_mode, draw_text
+        "set_osd_mode": {0x1048F70C, 0x1048F9D8},         # clear_fb, get_layer_a_fb
+    }
+    # GOOD: set_osd_mode called out-of-line AND partially inlined (const arg 0 -> clear_fb + get_layer_a_fb)
+    pi_cd_good = {
+        "test_35": {0x10471452, 0x10471496, 0x1048F70C, 0x1048F9D8},
+        "set_osd_mode": {0x1048F70C, 0x1048F9D8},
+    }
+    assert _compare_targets(list(pi_stock_at), pi_stock_at, pi_tu, pi_sd, pi_cd_good) == []
+    # BAD control 1: unrelated EXTRA call NOT reachable from set_osd_mode MUST FAIL
+    pi_cd_bad_extra = {
+        "test_35": {0x10471452, 0x10471496, 0x10499998},
+        "set_osd_mode": {0x1048F70C, 0x1048F9D8},
+    }
+    pi_f1 = _compare_targets(list(pi_stock_at), pi_stock_at, pi_tu, pi_sd, pi_cd_bad_extra)
+    assert len(pi_f1) == 1 and pi_f1[0][2] == [0x10499998], f"partial-inline BAD extra failed: {pi_f1}"
+    # BAD control 2: MISSING non-TU call draw_text MUST FAIL
+    pi_cd_bad_miss = {
+        "test_35": {0x10471452, 0x1048F70C},
+        "set_osd_mode": {0x1048F70C, 0x1048F9D8},
+    }
+    pi_f2 = _compare_targets(list(pi_stock_at), pi_stock_at, pi_tu, pi_sd, pi_cd_bad_miss)
+    assert len(pi_f2) == 1 and pi_f2[0][3] == [0x10471496], f"partial-inline BAD miss failed: {pi_f2}"
+
+    # 7. Ghidra mid-function switch-epilogue split (_extend_stock_extent)
+    #    GOOD: ldi:32 #0x10000166, r12; jmp:d @r12 targeting non-prologue addsp -> extends past stub to 0x10000170
+    #    GUARD: same jump targeting real FR30 prologue (st rp,@-r15 / enter / stm1) -> MUST NOT extend
+    rom = bytearray(0x200)
+    # At 0x10000010: ldi:32 0x10000166, r12 (9F 8C 10 00 01 66); jmp:d @r12 (9F 0C)
+    rom[0x10:0x18] = bytes([0x9F, 0x8C, 0x10, 0x00, 0x01, 0x66, 0x9F, 0x0C])
+    rom[0x166:0x168] = bytes([0xA3, 0x04])  # addsp (non-prologue interior epilogue)
+    svas = [0x10000000, 0x10000080, 0x10000164, 0x10000170]
+    ext_good = _extend_stock_extent(bytes(rom), 0x10000000, 0x80, svas, base=0x10000000)
+    assert ext_good == 0x170, f"switch-split GOOD extent expected 0x170, got 0x{ext_good:x}"
+    for prol_name, prol_bytes in [("st_rp", (0x17, 0x81)), ("enter", (0x0F, 0x10)), ("stm1", (0x8F, 0x01))]:
+        rom_g = bytearray(rom)
+        rom_g[0x166:0x168] = bytes(prol_bytes)
+        ext_guard = _extend_stock_extent(bytes(rom_g), 0x10000000, 0x80, svas, base=0x10000000)
+        assert ext_guard == 0x80, f"switch-split GUARD ({prol_name}) swallowed next fn: 0x{ext_guard:x}"
+
+    print("check_call_targets --self-test: PASS (7/7: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard)")
     return 0
 
 
@@ -402,7 +511,11 @@ def main():
         nxt = {x: y for x, y in zip(srt, srt[1:])}
         return {n: min(nxt.get(v, v + 0x800) - v, 0x2000) for n, v in addrs.items()}
 
+    stock_bytes = Path(args.stock).read_bytes()
+    sorted_stock_vas = sorted({v[0] for v in stock_at.values()})
     s_len = extents({n: v[0] for n, v in stock_at.items()})
+    for n in targets:
+        s_len[n] = _extend_stock_extent(stock_bytes, stock_at[n][0], s_len[n], sorted_stock_vas)
 
     # Prefer exact ELF symbol sizes from sibling inplace.elf when present (avoids
     # overrunning past the last function of a .ip_* section into .rodata/vtables).
@@ -427,7 +540,6 @@ def main():
     S = ccd._run_parallel(args.stock, [(n, stock_at[n][0], s_len[n]) for n in targets])
     C = ccd._run_parallel(cand, [(n, cand_at[n], c_len[n]) for n in targets])
 
-    stock_bytes = Path(args.stock).read_bytes()
     cand_bytes = Path(cand).read_bytes()
     known_stock_vas = set(stock_to_name.keys())
     known_cand_vas = set(cand_at.values())
