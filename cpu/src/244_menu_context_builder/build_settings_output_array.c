@@ -9,7 +9,7 @@
  *   (cls_105a6d8c), and fills param_2 with 30 integers. Most values are retrieved via
  *   virtual method slot 2 (cpucom_body_status_get_field) from the temporary object
  *   using specific indices, while others are derived from setting_get and helper functions
- *   lookup_two_byte_table_entry_1045a6c0 and map_code_to_value. It returns the constant
+ *   lookup_two_byte_table_entry_1045a6c0 and ev_map_code_to_value. It returns the constant
  *   0x1e (30), indicating the number of elements written.
  * @end */
 #include "frv_intrinsics.h"
@@ -19,6 +19,7 @@
 #include "camera_settings_mgr.h"
 #include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
+#include "ev_display_mapping.h"
 
 uint32_t build_settings_output_array(int param_1,int *param_2)
 
@@ -75,7 +76,7 @@ uint32_t build_settings_output_array(int param_1,int *param_2)
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x10);
   param_2[0xd] = iVar1;
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x11);
-  iVar1 = map_code_to_value(uVar2,uVar3 & 0xff);
+  iVar1 = ev_map_code_to_value(uVar2,uVar3 & 0xff);
   param_2[0xe] = iVar1;
   param_2[0xf] = 10;
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x12);

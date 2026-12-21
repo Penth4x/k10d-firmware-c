@@ -9,7 +9,7 @@
  *   mode's settings sub-block (param_1 + 0x14), and performs numerous setting_set calls to
  *   store values from param_2. It processes specific fields like metering modes, EV
  *   offsets, and ISO-related values, using helper functions
- *   (compute_complement_of_helper_result, find_exposure_value_index, etc.) to compute
+ *   (ev_compute_complement_of_helper_result, ev_find_exposure_value_index, etc.) to compute
  *   derived settings. It also handles conditional logic for specific metering modes (e.g.,
  *   0xc, 0xd, 0xe) and updates a lookup table-based setting. Finally, it may trigger a
  *   callback (write_per_entry_buffer_blocks) if a specific condition is met.
@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
+#include "ev_display_mapping.h"
 
 int write_exposure_settings_block(int param_1,int *param_2)
 
@@ -56,19 +57,19 @@ int write_exposure_settings_block(int param_1,int *param_2)
   setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar13 + 0x129,param_2[2] & 0xff);
   uVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb2);
   iVar9 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0xb3);
-  uVar7 = compute_complement_of_helper_result(uVar6,(int)(short)param_2[3],(int)(short)param_2[4],uVar8);
+  uVar7 = ev_compute_complement_of_helper_result(uVar6,(int)(short)param_2[3],(int)(short)param_2[4],uVar8);
   iVar3 = *(int *)(param_1 + 0x14);
-  uVar10 = map_event_code_to_value(uVar6,uVar7);
+  uVar10 = ev_map_event_code_to_value(uVar6,uVar7);
   setting_set((CameraSettingsStore *)(uintptr_t)(iVar3),iVar13 + 0x12a,uVar10);
   iVar3 = *(int *)(param_1 + 0x14);
-  uVar7 = map_mode_code_to_index_1045b126(uVar6,uVar7);
+  uVar7 = ev_map_mode_code_to_index_1045b126(uVar6,uVar7);
   setting_set((CameraSettingsStore *)(uintptr_t)(iVar3),iVar13 + 299,uVar7);
   iVar3 = *(int *)(param_1 + 0x14);
-  uVar11 = find_exposure_value_index(uVar6,(short)param_2[5],(int)(short)param_2[6],uVar8);
+  uVar11 = ev_find_exposure_value_index(uVar6,(short)param_2[5],(int)(short)param_2[6],uVar8);
   setting_set((CameraSettingsStore *)(uintptr_t)(iVar3),iVar13 + 0x178,uVar11);
   setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),iVar13 + 0x17a,param_2[7] & 0xff);
   iVar3 = *(int *)(param_1 + 0x14);
-  uVar7 = quantize_exposure_value(uVar6,param_2[8] & 0xffff,param_2[9] & 0xffff,uVar8);
+  uVar7 = ev_quantize_exposure_value(uVar6,param_2[8] & 0xffff,param_2[9] & 0xffff,uVar8);
   setting_set((CameraSettingsStore *)(uintptr_t)(iVar3),iVar13 + 0x17b,uVar7);
   if ((param_2[7] & 0xffU) == 0) {
     uVar11 = 0;
@@ -103,7 +104,7 @@ LAB_104d4914:
   uVar4 = param_2[0xf];
   uVar5 = param_2[0x10];
   if (uVar11 != 0) {
-    iStack_54 = map_keycode_to_index(uVar6,uVar11 & 0xffff);
+    iStack_54 = ev_map_keycode_to_index(uVar6,uVar11 & 0xffff);
     *piVar14 = (int)&auStack_11[0];
     piVar14[1] = (int)&auStack_11[2];
     piVar14[2] = (int)&auStack_11[1];
@@ -114,7 +115,7 @@ LAB_104d4914:
   auStack_11[5] = 0;
   auStack_11[4] = 0;
   if (uVar4 != 0) {
-    iVar3 = map_keycode_to_index(uVar6,uVar4 & 0xffff);
+    iVar3 = ev_map_keycode_to_index(uVar6,uVar4 & 0xffff);
     *piVar14 = (int)&auStack_11[3];
     piVar14[1] = (int)&auStack_11[5];
     piVar14[2] = (int)&auStack_11[4];
@@ -125,7 +126,7 @@ LAB_104d4914:
   auStack_11[8] = 0;
   auStack_11[7] = 0;
   if (uVar5 != 0) {
-    iVar3 = map_keycode_to_index(uVar6,uVar5 & 0xffff);
+    iVar3 = ev_map_keycode_to_index(uVar6,uVar5 & 0xffff);
     *piVar14 = (int)&auStack_11[6];
     piVar14[1] = (int)&auStack_11[8];
     piVar14[2] = (int)&auStack_11[7];

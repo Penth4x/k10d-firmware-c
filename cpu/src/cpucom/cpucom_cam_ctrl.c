@@ -21,6 +21,7 @@
 #include "screen_manager.h"
 #include "cpucom_cam_ctrl.h"
 #include "async_listener_slot.h"
+#include "ev_display_mapping.h"
 
 /* @k10d cls_105b9274_new @ 0x104b785a
  * name: verified (structural evidence: heap_alloc(0x50) when NULL; stores vtable 0x105b9274; returns param_1)
@@ -716,7 +717,7 @@ int cpucom_cam_ctrl_disp2f_01_b(CpucomCamCtrl *self,uint8_t param_2)
  * summary:
  *   The function first checks a condition on the object (param_1) using
  *   set_pointer_and_clear_flag. If true, it acquires a resource (get_or_init_heap_block),
- *   prepares a payload (map_mode_index_to_code_1045b3aa), sets a flag (eventflag_clr_flg),
+ *   prepares a payload (ev_map_mode_index_to_code_1045b3aa), sets a flag (eventflag_clr_flg),
  *   and dispatches the event via send_two_byte_payload. If the dispatch fails, it signals a
  *   timeout object (twai_flg_obj). Finally, it releases the resource
  *   (delete_signal_semaphore).
@@ -736,7 +737,7 @@ int cpucom_cam_ctrl_disp1f_03(CpucomCamCtrl *self,uint8_t param_2,uint8_t param_
   if (bVar2) {
     get_or_init_heap_block();
     uVar1 = get_or_init_heap_block();
-    uVar3 = map_mode_index_to_code_1045b3aa(uVar1,param_2,param_3);
+    uVar3 = ev_map_mode_index_to_code_1045b3aa(uVar1,param_2,param_3);
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,3,uVar3);
     if (iVar4 != 0) {
@@ -1010,7 +1011,7 @@ int cpucom_cam_ctrl_disp1f_2d(CpucomCamCtrl *self,uint8_t param_2)
  *   the input object. If true, it allocates a temporary object (cls_105a6d8c), initializes
  *   it via cpucom_status_get_pkt_b, and retrieves a value via
  *   cpucom_body_status_get_field (virtual slot 2). It then calls
- *   quantize_exposure_value to prepare a payload, sets a flag at offset 0x24, and calls
+ *   ev_quantize_exposure_value to prepare a payload, sets a flag at offset 0x24, and calls
  *   forward_with_mode_three to dispatch the event. If the dispatch fails (non-zero return),
  *   it calls twai_flg_obj to set a timeout flag. Finally, it cleans up the temporary object
  *   and the state at 0x2c.
@@ -1034,7 +1035,7 @@ int cpucom_cam_ctrl_disp2f_07(CpucomCamCtrl *self,uint32_t param_2,uint32_t para
     cpucom_status_get_pkt_b(self->status_ch,acStack_28);
     uVar1 = get_or_init_heap_block();
     uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_28), 3);
-    uStack_9 = quantize_exposure_value(uVar1,param_2,param_3,uVar2 & 0xff);
+    uStack_9 = ev_quantize_exposure_value(uVar1,param_2,param_3,uVar2 & 0xff);
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,7,&uStack_9);
     if (iVar4 != 0) {
@@ -1318,11 +1319,11 @@ int cpucom_cam_ctrl_disp1f_02_payload(CpucomCamCtrl *self,uint param_2,int param
         uVar3 = 0xff;
       }
       else {
-        uVar3 = map_keycode_to_index(uVar1,param_2 & 0xffff);
+        uVar3 = ev_map_keycode_to_index(uVar1,param_2 & 0xffff);
       }
     }
     else {
-      uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
+      uVar3 = ev_read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,2,uVar3);
@@ -1365,12 +1366,12 @@ int cpucom_cam_ctrl_disp1f_10_11(CpucomCamCtrl *self,ushort param_2,ushort param
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
     if (param_4 == 0) {
-      uStack_a = map_keycode_to_index(uVar1,param_2);
-      uStack_9 = map_keycode_to_index(uVar1,param_3);
+      uStack_a = ev_map_keycode_to_index(uVar1,param_2);
+      uStack_9 = ev_map_keycode_to_index(uVar1,param_3);
     }
     else {
-      uStack_a = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
-      uStack_9 = read_byte_from_rodata_table(uVar1,param_3 & 0xff);
+      uStack_a = ev_read_byte_from_rodata_table(uVar1,param_2 & 0xff);
+      uStack_9 = ev_read_byte_from_rodata_table(uVar1,param_3 & 0xff);
     }
     puVar3 = (uint32_t *)&self->evt_flag;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
@@ -1397,8 +1398,8 @@ int cpucom_cam_ctrl_disp1f_10_11(CpucomCamCtrl *self,ushort param_2,ushort param
  * summary:
  *   The function first calls set_pointer_and_clear_flag to acquire a lock or check a
  *   condition on the object at param_1. If successful, it retrieves a value from
- *   get_or_init_heap_block and processes it via map_keycode_to_index or
- *   read_byte_from_rodata_table depending on param_3. It then updates a field at
+ *   get_or_init_heap_block and processes it via ev_map_keycode_to_index or
+ *   ev_read_byte_from_rodata_table depending on param_3. It then updates a field at
  *   param_1+0x24 and calls send_two_byte_payload to perform the actual write operation
  *   using data from param_1+0x18. Finally, it releases the lock via delete_signal_semaphore
  *   and returns the result of the write operation.
@@ -1418,10 +1419,10 @@ int cpucom_cam_ctrl_disp1f_10(CpucomCamCtrl *self,ushort param_2,int param_3)
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
     if (param_3 == 0) {
-      uVar3 = map_keycode_to_index(uVar1,param_2);
+      uVar3 = ev_map_keycode_to_index(uVar1,param_2);
     }
     else {
-      uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
+      uVar3 = ev_read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x10,uVar3);
@@ -1442,8 +1443,8 @@ int cpucom_cam_ctrl_disp1f_10(CpucomCamCtrl *self,ushort param_2,int param_3)
  * summary:
  *   The function first calls set_pointer_and_clear_flag to acquire a resource or lock
  *   associated with param_1. If successful, it retrieves a context from
- *   get_or_init_heap_block and prepares a command byte using either map_keycode_to_index or
- *   read_byte_from_rodata_table based on param_3. It then calls send_two_byte_payload to
+ *   get_or_init_heap_block and prepares a command byte using either ev_map_keycode_to_index or
+ *   ev_read_byte_from_rodata_table based on param_3. It then calls send_two_byte_payload to
  *   transmit the command and waits for a response using twai_flg_obj with a timeout defined
  *   by _DAT_105a2af0. Finally, it releases the lock via delete_signal_semaphore and returns
  *   the result of the transmission.
@@ -1463,10 +1464,10 @@ int cpucom_cam_ctrl_disp1f_11(CpucomCamCtrl *self,ushort param_2,int param_3)
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
     if (param_3 == 0) {
-      uVar3 = map_keycode_to_index(uVar1,param_2);
+      uVar3 = ev_map_keycode_to_index(uVar1,param_2);
     }
     else {
-      uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
+      uVar3 = ev_read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x11,uVar3);
@@ -1487,7 +1488,7 @@ int cpucom_cam_ctrl_disp1f_11(CpucomCamCtrl *self,ushort param_2,int param_3)
  *   The function calls set_pointer_and_clear_flag to acquire a resource (likely a mutex)
  *   associated with param_1. If successful and param_2 is non-zero, it retrieves a value
  *   from get_or_init_heap_block, masks param_2 (16-bit or 8-bit based on param_3), and
- *   passes it to either map_keycode_to_index or read_byte_from_rodata_table. It then
+ *   passes it to either ev_map_keycode_to_index or ev_read_byte_from_rodata_table. It then
  *   updates a field at param_1+0x24 and calls send_two_byte_payload with the result.
  *   Finally, it releases the resource via delete_signal_semaphore. The specific camera
  *   subsystem is not identifiable from the provided callees.
@@ -1508,10 +1509,10 @@ int cpucom_cam_ctrl_disp1f_38_param(CpucomCamCtrl *self,uint param_2,int param_3
     if (param_2 != 0) {
       uVar1 = get_or_init_heap_block();
       if (param_3 == 0) {
-        uVar3 = map_keycode_to_index(uVar1,param_2 & 0xffff);
+        uVar3 = ev_map_keycode_to_index(uVar1,param_2 & 0xffff);
       }
       else {
-        uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
+        uVar3 = ev_read_byte_from_rodata_table(uVar1,param_2 & 0xff);
       }
       rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
       iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x38,uVar3);
@@ -1534,7 +1535,7 @@ int cpucom_cam_ctrl_disp1f_38_param(CpucomCamCtrl *self,uint param_2,int param_3
  *   The function first calls set_pointer_and_clear_flag to check a state. If true, it
  *   instantiates two objects (cls_105a6d8c and cls_105a6abc), retrieves values from them
  *   via virtual calls, and passes them along with param_2 and param_3 to
- *   lookup_or_compute_index. The result is stored in a local variable. If the subsequent
+ *   ev_lookup_or_compute_index. The result is stored in a local variable. If the subsequent
  *   call to forward_with_mode_three returns non-zero, it calls twai_flg_obj. Finally, it
  *   cleans up the temporary objects and calls delete_signal_semaphore.
  * @end */
@@ -1565,7 +1566,7 @@ int cpucom_cam_ctrl_disp2f_02_ae(CpucomCamCtrl *self,uint param_2,uint param_3)
     uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_3c), 3);
     iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_20),5);
     puVar5[3] = (char)iVar4;
-    uVar2 = lookup_or_compute_index(uVar1,param_2,param_3,uVar2 & 0xff,puVar5[3]);
+    uVar2 = ev_lookup_or_compute_index(uVar1,param_2,param_3,uVar2 & 0xff,puVar5[3]);
     uStack_9 = (char)uVar2;
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,2,&uStack_9);
@@ -1588,7 +1589,7 @@ int cpucom_cam_ctrl_disp2f_02_ae(CpucomCamCtrl *self,uint param_2,uint param_3)
  * summary:
  *   The function first checks a condition using set_pointer_and_clear_flag. If true, it
  *   instantiates two objects (cls_105a6abc and cls_105a6d8c), calls virtual methods on
- *   them, and passes the results to lookup_aperture_value_index. It then calls
+ *   them, and passes the results to ev_lookup_aperture_value_index. It then calls
  *   forward_with_mode_three with the computed result; if that returns non-zero, it calls
  *   twai_flg_obj. Finally, it cleans up the temporary objects and calls
  *   delete_signal_semaphore.
@@ -1621,7 +1622,7 @@ int cpucom_cam_ctrl_disp2f_03_ae(CpucomCamCtrl *self,int param_2,uint param_3,in
     uVar2 = get_or_init_heap_block();
     puVar5[3] = param_2 != 0;
     puVar5[7] = (char)iVar4;
-    uVar1 = lookup_aperture_value_index(uVar2,param_3,param_4,uVar1 & 0xff,puVar5[3],puVar5[7]);
+    uVar1 = ev_lookup_aperture_value_index(uVar2,param_3,param_4,uVar1 & 0xff,puVar5[3],puVar5[7]);
     auStack_3a[0] = (char)uVar1;
     auStack_3a[1] = param_2 != 0;
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
@@ -1647,7 +1648,7 @@ int cpucom_cam_ctrl_disp2f_03_ae(CpucomCamCtrl *self,int param_2,uint param_3,in
  *   fields at offsets 0x2c and 4 of param_1. If true, it instantiates a temporary object
  *   (cls_105a6d8c), initializes it with data from offset 0x1c, and calls virtual slot 2
  *   (cpucom_body_status_get_field) with argument 3. It then calls
- *   find_exposure_value_index to process param_2 and param_3, storing the result in a local
+ *   ev_find_exposure_value_index to process param_2 and param_3, storing the result in a local
  *   byte. Finally, it calls forward_with_mode_three to send this byte along with data from
  *   offset 0x18 and 4, and cleans up the temporary object. The specific camera subsystem is
  *   not identifiable from the provided callees.
@@ -1671,7 +1672,7 @@ int cpucom_cam_ctrl_disp2f_04_body(CpucomCamCtrl *self,short param_2,short param
     cpucom_status_get_pkt_b(self->status_ch,acStack_28);
     uVar1 = get_or_init_heap_block();
     uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_28), 3);
-    uVar2 = find_exposure_value_index(uVar1,param_2,(int)param_3,uVar2 & 0xff);
+    uVar2 = ev_find_exposure_value_index(uVar1,param_2,(int)param_3,uVar2 & 0xff);
     uStack_9 = (char)uVar2;
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,4,&uStack_9);
@@ -1726,7 +1727,7 @@ int cpucom_cam_ctrl_disp1f_27(CpucomCamCtrl *self,uint8_t param_2)
  * summary:
  *   The function calls set_pointer_and_clear_flag to acquire a lock (likely a mutex or
  *   semaphore) on a field at offset 0x2c. If successful, it calls eventflag_clr_flg, then
- *   get_or_init_heap_block and map_index_to_code_value to prepare data, and finally calls
+ *   get_or_init_heap_block and ev_map_index_to_code_value to prepare data, and finally calls
  *   send_two_byte_payload to perform the main operation. It releases the lock via
  *   delete_signal_semaphore and returns the result of the main operation.
  * @end */
@@ -1745,7 +1746,7 @@ int cpucom_cam_ctrl_disp1f_04(CpucomCamCtrl *self,uint8_t param_2)
   if (bVar2) {
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1);
     uVar1 = get_or_init_heap_block();
-    uVar3 = map_index_to_code_value(uVar1,param_2);
+    uVar3 = ev_map_index_to_code_value(uVar1,param_2);
     iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,4,uVar3);
     if (iVar4 != 0) {
       rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
@@ -1786,7 +1787,7 @@ uint32_t cpucom_cam_ctrl_query_ae_info(CpucomCamCtrl *self)
     cpucom_status_get_pkt_c(self->status_ch,acStack_1c);
     uVar3 = get_or_init_heap_block();
     uVar1 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_1c),0x17);
-    uVar3 = FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));
+    uVar3 = ev_FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));
     async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_1c),2);
   }
@@ -2143,8 +2144,8 @@ void cpucom_cam_ctrl_build_snapshot(CpucomCamCtrl *self,void *param_2)
  *   into the byte buffer param_4 at fixed offsets. It branches on param_3 (mode index) to
  *   choose between a base block and a per-mode sub-block (offset (param_3-1)*0x80), and on
  *   settings 0xb2/0xb3 to select which exposure-mode fields (Tv/Av/Sv) to include. It calls
- *   helper functions (read_byte_from_rodata_table, map_mode_index_to_code_1045b3aa,
- *   map_index_to_code_value, read_byte_from_table_1045b3a0, clamp_byte_plus_one,
+ *   helper functions (ev_read_byte_from_rodata_table, ev_map_mode_index_to_code_1045b3aa,
+ *   ev_map_index_to_code_value, ev_read_byte_from_table_1045b3a0, clamp_byte_plus_one,
  *   decode_mode_index_to_flags, map_mode_flags_to_code, check_mode_setting_conflict) to
  *   derive or transform specific fields. Finally, it sets a flag at param_1+0x4c+param_3*2
  *   and copies the first derived field to param_1+0x4c+param_3*2+1.
@@ -2177,35 +2178,35 @@ void cpucom_cam_ctrl_pack_mode_snapshot(CpucomCamCtrl *self,void *param_2,int pa
     param_4[0xf] = (char)iVar3;
     if (iVar4 == 0) {
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),4);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       param_4[2] = uVar8;
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),5);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       iVar10 = 6;
     }
     else if (iVar3 == 0) {
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),10);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       param_4[2] = uVar8;
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0xb);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       iVar10 = 0xc;
     }
     else {
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),7);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       param_4[2] = uVar8;
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),8);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       iVar10 = 9;
     }
     param_4[0x10] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10);
-    uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+    uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
     param_4[0x11] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),1);
     uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0xc1);
-    uVar8 = map_mode_index_to_code_1045b3aa(uVar2,uVar5,uVar6);
+    uVar8 = ev_map_mode_index_to_code_1045b3aa(uVar2,uVar5,uVar6);
     param_4[3] = uVar8;
     if (iVar3 == 0) {
       iVar3 = 2;
@@ -2214,14 +2215,14 @@ void cpucom_cam_ctrl_pack_mode_snapshot(CpucomCamCtrl *self,void *param_2,int pa
       iVar3 = 3;
     }
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar3);
-    uVar8 = map_index_to_code_value(uVar2,uVar5);
+    uVar8 = ev_map_index_to_code_value(uVar2,uVar5);
     param_4[4] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0xd);
     param_4[5] = (char)uVar5;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x50);
     param_4[6] = (char)uVar5;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),99);
-    uVar8 = read_byte_from_table_1045b3a0(uVar2,uVar5);
+    uVar8 = ev_read_byte_from_table_1045b3a0(uVar2,uVar5);
     param_4[7] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x62);
     param_4[8] = (char)uVar5;
@@ -2343,35 +2344,35 @@ void cpucom_cam_ctrl_pack_mode_snapshot(CpucomCamCtrl *self,void *param_2,int pa
     param_4[0xf] = (char)iVar3;
     if (iVar4 == 0) {
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 300);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       param_4[2] = uVar8;
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x12d);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       iVar9 = 0x12e;
     }
     else if (iVar3 == 0) {
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x132);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       param_4[2] = uVar8;
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x133);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       iVar9 = 0x134;
     }
     else {
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x12f);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       param_4[2] = uVar8;
       uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x130);
-      uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+      uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
       iVar9 = 0x131;
     }
     param_4[0x10] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar9 + iVar10);
-    uVar8 = read_byte_from_rodata_table(uVar2,uVar5);
+    uVar8 = ev_read_byte_from_rodata_table(uVar2,uVar5);
     param_4[0x11] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x129);
     uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0xc1);
-    uVar8 = map_mode_index_to_code_1045b3aa(uVar2,uVar5,uVar6);
+    uVar8 = ev_map_mode_index_to_code_1045b3aa(uVar2,uVar5,uVar6);
     param_4[3] = uVar8;
     if (iVar3 == 0) {
       iVar3 = iVar10 + 0x12a;
@@ -2380,14 +2381,14 @@ void cpucom_cam_ctrl_pack_mode_snapshot(CpucomCamCtrl *self,void *param_2,int pa
       iVar3 = iVar10 + 299;
     }
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar3);
-    uVar8 = map_index_to_code_value(uVar2,uVar5);
+    uVar8 = ev_map_index_to_code_value(uVar2,uVar5);
     param_4[4] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x135);
     param_4[5] = (char)uVar5;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x160);
     param_4[6] = (char)uVar5;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),99);
-    uVar8 = read_byte_from_table_1045b3a0(uVar2,uVar5);
+    uVar8 = ev_read_byte_from_table_1045b3a0(uVar2,uVar5);
     param_4[7] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x62);
     param_4[8] = (char)uVar5;

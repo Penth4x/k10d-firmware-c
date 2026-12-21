@@ -7,7 +7,7 @@
  * summary:
  *   Instantiates a temporary cls_105a6d8c object, initializes it via
  *   cpucom_status_get_pkt_b, and queries two virtual slots (0x2b and 3) to derive an index.
- *   It calls quantize_exposure_value to compute a value, then uses setting_set to write
+ *   It calls ev_quantize_exposure_value to compute a value, then uses setting_set to write
  *   param_2, the computed value, and param_5 to the settings block at an offset determined
  *   by the index (either fixed 0x6a-0x6c or calculated as (index-1)*0x80 + 0x17a-0x17c).
  * @end */
@@ -17,6 +17,7 @@
 #include "camera_settings_store.h"
 #include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
+#include "ev_display_mapping.h"
 
 uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_3,uint32_t param_4,uint param_5)
 
@@ -31,7 +32,7 @@ uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   uVar2 = get_or_init_heap_block();
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
-  uVar2 = quantize_exposure_value(uVar2,param_3,param_4,uVar3 & 0xff);
+  uVar2 = ev_quantize_exposure_value(uVar2,param_3,param_4,uVar3 & 0xff);
   if (iVar1 < 1) {
     setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x6a,param_2 & 0xff);
     setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x14)),0x6b,uVar2);

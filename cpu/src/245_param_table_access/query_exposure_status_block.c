@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
+#include "ev_display_mapping.h"
 
 /* WARNING: Instruction at (ram,0x104d4d48) overlaps instruction at (ram,0x104d4d46)
     */
@@ -58,7 +59,7 @@ uint32_t query_exposure_status_block(int param_1,int param_2,uint32_t *param_3,i
     uVar4 = 299;
   }
   uVar4 = FUN_1051db2e((int)(uVar9), (int)(uVar4), (int)(param_2));
-  uVar4 = map_index_to_code_value(uVar2,uVar4);
+  uVar4 = ev_map_index_to_code_value(uVar2,uVar4);
   iVar6 = lookup_exposure_compensation_table(uVar2,iVar3,uVar4);
   param_4[2] = iVar6;
   param_4[3] = 0x100;
@@ -69,7 +70,7 @@ uint32_t query_exposure_status_block(int param_1,int param_2,uint32_t *param_3,i
   iVar6 = FUN_1051db2e((int)(uVar9), (int)(0x17a), (int)(param_2));
   param_4[6] = iVar6;
   uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x17b), (int)(param_2));
-  iVar6 = map_index_to_offset_1045a954(uVar2,1,uVar4);
+  iVar6 = ev_map_index_to_offset_1045a954(uVar2,1,uVar4);
   param_4[7] = iVar6;
   param_4[8] = 10;
   iVar6 = FUN_1051db2e((int)(uVar9), (int)(0x17c), (int)(param_2));
@@ -108,7 +109,7 @@ uint32_t query_exposure_status_block(int param_1,int param_2,uint32_t *param_3,i
       uVar4 = 0x12f;
     }
     uVar4 = FUN_1051db2e((int)(uVar9), (int)(uVar4), (int)(param_2));
-    iVar7 = read_byte_from_rodata_table(uVar2,uVar4);
+    iVar7 = ev_read_byte_from_rodata_table(uVar2,uVar4);
     iVar5 = iVar6;
     if (iVar7 == 0xff) {
       iVar5 = 0;
@@ -120,21 +121,21 @@ code_r0x104d4f32:
   param_4[0xd] = iVar5;
   if (iVar6 == 0) {
     uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x12d), (int)(param_2));
-    uStack_28 = read_byte_from_rodata_table(uVar2,uVar4);
+    uStack_28 = ev_read_byte_from_rodata_table(uVar2,uVar4);
     uVar4 = 0x12e;
   }
   else if (iVar3 == 0) {
     uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x133), (int)(param_2));
-    uStack_28 = read_byte_from_rodata_table(uVar2,uVar4);
+    uStack_28 = ev_read_byte_from_rodata_table(uVar2,uVar4);
     uVar4 = 0x134;
   }
   else {
     uVar4 = FUN_1051db2e((int)(uVar9), (int)(0x130), (int)(param_2));
-    uStack_28 = read_byte_from_rodata_table(uVar2,uVar4);
+    uStack_28 = ev_read_byte_from_rodata_table(uVar2,uVar4);
     uVar4 = 0x131;
   }
   uVar4 = FUN_1051db2e((int)(uVar9), (int)(uVar4), (int)(param_2));
-  uVar4 = read_byte_from_rodata_table(uVar2,uVar4);
+  uVar4 = ev_read_byte_from_rodata_table(uVar2,uVar4);
   iVar5 = lookup_two_byte_table_entry_1045a690(uVar2,uStack_28,iVar6,iVar3);
   param_4[0xe] = iVar5;
   iVar3 = lookup_two_byte_table_entry_1045a690(uVar2,uVar4,iVar6,iVar3);

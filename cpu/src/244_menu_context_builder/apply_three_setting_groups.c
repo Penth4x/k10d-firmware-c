@@ -17,6 +17,7 @@
 #include "camera_settings_store.h"
 #include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
+#include "ev_display_mapping.h"
 
 uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint param_4)
 
@@ -48,7 +49,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   auStack_11[2] = 0;
   auStack_11[1] = 0;
   if (0 < (int)param_2) {
-    iStack_50 = map_keycode_to_index(uVar5,param_2 & 0xffff);
+    iStack_50 = ev_map_keycode_to_index(uVar5,param_2 & 0xffff);
     *piVar7 = (int)&auStack_11[0];
     piVar7[1] = (int)&auStack_11[2];
     piVar7[2] = (int)&auStack_11[1];
@@ -59,7 +60,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   auStack_11[5] = 0;
   auStack_11[4] = 0;
   if (0 < (int)param_3) {
-    iVar6 = map_keycode_to_index(uVar5,param_3 & 0xffff);
+    iVar6 = ev_map_keycode_to_index(uVar5,param_3 & 0xffff);
     *piVar7 = (int)&auStack_11[3];
     piVar7[1] = (int)&auStack_11[5];
     piVar7[2] = (int)&auStack_11[4];
@@ -70,7 +71,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   auStack_11[8] = 0;
   auStack_11[7] = 0;
   if (0 < (int)param_4) {
-    iVar6 = map_keycode_to_index(uVar5,param_4 & 0xffff);
+    iVar6 = ev_map_keycode_to_index(uVar5,param_4 & 0xffff);
     *piVar7 = (int)&auStack_11[6];
     piVar7[1] = (int)&auStack_11[8];
     piVar7[2] = (int)&auStack_11[7];

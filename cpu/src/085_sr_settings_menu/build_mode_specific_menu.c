@@ -22,6 +22,7 @@
 #include "camera_settings_store.h"
 #include "gui_numeric.h"
 #include "ui_screen_base.h"
+#include "ev_display_mapping.h"
 
 /* WARNING: Instruction at (ram,0x103ee91e) overlaps instruction at (ram,0x103ee91c)
     */
@@ -350,13 +351,13 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     iVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xb2);
     if (iVar3 == 1) {
       uVar9 = get_setting_by_index((int)param_1,0x4f);
-      uVar9 = FUN_1045b18e((uint32_t)(uVar4), (uint32_t)(uVar9));
+      uVar9 = ev_FUN_1045b18e((uint32_t)(uVar4), (uint32_t)(uVar9));
     }
     else {
       uVar9 = get_setting_by_index((int)param_1,0x4f);
-      uVar9 = FUN_1045b164((uint32_t)(uVar4), (uint32_t)(uVar9));
+      uVar9 = ev_FUN_1045b164((uint32_t)(uVar4), (uint32_t)(uVar9));
     }
-    iVar3 = map_index_to_offset_1045a954(uVar4,uVar5,uVar9);
+    iVar3 = ev_map_index_to_offset_1045a954(uVar4,uVar5,uVar9);
     uVar11 = (ushort)(iVar3 / 10);
     frame_.auStack_c[0] = uVar11;
     uVar4 = menu_item_register((int)param_1->field_0x0,0x1910048);

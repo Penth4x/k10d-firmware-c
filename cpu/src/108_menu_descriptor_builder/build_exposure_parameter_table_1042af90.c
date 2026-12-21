@@ -22,6 +22,7 @@
 #include "cpucom_body_status.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
+#include "ev_display_mapping.h"
 
 uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
 
@@ -109,7 +110,7 @@ uint32_t build_exposure_parameter_table_1042af90(int param_1,uint *param_2)
   param_2[4] = uVar11;
   param_2[5] = 10;
   uVar11 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_ac),4);
-  uVar11 = map_code_to_value(uVar8,uVar11 & 0xff);
+  uVar11 = ev_map_code_to_value(uVar8,uVar11 & 0xff);
   param_2[6] = uVar11;
   param_2[7] = 10;
   auStack_10[0] = 0;
