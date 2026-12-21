@@ -12,7 +12,7 @@
  * summary:
  *   VERIFIED: heap_alloc(0x48) when NULL; stores vtable 0x105b719c; returns param_1
  * @end */
-cls_105b719c * usb_ep_status_reg_new(cls_105b719c *param_1,int param_2)
+UsbEpStatusReg * usb_ep_status_reg_new(UsbEpStatusReg *self,int param_2)
 
 {
   uint uVar1;
@@ -25,9 +25,9 @@ cls_105b719c * usb_ep_status_reg_new(cls_105b719c *param_1,int param_2)
   
   puVar5 = auStack_14;
   puVar6 = (uint *)auStack_14;
-  if ((param_1 != (cls_105b719c *)0x0) ||
-     (param_1 = (cls_105b719c *)heap_alloc((void *)0x48), puVar6 = (uint *)puVar5,
-     param_1 != (cls_105b719c *)0x0)) {
+  if ((self != (UsbEpStatusReg *)0x0) ||
+     (self = (UsbEpStatusReg *)heap_alloc((void *)0x48), puVar6 = (uint *)puVar5,
+     self != (UsbEpStatusReg *)0x0)) {
     iVar3 = param_2 * 4;
     pvVar2 = *(void **)(DAT_800490cc/*SDRAM*/ + iVar3);
     iVar4 = *(int *)(iVar3 + -0x7ffef9dc);
@@ -36,27 +36,27 @@ cls_105b719c * usb_ep_status_reg_new(cls_105b719c *param_1,int param_2)
             *(uint *)(iVar4 + 0x20) | *(uint *)(iVar4 + 0x24) | *(uint *)(iVar4 + 0x28) |
             *(uint *)(iVar4 + 0x2c);
     *puVar6 = uVar1;
-    cls_105b7448_new((cls_105b7448 *)param_1,pvVar2,0,uVar1,*puVar6);
-    param_1->field_0x10 = 0x105b719c/*ROM*/;
-    param_1->field_0x14 = **(uint32_t **)(iVar3 + -0x7ffef9dc);
-    param_1->field_0x18 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 4);
-    param_1->field_0x1c = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 8);
-    param_1->field_0x20 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0xc);
-    param_1->field_0x24 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x10);
-    param_1->field_0x28 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x14);
-    param_1->field_0x2c = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x18);
-    param_1->field_0x30 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x1c);
-    param_1->field_0x34 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x20);
-    param_1->field_0x38 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x24);
-    param_1->field_0x3c = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x28);
-    param_1->field_0x40 = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x2c);
+    cls_105b7448_new(&self->base,pvVar2,0,uVar1,*puVar6);
+    self->base.field_0x10 = 0x105b719c/*ROM*/;
+    self->status_masks[0] = **(uint32_t **)(iVar3 + -0x7ffef9dc);
+    self->status_masks[1] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 4);
+    self->status_masks[2] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 8);
+    self->status_masks[3] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0xc);
+    self->status_masks[4] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x10);
+    self->status_masks[5] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x14);
+    self->status_masks[6] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x18);
+    self->status_masks[7] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x1c);
+    self->status_masks[8] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x20);
+    self->status_masks[9] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x24);
+    self->status_masks[10] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x28);
+    self->status_masks[11] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 0x2c);
     iVar3 = *(int *)(iVar3 + -0x7ffef9dc);
-    param_1->field_0x44 =
+    self->combined_mask =
          *(uint *)(iVar3 + 0xc) | *(uint *)(iVar3 + 0x10) | *(uint *)(iVar3 + 0x14) |
          *(uint *)(iVar3 + 0x18) | *(uint *)(iVar3 + 0x1c) | *(uint *)(iVar3 + 0x20) |
          *(uint *)(iVar3 + 0x24) | *(uint *)(iVar3 + 0x28);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b719c_delete @ 0x104aad94
@@ -68,14 +68,14 @@ cls_105b719c * usb_ep_status_reg_new(cls_105b719c *param_1,int param_2)
  * summary:
  *   VERIFIED: stores vtable 0x105b719c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_ep_status_reg_delete(cls_105b719c *param_1,uint param_2)
+void usb_ep_status_reg_delete(UsbEpStatusReg *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b719c *)0x0) {
-    param_1->field_0x10 = 0x105b719c/*ROM*/;
-    cls_105b7448_delete((cls_105b7448 *)param_1,0);
+  if (self != (UsbEpStatusReg *)0x0) {
+    self->base.field_0x10 = 0x105b719c/*ROM*/;
+    cls_105b7448_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

@@ -37,7 +37,7 @@ void update_object_state_and_dispatch_104ac69a(int param_1,int param_2)
       advance_buffer_read_pointer_104ad348((int *)(*(uint32_t *)(param_1 + 0x24)),(uint)(uStack_c));
       merge_masked_word_fields(*(uint32_t **)(param_1 + 0x1c),0,(*(uint32_t **)(param_1 + 0x1c))[0xb]);
       merge_masked_word_fields(*(uint32_t **)(param_1 + 0x18),0,(*(uint32_t **)(param_1 + 0x18))[0x11]);
-      usb_dma_channel_start_rx((uint32_t *)(*(uint32_t **)(param_1 + 0x20)), (uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint32_t)(**(uint32_t **)(param_1 + 0x24)), (uint)(uStack_c));
+      usb_dma_channel_start_rx((UsbDmaChannel *)(uintptr_t)((uint32_t *)(*(uint32_t **)(param_1 + 0x20))), (uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint32_t)(**(uint32_t **)(param_1 + 0x24)), (uint)(uStack_c));
       return;
     }
     merge_masked_word_fields(*(uint32_t **)(param_1 + 0x1c),0,(*(uint32_t **)(param_1 + 0x1c))[8]);

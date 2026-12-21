@@ -12,7 +12,7 @@
  * summary:
  *   VERIFIED: heap_alloc(0x5c) when NULL; stores vtable 0x105b703c; returns param_1
  * @end */
-cls_105b703c * usb_ep_ctrl_reg_new(cls_105b703c *param_1,int param_2)
+UsbEpCtrlReg * usb_ep_ctrl_reg_new(UsbEpCtrlReg *self,int param_2)
 
 {
   uint uVar1;
@@ -35,9 +35,9 @@ cls_105b703c * usb_ep_ctrl_reg_new(cls_105b703c *param_1,int param_2)
   
   puVar15 = auStack_38;
   puVar16 = (uint *)auStack_38;
-  if ((param_1 != (cls_105b703c *)0x0) ||
-     (param_1 = (cls_105b703c *)heap_alloc((void *)0x5c), puVar16 = (uint *)puVar15,
-     param_1 != (cls_105b703c *)0x0)) {
+  if ((self != (UsbEpCtrlReg *)0x0) ||
+     (self = (UsbEpCtrlReg *)heap_alloc((void *)0x5c), puVar16 = (uint *)puVar15,
+     self != (UsbEpCtrlReg *)0x0)) {
     iVar12 = param_2 * 4;
     pvVar5 = *(void **)(DAT_800490a4/*SDRAM*/ + iVar12);
     iVar14 = *(int *)(iVar12 + -0x7ffef9f0);
@@ -54,35 +54,35 @@ cls_105b703c * usb_ep_ctrl_reg_new(cls_105b703c *param_1,int param_2)
     uVar1 = *(uint *)(iVar14 + 0x44);
     *puVar16 = *(uint *)(iVar14 + 0x10) | *(uint *)(iVar14 + 0xc) | uVar6 | uVar7 | uVar8 | uVar9 |
                uVar10 | uVar13 | uVar11 | uVar4 | uVar3 | uVar2 | uVar1;
-    cls_105b7448_new((cls_105b7448 *)param_1,pvVar5,
+    cls_105b7448_new(&self->base,pvVar5,
                      uVar6 | uVar7 | uVar8 | uVar9 | uVar10 | uVar13 | uVar11 | uVar4 | uVar3 |
                      uVar2 | uVar1,0,*puVar16);
-    param_1->field_0x10 = 0x105b703c/*ROM*/;
-    param_1->field_0x14 = **(uint32_t **)(iVar12 + -0x7ffef9f0);
-    param_1->field_0x18 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 4);
-    param_1->field_0x1c = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 8);
-    param_1->field_0x20 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0xc);
-    param_1->field_0x24 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x10);
-    param_1->field_0x28 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x14);
-    param_1->field_0x2c = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x18);
-    param_1->field_0x30 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x1c);
-    param_1->field_0x34 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x20);
-    param_1->field_0x38 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x24);
-    param_1->field_0x3c = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x28);
-    param_1->field_0x40 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x2c);
-    param_1->field_0x44 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x30);
-    param_1->field_0x48 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x34);
-    param_1->field_0x4c = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x38);
-    param_1->field_0x50 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x40);
-    param_1->field_0x54 = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x3c);
+    self->base.field_0x10 = 0x105b703c/*ROM*/;
+    self->bitmasks[0] = **(uint32_t **)(iVar12 + -0x7ffef9f0);
+    self->bitmasks[1] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 4);
+    self->bitmasks[2] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 8);
+    self->bitmasks[3] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0xc);
+    self->bitmasks[4] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x10);
+    self->bitmasks[5] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x14);
+    self->bitmasks[6] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x18);
+    self->bitmasks[7] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x1c);
+    self->bitmasks[8] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x20);
+    self->bitmasks[9] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x24);
+    self->bitmasks[10] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x28);
+    self->bitmasks[11] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x2c);
+    self->bitmasks[12] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x30);
+    self->bitmasks[13] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x34);
+    self->bitmasks[14] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x38);
+    self->bitmasks[15] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x40);
+    self->bitmasks[16] = *(uint32_t *)(*(int *)(iVar12 + -0x7ffef9f0) + 0x3c);
     iVar12 = *(int *)(iVar12 + -0x7ffef9f0);
-    param_1->field_0x58 =
+    self->combined_mask =
          *(uint *)(iVar12 + 0x1c) | *(uint *)(iVar12 + 0x20) | *(uint *)(iVar12 + 0x24) |
          *(uint *)(iVar12 + 0x28) | *(uint *)(iVar12 + 0x2c) | *(uint *)(iVar12 + 0x30) |
          *(uint *)(iVar12 + 0x34) | *(uint *)(iVar12 + 0x38) | *(uint *)(iVar12 + 0x40) |
          *(uint *)(iVar12 + 0x3c);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b703c_delete @ 0x104aaac4
@@ -94,14 +94,14 @@ cls_105b703c * usb_ep_ctrl_reg_new(cls_105b703c *param_1,int param_2)
  * summary:
  *   VERIFIED: stores vtable 0x105b703c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_ep_ctrl_reg_delete(cls_105b703c *param_1,uint param_2)
+void usb_ep_ctrl_reg_delete(UsbEpCtrlReg *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b703c *)0x0) {
-    param_1->field_0x10 = 0x105b703c/*ROM*/;
-    cls_105b7448_delete((cls_105b7448 *)param_1,0);
+  if (self != (UsbEpCtrlReg *)0x0) {
+    self->base.field_0x10 = 0x105b703c/*ROM*/;
+    cls_105b7448_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -119,10 +119,10 @@ void usb_ep_ctrl_reg_delete(cls_105b703c *param_1,uint param_2)
  *   role of merge_masked_word_fields is unknown, so the camera subsystem cannot be
  *   inferred.
  * @end */
-void usb_ep_ctrl_reg_apply_default(uint32_t *param_1)
+void usb_ep_ctrl_reg_apply_default(UsbEpCtrlReg *self)
 
 {
-  merge_masked_word_fields(param_1,param_1[5],param_1[5]);
+  merge_masked_word_fields((uint32_t *)self,self->bitmasks[0],self->bitmasks[0]);
   return;
 }
 

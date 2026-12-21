@@ -23,9 +23,9 @@ uint32_t reset_and_unlink_list_nodes(cls_105b7288 *param_1)
 {
   param_1->field_0x24 = 0;
   if ((uint32_t *)param_1->field_0x20 != (uint32_t *)0x0) {
-    usb_dma_channel_reset_all((uint32_t *)param_1->field_0x20);
+    usb_dma_channel_reset_all((UsbDmaChannel *)(uintptr_t)((uint32_t *)param_1->field_0x20));
   }
-  usb_ep_ctrl_reg_apply_default((uint32_t *)(param_1->field_0x18));
+  usb_ep_ctrl_reg_apply_default((UsbEpCtrlReg *)(uintptr_t)((uint32_t *)(param_1->field_0x18)));
   **(uint32_t **)param_1->field_0x18 = ((uint32_t *)param_1->field_0x18)[1];
   **(uint32_t **)param_1->field_0x1c = ((uint32_t *)param_1->field_0x1c)[1];
   param_1->field_0x34 = 0;

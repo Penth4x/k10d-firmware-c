@@ -47,7 +47,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   do {
     iVar6 = *(int *)(param_1 + 4);
     iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_cmd_reg_new((cls_105b709c *)0x0,uVar4));
+    uVar2 = (uint32_t)(usb_ep_cmd_reg_new((UsbEpCmdReg *)(uintptr_t)((cls_105b709c *)0x0),uVar4));
     uVar4 = uVar4 + 1 & 0xff;
     *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 2);
@@ -57,7 +57,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   do {
     iVar6 = *(int *)(param_1 + 8);
     iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_cmd_reg_new((cls_105b709c *)0x0,uVar4 + 2 & 0xff));
+    uVar2 = (uint32_t)(usb_ep_cmd_reg_new((UsbEpCmdReg *)(uintptr_t)((cls_105b709c *)0x0),uVar4 + 2 & 0xff));
     uVar4 = uVar4 + 1 & 0xff;
     *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 3);
@@ -67,7 +67,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   do {
     iVar6 = *(int *)(param_1 + 0xc);
     iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_ctrl_reg_new((cls_105b703c *)0x0,uVar4));
+    uVar2 = (uint32_t)(usb_ep_ctrl_reg_new((UsbEpCtrlReg *)(uintptr_t)((cls_105b703c *)0x0),uVar4));
     uVar4 = uVar4 + 1 & 0xff;
     *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 2);
@@ -77,7 +77,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   do {
     iVar6 = *(int *)(param_1 + 0x10);
     iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_ctrl_reg_new((cls_105b703c *)0x0,uVar4 + 2 & 0xff));
+    uVar2 = (uint32_t)(usb_ep_ctrl_reg_new((UsbEpCtrlReg *)(uintptr_t)((cls_105b703c *)0x0),uVar4 + 2 & 0xff));
     uVar4 = uVar4 + 1 & 0xff;
     *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 3);
@@ -87,7 +87,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   do {
     iVar6 = *(int *)(param_1 + 0x14);
     iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_status_reg_new((cls_105b719c *)0x0,uVar4));
+    uVar2 = (uint32_t)(usb_ep_status_reg_new((UsbEpStatusReg *)(uintptr_t)((cls_105b719c *)0x0),uVar4));
     uVar4 = uVar4 + 1 & 0xff;
     *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 2);
@@ -97,11 +97,11 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   do {
     iVar6 = *(int *)(param_1 + 0x18);
     iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_status_reg_new((cls_105b719c *)0x0,uVar4 + 2 & 0xff));
+    uVar2 = (uint32_t)(usb_ep_status_reg_new((UsbEpStatusReg *)(uintptr_t)((cls_105b719c *)0x0),uVar4 + 2 & 0xff));
     uVar4 = uVar4 + 1 & 0xff;
     *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 3);
-  uVar2 = (uint32_t)(usb_dma_channel_new((uint32_t *)0x0,2,1));
+  uVar2 = (uint32_t)(usb_dma_channel_new((UsbDmaChannel *)(uintptr_t)((uint32_t *)0x0),2,1));
   *(uint32_t *)(param_1 + 0x1c) = uVar2;
   uVar2 = heap_alloc_2((uint)*param_1 << 2);
   *(uint32_t *)(param_1 + 0x20) = uVar2;

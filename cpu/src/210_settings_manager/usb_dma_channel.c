@@ -17,42 +17,42 @@
  *   initialize_exposure_metering_state is unnamed, so the camera subsystem role is not
  *   determinable from the given context.
  * @end */
-uint32_t * usb_dma_channel_new(uint32_t *param_1,int param_2,int param_3)
+UsbDmaChannel * usb_dma_channel_new(UsbDmaChannel *self,int param_2,int param_3)
 
 {
   int iVar1;
   
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)100), param_1 != (uint32_t *)0x0)) {
-    *param_1 = uRam105b8cc0;
-    param_1[1] = uRam105b8cc4;
-    param_1[2] = uRam105b8cc8;
-    param_1[3] = uRam105b8ccc;
-    param_1[4] = uRam105b8cd0;
-    param_1[5] = uRam105b8d30;
-    param_1[6] = uRam105b8d34;
+  if ((self != (UsbDmaChannel *)0x0) ||
+     (self = (UsbDmaChannel *)heap_alloc((void *)100), self != (UsbDmaChannel *)0x0)) {
+    self->reg_dma_ctrl = uRam105b8cc0;
+    self->reg_04 = uRam105b8cc4;
+    self->reg_08 = uRam105b8cc8;
+    self->reg_rx_len = uRam105b8ccc;
+    self->reg_tx_len = uRam105b8cd0;
+    self->reg_rx_aligned = uRam105b8d30;
+    self->reg_18 = uRam105b8d34;
     iVar1 = param_2 * 4;
-    param_1[7] = *(uint32_t *)(DAT_800490e0/*SDRAM*/ + iVar1);
-    param_1[8] = *(uint32_t *)(DAT_800490f0/*SDRAM*/ + iVar1);
-    param_1[9] = *(uint32_t *)(DAT_80049100/*SDRAM*/ + iVar1);
-    param_1[10] = *(uint32_t *)(DAT_80049110/*SDRAM*/ + iVar1);
-    param_1[0xb] = *(uint32_t *)(DAT_80049120/*SDRAM*/ + iVar1);
-    param_1[0xc] = *(uint32_t *)(DAT_80049130/*SDRAM*/ + iVar1);
-    param_1[0xd] = *(uint32_t *)(DAT_80049140/*SDRAM*/ + iVar1);
-    param_1[0xe] = *(uint32_t *)(DAT_80049150/*SDRAM*/ + iVar1);
-    param_1[0xf] = *(uint32_t *)(DAT_80049160/*SDRAM*/ + iVar1);
+    self->tx_dmac[0] = *(uint32_t *)(DAT_800490e0/*SDRAM*/ + iVar1);
+    self->tx_dmac[1] = *(uint32_t *)(DAT_800490f0/*SDRAM*/ + iVar1);
+    self->tx_dmac[2] = *(uint32_t *)(DAT_80049100/*SDRAM*/ + iVar1);
+    self->tx_dmac[3] = *(uint32_t *)(DAT_80049110/*SDRAM*/ + iVar1);
+    self->tx_dmac[4] = *(uint32_t *)(DAT_80049120/*SDRAM*/ + iVar1);
+    self->tx_dmac[5] = *(uint32_t *)(DAT_80049130/*SDRAM*/ + iVar1);
+    self->tx_dmac[6] = *(uint32_t *)(DAT_80049140/*SDRAM*/ + iVar1);
+    self->tx_dmac[7] = *(uint32_t *)(DAT_80049150/*SDRAM*/ + iVar1);
+    self->tx_dmac[8] = *(uint32_t *)(DAT_80049160/*SDRAM*/ + iVar1);
     iVar1 = param_3 * 4;
-    param_1[0x10] = *(uint32_t *)(DAT_800490e0/*SDRAM*/ + iVar1);
-    param_1[0x11] = *(uint32_t *)(DAT_800490f0/*SDRAM*/ + iVar1);
-    param_1[0x12] = *(uint32_t *)(DAT_80049100/*SDRAM*/ + iVar1);
-    param_1[0x13] = *(uint32_t *)(DAT_80049110/*SDRAM*/ + iVar1);
-    param_1[0x14] = *(uint32_t *)(DAT_80049120/*SDRAM*/ + iVar1);
-    param_1[0x15] = *(uint32_t *)(DAT_80049130/*SDRAM*/ + iVar1);
-    param_1[0x16] = *(uint32_t *)(DAT_80049140/*SDRAM*/ + iVar1);
-    param_1[0x17] = *(uint32_t *)(DAT_80049150/*SDRAM*/ + iVar1);
-    param_1[0x18] = *(uint32_t *)(DAT_80049160/*SDRAM*/ + iVar1);
+    self->rx_dmac[0] = *(uint32_t *)(DAT_800490e0/*SDRAM*/ + iVar1);
+    self->rx_dmac[1] = *(uint32_t *)(DAT_800490f0/*SDRAM*/ + iVar1);
+    self->rx_dmac[2] = *(uint32_t *)(DAT_80049100/*SDRAM*/ + iVar1);
+    self->rx_dmac[3] = *(uint32_t *)(DAT_80049110/*SDRAM*/ + iVar1);
+    self->rx_dmac[4] = *(uint32_t *)(DAT_80049120/*SDRAM*/ + iVar1);
+    self->rx_dmac[5] = *(uint32_t *)(DAT_80049130/*SDRAM*/ + iVar1);
+    self->rx_dmac[6] = *(uint32_t *)(DAT_80049140/*SDRAM*/ + iVar1);
+    self->rx_dmac[7] = *(uint32_t *)(DAT_80049150/*SDRAM*/ + iVar1);
+    self->rx_dmac[8] = *(uint32_t *)(DAT_80049160/*SDRAM*/ + iVar1);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d destroy_object_with_flag @ 0x104aaf4c
@@ -67,11 +67,11 @@ uint32_t * usb_dma_channel_new(uint32_t *param_1,int param_2,int param_3)
  *   matches the C++ operator delete pattern where a destructor is invoked before freeing
  *   memory, with the flag controlling whether the allocation is actually released.
  * @end */
-void usb_dma_channel_delete(uint32_t *param_1,uint param_2)
+void usb_dma_channel_delete(UsbDmaChannel *self,uint param_2)
 
 {
-  if ((param_1 != (uint32_t *)0x0) && (usb_dma_channel_reset_all(param_1), (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbDmaChannel *)0x0) && (usb_dma_channel_reset_all(self), (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -89,13 +89,13 @@ void usb_dma_channel_delete(uint32_t *param_1,uint param_2)
  *   success. The specific subsystem or data structure being initialized is not determinable
  *   from the provided pseudocode and unknown callees.
  * @end */
-uint32_t usb_dma_channel_reset_all(uint32_t *param_1)
+uint32_t usb_dma_channel_reset_all(UsbDmaChannel *self)
 
 {
-  usb_dma_channel_reset_tx(param_1);
-  usb_dma_channel_reset_rx(param_1);
-  *(uint32_t *)param_1[2] = 0;
-  *(uint32_t *)param_1[6] = 0;
+  usb_dma_channel_reset_tx(self);
+  usb_dma_channel_reset_rx(self);
+  *(uint32_t *)self->reg_08 = 0;
+  *(uint32_t *)self->reg_18 = 0;
   return 1;
 }
 
@@ -106,21 +106,21 @@ uint32_t usb_dma_channel_reset_all(uint32_t *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void usb_dma_channel_start_tx(uint32_t *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+void usb_dma_channel_start_tx(UsbDmaChannel *self,uint32_t param_2,uint32_t param_3,int param_4)
 
 {
-  *(ushort *)param_1[9] = *(ushort *)param_1[9] & 0x7fff;
-  *(ushort *)param_1[9] = *(ushort *)param_1[9] | 0x800;
+  *(ushort *)self->tx_dmac[2] = *(ushort *)self->tx_dmac[2] & 0x7fff;
+  *(ushort *)self->tx_dmac[2] = *(ushort *)self->tx_dmac[2] | 0x800;
   do {
-  } while ((*(volatile ushort *)param_1[8] & 0x8000) != 0);
-  *(uint32_t *)*param_1 = 6;
-  *(int *)param_1[4] = param_4;
-  *(uint16_t *)param_1[7] = 0x813;
-  *(uint32_t *)param_1[10] = param_2;
-  *(uint32_t *)param_1[0xb] = param_3;
-  *(uint *)param_1[0xe] = param_4 + 3U & 0xfffffffc;
-  *(uint32_t *)*param_1 = 0x40002;
-  *(uint16_t *)param_1[9] = 0xa04a;
+  } while ((*(volatile ushort *)self->tx_dmac[1] & 0x8000) != 0);
+  *(uint32_t *)self->reg_dma_ctrl = 6;
+  *(int *)self->reg_tx_len = param_4;
+  *(uint16_t *)self->tx_dmac[0] = 0x813;
+  *(uint32_t *)self->tx_dmac[3] = param_2;
+  *(uint32_t *)self->tx_dmac[4] = param_3;
+  *(uint *)self->tx_dmac[7] = param_4 + 3U & 0xfffffffc;
+  *(uint32_t *)self->reg_dma_ctrl = 0x40002;
+  *(uint16_t *)self->tx_dmac[2] = 0xa04a;
   return;
 }
 
@@ -131,30 +131,30 @@ void usb_dma_channel_start_tx(uint32_t *param_1,uint32_t param_2,uint32_t param_
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void usb_dma_channel_start_rx(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint param_4)
+void usb_dma_channel_start_rx(UsbDmaChannel *self,uint32_t param_2,uint32_t param_3,uint param_4)
 
 {
   uint uVar1;
   ushort uVar2;
   
-  *(ushort *)param_1[0x12] = *(ushort *)param_1[0x12] & 0x7fff;
-  *(ushort *)param_1[0x12] = *(ushort *)param_1[0x12] | 0x800;
+  *(ushort *)self->rx_dmac[2] = *(ushort *)self->rx_dmac[2] & 0x7fff;
+  *(ushort *)self->rx_dmac[2] = *(ushort *)self->rx_dmac[2] | 0x800;
   do {
-  } while ((*(volatile ushort *)param_1[0x11] & 0x8000) != 0);
+  } while ((*(volatile ushort *)self->rx_dmac[1] & 0x8000) != 0);
   uVar1 = param_4 + 3 & 0xfffffffc;
-  *(uint32_t *)*param_1 = 6;
-  *(uint *)param_1[5] = uVar1;
-  *(uint *)param_1[3] = param_4;
-  *(uint16_t *)param_1[0x10] = 0x823;
-  *(uint32_t *)param_1[0x13] = param_3;
-  *(uint32_t *)param_1[0x14] = param_2;
+  *(uint32_t *)self->reg_dma_ctrl = 6;
+  *(uint *)self->reg_rx_aligned = uVar1;
+  *(uint *)self->reg_rx_len = param_4;
+  *(uint16_t *)self->rx_dmac[0] = 0x823;
+  *(uint32_t *)self->rx_dmac[3] = param_3;
+  *(uint32_t *)self->rx_dmac[4] = param_2;
   uVar2 = 2;
   if ((param_4 & 0x1f) == 0) {
     uVar2 = 5;
   }
-  *(uint *)param_1[0x17] = uVar1;
-  *(uint32_t *)*param_1 = 0x20004;
-  *(ushort *)param_1[0x12] = uVar2 | 0xa140;
+  *(uint *)self->rx_dmac[7] = uVar1;
+  *(uint32_t *)self->reg_dma_ctrl = 0x20004;
+  *(ushort *)self->rx_dmac[2] = uVar2 | 0xa140;
   return;
 }
 
@@ -162,20 +162,20 @@ void usb_dma_channel_start_rx(uint32_t *param_1,uint32_t param_2,uint32_t param_
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-void usb_dma_channel_reset_tx(uint32_t *param_1)
+void usb_dma_channel_reset_tx(UsbDmaChannel *self)
 
 {
-  *(uint16_t *)param_1[9] = 0x800;
-  *(uint16_t *)param_1[7] = 0;
-  *(uint32_t *)param_1[10] = 0;
-  *(uint32_t *)param_1[0xb] = 0;
-  *(uint32_t *)param_1[0xc] = 0;
-  *(uint32_t *)param_1[0xd] = 0;
-  *(uint32_t *)param_1[0xe] = 0;
+  *(uint16_t *)self->tx_dmac[2] = 0x800;
+  *(uint16_t *)self->tx_dmac[0] = 0;
+  *(uint32_t *)self->tx_dmac[3] = 0;
+  *(uint32_t *)self->tx_dmac[4] = 0;
+  *(uint32_t *)self->tx_dmac[5] = 0;
+  *(uint32_t *)self->tx_dmac[6] = 0;
+  *(uint32_t *)self->tx_dmac[7] = 0;
   do {
-  } while ((*(volatile ushort *)param_1[8] & 0x8000) != 0);
-  *(ushort *)param_1[8] = 0;
-  *(uint *)*param_1 = *(uint *)*param_1 & 0xfffbffff | 4;
+  } while ((*(volatile ushort *)self->tx_dmac[1] & 0x8000) != 0);
+  *(ushort *)self->tx_dmac[1] = 0;
+  *(uint *)self->reg_dma_ctrl = *(uint *)self->reg_dma_ctrl & 0xfffbffff | 4;
   return;
 }
 
@@ -191,21 +191,21 @@ void usb_dma_channel_reset_tx(uint32_t *param_1)
  *   cleared. Finally, it clears that word and sets bit 1 of the 32-bit value stored at the
  *   address pointed to by the first field of the object. No callees are invoked.
  * @end */
-void usb_dma_channel_reset_rx(uint32_t *param_1)
+void usb_dma_channel_reset_rx(UsbDmaChannel *self)
 
 {
-  *(uint16_t *)param_1[0x12] = 0x800;
-  *(uint16_t *)param_1[0x10] = 0;
-  *(uint32_t *)param_1[5] = 0;
-  *(uint32_t *)param_1[0x13] = 0;
-  *(uint32_t *)param_1[0x14] = 0;
-  *(uint32_t *)param_1[0x15] = 0;
-  *(uint32_t *)param_1[0x16] = 0;
-  *(uint32_t *)param_1[0x17] = 0;
+  *(uint16_t *)self->rx_dmac[2] = 0x800;
+  *(uint16_t *)self->rx_dmac[0] = 0;
+  *(uint32_t *)self->reg_rx_aligned = 0;
+  *(uint32_t *)self->rx_dmac[3] = 0;
+  *(uint32_t *)self->rx_dmac[4] = 0;
+  *(uint32_t *)self->rx_dmac[5] = 0;
+  *(uint32_t *)self->rx_dmac[6] = 0;
+  *(uint32_t *)self->rx_dmac[7] = 0;
   do {
-  } while ((*(volatile ushort *)param_1[0x11] & 0x8000) != 0);
-  *(ushort *)param_1[0x11] = 0;
-  *(uint *)*param_1 = *(uint *)*param_1 & 0xfffdffff | 2;
+  } while ((*(volatile ushort *)self->rx_dmac[1] & 0x8000) != 0);
+  *(ushort *)self->rx_dmac[1] = 0;
+  *(uint *)self->reg_dma_ctrl = *(uint *)self->reg_dma_ctrl & 0xfffdffff | 2;
   return;
 }
 
