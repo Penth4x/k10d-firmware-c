@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
@@ -38,13 +39,13 @@ int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3
     if (iVar1 != 0) {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar2) {
-        check_sdhc_command_success((void *)(uint32_t)param_1);
+        sdhc_send_cmd12_stop_tx((void *)(uint32_t)param_1);
         bVar2 = true;
         goto LAB_1044915e;
       }
       iVar1 = sdhc_wait_data_ready(param_1,*(int *)((int)param_1 + 0x104));
       if (iVar1 == 0) {
-        check_sdhc_command_success(param_1);
+        sdhc_send_cmd12_stop_tx(param_1);
       }
       else {
         iVar3 = poll_object_until_flag_set(param_1);

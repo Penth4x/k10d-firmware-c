@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 uint32_t build_substep_lens_query(void *param_1)
 
@@ -57,12 +58,12 @@ uint32_t build_substep_lens_query(void *param_1)
     _cfg_48.uStack_14 = 0;
     _cfg_48.uStack_10 = 0;
     _cfg_48.uStack_c = 0;
-    iVar1 = sdhc_read_one_block((int)param_1,0,&_cfg_48.uStack_48);
+    iVar1 = sdhc_send_cmd6_switch_func(param_1,0,&_cfg_48.uStack_48);
     if (((iVar1 != 0) &&
         ((((_cfg_48.uStack_38 & 0xfffffff) >> 0x18 != 0xf && ((_cfg_48.uStack_3c & 0x20000) != 0)) &&
-         (iVar1 = sdhc_read_one_block((int)param_1,1,&_cfg_48.uStack_48), iVar1 != 0)))) &&
+         (iVar1 = sdhc_send_cmd6_switch_func(param_1,1,&_cfg_48.uStack_48), iVar1 != 0)))) &&
        ((((_cfg_48.uStack_38 & 0xfffffff) >> 0x18 != 0xf &&
-         (iVar1 = sdhc_read_one_block((int)param_1,0x80000001/*SDRAM*/,&_cfg_48.uStack_48), iVar1 != 0)) &&
+         (iVar1 = sdhc_send_cmd6_switch_func(param_1,0x80000001/*SDRAM*/,&_cfg_48.uStack_48), iVar1 != 0)) &&
         ((_cfg_48.uStack_38 & 0xfffffff) >> 0x18 != 0xf)))) {
       *(uint8_t *)((int)param_1 + 0xf8) = 1;
     }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 uint32_t dispatch_on_short_field(void *param_1)
 
@@ -20,7 +21,7 @@ uint32_t dispatch_on_short_field(void *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = sdhc_send_command_0x909(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));
+  iVar1 = sdhc_send_cmd9_send_csd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 bool sdhc_send_cmd_258(void *param_1,uint32_t param_2)
 

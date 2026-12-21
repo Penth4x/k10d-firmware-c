@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 #include "gpio_pin_driver.h"
 
 void repeat_toggle_and_delay_199_times(void *param_1)
@@ -24,25 +25,25 @@ void repeat_toggle_and_delay_199_times(void *param_1)
   iVar1 = 199;
   do {
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
-    write_buffer_via_virtual_io(param_1,1000);
+    sdhc_delay_ms(param_1,1000);
     iVar1 = iVar1 + -1;
   } while (-1 < iVar1);
   return;

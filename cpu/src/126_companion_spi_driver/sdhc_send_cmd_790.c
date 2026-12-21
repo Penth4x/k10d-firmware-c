@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 uint32_t sdhc_send_cmd_790(void *param_1,int param_2)
 

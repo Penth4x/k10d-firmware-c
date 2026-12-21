@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 uint32_t check_and_get_value(void *param_1)
 
@@ -19,7 +20,7 @@ uint32_t check_and_get_value(void *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = sdhc_send_command_209(param_1);
+  iVar1 = sdhc_send_cmd2_all_send_cid(param_1);
   if (iVar1 == 0) {
     uVar2 = 0;
   }

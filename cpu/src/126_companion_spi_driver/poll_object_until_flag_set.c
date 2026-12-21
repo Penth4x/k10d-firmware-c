@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 uint32_t poll_object_until_flag_set(void *param_1)
 
@@ -21,7 +22,7 @@ uint32_t poll_object_until_flag_set(void *param_1)
   int iVar1;
   
   while( true ) {
-    iVar1 = sdhc_send_cmd_0xd1a(param_1,*(uint16_t *)((int)param_1 + 0xe0));
+    iVar1 = sdhc_send_cmd13_send_status(param_1,*(uint16_t *)((int)param_1 + 0xe0));
     if (iVar1 == 0) {
       return 0;
     }

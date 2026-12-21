@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 int dispatch_mode_based_on_flag(void *param_1,uint32_t param_2,uint param_3)
 
@@ -22,7 +23,7 @@ int dispatch_mode_based_on_flag(void *param_1,uint32_t param_2,uint param_3)
   
   *(bool *)((int)param_1 + 0x160) = (param_3 & 3) == 0;
   if (*(int *)((int)param_1 + 0x3c4) == 1) {
-    sdhc_send_cmd_0xd1a(param_1,*(uint16_t *)((int)param_1 + 0xe0));
+    sdhc_send_cmd13_send_status(param_1,*(uint16_t *)((int)param_1 + 0xe0));
   }
   if (*(char *)((int)param_1 + 0x160) == '\0') {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);

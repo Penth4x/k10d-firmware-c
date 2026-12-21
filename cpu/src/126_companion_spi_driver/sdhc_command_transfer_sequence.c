@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 #include "sdhc_regs.h"
 int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
@@ -37,13 +38,13 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
     iVar1 = build_two_string_concat_buffer((uint8_t *)((int)param_1 + 0x138),param_2,param_3,param_4);
     if ((iVar1 != 0) && (iVar1 = check_mode_condition(param_1,param_2), iVar1 == 0)) {
       uVar2 = FUN_1044bfc2((int)((uint8_t *)((int)param_1 + 0x138)));
-      iVar1 = sdhc_send_command_check_status(param_1,uVar2);
+      iVar1 = sdhc_send_cmd16_set_blklen(param_1,uVar2);
       if ((iVar1 != 0) &&
          (((iVar1 = sdhc_init_card(param_1), iVar1 != 0 &&
-           (iVar1 = sdhc_send_cmd_0xd1a(param_1,*(uint16_t *)((int)param_1 + 0xe0)), iVar1 != 0)) &&
+           (iVar1 = sdhc_send_cmd13_send_status(param_1,*(uint16_t *)((int)param_1 + 0xe0)), iVar1 != 0)) &&
           ((*(uint *)((int)param_1 + 0x3c8) & 0x1000000) == 0)))) {
         FUN_1044c03e((uint32_t *)((int)param_1 + 0x15c), (int)(param_2));
-        iVar1 = sdhc_send_command_check_status(param_1,0x200);
+        iVar1 = sdhc_send_cmd16_set_blklen(param_1,0x200);
         if (iVar1 != 0) {
           iVar4 = 1;
         }

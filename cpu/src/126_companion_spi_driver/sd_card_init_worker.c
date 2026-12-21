@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 uint32_t sd_card_init_worker(void *param_1)
 
@@ -20,7 +21,7 @@ uint32_t sd_card_init_worker(void *param_1)
   uint32_t uVar2;
   
   set_flag_and_notify_object(param_1,1);
-  write_buffer_via_virtual_io(param_1,1);
+  sdhc_delay_ms(param_1,1);
   sdhc_send_cmd0(param_1);
   iVar1 = menu_build_hw_gate(param_1);
   uVar2 = 0;

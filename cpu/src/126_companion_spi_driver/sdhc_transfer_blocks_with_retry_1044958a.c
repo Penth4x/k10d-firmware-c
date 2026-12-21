@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 #include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
@@ -17,12 +18,12 @@ int sdhc_transfer_blocks_with_retry_1044958a(void *param_1,int param_2,uint para
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
   iVar1 = shift_value_if_flag_clear(param_1,param_2);
-  iVar1 = sdhc_send_cmd_123a(param_1,iVar1,param_5);
+  iVar1 = sdhc_send_cmd18_read_multi(param_1,iVar1,param_5);
   if (iVar1 == 0) {
 LAB_104495f2:
     iVar1 = 0;
     if (param_3 != 0) {
-      check_sdhc_command_success(param_1);
+      sdhc_send_cmd12_stop_tx(param_1);
       bVar3 = true;
       goto LAB_10449642;
     }
@@ -38,11 +39,11 @@ LAB_104495f2:
   iVar1 = 0;
   iVar2 = sdhc_wait_data_ready(param_1,*(int *)((int)param_1 + 0x104));
   if (iVar2 == 0) {
-    check_sdhc_command_success(param_1);
+    sdhc_send_cmd12_stop_tx(param_1);
   }
   else {
     if (param_5 == 1) {
-      check_sdhc_command_success(param_1);
+      sdhc_send_cmd12_stop_tx(param_1);
     }
     iVar1 = poll_object_until_flag_set(param_1);
   }

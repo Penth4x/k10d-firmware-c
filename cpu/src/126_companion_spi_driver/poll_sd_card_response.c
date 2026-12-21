@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 bool poll_sd_card_response(void *param_1)
 
@@ -41,7 +42,7 @@ bool poll_sd_card_response(void *param_1)
     uVar2 = return_r4_passthrough_1044b8ce((uint)auStack_c);
     iVar3 = p67_query_check((void *)(param_1),(byte *)(uVar2));
     if ((iVar3 != 0) && (iVar3 = test_bit_7_of_byte((byte *)((int)param_1 + 0x161)), iVar3 != 0)) break;
-    write_buffer_via_virtual_io(param_1,5);
+    sdhc_delay_ms(param_1,5);
     sd_cmd55_app_cmd(param_1,0);
     sVar1 = sVar1 + -1;
     if (sVar1 == 0) {

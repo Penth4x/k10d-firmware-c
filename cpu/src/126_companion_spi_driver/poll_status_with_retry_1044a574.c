@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 bool poll_status_with_retry_1044a574(void *param_1)
 
@@ -27,7 +28,7 @@ bool poll_status_with_retry_1044a574(void *param_1)
   do {
     iVar2 = sdhc_send_cmd_258(param_1,0x40ff8000);
     if ((iVar2 != 0) && ((*(byte *)((int)param_1 + 400) & 0x80) != 0)) break;
-    write_buffer_via_virtual_io(param_1,5);
+    sdhc_delay_ms(param_1,5);
     sVar1 = sVar1 + -1;
   } while (sVar1 != 0);
   if (sVar1 == 0) {

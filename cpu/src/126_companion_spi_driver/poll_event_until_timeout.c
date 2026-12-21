@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 #include "sdhc_regs.h"
 uint32_t poll_event_until_timeout(void *param_1,uint param_2,int param_3)
@@ -29,7 +30,7 @@ uint32_t poll_event_until_timeout(void *param_1,uint param_2,int param_3)
   if ((param_3 * 0x46 != 0) && (*(char *)((int)param_1 + 0xdc) == '\0')) {
     while (uVar1 = sdhc_read_present_state((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110)))),
           (uVar1 & param_2) != 0) {
-      layout_pump(param_1);
+      sdhc_delay_10us(param_1);
       uVar2 = uVar2 + 1;
       if ((uint)(param_3 * 0x46) <= uVar2) {
         return 0;

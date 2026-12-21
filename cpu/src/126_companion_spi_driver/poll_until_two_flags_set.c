@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 
 #include "sdhc_regs.h"
 uint32_t poll_until_two_flags_set(void *param_1)
@@ -25,7 +26,7 @@ uint32_t poll_until_two_flags_set(void *param_1)
   uVar2 = 0;
   while ((bVar1 = sdhc_is_dat_ready((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar1 ||
          (bVar1 = sdhc_is_cmd_ready((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar1))) {
-    layout_pump(param_1);
+    sdhc_delay_10us(param_1);
     uVar2 = uVar2 + 1;
     if (69999 < uVar2) {
       return 0;

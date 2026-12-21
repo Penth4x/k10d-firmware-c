@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_cmd_transfer.h"
 #include "gpio_pin_driver.h"
 
 void set_timer_value_by_flag(cls_105a1a84 *param_1,int param_2)
@@ -28,6 +29,6 @@ void set_timer_value_by_flag(cls_105a1a84 *param_1,int param_2)
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x108));
     iVar1 = 200;
   }
-  write_buffer_via_virtual_io(param_1,iVar1);
+  sdhc_delay_ms(param_1,iVar1);
   return;
 }
