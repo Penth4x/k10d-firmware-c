@@ -26,7 +26,7 @@ void mode_ctrl_on_status_h_104329b0(int param_1,void *param_2)
 
   set_flag_if_param_in_range_or_fields_nonzero(param_1,(int)param_2);
   *(uint8_t *)(param_1 + 0x2c) = 1;
-  call_two_helpers_with_flag((uint32_t)(*(uint32_t *)(param_1 + 0x34)),(uint8_t)(uintptr_t)(param_2),(int)(1));
+  top_lcd_ctrl_set_backlight((uint32_t)(*(uint32_t *)(param_1 + 0x34)),(uint8_t)(uintptr_t)(param_2),(int)(1));
   resubmit_cpucom_context(*(uint32_t *)(param_1 + 0x30));
   if (*(char *)(param_1 + 0x9e) == '\0') {
     *(bool *)(param_1 + 0x9e) = *(char *)(param_1 + 0x9c) != '\0';

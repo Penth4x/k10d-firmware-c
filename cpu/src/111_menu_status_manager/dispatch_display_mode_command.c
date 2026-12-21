@@ -95,14 +95,14 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     break;
   case 0xe:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_init_singleton_104aa272();
+    iVar3 = top_lcd_subsystem_get_instance();
     uVar7 = *(uint32_t *)(iVar3 + 8);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     store_byte_at_offset_0x18(uVar7,iVar3 != 0);
     break;
   case 0xf:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    iVar3 = get_or_init_singleton_104aa272();
+    iVar3 = top_lcd_subsystem_get_instance();
     iVar3 = read_byte_at_offset_0x18_104aa6f0(*(uint32_t *)(iVar3 + 8));
     uVar4 = (uint)(iVar3 != 0);
 LAB_1042ed4c:

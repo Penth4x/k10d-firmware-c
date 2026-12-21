@@ -26,7 +26,7 @@ uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
   uint32_t uVar5;
   uint auStack_3c [13];
   
-  iVar1 = get_or_init_singleton_104aa272();
+  iVar1 = top_lcd_subsystem_get_instance();
   uVar5 = *(uint32_t *)(iVar1 + 8);
   iVar2 = menu_item_register((int)param_1->field_0x0,0x192000b);
   uVar4 = 0x192000f;

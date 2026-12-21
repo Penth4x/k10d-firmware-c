@@ -69,12 +69,12 @@ uint32_t process_mode_transition_sequence(void *param_1)
   write_field_at_offset_four_104330a0(&_cfg_84.cStack_70,0);
   store_value_at_offset_eight_104330a6(&_cfg_84.cStack_70,0);
   set_byte_at_offset_0xc(&_cfg_84.cStack_70,0);
-  iVar1 = FUN_104aa1ee(*(uint32_t *)((int)param_1 + 0x34));
+  iVar1 = top_lcd_ctrl_get_pkt_x_field3(*(uint32_t *)((int)param_1 + 0x34));
   dispatch_param_three_action((int)param_1,&_cfg_84.cStack_84,iVar1);
   if (iVar1 == 1) {
     execute_power_off_sequence_1043274e(param_1);
   }
-  iVar1 = FUN_104aa1aa(*(uint32_t *)((int)param_1 + 0x34));
+  iVar1 = top_lcd_ctrl_get_pkt_x_field0(*(uint32_t *)((int)param_1 + 0x34));
   if ((iVar1 != 3) && (iVar1 != 1)) {
     refresh_settings_if_dirty_10434368(*(uint32_t *)((int)param_1 + 0x30));
   }
@@ -199,7 +199,7 @@ code_r0x104324fa:
       iVar2 != 0)))) {
     release_five_mode_objects(*(uint32_t *)((int)param_1 + 0x38));
   }
-  iVar2 = FUN_104aa1b0((int)(*(uint32_t *)((int)param_1 + 0x34)));
+  iVar2 = top_lcd_ctrl_get_pkt_x_flags((int)(*(uint32_t *)((int)param_1 + 0x34)));
   if ((iVar2 == 0) || (iVar2 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0), iVar2 != 2)) {
     reset_settings_subblocks(*(uint32_t *)((int)param_1 + 0x30));
     write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);

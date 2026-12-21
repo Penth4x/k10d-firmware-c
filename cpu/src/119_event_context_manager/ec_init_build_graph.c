@@ -120,7 +120,7 @@ void ec_init_build_graph(void *param_1)
   register_first_entry_in_slot(*(void **)((int)param_1 + 0x2c),*(int **)((int)param_1 + 0x24));
   register_first_entry_in_slot(*(void **)((int)param_1 + 0x2c),*(int **)((int)param_1 + 0x28));
   *(uint32_t *)(*(int *)((int)param_1 + 4) + 0x38) = *(uint32_t *)((int)param_1 + 0x2c);
-  iVar1 = get_or_init_singleton_104aa272();
+  iVar1 = top_lcd_subsystem_get_instance();
   pvVar6 = *(void **)(iVar1 + 4);
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;
@@ -128,21 +128,21 @@ void ec_init_build_graph(void *param_1)
   else {
     iVar5 = *(int *)((int)param_1 + 4) + 4;
   }
-  write_field_at_offset_104a9fbe(pvVar6,0,iVar5);
+  top_lcd_ctrl_set_listener(pvVar6,0,iVar5);
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;
   }
   else {
     iVar5 = *(int *)((int)param_1 + 4) + 4;
   }
-  write_field_at_offset_104a9fbe(pvVar6,1,iVar5);
+  top_lcd_ctrl_set_listener(pvVar6,1,iVar5);
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;
   }
   else {
     iVar5 = *(int *)((int)param_1 + 4) + 4;
   }
-  write_field_at_offset_104a9fbe(pvVar6,3,iVar5);
+  top_lcd_ctrl_set_listener(pvVar6,3,iVar5);
   *(void **)(*(int *)((int)param_1 + 4) + 0x34) = pvVar6;
   if (*(int *)((int)param_1 + 4) == 0) {
     iVar5 = 0;

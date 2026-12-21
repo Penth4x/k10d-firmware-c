@@ -59,7 +59,7 @@ void reset_sixteen_module_objects(uint32_t param_x0, uint32_t param_x1)
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)settings_disp_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_init_singleton_104aa272();
+  piVar1 = (int *)top_lcd_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)service_ctrl_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);

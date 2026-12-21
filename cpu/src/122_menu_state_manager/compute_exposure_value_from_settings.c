@@ -70,7 +70,7 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   if (9999 < uVar6) {
     uVar6 = 9999;
   }
-  iVar1 = get_or_init_singleton_104aa272();
-  write_two_words_to_channel(*(uint32_t *)(iVar1 + 4),0,uVar6 & 0xffff);
+  iVar1 = top_lcd_subsystem_get_instance();
+  top_lcd_ctrl_set_numeric_pair(*(uint32_t *)(iVar1 + 4),0,uVar6 & 0xffff);
   return 1;
 }

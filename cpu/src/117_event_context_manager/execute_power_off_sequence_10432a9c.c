@@ -29,7 +29,7 @@ uint32_t execute_power_off_sequence_10432a9c(void *param_1,int param_2)
     uint32_t uStack_c;  /* +0x30 */
   } _cfg_3c;
   
-  iVar1 = call_subroutine_with_arg3(*(uint32_t *)((int)param_1 + 0x34));
+  iVar1 = top_lcd_ctrl_get_mode_flag(*(uint32_t *)((int)param_1 + 0x34));
   if ((param_2 == 3) || (iVar1 == 3)) {
     invoke_virtual_method_with_id((uint32_t)(param_1));
   }
@@ -70,10 +70,10 @@ uint32_t execute_power_off_sequence_10432a9c(void *param_1,int param_2)
       power_off_save_settings(*(uint32_t *)((int)param_1 + 0x30));
     }
     dispatch_event_with_timeout_10435380(*(uint32_t *)((int)param_1 + 0x30),0,0);
-    forward_three_struct_fields(*(uint32_t *)((int)param_1 + 0x34));
+    top_lcd_ctrl_flush(*(uint32_t *)((int)param_1 + 0x34));
     do {
       check_kernel_call_success_10459fea(0x1f4);
-      forward_three_struct_fields(*(uint32_t *)((int)param_1 + 0x34));
+      top_lcd_ctrl_flush(*(uint32_t *)((int)param_1 + 0x34));
     } while( true );
   }
   return 0;

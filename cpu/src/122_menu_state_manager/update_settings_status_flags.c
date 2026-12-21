@@ -61,7 +61,7 @@ void update_settings_status_flags(int param_1,int param_2)
   else {
     uVar4 = 0;
   }
-  iVar1 = get_or_init_singleton_104aa272();
-  set_two_bit_flags(*(uint32_t *)(iVar1 + 4),uVar4);
+  iVar1 = top_lcd_subsystem_get_instance();
+  top_lcd_ctrl_set_icon_pair(*(uint32_t *)(iVar1 + 4),uVar4);
   return;
 }

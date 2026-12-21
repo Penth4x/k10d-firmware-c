@@ -10716,29 +10716,29 @@
 	.SECTION	FP_105b6b14, CONST, LOCATE=0x105b6b14
 	.DATA.L	_exif_mn_tag_factory_get_subifd_factory
 	.SECTION	FP_105b6db8, CONST, LOCATE=0x105b6db8
-	.DATA.L	_empty_stub_104a9e82
+	.DATA.L	_top_lcd_ctrl_shutdown
 	.SECTION	FP_105b6dc0, CONST, LOCATE=0x105b6dc0
-	.DATA.L	_FUN_104a9e84
+	.DATA.L	_top_lcd_ctrl_on_event_noop
 	.SECTION	FP_105b6dc8, CONST, LOCATE=0x105b6dc8
-	.DATA.L	_dispatch_event_to_object_slots
+	.DATA.L	_top_lcd_ctrl_on_cpucom_event
 	.SECTION	FP_105b6dd0, CONST, LOCATE=0x105b6dd0
-	.DATA.L	_return_0_stub_104a9fba
+	.DATA.L	_top_lcd_ctrl_on_reply_noop
 	.SECTION	FP_105b6dd8, CONST, LOCATE=0x105b6dd8
-	.DATA.L	_set_flag_and_invoke_virtual_slot_104aa1f4
+	.DATA.L	_top_lcd_ctrl_on_timer
 	.SECTION	FP_105b6de8, CONST, LOCATE=0x105b6de8
-	.DATA.L	_cls_105b6d94_delete
+	.DATA.L	_top_lcd_ctrl_delete
 	.SECTION	FP_105b6df0, CONST, LOCATE=0x105b6df0
-	.DATA.L	_FUN_104a9e84
+	.DATA.L	_top_lcd_ctrl_on_event_noop
 	.SECTION	FP_105b6df8, CONST, LOCATE=0x105b6df8
-	.DATA.L	_dispatch_event_to_object_slots
+	.DATA.L	_top_lcd_ctrl_on_cpucom_event
 	.SECTION	FP_105b6e08, CONST, LOCATE=0x105b6e08
-	.DATA.L	_cls_105b6d94_delete
+	.DATA.L	_top_lcd_ctrl_delete
 	.SECTION	FP_105b6e10, CONST, LOCATE=0x105b6e10
-	.DATA.L	_return_0_stub_104a9fba
+	.DATA.L	_top_lcd_ctrl_on_reply_noop
 	.SECTION	FP_105b6e20, CONST, LOCATE=0x105b6e20
-	.DATA.L	_cls_105b6d94_delete
+	.DATA.L	_top_lcd_ctrl_delete
 	.SECTION	FP_105b6e28, CONST, LOCATE=0x105b6e28
-	.DATA.L	_set_flag_and_invoke_virtual_slot_104aa1f4
+	.DATA.L	_top_lcd_ctrl_on_timer
 	.SECTION	FP_105b6e80, CONST, LOCATE=0x105b6e80
 	.DATA.L	_empty_stub_104aa5c2
 	.SECTION	FP_105b6e88, CONST, LOCATE=0x105b6e88

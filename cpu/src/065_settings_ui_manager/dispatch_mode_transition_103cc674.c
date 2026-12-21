@@ -17,7 +17,7 @@ cls_105959b0 * dispatch_mode_transition_103cc674(cls_105959b0 *param_1,int param
   int iVar2;
   cls_105959b0 *pcVar3;
   
-  iVar1 = get_or_init_singleton_104aa272();
+  iVar1 = top_lcd_subsystem_get_instance();
   iVar1 = *(int *)(iVar1 + 8);
   param_1->field_0x18 = param_2;
   pcVar3 = param_1;

@@ -6500,24 +6500,24 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6d94_delete
+	.DATA.L	_top_lcd_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_from_context
+	.DATA.L	_top_lcd_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_constant_104a9e7e
+	.DATA.L	_top_lcd_ctrl_is_ready
 	.SECTION	VT_105b6e2c, CONST, LOCATE=0x105b6e2c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6e2c_delete
+	.DATA.L	_top_lcd_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_two_child_objects
+	.DATA.L	_top_lcd_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_children_104aa31c
+	.DATA.L	_top_lcd_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_member_objects_104aa366
+	.DATA.L	_top_lcd_subsystem_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_104aa3e4
+	.DATA.L	_top_lcd_subsystem_noop
 	.SECTION	VT_105b6e5c, CONST, LOCATE=0x105b6e5c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -49,7 +49,7 @@ void invoke_virtual_slot_on_sixteen_objects_1043913e(uint32_t param_x0)
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   piVar1 = (int *)settings_disp_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  piVar1 = (int *)get_or_init_singleton_104aa272();
+  piVar1 = (int *)top_lcd_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   piVar1 = (int *)service_ctrl_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
