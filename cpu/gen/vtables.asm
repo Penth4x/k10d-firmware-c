@@ -8406,11 +8406,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4d68_delete
+	.DATA.L	_rgb_pipeline_controller_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_struct_field_offsets
+	.DATA.L	_rgb_pipeline_controller_init
 	.DATA.L	0x00000000
-	.DATA.L	_reset_rgb_pipeline_channels
+	.DATA.L	_rgb_pipeline_controller_reset_channels
 	.SECTION	VT_105d4e10, CONST, LOCATE=0x105d4e10
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

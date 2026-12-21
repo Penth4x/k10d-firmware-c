@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rgb_pipeline_controller.h"
 #include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 #include "img_proc_aux_subsys_mgr.h"
@@ -197,12 +198,14 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
         subobj_vcall_init(M_PTR(self, 0x2cU), 0U);
     }
 
-    obj = heap_alloc((void *)0x44);
-    M_PTR(self, 0x30U) = obj;
-    if (obj != (void *)0) {
-        cls_105d4d68_new(obj);
-        *(void **)((uint8_t *)obj + 0x10) = M_PTR(self, 0x14U);
-        subobj_vcall_init(M_PTR(self, 0x30U), 0U);
+    {
+        RgbPipelineController *rgb = (RgbPipelineController *)heap_alloc((void *)sizeof(RgbPipelineController));
+        M_PTR(self, 0x30U) = (void *)rgb;
+        if (rgb != (RgbPipelineController *)0) {
+            rgb_pipeline_controller_new(rgb);
+            rgb->parent_mgr = M_PTR(self, 0x14U);
+            subobj_vcall_init(M_PTR(self, 0x30U), 0U);
+        }
     }
 
     obj = heap_alloc((void *)0x1c);

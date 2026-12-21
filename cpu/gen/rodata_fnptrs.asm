@@ -12638,13 +12638,13 @@
 	.SECTION	FP_105d4d64, CONST, LOCATE=0x105d4d64
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4d8c, CONST, LOCATE=0x105d4d8c
-	.DATA.L	_empty_stub_10501e0c
+	.DATA.L	_rgb_pipeline_controller_stop_noop
 	.SECTION	FP_105d4d94, CONST, LOCATE=0x105d4d94
-	.DATA.L	_return_0_stub_10501e0e
+	.DATA.L	_rgb_pipeline_controller_stub_zero
 	.SECTION	FP_105d4da4, CONST, LOCATE=0x105d4da4
-	.DATA.L	_cls_105d4d68_delete
+	.DATA.L	_rgb_pipeline_controller_delete
 	.SECTION	FP_105d4dac, CONST, LOCATE=0x105d4dac
-	.DATA.L	_return_0_stub_10501e0e
+	.DATA.L	_rgb_pipeline_controller_stub_zero
 	.SECTION	FP_105d4db4, CONST, LOCATE=0x105d4db4
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4dbc, CONST, LOCATE=0x105d4dbc
