@@ -298,6 +298,10 @@ static int l_cam_setting_set(lua_State *L) {
     uint32_t val = (uint32_t)luaL_checkinteger(L, 2);
     void *store = get_settings_store();
     if (store) {
+        /* field_setter gates Custom Settings 0xb1..0xd7 on setting 0xb0 (offset 0x148) */
+        if (id >= 0xb1 && id <= 0xd7) {
+            setting_set(store, 0xb0, 1U);
+        }
         setting_set(store, id, val);
     }
     return 0;
@@ -329,6 +333,37 @@ static int l_cam_write_sd_file(lua_State *L) {
     uint32_t handle = 0;
     /* mode 0 -> O_CREAT | O_RDWR (sdfs_driver_map_open_mode) */
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    uint32_t ok = 1U;
+    if (len > 0) {
+        ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)data, (uint32_t)len);
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    lua_pushboolean(L, ok != 0U);
+    return 1;
+}
+
+static int l_cam_append_sd_file(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    size_t len = 0;
+    const char *data = luaL_checklstring(L, 2, &len);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    ensure_sd_mounted(sd_fs);
+    k10d_sd_info_t info;
+    memset(&info, 0, sizeof(info));
+    sd_file_info_new(&info);
+    int exists = (sdfs_locked_stat(sd_fs, path, &info) != 0);
+    sd_file_info_delete(&info, 0);
+    uint32_t handle = 0;
+    /* mode 3 = O_APPEND|O_RDWR if file exists; mode 0 = O_CREAT|O_RDWR if creating */
+    int mode = exists ? 3 : 0;
+    if (k10d_sdfs_open(sd_fs, path, mode, &handle) == 0) {
         lua_pushboolean(L, 0);
         return 1;
     }
@@ -515,6 +550,7 @@ static int l_cam_poll_input(lua_State *L) {
     if (press5 & 0x08) { lua_pushboolean(L, 1); lua_setfield(L, -2, "fn"); }
     if (press5 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "raw"); }
     if (press5 & 0x04) { lua_pushboolean(L, 1); lua_setfield(L, -2, "sr"); }
+    if (press5 & 0x40) { lua_pushboolean(L, 1); lua_setfield(L, -2, "erase"); }
     if (press0 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_half"); }
     if (press0 & 0x02) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_full"); }
     if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
@@ -792,6 +828,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"setting_set",       l_cam_setting_set},
     {"read_sd_file",      l_cam_read_sd_file},
     {"write_sd_file",     l_cam_write_sd_file},
+    {"append_sd_file",    l_cam_append_sd_file},
     {"list_dir",          l_cam_list_dir},
     {"sd_free_kb",        l_cam_sd_free_kb},
     {"run_sd_script",     l_cam_run_sd_script},
@@ -848,6 +885,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  {\n"
 "    name = 'Playback', short = 'PLAY', accent = 0x2E8B57,\n"
 "    items = {\n"
+"      { name = 'Shot Log Viewer',     action = 'shots', vals = {'Open ->'}, idx = 1 },\n"
 "      { name = 'Instant Review',      vals = {'Off', '1 sec', '3 sec', '5 sec'}, idx = 3 },\n"
 "      { name = 'Histogram Display',   vals = {'Off', 'Brightness', 'RGB'}, idx = 2 },\n"
 "      { name = 'Bright/Dark Area',    vals = {'Off', 'On'}, idx = 2 },\n"
@@ -1037,6 +1075,50 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local recipe_idx = 1\n"
 "local shot_count = 0\n"
 "local last_shot_msg = ''\n"
+"local shot_lines = {}\n"
+"\n"
+"local function load_shot_log()\n"
+"  shot_lines = {}\n"
+"  local txt = cam.read_sd_file('C:\\\\SHOTLOG.TXT')\n"
+"  if not txt then return end\n"
+"  for ln in string.gmatch(txt, '[^\\r\\n]+') do\n"
+"    if string.sub(ln, 1, 1) == '#' then\n"
+"      shot_lines[#shot_lines + 1] = ln\n"
+"    end\n"
+"  end\n"
+"  if #shot_lines > shot_count then shot_count = #shot_lines end\n"
+"end\n"
+"\n"
+"local function draw_shots()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0x0B0F17)\n"
+"  ui.box(14, 14, 612, 50, 0x1A202C, 0x2E8B57, 6, 2)\n"
+"  ui.label('SHOT LOG & TELEMETRY PLAYBACK', 28, 27, 0xFFFFFF, 20)\n"
+"  ui.label(tostring(#shot_lines) .. ' shots', 524, 31, 0x7ED321, 14)\n"
+"  ui.box(14, 74, 612, 342, 0x151B26, 0x3A404D, 6, 2)\n"
+"  if #shot_lines == 0 then\n"
+"    ui.label('No shots logged yet (press Spacebar on Shooting Info).', 32, 112, 0xF5C76B, 16)\n"
+"  else\n"
+"    local start_i = math.max(1, #shot_lines - 5)\n"
+"    local row = 0\n"
+"    for i = #shot_lines, start_i, -1 do\n"
+"      local y = 86 + row * 53\n"
+"      local ln = shot_lines[i]\n"
+"      local p1, p2, p3 = string.match(ln, '^([^|]+)|([^|]+)|(.+)$')\n"
+"      ui.box(24, y, 592, 46, (row == 0) and 0x1F2D24 or 0x1C222E, (row == 0) and 0x7ED321 or 0x2D3442, 5, (row == 0) and 2 or 1)\n"
+"      if p1 and p2 and p3 then\n"
+"        ui.label(p1 .. '  ' .. p3, 34, y + 6, (row == 0) and 0x7ED321 or 0xF5C76B, 14)\n"
+"        ui.label(p2, 34, y + 24, 0xECEFF4, 14)\n"
+"      else\n"
+"        ui.label(string.sub(ln, 1, 70), 34, y + 14, 0xECEFF4, 14)\n"
+"      end\n"
+"      row = row + 1\n"
+"    end\n"
+"  end\n"
+"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
+"  ui.label('C:\\\\SHOTLOG.TXT (FAT16 SD)  |  MENU / INFO: Back', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.render()\n"
+"end\n"
 "\n"
 "local function apply_recipe_hw()\n"
 "  local r = recipes[recipe_idx]\n"
@@ -1208,7 +1290,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  local r_ccm4 = cam.mmio_read16(0x4010040a) or 0\n"
 "  local r_ccm8 = cam.mmio_read16(0x40100412) or 0\n"
 "  local r_chr0 = cam.mmio_read16(0x40100b02) or 0\n"
-"  local r_osd  = cam.mmio_read32(0x400a0328) or 0\n"
+"  local r_osd  = cam.mmio_read32(0x40000328) or 0\n"
 "  ui.label(string.format('PRIME CCM [R,G,B]: 0x%03X / 0x%03X / 0x%03X  |  Chr: 0x%03X', r_ccm0, r_ccm4, r_ccm8, r_chr0), 28, 238, 0xECEFF4, 16)\n"
 "  ui.label(string.format('ImgEng 0x400D0000: 0x%04X  |  LayerB FB: 0x%08X', r_400d, r_osd), 28, 270, 0xECEFF4, 16)\n"
 "  ui.label('Recipe: ' .. recipes[recipe_idx].tag .. ' | ApRing(0xD2)=' .. tostring(cam.setting_get(0xd2)) .. ' | RTC: ' .. cam.rtc_now(), 28, 300, 0xF5C76B, 14)\n"
@@ -1226,6 +1308,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  elseif screen == 'sd' then draw_sd_browser()\n"
 "  elseif screen == 'm42' then draw_m42_menu()\n"
 "  elseif screen == 'lut' then draw_lut_menu()\n"
+"  elseif screen == 'shots' then draw_shots()\n"
 "  elseif screen == 'diag' then draw_diag()\n"
 "  else draw_menu() end\n"
 "end\n"
@@ -1241,6 +1324,15 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; on_draw(); return end\n"
 "    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; on_draw(); return end\n"
 "    if ev.ok then save_recipe_state(); screen = 'info'; on_draw(); return end\n"
+"    return\n"
+"  end\n"
+"  if ev.erase then\n"
+"    if screen == 'shots' then screen = 'info' else load_shot_log(); screen = 'shots' end\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if screen == 'shots' then\n"
+"    if ev.menu or ev.info or ev.ok then screen = 'info'; on_draw(); return end\n"
 "    return\n"
 "  end\n"
 "  if ev.ael or ev.disp then\n"
@@ -1320,7 +1412,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "      local rec = string.format('#%04d %s | %s F%s %s %s | %s CCM=%03X/%03X/%03X D2=%d\\n',\n"
 "        shot_count, cam.rtc_now(), lens.name, f_str, tv_table[tv_i], fn_items.right.vals[fn_items.right.idx],\n"
 "        recipes[recipe_idx].tag, c0, c4, c8, cam.setting_get(0xd2))\n"
-"      cam.write_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
+"      cam.append_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
 "      last_shot_msg = string.format('SHUTTER #%04d LOGGED -> C:\\\\SHOTLOG.TXT (CCM %03X/%03X/%03X)', shot_count, c0, c4, c8)\n"
 "      on_draw()\n"
 "      return\n"
@@ -1372,6 +1464,12 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    row_idx = 1\n"
 "    on_draw()\n"
 "  elseif ev.ok or (ev.front_dial and ev.front_dial ~= 0) then\n"
+"    if items[row_idx].action == 'shots' then\n"
+"      load_shot_log()\n"
+"      screen = 'shots'\n"
+"      on_draw()\n"
+"      return\n"
+"    end\n"
 "    local d = (ev.front_dial and ev.front_dial < 0) and -1 or 1\n"
 "    step_item(items[row_idx], d)\n"
 "    on_draw()\n"
@@ -1380,6 +1478,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "\n"
 "load_m42_state()\n"
 "load_recipe_state()\n"
+"load_shot_log()\n"
 "on_draw()\n";
 
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {
