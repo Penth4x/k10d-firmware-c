@@ -17,7 +17,7 @@ ScsiReadCapacityCmd * scsi_read_capacity_cmd_new(ScsiReadCapacityCmd *self)
 {
   if ((self != (ScsiReadCapacityCmd *)0x0) ||
      (self = (ScsiReadCapacityCmd *)heap_alloc((void *)0x20), self != (ScsiReadCapacityCmd *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)self);
+    scsi_cmd_base_new((cls_105b7748 *)self);
     self->base.field_0x18 = 0x105b7648/*ROM*/;
   }
   return self;
@@ -37,7 +37,7 @@ void scsi_read_capacity_cmd_delete(ScsiReadCapacityCmd *self,uint param_2)
 {
   if (self != (ScsiReadCapacityCmd *)0x0) {
     self->base.field_0x18 = 0x105b7648/*ROM*/;
-    cls_105b7748_delete((cls_105b7748 *)self,0);
+    scsi_cmd_base_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -78,24 +78,24 @@ uint32_t scsi_read_capacity_cmd_exec(ScsiReadCapacityCmd *self,int *param_2,uint
     if (iVar1 != 0) {
       *param_2 = iVar1;
       param_2[1] = param_4[2];
-      uVar2 = invoke_virtual_slot_two_104af0c8((int *)self,param_2,8);
-      invoke_virtual_slot_two_104ae294(self);
+      uVar2 = scsi_cdb_base_send_data((int *)self,param_2,8);
+      scsi_cmd_base_set_sense_ok(self);
       return uVar2;
     }
   }
   else {
     if (iVar1 == 1) {
-      invoke_virtual_slot_two_104ae35c(self);
+      scsi_cmd_base_set_sense_medium_changed(self);
       goto LAB_104add78;
     }
     if ((iVar1 != 3) && (iVar1 != 4)) {
-      invoke_virtual_slot_two_104ae30c(self);
+      scsi_cmd_base_set_sense_medium_err(self);
       goto LAB_104add78;
     }
   }
-  invoke_virtual_slot_two_104ae334(self);
+  scsi_cmd_base_set_sense_no_medium(self);
 LAB_104add78:
-  uVar2 = invoke_virtual_slot_4_104af106((int *)self);
+  uVar2 = scsi_cdb_base_send_status_fail((int *)self);
   return uVar2;
 }
 

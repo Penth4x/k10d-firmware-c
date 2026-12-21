@@ -6651,7 +6651,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7500_delete
+	.DATA.L	_scsi_handler_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6690,7 +6690,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_inquiry_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b75f8, CONST, LOCATE=0x105b75f8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6699,7 +6699,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_mode_sense_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b7620, CONST, LOCATE=0x105b7620
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6708,7 +6708,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_prevent_allow_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b7648, CONST, LOCATE=0x105b7648
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6733,7 +6733,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_unsupported_ok_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b76c0, CONST, LOCATE=0x105b76c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6742,7 +6742,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_unsupported_fail_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b76e8, CONST, LOCATE=0x105b76e8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6751,23 +6751,23 @@
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_request_sense_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b7730, CONST, LOCATE=0x105b7730
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7730_delete
+	.DATA.L	_scsi_sense_sink_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b7748, CONST, LOCATE=0x105b7748
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7748_delete
+	.DATA.L	_scsi_cmd_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b7770, CONST, LOCATE=0x105b7770
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6776,7 +6776,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_dispatch_state_transition_104ae99c
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b7798, CONST, LOCATE=0x105b7798
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6785,7 +6785,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_dispatch_on_query_result
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b77c0, CONST, LOCATE=0x105b77c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6794,7 +6794,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_dispatch_on_two_lookup_results
 	.DATA.L	0x00000000
-	.DATA.L	_call_single_helper_and_return_zero_104ae288
+	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b77e8, CONST, LOCATE=0x105b77e8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6808,7 +6808,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7810_delete
+	.DATA.L	_scsi_cdb_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000

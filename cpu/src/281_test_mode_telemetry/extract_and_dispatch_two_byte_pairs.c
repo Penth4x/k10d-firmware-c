@@ -25,18 +25,18 @@ uint32_t extract_and_dispatch_two_byte_pairs(int *param_1,void *param_2)
   uint16_t uStack_c;
   uint16_t uStack_a;
   
-  uVar1 = dispatch_virtual_slot_two_104af096((int)param_1,3,1);
-  uVar2 = dispatch_virtual_slot_two_104af096((int)param_1,2,1);
+  uVar1 = scsi_cdb_base_read_be((int)param_1,3,1);
+  uVar2 = scsi_cdb_base_read_be((int)param_1,2,1);
   uStack_c = CONCAT11((char)uVar1,(char)uVar2);
-  uVar1 = dispatch_virtual_slot_two_104af096((int)param_1,5,1);
-  uVar2 = dispatch_virtual_slot_two_104af096((int)param_1,4,1);
+  uVar1 = scsi_cdb_base_read_be((int)param_1,5,1);
+  uVar2 = scsi_cdb_base_read_be((int)param_1,4,1);
   uStack_a = CONCAT11((char)uVar1,(char)uVar2);
   iVar3 = copy_if_flag_clear(param_1[8],param_2,uStack_c,uStack_a);
   if (iVar3 == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = invoke_virtual_slot_two_104af0c8(param_1,param_2,(uint)uStack_a);
+    uVar1 = scsi_cdb_base_send_data(param_1,param_2,(uint)uStack_a);
   }
   return uVar1;
 }

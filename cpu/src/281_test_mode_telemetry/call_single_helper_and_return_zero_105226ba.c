@@ -16,6 +16,6 @@
 uint32_t call_single_helper_and_return_zero_105226ba(void *param_1)
 
 {
-  invoke_virtual_slot_two_104ae2e4(param_1);
+  scsi_cmd_base_set_sense_invalid_cdb(param_1);
   return 0;
 }

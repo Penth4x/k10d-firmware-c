@@ -29,6 +29,6 @@ void release_three_object_handles(int *param_1)
   param_1[1] = 0;
   heap_free_2((cls_105c0074 *)(param_1[2]));
   param_1[2] = 0;
-  destroy_object_and_free_members((uint32_t)get_or_init_sram_buffer_104ae40c());
+  scsi_cmd_mgr_teardown((uint32_t)scsi_cmd_mgr_get_instance());
   return;
 }

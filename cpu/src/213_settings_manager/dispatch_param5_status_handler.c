@@ -36,7 +36,7 @@ dispatch_param5_status_handler(void *param_1,uint32_t param_2,int param_3,uint32
     if (iVar1 == 0) {
       iVar1 = call_virtual_method_on_object_104af572(param_5,param_2,param_4,param_3);
       if (iVar1 == 0) {
-        invoke_virtual_slot_two_104ae294(param_1);
+        scsi_cmd_base_set_sense_ok(param_1);
         uVar2 = 1;
       }
       else {
@@ -46,22 +46,22 @@ dispatch_param5_status_handler(void *param_1,uint32_t param_2,int param_3,uint32
     }
     else if (iVar1 == 3) {
       zero_struct_fields_20_to_30_104aef4a(param_1);
-      invoke_virtual_slot_two_104ae334(param_1);
+      scsi_cmd_base_set_sense_no_medium(param_1);
       uVar2 = 0;
     }
     else if (iVar1 == 8) {
       zero_struct_fields_20_to_30_104aef4a(param_1);
-      invoke_virtual_slot_two_104ae2e4(param_1);
+      scsi_cmd_base_set_sense_invalid_cdb(param_1);
       uVar2 = 0;
     }
     else if (iVar1 == 6) {
       zero_struct_fields_20_to_30_104aef4a(param_1);
-      invoke_virtual_slot_two_104ae30c(param_1);
+      scsi_cmd_base_set_sense_medium_err(param_1);
       uVar2 = 0;
     }
     else {
       zero_struct_fields_20_to_30_104aef4a(param_1);
-      invoke_virtual_slot_two_104ae3d4((int)param_1);
+      scsi_cmd_base_set_sense_write_prot((int)param_1);
       uVar2 = 0;
     }
   }

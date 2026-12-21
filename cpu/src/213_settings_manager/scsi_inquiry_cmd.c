@@ -21,7 +21,7 @@ ScsiInquiryCmd * scsi_inquiry_cmd_new(ScsiInquiryCmd *self)
   
   if ((self != (ScsiInquiryCmd *)0x0) ||
      (self = (ScsiInquiryCmd *)heap_alloc((void *)0x24), self != (ScsiInquiryCmd *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)self);
+    scsi_cmd_base_new((cls_105b7748 *)self);
     self->base.field_0x18 = 0x105b7588/*ROM*/;
     puVar2 = (uint32_t *)heap_alloc_2(0x24);
     self->inquiry_buf = (uint8_t *)puVar2;
@@ -53,7 +53,7 @@ void scsi_inquiry_cmd_delete(ScsiInquiryCmd *self,uint param_2)
     self->base.field_0x18 = 0x105b7588/*ROM*/;
     heap_free_2((void *)self->inquiry_buf);
     self->inquiry_buf = (uint8_t *)0x0;
-    cls_105b7748_delete((cls_105b7748 *)self,0);
+    scsi_cmd_base_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -80,11 +80,11 @@ void scsi_inquiry_cmd_exec(ScsiInquiryCmd *self)
 {
   uint uVar1;
   
-  uVar1 = dispatch_virtual_slot_two_104af096((int)self,4,1);
+  uVar1 = scsi_cdb_base_read_be((int)self,4,1);
   if (0x24 < uVar1) {
     uVar1 = 0x24;
   }
-  invoke_virtual_slot_two_104af0c8((int *)self,(void *)self->inquiry_buf,uVar1);
+  scsi_cdb_base_send_data((int *)self,(void *)self->inquiry_buf,uVar1);
   return;
 }
 

@@ -23,17 +23,17 @@ uint32_t dispatch_on_two_lookup_results(cls_105b77c0 *param_1,uint32_t param_2,u
   uint32_t uVar2;
   int iVar3;
   
-  uVar1 = dispatch_virtual_slot_two_104af096((int)param_1,2,4);
-  uVar2 = dispatch_virtual_slot_two_104af096((int)param_1,7,2);
+  uVar1 = scsi_cdb_base_read_be((int)param_1,2,4);
+  uVar2 = scsi_cdb_base_read_be((int)param_1,7,2);
   iVar3 = dispatch_virtual_slot_8_104af5ca(param_4,uVar1,uVar2);
   if (iVar3 == 0) {
-    invoke_virtual_slot_two_104ae294(param_1);
+    scsi_cmd_base_set_sense_ok(param_1);
   }
   else if (iVar3 == 9) {
-    invoke_virtual_slot_two_104ae3ac((int)param_1);
+    scsi_cmd_base_set_sense_read_err((int)param_1);
   }
   else {
-    invoke_virtual_slot_two_104ae2e4(param_1);
+    scsi_cmd_base_set_sense_invalid_cdb(param_1);
   }
   return 0;
 }

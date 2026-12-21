@@ -16,7 +16,7 @@ cls_105b7748 * cls_105d8bc8_new(cls_105d8bc8 *param_1,uint32_t *param_2)
 {
   if ((param_1 != (cls_105d8bc8 *)0x0) ||
      (param_1 = (cls_105d8bc8 *)heap_alloc((void *)0x34), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)param_1);
+    scsi_cmd_base_new((cls_105b7748 *)param_1);
     ((cls_105b7748 *)param_1)->field_0x18 = 0x105d8bc8/*ROM*/;
     *(uint32_t *)&((cls_105b7748 *)param_1)->field_0x20 = 0;
     *(uint16_t *)&((cls_105b7748 *)param_1)->field_0x24 = 0;

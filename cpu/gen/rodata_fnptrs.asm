@@ -10806,23 +10806,23 @@
 	.SECTION	FP_105b74d4, CONST, LOCATE=0x105b74d4
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b75ac, CONST, LOCATE=0x105b75ac
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b761c, CONST, LOCATE=0x105b761c
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b7644, CONST, LOCATE=0x105b7644
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b7664, CONST, LOCATE=0x105b7664
 	.DATA.L	_scsi_read_capacity_cmd_continue
 	.SECTION	FP_105b766c, CONST, LOCATE=0x105b766c
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b7694, CONST, LOCATE=0x105b7694
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b76bc, CONST, LOCATE=0x105b76bc
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b76e4, CONST, LOCATE=0x105b76e4
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b770c, CONST, LOCATE=0x105b770c
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b7714, CONST, LOCATE=0x105b7714
 	.DATA.L	_scsi_request_sense_cmd_set_sense
 	.SECTION	FP_105b7724, CONST, LOCATE=0x105b7724
@@ -10830,15 +10830,15 @@
 	.SECTION	FP_105b772c, CONST, LOCATE=0x105b772c
 	.DATA.L	_scsi_request_sense_cmd_set_sense
 	.SECTION	FP_105b776c, CONST, LOCATE=0x105b776c
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b7794, CONST, LOCATE=0x105b7794
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b77bc, CONST, LOCATE=0x105b77bc
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b77e4, CONST, LOCATE=0x105b77e4
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b780c, CONST, LOCATE=0x105b780c
-	.DATA.L	_empty_stub_104ae292
+	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b785c, CONST, LOCATE=0x105b785c
 	.DATA.L	_FUN_104af78c
 	.SECTION	FP_105b7864, CONST, LOCATE=0x105b7864

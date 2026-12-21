@@ -30,7 +30,7 @@ uint32_t process_buffer_chunk(cls_105b77e8 *param_1)
         param_1->field_0x24 = (uintptr_t)(puVar1);
         uClamped = 1;
       }
-      uVar3 = invoke_virtual_slot_1((int *)param_1,*(uint32_t *)&param_1->field_0x20,
+      uVar3 = scsi_cdb_base_recv_data((int *)param_1,*(uint32_t *)&param_1->field_0x20,
                            (int)param_1->field_0x24,uClamped);
       return uVar3;
     }

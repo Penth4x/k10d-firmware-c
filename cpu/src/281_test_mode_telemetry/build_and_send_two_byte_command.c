@@ -25,13 +25,13 @@ uint32_t build_and_send_two_byte_command(void *param_1)
   int iVar3;
   uint16_t uStack_a;
   
-  uVar1 = dispatch_virtual_slot_two_104af096((int)param_1,3,1);
-  uVar2 = dispatch_virtual_slot_two_104af096((int)param_1,2,1);
+  uVar1 = scsi_cdb_base_read_be((int)param_1,3,1);
+  uVar2 = scsi_cdb_base_read_be((int)param_1,2,1);
   uStack_a = CONCAT11((char)uVar1,(char)uVar2);
   iVar3 = update_buffer_size_and_dispatch(*(uint32_t *)((int)param_1 + 0x20),*(uint32_t *)((int)param_1 + 0x28),
                        uStack_a,*(uint16_t *)((int)param_1 + 0x24));
   if (iVar3 != 0) {
-    invoke_virtual_slot_two_104ae294(param_1);
+    scsi_cmd_base_set_sense_ok(param_1);
   }
   return 0;
 }

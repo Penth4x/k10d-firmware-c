@@ -17,5 +17,5 @@
 uint32_t call_helper_with_field8(int param_1,int r5_in)
 
 {
-  return increment_field_and_invoke_virtual(*(int *)(param_1 + 8),r5_in);
+  return scsi_cdb_base_on_data_done(*(int *)(param_1 + 8),r5_in);
 }

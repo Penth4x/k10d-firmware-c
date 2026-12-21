@@ -16,6 +16,6 @@
 uint32_t call_single_helper_and_return_zero_105228ec(void *param_1)
 
 {
-  invoke_virtual_slot_two_104ae294(param_1);
+  scsi_cmd_base_set_sense_ok(param_1);
   return 0;
 }

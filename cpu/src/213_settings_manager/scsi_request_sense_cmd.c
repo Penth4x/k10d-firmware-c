@@ -19,8 +19,8 @@ ScsiRequestSenseCmd * scsi_request_sense_cmd_new(ScsiRequestSenseCmd *self)
   
   if ((self != (ScsiRequestSenseCmd *)0x0) ||
      (self = (ScsiRequestSenseCmd *)heap_alloc((void *)0x28), self != (ScsiRequestSenseCmd *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)self);
-    cls_105b7730_new((cls_105b7730 *)&self->vtable_sink);
+    scsi_cmd_base_new((cls_105b7748 *)self);
+    scsi_sense_sink_base_new((cls_105b7730 *)&self->vtable_sink);
     self->base.field_0x18 = 0x105b76e8/*ROM*/;
     self->vtable_sink = 0x105b7718/*ROM*/;
     puVar1 = (uint32_t *)heap_alloc_2(0x14);
@@ -51,8 +51,8 @@ void scsi_request_sense_cmd_delete(ScsiRequestSenseCmd *self,uint param_2)
     self->vtable_sink = 0x105b7718/*ROM*/;
     heap_free_2((void *)self->sense_buf);
     self->sense_buf = (uint8_t *)0x0;
-    cls_105b7730_delete(&self->vtable_sink,0);
-    cls_105b7748_delete((cls_105b7748 *)self,0);
+    scsi_sense_sink_base_delete(&self->vtable_sink,0);
+    scsi_cmd_base_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -74,7 +74,7 @@ void scsi_request_sense_cmd_delete(ScsiRequestSenseCmd *self,uint param_2)
 void scsi_request_sense_cmd_exec(ScsiRequestSenseCmd *self)
 
 {
-  invoke_virtual_slot_two_104af0c8((void *)self, (void *)self->sense_buf, 0x12);
+  scsi_cdb_base_send_data((void *)self, (void *)self->sense_buf, 0x12);
   return;
 }
 

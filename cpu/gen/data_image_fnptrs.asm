@@ -510,7 +510,7 @@
 	.SECTION	DP_1001e374, CONST, LOCATE=0x1001e374
 	.DATA.L	_scsi_mode_page_table_delete
 	.SECTION	DP_1001e388, CONST, LOCATE=0x1001e388
-	.DATA.L	_free_heap_if_flag_set_104ae916
+	.DATA.L	_scsi_cmd_mgr_delete
 	.SECTION	DP_1001e39c, CONST, LOCATE=0x1001e39c
 	.DATA.L	_free_heap_if_flag_set_104af35a
 	.SECTION	DP_1001e3b0, CONST, LOCATE=0x1001e3b0

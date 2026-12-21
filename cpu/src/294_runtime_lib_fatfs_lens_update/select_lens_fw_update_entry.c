@@ -54,5 +54,5 @@ int select_lens_fw_update_entry(uint32_t *param_1,int param_2)
   uVar3 = *param_1;
   *puVar5 = param_1[1];
   puVar5[1] = uVar4;
-  return init_object_with_buffer_and_callback_104af018(iVar1,frame_.pbStack_28,frame_.iStack_24,uVar3,*puVar5,puVar5[1]);
+  return scsi_cdb_base_dispatch(iVar1,frame_.pbStack_28,frame_.iStack_24,uVar3,*puVar5,puVar5[1]);
 }
