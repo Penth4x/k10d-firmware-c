@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_session.h"
 
 void forward_params_to_unnamed_callee(uint32_t param_1,void *param_2,void *param_3,int param_4)
 

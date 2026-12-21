@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_session.h"
 
 void invoke_virtual_slot_with_zero(int *param_1, uint32_t param_x1)
 

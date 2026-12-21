@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_session.h"
 #include "settings_snapshot.h"
 #include "settings_dispatcher_mgr.h"
 

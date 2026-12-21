@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_block_dev.h"
 
 void release_system_parameter_entries(int param_1)
 

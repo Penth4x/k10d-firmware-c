@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_session.h"
 
 void invoke_virtual_slot_two_and_call_two_helpers(int *param_1)
 

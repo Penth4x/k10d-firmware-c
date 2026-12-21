@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_block_dev.h"
 #include "scsi_cdb_base.h"
 #include "scsi_cmd_base.h"
 #include "scsi_prevent_allow_cmd.h"

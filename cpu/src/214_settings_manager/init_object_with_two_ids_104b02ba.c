@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_session.h"
 
 void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2)
 
