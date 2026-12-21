@@ -8,9 +8,10 @@
 #define LV_CONF_H
 
 #define LV_COLOR_DEPTH 16
+#define LV_BIG_ENDIAN_SYSTEM 1
 
-/* Use LVGL built-in TLSF allocator (128 KB pool in SDRAM BSS) or custom heap_alloc */
-#define LV_USE_STDLIB_MALLOC    LV_STDLIB_BUILTIN
+/* Use K10D SDRAM heap (heap_alloc/heap_free) — zero static .bss pool bloat */
+#define LV_USE_STDLIB_MALLOC    LV_STDLIB_CUSTOM
 #define LV_USE_STDLIB_STRING    LV_STDLIB_BUILTIN
 #define LV_USE_STDLIB_SPRINTF   LV_STDLIB_BUILTIN
 

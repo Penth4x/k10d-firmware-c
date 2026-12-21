@@ -36,6 +36,10 @@
 #include "service_registry.h"
 #include "console_uart.h"
 
+#ifdef K10D_CUSTOM_LVGL_LUA
+extern void k10d_lua_lvgl_boot_ui(void);
+#endif
+
 static inline void subsys_vcall_init(void *obj)
 {
     vtbl_entry *vt = *(vtbl_entry **)obj;
@@ -184,7 +188,9 @@ void app_main_boot_mgr_init_app_subsystems(AppMainBootMgr *self, uint32_t unused
 {
     (void)self;
     (void)unused_flag;
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_init((void *)ui_screen_mgr_get_instance());
+#endif
     subsys_vcall_init((void *)nv_settings_subsystem_get_instance());
     subsys_vcall_init((void *)camera_settings_mgr_get_instance());
     subsys_vcall_init((void *)rtc_clock_mgr_get_instance());
@@ -196,11 +202,15 @@ void app_main_boot_mgr_init_app_subsystems(AppMainBootMgr *self, uint32_t unused
     subsys_vcall_init((void *)img_proc_subsys_mgr_get_instance());
     subsys_vcall_init((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_init((void *)fw_update_mgr_get_instance());
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_init((void *)screen_mgr_holder_get_instance());
+#endif
     subsys_vcall_init((void *)settings_disp_mgr_get_instance());
     subsys_vcall_init((void *)top_lcd_subsystem_get_instance());
     subsys_vcall_init((void *)service_ctrl_mgr_get_instance());
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_init((void *)factory_test_host_mgr_get_instance());
+#endif
 }
 
 /* @k10d reset_sixteen_module_objects @ 0x10438f90
@@ -211,7 +221,9 @@ void app_main_boot_mgr_start_app_subsystems(AppMainBootMgr *self, uint32_t unuse
 {
     (void)self;
     (void)unused_flag;
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_start((void *)ui_screen_mgr_get_instance());
+#endif
     subsys_vcall_start((void *)nv_settings_subsystem_get_instance());
     subsys_vcall_start((void *)camera_settings_mgr_get_instance());
     subsys_vcall_start((void *)rtc_clock_mgr_get_instance());
@@ -222,11 +234,15 @@ void app_main_boot_mgr_start_app_subsystems(AppMainBootMgr *self, uint32_t unuse
     subsys_vcall_start((void *)cpucom_cam_ctrl_mgr_instance());
     subsys_vcall_start((void *)img_proc_subsys_mgr_get_instance());
     subsys_vcall_start((void *)img_pipeline_subsys_mgr_get_instance());
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_start((void *)screen_mgr_holder_get_instance());
+#endif
     subsys_vcall_start((void *)settings_disp_mgr_get_instance());
     subsys_vcall_start((void *)top_lcd_subsystem_get_instance());
     subsys_vcall_start((void *)service_ctrl_mgr_get_instance());
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_start((void *)factory_test_host_mgr_get_instance());
+#endif
 }
 
 /* @k10d invoke_virtual_slot_on_sixteen_objects_1043913e @ 0x1043913e
@@ -236,7 +252,9 @@ void app_main_boot_mgr_start_app_subsystems(AppMainBootMgr *self, uint32_t unuse
 void app_main_boot_mgr_launch_app_subsystems(AppMainBootMgr *self)
 {
     (void)self;
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_launch((void *)ui_screen_mgr_get_instance());
+#endif
     subsys_vcall_launch((void *)nv_settings_subsystem_get_instance());
     subsys_vcall_launch((void *)camera_settings_mgr_get_instance());
     subsys_vcall_launch((void *)rtc_clock_mgr_get_instance());
@@ -247,11 +265,17 @@ void app_main_boot_mgr_launch_app_subsystems(AppMainBootMgr *self)
     subsys_vcall_launch((void *)cpucom_cam_ctrl_mgr_instance());
     subsys_vcall_launch((void *)img_proc_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)img_pipeline_subsys_mgr_get_instance());
+#ifdef K10D_CUSTOM_LVGL_LUA
+    k10d_lua_lvgl_boot_ui();
+#else
     subsys_vcall_launch((void *)screen_mgr_holder_get_instance());
+#endif
     subsys_vcall_launch((void *)settings_disp_mgr_get_instance());
     subsys_vcall_launch((void *)top_lcd_subsystem_get_instance());
     subsys_vcall_launch((void *)service_ctrl_mgr_get_instance());
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_launch((void *)factory_test_host_mgr_get_instance());
+#endif
 }
 
 /* @k10d invoke_virtual_slot_two_on_two_objects_104392ca @ 0x104392ca
@@ -262,8 +286,10 @@ void app_main_boot_mgr_init_event_subsystems(AppMainBootMgr *self, uint32_t unus
 {
     (void)self;
     (void)unused_flag;
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_init((void *)mode_ctrl_subsys_mgr_get_instance());
     subsys_vcall_init((void *)event_ctx_subsys_mgr_get_instance());
+#endif
 }
 
 /* @k10d invoke_virtual_slot_two_on_two_objects_1043930a @ 0x1043930a
@@ -274,8 +300,10 @@ void app_main_boot_mgr_start_event_subsystems(AppMainBootMgr *self, uint32_t unu
 {
     (void)self;
     (void)unused_flag;
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_start((void *)mode_ctrl_subsys_mgr_get_instance());
     subsys_vcall_start((void *)event_ctx_subsys_mgr_get_instance());
+#endif
 }
 
 /* @k10d invoke_virtual_slot_on_two_objects_1043934c @ 0x1043934c
@@ -285,8 +313,10 @@ void app_main_boot_mgr_start_event_subsystems(AppMainBootMgr *self, uint32_t unu
 void app_main_boot_mgr_launch_event_subsystems(AppMainBootMgr *self)
 {
     (void)self;
+#ifndef K10D_CUSTOM_LVGL_LUA
     subsys_vcall_launch((void *)mode_ctrl_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)event_ctx_subsys_mgr_get_instance());
+#endif
 }
 
 /* @k10d cls_105a020c_new @ 0x10439388

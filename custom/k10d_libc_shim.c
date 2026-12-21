@@ -15,10 +15,13 @@
 #include <locale.h>
 #include <time.h>
 
-int errno = 0;
+__attribute__((weak)) int errno = 0;
 
-static struct lconv k10d_lconv = { "." };
-struct lconv *localeconv(void) { return &k10d_lconv; }
+static struct lconv k10d_lconv;
+struct lconv *localeconv(void) {
+    k10d_lconv.decimal_point = ".";
+    return &k10d_lconv;
+}
 char *setlocale(int category, const char *locale) {
     (void)category; (void)locale;
     return "C";
@@ -107,7 +110,7 @@ char *strchr(const char *s, int c) {
         s++;
     }
 }
-char *strstr(const char *hay, const char *ndl) {
+__attribute__((weak)) char *strstr(const char *hay, const char *ndl) {
     size_t nl = strlen(ndl);
     if (nl == 0) return (char *)hay;
     for (; *hay; hay++) {
@@ -132,7 +135,7 @@ char *strerror(int errnum) {
 }
 
 /* ---- numeric conversions ---- */
-long strtol(const char *nptr, char **endptr, int base) {
+__attribute__((weak)) long strtol(const char *nptr, char **endptr, int base) {
     const char *s = nptr;
     int neg = 0;
     unsigned long acc = 0;
@@ -445,13 +448,67 @@ int snprintf(char *buf, size_t sz, const char *fmt, ...) {
 void abort(void) { for (;;) {} }
 void exit(int code) { (void)code; for (;;) {} }
 char *getenv(const char *name) { (void)name; return NULL; }
+/* Real K10D SDRAM heap allocator (with 8-byte size header for realloc).
+ * Weak fallback allows standalone link tests without the full RTOS heap. */
+extern void *heap_alloc(void *size);
+extern void  heap_free(void *ptr);
+
 static int k10d_stderr_dummy;
-FILE *stdin  = (FILE *)&k10d_stderr_dummy;
-FILE *stderr = (FILE *)&k10d_stderr_dummy;
-FILE *stdout = (FILE *)&k10d_stderr_dummy;
-__attribute__((weak)) void *malloc(size_t n) { (void)n; return NULL; }
-__attribute__((weak)) void *realloc(void *p, size_t n) { (void)p; (void)n; return NULL; }
-__attribute__((weak)) void  free(void *p) { (void)p; }
+FILE *stdin;
+FILE *stderr;
+FILE *stdout;
+
+extern uint8_t __custom_bss_start[];
+extern uint8_t __custom_bss_end[];
+
+void k10d_libc_shim_init(void) {
+    /* Zero custom SDRAM .bss segment before any LVGL/Lua static globals are read */
+    uint8_t *p = __custom_bss_start;
+    while (p < __custom_bss_end) {
+        *p++ = 0;
+    }
+    stdin  = (FILE *)&k10d_stderr_dummy;
+    stderr = (FILE *)&k10d_stderr_dummy;
+    stdout = (FILE *)&k10d_stderr_dummy;
+    errno  = 0;
+}
+
+void *malloc(size_t n) {
+    if (n == 0) n = 1;
+    uint32_t *hdr = (uint32_t *)heap_alloc((void *)(uintptr_t)(n + 8u));
+    if (!hdr) return NULL;
+    hdr[0] = (uint32_t)n;
+    hdr[1] = 0x4B313044u; /* 'K10D' */
+    return (void *)(hdr + 2);
+}
+
+void free(void *p) {
+    if (!p) return;
+    uint32_t *hdr = ((uint32_t *)p) - 2;
+    heap_free((void *)hdr);
+}
+
+void *realloc(void *p, size_t n) {
+    if (!p) return malloc(n);
+    if (n == 0) { free(p); return NULL; }
+    uint32_t *hdr = ((uint32_t *)p) - 2;
+    size_t old_n = (size_t)hdr[0];
+    if (n <= old_n) return p;
+    void *np = malloc(n);
+    if (!np) return NULL;
+    memcpy(np, p, old_n);
+    free(p);
+    return np;
+}
+
+/* LVGL LV_STDLIB_CUSTOM hooks -> K10D SDRAM heap */
+void lv_mem_init(void) {}
+void lv_mem_deinit(void) {}
+void *lv_malloc_core(size_t size) { return malloc(size); }
+void *lv_realloc_core(void *p, size_t new_size) { return realloc(p, new_size); }
+void  lv_free_core(void *p) { free(p); }
+void  lv_mem_monitor_core(void *mon_p) { (void)mon_p; }
+int   lv_mem_test_core(void) { return 0; }
 int fprintf(FILE *f, const char *fmt, ...) { (void)f; (void)fmt; return 0; }
 size_t fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream) {
     (void)ptr; (void)size; (void)stream; return nmemb;
