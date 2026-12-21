@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "object_base.h"
 #include "spi_bus_subsys_mgr.h"
+#include "spi_port_driver.h"
 #include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -65,7 +66,7 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
     cfg[6] = 0x5c004004U;
     cfg[8] = 0x41U;
     cfg[7] = 0xb4U;
-    ch = (ServiceBase *)(void *)cls_105a0b0c_new((cls_105a0b0c *)0, cfg);
+    ch = &spi_port_driver_new((SpiPortDriver *)0, (const SpiPortConfig *)(const void *)cfg)->base.base;
     self->channels[0] = ch;
     if (ch != (ServiceBase *)0) {
         drv_vcall_init(ch);
@@ -79,7 +80,7 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
     cfg[6] = 0x5c004024U;
     cfg[8] = 0x42U;
     cfg[7] = 0xb5U;
-    ch = (ServiceBase *)(void *)cls_105a0b0c_new((cls_105a0b0c *)0, cfg);
+    ch = &spi_port_driver_new((SpiPortDriver *)0, (const SpiPortConfig *)(const void *)cfg)->base.base;
     self->channels[1] = ch;
     if (ch != (ServiceBase *)0) {
         drv_vcall_init(ch);
@@ -93,7 +94,7 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
     cfg[8] = 0x43U;
     cfg[6] = 0x5c004044U;
     cfg[7] = 0xb6U;
-    ch = (ServiceBase *)(void *)cls_105a0b0c_new((cls_105a0b0c *)0, cfg);
+    ch = &spi_port_driver_new((SpiPortDriver *)0, (const SpiPortConfig *)(const void *)cfg)->base.base;
     self->channels[2] = ch;
     if (ch != (ServiceBase *)0) {
         ret = drv_vcall_init(ch);

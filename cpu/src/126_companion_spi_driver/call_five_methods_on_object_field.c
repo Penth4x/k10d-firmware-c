@@ -16,14 +16,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "spi_port_driver.h"
 
 void call_five_methods_on_object_field(void *param_1,int param_2)
 
 {
-  write_three_words_to_param(*(void **)((int)param_1 + 0x18));
-  invoke_callback_at_offset_0x10(*(void **)((int)param_1 + 0x18));
+  spi_port_driver_reset_regs(*(SpiPortDriver **)((int)param_1 + 0x18));
+  spi_port_driver_pin0_set_periph_mode(*(SpiPortDriver **)((int)param_1 + 0x18));
   call_helper_on_field_0x18_104407ea(*(void **)((int)param_1 + 0x18));
-  update_status_word_bits_10440498(*(void **)((int)param_1 + 0x18),param_2);
-  set_bit_2_in_word_at_offset_0x20(*(void **)((int)param_1 + 0x18));
+  spi_port_driver_configure_mode(*(SpiPortDriver **)((int)param_1 + 0x18),param_2);
+  spi_port_driver_set_ctrl_bit2(*(SpiPortDriver **)((int)param_1 + 0x18));
   return;
 }

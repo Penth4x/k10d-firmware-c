@@ -7,6 +7,7 @@
 #include "object_base.h"
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
+#include "spi_port_driver.h"
 #include "irq_dispatcher.h"
 #include "cpucom_msg.h"
 #include "cpucom_spi_driver.h"
@@ -167,15 +168,15 @@ void cpucom_spi_driver_reset_hw(CpucomSpiDriver *self)
   int vtbl_ptr;
 
   rtos_mutex_lock((RtosMutex *)(void *)self->lock);
-  write_three_words_to_param(self->spi_hw);
+  spi_port_driver_reset_regs(self->spi_hw);
   invoke_object_method_at_offset_0x14(self->spi_hw);
   call_subobject_method_at_offset_0x14_10440724(self->spi_hw);
   call_helper_on_field_0x18_1044080e(self->spi_hw);
   invoke_object_method_at_offset_0x18_1044087a(self->spi_hw);
   call_subroutine_on_field_0x18_104407d8(self->spi_hw);
-  call_helper_on_offset_0x10(self->spi_hw);
-  call_subroutine_on_field_0x10(self->spi_hw);
-  clear_low_bit_at_offset_0x20(self->spi_hw);
+  spi_port_driver_pin0_set_input(self->spi_hw);
+  spi_port_driver_pin0_set_gpio_mode(self->spi_hw);
+  spi_port_driver_disable_clock(self->spi_hw);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_cs);
 
@@ -228,10 +229,10 @@ void cpucom_spi_driver_shutdown_hw(CpucomSpiDriver *self)
   call_helper_on_field_0x18_1044080e(self->spi_hw);
   invoke_object_method_at_offset_0x18_1044087a(self->spi_hw);
   call_subroutine_on_field_0x18_104407d8(self->spi_hw);
-  clear_low_bit_at_offset_0x20(self->spi_hw);
-  call_helper_on_offset_0x10(self->spi_hw);
-  call_subroutine_on_field_0x10(self->spi_hw);
-  write_three_words_to_param(self->spi_hw);
+  spi_port_driver_disable_clock(self->spi_hw);
+  spi_port_driver_pin0_set_input(self->spi_hw);
+  spi_port_driver_pin0_set_gpio_mode(self->spi_hw);
+  spi_port_driver_reset_regs(self->spi_hw);
 }
 
 /* @k10d cpucom_spi_driver_configure_hw @ 0x104658c2
@@ -253,13 +254,13 @@ void cpucom_spi_driver_configure_hw(CpucomSpiDriver *self, int enable)
 {
   void *req;
 
-  update_status_word_bits_10440498(self->spi_hw, 0xa000);
-  set_bit3_of_word_at_offset_0x20(self->spi_hw, 0x40);
-  clear_bit_2_of_word_at_offset_0x20(self->spi_hw);
+  spi_port_driver_configure_mode(self->spi_hw, 0xa000);
+  spi_port_driver_set_bit_order(self->spi_hw, 0x40);
+  spi_port_driver_clear_ctrl_bit2(self->spi_hw);
   call_subobject_method_at_offset_0x14_10440736(self->spi_hw);
   call_helper_on_field_0x18_104407ea(self->spi_hw);
-  invoke_callback_at_offset_0x10(self->spi_hw);
-  clear_low_bit_at_offset_0x20(self->spi_hw);
+  spi_port_driver_pin0_set_periph_mode(self->spi_hw);
+  spi_port_driver_disable_clock(self->spi_hw);
   req = self->gpio_req;
   if (enable == 0) {
     (((vtbl_entry *)(*(int *)((char *)req + 4)))[12].fn)((char *)req + ((vtbl_entry *)(*(int *)((char *)req + 4)))[12].adj, 0x1);
@@ -365,7 +366,7 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
       }
     }
   }
-  set_bit_9_in_word_at_offset_0x20(self->spi_hw);
+  spi_port_driver_stop_xfer(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
   cpucom_spi_timer_stop(self);
   vtbl_ptr = *(int *)((char *)self->gpio_req + 4);
@@ -463,7 +464,7 @@ uint32_t cpucom_spi_transaction(CpucomSpiDriver *self, uint cmd, const uint8_t *
       }
     }
   }
-  set_bit_9_in_word_at_offset_0x20(self->spi_hw);
+  spi_port_driver_stop_xfer(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
   cpucom_spi_timer_stop(self);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
@@ -518,7 +519,7 @@ uint32_t cpucom_spi_write_block(CpucomSpiDriver *self, uint32_t cmd, const uint8
       idx = idx + 1;
     } while ((ok) && (idx < len));
   }
-  set_bit_9_in_word_at_offset_0x20(self->spi_hw);
+  spi_port_driver_stop_xfer(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   return cpucom_spi_get_error(self);
@@ -582,7 +583,7 @@ uint32_t cpucom_spi_read_block(CpucomSpiDriver *self, uint expected_cmd, uint8_t
       } while ((ok) && (idx < len));
     }
   }
-  set_bit_9_in_word_at_offset_0x20(self->spi_hw);
+  spi_port_driver_stop_xfer(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   return cpucom_spi_get_error(self);
@@ -701,7 +702,7 @@ void cpucom_spi_wait_handshake(CpucomSpiDriver *self)
  * @end */
 void cpucom_spi_hw_op_10_a(CpucomSpiDriver *self)
 {
-  call_helper_on_offset_0x10(self->spi_hw);
+  spi_port_driver_pin0_set_input(self->spi_hw);
 }
 
 /* @k10d cpucom_spi_hw_op_10_b @ 0x10466008
@@ -718,7 +719,7 @@ void cpucom_spi_hw_op_10_a(CpucomSpiDriver *self)
  * @end */
 void cpucom_spi_hw_op_10_b(CpucomSpiDriver *self)
 {
-  call_subroutine_on_field_0x10(self->spi_hw);
+  spi_port_driver_pin0_set_gpio_mode(self->spi_hw);
 }
 
 /* @k10d cpucom_spi_hw_op_18_a @ 0x1046601a

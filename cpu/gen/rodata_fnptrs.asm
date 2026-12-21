@@ -8042,13 +8042,13 @@
 	.SECTION	FP_105a0ad8, CONST, LOCATE=0x105a0ad8
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0b30, CONST, LOCATE=0x105a0b30
-	.DATA.L	_empty_stub_10440366
+	.DATA.L	_spi_port_driver_stop_noop
 	.SECTION	FP_105a0b38, CONST, LOCATE=0x105a0b38
-	.DATA.L	_call_virtual_slot_two_then_helper_10440460
+	.DATA.L	_spi_port_driver_on_irq
 	.SECTION	FP_105a0b48, CONST, LOCATE=0x105a0b48
-	.DATA.L	_cls_105a0b0c_delete
+	.DATA.L	_spi_port_driver_delete
 	.SECTION	FP_105a0b50, CONST, LOCATE=0x105a0b50
-	.DATA.L	_call_virtual_slot_two_then_helper_10440460
+	.DATA.L	_spi_port_driver_on_irq
 	.SECTION	FP_105a0b58, CONST, LOCATE=0x105a0b58
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0b60, CONST, LOCATE=0x105a0b60

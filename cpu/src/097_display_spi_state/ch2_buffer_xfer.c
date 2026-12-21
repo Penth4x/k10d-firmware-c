@@ -12,45 +12,46 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "spi_port_driver.h"
 
 uint32_t ch2_buffer_xfer(int param_1,void *param_2,uint32_t param_3)
 
 {
   uint8_t uVar2;
   int iVar1;
-  void *pvVar3;
+  SpiPortDriver *pvVar3;
   uint32_t *puVar4;
   
   puVar4 = (uint32_t *)(param_1 + 0x24);
   init_three_field_struct(puVar4,param_2,param_3);
-  spi_read_byte(*(void **)(param_1 + 0x30));
-  pvVar3 = *(void **)(param_1 + 0x30);
+  spi_read_byte(*(SpiPortDriver **)(param_1 + 0x30));
+  pvVar3 = *(SpiPortDriver **)(param_1 + 0x30);
   uVar2 = fetch_and_increment_pointer(puVar4);
   spi_write_byte(pvVar3,uVar2);
-  spi_start_xfer(*(void **)(param_1 + 0x30));
+  spi_start_xfer(*(SpiPortDriver **)(param_1 + 0x30));
   iVar1 = check_buffer_length_within_limit(puVar4);
   while (iVar1 == 0) {
-    iVar1 = check_status_bit_0x800(*(uint32_t *)(param_1 + 0x30));
+    iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x30));
     while (iVar1 == 0) {
-      iVar1 = check_status_bit_0x800(*(uint32_t *)(param_1 + 0x30));
+      iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x30));
     }
-    clear_bit_10_of_word_at_offset_0x20(*(uint32_t *)(param_1 + 0x30));
+    spi_port_driver_clear_rx_flag(*(SpiPortDriver **)(param_1 + 0x30));
     iVar1 = *(int *)(param_1 + 0x2c);
-    uVar2 = spi_read_byte(*(void **)(param_1 + 0x30));
+    uVar2 = spi_read_byte(*(SpiPortDriver **)(param_1 + 0x30));
     *(uint8_t *)(iVar1 + -1) = uVar2;
-    pvVar3 = *(void **)(param_1 + 0x30);
+    pvVar3 = *(SpiPortDriver **)(param_1 + 0x30);
     uVar2 = fetch_and_increment_pointer((char *)(param_1 + 0x24));
     spi_write_byte(pvVar3,uVar2);
-    spi_start_xfer(*(void **)(param_1 + 0x30));
+    spi_start_xfer(*(SpiPortDriver **)(param_1 + 0x30));
     iVar1 = check_buffer_length_within_limit((int *)(param_1 + 0x24));
   }
-  iVar1 = check_status_bit_0x800(*(uint32_t *)(param_1 + 0x30));
+  iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x30));
   while (iVar1 == 0) {
-    iVar1 = check_status_bit_0x800(*(uint32_t *)(param_1 + 0x30));
+    iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x30));
   }
-  clear_bit_10_of_word_at_offset_0x20(*(uint32_t *)(param_1 + 0x30));
+  spi_port_driver_clear_rx_flag(*(SpiPortDriver **)(param_1 + 0x30));
   iVar1 = *(int *)(param_1 + 0x2c);
-  uVar2 = spi_read_byte(*(void **)(param_1 + 0x30));
+  uVar2 = spi_read_byte(*(SpiPortDriver **)(param_1 + 0x30));
   *(uint8_t *)(iVar1 + -1) = uVar2;
   init_three_field_struct(puVar4,(void *)0x0,0);
   return 1;

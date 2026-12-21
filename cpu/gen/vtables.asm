@@ -3565,11 +3565,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0b0c_delete
+	.DATA.L	_spi_port_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_1044035e
+	.DATA.L	_spi_port_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_10440362
+	.DATA.L	_spi_port_driver_start
 	.SECTION	VT_105a0b64, CONST, LOCATE=0x105a0b64
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -18,14 +18,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "spi_port_driver.h"
 
 void call_seven_helpers_on_subobject(void *param_1)
 
 {
-  write_three_words_to_param(*(void **)((int)param_1 + 0x18));
-  invoke_object_method_at_offset_0x10_104406b8(*(void **)((int)param_1 + 0x18));
+  spi_port_driver_reset_regs(*(SpiPortDriver **)((int)param_1 + 0x18));
+  spi_port_driver_pin0_set_data(*(SpiPortDriver **)((int)param_1 + 0x18));
   invoke_object_method_at_offset_0x10_10440712(*(void **)((int)param_1 + 0x18));
-  call_subroutine_on_field_0x10(*(void **)((int)param_1 + 0x18));
+  spi_port_driver_pin0_set_gpio_mode(*(SpiPortDriver **)((int)param_1 + 0x18));
   invoke_object_method_at_offset_0x18_10440820(*(void **)((int)param_1 + 0x18));
   invoke_object_method_at_offset_0x18_1044087a(*(void **)((int)param_1 + 0x18));
   call_subroutine_on_field_0x18_104407d8(*(void **)((int)param_1 + 0x18));

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_mutex.h"
+#include "spi_port_driver.h"
 
 void write_byte_to_device_register(void *param_1,uint8_t param_2,byte param_3,int param_4)
 
@@ -24,20 +25,20 @@ void write_byte_to_device_register(void *param_1,uint8_t param_2,byte param_3,in
   *(byte *)((int)param_1 + param_4 + 0x24) = param_3;
   call_five_methods_on_object_field(param_1,0x400b);
   call_helper_on_field_2c_10443e4e(param_1);
-  spi_write_byte(*(void **)((int)param_1 + 0x18),param_2);
-  spi_start_xfer(*(void **)((int)param_1 + 0x18));
-  iVar1 = check_status_bit_0x800(*(uint32_t *)((int)param_1 + 0x18));
+  spi_write_byte(*(SpiPortDriver **)((int)param_1 + 0x18),param_2);
+  spi_start_xfer(*(SpiPortDriver **)((int)param_1 + 0x18));
+  iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
   while (iVar1 == 0) {
-    iVar1 = check_status_bit_0x800(*(uint32_t *)((int)param_1 + 0x18));
+    iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
   }
-  clear_bit_10_of_word_at_offset_0x20(*(uint32_t *)((int)param_1 + 0x18));
-  spi_write_byte(*(void **)((int)param_1 + 0x18),param_3);
-  spi_start_xfer(*(void **)((int)param_1 + 0x18));
-  iVar1 = check_status_bit_0x800(*(uint32_t *)((int)param_1 + 0x18));
+  spi_port_driver_clear_rx_flag(*(SpiPortDriver **)((int)param_1 + 0x18));
+  spi_write_byte(*(SpiPortDriver **)((int)param_1 + 0x18),param_3);
+  spi_start_xfer(*(SpiPortDriver **)((int)param_1 + 0x18));
+  iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
   while (iVar1 == 0) {
-    iVar1 = check_status_bit_0x800(*(uint32_t *)((int)param_1 + 0x18));
+    iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
   }
-  clear_bit_10_of_word_at_offset_0x20(*(uint32_t *)((int)param_1 + 0x18));
+  spi_port_driver_clear_rx_flag(*(SpiPortDriver **)((int)param_1 + 0x18));
   call_helper_on_field_2c_10443e3c(param_1);
   call_seven_helpers_on_subobject(param_1);
   if (param_4 == 0) {
