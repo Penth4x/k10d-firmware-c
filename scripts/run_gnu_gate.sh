@@ -334,6 +334,11 @@ CALLTGT_RC=0
 python3 "$SCRIPT_DIR/check_call_targets.py" --self-test --git-changed --cand "$BIN" --map "$CAND_MAP" --stock "$STOCK" | tee "$OUTDIR/check_call_targets.txt" || CALLTGT_RC=$?
 echo ""
 
+echo "[48/51] Running check_stale_objects.py (HARD check)..."
+STALEOBJ_RC=0
+python3 "$SCRIPT_DIR/check_stale_objects.py" --self-test --bin "$BIN" | tee "$OUTDIR/check_stale_objects.txt" || STALEOBJ_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
 echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
@@ -590,6 +595,10 @@ if [ "$UNALDEREF_RC" -ne 0 ]; then
 fi
 if [ "$CALLTGT_RC" -ne 0 ]; then
     echo "  FAIL: check_call_targets.py reported binary-vs-stock direct call-target mismatches (rc=$CALLTGT_RC)"
+    GATE_FAIL=1
+fi
+if [ "$STALEOBJ_RC" -ne 0 ]; then
+    echo "  FAIL: check_stale_objects.py reported stale or orphaned object files (rc=$STALEOBJ_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then

@@ -177,14 +177,18 @@ $(OUT)/syms_linker.inc: cpu/gen/syms.asm cpu/gen/named_data.asm scripts/gen_syms
 	@python3 scripts/gen_syms_linker.py $@
 
 $(OUT)/link.cmd: $(GEN) k10d-gnu.lk scripts/gen_link_cmd.py
+	@mkdir -p $(OUT)
 	@python3 scripts/gen_link_cmd.py $(CODEBASE) > $@
-	@echo "link.cmd: $(shell wc -l < $@) section-start args"
+	@echo "link.cmd: $$(wc -l < $@) section-start args"
 
-# C compile — record failures, don't halt (we want the full failure count)
+# C compile — record failures, don't halt (we want the full failure count).
+# -MMD -MP -MF $@.d emits header dependencies so editing funcs.h or any class
+# header automatically recompiles every affected .c TU (prevents stale .o
+# masking -Werror=implicit-function-declaration or layout changes).
 $(COBJ)/%.o: cpu/src/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
-	@$(CC) $(CFLAGS) -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@; touch $@.FAIL; }
+	@$(CC) $(CFLAGS) -MMD -MP -MF $@.d -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@ $@.d; touch $@.FAIL; }
 
 # RAM flasher: rename .text -> .flasher (and .rodata* -> .flasher) so the
 # linker script can pin it at 0x80000448 AT(0x10000200). gcc ignores fcc's
@@ -194,7 +198,7 @@ $(COBJ)/%.o: cpu/src/%.c
 $(COBJ)/000_ram_flasher/%.o: cpu/src/000_ram_flasher/%.c
 	@mkdir -p $(dir $@)
 	@rm -f $@.FAIL
-	@$(CC) $(CFLAGS) -fno-function-sections -fno-data-sections -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@; touch $@.FAIL; }
+	@$(CC) $(CFLAGS) -fno-function-sections -fno-data-sections -MMD -MP -MF $@.d -c -o $@ $< 2> $@.err || { echo "COMPILE FAIL $<"; head -2 $@.err; rm -f $@ $@.d; touch $@.FAIL; }
 	@for s in .rodata .rodata.*; do \
 	  $(OBJCOPY) --rename-section $$s=.flasher $@ 2>/dev/null || true; \
 	done
@@ -228,3 +232,7 @@ clean:
 check-self-add:
 	@echo "Checking for GCC backend bug pattern (ldi negative-constant + self-add)..."
 	@python3 scripts/check_self_add.py $(OUT)/firmware_gnu.elf
+
+# Include GCC -MMD -MP header dependency files for every C object (-MF $@.d -> <obj>.o.d).
+DEPS := $(addsuffix .d,$(COBJS))
+-include $(DEPS)
