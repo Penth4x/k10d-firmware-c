@@ -57,14 +57,90 @@ static uint32_t g_fb_base;
 static uint32_t g_disp_layer_drv;
 static lv_display_t *g_disp;
 
-uint32_t k10d_lvgl_get_front_fb(void) {
-    return g_fb_addrs[g_back_idx ^ 1U];
-}
-
 static inline uint8_t clamp_u8(int32_t v) {
     if (v < 0) return 0;
     if (v > 255) return 255;
     return (uint8_t)v;
+}
+
+uint32_t k10d_lvgl_get_front_fb(void) {
+    return g_fb_addrs[g_back_idx ^ 1U];
+}
+
+/* Render a 640x480 YCbCr420 scene directly into Hardware Layer A (0x8FA7AC00)
+ * evaluated live through the Milbeaut PRIME 3x3 12-bit Q2.10 CCM MMIO registers
+ * at 0x40100402..0x40100412. Proves true dual-plane hardware alpha compositing! */
+void k10d_layer_a_render_ccm_scene(void) {
+    int32_t m[9];
+    for (int i = 0; i < 9; i++) {
+        uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
+        m[i] = (raw & 0x800U) ? (int32_t)(raw | 0xfffff000U) : (int32_t)raw;
+    }
+    uint8_t *ya  = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_Y_OFF);
+    uint8_t *cba = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CB_OFF);
+    uint8_t *cra = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CR_OFF);
+
+    for (int32_t y = 0; y < K10D_LCD_H; y += 2) {
+        uint8_t *y0 = ya + y * K10D_LCD_W;
+        uint8_t *y1 = ya + (y + 1) * K10D_LCD_W;
+        uint8_t *cb = cba + (y >> 1) * (K10D_LCD_W >> 1);
+        uint8_t *cr = cra + (y >> 1) * (K10D_LCD_W >> 1);
+        for (int32_t x = 0; x < K10D_LCD_W; x += 2) {
+            int32_t r, g, b;
+            /* Mountain horizon profile (pure integer triangle wave) */
+            int32_t peak1 = 220 - ((x < 220) ? (x >> 1) : ((x < 440) ? ((440 - x) >> 1) : 0));
+            int32_t peak2 = 250 - ((x > 260 && x < 580) ? ((x < 420) ? ((x - 260) * 3 >> 2) : ((580 - x) * 3 >> 2)) : 0);
+            int32_t mtn_y = (peak1 < peak2) ? peak1 : peak2;
+            /* Glowing sun disc around (470, 145) */
+            int32_t dx = x - 470, dy = y - 145;
+            int32_t d2 = dx * dx + dy * dy;
+
+            if (y < 290) {
+                if (y >= mtn_y) {
+                    int32_t shade = (y - mtn_y) >> 1;
+                    r = 48 + (shade >> 2);
+                    g = 74 + (shade >> 2);
+                    b = 58 + (shade >> 2);
+                    if (y < mtn_y + 18 && peak1 <= peak2) { r += 75; g += 65; b += 60; }
+                } else if (d2 < 900) {
+                    r = 252; g = 218; b = 128;
+                } else {
+                    /* Shift-only sky gradient (zero software division on FR30!) */
+                    int32_t t = (y * 226) >> 8;
+                    r = 44 + ((t * 170) >> 8);
+                    g = 78 + ((t * 92) >> 8);
+                    b = 158 + (((256 - t) * 70) >> 8);
+                    if (d2 < 8000) { r += 40; g += 26; }
+                }
+            } else {
+                int32_t ry = 256 - ((y - 290) >> 1);
+                if (ry < 0) ry = 0;
+                int32_t rip = (((x + y * 3) & 15) < 8) ? 10 : -8;
+                r = 36 + ((ry * 90) >> 8) + rip;
+                g = 68 + ((ry * 65) >> 8) + rip;
+                b = 112 + ((ry * 55) >> 8);
+                if (x > 430 && x < 510 && ((y & 6) == 0)) { r += 95; g += 75; b += 25; }
+            }
+            if (r < 0) r = 0; else if (r > 255) r = 255;
+            if (g < 0) g = 0; else if (g > 255) g = 255;
+            if (b < 0) b = 0; else if (b > 255) b = 255;
+
+            /* Live Milbeaut PRIME 3x3 CCM transform */
+            int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
+            int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
+            int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+            if (ro < 0) ro = 0; else if (ro > 255) ro = 255;
+            if (go < 0) go = 0; else if (go > 255) go = 255;
+            if (bo < 0) bo = 0; else if (bo > 255) bo = 255;
+
+            uint8_t yv = clamp_u8(( 77 * ro + 150 * go +  29 * bo) >> 8);
+            y0[x] = yv; y0[x + 1] = yv;
+            y1[x] = yv; y1[x + 1] = yv;
+            int32_t hx = x >> 1;
+            cb[hx] = clamp_u8(((-43 * ro -  85 * go + 128 * bo) >> 8) + 128);
+            cr[hx] = clamp_u8(((128 * ro - 107 * go -  21 * bo) >> 8) + 128);
+        }
+    }
 }
 
 static inline void rgb565_to_rgb888(uint16_t px, int32_t *r, int32_t *g, int32_t *b) {
@@ -114,11 +190,12 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
 
         for (int32_t x = x1; x <= x2; x += 2) {
             int32_t sx = x - area->x1;
+            uint16_t p0 = row0[sx], p1 = row0[sx + 1], p2 = row1[sx], p3 = row1[sx + 1];
             int32_t r0, g0, b0, r1, g1, b1, r2, g2, b2, r3, g3, b3;
-            rgb565_to_rgb888(row0[sx],     &r0, &g0, &b0);
-            rgb565_to_rgb888(row0[sx + 1], &r1, &g1, &b1);
-            rgb565_to_rgb888(row1[sx],     &r2, &g2, &b2);
-            rgb565_to_rgb888(row1[sx + 1], &r3, &g3, &b3);
+            rgb565_to_rgb888(p0, &r0, &g0, &b0);
+            rgb565_to_rgb888(p1, &r1, &g1, &b1);
+            rgb565_to_rgb888(p2, &r2, &g2, &b2);
+            rgb565_to_rgb888(p3, &r3, &g3, &b3);
 
             yd0[x]     = clamp_u8(( 77 * r0 + 150 * g0 +  29 * b0) >> 8);
             yd0[x + 1] = clamp_u8(( 77 * r1 + 150 * g1 +  29 * b1) >> 8);
@@ -131,8 +208,14 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
             int32_t hx = x >> 1;
             cbd[hx] = clamp_u8(((-43 * ra -  85 * ga + 128 * ba) >> 8) + 128);
             crd[hx] = clamp_u8(((128 * ra - 107 * ga -  21 * ba) >> 8) + 128);
-            ad0[hx] = 0xff;
-            ad1[hx] = 0xff;
+            /* 4-bit hardware alpha: 0xF81F (0xFF00FF) = 0x0 transparent (shows Layer A!),
+             * 0x0842 (0x080810) = 0xB translucent HUD glass, all else = 0xF opaque. */
+            uint8_t a0 = (p0 == 0xf81fU) ? 0x0U : ((p0 == 0x0842U) ? 0xbU : 0xfU);
+            uint8_t a1 = (p1 == 0xf81fU) ? 0x0U : ((p1 == 0x0842U) ? 0xbU : 0xfU);
+            uint8_t a2 = (p2 == 0xf81fU) ? 0x0U : ((p2 == 0x0842U) ? 0xbU : 0xfU);
+            uint8_t a3 = (p3 == 0xf81fU) ? 0x0U : ((p3 == 0x0842U) ? 0xbU : 0xfU);
+            ad0[hx] = (uint8_t)((a0 << 4) | a1);
+            ad1[hx] = (uint8_t)((a2 << 4) | a3);
         }
     }
 

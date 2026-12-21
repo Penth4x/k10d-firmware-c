@@ -93,6 +93,7 @@ extern uint32_t      osd_display_driver_get_layer_a_fb(void *self);
 extern uint32_t      osd_display_driver_get_layer_b_fb(void *self);
 extern void          osd_display_driver_set_brightness(void *self, uint32_t level);
 extern uint32_t      k10d_lvgl_get_front_fb(void);
+extern void          k10d_layer_a_render_ccm_scene(void);
 extern void          cpucom_status_get_pkt_s(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_v(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_fh(void *status_ch, void *dst_pkt);
@@ -409,6 +410,12 @@ static int l_cam_append_sd_file(lua_State *L) {
 
 static int l_cam_sd_led(lua_State *L) {
     set_sd_activity_led(lua_toboolean(L, 1) ? 1 : 0);
+    return 0;
+}
+
+static int l_cam_layer_a_preview(lua_State *L) {
+    (void)L;
+    k10d_layer_a_render_ccm_scene();
     return 0;
 }
 
@@ -945,6 +952,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"set_lcd_brightness",l_cam_set_lcd_brightness},
     {"hw_sensors",        l_cam_hw_sensors},
     {"sd_led",            l_cam_sd_led},
+    {"layer_a_preview",   l_cam_layer_a_preview},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -983,7 +991,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "      { name = 'Quality Level',       sid = 0x52, vals = {'*** Best', '** Better', '* Good'}, idx = 1, offset = 0 },\n"
 "      { name = 'Color Space',         sid = 0x54, vals = {'sRGB', 'AdobeRGB'}, idx = 1, offset = 0 },\n"
 "      { name = 'Image Tone',          vals = {'Bright', 'Natural'}, idx = 2 },\n"
-"      { name = 'Digital Preview',     vals = {'Optical', 'Digital'}, idx = 2 },\n"
+"      { name = 'Digital Preview',     action = 'preview', vals = {'Open Layer A ->'}, idx = 1 },\n"
 "    }\n"
 "  },\n"
 "  {\n"
@@ -1485,6 +1493,31 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.render()\n"
 "end\n"
 "\n"
+"local function draw_preview()\n"
+"  cam.layer_a_preview()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)\n"
+"  local lens = m42_lenses[m42_idx]\n"
+"  local r = recipes[recipe_idx]\n"
+"  local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)\n"
+"  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
+"  -- Top frosted-glass HUD bar (0x080810 -> RGB565 0x0842 -> 4-bit alpha 0xB!)\n"
+"  ui.box(0, 0, 640, 44, 0x080810, 0xD49B2A, 0, 1)\n"
+"  ui.label('DIGITAL PREVIEW [LAYER A+B]', 16, 12, 0xFFFFFF, 16)\n"
+"  ui.label('CCM: ' .. r.name .. ' [' .. r.tag .. ']', 340, 12, 0xF5C76B, 16)\n"
+"  -- 2.39:1 Anamorphic cinema frame-guide bars & center SAFOX MF bracket\n"
+"  ui.box(0, 100, 640, 2, 0xF5C76B, 0xF5C76B, 0, 0)\n"
+"  ui.box(0, 378, 640, 2, 0xF5C76B, 0xF5C76B, 0, 0)\n"
+"  ui.box(10, 105, 98, 22, 0x080810, 0xF5C76B, 3, 1)\n"
+"  ui.label('2.39:1 CINE', 17, 108, 0xF5C76B, 14)\n"
+"  ui.box(296, 216, 48, 48, 0xFF00FF, mf_locked and 0x00FF88 or 0xF5C76B, 0, 2)\n"
+"  -- Bottom frosted-glass exposure telemetry strip\n"
+"  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)\n"
+"  ui.label(tv_table[tv_i] .. '   F ' .. lens.stops[lens.stop_i] .. '   ' .. fn_items.right.vals[fn_items.right.idx] .. '   ' .. lens.name, 16, 434, 0xFFFFFF, 16)\n"
+"  ui.label('U/D: Switch Film CCM Live  |  DISP: Telemetry  |  MENU: Back', 16, 456, 0x9AA5B4, 14)\n"
+"  ui.render()\n"
+"end\n"
+"\n"
 "function on_draw()\n"
 "  if screen == 'info' then draw_info()\n"
 "  elseif screen == 'fn' then draw_fn()\n"
@@ -1493,6 +1526,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  elseif screen == 'lut' then draw_lut_menu()\n"
 "  elseif screen == 'lab' then draw_lab()\n"
 "  elseif screen == 'shots' then draw_shots()\n"
+"  elseif screen == 'preview' then draw_preview()\n"
 "  elseif screen == 'diag' then draw_diag()\n"
 "  else draw_menu() end\n"
 "end\n"
@@ -1503,9 +1537,21 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    on_draw()\n"
 "    return\n"
 "  end\n"
-"  if ev.ael or ev.disp then\n"
+"  if ev.disp then\n"
+"    screen = (screen == 'preview') and 'info' or 'preview'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if ev.ael then\n"
 "    screen = (screen == 'diag') and 'info' or 'diag'\n"
 "    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if screen == 'preview' then\n"
+"    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
+"    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
+"    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
+"    if ev.shutter_half then mf_locked = not mf_locked; on_draw(); return end\n"
 "    return\n"
 "  end\n"
 "  if screen == 'lut' then\n"
@@ -1670,6 +1716,10 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    if items[row_idx].action == 'shots' then\n"
 "      load_shot_log()\n"
 "      screen = 'shots'\n"
+"      on_draw()\n"
+"      return\n"
+"    elseif items[row_idx].action == 'preview' then\n"
+"      screen = 'preview'\n"
 "      on_draw()\n"
 "      return\n"
 "    end\n"
