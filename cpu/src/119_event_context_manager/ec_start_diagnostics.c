@@ -20,13 +20,13 @@ void ec_start_diagnostics(cls_1059f284 *param_1)
 
 {
   if (param_1->field_0x2c != 0) {
-    rtos_task_start((cls_105a2c1c *)((param_1->field_0x2c + 4)));
+    rtos_task_start((RtosTask *)((param_1->field_0x2c + 4)));
   }
   if (param_1->field_0x4 != 0) {
-    rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 8)));
+    rtos_task_start((RtosTask *)((param_1->field_0x4 + 8)));
   }
   if (param_1->field_0x38 != 0) {
-    rtos_task_start((cls_105a2c1c *)((param_1->field_0x38 + 4)));
+    rtos_task_start((RtosTask *)((param_1->field_0x38 + 4)));
   }
   return;
 }

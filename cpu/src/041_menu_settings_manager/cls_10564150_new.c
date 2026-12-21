@@ -20,7 +20,7 @@ uint32_t * cls_10564150_new(cls_10564150 *_self_p1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0xdc), param_1 != (uint32_t *)0x0)) {
     cls_1059e100_new(param_1);
-    rtos_task_new((cls_105a2c1c *)(param_1 + 1));
+    rtos_task_new((RtosTask *)(param_1 + 1));
     cls_1059e490_new((cls_1059e490 *)(param_1 + 6));
     cls_1059e478_new(param_1 + 7);
     rtos_alarm_new((RtosAlarm *)(param_1 + 8));

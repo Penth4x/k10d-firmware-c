@@ -214,7 +214,7 @@ void osd_display_driver_fill_rect(OsdDisplayDriver *self, uint32_t dst_addr,
   _cfg_30.w = width;
   _cfg_30.val = fill_val;
   eventflag_clr_flg(evflag, 0x10000);
-  rtos_msg_task_send((int)self->dma_queue + 8, &_cfg_30.owner, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->dma_queue + 8), &_cfg_30.owner, 0x2);
   eventflag_wai_flg(evflag, 0x10000, &_cfg_30.wait_out, _DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(evflag, 0x10000);
   virtual_destructor_free_10428222(&_cfg_30.owner, 2);
@@ -276,7 +276,7 @@ void osd_display_driver_blit_plane(OsdDisplayDriver *self, uint32_t src_addr,
   _cfg_38.addrs[1] = dst_addr;
   _cfg_38.w = width;
   eventflag_clr_flg(evflag, 0x20000);
-  rtos_msg_task_send((int)self->dma_queue + 8, &_cfg_38.owner, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->dma_queue + 8), &_cfg_38.owner, 0x2);
   eventflag_wai_flg(evflag, 0x20000, &_cfg_38.wait_out, _DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(evflag, 0x20000);
   virtual_destructor_free_10428222(&_cfg_38.owner, 2);

@@ -20,6 +20,6 @@ uint32_t init_object_with_two_helpers_1050a9e2(cls_105d5470 *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x28,0);
-  rtos_task_alloc_and_create((cls_105a2c1c *)&param_1->field_0x8,0x10,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)&param_1->field_0x8,0x10,0x1000,4);
   return 1;
 }

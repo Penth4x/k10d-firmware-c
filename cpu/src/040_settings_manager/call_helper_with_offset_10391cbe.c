@@ -21,6 +21,6 @@ void call_helper_with_offset_10391cbe(void)
   int iVar1;
   
   iVar1 = get_or_create_sram_object_1040a240();
-  rtos_task_start((cls_105a2c1c *)((iVar1 + 4)));
+  rtos_task_start((RtosTask *)((iVar1 + 4)));
   return;
 }

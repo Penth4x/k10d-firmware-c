@@ -34,7 +34,7 @@ CpucomIrq15Task *cpucom_irq15_task_new(CpucomIrq15Task *self)
     cls_1059e4e0_new(&self->vtable);
     cls_1059e478_new(&self->cb_vtable);
     cls_1059e458_new((cls_1059e458 *)(void *)&self->observer_vtable);
-    rtos_task_new((cls_105a2c1c *)(void *)self->task_obj);
+    rtos_task_new((RtosTask *)(void *)self->task_obj);
     cls_1059e408_new((cls_1059e408 *)(void *)self->irq_listener);
     self->vtable = 0x105a7ea0u;
     self->cb_vtable = 0x105a7ef0u;
@@ -65,7 +65,7 @@ void cpucom_irq15_task_delete(CpucomIrq15Task *self, uint flags)
     cpucom_msg_delete((CpucomMsg *)(uintptr_t)(self->idle_req), 2);
     cls_105a2af8_delete(self->wake_flg, 2);
     cls_1059e408_delete((cls_1059e408 *)(void *)self->irq_listener, 0);
-    rtos_task_delete(self->task_obj, 0);
+    rtos_task_delete((RtosTask *)(self->task_obj), 0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(void *)&self->cb_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)&self->vtable, 0);
@@ -84,7 +84,7 @@ uint32_t cpucom_irq15_task_init(CpucomIrq15Task *self)
   void *msg;
 
   wait_flg_obj((char *)self->wake_flg, 0);
-  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_obj, 7, 0x800, 4);
+  rtos_task_alloc_and_create((RtosTask *)self->task_obj, 7, 0x800, 4);
   msg = (void *)self->idle_req;
   cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(msg), 0);
   cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(msg), 0);

@@ -44,7 +44,7 @@ ModsetParser *modset_parser_new(ModsetParser *self)
 
   if (self != NULL || (self = (ModsetParser *)heap_alloc((void *)sizeof(ModsetParser)), self != NULL)) {
     svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)(void *)self));
-    rtos_task_new((cls_105a2c1c *)self->task_base);
+    rtos_task_new((RtosTask *)self->task_base);
     cls_1059e478_new((uint32_t *)&self->iface_base);
 
     self->vtable = MODSET_PARSER_VTABLE;
@@ -61,7 +61,7 @@ ModsetParser *modset_parser_new(ModsetParser *self)
     self->next_screen = 0;
 
     wait_flg_obj(self->wake_flg, 0);
-    rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base, 0x10, 0x1000, 4);
+    rtos_task_alloc_and_create((RtosTask *)self->task_base, 0x10, 0x1000, 4);
   }
   return self;
 }
@@ -81,7 +81,7 @@ void modset_parser_delete(ModsetParser *self, uint flags)
 
     cls_105a2af8_delete((void *)self->wake_flg, 2);
     reset_vtable_and_free_if_flagged_10428182(&self->iface_base, 0);
-    rtos_task_delete(self->task_base, 0);
+    rtos_task_delete((RtosTask *)(self->task_base), 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((uintptr_t)self), 0);
 
     if ((flags & 1) != 0) {

@@ -40,6 +40,6 @@ bool initialize_object_from_source_1047aae8(void *param_1,uint32_t *param_2)
   *(uint32_t *)((int)param_1 + 0x60) = *(uint32_t *)(iVar1 + 4);
   wait_flg_obj((char *)((int)param_1 + 0x24),0);
   wait_flg_obj((char *)((int)param_1 + 0x2c),0x80000000/*SDRAM*/);
-  iVar1 = rtos_task_alloc_and_create((cls_105a2c1c *)(((int)param_1 + 4)),0x14,0x1800,4);
+  iVar1 = rtos_task_alloc_and_create((RtosTask *)(((int)param_1 + 4)),0x14,0x1800,4);
   return 0 < iVar1;
 }

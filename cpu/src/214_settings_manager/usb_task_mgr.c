@@ -135,7 +135,7 @@ void usb_task_mgr_teardown(UsbTaskMgr *self)
  * @end */
 void usb_task_mgr_diag_stack(UsbTaskMgr *self)
 {
-  rtos_task_start((cls_105a2c1c *)self->event_task);
+  rtos_task_start((RtosTask *)self->event_task);
   return;
 }
 

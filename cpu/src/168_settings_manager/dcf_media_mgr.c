@@ -124,7 +124,7 @@ void dcf_media_mgr_stop(DcfMediaMgr *self)
 void dcf_media_mgr_diag_stack(DcfMediaMgr *self)
 
 {
-  rtos_task_start((cls_105a2c1c *)((char *)self->media_handler + 4));
+  rtos_task_start((RtosTask *)((char *)self->media_handler + 4));
   return;
 }
 

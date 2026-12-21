@@ -36,7 +36,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x74), 1, 1);
   wait_flg_obj((char *)((int)obj + 0x7c), 0);
   wait_flg_obj((char *)((int)obj + 0x84), 0);
-  rtos_task_alloc_and_create((cls_105a2c1c *)(((int)obj + 8)), 10, 0x2000, 4);
+  rtos_task_alloc_and_create((RtosTask *)(((int)obj + 8)), 10, 0x2000, 4);
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x44), 1, 1);
   pv_alloc_ = heap_alloc((void *)0x40);
   heap_ptr = (uintptr_t)pv_alloc_;

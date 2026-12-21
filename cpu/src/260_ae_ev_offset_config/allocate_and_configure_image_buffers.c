@@ -196,11 +196,11 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
   iVar4 = (uint)(uVar2 >> 7) * 0x20;
   iVar5 = (uint)(uVar3 >> 7) * 0x20;
   pvVar14 = (void *)get_system_heap();
-  pvVar14 = (void *)mempool_get_block(pvVar14,(void *)(iVar4 * iVar5),0);
+  pvVar14 = (void *)mempool_get_block((RtosHeapPool *)pvVar14,(void *)(iVar4 * iVar5),0);
   if (pvVar14 != 0) {
     pvVar15 = (void *)get_system_heap();
     uVar1 = (uint)uVar3 * (uint)uVar2;
-    pvVar15 = (void *)mempool_get_block(pvVar15,(void *)(uVar1 * 2),0);
+    pvVar15 = (void *)mempool_get_block((RtosHeapPool *)pvVar15,(void *)(uVar1 * 2),0);
     if (pvVar15 != 0) {
       uVar6 = *(uint32_t *)((int)param_2 + 4);
       uVar7 = *(uint32_t *)((int)param_2 + 8);
@@ -356,7 +356,7 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       _cfg_cc.puStack_b8 = &_cfg_104.auStack_104[0];
       _cfg_cc.puStack_b4 = &_cfg_e8.uStack_e8;
       eventflag_clr_flg(puVar9,1);
-      rtos_msg_task_send(*(int *)(param_1 + 0x30) + 8, &_cfg_cc.iStack_cc, 0x2);
+      rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x30) + 8), &_cfg_cc.iStack_cc, 0x2);
       eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar9,1);
       *puVar18 = uVar6;
@@ -366,10 +366,10 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       *(ushort *)((int)puVar18 + 0x12) = uVar3;
       send_three_payload_blocks((int)(param_1),(void *)(pvVar15),(void *)(pvVar16),(void *)(iVar17),(uint32_t)(*puVar18),(uint32_t)(puVar18[1]),(uint32_t)(puVar18[2]), (ushort)(*(ushort *)((int)puVar18 + 0xe)),(uint16_t)(*(uint16_t *)((int)puVar18 + 0x12)));
       pvVar16 = (void *)get_system_heap();
-      mempool_release_block(pvVar16,pvVar15);
+      mempool_release_block((RtosHeapPool *)pvVar16,pvVar15);
     }
     pvVar15 = (void *)get_system_heap();
-    mempool_release_block(pvVar15,pvVar14);
+    mempool_release_block((RtosHeapPool *)pvVar15,pvVar14);
   }
   virtual_destructor_free_10428222(&_cfg_cc.iStack_cc,2);
   return;

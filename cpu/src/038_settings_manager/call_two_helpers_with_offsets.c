@@ -21,8 +21,8 @@ void call_two_helpers_with_offsets(cls_1055a4d4 *param_1)
 {
   int iVar1;
   
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
+  rtos_task_start((RtosTask *)((param_1->field_0x4 + 0x1c)));
   iVar1 = get_or_init_singleton_1036e58a();
-  rtos_task_start((cls_105a2c1c *)((iVar1 + 0x14)));
+  rtos_task_start((RtosTask *)((iVar1 + 0x14)));
   return;
 }

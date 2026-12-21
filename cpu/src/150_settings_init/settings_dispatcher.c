@@ -25,7 +25,7 @@ SettingsDispatcher *settings_dispatcher_new(SettingsDispatcher *self)
       (self = (SettingsDispatcher *)heap_alloc((void *)sizeof(SettingsDispatcher)),
        self != (SettingsDispatcher *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    rtos_msg_task_new((cls_105a2b50 *)self->task_ctx);
+    rtos_msg_task_new((RtosMsgTask *)self->task_ctx);
     cls_1059e478_new(&self->ack_vtable);
     cls_1059e4b0_new((cls_1059e4b0 *)&self->client_vtable);
     self->vtable = 0x105a8d00/*ROM*/;
@@ -64,7 +64,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
     cls_105a2bf8_delete(&self->sem_obj, 2);
     reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->client_vtable, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->ack_vtable, 0);
-    rtos_msg_task_delete((cls_105a2b50 *)self->task_ctx, 0);
+    rtos_msg_task_delete((RtosMsgTask *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -88,7 +88,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
  * @end */
 uint32_t settings_dispatcher_init(SettingsDispatcher *self)
 {
-  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_ctx, 0x12, 0x2000, 4);
+  rtos_task_alloc_and_create((RtosTask *)self->task_ctx, 0x12, 0x2000, 4);
   forward_three_args_to_helper_10459edc((uint32_t *)&self->sem_obj, 8, 8);
   wait_flg_obj((char *)&self->flg_obj, 0);
   return 1;
@@ -146,7 +146,7 @@ uint32_t settings_dispatcher_post(SettingsDispatcher *self, uint32_t caller_cb, 
       msg[3] = 0;
       msg[0] = caller_cb;
       msg[1] = snap_ptr;
-      rtos_msg_task_send((int)(uintptr_t)self->task_ctx, (void *)msg, 0x2);
+      rtos_msg_task_send((RtosMsgTask *)((int)(uintptr_t)self->task_ctx), (void *)msg, 0x2);
     }
     ret = 1;
   }
@@ -197,10 +197,10 @@ bool settings_dispatcher_register_slot(SettingsDispatcher *self, int slot_idx, v
  * @end */
 uint32_t settings_dispatcher_wait_idle(SettingsDispatcher *self)
 {
-  int busy = rtos_msg_task_has_pending((int)(uintptr_t)self->task_ctx);
+  int busy = rtos_msg_task_has_pending((RtosMsgTask *)((int)(uintptr_t)self->task_ctx));
   while (busy != 0) {
     check_kernel_call_success_10459fea(0x1);
-    busy = rtos_msg_task_has_pending((int)(uintptr_t)self->task_ctx);
+    busy = rtos_msg_task_has_pending((RtosMsgTask *)((int)(uintptr_t)self->task_ctx));
   }
   return 1;
 }
@@ -229,14 +229,14 @@ uint32_t settings_dispatcher_reset_all(SettingsDispatcher *self)
   int queued_obj;
 
   queued_obj = 0;
-  pending = rtos_msg_task_recv_poll((int)(uintptr_t)self->task_ctx, &queued_obj);
+  pending = rtos_msg_task_recv_poll((RtosMsgTask *)((int)(uintptr_t)self->task_ctx), &queued_obj);
   while (pending != 0) {
     if (queued_obj != 0) {
       (((vtbl_entry *)(*(int *)(queued_obj + 0x10)))[1].fn)
                 ((int)((vtbl_entry *)(*(int *)(queued_obj + 0x10)))[1].adj + queued_obj, 3);
     }
     check_kernel_call_success_10459fea(0x1);
-    pending = rtos_msg_task_recv_poll((int)(uintptr_t)self->task_ctx, &queued_obj);
+    pending = rtos_msg_task_recv_poll((RtosMsgTask *)((int)(uintptr_t)self->task_ctx), &queued_obj);
   }
   snap = (SettingsSnapshot *)heap_alloc((void *)sizeof(SettingsSnapshot));
   if (snap != (SettingsSnapshot *)0x0) {

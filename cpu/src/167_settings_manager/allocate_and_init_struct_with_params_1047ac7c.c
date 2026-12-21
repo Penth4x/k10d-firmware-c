@@ -26,6 +26,6 @@ void allocate_and_init_struct_with_params_1047ac7c(int param_1,uint32_t param_2,
   *(uint32_t *)((int)iVar1 + 8) = param_2;
   *(uint32_t *)((int)iVar1 + 4) = 2;
   **(uint32_t **)((int)iVar1 + 0xc) = param_3;
-  rtos_msg_task_send(param_1 + 4, (void *)iVar1, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)(param_1 + 4), (void *)iVar1, 0x2);
   return;
 }

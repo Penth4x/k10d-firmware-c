@@ -24,14 +24,14 @@ ReleaseAgingScreen *release_aging_screen_new(ReleaseAgingScreen *self)
       (self = (ReleaseAgingScreen *)heap_alloc((void *)sizeof(ReleaseAgingScreen)),
        self != (ReleaseAgingScreen *)0x0)) {
     svc_screen_base_new((SvcScreenBase *)self);
-    rtos_task_new((cls_105a2c1c *)self->base.task_base);
+    rtos_task_new((RtosTask *)self->base.task_base);
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3928/*ROM*/;
     self->base.task_vtable = (uint32_t)(uintptr_t)&DAT_105b3958/*ROM*/;
     cls_105a2af8_new((cls_105a2af8 *)self->base.wake_flg);
     self->base.done_flag = 0;
     self->fast_mode = 0;
     wait_flg_obj(self->base.wake_flg, 0);
-    rtos_task_alloc_and_create((cls_105a2c1c *)self->base.task_base, 0x10, 0x1000, 4);
+    rtos_task_alloc_and_create((RtosTask *)self->base.task_base, 0x10, 0x1000, 4);
   }
   return self;
 }
@@ -51,7 +51,7 @@ void release_aging_screen_delete(ReleaseAgingScreen *self, uint flags)
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3928/*ROM*/;
     self->base.task_vtable = (uint32_t)(uintptr_t)&DAT_105b3958/*ROM*/;
     cls_105a2af8_delete((cls_105a2af8 *)self->base.wake_flg, 2);
-    rtos_task_delete((cls_105a2c1c *)self->base.task_base, 0);
+    rtos_task_delete((RtosTask *)self->base.task_base, 0);
     svc_screen_base_delete((SvcScreenBase *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

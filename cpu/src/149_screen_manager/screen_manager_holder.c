@@ -86,7 +86,7 @@ void screen_mgr_holder_destroy(ScreenManagerHolder *self)
 void screen_mgr_holder_diag_stack(ScreenManagerHolder *self)
 {
   if (self->mgr != NULL) {
-    rtos_task_start((cls_105a2c1c *)self->mgr->task_obj);
+    rtos_task_start((RtosTask *)self->mgr->task_obj);
   }
 }
 

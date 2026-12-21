@@ -24,10 +24,10 @@ uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
   void *pvVar1;
   uint32_t uVar2;
   
-  rtos_task_alloc_and_create(&param_1->base_105a2c1c,0x10,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0xcc,0);
   pvVar1 = (void *)get_system_heap();
-  uVar2 = mempool_get_block(pvVar1,(void *)0x96100,0);
+  uVar2 = mempool_get_block((RtosHeapPool *)pvVar1,(void *)0x96100,0);
   param_1->field_0x98 = uVar2;
   param_1->field_0xa0 = 2;
   param_1->field_0xa4 = param_1->field_0x98;

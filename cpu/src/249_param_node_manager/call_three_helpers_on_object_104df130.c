@@ -20,7 +20,7 @@
 void call_three_helpers_on_object_104df130(cls_105bb2e4 *param_1)
 
 {
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
+  rtos_task_start((RtosTask *)((param_1->field_0x4 + 0x1c)));
   get_or_init_sram_block_10391bfa();
   call_helper_with_offset_10391cbe();
   return;

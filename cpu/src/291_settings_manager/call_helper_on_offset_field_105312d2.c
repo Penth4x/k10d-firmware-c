@@ -19,6 +19,6 @@
 uint32_t call_helper_on_offset_field_105312d2(cls_1061e0fc *param_1)
 
 {
-  rtos_task_alloc_and_create(&param_1->base_105a2b50.base_105a2c1c,0xf,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xf,0x1000,4);
   return 1;
 }

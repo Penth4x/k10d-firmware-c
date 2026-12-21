@@ -1143,10 +1143,10 @@ void ui_wait_copy_status(UiScreenBase *self)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = rtos_msg_task_recv_poll(*(int *)&self->event_ctx + 4,&uStack_c);
+  iVar1 = rtos_msg_task_recv_poll((RtosMsgTask *)(*(int *)&self->event_ctx + 4),&uStack_c);
   while (iVar1 != 0) {
     osd_event_entry_destroy((int *)(uStack_c),(uint)(3));
-    iVar1 = rtos_msg_task_recv_poll(*(int *)&self->event_ctx + 4,&uStack_c);
+    iVar1 = rtos_msg_task_recv_poll((RtosMsgTask *)(*(int *)&self->event_ctx + 4),&uStack_c);
   }
   do {
     iVar1 = get_ui_root_object();

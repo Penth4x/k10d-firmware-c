@@ -26,7 +26,7 @@ ExifFileTask *exif_file_task_new(ExifFileTask *self)
 
     cls_1059e4e0_new((uint32_t *)&self->vtable);
     cls_1059e478_new((uint32_t *)&self->progress_vtable);
-    rtos_msg_task_new((cls_105a2b50 *)self->task_head);
+    rtos_msg_task_new((RtosMsgTask *)self->task_head);
     self->vtable = EXIF_FILE_TASK_VTABLE_MAIN;
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
@@ -56,7 +56,7 @@ void exif_file_task_delete(ExifFileTask *self, uint flags)
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
     dcf_reply_buf_delete((DcfReplyBuf *)&self->status, 2);
-    rtos_msg_task_delete((cls_105a2b50 *)self->task_head, 0);
+    rtos_msg_task_delete((RtosMsgTask *)self->task_head, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->progress_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
     if ((flags & 1u) != 0) {
@@ -75,7 +75,7 @@ void exif_file_task_init(ExifFileTask *self)
   const vtbl_entry *vt;
   int i;
 
-  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_head, 0x14, 0x2000, 4);
+  rtos_task_alloc_and_create((RtosTask *)self->task_head, 0x14, 0x2000, 4);
   codec = (void *)exif_image_reader_base_new((ExifImageReaderBase *)(uintptr_t)((cls_105b56ec *)0));
   self->default_codec = codec;
   vt = *(const vtbl_entry **)((char *)codec + 0x10);
@@ -157,7 +157,7 @@ void exif_file_task_post_read(ExifFileTask *self, void *listener, void *record)
   req->listener = listener;
   req->op = 0;
   req->args[0] = (uint32_t)(uintptr_t)record;
-  rtos_msg_task_send((int)self->task_head, req, 2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_head), req, 2);
 }
 
 /* @k10d exif_file_task_post_open @ 0x1049aa36
@@ -180,7 +180,7 @@ void exif_file_task_post_open(ExifFileTask *self, void *listener, void *open_req
   req->op = 1;
   req->args[0] = (uint32_t)(uintptr_t)open_req;
   req->args[1] = (uint32_t)(uintptr_t)out_handle;
-  rtos_msg_task_send((int)self->task_head, req, 2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_head), req, 2);
 }
 
 /* @k10d exif_file_task_post_close @ 0x1049aa7a
@@ -203,7 +203,7 @@ void exif_file_task_post_close(ExifFileTask *self, void *listener, void *handle)
   req->listener = listener;
   req->op = 2;
   req->args[0] = (uint32_t)(uintptr_t)handle;
-  rtos_msg_task_send((int)self->task_head, req, 2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_head), req, 2);
 }
 
 /* @k10d exif_file_task_handle_request @ 0x1049aab6

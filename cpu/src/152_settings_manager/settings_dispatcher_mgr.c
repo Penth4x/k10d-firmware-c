@@ -107,7 +107,7 @@ void settings_disp_mgr_shutdown(SettingsDispatcherMgr *self)
 void settings_disp_mgr_diag_stack(SettingsDispatcherMgr *self)
 {
   if (self->dispatcher != (SettingsDispatcher *)0x0) {
-    rtos_task_start((cls_105a2c1c *)self->dispatcher->task_ctx);
+    rtos_task_start((RtosTask *)self->dispatcher->task_ctx);
   }
 }
 

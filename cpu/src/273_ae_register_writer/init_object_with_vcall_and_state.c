@@ -28,6 +28,6 @@ void init_object_with_vcall_and_state(int param_1,void *param_2)
   *(int *)((int)param_2 + 8) = param_1 + 4;
   *(uint32_t *)((int)param_2 + 0xc) = *(uint32_t *)((int)param_2 + 0x7fc);
   *(void **)((int)param_2 + 0x14) = param_2;
-  rtos_msg_task_send(*(int *)(param_1 + 0x3c) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x3c) + 8), (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

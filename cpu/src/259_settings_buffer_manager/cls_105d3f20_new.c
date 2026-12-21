@@ -19,7 +19,7 @@ uint32_t * cls_105d3f20_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x40), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
     cls_1059e478_new(param_1 + 1);
-    rtos_msg_task_new((cls_105a2b50 *)((param_1 + 2)));
+    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
     *param_1 = 0x105d3f20/*ROM*/;
     param_1[1] = 0x105d3f58/*ROM*/;
     param_1[6] = 0x105d3f70/*ROM*/;

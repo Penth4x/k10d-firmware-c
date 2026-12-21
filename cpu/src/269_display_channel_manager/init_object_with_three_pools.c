@@ -30,18 +30,18 @@ uint32_t init_object_with_three_pools(cls_105d51fc *param_1)
   forward_three_args_to_helper_10459d64(&param_1->field_0x308,1,0x1f);
   pvVar1 = (void *)get_system_heap();
   pvVar2 = (void *)return_constant_0x33((uint32_t)(&uStack_9));
-  uVar3 = mempool_get_block(pvVar1,pvVar2,0);
+  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1,pvVar2,0);
   param_1->field_0x310 = uVar3;
   pvVar1 = (void *)get_system_heap();
   pvVar2 = (void *)return_constant_0x5468((uint32_t)(&uStack_9));
-  uVar3 = mempool_get_block(pvVar1,pvVar2,0);
+  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1,pvVar2,0);
   param_1->field_0x314 = uVar3;
   pvVar1 = (void *)get_system_heap();
   pvVar2 = (void *)call_subroutine_and_return_0x2026((uint32_t)(&uStack_9));
-  uVar3 = mempool_get_block(pvVar1,pvVar2,0);
+  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1,pvVar2,0);
   param_1->field_0x318 = uVar3;
   param_1->field_0x24 = 0;
   param_1->field_0x58 = 1;
-  rtos_task_alloc_and_create(&param_1->base_105a2b50.base_105a2c1c,0xe,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xe,0x1000,4);
   return 1;
 }

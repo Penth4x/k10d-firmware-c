@@ -27,7 +27,7 @@ void cls_1059e128_delete(cls_1059e128 *param_1,uint param_2)
     param_1->field_0x34 = (uintptr_t)(&DAT_1059e248/*ROM*/);
     menu_state_iface_delete((MenuStateInterface *)&param_1->base_105b5224,0);
     reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
-    rtos_task_delete(&param_1->field_0x1c,0);
+    rtos_task_delete((RtosTask *)(&param_1->field_0x1c),0);
     cls_1059e3b0_delete((cls_1059e3b0 *)((uint8_t *)&param_1->field_0x4 + 0x4),0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);

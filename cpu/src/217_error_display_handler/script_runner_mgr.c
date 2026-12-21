@@ -115,7 +115,7 @@ void script_runner_mgr_stop(ScriptRunnerMgr *self)
  * @end */
 void script_runner_mgr_diag_stack(ScriptRunnerMgr *self)
 {
-  rtos_task_start(&self->task->task);
+  rtos_task_start((RtosTask *)(&self->task->task));
   return;
 }
 

@@ -168,7 +168,7 @@ void exif_file_mgr_stop(ExifFileMgr *self)
  * @end */
 void exif_file_mgr_dump_task_stack(ExifFileMgr *self)
 {
-  rtos_task_start((cls_105a2c1c *)self->task->task_head);
+  rtos_task_start((RtosTask *)self->task->task_head);
 }
 
 /* @k10d exif_file_mgr_get_task @ 0x1049afb4

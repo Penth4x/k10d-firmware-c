@@ -232,10 +232,10 @@ void cpucom_mgr_shutdown(CpucomMgr *self)
 void cpucom_mgr_diag_stacks(CpucomMgr *self)
 {
   if (self->task6 != (CpucomTask6 *)0x0) {
-    rtos_task_start((cls_105a2c1c *)self->task6->task_ctx);
+    rtos_task_start((RtosTask *)self->task6->task_ctx);
   }
   if (self->irq15_task != (CpucomIrq15Task *)0x0) {
-    rtos_task_start((cls_105a2c1c *)((char *)self->irq15_task + 0xc));
+    rtos_task_start((RtosTask *)((char *)self->irq15_task + 0xc));
   }
 }
 

@@ -54,7 +54,7 @@ void exif_write_subsystem_init(ExifWriteSubsystem *self)
   void *puVar2;
   
   pvVar1 = (void *)get_system_heap();
-  puVar2 = (void *)mempool_get_block(pvVar1,(void *)0x30000,2);
+  puVar2 = (void *)mempool_get_block((RtosHeapPool *)pvVar1,(void *)0x30000,2);
   self->work_buf = puVar2;
   exif_write_subsystem_init_jpegs(self);
   exif_write_subsystem_init_pef(self);
@@ -180,7 +180,7 @@ void exif_write_subsystem_stop(ExifWriteSubsystem *self)
     (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
   }
   pvVar3 = (void *)get_system_heap();
-  mempool_release_block((void *)(pvVar3),(void *)((int)(uintptr_t)self->work_buf));
+  mempool_release_block((RtosHeapPool *)(pvVar3),(void *)((int)(uintptr_t)self->work_buf));
   return;
 }
 
@@ -198,7 +198,7 @@ void exif_write_subsystem_stop(ExifWriteSubsystem *self)
 void exif_write_subsystem_diag_stack(ExifWriteSubsystem *self)
 
 {
-  rtos_task_start(&self->task->base_105a2b50.base_105a2c1c);
+  rtos_task_start((RtosTask *)(&self->task->base_105a2b50.base_105a2c1c));
   return;
 }
 

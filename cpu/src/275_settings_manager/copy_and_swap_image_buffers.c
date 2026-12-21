@@ -105,7 +105,7 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   frame_.iStack_40 = param_3;
   _cfg_20.puStack_14 = _cfg_20.puStack_1c;
   eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));
-  rtos_msg_task_send(iVar7 + 8, &_cfg_20.iStack_20, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)(iVar7 + 8), &_cfg_20.iStack_20, 0x2);
   eventflag_wai_flg((uint32_t *)0x8005a15c/*SDRAM*/,1,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));
   iVar4 = 0;

@@ -22,7 +22,7 @@ void cls_105d5584_delete(cls_105d5584 *param_1,uint param_2)
     ((uint32_t *)&(param_1->field_0xc))[4] = (uint32_t)(&DAT_105d5604/*ROM*/);
     cls_105a2af8_delete(&param_1->field_0x68,2);
     cls_105a2be0_delete(&param_1->field_0x60,2);
-    rtos_msg_task_delete(&param_1->base_105a2b50,0);
+    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);

@@ -16,7 +16,7 @@
 void call_two_offsets_on_two_members(cls_105d6450 *param_1)
 
 {
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 0x14)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0xc + 0xc)));
+  rtos_task_start((RtosTask *)((param_1->field_0x4 + 0x14)));
+  rtos_task_start((RtosTask *)((param_1->field_0xc + 0xc)));
   return;
 }

@@ -37,7 +37,7 @@ FactoryTestHost *factory_test_host_new(FactoryTestHost *self)
       (self = (FactoryTestHost *)heap_alloc((void *)0x64), self != NULL)) {
     cls_1059e4e0_new((uint32_t *)self);
     cls_1059e478_new((uint32_t *)self + 1);
-    rtos_task_new((cls_105a2c1c *)self->task_ctx);
+    rtos_task_new((RtosTask *)self->task_ctx);
     self->vtable = 0x105a9ac8/*ROM*/;
     self->iface_vtable = 0x105a9b00/*ROM*/;
     self->task_vtable = 0x105a9b18/*ROM*/;
@@ -79,7 +79,7 @@ void factory_test_host_delete(FactoryTestHost *self, uint flags)
     self->iface_vtable = 0x105a9b00/*ROM*/;
     self->task_vtable = 0x105a9b18/*ROM*/;
     cls_105a2af8_delete((cls_105a2af8 *)self->evflag, 2);
-    rtos_task_delete((cls_105a2c1c *)self->task_ctx, 0);
+    rtos_task_delete((RtosTask *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428182((void *)&self->iface_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((void *)&self->vtable, 0);
     if ((flags & 1) != 0) {
@@ -109,7 +109,7 @@ uint32_t factory_test_host_init(FactoryTestHost *self)
   int mgr;
 
   wait_flg_obj((void *)self->evflag, 0);
-  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_ctx, 0xf, 0x1000, 4);
+  rtos_task_alloc_and_create((RtosTask *)self->task_ctx, 0xf, 0x1000, 4);
   dev_reg = (void *)get_or_init_sram_buffer_104277bc();
   self->jig_pin_drv = (void *)(uintptr_t)read_table_entry_field(dev_reg, 0x72);
   self->jig_bit_drv[0] = read_table_entry_field(dev_reg, 0x47);
@@ -343,10 +343,10 @@ void factory_test_host_alloc_osd(FactoryTestHost *self)
 
   if ((self->osd_fb_a == NULL) && (self->osd_fb_b == NULL)) {
     sys_heap = (void *)get_system_heap();
-    fb_a = (void *)(uintptr_t)mempool_get_block(sys_heap, (void *)0x96000, 0);
+    fb_a = (void *)(uintptr_t)mempool_get_block((RtosHeapPool *)sys_heap, (void *)0x96000, 0);
     self->osd_fb_a = fb_a;
     sys_heap = (void *)get_system_heap();
-    fb_b = (void *)(uintptr_t)mempool_get_block(sys_heap, (void *)0x96000, 0);
+    fb_b = (void *)(uintptr_t)mempool_get_block((RtosHeapPool *)sys_heap, (void *)0x96000, 0);
     self->osd_fb_b = fb_b;
     if ((self->osd_fb_a != NULL) && (fb_b != NULL)) {
       osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)self->osd_drv,
@@ -377,9 +377,9 @@ void factory_test_host_free_osd(FactoryTestHost *self)
 
   osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)self->osd_drv);
   sys_heap = (void *)get_system_heap();
-  mempool_release_block(sys_heap, self->osd_fb_a);
+  mempool_release_block((RtosHeapPool *)sys_heap, self->osd_fb_a);
   sys_heap = (void *)get_system_heap();
-  mempool_release_block(sys_heap, self->osd_fb_b);
+  mempool_release_block((RtosHeapPool *)sys_heap, self->osd_fb_b);
   self->osd_fb_a = NULL;
   self->osd_fb_b = NULL;
   return;
@@ -2419,7 +2419,7 @@ uint factory_test_host_run_sdram_selftest(FactoryTestHost *self)
   puVar13_h = (uint16_t *)auStack_3c;
   pvVar11 = (void *)(0x1001000 - _DAT_105a9824/*ROM*/);
   pvVar7 = (void *)get_system_heap();
-  uVar8 = mempool_get_block(pvVar7,pvVar11,0);
+  uVar8 = mempool_get_block((RtosHeapPool *)pvVar7,pvVar11,0);
   if ((uVar8 & 0xfffff) != 0) {
     uVar8 = (uVar8 & 0xfff00000) + 0x100000;
   }

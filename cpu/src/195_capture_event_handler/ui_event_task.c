@@ -48,7 +48,7 @@ uint32_t ui_event_task_get_instance(void)
 uint32_t ui_event_task_init_fields(UiEventTask *self)
 
 {
-  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base,0x10,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)self->task_base,0x10,0x1000,4);
   forward_three_args_to_helper_10459d64(self->evflag,1,0x1f);
   forward_three_args_to_helper_10459edc(self->sem_a,1,1);
   forward_three_args_to_helper_10459edc(self->sem_b,1,1);
@@ -151,7 +151,7 @@ int ui_event_task_send_request(UiEventTask *self, int target, int mode)
   iVar1 = 0;
   /* stock: param_3 0/1/2 selects mode 2/1/3 (set in the branch delay slots) */
   if (((mode == 0) || (mode == 1)) || (mode == 2)) {
-    iVar1 = rtos_msg_task_send((int)(uintptr_t)((char *)self + 4), (void *)(uintptr_t)target,
+    iVar1 = rtos_msg_task_send((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4), (void *)(uintptr_t)target,
                                 mode == 0 ? 0x2 : mode == 1 ? 0x1 : 0x3);
   }
   check_kernel_call_success_10459d88((uint32_t *)&self->evflag);
@@ -284,7 +284,7 @@ uint32_t * ui_event_task_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x40), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
-    rtos_msg_task_new((cls_105a2b50 *)((param_1 + 1)));
+    rtos_msg_task_new((RtosMsgTask *)((param_1 + 1)));
     *param_1 = 0x105b432c/*ROM*/;
     param_1[5] = 0x105b435c/*ROM*/;
     *(uint8_t *)(param_1 + 8) = 0;
@@ -316,7 +316,7 @@ void ui_event_task_delete(cls_105b432c *param_1, uint param_2)
     cls_105a2bf8_delete(&param_1->field_0x34,2);
     cls_105a2bf8_delete(&param_1->field_0x2c,2);
     cls_105a2be0_delete(&param_1->field_0x24,2);
-    rtos_msg_task_delete(&param_1->base_105a2b50,0);
+    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
@@ -371,7 +371,7 @@ void ui_event_task_poll_queue(UiEventTask *self)
   } while (-1 < iVar3);
   call_kernel_with_short_id((uint32_t *)&self->evflag);
   iVar5 = (int)(uintptr_t)((char *)self + 4);
-  iVar3 = rtos_msg_task_recv_poll(iVar5,&_frm.iStack_c);
+  iVar3 = rtos_msg_task_recv_poll((RtosMsgTask *)iVar5,&_frm.iStack_c);
   puVar6 = puVar1;
   iVar2 = _frm.iStack_c;
   while (_frm.iStack_c = iVar2, iVar3 != 0) {
@@ -382,11 +382,11 @@ void ui_event_task_poll_queue(UiEventTask *self)
       if (bVar4) {
       }
     }
-    iVar3 = rtos_msg_task_recv_poll(iVar5,&_frm.iStack_c);
+    iVar3 = rtos_msg_task_recv_poll((RtosMsgTask *)iVar5,&_frm.iStack_c);
     iVar2 = _frm.iStack_c;
   }
   while (_frm.aiStack_19c[0] != 0) {
-    rtos_msg_task_send(iVar5, (void *)_frm.aiStack_19c[0], 0x2);
+    rtos_msg_task_send((RtosMsgTask *)iVar5, (void *)_frm.aiStack_19c[0], 0x2);
     _frm.aiStack_19c[0] = *(int *)(puVar1 + -400);
     puVar1 = puVar1 + 4;
   }
@@ -427,7 +427,7 @@ void ui_event_task_flush_pending(UiEventTask *self)
   aiStack_20[4] = 0;
   i = 0;
   call_kernel_with_short_id((uint32_t *)&self->evflag);
-  iVar1 = rtos_msg_task_recv_poll((int)(uintptr_t)((char *)self + 4),&iStack_c);
+  iVar1 = rtos_msg_task_recv_poll((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4),&iStack_c);
   if (iVar1 != 0) {
     do {
       if (iStack_c != 0) {
@@ -440,14 +440,14 @@ void ui_event_task_flush_pending(UiEventTask *self)
           i = i + 1;
         }
       }
-      iVar1 = rtos_msg_task_recv_poll((int)(uintptr_t)((char *)self + 4),&iStack_c);
+      iVar1 = rtos_msg_task_recv_poll((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4),&iStack_c);
     } while (iVar1 != 0);
   }
   i = 0;
   while (1) {
     iVar3 = aiStack_20[i];
     if (iVar3 == 0) break;
-    rtos_msg_task_send((int)(uintptr_t)((char *)self + 4),(void *)(uint32_t)aiStack_20[i],2);
+    rtos_msg_task_send((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4),(void *)(uint32_t)aiStack_20[i],2);
     i = i + 1;
   }
   check_kernel_call_success_10459d88((uint32_t *)&self->evflag);

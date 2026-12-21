@@ -17,6 +17,6 @@
 void call_helper_with_offset_field_1039fb6c(cls_105642d8 *param_1)
 
 {
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 4)));
+  rtos_task_start((RtosTask *)((param_1->field_0x4 + 4)));
   return;
 }

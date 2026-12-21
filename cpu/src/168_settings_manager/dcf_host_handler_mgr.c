@@ -95,7 +95,7 @@ void dcf_host_handler_mgr_stop(DcfHostHandlerMgr *self)
 void dcf_host_handler_mgr_diag_stack(DcfHostHandlerMgr *self)
 
 {
-  rtos_task_start((cls_105a2c1c *)self->host_handler->task_base);
+  rtos_task_start((RtosTask *)self->host_handler->task_base);
   return;
 }
 

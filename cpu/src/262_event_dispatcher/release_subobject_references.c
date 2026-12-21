@@ -26,19 +26,19 @@ void release_subobject_references(cls_105d436c *param_1)
   
   piVar1 = (int *)get_or_create_sram_object_104ecffc();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x6c + 0x10)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0xc + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x3c + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x20 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4c + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x18 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x64 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x34 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x44 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x50 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x54 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x68 + 8)));
-  rtos_task_start((cls_105a2c1c *)((param_1->field_0x7c + 4)));
+  rtos_task_start((RtosTask *)((param_1->field_0x4 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x6c + 0x10)));
+  rtos_task_start((RtosTask *)((param_1->field_0xc + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x3c + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x20 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x4c + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x18 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x64 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x34 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x44 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x50 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x54 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x68 + 8)));
+  rtos_task_start((RtosTask *)((param_1->field_0x7c + 4)));
   return;
 }

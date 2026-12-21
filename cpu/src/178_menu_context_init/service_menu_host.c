@@ -98,7 +98,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
  * @end */
 uint32_t svc_menu_host_init(ServiceMenuHost *self)
 {
-  rtos_task_alloc_and_create(&self->task, 0xf, 0x1800, 4);
+  rtos_task_alloc_and_create((RtosTask *)(&self->task), 0xf, 0x1800, 4);
   wait_flg_obj(&self->evflag, 0);
   rtos_alarm_create(&self->timer);
   self->active_screen = (void *)(uintptr_t)fw_ver_screen_get_instance();
@@ -374,10 +374,10 @@ void svc_menu_host_enter_mode(ServiceMenuHost *self, int mode)
   int next_scr;
 
   sys_heap = (void *)get_system_heap();
-  blk = mempool_get_block(sys_heap, (void *)0x96000, 0);
+  blk = mempool_get_block((RtosHeapPool *)sys_heap, (void *)0x96000, 0);
   self->fb_front = (void *)(uintptr_t)blk;
   sys_heap = (void *)get_system_heap();
-  blk = mempool_get_block(sys_heap, (void *)0x96000, 0);
+  blk = mempool_get_block((RtosHeapPool *)sys_heap, (void *)0x96000, 0);
   self->fb_back = (void *)(uintptr_t)blk;
   svc_menu_host_setup_osd(self);
   if (mode == 0) {
@@ -435,9 +435,9 @@ void svc_menu_host_free_fbs(ServiceMenuHost *self, uint32_t unused_arg)
   (void)unused_arg;
   self->screen_ready = 0;
   sys_heap = (void *)get_system_heap();
-  mempool_release_block(sys_heap, self->fb_front);
+  mempool_release_block((RtosHeapPool *)sys_heap, self->fb_front);
   sys_heap = (void *)get_system_heap();
-  mempool_release_block(sys_heap, self->fb_back);
+  mempool_release_block((RtosHeapPool *)sys_heap, self->fb_back);
   self->fb_front = (void *)0x0;
   self->fb_back = (void *)0x0;
 }

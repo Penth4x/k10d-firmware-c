@@ -20,7 +20,7 @@ uint32_t init_object_with_heap_alloc_10390566(cls_1055a304 *param_1)
 
 {
   init_state_and_notify_zero();
-  rtos_task_alloc_and_create(&param_1->base_105a2c1c,0x10,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0x4c,0);
   call_helper_on_offset_field_10390e1e((uint32_t)&param_1->field_0x68);
   rtos_alarm_create((void *)&param_1->field_0x44);

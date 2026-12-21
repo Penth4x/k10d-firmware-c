@@ -20,7 +20,7 @@
 uint32_t init_object_fields_with_helpers_1042f636(cls_1059efac *param_1)
 
 {
-  rtos_task_alloc_and_create(&param_1->base_105a2c1c,10,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),10,0x1000,4);
   forward_three_args_to_helper_10459edc(&param_1->field_0x20,4,4);
   forward_three_args_to_helper_10459edc(&param_1->field_0x28,1,1);
   return 1;

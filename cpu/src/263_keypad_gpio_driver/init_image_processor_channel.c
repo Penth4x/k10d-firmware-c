@@ -21,6 +21,6 @@ uint32_t init_image_processor_channel(cls_105d49dc *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x3c,0);
-  rtos_task_alloc_and_create(&param_1->base_105a2b50.base_105a2c1c,0xe,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xe,0x1000,4);
   return 1;
 }

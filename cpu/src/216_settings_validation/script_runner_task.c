@@ -103,7 +103,7 @@ uint32_t script_runner_task_init(ScriptRunnerTask *self)
 {
   int iVar2;
 
-  rtos_task_alloc_and_create(&self->task, 0xf, 0x1000, 4);
+  rtos_task_alloc_and_create((RtosTask *)(&self->task), 0xf, 0x1000, 4);
   wait_flg_obj((uint32_t *)&self->evt_flag, 0);
   self->engine = script_key_monitor_get_instance();
   self->parser = script_parser_get_instance();
@@ -443,10 +443,10 @@ void script_runner_task_prepare(ScriptRunnerTask *self, uint32_t param_x1)
   uVar1 = script_parser_get_tick_ms(self->parser);
   script_runner_task_start_msg_box(self, uVar1);
   pvVar2 = (void *)get_system_heap();
-  uVar1 = mempool_get_block(pvVar2, (void *)0x96000, 0);
+  uVar1 = mempool_get_block((RtosHeapPool *)pvVar2, (void *)0x96000, 0);
   self->work_buf_a = (void *)(uintptr_t)uVar1;
   pvVar2 = (void *)get_system_heap();
-  iVar3 = mempool_get_block(pvVar2, (void *)0x96000, 0);
+  iVar3 = mempool_get_block((RtosHeapPool *)pvVar2, (void *)0x96000, 0);
   self->work_buf_b = (void *)(uintptr_t)iVar3;
   if ((self->work_buf_a == (void *)0x0) || (iVar3 == 0)) {
     call_helper_with_0x50000((uint32_t)(uintptr_t)self, 0);
@@ -471,9 +471,9 @@ void script_runner_task_cleanup(ScriptRunnerTask *self, uint32_t param_x1)
   script_key_monitor_disarm(self->engine);
   script_parser_disable_display(self->parser);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1, self->work_buf_a);
+  mempool_release_block((RtosHeapPool *)pvVar1, self->work_buf_a);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1, self->work_buf_b);
+  mempool_release_block((RtosHeapPool *)pvVar1, self->work_buf_b);
   self->work_buf_a = (void *)0x0;
   self->work_buf_b = (void *)0x0;
   if (self->script_buf != (void *)0x0) {

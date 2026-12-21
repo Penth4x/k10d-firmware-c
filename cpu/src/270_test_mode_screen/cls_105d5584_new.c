@@ -20,7 +20,7 @@ uint32_t * cls_105d5584_new(uint32_t *obj)
     cls_1059e4e0_new(obj);
     cls_1059e478_new(obj + 1);
     cls_1059e458_new((cls_1059e458 *)(obj + 2));
-    rtos_msg_task_new((cls_105a2b50 *)(obj + 3));
+    rtos_msg_task_new((RtosMsgTask *)(obj + 3));
     *obj = (uintptr_t)(&DAT_105d5584/*ROM*/);
     obj[1] = (uintptr_t)(&DAT_105d55cc/*ROM*/);
     obj[2] = (uintptr_t)(&DAT_105d55e4/*ROM*/);

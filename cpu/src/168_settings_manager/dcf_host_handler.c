@@ -29,7 +29,7 @@ DcfHostHandler *dcf_host_handler_new(DcfHostHandler *self)
      (self = (DcfHostHandler *)heap_alloc((void *)sizeof(DcfHostHandler)), self != (DcfHostHandler *)0x0)) {
     cls_1059e4b0_new((cls_1059e4b0 *)self);
     dcf_req_handler_new(&self->req_iface);
-    rtos_msg_task_new((cls_105a2b50 *)self->task_base);
+    rtos_msg_task_new((RtosMsgTask *)self->task_base);
     self->vtable = 0x105aaa50/*ROM*/;
     self->req_iface.vtable = 0x105aaac0/*ROM*/;
     self->task_vtable = 0x105aab98/*ROM*/;
@@ -63,7 +63,7 @@ void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
     destroy_and_maybe_free_object(&self->vol_w4c,2);
     fat_drive_desc_delete(&self->drive_desc, 2);
     dcf_reply_buf_delete((DcfReplyBuf *)self->reply_buf,2);
-    rtos_msg_task_delete((cls_105a2b50 *)self->task_base,0);
+    rtos_msg_task_delete((RtosMsgTask *)self->task_base,0);
     dcf_req_handler_delete(&self->req_iface,0);
     reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->vtable,0);
     if ((flags & 1) != 0) {
@@ -92,7 +92,7 @@ bool dcf_host_handler_init(DcfHostHandler *self, uint32_t *iface_ptr)
   int iVar1;
   
   self->host_iface = *iface_ptr;
-  iVar1 = rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base,0x14,0x800,4);
+  iVar1 = rtos_task_alloc_and_create((RtosTask *)self->task_base,0x14,0x800,4);
   return 0 < iVar1;
 }
 
@@ -215,7 +215,7 @@ void dcf_host_handler_cmd_open(DcfHostHandler *self, uint32_t param_2, uint32_t 
   *(uint32_t *)((int)pIVar1 + 8) = param_2;
   *(uint32_t *)((int)pIVar1 + 4) = 0;
   **(uint32_t **)((int)pIVar1 + 0xc) = param_3;
-  rtos_msg_task_send((int)self->task_base, (void *)pIVar1, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_base), (void *)pIVar1, 0x2);
   return;
 }
 
@@ -241,7 +241,7 @@ void dcf_host_handler_cmd_close(DcfHostHandler *self, uint32_t param_2, uint32_t
   *(uint32_t *)((int)iVar1 + 8) = param_2;
   *(uint32_t *)((int)iVar1 + 4) = 1;
   **(uint32_t **)((int)iVar1 + 0xc) = param_3;
-  rtos_msg_task_send((int)self->task_base, (void *)iVar1, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_base), (void *)iVar1, 0x2);
   return;
 }
 
@@ -267,7 +267,7 @@ void dcf_host_handler_cmd_get_drive(DcfHostHandler *self, uint32_t param_2, uint
   *(uint32_t *)((int)pVar1 + 8) = param_2;
   *(uint32_t *)((int)pVar1 + 4) = 2;
   **(uint32_t **)((int)pVar1 + 0xc) = param_4;
-  rtos_msg_task_send((int)self->task_base, (void *)pVar1, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_base), (void *)pVar1, 0x2);
   return;
 }
 
@@ -295,7 +295,7 @@ void dcf_host_handler_cmd_get_vol(DcfHostHandler *self, uint32_t param_2, uint32
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 3;
   **(uint32_t **)(iVar1 + 0xc) = param_4;
-  rtos_msg_task_send((int)self->task_base, (void *)iVar1, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)self->task_base), (void *)iVar1, 0x2);
   return;
 }
 

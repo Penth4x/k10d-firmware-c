@@ -209,26 +209,26 @@ void configure_image_pipeline_buffers(int param_1,uint32_t *param_2,int param_3)
   }
   pvVar13 = (void *)((uint)*(ushort *)(param_2 + 5) * (uint)*(ushort *)((int)param_2 + 0x12));
   pvVar10 = (void *)get_system_heap();
-  pvVar10 = (void *)mempool_get_block(pvVar10,pvVar13,0);
+  pvVar10 = (void *)mempool_get_block((RtosHeapPool *)pvVar10,pvVar13,0);
   pvVar11 = (void *)get_system_heap();
-  pvVar11 = (void *)mempool_get_block(pvVar11,pvVar13,0);
+  pvVar11 = (void *)mempool_get_block((RtosHeapPool *)pvVar11,pvVar13,0);
   pvVar12 = (void *)get_system_heap();
-  pvVar13 = (void *)mempool_get_block(pvVar12,pvVar13,0);
+  pvVar13 = (void *)mempool_get_block((RtosHeapPool *)pvVar12,pvVar13,0);
   if (pvVar10 == 0) {
 LAB_104f5298:
     if (pvVar11 != 0) {
       pvVar10 = (void *)get_system_heap();
-      mempool_release_block(pvVar10,pvVar11);
+      mempool_release_block((RtosHeapPool *)pvVar10,pvVar11);
     }
     if (pvVar13 != 0) {
       pvVar10 = (void *)get_system_heap();
-      mempool_release_block(pvVar10,pvVar13);
+      mempool_release_block((RtosHeapPool *)pvVar10,pvVar13);
     }
     return;
   }
   if ((pvVar11 == 0) || (pvVar13 == 0)) {
     pvVar12 = (void *)get_system_heap();
-    mempool_release_block(pvVar12,pvVar10);
+    mempool_release_block((RtosHeapPool *)pvVar12,pvVar10);
     goto LAB_104f5298;
   }
   uVar16 = param_2[1];
@@ -294,11 +294,11 @@ LAB_104f5298:
                *(ushort *)((int)puVar23 + 0xe),*(uint16_t *)((int)puVar23 + 0x12),puVar23[5],
                puVar23[6],puVar23[7],(uint16_t *)puVar23[8]);
   pvVar12 = (void *)get_system_heap();
-  mempool_release_block(pvVar12,pvVar10);
+  mempool_release_block((RtosHeapPool *)pvVar12,pvVar10);
   pvVar10 = (void *)get_system_heap();
-  mempool_release_block(pvVar10,pvVar11);
+  mempool_release_block((RtosHeapPool *)pvVar10,pvVar11);
   pvVar10 = (void *)get_system_heap();
-  mempool_release_block(pvVar10,pvVar13);
+  mempool_release_block((RtosHeapPool *)pvVar10,pvVar13);
   _cfg_15c.uStack_15c = 1;
   _cfg_15c.pvStack_158 = (void *)0x0;
   _cfg_15c.pvStack_154 = (void *)0x0;
@@ -350,15 +350,15 @@ LAB_104f5298:
   uVar4 = _cfg_11.uStack_a >> 8;
   iVar9 = (uint)uVar4 * 0x20;
   pvVar13 = (void *)get_system_heap();
-  pvVar13 = (void *)mempool_get_block(pvVar13,(char *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
+  pvVar13 = (void *)mempool_get_block((RtosHeapPool *)pvVar13,(char *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
                                                       ),0);
   pvVar10 = (void *)get_system_heap();
-  pvVar10 = (void *)mempool_get_block(pvVar10,(char *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
+  pvVar10 = (void *)mempool_get_block((RtosHeapPool *)pvVar10,(char *)((_cfg_11.uStack_c + 0x20) * (uint)_cfg_11.uStack_a * 2 + 0x80
                                                       ),0);
   pvVar11 = (void *)get_system_heap();
-  pvVar11 = (void *)mempool_get_block(pvVar11,(void *)(iVar20 * iVar9),0);
+  pvVar11 = (void *)mempool_get_block((RtosHeapPool *)pvVar11,(void *)(iVar20 * iVar9),0);
   pvVar12 = (void *)get_system_heap();
-  pvVar12 = (void *)mempool_get_block(pvVar12,(void *)0x100,0);
+  pvVar12 = (void *)mempool_get_block((RtosHeapPool *)pvVar12,(void *)0x100,0);
   if (pvVar13 != 0) {
     if (((pvVar10 != 0) && (pvVar11 != 0)) && (pvVar12 != 0)) {
       iVar21 = (int)pvVar13 + 0x20;
@@ -386,7 +386,7 @@ LAB_104f5298:
       _cfg_dc.puStack_d8 = &_cfg_140.uStack_140;
       _cfg_dc.uStack_d0 = _cfg_dc.uStack_d2;
       eventflag_clr_flg(puVar15,1);
-      rtos_msg_task_send(*(int *)(param_1 + 0x34) + 8, &_cfg_124.iStack_124, 0x2);
+      rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x34) + 8), &_cfg_124.iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       _cfg_cc.auStack_cc[0] = 0;
@@ -635,7 +635,7 @@ LAB_104f5298:
       _cfg_124.puStack_10c = &_cfg_140.uStack_140;
       _cfg_124.uStack_ff = _cfg_124.uStack_100;
       eventflag_clr_flg(puVar15,1);
-      rtos_msg_task_send(*(int *)(param_1 + 0x30) + 8, &_cfg_124.iStack_124, 0x2);
+      rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x30) + 8), &_cfg_124.iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       _cfg_15c.uStack_15c = 1;
@@ -654,33 +654,33 @@ LAB_104f5298:
       _cfg_dc.puStack_dc = &_cfg_15c.uStack_15c;
       _cfg_dc.puStack_d8 = param_2;
       eventflag_clr_flg(puVar15,1);
-      rtos_msg_task_send(*(int *)(param_1 + 0x34) + 8, &_cfg_124.iStack_124, 0x2);
+      rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x34) + 8), &_cfg_124.iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       pvVar14 = (void *)get_system_heap();
-      mempool_release_block(pvVar14,pvVar13);
+      mempool_release_block((RtosHeapPool *)pvVar14,pvVar13);
       pvVar13 = (void *)get_system_heap();
-      mempool_release_block(pvVar13,pvVar10);
+      mempool_release_block((RtosHeapPool *)pvVar13,pvVar10);
       pvVar13 = (void *)get_system_heap();
-      mempool_release_block(pvVar13,pvVar11);
+      mempool_release_block((RtosHeapPool *)pvVar13,pvVar11);
       pvVar13 = (void *)get_system_heap();
-      mempool_release_block(pvVar13,pvVar12);
+      mempool_release_block((RtosHeapPool *)pvVar13,pvVar12);
       goto LAB_104f61b0;
     }
     pvVar14 = (void *)get_system_heap();
-    mempool_release_block(pvVar14,pvVar13);
+    mempool_release_block((RtosHeapPool *)pvVar14,pvVar13);
   }
   if (pvVar10 != 0) {
     pvVar13 = (void *)get_system_heap();
-    mempool_release_block(pvVar13,pvVar10);
+    mempool_release_block((RtosHeapPool *)pvVar13,pvVar10);
   }
   if (pvVar11 != 0) {
     pvVar13 = (void *)get_system_heap();
-    mempool_release_block(pvVar13,pvVar11);
+    mempool_release_block((RtosHeapPool *)pvVar13,pvVar11);
   }
   if (pvVar12 != 0) {
     pvVar13 = (void *)get_system_heap();
-    mempool_release_block(pvVar13,pvVar12);
+    mempool_release_block((RtosHeapPool *)pvVar13,pvVar12);
   }
 LAB_104f61b0:
   virtual_destructor_free_10428222(&_cfg_124.iStack_124,2);

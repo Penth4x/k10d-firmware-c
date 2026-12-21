@@ -24,7 +24,7 @@ AfPintDispScreen *af_pint_disp_screen_new(AfPintDispScreen *self)
       (self = (AfPintDispScreen *)heap_alloc((void *)sizeof(AfPintDispScreen)),
        self != (AfPintDispScreen *)0x0)) {
     svc_screen_base_new(&self->base);
-    rtos_task_new(&self->task);
+    rtos_task_new((RtosTask *)(&self->task));
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b2ed8/*ROM*/;
     *(uint32_t *)((char *)self + 0x5c) = (uint32_t)(uintptr_t)&DAT_105b2f08/*ROM*/;
     cls_105a2af8_new(&self->wake_flg);
@@ -32,7 +32,7 @@ AfPintDispScreen *af_pint_disp_screen_new(AfPintDispScreen *self)
     self->exit_mode = 0;
     self->next_screen = 0;
     wait_flg_obj(&self->wake_flg, 0);
-    rtos_task_alloc_and_create(&self->task, 0x10, 0x1000, 4);
+    rtos_task_alloc_and_create((RtosTask *)(&self->task), 0x10, 0x1000, 4);
   }
   return self;
 }
@@ -52,7 +52,7 @@ void af_pint_disp_screen_delete(AfPintDispScreen *self, uint flags)
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b2ed8/*ROM*/;
     *(uint32_t *)((char *)self + 0x5c) = (uint32_t)(uintptr_t)&DAT_105b2f08/*ROM*/;
     cls_105a2af8_delete(&self->wake_flg, 2);
-    rtos_task_delete(&self->task, 0);
+    rtos_task_delete((RtosTask *)(&self->task), 0);
     svc_screen_base_delete(&self->base, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

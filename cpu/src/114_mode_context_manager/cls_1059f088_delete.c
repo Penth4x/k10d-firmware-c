@@ -37,7 +37,7 @@ void cls_1059f088_delete(cls_1059f088 *param_1, uint param_2)
     rtos_alarm_delete((RtosAlarm *)((char *)param_1 + 0x24),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
-    rtos_task_delete(((char *)param_1 + 0x8),0);
+    rtos_task_delete((RtosTask *)((char *)param_1 + 0x8),0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {

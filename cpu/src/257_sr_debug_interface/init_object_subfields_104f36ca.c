@@ -20,6 +20,6 @@ uint32_t init_object_subfields_104f36ca(cls_105c39a4 *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x38,0);
-  rtos_task_alloc_and_create((cls_105a2c1c *)&param_1->field_0x8,0xf,0x1000,4);
+  rtos_task_alloc_and_create((RtosTask *)&param_1->field_0x8,0xf,0x1000,4);
   return 1;
 }

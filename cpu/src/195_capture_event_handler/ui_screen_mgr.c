@@ -118,7 +118,7 @@ void ui_screen_mgr_diag_taskstack(UiScreenMgr *self)
   int iVar1;
   
   iVar1 = ui_event_task_get_instance();
-  rtos_task_start((cls_105a2c1c *)((iVar1 + 4)));
+  rtos_task_start((RtosTask *)((iVar1 + 4)));
   return;
 }
 

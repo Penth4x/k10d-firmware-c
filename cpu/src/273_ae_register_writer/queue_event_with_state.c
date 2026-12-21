@@ -34,6 +34,6 @@ void queue_event_with_state(int param_1,void *param_2)
   }
   *(uint32_t *)((int)param_2 + 0xc) = uVar1;
   *(void **)((int)param_2 + 0x14) = param_2;
-  rtos_msg_task_send(*(int *)(param_1 + 0x54) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x54) + 8), (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

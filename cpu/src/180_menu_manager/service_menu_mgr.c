@@ -144,16 +144,16 @@ void svc_menu_mgr_diag_stack(ServiceMenuMgr *self)
   int scr;
 
   scr = (int)(uintptr_t)modset_parser_singleton();
-  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((RtosTask *)(scr + 0x4c));
   scr = (int)(uintptr_t)release_aging_screen_get_instance();
-  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((RtosTask *)(scr + 0x4c));
   scr = (int)lens_com_check_screen_get_instance();
-  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((RtosTask *)(scr + 0x4c));
   scr = (int)(uintptr_t)af_pint_disp_screen_get_instance();
-  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((RtosTask *)(scr + 0x4c));
   scr = (int)si_all_on_screen_get_instance();
-  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
-  rtos_task_start(&self->host->task);
+  rtos_task_start((RtosTask *)(scr + 0x4c));
+  rtos_task_start((RtosTask *)(&self->host->task));
 }
 
 /* @k10d svc_menu_mgr_new @ 0x1048665e

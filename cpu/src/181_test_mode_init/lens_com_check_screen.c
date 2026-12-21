@@ -33,13 +33,13 @@ int lens_com_check_screen_new(LensComCheckScreen *self)
      (self = (LensComCheckScreen *)heap_alloc((void *)0x6c), self != (LensComCheckScreen *)0x0)) {
 
     svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)self));
-    rtos_task_new((cls_105a2c1c *)self->task_base);
+    rtos_task_new((RtosTask *)self->task_base);
     self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
     cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
     self->done_flag = 0;
     wait_flg_obj(self->wake_flg, 0);
-    rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base, 0x10, 0x1000, 4);
+    rtos_task_alloc_and_create((RtosTask *)self->task_base, 0x10, 0x1000, 4);
   }
   return (int)self;
 }
@@ -59,7 +59,7 @@ void lens_com_check_screen_delete(LensComCheckScreen *self, uint flags)
     self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
     cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
-    rtos_task_delete((cls_105a2c1c *)self->task_base, 0);
+    rtos_task_delete((RtosTask *)self->task_base, 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((int)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

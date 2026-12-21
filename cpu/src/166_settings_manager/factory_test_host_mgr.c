@@ -113,7 +113,7 @@ void factory_test_host_mgr_destroy_host(FactoryTestHostMgr *self)
 void factory_test_host_mgr_diag_taskstack(FactoryTestHostMgr *self)
 {
   if (self->host != NULL) {
-    rtos_task_start((cls_105a2c1c *)&self->host->task_ctx[0]);
+    rtos_task_start((RtosTask *)&self->host->task_ctx[0]);
   }
   return;
 }

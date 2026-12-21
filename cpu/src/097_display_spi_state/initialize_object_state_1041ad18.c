@@ -25,7 +25,7 @@ uint32_t initialize_object_state_1041ad18(cls_1059cbf0 *param_1)
   uint32_t *puVar3;
   int iVar4;
   
-  rtos_task_alloc_and_create(&param_1->base_105a2c1c,10,0x2000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),10,0x2000,4);
   pv_alloc_ = get_or_init_singleton_object_1051d40e();
   uVar1 = (uintptr_t)pv_alloc_;
   param_1->field_0x44 = uVar1;

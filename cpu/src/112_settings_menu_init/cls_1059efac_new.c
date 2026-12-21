@@ -18,7 +18,7 @@ uint32_t * cls_1059efac_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0xd0), param_1 != (uint32_t *)0x0)) {
     cls_1059e100_new(param_1);
-    rtos_msg_task_new((cls_105a2b50 *)(param_1 + 1));
+    rtos_msg_task_new((RtosMsgTask *)(param_1 + 1));
     *param_1 = 0x1059efac/*ROM*/;
     param_1[5] = 0x1059efdc/*ROM*/;
     cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 8));

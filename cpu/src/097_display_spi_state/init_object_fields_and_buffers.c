@@ -28,7 +28,7 @@ uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
   
   iVar1 = camera_settings_mgr_get_instance();
   param_1->field_0x7c = *(uint32_t *)(iVar1 + 8);
-  rtos_task_alloc_and_create(&param_1->base_105a2c1c,0xc,0x2000,4);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0xc,0x2000,4);
   wait_flg_obj(&param_1[1].field_0x580,0);
   wait_flg_obj(&param_1[1].field_0x588,0);
   wait_flg_obj(&param_1[1].field_0x590,0);

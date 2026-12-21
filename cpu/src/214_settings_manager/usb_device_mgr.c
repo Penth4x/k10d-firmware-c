@@ -384,7 +384,7 @@ void usb_device_mgr_teardown(UsbDeviceMgr *self)
  * @end */
 void usb_device_mgr_diag_stack(UsbDeviceMgr *self)
 {
-  rtos_task_start((cls_105a2c1c *)self->dev_task->task_base);
+  rtos_task_start((RtosTask *)self->dev_task->task_base);
   return;
 }
 
