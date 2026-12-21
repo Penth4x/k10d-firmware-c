@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 bool match_verb_in_table(int param_1,int param_2)
 
 {

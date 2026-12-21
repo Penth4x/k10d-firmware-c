@@ -20,6 +20,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 /* WARNING: Instruction at (ram,0x104b6d4c) overlaps instruction at (ram,0x104b6d4a)
     */
 

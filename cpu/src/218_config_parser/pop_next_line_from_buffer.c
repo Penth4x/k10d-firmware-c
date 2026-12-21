@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 bool pop_next_line_from_buffer(int param_1)
 
 {

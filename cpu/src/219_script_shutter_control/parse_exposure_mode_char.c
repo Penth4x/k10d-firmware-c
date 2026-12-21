@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 uint parse_exposure_mode_char(uint32_t *param_1,byte *param_2,uint32_t r6_in,uint32_t r7_in)
 
 {

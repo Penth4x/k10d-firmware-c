@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 /* Script engine verb dispatcher (21 verbs, codes 0-35; grammar closed, no hidden set). */
 
 bool script_dispatcher(int *param_1,uint32_t param_2,uint32_t param_3)

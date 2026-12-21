@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 uint32_t * allocate_and_init_0x21c_struct(uint32_t *param_1)
 
 {

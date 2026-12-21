@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "script_file_loader.h"
+#include "script_key_monitor.h"
 #include "script_runner_task.h"
 
 /* @k10d cls_105b8354_new @ 0x104b47e4

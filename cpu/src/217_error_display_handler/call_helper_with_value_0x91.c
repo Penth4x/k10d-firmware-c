@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 void call_helper_with_value_0x91(int param_1)
 
 {

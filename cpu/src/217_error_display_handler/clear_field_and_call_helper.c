@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 void clear_field_and_call_helper(int param_1)
 
 {

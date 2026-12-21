@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 void call_helper_with_second_field_104b59ec(int param_1)
 
 {

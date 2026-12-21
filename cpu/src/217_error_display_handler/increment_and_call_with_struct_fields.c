@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 void increment_and_call_with_struct_fields(int param_1,void *param_2)
 
 {

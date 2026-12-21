@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 bool push_entry_to_ring_buffer(int param_1)
 
 {

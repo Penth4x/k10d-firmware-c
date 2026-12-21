@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 uint32_t parse_and_mask_hex_string(int param_1,char *param_2,uint32_t param_3,void *param_4)
 
 {

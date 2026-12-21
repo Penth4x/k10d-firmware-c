@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 void iterate_three_step_range(int param_1,char *param_2,void *r6_in,void *r7_in)
 
 {

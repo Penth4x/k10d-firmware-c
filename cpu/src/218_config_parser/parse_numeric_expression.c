@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "script_display_helper.h"
 uint parse_numeric_expression(uint32_t *param_1,int param_2,char *param_3,void *param_4)
 
 {
