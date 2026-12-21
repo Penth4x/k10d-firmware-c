@@ -58,20 +58,86 @@ LIBGCC_NAMES = {
 }
 
 
+# GNU soft-int/soft-float runtime helpers (FR30 has no unsigned-% or FPU insns;
+# GCC/softfloat_bridge.c emit soft_uint_modulo, soft_double_divide, soft_float_add,
+# etc. for integer % / and IEEE-754 operations while stock Softune calls lib911
+# routines already excluded symmetrically via lib911_stock_vas). Always dual-gated
+# on `name not in name_to_stock` so any real stock function stays checkable.
+_SOFT_HELPER_RE = re.compile(
+    r"^(soft_(uint|int)_(modulo|divide)"
+    r"|soft_u?(mod|div|mul)si3"
+    r"|soft_(float|double)_(add|add_core|subtract|multiply|divide|compare|compare4|to_int|to_uint|to_float|to_double)"
+    r"|soft_(int|uint)_to_(float|double)"
+    r"|__float(un)?si(sf|df)"
+    r"|__fix(uns)?(s|d)f(si|di)"
+    r"|__(u?div|u?mod)(si|di)3)$"
+)
+
+
+def _is_soft_runtime_helper(name: str, name_to_stock: dict) -> bool:
+    """Dual-gate: True iff `name` matches GNU soft-int/soft-float runtime helper
+    family AND is absent from stock symbol tables (`name_to_stock`)."""
+    return (name not in name_to_stock) and bool(_SOFT_HELPER_RE.match(name))
+
+
 def _is_fr30_prologue(hi: int, lo: int) -> bool:
     """Return True if FR30 16-bit opcode (hi, lo) starts a standard function frame prologue:
     enter #u10 (0x0F), stm0/stm1 (0x8E/0x8F), or st rp, @-r15 (0x17 0x81)."""
     return (hi in (0x0F, 0x8E, 0x8F)) or (hi == 0x17 and lo == 0x81)
 
 
-def _extents_bounded(addrs: dict, boundary_vas: list) -> dict:
+def _is_closed_tsv_end(data: bytes, sva: int, tsv_end: int, base: int = 0x10000000) -> bool:
+    """Return True iff [sva, tsv_end] is a genuinely closed FR30 function body:
+    ends with `ret` (0x97 0x20) or `ret:d` + 2B delay slot (0x9F 0x20 ..), AND
+    contains no forward branch (0xE0..0xFF) jumping past tsv_end. Guards against
+    Ghidra mid-function TSV truncations (e.g. svc_superimpose_all_on_test @
+    0x1046ffca..0x1046fffd which falls through, or nv_settings_mgr_save_modules
+    @ 0x10483a46..0x10483be7 which continues past a loop jmp:d)."""
+    tsv_nxt = tsv_end + 1
+    off = sva - base
+    eoff = tsv_nxt - base
+    if off < 0 or eoff <= off or eoff > len(data):
+        return False
+    ends_ret = (eoff - off >= 2 and data[eoff - 2] == 0x97 and data[eoff - 1] == 0x20)
+    ends_retd = (eoff - off >= 4 and data[eoff - 4] == 0x9F and data[eoff - 3] == 0x20)
+    if not (ends_ret or ends_retd):
+        return False
+    p = off
+    while p + 2 <= eoff:
+        hi, lo = data[p], data[p + 1]
+        if hi == 0x9F and (lo & 0xF0) == 0x80 and p + 6 <= eoff:
+            p += 6
+        elif hi == 0x9B and p + 4 <= eoff:
+            p += 4
+        else:
+            if hi >= 0xE0:
+                disp = lo - 256 if (lo & 0x80) else lo
+                tgt = (base + p + 2) + disp * 2
+                if tgt >= tsv_nxt:
+                    return False
+            p += 2
+    return True
+
+
+def _extents_bounded(addrs: dict, boundary_vas: list, tsv_end_map: dict = None,
+                     stock_bytes: bytes = None, base: int = 0x10000000) -> dict:
     """Compute each function's initial byte extent up to the next known stock
     symbol address in boundary_vas (C functions, cpu/gen/*.asm ISR stubs,
-    lib911, and non-ghost stock_functions.tsv entries -- not C-only)."""
+    lib911, and non-ghost stock_functions.tsv entries -- not C-only), and also
+    capped by the function's own stock_functions.tsv inclusive end_va + 1 when
+    verified closed by _is_closed_tsv_end (prevents overrunning past `ret` into
+    uncatalogued orphan/switch bytes between functions without truncating
+    mid-function TSV splits, while still composing with _extend_stock_extent)."""
     out = {}
     for n, v in addrs.items():
         idx = bisect.bisect_right(boundary_vas, v)
         nxt = boundary_vas[idx] if idx < len(boundary_vas) else v + 0x800
+        if tsv_end_map and v in tsv_end_map:
+            tsv_end = tsv_end_map[v]
+            tsv_nxt = tsv_end + 1
+            if v < tsv_nxt < nxt:
+                if stock_bytes is None or _is_closed_tsv_end(stock_bytes, v, tsv_end, base=base):
+                    nxt = tsv_nxt
         out[n] = min(nxt - v, 0x2000)
     return out
 
@@ -464,30 +530,17 @@ def run_self_test(repo: Path):
     clean_refs = _scan_ldi32_fn_refs(bytes(asm_rom), 0x10490DF6, good_ext, known_asm_targets, base=0x10490DF6)
     assert clean_refs == {0x1042792A}, f"asm-boundary leaked ISR targets: {clean_refs}"
 
-    # 9. GNU soft-int runtime helper exclusion (dual-gate)
-    #    POSITIVE: candidate EXTRA soft_uint_modulo, absent from name_to_stock -> EXCLUDED (no mismatch)
-    #    GUARD: the dual-gate requires BOTH name-match AND stock-absence; a soft-family-named
-    #           symbol that IS in name_to_stock (real stock fn) stays checkable even though it
-    #           matches the regex. This is exercised by the main() path (name_to_stock lookup),
-    #           not by the regex alone. Here we assert the regex matches the family so the
-    #           dual-gate has something to gate on.
-    #    NEGATIVE: a real non-soft EXTRA -> does NOT match the family regex -> not excluded
-    _soft_helper_re = re.compile(
-        r"^(soft_(uint|int)_(modulo|divide)"
-        r"|soft_[u]?(mod|div|mul)si3"
-        r"|__float(si|d)(sf|df)"
-        r"|__fix(s|d)(f|d)si"
-        r"|__fixuns(s|d)f(si|di)"
-        r"|__(u?div|u?mod)(si|di)3)$"
-    )
-    # POSITIVE: soft_uint_modulo matches the family regex (dual-gate will then check stock-absence)
-    assert _soft_helper_re.match("soft_uint_modulo"), "soft_uint_modulo should match family regex"
-    assert _soft_helper_re.match("soft_umodsi3"), "soft_umodsi3 should match family regex"
-    assert _soft_helper_re.match("__udivsi3"), "__udivsi3 should match family regex"
-    # NEGATIVE: a real non-soft EXTRA does NOT match the family regex -> not excluded
-    assert not _soft_helper_re.match("twai_sem_obj"), "twai_sem_obj should NOT match family regex"
-    assert not _soft_helper_re.match("my_real_function"), "my_real_function should NOT match family regex"
-    assert not _soft_helper_re.match("soft_something_else"), "soft_something_else should NOT match family regex (narrow)"
+    # 9. GNU soft-int runtime helper exclusion (dual-gate via shared _is_soft_runtime_helper)
+    #    POSITIVE: candidate EXTRA soft_uint_modulo, absent from name_to_stock -> EXCLUDED
+    #    GUARD: if a soft-family-named symbol IS in name_to_stock -> NOT excluded (stays checkable)
+    #    NEGATIVE: a real non-soft EXTRA -> NOT excluded
+    assert _is_soft_runtime_helper("soft_uint_modulo", {}), "soft_uint_modulo should be excluded when absent from stock"
+    assert _is_soft_runtime_helper("soft_umodsi3", {}), "soft_umodsi3 should be excluded when absent from stock"
+    assert _is_soft_runtime_helper("__udivsi3", {}), "__udivsi3 should be excluded when absent from stock"
+    assert not _is_soft_runtime_helper("soft_uint_modulo", {"soft_uint_modulo": 0x10544C28}), "dual-gate GUARD failed for stock-present soft_uint_modulo"
+    assert not _is_soft_runtime_helper("twai_sem_obj", {}), "twai_sem_obj should NOT match family regex"
+    assert not _is_soft_runtime_helper("my_real_function", {}), "my_real_function should NOT match family regex"
+    assert not _is_soft_runtime_helper("soft_something_else", {}), "soft_something_else should NOT match family regex (narrow)"
 
     # 10. ABI jump-stub `__abi_body` mapping in _build_cand_back
     #     (modeled on nv_settings_mgr_start calling _copy_564_bytes_to_sram via
@@ -550,7 +603,70 @@ def run_self_test(repo: Path):
     gh_guard_prol = _filter_tsv_interior_ghosts(gh_ranges_prol, {0x10470808, 0x104709DE}, bytes(gh_rom), base=0x10470808)
     assert 0x10470988 in gh_guard_prol and 0x10470978 not in gh_guard_prol, f"ghost filter prologue GUARD failed: {gh_guard_prol}"
 
-    print("check_call_targets --self-test: PASS (11/11: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard)")
+    # 12. GNU soft-float runtime helpers (gnu-compat/runtime/ieee754_softfloat.c +
+    #     softfloat_bridge.c; modeled on EvDisplayMapping calling soft_double_divide /
+    #     soft_double_to_int / soft_float_add while stock calls lib911 excluded via lib911_stock_vas):
+    #     POSITIVE: ieee754 soft-float helpers absent from name_to_stock -> EXCLUDED
+    #     GUARD 1: any soft-float-named symbol PRESENT in name_to_stock -> NOT excluded
+    #     GUARD 2: non-helper soft_* camera functions -> NOT excluded
+    for sf_name in (
+        "soft_double_add", "soft_double_subtract", "soft_double_multiply",
+        "soft_double_divide", "soft_double_compare4", "soft_double_to_int",
+        "soft_double_to_float", "soft_float_add", "soft_float_subtract",
+        "soft_float_multiply", "soft_float_divide", "soft_float_to_double",
+        "soft_float_to_int", "soft_int_to_double", "soft_uint_to_double",
+        "soft_uint_to_float", "__floatunsidf",
+    ):
+        assert _is_soft_runtime_helper(sf_name, {}), f"soft-float POSITIVE failed: {sf_name}"
+        assert not _is_soft_runtime_helper(sf_name, {sf_name: 0x10544000}), f"soft-float stock-present GUARD failed: {sf_name}"
+    for non_sf in ("soft_double_custom_lens", "soft_focus_mode", "ev_lookup_or_compute_index"):
+        assert not _is_soft_runtime_helper(non_sf, {}), f"soft-float narrow NEGATIVE failed: {non_sf}"
+
+    # 13. Closed TSV end_va extent bound (modeled on compute_complement_of_helper_result
+    #     0x1045b000..0x1045b00f ending with `ret` followed by uncatalogued orphan switch
+    #     bytes 0x1045b010..0x1045b059 containing ldi:32 0x1045b060 before next catalogued
+    #     fn 0x1045b05a):
+    #     POSITIVE: closed TSV end_va 0x1045b00f (`ret` at +0x0e, no fwd branch) caps extent to 0x10 B -> 0 orphan calls
+    #     CONTROL: without tsv_end_map, extent overruns to 0x5a B and leaks 0x1045b060
+    #     GUARD 1 (fallthrough): mid-function TSV truncation ending in non-ret (svc_superimpose_all_on_test
+    #              0x1046ffca..0x1046fffd ending with ldi:8) MUST NOT cap extent
+    #     GUARD 2 (forward branch past ret): early-return `ret` jumped over by forward `beq` MUST NOT cap extent
+    #     GUARD 3 (composition): closed TSV end_va + _extend_stock_extent still reaches switch epilogue 0x10000170
+    te_rom = bytearray(0x80)
+    # In fn [0x00, 0x10): calls 0x1045b0a0, ends with ret (97 20) at +0x0e
+    te_rom[0x04:0x0A] = bytes([0x9F, 0x8C, 0x10, 0x45, 0xB0, 0xA0])
+    te_rom[0x0E:0x10] = bytes([0x97, 0x20])
+    # In uncatalogued orphan gap [0x10, 0x5a): references 0x1045b060
+    te_rom[0x24:0x2A] = bytes([0x9F, 0x8C, 0x10, 0x45, 0xB0, 0x60])
+    te_known = {0x1045B0A0, 0x1045B060}
+    te_map = {"compute_complement_of_helper_result": 0x1045B000}
+    te_bvas = [0x1045B000, 0x1045B05A]
+    # Control without tsv_end_map: overruns to 0x5a and leaks 0x1045b060
+    te_bad_ext = _extents_bounded(te_map, te_bvas)["compute_complement_of_helper_result"]
+    assert te_bad_ext == 0x5A
+    assert _scan_ldi32_fn_refs(bytes(te_rom), 0x1045B000, te_bad_ext, te_known, base=0x1045B000) == {0x1045B0A0, 0x1045B060}
+    # Positive with tsv_end_map + stock_bytes: stops at 0x1045b00f + 1 (0x10 B) and leaks 0 orphan targets
+    te_good_ext = _extents_bounded(te_map, te_bvas, {0x1045B000: 0x1045B00F}, bytes(te_rom), base=0x1045B000)["compute_complement_of_helper_result"]
+    assert te_good_ext == 0x10, f"TSV end_va POSITIVE expected 0x10, got 0x{te_good_ext:x}"
+    assert _scan_ldi32_fn_refs(bytes(te_rom), 0x1045B000, te_good_ext, te_known, base=0x1045B000) == {0x1045B0A0}
+    # GUARD 1: non-ret fallthrough at tsv_end (ldi:8 0x3, r5 = c0 35) -> MUST NOT truncate
+    te_fall_rom = bytearray(te_rom)
+    te_fall_rom[0x0E:0x10] = bytes([0xC0, 0x35])
+    te_fall_ext = _extents_bounded(te_map, te_bvas, {0x1045B000: 0x1045B00F}, bytes(te_fall_rom), base=0x1045B000)["compute_complement_of_helper_result"]
+    assert te_fall_ext == 0x5A, f"TSV end_va fallthrough GUARD truncated fn: 0x{te_fall_ext:x}"
+    # GUARD 2: forward beq past early-return ret at +0x0e (beq +0x10 from +0x02 -> +0x14 >= +0x10) -> MUST NOT truncate
+    te_fwd_rom = bytearray(te_rom)
+    te_fwd_rom[0x02:0x04] = bytes([0xE2, 0x08])  # beq -> pc+2+16 = +0x14
+    te_fwd_ext = _extents_bounded(te_map, te_bvas, {0x1045B000: 0x1045B00F}, bytes(te_fwd_rom), base=0x1045B000)["compute_complement_of_helper_result"]
+    assert te_fwd_ext == 0x5A, f"TSV end_va forward-branch GUARD truncated fn: 0x{te_fwd_ext:x}"
+    # GUARD 3: composition with _extend_stock_extent when closed with ret at +0x7e
+    rom_ret = bytearray(rom)
+    rom_ret[0x7E:0x80] = bytes([0x97, 0x20])
+    te_comp_init = _extents_bounded({"sw": 0x10000000}, svas, {0x10000000: 0x1000007F}, bytes(rom_ret), base=0x10000000)["sw"]
+    assert te_comp_init == 0x80
+    assert _extend_stock_extent(bytes(rom_ret), 0x10000000, te_comp_init, svas, base=0x10000000) == 0x170
+
+    print("check_call_targets --self-test: PASS (13/13: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound)")
     return 0
 
 
@@ -603,6 +719,7 @@ def main():
         real_stock_vas.add(va)
     lib911_stock_vas = set()
     tsv_stock_ranges = []
+    tsv_end_map = {}
     for tsv, col_va, col_nm, strip_us in [
         (repo / "scripts/data/lib911_in_stock.tsv", 0, 1, True),
         (repo / "scripts/data/stock_functions.tsv", 0, 3, False),
@@ -620,6 +737,8 @@ def main():
                     else:
                         end_i = int(parts[2], 16) if len(parts) > 2 else va_i
                         tsv_stock_ranges.append((va_i, end_i))
+                        if end_i >= va_i:
+                            tsv_end_map[va_i] = max(tsv_end_map.get(va_i, end_i), end_i)
                     nm = parts[col_nm].strip()
                     if strip_us:
                         if not nm.startswith("_") or nm.startswith("__"):
@@ -675,7 +794,7 @@ def main():
     stock_bytes = Path(args.stock).read_bytes()
     tsv_boundary_vas = _filter_tsv_interior_ghosts(tsv_stock_ranges, real_stock_vas, stock_bytes)
     sorted_stock_vas = sorted(real_stock_vas | tsv_boundary_vas)
-    s_len = _extents_bounded({n: v[0] for n, v in stock_at.items()}, sorted_stock_vas)
+    s_len = _extents_bounded({n: v[0] for n, v in stock_at.items()}, sorted_stock_vas, tsv_end_map, stock_bytes)
     for n in targets:
         s_len[n] = _extend_stock_extent(stock_bytes, stock_at[n][0], s_len[n], sorted_stock_vas)
 
@@ -720,21 +839,8 @@ def main():
         c_raw[n] = cd
 
     libgcc_vas = {cva for k, cva in cand_at.items() if k in LIBGCC_NAMES or k.startswith("__trap_") or k.startswith("__") and any(k.endswith(s) for s in ("sf3", "df3", "sf2", "df2", "si3", "di3", "sfsi", "dfsi", "sisf", "sidf"))}
-    # GNU soft-int/soft-float runtime helpers (FR30 has no unsigned-% insn; GCC emits
-    # soft_uint_modulo etc. for % / / operations; stock Softune did these with different
-    # sequences). Dual-gate: name matches the family regex AND absent from stock_functions.tsv
-    # + lib911_in_stock.tsv (i.e. not in name_to_stock). A soft_*-named symbol that IS a real
-    # stock function stays checkable.
-    _soft_helper_re = re.compile(
-        r"^(soft_(uint|int)_(modulo|divide)"
-        r"|soft_[u]?(mod|div|mul)si3"
-        r"|__float(si|d)(sf|df)"
-        r"|__fix(s|d)(f|d)si"
-        r"|__fixuns(s|d)f(si|di)"
-        r"|__(u?div|u?mod)(si|di)3)$"
-    )
     for k, cva in cand_at.items():
-        if k not in name_to_stock and _soft_helper_re.match(k):
+        if _is_soft_runtime_helper(k, name_to_stock):
             libgcc_vas.add(cva)
     unknown_cvas = sorted({cva for s in c_raw.values() for cva in s if cva not in back and cva not in libgcc_vas})
     helper_map = {}
