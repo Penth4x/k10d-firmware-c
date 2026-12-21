@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_value_at_offset_0x870(int param_1,uint32_t param_2)
+void script_shutter_ctrl_set_arg_count(int param_1,uint32_t param_2)
 
 {
   *(uint32_t *)(param_1 + 0x870) = param_2;

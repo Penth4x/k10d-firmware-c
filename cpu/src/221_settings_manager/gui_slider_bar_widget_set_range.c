@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "gui_slider_bar.h"
 
-void call_helper_and_set_byte_flag(int *param_1,uint16_t param_2,uint16_t param_3)
+void gui_slider_bar_widget_set_range(int *param_1,uint16_t param_2,uint16_t param_3)
 
 {
   gui_slider_bar_set_range((GuiSliderBar *)(uintptr_t)(*param_1),param_2,param_3);

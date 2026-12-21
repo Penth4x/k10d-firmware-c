@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_leaf.h"
 
-cls_105b49ec * cls_105b8bc4_new(cls_105b8bc4 *param_1)
+cls_105b49ec * gui_slider_bar_widget_new(cls_105b8bc4 *param_1)
 
 {
   if ((param_1 != (cls_105b8bc4 *)0x0) ||

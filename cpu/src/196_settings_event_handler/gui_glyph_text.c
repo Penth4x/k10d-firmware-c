@@ -232,7 +232,7 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
       iVar6 = return_first_word_1045c514(ppuVar3);
       iVar5 = iVar6 + iVar5;
       free_heap_if_flagged_1045c402(ppuVar3,2);
-      dispatch_event_with_flag((int *)(iVar4),(void *)(gt->field_0x3c & 0xffff),(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
+      gui_text_label_widget_set_color((int *)(iVar4),(void *)(gt->field_0x3c & 0xffff),(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
       piStack_6c = piStack_6c + 1;
     } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec.end);
   }

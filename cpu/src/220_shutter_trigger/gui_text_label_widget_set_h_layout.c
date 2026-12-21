@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "gui_text_label.h"
 
-void call_helper_and_set_flag_104b7726(uint32_t *obj_slot_ptr, uint16_t word_a, uint16_t word_b)
+void gui_text_label_widget_set_h_layout(uint32_t *obj_slot_ptr, uint16_t word_a, uint16_t word_b)
 
 {
   gui_text_label_set_h_layout((GuiTextLabel *)(uintptr_t)((void *)*obj_slot_ptr), word_a, word_b);

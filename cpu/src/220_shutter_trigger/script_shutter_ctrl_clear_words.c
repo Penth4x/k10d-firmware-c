@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "settings_snapshot.h"
 
-void call_subroutine_with_offset_104b746c(int param_1)
+void script_shutter_ctrl_clear_words(int param_1)
 
 {
   settings_snap_clear_words((SettingsSnapshot *)(uintptr_t)(param_1 + 0x10));

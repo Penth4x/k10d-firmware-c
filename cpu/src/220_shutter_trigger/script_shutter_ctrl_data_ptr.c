@@ -13,7 +13,7 @@
 #include "funcs.h"
 #include "settings_snapshot.h"
 
-uint32_t read_field_at_offset_0x10_104b74a8(int param_1)
+uint32_t script_shutter_ctrl_data_ptr(int param_1)
 
 {
   uint32_t uVar1;

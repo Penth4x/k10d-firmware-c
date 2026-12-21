@@ -68,8 +68,8 @@ void init_object_with_twenty_subentries(cls_10558fd4 *param_1,uint32_t param_2,v
   pvVar16 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3090010,(void *)0x218,(void *)0x48);
   pvVar17 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3090011,(void *)0x218,(void *)0x168);
   pvVar18 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3090012,(void *)0x20,(void *)0x78);
-  call_helper_and_set_flag_104b7726(pvVar18,0x240,1);
-  call_helper_and_set_flag_104b7744(pvVar18,0x90,1);
+  gui_text_label_widget_set_h_layout(pvVar18,0x240,1);
+  gui_text_label_widget_set_v_layout(pvVar18,0x90,1);
   pvVar19 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3090014,(void *)8,(void *)(0));
   pvVar20 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3090013,(void *)8,(void *)(0));
   pvVar22 = (void *)0x8;

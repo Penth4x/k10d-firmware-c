@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool invoke_object_callback_and_store_result(int param_1,uint32_t param_2,uint32_t param_3)
+bool script_shutter_ctrl_dispatch(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -36,7 +36,7 @@ bool invoke_object_callback_and_store_result(int param_1,uint32_t param_2,uint32
     uStack_c = 0;
     eventflag_wai_flg((uint32_t *)(param_1 + 4),0x3f,&uStack_c,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg((uint32_t *)(param_1 + 4),uStack_c);
-    iVar1 = map_mode_bit_to_code_104b759a(param_1,uStack_c);
+    iVar1 = script_shutter_ctrl_flag_to_code(param_1,uStack_c);
   }
   *(int *)(param_1 + 0x86c) = iVar1;
   return iVar1 != 0;

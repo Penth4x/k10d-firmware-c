@@ -28,7 +28,7 @@ int allocate_and_init_object_entry(int param_1,int param_2,void *param_3,short p
   pvVar2 = (void *)((param_5 + -1) * 0x18 + 0x18U & 0xffff);
   pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),(void *)((param_4 + -1) * 0x18 + 0x20U & 0xffff),pvVar2);
   if (param_7 != 0) {
-    call_helper_and_set_flag_104b7726(pvVar1,param_8 * 0x18, (uint32_t)param_7);
+    gui_text_label_widget_set_h_layout(pvVar1,param_8 * 0x18, (uint32_t)param_7);
   }
   gui_container_add_child((void *)param_2,pvVar1,(void *)param_7,pvVar2);
   (((vtbl_entry*)(*(int *)((int)pvVar1 + 0xc)))[1].fn)

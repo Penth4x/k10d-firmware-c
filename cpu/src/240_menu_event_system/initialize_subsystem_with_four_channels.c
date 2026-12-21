@@ -51,9 +51,9 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
   gui_glyph_text_set_mode_and_flag(pvVar4,0x240,1);
   puVar7 = (uint8_t *)0x78;
   pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x3c),(void *)0x4000003,(void *)0x20,(void *)0x78);   /* stock: ldi #0x78,r7 */
-  call_helper_and_set_flag_104b7726(pvVar5,0x240,1);
+  gui_text_label_widget_set_h_layout(pvVar5,0x240,1);
   pvVar6 = (void *)0x1;
-  call_helper_and_set_flag_104b7744(pvVar5,0x90,1);   /* stock: ldi #1,r6 in the delay slot */
+  gui_text_label_widget_set_v_layout(pvVar5,0x90,1);   /* stock: ldi #1,r6 in the delay slot */
   gui_container_add_child(pvVar2,pvVar3,pvVar6,puVar7);
   gui_container_add_child(pvVar2,pvVar4,pvVar6,puVar7);
   gui_container_add_child(pvVar2,pvVar5,pvVar6,puVar7);

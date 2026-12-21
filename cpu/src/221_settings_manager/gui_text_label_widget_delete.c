@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_leaf.h"
 
-void cls_105b8a9c_delete(cls_105b8a9c *param_1,uint param_2)
+void gui_text_label_widget_delete(cls_105b8a9c *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b8a9c *)0x0) {

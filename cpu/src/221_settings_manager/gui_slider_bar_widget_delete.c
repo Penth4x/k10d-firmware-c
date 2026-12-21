@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_leaf.h"
 
-void cls_105b8bc4_delete(cls_105b8bc4 *param_1,uint param_2)
+void gui_slider_bar_widget_delete(cls_105b8bc4 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b8bc4 *)0x0) {

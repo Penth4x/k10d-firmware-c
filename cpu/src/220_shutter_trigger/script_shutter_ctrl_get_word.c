@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "settings_snapshot.h"
 
-uint32_t read_state_at_offset_16(int param_1,int r5_in)
+uint32_t script_shutter_ctrl_get_word(int param_1,int r5_in)
 
 {
   uint32_t uVar1;

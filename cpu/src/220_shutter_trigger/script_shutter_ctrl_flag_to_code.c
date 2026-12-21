@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t map_mode_bit_to_code_104b759a(uint32_t param_1,uint32_t param_2)
+uint32_t script_shutter_ctrl_flag_to_code(uint32_t param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;

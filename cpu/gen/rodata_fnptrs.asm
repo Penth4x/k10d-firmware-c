@@ -11106,7 +11106,7 @@
 	.SECTION	FP_105b8ac8, CONST, LOCATE=0x105b8ac8
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b8ad0, CONST, LOCATE=0x105b8ad0
-	.DATA.L	_cls_105b8a9c_delete
+	.DATA.L	_gui_text_label_widget_delete
 	.SECTION	FP_105b8ad8, CONST, LOCATE=0x105b8ad8
 	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b8ae0, CONST, LOCATE=0x105b8ae0
@@ -11158,7 +11158,7 @@
 	.SECTION	FP_105b8bf0, CONST, LOCATE=0x105b8bf0
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_105b8bf8, CONST, LOCATE=0x105b8bf8
-	.DATA.L	_cls_105b8bc4_delete
+	.DATA.L	_gui_slider_bar_widget_delete
 	.SECTION	FP_105b8c00, CONST, LOCATE=0x105b8c00
 	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_105b8c08, CONST, LOCATE=0x105b8c08

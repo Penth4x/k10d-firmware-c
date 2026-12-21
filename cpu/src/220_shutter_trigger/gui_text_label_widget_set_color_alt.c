@@ -12,8 +12,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_single_helper_104b771e(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
+void gui_text_label_widget_set_color_alt(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
 {
-  dispatch_event_with_flag((int *)(uint32_t)param_x0,(void *)(uint32_t)param_x1,(void *)(uint32_t)param_x2,(void *)(uint32_t)param_x3);
+  gui_text_label_widget_set_color((int *)(uint32_t)param_x0,(void *)(uint32_t)param_x1,(void *)(uint32_t)param_x2,(void *)(uint32_t)param_x3);
   return;
 }

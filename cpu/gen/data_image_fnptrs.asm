@@ -534,7 +534,7 @@
 	.SECTION	DP_1001e464, CONST, LOCATE=0x1001e464
 	.DATA.L	_script_key_monitor_delete
 	.SECTION	DP_1001e478, CONST, LOCATE=0x1001e478
-	.DATA.L	_cls_105b8a04_delete
+	.DATA.L	_script_shutter_ctrl_delete
 	.SECTION	DP_1001e48c, CONST, LOCATE=0x1001e48c
 	.DATA.L	_cls_105b931c_delete
 	.SECTION	DP_1001e4a0, CONST, LOCATE=0x1001e4a0

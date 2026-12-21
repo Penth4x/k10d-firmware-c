@@ -356,7 +356,7 @@ void instantiate_and_link_object_tree_103a1436(cls_105649cc *param_1,uint32_t pa
   pvVar144 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar17),(void *)0x2010083,(void *)(intptr_t)(sVar8),(void *)(intptr_t)(sVar15));
   pvVar145 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar17),(void *)0x2010084,(void *)(intptr_t)(sVar8),(void *)(intptr_t)(sVar16));
   pvVar146 = (void *)gui_factory_create_component(pvVar17,(void *)0x201007c,(void *)0x20,(void *)0xa8);
-  call_helper_and_set_flag_104b7726(pvVar146,0x180,1);
+  gui_text_label_widget_set_h_layout(pvVar146,0x180,1);
   pvVar147 = (void *)gui_factory_create_component(pvVar17,(void *)0x201008a,(void *)0x20,(void *)0x198);
   pvVar148 = (void *)gui_factory_create_component(pvVar17,(void *)0x2010089,(void *)0x1b8,(void *)0x198);
   pvVar149 = (void *)gui_factory_create_component((GuiComponentFactory *)(pvVar17),(void *)0x2010085,(void *)0x218,(void *)(uStack_1e4));

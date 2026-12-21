@@ -14,7 +14,7 @@
 #include "funcs.h"
 #include "gui_text_label.h"
 
-void dispatch_event_with_flag(int *param_1,void *param_2,void *param_3,void *param_4)
+void gui_text_label_widget_set_color(int *param_1,void *param_2,void *param_3,void *param_4)
 
 {
   if (*param_1 == 0) {

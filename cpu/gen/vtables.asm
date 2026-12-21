@@ -7149,9 +7149,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b8a04_delete
+	.DATA.L	_script_shutter_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_if_check_passes_104b756a
+	.DATA.L	_script_shutter_ctrl_on_event
 	.SECTION	VT_105b8a9c, CONST, LOCATE=0x105b8a9c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

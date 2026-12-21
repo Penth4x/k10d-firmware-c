@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "settings_snapshot.h"
 
-void cls_105b8a04_delete(cls_105b8a04 *param_1,uint param_2)
+void script_shutter_ctrl_delete(cls_105b8a04 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b8a04 *)0x0) {

@@ -44,28 +44,28 @@ void init_child_objects_and_link(cls_10596f7c *param_1,uint32_t param_2,void *pa
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar3 + 0xc) + 8) + (int)pvVar3,0);
   pvVar4 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1890008,(void *)0x20,(void *)0x60);
-  call_helper_and_set_flag_104b7726(pvVar4,0x240,1);
-  call_helper_and_set_flag_104b7744(pvVar4,0x90,1);
+  gui_text_label_widget_set_h_layout(pvVar4,0x240,1);
+  gui_text_label_widget_set_v_layout(pvVar4,0x90,1);
   (((vtbl_entry*)(*(int *)((int)pvVar4 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar4 + 0xc) + 8) + (int)pvVar4,0);
   pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1890009,(void *)0x20,(void *)0x78);
-  call_helper_and_set_flag_104b7726(pvVar5,0x240,1);
-  call_helper_and_set_flag_104b7744(pvVar5,0x90,1);
+  gui_text_label_widget_set_h_layout(pvVar5,0x240,1);
+  gui_text_label_widget_set_v_layout(pvVar5,0x90,1);
   (((vtbl_entry*)(*(int *)((int)pvVar5 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar5 + 0xc) + 8) + (int)pvVar5,0);
   pvVar6 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x189000a,(void *)0x20,(void *)0x78);
-  call_helper_and_set_flag_104b7726(pvVar6,0x240,1);
-  call_helper_and_set_flag_104b7744(pvVar6,0x90,1);
+  gui_text_label_widget_set_h_layout(pvVar6,0x240,1);
+  gui_text_label_widget_set_v_layout(pvVar6,0x90,1);
   (((vtbl_entry*)(*(int *)((int)pvVar6 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar6 + 0xc) + 8) + (int)pvVar6,0);
   pvVar7 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x189000b,(void *)0x20,(void *)0x78);
-  call_helper_and_set_flag_104b7726(pvVar7,0x240,1);
-  call_helper_and_set_flag_104b7744(pvVar7,0x90,1);
+  gui_text_label_widget_set_h_layout(pvVar7,0x240,1);
+  gui_text_label_widget_set_v_layout(pvVar7,0x90,1);
   (((vtbl_entry*)(*(int *)((int)pvVar7 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar7 + 0xc) + 8) + (int)pvVar7,0);
   pvVar8 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x189000c,(void *)0x20,(void *)0x60);
-  call_helper_and_set_flag_104b7726(pvVar8,0x240,1);
-  call_helper_and_set_flag_104b7744(pvVar8,0x90,1);
+  gui_text_label_widget_set_h_layout(pvVar8,0x240,1);
+  gui_text_label_widget_set_v_layout(pvVar8,0x90,1);
   (((vtbl_entry*)(*(int *)((int)pvVar8 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar8 + 0xc) + 8) + (int)pvVar8,0);
   pvVar9 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x189000d,(void *)0x50,(void *)0xf0);

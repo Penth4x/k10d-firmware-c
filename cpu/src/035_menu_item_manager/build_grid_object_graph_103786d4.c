@@ -387,12 +387,12 @@ void build_grid_object_graph_103786d4(cls_10558830 *param_1,uint32_t param_2,voi
   pvVar13 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010092,(void *)0x230,(void *)0x198);
   uVar3 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010095,(void *)0x80,(void *)0xa8));
   pvVar14 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010097,(void *)(0),(void *)(0));
-  call_helper_and_set_flag_104b7726((uint32_t *)(uVar3),(uint16_t)(0x180),(uint16_t)(1));
+  gui_text_label_widget_set_h_layout((uint32_t *)(uVar3),(uint16_t)(0x180),(uint16_t)(1));
   iVar21 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010099,(void *)0x80,(void *)0xa8));
   iVar23 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x301009b,(void *)0x80,(void *)0xa8));
   uVar15 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010096,(void *)0x80,(void *)0xd8));
   pvVar16 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3010098,(void *)(0),(void *)(0));
-  call_helper_and_set_flag_104b7726((uint32_t *)(uVar15),(uint16_t)(0x180),(uint16_t)(1));
+  gui_text_label_widget_set_h_layout((uint32_t *)(uVar15),(uint16_t)(0x180),(uint16_t)(1));
   iVar24 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x301009a,(void *)0x80,(void *)0xd8));
   iVar28 = (uintptr_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x301009c,(void *)0x80,(void *)0xd8));
   gui_decorator_set_wrapped(pvVar14,uVar3);

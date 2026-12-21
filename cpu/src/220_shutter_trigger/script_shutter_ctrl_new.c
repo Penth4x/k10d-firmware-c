@@ -13,7 +13,7 @@
 #include "settings_snapshot.h"
 #include "settings_dispatcher_mgr.h"
 
-uint32_t * cls_105b8a04_new(cls_105b8a04 *_self_p1)
+uint32_t * script_shutter_ctrl_new(cls_105b8a04 *_self_p1)
 
 {
   uint32_t *param_1 = (uint32_t *)(void *)_self_p1;

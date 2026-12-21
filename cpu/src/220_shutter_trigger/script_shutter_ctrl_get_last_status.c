@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t read_field_at_offset_0x86c(int param_1)
+uint32_t script_shutter_ctrl_get_last_status(int param_1)
 
 {
   return *(uint32_t *)(param_1 + 0x86c);

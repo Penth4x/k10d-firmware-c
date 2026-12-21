@@ -12,7 +12,7 @@
 #include "funcs.h"
 #include "gui_leaf.h"
 
-cls_105b49ec * cls_105b8a9c_new(cls_105b8a9c *this_ptr)
+cls_105b49ec * gui_text_label_widget_new(cls_105b8a9c *this_ptr)
 
 {
   if ((this_ptr != NULL) ||
