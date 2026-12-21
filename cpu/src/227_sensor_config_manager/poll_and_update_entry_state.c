@@ -43,7 +43,7 @@ uint32_t poll_and_update_entry_state(int param_1,void *param_2)
   iVar3 = find_first_active_entry((int)param_2,iVar5);
   copy_and_dispatch_param_block((int)(param_1),(uint32_t *)(iVar3));
   iVar3 = find_first_active_entry((int)param_2,iVar5);
-  uVar1 = playback_catalog_get_status_word(param_1);
+  uVar1 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(param_1));
   *(uint32_t *)(iVar3 + 0x2c) = uVar1;
   invoke_virtual_slot_two_104bf5b6(param_1);
   return 0;

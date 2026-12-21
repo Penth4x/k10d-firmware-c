@@ -18,7 +18,7 @@ void poll_status_and_dispatch_event_104cc18c(int param_1)
   uint uStack_c;
   
   eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-  iVar2 = playback_catalog_init_evt_ctx(*(uint *)(param_1 + 0x48),0x18 + (uint32_t)param_1,(uint)*(ushort *)(param_1 + 0x9e),(int *)(*(uint *)(param_1 + 0x98)));
+  iVar2 = playback_catalog_init_evt_ctx((PlaybackImageCatalog *)(uintptr_t)(*(uint *)(param_1 + 0x48)),0x18 + (uint32_t)param_1,(uint)*(ushort *)(param_1 + 0x9e),(int *)(*(uint *)(param_1 + 0x98)));
   if (iVar2 != 0) {
     uStack_c = 0;
     while( true ) {
@@ -34,7 +34,7 @@ void poll_status_and_dispatch_event_104cc18c(int param_1)
       }
     }
     uVar3 = uStack_c & 0x8000000;
-    if ((*(int *)(param_1 + 0x40) != 0) && (iVar2 = playback_catalog_reset_and_check(*(uint32_t *)(param_1 + 0x48)), iVar2 != 0)) {
+    if ((*(int *)(param_1 + 0x40) != 0) && (iVar2 = playback_catalog_reset_and_check((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {
       if (uVar3 == 0) {
         uVar1 = 1;
       }

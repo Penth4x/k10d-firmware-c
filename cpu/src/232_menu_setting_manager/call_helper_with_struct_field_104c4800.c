@@ -24,6 +24,6 @@ void call_helper_with_struct_field_104c4800(int param_1,int param_2)
   
   uVar2 = *(uint32_t *)(param_1 + 0x48);
   uVar1 = read_byte_at_offset_five_1051e50e(param_2);
-  playback_catalog_copy_slot_to_active(uVar2,uVar1);
+  playback_catalog_copy_slot_to_active((PlaybackImageCatalog *)(uintptr_t)(uVar2),uVar1);
   return;
 }

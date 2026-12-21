@@ -20,7 +20,7 @@ void store_value_at_offset_0x214(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = playback_catalog_has_active_entry(*(int *)(param_1 + 0x48));
+  uVar1 = playback_catalog_has_active_entry((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)));
   *(uint32_t *)(param_1 + 0x214) = uVar1;
   *(uint32_t *)(param_1 + 0x210) = 0xc0009;
   return;

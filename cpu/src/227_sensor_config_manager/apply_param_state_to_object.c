@@ -44,7 +44,7 @@ bool apply_param_state_to_object(int param_1,uint32_t param_2,uint32_t *param_3)
     iStack_14 = copy_struct_fields_to_offset_104c22d4(pcVar3);
   }
   else {
-    playback_catalog_clear_cached_entries(param_1);
+    playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(param_1));
     store_value_at_two_offsets(param_1,*param_3);
     write_two_words_to_struct_104c1ff4(param_1,*(uint16_t *)(param_3 + 1),*(uint16_t *)((int)param_3 + 6));
     *(uint32_t *)(param_1 + 0x3c) = param_3[2];

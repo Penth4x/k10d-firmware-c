@@ -86,7 +86,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
         return;
       }
       if (*(char *)(param_1 + 0x218) == '\0') {
-        playback_catalog_clear_cached_entries(*(int *)(param_1 + 0x48));
+        playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)));
         cls_105b9458_new(&cStack_4e0);
         iVar6 = compute_buffer_size_and_init(&cStack_4e0,(uint32_t *)(param_1 + 0x1e8),2);
         if (iVar6 == 0) {

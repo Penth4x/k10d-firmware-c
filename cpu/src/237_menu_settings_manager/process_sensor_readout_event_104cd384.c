@@ -54,7 +54,7 @@ void process_sensor_readout_event_104cd384(int param_1)
     if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = process_sensor_readout_status(param_1), iVar6 == 0)) {
       return;
     }
-    playback_catalog_clear_cached_entries(*(int *)(param_1 + 0x48));
+    playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)));
     iVar6 = 1;
     if (iVar12 == 3) {
       iVar6 = 5;
@@ -76,14 +76,14 @@ void process_sensor_readout_event_104cd384(int param_1)
       uVar1 = *(uint16_t *)((int)pvVar4 + 4);
       uVar2 = *(uint16_t *)((int)pvVar4 + 6);
       iVar12 = read_struct_field_at_index_104c2890(pvVar4,0);
-      iVar6 = playback_catalog_scan_media_entries(*(uint32_t *)(param_1 + 0x48),0,0xffffffff);
+      iVar6 = playback_catalog_scan_media_entries((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),0,0xffffffff);
       if (iVar6 != 0) {
         if (iVar12 == 1) {
           iVar12 = 0;
 LAB_104cd586:
           if (iVar12 != 0) {
 LAB_104cd58a:
-            iVar6 = playback_catalog_read_buffered_entries(*(uint32_t *)(param_1 + 0x48),iVar12);
+            iVar6 = playback_catalog_read_buffered_entries((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),iVar12);
           }
         }
         else {
@@ -101,7 +101,7 @@ LAB_104cd58a:
           }
         }
         if ((iVar6 != 0) &&
-           (iVar12 = playback_catalog_bind_slot(*(uint32_t *)(param_1 + 0x48),uVar1,uVar2), iVar12 != 0)) {
+           (iVar12 = playback_catalog_bind_slot((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),uVar1,uVar2), iVar12 != 0)) {
           uVar3 = 1;
           goto code_r0x104cd5c0;
         }

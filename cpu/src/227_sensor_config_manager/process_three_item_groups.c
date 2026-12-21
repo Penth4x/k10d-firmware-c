@@ -95,7 +95,7 @@ uint32_t process_three_item_groups(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = playback_catalog_get_status_word(param_1);
+        uVar3 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(param_1));
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar1 = iStack_1c + 1;
@@ -114,7 +114,7 @@ uint32_t process_three_item_groups(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = playback_catalog_get_status_word(param_1);
+        uVar3 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(param_1));
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar1 = iStack_1c + 2;
@@ -133,7 +133,7 @@ uint32_t process_three_item_groups(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = playback_catalog_get_status_word(param_1);
+        uVar3 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(param_1));
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar5 = iVar5 + -3;

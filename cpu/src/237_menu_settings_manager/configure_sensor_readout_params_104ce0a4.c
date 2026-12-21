@@ -34,7 +34,7 @@ uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
     if ((iVar1 != 0) && (iVar1 = read_byte_at_offset_10_1051e520(*(uint32_t *)(param_1 + 0x8c)), iVar1 == 0)) {
       return 0;
     }
-    iVar1 = playback_catalog_update_cursor_state(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
+    iVar1 = playback_catalog_update_cursor_state((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),*(uint32_t *)(param_1 + 0x80));
     store_byte_at_offset_10(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(*(int *)(param_1 + 0x48) + 0xeb90))
     ;
     set_byte_at_offset_11(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(*(int *)(param_1 + 0x48) + 0xeb91))
@@ -46,7 +46,7 @@ uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
   iVar1 = *(int *)(param_1 + 0x48);
   uVar3 = read_byte_at_offset_one_1051e4f6(*(uint32_t *)(param_1 + 0x8c));
   *(uint8_t *)(iVar1 + 0xeb88) = uVar3;
-  iVar1 = playback_catalog_advance_cursor(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
+  iVar1 = playback_catalog_advance_cursor((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),*(uint32_t *)(param_1 + 0x80));
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -62,7 +62,7 @@ uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
     ;
     do {
       uVar5 = *(uint32_t *)(param_1 + 0x8c);
-      uVar2 = playback_catalog_get_cache_slot(*(uint32_t *)(param_1 + 0x48),bVar4);
+      uVar2 = playback_catalog_get_cache_slot((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),bVar4);
       write_array_element_1051e4e2(uVar5,bVar4,uVar2);
       bVar4 = bVar4 + 1;
     } while (bVar4 < 0x10);

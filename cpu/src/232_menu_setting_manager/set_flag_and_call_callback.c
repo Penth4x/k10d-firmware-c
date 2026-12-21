@@ -11,6 +11,6 @@ void set_flag_and_call_callback(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0x218) = 1;
-  playback_catalog_set_busy_flag((int)(*(uint32_t *)(param_1 + 0x48)));
+  playback_catalog_set_busy_flag((PlaybackImageCatalog *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x48))));
   return;
 }

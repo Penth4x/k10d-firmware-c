@@ -113,12 +113,12 @@ void init_object_with_seven_allocs(int param_1)
         piVar7[1] = param_1 + 0x128;
         piVar7[2] = param_1 + 0x160;
         piVar7[3] = param_1 + 0x198;
-        iVar1 = playback_catalog_load_image_metadata(iVar1,uVar2,iVar3,uVar5,*piVar7,piVar7[1],piVar7[2],piVar7[3]);
+        iVar1 = playback_catalog_load_image_metadata((PlaybackImageCatalog *)(uintptr_t)(iVar1),uVar2,iVar3,uVar5,*piVar7,piVar7[1],piVar7[2],piVar7[3]);
         if (iVar1 == 0) {
           *(uint32_t *)(param_1 + 0x214) = 0;
-          iVar1 = playback_catalog_get_status_word(*(uint32_t *)(param_1 + 0x48));
+          iVar1 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
           if ((iVar1 == 0) &&
-             (iVar1 = playback_catalog_get_ready_flag((int)(*(uint32_t *)(param_1 + 0x48))), iVar1 != 0)) {
+             (iVar1 = playback_catalog_get_ready_flag((PlaybackImageCatalog *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x48)))), iVar1 != 0)) {
             *(uint32_t *)(param_1 + 0x214) = 3;
           }
         }

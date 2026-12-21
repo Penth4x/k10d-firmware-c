@@ -47,7 +47,7 @@ void dispatch_mode_transition_handler_104cbb46(int param_1)
     *(uint32_t *)(param_1 + 0x214) = 1;
     goto LAB_104cbf30;
   case 1:
-    playback_catalog_clear_index_table(*(uint32_t *)(param_1 + 0x48));
+    playback_catalog_clear_index_table((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
     *(uint32_t *)(param_1 + 0x214) = 1;
     goto LAB_104cbf30;
   case 2:

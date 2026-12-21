@@ -46,7 +46,7 @@ uint32_t update_active_object_state(int param_1,int param_2,uint32_t *param_3,in
     if ((((*pcVar1 == '\0') || (*(short *)(pcVar1 + 8) != *(short *)(param_3 + 1))) ||
         (*(short *)(pcVar1 + 10) != *(short *)((int)param_3 + 6))) ||
        (*(int *)(pcVar1 + 0xc) != (int)param_3[2])) {
-      playback_catalog_clear_cached_entries(param_1);
+      playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(param_1));
       *(uint32_t *)(*(int *)(param_1 + 0xfd94) + 4) = *param_3;
       *(uint16_t *)(*(int *)(param_1 + 0xfd94) + 8) = *(uint16_t *)(param_3 + 1);
       *(uint16_t *)(*(int *)(param_1 + 0xfd94) + 10) = *(uint16_t *)((int)param_3 + 6);

@@ -18,6 +18,6 @@
 void call_helper_on_field_0x48(int param_1)
 
 {
-  playback_catalog_reset(*(uint32_t *)(param_1 + 0x48));
+  playback_catalog_reset((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
   return;
 }

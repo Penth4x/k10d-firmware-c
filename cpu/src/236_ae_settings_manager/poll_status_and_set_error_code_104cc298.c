@@ -30,7 +30,7 @@ void poll_status_and_set_error_code_104cc298(int param_1)
   } frame_;
   bVar4 = false;
   if (*(char *)(param_1 + 0x9c) == '\0') {
-    iVar2 = playback_catalog_dispatch_params_null(*(uint32_t *)(param_1 + 0x48),(uint)*(ushort *)(param_1 + 0xa2),
+    iVar2 = playback_catalog_dispatch_params_null((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),(uint)*(ushort *)(param_1 + 0xa2),
                          (uint)*(byte *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
 LAB_104cc3b4:
     if (iVar2 != 0) {
@@ -45,7 +45,7 @@ LAB_104cc3b4:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = playback_catalog_dispatch_params(*(uint32_t *)(param_1 + 0x48),0x18 + (uint32_t)param_1,*(uint16_t *)(param_1 + 0xa2),*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
+    iVar2 = playback_catalog_dispatch_params((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),0x18 + (uint32_t)param_1,*(uint16_t *)(param_1 + 0xa2),*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
     if (iVar2 != 0) {
       frame_.uStack_c = 0;
       while( true ) {
@@ -62,11 +62,11 @@ LAB_104cc3b4:
       }
       bVar4 = (frame_.uStack_c & 0x8000000) != 0;
       if (*(int *)(param_1 + 0x40) == 0) {
-        playback_catalog_copy_three_byte_state(*(uint *)(param_1 + 0x48));
+        playback_catalog_copy_three_byte_state((PlaybackImageCatalog *)(uintptr_t)(*(uint *)(param_1 + 0x48)));
         iVar2 = 0;
       }
       else {
-        iVar2 = playback_catalog_copy_three_byte_state(*(uint *)(param_1 + 0x48));
+        iVar2 = playback_catalog_copy_three_byte_state((PlaybackImageCatalog *)(uintptr_t)(*(uint *)(param_1 + 0x48)));
       }
       goto LAB_104cc3b4;
     }

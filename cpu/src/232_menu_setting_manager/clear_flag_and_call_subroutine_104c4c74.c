@@ -20,6 +20,6 @@ void clear_flag_and_call_subroutine_104c4c74(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0x218) = 0;
-  playback_catalog_clear_busy_flag(*(uint32_t *)(param_1 + 0x48));
+  playback_catalog_clear_busy_flag((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
   return;
 }

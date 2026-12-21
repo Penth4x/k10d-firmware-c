@@ -21,7 +21,7 @@ void update_object_state_flags_104cb594(int param_1)
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = playback_catalog_select_entry(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
+  iVar2 = playback_catalog_select_entry((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),*(uint32_t *)(param_1 + 0x7c));
   if (iVar2 == 0) {
     uVar1 = 0;
   }

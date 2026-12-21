@@ -24,11 +24,10 @@
  * @end */
 
 uint32_t playback_catalog_instance(void)
-
 {
   if (iRam80059be4 == 0) {
     iRam80059be4 = 1;
-    playback_catalog_new((void *)0x80049e48/*SDRAM*/);
+    playback_catalog_new((PlaybackImageCatalog *)0x80049e48/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800107a0/*SDRAM*/);
   }
   return 0x80049e48/*SDRAM*/;
@@ -48,35 +47,34 @@ uint32_t playback_catalog_instance(void)
  *   1) back into the flags. Finally stores param_2 into the object at offset 0x1e.
  * @end */
 
-void playback_catalog_init(int param_1,uint8_t param_2)
-
+void playback_catalog_init(PlaybackImageCatalog *self, uint8_t param_2)
 {
   int iVar1;
   
-  playback_catalog_clear_cache_table((uint32_t)param_1);
-  playback_catalog_clear_index_table(param_1);
-  *(uint8_t *)(param_1 + 0xfd99) = 1;
-  if (*(char *)(param_1 + 0x88c) != '\0') {
-    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x874)));
+  playback_catalog_clear_cache_table(self);
+  playback_catalog_clear_index_table(self);
+  self->init_flag_fd99 = 1;
+  if (*(char *)&self->map_a_valid != '\0') {
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(&self->cluster_map_a)));
   }
-  iVar1 = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x874)), 0, 1000);
+  iVar1 = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(&self->cluster_map_a)), 0, 1000);
   if (iVar1 == 0) {
-    *(uint8_t *)(param_1 + 0x88c) = 0;
+    self->map_a_valid = 0;
   }
   else {
-    *(uint8_t *)(param_1 + 0x88c) = 1;
+    self->map_a_valid = 1;
   }
-  if (*(char *)(param_1 + 0x8a8) != '\0') {
-    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x890)));
+  if (*(char *)&self->map_b_valid != '\0') {
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(&self->cluster_map_b)));
   }
-  iVar1 = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x890)), 0, 10000);
+  iVar1 = cluster_map2_alloc((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(&self->cluster_map_b)), 0, 10000);
   if (iVar1 == 0) {
-    *(uint8_t *)(param_1 + 0x8a8) = 0;
+    self->map_b_valid = 0;
   }
   else {
-    *(uint8_t *)(param_1 + 0x8a8) = 1;
+    self->map_b_valid = 1;
   }
-  *(uint8_t *)(param_1 + 0x1e) = param_2;
+  self->ready_1e = param_2;
   return;
 }
 
@@ -95,20 +93,19 @@ void playback_catalog_init(int param_1,uint8_t param_2)
  *   virtual sub-objects.
  * @end */
 
-void playback_catalog_reset(int param_1)
-
+void playback_catalog_reset(PlaybackImageCatalog *self)
 {
-  playback_catalog_clear_cached_entries(param_1);
-  *(uint8_t *)(param_1 + 0xfd99) = 0;
-  if (*(char *)(param_1 + 0x88c) != '\0') {
-    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x874)));
-    *(uint8_t *)(param_1 + 0x88c) = 0;
+  playback_catalog_clear_cached_entries(self);
+  self->init_flag_fd99 = 0;
+  if (*(char *)&self->map_a_valid != '\0') {
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(&self->cluster_map_a)));
+    self->map_a_valid = 0;
   }
-  if (*(char *)(param_1 + 0x8a8) != '\0') {
-    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x890)));
-    *(uint8_t *)(param_1 + 0x8a8) = 0;
+  if (*(char *)&self->map_b_valid != '\0') {
+    cluster_map2_release((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(&self->cluster_map_b)));
+    self->map_b_valid = 0;
   }
-  *(uint8_t *)(param_1 + 0x1e) = 1;
+  self->ready_1e = 1;
   return;
 }
 
@@ -117,10 +114,9 @@ void playback_catalog_reset(int param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint32_t playback_catalog_get_status_word(int param_1)
-
+uint32_t playback_catalog_get_status_word(PlaybackImageCatalog *self)
 {
-  return *(uint32_t *)(param_1 + 0x2c);
+  return self->status_word;
 }
 
 /* @k10d playback_catalog_get_ready_flag @ 0x104bcec2
@@ -130,10 +126,10 @@ uint32_t playback_catalog_get_status_word(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t playback_catalog_get_ready_flag(int param_1)
 
+uint8_t playback_catalog_get_ready_flag(PlaybackImageCatalog *self)
 {
-  return *(uint8_t *)(param_1 + 0x30);
+  return self->ready_flag;
 }
 
 /* @k10d playback_catalog_dispatch_event @ 0x104bcec8
@@ -141,20 +137,14 @@ uint8_t playback_catalog_get_ready_flag(int param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-/* Map an event code to its flag pattern and deliver it per the request's mode (*param_3): mode 0/2 set
- * the pattern on the flag at param_1+0x20 (the task waiting on it wakes), mode 1 records param_3[1]
- * first; a "deferred" event (its object byte +0x1c set) goes to the listener instead; mode 3 calls the
- * object's slot 2 with the event. Stock 0x104bcec8..0x104bd0f3 (one function; 0x104bd048 is its shared
- * tail, not a separate entry). */
-uint32_t playback_catalog_dispatch_event(int param_1,int param_2,int *param_3)
-
+uint32_t playback_catalog_dispatch_event(PlaybackImageCatalog *self, int param_2, int *param_3)
 {
   uint32_t pattern;
   int deferred;
   int mode;
   int *obj;
 
-  *(int **)(param_1 + 0x28) = param_3;
+  self->cur_event = param_3;
   deferred = 0;
   switch (param_2) {
   case 0x10000: pattern = 1; break;
@@ -166,15 +156,15 @@ uint32_t playback_catalog_dispatch_event(int param_1,int param_2,int *param_3)
   case 0x10004: pattern = 0x40; break;
   case 0x10005: pattern = 0x80; break;
   case 0x10006: pattern = 0x100; break;
-  case 0x41000: pattern = 0x200; deferred = *(uint8_t *)(param_1 + 0x1c) != 0; break;
+  case 0x41000: pattern = 0x200; deferred = self->flag_1c != 0; break;
   case 0x10036: pattern = 0x400; break;
-  case 0x10008: pattern = 0x800; deferred = *(uint8_t *)(param_1 + 0x1c) != 0; break;
-  case 0x10009: pattern = 0x1000; deferred = *(uint8_t *)(param_1 + 0x1c) != 0; break;
+  case 0x10008: pattern = 0x800; deferred = self->flag_1c != 0; break;
+  case 0x10009: pattern = 0x1000; deferred = self->flag_1c != 0; break;
   case 0x1000a: pattern = 0x2000; break;
   case 0x1000b: pattern = 0x4000; break;
   case 0x10007: pattern = 0x8000; break;
   case 0x1000c: pattern = 0x10000; break;
-  case 0x1000d: pattern = 0x20000; deferred = *(uint8_t *)(param_1 + 0x1c) != 0; break;
+  case 0x1000d: pattern = 0x20000; deferred = self->flag_1c != 0; break;
   case 0x43000: pattern = 0x40000; break;
   case 0x1000f: pattern = 0x80000; break;
   default: return 0;
@@ -184,30 +174,30 @@ uint32_t playback_catalog_dispatch_event(int param_1,int param_2,int *param_3)
     if (!deferred) {
       return 0;
     }
-    if (*(uint8_t *)(param_1 + 0x1d) != 0) {
+    if (self->busy_flag != 0) {
       *(uint8_t *)((int)param_3 + 0x10) = 1;
     }
-    obj = *(int **)(param_1 + 4);
+    obj = *(int **)&self->event_task;
     (((vtbl_entry*)(*obj))[2].fn)((int)obj + (int)((vtbl_entry*)(*obj))[2].adj,param_2,param_3);
     return 0;
   }
   if ((mode == 0) || (mode == 2)) {
-    *(uint32_t *)(param_1 + 0x2c) = 0;
+    self->status_word = 0;
     if (deferred) goto listener;
-    *(uint32_t *)(param_1 + 0x28) = 1;
+    *(uint32_t *)&self->cur_event = 1;
   }
   else if (mode == 1) {
-    *(int *)(param_1 + 0x2c) = param_3[1];
+    *(int *)&self->status_word = param_3[1];
     if (deferred) goto listener;
-    *(uint32_t *)(param_1 + 0x28) = 0;
+    *(uint32_t *)&self->cur_event = 0;
   }
   else {
     return 0;
   }
-  set_flg_obj((uint32_t *)(param_1 + 0x20),pattern);
+  set_flg_obj((uint32_t *)(&self->evt_flag),pattern);
   return 0;
 listener:
-  invoke_listener_slot_two((int *)(param_1 + 4),param_2,(uint32_t)param_3);
+  invoke_listener_slot_two((int *)(&self->event_task),param_2,(uint32_t)param_3);
   return 0;
 }
 
@@ -216,13 +206,12 @@ listener:
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_catalog_set_cur_slot(int param_1,int param_2)
-
+void playback_catalog_set_cur_slot(PlaybackImageCatalog *self, int param_2)
 {
   if ((param_2 == -1) || (0 < param_2)) {
     param_2 = 0;
   }
-  *(int *)(param_1 + 0x8d0) = param_2;
+  self->cur_slot = param_2;
   return;
 }
 
@@ -242,33 +231,32 @@ void playback_catalog_set_cur_slot(int param_1,int param_2)
  *   code.
  * @end */
 
-uint32_t playback_catalog_check_media_status(int param_1)
-
+uint32_t playback_catalog_check_media_status(PlaybackImageCatalog *self)
 {
   int iVar1;
   uint32_t uVar2;
   
-  if (*(int *)(param_1 + 0x8d0) == -1) {
-    playback_catalog_set_cur_slot(param_1,0xffffffff);
+  if (self->cur_slot == -1) {
+    playback_catalog_set_cur_slot(self,0xffffffff);
   }
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  iVar1 = invoke_virtual_method_on_object_104bfa5a(param_1,param_1 + 0x6c);
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  iVar1 = invoke_virtual_method_on_object_104bfa5a((int)(uintptr_t)self,(uintptr_t)(&self->drive_desc));
   uVar2 = 0;
-  if ((iVar1 != 0) && (*(char *)(param_1 + 0x6d) == '\0')) {
+  if ((iVar1 != 0) && (*(char *)&self->drive_desc.b[1] == '\0')) {
     uVar2 = 2;
   }
-  else if ((iVar1 != 0) && (*(char *)(param_1 + 0x6e) == '\0')) {
-    if (*(char *)(param_1 + 0x71) == '\0') {
-      if (*(char *)(param_1 + 0x6f) == '\0') {
+  else if ((iVar1 != 0) && (*(char *)&self->drive_desc.b[2] == '\0')) {
+    if (*(char *)&self->drive_desc.b[5] == '\0') {
+      if (*(char *)&self->drive_desc.b[3] == '\0') {
         uVar2 = 3;
       }
       else {
-        *(uint32_t *)(param_1 + 0x38) = 0;
-        iVar1 = invoke_object_callback_and_release(param_1);
+        self->field_38 = 0;
+        iVar1 = invoke_object_callback_and_release((int)(uintptr_t)self);
         if (iVar1 == 0) {
           uVar2 = 6;
         }
-        else if (*(char *)(param_1 + 0x70) != '\0') {
+        else if (*(char *)&self->drive_desc.b[4] != '\0') {
           uVar2 = 1;
         }
       }
@@ -288,11 +276,7 @@ uint32_t playback_catalog_check_media_status(int param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-/* WARNING: Instruction at (ram,0x104bd234) overlaps instruction at (ram,0x104bd232)
-    */
-
-int playback_catalog_scan_media_entries(int param_1,int param_2,uint param_3)
-
+int playback_catalog_scan_media_entries(PlaybackImageCatalog *self, int param_2, uint param_3)
 {
   short sVar1;
   short sVar2;
@@ -302,65 +286,65 @@ int playback_catalog_scan_media_entries(int param_1,int param_2,uint param_3)
   int iVar6;
   short *psVar7;
   
-  playback_catalog_clear_cached_entries(param_1);
-  if (*(int *)(param_1 + 0x8d0) == -1) {
-    playback_catalog_set_cur_slot(param_1,0xffffffff);
+  playback_catalog_clear_cached_entries(self);
+  if (self->cur_slot == -1) {
+    playback_catalog_set_cur_slot(self,0xffffffff);
   }
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
   if (param_2 == 0) {
-    iVar3 = param_1 + 0x15e4;
-    psVar7 = (short *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar3);
+    iVar3 = (uintptr_t)(self->entry_15e4);
+    psVar7 = (short *)(self->cur_slot * 0xb34 + iVar3);
     if ((*psVar7 == 0) && (psVar7[1] == 0)) {
-      pvVar4 = (void *)(param_1 + 0x8d4);
-      iVar5 = poll_until_flag_set(param_1,0,pvVar4,param_3);
+      pvVar4 = (void *)(self->entry_8d4);
+      iVar5 = poll_until_flag_set((int)(uintptr_t)self,0,pvVar4,param_3);
       if (iVar5 == 0) {
         return 0;
       }
-      copy_three_bytes_to_list_entries(param_1,pvVar4);
-      process_three_item_groups(param_1,pvVar4);
-      deep_copy_struct_with_subblocks((uint16_t *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118),(uint16_t *)(pvVar4));
-      iVar6 = *(int *)(param_1 + 0x8d0) * 0xb34;
-      psVar7 = (short *)(param_1 + 0x2118 + iVar6);
+      copy_three_bytes_to_list_entries((int)(uintptr_t)self,pvVar4);
+      process_three_item_groups((int)(uintptr_t)self,pvVar4);
+      deep_copy_struct_with_subblocks((uint16_t *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry)),(uint16_t *)(pvVar4));
+      iVar6 = self->cur_slot * 0xb34;
+      psVar7 = (short *)(self->active_entry + iVar6);
       iVar3 = iVar3 + iVar6;
     }
     else {
-      pvVar4 = (void *)(param_1 + 0x8d4);
-      iVar5 = poll_until_flag_set(param_1,0,pvVar4,param_3);
+      pvVar4 = (void *)(self->entry_8d4);
+      iVar5 = poll_until_flag_set((int)(uintptr_t)self,0,pvVar4,param_3);
       if (iVar5 == 0) {
         return 0;
       }
-      copy_three_bytes_to_list_entries(param_1,pvVar4);
-      process_three_item_groups(param_1,pvVar4);
-      iVar6 = compare_two_short_arrays((int)(param_1),(short *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar3),(short *)(pvVar4));
+      copy_three_bytes_to_list_entries((int)(uintptr_t)self,pvVar4);
+      process_three_item_groups((int)(uintptr_t)self,pvVar4);
+      iVar6 = compare_two_short_arrays((int)((int)(uintptr_t)self),(short *)(self->cur_slot * 0xb34 + iVar3),(short *)(pvVar4));
       if (iVar6 != 0) {
-        iVar3 = compare_two_short_arrays((int)(param_1),(short *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),(short *)(pvVar4));
+        iVar3 = compare_two_short_arrays((int)((int)(uintptr_t)self),(short *)(self->active_entry + self->cur_slot * 0xb34),(short *)(pvVar4));
         if (iVar3 == 0) {
-          playback_catalog_clear_cached_entries(param_1);
+          playback_catalog_clear_cached_entries(self);
         }
         return 1;
       }
-      deep_copy_struct_with_subblocks((uint16_t *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118),(uint16_t *)(pvVar4));
-      iVar6 = *(int *)(param_1 + 0x8d0) * 0xb34;
-      psVar7 = (short *)(param_1 + 0x2118 + iVar6);
+      deep_copy_struct_with_subblocks((uint16_t *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry)),(uint16_t *)(pvVar4));
+      iVar6 = self->cur_slot * 0xb34;
+      psVar7 = (short *)(self->active_entry + iVar6);
       iVar3 = iVar3 + iVar6;
     }
   }
   else {
-    psVar7 = (short *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118);
+    psVar7 = (short *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry));
     sVar1 = *psVar7;
     sVar2 = psVar7[1];
-    write_two_words_to_struct_104c1ff4(param_1,sVar1,sVar2);
-    psVar7 = (short *)(param_1 + 0x8d4);
-    iVar5 = poll_until_flag_set(param_1,param_2,psVar7,param_3);
+    write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,sVar1,sVar2);
+    psVar7 = (short *)(self->entry_8d4);
+    iVar5 = poll_until_flag_set((int)(uintptr_t)self,param_2,psVar7,param_3);
     if (iVar5 == 0) {
       return 0;
     }
-    if ((sVar1 == *psVar7) && (sVar2 == *(short *)(param_1 + 0x8d6))) {
+    if ((sVar1 == *psVar7) && (sVar2 == *(short *)(self->entry_8d4 + 2))) {
       return 0;
     }
-    copy_three_bytes_to_list_entries(param_1,psVar7);
-    process_three_item_groups(param_1,psVar7);
-    iVar3 = *(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118;
+    copy_three_bytes_to_list_entries((int)(uintptr_t)self,psVar7);
+    process_three_item_groups((int)(uintptr_t)self,psVar7);
+    iVar3 = self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry);
   }
   deep_copy_struct_with_subblocks((uint16_t *)(iVar3),(uint16_t *)(psVar7));
   return iVar5;
@@ -384,8 +368,7 @@ int playback_catalog_scan_media_entries(int param_1,int param_2,uint param_3)
  *   event entries.
  * @end */
 
-void playback_catalog_clear_cached_entries(int param_1)
-
+void playback_catalog_clear_cached_entries(PlaybackImageCatalog *self)
 {
   int iVar1;
   int iVar2;
@@ -399,23 +382,23 @@ void playback_catalog_clear_cached_entries(int param_1)
     uStack_10 = 1;
     iVar2 = uStack_c;
     do {
-      iVar3 = param_1 + 0xebac;
+      iVar3 = (uintptr_t)(self->op_slots[0]);
       pcVar4 = (char *)(iVar3 + iVar2);
       if (*pcVar4 != '\0') {
         iVar1 = copy_struct_fields_to_offset_104c22d4(pcVar4);
-        invoke_virtual_method_on_object_104bf7ee(param_1,iVar1);
+        invoke_virtual_method_on_object_104bf7ee((int)(uintptr_t)self,iVar1);
         *pcVar4 = '\0';
       }
       pcVar4 = (char *)(iVar3 + iVar2 + 0x2fc);
       if (*pcVar4 != '\0') {
         iVar1 = copy_struct_fields_to_offset_104c22d4(pcVar4);
-        invoke_virtual_method_on_object_104bf7ee(param_1,iVar1);
+        invoke_virtual_method_on_object_104bf7ee((int)(uintptr_t)self,iVar1);
         *pcVar4 = '\0';
       }
       pcVar4 = (char *)(iVar3 + iVar2 + 0x5f8);
       if (*pcVar4 != '\0') {
         iVar3 = copy_struct_fields_to_offset_104c22d4(pcVar4);
-        invoke_virtual_method_on_object_104bf7ee(param_1,iVar3);
+        invoke_virtual_method_on_object_104bf7ee((int)(uintptr_t)self,iVar3);
         *pcVar4 = '\0';
       }
       uStack_10 = uStack_10 + -1;
@@ -440,12 +423,11 @@ void playback_catalog_clear_cached_entries(int param_1)
  *   provided information.
  * @end */
 
-uint32_t playback_catalog_has_active_entry(int param_1)
-
+uint32_t playback_catalog_has_active_entry(PlaybackImageCatalog *self)
 {
   uint32_t uVar1;
   
-  uVar1 = scan_short_array_for_nonzero(param_1, (short *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34));
+  uVar1 = scan_short_array_for_nonzero((int)(uintptr_t)self, (short *)(self->active_entry + self->cur_slot * 0xb34));
   return uVar1;
 }
 
@@ -464,14 +446,13 @@ uint32_t playback_catalog_has_active_entry(int param_1)
  *   is applied.
  * @end */
 
-uint8_t playback_catalog_is_slot_valid(int param_1,int param_2)
-
+uint8_t playback_catalog_is_slot_valid(PlaybackImageCatalog *self, int param_2)
 {
   short *psVar1;
   uint8_t uVar2;
   
   uVar2 = 0;
-  psVar1 = (short *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34);
+  psVar1 = (short *)(self->active_entry + self->cur_slot * 0xb34);
   if ((*psVar1 != 0) || (psVar1[1] != 0)) {
     uVar2 = read_byte_at_offset_1051ed64(psVar1,param_2);
   }
@@ -495,8 +476,7 @@ uint8_t playback_catalog_is_slot_valid(int param_1,int param_2)
  *   identifiable from the provided callees or code structure.
  * @end */
 
-int playback_catalog_select_entry(int param_1,int param_2)
-
+int playback_catalog_select_entry(PlaybackImageCatalog *self, int param_2)
 {
   short *psVar1;
   char cVar2;
@@ -505,20 +485,20 @@ int playback_catalog_select_entry(int param_1,int param_2)
   int iVar5;
   int iStack_18;
   
-  iStack_18 = param_1 + 0x1408;
+  iStack_18 = (uintptr_t)(self->obj_1408);
   if (param_2 == -1) {
-    psVar1 = (short *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118);
+    psVar1 = (short *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry));
     if ((*psVar1 != 0) || (psVar1[1] != 0)) {
       iVar3 = 0;
       iVar4 = 5;
       do {
         iVar5 = iVar4;
-        if (*(char *)(param_1 + 0x1e) != '\0') {
+        if (*(char *)&self->ready_1e != '\0') {
           iVar5 = iVar3;
         }
-        cVar2 = read_byte_at_offset_1051ed64((char *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),iVar5);
+        cVar2 = read_byte_at_offset_1051ed64((char *)(self->active_entry + self->cur_slot * 0xb34),iVar5);
         if (cVar2 != '\0') {
-          iStack_18 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118,iVar5);
+          iStack_18 = find_first_active_entry(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry),iVar5);
           break;
         }
         iVar3 = iVar3 + 1;
@@ -527,13 +507,13 @@ int playback_catalog_select_entry(int param_1,int param_2)
     }
   }
   else {
-    iVar3 = playback_catalog_is_slot_valid(param_1,param_2);
+    iVar3 = playback_catalog_is_slot_valid(self,param_2);
     if (iVar3 != 0) {
-      iStack_18 = find_first_active_entry(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34,param_2);
+      iStack_18 = find_first_active_entry((int)(uintptr_t)(self->active_entry + self->cur_slot * 0xb34),param_2);
     }
   }
-  if (iStack_18 == param_1 + 0x1408) {
-    initialize_large_struct((uint32_t *)(param_1 + 0x1408));
+  if ((uintptr_t)iStack_18 == (uintptr_t)(self->obj_1408)) {
+    initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iStack_18;
 }
@@ -554,20 +534,19 @@ int playback_catalog_select_entry(int param_1,int param_2)
  *   copy_object_state_to_buffer.
  * @end */
 
-int playback_catalog_bind_slot(int param_1,uint32_t param_2,uint32_t param_3)
-
+int playback_catalog_bind_slot(PlaybackImageCatalog *self, uint32_t param_2, uint32_t param_3)
 {
   int iVar1;
   int iVar2;
   
-  playback_catalog_clear_cached_entries(param_1);
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  write_two_words_to_struct_104c1ff4(param_1,param_2,param_3);
-  iVar2 = param_1 + 0x2118;
-  iVar1 = copy_object_state_to_buffer((int)(param_1),(uint16_t *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2));
+  playback_catalog_clear_cached_entries(self);
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,param_2,param_3);
+  iVar2 = (uintptr_t)(self->active_entry);
+  iVar1 = copy_object_state_to_buffer((int)((int)(uintptr_t)self),(uint16_t *)(self->cur_slot * 0xb34 + iVar2));
   if (iVar1 != 0) {
-    copy_three_bytes_to_list_entries((int)(param_1),(uint16_t *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2));
-    process_three_item_groups(param_1,(char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + iVar2));
+    copy_three_bytes_to_list_entries((int)((int)(uintptr_t)self),(uint16_t *)(self->cur_slot * 0xb34 + iVar2));
+    process_three_item_groups((int)(uintptr_t)self,(char *)(self->cur_slot * 0xb34 + iVar2));
   }
   return iVar1;
 }
@@ -588,17 +567,16 @@ int playback_catalog_bind_slot(int param_1,uint32_t param_2,uint32_t param_3)
  *   of copy_object_state_to_buffer.
  * @end */
 
-int playback_catalog_open_and_alloc(int param_1,uint32_t param_2,uint32_t param_3)
-
+int playback_catalog_open_and_alloc(PlaybackImageCatalog *self, uint32_t param_2, uint32_t param_3)
 {
   int iVar1;
   
-  playback_catalog_clear_cached_entries(param_1);
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  write_two_words_to_struct_104c1ff4(param_1,param_2,param_3);
-  iVar1 = copy_object_state_to_buffer((int)(param_1),(uint16_t *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118));
+  playback_catalog_clear_cached_entries(self);
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,param_2,param_3);
+  iVar1 = copy_object_state_to_buffer((int)((int)(uintptr_t)self),(uint16_t *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry)));
   if (iVar1 != 0) {
-    poll_and_update_entry_state((int)(param_1),(char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118));
+    poll_and_update_entry_state((int)((int)(uintptr_t)self),(char *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry)));
   }
   return iVar1;
 }
@@ -617,8 +595,7 @@ int playback_catalog_open_and_alloc(int param_1,uint32_t param_2,uint32_t param_
  *   at the start.
  * @end */
 
-void playback_catalog_refresh_active_entry(int param_1)
-
+void playback_catalog_refresh_active_entry(PlaybackImageCatalog *self)
 {
   int iVar1;
   uint uVar2;
@@ -626,18 +603,18 @@ void playback_catalog_refresh_active_entry(int param_1)
   uint16_t *puVar4;
   ushort *puVar5;
   
-  initialize_three_block_struct((uint16_t *)(param_1 + 0xe04c));
-  puVar5 = (ushort *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118);
+  initialize_three_block_struct((uint16_t *)(self->spare_entry));
+  puVar5 = (ushort *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry));
   uVar3 = (uint)*puVar5;
   uVar2 = (uint)puVar5[1];
-  if (((uVar3 != 0) || (uVar2 != 0)) && (*(int *)(param_1 + 0x8d0) != 0)) {
-    store_value_at_two_offsets(param_1,0);
-    puVar4 = (uint16_t *)(param_1 + 0x8d4);
-    iVar1 = call_helper_then_two_followups(param_1,uVar3,uVar2,puVar4);
+  if (((uVar3 != 0) || (uVar2 != 0)) && (self->cur_slot != 0)) {
+    store_value_at_two_offsets((int)(uintptr_t)self,0);
+    puVar4 = (uint16_t *)(self->entry_8d4);
+    iVar1 = call_helper_then_two_followups((int)(uintptr_t)self,uVar3,uVar2,puVar4);
     if ((iVar1 != 0) &&
-       (iVar1 = compare_two_short_pairs_104c2112((int)(param_1),(short *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118),(short *)(puVar4)),
+       (iVar1 = compare_two_short_pairs_104c2112((int)((int)(uintptr_t)self),(short *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry)),(short *)(puVar4)),
        iVar1 != 0)) {
-      deep_copy_struct_with_subblocks((uint16_t *)(param_1 + 0xe04c),puVar4);
+      deep_copy_struct_with_subblocks((uint16_t *)(self->spare_entry),puVar4);
     }
   }
   return;
@@ -648,8 +625,7 @@ void playback_catalog_refresh_active_entry(int param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint playback_catalog_get_entry_by_index(int param_1,int param_2,int param_3)
-
+uint playback_catalog_get_entry_by_index(PlaybackImageCatalog *self, int param_2, int param_3)
 {
   int iVar1;
   byte bVar2;
@@ -657,12 +633,12 @@ uint playback_catalog_get_entry_by_index(int param_1,int param_2,int param_3)
   uint uVar4;
   
   uVar4 = 0;
-  if (param_2 == *(int *)(param_1 + 0x8d0)) {
-    uVar4 = playback_catalog_is_slot_valid(param_1,param_3);
+  if (param_2 == self->cur_slot) {
+    uVar4 = playback_catalog_is_slot_valid(self,param_3);
   }
   else {
-    pvVar3 = (void *)(param_1 + 0xe04c + param_2 * 0xb34);
-    iVar1 = compare_two_short_pairs_104c2112(param_1, (short *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34), (short *)pvVar3);
+    pvVar3 = (void *)(self->spare_entry + param_2 * 0xb34);
+    iVar1 = compare_two_short_pairs_104c2112((int)(uintptr_t)self, (short *)(self->active_entry + self->cur_slot * 0xb34), (short *)pvVar3);
     if (iVar1 != 0) {
       bVar2 = read_byte_at_offset_1051ed64(pvVar3,param_3);
       uVar4 = (uint)bVar2;
@@ -685,24 +661,23 @@ uint playback_catalog_get_entry_by_index(int param_1,int param_2,int param_3)
  *   the handler call.
  * @end */
 
-int playback_catalog_get_entry_ptr(int param_1,int param_2,int param_3)
-
+int playback_catalog_get_entry_ptr(PlaybackImageCatalog *self, int param_2, int param_3)
 {
   int iVar1;
   int iVar2;
   
-  iVar2 = param_1 + 0x1408;
-  if (param_2 == *(int *)(param_1 + 0x8d0)) {
-    iVar2 = playback_catalog_select_entry(param_1,param_3);
+  iVar2 = (uintptr_t)(self->obj_1408);
+  if (param_2 == self->cur_slot) {
+    iVar2 = playback_catalog_select_entry(self,param_3);
   }
   else {
-    iVar1 = playback_catalog_get_entry_by_index(param_1,param_2,param_3);
+    iVar1 = playback_catalog_get_entry_by_index(self,param_2,param_3);
     if (iVar1 != 0) {
-      iVar2 = find_first_active_entry(param_1 + 0xe04c + param_2 * 0xb34,param_3);
+      iVar2 = find_first_active_entry((int)(uintptr_t)(self->spare_entry + param_2 * 0xb34),param_3);
     }
   }
-  if (iVar2 == param_1 + 0x1408) {
-    initialize_large_struct((uint32_t *)(param_1 + 0x1408));
+  if ((uintptr_t)iVar2 == (uintptr_t)(self->obj_1408)) {
+    initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iVar2;
 }
@@ -721,13 +696,12 @@ int playback_catalog_get_entry_ptr(int param_1,int param_2,int param_3)
  *   and the object field are not determinable from the provided pseudocode.
  * @end */
 
-uint32_t playback_catalog_sync_and_query_info(int param_1,uint32_t param_2,uint32_t param_3)
-
+uint32_t playback_catalog_sync_and_query_info(PlaybackImageCatalog *self, uint32_t param_2, uint32_t param_3)
 {
   uint32_t uVar1;
   
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  uVar1 = invoke_object_method_with_lock(param_1,param_2,param_3);
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  uVar1 = invoke_object_method_with_lock((int)(uintptr_t)self,param_2,param_3);
   return uVar1;
 }
 
@@ -744,13 +718,12 @@ uint32_t playback_catalog_sync_and_query_info(int param_1,uint32_t param_2,uint3
  *   or global accesses are visible in the pseudocode.
  * @end */
 
-uint32_t playback_catalog_sync_and_notify(int param_1,uint32_t param_2)
-
+uint32_t playback_catalog_sync_and_notify(PlaybackImageCatalog *self, uint32_t param_2)
 {
   uint32_t uVar1;
   
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  uVar1 = invoke_virtual_method_on_object_104bfc92(param_1,param_2);
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  uVar1 = invoke_virtual_method_on_object_104bfc92((int)(uintptr_t)self,param_2);
   return uVar1;
 }
 
@@ -769,11 +742,7 @@ uint32_t playback_catalog_sync_and_notify(int param_1,uint32_t param_2)
  *   calls invoke_object_method_with_lock to validate or initialize the current position.
  * @end */
 
-/* WARNING: Instruction at (ram,0x104bd9a4) overlaps instruction at (ram,0x104bd9a2)
-    */
-
-int playback_catalog_advance_cursor(int param_1,int param_2)
-
+int playback_catalog_advance_cursor(PlaybackImageCatalog *self, int param_2)
 {
   short sVar1;
   short *psVar2;
@@ -794,44 +763,44 @@ int playback_catalog_advance_cursor(int param_1,int param_2)
   int iStack_1c;
   int iStack_14;
   
-  if (*(char *)(param_1 + 0x8a8) == '\0') {
+  if (*(char *)&self->map_b_valid == '\0') {
 LAB_104bd932:
-    playback_catalog_clear_cache_table(param_1);
+    playback_catalog_clear_cache_table(self);
     iStack_1c = 0;
   }
   else {
-    store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
+    store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
     sVar1 = 0;
     uVar11 = 0;
     iVar13 = param_2;
     if (param_2 == 0) {
-      psVar2 = (short *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34);
+      psVar2 = (short *)(self->active_entry + self->cur_slot * 0xb34);
       sVar1 = *psVar2;
       uVar11 = (uint)(ushort)psVar2[1];
     }
-    else if (((param_2 == 2) && (*(short *)(param_1 + 0xeb8c) == 0)) || ((param_2 == 1) && (*(short *)(param_1 + 0xeb8c) == *(short *)(param_1 + 0xeb8a)))) {
-      sVar1 = *(short *)(param_1 + 0xeb94);
-      uVar11 = (uint)*(ushort *)(param_1 + 0xeb96);
+    else if (((param_2 == 2) && (*(short *)&self->cursor_eb8c == 0)) || ((param_2 == 1) && (*(short *)&self->cursor_eb8c == *(short *)&self->cursor_eb8a))) {
+      sVar1 = *(short *)&self->cursor_eb94;
+      uVar11 = (uint)self->cursor_eb96;
       if ((sVar1 == 0) && (uVar11 == 0)) goto LAB_104bd932;
       iVar13 = 0;
     }
     iStack_1c = 0;
     if (iVar13 == 0) {
-      pcVar7 = (cls_105aae94 *)(param_1 + 0x890);
-      *(short *)(param_1 + 0xeb92) = sVar1;
+      pcVar7 = (cls_105aae94 *)(&self->cluster_map_b);
+      *(short *)&self->cursor_eb92 = sVar1;
       cluster_map2_clear((ClusterMap2 *)(uintptr_t)(pcVar7));
-      iStack_1c = invoke_object_method_with_lock((int)(param_1),(uint32_t)(sVar1),(uint32_t)(pcVar7));
+      iStack_1c = invoke_object_method_with_lock((int)((int)(uintptr_t)self),(uint32_t)(sVar1),(uint32_t)(pcVar7));
       if (iStack_1c != 0) {
         uVar5 = cluster_map_count_set((ClusterMap *)(uintptr_t)((int *)(pcVar7)));
-        *(uint16_t *)(param_1 + 0xeb82) = uVar5;
+        self->cursor_eb82 = uVar5;
         uVar6 = cluster_map_rank_of((ClusterMap *)(uintptr_t)((int *)(pcVar7)), (int)uVar11);
-        *(ushort *)(param_1 + 0xeb86) = uVar6;
-        uVar3 = (uint)*(byte *)(param_1 + 0xeb88);
+        self->cursor_eb86 = uVar6;
+        uVar3 = (uint)self->cursor_eb88;
         iVar13 = (int)(uVar6 - 1) % (int)uVar3;
-        *(short *)(param_1 + 0xeb8c) = (short)((int)(uVar6 - 1) / (int)uVar3);
-        *(short *)(param_1 + 0xeb8a) =
-             (short)((int)(*(ushort *)(param_1 + 0xeb82) - 1) / (int)uVar3);
-        psVar2 = (short *)(param_1 + 0x2c4c + iVar13 * 0xb34);
+        *(short *)&self->cursor_eb8c = (short)((int)(uVar6 - 1) / (int)uVar3);
+        *(short *)&self->cursor_eb8a =
+             (short)((int)(self->cursor_eb82 - 1) / (int)uVar3);
+        psVar2 = (short *)(self->cache_entries[0] + iVar13 * 0xb34);
         *psVar2 = sVar1;
         psVar2[1] = (short)uVar11;
         if (0 < iVar13) {
@@ -840,9 +809,9 @@ LAB_104bd932:
           uVar3 = uVar11;
           if (2 < iStack_2c) {
             do {
-              piVar12 = (int *)(param_1 + 0x890);
+              piVar12 = (int *)(&self->cluster_map_b);
               iVar4 = cluster_map_find_prev((ClusterMap *)(uintptr_t)(piVar12), uVar3);
-              iVar10 = param_1 + 0x2c4c;
+              iVar10 = (uintptr_t)(self->cache_entries[0]);
               *(short *)(iVar10 + iVar8) = sVar1;
               ((short *)(iVar10 + iVar8))[1] = (short)iVar4;
               iVar4 = cluster_map_find_prev((ClusterMap *)(uintptr_t)(piVar12), iVar4);
@@ -858,29 +827,29 @@ LAB_104bd932:
             } while (-1 < iStack_2c);
           }
           for (iStack_2c = iStack_2c + 2; -1 < iStack_2c; iStack_2c = iStack_2c + -1) {
-            uVar3 = cluster_map_find_prev((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x890)), uVar3);
-            psVar2 = (short *)(param_1 + 0x2c4c + iVar8);
+            uVar3 = cluster_map_find_prev((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_b)), uVar3);
+            psVar2 = (short *)(self->cache_entries[0] + iVar8);
             *psVar2 = sVar1;
             psVar2[1] = (short)uVar3;
             iVar8 = iVar8 + -0xb34;
           }
         }
-        if ((uint)*(ushort *)(param_1 + 0xeb8c) == (uint)*(ushort *)(param_1 + 0xeb8a)) {
-          iStack_14 = (*(ushort *)(param_1 + 0xeb82) - 1) -
-                      ((uint)*(ushort *)(param_1 + 0xeb8c) * (uint)*(byte *)(param_1 + 0xeb88) +
+        if ((uint)self->cursor_eb8c == (uint)self->cursor_eb8a) {
+          iStack_14 = (self->cursor_eb82 - 1) -
+                      ((uint)self->cursor_eb8c * (uint)self->cursor_eb88 +
                       iVar13);
         }
         else {
-          iStack_14 = (uint)*(byte *)(param_1 + 0xeb88) - (iVar13 + 1);
+          iStack_14 = (uint)self->cursor_eb88 - (iVar13 + 1);
         }
         if (0 < iStack_14) {
           iVar8 = (iVar13 + 1) * 0xb34;
           iStack_34 = iStack_14 + -3;
           if (2 < iStack_34) {
             do {
-              piVar12 = (int *)(param_1 + 0x890);
+              piVar12 = (int *)(&self->cluster_map_b);
               iVar4 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar12), uVar11);
-              iVar10 = param_1 + 0x2c4c;
+              iVar10 = (uintptr_t)(self->cache_entries[0]);
               *(short *)(iVar10 + iVar8) = sVar1;
               ((short *)(iVar10 + iVar8))[1] = (short)iVar4;
               iVar4 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar12), iVar4);
@@ -896,72 +865,72 @@ LAB_104bd932:
             } while (-1 < iStack_34);
           }
           for (iStack_34 = iStack_34 + 2; -1 < iStack_34; iStack_34 = iStack_34 + -1) {
-            uVar11 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x890)), uVar11);
-            psVar2 = (short *)(param_1 + 0x2c4c + iVar8);
+            uVar11 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_b)), uVar11);
+            psVar2 = (short *)(self->cache_entries[0] + iVar8);
             *psVar2 = sVar1;
             psVar2[1] = (short)uVar11;
             iVar8 = iVar8 + 0xb34;
           }
         }
-        *(char *)(param_1 + 0xeb8e) = (char)iStack_14 + (char)iVar13 + '\x01';
-        *(char *)(param_1 + 0xeb8f) = (char)iVar13;
+        *(char *)&self->cursor_eb8e = (char)iStack_14 + (char)iVar13 + '\x01';
+        *(char *)&self->cursor_eb8f = (char)iVar13;
         if (param_2 == 0) {
-          *(uint8_t *)(param_1 + 0xeb90) = 1;
-          if ((ushort)*(byte *)(param_1 + 0xeb88) < *(ushort *)(param_1 + 0xeb82)) {
-            *(uint8_t *)(param_1 + 0xeb91) = 1;
+          self->cursor_eb90 = 1;
+          if ((ushort)self->cursor_eb88 < self->cursor_eb82) {
+            self->cursor_eb91 = 1;
           }
           else {
-            *(uint8_t *)(param_1 + 0xeb90) = 0;
-            *(uint8_t *)(param_1 + 0xeb91) = 0;
+            self->cursor_eb90 = 0;
+            self->cursor_eb91 = 0;
           }
         }
       }
     }
     else if (iVar13 == 1) {
       iStack_1c = 1;
-      if (*(ushort *)(param_1 + 0xeb8c) + 1 == (int)*(ushort *)(param_1 + 0xeb8a)) {
-        uVar11 = (uint)*(ushort *)(param_1 + 0xeb82) % (uint)*(byte *)(param_1 + 0xeb88);
+      if (self->cursor_eb8c + 1 == (int)self->cursor_eb8a) {
+        uVar11 = (uint)self->cursor_eb82 % (uint)self->cursor_eb88;
         if (uVar11 == 0) {
-          *(byte *)(param_1 + 0xeb8e) = *(byte *)(param_1 + 0xeb88);
+          self->cursor_eb8e = self->cursor_eb88;
         }
         else {
-          *(char *)(param_1 + 0xeb8e) = (char)uVar11;
+          *(char *)&self->cursor_eb8e = (char)uVar11;
         }
       }
       else {
-        *(uint8_t *)(param_1 + 0xeb8e) = *(uint8_t *)(param_1 + 0xeb88);
+        self->cursor_eb8e = self->cursor_eb88;
       }
-      puVar9 = (uint16_t *)(param_1 + 0x2c4c);
-      deep_copy_struct_with_subblocks(puVar9,puVar9 + (*(byte *)(param_1 + 0xeb88) - 1) * 0x59a);
+      puVar9 = (uint16_t *)(self->cache_entries[0]);
+      deep_copy_struct_with_subblocks(puVar9,puVar9 + (self->cursor_eb88 - 1) * 0x59a);
       uVar5 = *puVar9;
-      uVar11 = (uint)*(ushort *)(param_1 + 0x2c4e);
+      uVar11 = (uint)*(uint16_t *)(self->cache_entries[0] + 2);
       iVar13 = 0;
-      if (*(char *)(param_1 + 0xeb8e) != '\0') {
+      if (*(char *)&self->cursor_eb8e != '\0') {
         iVar8 = 0;
         do {
-          uVar11 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x890)), uVar11);
-          puVar9 = (uint16_t *)(param_1 + 0x2c4c + iVar8);
+          uVar11 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_b)), uVar11);
+          puVar9 = (uint16_t *)(self->cache_entries[0] + iVar8);
           *puVar9 = uVar5;
           puVar9[1] = (short)uVar11;
           iVar8 = iVar8 + 0xb34;
           iVar13 = iVar13 + 1;
-        } while (iVar13 < (int)(uint)*(byte *)(param_1 + 0xeb8e));
+        } while (iVar13 < (int)(uint)self->cursor_eb8e);
       }
-      *(short *)(param_1 + 0xeb8c) = *(short *)(param_1 + 0xeb8c) + 1;
+      *(short *)&self->cursor_eb8c = *(short *)&self->cursor_eb8c + 1;
     }
     else if (iVar13 == 2) {
       iStack_1c = 1;
-      uVar5 = *(uint16_t *)(param_1 + 0x2c4c);
-      uVar11 = (uint)*(ushort *)(param_1 + 0x2c4e);
-      uVar3 = (uint)*(byte *)(param_1 + 0xeb88);
+      uVar5 = *(uint16_t *)self->cache_entries[0];
+      uVar11 = (uint)*(uint16_t *)(self->cache_entries[0] + 2);
+      uVar3 = (uint)self->cursor_eb88;
       if (uVar3 != 0) {
         iVar13 = (uVar3 - 1) * 0xb34;
         iStack_30 = uVar3 - 3;
         if (2 < iStack_30) {
           do {
-            piVar12 = (int *)(param_1 + 0x890);
+            piVar12 = (int *)(&self->cluster_map_b);
             iVar8 = cluster_map_find_prev((ClusterMap *)(uintptr_t)(piVar12), uVar11);
-            iVar4 = param_1 + 0x2c4c;
+            iVar4 = (uintptr_t)(self->cache_entries[0]);
             *(uint16_t *)(iVar4 + iVar13) = uVar5;
             ((uint16_t *)(iVar4 + iVar13))[1] = (short)iVar8;
             iVar8 = cluster_map_find_prev((ClusterMap *)(uintptr_t)(piVar12), iVar8);
@@ -977,18 +946,18 @@ LAB_104bd932:
           } while (-1 < iStack_30);
         }
         for (iStack_30 = iStack_30 + 2; -1 < iStack_30; iStack_30 = iStack_30 + -1) {
-          uVar11 = cluster_map_find_prev((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x890)), uVar11);
-          puVar9 = (uint16_t *)(param_1 + 0x2c4c + iVar13);
+          uVar11 = cluster_map_find_prev((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_b)), uVar11);
+          puVar9 = (uint16_t *)(self->cache_entries[0] + iVar13);
           *puVar9 = uVar5;
           puVar9[1] = (short)uVar11;
           iVar13 = iVar13 + -0xb34;
         }
       }
-      *(uint8_t *)(param_1 + 0xeb8e) = *(uint8_t *)(param_1 + 0xeb88);
-      *(short *)(param_1 + 0xeb8c) = *(short *)(param_1 + 0xeb8c) + -1;
+      self->cursor_eb8e = self->cursor_eb88;
+      *(short *)&self->cursor_eb8c = *(short *)&self->cursor_eb8c + -1;
     }
     if (iStack_1c == 0) {
-      playback_catalog_clear_cache_table(param_1);
+      playback_catalog_clear_cache_table(self);
     }
   }
   return iStack_1c;
@@ -1009,55 +978,54 @@ LAB_104bd932:
  *   Finally, it sets a flag at 0xeb91 and returns the flag at 0xeb90.
  * @end */
 
-uint8_t playback_catalog_update_cursor_state(int param_1,int param_2)
-
+uint8_t playback_catalog_update_cursor_state(PlaybackImageCatalog *self, int param_2)
 {
   short sVar1;
   short *psVar2;
   int iVar3;
   
-  *(uint16_t *)(param_1 + 0xeb94) = 0;
-  *(uint16_t *)(param_1 + 0xeb96) = 0;
+  self->cursor_eb94 = 0;
+  self->cursor_eb96 = 0;
   if (param_2 == 0) {
-    *(uint16_t *)(param_1 + 0xeb94) = 0;
-    *(uint16_t *)(param_1 + 0xeb96) = 0;
+    self->cursor_eb94 = 0;
+    self->cursor_eb96 = 0;
   }
-  else if ((param_2 == 2) && (*(short *)(param_1 + 0xeb8c) == 0)) {
-    sVar1 = *(short *)(param_1 + 0x2c4c);
-    write_two_words_to_struct_104c1ff4(param_1,sVar1,*(uint16_t *)(param_1 + 0x2c4e));
-    *(uint32_t *)(param_1 + 0x38) = 2;
-    iVar3 = invoke_object_callback_and_release(param_1);
+  else if ((param_2 == 2) && (*(short *)&self->cursor_eb8c == 0)) {
+    sVar1 = *(short *)self->cache_entries[0];
+    write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,sVar1,*(uint16_t *)(self->cache_entries[0] + 2));
+    self->field_38 = 2;
+    iVar3 = invoke_object_callback_and_release((int)(uintptr_t)self);
     if (iVar3 == 0) {
-      *(uint8_t *)(param_1 + 0xeb90) = 0;
+      self->cursor_eb90 = 0;
     }
     else {
-      *(short *)(param_1 + 0xeb94) = *(short *)(param_1 + 0x44);
-      *(uint16_t *)(param_1 + 0xeb96) = *(uint16_t *)(param_1 + 0x46);
-      if (sVar1 != *(short *)(param_1 + 0x44)) {
-        *(uint8_t *)(param_1 + 0xeb90) = 1;
+      *(short *)&self->cursor_eb94 = *(short *)&self->field_44;
+      self->cursor_eb96 = self->field_46;
+      if (sVar1 != *(short *)&self->field_44) {
+        self->cursor_eb90 = 1;
       }
     }
-    *(uint8_t *)(param_1 + 0xeb91) = 1;
+    self->cursor_eb91 = 1;
   }
-  else if ((param_2 == 1) && (*(short *)(param_1 + 0xeb8c) == *(short *)(param_1 + 0xeb8a))) {
-    psVar2 = (short *)(param_1 + 0x2c4c + (*(byte *)(param_1 + 0xeb8e) - 1) * 0xb34);
+  else if ((param_2 == 1) && (*(short *)&self->cursor_eb8c == *(short *)&self->cursor_eb8a)) {
+    psVar2 = (short *)(self->cache_entries[0] + (self->cursor_eb8e - 1) * 0xb34);
     sVar1 = *psVar2;
-    write_two_words_to_struct_104c1ff4(param_1,sVar1,psVar2[1]);
-    *(uint32_t *)(param_1 + 0x38) = 1;
-    iVar3 = invoke_object_callback_and_release(param_1);
+    write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,sVar1,psVar2[1]);
+    self->field_38 = 1;
+    iVar3 = invoke_object_callback_and_release((int)(uintptr_t)self);
     if (iVar3 == 0) {
-      *(uint8_t *)(param_1 + 0xeb90) = 0;
+      self->cursor_eb90 = 0;
     }
     else {
-      *(short *)(param_1 + 0xeb94) = *(short *)(param_1 + 0x44);
-      *(uint16_t *)(param_1 + 0xeb96) = *(uint16_t *)(param_1 + 0x46);
-      if (sVar1 != *(short *)(param_1 + 0x44)) {
-        *(uint8_t *)(param_1 + 0xeb90) = 1;
+      *(short *)&self->cursor_eb94 = *(short *)&self->field_44;
+      self->cursor_eb96 = self->field_46;
+      if (sVar1 != *(short *)&self->field_44) {
+        self->cursor_eb90 = 1;
       }
     }
-    *(uint8_t *)(param_1 + 0xeb91) = 1;
+    self->cursor_eb91 = 1;
   }
-  return *(uint8_t *)(param_1 + 0xeb90);
+  return self->cursor_eb90;
 }
 
 /* @k10d playback_catalog_get_cache_slot @ 0x104be036
@@ -1065,10 +1033,9 @@ uint8_t playback_catalog_update_cursor_state(int param_1,int param_2)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-int playback_catalog_get_cache_slot(int param_1,ushort param_2)
-
+int playback_catalog_get_cache_slot(PlaybackImageCatalog *self, ushort param_2)
 {
-  return param_1 + 0x2c4c + (uint)param_2 * 0xb34;
+  return (int)(uintptr_t)(self->cache_entries[0] + (uint)param_2 * 0xb34);
 }
 
 /* @k10d playback_catalog_load_cache_slot @ 0x104be04a
@@ -1084,8 +1051,7 @@ int playback_catalog_get_cache_slot(int param_1,ushort param_2)
  *   initialize_large_struct and returns a default address (param_1 + 0x1408).
  * @end */
 
-int playback_catalog_load_cache_slot(int param_1,uint param_2)
-
+int playback_catalog_load_cache_slot(PlaybackImageCatalog *self, uint param_2)
 {
   int iVar1;
   char cVar2;
@@ -1095,28 +1061,28 @@ int playback_catalog_load_cache_slot(int param_1,uint param_2)
   short *psVar6;
   int iStack_1c;
   
-  iStack_1c = param_1 + 0x1408;
+  iStack_1c = (uintptr_t)(self->obj_1408);
   iVar1 = (param_2 & 0xffff) * 0xb34;
-  psVar6 = (short *)(param_1 + 0x2c4c + iVar1);
+  psVar6 = (short *)(self->cache_entries[0] + iVar1);
   if ((*psVar6 != 0) || (psVar6[1] != 0)) {
     iVar3 = 0;
     iVar4 = 5;
     do {
       iVar5 = iVar4;
-      if (*(char *)(param_1 + 0x1e) != '\0') {
+      if (*(char *)&self->ready_1e != '\0') {
         iVar5 = iVar3;
       }
-      cVar2 = read_byte_at_offset_1051ed64((char *)(param_1 + 0x2c4c + iVar1),iVar5);
+      cVar2 = read_byte_at_offset_1051ed64((char *)(self->cache_entries[0] + iVar1),iVar5);
       if (cVar2 != '\0') {
-        iStack_1c = find_first_active_entry((param_2 & 0xffff) * 0xb34 + param_1 + 0x2c4c,iVar5);
+        iStack_1c = find_first_active_entry((param_2 & 0xffff) * 0xb34 + (uintptr_t)(self->cache_entries[0]),iVar5);
         break;
       }
       iVar3 = iVar3 + 1;
       iVar4 = iVar4 + -1;
     } while (iVar3 < 6);
   }
-  if (iStack_1c == param_1 + 0x1408) {
-    initialize_large_struct((uint32_t *)(param_1 + 0x1408));
+  if ((uintptr_t)iStack_1c == (uintptr_t)(self->obj_1408)) {
+    initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iStack_1c;
 }
@@ -1133,14 +1099,13 @@ int playback_catalog_load_cache_slot(int param_1,uint param_2)
  *   result. The caller is playback_catalog_resolve_cache_slot.
  * @end */
 
-uint8_t playback_catalog_is_cache_slot_valid(int param_1,uint param_2,int param_3)
-
+uint8_t playback_catalog_is_cache_slot_valid(PlaybackImageCatalog *self, uint param_2, int param_3)
 {
   short *psVar1;
   uint8_t uVar2;
   
   uVar2 = 0;
-  psVar1 = (short *)(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34);
+  psVar1 = (short *)(self->cache_entries[0] + (param_2 & 0xffff) * 0xb34);
   if ((*psVar1 != 0) || (psVar1[1] != 0)) {
     uVar2 = read_byte_at_offset_1051ed64(psVar1,param_3);
   }
@@ -1162,19 +1127,18 @@ uint8_t playback_catalog_is_cache_slot_valid(int param_1,uint param_2,int param_
  *   function returns the final pointer value.
  * @end */
 
-int playback_catalog_resolve_cache_slot(int param_1,uint param_2,int param_3)
-
+int playback_catalog_resolve_cache_slot(PlaybackImageCatalog *self, uint param_2, int param_3)
 {
   int iVar1;
   int iVar2;
   
-  iVar2 = param_1 + 0x1408;
-  iVar1 = playback_catalog_is_cache_slot_valid((uint32_t)param_1, (uint32_t)param_2, (uint32_t)param_3);
+  iVar2 = (uintptr_t)(self->obj_1408);
+  iVar1 = playback_catalog_is_cache_slot_valid(self, (uint32_t)param_2, (uint32_t)param_3);
   if (iVar1 != 0) {
-    iVar2 = find_first_active_entry(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34,param_3);
+    iVar2 = find_first_active_entry((int)(uintptr_t)(self->cache_entries[0] + (param_2 & 0xffff) * 0xb34),param_3);
   }
-  if (iVar2 == param_1 + 0x1408) {
-    initialize_large_struct((uint32_t *)(param_1 + 0x1408));
+  if ((uintptr_t)iVar2 == (uintptr_t)(self->obj_1408)) {
+    initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iVar2;
 }
@@ -1193,8 +1157,7 @@ int playback_catalog_resolve_cache_slot(int param_1,uint param_2,int param_3)
  *   data being cleared is unknown.
  * @end */
 
-void playback_catalog_clear_cache_table(int param_1)
-
+void playback_catalog_clear_cache_table(PlaybackImageCatalog *self)
 {
   int iVar1;
   int iVar2;
@@ -1203,7 +1166,7 @@ void playback_catalog_clear_cache_table(int param_1)
   iVar3 = 3;
   iVar1 = 0;
   do {
-    iVar2 = param_1 + 0x2c4c;
+    iVar2 = (uintptr_t)(self->cache_entries[0]);
     initialize_three_block_struct((uint16_t *)(iVar2 + iVar1));
     initialize_three_block_struct((uint16_t *)(iVar2 + iVar1 + 0xb34));
     initialize_three_block_struct((uint16_t *)(iVar2 + iVar1 + 0x1668));
@@ -1211,12 +1174,12 @@ void playback_catalog_clear_cache_table(int param_1)
     iVar1 = iVar1 + 0x2cd0;
     iVar3 = iVar3 + -1;
   } while (-1 < iVar3);
-  *(uint16_t *)(param_1 + 0xeb8a) = 0;
-  *(uint16_t *)(param_1 + 0xeb8c) = 0;
-  *(uint8_t *)(param_1 + 0xeb8e) = 0;
-  *(uint8_t *)(param_1 + 0xeb8f) = 0;
-  *(uint8_t *)(param_1 + 0xeb90) = 0;
-  *(uint8_t *)(param_1 + 0xeb91) = 0;
+  self->cursor_eb8a = 0;
+  self->cursor_eb8c = 0;
+  self->cursor_eb8e = 0;
+  self->cursor_eb8f = 0;
+  self->cursor_eb90 = 0;
+  self->cursor_eb91 = 0;
   return;
 }
 
@@ -1225,12 +1188,11 @@ void playback_catalog_clear_cache_table(int param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_catalog_copy_slot_to_active(int param_1,uint param_2)
-
+void playback_catalog_copy_slot_to_active(PlaybackImageCatalog *self, uint param_2)
 {
-  deep_copy_struct_with_subblocks((uint16_t *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34),
-               (uint16_t *)(void *)(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34));
-  *(char *)(param_1 + 0xeb8f) = (char)param_2;
+  deep_copy_struct_with_subblocks((uint16_t *)(self->active_entry + self->cur_slot * 0xb34),
+               (uint16_t *)(void *)(self->cache_entries[0] + (param_2 & 0xffff) * 0xb34));
+  *(char *)&self->cursor_eb8f = (char)param_2;
   return;
 }
 
@@ -1248,11 +1210,10 @@ void playback_catalog_copy_slot_to_active(int param_1,uint param_2)
  *   operation.
  * @end */
 
-void playback_catalog_copy_active_to_slot(int param_1,uint param_2)
-
+void playback_catalog_copy_active_to_slot(PlaybackImageCatalog *self, uint param_2)
 {
-  deep_copy_struct_with_subblocks((uint16_t *)(void *)(param_1 + 0x2c4c + (param_2 & 0xffff) * 0xb34),
-               (uint16_t *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34));
+  deep_copy_struct_with_subblocks((uint16_t *)(void *)(self->cache_entries[0] + (param_2 & 0xffff) * 0xb34),
+               (uint16_t *)(self->active_entry + self->cur_slot * 0xb34));
   return;
 }
 
@@ -1269,11 +1230,7 @@ void playback_catalog_copy_active_to_slot(int param_1,uint param_2)
  *   process each step, likely updating a focus position or similar mechanical state.
  * @end */
 
-/* WARNING: Instruction at (ram,0x104be310) overlaps instruction at (ram,0x104be30e)
-    */
-
-int playback_catalog_step_index(int param_1,int param_2)
-
+int playback_catalog_step_index(PlaybackImageCatalog *self, int param_2)
 {
   uint16_t uVar1;
   short sVar2;
@@ -1289,37 +1246,37 @@ int playback_catalog_step_index(int param_1,int param_2)
   int iStack_10;
   int iVar12;
   
-  if (*(char *)(param_1 + 0x88c) == '\0') {
-    playback_catalog_clear_index_table(param_1);
+  if (*(char *)&self->map_a_valid == '\0') {
+    playback_catalog_clear_index_table(self);
     return 0;
   }
   iVar12 = 1;
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  if (((param_2 != 1) || (*(short *)(param_1 + 0xeb9a) != 0)) &&
-     ((param_2 != 2 || (*(short *)(param_1 + 0xeb9a) != 0)))) {
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  if (((param_2 != 1) || (*(short *)&self->cursor_eb9a != 0)) &&
+     ((param_2 != 2 || (*(short *)&self->cursor_eb9a != 0)))) {
     if (param_2 == 0) {
-      playback_catalog_clear_index_table(param_1);
-      iVar8 = param_1 + 0x874;
-      iVar12 = invoke_virtual_method_on_object_104bfc92(param_1,iVar8);
+      playback_catalog_clear_index_table(self);
+      iVar8 = (uintptr_t)(&self->cluster_map_a);
+      iVar12 = invoke_virtual_method_on_object_104bfc92((int)(uintptr_t)self,iVar8);
       if (iVar12 == 0) {
         return 0;
       }
-      uVar1 = *(uint16_t *)(param_1 + 0x2118 + *(int *)(param_1 + 0x8d0) * 0xb34);
+      uVar1 = *(uint16_t *)(self->active_entry + self->cur_slot * 0xb34);
       uVar6 = cluster_map_count_set((ClusterMap *)(uintptr_t)((int *)(iVar8)));
-      *(uint16_t *)(param_1 + 0xeb80) = uVar6;
+      self->cursor_eb80 = uVar6;
       uVar7 = cluster_map_rank_of((ClusterMap *)(uintptr_t)((int *)(iVar8)), (int)(uVar1));
-      *(ushort *)(param_1 + 0xeb84) = uVar7;
-      uVar3 = (uint)*(byte *)(param_1 + 0xeb98);
-      uVar11 = (int)(*(ushort *)(param_1 + 0xeb80) - 1) / (int)uVar3;
-      *(short *)(param_1 + 0xeb9a) = (short)uVar11;
-      *(short *)(param_1 + 0xeb9c) = (short)((int)(uVar7 - 1) / (int)uVar3);
-      *(char *)(param_1 + 0xeb9f) = (char)((int)(uVar7 - 1) % (int)uVar3);
-      *(bool *)(param_1 + 0xeba0) = (uVar11 & 0xffff) != 0;
+      self->cursor_eb84 = uVar7;
+      uVar3 = (uint)self->cursor_eb98;
+      uVar11 = (int)(self->cursor_eb80 - 1) / (int)uVar3;
+      *(short *)&self->cursor_eb9a = (short)uVar11;
+      *(short *)&self->cursor_eb9c = (short)((int)(uVar7 - 1) / (int)uVar3);
+      *(char *)&self->cursor_eb9f = (char)((int)(uVar7 - 1) % (int)uVar3);
+      *(bool *)&self->cursor_eba0 = (uVar11 & 0xffff) != 0;
     }
     else {
       if (param_2 == 1) {
-        if (*(ushort *)(param_1 + 0xeb9c) < *(ushort *)(param_1 + 0xeb9a)) {
-          sVar2 = *(ushort *)(param_1 + 0xeb9c) + 1;
+        if (self->cursor_eb9c < self->cursor_eb9a) {
+          sVar2 = self->cursor_eb9c + 1;
         }
         else {
           sVar2 = 0;
@@ -1327,24 +1284,24 @@ int playback_catalog_step_index(int param_1,int param_2)
       }
       else {
         if (param_2 != 2) goto LAB_104be494;
-        if (*(short *)(param_1 + 0xeb9c) == 0) {
-          *(uint16_t *)(param_1 + 0xeb9c) = *(uint16_t *)(param_1 + 0xeb9a);
+        if (*(short *)&self->cursor_eb9c == 0) {
+          self->cursor_eb9c = self->cursor_eb9a;
           goto LAB_104be494;
         }
-        sVar2 = *(short *)(param_1 + 0xeb9c) + -1;
+        sVar2 = *(short *)&self->cursor_eb9c + -1;
       }
-      *(short *)(param_1 + 0xeb9c) = sVar2;
+      *(short *)&self->cursor_eb9c = sVar2;
     }
   }
 LAB_104be494:
   if (iVar12 != 0) {
-    iVar8 = (uint)*(ushort *)(param_1 + 0xeb9c) * (uint)*(byte *)(param_1 + 0xeb98);
-    uVar3 = cluster_map_find_first((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x874)));
+    iVar8 = (uint)self->cursor_eb9c * (uint)self->cursor_eb98;
+    uVar3 = cluster_map_find_first((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_a)));
     if (iVar8 != 0) {
       iVar8 = iVar8 + -3;
       if (2 < iVar8) {
         do {
-          piVar9 = (int *)(param_1 + 0x874);
+          piVar9 = (int *)(&self->cluster_map_a);
           iVar4 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar9), uVar3);
           iVar4 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar9), iVar4);
           uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)(piVar9), iVar4);
@@ -1352,30 +1309,30 @@ LAB_104be494:
         } while (-1 < iVar8);
       }
       for (iVar8 = iVar8 + 2; -1 < iVar8; iVar8 = iVar8 + -1) {
-        uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x874)), uVar3);
+        uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_a)), uVar3);
       }
     }
     iVar8 = 0;
-    if (*(char *)(param_1 + 0xeb98) != '\0') {
+    if (*(char *)&self->cursor_eb98 != '\0') {
       iStack_10 = 0;
       do {
-        puVar10 = (uint16_t *)(param_1 + 0xdf8c + iStack_10);
+        puVar10 = (uint16_t *)(self->index_entries[0] + iStack_10);
         *puVar10 = (short)uVar3;
-        iVar4 = invoke_object_callback_with_lock(param_1,uVar3 & 0xffff,param_1 + 0x4a4);
+        iVar4 = invoke_object_callback_with_lock((int)(uintptr_t)self,uVar3 & 0xffff,(uintptr_t)(&self->field_4a4));
         if (iVar4 != 0) {
-          iVar4 = **(int **)(param_1 + 0x4a4);
+          iVar4 = *self->field_4a4;
           pcVar5 = (char *)(((vtbl_entry*)(iVar4))[2].fn)
-                                     ((int)*(int **)(param_1 + 0x4a4) +
+                                     ((int)self->field_4a4 +
                                       (int)((vtbl_entry*)(iVar4))[2].adj);
           copy_bytes_with_offset(puVar10,pcVar5);
         }
         iVar8 = iVar8 + 1;
         iStack_10 = iStack_10 + 0xc;
       } while ((((int)uVar3 < 999) &&
-               (uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(param_1 + 0x874)), uVar3), 0 < (int)uVar3)) &&
-              (iVar8 < (int)(uint)*(byte *)(param_1 + 0xeb98)));
+               (uVar3 = cluster_map_find_next((ClusterMap *)(uintptr_t)((int *)(&self->cluster_map_a)), uVar3), 0 < (int)uVar3)) &&
+              (iVar8 < (int)(uint)self->cursor_eb98));
     }
-    *(char *)(param_1 + 0xeb9e) = (char)iVar8;
+    *(char *)&self->cursor_eb9e = (char)iVar8;
   }
   return iVar12;
 }
@@ -1393,8 +1350,7 @@ LAB_104be494:
  *   subsystem is not determinable.
  * @end */
 
-void playback_catalog_clear_index_table(int param_1)
-
+void playback_catalog_clear_index_table(PlaybackImageCatalog *self)
 {
   int iVar1;
   int iVar2;
@@ -1403,7 +1359,7 @@ void playback_catalog_clear_index_table(int param_1)
   iVar2 = 3;
   iVar1 = 0;
   do {
-    iVar3 = param_1 + 0xdf8c;
+    iVar3 = (uintptr_t)(self->index_entries[0]);
     zero_out_16_byte_buffer((uint16_t *)(iVar3 + iVar1));
     zero_out_16_byte_buffer((uint16_t *)(iVar3 + iVar1 + 0xc));
     zero_out_16_byte_buffer((uint16_t *)(iVar3 + iVar1 + 0x18));
@@ -1411,11 +1367,11 @@ void playback_catalog_clear_index_table(int param_1)
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x30;
   } while (-1 < iVar2);
-  *(uint16_t *)(param_1 + 0xeb8a) = 0;
-  *(uint16_t *)(param_1 + 0xeb8c) = 0;
-  *(uint8_t *)(param_1 + 0xeb8e) = 0;
-  *(uint8_t *)(param_1 + 0xeb8f) = 0;
-  *(uint8_t *)(param_1 + 0xeba0) = 0;
+  self->cursor_eb8a = 0;
+  self->cursor_eb8c = 0;
+  self->cursor_eb8e = 0;
+  self->cursor_eb8f = 0;
+  self->cursor_eba0 = 0;
   return;
 }
 
@@ -1433,22 +1389,20 @@ void playback_catalog_clear_index_table(int param_1)
  *   the first call, and the remaining parameters.
  * @end */
 
-uint32_t playback_catalog_queue_op_0(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t param_5)
-
+uint32_t playback_catalog_queue_op_0(PlaybackImageCatalog *self, uint32_t param_2, uint32_t param_3, uint32_t param_4, uint32_t param_5)
 {
   uint32_t *puVar1;
   uint32_t *puVar2;
   uint32_t auStack_20[2];
   
   puVar2 = (uint32_t *)auStack_20;
-  *(uint8_t *)(param_1 + 0xfd98) = 1;
-  puVar1 = (uint32_t *)playback_catalog_select_entry(param_1,param_5);
-  *(int *)(param_1 + 0xfd94) = param_1 + 0xebac + (puVar1[2] + *(int *)(param_1 + 0x8d0)) * 0x2fc;
+  self->op_flag_fd98 = 1;
+  puVar1 = (uint32_t *)playback_catalog_select_entry(self,param_5);
+  self->active_op_ptr = (uint32_t)(uintptr_t)(self->op_slots[0] + (puVar1[2] + self->cur_slot) * 0x2fc);
   *puVar2 = param_3;
   puVar2[1] = param_4;
   /* stock returns this call's result (it is the last call; r4 untouched after it) */
-  return update_active_object_state(param_1,0,puVar1,param_2,*puVar2);
+  return update_active_object_state((int)(uintptr_t)self,0,puVar1,param_2,*puVar2);
 }
 
 /* @k10d playback_catalog_start_op_null @ 0x104be680
@@ -1463,11 +1417,10 @@ uint32_t playback_catalog_queue_op_0(int param_1,uint32_t param_2,uint32_t param
  *   provided information.
  * @end */
 
-void playback_catalog_start_op_null(int param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5)
-
+void playback_catalog_start_op_null(PlaybackImageCatalog *self, uint32_t *param_2, uint32_t param_3, uint32_t param_4, uint32_t param_5)
 {
-  *(uint8_t *)(param_1 + 0xfd98) = 0;
-  configure_and_start_capture_session(param_1,0,param_2,param_3,param_4);
+  self->op_flag_fd98 = 0;
+  configure_and_start_capture_session((int)(uintptr_t)self,0,param_2,param_3,param_4);
   return;
 }
 
@@ -1484,22 +1437,20 @@ void playback_catalog_start_op_null(int param_1,uint32_t *param_2,uint32_t param
  *   the pointer from the first call, param_3, and param_4.
  * @end */
 
-uint32_t playback_catalog_queue_op_param(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5,
-                 uint32_t param_6)
-
+uint32_t playback_catalog_queue_op_param(PlaybackImageCatalog *self, int param_2, uint32_t param_3, uint32_t param_4, uint32_t param_5, uint32_t param_6)
 {
   uint32_t *puVar1;
   uint32_t *puVar2;
   uint32_t auStack_20[2];
   
   puVar2 = (uint32_t *)auStack_20;
-  *(uint8_t *)(param_1 + 0xfd98) = 1;
-  puVar1 = (uint32_t *)playback_catalog_select_entry(param_1,param_6);
-  *(int *)(param_1 + 0xfd94) = param_1 + 0xebac + (puVar1[2] + *(int *)(param_1 + 0x8d0)) * 0x2fc;
+  self->op_flag_fd98 = 1;
+  puVar1 = (uint32_t *)playback_catalog_select_entry(self,param_6);
+  self->active_op_ptr = (uint32_t)(uintptr_t)(self->op_slots[0] + (puVar1[2] + self->cur_slot) * 0x2fc);
   *puVar2 = param_4;
   puVar2[1] = param_5;
   /* stock returns this call's result (it is the last call; r4 untouched after it) */
-  return update_active_object_state(param_1,param_2,puVar1,param_3,*puVar2);
+  return update_active_object_state((int)(uintptr_t)self,param_2,puVar1,param_3,*puVar2);
 }
 
 /* @k10d playback_catalog_start_op_param @ 0x104be70e
@@ -1514,11 +1465,10 @@ uint32_t playback_catalog_queue_op_param(int param_1,int param_2,uint32_t param_
  *   of the cleared byte and the helper is not determinable from the available information.
  * @end */
 
-void playback_catalog_start_op_param(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint32_t param_5,uint32_t param_6)
-
+void playback_catalog_start_op_param(PlaybackImageCatalog *self, int param_2, uint32_t *param_3, uint32_t param_4, uint32_t param_5, uint32_t param_6)
 {
-  *(uint8_t *)(param_1 + 0xfd98) = 0;
-  configure_and_start_capture_session(param_1,param_2,param_3,param_4,param_5);
+  self->op_flag_fd98 = 0;
+  configure_and_start_capture_session((int)(uintptr_t)self,param_2,param_3,param_4,param_5);
   return;
 }
 
@@ -1535,13 +1485,13 @@ void playback_catalog_start_op_param(int param_1,int param_2,uint32_t *param_3,u
  *   specific subsystem role cannot be determined from this code alone.
  * @end */
 
-void playback_catalog_finish_op(int param_1)
+void playback_catalog_finish_op(PlaybackImageCatalog *self)
 {
-  if (*(char *)(param_1 + 0xfd98) == '\0') {
-    init_object_with_two_helpers_104c0426((uint32_t)param_1);
+  if (*(char *)&self->op_flag_fd98 == '\0') {
+    init_object_with_two_helpers_104c0426((uint32_t)(uintptr_t)self);
   }
   else {
-    release_and_finalize_object((uint32_t)param_1);
+    release_and_finalize_object((uint32_t)(uintptr_t)self);
   }
   return;
 }
@@ -1559,12 +1509,11 @@ void playback_catalog_finish_op(int param_1)
  *   poll_status_and_dispatch_event_104cbf40.
  * @end */
 
-uint32_t playback_catalog_dispatch_mode_null(int param_1,int param_2)
-
+uint32_t playback_catalog_dispatch_mode_null(PlaybackImageCatalog *self, int param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = configure_mode_state_and_dispatch(param_1,(void *)0x0,0,param_2);
+  uVar1 = configure_mode_state_and_dispatch((int)(uintptr_t)self,(void *)0x0,0,param_2);
   return uVar1;
 }
 
@@ -1581,12 +1530,11 @@ uint32_t playback_catalog_dispatch_mode_null(int param_1,int param_2)
  *   touched.
  * @end */
 
-uint32_t playback_catalog_dispatch_mode_param(int param_1,void *param_2)
-
+uint32_t playback_catalog_dispatch_mode_param(PlaybackImageCatalog *self, void *param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = configure_mode_state_and_dispatch(param_1,param_2,1,-1);
+  uVar1 = configure_mode_state_and_dispatch((int)(uintptr_t)self,param_2,1,-1);
   return uVar1;
 }
 
@@ -1602,12 +1550,11 @@ uint32_t playback_catalog_dispatch_mode_param(int param_1,void *param_2)
  *   The caller is poll_status_and_dispatch_event_104cbf40.
  * @end */
 
-uint32_t playback_catalog_process_entry_pair(int param_1)
-
+uint32_t playback_catalog_process_entry_pair(PlaybackImageCatalog *self)
 {
   uint32_t uVar1;
   
-  uVar1 = process_entry_pair_and_dispatch(param_1);
+  uVar1 = process_entry_pair_and_dispatch((int)(uintptr_t)self);
   return uVar1;
 }
 
@@ -1624,12 +1571,11 @@ uint32_t playback_catalog_process_entry_pair(int param_1)
  *   visible.
  * @end */
 
-uint32_t playback_catalog_dispatch_state_null(int param_1,int param_2)
-
+uint32_t playback_catalog_dispatch_state_null(PlaybackImageCatalog *self, int param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = configure_state_block_and_dispatch(param_1,(void *)0x0,param_2,0);
+  uVar1 = configure_state_block_and_dispatch((int)(uintptr_t)self,(void *)0x0,param_2,0);
   return uVar1;
 }
 
@@ -1645,12 +1591,11 @@ uint32_t playback_catalog_dispatch_state_null(int param_1,int param_2)
  *   0x104cc064 uses this function as an opaque accessor or operation.
  * @end */
 
-uint32_t playback_catalog_dispatch_state_param(int r4_in,void *r5_in,int r6_in)
-
+uint32_t playback_catalog_dispatch_state_param(PlaybackImageCatalog *self, void *r5_in, int r6_in)
 {
   uint32_t uVar1;
   
-  uVar1 = configure_state_block_and_dispatch(r4_in,r5_in,r6_in,1);
+  uVar1 = configure_state_block_and_dispatch((int)(uintptr_t)self,r5_in,r6_in,1);
   return uVar1;
 }
 
@@ -1666,12 +1611,11 @@ uint32_t playback_catalog_dispatch_state_param(int r4_in,void *r5_in,int r6_in)
  *   wrapper to obtain the return value of update_array_flags_via_virtual_call.
  * @end */
 
-uint32_t playback_catalog_update_array_flags(uint32_t param_1)
-
+uint32_t playback_catalog_update_array_flags(PlaybackImageCatalog *self)
 {
   uint32_t uVar1;
   
-  uVar1 = update_array_flags_via_virtual_call(param_1);
+  uVar1 = update_array_flags_via_virtual_call((int)(uintptr_t)self);
   return uVar1;
 }
 
@@ -1688,10 +1632,9 @@ uint32_t playback_catalog_update_array_flags(uint32_t param_1)
  *   the callee is not named.
  * @end */
 
-void playback_catalog_init_evt_ctx_null(int param_1,uint param_2,int *param_3)
-
+void playback_catalog_init_evt_ctx_null(PlaybackImageCatalog *self, uint param_2, int *param_3)
 {
-  init_event_handler_context(param_1,0,param_2,param_3);
+  init_event_handler_context((int)(uintptr_t)self,0,param_2,param_3);
   return;
 }
 
@@ -1707,10 +1650,9 @@ void playback_catalog_init_evt_ctx_null(int param_1,uint param_2,int *param_3)
  *   wrapper, but the callee's role is unknown, so no camera subsystem can be inferred.
  * @end */
 
-uint32_t playback_catalog_init_evt_ctx(int r4_in,int r5_in,uint r6_in,int *r7_in)
-
+uint32_t playback_catalog_init_evt_ctx(PlaybackImageCatalog *self, int r5_in, uint r6_in, int *r7_in)
 {
-  return init_event_handler_context(r4_in,r5_in,r6_in,r7_in);
+  return init_event_handler_context((int)(uintptr_t)self,r5_in,r6_in,r7_in);
 }
 
 /* @k10d playback_catalog_reset_and_check @ 0x104be7e0
@@ -1726,19 +1668,18 @@ uint32_t playback_catalog_init_evt_ctx(int r4_in,int r5_in,uint r6_in,int *r7_in
  *   values from param_1+0xeba4 and returns its result.
  * @end */
 
-uint32_t playback_catalog_reset_and_check(int param_1)
-
+uint32_t playback_catalog_reset_and_check(PlaybackImageCatalog *self)
 {
   uint32_t uVar1;
   
-  playback_catalog_clear_cache_table((uint32_t)param_1);
-  initialize_three_block_struct((uint16_t *)(param_1 + 0x15e4 + *(int *)(param_1 + 0x8d0) * 0xb34));
-  playback_catalog_scan_media_entries(param_1,0,0xffffffff);
-  if (*(char *)(param_1 + 0xeba2) == '\0') {
+  playback_catalog_clear_cache_table(self);
+  initialize_three_block_struct((uint16_t *)(self->entry_15e4 + self->cur_slot * 0xb34));
+  playback_catalog_scan_media_entries(self,0,0xffffffff);
+  if (*(char *)&self->cursor_eba2 == '\0') {
     uVar1 = 1;
   }
   else {
-    uVar1 = playback_catalog_bind_slot(param_1,*(uint16_t *)(param_1 + 0xeba4),*(uint16_t *)(param_1 + 0xeba6)
+    uVar1 = playback_catalog_bind_slot(self,self->cursor_eba4,self->cursor_eba6
                         );
   }
   return uVar1;
@@ -1756,10 +1697,9 @@ uint32_t playback_catalog_reset_and_check(int param_1)
  *   visible in this function itself.
  * @end */
 
-void playback_catalog_init_params_null(uint32_t param_1,uint32_t param_2,uint32_t param_3)
-
+void playback_catalog_init_params_null(PlaybackImageCatalog *self, uint32_t param_2, uint32_t param_3)
 {
-  init_object_with_params_104c0a34(param_1,0,param_2,param_3);
+  init_object_with_params_104c0a34((int)(uintptr_t)self,0,param_2,param_3);
   return;
 }
 
@@ -1774,9 +1714,9 @@ void playback_catalog_init_params_null(uint32_t param_1,uint32_t param_2,uint32_
  *   the callee. No side effects are visible beyond whatever the callee performs.
  * @end */
 
-void playback_catalog_init_params(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
+void playback_catalog_init_params(PlaybackImageCatalog *self, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
 {
-  init_object_with_params_104c0a34((uint32_t)param_x0,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(uint32_t)param_x3);
+  init_object_with_params_104c0a34((uint32_t)(uintptr_t)self,(void *)(uint32_t)param_x1,(uint32_t)param_x2,(uint32_t)param_x3);
   return;
 }
 
@@ -1796,11 +1736,7 @@ void playback_catalog_init_params(uint32_t param_x0, uint32_t param_x1, uint32_t
  *   update_array_flags_via_virtual_call if the loop completed successfully.
  * @end */
 
-/* WARNING: Instruction at (ram,0x104be8c8) overlaps instruction at (ram,0x104be8c6)
-    */
-
-int playback_catalog_init_entry_array(int param_1)
-
+int playback_catalog_init_entry_array(PlaybackImageCatalog *self)
 {
   char cVar2;
   int iVar1;
@@ -1816,11 +1752,11 @@ int playback_catalog_init_entry_array(int param_1)
   
   iStack_c = 1;
   uStack_10 = 0;
-  if (*(char *)(param_1 + 0xeb8e) != '\0') {
+  if (*(char *)&self->cursor_eb8e != '\0') {
     do {
-      puVar7 = (uint16_t *)(param_1 + 0x2c4c + uStack_10 * 0xb34);
-      write_two_words_to_struct_104c1ff4(param_1,*puVar7,puVar7[1]);
-      iStack_c = invoke_callback_and_check_flag(param_1,param_1 + 0x48);
+      puVar7 = (uint16_t *)(self->cache_entries[0] + uStack_10 * 0xb34);
+      write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,*puVar7,puVar7[1]);
+      iStack_c = invoke_callback_and_check_flag((int)(uintptr_t)self,(uintptr_t)(&self->entry_arr));
       if (iStack_c == 0) {
         return 0;
       }
@@ -1829,40 +1765,40 @@ int playback_catalog_init_entry_array(int param_1)
       iVar4 = 5;
       do {
         iVar1 = iVar4;
-        if (*(char *)(param_1 + 0x1e) != '\0') {
+        if (*(char *)&self->ready_1e != '\0') {
           iVar1 = iVar5;
         }
-        pvVar6 = (void *)(param_1 + 0x2c4c + uStack_10 * 0xb34);
+        pvVar6 = (void *)(self->cache_entries[0] + uStack_10 * 0xb34);
         cVar2 = read_byte_at_offset_1051ed64(pvVar6,iVar1);
         if (cVar2 != '\0') {
           iVar1 = find_first_active_entry((int)pvVar6,iVar1);
-          iVar8 = **(int **)(param_1 + 0x48);
+          iVar8 = *self->entry_arr;
           uVar3 = (((vtbl_entry*)(iVar8))[2].fn)
-                            ((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar8))[2].adj);
+                            ((int)self->entry_arr + (int)((vtbl_entry*)(iVar8))[2].adj);
           *(uint8_t *)(iVar1 + 0x28) = uVar3;
         }
         iVar1 = iVar5 + 1;
-        if (*(char *)(param_1 + 0x1e) == '\0') {
+        if (*(char *)&self->ready_1e == '\0') {
           iVar1 = iVar4 + -1;
         }
         cVar2 = read_byte_at_offset_1051ed64(pvVar6,iVar1);
         if (cVar2 != '\0') {
           iVar1 = find_first_active_entry((int)pvVar6,iVar1);
-          iVar8 = **(int **)(param_1 + 0x48);
+          iVar8 = *self->entry_arr;
           uVar3 = (((vtbl_entry*)(iVar8))[2].fn)
-                            ((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar8))[2].adj);
+                            ((int)self->entry_arr + (int)((vtbl_entry*)(iVar8))[2].adj);
           *(uint8_t *)(iVar1 + 0x28) = uVar3;
         }
         iVar1 = iVar5 + 2;
-        if (*(char *)(param_1 + 0x1e) == '\0') {
+        if (*(char *)&self->ready_1e == '\0') {
           iVar1 = iVar4 + -2;
         }
         cVar2 = read_byte_at_offset_1051ed64(pvVar6,iVar1);
         if (cVar2 != '\0') {
           iVar1 = find_first_active_entry((int)pvVar6,iVar1);
-          iVar8 = **(int **)(param_1 + 0x48);
+          iVar8 = *self->entry_arr;
           uVar3 = (((vtbl_entry*)(iVar8))[2].fn)
-                            ((int)*(int **)(param_1 + 0x48) + (int)((vtbl_entry*)(iVar8))[2].adj);
+                            ((int)self->entry_arr + (int)((vtbl_entry*)(iVar8))[2].adj);
           *(uint8_t *)(iVar1 + 0x28) = uVar3;
         }
         iVar5 = iVar5 + 3;
@@ -1870,10 +1806,10 @@ int playback_catalog_init_entry_array(int param_1)
         iStack_18 = iStack_18 + -1;
       } while (-1 < iStack_18);
       uStack_10 = uStack_10 + 1 & 0xff;
-    } while (uStack_10 < *(byte *)(param_1 + 0xeb8e));
+    } while (uStack_10 < self->cursor_eb8e);
   }
   if (iStack_c != 0) {
-    iStack_c = update_array_flags_via_virtual_call(param_1);
+    iStack_c = update_array_flags_via_virtual_call((int)(uintptr_t)self);
   }
   return iStack_c;
 }
@@ -1893,12 +1829,11 @@ int playback_catalog_init_entry_array(int param_1)
  *   mechanically.
  * @end */
 
-uint32_t playback_catalog_dispatch_params_null(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
-
+uint32_t playback_catalog_dispatch_params_null(PlaybackImageCatalog *self, uint32_t param_2, uint32_t param_3, uint8_t param_4)
 {
   uint32_t uVar1;
   
-  uVar1 = init_object_with_params_and_dispatch(param_1,0,((uint16_t)param_2),(uint8_t)param_3,param_4,'\0');
+  uVar1 = init_object_with_params_and_dispatch((int)(uintptr_t)self,0,((uint16_t)param_2),(uint8_t)param_3,param_4,'\0');
   return uVar1;
 }
 
@@ -1915,12 +1850,11 @@ uint32_t playback_catalog_dispatch_params_null(int param_1,uint32_t param_2,uint
  *   init_object_with_params_and_dispatch is unknown, so the subsystem cannot be determined.
  * @end */
 
-uint32_t playback_catalog_dispatch_params(int r4_in,int r5_in,uint16_t r6_in,uint8_t r7_in,uint8_t param_5)
-
+uint32_t playback_catalog_dispatch_params(PlaybackImageCatalog *self, int r5_in, uint16_t r6_in, uint8_t r7_in, uint8_t param_5)
 {
   uint32_t uVar1;
   
-  uVar1 = init_object_with_params_and_dispatch(r4_in,r5_in,r6_in,r7_in,param_5,'\x01');
+  uVar1 = init_object_with_params_and_dispatch((int)(uintptr_t)self,r5_in,r6_in,r7_in,param_5,'\x01');
   return uVar1;
 }
 
@@ -1935,12 +1869,11 @@ uint32_t playback_catalog_dispatch_params(int r4_in,int r5_in,uint16_t r6_in,uin
  *   are visible in this function.
  * @end */
 
-uint32_t playback_catalog_copy_three_byte_state(uint32_t param_1)
-
+uint32_t playback_catalog_copy_three_byte_state(PlaybackImageCatalog *self)
 {
   uint32_t uVar1;
   
-  uVar1 = copy_three_byte_state_to_array(param_1);
+  uVar1 = copy_three_byte_state_to_array((int)(uintptr_t)self);
   return uVar1;
 }
 
@@ -1949,10 +1882,9 @@ uint32_t playback_catalog_copy_three_byte_state(uint32_t param_1)
  * unit: 225_ae_settings_init (unit names are model-proposed)
  * @end */
 
-void playback_catalog_clear_busy_flag(int param_1)
-
+void playback_catalog_clear_busy_flag(PlaybackImageCatalog *self)
 {
-  *(uint8_t *)(param_1 + 0x1d) = 0;
+  self->busy_flag = 0;
   return;
 }
 
@@ -1963,10 +1895,10 @@ void playback_catalog_clear_busy_flag(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void playback_catalog_set_busy_flag(int param_1)
 
+void playback_catalog_set_busy_flag(PlaybackImageCatalog *self)
 {
-  *(uint8_t *)(param_1 + 0x1d) = 1;
+  self->busy_flag = 1;
   return;
 }
 
@@ -1984,8 +1916,7 @@ void playback_catalog_set_busy_flag(int param_1)
  *   value at param_1+0x8d0. Calls invoke_virtual_slot_two_104bf5b6 upon completion.
  * @end */
 
-int playback_catalog_read_buffered_entries(int param_1,uint32_t param_2)
-
+int playback_catalog_read_buffered_entries(PlaybackImageCatalog *self, uint32_t param_2)
 {
   int iVar1;
   char cVar3;
@@ -1993,34 +1924,34 @@ int playback_catalog_read_buffered_entries(int param_1,uint32_t param_2)
   int iStack_18;
   int iStack_10;
   
-  iVar1 = init_buffer_with_size_0x10000((uint32_t)param_1);
+  iVar1 = init_buffer_with_size_0x10000((uint32_t)(uintptr_t)self);
   if (iVar1 == 0) {
-    *(uint8_t *)(param_1 + 0x30) = 1;
+    self->ready_flag = 1;
     iStack_10 = 0;
   }
   else {
-    *(uint8_t *)(param_1 + 0x30) = 0;
-    store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
+    self->ready_flag = 0;
+    store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
     iStack_10 = 0;
     iVar1 = 0;
     iStack_18 = 5;
     do {
       iVar2 = iVar1;
-      if (*(char *)(param_1 + 0x1e) == '\0') {
+      if (*(char *)&self->ready_1e == '\0') {
         iVar2 = iStack_18;
       }
-      cVar3 = read_byte_at_offset_1051ed64((char *)(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118),iVar2);
+      cVar3 = read_byte_at_offset_1051ed64((char *)(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry)),iVar2);
       if (cVar3 != '\0') {
-        *(int *)(param_1 + 0xfd94) =
-             param_1 + 0xebac + *(int *)(param_1 + 0x8d0) * 0x2fc + iVar2 * 0x2fc;
-        iVar2 = find_first_active_entry(*(int *)(param_1 + 0x8d0) * 0xb34 + param_1 + 0x2118,iVar2);
-        iStack_10 = apply_param_state_to_object((int)(param_1),(uint32_t)(param_2),(uint32_t *)(iVar2));
+        self->active_op_ptr =
+             (uint32_t)(uintptr_t)(self->op_slots[0] + self->cur_slot * 0x2fc + iVar2 * 0x2fc);
+        iVar2 = find_first_active_entry(self->cur_slot * 0xb34 + (uintptr_t)(self->active_entry),iVar2);
+        iStack_10 = apply_param_state_to_object((int)((int)(uintptr_t)self),(uint32_t)(param_2),(uint32_t *)(iVar2));
         if (iStack_10 == 0) break;
       }
       iVar1 = iVar1 + 1;
       iStack_18 = iStack_18 + -1;
     } while (iVar1 < 6);
-    invoke_virtual_slot_two_104bf5b6(param_1);
+    invoke_virtual_slot_two_104bf5b6((int)(uintptr_t)self);
   }
   return iStack_10;
 }
@@ -2030,19 +1961,18 @@ int playback_catalog_read_buffered_entries(int param_1,uint32_t param_2)
  * unit: 225_ae_settings_init (unit names are model-proposed)
  * @end */
 
-bool playback_catalog_query_state_and_flag(int param_1, uint32_t *param_2, uint8_t *param_3, uint32_t param_x3, uint32_t param_5)
-
+bool playback_catalog_query_state_and_flag(PlaybackImageCatalog *self, uint32_t *param_2, uint8_t *param_3, uint32_t param_x3, uint32_t param_5)
 {
   uint8_t uVar1;
   bool bVar3;
   uint32_t uVar2;
   
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  bVar3 = invoke_virtual_callback_on_object_104bff0c(param_1,(char *)(param_1 + 0x4dc));
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  bVar3 = invoke_virtual_callback_on_object_104bff0c((int)(uintptr_t)self,(char *)(self->obj_4dc));
   if (bVar3) {
-    uVar2 = combine_two_helper_results((char *)(param_1 + 0x4dc),param_x3,param_5);
+    uVar2 = combine_two_helper_results((char *)(self->obj_4dc),param_x3,param_5);
     *param_2 = uVar2;
-    if (*(char *)(param_1 + 0x4e8) == '\0') {
+    if (*(char *)&self->obj_4dc[0x0c] == '\0') {
       uVar1 = 0;
     }
     else {
@@ -2072,10 +2002,7 @@ bool playback_catalog_query_state_and_flag(int param_1, uint32_t *param_2, uint8
  *   configuration.
  * @end */
 
-uint32_t
-playback_catalog_load_image_metadata(int param_1,uint32_t param_2,int param_3,uint32_t param_4,int param_5,
-            uint32_t param_6,uint32_t param_7,uint32_t param_8)
-
+uint32_t playback_catalog_load_image_metadata(PlaybackImageCatalog *self, uint32_t param_2, int param_3, uint32_t param_4, int param_5, uint32_t param_6, uint32_t param_7, uint32_t param_8)
 {
   uint16_t uVar1;
   uint16_t uVar2;
@@ -2084,26 +2011,26 @@ playback_catalog_load_image_metadata(int param_1,uint32_t param_2,int param_3,ui
   cls_105aadf4 *pcVar5;
   uint32_t uVar6;
   
-  iVar3 = init_buffer_with_size_0x10000(param_1);
+  iVar3 = init_buffer_with_size_0x10000((int)(uintptr_t)self);
   if (iVar3 == 0) {
-    *(uint8_t *)(param_1 + 0x30) = 1;
+    self->ready_flag = 1;
     return 0;
   }
-  *(uint8_t *)(param_1 + 0x30) = 0;
-  playback_catalog_clear_cached_entries(param_1);
-  store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
-  *(uint32_t *)(param_1 + 0x23c) = *(uint32_t *)(param_1 + 0x34);
+  self->ready_flag = 0;
+  playback_catalog_clear_cached_entries(self);
+  store_value_at_two_offsets((int)(uintptr_t)self,self->cur_slot);
+  *(uint32_t *)(self->fat_dev_ctx.base + 0x0c) = self->field_34;
   uVar1 = *(uint16_t *)(param_5 + 4);
   uVar2 = *(uint16_t *)(param_5 + 6);
-  write_two_words_to_struct_104c1ff4(param_1,uVar1,uVar2);
-  if ((uint16_t *)(param_1 + 0x238) != (uint16_t *)(param_1 + 0x44)) {
-    *(uint16_t *)(param_1 + 0x238) = *(uint16_t *)(param_1 + 0x44);
-    *(uint16_t *)(param_1 + 0x23a) = *(uint16_t *)(param_1 + 0x46);
+  write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,uVar1,uVar2);
+  if ((uint16_t *)((self->fat_dev_ctx.base + 0x08)) != (uint16_t *)(&self->field_44)) {
+    *(uint16_t *)(self->fat_dev_ctx.base + 0x08) = self->field_44;
+    *(uint16_t *)(self->fat_dev_ctx.base + 0x0a) = self->field_46;
   }
   uVar6 = *(uint32_t *)(param_5 + 8);
-  *(uint32_t *)(param_1 + 0x3c) = uVar6;
-  *(uint32_t *)(param_1 + 0x234) = uVar6;
-  iVar3 = invoke_object_method_and_check_flag_104bf71e(param_1,param_1 + 0x230);
+  self->field_3c = uVar6;
+  *(uint32_t *)(self->fat_dev_ctx.base + 0x04) = uVar6;
+  iVar3 = invoke_object_method_and_check_flag_104bf71e((int)(uintptr_t)self,(uintptr_t)(&self->fat_dev_ctx));
   if (iVar3 == 0) {
     iVar3 = 0;
     goto code_r0x104bee14;
@@ -2111,34 +2038,34 @@ playback_catalog_load_image_metadata(int param_1,uint32_t param_2,int param_3,ui
   iVar3 = camera_settings_mgr_get_instance();
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(iVar3 + 0x14)));
   iVar3 = camera_settings_mgr_get_instance();
-  camera_settings_store_copy_working_copy((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(iVar3 + 0x14)),param_1 + 0x528);
+  camera_settings_store_copy_working_copy((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(iVar3 + 0x14)),(uintptr_t)(self->obj_528));
   iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
-  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(param_1 + 0x86c));
-  pcVar5 = (cls_105aadf4 *)(param_1 + 0x350);
+  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), (uint16_t *)(self->obj_86c));
+  pcVar5 = (cls_105aadf4 *)(&self->dcf_file_info);
   dcf_file_info_reset((DcfFileInfo *)pcVar5);
-  *(int *)(param_1 + 0x470) = param_1 + 0x528;
-  copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x474),(uint16_t *)(param_1 + 0x86c));
-  *(uint32_t *)(param_1 + 0x35c) = *(uint32_t *)(param_1 + 0x34);
+  *(int *)&self->dcf_file_info.field_0x120 = (uintptr_t)(self->obj_528);
+  copy_eight_bytes_1045c584((uint16_t *)(self->dcf_file_info.timestamp),(uint16_t *)(self->obj_86c));
+  *(uint32_t *)((uint8_t *)&self->dcf_file_info + 0x0c) = self->field_34;
   iVar3 = read_struct_field_at_index_104c2890((void *)param_5,6);
-  *(uint *)(param_1 + 0x354) = (uint)(iVar3 != 1);
-  iVar4 = invoke_object_method_and_check_flag_104bf6b6((int)(param_1),(uint32_t)(pcVar5));
-  *(uint32_t *)(param_1 + 0x51c) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x520) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x524) = 0;
+  *(uint *)((uint8_t *)&self->dcf_file_info + 0x04) = (uint)(iVar3 != 1);
+  iVar4 = invoke_object_method_and_check_flag_104bf6b6((int)((int)(uintptr_t)self),(uint32_t)(pcVar5));
+  *(uint32_t *)(self->obj_4f0 + 0x2c) = 0xffffffff;
+  *(uint32_t *)(self->obj_4f0 + 0x30) = 0xffffffff;
+  *(uint32_t *)(self->obj_4f0 + 0x34) = 0;
   iVar3 = 0;
   if (iVar4 == 0) goto LAB_104bee08;
   switch(param_2) {
   case 0:
-    *(uint32_t *)(param_1 + 0x51c) = 0;
+    *(uint32_t *)(self->obj_4f0 + 0x2c) = 0;
     if (param_3 != 0) {
       if (param_3 == 1) {
-        *(uint32_t *)(param_1 + 0x520) = 0;
+        *(uint32_t *)(self->obj_4f0 + 0x30) = 0;
       }
       else if (param_3 == 2) {
-        *(uint32_t *)(param_1 + 0x520) = 2;
+        *(uint32_t *)(self->obj_4f0 + 0x30) = 2;
       }
       else if (param_3 == 3) {
-        *(uint32_t *)(param_1 + 0x520) = 1;
+        *(uint32_t *)(self->obj_4f0 + 0x30) = 1;
       }
     }
     goto LAB_104bedc2;
@@ -2147,10 +2074,10 @@ playback_catalog_load_image_metadata(int param_1,uint32_t param_2,int param_3,ui
     break;
   case 2:
     uVar6 = 2;
-    *(uint32_t *)(param_1 + 0x51c) = 2;
+    *(uint32_t *)(self->obj_4f0 + 0x2c) = 2;
     switch(param_3) {
     case 0:
-      *(uint32_t *)(param_1 + 0x520) = 0;
+      *(uint32_t *)(self->obj_4f0 + 0x30) = 0;
       goto LAB_104beda6;
     case 1:
       break;
@@ -2169,9 +2096,9 @@ playback_catalog_load_image_metadata(int param_1,uint32_t param_2,int param_3,ui
     default:
       goto LAB_104beda6;
     }
-    *(uint32_t *)(param_1 + 0x520) = uVar6;
+    *(uint32_t *)(self->obj_4f0 + 0x30) = uVar6;
 LAB_104beda6:
-    *(uint32_t *)(param_1 + 0x524) = param_4;
+    *(uint32_t *)(self->obj_4f0 + 0x34) = param_4;
     goto LAB_104bedc2;
   case 3:
     uVar6 = 4;
@@ -2185,27 +2112,27 @@ LAB_104beda6:
   default:
     goto LAB_104bedc2;
   }
-  *(uint32_t *)(param_1 + 0x51c) = uVar6;
-  *(int *)(param_1 + 0x524) = param_3;
+  *(uint32_t *)(self->obj_4f0 + 0x2c) = uVar6;
+  *(int *)(self->obj_4f0 + 0x34) = param_3;
 LAB_104bedc2:
-  *(int *)(param_1 + 0x4f4) = param_1 + 0x230;
-  *(cls_105aadf4 **)(param_1 + 0x4f8) = pcVar5;
-  *(uint32_t *)(param_1 + 0x50c) = param_8;
-  *(uint32_t *)(param_1 + 0x508) = param_7;
-  *(uint32_t *)(param_1 + 0x504) = param_6;
-  *(uint32_t *)(param_1 + 0x4fc) = *(uint32_t *)(param_1 + 0x8c4);
-  *(uint32_t *)(param_1 + 0x500) = *(uint32_t *)(param_1 + 0x8c8);
-  iVar3 = invoke_object_callback_and_check_flag(param_1,param_1 + 0x4f0);
-  invoke_virtual_method_on_object_104bf786((int)(param_1),(uint32_t)(pcVar5));
+  *(int *)(self->obj_4f0 + 0x04) = (uintptr_t)(&self->fat_dev_ctx);
+  *(cls_105aadf4 **)(self->obj_4f0 + 0x08) = pcVar5;
+  *(uint32_t *)(self->obj_4f0 + 0x1c) = param_8;
+  *(uint32_t *)(self->obj_4f0 + 0x18) = param_7;
+  *(uint32_t *)(self->obj_4f0 + 0x14) = param_6;
+  *(uint32_t *)(self->obj_4f0 + 0x0c) = self->field_8c4;
+  *(uint32_t *)(self->obj_4f0 + 0x10) = self->field_8c8;
+  iVar3 = invoke_object_callback_and_check_flag((int)(uintptr_t)self,(uintptr_t)(self->obj_4f0));
+  invoke_virtual_method_on_object_104bf786((int)((int)(uintptr_t)self),(uint32_t)(pcVar5));
 LAB_104bee08:
-  invoke_virtual_method_on_object_104bf7ee(param_1,param_1 + 0x230);
+  invoke_virtual_method_on_object_104bf7ee((int)(uintptr_t)self,(uintptr_t)(&self->fat_dev_ctx));
 code_r0x104bee14:
-  invoke_virtual_slot_two_104bf5b6(param_1);
+  invoke_virtual_slot_two_104bf5b6((int)(uintptr_t)self);
   uVar6 = 0;
   if (iVar3 != 0) {
-    initialize_three_block_struct((uint16_t *)(param_1 + 0x15e4 + *(int *)(param_1 + 0x8d0) * 0xb34));
-    playback_catalog_scan_media_entries(param_1,0,0xffffffff);
-    uVar6 = playback_catalog_bind_slot(param_1,uVar1,uVar2);
+    initialize_three_block_struct((uint16_t *)(self->entry_15e4 + self->cur_slot * 0xb34));
+    playback_catalog_scan_media_entries(self,0,0xffffffff);
+    uVar6 = playback_catalog_bind_slot(self,uVar1,uVar2);
   }
   return uVar6;
 }
@@ -2224,15 +2151,14 @@ code_r0x104bee14:
  *   subsystem behavior is evident from the pseudocode alone.
  * @end */
 
-uint32_t playback_catalog_query_media_slot5(int param_1,uint32_t param_2)
-
+uint32_t playback_catalog_query_media_slot5(PlaybackImageCatalog *self, uint32_t param_2)
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(param_1 + 0x488);
+  iVar2 = *self->media_slot_2;
   uVar1 = (((vtbl_entry*)(iVar2))[6].fn)
-                    ((int)*(int **)(param_1 + 0x488) + (int)((vtbl_entry*)(iVar2))[6].adj,param_2);
+                    ((int)self->media_slot_2 + (int)((vtbl_entry*)(iVar2))[6].adj,param_2);
   return uVar1;
 }
 
@@ -2254,8 +2180,7 @@ uint32_t playback_catalog_query_media_slot5(int param_1,uint32_t param_2)
  *   invoke_virtual_slot_two_104bf5b6.
  * @end */
 
-bool playback_catalog_read_entry_exif(int param_1,int param_2,uint32_t param_3)
-
+bool playback_catalog_read_entry_exif(PlaybackImageCatalog *self, int param_2, uint32_t param_3)
 {
   bool bVar1;
   uint32_t uVar2;
@@ -2266,16 +2191,16 @@ bool playback_catalog_read_entry_exif(int param_1,int param_2,uint32_t param_3)
   int *piVar7;
   bool bVar8;
   
-  iVar3 = init_buffer_with_size_0x10000((uint32_t)param_1);
+  iVar3 = init_buffer_with_size_0x10000((uint32_t)(uintptr_t)self);
   if (iVar3 == 0) {
-    *(uint8_t *)(param_1 + 0x30) = 1;
+    self->ready_flag = 1;
     bVar8 = false;
   }
   else {
-    *(uint8_t *)(param_1 + 0x30) = 0;
-    puVar4 = (uint32_t *)playback_catalog_select_entry(param_1,param_3);
-    pcVar5 = (char *)(param_1 + 0xebac + (puVar4[2] + *(int *)(param_1 + 0x8d0)) * 0x2fc);
-    *(char **)(param_1 + 0xfd94) = pcVar5;
+    self->ready_flag = 0;
+    puVar4 = (uint32_t *)playback_catalog_select_entry(self,param_3);
+    pcVar5 = (char *)(self->op_slots[0] + (puVar4[2] + self->cur_slot) * 0x2fc);
+    *(char **)&self->active_op_ptr = pcVar5;
     bVar1 = false;
     if ((((*pcVar5 != '\0') && (*(short *)(pcVar5 + 8) == *(short *)(puVar4 + 1))) &&
         (*(short *)(pcVar5 + 10) == *(short *)((int)puVar4 + 6))) &&
@@ -2286,49 +2211,49 @@ bool playback_catalog_read_entry_exif(int param_1,int param_2,uint32_t param_3)
       iVar3 = copy_struct_fields_to_offset_104c22d4(pcVar5);
     }
     else {
-      playback_catalog_clear_cached_entries(param_1);
-      store_value_at_two_offsets(param_1,*puVar4);
-      write_two_words_to_struct_104c1ff4(param_1,*(uint16_t *)(puVar4 + 1),*(uint16_t *)((int)puVar4 + 6));
-      *(uint32_t *)(param_1 + 0x3c) = puVar4[2];
-      *(uint32_t *)(param_1 + 0x23c) = *(uint32_t *)(param_1 + 0x34);
-      if ((uint16_t *)(param_1 + 0x238) != (uint16_t *)(param_1 + 0x44)) {
-        *(uint16_t *)(param_1 + 0x238) = *(uint16_t *)(param_1 + 0x44);
-        *(uint16_t *)(param_1 + 0x23a) = *(uint16_t *)(param_1 + 0x46);
+      playback_catalog_clear_cached_entries(self);
+      store_value_at_two_offsets((int)(uintptr_t)self,*puVar4);
+      write_two_words_to_struct_104c1ff4((int)(uintptr_t)self,*(uint16_t *)(puVar4 + 1),*(uint16_t *)((int)puVar4 + 6));
+      self->field_3c = puVar4[2];
+      *(uint32_t *)(self->fat_dev_ctx.base + 0x0c) = self->field_34;
+      if ((uint16_t *)((self->fat_dev_ctx.base + 0x08)) != (uint16_t *)(&self->field_44)) {
+        *(uint16_t *)(self->fat_dev_ctx.base + 0x08) = self->field_44;
+        *(uint16_t *)(self->fat_dev_ctx.base + 0x0a) = self->field_46;
       }
-      *(uint32_t *)(param_1 + 0x234) = *(uint32_t *)(param_1 + 0x3c);
-      iVar6 = invoke_object_method_and_check_flag_104bf71e(param_1,param_1 + 0x230);
+      *(uint32_t *)(self->fat_dev_ctx.base + 0x04) = self->field_3c;
+      iVar6 = invoke_object_method_and_check_flag_104bf71e((int)(uintptr_t)self,(uintptr_t)(&self->fat_dev_ctx));
       iVar3 = 0;
       if (iVar6 != 0) {
-        iVar3 = param_1 + 0x230;
+        iVar3 = (uintptr_t)(&self->fat_dev_ctx);
       }
     }
     bVar8 = false;
     if (iVar3 != 0) {
       if (bVar1) {
-        iVar3 = *(int *)(param_1 + 0xfd94);
-        uVar2 = *(uint32_t *)(param_1 + 0x8c8);
-        *(uint32_t *)(iVar3 + 0x2f0) = *(uint32_t *)(param_1 + 0x8c4);
+        iVar3 = *(int *)&self->active_op_ptr;
+        uVar2 = self->field_8c8;
+        *(uint32_t *)(iVar3 + 0x2f0) = self->field_8c4;
         *(uint32_t *)(iVar3 + 0x2f4) = uVar2;
-        *(uint32_t *)(param_1 + 0x40) = 0xfffffffe;
-        *(uint32_t *)(*(int *)(param_1 + 0xfd94) + 0x10) = 0xfffffffe;
-        piVar7 = (int *)copy_struct_fields_to_offset_104c2310(*(uint32_t *)(param_1 + 0xfd94));
+        self->field_40 = 0xfffffffe;
+        *(uint32_t *)(*(int *)&self->active_op_ptr + 0x10) = 0xfffffffe;
+        piVar7 = (int *)copy_struct_fields_to_offset_104c2310(self->active_op_ptr);
         piVar7[0x6c] = param_2;
       }
       else {
-        *(uint32_t *)(param_1 + 0x40) = 0xfffffffe;
-        piVar7 = (int *)(param_1 + 0x74);
-        *piVar7 = param_1 + 0x230;
-        *(uint32_t *)(param_1 + 0x78) = *(uint32_t *)(param_1 + 0x40);
-        *(uint32_t *)(param_1 + 0x80) = *(uint32_t *)(param_1 + 0x8c4);
-        *(uint32_t *)(param_1 + 0x84) = *(uint32_t *)(param_1 + 0x8c8);
-        *(int *)(param_1 + 0x224) = param_2;
+        self->field_40 = 0xfffffffe;
+        piVar7 = (int *)(&self->exif_rec);
+        *piVar7 = (uintptr_t)(&self->fat_dev_ctx);
+        self->exif_rec.header[1] = self->field_40;
+        self->exif_rec.header[3] = self->field_8c4;
+        self->exif_rec.header[4] = self->field_8c8;
+        *(int *)&self->exif_rec.tail[0] = param_2;
       }
-      bVar8 = invoke_object_method_and_check_flag_104bf9c0(param_1,piVar7);
+      bVar8 = invoke_object_method_and_check_flag_104bf9c0((int)(uintptr_t)self,piVar7);
       if (!bVar1) {
-        invoke_virtual_method_on_object_104bf7ee(param_1,param_1 + 0x230);
+        invoke_virtual_method_on_object_104bf7ee((int)(uintptr_t)self,(uintptr_t)(&self->fat_dev_ctx));
       }
     }
-    invoke_virtual_slot_two_104bf5b6(param_1);
+    invoke_virtual_slot_two_104bf5b6((int)(uintptr_t)self);
   }
   return bVar8;
 }
@@ -2343,114 +2268,111 @@ bool playback_catalog_read_entry_exif(int param_1,int param_2,uint32_t param_3)
  *   VERIFIED: heap_alloc(0xfd9c) when NULL; stores vtable 0x105b93b8; returns param_1
  * @end */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t * playback_catalog_new(uint32_t *param_1)
-
+PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
 {
   int iVar1;
   uint8_t *puVar2;
   uint8_t *puVar3;
   uint8_t auStack_3c [16];
-  
+
   puVar2 = auStack_3c;
   puVar3 = auStack_3c;
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0xfd9c), puVar3 = puVar2, param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
-    *param_1 = 0x105b93b8/*ROM*/;
-    cls_1059e288_new((cls_1059e288 *)(param_1 + 1));
-    *(uint8_t *)(param_1 + 7) = 0;
-    *(uint8_t *)((int)param_1 + 0x1d) = 0;
-    *(uint8_t *)((int)param_1 + 0x1e) = 1;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 8));
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    *(uint8_t *)(param_1 + 0xc) = 0;
-    param_1[0xd] = 0xffffffff;
-    param_1[0xe] = 0;
-    param_1[0xf] = 0xffffffff;
-    param_1[0x10] = 4;
-    *(uint16_t *)(param_1 + 0x11) = 0;
-    *(uint16_t *)((int)param_1 + 0x46) = 0;
-    param_1[0x12] = 0;
-    sd_file_info_new((SdFileInfo *)(uintptr_t)((cls_105ab468 *)(param_1 + 0x13)));
-    fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x1b));
-    exif_image_rec_new((ExifImageRecord *)(uintptr_t)((cls_105b572c *)(param_1 + 0x1d)));
-    param_1[0x8b] = 0;
-    fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x8c)));
-    dcf_file_info_new((DcfFileInfo *)(param_1 + 0xd4));
-    param_1[0x120] = 0;
-    param_1[0x121] = 0;
-    param_1[0x122] = 0;
-    fat_geom_req_new((FatGeomReq *)(uintptr_t)(param_1 + 0x123));
-    param_1[0x129] = 0;
-    fat_dirent_pos_new((FatDirentPos *)(uintptr_t)((uint16_t *)(param_1 + 0x12a)));
-    cls_105d67cc_new((cls_105d67cc *)(param_1 + 299));
-    alloc_and_init_small_object(param_1 + 0x137);
-    cls_105b9a6c_new((cls_105b9a6c *)(param_1 + 0x13c));
-    initialize_lens_update_object(param_1 + 0x14a,0x344);
+  if ((self != (PlaybackImageCatalog *)0x0) ||
+     (self = (PlaybackImageCatalog *)heap_alloc((void *)sizeof(PlaybackImageCatalog)), puVar3 = puVar2, self != (PlaybackImageCatalog *)0x0)) {
+    cls_1059e478_new((uint32_t *)self);
+    self->vtable = 0x105b93b8/*ROM*/;
+    cls_1059e288_new(&self->event_task);
+    self->flag_1c = 0;
+    self->busy_flag = 0;
+    self->ready_1e = 1;
+    cls_105a2af8_new(&self->evt_flag);
+    self->cur_event = (int *)0x0;
+    self->status_word = 0;
+    self->ready_flag = 0;
+    self->field_34 = 0xffffffff;
+    self->field_38 = 0;
+    self->field_3c = 0xffffffff;
+    self->field_40 = 4;
+    self->field_44 = 0;
+    self->field_46 = 0;
+    self->entry_arr = (int *)0x0;
+    sd_file_info_new(&self->sd_file_info);
+    fat_drive_desc_new(&self->drive_desc);
+    exif_image_rec_new(&self->exif_rec);
+    self->field_22c = 0;
+    fat_dev_ctx_new(&self->fat_dev_ctx);
+    dcf_file_info_new(&self->dcf_file_info);
+    self->media_slot_0 = 0;
+    self->media_slot_1 = 0;
+    self->media_slot_2 = (int *)0x0;
+    fat_geom_req_new(&self->fat_geom_req);
+    self->field_4a4 = (int *)0x0;
+    fat_dirent_pos_new(&self->fat_dirent_pos);
+    cls_105d67cc_new((cls_105d67cc *)self->obj_4ac);
+    alloc_and_init_small_object(self->obj_4dc);
+    cls_105b9a6c_new((cls_105b9a6c *)self->obj_4f0);
+    initialize_lens_update_object(self->obj_528,0x344);
     puVar3[3] = 0;
     puVar3[7] = 0;
     puVar3[0xb] = 0;
     puVar3[0xf] = 0;
-    alloc_and_init_small_struct_1045c524((uint16_t *)(param_1 + 0x21b),(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],
+    alloc_and_init_small_struct_1045c524((uint16_t *)self->obj_86c,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],
                  puVar3[0xb],puVar3[0xf]);
-    cluster_map2_new((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x21d)));
-    *(uint8_t *)(param_1 + 0x223) = 0;
-    cluster_map2_new((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)(param_1 + 0x224)));
-    *(uint8_t *)(param_1 + 0x22a) = 0;
-    aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)(param_1 + 0x22b)));
-    param_1[0x231] = 0;
-    param_1[0x232] = 0;
-    param_1[0x233] = 0xffffffff;
-    param_1[0x234] = 0xffffffff;
-    alloc_and_zero_struct_1051ec28((uint16_t *)(param_1 + 0x235));
-    cls_105b9400_new((cls_105b9400 *)(param_1 + 0x502));
-    get_lens_fw_update_status((char *)param_1 + 0x15e4, 1, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
-    get_lens_fw_update_status((char *)param_1 + 0x2118, 1, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
-    get_lens_fw_update_status((char *)param_1 + 0x2c4c, 0x10, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
-    get_lens_fw_update_status((char *)param_1 + 0xdf8c, 0x10, 0xc, (vec_ctor_fn)alloc_and_zero_twelve_bytes_1051ef2e);
-    get_lens_fw_update_status((char *)param_1 + 0xe04c, 1, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
-    *(uint16_t *)(param_1 + 0x3ae0) = 0;
-    *(uint16_t *)((int)param_1 + 0xeb82) = 0;
-    *(uint16_t *)(param_1 + 0x3ae1) = 0;
-    *(uint16_t *)((int)param_1 + 0xeb86) = 0;
-    *(uint8_t *)(param_1 + 0x3ae2) = 0;
-    *(uint16_t *)((int)param_1 + 0xeb8a) = 0;
-    *(uint16_t *)(param_1 + 0x3ae3) = 0;
-    *(uint8_t *)((int)param_1 + 0xeb8e) = 0;
-    *(uint8_t *)((int)param_1 + 0xeb8f) = 0;
-    *(uint8_t *)(param_1 + 0x3ae4) = 0;
-    *(uint8_t *)((int)param_1 + 0xeb91) = 0;
-    *(uint16_t *)((int)param_1 + 0xeb92) = 0;
-    *(uint16_t *)(param_1 + 0x3ae5) = 0;
-    *(uint16_t *)((int)param_1 + 0xeb96) = 0;
-    *(uint8_t *)(param_1 + 0x3ae6) = 0;
-    *(uint16_t *)((int)param_1 + 0xeb9a) = 0;
-    *(uint16_t *)(param_1 + 0x3ae7) = 0;
-    *(uint8_t *)((int)param_1 + 0xeb9e) = 0;
-    *(uint8_t *)((int)param_1 + 0xeb9f) = 0;
-    *(uint8_t *)(param_1 + 0x3ae8) = 1;
-    *(uint8_t *)((int)param_1 + 0xeba1) = 0;
-    *(uint8_t *)((int)param_1 + 0xeba2) = 0;
-    *(uint16_t *)(param_1 + 0x3ae9) = 0;
-    *(uint16_t *)((int)param_1 + 0xeba6) = 0;
-    param_1[0x3aea] = 0;
-    get_lens_fw_update_status((char *)param_1 + 0xebac, 6, 0x2fc, (vec_ctor_fn)init_0x2fc_struct_with_two_objects);
-    param_1[0x3f65] = 0;
-    *(uint8_t *)(param_1 + 0x3f66) = 0;
-    *(uint8_t *)((int)param_1 + 0xfd99) = 0;
-    wait_flg_obj(param_1 + 8,0);
+    cluster_map2_new(&self->cluster_map_a);
+    self->map_a_valid = 0;
+    cluster_map2_new(&self->cluster_map_b);
+    self->map_b_valid = 0;
+    aligned_pool_buf_new(&self->pool_buf);
+    self->field_8c4 = 0;
+    self->field_8c8 = 0;
+    self->field_8cc = 0xffffffff;
+    self->cur_slot = -1;
+    alloc_and_zero_struct_1051ec28((uint16_t *)self->entry_8d4);
+    cls_105b9400_new((cls_105b9400 *)self->obj_1408);
+    get_lens_fw_update_status((char *)self->entry_15e4, 1, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
+    get_lens_fw_update_status((char *)self->active_entry, 1, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
+    get_lens_fw_update_status((char *)self->cache_entries, 0x10, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
+    get_lens_fw_update_status((char *)self->index_entries, 0x10, 0xc, (vec_ctor_fn)alloc_and_zero_twelve_bytes_1051ef2e);
+    get_lens_fw_update_status((char *)self->spare_entry, 1, 0xb34, (vec_ctor_fn)alloc_and_zero_struct_1051ec28);
+    self->cursor_eb80 = 0;
+    self->cursor_eb82 = 0;
+    self->cursor_eb84 = 0;
+    self->cursor_eb86 = 0;
+    self->cursor_eb88 = 0;
+    self->cursor_eb8a = 0;
+    self->cursor_eb8c = 0;
+    self->cursor_eb8e = 0;
+    self->cursor_eb8f = 0;
+    self->cursor_eb90 = 0;
+    self->cursor_eb91 = 0;
+    self->cursor_eb92 = 0;
+    self->cursor_eb94 = 0;
+    self->cursor_eb96 = 0;
+    self->cursor_eb98 = 0;
+    self->cursor_eb9a = 0;
+    self->cursor_eb9c = 0;
+    self->cursor_eb9e = 0;
+    self->cursor_eb9f = 0;
+    self->cursor_eba0 = 1;
+    self->cursor_eba1 = 0;
+    self->cursor_eba2 = 0;
+    self->cursor_eba4 = 0;
+    self->cursor_eba6 = 0;
+    self->cursor_eba8 = 0;
+    get_lens_fw_update_status((char *)self->op_slots, 6, 0x2fc, (vec_ctor_fn)init_0x2fc_struct_with_two_objects);
+    self->active_op_ptr = 0;
+    self->op_flag_fd98 = 0;
+    self->init_flag_fd99 = 0;
+    wait_flg_obj((uint32_t *)&self->evt_flag,0);
     iVar1 = media_root_mgr_get_instance();
-    param_1[0x120] = *(uint32_t *)(iVar1 + 4);
+    self->media_slot_0 = *(uint32_t *)(iVar1 + 4);
     iVar1 = media_root_mgr_get_instance();
-    param_1[0x122] = *(uint32_t *)(iVar1 + 8);
+    self->media_slot_2 = (int *)(uintptr_t)*(uint32_t *)(iVar1 + 8);
     iVar1 = media_root_mgr_get_instance();
-    param_1[0x121] = *(uint32_t *)(iVar1 + 0xc);
-    forward_three_args_to_helper_10459edc(param_1 + 2,1,1);
+    self->media_slot_1 = *(uint32_t *)(iVar1 + 0xc);
+    forward_three_args_to_helper_10459edc((uint32_t *)&self->event_task + 1,1,1);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d playback_catalog_delete @ 0x104bf37c
@@ -2463,57 +2385,53 @@ uint32_t * playback_catalog_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105b93b8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-/* WARNING: Instruction at (ram,0x104bf390) overlaps instruction at (ram,0x104bf38e)
-    */
-
-void playback_catalog_delete(cls_105b93b8 *param_1, uint param_2)
-
+void playback_catalog_delete(PlaybackImageCatalog *self, uint param_2)
 {
   uint32_t *puVar1;
   uint32_t auStack_1c[2];
-  
+
   puVar1 = &auStack_1c[0];
-  if (param_1 != (cls_105b93b8 *)0x0) {
-    param_1->field_0x0 = 0x105b93b8/*ROM*/;
+  if (self != (PlaybackImageCatalog *)0x0) {
+    self->vtable = 0x105b93b8/*ROM*/;
     auStack_1c[0] = 0;
     auStack_1c[1] = 0;
-    lens_fw_update_teardown(0xebac + (uint32_t)param_1,0x6,0x2fc,(void *)delete_object_with_two_members,0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->op_slots,0x6,0x2fc,(void *)delete_object_with_two_members,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0xe04c + (uint32_t)param_1,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->spare_entry,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0xdf8c + (uint32_t)param_1,0x10,0xc,(void *)free_heap_if_flag_set_1051ef6c,0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->index_entries,0x10,0xc,(void *)free_heap_if_flag_set_1051ef6c,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0x2c4c + (uint32_t)param_1,0x10,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->cache_entries,0x10,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0x2118 + (uint32_t)param_1,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->active_entry,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0x15e4 + (uint32_t)param_1,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
-    cls_105b9400_delete((cls_105b9400 *)((char *)param_1 + 0x1408), 2);
-    free_heap_if_flagged_1051ec9e(((char *)param_1 + 0x8d4),2);
-    aligned_pool_buf_delete((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)((char *)param_1 + 0x8ac)), 2);
-    cluster_map2_delete((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)((char *)param_1 + 0x890)), 2);
-    cluster_map2_delete((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)((char *)param_1 + 0x874)), 2);
-    free_heap_if_flag_set_1045c56c(((char *)param_1 + 0x86c),2);
-    cls_105b9a6c_delete((cls_105b9a6c *)((char *)param_1 + 0x4f0), 2);
-    destroy_and_maybe_free_object(((char *)param_1 + 0x4dc),2);
-    cls_105d67cc_delete((cls_105d67cc *)((char *)param_1 + 0x4ac), 2);
-    fat_dirent_pos_delete((FatDirentPos *)(uintptr_t)(((char *)param_1 + 0x4a8)), 2);
-    fat_geom_req_delete((FatGeomReq *)(uintptr_t)(((char *)param_1 + 0x48c)), 2);
-    dcf_file_info_delete((DcfFileInfo *)((char *)param_1 + 0x350), 2);
-    fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)((char *)param_1 + 0x230)), 2);
-    exif_image_rec_delete((ExifImageRecord *)(uintptr_t)((cls_105b572c *)((char *)param_1 + 0x74)), 2);
-    fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x6c)), 2);
-    sd_file_info_delete((SdFileInfo *)(uintptr_t)((cls_105ab468 *)((char *)param_1 + 0x4c)), 2);
-    cls_105a2af8_delete(((char *)param_1 + 0x20),2);
-    cls_1059e288_delete((cls_1059e288 *)(void *)((char *)param_1 + 0x4),2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    lens_fw_update_teardown((uint32_t)(uintptr_t)self->entry_15e4,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
+    cls_105b9400_delete((cls_105b9400 *)self->obj_1408, 2);
+    free_heap_if_flagged_1051ec9e(self->entry_8d4,2);
+    aligned_pool_buf_delete(&self->pool_buf, 2);
+    cluster_map2_delete(&self->cluster_map_b, 2);
+    cluster_map2_delete(&self->cluster_map_a, 2);
+    free_heap_if_flag_set_1045c56c(self->obj_86c,2);
+    cls_105b9a6c_delete((cls_105b9a6c *)self->obj_4f0, 2);
+    destroy_and_maybe_free_object(self->obj_4dc,2);
+    cls_105d67cc_delete((cls_105d67cc *)self->obj_4ac, 2);
+    fat_dirent_pos_delete(&self->fat_dirent_pos, 2);
+    fat_geom_req_delete(&self->fat_geom_req, 2);
+    dcf_file_info_delete(&self->dcf_file_info, 2);
+    fat_dev_ctx_delete(&self->fat_dev_ctx, 2);
+    exif_image_rec_delete(&self->exif_rec, 2);
+    fat_drive_desc_delete(&self->drive_desc, 2);
+    sd_file_info_delete(&self->sd_file_info, 2);
+    cls_105a2af8_delete(&self->evt_flag,2);
+    cls_1059e288_delete(&self->event_task,2);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

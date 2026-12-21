@@ -18,7 +18,7 @@
 void set_object_flags_and_call_helper(int param_1)
 
 {
-  playback_catalog_set_cur_slot(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x74));
+  playback_catalog_set_cur_slot((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),*(uint32_t *)(param_1 + 0x74));
   *(uint32_t *)(param_1 + 0x214) = 1;
   *(uint32_t *)(param_1 + 0x210) = 0xc0005;
   return;

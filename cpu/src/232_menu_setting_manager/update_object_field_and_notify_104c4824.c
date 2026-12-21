@@ -24,8 +24,8 @@ void update_object_field_and_notify_104c4824(int param_1,int param_2)
   uint32_t uVar1;
   
   uVar2 = read_byte_at_offset_five_1051e50e(param_2);
-  playback_catalog_copy_active_to_slot(*(uint32_t *)(param_1 + 0x48),uVar2);
-  uVar1 = playback_catalog_get_cache_slot(*(uint32_t *)(param_1 + 0x48),uVar2);
+  playback_catalog_copy_active_to_slot((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),uVar2);
+  uVar1 = playback_catalog_get_cache_slot((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),uVar2);
   write_array_element_1051e4e2(param_2,uVar2,uVar1);
   return;
 }

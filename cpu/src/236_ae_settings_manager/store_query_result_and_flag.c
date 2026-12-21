@@ -21,7 +21,7 @@ void store_query_result_and_flag(int param_1)
 {
   int iVar1;
   
-  iVar1 = playback_catalog_bind_slot(*(uint32_t *)(param_1 + 0x48),*(uint16_t *)(param_1 + 0x6e),
+  iVar1 = playback_catalog_bind_slot((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),*(uint16_t *)(param_1 + 0x6e),
                        *(uint16_t *)(param_1 + 0x70));
   *(uint *)(param_1 + 0x214) = (uint)(iVar1 != 0);
   *(uint32_t *)(param_1 + 0x210) = 0xc0004;

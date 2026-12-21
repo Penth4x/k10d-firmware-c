@@ -20,7 +20,7 @@ void store_value_and_constant_in_struct(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = playback_catalog_check_media_status(*(uint32_t *)(param_1 + 0x48));
+  uVar1 = playback_catalog_check_media_status((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
   *(uint32_t *)(param_1 + 0x214) = uVar1;
   *(uint32_t *)(param_1 + 0x210) = 0xc0006;
   return;

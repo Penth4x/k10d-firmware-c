@@ -24,14 +24,14 @@ void check_flag_and_call_helper_104cb608(int param_1)
   int iVar2;
   
   if (*(ushort *)(param_1 + 0x9e) == 0) {
-    iVar2 = playback_catalog_sync_and_notify(*(int *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x98));
+    iVar2 = playback_catalog_sync_and_notify((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)),*(uint32_t *)(param_1 + 0x98));
     uVar1 = 1;
     if (iVar2 == 0) {
       uVar1 = 0;
     }
   }
   else {
-    iVar2 = playback_catalog_sync_and_query_info(*(int *)(param_1 + 0x48),(uint)*(ushort *)(param_1 + 0x9e),
+    iVar2 = playback_catalog_sync_and_query_info((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)),(uint)*(ushort *)(param_1 + 0x9e),
                          *(uint32_t *)(param_1 + 0x98));
     if (iVar2 == 0) {
       uVar1 = 0;

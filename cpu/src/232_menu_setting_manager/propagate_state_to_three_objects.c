@@ -27,7 +27,7 @@ uint32_t propagate_state_to_three_objects(int param_1,void *param_2,void *param_
   uint32_t uStack_c;
   
   puVar2 = (uint32_t *)
-           playback_catalog_select_entry(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
+           playback_catalog_select_entry((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),*(uint32_t *)(param_1 + 0x7c));
   uStack_c = 1;
   iVar1 = *(int *)(param_1 + 0x50);
   uVar4 = 2;

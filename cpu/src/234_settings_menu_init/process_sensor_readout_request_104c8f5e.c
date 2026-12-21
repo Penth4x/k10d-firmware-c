@@ -60,7 +60,7 @@ LAB_104c91d8:
   uVar8 = *(uint32_t *)(*(int *)(param_1 + 0xd8) + 8);
   *piVar10 = uVar1;
   piVar10[1] = uVar8;
-  extraout_r4 = playback_catalog_queue_op_param(iVar2,param_1 + 0x18,2,uVar3,*piVar10,piVar10[1]);
+  extraout_r4 = playback_catalog_queue_op_param((PlaybackImageCatalog *)(uintptr_t)(iVar2),param_1 + 0x18,2,uVar3,*piVar10,piVar10[1]);
   bVar6 = false;
   if (extraout_r4 != 0) {
     _cfg_22c.auStack_10[1] = 0;
@@ -68,7 +68,7 @@ LAB_104c91d8:
       eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&_cfg_22c.auStack_10[1],_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg((uint32_t *)(param_1 + 0x34),_cfg_22c.auStack_10[1]);
     } while ((_cfg_22c.auStack_10[1] & 0xe000000) == 0);
-    playback_catalog_finish_op(*(uint32_t *)(param_1 + 0x48));
+    playback_catalog_finish_op((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
     bVar6 = true;
     if (*(int *)(param_1 + 0x40) == 0) {
       bVar6 = false;
@@ -76,8 +76,8 @@ LAB_104c91d8:
   }
   if (!bVar6) {
     *(uint32_t *)(param_1 + 0x214) = 0;
-    iVar2 = playback_catalog_get_status_word(*(uint32_t *)(param_1 + 0x48));
-    if ((iVar2 == 0) && (iVar2 = playback_catalog_get_ready_flag((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)
+    iVar2 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
+    if ((iVar2 == 0) && (iVar2 = playback_catalog_get_ready_flag((PlaybackImageCatalog *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x48)))), iVar2 != 0)
        ) {
       *(uint32_t *)(param_1 + 0x214) = 3;
     }

@@ -53,12 +53,12 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
       iFlagSrc = 1;
     }
   }
-  iVar1 = playback_catalog_query_media_slot5(*(int *)(param_1 + 0x48),(uint32_t)(iFlagSrc != 0));
+  iVar1 = playback_catalog_query_media_slot5((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)),(uint32_t)(iFlagSrc != 0));
   frame_.iStack_10 = 0;
   frame_.cStack_9 = '\0';
   uVar2 = *(uint32_t *)(param_1 + 0x48);
   *puVar3 = 0;
-  iVar1 = playback_catalog_query_state_and_flag(uVar2,&frame_.iStack_10,&frame_.cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
+  iVar1 = playback_catalog_query_state_and_flag((PlaybackImageCatalog *)(uintptr_t)(uVar2),&frame_.iStack_10,&frame_.cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     uVar2 = 0;

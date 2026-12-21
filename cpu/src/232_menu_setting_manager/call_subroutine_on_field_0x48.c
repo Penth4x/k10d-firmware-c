@@ -17,6 +17,6 @@
 
 void call_subroutine_on_field_0x48(int param_1, uint32_t param_x1)
 {
-  playback_catalog_init(*(uint32_t *)(param_1 + 0x48), (uint32_t)param_x1);
+  playback_catalog_init((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)), (uint32_t)param_x1);
   return;
 }

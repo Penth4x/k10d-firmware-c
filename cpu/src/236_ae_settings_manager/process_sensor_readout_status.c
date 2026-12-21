@@ -49,7 +49,7 @@ int process_sensor_readout_status(int param_1)
     iVar2 = empty_stub_1052d61a((uint32_t)(*(uint32_t *)(param_1 + 0x1e0)));
     uVar6 = *(uint32_t *)(param_1 + 0x48);
     uVar3 = FUN_1052d626((int)(*(uint32_t *)(param_1 + 0x1e0)));
-    iVar4 = playback_catalog_read_entry_exif(uVar6,uVar3,*(uint32_t *)(iVar2 + 8));
+    iVar4 = playback_catalog_read_entry_exif((PlaybackImageCatalog *)(uintptr_t)(uVar6),uVar3,*(uint32_t *)(iVar2 + 8));
     iVar1 = 0;
     if (iVar4 != 0) {
       call_helper_with_offset_arg_1052d62e(*(uint32_t *)(param_1 + 0x1e0));
@@ -71,7 +71,7 @@ int process_sensor_readout_status(int param_1)
       uVar6 = *(uint32_t *)(iVar2 + 8);
       *puVar7 = uVar3;
       puVar7[1] = uVar6;
-      extraout_r4 = playback_catalog_queue_op_param(iVar4,param_1 + 0x18,3,uVar5,*puVar7,puVar7[1]);
+      extraout_r4 = playback_catalog_queue_op_param((PlaybackImageCatalog *)(uintptr_t)(iVar4),param_1 + 0x18,3,uVar5,*puVar7,puVar7[1]);
       iVar1 = 0;
       if (extraout_r4 != 0) {
         frame_.uStack_c = 0;
@@ -79,7 +79,7 @@ int process_sensor_readout_status(int param_1)
           eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
           eventflag_clr_flg((uint32_t *)(param_1 + 0x34),frame_.uStack_c);
         } while ((frame_.uStack_c & 0xe000000) == 0);
-        playback_catalog_finish_op(*(uint32_t *)(param_1 + 0x48));
+        playback_catalog_finish_op((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
         iVar1 = 1;
         if (*(int *)(param_1 + 0x40) == 0) {
           iVar1 = 0;
@@ -88,9 +88,9 @@ int process_sensor_readout_status(int param_1)
     }
     if (iVar1 == 0) {
       *(uint32_t *)(param_1 + 0x214) = 0;
-      iVar2 = playback_catalog_get_status_word(*(uint32_t *)(param_1 + 0x48));
+      iVar2 = playback_catalog_get_status_word((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
       if ((iVar2 == 0) &&
-         (iVar2 = playback_catalog_get_ready_flag((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {
+         (iVar2 = playback_catalog_get_ready_flag((PlaybackImageCatalog *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x48)))), iVar2 != 0)) {
         *(uint32_t *)(param_1 + 0x214) = 3;
       }
     }

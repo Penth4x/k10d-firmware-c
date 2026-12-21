@@ -16,7 +16,7 @@ uint32_t configure_mode_state_and_dispatch(int param_1,void *param_2,int param_3
   int iVar4;
   uint16_t *puVar5;
   
-  playback_catalog_clear_cached_entries(param_1);
+  playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(param_1));
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
   *(char *)(param_1 + 0xeba1) = (char)param_3;
   *(uint8_t *)(param_1 + 0xeba2) = 0;

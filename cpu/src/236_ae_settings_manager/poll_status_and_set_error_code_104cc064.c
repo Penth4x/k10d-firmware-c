@@ -30,7 +30,7 @@ void poll_status_and_set_error_code_104cc064(int param_1)
   
   bVar3 = false;
   if (*(char *)(param_1 + 0x9c) == '\0') {
-    iVar2 = playback_catalog_dispatch_state_null(*(uint32_t *)(param_1 + 0x48),(uint)*(byte *)(param_1 + 0xa0));
+    iVar2 = playback_catalog_dispatch_state_null((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),(uint)*(byte *)(param_1 + 0xa0));
 LAB_104cc162:
     if (iVar2 != 0) {
       if (bVar3) {
@@ -44,7 +44,7 @@ LAB_104cc162:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = playback_catalog_dispatch_state_param(*(uint *)(param_1 + 0x48),(void *)(param_1 + 0x18),(uint)*(byte *)(param_1 + 0xa0));
+    iVar2 = playback_catalog_dispatch_state_param((PlaybackImageCatalog *)(uintptr_t)(*(uint *)(param_1 + 0x48)),(void *)(param_1 + 0x18),(uint)*(byte *)(param_1 + 0xa0));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {
@@ -64,7 +64,7 @@ LAB_104cc162:
         iVar2 = 0;
       }
       else {
-        iVar2 = playback_catalog_update_array_flags(*(uint *)(param_1 + 0x48));
+        iVar2 = playback_catalog_update_array_flags((PlaybackImageCatalog *)(uintptr_t)(*(uint *)(param_1 + 0x48)));
       }
       goto LAB_104cc162;
     }

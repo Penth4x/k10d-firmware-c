@@ -30,7 +30,7 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   uint32_t *puVar4;
   uint uVar5;
   
-  playback_catalog_clear_cached_entries(param_1);
+  playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(param_1));
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
   uVar1 = cluster_map_find_first((ClusterMap *)(uintptr_t)(param_4));
   uVar5 = 0;
@@ -63,7 +63,7 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   if (param_2 == 0) {
     bVar3 = invoke_object_method_and_reset_flag(param_1,puVar4);
     if (bVar3) {
-      return playback_catalog_reset_and_check(param_1);
+      return playback_catalog_reset_and_check((PlaybackImageCatalog *)(uintptr_t)(param_1));
     }
     return 0;
   }
