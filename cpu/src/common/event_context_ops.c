@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_context_ops.h"
+#include "event_ctx_mgr_ops.h"
 
 /* @k10d ec_call_two_helpers_on_struct_10433030 @ 0x10433030
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -106,12 +107,12 @@ uint32_t ec_empty_stub_function_10433096(uint32_t param_x0, uint32_t param_x1)
  *   dispatches that code to a handler.
  * summary:
  *   The function constructs a temporary object on the stack (key_record_new) and
- *   initializes it via copy_struct_under_semaphore. It checks if status item 5 is asserted
+ *   initializes it via ecm_copy_struct_under_semaphore. It checks if status item 5 is asserted
  *   and calls set_two_flags_on_object_10435344 with the result. It then performs a complex
  *   series of checks on fields at offsets 0x30, 0x38, 0x41, and 0xa0 of param_1, calling
  *   helpers like read_field_at_offset_0x90, get_byte_at_offset_c, read_byte_at_offset_0x16,
  *   and call_helper_with_offset_5c_10435244 to determine a final state value (1, 2, or 3).
- *   This value is passed to store_value_at_offset_0x3c, and the function cleans up the
+ *   This value is passed to ecm_store_value_at_offset_0x3c, and the function cleans up the
  *   temporary object before returning.
  * @end */
 #include "frv_intrinsics.h"
@@ -132,7 +133,7 @@ void ec_evaluate_status_and_dispatch_result(void *param_1)
   cls_105a8a1c acStack_48 [16];
   
   key_record_new((KeyRecord *)(uintptr_t)(acStack_48));
-  copy_struct_under_semaphore((int)param_1,acStack_48);
+  ecm_copy_struct_under_semaphore((int)param_1,acStack_48);
   uVar7 = *(uint32_t *)((int)param_1 + 0x30);
   uVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(acStack_48), 5);
   set_two_flags_on_object_10435344(uVar7,uVar1,0);
@@ -190,7 +191,7 @@ LAB_10432ed6:
     uVar1 = 1;
   }
 LAB_10432f62:
-  store_value_at_offset_0x3c(param_1,uVar1);
+  ecm_store_value_at_offset_0x3c(param_1,uVar1);
 LAB_10432f66:
   ec_store_byte_at_offset_0x40(param_1,0);
   key_record_delete((KeyRecord *)(uintptr_t)(acStack_48), 2);

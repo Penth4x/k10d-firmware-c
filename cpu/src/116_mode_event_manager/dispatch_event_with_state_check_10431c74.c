@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "key_record.h"
 #include "mode_state_ops.h"
+#include "event_ctx_mgr_ops.h"
 
 uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
 
@@ -29,7 +30,7 @@ uint32_t dispatch_event_with_state_check_10431c74(int param_1,void *param_2)
   iVar2 = mso_select_value_by_two_indices(*(uint32_t *)(param_1 + 0x30),2);
   if (iVar1 == iVar2) {
     key_record_new((KeyRecord *)(uintptr_t)(acStack_48));
-    copy_struct_under_semaphore(param_1,acStack_48);
+    ecm_copy_struct_under_semaphore(param_1,acStack_48);
     iVar1 = process_settings_event(*(uint32_t *)(param_1 + 0x30), (int *)acStack_48);
     if (iVar1 == 0) {
       uVar3 = *(uint32_t *)(param_1 + 0x30);

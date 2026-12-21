@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_mailbox.h"
+#include "event_ctx_mgr_ops.h"
 
 void loop_receive_and_dispatch_message(void *param_1)
 
@@ -23,7 +24,7 @@ void loop_receive_and_dispatch_message(void *param_1)
   uint32_t *puStack_c;
   
   puStack_c = (uint32_t *)0x0;
-  process_mode_transition_sequence(param_1);
+  ecm_process_mode_transition_sequence(param_1);
   do {
     do {
       iVar1 = rtos_mailbox_recv_timed((RtosMailbox *)((int)param_1 + 100),(uint32_t *)(&puStack_c),(uint32_t)(uRam105a2b18));

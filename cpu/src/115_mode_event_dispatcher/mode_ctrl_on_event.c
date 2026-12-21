@@ -14,6 +14,7 @@
 
 #include "rtos_event_flag.h"
 #include "console_uart.h"
+#include "event_ctx_mgr_ops.h"
 /* WARNING: Instruction at (ram,0x10430548) overlaps instruction at (ram,0x10430546)
     */
 
@@ -24,7 +25,7 @@ uint32_t mode_ctrl_on_event(int param_1,int param_2,uint32_t *param_3)
   void *pvVar2;
   
   if (param_2 == 0xa0009) {
-    mode_ctrl_on_status_h_10432030(param_1);
+    ecm_mode_ctrl_on_status_h_10432030(param_1);
   }
   else if (param_2 < 0xa000a) {
     if (param_2 == 0x10001) {
@@ -36,7 +37,7 @@ uint32_t mode_ctrl_on_event(int param_1,int param_2,uint32_t *param_3)
       /* B-15 FIX (d329): the original 0x10002 and 0x10003 cases set DIFFERENT flag bits (asm
        * 0x104305bc: bra:d with delay-slot ldi #0x2,r5 -> set_flg bit 0x2; 0x104305c0: ldi #0x4,r5
        * -> bit 0x4). The decompiler merged both cases into one arm setting only 0x4, losing the 0x2
-       * case. The waiter (check_bit2_of_field_at_offset_0x7c) OR-waits on mask 0x6 and discriminates
+       * case. The waiter (ecm_check_bit2_of_field_at_offset_0x7c) OR-waits on mask 0x6 and discriminates
        * on which bit (returns (flgptn & 4)==0), so the two events steer different downstream paths. */
       rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 0x2);
     }
@@ -48,27 +49,27 @@ uint32_t mode_ctrl_on_event(int param_1,int param_2,uint32_t *param_3)
     }
   }
   else if (param_2 == 0xd0002) {
-    iVar1 = check_two_byte_flags_clear(param_1);
+    iVar1 = ecm_check_two_byte_flags_clear(param_1);
     if (iVar1 != 0) {
-      set_flag_and_call_two_helpers_10432c64(param_1);
+      ecm_set_flag_and_call_two_helpers_10432c64(param_1);
     }
   }
   else if (param_2 < 0xd0003) {
     if (param_2 == 0xa000b) {
-      mode_ctrl_on_status_b(param_1);
+      ecm_mode_ctrl_on_status_b(param_1);
       if (*(char *)(param_1 + 0xa4) != '\0') {
         process_mode_setting_updates(*(uint32_t *)(param_1 + 0x30),0);
       }
     }
     else if (param_2 == 0xd0001) {
-      mode_ctrl_on_status_h_104329b0(param_1,param_3);
+      ecm_mode_ctrl_on_status_h_104329b0(param_1,param_3);
     }
   }
   else if (param_2 == 0xd0004) {
-    ec_post_evt_0x10(param_1);
+    ecm_ec_post_evt_0x10(param_1);
   }
   else if ((param_2 == 0xe0001) && (param_3 == (uint32_t *)0x1)) {
-    mode_ctrl_on_status_h_104329b0(param_1,(void *)0x2);
+    ecm_mode_ctrl_on_status_h_104329b0(param_1,(void *)0x2);
   }
   return 1;
 }

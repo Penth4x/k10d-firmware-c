@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_context_ops.h"
+#include "event_ctx_mgr_ops.h"
 
 void mode_ctrl_process_event(int param_1,void *param_2)
 
@@ -18,7 +19,7 @@ void mode_ctrl_process_event(int param_1,void *param_2)
 
   iVar1 = mode_ctrl_lock((cls_1059f088 *)(param_1),0);
   if (iVar1 != 0) {
-    iVar1 = check_two_conditions_on_object((void *)param_1);
+    iVar1 = ecm_check_two_conditions_on_object((void *)param_1);
     if (iVar1 == 0) {
       pObj1 = (cls_1059f170 *)buf;
       pObj2 = (cls_1059f170 *)(buf + 0x14);
@@ -27,7 +28,7 @@ void mode_ctrl_process_event(int param_1,void *param_2)
       *(uint32_t *)(buf + 0x28) = 0;
       buf[0x2c] = '\0';
       *(uint32_t *)(buf + 0x30) = (uint32_t)0x0;
-      copy_five_values_between_objects(param_1,pObj1);
+      ecm_copy_five_values_between_objects(param_1,pObj1);
       iVar1 = dispatch_event_by_type_10434c16(*(uint32_t *)(param_1 + 0x30),pObj1,(uint)param_2);
       if (iVar1 == 0) {
         iVar2 = ec_read_first_word_10433098(&pObj1->field_0x0);
@@ -49,10 +50,10 @@ void mode_ctrl_process_event(int param_1,void *param_2)
       }
       if (iVar1 != 0) {
         if (buf[0x2c] == '\0') {
-          clone_object_with_sem_guard(param_1,buf);
+          ecm_clone_object_with_sem_guard(param_1,buf);
         }
         else {
-          mode_ctrl_on_status_h_104329b0(param_1,*(void **)(buf + 0x30));
+          ecm_mode_ctrl_on_status_h_104329b0(param_1,*(void **)(buf + 0x30));
         }
       }
       cls_1059f170_destructor(pObj2,2);

@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "event_context_ops.h"
 #include "mode_state_ops.h"
+#include "event_ctx_mgr_ops.h"
 
 /* WARNING: Instruction at (ram,0x10430fc0) overlaps instruction at (ram,0x10430fbe)
     */
@@ -32,7 +33,7 @@ int dispatch_mode_transition_10430fa2(int param_1,int param_2,int param_3,int pa
     return 0;
   }
   iVar2 = 0;
-  iVar1 = check_two_conditions_on_object((void *)param_1);
+  iVar1 = ecm_check_two_conditions_on_object((void *)param_1);
   if (iVar1 != 0) goto code_r0x1043110c;
   store_three_values_if_valid((uint32_t *)(param_1 + 0x44),param_2,param_3,0);
   cls_1059f170_new(&_cfg_3c.cStack_3c);
@@ -40,7 +41,7 @@ int dispatch_mode_transition_10430fa2(int param_1,int param_2,int param_3,int pa
   _cfg_3c.iStack_14 = 0;
   _cfg_3c.uStack_10 = 0;
   _cfg_3c.uStack_c = 0;
-  copy_five_values_between_objects(param_1,&_cfg_3c.cStack_3c);
+  ecm_copy_five_values_between_objects(param_1,&_cfg_3c.cStack_3c);
   _cfg_3c.iStack_14 = param_1 + 0x20;
   ec_store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,1);
   if (param_4 == 4) {
@@ -77,7 +78,7 @@ code_r0x104310d2:
     bVar4 = true;
   }
   if (!bVar4) {
-    iVar2 = clone_object_with_sem_guard(param_1,&_cfg_3c.cStack_3c);
+    iVar2 = ecm_clone_object_with_sem_guard(param_1,&_cfg_3c.cStack_3c);
   }
   if (iVar2 == 0) {
     release_sem_and_clear_obj((uint32_t *)(param_1 + 0x44));

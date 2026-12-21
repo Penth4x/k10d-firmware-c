@@ -19,6 +19,7 @@
 #include "top_lcd_ctrl.h"
 #include "key_record.h"
 #include "event_context_ops.h"
+#include "event_ctx_mgr_ops.h"
 
 /* WARNING: Instruction at (ram,0x10430960) overlaps instruction at (ram,0x1043095e)
     */
@@ -84,7 +85,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       }
       if (*(char *)((int)param_1 + 0x41) == '\0') {
         key_record_new((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)));
-        copy_struct_under_semaphore((int)param_1,frame_.auStack_130);
+        ecm_copy_struct_under_semaphore((int)param_1,frame_.auStack_130);
         if (((iVar4 == 4) && (iVar5 == 0)) && (*(int *)((int)param_1 + 0xa0) != 0)) {
           iVar4 = *(int *)((int)param_1 + 0x30);
           uVar6 = extract_status_bitfield((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)), 0x2e);
@@ -97,7 +98,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
           apply_settings_change(uVar7,uVar6 & 0xff,iVar11);
         }
         if (bVar9) {
-          set_flag_at_offset_0x7c_1043209a(param_1,1);
+          ecm_set_flag_at_offset_0x7c_1043209a(param_1,1);
         }
         key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_130)), 2);
       }
@@ -109,11 +110,11 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       uVar6 = get_field_at_offset_eight(uVar10,uVar7);
       if (((uVar6 & 1) != 0) && (iVar3 = dispatch_power_off_steps(param_1,uVar6), iVar3 != 0)) {
         key_record_new((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)));
-        copy_struct_under_semaphore((int)param_1,frame_.auStack_f0);
+        ecm_copy_struct_under_semaphore((int)param_1,frame_.auStack_f0);
         iVar3 = *(int *)((int)param_1 + 0x30);
         uVar6 = extract_status_bitfield((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)), 0x2e);
         apply_settings_and_dispatch(iVar3,uVar6 & 0xff,0);
-        set_flag_at_offset_0x7c_1043209a(param_1,1);
+        ecm_set_flag_at_offset_0x7c_1043209a(param_1,1);
         bVar9 = true;
         key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)), 2);
       }
@@ -136,10 +137,10 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         invoke_virtual_on_nine_objects(*(uint32_t *)((int)param_1 + 0x38),0x50001,
                      *(uint32_t *)((int)param_1 + 0xa0));
       }
-      iVar2 = FUN_10432dce((int)(param_1));
+      iVar2 = ecm_FUN_10432dce((int)(param_1));
       if (iVar2 != 0) {
-        poll_event_until_clear(param_1,0);
-        iVar2 = FUN_10432df0((int)(param_1));
+        ecm_poll_event_until_clear(param_1,0);
+        iVar2 = ecm_FUN_10432df0((int)(param_1));
         if (iVar2 == 3) {
           set_flag_and_call_helper_10435224(*(uint32_t *)((int)param_1 + 0x30),0);
           uVar7 = *(uint32_t *)((int)param_1 + 0x30);
@@ -159,16 +160,16 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       }
       *(uint8_t *)((int)param_1 + 0x41) = 0;
       if (((bVar9) && (*(char *)((int)param_1 + 0x2c) == '\0')) &&
-         (bVar9 = query_status_flag_0x400(param_1,1), bVar9)) {
-        set_flag_at_offset_0x7c_1043209a(param_1,1);
-        query_status_flag_0x400(param_1,1);
+         (bVar9 = ecm_query_status_flag_0x400(param_1,1), bVar9)) {
+        ecm_set_flag_at_offset_0x7c_1043209a(param_1,1);
+        ecm_query_status_flag_0x400(param_1,1);
         bVar12 = false;
       }
     }
     else if (param_3 == 2) {
       if ((*(char *)((int)param_1 + 0x2d) != '\0') && (*(char *)((int)param_1 + 0x9c) == '\0')) {
         *(uint8_t *)((int)param_1 + 0x9d) = 0;
-        set_flag_at_offset_0x7c_1043209a(param_1,0);
+        ecm_set_flag_at_offset_0x7c_1043209a(param_1,0);
         top_lcd_ctrl_set_backlight((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x34)),0,0);
         *(uint8_t *)((int)param_1 + 0x2d) = 0;
         *(uint8_t *)((int)param_1 + 0x2c) = 0;
@@ -178,7 +179,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       frame_.uStack_88 = 0;
       frame_.uStack_84 = 0;
       frame_.uStack_80 = 0;
-      copy_five_values_between_objects((int)param_1,frame_.auStack_b0);
+      ecm_copy_five_values_between_objects((int)param_1,frame_.auStack_b0);
       update_status_flags_from_params(*(int *)((int)param_1 + 0x30),frame_.auStack_b0,1);
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
@@ -194,7 +195,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       frame_.uStack_54 = 0;
       frame_.uStack_50 = 0;
       frame_.uStack_4c = 0;
-      copy_five_values_between_objects((int)param_1,frame_.auStack_7c);
+      ecm_copy_five_values_between_objects((int)param_1,frame_.auStack_7c);
       update_status_flags_from_params(*(int *)((int)param_1 + 0x30),frame_.auStack_7c,1);
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
@@ -206,7 +207,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
          (iVar2 = (((vtbl_entry*)(*piVar8))[5].fn)((int)((vtbl_entry*)(*piVar8))[5].adj + (int)piVar8),
          iVar2 != 0)) {
         key_record_new((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_48)));
-        copy_struct_under_semaphore((int)param_1,frame_.auStack_48);
+        ecm_copy_struct_under_semaphore((int)param_1,frame_.auStack_48);
         (((vtbl_entry*)(*piVar8))[6].fn)((int)((vtbl_entry*)(*piVar8))[6].adj + (int)piVar8,frame_.auStack_48);
         key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_48)), 2);
       }
@@ -222,7 +223,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
   else {
     bVar12 = false;
     if (param_2 == 0x2000001) {
-      iVar2 = execute_power_off_sequence_10432a9c(param_1,param_3);
+      iVar2 = ecm_execute_power_off_sequence_10432a9c(param_1,param_3);
       bVar12 = iVar2 != 0;
     }
     else if (param_2 == 0x2000002) {

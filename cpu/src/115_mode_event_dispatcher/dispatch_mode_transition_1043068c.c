@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "event_context_ops.h"
 #include "mode_state_ops.h"
+#include "event_ctx_mgr_ops.h"
 
 uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
 
@@ -27,7 +28,7 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
     uint8_t pad_0_[3];
     uint32_t uStack_c;
   } frame_;
-  ec_event_enqueue((int)(param_1)/* B-3: stock r4 = param_1 */, (uint32_t)param_2);
+  ecm_ec_event_enqueue((int)(param_1)/* B-3: stock r4 = param_1 */, (uint32_t)param_2);
   query_object_state_and_set_flag(*(uint32_t *)((int)param_1 + 0x30),param_2);
   iVar1 = mode_ctrl_lock((void *)param_1,0);
   if (iVar1 == 0) {
@@ -37,7 +38,7 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
   if (iVar1 != 0) {
     invoke_virtual_if_flag_clear((uint32_t)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2));
   }
-  iVar2 = check_two_conditions_on_object(param_1);
+  iVar2 = ecm_check_two_conditions_on_object(param_1);
   if (iVar2 != 0) goto LAB_10430930;
   uVar6 = *(uint32_t *)((int)param_1 + 0x30);
   uVar5 = (((vtbl_entry*)(*param_2))[7].fn)((int)((vtbl_entry*)(*param_2))[7].adj + (int)param_2,0x2e);
@@ -47,7 +48,7 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
   frame_.uStack_14 = 0;
   frame_.uStack_10 = 0;
   frame_.uStack_c = 0;
-  copy_five_values_between_objects((int)param_1,frame_.auStack_3c);
+  ecm_copy_five_values_between_objects((int)param_1,frame_.auStack_3c);
   iVar2 = ec_read_first_word_10433098(frame_.auStack_3c);
   uVar6 = ec_read_first_word_10433098(frame_.auStack_28);
   if ((iVar1 == 0) || (iVar2 == 3)) {
@@ -99,15 +100,15 @@ LAB_10430864:
         }
       }
       else {
-        mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x1);
+        ecm_mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x1);
       }
     }
     else {
-      clone_object_with_sem_guard((int)param_1,frame_.auStack_3c);
+      ecm_clone_object_with_sem_guard((int)param_1,frame_.auStack_3c);
     }
   }
   else {
-    mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x3);
+    ecm_mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x3);
   }
   cls_1059f170_destructor(frame_.auStack_28,2);
   cls_1059f170_destructor(frame_.auStack_3c,2);
