@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_status_reg.h"
 #include "sd_csd_reg.h"
 #include "sd_cid_reg.h"
 #include "sdhc_regs.h"
@@ -840,13 +841,13 @@ int32_t sdhc_init_acmd13_sd_status(void *param_1)
   iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));
   iVar4 = 0;
   if (iVar1 != 0) {
-    alloc_and_init_65_byte_buffer(auStack_49);
-    puVar2 = (uint32_t *)return_r4_passthrough_1044b752((uint)auStack_49);
+    sd_status_new(auStack_49);
+    puVar2 = (uint32_t *)sd_status_raw_data((uint)auStack_49);
     iVar1 = sd_acmd13_read_sd_status(param_1,puVar2);
-    if ((iVar1 != 0) && (sVar3 = get_value_if_flag_set_1044b784(auStack_49), sVar3 == 0)) {
+    if ((iVar1 != 0) && (sVar3 = sd_status_get_card_type(auStack_49), sVar3 == 0)) {
       iVar4 = 1;
     }
-    free_if_flag_set_1044b716(auStack_49,2);
+    sd_status_delete(auStack_49,2);
   }
   if (iVar4 == 0) {
     *(uint32_t *)((int)param_1 + 0x120) = 4;
