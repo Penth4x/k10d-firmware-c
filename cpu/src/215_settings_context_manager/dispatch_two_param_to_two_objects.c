@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 
 void dispatch_two_param_to_two_objects(uint32_t param_1,uint32_t param_2)
 

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 
 void call_four_unnamed_helpers(void)
 {

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 
 void call_two_helpers_with_params_104b464e(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 

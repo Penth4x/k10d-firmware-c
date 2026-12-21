@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 
 void allocate_and_dispatch_two_values(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 

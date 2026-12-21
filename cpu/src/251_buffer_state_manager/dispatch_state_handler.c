@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_fsm_base.h"
 
 bool dispatch_state_handler(int *param_1, int param_2, uint32_t param_x2)
 

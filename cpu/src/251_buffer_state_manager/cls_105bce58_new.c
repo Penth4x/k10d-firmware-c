@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_fsm_base.h"
 
 int cls_105bce58_new(cls_105bce58 *param_1)
 

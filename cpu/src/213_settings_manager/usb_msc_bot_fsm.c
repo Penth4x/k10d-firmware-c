@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_fsm_base.h"
 #include "usb_msc_bot_fsm.h"
 
 /* @k10d cls_105b7838_new @ 0x104af6ea

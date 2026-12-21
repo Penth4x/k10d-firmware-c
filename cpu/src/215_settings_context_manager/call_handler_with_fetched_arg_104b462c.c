@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 
 void call_handler_with_fetched_arg_104b462c(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 

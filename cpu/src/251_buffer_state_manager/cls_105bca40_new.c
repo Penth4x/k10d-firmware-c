@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_event_handler_base.h"
 
 cls_105b7d6c * cls_105bca40_new(cls_105bca40 *param_1)
 

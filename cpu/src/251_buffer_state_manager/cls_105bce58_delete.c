@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_fsm_base.h"
 
 void cls_105bce58_delete(cls_105bce58 *param_1,uint param_2)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 #include "rom_product_info.h"
 
 uint32_t build_and_register_event_record(cls_105b8204 *param_1)

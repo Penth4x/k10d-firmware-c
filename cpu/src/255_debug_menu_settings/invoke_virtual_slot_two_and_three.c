@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_fsm_base.h"
 
 uint32_t invoke_virtual_slot_two_and_three(cls_105c26f0 *param_1)
 

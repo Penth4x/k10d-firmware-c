@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_task_mgr.h"
 
 uint32_t set_two_object_params(uint32_t param_1,uint32_t param_2)
 

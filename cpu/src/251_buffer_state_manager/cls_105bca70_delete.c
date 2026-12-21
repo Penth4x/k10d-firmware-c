@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_event_handler_base.h"
 
 void cls_105bca70_delete(uint32_t *param_1,uint param_2)
 
