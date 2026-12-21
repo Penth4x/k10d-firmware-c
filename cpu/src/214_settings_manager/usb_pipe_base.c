@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b7ee0; returns param_1
  * @end */
-void usb_pipe_base_new(cls_105b7ee0 *param_1)
-
+void usb_pipe_base_new(UsbPipeBase *self)
 {
-  if ((param_1 != (cls_105b7ee0 *)0x0) ||
-     (param_1 = (cls_105b7ee0 *)heap_alloc((void *)4), param_1 != (cls_105b7ee0 *)0x0)) {
-    param_1->field_0x0 = 0x105b7ee0/*ROM*/;
+  if ((self != (UsbPipeBase *)0x0) ||
+     (self = (UsbPipeBase *)heap_alloc((void *)sizeof(UsbPipeBase)), self != (UsbPipeBase *)0x0)) {
+    self->vtable = 0x105b7ee0/*ROM*/;
   }
   return;
 }
@@ -35,11 +34,10 @@ void usb_pipe_base_new(cls_105b7ee0 *param_1)
  *   several unrelated classes, suggesting it is a shared base-class cleanup routine that
  *   resets the vtable before conditional deallocation.
  * @end */
-void usb_pipe_base_delete(cls_105b7ee0 *param_1, uint param_2)
-
+void usb_pipe_base_delete(UsbPipeBase *self, uint param_2)
 {
-  if ((param_1 != (cls_105b7ee0 *)0x0) && (param_1->field_0x0 = 0x105b7ee0/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbPipeBase *)0x0) && (self->vtable = 0x105b7ee0/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

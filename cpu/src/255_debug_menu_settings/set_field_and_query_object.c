@@ -22,7 +22,7 @@ int set_field_and_query_object(int param_1)
   int iVar1;
   
   *(uint32_t *)(param_1 + 0xc) = 2;
-  iVar1 = usb_ctrl_dispatcher_handle_setup(*(int **)(param_1 + 8));
+  iVar1 = usb_ctrl_dispatcher_handle_setup((UsbCtrlDispatcher *)(uintptr_t)(*(int **)(param_1 + 8)));
   if ((iVar1 == 4) || (iVar1 == 2)) {
     *(uint32_t *)(param_1 + 0xc) = 0;
   }

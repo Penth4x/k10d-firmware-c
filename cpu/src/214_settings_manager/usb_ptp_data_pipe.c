@@ -1,7 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_ep_pipe_base.h"
 #include "usb_xfer_buf.h"
 #include "usb_buf_util.h"
 #include "usb_ptp_data_pipe.h"
@@ -15,27 +14,25 @@
  * summary:
  *   VERIFIED: heap_alloc(0x1c) when NULL; stores vtable 0x105b7f50; returns param_1
  * @end */
-cls_105b7f08 * usb_ptp_data_pipe_new(cls_105b7f50 *param_1)
-
+UsbPtpDataPipe *usb_ptp_data_pipe_new(UsbPtpDataPipe *self)
 {
-  uint32_t uVar1;
   int iVar2;
-  
-  if ((param_1 != (cls_105b7f50 *)0x0) ||
-     (param_1 = (cls_105b7f50 *)heap_alloc((void *)0x1c), (cls_105b7f08 *)param_1 != (cls_105b7f08 *)0x0)) {
-    usb_ep_pipe_base_new((cls_105b7f08 *)param_1);
-    ((cls_105b7f08 *)param_1)->field_0x0 = 0x105b7f50/*ROM*/;
-    ((cls_105b7f08 *)param_1)->field1_0x4 = 0;
-    ((cls_105b7f08 *)param_1)->field2_0x8 = 0;
-    uVar1 = (uintptr_t)(usb_xfer_buf_new((UsbXferBuf *)(uintptr_t)((uint32_t *)0x0)));
-    ((cls_105b7f08 *)param_1)->field3_0xc = uVar1;
-    iVar2 = usb_buf_div_pow2(0x200,4,1);
+  uint32_t uVar1;
+
+  if ((self != (UsbPtpDataPipe *)0x0) ||
+     (self = (UsbPtpDataPipe *)heap_alloc((void *)sizeof(UsbPtpDataPipe)), self != (UsbPtpDataPipe *)0x0)) {
+    usb_ep_pipe_base_new(&self->base);
+    self->base.vtable = 0x105b7f50/*ROM*/;
+    self->cb = (void *)0x0;
+    self->ep = (void *)0x0;
+    self->xfer_buf = usb_xfer_buf_new((UsbXferBuf *)0x0);
+    iVar2 = usb_buf_div_pow2(0x200, 4, 1);
     uVar1 = heap_alloc_2(iVar2 << 2);
-    ((cls_105b7f08 *)param_1)->field4_0x10 = uVar1;
-    ((cls_105b7f08 *)param_1)->field5_0x14 = 0;
-    ((cls_105b7f08 *)param_1)->field6_0x18 = 0;
+    self->staging_buf = (void *)(uintptr_t)uVar1;
+    self->staging_len = 0;
+    self->xfer_state = 0;
   }
-  return (cls_105b7f08 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7f50_delete @ 0x104b2f04
@@ -47,15 +44,14 @@ cls_105b7f08 * usb_ptp_data_pipe_new(cls_105b7f50 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7f50 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_ptp_data_pipe_delete(cls_105b7f50 *param_1,uint param_2)
-
+void usb_ptp_data_pipe_delete(UsbPtpDataPipe *self, uint param_2)
 {
-  if (param_1 != (cls_105b7f50 *)0x0) {
-    param_1->field_0x0 = 0x105b7f50/*ROM*/;
-    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0xc)),(uint)(3));
-    usb_ep_pipe_base_delete((uint32_t *)param_1, 0);
+  if (self != (UsbPtpDataPipe *)0x0) {
+    self->base.vtable = 0x105b7f50/*ROM*/;
+    usb_xfer_buf_delete(self->xfer_buf, 3);
+    usb_ep_pipe_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -73,19 +69,18 @@ void usb_ptp_data_pipe_delete(cls_105b7f50 *param_1,uint param_2)
  *   object. The return value is 1 if the virtual call returns a non-zero value with bit 0
  *   set, or if the pointer is null; otherwise it is 0.
  * @end */
-uint32_t usb_ptp_data_pipe_reset(cls_105b7f50 *param_1)
-
+uint32_t usb_ptp_data_pipe_reset(UsbPtpDataPipe *self)
 {
   int *piVar1;
   uint uVar2;
   uint32_t uVar3;
-  
-  usb_xfer_buf_init_full((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0xc)), (uint32_t)(0), (uint32_t)(0), (uint8_t)(0));
-  param_1->field_0x18 = 0;
-  piVar1 = (int *)param_1->field_0x8;
+
+  usb_xfer_buf_init_full(self->xfer_buf, 0, 0, 0);
+  self->xfer_state = 0;
+  piVar1 = (int *)self->ep;
   uVar3 = 1;
   if (piVar1 != (int *)0x0) {
-    uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0);
+    uVar2 = (((vtbl_entry *)(*piVar1))[3].fn)((int)((vtbl_entry *)(*piVar1))[3].adj + (int)(uintptr_t)piVar1, 0);
     uVar3 = 1;
     if ((uVar2 & 1) == 0) {
       uVar3 = 0;
@@ -101,13 +96,12 @@ uint32_t usb_ptp_data_pipe_reset(cls_105b7f50 *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool usb_ptp_data_pipe_set_ep(int param_1,int param_2)
-
+bool usb_ptp_data_pipe_set_ep(UsbPtpDataPipe *self, void *ep)
 {
-  if (param_2 != 0) {
-    *(int *)(param_1 + 8) = param_2;
+  if (ep != (void *)0x0) {
+    self->ep = ep;
   }
-  return param_2 != 0;
+  return ep != (void *)0x0;
 }
 
 /* @k10d FUN_104b2fa6 @ 0x104b2fa6
@@ -117,37 +111,35 @@ bool usb_ptp_data_pipe_set_ep(int param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool usb_ptp_data_pipe_set_cb(int param_1,int param_2)
-
+bool usb_ptp_data_pipe_set_cb(UsbPtpDataPipe *self, void *cb)
 {
-  if (param_2 != 0) {
-    *(int *)(param_1 + 4) = param_2;
+  if (cb != (void *)0x0) {
+    self->cb = cb;
   }
-  return param_2 != 0;
+  return cb != (void *)0x0;
 }
 
 /* @k10d check_and_dispatch_state_change_104b2fb6 @ 0x104b2fb6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_ptp_data_pipe_on_rx_done(int param_1)
-
+uint32_t usb_ptp_data_pipe_on_rx_done(UsbPtpDataPipe *self)
 {
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  
-  piVar1 = *(int **)(param_1 + 8);
+
+  piVar1 = (int *)self->ep;
   uVar2 = 0;
-  if ((piVar1 != (int *)0x0) && (*(int *)(param_1 + 0x18) == 3)) {
-    iVar3 = (((vtbl_entry*)(*piVar1))[7].fn)((int)((vtbl_entry*)(*piVar1))[7].adj + (int)piVar1);
+  if ((piVar1 != (int *)0x0) && (self->xfer_state == 3)) {
+    iVar3 = (((vtbl_entry *)(*piVar1))[7].fn)((int)((vtbl_entry *)(*piVar1))[7].adj + (int)(uintptr_t)piVar1);
     if ((iVar3 == 2) || (iVar3 == 4)) {
-      *(uint32_t *)(param_1 + 0x18) = 0;
-      iVar4 = **(int **)(param_1 + 4);
-      (((vtbl_entry*)(iVar4))[11].fn)
-                ((int)*(int **)(param_1 + 4) + (int)((vtbl_entry*)(iVar4))[11].adj,iVar3 == 4,
-                 *(uint32_t *)(*(int *)(param_1 + 0xc) + 0xc));
+      self->xfer_state = 0;
+      iVar4 = *(int *)self->cb;
+      (((vtbl_entry *)iVar4)[11].fn)
+                ((int)(uintptr_t)self->cb + (int)((vtbl_entry *)iVar4)[11].adj, iVar3 == 4,
+                 self->xfer_buf->write_pos);
     }
     uVar2 = 1;
   }
@@ -158,24 +150,23 @@ uint32_t usb_ptp_data_pipe_on_rx_done(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_ptp_data_pipe_on_tx_done(int param_1)
-
+uint32_t usb_ptp_data_pipe_on_tx_done(UsbPtpDataPipe *self)
 {
   int *piVar1;
   uint32_t uVar2;
   int iVar3;
   int iVar4;
-  
-  piVar1 = *(int **)(param_1 + 8);
+
+  piVar1 = (int *)self->ep;
   uVar2 = 0;
-  if ((piVar1 != (int *)0x0) && (*(int *)(param_1 + 0x18) == 4)) {
-    iVar3 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
+  if ((piVar1 != (int *)0x0) && (self->xfer_state == 4)) {
+    iVar3 = (((vtbl_entry *)(*piVar1))[9].fn)((int)((vtbl_entry *)(*piVar1))[9].adj + (int)(uintptr_t)piVar1);
     if ((iVar3 == 2) || (iVar3 == 4)) {
-      *(uint32_t *)(param_1 + 0x18) = 0;
-      iVar4 = **(int **)(param_1 + 4);
-      (((vtbl_entry*)(iVar4))[10].fn)
-                ((int)*(int **)(param_1 + 4) + (int)((vtbl_entry*)(iVar4))[10].adj,iVar3 == 4,
-                 *(uint32_t *)(*(int *)(param_1 + 0xc) + 8));
+      self->xfer_state = 0;
+      iVar4 = *(int *)self->cb;
+      (((vtbl_entry *)iVar4)[10].fn)
+                ((int)(uintptr_t)self->cb + (int)((vtbl_entry *)iVar4)[10].adj, iVar3 == 4,
+                 self->xfer_buf->read_pos);
     }
     uVar2 = 1;
   }
@@ -186,15 +177,14 @@ uint32_t usb_ptp_data_pipe_on_tx_done(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-bool usb_ptp_data_pipe_prep_rx(int param_1,uint32_t param_2,uint32_t param_3)
-
+bool usb_ptp_data_pipe_prep_rx(UsbPtpDataPipe *self, uint32_t buf, uint32_t len)
 {
   bool bVar1;
-  
-  bVar1 = *(int *)(param_1 + 0x18) == 0;
+
+  bVar1 = self->xfer_state == 0;
   if (bVar1) {
-    usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 0xc))),param_2,param_3,0);
-    *(uint32_t *)(param_1 + 0x18) = 1;
+    usb_xfer_buf_init_empty(self->xfer_buf, buf, len, 0);
+    self->xfer_state = 1;
   }
   return bVar1;
 }
@@ -203,15 +193,14 @@ bool usb_ptp_data_pipe_prep_rx(int param_1,uint32_t param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-bool usb_ptp_data_pipe_prep_tx(int param_1,uint32_t param_2,uint32_t param_3)
-
+bool usb_ptp_data_pipe_prep_tx(UsbPtpDataPipe *self, uint32_t buf, uint32_t len)
 {
   bool bVar1;
-  
-  bVar1 = *(int *)(param_1 + 0x18) == 0;
+
+  bVar1 = self->xfer_state == 0;
   if (bVar1) {
-    usb_xfer_buf_init_full((UsbXferBuf *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 0xc))), (uint32_t)(param_2), (uint32_t)(param_3), (uint8_t)(0));
-    *(uint32_t *)(param_1 + 0x18) = 2;
+    usb_xfer_buf_init_full(self->xfer_buf, buf, len, 0);
+    self->xfer_state = 2;
   }
   return bVar1;
 }
@@ -229,26 +218,25 @@ bool usb_ptp_data_pipe_prep_tx(int param_1,uint32_t param_2,uint32_t param_3)
  *   param_1 + 4. Returns 1 if the initial condition was met, 0 otherwise. No specific
  *   camera subsystem is identifiable from the generic object manipulation.
  * @end */
-uint32_t usb_ptp_data_pipe_start_rx(int param_1)
-
+uint32_t usb_ptp_data_pipe_start_rx(UsbPtpDataPipe *self)
 {
   uint32_t uVar1;
   int iVar2;
   int iVar3;
-  
+
   uVar1 = 0;
-  if (*(int *)(param_1 + 0x18) == 1) {
-    *(uint32_t *)(param_1 + 0x18) = 3;
-    iVar2 = **(int **)(param_1 + 8);
-    iVar2 = (((vtbl_entry*)(iVar2))[6].fn)
-                      ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[6].adj,1,
-                       *(uint32_t *)(param_1 + 0xc));
+  if (self->xfer_state == 1) {
+    self->xfer_state = 3;
+    iVar2 = *(int *)self->ep;
+    iVar2 = (((vtbl_entry *)iVar2)[6].fn)
+                      ((int)(uintptr_t)self->ep + (int)((vtbl_entry *)iVar2)[6].adj, 1,
+                       (uint32_t)(uintptr_t)self->xfer_buf);
     if ((iVar2 == 2) || (iVar2 == 4)) {
-      *(uint32_t *)(param_1 + 0x18) = 0;
-      iVar3 = **(int **)(param_1 + 4);
-      (((vtbl_entry*)(iVar3))[11].fn)
-                ((int)*(int **)(param_1 + 4) + (int)((vtbl_entry*)(iVar3))[11].adj,iVar2 == 4,
-                 *(uint32_t *)(*(int *)(param_1 + 0xc) + 0xc));
+      self->xfer_state = 0;
+      iVar3 = *(int *)self->cb;
+      (((vtbl_entry *)iVar3)[11].fn)
+                ((int)(uintptr_t)self->cb + (int)((vtbl_entry *)iVar3)[11].adj, iVar2 == 4,
+                 self->xfer_buf->write_pos);
     }
     uVar1 = 1;
   }
@@ -267,26 +255,25 @@ uint32_t usb_ptp_data_pipe_start_rx(int param_1)
  *   to 0 and calls virtual slot 10 on the object at offset 4, passing a boolean flag
  *   indicating if the result was 4. Returns 1 if the transition occurred, 0 otherwise.
  * @end */
-uint32_t usb_ptp_data_pipe_start_tx(int param_1)
-
+uint32_t usb_ptp_data_pipe_start_tx(UsbPtpDataPipe *self)
 {
   uint32_t uVar1;
   int iVar2;
   int iVar3;
-  
+
   uVar1 = 0;
-  if (*(int *)(param_1 + 0x18) == 2) {
-    *(uint32_t *)(param_1 + 0x18) = 4;
-    iVar2 = **(int **)(param_1 + 8);
-    iVar2 = (((vtbl_entry*)(iVar2))[8].fn)
-                      ((int)*(int **)(param_1 + 8) + (int)((vtbl_entry*)(iVar2))[8].adj,1,
-                       *(uint32_t *)(param_1 + 0xc));
+  if (self->xfer_state == 2) {
+    self->xfer_state = 4;
+    iVar2 = *(int *)self->ep;
+    iVar2 = (((vtbl_entry *)iVar2)[8].fn)
+                      ((int)(uintptr_t)self->ep + (int)((vtbl_entry *)iVar2)[8].adj, 1,
+                       (uint32_t)(uintptr_t)self->xfer_buf);
     if ((iVar2 == 2) || (iVar2 == 4)) {
-      *(uint32_t *)(param_1 + 0x18) = 0;
-      iVar3 = **(int **)(param_1 + 4);
-      (((vtbl_entry*)(iVar3))[10].fn)
-                ((int)*(int **)(param_1 + 4) + (int)((vtbl_entry*)(iVar3))[10].adj,iVar2 == 4,
-                 *(uint32_t *)(*(int *)(param_1 + 0xc) + 8));
+      self->xfer_state = 0;
+      iVar3 = *(int *)self->cb;
+      (((vtbl_entry *)iVar3)[10].fn)
+                ((int)(uintptr_t)self->cb + (int)((vtbl_entry *)iVar3)[10].adj, iVar2 == 4,
+                 self->xfer_buf->read_pos);
     }
     uVar1 = 1;
   }
@@ -304,13 +291,12 @@ uint32_t usb_ptp_data_pipe_start_tx(int param_1)
  *   written to param_1+0x14. The function then returns 1. The specific role of
  *   copy_bytes_with_alignment is unknown, so the operation is described mechanically.
  * @end */
-uint32_t usb_ptp_data_pipe_stage_buf(int param_1,uint32_t *param_2,uint32_t param_3)
-
+uint32_t usb_ptp_data_pipe_stage_buf(UsbPtpDataPipe *self, uint32_t *src, uint32_t len)
 {
   uint32_t uVar1;
-  
-  uVar1 = usb_buf_copy_words32((char *)(*(uint32_t *)(param_1 + 0x10)),param_2,param_3,0x200);
-  *(uint32_t *)(param_1 + 0x14) = uVar1;
+
+  uVar1 = usb_buf_copy_words32(self->staging_buf, src, len, 0x200);
+  self->staging_len = uVar1;
   return 1;
 }
 
@@ -318,13 +304,12 @@ uint32_t usb_ptp_data_pipe_stage_buf(int param_1,uint32_t *param_2,uint32_t para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_ptp_data_pipe_notify_ctrl(int *param_1)
-
+void usb_ptp_data_pipe_notify_ctrl(UsbPtpDataPipe *self)
 {
   int iVar1;
-  
-  (((vtbl_entry*)(*param_1))[2].fn)((int)((vtbl_entry*)(*param_1))[2].adj + (int)param_1);
-  iVar1 = *(int *)param_1[1];
-  (((vtbl_entry*)(iVar1))[12].fn)(param_1[1] + (int)((vtbl_entry*)(iVar1))[12].adj,param_1[4],param_1[5]);
+
+  (((vtbl_entry *)(uintptr_t)self->base.vtable)[2].fn)((int)((vtbl_entry *)(uintptr_t)self->base.vtable)[2].adj + (int)(uintptr_t)self);
+  iVar1 = *(int *)self->cb;
+  (((vtbl_entry *)iVar1)[12].fn)((int)(uintptr_t)self->cb + (int)((vtbl_entry *)iVar1)[12].adj, self->staging_buf, self->staging_len);
   return;
 }

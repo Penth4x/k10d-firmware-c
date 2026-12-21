@@ -39,37 +39,37 @@ void dispatch_bitmask_operations(int param_1,uint param_2)
                       if ((param_2 & 0x100) == 0) {
                         if ((param_2 & 0x200) != 0) {
                           param_2 = param_2 & 0xfffffdff;
-                          usb_ptp_data_pipe_notify_ctrl((int *)(*(uint32_t *)(param_1 + 0x30)));
+                          usb_ptp_data_pipe_notify_ctrl((UsbPtpDataPipe *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x30))));
                         }
                         bVar1 = param_2 == 0;
                       }
                       else {
                         param_2 = param_2 & 0xfffffeff;
-                        usb_ptp_data_pipe_on_tx_done(*(uint32_t *)(param_1 + 0x30));
+                        usb_ptp_data_pipe_on_tx_done((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
                         bVar1 = param_2 == 0;
                       }
                     }
                     else {
                       param_2 = param_2 & 0xffffff7f;
-                      usb_ptp_data_pipe_on_rx_done(*(uint32_t *)(param_1 + 0x30));
+                      usb_ptp_data_pipe_on_rx_done((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
                       bVar1 = param_2 == 0;
                     }
                   }
                   else {
                     param_2 = param_2 & 0xffffffbf;
-                    usb_msc_data_pipe_notify_ctrl((int *)(*(uint32_t *)(param_1 + 0x2c)));
+                    usb_msc_data_pipe_notify_ctrl((UsbMscDataPipe *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x2c))));
                     bVar1 = param_2 == 0;
                   }
                 }
                 else {
                   param_2 = param_2 & 0xffffffdf;
-                  usb_msc_data_pipe_on_tx_done(*(uint32_t *)(param_1 + 0x2c));
+                  usb_msc_data_pipe_on_tx_done((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
                   bVar1 = param_2 == 0;
                 }
               }
               else {
                 param_2 = param_2 & 0xffffffef;
-                usb_msc_data_pipe_on_rx_done(*(uint32_t *)(param_1 + 0x2c));
+                usb_msc_data_pipe_on_rx_done((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
                 bVar1 = param_2 == 0;
               }
             }
@@ -85,13 +85,13 @@ void dispatch_bitmask_operations(int param_1,uint param_2)
         }
         else {
           param_2 = param_2 & 0xfffffffd;
-          usb_ep0_pipe_clear_stall(*(uint32_t *)(param_1 + 0x28));
+          usb_ep0_pipe_clear_stall((UsbEp0Pipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
           bVar1 = param_2 == 0;
         }
       }
       else {
         param_2 = param_2 & 0xfffffffe;
-        usb_ep0_pipe_stall(*(uint32_t *)(param_1 + 0x28));
+        usb_ep0_pipe_stall((UsbEp0Pipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
         bVar1 = param_2 == 0;
       }
     } while (!bVar1);

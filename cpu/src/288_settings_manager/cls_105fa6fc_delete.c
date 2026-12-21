@@ -21,7 +21,7 @@ void cls_105fa6fc_delete(cls_105fa6fc *param_1,uint param_2)
     reset_two_object_fields(param_1);
     usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((void *)param_1->field_0x10),3);
     heap_free_2((void *)param_1->field_0xc);
-    usb_pipe_base_delete(&param_1->base_105b7ee0,0);
+    usb_pipe_base_delete((UsbPipeBase *)(uintptr_t)(&param_1->base_105b7ee0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

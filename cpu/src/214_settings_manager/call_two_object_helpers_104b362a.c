@@ -18,7 +18,7 @@
 
 void call_two_object_helpers_104b362a(cls_105b7f68 *param_1, uint32_t param_2, uint32_t param_3)
 {
-  usb_ptp_data_pipe_prep_tx(param_1->field_0x30, (uint32_t)param_2, (uint32_t)param_3);
+  usb_ptp_data_pipe_prep_tx((UsbPtpDataPipe *)(uintptr_t)(param_1->field_0x30), (uint32_t)param_2, (uint32_t)param_3);
   set_flg_obj((void *)param_1->field_0x44, 0x10000);
   return;
 }

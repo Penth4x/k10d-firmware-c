@@ -19,40 +19,40 @@
  *   0x104ad2d4 with fields 2, 1, 8, and 0. Zeroes 48 bytes in the field 0 buffer and 8
  *   bytes in the field 4 buffer. Returns the struct pointer in r4.
  * @end */
-int * usb_ctrl_dispatcher_new(int *param_1)
+UsbCtrlDispatcher *usb_ctrl_dispatcher_new(UsbCtrlDispatcher *self)
 
 {
   int iVar1;
   int iVar2;
   
-  if ((param_1 != (int *)0x0) || (param_1 = (int *)heap_alloc((void *)0x18), param_1 != (int *)0x0)) {
+  if ((self != (UsbCtrlDispatcher *)0x0) || (self = (UsbCtrlDispatcher *)heap_alloc((void *)sizeof(UsbCtrlDispatcher)), self != (UsbCtrlDispatcher *)0x0)) {
     iVar2 = heap_alloc_2(0x40);
-    *param_1 = iVar2;
+    self->req_handlers = (void **)(uintptr_t)iVar2;
     iVar2 = usb_buf_div_pow2(8,4,1);
     iVar2 = heap_alloc_2(iVar2 << 2);
-    param_1[1] = iVar2;
+    self->setup_buf = (void *)(uintptr_t)iVar2;
     iVar2 = (uintptr_t)(usb_xfer_buf_new((UsbXferBuf *)(uintptr_t)((uint32_t *)0x0)));
-    param_1[2] = iVar2;
-    param_1[3] = 0;
+    self->xfer_buf = (UsbXferBuf *)(uintptr_t)iVar2;
+    self->ep0 = (void *)0x0;
     iVar2 = heap_alloc_2(8);
-    param_1[4] = iVar2;
-    param_1[5] = 0;
-    usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1[2])),param_1[1],8,0);
-    usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1[2])),(int)(1));
+    self->fallback_reqs = (void **)(uintptr_t)iVar2;
+    self->active_handler = (void *)0x0;
+    usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)((int)(uintptr_t)self->xfer_buf)),(uint32_t)(uintptr_t)self->setup_buf,8,0);
+    usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)((int)(uintptr_t)self->xfer_buf)),(int)(1));
     iVar1 = 3;
     iVar2 = 0;
     do {
-      *(uint32_t *)(iVar2 + *param_1) = 0;
-      *(uint32_t *)(iVar2 + 4 + *param_1) = 0;
-      *(uint32_t *)(iVar2 + 8 + *param_1) = 0;
-      *(uint32_t *)(*param_1 + iVar2 + 0xc) = 0;
+      *(uint32_t *)(iVar2 + (int)(uintptr_t)self->req_handlers) = 0;
+      *(uint32_t *)(iVar2 + 4 + (int)(uintptr_t)self->req_handlers) = 0;
+      *(uint32_t *)(iVar2 + 8 + (int)(uintptr_t)self->req_handlers) = 0;
+      *(uint32_t *)((int)(uintptr_t)self->req_handlers + iVar2 + 0xc) = 0;
       iVar1 = iVar1 + -1;
       iVar2 = iVar2 + 0x10;
     } while (-1 < iVar1);
-    *(uint32_t *)param_1[4] = 0;
-    *(uint32_t *)(param_1[4] + 4) = 0;
+    *(uint32_t *)(int)(uintptr_t)self->fallback_reqs = 0;
+    *(uint32_t *)((int)(uintptr_t)self->fallback_reqs + 4) = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d destroy_object_with_two_lists @ 0x104b25c2
@@ -70,39 +70,39 @@ int * usb_ctrl_dispatcher_new(int *param_1)
  *   is a standard C++ destructor pattern for an object containing two fixed-size arrays of
  *   polymorphic elements.
  * @end */
-void usb_ctrl_dispatcher_delete(int *param_1,uint param_2)
+void usb_ctrl_dispatcher_delete(UsbCtrlDispatcher *self, uint param_2)
 
 {
   int *piVar1;
   int iVar2;
   
-  if (param_1 != (int *)0x0) {
-    param_1[5] = 0;
+  if (self != (UsbCtrlDispatcher *)0x0) {
+    self->active_handler = (void *)0x0;
     iVar2 = 2;
     do {
       iVar2 = iVar2 + -1;
-      piVar1 = *(int **)(param_1[4] + iVar2 * 4);
+      piVar1 = *(int **)((int)(uintptr_t)self->fallback_reqs + iVar2 * 4);
       if (piVar1 != (int *)0x0) {
         (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
       }
-      *(uint32_t *)(param_1[4] + iVar2 * 4) = 0;
+      *(uint32_t *)((int)(uintptr_t)self->fallback_reqs + iVar2 * 4) = 0;
     } while (iVar2 != 0);
-    heap_free_2((cls_105c0074 *)param_1[4]);
-    param_1[3] = 0;
-    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1[2])),(uint)(3));
-    heap_free_2((cls_105c0074 *)param_1[1]);
+    heap_free_2((cls_105c0074 *)(int)(uintptr_t)self->fallback_reqs);
+    self->ep0 = (void *)0x0;
+    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)((int)(uintptr_t)self->xfer_buf)),(uint)(3));
+    heap_free_2((cls_105c0074 *)(int)(uintptr_t)self->setup_buf);
     iVar2 = 0x10;
     do {
       iVar2 = iVar2 + -1;
-      piVar1 = *(int **)(*param_1 + iVar2 * 4);
+      piVar1 = *(int **)((int)(uintptr_t)self->req_handlers + iVar2 * 4);
       if (piVar1 != (int *)0x0) {
         (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
       }
-      *(uint32_t *)(*param_1 + iVar2 * 4) = 0;
+      *(uint32_t *)((int)(uintptr_t)self->req_handlers + iVar2 * 4) = 0;
     } while (iVar2 != 0);
-    heap_free_2((cls_105c0074 *)*param_1);
+    heap_free_2((cls_105c0074 *)(int)(uintptr_t)self->req_handlers);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -119,32 +119,30 @@ void usb_ctrl_dispatcher_delete(int *param_1,uint param_2)
  *   calls clear_two_fields_and_reset with the value at param_1+8 and the constant 1.
  *   Returns 1.
  * @end */
-uint32_t usb_ctrl_dispatcher_reset(int param_1)
-
+uint32_t usb_ctrl_dispatcher_reset(UsbCtrlDispatcher *self)
 {
   int *piVar1;
-  
-  piVar1 = *(int **)(param_1 + 0x14);
+
+  piVar1 = (int *)self->active_handler;
   if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
-    *(uint32_t *)(param_1 + 0x14) = 0;
+    (((vtbl_entry *)(*piVar1))[2].fn)((int)((vtbl_entry *)(*piVar1))[2].adj + (int)(uintptr_t)piVar1);
+    self->active_handler = (void *)0x0;
   }
-  usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 8))),(int)(1));
+  usb_xfer_buf_reset(self->xfer_buf, 1);
   return 1;
 }
 
 /* @k10d FUN_104b26bc @ 0x104b26bc
  * unit: 214_settings_manager (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-uint32_t usb_ctrl_dispatcher_register_req(int *param_1,uint32_t param_2,uint param_3)
-
+uint32_t usb_ctrl_dispatcher_register_req(UsbCtrlDispatcher *self, void *handler, uint req_code)
 {
   uint uVar1;
-  
+
   uVar1 = 0;
   do {
-    if (param_3 == *(byte *)(uVar1 + 0x105b7ecc/*ROM*/)) {
-      *(uint32_t *)(*param_1 + uVar1 * 4) = param_2;
+    if (req_code == *(byte *)(uVar1 + 0x105b7ecc/*ROM*/)) {
+      self->req_handlers[uVar1] = handler;
       return 1;
     }
     uVar1 = uVar1 + 1;
@@ -167,19 +165,19 @@ uint32_t usb_ctrl_dispatcher_register_req(int *param_1,uint32_t param_2,uint par
  *   field at offset 8. The specific subsystem is not identifiable from the available
  *   information.
  * @end */
-uint32_t usb_ctrl_dispatcher_bind_ep0(int param_1,uint32_t param_2)
+uint32_t usb_ctrl_dispatcher_bind_ep0(UsbCtrlDispatcher *self, void *ep0)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  *(uint32_t *)(param_1 + 0xc) = param_2;
-  usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 8))),*(uint32_t *)(param_1 + 4),8,0);
-  usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 8))),1);
-  iVar2 = **(int **)(param_1 + 0xc);
+  self->ep0 = ep0;
+  usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)((uint32_t)(uintptr_t)self->xfer_buf)),(uint32_t)(uintptr_t)self->setup_buf,8,0);
+  usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)((uint32_t)(uintptr_t)self->xfer_buf)),1);
+  iVar2 = *(int *)self->ep0;
   uVar1 = (((vtbl_entry*)(iVar2))[6].fn)
-                    ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar2))[6].adj,1,
-                     *(uint32_t *)(param_1 + 8));
+                    ((int)(uintptr_t)self->ep0 + (int)((vtbl_entry*)(iVar2))[6].adj,1,
+                     (uint32_t)(uintptr_t)self->xfer_buf);
   return uVar1;
 }
 
@@ -187,7 +185,7 @@ uint32_t usb_ctrl_dispatcher_bind_ep0(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_ctrl_dispatcher_handle_setup(int *param_1)
+uint32_t usb_ctrl_dispatcher_handle_setup(UsbCtrlDispatcher *self)
 
 {
   short sVar1;
@@ -203,16 +201,16 @@ uint32_t usb_ctrl_dispatcher_handle_setup(int *param_1)
   uint32_t auStack_28[1];
   
   piVar10 = (int *)auStack_28;
-  pbVar8 = *(byte **)param_1[2];
-  bVar7 = usb_ctrl_dispatcher_is_dir_in(param_1,pbVar8);
+  pbVar8 = (byte *)(uintptr_t)self->xfer_buf->data;
+  bVar7 = usb_ctrl_dispatcher_is_dir_in(self,pbVar8);
   uVar2 = usb_buf_read_le(pbVar8 + 2,2);
   uVar3 = usb_buf_read_le(pbVar8 + 4,2);
   uVar4 = usb_buf_read_le(pbVar8 + 6,2);
-  piVar5 = (int *)usb_ctrl_dispatcher_lookup_req(param_1,pbVar8[1],bVar7);
-  param_1[5] = (int)piVar5;
+  piVar5 = (int *)usb_ctrl_dispatcher_lookup_req(self,pbVar8[1],bVar7);
+  self->active_handler = (void *)(int)piVar5;
   sVar1 = *(short *)(*piVar5 + 0x18);
   pcVar9 = *(code **)(*piVar5 + 0x1c);
-  *piVar10 = param_1[3];
+  *piVar10 = (int)(uintptr_t)self->ep0;
   uVar6 = (*pcVar9)((int)piVar5 + (int)sVar1,uVar2 & 0xffff,uVar3 & 0xffff,uVar4 & 0xffff,*piVar10);
   return uVar6;
 }
@@ -230,15 +228,14 @@ uint32_t usb_ctrl_dispatcher_handle_setup(int *param_1)
  *   function is returned directly. No specific camera subsystem behavior is evident from
  *   the pseudocode alone.
  * @end */
-uint32_t usb_ctrl_dispatcher_on_data_done(int param_1)
-
+uint32_t usb_ctrl_dispatcher_on_data_done(UsbCtrlDispatcher *self)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  iVar2 = **(int **)(param_1 + 0x14);
-  uVar1 = (((vtbl_entry*)(iVar2))[4].fn)
-                    ((int)*(int **)(param_1 + 0x14) + (int)((vtbl_entry*)(iVar2))[4].adj);
+
+  iVar2 = *(int *)self->active_handler;
+  uVar1 = (((vtbl_entry *)iVar2)[4].fn)
+                    ((int)(uintptr_t)self->active_handler + (int)((vtbl_entry *)iVar2)[4].adj);
   return uVar1;
 }
 
@@ -253,34 +250,33 @@ uint32_t usb_ctrl_dispatcher_on_data_done(int param_1)
  *   returns the found value, or the default if the slot is null. If no key matches, it
  *   returns the default value computed from param_1[4] and param_3. No callees are invoked.
  * @end */
-int usb_ctrl_dispatcher_lookup_req(int *param_1,uint param_2,int param_3)
-
+void *usb_ctrl_dispatcher_lookup_req(UsbCtrlDispatcher *self, uint req_code, int dir_in)
 {
-  int iVar1;
+  void *pvVar1;
   uint uVar2;
-  int iVar3;
-  
-  iVar3 = *(int *)(param_1[4] + param_3 * 4);
+  void *pvVar3;
+
+  pvVar3 = self->fallback_reqs[dir_in];
   uVar2 = 0;
   do {
-    if (param_2 == *(byte *)(uVar2 + 0x105b7ecc/*ROM*/)) {
-      iVar1 = *(int *)(*param_1 + uVar2 * 4);
-      if (iVar1 == 0) {
-        return iVar3;
+    if (req_code == *(byte *)(uVar2 + 0x105b7ecc/*ROM*/)) {
+      pvVar1 = self->req_handlers[uVar2];
+      if (pvVar1 == (void *)0x0) {
+        return pvVar3;
       }
-      return iVar1;
+      return pvVar1;
     }
     uVar2 = uVar2 + 1;
   } while (uVar2 < 0x10);
-  return iVar3;
+  return pvVar3;
 }
 
 /* @k10d test_high_bit_of_byte @ 0x104b2818
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-bool usb_ctrl_dispatcher_is_dir_in(void *param_1,byte *param_2)
-
+bool usb_ctrl_dispatcher_is_dir_in(UsbCtrlDispatcher *self, byte *setup)
 {
-  return (*param_2 & 0x80) != 0;
+  (void)self;
+  return (*setup & 0x80) != 0;
 }

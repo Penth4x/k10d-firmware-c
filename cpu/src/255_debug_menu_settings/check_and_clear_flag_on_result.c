@@ -21,7 +21,7 @@ int check_and_clear_flag_on_result(int param_1)
 {
   int iVar1;
   
-  iVar1 = usb_ctrl_dispatcher_on_data_done(*(int *)(param_1 + 8));
+  iVar1 = usb_ctrl_dispatcher_on_data_done((UsbCtrlDispatcher *)(uintptr_t)(*(int *)(param_1 + 8)));
   if ((iVar1 == 2) || (iVar1 == 4)) {
     *(uint32_t *)(param_1 + 0xc) = 0;
   }

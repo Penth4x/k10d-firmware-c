@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b7f08; returns param_1
  * @end */
-void usb_ep_pipe_base_new(cls_105b7f08 *param_1)
-
+void usb_ep_pipe_base_new(UsbEpPipeBase *self)
 {
-  if ((param_1 != (cls_105b7f08 *)0x0) ||
-     (param_1 = (cls_105b7f08 *)heap_alloc((void *)4), param_1 != (cls_105b7f08 *)0x0)) {
-    param_1->field_0x0 = 0x105b7f08/*ROM*/;
+  if ((self != (UsbEpPipeBase *)0x0) ||
+     (self = (UsbEpPipeBase *)heap_alloc((void *)sizeof(UsbEpPipeBase)), self != (UsbEpPipeBase *)0x0)) {
+    self->vtable = 0x105b7f08/*ROM*/;
   }
   return;
 }
@@ -34,11 +33,10 @@ void usb_ep_pipe_base_new(cls_105b7f08 *param_1)
  *   deleting destructors of cls_105b7f20, cls_105b7f38, and cls_105b7f50, indicating
  *   cls_105b7f08 is a base class. The object is 4 bytes (just the vtable pointer).
  * @end */
-void usb_ep_pipe_base_delete(uint32_t *param_1,uint param_2)
-
+void usb_ep_pipe_base_delete(UsbEpPipeBase *self, uint param_2)
 {
-  if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x105b7f08/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbEpPipeBase *)0x0) && (self->vtable = 0x105b7f08/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

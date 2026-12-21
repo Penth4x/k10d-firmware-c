@@ -21,22 +21,22 @@ void dispatch_subsystem_init_flags(int param_1,uint param_2)
 
 {
   if ((param_2 & 0x400) != 0) {
-    usb_msc_data_pipe_start_rx(*(uint32_t *)(param_1 + 0x2c));
+    usb_msc_data_pipe_start_rx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
   }
   if ((param_2 & 0x800) != 0) {
-    usb_msc_data_pipe_start_tx(*(uint32_t *)(param_1 + 0x2c));
+    usb_msc_data_pipe_start_tx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
   }
   if ((param_2 & 0x1000) != 0) {
-    usb_msc_data_pipe_stall_rx(*(uint32_t *)(param_1 + 0x2c));
+    usb_msc_data_pipe_stall_rx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
   }
   if ((param_2 & 0x2000) != 0) {
-    usb_msc_data_pipe_stall_tx(*(uint32_t *)(param_1 + 0x2c));
+    usb_msc_data_pipe_stall_tx((UsbMscDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
   }
   if ((param_2 & 0x8000) != 0) {
-    usb_ptp_data_pipe_start_rx(*(uint32_t *)(param_1 + 0x30));
+    usb_ptp_data_pipe_start_rx((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
   }
   if ((param_2 & 0x10000) != 0) {
-    usb_ptp_data_pipe_start_tx(*(uint32_t *)(param_1 + 0x30));
+    usb_ptp_data_pipe_start_tx((UsbPtpDataPipe *)(uintptr_t)(*(uint32_t *)(param_1 + 0x30)));
   }
   return;
 }
