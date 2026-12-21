@@ -5,6 +5,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_inquiry_cmd.h"
+#include "scsi_mode_sense_cmd.h"
+#include "scsi_prevent_allow_cmd.h"
+#include "scsi_read10_cmd.h"
+#include "scsi_read_capacity_cmd.h"
+#include "scsi_request_sense_cmd.h"
+#include "scsi_unsupported_fail_cmd.h"
+#include "scsi_unsupported_ok_cmd.h"
 
 void init_object_with_thirteen_members(int param_1,int param_2)
 
