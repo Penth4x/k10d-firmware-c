@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_desc_base.h"
 
 int cls_105d6d30_new(cls_105d6d30 *param_1,uint16_t *param_2,int param_3)
 

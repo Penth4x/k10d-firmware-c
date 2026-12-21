@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_desc_base.h"
 
 void cls_105d6d30_delete(cls_105d6d30 *param_1,uint param_2)
 
