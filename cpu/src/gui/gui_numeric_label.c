@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_numeric_label.h"
 
 /* @k10d gui_numeric_label_new @ 0x1048efd2
@@ -94,13 +96,13 @@ void gui_numeric_label_get_bounds(int out_rect, GuiNumericLabel *self)
   /* stk_frame (stack0xfffffff4, entry SP - 0xc) is a position in the same stock frame as frame_ (entry SP - 0x40), not a separate buffer */
   uint8_t *const stk_frame = (uint8_t *)&frame_ + 0x34;
 
-  alloc_and_zero_two_words_1045bc0e(frame_.pt_obj);
-  store_two_words_to_memory(frame_.pt_obj, self->base.x, self->base.y);
+  gui_point_new_default((GuiPoint *)(void *)frame_.pt_obj);
+  gui_point_set((GuiPoint *)(void *)frame_.pt_obj, self->base.x, self->base.y);
   frame_.copy_buf[0] = (uint8_t *)0xffffffe8;
   allocate_and_init_widget(frame_.rect_obj);
   copy_eight_bytes_1045bf68(frame_.rect_obj, frame_.pt_obj);
-  alloc_and_zero_two_words_1045c3bc(frame_.sz_obj);
-  write_two_words_to_memory(frame_.sz_obj, 0x78, 0x30);
+  gui_size_new_default((GuiSize *)(void *)frame_.sz_obj);
+  gui_size_set((GuiSize *)(void *)frame_.sz_obj, 0x78, 0x30);
   copy_four_words(frame_.rect_obj, frame_.sz_obj);
   frame_.copy_buf[0] = (stk_frame + 0x0) + (int)frame_.copy_buf[0];
   off = 0x10;
@@ -109,9 +111,9 @@ void gui_numeric_label_get_bounds(int out_rect, GuiNumericLabel *self)
     *(uint32_t *)((int)frame_.copy_buf + off) = *(uint32_t *)(frame_.copy_buf[0] + next_off);
     off = next_off;
   } while (next_off != 0);
-  free_heap_if_flagged_1045c402(frame_.sz_obj, 2);
+  gui_size_delete((GuiSize *)(void *)frame_.sz_obj, 2);
   destroy_text_widget(frame_.rect_obj, 2);
-  free_heap_block_if_flagged_1045bc54(frame_.pt_obj, 2);
+  gui_point_delete((GuiPoint *)(void *)frame_.pt_obj, 2);
   off = 0x10;
   do {
     next_off = off + -4;

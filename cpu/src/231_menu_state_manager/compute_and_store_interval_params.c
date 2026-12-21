@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "aligned_pool_buf.h"
 
 uint32_t compute_and_store_interval_params(int param_1,uint32_t *param_2,int param_3)
@@ -35,28 +36,28 @@ uint32_t compute_and_store_interval_params(int param_1,uint32_t *param_2,int par
   else {
     if (param_3 == 1) {
       uVar2 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(param_1));
-      iVar3 = return_first_word_1045c514(param_2);
-      iVar4 = read_struct_field_at_offset_4(param_2);
+      iVar3 = gui_size_get_width((const GuiSize *)(const void *)param_2);
+      iVar4 = gui_size_get_height((const GuiSize *)(const void *)param_2);
       iVar3 = iVar3 * iVar4 + uVar2;
-      uVar5 = return_first_word_1045c514(param_2);
+      uVar5 = gui_size_get_width((const GuiSize *)(const void *)param_2);
     }
     else {
       uVar2 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(param_1));
-      iVar3 = return_first_word_1045c514(param_2);
-      iVar4 = read_struct_field_at_offset_4(param_2);
+      iVar3 = gui_size_get_width((const GuiSize *)(const void *)param_2);
+      iVar4 = gui_size_get_height((const GuiSize *)(const void *)param_2);
       iVar3 = iVar3 * iVar4 + uVar2;
-      uVar5 = return_first_word_1045c514(param_2);
+      uVar5 = gui_size_get_width((const GuiSize *)(const void *)param_2);
       uVar5 = uVar5 >> 1;
     }
-    uVar6 = read_struct_field_at_offset_4(param_2);
+    uVar6 = gui_size_get_height((const GuiSize *)(const void *)param_2);
     *(int *)(param_1 + 0x1c) = param_3;
     *(uint *)(param_1 + 0x20) = uVar2;
     *(int *)(param_1 + 0x24) = iVar3;
     *(uint *)(param_1 + 0x28) = uVar5 * (uVar6 >> 1) + iVar3;
-    uVar2 = return_first_word_1045c514(param_2);
-    store_value_to_pointer_1045c510((uint32_t *)(param_1 + 0x2c),uVar2 & 0xffff);
-    uVar2 = read_struct_field_at_offset_4(param_2);
-    write_field_at_offset_four_1045c518((uint32_t *)(param_1 + 0x2c),uVar2 & 0xffff);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)param_2);
+    gui_size_set_width((GuiSize *)(void *)(param_1 + 0x2c), uVar2 & 0xffff);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)param_2);
+    gui_size_set_height((GuiSize *)(void *)(param_1 + 0x2c), uVar2 & 0xffff);
     uVar1 = 1;
   }
   return uVar1;

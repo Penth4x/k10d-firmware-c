@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 void copy_stack_buffer_via_helper(int param_1)
 
 {
@@ -21,14 +22,14 @@ void copy_stack_buffer_via_helper(int param_1)
   } frame_;
   /* stk_frame (stack0xffffffe0, entry SP - 0x20) is a position in the same stock frame as frame_ (entry SP - 0x1c), not a separate buffer */
   uint8_t *const stk_frame = (uint8_t *)&frame_ - 0x4;
-  alloc_two_word_pair_1045c3dc(&frame_.uStack_1c,0x1c8,0x9c);
+  gui_size_new((GuiSize *)(void *)&frame_.uStack_1c, 0x1c8, 0x9c);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
     *(uint32_t *)((int)frame_.auStack_18 + iVar2) = *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(&frame_.uStack_1c,2);
+  gui_size_delete((GuiSize *)(void *)&frame_.uStack_1c, 2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

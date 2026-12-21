@@ -20,6 +20,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -52,13 +53,13 @@ void initialize_subobject_with_flags(int parent_obj)
     menu_cfg.uStack_24 = _DAT_80015d28/*SDRAM*/;
     menu_cfg.uStack_20 = _DAT_80015d2c/*SDRAM*/;
     copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
-    word_val = return_first_word_1045c514(scratch_buf);
+    word_val = gui_size_get_width((const GuiSize *)(const void *)scratch_buf);
     menu_cfg.uStack_1c = (short)word_val;
-    word_val = read_struct_field_at_offset_4(scratch_buf);
+    word_val = gui_size_get_height((const GuiSize *)(const void *)scratch_buf);
     menu_cfg.uStack_1a = (uint16_t)word_val;
     register_menu_item_with_data_1038f248(sub_obj, 1, &menu_cfg.uStack_28);
     invoke_virtual_method_on_object_1038f2ae((int)sub_obj, 1);
-    free_heap_if_flagged_1045c402(scratch_buf, 2);
+    gui_size_delete((GuiSize *)(void *)scratch_buf, 2);
   }
   return;
 }

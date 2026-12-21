@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "rtos_task.h"
 #include "playback_image_catalog.h"
 
@@ -34,7 +35,7 @@ uint32_t * cls_105b9574_new(uint32_t *param_1)
     param_1[0x12] = 0;
     param_1[0x13] = 0;
     param_1[0x14] = 0;
-    alloc_two_word_pair_1045c3dc(param_1 + 0x15,0,0);
+    gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x15), 0, 0);
     param_1[0x17] = 0;
     param_1[0x18] = 0;
     param_1[0x19] = 0;
@@ -65,7 +66,7 @@ uint32_t * cls_105b9574_new(uint32_t *param_1)
     param_1[0x2e] = 0;
     param_1[0x2f] = 0;
     param_1[0x30] = 0;
-    alloc_two_word_pair_1045c3dc(param_1 + 0x31,0,0);
+    gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x31), 0, 0);
     param_1[0x33] = 0;
     param_1[0x34] = 0;
     param_1[0x35] = 0;
@@ -144,7 +145,7 @@ uint32_t * cls_105b9574_new(uint32_t *param_1)
     *(uint16_t *)((int)param_1 + 0x1de) = 0;
     param_1[0x78] = 0;
     param_1[0x79] = 0;
-    alloc_two_word_pair_1045c3dc(param_1 + 0x7a,0,0);
+    gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x7a), 0, 0);
     param_1[0x7c] = 0;
     *(uint8_t *)(param_1 + 0x7d) = 1;
     param_1[0x7e] = 0;

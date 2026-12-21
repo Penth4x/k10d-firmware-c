@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void update_three_ui_elements(void *param_1)
@@ -67,9 +68,9 @@ LAB_103b0c4e:
   }
   iVar6 = *(int *)(iVar4 + 0xc);
   sVar1 = *(short *)(iVar6 + 0x10);
-  uVar5 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,uVar2,0x108));
+  uVar5 = (uintptr_t)((void *)gui_point_new((GuiPoint *)(void *)auStack_10, uVar2, 0x108));
   (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,uVar5);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)
             (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,uStack_14);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
@@ -105,9 +106,9 @@ LAB_103b0d30:
   }
   iVar6 = *(int *)(iVar4 + 0xc);
   sVar1 = *(short *)(iVar6 + 0x10);
-  uVar5 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,uVar2,0x138));
+  uVar5 = (uintptr_t)((void *)gui_point_new((GuiPoint *)(void *)auStack_10, uVar2, 0x138));
   (((vtbl_entry*)(iVar6))[2].fn)(sVar1 + iVar4,uVar5);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)
             (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,uStack_18);
   (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
@@ -144,9 +145,9 @@ LAB_103b0d30:
 switchD_103b0dd8_default:
   iVar4 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar4 + 0x10);
-  uVar5 = (uintptr_t)(alloc_two_word_pair_1045bc2e(auStack_10,uVar2,0x168));
+  uVar5 = (uintptr_t)((void *)gui_point_new((GuiPoint *)(void *)auStack_10, uVar2, 0x168));
   (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar3,uVar5);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[29].fn)
             (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[29].adj + iVar3,uStack_1c);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar3 + 0xc) + 8) + iVar3,1);

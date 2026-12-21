@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void dispatch_mode_change_request_1038b35c(int obj_ptr, uint32_t mode_index)
@@ -60,6 +61,6 @@ void dispatch_mode_change_request_1038b35c(int obj_ptr, uint32_t mode_index)
       *(short *)(*(int *)(second_obj + 0xc) + 8) + second_obj, 1);
 
 finalize:
-  free_heap_block_if_flagged_1045bc54(work_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)work_buf, 2);
   return;
 }

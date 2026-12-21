@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void update_two_short_fields_and_flag(int obj)
 
@@ -37,13 +38,13 @@ void update_two_short_fields_and_flag(int obj)
   _cfg_20.uStack_1c = *(uint32_t *)(obj + 0xbc);
   _cfg_20.uStack_18 = *(uint32_t *)(obj + 0xc0);
   copy_two_words_from_param2((int)auStack_28, obj + 0x98);
-  uVar1 = return_first_word_1045c514(auStack_28);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)auStack_28);
   _cfg_20.uStack_14 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28, 2);
+  gui_size_delete((GuiSize *)(void *)auStack_28, 2);
   copy_two_words_from_param2((int)auStack_28, obj + 0x98);
-  uVar1 = read_struct_field_at_offset_4(auStack_28);
+  uVar1 = gui_size_get_height((const GuiSize *)(const void *)auStack_28);
   _cfg_20.uStack_12 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28, 2);
+  gui_size_delete((GuiSize *)(void *)auStack_28, 2);
   pcVar2 = (cls_10558fd4 *)(obj + 0x14);
   register_thirteen_menu_items(pcVar2, 0);
   register_menu_item_and_update_10382a9c(pcVar2, (uint)*(byte *)(obj + 0x2a8), &_cfg_20.uStack_20);

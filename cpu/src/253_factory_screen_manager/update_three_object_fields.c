@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void update_three_object_fields(cls_105c136c *param_1,int param_2)
 
@@ -35,8 +36,8 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   piVar2 = (int *)(param_1->field_0x1c);
   sVar1 = *(short *)(piVar2 + 4);
   puVar4 = frame_.auStack_1c + 1;
-  uVar3 = alloc_two_word_pair_1045bc2e(puVar4,8,8);
-  compute_and_store_vector_delta((int)(frame_.auStack_20), (int *)(param_2), (int *)(uVar3));
+  uVar3 = (void *)gui_point_new((GuiPoint *)(void *)puVar4, 8, 8);
+  gui_point_sub((GuiPoint *)(void *)frame_.auStack_20, (const GuiPoint *)(const void *)param_2, (const GuiPoint *)(const void *)uVar3);
   iVar8 = 8;
   do {
     iVar6 = iVar8 + -4;
@@ -45,13 +46,13 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
   } while (iVar6 != 0);
   piVar5 = frame_.aiStack_2c + 1;
   (*(code *)piVar2[5])((int)&param_1->field_0x10 + (int)sVar1,piVar5);
-  free_heap_block_if_flagged_1045bc54(piVar5,2);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_20,2);
-  free_heap_block_if_flagged_1045bc54(puVar4,2);
+  gui_point_delete((GuiPoint *)(void *)piVar5, 2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_20, 2);
+  gui_point_delete((GuiPoint *)(void *)puVar4, 2);
   iVar6 = param_1->field_0x3c;
   frame_.aiStack_2c[0] = (int)&param_1->field_0x30 + (int)*(short *)(iVar6 + 0x10);
-  uVar3 = alloc_two_word_pair_1045bc2e(piVar5,4,4);
-  compute_and_store_vector_delta((int)(frame_.auStack_20), (int *)(param_2), (int *)(uVar3));
+  uVar3 = (void *)gui_point_new((GuiPoint *)(void *)piVar5, 4, 4);
+  gui_point_sub((GuiPoint *)(void *)frame_.auStack_20, (const GuiPoint *)(const void *)param_2, (const GuiPoint *)(const void *)uVar3);
   iVar8 = 8;
   do {
     iVar7 = iVar8 + -4;
@@ -59,9 +60,9 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
     iVar8 = iVar7;
   } while (iVar7 != 0);
   (((vtbl_entry*)(iVar6))[2].fn)(frame_.aiStack_2c[0],puVar4);
-  free_heap_block_if_flagged_1045bc54(puVar4,2);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_20,2);
-  free_heap_block_if_flagged_1045bc54(piVar5,2);
+  gui_point_delete((GuiPoint *)(void *)puVar4, 2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_20, 2);
+  gui_point_delete((GuiPoint *)(void *)piVar5, 2);
   iVar6 = param_1->field_0x2c;
   sVar1 = *(short *)(iVar6 + 0x10);
   iVar8 = 8;
@@ -71,7 +72,7 @@ void update_three_object_fields(cls_105c136c *param_1,int param_2)
     iVar8 = iVar7;
   } while (iVar7 != 0);
   (((vtbl_entry*)(iVar6))[2].fn)((uint8_t *)&param_1->field_0x20 + sVar1,puVar4);
-  free_heap_block_if_flagged_1045bc54(puVar4,2);
+  gui_point_delete((GuiPoint *)(void *)puVar4, 2);
   param_1->field_0x9 = 1;
   return;
 }

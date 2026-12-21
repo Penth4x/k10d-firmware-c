@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "aligned_pool_buf.h"
 
 uint32_t evaluate_exposure_conditions(int param_1)
@@ -39,9 +40,9 @@ uint32_t evaluate_exposure_conditions(int param_1)
     uint32_t auStack_10[2];
   } frame_;
   piVar10 = (int *)frame_.auStack_30;
-  uVar3 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xe4) + 0x2c));
-  uVar4 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xe4) + 0x2c));
-  alloc_two_word_pair_1045c3dc(frame_.auStack_10,uVar3 & 0xffff,uVar4 & 0xffff);
+  uVar3 = gui_size_get_width((const GuiSize *)(const void *)(*(int *)(param_1 + 0xe4) + 0x2c));
+  uVar4 = gui_size_get_height((const GuiSize *)(const void *)(*(int *)(param_1 + 0xe4) + 0x2c));
+  gui_size_new((GuiSize *)(void *)frame_.auStack_10, uVar3 & 0xffff, uVar4 & 0xffff);
   iVar6 = *(int *)(param_1 + 0xbc);
   if (*(int *)(param_1 + 0xcc) == 5) {
     iVar7 = *(int *)(param_1 + 0x118);
@@ -77,10 +78,10 @@ uint32_t evaluate_exposure_conditions(int param_1)
     }
     else {
       *(uint16_t *)(param_1 + 0x1d8) = 0;
-      uVar1 = return_first_word_1045c514(frame_.auStack_10);
+      uVar1 = gui_size_get_width((const GuiSize *)(const void *)frame_.auStack_10);
       *(short *)(param_1 + 0x1da) = (short)uVar1;
       *(uint16_t *)(param_1 + 0x1dc) = 0;
-      uVar1 = read_struct_field_at_offset_4(frame_.auStack_10);
+      uVar1 = gui_size_get_height((const GuiSize *)(const void *)frame_.auStack_10);
       *(short *)(param_1 + 0x1de) = (short)uVar1;
       iVar7 = *(int *)(param_1 + 0x118);
       uVar2 = *(uint32_t *)(param_1 + 0x104);
@@ -92,7 +93,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
                            *(uint16_t *)((int)piVar10 + 2),*(uint32_t *)((int)piVar10 + 4),
                            *(uint32_t *)((int)piVar10 + 8));
       if (iVar6 == 0) goto LAB_104c9b5a;
-      write_two_words_to_memory(frame_.auStack_10,*(uint16_t *)(param_1 + 0xec),*(uint16_t *)(param_1 + 0xee));
+      gui_size_set((GuiSize *)(void *)frame_.auStack_10, *(uint16_t *)(param_1 + 0xec), *(uint16_t *)(param_1 + 0xee));
       puVar5 = *(uint8_t **)(param_1 + 0x118);
       iVar6 = *(int *)(param_1 + 0x110);
       *piVar10 = 1;
@@ -118,7 +119,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
                              *(uint16_t *)((int)piVar10 + 2),*(uint32_t *)((int)piVar10 + 4),
                              *(uint32_t *)((int)piVar10 + 8));
         if (iVar6 != 0) {
-          write_two_words_to_memory(frame_.auStack_10,*(uint16_t *)(param_1 + 0xe8),*(uint16_t *)(param_1 + 0xea));
+          gui_size_set((GuiSize *)(void *)frame_.auStack_10, *(uint16_t *)(param_1 + 0xe8), *(uint16_t *)(param_1 + 0xea));
           iVar6 = compute_buffer_size_and_init(*(void **)(param_1 + 0x10c),frame_.auStack_10,1);
           if (iVar6 == 0) {
             if (*(int *)(*(int *)(param_1 + 0x10c) + 0x10) == 2) {
@@ -155,7 +156,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
                                  *(uint16_t *)((int)piVar10 + 2),*(uint32_t *)((int)piVar10 + 4)
                                  ,*(uint32_t *)((int)piVar10 + 8));
             if (iVar6 != 0) {
-              free_heap_if_flagged_1045c402(frame_.auStack_10,2);
+              gui_size_delete((GuiSize *)(void *)frame_.auStack_10, 2);
               return 1;
             }
           }
@@ -168,6 +169,6 @@ LAB_104c9b5a:
 LAB_104c992e:
   *(uint32_t *)(param_1 + 0x214) = uVar1;
 code_r0x104c9b64:
-  free_heap_if_flagged_1045c402(frame_.auStack_10,2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_10, 2);
   return 0;
 }

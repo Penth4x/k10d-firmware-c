@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 int compare_and_update_state_blocks(int param_1,uint32_t *param_2,int param_3,int param_4)
 
@@ -67,11 +68,11 @@ int compare_and_update_state_blocks(int param_1,uint32_t *param_2,int param_3,in
     _cfg_40.uStack_34 = *(uint32_t *)(param_3 + 0x28);
     _cfg_40.uStack_40 = *(uint32_t *)(param_3 + 0x1c);
     puVar1 = (uint32_t *)(param_3 + 0x2c);
-    uVar3 = return_first_word_1045c514(puVar1);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)puVar1);
     _cfg_40.uStack_2c = (short)uVar3;
-    uVar3 = return_first_word_1045c514(puVar1);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)puVar1);
     _cfg_40.uStack_30 = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(puVar1);
+    uVar3 = gui_size_get_height((const GuiSize *)(const void *)puVar1);
     _cfg_40.uStack_2a = 0;
     _cfg_40.uStack_28 = 0;
     _cfg_40.uStack_14 = 0;
@@ -85,11 +86,11 @@ int compare_and_update_state_blocks(int param_1,uint32_t *param_2,int param_3,in
     _cfg_40.uStack_24 = *(uint32_t *)(param_4 + 0x1c);
     puVar1 = (uint32_t *)(param_4 + 0x2c);
     _cfg_40.uStack_2e = (short)uVar3;
-    uVar3 = return_first_word_1045c514(puVar1);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)puVar1);
     _cfg_40.uStack_10 = (short)uVar3;
-    uVar3 = return_first_word_1045c514(puVar1);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)puVar1);
     _cfg_40.uStack_14 = (short)uVar3;
-    uVar3 = read_struct_field_at_offset_4(puVar1);
+    uVar3 = gui_size_get_height((const GuiSize *)(const void *)puVar1);
     _cfg_40.uStack_e = 0;
     _cfg_40.uStack_c = 0;
     _cfg_40.uStack_12 = (short)uVar3;

@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_rect.h"
 #include "ui_screen_base.h"
 
@@ -55,12 +57,12 @@ void compute_exposure_timing_params(int param_1)
     }
     iVar2 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar2 + 0x10);
-    uVar5 = alloc_two_word_pair_1045bc2e(frame_.auStack_18,0x248,uVar6);
+    uVar5 = (void *)gui_point_new((GuiPoint *)(void *)frame_.auStack_18, 0x248, uVar6);
     (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + iVar4,uVar5);
-    free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
-    uVar5 = alloc_two_word_pair_1045c3dc(frame_.auStack_10,0x18,uVar3);
+    gui_point_delete((GuiPoint *)(void *)frame_.auStack_18, 2);
+    uVar5 = (void *)gui_size_new((GuiSize *)(void *)frame_.auStack_10, 0x18, uVar3);
     gui_rect_set_size((GuiRect *)(void *)((iVar4)),(uint32_t *)(uVar5));
-    free_heap_if_flagged_1045c402(frame_.auStack_10,2);
+    gui_size_delete((GuiSize *)(void *)frame_.auStack_10, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
   }
   return;

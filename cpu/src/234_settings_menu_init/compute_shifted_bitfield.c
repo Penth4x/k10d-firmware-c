@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 int compute_shifted_bitfield(uint32_t param_1,uint32_t *param_2,uint32_t param_3)
 
@@ -22,9 +23,9 @@ int compute_shifted_bitfield(uint32_t param_1,uint32_t *param_2,uint32_t param_3
   uint64_t d1, d2, d3, d4, d5;
   uint64_t uVar2;
   
-  uVar1 = return_first_word_1045c514(param_2);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)param_2);
   d1 = compute_lens_fw_crc32(uVar1);
-  uVar1 = read_struct_field_at_offset_4(param_2);
+  uVar1 = gui_size_get_height((const GuiSize *)(const void *)param_2);
   d2 = compute_lens_fw_crc32(uVar1);
   uVar2 = abs_uint32(param_3);
   d3 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3fa00000,0);

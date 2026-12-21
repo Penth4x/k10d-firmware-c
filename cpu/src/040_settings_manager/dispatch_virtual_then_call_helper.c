@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void dispatch_virtual_then_call_helper(uint32_t param_1,uint32_t param_2,int param_3)
 
@@ -24,8 +25,8 @@ void dispatch_virtual_then_call_helper(uint32_t param_1,uint32_t param_2,int par
   
   (((vtbl_entry*)(*(int *)(param_3 + 0xc)))[3].fn)
             (auStack_18,((vtbl_entry*)(*(int *)(param_3 + 0xc)))[3].adj + param_3,param_3);
-  uVar1 = read_first_word_1045bd4c(auStack_18);
+  uVar1 = gui_point_get_x((const GuiPoint *)(const void *)auStack_18);
   compute_delta_and_call_virtuals(param_1,param_2,uVar1);
-  free_heap_block_if_flagged_1045bc54(auStack_18,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_18, 2);
   return;
 }

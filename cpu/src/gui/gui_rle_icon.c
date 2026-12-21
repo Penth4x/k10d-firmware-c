@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_rle_icon.h"
 
 /* @k10d gui_rle_icon_new @ 0x1048e340
@@ -112,19 +114,18 @@ void gui_rle_icon_get_bounds(int out_rect, GuiRleIcon *self)
   short *entry;
   int idx;
 
-  alloc_and_zero_two_words_1045bc0e(pt);
-  store_two_words_to_memory(pt, (uint32_t)self->base.x, (uint32_t)self->base.y);
+  gui_point_new_default((GuiPoint *)(void *)pt);
+  gui_point_set((GuiPoint *)(void *)pt, (uint32_t)self->base.x, (uint32_t)self->base.y);
   allocate_and_init_widget(rect);
   copy_eight_bytes_1045bf68(rect, pt);
   entry = gui_rle_icon_lookup_entry(self);
-  alloc_and_zero_two_words_1045c3bc(sz);
-  write_two_words_to_memory(sz, (uint32_t)*(uint16_t *)((int)entry + 0x14),
-                            (uint32_t)*(uint16_t *)((int)entry + 0x16));
+  gui_size_new_default((GuiSize *)(void *)sz);
+  gui_size_set((GuiSize *)(void *)sz, (uint32_t)*(uint16_t *)((int)entry + 0x14), (uint32_t)*(uint16_t *)((int)entry + 0x16));
   copy_four_words(rect, sz);
   for (idx = 3; idx >= 0; idx--) snap[idx] = rect[idx];
-  free_heap_if_flagged_1045c402(sz, 2);
+  gui_size_delete((GuiSize *)(void *)sz, 2);
   destroy_text_widget(rect, 2);
-  free_heap_block_if_flagged_1045bc54(pt, 2);
+  gui_point_delete((GuiPoint *)(void *)pt, 2);
   for (idx = 3; idx >= 0; idx--) ((uint32_t *)out_rect)[idx] = snap[idx];
   return;
 }

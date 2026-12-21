@@ -13,13 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 void adjust_field_by_delta(void *param_1,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = get_second_word_of_struct(param_1);
-  write_field_at_offset_four_1045c518((uint32_t *)((int)param_1 + 8),param_2 - iVar1);
+  iVar1 = gui_point_get_y((const GuiPoint *)(const void *)param_1);
+  gui_size_set_height((GuiSize *)(void *)((int)param_1 + 8), param_2 - iVar1);
   return;
 }

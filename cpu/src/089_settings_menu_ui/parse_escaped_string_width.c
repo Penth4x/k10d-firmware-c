@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 void parse_escaped_string_width(int param_1,void *param_2,byte *param_3)
 
 {
@@ -81,14 +82,14 @@ LAB_103fe762:
   if (uVar6 < uVar5) {
     uVar6 = uVar5;
   }
-  alloc_two_word_pair_1045c3dc((uint32_t *)(apuStack_20 + 1), uVar6, uStack_28);
+  gui_size_new((GuiSize *)(void *)(apuStack_20 + 1), uVar6, uStack_28);
   iVar3 = 8;
   do {
     iVar7 = iVar3 + -4;
     *(uint32_t *)((int)apuStack_20 + iVar3 + 8) = *(uint32_t *)((int)apuStack_20 + iVar3);
     iVar3 = iVar7;
   } while (iVar7 != 0);
-  free_heap_if_flagged_1045c402(apuStack_20 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(apuStack_20 + 1), 2);
   iVar3 = 8;
   do {
     iVar7 = iVar3 + -4;

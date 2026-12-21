@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
@@ -33,10 +34,10 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
   /* B-14: original passes (mode_obj - 16) as the buffer pointer, not a stack local. */
   copy_two_words_from_param2((int)((uint8_t *)mode_obj - 16), 0x80015af0);
 
-  first_word_sram = return_first_word_1045c514((uint32_t *)0x80018058);
-  field4_sram     = read_struct_field_at_offset_4((void *)0x80018058);
-  first_word_buf  = return_first_word_1045c514((uint32_t *)((uint8_t *)mode_obj - 16));
-  field4_buf      = read_struct_field_at_offset_4((char *)((uint8_t *)mode_obj - 16));
+  first_word_sram = gui_size_get_width((const GuiSize *)(const void *)(0x80018058));
+  field4_sram     = gui_size_get_height((const GuiSize *)(const void *)(0x80018058));
+  first_word_buf  = gui_size_get_width((const GuiSize *)(const void *)((uint8_t *)mode_obj - 16));
+  field4_buf      = gui_size_get_height((const GuiSize *)(const void *)((uint8_t *)mode_obj - 16));
 
   /* Halfword stores to the arg-passing scratch; callee reads them back via lduh. */
   *(short *)(scratch + 2) = (short)field4_buf;
@@ -52,5 +53,5 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
 
   field4_buf = map_mode_state_pair(mode_obj);
   playback_viewport_set_rotation((PlaybackViewport *)(uintptr_t)((void *)&mode_obj->field_0x40), field4_buf);
-  free_heap_if_flagged_1045c402((char *)((uint8_t *)mode_obj - 16), 2);
+  gui_size_delete((GuiSize *)(void *)((uint8_t *)mode_obj - 16), 2);
 }

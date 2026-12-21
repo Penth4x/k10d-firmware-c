@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "aligned_pool_buf.h"
 
 cls_105b9458 * cls_105b9458_new(cls_105b9458 *self)
@@ -24,7 +25,7 @@ cls_105b9458 * cls_105b9458_new(cls_105b9458 *self)
     self->field_0x20 = 0;
     self->field_0x24 = 0;
     self->field_0x28 = 0;
-    alloc_two_word_pair_1045c3dc(&self->field_0x2c, 0, 0);
+    gui_size_new((GuiSize *)(void *)&self->field_0x2c, 0, 0);
     cls_105b9400_new((cls_105b9400 *)&self->field_0x34);
     self->field_0x210 = 0;
   }

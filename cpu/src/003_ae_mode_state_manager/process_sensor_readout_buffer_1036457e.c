@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x10364672) overlaps instruction at (ram,0x10364670)
@@ -161,7 +162,7 @@ code_r0x1036486a:
         dispatch_event_to_handler_103653a0((int)param_1,uVar15,(uint)*(ushort *)((int)param_1 + 0x218),
                      (uint)*(ushort *)((int)param_1 + 0x21a));
         ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)*(void **)((int)param_1 + 0x70));
-        free_heap_if_flagged_1045c402(auStack_18,2);
+        gui_size_delete((GuiSize *)(void *)auStack_18, 2);
         uVar15 = uVar15 + 1 & 0xff;
         bVar9 = read_byte_at_offset_four_1051e508((int)pvVar12);
       } while (uVar15 < bVar9);

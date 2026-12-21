@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
@@ -49,13 +51,13 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
             (delta_a,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj + iVar3);
   vtbl_offset_ptr = (vtbl_entry *)(*(int *)(obj_b + 0xc) + vtbl_slot_offset);
   (vtbl_offset_ptr->fn)(delta_b,vtbl_offset_ptr->adj + obj_b);
-  iVar5 = return_first_word_1045c514(block_b);
-  iVar6 = return_first_word_1045c514(block_a);
-  second_word = get_second_word_of_struct(delta_a);
-  alloc_two_word_pair_1045bc2e(pair_result + 1,(0x260 - iVar5) - iVar6,second_word);
-  iVar5 = return_first_word_1045c514(block_b);
-  second_word = get_second_word_of_struct(delta_b);
-  alloc_two_word_pair_1045bc2e(pair_result + 3,0x260 - iVar5,second_word);
+  iVar5 = gui_size_get_width((const GuiSize *)(const void *)block_b);
+  iVar6 = gui_size_get_width((const GuiSize *)(const void *)block_a);
+  second_word = gui_point_get_y((const GuiPoint *)(const void *)delta_a);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(pair_result + 1), (0x260 - iVar5) - iVar6, second_word);
+  iVar5 = gui_size_get_width((const GuiSize *)(const void *)block_b);
+  second_word = gui_point_get_y((const GuiPoint *)(const void *)delta_b);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(pair_result + 3), 0x260 - iVar5, second_word);
   iVar6 = *(int *)(iVar3 + 0xc);
   this_adj = *(short *)(iVar6 + 0x10);
   iVar5 = 8;
@@ -65,7 +67,7 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
     iVar5 = copy_idx;
   } while (copy_idx != 0);
   (((vtbl_entry*)(iVar6))[2].fn)(iVar3 + this_adj,out_buf);
-  free_heap_block_if_flagged_1045bc54(out_buf,2);
+  gui_point_delete((GuiPoint *)(void *)out_buf, 2);
   iVar6 = *(int *)(obj_b + 0xc);
   this_adj = *(short *)(iVar6 + 0x10);
   iVar5 = 8;
@@ -75,12 +77,12 @@ void compute_and_store_pair_deltas(cls_10558a60 *menu_ctx)
     iVar5 = iVar3;
   } while (iVar3 != 0);
   (((vtbl_entry*)(iVar6))[2].fn)(this_adj + obj_b,out_buf);
-  free_heap_block_if_flagged_1045bc54(out_buf,2);
-  free_heap_block_if_flagged_1045bc54(pair_result + 3,2);
-  free_heap_block_if_flagged_1045bc54(pair_result + 1,2);
-  free_heap_block_if_flagged_1045bc54(delta_b,2);
-  free_heap_block_if_flagged_1045bc54(delta_a,2);
-  free_heap_if_flagged_1045c402(block_b,2);
-  free_heap_if_flagged_1045c402(block_a,2);
+  gui_point_delete((GuiPoint *)(void *)out_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(pair_result + 3), 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(pair_result + 1), 2);
+  gui_point_delete((GuiPoint *)(void *)delta_b, 2);
+  gui_point_delete((GuiPoint *)(void *)delta_a, 2);
+  gui_size_delete((GuiSize *)(void *)block_b, 2);
+  gui_size_delete((GuiSize *)(void *)block_a, 2);
   return;
 }

@@ -12,6 +12,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_filled_rect.h"
 #include "gui_leaf.h"
 #include "gui_rect.h"
@@ -43,8 +45,8 @@ void gui_rect_set_size(GuiRect *self, uint32_t *size_words)
   uint16_t width;
   uint16_t height;
 
-  width = (uint16_t)return_first_word_1045c514(size_words);
-  height = (uint16_t)read_struct_field_at_offset_4(size_words);
+  width = (uint16_t)gui_size_get_width((const GuiSize *)(const void *)size_words);
+  height = (uint16_t)gui_size_get_height((const GuiSize *)(const void *)size_words);
   vt = self->vtable;
   vt[31].fn((int)(uintptr_t)self + (int)vt[31].adj, &width, &height);
   gui_filled_rect_set_size((GuiFilledRect *)(uintptr_t)((uint32_t)(uintptr_t)self->drawable), width, height);
@@ -72,10 +74,10 @@ void gui_rect_set_bounds(GuiRect *self, uint32_t x, uint32_t y,
   draw_vt = gui_drawable_vtable(self->drawable);
   draw_vt[4].fn((int)(uintptr_t)self->drawable + (int)draw_vt[4].adj, h, extra, x);
   adj_slot2 = *(const short *)((const char *)self->vtable + 0x10);
-  pair_ptr = alloc_two_word_pair_1045bc2e(pair_buf, y, w);
+  pair_ptr = (void *)gui_point_new((GuiPoint *)(void *)pair_buf, y, w);
   vt = self->vtable;
   vt[2].fn((int)(uintptr_t)self + (int)adj_slot2, pair_ptr);
-  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_buf, 2);
   self->dirty = 1;
 }
 

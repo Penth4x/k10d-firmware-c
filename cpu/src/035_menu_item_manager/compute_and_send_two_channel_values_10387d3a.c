@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
@@ -60,14 +62,14 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
   vtbl_b = (vtbl_entry *)(*(int *)(obj_b_ptr + 0xc) + offset_0x18);
   (vtbl_b->fn)(buf_b2, vtbl_b->adj + obj_b_ptr);
 
-  tmp_val = return_first_word_1045c514(buf_b);
-  tmp_val2 = return_first_word_1045c514(buf_a);
-  second_word = get_second_word_of_struct(buf_a2);
-  alloc_two_word_pair_1045bc2e(&pair_buf[1], (0x260 - tmp_val) - tmp_val2, second_word);
+  tmp_val = gui_size_get_width((const GuiSize *)(const void *)buf_b);
+  tmp_val2 = gui_size_get_width((const GuiSize *)(const void *)buf_a);
+  second_word = gui_point_get_y((const GuiPoint *)(const void *)buf_a2);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(&pair_buf[1]), (0x260 - tmp_val) - tmp_val2, second_word);
 
-  tmp_val = return_first_word_1045c514(buf_b);
-  second_word = get_second_word_of_struct(buf_b2);
-  alloc_two_word_pair_1045bc2e(&pair_buf[3], 0x260 - tmp_val, second_word);
+  tmp_val = gui_size_get_width((const GuiSize *)(const void *)buf_b);
+  second_word = gui_point_get_y((const GuiPoint *)(const void *)buf_b2);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(&pair_buf[3]), 0x260 - tmp_val, second_word);
 
   /* Copy pair_buf[1..2] into payload_buf, dispatch vtable entry[2] on obj_a */
   {
@@ -76,7 +78,7 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
     *(uint32_t *)(payload_buf + 4) = pair_buf[2];
     *(uint32_t *)(payload_buf + 0) = pair_buf[1];
     (((vtbl_entry *)(vtbl_a))[2].fn)(obj_a_ptr + this_adj, payload_buf);
-    free_heap_block_if_flagged_1045bc54(payload_buf, 2);
+    gui_point_delete((GuiPoint *)(void *)payload_buf, 2);
   }
 
   /* Copy pair_buf[3..4] into payload_buf, dispatch vtable entry[2] on obj_b */
@@ -86,13 +88,13 @@ void compute_and_send_two_channel_values_10387d3a(cls_105595a8 *obj_a)
     *(uint32_t *)(payload_buf + 4) = pair_buf[4];
     *(uint32_t *)(payload_buf + 0) = pair_buf[3];
     (((vtbl_entry *)(vtbl_b2))[2].fn)(this_adj + obj_b_ptr, payload_buf);
-    free_heap_block_if_flagged_1045bc54(payload_buf, 2);
+    gui_point_delete((GuiPoint *)(void *)payload_buf, 2);
   }
 
-  free_heap_block_if_flagged_1045bc54(&pair_buf[3], 2);
-  free_heap_block_if_flagged_1045bc54(&pair_buf[1], 2);
-  free_heap_block_if_flagged_1045bc54(buf_b2, 2);
-  free_heap_block_if_flagged_1045bc54(buf_a2, 2);
-  free_heap_if_flagged_1045c402(buf_b, 2);
-  free_heap_if_flagged_1045c402(buf_a, 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(&pair_buf[3]), 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(&pair_buf[1]), 2);
+  gui_point_delete((GuiPoint *)(void *)buf_b2, 2);
+  gui_point_delete((GuiPoint *)(void *)buf_a2, 2);
+  gui_size_delete((GuiSize *)(void *)buf_b, 2);
+  gui_size_delete((GuiSize *)(void *)buf_a, 2);
 }

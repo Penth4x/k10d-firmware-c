@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void build_pair_comparison_record(int param_1,void *param_2,int param_3)
 
@@ -49,11 +50,11 @@ void build_pair_comparison_record(int param_1,void *param_2,int param_3)
   uint16_t extraout_r4;
   
   piVar4 = (int *)auStack_68;
-  uVar1 = return_first_word_1045c514((uint32_t *)((int)param_2 + 0x2c));
-  uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_2 + 0x2c));
-  uVar3 = return_first_word_1045c514((uint32_t *)(param_3 + 0x2c));
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)((int)param_2 + 0x2c));
+  uVar2 = gui_size_get_height((const GuiSize *)(const void *)((int)param_2 + 0x2c));
+  uVar3 = gui_size_get_width((const GuiSize *)(const void *)(param_3 + 0x2c));
   extraout_r4 = (uint16_t)uVar3;
-  uVar3 = read_struct_field_at_offset_4((uint32_t *)(param_3 + 0x2c));
+  uVar3 = gui_size_get_height((const GuiSize *)(const void *)(param_3 + 0x2c));
   _cfg_44.uStack_2e = 0;
   _cfg_44.uStack_2c = 0;
   _cfg_28.uStack_12 = 0;

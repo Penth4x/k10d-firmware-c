@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 int sum_two_object_fields(void *param_1)
 
@@ -12,7 +14,7 @@ int sum_two_object_fields(void *param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = get_second_word_of_struct(param_1);
-  iVar2 = read_struct_field_at_offset_4((char *)((int)param_1 + 8));
+  iVar1 = gui_point_get_y((const GuiPoint *)(const void *)param_1);
+  iVar2 = gui_size_get_height((const GuiSize *)(const void *)((int)param_1 + 8));
   return iVar1 + iVar2;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* dest = src's (x2, y2) + (1, 1): the size of the rectangle at src.
  * Stock keeps the sum in one frame slot and moves it through two more before copying it out; the
@@ -27,14 +28,14 @@ void copy_struct_via_stack(void *dest,void *src)
   uint32_t sum[2];                 /* pair + one */
   uint32_t result[2];
 
-  alloc_two_word_pair_1045c3dc(one,1,1);
+  gui_size_new((GuiSize *)(void *)one, 1, 1);
   copy_four_words_from_source_1045bfe8(pair,src);
-  add_two_structs_into_param1(sum,(int *)pair,(int *)one);
+  gui_size_add((GuiSize *)(void *)sum, (const GuiSize *)(const void *)pair, (const GuiSize *)(const void *)one);
   result[0] = sum[0];
   result[1] = sum[1];
-  free_heap_if_flagged_1045c402(sum,2);
-  free_heap_if_flagged_1045c402(pair,2);
-  free_heap_if_flagged_1045c402(one,2);
+  gui_size_delete((GuiSize *)(void *)sum, 2);
+  gui_size_delete((GuiSize *)(void *)pair, 2);
+  gui_size_delete((GuiSize *)(void *)one, 2);
   ((uint32_t *)dest)[0] = result[0];
   ((uint32_t *)dest)[1] = result[1];
   return;

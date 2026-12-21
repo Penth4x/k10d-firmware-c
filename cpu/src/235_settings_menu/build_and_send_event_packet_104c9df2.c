@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 int build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint16_t param_5,
                 uint32_t param_6,uint32_t param_7)
@@ -30,9 +31,9 @@ int build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param
   uVar1 = *(uint32_t *)(param_2 + 0x20);
   uVar2 = *(uint32_t *)(param_2 + 0x24);
   uVar3 = *(uint32_t *)(param_2 + 0x28);
-  uVar4 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
-  uVar5 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));
-  alloc_two_word_pair_1045c3dc(frame_.auStack_14,uVar4 & 0xffff,uVar5 & 0xffff);
+  uVar4 = gui_size_get_width((const GuiSize *)(const void *)(param_2 + 0x2c));
+  uVar5 = gui_size_get_height((const GuiSize *)(const void *)(param_2 + 0x2c));
+  gui_size_new((GuiSize *)(void *)frame_.auStack_14, uVar4 & 0xffff, uVar5 & 0xffff);
   iVar8 = *(int *)(param_2 + 0x1c);
   frame_.uStack_c = 0;
   uVar6 = *(uint32_t *)(param_1 + 0x4c);
@@ -48,9 +49,9 @@ int build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param
                        (uint32_t *)puVar9[6]);
   if (iVar7 != 0) {
     param_3[6] = frame_.uStack_c;
-    uVar1 = return_first_word_1045c514(frame_.auStack_14);
+    uVar1 = gui_size_get_width((const GuiSize *)(const void *)frame_.auStack_14);
     *param_3 = uVar1;
-    uVar1 = read_struct_field_at_offset_4(frame_.auStack_14);
+    uVar1 = gui_size_get_height((const GuiSize *)(const void *)frame_.auStack_14);
     param_3[1] = uVar1;
     param_3[0xb] = param_4;
     param_3[4] = (uint)*(ushort *)(param_1 + 0x1da);
@@ -70,6 +71,6 @@ int build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param
     param_3[10] = 1;
     *(uint16_t *)(param_3 + 9) = 8;
   }
-  free_heap_if_flagged_1045c402(frame_.auStack_14,2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_14, 2);
   return iVar7;
 }

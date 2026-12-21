@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
 #include "gui_container.h"
@@ -36,8 +37,8 @@ int allocate_2d_buffer_block(int param_1,int param_2,void *param_3,int param_4,i
   pvVar4 = pvVar5;
   pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(*(uint32_t *)(param_1 + 0x20)),(void *)(param_3),pvVar6,pvVar5);
   gui_container_add_child((void *)param_2,pvVar1,pvVar3,pvVar4);
-  iVar2 = alloc_two_word_pair_1045bc2e((uint32_t *)(auStack_10),(uint32_t)(pvVar6),(uint32_t)(pvVar5));
+  iVar2 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, (uint32_t)(pvVar6), (uint32_t)(pvVar5));
   gui_popup_set_preview_pos(pvVar1, iVar2);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   return (int)pvVar1;
 }

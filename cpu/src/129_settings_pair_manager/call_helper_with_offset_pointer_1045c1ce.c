@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 uint32_t call_helper_with_offset_pointer_1045c1ce(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_struct_field_at_offset_4((char *)(param_1 + 8));
+  uVar1 = gui_size_get_height((const GuiSize *)(const void *)(param_1 + 8));
   return uVar1;
 }

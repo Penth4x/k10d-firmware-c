@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "lib911_fcmp.h"
 #include "playback_viewport.h"
 
@@ -22,11 +24,11 @@ PlaybackViewport * playback_viewport_new(PlaybackViewport *self)
 {
   if ((self != (PlaybackViewport *)0x0) ||
      (self = (PlaybackViewport *)heap_alloc((void *)sizeof(PlaybackViewport)), self != (PlaybackViewport *)0x0)) {
-    alloc_two_word_pair_1045c3dc(self->src_dim,0,0);
-    alloc_two_word_pair_1045c3dc(self->disp_dim,0,0);
-    alloc_two_word_pair_1045c3dc(self->crop_dim,0,0);
-    alloc_two_word_pair_1045c3dc(self->view_dim,0,0);
-    alloc_and_zero_two_words_1045c3bc(self->origin);
+    gui_size_new((GuiSize *)(void *)self->src_dim, 0, 0);
+    gui_size_new((GuiSize *)(void *)self->disp_dim, 0, 0);
+    gui_size_new((GuiSize *)(void *)self->crop_dim, 0, 0);
+    gui_size_new((GuiSize *)(void *)self->view_dim, 0, 0);
+    gui_size_new_default((GuiSize *)(void *)self->origin);
     self->lcd_w = 0;
     self->lcd_h = 0;
     self->rotation = 0;
@@ -67,11 +69,11 @@ PlaybackViewport * playback_viewport_new(PlaybackViewport *self)
 void playback_viewport_delete(PlaybackViewport *self, uint flags)
 {
   if (self != (PlaybackViewport *)0x0) {
-    free_heap_if_flagged_1045c402(self->origin,2);
-    free_heap_if_flagged_1045c402(self->view_dim,2);
-    free_heap_if_flagged_1045c402(self->crop_dim,2);
-    free_heap_if_flagged_1045c402(self->disp_dim,2);
-    free_heap_if_flagged_1045c402(self->src_dim,2);
+    gui_size_delete((GuiSize *)(void *)self->origin, 2);
+    gui_size_delete((GuiSize *)(void *)self->view_dim, 2);
+    gui_size_delete((GuiSize *)(void *)self->crop_dim, 2);
+    gui_size_delete((GuiSize *)(void *)self->disp_dim, 2);
+    gui_size_delete((GuiSize *)(void *)self->src_dim, 2);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -219,16 +221,16 @@ void playback_viewport_get_crop_dim(void *out, PlaybackViewport *self)
   int iVar3;
   int iVar4;
   
-  uVar1 = return_first_word_1045c514((uint32_t *)(self->view_dim));
-  uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->view_dim));
-  alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar1,uVar2);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)self->view_dim);
+  uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->view_dim);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), uVar1, uVar2);
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4) = *(uint32_t *)((int)_frm.auStack_18 + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), 2);
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
@@ -258,20 +260,20 @@ void playback_viewport_get_disp_dim(void *out, PlaybackViewport *self)
   uint32_t auStack_18 [3];
   
   puVar3 = auStack_18 + 1;
-  alloc_two_word_pair_1045c3dc(puVar3,0,0);
+  gui_size_new((GuiSize *)(void *)puVar3, 0, 0);
   iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    uVar2 = return_first_word_1045c514((uint32_t *)(self->view_dim));
-    store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->view_dim));
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)self->view_dim);
+    gui_size_set_width((GuiSize *)(void *)puVar3, uVar2);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->view_dim);
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bb6e4;
-    uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->view_dim));
-    store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = return_first_word_1045c514((uint32_t *)(self->view_dim));
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->view_dim);
+    gui_size_set_width((GuiSize *)(void *)puVar3, uVar2);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)self->view_dim);
   }
-  write_field_at_offset_four_1045c518(puVar3,uVar2);
+  gui_size_set_height((GuiSize *)(void *)puVar3, uVar2);
 LAB_104bb6e4:
   iVar1 = 8;
   do {
@@ -279,7 +281,7 @@ LAB_104bb6e4:
     *(uint32_t *)((uint8_t *)ret_tmp_ + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  free_heap_if_flagged_1045c402(puVar3,2);
+  gui_size_delete((GuiSize *)(void *)puVar3, 2);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
@@ -450,7 +452,7 @@ uint playback_viewport_get_pan_step(PlaybackViewport *self)
     }
     pvVar3 = (void *)(self->crop_dim);
   }
-  uVar4 = read_struct_field_at_offset_4(pvVar3);
+  uVar4 = gui_size_get_height((const GuiSize *)(const void *)pvVar3);
 LAB_104bb876:
   uVar4 = ((uVar4 / 0xf) * 100) / (uint)self->zoom_pct;
   if (uVar4 < 9) {
@@ -626,16 +628,16 @@ void playback_viewport_get_view_dim(void *out, PlaybackViewport *self)
   int iVar3;
   int iVar4;
   
-  uVar1 = return_first_word_1045c514((uint32_t *)(self->origin));
-  uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->origin));
-  alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar1,uVar2);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)self->origin);
+  uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->origin);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), uVar1, uVar2);
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4) = *(uint32_t *)((int)_frm.auStack_18 + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), 2);
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
@@ -662,14 +664,14 @@ void playback_viewport_get_src_dim(void *out, PlaybackViewport *self)
   int iVar2;
   uint32_t auStack_18 [3];
   
-  alloc_two_word_pair_1045c3dc(auStack_18 + 1,(uint)self->lcd_w,(uint)self->lcd_h);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(auStack_18 + 1), (uint)self->lcd_w, (uint)self->lcd_h);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
     *(uint32_t *)((uint8_t *)ret_tmp_ + iVar2) = *(uint32_t *)((int)auStack_18 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(auStack_18 + 1), 2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
@@ -706,18 +708,18 @@ void playback_viewport_get_origin(void *out, PlaybackViewport *self)
   int iVar3;
   
   puVar2 = _frm.auStack_18 + 1;
-  alloc_two_word_pair_1045c3dc(puVar2,0,0);
+  gui_size_new((GuiSize *)(void *)puVar2, 0, 0);
   iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    store_value_to_pointer_1045c510(puVar2,(uint)self->lcd_w);
+    gui_size_set_width((GuiSize *)(void *)puVar2, (uint)self->lcd_w);
     iVar1 = 0x2a;
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bbb8c;
-    store_value_to_pointer_1045c510(puVar2,(uint)self->lcd_h);
+    gui_size_set_width((GuiSize *)(void *)puVar2, (uint)self->lcd_h);
     iVar1 = 0x28;
   }
-  write_field_at_offset_four_1045c518(puVar2,(uint)*(ushort *)(iVar1 + (int)self));
+  gui_size_set_height((GuiSize *)(void *)puVar2, (uint)*(ushort *)(iVar1 + (int)self));
 LAB_104bbb8c:
   iVar1 = 8;
   do {
@@ -725,7 +727,7 @@ LAB_104bbb8c:
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_18 + iVar1);
     iVar1 = iVar3;
   } while (iVar3 != 0);
-  free_heap_if_flagged_1045c402(puVar2,2);
+  gui_size_delete((GuiSize *)(void *)puVar2, 2);
   iVar1 = 8;
   do {
     iVar3 = iVar1 + -4;
@@ -755,20 +757,20 @@ void playback_viewport_get_crop_origin(void *out, PlaybackViewport *self)
   uint32_t auStack_18 [3];
   
   puVar3 = auStack_18 + 1;
-  alloc_two_word_pair_1045c3dc(puVar3,0,0);
+  gui_size_new((GuiSize *)(void *)puVar3, 0, 0);
   iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    uVar2 = return_first_word_1045c514(self->src_dim);
-    store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = read_struct_field_at_offset_4(self->src_dim);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
+    gui_size_set_width((GuiSize *)(void *)puVar3, uVar2);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bbc48;
-    uVar2 = read_struct_field_at_offset_4(self->src_dim);
-    store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = return_first_word_1045c514(self->src_dim);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
+    gui_size_set_width((GuiSize *)(void *)puVar3, uVar2);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
   }
-  write_field_at_offset_four_1045c518(puVar3,uVar2);
+  gui_size_set_height((GuiSize *)(void *)puVar3, uVar2);
 LAB_104bbc48:
   iVar1 = 8;
   do {
@@ -776,7 +778,7 @@ LAB_104bbc48:
     *(uint32_t *)((uint8_t *)ret_tmp_ + iVar1) = *(uint32_t *)((int)auStack_18 + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  free_heap_if_flagged_1045c402(puVar3,2);
+  gui_size_delete((GuiSize *)(void *)puVar3, 2);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
@@ -804,18 +806,18 @@ void playback_viewport_get_pan_offset(void *out, PlaybackViewport *self)
   int iVar4;
   
   puVar3 = _frm.auStack_18 + 1;
-  alloc_two_word_pair_1045c3dc(puVar3,0,0);
+  gui_size_new((GuiSize *)(void *)puVar3, 0, 0);
   iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    store_value_to_pointer_1045c510(puVar3,self->crop_x1 - self->crop_x0 & 0xffff);
+    gui_size_set_width((GuiSize *)(void *)puVar3, self->crop_x1 - self->crop_x0 & 0xffff);
     uVar2 = self->crop_y1 - self->crop_y0;
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bbd04;
-    store_value_to_pointer_1045c510(puVar3,self->crop_y1 - self->crop_y0 & 0xffff);
+    gui_size_set_width((GuiSize *)(void *)puVar3, self->crop_y1 - self->crop_y0 & 0xffff);
     uVar2 = self->crop_x1 - self->crop_x0;
   }
-  write_field_at_offset_four_1045c518(puVar3,uVar2 & 0xffff);
+  gui_size_set_height((GuiSize *)(void *)puVar3, uVar2 & 0xffff);
 LAB_104bbd04:
   iVar1 = 8;
   do {
@@ -823,7 +825,7 @@ LAB_104bbd04:
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_18 + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  free_heap_if_flagged_1045c402(puVar3,2);
+  gui_size_delete((GuiSize *)(void *)puVar3, 2);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
@@ -862,32 +864,32 @@ void playback_viewport_get_view_offset(void *out, PlaybackViewport *self)
   int iVar4;
   
   puVar3 = _frm.auStack_18 + 1;
-  alloc_two_word_pair_1045bc2e(puVar3,0,0);
+  gui_point_new((GuiPoint *)(void *)puVar3, 0, 0);
   iVar1 = self->rotation;
   if (iVar1 == 0) {
-    store_word_to_pointer_1045bd48(puVar3,self->crop_x0 & 0xffff);
+    gui_point_set_x((GuiPoint *)(void *)puVar3, self->crop_x0 & 0xffff);
     uVar2 = self->crop_y0 & 0xffff;
   }
   else if (iVar1 == 1) {
-    store_word_to_pointer_1045bd48(puVar3,self->crop_y0 & 0xffff);
-    iVar1 = return_first_word_1045c514(self->src_dim);
+    gui_point_set_x((GuiPoint *)(void *)puVar3, self->crop_y0 & 0xffff);
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
     uVar2 = (iVar1 - (self->crop_x1 - self->crop_x0 & 0xffff)) - (self->crop_x0 & 0xffff);
   }
   else if (iVar1 == 2) {
-    iVar1 = return_first_word_1045c514(self->src_dim);
-    store_word_to_pointer_1045bd48(puVar3,(iVar1 - (self->crop_x1 - self->crop_x0 & 0xffff)) -
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
+    gui_point_set_x((GuiPoint *)(void *)puVar3, (iVar1 - (self->crop_x1 - self->crop_x0 & 0xffff)) -
                         (self->crop_x0 & 0xffff));
-    iVar1 = read_struct_field_at_offset_4(self->src_dim);
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
     uVar2 = (iVar1 - (self->crop_y1 - self->crop_y0 & 0xffff)) - (self->crop_y0 & 0xffff);
   }
   else {
     if (iVar1 != 3) goto LAB_104bbe38;
-    iVar1 = read_struct_field_at_offset_4(self->src_dim);
-    store_word_to_pointer_1045bd48(puVar3,(iVar1 - (self->crop_y1 - self->crop_y0 & 0xffff)) -
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
+    gui_point_set_x((GuiPoint *)(void *)puVar3, (iVar1 - (self->crop_y1 - self->crop_y0 & 0xffff)) -
                         (self->crop_y0 & 0xffff));
     uVar2 = self->crop_x0 & 0xffff;
   }
-  write_field_at_offset_four_1045bd50(puVar3,uVar2);
+  gui_point_set_y((GuiPoint *)(void *)puVar3, uVar2);
 LAB_104bbe38:
   iVar1 = 8;
   do {
@@ -895,7 +897,7 @@ LAB_104bbe38:
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_18 + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
-  free_heap_block_if_flagged_1045bc54(puVar3,2);
+  gui_point_delete((GuiPoint *)(void *)puVar3, 2);
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
@@ -929,22 +931,22 @@ void playback_viewport_set_center_from_pt(void *out, PlaybackViewport *self)
   } frame_;
   playback_viewport_get_pan_offset(frame_.apuStack_40 + 3,self);
   playback_viewport_get_view_offset(&frame_.uStack_2c,self);
-  iVar1 = read_first_word_1045bd4c(&frame_.uStack_2c);
+  iVar1 = gui_point_get_x((const GuiPoint *)(const void *)&frame_.uStack_2c);
   ppuVar5 = frame_.apuStack_40 + 3;
-  iVar2 = return_first_word_1045c514(ppuVar5);
-  iVar3 = get_second_word_of_struct(&frame_.uStack_2c);
-  iVar4 = read_struct_field_at_offset_4(ppuVar5);
+  iVar2 = gui_size_get_width((const GuiSize *)(const void *)ppuVar5);
+  iVar3 = gui_point_get_y((const GuiPoint *)(const void *)&frame_.uStack_2c);
+  iVar4 = gui_size_get_height((const GuiSize *)(const void *)ppuVar5);
   frame_.apuStack_40[0] = frame_.auStack_28 + 1;
-  alloc_two_word_pair_1045bc2e(frame_.apuStack_40[0],iVar1 + (iVar2 - 1U >> 1),iVar3 + (iVar4 - 1U >> 1));
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(frame_.apuStack_40[0]), iVar1 + (iVar2 - 1U >> 1), iVar3 + (iVar4 - 1U >> 1));
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
     *(uint32_t *)((int)frame_.apuStack_40 + iVar1) = *(uint32_t *)((int)frame_.auStack_28 + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
-  free_heap_block_if_flagged_1045bc54(frame_.apuStack_40[0],2);
-  free_heap_block_if_flagged_1045bc54(&frame_.uStack_2c,2);
-  free_heap_if_flagged_1045c402(ppuVar5,2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(frame_.apuStack_40[0]), 2);
+  gui_point_delete((GuiPoint *)(void *)&frame_.uStack_2c, 2);
+  gui_size_delete((GuiSize *)(void *)ppuVar5, 2);
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
@@ -967,31 +969,31 @@ void playback_viewport_set_center_rotated(PlaybackViewport *self, uint32_t *pt)
   
   iVar1 = self->rotation;
   if (iVar1 == 0) {
-    uVar2 = read_first_word_1045bd4c(pt);
+    uVar2 = gui_point_get_x((const GuiPoint *)(const void *)pt);
     self->center_x = uVar2;
-    uVar2 = get_second_word_of_struct(pt);
+    uVar2 = gui_point_get_y((const GuiPoint *)(const void *)pt);
     self->center_y = uVar2;
   }
   else if (iVar1 == 1) {
-    iVar1 = return_first_word_1045c514(self->src_dim);
-    iVar3 = get_second_word_of_struct(pt);
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)pt);
     self->center_x = iVar1 - iVar3;
-    uVar2 = read_first_word_1045bd4c(pt);
+    uVar2 = gui_point_get_x((const GuiPoint *)(const void *)pt);
     self->center_y = uVar2;
   }
   else if (iVar1 == 2) {
-    iVar1 = return_first_word_1045c514(self->src_dim);
-    iVar3 = read_first_word_1045bd4c(pt);
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)pt);
     self->center_x = iVar1 - iVar3;
-    iVar1 = read_struct_field_at_offset_4(self->src_dim);
-    iVar3 = get_second_word_of_struct(pt);
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)pt);
     self->center_y = iVar1 - iVar3;
   }
   else if (iVar1 == 3) {
-    uVar2 = get_second_word_of_struct(pt);
+    uVar2 = gui_point_get_y((const GuiPoint *)(const void *)pt);
     self->center_x = uVar2;
-    iVar1 = read_struct_field_at_offset_4(self->src_dim);
-    iVar3 = read_first_word_1045bd4c(pt);
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)pt);
     self->center_y = iVar1 - iVar3;
   }
   return;
@@ -1023,24 +1025,23 @@ void playback_viewport_get_scaled_dim(void *out, PlaybackViewport *self)
   uint uVar3;
   
   if ((self->rotation == 1) || (self->rotation == 3)) {
-    iVar1 = return_first_word_1045c514((uint32_t *)(self->crop_dim));
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->crop_dim);
     uVar3 = (uint)(iVar1 * 100) / (uint)self->zoom_pct;
-    iVar1 = read_struct_field_at_offset_4((uint32_t *)(self->crop_dim));
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->crop_dim);
   }
   else {
-    iVar1 = return_first_word_1045c514((uint32_t *)(self->disp_dim));
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->disp_dim);
     uVar3 = (uint)(iVar1 * 100) / (uint)self->zoom_pct;
-    iVar1 = read_struct_field_at_offset_4((uint32_t *)(self->disp_dim));
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->disp_dim);
   }
-  alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar3 & 0xfffffffe,
-               (uint)(iVar1 * 100) / (uint)self->zoom_pct & 0xfffffffe);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), uVar3 & 0xfffffffe, (uint)(iVar1 * 100) / (uint)self->zoom_pct & 0xfffffffe);
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1) = *(uint32_t *)((int)_frm.auStack_18 + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), 2);
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
@@ -1079,8 +1080,8 @@ void playback_viewport_update_overlay_rect(PlaybackViewport *self, void *param_2
     uVar5 = (uint)*(ushort *)((int)param_2 + 0x10);
     uVar4 = (uint)*(ushort *)((int)param_2 + 0x12);
     playback_viewport_get_crop_dim(auStack_18,self);
-    uVar1 = return_first_word_1045c514(auStack_18);
-    uVar2 = read_struct_field_at_offset_4(auStack_18);
+    uVar1 = gui_size_get_width((const GuiSize *)(const void *)auStack_18);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)auStack_18);
     if (uVar5 == (uVar1 & 0xffff)) {
       param_8 = 0;
       param_10 = uVar5 - 1;
@@ -1111,7 +1112,7 @@ void playback_viewport_update_overlay_rect(PlaybackViewport *self, void *param_2
         param_9 = 0;
       }
     }
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    gui_size_delete((GuiSize *)(void *)auStack_18, 2);
   }
   self->center_x = param_6;
   self->center_y = param_7;
@@ -1155,8 +1156,8 @@ void playback_viewport_reset_pan(PlaybackViewport *self)
 
 void playback_viewport_set_src_dim(PlaybackViewport *self, uint32_t w, uint32_t h)
 {
-  store_value_to_pointer_1045c510(self->src_dim,w);
-  write_field_at_offset_four_1045c518(self->src_dim,h);
+  gui_size_set_width((GuiSize *)(void *)self->src_dim, w);
+  gui_size_set_height((GuiSize *)(void *)self->src_dim, h);
   return;
 }
 
@@ -1212,32 +1213,32 @@ void playback_viewport_calc_fit_dim(PlaybackViewport *self, uint param_2, uint p
   uint uVar7;
   
   if ((param_2 != 0) && (param_3 != 0)) {
-    iVar1 = return_first_word_1045c514(self->src_dim);
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       if (iVar1 != 0) {
-      uVar2 = read_struct_field_at_offset_4(self->src_dim);
+      uVar2 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       iVar1 = compute_log2_index(uVar2);
-      uVar2 = return_first_word_1045c514(self->src_dim);
+      uVar2 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       iVar3 = compute_log2_index(uVar2);
       uVar4 = compare_version_fields(iVar1,iVar3);
       uVar2 = negate_signed_integer(param_3);
       uVar5 = negate_signed_integer(param_2);
       uVar6 = compare_version_fields(uVar2,uVar5);
       if (lib911_fcmp(uVar4,uVar6) < 0) {   /* stock: call 0x10544534; bc */
-        uVar7 = return_first_word_1045c514(self->src_dim);
+        uVar7 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
         iVar1 = compute_log2_index(uVar7);
         uVar4 = compare_version_fields(iVar1,uVar5);
       }
       else {
-        uVar7 = read_struct_field_at_offset_4(self->src_dim);
+        uVar7 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
         iVar1 = compute_log2_index(uVar7);
         uVar4 = compare_version_fields(iVar1,uVar2);
       }
       uVar5 = compute_float_division(uVar4,uVar5);
       iVar1 = count_leading_zeros(uVar5);
-      store_value_to_pointer_1045c510(out_dim,iVar1);
+      gui_size_set_width((GuiSize *)(void *)out_dim, iVar1);
       uVar2 = compute_float_division(uVar4,uVar2);
       iVar1 = count_leading_zeros(uVar2);
-      write_field_at_offset_four_1045c518(out_dim,iVar1);
+      gui_size_set_height((GuiSize *)(void *)out_dim, iVar1);
     }
   }
   return;
@@ -1312,9 +1313,9 @@ void playback_viewport_recalc(PlaybackViewport *self)
   if ((short)self->zoom_pct != 0) {
     if ((self->center_x == 0) ||
        (piVar15 = (int *)local_b8, self->center_y == 0)) {
-      uVar3 = return_first_word_1045c514(self->src_dim);
+      uVar3 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       self->center_x = uVar3 >> 1;
-      uVar3 = read_struct_field_at_offset_4(self->src_dim);
+      uVar3 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       self->center_y = uVar3 >> 1;
       piVar15 = (int *)puVar14;
     }
@@ -1325,8 +1326,8 @@ void playback_viewport_recalc(PlaybackViewport *self)
       *(uint32_t *)((int)&_cfg_6c.uStack_6c + iVar6) = *(uint32_t *)(_cfg_6c.local_58 + iVar6 + -4);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    uStack_9c = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
-    free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
+    uStack_9c = gui_size_get_width((const GuiSize *)(const void *)_cfg_6c.local_68);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_68, 2);
     playback_viewport_get_scaled_dim(_cfg_6c.local_58,self);
     iVar6 = 8;
     do {
@@ -1334,34 +1335,34 @@ void playback_viewport_recalc(PlaybackViewport *self)
       *(uint32_t *)((int)&_cfg_6c.uStack_6c + iVar6) = *(uint32_t *)(_cfg_6c.local_58 + iVar6 + -4);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    uVar3 = read_struct_field_at_offset_4(_cfg_6c.local_68);
-    free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
+    uVar3 = gui_size_get_height((const GuiSize *)(const void *)_cfg_6c.local_68);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_68, 2);
     if ((short)self->zoom_pct == 100) {
-      uVar4 = return_first_word_1045c514(self->src_dim);
+      uVar4 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       if (uVar4 < uStack_9c) {
-        uStack_9c = return_first_word_1045c514(self->src_dim);
+        uStack_9c = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       }
-      uVar4 = read_struct_field_at_offset_4(self->src_dim);
+      uVar4 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       if (uVar4 < uVar3) {
-        uVar3 = read_struct_field_at_offset_4(self->src_dim);
+        uVar3 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       }
     }
     else {
-      uVar4 = return_first_word_1045c514(self->src_dim);
+      uVar4 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       if (uVar4 < uStack_9c + 0x10) {
-        uStack_9c = return_first_word_1045c514(self->src_dim);
-        uVar4 = return_first_word_1045c514(self->src_dim);
+        uStack_9c = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
+        uVar4 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
         self->center_x = uVar4 >> 1;
       }
-      uVar4 = read_struct_field_at_offset_4(self->src_dim);
+      uVar4 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       if (uVar4 < uVar3 + 0x10) {
-        uVar3 = read_struct_field_at_offset_4(self->src_dim);
-        uVar4 = read_struct_field_at_offset_4(self->src_dim);
+        uVar3 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
+        uVar4 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
         self->center_y = uVar4 >> 1;
       }
     }
     puVar5 = (uint32_t *)(self->view_dim);
-    write_two_words_to_memory(puVar5,uStack_9c,uVar3);
+    gui_size_set((GuiSize *)(void *)puVar5, uStack_9c, uVar3);
     playback_viewport_get_scaled_dim(_cfg_6c.local_58,self);
     iVar6 = 8;
     do {
@@ -1369,7 +1370,7 @@ void playback_viewport_recalc(PlaybackViewport *self)
       *(uint32_t *)((int)&_cfg_6c.uStack_6c + iVar6) = *(uint32_t *)(_cfg_6c.local_58 + iVar6 + -4);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    iVar11 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
+    iVar11 = gui_size_get_width((const GuiSize *)(const void *)_cfg_6c.local_68);
     playback_viewport_get_origin(_cfg_6c.local_50,self);
     iVar6 = 8;
     do {
@@ -1377,10 +1378,10 @@ void playback_viewport_recalc(PlaybackViewport *self)
       *(uint32_t *)((int)&_cfg_6c.uStack_64 + iVar6) = *(uint32_t *)((int)&_cfg_6c.uStack_54 + iVar6);
       iVar6 = iVar12;
     } while (iVar12 != 0);
-    uVar3 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_60);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)_cfg_6c.local_60);
     self->field_50 = (short)((uint)(iVar11 << 8) / uVar3);
-    free_heap_if_flagged_1045c402(_cfg_6c.local_60,2);
-    free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_60, 2);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_68, 2);
     self->field_52 = self->field_50;
     playback_viewport_get_origin(_cfg_6c.local_50,self);
     iVar6 = 8;
@@ -1389,8 +1390,8 @@ void playback_viewport_recalc(PlaybackViewport *self)
       *(uint32_t *)((int)&_cfg_6c.uStack_64 + iVar6) = *(uint32_t *)((int)&_cfg_6c.uStack_54 + iVar6);
       iVar6 = iVar11;
     } while (iVar11 != 0);
-    uVar4 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_60);
-    free_heap_if_flagged_1045c402(_cfg_6c.local_60,2);
+    uVar4 = gui_size_get_width((const GuiSize *)(const void *)_cfg_6c.local_60);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_60, 2);
     playback_viewport_get_origin(_cfg_6c.local_50,self);
     uVar3 = 8;
     do {
@@ -1398,23 +1399,23 @@ void playback_viewport_recalc(PlaybackViewport *self)
       *(uint32_t *)((int)&_cfg_6c.uStack_64 + uVar3) = *(uint32_t *)((int)&_cfg_6c.uStack_54 + uVar3);
       uVar3 = uVar13;
     } while (uVar13 != 0);
-    uVar3 = read_struct_field_at_offset_4(_cfg_6c.local_60);
-    free_heap_if_flagged_1045c402(_cfg_6c.local_60,2);
-    uVar13 = read_struct_field_at_offset_4(puVar5);
+    uVar3 = gui_size_get_height((const GuiSize *)(const void *)_cfg_6c.local_60);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_60, 2);
+    uVar13 = gui_size_get_height((const GuiSize *)(const void *)puVar5);
     iVar6 = compute_log2_index(uVar13);
-    uVar13 = return_first_word_1045c514(puVar5);
+    uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar5);
     iVar11 = compute_log2_index(uVar13);
     uVar7 = compare_version_fields(iVar6,iVar11);
     iVar6 = compute_log2_index(uVar3);
     iVar11 = compute_log2_index(uVar4);
     uVar8 = compare_version_fields(iVar6,iVar11);
     if (lib911_fcmp(uVar7,uVar8) < 0) {   /* stock: call 0x10544534; bc */
-      iVar6 = read_struct_field_at_offset_4(puVar5);
+      iVar6 = gui_size_get_height((const GuiSize *)(const void *)puVar5);
       uVar13 = (uint)(iVar6 << 8) / (uint)self->field_50;
       uStack_8c = uVar4;
     }
     else {
-      iVar6 = return_first_word_1045c514(puVar5);
+      iVar6 = gui_size_get_width((const GuiSize *)(const void *)puVar5);
       uVar13 = uVar3;
       uStack_8c = (uint)(iVar6 << 8) / (uint)self->field_50;
     }
@@ -1439,43 +1440,43 @@ void playback_viewport_recalc(PlaybackViewport *self)
       _cfg_48.uStack_18 = 0;
       _cfg_48.uStack_16 = 0;
       _cfg_48.uStack_14 = 0;
-      uVar7 = return_first_word_1045c514(self->src_dim);
+      uVar7 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       _cfg_48.uStack_38 = (short)uVar7;
-      uVar7 = read_struct_field_at_offset_4(self->src_dim);
+      uVar7 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       _cfg_48.uStack_1c = (short)uVar4;
       _cfg_48.uStack_36 = (short)uVar7;
       _cfg_48.uStack_1a = (short)uVar3;
       *piVar15 = (int)&auStack_c[1];
       compute_centered_range_bounds(&uStack_d,(int)&_cfg_48.auStack_48[0],(int)&_cfg_48.auStack_2c[0],(short *)&auStack_c[0],(short *)*piVar15);
       uVar13 = uVar3 + (uint)auStack_c[0] * -2;
-      iVar6 = read_struct_field_at_offset_4(self->src_dim);
+      iVar6 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
       self->field_52 = (short)((uint)(iVar6 << 8) / uVar13);
       self->field_58 = auStack_c[0];
       self->field_5a = auStack_c[1];
     }
     bVar2 = false;
-    _cfg_6c.uStack_6c = read_struct_field_at_offset_4(self->src_dim);
+    _cfg_6c.uStack_6c = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
     bVar1 = false;
     playback_viewport_get_scaled_dim(_cfg_6c.local_60,self);
-    uVar9 = read_struct_field_at_offset_4(_cfg_6c.local_60);
+    uVar9 = gui_size_get_height((const GuiSize *)(const void *)_cfg_6c.local_60);
     if (uVar9 <= _cfg_6c.uStack_6c) {
-      uVar9 = return_first_word_1045c514(self->src_dim);
+      uVar9 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       playback_viewport_get_scaled_dim(_cfg_6c.local_68,self);
       bVar2 = true;
-      uVar10 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
+      uVar10 = gui_size_get_width((const GuiSize *)(const void *)_cfg_6c.local_68);
       if (uVar10 <= uVar9) {
         bVar1 = true;
       }
     }
     if (bVar2) {
-      free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
+      gui_size_delete((GuiSize *)(void *)_cfg_6c.local_68, 2);
     }
-    free_heap_if_flagged_1045c402(_cfg_6c.local_60,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_6c.local_60, 2);
     if (bVar1) {
       uVar13 = uVar3;
       uStack_8c = uVar4;
     }
-    write_two_words_to_memory((uint32_t *)(self->origin),(uint32_t)(uStack_8c & 0xfffffffe),(uint32_t)(uVar13 & 0xfffffffe));
+    gui_size_set((GuiSize *)(void *)self->origin, (uint32_t)(uStack_8c & 0xfffffffe), (uint32_t)(uVar13 & 0xfffffffe));
   }
   return;
 }
@@ -1508,8 +1509,8 @@ uint32_t playback_viewport_step_y_neg(PlaybackViewport *self)
   if (bVar3) {
     self->center_y = self->center_y - iVar1;
     playback_viewport_get_crop_dim(auStack_18,self);
-    iVar2 = read_struct_field_at_offset_4(auStack_18);
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    iVar2 = gui_size_get_height((const GuiSize *)(const void *)auStack_18);
+    gui_size_delete((GuiSize *)(void *)auStack_18, 2);
     if ((int)self->center_y < (int)((iVar2 >> 1) + self->pan_step)) {
       self->center_y = self->center_y - iVar1;
     }
@@ -1553,10 +1554,10 @@ uint32_t playback_viewport_step_y_pos(PlaybackViewport *self)
   bVar4 = playback_viewport_can_step_y_pos(self);
   if (bVar4) {
     self->center_y = self->center_y + iVar1;
-    iVar2 = read_struct_field_at_offset_4(self->src_dim);
+    iVar2 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
     playback_viewport_get_crop_dim(auStack_18,self);
-    iVar3 = read_struct_field_at_offset_4(auStack_18);
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    iVar3 = gui_size_get_height((const GuiSize *)(const void *)auStack_18);
+    gui_size_delete((GuiSize *)(void *)auStack_18, 2);
     if (iVar2 < (int)((iVar3 >> 1) + self->pan_step + self->center_y)) {
       self->center_y = self->center_y + iVar1;
     }
@@ -1589,8 +1590,8 @@ uint32_t playback_viewport_step_x_neg(PlaybackViewport *self)
   if (bVar3) {
     self->center_x = self->center_x - iVar1;
     playback_viewport_get_crop_dim(auStack_18,self);
-    iVar2 = return_first_word_1045c514(auStack_18);
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    iVar2 = gui_size_get_width((const GuiSize *)(const void *)auStack_18);
+    gui_size_delete((GuiSize *)(void *)auStack_18, 2);
     if (self->center_x < (iVar2 >> 1) + self->pan_step) {
       self->center_x = self->center_x - iVar1;
     }
@@ -1623,10 +1624,10 @@ uint32_t playback_viewport_step_x_pos(PlaybackViewport *self)
   iVar2 = playback_viewport_can_step_x_pos(self);
   if (iVar2 != 0) {
     self->center_x = self->center_x + iVar1;
-    iVar2 = return_first_word_1045c514(self->src_dim);
+    iVar2 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
     playback_viewport_get_crop_dim(auStack_18,self);
-    iVar3 = return_first_word_1045c514(auStack_18);
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    iVar3 = gui_size_get_width((const GuiSize *)(const void *)auStack_18);
+    gui_size_delete((GuiSize *)(void *)auStack_18, 2);
     if (iVar2 < (int)((iVar3 >> 1) + self->pan_step + self->center_x)) {
       self->center_x = self->center_x + iVar1;
     }
@@ -1671,7 +1672,7 @@ bool playback_viewport_can_step_y_pos(PlaybackViewport *self)
   int iVar2;
   
   iVar2 = self->crop_y1;
-  iVar1 = read_struct_field_at_offset_4(self->src_dim);
+  iVar1 = gui_size_get_height((const GuiSize *)(const void *)self->src_dim);
   return iVar2 < iVar1 + -1;
 }
 
@@ -1696,6 +1697,6 @@ bool playback_viewport_can_step_x_pos(PlaybackViewport *self)
   int iVar2;
   
   iVar2 = self->crop_x1;
-  iVar1 = return_first_word_1045c514(self->src_dim);
+  iVar1 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
   return iVar2 < iVar1 + -1;
 }

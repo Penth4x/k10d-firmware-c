@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "rtos_heap_pool.h"
 #include "osd_triple_buffer.h"
 
@@ -20,7 +21,7 @@ OsdTripleBuffer * osd_triple_buffer_new(OsdTripleBuffer *self)
     self->buffer_b = 0;
     self->buffer_c = 0;
     self->active_index = 0;
-    alloc_and_zero_two_words_1045c3bc((uint32_t *)&self->size_pair);
+    gui_size_new_default((GuiSize *)(void *)&self->size_pair);
   }
   return self;
 }
@@ -44,7 +45,7 @@ void osd_triple_buffer_delete(OsdTripleBuffer *self, uint flags)
     mempool_release_block(heap_desc, (char *)self->buffer_b);
     heap_desc = (void *)get_system_heap();
     mempool_release_block(heap_desc, (char *)self->buffer_c);
-    free_heap_if_flagged_1045c402((uint32_t *)&self->size_pair, 2);
+    gui_size_delete((GuiSize *)(void *)&self->size_pair, 2);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -73,13 +74,13 @@ OsdTripleBuffer * osd_triple_buffer_yuv_alpha_new(OsdTripleBufferYuvAlpha *self)
     init_object_with_two_ids_1052b824(id_scratch, sram_cfg);
     self->base.size_pair[0] = *(uint32_t *)(id_scratch + 0);
     self->base.size_pair[1] = *(uint32_t *)(id_scratch + 4);
-    free_heap_if_flagged_1045c402(id_scratch, 2);
+    gui_size_delete((GuiSize *)(void *)id_scratch, 2);
     heap_desc = (void *)get_system_heap();
-    self->base.buffer_a = mempool_get_block(heap_desc, (void *)(return_first_word_1045c514(&self->base.size_pair) * read_struct_field_at_offset_4(&self->base.size_pair) * 2), 0);
+    self->base.buffer_a = mempool_get_block(heap_desc, (void *)(gui_size_get_width((const GuiSize *)(const void *)&self->base.size_pair) * gui_size_get_height((const GuiSize *)(const void *)&self->base.size_pair) * 2), 0);
     heap_desc = (void *)get_system_heap();
-    self->base.buffer_b = mempool_get_block(heap_desc, (void *)(return_first_word_1045c514(&self->base.size_pair) * read_struct_field_at_offset_4(&self->base.size_pair) * 2), 0);
+    self->base.buffer_b = mempool_get_block(heap_desc, (void *)(gui_size_get_width((const GuiSize *)(const void *)&self->base.size_pair) * gui_size_get_height((const GuiSize *)(const void *)&self->base.size_pair) * 2), 0);
     heap_desc = (void *)get_system_heap();
-    self->base.buffer_c = mempool_get_block(heap_desc, (void *)(return_first_word_1045c514(&self->base.size_pair) * read_struct_field_at_offset_4(&self->base.size_pair) * 2), 0);
+    self->base.buffer_c = mempool_get_block(heap_desc, (void *)(gui_size_get_width((const GuiSize *)(const void *)&self->base.size_pair) * gui_size_get_height((const GuiSize *)(const void *)&self->base.size_pair) * 2), 0);
   }
   return &self->base;
 }
@@ -124,13 +125,13 @@ OsdTripleBuffer * osd_triple_buffer_yuv420_new(OsdTripleBufferYuv420 *self)
     init_object_with_two_ids_1052b824(cfg_buf, cfg_block);
     self->base.size_pair[0] = *(uint32_t *)(cfg_buf + 0);
     self->base.size_pair[1] = *(uint32_t *)(cfg_buf + 4);
-    free_heap_if_flagged_1045c402(cfg_buf, 2);
+    gui_size_delete((GuiSize *)(void *)cfg_buf, 2);
     heap_desc = (void *)get_system_heap();
-    self->base.buffer_a = mempool_get_block(heap_desc, (void *)((uint)(return_first_word_1045c514(&self->base.size_pair) * read_struct_field_at_offset_4(&self->base.size_pair) * 3) >> 1), 0);
+    self->base.buffer_a = mempool_get_block(heap_desc, (void *)((uint)(gui_size_get_width((const GuiSize *)(const void *)&self->base.size_pair) * gui_size_get_height((const GuiSize *)(const void *)&self->base.size_pair) * 3) >> 1), 0);
     heap_desc = (void *)get_system_heap();
-    self->base.buffer_b = mempool_get_block(heap_desc, (void *)((uint)(return_first_word_1045c514(&self->base.size_pair) * read_struct_field_at_offset_4(&self->base.size_pair) * 3) >> 1), 0);
+    self->base.buffer_b = mempool_get_block(heap_desc, (void *)((uint)(gui_size_get_width((const GuiSize *)(const void *)&self->base.size_pair) * gui_size_get_height((const GuiSize *)(const void *)&self->base.size_pair) * 3) >> 1), 0);
     heap_desc = (void *)get_system_heap();
-    self->base.buffer_c = mempool_get_block(heap_desc, (void *)((uint)(return_first_word_1045c514(&self->base.size_pair) * read_struct_field_at_offset_4(&self->base.size_pair) * 3) >> 1), 0);
+    self->base.buffer_c = mempool_get_block(heap_desc, (void *)((uint)(gui_size_get_width((const GuiSize *)(const void *)&self->base.size_pair) * gui_size_get_height((const GuiSize *)(const void *)&self->base.size_pair) * 3) >> 1), 0);
   }
   return &self->base;
 }

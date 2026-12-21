@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -40,27 +41,27 @@ void draw_viewfinder_crosshair(void *param_1)
   iVar3 = menu_item_register(iVar2,0x208000e);
   iVar5 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar5 + 0x10);
-  uVar4 = alloc_two_word_pair_1045bc2e(auStack_10, (uint)*(ushort *)((int)param_1 + 0x5c) - ((int)(uint)_DAT_10567626/*ROM*/ >> 1), (uint)*(ushort *)((int)param_1 + 0x5e) - ((int)(uint)_DAT_10567628/*ROM*/ >> 1));
+  uVar4 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, (uint)*(ushort *)((int)param_1 + 0x5c) - ((int)(uint)_DAT_10567626/*ROM*/ >> 1), (uint)*(ushort *)((int)param_1 + 0x5e) - ((int)(uint)_DAT_10567628/*ROM*/ >> 1));
   (((vtbl_entry*)(iVar5))[2].fn)(iVar3 + sVar1,uVar4);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   iVar3 = menu_item_register(iVar2,0x208000f);
   iVar5 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar5 + 0x10);
-  uVar4 = alloc_two_word_pair_1045bc2e(auStack_10, (uint)*(ushort *)((int)param_1 + 0x5c) - ((int)(uint)_DAT_10567626/*ROM*/ >> 1), ((uint)*(ushort *)((int)param_1 + 0x5e) + ((int)(uint)_DAT_10567628/*ROM*/ >> 1)) - (uint)_DAT_10567624/*ROM*/);
+  uVar4 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, (uint)*(ushort *)((int)param_1 + 0x5c) - ((int)(uint)_DAT_10567626/*ROM*/ >> 1), ((uint)*(ushort *)((int)param_1 + 0x5e) + ((int)(uint)_DAT_10567628/*ROM*/ >> 1)) - (uint)_DAT_10567624/*ROM*/);
   (((vtbl_entry*)(iVar5))[2].fn)(iVar3 + sVar1,uVar4);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   iVar3 = menu_item_register(iVar2,0x2080011);
   iVar5 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar5 + 0x10);
-  uVar4 = alloc_two_word_pair_1045bc2e(auStack_10, (uint)*(ushort *)((int)param_1 + 0x5c) - ((int)(uint)_DAT_10567626/*ROM*/ >> 1), (uint)*(ushort *)((int)param_1 + 0x5e) - ((int)(uint)_DAT_10567628/*ROM*/ >> 1));
+  uVar4 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, (uint)*(ushort *)((int)param_1 + 0x5c) - ((int)(uint)_DAT_10567626/*ROM*/ >> 1), (uint)*(ushort *)((int)param_1 + 0x5e) - ((int)(uint)_DAT_10567628/*ROM*/ >> 1));
   (((vtbl_entry*)(iVar5))[2].fn)(iVar3 + sVar1,uVar4);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   iVar3 = menu_item_register(iVar2,0x2080010);
   iVar5 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar5 + 0x10);
-  uVar4 = alloc_two_word_pair_1045bc2e(auStack_10, ((uint)*(ushort *)((int)param_1 + 0x5c) + ((int)(uint)_DAT_10567626/*ROM*/ >> 1)) - (uint)_DAT_10567624/*ROM*/, (uint)*(ushort *)((int)param_1 + 0x5e) - ((int)(uint)_DAT_10567628/*ROM*/ >> 1));
+  uVar4 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, ((uint)*(ushort *)((int)param_1 + 0x5c) + ((int)(uint)_DAT_10567626/*ROM*/ >> 1)) - (uint)_DAT_10567624/*ROM*/, (uint)*(ushort *)((int)param_1 + 0x5e) - ((int)(uint)_DAT_10567628/*ROM*/ >> 1));
   (((vtbl_entry*)(iVar5))[2].fn)(iVar3 + sVar1,uVar4);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   iVar2 = menu_item_register(iVar2,0x2080003);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
   return;

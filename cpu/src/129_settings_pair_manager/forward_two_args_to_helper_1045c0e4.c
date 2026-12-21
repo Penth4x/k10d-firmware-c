@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void forward_two_args_to_helper_1045c0e4(uint32_t *param_1,uint32_t param_2)
 
 {
-  store_word_to_pointer_1045bd48(param_1,param_2);
+  gui_point_set_x((GuiPoint *)(void *)param_1, param_2);
   return;
 }

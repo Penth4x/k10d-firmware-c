@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "rtos_task.h"
 
 cls_10557c88 * cls_10557f3c_new(cls_10557f3c *obj)
@@ -30,7 +31,7 @@ cls_10557c88 * cls_10557f3c_new(cls_10557f3c *obj)
     cls_10559e7c_new((cls_10559e7c *)&((cls_10557c88 *)obj)->field24_0x30);
     cls_10599780_new((cls_10599780 *)&((cls_10557c88 *)obj)->field_0x58);
     cls_10559760_new((cls_10559760 *)&((cls_10557c88 *)obj)->field_0x80);
-    alloc_and_zero_two_words_1045c3bc(&((cls_10557c88 *)obj)->field_0xa8);
+    gui_size_new_default((GuiSize *)(void *)(uintptr_t)(&((cls_10557c88 *)obj)->field_0xa8));
     ((cls_10557c88 *)obj)->field_0xb0 = 0;
     ((cls_10557c88 *)obj)->field110_0xb4 = 0;
     ((cls_10557c88 *)obj)->field111_0xb8 = 0;

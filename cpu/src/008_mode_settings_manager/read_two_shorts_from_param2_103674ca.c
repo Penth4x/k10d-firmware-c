@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void read_two_shorts_from_param2_103674ca(void *menu_obj, void *src)
 
@@ -32,13 +33,13 @@ void read_two_shorts_from_param2_103674ca(void *menu_obj, void *src)
   cfg.uStack_1c = *(uint32_t *)((int)src + 0x24);
   cfg.uStack_18 = *(uint32_t *)((int)src + 0x28);
   copy_two_words_from_param2((int)scratch_words, (int)src);
-  word_val = return_first_word_1045c514(scratch_words);
+  word_val = gui_size_get_width((const GuiSize *)(const void *)scratch_words);
   cfg.uStack_14 = (short)word_val;
-  free_heap_if_flagged_1045c402(scratch_words, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_words, 2);
   copy_two_words_from_param2((int)scratch_words, (int)src);
-  word_val = read_struct_field_at_offset_4(scratch_words);
+  word_val = gui_size_get_height((const GuiSize *)(const void *)scratch_words);
   cfg.uStack_12 = (uint16_t)word_val;
-  free_heap_if_flagged_1045c402(scratch_words, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_words, 2);
   register_menu_item_with_data_1037dab4((cls_10558c04 *)((int)menu_obj + 0x20), 1, &cfg.uStack_20);
   return;
 }

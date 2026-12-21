@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 void write_six_param_config_block_10364da4(int obj)
@@ -36,16 +37,16 @@ void write_six_param_config_block_10364da4(int obj)
   else {
     cond_val = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
   }
-  word_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-  word_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  word_c = return_first_word_1045c514((uint32_t *)local_buf);
-  word_d = read_struct_field_at_offset_4(local_buf);
+  word_a = gui_size_get_width((const GuiSize *)(const void *)(0x80018058/*SDRAM*/));
+  word_b = gui_size_get_height((const GuiSize *)(const void *)(0x80018058/*SDRAM*/));
+  word_c = gui_size_get_width((const GuiSize *)(const void *)local_buf);
+  word_d = gui_size_get_height((const GuiSize *)(const void *)local_buf);
   *(uint16_t *)(local_buf + 2) = (uint16_t)word_d;
   *(uint16_t *)(local_buf + 6) = 100;
   playback_viewport_init((PlaybackViewport *)(uintptr_t)((void *)(obj + 0x23c)), word_a & 0xffff, word_b & 0xffff,
                                 word_c & 0xffff, *(uint16_t *)(local_buf + 2),
                                 *(uint16_t *)(local_buf + 6));
   playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)((char *)(obj + 0x23c)), cond_val);
-  free_heap_if_flagged_1045c402(local_buf, 2);
+  gui_size_delete((GuiSize *)(void *)local_buf, 2);
   return;
 }

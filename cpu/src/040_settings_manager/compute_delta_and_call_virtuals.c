@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -27,10 +29,10 @@ int compute_delta_and_call_virtuals(uint32_t param_1,int param_2,int param_3)
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].fn)
             (&frame_.auStack_28[0],((vtbl_entry*)(*(int *)(param_2 + 0xc)))[5].adj + param_2);
   frame_.puStack_34 = &frame_.auStack_28[0];
-  iVar3 = return_first_word_1045c514(frame_.puStack_34);
+  iVar3 = gui_size_get_width((const GuiSize *)(const void *)frame_.puStack_34);
   (((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].fn)
             (frame_.auStack_20,((vtbl_entry*)(*(int *)(param_2 + 0xc)))[3].adj + param_2);
-  store_word_to_pointer_1045bd48((uint32_t *)frame_.auStack_20,param_3 - iVar3);
+  gui_point_set_x((GuiPoint *)(void *)frame_.auStack_20, param_3 - iVar3);
   iVar2 = *(int *)(param_2 + 0xc);
   sVar1 = *(short *)(iVar2 + 0x10);
   iVar5 = 8;
@@ -40,8 +42,8 @@ int compute_delta_and_call_virtuals(uint32_t param_1,int param_2,int param_3)
     iVar5 = iVar4;
   } while (iVar4 != 0);
   (((vtbl_entry*)(iVar2))[2].fn)(sVar1 + param_2,frame_.auStack_30);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_30,2);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_20,2);
-  free_heap_if_flagged_1045c402(frame_.puStack_34,2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_30, 2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_20, 2);
+  gui_size_delete((GuiSize *)(void *)frame_.puStack_34, 2);
   return param_3 - iVar3;
 }

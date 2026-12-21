@@ -13,12 +13,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 int increment_callee_result_1045c1de(void *param_1)
 
 {
   int iVar1;
   
-  iVar1 = read_struct_field_at_offset_4((char *)((int)param_1 + 8));
+  iVar1 = gui_size_get_height((const GuiSize *)(const void *)((int)param_1 + 8));
   return iVar1 + 1;
 }

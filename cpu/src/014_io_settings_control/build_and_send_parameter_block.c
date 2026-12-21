@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "playback_viewport.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55,9 +57,9 @@ void build_and_send_parameter_block(int param_1)
   playback_viewport_get_pan_offset((void *)(uintptr_t)(frame_.auStack_28),(PlaybackViewport *)(uintptr_t)((int)puVar3));
   *puVar5 = (uintptr_t)(frame_.auStack_28);
   configure_four_region_objects(iVar4,(uint)bVar1,frame_.auStack_38,frame_.auStack_30,(uint32_t *)*puVar5);
-  free_heap_if_flagged_1045c402(frame_.auStack_28,2);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_30,2);
-  free_heap_if_flagged_1045c402(frame_.auStack_38,2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_28, 2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_30, 2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_38, 2);
   update_two_short_fields_and_flag(param_1);
   return;
 }

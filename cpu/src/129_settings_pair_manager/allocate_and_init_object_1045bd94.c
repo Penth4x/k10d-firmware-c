@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 int allocate_and_init_object_1045bd94(uint32_t *obj,int field_a,int field_b,int field_c,int field_d)
 
@@ -22,13 +24,13 @@ int allocate_and_init_object_1045bd94(uint32_t *obj,int field_a,int field_b,int 
 
   if ((obj != (uint32_t *)0x0) ||
      (obj = (uint32_t *)heap_alloc((void *)0x10), obj != (uint32_t *)0x0)) {
-    alloc_and_zero_two_words_1045bc0e(obj);
+    gui_point_new_default((GuiPoint *)(void *)obj);
     obj_second_half = obj + 2;
-    alloc_and_zero_two_words_1045c3bc(obj_second_half);
-    store_word_to_pointer_1045bd48(obj,field_a);
-    write_field_at_offset_four_1045bd50(obj,field_b);
-    store_value_to_pointer_1045c510(obj_second_half,field_c - field_a);
-    write_field_at_offset_four_1045c518(obj_second_half,field_d - field_b);
+    gui_size_new_default((GuiSize *)(void *)obj_second_half);
+    gui_point_set_x((GuiPoint *)(void *)obj, field_a);
+    gui_point_set_y((GuiPoint *)(void *)obj, field_b);
+    gui_size_set_width((GuiSize *)(void *)obj_second_half, field_c - field_a);
+    gui_size_set_height((GuiSize *)(void *)obj_second_half, field_d - field_b);
   }
   return (int)obj;
 }

@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void setup_menu_item_with_split(int param_1)
@@ -44,10 +46,10 @@ void setup_menu_item_with_split(int param_1)
             (frame_.auStack_28,((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[3].adj + iVar6);
   (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].fn)
             (frame_.auStack_20,iVar6 + ((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[5].adj);
-  uVar7 = read_first_word_1045bd4c(frame_.auStack_28);
-  uVar8 = get_second_word_of_struct(frame_.auStack_28);
-  uVar9 = return_first_word_1045c514(frame_.auStack_20);
-  iVar6 = read_struct_field_at_offset_4(frame_.auStack_20);
+  uVar7 = gui_point_get_x((const GuiPoint *)(const void *)frame_.auStack_28);
+  uVar8 = gui_point_get_y((const GuiPoint *)(const void *)frame_.auStack_28);
+  uVar9 = gui_size_get_width((const GuiSize *)(const void *)frame_.auStack_20);
+  iVar6 = gui_size_get_height((const GuiSize *)(const void *)frame_.auStack_20);
   compute_window_split_offsets((uint32_t *)(param_1),iVar6,*(uint16_t *)(param_1 + 0x62),*(uint16_t *)(param_1 + 100));
   uVar2 = *(uint *)(param_1 + 0x28);
   uVar3 = *(uint *)(param_1 + 0x2c);
@@ -76,7 +78,7 @@ void setup_menu_item_with_split(int param_1)
     pcVar5(sVar1 + iVar10,0,uVar7,uVar8 + (uVar3 & 0xffff) & 0xffff,(uint16_t)(uVar4),(uint16_t)((short)uVar2));
     (((vtbl_entry*)(*(int *)(iVar10 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar10 + 0xc) + 8) + iVar10,1);
   }
-  free_heap_if_flagged_1045c402(frame_.auStack_20,2);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_28,2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_20, 2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_28, 2);
   return;
 }

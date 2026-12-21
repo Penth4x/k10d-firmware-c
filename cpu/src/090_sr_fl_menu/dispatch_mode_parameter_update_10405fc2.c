@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
@@ -51,13 +52,13 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].fn)
             (&_cfg_58.uStack_58,iVar3 + ((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[3].adj);
   puVar2 = _cfg_58.auStack_54 + 1;
-  alloc_two_word_pair_1045bc2e(puVar2,0,0);
+  gui_point_new((GuiPoint *)(void *)puVar2, 0, 0);
   switch(param_2) {
   case 0:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x36,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x36, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -67,14 +68,14 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_40);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_40,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_40, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   case 1:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x42,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x42, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -84,14 +85,14 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_38);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_38,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_38, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   case 2:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x4e,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x4e, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -101,14 +102,14 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_30);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_30,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_30, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   case 3:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,2);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x5a,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x5a, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -118,14 +119,14 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_28);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_28,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_28, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   case 4:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x66,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x66, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -135,14 +136,14 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_20);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_20,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_20, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   case 5:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x72,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x72, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -152,14 +153,14 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_18);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_18,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_18, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   case 6:
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].fn)(((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[29].adj + iVar4,6);
-    iVar3 = read_first_word_1045bd4c(&_cfg_58.uStack_58);
-    iVar5 = get_second_word_of_struct(&_cfg_58.uStack_58);
-    store_two_words_to_memory(puVar2,iVar3 + 0x7e,iVar5 + 0x18);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    iVar5 = gui_point_get_y((const GuiPoint *)(const void *)&_cfg_58.uStack_58);
+    gui_point_set((GuiPoint *)(void *)puVar2, iVar3 + 0x7e, iVar5 + 0x18);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
     iVar3 = 8;
@@ -169,12 +170,12 @@ void dispatch_mode_parameter_update_10405fc2(int param_1,uint32_t param_2)
       iVar3 = iVar6;
     } while (iVar6 != 0);
     (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar4,_cfg_58.local_10);
-    free_heap_block_if_flagged_1045bc54(_cfg_58.local_10,2);
+    gui_point_delete((GuiPoint *)(void *)_cfg_58.local_10, 2);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar4 + 0xc) + 8) + iVar4,1);
     break;
   default:
   }
-  free_heap_block_if_flagged_1045bc54(puVar2,2);
-  free_heap_block_if_flagged_1045bc54(&_cfg_58.uStack_58,2);
+  gui_point_delete((GuiPoint *)(void *)puVar2, 2);
+  gui_point_delete((GuiPoint *)(void *)&_cfg_58.uStack_58, 2);
   return;
 }

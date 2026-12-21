@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void initialize_object_pointers(void)
 
@@ -31,7 +32,7 @@ void initialize_object_pointers(void)
   prepend_to_singly_linked_list((uint32_t *)(0x800043dc/*SDRAM*/));
   get_lens_fw_update_status((void *)0x80015f18, 0x10, 0x214, (vec_ctor_fn)cls_105b9458_new);
   prepend_to_singly_linked_list((uint32_t *)(0x800043ec/*SDRAM*/));
-  alloc_and_zero_two_words_1045c3bc((uint32_t *)(0x80018058/*SDRAM*/));
+  gui_size_new_default((GuiSize *)(void *)(0x80018058/*SDRAM*/));
   prepend_to_singly_linked_list((uint32_t *)(0x800043fc/*SDRAM*/));
   cls_10559b1c_new((cls_10559b1c *)0x80018060/*SDRAM*/);
   prepend_to_singly_linked_list((uint32_t *)(0x8000440c/*SDRAM*/));

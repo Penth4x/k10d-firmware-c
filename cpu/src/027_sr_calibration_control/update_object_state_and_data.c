@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -35,13 +36,13 @@ void update_object_state_and_data(int param_1)
   cfg_buf.uStack_1c = _DAT_80015d28/*SDRAM*/;
   cfg_buf.uStack_18 = _DAT_80015d2c/*SDRAM*/;
   copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
-  word_val = return_first_word_1045c514(scratch_buf);
+  word_val = gui_size_get_width((const GuiSize *)(const void *)scratch_buf);
   cfg_buf.uStack_14 = (short)word_val;
-  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_buf, 2);
   copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
-  word_val = read_struct_field_at_offset_4(scratch_buf);
+  word_val = gui_size_get_height((const GuiSize *)(const void *)scratch_buf);
   cfg_buf.uStack_12 = (uint16_t)word_val;
-  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_buf, 2);
   vtbl_ptr = **(int **)(param_1 + 0x2c);
   ((vtbl_entry *)vtbl_ptr)[15].fn((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry *)vtbl_ptr)[15].adj, 0);
   vtbl_ptr = **(int **)(param_1 + 0x2c);

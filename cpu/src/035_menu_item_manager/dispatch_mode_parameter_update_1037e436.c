@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void dispatch_mode_parameter_update_1037e436(int menu_id, uint32_t case_index)
@@ -37,90 +38,90 @@ void dispatch_mode_parameter_update_1037e436(int menu_id, uint32_t case_index)
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].fn)
             (buf_a, obj_a + ((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].adj);
   pair_buf = pair_words + 1;
-  alloc_two_word_pair_1045bc2e(pair_buf, 0, 0);
+  gui_point_new((GuiPoint *)(void *)pair_buf, 0, 0);
   switch (case_index) {
   case 0:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(buf_a);
-    vtbl_b = get_second_word_of_struct(buf_a);
-    store_two_words_to_memory(pair_buf, obj_a + 0x5e, vtbl_b + 8);
+    obj_a = gui_point_get_x((const GuiPoint *)(const void *)buf_a);
+    vtbl_b = gui_point_get_y((const GuiPoint *)(const void *)buf_a);
+    gui_point_set((GuiPoint *)(void *)pair_buf, obj_a + 0x5e, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
     scratch_pair[1] = pair_buf[1];
     scratch_pair[0] = pair_buf[0];
     (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
-    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 1:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(buf_a);
-    vtbl_b = get_second_word_of_struct(buf_a);
-    store_two_words_to_memory(pair_buf, obj_a + 0xbe, vtbl_b + 8);
+    obj_a = gui_point_get_x((const GuiPoint *)(const void *)buf_a);
+    vtbl_b = gui_point_get_y((const GuiPoint *)(const void *)buf_a);
+    gui_point_set((GuiPoint *)(void *)pair_buf, obj_a + 0xbe, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
     scratch_pair[1] = pair_buf[1];
     scratch_pair[0] = pair_buf[0];
     (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
-    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 2:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(buf_a);
-    vtbl_b = get_second_word_of_struct(buf_a);
-    store_two_words_to_memory(pair_buf, obj_a + 0xa6, vtbl_b + 8);
+    obj_a = gui_point_get_x((const GuiPoint *)(const void *)buf_a);
+    vtbl_b = gui_point_get_y((const GuiPoint *)(const void *)buf_a);
+    gui_point_set((GuiPoint *)(void *)pair_buf, obj_a + 0xa6, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
     scratch_pair[1] = pair_buf[1];
     scratch_pair[0] = pair_buf[0];
     (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
-    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 3:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(buf_a);
-    vtbl_b = get_second_word_of_struct(buf_a);
-    store_two_words_to_memory(pair_buf, obj_a + 0xd4, vtbl_b + 8);
+    obj_a = gui_point_get_x((const GuiPoint *)(const void *)buf_a);
+    vtbl_b = gui_point_get_y((const GuiPoint *)(const void *)buf_a);
+    gui_point_set((GuiPoint *)(void *)pair_buf, obj_a + 0xd4, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
     scratch_pair[1] = pair_buf[1];
     scratch_pair[0] = pair_buf[0];
     (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
-    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 4:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(buf_a);
-    vtbl_b = get_second_word_of_struct(buf_a);
-    store_two_words_to_memory(pair_buf, obj_a + 0x76, vtbl_b + 8);
+    obj_a = gui_point_get_x((const GuiPoint *)(const void *)buf_a);
+    vtbl_b = gui_point_get_y((const GuiPoint *)(const void *)buf_a);
+    gui_point_set((GuiPoint *)(void *)pair_buf, obj_a + 0x76, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
     scratch_pair[1] = pair_buf[1];
     scratch_pair[0] = pair_buf[0];
     (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
-    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 5:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    obj_a = read_first_word_1045bd4c(buf_a);
-    vtbl_b = get_second_word_of_struct(buf_a);
-    store_two_words_to_memory(pair_buf, obj_a + 0x8e, vtbl_b + 8);
+    obj_a = gui_point_get_x((const GuiPoint *)(const void *)buf_a);
+    vtbl_b = gui_point_get_y((const GuiPoint *)(const void *)buf_a);
+    gui_point_set((GuiPoint *)(void *)pair_buf, obj_a + 0x8e, vtbl_b + 8);
     vtbl_b = *(int *)(obj_b + 0xc);
     adj_b = *(short *)(vtbl_b + 0x10);
     scratch_pair[1] = pair_buf[1];
     scratch_pair[0] = pair_buf[0];
     (((vtbl_entry *)(vtbl_b))[2].fn)(adj_b + obj_b, scratch_pair);
-    free_heap_block_if_flagged_1045bc54(scratch_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)scratch_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   default:
     break;
   }
-  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
-  free_heap_block_if_flagged_1045bc54(buf_a, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)buf_a, 2);
   return;
 }

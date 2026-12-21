@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void init_and_register_object_pair(void)
 {
@@ -16,15 +17,15 @@ void init_and_register_object_pair(void)
   uint32_t first_word;
   uint32_t field_at_4;
 
-  alloc_and_zero_two_words_1045c3bc(pair);
+  gui_size_new_default((GuiSize *)(void *)pair);
   sram_block_ptr = (uint32_t *)get_or_init_sram_block_1052b6fc();
   init_object_with_two_ids_1052b824(obj, sram_block_ptr);
   pair[1] = obj[1];
   pair[0] = obj[0];
-  free_heap_if_flagged_1045c402(obj, 2);
-  first_word = return_first_word_1045c514(pair);
-  field_at_4 = read_struct_field_at_offset_4(pair);
-  write_two_words_to_memory((void *)0x80018058/*SDRAM*/, first_word, field_at_4);
-  free_heap_if_flagged_1045c402(pair, 2);
+  gui_size_delete((GuiSize *)(void *)obj, 2);
+  first_word = gui_size_get_width((const GuiSize *)(const void *)pair);
+  field_at_4 = gui_size_get_height((const GuiSize *)(const void *)pair);
+  gui_size_set((GuiSize *)(void *)(0x80018058/*SDRAM*/), first_word, field_at_4);
+  gui_size_delete((GuiSize *)(void *)pair, 2);
   return;
 }

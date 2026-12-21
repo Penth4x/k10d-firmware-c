@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_text_label_widget.h"
 #include "gui_factory.h"
 #include "gui_component.h"
@@ -69,9 +71,9 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   template_obj = (void *)gui_factory_create_component((GuiComponentFactory *)(mgr->field_0x24),(void *)0x3110001,(void *)(0),(void *)(0));
   (((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].fn)
             (vtbl_out,(int)((vtbl_entry*)(*(int *)((int)template_obj + 0xc)))[5].adj + (int)template_obj);
-  field_a = return_first_word_1045c514(vtbl_out);
-  field_b = read_struct_field_at_offset_4(vtbl_out);
-  alloc_two_word_pair_1045bc2e(pair_buf + 1,(0x240U - field_a >> 1) + 0x20,(0x1b0U - field_b >> 1) + 0x18);
+  field_a = gui_size_get_width((const GuiSize *)(const void *)vtbl_out);
+  field_b = gui_size_get_height((const GuiSize *)(const void *)vtbl_out);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(pair_buf + 1), (0x240U - field_a >> 1) + 0x20, (0x1b0U - field_b >> 1) + 0x18);
   field_b = *(int *)((int)template_obj + 0xc);
   sub_offset = *(short *)(field_b + 0x10);
   field_a = 8;
@@ -81,7 +83,7 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
     field_a = iVar35;
   } while (iVar35 != 0);
   (((vtbl_entry*)(field_b))[2].fn)((int)sub_offset + (int)template_obj,copy_buf);
-  free_heap_block_if_flagged_1045bc54(copy_buf,2);
+  gui_point_delete((GuiPoint *)(void *)copy_buf, 2);
   item_02 = (void *)gui_factory_create_component((GuiComponentFactory *)(mgr->field_0x24),(void *)0x3110002,(void *)0x20,(void *)0x78);
   gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(item_02),0x240,1);
   gui_text_label_widget_set_v_layout((GuiTextLabelWidget *)(uintptr_t)(item_02),0x90,1);
@@ -182,7 +184,7 @@ void allocate_and_register_object_array(cls_10559b1c *mgr,uint32_t unused_param_
   gui_container_add_child(base_obj,pvVar31,pvVar33,reg_height);
   gui_container_add_child(base_obj,pvVar32,pvVar33,reg_height);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)mgr,base_obj);
-  free_heap_block_if_flagged_1045bc54(pair_buf + 1,2);
-  free_heap_if_flagged_1045c402(vtbl_out,2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(pair_buf + 1), 2);
+  gui_size_delete((GuiSize *)(void *)vtbl_out, 2);
   return;
 }

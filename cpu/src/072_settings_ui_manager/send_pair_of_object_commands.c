@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "camera_settings_store.h"
 #include "ui_screen_base.h"
 
@@ -38,32 +39,32 @@ uint32_t send_pair_of_object_commands(cls_105960c0 *param_1,int param_2)
       iVar2 = menu_item_register((int)param_1->field_0x0,0x193000a);
       iVar4 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
-      uVar3 = alloc_two_word_pair_1045bc2e(frame_.auStack_18,0x1e8,0x198);
+      uVar3 = (void *)gui_point_new((GuiPoint *)(void *)frame_.auStack_18, 0x1e8, 0x198);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar2,uVar3);
-      free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
+      gui_point_delete((GuiPoint *)(void *)frame_.auStack_18, 2);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
       iVar2 = menu_item_register((int)param_1->field_0x0,0x193000b);
       iVar4 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
-      uVar3 = alloc_two_word_pair_1045bc2e(frame_.auStack_18,0x230,0x198);
+      uVar3 = (void *)gui_point_new((GuiPoint *)(void *)frame_.auStack_18, 0x230, 0x198);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar2,uVar3);
-      free_heap_block_if_flagged_1045bc54(frame_.auStack_18,2);
+      gui_point_delete((GuiPoint *)(void *)frame_.auStack_18, 2);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
     else {
       iVar2 = menu_item_register((int)param_1->field_0x0,0x193000a);
       iVar4 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
-      uVar3 = alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x1b8,0x198);
+      uVar3 = (void *)gui_point_new((GuiPoint *)(void *)frame_.auStack_10, 0x1b8, 0x198);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar2,uVar3);
-      free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
+      gui_point_delete((GuiPoint *)(void *)frame_.auStack_10, 2);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
       iVar2 = menu_item_register((int)param_1->field_0x0,0x193000b);
       iVar4 = *(int *)(iVar2 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
-      uVar3 = alloc_two_word_pair_1045bc2e(frame_.auStack_10,0x200,0x198);
+      uVar3 = (void *)gui_point_new((GuiPoint *)(void *)frame_.auStack_10, 0x200, 0x198);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar2,uVar3);
-      free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
+      gui_point_delete((GuiPoint *)(void *)frame_.auStack_10, 2);
       (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     }
   }

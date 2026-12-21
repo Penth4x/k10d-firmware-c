@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_rect.h"
 #include "lib911_fcmp.h"
 #include "ui_screen_base.h"
@@ -56,25 +58,25 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
   (((vtbl_entry*)(*(int *)(handle_b + 0xc)))[1].fn)(*(short *)(*(int *)(handle_b + 0xc) + 8) + handle_b,0);
   (((vtbl_entry*)(*(int *)(handle_c + 0xc)))[1].fn)(*(short *)(*(int *)(handle_c + 0xc) + 8) + handle_c,0);
   pair_a = region_buf + 1;
-  alloc_two_word_pair_1045c3dc((uint32_t *)pair_a, 0, 0);
+  gui_size_new((GuiSize *)(void *)pair_a, 0, 0);
   pair_b = region_buf + 3;
-  alloc_two_word_pair_1045c3dc((uint32_t *)pair_b, 0, 0);
+  gui_size_new((GuiSize *)(void *)pair_b, 0, 0);
   pair_c = region_buf + 5;
-  alloc_two_word_pair_1045bc2e((uint32_t *)pair_c, 0, 0);
+  gui_point_new((GuiPoint *)(void *)pair_c, 0, 0);
   pair_d = region_buf + 7;
-  alloc_two_word_pair_1045bc2e((uint32_t *)pair_d, 0, 0);
+  gui_point_new((GuiPoint *)(void *)pair_d, 0, 0);
   flag_disabled = enable_flag == 0;
   if (!(bool)flag_disabled) {
-    tmp_val = return_first_word_1045c514(src_region_a);
+    tmp_val = gui_size_get_width((const GuiSize *)(const void *)src_region_a);
     tmp_i = compute_log2_index(tmp_val);
-    tmp_val = read_struct_field_at_offset_4((void *)src_region_a);
+    tmp_val = gui_size_get_height((const GuiSize *)(const void *)src_region_a);
     tmp_i2 = compute_log2_index(tmp_val);
     tmp_val2 = compare_version_fields(tmp_i,tmp_i2);
     if (lib911_fcmp(tmp_val2,0x3f800000) <= 0) {   /* stock: __cmpf vs 1.0f; bls */
-      tmp_val = read_struct_field_at_offset_4((void *)src_region_a);
+      tmp_val = gui_size_get_height((const GuiSize *)(const void *)src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val2 = compute_float_division(tmp_i,0x3c088889);
-      tmp_val = return_first_word_1045c514(src_region_a);
+      tmp_val = gui_size_get_width((const GuiSize *)(const void *)src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val = compare_version_fields(tmp_i,tmp_val2);
       tmp_i = count_leading_zeros(tmp_val);
@@ -83,32 +85,32 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
       region_a_size = 0x150;
     }
     else {
-      tmp_val = return_first_word_1045c514(src_region_a);
+      tmp_val = gui_size_get_width((const GuiSize *)(const void *)src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val2 = compute_float_division(tmp_i,0x3c088889);
       region_b_size = 0x78;
-      tmp_val = read_struct_field_at_offset_4((void *)src_region_a);
+      tmp_val = gui_size_get_height((const GuiSize *)(const void *)src_region_a);
       tmp_i = compute_log2_index(tmp_val);
       tmp_val = compare_version_fields(tmp_i,tmp_val2);
       tmp_i = count_leading_zeros(tmp_val);
       region_a_offset = tmp_i + 1U & 0xfffffffe;
       region_a_size = 0x1c8 - region_a_offset;
     }
-    tmp_val = read_first_word_1045bd4c(region_buf[0]);
+    tmp_val = gui_point_get_x((const GuiPoint *)(const void *)(uintptr_t)(region_buf[0]));
     tmp_val = negate_signed_integer(tmp_val);
     tmp_val = compare_version_fields(tmp_val,tmp_val2);
     tmp_i = count_leading_zeros(tmp_val);
-    tmp_val = get_second_word_of_struct(region_buf[0]);
+    tmp_val = gui_point_get_y((const GuiPoint *)(const void *)(uintptr_t)(region_buf[0]));
     tmp_val = negate_signed_integer(tmp_val);
     tmp_val = compare_version_fields(tmp_val,tmp_val2);
     tmp_i2 = count_leading_zeros(tmp_val);
     region_c_size = tmp_i + 0x21U & 0xfffffffe;
     region_c_offset = tmp_i2 + region_a_size + 1 & 0xfffffffe;
-    tmp_val = return_first_word_1045c514(src_region_c);
+    tmp_val = gui_size_get_width((const GuiSize *)(const void *)src_region_c);
     tmp_i = compute_log2_index(tmp_val);
     tmp_val = compare_version_fields(tmp_i,tmp_val2);
     tmp_i = count_leading_zeros(tmp_val);
-    tmp_val = read_struct_field_at_offset_4(src_region_c);
+    tmp_val = gui_size_get_height((const GuiSize *)(const void *)src_region_c);
     tmp_i2 = compute_log2_index(tmp_val);
     tmp_val = compare_version_fields(tmp_i2,tmp_val2);
     tmp_i2 = count_leading_zeros(tmp_val);
@@ -122,53 +124,53 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
        (region_c_offset = ((region_a_size + region_a_offset) - (region_c_offset + tmp_val)) + region_c_offset, region_c_offset < region_a_size)) {
       tmp_val = region_a_offset;
     }
-    store_word_to_pointer_1045bd48((uint32_t *)pair_c, 0x20);
-    write_field_at_offset_four_1045bd50((uint32_t *)pair_c, region_a_size);
-    store_value_to_pointer_1045c510((uint32_t *)pair_a, region_b_size);
-    write_field_at_offset_four_1045c518((uint32_t *)pair_a, region_a_offset);
-    store_word_to_pointer_1045bd48((uint32_t *)pair_d, region_c_size);
-    write_field_at_offset_four_1045bd50((uint32_t *)pair_d, region_c_offset);
-    store_value_to_pointer_1045c510((uint32_t *)pair_b, region_b_offset);
-    write_field_at_offset_four_1045c518((uint32_t *)pair_b, tmp_val);
+    gui_point_set_x((GuiPoint *)(void *)pair_c, 0x20);
+    gui_point_set_y((GuiPoint *)(void *)pair_c, region_a_size);
+    gui_size_set_width((GuiSize *)(void *)pair_a, region_b_size);
+    gui_size_set_height((GuiSize *)(void *)pair_a, region_a_offset);
+    gui_point_set_x((GuiPoint *)(void *)pair_d, region_c_size);
+    gui_point_set_y((GuiPoint *)(void *)pair_d, region_c_offset);
+    gui_size_set_width((GuiSize *)(void *)pair_b, region_b_offset);
+    gui_size_set_height((GuiSize *)(void *)pair_b, tmp_val);
     call_helper_and_set_flag_104cf6c8((int *)(handle_a),(uint16_t)(2));
     tmp_i2 = *(int *)(handle_a + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
     scratch_a[1] = *(uint32_t *)(pair_c + 1);
     scratch_a[0] = *(uint32_t *)pair_c;
     (((vtbl_entry*)(tmp_i2))[2].fn)(vtbl_adj + handle_a,scratch_a);
-    free_heap_block_if_flagged_1045bc54(scratch_a,2);
+    gui_point_delete((GuiPoint *)(void *)scratch_a, 2);
     scratch_c[1] = *(uint32_t *)(pair_a + 1);
     scratch_c[0] = *(uint32_t *)pair_a;
     gui_rect_set_size((GuiRect *)(void *)((handle_a)),(uint32_t *)(scratch_c));
-    free_heap_if_flagged_1045c402(scratch_c,2);
+    gui_size_delete((GuiSize *)(void *)scratch_c, 2);
     tmp_i2 = *(int *)(handle_b + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
     scratch_a[1] = *(uint32_t *)(pair_c + 1);
     scratch_a[0] = *(uint32_t *)pair_c;
     (((vtbl_entry*)(tmp_i2))[2].fn)(vtbl_adj + handle_b,scratch_a);
-    free_heap_block_if_flagged_1045bc54(scratch_a,2);
+    gui_point_delete((GuiPoint *)(void *)scratch_a, 2);
     scratch_c[1] = *(uint32_t *)(pair_a + 1);
     scratch_c[0] = *(uint32_t *)pair_a;
     gui_rect_set_size((GuiRect *)(void *)((handle_b)),(uint32_t *)(scratch_c));
-    free_heap_if_flagged_1045c402(scratch_c,2);
+    gui_size_delete((GuiSize *)(void *)scratch_c, 2);
     call_helper_and_set_flag_104cf6c8((int *)(handle_c),(uint16_t)(4));
     tmp_i2 = *(int *)(handle_c + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
     scratch_a[1] = *(uint32_t *)(pair_d + 1);
     scratch_a[0] = *(uint32_t *)pair_d;
     (((vtbl_entry*)(tmp_i2))[2].fn)(vtbl_adj + handle_c,scratch_a);
-    free_heap_block_if_flagged_1045bc54(scratch_a,2);
+    gui_point_delete((GuiPoint *)(void *)scratch_a, 2);
     scratch_c[1] = *(uint32_t *)(pair_b + 1);
     scratch_c[0] = *(uint32_t *)pair_b;
     gui_rect_set_size((GuiRect *)(void *)((handle_c)),(uint32_t *)(scratch_c));
-    free_heap_if_flagged_1045c402(scratch_c,2);
+    gui_size_delete((GuiSize *)(void *)scratch_c, 2);
     (((vtbl_entry*)(*(int *)(handle_a + 0xc)))[1].fn)(*(short *)(*(int *)(handle_a + 0xc) + 8) + handle_a,1);
     (((vtbl_entry*)(*(int *)(handle_b + 0xc)))[1].fn)(*(short *)(*(int *)(handle_b + 0xc) + 8) + handle_b,1);
     (((vtbl_entry*)(*(int *)(handle_c + 0xc)))[1].fn)(*(short *)(*(int *)(handle_c + 0xc) + 8) + handle_c,1);
   }
-  free_heap_block_if_flagged_1045bc54((void *)pair_d, 2);
-  free_heap_block_if_flagged_1045bc54((void *)pair_c, 2);
-  free_heap_if_flagged_1045c402((void *)pair_b, 2);
-  free_heap_if_flagged_1045c402((void *)pair_a, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_d, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_c, 2);
+  gui_size_delete((GuiSize *)(void *)pair_b, 2);
+  gui_size_delete((GuiSize *)(void *)pair_a, 2);
   return;
 }

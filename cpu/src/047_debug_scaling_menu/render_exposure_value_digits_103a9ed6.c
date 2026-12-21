@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103aa1b4) overlaps instruction at (ram,0x103aa1b2)
@@ -55,9 +56,9 @@ void render_exposure_value_digits_103a9ed6(int param_1,uint32_t param_2)
       iVar7 = menu_item_register(param_1 + 8,uVar4);
       iVar6 = *(int *)(iVar7 + 0xc);
       sVar1 = *(short *)(iVar6 + 0x10);
-      uVar5 = alloc_two_word_pair_1045bc2e(auStack_10,uStack_38 & 0xffff,0xd8);
+      uVar5 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, uStack_38 & 0xffff, 0xd8);
       (((vtbl_entry*)(iVar6))[2].fn)(iVar7 + sVar1,uVar5);
-      free_heap_block_if_flagged_1045bc54(auStack_10,2);
+      gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
       iVar7 = menu_item_register(param_1 + 8,uVar4);
       (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
     }
@@ -72,9 +73,9 @@ void render_exposure_value_digits_103a9ed6(int param_1,uint32_t param_2)
       iVar7 = menu_item_register(param_1 + 8,uVar4);
       iVar6 = *(int *)(iVar7 + 0xc);
       sVar1 = *(short *)(iVar6 + 0x10);
-      uVar5 = alloc_two_word_pair_1045bc2e(auStack_10,uStack_38 - 0x18 & 0xffff,0xd8);
+      uVar5 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, uStack_38 - 0x18 & 0xffff, 0xd8);
       (((vtbl_entry*)(iVar6))[2].fn)(iVar7 + sVar1,uVar5);
-      free_heap_block_if_flagged_1045bc54(auStack_10,2);
+      gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
       iVar7 = menu_item_register(param_1 + 8,uVar4);
       (((vtbl_entry*)(*(int *)(iVar7 + 0xc)))[1].fn)(iVar7 + *(short *)(*(int *)(iVar7 + 0xc) + 8),1);
     }

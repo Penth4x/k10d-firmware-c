@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void read_two_shorts_and_store_10392d36(int param_1)
 
@@ -25,13 +26,13 @@ void read_two_shorts_and_store_10392d36(int param_1)
   _cfg_20.uStack_1c = uRam8001a0a4;
   _cfg_20.uStack_18 = uRam8001a0a8;
   copy_two_words_from_param2((int)auStack_28,-0x7ffe5f80);
-  uVar1 = return_first_word_1045c514(auStack_28);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)auStack_28);
   _cfg_20.uStack_14 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28,2);
+  gui_size_delete((GuiSize *)(void *)auStack_28, 2);
   copy_two_words_from_param2((int)auStack_28,-0x7ffe5f80);
-  uVar1 = read_struct_field_at_offset_4(auStack_28);
+  uVar1 = gui_size_get_height((const GuiSize *)(const void *)auStack_28);
   _cfg_20.uStack_12 = (short)uVar1;
-  free_heap_if_flagged_1045c402(auStack_28,2);
+  gui_size_delete((GuiSize *)(void *)auStack_28, 2);
   copy_four_words_and_call_callback_10398366(param_1 + 0xc,&_cfg_20.uStack_20);
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void process_param_subobject(int param_1)
 
@@ -34,12 +35,12 @@ void process_param_subobject(int param_1)
     _cfg_28.uStack_24 = *(uint32_t *)(*(int *)(param_1 + 0x38) + 0x24);
     _cfg_28.uStack_20 = *(uint32_t *)(*(int *)(param_1 + 0x38) + 0x28);
     copy_two_words_from_param2((int)_cfg_28.auStack_18,*(int *)(param_1 + 0x38));
-    uVar1 = return_first_word_1045c514(_cfg_28.auStack_18);
+    uVar1 = gui_size_get_width((const GuiSize *)(const void *)_cfg_28.auStack_18);
     _cfg_28.uStack_1c = (short)uVar1;
-    uVar1 = read_struct_field_at_offset_4(_cfg_28.auStack_18);
+    uVar1 = gui_size_get_height((const GuiSize *)(const void *)_cfg_28.auStack_18);
     _cfg_28.uStack_1a = (short)uVar1;
     register_menu_item_with_data_1038f780((cls_1055a234 *)(param_1 + 0x464),1,&_cfg_28.uStack_28);
-    free_heap_if_flagged_1045c402(_cfg_28.auStack_18,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_28.auStack_18, 2);
   }
   return;
 }

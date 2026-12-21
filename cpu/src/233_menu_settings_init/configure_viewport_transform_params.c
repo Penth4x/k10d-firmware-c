@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 /* WARNING: Instruction at (ram,0x104c64c2) overlaps instruction at (ram,0x104c64c0)
@@ -116,9 +117,9 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
     iVar10 = iVar20;
   } while (iVar20 != 0);
   piVar6 = _cfg_300.aiStack_300 + 1;
-  uStack_30c = return_first_word_1045c514(piVar6);
+  uStack_30c = gui_size_get_width((const GuiSize *)(const void *)piVar6);
   uStack_30c = uStack_30c & 0xffff;
-  free_heap_if_flagged_1045c402(piVar6,2);
+  gui_size_delete((GuiSize *)(void *)piVar6, 2);
   playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_a8),(PlaybackViewport *)(uintptr_t)((void *)param_3));
   iVar10 = 8;
   do {
@@ -126,12 +127,12 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
     *(uint32_t *)((int)_cfg_300.aiStack_300 + iVar10) = *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0x210);
     iVar10 = iVar20;
   } while (iVar20 != 0);
-  uStack_310 = read_struct_field_at_offset_4(piVar6);
+  uStack_310 = gui_size_get_height((const GuiSize *)(const void *)piVar6);
   uStack_310 = uStack_310 & 0xffff;
-  free_heap_if_flagged_1045c402(piVar6,2);
-  iVar10 = return_first_word_1045c514(param_2);
+  gui_size_delete((GuiSize *)(void *)piVar6, 2);
+  iVar10 = gui_size_get_width((const GuiSize *)(const void *)param_2);
   uStack_302 = (uint16_t)(iVar10 - uStack_30c >> 1);
-  iVar10 = read_struct_field_at_offset_4(param_2);
+  iVar10 = gui_size_get_height((const GuiSize *)(const void *)param_2);
   uStack_306 = (uint16_t)(iVar10 - uStack_310 >> 1);
   _cfg_2d8.auStack_c[0] = *(uint16_t *)(param_3 + 0x50);
   _cfg_2d8.auStack_c[1] = *(uint16_t *)(param_3 + 0x52);
@@ -150,11 +151,11 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
       uVar8 = *(uint *)(iVar10 + 0xc) & 0xfffe;
       uVar4 = *(uint *)(iVar10 + 0x14) & 0xfffe;
       puVar18 = (uint32_t *)(param_4 + 0x2c);
-      uVar11 = return_first_word_1045c514(puVar18);
-      uVar12 = read_struct_field_at_offset_4(puVar18);
+      uVar11 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
+      uVar12 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
       if ((((uVar17 + uVar9 * 2 & 0xffff) == (uVar11 & 0xffff)) &&
           ((uVar4 + uVar8 * 2 & 0xffff) == (uVar12 & 0xffff))) && ((uVar9 == 0 && (uVar8 != 0)))) {
-        alloc_two_word_pair_1045c3dc(_cfg_2d8.auStack_a0,uVar17,uVar4);
+        gui_size_new((GuiSize *)(void *)_cfg_2d8.auStack_a0, uVar17, uVar4);
         iVar10 = compute_buffer_size_and_init((cls_105b9458 *)_cfg_2d8.auStack_2bc,_cfg_2d8.auStack_a0,2);
         if (iVar10 == 0) {
           if (*(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x10) == 2) {
@@ -166,7 +167,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           _cfg_300.aiStack_300[5] = *(int *)(param_4 + 0x24);
           _cfg_300.aiStack_300[6] = *(int *)(param_4 + 0x28);
           _cfg_300.aiStack_300[3] = *(int *)(param_4 + 0x1c);
-          uVar13 = return_first_word_1045c514(puVar18);
+          uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
           _cfg_300.uStack_2e4 = (uint16_t)uVar17;
           _cfg_300.uStack_2e2 = (uint16_t)uVar4;
           _cfg_300.uStack_2de = 0;
@@ -177,11 +178,11 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           _cfg_2d8.uStack_2d8 = *(uint32_t *)((char *)_cfg_2d8.auStack_2bc + 0x1c);
           puVar18 = (uint32_t *)(_cfg_2d8.auStack_2bc + 0x2c);
           _cfg_300.uStack_2e0 = (short)uVar13;
-          uVar13 = return_first_word_1045c514(puVar18);
+          uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
           _cfg_2d8.uStack_2c4 = (short)uVar13;
-          uVar13 = return_first_word_1045c514(puVar18);
+          uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
           _cfg_2d8.uStack_2c8 = (short)uVar13;
-          uVar13 = read_struct_field_at_offset_4(puVar18);
+          uVar13 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
           _cfg_2d8.uStack_2c2 = 0;
           _cfg_2d8.uStack_2c0 = 0;
           _cfg_2d8.uStack_2c6 = (short)uVar13;
@@ -190,8 +191,8 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
             playback_viewport_new((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
             cVar15 = read_byte_at_offset_104c2842(param_4 + 0x34,2);
             if (cVar15 == '\0') {
-              uStack_368 = return_first_word_1045c514(puVar18);
-              uVar13 = read_struct_field_at_offset_4(puVar18);
+              uStack_368 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
+              uVar13 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
               uVar7 = (uint16_t)uVar13;
             }
             else {
@@ -201,7 +202,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
             }
             uStack_368 = uStack_368 & 0xffff;
             playback_viewport_get_src_dim((void *)(uintptr_t)((int)(&_cfg_2d8.auStack_3c[0])), (PlaybackViewport *)(uintptr_t)((int)(param_3)));
-            uVar4 = return_first_word_1045c514(&_cfg_2d8.auStack_3c[0]);
+            uVar4 = gui_size_get_width((const GuiSize *)(const void *)(uintptr_t)(&_cfg_2d8.auStack_3c[0]));
             playback_viewport_get_src_dim((void *)(uintptr_t)((int)(_cfg_2d8.auStack_2c)), (PlaybackViewport *)(uintptr_t)((int)(param_3)));
             iVar10 = 8;
             do {
@@ -209,13 +210,13 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
               *(uint32_t *)((int)&_cfg_2d8.auStack_3c[1] + iVar10) = *(uint32_t *)(_cfg_2d8.auStack_2c + iVar10 + -4);
               iVar10 = iVar20;
             } while (iVar20 != 0);
-            uVar8 = read_struct_field_at_offset_4(_cfg_2d8.auStack_34);
+            uVar8 = gui_size_get_height((const GuiSize *)(const void *)_cfg_2d8.auStack_34);
             *(uint16_t *)((int)piVar21 + 2) = uVar7;
             *(uint16_t *)((int)piVar21 + 6) = 100;
             playback_viewport_init((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98),uVar4 & 0xffff,uVar8 & 0xffff,uStack_368,
                          *(uint16_t *)((int)piVar21 + 2),*(uint16_t *)((int)piVar21 + 6));
-            free_heap_if_flagged_1045c402(_cfg_2d8.auStack_34,2);
-            free_heap_if_flagged_1045c402(&_cfg_2d8.auStack_3c[0],2);
+            gui_size_delete((GuiSize *)(void *)_cfg_2d8.auStack_34, 2);
+            gui_size_delete((GuiSize *)(void *)(uintptr_t)(&_cfg_2d8.auStack_3c[0]), 2);
             if (*(char *)(param_1 + 0x6c) == '\0') {
               uVar13 = 5;
             }
@@ -224,32 +225,32 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
             }
             playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98),uVar13);
             playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_34),(PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
-            uStack_30c = return_first_word_1045c514((uint32_t *)_cfg_2d8.auStack_34);
+            uStack_30c = gui_size_get_width((const GuiSize *)(const void *)_cfg_2d8.auStack_34);
             uStack_30c = uStack_30c & 0xffff;
-            free_heap_if_flagged_1045c402(_cfg_2d8.auStack_34,2);
+            gui_size_delete((GuiSize *)(void *)_cfg_2d8.auStack_34, 2);
             playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_34),(PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
-            uStack_310 = read_struct_field_at_offset_4(_cfg_2d8.auStack_34);
+            uStack_310 = gui_size_get_height((const GuiSize *)(const void *)_cfg_2d8.auStack_34);
             uStack_310 = uStack_310 & 0xffff;
-            free_heap_if_flagged_1045c402(_cfg_2d8.auStack_34,2);
-            iVar10 = return_first_word_1045c514(param_2);
+            gui_size_delete((GuiSize *)(void *)_cfg_2d8.auStack_34, 2);
+            iVar10 = gui_size_get_width((const GuiSize *)(const void *)param_2);
             uStack_302 = (uint16_t)(iVar10 - uStack_30c >> 1);
-            iVar10 = read_struct_field_at_offset_4(param_2);
+            iVar10 = gui_size_get_height((const GuiSize *)(const void *)param_2);
             uStack_306 = (uint16_t)(iVar10 - uStack_310 >> 1);
-            uVar4 = return_first_word_1045c514(puVar18);
+            uVar4 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
             _cfg_2d8.auStack_c[0] = (uint16_t)(((uVar4 & 0xffff) << 8) / uStack_30c);
-            uVar4 = read_struct_field_at_offset_4(puVar18);
+            uVar4 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
             _cfg_2d8.auStack_c[1] = (uint16_t)(((uVar4 & 0xffff) << 8) / uStack_310);
-            uVar4 = return_first_word_1045c514(puVar18);
+            uVar4 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
             _cfg_2d8.auStack_24[0] = (int)(uVar4 & 0xffff) >> 1;
-            uVar4 = read_struct_field_at_offset_4(puVar18);
+            uVar4 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
             _cfg_2d8.auStack_24[1] = (int)(uVar4 & 0xffff) >> 1;
             puStack_35c = _cfg_2d8.auStack_2bc;
             playback_viewport_delete((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98),2);
-            free_heap_if_flagged_1045c402(_cfg_2d8.auStack_a0,2);
+            gui_size_delete((GuiSize *)(void *)_cfg_2d8.auStack_a0, 2);
             goto code_r0x104c6a34;
           }
         }
-        free_heap_if_flagged_1045c402(_cfg_2d8.auStack_a0,2);
+        gui_size_delete((GuiSize *)(void *)_cfg_2d8.auStack_a0, 2);
         goto code_r0x104c6de0;
       }
     }
@@ -268,11 +269,11 @@ code_r0x104c6a34:
     *(uint32_t *)(_cfg_2d8.auStack_2bc + _cfg_300.aiStack_300[0] + 0xe4) = *(uint32_t *)(param_5 + 0x28);
     *(uint32_t *)(_cfg_2d8.auStack_2bc + _cfg_300.aiStack_300[0] + 0xd8) = *(uint32_t *)(param_5 + 0x1c);
     puVar18 = (uint32_t *)(param_5 + 0x2c);
-    uVar13 = return_first_word_1045c514(puVar18);
+    uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xec) = (short)uVar13;
-    uVar13 = return_first_word_1045c514(puVar18);
+    uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xe8) = (short)uVar13;
-    uVar13 = read_struct_field_at_offset_4(puVar18);
+    uVar13 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xea) = (short)uVar13;
     *(uint16_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xee) = 0;
     *(uint16_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xf0) = 0;
@@ -287,11 +288,11 @@ code_r0x104c6a34:
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 200) = *(uint32_t *)(puStack_35c + 0x28);
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xbc) = *(uint32_t *)(puStack_35c + 0x1c);
     puVar19 = (uint32_t *)(puStack_35c + 0x2c);
-    uVar13 = return_first_word_1045c514(puVar19);
+    uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar19);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xd0) = (short)uVar13;
-    uVar13 = return_first_word_1045c514(puVar19);
+    uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar19);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xcc) = (short)uVar13;
-    uVar13 = read_struct_field_at_offset_4(puVar19);
+    uVar13 = gui_size_get_height((const GuiSize *)(const void *)puVar19);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xce) = (short)uVar13;
     *(uint16_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xd2) = 0;
     *(uint16_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xd4) = 0;
@@ -305,7 +306,7 @@ code_r0x104c6a34:
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xe0) = *(uint32_t *)(param_5 + 0x24);
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xe4) = *(uint32_t *)(param_5 + 0x28);
     *(uint32_t *)(_cfg_2d8.auStack_2bc + iVar10 + 0xd8) = *(uint32_t *)(param_5 + 0x1c);
-    uVar13 = return_first_word_1045c514(puVar18);
+    uVar13 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xec) = (short)uVar13;
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xe8) = (short)uStack_30c;
     *(short *)(_cfg_2d8.auStack_2bc + iVar10 + 0xea) = (short)uStack_310;

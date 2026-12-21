@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void dispatch_exposure_mode_command(int obj_base, int mode_code, int sub_mode, int cmd_flag)
@@ -115,6 +116,6 @@ void dispatch_exposure_mode_command(int obj_base, int mode_code, int sub_mode, i
     }
   }
 
-  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_buf, 2);
   return;
 }

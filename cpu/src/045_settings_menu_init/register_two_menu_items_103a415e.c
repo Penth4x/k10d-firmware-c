@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void register_two_menu_items_103a415e(void *param_1)
@@ -44,12 +46,12 @@ void register_two_menu_items_103a415e(void *param_1)
             (frame_.auStack_30,((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[5].adj + iVar2);
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
             (&_cfg_28.uStack_28,((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj + iVar3);
-  iVar4 = return_first_word_1045c514(&_cfg_28.uStack_28);
+  iVar4 = gui_size_get_width((const GuiSize *)(const void *)&_cfg_28.uStack_28);
   frame_.puStack_3c = frame_.auStack_30;
-  iVar5 = return_first_word_1045c514(frame_.puStack_3c);
-  alloc_two_word_pair_1045bc2e(_cfg_28.auStack_24 + 1,(0x260 - iVar4) - iVar5,0x198);
-  iVar4 = return_first_word_1045c514(&_cfg_28.uStack_28);
-  alloc_two_word_pair_1045bc2e(_cfg_28.auStack_24 + 3,0x260 - iVar4,0x198);
+  iVar5 = gui_size_get_width((const GuiSize *)(const void *)frame_.puStack_3c);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(_cfg_28.auStack_24 + 1), (0x260 - iVar4) - iVar5, 0x198);
+  iVar4 = gui_size_get_width((const GuiSize *)(const void *)&_cfg_28.uStack_28);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(_cfg_28.auStack_24 + 3), 0x260 - iVar4, 0x198);
   iVar5 = *(int *)(iVar2 + 0xc);
   sVar1 = *(short *)(iVar5 + 0x10);
   iVar4 = 8;
@@ -59,7 +61,7 @@ void register_two_menu_items_103a415e(void *param_1)
     iVar4 = iVar6;
   } while (iVar6 != 0);
   (((vtbl_entry*)(iVar5))[2].fn)(iVar2 + sVar1,frame_.auStack_38);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_38,2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_38, 2);
   iVar5 = *(int *)(iVar3 + 0xc);
   sVar1 = *(short *)(iVar5 + 0x10);
   iVar4 = 8;
@@ -69,10 +71,10 @@ void register_two_menu_items_103a415e(void *param_1)
     iVar4 = iVar2;
   } while (iVar2 != 0);
   (((vtbl_entry*)(iVar5))[2].fn)(sVar1 + iVar3,frame_.auStack_38);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_38,2);
-  free_heap_block_if_flagged_1045bc54(_cfg_28.auStack_24 + 3,2);
-  free_heap_block_if_flagged_1045bc54(_cfg_28.auStack_24 + 1,2);
-  free_heap_if_flagged_1045c402(&_cfg_28.uStack_28,2);
-  free_heap_if_flagged_1045c402(frame_.puStack_3c,2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_38, 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(_cfg_28.auStack_24 + 3), 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(_cfg_28.auStack_24 + 1), 2);
+  gui_size_delete((GuiSize *)(void *)&_cfg_28.uStack_28, 2);
+  gui_size_delete((GuiSize *)(void *)frame_.puStack_3c, 2);
   return;
 }

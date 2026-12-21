@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item, uint32_t *word_pair_src, uint32_t mode_index)
 
@@ -20,14 +21,14 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
 
   pair_buf = auStack_4c + 1;
   auStack_4c[0] = mode_index;
-  alloc_two_word_pair_1045bc2e(pair_buf, 0, 0);
+  gui_point_new((GuiPoint *)(void *)pair_buf, 0, 0);
   switch (auStack_4c[0]) {
   case 0:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 6);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x36, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x36, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -38,9 +39,9 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   case 1:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 6);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x42, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x42, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -51,9 +52,9 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   case 2:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 6);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x4e, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x4e, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -64,9 +65,9 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   case 3:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 2);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x5a, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x5a, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -77,9 +78,9 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   case 4:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 6);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x66, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x66, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -90,9 +91,9 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   case 5:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 6);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x72, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x72, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -103,9 +104,9 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
   case 6:
     ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].fn(
         ((vtbl_entry *)(*(int *)(menu_item + 0xc)))[29].adj + menu_item, 6);
-    first_word = read_first_word_1045bd4c(word_pair_src);
-    second_word = get_second_word_of_struct(word_pair_src);
-    store_two_words_to_memory(pair_buf, first_word + 0x7e, second_word + 0x18);
+    first_word = gui_point_get_x((const GuiPoint *)(const void *)word_pair_src);
+    second_word = gui_point_get_y((const GuiPoint *)(const void *)word_pair_src);
+    gui_point_set((GuiPoint *)(void *)pair_buf, first_word + 0x7e, second_word + 0x18);
     vtbl_base = *(int *)(menu_item + 0xc);
     this_adj = *(short *)(vtbl_base + 0x10);
     out_pair[1] = pair_buf[1];
@@ -118,8 +119,8 @@ void dispatch_mode_update_request_1038b660(uint32_t mode_obj_base, int menu_item
         *(short *)(*(int *)(menu_item + 0xc) + 8) + menu_item, 0);
     goto LAB_1038ba0c;
   }
-  free_heap_block_if_flagged_1045bc54(out_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)out_buf, 2);
 LAB_1038ba0c:
-  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_buf, 2);
   return;
 }

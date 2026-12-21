@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 #include "aligned_pool_buf.h"
 
@@ -79,8 +80,8 @@ void process_sensor_readout_buffers(int param_1)
     iVar13 = iVar15;
   } while (iVar15 != 0);
   puVar14 = frame_.auStack_310 + 1;
-  uVar11 = return_first_word_1045c514(puVar14);
-  free_heap_if_flagged_1045c402(puVar14,2);
+  uVar11 = gui_size_get_width((const GuiSize *)(const void *)puVar14);
+  gui_size_delete((GuiSize *)(void *)puVar14, 2);
   copy_two_words_from_param2((int)_cfg_304.auStack_e8,*(int *)(param_1 + 0x1f8));
   iVar13 = 8;
   do {
@@ -88,8 +89,8 @@ void process_sensor_readout_buffers(int param_1)
     *(uint32_t *)((int)frame_.auStack_310 + iVar13) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar13);
     iVar13 = iVar15;
   } while (iVar15 != 0);
-  uVar12 = read_struct_field_at_offset_4(puVar14);
-  free_heap_if_flagged_1045c402(puVar14,2);
+  uVar12 = gui_size_get_height((const GuiSize *)(const void *)puVar14);
+  gui_size_delete((GuiSize *)(void *)puVar14, 2);
   if ((uVar11 < 0x281) || (uVar12 < 0x1e1)) {
     frame_.uStack_38c = ((uVar11 >> 5) - 1) * 0x20;
     d1 = compute_lens_fw_crc32(uVar11);
@@ -115,8 +116,8 @@ void process_sensor_readout_buffers(int param_1)
       iVar13 = iVar15;
     } while (iVar15 != 0);
     puVar14 = _cfg_304.auStack_88 + 1;
-    frame_.uStack_38c = return_first_word_1045c514(puVar14);
-    free_heap_if_flagged_1045c402(puVar14,2);
+    frame_.uStack_38c = gui_size_get_width((const GuiSize *)(const void *)puVar14);
+    gui_size_delete((GuiSize *)(void *)puVar14, 2);
     playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_304.auStack_e8),(PlaybackViewport *)(uintptr_t)(_cfg_304.auStack_e0));
     iVar13 = 8;
     do {
@@ -124,12 +125,12 @@ void process_sensor_readout_buffers(int param_1)
       *(uint32_t *)((int)_cfg_304.auStack_88 + iVar13) = *(uint32_t *)((int)&_cfg_304.auStack_f0[1] + iVar13);
       iVar13 = iVar15;
     } while (iVar15 != 0);
-    frame_.uStack_388 = read_struct_field_at_offset_4(puVar14);
-    free_heap_if_flagged_1045c402(puVar14,2);
+    frame_.uStack_388 = gui_size_get_height((const GuiSize *)(const void *)puVar14);
+    gui_size_delete((GuiSize *)(void *)puVar14, 2);
     playback_viewport_delete((PlaybackViewport *)(uintptr_t)(_cfg_304.auStack_e0),2);
   }
   cls_105b9458_new(&_cfg_304.cStack_304);
-  alloc_two_word_pair_1045c3dc(&_cfg_304.auStack_f0[0],frame_.uStack_38c,frame_.uStack_388);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(&_cfg_304.auStack_f0[0]), frame_.uStack_38c, frame_.uStack_388);
   iVar13 = process_two_point_event(param_1,&_cfg_304.auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&_cfg_304.cStack_304);
   if (iVar13 != 0) {
     if (((*(uint *)(param_1 + 0x1fc) & 1) != 0) && (*(int *)(param_1 + 0x200) != 0)) {
@@ -143,7 +144,7 @@ void process_sensor_readout_buffers(int param_1)
       } while (iVar16 != 0);
       *piVar17 = (int)&frame_.auStack_10[0];
       build_exposure_param_block(uVar3,_cfg_304.cStack_304.field_0x20,_cfg_304.auStack_88 + 3,piVar7,(uint16_t *)*piVar17);
-      free_heap_if_flagged_1045c402(_cfg_304.auStack_88 + 3,2);
+      gui_size_delete((GuiSize *)(void *)(uintptr_t)(_cfg_304.auStack_88 + 3), 2);
       uVar11 = piVar7[frame_.auStack_10[0]];
       puVar14 = *(uint32_t **)(param_1 + 0x200);
       uVar1 = *(uint16_t *)(puVar14 + 1);
@@ -177,7 +178,7 @@ void process_sensor_readout_buffers(int param_1)
           } while (iVar16 != 0);
           *piVar17 = (int)&frame_.auStack_10[1];
           build_exposure_param_block(uVar3,uVar12,_cfg_304.auStack_30 + 1,piVar8,(uint16_t *)*piVar17);
-          free_heap_if_flagged_1045c402(_cfg_304.auStack_30 + 1,2);
+          gui_size_delete((GuiSize *)(void *)(uintptr_t)(_cfg_304.auStack_30 + 1), 2);
           if (piVar8[frame_.auStack_10[1]] != 0) {
             uVar11 = piVar8[frame_.auStack_10[1]];
           }
@@ -195,7 +196,7 @@ void process_sensor_readout_buffers(int param_1)
           } while (iVar16 != 0);
           *piVar17 = (int)&frame_.auStack_10[2];
           build_exposure_param_block(uVar3,uVar12,_cfg_304.auStack_30 + 3,piVar9,(uint16_t *)*piVar17);
-          free_heap_if_flagged_1045c402(_cfg_304.auStack_30 + 3,2);
+          gui_size_delete((GuiSize *)(void *)(uintptr_t)(_cfg_304.auStack_30 + 3), 2);
           if (uVar11 < (uint)piVar9[frame_.auStack_10[2]]) {
             uVar11 = piVar9[frame_.auStack_10[2]];
           }
@@ -206,7 +207,7 @@ void process_sensor_readout_buffers(int param_1)
           copy_two_words_from_param2((int)(_cfg_304.auStack_30 + 5),(int)&_cfg_304.cStack_304);
           *piVar17 = (int)&frame_.auStack_10[3];
           build_exposure_param_block(frame_.auStack_310[0],uVar12,_cfg_304.auStack_30 + 5,piVar10,(uint16_t *)*piVar17);
-          free_heap_if_flagged_1045c402(_cfg_304.auStack_30 + 5,2);
+          gui_size_delete((GuiSize *)(void *)(uintptr_t)(_cfg_304.auStack_30 + 5), 2);
           if (uVar11 < (uint)piVar10[frame_.auStack_10[3]]) {
             uVar11 = piVar10[frame_.auStack_10[3]];
           }
@@ -301,7 +302,7 @@ void process_sensor_readout_buffers(int param_1)
     *(uint32_t *)(param_1 + 0x214) = 1;
   }
   *(uint32_t *)(param_1 + 0x210) = 0xc0017;
-  free_heap_if_flagged_1045c402(&_cfg_304.auStack_f0[0],2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(&_cfg_304.auStack_f0[0]), 2);
   cls_105b9458_delete(&_cfg_304.cStack_304,2);
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void apply_context_state_flags(void *param_1)
@@ -117,9 +118,9 @@ void apply_context_state_flags(void *param_1)
     iVar4 = menu_item_register(iVar9,0x2010027);
     iVar5 = *(int *)(iVar4 + 0xc);
     sVar1 = *(short *)(iVar5 + 0x10);
-    uVar6 = alloc_two_word_pair_1045bc2e(frame_.auStack_10,(10 - uVar7) * 0x18 + 0x20 & 0xffff,0x108);
+    uVar6 = (void *)gui_point_new((GuiPoint *)(void *)frame_.auStack_10, (10 - uVar7) * 0x18 + 0x20 & 0xffff, 0x108);
     (((vtbl_entry*)(iVar5))[2].fn)(iVar4 + sVar1,uVar6);
-    free_heap_block_if_flagged_1045bc54(frame_.auStack_10,2);
+    gui_point_delete((GuiPoint *)(void *)frame_.auStack_10, 2);
     iVar4 = menu_item_register(iVar9,0x2010027);
     (((vtbl_entry*)(*(int *)(iVar4 + 0xc)))[1].fn)(iVar4 + *(short *)(*(int *)(iVar4 + 0xc) + 8),1);
   }

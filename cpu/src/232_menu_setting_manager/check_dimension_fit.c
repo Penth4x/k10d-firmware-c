@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 uint32_t check_dimension_fit(uint32_t param_1,int param_2)
 
@@ -46,8 +47,8 @@ uint32_t check_dimension_fit(uint32_t param_1,int param_2)
     if (pvVar1 != 0) {
       heap_free((void *)pvVar1);
     }
-    uVar2 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
-    uVar3 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)(param_2 + 0x2c));
+    uVar3 = gui_size_get_height((const GuiSize *)(const void *)(param_2 + 0x2c));
     if (((uint)_cfg_14.uStack_c <= (uVar2 & 0xffff)) && ((uint)_cfg_14.uStack_a <= (uVar3 & 0xffff))) {
       uVar4 = 1;
     }

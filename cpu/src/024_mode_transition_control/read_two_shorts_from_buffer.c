@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void read_two_shorts_from_buffer(int mode_ctrl)
 
@@ -35,14 +36,14 @@ void read_two_shorts_from_buffer(int mode_ctrl)
   cfg.word_0xc4 = *(uint32_t *)(mode_ctrl + 0xc4);
 
   copy_two_words_from_param2((int)pair_buf, mode_ctrl + 0x9c);
-  tmp = return_first_word_1045c514(pair_buf);
+  tmp = gui_size_get_width((const GuiSize *)(const void *)pair_buf);
   cfg.short_first = (short)tmp;
-  free_heap_if_flagged_1045c402(pair_buf, 2);
+  gui_size_delete((GuiSize *)(void *)pair_buf, 2);
 
   copy_two_words_from_param2((int)pair_buf, mode_ctrl + 0x9c);
-  tmp = read_struct_field_at_offset_4(pair_buf);
+  tmp = gui_size_get_height((const GuiSize *)(const void *)pair_buf);
   cfg.short_second = (uint16_t)tmp;
-  free_heap_if_flagged_1045c402(pair_buf, 2);
+  gui_size_delete((GuiSize *)(void *)pair_buf, 2);
 
   register_menu_item_and_update_1038d246(
       (cls_10559dac *)(mode_ctrl + 0x18),

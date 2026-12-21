@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 void transform_and_copy_vector(int param_1,int param_2)
 
 {
@@ -17,15 +18,14 @@ void transform_and_copy_vector(int param_1,int param_2)
   /* auStack_18 (entry SP - 0x18) lies inside stk_frame (entry SP - 0x20) in the stock frame: one region */
   uint32_t *const auStack_18 = &stk_frame[2];
   
-  alloc_two_word_pair_1045c3dc(auStack_18 + 1,*(int *)(param_2 + 0x90) - *(int *)(param_2 + 0x98),
-               *(int *)(param_2 + 0x94) - *(int *)(param_2 + 0x9c));
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(auStack_18 + 1), *(int *)(param_2 + 0x90) - *(int *)(param_2 + 0x98), *(int *)(param_2 + 0x94) - *(int *)(param_2 + 0x9c));
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
     *(uint32_t *)(((uint8_t *)stk_frame + 0x0) + iVar2) = *(uint32_t *)((int)auStack_18 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(auStack_18 + 1), 2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 bool init_struct_and_call_two_helpers(int param_1,uint32_t param_2,uint32_t param_3,void *param_4,
                  uint32_t *param_5)
@@ -43,6 +44,6 @@ bool init_struct_and_call_two_helpers(int param_1,uint32_t param_2,uint32_t para
   _cfg_2c.uStack_1c = param_3;
   initialize_object_with_size_0x1000(param_1,&_cfg_2c.uStack_2c,1);
   *param_5 = _cfg_2c.uStack_14;
-  write_two_words_to_memory(param_4,_cfg_2c.uStack_18,_cfg_2c.uStack_16);
+  gui_size_set((GuiSize *)(void *)param_4, _cfg_2c.uStack_18, _cfg_2c.uStack_16);
   return _cfg_2c.iStack_10 == 0;
 }

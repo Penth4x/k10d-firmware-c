@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void copy_and_dispatch_stack_block(void)
 
@@ -35,7 +36,7 @@ void copy_and_dispatch_stack_block(void)
   int iVar6;
   
   puVar4 = _frm.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(puVar4);
+  gui_size_new_default((GuiSize *)(void *)puVar4);
   puVar1 = (uint32_t *)get_or_init_sram_block_1052b6fc();
   init_object_with_two_ids_1052b824(_frm.auStack_20,puVar1);
   iVar6 = 8;
@@ -44,10 +45,10 @@ void copy_and_dispatch_stack_block(void)
     *(uint32_t *)((int)_frm.auStack_1c + iVar6) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar6);
     iVar6 = iVar5;
   } while (iVar5 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_20,2);
-  uVar2 = return_first_word_1045c514(puVar4);
-  uVar3 = read_struct_field_at_offset_4(puVar4);
-  write_two_words_to_memory((uint32_t *)(0x8001a4a8/*SDRAM*/),(uint32_t)(uVar2),(uint32_t)(uVar3));
-  free_heap_if_flagged_1045c402(puVar4,2);
+  gui_size_delete((GuiSize *)(void *)_frm.auStack_20, 2);
+  uVar2 = gui_size_get_width((const GuiSize *)(const void *)puVar4);
+  uVar3 = gui_size_get_height((const GuiSize *)(const void *)puVar4);
+  gui_size_set((GuiSize *)(void *)(0x8001a4a8/*SDRAM*/), (uint32_t)(uVar2), (uint32_t)(uVar3));
+  gui_size_delete((GuiSize *)(void *)puVar4, 2);
   return;
 }

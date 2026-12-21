@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "aligned_pool_buf.h"
 
 bool process_event_with_fallback(int param_1,int param_2,void *param_3)
@@ -38,7 +39,7 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
     uint32_t uStack_c;
   } frame_;
   piVar8 = (int *)frame_.auStack_48;
-  alloc_and_zero_two_words_1045c3bc(frame_.auStack_14);
+  gui_size_new_default((GuiSize *)(void *)frame_.auStack_14);
   frame_.uStack_c = 2;
   *(uint8_t *)(param_1 + 0x219) = 0;
   uVar5 = *(uint32_t *)(param_1 + 0x4c);
@@ -53,7 +54,7 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
       if (*(int *)((int)param_3 + 0x10) == 2) {
         *(uint8_t *)(param_1 + 0x219) = 1;
       }
-      free_heap_if_flagged_1045c402(frame_.auStack_14,2);
+      gui_size_delete((GuiSize *)(void *)frame_.auStack_14, 2);
       bVar4 = false;
     }
     else {
@@ -69,11 +70,11 @@ bool process_event_with_fallback(int param_1,int param_2,void *param_3)
       piVar8[4] = 2;
       bVar4 = build_and_send_command_packet_104c2df6(uVar6,uVar1,uVar5,frame_.auStack_14,*piVar8,piVar8[1],piVar8[2],piVar8[3],
                            piVar8[4]);
-      free_heap_if_flagged_1045c402(frame_.auStack_14,2);
+      gui_size_delete((GuiSize *)(void *)frame_.auStack_14, 2);
     }
   }
   else {
-    free_heap_if_flagged_1045c402(frame_.auStack_14,2);
+    gui_size_delete((GuiSize *)(void *)frame_.auStack_14, 2);
     bVar4 = false;
   }
   return bVar4;

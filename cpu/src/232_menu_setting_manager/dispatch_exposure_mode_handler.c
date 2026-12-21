@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int param_4,int param_5)
@@ -50,8 +51,8 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
     *(uint32_t *)((int)frame_.auStack_24 + iVar5) = *(uint32_t *)((int)frame_.auStack_24 + iVar5 + 8);
     iVar5 = iVar8;
   } while (iVar8 != 0);
-  uVar4 = return_first_word_1045c514(frame_.auStack_24 + 1);
-  free_heap_if_flagged_1045c402(frame_.auStack_24 + 1,2);
+  uVar4 = gui_size_get_width((const GuiSize *)(const void *)(uintptr_t)(frame_.auStack_24 + 1));
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(frame_.auStack_24 + 1), 2);
   if (uVar4 + (uVar4 >> 5) * -0x20 != 0) goto code_r0x104c5f1e;
   uVar1 = *(ushort *)((int)param_2 + 0x50);
   uVar2 = *(ushort *)((int)param_2 + 0x52);
@@ -103,7 +104,7 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
     iVar7 = configure_viewport_transform_params(param_1,frame_.auStack_10,(int)param_2,(uint8_t *)param_3,*piVar9,piVar9[1]);
   }
 LAB_104c5f10:
-  free_heap_if_flagged_1045c402(frame_.auStack_10,2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_10, 2);
 code_r0x104c5f1e:
   *(bool *)(param_4 + 0x210) = iVar7 != 0;
   return iVar7;

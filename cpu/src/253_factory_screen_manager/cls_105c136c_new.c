@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "gui_filled_rect.h"
 #include "gui_rect_frame.h"
 #include "gui_rect.h"
@@ -52,7 +53,7 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     puVar5 = &((cls_105b49ec *)param_1)->field_0x30;
     gui_rect_new((GuiRect *)(void *)(puVar5));
     puVar6 = &((cls_105b49ec *)param_1)->field_0x40;
-    alloc_two_word_pair_1045c3dc((uint32_t *)puVar6,0x1e0,0x30);
+    gui_size_new((GuiSize *)(void *)puVar6, 0x1e0, 0x30);
     piVar11 = (int *)((uintptr_t)(((cls_105b49ec *)param_1)->field_0x1c));
     sVar1 = *(short *)(piVar11 + 0x20);
     pcVar7 = (cls_105b3cfc *)heap_alloc((void *)0x30);
@@ -84,8 +85,8 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     }
     (((vtbl_entry*)(iVar12))[16].fn)((int)puVar5 + (int)sVar1,pcVar8,0);
     uVar10 = (uintptr_t)(frame_.apcStack_34 + 5);
-    piVar11 = (int *)alloc_two_word_pair_1045c3dc((uint32_t *)uVar10,0x10,0x10);
-    add_two_structs_into_param1(frame_.local_10,(int *)puVar6,piVar11);
+    piVar11 = (int *)gui_size_new((GuiSize *)(void *)uVar10, 0x10, 0x10);
+    gui_size_add((GuiSize *)(void *)frame_.local_10, (const GuiSize *)(const void *)puVar6, (const GuiSize *)(const void *)piVar11);
     iVar12 = 8;
     do {
       iVar13 = iVar12 + -4;
@@ -96,13 +97,13 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
     frame_.apcStack_34[1] = frame_.apcStack_34[3];
     frame_.apcStack_34[2] = frame_.apcStack_34[4];
     gui_rect_set_size((GuiRect *)(void *)(piVar9), (uint32_t *)ppcVar2);
-    free_heap_if_flagged_1045c402(ppcVar2,2);
-    free_heap_if_flagged_1045c402(frame_.apcStack_34 + 3,2);
-    free_heap_if_flagged_1045c402((void *)uVar10,2);
+    gui_size_delete((GuiSize *)(void *)ppcVar2, 2);
+    gui_size_delete((GuiSize *)(void *)(uintptr_t)(frame_.apcStack_34 + 3), 2);
+    gui_size_delete((GuiSize *)(void *)uVar10, 2);
     uVar3 = (uintptr_t)(frame_.apcStack_34 + 7);
     frame_.apcStack_34[0] = (cls_105b4bbc *)puVar5;
-    piVar9 = (int *)alloc_two_word_pair_1045c3dc((uint32_t *)uVar3,8,8);
-    add_two_structs_into_param1(frame_.apcStack_34 + 1,(int *)puVar6,piVar9);
+    piVar9 = (int *)gui_size_new((GuiSize *)(void *)uVar3, 8, 8);
+    gui_size_add((GuiSize *)(void *)(uintptr_t)(frame_.apcStack_34 + 1), (const GuiSize *)(const void *)puVar6, (const GuiSize *)(const void *)piVar9);
     iVar12 = 8;
     do {
       iVar13 = iVar12 + -4;
@@ -111,12 +112,12 @@ cls_105b49ec * cls_105c136c_new(cls_105c136c *param_1)
       iVar12 = iVar13;
     } while (iVar13 != 0);
     gui_rect_set_size((GuiRect *)(void *)((frame_.apcStack_34[0])),(uint32_t *)(uVar10));
-    free_heap_if_flagged_1045c402((void *)uVar10,2);
-    free_heap_if_flagged_1045c402(ppcVar2,2);
-    free_heap_if_flagged_1045c402((void *)uVar3,2);
-    uVar10 = (uintptr_t)(alloc_two_word_pair_1045c3dc((uint32_t *)uVar3,0,0));
+    gui_size_delete((GuiSize *)(void *)uVar10, 2);
+    gui_size_delete((GuiSize *)(void *)ppcVar2, 2);
+    gui_size_delete((GuiSize *)(void *)uVar3, 2);
+    uVar10 = (uintptr_t)((void *)gui_size_new((GuiSize *)(void *)uVar3, 0, 0));
     gui_rect_set_size((GuiRect *)(void *)((puVar4)),(uint32_t *)(uVar10));
-    free_heap_if_flagged_1045c402((void *)uVar3,2);
+    gui_size_delete((GuiSize *)(void *)uVar3, 2);
   }
   return (cls_105b49ec *)param_1;
 }

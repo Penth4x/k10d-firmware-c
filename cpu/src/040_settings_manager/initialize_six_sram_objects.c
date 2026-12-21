@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void initialize_six_sram_objects(void)
 
@@ -25,7 +26,7 @@ void initialize_six_sram_objects(void)
   prepend_to_singly_linked_list((uint32_t *)(0x800045dc/*SDRAM*/));
   cls_105b9458_new((cls_105b9458 *)0x8001a294/*SDRAM*/);
   prepend_to_singly_linked_list((uint32_t *)(0x800045ec/*SDRAM*/));
-  alloc_and_zero_two_words_1045c3bc((uint32_t *)(0x8001a4a8/*SDRAM*/));
+  gui_size_new_default((GuiSize *)(void *)(0x8001a4a8/*SDRAM*/));
   prepend_to_singly_linked_list((uint32_t *)(0x800045fc/*SDRAM*/));
   return;
 }

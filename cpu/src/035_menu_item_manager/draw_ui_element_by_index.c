@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void draw_ui_element_by_index(int item_base, int item_index)
@@ -36,7 +37,7 @@ void draw_ui_element_by_index(int item_base, int item_index)
   (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].fn)
             (pair_word0, ((vtbl_entry *)(*(int *)(obj_a + 0xc)))[3].adj + obj_a);
   pair_buf = src_words + 1;
-  alloc_two_word_pair_1045bc2e(pair_buf, 0, 0);
+  gui_point_new((GuiPoint *)(void *)pair_buf, 0, 0);
   switch (item_index) {
   case 0:
   case 1:
@@ -47,29 +48,29 @@ void draw_ui_element_by_index(int item_base, int item_index)
   case 6:
   case 7:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 6);
-    word_lo = read_first_word_1045bd4c(pair_word0);
-    word_hi = get_second_word_of_struct(pair_word0);
-    store_two_words_to_memory(pair_buf, word_lo + ((8 - item_index) * -8 + 0x9eU & 0xffff), word_hi + 0x14);
+    word_lo = gui_point_get_x((const GuiPoint *)(const void *)pair_word0);
+    word_hi = gui_point_get_y((const GuiPoint *)(const void *)pair_word0);
+    gui_point_set((GuiPoint *)(void *)pair_buf, word_lo + ((8 - item_index) * -8 + 0x9eU & 0xffff), word_hi + 0x14);
     word_hi = *(int *)(obj_b + 0xc);
     vtbl_adj = *(short *)(word_hi + 0x10);
     dst_pair[1] = pair_buf[1];
     dst_pair[0] = pair_buf[0];
     (((vtbl_entry *)(word_hi))[2].fn)(vtbl_adj + obj_b, dst_pair);
-    free_heap_block_if_flagged_1045bc54(dst_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)dst_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   case 8:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 2);
-    word_lo = read_first_word_1045bd4c(pair_word0);
-    word_hi = get_second_word_of_struct(pair_word0);
-    store_two_words_to_memory(pair_buf, word_lo + 0x9c, word_hi + 0x14);
+    word_lo = gui_point_get_x((const GuiPoint *)(const void *)pair_word0);
+    word_hi = gui_point_get_y((const GuiPoint *)(const void *)pair_word0);
+    gui_point_set((GuiPoint *)(void *)pair_buf, word_lo + 0x9c, word_hi + 0x14);
     word_hi = *(int *)(obj_b + 0xc);
     vtbl_adj = *(short *)(word_hi + 0x10);
     dst_pair[1] = pair_buf[1];
     dst_pair[0] = pair_buf[0];
     (((vtbl_entry *)(word_hi))[2].fn)(vtbl_adj + obj_b, dst_pair);
-    free_heap_block_if_flagged_1045bc54(dst_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)dst_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
@@ -82,22 +83,22 @@ void draw_ui_element_by_index(int item_base, int item_index)
   case 0xf:
   case 0x10:
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].fn)(((vtbl_entry *)(*(int *)(obj_b + 0xc)))[29].adj + obj_b, 6);
-    word_lo = read_first_word_1045bd4c(pair_word0);
-    word_hi = get_second_word_of_struct(pair_word0);
-    store_two_words_to_memory(pair_buf, word_lo + ((item_index + -8) * 8 + 0x9aU & 0xffff), word_hi + 0x14);
+    word_lo = gui_point_get_x((const GuiPoint *)(const void *)pair_word0);
+    word_hi = gui_point_get_y((const GuiPoint *)(const void *)pair_word0);
+    gui_point_set((GuiPoint *)(void *)pair_buf, word_lo + ((item_index + -8) * 8 + 0x9aU & 0xffff), word_hi + 0x14);
     word_hi = *(int *)(obj_b + 0xc);
     vtbl_adj = *(short *)(word_hi + 0x10);
     dst_pair[1] = pair_buf[1];
     dst_pair[0] = pair_buf[0];
     (((vtbl_entry *)(word_hi))[2].fn)(vtbl_adj + obj_b, dst_pair);
-    free_heap_block_if_flagged_1045bc54(dst_pair, 2);
+    gui_point_delete((GuiPoint *)(void *)dst_pair, 2);
     (((vtbl_entry *)(*(int *)(obj_a + 0xc)))[1].fn)(*(short *)(*(int *)(obj_a + 0xc) + 8) + obj_a, 1);
     (((vtbl_entry *)(*(int *)(obj_b + 0xc)))[1].fn)(*(short *)(*(int *)(obj_b + 0xc) + 8) + obj_b, 1);
     break;
   default:
     break;
   }
-  free_heap_block_if_flagged_1045bc54(pair_buf, 2);
-  free_heap_block_if_flagged_1045bc54(pair_word0, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)pair_word0, 2);
   return;
 }

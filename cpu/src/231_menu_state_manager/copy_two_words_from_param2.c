@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void copy_two_words_from_param2(int param_1,int param_2)
 
@@ -19,16 +20,16 @@ void copy_two_words_from_param2(int param_1,int param_2)
   int iVar3;
   int iVar4;
   
-  uVar1 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
-  uVar2 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));
-  alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar1 & 0xffff,uVar2 & 0xffff);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)(param_2 + 0x2c));
+  uVar2 = gui_size_get_height((const GuiSize *)(const void *)(param_2 + 0x2c));
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), uVar1 & 0xffff, uVar2 & 0xffff);
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
     *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4) = *(uint32_t *)((int)_frm.auStack_18 + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(_frm.auStack_18 + 1), 2);
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;

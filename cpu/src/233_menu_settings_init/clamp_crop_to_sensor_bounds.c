@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* WARNING: Instruction at (ram,0x104c83f6) overlaps instruction at (ram,0x104c83f4)
     */
@@ -48,9 +49,9 @@ void clamp_crop_to_sensor_bounds(uint32_t param_1,int param_2,uint param_3,uint 
   if (param_4 * uVar9 + uVar2 * -0x100 != 0) {
     uVar2 = uVar2 + 1;
   }
-  uVar6 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
+  uVar6 = gui_size_get_width((const GuiSize *)(const void *)(param_2 + 0x2c));
   uVar6 = uVar6 & 0xffff;
-  uVar7 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));
+  uVar7 = gui_size_get_height((const GuiSize *)(const void *)(param_2 + 0x2c));
   uVar7 = uVar7 & 0xffff;
   if (uVar6 <= (uVar1 + 1 & 0xfffffffe)) {
     uStack_20 = uVar6 >> 1;

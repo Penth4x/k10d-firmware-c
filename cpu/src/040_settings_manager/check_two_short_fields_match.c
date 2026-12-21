@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 uint32_t check_two_short_fields_match(void *param_1)
 
@@ -27,17 +28,17 @@ uint32_t check_two_short_fields_match(void *param_1)
       return 0;
     }
     copy_two_words_from_param2((int)auStack_18,-0x7ffe5f80);
-    iVar1 = read_struct_field_at_offset_4((uint32_t *)((int)param_1 + 0xbc));
-    iVar2 = read_struct_field_at_offset_4(auStack_18);
+    iVar1 = gui_size_get_height((const GuiSize *)(const void *)((int)param_1 + 0xbc));
+    iVar2 = gui_size_get_height((const GuiSize *)(const void *)auStack_18);
     if (iVar1 == iVar2) {
-      iVar1 = return_first_word_1045c514((uint32_t *)((int)param_1 + 0xbc));
-      iVar2 = return_first_word_1045c514(auStack_18);
+      iVar1 = gui_size_get_width((const GuiSize *)(const void *)((int)param_1 + 0xbc));
+      iVar2 = gui_size_get_width((const GuiSize *)(const void *)auStack_18);
       if (iVar1 == iVar2) {
-        free_heap_if_flagged_1045c402(auStack_18,2);
+        gui_size_delete((GuiSize *)(void *)auStack_18, 2);
         return 0;
       }
     }
-    free_heap_if_flagged_1045c402(auStack_18,2);
+    gui_size_delete((GuiSize *)(void *)auStack_18, 2);
   }
   return 1;
 }

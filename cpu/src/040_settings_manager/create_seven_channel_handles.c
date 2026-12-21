@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *param_3,void *param_4)
@@ -87,9 +89,9 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   (((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].fn)
             (&_cfg_20.uStack_20,iVar3 + ((vtbl_entry*)(*(int *)(iVar3 + 0xc)))[5].adj);
   frame_.puStack_2c = _cfg_20.auStack_1c + 1;
-  iVar3 = return_first_word_1045c514(&_cfg_20.uStack_20);
-  iVar4 = read_struct_field_at_offset_4(&_cfg_20.uStack_20);
-  alloc_two_word_pair_1045bc2e(frame_.puStack_2c,(0x240U - iVar3 >> 1) + 0x20,(0x1b0U - iVar4 >> 1) + 0x18);
+  iVar3 = gui_size_get_width((const GuiSize *)(const void *)&_cfg_20.uStack_20);
+  iVar4 = gui_size_get_height((const GuiSize *)(const void *)&_cfg_20.uStack_20);
+  gui_point_new((GuiPoint *)(void *)frame_.puStack_2c, (0x240U - iVar3 >> 1) + 0x20, (0x1b0U - iVar4 >> 1) + 0x18);
   iVar5 = *(int *)&param_1->field_0x38;
   iVar4 = *(int *)(iVar5 + 0xc);
   sVar1 = *(short *)(iVar4 + 0x10);
@@ -100,7 +102,7 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
     iVar3 = iVar6;
   } while (iVar6 != 0);
   (((vtbl_entry*)(iVar4))[2].fn)(iVar5 + sVar1,frame_.auStack_28);
-  free_heap_block_if_flagged_1045bc54(frame_.auStack_28,2);
+  gui_point_delete((GuiPoint *)(void *)frame_.auStack_28, 2);
   invoke_virtual_slot_two_1039ca9a(param_1,param_1->field_0x24,0);
   invoke_virtual_slot_two_1039ca9a(param_1,param_1->field_0x28,0);
   invoke_virtual_slot_two_1039ca9a(param_1,param_1->field_0x2c,0);
@@ -109,7 +111,7 @@ void create_seven_channel_handles(cls_10563750 *param_1,uint32_t param_2,void *p
   invoke_virtual_slot_two_1039ca9a(param_1,*(int *)&param_1->field_0x38,0);
   invoke_virtual_slot_two_1039ca9a(param_1,*(int *)&param_1->field_0x3c,0);
   ui_screen_set_event_ctx((UiScreenBase *)(uintptr_t)param_1,pvVar2);
-  free_heap_block_if_flagged_1045bc54(frame_.puStack_2c,2);
-  free_heap_if_flagged_1045c402(&_cfg_20.uStack_20,2);
+  gui_point_delete((GuiPoint *)(void *)frame_.puStack_2c, 2);
+  gui_size_delete((GuiSize *)(void *)&_cfg_20.uStack_20, 2);
   return;
 }

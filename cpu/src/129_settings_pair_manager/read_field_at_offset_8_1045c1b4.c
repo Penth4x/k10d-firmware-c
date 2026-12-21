@@ -5,12 +5,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 uint32_t read_field_at_offset_8_1045c1b4(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = return_first_word_1045c514((uint32_t *)(param_1 + 8));
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)(param_1 + 8));
   return uVar1;
 }

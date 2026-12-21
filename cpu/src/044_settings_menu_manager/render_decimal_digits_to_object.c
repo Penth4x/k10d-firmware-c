@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103a3d40) overlaps instruction at (ram,0x103a3d3e)
@@ -81,9 +82,9 @@ void render_decimal_digits_to_object(int param_1,uint32_t param_2,int param_3,ui
       iVar6 = menu_item_register(param_1 + 8,uVar7);
       iVar9 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar9 + 0x10);
-      uVar5 = alloc_two_word_pair_1045bc2e(auStack_10,uStack_4c & 0xffff,param_4);
+      uVar5 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, uStack_4c & 0xffff, param_4);
       (((vtbl_entry*)(iVar9))[2].fn)(iVar6 + sVar1,uVar5);
-      free_heap_block_if_flagged_1045bc54(auStack_10,2);
+      gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
       iVar6 = menu_item_register(param_1 + 8,uVar7);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     }
@@ -117,9 +118,9 @@ void render_decimal_digits_to_object(int param_1,uint32_t param_2,int param_3,ui
       iVar6 = menu_item_register(param_1 + 8,uVar7);
       iVar9 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar9 + 0x10);
-      uVar5 = alloc_two_word_pair_1045bc2e(auStack_10,uStack_4c - iVar2 & 0xffff,param_4);
+      uVar5 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, uStack_4c - iVar2 & 0xffff, param_4);
       (((vtbl_entry*)(iVar9))[2].fn)(iVar6 + sVar1,uVar5);
-      free_heap_block_if_flagged_1045bc54(auStack_10,2);
+      gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
       iVar6 = menu_item_register(param_1 + 8,uVar7);
       (((vtbl_entry*)(*(int *)(iVar6 + 0xc)))[1].fn)(iVar6 + *(short *)(*(int *)(iVar6 + 0xc) + 8),1);
     }

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "gui_text.h"
 
 /* WARNING: Instruction at (ram,0x103a79fc) overlaps instruction at (ram,0x103a79fa)
@@ -84,26 +85,26 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)(_cfg_58.auStack_2c + iVar1 + -4) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.auStack_2c);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.auStack_2c);
     gui_text_get_metrics(_cfg_58.auStack_24, (GuiTextComponent *)param_1[0x1a]);
-    uVar3 = return_first_word_1045c514(_cfg_58.auStack_24);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.auStack_24);
     *puVar10 = 0x8001a7ac/*SDRAM*/;
     *(short *)((int)puVar10 + 6) = (short)uVar2;
     *(short *)((int)puVar10 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001acbc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*puVar10,
                  *(ushort *)((int)puVar10 + 6),*(ushort *)((int)puVar10 + 10));
-    free_heap_if_flagged_1045c402(_cfg_58.auStack_24,2);
-    free_heap_if_flagged_1045c402(_cfg_58.auStack_2c,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.auStack_24, 2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.auStack_2c, 2);
     puVar6 = &DAT_8001a78c/*SDRAM*/;
     _DAT_8001a78c/*SDRAM*/ = 0x8001a7ac/*SDRAM*/;
     gui_text_get_metrics(_cfg_58.auStack_24, (GuiTextComponent *)param_1[0x1a]);
-    uVar2 = return_first_word_1045c514(_cfg_58.auStack_24);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.auStack_24);
     _DAT_8001a792/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.auStack_24,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.auStack_24, 2);
     gui_text_get_metrics(_cfg_58.auStack_24, (GuiTextComponent *)param_1[0x1a]);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.auStack_24);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.auStack_24);
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.auStack_24,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.auStack_24, 2);
     iVar1 = 0x68;
     uChan = 0x7;
   }
@@ -129,7 +130,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((uint8_t *)local_5c + iVar1 + -4) = *(uint32_t *)((int)&_cfg_58.uStack_58 + iVar1);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(local_5c);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)local_5c);
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
     do {
@@ -138,14 +139,14 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       iVar1 = iVar8;
     } while (iVar8 != 0);
     puVar7 = _cfg_58.auStack_50 + 1;
-    uVar3 = return_first_word_1045c514(puVar7);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)puVar7);
     *piVar9 = 0x8001a7ac/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
     *(short *)((int)piVar9 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001acbc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(puVar7,2);
-    free_heap_if_flagged_1045c402(local_5c,2);
+    gui_size_delete((GuiSize *)(void *)puVar7, 2);
+    gui_size_delete((GuiSize *)(void *)local_5c, 2);
     _DAT_8001a78c/*SDRAM*/ = 0x8001a7ac/*SDRAM*/;
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
@@ -154,9 +155,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = return_first_word_1045c514(puVar7);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)puVar7);
     _DAT_8001a792/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(puVar7,2);
+    gui_size_delete((GuiSize *)(void *)puVar7, 2);
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1d]);
     iVar1 = 8;
     do {
@@ -164,9 +165,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(puVar7);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)puVar7);
     _DAT_8001a790/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(puVar7,2);
+    gui_size_delete((GuiSize *)(void *)puVar7, 2);
     gui_text_set_buffer_copy((GuiTextComponent *)param_1[0x1d],&DAT_8001a78c/*SDRAM*/,0x7);
     iVar1 = param_1[0xe];
     *piVar9 = (int)&_cfg_18.iStack_10;
@@ -205,7 +206,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_40 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.local_3c);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.local_3c);
     gui_text_get_metrics(_cfg_58.local_54, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
     do {
@@ -213,14 +214,14 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)&_cfg_58.uStack_58 + iVar1);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar3 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.local_34);
     *piVar9 = 0x8001a974/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
     *(short *)((int)piVar9 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001b0bc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
-    free_heap_if_flagged_1045c402(_cfg_58.local_3c,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_3c, 2);
     _DAT_8001a794/*SDRAM*/ = 0x8001a974/*SDRAM*/;
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
@@ -229,9 +230,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.local_34);
     _DAT_8001a79a/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1e]);
     iVar1 = 8;
     do {
@@ -239,9 +240,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.local_34);
     _DAT_8001a798/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     gui_text_set_buffer_copy((GuiTextComponent *)param_1[0x1e],&DAT_8001a794/*SDRAM*/,0x15);
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1f]);
     iVar1 = 8;
@@ -250,16 +251,16 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uStack_60 = read_struct_field_at_offset_4(_cfg_58.local_34);
+    uStack_60 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.local_34);
     gui_text_get_metrics(_cfg_58.local_3c, (GuiTextComponent *)param_1[0x1f]);
-    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_3c);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.local_3c);
     *piVar9 = 0x8001aa8c/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uStack_60;
     *(short *)((int)piVar9 + 10) = (short)uVar2;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001b4bc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(_cfg_58.local_3c,2);
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_3c, 2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     _DAT_8001a79c/*SDRAM*/ = 0x8001aa8c/*SDRAM*/;
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1f]);
     iVar1 = 8;
@@ -268,9 +269,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.local_34);
     _DAT_8001a7a2/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x1f]);
     iVar1 = 8;
     do {
@@ -278,9 +279,9 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.local_34);
     _DAT_8001a7a0/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     gui_text_set_buffer_copy((GuiTextComponent *)param_1[0x1f],&DAT_8001a79c/*SDRAM*/,0x16);
     gui_text_get_metrics(_cfg_58.local_44, (GuiTextComponent *)param_1[0x20]);
     iVar1 = 8;
@@ -289,26 +290,26 @@ void compute_and_store_pair_values(int *param_1,int param_2)
       *(uint32_t *)((int)&_cfg_58.uStack_38 + iVar1) = *(uint32_t *)((int)_cfg_58.auStack_50 + iVar1 + 8);
       iVar1 = iVar8;
     } while (iVar8 != 0);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.local_34);
     gui_text_get_metrics(_cfg_58.local_3c, (GuiTextComponent *)param_1[0x20]);
-    uVar3 = return_first_word_1045c514((uint32_t *)_cfg_58.local_3c);
+    uVar3 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.local_3c);
     *piVar9 = 0x8001aba4/*SDRAM*/;
     *(short *)((int)piVar9 + 6) = (short)uVar2;
     *(short *)((int)piVar9 + 10) = (short)uVar3;
     resample_histogram_to_bars_1052c3a4(&uStack_19,(int *)0x8001b8bc/*SDRAM*/,uVar5,0x4b000,(uint8_t *)*piVar9,
                  *(ushort *)((int)piVar9 + 6),*(ushort *)((int)piVar9 + 10));
-    free_heap_if_flagged_1045c402(_cfg_58.local_3c,2);
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_3c, 2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     puVar6 = &DAT_8001a7a4/*SDRAM*/;
     _DAT_8001a7a4/*SDRAM*/ = 0x8001aba4/*SDRAM*/;
     gui_text_get_metrics(_cfg_58.local_34, (GuiTextComponent *)param_1[0x20]);
-    uVar2 = return_first_word_1045c514((uint32_t *)_cfg_58.local_34);
+    uVar2 = gui_size_get_width((const GuiSize *)(const void *)_cfg_58.local_34);
     _DAT_8001a7aa/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     gui_text_get_metrics(_cfg_58.local_34, (GuiTextComponent *)param_1[0x20]);
-    uVar2 = read_struct_field_at_offset_4(_cfg_58.local_34);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)_cfg_58.local_34);
     _DAT_8001a7a8/*SDRAM*/ = (short)uVar2;
-    free_heap_if_flagged_1045c402(_cfg_58.local_34,2);
+    gui_size_delete((GuiSize *)(void *)_cfg_58.local_34, 2);
     iVar1 = 0x80;
     uChan = 0x17;
   }

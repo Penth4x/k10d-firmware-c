@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
@@ -43,20 +44,20 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
       event_code = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
     }
     playback_viewport_new((PlaybackViewport *)(uintptr_t)(event_ctx));
-    word_a = return_first_word_1045c514((uint32_t *)((int)obj + 0xa8));
-    word_b = read_struct_field_at_offset_4((char *)((int)obj + 0xa8));
+    word_a = gui_size_get_width((const GuiSize *)(const void *)((int)obj + 0xa8));
+    word_b = gui_size_get_height((const GuiSize *)(const void *)((int)obj + 0xa8));
     copy_two_words_from_param2((int)pair_a, -0x7ffea510);
-    word_c = return_first_word_1045c514(pair_a);
+    word_c = gui_size_get_width((const GuiSize *)(const void *)pair_a);
     copy_two_words_from_param2((int)pair_b, -0x7ffea510);
-    word_d = read_struct_field_at_offset_4(pair_b);
+    word_d = gui_size_get_height((const GuiSize *)(const void *)pair_b);
     *(uint16_t *)((int)msg_ptr + 2) = (uint16_t)word_d;
     *(uint16_t *)((int)msg_ptr + 6) = 100;
     playback_viewport_init((PlaybackViewport *)(uintptr_t)(event_ctx), word_a & 0xffff, word_b & 0xffff,
                                   word_c & 0xffff,
                                   *(uint16_t *)((int)msg_ptr + 2),
                                   *(uint16_t *)((int)msg_ptr + 6));
-    free_heap_if_flagged_1045c402(pair_b, 2);
-    free_heap_if_flagged_1045c402(pair_a, 2);
+    gui_size_delete((GuiSize *)(void *)pair_b, 2);
+    gui_size_delete((GuiSize *)(void *)pair_a, 2);
     playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(event_ctx), event_code);
     reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
     *msg_ptr = 3;

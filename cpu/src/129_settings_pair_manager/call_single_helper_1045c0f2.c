@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 uint32_t call_single_helper_1045c0f2(uint32_t *param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_first_word_1045bd4c(param_1);
+  uVar1 = gui_point_get_x((const GuiPoint *)(const void *)param_1);
   return uVar1;
 }

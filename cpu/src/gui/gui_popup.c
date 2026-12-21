@@ -27,6 +27,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_drawable.h"
 #include "gui_container.h"
 #include "gui_component.h"
@@ -101,7 +103,7 @@ void gui_popup_delete(GuiPopupWindow *self, uint flags)
 {
   if (self != (GuiPopupWindow *)0) {
     self->base.base.base.vtable = (const vtbl_entry *)GUI_VTABLE_POPUP;
-    free_heap_block_if_flagged_1045bc54(&self->preview_pos[0], 2);
+    gui_point_delete((GuiPoint *)(void *)(uintptr_t)(&self->preview_pos[0]), 2);
     destroy_text_widget(&self->saved_rect[0], 2);
     destroy_text_widget(&self->popup_rect[0], 2);
     gui_container_delete(&self->base, 0);
@@ -288,26 +290,26 @@ void gui_popup_set_rect(GuiPopupWindow *self, void *rect_src)
 
   rect_ptr = (int *)self->popup_rect;
   FUN_1045c290((int)(_cfg_2c.auStack_28), (int)rect_ptr);
-  compute_and_store_vector_delta((int)(auStack_30), (int *)(rect_src), (int *)(_cfg_2c.auStack_28));
+  gui_point_sub((GuiPoint *)(void *)auStack_30, (const GuiPoint *)(const void *)rect_src, (const GuiPoint *)(const void *)_cfg_2c.auStack_28);
   copy_off = 8;
   do {
     prev_off = copy_off - 4;
     *(uint32_t *)((int)&_cfg_2c.uStack_24 + copy_off) = *(uint32_t *)((uint8_t *)auStack_30 + copy_off - 4);
     copy_off = prev_off;
   } while (prev_off != 0);
-  free_heap_block_if_flagged_1045bc54(auStack_30, 2);
-  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28, 2);
+  gui_point_delete((GuiPoint *)(void *)auStack_30, 2);
+  gui_point_delete((GuiPoint *)(void *)_cfg_2c.auStack_28, 2);
   copy_eight_bytes_1045bf68(rect_ptr, rect_src);
-  add_two_point_structs((int)(_cfg_2c.auStack_28), (int *)(self->preview_pos), (int *)(_cfg_2c.auStack_20));
+  gui_point_add((GuiPoint *)(void *)_cfg_2c.auStack_28, (const GuiPoint *)(const void *)self->preview_pos, (const GuiPoint *)(const void *)_cfg_2c.auStack_20);
   copy_off = 8;
   do {
     prev_off = copy_off - 4;
     *(uint32_t *)(prev_off + (int)self->preview_pos) = *(uint32_t *)((int)&_cfg_2c.uStack_2c + copy_off);
     copy_off = prev_off;
   } while (prev_off != 0);
-  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_28, 2);
+  gui_point_delete((GuiPoint *)(void *)_cfg_2c.auStack_28, 2);
   self->base.base.base.dirty = 1;
-  free_heap_block_if_flagged_1045bc54(_cfg_2c.auStack_20, 2);
+  gui_point_delete((GuiPoint *)(void *)_cfg_2c.auStack_20, 2);
 }
 
 /* @k10d gui_popup_get_origin @ 0x10494fee
@@ -396,8 +398,8 @@ void gui_popup_move_focus_to_preview(GuiPopupWindow *self)
     copy_off = prev_off;
   } while (prev_off != 0);
   destroy_text_widget(frame_.aiStack_2c + 1, 2);
-  pos_x = read_first_word_1045bd4c((uint32_t *)self->preview_pos);
-  pos_y = get_second_word_of_struct((uint32_t *)self->preview_pos);
+  pos_x = gui_point_get_x((const GuiPoint *)(const void *)self->preview_pos);
+  pos_y = gui_point_get_y((const GuiPoint *)(const void *)self->preview_pos);
   gui_drawable_set_geom((GuiDrawable *)(uintptr_t)((uint16_t *)(drawable)), (int)(frame_.aiStack_2c[0]), (uint16_t)(pos_x & 0xffff), (uint16_t)(pos_y & 0xffff), (uint8_t)(1), (uint8_t)(0));   /* stack args: stock stores them at @(r15+3/+7) */
 }
 
@@ -463,7 +465,7 @@ void gui_popup_clear_osd_region(GuiPopupWindow *self, void *arg2,
     console_printf((void *)0x105b4eac/*ROM*/, arg2, arg3, arg4);
   }
   dims_pair = frame_.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(dims_pair);
+  gui_size_new_default((GuiSize *)(void *)dims_pair);
   osd_info = *(int *)((uintptr_t)self->osd_ctx + 4);
   copy_off = 8;
   do {
@@ -483,11 +485,11 @@ void gui_popup_clear_osd_region(GuiPopupWindow *self, void *arg2,
     *(uint32_t *)((int)frame_.auStack_1c + copy_off) = *(uint32_t *)(frame_.auStack_20 + copy_off - 4);
     copy_off = prev_off;
   } while (prev_off != 0);
-  free_heap_if_flagged_1045c402(frame_.auStack_20, 2);
+  gui_size_delete((GuiSize *)(void *)frame_.auStack_20, 2);
   rect_w = increment_callee_result_1045c1c4((uint)rect_ptr);
   rect_h = increment_callee_result_1045c1de(rect_ptr);
   call_single_helper_1045c0f2(rect_ptr);
-  fb_width = return_first_word_1045c514(dims_pair);
+  fb_width = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
   fb_base = gui_popup_get_osd_fb_base();
   plane_off = gui_popup_calc_cb_plane_offset(self);
   half_stride = (uint16_t)(fb_width / 2);
@@ -507,7 +509,7 @@ void gui_popup_clear_osd_region(GuiPopupWindow *self, void *arg2,
   arg_halves[1] = half_stride;
   arg_bytes[7] = 0;
   gui_popup_fill_plane_rect(self, fb_base + plane_off, half_w, rect_h & 0xffff, arg_halves[1], arg_bytes[7]);
-  free_heap_if_flagged_1045c402(dims_pair, 2);
+  gui_size_delete((GuiSize *)(void *)dims_pair, 2);
 }
 
 /* @k10d gui_popup_fill_plane_rect @ 0x104952ec
@@ -592,7 +594,7 @@ int gui_popup_calc_cb_plane_offset(GuiPopupWindow *self)
   uint32_t *dims_pair;
 
   dims_pair = _frm.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(dims_pair);
+  gui_size_new_default((GuiSize *)(void *)dims_pair);
   osd_info = *(int *)((uintptr_t)self->osd_ctx + 4);
   copy_off = 8;
   do {
@@ -612,13 +614,13 @@ int gui_popup_calc_cb_plane_offset(GuiPopupWindow *self)
     *(uint32_t *)((int)_frm.auStack_1c + copy_off) = *(uint32_t *)((uint8_t *)&_frm + copy_off);
     copy_off = prev_off;
   } while (prev_off != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_20, 2);
-  fb_width = return_first_word_1045c514(dims_pair);
-  fb_height = read_struct_field_at_offset_4(dims_pair);
+  gui_size_delete((GuiSize *)(void *)_frm.auStack_20, 2);
+  fb_width = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
+  fb_height = gui_size_get_height((const GuiSize *)(const void *)dims_pair);
   rect_x = call_single_helper_1045c0f2((uint32_t *)self->popup_rect);
   rect_y = call_single_helper_with_param_1045c10e((int)self->popup_rect);
-  stride_w = return_first_word_1045c514(dims_pair);
-  free_heap_if_flagged_1045c402(dims_pair, 2);
+  stride_w = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
+  gui_size_delete((GuiSize *)(void *)dims_pair, 2);
   return fb_width * fb_height + rect_x / 2 + (rect_y / 2) * (stride_w >> 1);
 }
 
@@ -647,7 +649,7 @@ int gui_popup_calc_cr_plane_offset(GuiPopupWindow *self)
   uint32_t *dims_pair;
 
   dims_pair = _frm.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(dims_pair);
+  gui_size_new_default((GuiSize *)(void *)dims_pair);
   osd_info = *(int *)((uintptr_t)self->osd_ctx + 4);
   copy_off = 8;
   do {
@@ -667,13 +669,13 @@ int gui_popup_calc_cr_plane_offset(GuiPopupWindow *self)
     *(uint32_t *)((int)_frm.auStack_1c + copy_off) = *(uint32_t *)((uint8_t *)&_frm + copy_off);
     copy_off = prev_off;
   } while (prev_off != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_20, 2);
-  fb_width = return_first_word_1045c514(dims_pair);
-  fb_height = read_struct_field_at_offset_4(dims_pair);
+  gui_size_delete((GuiSize *)(void *)_frm.auStack_20, 2);
+  fb_width = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
+  fb_height = gui_size_get_height((const GuiSize *)(const void *)dims_pair);
   rect_x = call_single_helper_1045c0f2((uint32_t *)self->popup_rect);
   rect_y = call_single_helper_with_param_1045c10e((int)self->popup_rect);
-  stride_w = return_first_word_1045c514(dims_pair);
-  free_heap_if_flagged_1045c402(dims_pair, 2);
+  stride_w = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
+  gui_size_delete((GuiSize *)(void *)dims_pair, 2);
   return ((uint)(fb_width * fb_height * 5) >> 2) + rect_x / 2 + (rect_y / 2) * (stride_w >> 1);
 }
 
@@ -702,7 +704,7 @@ int gui_popup_calc_alpha_plane_offset(GuiPopupWindow *self)
   uint32_t *dims_pair;
 
   dims_pair = _frm.auStack_1c + 1;
-  alloc_and_zero_two_words_1045c3bc(dims_pair);
+  gui_size_new_default((GuiSize *)(void *)dims_pair);
   osd_info = *(int *)((uintptr_t)self->osd_ctx + 4);
   copy_off = 8;
   do {
@@ -722,12 +724,12 @@ int gui_popup_calc_alpha_plane_offset(GuiPopupWindow *self)
     *(uint32_t *)((int)_frm.auStack_1c + copy_off) = *(uint32_t *)((uint8_t *)&_frm + copy_off);
     copy_off = prev_off;
   } while (prev_off != 0);
-  free_heap_if_flagged_1045c402(_frm.auStack_20, 2);
-  fb_width = return_first_word_1045c514(dims_pair);
-  fb_height = read_struct_field_at_offset_4(dims_pair);
+  gui_size_delete((GuiSize *)(void *)_frm.auStack_20, 2);
+  fb_width = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
+  fb_height = gui_size_get_height((const GuiSize *)(const void *)dims_pair);
   rect_x = call_single_helper_1045c0f2((uint32_t *)self->popup_rect);
   rect_y = call_single_helper_with_param_1045c10e((int)self->popup_rect);
-  stride_w = return_first_word_1045c514(dims_pair);
-  free_heap_if_flagged_1045c402(dims_pair, 2);
+  stride_w = gui_size_get_width((const GuiSize *)(const void *)dims_pair);
+  gui_size_delete((GuiSize *)(void *)dims_pair, 2);
   return ((uint)(fb_width * fb_height * 3) >> 1) + rect_x / 2 + rect_y * (stride_w >> 1);
 }

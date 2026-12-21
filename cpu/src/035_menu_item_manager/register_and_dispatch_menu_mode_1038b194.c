@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void register_and_dispatch_menu_mode_1038b194(int param_1,uint32_t param_2)
@@ -60,6 +61,6 @@ void register_and_dispatch_menu_mode_1038b194(int param_1,uint32_t param_2)
   dispatch_mode_update_request_1038b660(param_1,iVar2,auStack_18,uVar3);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(*(short *)(*(int *)(iVar2 + 0xc) + 8) + iVar2,1);
 LAB_1038b264:
-  free_heap_block_if_flagged_1045bc54(auStack_18,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_18, 2);
   return;
 }

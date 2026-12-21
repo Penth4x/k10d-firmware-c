@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void compute_orientation_adjustment(int param_1)
 
@@ -36,10 +37,10 @@ void compute_orientation_adjustment(int param_1)
   void *pvVar5;
   int *piVar6;
   int iVar7;
-  uVar2 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xe4) + 0x2c));
+  uVar2 = gui_size_get_width((const GuiSize *)(const void *)(*(int *)(param_1 + 0xe4) + 0x2c));
   *(short *)(param_1 + 0xf0) = (short)uVar2;
   iVar7 = 0;
-  uVar3 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xe4) + 0x2c));
+  uVar3 = gui_size_get_height((const GuiSize *)(const void *)(*(int *)(param_1 + 0xe4) + 0x2c));
   *(short *)(param_1 + 0xf2) = (short)uVar3;
   *(uint32_t *)(param_1 + 0x104) = 0;
   *(uint *)(param_1 + 0x108) = (uint)*(ushort *)(param_1 + 0xf0) * (uVar3 & 0xffff);

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
 
@@ -87,7 +88,7 @@ LAB_104c91d8:
     *(uint32_t *)(param_1 + 0x214) = 2;
     goto LAB_104c91d8;
   }
-  alloc_and_zero_two_words_1045c3bc(_cfg_22c.auStack_18);
+  gui_size_new_default((GuiSize *)(void *)_cfg_22c.auStack_18);
   (*(int *)&_cfg_22c.auStack_10[0]) = 1;
   uVar8 = *(uint32_t *)(param_1 + 0x4c);
   uVar3 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)&_cfg_22c.cStack_22c));
@@ -104,7 +105,7 @@ LAB_104c91d8:
       else {
         *(uint32_t *)(param_1 + 0x214) = 0;
       }
-      free_heap_if_flagged_1045c402(_cfg_22c.auStack_18,2);
+      gui_size_delete((GuiSize *)(void *)_cfg_22c.auStack_18, 2);
       goto LAB_104c91d8;
     }
     uVar7 = *(uint32_t *)(param_1 + 0x4c);
@@ -132,7 +133,7 @@ LAB_104c91d8:
   *(uint32_t *)(param_1 + 0x214) = 0;
 LAB_104c9268:
   *(bool *)(*(int *)(param_1 + 0xbc) + 0x210) = bVar6;
-  free_heap_if_flagged_1045c402(_cfg_22c.auStack_18,2);
+  gui_size_delete((GuiSize *)(void *)_cfg_22c.auStack_18, 2);
   cls_105b9458_delete(&_cfg_22c.cStack_22c,2);
   return bVar6;
 }

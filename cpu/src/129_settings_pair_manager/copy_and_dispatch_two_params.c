@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
 
@@ -25,8 +26,8 @@ void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
   uint8_t clamp_dest[8];
   int idx;
 
-  alloc_two_word_pair_1045c3dc(pair, 1, 1);
-  clamp_difference_to_two_words(clamp_dest, src_ptr, pair);
+  gui_size_new((GuiSize *)(void *)pair, 1, 1);
+  gui_size_sub_clamped((GuiSize *)(void *)clamp_dest, (const GuiSize *)(const void *)src_ptr, (const GuiSize *)(const void *)pair);
   /* copy the clamped pair into dst_buf (stock: the pair and clamp_dest are adjacent frame slots, and the
    * decompile read clamp_dest as &pair_lo + 4 / + 8) */
   idx = 8;
@@ -36,7 +37,7 @@ void copy_and_dispatch_two_params(void *dest_buf, void *src_ptr)
     idx = off;
   } while (off != 0);
   copy_four_words(dest_buf, (uint32_t *)dst_buf);
-  free_heap_if_flagged_1045c402(dst_buf, 2);
-  free_heap_if_flagged_1045c402(pair, 2);
+  gui_size_delete((GuiSize *)(void *)dst_buf, 2);
+  gui_size_delete((GuiSize *)(void *)pair, 2);
   return;
 }

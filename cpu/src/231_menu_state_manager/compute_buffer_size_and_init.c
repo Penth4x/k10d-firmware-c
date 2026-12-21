@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "aligned_pool_buf.h"
 
 uint32_t compute_buffer_size_and_init(void *param_1,uint32_t *param_2,int param_3)
@@ -16,13 +17,13 @@ uint32_t compute_buffer_size_and_init(void *param_1,uint32_t *param_2,int param_
   uint uVar4;
   
   if (param_3 == 1) {
-    iVar1 = return_first_word_1045c514(param_2);
-    iVar2 = read_struct_field_at_offset_4(param_2);
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)param_2);
+    iVar2 = gui_size_get_height((const GuiSize *)(const void *)param_2);
     uVar4 = iVar1 * iVar2 * 2;
   }
   else {
-    iVar1 = return_first_word_1045c514(param_2);
-    iVar2 = read_struct_field_at_offset_4(param_2);
+    iVar1 = gui_size_get_width((const GuiSize *)(const void *)param_2);
+    iVar2 = gui_size_get_height((const GuiSize *)(const void *)param_2);
     uVar4 = (uint)(iVar1 * iVar2 * 3) >> 1;
   }
   uVar3 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)(param_1),uVar4);

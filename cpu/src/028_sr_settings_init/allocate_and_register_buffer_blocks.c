@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_a,
                  uint32_t *out_block_b, uint32_t *out_block_c, uint32_t *out_block_d)
@@ -37,12 +38,12 @@ void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_
   if (obj->field_0xb4 == 0) {
     register_menu_item_and_copy_data((int)(desc_a), (int)obj + 0x30);
     desc_ptr = desc_a;
-    tmp = return_first_word_1045c514(desc_ptr);
+    tmp = gui_size_get_width((const GuiSize *)(const void *)desc_ptr);
     alloc_result = heap_alloc_2(tmp);
     *out_block_a = alloc_result;
-    alloc_result = return_first_word_1045c514(desc_ptr);
+    alloc_result = gui_size_get_width((const GuiSize *)(const void *)desc_ptr);
     *(short *)((int)out_block_a + 6) = (short)alloc_result;
-    alloc_result = read_struct_field_at_offset_4(desc_ptr);
+    alloc_result = gui_size_get_height((const GuiSize *)(const void *)desc_ptr);
     *(short *)(out_block_a + 1) = (short)alloc_result;
     zero_args[0] = 0;
     zero_args[1] = 0;
@@ -61,45 +62,45 @@ void allocate_and_register_buffer_blocks(cls_10557f3c *obj, uint32_t *out_block_
     copy_selected_8_byte_block((int)(desc_array + 5), (int)(sub_obj_base), (int)(2));
     copy_selected_8_byte_block((int)(desc_d), (int)(sub_obj_base), (int)(3));
     desc_ptr = desc_array + 1;
-    tmp = return_first_word_1045c514(desc_ptr);
+    tmp = gui_size_get_width((const GuiSize *)(const void *)desc_ptr);
     alloc_result = heap_alloc_2(tmp);
     *out_block_a = alloc_result;
-    alloc_result = return_first_word_1045c514(desc_ptr);
+    alloc_result = gui_size_get_width((const GuiSize *)(const void *)desc_ptr);
     *(short *)((int)out_block_a + 6) = (short)alloc_result;
-    alloc_result = read_struct_field_at_offset_4(desc_ptr);
+    alloc_result = gui_size_get_height((const GuiSize *)(const void *)desc_ptr);
     *(short *)(out_block_a + 1) = (short)alloc_result;
     desc_ptr_c = desc_array + 3;
-    tmp = return_first_word_1045c514(desc_ptr_c);
+    tmp = gui_size_get_width((const GuiSize *)(const void *)desc_ptr_c);
     alloc_result = heap_alloc_2(tmp);
     *out_block_b = alloc_result;
-    alloc_result = return_first_word_1045c514(desc_ptr_c);
+    alloc_result = gui_size_get_width((const GuiSize *)(const void *)desc_ptr_c);
     *(short *)((int)out_block_b + 6) = (short)alloc_result;
-    alloc_result = read_struct_field_at_offset_4(desc_ptr_c);
+    alloc_result = gui_size_get_height((const GuiSize *)(const void *)desc_ptr_c);
     *(short *)(out_block_b + 1) = (short)alloc_result;
     desc_ptr_d = desc_array + 5;
-    tmp = return_first_word_1045c514(desc_ptr_d);
+    tmp = gui_size_get_width((const GuiSize *)(const void *)desc_ptr_d);
     alloc_result = heap_alloc_2(tmp);
     *out_block_c = alloc_result;
-    alloc_result = return_first_word_1045c514(desc_ptr_d);
+    alloc_result = gui_size_get_width((const GuiSize *)(const void *)desc_ptr_d);
     *(short *)((int)out_block_c + 6) = (short)alloc_result;
-    alloc_result = read_struct_field_at_offset_4(desc_ptr_d);
+    alloc_result = gui_size_get_height((const GuiSize *)(const void *)desc_ptr_d);
     *(short *)(out_block_c + 1) = (short)alloc_result;
-    tmp = return_first_word_1045c514(desc_d);
+    tmp = gui_size_get_width((const GuiSize *)(const void *)desc_d);
     alloc_result = heap_alloc_2(tmp);
     *out_block_d = alloc_result;
-    alloc_result = return_first_word_1045c514(desc_d);
+    alloc_result = gui_size_get_width((const GuiSize *)(const void *)desc_d);
     *(short *)((int)out_block_d + 6) = (short)alloc_result;
-    alloc_result = read_struct_field_at_offset_4(desc_d);
+    alloc_result = gui_size_get_height((const GuiSize *)(const void *)desc_d);
     *(short *)(out_block_d + 1) = (short)alloc_result;
     dispatch_ptrs[0] = (uint32_t)out_block_b;
     dispatch_ptrs[2] = (uint32_t)out_block_d;
     dispatch_ptrs[1] = (uint32_t)out_block_c;
     dispatch_seven_param_call((void *)obj, 0x80015af0/*SDRAM*/, 0xf,
                               out_block_a, dispatch_ptrs[0], dispatch_ptrs[1], dispatch_ptrs[2]);
-    free_heap_if_flagged_1045c402(desc_d, 2);
-    free_heap_if_flagged_1045c402(desc_ptr_d, 2);
-    free_heap_if_flagged_1045c402(desc_ptr_c, 2);
+    gui_size_delete((GuiSize *)(void *)desc_d, 2);
+    gui_size_delete((GuiSize *)(void *)desc_ptr_d, 2);
+    gui_size_delete((GuiSize *)(void *)desc_ptr_c, 2);
   }
-  free_heap_if_flagged_1045c402(desc_ptr, 2);
+  gui_size_delete((GuiSize *)(void *)desc_ptr, 2);
   return;
 }

@@ -14,14 +14,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 int allocate_and_init_widget(uint32_t *widget_ptr)
 
 {
   if ((widget_ptr != NULL) ||
      (widget_ptr = (uint32_t *)heap_alloc((void *)0x10), widget_ptr != NULL)) {
-    alloc_and_zero_two_words_1045bc0e(widget_ptr);
-    alloc_and_zero_two_words_1045c3bc(widget_ptr + 2);
+    gui_point_new_default((GuiPoint *)(void *)widget_ptr);
+    gui_size_new_default((GuiSize *)(void *)(uintptr_t)(widget_ptr + 2));
   }
   return (int)widget_ptr;
 }

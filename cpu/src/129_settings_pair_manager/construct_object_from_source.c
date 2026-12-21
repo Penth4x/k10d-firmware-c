@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 int construct_object_from_source(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3)
 
@@ -25,20 +27,20 @@ int construct_object_from_source(uint32_t *param_1,uint32_t *param_2,uint32_t *p
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x10), param_1 != (uint32_t *)0x0)) {
-    alloc_and_zero_two_words_1045bc0e(param_1);
+    gui_point_new_default((GuiPoint *)(void *)param_1);
     puVar2 = param_1 + 2;
-    alloc_and_zero_two_words_1045c3bc(puVar2);
+    gui_size_new_default((GuiSize *)(void *)puVar2);
     iVar3 = 8;
     do {
       iVar3 = iVar3 + -4;
       *(uint32_t *)(iVar3 + (int)param_1) = *(uint32_t *)(iVar3 + (int)param_2);
     } while (iVar3 != 0);
-    iVar3 = read_first_word_1045bd4c(param_3);
-    iVar1 = read_first_word_1045bd4c(param_2);
-    store_value_to_pointer_1045c510(puVar2,iVar3 - iVar1);
-    iVar3 = get_second_word_of_struct(param_3);
-    iVar1 = get_second_word_of_struct(param_2);
-    write_field_at_offset_four_1045c518(puVar2,iVar3 - iVar1);
+    iVar3 = gui_point_get_x((const GuiPoint *)(const void *)param_3);
+    iVar1 = gui_point_get_x((const GuiPoint *)(const void *)param_2);
+    gui_size_set_width((GuiSize *)(void *)puVar2, iVar3 - iVar1);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)param_3);
+    iVar1 = gui_point_get_y((const GuiPoint *)(const void *)param_2);
+    gui_size_set_height((GuiSize *)(void *)puVar2, iVar3 - iVar1);
   }
   return (int)param_1;
 }

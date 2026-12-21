@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "ui_screen_base.h"
 
 void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
@@ -58,18 +60,18 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   vtbl_slot3 = (vtbl_entry *)(*(int *)(obj_b + 0xc) + vtbl_off_0x18);
   (vtbl_slot3->fn)(buf_d, vtbl_slot3->adj + obj_b);
 
-  word_a = return_first_word_1045c514(buf_b);
-  word_b = return_first_word_1045c514(buf_a);
-  second_word = get_second_word_of_struct(buf_c);
+  word_a = gui_size_get_width((const GuiSize *)(const void *)buf_b);
+  word_b = gui_size_get_width((const GuiSize *)(const void *)buf_a);
+  second_word = gui_point_get_y((const GuiPoint *)(const void *)buf_c);
 
   /* pair_buf[1] = (0x260 - word_a) - word_b, pair_buf[2] = second_word */
-  alloc_two_word_pair_1045bc2e(pair_buf + 1, (0x260 - word_a) - word_b, second_word);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(pair_buf + 1), (0x260 - word_a) - word_b, second_word);
 
-  word_a = return_first_word_1045c514(buf_b);
-  second_word = get_second_word_of_struct(buf_d);
+  word_a = gui_size_get_width((const GuiSize *)(const void *)buf_b);
+  second_word = gui_point_get_y((const GuiPoint *)(const void *)buf_d);
 
   /* pair_buf[3] = 0x260 - word_a, pair_buf[4] = second_word */
-  alloc_two_word_pair_1045bc2e(pair_buf + 3, 0x260 - word_a, second_word);
+  gui_point_new((GuiPoint *)(void *)(uintptr_t)(pair_buf + 3), 0x260 - word_a, second_word);
 
   /* Copy pair_buf[1..2] (8 bytes) into send_buf, then vtbl[2] on obj_a */
   vtbl_a = *(int *)(obj_a + 0xc);
@@ -77,7 +79,7 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   *(uint32_t *)(send_buf + 4) = pair_buf[2];
   *(uint32_t *)(send_buf + 0) = pair_buf[1];
   ((vtbl_entry *)vtbl_a)[2].fn(obj_a + this_adj, send_buf);
-  free_heap_block_if_flagged_1045bc54(send_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)send_buf, 2);
 
   /* Copy pair_buf[3..4] (8 bytes) into send_buf, then vtbl[2] on obj_b */
   vtbl_b = *(int *)(obj_b + 0xc);
@@ -85,13 +87,13 @@ void compute_and_send_two_offsets_10375936(cls_10558568 *menu_ctx)
   *(uint32_t *)(send_buf + 4) = pair_buf[4];
   *(uint32_t *)(send_buf + 0) = pair_buf[3];
   ((vtbl_entry *)vtbl_b)[2].fn(obj_b + this_adj, send_buf);
-  free_heap_block_if_flagged_1045bc54(send_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)send_buf, 2);
 
   /* Free all allocated buffers */
-  free_heap_block_if_flagged_1045bc54(pair_buf + 3, 2);
-  free_heap_block_if_flagged_1045bc54(pair_buf + 1, 2);
-  free_heap_block_if_flagged_1045bc54(buf_d, 2);
-  free_heap_block_if_flagged_1045bc54(buf_c, 2);
-  free_heap_if_flagged_1045c402(buf_b, 2);
-  free_heap_if_flagged_1045c402(buf_a, 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(pair_buf + 3), 2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)(pair_buf + 1), 2);
+  gui_point_delete((GuiPoint *)(void *)buf_d, 2);
+  gui_point_delete((GuiPoint *)(void *)buf_c, 2);
+  gui_size_delete((GuiSize *)(void *)buf_b, 2);
+  gui_size_delete((GuiSize *)(void *)buf_a, 2);
 }

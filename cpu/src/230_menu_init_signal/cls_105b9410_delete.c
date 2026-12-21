@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 void cls_105b9410_delete(cls_105b9410 *param_1, uint param_2)
@@ -17,8 +18,8 @@ void cls_105b9410_delete(cls_105b9410 *param_1, uint param_2)
 {
   if (param_1 != (cls_105b9410 *)0x0) {
     param_1->field_0x0 = 0x105b9410/*ROM*/;
-    free_heap_if_flagged_1045c402(((char *)param_1 + 0x90),2);
-    free_heap_if_flagged_1045c402(((char *)param_1 + 0x88),2);
+    gui_size_delete((GuiSize *)(void *)(uintptr_t)(((char *)param_1 + 0x90)), 2);
+    gui_size_delete((GuiSize *)(void *)(uintptr_t)(((char *)param_1 + 0x88)), 2);
     cls_105a2af8_delete(((char *)param_1 + 0x78),2);
     playback_viewport_delete((PlaybackViewport *)(uintptr_t)(((char *)param_1 + 0x1c)),2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 /* WARNING: Type propagation algorithm not settling */
@@ -73,8 +74,8 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   iVar2 = set_object_state_and_notify(param_1,uVar3,0xc0001,7);
   if (iVar2 == 0) goto code_r0x104cb3be;
   playback_viewport_new((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74));
-  uVar4 = return_first_word_1045c514((uint32_t *)(param_1 + 0x54));
-  uVar5 = read_struct_field_at_offset_4((uint32_t *)(param_1 + 0x54));
+  uVar4 = gui_size_get_width((const GuiSize *)(const void *)(param_1 + 0x54));
+  uVar5 = gui_size_get_height((const GuiSize *)(const void *)(param_1 + 0x54));
   copy_two_words_from_param2((int)_cfg_1c.auStack_18,(int)pcVar6);
   iVar2 = 8;
   do {
@@ -82,7 +83,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
     *(uint32_t *)((int)&_cfg_6c4.uStack_6c4 + iVar2) = *(uint32_t *)((int)&_cfg_1c.uStack_1c + iVar2);
     iVar2 = iVar7;
   } while (iVar7 != 0);
-  _cfg_6c4.uStack_6c4 = return_first_word_1045c514((uint32_t *)_cfg_6c4.auStack_6c0);
+  _cfg_6c4.uStack_6c4 = gui_size_get_width((const GuiSize *)(const void *)_cfg_6c4.auStack_6c0);
   _cfg_6c4.uStack_6c4 = _cfg_6c4.uStack_6c4 & 0xffff;
   copy_two_words_from_param2((int)_cfg_1c.auStack_10,(int)pcVar6);
   iVar2 = 8;
@@ -91,13 +92,13 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
     *(uint32_t *)(_cfg_6c4.auStack_6b8 + iVar2 + -4) = *(uint32_t *)((int)&_cfg_1c.uStack_14 + iVar2);
     iVar2 = iVar7;
   } while (iVar7 != 0);
-  uVar3 = read_struct_field_at_offset_4(_cfg_6c4.auStack_6b8);
+  uVar3 = gui_size_get_height((const GuiSize *)(const void *)_cfg_6c4.auStack_6b8);
   *(short *)((int)piVar8 + 2) = (short)uVar3;
   *(uint16_t *)((int)piVar8 + 6) = 100;
   playback_viewport_init((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74),uVar4 & 0xffff,uVar5 & 0xffff,_cfg_6c4.uStack_6c4,*(uint16_t *)((int)piVar8 + 2),
                *(uint16_t *)((int)piVar8 + 6));
-  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6b8,2);
-  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
+  gui_size_delete((GuiSize *)(void *)_cfg_6c4.auStack_6b8, 2);
+  gui_size_delete((GuiSize *)(void *)_cfg_6c4.auStack_6c0, 2);
   if (*(char *)(param_1 + 0x6c) == '\0') {
     uVar3 = 5;
   }
@@ -107,9 +108,9 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74),uVar3);
   playback_viewport_get_origin((void *)(uintptr_t)(_cfg_6c4.auStack_6b8),(PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74));
   copy_two_words_from_param2((int)_cfg_6c4.auStack_6c0,(int)pcVar6);
-  iVar2 = compare_two_int_pairs((int *)_cfg_6c4.auStack_6b8, (int *)_cfg_6c4.auStack_6c0);
-  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
-  free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6b8,2);
+  iVar2 = gui_size_equals((const GuiSize *)(const void *)_cfg_6c4.auStack_6b8, (const GuiSize *)(const void *)_cfg_6c4.auStack_6c0);
+  gui_size_delete((GuiSize *)(void *)_cfg_6c4.auStack_6c0, 2);
+  gui_size_delete((GuiSize *)(void *)_cfg_6c4.auStack_6b8, 2);
   if (iVar2 == 0) {
     *piVar8 = *(uint32_t *)(param_1 + 0x68);
     iVar2 = dispatch_exposure_mode_handler(param_1,_cfg_6c4.auStack_74,(int)pcVar6,(int)&_cfg_6c4.cStack_288,*piVar8);

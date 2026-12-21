@@ -12,13 +12,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 void subtract_and_write_offset(uint32_t *param_1,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = read_first_word_1045bd4c(param_1);
-  store_value_to_pointer_1045c510(param_1 + 2,param_2 - iVar1);
+  iVar1 = gui_point_get_x((const GuiPoint *)(const void *)param_1);
+  gui_size_set_width((GuiSize *)(void *)(uintptr_t)(param_1 + 2), param_2 - iVar1);
   return;
 }

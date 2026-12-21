@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void dispatch_virtual_event_with_payload(int param_1)
 
@@ -30,10 +31,10 @@ void dispatch_virtual_event_with_payload(int param_1)
   copy_two_words_from_param2((int)scratch_buf,
                              (int)obj->_tail * 0x214 + 0x80015f18);
 
-  word_val = return_first_word_1045c514(scratch_buf);
+  word_val = gui_size_get_width((const GuiSize *)(const void *)scratch_buf);
   event_cfg.uStack_1c = (short)word_val;
 
-  word_val = read_struct_field_at_offset_4(scratch_buf);
+  word_val = gui_size_get_height((const GuiSize *)(const void *)scratch_buf);
   event_cfg.uStack_1a = (short)word_val;
 
   vtbl = *(int *)obj->field_0x70;
@@ -43,5 +44,5 @@ void dispatch_virtual_event_with_payload(int param_1)
       obj->_tail,
       &event_cfg.uStack_28);
 
-  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_buf, 2);
 }

@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 #include "gui_text_label.h"
@@ -108,23 +110,23 @@ void gui_text_label_get_bounds(int out_rect, GuiTextLabel *self)
   parse_escaped_string_width((int)&frame_.raw_w, (void *)font_eng, (byte *)str_ptr);
   frame_.sz_w = frame_.raw_w;
   frame_.rect_words[0] = frame_.raw_h;
-  free_heap_if_flagged_1045c402(&frame_.raw_w, 2);
+  gui_size_delete((GuiSize *)(void *)&frame_.raw_w, 2);
   min_dim = self->min_w;
-  measured = return_first_word_1045c514(&frame_.sz_w);
+  measured = gui_size_get_width((const GuiSize *)(const void *)&frame_.sz_w);
   if (measured <= min_dim) {
-    store_value_to_pointer_1045c510(&frame_.sz_w, (uint)self->min_w);
+    gui_size_set_width((GuiSize *)(void *)&frame_.sz_w, (uint)self->min_w);
   }
   min_dim = self->min_h;
-  measured = read_struct_field_at_offset_4(&frame_.sz_w);
+  measured = gui_size_get_height((const GuiSize *)(const void *)&frame_.sz_w);
   if (measured <= min_dim) {
-    write_field_at_offset_four_1045c518(&frame_.sz_w, (uint)self->min_h);
+    gui_size_set_height((GuiSize *)(void *)&frame_.sz_w, (uint)self->min_h);
   }
   rect_ptr = frame_.rect_words + 1;
   allocate_and_init_widget(rect_ptr);
   copy_four_words(rect_ptr, &frame_.sz_w);
-  pt_ptr = (void *)alloc_two_word_pair_1045bc2e(&frame_.pt_buf, (uint)self->base.x, (uint)self->base.y);
+  pt_ptr = (void *)gui_point_new((GuiPoint *)(void *)&frame_.pt_buf, (uint)self->base.x, (uint)self->base.y);
   copy_eight_bytes_1045bf68(rect_ptr, pt_ptr);
-  free_heap_block_if_flagged_1045bc54(&frame_.pt_buf, 2);
+  gui_point_delete((GuiPoint *)(void *)&frame_.pt_buf, 2);
   off = 0x10;
   do {
     next_off = off + -4;
@@ -132,7 +134,7 @@ void gui_text_label_get_bounds(int out_rect, GuiTextLabel *self)
     off = next_off;
   } while (next_off != 0);
   destroy_text_widget(rect_ptr, 2);
-  free_heap_if_flagged_1045c402(&frame_.sz_w, 2);
+  gui_size_delete((GuiSize *)(void *)&frame_.sz_w, 2);
   off = 0x10;
   do {
     next_off = off + -4;

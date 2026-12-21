@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 bool build_and_send_command_packet_104c2df6(int param_1,uint32_t param_2,uint32_t param_3,uint32_t *param_4,
                  uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,
@@ -34,9 +35,9 @@ bool build_and_send_command_packet_104c2df6(int param_1,uint32_t param_2,uint32_
   _cfg_2c.uStack_c = 1;
   _cfg_2c.uStack_2c = param_2;
   _cfg_2c.uStack_1c = param_3;
-  uVar1 = return_first_word_1045c514(param_4);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)param_4);
   _cfg_2c.uStack_18 = (short)uVar1;
-  uVar1 = read_struct_field_at_offset_4(param_4);
+  uVar1 = gui_size_get_height((const GuiSize *)(const void *)param_4);
   _cfg_2c.uStack_28 = param_5;
   _cfg_2c.uStack_24 = param_6;
   _cfg_2c.uStack_20 = param_7;

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void read_two_values_and_store_1039244a(int param_1,int param_2)
 
@@ -40,9 +41,9 @@ void read_two_values_and_store_1039244a(int param_1,int param_2)
     _cfg_30.uStack_28 = uRam8001a0a8;
     copy_two_words_from_param2((int)_cfg_30.auStack_20,-0x7ffe5f80);
     puVar4 = _cfg_30.auStack_20;
-    uVar1 = return_first_word_1045c514(puVar4);
+    uVar1 = gui_size_get_width((const GuiSize *)(const void *)puVar4);
     _cfg_30.uStack_24 = (short)uVar1;
-    free_heap_if_flagged_1045c402(puVar4,2);
+    gui_size_delete((GuiSize *)(void *)puVar4, 2);
     puVar2 = _cfg_30.auStack_20;
     iVar3 = -0x7ffe5f80;
   }
@@ -52,16 +53,16 @@ void read_two_values_and_store_1039244a(int param_1,int param_2)
     _cfg_30.uStack_28 = uRam8001a2bc;
     copy_two_words_from_param2((int)_cfg_30.auStack_10,-0x7ffe5d6c);
     puVar4 = _cfg_30.auStack_10;
-    uVar1 = return_first_word_1045c514(puVar4);
+    uVar1 = gui_size_get_width((const GuiSize *)(const void *)puVar4);
     _cfg_30.uStack_24 = (short)uVar1;
-    free_heap_if_flagged_1045c402(puVar4,2);
+    gui_size_delete((GuiSize *)(void *)puVar4, 2);
     puVar2 = _cfg_30.auStack_10;
     iVar3 = -0x7ffe5d6c;
   }
   copy_two_words_from_param2((int)puVar2,iVar3);
-  uVar1 = read_struct_field_at_offset_4(puVar4);
+  uVar1 = gui_size_get_height((const GuiSize *)(const void *)puVar4);
   _cfg_30.uStack_22 = (short)uVar1;
-  free_heap_if_flagged_1045c402(puVar4,2);
+  gui_size_delete((GuiSize *)(void *)puVar4, 2);
   copy_four_words_and_call_callback_10397b60(param_1 + 0xc,&_cfg_30.uStack_30);
   return;
 }

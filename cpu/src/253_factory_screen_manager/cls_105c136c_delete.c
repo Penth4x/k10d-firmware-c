@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "gui_rect.h"
 #include "gui_leaf.h"
 
@@ -18,7 +19,7 @@ void cls_105c136c_delete(cls_105c136c *param_1,uint param_2)
 {
   if (param_1 != (cls_105c136c *)0x0) {
     param_1->field_0xc = (uint32_t)&DAT_105c136c/*ROM*/;
-    free_heap_if_flagged_1045c402(&param_1->field_0x40,2);
+    gui_size_delete((GuiSize *)(void *)&param_1->field_0x40, 2);
     gui_rect_delete((GuiRect *)(void *)(&param_1->field_0x30),2);
     gui_rect_delete((GuiRect *)(void *)(&param_1->field_0x20),2);
     cls_105b989c_delete((cls_105b989c *)&param_1->field_0x10,2);

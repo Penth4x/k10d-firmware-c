@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
@@ -124,9 +125,9 @@ void build_object_hierarchy_103cfc02(cls_10595e74 *param_1,uint32_t param_2,void
   puVar34 = (uint8_t *)0x5c;
   pvVar31 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x192001a,(void *)0x7c,(void *)(0x5c));
   puVar33 = (uint8_t *)0x60;
-  iVar32 = alloc_two_word_pair_1045bc2e(auStack_10,0x80,0x60);
+  iVar32 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x80, 0x60);
   gui_popup_set_preview_pos(pvVar31, iVar32);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar31,pvVar24,puVar33,puVar34);
   gui_container_add_child(pvVar31,pvVar25,puVar33,puVar34);
   gui_container_add_child(pvVar31,pvVar26,puVar33,puVar34);

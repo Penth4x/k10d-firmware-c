@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int param_3,int param_4)
 
@@ -48,12 +49,12 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
   
   
   puVar11_h = (uint16_t *)auStack_78;
-  uVar6 = return_first_word_1045c514((uint32_t *)(param_2 + 0x2c));
-  uVar7 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x2c));
+  uVar6 = gui_size_get_width((const GuiSize *)(const void *)(param_2 + 0x2c));
+  uVar7 = gui_size_get_height((const GuiSize *)(const void *)(param_2 + 0x2c));
   puVar10 = (uint32_t *)(param_3 + 0x1c);
   puVar3 = (uint32_t *)(param_3 + 0x2c);
-  uVar8 = return_first_word_1045c514(puVar3);
-  uVar9 = read_struct_field_at_offset_4(puVar3);
+  uVar8 = gui_size_get_width((const GuiSize *)(const void *)puVar3);
+  uVar9 = gui_size_get_height((const GuiSize *)(const void *)puVar3);
   extraout_r4 = (uint16_t)uVar9;
   _cfg_40.uStack_30 = 0;
   _cfg_40.uStack_2e = 0;
@@ -119,7 +120,7 @@ uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int para
     _cfg_40.uStack_30 = uVar4;
     _cfg_40.uStack_2e = (short)uVar7;
     _cfg_40.uStack_2c = uVar4;
-    return_first_word_1045c514(puVar3);
+    gui_size_get_width((const GuiSize *)(const void *)puVar3);
     _cfg_24.uStack_12 = *(uint16_t *)(param_1 + 0x1d6);
     _cfg_24.uStack_e = *(uint16_t *)(param_1 + 0x1d0);
     _cfg_24.uStack_c = *(uint16_t *)(param_1 + 0x1d4);

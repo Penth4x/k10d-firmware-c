@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,13 +26,13 @@ void read_two_shorts_and_store_1036af70(void *param_1)
   cfg_block.uStack_1c = _DAT_80015d28/*SDRAM*/;
   cfg_block.uStack_18 = _DAT_80015d2c/*SDRAM*/;
   copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
-  word_val = return_first_word_1045c514(scratch_buf);
+  word_val = gui_size_get_width((const GuiSize *)(const void *)scratch_buf);
   cfg_block.uStack_14 = (short)word_val;
-  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_buf, 2);
   copy_two_words_from_param2((int)scratch_buf, -0x7ffea2fc);
-  word_val = read_struct_field_at_offset_4(scratch_buf);
+  word_val = gui_size_get_height((const GuiSize *)(const void *)scratch_buf);
   cfg_block.uStack_12 = (uint16_t)word_val;
-  free_heap_if_flagged_1045c402(scratch_buf, 2);
+  gui_size_delete((GuiSize *)(void *)scratch_buf, 2);
   copy_menu_item_and_register_10387f26((cls_105595a8 *)((int)param_1 + 0x14),
                                        (uint)DAT_80015f14/*SDRAM*/,
                                        &cfg_block.uStack_20);

@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 void copy_two_word_block_via_helper(int param_1, uint32_t param_x1)
 
 {
@@ -18,14 +19,14 @@ void copy_two_word_block_via_helper(int param_1, uint32_t param_x1)
   int iVar2;
   uint32_t auStack_18 [3];
   
-  alloc_two_word_pair_1045c3dc(auStack_18 + 1,0x100,0xc0);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(auStack_18 + 1), 0x100, 0xc0);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
     *(uint32_t *)((uint8_t *)ret_tmp_ + iVar2) = *(uint32_t *)((int)auStack_18 + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_if_flagged_1045c402(auStack_18 + 1,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(auStack_18 + 1), 2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;

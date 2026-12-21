@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 void update_viewfinder_overlay_params(cls_10557b38 *obj)
@@ -53,22 +54,22 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   }
   *(uint8_t *)((int)obj + 0x2b0) = overlay_code;
   pair_ptr = pair_buf + 1;
-  alloc_two_word_pair_1045c3dc(pair_ptr, 0, 0);
+  gui_size_new((GuiSize *)(void *)pair_ptr, 0, 0);
   if ((iRam80015b08 == 2) && (cRam80015d00 != '\0')) {
     copy_two_words_from_param2((int)copy_dst,-0x7ffea510);
     pair_ptr[1] = *(uint32_t *)(copy_dst + 4);
     pair_ptr[0] = *(uint32_t *)copy_dst;
-    free_heap_if_flagged_1045c402(copy_dst,2);
+    gui_size_delete((GuiSize *)(void *)copy_dst, 2);
     if (DAT_800043a0/*SDRAM*/ == '\0') {
       pair_buf[0] = 5;
     }
     else {
       pair_buf[0] = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
     }
-    coord_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-    coord_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-    pair_word0 = return_first_word_1045c514(pair_ptr);
-    pair_word1 = read_struct_field_at_offset_4(pair_ptr);
+    coord_a = gui_size_get_width((const GuiSize *)(const void *)(0x80018058/*SDRAM*/));
+    coord_b = gui_size_get_height((const GuiSize *)(const void *)(0x80018058/*SDRAM*/));
+    pair_word0 = gui_size_get_width((const GuiSize *)(const void *)pair_ptr);
+    pair_word1 = gui_size_get_height((const GuiSize *)(const void *)pair_ptr);
     lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
     scratch_buf_h[1] = (uint16_t)pair_word1;
     scratch_buf_h[3] = lookup_half;
@@ -79,11 +80,11 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
   else {
     pair_ptr[1] = *(uint32_t *)0x8001805c/*SDRAM*/;
     pair_ptr[0] = *(uint32_t *)0x80018058/*SDRAM*/;
-    coord_a = return_first_word_1045c514(pair_ptr);
+    coord_a = gui_size_get_width((const GuiSize *)(const void *)pair_ptr);
     *(uint32_t *)((int)obj + 0x74) = coord_a >> 1;
-    coord_a = read_struct_field_at_offset_4(pair_ptr);
+    coord_a = gui_size_get_height((const GuiSize *)(const void *)pair_ptr);
     *(uint32_t *)((int)obj + 0x78) = coord_a >> 1;
   }
-  free_heap_if_flagged_1045c402(pair_ptr, 2);
+  gui_size_delete((GuiSize *)(void *)pair_ptr, 2);
   return;
 }

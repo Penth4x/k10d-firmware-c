@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
@@ -194,9 +195,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   puVar55 = (uint8_t *)0x44;
   pvVar41 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1010031,(void *)0x1b4,(void *)(0x44));
   puVar51 = (uint8_t *)0x48;
-  iVar42 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x48);
+  iVar42 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0x48);
   gui_popup_set_preview_pos(pvVar41, iVar42);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar41,pvVar32,puVar51,puVar55);
   gui_container_add_child(pvVar41,pvVar50,puVar51,puVar55);
   gui_container_add_child(pvVar41,pvVar54,puVar51,puVar55);
@@ -241,9 +242,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   puVar55 = (uint8_t *)0x44;
   pvVar37 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1010032,(void *)0x1b4,(void *)(0x44));
   puVar51 = (uint8_t *)0x48;
-  iVar42 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x48);
+  iVar42 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0x48);
   gui_popup_set_preview_pos(pvVar37, iVar42);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar37,pvVar32,puVar51,puVar55);
   gui_container_add_child(pvVar37,pvVar50,puVar51,puVar55);
   gui_container_add_child(pvVar37,pvVar54,puVar51,puVar55);
@@ -308,9 +309,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   puVar55 = (uint8_t *)0x5c;
   pvVar43 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x101003f,(void *)0x1b4,(void *)(0x5c));
   puVar51 = (uint8_t *)0x60;
-  iVar38 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60);
+  iVar38 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0x60);
   gui_popup_set_preview_pos(pvVar43, iVar38);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar43,pvVar54,puVar51,puVar55);
   gui_container_add_child(pvVar43,pvVar36,puVar51,puVar55);
   gui_container_add_child(pvVar43,pvVar37,puVar51,puVar55);
@@ -353,9 +354,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   puVar55 = (uint8_t *)0x8c;
   pvVar44 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x101004c,(void *)0x1b4,(void *)(0x8c));
   puVar51 = (uint8_t *)0x90;
-  iVar39 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x90);
+  iVar39 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0x90);
   gui_popup_set_preview_pos(pvVar44, iVar39);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar44,pvVar36,puVar51,puVar55);
   gui_container_add_child(pvVar44,pvVar37,puVar51,puVar55);
   gui_container_add_child(pvVar44,pvVar41,puVar51,puVar55);
@@ -394,9 +395,9 @@ void instantiate_and_link_object_graph_103b9626(cls_10594e70 *param_1,uint32_t p
   pvVar56 = (void *)0xbc;
   pvVar45 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x101005a,(void *)0x1b4,(void *)(0xbc));
   pvVar52 = (void *)0xc0;
-  iVar39 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0xc0);
+  iVar39 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0xc0);
   gui_popup_set_preview_pos(pvVar45, iVar39);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar45,pvVar41,pvVar52,pvVar56);
   gui_container_add_child(pvVar45,pvVar37,pvVar52,pvVar56);
   gui_item_add_sub_item((GuiItem *)pvVar45, iVar34);

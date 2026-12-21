@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void call_single_helper_1045c100(void *param_1,uint32_t param_2)
 
 {
-  write_field_at_offset_four_1045bd50(param_1,param_2);
+  gui_point_set_y((GuiPoint *)(void *)param_1, param_2);
   return;
 }

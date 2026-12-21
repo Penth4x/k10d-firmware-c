@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -97,9 +98,9 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
       uStack_9c = uVar8;
     }
     puVar2 = (uint32_t *)(param_3 + 0x2c);
-    uVar8 = return_first_word_1045c514(puVar2);
+    uVar8 = gui_size_get_width((const GuiSize *)(const void *)puVar2);
     uVar12 = abs_uint32(uVar8 & 0xffff);
-    uVar8 = read_struct_field_at_offset_4(puVar2);
+    uVar8 = gui_size_get_height((const GuiSize *)(const void *)puVar2);
     uVar13 = abs_uint32(uVar8 & 0xffff);
     d1 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar12 >> 0x20),(uint)uVar12,0x408f4000,0);
     d2 = compute_lens_fw_crc32(uVar3);
@@ -118,11 +119,11 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     _cfg_58.uStack_50 = *(uint32_t *)(param_3 + 0x24);
     _cfg_58.uStack_4c = *(uint32_t *)(param_3 + 0x28);
     _cfg_58.uStack_58 = *(uint32_t *)(param_3 + 0x1c);
-    uVar4 = return_first_word_1045c514(puVar2);
+    uVar4 = gui_size_get_width((const GuiSize *)(const void *)puVar2);
     _cfg_58.uStack_44 = (short)uVar4;
-    uVar4 = return_first_word_1045c514(puVar2);
+    uVar4 = gui_size_get_width((const GuiSize *)(const void *)puVar2);
     _cfg_58.uStack_48 = (short)uVar4;
-    uVar4 = read_struct_field_at_offset_4(puVar2);
+    uVar4 = gui_size_get_height((const GuiSize *)(const void *)puVar2);
     _cfg_58.uStack_42 = 0;
     _cfg_58.uStack_40 = 0;
     _cfg_58.uStack_2c = 0;
@@ -136,19 +137,19 @@ int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4
     _cfg_58.uStack_3c = *(uint32_t *)(param_4 + 0x1c);
     puVar9 = (uint32_t *)(param_4 + 0x2c);
     _cfg_58.uStack_46 = (short)uVar4;
-    uVar4 = return_first_word_1045c514(puVar9);
+    uVar4 = gui_size_get_width((const GuiSize *)(const void *)puVar9);
     _cfg_58.uStack_28 = (short)uVar4;
-    uVar4 = return_first_word_1045c514(puVar9);
+    uVar4 = gui_size_get_width((const GuiSize *)(const void *)puVar9);
     _cfg_58.uStack_2c = (short)uVar4;
-    uVar4 = read_struct_field_at_offset_4(puVar9);
+    uVar4 = gui_size_get_height((const GuiSize *)(const void *)puVar9);
     _cfg_58.uStack_26 = 0;
     _cfg_58.uStack_24 = 0;
     _cfg_58.uStack_2a = (short)uVar4;
-    uVar5 = return_first_word_1045c514(puVar9);
-    uVar6 = read_struct_field_at_offset_4(puVar9);
-    uVar7 = return_first_word_1045c514(puVar2);
+    uVar5 = gui_size_get_width((const GuiSize *)(const void *)puVar9);
+    uVar6 = gui_size_get_height((const GuiSize *)(const void *)puVar9);
+    uVar7 = gui_size_get_width((const GuiSize *)(const void *)puVar2);
     _cfg_58.uStack_20 = (uVar7 & 0xffff) / 2;
-    uVar7 = read_struct_field_at_offset_4(puVar2);
+    uVar7 = gui_size_get_height((const GuiSize *)(const void *)puVar2);
     _cfg_58.auStack_1c[1] = 0;
     _cfg_58.auStack_1c[2] = 0;
     _cfg_58.auStack_1c[3] = 0;

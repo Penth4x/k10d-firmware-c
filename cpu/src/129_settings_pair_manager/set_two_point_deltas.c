@@ -14,13 +14,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 
 void set_two_point_deltas(uint32_t *param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
-  store_word_to_pointer_1045bd48(param_1,param_2);
-  write_field_at_offset_four_1045bd50(param_1,param_3);
-  store_value_to_pointer_1045c510(param_1 + 2,param_4 - param_2);
-  write_field_at_offset_four_1045c518(param_1 + 2,param_5 - param_3);
+  gui_point_set_x((GuiPoint *)(void *)param_1, param_2);
+  gui_point_set_y((GuiPoint *)(void *)param_1, param_3);
+  gui_size_set_width((GuiSize *)(void *)(uintptr_t)(param_1 + 2), param_4 - param_2);
+  gui_size_set_height((GuiSize *)(void *)(uintptr_t)(param_1 + 2), param_5 - param_3);
   return;
 }

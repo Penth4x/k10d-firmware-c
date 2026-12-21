@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 void cls_10562eec_delete(cls_10562eec *param_1,uint param_2)
 
 {
   if (param_1 != (cls_10562eec *)0x0) {
     param_1->field_0x0 = (uint32_t)&DAT_10562eec/*ROM*/;
-    free_heap_if_flagged_1045c402(&param_1->field_0x74,2);
+    gui_size_delete((GuiSize *)(void *)&param_1->field_0x74, 2);
     cls_10563ae8_delete((cls_10563ae8 *)&param_1->field_0xc,2);
     cls_10562b98_delete((cls_10562b98 *)param_1,0);
     if ((param_2 & 1) != 0) {

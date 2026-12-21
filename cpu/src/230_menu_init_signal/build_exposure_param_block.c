@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 uint32_t
 build_exposure_param_block(int param_1,uint32_t param_2,uint32_t *param_3,void *param_4,uint16_t *param_5)
@@ -34,8 +35,8 @@ build_exposure_param_block(int param_1,uint32_t param_2,uint32_t *param_3,void *
   uint uVar1;
   uint uVar2;
   uint32_t uVar3;
-  uVar1 = return_first_word_1045c514(param_3);
-  uVar2 = read_struct_field_at_offset_4(param_3);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)param_3);
+  uVar2 = gui_size_get_height((const GuiSize *)(const void *)param_3);
   _cfg_28.pvStack_1c = (void *)0x0;
   _cfg_28.uStack_24 = 0;
   _cfg_28.uStack_22 = 0;
@@ -46,11 +47,11 @@ build_exposure_param_block(int param_1,uint32_t param_2,uint32_t *param_3,void *
   _cfg_28.uStack_10 = 0xffffffff;
   _cfg_28.uStack_c = 0xffffffff;
   _cfg_28.uStack_28 = param_2;
-  uVar3 = return_first_word_1045c514(param_3);
+  uVar3 = gui_size_get_width((const GuiSize *)(const void *)param_3);
   _cfg_28.uStack_24 = (short)uVar3;
-  uVar3 = return_first_word_1045c514(param_3);
+  uVar3 = gui_size_get_width((const GuiSize *)(const void *)param_3);
   _cfg_28.uStack_22 = (short)uVar3;
-  uVar3 = read_struct_field_at_offset_4(param_3);
+  uVar3 = gui_size_get_height((const GuiSize *)(const void *)param_3);
   _cfg_28.uStack_16 = 0x20;
   _cfg_28.uStack_14 = 0x20;
   _cfg_28.uStack_20 = (short)uVar3;

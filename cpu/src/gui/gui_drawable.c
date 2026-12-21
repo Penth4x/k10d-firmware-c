@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "osd_triple_buffer.h"
 #include "gui_drawable.h"
 
@@ -153,9 +155,9 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
     tmp_8 = tmp_2;
   } while (tmp_2 != 0);
   rect_ptr = frame_.rect_arr + 1;
-  tmp_3 = return_first_word_1045c514(rect_ptr);
+  tmp_3 = gui_size_get_width((const GuiSize *)(const void *)rect_ptr);
   *(short *)(self_addr + 0x14) = (short)tmp_3;
-  free_heap_if_flagged_1045c402(rect_ptr,2);
+  gui_size_delete((GuiSize *)(void *)rect_ptr, 2);
   tmp_2 = *(int *)(self_addr + 0x1c);
   tmp_8 = 8;
   do {
@@ -169,9 +171,9 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
     *(uint32_t *)((int)frame_.rect_arr + tmp_8) = *(uint32_t *)((int)frame_.rect_arr + tmp_8 + 8);
     tmp_8 = tmp_2;
   } while (tmp_2 != 0);
-  tmp_3 = read_struct_field_at_offset_4(rect_ptr);
+  tmp_3 = gui_size_get_height((const GuiSize *)(const void *)rect_ptr);
   *(short *)(self_addr + 0x16) = (short)tmp_3;
-  free_heap_if_flagged_1045c402(rect_ptr,2);
+  gui_size_delete((GuiSize *)(void *)rect_ptr, 2);
   tmp_8 = *(int *)(*(int *)(self_addr + 0x1c) + 0x18);
   tmp_3 = (((vtbl_entry*)(tmp_8))[4].fn)(*(int *)(self_addr + 0x1c) + (int)((vtbl_entry*)(tmp_8))[4].adj);
   gui_drawable_set_visible(self,tmp_3);
@@ -219,9 +221,9 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
         forward_two_args_to_helper_1045c0e4(rect_ptr,tmp_4 - tmp_8);
         tmp_2 = read_field_at_offset_8_1045c1b4((int)rect_ptr);
         tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)rect_ptr);
-        obj_ptr = (void *)alloc_two_word_pair_1045c3dc(frame_.buf_38,tmp_2 + tmp_8,tmp_3);
+        obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_38, tmp_2 + tmp_8, tmp_3);
         copy_four_words(rect_ptr,obj_ptr);
-        free_heap_if_flagged_1045c402(frame_.buf_38,2);
+        gui_size_delete((GuiSize *)(void *)frame_.buf_38, 2);
       }
       tmp_4 = read_field_at_offset_8_1045c1b4((int)rect_ptr);
       if (tmp_4 == (tmp_4 & 0xfffffff8)) {
@@ -233,9 +235,9 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
         tmp_8 = tmp_8 + 8 + ((tmp_4 & 0xfffffff8) - tmp_4);
       }
       tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)rect_ptr);
-      obj_ptr = (void *)alloc_two_word_pair_1045c3dc(frame_.buf_30,tmp_8,tmp_3);
+      obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_30, tmp_8, tmp_3);
       copy_four_words(rect_ptr,obj_ptr);
-      free_heap_if_flagged_1045c402(frame_.buf_30,2);
+      gui_size_delete((GuiSize *)(void *)frame_.buf_30, 2);
       w_val = *(ushort *)(self_addr + 0x14);
       tmp_11 = abs_uint32(*(uint16_t *)(self_addr + 0x16));
       d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)tmp_11 >> 0x20),(uint)tmp_11,0x3ff80000,0);
@@ -277,9 +279,9 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
       forward_two_args_to_helper_1045c0e4(frame_.buf_28,tmp_4 - tmp_8);
       tmp_2 = read_field_at_offset_8_1045c1b4((int)frame_.buf_28);
       tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)frame_.buf_28);
-      obj_ptr = (void *)alloc_two_word_pair_1045c3dc(frame_.buf_18,tmp_2 + tmp_8,tmp_3);
+      obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_18, tmp_2 + tmp_8, tmp_3);
       copy_four_words(frame_.buf_28,obj_ptr);
-      free_heap_if_flagged_1045c402(frame_.buf_18,2);
+      gui_size_delete((GuiSize *)(void *)frame_.buf_18, 2);
     }
     tmp_4 = read_field_at_offset_8_1045c1b4((int)frame_.buf_28);
     if (tmp_4 == (tmp_4 & 0xfffffff8)) {
@@ -291,9 +293,9 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
       tmp_8 = tmp_8 + 8 + ((tmp_4 & 0xfffffff8) - tmp_4);
     }
     tmp_3 = call_helper_with_offset_pointer_1045c1ce((int)frame_.buf_28);
-    obj_ptr = (void *)alloc_two_word_pair_1045c3dc(frame_.buf_10,tmp_8,tmp_3);
+    obj_ptr = (void *)gui_size_new((GuiSize *)(void *)frame_.buf_10, tmp_8, tmp_3);
     copy_four_words(frame_.buf_28,obj_ptr);
-    free_heap_if_flagged_1045c402(frame_.buf_10,2);
+    gui_size_delete((GuiSize *)(void *)frame_.buf_10, 2);
     w_val = *(ushort *)(self_addr + 0x14);
     tmp_11 = abs_uint32(*(uint16_t *)(self_addr + 0x16));
     d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)tmp_11 >> 0x20),(uint)tmp_11,0x3ff80000,0);
@@ -370,9 +372,9 @@ void gui_drawable_bind_surface(GuiDrawable *self)
   } while (next != 0);
   _cfg_18.sz_words[0] = *(uint32_t *)((int)_cfg_18.sz_words + 8);
   _cfg_18.sz_hdr = *(uint32_t *)((int)_cfg_18.sz_words + 4);
-  tmp_u32 = return_first_word_1045c514(&_cfg_18.sz_hdr);
+  tmp_u32 = gui_size_get_width((const GuiSize *)(const void *)&_cfg_18.sz_hdr);
   *(short *)(self_addr + 0x14) = (short)tmp_u32;
-  free_heap_if_flagged_1045c402(&_cfg_18.sz_hdr,2);
+  gui_size_delete((GuiSize *)(void *)&_cfg_18.sz_hdr, 2);
   surf_addr = *(int *)(self_addr + 0x1c);
   off = 8;
   do {
@@ -382,9 +384,9 @@ void gui_drawable_bind_surface(GuiDrawable *self)
   } while (next != 0);
   _cfg_18.sz_words[0] = *(uint32_t *)((int)_cfg_18.sz_words + 8);
   _cfg_18.sz_hdr = *(uint32_t *)((int)_cfg_18.sz_words + 4);
-  tmp_u32 = read_struct_field_at_offset_4(&_cfg_18.sz_hdr);
+  tmp_u32 = gui_size_get_height((const GuiSize *)(const void *)&_cfg_18.sz_hdr);
   *(short *)(self_addr + 0x16) = (short)tmp_u32;
-  free_heap_if_flagged_1045c402(&_cfg_18.sz_hdr,2);
+  gui_size_delete((GuiSize *)(void *)&_cfg_18.sz_hdr, 2);
   off = *(int *)(*(int *)(self_addr + 0x1c) + 0x18);
   tmp_u32 = (((vtbl_entry*)(off))[4].fn)(*(int *)(self_addr + 0x1c) + (int)((vtbl_entry*)(off))[4].adj);
   gui_drawable_set_visible(self,tmp_u32);
@@ -413,16 +415,16 @@ void gui_drawable_get_pos(int out_pair, GuiDrawable *self)
   uint32_t pair_buf [3];
   
   pair_ptr = pair_buf + 1;
-  alloc_and_zero_two_words_1045bc0e(pair_ptr);
-  store_word_to_pointer_1045bd48(pair_ptr,(uint)*pos_words);
-  write_field_at_offset_four_1045bd50(pair_ptr,(uint)pos_words[1]);
+  gui_point_new_default((GuiPoint *)(void *)pair_ptr);
+  gui_point_set_x((GuiPoint *)(void *)pair_ptr, (uint)*pos_words);
+  gui_point_set_y((GuiPoint *)(void *)pair_ptr, (uint)pos_words[1]);
   off = 8;
   do {
     next = off + -4;
     *(uint32_t *)((uint8_t *)ret_tmp_ + off) = *(uint32_t *)((int)pair_buf + off);
     off = next;
   } while (next != 0);
-  free_heap_block_if_flagged_1045bc54(pair_ptr,2);
+  gui_point_delete((GuiPoint *)(void *)pair_ptr, 2);
   off = 8;
   do {
     next = off + -4;
@@ -438,11 +440,11 @@ void gui_drawable_get_pos(int out_pair, GuiDrawable *self)
  * @end */
 void gui_drawable_set_pos(GuiDrawable *self, uint32_t *pos_pair)
 {
-  uint32_t pos_x = read_first_word_1045bd4c(pos_pair);
+  uint32_t pos_x = gui_point_get_x((const GuiPoint *)(const void *)pos_pair);
   uint32_t pos_y;
 
   self->x = (uint16_t)pos_x;
-  pos_y = get_second_word_of_struct(pos_pair);
+  pos_y = gui_point_get_y((const GuiPoint *)(const void *)pos_pair);
   self->y = (uint16_t)pos_y;
 }
 

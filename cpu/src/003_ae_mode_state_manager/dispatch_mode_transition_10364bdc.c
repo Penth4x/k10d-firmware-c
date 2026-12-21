@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "cluster_map2.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -81,9 +82,9 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
       menu_cfg.uStack_24 = _DAT_80015d28/*SDRAM*/;
       menu_cfg.uStack_20 = _DAT_80015d2c/*SDRAM*/;
       copy_two_words_from_param2((int)word_buf, -0x7ffea2fc);
-      word_val = return_first_word_1045c514(word_buf);
+      word_val = gui_size_get_width((const GuiSize *)(const void *)word_buf);
       menu_cfg.uStack_1c = (short)word_val;
-      word_val = read_struct_field_at_offset_4(word_buf);
+      word_val = gui_size_get_height((const GuiSize *)(const void *)word_buf);
       menu_item = (cls_10559218 *)((int)obj + 0x1b4);
       menu_cfg.uStack_1a = (uint16_t)word_val;
       register_menu_item_with_data_10385198(menu_item, 1, &menu_cfg.uStack_28);
@@ -94,7 +95,7 @@ void dispatch_mode_transition_10364bdc(cls_10559218 *obj)
       *(uint32_t *)((int)obj + 0x204) = 2;
       call_helper_on_struct_field_1036c46c();
       call_helper_on_struct_field_1036c41a(obj, menu_item, 1);
-      free_heap_if_flagged_1045c402(word_buf, 2);
+      gui_size_delete((GuiSize *)(void *)word_buf, 2);
     }
   }
   return;

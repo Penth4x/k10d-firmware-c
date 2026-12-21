@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 void write_four_values_and_interval(cls_10557ba8 *obj)
@@ -46,15 +47,15 @@ void write_four_values_and_interval(cls_10557ba8 *obj)
   else {
     frame_.uStack_1c = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
   }
-  val_a = return_first_word_1045c514((uint32_t *)0x80018058/*SDRAM*/);
-  val_b = read_struct_field_at_offset_4((void *)0x80018058/*SDRAM*/);
-  val_c = return_first_word_1045c514(pair_ptr);
-  uVar4 = read_struct_field_at_offset_4(pair_ptr);
+  val_a = gui_size_get_width((const GuiSize *)(const void *)(0x80018058/*SDRAM*/));
+  val_b = gui_size_get_height((const GuiSize *)(const void *)(0x80018058/*SDRAM*/));
+  val_c = gui_size_get_width((const GuiSize *)(const void *)pair_ptr);
+  uVar4 = gui_size_get_height((const GuiSize *)(const void *)pair_ptr);
   ((int16_t *)puVar5_h)[1] = (short)uVar4;
   puVar5_h[3] = 100;
   playback_viewport_init((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c)),val_a & 0xffff,val_b & 0xffff,val_c & 0xffff,
                puVar5_h[1],puVar5_h[3]);
   playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c)),frame_.uStack_1c);
-  free_heap_if_flagged_1045c402(pair_ptr,2);
+  gui_size_delete((GuiSize *)(void *)pair_ptr, 2);
   return;
 }

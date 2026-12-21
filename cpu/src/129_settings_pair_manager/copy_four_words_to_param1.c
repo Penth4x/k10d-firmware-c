@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void copy_four_words_to_param1(int param_1,uint32_t param_2)
 
@@ -13,13 +14,13 @@ void copy_four_words_to_param1(int param_1,uint32_t param_2)
   uint8_t auStack_18 [16];
   int iVar2;
   
-  add_two_point_structs((int)(auStack_18), (int *)(param_1), (int *)(param_2));
+  gui_point_add((GuiPoint *)(void *)auStack_18, (const GuiPoint *)(const void *)param_1, (const GuiPoint *)(const void *)param_2);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
     *(uint32_t *)(iVar1 + param_1) = *(uint32_t *)(((uint8_t *)auStack_18 + -0x4) + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
-  free_heap_block_if_flagged_1045bc54(auStack_18,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_18, 2);
   return;
 }

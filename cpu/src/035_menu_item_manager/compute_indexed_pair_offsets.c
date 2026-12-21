@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 
 void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *src_word_ptr,
                                   uint32_t cmd_index, uint32_t dst_base)
@@ -31,73 +32,73 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
    * word (+4, +8) -- one buffer, so the layout cannot depend on how fcc places separate locals */
   uint32_t frame_buf[4];
 
-  alloc_two_word_pair_1045bc2e(frame_buf, 0, 0);
+  gui_point_new((GuiPoint *)(void *)frame_buf, 0, 0);
 
   switch (cmd_index) {
   case 0:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x22;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x16;
     break;
   case 1:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x36;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x16;
     break;
   case 2:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x4a;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x16;
     break;
   case 3:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x2a;
     iVar2 = iVar2 + 0xe;
     break;
   case 4:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x22;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x2a;
     break;
   case 5:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x36;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x2a;
     break;
   case 6:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x4a;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x2a;
     break;
   case 7:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x5e;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x2a;
     break;
   case 8:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x22;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x3e;
     break;
   case 9:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x36;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x3e;
     break;
   case 10:
-    iVar2 = read_first_word_1045bd4c(src_word_ptr);
+    iVar2 = gui_point_get_x((const GuiPoint *)(const void *)src_word_ptr);
     iVar2 = iVar2 + 0x4a;
-    iVar3 = get_second_word_of_struct(src_word_ptr);
+    iVar3 = gui_point_get_y((const GuiPoint *)(const void *)src_word_ptr);
     iVar3 = iVar3 + 0x3e;
     break;
   default:
@@ -105,7 +106,7 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
               (*(short *)(*(int *)(obj_ptr + 0xc) + 8) + obj_ptr,0);
     goto LAB_1038bc60;
   }
-  store_two_words_to_memory(frame_buf,iVar2,iVar3);
+  gui_point_set((GuiPoint *)(void *)frame_buf, iVar2, iVar3);
   (((vtbl_entry*)(*(int *)(obj_ptr + 0xc)))[29].fn)
             (((vtbl_entry*)(*(int *)(obj_ptr + 0xc)))[29].adj + obj_ptr,dst_base);
   iVar3 = *(int *)(obj_ptr + 0xc);
@@ -117,8 +118,8 @@ void compute_indexed_pair_offsets(uint32_t unused_arg, int obj_ptr, uint32_t *sr
     iVar2 = copy_count;
   } while (copy_count != 0);
   (((vtbl_entry*)(iVar3))[2].fn)(this_adj + obj_ptr,(uint8_t *)&frame_buf[2]);
-  free_heap_block_if_flagged_1045bc54((uint8_t *)&frame_buf[2],2);
+  gui_point_delete((GuiPoint *)(void *)(uintptr_t)((uint8_t *)&frame_buf[2]), 2);
 LAB_1038bc60:
-  free_heap_block_if_flagged_1045bc54(frame_buf,2);
+  gui_point_delete((GuiPoint *)(void *)frame_buf, 2);
   return;
 }

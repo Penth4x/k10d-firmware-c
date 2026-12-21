@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 
 uint32_t * cls_105b9410_new(uint32_t *param_1)
@@ -31,8 +32,8 @@ uint32_t * cls_105b9410_new(uint32_t *param_1)
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1e));
     param_1[0x20] = 0;
     param_1[0x21] = 0;
-    alloc_two_word_pair_1045c3dc(param_1 + 0x22,0,0);
-    alloc_two_word_pair_1045c3dc(param_1 + 0x24,0,0);
+    gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x22), 0, 0);
+    gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x24), 0, 0);
     param_1[0x26] = 0;
     param_1[0x27] = 0;
     iVar1 = get_or_create_singleton_object_104fb12e();

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_point.h"
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"
@@ -99,9 +100,9 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   puVar28 = (uint8_t *)0x5c;
   pvVar25 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x181002a,(void *)0x1b4,(void *)(0x5c));
   puVar27 = (uint8_t *)0x60;
-  iVar26 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60);
+  iVar26 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0x60);
   gui_popup_set_preview_pos(pvVar25, iVar26);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar25,pvVar16,puVar27,puVar28);
   gui_container_add_child(pvVar25,pvVar17,puVar27,puVar28);
   gui_container_add_child(pvVar25,pvVar18,puVar27,puVar28);
@@ -146,9 +147,9 @@ void build_object_hierarchy_103e2096(cls_10596dc4 *param_1,uint32_t param_2,void
   puVar28 = (uint8_t *)0x5c;
   pvVar20 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x181002b,(void *)0x1b4,(void *)(0x5c));
   puVar27 = (uint8_t *)0x60;
-  iVar26 = alloc_two_word_pair_1045bc2e(auStack_10,0x1b8,0x60);
+  iVar26 = (void *)gui_point_new((GuiPoint *)(void *)auStack_10, 0x1b8, 0x60);
   gui_popup_set_preview_pos(pvVar20, iVar26);
-  free_heap_block_if_flagged_1045bc54(auStack_10,2);
+  gui_point_delete((GuiPoint *)(void *)auStack_10, 2);
   gui_container_add_child(pvVar20,pvVar16,puVar27,puVar28);
   gui_container_add_child(pvVar20,pvVar17,puVar27,puVar28);
   gui_container_add_child(pvVar20,pvVar18,puVar27,puVar28);

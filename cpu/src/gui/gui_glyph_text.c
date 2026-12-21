@@ -6,6 +6,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
+#include "gui_point.h"
 #include "gui_text_label_widget.h"
 #include "ptr_vec.h"
 #include "gui_leaf.h"
@@ -129,7 +131,7 @@ GuiGlyphText *gui_glyph_text_new(GuiGlyphText *obj)
     
     gui_leaf_new(&obj->base);
     obj->base.vtable = (const vtbl_entry *)&DAT_105b43cc/*ROM*/;
-    alloc_and_zero_two_words_1045bc0e(&obj->origin[0]);
+    gui_point_new_default((GuiPoint *)(void *)(uintptr_t)(&obj->origin[0]));
     ptr_vec_new(&obj->glyph_vec, NULL);
     obj->scroll_offset = 0;
     obj->mode_word = 0;
@@ -155,7 +157,7 @@ void gui_glyph_text_delete(GuiGlyphText *self, uint flags)
   if (self != (GuiGlyphText *)0x0) {
     self->base.vtable = (const vtbl_entry *)&DAT_105b43cc/*ROM*/;
     ptr_vec_delete(&self->glyph_vec,2);
-    free_heap_block_if_flagged_1045bc54(&self->origin[0],2);
+    gui_point_delete((GuiPoint *)(void *)(uintptr_t)(&self->origin[0]), 2);
     gui_leaf_delete(&self->base,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -230,9 +232,9 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
         iVar6 = iVar6 + -4;
         *(uint32_t *)(iVar6 + (int)ppuVar3) = *(uint32_t *)((uint8_t *)pair_38 + iVar6);
       } while (iVar6 != 0);
-      iVar6 = return_first_word_1045c514(ppuVar3);
+      iVar6 = gui_size_get_width((const GuiSize *)(const void *)ppuVar3);
       iVar5 = iVar6 + iVar5;
-      free_heap_if_flagged_1045c402(ppuVar3,2);
+      gui_size_delete((GuiSize *)(void *)ppuVar3, 2);
       gui_text_label_widget_set_color((GuiTextLabelWidget *)(uintptr_t)((int *)(iVar4)),(void *)(gt->field_0x3c & 0xffff),(void *)(uint32_t)param_3,(void *)(uint32_t)param_4);
       piStack_6c = piStack_6c + 1;
     } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec.end);
@@ -254,16 +256,16 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
       iVar6 = *piStack_6c;
       iVar4 = *(int *)(iVar6 + 0xc);
       sVar1 = *(short *)(iVar4 + 0x10);
-      uVar2 = alloc_two_word_pair_1045bc2e(&auStack_20[0],uStack_50 + iStack_64,0);
-      add_two_point_structs((int)(pair_18), (int *)gt->origin, (int *)(uVar2));
+      uVar2 = (void *)gui_point_new((GuiPoint *)(void *)(uintptr_t)(&auStack_20[0]), uStack_50 + iStack_64, 0);
+      gui_point_add((GuiPoint *)(void *)pair_18, (const GuiPoint *)(const void *)gt->origin, (const GuiPoint *)(const void *)uVar2);
       *(uint32_t *)auStack_28 = pair_18[0];
       *(uint32_t *)((uint8_t *)auStack_28 + 4) = pair_18[1];
       *(uint32_t *)auStack_30 = *(uint32_t *)auStack_28;
       *(uint32_t *)((uint8_t *)auStack_30 + 4) = *(uint32_t *)((uint8_t *)auStack_28 + 4);
       (((vtbl_entry*)(iVar4))[2].fn)(sVar1 + iVar6,auStack_30,uVar2);
-      free_heap_block_if_flagged_1045bc54(auStack_30,2);
-      free_heap_block_if_flagged_1045bc54(auStack_28,2);
-      free_heap_block_if_flagged_1045bc54(&auStack_20[0],2);
+      gui_point_delete((GuiPoint *)(void *)auStack_30, 2);
+      gui_point_delete((GuiPoint *)(void *)auStack_28, 2);
+      gui_point_delete((GuiPoint *)(void *)(uintptr_t)(&auStack_20[0]), 2);
       (((vtbl_entry*)(iVar4))[27].fn)
                 (((vtbl_entry*)(iVar4))[27].adj + iVar6,gt->scroll_offset);
       (((vtbl_entry*)(iVar4))[28].fn)
@@ -277,9 +279,9 @@ void gui_glyph_text_render_pass(void *self, void *param_2, void *param_3, void *
         *(uint32_t *)((int)auStack_14 + iVar5) = *(uint32_t *)((uint8_t *)pair_38 + iVar5 - 4);
         iVar5 = iVar4;
       } while (iVar4 != 0);
-      iVar5 = return_first_word_1045c514(auStack_14 + 1);
+      iVar5 = gui_size_get_width((const GuiSize *)(const void *)(uintptr_t)(auStack_14 + 1));
       iStack_64 = iVar5 + iStack_64;
-      free_heap_if_flagged_1045c402(auStack_14 + 1,2);
+      gui_size_delete((GuiSize *)(void *)(uintptr_t)(auStack_14 + 1), 2);
       piStack_6c = piStack_6c + 1;
     } while ((uint32_t)(piStack_6c) != (uint32_t)gt->glyph_vec.end);
   }

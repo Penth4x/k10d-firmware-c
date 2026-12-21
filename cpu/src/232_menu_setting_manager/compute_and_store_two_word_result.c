@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
 
 {
@@ -21,9 +22,9 @@ void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *pa
   int iVar8;
   uint32_t auStack_20 [5];
   
-  uVar1 = return_first_word_1045c514(param_3);
+  uVar1 = gui_size_get_width((const GuiSize *)(const void *)param_3);
   uVar1 = uVar1 & 0xffff;
-  uVar2 = read_struct_field_at_offset_4(param_3);
+  uVar2 = gui_size_get_height((const GuiSize *)(const void *)param_3);
   uVar3 = negate_signed_integer(uVar1);
   uVar2 = negate_signed_integer(uVar2 & 0xffff);
   auStack_20[0] = compare_version_fields(uVar2,uVar3);
@@ -33,10 +34,10 @@ void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *pa
       uVar2 = negate_signed_integer(uVar1);
       uVar3 = compute_float_division(uVar2,auStack_20[0]);
       uVar3 = count_leading_zeros(uVar3);
-      uVar4 = return_first_word_1045c514(param_4);
+      uVar4 = gui_size_get_width((const GuiSize *)(const void *)param_4);
       iVar5 = compute_log2_index(uVar4);
       uVar6 = compare_version_fields(iVar5,uVar2);
-      uVar2 = read_struct_field_at_offset_4(param_4);
+      uVar2 = gui_size_get_height((const GuiSize *)(const void *)param_4);
       iVar5 = compute_log2_index(uVar2);
       uVar2 = negate_signed_integer(uVar3 & 0xfffe);
       uVar7 = compare_version_fields(iVar5,uVar2);
@@ -44,14 +45,14 @@ void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *pa
       iVar8 = test_two_mmio_writes(param_2,uVar7);
     } while (iVar5 == 0);
   } while (iVar8 == 0);
-  alloc_two_word_pair_1045c3dc(auStack_20 + 3,uVar1,uVar3 & 0xfffe);
+  gui_size_new((GuiSize *)(void *)(uintptr_t)(auStack_20 + 3), uVar1, uVar3 & 0xfffe);
   iVar5 = 8;
   do {
     iVar8 = iVar5 + -4;
     *(uint32_t *)((int)auStack_20 + iVar5) = *(uint32_t *)((int)auStack_20 + iVar5 + 8);
     iVar5 = iVar8;
   } while (iVar8 != 0);
-  free_heap_if_flagged_1045c402(auStack_20 + 3,2);
+  gui_size_delete((GuiSize *)(void *)(uintptr_t)(auStack_20 + 3), 2);
   iVar5 = 8;
   do {
     iVar8 = iVar5 + -4;

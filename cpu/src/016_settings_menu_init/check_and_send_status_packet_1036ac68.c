@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -34,8 +35,8 @@ uint32_t check_and_send_status_packet_1036ac68(void *param_1)
       (*(short *)(frame_.iStack_c + 6) == _DAT_80015d3e/*SDRAM*/)) &&
      ((_DAT_80015d1c/*SDRAM*/ == 2 && (DAT_80015f14/*SDRAM*/ != '\0')))) {
     copy_two_words_from_param2((int)frame_.auStack_1c,-0x7ffea2fc);
-    iVar1 = compare_two_int_pairs((int *)(0x80018058/*SDRAM*/),(int *)(frame_.auStack_1c));
-    free_heap_if_flagged_1045c402(frame_.auStack_1c,2);
+    iVar1 = gui_size_equals((const GuiSize *)(const void *)(0x80018058/*SDRAM*/), (const GuiSize *)(const void *)frame_.auStack_1c);
+    gui_size_delete((GuiSize *)(void *)frame_.auStack_1c, 2);
     uVar2 = 0;
     if (iVar1 == 0) {
       uVar2 = 2;

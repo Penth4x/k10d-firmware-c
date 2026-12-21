@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_size.h"
 #include "playback_viewport.h"
 #include "ui_screen_base.h"
 
@@ -98,10 +99,10 @@ LAB_1036eaa8:
       frame_.uStack_80 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
     }
     playback_viewport_new((PlaybackViewport *)(uintptr_t)(frame_.auStack_64));
-    uVar4 = return_first_word_1045c514(&param_1->field_0xa8);
-    uVar5 = read_struct_field_at_offset_4(&param_1->field_0xa8);
-    uVar6 = return_first_word_1045c514(frame_.auStack_74);
-    uVar2 = read_struct_field_at_offset_4(frame_.auStack_74);
+    uVar4 = gui_size_get_width((const GuiSize *)(const void *)&param_1->field_0xa8);
+    uVar5 = gui_size_get_height((const GuiSize *)(const void *)&param_1->field_0xa8);
+    uVar6 = gui_size_get_width((const GuiSize *)(const void *)frame_.auStack_74);
+    uVar2 = gui_size_get_height((const GuiSize *)(const void *)frame_.auStack_74);
     *(short *)((int)puVar8 + 2) = (short)uVar2;
     *(uint16_t *)((int)puVar8 + 6) = 100;
     playback_viewport_init((PlaybackViewport *)(uintptr_t)(frame_.auStack_64),uVar4 & 0xffff,uVar5 & 0xffff,uVar6 & 0xffff, *(uint16_t *)((int)puVar8 + 2),*(uint16_t *)((int)puVar8 + 6));
@@ -110,7 +111,7 @@ LAB_1036eaa8:
     *puVar8 = 3;
     retry_virtual_call_until_success_1036f0fe((int)param_1,(int)frame_.auStack_64,0x80015af0/*SDRAM*/,-0x7ffea2fc,*puVar8);
     playback_viewport_delete((PlaybackViewport *)(uintptr_t)(frame_.auStack_64),2);
-    free_heap_if_flagged_1045c402(frame_.auStack_74,2);
+    gui_size_delete((GuiSize *)(void *)frame_.auStack_74, 2);
   }
   puVar7 = (void *)(param_1->field_0x0);
 LAB_1036ec24:
