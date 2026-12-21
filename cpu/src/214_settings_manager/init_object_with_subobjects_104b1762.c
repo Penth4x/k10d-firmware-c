@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_mgr.h"
 
 uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
 

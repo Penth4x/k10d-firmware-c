@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_desc_util.h"
 
 uint32_t
 build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_4,uint8_t *param_5,

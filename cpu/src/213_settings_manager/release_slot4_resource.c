@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_mgr.h"
 
 void release_slot4_resource(cls_105b7418 *param_1)
 

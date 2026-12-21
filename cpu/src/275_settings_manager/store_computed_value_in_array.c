@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_desc_util.h"
 
 void store_computed_value_in_array(int param_1,int param_2,byte *param_3)
 

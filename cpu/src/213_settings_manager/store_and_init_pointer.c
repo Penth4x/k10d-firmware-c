@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_mgr.h"
 
 uint32_t store_and_init_pointer(cls_105b7418 *param_1)
 
