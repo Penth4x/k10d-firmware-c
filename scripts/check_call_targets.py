@@ -138,6 +138,19 @@ def _compare_targets(targets, stock_at, tu_stock_vas, s_direct, c_direct):
     return findings
 
 
+def _trap_stock_vas(cand_at: dict, name_to_stock: dict) -> set:
+    """Return stock VAs for syscall_traps.asm __trap_<X> thunks so both stock
+    (INT #0x40 ldi:32 #<X>, r12) and candidate (call ___trap_<X>) exclude them
+    symmetrically."""
+    out = set()
+    for nm in cand_at:
+        if nm.startswith("__trap_"):
+            base = nm[7:]
+            if base in name_to_stock:
+                out.add(name_to_stock[base])
+    return out
+
+
 def _git_changed_c_files(repo: Path, base: str):
     """Return sorted list of existing cpu/src/**/*.c files changed vs base or dirty."""
     changed = set()
@@ -238,7 +251,26 @@ def run_self_test(repo: Path):
     inl_findings = _compare_targets(list(sr_stock_at), sr_stock_at, sr_tu, sr_sd, sr_cd)
     assert len(inl_findings) == 0, f"INLINE fixture expected 0 findings, got {inl_findings}"
 
-    print("check_call_targets --self-test: PASS (4/4: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline)")
+    # 5. Symmetric __trap_* exclusion (execute_capture_sequence INT #0x40 class)
+    trap_cand = {
+        "__trap_set_timer_channel_value": 0x10427500,
+        "__trap_get_entry_status_word": 0x10427550,
+    }
+    trap_n2s = {
+        "set_timer_channel_value": 0x1000DFC8,
+        "get_entry_status_word": 0x1000E924,
+    }
+    tvas = _trap_stock_vas(trap_cand, trap_n2s)
+    assert tvas == {0x1000DFC8, 0x1000E924}, f"__trap_* symmetry failed: {tvas}"
+    # Filtered stock set excludes trap VAs symmetrically while real callee mismatches still fail
+    sym_stock_at = {"execute_capture_sequence": (0x1041BD7E, "cpu/src/097_display_spi_state/execute_capture_sequence.c")}
+    sym_tu = {"execute_capture_sequence": {0x1041BD7E}}
+    sym_sd_raw = {0x1000DFC8, 0x1000E924, 0x1041DA14}
+    sym_sd = {"execute_capture_sequence": sym_sd_raw - tvas}
+    assert _compare_targets(["execute_capture_sequence"], sym_stock_at, sym_tu, sym_sd, {"execute_capture_sequence": {0x1041DA14}}) == []
+    assert len(_compare_targets(["execute_capture_sequence"], sym_stock_at, sym_tu, sym_sd, {"execute_capture_sequence": {0x1041DA6C}})) == 1
+
+    print("check_call_targets --self-test: PASS (5/5: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry)")
     return 0
 
 
@@ -334,6 +366,9 @@ def main():
         if m:
             cand_at[m.group(2)] = int(m.group(1), 16)
     global_cand_vas = set(cand_at.values())
+    # Exclude syscall_traps.asm __trap_<X> target VAs symmetrically on stock side
+    # (candidate side already excludes __trap_* in libgcc_vas).
+    runtime_stock_vas |= _trap_stock_vas(cand_at, name_to_stock)
 
     back = {}
     for nm, cva in cand_at.items():

@@ -48,7 +48,7 @@
  *   svc_diag_set_led_mode_2                @ 0x1046fd0c
  *   svc_diag_set_indicator_a               @ 0x1046fd28
  *   svc_diag_set_superimpose_all_on        @ 0x1046fd44
- *   svc_diag_set_indicator_b_mmio          @ 0x1046fd70
+ *   svc_diag_set_indicator_b_mmio          @ 0x1046fd60
  *   svc_diag_set_indicator_c               @ 0x1046fd9e
  *   svc_lens_comm_check                    @ 0x1046fdba
  *   svc_lens_comm_check_cancel             @ 0x1046fe2a
@@ -1696,7 +1696,7 @@ void svc_diag_set_superimpose_all_on(ServiceCtrl *self, int arg2)
   cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
 }
 
-/* @k10d svc_diag_set_indicator_b_mmio @ 0x1046fd70
+/* @k10d svc_diag_set_indicator_b_mmio @ 0x1046fd60
  * Service diagnostics: set indicator B via diag_ctrl (passes 3 or 0xff) + sets MMIO bit 0x7f.
  * @end */
 void svc_diag_set_indicator_b_mmio(ServiceCtrl *self, int arg2)
