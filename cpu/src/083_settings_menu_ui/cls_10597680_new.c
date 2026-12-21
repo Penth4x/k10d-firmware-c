@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -43,7 +44,7 @@ int cls_10597680_new(cls_10597680 *param_1)
     puVar4[0xf] = 0;
     pvVar1 = (void *)0x1;
     pvVar2 = (void *)0x1;
-    alloc_and_init_small_struct_1045c524((uint16_t *)&param_1->field_0x2c,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],
+    calendar_date_new((uint16_t *)&param_1->field_0x2c,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],
                  puVar4[0xb],puVar4[0xf]);
     (((vtbl_entry*)(param_1->field_0x10))[2].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[2].adj);

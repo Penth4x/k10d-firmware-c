@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "cpucom_temp_pkt.h"
 #include "cpucom_strobe_info.h"
 #include "cpucom_sr_status.h"
@@ -42,7 +43,7 @@ void delete_object_and_members(uint32_t *param_1,uint param_2)
     heap_free((void *)param_1[0x134]);
     cpucom_sr_status_delete((CpucomSrStatus *)(uintptr_t)((cls_105a70a4 *)(param_1 + 0x12f)), 2);
     cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)((cls_105a5d5c *)(param_1 + 300)),2);
-    free_heap_if_flag_set_1045c56c(param_1 + 0x12a,2);
+    calendar_date_delete(param_1 + 0x12a,2);
     cpucom_ram_dump_pkt_delete((CpucomRamDumpPkt *)((cls_105a6c6c *)(param_1 + 0x50)),2);
     cpucom_eeprom_dump_pkt_delete((CpucomEepromDumpPkt *)((cls_105a6c24 *)(param_1 + 0x47)),2);
     cpucom_status_at_pkt_delete((CpucomStatusAtPkt *)(uintptr_t)((cls_105a6eac *)(param_1 + 0x45)), 2);

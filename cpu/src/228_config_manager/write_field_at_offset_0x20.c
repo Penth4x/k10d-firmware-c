@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 void write_field_at_offset_0x20(int param_1,uint16_t *param_2)
 
 {
-  copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x20),param_2);
+  calendar_date_copy((uint16_t *)(param_1 + 0x20),param_2);
   return;
 }

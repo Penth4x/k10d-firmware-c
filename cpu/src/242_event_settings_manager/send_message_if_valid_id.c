@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "exif_tag_entry.h"
 #include "exif_datetime_codec.h"
 #include "rtc_clock_mgr.h"
@@ -33,13 +34,13 @@ bool send_message_if_valid_id(uint32_t param_1, int param_2, uint32_t param_x2)
     uint16_t auStack_10[4];
   } frame_;
   if (param_2 != 0) {
-    alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+    calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
     rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
     uVar2 = (uint32_t)(uintptr_t)exif_datetime_codec_get_instance();
     exif_datetime_codec_format((ExifDatetimeCodec *)(uintptr_t)(uVar2),frame_.auStack_10,frame_.acStack_24);
     exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),frame_.acStack_24,0x14);
-    free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
+    calendar_date_delete(frame_.auStack_10,2);
   }
   return param_2 != 0;
 }

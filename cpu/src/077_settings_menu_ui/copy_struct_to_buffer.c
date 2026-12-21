@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 
@@ -29,12 +30,12 @@ void copy_struct_to_buffer(void *param_1)
   uint8_t auStack_10 [8];
   
   pvVar3 = (void *)((int)param_1 + 0x2e);
-  store_second_word(pvVar3,*(uint16_t *)((int)param_1 + 0x24));
-  set_clamped_byte_field(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x28));
-  clamp_and_store_byte_at_offset3(pvVar3,(char)*(uint16_t *)((int)param_1 + 0x26),0);
-  store_capped_byte_at_offset(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x2a));
-  store_clamped_byte_at_offset_6(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x2c));
-  store_clamped_byte_at_offset_7(pvVar3,0);
+  calendar_date_set_year(pvVar3,*(uint16_t *)((int)param_1 + 0x24));
+  calendar_date_set_month(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x28));
+  calendar_date_set_day(pvVar3,(char)*(uint16_t *)((int)param_1 + 0x26),0);
+  calendar_date_set_hour(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x2a));
+  calendar_date_set_minute(pvVar3,(uint)(byte)*(uint16_t *)((int)param_1 + 0x2c));
+  calendar_date_set_second(pvVar3,0);
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_set_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), pvVar3);
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
@@ -46,6 +47,6 @@ void copy_struct_to_buffer(void *param_1)
     iVar1 = iVar4;
   } while (iVar4 != 0);
   rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar2), auStack_10);
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  calendar_date_delete(auStack_10,2);
   return;
 }

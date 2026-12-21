@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 void process_two_entry_pairs(int param_1,uint16_t *param_2)
 
@@ -49,7 +50,7 @@ void process_two_entry_pairs(int param_1,uint16_t *param_2)
           iVar2 = iVar4;
         } while (iVar4 != 0);
         write_field_at_offset_0x20(iVar1, (uint16_t *)auStack_18);
-        free_heap_if_flag_set_1045c56c(auStack_18,2);
+        calendar_date_delete(auStack_18,2);
       }
     }
     iVar1 = iStack_24 + 1;
@@ -78,7 +79,7 @@ void process_two_entry_pairs(int param_1,uint16_t *param_2)
           iVar2 = iVar4;
         } while (iVar4 != 0);
         write_field_at_offset_0x20(iVar1, (uint16_t *)auStack_18);
-        free_heap_if_flag_set_1045c56c(auStack_18,2);
+        calendar_date_delete(auStack_18,2);
       }
     }
     iStack_24 = iStack_24 + 2;

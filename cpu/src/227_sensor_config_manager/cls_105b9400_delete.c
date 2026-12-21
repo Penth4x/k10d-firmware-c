@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 void cls_105b9400_delete(cls_105b9400 *param_1,uint param_2)
 
@@ -20,11 +21,11 @@ void cls_105b9400_delete(cls_105b9400 *param_1,uint param_2)
   puVar1 = (uint32_t *)local_14;
   if (param_1 != (cls_105b9400 *)0x0) {
     param_1->field_0x1d8 = (uintptr_t)(&DAT_105b9400/*ROM*/);
-    free_heap_if_flag_set_1045c56c(&param_1->field_0x1cc,2);
+    calendar_date_delete(&param_1->field_0x1cc,2);
     *puVar1 = 0;
     puVar1[1] = 0;
     lens_fw_update_teardown(0x38 + (uint32_t)param_1,0x4,0x38,(void *)free_heap_if_flag_set_104c239c,0);
-    free_heap_if_flag_set_1045c56c(&param_1->field_0x20,2);
+    calendar_date_delete(&param_1->field_0x20,2);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

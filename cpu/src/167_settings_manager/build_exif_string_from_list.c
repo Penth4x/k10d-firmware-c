@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 
@@ -120,7 +121,7 @@ bool build_exif_string_from_list(int param_1,char *param_2)
   puVar4[7] = 0;
   puVar4[0xb] = 0;
   puVar4[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
+  calendar_date_new(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar4[3],puVar4[7],puVar4[0xb],puVar4[0xf]);
   iVar3 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar3 + 4)), auStack_10);
   puVar4[3] = 0;
@@ -353,6 +354,6 @@ bool build_exif_string_from_list(int param_1,char *param_2)
     iStack_84 = iStack_84 + 1;
     pcVar2 = pcRam8000ff74;
   }
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  calendar_date_delete(auStack_10,2);
   return iStack_84 != 1;
 }

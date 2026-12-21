@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
 
@@ -75,20 +76,20 @@ uint32_t build_and_write_param_struct(int param_1,uint16_t *param_2)
         frame_.auStack_19[iVar2] = frame_.auStack_19[iVar2 + 8];
         iVar2 = iVar3;
       } while (iVar3 != 0);
-      copy_eight_bytes_1045c584(param_2,(uint16_t *)((int)frame_.auStack_19 + 1U));
-      free_heap_if_flag_set_1045c56c((char *)((int)frame_.auStack_19 + 1U),2);
+      calendar_date_copy(param_2,(uint16_t *)((int)frame_.auStack_19 + 1U));
+      calendar_date_delete((char *)((int)frame_.auStack_19 + 1U),2);
       uVar1 = 1;
     }
     init_0x2f4_byte_object(_cfg_32c.auStack_30c);
     iVar2 = (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[4].fn)
                       (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[4].adj + param_1,_cfg_32c.auStack_30c);
     if (iVar2 != 0) {
-      store_second_word(param_2,_cfg_32c.uStack_62);
-      set_clamped_byte_field(param_2,(uint)_cfg_32c.bStack_5f);
-      clamp_and_store_byte_at_offset3(param_2,_cfg_32c.uStack_5d,0);
-      store_capped_byte_at_offset(param_2,(uint)_cfg_32c.bStack_5b);
-      store_clamped_byte_at_offset_6(param_2,(uint)_cfg_32c.bStack_59);
-      store_clamped_byte_at_offset_7(param_2,(uint)_cfg_32c.bStack_57);
+      calendar_date_set_year(param_2,_cfg_32c.uStack_62);
+      calendar_date_set_month(param_2,(uint)_cfg_32c.bStack_5f);
+      calendar_date_set_day(param_2,_cfg_32c.uStack_5d,0);
+      calendar_date_set_hour(param_2,(uint)_cfg_32c.bStack_5b);
+      calendar_date_set_minute(param_2,(uint)_cfg_32c.bStack_59);
+      calendar_date_set_second(param_2,(uint)_cfg_32c.bStack_57);
     }
     sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_32c.cStack_32c), 2);
   }

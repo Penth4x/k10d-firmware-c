@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "object_base.h"
 #include "sd_activity_led_driver.h"
 #include "rtos_heap_pool.h"
@@ -562,11 +563,11 @@ bool sdfs_driver_stat(SdFsDriver *self,void *param_2,void *param_3)
     sd_file_info_set_name((SdFileInfo *)(uintptr_t)(param_3), (char *)info + 0x200);
     *(uint8_t *)((int)param_3 + 0xd) = *((uint8_t *)info + 0x20d);
     *(uint32_t *)((int)param_3 + 0x10) = info[0x214 / 4];
-    alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+    calendar_date_new(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
     uVar1 = fat_codec_get_instance();
     fat_codec_decode_datetime((FatCodec *)(uintptr_t)(uVar1), (uint)*(uint16_t *)((uint8_t *)info + 0x20e), (uint)*(uint16_t *)((uint8_t *)info + 0x210), auStack_10);
-    copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),auStack_10);
-    free_heap_if_flag_set_1045c56c(auStack_10,2);
+    calendar_date_copy((uint16_t *)((int)param_3 + 0x14),auStack_10);
+    calendar_date_delete(auStack_10,2);
   }
   return bVar2;
 }
@@ -615,11 +616,11 @@ bool sdfs_driver_fstat(SdFsDriver *self,uint32_t param_2,void *param_3)
     puVar5[7] = 0;
     puVar5[0xb] = 0;
     puVar5[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
+    calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
     uVar1 = fat_codec_get_instance();
     fat_codec_decode_datetime((FatCodec *)(uintptr_t)(uVar1), (uint)frame_.uStack_1a, (uint)frame_.uStack_18, frame_.auStack_10);
-    copy_eight_bytes_1045c584((uint16_t *)((int)param_3 + 0x14),frame_.auStack_10);
-    free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
+    calendar_date_copy((uint16_t *)((int)param_3 + 0x14),frame_.auStack_10);
+    calendar_date_delete(frame_.auStack_10,2);
   }
   return bVar2;
 }
@@ -834,7 +835,7 @@ void sdfs_driver_read_rtc_packed(uint *param_1)
   int iVar1;
   uint16_t auStack_10 [4];
   
-  alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+  calendar_date_new(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(uRam80010034), auStack_10);
   bVar2 = read_byte_at_offset_seven(auStack_10);
   *param_1 = (uint)bVar2;
@@ -848,7 +849,7 @@ void sdfs_driver_read_rtc_packed(uint *param_1)
   param_1[4] = bVar2 - 1;
   iVar1 = read_first_word_1045c66c(auStack_10);
   param_1[5] = iVar1 - 0x76c;
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  calendar_date_delete(auStack_10,2);
   return;
 }
 

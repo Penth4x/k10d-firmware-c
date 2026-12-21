@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
@@ -139,7 +140,7 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
       *(uint8_t *)((int)puVar1 + iVar7 + 0x607) = *(uint8_t *)(iVar8 + param_5 + 0x4c0);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    copy_eight_bytes_1045c584((uint16_t *)(puVar1 + 0x17c),(uint16_t *)(param_5 + 0x4a8));
+    calendar_date_copy((uint16_t *)(puVar1 + 0x17c),(uint16_t *)(param_5 + 0x4a8));
     iVar8 = puVar1[0x186];
     iVar7 = *(int *)(param_5 + 0x4d0);
     iVar9 = 0x40;

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "dcf_file_info_base.h"
 #include "dcf_file_info.h"
 
@@ -37,7 +38,7 @@ DcfFileInfo *dcf_file_info_new(DcfFileInfo *self)
     puVar2[7] = 0;
     puVar2[0xb] = 0;
     puVar2[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(&self->timestamp[0],(uint)_DAT_105a5c18/*ROM*/,1,1,puVar2[3],puVar2[7],puVar2[0xb],
+    calendar_date_new(&self->timestamp[0],(uint)_DAT_105a5c18/*ROM*/,1,1,puVar2[3],puVar2[7],puVar2[0xb],
                  puVar2[0xf]);
     self->field_0x12c = 0;
     self->field_0x12e = 0;
@@ -59,7 +60,7 @@ void dcf_file_info_delete(DcfFileInfo *self, uint flags)
 {
   if (self != (DcfFileInfo *)0x0) {
     self->base.vtable = 0x105aadf4/*ROM*/;
-    free_heap_if_flag_set_1045c56c(&self->timestamp[0],2);
+    calendar_date_delete(&self->timestamp[0],2);
     dcf_file_info_base_delete(&self->base,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

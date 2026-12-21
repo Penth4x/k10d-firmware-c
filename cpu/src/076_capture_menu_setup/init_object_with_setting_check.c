@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "camera_settings_store.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
@@ -40,17 +41,17 @@ void init_object_with_setting_check(cls_1059639c *param_1,uint16_t param_2)
     puVar2[7] = 0;
     puVar2[0xb] = 0;
     puVar2[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar2[3],puVar2[7],puVar2[0xb],puVar2[0xf]);
+    calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar2[3],puVar2[7],puVar2[0xb],puVar2[0xf]);
     iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
     rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
-    store_second_word(frame_.auStack_10,0x7d6);
-    set_clamped_byte_field(frame_.auStack_10,1);
-    clamp_and_store_byte_at_offset3(frame_.auStack_10,1,0);
-    store_capped_byte_at_offset(frame_.auStack_10,0);
-    store_clamped_byte_at_offset_6(frame_.auStack_10,0);
+    calendar_date_set_year(frame_.auStack_10,0x7d6);
+    calendar_date_set_month(frame_.auStack_10,1);
+    calendar_date_set_day(frame_.auStack_10,1,0);
+    calendar_date_set_hour(frame_.auStack_10,0);
+    calendar_date_set_minute(frame_.auStack_10,0);
     iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
     rtc_clock_set_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
-    free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
+    calendar_date_delete(frame_.auStack_10,2);
   }
   param_1->field_0x23 = 0xff;
   param_1->field_0x22 = 0xff;

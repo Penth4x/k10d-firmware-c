@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "exif_datetime_codec.h"
 
 /* @k10d exif_datetime_codec_get_instance @ 0x1049c644
@@ -51,13 +52,13 @@ void exif_datetime_codec_parse(ExifDatetimeCodec *self, byte *param_2, uint16_t 
   bVar8 = param_2[0xf];
   bVar9 = param_2[0x11];
   bVar10 = param_2[0x12];
-  store_second_word(param_3,(*param_2 - 0x30) * 1000 + (param_2[1] - 0x30) * 100 +
+  calendar_date_set_year(param_3,(*param_2 - 0x30) * 1000 + (param_2[1] - 0x30) * 100 +
                        (param_2[2] - 0x30) * 10 + (param_2[3] - 0x30));
-  set_clamped_byte_field(param_3,(bVar1 - 0x30) * 10 + (bVar2 - 0x30) & 0xff);
-  clamp_and_store_byte_at_offset3(param_3,(bVar3 - 0x30) * '\n' + (bVar4 - 0x30),0);
-  store_capped_byte_at_offset(param_3,(bVar5 - 0x30) * 10 + (bVar6 - 0x30) & 0xff);
-  store_clamped_byte_at_offset_6(param_3,(bVar7 - 0x30) * 10 + (bVar8 - 0x30) & 0xff);
-  store_clamped_byte_at_offset_7(param_3,(bVar9 - 0x30) * 10 + (bVar10 - 0x30) & 0xff);
+  calendar_date_set_month(param_3,(bVar1 - 0x30) * 10 + (bVar2 - 0x30) & 0xff);
+  calendar_date_set_day(param_3,(bVar3 - 0x30) * '\n' + (bVar4 - 0x30),0);
+  calendar_date_set_hour(param_3,(bVar5 - 0x30) * 10 + (bVar6 - 0x30) & 0xff);
+  calendar_date_set_minute(param_3,(bVar7 - 0x30) * 10 + (bVar8 - 0x30) & 0xff);
+  calendar_date_set_second(param_3,(bVar9 - 0x30) * 10 + (bVar10 - 0x30) & 0xff);
   return;
 }
 

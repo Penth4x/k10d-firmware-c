@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "exif_tag_entry.h"
 
 void write_three_bytes_to_object(int param_1,int param_2)
@@ -25,10 +26,10 @@ void write_three_bytes_to_object(int param_1,int param_2)
   
   pvVar2 = (void *)(*(int *)(param_1 + 0x14) + 0x4a8);
   bVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),0);
-  store_capped_byte_at_offset(pvVar2,(uint)bVar1);
+  calendar_date_set_hour(pvVar2,(uint)bVar1);
   bVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),1);
-  store_clamped_byte_at_offset_6(pvVar2,(uint)bVar1);
+  calendar_date_set_minute(pvVar2,(uint)bVar1);
   bVar1 = exif_tag_entry_get_u8((ExifTagEntry *)(uintptr_t)(param_2),2);
-  store_clamped_byte_at_offset_7(pvVar2,(uint)bVar1);
+  calendar_date_set_second(pvVar2,(uint)bVar1);
   return;
 }

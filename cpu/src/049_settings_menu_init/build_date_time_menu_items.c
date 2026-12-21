@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 #include "ui_screen_base.h"
@@ -48,7 +49,7 @@ void build_date_time_menu_items(void *param_1)
   *puVar11 = 0;
   pvVar9 = (void *)0x1;
   pvVar10 = (void *)0x1;
-  alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+  calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), frame_.auStack_10);
   frame_.abStack_27[0] = 0x30;
@@ -142,6 +143,6 @@ LAB_103b1aa6:
   gui_glyph_text_draw(pvVar2,frame_.abStack_27 + 0xb);
   iVar1 = menu_item_register(iVar1,0x20a001a);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
-  free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
+  calendar_date_delete(frame_.auStack_10,2);
   return;
 }

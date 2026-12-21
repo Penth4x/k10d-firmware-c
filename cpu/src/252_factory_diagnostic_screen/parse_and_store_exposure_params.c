@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
 
@@ -49,7 +50,7 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
     puVar7[7] = 0;
     puVar7[0xb] = 0;
     puVar7[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(frame_.auStack_20,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],puVar7[0xf]);
+    calendar_date_new(frame_.auStack_20,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],puVar7[0xf]);
     iVar2 = 8;
     do {
       iVar6 = iVar2 + -1;
@@ -62,8 +63,8 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
       frame_.auStack_19[iVar2] = frame_.auStack_19[iVar2 + 8];
       iVar2 = iVar6;
     } while (iVar6 != 0);
-    copy_eight_bytes_1045c584(frame_.auStack_20,(uint16_t *)((int)frame_.auStack_19 + 1U));
-    free_heap_if_flag_set_1045c56c((char *)((int)frame_.auStack_19 + 1U),2);
+    calendar_date_copy(frame_.auStack_20,(uint16_t *)((int)frame_.auStack_19 + 1U));
+    calendar_date_delete((char *)((int)frame_.auStack_19 + 1U),2);
     uVar3 = read_first_word_1045c66c(frame_.auStack_20);
     *(uint16_t *)(param_2 + 0x2aa) = uVar3;
     bVar4 = read_byte_at_offset_two(frame_.auStack_20);
@@ -94,7 +95,7 @@ uint32_t parse_and_store_exposure_params(cls_105c1150 *param_1,int param_2)
     uVar5 = (((vtbl_entry*)(param_1->field_0x18))[12].fn)
                       ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x18))[12].adj,
                        frame_.auStack_140,uVar1,param_2);
-    free_heap_if_flag_set_1045c56c(frame_.auStack_20,2);
+    calendar_date_delete(frame_.auStack_20,2);
   }
   sd_file_info_delete((SdFileInfo *)(uintptr_t)((cls_105ab468 *)uVar1), 2);
   return uVar5;

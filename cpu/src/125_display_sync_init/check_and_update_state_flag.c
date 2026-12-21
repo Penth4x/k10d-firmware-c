@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 
@@ -40,7 +41,7 @@ int check_and_update_state_flag(uint32_t param_1,int param_2)
   puVar3[7] = 0;
   puVar3[0xb] = 0;
   puVar3[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],puVar3[0xb],puVar3[0xf]);
+  calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],puVar3[0xb],puVar3[0xf]);
   iVar1 = rtc_clock_hw_write_time((RtcClock *)(uintptr_t)(iVar2), (uint16_t *)(uintptr_t)(frame_.auStack_10));
   if ((iVar1 == 0) || (param_2 != 0)) {
     iVar1 = 1;
@@ -54,6 +55,6 @@ int check_and_update_state_flag(uint32_t param_1,int param_2)
   else {
     rtc_clock_set_epoch_default((RtcClock *)(uintptr_t)(iVar2));
   }
-  free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
+  calendar_date_delete(frame_.auStack_10,2);
   return iVar1;
 }

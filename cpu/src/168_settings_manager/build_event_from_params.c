@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 uint32_t
 build_event_from_params(int param_1,uint16_t *param_2,uint32_t param_3,ushort *param_4,int *param_5)
@@ -39,7 +40,7 @@ build_event_from_params(int param_1,uint16_t *param_2,uint32_t param_3,ushort *p
   _cfg_70.uStack_16 = param_2[1];
   _cfg_70.uStack_14 = (uint16_t)param_5[0x67];
   _cfg_70.uStack_1c = param_3;
-  copy_eight_bytes_1045c584(_cfg_70.auStack_12,(uint16_t *)(param_5 + 0x6a));
+  calendar_date_copy(_cfg_70.auStack_12,(uint16_t *)(param_5 + 0x6a));
   copy_null_terminated_string(_cfg_70.auStack_6c,(char *)(*param_5 + 0x19));
   _cfg_70.uStack_70 = *param_4;
   if (99 < _cfg_70.uStack_70) {

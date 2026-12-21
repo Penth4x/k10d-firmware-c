@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "exif_photo_info.h"
 
 /* @k10d exif_subimage_new @ 0x1049a55e
@@ -226,7 +227,7 @@ ExifPhotoInfo *exif_photo_info_new(ExifPhotoInfo *self)
     zero_pad[7] = 0;
     zero_pad[11] = 0;
     zero_pad[15] = 0;
-    alloc_and_init_small_struct_1045c524(
+    calendar_date_new(
         (uint16_t *)&self->capture_date, (uint)_DAT_105a5c18/*ROM*/, 1, 1,
         zero_pad[3], zero_pad[7], zero_pad[11], zero_pad[15]);
     exif_photo_info_reset(self);
@@ -241,7 +242,7 @@ ExifPhotoInfo *exif_photo_info_new(ExifPhotoInfo *self)
 void exif_photo_info_delete(ExifPhotoInfo *self, uint flags)
 {
   if (self != NULL) {
-    free_heap_if_flag_set_1045c56c(&self->capture_date, 2);
+    calendar_date_delete(&self->capture_date, 2);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

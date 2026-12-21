@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -33,8 +34,8 @@ void initialize_large_struct(uint32_t *param_1)
   *(uint8_t *)((int)param_1 + iVar1 + 0xf) = 0;
   *(uint8_t *)((int)param_1 + 0x19) = 0;
   param_1[7] = 0;
-  alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
-  copy_eight_bytes_1045c584((uint16_t *)(param_1 + 8),auStack_10);
+  calendar_date_new(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+  calendar_date_copy((uint16_t *)(param_1 + 8),auStack_10);
   *(uint8_t *)(param_1 + 10) = 0;
   *(uint8_t *)((int)param_1 + 0x31) = 0;
   *(uint8_t *)((int)param_1 + 0x32) = 0;
@@ -107,10 +108,10 @@ void initialize_large_struct(uint32_t *param_1)
     iVar2 = iVar2 + -1;
     iVar3 = iVar3 + 0x14;
   } while (-1 < iVar2);
-  copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x73),auStack_10);
+  calendar_date_copy((uint16_t *)(param_1 + 0x73),auStack_10);
   *(uint16_t *)(param_1 + 0x75) = 0;
   *(uint8_t *)((int)param_1 + 0x1d6) = 0;
   *(uint8_t *)((int)param_1 + 0x1d7) = 0;
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  calendar_date_delete(auStack_10,2);
   return;
 }

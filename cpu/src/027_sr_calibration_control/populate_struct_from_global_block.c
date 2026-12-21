@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -129,7 +130,7 @@ void populate_struct_from_global_block(cls_10557f3c *obj)
   field_val = get_setting_0xa4_with_refresh((int *)0x800158d4/*SDRAM*/);
   scratch_byte[3] = (char)field_val;
   format_menu_item_string(obj_base2, obj_base, config_block, status_word, scratch_byte[3]);
-  free_heap_if_flag_set_1045c56c(config_block, 2);
+  calendar_date_delete(config_block, 2);
   field_val = read_struct_field_at_index_104c2890((void *)0x80015d38/*SDRAM*/, 3);
   dispatch_mode_change_request_1038b35c(obj_base2, field_val);
   return;

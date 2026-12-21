@@ -5202,16 +5202,6 @@ void compute_and_store_two_offsets(uint32_t param_1,uint32_t *param_2,uint32_t p
                  int param_5);
 uint32_t compute_min_of_four_values(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3);
 uint32_t pick_min_of_four_fields(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3);
- void alloc_and_init_small_struct_1045c524(void *rec, uint32_t word, uint32_t field_2, uint32_t field_3, uint8_t field_4, uint8_t field_5, uint8_t field_6, uint8_t field_7);
-void free_heap_if_flag_set_1045c56c(void *param_1,uint param_2);
-void copy_eight_bytes_1045c584(uint16_t *param_1,uint16_t *param_2);
-void store_second_word(uint16_t *param_1,uint16_t param_2);
-void set_clamped_byte_field(void *param_1,int param_2);
-void clamp_and_store_byte_at_offset3(uint16_t *param_1,uint param_2,int param_3);
-void clamp_and_store_byte_at_offset_3(void *param_1,int param_2,uint param_3,int param_4);
-void store_capped_byte_at_offset(void *param_1,int param_2);
-void store_clamped_byte_at_offset_6(void *param_1,int param_2);
-void store_clamped_byte_at_offset_7(void *param_1,int param_2);
 uint16_t read_first_word_1045c66c(uint16_t *param_1);
 uint8_t read_byte_at_offset_two(void *param_1);
 uint8_t read_byte_at_offset_three(void *param_1);

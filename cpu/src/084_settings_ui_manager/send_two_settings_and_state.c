@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "camera_settings_store.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
@@ -42,6 +43,6 @@ void send_two_settings_and_state(int param_1)
     iVar2 = iVar4;
   } while (iVar4 != 0);
   rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar3), auStack_10);
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  calendar_date_delete(auStack_10,2);
   return;
 }

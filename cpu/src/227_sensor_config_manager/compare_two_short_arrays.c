@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 int compare_two_short_arrays(int param_1,short *param_2,short *param_3)
 
@@ -64,12 +65,12 @@ int compare_two_short_arrays(int param_1,short *param_2,short *param_3)
           puVar5 = auStack_20 + 0x10;
           iStack_28 = compare_two_structs_by_fields(uStack_24,auStack_20,puVar5);
           if (iStack_28 == 0) {
-            free_heap_if_flag_set_1045c56c(puVar5,2);
-            free_heap_if_flag_set_1045c56c(auStack_20,2);
+            calendar_date_delete(puVar5,2);
+            calendar_date_delete(auStack_20,2);
             return 0;
           }
-          free_heap_if_flag_set_1045c56c(puVar5,2);
-          free_heap_if_flag_set_1045c56c(auStack_20,2);
+          calendar_date_delete(puVar5,2);
+          calendar_date_delete(auStack_20,2);
         }
         iStack_38 = iStack_38 + 1;
         iStack_34 = iStack_34 + -1;

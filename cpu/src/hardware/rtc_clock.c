@@ -170,9 +170,9 @@ void rtc_clock_set_epoch_default(RtcClock *self)
 {
   uint16_t auStack_10 [4];
   
-  alloc_and_init_small_struct_1045c524(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
+  calendar_date_new(auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,0,0,0,0);
   rtc_clock_set_local_time(self,auStack_10);
-  free_heap_if_flag_set_1045c56c(auStack_10,2);
+  calendar_date_delete(auStack_10,2);
   return;
 }
 
@@ -687,7 +687,7 @@ void rtc_clock_sec_to_date(RtcClock *self,uint16_t *arg2,int arg3,uint32_t arg4,
   uv3 = iv2 + arg3;
   puv6[0xb] = 0;
   puv6[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puv6[3],puv6[7],puv6[0xb],puv6[0xf]);
+  calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puv6[3],puv6[7],puv6[0xb],puv6[0xf]);
   uv1 = _DAT_80048764/*SDRAM*/;
   while( true ) {
     uv1 = uv1 & 0xffff;
@@ -704,7 +704,7 @@ void rtc_clock_sec_to_date(RtcClock *self,uint16_t *arg2,int arg3,uint32_t arg4,
     uv3 = uv3 - iv2;
     uv1 = uv1 + 1;
   }
-  store_second_word(frame_.auStack_10,uv1);
+  calendar_date_set_year(frame_.auStack_10,uv1);
   uv5 = 1;
   while( true ) {
     bv4 = calendar_days_in_month((CalendarDate *)frame_.auStack_10,uv1,uv5);
@@ -712,14 +712,14 @@ void rtc_clock_sec_to_date(RtcClock *self,uint16_t *arg2,int arg3,uint32_t arg4,
     uv3 = uv3 + (uint)bv4 * -0x15180;
     uv5 = uv5 + 1 & 0xff;
   }
-  set_clamped_byte_field(frame_.auStack_10,uv5);
-  clamp_and_store_byte_at_offset3(frame_.auStack_10,uv3 / 0x15180 + 1 & 0xff,0);
+  calendar_date_set_month(frame_.auStack_10,uv5);
+  calendar_date_set_day(frame_.auStack_10,uv3 / 0x15180 + 1 & 0xff,0);
   uv1 = (uv3 % 0x15180) % 0xe10;
-  store_capped_byte_at_offset(frame_.auStack_10,(uv3 % 0x15180) / 0xe10);
-  store_clamped_byte_at_offset_6(frame_.auStack_10,uv1 / 0x3c);
-  store_clamped_byte_at_offset_7(frame_.auStack_10,uv1 % 0x3c);
-  copy_eight_bytes_1045c584(arg2,frame_.auStack_10);
-  free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
+  calendar_date_set_hour(frame_.auStack_10,(uv3 % 0x15180) / 0xe10);
+  calendar_date_set_minute(frame_.auStack_10,uv1 / 0x3c);
+  calendar_date_set_second(frame_.auStack_10,uv1 % 0x3c);
+  calendar_date_copy(arg2,frame_.auStack_10);
+  calendar_date_delete(frame_.auStack_10,2);
   return;
 }
 

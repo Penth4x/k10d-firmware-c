@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 uint32_t * copy_large_struct(uint32_t *param_1,uint32_t *param_2)
 
@@ -31,7 +32,7 @@ uint32_t * copy_large_struct(uint32_t *param_1,uint32_t *param_2)
     *(uint8_t *)((int)param_1 + iVar3 + 0xf) = *(uint8_t *)((int)param_2 + iVar3 + 0xf);
     *(uint8_t *)((int)param_1 + 0x19) = *(uint8_t *)((int)param_2 + 0x19);
     param_1[7] = param_2[7];
-    copy_eight_bytes_1045c584((uint16_t *)(param_1 + 8),(uint16_t *)(param_2 + 8));
+    calendar_date_copy((uint16_t *)(param_1 + 8),(uint16_t *)(param_2 + 8));
     *(uint8_t *)(param_1 + 10) = *(uint8_t *)(param_2 + 10);
     iVar2 = 1;
     param_1[0xb] = param_2[0xb];
@@ -68,7 +69,7 @@ uint32_t * copy_large_struct(uint32_t *param_1,uint32_t *param_2)
       iVar3 = iVar3 + -1;
       iVar1 = iVar1 + 0x14;
     } while (-1 < iVar3);
-    copy_eight_bytes_1045c584((uint16_t *)(param_1 + 0x73),(uint16_t *)(param_2 + 0x73));
+    calendar_date_copy((uint16_t *)(param_1 + 0x73),(uint16_t *)(param_2 + 0x73));
     *(uint16_t *)(param_1 + 0x75) = *(uint16_t *)(param_2 + 0x75);
     *(uint8_t *)((int)param_1 + 0x1d6) = *(uint8_t *)((int)param_2 + 0x1d6);
     *(uint8_t *)((int)param_1 + 0x1d7) = *(uint8_t *)((int)param_2 + 0x1d7);

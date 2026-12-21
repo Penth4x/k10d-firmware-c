@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "sd_activity_led_driver.h"
@@ -1283,7 +1284,7 @@ void factory_test_host_test_10_rtc1(FactoryTestHost *self)
   puVar8[0xb] = 0;
   puVar6 = frame_.auStack_10;
   puVar8[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(puVar6,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar8[3],puVar8[7],puVar8[0xb],puVar8[0xf]);
+  calendar_date_new(puVar6,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar8[3],puVar8[7],puVar8[0xb],puVar8[0xf]);
   iVar2 = 8;
   do {
     iVar7 = iVar2 + -1;
@@ -1291,7 +1292,7 @@ void factory_test_host_test_10_rtc1(FactoryTestHost *self)
     iVar2 = iVar7;
   } while (iVar7 != 0);
   rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar1), frame_.auStack_19 + 1);
-  free_heap_if_flag_set_1045c56c(frame_.auStack_19 + 1,2);
+  calendar_date_delete(frame_.auStack_19 + 1,2);
   uVar3 = rtc_clock_hw_write_time((RtcClock *)(uintptr_t)(iVar1), (uint16_t *)(uintptr_t)(puVar6));
   bVar4 = read_byte_at_offset_six(puVar6);
   bVar5 = read_byte_at_offset_seven(puVar6);
@@ -1312,7 +1313,7 @@ void factory_test_host_test_10_rtc1(FactoryTestHost *self)
   puVar8[0xb] = 0;
   factory_test_host_draw_text(self,5,2,&DAT_105a9ba0/*ROM*/,puVar8_h[1],puVar8_h[3],
                puVar8[0xb]);
-  free_heap_if_flag_set_1045c56c(puVar6,2);
+  calendar_date_delete(puVar6,2);
   return;
 }
 
@@ -2350,7 +2351,7 @@ void factory_test_host_test_38_rtc2(FactoryTestHost *self)
   puVar5[7] = 0;
   puVar5[0xb] = 0;
   puVar5[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(frame_.auStack_18,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
+  calendar_date_new(frame_.auStack_18,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
   iVar1 = rtc_clock_hw_write_time((RtcClock *)(uintptr_t)(iVar1), (uint16_t *)(uintptr_t)(frame_.auStack_18));
   bVar2 = read_byte_at_offset_six(frame_.auStack_18);
   bVar3 = read_byte_at_offset_seven(frame_.auStack_18);
@@ -2364,7 +2365,7 @@ void factory_test_host_test_38_rtc2(FactoryTestHost *self)
   puVar5[7] = 0;
   puVar5[0xb] = 0;
   puVar5[0xf] = 0;
-  alloc_and_init_small_struct_1045c524(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
+  calendar_date_new(frame_.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],puVar5[0xf]);
   if (iVar1 == 0) {
 LAB_10472af8:
     uVar4 = 0;
@@ -2390,8 +2391,8 @@ LAB_10472af8:
   puVar5[0xb] = 0;
   factory_test_host_draw_text(self,5,2,&DAT_105aa004/*ROM*/,puVar5_h[1],puVar5_h[3],
                puVar5[0xb]);
-  free_heap_if_flag_set_1045c56c(frame_.auStack_10,2);
-  free_heap_if_flag_set_1045c56c(frame_.auStack_18,2);
+  calendar_date_delete(frame_.auStack_10,2);
+  calendar_date_delete(frame_.auStack_18,2);
   return;
 }
 

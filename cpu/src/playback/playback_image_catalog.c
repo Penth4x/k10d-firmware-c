@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
@@ -2048,7 +2049,7 @@ uint32_t playback_catalog_load_image_metadata(PlaybackImageCatalog *self, uint32
   pcVar5 = (cls_105aadf4 *)(&self->dcf_file_info);
   dcf_file_info_reset((DcfFileInfo *)pcVar5);
   *(int *)&self->dcf_file_info.field_0x120 = (uintptr_t)(self->obj_528);
-  copy_eight_bytes_1045c584((uint16_t *)(self->dcf_file_info.timestamp),(uint16_t *)(self->obj_86c));
+  calendar_date_copy((uint16_t *)(self->dcf_file_info.timestamp),(uint16_t *)(self->obj_86c));
   *(uint32_t *)((uint8_t *)&self->dcf_file_info + 0x0c) = self->field_34;
   iVar3 = read_struct_field_at_index_104c2890((void *)param_5,6);
   *(uint *)((uint8_t *)&self->dcf_file_info + 0x04) = (uint)(iVar3 != 1);
@@ -2320,7 +2321,7 @@ PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
     puVar3[7] = 0;
     puVar3[0xb] = 0;
     puVar3[0xf] = 0;
-    alloc_and_init_small_struct_1045c524((uint16_t *)self->obj_86c,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],
+    calendar_date_new((uint16_t *)self->obj_86c,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar3[3],puVar3[7],
                  puVar3[0xb],puVar3[0xf]);
     cluster_map2_new(&self->cluster_map_a);
     self->map_a_valid = 0;
@@ -2420,7 +2421,7 @@ void playback_catalog_delete(PlaybackImageCatalog *self, uint param_2)
     aligned_pool_buf_delete(&self->pool_buf, 2);
     cluster_map2_delete(&self->cluster_map_b, 2);
     cluster_map2_delete(&self->cluster_map_a, 2);
-    free_heap_if_flag_set_1045c56c(self->obj_86c,2);
+    calendar_date_delete(self->obj_86c,2);
     cls_105b9a6c_delete((cls_105b9a6c *)self->obj_4f0, 2);
     destroy_and_maybe_free_object(self->obj_4dc,2);
     cls_105d67cc_delete((cls_105d67cc *)self->obj_4ac, 2);

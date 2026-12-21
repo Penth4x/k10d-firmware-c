@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 #include "object_base.h"
 void cls_105aa498_delete(cls_105aa498 *param_1, uint param_2)
@@ -17,7 +18,7 @@ void cls_105aa498_delete(cls_105aa498 *param_1, uint param_2)
 {
   if (param_1 != (cls_105aa498 *)0x0) {
     param_1->field_0x0 = 0x105aa498/*ROM*/;
-    free_heap_if_flag_set_1045c56c(((char *)param_1 + 0x16),2);
+    calendar_date_delete(((char *)param_1 + 0x16),2);
     subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

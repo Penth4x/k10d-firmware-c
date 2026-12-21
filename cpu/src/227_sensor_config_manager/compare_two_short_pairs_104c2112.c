@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *param_3)
 
@@ -71,8 +72,8 @@ uint32_t compare_two_short_pairs_104c2112(int param_1,short *param_2,short *para
       iVar3 = find_first_active_entry((int)param_3,frame_.iStack_28);
       FUN_104c289e((int)(frame_.auStack_18), (int)(iVar3));
       uVar1 = compare_two_structs_by_fields(param_1,frame_.auStack_20,frame_.auStack_18);
-      free_heap_if_flag_set_1045c56c(frame_.auStack_18,2);
-      free_heap_if_flag_set_1045c56c(frame_.auStack_20,2);
+      calendar_date_delete(frame_.auStack_18,2);
+      calendar_date_delete(frame_.auStack_20,2);
       return uVar1;
     }
   }

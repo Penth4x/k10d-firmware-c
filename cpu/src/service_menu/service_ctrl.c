@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "img_color_lut_loader.h"
@@ -2028,7 +2029,7 @@ void svc_write_8byte_param_block(ServiceCtrl *self, int arg2, int arg3)
       buf[i] = *(uint8_t *)(arg2 + i);
     }
     rtc_clock_hw_read_time(clock, buf);
-    free_heap_if_flag_set_1045c56c(buf, 2);
+    calendar_date_delete(buf, 2);
   }
   rtc_clock_hw_write_time(clock, (uint16_t *)(arg2));
 }

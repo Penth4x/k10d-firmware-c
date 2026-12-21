@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 int apply_param_table_to_target(int param_1,uint16_t *param_2)
 
@@ -26,12 +27,12 @@ int apply_param_table_to_target(int param_1,uint16_t *param_2)
   iVar1 = read_eeprom_bytes_via_bitbang((int)(param_1),(uint8_t *)(param_1 + 0x24));
   if (iVar1 != 0) {
     if ((*(byte *)(param_1 + 0x25) & 0x10) == 0) {
-      store_clamped_byte_at_offset_7(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x26)]);
-      store_clamped_byte_at_offset_6(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x27)]);
-      store_capped_byte_at_offset(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x28)]);
-      clamp_and_store_byte_at_offset3(param_2,DAT_105a1548[*(byte *)(param_1 + 0x2a)],0);
-      set_clamped_byte_field(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x2b)]);
-      store_second_word(param_2,DAT_105a1548[*(byte *)(param_1 + 0x2c)] + 2000);
+      calendar_date_set_second(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x26)]);
+      calendar_date_set_minute(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x27)]);
+      calendar_date_set_hour(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x28)]);
+      calendar_date_set_day(param_2,DAT_105a1548[*(byte *)(param_1 + 0x2a)],0);
+      calendar_date_set_month(param_2,(uint)DAT_105a1548[*(byte *)(param_1 + 0x2b)]);
+      calendar_date_set_year(param_2,DAT_105a1548[*(byte *)(param_1 + 0x2c)] + 2000);
     }
     else {
       iVar1 = 0;

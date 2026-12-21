@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -39,7 +40,7 @@ cls_105b9400 * cls_105b9400_new(cls_105b9400 *param_1)
     puVar5[7] = 0;
     puVar5[0xb] = 0;
     puVar5[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(&param_1->field_0x20,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],
+    calendar_date_new(&param_1->field_0x20,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],
                  puVar5[0xf]);
     param_1->field_0x28 = 0;
     param_1->field_0x2c = 0;
@@ -49,7 +50,7 @@ cls_105b9400 * cls_105b9400_new(cls_105b9400 *param_1)
     puVar5[7] = 0;
     puVar5[0xb] = 0;
     puVar5[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(&param_1->field_0x1cc,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],
+    calendar_date_new(&param_1->field_0x1cc,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar5[3],puVar5[7],puVar5[0xb],
                  puVar5[0xf]);
     param_1->field_0x1d4 = 0;
     param_1->field_0x1d6 = 0;

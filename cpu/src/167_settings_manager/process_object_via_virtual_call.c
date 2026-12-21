@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
 
@@ -49,8 +50,8 @@ uint32_t process_object_via_virtual_call(int param_1,uint32_t param_2,uint16_t *
         ;
         iVar4 = iVar7;
       } while (iVar7 != 0);
-      copy_eight_bytes_1045c584(param_3,_cfg_38.auStack_18);
-      free_heap_if_flag_set_1045c56c(_cfg_38.auStack_18,2);
+      calendar_date_copy(param_3,_cfg_38.auStack_18);
+      calendar_date_delete(_cfg_38.auStack_18,2);
       uVar6 = 1;
     }
     sd_file_info_delete((SdFileInfo *)(uintptr_t)(&_cfg_38.cStack_38), 2);

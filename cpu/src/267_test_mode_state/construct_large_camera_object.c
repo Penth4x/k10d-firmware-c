@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "cpucom_temp_pkt.h"
 #include "cpucom_strobe_info.h"
 #include "cpucom_sr_status.h"
@@ -63,7 +64,7 @@ cls_105a6d8c * construct_large_camera_object(cls_105a6d8c *cam_obj)
     sp_flags[0xb] = 0;
     sp_flags[0xf] = 0;
 
-    alloc_and_init_small_struct_1045c524((uint16_t *)(cam_obj + 0x12a),
+    calendar_date_new((uint16_t *)(cam_obj + 0x12a),
                                          (uint)_DAT_105a5c18/*ROM*/, 1, 1,
                                          sp_flags[3], sp_flags[7],
                                          sp_flags[0xb], sp_flags[0xf]);

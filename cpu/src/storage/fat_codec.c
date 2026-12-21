@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "fat_codec.h"
 
 /* @k10d fat_codec_get_instance @ 0x1047f01c
@@ -56,12 +57,12 @@ uint32_t fat_codec_fs_type_label(FatCodec *self,int fat_bits)
 void fat_codec_decode_datetime(FatCodec *self,uint fat_date,uint fat_time,void *out)
 
 {
-  store_second_word(out,((int)fat_date >> 9) + 0x7bcU & 0xffff);
-  set_clamped_byte_field(out,(int)fat_date >> 5 & 0xf);
-  clamp_and_store_byte_at_offset3(out,fat_date & 0x1f,0);
-  store_capped_byte_at_offset(out,(int)fat_time >> 0xb & 0xff);
-  store_clamped_byte_at_offset_6(out,(int)fat_time >> 5 & 0x3f);
-  store_clamped_byte_at_offset_7(out,(fat_time & 0x1f) << 1);
+  calendar_date_set_year(out,((int)fat_date >> 9) + 0x7bcU & 0xffff);
+  calendar_date_set_month(out,(int)fat_date >> 5 & 0xf);
+  calendar_date_set_day(out,fat_date & 0x1f,0);
+  calendar_date_set_hour(out,(int)fat_time >> 0xb & 0xff);
+  calendar_date_set_minute(out,(int)fat_time >> 5 & 0x3f);
+  calendar_date_set_second(out,(fat_time & 0x1f) << 1);
   return;
 }
 

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "sdfs_driver.h"
 #include "sd_file_info.h"
 
@@ -33,7 +34,7 @@ SdFileInfo *sd_file_info_new(SdFileInfo *self)
     pu_tmp[7] = 0;
     pu_tmp[0xb] = 0;
     pu_tmp[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(self->mtime, (uint)_DAT_105a5c18/*ROM*/, 1, 1,
+    calendar_date_new(self->mtime, (uint)_DAT_105a5c18/*ROM*/, 1, 1,
                                          pu_tmp[3], pu_tmp[7], pu_tmp[0xb], pu_tmp[0xf]);
     self->name[0] = '\0';
   }
@@ -53,7 +54,7 @@ void sd_file_info_delete(SdFileInfo *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (uint32_t)&DAT_105ab468/*ROM*/;
-    free_heap_if_flag_set_1045c56c(self->mtime, 2);
+    calendar_date_delete(self->mtime, 2);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -111,12 +112,12 @@ void sd_file_info_set_mtime(SdFileInfo *self, uint32_t year, int month, uint32_t
 {
   uint16_t *ts = self->mtime;
 
-  store_second_word(ts, year);
-  set_clamped_byte_field(ts, month);
-  clamp_and_store_byte_at_offset3(ts, day, 0);
-  store_capped_byte_at_offset(ts, (uint)hour);
-  store_clamped_byte_at_offset_6(ts, (uint)min);
-  store_clamped_byte_at_offset_7(ts, (uint)sec);
+  calendar_date_set_year(ts, year);
+  calendar_date_set_month(ts, month);
+  calendar_date_set_day(ts, day, 0);
+  calendar_date_set_hour(ts, (uint)hour);
+  calendar_date_set_minute(ts, (uint)min);
+  calendar_date_set_second(ts, (uint)sec);
   return;
 }
 
@@ -172,7 +173,7 @@ SdFileInfo *sd_file_info_assign(SdFileInfo *self, SdFileInfo *src)
   if (self != src) {
     self->attr = src->attr;
     self->file_size = src->file_size;
-    copy_eight_bytes_1045c584(self->mtime, (uint16_t *)src->mtime);
+    calendar_date_copy(self->mtime, (uint16_t *)src->mtime);
     idx = 0;
     chunks = 3;
     do {

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "camera_settings_store.h"
@@ -181,13 +182,13 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
       puVar17[0xb] = 0;
       puVar7 = frame_.auStack_24;
       puVar17[0xf] = 0;
-      alloc_and_init_small_struct_1045c524(puVar7,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar17[3],puVar17[7],puVar17[0xb],puVar17[0xf]);
-      store_second_word(puVar7,frame_.uStack_28);
-      set_clamped_byte_field(puVar7,uVar8 & 0xff);
-      clamp_and_store_byte_at_offset3(puVar7,uVar3 & 0xff,0);
-      store_capped_byte_at_offset(puVar7,uVar4 & 0xff);
-      store_clamped_byte_at_offset_6(puVar7,uVar5 & 0xff);
-      store_clamped_byte_at_offset_7(puVar7,uVar6 & 0xff);
+      calendar_date_new(puVar7,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar17[3],puVar17[7],puVar17[0xb],puVar17[0xf]);
+      calendar_date_set_year(puVar7,frame_.uStack_28);
+      calendar_date_set_month(puVar7,uVar8 & 0xff);
+      calendar_date_set_day(puVar7,uVar3 & 0xff,0);
+      calendar_date_set_hour(puVar7,uVar4 & 0xff);
+      calendar_date_set_minute(puVar7,uVar5 & 0xff);
+      calendar_date_set_second(puVar7,uVar6 & 0xff);
       iVar2 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
       iVar16 = *(int *)(iVar2 + 4);
       rtc_clock_set_local_time((RtcClock *)(uintptr_t)(iVar16), puVar7);
@@ -199,7 +200,7 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
         iVar2 = iVar11;
       } while (iVar11 != 0);
       rtc_clock_hw_read_time((RtcClock *)(uintptr_t)(iVar16), frame_.auStack_24 + 4);
-      free_heap_if_flag_set_1045c56c(frame_.auStack_24 + 4,2);
+      calendar_date_delete(frame_.auStack_24 + 4,2);
       goto LAB_104d0da6;
     }
     break;
@@ -212,7 +213,7 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
     puVar17[0xb] = 0;
     puVar7 = frame_.auStack_14;
     puVar17[0xf] = 0;
-    alloc_and_init_small_struct_1045c524(puVar7,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar17[3],puVar17[7],puVar17[0xb],puVar17[0xf]);
+    calendar_date_new(puVar7,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar17[3],puVar17[7],puVar17[0xb],puVar17[0xf]);
     rtc_clock_get_local_time((RtcClock *)(uintptr_t)(uVar12), puVar7);
     uVar12 = read_first_word_1045c66c(puVar7);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), uVar12, 0);
@@ -227,7 +228,7 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
     bVar13 = read_byte_at_offset_seven(puVar7);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)((int)param_3), (uint)bVar13, 5);
 LAB_104d0da6:
-    free_heap_if_flag_set_1045c56c(puVar7,2);
+    calendar_date_delete(puVar7,2);
     return 0;
   case 7:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)((int)param_3), 0);

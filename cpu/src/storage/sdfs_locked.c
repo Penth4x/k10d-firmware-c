@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_mutex.h"
 #include "fat_codec.h"
@@ -865,13 +866,13 @@ code_r0x10481484:
               puVar7[7] = 0;
               puVar7[0xb] = 0;
               puVar7[0xf] = 0;
-              alloc_and_init_small_struct_1045c524(frame_.c28.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],
+              calendar_date_new(frame_.c28.auStack_10,(uint)_DAT_105a5c18/*ROM*/,1,1,puVar7[3],puVar7[7],puVar7[0xb],
                            puVar7[0xf]);
               uVar4 = fat_codec_get_instance();
               fat_codec_decode_datetime((FatCodec *)(uintptr_t)(uVar4), (uint)frame_.c28.uStack_1a, (uint)frame_.c28.uStack_18, frame_.c28.auStack_10);
-              copy_eight_bytes_1045c584((uint16_t *)(param_2 + 0xb),frame_.c28.auStack_10);
+              calendar_date_copy((uint16_t *)(param_2 + 0xb),frame_.c28.auStack_10);
               iVar6 = 1;
-              free_heap_if_flag_set_1045c56c(frame_.c28.auStack_10,2);
+              calendar_date_delete(frame_.c28.auStack_10,2);
             }
           }
         }
