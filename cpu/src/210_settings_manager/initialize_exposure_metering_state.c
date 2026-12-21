@@ -156,7 +156,7 @@ uint32_t initialize_exposure_metering_state(byte *param_1)
   }
   *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x20) + 4) + 0x20) = *(uint32_t *)(param_1 + 0x1c);
   *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x24) + 4) + 0x20) = *(uint32_t *)(param_1 + 0x1c);
-  iVar5 = usb_hdc_ctrl_new((cls_105b71d4 *)0x0,2,3);
+  iVar5 = (int)usb_hdc_ctrl_new((UsbHdcCtrl *)(uintptr_t)((cls_105b71d4 *)0x0),2,3);
   *(int *)(param_1 + 0x28) = iVar5;
   iVar5 = (((vtbl_entry*)(*(int *)(iVar5 + 4)))[2].fn)
                     (iVar5 + ((vtbl_entry*)(*(int *)(iVar5 + 4)))[2].adj,0);

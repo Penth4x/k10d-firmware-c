@@ -12,34 +12,35 @@
  * summary:
  *   VERIFIED: heap_alloc(0x54) when NULL; stores vtable 0x105b71d4; returns param_1
  * @end */
-int usb_hdc_ctrl_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3)
+UsbHdcCtrl * usb_hdc_ctrl_new(UsbHdcCtrl *self,uint8_t param_2,uint8_t param_3)
 
 {
-  if ((param_1 != (cls_105b71d4 *)0x0) || (param_1 = (cls_105b71d4 *)heap_alloc((void *)0x54), (cls_105b73a8 *)param_1 != (cls_105b73a8 *)0x0)) {
-    cls_105b73a8_new((cls_105b73a8 *)param_1);
-    ((cls_105b73a8 *)param_1)->field_0x4 = 0x105b71d4/*ROM*/;
-    ((uint32_t *)&((((cls_105b73a8 *)param_1)->field_0x8)))[0] = 0x105b7224/*ROM*/;
-    *(uint8_t *)&((cls_105b73a8 *)param_1)->field_0x14 = param_2;
-    *(uint8_t *)((int)&((cls_105b73a8 *)param_1)->field_0x14 + 1) = param_3;
-    *(uint8_t *)((int)&((cls_105b73a8 *)param_1)->field_0x14 + 2) = 0;
-    *(uint8_t *)((int)&((cls_105b73a8 *)param_1)->field_0x14 + 3) = 0;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x18 = 0;   /* stock: one st at +0x18 */
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x1c = 0;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x20 = 0;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x24 = uRam105b8cac;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x28 = uRam105b8cb0;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x2c = uRam105b8cb4;
-    ((cls_105b73a8 *)param_1)->field_0x30 = uRam105b8cb8;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x34 = uRam105b8cbc;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x38 = uRam105b8ce4;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x3c = uRam105b8d1c;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x40 = uRam105b8d20;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x44 = uRam105b8d24;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x48 = uRam105b8d28;
-    ((cls_105b73a8 *)param_1)->field_0x4c = uRam105b8d2c;
-    *(uint32_t *)&((cls_105b73a8 *)param_1)->field_0x50 = 0;
+  if ((self != (UsbHdcCtrl *)0x0) ||
+     (self = (UsbHdcCtrl *)heap_alloc((void *)0x54), self != (UsbHdcCtrl *)0x0)) {
+    cls_105b73a8_new((cls_105b73a8 *)self);
+    self->vtable = 0x105b71d4/*ROM*/;
+    self->vtable_irq = 0x105b7224/*ROM*/;
+    self->num_ctrl_eps = param_2;
+    self->num_data_eps = param_3;
+    self->bus_reset_seen = 0;
+    self->connected = 0;
+    self->speed = 0;
+    self->ctrl_eps = (int **)0x0;
+    self->data_eps = (int **)0x0;
+    self->reg_conf = uRam105b8cac;
+    self->reg_mode = uRam105b8cb0;
+    self->reg_ints = uRam105b8cb4;
+    self->reg_epinten = uRam105b8cb8;
+    self->reg_epints = uRam105b8cbc;
+    self->reg_f0 = uRam105b8ce4;
+    self->ep_buf_regs[0] = uRam105b8d1c;
+    self->ep_buf_regs[1] = uRam105b8d20;
+    self->ep_buf_regs[2] = uRam105b8d24;
+    self->ep_buf_regs[3] = uRam105b8d28;
+    self->ep_buf_regs[4] = uRam105b8d2c;
+    self->ep_buf_table = (uint32_t *)0x0;
   }
-  return (int)(cls_105b73a8 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b71d4_delete @ 0x104ab40c
@@ -51,15 +52,15 @@ int usb_hdc_ctrl_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3)
  * summary:
  *   VERIFIED: stores vtable 0x105b71d4 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_hdc_ctrl_delete(cls_105b71d4 *param_1,uint param_2)
+void usb_hdc_ctrl_delete(UsbHdcCtrl *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b71d4 *)0x0) {
-    param_1->field_0x4 = 0x105b71d4/*ROM*/;
-    param_1->field_0x8 = 0x105b7224/*ROM*/;
-    cls_105b73a8_delete((cls_105b73a8 *)param_1,0);
+  if (self != (UsbHdcCtrl *)0x0) {
+    self->vtable = 0x105b71d4/*ROM*/;
+    self->vtable_irq = 0x105b7224/*ROM*/;
+    cls_105b73a8_delete((cls_105b73a8 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -69,25 +70,25 @@ void usb_hdc_ctrl_delete(cls_105b71d4 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_hdc_ctrl_alloc_ep_arrays(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_alloc_ep_arrays(UsbHdcCtrl *self)
 
 {
   uint32_t uVar1;
   uint32_t *puVar2;
   
   uVar1 = 0;
-  if (((byte)param_1->field_0x14 < 3) && ((byte)param_1->field_0x15 < 4)) {
-    uVar1 = heap_alloc_2((uint)(byte)param_1->field_0x14 << 2);
-    param_1->field_0x1c = uVar1;
-    uVar1 = heap_alloc_2((uint)(byte)param_1->field_0x15 << 2);
-    param_1->field_0x20 = uVar1;
+  if ((self->num_ctrl_eps < 3) && (self->num_data_eps < 4)) {
+    uVar1 = heap_alloc_2((uint)self->num_ctrl_eps << 2);
+    self->ctrl_eps = (int **)(uintptr_t)uVar1;
+    uVar1 = heap_alloc_2((uint)self->num_data_eps << 2);
+    self->data_eps = (int **)(uintptr_t)uVar1;
     puVar2 = (uint32_t *)heap_alloc_2(0x14);
-    param_1->field_0x50 = (uint32_t)puVar2;
-    *puVar2 = param_1->field_0x3c;
-    *(uint32_t *)(param_1->field_0x50 + 4) = param_1->field_0x40;
-    *(uint32_t *)(param_1->field_0x50 + 8) = param_1->field_0x44;
-    *(uint32_t *)(param_1->field_0x50 + 0xc) = param_1->field_0x48;
-    *(uint32_t *)(param_1->field_0x50 + 0x10) = param_1->field_0x4c;
+    self->ep_buf_table = puVar2;
+    puVar2[0] = self->ep_buf_regs[0];
+    self->ep_buf_table[1] = self->ep_buf_regs[1];
+    self->ep_buf_table[2] = self->ep_buf_regs[2];
+    self->ep_buf_table[3] = self->ep_buf_regs[3];
+    self->ep_buf_table[4] = self->ep_buf_regs[4];
     uVar1 = 1;
   }
   return uVar1;
@@ -105,13 +106,13 @@ uint32_t usb_hdc_ctrl_alloc_ep_arrays(cls_105b71d4 *param_1)
  *   sets bit 2 (value 4) at offset 0x24. It returns 1. No callees are present, and the
  *   specific meaning of these flags is not determinable from the code alone.
  * @end */
-uint32_t usb_hdc_ctrl_enable_irqs(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_enable_irqs(UsbHdcCtrl *self)
 
 {
-  *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 | 0xff000000;
-  *(uint *)param_1->field_0x2c = *(uint *)param_1->field_0x2c & 0xffffff;
-  *(uint *)param_1->field_0x30 = *(uint *)param_1->field_0x30 | 0xf;
-  *(uint *)param_1->field_0x24 = *(uint *)param_1->field_0x24 | 4;
+  *(uint *)self->reg_mode = *(uint *)self->reg_mode | 0xff000000;
+  *(uint *)self->reg_ints = *(uint *)self->reg_ints & 0xffffff;
+  *(uint *)self->reg_epinten = *(uint *)self->reg_epinten | 0xf;
+  *(uint *)self->reg_conf = *(uint *)self->reg_conf | 4;
   return 1;
 }
 
@@ -128,40 +129,38 @@ uint32_t usb_hdc_ctrl_enable_irqs(cls_105b71d4 *param_1)
  *   heap_free_2 on the pointer, which appears to be a deallocation or release routine. This
  *   is a cleanup/destructor-like operation for a class holding multiple dynamic arrays.
  * @end */
-void usb_hdc_ctrl_free_ep_arrays(cls_105b71d4 *param_1)
+void usb_hdc_ctrl_free_ep_arrays(UsbHdcCtrl *self)
 
 {
   uint uVar1;
-  int iVar2;
   
-  if (param_1->field_0x50 != 0) {
+  if (self->ep_buf_table != (uint32_t *)0x0) {
     uVar1 = 0;
     do {
-      iVar2 = uVar1 * 4;
+      self->ep_buf_table[uVar1] = 0;
       uVar1 = uVar1 + 1 & 0xff;
-      *(uint32_t *)(param_1->field_0x50 + iVar2) = 0;
     } while (uVar1 < 5);
-    heap_free_2((void *)(uintptr_t)(param_1->field_0x50));
+    heap_free_2((void *)self->ep_buf_table);
   }
-  if (param_1->field_0x20 != 0) {
+  if (self->data_eps != (int **)0x0) {
     uVar1 = 0;
-    if (param_1->field_0x15 != '\0') {
+    if (self->num_data_eps != 0) {
       do {
-        *(uint32_t *)(param_1->field_0x20 + uVar1 * 4) = 0;
+        self->data_eps[uVar1] = (int *)0x0;
         uVar1 = uVar1 + 1 & 0xff;
-      } while (uVar1 < (byte)param_1->field_0x15);
+      } while (uVar1 < self->num_data_eps);
     }
-    heap_free_2((void *)(uintptr_t)(param_1->field_0x20));
+    heap_free_2((void *)self->data_eps);
   }
-  if (param_1->field_0x1c != 0) {
+  if (self->ctrl_eps != (int **)0x0) {
     uVar1 = 0;
-    if (param_1->field_0x14 != '\0') {
+    if (self->num_ctrl_eps != 0) {
       do {
-        *(uint32_t *)(param_1->field_0x1c + uVar1 * 4) = 0;
+        self->ctrl_eps[uVar1] = (int *)0x0;
         uVar1 = uVar1 + 1 & 0xff;
-      } while (uVar1 < (byte)param_1->field_0x14);
+      } while (uVar1 < self->num_ctrl_eps);
     }
-    heap_free_2((void *)(uintptr_t)(param_1->field_0x1c));
+    heap_free_2((void *)self->ctrl_eps);
   }
   return;
 }
@@ -178,14 +177,14 @@ void usb_hdc_ctrl_free_ep_arrays(cls_105b71d4 *param_1)
  *   the behavior is described mechanically as a conditional dispatch based on a status
  *   check.
  * @end */
-void usb_hdc_ctrl_on_irq(cls_105b71d4 *param_1)
+void usb_hdc_ctrl_on_irq(UsbHdcCtrl *self)
 
 {
   int iVar1;
   
-  iVar1 = usb_hdc_ctrl_handle_bus_irq(param_1);
+  iVar1 = usb_hdc_ctrl_handle_bus_irq(self);
   if (iVar1 == 0) {
-    usb_hdc_ctrl_handle_ep_irqs(param_1);
+    usb_hdc_ctrl_handle_ep_irqs(self);
   }
   return;
 }
@@ -203,7 +202,7 @@ void usb_hdc_ctrl_on_irq(cls_105b71d4 *param_1)
  *   fails, it updates flags, calls another virtual method (slot 2), calls
  *   clear_object_flags, and sets a flag at offset 0x17. Returns the value at offset 0x17.
  * @end */
-uint8_t usb_hdc_ctrl_connect(cls_105b71d4 *param_1,int param_2)
+uint8_t usb_hdc_ctrl_connect(UsbHdcCtrl *self,int param_2)
 
 {
   uint uVar1;
@@ -213,35 +212,35 @@ uint8_t usb_hdc_ctrl_connect(cls_105b71d4 *param_1,int param_2)
   uint32_t auStack_18[1];
   
   puVar4 = (uint *)auStack_18;
-  iVar2 = (((vtbl_entry*)(param_1->field_0x4))[7].fn)
-                    ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[7].adj,param_2);
+  iVar2 = (((vtbl_entry*)(self->vtable))[7].fn)
+                    ((uint8_t *)self + ((vtbl_entry*)(self->vtable))[7].adj,param_2);
   if (iVar2 == 0) {
-    param_1->field_0x16 = 0;
-    *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffbfff;
-    *(uint *)param_1->field_0x24 = *(uint *)param_1->field_0x24 | 8;
-    puVar3 = (uint *)param_1->field_0x24;
+    self->bus_reset_seen = 0;
+    *(uint *)self->reg_mode = *(uint *)self->reg_mode & 0xffffbfff;
+    *(uint *)self->reg_conf = *(uint *)self->reg_conf | 8;
+    puVar3 = (uint *)self->reg_conf;
     *puVar4 = 0xffffffff;
-    iVar2 = usb_hdc_ctrl_poll_reg_bits(param_1,puVar3,0,8,*puVar4);
+    iVar2 = usb_hdc_ctrl_poll_reg_bits(self,puVar3,0,8,*puVar4);
     if (iVar2 != 0) {
-      *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffbfff;
-      puVar3 = (uint *)param_1->field_0x2c;
+      *(uint *)self->reg_mode = *(uint *)self->reg_mode & 0xffffbfff;
+      puVar3 = (uint *)self->reg_ints;
       *puVar4 = 0xffffffff;
-      iVar2 = usb_hdc_ctrl_poll_reg_bits(param_1,puVar3,0,0x8000,*puVar4);
+      iVar2 = usb_hdc_ctrl_poll_reg_bits(self,puVar3,0,0x8000,*puVar4);
       if (iVar2 != 0) {
-        uVar1 = *(uint *)param_1->field_0x28 & 0xfffffffc;
+        uVar1 = *(uint *)self->reg_mode & 0xfffffffc;
         if (param_2 == 1) {
           uVar1 = uVar1 | 1;
         }
-        *(uint *)param_1->field_0x28 = uVar1;
-        (((vtbl_entry*)(param_1->field_0x4))[3].fn)
-                  ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
-        usb_hdc_ctrl_apply_speed_and_unmask(param_1,param_2);
-        param_1->field_0x17 = 1;
-        *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffffdf;
+        *(uint *)self->reg_mode = uVar1;
+        (((vtbl_entry*)(self->vtable))[3].fn)
+                  ((uint8_t *)self + ((vtbl_entry*)(self->vtable))[3].adj,0);
+        usb_hdc_ctrl_apply_speed_and_unmask(self,param_2);
+        self->connected = 1;
+        *(uint *)self->reg_mode = *(uint *)self->reg_mode & 0xffffffdf;
       }
     }
   }
-  return param_1->field_0x17;
+  return self->connected;
 }
 
 /* @k10d set_object_flags_and_call_virtual @ 0x104ab68e
@@ -258,17 +257,17 @@ uint8_t usb_hdc_ctrl_connect(cls_105b71d4 *param_1,int param_2)
  *   specific subsystem role is not determinable from the pseudocode and the single unnamed
  *   callee.
  * @end */
-uint32_t usb_hdc_ctrl_disconnect(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_disconnect(UsbHdcCtrl *self)
 
 {
-  *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 | 0x20;
-  (((vtbl_entry*)(param_1->field_0x4))[3].fn)
-            ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
-  usb_hdc_ctrl_notify_eps_speed((int)param_1,0);
-  *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 | 0x4000;
-  param_1->field_0x18 = 0;
-  param_1->field_0x16 = 0;
-  param_1->field_0x17 = 0;
+  *(uint *)self->reg_mode = *(uint *)self->reg_mode | 0x20;
+  (((vtbl_entry*)(self->vtable))[3].fn)
+            ((uint8_t *)self + ((vtbl_entry*)(self->vtable))[3].adj,0);
+  usb_hdc_ctrl_notify_eps_speed(self,0);
+  *(uint *)self->reg_mode = *(uint *)self->reg_mode | 0x4000;
+  self->speed = 0;
+  self->bus_reset_seen = 0;
+  self->connected = 0;
   return 1;
 }
 
@@ -276,26 +275,26 @@ uint32_t usb_hdc_ctrl_disconnect(cls_105b71d4 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t usb_hdc_ctrl_is_connected(cls_105b71d4 *param_1)
+uint8_t usb_hdc_ctrl_is_connected(UsbHdcCtrl *self)
 
 {
-  return param_1->field_0x17;
+  return self->connected;
 }
 
 /* @k10d query_virtual_state_flag @ 0x104ab6e4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_hdc_ctrl_get_speed(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_get_speed(UsbHdcCtrl *self)
 
 {
   int iVar1;
   uint32_t uVar2;
   
   uVar2 = 0;
-  iVar1 = (((vtbl_entry*)(param_1->field_0x4))[7].fn)
-                    ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[7].adj);
-  if ((iVar1 != 0) && (uVar2 = 1, (*(uint *)param_1->field_0x2c & 0x30000) != 0x10000)) {
+  iVar1 = (((vtbl_entry*)(self->vtable))[7].fn)
+                    ((uint8_t *)self + ((vtbl_entry*)(self->vtable))[7].adj);
+  if ((iVar1 != 0) && (uVar2 = 1, (*(uint *)self->reg_ints & 0x30000) != 0x10000)) {
     uVar2 = 2;
   }
   return uVar2;
@@ -305,11 +304,12 @@ uint32_t usb_hdc_ctrl_get_speed(cls_105b71d4 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_hdc_ctrl_poll_reg_bits(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5)
+uint32_t usb_hdc_ctrl_poll_reg_bits(UsbHdcCtrl *self,uint *param_2,uint param_3,uint param_4,uint param_5)
 
 {
   uint uVar1;
   
+  (void)self;
   uVar1 = 0;
   if (param_5 != 0) {
     do {
@@ -326,7 +326,7 @@ uint32_t usb_hdc_ctrl_poll_reg_bits(void *param_1,uint *param_2,uint param_3,uin
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_hdc_ctrl_handle_bus_irq(void *param_1)
+uint32_t usb_hdc_ctrl_handle_bus_irq(UsbHdcCtrl *self)
 
 {
   uint32_t uVar1;
@@ -334,30 +334,30 @@ uint32_t usb_hdc_ctrl_handle_bus_irq(void *param_1)
   uint uVar3;
   uint *puVar4;
   
-  puVar4 = *(uint **)((int)param_1 + 0x2c);
+  puVar4 = (uint *)self->reg_ints;
   uVar3 = *puVar4;
   uVar1 = 0;
   *puVar4 = *puVar4 & (uVar3 & 0x18000000 ^ 0xffffffff) & 0x18000000;
   if ((uVar3 & 0x10000000/*ROM*/) != 0) {
-    iVar2 = (((vtbl_entry*)(*(int *)((int)param_1 + 4)))[8].fn)
-                      ((int)((vtbl_entry*)(*(int *)((int)param_1 + 4)))[8].adj + (int)param_1);
-    usb_hdc_ctrl_apply_speed_and_unmask(param_1,iVar2);
-    if (*(char *)((int)param_1 + 0x16) == '\0') {
-      *(uint8_t *)((int)param_1 + 0x16) = 1;
-      invoke_virtual_slot_5_104acd10(param_1,iVar2);
+    iVar2 = (((vtbl_entry*)(self->vtable))[8].fn)
+                      ((int)((vtbl_entry*)(self->vtable))[8].adj + (int)self);
+    usb_hdc_ctrl_apply_speed_and_unmask(self,iVar2);
+    if (self->bus_reset_seen == 0) {
+      self->bus_reset_seen = 1;
+      invoke_virtual_slot_5_104acd10(self,iVar2);
       uVar1 = 1;
     }
     else {
-      invoke_virtual_slot_two_104acd48((uint32_t)param_1,iVar2);
+      invoke_virtual_slot_two_104acd48((uint32_t)self,iVar2);
       uVar1 = 1;
     }
   }
   if ((uVar3 & 0x8000000) != 0) {
-    iVar2 = *(int *)**(int **)((int)param_1 + 0x1c);
+    iVar2 = *self->ctrl_eps[0];
     iVar2 = (((vtbl_entry*)(iVar2))[3].fn)
-                      (**(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[3].adj);
+                      ((int)self->ctrl_eps[0] + (int)((vtbl_entry*)(iVar2))[3].adj);
     if (iVar2 != 0) {
-      invoke_virtual_slot_7_104acd80(param_1);
+      invoke_virtual_slot_7_104acd80(self);
     }
     uVar1 = 1;
   }
@@ -380,7 +380,7 @@ uint32_t usb_hdc_ctrl_handle_bus_irq(void *param_1)
  *   passed, otherwise 0. The specific camera subsystem (e.g., AF, AE, SR) is not
  *   identifiable from the generic virtual call structure and unknown callees.
  * @end */
-uint32_t usb_hdc_ctrl_handle_ep_irqs(void *param_1)
+uint32_t usb_hdc_ctrl_handle_ep_irqs(UsbHdcCtrl *self)
 
 {
   int *piVar1;
@@ -389,59 +389,59 @@ uint32_t usb_hdc_ctrl_handle_ep_irqs(void *param_1)
   int iVar4;
   
   uVar2 = 0;
-  uVar3 = **(uint **)((int)param_1 + 0x34);
+  uVar3 = *(uint *)self->reg_epints;
   if ((uVar3 & 0xf) != 0) {
     uVar2 = 1;
     if ((uVar3 & 1) != 0) {
-      iVar4 = *(int *)**(int **)((int)param_1 + 0x1c);
+      iVar4 = *self->ctrl_eps[0];
       iVar4 = (((vtbl_entry*)(iVar4))[3].fn)
-                        (**(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar4))[3].adj);
+                        ((int)self->ctrl_eps[0] + (int)((vtbl_entry*)(iVar4))[3].adj);
       if (iVar4 == 0) {
-        iVar4 = *(int *)**(int **)((int)param_1 + 0x20);
+        iVar4 = *self->data_eps[0];
         iVar4 = (((vtbl_entry*)(iVar4))[3].fn)
-                          (**(int **)((int)param_1 + 0x20) + (int)((vtbl_entry*)(iVar4))[3].adj);
+                          ((int)self->data_eps[0] + (int)((vtbl_entry*)(iVar4))[3].adj);
         if (iVar4 == 0) {
           uVar2 = 0;
         }
         else {
-          invoke_virtual_slot_8_104acd9c(param_1);
+          invoke_virtual_slot_8_104acd9c(self);
         }
       }
       else {
-        invoke_virtual_slot_7_104acd80(param_1);
+        invoke_virtual_slot_7_104acd80(self);
       }
     }
     if ((uVar3 & 2) != 0) {
-      piVar1 = *(int **)(*(int *)((int)param_1 + 0x20) + 4);
+      piVar1 = self->data_eps[1];
       iVar4 = *piVar1;
       iVar4 = (((vtbl_entry*)(iVar4))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar4))[3].adj);
       if (iVar4 == 0) {
         uVar2 = 0;
       }
       else {
-        invoke_virtual_slot_12_104ace0c(param_1);
+        invoke_virtual_slot_12_104ace0c(self);
       }
     }
     if ((uVar3 & 4) != 0) {
-      piVar1 = *(int **)(*(int *)((int)param_1 + 0x1c) + 4);
+      piVar1 = self->ctrl_eps[1];
       iVar4 = *piVar1;
       iVar4 = (((vtbl_entry*)(iVar4))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar4))[3].adj);
       if (iVar4 == 0) {
         uVar2 = 0;
       }
       else {
-        invoke_virtual_slot_11_104acdf0(param_1);
+        invoke_virtual_slot_11_104acdf0(self);
       }
     }
     if ((uVar3 & 8) != 0) {
-      piVar1 = *(int **)(*(int *)((int)param_1 + 0x20) + 8);
+      piVar1 = self->data_eps[2];
       iVar4 = *piVar1;
       iVar4 = (((vtbl_entry*)(iVar4))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar4))[3].adj);
       if (iVar4 == 0) {
         uVar2 = 0;
       }
       else {
-        invoke_virtual_slot_15_104ace44(param_1);
+        invoke_virtual_slot_15_104ace44(self);
       }
     }
   }
@@ -461,12 +461,12 @@ uint32_t usb_hdc_ctrl_handle_ep_irqs(void *param_1)
  *   and the lower four bits (mask 0xfffffff0) respectively. It returns 1 to indicate
  *   success.
  * @end */
-uint32_t usb_hdc_ctrl_apply_speed_and_unmask(void *param_1,int param_2)
+uint32_t usb_hdc_ctrl_apply_speed_and_unmask(UsbHdcCtrl *self,int param_2)
 
 {
-  usb_hdc_ctrl_set_speed((int)param_1,param_2);
-  **(uint **)((int)param_1 + 0x28) = **(uint **)((int)param_1 + 0x28) & 0xe7ffffff;
-  **(uint **)((int)param_1 + 0x30) = **(uint **)((int)param_1 + 0x30) & 0xfffffff0;
+  usb_hdc_ctrl_set_speed(self,param_2);
+  *(uint *)self->reg_mode = *(uint *)self->reg_mode & 0xe7ffffff;
+  *(uint *)self->reg_epinten = *(uint *)self->reg_epinten & 0xfffffff0;
   return 1;
 }
 
@@ -474,19 +474,19 @@ uint32_t usb_hdc_ctrl_apply_speed_and_unmask(void *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_set_speed(int param_1,int param_2)
+void usb_hdc_ctrl_set_speed(UsbHdcCtrl *self,int param_2)
 
 {
   byte bVar1;
   uint32_t *puVar2;
   uint32_t *puVar3;
   
-  if (*(int *)(param_1 + 0x18) != param_2) {
-    *(int *)(param_1 + 0x18) = param_2;
+  if (self->speed != param_2) {
+    self->speed = param_2;
     if (param_2 != 0) {
-      **(uint **)(param_1 + 0x24) = **(uint **)(param_1 + 0x24) | 0x10000;
+      *(uint *)self->reg_conf = *(uint *)self->reg_conf | 0x10000;
       puVar2 = (uint32_t *)((uint)(param_2 != 1) * 0x14 + 0x105b71ac/*ROM*/);
-      puVar3 = (uint32_t *)**(int **)(param_1 + 0x50);
+      puVar3 = (uint32_t *)(uintptr_t)self->ep_buf_table[0];
       bVar1 = 0;
       do {
         *puVar3 = *puVar2;
@@ -494,9 +494,9 @@ void usb_hdc_ctrl_set_speed(int param_1,int param_2)
         bVar1 = bVar1 + 1;
         puVar2 = puVar2 + 1;
       } while (bVar1 < 5);
-      **(uint **)(param_1 + 0x24) = **(uint **)(param_1 + 0x24) & 0xfffeffff;
+      *(uint *)self->reg_conf = *(uint *)self->reg_conf & 0xfffeffff;
     }
-    usb_hdc_ctrl_notify_eps_speed(param_1,param_2);
+    usb_hdc_ctrl_notify_eps_speed(self,param_2);
   }
   return;
 }
@@ -505,7 +505,7 @@ void usb_hdc_ctrl_set_speed(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_notify_eps_speed(int param_1,uint32_t param_2)
+void usb_hdc_ctrl_notify_eps_speed(UsbHdcCtrl *self,uint32_t param_2)
 
 {
   int *piVar1;
@@ -513,22 +513,22 @@ void usb_hdc_ctrl_notify_eps_speed(int param_1,uint32_t param_2)
   int iVar3;
   
   uVar2 = 0;
-  if (*(char *)(param_1 + 0x14) != '\0') {
+  if (self->num_ctrl_eps != 0) {
     do {
-      piVar1 = *(int **)(uVar2 * 4 + *(int *)(param_1 + 0x1c));
+      piVar1 = self->ctrl_eps[uVar2];
       iVar3 = *piVar1;
       (((vtbl_entry*)(iVar3))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar3))[2].adj,param_2);
       uVar2 = uVar2 + 1 & 0xff;
-    } while (uVar2 < *(byte *)(param_1 + 0x14));
+    } while (uVar2 < self->num_ctrl_eps);
   }
   uVar2 = 0;
-  if (*(char *)(param_1 + 0x15) != '\0') {
+  if (self->num_data_eps != 0) {
     do {
-      piVar1 = *(int **)(uVar2 * 4 + *(int *)(param_1 + 0x20));
+      piVar1 = self->data_eps[uVar2];
       iVar3 = *piVar1;
       (((vtbl_entry*)(iVar3))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar3))[2].adj,param_2);
       uVar2 = uVar2 + 1 & 0xff;
-    } while (uVar2 < *(byte *)(param_1 + 0x15));
+    } while (uVar2 < self->num_data_eps);
   }
   return;
 }
