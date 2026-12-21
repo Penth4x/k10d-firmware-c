@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "multi_timer_irq_mux.h"
 
 uint32_t dispatch_mode_handler_1043eb7c(cls_105a09fc *param_1)
 
@@ -24,13 +25,13 @@ uint32_t dispatch_mode_handler_1043eb7c(cls_105a09fc *param_1)
   clear_gpio_pin_bits(param_1);
   iVar1 = param_1->field_0x54;
   if (iVar1 == 0) {
-    set_bit24_in_6b000014(param_1->field_0x5c,1);
+    multi_timer_irq_mux_set_group0_mask((MultiTimerIrqMux *)(uintptr_t)param_1->field_0x5c, 1);
   }
   else if (iVar1 == 1) {
-    set_bit29_in_6b000014(param_1->field_0x5c,1);
+    multi_timer_irq_mux_set_group1_mask((MultiTimerIrqMux *)(uintptr_t)param_1->field_0x5c, 1);
   }
   else if (iVar1 == 2) {
-    set_bit26_in_6b000014(param_1->field_0x5c,1);
+    multi_timer_irq_mux_set_group2_mask((MultiTimerIrqMux *)(uintptr_t)param_1->field_0x5c, 1);
   }
   return 1;
 }

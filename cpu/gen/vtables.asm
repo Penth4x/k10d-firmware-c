@@ -3503,11 +3503,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0920_delete
+	.DATA.L	_multi_timer_irq_mux_delete
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_at_offset_0x10c
+	.DATA.L	_multi_timer_irq_mux_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043e4a8
+	.DATA.L	_multi_timer_irq_mux_start
 	.SECTION	VT_105a0978, CONST, LOCATE=0x105a0978
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

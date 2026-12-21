@@ -7994,13 +7994,13 @@
 	.SECTION	FP_105a08dc, CONST, LOCATE=0x105a08dc
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a0944, CONST, LOCATE=0x105a0944
-	.DATA.L	_empty_stub_1043e4ac
+	.DATA.L	_multi_timer_irq_mux_stop_noop
 	.SECTION	FP_105a094c, CONST, LOCATE=0x105a094c
-	.DATA.L	_dispatch_status_group_events
+	.DATA.L	_multi_timer_irq_mux_irq_handler
 	.SECTION	FP_105a095c, CONST, LOCATE=0x105a095c
-	.DATA.L	_cls_105a0920_delete
+	.DATA.L	_multi_timer_irq_mux_delete
 	.SECTION	FP_105a0964, CONST, LOCATE=0x105a0964
-	.DATA.L	_dispatch_status_group_events
+	.DATA.L	_multi_timer_irq_mux_irq_handler
 	.SECTION	FP_105a096c, CONST, LOCATE=0x105a096c
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a0974, CONST, LOCATE=0x105a0974

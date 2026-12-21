@@ -54,5 +54,7 @@ uint32_t       irq_dispatch_prologue(void);
 int            irq_dispatch_single(int irq_index);
 bool           irq_table_register_slot(uint32_t unused, int irq_index, void *handler);
 void           intc_init(void);
+void           irq_table_new(void *self);
+void           irq_table_delete(void *self, uint32_t flags);
 
 #endif /* K10D_IRQ_DISPATCHER_H */

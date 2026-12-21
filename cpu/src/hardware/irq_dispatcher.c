@@ -260,7 +260,7 @@ uint32_t irq_dispatch_prologue(void)
   /* Lazy singleton: first caller zeroes the 12-word state block and links the node */
   if (_DAT_8001ded8/*SDRAM*/ == 0) {
     _DAT_8001ded8/*SDRAM*/ = 1;
-    zero_initialize_twelve_words(0x8001ded4/*SDRAM*/);
+    irq_table_new((void *)0x8001ded4/*SDRAM*/);
     prepend_to_singly_linked_list((uint32_t *)0x8000fc40/*SDRAM*/);
   }
   return 0x8001ded4/*SDRAM*/;
@@ -359,4 +359,30 @@ void intc_init(void)
   DAT_0000046d = 0x1a;
   DAT_0000046e = 0x1f;
   return;
+}
+
+/* @k10d zero_initialize_twelve_words @ 0x104280c8
+ * name: verified (IrqTable constructor: zeroes all 43 global IRQ handler slots at SDRAM 0x8001de28..0x8001ded3)
+ * unit: hardware
+ * @end */
+void irq_table_new(void *self)
+{
+    if ((self != (void *)0) || (heap_alloc((void *)1) != (void *)0)) {
+        volatile uint32_t *slots = (volatile uint32_t *)0x8001de28U/*SDRAM*/;
+        int i;
+        for (i = 0; i < 43; i++) {
+            slots[i] = 0U;
+        }
+    }
+}
+
+/* @k10d free_heap_if_flag_set_1042810a @ 0x1042810a
+ * name: verified (IrqTable deleting destructor: frees self when flags & 1)
+ * unit: hardware
+ * @end */
+void irq_table_delete(void *self, uint32_t flags)
+{
+    if ((self != (void *)0) && ((flags & 1U) != 0U)) {
+        heap_free(self);
+    }
 }
