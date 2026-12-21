@@ -20,8 +20,8 @@ void update_object_from_pointer(int param_1)
 
 {
   if (*(int *)(param_1 + 0x38) != 0) {
-    rtos_alarm_stop((int *)(param_1 + 0x20));
-    rtos_alarm_start((int *)(param_1 + 0x20),*(int *)(*(int *)(param_1 + 0x38) + 0x34));
+    rtos_alarm_stop((RtosAlarm *)(param_1 + 0x20));
+    rtos_alarm_start((RtosAlarm *)(param_1 + 0x20),*(int *)(*(int *)(param_1 + 0x38) + 0x34));
   }
   return;
 }

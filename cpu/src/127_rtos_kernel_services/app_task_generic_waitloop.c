@@ -25,7 +25,7 @@ void app_task_generic_waitloop(cls_105a2b50 *param_1)
   uStack_c = 0;
   do {
     do {
-      iVar1 = rtos_mailbox_recv_timed(&param_1->field_0x14,&uStack_c,uRam105a2b18);
+      iVar1 = rtos_mailbox_recv_timed((RtosMailbox *)(&param_1->field_0x14),&uStack_c,uRam105a2b18);
     } while (iVar1 == 0);
     (((vtbl_entry*)(param_1->field_0x10))[3].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x10))[3].adj,uStack_c);

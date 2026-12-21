@@ -30,7 +30,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   int heap_ptr;
   void *table_base;
 
-  rtos_mailbox_init_default((int *)((int)obj + 0x64));
+  rtos_mailbox_init_default((RtosMailbox *)((int)obj + 0x64));
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x6c), 2, 2);
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x74), 1, 1);
   wait_flg_obj((char *)((int)obj + 0x7c), 0);
@@ -47,7 +47,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   }
   *(int *)((int)obj + 0x98) = heap_ptr;
   forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x90), 1, 1);
-  rtos_alarm_create((int *)((int)obj + 0x24));
+  rtos_alarm_create((RtosAlarm *)((int)obj + 0x24));
   table_base = *(void **)(cpucom_channel_mgr_get_instance() + 0x1c);
   cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(table_base), 9, (int)obj + 4);
   cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(table_base), 0xb, (int)obj + 4);

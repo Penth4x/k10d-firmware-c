@@ -6,6 +6,8 @@
 #include "script_file_loader.h"
 #include "script_key_monitor.h"
 #include "script_parser.h"
+#include "rtos_alarm.h"
+#include "rtos_cyclic.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -20,8 +22,8 @@ typedef struct ScriptRunnerTask {
     uint32_t vtable_30;           /* +0x30 (DAT_105b8484) */
     uint32_t vtable_34;           /* +0x34 (DAT_105b84a4) */
     uint8_t pad_38[0x08];         /* +0x38..+0x3f */
-    cls_105a2a8c timer_obj;       /* +0x40..+0x47 (vtable_44 at +0x44 = DAT_105b84e4) */
-    cls_105a2ab0 msg_box;         /* +0x48..+0x53 (vtable_50 at +0x50 = DAT_105b84fc) */
+    RtosAlarm timer_obj;          /* +0x40..+0x47 (vtable_44 at +0x44 = DAT_105b84e4) */
+    RtosCyclic msg_box;           /* +0x48..+0x53 (vtable_50 at +0x50 = DAT_105b84fc) */
     uint32_t pending_mode;        /* +0x54 */
     ScriptKeyMonitor *engine;     /* +0x58 */
     ScriptParser *parser;         /* +0x5c */

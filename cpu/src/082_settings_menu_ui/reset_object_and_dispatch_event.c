@@ -59,7 +59,7 @@ void reset_object_and_dispatch_event(cls_10596f7c *param_1,uint16_t param_2)
   eventflag_wai_flg((uint32_t *)&param_1->field_0x20,3,&iStack_c,_DAT_105a2af0/*ROM*/);
   if (iStack_c == 1) {
     param_1->field_0x36 = 0;
-    rtos_alarm_start(&param_1->field_0x18,2000);
+    rtos_alarm_start((RtosAlarm *)(&param_1->field_0x18),2000);
   }
   else if (iStack_c == 2) {
     iVar1 = get_or_create_singleton_object_1050b118();

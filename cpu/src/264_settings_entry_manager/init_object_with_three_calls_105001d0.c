@@ -13,7 +13,7 @@ void init_object_with_three_calls_105001d0(cls_105d4c70 *param_1)
 
 {
   toggle_pointer_field_flags((uint32_t)param_1);
-  rtos_alarm_stop(&((uint32_t *)&(param_1->field_0x4))[2]);
+  rtos_alarm_stop((RtosAlarm *)(&((uint32_t *)&(param_1->field_0x4))[2]));
   invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,9);
   return;
 }

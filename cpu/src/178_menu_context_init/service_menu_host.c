@@ -98,7 +98,7 @@ uint32_t svc_menu_host_init(ServiceMenuHost *self)
 {
   alloc_pool_and_init_task(&self->task, 0xf, 0x1800, 4);
   wait_flg_obj(&self->evflag, 0);
-  rtos_alarm_create((int *)&self->timer);
+  rtos_alarm_create(&self->timer);
   self->active_screen = (void *)(uintptr_t)fw_ver_screen_get_instance();
   return 1;
 }
@@ -447,7 +447,7 @@ void svc_menu_host_free_fbs(ServiceMenuHost *self, uint32_t unused_arg)
 bool svc_menu_host_start_timer(ServiceMenuHost *self, int timeout_ms)
 {
   self->timer_fired = 0;
-  return rtos_alarm_start((int *)&self->timer, timeout_ms);
+  return rtos_alarm_start(&self->timer, timeout_ms);
 }
 
 /* @k10d svc_menu_host_stop_timer @ 0x104863a8
@@ -457,7 +457,7 @@ bool svc_menu_host_start_timer(ServiceMenuHost *self, int timeout_ms)
 void svc_menu_host_stop_timer(ServiceMenuHost *self)
 {
   self->timer_fired = 0;
-  rtos_alarm_stop((int *)&self->timer);
+  rtos_alarm_stop(&self->timer);
 }
 
 /* @k10d svc_menu_host_dispatch_event @ 0x104863c2

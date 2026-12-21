@@ -19,6 +19,6 @@ bool forward_two_params_to_helper_1039154c(int param_1,int param_2)
 {
   bool bVar1;
   
-  bVar1 = rtos_alarm_start((int *)(param_1 + 0x2c20),param_2);
+  bVar1 = rtos_alarm_start((RtosAlarm *)(param_1 + 0x2c20),param_2);
   return bVar1;
 }

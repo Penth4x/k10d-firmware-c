@@ -84,7 +84,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
         iVar1 = 2000;
       }
       param_1->field_0x36 = 0;
-      rtos_alarm_start(&param_1->field_0x18,iVar1);
+      rtos_alarm_start((RtosAlarm *)(&param_1->field_0x18),iVar1);
     }
   }
   return 0;

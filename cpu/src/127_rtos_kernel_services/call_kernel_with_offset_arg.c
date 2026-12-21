@@ -20,6 +20,6 @@ uint32_t call_kernel_with_offset_arg(int param_1,uint32_t *param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = rtos_mailbox_recv_poll((uint32_t *)(param_1 + 0x14),param_2);
+  uVar1 = rtos_mailbox_recv_poll((RtosMailbox *)(param_1 + 0x14),param_2);
   return uVar1;
 }

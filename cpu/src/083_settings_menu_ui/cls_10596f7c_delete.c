@@ -29,7 +29,7 @@ void cls_10596f7c_delete(cls_10596f7c *param_1,uint param_2)
     }
     fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(&param_1->field_0x37), 2);
     cls_105a2af8_delete(&param_1->field_0x20,2);
-    rtos_alarm_delete(&param_1->field_0x18,0);
+    rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x18),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_flagged_103c71c8(param_1,0);
     if ((param_2 & 1) != 0) {

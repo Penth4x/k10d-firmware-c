@@ -19,8 +19,8 @@ int cls_105a2b50_new(cls_105a2b50 *self)
       (self = (cls_105a2b50 *)heap_alloc((void *)0x1c), self != (cls_105a2b50 *)0x0)) {
     cls_105a2c1c_new(&self->base_105a2c1c);
     self->field_0x10 = (uintptr_t)(&DAT_105a2b50/*ROM*/);
-    rtos_mailbox_new(&self->base_105a2b30);
-    rtos_mailbox_init_default((int *)&self->field_0x14);
+    rtos_mailbox_new((RtosMailbox *)(&self->base_105a2b30));
+    rtos_mailbox_init_default((RtosMailbox *)&self->field_0x14);
   }
   return (int)self;
 }

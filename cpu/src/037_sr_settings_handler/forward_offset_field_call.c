@@ -20,6 +20,6 @@ bool forward_offset_field_call(int param_1,int param_2)
 {
   bool bVar1;
   
-  bVar1 = rtos_alarm_start((int *)(param_1 + 0x44),param_2);
+  bVar1 = rtos_alarm_start((RtosAlarm *)(param_1 + 0x44),param_2);
   return bVar1;
 }

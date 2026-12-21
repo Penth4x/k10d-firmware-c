@@ -103,7 +103,7 @@ uint32_t cpucom_task6_init(CpucomTask6 *self)
   }
   self->rx_msg = msg;
   cpucom_msg_set_data_ptr(msg, self->rx_buf);
-  rtos_mailbox_init_default((int *)&self->mailbox);
+  rtos_mailbox_init_default(&self->mailbox);
   reg = cpucom_registry_get_instance();
   self->registry = reg;
   reg->transport = self;
@@ -190,7 +190,7 @@ uint32_t cpucom_repost_request(CpucomTask6 *self, CpucomMsg *msg)
   cpucom_msg_set_reply_ctx(clone, reply_ctx);
   event_id = cpucom_msg_get_event_id(msg);
   cpucom_msg_set_event_id(clone, event_id);
-  return (uint32_t)rtos_mailbox_send((uint32_t *)&self->mailbox, clone, 2);
+  return (uint32_t)rtos_mailbox_send(&self->mailbox, clone, 2);
 }
 
 /* @k10d ui_task6_body @ 0x104664a8
@@ -222,7 +222,7 @@ void ui_task6_body(CpucomTask6 *self)
   tx_msg = (CpucomMsg *)0x0;
   do {
     do {
-      got = rtos_mailbox_recv_timed((uint32_t *)&self->mailbox, (uint32_t *)&tx_msg, (uint32_t)uRam105a2b18);
+      got = rtos_mailbox_recv_timed(&self->mailbox, (uint32_t *)&tx_msg, (uint32_t)uRam105a2b18);
     } while (got == 0);
     cpucom_poll_driver(self, tx_msg);
   } while (true);

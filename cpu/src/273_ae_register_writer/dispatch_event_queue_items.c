@@ -65,7 +65,7 @@ void dispatch_event_queue_items(cls_105d624c *param_1)
         pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
         update_camera_state_flags(pvVar5,0x17,1);
         invoke_dual_object_slot2((int)(param_1),(uint32_t)(0xf00002),(uint32_t)(0));
-        rtos_cyclic_start(&param_1->field_0x28,0);
+        rtos_cyclic_start((RtosCyclic *)(&param_1->field_0x28),0);
       }
       iVar14 = read_first_byte_10516be8(&param_1->field_0x2b8);
       if (iVar14 != 0) {
@@ -320,7 +320,7 @@ LAB_10514ad0:
               update_camera_state_flags(pvVar5,0x17,0);
               get_or_init_singleton_object_1051d40e();
               empty_stub_1051d6a8((uint32_t)(0));
-              rtos_cyclic_stop((int *)(&param_1->field_0x28));
+              rtos_cyclic_stop((RtosCyclic *)(&param_1->field_0x28));
             }
           }
         }

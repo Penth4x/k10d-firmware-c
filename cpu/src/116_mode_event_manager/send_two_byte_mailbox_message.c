@@ -19,6 +19,6 @@ int send_two_byte_mailbox_message(int param_1,void *param_2)
 {
   int iVar1;
   
-  iVar1 = rtos_mailbox_send((uint32_t *)(param_1 + 100),param_2,2);
+  iVar1 = rtos_mailbox_send((RtosMailbox *)(param_1 + 100),param_2,2);
   return iVar1;
 }

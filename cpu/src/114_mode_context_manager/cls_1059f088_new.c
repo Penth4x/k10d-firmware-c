@@ -23,7 +23,7 @@ uint32_t * cls_1059f088_new(uint32_t *param_1)
     cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 2));
     cls_1059e490_new((cls_1059e490 *)(param_1 + 7));
     cls_1059e478_new(param_1 + 8);
-    rtos_alarm_new((cls_105a2a8c *)(param_1 + 9));
+    rtos_alarm_new((RtosAlarm *)(param_1 + 9));
     *param_1 = 0x1059f088/*ROM*/;
     param_1[1] = 0x1059f0e8/*ROM*/;
     param_1[6] = 0x1059f108/*ROM*/;
@@ -39,7 +39,7 @@ uint32_t * cls_1059f088_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x10) = 0;
     *(uint8_t *)((int)param_1 + 0x41) = 1;
     cls_1059e298_new((cls_1059e298 *)(param_1 + 0x11));
-    rtos_mailbox_new((cls_105a2b30 *)(param_1 + 0x19));
+    rtos_mailbox_new((RtosMailbox *)(param_1 + 0x19));
     cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 0x1b));
     cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 0x1d));
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1f));

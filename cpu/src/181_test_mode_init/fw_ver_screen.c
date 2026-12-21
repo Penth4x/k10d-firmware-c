@@ -38,13 +38,13 @@ int fw_ver_screen_new(FwVerScreen *self)
      (self = (FwVerScreen *)heap_alloc((void *)0x5c), self != (FwVerScreen *)0x0)) {
 
     svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)self));
-    rtos_alarm_new((cls_105a2a8c *)self->timer_obj);
+    rtos_alarm_new((RtosAlarm *)self->timer_obj);
     self->vtable = ((uintptr_t)&DAT_105b2f20/*ROM*/);
     self->timer_obj[1] = ((uintptr_t)&DAT_105b2f50/*ROM*/);
     self->timeout_flag = '\0';
     konami_obj = (int *)konami_s0_get_instance();
     self->konami_seq = (uint32_t)konami_obj;
-    rtos_alarm_create(self->timer_obj);
+    rtos_alarm_create((RtosAlarm *)(self->timer_obj));
   }
   return (int)self;
 }
@@ -63,7 +63,7 @@ void fw_ver_screen_delete(FwVerScreen *self, uint flags)
   if (self != (FwVerScreen *)0x0) {
     self->vtable = ((uintptr_t)&DAT_105b2f20/*ROM*/);
     self->timer_obj[1] = ((uintptr_t)&DAT_105b2f50/*ROM*/);
-    rtos_alarm_delete((cls_105a2a8c *)self->timer_obj, 0);
+    rtos_alarm_delete((RtosAlarm *)self->timer_obj, 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((uint)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -199,7 +199,7 @@ bool fw_ver_screen_start_timeout(FwVerScreen *self, int timeout_ms)
   bool alloc_success;
 
   self->timeout_flag = 0;
-  alloc_success = rtos_alarm_start(self->timer_obj, timeout_ms);
+  alloc_success = rtos_alarm_start((RtosAlarm *)(self->timer_obj), timeout_ms);
   return alloc_success;
 }
 
@@ -214,5 +214,5 @@ void fw_ver_screen_stop_timeout(FwVerScreen *self)
 {
 
   self->timeout_flag = 0;
-  rtos_alarm_stop(self->timer_obj);
+  rtos_alarm_stop((RtosAlarm *)(self->timer_obj));
 }

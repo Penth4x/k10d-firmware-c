@@ -25,7 +25,7 @@ uint32_t * cls_105d624c_new(uint32_t *param_1)
     cls_1059e458_new((cls_1059e458 *)(param_1 + 2));
     cls_1059e408_new((cls_1059e408 *)(param_1 + 3));
     cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 5));
-    rtos_cyclic_new((cls_105a2ab0 *)(param_1 + 10));
+    rtos_cyclic_new((RtosCyclic *)(param_1 + 10));
     *param_1 = 0x105d624c/*ROM*/;
     param_1[1] = 0x105d62a4/*ROM*/;
     param_1[2] = 0x105d62bc/*ROM*/;

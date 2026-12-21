@@ -20,7 +20,7 @@ void cls_10565770_delete(cls_10565770 *param_1,uint param_2)
   if (param_1 != (cls_10565770 *)0x0) {
     *(void **)&param_1->field_0x0 = (void *)0x10565770/*ROM*/;
     *(uint32_t *)&param_1->field_0x44 = 0x10565810/*ROM*/;
-    rtos_alarm_delete(&param_1->field_0x40,0);
+    rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x40),0);
     *(void **)&param_1->field_0x0 = (void *)0x105643d0/*ROM*/;
     ui_screen_delete((UiScreenBase *)(uintptr_t)(cls_105b4254 *)&param_1->field5_0x8,2);
     menu_state_iface_delete((MenuStateInterface *)&param_1->base_105b5224,0);

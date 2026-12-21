@@ -57,7 +57,7 @@ void dispatch_state_transition_1039ed80(int param_1,int *param_2)
      ((*(char *)(param_1 + 0x35) == '\x01' || ((param_2 == piVar2 || (param_2 == (int *)0x0)))))) {
     update_mode_transition_flags(param_1,param_2);
     if (*(int *)(param_1 + 0x38) != 0) {
-      rtos_alarm_stop((int *)(param_1 + 0x20));
+      rtos_alarm_stop((RtosAlarm *)(param_1 + 0x20));
       piVar2 = *(int **)(param_1 + 0x38);
       *(uint32_t *)(param_1 + 0x38) = 0;
       iVar3 = *piVar2;
@@ -70,7 +70,7 @@ void dispatch_state_transition_1039ed80(int param_1,int *param_2)
       (((vtbl_entry*)(iVar3))[12].fn)((int)sVar1 + (int)param_2,uVar5);
       *(int **)(param_1 + 0x38) = param_2;
       if (param_2 != *(int **)(param_1 + 0x60)) {
-        rtos_alarm_start((int *)(param_1 + 0x20),param_2[0xd]);
+        rtos_alarm_start((RtosAlarm *)(param_1 + 0x20),param_2[0xd]);
       }
     }
   }

@@ -14,13 +14,12 @@
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105a2a8c; returns param_1
  * @end */
 
-void rtos_alarm_new(cls_105a2a8c *obj)
-
+void rtos_alarm_new(RtosAlarm *self)
 {
-  if ((obj != 0) ||
-     (obj = (cls_105a2a8c *)heap_alloc((void *)8), obj != 0)) {
-    obj->field_0x4 = (uint32_t)&DAT_105a2a8c/*ROM*/;  /* vtable pointer */
-    obj->field_0x0 = 0;
+  if ((self != (RtosAlarm *)0x0) ||
+     (self = (RtosAlarm *)heap_alloc((void *)sizeof(RtosAlarm)), self != (RtosAlarm *)0x0)) {
+    self->vtable = (uint32_t)&DAT_105a2a8c/*ROM*/;  /* vtable pointer */
+    self->alm_id = 0;
   }
   return;
 }
@@ -39,12 +38,11 @@ void rtos_alarm_new(cls_105a2a8c *obj)
  *   or member that is cleaned up during their destruction.
  * @end */
 
-void rtos_alarm_delete(void *param_1,uint param_2)
-
+void rtos_alarm_delete(RtosAlarm *self, uint flags)
 {
-  if ((param_1 != 0) &&
-     (*(void **)((int)param_1 + 4) = &DAT_105a2a8c/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (RtosAlarm *)0x0) &&
+     (self->vtable = (uint32_t)&DAT_105a2a8c/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -64,8 +62,7 @@ void rtos_alarm_delete(void *param_1,uint param_2)
  *   task, mailbox, or semaphore).
  * @end */
 
-bool rtos_alarm_create(int *param_1)
-
+bool rtos_alarm_create(RtosAlarm *self)
 {
   int iVar1;
   /* Descriptor-split bug (same class as alloc_or_acquire_heap_block): the kernel reads a 3-word
@@ -73,17 +70,17 @@ bool rtos_alarm_create(int *param_1)
    * decompiler emitted the fields as NON-adjacent, DESCENDING stack locals (uStack_10@sp+0x10,
    * piStack_c@sp+0xc, pcStack_8@sp+8) and passed &uStack_10, so +4/+8 landed on uninitialized slots
    * -> the created cyclic handler got a garbage handler/exinf; when activated it corrupted SP and
-   * derailed (act_tsk path). Stock descriptor = {0, exinf=param_1, handler=0x10459448}; lay the
+   * derailed (act_tsk path). Stock descriptor = {0, exinf=self, handler=0x10459448}; lay the
    * three words out contiguously. */
   uint32_t desc[3];
 
-  desc[0] = 0;                                               /* attr */
-  desc[1] = (uint32_t)param_1;                               /* exinf */
-  desc[2] = (uint32_t)rtos_alarm_trampoline;  /* handler (0x10459448) */
-  *param_1 = 0;
+  desc[0] = 0;                                   /* attr */
+  desc[1] = (uint32_t)self;                      /* exinf */
+  desc[2] = (uint32_t)rtos_alarm_trampoline;     /* handler (0x10459448) */
+  self->alm_id = 0;
   iVar1 = __trap_find_free_queue_slot_1000d66c((void *)desc);
   if (0 < iVar1) {
-    *param_1 = iVar1;
+    self->alm_id = iVar1;
   }
   return 0 < iVar1;
 }
@@ -101,15 +98,14 @@ bool rtos_alarm_create(int *param_1)
  *   likely a wrapper around a heap allocation or memory check routine.
  * @end */
 
-bool rtos_alarm_start(int *count_ptr, int timeout)
-
+bool rtos_alarm_start(RtosAlarm *self, int timeout)
 {
   int result;
 
   result = -3; /* 0xfd sign-extended: initial failure code when validation fails */
-  if ((0 < *count_ptr) && (0 < timeout)) {
-    /* sign-extend the 16-bit count to int before passing to the kernel trap */
-    result = __trap_store_value_in_kernel_table_slot((int)(short)*count_ptr, timeout);
+  if ((0 < self->alm_id) && (0 < timeout)) {
+    /* sign-extend the 16-bit alarm ID to int before passing to the kernel trap */
+    result = __trap_store_value_in_kernel_table_slot((int)(short)self->alm_id, timeout);
   }
   return result == 0;
 }
@@ -124,17 +120,16 @@ bool rtos_alarm_start(int *count_ptr, int timeout)
  *   Reads a short from the first word of param_1. If it is positive, calls
  *   validate_and_lock_task_slot with that id and returns whether the result is zero;
  *   otherwise returns false. Lives in the rtos_wrappers_and_heap module alongside heap and
- *   mailbox wrappers, consistent with a ÂµITRON kernel-object id validity probe.
+ *   mailbox wrappers, consistent with a µITRON kernel-object id validity probe.
  * @end */
 
-bool rtos_alarm_stop(int *param_1)
-
+bool rtos_alarm_stop(RtosAlarm *self)
 {
   int iVar1;
-  
+
   iVar1 = -3;
-  if (0 < *param_1) {
-    iVar1 = __trap_validate_and_lock_task_slot((int)(short)*param_1);
+  if (0 < self->alm_id) {
+    iVar1 = __trap_validate_and_lock_task_slot((int)(short)self->alm_id);
   }
   return iVar1 == 0;
 }
@@ -144,10 +139,10 @@ bool rtos_alarm_stop(int *param_1)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void rtos_alarm_trampoline(void *param_1)
-
+void rtos_alarm_trampoline(RtosAlarm *self)
 {
-  (((vtbl_entry*)(*(int *)((int)param_1 + 4)))[2].fn)
-            ((int)((vtbl_entry*)(*(int *)((int)param_1 + 4)))[2].adj + (int)param_1);
+  vtbl_entry *vt = (vtbl_entry *)self->vtable;
+
+  (vt[2].fn)((int)vt[2].adj + (int)self);
   return;
 }

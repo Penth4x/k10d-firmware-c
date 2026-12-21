@@ -16,6 +16,6 @@
 void call_helper_with_offset_0x44(int param_1)
 
 {
-  rtos_alarm_stop((int *)(param_1 + 0x44));
+  rtos_alarm_stop((RtosAlarm *)(param_1 + 0x44));
   return;
 }

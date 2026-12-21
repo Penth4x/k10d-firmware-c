@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "rtos_mailbox.h"
 
 struct CpucomPollTimeout;
 struct CpucomSpiDriver;
@@ -21,7 +22,7 @@ typedef struct CpucomTask6 {
   uint32_t                  vtable;         /* +0x00: DAT_105a7d6c (cls_1059e4e0) */
   uint32_t                  task_ctx[4];    /* +0x04..+0x13: cls_105a2c1c RTOS task base */
   uint32_t                  task_vtable;    /* +0x14: vtable DAT_105a7d9c */
-  cls_105a2b30              mailbox;        /* +0x18..+0x1f: Task 6 request mailbox */
+  RtosMailbox               mailbox;        /* +0x18..+0x1f: Task 6 request mailbox */
   struct CpucomPollTimeout *poll_timeout;   /* +0x20 */
   struct CpucomSpiDriver   *spi_driver;     /* +0x24 */
   struct CpucomMsg         *rx_msg;         /* +0x28: 0x18-byte RX message wrapper */

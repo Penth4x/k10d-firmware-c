@@ -19,6 +19,6 @@ void set_field_and_call_helper_1050b06c(int *param_1,int param_2)
 
 {
   param_1[4] = param_2;
-  rtos_cyclic_create(param_1,param_2);
+  rtos_cyclic_create((RtosCyclic *)param_1,param_2);
   return;
 }

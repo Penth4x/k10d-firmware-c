@@ -70,6 +70,6 @@ LAB_1040db5a:
   ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)pcVar2);
   ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)pcVar2,1);
   register_eight_menu_items_1040dd2c(param_1);
-  rtos_alarm_start(param_1 + 0x10,1000);
+  rtos_alarm_start((RtosAlarm *)(param_1 + 0x10),1000);
   return;
 }

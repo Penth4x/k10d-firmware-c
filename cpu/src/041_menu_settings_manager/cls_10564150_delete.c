@@ -24,7 +24,7 @@ void cls_10564150_delete(cls_10564150 *param_1,uint param_2)
     param_1->field_0x28 = 0x10564228/*ROM*/;
     cls_105a2af8_delete(&param_1->field_0xcc,2);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
-    rtos_alarm_delete(&param_1->field_0x20,0);
+    rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x20),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
     cls_105a2c1c_delete(&param_1->field_0x4,0);

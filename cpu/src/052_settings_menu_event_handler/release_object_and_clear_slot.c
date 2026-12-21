@@ -17,7 +17,7 @@ void release_object_and_clear_slot(cls_10594c54 *param_1)
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0x10)))[7].fn)
               (((vtbl_entry*)(*(int *)(iVar1 + 0x10)))[7].adj + iVar1,0);
-    rtos_alarm_stop(&param_1->field_0x40);
+    rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x40));
   }
   param_1->field_0x50 = 0;
   uVar2 = get_or_create_singleton_object_1050b118();

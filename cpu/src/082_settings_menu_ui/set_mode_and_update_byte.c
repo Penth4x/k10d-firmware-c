@@ -27,33 +27,33 @@ cls_10596f7c * set_mode_and_update_byte(cls_10596f7c *param_1,int param_2)
   pcVar2 = param_1;
   if (param_1->field_0x36 == '\0') {
     if ((param_2 == 0xc) || (param_2 == 0x11)) {
-      rtos_alarm_stop(&param_1->field_0x18);
+      rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x18));
       param_1->field_0x48 = 0x50;
       pcVar2 = (cls_10596f7c *)0x0;
     }
     iVar1 = *(int *)&param_1->field_0x28;
     if ((((iVar1 == 7) || (iVar1 == 0)) || (iVar1 == 1)) || (iVar1 == 3)) {
-      rtos_alarm_stop(&param_1->field_0x18);
+      rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x18));
       param_1->field_0x48 = 0x8c;
       pcVar2 = (cls_10596f7c *)0x0;
     }
     if ((*(int *)&param_1->field_0x28 == 0x19) || (*(int *)&param_1->field_0x28 == 9)) {
-      rtos_alarm_stop(&param_1->field_0x18);
+      rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x18));
       param_1->field_0x48 = 0x50;
       pcVar2 = (cls_10596f7c *)0x0;
     }
     if (*(int *)&param_1->field_0x28 == 0x18) {
-      rtos_alarm_stop(&param_1->field_0x18);
+      rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x18));
       param_1->field_0x48 = 0xb4;
       pcVar2 = (cls_10596f7c *)0x0;
     }
     if (*(int *)&param_1->field_0x28 == 0x2c) {
-      rtos_alarm_stop(&param_1->field_0x18);
+      rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x18));
       param_1->field_0x48 = 0x8c;
       pcVar2 = (cls_10596f7c *)0x0;
     }
     if (*(int *)&param_1->field_0x28 == 10) {
-      rtos_alarm_stop(&param_1->field_0x18);
+      rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x18));
       param_1->field_0x48 = 200;
       pcVar2 = (cls_10596f7c *)0x0;
     }

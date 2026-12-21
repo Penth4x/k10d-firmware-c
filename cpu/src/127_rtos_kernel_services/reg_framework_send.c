@@ -25,5 +25,5 @@
 int reg_framework_send(int ctx, void *payload, uint32_t priority)
 
 {
-  return rtos_mailbox_send((uint32_t *)(ctx + 0x14), payload, priority);
+  return rtos_mailbox_send((RtosMailbox *)(ctx + 0x14), payload, priority);
 }

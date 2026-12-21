@@ -36,6 +36,6 @@ uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
   param_1->field_0xb4 = 0x280;
   param_1->field_0xb6 = 0;
   param_1->field_0xb8 = 0;
-  rtos_alarm_create(&param_1->field_0x20);
+  rtos_alarm_create((RtosAlarm *)(&param_1->field_0x20));
   return 1;
 }

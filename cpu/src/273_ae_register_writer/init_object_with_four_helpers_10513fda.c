@@ -24,7 +24,7 @@ uint32_t init_object_with_four_helpers_10513fda(cls_105d624c *param_1)
   alloc_pool_and_init_task((cls_105a2c1c *)(&((uint32_t *)&(param_1->field_0xc))[2]),0xd,0x1000,4);
   wait_flg_obj(&param_1->field_0x34c,0);
   forward_three_args_to_helper_10459d64(&param_1->field_0x344,1,0x1f);
-  rtos_cyclic_create(&param_1->field_0x28,5);
+  rtos_cyclic_create((RtosCyclic *)(&param_1->field_0x28),5);
   param_1->field_0x298 = 1;
   return 1;
 }

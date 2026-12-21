@@ -18,7 +18,7 @@ cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
   if ((param_1 != (cls_1059d1d8 *)0x0) ||
      (param_1 = (cls_1059d1d8 *)heap_alloc((void *)0xf8), (cls_1059cbf0 *)param_1 != (cls_1059cbf0 *)0x0)) {
     cls_1059cbf0_new((cls_1059cbf0 *)param_1);
-    rtos_alarm_new((cls_105a2a8c *)&((cls_1059cbf0 *)param_1)->field72_0x90);
+    rtos_alarm_new((RtosAlarm *)&((cls_1059cbf0 *)param_1)->field72_0x90);
     ((cls_1059cbf0 *)param_1)->field_0x0 = (uintptr_t)((void *)0x1059d1d8/*ROM*/);
     ((cls_1059cbf0 *)param_1)->field_0x4 = 0x1059d2d0/*ROM*/;
     ((cls_1059cbf0 *)param_1)->field_0x8 = 0x1059d2f0/*ROM*/;

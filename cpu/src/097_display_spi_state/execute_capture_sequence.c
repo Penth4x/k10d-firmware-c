@@ -166,7 +166,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     if ((bVar15) || (cVar8 != '\0')) {
       param_1->field_0xc0 = 0;
       param_1->field_0xbc = 2;
-      rtos_alarm_start(&param_1->field_0x90,0xc);
+      rtos_alarm_start((RtosAlarm *)(&param_1->field_0x90),0xc);
     }
     param_1->field_0x98 = 0;
     iVar12 = param_1->field_0x58;
@@ -208,7 +208,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     write_two_bytes_to_param_offset(param_1);
     if ((bVar15) || (cVar8 != '\0')) {
       param_1->field_0xbc = 1;
-      rtos_alarm_start(&param_1->field_0x90,0x19);
+      rtos_alarm_start((RtosAlarm *)(&param_1->field_0x90),0x19);
     }
     piVar5 = (int *)param_1->field_0x58;
     puVar14[3] = 0;
@@ -243,7 +243,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
     set_flag_at_offset_0xc4_1041da56(param_1);
     param_1->field_0xbc = 0;
-    rtos_alarm_start(&param_1->field_0x90,0x1e);
+    rtos_alarm_start((RtosAlarm *)(&param_1->field_0x90),0x1e);
     empty_stub_function_103b76f0(0);
     release_capture_resources(param_1);
     iVar12 = *(int *)(param_1->field_0x2c + 4);

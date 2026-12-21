@@ -14,15 +14,14 @@
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105a2ab0; returns param_1
  * @end */
 
-void rtos_cyclic_new(cls_105a2ab0 *obj)
-
+void rtos_cyclic_new(RtosCyclic *self)
 {
-  /* Allocate on first call (obj == NULL), then stamp vtable and zero data fields. */
-  if ((obj != 0) ||
-     (obj = (cls_105a2ab0 *)heap_alloc((void *)0xc), obj != 0)) {
-    obj->field_0x8 = (uint32_t)&DAT_105a2ab0/*ROM*/;
-    obj->field_0x0 = 0;
-    obj->field_0x4 = 0;
+  /* Allocate on first call (self == NULL), then stamp vtable and zero data fields. */
+  if ((self != (RtosCyclic *)0x0) ||
+     (self = (RtosCyclic *)heap_alloc((void *)sizeof(RtosCyclic)), self != (RtosCyclic *)0x0)) {
+    self->vtable = (uint32_t)&DAT_105a2ab0/*ROM*/;
+    self->cyc_id = 0;
+    self->period_ms = 0;
   }
   return;
 }
@@ -37,16 +36,16 @@ void rtos_cyclic_new(cls_105a2ab0 *obj)
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105a2ab0; returns param_1
  * @end */
 
-int * rtos_cyclic_new_with_period(int *param_1,int param_2)
-
+RtosCyclic *rtos_cyclic_new_with_period(RtosCyclic *self, int period_ms)
 {
-  if ((param_1 != (int *)0x0) || (param_1 = (int *)heap_alloc((void *)0xc), param_1 != (int *)0x0)) {
-    param_1[2] = (int)&DAT_105a2ab0/*ROM*/;
-    *param_1 = 0;
-    param_1[1] = 0;
-    rtos_cyclic_create(param_1,param_2);
+  if ((self != (RtosCyclic *)0x0) ||
+     (self = (RtosCyclic *)heap_alloc((void *)sizeof(RtosCyclic)), self != (RtosCyclic *)0x0)) {
+    self->vtable = (uint32_t)&DAT_105a2ab0/*ROM*/;
+    self->cyc_id = 0;
+    self->period_ms = 0;
+    rtos_cyclic_create(self, period_ms);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d rtos_cyclic_delete @ 0x104594c8
@@ -65,12 +64,11 @@ int * rtos_cyclic_new_with_period(int *param_1,int param_2)
  *   indicating cls_105a2ab0 is a base class of those types.
  * @end */
 
-void rtos_cyclic_delete(void *param_1,uint param_2)
-
+void rtos_cyclic_delete(RtosCyclic *self, uint flags)
 {
-  if ((param_1 != 0) &&
-     (*(void **)((int)param_1 + 8) = &DAT_105a2ab0/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (RtosCyclic *)0x0) &&
+     (self->vtable = (uint32_t)&DAT_105a2ab0/*ROM*/, (flags & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -79,40 +77,38 @@ void rtos_cyclic_delete(void *param_1,uint param_2)
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * purpose:
- *   Creates a ÃÂµITRON message box with the given capacity and stores the resulting kernel
+ *   Creates a µITRON cyclic handler with the given period and stores the resulting kernel
  *   object ID in the caller's pointer.
  * summary:
- *   Validates that param_2 (capacity) is at least 1, then builds a stack-allocated
+ *   Validates that param_2 (period) is at least 1, then builds a stack-allocated
  *   descriptor struct (pointing to rtos_cyclic_trampoline as a callback/attribute,
  *   with param_1 and param_2 as fields) and passes it to find_free_tcb_slot_1000d6e4. On
- *   success (return >= 1), it writes the new object ID into *param_1 and the capacity into
+ *   success (return >= 1), it writes the new object ID into *param_1 and the period into
  *   param_1[1]. On failure it maps kernel error codes (0, -0x21) to 0 and -1 respectively,
- *   defaulting to -3. The source module is verified as rtos_wrappers_and_heap, and the
- *   pattern matches a cre_mbx wrapper.
+ *   defaulting to -3.
  * @end */
 
-int rtos_cyclic_create(int *param_1,int param_2)
-
+int rtos_cyclic_create(RtosCyclic *self, int period_ms)
 {
   struct {
-    uint32_t uStack_18;
-    int * piStack_14;
-    code * pcStack_10;
-    int iStack_c;
-    uint32_t uStack_8;
+    uint32_t   attr;
+    RtosCyclic *exinf;
+    code       *handler;
+    int        cyctim;
+    uint32_t   cycphs;
   } _cfg_18;
   int iVar1;
-  if (param_2 < 1) {
+  if (period_ms < 1) {
     iVar1 = -3;
   }
   else {
-    _cfg_18.uStack_18 = 0;
-    _cfg_18.uStack_8 = 0;
-    _cfg_18.pcStack_10 = (code *)(void *)rtos_cyclic_trampoline;
-    _cfg_18.piStack_14 = param_1;
-    _cfg_18.iStack_c = param_2;
-    iVar1 = __trap_find_free_tcb_slot_1000d6e4(&_cfg_18.uStack_18);
-    *param_1 = 0;
+    _cfg_18.attr = 0;
+    _cfg_18.cycphs = 0;
+    _cfg_18.handler = (code *)(void *)rtos_cyclic_trampoline;
+    _cfg_18.exinf = self;
+    _cfg_18.cyctim = period_ms;
+    iVar1 = __trap_find_free_tcb_slot_1000d6e4(&_cfg_18.attr);
+    self->cyc_id = 0;
     if (iVar1 < 1) {
       if (iVar1 == 0) {
         iVar1 = 0;
@@ -125,8 +121,8 @@ int rtos_cyclic_create(int *param_1,int param_2)
       }
     }
     else {
-      *param_1 = iVar1;
-      param_1[1] = param_2;
+      self->cyc_id = iVar1;
+      self->period_ms = period_ms;
     }
   }
   return iVar1;
@@ -148,44 +144,43 @@ int rtos_cyclic_create(int *param_1,int param_2)
  *   check. The module context suggests these are wrappers for REALOS kernel primitives.
  * @end */
 
-bool rtos_cyclic_start(int *param_1,int param_2)
-
+bool rtos_cyclic_start(RtosCyclic *self, int period_ms)
 {
   struct {
-    uint32_t local_18;
-    int * piStack_14;
-    code * pcStack_10;
-    int iStack_c;
-    uint32_t uStack_8;
+    uint32_t   attr;
+    RtosCyclic *exinf;
+    code       *handler;
+    int        cyctim;
+    uint32_t   cycphs;
   } _cfg_18;
   short sVar1;
   int iVar2;
   iVar2 = -3;
-  if (0 < *param_1) {
-    sVar1 = (short)*param_1;
-    if (param_2 < 1) {
-      if (param_2 == 0) {
+  if (0 < self->cyc_id) {
+    sVar1 = (short)self->cyc_id;
+    if (period_ms < 1) {
+      if (period_ms == 0) {
         iVar2 = __trap_activate_timeout_queue_entry((int)sVar1);
       }
     }
     else {
-      if (param_2 == param_1[1]) {
+      if (period_ms == self->period_ms) {
         iVar2 = __trap_activate_timeout_queue_entry((int)sVar1);
         return iVar2 == 0;
       }
       __trap_cancel_timeout_queue_entry((int)sVar1);
-      iVar2 = __trap_remove_node_from_timeout_queue_1000e46c((int)(short)*param_1);
+      iVar2 = __trap_remove_node_from_timeout_queue_1000e46c((int)(short)self->cyc_id);
       if (iVar2 == 0) {
-        *param_1 = 0;
-        _cfg_18.local_18 = 0;
-        _cfg_18.uStack_8 = 0;
-        _cfg_18.pcStack_10 = (code *)(void *)rtos_cyclic_trampoline;
-        _cfg_18.piStack_14 = param_1;
-        _cfg_18.iStack_c = param_2;
-        iVar2 = __trap_find_free_tcb_slot_1000d6e4(&_cfg_18.local_18);
+        self->cyc_id = 0;
+        _cfg_18.attr = 0;
+        _cfg_18.cycphs = 0;
+        _cfg_18.handler = (code *)(void *)rtos_cyclic_trampoline;
+        _cfg_18.exinf = self;
+        _cfg_18.cyctim = period_ms;
+        iVar2 = __trap_find_free_tcb_slot_1000d6e4(&_cfg_18.attr);
         if (0 < iVar2) {
-          *param_1 = iVar2;
-          param_1[1] = param_2;
+          self->cyc_id = iVar2;
+          self->period_ms = period_ms;
           iVar2 = __trap_activate_timeout_queue_entry((int)(short)iVar2);
           return iVar2 == 0;
         }
@@ -202,14 +197,13 @@ bool rtos_cyclic_start(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool rtos_cyclic_stop(int *param_1)
-
+bool rtos_cyclic_stop(RtosCyclic *self)
 {
   int iVar1;
-  
+
   iVar1 = -3;
-  if (0 < *param_1) {
-    iVar1 = __trap_cancel_timeout_queue_entry((int)(short)*param_1);   /* stock: int #0x40, r12 = 0x10010f50 */
+  if (0 < self->cyc_id) {
+    iVar1 = __trap_cancel_timeout_queue_entry((int)(short)self->cyc_id);   /* stock: int #0x40, r12 = 0x10010f50 */
   }
   return iVar1 == 0;
 }
@@ -219,9 +213,10 @@ bool rtos_cyclic_stop(int *param_1)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void rtos_cyclic_trampoline(int param_1)
-
+void rtos_cyclic_trampoline(RtosCyclic *self)
 {
-  (((vtbl_entry*)(*(int *)(param_1 + 8)))[2].fn)(((vtbl_entry*)(*(int *)(param_1 + 8)))[2].adj + param_1);
+  vtbl_entry *vt = (vtbl_entry *)self->vtable;
+
+  (vt[2].fn)(vt[2].adj + (int)self);
   return;
 }

@@ -33,8 +33,8 @@ ScriptRunnerTask *script_runner_task_new(ScriptRunnerTask *self)
     self->task.field_0x10 = (uintptr_t)(&DAT_105b846c/*ROM*/);
     self->vtable_30 = (uint32_t)(&DAT_105b8484/*ROM*/);
     self->vtable_34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
-    self->timer_obj.field_0x4 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
-    self->msg_box.field_0x8 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
+    self->timer_obj.vtable = (uintptr_t)(&DAT_105b84e4/*ROM*/);
+    self->msg_box.vtable = (uintptr_t)(&DAT_105b84fc/*ROM*/);
     self->pending_mode = 0;
     self->engine = (ScriptKeyMonitor *)0x0;
     self->parser = (ScriptParser *)0x0;
@@ -68,11 +68,11 @@ void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
     self->task.field_0x10 = (uintptr_t)(&DAT_105b846c/*ROM*/);
     self->vtable_30 = (uint32_t)(&DAT_105b8484/*ROM*/);
     self->vtable_34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
-    self->timer_obj.field_0x4 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
-    self->msg_box.field_0x8 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
+    self->timer_obj.vtable = (uintptr_t)(&DAT_105b84e4/*ROM*/);
+    self->msg_box.vtable = (uintptr_t)(&DAT_105b84fc/*ROM*/);
     cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
-    rtos_cyclic_delete((uint32_t *)&self->msg_box, 0);
-    rtos_alarm_delete((uint32_t *)&self->timer_obj, 0);
+    rtos_cyclic_delete(&self->msg_box, 0);
+    rtos_alarm_delete(&self->timer_obj, 0);
     cls_1059e128_delete((cls_1059e128 *)self, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
@@ -106,9 +106,9 @@ uint32_t script_runner_task_init(ScriptRunnerTask *self)
   self->engine = script_key_monitor_get_instance();
   self->parser = script_parser_get_instance();
   self->loader = script_file_loader_get_instance();
-  rtos_alarm_create((uint32_t *)&self->timer_obj);
+  rtos_alarm_create(&self->timer_obj);
   iVar2 = script_parser_get_tick_ms(self->parser);
-  rtos_cyclic_create((uint32_t *)&self->msg_box, iVar2);
+  rtos_cyclic_create(&self->msg_box, iVar2);
   return 1;
 }
 
@@ -378,7 +378,7 @@ ScriptRunnerTask *script_runner_task_noop_d(ScriptRunnerTask *self)
 void script_runner_task_start_timer(ScriptRunnerTask *self, int param_2)
 {
   script_parser_clear_timer_flag(self->parser);
-  rtos_alarm_start((int *)&self->timer_obj, param_2);
+  rtos_alarm_start(&self->timer_obj, param_2);
   return;
 }
 
@@ -394,7 +394,7 @@ void script_runner_task_start_timer(ScriptRunnerTask *self, int param_2)
  * @end */
 void script_runner_task_stop_timer(ScriptRunnerTask *self)
 {
-  rtos_alarm_stop((int *)&self->timer_obj);
+  rtos_alarm_stop(&self->timer_obj);
   return;
 }
 
@@ -412,7 +412,7 @@ bool script_runner_task_start_msg_box(ScriptRunnerTask *self, int param_2)
 {
   bool bVar1;
 
-  bVar1 = rtos_cyclic_start((int *)&self->msg_box, param_2);
+  bVar1 = rtos_cyclic_start(&self->msg_box, param_2);
   return bVar1;
 }
 
@@ -422,7 +422,7 @@ bool script_runner_task_start_msg_box(ScriptRunnerTask *self, int param_2)
  * @end */
 void script_runner_task_stop_msg_box(ScriptRunnerTask *self)
 {
-  rtos_cyclic_stop((int *)&self->msg_box);
+  rtos_cyclic_stop(&self->msg_box);
   return;
 }
 

@@ -21,6 +21,6 @@ uint32_t init_object_subfields_103b8a18(cls_10594c54 *param_1)
 {
   alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x2000,4);
   wait_flg_obj(&param_1->field_0x48,0);
-  rtos_alarm_create(&param_1->field_0x40);
+  rtos_alarm_create((RtosAlarm *)(&param_1->field_0x40));
   return 1;
 }

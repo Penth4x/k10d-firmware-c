@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "structs.h"
 #include "key_record.h"
+#include "rtos_alarm.h"
 
 typedef struct ServiceMenuHost {
   uint32_t     vtable;         /* +0x00: &DAT_105b2b70 */
@@ -25,7 +26,7 @@ typedef struct ServiceMenuHost {
   uint32_t     sub_vt_30;      /* +0x30: &DAT_105b2c98 */
   uint32_t     sub_vt_34;      /* +0x34: &DAT_105b2cb8 */
   uint8_t      base_pad_38[8]; /* +0x38..+0x3f */
-  cls_105a2a8c timer;          /* +0x40..+0x47: timer (sub_vt @ +0x44 = 0x105b2cf8) */
+  RtosAlarm    timer;          /* +0x40..+0x47: timer (sub_vt @ +0x44 = 0x105b2cf8) */
   cls_105a2af8 evflag;         /* +0x48..+0x4f: RTOS eventflag (bit0=exit, bit2=key) */
   uint8_t      timer_fired;    /* +0x50 */
   uint8_t      _pad_51[3];     /* +0x51..+0x53 */

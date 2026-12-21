@@ -160,7 +160,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         uVar5 = 0;
       }
       else {
-        rtos_alarm_stop((int *)(param_1->field_0x94 + 0x40));
+        rtos_alarm_stop((RtosAlarm *)(param_1->field_0x94 + 0x40));
         uVar5 = 0;
       }
     }
@@ -170,7 +170,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         invoke_virtual_slot_and_dispatch(pvVar2,uVar5,puVar8,pvVar9);
       }
       else {
-        rtos_alarm_stop((int *)((int)pvVar2 + 0x40));
+        rtos_alarm_stop((RtosAlarm *)((int)pvVar2 + 0x40));
       }
     }
     if ((uStack_c & 0x8000) != 0) {
@@ -178,7 +178,7 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
         check_and_dispatch_state_change_103ac0ee((int *)(*(uint32_t *)((int)param_1 + 0x84)));
       }
       else {
-        rtos_alarm_stop((int *)(param_1->field_0x84 + 0x40));
+        rtos_alarm_stop((RtosAlarm *)(param_1->field_0x84 + 0x40));
       }
     }
     if (((uStack_c & 0x2000) != 0) &&

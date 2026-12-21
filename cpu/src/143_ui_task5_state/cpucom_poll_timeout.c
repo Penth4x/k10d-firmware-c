@@ -26,7 +26,7 @@ CpucomPollTimeout *cpucom_poll_timeout_new(CpucomPollTimeout *self)
        self != (CpucomPollTimeout *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
     cls_1059e408_new((cls_1059e408 *)&self->irq_vtable);
-    rtos_alarm_new((cls_105a2a8c *)&self->timer_id);
+    rtos_alarm_new((RtosAlarm *)&self->timer_id);
     cls_1059e458_new((cls_1059e458 *)&self->listener_vtbl);
     self->vtable = 0x105a7df8/*ROM*/;
     self->irq_vtable = 0x105a7e40/*ROM*/;
@@ -63,7 +63,7 @@ void cpucom_poll_timeout_delete(CpucomPollTimeout *self, uint flags)
     self->timer_vtable = 0x105a7e68/*ROM*/;
     self->listener_vtbl = 0x105a7e80/*ROM*/;
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->listener_vtbl, 0);
-    rtos_alarm_delete((cls_105a2a8c *)&self->timer_id, 0);
+    rtos_alarm_delete((RtosAlarm *)&self->timer_id, 0);
     cls_1059e408_delete((cls_1059e408 *)&self->irq_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
@@ -98,7 +98,7 @@ uint32_t cpucom_poll_timeout_init(CpucomPollTimeout *self)
   self->gpio_rdy = dev;
   (((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].fn)
             ((char *)dev + 8 + (int)((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].adj, (cls_1059e408 *)&self->irq_vtable, 0xe);
-  rtos_alarm_create((int *)&self->timer_id);
+  rtos_alarm_create((RtosAlarm *)&self->timer_id);
   return 1;
 }
 
@@ -558,7 +558,7 @@ void cpucom_timeout_start(CpucomPollTimeout *self, int duration)
   cpucom_timeout_clear_expired(self);
   if (duration != -1) {
     self->armed = 1;
-    rtos_alarm_start((int *)&self->timer_id, duration);
+    rtos_alarm_start((RtosAlarm *)&self->timer_id, duration);
   }
 }
 
@@ -569,7 +569,7 @@ void cpucom_timeout_start(CpucomPollTimeout *self, int duration)
 void cpucom_timeout_stop(CpucomPollTimeout *self)
 {
   if (self->armed != '\0') {
-    rtos_alarm_stop((int *)&self->timer_id);
+    rtos_alarm_stop((RtosAlarm *)&self->timer_id);
     self->armed = 0;
   }
 }

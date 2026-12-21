@@ -19,6 +19,6 @@
 void write_value_to_offset_0x40(int param_1)
 
 {
-  rtos_alarm_start((int *)(param_1 + 0x40),180000);
+  rtos_alarm_start((RtosAlarm *)(param_1 + 0x40),180000);
   return;
 }

@@ -21,7 +21,7 @@ uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
 
 {
   initialize_object_state_1041ad18((cls_1059cbf0 *)param_1);
-  rtos_alarm_create(&param_1->field_0x90);
+  rtos_alarm_create((RtosAlarm *)(&param_1->field_0x90));
   wait_flg_obj(&param_1->field_0xc4,0);
   wait_flg_obj(&param_1->field_0xcc,0);
   param_1->field_0xd4 = param_1->field_0x4c + 0x68;

@@ -78,7 +78,7 @@ void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
   ui_screen_request_sync_set_active((UiScreenBase *)(uintptr_t)(cls_105b4254 *)puVar5);
   ui_screen_request_sync_pair_b((UiScreenBase *)(uintptr_t)puVar5,1);
   if ((param_2 & 1) != 0) {
-    rtos_alarm_start((int *)&param_1->field_0x40,0x96);
+    rtos_alarm_start((RtosAlarm *)&param_1->field_0x40,0x96);
   }
   return;
 }
