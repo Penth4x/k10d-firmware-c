@@ -28,7 +28,7 @@ uint32_t init_object_with_three_values(cls_105bb2e4 *param_1,uint32_t param_2)
   uint32_t uVar4;
   void *puVar5;
   
-  uVar1 = usb_subsystem_get_instance();
+  uVar1 = (uint32_t)(uintptr_t)usb_subsystem_get_instance();
   puVar2 = (uint32_t *)get_or_init_sram_block_10391bfa();
   initialize_class_instance(puVar2,param_2);
   piVar3 = (int *)read_first_word_10391cba(puVar2);
@@ -49,6 +49,6 @@ uint32_t init_object_with_three_values(cls_105bb2e4 *param_1,uint32_t param_2)
   else {
     puVar5 = (void *)((uintptr_t)(param_1->field_0x4 + 0x40));
   }
-  usb_subsystem_on_vbus((uint32_t)(uVar1),(uint32_t)(puVar5));
+  usb_subsystem_on_vbus((UsbSubsystem *)(uintptr_t)((uint32_t)(uVar1)),(uint32_t)(puVar5));
   return 1;
 }

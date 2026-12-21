@@ -25,7 +25,7 @@ UsbDeviceTask *usb_device_task_new(UsbDeviceTask *self)
     cls_1059e4e0_new(&self->vtable);
     cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
     scsi_handler_base_new((ScsiHandlerBase *)&self->vtable_18);
-    usb_device_cb_base_new((cls_105b82fc *)&self->vtable_1c);
+    usb_device_cb_base_new((UsbDeviceCbBase *)(uintptr_t)((cls_105b82fc *)&self->vtable_1c));
     self->vtable = 0x105b7f68/*ROM*/;
     self->vtable_14 = 0x105b8068/*ROM*/;
     self->vtable_18 = 0x105b8080/*ROM*/;
@@ -61,7 +61,7 @@ void usb_device_task_delete(UsbDeviceTask *self, uint param_2)
     self->vtable_14 = 0x105b8068/*ROM*/;
     self->vtable_18 = 0x105b8080/*ROM*/;
     self->vtable_1c = 0x105b8108/*ROM*/;
-    usb_device_cb_base_delete((cls_105b82fc *)&self->vtable_1c, 0);
+    usb_device_cb_base_delete((UsbDeviceCbBase *)(uintptr_t)((cls_105b82fc *)&self->vtable_1c), 0);
     scsi_handler_base_delete((ScsiHandlerBase *)&self->vtable_18, 0);
     cls_105a2c1c_delete((void *)self->task_base, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
@@ -823,7 +823,7 @@ void usb_device_task_set_speed(UsbDeviceTask *self,int param_2)
   
   if (param_2 != (int)self->cur_speed) {
     self->cur_speed = (uint32_t)param_2;
-    usb_mode_registry_switch((byte *)self->mode_ring,(ushort)(self->cur_mode),(short)(param_2));
+    usb_mode_registry_switch((UsbModeRegistry *)(uintptr_t)((byte *)self->mode_ring),(ushort)(self->cur_mode),(short)(param_2));
   }
   usb_ep0_pipe_send_status((UsbEp0Pipe *)(uintptr_t)((int *)((uint32_t)(uintptr_t)self->ep0_pipe)));
   iVar1 = *(int *)self->msc_pipe;
@@ -870,7 +870,7 @@ void usb_device_task_dispatch_cfg(UsbDeviceTask *self,uint param_2)
   while (param_2 != 0) {
     if ((param_2 & 0x20000000) != 0) {
       param_2 = param_2 & 0xdfffffff;
-      iVar1 = usb_mode_registry_switch((byte *)self->mode_ring,(ushort)(self->cur_mode),(short)(self->cur_speed));
+      iVar1 = usb_mode_registry_switch((UsbModeRegistry *)(uintptr_t)((byte *)self->mode_ring),(ushort)(self->cur_mode),(short)(self->cur_speed));
       if (iVar1 != 0) {
         iVar1 = *(int *)self->event_cb;
         (((vtbl_entry*)(iVar1))[4].fn)

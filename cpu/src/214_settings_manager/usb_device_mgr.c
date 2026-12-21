@@ -227,7 +227,7 @@ void usb_device_mgr_start(UsbDeviceMgr *self, uint32_t param_x1)
   (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->msc_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
   iVar1 = *(int *)(int)(uintptr_t)self->ptp_pipe;
   (((vtbl_entry*)(iVar1))[2].fn)((int)(uintptr_t)self->ptp_pipe + (int)((vtbl_entry*)(iVar1))[2].adj);
-  usb_mode_registry_stub_one((uint32_t)((int)(uintptr_t)self->mode_ring));
+  usb_mode_registry_stub_one((UsbModeRegistry *)(uintptr_t)((uint32_t)((int)(uintptr_t)self->mode_ring)));
   iVar1 = *(int *)(int)(uintptr_t)self->dev_task;
   (((vtbl_entry*)(iVar1))[3].fn)((int)(uintptr_t)self->dev_task + (int)((vtbl_entry*)(iVar1))[3].adj,0);
   return;
@@ -274,7 +274,7 @@ void usb_device_mgr_teardown(UsbDeviceMgr *self)
     (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
   }
   self->dev_task = (UsbDeviceTask *)(uintptr_t)(0);
-  usb_mode_registry_delete((int)(uintptr_t)self->mode_ring,3);
+  usb_mode_registry_delete((UsbModeRegistry *)(uintptr_t)((int)(uintptr_t)self->mode_ring),3);
   self->mode_ring = (void *)(uintptr_t)(0);
   heap_free_2((void *)(uintptr_t)((int)(uintptr_t)self->mode_tables));
   self->mode_tables = (void **)(uintptr_t)(0);
@@ -601,7 +601,7 @@ int usb_device_mgr_build_std_reqs(UsbDeviceMgr *self,byte *param_2)
   iVar2 = heap_alloc_2(uVar5 << 2);
   if (uVar5 != 0) {
     do {
-      iVar3 = (uintptr_t)(usb_pipe_pair_new((cls_105b8160 *)0x0));
+      iVar3 = (uintptr_t)(usb_pipe_pair_new((UsbPipePair *)(uintptr_t)((cls_105b8160 *)0x0)));
       iVar1 = uVar4 * 4;
       *(int *)(iVar2 + iVar1) = iVar3;
       *(uint32_t *)(iVar3 + 4) = *(uint32_t *)(*(int *)(param_2 + 0x20) + iVar1);
@@ -624,44 +624,44 @@ uint32_t * usb_device_mgr_build_class_reqs(UsbDeviceMgr *self, uint32_t param_x1
   
   self->mode_count = 4;
   puVar1 = (uint32_t *)heap_alloc_2(0x10);
-  uVar2 = (uintptr_t)(usb_mode_config_new((uint8_t *)0x0,3,1,1));
+  uVar2 = (uintptr_t)usb_mode_config_new((UsbModeConfig *)0x0,3,1,1);
   *puVar1 = uVar2;
-  usb_mode_config_alloc((byte *)uVar2);
-  usb_mode_config_set_ep0_ep(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
-  usb_mode_config_set_ep0_ep(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_0);
-  usb_mode_config_set_ep0_ep(uVar2,2,*(uint32_t *)(int)(uintptr_t)self->ep_set_0);
-  usb_mode_config_set_msc_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
-  usb_mode_config_set_ptp_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
-  uVar2 = (uintptr_t)(usb_mode_config_new((uint8_t *)0x0,3,1,1));
+  usb_mode_config_alloc((UsbModeConfig *)(uintptr_t)uVar2);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)self->std_reqs);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)self->ctrl_pipes_0);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,2,(void *)(uintptr_t)*(uint32_t *)self->ep_set_0);
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  usb_mode_config_set_ptp_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
+  uVar2 = (uintptr_t)usb_mode_config_new((UsbModeConfig *)0x0,3,1,1);
   puVar1[1] = uVar2;
-  usb_mode_config_alloc((byte *)uVar2);
-  usb_mode_config_set_ep0_ep(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
-  usb_mode_config_set_ep0_ep(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + 4));
-  usb_mode_config_set_ep0_ep(uVar2,2,*(uint32_t *)(int)(uintptr_t)self->ep_set_1);
-  usb_mode_config_set_msc_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
-  usb_mode_config_set_ptp_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
-  uVar2 = (uintptr_t)(usb_mode_config_new((uint8_t *)0x0,3,3,2));
+  usb_mode_config_alloc((UsbModeConfig *)(uintptr_t)uVar2);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)self->std_reqs);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + 4));
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,2,(void *)(uintptr_t)*(uint32_t *)self->ep_set_1);
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  usb_mode_config_set_ptp_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
+  uVar2 = (uintptr_t)usb_mode_config_new((UsbModeConfig *)0x0,3,3,2);
   puVar1[2] = uVar2;
-  usb_mode_config_alloc((byte *)uVar2);
-  usb_mode_config_set_ep0_ep(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
-  usb_mode_config_set_ep0_ep(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_0);
-  usb_mode_config_set_ep0_ep(uVar2,2,*(uint32_t *)((int)(uintptr_t)self->ep_set_0 + 4));
-  usb_mode_config_set_msc_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
-  usb_mode_config_set_msc_ep(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ep0_handlers);
-  usb_mode_config_set_msc_ep(uVar2,2,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_1);
-  usb_mode_config_set_ptp_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
-  usb_mode_config_set_ptp_ep(uVar2,1,*(uint32_t *)(int)(uintptr_t)self->ctrl_pipes_2);
-  uVar2 = (uintptr_t)(usb_mode_config_new((uint8_t *)0x0,3,3,2));
+  usb_mode_config_alloc((UsbModeConfig *)(uintptr_t)uVar2);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)self->std_reqs);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)self->ctrl_pipes_0);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,2,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ep_set_0 + 4));
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)self->ep0_handlers);
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,2,(void *)(uintptr_t)*(uint32_t *)self->ctrl_pipes_1);
+  usb_mode_config_set_ptp_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
+  usb_mode_config_set_ptp_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)self->ctrl_pipes_2);
+  uVar2 = (uintptr_t)usb_mode_config_new((UsbModeConfig *)0x0,3,3,2);
   puVar1[3] = uVar2;
-  usb_mode_config_alloc((byte *)uVar2);
-  usb_mode_config_set_ep0_ep(uVar2,0,*(uint32_t *)(int)(uintptr_t)self->std_reqs);
-  usb_mode_config_set_ep0_ep(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + 4));
-  usb_mode_config_set_ep0_ep(uVar2,2,*(uint32_t *)((int)(uintptr_t)self->ep_set_1 + 4));
-  usb_mode_config_set_msc_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
-  usb_mode_config_set_msc_ep(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ep0_handlers + 4));
-  usb_mode_config_set_msc_ep(uVar2,2,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_1 + 4));
-  usb_mode_config_set_ptp_ep(uVar2,0,*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
-  usb_mode_config_set_ptp_ep(uVar2,1,*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_2 + 4));
+  usb_mode_config_alloc((UsbModeConfig *)(uintptr_t)uVar2);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)self->std_reqs);
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_0 + 4));
+  usb_mode_config_set_ep0_ep((UsbModeConfig *)(uintptr_t)uVar2,2,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ep_set_1 + 4));
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 4));
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ep0_handlers + 4));
+  usb_mode_config_set_msc_ep((UsbModeConfig *)(uintptr_t)uVar2,2,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_1 + 4));
+  usb_mode_config_set_ptp_ep((UsbModeConfig *)(uintptr_t)uVar2,0,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->std_reqs + 8));
+  usb_mode_config_set_ptp_ep((UsbModeConfig *)(uintptr_t)uVar2,1,(void *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->ctrl_pipes_2 + 4));
   return puVar1;
 }
 
@@ -687,23 +687,23 @@ usb_device_mgr_register_all_reqs(UsbDeviceMgr *self,int param_2,uint32_t param_3
   int iVar2;
   uint uVar3;
   
-  uVar1 = (uintptr_t)(usb_mode_registry_new((uint8_t *)0x0,2,2));
+  uVar1 = (uintptr_t)usb_mode_registry_new((UsbModeRegistry *)0x0,2,2);
   self->mode_ring = (void *)(uintptr_t)uVar1;
   uVar3 = 0;
-  usb_mode_registry_alloc((byte *)uVar1);
+  usb_mode_registry_alloc((UsbModeRegistry *)(uintptr_t)uVar1);
   if ((char)self->mode_count != '\0') {
     do {
       iVar2 = uVar3 * 4;
-      usb_mode_config_set_ep0_pipe(*(uint32_t *)(param_2 + iVar2),param_3);
-      usb_mode_config_set_msc_pipe(*(uint32_t *)(param_2 + iVar2),param_4);
-      usb_mode_config_set_ptp_pipe(*(uint32_t *)(param_2 + iVar2),param_5);
+      usb_mode_config_set_ep0_pipe((UsbModeConfig *)(uintptr_t)*(uint32_t *)(param_2 + iVar2),(UsbEp0Pipe *)(uintptr_t)param_3);
+      usb_mode_config_set_msc_pipe((UsbModeConfig *)(uintptr_t)*(uint32_t *)(param_2 + iVar2),(UsbMscDataPipe *)(uintptr_t)param_4);
+      usb_mode_config_set_ptp_pipe((UsbModeConfig *)(uintptr_t)*(uint32_t *)(param_2 + iVar2),(UsbPtpDataPipe *)(uintptr_t)param_5);
       uVar3 = uVar3 + 1 & 0xff;
     } while (uVar3 < self->mode_count);
   }
-  usb_mode_registry_register((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)self->mode_tables),(ushort)(1),(short)(1));
-  usb_mode_registry_register((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)((int)(uintptr_t)self->mode_tables + 4)),(ushort)(1),(short)(2));
-  usb_mode_registry_register((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)((int)(uintptr_t)self->mode_tables + 8)),(ushort)(2),(short)(1));
-  usb_mode_registry_register((byte *)((uint32_t)(uintptr_t)self->mode_ring),(int)(*(uint32_t *)((int)(uintptr_t)self->mode_tables + 0xc)),(ushort)(2),(short)(2));
+  usb_mode_registry_register((UsbModeRegistry *)self->mode_ring,(UsbModeConfig *)(uintptr_t)*(uint32_t *)self->mode_tables,(ushort)1,(short)1);
+  usb_mode_registry_register((UsbModeRegistry *)self->mode_ring,(UsbModeConfig *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->mode_tables + 4),(ushort)1,(short)2);
+  usb_mode_registry_register((UsbModeRegistry *)self->mode_ring,(UsbModeConfig *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->mode_tables + 8),(ushort)2,(short)1);
+  usb_mode_registry_register((UsbModeRegistry *)self->mode_ring,(UsbModeConfig *)(uintptr_t)*(uint32_t *)((int)(uintptr_t)self->mode_tables + 0xc),(ushort)2,(short)2);
   return (uint32_t)(uintptr_t)self->mode_ring;
 }
 

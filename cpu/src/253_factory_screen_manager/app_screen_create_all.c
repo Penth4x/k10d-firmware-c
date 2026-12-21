@@ -37,7 +37,7 @@ uint32_t app_screen_create_all(int param_1,int param_2)
       *(uint8_t *)(param_1 + 0x3d) = 1;
       uVar1 = get_or_create_singleton_104ce316();
       invoke_three_virtual_methods((uint32_t)(param_1),(int *)(uVar1));
-      uVar1 = usb_subsystem_get_instance();
+      uVar1 = (uint32_t)(uintptr_t)usb_subsystem_get_instance();
       invoke_three_virtual_methods((uint32_t)(param_1),(int *)(uVar1));
     }
     app_screen_factory_by_mode(param_1,0,0);

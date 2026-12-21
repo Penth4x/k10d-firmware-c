@@ -32,7 +32,7 @@ void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
       *(uint8_t *)(param_1 + 0x3d) = 1;
       uVar2 = get_or_create_singleton_104ce316();
       invoke_three_virtual_methods((uint32_t)(param_1),(int *)(uVar2));
-      uVar2 = usb_subsystem_get_instance();
+      uVar2 = (uint32_t)(uintptr_t)usb_subsystem_get_instance();
       invoke_three_virtual_methods((uint32_t)(param_1),(int *)(uVar2));
     }
     if (param_2 == 2) {

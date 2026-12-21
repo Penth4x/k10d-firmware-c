@@ -86,7 +86,7 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     }
     *(void **)((char*)puVar2 + 0x80) = puVar1;
   }
-  iVar5 = usb_device_facade_get_instance();
+  iVar5 = (int)(uintptr_t)usb_device_facade_get_instance();
   if (iVar5 == 0) {
     frame_.uStack_c = 0;
   }

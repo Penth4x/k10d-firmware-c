@@ -13,17 +13,16 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b8160; returns param_1
  * @end */
-cls_105b81b0 * usb_pipe_pair_new(cls_105b8160 *param_1)
-
+UsbPipePair *usb_pipe_pair_new(UsbPipePair *self)
 {
-  if ((param_1 != (cls_105b8160 *)0x0) ||
-     (param_1 = (cls_105b8160 *)heap_alloc((void *)0xc), (cls_105b81b0 *)param_1 != (cls_105b81b0 *)0x0)) {
-    usb_pipe_pair_base_new((cls_105b81b0 *)param_1);
-    ((cls_105b81b0 *)param_1)->field_0x0 = 0x105b8160/*ROM*/;
-    ((cls_105b81b0 *)param_1)->field1_0x4 = 0;
-    ((cls_105b81b0 *)param_1)->field2_0x8 = 0;
+  if ((self != (UsbPipePair *)0x0) ||
+     (self = (UsbPipePair *)heap_alloc((void *)0xc), self != (UsbPipePair *)0x0)) {
+    usb_pipe_pair_base_new((UsbPipePairBase *)self);
+    self->vtable = 0x105b8160/*ROM*/;
+    self->rx_ep = (void *)0x0;
+    self->tx_ep = (void *)0x0;
   }
-  return (cls_105b81b0 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b8160_delete @ 0x104b3c3e
@@ -35,16 +34,15 @@ cls_105b81b0 * usb_pipe_pair_new(cls_105b8160 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b8160 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_pipe_pair_delete(cls_105b8160 *param_1,uint param_2)
-
+void usb_pipe_pair_delete(UsbPipePair *self, uint param_2)
 {
-  if (param_1 != (cls_105b8160 *)0x0) {
-    param_1->field_0x0 = 0x105b8160/*ROM*/;
-    param_1->field_0x8 = 0;
-    param_1->field_0x4 = 0;
-    usb_pipe_pair_base_delete(param_1,0);
+  if (self != (UsbPipePair *)0x0) {
+    self->vtable = 0x105b8160/*ROM*/;
+    self->tx_ep = (void *)0x0;
+    self->rx_ep = (void *)0x0;
+    usb_pipe_pair_base_delete((UsbPipePairBase *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -70,31 +68,30 @@ uint32_t usb_pipe_pair_stub_one(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_pipe_pair_noop_1(uint32_t param_1)
+uint32_t usb_pipe_pair_noop_1(UsbPipePair *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d check_two_virtual_slots @ 0x104b3c84
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_pipe_pair_reset(cls_105b8160 *param_1)
-
+uint32_t usb_pipe_pair_reset(UsbPipePair *self)
 {
   int *piVar1;
   int iVar2;
   uint32_t uVar3;
-  
-  piVar1 = (int *)param_1->field_0x8;
+
+  piVar1 = (int *)self->tx_ep;
   uVar3 = 1;
   if ((piVar1 != (int *)0x0) &&
      (iVar2 = (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1),
      iVar2 == 0)) {
     uVar3 = 0;
   }
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->rx_ep;
   if ((piVar1 != (int *)0x0) &&
      (iVar2 = (((vtbl_entry*)(*piVar1))[5].fn)((int)((vtbl_entry*)(*piVar1))[5].adj + (int)piVar1),
      iVar2 == 0)) {
@@ -107,13 +104,12 @@ uint32_t usb_pipe_pair_reset(cls_105b8160 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_pipe_pair_rx_start(cls_105b8160 *param_1)
-
+void usb_pipe_pair_rx_start(UsbPipePair *self)
 {
   int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[6].fn)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[6].adj);
+
+  iVar1 = *(int *)self->rx_ep;
+  (((vtbl_entry*)(iVar1))[6].fn)((int)self->rx_ep + (int)((vtbl_entry*)(iVar1))[6].adj);
   return;
 }
 
@@ -121,13 +117,12 @@ void usb_pipe_pair_rx_start(cls_105b8160 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_pipe_pair_rx_poll(cls_105b8160 *param_1)
-
+void usb_pipe_pair_rx_poll(UsbPipePair *self)
 {
   int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[7].fn)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[7].adj);
+
+  iVar1 = *(int *)self->rx_ep;
+  (((vtbl_entry*)(iVar1))[7].fn)((int)self->rx_ep + (int)((vtbl_entry*)(iVar1))[7].adj);
   return;
 }
 
@@ -135,13 +130,12 @@ void usb_pipe_pair_rx_poll(cls_105b8160 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_pipe_pair_tx_start(cls_105b8160 *param_1)
-
+void usb_pipe_pair_tx_start(UsbPipePair *self)
 {
   int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x8;
-  (((vtbl_entry*)(iVar1))[6].fn)((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar1))[6].adj);
+
+  iVar1 = *(int *)self->tx_ep;
+  (((vtbl_entry*)(iVar1))[6].fn)((int)self->tx_ep + (int)((vtbl_entry*)(iVar1))[6].adj);
   return;
 }
 
@@ -149,13 +143,12 @@ void usb_pipe_pair_tx_start(cls_105b8160 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_pipe_pair_tx_poll(cls_105b8160 *param_1)
-
+void usb_pipe_pair_tx_poll(UsbPipePair *self)
 {
   int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x8;
-  (((vtbl_entry*)(iVar1))[7].fn)((int)param_1->field_0x8 + (int)((vtbl_entry*)(iVar1))[7].adj);
+
+  iVar1 = *(int *)self->tx_ep;
+  (((vtbl_entry*)(iVar1))[7].fn)((int)self->tx_ep + (int)((vtbl_entry*)(iVar1))[7].adj);
   return;
 }
 
@@ -166,8 +159,8 @@ void usb_pipe_pair_tx_poll(cls_105b8160 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_pipe_pair_noop_2(uint32_t param_1)
+uint32_t usb_pipe_pair_noop_2(UsbPipePair *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }

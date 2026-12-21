@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b81b0; returns param_1
  * @end */
-void usb_pipe_pair_base_new(cls_105b81b0 *param_1)
-
+void usb_pipe_pair_base_new(UsbPipePairBase *self)
 {
-  if ((param_1 != (cls_105b81b0 *)0x0) ||
-     (param_1 = (cls_105b81b0 *)heap_alloc((void *)4), param_1 != (cls_105b81b0 *)0x0)) {
-    param_1->field_0x0 = 0x105b81b0/*ROM*/;
+  if ((self != (UsbPipePairBase *)0x0) ||
+     (self = (UsbPipePairBase *)heap_alloc((void *)4), self != (UsbPipePairBase *)0x0)) {
+    self->vtable = 0x105b81b0/*ROM*/;
   }
   return;
 }
@@ -34,11 +33,10 @@ void usb_pipe_pair_base_new(cls_105b81b0 *param_1)
  *   by deleting destructors of several other classes, consistent with a base-class cleanup
  *   pattern.
  * @end */
-void usb_pipe_pair_base_delete(void *param_1, uint param_2)
-
+void usb_pipe_pair_base_delete(UsbPipePairBase *self, uint param_2)
 {
-  if ((param_1 != (void *)0x0) && (*(uint32_t *)param_1 = 0x105b81b0/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free(param_1);
+  if ((self != (UsbPipePairBase *)0x0) && (self->vtable = 0x105b81b0/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

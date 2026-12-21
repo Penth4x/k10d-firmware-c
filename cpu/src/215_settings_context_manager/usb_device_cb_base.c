@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b82fc; returns param_1
  * @end */
-void usb_device_cb_base_new(cls_105b82fc *param_1)
-
+void usb_device_cb_base_new(UsbDeviceCbBase *self)
 {
-  if ((param_1 != (cls_105b82fc *)0x0) ||
-     (param_1 = (cls_105b82fc *)heap_alloc((void *)4), param_1 != (cls_105b82fc *)0x0)) {
-    param_1->field_0x0 = 0x105b82fc/*ROM*/;
+  if ((self != (UsbDeviceCbBase *)0x0) ||
+     (self = (UsbDeviceCbBase *)heap_alloc((void *)4), self != (UsbDeviceCbBase *)0x0)) {
+    self->vtable = 0x105b82fc/*ROM*/;
   }
   return;
 }
@@ -34,11 +33,10 @@ void usb_device_cb_base_new(cls_105b82fc *param_1)
  *   destructor idiom (store vtable, free if heap-allocated). It is virtual slot 10 of
  *   cls_105b82fc and is invoked by the deleting destructor of cls_105b7f68.
  * @end */
-void usb_device_cb_base_delete(cls_105b82fc *param_1,uint param_2)
-
+void usb_device_cb_base_delete(UsbDeviceCbBase *self, uint param_2)
 {
-  if ((param_1 != (cls_105b82fc *)0x0) && (param_1->field_0x0 = 0x105b82fc/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbDeviceCbBase *)0x0) && (self->vtable = 0x105b82fc/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -63,10 +61,10 @@ uint32_t usb_device_cb_base_default_zero(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_device_cb_base_noop_1(uint32_t param_1)
+uint32_t usb_device_cb_base_noop_1(UsbDeviceCbBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d empty_stub_104b47dc @ 0x104b47dc
@@ -76,10 +74,10 @@ uint32_t usb_device_cb_base_noop_1(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_device_cb_base_noop_2(uint32_t param_1)
+uint32_t usb_device_cb_base_noop_2(UsbDeviceCbBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d empty_stub_104b47de @ 0x104b47de
@@ -89,10 +87,10 @@ uint32_t usb_device_cb_base_noop_2(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_device_cb_base_noop_3(uint32_t param_1)
+uint32_t usb_device_cb_base_noop_3(UsbDeviceCbBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d empty_stub_104b47e0 @ 0x104b47e0
@@ -102,10 +100,10 @@ uint32_t usb_device_cb_base_noop_3(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_device_cb_base_noop_4(uint32_t param_1)
+uint32_t usb_device_cb_base_noop_4(UsbDeviceCbBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d empty_stub_104b47e2 @ 0x104b47e2
@@ -115,8 +113,8 @@ uint32_t usb_device_cb_base_noop_4(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_device_cb_base_noop_5(uint32_t param_1)
+uint32_t usb_device_cb_base_noop_5(UsbDeviceCbBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }

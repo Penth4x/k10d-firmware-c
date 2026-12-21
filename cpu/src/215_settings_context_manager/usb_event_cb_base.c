@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b827c; returns param_1
  * @end */
-void usb_event_cb_base_new(cls_105b827c *param_1)
-
+void usb_event_cb_base_new(UsbEventCbBase *self)
 {
-  if ((param_1 != (cls_105b827c *)0x0) ||
-     (param_1 = (cls_105b827c *)heap_alloc((void *)4), param_1 != (cls_105b827c *)0x0)) {
-    param_1->field_0x0 = 0x105b827c/*ROM*/;
+  if ((self != (UsbEventCbBase *)0x0) ||
+     (self = (UsbEventCbBase *)heap_alloc((void *)4), self != (UsbEventCbBase *)0x0)) {
+    self->vtable = 0x105b827c/*ROM*/;
   }
   return;
 }
@@ -34,11 +33,10 @@ void usb_event_cb_base_new(cls_105b827c *param_1)
  *   where the vtable is restored before deallocation. It is virtual slot 15 of cls_105b827c
  *   and is invoked by the verified deleting destructor of cls_105b7994.
  * @end */
-void usb_event_cb_base_delete(cls_105b827c *param_1,uint param_2)
-
+void usb_event_cb_base_delete(UsbEventCbBase *self, uint param_2)
 {
-  if ((param_1 != (cls_105b827c *)0x0) && (param_1->field_0x0 = 0x105b827c/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbEventCbBase *)0x0) && (self->vtable = 0x105b827c/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

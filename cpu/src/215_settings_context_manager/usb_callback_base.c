@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b8234; returns param_1
  * @end */
-void usb_callback_base_new(cls_105b8234 *param_1)
-
+void usb_callback_base_new(UsbCallbackBase *self)
 {
-  if ((param_1 != (cls_105b8234 *)0x0) ||
-     (param_1 = (cls_105b8234 *)heap_alloc((void *)4), param_1 != (cls_105b8234 *)0x0)) {
-    param_1->field_0x0 = 0x105b8234/*ROM*/;
+  if ((self != (UsbCallbackBase *)0x0) ||
+     (self = (UsbCallbackBase *)heap_alloc((void *)4), self != (UsbCallbackBase *)0x0)) {
+    self->vtable = 0x105b8234/*ROM*/;
   }
   return;
 }
@@ -34,11 +33,10 @@ void usb_callback_base_new(cls_105b8234 *param_1)
  *   slot 8 of cls_105b8234, which has an object size of 0x4 bytes (just the vtable
  *   pointer).
  * @end */
-void usb_callback_base_delete(cls_105b8234 *param_1,uint param_2)
-
+void usb_callback_base_delete(UsbCallbackBase *self, uint param_2)
 {
-  if ((param_1 != (cls_105b8234 *)0x0) && (param_1->field_0x0 = 0x105b8234/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbCallbackBase *)0x0) && (self->vtable = 0x105b8234/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

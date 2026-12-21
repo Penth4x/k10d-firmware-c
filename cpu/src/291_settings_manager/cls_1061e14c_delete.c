@@ -21,7 +21,7 @@ void cls_1061e14c_delete(cls_1061e14c *param_1,uint param_2)
     usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),(uint)(3));
     param_1->field_0x4 = 0;
     param_1->field_0x1c = 0;
-    usb_pipe_pair_base_delete(param_1,0);
+    usb_pipe_pair_base_delete((UsbPipePairBase *)(uintptr_t)(param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

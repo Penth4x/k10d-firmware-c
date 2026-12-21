@@ -15,15 +15,14 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b8204; returns param_1
  * @end */
-cls_1059e380 * usb_subsystem_new(cls_105b8204 *param_1)
-
+UsbSubsystem *usb_subsystem_new(UsbSubsystem *self)
 {
-  if ((param_1 != (cls_105b8204 *)0x0) ||
-     (param_1 = (cls_105b8204 *)heap_alloc((void *)4), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uint32_t)&DAT_105b8204/*ROM*/;
+  if ((self != (UsbSubsystem *)0x0) ||
+     (self = (UsbSubsystem *)heap_alloc((void *)4), self != (UsbSubsystem *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105b8204/*ROM*/;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b8204_delete @ 0x104b43a0
@@ -35,14 +34,13 @@ cls_1059e380 * usb_subsystem_new(cls_105b8204 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b8204 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_subsystem_delete(cls_105b8204 *param_1,uint param_2)
-
+void usb_subsystem_delete(UsbSubsystem *self, uint param_2)
 {
-  if (param_1 != (cls_105b8204 *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105b8204/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
+  if (self != (UsbSubsystem *)0x0) {
+    self->vtable = (uint32_t)&DAT_105b8204/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -61,15 +59,14 @@ void usb_subsystem_delete(cls_105b8204 *param_1,uint param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t usb_subsystem_get_instance(void)
-
+UsbSubsystem *usb_subsystem_get_instance(void)
 {
   if (_DAT_80049290/*SDRAM*/ == 0) {
     _DAT_80049290/*SDRAM*/ = 1;
-    usb_subsystem_new((cls_105b8204 *)0x8004928c/*SDRAM*/);
+    usb_subsystem_new((UsbSubsystem *)0x8004928c/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010700/*SDRAM*/);
   }
-  return 0x8004928c/*SDRAM*/;
+  return (UsbSubsystem *)0x8004928c/*SDRAM*/;
 }
 
 /* @k10d build_and_register_event_record @ 0x104b4408
@@ -87,43 +84,42 @@ uint32_t usb_subsystem_get_instance(void)
  *   callback (destroy_object_and_free_heap_1051c1ba), and calls three additional functions
  *   with the original parameter before cleaning up the local object.
  * @end */
-uint32_t usb_subsystem_init(cls_105b8204 *param_1)
-
+uint32_t usb_subsystem_init(UsbSubsystem *self)
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
+  UsbDeviceFacade *dev;
+  UsbTaskMgr *task;
   int iVar3;
   byte *pbVar4;
   uint16_t uVar5;
   uint8_t uStack_9;
-  
-  uVar1 = usb_device_facade_get_instance();
-  uVar2 = (uint32_t)(uintptr_t)usb_task_mgr_get_instance();
+
+  dev = usb_device_facade_get_instance();
+  task = usb_task_mgr_get_instance();
   iVar3 = (uintptr_t)(alloc_and_zero_struct_1051c15c(0));
   heap_alloc_one_byte_1045926e((int)&uStack_9);
   pbVar4 = (byte *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
-  store_computed_value_in_array(iVar3,0,pbVar4);
+  store_computed_value_in_array(iVar3, 0, pbVar4);
   pbVar4 = (byte *)return_pentax_string_ptr((uint32_t)(&uStack_9));
-  store_computed_value_in_array(iVar3,1,pbVar4);
+  store_computed_value_in_array(iVar3, 1, pbVar4);
   pbVar4 = (byte *)rom_info_get_model_name(&uStack_9);
-  store_computed_value_in_array(iVar3,2,pbVar4);
+  store_computed_value_in_array(iVar3, 2, pbVar4);
   pbVar4 = (byte *)rom_info_get_device_type(&uStack_9);
-  store_computed_value_in_array(iVar3,3,pbVar4);
+  store_computed_value_in_array(iVar3, 3, pbVar4);
   uVar5 = return_global_word_104592ce();
-  encode_two_byte_value((uint16_t *)(iVar3),(uint)(uVar5));
+  encode_two_byte_value((uint16_t *)(iVar3), (uint)(uVar5));
   uVar5 = rom_info_get_model_id(&uStack_9);
   *(uint16_t *)(iVar3 + 8) = uVar5;
   uVar5 = rom_info_get_hw_rev_a(&uStack_9);
   *(uint16_t *)(iVar3 + 10) = uVar5;
   uVar5 = rom_info_get_hw_rev_b(&uStack_9);
   *(uint16_t *)(iVar3 + 0xc) = uVar5;
-  usb_device_facade_init(uVar1,iVar3);
-  usb_task_mgr_init((UsbTaskMgr *)(uintptr_t)((int *)(uVar2)),(uint32_t)(iVar3));
-  destroy_object_and_free_heap_1051c1ba((uint16_t *)(iVar3),(uint)(3));
-  usb_subsystem_bind_dev_to_task((uint32_t)(param_1),(uint32_t)(uVar1),(uint32_t)(uVar2));
-  usb_subsystem_bind_task_to_dev((uint32_t)(param_1),(uint32_t)(uVar2),(uint32_t)(uVar1));
-  usb_subsystem_attach_luns((uint32_t)(param_1),(uint32_t)(uVar2),(uint32_t)(uVar1));
-  heap_free_if_flagged(&uStack_9,2);
+  usb_device_facade_init(dev, (uint32_t)iVar3);
+  usb_task_mgr_init(task, (uint32_t)iVar3);
+  destroy_object_and_free_heap_1051c1ba((uint16_t *)(iVar3), (uint)(3));
+  usb_subsystem_bind_dev_to_task(self, dev, task);
+  usb_subsystem_bind_task_to_dev(self, task, dev);
+  usb_subsystem_attach_luns(self, task, dev);
+  heap_free_if_flagged(&uStack_9, 2);
   return 1;
 }
 
@@ -139,15 +135,16 @@ uint32_t usb_subsystem_init(cls_105b8204 *param_1)
  *   1 unconditionally. The specific subsystem is not identifiable from the available
  *   information.
  * @end */
-uint32_t usb_subsystem_start(uint32_t param_1,uint32_t param_2)
-
+uint32_t usb_subsystem_start(UsbSubsystem *self, uint32_t param_2)
 {
-  uint32_t uVar1;
-  
-  uVar1 = usb_device_facade_get_instance();
-  usb_device_facade_start(uVar1,param_2);
-  uVar1 = (uint32_t)(uintptr_t)usb_task_mgr_get_instance();
-  usb_task_mgr_start((UsbTaskMgr *)(uintptr_t)((void *)uVar1),param_2);
+  UsbDeviceFacade *dev;
+  UsbTaskMgr *task;
+
+  (void)self;
+  dev = usb_device_facade_get_instance();
+  usb_device_facade_start(dev, param_2);
+  task = usb_task_mgr_get_instance();
+  usb_task_mgr_start(task, param_2);
   return 1;
 }
 
@@ -164,15 +161,14 @@ uint32_t usb_subsystem_start(uint32_t param_1,uint32_t param_2)
  *   call_two_unnamed_helpers_104b3dc4. No local state is modified or returned.
  * @end */
 void usb_subsystem_teardown(void)
-
 {
-  uint32_t uVar1;
-  uint32_t uVar2;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_task_mgr_get_instance();
-  uVar2 = usb_device_facade_get_instance();
-  usb_task_mgr_teardown((UsbTaskMgr *)(uintptr_t)((void *)uVar1));
-  usb_device_facade_teardown(uVar2);
+  UsbTaskMgr *task;
+  UsbDeviceFacade *dev;
+
+  task = usb_task_mgr_get_instance();
+  dev = usb_device_facade_get_instance();
+  usb_task_mgr_teardown(task);
+  usb_device_facade_teardown(dev);
   return;
 }
 
@@ -269,15 +265,16 @@ uint32_t usb_subsystem_get_vendor_iface(void)
  *   0x104b041e on it with param_2. This pattern suggests a broadcast or update operation to
  *   two related components.
  * @end */
-void usb_subsystem_on_vbus(uint32_t param_1,uint32_t param_2)
-
+void usb_subsystem_on_vbus(UsbSubsystem *self, uint32_t param_2)
 {
-  uint32_t uVar1;
-  
-  uVar1 = usb_device_facade_get_instance();
-  usb_device_facade_on_vbus(uVar1,param_2);
-  uVar1 = (uint32_t)(uintptr_t)usb_task_mgr_get_instance();
-  usb_task_mgr_set_transport((UsbTaskMgr *)(uintptr_t)((int *)(uVar1)), (void *)(uintptr_t)(param_2));
+  UsbDeviceFacade *dev;
+  UsbTaskMgr *task;
+
+  (void)self;
+  dev = usb_device_facade_get_instance();
+  usb_device_facade_on_vbus(dev, param_2);
+  task = usb_task_mgr_get_instance();
+  usb_task_mgr_set_transport(task, (void *)(uintptr_t)param_2);
   return;
 }
 
@@ -294,13 +291,14 @@ void usb_subsystem_on_vbus(uint32_t param_1,uint32_t param_2)
  *   functions and the target function are not determinable from the provided pseudocode and
  *   brief.
  * @end */
-void usb_subsystem_bind_dev_to_task(uint32_t param_1,uint32_t param_2,uint32_t param_3)
-
+void usb_subsystem_bind_dev_to_task(UsbSubsystem *self, UsbDeviceFacade *dev, UsbTaskMgr *task)
 {
   uint32_t uVar1;
-  
+
+  (void)self;
+  (void)dev;
   uVar1 = usb_device_facade_get_hdc_iface();
-  usb_task_mgr_set_callback((UsbTaskMgr *)(uintptr_t)((int *)(param_3)), (void *)(uintptr_t)(uVar1));
+  usb_task_mgr_set_callback(task, (void *)(uintptr_t)uVar1);
   return;
 }
 
@@ -317,13 +315,13 @@ void usb_subsystem_bind_dev_to_task(uint32_t param_1,uint32_t param_2,uint32_t p
  *   operations. No specific camera subsystem behavior is evident from the limited
  *   pseudocode.
  * @end */
-void usb_subsystem_bind_task_to_dev(uint32_t param_1,uint32_t param_2,uint32_t param_3)
-
+void usb_subsystem_bind_task_to_dev(UsbSubsystem *self, UsbTaskMgr *task, UsbDeviceFacade *dev)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_task_mgr_get_ep_iface((UsbTaskMgr *)(uintptr_t)((int *)(param_2)));
-  usb_device_facade_set_ep_cb(param_3,uVar1);
+  void *pVar1;
+
+  (void)self;
+  pVar1 = usb_task_mgr_get_ep_iface(task);
+  usb_device_facade_set_ep_cb(dev, pVar1);
   return;
 }
 
@@ -331,23 +329,23 @@ void usb_subsystem_bind_task_to_dev(uint32_t param_1,uint32_t param_2,uint32_t p
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_subsystem_attach_luns(uint32_t param_1,uint32_t param_2,uint32_t param_3)
-
+void usb_subsystem_attach_luns(UsbSubsystem *self, UsbTaskMgr *task, UsbDeviceFacade *dev)
 {
   void *pvVar1;
   uint32_t *puVar2;
   uint32_t *puVar3;
   uint32_t uVar4;
-  
+
+  (void)self;
   pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
   puVar2 = (uint32_t *)heap_alloc_2(4);
   puVar3 = (uint32_t *)heap_alloc_2(4);
-  uVar4 = read_table_entry_field(pvVar1,(uint)bRam105b8200);
+  uVar4 = read_table_entry_field(pvVar1, (uint)bRam105b8200);
   *puVar2 = uVar4;
-  uVar4 = read_table_entry_field(pvVar1,(uint)bRam105b8201);
+  uVar4 = read_table_entry_field(pvVar1, (uint)bRam105b8201);
   *puVar3 = uVar4;
-  usb_task_mgr_init_luns((UsbTaskMgr *)(uintptr_t)(param_2), (void **)(puVar2), (void **)(puVar3), 1);
-  usb_device_facade_set_max_lun(param_3,1);
+  usb_task_mgr_init_luns(task, (void **)puVar2, (void **)puVar3, 1);
+  usb_device_facade_set_max_lun(dev, 1);
   heap_free_2((void *)puVar3);
   heap_free_2((void *)puVar2);
   return;

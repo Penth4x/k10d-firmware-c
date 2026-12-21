@@ -8,15 +8,14 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_device_facade_get_instance(void)
-
+UsbDeviceFacade *usb_device_facade_get_instance(void)
 {
   if (iRam80049288 == 0) {
     iRam80049288 = 1;
-    usb_device_facade_new(0x80049284/*SDRAM*/);
+    usb_device_facade_new((UsbDeviceFacade *)0x80049284/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800106ec/*SDRAM*/);
   }
-  return 0x80049284/*SDRAM*/;
+  return (UsbDeviceFacade *)0x80049284/*SDRAM*/;
 }
 
 /* @k10d call_helper_with_param_two_104b3d84 @ 0x104b3d84
@@ -31,13 +30,13 @@ uint32_t usb_device_facade_get_instance(void)
  *   entirely and always returns 1. The specific roles of the callees are unknown, so the
  *   operation is described mechanically.
  * @end */
-uint32_t usb_device_facade_init(uint32_t param_1,uint32_t param_2)
-
+uint32_t usb_device_facade_init(UsbDeviceFacade *self, uint32_t param_2)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
-  usb_device_mgr_init((UsbDeviceMgr *)(uintptr_t)((void *)uVar1),param_2);
+  UsbDeviceMgr *mgr;
+
+  (void)self;
+  mgr = usb_device_mgr_get_instance();
+  usb_device_mgr_init(mgr, param_2);
   return 1;
 }
 
@@ -53,13 +52,13 @@ uint32_t usb_device_facade_init(uint32_t param_1,uint32_t param_2)
  *   value and the second input parameter. It unconditionally returns the constant 1. No
  *   camera-specific behavior is evident from the pseudocode or the unnamed callees.
  * @end */
-uint32_t usb_device_facade_start(uint32_t param_1,uint32_t param_2)
-
+uint32_t usb_device_facade_start(UsbDeviceFacade *self, uint32_t param_2)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
-  usb_device_mgr_start((UsbDeviceMgr *)(uintptr_t)((void *)uVar1),param_2);
+  UsbDeviceMgr *mgr;
+
+  (void)self;
+  mgr = usb_device_mgr_get_instance();
+  usb_device_mgr_start(mgr, param_2);
   return 1;
 }
 
@@ -73,10 +72,10 @@ uint32_t usb_device_facade_start(uint32_t param_1,uint32_t param_2)
  *   release_object_member_refs. It is invoked as virtual method slot 4 of class
  *   cls_105b8204. No side effects or data manipulation are visible in this function itself.
  * @end */
-void usb_device_facade_teardown(uint32_t param_x0)
-
+void usb_device_facade_teardown(UsbDeviceFacade *self)
 {
-  usb_device_mgr_teardown((UsbDeviceMgr *)(uintptr_t)((int *)usb_device_mgr_get_instance()));
+  (void)self;
+  usb_device_mgr_teardown(usb_device_mgr_get_instance());
   return;
 }
 
@@ -85,9 +84,8 @@ void usb_device_facade_teardown(uint32_t param_x0)
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
 void usb_device_facade_diag_stack(void)
-
 {
-  usb_device_mgr_diag_stack((UsbDeviceMgr *)(uintptr_t)(usb_device_mgr_get_instance()));
+  usb_device_mgr_diag_stack(usb_device_mgr_get_instance());
   return;
 }
 
@@ -104,11 +102,10 @@ void usb_device_facade_diag_stack(void)
  *   pseudocode.
  * @end */
 uint32_t usb_device_facade_get_hdc_iface(void)
-
 {
   uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_hdc_iface((UsbDeviceMgr *)(uintptr_t)((int)(usb_device_mgr_get_instance())));
+
+  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_hdc_iface(usb_device_mgr_get_instance());
   return uVar1;
 }
 
@@ -116,13 +113,13 @@ uint32_t usb_device_facade_get_hdc_iface(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_facade_set_ep_cb(uint32_t param_1,uint32_t param_2)
-
+void usb_device_facade_set_ep_cb(UsbDeviceFacade *self, void *cb)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
-  usb_device_mgr_set_ep_cb((UsbDeviceMgr *)(uintptr_t)(uVar1),(void *)(uintptr_t)param_2);
+  UsbDeviceMgr *mgr;
+
+  (void)self;
+  mgr = usb_device_mgr_get_instance();
+  usb_device_mgr_set_ep_cb(mgr, cb);
   return;
 }
 
@@ -140,13 +137,13 @@ void usb_device_facade_set_ep_cb(uint32_t param_1,uint32_t param_2)
  *   pseudocode. The specific subsystem role cannot be determined because both callees are
  *   unnamed.
  * @end */
-void usb_device_facade_on_vbus(uint32_t param_1,uint32_t param_2)
-
+void usb_device_facade_on_vbus(UsbDeviceFacade *self, uint32_t param_2)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
-  usb_device_mgr_on_vbus((UsbDeviceMgr *)(uintptr_t)(uVar1),param_2);
+  UsbDeviceMgr *mgr;
+
+  (void)self;
+  mgr = usb_device_mgr_get_instance();
+  usb_device_mgr_on_vbus(mgr, param_2);
   return;
 }
 
@@ -162,13 +159,13 @@ void usb_device_facade_on_vbus(uint32_t param_1,uint32_t param_2)
  *   parameter. No camera-specific behavior or subsystem is evident from the limited
  *   pseudocode and unknown callees.
  * @end */
-void usb_device_facade_set_max_lun(uint32_t param_1,uint32_t param_2)
-
+void usb_device_facade_set_max_lun(UsbDeviceFacade *self, uint32_t param_2)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)usb_device_mgr_get_instance();
-  usb_device_mgr_set_max_lun((UsbDeviceMgr *)(uintptr_t)((int)(uVar1)), (char)(param_2));
+  UsbDeviceMgr *mgr;
+
+  (void)self;
+  mgr = usb_device_mgr_get_instance();
+  usb_device_mgr_set_max_lun(mgr, (char)(param_2));
   return;
 }
 
@@ -176,10 +173,9 @@ void usb_device_facade_set_max_lun(uint32_t param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_facade_new(int param_1)
-
+void usb_device_facade_new(UsbDeviceFacade *self)
 {
-  if (param_1 == 0) {
+  if (self == (UsbDeviceFacade *)0x0) {
     heap_alloc((void *)1);
   }
   return;
@@ -189,11 +185,10 @@ void usb_device_facade_new(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 215_settings_context_manager (unit names are model-proposed)
  * @end */
-void usb_device_facade_delete(int param_1,uint param_2)
-
+void usb_device_facade_delete(UsbDeviceFacade *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbDeviceFacade *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

@@ -21,7 +21,7 @@ cls_1061e14c_new(cls_1061e14c *param_1,uint32_t param_2,uint32_t param_3,int par
   
   if ((param_1 != (cls_1061e14c *)0x0) ||
      (param_1 = (cls_1061e14c *)heap_alloc((void *)0x20), (cls_105b81b0 *)param_1 != (cls_105b81b0 *)0x0)) {
-    usb_pipe_pair_base_new((cls_105b81b0 *)param_1);
+    usb_pipe_pair_base_new((UsbPipePairBase *)(uintptr_t)((cls_105b81b0 *)param_1));
     ((cls_105b81b0 *)param_1)->field_0x0 = 0x1061e14c;
     ((cls_105b81b0 *)param_1)->field1_0x4 = 0;
     ((cls_105b81b0 *)param_1)->field2_0x8 = param_2;
