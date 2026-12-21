@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "asic_irq_handlers.h"
 
 uint32_t hw_irq_source_demux(cls_105d4190 *param_1,uint32_t param_2)
 
@@ -48,21 +49,21 @@ uint32_t hw_irq_source_demux(cls_105d4190 *param_1,uint32_t param_2)
     uVar1 = rescon1_irq_post(param_1);
     break;
   case 0x19:
-    uVar1 = watch_counter_isr(param_1);
+    uVar1 = asic_irq_handle_watch_counter(param_1);
     break;
   case 0x1a:
-    uVar1 = check_and_acknowledge_irq_source_104fae56(param_1);
+    uVar1 = asic_irq_handle_400d(param_1);
     break;
   case 0x1b:
-    uVar1 = clock_rtc_handler(param_1);
+    uVar1 = asic_irq_handle_rtc(param_1);
     break;
   case 0x1c:
-    uVar1 = poll_and_ack_irq_source(param_1);
+    uVar1 = asic_irq_handle_400e(param_1);
     break;
   case 0x1f:
-    read_and_ack_irq_status_104fafea(param_1);
-    read_and_ack_irq_status_104faf98(param_1);
-    uVar1 = check_and_acknowledge_irq_source_104faf48(param_1);
+    asic_irq_handle_4004(param_1);
+    asic_irq_handle_4005(param_1);
+    uVar1 = asic_irq_handle_4007(param_1);
   }
   return uVar1;
 }
