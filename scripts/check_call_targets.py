@@ -58,6 +58,18 @@ def _is_fr30_prologue(hi: int, lo: int) -> bool:
     return (hi in (0x0F, 0x8E, 0x8F)) or (hi == 0x17 and lo == 0x81)
 
 
+def _extents_bounded(addrs: dict, boundary_vas: list) -> dict:
+    """Compute each function's initial byte extent up to the next known stock
+    symbol address in boundary_vas (C functions, cpu/gen/*.asm ISR stubs,
+    lib911, and stock_functions.tsv entries -- not C-only)."""
+    out = {}
+    for n, v in addrs.items():
+        idx = bisect.bisect_right(boundary_vas, v)
+        nxt = boundary_vas[idx] if idx < len(boundary_vas) else v + 0x800
+        out[n] = min(nxt - v, 0x2000)
+    return out
+
+
 def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
                          base: int = 0x10000000) -> int:
     """Extend a stock function's scan extent past Ghidra-mis-split interior epilogues.
@@ -379,7 +391,30 @@ def run_self_test(repo: Path):
         ext_guard = _extend_stock_extent(bytes(rom_g), 0x10000000, 0x80, svas, base=0x10000000)
         assert ext_guard == 0x80, f"switch-split GUARD ({prol_name}) swallowed next fn: 0x{ext_guard:x}"
 
-    print("check_call_targets --self-test: PASS (7/7: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard)")
+    # 8. Non-C (.asm ISR stub) stock boundary guard (modeled on osd_blitter_delete @ 0x10490df6
+    #    followed immediately by cpu/gen/isr_stub_10490e46.asm @ 0x10490e46 before next C fn 0x10491510):
+    #    C-only extents overrun into the ISR stub and falsely leak irq_dispatch_{prologue,single};
+    #    bounding by all stock VAs (incl .asm/TSV) stops cleanly at 0x10490e46 (0x50 B).
+    asm_rom = bytearray(0x100)
+    # In C fn [0x00, 0x50): ldi:32 0x1042792a (object_base_delete), r12
+    asm_rom[0x30:0x36] = bytes([0x9F, 0x8C, 0x10, 0x42, 0x79, 0x2A])
+    # In .asm ISR stub [0x50, 0x78): ldi:32 0x10427f2a + ldi:32 0x10427f5c
+    asm_rom[0x5A:0x60] = bytes([0x9F, 0x8C, 0x10, 0x42, 0x7F, 0x2A])
+    asm_rom[0x62:0x68] = bytes([0x9F, 0x8C, 0x10, 0x42, 0x7F, 0x5C])
+    known_asm_targets = {0x1042792A, 0x10427F2A, 0x10427F5C}
+    c_only_map = {"osd_blitter_delete": 0x10490DF6, "osd_idle_task_noop": 0x10490EF6}
+    # Without .asm boundary, extent overruns and leaks both ISR dispatch targets:
+    bad_ext = _extents_bounded(c_only_map, [0x10490DF6, 0x10490EF6])["osd_blitter_delete"]
+    assert bad_ext == 0x100
+    leaked = _scan_ldi32_fn_refs(bytes(asm_rom), 0x10490DF6, bad_ext, known_asm_targets, base=0x10490DF6)
+    assert leaked == {0x1042792A, 0x10427F2A, 0x10427F5C}, f"expected leak control, got {leaked}"
+    # With .asm boundary 0x10490e46 included, extent is exact 0x50 and leaks 0 ISR targets:
+    good_ext = _extents_bounded(c_only_map, [0x10490DF6, 0x10490E46, 0x10490EF6])["osd_blitter_delete"]
+    assert good_ext == 0x50, f"asm-boundary extent expected 0x50, got 0x{good_ext:x}"
+    clean_refs = _scan_ldi32_fn_refs(bytes(asm_rom), 0x10490DF6, good_ext, known_asm_targets, base=0x10490DF6)
+    assert clean_refs == {0x1042792A}, f"asm-boundary leaked ISR targets: {clean_refs}"
+
+    print("check_call_targets --self-test: PASS (8/8: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard)")
     return 0
 
 
@@ -429,14 +464,12 @@ def main():
     for nm, va, _p in k10d_headers.all_entries():
         name_to_stock.setdefault(nm, va)
     lib911_stock_vas = set()
-    stock_end_at = {}
     for tsv, col_va, col_nm, strip_us in [
         (repo / "scripts/data/lib911_in_stock.tsv", 0, 1, True),
         (repo / "scripts/data/stock_functions.tsv", 0, 3, False),
     ]:
         if tsv.exists():
             is_lib911 = tsv.name == "lib911_in_stock.tsv"
-            is_stock_fn = tsv.name == "stock_functions.tsv"
             for line in tsv.read_text(errors="replace").splitlines():
                 if line.startswith("#") or "\t" not in line:
                     continue
@@ -445,13 +478,6 @@ def main():
                     va_i = int(parts[col_va], 16)
                     if is_lib911:
                         lib911_stock_vas.add(va_i)
-                    if is_stock_fn and len(parts) >= 3:
-                        try:
-                            end_i = int(parts[2], 16)
-                            if end_i >= va_i:
-                                stock_end_at[va_i] = min(end_i - va_i + 1, 0x2000)
-                        except ValueError:
-                            pass
                     nm = parts[col_nm].strip()
                     if strip_us:
                         if not nm.startswith("_") or nm.startswith("__"):
@@ -512,8 +538,8 @@ def main():
         return {n: min(nxt.get(v, v + 0x800) - v, 0x2000) for n, v in addrs.items()}
 
     stock_bytes = Path(args.stock).read_bytes()
-    sorted_stock_vas = sorted({v[0] for v in stock_at.values()})
-    s_len = extents({n: v[0] for n, v in stock_at.items()})
+    sorted_stock_vas = sorted(set(name_to_stock.values()) | set(lib911_stock_vas))
+    s_len = _extents_bounded({n: v[0] for n, v in stock_at.items()}, sorted_stock_vas)
     for n in targets:
         s_len[n] = _extend_stock_extent(stock_bytes, stock_at[n][0], s_len[n], sorted_stock_vas)
 
