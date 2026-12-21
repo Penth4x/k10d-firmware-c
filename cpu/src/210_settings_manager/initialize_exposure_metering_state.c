@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_ctrl.h"
 #include "usb_dma_channel.h"
 #include "usb_ep_cmd_reg.h"
 #include "usb_ep_ctrl_reg.h"
