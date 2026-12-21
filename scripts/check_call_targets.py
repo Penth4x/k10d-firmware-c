@@ -67,13 +67,57 @@ def _is_fr30_prologue(hi: int, lo: int) -> bool:
 def _extents_bounded(addrs: dict, boundary_vas: list) -> dict:
     """Compute each function's initial byte extent up to the next known stock
     symbol address in boundary_vas (C functions, cpu/gen/*.asm ISR stubs,
-    lib911, and stock_functions.tsv entries -- not C-only)."""
+    lib911, and non-ghost stock_functions.tsv entries -- not C-only)."""
     out = {}
     for n, v in addrs.items():
         idx = bisect.bisect_right(boundary_vas, v)
         nxt = boundary_vas[idx] if idx < len(boundary_vas) else v + 0x800
         out[n] = min(nxt - v, 0x2000)
     return out
+
+
+def _filter_tsv_interior_ghosts(tsv_ranges: list, real_vas: set, stock_bytes: bytes,
+                                base: int = 0x10000000) -> set:
+    """Return stock_functions.tsv start VAs excluding Ghidra mid-instruction
+    interior ghosts (entries strictly inside an enclosing TSV function's
+    [start, end] range, absent from C/cpu-gen-asm/lib911 real_vas, and not
+    starting with an FR30 function prologue -- e.g. 0x10470978 inside
+    svc_lens_cpu_fw_update 0x10470808..0x104709dd)."""
+    kept = set()
+    max_end = -1
+    for s, e in sorted(tsv_ranges, key=lambda r: (r[0], -r[1])):
+        is_ghost = False
+        if s <= max_end and s not in real_vas:
+            off = s - base
+            if 0 <= off + 2 <= len(stock_bytes) and not _is_fr30_prologue(stock_bytes[off], stock_bytes[off + 1]):
+                is_ghost = True
+        if not is_ghost:
+            kept.add(s)
+        if e > max_end:
+            max_end = e
+    return kept
+
+
+def _build_cand_back(cand_at: dict, name_to_stock: dict) -> dict:
+    """Map candidate symbol addresses back to their stock VA.
+
+    Also strips the linker's `__abi_body` suffix emitted for ABI-pinned jump
+    stubs (e.g. `_copy_564_bytes_to_sram__abi_body` jumped to by
+    `_abi_stub_100080f4`) so calls resolved through the stub map back to the
+    stock ABI VA instead of falling into unknown candidate-only helpers.
+    """
+    back = {}
+    for nm, cva in cand_at.items():
+        sva = name_to_stock.get(nm)
+        if sva is None and nm.endswith("__abi_body"):
+            sva = name_to_stock.get(nm[:-10])
+        if sva is None:
+            mm = re.match(r"(?:FUN|thunk_FUN|isr_stub)_([0-9a-fA-F]{8})$", nm)
+            if mm:
+                sva = int(mm.group(1), 16)
+        if sva is not None:
+            back[cva] = sva
+    return back
 
 
 def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
@@ -445,7 +489,68 @@ def run_self_test(repo: Path):
     assert not _soft_helper_re.match("my_real_function"), "my_real_function should NOT match family regex"
     assert not _soft_helper_re.match("soft_something_else"), "soft_something_else should NOT match family regex (narrow)"
 
-    print("check_call_targets --self-test: PASS (9/9: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate)")
+    # 10. ABI jump-stub `__abi_body` mapping in _build_cand_back
+    #     (modeled on nv_settings_mgr_start calling _copy_564_bytes_to_sram via
+    #      _abi_stub_100080f4 -> 0x10003286 _copy_564_bytes_to_sram__abi_body):
+    #     POSITIVE: known stock fn's __abi_body maps back to its stock VA (0x100080f4)
+    #     NEGATIVE 1: unknown helper __abi_body stays unmapped (not fabricated)
+    #     NEGATIVE 2: wrong stock fn's __abi_body maps to WRONG stock VA -> mismatch still FAILS
+    abi_n2s = {
+        "copy_564_bytes_to_sram": 0x100080F4,
+        "wrong_abi_target": 0x10009000,
+        "my_abi_helper": 0x10009100,
+    }
+    abi_cand = {
+        "copy_564_bytes_to_sram__abi_body": 0x10003286,
+        "unknown_local_helper__abi_body": 0x10003300,
+        "wrong_abi_target__abi_body": 0x10003400,
+        "my_abi_helper": 0x10003500,
+    }
+    abi_back = _build_cand_back(abi_cand, abi_n2s)
+    assert abi_back.get(0x10003286) == 0x100080F4, f"__abi_body POSITIVE failed: {abi_back}"
+    assert 0x10003300 not in abi_back, f"__abi_body unknown NEGATIVE failed: {abi_back}"
+    assert abi_back.get(0x10003400) == 0x10009000, f"__abi_body wrong-target NEGATIVE failed: {abi_back}"
+    assert abi_back.get(0x10003500) == 0x10009100, f"non-suffix 'abi' fn mangled: {abi_back}"
+    abi_stock_at = {"nv_settings_mgr_start": (0x104834CC, "cpu/src/settings/nv_settings_mgr.c")}
+    abi_tu = {"nv_settings_mgr_start": {0x104834CC}}
+    abi_sd = {"nv_settings_mgr_start": {0x100080F4}}
+    assert _compare_targets(["nv_settings_mgr_start"], abi_stock_at, abi_tu, abi_sd, {"nv_settings_mgr_start": {abi_back[0x10003286]}}) == []
+    abi_miss = _compare_targets(["nv_settings_mgr_start"], abi_stock_at, abi_tu, abi_sd, {"nv_settings_mgr_start": set()})
+    assert len(abi_miss) == 1 and abi_miss[0][3] == [0x100080F4], f"__abi_body real-missing control failed: {abi_miss}"
+    abi_bad = _compare_targets(["nv_settings_mgr_start"], abi_stock_at, abi_tu, abi_sd, {"nv_settings_mgr_start": {abi_back[0x10003400]}})
+    assert len(abi_bad) == 1 and abi_bad[0][2] == [0x10009000] and abi_bad[0][3] == [0x100080F4], f"__abi_body wrong-call control failed: {abi_bad}"
+
+    # 11. Mid-instruction TSV-only Ghidra interior ghost filter
+    #     (modeled on svc_lens_cpu_fw_update 0x10470808..0x104709dd containing bogus
+    #      TSV entry 0x10470978..0x1047097b inside ldi:32 0x105a970c, r7):
+    #     POSITIVE: TSV-only non-prologue interior ghost 0x10470978 is dropped -> extent reaches 0x104709de (0x1d6)
+    #     GUARD 1: real C/asm/lib911 VA (in real_vas) is NEVER dropped even if overlapping
+    #     GUARD 2: TSV entry starting with real FR30 prologue (st rp,@-r15) is NEVER dropped
+    gh_rom = bytearray(0x200)
+    # At +0x170 (0x10470978): immediate bytes 0x10 0x5A (NOT a prologue)
+    gh_rom[0x170:0x172] = bytes([0x10, 0x5A])
+    # At +0x180 (0x10470988): real FR30 prologue st rp,@-r15 (0x17 0x81)
+    gh_rom[0x180:0x182] = bytes([0x17, 0x81])
+    # At +0x1D6 (0x104709de): next real function
+    gh_rom[0x1D6:0x1D8] = bytes([0x17, 0x81])
+    gh_ranges = [
+        (0x10470808, 0x104709DD),
+        (0x10470978, 0x1047097B),  # ghost: TSV-only, non-prologue, strictly inside
+        (0x104709DE, 0x104709F5),  # next real function
+    ]
+    gh_kept = _filter_tsv_interior_ghosts(gh_ranges, {0x10470808, 0x104709DE}, bytes(gh_rom), base=0x10470808)
+    assert 0x10470978 not in gh_kept and 0x104709DE in gh_kept, f"ghost filter POSITIVE failed: {gh_kept}"
+    gh_ext = _extents_bounded({"svc_lens_cpu_fw_update": 0x10470808}, sorted(gh_kept))["svc_lens_cpu_fw_update"]
+    assert gh_ext == 0x1D6, f"ghost-filtered extent expected 0x1d6, got 0x{gh_ext:x}"
+    # GUARD 1: if 0x10470978 IS in real_vas (e.g. a real .asm stub), MUST be kept
+    gh_guard_real = _filter_tsv_interior_ghosts(gh_ranges, {0x10470808, 0x10470978, 0x104709DE}, bytes(gh_rom), base=0x10470808)
+    assert 0x10470978 in gh_guard_real, f"ghost filter real_vas GUARD failed: {gh_guard_real}"
+    # GUARD 2: if interior TSV entry starts with FR30 prologue (0x10470988), MUST be kept
+    gh_ranges_prol = gh_ranges + [(0x10470988, 0x1047099F)]
+    gh_guard_prol = _filter_tsv_interior_ghosts(gh_ranges_prol, {0x10470808, 0x104709DE}, bytes(gh_rom), base=0x10470808)
+    assert 0x10470988 in gh_guard_prol and 0x10470978 not in gh_guard_prol, f"ghost filter prologue GUARD failed: {gh_guard_prol}"
+
+    print("check_call_targets --self-test: PASS (11/11: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard)")
     return 0
 
 
@@ -492,9 +597,12 @@ def main():
                 stock_at[fn.c_name] = (fn.rom_va, rel)
 
     name_to_stock = {n: v[0] for n, v in stock_at.items()}
+    real_stock_vas = {v[0] for v in stock_at.values()}
     for nm, va, _p in k10d_headers.all_entries():
         name_to_stock.setdefault(nm, va)
+        real_stock_vas.add(va)
     lib911_stock_vas = set()
+    tsv_stock_ranges = []
     for tsv, col_va, col_nm, strip_us in [
         (repo / "scripts/data/lib911_in_stock.tsv", 0, 1, True),
         (repo / "scripts/data/stock_functions.tsv", 0, 3, False),
@@ -509,12 +617,16 @@ def main():
                     va_i = int(parts[col_va], 16)
                     if is_lib911:
                         lib911_stock_vas.add(va_i)
+                    else:
+                        end_i = int(parts[2], 16) if len(parts) > 2 else va_i
+                        tsv_stock_ranges.append((va_i, end_i))
                     nm = parts[col_nm].strip()
                     if strip_us:
                         if not nm.startswith("_") or nm.startswith("__"):
                             continue
                         nm = nm[1:]
                     name_to_stock.setdefault(nm, va_i)
+    real_stock_vas |= lib911_stock_vas
 
     # Also treat any Softune lib911 / compiler runtime VA as excluded on both sides.
     runtime_stock_vas = set(lib911_stock_vas)
@@ -536,15 +648,7 @@ def main():
     # (candidate side already excludes __trap_* in libgcc_vas).
     runtime_stock_vas |= _trap_stock_vas(cand_at, name_to_stock)
 
-    back = {}
-    for nm, cva in cand_at.items():
-        sva = name_to_stock.get(nm)
-        if sva is None:
-            mm = re.match(r"(?:FUN|thunk_FUN|isr_stub)_([0-9a-fA-F]{8})$", nm)
-            if mm:
-                sva = int(mm.group(1), 16)
-        if sva is not None:
-            back[cva] = sva
+    back = _build_cand_back(cand_at, name_to_stock)
 
     targets = []
     tu_stock_vas = {}
@@ -569,7 +673,8 @@ def main():
         return {n: min(nxt.get(v, v + 0x800) - v, 0x2000) for n, v in addrs.items()}
 
     stock_bytes = Path(args.stock).read_bytes()
-    sorted_stock_vas = sorted(set(name_to_stock.values()) | set(lib911_stock_vas))
+    tsv_boundary_vas = _filter_tsv_interior_ghosts(tsv_stock_ranges, real_stock_vas, stock_bytes)
+    sorted_stock_vas = sorted(real_stock_vas | tsv_boundary_vas)
     s_len = _extents_bounded({n: v[0] for n, v in stock_at.items()}, sorted_stock_vas)
     for n in targets:
         s_len[n] = _extend_stock_extent(stock_bytes, stock_at[n][0], s_len[n], sorted_stock_vas)
