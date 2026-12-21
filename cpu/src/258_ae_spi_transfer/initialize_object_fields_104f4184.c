@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_fe_driver.h"
 #include "async_listener_slot.h"
 
 void initialize_object_fields_104f4184(int param_1)
@@ -26,8 +27,8 @@ void initialize_object_fields_104f4184(int param_1)
   void *pvVar1;
   
   set_irq_mask_by_channel(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
-  set_dat_40128200_flag(*(uint32_t *)(param_1 + 0xc),0);
-  set_bit14_in_dat_40128100(*(uint32_t *)(param_1 + 0xc),0);
+  prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),0);
+  prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),0);
   write_byte_to_mmio_40100000(*(uint32_t *)(param_1 + 0x10),0);
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   update_camera_state_flags(pvVar1,3,0);

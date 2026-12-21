@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_fe_driver.h"
 
 void write_five_parameter_sets(int param_1,int *param_2)
 
@@ -31,7 +32,7 @@ void write_five_parameter_sets(int param_1,int *param_2)
     if (iVar2 != 0x30) goto LAB_104f4234;
     uVar4 = 0x30;
   }
-  FUN_1044d618((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar4));
+  prime_sensor_fe_set_reg_8102_2((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar4));
 LAB_104f4234:
   iStack_14 = 5;
   uVar6 = 0;

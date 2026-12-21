@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_fe_driver.h"
 
 /* WARNING: Struct "cls_105c3a34": ignoring multiple overlapping fields */
 
@@ -32,7 +33,7 @@ uint32_t initialize_object_subsystems_104f3ce6(cls_105c3a34 *param_1)
     uint16_t uStack_a;
   } _cfg_18;
   void *pvVar1;
-  set_flag_bit_8_in_dat_40128202(((uint32_t *)&(param_1->field_0x4))[2],0);
+  prime_sensor_fe_set_reg_8202(((uint32_t *)&(param_1->field_0x4))[2],0);
   set_bit15_of_dat_40100002(((uint32_t *)&(param_1->field_0x4))[3],0);
   set_bit15_of_dat_40100d00(((uint32_t *)&(param_1->field_0x4))[3],0);
   write_mmio_control_word(((uint32_t *)&(param_1->field_0x4))[3],1,1);

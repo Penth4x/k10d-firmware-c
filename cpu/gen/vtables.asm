@@ -4007,11 +4007,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1f0c_delete
+	.DATA.L	_prime_sensor_fe_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1044d578
+	.DATA.L	_prime_sensor_fe_init_noop
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1044d57c
+	.DATA.L	_prime_sensor_fe_start_noop
 	.SECTION	VT_105a2010, CONST, LOCATE=0x105a2010
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

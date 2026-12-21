@@ -5,12 +5,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_fe_driver.h"
 
 void write_three_values_to_offset(int param_1,uint16_t *param_2)
 
 {
-  FUN_1044dab8((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(*param_2));
-  FUN_1044dad0((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[1]));
-  FUN_1044dae8((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[2]));
+  prime_sensor_fe_set_reg_8320((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(*param_2));
+  prime_sensor_fe_set_reg_8322((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[1]));
+  prime_sensor_fe_set_reg_8324((uint32_t)(*(int *)(param_1 + 0xc) + 0x10), (ushort)(param_2[2]));
   return;
 }

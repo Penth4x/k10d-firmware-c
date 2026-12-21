@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_fe_driver.h"
 #include "async_listener_slot.h"
 
 void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t *param_3)
@@ -40,7 +41,7 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
   async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x18),param_2);
   pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
   update_camera_state_flags(pvVar4,3,1);
-  set_flag_bit_8_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),0);
+  prime_sensor_fe_set_reg_8202(*(uint32_t *)(param_1 + 0xc),0);
   sVar1 = *(short *)(param_3 + 10);
   uVar5 = (uint)*(ushort *)((int)param_3 + 0x26);
   uVar3 = (int)uVar5 >> 10;
@@ -58,9 +59,9 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     }
     uVar3 = uVar3 & 0xffff;
   }
-  FUN_1044d7e6((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(uVar3), (short)(blocks_));
-  FUN_1044d81e((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(0x10));
-  FUN_1044d83c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(sVar1 + 0x10));
+  prime_sensor_fe_set_reg_810c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(uVar3), (short)(blocks_));
+  prime_sensor_fe_set_reg_810e((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(0x10));
+  prime_sensor_fe_set_reg_8110((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(sVar1 + 0x10));
   uVar6 = 0x400;
   if (uVar5 <= uVar3 * 0x400 && uVar3 * 0x400 - uVar5 != 0) {
     do {
@@ -78,10 +79,10 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
     uVar3 = uVar3 & 0xffff;
     uVar5 = uVar6;
   }
-  FUN_1044d9d8((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar6), (short)(uVar3), (ushort)(uVar5));
-  FUN_1044d592((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(*param_3));
-  FUN_1044d6bc((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[1]));
-  FUN_1044d78c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
+  prime_sensor_fe_set_reg_8212((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(uVar6), (short)(uVar3), (ushort)(uVar5));
+  prime_sensor_fe_set_reg_8102((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(*param_3));
+  prime_sensor_fe_set_reg_8100_2((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[1]));
+  prime_sensor_fe_set_reg_8108_2((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
   switch(param_3[1]) {
   case 0:
     uVar7 = 0x300;
@@ -104,24 +105,24 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
   }
   set_low_byte_keep_high_bit(*(uint32_t *)(param_1 + 0x10),uVar7);
 LAB_104f3f5e:
-  set_flag_at_40128302(*(uint32_t *)(param_1 + 0xc),*(uint8_t *)((int)param_3 + 0xd));
+  prime_sensor_fe_set_reg_8302(*(uint32_t *)(param_1 + 0xc),*(uint8_t *)((int)param_3 + 0xd));
   if (*(char *)((int)param_3 + 0xd) == '\0') {
-    write_masked_value_to_dat_40128104(*(int *)(param_1 + 0xc),param_3[4]);
+    prime_sensor_fe_set_reg_8104(*(int *)(param_1 + 0xc),param_3[4]);
   }
   else {
-    write_masked_value_to_dat_40128304(*(int *)(param_1 + 0xc) + 0x10,param_3[0xb]);
-    store_masked_value_to_dat_1044da46(*(int *)(param_1 + 0xc) + 0x10,param_3[0xc]);
-    store_masked_value_to_dat_1044da58(*(int *)(param_1 + 0xc) + 0x10,param_3[0xd]);
+    prime_sensor_fe_set_reg_8304(*(int *)(param_1 + 0xc) + 0x10,param_3[0xb]);
+    prime_sensor_fe_set_reg_8308(*(int *)(param_1 + 0xc) + 0x10,param_3[0xc]);
+    prime_sensor_fe_set_reg_830c(*(int *)(param_1 + 0xc) + 0x10,param_3[0xd]);
   }
-  set_bits_8_10_of_dat_40128108(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 5));
-  write_masked_value_to_dat_1044d7c4(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_3 + 0x16));
-  write_masked_value_to_dat_40128204(*(uint32_t *)(param_1 + 0xc),param_3[6]);
-  store_masked_value_to_dat_1044d95c(*(uint32_t *)(param_1 + 0xc),param_3[7]);
-  store_masked_value_to_dat_1044d96e(*(uint32_t *)(param_1 + 0xc),param_3[8]);
-  write_masked_value_to_dat_40128210(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 9));
+  prime_sensor_fe_set_reg_8108(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 5));
+  prime_sensor_fe_set_reg_810a(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_3 + 0x16));
+  prime_sensor_fe_set_reg_8204(*(uint32_t *)(param_1 + 0xc),param_3[6]);
+  prime_sensor_fe_set_reg_8208(*(uint32_t *)(param_1 + 0xc),param_3[7]);
+  prime_sensor_fe_set_reg_820c(*(uint32_t *)(param_1 + 0xc),param_3[8]);
+  prime_sensor_fe_set_reg_8210(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 9));
   if (*(char *)(param_3 + 3) == '\0') {
     set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10),0);
-    set_two_bit_field_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),0);
+    prime_sensor_fe_set_reg_8202_2(*(uint32_t *)(param_1 + 0xc),0);
     uVar7 = 0;
 LAB_104f4070:
     set_bit15_of_dat_40100e00(*(uint32_t *)(param_1 + 0x10),uVar7);
@@ -129,7 +130,7 @@ LAB_104f4070:
   }
   else {
     set_dat_40100b00_flag((uint32_t)param_1,0x0);
-    set_two_bit_field_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),param_3[2]);
+    prime_sensor_fe_set_reg_8202_2(*(uint32_t *)(param_1 + 0xc),param_3[2]);
     iVar2 = param_3[2];
     if (iVar2 != 2) {
       if (iVar2 == 1) {
@@ -164,8 +165,8 @@ LAB_104f40b0:
     write_masked_shorts_to_mmio_block((uint32_t)(*(uint32_t *)(param_1 + 0x10)),(ushort *)(param_3[0x10]),(ushort *)(param_3[0x11]));
   }
   set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
-  set_dat_40128200_flag(*(uint32_t *)(param_1 + 0xc),1);
+  prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),1);
   write_byte_to_mmio_40100000(*(uint32_t *)(param_1 + 0x10),1);
-  set_bit14_in_dat_40128100(*(uint32_t *)(param_1 + 0xc),1);
+  prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),1);
   return;
 }

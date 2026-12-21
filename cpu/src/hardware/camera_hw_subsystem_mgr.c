@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "img_engine_400d_driver.h"
+#include "prime_sensor_fe_driver.h"
 #include "object_base.h"
 #include "camera_hw_subsystem_mgr.h"
 
@@ -49,7 +50,7 @@ CameraHwSubsystemMgr *camera_hw_subsystem_mgr_get_instance(void)
  * @end */
 void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
 {
-    cls_105a1f0c *d0  = (cls_105a1f0c *)heap_alloc((void *)0x14);
+    PrimeSensorFeDriver *d0  = (PrimeSensorFeDriver *)heap_alloc((void *)sizeof(PrimeSensorFeDriver));
     cls_105a2010 *d1;
     cls_105a20cc *d2;
     cls_105a2260 *d3;
@@ -69,8 +70,8 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     cls_105a2a34 *d17;
     cls_1059be70 *d18;
 
-    if (d0 != (cls_105a1f0c *)0) {
-        cls_105a1f0c_new(d0);
+    if (d0 != (PrimeSensorFeDriver *)0) {
+        prime_sensor_fe_new(d0);
     }
     self->drivers[0] = (ServiceBase *)(void *)d0;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d0, 0xb9);

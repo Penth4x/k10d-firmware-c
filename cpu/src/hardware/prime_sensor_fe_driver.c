@@ -1,12 +1,12 @@
-/* Target #101 Phase A: PrimeSensorFeDriver (cls_105a1f0c) verbatim consolidation (59 -> 1).
- * 0x1044d4f6..0x1044e16f (Milbeaut PRIME 0x40128100..0x401283xx sensor readout/FE MMIO controller)
- * consolidated from cpu/src/126_companion_spi_driver/.
+/* Target #101 Phase B: PrimeSensorFeDriver (cls_105a1f0c, 0x14 B, 59 typed methods).
+ * Milbeaut PRIME 0x40128100..0x401283xx sensor readout/FE MMIO controller.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
 #include "irq_dispatcher.h"
+#include "prime_sensor_fe_driver.h"
 
 /* @k10d cls_105a1f0c_new @ 0x1044d4f6
  * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x105a1f0c; returns param_1)
@@ -17,19 +17,16 @@
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105a1f0c; returns param_1
  * @end */
-
-cls_1059e2e0 * cls_105a1f0c_new(cls_105a1f0c *param_1)
-
+PrimeSensorFeDriver *prime_sensor_fe_new(PrimeSensorFeDriver *self)
 {
-  if ((param_1 != (cls_105a1f0c *)0x0) ||
-     (param_1 = (cls_105a1f0c *)heap_alloc((void *)0x14), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a1f0c/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a1f3c/*ROM*/;
+  if ((self != (PrimeSensorFeDriver *)0x0) ||
+     (self = (PrimeSensorFeDriver *)heap_alloc((void *)sizeof(PrimeSensorFeDriver)), self != (PrimeSensorFeDriver *)0x0)) {
+    irq_source_driver_base_new(&self->base);
+    self->base.base.vtable = 0x105a1f0c/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1f3c/*ROM*/;
   }
-  return (cls_1059e2e0 *)param_1;
+  return self;
 }
-
 /* @k10d cls_105a1f0c_delete @ 0x1044d536
  * name: verified (structural evidence: stores vtable 0x105a1f0c to *this; heap_free(this) under (param_2 & 1))
  * unit: 126_companion_spi_driver (unit names are model-proposed)
@@ -39,21 +36,18 @@ cls_1059e2e0 * cls_105a1f0c_new(cls_105a1f0c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105a1f0c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-
-void cls_105a1f0c_delete(cls_105a1f0c *param_1,uint param_2)
-
+void prime_sensor_fe_delete(PrimeSensorFeDriver *self, uint flags)
 {
-  if (param_1 != (cls_105a1f0c *)0x0) {
-    param_1->field_0x4 = 0x105a1f0c/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a1f3c/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeSensorFeDriver *)0x0) {
+    self->base.base.vtable = 0x105a1f0c/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1f3c/*ROM*/;
+    irq_source_driver_base_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
 }
-
 /* @k10d return_true_stub_1044d578 @ 0x1044d578
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
@@ -65,7 +59,7 @@ void cls_105a1f0c_delete(cls_105a1f0c *param_1,uint param_2)
  *   memory accesses or state modifications occur.
  * @end */
 
-uint32_t return_true_stub_1044d578(void)
+uint32_t prime_sensor_fe_init_noop(void)
 
 {
   return 1;
@@ -81,7 +75,7 @@ uint32_t return_true_stub_1044d578(void)
  *   cls_105a1f0c. No side effects or callees are present.
  * @end */
 
-uint32_t return_true_stub_1044d57c(void)
+uint32_t prime_sensor_fe_start_noop(void)
 
 {
   return 1;
@@ -94,7 +88,7 @@ uint32_t return_true_stub_1044d57c(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1044d580(uint32_t param_1)
+uint32_t prime_sensor_fe_shutdown_noop(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -111,14 +105,11 @@ uint32_t empty_stub_1044d580(uint32_t param_1)
  *   irq_source_slot_dispatch is a verified virtual method slot 2 of class cls_1059e408. No
  *   other operations, side effects, or state modifications are performed.
  * @end */
-
-void call_virtual_slot_two_on_offset_field(cls_105a1f0c *param_1,uint32_t param_2)
-
+void prime_sensor_fe_dispatch_irq(PrimeSensorFeDriver *self, uint32_t irq_arg)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
   return;
 }
-
 /* @k10d FUN_1044d592 @ 0x1044d592
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 74 bytes)
  * unit: 126_companion_spi_driver (address-natural: after call_virtual_slot_two_on_offset_field 0x1044d582)
@@ -126,7 +117,7 @@ void call_virtual_slot_two_on_offset_field(cls_105a1f0c *param_1,uint32_t param_
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d592(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8102(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -157,7 +148,7 @@ void FUN_1044d592(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d618(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8102_2(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -174,7 +165,7 @@ void FUN_1044d618(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit14_in_dat_40128100(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8100(uint32_t param_1,int param_2)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -193,7 +184,7 @@ void set_bit14_in_dat_40128100(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d6bc(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8100_2(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -230,7 +221,7 @@ void FUN_1044d6bc(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40128104(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_8104(uint32_t param_1,uint param_2)
 
 {
   _DAT_40128104 = param_2 & 0x3fffffff;
@@ -244,7 +235,7 @@ void write_masked_value_to_dat_40128104(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bits_8_10_of_dat_40128108(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8108(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40128108 = _DAT_40128108 & 0x700 | param_2;
@@ -258,7 +249,7 @@ void set_bits_8_10_of_dat_40128108(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d78c(uint32_t param_1,short param_2)
+void prime_sensor_fe_set_reg_8108_2(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -281,7 +272,7 @@ void FUN_1044d78c(uint32_t param_1,short param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_1044d7c4(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_810a(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4012810a = param_2 & 0x7ff0;
@@ -295,7 +286,7 @@ void write_masked_value_to_dat_1044d7c4(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d7e6(uint32_t param_1,short param_2,short param_3)
+void prime_sensor_fe_set_reg_810c(uint32_t param_1,short param_2,short param_3)
 
 {
   DAT_4012810c = param_2 << 0xc | param_3 << 6;
@@ -309,7 +300,7 @@ void FUN_1044d7e6(uint32_t param_1,short param_2,short param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d81e(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_810e(uint32_t param_1,ushort param_2)
 
 {
   DAT_4012810e = param_2 & 0x1f;
@@ -323,7 +314,7 @@ void FUN_1044d81e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d83c(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8110(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128110 = param_2 & 0x1fff;
@@ -343,7 +334,7 @@ void FUN_1044d83c(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_flag_at_40128302(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8302(uint32_t param_1,int param_2)
 
 {
   _DAT_40128302 = (ushort)(param_2 != 0);
@@ -364,7 +355,7 @@ void set_flag_at_40128302(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_dat_40128200_flag(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8200(uint32_t param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -383,7 +374,7 @@ void set_dat_40128200_flag(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_flag_bit_8_in_dat_40128202(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8202(uint32_t param_1,int param_2)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -402,7 +393,7 @@ void set_flag_bit_8_in_dat_40128202(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_two_bit_field_in_dat_40128202(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8202_2(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -431,7 +422,7 @@ void set_two_bit_field_in_dat_40128202(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40128204(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_8204(uint32_t param_1,uint param_2)
 
 {
   _DAT_40128204 = param_2 & 0x3ffffff0;
@@ -445,7 +436,7 @@ void write_masked_value_to_dat_40128204(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_masked_value_to_dat_1044d95c(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_8208(uint32_t param_1,uint param_2)
 
 {
   _DAT_40128208 = param_2 & 0x3ffffff0;
@@ -459,7 +450,7 @@ void store_masked_value_to_dat_1044d95c(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_masked_value_to_dat_1044d96e(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_820c(uint32_t param_1,uint param_2)
 
 {
   _DAT_4012820c = param_2 & 0x3ffffff0;
@@ -479,7 +470,7 @@ void store_masked_value_to_dat_1044d96e(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40128210(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8210(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40128210 = param_2 & 0x3fe0;
@@ -493,7 +484,7 @@ void write_masked_value_to_dat_40128210(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d9d8(uint32_t param_1,ushort param_2,short param_3,ushort param_4)
+void prime_sensor_fe_set_reg_8212(uint32_t param_1,ushort param_2,short param_3,ushort param_4)
 
 {
   DAT_40128212 = param_2 & 0x780 | param_3 << 0xd;
@@ -514,7 +505,7 @@ void FUN_1044d9d8(uint32_t param_1,ushort param_2,short param_3,ushort param_4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40128304(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_8304(uint32_t param_1,uint param_2)
 
 {
   _DAT_40128304 = param_2 & 0x3fffffff;
@@ -528,7 +519,7 @@ void write_masked_value_to_dat_40128304(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_masked_value_to_dat_1044da46(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_8308(uint32_t param_1,uint param_2)
 
 {
   _DAT_40128308 = param_2 & 0x3fffffff;
@@ -542,7 +533,7 @@ void store_masked_value_to_dat_1044da46(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_masked_value_to_dat_1044da58(uint32_t param_1,uint param_2)
+void prime_sensor_fe_set_reg_830c(uint32_t param_1,uint param_2)
 
 {
   _DAT_4012830c = param_2 & 0x3fffffff;
@@ -556,7 +547,7 @@ void store_masked_value_to_dat_1044da58(uint32_t param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dab8(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8320(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128320 = (param_2 ^ 0xffff) + 1 & 0x7ff;
@@ -570,7 +561,7 @@ void FUN_1044dab8(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dad0(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8322(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128322 = (param_2 ^ 0xffff) + 1 & 0x7ff;
@@ -584,7 +575,7 @@ void FUN_1044dad0(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dae8(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8324(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128324 = (param_2 ^ 0xffff) + 1 & 0x7ff;
@@ -598,7 +589,7 @@ void FUN_1044dae8(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044db3c(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8326(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128326 = param_2 & 0x7ff;
@@ -612,7 +603,7 @@ void FUN_1044db3c(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044db4c(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8328(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128328 = param_2 & 0x7ff;
@@ -626,7 +617,7 @@ void FUN_1044db4c(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044db5c(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_832a(uint32_t param_1,ushort param_2)
 
 {
   DAT_4012832a = param_2 & 0x7ff;
@@ -640,7 +631,7 @@ void FUN_1044db5c(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dba2(uint32_t param_1,int param_2,int param_3)
+void prime_sensor_fe_set_reg_832c(uint32_t param_1,int param_2,int param_3)
 
 {
   ushort uVar1;
@@ -665,7 +656,7 @@ void FUN_1044dba2(uint32_t param_1,int param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dbf2(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_832e(uint32_t param_1,ushort param_2)
 
 {
   DAT_4012832e = param_2 & 0xfff;
@@ -679,7 +670,7 @@ void FUN_1044dbf2(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dc02(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8330(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128330 = param_2 & 0xfff;
@@ -693,7 +684,7 @@ void FUN_1044dc02(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dc12(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8332(uint32_t param_1,ushort param_2)
 
 {
   DAT_40128332 = param_2 & 0xfff;
@@ -707,7 +698,7 @@ void FUN_1044dc12(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dc58(uint32_t param_1,short param_2)
+void prime_sensor_fe_set_reg_8334(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -724,7 +715,7 @@ void FUN_1044dc58(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dc76(uint32_t param_1,short param_2)
+void prime_sensor_fe_set_reg_8334_2(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -741,7 +732,7 @@ void FUN_1044dc76(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dc94(uint32_t param_1,short param_2)
+void prime_sensor_fe_set_reg_8334_3(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -758,7 +749,7 @@ void FUN_1044dc94(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dd18(uint32_t param_1,int param_2,int param_3,ushort param_4)
+void prime_sensor_fe_set_reg_8334_4(uint32_t param_1,int param_2,int param_3,ushort param_4)
 
 {
   ushort uVar1;
@@ -782,7 +773,7 @@ void FUN_1044dd18(uint32_t param_1,int param_2,int param_3,ushort param_4)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044dd92(uint32_t param_1,ushort param_2,ushort param_3)
+void prime_sensor_fe_set_reg_8336(uint32_t param_1,ushort param_2,ushort param_3)
 
 {
   DAT_40128336 = param_2 & 0xff;
@@ -797,7 +788,7 @@ void FUN_1044dd92(uint32_t param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ddaa(uint32_t param_1,ushort param_2,ushort param_3)
+void prime_sensor_fe_set_reg_833a(uint32_t param_1,ushort param_2,ushort param_3)
 
 {
   DAT_4012833a = param_2 & 0xff;
@@ -812,7 +803,7 @@ void FUN_1044ddaa(uint32_t param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ddc2(uint32_t param_1,ushort param_2,ushort param_3)
+void prime_sensor_fe_set_reg_833e(uint32_t param_1,ushort param_2,ushort param_3)
 
 {
   DAT_4012833e = param_2 & 0xff;
@@ -827,7 +818,7 @@ void FUN_1044ddc2(uint32_t param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044de34(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
+void prime_sensor_fe_set_reg_8342(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
 
 {
   DAT_40128342 = param_2 & 0x1fc;
@@ -843,7 +834,7 @@ void FUN_1044de34(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044de58(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
+void prime_sensor_fe_set_reg_8348(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
 
 {
   DAT_40128348 = param_2 & 0x1fc;
@@ -859,7 +850,7 @@ void FUN_1044de58(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044de7c(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
+void prime_sensor_fe_set_reg_834e(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
 
 {
   DAT_4012834e = param_2 & 0x1fc;
@@ -875,7 +866,7 @@ void FUN_1044de7c(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void clear_and_set_flag_bits(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8120(uint32_t param_1,int param_2)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -894,7 +885,7 @@ void clear_and_set_flag_bits(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void clear_and_set_flag_bit_1044df9c(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8120_2(uint32_t param_1,int param_2)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -921,7 +912,7 @@ void clear_and_set_flag_bit_1044df9c(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bits_4_to_6_of_dat_40128120(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8120_3(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40128120 = _DAT_40128120 & 0x303 | (param_2 & 7) << 4;
@@ -935,7 +926,7 @@ void set_bits_4_to_6_of_dat_40128120(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bits_in_dat_40128120(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8120_4(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40128120 = _DAT_40128120 & 0x370 | param_2;
@@ -955,7 +946,7 @@ void set_bits_in_dat_40128120(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_1044e06e(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8124(uint32_t param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -978,7 +969,7 @@ void write_masked_value_to_dat_1044e06e(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_clamped_value_to_dat_40128126(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8126(uint32_t param_1,int param_2)
 
 {
   if (param_2 < 5) {
@@ -995,7 +986,7 @@ void write_clamped_value_to_dat_40128126(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_1044e0be(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_8128(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40128128 = param_2 & 0x7ff;
@@ -1009,7 +1000,7 @@ void write_masked_value_to_dat_1044e0be(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_masked_value_to_dat_1044e0e0(uint32_t param_1,ushort param_2)
+void prime_sensor_fe_set_reg_812a(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4012812a = param_2 & 0x7fe;
@@ -1030,7 +1021,7 @@ void store_masked_value_to_dat_1044e0e0(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_dat_40128280_flag(uint32_t param_1,int param_2)
+void prime_sensor_fe_set_reg_8280(uint32_t param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -1054,7 +1045,7 @@ void set_dat_40128280_flag(uint32_t param_1,int param_2)
  *   provided pseudocode.
  * @end */
 
-void write_two_bytes_to_dat(uint32_t param_1,short param_2,ushort param_3)
+void prime_sensor_fe_set_reg_8282(uint32_t param_1,short param_2,ushort param_3)
 
 {
   ushort uVar1;

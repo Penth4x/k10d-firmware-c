@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_fe_driver.h"
 
 void dispatch_ten_param_calls(int param_1,uint16_t *param_2)
 
@@ -13,7 +14,7 @@ void dispatch_ten_param_calls(int param_1,uint16_t *param_2)
   FUN_1044e57a((uint32_t)(*(uint32_t *)(param_1 + 4)), (ushort)(param_2[3]));
   FUN_1044e58a((uint32_t)(*(uint32_t *)(param_1 + 4)), (ushort)(param_2[1]));
   FUN_1044e59a((uint32_t)(*(uint32_t *)(param_1 + 4)), (ushort)(param_2[2]));
-  FUN_1044d618((uint32_t)(*(uint32_t *)(param_1 + 8)), (ushort)(0));
+  prime_sensor_fe_set_reg_8102_2((uint32_t)(*(uint32_t *)(param_1 + 8)), (ushort)(0));
   FUN_1044e2aa((uint32_t)(*(uint32_t *)(param_1 + 4)), (ushort)(param_2[4]), (int)(0));
   FUN_1044e308((uint32_t)(*(uint32_t *)(param_1 + 4)), (ushort)(param_2[7]), (int)(0));
   FUN_1044e366((uint32_t)(*(uint32_t *)(param_1 + 4)), (ushort)(param_2[5]), (int)(0));
