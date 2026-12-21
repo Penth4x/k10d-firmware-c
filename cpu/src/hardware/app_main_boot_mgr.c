@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
 #include "mode_ctrl_subsys_mgr.h"
 #include "event_ctx_subsys_mgr.h"
@@ -189,7 +190,7 @@ void app_main_boot_mgr_init_app_subsystems(AppMainBootMgr *self, uint32_t unused
     subsys_vcall_init((void *)media_root_mgr_get_instance());
     subsys_vcall_init((void *)cpucom_mgr_get_instance());
     subsys_vcall_init((void *)cpucom_cam_ctrl_mgr_instance());
-    subsys_vcall_init((void *)get_or_create_singleton_object_104fb12e());
+    subsys_vcall_init((void *)img_proc_subsys_mgr_get_instance());
     subsys_vcall_init((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_init((void *)fw_update_mgr_get_instance());
     subsys_vcall_init((void *)screen_mgr_holder_get_instance());
@@ -216,7 +217,7 @@ void app_main_boot_mgr_start_app_subsystems(AppMainBootMgr *self, uint32_t unuse
     subsys_vcall_start((void *)media_root_mgr_get_instance());
     subsys_vcall_start((void *)cpucom_mgr_get_instance());
     subsys_vcall_start((void *)cpucom_cam_ctrl_mgr_instance());
-    subsys_vcall_start((void *)get_or_create_singleton_object_104fb12e());
+    subsys_vcall_start((void *)img_proc_subsys_mgr_get_instance());
     subsys_vcall_start((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_start((void *)screen_mgr_holder_get_instance());
     subsys_vcall_start((void *)settings_disp_mgr_get_instance());
@@ -241,7 +242,7 @@ void app_main_boot_mgr_launch_app_subsystems(AppMainBootMgr *self)
     subsys_vcall_launch((void *)media_root_mgr_get_instance());
     subsys_vcall_launch((void *)cpucom_mgr_get_instance());
     subsys_vcall_launch((void *)cpucom_cam_ctrl_mgr_instance());
-    subsys_vcall_launch((void *)get_or_create_singleton_object_104fb12e());
+    subsys_vcall_launch((void *)img_proc_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)screen_mgr_holder_get_instance());
     subsys_vcall_launch((void *)settings_disp_mgr_get_instance());

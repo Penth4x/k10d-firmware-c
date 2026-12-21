@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
@@ -330,7 +331,7 @@ LAB_104e8244:
     iVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
     iVar6 = store_and_call_helper(iVar6,uVar4,iVar11,(short)uVar9);
-    iVar11 = get_or_create_singleton_object_104fb12e();
+    iVar11 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     iVar11 = *(int *)(iVar11 + 0x78);
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0xe);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), (uint)(iVar6 != 0), 0);
@@ -409,7 +410,7 @@ LAB_104e8dbe:
       *(uint32_t **)(iVar11 + 8) = &param_1->field_0x4;
       *(uint32_t *)(iVar11 + 0xc) = *(uint32_t *)(iVar11 + 0x7f8);
       *(int *)(iVar11 + 0x14) = iVar11;
-      iVar6 = get_or_create_singleton_object_104fb12e();
+      iVar6 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
       iVar6 = *(int *)(iVar6 + 0xc);
       puVar3 = &param_1->field_0x188;
       eventflag_clr_flg(puVar3,0x40);
@@ -421,7 +422,7 @@ LAB_104e8dbe:
         iVar6 = camera_settings_mgr_get_instance();
         pvVar12 = *(void **)(iVar6 + 8);
         settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar12));
-        iVar6 = get_or_create_singleton_object_104fb12e();
+        iVar6 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
         uVar7 = check_object_property_43(*(int *)(iVar6 + 0x74));
         if (uVar7 == 0) {
           camera_settings_store_set_table38_u16((CameraSettingsStore *)(uintptr_t)(pvVar12),0,0,*(uint16_t *)(*(int *)(iVar11 + 0x7f8) + 0x120));

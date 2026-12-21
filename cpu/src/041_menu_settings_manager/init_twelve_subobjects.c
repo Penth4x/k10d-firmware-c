@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
@@ -26,7 +27,7 @@ uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_
   cls_1056ac8c *pcVar15;
   uint32_t *puVar16;
   
-  iVar2 = get_or_create_singleton_object_104fb12e();
+  iVar2 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   param_1->field_0xbc = *(uint32_t *)(iVar2 + 0x74);
   puVar1 = &param_1->field_0xa0;
   puVar16 = &param_1->field_0x1c;

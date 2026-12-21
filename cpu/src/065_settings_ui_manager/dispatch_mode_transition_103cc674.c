@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "battery_monitor.h"
 #include "top_lcd_subsystem.h"
 #include "camera_settings_store.h"
@@ -36,7 +37,7 @@ cls_105959b0 * dispatch_mode_transition_103cc674(cls_105959b0 *param_1,int param
     pcVar3 = (cls_105959b0 *)get_or_init_singleton_object_103c74d0();
   }
   if (param_1->field_0x18 == 0x25) {
-    get_or_create_singleton_object_104fb12e();
+    img_proc_subsys_mgr_get_instance();
     iVar2 = debug_mode_wrapper();
     if (iVar2 == 0) {
       pcVar3 = (cls_105959b0 *)get_or_init_singleton_object_103c8200();
@@ -91,7 +92,7 @@ cls_105959b0 * dispatch_mode_transition_103cc674(cls_105959b0 *param_1,int param
       pcVar3 = (cls_105959b0 *)init_singleton_object_103c9046();
     }
     else if (iVar1 == 0xf) {
-      get_or_create_singleton_object_104fb12e();
+      img_proc_subsys_mgr_get_instance();
       iVar1 = debug_mode_wrapper();
       if (iVar1 == 0) {
         pcVar3 = (cls_105959b0 *)get_or_init_singleton_object_103c8200();

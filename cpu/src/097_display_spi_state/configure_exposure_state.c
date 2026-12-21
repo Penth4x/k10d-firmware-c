@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "rtos_heap_pool.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
@@ -72,7 +73,7 @@ LAB_10416762:
     if (*(int *)(param_1 + 0x1564) == 1) {
       *(uint8_t *)(*(int *)(param_1 + 0x84) + 0x8c4) = *(uint8_t *)(param_1 + 0x1570);
       *(uint8_t *)(*(int *)(param_1 + 0x84) + 0x8c5) = *(uint8_t *)(param_1 + 0x1571);
-      iVar3 = get_or_create_singleton_object_104fb12e();
+      iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
       iVar3 = *(int *)(iVar3 + 0x78);
       *(uint8_t *)(*(int *)(param_1 + 0x84) + 0x6b9) = *(uint8_t *)(iVar3 + 0x20);
       *(uint32_t *)(*(int *)(param_1 + 0x84) + 0x6bc) = *(uint32_t *)(iVar3 + 0x30);
@@ -145,7 +146,7 @@ LAB_1041686c:
       (((vtbl_entry*)(iVar3))[14].fn)(*(int *)(param_1 + 0x84) + (int)((vtbl_entry*)(iVar3))[14].adj,3);
       goto LAB_1041686c;
     }
-    iVar3 = get_or_create_singleton_object_104fb12e();
+    iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     iVar3 = *(int *)(iVar3 + 0x78);
     *(uint8_t *)(*(int *)(param_1 + 0x84) + 0x6b9) = *(uint8_t *)(iVar3 + 0x20);
     *(uint32_t *)(*(int *)(param_1 + 0x84) + 0x6bc) = *(uint32_t *)(iVar3 + 0x30);

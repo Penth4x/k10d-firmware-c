@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "key_event_decoder.h"
 #include "key_record.h"
 
@@ -293,7 +294,7 @@ bool key_event_decoder_poll_dial_change(KeyEventDecoder *self,int param_2)
   bool bVar3;
   
   bVar3 = false;
-  iVar1 = get_or_create_singleton_object_104fb12e();
+  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   if (param_2 - 0x22U < 0xc) {
     switch(param_2) {
     case 0x22:

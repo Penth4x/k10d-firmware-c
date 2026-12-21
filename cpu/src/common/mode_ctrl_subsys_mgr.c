@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "mode_ctrl_subsys_mgr.h"
 #include "ui_mode_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
@@ -56,7 +57,7 @@ ModeCtrlSubsysMgr *mode_ctrl_subsys_mgr_get_instance(void)
  * @end */
 void mode_ctrl_subsys_mgr_init(ModeCtrlSubsysMgr *self)
 {
-    uint8_t *ev_disp = (uint8_t *)(uintptr_t)get_or_create_singleton_object_104fb12e();
+    uint8_t *ev_disp = (uint8_t *)(uintptr_t)img_proc_subsys_mgr_get_instance();
     ImgPipelineSubsysMgr *pipe_mgr = img_pipeline_subsys_mgr_get_instance();
     void *helper;
     cls_1059c10c *ctrl;

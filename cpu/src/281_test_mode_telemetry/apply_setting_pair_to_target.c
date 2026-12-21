@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
@@ -32,7 +33,7 @@ void apply_setting_pair_to_target(int param_1,uint8_t param_2,int param_3)
   *(uint8_t *)(param_1 + 4) = param_2;
   *(uint8_t *)(param_1 + 5) = 0;
   if (param_3 == 0) {
-    iVar1 = get_or_create_singleton_object_104fb12e();
+    iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
     iVar1 = camera_settings_mgr_get_instance();
     pvVar5 = *(void **)(iVar1 + 8);

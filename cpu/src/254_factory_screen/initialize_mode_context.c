@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
@@ -53,7 +54,7 @@ uint32_t initialize_mode_context(int param_1,int *param_2,int param_3,int param_
     iVar8 = camera_settings_mgr_get_instance();
     pvVar7 = *(void **)(iVar8 + 8);
     settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar7));
-    iVar8 = get_or_create_singleton_object_104fb12e();
+    iVar8 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     uVar1 = check_object_property_43(*(int *)(iVar8 + 0x74));
     if (uVar1 == 0) {
       uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar7),0x50);

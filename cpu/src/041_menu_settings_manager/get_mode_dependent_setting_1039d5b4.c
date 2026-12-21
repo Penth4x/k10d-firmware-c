@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 
 uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
@@ -27,7 +28,7 @@ uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
   if (bVar3) {
     settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)*param_1));
   }
-  iVar1 = get_or_create_singleton_object_104fb12e();
+  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
   iVar1 = 0;
   if (param_2 == 0) {

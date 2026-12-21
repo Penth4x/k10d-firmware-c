@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 void initialize_sysparam_flag_if_empty(char *param_1)
 
@@ -20,7 +21,7 @@ void initialize_sysparam_flag_if_empty(char *param_1)
   int iVar1;
   
   if (*param_1 == '\0') {
-    get_or_create_singleton_object_104fb12e();
+    img_proc_subsys_mgr_get_instance();
     iVar1 = debug_mode_wrapper();
     if (iVar1 != 0) {
       parse_sysparam_store_sections((int)param_1);

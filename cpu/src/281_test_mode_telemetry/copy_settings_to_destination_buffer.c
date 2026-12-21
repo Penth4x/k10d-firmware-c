@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
@@ -23,7 +24,7 @@ void copy_settings_to_destination_buffer(uint32_t param_1,int param_2)
   iVar1 = camera_settings_mgr_get_instance();
   pvVar5 = *(void **)(iVar1 + 8);
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar5));
-  iVar1 = get_or_create_singleton_object_104fb12e();
+  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
   param_2 = param_2 + 0x164;
   if (uVar2 == 0) {

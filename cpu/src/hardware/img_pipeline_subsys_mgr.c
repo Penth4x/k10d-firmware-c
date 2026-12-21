@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
 #include "rtos_task.h"
 
@@ -65,7 +66,7 @@ void img_pipeline_subsys_mgr_init(ImgPipelineSubsysMgr *self)
     }
     self->buf_pool = pool;
 
-    ev_disp = (uint8_t *)(uintptr_t)get_or_create_singleton_object_104fb12e();
+    ev_disp = (uint8_t *)(uintptr_t)img_proc_subsys_mgr_get_instance();
     ctrl = heap_alloc((void *)0x358);
     self->pipeline_ctrl = ctrl;
     if (ctrl != (void *)0) {

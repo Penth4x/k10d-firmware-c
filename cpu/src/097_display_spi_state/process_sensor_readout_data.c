@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 /* WARNING: Instruction at (ram,0x10419716) overlaps instruction at (ram,0x10419714)
     */
@@ -52,7 +53,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   
   uint8_t tail_[3];
 } _cfg_5c;
-  iVar2 = get_or_create_singleton_object_104fb12e();
+  iVar2 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   iVar2 = *(int *)(iVar2 + 0x78);
   _cfg_5c.auStack_5c[0] = 0;
   _cfg_5c.auStack_5c[1] = 0;

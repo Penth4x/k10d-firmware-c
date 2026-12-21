@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"
@@ -115,7 +116,7 @@ uint32_t osd_display_driver_init(OsdDisplayDriver *self)
 
   dev_reg = (void *)service_registry_get_instance();
   self->dev_registry = dev_reg;
-  mgr = get_or_create_singleton_object_104fb12e();
+  mgr = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   self->blitter_mgr = mgr;
   self->lcd_panel_drv = service_registry_lookup(self->dev_registry, 0xa9);
   self->disp_ctrl_drv = service_registry_lookup(self->dev_registry, 0xa2);

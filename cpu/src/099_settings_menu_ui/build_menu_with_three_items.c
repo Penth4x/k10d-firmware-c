@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "gui_numeric.h"
 #include "ui_screen_base.h"
 
@@ -32,7 +33,7 @@ uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
     uint8_t pad_0_[22];
     short sStack_a;
   } frame_;
-  iVar3 = get_or_create_singleton_object_104fb12e();
+  iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   iVar3 = *(int *)(iVar3 + 0x74);
   frame_.sStack_a = 0;
   uVar4 = menu_item_register((int)param_1->field_0x0,0x1bf0009);

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -52,7 +53,7 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   
   uint8_t tail_[4];
 } _cfg_20;
-  iVar4 = get_or_create_singleton_object_104fb12e();
+  iVar4 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   iVar7 = *(int *)(iVar4 + 100);
   iVar4 = 0;
   if (*(short *)(param_1 + 0x28) != 0) {

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 void clear_flag_and_dispatch(cls_1059dd24 *param_1,uint32_t param_2)
 
@@ -12,7 +13,7 @@ void clear_flag_and_dispatch(cls_1059dd24 *param_1,uint32_t param_2)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = get_or_create_singleton_object_104fb12e();
+  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   uVar2 = *(uint32_t *)(iVar1 + 0x74);
   if (*(char *)&param_1->field_0x2a != '\0') {
     set_setting_and_dispatch(uVar2,param_1->field_0x20);

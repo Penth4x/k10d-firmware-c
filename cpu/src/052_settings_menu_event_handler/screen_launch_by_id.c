@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -31,7 +32,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
   uVar1 = get_or_init_sram_block_105342fe();
   iVar2 = FUN_10534358((uint32_t *)(uVar1), (int)(0x29));
   if (iVar2 != 0xffff) {
-    iVar3 = get_or_create_singleton_object_104fb12e();
+    iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     iVar3 = check_state_mismatch(*(uint32_t *)(iVar3 + 0x74));
     if (((iVar3 == 0) ||
         ((((iVar3 = param_1->field_0x8, iVar3 == (int)_DAT_105bb5bc/*ROM*/ || (iVar3 == (int)_DAT_105bb5b8/*ROM*/)) ||

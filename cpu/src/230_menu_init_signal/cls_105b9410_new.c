@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
 
@@ -36,7 +37,7 @@ uint32_t * cls_105b9410_new(uint32_t *param_1)
     gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x24), 0, 0);
     param_1[0x26] = 0;
     param_1[0x27] = 0;
-    iVar1 = get_or_create_singleton_object_104fb12e();
+    iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     param_1[4] = *(uint32_t *)(iVar1 + 0x18);
     param_1[1] = *(uint32_t *)(iVar1 + 0x20);
     param_1[3] = *(uint32_t *)(iVar1 + 0x44);

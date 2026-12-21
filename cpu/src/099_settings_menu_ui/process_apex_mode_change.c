@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "gui_numeric.h"
 #include "ui_screen_base.h"
 
@@ -38,7 +39,7 @@ cls_1059dd24 * process_apex_mode_change(cls_1059dd24 *param_1,int param_2)
     uint8_t pad_0_[14];
     ushort uStack_a;
   } frame_;
-  get_or_create_singleton_object_104fb12e();
+  img_proc_subsys_mgr_get_instance();
   if (iRam8001d16c == 0) {
     iRam8001d16c = 1;
     uRam8001d134 = 0x38;

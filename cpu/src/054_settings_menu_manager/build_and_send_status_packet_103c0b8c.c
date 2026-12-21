@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 uint build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,int param_4)
 
@@ -36,7 +37,7 @@ uint build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,i
     }
   }
   else {
-    iVar3 = get_or_create_singleton_object_104fb12e();
+    iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     uVar4 = query_object_byte_property_104f1ab6(*(int *)(iVar3 + 0x74));
     if (uVar4 == 3) {
       uVar6 = 0;

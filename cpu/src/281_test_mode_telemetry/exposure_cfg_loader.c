@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 /* WARNING: Instruction at (ram,0x1052335e) overlaps instruction at (ram,0x1052335c)
     */
@@ -411,7 +412,7 @@ void exposure_cfg_loader(int param_1,int *param_2,int param_3)
       if (cVar3 != '\0') {
         field_setter((int)piVar5,0x5b,0);
       }
-      iVar4 = get_or_create_singleton_object_104fb12e();
+      iVar4 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
       iVar4 = call_two_helpers_in_sequence_104f1b02(*(uint32_t *)(iVar4 + 0x74));
       if (iVar4 == 10) {
         field_setter((int)piVar5,0x5b,0);

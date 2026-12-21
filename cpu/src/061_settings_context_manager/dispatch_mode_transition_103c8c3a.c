@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 
 /* WARNING: Instruction at (ram,0x103c8d10) overlaps instruction at (ram,0x103c8d0e)
@@ -45,7 +46,7 @@ cls_10595818 * dispatch_mode_transition_103c8c3a(cls_10595818 *param_1,int param
     param_1->field_0x1c = 0x1040028;
   }
   if (param_1->field_0x18 == 0x26) {
-    get_or_create_singleton_object_104fb12e();
+    img_proc_subsys_mgr_get_instance();
     iVar1 = debug_mode_wrapper();
     if (iVar1 == 0) {
       pcVar2 = (cls_10595818 *)init_singleton_object_103cc008();
@@ -80,7 +81,7 @@ cls_10595818 * dispatch_mode_transition_103c8c3a(cls_10595818 *param_1,int param
   if (param_1->field_0x1c == 0x1040010) {
     iVar1 = param_1->field_0x18;
     if (iVar1 == 0x10) {
-      get_or_create_singleton_object_104fb12e();
+      img_proc_subsys_mgr_get_instance();
       iVar1 = debug_mode_wrapper();
       if (iVar1 == 0) {
         pcVar2 = (cls_10595818 *)init_singleton_object_103cc008();

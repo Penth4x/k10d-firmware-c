@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 void serialize_state_to_buffer(uint32_t param_1,int param_2)
 
@@ -28,7 +29,7 @@ void serialize_state_to_buffer(uint32_t param_1,int param_2)
   
   if (cRam800134c8 != '\0') {
     cRam800134c8 = '\0';
-    iVar2 = get_or_create_singleton_object_104fb12e();
+    iVar2 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     iVar5 = *(int *)(iVar2 + 0x78);
     uVar1 = *(ushort *)(iVar5 + 0x14);
     puVar3 = *(uint16_t **)(iVar5 + 0x18);

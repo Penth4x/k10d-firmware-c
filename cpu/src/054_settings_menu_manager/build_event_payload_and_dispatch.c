@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 
 uint build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param_3)
 
@@ -45,7 +46,7 @@ uint build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param
     }
   }
   else {
-    iVar3 = get_or_create_singleton_object_104fb12e();
+    iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     uVar4 = query_object_byte_property_104f1ab6(*(int *)(iVar3 + 0x74));
     if (uVar4 == 3) {
       uVar6 = 0;

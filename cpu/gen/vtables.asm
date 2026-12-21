@@ -8242,15 +8242,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d436c_delete
+	.DATA.L	_img_proc_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_composite_object_members_104fb166
+	.DATA.L	_img_proc_subsys_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_reset_all_subobject_states
+	.DATA.L	_img_proc_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_twenty_one_members
+	.DATA.L	_img_proc_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_release_subobject_references
+	.DATA.L	_img_proc_subsys_mgr_launch_tasks
 	.SECTION	VT_105d439c, CONST, LOCATE=0x105d439c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

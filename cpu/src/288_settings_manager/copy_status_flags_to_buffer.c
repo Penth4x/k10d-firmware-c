@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "aligned_pool_buf.h"
 
 void copy_status_flags_to_buffer(int param_1)
@@ -27,7 +28,7 @@ void copy_status_flags_to_buffer(int param_1)
   aligned_pool_buf_release((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)(param_1 + 0x1dc)));
   test_mode_state_reset(*(void **)(param_1 + 500));
   field_setter(*(int *)(param_1 + 500) + 0x164,0xb0,1);
-  iVar1 = get_or_create_singleton_object_104fb12e();
+  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
   if (uVar2 != 0) {
     iVar1 = *(int *)(param_1 + 500) + 0x164;

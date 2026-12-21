@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
@@ -40,7 +41,7 @@ uint32_t collect_exposure_settings(void)
   iVar1 = camera_settings_mgr_get_instance();
   pvVar9 = *(void **)(iVar1 + 0x18);
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar9));
-  iVar1 = get_or_create_singleton_object_104fb12e();
+  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
   if (uVar2 == 0) {
     iVar1 = 0x51;

@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_subsys_mgr.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
@@ -42,7 +43,7 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
   
   iVar2 = cpucom_cam_ctrl_mgr_instance();
   cpucom_cam_ctrl_write_exposure_settings((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(iVar2 + 4)),param_1->field_0x8);
-  iVar2 = get_or_create_singleton_object_104fb12e();
+  iVar2 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
   iVar9 = *(int *)(iVar2 + 0x74);
   param_1->field_0xc = param_2;
   param_1->field_0x32 = 0xff;
