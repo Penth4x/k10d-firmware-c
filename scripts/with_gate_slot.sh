@@ -1,0 +1,120 @@
+#!/bin/bash
+# with_gate_slot.sh -- run a heavy gate holding one of K10D_GATE_SLOTS slot locks.
+#
+#   scripts/with_gate_slot.sh bash scripts/run_gnu_gate.sh gnu-out/candidate_inplace.BIN <label>
+#
+# replaces the single global lock
+#
+#   flock /tmp/k10d_heavy_gate.lock bash scripts/run_gnu_gate.sh ...
+#
+# Slot 0 IS /tmp/k10d_heavy_gate.lock, so jobs still queued the old way share the same budget:
+# at most K10D_GATE_SLOTS gates run at once, whichever way they were started.  A gate is not
+# single-core (check_clang_tidy_gate.py runs 16 jobs, etr.py fdiff has been seen at ~14 GB), so
+# keep the slot count small; the default is 2.
+#
+# Two gates writing the same output directory (/dev/shm/gate_<label>, or GATE_OUTDIR) would
+# corrupt each other once they can run concurrently, so a gate whose output directory is already
+# held by another helper-run gate is refused (exit 75) instead of queued.
+#
+# Environment:
+#   K10D_GATE_SLOTS  number of slots (default 2)
+#   K10D_GATE_LOCK   lock-path prefix (default /tmp/k10d_heavy_gate): slot 0 = <prefix>.lock,
+#                    slot i = <prefix>_<i>.lock, output-directory locks = <prefix>_out_<name>.lock
+#
+#   scripts/with_gate_slot.sh --self-test     checks the concurrency bound and the duplicate refusal
+set -u
+
+PREFIX="${K10D_GATE_LOCK:-/tmp/k10d_heavy_gate}"
+SLOTS="${K10D_GATE_SLOTS:-2}"
+
+slot_path() { if [ "$1" -eq 0 ]; then echo "$PREFIX.lock"; else echo "${PREFIX}_$1.lock"; fi; }
+
+# the output directory run_gnu_gate.sh will use for this command line, or empty if none
+gate_outdir() {
+    if [ -n "${GATE_OUTDIR:-}" ]; then echo "$GATE_OUTDIR"; return; fi
+    local i=0 args=("$@")
+    for ((i = 0; i < ${#args[@]}; i++)); do
+        case "${args[$i]}" in
+            */run_gnu_gate.sh|run_gnu_gate.sh) echo "/dev/shm/gate_${args[$((i + 2))]:-gnu}"; return ;;
+        esac
+    done
+}
+
+run() {
+    [ $# -ge 1 ] || { echo "usage: $0 <command> [args...] | --self-test" >&2; exit 2; }
+    [[ "$SLOTS" =~ ^[1-9][0-9]*$ ]] || { echo "[gate-slot] bad K10D_GATE_SLOTS='$SLOTS'" >&2; exit 2; }
+
+    local out; out="$(gate_outdir "$@")"
+    if [ -n "$out" ]; then
+        local olock="${PREFIX}_out_$(printf '%s' "$out" | tr -c 'A-Za-z0-9._-' '_').lock"
+        exec {ofd}>>"$olock" || exit 2
+        if ! flock -n "$ofd"; then
+            echo "[gate-slot] REFUSED: another gate already owns $out (lock $olock); one of them is a duplicate" >&2
+            exit 75
+        fi
+    fi
+
+    local waited=0
+    while :; do
+        local i
+        for ((i = 0; i < SLOTS; i++)); do
+            local p; p="$(slot_path "$i")"
+            exec {fd}>>"$p" || exit 2
+            if flock -n "$fd"; then
+                echo "[gate-slot] slot $i/$SLOTS ($p) after ${waited}s: $*" >&2
+                "$@"
+                exit $?          # the lock fds close with the shell
+            fi
+            exec {fd}>&-
+        done
+        sleep 2; waited=$((waited + 2))
+    done
+}
+
+self_test() {
+    ST_DIR="$(mktemp -d)"; trap 'rm -rf "$ST_DIR"' EXIT
+    local t="$ST_DIR"
+    export K10D_GATE_LOCK="$t/gate" K10D_GATE_SLOTS=2
+    local job="$t/job.sh"
+    cat > "$job" <<'EOF'
+#!/bin/bash
+echo "$(date +%s.%N) +1" >> "$1"; sleep 1.5; echo "$(date +%s.%N) -1" >> "$1"
+EOF
+    chmod +x "$job"
+    # burst: one old-style holder of slot 0 + 5 helper jobs; echo "<jobs> <peak concurrency>"
+    burst() {
+        local ev="$t/events.$1"; : > "$ev"
+        ( flock "$K10D_GATE_LOCK.lock" "$job" "$ev" ) &
+        sleep 0.2
+        local k
+        for k in 1 2 3 4 5; do GATE_OUTDIR="$t/out$1.$k" "$0" "$job" "$ev" 2>>"$t/log" & done
+        wait
+        echo "$(grep -c '+1' "$ev") $(sort -n "$ev" | awk '{c += $2; if (c > m) m = c} END {print m + 0}')"
+    }
+    local n peak
+    read -r n peak < <(burst a)
+    echo "self-test: $n jobs ran, peak concurrency $peak (limit 2, one held slot 0 the old way)"
+    [ "$n" -eq 6 ] && [ "$peak" -eq 2 ] || { echo "self-test FAIL"; cat "$t/log"; exit 1; }
+    # negative control: the same burst with 3 slots must measure 3, or the peak counter proves nothing
+    read -r n peak < <(K10D_GATE_SLOTS=3 burst b)
+    echo "self-test: control with 3 slots -> peak $peak (expect 3)"
+    [ "$n" -eq 6 ] && [ "$peak" -eq 3 ] || { echo "self-test FAIL (control)"; cat "$t/log"; exit 1; }
+
+    # a second gate on the same output directory is refused, not queued
+    GATE_OUTDIR="$t/dup" "$0" sleep 2 2>/dev/null &
+    sleep 0.3
+    GATE_OUTDIR="$t/dup" "$0" true 2>/dev/null; local rc=$?
+    wait
+    echo "self-test: duplicate output directory -> exit $rc (expect 75)"
+    [ "$rc" -eq 75 ] || { echo "self-test FAIL"; exit 1; }
+    # and the label form of the same check
+    "$0" bash -c 'sleep 2' run_gnu_gate.sh x.BIN lbl 2>/dev/null &
+    sleep 0.3
+    "$0" true run_gnu_gate.sh x.BIN lbl 2>/dev/null; rc=$?
+    wait
+    echo "self-test: duplicate label -> exit $rc (expect 75)"
+    [ "$rc" -eq 75 ] || { echo "self-test FAIL"; exit 1; }
+    echo "self-test PASS"
+}
+
+if [ "${1:-}" = "--self-test" ]; then self_test; else run "$@"; fi
