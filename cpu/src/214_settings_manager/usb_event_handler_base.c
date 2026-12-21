@@ -12,12 +12,11 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b7d6c; returns param_1
  * @end */
-void usb_event_handler_base_new(cls_105b7d6c *param_1)
-
+void usb_event_handler_base_new(UsbEventHandlerBase *self)
 {
-  if ((param_1 != (cls_105b7d6c *)0x0) ||
-     (param_1 = (cls_105b7d6c *)heap_alloc((void *)4), param_1 != (cls_105b7d6c *)0x0)) {
-    param_1->field_0x0 = 0x105b7d6c/*ROM*/;
+  if ((self != (UsbEventHandlerBase *)0x0) ||
+     (self = (UsbEventHandlerBase *)heap_alloc((void *)sizeof(UsbEventHandlerBase)), self != (UsbEventHandlerBase *)0x0)) {
+    self->vtable = 0x105b7d6c/*ROM*/;
   }
   return;
 }
@@ -35,11 +34,10 @@ void usb_event_handler_base_new(cls_105b7d6c *param_1)
  *   slot 1 of cls_105b7d6c and is invoked by cls_105bca70_delete, indicating it is a base-
  *   class or member destructor.
  * @end */
-void usb_event_handler_base_delete(uint32_t *param_1,uint param_2)
-
+void usb_event_handler_base_delete(UsbEventHandlerBase *self, uint param_2)
 {
-  if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x105b7d6c/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbEventHandlerBase *)0x0) && (self->vtable = 0x105b7d6c/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -52,7 +50,6 @@ void usb_event_handler_base_delete(uint32_t *param_1,uint param_2)
  *   is no longer executed.
  * @end */
 uint32_t usb_event_handler_base_default_ok(void)
-
 {
   return 1;
 }

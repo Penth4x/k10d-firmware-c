@@ -28,6 +28,6 @@ bool dispatch_state_handler(int *param_1, int param_2, uint32_t param_x2)
     bVar3 = set_flag_if_param_is_two(param_1,param_2);
     uVar2 = (uint)bVar3;
   }
-  bVar3 = usb_fsm_base_set_state(param_1,uVar2);
+  bVar3 = usb_fsm_base_set_state((UsbFsmBase *)(uintptr_t)(param_1),uVar2);
   return bVar3;
 }

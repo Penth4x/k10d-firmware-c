@@ -69,7 +69,7 @@ void usb_msc_session_start(UsbMscSession *self)
 {
   scsi_cmd_mgr_get_instance();
   scsi_cmd_mgr_start_noop((ScsiCmdMgr *)0x0);
-  usb_fsm_base_reset_and_start((uint32_t *)self->bot_fsm);
+  usb_fsm_base_reset_and_start((UsbFsmBase *)(uintptr_t)((uint32_t *)self->bot_fsm));
   return;
 }
 

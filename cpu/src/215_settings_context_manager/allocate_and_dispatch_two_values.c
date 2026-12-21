@@ -22,7 +22,7 @@ void allocate_and_dispatch_two_values(uint32_t param_1,uint32_t param_2,uint32_t
   *puVar2 = uVar4;
   uVar4 = read_table_entry_field(pvVar1,(uint)bRam105b8201);
   *puVar3 = uVar4;
-  usb_task_mgr_init_luns(param_2,puVar2,puVar3,1);
+  usb_task_mgr_init_luns((UsbTaskMgr *)(uintptr_t)(param_2), (void **)(puVar2), (void **)(puVar3), 1);
   call_handler_with_fetched_arg_104b3e4a(param_3,1);
   heap_free_2((void *)puVar3);
   heap_free_2((void *)puVar2);

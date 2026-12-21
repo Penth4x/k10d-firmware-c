@@ -22,7 +22,7 @@ void dispatch_two_param_to_two_objects(uint32_t param_1,uint32_t param_2)
   
   uVar1 = get_or_init_sram_block_104b3d52();
   forward_param_to_helper_104b3e2c(uVar1,param_2);
-  uVar1 = usb_task_mgr_get_instance();
-  usb_task_mgr_set_transport((int *)(uVar1), (uint32_t)(param_2));
+  uVar1 = (uint32_t)(uintptr_t)usb_task_mgr_get_instance();
+  usb_task_mgr_set_transport((UsbTaskMgr *)(uintptr_t)((int *)(uVar1)), (void *)(uintptr_t)(param_2));
   return;
 }

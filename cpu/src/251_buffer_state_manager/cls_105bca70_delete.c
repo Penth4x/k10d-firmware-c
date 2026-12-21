@@ -20,7 +20,7 @@ void cls_105bca70_delete(uint32_t *param_1,uint param_2)
     param_1[1] = 0x105bcab8/*ROM*/;
     param_1[2] = 0x105bca58/*ROM*/;
     param_1[1] = 0x105bca40/*ROM*/;
-    usb_event_handler_base_delete(param_1,0);
+    usb_event_handler_base_delete((UsbEventHandlerBase *)(uintptr_t)(param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

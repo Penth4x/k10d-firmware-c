@@ -22,7 +22,7 @@ uint32_t invoke_virtual_slot_two_and_three(cls_105c26f0 *param_1)
   uint32_t uVar1;
   int iVar2;
   
-  usb_fsm_base_reset_and_start((void*)(param_1->field_0x8));
+  usb_fsm_base_reset_and_start((UsbFsmBase *)(uintptr_t)((void*)(param_1->field_0x8)));
   iVar2 = *(int *)param_1->field_0xc;
   uVar1 = (((vtbl_entry*)(iVar2))[2].fn)
                     ((void *)((int)param_1->field_0xc + (int)((vtbl_entry*)(iVar2))[2].adj));

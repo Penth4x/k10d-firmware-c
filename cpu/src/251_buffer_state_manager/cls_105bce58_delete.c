@@ -17,7 +17,7 @@ void cls_105bce58_delete(cls_105bce58 *param_1,uint param_2)
 {
   if (param_1 != (cls_105bce58 *)0x0) {
     param_1->field_0x8 = 0x105bce58/*ROM*/;
-    usb_fsm_base_delete((int)param_1,0);
+    usb_fsm_base_delete((UsbFsmBase *)(uintptr_t)((int)param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

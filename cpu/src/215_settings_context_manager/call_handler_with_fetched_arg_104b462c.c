@@ -22,6 +22,6 @@ void call_handler_with_fetched_arg_104b462c(uint32_t param_1,uint32_t param_2,ui
   uint32_t uVar1;
   
   uVar1 = call_two_helpers_and_return_104b3df8();
-  usb_task_mgr_set_callback((int *)(param_3), (uint32_t)(uVar1));
+  usb_task_mgr_set_callback((UsbTaskMgr *)(uintptr_t)((int *)(param_3)), (void *)(uintptr_t)(uVar1));
   return;
 }

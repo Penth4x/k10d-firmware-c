@@ -19,6 +19,6 @@ uint32_t call_two_helpers_and_return_104b45e6(void)
 {
   uint32_t uVar1;
   
-  uVar1 = usb_task_mgr_get_vendor_iface((int)(usb_task_mgr_get_instance()));
+  uVar1 = (uint32_t)(uintptr_t)usb_task_mgr_get_vendor_iface((UsbTaskMgr *)(uintptr_t)((int)(usb_task_mgr_get_instance())));
   return uVar1;
 }

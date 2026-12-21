@@ -1,7 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_fsm_base.h"
 #include "usb_buf_util.h"
 #include "usb_event_task.h"
 
@@ -14,47 +13,46 @@
  * summary:
  *   VERIFIED: heap_alloc(0x6c) when NULL; stores vtable 0x105b7994; returns param_1
  * @end */
-int usb_event_task_new(uint32_t *param_1,uint8_t param_2)
-
+UsbEventTask *usb_event_task_new(UsbEventTask *self, uint8_t max_modes)
 {
   int iVar1;
   uint32_t uVar2;
-  
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x6c), param_1 != (uint32_t *)0x0)) {
-    cls_105a2c1c_new((cls_105a2c1c *)param_1);
-    cls_1059e4e0_new(param_1 + 5);
-    cls_105b827c_new((cls_105b827c *)(param_1 + 6));
-    cls_105d8ae4_new((cls_105d8ae4 *)(param_1 + 7));
-    param_1[4] = 0x105b7994/*ROM*/;
-    param_1[5] = 0x105b7a3c/*ROM*/;
-    param_1[6] = 0x105b7a64/*ROM*/;
-    param_1[7] = 0x105b7ae4/*ROM*/;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    *(uint8_t *)(param_1 + 10) = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-    param_1[0xd] = 0;
-    *(uint8_t *)(param_1 + 0xe) = param_2;
-    param_1[0xf] = 0;
-    param_1[0x10] = 0;
-    param_1[0x11] = 0;
-    param_1[0x12] = 0;
-    param_1[0x13] = 0;
-    param_1[0x14] = 0;
-    *(uint8_t *)(param_1 + 0x15) = 0;
-    param_1[0x16] = 0;
-    iVar1 = usb_buf_div_pow2(0x200,4,1);
+
+  if ((self != (UsbEventTask *)0x0) ||
+     (self = (UsbEventTask *)heap_alloc((void *)sizeof(UsbEventTask)), self != (UsbEventTask *)0x0)) {
+    cls_105a2c1c_new((cls_105a2c1c *)self);
+    cls_1059e4e0_new(&self->vtable_14);
+    cls_105b827c_new((cls_105b827c *)&self->vtable_18);
+    cls_105d8ae4_new((cls_105d8ae4 *)&self->vtable_1c);
+    self->vtable = 0x105b7994/*ROM*/;
+    self->vtable_14 = 0x105b7a3c/*ROM*/;
+    self->vtable_18 = 0x105b7a64/*ROM*/;
+    self->vtable_1c = 0x105b7ae4/*ROM*/;
+    self->active_mode = 0;
+    self->pending_mode = 0;
+    self->connected = 0;
+    self->transport_cb = (void *)0x0;
+    self->status_cb = (void *)0x0;
+    self->evt_flag = (void *)0x0;
+    self->max_modes = max_modes;
+    self->mode_ids = (uint32_t *)0x0;
+    self->mode_fsms = (UsbFsmBase **)0x0;
+    self->mode_hooks = (void **)0x0;
+    self->active_fsm = (UsbFsmBase *)0x0;
+    self->active_hook = (void *)0x0;
+    self->xfer_arg = 0;
+    self->ep_num = 0;
+    self->ep_arg = 0;
+    iVar1 = usb_buf_div_pow2(0x200, 4, 1);
     uVar2 = heap_alloc_2(iVar1 << 2);
-    param_1[0x17] = uVar2;
-    param_1[0x18] = 0;
-    iVar1 = usb_buf_div_pow2(0x200,4,1);
+    self->rx_buf = (uint32_t *)(uintptr_t)uVar2;
+    self->rx_len = 0;
+    iVar1 = usb_buf_div_pow2(0x200, 4, 1);
     uVar2 = heap_alloc_2(iVar1 << 2);
-    param_1[0x19] = uVar2;
-    param_1[0x1a] = 0;
+    self->ctrl_buf = (uint32_t *)(uintptr_t)uVar2;
+    self->ctrl_len = 0;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7994_delete @ 0x104afad0
@@ -66,20 +64,19 @@ int usb_event_task_new(uint32_t *param_1,uint8_t param_2)
  * summary:
  *   VERIFIED: stores vtable 0x105b7994 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_event_task_delete(cls_105b7994 *param_1,uint param_2)
-
+void usb_event_task_delete(UsbEventTask *self, uint param_2)
 {
-  if (param_1 != (cls_105b7994 *)0x0) {
-    param_1->field_0x10 = (uintptr_t)((void *)0x105b7994/*ROM*/);
-    param_1->field_0x14 = 0x105b7a3c/*ROM*/;
-    param_1->field_0x18 = 0x105b7a64/*ROM*/;
-    param_1->field_0x1c = 0x105b7ae4/*ROM*/;
-    cls_105d8ae4_delete(&param_1->field_0x1c,0);
-    cls_105b827c_delete((cls_105b827c *)&param_1->field_0x18,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
-    cls_105a2c1c_delete(param_1,0);
+  if (self != (UsbEventTask *)0x0) {
+    self->vtable = 0x105b7994/*ROM*/;
+    self->vtable_14 = 0x105b7a3c/*ROM*/;
+    self->vtable_18 = 0x105b7a64/*ROM*/;
+    self->vtable_1c = 0x105b7ae4/*ROM*/;
+    cls_105d8ae4_delete(&self->vtable_1c, 0);
+    cls_105b827c_delete((cls_105b827c *)&self->vtable_18, 0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable_14, 0);
+    cls_105a2c1c_delete((cls_105b7994 *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -89,37 +86,35 @@ void usb_event_task_delete(cls_105b7994 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_event_task_alloc_slots(cls_105b7994 *param_1)
-
+uint32_t usb_event_task_alloc_slots(UsbEventTask *self)
 {
   uint uVar1;
   uint32_t *puVar2;
   int iVar3;
-  
+
   puVar2 = (uint32_t *)cls_105a2af8_new((cls_105a2af8 *)0x0);
-  param_1->field_0x34 = (uintptr_t)(puVar2);
+  self->evt_flag = (void *)puVar2;
   if (puVar2 != (uint32_t *)0x0) {
-    wait_flg_obj(puVar2,0);
-    iVar3 = heap_alloc_2((uint)param_1->field_0x38 << 2);
-    param_1->field_0x3c = iVar3;
+    wait_flg_obj(puVar2, 0);
+    iVar3 = (int)heap_alloc_2((uint)self->max_modes << 2);
+    self->mode_ids = (uint32_t *)(uintptr_t)iVar3;
     if (iVar3 != 0) {
-      iVar3 = heap_alloc_2((uint)param_1->field_0x38 << 2);
-      param_1->field_0x40 = iVar3;
+      iVar3 = (int)heap_alloc_2((uint)self->max_modes << 2);
+      self->mode_fsms = (UsbFsmBase **)(uintptr_t)iVar3;
       if (iVar3 != 0) {
-        iVar3 = heap_alloc_2((uint)param_1->field_0x38 << 2);
-        param_1->field_0x44 = iVar3;
+        iVar3 = (int)heap_alloc_2((uint)self->max_modes << 2);
+        self->mode_hooks = (void **)(uintptr_t)iVar3;
         if (iVar3 != 0) {
           uVar1 = 0;
-          if (param_1->field_0x38 != 0) {
+          if (self->max_modes != 0) {
             do {
-              iVar3 = uVar1 * 4;
-              *(uint32_t *)(param_1->field_0x3c + iVar3) = 0;
-              *(uint32_t *)(param_1->field_0x40 + iVar3) = 0;
-              *(uint32_t *)(param_1->field_0x44 + iVar3) = 0;
+              self->mode_ids[uVar1] = 0;
+              self->mode_fsms[uVar1] = (UsbFsmBase *)0x0;
+              self->mode_hooks[uVar1] = (void *)0x0;
               uVar1 = uVar1 + 1 & 0xff;
-            } while (uVar1 < param_1->field_0x38);
+            } while (uVar1 < self->max_modes);
           }
-          alloc_pool_and_init_task((cls_105a2c1c *)param_1,0x12,0x2000,4);
+          alloc_pool_and_init_task((cls_105a2c1c *)self, 0x12, 0x2000, 4);
           return 1;
         }
       }
@@ -132,32 +127,31 @@ uint32_t usb_event_task_alloc_slots(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_event_task_start_all(cls_105b7994 *param_1)
-
+uint32_t usb_event_task_start_all(UsbEventTask *self)
 {
   int *piVar1;
   int iVar2;
   uint uVar3;
-  
-  param_1->field_0x50 = 0;
-  param_1->field_0x58 = 0;
-  param_1->field_0x60 = 0;
-  param_1->field_0x68 = 0;
+
+  self->xfer_arg = 0;
+  self->ep_arg = 0;
+  self->rx_len = 0;
+  self->ctrl_len = 0;
   uVar3 = 0;
-  if (param_1->field_0x38 != 0) {
+  if (self->max_modes != 0) {
     do {
-      if (*(int *)(param_1->field_0x40 + uVar3 * 4) == 0) {
+      if (self->mode_fsms[uVar3] == (UsbFsmBase *)0x0) {
         return 0;
       }
-      usb_fsm_base_reset_and_start(*(uint32_t **)(param_1->field_0x40 + uVar3 * 4));
-      piVar1 = *(int **)(param_1->field_0x44 + uVar3 * 4);
+      usb_fsm_base_reset_and_start(self->mode_fsms[uVar3]);
+      piVar1 = (int *)self->mode_hooks[uVar3];
       if ((piVar1 != (int *)0x0) &&
-         (iVar2 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),
+         (iVar2 = (((vtbl_entry *)(*piVar1))[2].fn)((int)((vtbl_entry *)(*piVar1))[2].adj + (int)(uintptr_t)piVar1),
          iVar2 == 0)) {
         return 0;
       }
       uVar3 = uVar3 + 1 & 0xff;
-    } while (uVar3 < param_1->field_0x38);
+    } while (uVar3 < self->max_modes);
   }
   return 1;
 }
@@ -166,17 +160,16 @@ uint32_t usb_event_task_start_all(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_teardown(cls_105b7994 *param_1)
-
+void usb_event_task_teardown(UsbEventTask *self)
 {
   uint32_t *puVar1;
-  
-  if (param_1->field_0x40 != 0) {
-    heap_free_2((cls_105c0074 *)(param_1->field_0x40));
+
+  if (self->mode_fsms != (UsbFsmBase **)0x0) {
+    heap_free_2((cls_105c0074 *)self->mode_fsms);
   }
-  puVar1 = (uint32_t *)(param_1->field_0x34);
+  puVar1 = (uint32_t *)self->evt_flag;
   if (puVar1 != (uint32_t *)0x0) {
-    (((vtbl_entry*)(puVar1[1]))[1].fn)((int)*(short *)(puVar1[1] + 8) + (int)puVar1,3);
+    (((vtbl_entry *)(puVar1[1]))[1].fn)((int)*(short *)(puVar1[1] + 8) + (int)(uintptr_t)puVar1, 3);
   }
   return;
 }
@@ -188,32 +181,29 @@ void usb_event_task_teardown(cls_105b7994 *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_event_task_register_mode(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
-
+uint32_t usb_event_task_register_mode(UsbEventTask *self, uint32_t mode_id, UsbFsmBase *fsm, void *hook)
 {
   uint uVar1;
-  int iVar2;
-  int *piVar3;
-  
-  piVar3 = *(int **)(param_1 + 0x3c);
+  uint32_t *puVar3;
+
+  puVar3 = self->mode_ids;
   uVar1 = 0;
-  if (*(char *)(param_1 + 0x38) != '\0') {
+  if (self->max_modes != 0) {
     do {
-      if (*piVar3 == 0) {
-        iVar2 = uVar1 * 4;
-        *(uint32_t *)(*(int *)(param_1 + 0x3c) + iVar2) = param_2;
-        *(uint32_t *)(*(int *)(param_1 + 0x40) + iVar2) = param_3;
-        *(uint32_t *)(*(int *)(param_1 + 0x44) + iVar2) = param_4;
-        if (*(int *)(param_1 + 0x20) == 0) {
-          *(uint32_t *)(param_1 + 0x20) = param_2;
-          *(uint32_t *)(param_1 + 0x48) = param_3;
-          *(uint32_t *)(param_1 + 0x4c) = param_4;
+      if (*puVar3 == 0) {
+        self->mode_ids[uVar1] = mode_id;
+        self->mode_fsms[uVar1] = fsm;
+        self->mode_hooks[uVar1] = hook;
+        if (self->active_mode == 0) {
+          self->active_mode = mode_id;
+          self->active_fsm = fsm;
+          self->active_hook = hook;
         }
         return 1;
       }
       uVar1 = uVar1 + 1 & 0xff;
-      piVar3 = piVar3 + 1;
-    } while (uVar1 < *(byte *)(param_1 + 0x38));
+      puVar3 = puVar3 + 1;
+    } while (uVar1 < self->max_modes);
   }
   return 0;
 }
@@ -222,10 +212,9 @@ uint32_t usb_event_task_register_mode(int param_1,uint32_t param_2,uint32_t para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0001(cls_105b7994 *param_1)
-
+void usb_event_task_sig_0001(UsbEventTask *self)
 {
-  set_flg_obj((void *)param_1->field_0x34, 0x1);
+  set_flg_obj(self->evt_flag, 0x1);
   return;
 }
 
@@ -233,10 +222,9 @@ void usb_event_task_sig_0001(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0002(cls_105b7994 *param_1)
-
+void usb_event_task_sig_0002(UsbEventTask *self)
 {
-  set_flg_obj((void *)param_1->field_0x34, 0x2);
+  set_flg_obj(self->evt_flag, 0x2);
   return;
 }
 
@@ -244,11 +232,10 @@ void usb_event_task_sig_0002(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0004(cls_105b7994 *param_1,uint32_t param_2)
-
+void usb_event_task_sig_0004(UsbEventTask *self, uint32_t mode)
 {
-  param_1->field_0x24 = param_2;
-  set_flg_obj((void *)param_1->field_0x34, 0x4);
+  self->pending_mode = mode;
+  set_flg_obj(self->evt_flag, 0x4);
   return;
 }
 
@@ -256,10 +243,9 @@ void usb_event_task_sig_0004(cls_105b7994 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0008(cls_105b7994 *param_1)
-
+void usb_event_task_sig_0008(UsbEventTask *self)
 {
-  set_flg_obj((void *)param_1->field_0x34, 0x8);
+  set_flg_obj(self->evt_flag, 0x8);
   return;
 }
 
@@ -267,11 +253,10 @@ void usb_event_task_sig_0008(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0010(cls_105b7994 *param_1,uint32_t param_2)
-
+void usb_event_task_sig_0010(UsbEventTask *self, uint32_t arg)
 {
-  param_1->field_0x50 = param_2;
-  set_flg_obj((void *)param_1->field_0x34, 0x10);
+  self->xfer_arg = arg;
+  set_flg_obj(self->evt_flag, 0x10);
   return;
 }
 
@@ -279,11 +264,10 @@ void usb_event_task_sig_0010(cls_105b7994 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0020(cls_105b7994 *param_1,uint32_t param_2)
-
+void usb_event_task_sig_0020(UsbEventTask *self, uint32_t arg)
 {
-  param_1->field_0x50 = param_2;
-  set_flg_obj((void *)param_1->field_0x34, 0x20);
+  self->xfer_arg = arg;
+  set_flg_obj(self->evt_flag, 0x20);
   return;
 }
 
@@ -291,10 +275,9 @@ void usb_event_task_sig_0020(cls_105b7994 *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0040(cls_105b7994 *param_1)
-
+void usb_event_task_sig_0040(UsbEventTask *self)
 {
-  set_flg_obj((void *)param_1->field_0x34, 0x40);
+  set_flg_obj(self->evt_flag, 0x40);
   return;
 }
 
@@ -302,10 +285,9 @@ void usb_event_task_sig_0040(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0080(cls_105b7994 *param_1)
-
+void usb_event_task_sig_0080(UsbEventTask *self)
 {
-  set_flg_obj((void *)param_1->field_0x34, 0x80);
+  set_flg_obj(self->evt_flag, 0x80);
   return;
 }
 
@@ -313,14 +295,13 @@ void usb_event_task_sig_0080(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0100(cls_105b7994 *param_1,uint32_t *param_2,uint32_t param_3)
-
+void usb_event_task_sig_0100(UsbEventTask *self, uint32_t *buf, uint32_t len)
 {
   uint32_t uVar1;
-  
-  uVar1 = usb_buf_copy_words32((void *)param_1->field_0x5c,param_2,param_3,0x200);
-  param_1->field_0x60 = uVar1;
-  set_flg_obj((void *)param_1->field_0x34, 0x100);
+
+  uVar1 = usb_buf_copy_words32((void *)self->rx_buf, buf, len, 0x200);
+  self->rx_len = uVar1;
+  set_flg_obj(self->evt_flag, 0x100);
   return;
 }
 
@@ -328,12 +309,11 @@ void usb_event_task_sig_0100(cls_105b7994 *param_1,uint32_t *param_2,uint32_t pa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0200(cls_105b7994 *param_1,uint8_t param_2,uint32_t param_3)
-
+void usb_event_task_sig_0200(UsbEventTask *self, uint8_t ep, uint32_t arg)
 {
-  param_1->field_0x54 = param_2;
-  param_1->field_0x58 = param_3;
-  set_flg_obj((void *)param_1->field_0x34, 0x200);
+  self->ep_num = ep;
+  self->ep_arg = arg;
+  set_flg_obj(self->evt_flag, 0x200);
   return;
 }
 
@@ -341,12 +321,11 @@ void usb_event_task_sig_0200(cls_105b7994 *param_1,uint8_t param_2,uint32_t para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0400(cls_105b7994 *param_1,uint8_t param_2,uint32_t param_3)
-
+void usb_event_task_sig_0400(UsbEventTask *self, uint8_t ep, uint32_t arg)
 {
-  param_1->field_0x54 = param_2;
-  param_1->field_0x58 = param_3;
-  set_flg_obj((void *)param_1->field_0x34, 0x400);
+  self->ep_num = ep;
+  self->ep_arg = arg;
+  set_flg_obj(self->evt_flag, 0x400);
   return;
 }
 
@@ -354,14 +333,13 @@ void usb_event_task_sig_0400(cls_105b7994 *param_1,uint8_t param_2,uint32_t para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_0800(cls_105b7994 *param_1,uint32_t *param_2,uint32_t param_3)
-
+void usb_event_task_sig_0800(UsbEventTask *self, uint32_t *buf, uint32_t len)
 {
   uint32_t uVar1;
-  
-  uVar1 = usb_buf_copy_words32((uint32_t *)param_1->field_0x64,param_2,param_3,0x200);
-  param_1->field_0x68 = uVar1;
-  set_flg_obj((uint32_t *)param_1->field_0x34, 0x800);
+
+  uVar1 = usb_buf_copy_words32(self->ctrl_buf, buf, len, 0x200);
+  self->ctrl_len = uVar1;
+  set_flg_obj((uint32_t *)self->evt_flag, 0x800);
   return;
 }
 
@@ -372,15 +350,14 @@ void usb_event_task_sig_0800(cls_105b7994 *param_1,uint32_t *param_2,uint32_t pa
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_event_task_get_bus_state(int param_1)
-
+uint32_t usb_event_task_get_bus_state(UsbEventTask *self)
 {
   uint32_t uVar1;
   int iVar2;
-  
+
   uVar1 = 0;
-  if (*(int *)(param_1 + 0x48) != 0) {
-    iVar2 = *(int *)(*(int *)(param_1 + 0x48) + 4);
+  if (self->active_fsm != (UsbFsmBase *)0x0) {
+    iVar2 = self->active_fsm->state;
     if (iVar2 == 1) {
       uVar1 = 1;
     }
@@ -402,7 +379,6 @@ uint32_t usb_event_task_get_bus_state(int param_1)
  *   is no longer executed.
  * @end */
 uint32_t usb_event_task_stub_zero(void)
-
 {
   return 0;
 }
@@ -411,10 +387,9 @@ uint32_t usb_event_task_stub_zero(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_event_task_sig_1000(cls_105b7994 *param_1)
-
+void usb_event_task_sig_1000(UsbEventTask *self)
 {
-  set_flg_obj((void *)param_1->field_0x34, 0x1000);
+  set_flg_obj(self->evt_flag, 0x1000);
   return;
 }
 
@@ -422,22 +397,19 @@ void usb_event_task_sig_1000(cls_105b7994 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void usb_event_task_run(cls_105b7994 *param_1)
-
+void usb_event_task_run(UsbEventTask *self)
 {
   bool bVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   uint uStack_c;
-  
+
   iVar2 = 0;
   iVar3 = _DAT_105a2af0/*ROM*/;
 LAB_104afed8:
   uStack_c = 0;
-  bVar1 = usb_event_task_wait_flags((int)param_1,&uStack_c,iVar3);
+  bVar1 = usb_event_task_wait_flags(self, &uStack_c, iVar3);
   if (bVar1) goto LAB_104afeea;
   iVar2 = 0;
   goto LAB_104b0190;
@@ -460,108 +432,107 @@ LAB_104afeea:
                           if ((uStack_c & 0x800) == 0) {
                             if ((uStack_c & 0x1000) == 0) {
                               if ((((uStack_c & 1) != 0) &&
-                                  (uStack_c = uStack_c & 0xfffffffe, param_1->field_0x28 == '\0'))
-                                 && (iVar2 = *(int *)(param_1->field_0x48 + 8),
-                                    iVar2 = (((vtbl_entry*)(iVar2))[3].fn)
-                                                      (param_1->field_0x48 +
-                                                       (int)((vtbl_entry*)(iVar2))[3].adj), iVar2 == 1))
+                                  (uStack_c = uStack_c & 0xfffffffe, self->connected == 0))
+                                 && (iVar2 = (int)self->active_fsm->vtable,
+                                    iVar2 = (((vtbl_entry *)iVar2)[3].fn)
+                                                      ((int)(uintptr_t)self->active_fsm +
+                                                       (int)((vtbl_entry *)iVar2)[3].adj), iVar2 == 1))
                               {
-                                param_1->field_0x28 = '\x01';
-                                iVar4 = *(uint32_t*)(param_1->field_0x2c);
-                                (((vtbl_entry*)(iVar4))[5].fn)
-                                          ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar4))[5].adj)
-                                ;
+                                self->connected = 1;
+                                iVar4 = *(uint32_t *)self->transport_cb;
+                                (((vtbl_entry *)iVar4)[5].fn)
+                                          ((int)(uintptr_t)self->transport_cb + (int)((vtbl_entry *)iVar4)[5].adj);
                                 uStack_c = 0;
                                 bVar1 = false;
                                 goto LAB_104b018e;
                               }
                             }
                             else {
-                              iVar4 = *(uint32_t*)(param_1->field_0x4c);
-                              (((vtbl_entry*)(iVar4))[5].fn)
-                                        ((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar4))[5].adj);
+                              iVar4 = *(uint32_t *)self->active_hook;
+                              (((vtbl_entry *)iVar4)[5].fn)
+                                        ((int)(uintptr_t)self->active_hook + (int)((vtbl_entry *)iVar4)[5].adj);
                               uStack_c = uStack_c & 0xffffefff;
                             }
                           }
                           else {
                             uStack_c = uStack_c & 0xfffff7ff;
-                            iVar2 = *(uint32_t*)(param_1->field_0x4c);
-                            iVar2 = (((vtbl_entry*)(iVar2))[6].fn)
-                                              ((int)param_1->field_0x4c +
-                                               (int)((vtbl_entry*)(iVar2))[6].adj,param_1->field_0x64,
-                                               param_1->field_0x68);
+                            iVar2 = *(uint32_t *)self->active_hook;
+                            iVar2 = (((vtbl_entry *)iVar2)[6].fn)
+                                              ((int)(uintptr_t)self->active_hook +
+                                               (int)((vtbl_entry *)iVar2)[6].adj, self->ctrl_buf,
+                                               self->ctrl_len);
                           }
                         }
                         else {
-                          iVar4 = *(uint32_t*)(param_1->field_0x4c);
-                          (((vtbl_entry*)(iVar4))[4].fn)
-                                    ((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar4))[4].adj,
-                                     param_1->field_0x58);
+                          iVar4 = *(uint32_t *)self->active_hook;
+                          (((vtbl_entry *)iVar4)[4].fn)
+                                    ((int)(uintptr_t)self->active_hook + (int)((vtbl_entry *)iVar4)[4].adj,
+                                     self->ep_arg);
                           uStack_c = uStack_c & 0xfffffbff;
                         }
                       }
                       else {
-                        iVar4 = *(uint32_t*)(param_1->field_0x4c);
-                        (((vtbl_entry*)(iVar4))[3].fn)
-                                  ((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar4))[3].adj,
-                                   param_1->field_0x58);
+                        iVar4 = *(uint32_t *)self->active_hook;
+                        (((vtbl_entry *)iVar4)[3].fn)
+                                  ((int)(uintptr_t)self->active_hook + (int)((vtbl_entry *)iVar4)[3].adj,
+                                   self->ep_arg);
                         uStack_c = uStack_c & 0xfffffdff;
                       }
                     }
                     else {
                       uStack_c = 0;
-                      usb_event_task_select_mode((uint32_t)(param_1),param_1->field_0x24);
+                      usb_event_task_select_mode(self, self->pending_mode);
                     }
                   }
                   else {
                     uStack_c = uStack_c & 0xfffffeff;
-                    iVar2 = *(int *)(param_1->field_0x48 + 8);
-                    iVar2 = (((vtbl_entry*)(iVar2))[6].fn)
-                                      (param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[6].adj,
-                                       param_1->field_0x5c,param_1->field_0x60);
+                    iVar2 = (int)self->active_fsm->vtable;
+                    iVar2 = (((vtbl_entry *)iVar2)[6].fn)
+                                      ((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar2)[6].adj,
+                                       self->rx_buf, self->rx_len);
                   }
                 }
                 else {
                   uStack_c = uStack_c & 0xffffff7f;
-                  iVar2 = *(int *)(param_1->field_0x48 + 8);
-                  iVar2 = (((vtbl_entry*)(iVar2))[10].fn)
-                                    (param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[10].adj);
+                  iVar2 = (int)self->active_fsm->vtable;
+                  iVar2 = (((vtbl_entry *)iVar2)[10].fn)
+                                    ((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar2)[10].adj);
                 }
               }
               else {
                 uStack_c = uStack_c & 0xffffffbf;
-                iVar2 = *(int *)(param_1->field_0x48 + 8);
-                iVar2 = (((vtbl_entry*)(iVar2))[9].fn)
-                                  (param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[9].adj);
+                iVar2 = (int)self->active_fsm->vtable;
+                iVar2 = (((vtbl_entry *)iVar2)[9].fn)
+                                  ((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar2)[9].adj);
               }
             }
             else {
               uStack_c = uStack_c & 0xffffffdf;
-              iVar2 = *(int *)(param_1->field_0x48 + 8);
-              iVar2 = (((vtbl_entry*)(iVar2))[8].fn)
-                                (param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[8].adj,
-                                 param_1->field_0x50);
+              iVar2 = (int)self->active_fsm->vtable;
+              iVar2 = (((vtbl_entry *)iVar2)[8].fn)
+                                ((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar2)[8].adj,
+                                 self->xfer_arg);
             }
           }
           else {
             uStack_c = uStack_c & 0xffffffef;
-            iVar2 = *(int *)(param_1->field_0x48 + 8);
-            iVar2 = (((vtbl_entry*)(iVar2))[7].fn)
-                              (param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[7].adj,
-                               param_1->field_0x50);
+            iVar2 = (int)self->active_fsm->vtable;
+            iVar2 = (((vtbl_entry *)iVar2)[7].fn)
+                              ((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar2)[7].adj,
+                               self->xfer_arg);
           }
         }
         else {
           uStack_c = uStack_c & 0xfffffffd;
-          iVar3 = *(int *)(param_1->field_0x48 + 8);
-          (((vtbl_entry*)(iVar3))[4].fn)(param_1->field_0x48 + (int)((vtbl_entry*)(iVar3))[4].adj);
+          iVar3 = (int)self->active_fsm->vtable;
+          (((vtbl_entry *)iVar3)[4].fn)((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar3)[4].adj);
           iVar3 = 500;
         }
       }
       else {
         uStack_c = 0;
-        iVar2 = *(int *)(param_1->field_0x48 + 8);
-        iVar2 = (((vtbl_entry*)(iVar2))[5].fn)(param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[5].adj);
+        iVar2 = (int)self->active_fsm->vtable;
+        iVar2 = (((vtbl_entry *)iVar2)[5].fn)((int)(uintptr_t)self->active_fsm + (int)((vtbl_entry *)iVar2)[5].adj);
       }
     } while (uStack_c != 0);
     bVar1 = iVar2 == 0;
@@ -569,11 +540,11 @@ LAB_104afeea:
 LAB_104b018e:
   if (bVar1) {
 LAB_104b0190:
-    (((vtbl_entry*)(param_1->field_0x10))[4].fn)
-              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x10))[4].adj,0);
-    param_1->field_0x28 = '\0';
-    iVar3 = *(uint32_t*)(param_1->field_0x2c);
-    (((vtbl_entry*)(iVar3))[6].fn)((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[6].adj);
+    (((vtbl_entry *)(uintptr_t)self->vtable)[4].fn)
+              (((uint8_t *)self) + ((vtbl_entry *)(uintptr_t)self->vtable)[4].adj, 0);
+    self->connected = 0;
+    iVar3 = *(uint32_t *)self->transport_cb;
+    (((vtbl_entry *)iVar3)[6].fn)((int)(uintptr_t)self->transport_cb + (int)((vtbl_entry *)iVar3)[6].adj);
     iVar3 = _DAT_105a2af0/*ROM*/;
   }
   goto LAB_104afed8;
@@ -592,13 +563,12 @@ LAB_104b0190:
  *   is propagated to the caller. The specific roles of the sub-object and the two callees
  *   are not determinable from the provided information.
  * @end */
-bool usb_event_task_wait_flags(int param_1,void *param_2,int param_3)
-
+bool usb_event_task_wait_flags(UsbEventTask *self, void *out_flags, int timeout)
 {
   bool bVar1;
-  
-  bVar1 = eventflag_wai_flg(*(uint32_t **)(param_1 + 0x34),0xffffffff,param_2,param_3);
-  eventflag_clr_flg(*(uint32_t **)(param_1 + 0x34),0xffffffff);
+
+  bVar1 = eventflag_wai_flg((uint32_t *)self->evt_flag, 0xffffffff, out_flags, timeout);
+  eventflag_clr_flg((uint32_t *)self->evt_flag, 0xffffffff);
   return bVar1;
 }
 
@@ -616,27 +586,25 @@ bool usb_event_task_wait_flags(int param_1,void *param_2,int param_3)
  *   0x3c) on the object at 0x2c, passing the updated key. The specific camera subsystem is
  *   not identifiable from the code alone.
  * @end */
-void usb_event_task_select_mode(int param_1,int param_2)
-
+void usb_event_task_select_mode(UsbEventTask *self, uint32_t mode)
 {
   uint uVar1;
   int iVar2;
-  
-  if ((*(int *)(param_1 + 0x20) != param_2) && (uVar1 = 0, *(char *)(param_1 + 0x38) != '\0')) {
+
+  if ((self->active_mode != mode) && (uVar1 = 0, self->max_modes != 0)) {
     do {
-      iVar2 = uVar1 * 4;
-      if (*(int *)(*(int *)(param_1 + 0x3c) + iVar2) == param_2) {
-        *(uint32_t *)(param_1 + 0x48) = *(uint32_t *)(*(int *)(param_1 + 0x40) + iVar2);
-        *(uint32_t *)(param_1 + 0x4c) = *(uint32_t *)(*(int *)(param_1 + 0x44) + iVar2);
-        *(int *)(param_1 + 0x20) = param_2;
+      if (self->mode_ids[uVar1] == mode) {
+        self->active_fsm = self->mode_fsms[uVar1];
+        self->active_hook = self->mode_hooks[uVar1];
+        self->active_mode = mode;
         break;
       }
       uVar1 = uVar1 + 1 & 0xff;
-    } while (uVar1 < *(byte *)(param_1 + 0x38));
+    } while (uVar1 < self->max_modes);
   }
-  iVar2 = **(int **)(param_1 + 0x2c);
-  (((vtbl_entry*)(iVar2))[7].fn)
-            ((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar2))[7].adj,
-             *(uint32_t *)(param_1 + 0x20));
+  iVar2 = *(int *)self->transport_cb;
+  (((vtbl_entry *)iVar2)[7].fn)
+            ((int)(uintptr_t)self->transport_cb + (int)((vtbl_entry *)iVar2)[7].adj,
+             self->active_mode);
   return;
 }

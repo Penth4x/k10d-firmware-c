@@ -18,6 +18,6 @@ void call_four_unnamed_helpers(void)
 {
   get_or_init_sram_block_104b3d52();
   call_two_unnamed_helpers_104b3dda();
-  usb_task_mgr_diag_stack((uint32_t *)usb_task_mgr_get_instance());
+  usb_task_mgr_diag_stack((UsbTaskMgr *)(uintptr_t)((uint32_t *)usb_task_mgr_get_instance()));
   return;
 }

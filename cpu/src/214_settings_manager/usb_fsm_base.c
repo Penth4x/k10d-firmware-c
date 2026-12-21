@@ -12,14 +12,13 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b7da4; returns param_1
  * @end */
-void usb_fsm_base_new(cls_105b7da4 *param_1)
-
+void usb_fsm_base_new(UsbFsmBase *self)
 {
-  if ((param_1 != (cls_105b7da4 *)0x0) ||
-     (param_1 = (cls_105b7da4 *)heap_alloc((void *)0xc), param_1 != (cls_105b7da4 *)0x0)) {
-    param_1->field_0x8 = 0x105b7da4/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
+  if ((self != (UsbFsmBase *)0x0) ||
+     (self = (UsbFsmBase *)heap_alloc((void *)sizeof(UsbFsmBase)), self != (UsbFsmBase *)0x0)) {
+    self->vtable = 0x105b7da4/*ROM*/;
+    self->active = 0;
+    self->state = 0;
   }
   return;
 }
@@ -37,11 +36,10 @@ void usb_fsm_base_new(cls_105b7da4 *param_1)
  *   release the object. This is virtual slot 1 of cls_105b7da4 and follows the standard
  *   Cfront deleting-destructor idiom.
  * @end */
-void usb_fsm_base_delete(int param_1,uint param_2)
-
+void usb_fsm_base_delete(UsbFsmBase *self, uint param_2)
 {
-  if ((param_1 != 0) && (*(uint32_t *)(param_1 + 8) = 0x105b7da4/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbFsmBase *)0x0) && (self->vtable = 0x105b7da4/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -50,12 +48,11 @@ void usb_fsm_base_delete(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_fsm_base_reset_and_start(uint32_t *param_1)
-
+void usb_fsm_base_reset_and_start(UsbFsmBase *self)
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  (((vtbl_entry*)(param_1[2]))[2].fn)((int)((vtbl_entry*)(param_1[2]))[2].adj + (int)param_1);
+  self->active = 0;
+  self->state = 0;
+  (((vtbl_entry *)(uintptr_t)self->vtable)[2].fn)((int)((vtbl_entry *)(uintptr_t)self->vtable)[2].adj + (int)(uintptr_t)self);
   return;
 }
 
@@ -63,9 +60,8 @@ void usb_fsm_base_reset_and_start(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-bool usb_fsm_base_set_state(void *param_1,int param_2)
-
+bool usb_fsm_base_set_state(UsbFsmBase *self, int state)
 {
-  *(int *)((int)param_1 + 4) = param_2;
-  return param_2 != 0;
+  self->state = state;
+  return state != 0;
 }

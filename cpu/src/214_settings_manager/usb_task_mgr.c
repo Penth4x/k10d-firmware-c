@@ -1,10 +1,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_event_task.h"
-#include "usb_msc_session.h"
 #include "settings_snapshot.h"
 #include "settings_dispatcher_mgr.h"
+#include "usb_msc_session.h"
 #include "usb_task_mgr.h"
 
 /* @k10d get_sram_buffer_pointer @ 0x104b0288
@@ -19,15 +18,14 @@
  *   the buffer or the initialization helpers is not determinable from the provided
  *   pseudocode and unnamed callees.
  * @end */
-uint32_t usb_task_mgr_get_instance(void)
-
+UsbTaskMgr *usb_task_mgr_get_instance(void)
 {
   if (iRam80049208 == 0) {
     iRam80049208 = 1;
-    usb_task_mgr_new((void *)0x800491fc/*SDRAM*/);
+    usb_task_mgr_new((UsbTaskMgr *)0x800491fc/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800106b0/*SDRAM*/);
   }
-  return 0x800491fc/*SDRAM*/;
+  return (UsbTaskMgr *)0x800491fc/*SDRAM*/;
 }
 
 /* @k10d init_object_with_two_ids_104b02ba @ 0x104b02ba
@@ -43,39 +41,32 @@ uint32_t usb_task_mgr_get_instance(void)
  *   at 0x104afcb2 with arguments 1 and 2, respectively, passing values derived from puVar1
  *   and piVar2. Finally, it calls call_helper_on_field_at_offset_0x40 on piVar2.
  * @end */
-void usb_task_mgr_init(int *param_1,uint32_t param_2)
-
+void usb_task_mgr_init(UsbTaskMgr *self, uint32_t cfg)
 {
-  uint32_t *puVar1;
+  UsbMscSession *msc;
   int *piVar2;
-  int iVar3;
+  UsbEventTask *task;
   uint32_t uVar4;
   uint32_t uVar5;
-  
-  puVar1 = (uint32_t *)usb_msc_session_get_instance();
+
+  msc = usb_msc_session_get_instance();
   piVar2 = (int *)get_or_create_singleton_object_104ea7f6();
-  usb_msc_session_init((UsbMscSession *)(uintptr_t)(puVar1),param_2);
-  (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,param_2);
-  usb_task_mgr_init_vendor_ctx(param_1);
-  iVar3 = usb_event_task_new((uint32_t *)0x0,2);
-  *param_1 = iVar3;
-  (((vtbl_entry*)(*(int *)(iVar3 + 0x10)))[3].fn)(iVar3 + ((vtbl_entry*)(*(int *)(iVar3 + 0x10)))[3].adj,0);
-  usb_event_task_register_mode((int)(*param_1), (uint32_t)(1), (uint32_t)(*puVar1), (uint32_t)(0));
-  iVar3 = *param_1;
-  uVar4 = FUN_104eac02((int)(piVar2));
-  uVar5 = FUN_104eabfc((int)(piVar2));
-  usb_event_task_register_mode((int)(iVar3), (uint32_t)(2), (uint32_t)(uVar4), (uint32_t)(uVar5));
+  usb_msc_session_init(msc, cfg);
+  (((vtbl_entry *)(*piVar2))[2].fn)((int)((vtbl_entry *)(*piVar2))[2].adj + (int)(uintptr_t)piVar2, cfg);
+  usb_task_mgr_init_vendor_ctx(self);
+  task = usb_event_task_new((UsbEventTask *)0x0, 2);
+  self->event_task = task;
+  (((vtbl_entry *)(uintptr_t)task->vtable)[3].fn)((int)(uintptr_t)task + ((vtbl_entry *)(uintptr_t)task->vtable)[3].adj, 0);
+  usb_event_task_register_mode(self->event_task, 1, (UsbFsmBase *)msc->bot_fsm, (void *)0x0);
+  task = self->event_task;
+  uVar4 = FUN_104eac02((int)(uintptr_t)piVar2);
+  uVar5 = FUN_104eabfc((int)(uintptr_t)piVar2);
+  usb_event_task_register_mode(task, 2, (UsbFsmBase *)(uintptr_t)uVar4, (void *)(uintptr_t)uVar5);
   get_or_init_sram_block_104b3d52();
   uVar4 = call_two_helpers_and_return_104b3df8();
-  usb_msc_session_set_transport((UsbMscSession *)(uintptr_t)(puVar1),(void *)(uintptr_t)uVar4);
-  if (*param_1 == 0) {
-    iVar3 = 0;
-  }
-  else {
-    iVar3 = *param_1 + 0x1c;
-  }
-  FUN_104eab7a((int)(piVar2), (uint32_t)(iVar3));
-  call_helper_on_field_at_offset_0x40(piVar2,param_2);
+  usb_msc_session_set_transport(msc, (void *)(uintptr_t)uVar4);
+  FUN_104eab7a((int)(uintptr_t)piVar2, (uint32_t)(uintptr_t)(self->event_task == (UsbEventTask *)0x0 ? (void *)0x0 : (void *)&self->event_task->vtable_1c));
+  call_helper_on_field_at_offset_0x40(piVar2, cfg);
   return;
 }
 
@@ -91,14 +82,14 @@ void usb_task_mgr_init(int *param_1,uint32_t param_2)
  *   adjustment from offset 0x20 and a single argument of 0. The specific subsystem is not
  *   identifiable from the available callees.
  * @end */
-void usb_task_mgr_start(int *param_1, uint32_t param_x1)
-
+void usb_task_mgr_start(UsbTaskMgr *self, uint32_t param_x1)
 {
   int iVar1;
-  
-  usb_msc_session_start((UsbMscSession *)(uintptr_t)((uint32_t *)usb_msc_session_get_instance()));
-  iVar1 = *(int *)(*param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[4].fn)(*param_1 + (int)((vtbl_entry*)(iVar1))[4].adj,0);
+
+  (void)param_x1;
+  usb_msc_session_start(usb_msc_session_get_instance());
+  iVar1 = (int)self->event_task->vtable;
+  (((vtbl_entry *)iVar1)[4].fn)((int)(uintptr_t)self->event_task + (int)((vtbl_entry *)iVar1)[4].adj, 0);
   return;
 }
 
@@ -118,16 +109,15 @@ void usb_task_mgr_start(int *param_1, uint32_t param_x1)
  *   argument. Then calls get_or_init_sram_buffer_104af136 and release_three_object_handles
  *   unconditionally. The callees are unnamed, so the subsystem is unclear.
  * @end */
-void usb_task_mgr_teardown(int *param_1)
-
+void usb_task_mgr_teardown(UsbTaskMgr *self)
 {
-  int iVar1;
-  
-  iVar1 = *param_1;
-  if (iVar1 != 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0x10)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x10) + 8) + iVar1,3);
+  UsbEventTask *task;
+
+  task = self->event_task;
+  if (task != (UsbEventTask *)0x0) {
+    (((vtbl_entry *)(uintptr_t)task->vtable)[1].fn)(*(short *)((uintptr_t)task->vtable + 8) + (int)(uintptr_t)task, 3);
   }
-  usb_msc_session_teardown((UsbMscSession *)(uintptr_t)((int *)(uint32_t)usb_msc_session_get_instance()));
+  usb_msc_session_teardown(usb_msc_session_get_instance());
   return;
 }
 
@@ -141,10 +131,9 @@ void usb_task_mgr_teardown(int *param_1)
  *   as the sole argument to kernel_diag_taskstack. It is called as virtual method slot 5 of
  *   class cls_105b8204. No other operations or side effects are visible in the pseudocode.
  * @end */
-void usb_task_mgr_diag_stack(uint32_t *param_1)
-
+void usb_task_mgr_diag_stack(UsbTaskMgr *self)
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((*param_1)));
+  kernel_diag_taskstack((cls_105a2c1c *)self->event_task);
   return;
 }
 
@@ -155,10 +144,9 @@ void usb_task_mgr_diag_stack(uint32_t *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void usb_task_mgr_set_callback(int *param_1,uint32_t param_2)
-
+void usb_task_mgr_set_callback(UsbTaskMgr *self, void *cb)
 {
-  *(uint32_t *)(*param_1 + 0x30) = param_2;
+  self->event_task->status_cb = cb;
   return;
 }
 
@@ -169,10 +157,9 @@ void usb_task_mgr_set_callback(int *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void usb_task_mgr_set_transport(int *param_1,uint32_t param_2)
-
+void usb_task_mgr_set_transport(UsbTaskMgr *self, void *transport)
 {
-  *(uint32_t *)(*param_1 + 0x2c) = param_2;
+  self->event_task->transport_cb = transport;
   return;
 }
 
@@ -183,18 +170,12 @@ void usb_task_mgr_set_transport(int *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int usb_task_mgr_get_ep_iface(int *param_1)
-
+void *usb_task_mgr_get_ep_iface(UsbTaskMgr *self)
 {
-  int iVar1;
-  
-  if (*param_1 == 0) {
-    iVar1 = 0;
+  if (self->event_task == (UsbEventTask *)0x0) {
+    return (void *)0x0;
   }
-  else {
-    iVar1 = *param_1 + 0x18;
-  }
-  return iVar1;
+  return (void *)&self->event_task->vtable_18;
 }
 
 /* @k10d FUN_104b0436 @ 0x104b0436
@@ -204,18 +185,12 @@ int usb_task_mgr_get_ep_iface(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int usb_task_mgr_get_vendor_iface(int param_1)
-
+void *usb_task_mgr_get_vendor_iface(UsbTaskMgr *self)
 {
-  int iVar1;
-  
-  if (*(int *)(param_1 + 8) == 0) {
-    iVar1 = 0;
+  if (self->vendor_cmd_ctx == (void *)0x0) {
+    return (void *)0x0;
   }
-  else {
-    iVar1 = *(int *)(param_1 + 8) + 4;
-  }
-  return iVar1;
+  return (void *)((uint8_t *)self->vendor_cmd_ctx + 4);
 }
 
 /* @k10d forward_params_to_unnamed_callee @ 0x104b0446
@@ -230,13 +205,13 @@ int usb_task_mgr_get_vendor_iface(int param_1)
  *   param_4 to build_pointer_array_from_sources. No other side effects or memory operations
  *   are visible in the pseudocode.
  * @end */
-void usb_task_mgr_init_luns(uint32_t param_1,void *param_2,void *param_3,int param_4)
-
+void usb_task_mgr_init_luns(UsbTaskMgr *self, void **media_drvs, void **leds, int count)
 {
-  int iVar1;
-  
-  iVar1 = (int)(uintptr_t)usb_msc_session_get_instance();
-  usb_msc_session_init_luns((UsbMscSession *)(uintptr_t)(iVar1),(void **)param_2,(void **)param_3,param_4);
+  UsbMscSession *msc;
+
+  (void)self;
+  msc = usb_msc_session_get_instance();
+  usb_msc_session_init_luns(msc, media_drvs, leds, count);
   return;
 }
 
@@ -252,14 +227,13 @@ void usb_task_mgr_init_luns(uint32_t param_1,void *param_2,void *param_3,int par
  *   hold a reference or this is a fire-and-forget initialization helper. No camera-specific
  *   MMIO or subsystem behavior is visible.
  * @end */
-void usb_task_mgr_new(uint32_t *param_1)
-
+void usb_task_mgr_new(UsbTaskMgr *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0xc), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
+  if ((self != (UsbTaskMgr *)0x0) ||
+     (self = (UsbTaskMgr *)heap_alloc((void *)sizeof(UsbTaskMgr)), self != (UsbTaskMgr *)0x0)) {
+    self->event_task = (UsbEventTask *)0x0;
+    self->settings_snap = (SettingsSnapshot *)0x0;
+    self->vendor_cmd_ctx = (void *)0x0;
   }
   return;
 }
@@ -268,11 +242,10 @@ void usb_task_mgr_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_task_mgr_delete(int param_1,uint param_2)
-
+void usb_task_mgr_delete(UsbTaskMgr *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbTaskMgr *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -281,22 +254,23 @@ void usb_task_mgr_delete(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_task_mgr_init_vendor_ctx(void *param_1)
-
+void usb_task_mgr_init_vendor_ctx(UsbTaskMgr *self)
 {
-  int iVar1;
-  uint32_t uVar2;
+  SettingsDispatcherMgr *disp_mgr;
   uint32_t uVar3;
-  
-  iVar1 = (uint32_t)(uintptr_t)settings_disp_mgr_get_instance();
-  uVar3 = *(uint32_t *)(iVar1 + 4);
-  uVar2 = (uint32_t)settings_snap_new((SettingsSnapshot *)(uintptr_t)((uint32_t *)0x0));
-  *(uint32_t *)((int)param_1 + 4) = uVar2;
-  iVar1 = (int)cls_105d8b38_new(0);
-  *(int *)((int)param_1 + 8) = iVar1;
-  *(uint32_t *)(iVar1 + 8) = *(uint32_t *)((int)param_1 + 4);
-  *(uint32_t *)(*(int *)((int)param_1 + 8) + 0x10) = uVar3;
-  uVar2 = (uint32_t)(uintptr_t)usb_msc_session_get_instance();
-  usb_msc_session_set_ext_arg((UsbMscSession *)(uintptr_t)(uVar2),*(uint32_t *)((int)param_1 + 8));
+  SettingsSnapshot *snap;
+  void *ctx;
+  UsbMscSession *msc;
+
+  disp_mgr = settings_disp_mgr_get_instance();
+  uVar3 = *(uint32_t *)((uint8_t *)disp_mgr + 4);
+  snap = settings_snap_new((SettingsSnapshot *)0x0);
+  self->settings_snap = snap;
+  ctx = (void *)(uintptr_t)cls_105d8b38_new(0);
+  self->vendor_cmd_ctx = ctx;
+  *(uint32_t *)((uint8_t *)ctx + 8) = (uint32_t)(uintptr_t)self->settings_snap;
+  *(uint32_t *)((uint8_t *)self->vendor_cmd_ctx + 0x10) = uVar3;
+  msc = usb_msc_session_get_instance();
+  usb_msc_session_set_ext_arg(msc, (uint32_t)(uintptr_t)self->vendor_cmd_ctx);
   return;
 }

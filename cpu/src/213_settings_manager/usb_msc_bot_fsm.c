@@ -17,7 +17,7 @@ UsbMscBotFsm *usb_msc_bot_fsm_new(UsbMscBotFsm *self)
 {
   if ((self != (UsbMscBotFsm *)0x0) ||
      (self = (UsbMscBotFsm *)heap_alloc((void *)sizeof(UsbMscBotFsm)), self != (UsbMscBotFsm *)0x0)) {
-    usb_fsm_base_new((cls_105b7da4 *)self);
+    usb_fsm_base_new((UsbFsmBase *)(uintptr_t)((cls_105b7da4 *)self));
     self->vtable = 0x105b7838/*ROM*/;
     self->cmd_dispatcher = (void *)0x0;
   }
@@ -37,7 +37,7 @@ void usb_msc_bot_fsm_delete(UsbMscBotFsm *self, uint param_2)
 {
   if (self != (UsbMscBotFsm *)0x0) {
     self->vtable = 0x105b7838/*ROM*/;
-    usb_fsm_base_delete((int)(uintptr_t)self, 0);
+    usb_fsm_base_delete((UsbFsmBase *)(uintptr_t)((int)(uintptr_t)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -234,7 +234,7 @@ bool usb_msc_bot_fsm_step(UsbMscBotFsm *self, int event, uint32_t arg)
     bVar3 = usb_msc_bot_fsm_state_idle(self, event);
     uVar2 = (uint)bVar3;
   }
-  bVar3 = usb_fsm_base_set_state((int *)self, uVar2);
+  bVar3 = usb_fsm_base_set_state((UsbFsmBase *)(uintptr_t)((int *)self), uVar2);
   return bVar3;
 }
 
