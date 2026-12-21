@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 uint32_t widget_frame_pump(void *param_1,uint param_2)

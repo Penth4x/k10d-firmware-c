@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 int sdhc_write_blocks_with_retry(void *param_1,int param_2,uint param_3,int param_4,int param_5)
@@ -35,7 +36,7 @@ LAB_10448ef8:
     } while (param_3 != 0);
   }
   iVar1 = 0;
-  iVar2 = wait_for_sdhc_data_ready(param_1,*(int *)((int)param_1 + 0x104));
+  iVar2 = sdhc_wait_data_ready(param_1,*(int *)((int)param_1 + 0x104));
   if (iVar2 == 0) {
     check_sdhc_command_success(param_1);
   }

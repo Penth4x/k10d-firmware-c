@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 void menu_build_prestep(void *param_1)

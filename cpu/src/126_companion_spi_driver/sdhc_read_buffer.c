@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 uint32_t sdhc_read_buffer(void *param_1,uint32_t *param_2,uint param_3)

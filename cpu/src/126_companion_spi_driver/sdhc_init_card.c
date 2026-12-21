@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 uint32_t sdhc_init_card(void *param_1)
@@ -33,7 +34,7 @@ uint32_t sdhc_init_card(void *param_1)
   uVar1 = 0;
   if ((((iVar2 != 0) && (iVar2 = sdhc_send_command(param_1,0x2a3a,0,1), iVar2 != 0)) &&
       ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) &&
-     (iVar2 = wait_for_sdhc_data_ready(param_1,*(int *)((int)param_1 + 0x104)), iVar2 != 0)) {
+     (iVar2 = sdhc_wait_data_ready(param_1,*(int *)((int)param_1 + 0x104)), iVar2 != 0)) {
     uVar1 = 1;
   }
   return uVar1;

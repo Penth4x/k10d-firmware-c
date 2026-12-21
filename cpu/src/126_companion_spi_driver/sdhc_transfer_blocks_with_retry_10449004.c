@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 int sdhc_transfer_blocks_with_retry_10449004(void *param_1,int param_2,uint param_3,int param_4)
@@ -36,7 +37,7 @@ LAB_1044907a:
       param_3 = param_3 - 1;
     } while (param_3 != 0);
   }
-  iVar1 = wait_for_sdhc_data_ready(param_1,*(int *)((int)param_1 + 0x104));
+  iVar1 = sdhc_wait_data_ready(param_1,*(int *)((int)param_1 + 0x104));
   if (iVar1 == 0) {
     check_sdhc_command_success(param_1);
   }

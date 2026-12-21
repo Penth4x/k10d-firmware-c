@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 uint32_t sdhc_read_single_block(void *param_1,uint32_t *param_2)
@@ -20,7 +21,7 @@ uint32_t sdhc_read_single_block(void *param_1,uint32_t *param_2)
   if (((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) &&
      (bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar2)) {
     sdhc_read_buffer(param_1,param_2,0x40);
-    iVar1 = wait_for_sdhc_data_ready(param_1,100);
+    iVar1 = sdhc_wait_data_ready(param_1,100);
     if (iVar1 != 0) {
       uVar3 = 1;
     }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 uint32_t sdhc_send_command_0x909(void *param_1,int param_2)
 
@@ -32,7 +33,7 @@ uint32_t sdhc_send_command_0x909(void *param_1,int param_2)
     else {
       pvVar2 = (void *)empty_stub_104470cc((uint32_t)((int)param_1 + 0x1a4));
     }
-    copy_indirect_byte_table(param_1,pvVar2);
+    sdhc_copy_response_bytes(param_1,pvVar2);
     uVar3 = 1;
   }
   return uVar3;

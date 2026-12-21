@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_core_io.h"
 
 #include "sdhc_regs.h"
 int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_t param_4)
@@ -38,7 +39,7 @@ int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_
         bVar2 = true;
         goto LAB_1044987a;
       }
-      iVar1 = wait_for_sdhc_data_ready(param_1,*(int *)((int)param_1 + 0x104));
+      iVar1 = sdhc_wait_data_ready(param_1,*(int *)((int)param_1 + 0x104));
       if (iVar1 == 0) {
         check_sdhc_command_success(param_1);
       }
