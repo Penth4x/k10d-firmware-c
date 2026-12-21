@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 #include "usb_hdc_ctrl_base.h"
 
 /* @k10d cls_105b73a8_new @ 0x104acc88
@@ -17,7 +18,7 @@ UsbHdcCtrlBase * usb_hdc_ctrl_base_new(UsbHdcCtrlBase *self)
 {
   if ((self != (UsbHdcCtrlBase *)0x0) ||
      (self = (UsbHdcCtrlBase *)heap_alloc((void *)0x14), self != (UsbHdcCtrlBase *)0x0)) {
-    cls_1059e2e0_new((cls_1059e2e0 *)self);
+    irq_source_driver_base_new((IrqSourceDriverBase *)self);
     self->vtable = 0x105b73a8/*ROM*/;
     self->vtable_irq = 0x105b73f0/*ROM*/;
     self->listener = (int *)0x0;
@@ -40,7 +41,7 @@ void usb_hdc_ctrl_base_delete(UsbHdcCtrlBase *self,uint param_2)
   if (self != (UsbHdcCtrlBase *)0x0) {
     self->vtable = 0x105b73a8/*ROM*/;
     self->vtable_irq = 0x105b73f0/*ROM*/;
-    cls_1059e2e0_delete((cls_1059e2e0 *)self,0);
+    irq_source_driver_base_delete((IrqSourceDriverBase *)self,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

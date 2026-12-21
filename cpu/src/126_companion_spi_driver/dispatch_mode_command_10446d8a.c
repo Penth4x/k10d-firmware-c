@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 uint32_t dispatch_mode_command_10446d8a(void *param_1,int param_2)
 
@@ -39,7 +40,7 @@ uint32_t dispatch_mode_command_10446d8a(void *param_1,int param_2)
     uVar1 = 1;
   }
   else if (param_2 == 1) {
-    init_object_field_via_helper(*(int *)((int)param_1 + 8),0x1e);
+    irq_source_driver_base_bind_irq((IrqSourceDriverBase *)(*(int *)((int)param_1 + 8)),0x1e);
     uVar1 = 1;
   }
   return uVar1;

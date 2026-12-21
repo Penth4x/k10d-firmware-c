@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 uint32_t initialize_camera_mode_context_10446ad4(void *param_1,int param_2)
 
@@ -77,7 +78,7 @@ uint32_t initialize_camera_mode_context_10446ad4(void *param_1,int param_2)
   iVar6 = (((vtbl_entry*)(iVar6))[2].fn)
                     (*(int *)((int)param_1 + iVar8 + 4) + (int)((vtbl_entry*)(iVar6))[2].adj,&_cfg_2c.uStack_2c);
   if (iVar6 != 0) {
-    store_value_if_valid((cls_1059e2b8 *)(void *)((*(uint32_t *)((int)param_1 + iVar8 + 4))),*(uint32_t *)(iVar1 + 0x105a1890/*ROM*/));
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)((*(uint32_t *)((int)param_1 + iVar8 + 4))),*(uint32_t *)(iVar1 + 0x105a1890/*ROM*/));
     uStack_38 = dispatch_mode_command_10446d8a(param_1,param_2);
   }
   free_if_flag_set_1044a988(&_cfg_2c.uStack_2c,2);

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 /* WARNING: Struct "cls_105a0b94": ignoring multiple overlapping fields */
 
@@ -20,7 +21,7 @@ int cls_105a0b94_new(cls_105a0b94 *param_1,uint32_t *param_2)
   
   if ((param_1 != (cls_105a0b94 *)0x0) ||
      (param_1 = (cls_105a0b94 *)heap_alloc((void *)0x40), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    cls_1059e2e0_new((cls_1059e2e0 *)param_1);
+    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
     ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a0b94/*ROM*/;
     ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a0bc4/*ROM*/;
     ((cls_1059e2e0 *)param_1)->field3_0x10 = *param_2;
@@ -37,9 +38,9 @@ int cls_105a0b94_new(cls_105a0b94 *param_1,uint32_t *param_2)
     *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38 = param_2[10];
     *(uint16_t *)&((cls_1059e2e0 *)param_1)->field_0x3c = 0;
     ((cls_1059e2e0 *)param_1)->field_0x3e = 0;
-    store_value_if_valid(&param_1->base_1059e2b8,param_2[0xb]);
-    init_object_field_via_helper((int)param_1,*(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x34);
-    init_object_field_via_helper((int)param_1,*(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38);
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),param_2[0xb]);
+    irq_source_driver_base_bind_irq((IrqSourceDriverBase *)param_1,*(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x34);
+    irq_source_driver_base_bind_irq((IrqSourceDriverBase *)param_1,*(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38);
   }
   return (int)(cls_1059e2e0 *)param_1;
 }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 cls_1059be70 * cls_1059be70_new(cls_1059be70 *param_1)
 
@@ -23,7 +24,7 @@ cls_1059be70 * cls_1059be70_new(cls_1059be70 *param_1)
     pcVar2 = param_1;
     if ((param_1 != (cls_1059be70 *)0x0) ||
        (pcVar2 = (cls_1059be70 *)heap_alloc((void *)0x10), pcVar2 != (cls_1059be70 *)0x0)) {
-      cls_1059e2e0_new((cls_1059e2e0 *)pcVar2);
+      irq_source_driver_base_new((IrqSourceDriverBase *)pcVar2);
       pcVar2->field_0x4 = 0x1059bcc8/*ROM*/;
       pcVar2->field_0x8 = 0x1059be38/*ROM*/;
     }

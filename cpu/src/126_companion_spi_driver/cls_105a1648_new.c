@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 /* WARNING: Struct "cls_105a1648": ignoring overlapping field "field_0x10" */
 
@@ -23,7 +24,7 @@ int cls_105a1648_new(cls_105a1648 *param_1)
   
   if ((param_1 != (cls_105a1648 *)0x0) ||
      (param_1 = (cls_105a1648 *)heap_alloc((void *)0x38), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    cls_1059e2e0_new((cls_1059e2e0 *)param_1);
+    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
     ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a1648/*ROM*/;
     ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a1670/*ROM*/;
     iVar1 = 0;
@@ -45,7 +46,7 @@ int cls_105a1648_new(cls_105a1648 *param_1)
     pvVar3 = (void *)get_or_init_sram_buffer_104277bc();
     uVar4 = read_table_entry_field(pvVar3,0xb0);
     ((cls_1059e2e0 *)param_1)->field3_0x10 = uVar4;
-    store_value_if_valid(&param_1->base_1059e2b8,0xb1);
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),0xb1);
   }
   return (int)(cls_1059e2e0 *)param_1;
 }

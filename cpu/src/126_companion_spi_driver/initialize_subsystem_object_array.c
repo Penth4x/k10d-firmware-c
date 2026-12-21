@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
 
@@ -200,8 +201,8 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
     cls_105a071c_new(pcVar7);
   }
   param_1->field_0x44 = (uint32_t)(pcVar7);
-  set_value_if_valid((void*)(pcVar7),0xc);
-  call_helper_with_offset_arg_1042778a(param_1->field_0x44,0x25);
+  irq_mux_driver_base_register_service((IrqMuxDriverBase *)(pcVar7),0xc);
+  irq_mux_driver_base_bind_irq((IrqMuxDriverBase *)(param_1->field_0x44),0x25);
   iVar12 = *(int *)(param_1->field_0x44 + 4);
   (((vtbl_entry*)(iVar12))[2].fn)(param_1->field_0x44 + (int)((vtbl_entry*)(iVar12))[2].adj,0);
   pcVar8 = (cls_105a0920 *)heap_alloc((void *)0x114);
@@ -212,8 +213,8 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
     cls_105a0920_new(pcVar8);
   }
   param_1->field_0x48 = (uint32_t)(pcVar8);
-  set_value_if_valid((void*)(pcVar8),0xd);
-  call_helper_with_offset_arg_1042778a(param_1->field_0x48,0x24);
+  irq_mux_driver_base_register_service((IrqMuxDriverBase *)(pcVar8),0xd);
+  irq_mux_driver_base_bind_irq((IrqMuxDriverBase *)(param_1->field_0x48),0x24);
   iVar12 = *(int *)(param_1->field_0x48 + 4);
   (((vtbl_entry*)(iVar12))[2].fn)(param_1->field_0x48 + (int)((vtbl_entry*)(iVar12))[2].adj,0);
   pcVar9 = (cls_105a07cc *)heap_alloc((void *)0x10c);
@@ -224,8 +225,8 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
     cls_105a07cc_new(pcVar9);
   }
   param_1->field_0x4c = (uint32_t)(pcVar9);
-  set_value_if_valid((void*)(pcVar9),0xe);
-  call_helper_with_offset_arg_1042778a(param_1->field_0x4c,0x20);
+  irq_mux_driver_base_register_service((IrqMuxDriverBase *)(pcVar9),0xe);
+  irq_mux_driver_base_bind_irq((IrqMuxDriverBase *)(param_1->field_0x4c),0x20);
   iVar12 = *(int *)(param_1->field_0x4c + 4);
   (((vtbl_entry*)(iVar12))[2].fn)(param_1->field_0x4c + (int)((vtbl_entry*)(iVar12))[2].adj,0);
   pcVar10 = (cls_105a0774 *)heap_alloc((void *)0x10c);
@@ -236,8 +237,8 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
     cls_105a0774_new(pcVar10);
   }
   param_1->field_0x50 = (uint32_t)(pcVar10);
-  set_value_if_valid((void*)(pcVar10),0xf);
-  call_helper_with_offset_arg_1042778a(param_1->field_0x50,0x23);
+  irq_mux_driver_base_register_service((IrqMuxDriverBase *)(pcVar10),0xf);
+  irq_mux_driver_base_bind_irq((IrqMuxDriverBase *)(param_1->field_0x50),0x23);
   iVar12 = *(int *)(param_1->field_0x50 + 4);
   (((vtbl_entry*)(iVar12))[2].fn)(param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0);
   pcVar11 = (cls_105a0978 *)heap_alloc((void *)0x10c);
@@ -248,8 +249,8 @@ uint32_t initialize_subsystem_object_array(cls_105a08e0 *param_1)
     cls_105a0978_new(pcVar11);
   }
   param_1->field_0x54 = (uint32_t)(pcVar11);
-  set_value_if_valid((void*)(pcVar11),0x10);
-  call_helper_with_offset_arg_1042778a(param_1->field_0x54,0x22);
+  irq_mux_driver_base_register_service((IrqMuxDriverBase *)(pcVar11),0x10);
+  irq_mux_driver_base_bind_irq((IrqMuxDriverBase *)(param_1->field_0x54),0x22);
   iVar12 = *(int *)(param_1->field_0x54 + 4);
   uVar3 = (((vtbl_entry*)(iVar12))[2].fn)(param_1->field_0x54 + (int)((vtbl_entry*)(iVar12))[2].adj,0);
   free_heap_block_if_flagged_1043d8ee(&_cfg_28.uStack_28,2);

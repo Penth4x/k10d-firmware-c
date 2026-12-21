@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 /* WARNING: Struct "cls_105a04cc": ignoring multiple overlapping fields */
 
@@ -26,8 +27,8 @@ void * cls_105a04cc_new(cls_105a04cc *param_1,uint32_t *param_2)
     param_1->field_0x1c = param_2[3];
     param_1->field_0x20 = param_2[5];
     param_1->field_0x24 = param_2[4];
-    store_value_if_valid(&param_1->base_1059e2b8,param_2[6]);
-    init_object_field_via_helper((int)param_1,param_2[7]);
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),param_2[6]);
+    irq_source_driver_base_bind_irq((IrqSourceDriverBase *)param_1,param_2[7]);
   }
   return (void *)param_1;
 }

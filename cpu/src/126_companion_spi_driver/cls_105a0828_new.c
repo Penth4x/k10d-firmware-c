@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 void * cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
 
@@ -18,7 +19,7 @@ void * cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
   uint8_t uVar2;
   
   if ((param_1 != (cls_105a0828 *)0x0) || (param_1 = (cls_105a0828 *)heap_alloc((void *)300), param_1 != (cls_105a0828 *)0x0)) {
-    cls_1059e330_new((cls_1059e330 *)param_1);
+    irq_mux_driver_base_new((IrqMuxDriverBase *)param_1);
     param_1->field_0x4 = 0x105a0828/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a08b8/*ROM*/);
     param_1->field_0x10c = 0;
@@ -42,8 +43,8 @@ void * cls_105a0828_new(cls_105a0828 *param_1,uint32_t *param_2)
     param_1->field_0x114 = param_2[2];
     param_1->field_0x118 = param_2[3];
     param_1->field_0x10c = *param_2;
-    set_value_if_valid((int *)param_1, param_2[5]);
-    call_helper_with_offset_arg_1042778a((int)param_1,param_2[6]);
+    irq_mux_driver_base_register_service((IrqMuxDriverBase *)param_1, param_2[5]);
+    irq_mux_driver_base_bind_irq((IrqMuxDriverBase *)param_1,param_2[6]);
     param_1->field_0x128 = param_2[7];
   }
   return (void *)param_1;

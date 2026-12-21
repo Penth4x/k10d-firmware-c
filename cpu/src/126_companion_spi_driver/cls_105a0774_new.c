@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 cls_1059e330 * cls_105a0774_new(cls_105a0774 *param_1)
 
@@ -17,7 +18,7 @@ cls_1059e330 * cls_105a0774_new(cls_105a0774 *param_1)
   if ((param_1 != (cls_105a0774 *)0x0) ||
      (param_1 = (cls_105a0774 *)heap_alloc((void *)0x10c), (cls_1059e330 *)param_1 != (cls_1059e330 *)0x0))
   {
-    cls_1059e330_new((cls_1059e330 *)param_1);
+    irq_mux_driver_base_new((IrqMuxDriverBase *)param_1);
     ((cls_1059e330 *)param_1)->field_0x4 = 0x105a0774/*ROM*/;
     ((uint32_t *)&((((cls_1059e330 *)param_1)->field_0x8)))[0] = 0x105a07a4/*ROM*/;
   }

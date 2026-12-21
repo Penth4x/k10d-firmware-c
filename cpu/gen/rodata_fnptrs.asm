@@ -6958,7 +6958,7 @@
 	.SECTION	FP_1059e284, CONST, LOCATE=0x1059e284
 	.DATA.L	_empty_stub_1042715c
 	.SECTION	FP_1059e314, CONST, LOCATE=0x1059e314
-	.DATA.L	_cls_1059e2e0_delete
+	.DATA.L	_irq_source_driver_base_delete
 	.SECTION	FP_1059e31c, CONST, LOCATE=0x1059e31c
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059e324, CONST, LOCATE=0x1059e324
@@ -6966,7 +6966,7 @@
 	.SECTION	FP_1059e32c, CONST, LOCATE=0x1059e32c
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059e364, CONST, LOCATE=0x1059e364
-	.DATA.L	_cls_1059e330_delete
+	.DATA.L	_irq_mux_driver_base_delete
 	.SECTION	FP_1059e36c, CONST, LOCATE=0x1059e36c
 	.DATA.L	_irq_dispatcher_broadcast
 	.SECTION	FP_1059e374, CONST, LOCATE=0x1059e374

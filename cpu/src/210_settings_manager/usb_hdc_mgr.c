@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 #include "usb_dma_channel.h"
 #include "usb_ep_cmd_reg.h"
 #include "usb_ep_ctrl_reg.h"
@@ -160,12 +161,12 @@ uint32_t usb_hdc_mgr_init(UsbHdcMgr *self)
       self->hdc_ctrl->data_eps[uVar4] = (int *)self->rx_eps[uVar4];
       uVar4 = uVar4 + 1 & 0xff;
     } while (uVar4 < 3);
-    iVar5 = store_value_if_valid((cls_1059e2b8 *)(void *)self->hdc_ctrl,0xaa);
+    iVar5 = irq_source_driver_base_register_service((IrqSourceDriverBase *)((void *)self->hdc_ctrl),0xaa);
     if (iVar5 == 0) {
       uVar1 = 0;
     }
     else {
-      iVar5 = init_object_field_via_helper((int)self->hdc_ctrl,0x1d);
+      iVar5 = irq_source_driver_base_bind_irq((IrqSourceDriverBase *)(self->hdc_ctrl),0x1d);
       uVar1 = 1;
       if (iVar5 == 0) {
         uVar1 = 0;

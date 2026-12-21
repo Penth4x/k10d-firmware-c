@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 uint32_t initialize_subobject_at_offset_0x1c(void *param_1)
 
@@ -23,7 +24,7 @@ uint32_t initialize_subobject_at_offset_0x1c(void *param_1)
   
   uVar1 = (uintptr_t)(cls_105c2120_new((cls_105c2120 *)0x0));
   *(uint32_t *)((int)param_1 + 0x1c) = uVar1;
-  store_value_if_valid((cls_1059e2b8 *)(void *)(uVar1),(int)(0xcd));
+  irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)(uVar1),(int)(0xcd));
   iVar2 = *(int *)(*(int *)((int)param_1 + 0x1c) + 4);
   (((vtbl_entry*)(iVar2))[2].fn)(*(int *)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar2))[2].adj,0);
   return 1;

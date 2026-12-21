@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 int cls_105a1838_new(cls_105a1838 *param_1)
 
 {
   if ((param_1 != (cls_105a1838 *)0x0) ||
      (param_1 = (cls_105a1838 *)heap_alloc((void *)8), param_1 != (cls_105a1838 *)0x0)) {
-    cls_1059e2b8_new((cls_1059e2b8 *)param_1);
+    service_base_new((ServiceBase *)param_1);
     param_1->field_0x4 = 0x105a1838/*ROM*/;
   }
   return (int)param_1;

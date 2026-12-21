@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 void cls_105a29b4_delete(cls_105a29b4 *param_1,uint param_2)
 
@@ -17,7 +18,7 @@ void cls_105a29b4_delete(cls_105a29b4 *param_1,uint param_2)
   if (param_1 != (cls_105a29b4 *)0x0) {
     param_1->field_0x4 = 0x105a29b4/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a29e4/*ROM*/;
-    cls_1059e2e0_delete((cls_1059e2e0 *)param_1,0);
+    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

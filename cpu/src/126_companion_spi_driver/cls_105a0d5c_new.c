@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_driver_base.h"
 
 int cls_105a0d5c_new(cls_105a0d5c *param_1,int *param_2)
 
@@ -18,7 +19,7 @@ int cls_105a0d5c_new(cls_105a0d5c *param_1,int *param_2)
   
   if ((param_1 != (cls_105a0d5c *)0x0) ||
      (param_1 = (cls_105a0d5c *)heap_alloc((void *)0x28), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    cls_1059e2e0_new((cls_1059e2e0 *)param_1);
+    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
     ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a0d5c/*ROM*/;
     ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a0d8c/*ROM*/;
     ((cls_1059e2e0 *)param_1)->field3_0x10 = param_2[1];
@@ -28,7 +29,7 @@ int cls_105a0d5c_new(cls_105a0d5c *param_1,int *param_2)
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x1c = param_2[4];
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x20 = param_2[5];
     *(int *)&((cls_1059e2e0 *)param_1)->field_0x24 = param_2[6];
-    store_value_if_valid(&param_1->base_1059e2b8,param_2[7]);
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),param_2[7]);
     iVar1 = *(int *)(*param_2 + 8);
     (((vtbl_entry*)(iVar1))[3].fn)
               (*param_2 + 8 + (int)((vtbl_entry*)(iVar1))[3].adj,&((cls_1059e2e0 *)param_1)->field_0x8,
