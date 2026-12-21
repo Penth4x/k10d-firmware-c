@@ -10992,21 +10992,21 @@
 	.SECTION	FP_105b815c, CONST, LOCATE=0x105b815c
 	.DATA.L	_usb_device_task_delete
 	.SECTION	FP_105b8174, CONST, LOCATE=0x105b8174
-	.DATA.L	_return_1_stub_104b3c7e
+	.DATA.L	_usb_pipe_pair_stub_one
 	.SECTION	FP_105b817c, CONST, LOCATE=0x105b817c
-	.DATA.L	_check_two_virtual_slots
+	.DATA.L	_usb_pipe_pair_reset
 	.SECTION	FP_105b8184, CONST, LOCATE=0x105b8184
-	.DATA.L	_empty_stub_104b3c82
+	.DATA.L	_usb_pipe_pair_noop_1
 	.SECTION	FP_105b818c, CONST, LOCATE=0x105b818c
-	.DATA.L	_empty_stub_104b3d40
+	.DATA.L	_usb_pipe_pair_noop_2
 	.SECTION	FP_105b8194, CONST, LOCATE=0x105b8194
-	.DATA.L	_invoke_virtual_slot_13_104b3cd4
+	.DATA.L	_usb_pipe_pair_rx_start
 	.SECTION	FP_105b819c, CONST, LOCATE=0x105b819c
-	.DATA.L	_invoke_virtual_slot_seven_104b3cee
+	.DATA.L	_usb_pipe_pair_rx_poll
 	.SECTION	FP_105b81a4, CONST, LOCATE=0x105b81a4
-	.DATA.L	_invoke_virtual_slot_13_104b3d08
+	.DATA.L	_usb_pipe_pair_tx_start
 	.SECTION	FP_105b81ac, CONST, LOCATE=0x105b81ac
-	.DATA.L	_invoke_virtual_slot_seven_104b3d24
+	.DATA.L	_usb_pipe_pair_tx_poll
 	.SECTION	FP_105b8370, CONST, LOCATE=0x105b8370
 	.DATA.L	_return_1_stub_104b49c2
 	.SECTION	FP_105b8378, CONST, LOCATE=0x105b8378
@@ -11028,17 +11028,17 @@
 	.SECTION	FP_105b83b8, CONST, LOCATE=0x105b83b8
 	.DATA.L	_poll_state_machine_until_done
 	.SECTION	FP_105b83c0, CONST, LOCATE=0x105b83c0
-	.DATA.L	_return_0_stub_104b47d6
+	.DATA.L	_usb_device_cb_base_default_zero
 	.SECTION	FP_105b83c8, CONST, LOCATE=0x105b83c8
-	.DATA.L	_empty_stub_104b47da
+	.DATA.L	_usb_device_cb_base_noop_1
 	.SECTION	FP_105b83d0, CONST, LOCATE=0x105b83d0
-	.DATA.L	_empty_stub_104b47dc
+	.DATA.L	_usb_device_cb_base_noop_2
 	.SECTION	FP_105b83d8, CONST, LOCATE=0x105b83d8
-	.DATA.L	_empty_stub_104b47de
+	.DATA.L	_usb_device_cb_base_noop_3
 	.SECTION	FP_105b83e0, CONST, LOCATE=0x105b83e0
-	.DATA.L	_empty_stub_104b47e0
+	.DATA.L	_usb_device_cb_base_noop_4
 	.SECTION	FP_105b83e8, CONST, LOCATE=0x105b83e8
-	.DATA.L	_empty_stub_104b47e2
+	.DATA.L	_usb_device_cb_base_noop_5
 	.SECTION	FP_105b83f0, CONST, LOCATE=0x105b83f0
 	.DATA.L	_call_function_with_offset_0x5c
 	.SECTION	FP_105b83f8, CONST, LOCATE=0x105b83f8
@@ -11080,17 +11080,17 @@
 	.SECTION	FP_105b84b0, CONST, LOCATE=0x105b84b0
 	.DATA.L	_cls_105b8354_delete
 	.SECTION	FP_105b84b8, CONST, LOCATE=0x105b84b8
-	.DATA.L	_return_0_stub_104b47d6
+	.DATA.L	_usb_device_cb_base_default_zero
 	.SECTION	FP_105b84c0, CONST, LOCATE=0x105b84c0
-	.DATA.L	_empty_stub_104b47da
+	.DATA.L	_usb_device_cb_base_noop_1
 	.SECTION	FP_105b84c8, CONST, LOCATE=0x105b84c8
-	.DATA.L	_empty_stub_104b47dc
+	.DATA.L	_usb_device_cb_base_noop_2
 	.SECTION	FP_105b84d0, CONST, LOCATE=0x105b84d0
-	.DATA.L	_empty_stub_104b47de
+	.DATA.L	_usb_device_cb_base_noop_3
 	.SECTION	FP_105b84d8, CONST, LOCATE=0x105b84d8
-	.DATA.L	_empty_stub_104b47e0
+	.DATA.L	_usb_device_cb_base_noop_4
 	.SECTION	FP_105b84e0, CONST, LOCATE=0x105b84e0
-	.DATA.L	_empty_stub_104b47e2
+	.DATA.L	_usb_device_cb_base_noop_5
 	.SECTION	FP_105b84f0, CONST, LOCATE=0x105b84f0
 	.DATA.L	_cls_105b8354_delete
 	.SECTION	FP_105b84f8, CONST, LOCATE=0x105b84f8

@@ -22,7 +22,7 @@ UsbEventTask *usb_event_task_new(UsbEventTask *self, uint8_t max_modes)
      (self = (UsbEventTask *)heap_alloc((void *)sizeof(UsbEventTask)), self != (UsbEventTask *)0x0)) {
     cls_105a2c1c_new((cls_105a2c1c *)self);
     cls_1059e4e0_new(&self->vtable_14);
-    cls_105b827c_new((cls_105b827c *)&self->vtable_18);
+    usb_event_cb_base_new((cls_105b827c *)&self->vtable_18);
     cls_105d8ae4_new((cls_105d8ae4 *)&self->vtable_1c);
     self->vtable = 0x105b7994/*ROM*/;
     self->vtable_14 = 0x105b7a3c/*ROM*/;
@@ -72,7 +72,7 @@ void usb_event_task_delete(UsbEventTask *self, uint param_2)
     self->vtable_18 = 0x105b7a64/*ROM*/;
     self->vtable_1c = 0x105b7ae4/*ROM*/;
     cls_105d8ae4_delete(&self->vtable_1c, 0);
-    cls_105b827c_delete((cls_105b827c *)&self->vtable_18, 0);
+    usb_event_cb_base_delete((cls_105b827c *)&self->vtable_18, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable_14, 0);
     cls_105a2c1c_delete((cls_105b7994 *)self, 0);
     if ((param_2 & 1) != 0) {

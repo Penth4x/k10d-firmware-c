@@ -26,7 +26,7 @@ void cls_105bb0ec_delete(cls_105bb0ec *param_1,uint param_2)
     param_1->field_0x34 = (uintptr_t)((void *)0x105bb25c/*ROM*/);
     ((uint32_t *)&(param_1->field_0x40))[0] = 0x105bb29c/*ROM*/;
     release_slot4_object_ref(param_1);
-    cls_105b8234_delete((cls_105b8234 *)&param_1->field_0x40, 0);
+    usb_callback_base_delete((cls_105b8234 *)&param_1->field_0x40, 0);
     cls_1059e128_delete((cls_1059e128 *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

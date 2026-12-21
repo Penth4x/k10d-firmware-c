@@ -27,20 +27,20 @@ uint32_t init_object_with_three_values(cls_105bb2e4 *param_1,uint32_t param_2)
   uint32_t uVar4;
   void *puVar5;
   
-  uVar1 = get_or_create_singleton_object_104b43d6();
+  uVar1 = usb_subsystem_get_instance();
   puVar2 = (uint32_t *)get_or_init_sram_block_10391bfa();
   initialize_class_instance(puVar2,param_2);
   piVar3 = (int *)read_first_word_10391cba(puVar2);
   param_1->field_0x4 = (uintptr_t)((void *)piVar3);
   (((vtbl_entry*)(*piVar3))[2].fn)((void *)((int)piVar3 + (int)((vtbl_entry*)(*piVar3))[2].adj),0);
   puVar5 = (void *)((uintptr_t)(param_1->field_0x4));
-  uVar4 = call_two_helpers_and_return_104b45ba();
+  uVar4 = usb_subsystem_get_hdc_iface();
   *(uint32_t *)((char*)puVar5 + 0x74) = uVar4;
   puVar5 = (void *)((uintptr_t)(param_1->field_0x4));
-  uVar4 = call_two_helpers_and_return_104b45d0();
+  uVar4 = usb_subsystem_get_ep_iface();
   *(uint32_t *)((char*)puVar5 + 0x78) = uVar4;
   puVar5 = (void *)((uintptr_t)(param_1->field_0x4));
-  uVar4 = call_two_helpers_and_return_104b45e6();
+  uVar4 = usb_subsystem_get_vendor_iface();
   *(uint32_t *)((char*)puVar5 + 0x7c) = uVar4;
   if (param_1->field_0x4 == 0) {
     puVar5 = (void *)0x0;
@@ -48,6 +48,6 @@ uint32_t init_object_with_three_values(cls_105bb2e4 *param_1,uint32_t param_2)
   else {
     puVar5 = (void *)((uintptr_t)(param_1->field_0x4 + 0x40));
   }
-  dispatch_two_param_to_two_objects((uint32_t)(uVar1),(uint32_t)(puVar5));
+  usb_subsystem_on_vbus((uint32_t)(uVar1),(uint32_t)(puVar5));
   return 1;
 }

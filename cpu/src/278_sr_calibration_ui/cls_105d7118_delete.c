@@ -18,7 +18,7 @@ void cls_105d7118_delete(cls_105d7118 *param_1,uint param_2)
     param_1->field_0x0 = 0x105d7118/*ROM*/;
     param_1->field_0x8 = 0;
     param_1->field_0xc = 0;
-    cls_105b81b0_delete(param_1,0);
+    usb_pipe_pair_base_delete(param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

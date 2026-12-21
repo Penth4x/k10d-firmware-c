@@ -7015,12 +7015,12 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b8160_delete
+	.DATA.L	_usb_pipe_pair_delete
 	.SECTION	VT_105b81b0, CONST, LOCATE=0x105b81b0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b81b0_delete
+	.DATA.L	_usb_pipe_pair_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -7041,15 +7041,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b8204_delete
+	.DATA.L	_usb_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_build_and_register_event_record
+	.DATA.L	_usb_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_set_two_object_params
+	.DATA.L	_usb_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_getters_and_two_setters
+	.DATA.L	_usb_subsystem_teardown
 	.DATA.L	0x00000000
-	.DATA.L	_call_four_unnamed_helpers
+	.DATA.L	_usb_subsystem_diag_stack
 	.SECTION	VT_105b8234, CONST, LOCATE=0x105b8234
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7068,7 +7068,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b8234_delete
+	.DATA.L	_usb_callback_base_delete
 	.SECTION	VT_105b827c, CONST, LOCATE=0x105b827c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7101,7 +7101,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b827c_delete
+	.DATA.L	_usb_event_cb_base_delete
 	.SECTION	VT_105b82fc, CONST, LOCATE=0x105b82fc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7124,7 +7124,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b82fc_delete
+	.DATA.L	_usb_device_cb_base_delete
 	.SECTION	VT_105b8354, CONST, LOCATE=0x105b8354
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

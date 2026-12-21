@@ -62,8 +62,8 @@ void usb_task_mgr_init(UsbTaskMgr *self, uint32_t cfg)
   uVar4 = FUN_104eac02((int)(uintptr_t)piVar2);
   uVar5 = FUN_104eabfc((int)(uintptr_t)piVar2);
   usb_event_task_register_mode(task, 2, (UsbFsmBase *)(uintptr_t)uVar4, (void *)(uintptr_t)uVar5);
-  get_or_init_sram_block_104b3d52();
-  uVar4 = call_two_helpers_and_return_104b3df8();
+  usb_device_facade_get_instance();
+  uVar4 = usb_device_facade_get_hdc_iface();
   usb_msc_session_set_transport(msc, (void *)(uintptr_t)uVar4);
   FUN_104eab7a((int)(uintptr_t)piVar2, (uint32_t)(uintptr_t)(self->event_task == (UsbEventTask *)0x0 ? (void *)0x0 : (void *)&self->event_task->vtable_1c));
   call_helper_on_field_at_offset_0x40(piVar2, cfg);

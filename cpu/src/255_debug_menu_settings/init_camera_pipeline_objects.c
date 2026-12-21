@@ -85,12 +85,12 @@ uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
     }
     *(void **)((char*)puVar2 + 0x80) = puVar1;
   }
-  iVar5 = get_or_init_sram_block_104b3d52();
+  iVar5 = usb_device_facade_get_instance();
   if (iVar5 == 0) {
     frame_.uStack_c = 0;
   }
   else {
-    frame_.uStack_c = call_two_helpers_and_return_104b3df8();
+    frame_.uStack_c = usb_device_facade_get_hdc_iface();
   }
   pvVar6 = (void *)get_system_heap();
   puVar2 = (void *)heap_alloc((void *)0x18);
