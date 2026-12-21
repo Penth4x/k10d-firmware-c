@@ -8,6 +8,8 @@
 #include "sdhc_core_io.h"
 #include "sdhc_cmd_transfer.h"
 #include "sdhc_init_xfer.h"
+#include "sd_ocr_reg.h"
+#include "sd_scr_reg.h"
 
 /* @k10d invoke_sdhc_buffer_write @ 0x10449984
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -433,8 +435,8 @@ void sdhc_reset_card_state(void *param_1)
 {
   clear_sixteen_bytes((char *)((int)param_1 + 0x165));
   zero_sixteen_bytes((char *)((int)param_1 + 0x17d));
-  clear_four_bytes((char *)((int)param_1 + 0x161));
-  descriptor8_zero((char *)((int)param_1 + 0x175));
+  sd_ocr_clear((char *)((int)param_1 + 0x161));
+  sd_scr_clear((char *)((int)param_1 + 0x175));
   *(uint8_t *)((int)param_1 + 0xf8) = 0;
   *(uint8_t *)((int)param_1 + 0xdc) = 0;
   *(uint32_t *)((int)param_1 + 0x104) = 8000;
@@ -594,13 +596,13 @@ bool sdhc_init_acmd41_sd1(void *param_1)
   
   bVar4 = false;
   if ((*(ushort *)((int)param_1 + 0xf2) & 1) != 0) {
-    init_four_byte_struct(auStack_c);
-    set_two_byte_flags(auStack_c);
+    sd_ocr_new(auStack_c);
+    sd_ocr_set_vdd_2v7_3v6(auStack_c);
     sVar1 = 200;
     do {
-      uVar2 = return_r4_passthrough_1044b8ce((uint)auStack_c);
-      iVar3 = p67_query_check((void *)(param_1),(byte *)(uVar2));
-      if ((iVar3 != 0) && (iVar3 = test_bit_7_of_byte((byte *)((int)param_1 + 0x161)), iVar3 != 0)) break;
+      uVar2 = sd_ocr_raw_ptr((uint)auStack_c);
+      iVar3 = sd_acmd41_send_op_cond((void *)(param_1),(byte *)(uVar2));
+      if ((iVar3 != 0) && (iVar3 = sd_ocr_is_ready((byte *)((int)param_1 + 0x161)), iVar3 != 0)) break;
       sdhc_delay_ms(param_1,5);
       sd_cmd55_app_cmd(param_1,0);
       sVar1 = sVar1 + -1;
@@ -609,7 +611,7 @@ bool sdhc_init_acmd41_sd1(void *param_1)
     if (!bVar4) {
       *(uint32_t *)((int)param_1 + 0x120) = 3;
     }
-    free_heap_if_flagged_1044b898(auStack_c,2);
+    sd_ocr_delete(auStack_c,2);
   }
   return bVar4;
 }
@@ -639,21 +641,21 @@ bool sdhc_init_acmd41_sd2(void *param_1)
   uint8_t uVar4;
   uint8_t auStack_c [4];
   
-  init_four_byte_struct(auStack_c);
+  sd_ocr_new(auStack_c);
   if ((*(ushort *)((int)param_1 + 0xf2) & 1) != 0) {
-    set_two_byte_flags(auStack_c);
+    sd_ocr_set_vdd_2v7_3v6(auStack_c);
   }
   if ((*(ushort *)((int)param_1 + 0xf2) & 2) != 0) {
-    FUN_1044b956((int)(auStack_c), (int)(1));
+    sd_ocr_set_low_voltage(auStack_c, 1);
   }
   if (*(short *)((int)param_1 + 0xf4) == 1) {
-    set_byte_bit6(auStack_c,1);
+    sd_ocr_set_hcs(auStack_c,1);
   }
   sVar1 = 200;
   while( true ) {
-    uVar2 = return_r4_passthrough_1044b8ce((uint)auStack_c);
-    iVar3 = p67_query_check((void *)(param_1),(byte *)(uVar2));
-    if ((iVar3 != 0) && (iVar3 = test_bit_7_of_byte((byte *)((int)param_1 + 0x161)), iVar3 != 0)) break;
+    uVar2 = sd_ocr_raw_ptr((uint)auStack_c);
+    iVar3 = sd_acmd41_send_op_cond((void *)(param_1),(byte *)(uVar2));
+    if ((iVar3 != 0) && (iVar3 = sd_ocr_is_ready((byte *)((int)param_1 + 0x161)), iVar3 != 0)) break;
     sdhc_delay_ms(param_1,5);
     sd_cmd55_app_cmd(param_1,0);
     sVar1 = sVar1 + -1;
@@ -662,11 +664,11 @@ LAB_1044a144:
       if (sVar1 == 0) {
         *(uint32_t *)((int)param_1 + 0x120) = 3;
       }
-      free_heap_if_flagged_1044b898(auStack_c,2);
+      sd_ocr_delete(auStack_c,2);
       return sVar1 != 0;
     }
   }
-  uVar4 = test_bit_6_of_byte((byte *)((int)param_1 + 0x161));
+  uVar4 = sd_ocr_is_sdhc((byte *)((int)param_1 + 0x161));
   *(uint8_t *)((int)param_1 + 0xf6) = uVar4;
   goto LAB_1044a144;
 }
@@ -772,7 +774,7 @@ uint32_t sdhc_init_acmd51_read_scr(void *param_1)
   iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));
   uVar3 = 0;
   if (iVar1 != 0) {
-    puVar2 = (uint32_t *)module_method_beac_stub((int)param_1 + 0x175);
+    puVar2 = (uint32_t *)sd_scr_raw_ptr((int)param_1 + 0x175);
     iVar1 = sd_acmd51_read_scr(param_1,puVar2);
     if (iVar1 != 0) {
       uVar3 = 1;
@@ -802,7 +804,7 @@ uint32_t sdhc_init_acmd42_set_cd(void *param_1)
   
   iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0));
   uVar2 = 0;
-  if ((iVar1 != 0) && (iVar1 = sdhc_check_card_present(param_1,1), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = sd_acmd42_set_clr_cd(param_1,1), iVar1 != 0)) {
     uVar2 = 1;
   }
   return uVar2;
@@ -838,7 +840,7 @@ int32_t sdhc_init_acmd13_sd_status(void *param_1)
   if (iVar1 != 0) {
     alloc_and_init_65_byte_buffer(auStack_49);
     puVar2 = (uint32_t *)return_r4_passthrough_1044b752((uint)auStack_49);
-    iVar1 = sdhc_read_single_block(param_1,puVar2);
+    iVar1 = sd_acmd13_read_sd_status(param_1,puVar2);
     if ((iVar1 != 0) && (sVar3 = get_value_if_flag_set_1044b784(auStack_49), sVar3 == 0)) {
       iVar4 = 1;
     }
@@ -868,10 +870,10 @@ uint32_t sd_select_bus_width(void *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = gate176_bit2((char *)((int)param_1 + 0x175));
+  iVar1 = sd_scr_supports_4bit((char *)((int)param_1 + 0x175));
   uVar2 = 0;
   if (iVar1 == 0) {
-    iVar1 = gate176_bit0((char *)((int)param_1 + 0x175));
+    iVar1 = sd_scr_supports_1bit((char *)((int)param_1 + 0x175));
     if (((iVar1 != 0) &&
         (iVar1 = sd_cmd55_app_cmd(param_1,(uint)*(ushort *)((int)param_1 + 0xe0)), iVar1 != 0)) &&
        (iVar1 = sd_acmd6_set_bus_width(param_1,0), iVar1 != 0)) {
@@ -927,7 +929,7 @@ uint32_t sdhc_init_cmd6_high_speed(void *param_1)
   } _cfg_48;
   int iVar1;
   uint32_t uVar2;
-  iVar1 = module_rd_byte0_nib((byte *)((int)param_1 + 0x175));
+  iVar1 = sd_scr_get_sd_spec((byte *)((int)param_1 + 0x175));
   if ((0 < iVar1) && (*(char *)((int)param_1 + 0xf7) != '\0')) {
     _cfg_48.uStack_48 = 0;
     _cfg_48.uStack_44 = 0;

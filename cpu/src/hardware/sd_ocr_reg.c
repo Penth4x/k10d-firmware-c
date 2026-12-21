@@ -1,9 +1,10 @@
-/* Target #96 Phase A: SdOcrReg verbatim consolidation (10 -> 1).
+/* Target #96 Phase B: SdOcrReg typed consolidation (10 -> 1).
  * 0x1044b870..0x1044b956 from cpu/src/126_companion_spi_driver/.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_ocr_reg.h"
 
 /* @k10d init_four_byte_struct @ 0x1044b870
  * name: model (proposed by the local model from the decompile, confidence 0.95)
@@ -18,15 +19,16 @@
  *   two other functions to initialize a small data field.
  * @end */
 
-void init_four_byte_struct(uint8_t *param_1)
+void sd_ocr_new(void *self_ptr)
 
 {
-  if ((param_1 != (uint8_t *)0x0) ||
-     (param_1 = (uint8_t *)heap_alloc((void *)4), param_1 != (uint8_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
+  SdOcrReg *self = (SdOcrReg *)self_ptr;
+  if ((self != (SdOcrReg *)0x0) ||
+     (self = (SdOcrReg *)heap_alloc((void *)4), self != (SdOcrReg *)0x0)) {
+    self->bytes[0] = 0;
+    self->bytes[1] = 0;
+    self->bytes[2] = 0;
+    self->bytes[3] = 0;
   }
   return;
 }
@@ -36,7 +38,7 @@ void init_four_byte_struct(uint8_t *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flagged_1044b898(void *param_1,uint param_2)
+void sd_ocr_delete(void *param_1,uint32_t param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -50,13 +52,14 @@ void free_heap_if_flagged_1044b898(void *param_1,uint param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void clear_four_bytes(uint8_t *param_1)
+void sd_ocr_clear(void *self_ptr)
 
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
+  SdOcrReg *self = (SdOcrReg *)self_ptr;
+  self->bytes[0] = 0;
+  self->bytes[1] = 0;
+  self->bytes[2] = 0;
+  self->bytes[3] = 0;
   return;
 }
 
@@ -65,15 +68,17 @@ void clear_four_bytes(uint8_t *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void copy_four_bytes(void *param_1,void *param_2)
+void sd_ocr_copy(void *dst_ptr,const void *src_ptr)
 
 {
+  SdOcrReg *dst = (SdOcrReg *)dst_ptr;
+  const SdOcrReg *src = (const SdOcrReg *)src_ptr;
   int iVar1;
   
   iVar1 = 4;
   do {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + (int)param_1) = *(uint8_t *)(iVar1 + (int)param_2);
+    dst->bytes[iVar1] = src->bytes[iVar1];
   } while (iVar1 != 0);
   return;
 }
@@ -83,7 +88,7 @@ void copy_four_bytes(void *param_1,void *param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t return_r4_passthrough_1044b8ce(uint32_t r4_in)
+uint32_t sd_ocr_raw_ptr(uint32_t r4_in)
 
 {
   
@@ -95,10 +100,11 @@ uint32_t return_r4_passthrough_1044b8ce(uint32_t r4_in)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-bool test_bit_7_of_byte(byte *param_1)
+bool sd_ocr_is_ready(const void *self_ptr)
 
 {
-  return (int)(uint)*param_1 >> 7 == 1;
+  const SdOcrReg *self = (const SdOcrReg *)self_ptr;
+  return (int)(uint)self->bytes[0] >> 7 == 1;
 }
 
 /* @k10d test_bit_6_of_byte @ 0x1044b8e2
@@ -106,10 +112,11 @@ bool test_bit_7_of_byte(byte *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-bool test_bit_6_of_byte(byte *param_1)
+bool sd_ocr_is_sdhc(const void *self_ptr)
 
 {
-  return ((int)(uint)*param_1 >> 6 & 1U) != 0;
+  const SdOcrReg *self = (const SdOcrReg *)self_ptr;
+  return ((int)(uint)self->bytes[0] >> 6 & 1U) != 0;
 }
 
 /* @k10d set_byte_bit6 @ 0x1044b916
@@ -117,18 +124,19 @@ bool test_bit_6_of_byte(byte *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void set_byte_bit6(byte *param_1,int param_2)
+void sd_ocr_set_hcs(void *self_ptr,int32_t param_2)
 
 {
+  SdOcrReg *self = (SdOcrReg *)self_ptr;
   byte bVar1;
   
   if (param_2 == 0) {
-    bVar1 = *param_1 & 0xbf;
+    bVar1 = self->bytes[0] & 0xbf;
   }
   else {
-    bVar1 = *param_1 | 0x40;
+    bVar1 = self->bytes[0] | 0x40;
   }
-  *param_1 = bVar1;
+  self->bytes[0] = bVar1;
   return;
 }
 
@@ -143,11 +151,12 @@ void set_byte_bit6(byte *param_1,int param_2)
  *   No other operations, memory accesses, or function calls are present.
  * @end */
 
-void set_two_byte_flags(void *param_1)
+void sd_ocr_set_vdd_2v7_3v6(void *self_ptr)
 
 {
-  *(uint8_t *)((int)param_1 + 1) = 0xff;
-  *(uint8_t *)((int)param_1 + 2) = 0x80;
+  SdOcrReg *self = (SdOcrReg *)self_ptr;
+  self->bytes[1] = 0xff;
+  self->bytes[2] = 0x80;
   return;
 }
 
@@ -158,15 +167,16 @@ void set_two_byte_flags(void *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044b956(int param_1,int param_2)
+void sd_ocr_set_low_voltage(void *self_ptr,int32_t param_2)
 
 {
+  SdOcrReg *self = (SdOcrReg *)self_ptr;
   uint8_t uVar1;
   
   uVar1 = 0x80;
   if (param_2 == 0) {
     uVar1 = 0;
   }
-  *(uint8_t *)(param_1 + 3) = uVar1;
+  self->bytes[3] = uVar1;
   return;
 }

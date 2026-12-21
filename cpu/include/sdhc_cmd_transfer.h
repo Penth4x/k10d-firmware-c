@@ -1,10 +1,11 @@
 #ifndef K10D_SDHC_CMD_TRANSFER_H
 #define K10D_SDHC_CMD_TRANSFER_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 /*
- * SdhcCmdTransfer (flat C module, 17 functions) — SD/SDHCI command dispatch,
+ * SdhcCmdTransfer (flat C module, 23 functions) — SD/SDHCI command dispatch,
  * delay helpers (via ReloadTimerChannel at host+0x10c), and standard SD commands
  * CMD0, CMD2, CMD3, CMD6, CMD7, CMD8, CMD9, CMD12, CMD13, CMD16, CMD17, CMD18.
  * Consolidated from cpu/src/126_companion_spi_driver/ (0x10447ea4..0x104482da).
@@ -33,5 +34,13 @@ uint32_t sdhc_send_cmd13_send_status(void *host, int32_t rca);
 uint32_t sdhc_send_cmd16_set_blklen(void *host, uint32_t blklen);
 uint32_t sdhc_send_cmd17_read_single(void *host, uint32_t addr);
 uint32_t sdhc_send_cmd18_read_multi(void *host, uint32_t addr, int32_t no_auto_cmd12);
+
+/* SD Application Commands CMD55 + ACMD6/13/41/42/51 (0x10448490..0x104485ce) */
+uint32_t sd_cmd55_app_cmd(void *host, int32_t rca);
+uint32_t sd_acmd6_set_bus_width(void *host, uint32_t width_code);
+uint32_t sd_acmd13_read_sd_status(void *host, uint32_t *dst);
+bool     sd_acmd41_send_op_cond(void *host, const uint8_t *ocr_arg);
+uint32_t sd_acmd42_set_clr_cd(void *host, int32_t set_cd);
+uint32_t sd_acmd51_read_scr(void *host, uint32_t *dst);
 
 #endif /* K10D_SDHC_CMD_TRANSFER_H */

@@ -10,6 +10,7 @@
 #include "sdhc_core_io.h"
 #include "sdhc_cmd_transfer.h"
 #include "sdhc_init_xfer.h"
+#include "sd_ocr_reg.h"
 
 #define SD_CARD_STATUS_ERR_MASK 0xfdf90008U
 
@@ -351,7 +352,7 @@ uint32_t sdhc_send_cmd18_read_multi(void *host, uint32_t addr, int32_t no_auto_c
  *   host+0xe0 (RCA)
  * @end */
 
-uint32_t sd_cmd55_app_cmd(void *param_1,int param_2)
+uint32_t sd_cmd55_app_cmd(void *param_1,int32_t param_2)
 
 {
   uint32_t uVar1;
@@ -389,7 +390,7 @@ uint32_t sd_acmd6_set_bus_width(void *param_1,uint32_t param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t sdhc_read_single_block(void *param_1,uint32_t *param_2)
+uint32_t sd_acmd13_read_sd_status(void *param_1,uint32_t *param_2)
 
 {
   int iVar1;
@@ -424,7 +425,7 @@ uint32_t sdhc_read_single_block(void *param_1,uint32_t *param_2)
  *   from sdhc_send_command.
  * @end */
 
-bool p67_query_check(void *param_1,byte *param_2)
+bool sd_acmd41_send_op_cond(void *param_1,const uint8_t *param_2)
 
 {
   int iVar1;
@@ -433,7 +434,7 @@ bool p67_query_check(void *param_1,byte *param_2)
                        (uint)*param_2 << 0x18 | (uint)param_2[1] << 0x10 | (uint)param_2[2] << 8 |
                        (uint)param_2[3],0);
   if (iVar1 != 0) {
-    copy_four_bytes((char *)((int)param_1 + 0x161),(char *)((int)param_1 + 0x3b4));
+    sd_ocr_copy((char *)((int)param_1 + 0x161),(char *)((int)param_1 + 0x3b4));
   }
   return iVar1 != 0;
 }
@@ -449,7 +450,7 @@ bool p67_query_check(void *param_1,byte *param_2)
  *   Returns 1 if the command succeeded and the status bit is clear, otherwise 0.
  * @end */
 
-uint32_t sdhc_check_card_present(void *param_1,int param_2)
+uint32_t sd_acmd42_set_clr_cd(void *param_1,int32_t param_2)
 
 {
   int iVar1;

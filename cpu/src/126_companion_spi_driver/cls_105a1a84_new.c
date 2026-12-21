@@ -12,6 +12,8 @@
 #include "funcs.h"
 
 #include "sd_activity_led_driver.h"
+#include "sd_ocr_reg.h"
+#include "sd_scr_reg.h"
 int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
 
 {
@@ -58,9 +60,9 @@ int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
     } while (-1 < iVar2);
     param_1->field_0x15c = 0;
     param_1->field_0x160 = 1;
-    init_four_byte_struct(&param_1->field_0x161);
+    sd_ocr_new(&param_1->field_0x161);
     zero_initialize_16_bytes_1044b964(&param_1->field_0x165);
-    zero_init_eight_byte_struct(&param_1->field_0x175);
+    sd_scr_new(&param_1->field_0x175);
     zero_initialize_16_bytes_1044ba70(&param_1->field_0x17d);
     initialize_lens_update_object(&param_1->field_0x190,4);
     alloc_and_zero_16_bytes_10446ee2((uint8_t *)&param_1->field_0x194);

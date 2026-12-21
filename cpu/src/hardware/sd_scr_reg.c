@@ -1,9 +1,10 @@
-/* Target #96 Phase A: SdScrReg verbatim consolidation (8 -> 1).
+/* Target #96 Phase B: SdScrReg typed consolidation (8 -> 1).
  * 0x1044be2e..0x1044bef0 from cpu/src/126_companion_spi_driver/.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_scr_reg.h"
 
 /* @k10d zero_init_eight_byte_struct @ 0x1044be2e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
@@ -17,19 +18,20 @@
  *   caller cls_105a1a84_new uses this to initialize a newly allocated object.
  * @end */
 
-void zero_init_eight_byte_struct(uint8_t *param_1)
+void sd_scr_new(void *self_ptr)
 
 {
-  if ((param_1 != (uint8_t *)0x0) ||
-     (param_1 = (uint8_t *)heap_alloc((void *)8), param_1 != (uint8_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
+  SdScrReg *self = (SdScrReg *)self_ptr;
+  if ((self != (SdScrReg *)0x0) ||
+     (self = (SdScrReg *)heap_alloc((void *)8), self != (SdScrReg *)0x0)) {
+    self->bytes[0] = 0;
+    self->bytes[1] = 0;
+    self->bytes[2] = 0;
+    self->bytes[3] = 0;
+    self->bytes[4] = 0;
+    self->bytes[5] = 0;
+    self->bytes[6] = 0;
+    self->bytes[7] = 0;
   }
   return;
 }
@@ -39,11 +41,11 @@ void zero_init_eight_byte_struct(uint8_t *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flagged_1044be66(int param_1,uint param_2)
+void sd_scr_delete(void *param_1,uint32_t param_2)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((param_1 != (void *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free(param_1);
   }
   return;
 }
@@ -59,17 +61,18 @@ void free_heap_if_flagged_1044be66(int param_1,uint param_2)
  *   8-byte structure is not determinable from the pseudocode alone.
  * @end */
 
-void descriptor8_zero(uint8_t *param_1)
+void sd_scr_clear(void *self_ptr)
 
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
+  SdScrReg *self = (SdScrReg *)self_ptr;
+  self->bytes[0] = 0;
+  self->bytes[1] = 0;
+  self->bytes[2] = 0;
+  self->bytes[3] = 0;
+  self->bytes[4] = 0;
+  self->bytes[5] = 0;
+  self->bytes[6] = 0;
+  self->bytes[7] = 0;
   return;
 }
 
@@ -85,7 +88,7 @@ void descriptor8_zero(uint8_t *param_1)
  *   table.
  * @end */
 
-uint32_t module_method_beac_stub(uint32_t r4_in)
+uint32_t sd_scr_raw_ptr(uint32_t r4_in)
 
 {
   
@@ -103,10 +106,11 @@ uint32_t module_method_beac_stub(uint32_t r4_in)
  *   the byte is not determinable from the code alone.
  * @end */
 
-byte module_rd_byte0_nib(byte *param_1)
+uint8_t sd_scr_get_sd_spec(const void *self_ptr)
 
 {
-  return *param_1 & 0xf;
+  const SdScrReg *self = (const SdScrReg *)self_ptr;
+  return self->bytes[0] & 0xf;
 }
 
 /* @k10d gate176_getter @ 0x1044bed4
@@ -120,10 +124,11 @@ byte module_rd_byte0_nib(byte *param_1)
  *   meaning of the data is not determinable from this function alone.
  * @end */
 
-byte gate176_getter(void *param_1)
+uint8_t sd_scr_get_bus_widths(const void *self_ptr)
 
 {
-  return *(byte *)((int)param_1 + 1) & 0xf;
+  const SdScrReg *self = (const SdScrReg *)self_ptr;
+  return self->bytes[1] & 0xf;
 }
 
 /* @k10d gate176_bit2 @ 0x1044bede
@@ -138,12 +143,12 @@ byte gate176_getter(void *param_1)
  *   bit, but that context is not visible here.
  * @end */
 
-bool gate176_bit2(void *param_1)
+bool sd_scr_supports_4bit(const void *param_1)
 
 {
   byte bVar1;
   
-  bVar1 = gate176_getter(param_1);
+  bVar1 = sd_scr_get_bus_widths(param_1);
   return (bVar1 & 4) != 0;
 }
 
@@ -159,11 +164,11 @@ bool gate176_bit2(void *param_1)
  *   bit 0 cannot be determined from this function alone.
  * @end */
 
-bool gate176_bit0(void *param_1)
+bool sd_scr_supports_1bit(const void *param_1)
 
 {
   byte bVar1;
   
-  bVar1 = gate176_getter(param_1);
+  bVar1 = sd_scr_get_bus_widths(param_1);
   return (bVar1 & 1) != 0;
 }
