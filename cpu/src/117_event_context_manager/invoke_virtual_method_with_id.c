@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_pipeline_subsys_mgr.h"
 
 void invoke_virtual_method_with_id(uint32_t param_x0)
 
@@ -12,7 +13,7 @@ void invoke_virtual_method_with_id(uint32_t param_x0)
   int iVar1;
   int iVar2;
   
-  iVar1 = get_or_init_singleton_object_10516bf2();
+  iVar1 = (int)(uintptr_t)img_pipeline_subsys_mgr_get_instance();
   iVar2 = **(int **)(iVar1 + 4);
   (((vtbl_entry*)(iVar2))[8].fn)((int)*(int **)(iVar1 + 4) + (int)((vtbl_entry*)(iVar2))[8].adj,0x150001,0);
   return;

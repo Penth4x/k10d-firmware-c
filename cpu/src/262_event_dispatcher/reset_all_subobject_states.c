@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_aux_subsys_mgr.h"
 
 uint32_t reset_all_subobject_states(cls_105d436c *param_1,uint32_t param_2)
 
@@ -31,7 +32,7 @@ uint32_t reset_all_subobject_states(cls_105d436c *param_1,uint32_t param_2)
   (((vtbl_entry*)(iVar2))[3].fn)((int)param_1->field_0x48 + (int)((vtbl_entry*)(iVar2))[3].adj,0);
   iVar2 = *(int *)param_1->field_0x74;
   (((vtbl_entry*)(iVar2))[3].fn)((int)param_1->field_0x74 + (int)((vtbl_entry*)(iVar2))[3].adj,0);
-  piVar1 = (int *)get_or_create_sram_object_104ecffc();
+  piVar1 = (int *)img_proc_aux_subsys_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,param_2);
   iVar2 = *(int *)param_1->field_0x8;
   (((vtbl_entry*)(iVar2))[3].fn)

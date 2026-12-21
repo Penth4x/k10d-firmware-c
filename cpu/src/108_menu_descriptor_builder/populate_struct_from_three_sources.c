@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctrl_subsys_mgr.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_channel_mgr.h"
 
@@ -23,7 +24,7 @@ uint32_t populate_struct_from_three_sources(int param_1, uint32_t param_x1)
   iVar1 = cpucom_cam_ctrl_mgr_instance();
   *(uint32_t *)(param_1 + 0x24) = *(uint32_t *)(iVar1 + 4);
   wait_flg_obj((char *)(param_1 + 0x2c),0);
-  iVar1 = get_or_create_singleton_104e7b68();
+  iVar1 = (int)(uintptr_t)mode_ctrl_subsys_mgr_get_instance();
   *(uint32_t *)(param_1 + 0x28) = *(uint32_t *)(iVar1 + 8);
   return 1;
 }

@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctrl_subsys_mgr.h"
 
 int serialize_object_fields_to_buffer(int param_1,uint32_t *param_2)
 
@@ -28,10 +29,10 @@ int serialize_object_fields_to_buffer(int param_1,uint32_t *param_2)
   uint32_t uVar3;
   
   iVar1 = build_status_word_from_flags(param_1,param_2);
-  iVar2 = get_or_create_singleton_104e7b68();
+  iVar2 = (int)(uintptr_t)mode_ctrl_subsys_mgr_get_instance();
   uVar3 = call_helper_with_offset_0x38_104e8f3c(*(int *)(iVar2 + 8));
   param_2[iVar1] = uVar3;
-  iVar2 = get_or_create_singleton_104e7b68();
+  iVar2 = (int)(uintptr_t)mode_ctrl_subsys_mgr_get_instance();
   uVar3 = return_constant_0x1ff(*(uint32_t *)(iVar2 + 8));
   param_2[iVar1 + 1] = uVar3;
   iVar2 = build_mode_settings_snapshot_104d25d0(*(uint32_t *)(param_1 + 0x58),param_2 + iVar1 + 2);

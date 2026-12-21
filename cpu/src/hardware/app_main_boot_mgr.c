@@ -1,6 +1,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_pipeline_subsys_mgr.h"
+#include "mode_ctrl_subsys_mgr.h"
+#include "event_ctx_subsys_mgr.h"
 #include "app_main_boot_mgr.h"
 #include "irq_dispatcher.h"
 #include "core_periph_subsys_mgr.h"
@@ -185,7 +188,7 @@ void app_main_boot_mgr_init_app_subsystems(AppMainBootMgr *self, uint32_t unused
     subsys_vcall_init((void *)cpucom_mgr_get_instance());
     subsys_vcall_init((void *)cpucom_cam_ctrl_mgr_instance());
     subsys_vcall_init((void *)get_or_create_singleton_object_104fb12e());
-    subsys_vcall_init((void *)get_or_init_singleton_object_10516bf2());
+    subsys_vcall_init((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_init((void *)fw_update_mgr_get_instance());
     subsys_vcall_init((void *)screen_mgr_holder_get_instance());
     subsys_vcall_init((void *)settings_disp_mgr_get_instance());
@@ -212,7 +215,7 @@ void app_main_boot_mgr_start_app_subsystems(AppMainBootMgr *self, uint32_t unuse
     subsys_vcall_start((void *)cpucom_mgr_get_instance());
     subsys_vcall_start((void *)cpucom_cam_ctrl_mgr_instance());
     subsys_vcall_start((void *)get_or_create_singleton_object_104fb12e());
-    subsys_vcall_start((void *)get_or_init_singleton_object_10516bf2());
+    subsys_vcall_start((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_start((void *)screen_mgr_holder_get_instance());
     subsys_vcall_start((void *)settings_disp_mgr_get_instance());
     subsys_vcall_start((void *)top_lcd_subsystem_get_instance());
@@ -237,7 +240,7 @@ void app_main_boot_mgr_launch_app_subsystems(AppMainBootMgr *self)
     subsys_vcall_launch((void *)cpucom_mgr_get_instance());
     subsys_vcall_launch((void *)cpucom_cam_ctrl_mgr_instance());
     subsys_vcall_launch((void *)get_or_create_singleton_object_104fb12e());
-    subsys_vcall_launch((void *)get_or_init_singleton_object_10516bf2());
+    subsys_vcall_launch((void *)img_pipeline_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)screen_mgr_holder_get_instance());
     subsys_vcall_launch((void *)settings_disp_mgr_get_instance());
     subsys_vcall_launch((void *)top_lcd_subsystem_get_instance());
@@ -253,8 +256,8 @@ void app_main_boot_mgr_init_event_subsystems(AppMainBootMgr *self, uint32_t unus
 {
     (void)self;
     (void)unused_flag;
-    subsys_vcall_init((void *)get_or_create_singleton_104e7b68());
-    subsys_vcall_init((void *)(uintptr_t)get_or_init_singleton_10433180());
+    subsys_vcall_init((void *)mode_ctrl_subsys_mgr_get_instance());
+    subsys_vcall_init((void *)event_ctx_subsys_mgr_get_instance());
 }
 
 /* @k10d invoke_virtual_slot_two_on_two_objects_1043930a @ 0x1043930a
@@ -265,8 +268,8 @@ void app_main_boot_mgr_start_event_subsystems(AppMainBootMgr *self, uint32_t unu
 {
     (void)self;
     (void)unused_flag;
-    subsys_vcall_start((void *)get_or_create_singleton_104e7b68());
-    subsys_vcall_start((void *)(uintptr_t)get_or_init_singleton_10433180());
+    subsys_vcall_start((void *)mode_ctrl_subsys_mgr_get_instance());
+    subsys_vcall_start((void *)event_ctx_subsys_mgr_get_instance());
 }
 
 /* @k10d invoke_virtual_slot_on_two_objects_1043934c @ 0x1043934c
@@ -276,8 +279,8 @@ void app_main_boot_mgr_start_event_subsystems(AppMainBootMgr *self, uint32_t unu
 void app_main_boot_mgr_launch_event_subsystems(AppMainBootMgr *self)
 {
     (void)self;
-    subsys_vcall_launch((void *)get_or_create_singleton_104e7b68());
-    subsys_vcall_launch((void *)(uintptr_t)get_or_init_singleton_10433180());
+    subsys_vcall_launch((void *)mode_ctrl_subsys_mgr_get_instance());
+    subsys_vcall_launch((void *)event_ctx_subsys_mgr_get_instance());
 }
 
 /* @k10d cls_105a020c_new @ 0x10439388

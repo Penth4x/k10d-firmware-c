@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_aux_subsys_mgr.h"
 #include "media_root_mgr.h"
 #include "cpucom_mgr.h"
 #include "cpucom_channel_mgr.h"
@@ -66,7 +67,7 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
     cls_105c2e90_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1,0);
   }
-  piVar1 = (int *)get_or_create_sram_object_104ecffc();
+  piVar1 = (int *)img_proc_aux_subsys_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[2].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[2].adj,param_2);
   puVar2 = (void *)heap_alloc((void *)0x2c);
   param_1->field_0x8 = (uintptr_t)(puVar2);
@@ -210,10 +211,10 @@ void init_composite_object_members_104fb166(cls_105d436c *param_1,uint32_t param
     cls_105c39a4_new(puVar2);
     *(void **)((char*)puVar2 + 0x24) = (void *)((uintptr_t)(param_1->field_0x10));
     puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
-    iVar3 = get_or_create_sram_object_104ecffc();
+    iVar3 = (int)(uintptr_t)img_proc_aux_subsys_mgr_get_instance();
     *(uint32_t *)((char*)puVar2 + 0x28) = *(uint32_t *)(iVar3 + 4);
     puVar2 = (void *)((uintptr_t)(param_1->field_0xc));
-    iVar3 = get_or_create_sram_object_104ecffc();
+    iVar3 = (int)(uintptr_t)img_proc_aux_subsys_mgr_get_instance();
     *(uint32_t *)((char*)puVar2 + 0x2c) = *(uint32_t *)(iVar3 + 8);
     *(uint32_t *)(param_1->field_0xc + 0x30) = param_1->field_0x5c;
     iVar3 = *(int *)param_1->field_0xc;

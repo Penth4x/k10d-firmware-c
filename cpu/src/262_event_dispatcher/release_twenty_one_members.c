@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_aux_subsys_mgr.h"
 
 void release_twenty_one_members(cls_105d436c *param_1)
 
@@ -151,7 +152,7 @@ void release_twenty_one_members(cls_105d436c *param_1)
     (((vtbl_entry*)(iVar2))[1].fn)((int)param_1->field_0x54 + (int)*(short *)(iVar2 + 8),3);
   }
   param_1->field_0x54 = 0;
-  piVar1 = (int *)get_or_create_sram_object_104ecffc();
+  piVar1 = (int *)img_proc_aux_subsys_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[4].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[4].adj);
   if (param_1->field_0x8 != 0) {
     iVar2 = *(int *)param_1->field_0x8;

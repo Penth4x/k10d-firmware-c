@@ -3101,15 +3101,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059f284_delete
+	.DATA.L	_event_ctx_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_ec_init_build_graph
+	.DATA.L	_event_ctx_subsys_mgr_init_graph
 	.DATA.L	0x00000000
-	.DATA.L	_ec_configure
+	.DATA.L	_event_ctx_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_objects_104335e0
+	.DATA.L	_event_ctx_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_ec_start_diagnostics
+	.DATA.L	_event_ctx_subsys_mgr_launch_tasks
 	.SECTION	VT_1059f3b4, CONST, LOCATE=0x1059f3b4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7861,15 +7861,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105c14c8_delete
+	.DATA.L	_mode_ctrl_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_two_heap_objects_104e7b9a
+	.DATA.L	_mode_ctrl_subsys_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_three_objects
+	.DATA.L	_mode_ctrl_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_child_objects_104e7d02
+	.DATA.L	_mode_ctrl_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_resources_and_notify
+	.DATA.L	_mode_ctrl_subsys_mgr_launch_tasks
 	.SECTION	VT_105c1610, CONST, LOCATE=0x105c1610
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8087,15 +8087,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105c2b94_delete
+	.DATA.L	_img_proc_aux_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_two_heap_objects_104ed02e
+	.DATA.L	_img_proc_aux_subsys_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_two_members_104ed0aa
+	.DATA.L	_img_proc_aux_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_object_slots_104ed0e4
+	.DATA.L	_img_proc_aux_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_104ed16e
+	.DATA.L	_img_proc_aux_subsys_mgr_launch_noop
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8666,15 +8666,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d6450_delete
+	.DATA.L	_img_pipeline_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_subobjects
+	.DATA.L	_img_pipeline_subsys_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_two_members_10516ddc
+	.DATA.L	_img_pipeline_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_child_objects_10516e16
+	.DATA.L	_img_pipeline_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_offsets_on_two_members
+	.DATA.L	_img_pipeline_subsys_mgr_launch_tasks
 	.SECTION	VT_105d6484, CONST, LOCATE=0x105d6484
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

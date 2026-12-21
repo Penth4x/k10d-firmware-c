@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_ctx_subsys_mgr.h"
 #include "service_ctrl_mgr.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
@@ -130,7 +131,7 @@ LAB_1042c27a:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x18))), (int)(2));
     if (iVar6 == 0) {
-      iVar6 = get_or_init_singleton_10433180();
+      iVar6 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
       uVar12 = *(uint32_t *)(iVar6 + 4);
       uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);

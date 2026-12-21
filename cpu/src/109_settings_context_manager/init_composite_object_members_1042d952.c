@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctrl_subsys_mgr.h"
 #include "cpucom_cam_cmd_handler.h"
 #include "media_root_mgr.h"
 #include "settings_dispatcher_mgr.h"
@@ -145,7 +146,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
     cls_105bb69c_new((uint32_t *)(iVar1));
   }
   *(int *)(param_1 + 0x2c) = iVar1;
-  iVar2 = get_or_create_singleton_104e7b68();
+  iVar2 = (int)(uintptr_t)mode_ctrl_subsys_mgr_get_instance();
   if (*(int *)(iVar2 + 8) == 0) {
     iVar2 = 0;
   }

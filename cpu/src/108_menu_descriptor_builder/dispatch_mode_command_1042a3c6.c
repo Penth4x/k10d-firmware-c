@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_ctx_subsys_mgr.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 
@@ -37,28 +38,28 @@ uint32_t dispatch_mode_command_1042a3c6(cls_1059e680 *param_1,uint32_t param_2,i
   switch(uVar1) {
   case 0:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_init_singleton_10433180();
+    iVar3 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar3 = *(int *)(iVar3 + 4);
     eventflag_clr_flg(&param_1->field_0xc,1);
     iVar3 = set_mode_flag_and_update_ctrl(iVar3,(int)&param_1->field_0xc,1,0);
     goto joined_r0x1042a51c;
   case 1:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_init_singleton_10433180();
+    iVar3 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar3 = *(int *)(iVar3 + 4);
     eventflag_clr_flg(&param_1->field_0xc,1);
     iVar3 = set_mode_flag_and_update_ctrl(iVar3,(int)&param_1->field_0xc,1,1);
     goto joined_r0x1042a51c;
   case 2:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_init_singleton_10433180();
+    iVar3 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar3 = *(int *)(iVar3 + 4);
     eventflag_clr_flg(&param_1->field_0xc,1);
     iVar3 = set_mode_flag_and_update_ctrl(iVar3,(int)&param_1->field_0xc,1,2);
     goto joined_r0x1042a51c;
   case 3:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_init_singleton_10433180();
+    iVar3 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar3 = *(int *)(iVar3 + 4);
     eventflag_clr_flg(&param_1->field_0xc,1);
     iVar3 = set_mode_flag_and_update_ctrl(iVar3,(int)&param_1->field_0xc,1,3);

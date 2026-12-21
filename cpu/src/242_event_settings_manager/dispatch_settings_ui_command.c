@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_ctx_subsys_mgr.h"
 #include "camera_settings_store.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
@@ -61,7 +62,7 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
   switch(uVar1) {
   case 0:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)((int)param_3), 0);
-    iVar2 = get_or_init_singleton_10433180();
+    iVar2 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar2 = *(int *)(iVar2 + 4);
     puVar15 = &param_1->field_0x10;
     eventflag_clr_flg(puVar15,1);

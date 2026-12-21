@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_ctx_subsys_mgr.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_pkt_n.h"
@@ -45,7 +46,7 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   switch(cVar1) {
   case '\0':
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_init_singleton_10433180();
+    iVar3 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar7 = *(int *)(iVar3 + 4);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     puVar6 = param_1 + 0x1d;
@@ -139,7 +140,7 @@ LAB_1042ead0:
     }
     else {
       settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-      iVar3 = get_or_init_singleton_10433180();
+      iVar3 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
       iVar7 = *(int *)(iVar3 + 4);
       iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
       if (iVar3 == 1) {

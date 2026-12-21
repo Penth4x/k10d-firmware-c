@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctrl_subsys_mgr.h"
 #include "usb_subsystem.h"
 #include "service_menu_mgr.h"
 
@@ -36,7 +37,7 @@ void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
       invoke_three_virtual_methods((uint32_t)(param_1),(int *)(uVar2));
     }
     if (param_2 == 2) {
-      iVar3 = get_or_create_singleton_104e7b68();
+      iVar3 = (int)(uintptr_t)mode_ctrl_subsys_mgr_get_instance();
     }
     else if (param_2 == 0) {
       iVar3 = get_or_create_singleton_object_103b9478();

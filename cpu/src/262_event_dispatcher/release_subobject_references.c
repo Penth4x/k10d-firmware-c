@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_proc_aux_subsys_mgr.h"
 #include "rtos_task.h"
 
 void release_subobject_references(cls_105d436c *param_1)
@@ -24,7 +25,7 @@ void release_subobject_references(cls_105d436c *param_1)
 {
   int *piVar1;
   
-  piVar1 = (int *)get_or_create_sram_object_104ecffc();
+  piVar1 = (int *)img_proc_aux_subsys_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   rtos_task_start((RtosTask *)((param_1->field_0x4 + 8)));
   rtos_task_start((RtosTask *)((param_1->field_0x6c + 0x10)));
