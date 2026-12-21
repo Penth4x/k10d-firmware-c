@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 #include "sdfs_driver.h"
 /* WARNING: Instruction at (ram,0x104e6b80) overlaps instruction at (ram,0x104e6b7e)
     */
@@ -61,7 +62,7 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
       iVar1 = -0x16;
     }
     else {
-      iVar1 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&frame_.piStack_20));
+      iVar1 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&frame_.piStack_20));
       if (iVar1 == 0) {
         if (*(int *)(*frame_.piStack_20 + 8) == 1) {
           pvVar4 = *(void **)(*frame_.piStack_20 + 0xc);
@@ -146,18 +147,18 @@ int process_sensor_readout_request_104e6a1c(uint32_t param_1,uint param_2)
                         frame_.uStack_70 = frame_.uStack_78;
                       }
                       frame_.uStack_6c = 0;
-                      iVar3 = allocate_and_link_lens_fw_record((int)(pvVar4), (int *)(&frame_.piStack_90), (uint *)(&frame_.iStack_24));
+                      iVar3 = sdfs_node_pool_alloc_and_link((int)(pvVar4), (int *)(&frame_.piStack_90), (uint *)(&frame_.iStack_24));
                       if (iVar3 == 0) {
                         if ((frame_.uStack_28 == 0) || (iVar3 = try_primary_then_fallback_loader(pvVar4), iVar3 == 0)) {
                           iVar1 = frame_.iStack_24;
                           if (iVar3 < 0) {
-                            remove_lens_fw_update_node((uint32_t)(frame_.iStack_24));
+                            sdfs_node_pool_remove((uint32_t)(frame_.iStack_24));
                             decrement_lens_update_step(uVar5,frame_.piStack_90);
                             iVar1 = iVar3;
                           }
                         }
                         else {
-                          remove_lens_fw_update_node((uint32_t)(frame_.iStack_24));
+                          sdfs_node_pool_remove((uint32_t)(frame_.iStack_24));
                           decrement_lens_update_step(uVar5,frame_.piStack_90);
                           iVar1 = iVar3;
                         }

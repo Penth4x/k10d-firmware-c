@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 #include "sdfs_driver.h"
 /* WARNING: Instruction at (ram,0x1053fdc0) overlaps instruction at (ram,0x1053fdbe)
     */
@@ -208,18 +209,18 @@ int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3
                   frame_.uStack_6c = frame_.uStack_74;
                 }
                 frame_.uStack_68 = 0;
-                iVar4 = allocate_and_link_lens_fw_record((int)(frame_.pvStack_24), (int *)(&frame_.piStack_8c), (uint *)(&frame_.iStack_30));
+                iVar4 = sdfs_node_pool_alloc_and_link((int)(frame_.pvStack_24), (int *)(&frame_.piStack_8c), (uint *)(&frame_.iStack_30));
                 if (iVar4 == 0) {
                   if (((param_2 & 0x200) == 0) || (iVar4 = try_primary_then_fallback_loader(frame_.pvStack_24), iVar4 == 0)) {
                     iVar2 = frame_.iStack_30;
                     if (iVar4 < 0) {
-                      remove_lens_fw_update_node((uint32_t)(frame_.iStack_30));
+                      sdfs_node_pool_remove((uint32_t)(frame_.iStack_30));
                       decrement_lens_update_step(uVar5,frame_.piStack_8c);
                       iVar2 = iVar4;
                     }
                   }
                   else {
-                    remove_lens_fw_update_node((uint32_t)(frame_.iStack_30));
+                    sdfs_node_pool_remove((uint32_t)(frame_.iStack_30));
                     decrement_lens_update_step(uVar5,frame_.piStack_8c);
                     iVar2 = iVar4;
                   }

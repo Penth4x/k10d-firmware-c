@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 
 int dispatch_update_with_fallback(void *param_1,int param_2,int param_3,uint32_t *param_4)
 
@@ -44,7 +45,7 @@ int dispatch_update_with_fallback(void *param_1,int param_2,int param_3,uint32_t
         return iVar1;
       }
     }
-    replace_id_in_linked_lists(param_1,param_3,*param_4);
+    sdfs_node_pool_replace_id(param_1,param_3,*param_4);
     iVar1 = update_lens_fw_entry_value(param_1,param_3,*param_4);
     if (iVar1 == 0) {
       iVar1 = lens_fw_update_step_1053db22((int)param_1);

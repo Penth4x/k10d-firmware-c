@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 #include "sdfs_driver.h"
 
 /* WARNING: Instruction at (ram,0x10538770) overlaps instruction at (ram,0x1053876e)
@@ -16,7 +17,7 @@ int decrement_lens_update_step(uint16_t param_1,int *param_2)
   int iVar1;
   int *piVar2;
   
-  iVar1 = check_lens_fw_entry_present(param_2);
+  iVar1 = sdfs_node_pool_has_entry(param_2);
   if (iVar1 == 0) {
     piVar2 = *(int **)(param_2[3] + 100);
     switch(param_1) {

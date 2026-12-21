@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 int validate_and_dispatch_update_request(uint32_t param_1,int param_2)
 
 {
@@ -18,7 +19,7 @@ int validate_and_dispatch_update_request(uint32_t param_1,int param_2)
     iVar1 = -0x16;
   }
   else {
-    iVar1 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&piStack_10));
+    iVar1 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&piStack_10));
     if (iVar1 == 0) {
       if (*(int *)(*piStack_10 + 8) == 1) {
         iVar1 = *(int *)(*piStack_10 + 0xc);

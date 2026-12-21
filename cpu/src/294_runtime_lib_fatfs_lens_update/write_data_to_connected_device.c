@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 #include "sdfs_driver.h"
 /* WARNING: Instruction at (ram,0x10541c1c) overlaps instruction at (ram,0x10541c1a)
     */
@@ -73,7 +74,7 @@ int write_data_to_connected_device(uint32_t param_1,void *param_2,uint param_3,i
     return -0x16;
   }
   *param_4 = 0;
-  iVar2 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&frame_.piStack_54));
+  iVar2 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&frame_.piStack_54));
   if (iVar2 != 0) {
     return iVar2;
   }

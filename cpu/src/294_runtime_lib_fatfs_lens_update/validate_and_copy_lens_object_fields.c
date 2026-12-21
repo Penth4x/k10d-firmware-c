@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 int validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
 
 {
@@ -23,7 +24,7 @@ int validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
     iVar1 = -0x16;
   }
   else {
-    iVar1 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&frame_.piStack_1c));
+    iVar1 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&frame_.piStack_1c));
     if (iVar1 == 0) {
       iVar2 = *frame_.piStack_1c;
       if (*(int *)(iVar2 + 8) == 2) {

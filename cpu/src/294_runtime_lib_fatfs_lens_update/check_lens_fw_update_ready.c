@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 int check_lens_fw_update_ready(uint32_t param_1)
 
 {
@@ -16,13 +17,13 @@ int check_lens_fw_update_ready(uint32_t param_1)
   int *piVar3;
   uint32_t *puStack_18;
   
-  iVar2 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&puStack_18));
+  iVar2 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&puStack_18));
   if (iVar2 == 0) {
     piVar3 = (int *)*puStack_18;
     if (piVar3[2] == 1) {
       if (*(short *)(*(int *)(piVar3[3] + 100) + 0xe) == 0) {
         uVar1 = *(uint16_t *)(puStack_18 + 1);
-        iVar2 = remove_lens_fw_update_node((uint32_t)(param_1));
+        iVar2 = sdfs_node_pool_remove((uint32_t)(param_1));
         if (iVar2 == 0) {
           iVar2 = decrement_lens_update_step(uVar1,piVar3);
         }

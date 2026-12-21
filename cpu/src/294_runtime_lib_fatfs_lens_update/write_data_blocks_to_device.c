@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 /* WARNING: Removing unreachable block (ram,0x1054042a) */
 
 int write_data_blocks_to_device(uint32_t param_1,int param_2,uint param_3,int *param_4)
@@ -41,7 +42,7 @@ int write_data_blocks_to_device(uint32_t param_1,int param_2,uint param_3,int *p
   }
   else {
     *param_4 = 0;
-    iVar1 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&frame_.piStack_28));
+    iVar1 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&frame_.piStack_28));
     if (iVar1 == 0) {
       if (*(int *)(*frame_.piStack_28 + 8) == 2) {
         if ((*(ushort *)((int)frame_.piStack_28 + 6) & 1) == 0) {

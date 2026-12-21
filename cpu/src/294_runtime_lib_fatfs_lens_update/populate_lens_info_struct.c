@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 int populate_lens_info_struct(void *param_1,uint32_t *param_2)
 
 {
@@ -37,7 +38,7 @@ int populate_lens_info_struct(void *param_1,uint32_t *param_2)
             param_2[7] = *puRam80014a40;
             iVar1 = FUN_1053e5c4((int)(frame_.iStack_14), (short *)(param_2 + 6));
             if (iVar1 == 0) {
-              iVar1 = FUN_105390ca((int)(frame_.iStack_14), (short *)((int)param_2 + 0x1a));
+              iVar1 = sdfs_node_pool_find_slot((int)(frame_.iStack_14), (short *)((int)param_2 + 0x1a));
               if (iVar1 == 0) {
                 iVar1 = decrement_lens_update_step(2,frame_.piStack_18);
               }

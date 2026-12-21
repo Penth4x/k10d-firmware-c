@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 /* WARNING: Removing unreachable block (ram,0x1053f790) */
 
 int validate_lens_fw_update_offset(uint32_t param_1,uint param_2,ushort param_3,int *param_4)
@@ -25,7 +26,7 @@ int validate_lens_fw_update_offset(uint32_t param_1,uint param_2,ushort param_3,
   if ((2 < param_3) || (param_4 == (int *)0x0)) {
     return -0x16;
   }
-  iVar2 = get_lens_fw_update_offset((uint32_t)(param_1), (int *)(&piStack_28));
+  iVar2 = sdfs_node_pool_get_offset((uint32_t)(param_1), (int *)(&piStack_28));
   if (iVar2 != 0) {
     return iVar2;
   }

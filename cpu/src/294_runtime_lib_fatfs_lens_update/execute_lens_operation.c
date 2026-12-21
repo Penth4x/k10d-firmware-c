@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 int execute_lens_operation(uint32_t param_1,int param_2)
 
 {
@@ -69,7 +70,7 @@ int execute_lens_operation(uint32_t param_1,int param_2)
               frame_.uStack_30 = 0;
               frame_.uStack_2c = 0;
               frame_.uStack_28 = 0;
-              iVar2 = allocate_and_link_lens_fw_record((int)(frame_.pvStack_1c), (int *)(&frame_.piStack_58), (uint *)(param_2));
+              iVar2 = sdfs_node_pool_alloc_and_link((int)(frame_.pvStack_1c), (int *)(&frame_.piStack_58), (uint *)(param_2));
               if (iVar2 == 0) {
                 iVar2 = 0;
               }

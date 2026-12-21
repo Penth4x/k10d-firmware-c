@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdfs_node_pool.h"
 #include "sdfs_driver.h"
 
 uint32_t free_lens_update_lists(void *param_1)
@@ -28,7 +29,7 @@ uint32_t free_lens_update_lists(void *param_1)
       puVar1 = *(void **)((int)pvVar3 + 0x18);
       while (puVar1 != 0) {
         pvVar2 = (void *)*puVar1;
-        release_lens_update_context_1053905e(puVar1);
+        sdfs_node_pool_release_ctx(puVar1);
         puVar1 = pvVar2;
       }
     }
