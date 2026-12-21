@@ -41,15 +41,26 @@ extern void          settings_refresh_working_copy(void *store);
 extern uint32_t      setting_get(void *store, int id);
 extern void          setting_set(void *store, int id, uint32_t val);
 
-/* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus/BodyStatus/SrStatus (cleaned) */
+/* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus/BodyStatus/SrStatus/AeInfo/AfInfo (cleaned) */
 extern uint32_t      cpucom_channel_mgr_get_instance(void);
 extern void          cpucom_status_get_pkt_a(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_b(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_c(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_d(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_r(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_y(void *status_ch, void *dst_pkt);
 extern void         *cpucom_button_status_new(void *self);
 extern void         *cpucom_body_status_new(void *self);
 extern uint8_t       cpucom_body_status_get_mode(void *self);
 extern void         *cpucom_sr_status_new(void *self);
+extern void         *cpucom_ae_info_new(void *self);
+extern uint8_t       cpucom_ae_get_tvd(void *self);
+extern uint8_t       cpucom_ae_get_avd(void *self);
+extern uint8_t       cpucom_ae_get_svd(void *self);
+extern uint8_t       cpucom_ae_get_xvd(void *self);
+extern uint8_t       cpucom_ae_get_aeb_xvd(void *self);
+extern void         *cpucom_af_info_new(void *self);
+extern void         *cpucom_af_pint_pkt_new(void *self);
 
 /* CpucomBattChannel + CpucomBattInfo (cleaned) */
 extern void          cpucom_batt_get_info(void *batt_ch, void *dst_pkt);
@@ -121,6 +132,21 @@ typedef struct {
     uint8_t  data[6];
     uint8_t  pad[2];
 } k10d_batt_pkt_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[16];
+} k10d_ae_pkt_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[12];
+} k10d_af_pkt_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[4];
+} k10d_af_pint_t;
 
 typedef struct {
     char     name[13];
@@ -477,6 +503,8 @@ static int l_cam_poll_input(lua_State *L) {
     if (press3 & 0x10) { lua_pushboolean(L, 1); lua_setfield(L, -2, "ok"); }
     if (press3 & 0x80) { lua_pushboolean(L, 1); lua_setfield(L, -2, "menu"); }
     if (press2 & 0x10) { lua_pushboolean(L, 1); lua_setfield(L, -2, "info"); }
+    if (press2 & 0x20) { lua_pushboolean(L, 1); lua_setfield(L, -2, "disp"); }
+    if (press2 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "ael"); }
     if (press2 & 0x02) { lua_pushboolean(L, 1); lua_setfield(L, -2, "green"); }
     if (press5 & 0x08) { lua_pushboolean(L, 1); lua_setfield(L, -2, "fn"); }
     if (press5 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "raw"); }
@@ -580,6 +608,64 @@ static int l_cam_telemetry(lua_State *L) {
     return 1;
 }
 
+static int l_cam_ae_info(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+    k10d_ae_pkt_t ae;
+    memset(&ae, 0, sizeof(ae));
+    cpucom_ae_info_new(&ae);
+    cpucom_status_get_pkt_c(st, &ae);
+    lua_pushinteger(L, (int)cpucom_ae_get_tvd(&ae));     lua_setfield(L, -2, "tvd");
+    lua_pushinteger(L, (int)cpucom_ae_get_avd(&ae));     lua_setfield(L, -2, "avd");
+    lua_pushinteger(L, (int)cpucom_ae_get_svd(&ae));     lua_setfield(L, -2, "svd");
+    lua_pushinteger(L, (int)cpucom_ae_get_xvd(&ae));     lua_setfield(L, -2, "xvd");
+    lua_pushinteger(L, (int)cpucom_ae_get_aeb_xvd(&ae)); lua_setfield(L, -2, "aeb_xvd");
+    return 1;
+}
+
+static int l_cam_af_info(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+    k10d_af_pkt_t af;
+    memset(&af, 0, sizeof(af));
+    cpucom_af_info_new(&af);
+    cpucom_status_get_pkt_d(st, &af);
+    k10d_af_pint_t pint;
+    memset(&pint, 0, sizeof(pint));
+    cpucom_af_pint_pkt_new(&pint);
+    cpucom_status_get_pkt_r(st, &pint);
+    lua_pushinteger(L, (int)af.data[0]);   lua_setfield(L, -2, "af0");
+    lua_pushinteger(L, (int)af.data[1]);   lua_setfield(L, -2, "af1");
+    lua_pushinteger(L, (int)af.data[2]);   lua_setfield(L, -2, "af2");
+    lua_pushinteger(L, (int)pint.data[0]); lua_setfield(L, -2, "pint0");
+    lua_pushinteger(L, (int)pint.data[1]); lua_setfield(L, -2, "pint1");
+    return 1;
+}
+
+static int l_cam_mmio_read16(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    if (addr < 0x40000000U || addr >= 0x40200000U || (addr & 1U) != 0U) {
+        lua_pushnil(L);
+        return 1;
+    }
+    uint16_t val = *(volatile uint16_t *)(uintptr_t)addr;
+    lua_pushinteger(L, (lua_Integer)val);
+    return 1;
+}
+
+static int l_cam_mmio_read32(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    if (addr < 0x40000000U || addr >= 0x40200000U || (addr & 3U) != 0U) {
+        lua_pushnil(L);
+        return 1;
+    }
+    uint32_t val = *(volatile uint32_t *)(uintptr_t)addr;
+    lua_pushinteger(L, (lua_Integer)val);
+    return 1;
+}
+
 /* ---- `ui` Lua module (thin LVGL 9.2 bindings) ---- */
 static int l_ui_clear(lua_State *L) {
     (void)L;
@@ -677,6 +763,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"reload_default_ui", l_cam_reload_default_ui},
     {"poll_input",        l_cam_poll_input},
     {"telemetry",         l_cam_telemetry},
+    {"ae_info",           l_cam_ae_info},
+    {"af_info",           l_cam_af_info},
+    {"mmio_read16",       l_cam_mmio_read16},
+    {"mmio_read32",       l_cam_mmio_read32},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -750,7 +840,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "      { name = 'Focus Confirm (MF)',  vals = {'Off', 'On (SAFOX)'}, idx = 2 },\n"
 "      { name = 'Catch-in Focus',      vals = {'Off', 'On'}, idx = 1 },\n"
 "      { name = 'SR Focal Length',     vals = {'35mm','50mm','58mm','85mm','135mm'}, idx = 3 },\n"
-"      { name = 'E-Dial in Av Mode',   vals = {'Av / EV Comp', 'Av / ISO'}, idx = 1 },\n"
+"      { name = 'RAW Button Action',   vals = {'M42 Lens Menu', 'SD Lua Browser', 'HW Diagnostics', 'Fn Quick Menu'}, idx = 1 },\n"
 "    }\n"
 "  }\n"
 "}\n"
@@ -983,17 +1073,56 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.render()\n"
 "end\n"
 "\n"
+"local function draw_diag()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0x0B0F17)\n"
+"  ui.box(14, 14, 612, 50, 0x1A202C, 0x38BDF8, 6, 2)\n"
+"  ui.label('K10D HW TELEMETRY', 28, 27, 0xFFFFFF, 20)\n"
+"  ui.label('Live MMIO + CPUCOM', 448, 31, 0x38BDF8, 14)\n"
+"  local tel = cam.telemetry()\n"
+"  local ae  = cam.ae_info()\n"
+"  local af  = cam.af_info()\n"
+"  ui.box(14, 74, 612, 112, 0x151B26, 0x3A404D, 6, 1)\n"
+"  ui.label('COMPANION CPU PACKETS (A/B/C/D/R/Y)', 28, 86, 0xF5C76B, 14)\n"
+"  ui.label('AE (Pkt C): TvD=' .. tostring(ae.tvd) .. '  AvD=' .. tostring(ae.avd) .. '  SvD=' .. tostring(ae.svd) .. '  XvD=' .. tostring(ae.xvd), 28, 112, 0xECEFF4, 16)\n"
+"  ui.label('AF (Pkt D/R): af0=' .. tostring(af.af0) .. ' af1=' .. tostring(af.af1) .. '  pint=' .. tostring(af.pint0) .. '/' .. tostring(af.pint1) .. '  SR=' .. tostring(tel.sr_status), 28, 144, 0x88C0D0, 16)\n"
+"  ui.box(14, 198, 612, 134, 0x151B26, 0x3A404D, 6, 1)\n"
+"  ui.label('MILBEAUT M-4 / PRIME LIVE MMIO REGISTERS', 28, 210, 0x7ED321, 14)\n"
+"  local r_400d = cam.mmio_read16(0x400d0000) or 0\n"
+"  local r_fe   = cam.mmio_read16(0x40128100) or 0\n"
+"  local r_b2y  = cam.mmio_read16(0x40100000) or 0\n"
+"  local r_osd  = cam.mmio_read32(0x400a032c) or 0\n"
+"  ui.label(string.format('ImgEng 0x400D0000: 0x%04X   |   SensorFE 0x40128100: 0x%04X', r_400d, r_fe), 28, 238, 0xECEFF4, 16)\n"
+"  ui.label(string.format('B2Y/LUT 0x40100000: 0x%04X  |   LayerB FB 0x400A032C: 0x%08X', r_b2y, r_osd), 28, 270, 0xECEFF4, 16)\n"
+"  ui.label('RTC: ' .. cam.rtc_now() .. '   |   Active M42: ' .. m42_lenses[m42_idx].name, 28, 300, 0xF5C76B, 14)\n"
+"  ui.box(14, 344, 612, 70, 0x151B26, 0x3A404D, 6, 1)\n"
+"  ui.label('CUSTOM KEY BINDINGS: RAW -> ' .. tabs[4].items[7].vals[get_item_idx(tabs[4].items[7])], 28, 356, 0x88C0D0, 14)\n"
+"  ui.label('Edit RAW Action in Custom Setting tab or override via SD:/LUA/MENU.LUA', 28, 382, 0x9AA5B4, 14)\n"
+"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
+"  ui.label('AEL / DISP: Close   |   MENU: Main Menu   |   INFO: Shooting Info', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.render()\n"
+"end\n"
+"\n"
 "function on_draw()\n"
 "  if screen == 'info' then draw_info()\n"
 "  elseif screen == 'fn' then draw_fn()\n"
 "  elseif screen == 'sd' then draw_sd_browser()\n"
 "  elseif screen == 'm42' then draw_m42_menu()\n"
+"  elseif screen == 'diag' then draw_diag()\n"
 "  else draw_menu() end\n"
 "end\n"
 "\n"
 "function on_input(ev)\n"
+"  if ev.ael or ev.disp then\n"
+"    screen = (screen == 'diag') and 'info' or 'diag'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
 "  if ev.raw then\n"
-"    screen = (screen == 'm42') and 'info' or 'm42'\n"
+"    local act = get_item_idx(tabs[4].items[7])\n"
+"    local target = (act == 2) and 'sd' or ((act == 3) and 'diag' or ((act == 4) and 'fn' or 'm42'))\n"
+"    if target == 'sd' then scan_sd_scripts(); sd_msg = '' end\n"
+"    screen = (screen == target) and 'info' or target\n"
 "    on_draw()\n"
 "    return\n"
 "  end\n"
