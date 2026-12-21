@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "asic_irq_regs.h"
 
 uint32_t read_and_ack_irq_status_104faf98(cls_105d4190 *irq_obj)
 
@@ -13,9 +14,9 @@ uint32_t read_and_ack_irq_status_104faf98(cls_105d4190 *irq_obj)
   uint mask;
   uint32_t result;
 
-  raw_status = read_mmio_word_and_mask_bits_10452a12(irq_obj->field_0x108);
-  write_masked_value_to_mmio_10452a24(irq_obj->field_0x108, raw_status);
-  mask = read_mmio_word_and_mask_bits_10452a00(irq_obj->field_0x108);
+  raw_status = asic_irq_4005_get_status(irq_obj->field_0x108);
+  asic_irq_4005_ack_status(irq_obj->field_0x108, raw_status);
+  mask = asic_irq_4005_get_mask(irq_obj->field_0x108);
   raw_status = raw_status & mask & 0xffff;
   if (raw_status == 0) {
     result = 0;

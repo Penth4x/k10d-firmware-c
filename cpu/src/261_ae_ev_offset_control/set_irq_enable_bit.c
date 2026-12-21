@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "asic_irq_regs.h"
 #include "rtos_mutex.h"
 
 void set_irq_enable_bit(int param_1,int param_2,uint param_3)
@@ -119,17 +120,17 @@ void set_irq_enable_bit(int param_1,int param_2,uint param_3)
     set_dat_400e0014_flag(*(uint32_t *)(param_1 + 0x108),1);
     break;
   case -0x7fffffe9:
-    set_mmio_flag_bit15(*(uint32_t *)(param_1 + 0x108),1);
+    asic_irq_4007_set_enable(*(uint32_t *)(param_1 + 0x108),1);
     break;
   case -0x7fffffe8:
     uVar2 = *(uint32_t *)(param_1 + 0x108);
-    uVar1 = read_mmio_word_and_mask_bits_10452a00(uVar2);
-    write_masked_value_to_mmio_104529f0(uVar2,(uVar1 | param_3) & 0xffff);
+    uVar1 = asic_irq_4005_get_mask(uVar2);
+    asic_irq_4005_set_mask(uVar2,(uVar1 | param_3) & 0xffff);
     break;
   case -0x7fffffe7:
     uVar2 = *(uint32_t *)(param_1 + 0x108);
-    uVar1 = read_mmio_status_bits_10452a44(uVar2);
-    write_masked_value_to_mmio_10452a34(uVar2,(uVar1 | param_3) & 0xffff);
+    uVar1 = asic_irq_4004_get_mask(uVar2);
+    asic_irq_4004_set_mask(uVar2,(uVar1 | param_3) & 0xffff);
     break;
   case -0x7fffffe6:
     iVar3 = *(int *)(*(int *)(param_1 + 0x110) + 4);

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "asic_irq_regs.h"
 
 /* WARNING: Instruction at (ram,0x104f9dfc) overlaps instruction at (ram,0x104f9dfa)
     */
@@ -101,14 +102,14 @@ LAB_104fa03c:
     uVar1 = (uint)(iVar2 != 0);
     goto LAB_104fa03c;
   case 0x80000017/*SDRAM*/:
-    iVar2 = check_bit15_of_0x4007000c(*(uint32_t *)(param_1 + 0x108));
+    iVar2 = asic_irq_4007_is_enabled(*(uint32_t *)(param_1 + 0x108));
     uVar1 = (uint)(iVar2 != 0);
     goto LAB_104fa03c;
   case 0x80000018/*SDRAM*/:
-    uVar1 = read_mmio_word_and_mask_bits_10452a00(*(uint32_t *)(param_1 + 0x108));
+    uVar1 = asic_irq_4005_get_mask(*(uint32_t *)(param_1 + 0x108));
     break;
   case 0x80000019/*SDRAM*/:
-    uVar1 = read_mmio_status_bits_10452a44(*(uint32_t *)(param_1 + 0x108));
+    uVar1 = asic_irq_4004_get_mask(*(uint32_t *)(param_1 + 0x108));
     goto LAB_104fa03c;
   default:
     uVar1 = 0;

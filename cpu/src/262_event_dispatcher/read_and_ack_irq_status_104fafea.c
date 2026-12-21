@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "asic_irq_regs.h"
 
 uint32_t read_and_ack_irq_status_104fafea(cls_105d4190 *obj)
 
@@ -24,9 +25,9 @@ uint32_t read_and_ack_irq_status_104fafea(cls_105d4190 *obj)
   uint second_status;
   uint32_t dispatch_result;
   
-  first_status = read_mmio_status_bits_10452a56(*(uint32_t *)((int)obj + 0x108));
-  write_masked_value_to_400403f6(*(uint32_t *)((int)obj + 0x108),first_status);
-  second_status = read_mmio_status_bits_10452a44(*(uint32_t *)((int)obj + 0x108));
+  first_status = asic_irq_4004_get_status(*(uint32_t *)((int)obj + 0x108));
+  asic_irq_4004_ack_status(*(uint32_t *)((int)obj + 0x108),first_status);
+  second_status = asic_irq_4004_get_mask(*(uint32_t *)((int)obj + 0x108));
   first_status = first_status & second_status & 0xffff;
   if (first_status == 0) {
     dispatch_result = 0;
