@@ -7,6 +7,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_fe_mmio_regs.h"
 #include "service_registry.h"
 
 /* @k10d cls_105d4d68_new @ 0x10501a5c
@@ -105,26 +106,26 @@ uint32_t rgb_pipeline_controller_reset_channels(RgbPipelineController *self)
     sub_g = (int)(self->ch_g + 0x14U);
     sub_b = (int)(self->ch_b + 0x14U);
 
-    write_masked_word_to_object_offset_10456320((int *)(uintptr_t)sub_r, (ushort)0);
-    write_masked_field_to_object_1045633e((int *)(uintptr_t)sub_r, (ushort)0);
-    write_masked_word_to_object_offset_10456320((int *)(uintptr_t)sub_g, (ushort)0);
-    write_masked_field_to_object_1045633e((int *)(uintptr_t)sub_g, (ushort)0);
-    write_masked_word_to_object_offset_10456320((int *)(uintptr_t)sub_b, (ushort)0);
-    write_masked_field_to_object_1045633e((int *)(uintptr_t)sub_b, (ushort)0);
+    prime_fe_set_clamp_f0((int *)(uintptr_t)sub_r, (ushort)0);
+    prime_fe_set_clamp_f2((int *)(uintptr_t)sub_r, (ushort)0);
+    prime_fe_set_clamp_f0((int *)(uintptr_t)sub_g, (ushort)0);
+    prime_fe_set_clamp_f2((int *)(uintptr_t)sub_g, (ushort)0);
+    prime_fe_set_clamp_f0((int *)(uintptr_t)sub_b, (ushort)0);
+    prime_fe_set_clamp_f2((int *)(uintptr_t)sub_b, (ushort)0);
 
-    write_masked_word_to_object_offset_1045635c((int *)(uintptr_t)sub_r, (ushort)0);
-    write_masked_field_to_object_1045637a((int *)(uintptr_t)sub_r, (ushort)0);
-    write_masked_word_to_object_offset_1045635c((int *)(uintptr_t)sub_g, (ushort)0);
-    write_masked_field_to_object_1045637a((int *)(uintptr_t)sub_g, (ushort)0);
-    write_masked_word_to_object_offset_1045635c((int *)(uintptr_t)sub_b, (ushort)0);
-    write_masked_field_to_object_1045637a((int *)(uintptr_t)sub_b, (ushort)0);
+    prime_fe_set_clamp_f4((int *)(uintptr_t)sub_r, (ushort)0);
+    prime_fe_set_clamp_f6((int *)(uintptr_t)sub_r, (ushort)0);
+    prime_fe_set_clamp_f4((int *)(uintptr_t)sub_g, (ushort)0);
+    prime_fe_set_clamp_f6((int *)(uintptr_t)sub_g, (ushort)0);
+    prime_fe_set_clamp_f4((int *)(uintptr_t)sub_b, (ushort)0);
+    prime_fe_set_clamp_f6((int *)(uintptr_t)sub_b, (ushort)0);
 
-    write_masked_word_to_object_offset_10456398((int *)(uintptr_t)sub_r, (ushort)0);
-    write_masked_word_to_object_offset_104563b6((int *)(uintptr_t)sub_r, (ushort)0);
-    write_masked_word_to_object_offset_10456398((int *)(uintptr_t)sub_g, (ushort)0);
-    write_masked_word_to_object_offset_104563b6((int *)(uintptr_t)sub_g, (ushort)0);
-    write_masked_word_to_object_offset_10456398((int *)(uintptr_t)sub_b, (ushort)0);
-    write_masked_word_to_object_offset_104563b6((int *)(uintptr_t)sub_b, (ushort)0);
+    prime_fe_set_clamp_f8((int *)(uintptr_t)sub_r, (ushort)0);
+    prime_fe_set_clamp_fa((int *)(uintptr_t)sub_r, (ushort)0);
+    prime_fe_set_clamp_f8((int *)(uintptr_t)sub_g, (ushort)0);
+    prime_fe_set_clamp_fa((int *)(uintptr_t)sub_g, (ushort)0);
+    prime_fe_set_clamp_f8((int *)(uintptr_t)sub_b, (ushort)0);
+    prime_fe_set_clamp_fa((int *)(uintptr_t)sub_b, (ushort)0);
 
     set_flag_bit3_in_object_field((int *)(uintptr_t)self->ch_r, 0);
     set_object_flag_bit2_10454a2c((int *)(uintptr_t)self->ch_r, 0);

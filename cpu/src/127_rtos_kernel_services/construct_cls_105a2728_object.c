@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_fe_mmio_regs.h"
 
 uint32_t * construct_cls_105a2728_object(uint32_t *param_1,int param_2)
 
@@ -26,8 +27,8 @@ uint32_t * construct_cls_105a2728_object(uint32_t *param_1,int param_2)
     alloc_and_init_heap_word(param_1 + 2,param_2);
     alloc_and_init_pointer_word(param_1 + 3,param_2);
     alloc_and_init_pointer_slot(param_1 + 4,param_2);
-    alloc_mmio_base_pointer_104562c8(param_1 + 5,param_2);
-    alloc_mmio_base_pointer_10456600(param_1 + 6,param_2);
+    prime_fe_clamp_base_init(param_1 + 5,param_2);
+    prime_fe_ob_base_init(param_1 + 6,param_2);
     if (param_2 == 1) {
       *param_1 = 0x40004000;
     }
