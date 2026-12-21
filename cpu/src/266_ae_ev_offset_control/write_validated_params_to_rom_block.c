@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void write_validated_params_to_rom_block(uint32_t param_1,int param_2,uint16_t *param_3)
 
@@ -23,15 +24,15 @@ void write_validated_params_to_rom_block(uint32_t param_1,int param_2,uint16_t *
   uint32_t uVar2;
   
   param_2 = param_2 + 0x10;
-  FUN_104560d0((int *)(param_2), (ushort)(param_3[1]));
-  FUN_104560ee((int *)(param_2), (ushort)(*param_3));
-  FUN_1045610c((int *)(param_2), (ushort)(param_3[3]));
-  FUN_1045612a((int *)(param_2), (ushort)(param_3[2]));
+  prime_ccd_ch_reg_28_60d0((int *)(param_2), (ushort)(param_3[1]));
+  prime_ccd_ch_reg_2a_60ee((int *)(param_2), (ushort)(*param_3));
+  prime_ccd_ch_reg_2c_610c((int *)(param_2), (ushort)(param_3[3]));
+  prime_ccd_ch_reg_36_612a((int *)(param_2), (ushort)(param_3[2]));
   iVar1 = *(int *)(param_3 + 4);
   if (iVar1 == 0x600) {
     uVar2 = 0x600;
 LAB_1050286c:
-    FUN_10456148((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_reg_2e_6148((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (0x600 < iVar1) {
@@ -89,12 +90,12 @@ LAB_1050286c:
     }
   }
 LAB_10502878:
-  FUN_1045616c((int *)(param_2), (int)(*(uint8_t *)(param_3 + 0xc)));
+  prime_ccd_ch_reg_2e_616c((int *)(param_2), (int)(*(uint8_t *)(param_3 + 0xc)));
   iVar1 = *(int *)(param_3 + 0xe);
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_105028aa:
-    FUN_104561a8((int *)(param_2), (short)(uVar2));
+    prime_ccd_ch_reg_58_61a8((int *)(param_2), (short)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -114,7 +115,7 @@ LAB_105028aa:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_105028da:
-    FUN_104561bc((int *)(param_2), (short)(uVar2));
+    prime_ccd_ch_reg_58_61bc((int *)(param_2), (short)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -134,7 +135,7 @@ LAB_105028da:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_1050290a:
-    FUN_104561d0((int *)(param_2), (short)(uVar2));
+    prime_ccd_ch_reg_58_61d0((int *)(param_2), (short)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -154,7 +155,7 @@ LAB_1050290a:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_1050293a:
-    FUN_104561e4((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_reg_58_61e4((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 1) {
@@ -174,7 +175,7 @@ LAB_1050293a:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_1050297c:
-    FUN_10456226((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_reg_10a_6226((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x1000) {
@@ -204,9 +205,9 @@ LAB_1050297c:
     if (iVar1 != 0x3000) goto LAB_105029ca;
     uVar2 = 0x3000;
   }
-  FUN_1045624c((int *)(param_2), (ushort)(uVar2));
+  prime_ccd_ch_reg_10c_624c((int *)(param_2), (ushort)(uVar2));
 LAB_105029ca:
-  FUN_10456272((int *)(param_2), (ushort)(param_3[0xb]));
-  FUN_10456298((int *)(param_2), (ushort)(param_3[10]));
+  prime_ccd_ch_reg_10a_6272((int *)(param_2), (ushort)(param_3[0xb]));
+  prime_ccd_ch_reg_10c_6298((int *)(param_2), (ushort)(param_3[10]));
   return;
 }

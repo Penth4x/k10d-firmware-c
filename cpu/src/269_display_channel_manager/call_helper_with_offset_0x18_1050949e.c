@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void call_helper_with_offset_0x18_1050949e(int param_1,uint32_t param_2)
 
 {
-  set_object_flag_bits_0x110((int *)(*(uint32_t *)(param_1 + 0x18)),(int)(0),(int)(param_2));
+  prime_ccd_ch_reg_110_4cc8((int *)(*(uint32_t *)(param_1 + 0x18)),(int)(0),(int)(param_2));
   return;
 }

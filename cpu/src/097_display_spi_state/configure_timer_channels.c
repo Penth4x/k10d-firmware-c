@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void configure_timer_channels(void *param_1)
 
@@ -28,10 +29,10 @@ void configure_timer_channels(void *param_1)
   set_irq_mask_by_channel(*(int *)((int)param_1 + 0x24),-0x7ffffffa,0x9800);
   set_irq_mask_by_channel(*(int *)((int)param_1 + 0x24),-0x7ffffff5,0x10);
   set_irq_mask_by_channel(*(int *)((int)param_1 + 0x24),-0x7ffffff4,0x10);
-  FUN_104547c2((int *)(*(uint32_t *)((int)param_1 + 0xec)), (int)(0));
-  FUN_104547c2((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (int)(0));
-  FUN_104548be((int *)(*(uint32_t *)((int)param_1 + 0xec)), (int)(1));
-  FUN_104548be((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (int)(1));
+  prime_ccd_ch_op_47c2((int *)(*(uint32_t *)((int)param_1 + 0xec)), (int)(0));
+  prime_ccd_ch_op_47c2((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (int)(0));
+  prime_ccd_ch_op_48be((int *)(*(uint32_t *)((int)param_1 + 0xec)), (int)(1));
+  prime_ccd_ch_op_48be((int *)(*(uint32_t *)((int)param_1 + 0xf0)), (int)(1));
   reset_object_subsystem_handles(*(uint32_t *)((int)param_1 + 0x28),5);
   return;
 }

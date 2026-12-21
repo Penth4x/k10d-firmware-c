@@ -4079,11 +4079,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2728_delete
+	.DATA.L	_prime_ccd_dma_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10453c72
+	.DATA.L	_prime_ccd_dma_init_noop
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2728_slot3_stub
+	.DATA.L	_prime_ccd_dma_start_noop
 	.SECTION	VT_105a27a8, CONST, LOCATE=0x105a27a8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

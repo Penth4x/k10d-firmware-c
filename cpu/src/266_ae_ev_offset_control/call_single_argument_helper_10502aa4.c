@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void call_single_argument_helper_10502aa4(uint32_t param_1,uint32_t param_2)
 
 {
-  FUN_10456ee6((int *)(param_2));
+  prime_ccd_ch_reg_38_6ee6((int *)(param_2));
   return;
 }

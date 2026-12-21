@@ -14,30 +14,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void configure_peripheral_via_function_pointers(int param_1)
 
 {
-  FUN_1045403a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10453fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10453fa2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_1045411e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_104540d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10454086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_ccd_dma_reg_c014_403a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_ccd_dma_reg_c014_3fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_ccd_dma_reg_c014((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_ccd_dma_reg_c014_411e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_ccd_dma_reg_c014_40d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_ccd_dma_reg_c014_4086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   if (*(char *)(param_1 + 0xc) != '\0') {
-    FUN_104540d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
-    FUN_10454086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
-    FUN_10454246((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0x8001131c/*SDRAM*/));
-    FUN_10453fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
-    FUN_10453fa2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+    prime_ccd_dma_reg_c014_40d2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+    prime_ccd_dma_reg_c014_4086((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+    prime_ccd_dma_reg_e000((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0x8001131c/*SDRAM*/));
+    prime_ccd_dma_reg_c014_3fee((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
+    prime_ccd_dma_reg_c014((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
   }
-  FUN_1045416a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
-  FUN_10454192((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
-  FUN_104541ba((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
-  FUN_104541e2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(1));
-  FUN_10453f6e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(1));
-  FUN_10453efc((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
-  FUN_10453f36((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(2));
-  FUN_10453ec2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(2));
+  prime_ccd_dma_reg_c014_416a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  prime_ccd_dma_reg_c014_4192((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  prime_ccd_dma_reg_c014_41ba((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  prime_ccd_dma_reg_c014_41e2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(1));
+  prime_ccd_dma_reg_c012_3f6e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(1));
+  prime_ccd_dma_reg_c012_3efc((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(1));
+  prime_ccd_dma_reg_c012_3f36((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(2));
+  prime_ccd_dma_reg_c012((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (short)(2));
   return;
 }

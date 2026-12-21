@@ -14,21 +14,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void write_fourteen_mmio_values(uint32_t param_1,uint32_t param_2,uint16_t *param_3)
 
 {
-  FUN_10454b0a((int *)(param_2), (ushort)(*param_3));
-  FUN_10454b20((int *)(param_2), (ushort)(param_3[1]));
-  FUN_10454b38((int *)(param_2), (ushort)(param_3[2]));
-  FUN_10454b50((int *)(param_2), (ushort)(param_3[3]));
-  FUN_10454bae((int *)(param_2), (ushort)(param_3[4]));
-  FUN_10454bc4((int *)(param_2), (ushort)(param_3[5]));
-  FUN_10454bda((int *)(param_2), (ushort)(param_3[6]));
-  FUN_10454bf0((int *)(param_2), (ushort)(param_3[7]));
-  FUN_10454c46((int *)(param_2), (ushort)(*(uint *)(param_3 + 8) >> 5 & 0xffff));
-  FUN_10454c54((int *)(param_2), (ushort)(*(uint *)(param_3 + 10) >> 5 & 0xffff));
-  FUN_10454c62((int *)(param_2), (ushort)(*(uint *)(param_3 + 0xc) >> 5 & 0xffff));
-  FUN_10454c70((int *)(param_2), (ushort)(*(uint *)(param_3 + 0xe) >> 5 & 0xffff));
+  prime_ccd_ch_reg_d2_4b0a((int *)(param_2), (ushort)(*param_3));
+  prime_ccd_ch_reg_104_4b20((int *)(param_2), (ushort)(param_3[1]));
+  prime_ccd_ch_reg_106_4b38((int *)(param_2), (ushort)(param_3[2]));
+  prime_ccd_ch_reg_108_4b50((int *)(param_2), (ushort)(param_3[3]));
+  prime_ccd_ch_op_4bae((int *)(param_2), (ushort)(param_3[4]));
+  prime_ccd_ch_reg_ca_4bc4((int *)(param_2), (ushort)(param_3[5]));
+  prime_ccd_ch_reg_cc_4bda((int *)(param_2), (ushort)(param_3[6]));
+  prime_ccd_ch_reg_ce_4bf0((int *)(param_2), (ushort)(param_3[7]));
+  prime_ccd_ch_reg_d4_4c46((int *)(param_2), (ushort)(*(uint *)(param_3 + 8) >> 5 & 0xffff));
+  prime_ccd_ch_reg_d6_4c54((int *)(param_2), (ushort)(*(uint *)(param_3 + 10) >> 5 & 0xffff));
+  prime_ccd_ch_reg_d8_4c62((int *)(param_2), (ushort)(*(uint *)(param_3 + 0xc) >> 5 & 0xffff));
+  prime_ccd_ch_reg_da_4c70((int *)(param_2), (ushort)(*(uint *)(param_3 + 0xe) >> 5 & 0xffff));
   return;
 }

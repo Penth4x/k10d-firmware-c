@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void apply_pipeline_config_to_channels(int param_1,int *param_2,int *param_3)
 
@@ -26,7 +27,7 @@ void apply_pipeline_config_to_channels(int param_1,int *param_2,int *param_3)
   if (iVar1 == 0x8000) {
     uVar2 = 0x8000;
 LAB_10502194:
-    FUN_104545a8((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_op_45a8((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x4000) {
@@ -46,7 +47,7 @@ LAB_10502194:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_105021d6:
-    FUN_10454692((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_op_4692((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x400) {
@@ -66,7 +67,7 @@ LAB_105021d6:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_10502206:
-    FUN_10454796((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_op_4796((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x8000) {
@@ -82,7 +83,7 @@ LAB_10502206:
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_10502232:
-    FUN_1045493e((int *)(param_2), (ushort)(uVar2));
+    prime_ccd_ch_op_493e((int *)(param_2), (ushort)(uVar2));
   }
   else {
     if (iVar1 == 0x80) {
@@ -101,22 +102,22 @@ LAB_10502232:
     if (param_3[4] != 1) goto LAB_1050225e;
     uVar2 = 1;
   }
-  FUN_104549be((int *)(param_2), (int)(uVar2));
+  prime_ccd_ch_reg_c_49be((int *)(param_2), (int)(uVar2));
 LAB_1050225e:
-  FUN_10454842((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x19)));
-  FUN_10454880((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1a)));
-  FUN_104545cc((int *)(param_2), (int)(0));
-  FUN_1045460e((int *)(param_2), (int)(0));
-  FUN_10454650((int *)(param_2), (int)(0));
-  FUN_104547c2((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x17)));
-  FUN_10454802((int *)(param_2), (int)(*(uint8_t *)(param_3 + 6)));
-  FUN_104548be((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1b)));
-  FUN_10454968((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1d)));
-  set_object_flag_bit2_10454a2c(param_2,*(uint8_t *)((int)param_3 + 0x1f));
-  set_flag_bit3_in_object_field(param_2,*(uint8_t *)((int)param_3 + 0x1e));
-  set_object_flag_bit1(param_2,*(uint8_t *)(param_3 + 8));
-  set_object_flag_bit0(param_2,*(uint8_t *)((int)param_3 + 0x21));
-  update_14bit_saturation_field(param_2,0x3fff);
+  prime_ccd_ch_op_4842((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x19)));
+  prime_ccd_ch_op_4880((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1a)));
+  prime_ccd_ch_op_45cc((int *)(param_2), (int)(0));
+  prime_ccd_ch_op_460e((int *)(param_2), (int)(0));
+  prime_ccd_ch_op_4650((int *)(param_2), (int)(0));
+  prime_ccd_ch_op_47c2((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x17)));
+  prime_ccd_ch_op_4802((int *)(param_2), (int)(*(uint8_t *)(param_3 + 6)));
+  prime_ccd_ch_op_48be((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1b)));
+  prime_ccd_ch_op_4968((int *)(param_2), (int)(*(uint8_t *)((int)param_3 + 0x1d)));
+  prime_ccd_ch_reg_c_4a2c(param_2,*(uint8_t *)((int)param_3 + 0x1f));
+  prime_ccd_ch_reg_c_49f2(param_2,*(uint8_t *)((int)param_3 + 0x1e));
+  prime_ccd_ch_reg_c_4a66(param_2,*(uint8_t *)(param_3 + 8));
+  prime_ccd_ch_reg_c_4aa0(param_2,*(uint8_t *)((int)param_3 + 0x21));
+  prime_ccd_ch_reg_318a_5034(param_2,0x3fff);
   invoke_vtable_slot_by_flag_104fa86a(*(uint32_t *)(param_1 + 0x10),*(uint8_t *)((int)param_3 + 0x19));
   return;
 }

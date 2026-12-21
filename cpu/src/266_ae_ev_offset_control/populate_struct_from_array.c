@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void populate_struct_from_array(uint32_t param_1,int *param_2,uint16_t *param_3)
 
@@ -25,10 +26,10 @@ void populate_struct_from_array(uint32_t param_1,int *param_2,uint16_t *param_3)
   uint32_t uVar2;
   
   piVar1 = param_2 + 2;
-  write_masked_word_to_object_offset_104555da(piVar1,*param_3);
-  write_masked_word_to_object_offset_1045561e(piVar1,param_3[1]);
-  write_masked_word_to_object_offset_10455662(piVar1,param_3[2]);
-  write_masked_word_to_object_offset_104556a6(piVar1,param_3[3]);
+  prime_ccd_ch_reg_3000_55da(piVar1,*param_3);
+  prime_ccd_ch_reg_3002_561e(piVar1,param_3[1]);
+  prime_ccd_ch_reg_3004_5662(piVar1,param_3[2]);
+  prime_ccd_ch_reg_3006_56a6(piVar1,param_3[3]);
   switch(*(uint32_t *)(param_3 + 4)) {
   case 0:
     uVar2 = 0;
@@ -66,12 +67,12 @@ void populate_struct_from_array(uint32_t param_1,int *param_2,uint16_t *param_3)
   default:
     goto switchD_105025ca_default;
   }
-  write_two_bytes_to_object_offset_104556e6(piVar1,uVar2);
+  prime_ccd_ch_reg_3010_56e6(piVar1,uVar2);
 switchD_105025ca_default:
-  write_masked_word_to_object_offset_104555ea(piVar1,param_3[6]);
-  write_masked_word_to_object_offset_1045562e(piVar1,param_3[7]);
-  write_masked_word_to_object_offset_10455672(piVar1,param_3[8]);
-  write_masked_word_to_object_offset_104556b6(piVar1,param_3[9]);
+  prime_ccd_ch_reg_3008_55ea(piVar1,param_3[6]);
+  prime_ccd_ch_reg_300a_562e(piVar1,param_3[7]);
+  prime_ccd_ch_reg_300c_5672(piVar1,param_3[8]);
+  prime_ccd_ch_reg_300e_56b6(piVar1,param_3[9]);
   switch(*(uint32_t *)(param_3 + 10)) {
   case 0:
     uVar2 = 0;
@@ -103,9 +104,9 @@ switchD_105025ca_default:
   default:
     goto switchD_1050264a_default;
   }
-  write_two_bytes_to_object_offset_104556fe(piVar1,uVar2);
+  prime_ccd_ch_reg_3012_56fe(piVar1,uVar2);
 switchD_1050264a_default:
-  write_masked_value_to_object_offset_10455716(piVar1,param_3[0xc]);
-  write_masked_word_to_object_offset_10455726(piVar1,param_3[0xd]);
+  prime_ccd_ch_reg_3014_5716(piVar1,param_3[0xc]);
+  prime_ccd_ch_reg_3016_5726(piVar1,param_3[0xd]);
   return;
 }

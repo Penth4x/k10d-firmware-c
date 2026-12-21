@@ -8370,13 +8370,13 @@
 	.SECTION	FP_105a2578, CONST, LOCATE=0x105a2578
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a274c, CONST, LOCATE=0x105a274c
-	.DATA.L	_empty_stub_10453c7a
+	.DATA.L	_prime_ccd_dma_stop_noop
 	.SECTION	FP_105a2754, CONST, LOCATE=0x105a2754
-	.DATA.L	_call_virtual_slot_two_on_member_10453c7c
+	.DATA.L	_prime_ccd_dma_dispatch_irq
 	.SECTION	FP_105a2764, CONST, LOCATE=0x105a2764
-	.DATA.L	_cls_105a2728_delete
+	.DATA.L	_prime_ccd_dma_delete
 	.SECTION	FP_105a276c, CONST, LOCATE=0x105a276c
-	.DATA.L	_call_virtual_slot_two_on_member_10453c7c
+	.DATA.L	_prime_ccd_dma_dispatch_irq
 	.SECTION	FP_105a2774, CONST, LOCATE=0x105a2774
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a277c, CONST, LOCATE=0x105a277c

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void read_structured_fields_via_getters(uint32_t param_1,int param_2,uint32_t *param_3)
 
@@ -23,29 +24,29 @@ void read_structured_fields_via_getters(uint32_t param_1,int param_2,uint32_t *p
   uint16_t uVar2;
   
   param_2 = param_2 + 8;
-  uVar1 = FUN_1045575a((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_3018_575a((int *)(param_2));
   *param_3 = uVar1;
-  uVar1 = FUN_10455764((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_301c_5764((int *)(param_2));
   param_3[1] = uVar1;
-  uVar1 = FUN_1045576e((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_3020_576e((int *)(param_2));
   param_3[2] = uVar1;
-  uVar1 = FUN_10455778((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_3024_5778((int *)(param_2));
   param_3[3] = uVar1;
-  uVar1 = FUN_10455782((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_3028_5782((int *)(param_2));
   param_3[4] = uVar1;
-  uVar1 = FUN_1045578c((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_302c_578c((int *)(param_2));
   param_3[5] = uVar1;
-  uVar1 = FUN_10455796((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_3030_5796((int *)(param_2));
   param_3[6] = uVar1;
-  uVar1 = FUN_104557a0((int *)(param_2));
+  uVar1 = prime_ccd_ch_reg_3034_57a0((int *)(param_2));
   param_3[7] = uVar1;
-  uVar2 = FUN_104557aa((int *)(param_2));
+  uVar2 = prime_ccd_ch_reg_3038_57aa((int *)(param_2));
   *(uint16_t *)(param_3 + 8) = uVar2;
-  uVar2 = FUN_104557b4((int *)(param_2));
+  uVar2 = prime_ccd_ch_reg_303a_57b4((int *)(param_2));
   *(uint16_t *)(param_3 + 8) = uVar2;
-  uVar2 = FUN_104557be((int *)(param_2));
+  uVar2 = prime_ccd_ch_reg_303c_57be((int *)(param_2));
   *(uint16_t *)(param_3 + 8) = uVar2;
-  uVar2 = FUN_104557c8((int *)(param_2));
+  uVar2 = prime_ccd_ch_reg_303e_57c8((int *)(param_2));
   *(uint16_t *)(param_3 + 8) = uVar2;
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void dispatch_seven_param_updates(int param_1,uint8_t *param_2)
 
@@ -24,16 +25,16 @@ void dispatch_seven_param_updates(int param_1,uint8_t *param_2)
   uint16_t uVar3;
   uint32_t uVar4;
   
-  FUN_10454290((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(*param_2));
-  FUN_1045430c((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[2]));
-  FUN_1045434a((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[3]));
-  FUN_10454386((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 4)));
-  FUN_104543b6((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 6)));
-  FUN_104542cc((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[8]));
+  prime_ccd_dma_reg_c100((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(*param_2));
+  prime_ccd_dma_reg_c102_430c((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[2]));
+  prime_ccd_dma_reg_c102_434a((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[3]));
+  prime_ccd_dma_reg_c104((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 4)));
+  prime_ccd_dma_reg_c106((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 6)));
+  prime_ccd_dma_reg_c102((uint32_t)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[8]));
   uVar4 = *(uint32_t *)(param_1 + 0x18);
   uVar1 = *(uint16_t *)(param_2 + 10);
   uVar2 = *(uint16_t *)(param_2 + 0xc);
   uVar3 = *(uint16_t *)(param_2 + 0xe);
-  FUN_104543e6((uint32_t)(uVar4), (ushort)(uVar1), (ushort)(uVar2), (ushort)(uVar3), (ushort)(*(uint16_t *)(param_2 + 0x10)));
+  prime_ccd_dma_reg_c108((uint32_t)(uVar4), (ushort)(uVar1), (ushort)(uVar2), (ushort)(uVar3), (ushort)(*(uint16_t *)(param_2 + 0x10)));
   return;
 }

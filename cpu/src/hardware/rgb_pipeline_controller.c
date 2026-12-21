@@ -7,6 +7,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 #include "prime_fe_mmio_regs.h"
 #include "service_registry.h"
 
@@ -92,15 +93,15 @@ uint32_t rgb_pipeline_controller_reset_channels(RgbPipelineController *self)
     int sub_g;
     int sub_b;
 
-    if (test_high_bit_of_first_word((uint32_t *)(uintptr_t)self->ch_g) != 0) {
+    if (prime_ccd_ch_op_4562((uint32_t *)(uintptr_t)self->ch_g) != 0) {
         set_bit15_of_first_word((uint32_t *)(uintptr_t)self->ch_g, 0);
     }
-    if (test_high_bit_of_first_word((uint32_t *)(uintptr_t)self->ch_b) != 0) {
+    if (prime_ccd_ch_op_4562((uint32_t *)(uintptr_t)self->ch_b) != 0) {
         set_bit15_of_first_word((uint32_t *)(uintptr_t)self->ch_b, 0);
     }
-    set_flag_bit_8_in_object_field((int *)(uintptr_t)self->ch_r, 0);
-    set_flag_bit_8_in_object_field((int *)(uintptr_t)self->ch_g, 0);
-    set_flag_bit_8_in_object_field((int *)(uintptr_t)self->ch_b, 0);
+    prime_ccd_ch_op_48fe((int *)(uintptr_t)self->ch_r, 0);
+    prime_ccd_ch_op_48fe((int *)(uintptr_t)self->ch_g, 0);
+    prime_ccd_ch_op_48fe((int *)(uintptr_t)self->ch_b, 0);
 
     sub_r = (int)(self->ch_r + 0x14U);
     sub_g = (int)(self->ch_g + 0x14U);
@@ -127,23 +128,23 @@ uint32_t rgb_pipeline_controller_reset_channels(RgbPipelineController *self)
     prime_fe_set_clamp_f8((int *)(uintptr_t)sub_b, (ushort)0);
     prime_fe_set_clamp_fa((int *)(uintptr_t)sub_b, (ushort)0);
 
-    set_flag_bit3_in_object_field((int *)(uintptr_t)self->ch_r, 0);
-    set_object_flag_bit2_10454a2c((int *)(uintptr_t)self->ch_r, 0);
-    set_object_flag_bit1((int *)(uintptr_t)self->ch_r, 0);
-    set_object_flag_bit0((int *)(uintptr_t)self->ch_r, 0);
-    update_14bit_saturation_field((int *)(uintptr_t)self->ch_r, (ushort)0x3fff);
+    prime_ccd_ch_reg_c_49f2((int *)(uintptr_t)self->ch_r, 0);
+    prime_ccd_ch_reg_c_4a2c((int *)(uintptr_t)self->ch_r, 0);
+    prime_ccd_ch_reg_c_4a66((int *)(uintptr_t)self->ch_r, 0);
+    prime_ccd_ch_reg_c_4aa0((int *)(uintptr_t)self->ch_r, 0);
+    prime_ccd_ch_reg_318a_5034((int *)(uintptr_t)self->ch_r, (ushort)0x3fff);
 
-    set_flag_bit3_in_object_field((int *)(uintptr_t)self->ch_g, 0);
-    set_object_flag_bit2_10454a2c((int *)(uintptr_t)self->ch_g, 0);
-    set_object_flag_bit1((int *)(uintptr_t)self->ch_g, 0);
-    set_object_flag_bit0((int *)(uintptr_t)self->ch_g, 0);
-    update_14bit_saturation_field((int *)(uintptr_t)self->ch_g, (ushort)0x3fff);
+    prime_ccd_ch_reg_c_49f2((int *)(uintptr_t)self->ch_g, 0);
+    prime_ccd_ch_reg_c_4a2c((int *)(uintptr_t)self->ch_g, 0);
+    prime_ccd_ch_reg_c_4a66((int *)(uintptr_t)self->ch_g, 0);
+    prime_ccd_ch_reg_c_4aa0((int *)(uintptr_t)self->ch_g, 0);
+    prime_ccd_ch_reg_318a_5034((int *)(uintptr_t)self->ch_g, (ushort)0x3fff);
 
-    set_flag_bit3_in_object_field((int *)(uintptr_t)self->ch_b, 0);
-    set_object_flag_bit2_10454a2c((int *)(uintptr_t)self->ch_b, 0);
-    set_object_flag_bit1((int *)(uintptr_t)self->ch_b, 0);
-    set_object_flag_bit0((int *)(uintptr_t)self->ch_b, 0);
-    update_14bit_saturation_field((int *)(uintptr_t)self->ch_b, (ushort)0x3fff);
+    prime_ccd_ch_reg_c_49f2((int *)(uintptr_t)self->ch_b, 0);
+    prime_ccd_ch_reg_c_4a2c((int *)(uintptr_t)self->ch_b, 0);
+    prime_ccd_ch_reg_c_4a66((int *)(uintptr_t)self->ch_b, 0);
+    prime_ccd_ch_reg_c_4aa0((int *)(uintptr_t)self->ch_b, 0);
+    prime_ccd_ch_reg_318a_5034((int *)(uintptr_t)self->ch_b, (ushort)0x3fff);
 
     return 1U;
 }

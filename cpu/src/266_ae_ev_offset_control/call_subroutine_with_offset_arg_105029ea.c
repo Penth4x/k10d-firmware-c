@@ -5,10 +5,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 void call_subroutine_with_offset_arg_105029ea(uint32_t param_1,int param_2)
 
 {
-  FUN_104562be((int *)(param_2 + 0x10));
+  prime_ccd_ch_reg_2000_62be((int *)(param_2 + 0x10));
   return;
 }

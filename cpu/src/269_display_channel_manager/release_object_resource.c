@@ -14,16 +14,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 
 uint32_t release_object_resource(cls_105d5370 *param_1)
 
 {
   int iVar1;
   
-  iVar1 = test_high_bit_of_first_word((void *)param_1->field_0x18);
+  iVar1 = prime_ccd_ch_op_4562((void *)param_1->field_0x18);
   if (iVar1 != 0) {
     set_bit15_of_first_word((uint32_t *)(param_1->field_0x18),0);
   }
-  set_object_flag_bits_0x110((void *)param_1->field_0x18,0,0);
+  prime_ccd_ch_reg_110_4cc8((void *)param_1->field_0x18,0,0);
   return 1;
 }

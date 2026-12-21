@@ -1,8 +1,21 @@
+/* Target #115 Phase B: PrimeCcdDmaDriver (cls_105a2728, 0x84 bytes, 284 methods).
+
+ * Milbeaut PRIME CCD / SRO / Direct-DMA MMIO controller (0x40000000..0x4000efff).
+
+ */
+
 #include "frv_intrinsics.h"
+
 #include "globals.h"
+
 #include "funcs.h"
+
+#include "prime_ccd_dma_driver.h"
+
 #include "prime_fe_mmio_regs.h"
+
 #include "irq_driver_base.h"
+
 #include "irq_dispatcher.h"
 
 /* @k10d cls_105a2728_new @ 0x10453b3a
@@ -15,26 +28,25 @@
  *   VERIFIED: heap_alloc(0x84) when NULL; stores vtable 0x105a2728; returns param_1
  * @end */
 
-cls_1059e2e0 * cls_105a2728_new(cls_105a2728 *param_1)
-
+PrimeCcdDmaDriver *prime_ccd_dma_new(PrimeCcdDmaDriver *self)
 {
-  if ((param_1 != (cls_105a2728 *)0x0) ||
-     (param_1 = (cls_105a2728 *)heap_alloc((void *)0x84), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a2728/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a2758/*ROM*/;
-    construct_cls_105a2728_object(&((cls_1059e2e0 *)param_1)->field4_0x14,0);
-    construct_cls_105a2728_object(&((cls_1059e2e0 *)param_1)->field27_0x30,1);
-    construct_cls_105a2728_object(&((cls_1059e2e0 *)param_1)->field52_0x4c,2);
-    prime_ccd_dma_base_init(&((cls_1059e2e0 *)param_1)->field77_0x68,0);
-    prime_ccd_dma_base_init(&((cls_1059e2e0 *)param_1)->field78_0x6c,1);
-    prime_ccd_dma_base_init(&((cls_1059e2e0 *)param_1)->field_0x70,2);
-    prime_ccd_dma_base_init(&((cls_1059e2e0 *)param_1)->field85_0x74,3);
-    alloc_pointer_with_index(&((cls_1059e2e0 *)param_1)->field86_0x78,0);
-    alloc_pointer_with_index(((uint32_t *)&((((cls_1059e2e0 *)param_1)->field86_0x78)) + 1),1);
-    alloc_pointer_with_index(&((cls_1059e2e0 *)param_1)->field87_0x80,2);
-  }
-  return (cls_1059e2e0 *)param_1;
+    if ((self != (PrimeCcdDmaDriver *)0x0) ||
+        (self = (PrimeCcdDmaDriver *)heap_alloc((void *)sizeof(PrimeCcdDmaDriver)), self != (PrimeCcdDmaDriver *)0x0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable = 0x105a2728/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2758/*ROM*/;
+        prime_ccd_ch_ctrl_new(&self->ch_ctrl[0], 0);
+        prime_ccd_ch_ctrl_new(&self->ch_ctrl[1], 1);
+        prime_ccd_ch_ctrl_new(&self->ch_ctrl[2], 2);
+        prime_ccd_dma_base_init(&self->dma_ch[0], 0);
+        prime_ccd_dma_base_init(&self->dma_ch[1], 1);
+        prime_ccd_dma_base_init(&self->dma_ch[2], 2);
+        prime_ccd_dma_base_init(&self->dma_ch[3], 3);
+        prime_ccd_rd_ch_init(&self->rd_ch[0], 0);
+        prime_ccd_rd_ch_init(&self->rd_ch[1], 1);
+        prime_ccd_rd_ch_init(&self->rd_ch[2], 2);
+    }
+    return self;
 }
 
 /* @k10d cls_105a2728_delete @ 0x10453c06
@@ -47,21 +59,20 @@ cls_1059e2e0 * cls_105a2728_new(cls_105a2728 *param_1)
  *   VERIFIED: stores vtable 0x105a2728 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a2728_delete(cls_105a2728 *param_1,uint param_2)
-
+void prime_ccd_dma_delete(PrimeCcdDmaDriver *self, uint flags)
 {
-  if (param_1 != (cls_105a2728 *)0x0) {
-    param_1->field_0x4 = 0x105a2728/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a2758/*ROM*/;
-    free_heap_if_flag_set_10454526((int)(&param_1->field_0x4c),(uint)(2));
-    free_heap_if_flag_set_10454526((int)(&param_1->field_0x30),(uint)(2));
-    free_heap_if_flag_set_10454526((int)(&param_1->field_0x14),(uint)(2));
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if (self != (PrimeCcdDmaDriver *)0x0) {
+        self->base.base.vtable = 0x105a2728/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2758/*ROM*/;
+        prime_ccd_ch_ctrl_delete(&self->ch_ctrl[2], 2);
+        prime_ccd_ch_ctrl_delete(&self->ch_ctrl[1], 2);
+        prime_ccd_ch_ctrl_delete(&self->ch_ctrl[0], 2);
+        irq_source_driver_base_delete(&self->base, 0);
+        if ((flags & 1) != 0) {
+            heap_free((void *)self);
+        }
     }
-  }
-  return;
+    return;
 }
 
 /* @k10d return_constant_one_10453c72 @ 0x10453c72
@@ -69,10 +80,9 @@ void cls_105a2728_delete(cls_105a2728 *param_1,uint param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_10453c72(void)
-
+uint32_t prime_ccd_dma_init_noop(void)
 {
-  return 1;
+    return 1;
 }
 
 /* @k10d cls_105a2728_slot3_stub @ 0x10453c76
@@ -88,10 +98,9 @@ uint32_t return_constant_one_10453c72(void)
  *   code alone.
  * @end */
 
-uint32_t cls_105a2728_slot3_stub(void)
-
+uint32_t prime_ccd_dma_start_noop(void)
 {
-  return 1;
+    return 1;
 }
 
 /* @k10d empty_stub_10453c7a @ 0x10453c7a
@@ -101,10 +110,11 @@ uint32_t cls_105a2728_slot3_stub(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10453c7a(uint32_t param_1)
+
+uint32_t prime_ccd_dma_stop_noop(uint32_t self_raw)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }
 
 /* @k10d call_virtual_slot_two_on_member_10453c7c @ 0x10453c7c
@@ -118,11 +128,10 @@ uint32_t empty_stub_10453c7a(uint32_t param_1)
  *   effects are visible in this wrapper.
  * @end */
 
-void call_virtual_slot_two_on_member_10453c7c(cls_105a2728 *param_1,uint32_t param_2)
-
+void prime_ccd_dma_dispatch_irq(PrimeCcdDmaDriver *self, uint32_t irq_arg)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  return;
+    irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
+    return;
 }
 
 /* @k10d FUN_10453cc2 @ 0x10453cc2
@@ -132,8 +141,8 @@ void call_virtual_slot_two_on_member_10453c7c(cls_105a2728 *param_1,uint32_t par
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453cc2(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -153,8 +162,8 @@ void FUN_10453cc2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453d0e(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010_3d0e(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -174,8 +183,8 @@ void FUN_10453d0e(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453d5a(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010_3d5a(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -195,8 +204,8 @@ void FUN_10453d5a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453da2(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010_3da2(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -216,8 +225,8 @@ void FUN_10453da2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453dea(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010_3dea(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -237,8 +246,8 @@ void FUN_10453dea(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453e32(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010_3e32(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -258,8 +267,8 @@ void FUN_10453e32(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453e7a(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c010_3e7a(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -279,8 +288,8 @@ void FUN_10453e7a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453ec2(uint32_t param_1,short param_2)
 
+void prime_ccd_dma_reg_c012(uint32_t param_1,short param_2)
 {
   ushort uVar1;
   
@@ -296,8 +305,8 @@ void FUN_10453ec2(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453efc(uint32_t param_1,short param_2)
 
+void prime_ccd_dma_reg_c012_3efc(uint32_t param_1,short param_2)
 {
   ushort uVar1;
   
@@ -313,8 +322,8 @@ void FUN_10453efc(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453f36(uint32_t param_1,short param_2)
 
+void prime_ccd_dma_reg_c012_3f36(uint32_t param_1,short param_2)
 {
   ushort uVar1;
   
@@ -330,8 +339,8 @@ void FUN_10453f36(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453f6e(uint32_t param_1,ushort param_2)
 
+void prime_ccd_dma_reg_c012_3f6e(uint32_t param_1,ushort param_2)
 {
   ushort uVar1;
   
@@ -347,8 +356,8 @@ void FUN_10453f6e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453fa2(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c014(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -368,8 +377,8 @@ void FUN_10453fa2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10453fee(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c014_3fee(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -389,8 +398,8 @@ void FUN_10453fee(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045403a(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c014_403a(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -410,8 +419,8 @@ void FUN_1045403a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454086(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c014_4086(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -431,8 +440,8 @@ void FUN_10454086(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104540d2(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c014_40d2(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -452,8 +461,8 @@ void FUN_104540d2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045411e(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c014_411e(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -473,8 +482,8 @@ void FUN_1045411e(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045416a(uint32_t param_1,short param_2)
 
+void prime_ccd_dma_reg_c014_416a(uint32_t param_1,short param_2)
 {
   ushort uVar1;
   
@@ -490,8 +499,8 @@ void FUN_1045416a(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454192(uint32_t param_1,short param_2)
 
+void prime_ccd_dma_reg_c014_4192(uint32_t param_1,short param_2)
 {
   ushort uVar1;
   
@@ -507,8 +516,8 @@ void FUN_10454192(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104541ba(uint32_t param_1,short param_2)
 
+void prime_ccd_dma_reg_c014_41ba(uint32_t param_1,short param_2)
 {
   ushort uVar1;
   
@@ -524,8 +533,8 @@ void FUN_104541ba(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104541e2(uint32_t param_1,ushort param_2)
 
+void prime_ccd_dma_reg_c014_41e2(uint32_t param_1,ushort param_2)
 {
   ushort uVar1;
   
@@ -541,8 +550,8 @@ void FUN_104541e2(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454246(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_e000(uint32_t param_1,int param_2)
 {
   int iVar1;
   int iVar2;
@@ -567,8 +576,8 @@ void FUN_10454246(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454290(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c100(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -584,8 +593,8 @@ void FUN_10454290(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104542cc(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c102(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -601,8 +610,8 @@ void FUN_104542cc(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045430c(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c102_430c(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -618,8 +627,8 @@ void FUN_1045430c(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045434a(uint32_t param_1,int param_2)
 
+void prime_ccd_dma_reg_c102_434a(uint32_t param_1,int param_2)
 {
   ushort uVar1;
   
@@ -635,8 +644,8 @@ void FUN_1045434a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454386(uint32_t param_1,ushort param_2)
 
+void prime_ccd_dma_reg_c104(uint32_t param_1,ushort param_2)
 {
   ushort uVar1;
   
@@ -652,8 +661,8 @@ void FUN_10454386(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104543b6(uint32_t param_1,ushort param_2)
 
+void prime_ccd_dma_reg_c106(uint32_t param_1,ushort param_2)
 {
   ushort uVar1;
   
@@ -669,8 +678,8 @@ void FUN_104543b6(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104543e6(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
 
+void prime_ccd_dma_reg_c108(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
 {
   ushort uVar1;
   
@@ -700,29 +709,28 @@ void FUN_104543e6(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,
  *   specific class.
  * @end */
 
-uint32_t * construct_cls_105a2728_object(uint32_t *param_1,int param_2)
-
+PrimeCcdChCtrl *prime_ccd_ch_ctrl_new(PrimeCcdChCtrl *self, int ch_idx)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    alloc_channel_base_pointer(param_1 + 1,param_2);
-    alloc_and_init_heap_word(param_1 + 2,param_2);
-    alloc_and_init_pointer_word(param_1 + 3,param_2);
-    alloc_and_init_pointer_slot(param_1 + 4,param_2);
-    prime_fe_clamp_base_init(param_1 + 5,param_2);
-    prime_fe_ob_base_init(param_1 + 6,param_2);
-    if (param_2 == 1) {
-      *param_1 = 0x40004000;
+    if ((self != (PrimeCcdChCtrl *)0x0) ||
+        (self = (PrimeCcdChCtrl *)heap_alloc((void *)sizeof(PrimeCcdChCtrl)), self != (PrimeCcdChCtrl *)0x0)) {
+        self->mmio_base = 0;
+        prime_ccd_sub_wb_init(&self->sub_wb_base, ch_idx);
+        prime_ccd_sub_lut_init(&self->sub_lut_base, ch_idx);
+        prime_ccd_sub_flt_init(&self->sub_flt_base, ch_idx);
+        prime_ccd_sub_stat_init(&self->sub_stat_base, ch_idx);
+        prime_fe_clamp_base_init(&self->clamp_base, ch_idx);
+        prime_fe_ob_base_init(&self->ob_base, ch_idx);
+        if (ch_idx == 1) {
+            self->mmio_base = 0x40004000;
+        }
+        else if (ch_idx == 2) {
+            self->mmio_base = 0x40008000;
+        }
+        else {
+            self->mmio_base = 0x40000000;
+        }
     }
-    else if (param_2 == 2) {
-      *param_1 = 0x40008000;
-    }
-    else {
-      *param_1 = 0x40000000;
-    }
-  }
-  return param_1;
+    return self;
 }
 
 /* @k10d free_heap_if_flag_set_10454526 @ 0x10454526
@@ -730,13 +738,12 @@ uint32_t * construct_cls_105a2728_object(uint32_t *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flag_set_10454526(int param_1,uint param_2)
-
+void prime_ccd_ch_ctrl_delete(PrimeCcdChCtrl *self, uint flags)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
-  }
-  return;
+    if ((self != (PrimeCcdChCtrl *)0x0) && ((flags & 1) != 0)) {
+        heap_free((void *)self);
+    }
+    return;
 }
 
 /* @k10d test_high_bit_of_first_word @ 0x10454562
@@ -744,8 +751,7 @@ void free_heap_if_flag_set_10454526(int param_1,uint param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-bool test_high_bit_of_first_word(uint32_t *param_1)
-
+bool prime_ccd_ch_op_4562(uint32_t *param_1)
 {
   return (*(ushort *)*param_1 & 0x8000) != 0;
 }
@@ -757,8 +763,8 @@ bool test_high_bit_of_first_word(uint32_t *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104545a8(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_45a8(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 2) = *(ushort *)(*param_1 + 2) & 0x3fff | param_2;
   return;
@@ -771,8 +777,8 @@ void FUN_104545a8(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104545cc(int *param_1,int param_2)
 
+void prime_ccd_ch_op_45cc(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -791,8 +797,8 @@ void FUN_104545cc(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045460e(int *param_1,int param_2)
 
+void prime_ccd_ch_op_460e(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -811,8 +817,8 @@ void FUN_1045460e(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454650(int *param_1,int param_2)
 
+void prime_ccd_ch_op_4650(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -831,8 +837,8 @@ void FUN_10454650(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454692(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_4692(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 2) = *(ushort *)(*param_1 + 2) & 63999 | param_2;
   return;
@@ -845,8 +851,8 @@ void FUN_10454692(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104546c0(int *param_1,int param_2,int param_3,int param_4,char param_5)
 
+void prime_ccd_ch_op_46c0(int *param_1,int param_2,int param_3,int param_4,char param_5)
 {
   ushort uStack_a;
   
@@ -871,8 +877,8 @@ void FUN_104546c0(int *param_1,int param_2,int param_3,int param_4,char param_5)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454728(int *param_1)
 
+void prime_ccd_ch_op_4728(int *param_1)
 {
   *(ushort *)(*param_1 + 2) = *(ushort *)(*param_1 + 2) & 0xe700;
   return;
@@ -885,8 +891,8 @@ void FUN_10454728(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454796(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_4796(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 4) = *(ushort *)(*param_1 + 4) & 0x3fe0 | param_2;
   return;
@@ -899,8 +905,8 @@ void FUN_10454796(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104547c2(int *param_1,int param_2)
 
+void prime_ccd_ch_op_47c2(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -919,8 +925,8 @@ void FUN_104547c2(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454802(int *param_1,int param_2)
 
+void prime_ccd_ch_op_4802(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -939,8 +945,8 @@ void FUN_10454802(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454842(int *param_1,int param_2)
 
+void prime_ccd_ch_op_4842(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -959,8 +965,8 @@ void FUN_10454842(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454880(int *param_1,int param_2)
 
+void prime_ccd_ch_op_4880(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -979,8 +985,8 @@ void FUN_10454880(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104548be(int *param_1,int param_2)
 
+void prime_ccd_ch_op_48be(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -997,8 +1003,7 @@ void FUN_104548be(int *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void set_flag_bit_8_in_object_field(int *param_1,int param_2)
-
+void prime_ccd_ch_op_48fe(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1017,8 +1022,8 @@ void set_flag_bit_8_in_object_field(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045493e(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_493e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 4) = *(ushort *)(*param_1 + 4) & 0xff20 | param_2;
   return;
@@ -1031,8 +1036,8 @@ void FUN_1045493e(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454968(int *param_1,int param_2)
 
+void prime_ccd_ch_op_4968(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1051,8 +1056,8 @@ void FUN_10454968(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104549be(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_c_49be(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1069,8 +1074,7 @@ void FUN_104549be(int *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void set_flag_bit3_in_object_field(int *param_1,int param_2)
-
+void prime_ccd_ch_reg_c_49f2(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1087,8 +1091,7 @@ void set_flag_bit3_in_object_field(int *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void set_object_flag_bit2_10454a2c(int *param_1,int param_2)
-
+void prime_ccd_ch_reg_c_4a2c(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1105,8 +1108,7 @@ void set_object_flag_bit2_10454a2c(int *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void set_object_flag_bit1(int *param_1,int param_2)
-
+void prime_ccd_ch_reg_c_4a66(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1123,8 +1125,7 @@ void set_object_flag_bit1(int *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void set_object_flag_bit0(int *param_1,int param_2)
-
+void prime_ccd_ch_reg_c_4aa0(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1143,8 +1144,8 @@ void set_object_flag_bit0(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454ada(int *param_1,ushort param_2,ushort param_3)
 
+void prime_ccd_ch_reg_e_4ada(int *param_1,ushort param_2,ushort param_3)
 {
   *(ushort *)(*param_1 + 0xe) = *(ushort *)(*param_1 + 0xe) & 0x3d3d & (param_2 ^ 0xffff) | param_3;
   return;
@@ -1157,8 +1158,8 @@ void FUN_10454ada(int *param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454b0a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_d2_4b0a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xd2) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1171,8 +1172,8 @@ void FUN_10454b0a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454b20(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_104_4b20(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x104) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1185,8 +1186,8 @@ void FUN_10454b20(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454b38(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_106_4b38(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x106) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1199,8 +1200,8 @@ void FUN_10454b38(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454b50(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_108_4b50(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x108) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1213,8 +1214,8 @@ void FUN_10454b50(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454bae(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_4bae(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 200) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1227,8 +1228,8 @@ void FUN_10454bae(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454bc4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_ca_4bc4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xca) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1241,8 +1242,8 @@ void FUN_10454bc4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454bda(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_cc_4bda(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xcc) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1255,8 +1256,8 @@ void FUN_10454bda(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454bf0(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_ce_4bf0(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xce) = (param_2 ^ 0xffff) + 1 & 0x1ff;
   return;
@@ -1269,8 +1270,8 @@ void FUN_10454bf0(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454c46(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_d4_4c46(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xd4) = param_2 & 0x7ff;
   return;
@@ -1283,8 +1284,8 @@ void FUN_10454c46(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454c54(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_d6_4c54(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xd6) = param_2 & 0x7ff;
   return;
@@ -1297,8 +1298,8 @@ void FUN_10454c54(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454c62(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_d8_4c62(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xd8) = param_2 & 0x7ff;
   return;
@@ -1311,8 +1312,8 @@ void FUN_10454c62(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454c70(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_da_4c70(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0xda) = param_2 & 0x7ff;
   return;
@@ -1323,8 +1324,7 @@ void FUN_10454c70(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void set_object_flag_bits_0x110(int *param_1,int param_2,int param_3)
-
+void prime_ccd_ch_reg_110_4cc8(int *param_1,int param_2,int param_3)
 {
   ushort uVar1;
   ushort uVar2;
@@ -1348,8 +1348,8 @@ void set_object_flag_bits_0x110(int *param_1,int param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454d22(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_110_4d22(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1368,8 +1368,8 @@ void FUN_10454d22(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454d66(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_110_4d66(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1388,8 +1388,8 @@ void FUN_10454d66(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454daa(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_110_4daa(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1408,8 +1408,8 @@ void FUN_10454daa(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454dee(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_110_4dee(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1428,8 +1428,8 @@ void FUN_10454dee(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454e32(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_110_4e32(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -1448,8 +1448,8 @@ void FUN_10454e32(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454e76(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_110_4e76(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x110) = *(ushort *)(*param_1 + 0x110) & 0xfe00 | param_2;
   return;
@@ -1462,8 +1462,8 @@ void FUN_10454e76(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454ea2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_112_4ea2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x112) = param_2 & 0x1fff;
   return;
@@ -1476,8 +1476,8 @@ void FUN_10454ea2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454ec4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_114_4ec4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x114) = param_2 & 0x1ff;
   return;
@@ -1490,8 +1490,8 @@ void FUN_10454ec4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454ee6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_116_4ee6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x116) = param_2 & 0x3fff;
   return;
@@ -1504,8 +1504,8 @@ void FUN_10454ee6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454f08(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_118_4f08(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x118) = param_2 & 0x1ff;
   return;
@@ -1518,8 +1518,8 @@ void FUN_10454f08(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454f2a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_11a_4f2a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x11a) = param_2 & 0x3fff;
   return;
@@ -1532,8 +1532,8 @@ void FUN_10454f2a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10454f4c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_11c_4f4c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x11c) = param_2 & 0x1ff;
   return;
@@ -1553,8 +1553,7 @@ void FUN_10454f4c(int *param_1,ushort param_2)
  *   saturation value. No callees are invoked.
  * @end */
 
-void update_14bit_saturation_field(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_318a_5034(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x318a) = *(ushort *)(*param_1 + 0x318a) & 0xc000 | param_2 & 0x3fff;
   return;
@@ -1574,8 +1573,7 @@ void update_14bit_saturation_field(int *param_1,ushort param_2)
  *   regions within the 0x40000000 block.
  * @end */
 
-void alloc_channel_base_pointer(uint32_t *param_1,int param_2)
-
+void prime_ccd_sub_wb_init(uint32_t *param_1, int param_2)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
@@ -1600,8 +1598,8 @@ void alloc_channel_base_pointer(uint32_t *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104550ca(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_12_50ca(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x12) = param_2 & 0xfff;
   return;
@@ -1614,8 +1612,8 @@ void FUN_104550ca(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104550e8(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_10_50e8(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x10) = param_2 & 0xfff;
   return;
@@ -1628,8 +1626,8 @@ void FUN_104550e8(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455106(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_16_5106(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x16) = param_2 & 0xfe;
   return;
@@ -1642,8 +1640,8 @@ void FUN_10455106(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455120(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_14_5120(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x14) = param_2 & 0x7e;
   return;
@@ -1656,8 +1654,8 @@ void FUN_10455120(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045513a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_18_513a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x18) = *(ushort *)(*param_1 + 0x18) & 0x3e00 | param_2;
   return;
@@ -1670,8 +1668,8 @@ void FUN_1045513a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455164(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_18_5164(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x18) = *(ushort *)(*param_1 + 0x18) & 0x3e | param_2 << 8;
   return;
@@ -1684,8 +1682,8 @@ void FUN_10455164(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455192(int *param_1,uint param_2,uint param_3,uint param_4,ushort param_5)
 
+void prime_ccd_ch_reg_1a_5192(int *param_1,uint param_2,uint param_3,uint param_4,ushort param_5)
 {
   *(ushort *)(*param_1 + 0x1a) = (ushort)(param_2 >> 1) & 0x1ff;
   *(ushort *)(*param_1 + 0x1c) = (ushort)(param_3 >> 1) & 0x1ff;
@@ -1701,8 +1699,8 @@ void FUN_10455192(int *param_1,uint param_2,uint param_3,uint param_4,ushort par
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455200(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1e0_5200(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1e0) = *(ushort *)(*param_1 + 0x1e0) & 0x7e00 | param_2;
   return;
@@ -1715,8 +1713,8 @@ void FUN_10455200(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045522e(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_1e0_522e(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x1e0) = *(ushort *)(*param_1 + 0x1e0) & 0xfe | param_2 << 8;
   return;
@@ -1729,8 +1727,8 @@ void FUN_1045522e(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455260(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1e2_5260(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1e2) = *(ushort *)(*param_1 + 0x1e2) & 0x7e00 | param_2;
   return;
@@ -1743,8 +1741,8 @@ void FUN_10455260(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045528e(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_1e2_528e(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x1e2) = *(ushort *)(*param_1 + 0x1e2) & 0xfe | param_2 << 8;
   return;
@@ -1757,8 +1755,8 @@ void FUN_1045528e(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104554c6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_38_54c6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x38) = param_2 & 0xffe;
   return;
@@ -1771,8 +1769,8 @@ void FUN_104554c6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104554d4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_3a_54d4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3a) = param_2 & 0xffe;
   return;
@@ -1785,8 +1783,8 @@ void FUN_104554d4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104554e2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_3c_54e2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3c) = param_2 & 0xffe;
   return;
@@ -1799,8 +1797,8 @@ void FUN_104554e2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104554f0(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_3e_54f0(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3e) = param_2 & 0xffe;
   return;
@@ -1820,8 +1818,7 @@ void FUN_104554f0(int *param_1,ushort param_2)
  *   the pseudocode alone.
  * @end */
 
-void alloc_and_init_heap_word(uint32_t *param_1,int param_2)
-
+void prime_ccd_sub_lut_init(uint32_t *param_1, int param_2)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
@@ -1844,8 +1841,7 @@ void alloc_and_init_heap_word(uint32_t *param_1,int param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_104555da(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3000_55da(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3000) = param_2 & 0xfff;
   return;
@@ -1856,8 +1852,7 @@ void write_masked_word_to_object_offset_104555da(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_104555ea(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3008_55ea(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3008) = param_2 & 0xfff;
   return;
@@ -1868,8 +1863,7 @@ void write_masked_word_to_object_offset_104555ea(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_1045561e(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3002_561e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3002) = param_2 & 0x1fff;
   return;
@@ -1880,8 +1874,7 @@ void write_masked_word_to_object_offset_1045561e(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_1045562e(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_300a_562e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x300a) = param_2 & 0x1fff;
   return;
@@ -1892,8 +1885,7 @@ void write_masked_word_to_object_offset_1045562e(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_10455662(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3004_5662(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3004) = param_2 & 0xffe;
   return;
@@ -1904,8 +1896,7 @@ void write_masked_word_to_object_offset_10455662(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_10455672(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_300c_5672(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x300c) = param_2 & 0xffe;
   return;
@@ -1916,8 +1907,7 @@ void write_masked_word_to_object_offset_10455672(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_104556a6(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3006_56a6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3006) = param_2 & 0x1ffe;
   return;
@@ -1928,8 +1918,7 @@ void write_masked_word_to_object_offset_104556a6(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_104556b6(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_300e_56b6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x300e) = param_2 & 0xfe;
   return;
@@ -1940,8 +1929,7 @@ void write_masked_word_to_object_offset_104556b6(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_two_bytes_to_object_offset_104556e6(int *param_1,uint16_t param_2)
-
+void prime_ccd_ch_reg_3010_56e6(int *param_1,uint16_t param_2)
 {
   *(uint16_t *)(*param_1 + 0x3010) = param_2;
   return;
@@ -1952,8 +1940,7 @@ void write_two_bytes_to_object_offset_104556e6(int *param_1,uint16_t param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_two_bytes_to_object_offset_104556fe(int *param_1,uint16_t param_2)
-
+void prime_ccd_ch_reg_3012_56fe(int *param_1,uint16_t param_2)
 {
   *(uint16_t *)(*param_1 + 0x3012) = param_2;
   return;
@@ -1964,8 +1951,7 @@ void write_two_bytes_to_object_offset_104556fe(int *param_1,uint16_t param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_value_to_object_offset_10455716(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3014_5716(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3014) = param_2 & 0x3fff;
   return;
@@ -1976,8 +1962,7 @@ void write_masked_value_to_object_offset_10455716(int *param_1,ushort param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void write_masked_word_to_object_offset_10455726(int *param_1,ushort param_2)
-
+void prime_ccd_ch_reg_3016_5726(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x3016) = param_2 & 0x3fff;
   return;
@@ -1990,8 +1975,8 @@ void write_masked_word_to_object_offset_10455726(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045575a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_3018_575a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x3018);
 }
@@ -2003,8 +1988,8 @@ uint32_t FUN_1045575a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455764(int *param_1)
 
+uint32_t prime_ccd_ch_reg_301c_5764(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x301c);
 }
@@ -2016,8 +2001,8 @@ uint32_t FUN_10455764(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045576e(int *param_1)
 
+uint32_t prime_ccd_ch_reg_3020_576e(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x3020);
 }
@@ -2029,8 +2014,8 @@ uint32_t FUN_1045576e(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455778(int *param_1)
 
+uint32_t prime_ccd_ch_reg_3024_5778(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x3024);
 }
@@ -2042,8 +2027,8 @@ uint32_t FUN_10455778(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455782(int *param_1)
 
+uint32_t prime_ccd_ch_reg_3028_5782(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x3028);
 }
@@ -2055,8 +2040,8 @@ uint32_t FUN_10455782(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045578c(int *param_1)
 
+uint32_t prime_ccd_ch_reg_302c_578c(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x302c);
 }
@@ -2068,8 +2053,8 @@ uint32_t FUN_1045578c(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455796(int *param_1)
 
+uint32_t prime_ccd_ch_reg_3030_5796(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x3030);
 }
@@ -2081,8 +2066,8 @@ uint32_t FUN_10455796(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_104557a0(int *param_1)
 
+uint32_t prime_ccd_ch_reg_3034_57a0(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x3034);
 }
@@ -2094,8 +2079,8 @@ uint32_t FUN_104557a0(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104557aa(int *param_1)
 
+uint16_t prime_ccd_ch_reg_3038_57aa(int *param_1)
 {
   return *(uint16_t *)(*param_1 + 0x3038);
 }
@@ -2107,8 +2092,8 @@ uint16_t FUN_104557aa(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104557b4(int *param_1)
 
+uint16_t prime_ccd_ch_reg_303a_57b4(int *param_1)
 {
   return *(uint16_t *)(*param_1 + 0x303a);
 }
@@ -2120,8 +2105,8 @@ uint16_t FUN_104557b4(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104557be(int *param_1)
 
+uint16_t prime_ccd_ch_reg_303c_57be(int *param_1)
 {
   return *(uint16_t *)(*param_1 + 0x303c);
 }
@@ -2133,8 +2118,8 @@ uint16_t FUN_104557be(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104557c8(int *param_1)
 
+uint16_t prime_ccd_ch_reg_303e_57c8(int *param_1)
 {
   return *(uint16_t *)(*param_1 + 0x303e);
 }
@@ -2144,8 +2129,7 @@ uint16_t FUN_104557c8(int *param_1)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void alloc_and_init_pointer_word(uint32_t *param_1,int param_2)
-
+void prime_ccd_sub_flt_init(uint32_t *param_1, int param_2)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
@@ -2170,8 +2154,8 @@ void alloc_and_init_pointer_word(uint32_t *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045582e(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_60_582e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x60) = param_2 & 0xffe;
   return;
@@ -2184,8 +2168,8 @@ void FUN_1045582e(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045583c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_62_583c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x62) = param_2 & 0xffe;
   return;
@@ -2198,8 +2182,8 @@ void FUN_1045583c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045584a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_584a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 100) = param_2 & 0xffe;
   return;
@@ -2212,8 +2196,8 @@ void FUN_1045584a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455858(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_66_5858(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x66) = param_2 & 0xffe;
   return;
@@ -2226,8 +2210,8 @@ void FUN_10455858(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455866(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_68_5866(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x68) = param_2 & 0xffe;
   return;
@@ -2240,8 +2224,8 @@ void FUN_10455866(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455874(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_120_5874(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x120) = param_2 & 0xffe;
   return;
@@ -2254,8 +2238,8 @@ void FUN_10455874(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455884(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_122_5884(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x122) = param_2 & 0xffe;
   return;
@@ -2268,8 +2252,8 @@ void FUN_10455884(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455894(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_124_5894(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x124) = param_2 & 0xffe;
   return;
@@ -2282,8 +2266,8 @@ void FUN_10455894(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104558a4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_126_58a4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x126) = param_2 & 0xffe;
   return;
@@ -2296,8 +2280,8 @@ void FUN_104558a4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104558b4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_128_58b4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x128) = param_2 & 0xffe;
   return;
@@ -2310,8 +2294,8 @@ void FUN_104558b4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104558c4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_5a_58c4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x5a) = param_2 & 0xffe;
   return;
@@ -2324,8 +2308,8 @@ void FUN_104558c4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045598c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_6a_598c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x6a) = param_2 & 0x1ffe;
   return;
@@ -2338,8 +2322,8 @@ void FUN_1045598c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045599a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_6c_599a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x6c) = param_2 & 0x1ffe;
   return;
@@ -2352,8 +2336,8 @@ void FUN_1045599a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104559a8(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_6e_59a8(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x6e) = param_2 & 0x1ffe;
   return;
@@ -2366,8 +2350,8 @@ void FUN_104559a8(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104559b6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_70_59b6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x70) = param_2 & 0x1ffe;
   return;
@@ -2380,8 +2364,8 @@ void FUN_104559b6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104559c4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_72_59c4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x72) = param_2 & 0x1ffe;
   return;
@@ -2394,8 +2378,8 @@ void FUN_104559c4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104559d2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_12a_59d2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x12a) = param_2 & 0x1ffe;
   return;
@@ -2408,8 +2392,8 @@ void FUN_104559d2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104559e2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_59e2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 300) = param_2 & 0x1ffe;
   return;
@@ -2422,8 +2406,8 @@ void FUN_104559e2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104559f2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_12e_59f2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x12e) = param_2 & 0x1ffe;
   return;
@@ -2436,8 +2420,8 @@ void FUN_104559f2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455a02(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_130_5a02(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x130) = param_2 & 0x1ffe;
   return;
@@ -2450,8 +2434,8 @@ void FUN_10455a02(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455a12(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_132_5a12(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x132) = param_2 & 0x1ffe;
   return;
@@ -2464,8 +2448,8 @@ void FUN_10455a12(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455a22(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_5c_5a22(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x5c) = param_2 & 0x1ffe;
   return;
@@ -2478,8 +2462,8 @@ void FUN_10455a22(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455aea(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_74_5aea(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x74) = (param_2 & 0xfe) << 8;
   return;
@@ -2492,8 +2476,8 @@ void FUN_10455aea(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455b04(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_86_5b04(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x86) = param_2 & 0x3fe;
   return;
@@ -2506,8 +2490,8 @@ void FUN_10455b04(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455b1e(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_134_5b1e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x134) = (param_2 & 0xfe) << 8;
   return;
@@ -2520,8 +2504,8 @@ void FUN_10455b1e(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455b3c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_146_5b3c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x146) = param_2 & 0x3fe;
   return;
@@ -2534,8 +2518,8 @@ void FUN_10455b3c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455b5a(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_5e_5b5a(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x5e) = *(ushort *)(*param_1 + 0x5e) & 0xfe | param_2 << 8;
   return;
@@ -2548,8 +2532,8 @@ void FUN_10455b5a(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455b80(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_5e_5b80(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x5e) = *(ushort *)(*param_1 + 0x5e) & 0xfe00 | param_2;
   return;
@@ -2562,8 +2546,8 @@ void FUN_10455b80(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455ba6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_76_5ba6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x76) = param_2 & 0x3f;
   return;
@@ -2576,8 +2560,8 @@ void FUN_10455ba6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455bc0(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_136_5bc0(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x136) = param_2 & 0x3f;
   return;
@@ -2590,8 +2574,8 @@ void FUN_10455bc0(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455bde(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_78_5bde(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x78) = param_2 & 0xff;
   return;
@@ -2604,8 +2588,8 @@ void FUN_10455bde(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455bf4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_138_5bf4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x138) = param_2 & 0xff;
   return;
@@ -2618,8 +2602,8 @@ void FUN_10455bf4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455c0e(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_7a_5c0e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x7a) = param_2 & 0x7f;
   return;
@@ -2632,8 +2616,8 @@ void FUN_10455c0e(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455c28(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_13a_5c28(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x13a) = param_2 & 0x7f;
   return;
@@ -2646,8 +2630,8 @@ void FUN_10455c28(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455c46(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_7c_5c46(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x7c) = param_2 & 0xff;
   return;
@@ -2660,8 +2644,8 @@ void FUN_10455c46(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455c5c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_13c_5c5c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x13c) = param_2 & 0xff;
   return;
@@ -2674,8 +2658,8 @@ void FUN_10455c5c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455c76(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_7e_5c76(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x7e) = param_2 & 0x7f;
   return;
@@ -2688,8 +2672,8 @@ void FUN_10455c76(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455c90(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_13e_5c90(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x13e) = param_2 & 0x7f;
   return;
@@ -2702,8 +2686,8 @@ void FUN_10455c90(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455cae(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_80_5cae(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x80) = param_2 & 0xff;
   return;
@@ -2716,8 +2700,8 @@ void FUN_10455cae(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455cc4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_140_5cc4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x140) = param_2 & 0xff;
   return;
@@ -2730,8 +2714,8 @@ void FUN_10455cc4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455cde(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_82_5cde(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x82) = param_2 & 0xff;
   return;
@@ -2744,8 +2728,8 @@ void FUN_10455cde(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455cf4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_142_5cf4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x142) = param_2 & 0xff;
   return;
@@ -2758,8 +2742,8 @@ void FUN_10455cf4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455d0e(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_84_5d0e(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x84) = *(ushort *)(*param_1 + 0x84) & 0xff | param_2 << 8;
   return;
@@ -2772,8 +2756,8 @@ void FUN_10455d0e(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455d2a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_84_5d2a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x84) = *(ushort *)(*param_1 + 0x84) & 0xff00 | param_2 & 0xff;
   return;
@@ -2786,8 +2770,8 @@ void FUN_10455d2a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455d4a(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_144_5d4a(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x144) = *(ushort *)(*param_1 + 0x144) & 0xff | param_2 << 8;
   return;
@@ -2800,8 +2784,8 @@ void FUN_10455d4a(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455d6a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_144_5d6a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x144) = *(ushort *)(*param_1 + 0x144) & 0xff00 | param_2 & 0xff;
   return;
@@ -2814,8 +2798,8 @@ void FUN_10455d6a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455d8e(int *param_1,ushort param_2)
 
+void prime_ccd_ch_op_5d8e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 400) = param_2 & 0xff;
   return;
@@ -2828,8 +2812,8 @@ void FUN_10455d8e(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455d9a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_192_5d9a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x192) = param_2 & 0xff;
   return;
@@ -2842,8 +2826,8 @@ void FUN_10455d9a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455da6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_194_5da6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x194) = param_2 & 0xff;
   return;
@@ -2856,8 +2840,8 @@ void FUN_10455da6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455db2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_196_5db2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x196) = param_2 & 0xff;
   return;
@@ -2870,8 +2854,8 @@ void FUN_10455db2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455dbe(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_198_5dbe(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x198) = param_2 & 0xff;
   return;
@@ -2884,8 +2868,8 @@ void FUN_10455dbe(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455dca(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_19e_5dca(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x19e) = param_2 & 0xff;
   return;
@@ -2898,8 +2882,8 @@ void FUN_10455dca(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455dd6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1a0_5dd6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1a0) = param_2 & 0xff;
   return;
@@ -2912,8 +2896,8 @@ void FUN_10455dd6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455de2(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1a2_5de2(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1a2) = param_2 & 0xff;
   return;
@@ -2926,8 +2910,8 @@ void FUN_10455de2(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455dee(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1a4_5dee(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1a4) = param_2 & 0xff;
   return;
@@ -2940,8 +2924,8 @@ void FUN_10455dee(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455dfa(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1a6_5dfa(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1a6) = param_2 & 0xff;
   return;
@@ -2954,8 +2938,8 @@ void FUN_10455dfa(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455e92(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_19a_5e92(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x19a) = param_2 & 0xff;
   return;
@@ -2968,8 +2952,8 @@ void FUN_10455e92(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455eac(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1a8_5eac(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1a8) = param_2 & 0xff;
   return;
@@ -2982,8 +2966,8 @@ void FUN_10455eac(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455ec6(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_19c_5ec6(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x19c) = param_2 & 0xff;
   return;
@@ -2996,8 +2980,8 @@ void FUN_10455ec6(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10455ee0(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_1aa_5ee0(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x1aa) = param_2 & 0xff;
   return;
@@ -3010,8 +2994,8 @@ void FUN_10455ee0(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455efa(int *param_1)
 
+uint32_t prime_ccd_ch_reg_88_5efa(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x88);
 }
@@ -3023,8 +3007,8 @@ uint32_t FUN_10455efa(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f02(int *param_1)
 
+uint32_t prime_ccd_ch_reg_8c_5f02(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x8c);
 }
@@ -3036,8 +3020,8 @@ uint32_t FUN_10455f02(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f0a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_90_5f0a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x90);
 }
@@ -3049,8 +3033,8 @@ uint32_t FUN_10455f0a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f12(int *param_1)
 
+uint32_t prime_ccd_ch_reg_94_5f12(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x94);
 }
@@ -3062,8 +3046,8 @@ uint32_t FUN_10455f12(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f1a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_98_5f1a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x98);
 }
@@ -3075,8 +3059,8 @@ uint32_t FUN_10455f1a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f22(int *param_1)
 
+uint32_t prime_ccd_ch_reg_148_5f22(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x148);
 }
@@ -3088,8 +3072,8 @@ uint32_t FUN_10455f22(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f2c(int *param_1)
 
+uint32_t prime_ccd_ch_reg_14c_5f2c(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x14c);
 }
@@ -3101,8 +3085,8 @@ uint32_t FUN_10455f2c(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f36(int *param_1)
 
+uint32_t prime_ccd_ch_reg_150_5f36(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x150);
 }
@@ -3114,8 +3098,8 @@ uint32_t FUN_10455f36(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f40(int *param_1)
 
+uint32_t prime_ccd_ch_reg_154_5f40(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x154);
 }
@@ -3127,8 +3111,8 @@ uint32_t FUN_10455f40(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f4a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_158_5f4a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x158);
 }
@@ -3140,8 +3124,8 @@ uint32_t FUN_10455f4a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f54(int *param_1)
 
+uint32_t prime_ccd_ch_reg_9c_5f54(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x9c);
 }
@@ -3153,8 +3137,8 @@ uint32_t FUN_10455f54(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f5c(int *param_1)
 
+uint32_t prime_ccd_ch_reg_a0_5f5c(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xa0);
 }
@@ -3166,8 +3150,8 @@ uint32_t FUN_10455f5c(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f64(int *param_1)
 
+uint32_t prime_ccd_ch_reg_a4_5f64(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xa4);
 }
@@ -3179,8 +3163,8 @@ uint32_t FUN_10455f64(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f6c(int *param_1)
 
+uint32_t prime_ccd_ch_reg_a8_5f6c(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xa8);
 }
@@ -3192,8 +3176,8 @@ uint32_t FUN_10455f6c(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f74(int *param_1)
 
+uint32_t prime_ccd_ch_reg_ac_5f74(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xac);
 }
@@ -3205,8 +3189,8 @@ uint32_t FUN_10455f74(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f7c(int *param_1)
 
+uint32_t prime_ccd_ch_reg_15c_5f7c(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x15c);
 }
@@ -3218,8 +3202,8 @@ uint32_t FUN_10455f7c(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f86(int *param_1)
 
+uint32_t prime_ccd_ch_reg_160_5f86(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x160);
 }
@@ -3231,8 +3215,8 @@ uint32_t FUN_10455f86(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f90(int *param_1)
 
+uint32_t prime_ccd_ch_reg_164_5f90(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x164);
 }
@@ -3244,8 +3228,8 @@ uint32_t FUN_10455f90(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455f9a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_168_5f9a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x168);
 }
@@ -3257,8 +3241,8 @@ uint32_t FUN_10455f9a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fa4(int *param_1)
 
+uint32_t prime_ccd_ch_reg_16c_5fa4(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x16c);
 }
@@ -3270,8 +3254,8 @@ uint32_t FUN_10455fa4(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fae(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1b0_5fae(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1b0);
 }
@@ -3283,8 +3267,8 @@ uint32_t FUN_10455fae(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fb8(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1b4_5fb8(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1b4);
 }
@@ -3296,8 +3280,8 @@ uint32_t FUN_10455fb8(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fc2(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1b8_5fc2(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1b8);
 }
@@ -3309,8 +3293,8 @@ uint32_t FUN_10455fc2(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fcc(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1bc_5fcc(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1bc);
 }
@@ -3322,8 +3306,8 @@ uint32_t FUN_10455fcc(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fd6(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1c0_5fd6(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1c0);
 }
@@ -3335,8 +3319,8 @@ uint32_t FUN_10455fd6(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fe0(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1c4_5fe0(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1c4);
 }
@@ -3348,8 +3332,8 @@ uint32_t FUN_10455fe0(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455fea(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1c8_5fea(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1c8);
 }
@@ -3361,8 +3345,8 @@ uint32_t FUN_10455fea(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455ff4(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1cc_5ff4(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1cc);
 }
@@ -3374,8 +3358,8 @@ uint32_t FUN_10455ff4(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10455ffe(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1d0_5ffe(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1d0);
 }
@@ -3387,8 +3371,8 @@ uint32_t FUN_10455ffe(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456008(int *param_1)
 
+uint32_t prime_ccd_ch_reg_1d4_6008(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x1d4);
 }
@@ -3400,8 +3384,8 @@ uint32_t FUN_10456008(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456012(int *param_1)
 
+uint32_t prime_ccd_ch_reg_b0_6012(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xb0);
 }
@@ -3413,8 +3397,8 @@ uint32_t FUN_10456012(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045601a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_b4_601a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xb4);
 }
@@ -3426,8 +3410,8 @@ uint32_t FUN_1045601a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456022(int *param_1)
 
+uint32_t prime_ccd_ch_reg_b8_6022(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xb8);
 }
@@ -3439,8 +3423,8 @@ uint32_t FUN_10456022(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045602a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_bc_602a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xbc);
 }
@@ -3452,8 +3436,8 @@ uint32_t FUN_1045602a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456032(int *param_1)
 
+uint32_t prime_ccd_ch_reg_c0_6032(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xc0);
 }
@@ -3465,8 +3449,8 @@ uint32_t FUN_10456032(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045603a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_c4_603a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0xc4);
 }
@@ -3478,8 +3462,8 @@ uint32_t FUN_1045603a(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456042(int *param_1)
 
+uint32_t prime_ccd_ch_reg_174_6042(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x174);
 }
@@ -3491,8 +3475,8 @@ uint32_t FUN_10456042(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045604c(int *param_1)
 
+uint32_t prime_ccd_ch_reg_178_604c(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x178);
 }
@@ -3504,8 +3488,8 @@ uint32_t FUN_1045604c(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456056(int *param_1)
 
+uint32_t prime_ccd_ch_reg_17c_6056(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x17c);
 }
@@ -3517,8 +3501,8 @@ uint32_t FUN_10456056(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10456060(int *param_1)
 
+uint32_t prime_ccd_ch_reg_180_6060(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x180);
 }
@@ -3530,8 +3514,8 @@ uint32_t FUN_10456060(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1045606a(int *param_1)
 
+uint32_t prime_ccd_ch_reg_184_606a(int *param_1)
 {
   return *(uint32_t *)(*param_1 + 0x184);
 }
@@ -3550,8 +3534,7 @@ uint32_t FUN_1045606a(int *param_1)
  *   semantic role is unclear.
  * @end */
 
-void alloc_and_init_pointer_slot(uint32_t *param_1,int param_2)
-
+void prime_ccd_sub_stat_init(uint32_t *param_1, int param_2)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
@@ -3576,8 +3559,8 @@ void alloc_and_init_pointer_slot(uint32_t *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104560d0(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_28_60d0(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x28) = param_2 & 0xfff;
   return;
@@ -3590,8 +3573,8 @@ void FUN_104560d0(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104560ee(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_2a_60ee(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x2a) = param_2 & 0xfff;
   return;
@@ -3604,8 +3587,8 @@ void FUN_104560ee(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045610c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_2c_610c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x2c) = param_2 & 0xffc;
   return;
@@ -3618,8 +3601,8 @@ void FUN_1045610c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045612a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_36_612a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x36) = param_2 & 0xffc;
   return;
@@ -3632,8 +3615,8 @@ void FUN_1045612a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456148(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_2e_6148(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x2e) = *(ushort *)(*param_1 + 0x2e) & 0xf0ff | param_2;
   return;
@@ -3646,8 +3629,8 @@ void FUN_10456148(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045616c(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_2e_616c(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -3666,8 +3649,8 @@ void FUN_1045616c(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104561a8(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_58_61a8(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x58) = *(ushort *)(*param_1 + 0x58) & 0x3f | param_2 << 6;
   return;
@@ -3680,8 +3663,8 @@ void FUN_104561a8(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104561bc(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_58_61bc(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x58) = *(ushort *)(*param_1 + 0x58) & 0xcf | param_2 << 4;
   return;
@@ -3694,8 +3677,8 @@ void FUN_104561bc(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104561d0(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_58_61d0(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x58) = *(ushort *)(*param_1 + 0x58) & 0xf3 | param_2 << 2;
   return;
@@ -3708,8 +3691,8 @@ void FUN_104561d0(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104561e4(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_58_61e4(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x58) = *(ushort *)(*param_1 + 0x58) & 0xfc | param_2;
   return;
@@ -3722,8 +3705,8 @@ void FUN_104561e4(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456226(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_10a_6226(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x10a) = *(ushort *)(*param_1 + 0x10a) & 0x1ffe | param_2;
   return;
@@ -3736,8 +3719,8 @@ void FUN_10456226(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045624c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_10c_624c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x10c) = *(ushort *)(*param_1 + 0x10c) & 0x1ffe | param_2;
   return;
@@ -3750,8 +3733,8 @@ void FUN_1045624c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456272(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_10a_6272(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x10a) = *(ushort *)(*param_1 + 0x10a) & 0xe000 | param_2;
   return;
@@ -3764,8 +3747,8 @@ void FUN_10456272(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456298(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_10c_6298(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x10c) = *(ushort *)(*param_1 + 0x10c) & 0xe000 | param_2;
   return;
@@ -3778,8 +3761,8 @@ void FUN_10456298(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int FUN_104562be(int *param_1)
 
+int prime_ccd_ch_reg_2000_62be(int *param_1)
 {
   return *param_1 + 0x2000;
 }
@@ -3791,8 +3774,8 @@ int FUN_104562be(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104567be(int *param_1,int param_2,int param_3)
 
+void prime_ccd_ch_reg_40_67be(int *param_1,int param_2,int param_3)
 {
   uint16_t uStack_a;
   
@@ -3814,8 +3797,8 @@ void FUN_104567be(int *param_1,int param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456860(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_40_6860(int *param_1,int param_2)
 {
   ushort uVar1;
   ushort uVar2;
@@ -3836,8 +3819,8 @@ void FUN_10456860(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104568a6(int *param_1,short param_2)
 
+void prime_ccd_ch_reg_40_68a6(int *param_1,short param_2)
 {
   *(ushort *)(*param_1 + 0x40) = *(ushort *)(*param_1 + 0x40) & 0xfcfd | 0x800 | param_2 << 8;
   return;
@@ -3850,8 +3833,8 @@ void FUN_104568a6(int *param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104568dc(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_40_68dc(int *param_1,int param_2)
 {
   ushort uVar1;
   ushort uVar2;
@@ -3872,8 +3855,8 @@ void FUN_104568dc(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045691c(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_40_691c(int *param_1,int param_2)
 {
   ushort uVar1;
   ushort uVar2;
@@ -3894,8 +3877,8 @@ void FUN_1045691c(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045695c(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_40_695c(int *param_1,int param_2)
 {
   ushort uVar1;
   ushort uVar2;
@@ -3916,8 +3899,8 @@ void FUN_1045695c(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1045699e(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_40_699e(int *param_1,int param_2)
 {
   ushort uVar1;
   ushort uVar2;
@@ -3938,8 +3921,8 @@ void FUN_1045699e(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104569e0(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_40_69e0(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x40) = *(ushort *)(*param_1 + 0x40) & 0xfff1 | 0x800 | param_2;
   return;
@@ -3952,8 +3935,8 @@ void FUN_104569e0(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456a10(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_40_6a10(int *param_1,int param_2)
 {
   ushort uVar1;
   ushort uVar2;
@@ -3974,8 +3957,8 @@ void FUN_10456a10(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456a52(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_42_6a52(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x42) = param_2 & 0xfff;
   return;
@@ -3988,8 +3971,8 @@ void FUN_10456a52(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456a70(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_44_6a70(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x44) = param_2 & 0xfff;
   return;
@@ -4002,8 +3985,8 @@ void FUN_10456a70(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456a8e(int *param_1,uint param_2)
 
+void prime_ccd_ch_reg_48_6a8e(int *param_1,uint param_2)
 {
   *(uint *)(*param_1 + 0x48) = param_2 & 0x3ffffff0;
   return;
@@ -4016,8 +3999,8 @@ void FUN_10456a8e(int *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456aae(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_4c_6aae(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x4c) = param_2 & 0xffe;
   return;
@@ -4030,8 +4013,8 @@ void FUN_10456aae(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456acc(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_4e_6acc(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x4e) = param_2 & 0x1ffe;
   return;
@@ -4044,8 +4027,8 @@ void FUN_10456acc(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456aea(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_50_6aea(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x50) = param_2 & 0x3ff8;
   return;
@@ -4058,8 +4041,8 @@ void FUN_10456aea(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456b08(int *param_1,uint param_2)
 
+void prime_ccd_ch_reg_74_6b08(int *param_1,uint param_2)
 {
   *(uint *)(*param_1 + 0x74) = param_2 & 0x7fff0;
   return;
@@ -4072,8 +4055,8 @@ void FUN_10456b08(int *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456b24(int *param_1,ushort param_2,ushort param_3)
 
+void prime_ccd_ch_reg_54_6b24(int *param_1,ushort param_2,ushort param_3)
 {
   *(ushort *)(*param_1 + 0x54) = (param_3 & 0x1e) << 8 | param_2 & 0x1e;
   return;
@@ -4086,8 +4069,8 @@ void FUN_10456b24(int *param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456b64(int *param_1,ushort param_2,ushort param_3)
 
+void prime_ccd_ch_reg_56_6b64(int *param_1,ushort param_2,ushort param_3)
 {
   *(ushort *)(*param_1 + 0x56) = param_3 & 0xffe;
   *(ushort *)(*param_1 + 0x58) = param_2 & 0x1ffe;
@@ -4101,8 +4084,8 @@ void FUN_10456b64(int *param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456b96(int *param_1,ushort param_2,ushort param_3)
 
+void prime_ccd_ch_reg_5a_6b96(int *param_1,ushort param_2,ushort param_3)
 {
   *(ushort *)(*param_1 + 0x5a) = (param_3 & 0x1f) << 8 | param_2 & 0x3f;
   return;
@@ -4115,8 +4098,8 @@ void FUN_10456b96(int *param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456bd6(int *param_1,uint32_t *param_2,uint32_t param_3)
 
+void prime_ccd_ch_reg_5c_6bd6(int *param_1,uint32_t *param_2,uint32_t param_3)
 {
   *(uint32_t *)(*param_1 + 0x5c) = param_3;
   *(uint32_t *)(*param_1 + 0x60) = *param_2;
@@ -4131,8 +4114,8 @@ void FUN_10456bd6(int *param_1,uint32_t *param_2,uint32_t param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456c10(int *param_1,uint param_2)
 
+void prime_ccd_ch_reg_68_6c10(int *param_1,uint param_2)
 {
   *(uint *)(*param_1 + 0x68) = param_2 & 0x3ffffff0;
   return;
@@ -4145,8 +4128,8 @@ void FUN_10456c10(int *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456c30(int *param_1,uint param_2)
 
+void prime_ccd_ch_reg_6c_6c30(int *param_1,uint param_2)
 {
   *(uint *)(*param_1 + 0x6c) = param_2 & 0x3ffffff0;
   return;
@@ -4157,8 +4140,7 @@ void FUN_10456c30(int *param_1,uint param_2)
  * unit: 127_rtos_kernel_services (unit names are model-proposed)
  * @end */
 
-void alloc_pointer_with_index(uint32_t *param_1,int param_2)
-
+void prime_ccd_rd_ch_init(uint32_t *param_1, int param_2)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
@@ -4183,8 +4165,8 @@ void alloc_pointer_with_index(uint32_t *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456cc8(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_20_6cc8(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -4203,8 +4185,8 @@ void FUN_10456cc8(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool FUN_10456cf4(int *param_1)
 
+bool prime_ccd_ch_reg_20_6cf4(int *param_1)
 {
   return (*(ushort *)(*param_1 + 0x20) & 0xc000) == 0xc000;
 }
@@ -4216,8 +4198,8 @@ bool FUN_10456cf4(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456d0a(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_20_6d0a(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -4236,8 +4218,8 @@ void FUN_10456d0a(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool FUN_10456d36(int *param_1)
 
+bool prime_ccd_ch_reg_20_6d36(int *param_1)
 {
   return (*(ushort *)(*param_1 + 0x20) & 0x3000) == 0x3000;
 }
@@ -4249,8 +4231,8 @@ bool FUN_10456d36(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456d4c(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_20_6d4c(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -4269,8 +4251,8 @@ void FUN_10456d4c(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456d8c(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_20_6d8c(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -4289,8 +4271,8 @@ void FUN_10456d8c(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456dc6(int *param_1,int param_2)
 
+void prime_ccd_ch_reg_20_6dc6(int *param_1,int param_2)
 {
   ushort uVar1;
   
@@ -4309,8 +4291,8 @@ void FUN_10456dc6(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456e00(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_22_6e00(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x22) = param_2 & 0x3fff;
   return;
@@ -4323,8 +4305,8 @@ void FUN_10456e00(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456e1e(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_24_6e1e(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x24) = param_2 & 0xfff;
   return;
@@ -4337,8 +4319,8 @@ void FUN_10456e1e(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456e3c(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_26_6e3c(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x26) = param_2 & 0xfff;
   return;
@@ -4351,8 +4333,8 @@ void FUN_10456e3c(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456e5a(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_28_6e5a(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x28) = param_2 & 0xffe;
   return;
@@ -4365,8 +4347,8 @@ void FUN_10456e5a(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456e78(int *param_1,ushort param_2)
 
+void prime_ccd_ch_reg_2a_6e78(int *param_1,ushort param_2)
 {
   *(ushort *)(*param_1 + 0x2a) = param_2 & 0x1ffc;
   return;
@@ -4379,8 +4361,8 @@ void FUN_10456e78(int *param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456e96(int *param_1,uint param_2)
 
+void prime_ccd_ch_reg_2c_6e96(int *param_1,uint param_2)
 {
   *(uint *)(*param_1 + 0x2c) = param_2 & 0x3ffffff0;
   return;
@@ -4393,8 +4375,8 @@ void FUN_10456e96(int *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10456eb6(int *param_1,uint param_2)
 
+void prime_ccd_ch_reg_30_6eb6(int *param_1,uint param_2)
 {
   *(uint *)(*param_1 + 0x30) = param_2 & 0x7ffffc0;
   return;
@@ -4407,8 +4389,8 @@ void FUN_10456eb6(int *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint FUN_10456ed6(int *param_1)
 
+uint prime_ccd_ch_reg_34_6ed6(int *param_1)
 {
   return *(uint *)(*param_1 + 0x34) & 0x3ffffff;
 }
@@ -4420,8 +4402,8 @@ uint FUN_10456ed6(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint FUN_10456ee6(int *param_1)
 
+uint prime_ccd_ch_reg_38_6ee6(int *param_1)
 {
   return *(uint *)(*param_1 + 0x38) & 0x7fffffe;
 }

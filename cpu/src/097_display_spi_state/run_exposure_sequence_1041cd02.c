@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_ccd_dma_driver.h"
 #include "syscall_traps.h"
 #include "console_uart.h"
 
@@ -111,32 +112,32 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x30) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x34) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x40) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x44) = uVar2;
   if ((param_1->field_0xf4 != 0) && (*(char *)(param_1->field_0xf4 + 0x40) != '\0')) {
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d38c/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3a0/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }
@@ -149,33 +150,33 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x38) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x3c) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
   *(uint32_t *)(iVar1 + 0x48) = uVar2;
   iVar1 = param_1->field_0x74;
-  uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
   *(uint32_t *)(iVar1 + 0x4c) = uVar2;
   set_flag_at_offset_0x7c_1041dabe(param_1);
   if ((param_1->field_0xf4 != 0) && (*(char *)(param_1->field_0xf4 + 0x40) != '\0')) {
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3b4/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3c8/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ed6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = FUN_10456ee6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }
