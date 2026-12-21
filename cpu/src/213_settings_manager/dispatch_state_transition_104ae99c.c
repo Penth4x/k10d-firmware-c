@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
+#include "scsi_cmd_base.h"
 
 uint32_t dispatch_state_transition_104ae99c(cls_105b7770 *param_1,uint32_t param_2,uint32_t param_3,int *param_4)
 

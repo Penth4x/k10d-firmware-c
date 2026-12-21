@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_mgr.h"
 
 void init_object_with_heap_buffer_104af168(int *param_1,uint32_t param_2)
 

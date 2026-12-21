@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
 
 void dispatch_virtual_slot_two_105225bc(cls_105d8bc8 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 

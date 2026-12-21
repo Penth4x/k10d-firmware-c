@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
+#include "scsi_cmd_base.h"
 #include "scsi_unsupported_fail_cmd.h"
 
 /* @k10d cls_105b76c0_new @ 0x104ae046

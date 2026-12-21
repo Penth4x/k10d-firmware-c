@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_mgr.h"
 
 void release_three_object_handles(int *param_1)
 

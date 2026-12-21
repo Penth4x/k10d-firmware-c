@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_base.h"
 
 bool dispatch_operation_by_mode(void *param_1,uint param_2,int *param_3)
 

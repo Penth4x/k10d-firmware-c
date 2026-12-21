@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
 
 uint32_t call_helper_with_field8(int param_1,int r5_in)
 

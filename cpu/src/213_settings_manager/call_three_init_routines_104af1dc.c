@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_mgr.h"
 
 void call_three_init_routines_104af1dc(uint32_t *param_1)
 

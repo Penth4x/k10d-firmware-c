@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_base.h"
 
 uint32_t
 dispatch_param5_status_handler(void *param_1,uint32_t param_2,int param_3,uint32_t param_4,int *param_5)

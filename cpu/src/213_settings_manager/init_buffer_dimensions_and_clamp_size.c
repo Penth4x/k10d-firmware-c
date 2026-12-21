@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
 
 void init_buffer_dimensions_and_clamp_size(cls_105b77e8 *param_1,int param_2,uint param_3,int param_4)
 

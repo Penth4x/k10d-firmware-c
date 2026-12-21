@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_base.h"
 
 void cls_105b77e8_delete(cls_105b77e8 *param_1,uint param_2)
 

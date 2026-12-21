@@ -15,6 +15,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
+#include "scsi_cmd_base.h"
 
 uint32_t dispatch_on_two_lookup_results(cls_105b77c0 *param_1,uint32_t param_2,uint32_t param_3,int *param_4)
 

@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
+#include "scsi_cmd_base.h"
 
 uint32_t build_and_send_two_byte_command(void *param_1)
 

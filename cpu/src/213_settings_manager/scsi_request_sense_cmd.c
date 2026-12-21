@@ -1,6 +1,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
+#include "scsi_cmd_base.h"
+#include "scsi_sense_sink_base.h"
 #include "scsi_request_sense_cmd.h"
 
 /* @k10d cls_105b76e8_new @ 0x104ae0d2

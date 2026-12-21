@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_mgr.h"
 
 void store_value_in_struct_field(void *param_1,uint32_t param_2)
 

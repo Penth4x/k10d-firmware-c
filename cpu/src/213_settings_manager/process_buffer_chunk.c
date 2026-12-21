@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
 
 uint32_t process_buffer_chunk(cls_105b77e8 *param_1)
 

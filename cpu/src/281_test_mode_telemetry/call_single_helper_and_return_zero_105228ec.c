@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_base.h"
 
 uint32_t call_single_helper_and_return_zero_105228ec(void *param_1)
 

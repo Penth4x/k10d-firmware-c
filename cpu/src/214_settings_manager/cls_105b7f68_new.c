@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_handler_base.h"
 
 uint32_t * cls_105b7f68_new(uint32_t *param_1)
 

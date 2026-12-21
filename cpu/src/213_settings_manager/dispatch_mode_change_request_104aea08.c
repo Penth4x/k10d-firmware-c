@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_base.h"
 
 bool dispatch_mode_change_request_104aea08(void *param_1,uint param_2,int *param_3)
 

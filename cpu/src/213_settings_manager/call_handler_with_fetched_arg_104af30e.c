@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cmd_mgr.h"
 
 void call_handler_with_fetched_arg_104af30e(uint32_t param_1,uint32_t param_2)
 

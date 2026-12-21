@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "scsi_cdb_base.h"
 
 uint32_t update_entry_and_dispatch(int *param_1,int param_2,uint param_3)
 
