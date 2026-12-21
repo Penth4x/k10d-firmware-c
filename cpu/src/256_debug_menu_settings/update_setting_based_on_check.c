@@ -32,6 +32,6 @@ void update_setting_based_on_check(int param_1,uint32_t param_2)
     }
   }
   uVar2 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0xc1);
-  process_event_with_timeout(*(uint32_t *)(param_1 + 0x20),param_2,uVar2);
+  cpucom_cam_ctrl_disp1f_03(*(uint32_t *)(param_1 + 0x20),param_2,uVar2);
   return;
 }

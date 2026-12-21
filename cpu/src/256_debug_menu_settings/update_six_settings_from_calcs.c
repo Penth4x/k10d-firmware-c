@@ -63,6 +63,6 @@ void update_six_settings_from_calcs(int param_1, uint32_t param_2, uint32_t para
       setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x130,uVar3);
     }
   }
-  send_two_mmio_commands(*(uint32_t *)(param_1 + 0x20),param_2,param_3,1);
+  cpucom_cam_ctrl_disp1f_10_11(*(uint32_t *)(param_1 + 0x20),param_2,param_3,1);
   return;
 }

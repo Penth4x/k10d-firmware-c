@@ -29,7 +29,7 @@ void refresh_settings_and_propagate_mode(int param_1,int *param_2,int param_3)
     }
   }
   refresh_settings_if_changed_104343d8(param_1);
-  clear_settings_if_flag_set(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc),uVar3);
+  cpucom_cam_ctrl_clear_mode_settings(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc),uVar3);
   apply_settings_and_dispatch(param_1,uVar2,0);
   *(char *)(param_1 + 0x50) = (char)uVar2;
   cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), 0xe,param_3 == 0);

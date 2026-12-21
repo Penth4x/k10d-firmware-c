@@ -50,7 +50,7 @@ uint32_t build_mode_specific_menu(cls_10597b5c *param_1,int param_2)
     ushort auStack_c[2];
   } frame_;
   iVar3 = get_or_create_singleton_object_104bb22a();
-  write_exposure_settings_from_object(*(uint32_t *)(iVar3 + 4),param_1->field_0x8);
+  cpucom_cam_ctrl_write_exposure_settings(*(uint32_t *)(iVar3 + 4),param_1->field_0x8);
   uVar4 = get_or_init_heap_block();
   frame_.auStack_c[0] = 0;
   if (param_2 == 0x19100a9) {

@@ -65,7 +65,7 @@ void process_mode_setting_updates(int param_1,int param_2)
       puVar10[3] = (char)iVar7;
       *puVar10 = 1;
       _cfg_c.bStack_c = 0;
-      iVar6 = read_byte_from_table_104bb17c(*(uint32_t *)(param_1 + 0x28),uVar4 & 0xff,&_cfg_c.bStack_c);
+      iVar6 = cpucom_cam_ctrl_read_mode_table(*(uint32_t *)(param_1 + 0x28),uVar4 & 0xff,&_cfg_c.bStack_c);
       if ((iVar6 != 0) && (_cfg_c.bStack_c != uVar5)) {
         puVar10[4] = 1;
       }

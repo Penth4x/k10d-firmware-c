@@ -55,6 +55,6 @@ void update_setting_pair_from_working_copy(int param_1)
     uVar6 = uVar3;
   }
   iVar1 = get_or_create_singleton_object_104bb22a();
-  dispatch_event_with_timeout_104b8bd0(*(uint32_t *)(iVar1 + 4),uVar6,uVar4,0);
+  cpucom_cam_ctrl_disp2f_var_b(*(uint32_t *)(iVar1 + 4),uVar6,uVar4,0);
   return;
 }

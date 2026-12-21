@@ -11204,19 +11204,19 @@
 	.SECTION	FP_105b8ca8, CONST, LOCATE=0x105b8ca8
 	.DATA.L	_gui_component_set_drawable_mask
 	.SECTION	FP_105b92a8, CONST, LOCATE=0x105b92a8
-	.DATA.L	_return_1_stub_104b7b48
+	.DATA.L	_cpucom_cam_ctrl_stub_one_b
 	.SECTION	FP_105b92b0, CONST, LOCATE=0x105b92b0
-	.DATA.L	_return_1_stub_104b7b4c
+	.DATA.L	_cpucom_cam_ctrl_stub_one_c
 	.SECTION	FP_105b92c0, CONST, LOCATE=0x105b92c0
-	.DATA.L	_cls_105b9274_delete
+	.DATA.L	_cpucom_cam_ctrl_delete
 	.SECTION	FP_105b92c8, CONST, LOCATE=0x105b92c8
-	.DATA.L	_dispatch_event_and_set_flag
+	.DATA.L	_cpucom_cam_ctrl_on_event
 	.SECTION	FP_105b92d8, CONST, LOCATE=0x105b92d8
-	.DATA.L	_cls_105b9274_delete
+	.DATA.L	_cpucom_cam_ctrl_delete
 	.SECTION	FP_105b92e0, CONST, LOCATE=0x105b92e0
-	.DATA.L	_return_1_stub_104b7b48
+	.DATA.L	_cpucom_cam_ctrl_stub_one_b
 	.SECTION	FP_105b92e8, CONST, LOCATE=0x105b92e8
-	.DATA.L	_return_1_stub_104b7b4c
+	.DATA.L	_cpucom_cam_ctrl_stub_one_c
 	.SECTION	FP_105b9590, CONST, LOCATE=0x105b9590
 	.DATA.L	_FUN_104c447a
 	.SECTION	FP_105b9598, CONST, LOCATE=0x105b9598

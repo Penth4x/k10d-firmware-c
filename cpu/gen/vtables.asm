@@ -7170,15 +7170,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b9274_delete
+	.DATA.L	_cpucom_cam_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_from_source_struct
+	.DATA.L	_cpucom_cam_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_104b7a12
+	.DATA.L	_cpucom_cam_ctrl_stub_one_a
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_pointers_at_offsets_0x44_0x48
+	.DATA.L	_cpucom_cam_ctrl_teardown
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_event_and_set_flag
+	.DATA.L	_cpucom_cam_ctrl_on_event
 	.SECTION	VT_105b931c, CONST, LOCATE=0x105b931c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

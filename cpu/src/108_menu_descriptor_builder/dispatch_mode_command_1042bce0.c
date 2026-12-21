@@ -76,7 +76,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar4 = *(uint32_t *)(param_1 + 0x24);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = dispatch_sr_command(uVar4,iVar3 != 0,0);
+    iVar3 = cpucom_cam_ctrl_dispatch_sr_cmd(uVar4,iVar3 != 0,0);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }
@@ -106,7 +106,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     break;
   case 6:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = process_event_with_lock_104b7b50(*(uint32_t *)(param_1 + 0x24),1);
+    iVar3 = cpucom_cam_ctrl_send_ctrl_72_77(*(uint32_t *)(param_1 + 0x24),1);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }
@@ -129,7 +129,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     goto code_r0x1042c150;
   case 8:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = process_event_with_lock_104b7b50(*(uint32_t *)(param_1 + 0x24),0);
+    iVar3 = cpucom_cam_ctrl_send_ctrl_72_77(*(uint32_t *)(param_1 + 0x24),0);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }
@@ -141,7 +141,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar4 = *(uint32_t *)(param_1 + 0x24);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = dispatch_sr_command(uVar4,iVar3 != 0,1);
+    iVar3 = cpucom_cam_ctrl_dispatch_sr_cmd(uVar4,iVar3 != 0,1);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }
@@ -161,7 +161,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
   case 0xc:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = dispatch_mode_transition_104b7d7a(*(uint32_t *)(param_1 + 0x24),iVar3 != 0);
+    iVar3 = cpucom_cam_ctrl_send_ctrl_7c_7d(*(uint32_t *)(param_1 + 0x24),iVar3 != 0);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }
@@ -176,7 +176,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     if (iVar3 == 0) {
       uVar4 = 0;
     }
-    iVar3 = dispatch_mode_transition_104b7d7a(*(uint32_t *)(param_1 + 0x24),uVar4);
+    iVar3 = cpucom_cam_ctrl_send_ctrl_7c_7d(*(uint32_t *)(param_1 + 0x24),uVar4);
     if (iVar3 == 0) {
       iVar3 = 0x82;
     }

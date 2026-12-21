@@ -39,7 +39,7 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
   int iVar9;
   
   iVar2 = get_or_create_singleton_object_104bb22a();
-  write_exposure_settings_from_object(*(uint32_t *)(iVar2 + 4),param_1->field_0x8);
+  cpucom_cam_ctrl_write_exposure_settings(*(uint32_t *)(iVar2 + 4),param_1->field_0x8);
   iVar2 = get_or_create_singleton_object_104fb12e();
   iVar9 = *(int *)(iVar2 + 0x74);
   param_1->field_0xc = param_2;

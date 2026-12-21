@@ -48,7 +48,7 @@ uint32_t update_mode_state_if_valid(int param_1,int param_2)
     *(char *)(param_1 + 0x50) = (char)param_2;
     uVar3 = 0;
     if (bVar4) {
-      clear_setting_flag_0x60(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc),uVar2);
+      cpucom_cam_ctrl_clear_flag_60(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc),uVar2);
       forward_two_fields_to_helper_104341e4(param_1);
       uVar3 = apply_settings_and_dispatch(param_1,param_2,1);
     }

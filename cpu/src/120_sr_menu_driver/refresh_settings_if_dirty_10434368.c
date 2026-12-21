@@ -25,6 +25,6 @@ void refresh_settings_if_dirty_10434368(int param_1)
   if (bVar1) {
     settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
-  apply_setting_dependent_actions(*(int *)(param_1 + 0x28),*(void **)(param_1 + 0xc));
+  cpucom_cam_ctrl_apply_setting_deps(*(int *)(param_1 + 0x28),*(void **)(param_1 + 0xc));
   return;
 }

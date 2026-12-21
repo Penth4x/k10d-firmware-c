@@ -23,7 +23,7 @@ uint get_setting_by_mode_flag_104f147e(int param_1,int param_2)
   int iVar2;
   
   if (param_2 == 0) {
-    uVar1 = compute_three_values_from_object(*(uint32_t *)(param_1 + 0x20));
+    uVar1 = cpucom_cam_ctrl_query_body_status(*(uint32_t *)(param_1 + 0x20));
     uVar1 = uVar1 & 0xff;
   }
   else {

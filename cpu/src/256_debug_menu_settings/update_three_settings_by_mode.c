@@ -50,6 +50,6 @@ void update_three_settings_by_mode(int param_1,uint32_t param_2,int param_3)
       setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x12f,uVar3);
     }
   }
-  send_command_with_payload(*(uint32_t *)(param_1 + 0x20),param_2,1);
+  cpucom_cam_ctrl_disp1f_02_payload(*(uint32_t *)(param_1 + 0x20),param_2,1);
   return;
 }

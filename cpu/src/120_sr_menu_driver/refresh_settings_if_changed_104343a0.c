@@ -25,6 +25,6 @@ void refresh_settings_if_changed_104343a0(int param_1)
   if (bVar1) {
     settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
   }
-  write_exposure_settings_from_object(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc));
+  cpucom_cam_ctrl_write_exposure_settings(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc));
   return;
 }
