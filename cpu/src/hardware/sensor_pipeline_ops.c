@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sensor_pipeline_ops.h"
+#include "config_mgr_ops.h"
 
 /* @k10d check_and_set_flag_0x214_104cb468 @ 0x104cb468
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -1492,7 +1493,7 @@ int sp_process_sensor_readout_status(int param_1)
     if (iVar4 != 0) {
       call_helper_with_offset_arg_1052d62e(*(uint32_t *)(param_1 + 0x1e0));
       iVar1 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
-      uVar3 = FUN_104c287e((int)(iVar2), (int)(3));
+      uVar3 = cm_FUN_104c287e((int)(iVar2), (int)(3));
       iVar4 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)((int *)(iVar1)),(int)(uVar3));
       if (iVar4 == 0) {
         uVar3 = 3;

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "config_mgr_ops.h"
 
 void initialize_three_block_struct(uint16_t *param_1)
 
@@ -21,11 +22,11 @@ void initialize_three_block_struct(uint16_t *param_1)
   iVar2 = 0;
   do {
     *(uint8_t *)((int)param_1 + iVar1 + 5) = 0;
-    initialize_large_struct((uint32_t *)((int)param_1 + iVar2 + 0xc));
+    cm_initialize_large_struct((uint32_t *)((int)param_1 + iVar2 + 0xc));
     *(uint8_t *)((int)param_1 + iVar1 + 6) = 0;
-    initialize_large_struct((uint32_t *)((int)param_1 + iVar2 + 0x1e8));
+    cm_initialize_large_struct((uint32_t *)((int)param_1 + iVar2 + 0x1e8));
     *(uint8_t *)((int)param_1 + iVar1 + 7) = 0;
-    initialize_large_struct((uint32_t *)((int)param_1 + iVar2 + 0x3c4));
+    cm_initialize_large_struct((uint32_t *)((int)param_1 + iVar2 + 0x3c4));
     iVar1 = iVar1 + 3;
     iVar2 = iVar2 + 0x594;
     iStack_c = iStack_c + -1;

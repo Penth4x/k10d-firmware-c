@@ -10,13 +10,14 @@
  *   bits via init_sram_block_and_store_param and maps them to an index (0-3). It compares
  *   the current status words (at param_1+0x7c) against the initial values. If a change is
  *   detected and specific conditions are met (via read_struct_field_at_index_104c2890 and
- *   read_byte_at_offset_104c2842), it calls dispatch_object_state_change_10372604. If that
+ *   cm_read_byte_at_offset_104c2842), it calls dispatch_object_state_change_10372604. If that
  *   call succeeds, it invokes a virtual method (reset_object_fields_and_call_base) and
  *   returns 1. Otherwise, it calls dispatch_three_params_and_return_offset and returns 0.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "config_mgr_ops.h"
 
 int poll_sensor_status_change(cls_105b9458 *sensor_obj)
 
@@ -72,7 +73,7 @@ LAB_10372420:
          (status_index = read_struct_field_at_index_104c2890(
              (void *)*(uint32_t *)((int)sensor_obj + 0x7c), 0x29),
           status_index == 1)) &&
-        (record_byte_3 = read_byte_at_offset_104c2842(
+        (record_byte_3 = cm_read_byte_at_offset_104c2842(
              (void *)*(uint32_t *)((int)sensor_obj + 0x7c), 3),
          record_byte_3 != '\0')) {
       state_change_dispatched = true;

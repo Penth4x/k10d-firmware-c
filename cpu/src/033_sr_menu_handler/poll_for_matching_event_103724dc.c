@@ -10,7 +10,7 @@
  *   init_sram_block_and_store_param, maps it to an index (0-3), and calls
  *   dispatch_event_and_return_offset. It then compares two 16-bit values from a pointer at
  *   param_1+0x7c against initial values. If they differ, it calls
- *   read_struct_field_at_index_104c2890 and read_byte_at_offset_104c2842 to potentially
+ *   read_struct_field_at_index_104c2890 and cm_read_byte_at_offset_104c2842 to potentially
  *   trigger a state change via dispatch_object_state_change_10372604. The loop continues
  *   until the values match or a break condition is met. Finally, it may call
  *   reset_object_fields_and_call_base and dispatch_three_params_and_return_offset.
@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "config_mgr_ops.h"
 
 int poll_for_matching_event_103724dc(cls_105b9458 *obj)
 
@@ -66,7 +67,7 @@ LAB_1037253c:
     if (((cur_field_4 == saved_field_4) && (cur_field_6 == saved_field_6)) && (!confirmed_match)) goto LAB_103725d6;
     dispatch_mode = read_struct_field_at_index_104c2890(event_ptr,0x28);
     if (((dispatch_mode == 1) && (dispatch_mode = read_struct_field_at_index_104c2890(*(void **)((int)obj + 0x7c),0x29), dispatch_mode == 1))
-       && (byte_val = read_byte_at_offset_104c2842(*(void **)((int)obj + 0x7c),3), byte_val != '\0')) {
+       && (byte_val = cm_read_byte_at_offset_104c2842(*(void **)((int)obj + 0x7c),3), byte_val != '\0')) {
       confirmed_match = true;
       state_change_ok = dispatch_object_state_change_10372604(obj, 1);
       state_change_result = (uint)state_change_ok;

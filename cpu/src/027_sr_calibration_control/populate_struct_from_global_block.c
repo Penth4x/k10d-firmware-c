@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "calendar_date.h"
+#include "config_mgr_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -116,8 +117,8 @@ void populate_struct_from_global_block(cls_10557f3c *obj)
     dispatch_event_and_return_offset(&obj->base_10557c88, &global_block_ptr, 0);
   }
   obj_base2 = (int)obj + 0x80;
-  field_val = FUN_104c285c((int)(global_block_ptr), (int)(2));
-  field_val2 = FUN_104c286c((int)(global_block_ptr), (int)(2));
+  field_val = cm_FUN_104c285c((int)(global_block_ptr), (int)(2));
+  field_val2 = cm_FUN_104c286c((int)(global_block_ptr), (int)(2));
   field_val3 = init_sram_block_and_store_param(obj);
   register_and_select_menu_items_1038af1c(obj_base2, field_val, field_val2, field_val3);
   field_val = read_struct_field_at_index_104c2890(global_block_ptr, 5);

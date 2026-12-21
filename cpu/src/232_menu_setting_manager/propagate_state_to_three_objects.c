@@ -6,7 +6,7 @@
  * summary:
  *   The function calls playback_catalog_select_entry with two fields from param_1 to obtain a
  *   pointer. It then determines a value (uVar4) based on the field at param_1+0x50,
- *   optionally calling read_byte_at_offset_104c2842 if that field is 1. Finally, it calls
+ *   optionally calling cm_read_byte_at_offset_104c2842 if that field is 1. Finally, it calls
  *   copy_large_struct to copy the pointer to offset 0x34 of param_2, param_3, and param_4,
  *   sets the value at offset 0x18, and clears the byte at offset 0x210 for each of the
  *   three destinations. The specific subsystem (e.g., display, metering) is not
@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "playback_image_catalog.h"
+#include "config_mgr_ops.h"
 
 uint32_t propagate_state_to_three_objects(int param_1,void *param_2,void *param_3,int param_4)
 
@@ -32,7 +33,7 @@ uint32_t propagate_state_to_three_objects(int param_1,void *param_2,void *param_
   iVar1 = *(int *)(param_1 + 0x50);
   uVar4 = 2;
   if (iVar1 == 1) {
-    cVar3 = read_byte_at_offset_104c2842(puVar2,1);
+    cVar3 = cm_read_byte_at_offset_104c2842(puVar2,1);
     if (cVar3 == '\0') {
       uVar4 = 0;
     }

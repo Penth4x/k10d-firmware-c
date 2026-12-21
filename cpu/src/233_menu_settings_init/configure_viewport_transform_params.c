@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "config_mgr_ops.h"
 
 /* WARNING: Instruction at (ram,0x104c64c2) overlaps instruction at (ram,0x104c64c0)
     */
@@ -145,7 +146,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
     iVar10 = read_struct_field_at_index_104c2890(puVar16,0x28);
     if (((iVar10 == 1) && (iVar10 = read_struct_field_at_index_104c2890(puVar16,0x29), iVar10 == 1)) &&
        (*(short *)(param_3 + 0x32) == 100)) {
-      iVar10 = FUN_104c284c((int)(puVar16), (int)(1));
+      iVar10 = cm_FUN_104c284c((int)(puVar16), (int)(1));
       uVar9 = *(uint *)(iVar10 + 8) & 0xfffe;
       uVar17 = *(uint *)(iVar10 + 0x10) & 0xfffe;
       uVar8 = *(uint *)(iVar10 + 0xc) & 0xfffe;
@@ -189,14 +190,14 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           iVar10 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),piVar5,&_cfg_2d8.uStack_2d8);
           if (iVar10 != 0) {
             playback_viewport_new((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
-            cVar15 = read_byte_at_offset_104c2842(param_4 + 0x34,2);
+            cVar15 = cm_read_byte_at_offset_104c2842(param_4 + 0x34,2);
             if (cVar15 == '\0') {
               uStack_368 = gui_size_get_width((const GuiSize *)(const void *)puVar18);
               uVar13 = gui_size_get_height((const GuiSize *)(const void *)puVar18);
               uVar7 = (uint16_t)uVar13;
             }
             else {
-              puVar14 = (uint *)FUN_104c284c((int)(param_4 + 0x34), (int)(2));
+              puVar14 = (uint *)cm_FUN_104c284c((int)(param_4 + 0x34), (int)(2));
               uStack_368 = *puVar14;
               uVar7 = (uint16_t)puVar14[1];
             }

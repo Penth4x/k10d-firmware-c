@@ -23,6 +23,7 @@
 #include "playback_image_catalog.h"
 #include "async_listener_slot.h"
 #include "sensor_pipeline_ops.h"
+#include "config_mgr_ops.h"
 
 /* @k10d playback_catalog_instance @ 0x104bcd88
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -478,7 +479,7 @@ uint8_t playback_catalog_is_slot_valid(PlaybackImageCatalog *self, int param_2)
  *   find_first_active_entry with the found index. If param_2 is a valid index, it validates
  *   it with playback_catalog_is_slot_valid and calls find_first_active_entry directly. If the
  *   result of find_first_active_entry equals the default value (param_1+0x1408), it calls
- *   initialize_large_struct. The specific subsystem (e.g., lens, mode, setting) is not
+ *   cm_initialize_large_struct. The specific subsystem (e.g., lens, mode, setting) is not
  *   identifiable from the provided callees or code structure.
  * @end */
 
@@ -519,7 +520,7 @@ int playback_catalog_select_entry(PlaybackImageCatalog *self, int param_2)
     }
   }
   if ((uintptr_t)iStack_18 == (uintptr_t)(self->obj_1408)) {
-    initialize_large_struct((uint32_t *)(self->obj_1408));
+    cm_initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iStack_18;
 }
@@ -663,7 +664,7 @@ uint playback_catalog_get_entry_by_index(PlaybackImageCatalog *self, int param_2
  *   Compares param_2 against a value at offset 0x8d0 in the object pointed to by param_1.
  *   If equal, calls playback_catalog_select_entry; otherwise calls playback_catalog_get_entry_by_index and,
  *   if that returns non-zero, calls find_first_active_entry with a computed offset. If the
- *   result equals param_1 + 0x1408, calls initialize_large_struct. Returns the result of
+ *   result equals param_1 + 0x1408, calls cm_initialize_large_struct. Returns the result of
  *   the handler call.
  * @end */
 
@@ -683,7 +684,7 @@ int playback_catalog_get_entry_ptr(PlaybackImageCatalog *self, int param_2, int 
     }
   }
   if ((uintptr_t)iVar2 == (uintptr_t)(self->obj_1408)) {
-    initialize_large_struct((uint32_t *)(self->obj_1408));
+    cm_initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iVar2;
 }
@@ -1054,7 +1055,7 @@ int playback_catalog_get_cache_slot(PlaybackImageCatalog *self, ushort param_2)
  *   Calculates a base address using param_1 and param_2. Iterates up to 6 times, calling
  *   read_byte_at_offset_1051ed64 to check for a match. If a match is found, calls
  *   find_first_active_entry to retrieve the result. If no match is found, calls
- *   initialize_large_struct and returns a default address (param_1 + 0x1408).
+ *   cm_initialize_large_struct and returns a default address (param_1 + 0x1408).
  * @end */
 
 int playback_catalog_load_cache_slot(PlaybackImageCatalog *self, uint param_2)
@@ -1088,7 +1089,7 @@ int playback_catalog_load_cache_slot(PlaybackImageCatalog *self, uint param_2)
     } while (iVar3 < 6);
   }
   if ((uintptr_t)iStack_1c == (uintptr_t)(self->obj_1408)) {
-    initialize_large_struct((uint32_t *)(self->obj_1408));
+    cm_initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iStack_1c;
 }
@@ -1129,7 +1130,7 @@ uint8_t playback_catalog_is_cache_slot_valid(PlaybackImageCatalog *self, uint pa
  *   playback_catalog_is_cache_slot_valid; if the result is non-zero, it calls
  *   find_first_active_entry with a computed offset (param_1 + 0x2c4c + (param_2 & 0xffff) *
  *   0xb34) and param_3, storing the result in the local pointer. If the final pointer
- *   equals the initial offset (param_1 + 0x1408), it calls initialize_large_struct. The
+ *   equals the initial offset (param_1 + 0x1408), it calls cm_initialize_large_struct. The
  *   function returns the final pointer value.
  * @end */
 
@@ -1144,7 +1145,7 @@ int playback_catalog_resolve_cache_slot(PlaybackImageCatalog *self, uint param_2
     iVar2 = find_first_active_entry((int)(uintptr_t)(self->cache_entries[0] + (param_2 & 0xffff) * 0xb34),param_3);
   }
   if ((uintptr_t)iVar2 == (uintptr_t)(self->obj_1408)) {
-    initialize_large_struct((uint32_t *)(self->obj_1408));
+    cm_initialize_large_struct((uint32_t *)(self->obj_1408));
   }
   return iVar2;
 }

@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "aligned_pool_buf.h"
+#include "config_mgr_ops.h"
 
 int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *param_3)
 
@@ -71,8 +72,8 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
   uint8_t tail_[2];
 } _cfg_40;
   puVar17 = (uint *)auStack_308;
-  uVar12 = FUN_104c285c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
-  uVar13 = FUN_104c286c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
+  uVar12 = cm_FUN_104c285c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
+  uVar13 = cm_FUN_104c286c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
   *(uint8_t *)(param_1 + 0x219) = 0;
   aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)auStack_2a4));
   pcVar2 = (cls_105b934c *)(auStack_2a4 + 0x18);

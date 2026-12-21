@@ -5,7 +5,7 @@
  *   Validates and dispatches a sensor readout command, handling initialization or data
  *   transfer based on state.
  * summary:
- *   The function checks a status flag via read_byte_at_offset_104c2842. If valid, it
+ *   The function checks a status flag via cm_read_byte_at_offset_104c2842. If valid, it
  *   processes the request using aligned_pool_buf_alloc. Depending on the state at
  *   param_1+0x50, it either initializes a buffer (calling
  *   playback_catalog_queue_op_param and looping with eventflag_wai_flg) or performs a
@@ -18,6 +18,7 @@
 #include "rtos_event_flag.h"
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
+#include "config_mgr_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -41,13 +42,13 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
   puVar7 = (uint32_t *)frame_.auStack_3c;
   iVar5 = *(int *)((int)param_2 + 0x18);
   *(uint8_t *)(param_1 + 0x219) = 0;
-  cVar4 = read_byte_at_offset_104c2842((char *)((int)param_2 + 0x34),iVar5);
+  cVar4 = cm_read_byte_at_offset_104c2842((char *)((int)param_2 + 0x34),iVar5);
   if (cVar4 == '\0') {
     *(uint8_t *)((int)param_2 + 0x210) = 0;
     iVar5 = 0;
   }
   else {
-    uVar1 = FUN_104c287e((int)((void *)((int)param_2 + 0x34)), (int)(iVar5));
+    uVar1 = cm_FUN_104c287e((int)((void *)((int)param_2 + 0x34)), (int)(iVar5));
     iVar2 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)(param_2),uVar1);
     if (iVar2 == 0) {
       if (*(int *)((int)param_2 + 0x10) == 2) {

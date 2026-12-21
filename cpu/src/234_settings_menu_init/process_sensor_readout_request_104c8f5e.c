@@ -9,6 +9,7 @@
 #include "gui_size.h"
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
+#include "config_mgr_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -38,14 +39,14 @@ bool process_sensor_readout_request_104c8f5e(int param_1)
   copy_large_struct((uint32_t *)(*(int *)(param_1 + 0xbc) + 0x34),*(uint32_t **)(param_1 + 0xd8));
   *(uint32_t *)(*(int *)(param_1 + 0xbc) + 0x18) = 2;
   *(uint8_t *)(*(int *)(param_1 + 0xbc) + 0x210) = 0;
-  cVar4 = read_byte_at_offset_104c2842(*(void **)(param_1 + 0xd8),2);
+  cVar4 = cm_read_byte_at_offset_104c2842(*(void **)(param_1 + 0xd8),2);
   if (cVar4 == '\0') {
     *(uint32_t *)(param_1 + 0x214) = 0;
 LAB_104c91d8:
     cls_105b9458_delete(&_cfg_22c.cStack_22c,2);
     return false;
   }
-  uVar1 = FUN_104c287e((int)(*(uint32_t *)(param_1 + 0xd8)), (int)(2));
+  uVar1 = cm_FUN_104c287e((int)(*(uint32_t *)(param_1 + 0xd8)), (int)(2));
   iVar2 = aligned_pool_buf_alloc((AlignedPoolBuf *)(uintptr_t)((int *)&_cfg_22c.cStack_22c), uVar1);
   if (iVar2 == 0) {
     uVar1 = 3;

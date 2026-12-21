@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "config_mgr_ops.h"
 
 uint32_t configure_and_start_capture_session(int param_1,int param_2,uint32_t *param_3,int param_4,uint32_t param_5)
 
@@ -37,7 +38,7 @@ uint32_t configure_and_start_capture_session(int param_1,int param_2,uint32_t *p
     }
     else {
       *(uint8_t *)(param_1 + 0x30) = 0;
-      cVar3 = read_byte_at_offset_104c2842(param_3,param_4);
+      cVar3 = cm_read_byte_at_offset_104c2842(param_3,param_4);
       if (cVar3 == '\0') {
         invoke_virtual_slot_two_104bf5b6((uint32_t)param_1);
       }

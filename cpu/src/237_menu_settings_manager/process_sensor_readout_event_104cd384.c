@@ -8,6 +8,7 @@
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
 #include "sensor_pipeline_ops.h"
+#include "config_mgr_ops.h"
 
 void process_sensor_readout_event_104cd384(int param_1)
 
@@ -31,7 +32,7 @@ void process_sensor_readout_event_104cd384(int param_1)
   *(uint32_t *)(param_1 + 0x210) = 0xc0016;
   pvVar4 = (void *)empty_stub_1052d61a((uint32_t)(*(uint32_t *)(param_1 + 0x1e0)));
   iVar12 = *(int *)((int)pvVar4 + 8);
-  if (((iVar12 == 2) || (iVar12 == 3)) && (cVar10 = read_byte_at_offset_104c2842(pvVar4,3), cVar10 != '\0')) {
+  if (((iVar12 == 2) || (iVar12 == 3)) && (cVar10 = cm_read_byte_at_offset_104c2842(pvVar4,3), cVar10 != '\0')) {
     piVar5 = (int *)cls_1059e05c_new((cls_1059e05c *)0x0);
     iVar6 = FUN_1052d6a8((int)(*(uint32_t *)(param_1 + 0x1e0)));
     iVar7 = FUN_1052d6a0((int)(*(uint32_t *)(param_1 + 0x1e0)));
@@ -61,7 +62,7 @@ void process_sensor_readout_event_104cd384(int param_1)
       iVar6 = 5;
     }
     else {
-      iVar12 = FUN_104c284c((int)(pvVar4), (int)(3));
+      iVar12 = cm_FUN_104c284c((int)(pvVar4), (int)(3));
       if (*(int *)(iVar12 + 0x1c) == 2) {
         iVar6 = 3;
       }

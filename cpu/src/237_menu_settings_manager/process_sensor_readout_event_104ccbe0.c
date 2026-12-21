@@ -20,6 +20,7 @@
 #include "playback_viewport.h"
 #include "aligned_pool_buf.h"
 #include "sensor_pipeline_ops.h"
+#include "config_mgr_ops.h"
 
 void process_sensor_readout_event_104ccbe0(int param_1)
 
@@ -78,7 +79,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
   puVar5 = (uint32_t *)empty_stub_1052d61a((uint32_t)(*(uint32_t *)(param_1 + 0x1e0)));
   iVar4 = puVar5[2];
   if ((iVar4 == 2) || (iVar4 == 3)) {
-    cVar9 = read_byte_at_offset_104c2842(puVar5,3);
+    cVar9 = cm_read_byte_at_offset_104c2842(puVar5,3);
     if (cVar9 == '\0') {
       uVar3 = 0;
     }
@@ -122,7 +123,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
             iStack_514 = 4;
           }
           else {
-            iVar4 = FUN_104c284c((int)(puVar5), (int)(3));
+            iVar4 = cm_FUN_104c284c((int)(puVar5), (int)(3));
             if (*(int *)(iVar4 + 0x1c) == 2) {
               iStack_514 = 2;
             }

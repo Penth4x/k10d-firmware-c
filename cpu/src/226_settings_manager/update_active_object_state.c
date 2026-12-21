@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "playback_image_catalog.h"
 #include "async_listener_slot.h"
+#include "config_mgr_ops.h"
 
 uint32_t update_active_object_state(int param_1,int param_2,uint32_t *param_3,int param_4,uint32_t param_5)
 
@@ -38,7 +39,7 @@ uint32_t update_active_object_state(int param_1,int param_2,uint32_t *param_3,in
       return 0;
     }
     *(uint8_t *)(param_1 + 0x30) = 0;
-    cVar5 = read_byte_at_offset_104c2842(param_3,param_4);
+    cVar5 = cm_read_byte_at_offset_104c2842(param_3,param_4);
     if (cVar5 == '\0') {
       invoke_virtual_slot_two_104bf5b6(param_1);
       return 0;
