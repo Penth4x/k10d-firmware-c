@@ -25,6 +25,7 @@
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
 extern lv_display_t *k10d_lvgl_display_init(void);
+extern void          k10d_lvgl_mark_full_redraw(void);
 extern void         *heap_alloc(void *size);
 extern int           __trap_allocate_kernel_task_slot_1000dac0(void *tcb);
 extern int           __trap_check_task_state_transition(int task_id, uint32_t exinf);
@@ -1049,6 +1050,8 @@ static int l_cam_hw_sensors(lua_State *L) {
 static int l_ui_clear(lua_State *L) {
     (void)L;
     lv_obj_clean(lv_screen_active());
+    lv_obj_invalidate(lv_screen_active());
+    k10d_lvgl_mark_full_redraw();
     return 0;
 }
 

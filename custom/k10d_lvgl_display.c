@@ -49,19 +49,37 @@ static void fill_u32_bytes(uintptr_t addr, uint8_t val, size_t nbytes) {
 
 /* Unused SDRAM region above stock Layer B (0x8fb10c00..0x8fba6c00):
  *   0x8fc10000..0x8fc50000 (256 KB): Precomputed RGB565 -> packed (Y|Cb|Cr|A) LUT
- *   0x8fc50000..0x8fc64000 ( 80 KB): 640x64 LVGL RGB565 partial render buffer */
+ *   0x8fc50000..0x8fc64000 ( 80 KB): 640x64 LVGL RGB565 partial render buffer
+ *   0x8fc70000..0x8fd06000 (600 KB): Tear-free double-buffered Layer B back buffer (fb1) */
 #define K10D_LAYER_B_FB0      0x8fb10c00U
+#define K10D_LAYER_B_FB1      0x8fc70000U
 #define K10D_RGB565_LUT_ADDR  0x8fc10000U
 #define K10D_DRAW_BUF_ADDR    0x8fc50000U
 #define K10D_LAYER_A_FALLBACK 0x8fa7ac00U
 
+static uint32_t  g_fb_addrs[2];
+static uint8_t   g_back_idx;
 static uint32_t  g_fb_base;
 static uint32_t  g_disp_layer_drv;
 static lv_display_t *g_disp;
 static uint32_t *g_rgb565_lut;
-static uint32_t  g_band_h1[K10D_NUM_BANDS];
-static uint32_t  g_band_h2[K10D_NUM_BANDS];
-static uint8_t   g_band_valid[K10D_NUM_BANDS];
+static uint32_t  g_band_h1[2][K10D_NUM_BANDS];
+static uint32_t  g_band_h2[2][K10D_NUM_BANDS];
+static uint8_t   g_band_valid[2][K10D_NUM_BANDS];
+static uint8_t   g_full_redraw_pending;
+static uint8_t   g_frame_started;
+
+static void copy_u32_4x(uintptr_t dst_addr, uintptr_t src_addr, size_t nbytes) {
+    uint32_t *d = (uint32_t *)dst_addr;
+    const uint32_t *s = (const uint32_t *)src_addr;
+    size_t n4 = nbytes >> 4;
+    while (n4--) {
+        uint32_t v0 = s[0], v1 = s[1], v2 = s[2], v3 = s[3];
+        d[0] = v0; d[1] = v1; d[2] = v2; d[3] = v3;
+        s += 4;
+        d += 4;
+    }
+}
 
 static inline uint8_t clamp_u8(int32_t v) {
     if (v < 0) return 0;
@@ -70,7 +88,11 @@ static inline uint8_t clamp_u8(int32_t v) {
 }
 
 uint32_t k10d_lvgl_get_front_fb(void) {
-    return g_fb_base;
+    return g_fb_addrs[g_back_idx ^ 1U];
+}
+
+void k10d_lvgl_mark_full_redraw(void) {
+    g_full_redraw_pending = 1U;
 }
 
 /* Render a 640x480 YCbCr420 scene directly into Hardware Layer A (0x8FA7AC00)
@@ -552,11 +574,25 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     if (x2 >= K10D_LCD_W) x2 = K10D_LCD_W - 1;
     if (y2 >= K10D_LCD_H) y2 = K10D_LCD_H - 1;
 
+    uint8_t bi = g_back_idx;
+    if (!g_frame_started) {
+        g_frame_started = 1U;
+        if (!g_full_redraw_pending) {
+            /* Partial dirty-rect frame: clone current front buffer into hidden back buffer
+             * so atomic page-flip at frame end is 100% tear-free (~0.38M insns)! */
+            uint8_t fi = bi ^ 1U;
+            copy_u32_4x(g_fb_addrs[bi], g_fb_addrs[fi], K10D_FB_TOTAL);
+            memcpy(g_band_h1[bi], g_band_h1[fi], sizeof(g_band_h1[bi]));
+            memcpy(g_band_h2[bi], g_band_h2[fi], sizeof(g_band_h2[bi]));
+            memcpy(g_band_valid[bi], g_band_valid[fi], sizeof(g_band_valid[bi]));
+        }
+    }
+
     int32_t w = (area->x2 - area->x1) + 1;
     const uint16_t *src = (const uint16_t *)(const void *)px_map;
 
     if (x1 == 0 && x2 == K10D_LCD_W - 1 && (y1 & (K10D_BAND_H - 1)) == 0 && ((y2 + 1) & (K10D_BAND_H - 1)) == 0) {
-        /* Full-width aligned flush: hash each 16-line band and skip byte-identical bands! */
+        /* Full-width aligned flush: hash each 16-line band and skip byte-identical bands in back buffer! */
         for (int32_t by = y1; by <= y2; by += K10D_BAND_H) {
             int32_t b = by >> 4;
             const uint32_t *wp = (const uint32_t *)(const void *)(src + (by - area->y1) * w);
@@ -567,13 +603,13 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
                 h1 = (h1 ^ v0) + v1;
                 h2 = ((h2 << 5) | (h2 >> 27)) ^ v2 ^ (v3 * 2654435761U);
             }
-            if (g_band_valid[b] && g_band_h1[b] == h1 && g_band_h2[b] == h2) {
-                continue; /* Unchanged 16-line band -> 0 YCbCr writes! */
+            if (g_band_valid[bi][b] && g_band_h1[bi][b] == h1 && g_band_h2[bi][b] == h2) {
+                continue; /* Unchanged 16-line band already in this back buffer -> 0 YCbCr writes! */
             }
             k10d_flush_rows_fast(src, w, 0, by, K10D_LCD_W - 1, by + K10D_BAND_H - 1, area->x1, area->y1);
-            g_band_h1[b] = h1;
-            g_band_h2[b] = h2;
-            g_band_valid[b] = 1;
+            g_band_h1[bi][b] = h1;
+            g_band_h2[bi][b] = h2;
+            g_band_valid[bi][b] = 1U;
         }
     } else {
         /* Partial dirty-rect flush: convert only the dirty rectangle & invalidate overlapping band hashes */
@@ -581,13 +617,17 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
         int32_t b0 = y1 >> 4;
         int32_t b1 = y2 >> 4;
         for (int32_t b = b0; b <= b1; b++) {
-            g_band_valid[b] = 0;
+            g_band_valid[bi][b] = 0U;
         }
     }
 
     if (lv_display_flush_is_last(disp)) {
-        /* Notify display controller / QEMU to present updated Layer B */
+        /* Atomic tear-free page-flip: present completed back buffer & swap to the other buffer! */
         display_set_layer_b_frame(g_disp_layer_drv, (int32_t)(g_fb_base & 0x3fffffffU));
+        g_back_idx ^= 1U;
+        g_fb_base = g_fb_addrs[g_back_idx];
+        g_frame_started = 0U;
+        g_full_redraw_pending = 0U;
     }
     lv_display_flush_ready(disp);
 }
@@ -601,8 +641,13 @@ lv_display_t *k10d_lvgl_display_init(void) {
     if (fb < 0x80100000U || fb > 0x8ff00000U) {
         fb = K10D_LAYER_B_FB0;
     }
-    g_fb_base = fb;
+    g_fb_addrs[0] = fb;
+    g_fb_addrs[1] = K10D_LAYER_B_FB1;
+    g_back_idx = 0U;
+    g_fb_base = g_fb_addrs[0];
     memset(g_band_valid, 0, sizeof(g_band_valid));
+    g_full_redraw_pending = 1U;
+    g_frame_started = 0U;
     k10d_init_rgb565_lut();
 
     if (drv) {
@@ -613,11 +658,13 @@ lv_display_t *k10d_lvgl_display_init(void) {
         lcd_timing_enable_output(disp_ctrl_drv);
     }
 
-    /* Clear Layer B to opaque black */
-    fill_u32_bytes(g_fb_base + K10D_FB_Y_OFF,  0x00, 0x4b000U);
-    fill_u32_bytes(g_fb_base + K10D_FB_CB_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_base + K10D_FB_CR_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_base + K10D_FB_A_OFF,  0xff, 0x25800U);
+    /* Clear front buffer fb0 to opaque black; LVGL renders first frame into hidden back buffer fb1 */
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_Y_OFF,  0x00, 0x4b000U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CB_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CR_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_A_OFF,  0xff, 0x25800U);
+    g_back_idx = 1U;
+    g_fb_base = g_fb_addrs[1];
 
     lv_init();
     g_disp = lv_display_create(K10D_LCD_W, K10D_LCD_H);
