@@ -7129,22 +7129,22 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_three_pointers
+	.DATA.L	_script_runner_task_init
 	.SECTION	VT_105b857c, CONST, LOCATE=0x105b857c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b857c_delete
+	.DATA.L	_script_runner_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_alloc_104b511e
+	.DATA.L	_script_runner_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_child_104b5160
+	.DATA.L	_script_runner_mgr_step
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_slot_104b5184
+	.DATA.L	_script_runner_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_value_104b51ca
+	.DATA.L	_script_runner_mgr_diag_stack
 	.SECTION	VT_105b8a04, CONST, LOCATE=0x105b8a04
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

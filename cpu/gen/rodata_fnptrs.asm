@@ -11008,25 +11008,25 @@
 	.SECTION	FP_105b81ac, CONST, LOCATE=0x105b81ac
 	.DATA.L	_usb_pipe_pair_tx_poll
 	.SECTION	FP_105b8370, CONST, LOCATE=0x105b8370
-	.DATA.L	_return_1_stub_104b49c2
+	.DATA.L	_script_runner_task_stub_one_a
 	.SECTION	FP_105b8378, CONST, LOCATE=0x105b8378
-	.DATA.L	_empty_stub_104b49c6
+	.DATA.L	_script_runner_task_noop_a
 	.SECTION	FP_105b8380, CONST, LOCATE=0x105b8380
-	.DATA.L	_call_function_with_offset_0x58
+	.DATA.L	_script_runner_task_tick_engine
 	.SECTION	FP_105b8388, CONST, LOCATE=0x105b8388
-	.DATA.L	_store_value_and_set_flag_104b4a0a
+	.DATA.L	_script_runner_task_post_mode
 	.SECTION	FP_105b8390, CONST, LOCATE=0x105b8390
-	.DATA.L	_return_0_stub_104b4a26
+	.DATA.L	_script_runner_task_stub_zero
 	.SECTION	FP_105b8398, CONST, LOCATE=0x105b8398
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_105b83a0, CONST, LOCATE=0x105b83a0
-	.DATA.L	_empty_stub_104b4a3c
+	.DATA.L	_script_runner_task_noop_b
 	.SECTION	FP_105b83a8, CONST, LOCATE=0x105b83a8
-	.DATA.L	_call_helper_with_field_0x58
+	.DATA.L	_script_runner_task_clear_engine_flag
 	.SECTION	FP_105b83b0, CONST, LOCATE=0x105b83b0
-	.DATA.L	_empty_stub_104b4a50
+	.DATA.L	_script_runner_task_noop_c
 	.SECTION	FP_105b83b8, CONST, LOCATE=0x105b83b8
-	.DATA.L	_poll_state_machine_until_done
+	.DATA.L	_script_runner_task_run
 	.SECTION	FP_105b83c0, CONST, LOCATE=0x105b83c0
 	.DATA.L	_usb_device_cb_base_default_zero
 	.SECTION	FP_105b83c8, CONST, LOCATE=0x105b83c8
@@ -11040,45 +11040,45 @@
 	.SECTION	FP_105b83e8, CONST, LOCATE=0x105b83e8
 	.DATA.L	_usb_device_cb_base_noop_5
 	.SECTION	FP_105b83f0, CONST, LOCATE=0x105b83f0
-	.DATA.L	_call_function_with_offset_0x5c
+	.DATA.L	_script_runner_task_reset_parser
 	.SECTION	FP_105b83f8, CONST, LOCATE=0x105b83f8
-	.DATA.L	_set_flag_at_offset_100_104b49da
+	.DATA.L	_script_runner_task_signal_step
 	.SECTION	FP_105b8400, CONST, LOCATE=0x105b8400
-	.DATA.L	_return_1_stub_104b49f0
+	.DATA.L	_script_runner_task_stub_one_b
 	.SECTION	FP_105b8408, CONST, LOCATE=0x105b8408
-	.DATA.L	_return_1_stub_104b49f4
+	.DATA.L	_script_runner_task_stub_one_c
 	.SECTION	FP_105b8410, CONST, LOCATE=0x105b8410
-	.DATA.L	_set_flag_at_offset_100_104b4ac8
+	.DATA.L	_script_runner_task_signal_stop
 	.SECTION	FP_105b8418, CONST, LOCATE=0x105b8418
-	.DATA.L	_empty_stub_104b4ade
+	.DATA.L	_script_runner_task_noop_d
 	.SECTION	FP_105b8428, CONST, LOCATE=0x105b8428
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b8430, CONST, LOCATE=0x105b8430
-	.DATA.L	_return_1_stub_104b49f0
+	.DATA.L	_script_runner_task_stub_one_b
 	.SECTION	FP_105b8438, CONST, LOCATE=0x105b8438
-	.DATA.L	_return_1_stub_104b49f4
+	.DATA.L	_script_runner_task_stub_one_c
 	.SECTION	FP_105b8448, CONST, LOCATE=0x105b8448
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b8450, CONST, LOCATE=0x105b8450
-	.DATA.L	_set_flag_at_offset_100_104b4ac8
+	.DATA.L	_script_runner_task_signal_stop
 	.SECTION	FP_105b8458, CONST, LOCATE=0x105b8458
 	.DATA.L	_empty_stub_10427c70
 	.SECTION	FP_105b8460, CONST, LOCATE=0x105b8460
-	.DATA.L	_empty_stub_104b4ade
+	.DATA.L	_script_runner_task_noop_d
 	.SECTION	FP_105b8468, CONST, LOCATE=0x105b8468
 	.DATA.L	_empty_stub_10427c74
 	.SECTION	FP_105b8478, CONST, LOCATE=0x105b8478
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b8480, CONST, LOCATE=0x105b8480
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_105b8490, CONST, LOCATE=0x105b8490
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b8498, CONST, LOCATE=0x105b8498
-	.DATA.L	_call_function_with_offset_0x58
+	.DATA.L	_script_runner_task_tick_engine
 	.SECTION	FP_105b84a0, CONST, LOCATE=0x105b84a0
-	.DATA.L	_store_value_and_set_flag_104b4a0a
+	.DATA.L	_script_runner_task_post_mode
 	.SECTION	FP_105b84b0, CONST, LOCATE=0x105b84b0
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b84b8, CONST, LOCATE=0x105b84b8
 	.DATA.L	_usb_device_cb_base_default_zero
 	.SECTION	FP_105b84c0, CONST, LOCATE=0x105b84c0
@@ -11092,13 +11092,13 @@
 	.SECTION	FP_105b84e0, CONST, LOCATE=0x105b84e0
 	.DATA.L	_usb_device_cb_base_noop_5
 	.SECTION	FP_105b84f0, CONST, LOCATE=0x105b84f0
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b84f8, CONST, LOCATE=0x105b84f8
-	.DATA.L	_call_function_with_offset_0x5c
+	.DATA.L	_script_runner_task_reset_parser
 	.SECTION	FP_105b8508, CONST, LOCATE=0x105b8508
-	.DATA.L	_cls_105b8354_delete
+	.DATA.L	_script_runner_task_delete
 	.SECTION	FP_105b8510, CONST, LOCATE=0x105b8510
-	.DATA.L	_set_flag_at_offset_100_104b49da
+	.DATA.L	_script_runner_task_signal_step
 	.SECTION	FP_105b8ab8, CONST, LOCATE=0x105b8ab8
 	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_105b8ac0, CONST, LOCATE=0x105b8ac0

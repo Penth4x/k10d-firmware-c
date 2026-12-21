@@ -45,7 +45,7 @@ uint32_t app_screen_create_all(int param_1,int param_2)
     app_screen_factory_by_mode(param_1,2,0);
     app_screen_factory_by_mode(param_1,3,0);
     app_screen_factory_by_mode(param_1,4,0);
-    iVar2 = get_or_init_singleton_object_104b50ec();
+    iVar2 = script_runner_mgr_get_instance();
     invoke_three_virtual_methods((uint32_t)(param_1),(int *)(iVar2));
     pvVar5 = *(void **)(iVar2 + 4);
     if (*(int *)(param_1 + 0x28) == 0) {

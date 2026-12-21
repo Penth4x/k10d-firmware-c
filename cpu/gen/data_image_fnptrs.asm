@@ -524,7 +524,7 @@
 	.SECTION	DP_1001e400, CONST, LOCATE=0x1001e400
 	.DATA.L	_usb_subsystem_delete
 	.SECTION	DP_1001e414, CONST, LOCATE=0x1001e414
-	.DATA.L	_cls_105b857c_delete
+	.DATA.L	_script_runner_mgr_delete
 	.SECTION	DP_1001e428, CONST, LOCATE=0x1001e428
 	.DATA.L	_free_heap_if_flag_set_104b558e
 	.SECTION	DP_1001e43c, CONST, LOCATE=0x1001e43c
