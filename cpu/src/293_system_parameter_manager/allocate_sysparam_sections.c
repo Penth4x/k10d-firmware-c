@@ -18,8 +18,8 @@
 void allocate_sysparam_sections(void)
 
 {
-  _DAT_8005b1d4/*SDRAM*/ = extract_bitfield_with_offset(0x1f,4,1);
-  _DAT_8005b1d8/*SDRAM*/ = extract_bitfield_with_offset(0xd,4,1);
-  _DAT_8005b1dc/*SDRAM*/ = extract_bitfield_with_offset(0x10,4,1);
+  _DAT_8005b1d4/*SDRAM*/ = usb_buf_div_pow2(0x1f,4,1);
+  _DAT_8005b1d8/*SDRAM*/ = usb_buf_div_pow2(0xd,4,1);
+  _DAT_8005b1dc/*SDRAM*/ = usb_buf_div_pow2(0x10,4,1);
   return;
 }

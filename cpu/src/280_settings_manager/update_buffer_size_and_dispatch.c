@@ -25,8 +25,8 @@ uint32_t update_buffer_size_and_dispatch(int param_1,uint32_t param_2,uint32_t p
   
   uVar1 = 0;
   if ((*(char *)(param_1 + 0x20) == '\0') && (param_4 != 0)) {
-    iVar2 = extract_bitfield_with_offset(param_3,4,0);
-    iVar3 = extract_bitfield_with_offset(param_4 + 3,4,0);
+    iVar2 = usb_buf_div_pow2(param_3,4,0);
+    iVar3 = usb_buf_div_pow2(param_4 + 3,4,0);
     if (*(uint *)(param_1 + 0xc) < (uint)(iVar2 + iVar3)) {
       *(int *)(param_1 + 0xc) = iVar2 + iVar3;
     }

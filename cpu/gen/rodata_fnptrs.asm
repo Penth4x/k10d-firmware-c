@@ -10782,7 +10782,7 @@
 	.SECTION	FP_105b731c, CONST, LOCATE=0x105b731c
 	.DATA.L	_usb_rx_ep_take_status
 	.SECTION	FP_105b73fc, CONST, LOCATE=0x105b73fc
-	.DATA.L	_cls_105b73a8_delete
+	.DATA.L	_usb_hdc_ctrl_base_delete
 	.SECTION	FP_105b7404, CONST, LOCATE=0x105b7404
 	.DATA.L	_dispatch_single_subobj
 	.SECTION	FP_105b740c, CONST, LOCATE=0x105b740c

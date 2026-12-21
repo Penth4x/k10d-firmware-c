@@ -20,7 +20,7 @@ void store_byte_from_helper(void)
 {
   byte bVar1;
   
-  bVar1 = find_index_in_table(4);
+  bVar1 = usb_buf_log2_pow2(4);
   _DAT_800491c0/*SDRAM*/ = (uint)bVar1;
   return;
 }

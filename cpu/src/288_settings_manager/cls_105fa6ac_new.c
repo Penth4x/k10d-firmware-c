@@ -24,12 +24,12 @@ cls_105b7ee0 * cls_105fa6ac_new(cls_105fa6ac *param_1)
     param_1->field_0x0 = 0x105fa6ac/*ROM*/;
     param_1->field_0x4 = 0;
     param_1->field_0x8 = 0;
-    iVar1 = extract_bitfield_with_offset(0x200,4,1);
+    iVar1 = usb_buf_div_pow2(0x200,4,1);
     puVar2 = (uint32_t *)heap_alloc_2(iVar1 << 2);
     param_1->field_0xc = (uintptr_t)(puVar2);
     uVar3 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));
     param_1->field_0x10 = uVar3;
-    zero_memory_region((uint32_t *)(param_1->field_0xc),(uint)(0x200),(uint32_t)(0));
+    usb_buf_zero((uint32_t *)(param_1->field_0xc),(uint)(0x200),(uint32_t)(0));
     set_field_at_offset_c(param_1,0,0x200);
     set_field_at_offset_c(param_1,2,0x2001);
   }

@@ -24,7 +24,7 @@ bool check_and_copy_buffer_region(int *param_1,uint8_t *param_2,int param_3,int 
   
   bVar1 = (uint)(param_4 + param_3) <= (uint)*(byte *)(param_1 + 1);
   if (bVar1) {
-    copy_bytes_aligned((uint8_t *)(*param_1 + param_4),param_2,param_3,0);
+    usb_buf_copy_bytes((uint8_t *)(*param_1 + param_4),param_2,param_3,0);
   }
   return bVar1;
 }

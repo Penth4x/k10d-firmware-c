@@ -144,19 +144,19 @@ bool usb_rx_ep_on_irq(UsbRxEp *self)
   if ((*(uint *)*puVar2 & puVar2[8]) == 0 || (*(uint *)*puVar1 & puVar1[0xe]) != 0) {
     if ((self->dma != (UsbDmaChannel *)0x0) &&
        ((*(uint *)*puVar2 & puVar2[0xb]) != 0 && (*(uint *)*puVar1 & uVar4) == 0)) {
-      merge_masked_word_fields(puVar1,uVar4,uVar4);
-      merge_masked_word_fields((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
+      usb_reg_bitfield_write_masked(puVar1,uVar4,uVar4);
+      usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
       usb_dma_channel_reset_rx(self->dma);
       bVar3 = true;
       self->xfer_status = 2;
     }
   }
   else {
-    merge_masked_word_fields(puVar2,0,puVar2[8]);
+    usb_reg_bitfield_write_masked(puVar2,0,puVar2[8]);
     uVar4 = self->xfer_buf[3] - self->xfer_buf[2];
     if (uVar4 == 0) {
       uVar4 = ((uint32_t *)self->ctrl_reg)[0xe];
-      merge_masked_word_fields((uint32_t *)self->ctrl_reg,uVar4,uVar4);
+      usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,uVar4,uVar4);
       self->xfer_status = 2;
     }
     else {
@@ -164,13 +164,13 @@ bool usb_rx_ep_on_irq(UsbRxEp *self)
       bVar3 = uVar4 <= uStack_10;
       if (bVar3) {
         uVar5 = ((uint32_t *)self->ctrl_reg)[0xe];
-        merge_masked_word_fields((uint32_t *)self->ctrl_reg,uVar5,uVar5);
+        usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,uVar5,uVar5);
         self->xfer_status = 2;
         uStack_10 = uVar4;
       }
       read_bytes_from_buffer(self->xfer_buf,(uint32_t *)(self->fifo_reg),(uint)(uStack_10));
       uVar4 = ((uint32_t *)self->status_reg)[6];
-      merge_masked_word_fields((uint32_t *)self->status_reg,uVar4,uVar4);
+      usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,uVar4,uVar4);
     }
   }
   return bVar3;
@@ -249,23 +249,23 @@ void usb_rx_ep_start_xfer(UsbRxEp *self,int param_2)
     if ((uStack_c != 0) && (self->dma != (UsbDmaChannel *)0x0)) {
       self->xfer_status = 1;
       advance_buffer_read_pointer_104ad348(self->xfer_buf,(uint)(uStack_c));
-      merge_masked_word_fields((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
-      merge_masked_word_fields((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0x11]);
+      usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
+      usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0x11]);
       usb_dma_channel_start_rx(self->dma,self->fifo_reg,(uint32_t)(*self->xfer_buf),(uint)(uStack_c));
       return;
     }
-    merge_masked_word_fields((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[8]);
+    usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[8]);
     self->xfer_status = 2;
     uVar1 = self->max_pkt_size;
     if (uVar1 < uStack_c) {
-      merge_masked_word_fields((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0xe]);
+      usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0xe]);
       self->xfer_status = 1;
       uStack_c = uVar1;
     }
     read_bytes_from_buffer(self->xfer_buf,(uint32_t *)(self->fifo_reg),(uint)(uStack_c));
   }
   uVar1 = ((uint32_t *)self->status_reg)[6];
-  merge_masked_word_fields((uint32_t *)self->status_reg,uVar1,uVar1);
+  usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,uVar1,uVar1);
   return;
 }
 
@@ -291,7 +291,7 @@ void usb_rx_ep_abort_and_wait(UsbRxEp *self)
   
   self->xfer_status = 4;
   uVar1 = ((uint32_t *)self->ctrl_reg)[7];
-  merge_masked_word_fields((uint32_t *)self->ctrl_reg,uVar1,uVar1);
+  usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,uVar1,uVar1);
   if ((*(uint *)self->ctrl_reg->base.field_0x0 & ((uint32_t *)self->ctrl_reg)[7]) != 0) {
     iVar2 = 0;
     do {

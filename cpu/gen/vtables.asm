@@ -6585,7 +6585,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b73a8_delete
+	.DATA.L	_usb_hdc_ctrl_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6604,20 +6604,20 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7418_delete
+	.DATA.L	_usb_hdc_subsystem_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_and_init_pointer
+	.DATA.L	_usb_hdc_subsystem_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_one_104aceb4
+	.DATA.L	_usb_hdc_subsystem_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_slot4_resource
+	.DATA.L	_usb_hdc_subsystem_stop
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105b7448, CONST, LOCATE=0x105b7448
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7448_delete
+	.DATA.L	_usb_reg_bitfield_delete
 	.SECTION	VT_105b7458, CONST, LOCATE=0x105b7458
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

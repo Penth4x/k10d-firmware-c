@@ -18,6 +18,6 @@
 void set_field_at_offset_c(void *param_1,int param_2,uint32_t param_3)
 
 {
-  write_little_endian_bytes(*(int *)((int)param_1 + 0xc) + param_2,param_3,2);
+  usb_buf_write_le(*(int *)((int)param_1 + 0xc) + param_2,param_3,2);
   return;
 }

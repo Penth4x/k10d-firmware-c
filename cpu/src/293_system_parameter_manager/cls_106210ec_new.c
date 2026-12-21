@@ -47,10 +47,10 @@ cls_106210ec_new(cls_106210ec *param_1,int param_2,int param_3,uint32_t param_4,
     if (uVar4 < uVar1) {
       param_1->field_0x24 = param_1->field_0x34;
     }
-    iVar3 = extract_bitfield_with_offset(param_1->field_0x24,4,1);
+    iVar3 = usb_buf_div_pow2(param_1->field_0x24,4,1);
     uVar2 = heap_alloc_2(iVar3 << 2);
     param_1->field_0x20 = uVar2;
-    zero_memory_region((uint32_t *)(uVar2),(uint)(param_1->field_0x24),(uint32_t)(0));
+    usb_buf_zero((uint32_t *)(uVar2),(uint)(param_1->field_0x24),(uint32_t)(0));
   }
   return param_1;
 }

@@ -24,9 +24,9 @@ uint32_t invoke_object_method_with_three_words(int *param_1)
   piVar10 = (int *)auStack_28;
   pbVar8 = *(byte **)param_1[2];
   bVar7 = test_high_bit_of_byte(param_1,pbVar8);
-  uVar2 = read_little_endian_word_104acb5e(pbVar8 + 2,2);
-  uVar3 = read_little_endian_word_104acb5e(pbVar8 + 4,2);
-  uVar4 = read_little_endian_word_104acb5e(pbVar8 + 6,2);
+  uVar2 = usb_buf_read_le(pbVar8 + 2,2);
+  uVar3 = usb_buf_read_le(pbVar8 + 4,2);
+  uVar4 = usb_buf_read_le(pbVar8 + 6,2);
   piVar5 = (int *)lookup_value_by_byte_key(param_1,pbVar8[1],bVar7);
   param_1[5] = (int)piVar5;
   sVar1 = *(short *)(*piVar5 + 0x18);

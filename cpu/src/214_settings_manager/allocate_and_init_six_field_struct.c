@@ -25,7 +25,7 @@ int * allocate_and_init_six_field_struct(int *param_1)
   if ((param_1 != (int *)0x0) || (param_1 = (int *)heap_alloc((void *)0x18), param_1 != (int *)0x0)) {
     iVar2 = heap_alloc_2(0x40);
     *param_1 = iVar2;
-    iVar2 = extract_bitfield_with_offset(8,4,1);
+    iVar2 = usb_buf_div_pow2(8,4,1);
     iVar2 = heap_alloc_2(iVar2 << 2);
     param_1[1] = iVar2;
     iVar2 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));

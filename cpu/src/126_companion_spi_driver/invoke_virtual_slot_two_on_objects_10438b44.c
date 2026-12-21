@@ -40,7 +40,7 @@ void invoke_virtual_slot_two_on_objects_10438b44(uint32_t caller_obj_ptr, uint32
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 
-  singleton_obj = (int *)get_or_init_singleton_104ace60();
+  singleton_obj = (int *)usb_hdc_subsystem_get_instance();
   vtable = (vtbl_entry *)(*singleton_obj);
   vtable[2].fn((int)singleton_obj + vtable[2].adj, 0);
 }

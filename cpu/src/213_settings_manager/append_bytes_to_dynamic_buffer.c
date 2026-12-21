@@ -21,8 +21,8 @@ uint append_bytes_to_dynamic_buffer(int *param_1,uint32_t *param_2,uint param_3)
     if (param_3 <= uVar4) {
       uVar4 = param_3;
     }
-    iVar2 = extract_bitfield_with_offset(uVar4,4,0);
-    iVar3 = extract_bitfield_with_offset(param_1[3],4,0);
+    iVar2 = usb_buf_div_pow2(uVar4,4,0);
+    iVar3 = usb_buf_div_pow2(param_1[3],4,0);
     puVar1 = (uint32_t *)(*param_1 + iVar3 * 4);
     if (iVar2 != 0) {
       iVar2 = iVar2 + -3;
@@ -42,7 +42,7 @@ uint append_bytes_to_dynamic_buffer(int *param_1,uint32_t *param_2,uint param_3)
     }
     if ((uVar4 & 3) != 0) {
       uStack_c = *param_2;
-      copy_bytes_aligned(puVar1,&uStack_c,uVar4 & 3,0);
+      usb_buf_copy_bytes(puVar1,&uStack_c,uVar4 & 3,0);
     }
     param_1[3] = param_1[3] + uVar4;
   }

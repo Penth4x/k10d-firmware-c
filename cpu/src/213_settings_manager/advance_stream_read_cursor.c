@@ -24,7 +24,7 @@ int advance_stream_read_cursor(int *param_1,uint8_t *param_2,uint32_t param_3)
     iVar1 = 0;
   }
   else {
-    iVar1 = copy_bytes_aligned((uint8_t *)(*param_1 + param_1[3]),param_2,param_3,param_1[1] - param_1[3]);
+    iVar1 = usb_buf_copy_bytes((uint8_t *)(*param_1 + param_1[3]),param_2,param_3,param_1[1] - param_1[3]);
     param_1[3] = param_1[3] + iVar1;
   }
   return iVar1;

@@ -22,11 +22,11 @@ uint32_t validate_and_dispatch_aligned_request(int *param_1,uint32_t param_2,uin
   uVar1 = 0;
   if ((param_3 < *(byte *)(param_1 + 1)) && ((param_3 & 3) == 0)) {
     if (param_4 == 0) {
-      FUN_104acb86(*param_1 + param_3,param_2,4);
+      usb_buf_write_be(*param_1 + param_3,param_2,4);
       uVar1 = 1;
     }
     else {
-      write_little_endian_bytes(*param_1 + param_3,(uint32_t)param_2,0x4);
+      usb_buf_write_le(*param_1 + param_3,(uint32_t)param_2,0x4);
       uVar1 = 1;
     }
   }

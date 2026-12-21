@@ -33,10 +33,10 @@ uint read_bytes_from_buffer(int *param_1,uint32_t *param_2,uint param_3)
     if (param_3 < param_1[3] - uVar1) {
       uVar5 = param_3;
     }
-    iVar2 = extract_bitfield_with_offset(uVar1,4,0);
+    iVar2 = usb_buf_div_pow2(uVar1,4,0);
     puVar3 = (uint32_t *)(*param_1 + iVar2 * 4);
     uVar1 = uVar5 & 3;
-    iVar2 = extract_bitfield_with_offset(uVar5,4,0);
+    iVar2 = usb_buf_div_pow2(uVar5,4,0);
     if (iVar2 != 0) {
       iVar2 = iVar2 + -3;
       if (2 < iVar2) {

@@ -32,7 +32,7 @@ int dispatch_buffer_copy(int *param_1,int *param_2,uint32_t param_3)
   if ((*param_1 != 0) && (iVar3 != 0)) {
     uVar1 = param_2[3];
     if (((uVar1 & 3) == 0) && ((param_1[2] & 3U) == 0)) {
-      iVar2 = extract_bitfield_with_offset(uVar1,4,0);
+      iVar2 = usb_buf_div_pow2(uVar1,4,0);
       iVar2 = advance_buffer_read_pointer_104ad4f8(param_1,(char *)(iVar2 * 4 + iVar3),param_3);
     }
     else {

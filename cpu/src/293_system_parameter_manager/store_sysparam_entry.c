@@ -28,16 +28,16 @@ void store_sysparam_entry(void *param_1,int param_2,int param_3,uint param_4)
   stk_frame[5] = 0xd;
   if ((*(uint *)(param_2 + 0x10) == 0) || (param_4 <= *(uint *)(param_2 + 0x10))) {
     if (param_3 != 0) {
-      write_little_endian_bytes(iVar1 + 0xc,0,1);
+      usb_buf_write_le(iVar1 + 0xc,0,1);
     }
     if (*(int *)(param_2 + 0x10) != 0) {
       iVar2 = *(int *)(param_2 + 0x10) - param_4;
       *(int *)(param_2 + 0x10) = iVar2;
-      write_little_endian_bytes(iVar1 + 8,iVar2,4);
+      usb_buf_write_le(iVar1 + 8,iVar2,4);
     }
   }
   else {
-    write_little_endian_bytes(iVar1 + 0xc,2,1);
+    usb_buf_write_le(iVar1 + 0xc,2,1);
   }
   iVar1 = 8;
   do {

@@ -21,6 +21,6 @@ uint32_t dispatch_virtual_slot_two_104af096(int param_1,int param_2,uint32_t par
 {
   uint32_t uVar1;
   
-  uVar1 = read_big_endian_bytes(*(int *)(param_1 + 4) + param_2,param_3);
+  uVar1 = usb_buf_read_be(*(int *)(param_1 + 4) + param_2,param_3);
   return uVar1;
 }

@@ -27,10 +27,10 @@ uint32_t * cls_105d8b38_new(uint32_t *param_1)
     param_1[3] = 0;
     param_1[4] = 0;
     param_1[5] = 0;
-    iVar1 = extract_bitfield_with_offset(0xb,4,0);
+    iVar1 = usb_buf_div_pow2(0xb,4,0);
     uVar2 = heap_alloc_2(iVar1 << 2);
     param_1[6] = uVar2;
-    uVar2 = extract_bitfield_with_offset(0xb,4,0);
+    uVar2 = usb_buf_div_pow2(0xb,4,0);
     param_1[7] = uVar2;
     *(uint8_t *)(param_1 + 8) = 0;
     param_1[9] = 0;

@@ -42,11 +42,11 @@ int cls_105b7994_new(uint32_t *param_1,uint8_t param_2)
     param_1[0x14] = 0;
     *(uint8_t *)(param_1 + 0x15) = 0;
     param_1[0x16] = 0;
-    iVar1 = extract_bitfield_with_offset(0x200,4,1);
+    iVar1 = usb_buf_div_pow2(0x200,4,1);
     uVar2 = heap_alloc_2(iVar1 << 2);
     param_1[0x17] = uVar2;
     param_1[0x18] = 0;
-    iVar1 = extract_bitfield_with_offset(0x200,4,1);
+    iVar1 = usb_buf_div_pow2(0x200,4,1);
     uVar2 = heap_alloc_2(iVar1 << 2);
     param_1[0x19] = uVar2;
     param_1[0x1a] = 0;

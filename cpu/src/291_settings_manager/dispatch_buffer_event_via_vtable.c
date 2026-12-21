@@ -30,7 +30,7 @@ int dispatch_buffer_event_via_vtable(cls_1061e14c *param_1)
   if ((param_1->field_0x1c != 0) && (iVar5 == 2)) {
     uVar4 = ((uint32_t *)param_1->field_0x18)[3];
     if (param_1->field_0xc == 0) {
-      uVar2 = read_little_endian_word_104acb5e(*(void **)param_1->field_0x18,4);
+      uVar2 = usb_buf_read_le(*(void **)param_1->field_0x18,4);
       param_1->field_0xc = uVar2;
     }
     iVar3 = dispatch_buffer_copy((void*)(param_1->field_0x18),(void*)(param_1->field_0x1c),uVar4);

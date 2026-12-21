@@ -24,11 +24,11 @@ uint32_t insert_element_at_index(cls_105b7e2c *_self_p1,uint32_t param_2,uint pa
   uVar1 = 0;
   if ((param_3 < *(byte *)(param_1 + 1)) && ((param_3 & 1) == 0)) {
     if (param_4 == 0) {
-      FUN_104acb86(*param_1 + param_3,param_2,2);
+      usb_buf_write_be(*param_1 + param_3,param_2,2);
       uVar1 = 1;
     }
     else {
-      write_little_endian_bytes(*param_1 + param_3,param_2,2);
+      usb_buf_write_le(*param_1 + param_3,param_2,2);
       uVar1 = 1;
     }
   }

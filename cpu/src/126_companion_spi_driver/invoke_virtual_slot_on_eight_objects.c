@@ -25,7 +25,7 @@ void invoke_virtual_slot_on_eight_objects(void)
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   piVar1 = (int *)initialize_singleton_object_10444fc4();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
-  piVar1 = (int *)get_or_init_singleton_104ace60();
+  piVar1 = (int *)usb_hdc_subsystem_get_instance();
   (((vtbl_entry*)(*piVar1))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[5].adj);
   return;
 }
