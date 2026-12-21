@@ -3481,11 +3481,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0828_delete
+	.DATA.L	_ext_irq_pin_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1043d5f2
+	.DATA.L	_ext_irq_pin_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043d5f6
+	.DATA.L	_ext_irq_pin_driver_start
 	.SECTION	VT_105a08e0, CONST, LOCATE=0x105a08e0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

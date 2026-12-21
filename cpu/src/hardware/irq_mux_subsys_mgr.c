@@ -7,6 +7,7 @@
 #include "multi_timer_irq_mux.h"
 #include "service_registry.h"
 #include "reload_timer_irq_mux.h"
+#include "ext_irq_pin_driver.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -52,7 +53,7 @@ IrqMuxSubsysMgr *irq_mux_subsys_mgr_get_instance(void)
  * @end */
 uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
 {
-    uint32_t cfg[8];
+    ExtIrqPinConfig cfg;
     void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     IrqMuxDriverBase *mux;
@@ -61,18 +62,18 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
 
     rtos_mutex_create_auto((RtosMutex *)(void *)&self->lock_a, 1, 0x1f);
     rtos_mutex_create_auto((RtosMutex *)(void *)&self->lock_b, 1, 0x1f);
-    initialize_eight_word_struct(cfg);
+    ext_irq_pin_config_new(&cfg);
 
     for (i = 0U; i < 8U; i++) {
-        cfg[0] = service_registry_lookup(registry, 0x47U + i);
-        cfg[1] = 0x42U;
-        cfg[2] = 0x41U;
-        cfg[3] = 0x40U;
-        cfg[4] = i;
-        cfg[5] = i;
-        cfg[6] = i;
-        cfg[7] = (uint32_t)(uintptr_t)&self->lock_a;
-        drv = (ServiceBase *)(void *)cls_105a0828_new((cls_105a0828 *)0, cfg);
+        cfg.pin = (GpioPinDriver *)(void *)(uintptr_t)service_registry_lookup(registry, 0x47U + i);
+        cfg.elvr_reg = (volatile uint16_t *)(uintptr_t)0x42U;
+        cfg.enir_reg = (volatile uint8_t *)(uintptr_t)0x41U;
+        cfg.eirr_reg = (volatile uint8_t *)(uintptr_t)0x40U;
+        cfg.bit_index = i;
+        cfg.service_id = i;
+        cfg.irq_num = i;
+        cfg.lock = (RtosMutex *)(void *)&self->lock_a;
+        drv = &ext_irq_pin_driver_new((ExtIrqPinDriver *)0, &cfg)->base.base;
         self->ext_irq_drivers[i] = drv;
         if (drv != (ServiceBase *)0) {
             drv_vcall_init(drv);
@@ -80,15 +81,15 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
     }
 
     for (i = 0U; i < 4U; i++) {
-        cfg[0] = (i < 2U) ? service_registry_lookup(registry, 0x3fU + i) : 0U;
-        cfg[1] = 0x3aU;
-        cfg[2] = 0x39U;
-        cfg[3] = 0x38U;
-        cfg[4] = i;
-        cfg[5] = 8U + i;
-        cfg[6] = 0x0eU + i;
-        cfg[7] = (uint32_t)(uintptr_t)&self->lock_b;
-        drv = (ServiceBase *)(void *)cls_105a0828_new((cls_105a0828 *)0, cfg);
+        cfg.pin = (i < 2U) ? (GpioPinDriver *)(void *)(uintptr_t)service_registry_lookup(registry, 0x3fU + i) : (GpioPinDriver *)0;
+        cfg.elvr_reg = (volatile uint16_t *)(uintptr_t)0x3aU;
+        cfg.enir_reg = (volatile uint8_t *)(uintptr_t)0x39U;
+        cfg.eirr_reg = (volatile uint8_t *)(uintptr_t)0x38U;
+        cfg.bit_index = i;
+        cfg.service_id = 8U + i;
+        cfg.irq_num = 0x0eU + i;
+        cfg.lock = (RtosMutex *)(void *)&self->lock_b;
+        drv = &ext_irq_pin_driver_new((ExtIrqPinDriver *)0, &cfg)->base.base;
         self->ext_irq_drivers[8U + i] = drv;
         if (drv != (ServiceBase *)0) {
             drv_vcall_init(drv);
@@ -151,7 +152,7 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
         ret = drv_vcall_init(&self->mux_dispatchers[4]->base);
     }
 
-    free_heap_block_if_flagged_1043d8ee(cfg, 2U);
+    ext_irq_pin_config_delete(&cfg, 2U);
     return ret;
 }
 

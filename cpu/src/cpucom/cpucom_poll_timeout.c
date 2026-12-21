@@ -9,6 +9,7 @@
 #include "object_base.h"
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
+#include "ext_irq_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "rtos_alarm.h"
 #include "cpucom_spi_driver.h"
@@ -210,7 +211,7 @@ uint32_t cpucom_poll_timeout_reset_hw(CpucomPollTimeout *self)
   vtbl = *(int **)((char *)rdy + 4);
   ((vtbl_entry *)vtbl)[12].fn((void *)((char *)rdy + (int)((vtbl_entry *)vtbl)[12].adj));
 
-  clear_flag_if_active(self->gpio_rdy);
+  ext_irq_pin_driver_pin_set_input(self->gpio_rdy);
 
   rdy = self->gpio_rdy;
   vtbl = *(int **)((char *)rdy + 4);
@@ -399,7 +400,7 @@ void cpucom_poll_timeout_req_test_high(CpucomPollTimeout *self)
  * @end */
 uint cpucom_poll_timeout_rdy_is_low(CpucomPollTimeout *self)
 {
-  return (uint)test_flag_clear_if_active(self->gpio_rdy);
+  return (uint)ext_irq_pin_driver_pin_is_low(self->gpio_rdy);
 }
 
 /* @k10d cpucom_poll_timeout_rdy_is_high @ 0x10466df0
@@ -417,7 +418,7 @@ uint cpucom_poll_timeout_rdy_is_low(CpucomPollTimeout *self)
  * @end */
 uint cpucom_poll_timeout_rdy_is_high(CpucomPollTimeout *self)
 {
-  return (uint)test_flag_set_if_active(self->gpio_rdy);
+  return (uint)ext_irq_pin_driver_pin_is_high(self->gpio_rdy);
 }
 
 /* @k10d cpucom_poll_timeout_rdy_disable_irq @ 0x10466e02
@@ -495,7 +496,7 @@ uint32_t cpucom_wait_line_set(CpucomPollTimeout *self, int timeout_ms)
   uint32_t status = 0;
 
   cpucom_timeout_start(self, timeout_ms);
-  waiting = test_flag_clear_if_active(self->gpio_rdy);
+  waiting = ext_irq_pin_driver_pin_is_low(self->gpio_rdy);
   if (waiting) {
     do {
       check_kernel_call_success_10459fea(1);  /* B-3d: original sets r4=1 (1-tick yield) */
@@ -504,7 +505,7 @@ uint32_t cpucom_wait_line_set(CpucomPollTimeout *self, int timeout_ms)
         status = 1;
         break;
       }
-      waiting = test_flag_clear_if_active(self->gpio_rdy);
+      waiting = ext_irq_pin_driver_pin_is_low(self->gpio_rdy);
     } while (waiting);
   }
   cpucom_timeout_stop(self);
@@ -528,7 +529,7 @@ uint32_t cpucom_wait_line_clear(CpucomPollTimeout *self, int timeout_ms)
   uint32_t status = 0;
 
   cpucom_timeout_start(self, timeout_ms);
-  waiting = test_flag_set_if_active(self->gpio_rdy);
+  waiting = ext_irq_pin_driver_pin_is_high(self->gpio_rdy);
   if (waiting) {
     do {
       check_kernel_call_success_10459fea(0x1);
@@ -537,7 +538,7 @@ uint32_t cpucom_wait_line_clear(CpucomPollTimeout *self, int timeout_ms)
         status = 2;
         break;
       }
-      waiting = test_flag_set_if_active(self->gpio_rdy);
+      waiting = ext_irq_pin_driver_pin_is_high(self->gpio_rdy);
     } while (waiting);
   }
   cpucom_timeout_stop(self);

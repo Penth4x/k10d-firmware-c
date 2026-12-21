@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ext_irq_pin_driver.h"
 
 uint32_t deactivate_dual_object_pair(cls_105d4190 *param_1)
 
@@ -28,12 +29,12 @@ uint32_t deactivate_dual_object_pair(cls_105d4190 *param_1)
   (((vtbl_entry*)(iVar1))[12].fn)(param_1->field_0x110 + (int)((vtbl_entry*)(iVar1))[12].adj);
   iVar1 = *(int *)(param_1->field_0x110 + 4);
   (((vtbl_entry*)(iVar1))[16].fn)(param_1->field_0x110 + (int)((vtbl_entry*)(iVar1))[16].adj);
-  clear_flag_if_active((char*)(param_1) ->field_0x110);
+  ext_irq_pin_driver_pin_set_input((ExtIrqPinDriver *)(void *)(uintptr_t)(param_1->field_0x110));
   iVar1 = *(int *)(param_1->field_0x114 + 4);
   (((vtbl_entry*)(iVar1))[12].fn)(param_1->field_0x114 + (int)((vtbl_entry*)(iVar1))[12].adj);
   iVar1 = *(int *)(param_1->field_0x114 + 4);
   (((vtbl_entry*)(iVar1))[16].fn)(param_1->field_0x114 + (int)((vtbl_entry*)(iVar1))[16].adj);
-  clear_flag_if_active((char*)(param_1) ->field_0x114);
+  ext_irq_pin_driver_pin_set_input((ExtIrqPinDriver *)(void *)(uintptr_t)(param_1->field_0x114));
   iVar1 = *(int *)(param_1->field_0x110 + 8);
   (((vtbl_entry*)(iVar1))[3].fn)
             (param_1->field_0x110 + 8 + (int)((vtbl_entry*)(iVar1))[3].adj,&param_1->field_0x4,0x10);

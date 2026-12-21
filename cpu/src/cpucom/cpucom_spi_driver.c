@@ -8,6 +8,7 @@
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "spi_port_driver.h"
+#include "ext_irq_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "cpucom_msg.h"
 #include "cpucom_spi_driver.h"
@@ -184,7 +185,7 @@ void cpucom_spi_driver_reset_hw(CpucomSpiDriver *self)
   vtbl_ptr = *(int *)((char *)self->gpio_req + 4);
   ((vtbl_entry *)vtbl_ptr)[12].fn((char *)self->gpio_req + (int)((vtbl_entry *)vtbl_ptr)[12].adj);
 
-  clear_flag_if_active(self->gpio_req);
+  ext_irq_pin_driver_pin_set_input(self->gpio_req);
 
   /* Virtual call: vtable entry [9] on gpio_req */
   vtbl_ptr = *(int *)((char *)self->gpio_req + 4);
@@ -606,7 +607,7 @@ void cpucom_spi_wait_req_low(CpucomSpiDriver *self)
   bool waiting;
   int expired;
 
-  waiting = test_flag_clear_if_active(self->gpio_req);
+  waiting = ext_irq_pin_driver_pin_is_low(self->gpio_req);
   if (waiting) {
     do {
       expired = cpucom_spi_timer_expired(self);
@@ -617,7 +618,7 @@ void cpucom_spi_wait_req_low(CpucomSpiDriver *self)
         cpucom_spi_set_error(self, 1);
         return;
       }
-      waiting = test_flag_clear_if_active(self->gpio_req);
+      waiting = ext_irq_pin_driver_pin_is_low(self->gpio_req);
     } while (waiting);
   }
 }
@@ -638,7 +639,7 @@ void cpucom_spi_wait_req_high(CpucomSpiDriver *self)
   bool waiting;
   int expired;
 
-  waiting = test_flag_set_if_active(self->gpio_req);
+  waiting = ext_irq_pin_driver_pin_is_high(self->gpio_req);
   if (waiting) {
     do {
       expired = cpucom_spi_timer_expired(self);
@@ -649,7 +650,7 @@ void cpucom_spi_wait_req_high(CpucomSpiDriver *self)
         cpucom_spi_set_error(self, 2);
         return;
       }
-      waiting = test_flag_set_if_active(self->gpio_req);
+      waiting = ext_irq_pin_driver_pin_is_high(self->gpio_req);
     } while (waiting);
   }
 }
@@ -938,7 +939,7 @@ void cpucom_spi_cs_set_mode(CpucomSpiDriver *self)
  * @end */
 uint cpucom_spi_req_is_low(CpucomSpiDriver *self)
 {
-  return (uint)test_flag_clear_if_active(self->gpio_req);
+  return (uint)ext_irq_pin_driver_pin_is_low(self->gpio_req);
 }
 
 /* @k10d cpucom_request_line_asserted @ 0x1046614c
@@ -952,7 +953,7 @@ uint cpucom_spi_req_is_low(CpucomSpiDriver *self)
  * @end */
 uint cpucom_request_line_asserted(CpucomSpiDriver *self)
 {
-  return (uint)test_flag_set_if_active(self->gpio_req);
+  return (uint)ext_irq_pin_driver_pin_is_high(self->gpio_req);
 }
 
 /* @k10d cpucom_spi_req_clear @ 0x1046615e
@@ -969,7 +970,7 @@ uint cpucom_request_line_asserted(CpucomSpiDriver *self)
  * @end */
 void cpucom_spi_req_clear(CpucomSpiDriver *self)
 {
-  clear_flag_if_active(self->gpio_req);
+  ext_irq_pin_driver_pin_set_input(self->gpio_req);
 }
 
 /* @k10d cpucom_spi_req_disable_irq @ 0x10466170

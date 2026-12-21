@@ -7958,37 +7958,37 @@
 	.SECTION	FP_105a0820, CONST, LOCATE=0x105a0820
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a084c, CONST, LOCATE=0x105a084c
-	.DATA.L	_empty_stub_1043d5fa
+	.DATA.L	_ext_irq_pin_driver_stop_noop
 	.SECTION	FP_105a0854, CONST, LOCATE=0x105a0854
-	.DATA.L	_invoke_virtual_slot_then_helper
+	.DATA.L	_ext_irq_pin_driver_on_irq
 	.SECTION	FP_105a085c, CONST, LOCATE=0x105a085c
-	.DATA.L	_shift_and_call_helper
+	.DATA.L	_ext_irq_pin_driver_set_trigger
 	.SECTION	FP_105a0864, CONST, LOCATE=0x105a0864
-	.DATA.L	_call_helper_with_shifted_byte_1043d646
+	.DATA.L	_ext_irq_pin_driver_set_trigger_low
 	.SECTION	FP_105a086c, CONST, LOCATE=0x105a086c
-	.DATA.L	_call_helper_with_shifted_byte_1043d65e
+	.DATA.L	_ext_irq_pin_driver_set_trigger_high
 	.SECTION	FP_105a0874, CONST, LOCATE=0x105a0874
-	.DATA.L	_call_helper_with_shifted_byte_1043d676
+	.DATA.L	_ext_irq_pin_driver_set_trigger_rising
 	.SECTION	FP_105a087c, CONST, LOCATE=0x105a087c
-	.DATA.L	_call_helper_with_shifted_byte_1043d68e
+	.DATA.L	_ext_irq_pin_driver_set_trigger_falling
 	.SECTION	FP_105a0884, CONST, LOCATE=0x105a0884
-	.DATA.L	_extract_field_from_status_word
+	.DATA.L	_ext_irq_pin_driver_get_trigger
 	.SECTION	FP_105a088c, CONST, LOCATE=0x105a088c
-	.DATA.L	_call_helper_with_byte_at_offset_0x126
+	.DATA.L	_ext_irq_pin_driver_disable_irq
 	.SECTION	FP_105a0894, CONST, LOCATE=0x105a0894
-	.DATA.L	_toggle_byte_and_call_helper
+	.DATA.L	_ext_irq_pin_driver_enable_irq
 	.SECTION	FP_105a089c, CONST, LOCATE=0x105a089c
-	.DATA.L	_invoke_virtual_slot_and_toggle_byte
+	.DATA.L	_ext_irq_pin_driver_set_trigger_and_enable
 	.SECTION	FP_105a08a4, CONST, LOCATE=0x105a08a4
-	.DATA.L	_test_flag_against_byte_mask
+	.DATA.L	_ext_irq_pin_driver_is_irq_enabled
 	.SECTION	FP_105a08ac, CONST, LOCATE=0x105a08ac
-	.DATA.L	_invert_byte_at_offset_0x127
+	.DATA.L	_ext_irq_pin_driver_clear_pending
 	.SECTION	FP_105a08b4, CONST, LOCATE=0x105a08b4
-	.DATA.L	_FUN_1043d76c
+	.DATA.L	_ext_irq_pin_driver_is_pending
 	.SECTION	FP_105a08c4, CONST, LOCATE=0x105a08c4
-	.DATA.L	_cls_105a0828_delete
+	.DATA.L	_ext_irq_pin_driver_delete
 	.SECTION	FP_105a08cc, CONST, LOCATE=0x105a08cc
-	.DATA.L	_invoke_virtual_slot_then_helper
+	.DATA.L	_ext_irq_pin_driver_on_irq
 	.SECTION	FP_105a08d4, CONST, LOCATE=0x105a08d4
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a08dc, CONST, LOCATE=0x105a08dc
