@@ -35,7 +35,7 @@ ScriptRunnerTask *script_runner_task_new(ScriptRunnerTask *self)
     self->msg_box.field_0x8 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
     self->pending_mode = 0;
     self->engine = (ScriptKeyMonitor *)0x0;
-    self->parser = (void *)0x0;
+    self->parser = (ScriptParser *)0x0;
     self->loader = (ScriptFileLoader *)0x0;
     cls_105a2af8_new(&self->evt_flag);
     self->script_buf = (void *)0x0;
@@ -97,17 +97,15 @@ void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
 
 uint32_t script_runner_task_init(ScriptRunnerTask *self)
 {
-  uint32_t uVar1;
   int iVar2;
 
   alloc_pool_and_init_task(&self->task, 0xf, 0x1000, 4);
   wait_flg_obj((uint32_t *)&self->evt_flag, 0);
   self->engine = script_key_monitor_get_instance();
-  uVar1 = script_parser_get_instance();
-  self->parser = (void *)(uintptr_t)uVar1;
+  self->parser = script_parser_get_instance();
   self->loader = script_file_loader_get_instance();
   create_kernel_object((uint32_t *)&self->timer_obj);
-  iVar2 = script_parser_get_tick_ms((int)(uintptr_t)self->parser);
+  iVar2 = script_parser_get_tick_ms(self->parser);
   create_message_box_104594ea((uint32_t *)&self->msg_box, iVar2);
   return 1;
 }
@@ -146,7 +144,7 @@ ScriptRunnerTask *script_runner_task_noop_a(ScriptRunnerTask *self)
 
 void script_runner_task_reset_parser(ScriptRunnerTask *self)
 {
-  script_parser_set_timer_flag((int)(uintptr_t)self->parser);
+  script_parser_set_timer_flag(self->parser);
   return;
 }
 
@@ -377,7 +375,7 @@ ScriptRunnerTask *script_runner_task_noop_d(ScriptRunnerTask *self)
  * @end */
 void script_runner_task_start_timer(ScriptRunnerTask *self, int param_2)
 {
-  script_parser_clear_timer_flag((uint32_t)(uintptr_t)self->parser);
+  script_parser_clear_timer_flag(self->parser);
   check_heap_alloc_success((int *)&self->timer_obj, param_2);
   return;
 }
@@ -438,7 +436,7 @@ void script_runner_task_prepare(ScriptRunnerTask *self, uint32_t param_x1)
 
   script_key_monitor_disarm(self->engine);
   script_runner_task_load_script(self);
-  uVar1 = script_parser_get_tick_ms((int)(uintptr_t)self->parser);
+  uVar1 = script_parser_get_tick_ms(self->parser);
   script_runner_task_start_msg_box(self, uVar1);
   pvVar2 = (void *)get_system_heap();
   uVar1 = mempool_get_block(pvVar2, (void *)0x96000, 0);
@@ -452,7 +450,7 @@ void script_runner_task_prepare(ScriptRunnerTask *self, uint32_t param_x1)
   else {
     call_two_helpers_on_field_104b59c8((uint32_t)(uintptr_t)self->parser, (uint32_t)(uintptr_t)self->work_buf_a, (uint32_t)iVar3);
   }
-  script_parser_init_shutter((uint32_t *)self->parser);
+  script_parser_init_shutter(self->parser);
   return;
 }
 
@@ -464,10 +462,10 @@ void script_runner_task_cleanup(ScriptRunnerTask *self, uint32_t param_x1)
 {
   void *pvVar1;
 
-  script_parser_teardown_shutter((uint32_t *)self->parser);
+  script_parser_teardown_shutter(self->parser);
   script_runner_task_stop_msg_box(self);
   script_key_monitor_disarm(self->engine);
-  script_parser_disable_display((uint32_t)(uintptr_t)self->parser);
+  script_parser_disable_display(self->parser);
   pvVar1 = (void *)get_system_heap();
   mempool_release_block(pvVar1, self->work_buf_a);
   pvVar1 = (void *)get_system_heap();
@@ -493,22 +491,22 @@ uint32_t script_runner_task_load_script(ScriptRunnerTask *self)
   uint uStack_c;
 
   uStack_c = 0;
-  script_parser_reset((int)(uintptr_t)self->parser);
+  script_parser_reset(self->parser);
   iVar1 = script_file_loader_get_script_size(self->loader, (uint32_t *)(&uStack_c));
   if (uStack_c < 0x4e21) {
     if (iVar1 != 0) {
       uVar2 = heap_alloc_2(uStack_c + 1);
       self->script_buf = (void *)(uintptr_t)uVar2;
       uVar2 = script_file_loader_read_script(self->loader, (int)(uVar2), (int)(uStack_c));
-      script_parser_set_buffer((uint32_t)(uintptr_t)self->parser, (uint32_t)(uintptr_t)self->script_buf, uStack_c);
-      script_parser_scan_labels((uint32_t)(uintptr_t)self->parser);
-      script_parser_seek_start((int)(uintptr_t)self->parser);
-      script_parser_set_key_wait((int)(uintptr_t)self->parser, (uint32_t)(0));
+      script_parser_set_buffer(self->parser, (uint32_t)(uintptr_t)self->script_buf, uStack_c);
+      script_parser_scan_labels(self->parser);
+      script_parser_seek_start(self->parser);
+      script_parser_set_key_wait(self->parser, (uint32_t)(0));
       return uVar2;
     }
   }
   else {
-    script_parser_report_too_large((uint32_t)(uintptr_t)self->parser);
+    script_parser_report_too_large(self->parser);
   }
   call_helper_with_0x50000((uint32_t)(uintptr_t)self, 0);
   return 0;
@@ -541,7 +539,7 @@ uint script_runner_task_dispatch_opcode(ScriptRunnerTask *self, uint32_t param_2
   } frame_;
   frame_.iStack_c = 0;
   piVar4 = &frame_.iStack_c;
-  iVar1 = script_parser_next_instruction((int)(uintptr_t)self->parser, frame_.auStack_5c, piVar4);
+  iVar1 = script_parser_next_instruction(self->parser, frame_.auStack_5c, piVar4);
   if (iVar1 == 0) {
     switch(frame_.iStack_c) {
     case 0:
@@ -679,14 +677,12 @@ uint32_t script_runner_task_op_status_sync(ScriptRunnerTask *self)
   uint32_t uVar1;
   uint32_t uVar2;
   int iVar3;
-  uint32_t uVar4;
 
-  uVar4 = (uint32_t)(uintptr_t)self->parser;
   uVar1 = script_key_monitor_is_matched(self->engine);
   uVar2 = script_key_monitor_get_key_code(self->engine);
-  script_parser_on_key_event(uVar4, uVar1, uVar2);
+  script_parser_on_key_event(self->parser, uVar1, uVar2);
   script_key_monitor_clear_match(self->engine);
-  iVar3 = script_parser_is_key_waiting((uint32_t)(uintptr_t)self->parser);
+  iVar3 = script_parser_is_key_waiting(self->parser);
   if (iVar3 == 0) {
     script_key_monitor_disarm(self->engine);
   }
@@ -709,7 +705,7 @@ uint32_t script_runner_task_op_status_sync(ScriptRunnerTask *self)
  * @end */
 uint32_t script_runner_task_op_counter(ScriptRunnerTask *self, void *param_2)
 {
-  script_parser_wait_ticks((int)(uintptr_t)self->parser, param_2);
+  script_parser_wait_ticks(self->parser, param_2);
   return 1;
 }
 
@@ -729,7 +725,7 @@ bool script_runner_task_op_match_verb(ScriptRunnerTask *self, void *param_2)
 {
   bool bVar1;
 
-  bVar1 = script_parser_goto_label((int)(uintptr_t)self->parser, (int)(uintptr_t)param_2);
+  bVar1 = script_parser_goto_label(self->parser, (int)(uintptr_t)param_2);
   return bVar1;
 }
 
@@ -747,7 +743,7 @@ bool script_runner_task_op_match_verb(ScriptRunnerTask *self, void *param_2)
  * @end */
 uint script_runner_task_op_cond_call(ScriptRunnerTask *self, void *param_2)
 {
-  return script_parser_goto_if_true((int)(uintptr_t)self->parser, (int)(uintptr_t)param_2);
+  return script_parser_goto_if_true(self->parser, (int)(uintptr_t)param_2);
 }
 
 /* @k10d call_subroutine_on_offset_0x5c @ 0x104b4ed0
@@ -763,7 +759,7 @@ uint script_runner_task_op_cond_call(ScriptRunnerTask *self, void *param_2)
  * @end */
 uint32_t script_runner_task_op_clear_state(ScriptRunnerTask *self)
 {
-  script_parser_clear_screen((uint32_t)(uintptr_t)self->parser);
+  script_parser_clear_screen(self->parser);
   return 1;
 }
 
@@ -773,7 +769,7 @@ uint32_t script_runner_task_op_clear_state(ScriptRunnerTask *self)
  * @end */
 uint32_t script_runner_task_op_step_range(ScriptRunnerTask *self, void *param_2)
 {
-  script_parser_draw_lines((int)(uintptr_t)self->parser, param_2, (void *)__frv_reg_unset(6), (void *)__frv_reg_unset(7));
+  script_parser_draw_lines(self->parser, param_2, (void *)__frv_reg_unset(6), (void *)__frv_reg_unset(7));
   return 1;
 }
 
@@ -795,7 +791,7 @@ uint32_t script_runner_task_op_parse_path(ScriptRunnerTask *self, void *param_2,
   uint8_t auStack_58[80];
 
   script_parser_parse_quoted_str(self->parser, (int)(uintptr_t)param_2, auStack_58, param_4);
-  script_parser_print_line((int)(uintptr_t)self->parser, auStack_58);
+  script_parser_print_line(self->parser, auStack_58);
   return 1;
 }
 
@@ -811,7 +807,7 @@ uint32_t script_runner_task_op_parse_path(ScriptRunnerTask *self, void *param_2,
  * @end */
 uint32_t script_runner_task_op_set_byte_20(ScriptRunnerTask *self, void *param_2)
 {
-  script_parser_set_text_mode((int)(uintptr_t)self->parser, param_2, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  script_parser_set_text_mode(self->parser, param_2, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -828,7 +824,7 @@ uint32_t script_runner_task_op_set_byte_20(ScriptRunnerTask *self, void *param_2
  * @end */
 uint32_t script_runner_task_op_set_field_24(ScriptRunnerTask *self, uint32_t r5_in)
 {
-  script_parser_set_fg_color((int)(uintptr_t)self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  script_parser_set_fg_color(self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -847,7 +843,7 @@ uint32_t script_runner_task_op_set_field_24(ScriptRunnerTask *self, uint32_t r5_
  * @end */
 uint script_runner_task_op_repeat_shutter(ScriptRunnerTask *self, char *r5_in)
 {
-  return (uint)script_parser_exec_cmd((uint32_t *)self->parser, r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  return (uint)script_parser_exec_cmd(self->parser, r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
 }
 
 /* @k10d call_subroutine_with_offset_5c_104b4f66 @ 0x104b4f66
@@ -863,7 +859,7 @@ uint script_runner_task_op_repeat_shutter(ScriptRunnerTask *self, char *r5_in)
  * @end */
 uint32_t script_runner_task_op_compound_assign(ScriptRunnerTask *self, char *r5_in)
 {
-  script_parser_exec_assign((uint32_t *)self->parser, r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  script_parser_exec_assign(self->parser, r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -886,12 +882,12 @@ uint script_runner_task_op_push_and_match(ScriptRunnerTask *self, void *param_2)
   bool bVar3;
   uint uVar2;
 
-  iVar1 = script_parser_push_call_stack((uint32_t)(uintptr_t)self->parser);
+  iVar1 = script_parser_push_call_stack(self->parser);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    bVar3 = script_parser_goto_label((int)(uintptr_t)self->parser, (int)(uintptr_t)param_2);
+    bVar3 = script_parser_goto_label(self->parser, (int)(uintptr_t)param_2);
     uVar2 = (uint)bVar3;
   }
   return uVar2;
@@ -912,7 +908,7 @@ uint script_runner_task_op_push_and_match(ScriptRunnerTask *self, void *param_2)
  * @end */
 uint script_runner_task_op_cond_eval(ScriptRunnerTask *self, uint32_t r5_in)
 {
-  return script_parser_gosub_if_true((uint32_t)(uintptr_t)self->parser, r5_in);
+  return script_parser_gosub_if_true(self->parser, r5_in);
 }
 
 /* @k10d call_subroutine_on_field_5c @ 0x104b4fbc
@@ -929,7 +925,7 @@ uint script_runner_task_op_cond_eval(ScriptRunnerTask *self, uint32_t r5_in)
  * @end */
 uint script_runner_task_op_pop_line(ScriptRunnerTask *self)
 {
-  return (uint)script_parser_pop_call_stack((uint32_t)(uintptr_t)self->parser);
+  return (uint)script_parser_pop_call_stack(self->parser);
 }
 
 /* @k10d call_subroutine_with_offset_5c_104b4fce @ 0x104b4fce
@@ -945,7 +941,7 @@ uint script_runner_task_op_pop_line(ScriptRunnerTask *self)
  * @end */
 uint script_runner_task_op_check_store(ScriptRunnerTask *self, byte *r5_in)
 {
-  return script_parser_exec_while((uint32_t *)self->parser, r5_in);
+  return script_parser_exec_while(self->parser, r5_in);
 }
 
 /* @k10d call_helper_with_struct_field_104b4fe0 @ 0x104b4fe0
@@ -961,7 +957,7 @@ uint script_runner_task_op_check_store(ScriptRunnerTask *self, byte *r5_in)
  * @end */
 uint script_runner_task_op_if_cmd(ScriptRunnerTask *self, char *r5_in)
 {
-  return script_parser_exec_if((uint32_t *)self->parser, r5_in);
+  return script_parser_exec_if(self->parser, r5_in);
 }
 
 /* @k10d call_helper_with_offset_5c_104b4ff2 @ 0x104b4ff2
@@ -977,7 +973,7 @@ uint script_runner_task_op_if_cmd(ScriptRunnerTask *self, char *r5_in)
  * @end */
 uint script_runner_task_op_two_stage(ScriptRunnerTask *self, byte *r5_in)
 {
-  return script_parser_exec_else((uint32_t *)self->parser, r5_in);
+  return script_parser_exec_else(self->parser, r5_in);
 }
 
 /* @k10d call_subroutine_with_offset_5c_104b5004 @ 0x104b5004
@@ -993,7 +989,7 @@ uint script_runner_task_op_two_stage(ScriptRunnerTask *self, byte *r5_in)
  * @end */
 uint32_t script_runner_task_op_clamp_50(ScriptRunnerTask *self, uint32_t r5_in)
 {
-  script_parser_set_delay_ms((int)(uintptr_t)self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  script_parser_set_delay_ms(self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -1014,7 +1010,7 @@ uint32_t script_runner_task_op_clamp_5000(ScriptRunnerTask *self, uint32_t r5_in
 {
   uint32_t uVar1;
 
-  uVar1 = script_parser_set_tick_ms((int)(uintptr_t)self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  uVar1 = script_parser_set_tick_ms(self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   script_runner_task_start_msg_box(self, uVar1);
   return 1;
 }
@@ -1036,7 +1032,7 @@ uint32_t script_runner_task_op_open_autorun(ScriptRunnerTask *self, void *param_
 {
   char acStack_58[80];
 
-  script_parser_parse_quoted_str((uint32_t *)self->parser, (int)(uintptr_t)param_2, acStack_58, (void *)(uintptr_t)r7_in);
+  script_parser_parse_quoted_str(self->parser, (int)(uintptr_t)param_2, acStack_58, (void *)(uintptr_t)r7_in);
   copy_string_to_buffer(acStack_58, &DAT_105b8514/*ROM*/);
   script_file_loader_append_log(self->loader, acStack_58);
   return 1;
@@ -1059,7 +1055,7 @@ uint32_t script_runner_task_op_query_trigger(ScriptRunnerTask *self, void *r5_in
   bool bVar1;
 
   bVar1 = script_file_loader_file_exists(self->loader, r5_in);
-  script_parser_set_status_reg((uint32_t *)self->parser, bVar1);
+  script_parser_set_status_reg(self->parser, bVar1);
   return 1;
 }
 
@@ -1080,7 +1076,7 @@ uint32_t script_runner_task_op_wait_timer(ScriptRunnerTask *self, void *param_2,
 {
   uint uVar1;
 
-  uVar1 = script_parser_eval_expr((uint32_t *)self->parser, 0, param_2, r7_in);
+  uVar1 = script_parser_eval_expr(self->parser, 0, param_2, r7_in);
   script_runner_task_start_timer(self, uVar1);
   return 1;
 }

@@ -16,15 +16,14 @@
  *   prepend_to_singly_linked_list with 0x80010750. Always returns 0x80049354. The callees
  *   are unnamed, so the specific subsystem role is not determinable.
  * @end */
-uint32_t script_parser_get_instance(void)
-
+ScriptParser *script_parser_get_instance(void)
 {
   if (iRam80049570 == 0) {
     iRam80049570 = 1;
-    script_parser_new((void*)0x80049354/*SDRAM*/);
-    prepend_to_singly_linked_list((void*)0x80010750/*SDRAM*/);
+    script_parser_new((ScriptParser *)0x80049354/*SDRAM*/);
+    prepend_to_singly_linked_list((void *)0x80010750/*SDRAM*/);
   }
-  return 0x80049354/*SDRAM*/;
+  return (ScriptParser *)0x80049354/*SDRAM*/;
 }
 
 /* @k10d FUN_104b5942 @ 0x104b5942
@@ -33,47 +32,41 @@ uint32_t script_parser_get_instance(void)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
- * @end */
-void script_parser_reset(int param_1)
-
+ * @end */void script_parser_reset(ScriptParser *self)
 {
   int iVar1;
   int iVar2;
-  int iVar3;
-  
-  *(uint8_t *)(param_1 + 0x214) = 0;
-  *(uint8_t *)(param_1 + 0x215) = 0;
-  *(uint8_t *)(param_1 + 0x18) = 0;
-  *(uint8_t *)(param_1 + 0x1e4) = 0;
-  *(uint32_t *)(param_1 + 0x28) = 0;
-  *(uint32_t *)(param_1 + 0x1c) = 0;
-  *(uint32_t *)(param_1 + 0x1e0) = 0;
-  *(uint32_t *)(param_1 + 0x1e8) = 0;
-  *(uint32_t *)(param_1 + 0x1ec) = 0;
-  *(uint32_t *)(param_1 + 0x1f0) = 0;
-  *(uint16_t *)(param_1 + 0x24) = 7;
-  *(uint16_t *)(param_1 + 0x22) = 0xff;
-  *(uint8_t *)(param_1 + 0x20) = 0;
-  *(uint32_t *)(param_1 + 0x2c) = 0x32;
-  *(uint32_t *)(param_1 + 0x30) = 0x32;
-  *(uint32_t *)(param_1 + 0x14) = 0;
-  *(uint32_t *)(param_1 + 0x10) = 0;
+
+  self->cond_result = 0;
+  self->else_flag = 0;
+  self->wait_active = 0;
+  self->if_skip_flag = 0;
+  self->row_cursor = 0;
+  self->wait_state = 0;
+  self->pc = 0;
+  self->saved_pc = 0;
+  self->next_pc = 0;
+  self->call_sp = 0;
+  self->fg_color = 7;
+  self->bg_color = 0xff;
+  self->text_mode = 0;
+  self->delay_ms = 0x32;
+  self->tick_ms = 0x32;
+  self->cur_line_end_pc = 0;
+  self->line_start_pc = 0;
   iVar2 = 0xf;
   iVar1 = 0;
   do {
-    iVar3 = param_1 + 0xa0;
-    *(uint32_t *)(iVar1 + iVar3) = 0xffffffff;
-    *(uint32_t *)(iVar1 + 4 + iVar3) = 0xffffffff;
-    *(uint32_t *)(iVar1 + 8 + iVar3) = 0xffffffff;
-    *(uint32_t *)(iVar1 + 0xc + iVar3) = 0xffffffff;
-    *(uint32_t *)(iVar3 + iVar1 + 0x10) = 0xffffffff;
+    self->label_offsets[iVar1] = -1;
+    self->label_offsets[iVar1 + 1] = -1;
+    self->label_offsets[iVar1 + 2] = -1;
+    self->label_offsets[iVar1 + 3] = -1;
+    self->label_offsets[iVar1 + 4] = -1;
     iVar2 = iVar2 + -1;
-    iVar1 = iVar1 + 0x14;
+    iVar1 = iVar1 + 5;
   } while (-1 < iVar2);
   return;
-}
-
-/* @k10d call_helper_with_second_field_104b59ec @ 0x104b59ec
+}/* @k10d call_helper_with_second_field_104b59ec @ 0x104b59ec
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 217_error_display_handler (unit names are model-proposed)
  * purpose:
@@ -84,10 +77,10 @@ void script_parser_reset(int param_1)
  *   forwards it as the sole argument to call_single_helper_with_arg. No other state is
  *   touched and no return value is used. The caller is release_object_resources_104b4bdc.
  * @end */
-void script_parser_disable_display(int param_1)
+void script_parser_disable_display(ScriptParser *self)
 
 {
-  script_display_helper_disable((ScriptDisplayHelper *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 4))));
+  script_display_helper_disable(self->display);
   return;
 }
 
@@ -95,11 +88,11 @@ void script_parser_disable_display(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_parser_clear_screen(int param_1)
+void script_parser_clear_screen(ScriptParser *self)
 
 {
-  script_display_helper_clear_fb((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))));
-  *(uint32_t *)(param_1 + 0x28) = 0;
+  script_display_helper_clear_fb(self->display);
+  self->row_cursor = 0;
   return;
 }
 
@@ -118,7 +111,7 @@ void script_parser_clear_screen(int param_1)
  *   indices in groups of three, then handles the remainder one by one.
  *   format_string_to_buffer_10545140 is called at the start to initialize a local buffer.
  * @end */
-void script_parser_draw_lines(int param_1,char *param_2,void *r6_in,void *r7_in)
+void script_parser_draw_lines(ScriptParser *self,char *param_2,void *r6_in,void *r7_in)
 
 {
   uint uVar1;
@@ -138,27 +131,27 @@ void script_parser_draw_lines(int param_1,char *param_2,void *r6_in,void *r7_in)
   puVar5 = (uint8_t *)frame_.auStack_84;
   puVar5_h = (uint16_t *)frame_.auStack_84;
   format_string_to_buffer_10545140(frame_.auStack_58,&DAT_105b88f4/*ROM*/,r6_in,r7_in);
-  uVar1 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  uVar2 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  uVar3 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  *(uint *)(param_1 + 0x28) = uVar3;
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  uVar2 = script_parser_eval_expr(self,0,param_2,r7_in);
+  uVar3 = script_parser_eval_expr(self,0,param_2,r7_in);
+  self->row_cursor = uVar3;
   if (uVar1 < uVar2 + uVar1) {
     frame_.iStack_64 = ((uVar2 + uVar1) - uVar1) + -3;
     if (2 < frame_.iStack_64) {
       do {
-        puVar4 = *(uint32_t **)(param_1 + 4);
+        puVar4 = (uint32_t *)self->display;
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
         script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(puVar4),uVar1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
                      puVar5_h[3],puVar5[0xb]);
-        puVar4 = *(uint32_t **)(param_1 + 4);
+        puVar4 = (uint32_t *)self->display;
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
         script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(puVar4),uVar1 + 1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
                      puVar5_h[3],puVar5[0xb]);
-        puVar4 = *(uint32_t **)(param_1 + 4);
+        puVar4 = (uint32_t *)self->display;
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
@@ -171,7 +164,7 @@ void script_parser_draw_lines(int param_1,char *param_2,void *r6_in,void *r7_in)
     frame_.iStack_64 = frame_.iStack_64 + 2;
     if (-1 < frame_.iStack_64) {
       do {
-        puVar4 = *(uint32_t **)(param_1 + 4);
+        puVar4 = (uint32_t *)self->display;
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
@@ -189,16 +182,16 @@ void script_parser_draw_lines(int param_1,char *param_2,void *r6_in,void *r7_in)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_parser_print_line(int param_1,void *param_2)
+void script_parser_print_line(ScriptParser *self,void *param_2)
 
 {
-  if (9 < *(uint *)(param_1 + 0x28)) {
-    *(uint32_t *)(param_1 + 0x28) = 0;
+  if (9 < self->row_cursor) {
+    self->row_cursor = 0;
   }
-  script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(*(uint32_t **)(param_1 + 4)),*(uint *)(param_1 + 0x28) & 0xffff,0,param_2,
-               *(uint16_t *)(param_1 + 0x24),*(uint16_t *)(param_1 + 0x22),
-               *(char *)(param_1 + 0x20));
-  *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + 1;
+  script_display_helper_draw_text(self->display,self->row_cursor & 0xffff,0,param_2,
+               self->fg_color,self->bg_color,
+               self->text_mode);
+  self->row_cursor = self->row_cursor + 1;
   return;
 }
 
@@ -206,13 +199,13 @@ void script_parser_print_line(int param_1,void *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_parser_set_text_mode(int param_1,char *param_2,uint32_t param_3,void *r7_in)
+void script_parser_set_text_mode(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
   
-  uVar1 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  *(char *)(param_1 + 0x20) = (char)uVar1;
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  self->text_mode = (char)uVar1;
   return;
 }
 
@@ -220,13 +213,13 @@ void script_parser_set_text_mode(int param_1,char *param_2,uint32_t param_3,void
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_parser_set_fg_color(int param_1,char *param_2,uint32_t param_3,void *r7_in)
+void script_parser_set_fg_color(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
   
-  uVar1 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  *(short *)(param_1 + 0x24) = (short)uVar1;
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  self->fg_color = (short)uVar1;
   return;
 }
 
@@ -242,10 +235,10 @@ void script_parser_set_fg_color(int param_1,char *param_2,uint32_t param_3,void 
  *   role of cmd_error_report is unknown, so the camera subsystem context cannot be
  *   determined.
  * @end */
-void script_parser_report_too_large(int param_1)
+void script_parser_report_too_large(ScriptParser *self)
 
 {
-  script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(uint32_t)(*(uint32_t *)(param_1 + 4))),0x91);
+  script_display_helper_report_error(self->display,0x91);
   return;
 }
 
@@ -253,10 +246,10 @@ void script_parser_report_too_large(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_parser_clear_timer_flag(int param_1)
+void script_parser_clear_timer_flag(ScriptParser *self)
 
 {
-  *(uint32_t *)(param_1 + 0x6c) = 0;
+  self->regs[13] = 0;
   return;
 }
 
@@ -267,10 +260,10 @@ void script_parser_clear_timer_flag(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void script_parser_set_timer_flag(int param_1)
+void script_parser_set_timer_flag(ScriptParser *self)
 
 {
-  *(uint32_t *)(param_1 + 0x6c) = 1;
+  self->regs[13] = 1;
   return;
 }
 
@@ -287,18 +280,18 @@ void script_parser_set_timer_flag(int param_1)
  *   result of the parameter check, and 0. The specific subsystem is not identifiable from
  *   the code alone.
  * @end */
-void script_parser_set_status_reg(uint32_t *param_1,int param_2)
+void script_parser_set_status_reg(ScriptParser *self,int param_2)
 
 {
   if (param_2 == 0) {
-    param_1[0x1e] = 0;
-    param_1[0x20] = 0;
+    self->regs[16] = 0;
+    self->regs[18] = 0;
   }
   else {
-    param_1[0x1e] = 1;
-    param_1[0x20] = 1;
+    self->regs[16] = 1;
+    self->regs[18] = 1;
   }
-  camera_shutter_trigger(*param_1,param_2 != 0,0);
+  camera_shutter_trigger(((uint32_t)(uintptr_t)self->shutter_ctrl),param_2 != 0,0);
   return;
 }
 
@@ -309,11 +302,11 @@ void script_parser_set_status_reg(uint32_t *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void script_parser_set_buffer(int param_1,uint32_t param_2,uint32_t param_3)
+void script_parser_set_buffer(ScriptParser *self,uint32_t param_2,uint32_t param_3)
 
 {
-  *(uint32_t *)(param_1 + 8) = param_2;
-  *(uint32_t *)(param_1 + 0xc) = param_3;
+  self->script_buf = (char *)(uintptr_t)param_2;
+  self->script_len = param_3;
   return;
 }
 
@@ -321,7 +314,7 @@ void script_parser_set_buffer(int param_1,uint32_t param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_parser_scan_labels(int param_1)
+void script_parser_scan_labels(ScriptParser *self)
 
 {
   char cVar1;
@@ -338,7 +331,7 @@ void script_parser_scan_labels(int param_1)
   uVar10 = 0;
   uVar5 = 0;
   bVar8 = false;
-  if (*(int *)(param_1 + 0xc) != 0) {
+  if (self->script_len != 0) {
     iVar7 = -1;
     iVar2 = 1;
     iVar9 = 0;
@@ -346,34 +339,34 @@ void script_parser_scan_labels(int param_1)
     do {
       iVar4 = iVar3;
       if (bVar8) {
-        if ((*(char *)(*(int *)(param_1 + 8) + iVar7) == '\r') &&
-           (*(char *)(*(int *)(param_1 + 8) + uVar5) == '\n')) {
+        if ((*(char *)(self->script_buf + iVar7) == '\r') &&
+           (*(char *)(self->script_buf + uVar5) == '\n')) {
           bVar8 = false;
           iVar4 = iVar2;
         }
       }
       else {
-        iVar6 = *(int *)(param_1 + 8);
+        iVar6 = (int)(uintptr_t)self->script_buf;
         cVar1 = *(char *)(iVar6 + uVar5);
         if (((cVar1 == ' ') || (cVar1 == '\t')) || ((cVar1 == '/') && (*(char *)(iVar6 + iVar2) == '/'))) {
           bVar8 = true;
         }
         else if (((*(char *)(iVar6 + iVar7) != '\r') || (iVar4 = iVar2, cVar1 != '\n')) &&
                 (iVar4 = iVar3, cVar1 == ':')) {
-          *(int *)(param_1 + 0xa0 + iVar9) = iVar3;
+          *(int *)((uint8_t *)self->label_offsets + iVar9) = iVar3;
           uVar10 = uVar10 + 1;
           iVar9 = iVar9 + 4;
         }
       }
       if (0x50 < uVar10) {
-        script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),(uint32_t)(0x91));
+        script_display_helper_report_error(self->display,(uint32_t)(0x91));
         return;
       }
       iVar2 = iVar2 + 1;
       uVar5 = uVar5 + 1;
       iVar7 = iVar7 + 1;
       iVar3 = iVar4;
-    } while (uVar5 < *(uint *)(param_1 + 0xc));
+    } while (uVar5 < self->script_len);
   }
   return;
 }
@@ -385,7 +378,7 @@ void script_parser_scan_labels(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void script_parser_seek_start(int param_1)
+void script_parser_seek_start(ScriptParser *self)
 
 {
   char cVar1;
@@ -394,9 +387,9 @@ void script_parser_seek_start(int param_1)
   
   uVar3 = 0;
   uVar2 = 0;
-  if (*(int *)(param_1 + 0xc) != 0) {
+  if (self->script_len != 0) {
     do {
-      cVar1 = *(char *)(*(int *)(param_1 + 8) + uVar3);
+      cVar1 = *(char *)(self->script_buf + uVar3);
       if ((cVar1 == '/') && (uVar2 < 2)) {
         uVar2 = uVar2 + 1;
       }
@@ -404,10 +397,10 @@ void script_parser_seek_start(int param_1)
         uVar2 = 0;
       }
       else {
-        *(uint8_t *)(*(int *)(param_1 + 8) + uVar3) = 0x20;
+        *(uint8_t *)(self->script_buf + uVar3) = 0x20;
       }
       uVar3 = uVar3 + 1;
-    } while (uVar3 < *(uint *)(param_1 + 0xc));
+    } while (uVar3 < self->script_len);
   }
   return;
 }
@@ -425,7 +418,7 @@ void script_parser_seek_start(int param_1)
  *   cmd_error_report with a constant argument. The function returns a boolean indicating
  *   whether a match was successful.
  * @end */
-bool script_parser_goto_label(int param_1,int param_2)
+bool script_parser_goto_label(ScriptParser *self,int param_2)
 
 {
   char cVar1;
@@ -437,11 +430,11 @@ bool script_parser_goto_label(int param_1,int param_2)
   int iVar7;
   
   bVar6 = false;
-  if (*(int *)(param_1 + 0xa0) != -1) {
-    iVar5 = *(int *)(param_1 + 8);
+  if (self->label_offsets[0] != -1) {
+    iVar5 = (int)(uintptr_t)self->script_buf;
     iVar7 = 0;
     do {
-      iVar4 = *(int *)(param_1 + 0xa0 + iVar7);
+      iVar4 = *(int *)((uint8_t *)self->label_offsets + iVar7);
       if (*(char *)(iVar5 + iVar4) != '\0') {
         iVar2 = 0;
         iVar3 = iVar4;
@@ -469,14 +462,14 @@ bool script_parser_goto_label(int param_1,int param_2)
             iVar4 = iVar4 + 1) {
           iVar3 = iVar3 + 1;
         }
-        *(int *)(param_1 + 0x1e0) = iVar7;
+        self->pc = iVar7;
         break;
       }
       iVar7 = iVar7 + 4;
-    } while (*(int *)(param_1 + 0xa0 + iVar7) != -1);
+    } while (*(int *)((uint8_t *)self->label_offsets + iVar7) != -1);
   }
   if (!bVar6) {
-    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),(uint32_t)(0x90));
+    script_display_helper_report_error(self->display,(uint32_t)(0x90));
   }
   return bVar6;
 }
@@ -492,16 +485,16 @@ bool script_parser_goto_label(int param_1,int param_2)
  *   and param_2 and returns that boolean result as an integer. The specific subsystem is
  *   unknown as the callees are not named.
  * @end */
-uint script_parser_goto_if_true(int param_1,int param_2)
+uint script_parser_goto_if_true(ScriptParser *self,int param_2)
 
 {
   int iVar1;
   bool bVar3;
   uint uVar2;
   
-  iVar1 = script_parser_get_result_reg(param_1);
+  iVar1 = script_parser_get_result_reg(self);
   if (iVar1 == 0) {
-    bVar3 = script_parser_goto_label(param_1,param_2);
+    bVar3 = script_parser_goto_label(self,param_2);
     uVar2 = (uint)bVar3;
   }
   else {
@@ -523,21 +516,21 @@ uint script_parser_goto_if_true(int param_1,int param_2)
  *   with param_1 and param_2, returning the boolean result of that call. The logic
  *   implements a short-circuit evaluation of three dependent conditions.
  * @end */
-uint script_parser_gosub_if_true(int param_1,int param_2)
+uint script_parser_gosub_if_true(ScriptParser *self,int param_2)
 
 {
   int iVar1;
   bool bVar3;
   uint uVar2;
   
-  iVar1 = script_parser_get_result_reg(param_1);
+  iVar1 = script_parser_get_result_reg(self);
   if (iVar1 == 0) {
-    iVar1 = script_parser_push_call_stack(param_1);
+    iVar1 = script_parser_push_call_stack(self);
     if (iVar1 == 0) {
       uVar2 = 0;
     }
     else {
-      bVar3 = script_parser_goto_label(param_1,param_2);
+      bVar3 = script_parser_goto_label(self,param_2);
       uVar2 = (uint)bVar3;
     }
   }
@@ -559,18 +552,18 @@ uint script_parser_gosub_if_true(int param_1,int param_2)
  *   and argument 0x90, then returns false. The structure appears to be a fixed-size queue
  *   or buffer.
  * @end */
-bool script_parser_push_call_stack(int param_1)
+bool script_parser_push_call_stack(ScriptParser *self)
 
 {
   uint uVar1;
   
-  uVar1 = *(uint *)(param_1 + 0x1f0);
+  uVar1 = self->call_sp;
   if (uVar1 < 8) {
-    *(uint32_t *)(param_1 + 500 + uVar1 * 4) = *(uint32_t *)(param_1 + 0x1e0);
-    *(int *)(param_1 + 0x1f0) = *(int *)(param_1 + 0x1f0) + 1;
+    *(uint32_t *)((uint8_t *)self->call_stack + uVar1 * 4) = self->pc;
+    self->call_sp = self->call_sp + 1;
   }
   else {
-    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),0x90);
+    script_display_helper_report_error(self->display,0x90);
   }
   return uVar1 < 8;
 }
@@ -589,18 +582,18 @@ bool script_parser_push_call_stack(int param_1)
  *   likely freeing or resetting the buffer. Returns true if a line was popped, false
  *   otherwise.
  * @end */
-bool script_parser_pop_call_stack(int param_1)
+bool script_parser_pop_call_stack(ScriptParser *self)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1 + 0x1f0);
+  iVar1 = self->call_sp;
   if (iVar1 != 0) {
-    *(int *)(param_1 + 0x1f0) = iVar1 + -1;
-    *(uint32_t *)(param_1 + 0x1e0) = *(uint32_t *)(param_1 + 500 + (iVar1 + -1) * 4);
+    self->call_sp = iVar1 + -1;
+    self->pc = *(uint32_t *)((uint8_t *)self->call_stack + (iVar1 + -1) * 4);
   }
   else {
-    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),0x90);
+    script_display_helper_report_error(self->display,0x90);
   }
   return iVar1 != 0;
 }
@@ -620,7 +613,7 @@ bool script_parser_pop_call_stack(int param_1)
  *   string in param_2. If the initial status check fails, it retrieves an error code via a
  *   function pointer at 0x104b6bb4 and stores it in *param_3.
  * @end */
-uint32_t script_parser_next_instruction(int param_1,void *param_2,int *param_3)
+uint32_t script_parser_next_instruction(ScriptParser *self,void *param_2,int *param_3)
 
 {
   uint8_t *puVar1;
@@ -633,15 +626,15 @@ uint32_t script_parser_next_instruction(int param_1,void *param_2,int *param_3)
   byte *pbVar8;
   int iVar9;
   
-  iVar6 = script_parser_is_key_waiting((uint32_t)param_1);
+  iVar6 = script_parser_is_key_waiting(self);
   if (iVar6 == 0) {
-    script_parser_read_raw_line((int)(param_1), (uint)(*(uint32_t *)(param_1 + 0x1e0)), (uint8_t *)(param_2));
-    if ((*(int *)(param_1 + 0x14) == *(int *)(param_1 + 0x1e8)) &&
-       (*(char *)(param_1 + 0x1e4) == '\x01')) {
-      *(uint32_t *)(param_1 + 0x14) = *(uint32_t *)(param_1 + 0x1ec);
+    script_parser_read_raw_line(self, (uint)(self->pc), (uint8_t *)(param_2));
+    if ((self->cur_line_end_pc == self->saved_pc) &&
+       (self->if_skip_flag == '\x01')) {
+      self->cur_line_end_pc = self->next_pc;
     }
-    *(uint32_t *)(param_1 + 0x1e0) = *(uint32_t *)(param_1 + 0x14);
-    iVar6 = script_parser_strip_ws((void *)param_1,param_2);
+    self->pc = self->cur_line_end_pc;
+    iVar6 = script_parser_strip_ws(self,param_2);
     if (iVar6 == 0) {
       return 1;
     }
@@ -680,10 +673,10 @@ uint32_t script_parser_next_instruction(int param_1,void *param_2,int *param_3)
       cVar2 = *(char *)((int)param_2 + iVar5);
     }
     *(uint8_t *)((int)param_2 + iVar6) = 0;
-    script_parser_strip_ws((void *)param_1,param_2);
+    script_parser_strip_ws(self,param_2);
   }
   else {
-    iVar6 = script_parser_get_last_key((int)param_2);
+    iVar6 = script_parser_get_last_key(self);
     *param_3 = iVar6;
   }
   return 0;
@@ -696,11 +689,11 @@ uint32_t script_parser_next_instruction(int param_1,void *param_2,int *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void script_parser_set_key_wait(int param_1,uint32_t param_2)
+void script_parser_set_key_wait(ScriptParser *self,uint32_t param_2)
 
 {
-  *(uint32_t *)(param_1 + 0x1c) = param_2;
-  *(uint8_t *)(param_1 + 0x18) = 0;
+  self->wait_state = param_2;
+  self->wait_active = 0;
   return;
 }
 
@@ -708,29 +701,29 @@ void script_parser_set_key_wait(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 218_config_parser (unit names are model-proposed)
  * @end */
-uint8_t script_parser_is_key_waiting(int param_1)
+uint8_t script_parser_is_key_waiting(ScriptParser *self)
 
 {
-  return *(uint8_t *)(param_1 + 0x18);
+  return self->wait_active;
 }
 
 /* @k10d toggle_state_flag_with_callback @ 0x104b5ff8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 218_config_parser (unit names are model-proposed)
  * @end */
-void script_parser_on_key_event(int param_1,int param_2,uint32_t param_3)
+void script_parser_on_key_event(ScriptParser *self,int param_2,uint32_t param_3)
 
 {
-  if (*(char *)(param_1 + 0x18) == '\x01') {
+  if (self->wait_active == '\x01') {
     if (param_2 != 0) {
-      script_parser_set_key_reg(param_1,param_3);
-      *(uint8_t *)(param_1 + 0x18) = 0;
-      *(uint32_t *)(param_1 + 0x1c) = 0;
+      script_parser_set_key_reg(self,param_3);
+      self->wait_active = 0;
+      self->wait_state = 0;
     }
   }
   else {
-    *(uint8_t *)(param_1 + 0x18) = 1;
-    *(uint32_t *)(param_1 + 0x1c) = 2;
+    self->wait_active = 1;
+    self->wait_state = 2;
   }
   return;
 }
@@ -739,25 +732,25 @@ void script_parser_on_key_event(int param_1,int param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 218_config_parser (unit names are model-proposed)
  * @end */
-void script_parser_wait_ticks(int param_1,void *param_2)
+void script_parser_wait_ticks(ScriptParser *self,void *param_2)
 
 {
   uint uVar1;
   int iVar2;
   
-  if (*(char *)(param_1 + 0x18) == '\x01') {
-    iVar2 = *(int *)(param_1 + 0x34) + -1;
-    *(int *)(param_1 + 0x34) = iVar2;
+  if (self->wait_active == '\x01') {
+    iVar2 = self->wait_ticks + -1;
+    self->wait_ticks = iVar2;
     if (iVar2 == 0) {
-      *(uint8_t *)(param_1 + 0x18) = 0;
-      *(uint32_t *)(param_1 + 0x1c) = 0;
+      self->wait_active = 0;
+      self->wait_state = 0;
     }
   }
   else {
-    uVar1 = script_parser_ms_to_ticks(param_1,param_2,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
-    *(uint *)(param_1 + 0x34) = uVar1;
-    *(uint8_t *)(param_1 + 0x18) = 1;
-    *(uint32_t *)(param_1 + 0x1c) = 3;
+    uVar1 = script_parser_ms_to_ticks(self,param_2,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
+    self->wait_ticks = uVar1;
+    self->wait_active = 1;
+    self->wait_state = 3;
   }
   return;
 }
@@ -775,7 +768,7 @@ void script_parser_wait_ticks(int param_1,void *param_2)
  *   format_string_to_buffer_10545140 with the extracted string and a pointer derived from
  *   either a constant or a call to parse_numeric_expression.
  * @end */
-void script_parser_parse_quoted_str(uint32_t *param_1,int param_2,uint8_t *param_3,void *param_4)
+void script_parser_parse_quoted_str(ScriptParser *self,int param_2,uint8_t *param_3,void *param_4)
 
 {
   char cVar1;
@@ -807,7 +800,7 @@ void script_parser_parse_quoted_str(uint32_t *param_1,int param_2,uint8_t *param
     }
   }
   if (*(char *)(param_2 + iVar3) == '%') {
-    pvVar4 = (void *)script_parser_eval_expr(param_1,iVar3,(char *)param_2,param_4);
+    pvVar4 = (void *)script_parser_eval_expr(self,iVar3,(char *)param_2,param_4);
   }
   format_string_to_buffer_10545140(param_3,acStack_58,pvVar4,param_4);
   return;
@@ -817,77 +810,77 @@ void script_parser_parse_quoted_str(uint32_t *param_1,int param_2,uint8_t *param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 218_config_parser (unit names are model-proposed)
  * @end */
-void script_parser_exec_assign(uint32_t *param_1,char *param_2,uint32_t param_3,void *r7_in)
+void script_parser_exec_assign(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   char cVar1;
   uint uVar2;
   uint uVar3;
   
-  uVar2 = script_parser_parse_reg_id(param_1,(byte *)param_2,(uint32_t)param_3,(uint32_t)r7_in);
+  uVar2 = script_parser_parse_reg_id(self,(byte *)param_2,(uint32_t)param_3,(uint32_t)r7_in);
   cVar1 = *param_2;
   if (cVar1 == '=') {
-    uVar3 = script_parser_eval_expr(param_1,1,param_2,r7_in);
-    param_1[uVar2 + 0xe] = uVar3;
+    uVar3 = script_parser_eval_expr(self,1,param_2,r7_in);
+    self->regs[uVar2] = uVar3;
     goto LAB_104b642e;
   }
   if (cVar1 == '+') {
     if (param_2[1] == '=') {
-      uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-      param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] + uVar3;
+      uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+      self->regs[uVar2] = self->regs[uVar2] + uVar3;
       goto LAB_104b642e;
     }
     if (param_2[1] == '+') {
-      param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] + 1;
+      self->regs[uVar2] = self->regs[uVar2] + 1;
       goto LAB_104b642e;
     }
   }
   if (cVar1 == '-') {
     if (param_2[1] == '=') {
-      uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-      param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] - uVar3;
+      uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+      self->regs[uVar2] = self->regs[uVar2] - uVar3;
       goto LAB_104b642e;
     }
     if (param_2[1] == '-') {
-      param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] + -1;
+      self->regs[uVar2] = self->regs[uVar2] + -1;
       goto LAB_104b642e;
     }
   }
   if ((cVar1 == '*') && (param_2[1] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-    param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] * uVar3;
+    uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+    self->regs[uVar2] = self->regs[uVar2] * uVar3;
   }
   else if ((cVar1 == '/') && (param_2[1] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-    param_1[uVar2 + 0xe] = (uint)param_1[uVar2 + 0xe] / uVar3;
+    uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+    self->regs[uVar2] = (uint)self->regs[uVar2] / uVar3;
   }
   else if ((cVar1 == '%') && (param_2[1] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-    param_1[uVar2 + 0xe] = (uint)param_1[uVar2 + 0xe] % uVar3;
+    uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+    self->regs[uVar2] = (uint)self->regs[uVar2] % uVar3;
   }
   else if ((cVar1 == '|') && (param_2[1] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-    param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] | uVar3;
+    uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+    self->regs[uVar2] = self->regs[uVar2] | uVar3;
   }
   else if ((cVar1 == '&') && (param_2[1] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-    param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] & uVar3;
+    uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+    self->regs[uVar2] = self->regs[uVar2] & uVar3;
   }
   else if ((cVar1 == '^') && (param_2[1] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,2,param_2,r7_in);
-    param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] ^ uVar3;
+    uVar3 = script_parser_eval_expr(self,2,param_2,r7_in);
+    self->regs[uVar2] = self->regs[uVar2] ^ uVar3;
   }
   else if (((cVar1 == '<') && (param_2[1] == '<')) && (param_2[2] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,3,param_2,r7_in);
-    param_1[uVar2 + 0xe] = param_1[uVar2 + 0xe] << ((byte)uVar3 & 0xf);
+    uVar3 = script_parser_eval_expr(self,3,param_2,r7_in);
+    self->regs[uVar2] = self->regs[uVar2] << ((byte)uVar3 & 0xf);
   }
   else if (((cVar1 == '>') && (param_2[1] == '>')) && (param_2[2] == '=')) {
-    uVar3 = script_parser_eval_expr(param_1,3,param_2,r7_in);
-    param_1[uVar2 + 0xe] = (uint)param_1[uVar2 + 0xe] >> (uVar3 & 0x1f);
+    uVar3 = script_parser_eval_expr(self,3,param_2,r7_in);
+    self->regs[uVar2] = (uint)self->regs[uVar2] >> (uVar3 & 0x1f);
   }
 LAB_104b642e:
   if (uVar2 == 0x12) {
-    script_parser_apply_shutter_arg(param_1);
+    script_parser_apply_shutter_arg(self);
   }
   return;
 }
@@ -906,7 +899,7 @@ LAB_104b642e:
  *   strip_whitespace_and_check_comment, and returns the computed value (negated if a minus
  *   sign was present).
  * @end */
-uint script_parser_eval_expr(uint32_t *param_1,int param_2,char *param_3,void *param_4)
+uint script_parser_eval_expr(ScriptParser *self,int param_2,char *param_3,void *param_4)
 
 {
   char cVar1;
@@ -932,13 +925,13 @@ uint script_parser_eval_expr(uint32_t *param_1,int param_2,char *param_3,void *p
   if ((bVar2 < 0x30) || (0x39 < bVar2)) {
     if (bVar2 == 0x25) {
       param_2 = param_2 + 1;
-      uVar4 = script_parser_parse_reg_id(param_1,(byte *)(param_3 + param_2),__frv_reg_unset(6),__frv_reg_unset(7));
-      uStack_c = param_1[uVar4 + 0xe];
+      uVar4 = script_parser_parse_reg_id(self,(byte *)(param_3 + param_2),__frv_reg_unset(6),__frv_reg_unset(7));
+      uStack_c = self->regs[uVar4];
       bVar7 = param_2 < 0;
       bVar6 = param_2 == 0;
       goto LAB_104b653e;
     }
-    uStack_c = script_parser_eval_term(param_1,param_3 + param_2,(uint32_t)param_3,(void *)(uint32_t)param_4);
+    uStack_c = script_parser_eval_term(self,param_3 + param_2,(uint32_t)param_3,(void *)(uint32_t)param_4);
   }
   else {
     if (bVar2 == 0x30) {
@@ -955,7 +948,7 @@ uint script_parser_eval_expr(uint32_t *param_1,int param_2,char *param_3,void *p
     }
     iVar3 = count_lens_fw_update_chars((byte *)(param_3 + param_2),DAT_105b88eb/*ROM*/ + iVar3 * 3,&uStack_c,param_4);
     if (iVar3 == -1) {
-      script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(param_1[1])),(uint32_t)(0x90));
+      script_display_helper_report_error(self->display,(uint32_t)(0x90));
     }
     bVar2 = param_3[param_2];
     if (((bVar2 < 0x66) && (0x2f < bVar2)) && ((bVar2 & 0xf) < 10)) {
@@ -990,7 +983,7 @@ LAB_104b653e:
       iVar3 = iVar3 + 1;
     }
   }
-  script_parser_strip_ws(param_1,param_3);
+  script_parser_strip_ws(self,param_3);
   if (cVar1 == '-') {
     uStack_c = uStack_c ^ 0xffffffff;
   }
@@ -1011,7 +1004,7 @@ LAB_104b653e:
  *   local variable to offset 0x78 of the first parameter and returns 1 if the first check
  *   passed, or 0 otherwise.
  * @end */
-uint32_t script_parser_exec_while(uint32_t *param_1,byte *param_2)
+uint32_t script_parser_exec_while(ScriptParser *self,byte *param_2)
 
 {
   int iVar1;
@@ -1020,15 +1013,15 @@ uint32_t script_parser_exec_while(uint32_t *param_1,byte *param_2)
   
   auStack_10[0] = 0;
   auStack_10[1] = 0;
-  iVar1 = script_parser_read_line((int)param_1,param_2,&auStack_10[0],&auStack_10[1]);
+  iVar1 = script_parser_read_line(self,param_2,&auStack_10[0],&auStack_10[1]);
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = script_parser_eval_cond(param_1,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
-    *(char *)(param_1 + 0x85) = (char)iVar1;
+    iVar1 = script_parser_eval_cond(self,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+    self->cond_result = (char)iVar1;
     if (iVar1 == 1) {
       auStack_10[1] = auStack_10[0];
     }
-    param_1[0x78] = auStack_10[1];
+    self->pc = auStack_10[1];
     uVar2 = 1;
   }
   return uVar2;
@@ -1050,7 +1043,7 @@ uint32_t script_parser_exec_while(uint32_t *param_1,byte *param_2)
 /* WARNING: Instruction at (ram,0x104b662a) overlaps instruction at (ram,0x104b6628)
     */
 
-uint32_t script_parser_exec_if(uint32_t *param_1,char *param_2)
+uint32_t script_parser_exec_if(ScriptParser *self,char *param_2)
 
 {
   int iVar1;
@@ -1059,29 +1052,29 @@ uint32_t script_parser_exec_if(uint32_t *param_1,char *param_2)
   
   auStack_10[0] = 0;
   auStack_10[1] = 0;
-  iVar1 = script_parser_read_line((int)param_1,param_2,&auStack_10[0],&auStack_10[1]);
+  iVar1 = script_parser_read_line(self,param_2,&auStack_10[0],&auStack_10[1]);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    if (*(char *)(param_1 + 0x85) == '\0') {
+    if (self->cond_result == '\0') {
       if (((*param_2 == 'i') || (*param_2 == 'I')) && ((param_2[1] == 'f' || (param_2[1] == 'F'))))
       {
         *param_2 = ' ';
         param_2[1] = ' ';
-        script_parser_strip_ws(param_1,param_2);
-        iVar1 = script_parser_eval_cond(param_1,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
-        *(char *)(param_1 + 0x85) = (char)iVar1;
+        script_parser_strip_ws(self,param_2);
+        iVar1 = script_parser_eval_cond(self,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+        self->cond_result = (char)iVar1;
         if (iVar1 == 1) {
           auStack_10[1] = auStack_10[0];
         }
       }
       else {
-        *(uint8_t *)(param_1 + 0x85) = 1;
+        self->cond_result = 1;
         auStack_10[1] = auStack_10[0];
       }
     }
-    param_1[0x78] = auStack_10[1];
+    self->pc = auStack_10[1];
     uVar2 = 1;
   }
   return uVar2;
@@ -1100,7 +1093,7 @@ uint32_t script_parser_exec_if(uint32_t *param_1,char *param_2)
  *   set to 1 or 0. A value from offset 0x7a is copied to offset 0x78. The function returns
  *   1 if the second stage was executed, 0 otherwise.
  * @end */
-uint32_t script_parser_exec_else(uint32_t *param_1,byte *param_2)
+uint32_t script_parser_exec_else(ScriptParser *self,byte *param_2)
 
 {
   int iVar1;
@@ -1108,20 +1101,20 @@ uint32_t script_parser_exec_else(uint32_t *param_1,byte *param_2)
   uint uStack_c;
   
   uStack_c = 0;
-  param_1[0x7b] = param_1[4];
-  iVar1 = script_parser_read_line((int)param_1,param_2,&uStack_c,param_1 + 0x7a);
+  self->next_pc = self->line_start_pc;
+  iVar1 = script_parser_read_line(self,param_2,&uStack_c,&self->saved_pc);
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = script_parser_eval_cond(param_1,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
-    *(char *)((int)param_1 + 0x215) = (char)iVar1;
+    iVar1 = script_parser_eval_cond(self,param_2,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+    self->else_flag = (char)iVar1;
     if (iVar1 == 1) {
-      *(uint8_t *)(param_1 + 0x79) = 1;
+      self->if_skip_flag = 1;
     }
     else {
-      *(uint8_t *)(param_1 + 0x79) = 0;
-      uStack_c = param_1[0x7a];
+      self->if_skip_flag = 0;
+      uStack_c = self->saved_pc;
     }
-    param_1[0x78] = uStack_c;
+    self->pc = uStack_c;
     uVar2 = 1;
   }
   return uVar2;
@@ -1142,7 +1135,7 @@ uint32_t script_parser_exec_else(uint32_t *param_1,byte *param_2)
  *   repeated calls to find_common_string_prefix suggest it is a string formatting or
  *   comparison routine used to parse structured text data.
  * @end */
-uint32_t script_parser_read_line(int param_1,void *param_2,uint *param_3,uint *param_4)
+uint32_t script_parser_read_line(ScriptParser *self,void *param_2,uint *param_3,uint *param_4)
 
 {
   struct {   /* the stock frame: SP-0x58 .. SP+0x0, every local at its stock offset */
@@ -1155,25 +1148,25 @@ uint32_t script_parser_read_line(int param_1,void *param_2,uint *param_3,uint *p
   int iVar4;
   uint uVar5;
   
-  *param_3 = *(uint *)(param_1 + 0x1e0);
+  *param_3 = self->pc;
   iVar4 = (uintptr_t)(find_common_string_prefix(param_2,&DAT_105b8910/*ROM*/));
   if (iVar4 == 0) {
-    uVar5 = *(uint *)(param_1 + 0x1e0);
-    if (uVar5 < *(uint *)(param_1 + 0xc)) {
-      iVar4 = *(int *)(param_1 + 8);
+    uVar5 = self->pc;
+    if (uVar5 < self->script_len) {
+      iVar4 = (int)(uintptr_t)self->script_buf;
       puVar2 = ((uint8_t *)_frm.auStack_58 + 0x50);
       uVar1 = uVar5;
       do {
         uVar1 = uVar1 + 1;
         puVar2[-0x50] = *(uint8_t *)(iVar4 + uVar5);
-        iVar4 = *(int *)(param_1 + 8);
+        iVar4 = (int)(uintptr_t)self->script_buf;
         if ((*(char *)(iVar4 + uVar5) == '\r') && (*(char *)(iVar4 + uVar1) == '\n')) {
           puVar2[-0x50] = 0;
           break;
         }
         uVar5 = uVar5 + 1;
         puVar2 = puVar2 + 1;
-      } while (uVar5 < *(uint *)(param_1 + 0xc));
+      } while (uVar5 < self->script_len);
     }
     iVar4 = (uintptr_t)(find_common_string_prefix(_frm.auStack_58,&DAT_105b8914/*ROM*/));
     if (iVar4 == 0) {
@@ -1189,16 +1182,16 @@ uint32_t script_parser_read_line(int param_1,void *param_2,uint *param_3,uint *p
   }
   uVar5 = *param_3;
   if (iVar4 != 0) {
-    uVar1 = *(uint *)(param_1 + 0xc);
+    uVar1 = self->script_len;
     do {
       if (uVar5 < uVar1) {
-        iVar3 = *(int *)(param_1 + 8);
+        iVar3 = (int)(uintptr_t)self->script_buf;
         puVar2 = ((uint8_t *)_frm.auStack_58 + 0x50);
         uVar1 = uVar5;
         do {
           uVar1 = uVar1 + 1;
           puVar2[-0x50] = *(uint8_t *)(iVar3 + uVar5);
-          iVar3 = *(int *)(param_1 + 8);
+          iVar3 = (int)(uintptr_t)self->script_buf;
           if ((*(char *)(iVar3 + uVar5) == '\r') && (*(char *)(iVar3 + uVar1) == '\n')) {
             puVar2[(int)(_frm.auStack_58 + -(int)((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x50)) + 0x0))] = 0;
             uVar5 = uVar5 + 2;
@@ -1206,7 +1199,7 @@ uint32_t script_parser_read_line(int param_1,void *param_2,uint *param_3,uint *p
           }
           uVar5 = uVar5 + 1;
           puVar2 = puVar2 + 1;
-        } while (uVar5 < *(uint *)(param_1 + 0xc));
+        } while (uVar5 < self->script_len);
       }
       iVar3 = (uintptr_t)(find_common_string_prefix(_frm.auStack_58,&DAT_105b8918/*ROM*/));
       if (iVar3 == 0) {
@@ -1218,7 +1211,7 @@ uint32_t script_parser_read_line(int param_1,void *param_2,uint *param_3,uint *p
       else {
         iVar4 = iVar4 + 1;
       }
-      uVar1 = *(uint *)(param_1 + 0xc);
+      uVar1 = self->script_len;
       if (uVar1 <= uVar5) {
         return 0;
       }
@@ -1241,17 +1234,17 @@ uint32_t script_parser_read_line(int param_1,void *param_2,uint *param_3,uint *p
  *   at offset 0x2c is returned. The specific subsystem is not identifiable from the
  *   provided context.
  * @end */
-uint32_t script_parser_set_delay_ms(int param_1,char *param_2,uint32_t param_3,void *r7_in)
+uint32_t script_parser_set_delay_ms(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
   
-  uVar1 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  *(uint *)(param_1 + 0x2c) = uVar1;
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  self->delay_ms = uVar1;
   if (5000 < uVar1) {
-    *(uint32_t *)(param_1 + 0x2c) = 0x32;
+    self->delay_ms = 0x32;
   }
-  return *(uint32_t *)(param_1 + 0x2c);
+  return self->delay_ms;
 }
 
 /* @k10d clamp_value_to_max_5000 @ 0x104b6856
@@ -1267,17 +1260,17 @@ uint32_t script_parser_set_delay_ms(int param_1,char *param_2,uint32_t param_3,v
  *   Finally, it returns the value stored in that field. The caller is
  *   call_sub_and_store_result.
  * @end */
-uint32_t script_parser_set_tick_ms(int param_1,char *param_2,uint32_t param_3,void *r7_in)
+uint32_t script_parser_set_tick_ms(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
   
-  uVar1 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  *(uint *)(param_1 + 0x30) = uVar1;
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  self->tick_ms = uVar1;
   if (5000 < uVar1) {
-    *(uint32_t *)(param_1 + 0x30) = 0x32;
+    self->tick_ms = 0x32;
   }
-  return *(uint32_t *)(param_1 + 0x30);
+  return self->tick_ms;
 }
 
 /* @k10d FUN_104b687e @ 0x104b687e
@@ -1287,10 +1280,10 @@ uint32_t script_parser_set_tick_ms(int param_1,char *param_2,uint32_t param_3,vo
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t script_parser_get_tick_ms(int param_1)
+uint32_t script_parser_get_tick_ms(ScriptParser *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x30);
+  return self->tick_ms;
 }
 
 /* @k10d execute_repeat_shutter_script @ 0x104b6884
@@ -1307,7 +1300,7 @@ uint32_t script_parser_get_tick_ms(int param_1)
  *   is reached. Finally, it calls script_dispatcher with two previously retrieved values
  *   and returns the result of a comparison.
  * @end */
-bool script_parser_exec_cmd(uint32_t *param_1,char *param_2,uint32_t param_3,void *r7_in)
+bool script_parser_exec_cmd(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
@@ -1317,30 +1310,30 @@ bool script_parser_exec_cmd(uint32_t *param_1,char *param_2,uint32_t param_3,voi
   int iVar5;
   uint32_t uVar6;
   
-  script_parser_wait_busy_bit16(param_1);
-  call_subroutine_with_offset_104b746c(*param_1);
-  uVar1 = script_parser_eval_expr(param_1,0,param_2,r7_in);
-  uVar2 = script_parser_eval_expr(param_1,0,param_2,r7_in);
+  script_parser_wait_busy_bit16(self);
+  call_subroutine_with_offset_104b746c(((uint32_t)(uintptr_t)self->shutter_ctrl));
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  uVar2 = script_parser_eval_expr(self,0,param_2,r7_in);
   if (*param_2 == '\0') {
-    param_1[0x1f] = 0;
+    self->regs[17] = 0;
   }
   else {
-    uVar3 = script_parser_eval_expr(param_1,0,param_2,r7_in);
-    param_1[0x1f] = uVar3;
+    uVar3 = script_parser_eval_expr(self,0,param_2,r7_in);
+    self->regs[17] = uVar3;
   }
-  store_value_at_offset_0x870(*param_1,param_1[0x1f]);
-  iVar4 = param_1[0x1f];
+  store_value_at_offset_0x870(((uint32_t)(uintptr_t)self->shutter_ctrl),self->regs[17]);
+  iVar4 = self->regs[17];
   iVar5 = 0;
   if ((*param_2 != '\0') && (0 < iVar4)) {
     do {
-      uVar6 = *param_1;
-      uVar3 = script_parser_eval_expr(param_1,0,param_2,r7_in);
+      uVar6 = ((uint32_t)(uintptr_t)self->shutter_ctrl);
+      uVar3 = script_parser_eval_expr(self,0,param_2,r7_in);
       camera_shutter_trigger(uVar6,uVar3,iVar5);
       iVar5 = iVar5 + 1;
       if (*param_2 == '\0') break;
     } while (iVar5 < iVar4);
   }
-  iVar4 = script_parser_dispatch_cmd(param_1,uVar1,uVar2);
+  iVar4 = script_parser_dispatch_cmd(self,uVar1,uVar2);
   return iVar4 != 1;
 }
 
@@ -1359,13 +1352,13 @@ bool script_parser_exec_cmd(uint32_t *param_1,char *param_2,uint32_t param_3,voi
  *   pattern suggests a multi-step initialization or state-change sequence on a single
  *   device handle.
  * @end */
-void script_parser_init_shutter(uint32_t *param_1)
+void script_parser_init_shutter(ScriptParser *self)
 
 {
-  store_value_at_offset_0x870(*param_1,2);
-  camera_shutter_trigger(*param_1,0x97,0);
-  camera_shutter_trigger(*param_1,0,1);
-  script_parser_dispatch_cmd(param_1,0x20,8);
+  store_value_at_offset_0x870(((uint32_t)(uintptr_t)self->shutter_ctrl),2);
+  camera_shutter_trigger(((uint32_t)(uintptr_t)self->shutter_ctrl),0x97,0);
+  camera_shutter_trigger(((uint32_t)(uintptr_t)self->shutter_ctrl),0,1);
+  script_parser_dispatch_cmd(self,0x20,8);
   return;
 }
 
@@ -1382,12 +1375,12 @@ void script_parser_init_shutter(uint32_t *param_1)
  *   of these callees are unknown, so the overall purpose is a sequence of initialization or
  *   configuration steps.
  * @end */
-void script_parser_teardown_shutter(uint32_t *param_1)
+void script_parser_teardown_shutter(ScriptParser *self)
 
 {
-  store_value_at_offset_0x870(*param_1,1);
-  camera_shutter_trigger(*param_1,1,0);
-  script_parser_dispatch_cmd(param_1,0,9);
+  store_value_at_offset_0x870(((uint32_t)(uintptr_t)self->shutter_ctrl),1);
+  camera_shutter_trigger(((uint32_t)(uintptr_t)self->shutter_ctrl),1,0);
+  script_parser_dispatch_cmd(self,0,9);
   return;
 }
 
@@ -1395,20 +1388,20 @@ void script_parser_teardown_shutter(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 218_config_parser (unit names are model-proposed)
  * @end */
-uint32_t script_parser_get_result_reg(int param_1)
+uint32_t script_parser_get_result_reg(ScriptParser *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x70);
+  return self->regs[14];
 }
 
 /* @k10d store_value_at_offset_0x74 @ 0x104b69aa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 218_config_parser (unit names are model-proposed)
  * @end */
-void script_parser_set_key_reg(int param_1,uint32_t param_2)
+void script_parser_set_key_reg(ScriptParser *self,uint32_t param_2)
 
 {
-  *(uint32_t *)(param_1 + 0x74) = param_2;
+  self->regs[15] = param_2;
   return;
 }
 
@@ -1419,7 +1412,7 @@ void script_parser_set_key_reg(int param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void script_parser_read_raw_line(int param_1,uint param_2,uint8_t *param_3)
+void script_parser_read_raw_line(ScriptParser *self,uint param_2,uint8_t *param_3)
 
 {
   uint uVar1;
@@ -1429,38 +1422,38 @@ void script_parser_read_raw_line(int param_1,uint param_2,uint8_t *param_3)
   int iVar5;
   
   iVar3 = 0;
-  if (param_2 < *(uint *)(param_1 + 0xc)) {
+  if (param_2 < self->script_len) {
     iVar4 = 0;
-    iVar5 = *(int *)(param_1 + 8);
+    iVar5 = (int)(uintptr_t)self->script_buf;
     uVar1 = param_2;
     uVar2 = param_2;
     do {
       uVar2 = uVar2 + 1;
       param_3[iVar4] = *(uint8_t *)(iVar5 + uVar1);
-      iVar5 = *(int *)(param_1 + 8);
+      iVar5 = (int)(uintptr_t)self->script_buf;
       if ((*(char *)(iVar5 + uVar1) == '\r') && (*(char *)(iVar5 + uVar2) == '\n')) {
         param_3[iVar4] = 0;
-        *(uint *)(param_1 + 0x10) = param_2;
+        self->line_start_pc = param_2;
         iVar3 = param_2 + 2 + iVar4;
         break;
       }
       if (*(char *)(iVar5 + uVar1) == '\0') {
-        *(uint *)(param_1 + 0x10) = param_2;
-        iVar3 = *(int *)(param_1 + 0xc);
+        self->line_start_pc = param_2;
+        iVar3 = self->script_len;
         break;
       }
       iVar4 = iVar4 + 1;
       uVar1 = uVar1 + 1;
     } while (iVar4 < 0x50);
     if (iVar3 == 0) {
-      iVar3 = *(int *)(param_1 + 0xc);
+      iVar3 = self->script_len;
     }
   }
   else {
     *param_3 = 0;
-    iVar3 = *(int *)(param_1 + 0xc);
+    iVar3 = self->script_len;
   }
-  *(int *)(param_1 + 0x14) = iVar3;
+  self->cur_line_end_pc = iVar3;
   return;
 }
 
@@ -1477,7 +1470,7 @@ void script_parser_read_raw_line(int param_1,uint param_2,uint8_t *param_3)
  *   and returns 0 if it does, or 1 otherwise. This behavior is consistent with parsing
  *   configuration or script lines where comments and specific prefixes are ignored.
  * @end */
-uint32_t script_parser_strip_ws(void *param_1,char *param_2)
+uint32_t script_parser_strip_ws(ScriptParser *self,char *param_2)
 
 {
   char cVar1;
@@ -1536,7 +1529,7 @@ LAB_104b6a54:
  *   scans the string for trailing digit characters and overwrites them with spaces, finally
  *   calling strip_whitespace_and_check_comment with the object and the modified string.
  * @end */
-uint32_t script_parser_parse_hex(int param_1,char *param_2,uint32_t param_3,void *param_4)
+uint32_t script_parser_parse_hex(ScriptParser *self,char *param_2,uint32_t param_3,void *param_4)
 
 {
   byte bVar1;
@@ -1560,7 +1553,7 @@ uint32_t script_parser_parse_hex(int param_1,char *param_2,uint32_t param_3,void
   }
   iVar2 = count_lens_fw_update_chars((byte *)(param_2 + iVar3),DAT_105b88eb/*ROM*/ + iVar2 * 3,&uStack_c,param_4);
   if (iVar2 == -1) {
-    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),(uint32_t)(0x90));
+    script_display_helper_report_error(self->display,(uint32_t)(0x90));
   }
   bVar1 = param_2[iVar3];
   if ((bVar1 < 0x66) && (0x2f < bVar1)) {
@@ -1587,7 +1580,7 @@ uint32_t script_parser_parse_hex(int param_1,char *param_2,uint32_t param_3,void
       iVar2 = iVar2 + 1;
     }
   }
-  script_parser_strip_ws((void *)param_1,param_2);
+  script_parser_strip_ws(self,param_2);
   return uStack_c;
 }
 
@@ -1598,27 +1591,27 @@ uint32_t script_parser_parse_hex(int param_1,char *param_2,uint32_t param_3,void
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t script_parser_get_last_key(int param_1)
+uint32_t script_parser_get_last_key(ScriptParser *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x1c);
+  return self->wait_state;
 }
 
 /* @k10d divide_result_by_field_0x30 @ 0x104b6bba
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
  * @end */
-uint script_parser_ms_to_ticks(int param_1,char *param_2,uint32_t param_3,void *r7_in)
+uint script_parser_ms_to_ticks(ScriptParser *self,char *param_2,uint32_t param_3,void *r7_in)
 
 {
   uint uVar1;
   
-  uVar1 = script_parser_eval_expr((uint32_t *)param_1,0,param_2,r7_in);
-  if (*(uint *)(param_1 + 0x30) == 0) {
+  uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
+  if (self->tick_ms == 0) {
     uVar1 = 0;
   }
   else {
-    uVar1 = uVar1 / *(uint *)(param_1 + 0x30);
+    uVar1 = uVar1 / self->tick_ms;
   }
   return uVar1;
 }
@@ -1639,7 +1632,7 @@ uint script_parser_ms_to_ticks(int param_1,char *param_2,uint32_t param_3,void *
  *   cmd_error_report if the resulting index is greater than 26. The return value is the
  *   internal mode index.
  * @end */
-uint script_parser_parse_reg_id(uint32_t *param_1,byte *param_2,uint32_t r6_in,uint32_t r7_in)
+uint script_parser_parse_reg_id(ScriptParser *self,byte *param_2,uint32_t r6_in,uint32_t r7_in)
 
 {
   uint uVar1;
@@ -1678,23 +1671,23 @@ uint script_parser_parse_reg_id(uint32_t *param_1,byte *param_2,uint32_t r6_in,u
     }
   }
   else {
-    iVar2 = script_parser_parse_hex((int)param_1,(char *)param_2,(uint32_t)(r6_in),(void *)(r7_in));
-    param_1[0x86] = iVar2;
+    iVar2 = script_parser_parse_hex(self,(char *)param_2,(uint32_t)(r6_in),(void *)(r7_in));
+    self->cur_cmd_arg = iVar2;
     if (iVar2 == 0) {
       uVar4 = 0x11;
     }
     else {
-      uVar3 = read_state_at_offset_16(*param_1,iVar2 - 1);
-      param_1[0x20] = uVar3;
+      uVar3 = read_state_at_offset_16(((uint32_t)(uintptr_t)self->shutter_ctrl),iVar2 - 1);
+      self->regs[18] = uVar3;
       uVar4 = 0x12;
     }
   }
   if ((0x40 < *param_2) && (*param_2 < 0x55)) {
     *param_2 = 0x20;
   }
-  script_parser_strip_ws(param_1,(char *)param_2);
+  script_parser_strip_ws(self,(char *)param_2);
   if (0x1a < uVar4) {
-    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(param_1[1])),(uint32_t)(0x90));
+    script_display_helper_report_error(self->display,(uint32_t)(0x90));
   }
   return uVar4;
 }
@@ -1709,10 +1702,10 @@ uint script_parser_parse_reg_id(uint32_t *param_1,byte *param_2,uint32_t r6_in,u
  *   and 0x218) as arguments to camera_shutter_trigger. It performs no other operations and
  *   returns void. The specific role of the struct and the callee is unknown.
  * @end */
-void script_parser_apply_shutter_arg(uint32_t *param_1)
+void script_parser_apply_shutter_arg(ScriptParser *self)
 
 {
-  camera_shutter_trigger(*param_1,param_1[0x20],param_1[0x86]);
+  camera_shutter_trigger(((uint32_t)(uintptr_t)self->shutter_ctrl),self->regs[18],self->cur_cmd_arg);
   return;
 }
 
@@ -1737,7 +1730,7 @@ void script_parser_apply_shutter_arg(uint32_t *param_1)
 /* WARNING: Instruction at (ram,0x104b6d4c) overlaps instruction at (ram,0x104b6d4a)
     */
 
-uint script_parser_eval_term(uint32_t *param_1,char *param_2,uint32_t param_3,void *param_4)
+uint script_parser_eval_term(ScriptParser *self,char *param_2,uint32_t param_3,void *param_4)
 
 {
   struct {   /* the stock frame: SP-0x60 .. SP+0x0, every local at its stock offset */
@@ -1763,18 +1756,18 @@ uint script_parser_eval_term(uint32_t *param_1,char *param_2,uint32_t param_3,vo
   _frm.abStack_10[6] = 0x45;
   _frm.abStack_10[7] = 0;
   uVar7 = 0;
-  if (param_1[3] != 0) {
+  if (self->script_len != 0) {
     iVar4 = 0;
     do {
       if (iVar5 == 0) {
-        if (*(byte *)(param_1[2] + uVar7) == _frm.abStack_10[iVar4]) {
+        if (*(byte *)(self->script_buf + uVar7) == _frm.abStack_10[iVar4]) {
           iVar5 = 1;
           iVar4 = iVar4 + 1;
         }
       }
       else if (iVar5 == 1) {
-        if (((uint)*(byte *)(param_1[2] + uVar7) == (uint)_frm.abStack_10[iVar4]) ||
-           ((uint)*(byte *)(param_1[2] + uVar7) == (uint)(_frm.abStack_10[iVar4] + 0x20))) {
+        if (((uint)*(byte *)(self->script_buf + uVar7) == (uint)_frm.abStack_10[iVar4]) ||
+           ((uint)*(byte *)(self->script_buf + uVar7) == (uint)(_frm.abStack_10[iVar4] + 0x20))) {
           iVar4 = iVar4 + 1;
         }
         else {
@@ -1786,23 +1779,23 @@ uint script_parser_eval_term(uint32_t *param_1,char *param_2,uint32_t param_3,vo
         }
       }
       else if (iVar5 == 2) {
-        if (uVar7 < (uint)param_1[3]) {
-          iVar5 = param_1[2];
+        if (uVar7 < (uint)self->script_len) {
+          iVar5 = (int)(uintptr_t)self->script_buf;
           puVar6 = ((uint8_t *)_frm.acStack_60 + 0x58);
           uVar3 = uVar7;
           do {
             uVar3 = uVar3 + 1;
             puVar6[-0x58] = *(uint8_t *)(iVar5 + uVar7);
-            iVar5 = param_1[2];
+            iVar5 = (int)(uintptr_t)self->script_buf;
             if ((*(char *)(iVar5 + uVar7) == '\r') && (*(char *)(iVar5 + uVar3) == '\n')) {
               puVar6[(int)(_frm.acStack_60 + -(int)((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x58)) + 0x0))] = 0;
               break;
             }
             uVar7 = uVar7 + 1;
             puVar6 = puVar6 + 1;
-          } while (uVar7 < (uint)param_1[3]);
+          } while (uVar7 < (uint)self->script_len);
         }
-        script_parser_strip_ws(param_1,_frm.acStack_60);
+        script_parser_strip_ws(self,_frm.acStack_60);
         iVar5 = 0;
         if (*param_2 == _frm.acStack_60[0]) {
           do {
@@ -1811,7 +1804,7 @@ uint script_parser_eval_term(uint32_t *param_1,char *param_2,uint32_t param_3,vo
             cVar1 = _frm.acStack_60[iVar5 + 1];
             if (((cVar1 == ' ') || (cVar1 == '\t')) &&
                ((cVar2 = param_2[iVar4], cVar2 == '\0' || ((cVar2 == '\t' || (cVar2 == ' ')))))) {
-              uVar7 = script_parser_eval_expr(param_1,0,_frm.acStack_60,param_4);
+              uVar7 = script_parser_eval_expr(self,0,_frm.acStack_60,param_4);
               return uVar7;
             }
             iVar5 = iVar4;
@@ -1821,9 +1814,9 @@ uint script_parser_eval_term(uint32_t *param_1,char *param_2,uint32_t param_3,vo
         iVar4 = 0;
       }
       uVar7 = uVar7 + 1;
-    } while (uVar7 < (uint)param_1[3]);
+    } while (uVar7 < (uint)self->script_len);
   }
-  script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(param_1[1])),(uint32_t)(0x90));
+  script_display_helper_report_error(self->display,(uint32_t)(0x90));
   return 0;
 }
 
@@ -1831,7 +1824,7 @@ uint script_parser_eval_term(uint32_t *param_1,char *param_2,uint32_t param_3,vo
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
  * @end */
-uint32_t script_parser_eval_cond(uint32_t *param_1,byte *param_2,uint32_t param_3,void *param_4)
+uint32_t script_parser_eval_cond(ScriptParser *self,byte *param_2,uint32_t param_3,void *param_4)
 
 {
   byte bVar1;
@@ -1847,8 +1840,8 @@ uint32_t script_parser_eval_cond(uint32_t *param_1,byte *param_2,uint32_t param_
     bVar1 = param_2[iVar2];
   }
   param_2[iVar2] = 0x20;
-  script_parser_strip_ws(param_1,(char *)param_2);
-  uVar3 = script_parser_parse_reg_id(param_1,param_2,__frv_reg_unset(6),__frv_reg_unset(7));
+  script_parser_strip_ws(self,(char *)param_2);
+  uVar3 = script_parser_parse_reg_id(self,param_2,__frv_reg_unset(6),__frv_reg_unset(7));
   iVar2 = 0;
   bVar1 = *param_2;
   while (bVar1 != 0x29) {
@@ -1858,36 +1851,36 @@ uint32_t script_parser_eval_cond(uint32_t *param_1,byte *param_2,uint32_t param_
   param_2[iVar2] = 0;
   bVar1 = *param_2;
   if ((bVar1 == 0x3d) && (param_2[1] == 0x3d)) {
-    uVar4 = param_1[uVar3 + 0xe];
-    uVar3 = script_parser_eval_expr(param_1,2,(char *)param_2,param_4);
+    uVar4 = self->regs[uVar3];
+    uVar3 = script_parser_eval_expr(self,2,(char *)param_2,param_4);
     if (uVar4 != uVar3) {
       return 0;
     }
   }
   else if ((bVar1 == 0x21) && (param_2[1] == 0x3d)) {
-    uVar4 = param_1[uVar3 + 0xe];
-    uVar3 = script_parser_eval_expr(param_1,2,(char *)param_2,param_4);
+    uVar4 = self->regs[uVar3];
+    uVar3 = script_parser_eval_expr(self,2,(char *)param_2,param_4);
     if (uVar4 == uVar3) {
       return 0;
     }
   }
   else if ((bVar1 == 0x3c) && (param_2[1] == 0x3d)) {
-    uVar4 = param_1[uVar3 + 0xe];
-    uVar3 = script_parser_eval_expr(param_1,2,(char *)param_2,param_4);
+    uVar4 = self->regs[uVar3];
+    uVar3 = script_parser_eval_expr(self,2,(char *)param_2,param_4);
     if (uVar3 < uVar4) {
       return 0;
     }
   }
   else if ((bVar1 == 0x3e) && (param_2[1] == 0x3d)) {
-    uVar4 = param_1[uVar3 + 0xe];
-    uVar3 = script_parser_eval_expr(param_1,2,(char *)param_2,param_4);
+    uVar4 = self->regs[uVar3];
+    uVar3 = script_parser_eval_expr(self,2,(char *)param_2,param_4);
     if (uVar4 < uVar3) {
       return 0;
     }
   }
   else if ((bVar1 == 0x3c) && (param_2[1] != 0x3d)) {
-    uVar4 = param_1[uVar3 + 0xe];
-    uVar3 = script_parser_eval_expr(param_1,1,(char *)param_2,param_4);
+    uVar4 = self->regs[uVar3];
+    uVar3 = script_parser_eval_expr(self,1,(char *)param_2,param_4);
     if (uVar3 <= uVar4) {
       return 0;
     }
@@ -1899,8 +1892,8 @@ uint32_t script_parser_eval_cond(uint32_t *param_1,byte *param_2,uint32_t param_
     if (param_2[1] == 0x3d) {
       return 0;
     }
-    uVar4 = param_1[uVar3 + 0xe];
-    uVar3 = script_parser_eval_expr(param_1,1,(char *)param_2,param_4);
+    uVar4 = self->regs[uVar3];
+    uVar3 = script_parser_eval_expr(self,1,(char *)param_2,param_4);
     if (uVar4 <= uVar3) {
       return 0;
     }
@@ -1920,14 +1913,14 @@ uint32_t script_parser_eval_cond(uint32_t *param_1,byte *param_2,uint32_t param_
  *   is set, and returns 1 once that bit clears. The callees are unnamed, so the specific
  *   subsystem (e.g., shutter/mirror) is not confirmed by the code alone.
  * @end */
-uint32_t script_parser_wait_busy_bit16(uint32_t *param_1)
+uint32_t script_parser_wait_busy_bit16(ScriptParser *self)
 
 {
   uint uVar1;
   
   do {
-    script_parser_dispatch_cmd(param_1,0,1);
-    uVar1 = read_state_at_offset_16(*param_1,0x2);
+    script_parser_dispatch_cmd(self,0,1);
+    uVar1 = read_state_at_offset_16(((uint32_t)(uintptr_t)self->shutter_ctrl),0x2);
   } while ((uVar1 >> 0x10 & 1) != 0);
   return 1;
 }
@@ -1936,14 +1929,14 @@ uint32_t script_parser_wait_busy_bit16(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
  * @end */
-uint32_t script_parser_wait_busy_bit1(int *param_1)
+uint32_t script_parser_wait_busy_bit1(ScriptParser *self)
 
 {
   uint uVar1;
   
   do {
-    script_parser_dispatch_cmd(param_1,0,1);
-    uVar1 = read_state_at_offset_16(*param_1,0x2);
+    script_parser_dispatch_cmd(self,0,1);
+    uVar1 = read_state_at_offset_16(((uint32_t)(uintptr_t)self->shutter_ctrl),0x2);
   } while ((uVar1 >> 1 & 1) != 0);
   return 1;
 }
@@ -1961,16 +1954,16 @@ uint32_t script_parser_wait_busy_bit1(int *param_1)
  *   loop continues while this bit is set. If the condition on param_2/param_3 is not met,
  *   the loop exits immediately after the first iteration. Returns 1.
  * @end */
-uint32_t script_parser_wait_busy_mask(int *param_1,int param_2,int param_3)
+uint32_t script_parser_wait_busy_mask(ScriptParser *self,int param_2,int param_3)
 
 {
   uint uVar1;
   
   do {
-    script_parser_dispatch_cmd(param_1,0,1);
+    script_parser_dispatch_cmd(self,0,1);
     uVar1 = 0;
     if ((param_2 == 0x10) && (param_3 == 5)) {
-      uVar1 = read_state_at_offset_16(*param_1,0x3);
+      uVar1 = read_state_at_offset_16(((uint32_t)(uintptr_t)self->shutter_ctrl),0x3);
       uVar1 = uVar1 >> 0xb & 1;
     }
   } while (uVar1 != 0);
@@ -1993,27 +1986,27 @@ uint32_t script_parser_wait_busy_mask(int *param_1,int param_2,int param_3)
  * @end */
 /* Script engine verb dispatcher (21 verbs, codes 0-35; grammar closed, no hidden set). */
 
-bool script_parser_dispatch_cmd(int *param_1,uint32_t param_2,uint32_t param_3)
+bool script_parser_dispatch_cmd(ScriptParser *self,uint32_t param_2,uint32_t param_3)
 
 {
   bool bVar2;
   uint32_t uVar1;
   int iVar3;
   
-  bVar2 = invoke_object_callback_and_store_result(*param_1,param_2,param_3);
+  bVar2 = invoke_object_callback_and_store_result(((uint32_t)(uintptr_t)self->shutter_ctrl),param_2,param_3);
   if (bVar2) {
-    iVar3 = param_1[1];
-    uVar1 = read_field_at_offset_0x86c(*param_1);
+    iVar3 = (int)(uintptr_t)self->display;
+    uVar1 = read_field_at_offset_0x86c(((uint32_t)(uintptr_t)self->shutter_ctrl));
     script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(iVar3)),(uint32_t)(uVar1));
   }
   else {
-    check_kernel_call_success_10459fea(param_1[0xb]);
+    check_kernel_call_success_10459fea(self->delay_ms);
     switch(param_2) {
     case 0:
-      script_parser_set_shutter_param(param_1,param_3);
+      script_parser_set_shutter_param(self,param_3);
       break;
     case 0x10:
-      script_parser_handle_cmd_arg(param_1,param_3);
+      script_parser_handle_cmd_arg(self,param_3);
     default:
     }
   }
@@ -2031,11 +2024,11 @@ bool script_parser_dispatch_cmd(int *param_1,uint32_t param_2,uint32_t param_3)
  *   param_1 and then calls check_kernel_call_success_10459fea with the constant 500. The
  *   callees' roles are unknown, so the specific subsystem cannot be determined.
  * @end */
-void script_parser_set_shutter_param(uint32_t *param_1,int param_2)
+void script_parser_set_shutter_param(ScriptParser *self,int param_2)
 
 {
   if (param_2 == 9) {
-    script_parser_wait_busy_bit16(param_1);
+    script_parser_wait_busy_bit16(self);
     check_kernel_call_success_10459fea(0x1f4);
   }
   return;
@@ -2056,7 +2049,7 @@ void script_parser_set_shutter_param(uint32_t *param_1,int param_2)
  *   poll_until_bit1_clear(param_1). The BCD unpacking suggests parsing of a date/time or
  *   similar structured value from a parsed data structure.
  * @end */
-void script_parser_handle_cmd_arg(int *param_1,int param_2)
+void script_parser_handle_cmd_arg(ScriptParser *self,int param_2)
 
 {
   uint uVar1;
@@ -2064,7 +2057,7 @@ void script_parser_handle_cmd_arg(int *param_1,int param_2)
   uint uVar3;
   
   if (param_2 == 1) {
-    puVar2 = (uint *)read_field_at_offset_0x10_104b74a8(*param_1);
+    puVar2 = (uint *)read_field_at_offset_0x10_104b74a8(((uint32_t)(uintptr_t)self->shutter_ctrl));
     uVar1 = *puVar2;
     uVar3 = puVar2[1];
     *puVar2 = uVar1 & 0xf;
@@ -2076,8 +2069,8 @@ void script_parser_handle_cmd_arg(int *param_1,int param_2)
     puVar2[6] = uVar3 >> 0x18;
   }
   else if (param_2 == 5) {
-    script_parser_wait_busy_mask(param_1,0x10,5);
-    script_parser_wait_busy_bit1(param_1);
+    script_parser_wait_busy_mask(self,0x10,5);
+    script_parser_wait_busy_bit1(self);
   }
   return;
 }
@@ -2086,84 +2079,80 @@ void script_parser_handle_cmd_arg(int *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
  * @end */
-uint32_t * script_parser_new(uint32_t *param_1)
-
+ScriptParser *script_parser_new(ScriptParser *self)
 {
   int iVar1;
   int iVar2;
   uint32_t uVar3;
-  
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x21c), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    *(uint8_t *)(param_1 + 6) = 0;
-    param_1[7] = 0;
-    *(uint8_t *)(param_1 + 8) = 0;
-    *(uint16_t *)((int)param_1 + 0x22) = 0xff;
-    *(uint16_t *)(param_1 + 9) = 7;
-    param_1[10] = 0;
-    param_1[0xb] = 0x32;
-    param_1[0xc] = 0x32;
-    param_1[0xd] = 0;
-    param_1[0x78] = 0;
-    *(uint8_t *)(param_1 + 0x79) = 0;
-    param_1[0x7a] = 0;
-    param_1[0x7b] = 0;
-    param_1[0x7c] = 0;
-    *(uint8_t *)(param_1 + 0x85) = 0;
-    *(uint8_t *)((int)param_1 + 0x215) = 0;
-    param_1[0x86] = 0;
+
+  if ((self != (ScriptParser *)0x0) ||
+     (self = (ScriptParser *)heap_alloc((void *)0x21c), self != (ScriptParser *)0x0)) {
+    self->shutter_ctrl = (void *)0x0;
+    self->display = (ScriptDisplayHelper *)0x0;
+    self->script_buf = (char *)0x0;
+    self->script_len = 0;
+    self->line_start_pc = 0;
+    self->cur_line_end_pc = 0;
+    self->wait_active = 0;
+    self->wait_state = 0;
+    self->text_mode = 0;
+    self->bg_color = 0xff;
+    self->fg_color = 7;
+    self->row_cursor = 0;
+    self->delay_ms = 0x32;
+    self->tick_ms = 0x32;
+    self->wait_ticks = 0;
+    self->pc = 0;
+    self->if_skip_flag = 0;
+    self->saved_pc = 0;
+    self->next_pc = 0;
+    self->call_sp = 0;
+    self->cond_result = 0;
+    self->else_flag = 0;
+    self->cur_cmd_arg = 0;
     uVar3 = initialize_sram_object_once_104b743a();
-    *param_1 = uVar3;
-    uVar3 = (uint32_t)(uintptr_t)script_display_helper_get_instance();
-    param_1[1] = uVar3;
+    self->shutter_ctrl = (void *)(uintptr_t)uVar3;
+    self->display = script_display_helper_get_instance();
     iVar2 = 0xc;
     iVar1 = 0;
     do {
-      *(uint32_t *)((int)param_1 + iVar1 + 0x38) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x3c) = 0;
+      self->regs[iVar1] = 0;
+      self->regs[iVar1 + 1] = 0;
       iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 8;
+      iVar1 = iVar1 + 2;
     } while (-1 < iVar2);
     iVar2 = 0xf;
     iVar1 = 0;
     do {
-      *(uint32_t *)((int)param_1 + iVar1 + 0xa0) = 0xffffffff;
-      *(uint32_t *)((int)param_1 + iVar1 + 0xa4) = 0xffffffff;
-      *(uint32_t *)((int)param_1 + iVar1 + 0xa8) = 0xffffffff;
-      *(uint32_t *)((int)param_1 + iVar1 + 0xac) = 0xffffffff;
-      *(uint32_t *)((int)param_1 + iVar1 + 0xb0) = 0xffffffff;
+      self->label_offsets[iVar1] = -1;
+      self->label_offsets[iVar1 + 1] = -1;
+      self->label_offsets[iVar1 + 2] = -1;
+      self->label_offsets[iVar1 + 3] = -1;
+      self->label_offsets[iVar1 + 4] = -1;
       iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 0x14;
+      iVar1 = iVar1 + 5;
     } while (-1 < iVar2);
     iVar2 = 1;
     iVar1 = 0;
     do {
-      *(uint32_t *)((int)param_1 + iVar1 + 500) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x1f8) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x1fc) = 0;
-      *(uint32_t *)((int)param_1 + iVar1 + 0x200) = 0;
+      self->call_stack[iVar1] = 0;
+      self->call_stack[iVar1 + 1] = 0;
+      self->call_stack[iVar1 + 2] = 0;
+      self->call_stack[iVar1 + 3] = 0;
       iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 0x10;
+      iVar1 = iVar1 + 4;
     } while (-1 < iVar2);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d free_heap_if_flag_set_104b7260 @ 0x104b7260
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
- * @end */
-void script_parser_delete(int param_1,uint param_2)
-
+ * @end */void script_parser_delete(ScriptParser *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ScriptParser *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

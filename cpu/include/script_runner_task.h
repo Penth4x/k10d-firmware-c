@@ -5,6 +5,7 @@
 #include "structs.h"
 #include "script_file_loader.h"
 #include "script_key_monitor.h"
+#include "script_parser.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -23,7 +24,7 @@ typedef struct ScriptRunnerTask {
     cls_105a2ab0 msg_box;         /* +0x48..+0x53 (vtable_50 at +0x50 = DAT_105b84fc) */
     uint32_t pending_mode;        /* +0x54 */
     ScriptKeyMonitor *engine;     /* +0x58 */
-    void *parser;                 /* +0x5c (singleton 0x104b590a) */
+    ScriptParser *parser;         /* +0x5c */
     ScriptFileLoader *loader;     /* +0x60 */
     cls_105a2af8 evt_flag;        /* +0x64..+0x6b */
     void *script_buf;             /* +0x6c (heap-allocated script text) */
