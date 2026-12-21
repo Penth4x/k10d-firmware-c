@@ -33,9 +33,9 @@ cls_105960c0 * dispatch_mode_change_event_103d2ad8(cls_105960c0 *param_1,int par
     if (param_1->field_0x18 == 0x193000e) {
       iVar1 = (int)(uintptr_t)top_lcd_subsystem_get_instance();
       iVar1 = *(int *)(iVar1 + 8);
-      if (send_command_and_wait_ack(iVar1) != 0) {
-        iVar2 = query_class_state_value_104aa82c(iVar1);
-        if ((iVar2 == 4) || (iVar1 = dispatch_class_state_two_or_three(iVar1), iVar1 == 4)) {
+      if (battery_monitor_poll_sync(iVar1) != 0) {
+        iVar2 = battery_monitor_get_power_source(iVar1);
+        if ((iVar2 == 4) || (iVar1 = battery_monitor_get_active_level(iVar1), iVar1 == 4)) {
           iVar1 = get_or_create_singleton_object_1050b118();
           for (iVar1 = get_field_at_offset_0x28(iVar1); iVar1 != 0; iVar1 = get_field_at_offset_0x28(iVar1)) {
             check_kernel_call_success_10459fea(0x32);

@@ -20,6 +20,6 @@ uint32_t call_helper_on_field_0x24(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = dispatch_class_state_two_or_three(*(uint32_t *)(param_1 + 0x24));
+  uVar1 = battery_monitor_get_active_level(*(uint32_t *)(param_1 + 0x24));
   return uVar1;
 }

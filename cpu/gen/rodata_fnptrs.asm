@@ -10740,23 +10740,23 @@
 	.SECTION	FP_105b6e28, CONST, LOCATE=0x105b6e28
 	.DATA.L	_top_lcd_ctrl_on_timer
 	.SECTION	FP_105b6e80, CONST, LOCATE=0x105b6e80
-	.DATA.L	_empty_stub_104aa5c2
+	.DATA.L	_battery_monitor_shutdown
 	.SECTION	FP_105b6e88, CONST, LOCATE=0x105b6e88
-	.DATA.L	_return_1_stub_104aa5c4
+	.DATA.L	_battery_monitor_on_event_noop
 	.SECTION	FP_105b6e90, CONST, LOCATE=0x105b6e90
-	.DATA.L	_handle_event_0x90001
+	.DATA.L	_battery_monitor_on_batt_event
 	.SECTION	FP_105b6e98, CONST, LOCATE=0x105b6e98
-	.DATA.L	_handle_event_0x1020002
+	.DATA.L	_battery_monitor_on_batt_reply
 	.SECTION	FP_105b6ea8, CONST, LOCATE=0x105b6ea8
-	.DATA.L	_cls_105b6e5c_delete
+	.DATA.L	_battery_monitor_delete
 	.SECTION	FP_105b6eb0, CONST, LOCATE=0x105b6eb0
-	.DATA.L	_return_1_stub_104aa5c4
+	.DATA.L	_battery_monitor_on_event_noop
 	.SECTION	FP_105b6eb8, CONST, LOCATE=0x105b6eb8
-	.DATA.L	_handle_event_0x90001
+	.DATA.L	_battery_monitor_on_batt_event
 	.SECTION	FP_105b6ec8, CONST, LOCATE=0x105b6ec8
-	.DATA.L	_cls_105b6e5c_delete
+	.DATA.L	_battery_monitor_delete
 	.SECTION	FP_105b6ed0, CONST, LOCATE=0x105b6ed0
-	.DATA.L	_handle_event_0x1020002
+	.DATA.L	_battery_monitor_on_batt_reply
 	.SECTION	FP_105b7230, CONST, LOCATE=0x105b7230
 	.DATA.L	_cls_105b71d4_delete
 	.SECTION	FP_105b7238, CONST, LOCATE=0x105b7238

@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b6e5c_delete(cls_105b6e5c *param_1,uint param_2)
+void battery_monitor_delete(cls_105b6e5c *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b6e5c *)0x0) {

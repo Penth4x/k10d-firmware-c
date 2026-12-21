@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "cpucom_batt_info.h"
 
-uint32_t query_class_state_value_104aa7c2(int param_1)
+uint32_t battery_monitor_get_grip_level(int param_1)
 
 {
   int iVar1;

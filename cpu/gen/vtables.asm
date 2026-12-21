@@ -6522,11 +6522,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b6e5c_delete
+	.DATA.L	_battery_monitor_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_buffer_104aa552
+	.DATA.L	_battery_monitor_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_104aa5be
+	.DATA.L	_battery_monitor_is_ready
 	.SECTION	VT_105b703c, CONST, LOCATE=0x105b703c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

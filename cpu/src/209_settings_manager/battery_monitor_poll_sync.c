@@ -17,7 +17,7 @@
 #include "funcs.h"
 #include "cpucom_batt_channel.h"
 
-int send_command_and_wait_ack(int param_1)
+int battery_monitor_poll_sync(int param_1)
 
 {
   int iVar1;

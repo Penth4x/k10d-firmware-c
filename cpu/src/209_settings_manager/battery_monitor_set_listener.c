@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t set_field_at_offset_0x14_104aa6e2(void *param_1,uint32_t param_2)
+uint32_t battery_monitor_set_listener(void *param_1,uint32_t param_2)
 
 {
   *(uint32_t *)((int)param_1 + 0x14) = param_2;

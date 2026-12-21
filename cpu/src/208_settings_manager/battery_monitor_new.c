@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * cls_105b6e5c_new(uint32_t *param_1)
+uint32_t * battery_monitor_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||

@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "cpucom_batt_info.h"
 
-uint32_t dispatch_class_state_two_or_three(int param_1)
+uint32_t battery_monitor_get_active_level(int param_1)
 
 {
   int iVar1;
@@ -28,10 +28,10 @@ uint32_t dispatch_class_state_two_or_three(int param_1)
   iVar1 = cpucom_batt_info_get_field((CpucomBattInfo *)(uintptr_t)(acStack_14),0);
   uVar2 = 0;
   if (iVar1 == 2) {
-    uVar2 = query_class_property_value(param_1);
+    uVar2 = battery_monitor_get_body_level(param_1);
   }
   else if (iVar1 == 3) {
-    uVar2 = query_class_state_value_104aa7c2(param_1);
+    uVar2 = battery_monitor_get_grip_level(param_1);
   }
   cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)(acStack_14),2);
   return uVar2;

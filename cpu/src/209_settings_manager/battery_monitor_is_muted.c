@@ -1,4 +1,4 @@
-/* @k10d store_byte_at_offset_0x18 @ 0x104aa6ea
+/* @k10d read_byte_at_offset_0x18_104aa6f0 @ 0x104aa6f0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 209_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,9 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void store_byte_at_offset_0x18(int param_1,uint8_t param_2)
+uint8_t battery_monitor_is_muted(int param_1)
 
 {
-  *(uint8_t *)(param_1 + 0x18) = param_2;
-  return;
+  return *(uint8_t *)(param_1 + 0x18);
 }

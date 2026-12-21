@@ -152,7 +152,7 @@ void ec_init_build_graph(void *param_1)
   else {
     iVar5 = *(int *)((int)param_1 + 4) + 4;
   }
-  set_field_at_offset_0x14_104aa6e2(*(void **)(iVar1 + 8),iVar5);
+  battery_monitor_set_listener(*(void **)(iVar1 + 8),iVar5);
   uVar2 = (uintptr_t)(cls_105b55d4_new(0,1));
   *(uint32_t *)((int)param_1 + 0x34) = uVar2;
   piVar3 = (int *)heap_alloc((void *)0x40);

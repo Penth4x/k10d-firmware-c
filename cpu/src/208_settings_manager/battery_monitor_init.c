@@ -8,7 +8,7 @@
 #include "cpucom_batt_channel.h"
 #include "cpucom_channel_mgr.h"
 
-uint32_t init_object_with_heap_buffer_104aa552(cls_105b6e5c *param_1)
+uint32_t battery_monitor_init(cls_105b6e5c *param_1)
 
 {
   int iVar1;

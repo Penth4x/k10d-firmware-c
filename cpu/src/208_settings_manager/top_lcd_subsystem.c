@@ -39,7 +39,7 @@ void top_lcd_subsystem_init(TopLcdSubsystem *self)
   piVar1 = (int *)heap_alloc((void *)0x24);
   self->batt_mon = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_105b6e5c_new(piVar1);
+    battery_monitor_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   return;

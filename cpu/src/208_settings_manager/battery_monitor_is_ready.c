@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t return_one_stub_104aa5be(void)
+uint32_t battery_monitor_is_ready(void)
 
 {
   return 1;
