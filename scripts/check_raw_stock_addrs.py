@@ -224,12 +224,14 @@ def check(elf_path, bin_path, root, stock_bin, extents_path):
                     else:
                         break
 
-        # 3b. All Cfront vtables referenced by cls_*_new / cls_*_delete
+        # 3b. All Cfront vtables referenced by *_new / *_delete (multi-function class aware)
+        sys.path.insert(0, HERE)
+        import k10d_headers
         vt_bases = set()
         rx_vt = re.compile(r'0x(105[5-9a-fA-F][0-9a-fA-F]{4}|106[0-2][0-9a-fA-F]{4})')
-        for pat in ('cpu/src/*/*_new.c', 'cpu/src/*/*_delete.c'):
-            for fp in glob.glob(os.path.join(root, pat)):
-                for m in rx_vt.finditer(open(fp, errors='replace').read()):
+        for fn in k10d_headers.all_c_functions(os.path.join(root, 'cpu', 'src')):
+            if fn.c_name.endswith(('_new', '_delete')) or fn.orig_name.endswith(('_new', '_delete')):
+                for m in rx_vt.finditer(fn.text):
                     a = int(m.group(1), 16)
                     if (a & 3) == 0:
                         vt_bases.add(a)

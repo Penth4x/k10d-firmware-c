@@ -277,11 +277,22 @@ def iter_c_functions(path, strict=True):
         yield CFunction(orig_name, parsed_name, orig_va, rom_va, path, ftxt)
 
 
-def all_c_functions(src_root=None, strict=True):
-    """Yield CFunction across all cpu/src/*/*.c files in deterministic sorted order."""
+def all_c_files(src_root=None):
+    """Return sorted list of all cpu/src C source files at any nesting depth >= 1.
+
+    Uses `cpu/src/*/**/*.c` (recursive) so 1-level logical dirs (`cpu/src/usb/*.c`),
+    legacy `NNN_*` dirs, and 2+-level nested dirs (`cpu/src/gui/widgets/*.c`) are
+    all covered uniformly while top-level non-compiled stubs (`cpu/src/__frv_stub.c`)
+    are excluded — matching Makefile.gnu's `find cpu/src -mindepth 2 -name '*.c'`.
+    """
     if src_root is None:
         src_root = os.path.join(ROOT, "cpu", "src")
-    for path in sorted(glob.glob(os.path.join(src_root, "**", "*.c"), recursive=True)):
+    return sorted(glob.glob(os.path.join(src_root, "*", "**", "*.c"), recursive=True))
+
+
+def all_c_functions(src_root=None, strict=True):
+    """Yield CFunction across all cpu/src/*/**/*.c files in deterministic sorted order."""
+    for path in all_c_files(src_root):
         yield from iter_c_functions(path, strict=strict)
 
 
@@ -311,7 +322,7 @@ def all_header_files(root=None):
 
 def source_files(c=True, asm=True):
     fs = []
-    if c: fs += glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c"))
+    if c: fs += all_c_files()
     if asm: fs += [p for p in glob.glob(os.path.join(ROOT, "cpu", "gen", "*.asm"))
                    if os.path.basename(p) != "syms.asm"]
     return sorted(fs)
@@ -389,8 +400,19 @@ int (*(*nested_fnptr_ret(int a))(int))(void)
     finally:
         os.remove(bp)
 
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "sub1", "nested"), exist_ok=True)
+        os.makedirs(os.path.join(td, "sub2"), exist_ok=True)
+        open(os.path.join(td, "__top_stub.c"), "w").write("/* top-level stub */\n")
+        open(os.path.join(td, "sub2", "one.c"), "w").write("/* @k10d a @ 0x10400000 @end */\nvoid a(void){}\n")
+        open(os.path.join(td, "sub1", "nested", "two.c"), "w").write("/* @k10d b @ 0x10400010 @end */\nvoid b(void){}\n")
+        found = [os.path.relpath(x, td) for x in all_c_files(td)]
+        assert found == ["sub1/nested/two.c", "sub2/one.c"], f"all_c_files depth test failed: {found}"
+        fns_td = [fn.c_name for fn in all_c_functions(td)]
+        assert fns_td == ["b", "a"], f"all_c_functions depth test failed: {fns_td}"
+
     total = sum(1 for _ in all_c_functions(strict=True))
-    print(f"k10d_headers --self-test: PASS (adversarial 5/5 + strict=True over all {total} C functions)")
+    print(f"k10d_headers --self-test: PASS (adversarial 6/6 + recursive depth + strict=True over all {total} C functions)")
     return 0
 
 

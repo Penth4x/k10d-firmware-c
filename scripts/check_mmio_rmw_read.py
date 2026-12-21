@@ -29,7 +29,7 @@ import sys
 def load_functions(src_root):
     import k10d_headers
     funcs = []
-    for p in sorted(glob.glob(os.path.join(src_root, "*/*.c"))):
+    for p in k10d_headers.all_c_files(src_root):
         for nm, va in k10d_headers.entries(p):
             funcs.append((va, nm, p))
     funcs.sort()

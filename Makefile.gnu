@@ -86,7 +86,7 @@ GEN      = $(filter-out cpu/gen/lib911_thunks.asm,$(wildcard cpu/gen/*.asm))
 # lib911_thunks.asm is Softune-only (.PROGRAM pseudo-op); the GNU build instead
 # compiles the restored decompiled runtime (gnu-compat/runtime/) + C-name
 # shims (gnu-compat/cnames.c) — GNU-side code only, no stock-address jumps.
-CSRC     = $(wildcard cpu/src/*/*.c)
+CSRC    := $(shell find cpu/src -mindepth 2 -name '*.c' | sort)
 OUT      = gnu-out
 COBJ     = $(OUT)/obj
 GENOBJ   = $(OUT)/genobj
@@ -145,12 +145,12 @@ $(OUT)/firmware_gnu.elf: $(COBJS) $(GENOBJS) $(SHIMOBJ) $(RUNTIMEOBJ) $(CNAMESOB
 	@echo "Gen objects: $(shell find $(GENOBJ) -name '*.o' ! -name '*.FAIL' 2>/dev/null | wc -l) / $(words $(GEN))"
 	@echo "C failures:  $(shell find $(COBJ) -name '*.FAIL' 2>/dev/null | wc -l)"
 	@echo "Gen failures:$(shell find $(GENOBJ) -name '*.FAIL' 2>/dev/null | wc -l)"
-	@echo "incompatible-pointer-types warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'incompatible pointer type')"
-	@echo "implicit-function-declaration warnings: $(shell cat $(COBJ)/*/*.err 2>/dev/null | grep -c 'implicit declaration')"
+	@echo "incompatible-pointer-types warnings: $(shell find $(COBJ) -name '*.err' -exec cat {} + 2>/dev/null | grep -c 'incompatible pointer type')"
+	@echo "implicit-function-declaration warnings: $(shell find $(COBJ) -name '*.err' -exec cat {} + 2>/dev/null | grep -c 'implicit declaration')"
 	@n=$$(find $(COBJ) $(GENOBJ) -name '*.FAIL' | wc -l); \
 	if [ $$n -ne 0 ]; then echo "BUILD FAILED: $$((n)) object(s) did not compile; not linking"; rm -f $@; exit 1; fi
-	@# Link all objects — use a RESPONSE FILE (too many for argv), listing only .o files matching current cpu/src/*/*.c and cpu/gen/*.asm so deleted/renamed .c files never leave stale .o in the link
-	@python3 -c 'import pathlib; r=pathlib.Path("."); c=[str(pathlib.Path("$(COBJ)")/p.relative_to("cpu/src").with_suffix(".o")) for p in r.glob("cpu/src/*/*.c")]; g=[str(pathlib.Path("$(GENOBJ)")/p.with_suffix(".o").name) for p in r.glob("cpu/gen/*.asm") if p.name!="lib911_thunks.asm"]; pathlib.Path("$(OUT)/objects.lst.tmp").write_text("\n".join(sorted(c+g))+"\n")'
+	@# Link all objects — use a RESPONSE FILE (too many for argv), listing only .o files matching current cpu/src/*/**/*.c and cpu/gen/*.asm so deleted/renamed .c files never leave stale .o in the link
+	@python3 -c 'import pathlib; r=pathlib.Path("."); c=[str(pathlib.Path("$(COBJ)")/p.relative_to("cpu/src").with_suffix(".o")) for p in r.glob("cpu/src/*/**/*.c")]; g=[str(pathlib.Path("$(GENOBJ)")/p.with_suffix(".o").name) for p in r.glob("cpu/gen/*.asm") if p.name!="lib911_thunks.asm"]; pathlib.Path("$(OUT)/objects.lst.tmp").write_text("\n".join(sorted(c+g))+"\n")'
 	@echo "$(SHIMOBJ)" >> $(OUT)/objects.lst.tmp; \
 	for o in $(RUNTIMEOBJ) $(CNAMESOBJ) $(BRIDGEOBJ) $(ALIASOBJ); do echo "$$o" >> $(OUT)/objects.lst.tmp; done; \
 	awk '!seen[$$0]++' $(OUT)/objects.lst.tmp > $(OUT)/objects.lst; \

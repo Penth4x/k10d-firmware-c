@@ -329,7 +329,8 @@ def check_source_split_fields(root: str):
         if misaligned_externs
         else None
     )
-    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+    import k10d_headers
+    for p in k10d_headers.all_c_files(os.path.join(root, "cpu", "src")):
         t = open(p, errors="replace").read()
         rel = os.path.relpath(p, root)
         if mis_pat:
@@ -387,7 +388,7 @@ def check_binary(root: str, elf_path: str, stock_path: str, nm_bin: str):
 
     import k10d_headers
     va_list = []
-    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+    for p in k10d_headers.all_c_files(os.path.join(root, "cpu", "src")):
         rel = os.path.relpath(p, root)
         for nm, va in k10d_headers.entries(p):
             va_list.append((va, nm, rel))

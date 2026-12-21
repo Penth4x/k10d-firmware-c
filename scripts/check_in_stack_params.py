@@ -119,20 +119,23 @@ def check(root, stock_bin):
     os.environ['K10D_BIN'] = stock_bin
     issues = []
 
-    # 1. Scan all C and header files for in_stack_* placeholders
-    n_files = 0
-    for pat in ('cpu/src/*/*.c', 'cpu/include/*.h', 'gnu-compat/*.c', 'gnu-compat/runtime/*.c'):
-        for fp in sorted(glob.glob(os.path.join(root, pat))):
-            n_files += 1
-            rel = os.path.relpath(fp, root)
-            clean = _strip_c_comments(open(fp, errors='replace').read())
-            ms = sorted(set(_RE_IN_STACK.findall(clean)))
-            if ms:
-                issues.append(('IN_STACK_PLACEHOLDER', rel, f'{len(ms)} identifier(s): {", ".join(ms[:6])}'))
-
-    # 2. Parse ALL cpu/include/*.h prototypes (funcs.h + per-class headers)
+    # 1. Scan all C and header files for in_stack_* placeholders (recursive cpu/src/*/**/*.c)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import k10d_headers
+    src_root = os.path.join(root, 'cpu/src')
+    scan_files = list(k10d_headers.all_c_files(src_root))
+    for pat in ('cpu/include/*.h', 'gnu-compat/*.c', 'gnu-compat/runtime/*.c'):
+        scan_files.extend(sorted(glob.glob(os.path.join(root, pat))))
+    n_files = 0
+    for fp in scan_files:
+        n_files += 1
+        rel = os.path.relpath(fp, root)
+        clean = _strip_c_comments(open(fp, errors='replace').read())
+        ms = sorted(set(_RE_IN_STACK.findall(clean)))
+        if ms:
+            issues.append(('IN_STACK_PLACEHOLDER', rel, f'{len(ms)} identifier(s): {", ".join(ms[:6])}'))
+
+    # 2. Parse ALL cpu/include/*.h prototypes (funcs.h + per-class headers)
     proto_info = {}
     for hp in k10d_headers.all_header_files(root):
         hdr_clean = _strip_c_comments(open(hp, errors='replace').read())
@@ -140,9 +143,8 @@ def check(root, stock_bin):
             nm = m.group(1)
             proto_info[nm] = _parse_params(m.group(2))
 
-    # 3. Parse ALL cpu/src/*/*.c function definitions via canonical k10d_headers.all_c_functions
+    # 3. Parse ALL cpu/src/*/**/*.c function definitions via canonical k10d_headers.all_c_functions
     c_defs = {}
-    src_root = os.path.join(root, 'cpu/src')
     for fn in k10d_headers.all_c_functions(src_root):
         rel = os.path.relpath(fn.path, root)
         nm, va = fn.c_name, fn.orig_va
@@ -179,11 +181,65 @@ def check(root, stock_bin):
     return issues, n_files, len(c_defs), n_stack_callees
 
 
+def run_self_test(stock_bin):
+    """Known-answer self-test covering all 3 invariants on nested multi-function sources."""
+    import tempfile
+    # Stock VA 0x100112a4 reads 1 stack-param slot above enter frame (needs >= 5 params)
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, 'cpu', 'src', 'sub', 'deep')
+        inc = os.path.join(td, 'cpu', 'include')
+        os.makedirs(nested, exist_ok=True)
+        os.makedirs(inc, exist_ok=True)
+        open(os.path.join(inc, 'test_cls.h'), 'w').write(
+            'int cls_arity_bad(int a, int b);\n'
+            'int cls_stk_short(int a, int b, int c, int d);\n'
+        )
+        open(os.path.join(nested, 'test_cls.c'), 'w').write(
+            '/* @k10d fn_ok @ 0x10008000 @end */\n'
+            'int fn_ok(int a) { return a; }\n\n'
+            '/* @k10d fn_instk @ 0x10008040 @end */\n'
+            'int fn_instk(int a) { return a + in_stack_00000010; }\n\n'
+            '/* @k10d fn_arity @ 0x10008080 @end */\n'
+            'int cls_arity_bad(int a) { return a; }\n\n'
+            '/* @k10d fn_stk @ 0x100112a4 @end */\n'
+            'int cls_stk_short(int a, int b, int c, int d) { return a+b+c+d; }\n'
+        )
+        issues, _, _, _ = check(td, stock_bin)
+        kinds = {x[0] for x in issues}
+        assert 'IN_STACK_PLACEHOLDER' in kinds, f'Missed IN_STACK_PLACEHOLDER: {issues}'
+        assert 'PROTO_ARITY_MISMATCH' in kinds, f'Missed PROTO_ARITY_MISMATCH: {issues}'
+        assert 'CALLEE_STACK_SHORTFALL' in kinds, f'Missed CALLEE_STACK_SHORTFALL: {issues}'
+
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, 'cpu', 'src', 'sub', 'deep')
+        inc = os.path.join(td, 'cpu', 'include')
+        os.makedirs(nested, exist_ok=True)
+        os.makedirs(inc, exist_ok=True)
+        open(os.path.join(inc, 'good_cls.h'), 'w').write(
+            'int cls_stk_ok(int a, int b, int c, int d, int e);\n'
+        )
+        open(os.path.join(nested, 'good_cls.c'), 'w').write(
+            '/* @k10d fn_ok @ 0x10008000 @end */\n'
+            'int fn_ok(int a) { return a; }\n\n'
+            '/* @k10d fn_stk @ 0x100112a4 @end */\n'
+            'int cls_stk_ok(int a, int b, int c, int d, int e) { return a+b+c+d+e; }\n'
+        )
+        issues, _, _, _ = check(td, stock_bin)
+        assert not issues, f'False-flagged clean nested multi-func file: {issues}'
+
+    print('PASS: check_in_stack_params --self-test: 4/4 known-answer tests passed (3 BAD classes caught + GOOD clean)')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description='Check for in_stack_* placeholders and callee stack-param shortfalls.')
     ap.add_argument('--root', default=DEFAULT_ROOT, help='Repository root')
     ap.add_argument('--stock', default=DEFAULT_STOCK, help='Stock FWDC162B.BIN')
+    ap.add_argument('--self-test', action='store_true', help='Run known-answer self-test and exit')
     args = ap.parse_args()
+
+    if args.self_test:
+        sys.exit(run_self_test(args.stock))
 
     issues, n_files, n_defs, n_stk = check(args.root, args.stock)
     if issues:

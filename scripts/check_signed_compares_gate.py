@@ -197,7 +197,7 @@ def check_binary_vs_stock(root: str, elf_path: str, stock_path: str, nm_bin: str
 
     import k10d_headers
     va_list = []
-    for fn_path in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+    for fn_path in k10d_headers.all_c_files(os.path.join(root, "cpu", "src")):
         rel = os.path.relpath(fn_path, root)
         for nm, va in k10d_headers.entries(fn_path):
             va_list.append((va, nm, rel))

@@ -367,7 +367,7 @@ def main():
     live_cache = {}
 
     import k10d_headers
-    files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
+    files = k10d_headers.all_c_files(os.path.join(root, "cpu", "src"))
     hits = []
     scanned = 0
     for p in files:

@@ -119,15 +119,8 @@ def stock_reads_entry_reg(va, hi, reg):
     return False
 
 
-def main():
-    ap = argparse.ArgumentParser(description="HARD gate guard for bogus param_xN parameters (task #12).")
-    ap.add_argument("--root", default=DEFAULT_ROOT)
-    ap.add_argument("--stock", default="/home/memorai/k10d-re/FWDC162B.BIN")
-    args = ap.parse_args()
-
-    root = os.path.abspath(args.root)
-    frdis.FW = open(args.stock, "rb").read()
-
+def scan_tree(root, stock_path, src_root=None):
+    frdis.FW = open(stock_path, "rb").read()
     stock = {}
     tsv = os.path.join(root, "scripts", "data", "stock_functions.tsv")
     for l in open(tsv):
@@ -139,9 +132,10 @@ def main():
 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import k10d_headers
-    src_root = os.path.join(root, "cpu", "src")
+    if src_root is None:
+        src_root = os.path.join(root, "cpu", "src")
+    files = k10d_headers.all_c_files(src_root)
     all_fns = list(k10d_headers.all_c_functions(src_root))
-    files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
     checked = 0
     bad = []
     for fn in all_fns:
@@ -168,13 +162,61 @@ def main():
                     dead_regs.append(f"param_x{k}(r{4 + k})")
         if dead_regs:
             bad.append((os.path.relpath(fn.path, root), name, va, dead_regs))
+    return bad, checked, len(files)
+
+
+def run_self_test(root, stock_path):
+    """Known-answer self-test on multi-function nested-dir C files with real stock VAs."""
+    import tempfile
+    # 0x10008000: r4 live on entry; 0x1000cd5a: r4 overwritten before use in stock
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, "sub", "deep")
+        os.makedirs(nested, exist_ok=True)
+        # 1. BAD: fn #2 uses dead-at-entry param_x0 (r4 @ 0x1000cd5a)
+        open(os.path.join(nested, "mixed.c"), "w").write(
+            "/* @k10d ok_fn @ 0x10008000 @end */\n"
+            "int ok_fn(int param_x0)\n{\n    return param_x0 + 1;\n}\n\n"
+            "/* @k10d dead_fn @ 0x1000cd5a @end */\n"
+            "int renamed_dead_fn(int param_x0)\n{\n    return param_x0 + 2;\n}\n"
+        )
+        bad, checked, nfiles = scan_tree(root, stock_path, src_root=td)
+        assert nfiles == 1 and checked == 2, f"Expected 1 file / 2 checked, got {nfiles}/{checked}"
+        assert len(bad) == 1 and bad[0][1] == "renamed_dead_fn" and bad[0][3] == ["param_x0(r4)"], f"Unexpected bad: {bad}"
+
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, "sub", "deep")
+        os.makedirs(nested, exist_ok=True)
+        # 2. GOOD: only live-at-entry param_x0
+        open(os.path.join(nested, "clean.c"), "w").write(
+            "/* @k10d ok_fn @ 0x10008000 @end */\n"
+            "int ok_fn(int param_x0)\n{\n    return param_x0 + 1;\n}\n"
+        )
+        bad, checked, _ = scan_tree(root, stock_path, src_root=td)
+        assert checked == 1 and not bad, f"False-flagged live param_x0: {bad}"
+
+    print("PASS: check_bogus_param_x --self-test: 2/2 known-answer tests passed (dead fn #2 caught, live fn #1 clean)")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="HARD gate guard for bogus param_xN parameters (task #12).")
+    ap.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--stock", default="/home/memorai/k10d-re/FWDC162B.BIN")
+    ap.add_argument("--self-test", action="store_true", help="Run known-answer self-test and exit")
+    args = ap.parse_args()
+
+    root = os.path.abspath(args.root)
+    if args.self_test:
+        return run_self_test(root, args.stock)
+
+    bad, checked, nfiles = scan_tree(root, args.stock)
 
     if bad:
-        print(f"FAIL: check_bogus_param_x: {len(bad)} function(s) use dead-at-entry param_xN (checked {checked} param_x functions across {len(files)} files)")
+        print(f"FAIL: check_bogus_param_x: {len(bad)} function(s) use dead-at-entry param_xN (checked {checked} param_x functions across {nfiles} files)")
         for rel, name, va, regs in bad:
             print(f"  [BOGUS_PARAM_X] {rel} ({name} @ 0x{va:08x}): {', '.join(regs)} overwritten before use in stock")
         return 1
-    print(f"PASS: check_bogus_param_x: 0 bogus param_xN across {checked} param_x functions ({len(files)} C files)")
+    print(f"PASS: check_bogus_param_x: 0 bogus param_xN across {checked} param_x functions ({nfiles} C files)")
     return 0
 
 

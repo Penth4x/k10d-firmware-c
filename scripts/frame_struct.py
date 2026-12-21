@@ -105,7 +105,7 @@ def rewrite(src):
     return src[:i] + body + src[j:]
 
 
-def check_sizeof():
+def check_sizeof(src_root=None, quiet=False):
     """Verify every frame_ / _cfg_ struct does not exceed its stock frame size and has no dangerous split pairs."""
     import subprocess
     sys.path.insert(0, HERE)
@@ -115,7 +115,8 @@ def check_sizeof():
     # Collect all functions with frame_ / _cfg_ structs (multi-function aware)
     jobs = []
     adj_bad = []
-    src_root = os.path.join(ROOT, TREE, "src")
+    if src_root is None:
+        src_root = os.path.join(ROOT, TREE, "src")
     for fn in k10d_headers.all_c_functions(src_root):
         txt = fn.text
         if "_cfg_" not in txt and "frame_" not in txt:
@@ -183,20 +184,79 @@ json.dump(out, sys.stdout)
         fsz = fsizes.get(addr, 0)
         if fsz and (hi - lo) > fsz + 4:
             over.append((rel, name, hi - lo, fsz))
-    print("frame_struct --check-sizeof: %d structs checked, %d exceed stock frame, %d dangerous adjacent split pairs"
-          % (len(jobs), len(over), len(adj_bad)))
-    for x in over:
-        print("  OVER: %s %s: %d B > stock frame %d B" % x)
-    for x in adj_bad:
-        print("  SPLIT: %s %s(%s..%s) + %s last=%s" % x)
+    if not quiet:
+        print("frame_struct --check-sizeof: %d structs checked, %d exceed stock frame, %d dangerous adjacent split pairs"
+              % (len(jobs), len(over), len(adj_bad)))
+        for x in over:
+            print("  OVER: %s %s: %d B > stock frame %d B" % x)
+        for x in adj_bad:
+            print("  SPLIT: %s %s(%s..%s) + %s last=%s" % x)
     return 1 if (over or adj_bad) else 0
 
+
+def run_self_test():
+    """Known-answer self-test for frame_struct --check-sizeof on multi-function nested-dir sources."""
+    import tempfile
+    # Stock VA 0x1000cda6 has a real 32-byte enter frame in FWDC162B.BIN
+    va = "0x1000cda6"
+    # 1. BAD: fn #2 in 2-level nested multi-func .c exceeds 32B stock frame (0x100 = 256B > 36B)
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, "sub", "deep")
+        os.makedirs(nested, exist_ok=True)
+        open(os.path.join(nested, "over.c"), "w").write(
+            "/* @k10d helper @ 0x10008000 @end */\nvoid helper(void) {}\n\n"
+            f"/* @k10d bad_over @ {va} @end */\n"
+            "void renamed_over(void) {\n"
+            "  /* stock frame offsets 0x100..0x0 */\n"
+            "  struct { uint8_t buf[256]; } frame_;\n"
+            "  (void)frame_;\n"
+            "}\n"
+        )
+        assert check_sizeof(src_root=td, quiet=True) == 1, "Failed to flag OVER stock frame in fn #2"
+
+    # 2. BAD: dangerous adjacent split pair (_cfg_1 + _cfg_2 with [4]; tail) in fn #2
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, "sub", "deep")
+        os.makedirs(nested, exist_ok=True)
+        open(os.path.join(nested, "split.c"), "w").write(
+            "/* @k10d helper @ 0x10008000 @end */\nvoid helper(void) {}\n\n"
+            f"/* @k10d bad_split @ {va} @end */\n"
+            "void renamed_split(void) {\n"
+            "  struct { /* SP-0x20 .. SP-0x10 */\n    uint8_t a[4];\n  } _cfg_1;\n"
+            "  struct { /* SP-0x10 .. SP-0x00 */\n    int b;\n  } _cfg_2;\n"
+            "  (void)_cfg_1; (void)_cfg_2;\n"
+            "}\n"
+        )
+        assert check_sizeof(src_root=td, quiet=True) == 1, "Failed to flag dangerous adjacent SPLIT pair in fn #2"
+
+    # 3. GOOD: fits within 32B stock frame, no split pair
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, "sub", "deep")
+        os.makedirs(nested, exist_ok=True)
+        open(os.path.join(nested, "good.c"), "w").write(
+            "/* @k10d helper @ 0x10008000 @end */\nvoid helper(void) {}\n\n"
+            f"/* @k10d good_fn @ {va} @end */\n"
+            "void renamed_good(void) {\n"
+            "  /* stock frame offsets 0x20..0x0 */\n"
+            "  struct { int a; int b; } frame_;\n"
+            "  (void)frame_;\n"
+            "}\n"
+        )
+        assert check_sizeof(src_root=td, quiet=True) == 0, "False-flagged valid frame_ struct"
+
+    print("PASS: frame_struct --self-test: 3/3 known-answer tests passed (OVER, SPLIT, GOOD in nested multi-func)")
+    return 0
+
+
 def main():
+    if '--self-test' in sys.argv:
+        sys.exit(run_self_test())
     if '--check-sizeof' in sys.argv:
         sys.exit(check_sizeof())
     apply = '--apply' in sys.argv; only = set(a for a in sys.argv[1:] if not a.startswith('--'))
     counts = {'rewrite': 0, 'refuse': 0}
-    for f in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
+    import k10d_headers
+    for f in k10d_headers.all_c_files(os.path.join(ROOT, TREE, 'src')):
         nm = os.path.basename(f)[:-2]
         if only and nm not in only: continue
         src = open(f, errors='replace').read()

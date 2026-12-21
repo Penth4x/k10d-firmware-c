@@ -31,7 +31,9 @@ def check_one(path):
     return os.path.relpath(path, ROOT), hits
 
 def main():
-    files = [f for f in sorted(glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c")))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = [f for f in k10d_headers.all_c_files(os.path.join(ROOT, "cpu", "src"))
              if "extraout_" in open(f, errors="replace").read()]
     bad = []
     with ThreadPoolExecutor(max_workers=min(32, os.cpu_count() or 8)) as ex:

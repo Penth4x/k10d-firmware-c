@@ -414,17 +414,91 @@ def stock_has_register_only_spin(insns):
     return False
 
 
+def run_self_test():
+    """Known-answer adversarial self-test for hoisted-poll detection and multi-function lookup."""
+    # 1. BAD: direct self-branch (GCC hoisted polling loop into `bra .`)
+    bad_sb = {"_hoisted_sb": [(0x10840000, "e0 00", "bra", "10840000")]}
+    s1 = scan_elf_suspects(bad_sb)
+    assert "hoisted_sb" in s1 and s1["hoisted_sb"][0][0] == "self_branch", f"Missed self_branch: {s1}"
+
+    # 2. BAD: multi-insn loadless loop with invariant exit condition (r4 never written in loop)
+    bad_inv = {"_hoisted_inv": [
+        (0x10840010, "a4 00", "cmp", "#0, r4"),
+        (0x10840012, "e3 fe", "bne", "10840010"),
+        (0x10840014, "97 20", "ret", ""),
+    ]}
+    s2 = scan_elf_suspects(bad_inv)
+    assert "hoisted_inv" in s2 and s2["hoisted_inv"][0][0] == "loadless_invariant_exit", f"Missed loadless_invariant_exit: {s2}"
+
+    # 3. BAD: multi-insn loadless infinite loop (no exit edge)
+    bad_inf = {"_hoisted_inf": [
+        (0x10840020, "9f a0", "nop", ""),
+        (0x10840022, "e0 fe", "bra", "10840020"),
+    ]}
+    s3 = scan_elf_suspects(bad_inf)
+    assert "hoisted_inf" in s3 and s3["hoisted_inf"][0][0] == "loadless_infinite", f"Missed loadless_infinite: {s3}"
+
+    # 4. GOOD: real volatile polling loop reloads memory inside the cycle
+    good_poll = {"_real_poll": [
+        (0x10840030, "06 40", "ldub", "@r4, r0"),
+        (0x10840032, "a4 00", "cmp", "#0, r0"),
+        (0x10840034, "e3 fd", "bne", "10840030"),
+        (0x10840036, "97 20", "ret", ""),
+    ]}
+    s4 = scan_elf_suspects(good_poll)
+    assert not s4, f"False-flagged real polling loop: {s4}"
+
+    # 5. GOOD: counted loop mutates its tested register r5 inside the loop
+    good_cnt = {"_counted_loop": [
+        (0x10840040, "a6 f5", "add", "#-1, r5"),
+        (0x10840042, "a4 05", "cmp", "#0, r5"),
+        (0x10840044, "e3 fd", "bne", "10840040"),
+        (0x10840046, "97 20", "ret", ""),
+    ]}
+    s5 = scan_elf_suspects(good_cnt)
+    assert not s5, f"False-flagged counted loop: {s5}"
+
+    # 6. Multi-function nested-dir catalog isolation (fn #1 __halt() MUST NOT leak into fn #2)
+    with tempfile.TemporaryDirectory() as td:
+        nested = os.path.join(td, "sub", "deep")
+        os.makedirs(nested, exist_ok=True)
+        p = os.path.join(nested, "multi.c")
+        with open(p, "w") as f:
+            f.write(
+                "/* @k10d old_halt @ 0x10400000 @end */\n"
+                "void fn_with_halt(void) { __halt(); }\n\n"
+                "/* @k10d old_poll @ 0x10400020 @end */\n"
+                "void fn_no_halt(volatile int *p) { while (*p) {} }\n"
+            )
+        cat, _ = load_source_catalog(td)
+        assert "fn_with_halt" in cat and "fn_no_halt" in cat, f"Missing multi-func entries: {list(cat)}"
+        assert "__halt();" in cat["fn_with_halt"][2]
+        assert "__halt();" not in cat["fn_no_halt"][2], "Neighbor __halt() leaked into fn #2!"
+
+    print("PASS: check_hoisted_polls --self-test: 6/6 known-answer tests passed")
+    return 0
+
+
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     repo_root = os.path.dirname(script_dir)
 
     ap = argparse.ArgumentParser(description="Check FR30 ELF for GCC-hoisted polling loops.")
-    ap.add_argument("elf", help="Path to candidate firmware_gnu.elf")
+    ap.add_argument("elf", nargs="?", help="Path to candidate firmware_gnu.elf")
     ap.add_argument("--stock", default="/home/memorai/k10d-re/FWDC162B.BIN",
                     help="Path to stock FWDC162B.BIN")
     ap.add_argument("--src", default=os.path.join(repo_root, "cpu", "src"),
                     help="Path to cpu/src directory")
+    ap.add_argument("--self-test", action="store_true",
+                    help="Run known-answer unit tests and exit")
     args = ap.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+
+    if not args.elf:
+        print("FAIL: ELF argument required (or pass --self-test)", file=sys.stderr)
+        return 1
 
     objdump = find_objdump()
     if not os.path.isfile(args.elf):

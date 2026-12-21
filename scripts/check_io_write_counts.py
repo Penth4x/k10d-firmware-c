@@ -730,9 +730,10 @@ def check_elf(elf_path: str, stock_path: str, root: str, nm_path: str, objdump_p
 
     # 2. Main ROM (~16,000 functions)
     import k10d_headers
+    import k10d_headers
     all_entries = set()
     c_funcs = []
-    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+    for p in k10d_headers.all_c_files(os.path.join(root, "cpu", "src")):
         if "/000_ram_flasher/" in p:
             continue
         rel = os.path.relpath(p, root)
@@ -875,7 +876,7 @@ def run_legacy_source_mode(minmiss: int) -> int:
     nxt = {a: b for a, b in zip(S, S[1:])}
     rows = []
     import k10d_headers
-    for p in sorted(glob.glob(os.path.join(DEFAULT_ROOT, TREE, "src", "*", "*.c"))):
+    for p in k10d_headers.all_c_files(os.path.join(DEFAULT_ROOT, TREE, "src")):
         rel = os.path.relpath(p, DEFAULT_ROOT)
         for _nm, va, t in k10d_headers.iter_functions(p):
             s = stock_io_writes(va, nxt.get(va, va + 0x400))

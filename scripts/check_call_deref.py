@@ -652,7 +652,7 @@ def main():
 
     arity = _load_arity()
     stock_at = {}
-    for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
+    for f in k10d_headers.all_c_files(os.path.join(ROOT, TREE, 'src')):
         rel = os.path.relpath(f, ROOT)
         for nm, va in k10d_headers.entries(f):
             stock_at[nm] = (va, rel)
