@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "img_color_lut_loader.h"
 #include "object_base.h"
 #include "camera_settings_store.h"
@@ -134,8 +135,8 @@ uint32_t camera_settings_mgr_start(CameraSettingsMgr *self)
   bool bVar6;
   uint8_t uStack_9;
   
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
-  pvVar2 = (void *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
+  camera_model_info_new((int)&uStack_9);
+  pvVar2 = (void *)camera_model_info_get_maker_corp((uint32_t)(&uStack_9));
   iVar3 = compare_buffer_bytes(pvVar2, (void *)0x105ab95c/*ROM*/, 6);
   bVar6 = iVar3 != 0;
   iVar5 = 1;
@@ -163,7 +164,7 @@ uint32_t camera_settings_mgr_start(CameraSettingsMgr *self)
   iVar3 = *self->extra_store;
   uVar4 = (((vtbl_entry*)(iVar3))[3].fn)
                     ((void *)((int)self->extra_store + (int)((vtbl_entry*)(iVar3))[3].adj), 0);
-  heap_free_if_flagged(&uStack_9, 2);
+  camera_model_info_delete(&uStack_9, 2);
   return uVar4;
 }
 

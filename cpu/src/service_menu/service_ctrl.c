@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
@@ -2622,25 +2623,25 @@ void svc_ctrl_draw_fw_version(ServiceCtrl *self, int extended)
     uint8_t ver_obj;
   } frame_;
 
-  heap_alloc_one_byte_1045926e((int)&frame_.ver_obj);
+  camera_model_info_new((int)&frame_.ver_obj);
   if (extended == 0) {
-    v_hi = return_global_word_104592ce();
-    v_lo = return_global_word_104592ce();
+    v_hi = camera_model_info_get_fw_major();
+    v_lo = camera_model_info_get_fw_major();
     fmt = &DAT_105a9778/*ROM*/;
     format_string_to_buffer_10545140(frame_.text_buf, fmt, (int)(uint)v_hi >> 8, (int)(v_lo & 0xff));
   }
   else {
-    v_hi = return_global_word_104592ce();
-    v_lo = return_global_word_104592ce();
-    sub_hi = return_global_word_104592d8((uint32_t)&frame_.ver_obj);
-    sub_lo = return_global_word_104592d8((uint32_t)&frame_.ver_obj);
+    v_hi = camera_model_info_get_fw_major();
+    v_lo = camera_model_info_get_fw_major();
+    sub_hi = camera_model_info_get_fw_minor((uint32_t)&frame_.ver_obj);
+    sub_lo = camera_model_info_get_fw_minor((uint32_t)&frame_.ver_obj);
     fmt = &DAT_105a975c/*ROM*/;
     format_string_to_buffer_10545140(frame_.text_buf, fmt,
                                      (int)(uint)v_hi >> 8, (int)(v_lo & 0xff),
                                      sub_hi >> 8, (int)(sub_lo & 0xff));
   }
   svc_ctrl_draw_text_line(self, 4, 5, frame_.text_buf, 7, 0xff);
-  heap_free_if_flagged(&frame_.ver_obj, 2);
+  camera_model_info_delete(&frame_.ver_obj, 2);
   return;
 }
 

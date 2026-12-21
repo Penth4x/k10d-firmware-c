@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "makernote_sig_matcher.h"
 
 /* @k10d makernote_sig_matcher_get_instance @ 0x1049c3d6
@@ -94,8 +95,8 @@ MakernoteSigMatcher *makernote_sig_matcher_new(MakernoteSigMatcher *self)
     self->pad_04 = 0;
     self->aoc_sig_len = 4;
     self->aoc_ifd_off = 6;
-    heap_alloc_one_byte_1045926e((int)&str_key);
-    src_str = (char *)return_pentax_string_ptr((uint32_t)(&str_key));
+    camera_model_info_new((int)&str_key);
+    src_str = (char *)camera_model_info_get_maker_short((uint32_t)(&str_key));
     src_len = count_string_bytes(src_str);
     /* (len+1) truncated to 16 bits, +3, aligned down to 4, truncated to 16 bits */
     buf_size = (src_len + 1U & 0xffff) + 3;
@@ -104,8 +105,8 @@ MakernoteSigMatcher *makernote_sig_matcher_new(MakernoteSigMatcher *self)
     self->pentax_str = buf_ptr;
     fill_byte_array(buf_ptr, 0x20, (uint)self->pentax_len);
     dst_addr = (int)(uintptr_t)self->pentax_str;
-    src_addr = (uintptr_t)(return_pentax_string_ptr((uint32_t)(&str_key)));
-    src_str = (char *)return_pentax_string_ptr((uint32_t)(&str_key));
+    src_addr = (uintptr_t)(camera_model_info_get_maker_short((uint32_t)(&str_key)));
+    src_str = (char *)camera_model_info_get_maker_short((uint32_t)(&str_key));
     src_len = count_string_bytes(src_str);
     /* copy bytes backwards from src into dst until a null byte is reached */
     while (src_len != 0) {
@@ -118,7 +119,7 @@ MakernoteSigMatcher *makernote_sig_matcher_new(MakernoteSigMatcher *self)
     self->pad_0e = 0;
     self->pentax_sig_len = self->pentax_len;
     self->pentax_ifd_off = new_len;
-    heap_free_if_flagged(&str_key, 2);
+    camera_model_info_delete(&str_key, 2);
   }
   return self;
 }

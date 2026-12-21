@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "rom_product_info.h"
 
 uint32_t check_string_fits_buffer(uint32_t param_1,void *param_2,int param_3)
@@ -30,15 +31,15 @@ uint32_t check_string_fits_buffer(uint32_t param_1,void *param_2,int param_3)
   uint8_t uStack_9;
   
   uStack_10 = 0;
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
-  pcVar1 = (char *)return_pentax_string_ptr((uint32_t)(&uStack_9));
+  camera_model_info_new((int)&uStack_9);
+  pcVar1 = (char *)camera_model_info_get_maker_short((uint32_t)(&uStack_9));
   iVar2 = count_string_bytes(pcVar1);
   iVar3 = count_string_bytes((char *)0x105d6dd8/*ROM*/);
   pcVar1 = (char *)rom_info_get_model_name(&uStack_9);
   iVar4 = count_string_bytes(pcVar1);
   iVar4 = iVar2 + iVar3 + iVar4;
   if (iVar4 < param_3) {
-    pvVar5 = (void *)return_pentax_k10d_string_104592f4((uint32_t)(&uStack_9));
+    pvVar5 = (void *)camera_model_info_get_model_name((uint32_t)(&uStack_9));
     iVar2 = compare_byte_arrays(param_2,pvVar5,iVar4);
     if (iVar2 == 0) {
       uStack_10 = 1;
@@ -51,6 +52,6 @@ uint32_t check_string_fits_buffer(uint32_t param_1,void *param_2,int param_3)
     }
   }
 LAB_1051e39c:
-  heap_free_if_flagged(&uStack_9,2);
+  camera_model_info_delete(&uStack_9,2);
   return uStack_10;
 }

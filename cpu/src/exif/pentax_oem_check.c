@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "pentax_oem_check.h"
 
 /* @k10d pentax_oem_check_get_instance @ 0x104a184c
@@ -46,10 +47,10 @@ bool pentax_oem_check_is_pentax_make(void)
   int iVar2;
   uint8_t uStack_9;
   
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
-  pvVar1 = (void *)return_pentax_corp_string_ptr((int)&uStack_9);
+  camera_model_info_new((int)&uStack_9);
+  pvVar1 = (void *)camera_model_info_get_maker_corp((int)&uStack_9);
   iVar2 = compare_null_terminated_strings(pvVar1,(void *)0x105b60c8/*ROM*/);
-  heap_free_if_flagged(&uStack_9,2);
+  camera_model_info_delete(&uStack_9,2);
   return iVar2 == 0;
 }
 

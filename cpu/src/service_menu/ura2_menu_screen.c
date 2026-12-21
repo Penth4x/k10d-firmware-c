@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "key_check_screen.h"
 #include "service_ctrl.h"
 #include "svc_screen_base.h"
@@ -242,7 +243,7 @@ Ura2MenuScreen *ura2_menu_render(Ura2MenuScreen *self, uint32_t arg2, uint32_t a
   row_idx = self_words[0x11];
   ok_flag = ura2_menu_get_lr_flag(self);
   lr_flag = ura2_menu_get_ok_flag(self);
-  heap_alloc_one_byte_1045926e((int)&frame_.drive_obj);
+  camera_model_info_new((int)&frame_.drive_obj);
   frame_.ret_screen = self_words;
   if (lr_flag == '\0') {
     if ((ok_flag != '\0') && (row_idx == 3)) {
@@ -264,7 +265,7 @@ Ura2MenuScreen *ura2_menu_render(Ura2MenuScreen *self, uint32_t arg2, uint32_t a
       if (row_idx != 5) {
         if (row_idx == 6) {
           svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self_words));
-          drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+          drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
           format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b3514/*ROM*/,drv_str,arg4);
           tmp_ptr = svc_dsp_adj_dat_save_to_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
           if (tmp_ptr == 0) {
@@ -277,7 +278,7 @@ Ura2MenuScreen *ura2_menu_render(Ura2MenuScreen *self, uint32_t arg2, uint32_t a
         else {
           if (row_idx != 7) goto LAB_10488ce2;
           svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self_words));
-          drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+          drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
           format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b353c/*ROM*/,drv_str,arg4);
           enabled = svc_dsp_adj_dat_load_from_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
           if (enabled) {
@@ -402,7 +403,7 @@ LAB_10488ce2:
   }
   ura2_menu_clear_ok_flag(self);
   ura2_menu_clear_lr_flag(self);
-  heap_free_if_flagged(&frame_.drive_obj,2);
+  camera_model_info_delete(&frame_.drive_obj,2);
   return (Ura2MenuScreen *)(void *)frame_.ret_screen;
 }
 

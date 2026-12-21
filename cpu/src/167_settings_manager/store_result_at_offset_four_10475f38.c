@@ -5,13 +5,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 
 uint32_t store_result_at_offset_four_10475f38(void *param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = heap_alloc_one_byte_1045926e(0);
+  uVar1 = camera_model_info_new(0);
   *(uint32_t *)((int)param_1 + 4) = uVar1;
   return 1;
 }

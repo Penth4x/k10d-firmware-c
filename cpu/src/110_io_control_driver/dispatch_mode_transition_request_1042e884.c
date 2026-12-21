@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "settings_snapshot.h"
@@ -96,10 +97,10 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
   case '\x04':
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 2);
     puVar6 = param_1 + 0x12;
-    uVar11 = return_kernel_object_id_104592a4((uint32_t)(puVar6));
+    uVar11 = camera_model_info_get_hw_rev((uint32_t)(puVar6));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar11, 0);
-    uVar4 = return_kernel_object_id_104592e2((uint32_t)(puVar6));
-    uVar5 = get_kernel_object_id((uint32_t)(puVar6));
+    uVar4 = camera_model_info_get_rom_field_20((uint32_t)(puVar6));
+    uVar5 = camera_model_info_get_model_id((uint32_t)(puVar6));
     uVar5 = uVar5 & 0xffff;
     iVar3 = 1;
     goto LAB_1042ead0;
@@ -107,8 +108,8 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
     return 0x81;
   case '\x06':
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    uVar10 = return_global_word_104592ce();
-    uVar5 = return_global_word_104592d8((uint32_t)(param_1 + 0x12));
+    uVar10 = camera_model_info_get_fw_major();
+    uVar5 = camera_model_info_get_fw_minor((uint32_t)(param_1 + 0x12));
     iVar3 = 0;
     uVar4 = (uint)uVar10;
 LAB_1042ead0:

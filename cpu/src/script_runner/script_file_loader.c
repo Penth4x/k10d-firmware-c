@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
 #include "media_root_mgr.h"
@@ -228,7 +229,7 @@ ScriptFileLoader *script_file_loader_new(ScriptFileLoader *self, uint32_t param_
 
   if ((self != (ScriptFileLoader *)0x0) ||
      (self = (ScriptFileLoader *)heap_alloc((void *)0xa4), self != (ScriptFileLoader *)0x0)) {
-    heap_alloc_one_byte_1045926e((int)&uStack_9);
+    camera_model_info_new((int)&uStack_9);
     iVar2 = media_root_mgr_get_instance();
     iVar1 = 0;
     self->sdfs = *(SdFsLocked **)(iVar2 + 0xc);
@@ -247,11 +248,11 @@ ScriptFileLoader *script_file_loader_new(ScriptFileLoader *self, uint32_t param_
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 5;
     } while (-1 < iVar2);
-    pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
+    pvVar3 = (void *)camera_model_info_get_model_id((uint32_t)(&uStack_9));
     format_string_to_buffer_10545140((uint8_t *)self->script_path, (char *)0x105b87dc/*ROM*/, pvVar3, param_4);
-    pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
+    pvVar3 = (void *)camera_model_info_get_model_id((uint32_t)(&uStack_9));
     format_string_to_buffer_10545140((uint8_t *)self->log_path, (char *)0x105b87ec/*ROM*/, pvVar3, param_4);
-    heap_free_if_flagged(&uStack_9, 2);
+    camera_model_info_delete(&uStack_9, 2);
   }
   return self;
 }

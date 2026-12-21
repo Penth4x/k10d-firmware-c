@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
 
@@ -36,18 +37,18 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
     byte abStack_5c[83];
     uint8_t uStack_9;
   } frame_;
-  heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
+  camera_model_info_new((int)&frame_.uStack_9);
   if (param_2 == 0) {
-    uVar4 = return_global_word_104592ce();
-    uVar5 = return_global_word_104592ce();
+    uVar4 = camera_model_info_get_fw_major();
+    uVar5 = camera_model_info_get_fw_major();
     pcVar6 = (char *)0x105b9800/*ROM*/;
     format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(int)(uint)uVar4 >> 8,(int)(uVar5 & 0xff));
   }
   else {
-    uVar4 = return_global_word_104592ce();
-    uVar5 = return_global_word_104592ce();
-    iVar1 = return_global_word_104592d8((uint32_t)(&frame_.uStack_9));
-    uVar2 = return_global_word_104592d8((uint32_t)(&frame_.uStack_9));
+    uVar4 = camera_model_info_get_fw_major();
+    uVar5 = camera_model_info_get_fw_major();
+    iVar1 = camera_model_info_get_fw_minor((uint32_t)(&frame_.uStack_9));
+    uVar2 = camera_model_info_get_fw_minor((uint32_t)(&frame_.uStack_9));
     pcVar6 = (char *)0x105b97e4/*ROM*/;
     format_string_to_buffer_10545140(frame_.abStack_5c,pcVar6,(int)(uint)uVar4 >> 8,(int)(uVar5 & 0xff),iVar1 >> 8,(int)(uVar2 & 0xff));
   }
@@ -55,6 +56,6 @@ void register_menu_item_with_status_104cf4e6(int param_1,int param_2)
   gui_glyph_text_draw(pvVar3,frame_.abStack_5c);
   (((vtbl_entry*)(*(int *)((int)pvVar3 + 0xc)))[1].fn)
             ((int)pvVar3 + (int)*(short *)(*(int *)((int)pvVar3 + 0xc) + 8),1);
-  heap_free_if_flagged(&frame_.uStack_9,2);
+  camera_model_info_delete(&frame_.uStack_9,2);
   return;
 }

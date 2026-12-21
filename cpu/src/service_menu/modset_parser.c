@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_task.h"
@@ -657,7 +658,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
   draw_hdr = (uint8_t *)frame_.draw_buf;
   puVar12_h = (uint16_t *)frame_.draw_buf;
   frame_.next_scr = 0;
-  heap_alloc_one_byte_1045926e((int)&frame_.drive_obj);
+  camera_model_info_new((int)&frame_.drive_obj);
   svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self_words));
   if (token_flags[4] == '\0') {
     if (token_flags[10] == '\0') {
@@ -750,7 +751,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
                   }
                 }
                 else {
-                  drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+                  drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
                   format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b3330/*ROM*/,drv_str,arg4);
                   ok_flag = svc_dsp_adj_dat_load_from_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
                   if (ok_flag) {
@@ -772,7 +773,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
                 }
               }
               else {
-                drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+                drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
                 format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b3308/*ROM*/,drv_str,arg4);
                 tmp_ptr = svc_dsp_adj_dat_save_to_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
                 if (tmp_ptr == 0) {
@@ -817,7 +818,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
             svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self_words),4,8,frame_.osd_buf,puVar12_h[1],
                          puVar12_h[3],draw_hdr[0xb]);
             format_string_to_buffer_10545140(frame_.osd_buf,&DAT_105b32c4/*ROM*/,drv_str,draw_u32);
-            drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+            drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
             format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b32d0/*ROM*/,drv_str,draw_u32);
             tmp_ptr = rom_dump_main_flash_to_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
             if (tmp_ptr == 0) {
@@ -845,7 +846,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
           svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self_words),4,8,frame_.osd_buf,puVar12_h[1],
                        puVar12_h[3],draw_hdr[0xb]);
           format_string_to_buffer_10545140(frame_.osd_buf,&DAT_105b3290/*ROM*/,drv_str,draw_u32);
-          drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+          drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
           format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b329c/*ROM*/,drv_str,draw_u32);
           tmp_ptr = rom_dump_companion_to_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
           if (tmp_ptr == 0) {
@@ -872,7 +873,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
         svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self_words),3,8,frame_.osd_buf,puVar12_h[1],
                      puVar12_h[3],draw_hdr[0xb]);
         format_string_to_buffer_10545140(frame_.osd_buf,&DAT_105b3244/*ROM*/,drv_str,draw_u32);
-        drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+        drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
         format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b3250/*ROM*/,drv_str,draw_u32);
         tmp_ptr = eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*self_words),&DAT_105b3260/*ROM*/);
         if (tmp_ptr == 0) {
@@ -898,7 +899,7 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
     }
     else {
       format_string_to_buffer_10545140(frame_.osd_buf,&DAT_105b3214/*ROM*/,arg3,arg4);
-      drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+      drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
       format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b3220/*ROM*/,drv_str,arg4);
       tmp_ptr = eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
       if (tmp_ptr == 0) {
@@ -923,6 +924,6 @@ uint32_t service_op_dispatch(ModsetParser *self, char *token_flags, void *arg3, 
       f_en = *(volatile char *)((int)self_words + 0x31);
     }
   }
-  heap_free_if_flagged(&frame_.drive_obj,2);
+  camera_model_info_delete(&frame_.drive_obj,2);
   return frame_.next_scr;
 }

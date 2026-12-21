@@ -24,6 +24,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "rtos_heap_pool.h"
@@ -98,7 +99,7 @@ FwUpdater *fw_updater_new(FwUpdater *self)
   if (self != NULL || (self = (FwUpdater *)heap_alloc((void *)sizeof(FwUpdater)), self != NULL)) {
     subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)(void *)self));
     self->vtable = 0x105a8040/*ROM*/;
-    heap_alloc_one_byte_1045926e((int)&self->model_info);
+    camera_model_info_new((int)&self->model_info);
     zero_init_eight_byte_buffer(&self->fw_version);
     fw_cpucom_rx_ring_init(&self->cpucom_rx_ring);
 
@@ -151,7 +152,7 @@ void fw_updater_delete(FwUpdater *self, uint flags)
     self->vtable = 0x105a8040/*ROM*/;
     fw_cpucom_rx_ring_delete(&self->cpucom_rx_ring, 2);
     free_heap_block_if_flagged_10467726(&self->fw_version, 2);
-    heap_free_if_flagged(&self->model_info, 2);
+    camera_model_info_delete(&self->model_info, 2);
     subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free(self);
@@ -245,7 +246,7 @@ void fwupdater_init_kb_paths(FwUpdater *self, uint32_t arg2, uint32_t arg3, void
 
   /* Format model ID into cfg buffer using "%03d" template. */
   format_string_to_buffer_10545140(&cfg_buf.cfg_hi, &DAT_105a8068/*ROM*/,
-                                    get_kernel_object_id((int)&self->model_info), cfg);
+                                    camera_model_info_get_model_id((int)&self->model_info), cfg);
 
   /* Decode three XOR-0xb4 obfuscated KB path tables into the FwUpdater.
    * Each table is 16 bytes; the loop runs 4 iterations × 4 bytes = 16 bytes per path.
@@ -296,18 +297,18 @@ void fwupdater_fill_model_and_version(FwUpdater *self)
 
   /* Resolve model ID: use override if set, otherwise query the model_info object. */
   if (self->kb_model_override == 0) {
-    self->model_id = get_kernel_object_id((int)&self->model_info);
+    self->model_id = camera_model_info_get_model_id((int)&self->model_info);
   } else {
     self->model_id = self->kb_model_override;
   }
 
   /* Store current firmware version words. */
-  self->current_fw_version_hi = return_global_word_104592ce();
-  self->current_fw_version_lo = return_global_word_104592d8((int)&self->model_info);
+  self->current_fw_version_hi = camera_model_info_get_fw_major();
+  self->current_fw_version_lo = camera_model_info_get_fw_minor((int)&self->model_info);
 
   /* Copy "PENTAX K10D" to fixed SDRAM for display. */
   copy_null_terminated_string((void *)0x800042d2/*SDRAM*/,
-                               (void *)return_pentax_k10d_string_104592f4((int)&self->model_info));
+                               (void *)camera_model_info_get_model_name((int)&self->model_info));
 }
 
 /* @k10d fwupdater_load_kbchg_override @ 0x10467cec

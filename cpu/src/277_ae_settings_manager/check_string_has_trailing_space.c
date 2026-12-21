@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "rom_product_info.h"
 
 uint32_t check_string_has_trailing_space(uint32_t param_1,void *param_2,int param_3)
@@ -25,7 +26,7 @@ uint32_t check_string_has_trailing_space(uint32_t param_1,void *param_2,int para
   uint32_t uVar5;
   uint8_t uStack_9;
   
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
+  camera_model_info_new((int)&uStack_9);
   pcVar1 = (char *)rom_info_get_model_name(&uStack_9);
   iVar2 = count_string_bytes(pcVar1);
   uVar5 = 0;
@@ -36,6 +37,6 @@ uint32_t check_string_has_trailing_space(uint32_t param_1,void *param_2,int para
       uVar5 = 1;
     }
   }
-  heap_free_if_flagged(&uStack_9,2);
+  camera_model_info_delete(&uStack_9,2);
   return uVar5;
 }

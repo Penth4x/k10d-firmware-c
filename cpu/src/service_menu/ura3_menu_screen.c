@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "service_ctrl.h"
 #include "svc_screen_base.h"
 #include "body_eeprom_editor.h"
@@ -217,28 +218,28 @@ Ura3MenuScreen *ura3_menu_render(Ura3MenuScreen *self, uint32_t arg2, uint32_t a
   puVar6_h = (uint16_t *)frame_.draw_buf;
   cursor_row = self_words[0x11];
   ok_flag = ura3_menu_get_ok_flag(self);
-  heap_alloc_one_byte_1045926e((int)&frame_.drive_obj);
+  camera_model_info_new((int)&frame_.drive_obj);
   if (ok_flag != '\0') {
     svc_screen_clear_osd((SvcScreenBase *)(uintptr_t)((int)self_words));
     if (cursor_row == 2) {
       eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*self_words),&DAT_105b3680/*ROM*/);
-      drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+      drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
       format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b3690/*ROM*/,drv_str,arg4);
       io_res = eeprom_svc_load_verify_body_csv((ServiceCtrl *)(uintptr_t)(*self_words),(int)frame_.path_buf,1);
     }
     else if (cursor_row == 3) {
-      drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+      drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
       format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b36a0/*ROM*/,drv_str,arg4);
       io_res = eeprom_svc_save_body_csv((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
     }
     else if (cursor_row == 5) {
-      drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+      drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
       format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b36b0/*ROM*/,drv_str,arg4);
       io_res = rom_dump_companion_to_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
     }
     else {
       if (cursor_row != 6) goto LAB_104892a0;
-      drv_str = (void *)get_kernel_object_id((uint32_t)(&frame_.drive_obj));
+      drv_str = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.drive_obj));
       format_string_to_buffer_10545140(frame_.path_buf,&DAT_105b36c4/*ROM*/,drv_str,arg4);
       io_res = rom_dump_main_flash_to_sd((ServiceCtrl *)(uintptr_t)(*self_words),frame_.path_buf);
     }
@@ -334,7 +335,7 @@ LAB_104892a0:
   svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self_words),8,0x16,&DAT_105b3780/*ROM*/,puVar6_h[1],
                puVar6_h[3],draw_u32[0xb]);
   ura3_menu_clear_ok_flag(self);
-  heap_free_if_flagged(&frame_.drive_obj,2);
+  camera_model_info_delete(&frame_.drive_obj,2);
   return self;
 }
 

@@ -9,7 +9,7 @@
  *   three variable-length strings from a source object (via return_pentax_corp_string_ptr,
  *   return_pentax_k10d_string_104592f4, and a virtual call at 0x10459346) into offsets
  *   0x18, 0x2c, and 0x40 of param_1, null-terminating each. It formats a numeric value from
- *   return_global_word_104592ce() into a 'Ver . ' template and appends it to the third
+ *   camera_model_info_get_fw_major() into a 'Ver . ' template and appends it to the third
  *   field. Finally, it calls heap_free_if_flagged to finalize the buffer and returns 1. The
  *   caller is a virtual method slot 2 of a UI class, suggesting this populates a status or
  *   info panel.
@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "rom_product_info.h"
 
 uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
@@ -33,10 +34,10 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
     char acStack_16[13];
     uint8_t uStack_9;
   } frame_;
-  heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
+  camera_model_info_new((int)&frame_.uStack_9);
   fill_byte_array(&param_1->field_0x18,0x20,0x14);
-  iVar1 = (uintptr_t)(return_pentax_corp_string_ptr((uint32_t)(&frame_.uStack_9)));
-  pcVar2 = (char *)return_pentax_corp_string_ptr((uint32_t)(&frame_.uStack_9));
+  iVar1 = (uintptr_t)(camera_model_info_get_maker_corp((uint32_t)(&frame_.uStack_9)));
+  pcVar2 = (char *)camera_model_info_get_maker_corp((uint32_t)(&frame_.uStack_9));
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
@@ -44,8 +45,8 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   }
   param_1->field_0x2b = 0;
   fill_byte_array(&param_1->field_0x2c,0x20,0x14);
-  iVar1 = (uintptr_t)(return_pentax_k10d_string_104592f4((uint32_t)(&frame_.uStack_9)));
-  pcVar2 = (char *)return_pentax_k10d_string_104592f4((uint32_t)(&frame_.uStack_9));
+  iVar1 = (uintptr_t)(camera_model_info_get_model_name((uint32_t)(&frame_.uStack_9)));
+  pcVar2 = (char *)camera_model_info_get_model_name((uint32_t)(&frame_.uStack_9));
   iVar3 = count_string_bytes(pcVar2);
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
@@ -53,7 +54,7 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
   }
   param_1->field_0x3f = 0;
   builtin_strncpy(frame_.acStack_16 + 1,"Ver  .  ",9);
-  uVar4 = return_global_word_104592ce();
+  uVar4 = camera_model_info_get_fw_major();
   frame_.acStack_16[7] = (char)((uVar4 & 0xff) / 10);
   frame_.acStack_16[5] = (char)(uVar4 >> 8) + '0';
   frame_.acStack_16[8] = (char)uVar4 + frame_.acStack_16[7] * -10 + '0';
@@ -75,6 +76,6 @@ uint32_t populate_ui_text_fields(cls_105d6ce0 *param_1)
     iVar3 = iVar3 + -1;
   }
   param_1->field_0x57 = 0;
-  heap_free_if_flagged(&frame_.uStack_9,2);
+  camera_model_info_delete(&frame_.uStack_9,2);
   return 1;
 }

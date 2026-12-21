@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 
 /* WARNING: Instruction at (ram,0x1052912a) overlaps instruction at (ram,0x10529128)
     */
@@ -67,8 +68,8 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
   iVar10 = param_2[0xb];
   iVar11 = param_2[0xe];
   iVar12 = param_2[0xf];
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
-  pvVar17 = (void *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
+  camera_model_info_new((int)&uStack_9);
+  pvVar17 = (void *)camera_model_info_get_maker_corp((uint32_t)(&uStack_9));
   iVar18 = compare_buffer_bytes(pvVar17,&DAT_105f9a5c/*ROM*/,6);
   if (iVar18 == 0) {
     puVar6 = &DAT_105e9180/*ROM*/;
@@ -181,6 +182,6 @@ void compute_awb_gain_and_status(int param_1,int *param_2,void *param_3)
   else if (bVar22) {
     *(uint16_t *)((int)param_3 + 0x10) = 0;
   }
-  heap_free_if_flagged(&uStack_9,2);
+  camera_model_info_delete(&uStack_9,2);
   return;
 }

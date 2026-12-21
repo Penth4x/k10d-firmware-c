@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 
 #include "rtos_event_flag.h"
 void cls_1059eec4_delete(cls_1059eec4 *param_1, uint param_2)
@@ -18,7 +19,7 @@ void cls_1059eec4_delete(cls_1059eec4 *param_1, uint param_2)
   if (param_1 != (cls_1059eec4 *)0x0) {
     param_1->field_0x0 = 0x1059eec4/*ROM*/;
     rtos_event_flag_delete((RtosEventFlag *)(void *)(((char *)param_1 + 0x74)), 2);
-    heap_free_if_flagged(((char *)param_1 + 0x48),2);
+    camera_model_info_delete(((char *)param_1 + 0x48),2);
     free_heap_if_flagged_1042f144(((char *)param_1 + 0x8),2);
     cls_1059e87c_delete(&param_1->base_1059e87c,0);
     if ((param_2 & 1) != 0) {

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "exif_tag_entry.h"
 #include "rom_product_info.h"
 
@@ -42,9 +43,9 @@ uint32_t format_version_string_104d0298(uint32_t param_1, int param_2, uint32_t 
     uVar5 = 0;
   }
   else {
-    heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
+    camera_model_info_new((int)&frame_.uStack_9);
     builtin_strncpy(frame_.acStack_2e + 1,"Ver  .  ",9);
-    uVar6 = return_global_word_104592ce();
+    uVar6 = camera_model_info_get_fw_major();
     frame_.acStack_2e[5] = (char)(uVar6 >> 8) + '0';
     cVar1 = (char)((uVar6 & 0xff) / 10);
     frame_.acStack_2e[7] = cVar1 + '0';
@@ -66,7 +67,7 @@ uint32_t format_version_string_104d0298(uint32_t param_1, int param_2, uint32_t 
     }
     frame_.uStack_d = 0;
     exif_tag_entry_set_bytes((ExifTagEntry *)(uintptr_t)(param_2),frame_.acStack_2e + 10,0x18);
-    heap_free_if_flagged(&frame_.uStack_9,2);
+    camera_model_info_delete(&frame_.uStack_9,2);
     uVar5 = 1;
   }
   return uVar5;

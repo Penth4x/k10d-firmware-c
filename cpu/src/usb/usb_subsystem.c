@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "object_base.h"
 #include "usb_device_facade.h"
 #include "usb_task_mgr.h"
@@ -98,16 +99,16 @@ uint32_t usb_subsystem_init(UsbSubsystem *self)
   dev = usb_device_facade_get_instance();
   task = usb_task_mgr_get_instance();
   iVar3 = (uintptr_t)(alloc_and_zero_struct_1051c15c(0));
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
-  pbVar4 = (byte *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
+  camera_model_info_new((int)&uStack_9);
+  pbVar4 = (byte *)camera_model_info_get_maker_corp((uint32_t)(&uStack_9));
   store_computed_value_in_array(iVar3, 0, pbVar4);
-  pbVar4 = (byte *)return_pentax_string_ptr((uint32_t)(&uStack_9));
+  pbVar4 = (byte *)camera_model_info_get_maker_short((uint32_t)(&uStack_9));
   store_computed_value_in_array(iVar3, 1, pbVar4);
   pbVar4 = (byte *)rom_info_get_model_name(&uStack_9);
   store_computed_value_in_array(iVar3, 2, pbVar4);
   pbVar4 = (byte *)rom_info_get_device_type(&uStack_9);
   store_computed_value_in_array(iVar3, 3, pbVar4);
-  uVar5 = return_global_word_104592ce();
+  uVar5 = camera_model_info_get_fw_major();
   encode_two_byte_value((uint16_t *)(iVar3), (uint)(uVar5));
   uVar5 = rom_info_get_model_id(&uStack_9);
   *(uint16_t *)(iVar3 + 8) = uVar5;
@@ -121,7 +122,7 @@ uint32_t usb_subsystem_init(UsbSubsystem *self)
   usb_subsystem_bind_dev_to_task(self, dev, task);
   usb_subsystem_bind_task_to_dev(self, task, dev);
   usb_subsystem_attach_luns(self, task, dev);
-  heap_free_if_flagged(&uStack_9, 2);
+  camera_model_info_delete(&uStack_9, 2);
   return 1;
 }
 

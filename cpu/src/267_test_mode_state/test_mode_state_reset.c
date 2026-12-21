@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 #include "nv_settings_mgr.h"
@@ -70,13 +71,13 @@ void test_mode_state_reset(void *param_1)
     iVar5 = iVar5 + -4;
     *(uint32_t *)(iVar5 + iVar4) = *(uint32_t *)(iVar5 + iVar1);
   } while (iVar5 != 0);
-  heap_alloc_one_byte_1045926e((int)&uStack_9);
-  uVar2 = return_kernel_object_id_104592a4((uint32_t)(&uStack_9));
+  camera_model_info_new((int)&uStack_9);
+  uVar2 = camera_model_info_get_hw_rev((uint32_t)(&uStack_9));
   *(uint32_t *)((int)param_1 + 0x4d4) = uVar2;
-  uVar3 = return_global_word_104592ce();
+  uVar3 = camera_model_info_get_fw_major();
   *(uint16_t *)((int)param_1 + 0x4d8) = uVar3;
-  uVar3 = return_global_word_104592d8((uint32_t)(&uStack_9));
+  uVar3 = camera_model_info_get_fw_minor((uint32_t)(&uStack_9));
   *(uint16_t *)((int)param_1 + 0x4da) = uVar3;
-  heap_free_if_flagged(&uStack_9,2);
+  camera_model_info_delete(&uStack_9,2);
   return;
 }

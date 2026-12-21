@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "rom_product_info.h"
 
 cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
@@ -36,12 +37,12 @@ cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
   call_helper_with_second_field_10396d1e((void *)(uint32_t)param_1);
   iVar1 = get_value_from_object();
   clear_flag_and_call_two_helpers_104d8346((uint32_t)add_offset_to_pointer_104df392(iVar1));
-  heap_alloc_one_byte_1045926e((int)frame_.auStack_d);
+  camera_model_info_new((int)frame_.auStack_d);
   uVar2 = rom_info_get_dcf_version((uint32_t)(frame_.auStack_d));
   format_string_to_buffer_10545140(frame_.auStack_1a,(char *)0x10562fe0/*ROM*/,(void *)((int)uVar2 >> 8),(void *)(uVar2 & 0xff));
   iVar1 = get_value_from_object();
   iVar1 = add_offset_to_pointer_104df392(iVar1);
-  pcVar3 = (char *)return_pentax_corp_string_ptr((uint32_t)(frame_.auStack_d));
+  pcVar3 = (char *)camera_model_info_get_maker_corp((uint32_t)(frame_.auStack_d));
   pcVar4 = (char *)rom_info_get_model_name(frame_.auStack_d);
   set_three_object_properties(iVar1,pcVar3,frame_.auStack_1a,pcVar4);
   frame_.cStack_9 = '\0';
@@ -64,6 +65,6 @@ cls_10562f68 * init_object_and_dispatch_state_10396b9e(cls_10562f68 *param_1)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj);
     param_1 = (cls_10562f68 *)get_or_init_sram_object_103973c4();
   }
-  heap_free_if_flagged(frame_.auStack_d,2);
+  camera_model_info_delete(frame_.auStack_d,2);
   return param_1;
 }

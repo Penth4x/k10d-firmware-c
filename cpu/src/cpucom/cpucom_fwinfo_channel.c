@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_fwinfo_channel.h"
@@ -71,18 +72,18 @@ uint32_t cpucom_fwinfo_channel_init(CpucomFwInfoChannel *self)
   uint8_t tmp_obj;
 
   cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)(self));
-  heap_alloc_one_byte_1045926e((int)&tmp_obj);
+  camera_model_info_new((int)&tmp_obj);
   tx_buf = (uint8_t *)cpucom_get_tx_buf(self);
-  word = return_global_word_104592ce();
+  word = camera_model_info_get_fw_major();
   tx_buf[0] = (uint8_t)(word >> 8);
-  word = return_global_word_104592ce();
+  word = camera_model_info_get_fw_major();
   tx_buf[1] = (uint8_t)word;
-  tx_buf[2] = (uint8_t)(return_global_word_104592d8((uint32_t)&tmp_obj) >> 8);
-  tx_buf[3] = (uint8_t)return_global_word_104592d8((uint32_t)&tmp_obj);
-  ver_hi = (uint8_t)get_ram_byte_at_10000068((uint32_t)&tmp_obj);
-  ver_lo = get_ram_byte_at_10000069((uint32_t)&tmp_obj);
+  tx_buf[2] = (uint8_t)(camera_model_info_get_fw_minor((uint32_t)&tmp_obj) >> 8);
+  tx_buf[3] = (uint8_t)camera_model_info_get_fw_minor((uint32_t)&tmp_obj);
+  ver_hi = (uint8_t)camera_model_info_get_subver_hi((uint32_t)&tmp_obj);
+  ver_lo = camera_model_info_get_subver_lo((uint32_t)&tmp_obj);
   tx_buf[4] = (uint8_t)((ver_hi << 5) | (ver_lo & 0x1fu));
-  heap_free_if_flagged(&tmp_obj, 2);
+  camera_model_info_delete(&tmp_obj, 2);
   return 1;
 }
 

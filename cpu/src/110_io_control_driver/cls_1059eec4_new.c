@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 
 #include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x1042e766) overlaps instruction at (ram,0x1042e764)
@@ -23,7 +24,7 @@ uint32_t * cls_1059eec4_new(uint32_t *param_1)
     cls_1059e87c_new(param_1,0,1);
     *param_1 = 0x1059eec4/*ROM*/;
     init_64_byte_struct(param_1 + 2);
-    heap_alloc_one_byte_1045926e((int)(param_1 + 0x12));
+    camera_model_info_new((int)(param_1 + 0x12));
     param_1[0x13] = 0;
     param_1[0x14] = 0;
     param_1[0x15] = 0;

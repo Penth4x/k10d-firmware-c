@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_model_info.h"
 #include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
@@ -1355,13 +1356,13 @@ void factory_test_host_test_11_sd_card(FactoryTestHost *self,uint32_t unused2, u
   pvVar1 = *(void **)(iVar2 + 0xc);
   iStack_84 = sdfs_locked_mount((SdFsLocked *)(uintptr_t)(pvVar1), &DAT_105a9bb4/*ROM*/);
   if (iStack_84 != 0) {
-    heap_alloc_one_byte_1045926e((int)&uStack_9);
-    pvVar3 = (void *)get_kernel_object_id((uint32_t)(&uStack_9));
+    camera_model_info_new((int)&uStack_9);
+    pvVar3 = (void *)camera_model_info_get_model_id((uint32_t)(&uStack_9));
     format_string_to_buffer_10545140(auStack_7c,&DAT_105a9bb8/*ROM*/,pvVar3,unused4);
     sd_file_info_new((SdFileInfo *)(uintptr_t)(&cStack_2c));
     iStack_84 = sdfs_locked_stat((SdFsLocked *)(uintptr_t)(pvVar1), auStack_7c, &cStack_2c);
     sd_file_info_delete((SdFileInfo *)(uintptr_t)(&cStack_2c), 2);
-    heap_free_if_flagged(&uStack_9,2);
+    camera_model_info_delete(&uStack_9,2);
   }
   puVar4_h[1] = 6;
   puVar4_h[3] = 0xff;
@@ -2291,11 +2292,11 @@ void factory_test_host_test_37_eep_init(FactoryTestHost *self)
   if (iVar2 != 0) {
     iVar1 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     iVar1 = *(int *)(iVar1 + 4);
-    heap_alloc_one_byte_1045926e((int)&frame_.uStack_9);
-    pvVar3 = (void *)get_kernel_object_id((uint32_t)(&frame_.uStack_9));
+    camera_model_info_new((int)&frame_.uStack_9);
+    pvVar3 = (void *)camera_model_info_get_model_id((uint32_t)(&frame_.uStack_9));
     format_string_to_buffer_10545140(frame_.auStack_5c,&DAT_105a9fa8/*ROM*/,pvVar3,puVar4);
     iVar1 = eeprom_svc_load_verify_body_csv((ServiceCtrl *)(uintptr_t)(iVar1),(int)frame_.auStack_5c,0);
-    heap_free_if_flagged(&frame_.uStack_9,2);
+    camera_model_info_delete(&frame_.uStack_9,2);
   }
   factory_test_host_wait_rdy_pulse(self,iVar1);
   check_kernel_call_success_10459fea(0x3e8);
