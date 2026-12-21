@@ -8,9 +8,9 @@
  *   The function retrieves values from two memory locations (0x80018058 and a stack buffer)
  *   using helper functions return_first_word_1045c514 and read_struct_field_at_offset_4. It
  *   constructs a small structure on the stack with a fixed value of 100 and a computed
- *   value. It then calls dispatch_six_param_object_ops to write these four 16-bit values to
+ *   value. It then calls playback_viewport_init to write these four 16-bit values to
  *   the offset 0x84 of the object pointed to by param_1. Finally, it calls
- *   transform_and_store_value to write a status or mode value (either 5 or a result from
+ *   playback_viewport_set_exif_orientation to write a status or mode value (either 5 or a result from
  *   read_struct_field_at_index_104c2890) to the same object offset.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,10 +43,10 @@ void write_exposure_params_to_object(int ctx)
   word_d = read_struct_field_at_offset_4(scratch_buf);
   *(uint16_t *)(pair_ptr + 2) = (uint16_t)word_d;
   *(uint16_t *)(pair_ptr + 6) = 100;
-  dispatch_six_param_object_ops((void *)(ctx + 0x84), word_a & 0xffff, word_b & 0xffff,
+  playback_viewport_init((void *)(ctx + 0x84), word_a & 0xffff, word_b & 0xffff,
                                 word_c & 0xffff, *(uint16_t *)(pair_ptr + 2),
                                 *(uint16_t *)(pair_ptr + 6));
-  transform_and_store_value((char *)(ctx + 0x84), status_val);
+  playback_viewport_set_exif_orientation((char *)(ctx + 0x84), status_val);
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   return;
 }

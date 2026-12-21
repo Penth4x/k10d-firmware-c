@@ -25,7 +25,7 @@ uint32_t decrement_byte_and_notify(int param_1,int param_2)
       cVar2 = '\x01';
     }
     *(char *)(param_1 + 0x2b0) = cVar2;
-    set_field_and_call_helper_104bb58a(param_1 + 0x3c,*(uint16_t *)((uint)*(byte *)(param_1 + 0x2b0) * 2 + 0x10557b14/*ROM*/));
+    playback_viewport_set_zoom_pct(param_1 + 0x3c,*(uint16_t *)((uint)*(byte *)(param_1 + 0x2b0) * 2 + 0x10557b14/*ROM*/));
     uVar3 = 1;
   }
   return uVar3;

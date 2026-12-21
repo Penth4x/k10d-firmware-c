@@ -19,7 +19,7 @@ cls_10557c88 * cls_10557ba8_new(cls_10557ba8 *param_1)
     cls_10557c88_new((cls_10557c88 *)param_1);
     ((cls_10557c88 *)param_1)->field_0x0 = (uintptr_t)(&DAT_10557ba8/*ROM*/);
     cls_105595a8_new((cls_105595a8 *)&((cls_10557c88 *)param_1)->field8_0x14);
-    alloc_and_zero_struct_104bb416(&((cls_10557c88 *)param_1)->field_0x3c);
+    playback_viewport_new(&((cls_10557c88 *)param_1)->field_0x3c);
   }
   return (cls_10557c88 *)param_1;
 }

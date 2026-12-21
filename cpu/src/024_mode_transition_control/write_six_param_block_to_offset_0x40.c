@@ -8,8 +8,8 @@
  *   Calls copy_two_words_from_param2 to initialize a local buffer, then invokes
  *   return_first_word_1045c514/read_struct_field_at_offset_4 twice (once on 0x80018058,
  *   once on the local buffer) to gather four 16-bit values. Packs these plus a constant 100
- *   into a struct and passes it to dispatch_six_param_object_ops at param_1+0x40. Finally
- *   calls map_mode_state_pair(param_1) and passes its result to set_field_and_call_handler
+ *   into a struct and passes it to playback_viewport_init at param_1+0x40. Finally
+ *   calls map_mode_state_pair(param_1) and passes its result to playback_viewport_set_rotation
  *   at the same offset, then calls free_heap_if_flagged_1045c402 to clean up the local
  *   buffer. The specific subsystem is not identifiable from the pseudocode alone.
  * @end */
@@ -41,7 +41,7 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
   *(short *)(scratch + 2) = (short)field4_buf;
   *(uint16_t *)(scratch + 6) = 100;
 
-  dispatch_six_param_object_ops(
+  playback_viewport_init(
       (void *)&mode_obj->field_0x40,
       first_word_sram & 0xffff,
       field4_sram     & 0xffff,
@@ -50,6 +50,6 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
       *(uint16_t *)(scratch + 6));
 
   field4_buf = map_mode_state_pair(mode_obj);
-  set_field_and_call_handler((void *)&mode_obj->field_0x40, field4_buf);
+  playback_viewport_set_rotation((void *)&mode_obj->field_0x40, field4_buf);
   free_heap_if_flagged_1045c402((char *)((uint8_t *)mode_obj - 16), 2);
 }

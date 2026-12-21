@@ -66,7 +66,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
   
   uint8_t tail_[2];
 } _cfg_90;
-  uint32_t auStack_74[23];  /* alloc_and_zero_struct_104bb416 writes 0x5c (92) bytes */
+  uint32_t auStack_74[23];  /* playback_viewport_new writes 0x5c (92) bytes */
   struct {   /* stock frame layout: SP-0x1c .. SP-0x8 (0x14 bytes, merged) */
     uint32_t uStack_1c;  /* +0x00 */
     uint8_t auStack_18[4];  /* +0x04 */
@@ -83,7 +83,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
   uVar3 = uVar3 & 0xffff;
   cls_105b9458_new(&_cfg_2ec.cStack_2d8);
   alloc_two_word_pair_1045c3dc(_cfg_2ec.auStack_c4,uVar2,uVar3);
-  copy_transformed_pair(_cfg_1c.auStack_18,(void *)param_3);
+  playback_viewport_get_view_dim(_cfg_1c.auStack_18,(void *)param_3);
   iVar6 = 8;
   do {
     iVar12 = iVar6 + -4;
@@ -91,7 +91,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
     iVar6 = iVar12;
   } while (iVar12 != 0);
   uVar4 = return_first_word_1045c514((uint32_t *)_cfg_2ec.auStack_2e8);
-  copy_transformed_pair(_cfg_1c.auStack_10,(void *)param_3);
+  playback_viewport_get_view_dim(_cfg_1c.auStack_10,(void *)param_3);
   iVar6 = 8;
   do {
     iVar12 = iVar6 + -4;
@@ -171,20 +171,20 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
       iVar6 = 0;
     }
     else {
-      alloc_and_zero_struct_104bb416(auStack_74);
-      transform_and_copy_two_words((int)(_cfg_2ec.auStack_2e0), (int)(param_3));
+      playback_viewport_new(auStack_74);
+      playback_viewport_get_src_dim((int)(_cfg_2ec.auStack_2e0), (int)(param_3));
       uVar7 = return_first_word_1045c514((uint32_t *)_cfg_2ec.auStack_2e0);
-      transform_and_copy_two_words((int)(_cfg_2ec.auStack_2e8), (int)(param_3));
+      playback_viewport_get_src_dim((int)(_cfg_2ec.auStack_2e8), (int)(param_3));
       uVar8 = read_struct_field_at_offset_4(_cfg_2ec.auStack_2e8);
       uVar9 = return_first_word_1045c514(puVar1);
       uVar4 = read_struct_field_at_offset_4(puVar1);
       *(short *)((int)piVar13 + 2) = (short)uVar4;
       *(uint16_t *)((int)piVar13 + 6) = 100;
-      dispatch_six_param_object_ops(auStack_74,uVar7 & 0xffff,uVar8 & 0xffff,uVar9 & 0xffff,
+      playback_viewport_init(auStack_74,uVar7 & 0xffff,uVar8 & 0xffff,uVar9 & 0xffff,
                    *(uint16_t *)((int)piVar13 + 2),*(uint16_t *)((int)piVar13 + 6));
       free_heap_if_flagged_1045c402(_cfg_2ec.auStack_2e8,2);
       free_heap_if_flagged_1045c402(_cfg_2ec.auStack_2e0,2);
-      set_field_and_call_handler(auStack_74,*(uint32_t *)(param_3 + 0x2c));
+      playback_viewport_set_rotation(auStack_74,*(uint32_t *)(param_3 + 0x2c));
       *piVar13 = param_5;
       piVar13[1] = param_6;
       iVar6 = configure_viewport_transform_params(param_1,_cfg_2ec.puStack_2ec,(int)auStack_74,(uint8_t *)&_cfg_2ec.cStack_2d8,*piVar13,
@@ -195,7 +195,7 @@ int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int pa
       *(uint32_t *)(param_3 + 0x44) = 0;
       *(uint *)(param_3 + 0x48) = uVar2 - 1;
       *(uint *)(param_3 + 0x4c) = uVar3 - 1;
-      destroy_five_member_objects(auStack_74,2);
+      playback_viewport_delete(auStack_74,2);
       free_heap_if_flagged_1045c402(puVar1,2);
       free_heap_if_flagged_1045c402(&_cfg_2ec.uStack_bc,2);
       free_heap_if_flagged_1045c402(_cfg_2ec.auStack_c4,2);

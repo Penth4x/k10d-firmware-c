@@ -10,7 +10,7 @@
  *   values via select_two_parameter_values_by_index, and compares them against values from
  *   return_first_word_1045c514/1045c51e. If valid, it constructs objects, calls either
  *   process_ae_metering_update or process_event_with_state_update based on a mode check,
- *   and then processes the result through dispatch_six_param_object_ops and
+ *   and then processes the result through playback_viewport_init and
  *   process_sensor_readout_request_104ca646. Finally, it stores a status code (0, 1, or 3)
  *   at param_1+0x214 and cleans up allocated resources.
  * @end */
@@ -98,14 +98,14 @@ void process_sensor_readout_request_104cc5aa(int param_1)
     iVar1 = process_event_with_state_update(param_1,_cfg_4a0.auStack_78,iVar1,(int)&_cfg_4a0.cStack_4a0,*piVar10,piVar10[1],piVar10[2]);
   }
   if (iVar1 != 0) {
-    alloc_and_zero_struct_104bb416(_cfg_4a0.auStack_70);
+    playback_viewport_new(_cfg_4a0.auStack_70);
     uVar3 = return_first_word_1045c514((uint32_t *)(param_1 + 0xc4));
     uVar4 = read_struct_field_at_offset_4((uint32_t *)(param_1 + 0xc4));
     uVar5 = return_first_word_1045c514((uint32_t *)(*(int *)(param_1 + 0xbc) + 0x2c));
     uVar6 = read_struct_field_at_offset_4((char *)(*(int *)(param_1 + 0xbc) + 0x2c));
     *(short *)((int)piVar10 + 2) = (short)uVar6;
     *(uint16_t *)((int)piVar10 + 6) = 100;
-    dispatch_six_param_object_ops(_cfg_4a0.auStack_70,uVar3 & 0xffff,uVar4 & 0xffff,uVar5 & 0xffff,
+    playback_viewport_init(_cfg_4a0.auStack_70,uVar3 & 0xffff,uVar4 & 0xffff,uVar5 & 0xffff,
                  *(uint16_t *)((int)piVar10 + 2),*(uint16_t *)((int)piVar10 + 6));
     if (*(char *)(param_1 + 0xe0) == '\0') {
       uVar6 = 5;
@@ -113,14 +113,14 @@ void process_sensor_readout_request_104cc5aa(int param_1)
     else {
       uVar6 = read_struct_field_at_index_104c2890(&_cfg_4a0.cStack_4a0.field_0x34,0);
     }
-    transform_and_store_value(_cfg_4a0.auStack_70,uVar6);
+    playback_viewport_set_exif_orientation(_cfg_4a0.auStack_70,uVar6);
     *piVar10 = *(uint32_t *)(param_1 + 0xdc);
     iVar7 = process_sensor_readout_request_104ca646(param_1,_cfg_4a0.auStack_70,(int)&_cfg_4a0.cStack_4a0,(int)&_cfg_4a0.cStack_28c,*piVar10);
     iVar1 = 0;
     if (iVar7 != 0) {
       iVar1 = compare_two_structs_by_mode(param_1,_cfg_4a0.iStack_44,&_cfg_4a0.cStack_28c,*(void **)(param_1 + 0xc0));
     }
-    destroy_five_member_objects(_cfg_4a0.auStack_70,2);
+    playback_viewport_delete(_cfg_4a0.auStack_70,2);
     if (iVar1 != 0) {
       uVar6 = 1;
       goto LAB_104cc8a6;

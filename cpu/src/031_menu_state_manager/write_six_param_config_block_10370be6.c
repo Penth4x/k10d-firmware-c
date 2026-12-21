@@ -11,7 +11,7 @@
  *   return_first_word_1045c514 and read_struct_field_at_offset_4 on two different pointers
  *   (0x80018058 and the local buffer) to extract four 16-bit values. These values, along
  *   with a constant 100 and the fifth parameter, are passed to
- *   dispatch_six_param_object_ops and transform_and_store_value which write to param_1 +
+ *   playback_viewport_init and playback_viewport_set_exif_orientation which write to param_1 +
  *   0x78. Finally, it calls free_heap_if_flagged_1045c402 on the local buffer.
  * @end */
 #include "frv_intrinsics.h"
@@ -44,10 +44,10 @@ void write_six_param_config_block_10370be6(int param_1)
   buf_val_b = read_struct_field_at_offset_4(buf);
   *(uint16_t *)(scratch_ptr + 2) = (uint16_t)buf_val_b;
   *(uint16_t *)(scratch_ptr + 6) = 100;
-  dispatch_six_param_object_ops((void *)(param_1 + 0x78), hw_val_a & 0xffff, hw_val_b & 0xffff,
+  playback_viewport_init((void *)(param_1 + 0x78), hw_val_a & 0xffff, hw_val_b & 0xffff,
                                 buf_val_a & 0xffff,
                                 *(uint16_t *)(scratch_ptr + 2), *(uint16_t *)(scratch_ptr + 6));
-  transform_and_store_value((char *)(param_1 + 0x78), fifth_param);
+  playback_viewport_set_exif_orientation((char *)(param_1 + 0x78), fifth_param);
   free_heap_if_flagged_1045c402(buf, 2);
   return;
 }

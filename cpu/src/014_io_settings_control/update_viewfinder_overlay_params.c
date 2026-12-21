@@ -7,7 +7,7 @@
  *   The function reads a status code from 0x800158d4 and maps it to a value (1, 5, 10, 13,
  *   or 16) stored at param_1+0x2b0. It then initializes a local structure and, depending on
  *   flags at 0x80015b08 and 0x80015d00, either calculates and writes overlay coordinates
- *   and a type via dispatch_six_param_object_ops/transform_and_store_value, or updates
+ *   and a type via playback_viewport_init/playback_viewport_set_exif_orientation, or updates
  *   fields at param_1+0x74 and param_1+0x78. The use of a lookup table at 0x10557b14 and
  *   the specific parameter offsets suggest this is related to OSD (On-Screen Display) or
  *   viewfinder information rendering.
@@ -71,9 +71,9 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
     lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
     scratch_buf_h[1] = (uint16_t)pair_word1;
     scratch_buf_h[3] = lookup_half;
-    dispatch_six_param_object_ops((void *)((int)obj + 0x3c),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
+    playback_viewport_init((void *)((int)obj + 0x3c),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
                  scratch_buf_h[1],scratch_buf_h[3]);
-    transform_and_store_value((void *)((int)obj + 0x3c),pair_buf[0]);
+    playback_viewport_set_exif_orientation((void *)((int)obj + 0x3c),pair_buf[0]);
   }
   else {
     pair_ptr[1] = *(uint32_t *)0x8001805c/*SDRAM*/;

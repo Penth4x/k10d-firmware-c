@@ -9,8 +9,8 @@
  *   read_struct_field_at_offset_4 on two different addresses (0x80018058 and a local stack
  *   buffer) to extract four 16-bit values. It combines these with a constant (100) and a
  *   conditional value (5 or result of read_struct_field_at_index_104c2890) to form a
- *   6-parameter payload. This payload is passed to dispatch_six_param_object_ops at offset
- *   0x23c of param_1, followed by a second call to transform_and_store_value with the
+ *   6-parameter payload. This payload is passed to playback_viewport_init at offset
+ *   0x23c of param_1, followed by a second call to playback_viewport_set_exif_orientation with the
  *   conditional value. Finally, it calls free_heap_if_flagged_1045c402 to clean up the
  *   local buffer.
  * @end */
@@ -41,10 +41,10 @@ void write_six_param_config_block_10364da4(int obj)
   word_d = read_struct_field_at_offset_4(local_buf);
   *(uint16_t *)(local_buf + 2) = (uint16_t)word_d;
   *(uint16_t *)(local_buf + 6) = 100;
-  dispatch_six_param_object_ops((void *)(obj + 0x23c), word_a & 0xffff, word_b & 0xffff,
+  playback_viewport_init((void *)(obj + 0x23c), word_a & 0xffff, word_b & 0xffff,
                                 word_c & 0xffff, *(uint16_t *)(local_buf + 2),
                                 *(uint16_t *)(local_buf + 6));
-  transform_and_store_value((char *)(obj + 0x23c), cond_val);
+  playback_viewport_set_exif_orientation((char *)(obj + 0x23c), cond_val);
   free_heap_if_flagged_1045c402(local_buf, 2);
   return;
 }

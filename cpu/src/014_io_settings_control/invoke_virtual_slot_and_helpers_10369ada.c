@@ -5,7 +5,7 @@
  *   Calls two helpers on the object, invokes virtual slot 8, then calls a fourth helper.
  * summary:
  *   The function takes an object pointer in param_1. It calls
- *   dispatch_on_field_0x2c_104bb7f8 on param_1+0xf, calls init_object_state_from_ram_flags
+ *   playback_viewport_pan_right on param_1+0xf, calls init_object_state_from_ram_flags
  *   on the object, performs a virtual call to slot 8 (offset 0x44) with a this-adjustment
  *   from offset 0x40, and finally calls ui_screen_request_sync_code4 on param_1+5. The specific
  *   roles of the callees are unknown, so the operation is described mechanically as a
@@ -19,7 +19,7 @@
 void invoke_virtual_slot_and_helpers_10369ada(cls_10557b38 *obj)
 
 {
-  dispatch_on_field_0x2c_104bb7f8(&obj->field_0x3c);
+  playback_viewport_pan_right(&obj->field_0x3c);
   init_object_state_from_ram_flags(obj);
   ((vtbl_entry*)obj->field_0x0)[8].fn((int)((vtbl_entry*)obj->field_0x0)[8].adj + (int)obj);
   ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);

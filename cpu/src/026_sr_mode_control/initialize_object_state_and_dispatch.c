@@ -96,19 +96,19 @@ LAB_1036eaa8:
     else {
       frame_.uStack_80 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
     }
-    alloc_and_zero_struct_104bb416(frame_.auStack_64);
+    playback_viewport_new(frame_.auStack_64);
     uVar4 = return_first_word_1045c514(&param_1->field_0xa8);
     uVar5 = read_struct_field_at_offset_4(&param_1->field_0xa8);
     uVar6 = return_first_word_1045c514(frame_.auStack_74);
     uVar2 = read_struct_field_at_offset_4(frame_.auStack_74);
     *(short *)((int)puVar8 + 2) = (short)uVar2;
     *(uint16_t *)((int)puVar8 + 6) = 100;
-    dispatch_six_param_object_ops(frame_.auStack_64,uVar4 & 0xffff,uVar5 & 0xffff,uVar6 & 0xffff, *(uint16_t *)((int)puVar8 + 2),*(uint16_t *)((int)puVar8 + 6));
-    transform_and_store_value(frame_.auStack_64,frame_.uStack_80);
+    playback_viewport_init(frame_.auStack_64,uVar4 & 0xffff,uVar5 & 0xffff,uVar6 & 0xffff, *(uint16_t *)((int)puVar8 + 2),*(uint16_t *)((int)puVar8 + 6));
+    playback_viewport_set_exif_orientation(frame_.auStack_64,frame_.uStack_80);
     reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
     *puVar8 = 3;
     retry_virtual_call_until_success_1036f0fe((int)param_1,(int)frame_.auStack_64,0x80015af0/*SDRAM*/,-0x7ffea2fc,*puVar8);
-    destroy_five_member_objects(frame_.auStack_64,2);
+    playback_viewport_delete(frame_.auStack_64,2);
     free_heap_if_flagged_1045c402(frame_.auStack_74,2);
   }
   puVar7 = (void *)(param_1->field_0x0);

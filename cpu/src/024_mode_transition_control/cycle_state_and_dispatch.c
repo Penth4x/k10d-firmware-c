@@ -7,7 +7,7 @@
  * summary:
  *   Reads the field at offset 0xac, increments it modulo 4 (wrapping 3 to 0), and writes it
  *   back. If the resulting state is not 0, it calls map_mode_state_pair, passes the result
- *   to set_field_and_call_handler, calls init_object_with_three_params_1036e1d6, invokes
+ *   to playback_viewport_set_rotation, calls init_object_with_three_params_1036e1d6, invokes
  *   virtual slot 8, and calls ui_screen_request_sync_code4. Returns true if the state is non-
  *   zero.
  * @end */
@@ -41,7 +41,7 @@ LAB_1036e332:
   state = obj->field_0x2b0;
   if (state != 0) {
     mapped_pair = map_mode_state_pair(obj);
-    set_field_and_call_handler(&obj->field_0x40, mapped_pair);
+    playback_viewport_set_rotation(&obj->field_0x40, mapped_pair);
     init_object_with_three_params_1036e1d6((cls_105b9458 *)obj);
     (((vtbl_entry *)obj->field_0x0)[8].fn)((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
     ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x18);

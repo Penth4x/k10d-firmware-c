@@ -100,13 +100,13 @@ void process_sensor_readout_buffers(int param_1)
     frame_.uStack_388 = frame_.uStack_388 & 0xfffe;
   }
   else {
-    alloc_and_zero_struct_104bb416(_cfg_304.auStack_e0);
+    playback_viewport_new(_cfg_304.auStack_e0);
     *(short *)((int)piVar17 + 2) = (short)uVar12;
     *(uint16_t *)((int)piVar17 + 6) = 100;
-    dispatch_six_param_object_ops(_cfg_304.auStack_e0,0x280,0x1e0,uVar11 & 0xffff,*(uint16_t *)((int)piVar17 + 2),
+    playback_viewport_init(_cfg_304.auStack_e0,0x280,0x1e0,uVar11 & 0xffff,*(uint16_t *)((int)piVar17 + 2),
                  *(uint16_t *)((int)piVar17 + 6));
-    transform_and_store_value(_cfg_304.auStack_e0,5);
-    copy_transformed_pair(_cfg_304.auStack_e8,_cfg_304.auStack_e0);
+    playback_viewport_set_exif_orientation(_cfg_304.auStack_e0,5);
+    playback_viewport_get_view_dim(_cfg_304.auStack_e8,_cfg_304.auStack_e0);
     iVar13 = 8;
     do {
       iVar15 = iVar13 + -4;
@@ -116,7 +116,7 @@ void process_sensor_readout_buffers(int param_1)
     puVar14 = _cfg_304.auStack_88 + 1;
     frame_.uStack_38c = return_first_word_1045c514(puVar14);
     free_heap_if_flagged_1045c402(puVar14,2);
-    copy_transformed_pair(_cfg_304.auStack_e8,_cfg_304.auStack_e0);
+    playback_viewport_get_view_dim(_cfg_304.auStack_e8,_cfg_304.auStack_e0);
     iVar13 = 8;
     do {
       iVar15 = iVar13 + -4;
@@ -125,7 +125,7 @@ void process_sensor_readout_buffers(int param_1)
     } while (iVar15 != 0);
     frame_.uStack_388 = read_struct_field_at_offset_4(puVar14);
     free_heap_if_flagged_1045c402(puVar14,2);
-    destroy_five_member_objects(_cfg_304.auStack_e0,2);
+    playback_viewport_delete(_cfg_304.auStack_e0,2);
   }
   cls_105b9458_new(&_cfg_304.cStack_304);
   alloc_two_word_pair_1045c3dc(&_cfg_304.auStack_f0[0],frame_.uStack_38c,frame_.uStack_388);

@@ -38,7 +38,7 @@ cls_10557c88 * cls_105576e0_new(cls_105576e0 *obj)
     ((cls_10557c88 *)obj)->field_0x7c = 0xffffffff;
     ((cls_10557c88 *)obj)->field_0x80 = 0;
     ((cls_10557c88 *)obj)->field_0x81 = 0;
-    alloc_and_zero_struct_104bb416(&((cls_10557c88 *)obj)->field_0x84);
+    playback_viewport_new(&((cls_10557c88 *)obj)->field_0x84);
     ((cls_10557c88 *)obj)->field_0xe0 = 0;
   }
   return (cls_10557c88 *)obj;

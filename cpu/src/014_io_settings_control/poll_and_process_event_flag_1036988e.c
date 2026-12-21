@@ -8,9 +8,9 @@
  *   The function first checks if the byte at offset 0x2a8 in the object is non-zero. If so,
  *   it initializes several flag bytes at offsets 0x2b1-0x2b4 and 0x2c1. It then branches
  *   based on the byte at offset 0x2ba: if zero, it enters a loop calling
- *   invoke_virtual_slot_and_helpers_10369a66 while dispatch_on_mode_field_104bb972 returns
+ *   invoke_virtual_slot_and_helpers_10369a66 while playback_viewport_can_pan_down returns
  *   non-zero and offset 0x2c2 is zero; otherwise, it calls
- *   invoke_virtual_slot_and_helpers_10369a66 once if dispatch_on_mode_field_104bb972
+ *   invoke_virtual_slot_and_helpers_10369a66 once if playback_viewport_can_pan_down
  *   returns non-zero and clears offset 0x2ba. The specific roles of the callees and the
  *   object structure are unknown.
  * @end */
@@ -33,7 +33,7 @@ void poll_and_process_event_flag_1036988e(cls_10557b38 *obj)
     if (*(char *)((int)obj + 0x2ba) == '\0') {
       loop_flag = *(char *)((int)obj + 0x2b2);
       while (((loop_flag != '\0' &&
-               (dispatch_result = dispatch_on_mode_field_104bb972((void *)((int)obj + 0x3c)),
+               (dispatch_result = playback_viewport_can_pan_down((void *)((int)obj + 0x3c)),
                 dispatch_result != 0)) &&
              (*(char *)((int)obj + 0x2c2) == '\0'))) {
         invoke_virtual_slot_and_helpers_10369a66(obj);
@@ -41,7 +41,7 @@ void poll_and_process_event_flag_1036988e(cls_10557b38 *obj)
       }
     }
     else {
-      dispatch_result = dispatch_on_mode_field_104bb972((char *)((int)obj + 0x3c));
+      dispatch_result = playback_viewport_can_pan_down((char *)((int)obj + 0x3c));
       if (dispatch_result != 0) {
         invoke_virtual_slot_and_helpers_10369a66(obj);
       }

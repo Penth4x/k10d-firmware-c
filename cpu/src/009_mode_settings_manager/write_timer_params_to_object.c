@@ -9,8 +9,8 @@
  *   32-bit values from address 0x80018058 and a local stack buffer using
  *   return_first_word_1045c514 and read_struct_field_at_offset_4. It passes the lower 16
  *   bits of these values, a constant 100, and a conditional value (5 or result of
- *   read_struct_field_at_index_104c2890) to dispatch_six_param_object_ops and
- *   transform_and_store_value, targeting param_1 + 0x40. Finally, it calls
+ *   read_struct_field_at_index_104c2890) to playback_viewport_init and
+ *   playback_viewport_set_exif_orientation, targeting param_1 + 0x40. Finally, it calls
  *   free_heap_if_flagged_1045c402 on the local buffer.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,10 +43,10 @@ void write_timer_params_to_object(cls_105579a8 *obj)
   timer_word_d = read_struct_field_at_offset_4(timer_buf);
   *(short *)(scratch + 2) = (short)timer_word_d;
   *(uint16_t *)(scratch + 6) = 100;
-  dispatch_six_param_object_ops((void *)((int)obj + 0x40), timer_word_a & 0xffff,
+  playback_viewport_init((void *)((int)obj + 0x40), timer_word_a & 0xffff,
                                 timer_word_b & 0xffff, timer_word_c & 0xffff,
                                 *(uint16_t *)(scratch + 2), *(uint16_t *)(scratch + 6));
-  transform_and_store_value((char *)((int)obj + 0x40), timer_mode_sel);
+  playback_viewport_set_exif_orientation((char *)((int)obj + 0x40), timer_mode_sel);
   free_heap_if_flagged_1045c402(timer_buf, 2);
   return;
 }

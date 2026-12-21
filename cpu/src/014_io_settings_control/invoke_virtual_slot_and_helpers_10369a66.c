@@ -6,7 +6,7 @@
  *   a sub-object.
  * summary:
  *   The function takes an object pointer (param_1) and performs a sequence of operations:
- *   it calls dispatch_on_field_0x2c_104bb764 on a field at offset 0xf, calls
+ *   it calls playback_viewport_pan_down on a field at offset 0xf, calls
  *   init_object_state_from_ram_flags on the object itself, invokes virtual slot 8 (offset
  *   0x44) with a this-adjustment from offset 0x40, and finally calls ui_screen_request_sync_code4
  *   on a field at offset 5. The virtual call idiom indicates a Cfront-style object with a
@@ -23,7 +23,7 @@ void invoke_virtual_slot_and_helpers_10369a66(cls_10557b38 *obj)
 {
   vtbl_entry *slot;
 
-  dispatch_on_field_0x2c_104bb764(&obj->field_0x3c);
+  playback_viewport_pan_down(&obj->field_0x3c);
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   slot = &((vtbl_entry *)obj->field_0x0)[8];
   slot->fn((int)slot->adj + (int)obj);

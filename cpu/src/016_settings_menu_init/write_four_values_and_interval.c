@@ -11,8 +11,8 @@
  *   two pairs of 16-bit values from memory addresses 0x80018058 and the local structure
  *   using return_first_word_1045c514 and read_struct_field_at_offset_4. These values, along
  *   with a fixed value of 100, are written to an object at offset 0x3c via
- *   dispatch_six_param_object_ops, and the computed interval is written via
- *   transform_and_store_value. Finally, it calls free_heap_if_flagged_1045c402 to finalize
+ *   playback_viewport_init, and the computed interval is written via
+ *   playback_viewport_set_exif_orientation. Finally, it calls free_heap_if_flagged_1045c402 to finalize
  *   or release the local structure.
  * @end */
 #include "frv_intrinsics.h"
@@ -51,9 +51,9 @@ void write_four_values_and_interval(cls_10557ba8 *obj)
   uVar4 = read_struct_field_at_offset_4(pair_ptr);
   ((int16_t *)puVar5_h)[1] = (short)uVar4;
   puVar5_h[3] = 100;
-  dispatch_six_param_object_ops((void *)((int)obj + 0x3c),val_a & 0xffff,val_b & 0xffff,val_c & 0xffff,
+  playback_viewport_init((void *)((int)obj + 0x3c),val_a & 0xffff,val_b & 0xffff,val_c & 0xffff,
                puVar5_h[1],puVar5_h[3]);
-  transform_and_store_value((void *)((int)obj + 0x3c),frame_.uStack_1c);
+  playback_viewport_set_exif_orientation((void *)((int)obj + 0x3c),frame_.uStack_1c);
   free_heap_if_flagged_1045c402(pair_ptr,2);
   return;
 }

@@ -41,7 +41,7 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
     else {
       event_code = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/, 0);
     }
-    alloc_and_zero_struct_104bb416(event_ctx);
+    playback_viewport_new(event_ctx);
     word_a = return_first_word_1045c514((uint32_t *)((int)obj + 0xa8));
     word_b = read_struct_field_at_offset_4((char *)((int)obj + 0xa8));
     copy_two_words_from_param2((int)pair_a, -0x7ffea510);
@@ -50,18 +50,18 @@ void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
     word_d = read_struct_field_at_offset_4(pair_b);
     *(uint16_t *)((int)msg_ptr + 2) = (uint16_t)word_d;
     *(uint16_t *)((int)msg_ptr + 6) = 100;
-    dispatch_six_param_object_ops(event_ctx, word_a & 0xffff, word_b & 0xffff,
+    playback_viewport_init(event_ctx, word_a & 0xffff, word_b & 0xffff,
                                   word_c & 0xffff,
                                   *(uint16_t *)((int)msg_ptr + 2),
                                   *(uint16_t *)((int)msg_ptr + 6));
     free_heap_if_flagged_1045c402(pair_b, 2);
     free_heap_if_flagged_1045c402(pair_a, 2);
-    transform_and_store_value(event_ctx, event_code);
+    playback_viewport_set_exif_orientation(event_ctx, event_code);
     reset_object_fields_and_call_base((cls_105b9458 *)0x80015d04/*SDRAM*/);
     *msg_ptr = 3;
     retry_virtual_call_until_success_1036f0fe((int)obj, (int)event_ctx,
                                               0x80015af0/*SDRAM*/, -0x7ffea2fc, *msg_ptr);
-    destroy_five_member_objects(event_ctx, 2);
+    playback_viewport_delete(event_ctx, 2);
   }
   (((vtbl_entry *)(obj->field_0x0))[8].fn)((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
   if (saved_state != (int)obj->field_0x2c) {

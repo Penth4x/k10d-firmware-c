@@ -22,7 +22,7 @@ cls_10557c88 * cls_10557ecc_new(cls_10557ecc *obj)
     ((cls_10557c88 *)obj)->field_0x15 = 0;
     ((cls_10557c88 *)obj)->field_0x16 = 0;
     cls_10559dac_new((cls_10559dac *)&((cls_10557c88 *)obj)->field_0x18);
-    alloc_and_zero_struct_104bb416(&((cls_10557c88 *)obj)->field_0x40);
+    playback_viewport_new(&((cls_10557c88 *)obj)->field_0x40);
     cls_105b9458_new((cls_105b9458 *)&((cls_10557c88 *)obj)->field_0x9c);
     ((cls_10557c88 *)obj)->field_0x2b0 = 0;
     ((cls_10557c88 *)obj)->field_0x2b1 = 0;

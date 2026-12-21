@@ -30,7 +30,7 @@ cls_10557c88 * cls_10557fec_new(cls_10557fec *param_1)
     ((cls_10557c88 *)param_1)->field_0x70 = 0;
     ((cls_10557c88 *)param_1)->field_0x74 = 0;
     ((cls_10557c88 *)param_1)->field70_0x75 = 0;
-    alloc_and_zero_struct_104bb416(&((cls_10557c88 *)param_1)->field_0x78);
+    playback_viewport_new(&((cls_10557c88 *)param_1)->field_0x78);
     ((cls_10557c88 *)param_1)->field136_0xd4 = 0;
   }
   return (cls_10557c88 *)param_1;
