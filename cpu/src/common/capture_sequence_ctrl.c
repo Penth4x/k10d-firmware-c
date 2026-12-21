@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "spi_context_ops.h"
 #include "prime_ccd_dma_driver.h"
 #include "rtos_event_flag.h"
 #include "rtos_alarm.h"
@@ -494,7 +495,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   param_1->field_0x98 = 1;
-  release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
+  spc_release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
   if (param_1->field_0x78 == '\0') {
     console_trace_exit_noop(0);
     frame_.sStack_a = 0;
@@ -509,7 +510,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     piVar5 = (int *)param_1->field_0x58;
     puVar14[3] = 0;
     configure_sensor_readout_channels((int)param_1,0,piVar5,puVar2,puVar14[3]);
-    empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
+    spc_empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
     call_helper_with_global_arg(param_1->field_0x38);
     if ((bVar15) || (cVar8 != '\0')) {
       param_1->field_0xc0 = 0;
@@ -583,7 +584,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     if ((bVar15) || (cVar8 != '\0')) {
       read_word_at_offset_0xc4_1041da6c(param_1);
     }
-    empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
+    spc_empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
     release_object_at_offset_four_105017ac(param_1->field_0x38);
     sVar7 = call_kernel_with_zero_arg();
     __trap_set_timer_channel_value((int)sVar7,(int)frame_.sStack_a);
@@ -601,7 +602,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     iVar12 = *(int *)param_1->field_0x50;
     (((vtbl_entry*)(iVar12))[2].fn)
               ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00006,0);
-    empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
+    spc_empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
     wait_cpucom_line_clear_105017be(param_1->field_0x38);
     call_two_helpers_on_object_10506c36(param_1->field_0x3c);
     clear_twai_flag(param_1->field_0x3c);
@@ -648,7 +649,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   }
   else {
     param_1->field_0x98 = 0;
-    release_object_at_offset_0x18_10506c0c(param_1->field_0x3c);
+    spc_release_object_at_offset_0x18_10506c0c(param_1->field_0x3c);
     set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
     iVar12 = *(int *)(param_1->field_0x2c + 4);
     (((vtbl_entry*)(iVar12))[11].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[11].adj);

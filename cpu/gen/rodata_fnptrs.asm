@@ -12724,13 +12724,13 @@
 	.SECTION	FP_105d5138, CONST, LOCATE=0x105d5138
 	.DATA.L	_return_1_stub_10506b02
 	.SECTION	FP_105d5140, CONST, LOCATE=0x105d5140
-	.DATA.L	_dispatch_event_to_subobject
+	.DATA.L	_spc_dispatch_event_to_subobject
 	.SECTION	FP_105d5150, CONST, LOCATE=0x105d5150
 	.DATA.L	_cls_105d5104_delete
 	.SECTION	FP_105d5158, CONST, LOCATE=0x105d5158
 	.DATA.L	_return_1_stub_10506b02
 	.SECTION	FP_105d5160, CONST, LOCATE=0x105d5160
-	.DATA.L	_dispatch_event_to_subobject
+	.DATA.L	_spc_dispatch_event_to_subobject
 	.SECTION	FP_105d5170, CONST, LOCATE=0x105d5170
 	.DATA.L	_cls_105d5104_delete
 	.SECTION	FP_105d5178, CONST, LOCATE=0x105d5178

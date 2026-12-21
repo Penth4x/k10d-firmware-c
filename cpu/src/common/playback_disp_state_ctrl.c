@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "spi_context_ops.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "irq_dispatcher.h"
@@ -316,7 +317,7 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
   rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x7c), 0x40);
   (((vtbl_entry*)(param_1->field_0x0))[25].fn)
             ((int)&param_1->field_0x0 + (int)*(short *)(param_1->field_0x0 + 200));
-  wait_cpucom_line_clear_10506bc0(param_1->field_0x3c);
+  spc_wait_cpucom_line_clear_10506bc0(param_1->field_0x3c);
   (((vtbl_entry*)(param_1->field_0x0))[27].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[27].adj);
   set_flag_at_offset_0x84_1041b75a(param_1);
@@ -329,7 +330,7 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), uStack_c & 0x1ba);
       if ((uStack_c & 0x10) != 0) {
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x20);
-        release_object_at_offset_0x18_10506bda(param_1->field_0x3c);
+        spc_release_object_at_offset_0x18_10506bda(param_1->field_0x3c);
         iVar2 = *(int *)param_1->field_0x50;
         (((vtbl_entry*)(iVar2))[2].fn)
                   ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd0000e,0);
@@ -657,16 +658,16 @@ uint32_t dispatch_sequential_state_transitions(cls_1059cbf0 *param_1)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   iVar2 = *(int *)param_1->field_0x50;
   (((vtbl_entry*)(iVar2))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd00003,0);
-  release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
-  empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
+  spc_release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
+  spc_empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
   call_helper_with_global_arg(param_1->field_0x38);
-  empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
+  spc_empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
   release_object_at_offset_four_105017ac(param_1->field_0x38);
   iVar2 = *(int *)param_1->field_0x50;
   (((vtbl_entry*)(iVar2))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd00004,0);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
+  spc_empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
   wait_cpucom_line_clear_105017be(param_1->field_0x38);
   call_two_helpers_on_object_10506c36(param_1->field_0x3c);
   iVar2 = *(int *)param_1->field_0x50;
