@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_text_label_widget.h"
 #include "gui_factory.h"
 #include "ui_screen_base.h"
 #include "gui_container.h"

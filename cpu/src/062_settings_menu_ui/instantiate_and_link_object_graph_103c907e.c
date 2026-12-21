@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gui_slider_bar_widget.h"
 #include "gui_item.h"
 #include "gui_factory.h"
 #include "gui_popup.h"

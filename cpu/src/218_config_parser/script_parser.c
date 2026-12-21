@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "script_shutter_ctrl.h"
 #include "script_display_helper.h"
 #include "script_parser.h"
 
