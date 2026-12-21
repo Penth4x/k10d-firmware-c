@@ -15,10 +15,9 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t scsi_str_desc_get_len(uint8_t *param_1)
-
+uint8_t scsi_str_desc_get_len(const ScsiStrDesc *self)
 {
-  return *param_1;
+  return self->len;
 }
 
 /* @k10d read_field_at_offset_four_104ae400 @ 0x104ae400
@@ -32,10 +31,9 @@ uint8_t scsi_str_desc_get_len(uint8_t *param_1)
  *   not named, so the specific object type or subsystem role cannot be determined from the
  *   provided context.
  * @end */
-uint32_t scsi_str_desc_get_data(int param_1)
-
+uint32_t scsi_str_desc_get_data(const ScsiStrDesc *self)
 {
-  return *(uint32_t *)(param_1 + 4);
+  return (uint32_t)(uintptr_t)self->data;
 }
 
 /* @k10d get_or_init_sram_buffer_104ae40c @ 0x104ae40c
@@ -50,22 +48,21 @@ uint32_t scsi_str_desc_get_data(int param_1)
  *   within the SDRAM region. The pattern indicates a lazy-initialization singleton accessor
  *   for a data structure located at 0x800491cc.
  * @end */
-uint32_t scsi_cmd_mgr_get_instance(void)
-
+ScsiCmdMgr *scsi_cmd_mgr_get_instance(void)
 {
   if (iRam800491e0 == 0) {
     iRam800491e0 = 1;
-    scsi_cmd_mgr_new((void*)0x800491cc/*SDRAM*/);
-    prepend_to_singly_linked_list((void*)0x80010688/*SDRAM*/);
+    scsi_cmd_mgr_new((ScsiCmdMgr *)0x800491cc/*SDRAM*/);
+    prepend_to_singly_linked_list((void *)0x80010688/*SDRAM*/);
   }
-  return 0x800491cc/*SDRAM*/;
+  return (ScsiCmdMgr *)0x800491cc/*SDRAM*/;
 }
 
 /* @k10d init_object_with_thirteen_members @ 0x104ae43e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_mgr_init(int param_1,int param_2)
+void scsi_cmd_mgr_init(ScsiCmdMgr *self, int param_2)
 
 {
   uint uVar1;
@@ -80,14 +77,14 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
   
   piVar8 = (int *)auStack_30;
   uVar5 = heap_alloc_2(0xd);
-  *(uint32_t *)(param_1 + 4) = uVar5;
+  self->opcode_table = (uint8_t *)(uintptr_t)uVar5;
   uVar5 = heap_alloc_2(0x34);
-  *(uint32_t *)(param_1 + 8) = uVar5;
+  self->cmd_table = (ScsiCmdBase **)(uintptr_t)uVar5;
   uVar1 = 0;
   do {
     iVar4 = uVar1 * 4;
     uVar1 = uVar1 + 1 & 0xff;
-    *(uint32_t *)(*(int *)(param_1 + 8) + iVar4) = 0;
+    *(uint32_t *)((int)(uintptr_t)self->cmd_table + iVar4) = 0;
   } while (uVar1 < 0xd);
   iVar4 = (uintptr_t)(scsi_request_sense_cmd_new((ScsiRequestSenseCmd *)(uintptr_t)((cls_105b76e8 *)0x0)));
   if (iVar4 == 0) {
@@ -97,8 +94,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar2 = iVar4 + 0x20;
   }
   *piVar8 = iVar2;
-  scsi_cmd_mgr_register_cmd(param_1,0,3,iVar4,*piVar8);
-  **(int **)(param_1 + 8) = iVar4;
+  scsi_cmd_mgr_register_cmd(self,0,3,(ScsiCmdBase *)(uintptr_t)(iVar4),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  self->cmd_table[0] = (ScsiCmdBase *)(uintptr_t)iVar4;
   iVar2 = (uintptr_t)(scsi_unsupported_ok_cmd_new((ScsiUnsupportedOkCmd *)(uintptr_t)((cls_105b7698 *)0x0)));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -107,7 +104,7 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *(int *)(iVar2 + 0x1c) = iVar3;
-  *(int *)(param_1 + 0xc) = iVar2;
+  self->fallback_ok = (ScsiCmdBase *)(uintptr_t)iVar2;
   iVar2 = (uintptr_t)(scsi_unsupported_fail_cmd_new((ScsiUnsupportedFailCmd *)(uintptr_t)((cls_105b76c0 *)0x0)));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -116,7 +113,7 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *(int *)(iVar2 + 0x1c) = iVar3;
-  *(int *)(param_1 + 0x10) = iVar2;
+  self->fallback_fail = (ScsiCmdBase *)(uintptr_t)iVar2;
   iVar2 = (uintptr_t)(cls_105b7798_new((cls_105b7798 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -125,8 +122,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,1,0,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 4) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,1,0,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 4) = iVar2;
   iVar2 = (uintptr_t)(scsi_read10_cmd_new((ScsiRead10Cmd *)(uintptr_t)((cls_105b7670 *)0x0)));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -135,8 +132,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,2,0x28,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 8) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,2,0x28,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 8) = iVar2;
   iVar2 = (uintptr_t)(cls_105b77e8_new((cls_105b77e8 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -145,8 +142,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,3,0x2a,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0xc) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,3,0x2a,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0xc) = iVar2;
   pcVar6 = (cls_105b7588 *)heap_alloc((void *)0x24);
   if (pcVar6 == (cls_105b7588 *)0x0) {
     pcVar6 = (cls_105b7588 *)0x0;
@@ -161,17 +158,17 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar2 = iVar4 + 0x20;
   }
   *piVar8 = iVar2;
-  scsi_cmd_mgr_register_cmd(param_1,4,0x12,(int)pcVar6,*piVar8);
+  scsi_cmd_mgr_register_cmd(self,4,0x12,(ScsiCmdBase *)(uintptr_t)((int)pcVar6),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
   scsi_inquiry_cmd_set_dev_type((ScsiInquiryCmd *)(uintptr_t)((int)(pcVar6)),(char)(0),(byte)(0));
   scsi_inquiry_cmd_set_removable((ScsiInquiryCmd *)(uintptr_t)((int)(pcVar6)));
-  uVar5 = scsi_str_desc_get_data(*(uint32_t *)(*(int *)(param_2 + 4) + 4));
-  uVar7 = scsi_str_desc_get_len((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 4)));
+  uVar5 = scsi_str_desc_get_data((const ScsiStrDesc *)(uintptr_t)(*(uint32_t *)(*(int *)(param_2 + 4) + 4)));
+  uVar7 = scsi_str_desc_get_len((const ScsiStrDesc *)(uintptr_t)((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 4))));
   scsi_inquiry_cmd_set_vendor((ScsiInquiryCmd *)(uintptr_t)((int)(pcVar6)),(uint32_t)(uVar5),(int)(uVar7));
-  uVar5 = scsi_str_desc_get_data(*(uint32_t *)(*(int *)(param_2 + 4) + 0xc));
-  uVar7 = scsi_str_desc_get_len((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 0xc)));
+  uVar5 = scsi_str_desc_get_data((const ScsiStrDesc *)(uintptr_t)(*(uint32_t *)(*(int *)(param_2 + 4) + 0xc)));
+  uVar7 = scsi_str_desc_get_len((const ScsiStrDesc *)(uintptr_t)((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 0xc))));
   scsi_inquiry_cmd_set_product((ScsiInquiryCmd *)(uintptr_t)((int)(pcVar6)),(uint32_t)(uVar5),(int)(uVar7));
   scsi_inquiry_cmd_set_revision((ScsiInquiryCmd *)(uintptr_t)((int)(pcVar6)),(uint)(*(uint16_t *)(param_2 + 2)));
-  *(cls_105b7588 **)(*(int *)(param_1 + 8) + 0x10) = pcVar6;
+  *(cls_105b7588 **)((int)(uintptr_t)self->cmd_table + 0x10) = pcVar6;
   iVar2 = (uintptr_t)(scsi_read_capacity_cmd_new((ScsiReadCapacityCmd *)(uintptr_t)((cls_105b7648 *)0x0)));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -180,8 +177,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,5,0x23,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x14) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,5,0x23,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x14) = iVar2;
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -189,8 +186,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,6,0x25,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x18) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,6,0x25,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x18) = iVar2;
   iVar2 = (uintptr_t)(scsi_mode_sense_cmd_new((ScsiModeSenseCmd *)(uintptr_t)((cls_105b75f8 *)0x0),0));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -199,8 +196,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,7,0x1a,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x1c) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,7,0x1a,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x1c) = iVar2;
   iVar2 = (uintptr_t)(scsi_mode_sense_cmd_new((ScsiModeSenseCmd *)(uintptr_t)((cls_105b75f8 *)0x0),1));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -209,8 +206,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,8,0x5a,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x20) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,8,0x5a,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x20) = iVar2;
   iVar2 = (uintptr_t)(scsi_prevent_allow_cmd_new((ScsiPreventAllowCmd *)(uintptr_t)((cls_105b7620 *)0x0)));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -219,8 +216,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,9,0x1e,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x24) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,9,0x1e,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x24) = iVar2;
   iVar2 = (uintptr_t)(cls_105b7770_new((cls_105b7770 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -229,8 +226,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,10,0x1b,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x28) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,10,0x1b,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x28) = iVar2;
   iVar2 = (uintptr_t)(cls_105b77c0_new((cls_105b77c0 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
@@ -239,8 +236,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar3 = iVar4 + 0x20;
   }
   *piVar8 = iVar3;
-  scsi_cmd_mgr_register_cmd(param_1,0xb,0x2f,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x2c) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,0xb,0x2f,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x2c) = iVar2;
   iVar2 = (uintptr_t)(cls_105d8bc8_new((cls_105d8bc8 *)0x0,(uint32_t *)0x7d0));
   if (iVar4 == 0) {
     iVar4 = 0;
@@ -249,8 +246,8 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
     iVar4 = iVar4 + 0x20;
   }
   *piVar8 = iVar4;
-  scsi_cmd_mgr_register_cmd(param_1,0xc,0xf0,iVar2,*piVar8);
-  *(int *)(*(int *)(param_1 + 8) + 0x30) = iVar2;
+  scsi_cmd_mgr_register_cmd(self,0xc,0xf0,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
+  *(int *)((int)(uintptr_t)self->cmd_table + 0x30) = iVar2;
   return;
 }
 
@@ -261,57 +258,55 @@ void scsi_cmd_mgr_init(int param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t scsi_cmd_mgr_start_noop(uint32_t param_1)
+uint32_t scsi_cmd_mgr_start_noop(ScsiCmdMgr *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d destroy_object_and_free_members @ 0x104ae782
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_mgr_teardown(int param_1)
-
+void scsi_cmd_mgr_teardown(ScsiCmdMgr *self)
 {
   uint uVar1;
   int iVar2;
   int iVar3;
   uint uVar4;
   int iVar5;
-  
+
   uVar4 = 0xd;
   do {
     uVar1 = uVar4 - 1 & 0xff;
-    iVar3 = *(int *)(*(int *)(param_1 + 8) + uVar1 * 4);
+    iVar3 = (int)(uintptr_t)self->cmd_table[uVar1];
     if (iVar3 != 0) {
-      iVar2 = *(int *)(*(int *)(param_1 + 8) + uVar1 * 4);
+      iVar2 = (int)(uintptr_t)self->cmd_table[uVar1];
       iVar5 = *(int *)(iVar2 + 0x18);
-      (((vtbl_entry*)(iVar5))[1].fn)(iVar2 + *(short *)(iVar5 + 8),3);
+      (((vtbl_entry *)iVar5)[1].fn)(iVar2 + *(short *)(iVar5 + 8), 3);
     }
-    *(uint32_t *)(*(int *)(param_1 + 8) + uVar1 * 4) = 0;
+    self->cmd_table[uVar1] = (ScsiCmdBase *)0x0;
     for (uVar1 = uVar4; uVar1 != 0; uVar1 = uVar1 - 1 & 0xff) {
-      iVar2 = (uVar1 - 1) * 4;
-      if (iVar3 == *(int *)(*(int *)(param_1 + 8) + iVar2)) {
-        *(uint32_t *)(*(int *)(param_1 + 8) + iVar2) = 0;
+      if (iVar3 == (int)(uintptr_t)self->cmd_table[uVar1 - 1]) {
+        self->cmd_table[uVar1 - 1] = (ScsiCmdBase *)0x0;
       }
     }
     uVar4 = uVar4 - 1 & 0xff;
   } while (uVar4 != 0);
-  heap_free_2(*(void **)(param_1 + 8));
-  *(uint32_t *)(param_1 + 8) = 0;
-  iVar3 = *(int *)(param_1 + 0x10);
+  heap_free_2((void *)self->cmd_table);
+  self->cmd_table = (ScsiCmdBase **)0x0;
+  iVar3 = (int)(uintptr_t)self->fallback_fail;
   if (iVar3 != 0) {
-    (((vtbl_entry*)(*(int *)(iVar3 + 0x18)))[1].fn)(*(short *)(*(int *)(iVar3 + 0x18) + 8) + iVar3,3);
+    (((vtbl_entry *)(*(int *)(iVar3 + 0x18)))[1].fn)(*(short *)(*(int *)(iVar3 + 0x18) + 8) + iVar3, 3);
   }
-  *(uint32_t *)(param_1 + 0x10) = 0;
-  iVar3 = *(int *)(param_1 + 0xc);
+  self->fallback_fail = (ScsiCmdBase *)0x0;
+  iVar3 = (int)(uintptr_t)self->fallback_ok;
   if (iVar3 != 0) {
-    (((vtbl_entry*)(*(int *)(iVar3 + 0x18)))[1].fn)(*(short *)(*(int *)(iVar3 + 0x18) + 8) + iVar3,3);
+    (((vtbl_entry *)(*(int *)(iVar3 + 0x18)))[1].fn)(*(short *)(*(int *)(iVar3 + 0x18) + 8) + iVar3, 3);
   }
-  *(uint32_t *)(param_1 + 0xc) = 0;
-  heap_free_2(*(void **)(param_1 + 4));
-  *(uint32_t *)(param_1 + 4) = 0;
+  self->fallback_ok = (ScsiCmdBase *)0x0;
+  heap_free_2((void *)self->opcode_table);
+  self->opcode_table = (uint8_t *)0x0;
   return;
 }
 
@@ -322,19 +317,16 @@ void scsi_cmd_mgr_teardown(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void scsi_cmd_mgr_set_transport(int param_1,uint32_t param_2)
-
+void scsi_cmd_mgr_set_transport(ScsiCmdMgr *self, void *transport)
 {
   uint uVar1;
-  int iVar2;
-  
-  **(uint32_t **)(param_1 + 0xc) = param_2;
+
+  self->fallback_ok->base.transport = transport;
   uVar1 = 0;
-  **(uint32_t **)(param_1 + 0x10) = param_2;
+  self->fallback_fail->base.transport = transport;
   do {
-    iVar2 = uVar1 * 4;
+    self->cmd_table[uVar1]->base.transport = transport;
     uVar1 = uVar1 + 1 & 0xff;
-    **(uint32_t **)(*(int *)(param_1 + 8) + iVar2) = param_2;
   } while (uVar1 < 0xd);
   return;
 }
@@ -346,10 +338,9 @@ void scsi_cmd_mgr_set_transport(int param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void scsi_cmd_mgr_set_ext_arg(int param_1,uint32_t param_2)
-
+void scsi_cmd_mgr_set_ext_arg(ScsiCmdMgr *self, uint32_t arg)
 {
-  *(uint32_t *)(*(int *)(*(int *)(param_1 + 8) + 0x30) + 0x20) = param_2;
+  *(uint32_t *)((uint8_t *)self->cmd_table[0xc] + 0x20) = arg;
   return;
 }
 
@@ -357,12 +348,11 @@ void scsi_cmd_mgr_set_ext_arg(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_mgr_bind_dispatcher(int param_1,int param_2)
-
+void scsi_cmd_mgr_bind_dispatcher(ScsiCmdMgr *self, int dispatcher)
 {
-  FUN_105361fc(param_2,0xd,*(uint32_t *)(param_1 + 4),*(uint32_t *)(param_1 + 8));
-  *(uint32_t *)(param_2 + 0x20) = *(uint32_t *)(param_1 + 0xc);
-  *(uint32_t *)(param_2 + 0x24) = *(uint32_t *)(param_1 + 0x10);
+  FUN_105361fc(dispatcher, 0xd, (uint32_t)(uintptr_t)self->opcode_table, (uint32_t)(uintptr_t)self->cmd_table);
+  *(uint32_t *)(dispatcher + 0x20) = (uint32_t)(uintptr_t)self->fallback_ok;
+  *(uint32_t *)(dispatcher + 0x24) = (uint32_t)(uintptr_t)self->fallback_fail;
   return;
 }
 
@@ -376,11 +366,10 @@ void scsi_cmd_mgr_bind_dispatcher(int param_1,int param_2)
  *   dereferences the pointer at offset 4 of param_1 and adds param_2 to it to store the
  *   byte param_3. No callees are invoked.
  * @end */
-void scsi_cmd_mgr_register_cmd(int param_1,int param_2,uint8_t param_3,int param_4,uint32_t param_5)
-
+void scsi_cmd_mgr_register_cmd(ScsiCmdMgr *self, int index, uint8_t opcode, ScsiCmdBase *cmd, ScsiSenseSinkBase *sense_sink)
 {
-  *(uint32_t *)(param_4 + 0x1c) = param_5;
-  *(uint8_t *)(*(int *)(param_1 + 4) + param_2) = param_3;
+  cmd->sense_sink = sense_sink;
+  self->opcode_table[index] = opcode;
   return;
 }
 
@@ -396,16 +385,15 @@ void scsi_cmd_mgr_register_cmd(int param_1,int param_2,uint8_t param_3,int param
  *   pointer in r4. No camera-specific MMIO or subsystem behavior is visible in this
  *   function.
  * @end */
-void scsi_cmd_mgr_new(uint32_t *param_1)
-
+void scsi_cmd_mgr_new(ScsiCmdMgr *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x14), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
+  if ((self != (ScsiCmdMgr *)0x0) ||
+     (self = (ScsiCmdMgr *)heap_alloc((void *)sizeof(ScsiCmdMgr)), self != (ScsiCmdMgr *)0x0)) {
+    self->field_00 = 0;
+    self->opcode_table = (uint8_t *)0x0;
+    self->cmd_table = (ScsiCmdBase **)0x0;
+    self->fallback_ok = (ScsiCmdBase *)0x0;
+    self->fallback_fail = (ScsiCmdBase *)0x0;
   }
   return;
 }
@@ -414,11 +402,10 @@ void scsi_cmd_mgr_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_mgr_delete(int param_1,uint param_2)
-
+void scsi_cmd_mgr_delete(ScsiCmdMgr *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ScsiCmdMgr *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

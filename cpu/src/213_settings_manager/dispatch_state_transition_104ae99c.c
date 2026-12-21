@@ -15,10 +15,10 @@ uint32_t dispatch_state_transition_104ae99c(cls_105b7770 *param_1,uint32_t param
   int iVar2;
   bool bVar3;
   
-  uVar1 = scsi_cdb_base_read_be((int)param_1,4,1);
+  uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),4,1);
   iVar2 = check_object_state_flag_104af3f0(param_4);
   if (iVar2 != 0) {
-    scsi_cmd_base_set_sense_no_medium(param_1);
+    scsi_cmd_base_set_sense_no_medium((ScsiCmdBase *)(uintptr_t)(param_1));
     return 0;
   }
   if ((uVar1 & 0xf0) == 0) {
@@ -29,10 +29,10 @@ uint32_t dispatch_state_transition_104ae99c(cls_105b7770 *param_1,uint32_t param
     bVar3 = dispatch_mode_change_request_104aea08(param_1,uVar1,param_4);
     if (bVar3) {
 LAB_104ae9e8:
-      scsi_cmd_base_set_sense_ok(param_1);
+      scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
       return 0;
     }
   }
-  scsi_cmd_base_set_sense_medium_err(param_1);
+  scsi_cmd_base_set_sense_medium_err((ScsiCmdBase *)(uintptr_t)(param_1));
   return 0;
 }

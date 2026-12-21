@@ -13,30 +13,30 @@
  * summary:
  *   VERIFIED: heap_alloc(0x1c) when NULL; stores vtable 0x105b7810; returns param_1
  * @end */
-cls_105b7810 * scsi_cdb_base_new(cls_105b7810 *param_1)
-
+ScsiCdbBase *scsi_cdb_base_new(ScsiCdbBase *self)
 {
   byte bVar1;
   uint32_t *puVar2;
-  
-  if ((param_1 != (cls_105b7810 *)0x0) || (param_1 = (cls_105b7810 *)heap_alloc((void *)0x1c), param_1 != (cls_105b7810 *)0x0)) {
-    param_1->field_0x18 = 0x105b7810/*ROM*/;
-    param_1->field_0x0 = 0;
+
+  if ((self != (ScsiCdbBase *)0x0) ||
+     (self = (ScsiCdbBase *)heap_alloc((void *)sizeof(ScsiCdbBase)), self != (ScsiCdbBase *)0x0)) {
+    self->vtable = 0x105b7810/*ROM*/;
+    self->transport = (void *)0x0;
     puVar2 = (uint32_t *)heap_alloc_2(0x20);
-    param_1->field_0x4 = (uintptr_t)(puVar2);
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    param_1->field_0x10 = 0;
+    self->cdb_buf = (uint8_t *)puVar2;
+    self->cdb_len = 0;
+    self->xfer_len = 0;
+    self->xfer_done = 0;
     bVar1 = 0;
-    param_1->field_0x14 = 0;
-    puVar2 = (uint32_t *)((uintptr_t)(param_1->field_0x4));
+    self->status_ok = 0;
+    puVar2 = (uint32_t *)self->cdb_buf;
     do {
       *puVar2 = 0;
       bVar1 = bVar1 + 1;
       puVar2 = puVar2 + 1;
     } while (bVar1 < 8);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b7810_delete @ 0x104aefc4
@@ -48,15 +48,14 @@ cls_105b7810 * scsi_cdb_base_new(cls_105b7810 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7810 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_cdb_base_delete(cls_105b7810 *param_1,uint param_2)
-
+void scsi_cdb_base_delete(ScsiCdbBase *self, uint param_2)
 {
-  if (param_1 != (cls_105b7810 *)0x0) {
-    param_1->field_0x18 = 0x105b7810/*ROM*/;
-    scsi_cdb_base_reset((int)param_1);
-    heap_free_2((void *)param_1->field_0x4);
+  if (self != (ScsiCdbBase *)0x0) {
+    self->vtable = 0x105b7810/*ROM*/;
+    scsi_cdb_base_reset(self);
+    heap_free_2((void *)self->cdb_buf);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -66,13 +65,12 @@ void scsi_cdb_base_delete(cls_105b7810 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_cdb_base_reset(int param_1)
-
+uint32_t scsi_cdb_base_reset(ScsiCdbBase *self)
 {
-  *(uint32_t *)(param_1 + 4) = 0;
-  *(uint32_t *)(param_1 + 8) = 0;
-  *(uint32_t *)(param_1 + 0x10) = 0;
-  *(uint8_t *)(param_1 + 0x14) = 0;
+  self->cdb_buf = (uint8_t *)0x0;
+  self->cdb_len = 0;
+  self->xfer_done = 0;
+  self->status_ok = 0;
   return 1;
 }
 
@@ -80,19 +78,18 @@ uint32_t scsi_cdb_base_reset(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-int scsi_cdb_base_dispatch(int param_1,uint8_t *param_2,int param_3,uint32_t param_4,uint32_t param_5,
-                 uint32_t param_6)
-
+int scsi_cdb_base_dispatch(ScsiCdbBase *self, uint8_t *cdb, int cdb_len, uint32_t arg4, uint32_t arg5,
+                 uint32_t arg6)
 {
   int ret = 0;
-  *(uint32_t *)(param_1 + 8) = 0;
-  *(uint32_t *)(param_1 + 0x10) = 0;
-  *(uint8_t *)(param_1 + 0x14) = 0;
-  if ((param_2 != (uint8_t *)0x0) && (param_3 != 0)) {
-    usb_buf_copy_bytes((uint8_t *)(*(uint32_t *)(param_1 + 4)),(uint8_t *)(param_2),(uint)(param_3),(uint)(0));
-    *(int *)(param_1 + 8) = param_3;
-    ret = (int)(((vtbl_entry*)(*(int *)(param_1 + 0x18)))[2].fn)
-              (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[2].adj + param_1,param_4,param_5,param_6);
+  self->cdb_len = 0;
+  self->xfer_done = 0;
+  self->status_ok = 0;
+  if ((cdb != (uint8_t *)0x0) && (cdb_len != 0)) {
+    usb_buf_copy_bytes(self->cdb_buf, cdb, (uint)cdb_len, 0U);
+    self->cdb_len = (uint32_t)cdb_len;
+    ret = (int)(((vtbl_entry *)(uintptr_t)self->vtable)[2].fn)
+              (((vtbl_entry *)(uintptr_t)self->vtable)[2].adj + (int)(uintptr_t)self, arg4, arg5, arg6);
   }
   return ret;
 }
@@ -101,12 +98,11 @@ int scsi_cdb_base_dispatch(int param_1,uint8_t *param_2,int param_3,uint32_t par
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_cdb_base_on_data_done(int param_1,int param_2)
-
+uint32_t scsi_cdb_base_on_data_done(ScsiCdbBase *self, int bytes)
 {
-  *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + param_2;
-  return (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[3].fn)
-            (((vtbl_entry*)(*(int *)(param_1 + 0x18)))[3].adj + param_1,param_2);
+  self->xfer_done = self->xfer_done + bytes;
+  return (((vtbl_entry *)(uintptr_t)self->vtable)[3].fn)
+            (((vtbl_entry *)(uintptr_t)self->vtable)[3].adj + (int)(uintptr_t)self, bytes);
 }
 
 /* @k10d dispatch_virtual_slot_two_104af096 @ 0x104af096
@@ -123,12 +119,11 @@ uint32_t scsi_cdb_base_on_data_done(int param_1,int param_2)
  *   class or shared implementation for that virtual slot. The specific behavior depends
  *   entirely on read_big_endian_bytes, whose role is not provided.
  * @end */
-uint32_t scsi_cdb_base_read_be(int param_1,int param_2,uint32_t param_3)
-
+uint32_t scsi_cdb_base_read_be(ScsiCdbBase *self, int offset, uint32_t width)
 {
   uint32_t uVar1;
-  
-  uVar1 = usb_buf_read_be(*(int *)(param_1 + 4) + param_2,param_3);
+
+  uVar1 = usb_buf_read_be((int)(uintptr_t)self->cdb_buf + offset, width);
   return uVar1;
 }
 
@@ -136,15 +131,14 @@ uint32_t scsi_cdb_base_read_be(int param_1,int param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_cdb_base_recv_data(int *param_1,uint32_t param_2,int param_3,uint32_t param_4)
-
+uint32_t scsi_cdb_base_recv_data(ScsiCdbBase *self, uint32_t buf, int len, uint32_t arg4)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  param_1[3] = param_3;
-  iVar2 = *(int *)*param_1;
-  uVar1 = (((vtbl_entry*)(iVar2))[1].fn)(*param_1 + (int)*(short *)(iVar2 + 8),param_2,param_3,param_4);
+
+  self->xfer_len = len;
+  iVar2 = *(int *)self->transport;
+  uVar1 = (((vtbl_entry *)iVar2)[1].fn)((int)(uintptr_t)self->transport + (int)*(short *)(iVar2 + 8), buf, len, arg4);
   return uVar1;
 }
 
@@ -152,15 +146,14 @@ uint32_t scsi_cdb_base_recv_data(int *param_1,uint32_t param_2,int param_3,uint3
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_cdb_base_send_data(int *param_1,void *param_2,int param_3)
-
+uint32_t scsi_cdb_base_send_data(ScsiCdbBase *self, void *buf, int len)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  param_1[3] = param_3;
-  iVar2 = *(int *)*param_1;
-  uVar1 = (((vtbl_entry*)(iVar2))[2].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[2].adj,param_2,param_3);
+
+  self->xfer_len = len;
+  iVar2 = *(int *)self->transport;
+  uVar1 = (((vtbl_entry *)iVar2)[2].fn)((int)(uintptr_t)self->transport + (int)((vtbl_entry *)iVar2)[2].adj, buf, len);
   return uVar1;
 }
 
@@ -175,14 +168,13 @@ uint32_t scsi_cdb_base_send_data(int *param_1,void *param_2,int param_3)
  *   3), and calls it with the this-pointer adjusted by the short at vtable offset 0x18. No
  *   other side effects are visible.
  * @end */
-void scsi_cdb_base_send_status_ok(int *param_1)
-
+void scsi_cdb_base_send_status_ok(ScsiCdbBase *self)
 {
   int iVar1;
-  
-  param_1[3] = 0;
-  iVar1 = *(int *)*param_1;
-  (((vtbl_entry*)(iVar1))[3].fn)(*param_1 + (int)((vtbl_entry*)(iVar1))[3].adj);
+
+  self->xfer_len = 0;
+  iVar1 = *(int *)self->transport;
+  (((vtbl_entry *)iVar1)[3].fn)((int)(uintptr_t)self->transport + (int)((vtbl_entry *)iVar1)[3].adj);
   return;
 }
 
@@ -190,14 +182,13 @@ void scsi_cdb_base_send_status_ok(int *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_cdb_base_send_status_fail(int *param_1)
-
+uint32_t scsi_cdb_base_send_status_fail(ScsiCdbBase *self)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  param_1[3] = 0;
-  iVar2 = *(int *)*param_1;
-  uVar1 = (((vtbl_entry*)(iVar2))[4].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[4].adj);
+
+  self->xfer_len = 0;
+  iVar2 = *(int *)self->transport;
+  uVar1 = (((vtbl_entry *)iVar2)[4].fn)((int)(uintptr_t)self->transport + (int)((vtbl_entry *)iVar2)[4].adj);
   return uVar1;
 }

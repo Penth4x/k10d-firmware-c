@@ -20,7 +20,7 @@ void call_handler_with_fetched_arg_104af30e(uint32_t param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = scsi_cmd_mgr_get_instance();
-  scsi_cmd_mgr_set_ext_arg((int)(uVar1), (uint32_t)(param_2));
+  uVar1 = (uint32_t)(uintptr_t)scsi_cmd_mgr_get_instance();
+  scsi_cmd_mgr_set_ext_arg((ScsiCmdMgr *)(uintptr_t)((int)(uVar1)), (uint32_t)(param_2));
   return;
 }

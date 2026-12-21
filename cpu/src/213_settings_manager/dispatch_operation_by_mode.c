@@ -35,16 +35,16 @@ bool dispatch_operation_by_mode(void *param_1,uint param_2,int *param_3)
   }
   else {
     if (uVar1 != 2) {
-      scsi_cmd_base_set_sense_invalid_cdb(param_1);
+      scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
       return false;
     }
     iVar2 = check_byte_at_offset_0x16((int)param_3);
   }
   if (iVar2 == 0) {
-    scsi_cmd_base_set_sense_ok(param_1);
+    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   else {
-    scsi_cmd_base_set_sense_medium_changed(param_1);
+    scsi_cmd_base_set_sense_medium_changed((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   return iVar2 == 0;
 }

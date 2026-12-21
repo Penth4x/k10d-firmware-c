@@ -19,7 +19,7 @@ uint32_t * cls_105b7f68_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x4c), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
     cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 1));
-    scsi_handler_base_new((cls_105b7500 *)(param_1 + 6));
+    scsi_handler_base_new((ScsiHandlerBase *)(uintptr_t)((cls_105b7500 *)(param_1 + 6)));
     cls_105b82fc_new((cls_105b82fc *)(param_1 + 7));
     *param_1 = 0x105b7f68/*ROM*/;
     param_1[5] = 0x105b8068/*ROM*/;

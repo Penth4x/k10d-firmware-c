@@ -16,7 +16,7 @@ void dispatch_virtual_slot_two_105225bc(cls_105d8bc8 *param_1,uint32_t param_2,u
   int iVar4;
   vtbl_entry *psVar5;
   
-  uVar3 = scsi_cdb_base_read_be((int)param_1,1,1);
+  uVar3 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),1,1);
   iVar4 = find_index_in_byte_table((int)param_1,uVar3);
   param_1->field_0x30 = (char)iVar4;
   iVar4 = iVar4 * 8;

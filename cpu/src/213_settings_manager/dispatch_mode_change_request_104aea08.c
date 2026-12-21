@@ -36,16 +36,16 @@ bool dispatch_mode_change_request_104aea08(void *param_1,uint param_2,int *param
   }
   else {
     if (uVar1 != 0x40) {
-      scsi_cmd_base_set_sense_invalid_cdb(param_1);
+      scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
       return false;
     }
     iVar2 = invoke_virtual_method_and_store_result(param_3,1);
   }
   if (iVar2 == 0) {
-    scsi_cmd_base_set_sense_ok(param_1);
+    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   else {
-    scsi_cmd_base_set_sense_medium_changed(param_1);
+    scsi_cmd_base_set_sense_medium_changed((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   return iVar2 == 0;
 }

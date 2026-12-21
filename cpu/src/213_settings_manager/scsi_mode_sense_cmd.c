@@ -20,7 +20,7 @@ ScsiModeSenseCmd * scsi_mode_sense_cmd_new(ScsiModeSenseCmd *self,int param_2)
 {
   if ((self != (ScsiModeSenseCmd *)0x0) ||
      (self = (ScsiModeSenseCmd *)heap_alloc((void *)0x28), self != (ScsiModeSenseCmd *)0x0)) {
-    scsi_cmd_base_new((cls_105b7748 *)self);
+    scsi_cmd_base_new((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)self));
     self->base.field_0x18 = 0x105b75f8/*ROM*/;
     self->alloc_len_off = *(uint8_t *)(param_2 + 0x105b75f0/*ROM*/);
     self->alloc_len_sz = *(uint8_t *)(param_2 + 0x105b75f3/*ROM*/);
@@ -43,7 +43,7 @@ void scsi_mode_sense_cmd_delete(ScsiModeSenseCmd *self,uint param_2)
 {
   if (self != (ScsiModeSenseCmd *)0x0) {
     self->base.field_0x18 = 0x105b75f8/*ROM*/;
-    scsi_cmd_base_delete((cls_105b7748 *)self,0);
+    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)self),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -74,16 +74,16 @@ uint32_t scsi_mode_sense_cmd_exec(ScsiModeSenseCmd *self,void *param_2,int param
   
   uVar1 = 0;
   if ((param_2 != 0) && (param_3 != 0)) {
-    iVar2 = scsi_cdb_base_read_be((int)self,2,1);
-    uVar1 = scsi_cdb_base_read_be((int)self,(uint)self->alloc_len_off,
+    iVar2 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)self),2,1);
+    uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)self),(uint)self->alloc_len_off,
                          (uint)self->alloc_len_sz);
     iVar2 = scsi_mode_page_table_build(self->pages,iVar2,param_2,uVar1);
     if (iVar2 == 0) {
-      scsi_cmd_base_set_sense_invalid_cdb(self);
-      uVar1 = scsi_cdb_base_send_status_fail((int *)self);
+      scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(self));
+      uVar1 = scsi_cdb_base_send_status_fail((ScsiCdbBase *)(uintptr_t)((int *)self));
     }
     else {
-      uVar1 = scsi_cdb_base_send_data((int *)self,param_2,iVar2);
+      uVar1 = scsi_cdb_base_send_data((ScsiCdbBase *)(uintptr_t)((int *)self),param_2,iVar2);
     }
   }
   return uVar1;

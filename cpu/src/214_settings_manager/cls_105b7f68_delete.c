@@ -21,7 +21,7 @@ void cls_105b7f68_delete(cls_105b7f68 *param_1,uint param_2)
     param_1->field_0x18 = 0x105b8080/*ROM*/;
     param_1->field_0x1c = 0x105b8108/*ROM*/;
     cls_105b82fc_delete((cls_105b82fc *)&param_1->field_0x1c,0);
-    scsi_handler_base_delete(&param_1->field_0x18,0);
+    scsi_handler_base_delete((ScsiHandlerBase *)(uintptr_t)(&param_1->field_0x18),0);
     cls_105a2c1c_delete(&param_1->field_0x4,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {

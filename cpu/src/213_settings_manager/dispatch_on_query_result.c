@@ -24,16 +24,16 @@ uint32_t dispatch_on_query_result(cls_105b7798 *param_1,uint32_t param_2,uint32_
   
   iVar1 = dispatch_state_based_on_flag_104af61a(param_4,0,0);
   if (iVar1 == 0) {
-    scsi_cmd_base_set_sense_ok(param_1);
+    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   else if (iVar1 == 3) {
-    scsi_cmd_base_set_sense_no_medium(param_1);
+    scsi_cmd_base_set_sense_no_medium((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   else if (((iVar1 == 1) || (iVar1 == 4)) || (iVar1 == 6)) {
-    scsi_cmd_base_set_sense_medium_err(param_1);
+    scsi_cmd_base_set_sense_medium_err((ScsiCmdBase *)(uintptr_t)(param_1));
   }
   else {
-    scsi_cmd_base_set_sense_read_err((int)param_1);
+    scsi_cmd_base_set_sense_read_err((ScsiCmdBase *)(uintptr_t)((int)param_1));
   }
   return 0;
 }

@@ -1,7 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "scsi_cdb_base.h"
 #include "scsi_cmd_base.h"
 
 /* @k10d cls_105b7748_new @ 0x104ae214
@@ -13,16 +12,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b7748; returns param_1
  * @end */
-int scsi_cmd_base_new(cls_105b7748 *param_1)
-
+ScsiCmdBase *scsi_cmd_base_new(ScsiCmdBase *self)
 {
-  if ((param_1 != (cls_105b7748 *)0x0) ||
-     (param_1 = (cls_105b7748 *)heap_alloc((void *)0x20), param_1 != (cls_105b7748 *)0x0)) {
-    scsi_cdb_base_new((cls_105b7810 *)param_1);
-    param_1->field_0x18 = 0x105b7748/*ROM*/;
-    param_1->field_0x1c = (uintptr_t)((int *)0x0);
+  if ((self != (ScsiCmdBase *)0x0) ||
+     (self = (ScsiCmdBase *)heap_alloc((void *)sizeof(ScsiCmdBase)), self != (ScsiCmdBase *)0x0)) {
+    scsi_cdb_base_new(&self->base);
+    self->base.vtable = 0x105b7748/*ROM*/;
+    self->sense_sink = (ScsiSenseSinkBase *)0x0;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7748_delete @ 0x104ae250
@@ -34,14 +32,13 @@ int scsi_cmd_base_new(cls_105b7748 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7748 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_cmd_base_delete(cls_105b7748 *param_1,uint param_2)
-
+void scsi_cmd_base_delete(ScsiCmdBase *self, uint param_2)
 {
-  if (param_1 != (cls_105b7748 *)0x0) {
-    param_1->field_0x18 = 0x105b7748/*ROM*/;
-    scsi_cdb_base_delete((cls_105b7810 *)param_1,0);
+  if (self != (ScsiCmdBase *)0x0) {
+    self->base.vtable = 0x105b7748/*ROM*/;
+    scsi_cdb_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -58,10 +55,9 @@ void scsi_cmd_base_delete(cls_105b7748 *param_1,uint param_2)
  *   shared by 10 vtable slots, suggesting a default or inherited implementation. No other
  *   side effects or state modifications are visible in the pseudocode.
  * @end */
-uint32_t scsi_cmd_base_continue_ok(cls_105b77c0 *param_1)
-
+uint32_t scsi_cmd_base_continue_ok(ScsiCmdBase *self)
 {
-  scsi_cmd_base_set_sense_ok(param_1);
+  scsi_cmd_base_set_sense_ok(self);
   return 0;
 }
 
@@ -72,25 +68,24 @@ uint32_t scsi_cmd_base_continue_ok(cls_105b77c0 *param_1)
  *   Reached from the candidate only through 13 vtable slots; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t scsi_cmd_base_abort_noop(uint32_t param_1)
+uint32_t scsi_cmd_base_abort_noop(ScsiCmdBase *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d invoke_virtual_slot_two_104ae294 @ 0x104ae294
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_ok(void *param_1)
-
+void scsi_cmd_base_set_sense_ok(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)((int)param_1 + 0x14) = 1;
-  iVar1 = **(int **)((int)param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,0,0,0);
+
+  self->base.status_ok = 1;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 0, 0, 0);
   return;
 }
 
@@ -98,15 +93,14 @@ void scsi_cmd_base_set_sense_ok(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_invalid_op(int param_1)
-
+void scsi_cmd_base_set_sense_invalid_op(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)(param_1 + 0x14) = 0;
-  iVar1 = **(int **)(param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,5,0x20,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 5, 0x20, 0);
   return;
 }
 
@@ -114,15 +108,14 @@ void scsi_cmd_base_set_sense_invalid_op(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_invalid_cdb(void *param_1)
-
+void scsi_cmd_base_set_sense_invalid_cdb(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)((int)param_1 + 0x14) = 0;
-  iVar1 = **(int **)((int)param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,5,0x24,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 5, 0x24, 0);
   return;
 }
 
@@ -130,15 +123,14 @@ void scsi_cmd_base_set_sense_invalid_cdb(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_medium_err(void *param_1)
-
+void scsi_cmd_base_set_sense_medium_err(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)((int)param_1 + 0x14) = 0;
-  iVar1 = **(int **)((int)param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,3,0x25,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 3, 0x25, 0);
   return;
 }
 
@@ -146,15 +138,14 @@ void scsi_cmd_base_set_sense_medium_err(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_no_medium(void *param_1)
-
+void scsi_cmd_base_set_sense_no_medium(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)((int)param_1 + 0x14) = 0;
-  iVar1 = **(int **)((int)param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,2,0x3a,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 2, 0x3a, 0);
   return;
 }
 
@@ -162,15 +153,14 @@ void scsi_cmd_base_set_sense_no_medium(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_medium_changed(void *param_1)
-
+void scsi_cmd_base_set_sense_medium_changed(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)((int)param_1 + 0x14) = 0;
-  iVar1 = **(int **)((int)param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)((int)param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,2,0x28,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 2, 0x28, 0);
   return;
 }
 
@@ -178,15 +168,14 @@ void scsi_cmd_base_set_sense_medium_changed(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_unit_attn(int param_1)
-
+void scsi_cmd_base_set_sense_unit_attn(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)(param_1 + 0x14) = 0;
-  iVar1 = **(int **)(param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,6,0x29,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 6, 0x29, 0);
   return;
 }
 
@@ -194,15 +183,14 @@ void scsi_cmd_base_set_sense_unit_attn(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_read_err(int param_1)
-
+void scsi_cmd_base_set_sense_read_err(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)(param_1 + 0x14) = 0;
-  iVar1 = **(int **)(param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,1,0x11,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 1, 0x11, 0);
   return;
 }
 
@@ -210,14 +198,13 @@ void scsi_cmd_base_set_sense_read_err(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_cmd_base_set_sense_write_prot(int param_1)
-
+void scsi_cmd_base_set_sense_write_prot(ScsiCmdBase *self)
 {
   int iVar1;
-  
-  *(uint8_t *)(param_1 + 0x14) = 0;
-  iVar1 = **(int **)(param_1 + 0x1c);
-  (((vtbl_entry*)(iVar1))[2].fn)
-            ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,7,0x27,0);
+
+  self->base.status_ok = 0;
+  iVar1 = (int)self->sense_sink->vtable;
+  (((vtbl_entry *)iVar1)[2].fn)
+            ((int)(uintptr_t)self->sense_sink + (int)((vtbl_entry *)iVar1)[2].adj, 7, 0x27, 0);
   return;
 }

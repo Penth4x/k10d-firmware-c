@@ -20,7 +20,7 @@ void call_three_init_routines_104af1dc(uint32_t *param_1)
 
 {
   scsi_cmd_mgr_get_instance();
-  scsi_cmd_mgr_start_noop((uint32_t)(0));
+  scsi_cmd_mgr_start_noop((ScsiCmdMgr *)(uintptr_t)((uint32_t)(0)));
   initialize_object_and_call_virtual_slot_2((uint32_t *)(*param_1));
   return;
 }

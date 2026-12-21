@@ -30,6 +30,6 @@ void release_three_object_handles(int *param_1)
   param_1[1] = 0;
   heap_free_2((cls_105c0074 *)(param_1[2]));
   param_1[2] = 0;
-  scsi_cmd_mgr_teardown((uint32_t)scsi_cmd_mgr_get_instance());
+  scsi_cmd_mgr_teardown((ScsiCmdMgr *)(uintptr_t)((uint32_t)scsi_cmd_mgr_get_instance()));
   return;
 }

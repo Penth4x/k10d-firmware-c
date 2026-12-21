@@ -17,7 +17,7 @@ void cls_105d8bc8_delete(cls_105d8bc8 *param_1,uint param_2)
 {
   if (param_1 != (cls_105d8bc8 *)0x0) {
     param_1->field_0x18 = 0x105d8bc8/*ROM*/;
-    scsi_cmd_base_delete((cls_105b7748 *)param_1,0);
+    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

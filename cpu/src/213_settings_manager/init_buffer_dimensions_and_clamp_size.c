@@ -28,9 +28,9 @@ void init_buffer_dimensions_and_clamp_size(cls_105b77e8 *param_1,int param_2,uin
   param_1->field_0x28 = param_4;
   *(int *)&param_1->field_0x20 = param_2;
   param_1->field_0x34 = *(uint32_t *)(param_1->field_0x28 + 8);
-  puVar1 = (uint32_t *)scsi_cdb_base_read_be((int)param_1,2,4);
+  puVar1 = (uint32_t *)scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),2,4);
   param_1->field_0x2c = (uintptr_t)(puVar1);
-  iVar2 = scsi_cdb_base_read_be((int)param_1,7,2);
+  iVar2 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),7,2);
   param_1->field_0x30 = iVar2;
   puVar1 = (uint32_t *)(iVar2 * param_1->field_0x34);
   param_1->field_0x24 = (uintptr_t)(puVar1);
@@ -39,6 +39,6 @@ void init_buffer_dimensions_and_clamp_size(cls_105b77e8 *param_1,int param_2,uin
     param_1->field_0x24 = (uintptr_t)((uint32_t *)param_3);
     uClamped = 1;
   }
-  scsi_cdb_base_recv_data((int *)param_1,*(uint32_t *)&param_1->field_0x20,(int)param_1->field_0x24,uClamped);
+  scsi_cdb_base_recv_data((ScsiCdbBase *)(uintptr_t)((int *)param_1),*(uint32_t *)&param_1->field_0x20,(int)param_1->field_0x24,uClamped);
   return;
 }

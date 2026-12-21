@@ -17,6 +17,6 @@
 uint32_t call_single_helper_and_return_zero_105228ec(void *param_1)
 
 {
-  scsi_cmd_base_set_sense_ok(param_1);
+  scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
   return 0;
 }

@@ -24,6 +24,6 @@ void call_helper_with_object_and_value(int *param_1)
   
   pvVar2 = *(void **)(param_1[8] + 0x18);
   iVar1 = return_constant_eight_10522352();
-  scsi_cdb_base_send_data(param_1,pvVar2,iVar1);
+  scsi_cdb_base_send_data((ScsiCdbBase *)(uintptr_t)(param_1),pvVar2,iVar1);
   return;
 }

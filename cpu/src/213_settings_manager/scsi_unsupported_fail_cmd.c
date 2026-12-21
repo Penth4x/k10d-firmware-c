@@ -19,7 +19,7 @@ ScsiUnsupportedFailCmd * scsi_unsupported_fail_cmd_new(ScsiUnsupportedFailCmd *s
 {
   if ((self != (ScsiUnsupportedFailCmd *)0x0) ||
      (self = (ScsiUnsupportedFailCmd *)heap_alloc((void *)0x20), self != (ScsiUnsupportedFailCmd *)0x0)) {
-    scsi_cmd_base_new((cls_105b7748 *)self);
+    scsi_cmd_base_new((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)self));
     self->base.field_0x18 = 0x105b76c0/*ROM*/;
   }
   return self;
@@ -39,7 +39,7 @@ void scsi_unsupported_fail_cmd_delete(ScsiUnsupportedFailCmd *self,uint param_2)
 {
   if (self != (ScsiUnsupportedFailCmd *)0x0) {
     self->base.field_0x18 = 0x105b76c0/*ROM*/;
-    scsi_cmd_base_delete((cls_105b7748 *)self,0);
+    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)self),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -61,7 +61,7 @@ void scsi_unsupported_fail_cmd_delete(ScsiUnsupportedFailCmd *self,uint param_2)
 void scsi_unsupported_fail_cmd_exec(ScsiUnsupportedFailCmd *self)
 
 {
-  scsi_cmd_base_set_sense_invalid_op((uint32_t)self);
-  scsi_cdb_base_send_status_fail((int *)self);
+  scsi_cmd_base_set_sense_invalid_op((ScsiCmdBase *)(uintptr_t)((uint32_t)self));
+  scsi_cdb_base_send_status_fail((ScsiCdbBase *)(uintptr_t)((int *)self));
   return;
 }
