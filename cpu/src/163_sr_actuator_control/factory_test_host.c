@@ -350,7 +350,8 @@ void factory_test_host_alloc_osd(FactoryTestHost *self)
       osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)self->osd_drv,
                                           (uint32_t)(uintptr_t)self->osd_fb_a,
                                           (uint32_t)(uintptr_t)fb_b);
-      osd_blitter_configure_readout((void *)(uintptr_t)self->osd_drv, 0, 0);
+      osd_blitter_configure_readout((void *)(uintptr_t)self->osd_drv, 9, 0);
+      factory_test_host_clear_osd(self);
       osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)self->osd_drv);
     }
   }
