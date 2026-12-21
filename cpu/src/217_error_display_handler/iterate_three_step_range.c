@@ -50,19 +50,19 @@ void iterate_three_step_range(int param_1,char *param_2,void *r6_in,void *r7_in)
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
-        script_display_helper_draw_text(puVar4,uVar1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
+        script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(puVar4),uVar1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
                      puVar5_h[3],puVar5[0xb]);
         puVar4 = *(uint32_t **)(param_1 + 4);
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
-        script_display_helper_draw_text(puVar4,uVar1 + 1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
+        script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(puVar4),uVar1 + 1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
                      puVar5_h[3],puVar5[0xb]);
         puVar4 = *(uint32_t **)(param_1 + 4);
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
-        script_display_helper_draw_text(puVar4,uVar1 + 2 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
+        script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(puVar4),uVar1 + 2 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
                      puVar5_h[3],puVar5[0xb]);
         frame_.iStack_64 = frame_.iStack_64 + -3;
         uVar1 = uVar1 + 3;
@@ -75,7 +75,7 @@ void iterate_three_step_range(int param_1,char *param_2,void *r6_in,void *r7_in)
         puVar5_h[1] = 7;
         puVar5_h[3] = 0xff;
         puVar5[0xb] = 0;
-        script_display_helper_draw_text(puVar4,uVar1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
+        script_display_helper_draw_text((ScriptDisplayHelper *)(uintptr_t)(puVar4),uVar1 & 0xffff,0,frame_.auStack_58,puVar5_h[1],
                      puVar5_h[3],puVar5[0xb]);
         frame_.iStack_64 = frame_.iStack_64 + -1;
         uVar1 = uVar1 + 1;

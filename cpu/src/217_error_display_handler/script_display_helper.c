@@ -17,15 +17,14 @@
  *   returns the address 0x800492a0. The callees are unnamed, so the specific subsystem role
  *   is not determinable from the pseudocode alone.
  * @end */
-uint32_t script_display_helper_get_instance(void)
-
+ScriptDisplayHelper *script_display_helper_get_instance(void)
 {
   if (iRam800492a8 == 0) {
     iRam800492a8 = 1;
-    script_display_helper_new((void *)0x800492a0/*SDRAM*/);
+    script_display_helper_new((ScriptDisplayHelper *)0x800492a0/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010728/*SDRAM*/);
   }
-  return 0x800492a0/*SDRAM*/;
+  return (ScriptDisplayHelper *)0x800492a0/*SDRAM*/;
 }
 
 /* @k10d activate_sr_state_machine @ 0x104b5286
@@ -40,18 +39,17 @@ uint32_t script_display_helper_get_instance(void)
  *   0x7fff. It then retrieves a value from get_or_init_sram_block_1052b6fc twice and passes
  *   it along with param_3 and param_2 respectively to transfer_sr_calibration_data.
  * @end */
-void script_display_helper_init_layers(int *param_1,int param_2,int param_3)
-
+void script_display_helper_init_layers(ScriptDisplayHelper *self, int buf_a, int buf_b)
 {
   uint32_t uVar1;
-  
-  if ((param_2 != 0) && (param_3 != 0)) {
-    osd_display_driver_configure_output((OsdDisplayDriver *)(uintptr_t)(*param_1),param_2,param_3);
-    osd_display_driver_enable_layers((OsdDisplayDriver *)(uintptr_t)(*param_1),0x7fff);
+
+  if ((buf_a != 0) && (buf_b != 0)) {
+    osd_display_driver_configure_output(self->osd_driver, buf_a, buf_b);
+    osd_display_driver_enable_layers(self->osd_driver, 0x7fff);
     uVar1 = get_or_init_sram_block_1052b6fc();
-    transfer_sr_calibration_data((void *)uVar1,param_3,1);
+    transfer_sr_calibration_data((void *)uVar1, buf_b, 1);
     uVar1 = get_or_init_sram_block_1052b6fc();
-    transfer_sr_calibration_data((void *)uVar1,param_2,1);
+    transfer_sr_calibration_data((void *)uVar1, buf_a, 1);
   }
   return;
 }
@@ -66,10 +64,9 @@ void script_display_helper_init_layers(int *param_1,int param_2,int param_3)
  *   Single-line wrapper that invokes the verified osd_display_driver_enable routine with the
  *   first argument. No other side effects or state changes are visible in this function.
  * @end */
-void script_display_helper_enable(uint32_t *param_1)
-
+void script_display_helper_enable(ScriptDisplayHelper *self)
 {
-  osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(*param_1));
+  osd_display_driver_enable(self->osd_driver);
   return;
 }
 
@@ -85,10 +82,9 @@ void script_display_helper_enable(uint32_t *param_1)
  *   changes. The specific role of the callee is unknown, so the wrapper's behavior is
  *   described mechanically.
  * @end */
-void script_display_helper_disable(int *param_1)
-
+void script_display_helper_disable(ScriptDisplayHelper *self)
 {
-  osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)(*param_1));
+  osd_display_driver_disable(self->osd_driver);
   return;
 }
 
@@ -105,15 +101,14 @@ void script_display_helper_disable(int *param_1)
  *   the first call, and the constant 1. The specific roles of the callees are unknown, so
  *   the operation is described mechanically as a three-step sequence of calls.
  * @end */
-void script_display_helper_clear_fb(uint32_t *param_1)
-
+void script_display_helper_clear_fb(ScriptDisplayHelper *self)
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  
-  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)(*param_1));
+
+  uVar1 = osd_display_driver_get_layer_b_fb(self->osd_driver);
   uVar2 = get_or_init_sram_block_1052b6fc();
-  transfer_sr_calibration_data((void *)uVar2,uVar1,1);
+  transfer_sr_calibration_data((void *)uVar2, uVar1, 1);
   return;
 }
 
@@ -131,39 +126,39 @@ void script_display_helper_clear_fb(uint32_t *param_1)
  *   osd_display_driver_draw_text_grid, passing the constructed buffer and other arguments.
  *   The specific subsystem is not identifiable from the provided context.
  * @end */
-void script_display_helper_draw_text(uint32_t *param_1,uint32_t param_2,uint32_t param_3,byte *param_4,
-                 uint16_t param_5,uint16_t param_6,char param_7)
-
+void script_display_helper_draw_text(ScriptDisplayHelper *self, uint32_t row, uint32_t col, byte *text,
+                 uint16_t fg, uint16_t bg, char mode)
 {
   uint32_t uVar1;
   uint32_t uVar2;
   uint32_t *puVar3;
-  uint8_t local_30 [24];
-  
+  uint8_t local_30[24];
+
   puVar3 = (uint32_t *)local_30;
-  uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)(*param_1));
-  if (param_7 == '\0') {
-    uVar2 = param_1[1];
+  uVar1 = osd_display_driver_get_layer_b_fb(self->osd_driver);
+  if (mode == '\0') {
+    uVar2 = (uint32_t)(uintptr_t)self->text_renderer;
     *puVar3 = uVar1;
     *(uint16_t *)((int)puVar3 + 6) = 0x280;
     *(uint16_t *)((int)puVar3 + 10) = 0x1e0;
-    *(uint16_t *)((int)puVar3 + 0xe) = param_5;
-    *(uint16_t *)((int)puVar3 + 0x12) = param_6;
-    actuator_drive(uVar2,param_4,((uint16_t)param_3),((uint16_t)param_2),*puVar3,
-                   *(uint16_t *)((int)puVar3 + 6),*(uint16_t *)((int)puVar3 + 10),
-                   *(uint16_t *)((int)puVar3 + 0xe),*(uint16_t *)((int)puVar3 + 0x12));
+    *(uint16_t *)((int)puVar3 + 0xe) = fg;
+    *(uint16_t *)((int)puVar3 + 0x12) = bg;
+    actuator_drive(uVar2, text, (uint16_t)col, (uint16_t)row, *puVar3,
+                   *(uint16_t *)((int)puVar3 + 6), *(uint16_t *)((int)puVar3 + 10),
+                   *(uint16_t *)((int)puVar3 + 0xe), *(uint16_t *)((int)puVar3 + 0x12));
   }
   else {
-    uVar2 = *param_1;
+    uVar2 = (uint32_t)(uintptr_t)self->osd_driver;
     *puVar3 = uVar1;
     *(uint16_t *)((int)puVar3 + 6) = 0x280;
     *(uint16_t *)((int)puVar3 + 10) = 0x1e0;
-    *(uint16_t *)((int)puVar3 + 0xe) = param_5;
-    *(uint16_t *)((int)puVar3 + 0x12) = param_6;
-    *(char *)((int)puVar3 + 0x17) = param_7;
-    osd_display_driver_draw_text_grid(uVar2,param_4,((uint16_t)param_3),((uint16_t)param_2),*puVar3,*(uint16_t *)((int)puVar3 + 6),
-                 *(uint16_t *)((int)puVar3 + 10),*(uint16_t *)((int)puVar3 + 0xe),
-                 *(uint16_t *)((int)puVar3 + 0x12),*(uint8_t *)((int)puVar3 + 0x17));
+    *(uint16_t *)((int)puVar3 + 0xe) = fg;
+    *(uint16_t *)((int)puVar3 + 0x12) = bg;
+    *(char *)((int)puVar3 + 0x17) = mode;
+    osd_display_driver_draw_text_grid(uVar2, text, (uint16_t)col, (uint16_t)row, *puVar3,
+                 *(uint16_t *)((int)puVar3 + 6), *(uint16_t *)((int)puVar3 + 10),
+                 *(uint16_t *)((int)puVar3 + 0xe), *(uint16_t *)((int)puVar3 + 0x12),
+                 *(uint8_t *)((int)puVar3 + 0x17));
   }
   return;
 }
@@ -185,8 +180,7 @@ void script_display_helper_draw_text(uint32_t *param_1,uint32_t param_2,uint32_t
  *   specific data pattern or command sequence, but the exact subsystem is not identifiable
  *   from the provided context.
  * @end */
-void script_display_helper_clear_lines(uint32_t *param_1,uint param_2,void *param_3,void *param_4)
-
+void script_display_helper_clear_lines(ScriptDisplayHelper *self, uint start_row, void *count, void *param_4)
 {
   uint8_t *puVar1;
   uint16_t *puVar1_h;
@@ -198,30 +192,31 @@ void script_display_helper_clear_lines(uint32_t *param_1,uint param_2,void *para
     uint8_t pad_1_[12];
     uint8_t auStack_58[80];
   } frame_;
+
   puVar1 = (uint8_t *)frame_.auStack_84;
   puVar1_h = (uint16_t *)frame_.auStack_84;
-  format_string_to_buffer_10545140(frame_.auStack_58,(char *)0x105b86e8/*ROM*/,param_3,param_4);
-  if (param_2 < (int)param_3 + param_2) {
-    frame_.iStack_68 = (((int)param_3 + param_2) - param_2) + -3;
+  format_string_to_buffer_10545140(frame_.auStack_58, (char *)0x105b86e8/*ROM*/, count, param_4);
+  if (start_row < (int)count + start_row) {
+    frame_.iStack_68 = (((int)count + start_row) - start_row) + -3;
     if (2 < frame_.iStack_68) {
       do {
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        script_display_helper_draw_text(param_1,param_2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
-                     puVar1_h[3],puVar1[0xb]);
+        script_display_helper_draw_text(self, start_row & 0xffff, 0, frame_.auStack_58, puVar1_h[1],
+                     puVar1_h[3], puVar1[0xb]);
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        script_display_helper_draw_text(param_1,param_2 + 1 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
-                     puVar1_h[3],puVar1[0xb]);
+        script_display_helper_draw_text(self, start_row + 1 & 0xffff, 0, frame_.auStack_58, puVar1_h[1],
+                     puVar1_h[3], puVar1[0xb]);
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        script_display_helper_draw_text(param_1,param_2 + 2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
-                     puVar1_h[3],puVar1[0xb]);
+        script_display_helper_draw_text(self, start_row + 2 & 0xffff, 0, frame_.auStack_58, puVar1_h[1],
+                     puVar1_h[3], puVar1[0xb]);
         frame_.iStack_68 = frame_.iStack_68 + -3;
-        param_2 = param_2 + 3;
+        start_row = start_row + 3;
       } while (-1 < frame_.iStack_68);
     }
     frame_.iStack_68 = frame_.iStack_68 + 2;
@@ -230,10 +225,10 @@ void script_display_helper_clear_lines(uint32_t *param_1,uint param_2,void *para
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        script_display_helper_draw_text(param_1,param_2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
-                     puVar1_h[3],puVar1[0xb]);
+        script_display_helper_draw_text(self, start_row & 0xffff, 0, frame_.auStack_58, puVar1_h[1],
+                     puVar1_h[3], puVar1[0xb]);
         frame_.iStack_68 = frame_.iStack_68 + -1;
-        param_2 = param_2 + 1;
+        start_row = start_row + 1;
       } while (-1 < frame_.iStack_68);
     }
   }
@@ -254,18 +249,16 @@ void script_display_helper_clear_lines(uint32_t *param_1,uint param_2,void *para
  *   suggest these are script engine error codes, but the code itself only shows string
  *   selection and transmission.
  * @end */
-void script_display_helper_report_error(uint32_t *param_1,uint32_t param_2)
-
+void script_display_helper_report_error(ScriptDisplayHelper *self, uint32_t err_code)
 {
   void *puVar1;
   uint8_t *puVar2;
   uint16_t *puVar2_h;
   uint32_t auStackY_14[3];   /* grown: written through an alias up to +12 */
-  
+
   puVar2 = (uint8_t *)auStackY_14;
-  
   puVar2_h = (uint16_t *)auStackY_14;
-  switch(param_2) {
+  switch(err_code) {
   case 0x80:
     puVar1 = &DAT_105b8704/*ROM*/;
     break;
@@ -287,11 +280,11 @@ void script_display_helper_report_error(uint32_t *param_1,uint32_t param_2)
   case 0x91:
     puVar1 = &DAT_105b8760/*ROM*/;
   }
-  script_display_helper_draw_text(param_1,0,0,puVar1,7,0xff,'\0');
+  script_display_helper_draw_text(self, 0, 0, puVar1, 7, 0xff, '\0');
   puVar2_h[1] = 7;
   puVar2_h[3] = 0xff;
   puVar2[0xb] = 0;
-  script_display_helper_draw_text(param_1,1,0,&DAT_105b8780/*ROM*/,puVar2_h[1],puVar2_h[3],
+  script_display_helper_draw_text(self, 1, 0, &DAT_105b8780/*ROM*/, puVar2_h[1], puVar2_h[3],
                puVar2[0xb]);
   check_kernel_call_success_10459fea(0x3e8);
   return;
@@ -310,32 +303,30 @@ void script_display_helper_report_error(uint32_t *param_1,uint32_t param_2)
  *   get_or_init_sram_block_105343c4. The roles of the two callee functions are unknown, so
  *   the specific data being captured is indeterminate.
  * @end */
-uint32_t * script_display_helper_new(uint32_t *param_1)
-
+ScriptDisplayHelper *script_display_helper_new(ScriptDisplayHelper *self)
 {
   int iVar1;
   uint32_t uVar2;
-  
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
+
+  if ((self != (ScriptDisplayHelper *)0x0) ||
+     (self = (ScriptDisplayHelper *)heap_alloc((void *)8), self != (ScriptDisplayHelper *)0x0)) {
+    self->osd_driver = (OsdDisplayDriver *)0x0;
     iVar1 = osd_blitter_get_sensor();
-    *param_1 = *(uint32_t *)(iVar1 + 4);
+    self->osd_driver = *(OsdDisplayDriver **)(iVar1 + 4);
     uVar2 = get_or_init_sram_block_105343c4();
-    param_1[1] = uVar2;
+    self->text_renderer = (void *)(uintptr_t)uVar2;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d free_heap_if_flag_set_104b558e @ 0x104b558e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-void script_display_helper_delete(int param_1,uint param_2)
-
+void script_display_helper_delete(ScriptDisplayHelper *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ScriptDisplayHelper *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

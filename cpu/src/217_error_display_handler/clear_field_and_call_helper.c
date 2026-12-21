@@ -10,7 +10,7 @@
 void clear_field_and_call_helper(int param_1)
 
 {
-  script_display_helper_clear_fb((uint32_t *)(*(uint32_t *)(param_1 + 4)));
+  script_display_helper_clear_fb((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))));
   *(uint32_t *)(param_1 + 0x28) = 0;
   return;
 }

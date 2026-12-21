@@ -17,6 +17,6 @@
 void call_helper_with_second_field_104b59ec(int param_1)
 
 {
-  script_display_helper_disable((int *)(*(uint32_t *)(param_1 + 4)));
+  script_display_helper_disable((ScriptDisplayHelper *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 4))));
   return;
 }

@@ -18,6 +18,6 @@
 void call_helper_with_value_0x91(int param_1)
 
 {
-  script_display_helper_report_error((uint32_t *)(uint32_t)(*(uint32_t *)(param_1 + 4)),0x91);
+  script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(uint32_t)(*(uint32_t *)(param_1 + 4))),0x91);
   return;
 }

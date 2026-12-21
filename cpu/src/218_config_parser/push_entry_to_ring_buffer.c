@@ -26,7 +26,7 @@ bool push_entry_to_ring_buffer(int param_1)
     *(int *)(param_1 + 0x1f0) = *(int *)(param_1 + 0x1f0) + 1;
   }
   else {
-    script_display_helper_report_error((uint32_t *)(*(uint32_t *)(param_1 + 4)),0x90);
+    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),0x90);
   }
   return uVar1 < 8;
 }

@@ -40,7 +40,7 @@ uint32_t parse_and_mask_hex_string(int param_1,char *param_2,uint32_t param_3,vo
   }
   iVar2 = count_lens_fw_update_chars((byte *)(param_2 + iVar3),DAT_105b88eb/*ROM*/ + iVar2 * 3,&uStack_c,param_4);
   if (iVar2 == -1) {
-    script_display_helper_report_error((uint32_t *)(*(uint32_t *)(param_1 + 4)),(uint32_t)(0x90));
+    script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),(uint32_t)(0x90));
   }
   bVar1 = param_2[iVar3];
   if ((bVar1 < 0x66) && (0x2f < bVar1)) {

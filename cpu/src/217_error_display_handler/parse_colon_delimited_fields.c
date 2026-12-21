@@ -52,7 +52,7 @@ void parse_colon_delimited_fields(int param_1)
         }
       }
       if (0x50 < uVar10) {
-        script_display_helper_report_error((uint32_t *)(*(uint32_t *)(param_1 + 4)),(uint32_t)(0x91));
+        script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 4))),(uint32_t)(0x91));
         return;
       }
       iVar2 = iVar2 + 1;

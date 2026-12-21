@@ -66,7 +66,7 @@ uint parse_numeric_expression(uint32_t *param_1,int param_2,char *param_3,void *
     }
     iVar3 = count_lens_fw_update_chars((byte *)(param_3 + param_2),DAT_105b88eb/*ROM*/ + iVar3 * 3,&uStack_c,param_4);
     if (iVar3 == -1) {
-      script_display_helper_report_error((uint32_t *)(param_1[1]),(uint32_t)(0x90));
+      script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(param_1[1])),(uint32_t)(0x90));
     }
     bVar2 = param_3[param_2];
     if (((bVar2 < 0x66) && (0x2f < bVar2)) && ((bVar2 & 0xf) < 10)) {
