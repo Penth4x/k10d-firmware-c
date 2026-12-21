@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_cid_reg.h"
 
 void call_seven_object_methods(uint8_t *param_1)
 
@@ -23,12 +24,12 @@ void call_seven_object_methods(uint8_t *param_1)
   uint8_t *puVar1;
   
   puVar1 = param_1 + 0x165;
-  read_first_byte_1044ba24(puVar1);
-  FUN_1044ba28((int)(puVar1));
-  FUN_1044ba2c((int)(puVar1));
-  FUN_1044ba30((int)(puVar1));
-  FUN_1044ba36((int)(puVar1));
-  compute_value_from_high_nibble((int)puVar1);
-  get_low_three_bits((int)puVar1);
+  sd_cid_get_mid(puVar1);
+  sd_cid_get_oid_ptr((int)(puVar1));
+  sd_cid_get_pnm_ptr((int)(puVar1));
+  sd_cid_get_prv((int)(puVar1));
+  sd_cid_get_psn_ptr((int)(puVar1));
+  sd_cid_get_mfg_year((int)puVar1);
+  sd_cid_get_mfg_month((int)puVar1);
   return;
 }

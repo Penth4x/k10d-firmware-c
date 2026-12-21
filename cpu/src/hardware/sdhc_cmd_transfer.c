@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_cid_reg.h"
 #include "reload_timer_channel.h"
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
@@ -166,7 +167,7 @@ uint32_t sdhc_send_cmd2_all_send_cid(void *host)
     if (sdhc_send_command(host, 0x0209U, 0U, 0U) != 0U) {
         void *dst;
         if (sdhc_host_is_mmc(host) == 0U) {
-            dst = (void *)(uintptr_t)return_r4_passthrough_1044ba22((int)(uintptr_t)((uint8_t *)host + 0x165));
+            dst = (void *)(uintptr_t)sd_cid_raw_ptr((int)(uintptr_t)((uint8_t *)host + 0x165));
         } else {
             dst = (void *)(uintptr_t)empty_stub_10446fb6((uint32_t)(uintptr_t)((uint8_t *)host + 0x194));
         }

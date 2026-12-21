@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_cid_reg.h"
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
 #include "sdhc_cmd_transfer.h"
@@ -433,7 +434,7 @@ void sdhc_host_hw_init(void *param_1)
 void sdhc_reset_card_state(void *param_1)
 
 {
-  clear_sixteen_bytes((char *)((int)param_1 + 0x165));
+  sd_cid_clear((char *)((int)param_1 + 0x165));
   zero_sixteen_bytes((char *)((int)param_1 + 0x17d));
   sd_ocr_clear((char *)((int)param_1 + 0x161));
   sd_scr_clear((char *)((int)param_1 + 0x175));
@@ -1011,9 +1012,9 @@ uint32_t sdhc_parse_cid_fields(void *param_1)
   uint8_t *puVar1;
   
   puVar1 = (uint8_t *)param_1 + 0x165;
-  read_first_byte_1044ba24(puVar1);
-  compute_value_from_high_nibble((int)puVar1);
-  get_low_three_bits((int)puVar1);
+  sd_cid_get_mid(puVar1);
+  sd_cid_get_mfg_year((int)puVar1);
+  sd_cid_get_mfg_month((int)puVar1);
   return 1;
 }
 
