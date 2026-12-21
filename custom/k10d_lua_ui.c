@@ -94,6 +94,9 @@ extern uint32_t      osd_display_driver_get_layer_b_fb(void *self);
 extern void          osd_display_driver_set_brightness(void *self, uint32_t level);
 extern uint32_t      k10d_lvgl_get_front_fb(void);
 extern void          k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, uint8_t hist16[16]);
+extern void          k10d_layer_a_read_bgr_row(int y_half, uint8_t bgr_row[320 * 3]);
+extern void          k10d_layer_a_write_bgr_row(int y_half, const uint8_t bgr_row[320 * 3], uint32_t bins[16]);
+extern void          k10d_layer_a_normalize_hist(const uint32_t bins[16], uint8_t hist16[16]);
 extern void          cpucom_status_get_pkt_s(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_v(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_fh(void *status_ch, void *dst_pkt);
@@ -425,6 +428,160 @@ static int l_cam_layer_a_preview(lua_State *L) {
         lua_rawseti(L, -2, i + 1);
     }
     return 1;
+}
+
+static void put_le16(uint8_t *p, uint16_t v) {
+    p[0] = (uint8_t)(v & 0xffU);
+    p[1] = (uint8_t)((v >> 8) & 0xffU);
+}
+
+static void put_le32(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)(v & 0xffU);
+    p[1] = (uint8_t)((v >> 8) & 0xffU);
+    p[2] = (uint8_t)((v >> 16) & 0xffU);
+    p[3] = (uint8_t)((v >> 24) & 0xffU);
+}
+
+static uint32_t get_le32(const uint8_t *p) {
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+/* Streaming 4096-byte (exact 1-cluster / 8-sector) aligned I/O buffer + 1-row BGR staging */
+static uint8_t g_bmp_io[4096];
+static uint8_t g_bmp_row[320 * 3];
+
+/* Capture Hardware Layer A (0x8FA7AC00) as a standard 320x240 24-bit Windows .BMP
+ * directly onto the SD card (230,454 B) using exact 4096-byte cluster-aligned writes,
+ * pulsing the real SD Activity LED. */
+static int l_cam_capture_bmp(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        lua_pushinteger(L, 0);
+        return 2;
+    }
+    ensure_sd_mounted(sd_fs);
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
+        lua_pushboolean(L, 0);
+        lua_pushinteger(L, 0);
+        return 2;
+    }
+    set_sd_activity_led(1);
+
+    uint32_t pos = 0;
+    memset(g_bmp_io, 0, 54);
+    g_bmp_io[0] = 'B'; g_bmp_io[1] = 'M';
+    put_le32(g_bmp_io + 2,  54U + 320U * 240U * 3U); /* file size = 230,454 B */
+    put_le32(g_bmp_io + 10, 54U);                    /* pixel array offset */
+    put_le32(g_bmp_io + 14, 40U);                    /* BITMAPINFOHEADER size */
+    put_le32(g_bmp_io + 18, 320U);                   /* width */
+    put_le32(g_bmp_io + 22, 240U);                   /* height (bottom-up) */
+    put_le16(g_bmp_io + 26, 1U);                     /* planes */
+    put_le16(g_bmp_io + 28, 24U);                    /* bits per pixel */
+    put_le32(g_bmp_io + 34, 320U * 240U * 3U);       /* image data size */
+    pos = 54U;
+
+    uint32_t ok = 1U;
+    for (int y = 239; ok != 0U && y >= 0; y--) {
+        k10d_layer_a_read_bgr_row(y, g_bmp_row);
+        uint32_t off = 0;
+        while (off < sizeof(g_bmp_row) && ok != 0U) {
+            uint32_t space = (uint32_t)sizeof(g_bmp_io) - pos;
+            uint32_t take  = (uint32_t)sizeof(g_bmp_row) - off;
+            if (take > space) take = space;
+            memcpy(g_bmp_io + pos, g_bmp_row + off, take);
+            pos += take;
+            off += take;
+            if (pos == sizeof(g_bmp_io)) {
+                ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)g_bmp_io, sizeof(g_bmp_io));
+                pos = 0;
+            }
+        }
+    }
+    if (ok != 0U && pos > 0U) {
+        ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)g_bmp_io, pos);
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
+    lua_pushboolean(L, ok != 0U);
+    lua_pushinteger(L, (ok != 0U) ? (lua_Integer)(54U + 320U * 240U * 3U) : 0);
+    return 2;
+}
+
+/* Read a 320x240 24-bit .BMP off the SD card using exact 4096-byte cluster-aligned
+ * reads straight into Hardware Layer A (0x8FA7AC00) YCbCr420 and return (ok, file_size, hist16). */
+static int l_cam_load_bmp_layer_a(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    ensure_sd_mounted(sd_fs);
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    const uint32_t total_sz = 54U + 320U * 240U * 3U;
+    uint32_t rem = total_sz;
+    uint32_t first_n = (rem > sizeof(g_bmp_io)) ? (uint32_t)sizeof(g_bmp_io) : rem;
+    if (k10d_sdfs_read(sd_fs, handle, g_bmp_io, first_n) == 0 ||
+        g_bmp_io[0] != 'B' || g_bmp_io[1] != 'M' ||
+        get_le32(g_bmp_io + 18) != 320U || get_le32(g_bmp_io + 22) != 240U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    uint32_t fsz = get_le32(g_bmp_io + 2);
+    uint32_t io_pos = 54U;
+    uint32_t io_len = first_n;
+    rem -= first_n;
+
+    uint32_t bins[16];
+    memset(bins, 0, sizeof(bins));
+    int ok = 1;
+    for (int y = 239; ok && y >= 0; y--) {
+        uint32_t off = 0;
+        while (off < sizeof(g_bmp_row)) {
+            if (io_pos >= io_len) {
+                uint32_t n = (rem > sizeof(g_bmp_io)) ? (uint32_t)sizeof(g_bmp_io) : rem;
+                if (n == 0U || k10d_sdfs_read(sd_fs, handle, g_bmp_io, n) == 0) {
+                    ok = 0;
+                    break;
+                }
+                io_pos = 0;
+                io_len = n;
+                rem -= n;
+            }
+            uint32_t avail = io_len - io_pos;
+            uint32_t need  = (uint32_t)sizeof(g_bmp_row) - off;
+            if (need > avail) need = avail;
+            memcpy(g_bmp_row + off, g_bmp_io + io_pos, need);
+            io_pos += need;
+            off += need;
+        }
+        if (ok) {
+            k10d_layer_a_write_bgr_row(y, g_bmp_row, bins);
+        }
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!ok) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    uint8_t hist16[16];
+    k10d_layer_a_normalize_hist(bins, hist16);
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)fsz);
+    lua_createtable(L, 16, 0);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, (lua_Integer)hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 3;
 }
 
 static int l_cam_list_dir(lua_State *L) {
@@ -961,6 +1118,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"hw_sensors",        l_cam_hw_sensors},
     {"sd_led",            l_cam_sd_led},
     {"layer_a_preview",   l_cam_layer_a_preview},
+    {"capture_bmp",       l_cam_capture_bmp},
+    {"load_bmp_layer_a",  l_cam_load_bmp_layer_a},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -1270,6 +1429,11 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local shot_count = 0\n"
 "local last_shot_msg = ''\n"
 "local shot_lines = {}\n"
+"local shot_sel = 1\n"
+"local photo_path = ''\n"
+"local photo_info = ''\n"
+"local photo_bytes = 0\n"
+"local photo_hist = nil\n"
 "\n"
 "local function load_shot_log()\n"
 "  shot_lines = {}\n"
@@ -1281,27 +1445,76 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    end\n"
 "  end\n"
 "  if #shot_lines > shot_count then shot_count = #shot_lines end\n"
+"  if #shot_lines > 0 then shot_sel = #shot_lines else shot_sel = 1 end\n"
+"end\n"
+"\n"
+"local function open_shot_photo(idx)\n"
+"  if #shot_lines == 0 then return false end\n"
+"  if idx < 1 then idx = 1 elseif idx > #shot_lines then idx = #shot_lines end\n"
+"  shot_sel = idx\n"
+"  local ln = shot_lines[idx]\n"
+"  local fname = string.match(ln, '(K10D_%d+%.BMP)')\n"
+"  if not fname then\n"
+"    local num = tonumber(string.match(ln, '^#(%d+)')) or idx\n"
+"    fname = string.format('K10D_%03d.BMP', num)\n"
+"  end\n"
+"  local full = 'C:\\\\' .. fname\n"
+"  local ok, fsz, h = cam.load_bmp_layer_a(full)\n"
+"  if ok then\n"
+"    photo_path = full\n"
+"    photo_info = ln\n"
+"    photo_bytes = fsz or 0\n"
+"    photo_hist = h\n"
+"    screen = 'photo'\n"
+"    return true\n"
+"  end\n"
+"  return false\n"
+"end\n"
+"\n"
+"local function draw_photo_view()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit alpha 0x0 showing real SD .BMP decoded in Layer A!\n"
+"  ui.box(0, 0, 640, 44, 0x080810, 0x2E8B57, 0, 1)\n"
+"  ui.label('SD PLAYBACK [BMP -> LAYER A]', 16, 12, 0x7ED321, 16)\n"
+"  ui.label(string.format('%s  (%d KB)', photo_path, (photo_bytes // 1024)), 340, 12, 0xF5C76B, 16)\n"
+"  -- Live 16-bin Luma Histogram computed directly from decoded SD .BMP pixels\n"
+"  ui.box(464, 356, 164, 60, 0x080810, 0x2E8B57, 0, 1)\n"
+"  ui.label('LUMA HIST [BMP]', 470, 360, 0x7ED321, 14)\n"
+"  if photo_hist then\n"
+"    for i = 1, 16 do\n"
+"      local h = photo_hist[i] or 0\n"
+"      if h > 0 then\n"
+"        local bcol = (i >= 14) and 0xF5C76B or ((i <= 3) and 0x60A5FA or 0xE2E8F0)\n"
+"        ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)\n"
+"      end\n"
+"    end\n"
+"  end\n"
+"  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)\n"
+"  ui.label(string.sub(photo_info, 1, 74), 16, 434, 0xFFFFFF, 14)\n"
+"  ui.label('L/R: Prev/Next SD Photo  |  OK / MENU: Back to Shot Log', 16, 456, 0x9AA5B4, 14)\n"
+"  ui.render()\n"
 "end\n"
 "\n"
 "local function draw_shots()\n"
 "  ui.clear()\n"
 "  ui.set_bg(0x0B0F17)\n"
 "  ui.box(14, 14, 612, 50, 0x1A202C, 0x2E8B57, 6, 2)\n"
-"  ui.label('SHOT LOG & TELEMETRY PLAYBACK', 28, 27, 0xFFFFFF, 20)\n"
+"  ui.label('SHOT LOG & SD BMP PLAYBACK', 28, 27, 0xFFFFFF, 20)\n"
 "  ui.label(tostring(#shot_lines) .. ' shots', 524, 31, 0x7ED321, 14)\n"
 "  ui.box(14, 74, 612, 342, 0x151B26, 0x3A404D, 6, 2)\n"
 "  if #shot_lines == 0 then\n"
-"    ui.label('No shots logged yet (press Spacebar on Shooting Info).', 32, 112, 0xF5C76B, 16)\n"
+"    ui.label('No shots logged yet (press Spacebar on Info or Live Preview).', 32, 112, 0xF5C76B, 16)\n"
 "  else\n"
 "    local start_i = math.max(1, #shot_lines - 5)\n"
 "    local row = 0\n"
 "    for i = #shot_lines, start_i, -1 do\n"
 "      local y = 86 + row * 53\n"
 "      local ln = shot_lines[i]\n"
+"      local sel = (i == shot_sel)\n"
 "      local p1, p2, p3 = string.match(ln, '^([^|]+)|([^|]+)|(.+)$')\n"
-"      ui.box(24, y, 592, 46, (row == 0) and 0x1F2D24 or 0x1C222E, (row == 0) and 0x7ED321 or 0x2D3442, 5, (row == 0) and 2 or 1)\n"
+"      ui.box(24, y, 592, 46, sel and 0x1F2D24 or 0x1C222E, sel and 0x7ED321 or 0x2D3442, 5, sel and 2 or 1)\n"
 "      if p1 and p2 and p3 then\n"
-"        ui.label(p1 .. '  ' .. p3, 34, y + 6, (row == 0) and 0x7ED321 or 0xF5C76B, 14)\n"
+"        ui.label(p1 .. '  ' .. p3, 34, y + 6, sel and 0x7ED321 or 0xF5C76B, 14)\n"
 "        ui.label(p2, 34, y + 24, 0xECEFF4, 14)\n"
 "      else\n"
 "        ui.label(string.sub(ln, 1, 70), 34, y + 14, 0xECEFF4, 14)\n"
@@ -1310,7 +1523,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    end\n"
 "  end\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('C:\\\\SHOTLOG.TXT (FAT16 SD)  |  MENU / INFO: Back', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.label('U/D: Select  |  OK: View BMP on Layer A  |  MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
 "end\n"
 "\n"
@@ -1546,7 +1759,11 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  -- Bottom frosted-glass exposure telemetry strip\n"
 "  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)\n"
 "  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. fn_items.right.vals[fn_items.right.idx] .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, 0xFFFFFF, 16)\n"
-"  ui.label('L/R: Peaking/Zebra | OK: De-Squeeze | U/D: CCM | Dial: EV', 16, 456, 0x9AA5B4, 14)\n"
+"  if last_shot_msg ~= '' then\n"
+"    ui.label(last_shot_msg, 16, 456, 0x00FF88, 14)\n"
+"  else\n"
+"    ui.label('L/R: Peaking/Zebra | OK: De-Squeeze | U/D: CCM | SPC: Shoot', 16, 456, 0x9AA5B4, 14)\n"
+"  end\n"
 "  ui.render()\n"
 "end\n"
 "\n"
@@ -1558,12 +1775,44 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  elseif screen == 'lut' then draw_lut_menu()\n"
 "  elseif screen == 'lab' then draw_lab()\n"
 "  elseif screen == 'shots' then draw_shots()\n"
+"  elseif screen == 'photo' then draw_photo_view()\n"
 "  elseif screen == 'preview' then draw_preview()\n"
 "  elseif screen == 'diag' then draw_diag()\n"
 "  else draw_menu() end\n"
 "end\n"
 "\n"
+"local function trigger_shutter_capture()\n"
+"  shot_count = shot_count + 1\n"
+"  local lens = m42_lenses[m42_idx]\n"
+"  local f_str = lens.stops[lens.stop_i]\n"
+"  local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)\n"
+"  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
+"  local c0 = cam.mmio_read16(0x40100402) or 0\n"
+"  local c4 = cam.mmio_read16(0x4010040a) or 0\n"
+"  local c8 = cam.mmio_read16(0x40100412) or 0\n"
+"  -- Render clean PRIME CCM + Anamorphic De-Squeeze frame to Layer A and save real 24-bit .BMP to FAT16 SD!\n"
+"  cam.layer_a_preview(0, lab.desq_i - 1, ev_steps)\n"
+"  local bname = string.format('K10D_%03d.BMP', shot_count)\n"
+"  local bpath = 'C:\\\\' .. bname\n"
+"  local bok, bsz = cam.capture_bmp(bpath)\n"
+"  local rec = string.format('#%04d %s | %s F%s %s %s | %s %s CCM=%03X/%03X/%03X\\n',\n"
+"    shot_count, cam.rtc_now(), lens.name, f_str, tv_table[tv_i], fn_items.right.vals[fn_items.right.idx],\n"
+"    recipes[recipe_idx].tag, bok and bname or 'LOG', c0, c4, c8)\n"
+"  cam.append_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
+"  if bok then\n"
+"    last_shot_msg = string.format('CAPTURED %s (%d KB) -> FAT16 SD [CCM %03X/%03X/%03X]', bpath, (bsz // 1024), c0, c4, c8)\n"
+"  else\n"
+"    last_shot_msg = string.format('SHUTTER #%04d LOGGED -> C:\\\\SHOTLOG.TXT (CCM %03X/%03X/%03X)', shot_count, c0, c4, c8)\n"
+"  end\n"
+"end\n"
+"\n"
 "function on_input(ev)\n"
+"  if ev.shutter_full then\n"
+"    trigger_shutter_capture()\n"
+"    if screen ~= 'preview' then screen = 'info' end\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
 "  if ev.prv then\n"
 "    screen = (screen == 'lut') and 'info' or 'lut'\n"
 "    on_draw()\n"
@@ -1576,6 +1825,11 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  if ev.ael then\n"
 "    screen = (screen == 'diag') and 'info' or 'diag'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if ev.erase then\n"
+"    if screen == 'shots' or screen == 'photo' then screen = 'info' else load_shot_log(); screen = 'shots' end\n"
 "    on_draw()\n"
 "    return\n"
 "  end\n"
@@ -1593,6 +1847,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "      return\n"
 "    end\n"
 "    if ev.shutter_half then mf_locked = not mf_locked; on_draw(); return end\n"
+"    if ev.shutter_full then trigger_shutter_capture(); on_draw(); return end\n"
 "    return\n"
 "  end\n"
 "  if screen == 'lut' then\n"
@@ -1621,13 +1876,19 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    if ev.ok then save_lab_lut(); on_draw(); return end\n"
 "    return\n"
 "  end\n"
-"  if ev.erase then\n"
-"    if screen == 'shots' then screen = 'info' else load_shot_log(); screen = 'shots' end\n"
-"    on_draw()\n"
+"  if screen == 'photo' then\n"
+"    if ev.menu or ev.info or ev.ok then load_shot_log(); screen = 'shots'; on_draw(); return end\n"
+"    if ev.left  and shot_sel > 1 then open_shot_photo(shot_sel - 1); on_draw(); return end\n"
+"    if ev.right and shot_sel < #shot_lines then open_shot_photo(shot_sel + 1); on_draw(); return end\n"
 "    return\n"
 "  end\n"
 "  if screen == 'shots' then\n"
-"    if ev.menu or ev.info or ev.ok then screen = 'info'; on_draw(); return end\n"
+"    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
+"    if ev.down and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end\n"
+"    if ev.up   and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end\n"
+"    if ev.ok or ev.right then\n"
+"      if open_shot_photo(shot_sel) then on_draw(); return end\n"
+"    end\n"
 "    return\n"
 "  end\n"
 "  if ev.raw then\n"
@@ -1691,19 +1952,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  if screen == 'info' then\n"
 "    if ev.shutter_half then mf_locked = not mf_locked; on_draw(); return end\n"
 "    if ev.shutter_full then\n"
-"      shot_count = shot_count + 1\n"
-"      local lens = m42_lenses[m42_idx]\n"
-"      local f_str = lens.stops[lens.stop_i]\n"
-"      local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)\n"
-"      if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
-"      local c0 = cam.mmio_read16(0x40100402) or 0\n"
-"      local c4 = cam.mmio_read16(0x4010040a) or 0\n"
-"      local c8 = cam.mmio_read16(0x40100412) or 0\n"
-"      local rec = string.format('#%04d %s | %s F%s %s %s | %s CCM=%03X/%03X/%03X D2=%d\\n',\n"
-"        shot_count, cam.rtc_now(), lens.name, f_str, tv_table[tv_i], fn_items.right.vals[fn_items.right.idx],\n"
-"        recipes[recipe_idx].tag, c0, c4, c8, cam.setting_get(0xd2))\n"
-"      cam.append_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
-"      last_shot_msg = string.format('SHUTTER #%04d LOGGED -> C:\\\\SHOTLOG.TXT (CCM %03X/%03X/%03X)', shot_count, c0, c4, c8)\n"
+"      trigger_shutter_capture()\n"
 "      on_draw()\n"
 "      return\n"
 "    end\n"

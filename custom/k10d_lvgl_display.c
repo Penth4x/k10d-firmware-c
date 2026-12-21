@@ -226,6 +226,71 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
     }
 }
 
+/* Read one 320-pixel row (y_half in 0..239) from Hardware Layer A (0x8FA7AC00)
+ * YCbCr420 SDRAM framebuffer and convert via integer BT.601 inverse to 24-bit BGR. */
+void k10d_layer_a_read_bgr_row(int y_half, uint8_t bgr_row[320 * 3]) {
+    if (y_half < 0) y_half = 0; else if (y_half > 239) y_half = 239;
+    const uint8_t *ya  = (const uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_Y_OFF);
+    const uint8_t *cba = (const uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CB_OFF);
+    const uint8_t *cra = (const uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CR_OFF);
+
+    const uint8_t *y0 = ya + (y_half << 1) * K10D_LCD_W;
+    const uint8_t *cb = cba + y_half * 320;
+    const uint8_t *cr = cra + y_half * 320;
+
+    for (int hx = 0; hx < 320; hx++) {
+        int32_t c = (int32_t)y0[hx << 1];
+        int32_t d = (int32_t)cb[hx] - 128;
+        int32_t e = (int32_t)cr[hx] - 128;
+        uint8_t r = clamp_u8(c + ((359 * e) >> 8));
+        uint8_t g = clamp_u8(c - ((88 * d + 183 * e) >> 8));
+        uint8_t b = clamp_u8(c + ((454 * d) >> 8));
+        bgr_row[hx * 3 + 0] = b;
+        bgr_row[hx * 3 + 1] = g;
+        bgr_row[hx * 3 + 2] = r;
+    }
+}
+
+/* Write one 320-pixel 24-bit BGR row (y_half in 0..239) decoded from an SD card
+ * .BMP file into Hardware Layer A (0x8FA7AC00) YCbCr420 (2x2 upscaled) and
+ * accumulate its 16-bin luma histogram into bins[16]. */
+void k10d_layer_a_write_bgr_row(int y_half, const uint8_t bgr_row[320 * 3], uint32_t bins[16]) {
+    if (y_half < 0) y_half = 0; else if (y_half > 239) y_half = 239;
+    uint8_t *ya  = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_Y_OFF);
+    uint8_t *cba = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CB_OFF);
+    uint8_t *cra = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CR_OFF);
+
+    uint8_t *y0 = ya + (y_half << 1) * K10D_LCD_W;
+    uint8_t *y1 = ya + ((y_half << 1) + 1) * K10D_LCD_W;
+    uint8_t *cb = cba + y_half * 320;
+    uint8_t *cr = cra + y_half * 320;
+
+    for (int hx = 0; hx < 320; hx++) {
+        int32_t b = (int32_t)bgr_row[hx * 3 + 0];
+        int32_t g = (int32_t)bgr_row[hx * 3 + 1];
+        int32_t r = (int32_t)bgr_row[hx * 3 + 2];
+        uint8_t yv = clamp_u8(( 77 * r + 150 * g +  29 * b) >> 8);
+        int x = hx << 1;
+        y0[x] = yv; y0[x + 1] = yv;
+        y1[x] = yv; y1[x + 1] = yv;
+        cb[hx] = clamp_u8(((-43 * r -  85 * g + 128 * b) >> 8) + 128);
+        cr[hx] = clamp_u8(((128 * r - 107 * g -  21 * b) >> 8) + 128);
+        if (bins) bins[yv >> 4]++;
+    }
+}
+
+void k10d_layer_a_normalize_hist(const uint32_t bins[16], uint8_t hist16[16]) {
+    uint32_t max_bin = 1;
+    for (int i = 0; i < 16; i++) {
+        if (bins[i] > max_bin) max_bin = bins[i];
+    }
+    for (int i = 0; i < 16; i++) {
+        uint32_t h = (bins[i] * 36U) / max_bin;
+        if (bins[i] > 0 && h == 0) h = 1;
+        hist16[i] = (uint8_t)h;
+    }
+}
+
 static inline void rgb565_to_rgb888(uint16_t px, int32_t *r, int32_t *g, int32_t *b) {
     int32_t r5 = (px >> 11) & 0x1f;
     int32_t g6 = (px >> 5)  & 0x3f;
