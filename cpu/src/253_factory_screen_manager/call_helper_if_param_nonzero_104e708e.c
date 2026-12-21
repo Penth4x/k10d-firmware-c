@@ -24,7 +24,7 @@ uint32_t call_helper_if_param_nonzero_104e708e(int *param_1,void *param_2,int pa
   
   uVar1 = 0;
   if (param_3 != 0) {
-    iVar2 = exif_subifd_tag_entry_get_subifd(param_3,0);
+    iVar2 = exif_subifd_tag_entry_get_subifd((ExifSubIfdTagEntry *)(uintptr_t)(param_3),0);
     uVar1 = accumulate_value_if_valid(param_1,param_2,iVar2);
   }
   return uVar1;

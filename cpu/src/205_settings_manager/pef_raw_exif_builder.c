@@ -708,7 +708,7 @@ void pef_raw_exif_builder_layout_offsets(PefRawExifBuilder *self)
   piVar5 = (int *)self->ifd2_tbl;
   self->ifd2_tbl[10] = iVar2 + iVar7 + iVar4;
   exif_ifd_table_layout_offsets((ExifIfdTable *)(uintptr_t)((int)piVar5));
-  exif_subifd_tag_entry_set_subifd(self->exif_ifd_tag,piVar3,iVar7,0);
+  exif_subifd_tag_entry_set_subifd((ExifSubIfdTagEntry *)(uintptr_t)(self->exif_ifd_tag),piVar3,iVar7,0);
   self->ifd0_tbl[11] = (int)piVar8;
   self->ifd1_tbl[11] = (int)piVar5;
   exif_makernote_wrapper_set_offset((ExifMakerNoteWrapper *)(uintptr_t)((cls_105b6aa0 *)&self->mn_hdr_base),*(int *)((char *)self->makernote_tag + 8));

@@ -1,9 +1,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "makernote_sig_matcher.h"
 #include "exif_image_slot_table.h"
 #include "exif_tag_filler_base.h"
-#include "makernote_sig_matcher.h"
 #include "exif_ifd_table.h"
 #include "exif_makernote_wrapper.h"
 
@@ -71,12 +71,12 @@ uint exif_makernote_wrapper_write(ExifMakerNoteWrapper *self,int *param_2,void *
   bool bVar3;
   uint uVar2;
   
-  iVar1 = exif_makernote_wrapper_write_header((uint32_t)(uintptr_t)self,(int *)(uint32_t)param_2);
+  iVar1 = exif_makernote_wrapper_write_header(self,(int *)(uint32_t)param_2);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    bVar3 = exif_makernote_wrapper_write_ifd((cls_105b6aa0 *)self,param_2,param_3);
+    bVar3 = exif_makernote_wrapper_write_ifd(self,param_2,param_3);
     uVar2 = (uint)bVar3;
   }
   return uVar2;
@@ -102,7 +102,7 @@ void exif_makernote_wrapper_set_offset(ExifMakerNoteWrapper *self,int param_2)
   int iVar1;
   
   self->base_offset = (uint32_t)param_2;
-  iVar1 = exif_makernote_wrapper_get_header_size((int)(uintptr_t)self/* B-3: stock r4 = param_1 */);
+  iVar1 = exif_makernote_wrapper_get_header_size(self);
   if (self->is_relative != '\0') {
     param_2 = 0;
   }
@@ -130,7 +130,7 @@ int exif_makernote_wrapper_get_total_size(ExifMakerNoteWrapper *self)
   int iVar1;
   int iVar2;
   
-  iVar1 = exif_makernote_wrapper_get_header_size((uint32_t)(uintptr_t)self);
+  iVar1 = exif_makernote_wrapper_get_header_size(self);
   iVar2 = exif_ifd_table_get_total_size(self->ifd_table);
   return iVar1 + iVar2;
 }
@@ -152,7 +152,7 @@ int exif_makernote_wrapper_get_total_size(ExifMakerNoteWrapper *self)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool exif_makernote_wrapper_write_header(int param_1,int *param_2)
+bool exif_makernote_wrapper_write_header(ExifMakerNoteWrapper *self,int *param_2)
 
 {
   int iVar1;
@@ -171,20 +171,20 @@ bool exif_makernote_wrapper_write_header(int param_1,int *param_2)
   rec = *(uint8_t **)0x80049080;
   iVar1 = *param_2;
   iVar2 = (int)*(short *)(iVar1 + 0x10) + (int)param_2;
-  if (*(char *)(param_1 + 0xc) == '\0') {
+  if (self->is_relative == '\0') {
     (((vtbl_entry*)(iVar1))[2].fn)(iVar2,0x105b5ac4/*ROM: "AOC\0"*/,(uint32_t)*(uint16_t *)rec,
-                                    *(uint32_t *)(param_1 + 8));
+                                    self->base_offset);
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,puStack_c,2,
-               *(int *)(param_1 + 8) + (uint)*(uint16_t *)(rec + 6));
+               (int)self->base_offset + (uint)*(uint16_t *)(rec + 6));
     iVar1 = *param_2;
   }
   else {
     (((vtbl_entry*)(iVar1))[2].fn)
-              (iVar2,*(uint32_t *)(rec + 0x14),(uint32_t)*(uint16_t *)(rec + 0xa),*(uint32_t *)(param_1 + 8));
+              (iVar2,*(uint32_t *)(rec + 0x14),(uint32_t)*(uint16_t *)(rec + 0xa),self->base_offset);
     (((vtbl_entry*)(*param_2))[2].fn)
               ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,puStack_c,2,
-               *(int *)(param_1 + 8) + (uint)*(uint16_t *)(rec + 0x10));
+               (int)self->base_offset + (uint)*(uint16_t *)(rec + 0x10));
     iVar1 = *param_2;
   }
   iVar1 = (((vtbl_entry*)(iVar1))[9].fn)((int)((vtbl_entry*)(iVar1))[9].adj + (int)param_2);
@@ -205,7 +205,7 @@ bool exif_makernote_wrapper_write_header(int param_1,int *param_2)
  *   dispatch_event_to_subscribers, and restores the offset. Finally, it restores the saved
  *   value via virtual slot 5. Returns the result of dispatch_event_to_subscribers.
  * @end */
-bool exif_makernote_wrapper_write_ifd(void *param_1,int *param_2,void *param_3)
+bool exif_makernote_wrapper_write_ifd(ExifMakerNoteWrapper *self,int *param_2,void *param_3)
 
 {
   uint32_t uVar1;
@@ -214,22 +214,22 @@ bool exif_makernote_wrapper_write_ifd(void *param_1,int *param_2,void *param_3)
   bool bVar4;
   int iVar5;
   
-  if (*(char *)((int)param_1 + 0xc) == '\0') {
-    bVar4 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)(*(int *)((int)param_1 + 4)),param_2,(int)param_3);
+  if (self->is_relative == '\0') {
+    bVar4 = exif_ifd_table_write(self->ifd_table,param_2,(int)param_3);
   }
   else {
     uVar1 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,param_2,param_3);
     (((vtbl_entry*)(*param_2))[5].fn)
-              ((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,*(uint32_t *)((int)param_1 + 8));
+              ((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,self->base_offset);
     if (param_3 == 0) {
-      bVar4 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)(*(int *)((int)param_1 + 4)),param_2,0);
+      bVar4 = exif_ifd_table_write(self->ifd_table,param_2,0);
     }
     else {
       pvVar2 = (void *)exif_tag_filler_base_get_source((ExifTagFillerBase *)(uintptr_t)((uint32_t *)(param_3)));
       iVar3 = exif_image_slot_table_get_slot((ExifImageSlotTable *)(uintptr_t)(pvVar2),1);
       iVar5 = *(int *)(iVar3 + 0x30);
-      *(int *)(iVar3 + 0x30) = iVar5 - *(int *)((int)param_1 + 8);
-      bVar4 = exif_ifd_table_write((ExifIfdTable *)(uintptr_t)(*(int *)((int)param_1 + 4)),param_2,(int)param_3);
+      *(int *)(iVar3 + 0x30) = iVar5 - (int)self->base_offset;
+      bVar4 = exif_ifd_table_write(self->ifd_table,param_2,(int)param_3);
       *(int *)(iVar3 + 0x30) = iVar5;
     }
     (((vtbl_entry*)(*param_2))[5].fn)((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,uVar1);
@@ -243,12 +243,12 @@ bool exif_makernote_wrapper_write_ifd(void *param_1,int *param_2,void *param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint16_t exif_makernote_wrapper_get_header_size(int param_1)
+uint16_t exif_makernote_wrapper_get_header_size(ExifMakerNoteWrapper *self)
 
 {
   int iVar1;
   
-  if (*(char *)(param_1 + 0xc) == '\0') {
+  if (self->is_relative == '\0') {
     iVar1 = 2;
   }
   else {

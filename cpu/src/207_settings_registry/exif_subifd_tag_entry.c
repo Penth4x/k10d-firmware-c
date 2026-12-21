@@ -16,7 +16,7 @@
  *   and initializes a pointer at offset 0x14 to null or a heap-allocated buffer of size
  *   param_4*4. The function returns the object pointer in r4.
  * @end */
-int exif_subifd_tag_entry_new(int param_1,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)
+ExifSubIfdTagEntry * exif_subifd_tag_entry_new(ExifSubIfdTagEntry *self,uint32_t param_2,uint32_t param_3,int param_4,uint32_t param_5)
 
 {
   uint32_t uVar1;
@@ -26,19 +26,19 @@ int exif_subifd_tag_entry_new(int param_1,uint32_t param_2,uint32_t param_3,int 
   
   puVar2 = auStack_1c;
   puVar3 = (uint32_t *)auStack_1c;
-  if ((param_1 != 0) ||
-     (param_1 = exif_tag_entry_pool_alloc((void *)0x18), puVar3 = (uint32_t *)puVar2,
-     (uint16_t *)param_1 != (uint16_t *)0x0)) {
+  if ((self != (ExifSubIfdTagEntry *)0x0) ||
+     (self = (ExifSubIfdTagEntry *)exif_tag_entry_pool_alloc((void *)0x18), puVar3 = (uint32_t *)puVar2,
+     self != (ExifSubIfdTagEntry *)0x0)) {
     *puVar3 = param_5;
-    exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)param_1),((uint16_t)param_2),((uint16_t)param_3),param_4,*puVar3);
-    *(uint32_t *)(param_1 + 0x10) = 0x105b6d0c/*ROM*/;
-    *(uint32_t *)(param_1 + 0x14) = 0;
+    exif_tag_entry_new(&self->base,((uint16_t)param_2),((uint16_t)param_3),param_4,*puVar3);
+    self->base.vtable = 0x105b6d0c/*ROM*/;
+    self->sub_ifds = (void **)0x0;
     if (param_4 != 0) {
       uVar1 = heap_alloc_2(param_4 << 2);
-      *(uint32_t *)(param_1 + 0x14) = uVar1;
+      self->sub_ifds = (void **)(uintptr_t)uVar1;
     }
   }
-  return (int)(uint16_t *)param_1;
+  return self;
 }
 
 /* @k10d destructor_cls_105b6d0c @ 0x104a9bdc
@@ -54,15 +54,15 @@ int exif_subifd_tag_entry_new(int param_1,uint32_t param_2,uint32_t param_3,int 
  *   second parameter's bit 0 is set, it calls release_mempool_block_104a8e60. This pattern
  *   is consistent with a C++ destructor for class cls_105b6d0c.
  * @end */
-void exif_subifd_tag_entry_delete(void *param_1,uint param_2)
+void exif_subifd_tag_entry_delete(ExifSubIfdTagEntry *self,uint param_2)
 
 {
-  if (param_1 != 0) {
-    *(uint32_t *)((int)param_1 + 0x10) = 0x105b6d0c/*ROM*/;
-    heap_free_2(*(void **)((int)param_1 + 0x14));
-    exif_tag_entry_delete((ExifTagEntry *)(uintptr_t)(param_1),0);
+  if (self != (ExifSubIfdTagEntry *)0x0) {
+    self->base.vtable = 0x105b6d0c/*ROM*/;
+    heap_free_2((void *)self->sub_ifds);
+    exif_tag_entry_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      exif_tag_entry_pool_free(param_1);
+      exif_tag_entry_pool_free((void *)self);
     }
   }
   return;
@@ -72,27 +72,24 @@ void exif_subifd_tag_entry_delete(void *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_subifd_tag_entry_read(int param_1,int *param_2,int param_3)
+uint32_t exif_subifd_tag_entry_read(ExifSubIfdTagEntry *self,int *param_2,int param_3)
 
 {
   uint uVar1;
-  int iVar2;
+  void **piVar2;
   uint32_t uVar3;
   
   uVar3 = 0;
-  iVar2 = exif_tag_entry_read((ExifTagEntry *)(uintptr_t)(param_1),param_2,param_3);
-  if ((iVar2 != 0) && (*(int *)(param_1 + 4) != 0)) {
-    iVar2 = heap_alloc_2(*(int *)(param_1 + 4) << 2);
-    *(int *)(param_1 + 0x14) = iVar2;
-    if (iVar2 != 0) {
+  if ((exif_tag_entry_read(&self->base,param_2,param_3) != 0) && (self->base.count != 0)) {
+    piVar2 = (void **)(uintptr_t)heap_alloc_2((int)self->base.count << 2);
+    self->sub_ifds = piVar2;
+    if (piVar2 != (void **)0x0) {
       uVar1 = 0;
-      if (*(int *)(param_1 + 4) != 0) {
-        iVar2 = 0;
+      if (self->base.count != 0) {
         do {
-          *(uint32_t *)(*(int *)(param_1 + 0x14) + iVar2) = 0;
+          self->sub_ifds[uVar1] = (void *)0x0;
           uVar1 = uVar1 + 1;
-          iVar2 = iVar2 + 4;
-        } while (uVar1 < *(uint *)(param_1 + 4));
+        } while (uVar1 < self->base.count);
       }
       uVar3 = 1;
     }
@@ -104,11 +101,11 @@ uint32_t exif_subifd_tag_entry_read(int param_1,int *param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-void exif_subifd_tag_entry_set_subifd(void *param_1,void *param_2,uint32_t param_3,int param_4)
+void exif_subifd_tag_entry_set_subifd(ExifSubIfdTagEntry *self,void *param_2,uint32_t param_3,int param_4)
 
 {
-  *(void **)(*(int *)((int)param_1 + 0x14) + param_4 * 4) = param_2;
-  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)((int)param_1),param_4,param_3);
+  self->sub_ifds[param_4] = param_2;
+  exif_tag_entry_set_u32(&self->base,param_4,param_3);
   return;
 }
 
@@ -116,13 +113,13 @@ void exif_subifd_tag_entry_set_subifd(void *param_1,void *param_2,uint32_t param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_subifd_tag_entry_get_subifd(int param_1,uint param_2)
+uint32_t exif_subifd_tag_entry_get_subifd(ExifSubIfdTagEntry *self,uint param_2)
 
 {
   uint32_t uVar1;
   
-  if (param_2 < *(uint *)(param_1 + 4)) {
-    uVar1 = *(uint32_t *)(*(int *)(param_1 + 0x14) + param_2 * 4);
+  if (param_2 < self->base.count) {
+    uVar1 = (uint32_t)(uintptr_t)self->sub_ifds[param_2];
   }
   else {
     uVar1 = 0;
@@ -142,13 +139,13 @@ uint32_t exif_subifd_tag_entry_get_subifd(int param_1,uint param_2)
  *   and index to retrieve the element; otherwise it returns 0. The callee
  *   read_table_entry_by_index is not named, so the specific data type is unknown.
  * @end */
-uint32_t exif_subifd_tag_entry_get_offset(void *param_1,uint param_2)
+uint32_t exif_subifd_tag_entry_get_offset(ExifSubIfdTagEntry *self,uint param_2)
 
 {
   uint32_t uVar1;
   
-  if (param_2 < *(uint *)((int)param_1 + 4)) {
-    uVar1 = exif_tag_entry_get_u32((ExifTagEntry *)(uintptr_t)(param_1),param_2);
+  if (param_2 < self->base.count) {
+    uVar1 = exif_tag_entry_get_u32(&self->base,param_2);
   }
   else {
     uVar1 = 0;

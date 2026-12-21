@@ -54,7 +54,7 @@ uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uin
         if (*(int *)(puVar4 + 2) != 0) {
           do {
             uVar7 = uVar6 + 1;
-            uVar5 = exif_subifd_tag_entry_get_subifd((int)puVar4,uVar6);
+            uVar5 = exif_subifd_tag_entry_get_subifd((ExifSubIfdTagEntry *)(uintptr_t)((int)puVar4),uVar6);
             uVar8 = traverse_tree_with_virtual_handlers(param_1,uVar5,param_3,uVar7);
             uVar6 = uVar7;
           } while (uVar7 < *(uint *)(puVar4 + 2));

@@ -84,7 +84,7 @@ code_r0x10517346:
           if (param_2 != 0x14a) {
             return 0;
           }
-          iVar1 = exif_subifd_tag_entry_new(0,0x14a,4,2,0);
+          iVar1 = (uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),0x14a,4,2,0);
           return iVar1;
         }
         uVar3 = 0x13f;

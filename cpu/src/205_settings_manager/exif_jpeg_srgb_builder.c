@@ -668,8 +668,8 @@ void exif_jpeg_srgb_builder_layout_offsets(ExifJpegSrgbBuilder *self)
   piVar8 = (int *)self->ifd1_tbl;
   self->ifd1_tbl[10] = iVar3 + iVar1;
   exif_ifd_table_layout_offsets((ExifIfdTable *)(uintptr_t)((int)piVar8));
-  exif_subifd_tag_entry_set_subifd(self->exif_ifd_tag,piVar2,iVar6,0);
-  exif_subifd_tag_entry_set_subifd(self->interop_ifd_tag,piVar7,iVar1,0);
+  exif_subifd_tag_entry_set_subifd((ExifSubIfdTagEntry *)(uintptr_t)(self->exif_ifd_tag),piVar2,iVar6,0);
+  exif_subifd_tag_entry_set_subifd((ExifSubIfdTagEntry *)(uintptr_t)(self->interop_ifd_tag),piVar7,iVar1,0);
   self->ifd0_tbl[11] = (int)piVar8;
   exif_makernote_wrapper_set_offset((ExifMakerNoteWrapper *)(uintptr_t)((cls_105b6aa0 *)&self->mn_hdr_base),*(int *)((char *)self->makernote_tag + 8));
   iVar1 = exif_ifd_table_get_total_size((ExifIfdTable *)(uintptr_t)(piVar5));

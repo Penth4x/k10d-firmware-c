@@ -35,7 +35,7 @@ void dispatch_virtual_slot5_with_branch(cls_105d6484 *param_1,uint32_t param_2,u
   }
   else {
     *puVar2 = param_5;
-    exif_subifd_tag_entry_new(0,param_2,param_3,param_4,*puVar2);
+    exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar2);
   }
   return;
 }

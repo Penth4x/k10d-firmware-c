@@ -72,7 +72,7 @@ void exif_ifd_tag_factory_create_tag_raw(ExifIfdTagFactory *self,uint32_t param_
   }
   else {
     *puVar2 = param_5;
-    exif_subifd_tag_entry_new(0,param_2,param_3,param_4,*puVar2);
+    exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar2);
   }
   return;
 }
@@ -569,7 +569,7 @@ uint exif_ifd_tag_factory_create_tag_axxx(ExifIfdTagFactory *self,int param_2)
             goto code_r0x104a8614;
           }
           if (param_2 == 0xa005) {
-            iVar1 = exif_subifd_tag_entry_new(0,0xa005,4,1,0);
+            iVar1 = (uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),0xa005,4,1,0);
             return iVar1;
           }
           if (param_2 != 0xa20b) {

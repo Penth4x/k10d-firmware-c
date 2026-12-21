@@ -421,7 +421,7 @@ uint32_t raw_tiff_reader_parse_makernote(RawTiffReader *self, int param_2, uint3
   iVar1 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(param_3), 0x8769));
   uVar3 = 1;
   if (iVar1 != 0) {
-    uVar2 = exif_subifd_tag_entry_get_subifd(iVar1, 0);
+    uVar2 = exif_subifd_tag_entry_get_subifd((ExifSubIfdTagEntry *)(uintptr_t)(iVar1), 0);
     iVar1 = (uint32_t)(exif_ifd_table_find_tag((ExifIfdTable *)(uintptr_t)(uVar2), 0x927c));
     if (iVar1 != 0) {
       codec = (int *)(self->active_subimage != -1 ? self->makernote_codec_hdr : self->makernote_codec_full);

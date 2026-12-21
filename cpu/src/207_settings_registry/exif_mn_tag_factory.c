@@ -9,15 +9,15 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_mn_tag_factory_get_instance(void)
+ExifMakerNoteTagFactory * exif_mn_tag_factory_get_instance(void)
 
 {
   if (iRam80049090 == 0) {
     iRam80049090 = 1;
-    exif_mn_tag_factory_new((cls_105b6ac8 *)0x80049084/*SDRAM*/);
+    exif_mn_tag_factory_new((ExifMakerNoteTagFactory *)0x80049084/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x800105ec/*SDRAM*/);
   }
-  return 0x80049084/*SDRAM*/;
+  return (ExifMakerNoteTagFactory *)0x80049084/*SDRAM*/;
 }
 
 /* @k10d store_two_values_into_object @ 0x104a9402
@@ -32,16 +32,16 @@ uint32_t exif_mn_tag_factory_get_instance(void)
  *   unconditionally. The specific roles of the callees and the object fields are not
  *   determinable from the provided information.
  * @end */
-uint32_t exif_mn_tag_factory_init(cls_105b6ac8 *param_1)
+uint32_t exif_mn_tag_factory_init(ExifMakerNoteTagFactory *self)
 
 {
   uint32_t uVar1;
   uint8_t uStack_9;
   
   uVar1 = call_subroutine_and_return_0x2026((uint32_t)&uStack_9);
-  param_1->field_0x4 = uVar1;
+  self->tag_404_size = uVar1;
   uVar1 = return_constant_0x5468((uint32_t)&uStack_9);
-  param_1->field_0x8 = uVar1;
+  self->tag_405_size = uVar1;
   return 1;
 }
 
@@ -49,26 +49,26 @@ uint32_t exif_mn_tag_factory_init(cls_105b6ac8 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t exif_mn_tag_factory_create_tag(cls_105b6ac8 *param_1,int param_2)
+uint32_t exif_mn_tag_factory_create_tag(ExifMakerNoteTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;
   
   uVar1 = 0;
   if (param_2 < 0x10) {
-    uVar1 = exif_mn_tag_factory_create_tag_000x((uint32_t)(param_1),(uint32_t)(param_2));
+    uVar1 = exif_mn_tag_factory_create_tag_000x(self,(uint32_t)(param_2));
   }
   else if (param_2 < 0x20) {
-    uVar1 = exif_mn_tag_factory_create_tag_001x((uint32_t)(param_1),(uint32_t)(param_2));
+    uVar1 = exif_mn_tag_factory_create_tag_001x(self,(uint32_t)(param_2));
   }
   else if (param_2 < 0x30) {
-    uVar1 = exif_mn_tag_factory_create_tag_002x((uint32_t)(param_1),(uint32_t)(param_2));
+    uVar1 = exif_mn_tag_factory_create_tag_002x(self,(uint32_t)(param_2));
   }
   else if (param_2 < 0x40) {
-    uVar1 = exif_mn_tag_factory_create_tag_003x((uint32_t)(param_1),(uint32_t)(param_2));
+    uVar1 = exif_mn_tag_factory_create_tag_003x(self,(uint32_t)(param_2));
   }
   else if (param_2 < 0x50) {
-    uVar1 = exif_mn_tag_factory_create_tag_004x((uint32_t)(param_1),(uint32_t)(param_2));
+    uVar1 = exif_mn_tag_factory_create_tag_004x(self,(uint32_t)(param_2));
   }
   else if ((param_2 < 0x50) || (0x5f < param_2)) {
     if ((param_2 < 0x60) || (0x6f < param_2)) {
@@ -77,31 +77,31 @@ uint32_t exif_mn_tag_factory_create_tag(cls_105b6ac8 *param_1,int param_2)
           if ((param_2 < 0x220) || (0x22f < param_2)) {
             if ((param_2 < 0x3f0) || (0x3ff < param_2)) {
               if ((0x3ff < param_2) && (param_2 < 0x410)) {
-                uVar1 = exif_mn_tag_factory_create_tag_040x((int)param_1,param_2);
+                uVar1 = exif_mn_tag_factory_create_tag_040x(self,param_2);
               }
             }
             else {
-              uVar1 = exif_mn_tag_factory_create_tag_03ff((uint32_t)(param_1),(int)(param_2));
+              uVar1 = exif_mn_tag_factory_create_tag_03ff(self,(int)(param_2));
             }
           }
           else {
-            uVar1 = exif_mn_tag_factory_create_tag_022x((uint32_t)param_1, (uint32_t)param_2);
+            uVar1 = exif_mn_tag_factory_create_tag_022x(self, (uint32_t)param_2);
           }
         }
         else {
-          uVar1 = exif_mn_tag_factory_create_tag_021x((uint32_t)(param_1),(uint32_t)(param_2));
+          uVar1 = exif_mn_tag_factory_create_tag_021x(self,(uint32_t)(param_2));
         }
       }
       else {
-        uVar1 = exif_mn_tag_factory_create_tag_020x((uint32_t)(param_1),(uint32_t)(param_2));
+        uVar1 = exif_mn_tag_factory_create_tag_020x(self,(uint32_t)(param_2));
       }
     }
     else {
-      uVar1 = exif_mn_tag_factory_create_tag_006x((uint32_t)(param_1),(int)(param_2));
+      uVar1 = exif_mn_tag_factory_create_tag_006x(self,(int)(param_2));
     }
   }
   else {
-    uVar1 = exif_mn_tag_factory_create_tag_005x((uint32_t)(param_1),(uint32_t)(param_2));
+    uVar1 = exif_mn_tag_factory_create_tag_005x(self,(uint32_t)(param_2));
   }
   return uVar1;
 }
@@ -121,7 +121,7 @@ uint32_t exif_mn_tag_factory_create_tag(cls_105b6ac8 *param_1,int param_2)
  *   method delegates its operation to the base class implementation.
  * @end */
 uint32_t
-exif_mn_tag_factory_create_tag_raw(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+exif_mn_tag_factory_create_tag_raw(ExifMakerNoteTagFactory *self,uint16_t param_2,uint16_t param_3,uint32_t param_4,
             uint32_t param_5)
 
 {
@@ -211,7 +211,7 @@ uint32_t exif_mn_tag_factory_set_subifd_factory(void)
  *   specific meaning of the index and the three parameters is not determinable from the
  *   pseudocode alone.
  * @end */
-uint exif_mn_tag_factory_create_tag_000x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_000x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -298,7 +298,7 @@ LAB_104a95b8:
  *   call is returned to the caller. This appears to be a factory method or virtual dispatch
  *   helper for creating specific instances of cls_105b6a30 based on the input ID.
  * @end */
-uint exif_mn_tag_factory_create_tag_001x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_001x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -383,7 +383,7 @@ LAB_104a963e:
  *   which is the constructor for class cls_105b6a30, passing these derived parameters. The
  *   return value is the result of the constructor call (likely a pointer or status).
  * @end */
-uint exif_mn_tag_factory_create_tag_002x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_002x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -470,7 +470,7 @@ LAB_104a96c4:
  *   The function returns the 16-bit result of that call. The specific meaning of the key
  *   codes and the class role are not determinable from the provided context.
  * @end */
-uint exif_mn_tag_factory_create_tag_003x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_003x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -564,7 +564,7 @@ LAB_104a9760:
  *   which is the constructor body for class cls_105b6a30, passing the selected variant and
  *   mode. The return value of the constructor call is returned to the caller.
  * @end */
-uint exif_mn_tag_factory_create_tag_004x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_004x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -620,7 +620,7 @@ LAB_104a97ba:
  *   returned. The caller is a virtual method of another class, suggesting this is part of
  *   an object-oriented event handling or state machine.
  * @end */
-uint exif_mn_tag_factory_create_tag_005x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_005x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -700,7 +700,7 @@ LAB_104a9836:
  *   returns 0. The specific meaning of the 0x62 command and the returned value is not
  *   determinable from the provided context.
  * @end */
-uint exif_mn_tag_factory_create_tag_006x(uint32_t param_1,int param_2)
+uint exif_mn_tag_factory_create_tag_006x(ExifMakerNoteTagFactory *self,int param_2)
 
 {
   uint uVar1;
@@ -728,7 +728,7 @@ uint exif_mn_tag_factory_create_tag_006x(uint32_t param_1,int param_2)
  *   callee is returned to the caller. The specific meaning of the event codes and the class
  *   role are not determinable from the pseudocode alone.
  * @end */
-uint exif_mn_tag_factory_create_tag_020x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_020x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -821,7 +821,7 @@ LAB_104a9928:
  *   The return value of the callee is returned to the caller. The specific meaning of the
  *   event codes and the class role are not determinable from the pseudocode alone.
  * @end */
-uint exif_mn_tag_factory_create_tag_021x(uint32_t param_1,uint32_t param_2)
+uint exif_mn_tag_factory_create_tag_021x(ExifMakerNoteTagFactory *self,uint32_t param_2)
 
 {
   uint uVar1;
@@ -923,7 +923,7 @@ LAB_104a9a0e:
  *   cls_105b6a30, passing the selected ID, a constant 7, the size, and a zeroed stack
  *   variable. Returns the result of the constructor call.
  * @end */
-uint32_t exif_mn_tag_factory_create_tag_022x(uint32_t param_1,int param_2)
+uint32_t exif_mn_tag_factory_create_tag_022x(ExifMakerNoteTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;   /* holds exif_tag_entry_new\'s pointer */
@@ -980,7 +980,7 @@ uint32_t exif_mn_tag_factory_create_tag_022x(uint32_t param_1,int param_2)
  *   cls_105b6a30) with specific arguments (0x0, 0x3ff, 7, 0x20, 0) and returns the result.
  *   Otherwise, it returns 0. The caller is a virtual method slot 4 of class cls_105b6ac8.
  * @end */
-uint exif_mn_tag_factory_create_tag_03ff(uint32_t param_1,int param_2)
+uint exif_mn_tag_factory_create_tag_03ff(ExifMakerNoteTagFactory *self,int param_2)
 
 {
   uint uVar1;
@@ -1006,7 +1006,7 @@ uint exif_mn_tag_factory_create_tag_03ff(uint32_t param_1,int param_2)
  *   4-byte value at param_1+8. It calls construct_object_with_vtable (constructor of
  *   cls_105b6a30) with these parameters and returns the result. Returns 0 for other codes.
  * @end */
-uint exif_mn_tag_factory_create_tag_040x(int param_1,int param_2)
+uint exif_mn_tag_factory_create_tag_040x(ExifMakerNoteTagFactory *self,int param_2)
 
 {
   uint32_t uVar1;   /* holds exif_tag_entry_new\'s pointer */
@@ -1024,7 +1024,7 @@ uint exif_mn_tag_factory_create_tag_040x(int param_1,int param_2)
     iVar3 = 8;
     uVar2 = 0x405;
   }
-  uVar1 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar2,7,*(uint32_t *)(iVar3 + param_1),0);
+  uVar1 = (uint32_t)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),uVar2,7,*(uint32_t *)((char *)self + iVar3),0);
   return (uint)uVar1;
 }
 
@@ -1037,17 +1037,17 @@ uint exif_mn_tag_factory_create_tag_040x(int param_1,int param_2)
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b6ac8; returns param_1
  * @end */
-cls_105b6a50 * exif_mn_tag_factory_new(cls_105b6ac8 *param_1)
+ExifMakerNoteTagFactory * exif_mn_tag_factory_new(ExifMakerNoteTagFactory *self)
 
 {
-  if ((param_1 != (cls_105b6ac8 *)0x0) ||
-     (param_1 = (cls_105b6ac8 *)heap_alloc((void *)0xc), param_1 != (cls_105b6ac8 *)0x0)) {
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50));
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b6ac8/*ROM*/);
-    param_1->field_0x4 = (uintptr_t)((void *)0x0);
-    param_1->field_0x8 = (uintptr_t)((void *)0x0);
+  if ((self != (ExifMakerNoteTagFactory *)0x0) ||
+     (self = (ExifMakerNoteTagFactory *)heap_alloc((void *)0xc), self != (ExifMakerNoteTagFactory *)0x0)) {
+    exif_tag_factory_base_new(&self->base);
+    self->base.vtable = 0x105b6ac8/*ROM*/;
+    self->tag_404_size = 0;
+    self->tag_405_size = 0;
   }
-  return (param_1 != (cls_105b6ac8 *)0x0) ? &param_1->base_105b6a50 : (cls_105b6a50 *)0x0;
+  return self;
 }
 
 /* @k10d cls_105b6ac8_delete @ 0x104a9b3e
@@ -1059,14 +1059,14 @@ cls_105b6a50 * exif_mn_tag_factory_new(cls_105b6ac8 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6ac8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void exif_mn_tag_factory_delete(cls_105b6ac8 *param_1,uint param_2)
+void exif_mn_tag_factory_delete(ExifMakerNoteTagFactory *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6ac8 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b6ac8/*ROM*/);
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
+  if (self != (ExifMakerNoteTagFactory *)0x0) {
+    self->base.vtable = 0x105b6ac8/*ROM*/;
+    exif_tag_factory_base_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

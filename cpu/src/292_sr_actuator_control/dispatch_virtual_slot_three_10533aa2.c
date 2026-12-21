@@ -49,7 +49,7 @@ uint dispatch_virtual_slot_three_10533aa2(cls_1061e3d0 *param_1,int param_2,uint
   }
   else {
     *puVar4 = param_5;
-    uVar3 = exif_subifd_tag_entry_new(0,param_2,param_3,param_4,*puVar4);
+    uVar3 = (uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar4);
   }
   return uVar3;
 }

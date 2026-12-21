@@ -219,7 +219,7 @@ int tiff_ifd_walker_walk_sub_ifds(TiffIfdWalker *self, uint16_t *param_2, int *p
           frame_.iStack_14 = 0;
         }
         else {
-          exif_subifd_tag_entry_set_subifd(param_2,pvVar4,iVar3,uVar5);
+          exif_subifd_tag_entry_set_subifd((ExifSubIfdTagEntry *)(uintptr_t)(param_2),pvVar4,iVar3,uVar5);
         }
       }
       uVar5 = uVar5 + 1;
@@ -284,7 +284,7 @@ void tiff_ifd_walker_destroy_node(TiffIfdWalker *self, int *param_2)
         ;
         if ((iVar1 != 0) && (uVar3 = 0, *(int *)(puVar2 + 2) != 0)) {
           do {
-            auStack_10[0] = exif_subifd_tag_entry_get_subifd((int)puVar2,uVar3);
+            auStack_10[0] = exif_subifd_tag_entry_get_subifd((ExifSubIfdTagEntry *)(uintptr_t)((int)puVar2),uVar3);
             tiff_ifd_walker_destroy_node(self, &auStack_10[0]);
             uVar3 = uVar3 + 1;
           } while (uVar3 < *(uint *)(puVar2 + 2));
