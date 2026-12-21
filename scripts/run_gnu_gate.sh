@@ -339,6 +339,13 @@ STALEOBJ_RC=0
 python3 "$SCRIPT_DIR/check_stale_objects.py" --self-test --bin "$BIN" | tee "$OUTDIR/check_stale_objects.txt" || STALEOBJ_RC=$?
 echo ""
 
+echo "[49/52] Running check_orphan_protos.py (HARD check)..."
+ORPHAN_RC=0
+ORPHAN_REPO="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || echo "$SCRIPT_DIR/..")"
+ORPHAN_BASE="${ORPHAN_BASE:-HEAD~1}"
+python3 "$SCRIPT_DIR/check_orphan_protos.py" --self-test --repo "$ORPHAN_REPO" --base "$ORPHAN_BASE" --head HEAD | tee "$OUTDIR/check_orphan_protos.txt" || ORPHAN_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
 echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
@@ -599,6 +606,10 @@ if [ "$CALLTGT_RC" -ne 0 ]; then
 fi
 if [ "$STALEOBJ_RC" -ne 0 ]; then
     echo "  FAIL: check_stale_objects.py reported stale or orphaned object files (rc=$STALEOBJ_RC)"
+    GATE_FAIL=1
+fi
+if [ "$ORPHAN_RC" -ne 0 ]; then
+    echo "  FAIL: check_orphan_protos.py reported orphaned/duplicated funcs.h prototypes (rc=$ORPHAN_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
