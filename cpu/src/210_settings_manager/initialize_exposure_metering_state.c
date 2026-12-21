@@ -19,6 +19,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_dma_channel.h"
+#include "usb_ep_cmd_reg.h"
+#include "usb_ep_ctrl_reg.h"
+#include "usb_ep_status_reg.h"
 
 uint32_t initialize_exposure_metering_state(byte *param_1)
 

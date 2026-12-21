@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_dma_channel.h"
 
 bool check_and_update_timer_state(cls_105b72e0 *param_1)
 

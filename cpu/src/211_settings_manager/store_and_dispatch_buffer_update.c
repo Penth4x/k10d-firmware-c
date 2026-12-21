@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_dma_channel.h"
 
 void store_and_dispatch_buffer_update(int param_1,int *param_2)
 

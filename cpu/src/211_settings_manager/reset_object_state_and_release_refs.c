@@ -17,6 +17,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_dma_channel.h"
+#include "usb_ep_ctrl_reg.h"
 
 uint32_t reset_object_state_and_release_refs(cls_105b72e0 *param_1)
 
