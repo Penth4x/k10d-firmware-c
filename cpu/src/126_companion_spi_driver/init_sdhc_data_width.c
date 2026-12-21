@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 bool init_sdhc_data_width(void *param_1)
 
 {
@@ -20,7 +21,7 @@ bool init_sdhc_data_width(void *param_1)
   
   iVar1 = sdhc_send_cmd_0x61b(param_1,0x3b70100);
   if (iVar1 != 0) {
-    sdhc_set_data_width((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110)),2);
+    sdhc_set_data_width((SdhcRegs *)(void *)(uintptr_t)((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110))),2);
   }
   return iVar1 != 0;
 }

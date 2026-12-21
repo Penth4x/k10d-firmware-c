@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t wait_for_sdhc_data_ready(void *param_1,int param_2)
 
 {
@@ -16,12 +17,12 @@ uint32_t wait_for_sdhc_data_ready(void *param_1,int param_2)
   uVar3 = 0;
   if ((param_2 * 0x46 != 0) && (*(char *)((int)param_1 + 0xdc) == '\0')) {
     while( true ) {
-      uVar1 = sdhc_read_int_status(*(void **)((int)param_1 + 0x110));
+      uVar1 = sdhc_read_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if ((uVar1 & 2) != 0) {
-        sdhc_ack_int_status(*(void **)((int)param_1 + 0x110),2);
+        sdhc_ack_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),2);
         return 1;
       }
-      bVar2 = sdhc_error_interrupt_pending(*(void **)((int)param_1 + 0x110));
+      bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar2) break;
       layout_pump(param_1);
       uVar3 = uVar3 + 1;

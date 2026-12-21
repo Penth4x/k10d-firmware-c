@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t sdhc_transfer_block(void *param_1,uint param_2)
 
 {
@@ -21,7 +22,7 @@ uint32_t sdhc_transfer_block(void *param_1,uint param_2)
   iVar3 = 0;
   if (iVar1 != 0) {
     bVar5 = (param_2 & 3) != 0;
-    iVar1 = sdhc_buffer_port_addr(*(void **)((int)param_1 + 0x110));
+    iVar1 = sdhc_buffer_port_addr((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     uVar2 = param_2;
     if (bVar5) {
       uVar2 = *(uint *)((int)param_1 + 0xfc);

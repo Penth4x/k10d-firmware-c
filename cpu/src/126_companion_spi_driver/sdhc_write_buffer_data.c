@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t sdhc_write_buffer_data(void *param_1,uint *param_2,uint param_3)
 
 {
@@ -13,7 +14,7 @@ uint32_t sdhc_write_buffer_data(void *param_1,uint *param_2,uint param_3)
   int iVar2;
   bool bVar3;
   
-  puVar1 = (uint *)sdhc_buffer_port_addr(*(void **)((int)param_1 + 0x110));
+  puVar1 = (uint *)sdhc_buffer_port_addr((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   param_3 = param_3 >> 2;
   iVar2 = sdhc_wait_int_status(param_1,0x10,500);
   if (iVar2 != 0) {

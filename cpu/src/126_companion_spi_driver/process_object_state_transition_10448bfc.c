@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t process_object_state_transition_10448bfc(void *param_1)
 
 {
@@ -15,9 +16,9 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
   
   uVar3 = 0;
   if ((*(char *)((int)param_1 + 0xde) != '\0') && (iVar1 = poll_until_two_flags_set(param_1), iVar1 != 0)) {
-    uVar2 = rearui_draw_flags(*(void **)((int)param_1 + 0x110));
+    uVar2 = sdhc_read_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     if ((uVar2 & 0x15) == 0) {
-      iVar1 = FUN_1044ab8a((int)(*(uint32_t *)((int)param_1 + 0x110)));
+      iVar1 = sdhc_dat_lines_nonzero((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))));
       if (iVar1 == 0) {
         uVar3 = 0;
         *(uint8_t *)((int)param_1 + 0xdd) = 0;
@@ -33,7 +34,7 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
           if (*(char *)((int)param_1 + 0xf8) != '\0') {
             if (*(int *)((int)param_1 + 0x3c4) == 0) {
               *(uint8_t *)((int)param_1 + 0xf8) = 0;
-              set_object_flag_bit2_1044ad88((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110)),(int)(0));
+              sdhc_set_high_speed((SdhcRegs *)(void *)(uintptr_t)((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110))),(int)(0));
               update_object_field_with_guard(param_1,*(uint *)((int)param_1 + 0xec) >> 1);
             }
             else if (*(int *)((int)param_1 + 0x3c4) == 1) {
@@ -47,7 +48,7 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
       uVar3 = 0;
       *(uint8_t *)((int)param_1 + 0xdd) = 0;
     }
-    write_masked_value_to_struct_offset_1044b396(*(void **)((int)param_1 + 0x110),uVar2);
+    sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),uVar2);
   }
   return uVar3;
 }

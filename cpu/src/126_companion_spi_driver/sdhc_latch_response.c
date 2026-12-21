@@ -10,18 +10,19 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void sdhc_latch_response(void *param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_response_word_at_offset_0x10(*(void **)((int)param_1 + 0x110));
+  uVar1 = sdhc_read_response0((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   *(uint32_t *)((int)param_1 + 0x3b4) = uVar1;
-  uVar1 = read_pointer_at_offset_0x14(*(void **)((int)param_1 + 0x110));
+  uVar1 = sdhc_read_response1((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   *(uint32_t *)((int)param_1 + 0x3b8) = uVar1;
-  uVar1 = read_response_word_at_offset(*(void **)((int)param_1 + 0x110));
+  uVar1 = sdhc_read_response2((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   *(uint32_t *)((int)param_1 + 0x3bc) = uVar1;
-  uVar1 = read_sdhc_response_word4(*(void **)((int)param_1 + 0x110));
+  uVar1 = sdhc_read_response3((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   *(uint32_t *)((int)param_1 + 0x3c0) = uVar1;
   return;
 }

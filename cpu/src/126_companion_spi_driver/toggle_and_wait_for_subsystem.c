@@ -6,19 +6,20 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void toggle_and_wait_for_subsystem(void *param_1,int param_2)
 
 {
   bool bVar1;
   
   if (param_2 == 0) {
-    toggle_bit0_of_struct_field_1044b1d8(*(void **)((int)param_1 + 0x110),0);
+    sdhc_set_internal_clock_enable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0);
   }
   else {
-    toggle_bit0_of_struct_field_1044b1d8(*(void **)((int)param_1 + 0x110),1);
-    bVar1 = check_flag_bit1_in_nested_struct(*(void **)((int)param_1 + 0x110));
+    sdhc_set_internal_clock_enable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),1);
+    bVar1 = sdhc_is_internal_clock_stable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     while (!bVar1) {
-      bVar1 = check_flag_bit1_in_nested_struct(*(void **)((int)param_1 + 0x110));
+      bVar1 = sdhc_is_internal_clock_stable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     }
   }
   return;

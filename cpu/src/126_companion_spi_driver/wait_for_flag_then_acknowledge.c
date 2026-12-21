@@ -15,15 +15,16 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void wait_for_flag_then_acknowledge(cls_105a1a84 *param_1)
 
 {
   bool bVar1;
   
-  bVar1 = layout_ready_chk((char*)(param_1) ->field_0x110);
+  bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
   while (!bVar1) {
-    bVar1 = layout_ready_chk((char*)(param_1) ->field_0x110);
+    bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
   }
-  check_bit_19_of_nested_ptr((char*)(param_1) ->field_0x110);
+  sdhc_is_write_protected((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
   return;
 }

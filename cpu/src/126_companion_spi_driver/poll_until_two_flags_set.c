@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t poll_until_two_flags_set(void *param_1)
 
 {
@@ -22,8 +23,8 @@ uint32_t poll_until_two_flags_set(void *param_1)
   uint uVar2;
   
   uVar2 = 0;
-  while ((bVar1 = check_bit1_of_nested_ptr(*(void **)((int)param_1 + 0x110)), !bVar1 ||
-         (bVar1 = check_flag_bit_in_nested_struct(*(void **)((int)param_1 + 0x110)), !bVar1))) {
+  while ((bVar1 = sdhc_is_dat_ready((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar1 ||
+         (bVar1 = sdhc_is_cmd_ready((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar1))) {
     layout_pump(param_1);
     uVar2 = uVar2 + 1;
     if (69999 < uVar2) {

@@ -6,16 +6,17 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void wait_for_subobject_flag_clear_10449af0(void *param_1)
 
 {
   bool bVar1;
   
-  toggle_bit0_of_struct_field_1044b2e2(*(void **)((int)param_1 + 0x110),1);
-  bVar1 = check_flag_in_nested_struct(*(void **)((int)param_1 + 0x110));
+  sdhc_set_reset_all((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),1);
+  bVar1 = sdhc_is_reset_all_active((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if (bVar1) {
     do {
-      bVar1 = check_flag_in_nested_struct(*(void **)((int)param_1 + 0x110));
+      bVar1 = sdhc_is_reset_all_active((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     } while (bVar1);
   }
   return;

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sdhc_regs.h"
 #include "rtos_mutex.h"
 #include "sd_activity_led_driver.h"
 #include "object_base.h"
@@ -180,7 +181,7 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
     }
     self->slot_locks[slot_idx] = lock;
 
-    ret = call_helper_with_fixed_args_1044a9a0((char *)self->slot_locks[slot_idx]);
+    ret = sdhc_regs_init_lock((SdhcRegs *)(void *)(uintptr_t)((char *)self->slot_locks[slot_idx]));
     gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)gpio_pin);
     gpio_pin_driver_set_output((GpioPinDriver *)(void *)gpio_pin);
 

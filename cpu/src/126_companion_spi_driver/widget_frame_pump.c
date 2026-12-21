@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t widget_frame_pump(void *param_1,uint param_2)
 
 {
@@ -40,7 +41,7 @@ uint32_t widget_frame_pump(void *param_1,uint param_2)
     if (bVar5) {
       param_2 = *(uint *)((int)param_1 + 0xfc);
     }
-    iVar1 = sdhc_buffer_port_addr(*(void **)((int)param_1 + 0x110));
+    iVar1 = sdhc_buffer_port_addr((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     iVar4 = *(int *)(*(int *)((int)param_1 + 0x11c) + 4);
     (((vtbl_entry*)(iVar4))[5].fn)
               (*(int *)((int)param_1 + 0x11c) + (int)((vtbl_entry*)(iVar4))[5].adj,param_2,iVar1,1);

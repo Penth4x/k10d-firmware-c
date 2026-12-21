@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t sdhc_read_buffer(void *param_1,uint32_t *param_2,uint param_3)
 
 {
@@ -20,7 +21,7 @@ uint32_t sdhc_read_buffer(void *param_1,uint32_t *param_2,uint param_3)
   uint uVar4;
   bool bVar5;
   
-  puVar2 = (uint32_t *)sdhc_buffer_port_addr(*(void **)((int)param_1 + 0x110));
+  puVar2 = (uint32_t *)sdhc_buffer_port_addr((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   uVar4 = param_3 >> 2;
   iVar3 = sdhc_wait_int_status(param_1,0x20,500);
   if (iVar3 != 0) {

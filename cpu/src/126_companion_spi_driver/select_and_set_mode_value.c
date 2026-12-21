@@ -18,29 +18,30 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t select_and_set_mode_value(void *param_1,int param_2)
 
 {
   bool bVar1;
   byte bVar2;
   
-  toggle_bit0_of_struct_field_1044af4a(*(void **)((int)param_1 + 0x110),0);
+  sdhc_set_bus_power((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0);
   if (param_2 == 0) {
     return 1;
   }
-  set_bit_3_in_offset_0x29(*(void **)((int)param_1 + 0x110),0);
-  bVar1 = check_bit_8_of_nested_pointer(*(void **)((int)param_1 + 0x110));
+  sdhc_set_bus_voltage((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0);
+  bVar1 = sdhc_cap_voltage_3v3((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   bVar2 = 0;
   if (bVar1) {
     bVar2 = 0xe;
   }
   else {
-    bVar1 = check_bit9_of_nested_pointer(*(void **)((int)param_1 + 0x110));
+    bVar1 = sdhc_cap_voltage_3v0((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     if (bVar1) {
       bVar2 = 0xc;
     }
     else {
-      bVar1 = check_bit10_of_nested_struct(*(void **)((int)param_1 + 0x110));
+      bVar1 = sdhc_cap_voltage_1v8((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar1) {
         bVar2 = 10;
         goto LAB_10449ca2;
@@ -51,7 +52,7 @@ uint32_t select_and_set_mode_value(void *param_1,int param_2)
     return 0;
   }
 LAB_10449ca2:
-  set_bit_3_in_offset_0x29(*(void **)((int)param_1 + 0x110),bVar2);
-  toggle_bit0_of_struct_field_1044af4a(*(void **)((int)param_1 + 0x110),1);
+  sdhc_set_bus_voltage((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),bVar2);
+  sdhc_set_bus_power((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),1);
   return 1;
 }

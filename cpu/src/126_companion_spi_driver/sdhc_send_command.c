@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t sdhc_send_command(void *param_1,uint param_2,uint32_t param_3,uint32_t param_4)
 
 {
@@ -26,17 +27,17 @@ uint32_t sdhc_send_command(void *param_1,uint param_2,uint32_t param_3,uint32_t 
   uVar4 = 0;
   iVar1 = check_sd_command_allowed(param_1,param_2);
   if (iVar1 != 0) {
-    sdhc_write_argument(*(void **)((int)param_1 + 0x110),param_3);
-    sdhc_write_transfer_mode(*(void **)((int)param_1 + 0x110),((uint16_t)param_4));
-    sdhc_write_command(*(void **)((int)param_1 + 0x110),(short)param_2);
+    sdhc_write_argument((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),param_3);
+    sdhc_write_transfer_mode((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),((uint16_t)param_4));
+    sdhc_write_command((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),(short)param_2);
     iVar1 = sdhc_wait_int_status(param_1,1,1);
     if (iVar1 != 0) {
-      uVar2 = sdhc_command_response_bits(*(void **)((int)param_1 + 0x110));
+      uVar2 = sdhc_command_response_bits((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (uVar2 != 0) {
         sdhc_latch_response(param_1);
         *(uint32_t *)((int)param_1 + 0x3c8) = *(uint32_t *)((int)param_1 + 0x3b4);
       }
-      bVar3 = sdhc_error_interrupt_pending(*(void **)((int)param_1 + 0x110));
+      bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar3) {
         rearui_draw_active_screen(param_1);
         uVar4 = 0;

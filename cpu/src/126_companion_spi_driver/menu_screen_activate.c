@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint param_4)
 
 {
@@ -29,8 +30,8 @@ int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint para
     else {
       param_1->field_0x120 = 0;
       set_flag_and_notify_object(param_1,1);
-      write_masked_value_to_struct_offset_1044b396((char*)(param_1) ->field_0x110,0x1ff);
-      sdhc_set_block_size((char*)(param_1) ->field_0x110,0x200);
+      sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x1ff);
+      sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x200);
       if (param_3 == 1) {
         iVar1 = dispatch_mode_based_on_flag(param_1,param_2,param_4);
       }

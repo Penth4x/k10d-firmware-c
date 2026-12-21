@@ -15,20 +15,21 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint check_sd_command_allowed(void *param_1,uint param_2)
 
 {
   bool bVar1;
   uint uVar2;
   
-  bVar1 = check_flag_bit_in_nested_struct(*(void **)((int)param_1 + 0x110));
+  bVar1 = sdhc_is_cmd_ready((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   uVar2 = 0;
   if (bVar1) {
     if (((param_2 & 3) == 0) || ((param_2 & 0xc0) != 0)) {
       uVar2 = 1;
     }
     else {
-      bVar1 = check_bit1_of_nested_ptr(*(void **)((int)param_1 + 0x110));
+      bVar1 = sdhc_is_dat_ready((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       uVar2 = (uint)bVar1;
     }
   }

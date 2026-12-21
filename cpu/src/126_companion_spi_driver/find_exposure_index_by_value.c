@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t find_exposure_index_by_value(void *param_1,uint param_2)
 
 {
@@ -23,7 +24,7 @@ uint32_t find_exposure_index_by_value(void *param_1,uint param_2)
   byte bVar3;
   uint32_t uVar4;
   
-  bVar2 = check_bit7_of_nested_pointer(*(void **)((int)param_1 + 0x110));
+  bVar2 = sdhc_cap_timeout_clk_mhz((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   uVar4 = 0;
   if ((bVar2) && (*(int *)((int)param_1 + 0xe8) != 0)) {
     bVar1 = 0;
@@ -33,7 +34,7 @@ uint32_t find_exposure_index_by_value(void *param_1,uint param_2)
          (param_2 <= (uint)(1 << (bVar3 + 0xe & 0xf)) / *(uint *)((int)param_1 + 0xe8))) break;
       bVar1 = bVar3 + 1;
     } while ((byte)(bVar3 + 1) < 0xf);
-    FUN_1044b222((int)(*(uint32_t *)((int)param_1 + 0x110)), (byte)(bVar3 + 1));
+    sdhc_set_timeout_counter((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (byte)(bVar3 + 1));
     uVar4 = 1;
   }
   return uVar4;

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t sdhc_virtual_write(void *param_1,uint32_t param_2,uint32_t param_3)
 
 {
@@ -23,7 +24,7 @@ uint32_t sdhc_virtual_write(void *param_1,uint32_t param_2,uint32_t param_3)
   
   uVar1 = 0;
   if (*(char *)((int)param_1 + 0xf0) != '\0') {
-    iVar2 = sdhc_buffer_port_addr(*(void **)((int)param_1 + 0x110));
+    iVar2 = sdhc_buffer_port_addr((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     iVar3 = *(int *)(*(int *)((int)param_1 + 0x11c) + 4);
     uVar1 = (((vtbl_entry*)(iVar3))[5].fn)
                       (*(int *)((int)param_1 + 0x11c) + (int)((vtbl_entry*)(iVar3))[5].adj,param_2,iVar2,

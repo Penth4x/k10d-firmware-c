@@ -12,6 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t sdhc_wait_int_status(void *param_1,uint param_2,int param_3)
 
 {
@@ -22,7 +23,7 @@ uint32_t sdhc_wait_int_status(void *param_1,uint param_2,int param_3)
   uStack_c = 0;
   uVar2 = 0;
   if ((param_3 * 0x46 != 0) && (*(char *)((int)param_1 + 0xdc) == '\0')) {
-    while (uVar1 = sdhc_read_int_status(*(void **)((int)param_1 + 0x110)), (uVar1 & param_2) == 0) {
+    while (uVar1 = sdhc_read_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), (uVar1 & param_2) == 0) {
       layout_pump(param_1);
       uVar2 = uVar2 + 1;
       if ((uint)(param_3 * 0x46) <= uVar2) {
@@ -32,7 +33,7 @@ uint32_t sdhc_wait_int_status(void *param_1,uint param_2,int param_3)
         return 0;
       }
     }
-    sdhc_ack_int_status(*(void **)((int)param_1 + 0x110),(ushort)param_2);
+    sdhc_ack_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),(ushort)param_2);
     uStack_c = 1;
   }
   return uStack_c;

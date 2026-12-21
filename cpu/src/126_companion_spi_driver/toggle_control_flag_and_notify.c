@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void toggle_control_flag_and_notify(cls_105a1a84 *param_1,int param_2)
 
 {
@@ -23,12 +24,12 @@ void toggle_control_flag_and_notify(cls_105a1a84 *param_1,int param_2)
   if (param_2 == 0) {
     uVar1 = param_1->field_0x100 & 0xff3f;
     param_1->field_0x100 = uVar1;
-    clear_flag_in_struct_field((char*)(param_1) ->field_0x110,(uVar1 ^ 0xffff) & 0x1ff);
+    sdhc_disable_int_signal((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),(uVar1 ^ 0xffff) & 0x1ff);
   }
   else {
     uVar1 = param_1->field_0x100 | 0xc0;
     param_1->field_0x100 = uVar1;
-    set_flag_in_nested_struct((char*)(param_1) ->field_0x110,uVar1);
+    sdhc_enable_int_signal((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),uVar1);
   }
   return;
 }

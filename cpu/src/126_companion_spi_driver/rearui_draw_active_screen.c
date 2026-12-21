@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 uint32_t rearui_draw_active_screen(void *param_1)
 
 {
@@ -23,7 +24,7 @@ uint32_t rearui_draw_active_screen(void *param_1)
   uint32_t uVar1;
   int iVar3;
   
-  uVar2 = rearui_draw_flags(*(void **)((int)param_1 + 0x110));
+  uVar2 = sdhc_read_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((uVar2 & 0xf) != 0) {
     wait_for_flag_clear(param_1);
   }
@@ -44,6 +45,6 @@ uint32_t rearui_draw_active_screen(void *param_1)
     *(uint8_t *)((int)param_1 + 0xdc) = 0;
   }
   uVar1 = process_object_state_transition_10448bfc(param_1);
-  write_masked_value_to_struct_offset_1044b396(*(void **)((int)param_1 + 0x110),uVar2);
+  sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),uVar2);
   return uVar1;
 }

@@ -15,15 +15,16 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void menu_build_prestep(void *param_1)
 
 {
   bool bVar1;
   
   wait_for_subobject_flag_clear_10449af0(param_1);
-  bVar1 = layout_ready_chk(*(void **)((int)param_1 + 0x110));
+  bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   while (!bVar1) {
-    bVar1 = layout_ready_chk(*(void **)((int)param_1 + 0x110));
+    bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   }
   update_object_field_with_guard(param_1,400);
   toggle_and_wait_for_subsystem(param_1,1);

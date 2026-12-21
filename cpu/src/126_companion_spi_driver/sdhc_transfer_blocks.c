@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 int sdhc_transfer_blocks(cls_105a1a84 *param_1,int param_2,uint param_3,uint param_4)
 
 {
@@ -29,7 +30,7 @@ int sdhc_transfer_blocks(cls_105a1a84 *param_1,int param_2,uint param_3,uint par
     else {
       param_1->field_0x120 = 0;
       set_flag_and_notify_object(param_1,1);
-      sdhc_set_block_size((char*)(param_1) ->field_0x110,0x200);
+      sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x200);
       if (param_3 == 1) {
         iVar1 = select_and_call_based_on_param3((int)param_1,param_2,param_4);
       }

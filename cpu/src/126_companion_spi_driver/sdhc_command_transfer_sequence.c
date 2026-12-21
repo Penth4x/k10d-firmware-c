@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
 
 {
@@ -50,7 +51,7 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
       if ((param_2 == 8) && (iVar4 == 1)) {
         iVar4 = check_three_conditions_on_object(param_1);
       }
-      bVar3 = sdhc_error_interrupt_pending(*(void **)((int)param_1 + 0x110));
+      bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if ((bVar3) || (iVar4 == 0)) {
         rearui_draw_active_screen(param_1);
         iVar4 = 0;

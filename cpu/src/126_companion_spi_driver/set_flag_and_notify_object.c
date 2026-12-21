@@ -15,12 +15,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void set_flag_and_notify_object(void *param_1,int param_2)
 
 {
   if (param_2 != 0) {
     toggle_and_wait_for_subsystem(param_1,1);
   }
-  toggle_bit2_in_struct_field(*(void **)((int)param_1 + 0x110),(uint)(param_2 != 0));
+  sdhc_set_sd_clock_enable((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),(uint)(param_2 != 0));
   return;
 }

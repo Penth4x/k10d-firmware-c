@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 int sdhc_transfer_with_error_recovery(void *param_1,int param_2,uint param_3,uint32_t param_4,int param_5)
 
 {
@@ -25,14 +26,14 @@ int sdhc_transfer_with_error_recovery(void *param_1,int param_2,uint param_3,uin
   bool bVar2;
   int iVar3;
   
-  FUN_1044aa44((int)(*(uint32_t *)((int)param_1 + 0x110)), (uint16_t)(param_3 & 0xffff));
+  sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
   iVar1 = invoke_sdhc_buffer_write(param_1,param_4,param_3);
   iVar3 = 0;
   if (iVar1 != 0) {
     iVar1 = shift_value_if_flag_clear(param_1,param_2);
     iVar1 = sdhc_send_cmd_123a(param_1,iVar1,param_5);
     if (iVar1 != 0) {
-      bVar2 = sdhc_error_interrupt_pending(*(void **)((int)param_1 + 0x110));
+      bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar2) {
         check_sdhc_command_success((void *)(uint32_t)param_1);
         bVar2 = true;

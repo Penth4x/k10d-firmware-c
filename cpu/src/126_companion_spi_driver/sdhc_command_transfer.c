@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 int sdhc_command_transfer(void *param_1,int param_2,uint32_t param_3)
 
 {
@@ -30,7 +31,7 @@ int sdhc_command_transfer(void *param_1,int param_2,uint32_t param_3)
       iVar3 = 1;
     }
   }
-  bVar2 = sdhc_error_interrupt_pending(*(void **)((int)param_1 + 0x110));
+  bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((bVar2) || (iVar3 == 0)) {
     rearui_draw_active_screen(param_1);
     iVar3 = 0;

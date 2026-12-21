@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 int sdhc_write_blocks_with_retry(void *param_1,int param_2,uint param_3,int param_4,int param_5)
 
 {
@@ -13,7 +14,7 @@ int sdhc_write_blocks_with_retry(void *param_1,int param_2,uint param_3,int para
   bool bVar3;
   int iVar2;
   
-  FUN_1044aa44((int)(*(uint32_t *)((int)param_1 + 0x110)), (uint16_t)(param_3 & 0xffff));
+  sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
   iVar1 = shift_value_if_flag_clear(param_1,param_2);
   iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,param_5);
   if (iVar1 == 0) {
@@ -27,7 +28,7 @@ LAB_10448ef8:
   }
   else {
     do {
-      bVar3 = sdhc_error_interrupt_pending(*(void **)((int)param_1 + 0x110));
+      bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if ((bVar3) || (iVar1 = widget_frame_pump(param_1,param_4), iVar1 == 0)) goto LAB_10448ef8;
       param_4 = param_4 + 0x200;
       param_3 = param_3 - 1;

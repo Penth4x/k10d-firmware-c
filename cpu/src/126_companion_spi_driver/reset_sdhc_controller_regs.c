@@ -15,14 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 void reset_sdhc_controller_regs(void *param_1)
 
 {
-  sdhc_ack_int_status(*(void **)((int)param_1 + 0x110),0x81ff);
-  set_flag_bits_in_struct_1044b3ae(*(void **)((int)param_1 + 0x110),0xfb);
-  set_flag_in_nested_struct(*(void **)((int)param_1 + 0x110),*(ushort *)((int)param_1 + 0x100) & 0x1ff);
-  write_masked_value_to_struct_offset_1044b396(*(void **)((int)param_1 + 0x110),0x1ff);
-  set_flag_bits_in_struct_1044b47e(*(void **)((int)param_1 + 0x110),0x1ff);
-  clear_status_bit_mask(*(void **)((int)param_1 + 0x110),0x1ff);
+  sdhc_ack_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0x81ff);
+  sdhc_enable_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0xfb);
+  sdhc_enable_int_signal((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),*(ushort *)((int)param_1 + 0x100) & 0x1ff);
+  sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0x1ff);
+  sdhc_enable_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0x1ff);
+  sdhc_disable_err_int_signal((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0x1ff);
   return;
 }

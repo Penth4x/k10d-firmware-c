@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sdhc_regs.h"
 bool set_sdhc_block_size_512(void *param_1)
 
 {
@@ -13,7 +14,7 @@ bool set_sdhc_block_size_512(void *param_1)
   
   iVar1 = sdhc_send_command_check_status(param_1,0x200);
   if (iVar1 != 0) {
-    sdhc_set_block_size(*(void **)((int)param_1 + 0x110),0x200);
+    sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),0x200);
   }
   return iVar1 != 0;
 }
