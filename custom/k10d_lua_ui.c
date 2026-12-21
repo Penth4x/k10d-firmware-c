@@ -76,6 +76,11 @@ extern void          sd_file_info_delete(void *self, uint32_t flags);
 extern int           sdfs_locked_mount(void *sd_fs, const void *drive);
 extern int           sdfs_locked_is_mounted(void *sd_fs, const void *drive);
 extern int           sdfs_locked_stat(void *sd_fs, const void *path, void *info_out);
+extern bool          sdfs_locked_get_free_space(void *sd_fs, uint32_t drive_name, uint32_t *out3);
+extern uint32_t      sdfs_locked_find_first(void *sd_fs, void *dir_path, char *pattern, uint32_t dirs_only, uint32_t find_ctx);
+extern uint32_t      sdfs_locked_find_next(void *sd_fs, void *find_ctx);
+extern void          sdfs_locked_find_close(void *sd_fs, void *find_ctx);
+extern uint32_t      sdfs_locked_write(void *sd_fs, uint32_t handle, uint32_t buf, uint32_t size);
 
 typedef struct {
     uint16_t year;
@@ -126,6 +131,13 @@ typedef struct {
     uint32_t vtable;
 } k10d_sd_info_t;
 
+typedef struct {
+    uint32_t       flags;
+    uint32_t       dir_handle;
+    uint8_t        pattern[16];
+    k10d_sd_info_t info;
+} k10d_sd_find_ctx_t;
+
 /* Track previous active-low button bytes + dial counters in custom SDRAM .bss */
 static uint8_t g_prev_btn[9];
 static uint8_t g_btn_inited;
@@ -167,15 +179,19 @@ static int k10d_sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size
     return vt[7].fn((uint8_t *)sd_fs + vt[7].adj, handle, buf, size);
 }
 
-static char *read_sd_text_file(const char *path, size_t *out_len) {
-    if (out_len) *out_len = 0;
-    void *sd_fs = get_sdfs();
-    if (!sd_fs) return NULL;
-    if (!g_sd_mount_tried) {
+static void ensure_sd_mounted(void *sd_fs) {
+    if (sd_fs && !g_sd_mount_tried) {
         g_sd_mount_tried = 1;
         /* sdfs_driver_mount checks drive_mount_table_is_mounted internally; call directly like fw_updater.c:191 */
         (void)sdfs_locked_mount(sd_fs, "C");
     }
+}
+
+static char *read_sd_text_file(const char *path, size_t *out_len) {
+    if (out_len) *out_len = 0;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return NULL;
+    ensure_sd_mounted(sd_fs);
 
     k10d_sd_info_t info;
     memset(&info, 0, sizeof(info));
@@ -267,6 +283,92 @@ static int l_cam_read_sd_file(lua_State *L) {
     lua_pushlstring(L, data, len);
     free(data);
     return 1;
+}
+
+static int l_cam_write_sd_file(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    size_t len = 0;
+    const char *data = luaL_checklstring(L, 2, &len);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    ensure_sd_mounted(sd_fs);
+    uint32_t handle = 0;
+    /* mode 0 -> O_CREAT | O_RDWR (sdfs_driver_map_open_mode) */
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    uint32_t ok = 1U;
+    if (len > 0) {
+        ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)data, (uint32_t)len);
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    lua_pushboolean(L, ok != 0U);
+    return 1;
+}
+
+static int l_cam_list_dir(lua_State *L) {
+    const char *dir = luaL_optstring(L, 1, "C:");
+    const char *pat = luaL_optstring(L, 2, "*.*");
+    uint32_t dirs_only = lua_toboolean(L, 3) ? 1U : 0U;
+    lua_newtable(L);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 1;
+    ensure_sd_mounted(sd_fs);
+
+    char dir_buf[64];
+    char pat_buf[24];
+    snprintf(dir_buf, sizeof(dir_buf), "%s", dir);
+    snprintf(pat_buf, sizeof(pat_buf), "%s", pat);
+
+    k10d_sd_find_ctx_t ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    sd_file_info_new(&ctx.info);
+    int idx = 1;
+    if (sdfs_locked_find_first(sd_fs, dir_buf, pat_buf, dirs_only, (uint32_t)(uintptr_t)&ctx) == 1U) {
+        do {
+            lua_newtable(L);
+            char nm[14];
+            memcpy(nm, ctx.info.name, 13);
+            nm[13] = '\0';
+            lua_pushstring(L, nm);
+            lua_setfield(L, -2, "name");
+            lua_pushinteger(L, (lua_Integer)ctx.info.file_size);
+            lua_setfield(L, -2, "size");
+            lua_pushboolean(L, (ctx.info.attr & 0x10U) != 0U);
+            lua_setfield(L, -2, "is_dir");
+            lua_rawseti(L, -2, idx++);
+        } while (idx <= 32 && sdfs_locked_find_next(sd_fs, &ctx) != 0U);
+        sdfs_locked_find_close(sd_fs, &ctx);
+    }
+    sd_file_info_delete(&ctx.info, 2U);
+    return 1;
+}
+
+static int l_cam_sd_free_kb(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        return 2;
+    }
+    ensure_sd_mounted(sd_fs);
+    uint32_t info[3] = {0, 0, 0}; /* [0]=cluster_bytes, [1]=total_clusters, [2]=free_clusters */
+    static char drv[] = "C";
+    if (!sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        return 2;
+    }
+    uint32_t ckb = info[0] >> 10;
+    uint32_t free_kb  = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
+    uint32_t total_kb = (ckb > 0U) ? (info[1] * ckb) : ((info[1] * info[0]) >> 10);
+    lua_pushinteger(L, (lua_Integer)free_kb);
+    lua_pushinteger(L, (lua_Integer)total_kb);
+    return 2;
 }
 
 static const char K10D_STOCK_MENUS_LUA[];
@@ -564,6 +666,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"setting_get",       l_cam_setting_get},
     {"setting_set",       l_cam_setting_set},
     {"read_sd_file",      l_cam_read_sd_file},
+    {"write_sd_file",     l_cam_write_sd_file},
+    {"list_dir",          l_cam_list_dir},
+    {"sd_free_kb",        l_cam_sd_free_kb},
     {"run_sd_script",     l_cam_run_sd_script},
     {"reload_default_ui", l_cam_reload_default_ui},
     {"poll_input",        l_cam_poll_input},
@@ -600,11 +705,11 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  {\n"
 "    name = 'Rec Mode', short = 'REC', accent = 0xD93829,\n"
 "    items = {\n"
-"      { name = 'File Format',         vals = {'JPEG', 'RAW', 'RAW+JPEG'}, idx = 3 },\n"
-"      { name = 'RAW File Format',     vals = {'PEF', 'DNG'}, idx = 2 },\n"
-"      { name = 'Recorded Pixels',     vals = {'10M (3872x2592)', '6M', '2M'}, idx = 1 },\n"
-"      { name = 'Quality Level',       vals = {'*** Best', '** Better', '* Good'}, idx = 1 },\n"
-"      { name = 'Color Space',         vals = {'sRGB', 'AdobeRGB'}, idx = 1 },\n"
+"      { name = 'File Format',         sid = 0x51, vals = {'JPEG', 'RAW', 'RAW+JPEG'}, idx = 3, offset = 0 },\n"
+"      { name = 'RAW File Format',     sid = 0x5b, vals = {'PEF', 'DNG'}, idx = 2, offset = 0 },\n"
+"      { name = 'Recorded Pixels',     sid = 0x53, vals = {'10M (3872x2592)', '6M', '2M'}, idx = 1, offset = 0 },\n"
+"      { name = 'Quality Level',       sid = 0x52, vals = {'*** Best', '** Better', '* Good'}, idx = 1, offset = 0 },\n"
+"      { name = 'Color Space',         sid = 0x54, vals = {'sRGB', 'AdobeRGB'}, idx = 1, offset = 0 },\n"
 "      { name = 'Image Tone',          vals = {'Bright', 'Natural'}, idx = 2 },\n"
 "      { name = 'Digital Preview',     vals = {'Optical', 'Digital'}, idx = 2 },\n"
 "    }\n"
@@ -762,26 +867,87 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  cam.top_lcd(raw_icon, 420)\n"
 "  -- Bottom quick status strip\n"
 "  ui.box(14, 268, 612, 148, 0x161B24, 0x3A404D, 6, 1)\n"
-"  ui.label('SD Override: ' .. cam.override_status(), 28, 282, 0x88C0D0, 14)\n"
+"  local fkb, tkb = cam.sd_free_kb()\n"
+"  local sd_str = (tkb > 0) and (tostring(fkb) .. '/' .. tostring(tkb) .. ' KB free') or 'No SD Card'\n"
+"  ui.label('SD: ' .. sd_str .. '  |  ' .. cam.override_status(), 28, 282, 0x88C0D0, 14)\n"
 "  local blvl, bad, bload, bkind = cam.battery()\n"
 "  ui.label('RTC: ' .. cam.rtc_now() .. '   |   Batt: ' .. tostring(blvl) .. '/4 (AD ' .. tostring(bad) .. '/' .. tostring(bload) .. ')', 28, 308, 0xECEFF4, 14)\n"
-"  ui.label('LCD Brightness (0x98): ' .. tostring(cam.setting_get(0x98)) .. '   |   Video Out (0xAA): ' .. tostring(cam.setting_get(0xaa)), 28, 336, 0xECEFF4, 14)\n"
-"  ui.label('Live Hardware: F5=Meter Lever  |  F6=AF-Pt  |  Fn=Quick Menu  |  GREEN=SD Lua', 28, 376, 0xF5C76B, 14)\n"
+"  ui.label('LCD Brightness (0x98): ' .. tostring(cam.setting_get(0x98)) .. '   |   Format (0x51): ' .. tostring(cam.setting_get(0x51)) .. '   |   RAW (0x5B): ' .. tostring(cam.setting_get(0x5b)), 28, 336, 0xECEFF4, 14)\n"
+"  ui.label('Live Hardware: F5=Meter  |  F6=AF-Pt  |  Fn=Quick Menu  |  GREEN=SD Browser', 28, 376, 0xF5C76B, 14)\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('MENU: Main Menu   |   Fn: Quick Menu   |   INFO: Toggle Info', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.label('MENU: Main Menu   |   Fn: Quick Menu   |   GREEN: SD Lua Scripts', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.render()\n"
+"end\n"
+"\n"
+"local sd_files = {}\n"
+"local sd_idx = 1\n"
+"local sd_msg = ''\n"
+"local function scan_sd_scripts()\n"
+"  sd_files = {}\n"
+"  local roots = { {'C:\\\\', 'C:\\\\', '*.LUA'}, {'C:\\\\LUA', 'C:\\\\LUA\\\\', '*.LUA'} }\n"
+"  for _, r in ipairs(roots) do\n"
+"    local list = cam.list_dir(r[1], r[3], false)\n"
+"    for _, f in ipairs(list) do\n"
+"      sd_files[#sd_files + 1] = { path = r[2] .. f.name, name = f.name, size = f.size }\n"
+"    end\n"
+"  end\n"
+"  if sd_idx > #sd_files then sd_idx = 1 end\n"
+"end\n"
+"\n"
+"local function draw_sd_browser()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0x0D1117)\n"
+"  ui.box(14, 14, 612, 52, 0x1A202C, 0x2E8B57, 6, 2)\n"
+"  ui.label('SD CARD LUA SCRIPTS', 28, 28, 0xFFFFFF, 20)\n"
+"  local fkb, tkb = cam.sd_free_kb()\n"
+"  ui.label((tkb > 0) and (tostring(fkb) .. ' KB free') or 'No SD', 470, 32, 0x7ED321, 14)\n"
+"  ui.box(14, 78, 612, 336, 0x161B24, 0x3A404D, 6, 2)\n"
+"  if #sd_files == 0 then\n"
+"    ui.label('No *.LUA scripts found on C:\\\\ or C:\\\\LUA', 36, 110, 0xF5C76B, 16)\n"
+"    ui.label('Drop any MENU.LUA onto SD card to override or extend menus.', 36, 146, 0x9AA5B4, 14)\n"
+"  else\n"
+"    for i = 1, math.min(#sd_files, 6) do\n"
+"      local f = sd_files[i]\n"
+"      local y = 92 + (i - 1) * 50\n"
+"      local sel = (i == sd_idx)\n"
+"      ui.box(26, y, 588, 42, sel and 0x2E8B57 or 0x1E2430, sel and 0xFFFFFF or 0x2D3442, 4, sel and 2 or 1)\n"
+"      ui.label(f.path, 40, y + 11, sel and 0xFFFFFF or 0xE5E9F0, 16)\n"
+"      ui.label(tostring(f.size) .. ' B', 480, y + 12, sel and 0xFFFFFF or 0x88C0D0, 14)\n"
+"    end\n"
+"  end\n"
+"  if sd_msg ~= '' then\n"
+"    ui.label(sd_msg, 28, 390, 0xF5A623, 14)\n"
+"  end\n"
+"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
+"  ui.label('U/D: Select   |   OK: Run Script   |   MENU: Back to Main Menu', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
 "end\n"
 "\n"
 "function on_draw()\n"
 "  if screen == 'info' then draw_info()\n"
 "  elseif screen == 'fn' then draw_fn()\n"
+"  elseif screen == 'sd' then draw_sd_browser()\n"
 "  else draw_menu() end\n"
 "end\n"
 "\n"
 "function on_input(ev)\n"
 "  if ev.green then\n"
-"    if not cam.run_sd_script('C:\\\\LUA\\\\MENU.LUA') then\n"
-"      cam.run_sd_script('C:\\\\MENU.LUA')\n"
+"    scan_sd_scripts()\n"
+"    sd_msg = ''\n"
+"    screen = (screen == 'sd') and 'menu' or 'sd'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
+"  if screen == 'sd' then\n"
+"    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end\n"
+"    if #sd_files > 0 then\n"
+"      if ev.down or (ev.rear_dial and ev.rear_dial > 0) then sd_idx = (sd_idx % #sd_files) + 1; on_draw(); return end\n"
+"      if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then sd_idx = ((sd_idx - 2) % #sd_files) + 1; on_draw(); return end\n"
+"      if ev.ok then\n"
+"        local ok, err = cam.run_sd_script(sd_files[sd_idx].path)\n"
+"        if not ok then sd_msg = 'ERR: ' .. tostring(err); on_draw() end\n"
+"        return\n"
+"      end\n"
 "    end\n"
 "    return\n"
 "  end\n"
