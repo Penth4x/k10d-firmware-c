@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_subsystem.h"
 
 uint32_t init_object_with_three_values(cls_105bb2e4 *param_1,uint32_t param_2)
 

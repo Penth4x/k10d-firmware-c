@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_callback_base.h"
 
 /* WARNING: Struct "cls_105bb0ec": ignoring overlapping field "field_0x8" */
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_pipe_pair_base.h"
 
 cls_105b81b0 * cls_105d7118_new(cls_105d7118 *param_1,int param_2)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_facade.h"
 
 uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
 

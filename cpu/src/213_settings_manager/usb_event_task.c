@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_event_cb_base.h"
 #include "usb_buf_util.h"
 #include "usb_event_task.h"
 
