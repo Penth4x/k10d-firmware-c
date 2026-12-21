@@ -19,6 +19,7 @@
 #include "playback_image_catalog.h"
 #include "playback_viewport.h"
 #include "aligned_pool_buf.h"
+#include "sensor_pipeline_ops.h"
 
 void process_sensor_readout_event_104ccbe0(int param_1)
 
@@ -83,7 +84,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
     }
     else {
       iVar6 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
-      if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = process_sensor_readout_status(param_1), iVar6 == 0)) {
+      if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = sp_process_sensor_readout_status(param_1), iVar6 == 0)) {
         return;
       }
       if (*(char *)(param_1 + 0x218) == '\0') {

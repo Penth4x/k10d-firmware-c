@@ -18,6 +18,7 @@
 #include "gui_size.h"
 #include "playback_viewport.h"
 #include "aligned_pool_buf.h"
+#include "sensor_pipeline_ops.h"
 
 void process_sensor_readout_buffers(int param_1)
 
@@ -131,7 +132,7 @@ void process_sensor_readout_buffers(int param_1)
   }
   cls_105b9458_new(&_cfg_304.cStack_304);
   gui_size_new((GuiSize *)(void *)(uintptr_t)(&_cfg_304.auStack_f0[0]), frame_.uStack_38c, frame_.uStack_388);
-  iVar13 = process_two_point_event(param_1,&_cfg_304.auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&_cfg_304.cStack_304);
+  iVar13 = sp_process_two_point_event(param_1,&_cfg_304.auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&_cfg_304.cStack_304);
   if (iVar13 != 0) {
     if (((*(uint *)(param_1 + 0x1fc) & 1) != 0) && (*(int *)(param_1 + 0x200) != 0)) {
       uVar3 = *(uint32_t *)(param_1 + 0x4c);
@@ -163,7 +164,7 @@ void process_sensor_readout_buffers(int param_1)
       pcVar6 = (cls_105b934c *)(_cfg_304.auStack_88 + 0x11);
       aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)(pcVar6));
       *piVar17 = (int)pcVar6;
-      iVar13 = compute_three_channel_metric(param_1,(int)&_cfg_304.cStack_304,(int *)pcVar4,(int *)pcVar5,(int *)*piVar17);
+      iVar13 = sp_compute_three_channel_metric(param_1,(int)&_cfg_304.cStack_304,(int *)pcVar4,(int *)pcVar5,(int *)*piVar17);
       if (iVar13 != 0) {
         uVar11 = 0;
         if (((*(uint *)(param_1 + 0x1fc) & 2) != 0) && (*(int *)(param_1 + 0x204) != 0)) {

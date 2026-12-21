@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
+#include "sensor_pipeline_ops.h"
 
 void process_sensor_readout_event_104cd384(int param_1)
 
@@ -51,7 +52,7 @@ void process_sensor_readout_event_104cd384(int param_1)
               ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar6))[2].adj,
                *(uint32_t *)(param_1 + 0x210),10);
     iVar6 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
-    if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = process_sensor_readout_status(param_1), iVar6 == 0)) {
+    if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = sp_process_sensor_readout_status(param_1), iVar6 == 0)) {
       return;
     }
     playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(*(int *)(param_1 + 0x48)));
