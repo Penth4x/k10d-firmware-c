@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nor_flash_ops.h"
 #include "camera_model_info.h"
 #include "calendar_date.h"
 #include "object_base.h"
@@ -1964,8 +1965,8 @@ uint32_t svc_dsp_adj_dat_save_to_sd(ServiceCtrl *self, void *arg2)
   adj_table = service_registry_lookup(sram_buf, 0xa7);
   result = 0;
   heap_buf = heap_alloc_2(0x12000);
-  ok = copy_buffer_with_length_check(adj_table, 3, heap_buf, 0x1000);
-  if ((ok == 0) && (ok = copy_buffer_with_length_check(adj_table, 0x85, heap_buf + 0x2000, 0x8000), ok == 0)) {
+  ok = nor_flash_copy_buffer_with_length_check(adj_table, 3, heap_buf, 0x1000);
+  if ((ok == 0) && (ok = nor_flash_copy_buffer_with_length_check(adj_table, 0x85, heap_buf + 0x2000, 0x8000), ok == 0)) {
     sdfs = sdfs_from_camera();
     uint32_t handle = 0;
     if (sdfs_open((void *)sdfs, arg2, 0, &handle) != 0) {
@@ -2003,8 +2004,8 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
       sdfs_close((void *)sdfs, _cfg_2c.handle);
       void *sram_buf = (void *)service_registry_get_instance();
       uint32_t adj_table = service_registry_lookup(sram_buf, 0xa7);
-      copy_buffer_with_clamped_length(adj_table, 3, heap_buf, 0x1000);
-      ok = copy_buffer_with_clamped_length(adj_table, 0x85, heap_buf + 0x2000, 0x8000) == 0;
+      nor_flash_copy_buffer_with_clamped_length(adj_table, 3, heap_buf, 0x1000);
+      ok = nor_flash_copy_buffer_with_clamped_length(adj_table, 0x85, heap_buf + 0x2000, 0x8000) == 0;
       heap_free_2((cls_105c0074 *)(heap_buf));
     }
   }

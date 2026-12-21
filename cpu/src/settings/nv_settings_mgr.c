@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nor_flash_ops.h"
 #include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "service_registry.h"
@@ -280,13 +281,13 @@ void nv_settings_mgr_validate_block0(NvSettingsMgr *self)
 }
 
 /* @k10d nv_settings_mgr_save_block0 @ 0x10483678
- * name: verified (structural evidence: emulator call: flash_program_block(0x805507b4, 0x10004000, 0x8001dedc, 0x1a2))
+  * name: verified (structural evidence: emulator call: flash_program_block(0x805507b4, 0x10004000, 0x8001dedc, 0x1a2))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * purpose:
  *   Writes the master settings block (0x8001dedc, 0x1a2 halfwords) to flash at 0x10004000
  *   through the flash driver.
  * summary:
- *   VERIFIED: emulator call: flash_program_block(0x805507b4, 0x10004000, 0x8001dedc, 0x1a2)
+  *   VERIFIED: emulator call: flash_program_block(0x805507b4, 0x10004000, 0x8001dedc, 0x1a2)
  * @end */
 uint32_t nv_settings_mgr_save_block0(NvSettingsMgr *self)
 
@@ -304,7 +305,7 @@ uint32_t nv_settings_mgr_save_block0(NvSettingsMgr *self)
   uVar2 = (((vtbl_entry*)(iVar5))[8].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar5))[8].adj);
   iVar5 = *self->block0;
   uVar3 = (((vtbl_entry*)(iVar5))[10].fn)((int)self->block0 + (int)((vtbl_entry*)(iVar5))[10].adj);
-  uVar1 = flash_program_block(uVar4, (void *)(uVar1), uVar2, uVar3);
+  uVar1 = nor_flash_program_block(uVar4, (void *)(uVar1), uVar2, uVar3);
   return uVar1;
 }
 
@@ -381,12 +382,12 @@ void nv_settings_mgr_validate_block1(NvSettingsMgr *self)
 }
 
 /* @k10d nv_settings_mgr_save_block1 @ 0x1048376c
- * name: verified (structural evidence: emulator call: flash_program_block(.., 0x10005000, 0x8005a2bc, 0x84))
+  * name: verified (structural evidence: emulator call: flash_program_block(.., 0x10005000, 0x8005a2bc, 0x84))
  * unit: 177_module_state_manager (unit names are model-proposed)
  * purpose:
  *   Writes the second settings block (0x8005a2bc, 0x84 halfwords) to flash at 0x10005000.
  * summary:
- *   VERIFIED: emulator call: flash_program_block(.., 0x10005000, 0x8005a2bc, 0x84)
+  *   VERIFIED: emulator call: flash_program_block(.., 0x10005000, 0x8005a2bc, 0x84)
  * @end */
 uint32_t nv_settings_mgr_save_block1(NvSettingsMgr *self)
 
@@ -404,7 +405,7 @@ uint32_t nv_settings_mgr_save_block1(NvSettingsMgr *self)
   uVar2 = (((vtbl_entry*)(iVar5))[8].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar5))[8].adj);
   iVar5 = *self->block1;
   uVar3 = (((vtbl_entry*)(iVar5))[10].fn)((int)self->block1 + (int)((vtbl_entry*)(iVar5))[10].adj);
-  uVar1 = flash_program_block(uVar4, (void *)(uVar1), uVar2, uVar3);
+  uVar1 = nor_flash_program_block(uVar4, (void *)(uVar1), uVar2, uVar3);
   return uVar1;
 }
 
@@ -601,7 +602,7 @@ int nv_settings_mgr_save_modules(NvSettingsMgr *self)
   uint32_t uVar7;
   int iStack_38;
   
-  dispatch_param_based_on_check(self->flash_dev,(void*)(&DAT_10006000/*ROM*/));
+  nor_flash_dispatch_param_based_on_check(self->flash_dev,(void*)(&DAT_10006000/*ROM*/));
   iVar6 = 0;
   iStack_38 = 6;
   while( true ) {
@@ -611,7 +612,7 @@ int nv_settings_mgr_save_modules(NvSettingsMgr *self)
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
-      copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
+      nor_flash_copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
     piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6 + 1);
     if (piVar1 != (int *)0x0) {
@@ -619,7 +620,7 @@ int nv_settings_mgr_save_modules(NvSettingsMgr *self)
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
-      copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
+      nor_flash_copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
     piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6 + 2);
     if (piVar1 != (int *)0x0) {
@@ -627,7 +628,7 @@ int nv_settings_mgr_save_modules(NvSettingsMgr *self)
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
-      copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
+      nor_flash_copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
     piVar1 = (int *)nv_settings_mgr_get_module(self,iVar6 + 3);
     if (piVar1 != (int *)0x0) {
@@ -635,21 +636,21 @@ int nv_settings_mgr_save_modules(NvSettingsMgr *self)
       uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
       uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
       uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
-      copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
+      nor_flash_copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
     }
     iStack_38 = iStack_38 + -1;
     if (iStack_38 < 0) break;
     iVar6 = iVar6 + 4;
   }
-  iVar6 = dispatch_param_with_fallback(self->flash_dev,(void*)(&DAT_10006000/*ROM*/));
-  dispatch_param_based_on_check(self->flash_dev,(char *)0x107e0000);
+  iVar6 = nor_flash_dispatch_param_with_fallback(self->flash_dev,(void*)(&DAT_10006000/*ROM*/));
+  nor_flash_dispatch_param_based_on_check(self->flash_dev,(char *)0x107e0000);
   piVar1 = (int *)nv_settings_mgr_get_module(self,0x1c);
   if (piVar1 != (int *)0x0) {
     uVar7 = self->flash_dev;
     uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
     uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
     uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
-    copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
+    nor_flash_copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
   }
   piVar1 = (int *)nv_settings_mgr_get_module(self,0x1d);
   if (piVar1 != (int *)0x0) {
@@ -657,9 +658,9 @@ int nv_settings_mgr_save_modules(NvSettingsMgr *self)
     uVar2 = (((vtbl_entry*)(*piVar1))[9].fn)((int)((vtbl_entry*)(*piVar1))[9].adj + (int)piVar1);
     uVar3 = (((vtbl_entry*)(*piVar1))[8].fn)((int)((vtbl_entry*)(*piVar1))[8].adj + (int)piVar1);
     uVar4 = (((vtbl_entry*)(*piVar1))[10].fn)((int)((vtbl_entry*)(*piVar1))[10].adj + (int)piVar1);
-    copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
+    nor_flash_copy_words_to_buffer(uVar7,(void*)(uVar2),uVar3,uVar4);
   }
-  iVar5 = dispatch_param_with_fallback(self->flash_dev,(char *)0x107e0000);
+  iVar5 = nor_flash_dispatch_param_with_fallback(self->flash_dev,(char *)0x107e0000);
   if (iVar5 < iVar6) {
     iVar5 = iVar6;
   }
