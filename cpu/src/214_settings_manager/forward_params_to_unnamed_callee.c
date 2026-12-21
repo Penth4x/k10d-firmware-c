@@ -19,7 +19,7 @@ void forward_params_to_unnamed_callee(uint32_t param_1,void *param_2,void *param
 {
   int iVar1;
   
-  iVar1 = get_or_init_sram_buffer_104af136();
-  build_pointer_array_from_sources(iVar1,(int)param_2,(int)param_3,param_4);
+  iVar1 = usb_msc_session_get_instance();
+  usb_msc_session_init_luns(iVar1,(int)param_2,(int)param_3,param_4);
   return;
 }

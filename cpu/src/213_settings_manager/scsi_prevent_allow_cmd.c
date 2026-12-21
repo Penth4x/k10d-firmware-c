@@ -62,20 +62,20 @@ uint32_t scsi_prevent_allow_cmd_exec(ScsiPreventAllowCmd *self,uint32_t param_2,
   uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)self),4,1);
   uVar1 = uVar1 & 3;
   if (uVar1 == 0) {
-    iVar2 = set_object_state_flags(param_4,0,0);
+    iVar2 = usb_msc_block_dev_set_prevent(param_4,0,0);
   }
   else if (uVar1 == 2) {
-    iVar2 = set_object_state_flags(param_4,1,0);
+    iVar2 = usb_msc_block_dev_set_prevent(param_4,1,0);
   }
   else if (uVar1 == 1) {
-    iVar2 = set_object_state_flags(param_4,0,1);
+    iVar2 = usb_msc_block_dev_set_prevent(param_4,0,1);
   }
   else {
     if (uVar1 != 3) {
       scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(self));
       return 0;
     }
-    iVar2 = set_object_state_flags(param_4,1,1);
+    iVar2 = usb_msc_block_dev_set_prevent(param_4,1,1);
   }
   if (iVar2 == 0) {
     scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(self));

@@ -10840,19 +10840,19 @@
 	.SECTION	FP_105b780c, CONST, LOCATE=0x105b780c
 	.DATA.L	_scsi_cmd_base_abort_noop
 	.SECTION	FP_105b785c, CONST, LOCATE=0x105b785c
-	.DATA.L	_FUN_104af78c
+	.DATA.L	_usb_msc_bot_fsm_stop
 	.SECTION	FP_105b7864, CONST, LOCATE=0x105b7864
-	.DATA.L	_call_helper_with_fixed_args_104af79e
+	.DATA.L	_usb_msc_bot_fsm_on_reset
 	.SECTION	FP_105b786c, CONST, LOCATE=0x105b786c
-	.DATA.L	_call_helper_with_fixed_args_104af7aa
+	.DATA.L	_usb_msc_bot_fsm_on_suspend
 	.SECTION	FP_105b7874, CONST, LOCATE=0x105b7874
-	.DATA.L	_call_helper_with_one_and_param
+	.DATA.L	_usb_msc_bot_fsm_on_rx
 	.SECTION	FP_105b787c, CONST, LOCATE=0x105b787c
-	.DATA.L	_call_helper_with_constant_two_104af7c2
+	.DATA.L	_usb_msc_bot_fsm_on_tx_done
 	.SECTION	FP_105b7884, CONST, LOCATE=0x105b7884
-	.DATA.L	_call_helper_with_three_args_104af7ce
+	.DATA.L	_usb_msc_bot_fsm_on_rx_stall
 	.SECTION	FP_105b788c, CONST, LOCATE=0x105b788c
-	.DATA.L	_call_helper_with_fixed_args_104af7da
+	.DATA.L	_usb_msc_bot_fsm_on_tx_stall
 	.SECTION	FP_105b7a28, CONST, LOCATE=0x105b7a28
 	.DATA.L	_FUN_104afe4e
 	.SECTION	FP_105b7a30, CONST, LOCATE=0x105b7a30

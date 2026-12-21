@@ -114,7 +114,7 @@ void scsi_cmd_mgr_init(ScsiCmdMgr *self, int param_2)
   }
   *(int *)(iVar2 + 0x1c) = iVar3;
   self->fallback_fail = (ScsiCmdBase *)(uintptr_t)iVar2;
-  iVar2 = (uintptr_t)(cls_105b7798_new((cls_105b7798 *)0x0));
+  iVar2 = (uintptr_t)(scsi_test_unit_ready_cmd_new((cls_105b7798 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -134,7 +134,7 @@ void scsi_cmd_mgr_init(ScsiCmdMgr *self, int param_2)
   *piVar8 = iVar3;
   scsi_cmd_mgr_register_cmd(self,2,0x28,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
   *(int *)((int)(uintptr_t)self->cmd_table + 8) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b77e8_new((cls_105b77e8 *)0x0));
+  iVar2 = (uintptr_t)(scsi_write10_cmd_new((cls_105b77e8 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -218,7 +218,7 @@ void scsi_cmd_mgr_init(ScsiCmdMgr *self, int param_2)
   *piVar8 = iVar3;
   scsi_cmd_mgr_register_cmd(self,9,0x1e,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
   *(int *)((int)(uintptr_t)self->cmd_table + 0x24) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b7770_new((cls_105b7770 *)0x0));
+  iVar2 = (uintptr_t)(scsi_start_stop_cmd_new((cls_105b7770 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -228,7 +228,7 @@ void scsi_cmd_mgr_init(ScsiCmdMgr *self, int param_2)
   *piVar8 = iVar3;
   scsi_cmd_mgr_register_cmd(self,10,0x1b,(ScsiCmdBase *)(uintptr_t)(iVar2),(ScsiSenseSinkBase *)(uintptr_t)(*piVar8));
   *(int *)((int)(uintptr_t)self->cmd_table + 0x28) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b77c0_new((cls_105b77c0 *)0x0));
+  iVar2 = (uintptr_t)(scsi_verify_cmd_new((cls_105b77c0 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }

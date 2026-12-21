@@ -154,7 +154,7 @@ uint32_t scsi_read10_cmd_transfer_chunk(ScsiRead10Cmd *self,int param_2,uint par
     scsi_read10_cmd_reset(self);
   }
   if (((pvVar4 != 0) && (piVar5 != (int *)0x0)) && (uVar3 != 0)) {
-    iVar1 = dispatch_virtual_method_with_lock(piVar5,pvVar4,param_2,param_3);
+    iVar1 = usb_msc_block_dev_read_sectors(piVar5,pvVar4,param_2,param_3);
     if (iVar1 == 0) {
       uVar2 = scsi_cdb_base_send_data((ScsiCdbBase *)(uintptr_t)((int *)self),pvVar4,param_3 * uVar3);
       return uVar2;

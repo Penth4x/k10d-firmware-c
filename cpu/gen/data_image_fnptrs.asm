@@ -512,7 +512,7 @@
 	.SECTION	DP_1001e388, CONST, LOCATE=0x1001e388
 	.DATA.L	_scsi_cmd_mgr_delete
 	.SECTION	DP_1001e39c, CONST, LOCATE=0x1001e39c
-	.DATA.L	_free_heap_if_flag_set_104af35a
+	.DATA.L	_usb_msc_session_delete
 	.SECTION	DP_1001e3b0, CONST, LOCATE=0x1001e3b0
 	.DATA.L	_free_heap_if_flag_set_104b0490
 	.SECTION	DP_1001e3c4, CONST, LOCATE=0x1001e3c4

@@ -24,7 +24,7 @@ void release_system_parameter_entries(int param_1)
   initialize_sysparam_store_fields((uint32_t *)(*(uint32_t *)(param_1 + 0x10)));
   if ((*(int *)(param_1 + 0x28) != 0) && (uVar1 = 0, *(char *)(param_1 + 0x2c) != '\0')) {
     do {
-      start_async_operation((int *)(*(uint32_t *)(*(int *)(param_1 + 0x28) + uVar1 * 4)));
+      usb_msc_block_dev_load_media((int *)(*(uint32_t *)(*(int *)(param_1 + 0x28) + uVar1 * 4)));
       uVar1 = uVar1 + 1 & 0xff;
     } while (uVar1 < *(byte *)(param_1 + 0x2c));
   }

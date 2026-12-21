@@ -24,9 +24,9 @@ void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2)
   uint32_t uVar4;
   uint32_t uVar5;
   
-  puVar1 = (uint32_t *)get_or_init_sram_buffer_104af136();
+  puVar1 = (uint32_t *)usb_msc_session_get_instance();
   piVar2 = (int *)get_or_create_singleton_object_104ea7f6();
-  init_object_with_heap_buffer_104af168(puVar1,param_2);
+  usb_msc_session_init(puVar1,param_2);
   (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2,param_2);
   init_object_with_two_ids_104b04a8(param_1);
   iVar3 = cls_105b7994_new((uint32_t *)0x0,2);
@@ -39,7 +39,7 @@ void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2)
   FUN_104afcb2((int)(iVar3), (uint32_t)(2), (uint32_t)(uVar4), (uint32_t)(uVar5));
   get_or_init_sram_block_104b3d52();
   uVar4 = call_two_helpers_and_return_104b3df8();
-  store_value_in_struct_field(puVar1,uVar4);
+  usb_msc_session_set_transport(puVar1,uVar4);
   if (*param_1 == 0) {
     iVar3 = 0;
   }

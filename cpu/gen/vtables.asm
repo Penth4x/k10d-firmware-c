@@ -6772,38 +6772,38 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7770_delete
+	.DATA.L	_scsi_start_stop_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_state_transition_104ae99c
+	.DATA.L	_scsi_start_stop_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b7798, CONST, LOCATE=0x105b7798
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7798_delete
+	.DATA.L	_scsi_test_unit_ready_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_query_result
+	.DATA.L	_scsi_test_unit_ready_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b77c0, CONST, LOCATE=0x105b77c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b77c0_delete
+	.DATA.L	_scsi_verify_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_two_lookup_results
+	.DATA.L	_scsi_verify_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_scsi_cmd_base_continue_ok
 	.SECTION	VT_105b77e8, CONST, LOCATE=0x105b77e8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b77e8_delete
+	.DATA.L	_scsi_write10_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_buffer_dimensions_and_clamp_size
+	.DATA.L	_scsi_write10_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_process_buffer_chunk
+	.DATA.L	_scsi_write10_cmd_continue
 	.SECTION	VT_105b7810, CONST, LOCATE=0x105b7810
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6819,11 +6819,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7838_delete
+	.DATA.L	_usb_msc_bot_fsm_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_if_field_c_nonzero
+	.DATA.L	_usb_msc_bot_fsm_abort
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_buffer_if_null
+	.DATA.L	_usb_msc_bot_fsm_start
 	.SECTION	VT_105b7994, CONST, LOCATE=0x105b7994
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
