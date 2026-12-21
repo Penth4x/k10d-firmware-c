@@ -9,6 +9,6 @@
 void call_two_unnamed_helpers_104b3dda(void)
 
 {
-  call_helper_with_offset_field_104b1e62(get_or_init_ram_buffer_104b172a());
+  usb_device_mgr_diag_stack(usb_device_mgr_get_instance());
   return;
 }

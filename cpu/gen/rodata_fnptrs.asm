@@ -10912,85 +10912,85 @@
 	.SECTION	FP_105b7da0, CONST, LOCATE=0x105b7da0
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b800c, CONST, LOCATE=0x105b800c
-	.DATA.L	_FUN_104b358e
+	.DATA.L	_usb_device_task_set_hdc
 	.SECTION	FP_105b8014, CONST, LOCATE=0x105b8014
-	.DATA.L	_FUN_104b359e
+	.DATA.L	_usb_device_task_set_desc_mgr
 	.SECTION	FP_105b801c, CONST, LOCATE=0x105b801c
-	.DATA.L	_call_two_object_helpers_104b35ae
+	.DATA.L	_usb_device_task_msc_rx
 	.SECTION	FP_105b8024, CONST, LOCATE=0x105b8024
-	.DATA.L	_release_and_set_flag_on_object_104b35d6
+	.DATA.L	_usb_device_task_msc_tx
 	.SECTION	FP_105b802c, CONST, LOCATE=0x105b802c
-	.DATA.L	_set_flag_on_object_field_104b35fe
+	.DATA.L	_usb_device_task_sig_001000
 	.SECTION	FP_105b8034, CONST, LOCATE=0x105b8034
-	.DATA.L	_set_flag_on_object_field_104b3614
+	.DATA.L	_usb_device_task_sig_002000
 	.SECTION	FP_105b803c, CONST, LOCATE=0x105b803c
-	.DATA.L	_call_two_object_helpers_104b362a
+	.DATA.L	_usb_device_task_ptp_rx
 	.SECTION	FP_105b8044, CONST, LOCATE=0x105b8044
-	.DATA.L	_release_and_set_flag_on_object_104b3652
+	.DATA.L	_usb_device_task_ptp_tx
 	.SECTION	FP_105b804c, CONST, LOCATE=0x105b804c
-	.DATA.L	_store_value_and_set_flag_104b367a
+	.DATA.L	_usb_device_task_sig_40000000
 	.SECTION	FP_105b8054, CONST, LOCATE=0x105b8054
-	.DATA.L	_set_flag_on_object_field_104b3696
+	.DATA.L	_usb_device_task_sig_80000000
 	.SECTION	FP_105b805c, CONST, LOCATE=0x105b805c
-	.DATA.L	_store_two_values_and_set_flag_104b36ae
+	.DATA.L	_usb_device_task_set_mode_speed
 	.SECTION	FP_105b8064, CONST, LOCATE=0x105b8064
-	.DATA.L	_poll_and_process_queue_items
+	.DATA.L	_usb_device_task_run
 	.SECTION	FP_105b8074, CONST, LOCATE=0x105b8074
-	.DATA.L	_cls_105b7f68_delete
+	.DATA.L	_usb_device_task_delete
 	.SECTION	FP_105b807c, CONST, LOCATE=0x105b807c
-	.DATA.L	_poll_and_process_queue_items
+	.DATA.L	_usb_device_task_run
 	.SECTION	FP_105b808c, CONST, LOCATE=0x105b808c
-	.DATA.L	_cls_105b7f68_delete
+	.DATA.L	_usb_device_task_delete
 	.SECTION	FP_105b8094, CONST, LOCATE=0x105b8094
-	.DATA.L	_store_value_and_set_flag_104b33fe
+	.DATA.L	_usb_device_task_sig_040000
 	.SECTION	FP_105b809c, CONST, LOCATE=0x105b809c
-	.DATA.L	_set_flag_on_nested_object_104b3418
+	.DATA.L	_usb_device_task_sig_080000
 	.SECTION	FP_105b80a4, CONST, LOCATE=0x105b80a4
-	.DATA.L	_set_flag_on_nested_object_104b342e
+	.DATA.L	_usb_device_task_sig_100000
 	.SECTION	FP_105b80ac, CONST, LOCATE=0x105b80ac
-	.DATA.L	_store_value_and_set_flag_104b3446
+	.DATA.L	_usb_device_task_sig_200000
 	.SECTION	FP_105b80b4, CONST, LOCATE=0x105b80b4
-	.DATA.L	_call_helper_and_set_flag_104b3462
+	.DATA.L	_usb_device_task_sig_400000
 	.SECTION	FP_105b80bc, CONST, LOCATE=0x105b80bc
-	.DATA.L	_set_flag_on_nested_object_104b3482
+	.DATA.L	_usb_device_task_sig_000001
 	.SECTION	FP_105b80c4, CONST, LOCATE=0x105b80c4
-	.DATA.L	_set_flag_on_nested_object_104b3496
+	.DATA.L	_usb_device_task_sig_000002
 	.SECTION	FP_105b80cc, CONST, LOCATE=0x105b80cc
-	.DATA.L	_set_flag_on_nested_object_104b34aa
+	.DATA.L	_usb_device_task_sig_000004
 	.SECTION	FP_105b80d4, CONST, LOCATE=0x105b80d4
-	.DATA.L	_set_flag_on_nested_object_104b34be
+	.DATA.L	_usb_device_task_sig_000008
 	.SECTION	FP_105b80dc, CONST, LOCATE=0x105b80dc
-	.DATA.L	_set_flag_on_nested_object_104b34d2
+	.DATA.L	_usb_device_task_sig_000010
 	.SECTION	FP_105b80e4, CONST, LOCATE=0x105b80e4
-	.DATA.L	_set_flag_on_nested_object_104b34e6
+	.DATA.L	_usb_device_task_sig_000020
 	.SECTION	FP_105b80ec, CONST, LOCATE=0x105b80ec
-	.DATA.L	_call_subobject_if_flag_set
+	.DATA.L	_usb_device_task_msc_stage_ctrl
 	.SECTION	FP_105b80f4, CONST, LOCATE=0x105b80f4
-	.DATA.L	_set_flag_on_nested_object_104b352e
+	.DATA.L	_usb_device_task_sig_000080
 	.SECTION	FP_105b80fc, CONST, LOCATE=0x105b80fc
-	.DATA.L	_set_flag_on_nested_object_104b3542
+	.DATA.L	_usb_device_task_sig_000100
 	.SECTION	FP_105b8104, CONST, LOCATE=0x105b8104
-	.DATA.L	_call_subobject_then_set_flag
+	.DATA.L	_usb_device_task_ptp_stage_ctrl
 	.SECTION	FP_105b8114, CONST, LOCATE=0x105b8114
-	.DATA.L	_call_two_object_helpers_104b35ae
+	.DATA.L	_usb_device_task_msc_rx
 	.SECTION	FP_105b811c, CONST, LOCATE=0x105b811c
-	.DATA.L	_release_and_set_flag_on_object_104b35d6
+	.DATA.L	_usb_device_task_msc_tx
 	.SECTION	FP_105b8124, CONST, LOCATE=0x105b8124
-	.DATA.L	_set_flag_on_object_field_104b35fe
+	.DATA.L	_usb_device_task_sig_001000
 	.SECTION	FP_105b812c, CONST, LOCATE=0x105b812c
-	.DATA.L	_set_flag_on_object_field_104b3614
+	.DATA.L	_usb_device_task_sig_002000
 	.SECTION	FP_105b8134, CONST, LOCATE=0x105b8134
-	.DATA.L	_call_two_object_helpers_104b362a
+	.DATA.L	_usb_device_task_ptp_rx
 	.SECTION	FP_105b813c, CONST, LOCATE=0x105b813c
-	.DATA.L	_release_and_set_flag_on_object_104b3652
+	.DATA.L	_usb_device_task_ptp_tx
 	.SECTION	FP_105b8144, CONST, LOCATE=0x105b8144
-	.DATA.L	_store_value_and_set_flag_104b367a
+	.DATA.L	_usb_device_task_sig_40000000
 	.SECTION	FP_105b814c, CONST, LOCATE=0x105b814c
-	.DATA.L	_set_flag_on_object_field_104b3696
+	.DATA.L	_usb_device_task_sig_80000000
 	.SECTION	FP_105b8154, CONST, LOCATE=0x105b8154
-	.DATA.L	_store_two_values_and_set_flag_104b36ae
+	.DATA.L	_usb_device_task_set_mode_speed
 	.SECTION	FP_105b815c, CONST, LOCATE=0x105b815c
-	.DATA.L	_cls_105b7f68_delete
+	.DATA.L	_usb_device_task_delete
 	.SECTION	FP_105b8174, CONST, LOCATE=0x105b8174
 	.DATA.L	_return_1_stub_104b3c7e
 	.SECTION	FP_105b817c, CONST, LOCATE=0x105b817c

@@ -19,7 +19,7 @@ void call_handler_with_fetched_arg_104b3e4a(uint32_t param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = get_or_init_ram_buffer_104b172a();
-  FUN_104b1ed4((int)(uVar1), (char)(param_2));
+  uVar1 = usb_device_mgr_get_instance();
+  usb_device_mgr_set_max_lun((int)(uVar1), (char)(param_2));
   return;
 }

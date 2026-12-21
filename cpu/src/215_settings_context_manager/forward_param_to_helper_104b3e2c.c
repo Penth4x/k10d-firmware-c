@@ -21,7 +21,7 @@ void forward_param_to_helper_104b3e2c(uint32_t param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = get_or_init_ram_buffer_104b172a();
-  invoke_virtual_method_on_nested_object_104b1ea6(uVar1,param_2);
+  uVar1 = usb_device_mgr_get_instance();
+  usb_device_mgr_on_vbus(uVar1,param_2);
   return;
 }

@@ -19,7 +19,7 @@ uint32_t call_helper_with_param_two_104b3da4(uint32_t param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = get_or_init_ram_buffer_104b172a();
-  invoke_virtual_slot_3_on_object_array((void *)uVar1,param_2);
+  uVar1 = usb_device_mgr_get_instance();
+  usb_device_mgr_start((void *)uVar1,param_2);
   return 1;
 }

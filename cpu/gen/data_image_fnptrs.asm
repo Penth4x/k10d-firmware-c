@@ -518,7 +518,7 @@
 	.SECTION	DP_1001e3c4, CONST, LOCATE=0x1001e3c4
 	.DATA.L	_usb_desc_mgr_delete
 	.SECTION	DP_1001e3d8, CONST, LOCATE=0x1001e3d8
-	.DATA.L	_free_heap_if_flag_set_104b24e0
+	.DATA.L	_usb_device_mgr_delete
 	.SECTION	DP_1001e3ec, CONST, LOCATE=0x1001e3ec
 	.DATA.L	_free_heap_if_flag_set_104b3e7c
 	.SECTION	DP_1001e400, CONST, LOCATE=0x1001e400

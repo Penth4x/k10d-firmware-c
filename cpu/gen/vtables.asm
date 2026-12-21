@@ -6974,43 +6974,43 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7f68_delete
+	.DATA.L	_usb_device_task_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_and_init_subobject_104b333a
+	.DATA.L	_usb_device_task_alloc
 	.DATA.L	0x00000000
-	.DATA.L	_check_and_invoke_subobject
+	.DATA.L	_usb_device_task_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_at_offset_0x44
+	.DATA.L	_usb_device_task_teardown
 	.DATA.L	0x00000000
-	.DATA.L	_store_value_and_set_flag_104b33fe
+	.DATA.L	_usb_device_task_sig_040000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b3418
+	.DATA.L	_usb_device_task_sig_080000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b342e
+	.DATA.L	_usb_device_task_sig_100000
 	.DATA.L	0x00000000
-	.DATA.L	_store_value_and_set_flag_104b3446
+	.DATA.L	_usb_device_task_sig_200000
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_set_flag_104b3462
+	.DATA.L	_usb_device_task_sig_400000
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b3482
+	.DATA.L	_usb_device_task_sig_000001
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b3496
+	.DATA.L	_usb_device_task_sig_000002
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b34aa
+	.DATA.L	_usb_device_task_sig_000004
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b34be
+	.DATA.L	_usb_device_task_sig_000008
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b34d2
+	.DATA.L	_usb_device_task_sig_000010
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b34e6
+	.DATA.L	_usb_device_task_sig_000020
 	.DATA.L	0x00000000
-	.DATA.L	_call_subobject_if_flag_set
+	.DATA.L	_usb_device_task_msc_stage_ctrl
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b352e
+	.DATA.L	_usb_device_task_sig_000080
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104b3542
+	.DATA.L	_usb_device_task_sig_000100
 	.DATA.L	0x00000000
-	.DATA.L	_call_subobject_then_set_flag
+	.DATA.L	_usb_device_task_ptp_stage_ctrl
 	.SECTION	VT_105b8160, CONST, LOCATE=0x105b8160
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
