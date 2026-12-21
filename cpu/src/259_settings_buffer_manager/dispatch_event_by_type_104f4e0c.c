@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_buffer_config_ops.h"
 
 /* WARNING: Instruction at (ram,0x104f4e1e) overlaps instruction at (ram,0x104f4e1c)
     */
@@ -34,20 +35,20 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
   switch(*puVar1) {
   case 0:
     if (puVar1[1] == 0) {
-      call_helper_with_128_128((int)(param_1),(int *)(puVar1[2]));
+      aebuf_call_helper_with_128_128((int)(param_1),(int *)(puVar1[2]));
       piVar3 = (int *)*param_2;
     }
     else {
-      allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
+      aebuf_allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
       piVar3 = (int *)*param_2;
     }
     break;
   case 1:
-    select_pair_by_two_flags((int)(param_1),(int *)(puVar1[2]),(uint)(puVar1[1]));
+    aebuf_select_pair_by_two_flags((int)(param_1),(int *)(puVar1[2]),(uint)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 2:
-    compute_scaled_pair_and_call((int)(param_1),(int)(puVar1[2]),(uint)(puVar1[1]));
+    aebuf_compute_scaled_pair_and_call((int)(param_1),(int)(puVar1[2]),(uint)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 3:
@@ -55,19 +56,19 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
     piVar3 = (int *)*param_2;
     break;
   case 4:
-    configure_image_pipeline_buffers((int)(param_1),(uint32_t *)(puVar1[2]),(int)(puVar1[1]));
+    aebuf_configure_image_pipeline_buffers((int)(param_1),(uint32_t *)(puVar1[2]),(int)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 5:
-    allocate_and_configure_buffer_104f6c38((int)param_1,(int *)puVar1[2]);
+    aebuf_allocate_and_configure_buffer_104f6c38((int)param_1,(int *)puVar1[2]);
     piVar3 = (int *)*param_2;
     break;
   case 6:
-    allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
+    aebuf_allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 7:
-    mark_invalid_pixel_pairs((uint32_t)(param_1),(int *)puVar1[2]);
+    aebuf_mark_invalid_pixel_pairs((uint32_t)(param_1),(int *)puVar1[2]);
     piVar3 = (int *)*param_2;
     break;
   case 8:
@@ -78,7 +79,7 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
     piVar3 = (int *)*param_2;
     break;
   case 10:
-    median_smooth_image_rows((uint32_t)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
+    aebuf_median_smooth_image_rows((uint32_t)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 0xb:
