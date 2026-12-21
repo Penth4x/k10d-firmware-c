@@ -20,6 +20,7 @@
 #include "osd_display_driver.h"
 #include "service_registry.h"
 #include "lcd_timing_driver.h"
+#include "osd_layer_regs_driver.h"
 
 /* @k10d osd_display_driver_new @ 0x1048f268
  * name: verified (structural evidence: heap_alloc(0x38) when NULL; stores vtable 0x105b3fbc; returns param_1)
@@ -131,7 +132,7 @@ uint32_t osd_display_driver_init(OsdDisplayDriver *self)
   mgr = camera_settings_mgr_get_instance();
   self->settings_store = *(uint32_t *)(mgr + 0x10);
   lcd_timing_soft_reset(self->disp_ctrl_drv);
-  reset_object_fields_to_defaults(self->disp_layer_drv);
+  osd_layer_reset_defaults(self->disp_layer_drv);
   lcd_timing_disable_output(self->disp_ctrl_drv);
   self->output_mode = 2;
   self->tv_standard = 0;
@@ -442,10 +443,10 @@ void osd_display_driver_enable(OsdDisplayDriver *self)
   status = lcd_timing_read_output_status(self->disp_ctrl_drv);
   if (status != 0xc000) {
     if (self->tv_standard == 1) {
-      reset_display_layer_registers_10445262(self->disp_layer_drv);
+      osd_layer_configure_interlaced_640x480(self->disp_layer_drv);
     }
     else {
-      reset_display_layer_registers_104452ba(self->disp_layer_drv);
+      osd_layer_configure_progressive_640x480(self->disp_layer_drv);
     }
     lcd_timing_enable_output(self->disp_ctrl_drv);
   }
@@ -491,7 +492,7 @@ void osd_display_driver_disable(OsdDisplayDriver *self)
     check_kernel_call_success_10459fea(0x32);
     status = lcd_timing_read_output_status(self->disp_ctrl_drv);
     if (status == 0xc000) {
-      call_two_initializers_with_zero(self->disp_layer_drv);
+      osd_layer_disable_layers_ab(self->disp_layer_drv);
       check_kernel_call_success_10459fea(0x14);
       lcd_timing_disable_output(self->disp_ctrl_drv);
     }
@@ -532,7 +533,7 @@ bool osd_display_driver_is_lcd_mode(OsdDisplayDriver *self)
  * @end */
 void osd_display_driver_set_layer_a_fb(OsdDisplayDriver *self, uint fb_addr)
 {
-  write_three_config_values(self->disp_layer_drv, fb_addr);
+  osd_layer_a_set_frame(self->disp_layer_drv, fb_addr);
   return;
 }
 
@@ -561,7 +562,7 @@ void osd_display_driver_set_layer_b_fb(OsdDisplayDriver *self, int fb_addr)
 void osd_display_driver_set_layer_a_regs(OsdDisplayDriver *self, uint32_t arg1,
                                          uint32_t arg2, uint32_t arg3)
 {
-  set_three_parameters(self->disp_layer_drv, arg1, arg2, arg3);
+  osd_layer_a_set_planes(self->disp_layer_drv, arg1, arg2, arg3);
   return;
 }
 
@@ -579,7 +580,7 @@ void osd_display_driver_set_layer_a_regs(OsdDisplayDriver *self, uint32_t arg1,
 void osd_display_driver_set_layer_b_regs(OsdDisplayDriver *self, uint arg1,
                                          uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
-  write_display_layer_b_registers(self->disp_layer_drv, arg1, arg2, arg3, arg4);
+  osd_layer_b_set_planes(self->disp_layer_drv, arg1, arg2, arg3, arg4);
   return;
 }
 
@@ -598,7 +599,7 @@ void osd_display_driver_set_layer_b_regs(OsdDisplayDriver *self, uint arg1,
 void osd_display_driver_enable_layers(OsdDisplayDriver *self, uint32_t mask)
 {
   (void)mask;
-  call_two_param_helpers(self->disp_layer_drv);
+  osd_layer_b_enable_default_alpha(self->disp_layer_drv);
   return;
 }
 
@@ -619,7 +620,7 @@ uint osd_display_driver_get_layer_b_fb(OsdDisplayDriver *self)
   uint raw_addr;
 
   (void)self;
-  raw_addr = read_dat_40040328_masked();
+  raw_addr = osd_layer_b_read_y_base();
   return raw_addr | 0x80000000/*SDRAM*/;
 }
 
@@ -639,7 +640,7 @@ uint osd_display_driver_get_layer_a_fb(OsdDisplayDriver *self)
 {
   uint raw_addr;
 
-  raw_addr = read_masked_register_40040308(self->disp_layer_drv);
+  raw_addr = osd_layer_a_read_y_base(self->disp_layer_drv);
   return raw_addr | 0x80000000/*SDRAM*/;
 }
 
@@ -814,15 +815,15 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
         self->lcd_active = 1;
         status = lcd_timing_read_output_status(self->disp_ctrl_drv);
         if (status == 0xc000) {
-          call_two_initializers_with_zero(self->disp_layer_drv);
+          osd_layer_disable_layers_ab(self->disp_layer_drv);
           lcd_timing_disable_output(self->disp_ctrl_drv);
         }
         if (self->display_on != 0) {
           lcd_timing_configure_mode_1(self->disp_ctrl_drv);
           self->tv_standard = 0;
           self->output_mode = 2;
-          call_helper_with_0x4000_104453da(self->disp_layer_drv);
-          reset_display_layer_registers_104452ba(self->disp_layer_drv);
+          osd_layer_latch_output_mode_4000(self->disp_layer_drv);
+          osd_layer_configure_progressive_640x480(self->disp_layer_drv);
           lcd_timing_enable_output(self->disp_ctrl_drv);
           osd_display_driver_init_lcd_panel(self);
           call_single_helper_with_param_104436da(self->lcd_panel_drv);
@@ -840,27 +841,27 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
       self->lcd_active = 0;
       status = lcd_timing_read_output_status(self->disp_ctrl_drv);
       if (status == 0xc000) {
-        call_two_initializers_with_zero(self->disp_layer_drv);
+        osd_layer_disable_layers_ab(self->disp_layer_drv);
         lcd_timing_disable_output(self->disp_ctrl_drv);
       }
       status = setting_get((CameraSettingsStore *)(uintptr_t)((int)self->settings_store), 0xaa);
       if (status == 1) {
         lcd_timing_configure_pal(self->disp_ctrl_drv);
-        call_subroutine_with_0x8000(self->disp_layer_drv);
+        osd_layer_latch_output_mode_8000(self->disp_layer_drv);
         self->output_mode = 1;
         self->tv_standard = 1;
       }
       else {
         lcd_timing_configure_lcd_ntsc(self->disp_ctrl_drv);
-        call_subroutine_with_0x8000(self->disp_layer_drv);
+        osd_layer_latch_output_mode_8000(self->disp_layer_drv);
         self->output_mode = 1;
         self->tv_standard = 0;
       }
       if (self->tv_standard == 1) {
-        reset_display_layer_registers_10445262(self->disp_layer_drv);
+        osd_layer_configure_interlaced_640x480(self->disp_layer_drv);
       }
       else {
-        reset_display_layer_registers_104452ba(self->disp_layer_drv);
+        osd_layer_configure_progressive_640x480(self->disp_layer_drv);
       }
       lcd_timing_enable_output(self->disp_ctrl_drv);
       gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->backlight_ctl);
@@ -937,7 +938,7 @@ void osd_display_driver_set_mode_lcd_alt(OsdDisplayDriver *self, uint32_t layer_
   osd_display_driver_set_layer_b_fb(self, (int)layer_b_fb);
   osd_display_driver_set_layer_a_fb(self, layer_a_fb);
   lcd_timing_configure_mode_0(self->disp_ctrl_drv);
-  call_helper_with_0xc000_104453e6(self->disp_layer_drv);
+  osd_layer_latch_output_mode_c000(self->disp_layer_drv);
   self->output_mode = 3;
   self->tv_standard = 0;
   return;
@@ -962,7 +963,7 @@ void osd_display_driver_set_mode_lcd(OsdDisplayDriver *self, uint32_t layer_b_fb
   osd_display_driver_set_layer_b_fb(self, (int)layer_b_fb);
   osd_display_driver_set_layer_a_fb(self, layer_a_fb);
   lcd_timing_configure_mode_1(self->disp_ctrl_drv);
-  call_helper_with_0x4000_104453da(self->disp_layer_drv);
+  osd_layer_latch_output_mode_4000(self->disp_layer_drv);
   self->output_mode = 2;
   self->tv_standard = 0;
   return;
@@ -989,7 +990,7 @@ void osd_display_driver_set_mode_ntsc(OsdDisplayDriver *self, uint32_t layer_b_f
   osd_display_driver_set_layer_b_fb(self, (int)layer_b_fb);
   osd_display_driver_set_layer_a_fb(self, layer_a_fb);
   lcd_timing_configure_lcd_ntsc(self->disp_ctrl_drv);
-  call_subroutine_with_0x8000(self->disp_layer_drv);
+  osd_layer_latch_output_mode_8000(self->disp_layer_drv);
   self->output_mode = 1;
   self->tv_standard = 0;
   return;
@@ -1017,7 +1018,7 @@ void osd_display_driver_set_mode_pal(OsdDisplayDriver *self, uint32_t layer_b_fb
   osd_display_driver_set_layer_b_fb(self, (int)layer_b_fb);
   osd_display_driver_set_layer_a_fb(self, layer_a_fb);
   lcd_timing_configure_pal(self->disp_ctrl_drv);
-  call_subroutine_with_0x8000(self->disp_layer_drv);
+  osd_layer_latch_output_mode_8000(self->disp_layer_drv);
   self->output_mode = 1;
   self->tv_standard = 1;
   return;
@@ -1069,8 +1070,8 @@ void osd_display_driver_set_layer_a_alpha_key(OsdDisplayDriver *self, uint alpha
   int pal_off;
   uint reg_val;
 
-  reg_val = FUN_10445b00(self->disp_layer_drv);
-  store_param2_to_dat_400403d4(self->disp_layer_drv, (reg_val & 0xff) | ((alpha_val & 0xff) << 8));
+  reg_val = osd_layer_read_global_alpha(self->disp_layer_drv);
+  osd_layer_write_global_alpha(self->disp_layer_drv, (reg_val & 0xff) | ((alpha_val & 0xff) << 8));
   if (enable_key == 0) {
     reg_val = 0;
   }
@@ -1079,7 +1080,7 @@ void osd_display_driver_set_layer_a_alpha_key(OsdDisplayDriver *self, uint alpha
     reg_val = CONCAT21(CONCAT11((DAT_105984dc/*ROM*/)[pal_off], DAT_105984de[pal_off]), DAT_105984dd[pal_off])
               | 0x80000000/*SDRAM*/;
   }
-  FUN_1044573c(self->disp_layer_drv, reg_val);
+  osd_layer_b_write_bg_color(self->disp_layer_drv, reg_val);
   return;
 }
 
@@ -1094,8 +1095,8 @@ void osd_display_driver_set_layer_b_alpha_key(OsdDisplayDriver *self, ushort alp
   ushort cur_alpha;
   uint reg_val;
 
-  cur_alpha = FUN_10445b00(self->disp_layer_drv);
-  store_param2_to_dat_400403d4(self->disp_layer_drv, (cur_alpha & 0xff00) | alpha_val);
+  cur_alpha = osd_layer_read_global_alpha(self->disp_layer_drv);
+  osd_layer_write_global_alpha(self->disp_layer_drv, (cur_alpha & 0xff00) | alpha_val);
   if (enable_key == 0) {
     reg_val = 0;
   }
@@ -1104,6 +1105,6 @@ void osd_display_driver_set_layer_b_alpha_key(OsdDisplayDriver *self, ushort alp
     reg_val = CONCAT21(CONCAT11((DAT_105984dc/*ROM*/)[pal_off], DAT_105984de[pal_off]), DAT_105984dd[pal_off])
               | 0x80000000/*SDRAM*/;
   }
-  write_masked_value_to_400403e0(self->disp_layer_drv, reg_val);
+  osd_layer_a_write_bg_color(self->disp_layer_drv, reg_val);
   return;
 }

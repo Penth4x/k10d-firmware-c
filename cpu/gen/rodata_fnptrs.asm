@@ -8142,9 +8142,9 @@
 	.SECTION	FP_105a1694, CONST, LOCATE=0x105a1694
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a16ec, CONST, LOCATE=0x105a16ec
-	.DATA.L	_empty_stub_104451a0
+	.DATA.L	_osd_layer_regs_driver_irq_noop
 	.SECTION	FP_105a16fc, CONST, LOCATE=0x105a16fc
-	.DATA.L	_cls_105a16c8_delete
+	.DATA.L	_osd_layer_regs_driver_delete
 	.SECTION	FP_105a1704, CONST, LOCATE=0x105a1704
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a170c, CONST, LOCATE=0x105a170c

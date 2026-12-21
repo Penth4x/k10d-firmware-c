@@ -3776,11 +3776,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a16c8_delete
+	.DATA.L	_osd_layer_regs_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10445198
+	.DATA.L	_osd_layer_regs_driver_open
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1044519c
+	.DATA.L	_osd_layer_regs_driver_close
 	.SECTION	VT_105a1718, CONST, LOCATE=0x105a1718
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

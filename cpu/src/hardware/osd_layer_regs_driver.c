@@ -1,10 +1,11 @@
-/* Target #98 Phase A: OsdLayerRegsDriver (cls_105a16c8) verbatim consolidation (67 -> 1).
+/* Target #98 Phase B: OsdLayerRegsDriver (cls_105a16c8) typed consolidation (67 -> 1).
  * 0x10445116..0x10445d60 (0x400403xx OSD/Video Layer B MMIO) from cpu/src/126_companion_spi_driver/.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
+#include "osd_layer_regs_driver.h"
 
 /* @k10d cls_105a16c8_new @ 0x10445116
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a16c8; returns param_1)
@@ -16,16 +17,16 @@
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a16c8; returns param_1
  * @end */
 
-cls_1059e2e0 * cls_105a16c8_new(cls_105a16c8 *param_1)
+OsdLayerRegsDriver *osd_layer_regs_driver_new(OsdLayerRegsDriver *self)
 
 {
-  if ((param_1 != (cls_105a16c8 *)0x0) ||
-     (param_1 = (cls_105a16c8 *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a16c8/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a16f0/*ROM*/;
+  if ((self != (OsdLayerRegsDriver *)0x0) ||
+     (self = (OsdLayerRegsDriver *)heap_alloc((void *)sizeof(OsdLayerRegsDriver)), self != (OsdLayerRegsDriver *)0x0)) {
+    irq_source_driver_base_new(&self->base);
+    self->base.base.vtable = 0x105a16c8/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a16f0/*ROM*/;
   }
-  return (cls_1059e2e0 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105a16c8_delete @ 0x10445156
@@ -38,15 +39,15 @@ cls_1059e2e0 * cls_105a16c8_new(cls_105a16c8 *param_1)
  *   VERIFIED: stores vtable 0x105a16c8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a16c8_delete(cls_105a16c8 *param_1,uint param_2)
+void osd_layer_regs_driver_delete(OsdLayerRegsDriver *self,uint32_t flags)
 
 {
-  if (param_1 != (cls_105a16c8 *)0x0) {
-    param_1->field_0x4 = 0x105a16c8/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a16f0/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (OsdLayerRegsDriver *)0x0) {
+    self->base.base.vtable = 0x105a16c8/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a16f0/*ROM*/;
+    irq_source_driver_base_delete(&self->base,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -63,7 +64,7 @@ void cls_105a16c8_delete(cls_105a16c8 *param_1,uint param_2)
  *   cannot be determined from the code alone.
  * @end */
 
-uint32_t return_true_stub_10445198(void)
+uint32_t osd_layer_regs_driver_open(void)
 
 {
   return 1;
@@ -80,7 +81,7 @@ uint32_t return_true_stub_10445198(void)
  *   role cannot be determined from the code alone.
  * @end */
 
-uint32_t return_true_stub_1044519c(void)
+uint32_t osd_layer_regs_driver_close(void)
 
 {
   return 1;
@@ -93,7 +94,7 @@ uint32_t return_true_stub_1044519c(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_104451a0(uint32_t param_1)
+uint32_t osd_layer_regs_driver_irq_noop(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -112,33 +113,33 @@ uint32_t empty_stub_104451a0(uint32_t param_1)
  *   part of an object's lifecycle or state management.
  * @end */
 
-void reset_object_fields_to_defaults(uint32_t param_1)
+void osd_layer_reset_defaults(uint32_t param_1)
 
 {
-  write_low_sixteen_bits_to_ram_10445760(param_1,0xf0f);
-  write_low_sixteen_bits_to_ram_10445770(param_1,0xf0f);
-  write_masked_value_to_ram(param_1,0xf0f);
-  write_bits_10_11_to_4004038c(param_1,0x40);
-  write_masked_byte_to_mmio(param_1,0x1e);
-  write_two_bytes_to_mmio_104455e4(param_1,0xffc0);
-  write_two_bytes_to_mmio_104455ee(param_1,0xffc0);
-  write_two_bytes_to_mmio_104455f8(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445602(param_1,0xffc0);
-  write_two_bytes_to_mmio_1044560c(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445616(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445620(param_1,0xffc0);
-  write_two_bytes_to_mmio_1044562a(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445634(param_1,0xffc0);
-  write_two_bytes_to_mmio_1044563e(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445648(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445652(param_1,0xffc0);
-  write_two_bytes_to_mmio_1044565c(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445666(param_1,0xffc0);
-  write_two_bytes_to_mmio_10445670(param_1,0xffc0);
-  write_two_bytes_to_mmio_1044567a(param_1,0xffc0);
-  write_masked_value_to_40040300(param_1,0);
-  write_masked_value_to_40040320(param_1,0);
-  write_masked_value_to_mmio_10445592(param_1,0);
+  osd_layer_write_csc_gain_0(param_1,0xf0f);
+  osd_layer_write_csc_gain_1(param_1,0xf0f);
+  osd_layer_write_csc_gain_2(param_1,0xf0f);
+  osd_layer_c_write_width(param_1,0x40);
+  osd_layer_c_write_height(param_1,0x1e);
+  osd_layer_write_clut_entry_0(param_1,0xffc0);
+  osd_layer_write_clut_entry_1(param_1,0xffc0);
+  osd_layer_write_clut_entry_2(param_1,0xffc0);
+  osd_layer_write_clut_entry_3(param_1,0xffc0);
+  osd_layer_write_clut_entry_4(param_1,0xffc0);
+  osd_layer_write_clut_entry_5(param_1,0xffc0);
+  osd_layer_write_clut_entry_6(param_1,0xffc0);
+  osd_layer_write_clut_entry_7(param_1,0xffc0);
+  osd_layer_write_clut_entry_8(param_1,0xffc0);
+  osd_layer_write_clut_entry_9(param_1,0xffc0);
+  osd_layer_write_clut_entry_10(param_1,0xffc0);
+  osd_layer_write_clut_entry_11(param_1,0xffc0);
+  osd_layer_write_clut_entry_12(param_1,0xffc0);
+  osd_layer_write_clut_entry_13(param_1,0xffc0);
+  osd_layer_write_clut_entry_14(param_1,0xffc0);
+  osd_layer_write_clut_entry_15(param_1,0xffc0);
+  osd_layer_a_write_ctrl(param_1,0);
+  osd_layer_b_write_ctrl(param_1,0);
+  osd_layer_c_write_ctrl(param_1,0);
   return;
 }
 
@@ -158,20 +159,20 @@ void reset_object_fields_to_defaults(uint32_t param_1)
  *   functions are unknown, but they collectively set up the display state.
  * @end */
 
-void reset_display_layer_registers_10445262(uint32_t param_1)
+void osd_layer_configure_interlaced_640x480(uint32_t param_1)
 
 {
-  write_low_nibble_to_mmio(param_1,0x280);
-  write_masked_value_to_mmio_10445452(param_1,0x1e0);
-  write_masked_value_to_40040304(param_1,0);
-  write_masked_value_to_mmio_104454a8(param_1,0);
-  write_masked_value_to_40040300(param_1,0x4004);
-  write_low_byte_to_4004033c(param_1,0x280);
-  write_masked_value_to_4004033e(param_1,0x1e0);
-  write_masked_value_to_mmio_104454fa(param_1,0);
-  write_masked_value_to_dat_40040324(param_1,0);
-  write_masked_value_to_40040326(param_1,0);
-  write_masked_value_to_40040320(param_1,0x4004);
+  osd_layer_a_write_width(param_1,0x280);
+  osd_layer_a_write_height(param_1,0x1e0);
+  osd_layer_a_write_pos_x(param_1,0);
+  osd_layer_a_write_pos_y(param_1,0);
+  osd_layer_a_write_ctrl(param_1,0x4004);
+  osd_layer_b_write_width(param_1,0x280);
+  osd_layer_b_write_height(param_1,0x1e0);
+  osd_layer_b_write_stride(param_1,0);
+  osd_layer_b_write_pos_x(param_1,0);
+  osd_layer_b_write_pos_y(param_1,0);
+  osd_layer_b_write_ctrl(param_1,0x4004);
   return;
 }
 
@@ -189,20 +190,20 @@ void reset_display_layer_registers_10445262(uint32_t param_1)
  *   indicating it is part of the display initialization or state reset sequence.
  * @end */
 
-void reset_display_layer_registers_104452ba(uint32_t param_1)
+void osd_layer_configure_progressive_640x480(uint32_t param_1)
 
 {
-  write_low_nibble_to_mmio(param_1,0x280);
-  write_masked_value_to_mmio_10445452(param_1,0x1e0);
-  write_masked_value_to_40040304(param_1,0);
-  write_masked_value_to_mmio_104454a8(param_1,0);
-  write_masked_value_to_40040300(param_1,0x4000);
-  write_low_byte_to_4004033c(param_1,0x280);
-  write_masked_value_to_4004033e(param_1,0x1e0);
-  write_masked_value_to_mmio_104454fa(param_1,0);
-  write_masked_value_to_dat_40040324(param_1,0);
-  write_masked_value_to_40040326(param_1,0);
-  write_masked_value_to_40040320(param_1,0x4000);
+  osd_layer_a_write_width(param_1,0x280);
+  osd_layer_a_write_height(param_1,0x1e0);
+  osd_layer_a_write_pos_x(param_1,0);
+  osd_layer_a_write_pos_y(param_1,0);
+  osd_layer_a_write_ctrl(param_1,0x4000);
+  osd_layer_b_write_width(param_1,0x280);
+  osd_layer_b_write_height(param_1,0x1e0);
+  osd_layer_b_write_stride(param_1,0);
+  osd_layer_b_write_pos_x(param_1,0);
+  osd_layer_b_write_pos_y(param_1,0);
+  osd_layer_b_write_ctrl(param_1,0x4000);
   return;
 }
 
@@ -218,11 +219,11 @@ void reset_display_layer_registers_104452ba(uint32_t param_1)
  *   callees are unknown, so the behavior is described mechanically.
  * @end */
 
-void call_two_initializers_with_zero(uint32_t param_1)
+void osd_layer_disable_layers_ab(uint32_t param_1)
 
 {
-  write_masked_value_to_40040300(param_1,0);
-  write_masked_value_to_40040320(param_1,0);
+  osd_layer_a_write_ctrl(param_1,0);
+  osd_layer_b_write_ctrl(param_1,0);
   return;
 }
 
@@ -231,12 +232,12 @@ void call_two_initializers_with_zero(uint32_t param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void write_three_config_values(uint32_t param_1,uint param_2)
+void osd_layer_a_set_frame(uint32_t param_1,uint32_t param_2)
 
 {
-  write_masked_value_to_40040308(param_1,param_2);
-  write_masked_value_to_mmio_10445474(param_1,0x4b000);
-  write_masked_value_to_dat_40040310(param_1,0x5dc00);
+  osd_layer_a_write_y_base(param_1,param_2);
+  osd_layer_a_write_cb_offset(param_1,0x4b000);
+  osd_layer_a_write_cr_offset(param_1,0x5dc00);
   return;
 }
 
@@ -252,13 +253,13 @@ void write_three_config_values(uint32_t param_1,uint param_2)
  *   and its alpha plane match
  * @end */
 
-void display_set_layer_b_frame(uint32_t param_1,int param_2)
+void display_set_layer_b_frame(uint32_t param_1,int32_t param_2)
 
 {
-  display_write_layer_b_base(param_1,param_2);
-  write_display_layer_b_cb_offset(param_1,0x4b000);
-  write_display_layer_c_base(param_1,0x5dc00);
-  write_display_layer_b_alpha_base(param_1,param_2 + 0x70800);
+  osd_layer_b_write_y_base(param_1,param_2);
+  osd_layer_b_write_cb_offset(param_1,0x4b000);
+  osd_layer_b_write_cr_offset(param_1,0x5dc00);
+  osd_layer_b_write_alpha_base(param_1,param_2 + 0x70800);
   return;
 }
 
@@ -276,12 +277,12 @@ void display_set_layer_b_frame(uint32_t param_1,int param_2)
  *   at once.
  * @end */
 
-void set_three_parameters(uint32_t param_1,uint param_2,uint32_t param_3,uint32_t param_4)
+void osd_layer_a_set_planes(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  write_masked_value_to_40040308(param_1,param_2);
-  write_masked_value_to_mmio_10445474(param_1,param_3);
-  write_masked_value_to_dat_40040310(param_1,param_4);
+  osd_layer_a_write_y_base(param_1,param_2);
+  osd_layer_a_write_cb_offset(param_1,param_3);
+  osd_layer_a_write_cr_offset(param_1,param_4);
   return;
 }
 
@@ -290,14 +291,14 @@ void set_three_parameters(uint32_t param_1,uint param_2,uint32_t param_3,uint32_
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void write_display_layer_b_registers(uint32_t param_1,uint param_2,uint32_t param_3,uint32_t param_4,
+void osd_layer_b_set_planes(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
-  display_write_layer_b_base(param_1,param_2);
-  write_display_layer_b_cb_offset(param_1,param_3);
-  write_display_layer_c_base(param_1,param_4);
-  write_display_layer_b_alpha_base(param_1,param_5);
+  osd_layer_b_write_y_base(param_1,param_2);
+  osd_layer_b_write_cb_offset(param_1,param_3);
+  osd_layer_b_write_cr_offset(param_1,param_4);
+  osd_layer_b_write_alpha_base(param_1,param_5);
   return;
 }
 
@@ -314,11 +315,11 @@ void write_display_layer_b_registers(uint32_t param_1,uint param_2,uint32_t para
  *   determined.
  * @end */
 
-void call_two_param_helpers(uint32_t param_1)
+void osd_layer_b_enable_default_alpha(uint32_t param_1)
 
 {
-  write_masked_value_to_dat_40040338(param_1,0x7fff);
-  write_masked_value_to_mmio_10445582(param_1,0x20);
+  osd_layer_b_write_blend_mask(param_1,0x7fff);
+  osd_layer_b_write_alpha_mode(param_1,0x20);
   return;
 }
 
@@ -335,10 +336,10 @@ void call_two_param_helpers(uint32_t param_1)
  *   determined.
  * @end */
 
-void call_subroutine_with_0x8000(uint32_t param_1)
+void osd_layer_latch_output_mode_8000(uint32_t param_1)
 
 {
-  write_high_bits_to_mmio(param_1,0x8000);
+  osd_layer_write_output_latch(param_1,0x8000);
   return;
 }
 
@@ -354,10 +355,10 @@ void call_subroutine_with_0x8000(uint32_t param_1)
  *   wrapper's behavior is described mechanically.
  * @end */
 
-void call_helper_with_0x4000_104453da(uint32_t param_1)
+void osd_layer_latch_output_mode_4000(uint32_t param_1)
 
 {
-  write_high_bits_to_mmio(param_1,0x4000);
+  osd_layer_write_output_latch(param_1,0x4000);
   return;
 }
 
@@ -373,10 +374,10 @@ void call_helper_with_0x4000_104453da(uint32_t param_1)
  *   subsystem context cannot be determined.
  * @end */
 
-void call_helper_with_0xc000_104453e6(uint32_t param_1)
+void osd_layer_latch_output_mode_c000(uint32_t param_1)
 
 {
-  write_high_bits_to_mmio(param_1,0xc000);
+  osd_layer_write_output_latch(param_1,0xc000);
   return;
 }
 
@@ -387,7 +388,7 @@ void call_helper_with_0xc000_104453e6(uint32_t param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040300(uint32_t base,ushort value)
+void osd_layer_a_write_ctrl(uint32_t base,uint16_t value)
 
 {
   /* mask 0xcd87 keeps the writable bits of the 0x40040300 layer register */
@@ -409,7 +410,7 @@ void write_masked_value_to_40040300(uint32_t base,ushort value)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_low_nibble_to_mmio(uint32_t param_1,ushort param_2)
+void osd_layer_a_write_width(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040318 = param_2 & 0xff0;
@@ -423,7 +424,7 @@ void write_low_nibble_to_mmio(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10445452(uint32_t param_1,ushort param_2)
+void osd_layer_a_write_height(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004031a = param_2 & 0xffe;
@@ -437,7 +438,7 @@ void write_masked_value_to_mmio_10445452(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040308(uint32_t param_1,uint param_2)
+void osd_layer_a_write_y_base(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_40040308 = param_2 & 0x3ffffff0;
@@ -451,7 +452,7 @@ void write_masked_value_to_40040308(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10445474(uint32_t param_1,uint param_2)
+void osd_layer_a_write_cb_offset(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_4004030c = param_2 & 0x3ffffff8;
@@ -465,7 +466,7 @@ void write_masked_value_to_mmio_10445474(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40040310(uint32_t param_1,uint param_2)
+void osd_layer_a_write_cr_offset(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_40040310 = param_2 & 0x3ffffff8;
@@ -479,7 +480,7 @@ void write_masked_value_to_dat_40040310(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040304(uint32_t param_1,ushort param_2)
+void osd_layer_a_write_pos_x(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040304 = param_2 & 0x7ff0;
@@ -493,7 +494,7 @@ void write_masked_value_to_40040304(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_104454a8(uint32_t param_1,ushort param_2)
+void osd_layer_a_write_pos_y(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040306 = param_2 & 0x7ff0;
@@ -507,7 +508,7 @@ void write_masked_value_to_mmio_104454a8(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_104454b8(uint32_t param_1,uint param_2)
+void osd_layer_a_write_border_color(uint32_t param_1,uint32_t param_2)
 
 {
   DAT_40040314 = param_2 & 0xc0ffffff;
@@ -521,7 +522,7 @@ void FUN_104454b8(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040320(uint32_t layer,ushort value)
+void osd_layer_b_write_ctrl(uint32_t layer,uint16_t value)
 
 {
   // 0xc107 keeps only the writable bits of the 0x40040320 register
@@ -542,7 +543,7 @@ void write_masked_value_to_40040320(uint32_t layer,ushort value)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_low_byte_to_4004033c(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_width(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004033c = param_2 & 0xff8;
@@ -556,7 +557,7 @@ void write_low_byte_to_4004033c(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_4004033e(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_height(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004033e = param_2 & 0xffe;
@@ -570,7 +571,7 @@ void write_masked_value_to_4004033e(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_104454fa(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_stride(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040322 = param_2 & 0x3ff8;
@@ -584,7 +585,7 @@ void write_masked_value_to_mmio_104454fa(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40040324(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_pos_x(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040324 = param_2 & 0x3ffc;
@@ -598,7 +599,7 @@ void write_masked_value_to_dat_40040324(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040326(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_pos_y(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040326 = param_2 & 0x3ffc;
@@ -616,7 +617,7 @@ void write_masked_value_to_40040326(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void display_write_layer_b_base(uint32_t param_1,uint param_2)
+void osd_layer_b_write_y_base(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_40040328 = param_2 & 0x3ffffff0;
@@ -630,7 +631,7 @@ void display_write_layer_b_base(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_display_layer_b_cb_offset(uint32_t param_1,uint param_2)
+void osd_layer_b_write_cb_offset(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_4004032c = param_2 & 0x3ffffff0;
@@ -644,7 +645,7 @@ void write_display_layer_b_cb_offset(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_display_layer_c_base(uint32_t param_1,uint param_2)
+void osd_layer_b_write_cr_offset(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_40040330 = param_2 & 0x3ffffff0;
@@ -658,7 +659,7 @@ void write_display_layer_c_base(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_display_layer_b_alpha_base(uint32_t param_1,uint param_2)
+void osd_layer_b_write_alpha_base(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_40040334 = param_2 & 0x3ffffff0;
@@ -672,7 +673,7 @@ void write_display_layer_b_alpha_base(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_dat_40040338(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_blend_mask(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040338 = param_2 & 0x7fff;
@@ -686,7 +687,7 @@ void write_masked_value_to_dat_40040338(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10445582(uint32_t param_1,ushort param_2)
+void osd_layer_b_write_alpha_mode(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004033a = param_2 & 0x3fe;
@@ -700,7 +701,7 @@ void write_masked_value_to_mmio_10445582(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10445592(uint32_t param_1,ushort param_2)
+void osd_layer_c_write_ctrl(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040380 = param_2 & 0xc002;
@@ -714,7 +715,7 @@ void write_masked_value_to_mmio_10445592(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_104455e4(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_0(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040390 = param_2;
@@ -728,7 +729,7 @@ void write_two_bytes_to_mmio_104455e4(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_104455ee(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_1(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040392 = param_2;
@@ -742,7 +743,7 @@ void write_two_bytes_to_mmio_104455ee(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_104455f8(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_2(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040394 = param_2;
@@ -762,7 +763,7 @@ void write_two_bytes_to_mmio_104455f8(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445602(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_3(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040396 = param_2;
@@ -776,7 +777,7 @@ void write_two_bytes_to_mmio_10445602(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044560c(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_4(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040398 = param_2;
@@ -790,7 +791,7 @@ void write_two_bytes_to_mmio_1044560c(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445616(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_5(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004039a = param_2;
@@ -811,7 +812,7 @@ void write_two_bytes_to_mmio_10445616(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445620(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_6(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004039c = param_2;
@@ -825,7 +826,7 @@ void write_two_bytes_to_mmio_10445620(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044562a(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_7(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004039e = param_2;
@@ -847,7 +848,7 @@ void write_two_bytes_to_mmio_1044562a(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445634(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_8(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403a0 = param_2;
@@ -861,7 +862,7 @@ void write_two_bytes_to_mmio_10445634(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044563e(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_9(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403a2 = param_2;
@@ -875,7 +876,7 @@ void write_two_bytes_to_mmio_1044563e(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445648(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_10(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403a4 = param_2;
@@ -889,7 +890,7 @@ void write_two_bytes_to_mmio_10445648(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445652(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_11(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403a6 = param_2;
@@ -909,7 +910,7 @@ void write_two_bytes_to_mmio_10445652(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044565c(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_12(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403a8 = param_2;
@@ -930,7 +931,7 @@ void write_two_bytes_to_mmio_1044565c(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445666(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_13(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403aa = param_2;
@@ -944,7 +945,7 @@ void write_two_bytes_to_mmio_10445666(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_10445670(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_14(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403ac = param_2;
@@ -958,7 +959,7 @@ void write_two_bytes_to_mmio_10445670(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044567a(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_clut_entry_15(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403ae = param_2;
@@ -979,7 +980,7 @@ void write_two_bytes_to_mmio_1044567a(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_bits_10_11_to_4004038c(uint32_t param_1,ushort param_2)
+void osd_layer_c_write_width(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004038c = param_2 & 0xfc0;
@@ -993,7 +994,7 @@ void write_bits_10_11_to_4004038c(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_byte_to_mmio(uint32_t param_1,ushort param_2)
+void osd_layer_c_write_height(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004038e = param_2 & 0xffe;
@@ -1013,7 +1014,7 @@ void write_masked_byte_to_mmio(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_high_bits_to_mmio(uint32_t param_1,ushort param_2)
+void osd_layer_write_output_latch(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403d0 = param_2 & 0xc000;
@@ -1027,7 +1028,7 @@ void write_high_bits_to_mmio(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_param2_to_dat_400403d4(uint32_t param_1,uint16_t param_2)
+void osd_layer_write_global_alpha(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_400403d4 = param_2;
@@ -1041,7 +1042,7 @@ void store_param2_to_dat_400403d4(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044573c(uint32_t param_1,uint param_2)
+void osd_layer_b_write_bg_color(uint32_t param_1,uint32_t param_2)
 
 {
   DAT_400403dc = param_2 & 0xc0ffffff;
@@ -1061,7 +1062,7 @@ void FUN_1044573c(uint32_t param_1,uint param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_400403e0(uint32_t param_1,uint param_2)
+void osd_layer_a_write_bg_color(uint32_t param_1,uint32_t param_2)
 
 {
   _DAT_400403e0 = param_2 & 0xc0ffffff;
@@ -1079,7 +1080,7 @@ void write_masked_value_to_400403e0(uint32_t param_1,uint param_2)
  *   The role of uRam400403d6 is not determinable from the provided pseudocode.
  * @end */
 
-void write_low_sixteen_bits_to_ram_10445760(uint32_t param_1,ushort param_2)
+void osd_layer_write_csc_gain_0(uint32_t param_1,uint16_t param_2)
 
 {
   uRam400403d6 = param_2 & 0x3f3f;
@@ -1097,7 +1098,7 @@ void write_low_sixteen_bits_to_ram_10445760(uint32_t param_1,ushort param_2)
  *   The role of uRam400403d8 is not determinable from the provided pseudocode.
  * @end */
 
-void write_low_sixteen_bits_to_ram_10445770(uint32_t param_1,ushort param_2)
+void osd_layer_write_csc_gain_1(uint32_t param_1,uint16_t param_2)
 
 {
   uRam400403d8 = param_2 & 0x3f3f;
@@ -1109,7 +1110,7 @@ void write_low_sixteen_bits_to_ram_10445770(uint32_t param_1,ushort param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void write_masked_value_to_ram(uint32_t param_1,ushort param_2)
+void osd_layer_write_csc_gain_2(uint32_t param_1,uint16_t param_2)
 
 {
   uRam400403da = param_2 & 0x3f3f;
@@ -1130,7 +1131,7 @@ void write_masked_value_to_ram(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint read_masked_register_40040308(uint32_t param_x0)
+uint32_t osd_layer_a_read_y_base(uint32_t param_x0)
 
 {
   return _DAT_40040308 & 0x3ffffff0;
@@ -1143,7 +1144,7 @@ uint read_masked_register_40040308(uint32_t param_x0)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint read_dat_40040328_masked(void)
+uint32_t osd_layer_b_read_y_base(void)
 
 {
   return _DAT_40040328 & 0xffffff0;
@@ -1156,7 +1157,7 @@ uint read_dat_40040328_masked(void)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_10445b00(uint32_t param_x0)
+uint16_t osd_layer_read_global_alpha(uint32_t param_x0)
 
 {
   uint16_t uVar1;

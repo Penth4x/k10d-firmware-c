@@ -11,6 +11,7 @@
 #include "dbg_lcd_console.h"
 #include "service_registry.h"
 #include "lcd_timing_driver.h"
+#include "osd_layer_regs_driver.h"
 
 /* @k10d dbg_lcd_console_init_panel @ 0x104854fc
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -67,7 +68,7 @@ void dbg_lcd_console_init_fb_geom(void)
   uRam800102ce = 0x1e0;
   pvVar2 = (void *)service_registry_get_instance();
   _DAT_800102bc/*SDRAM*/ = service_registry_lookup(pvVar2,0xa3);
-  uRam800102b4 = read_dat_40040328_masked();
+  uRam800102b4 = osd_layer_b_read_y_base();
   uRam800102b4 = uRam800102b4 | 0x80000000/*SDRAM*/;
   _DAT_800102a0/*SDRAM*/ = uRam800102b4;
   iVar1 = ((int)(uint)uRam800102cc >> 1) * ((int)(uint)uRam800102ce >> 1);
@@ -193,7 +194,7 @@ void dbg_lcd_console_init_fb_pools(void)
   _DAT_800102ac/*SDRAM*/ = (uintptr_t)(puRam800102dc + 0x70800);
   puRam800102b0 = puRam800102b8;
   lcd_timing_soft_reset(uRam800102c0);
-  reset_object_fields_to_defaults(_DAT_800102bc/*SDRAM*/);
+  osd_layer_reset_defaults(_DAT_800102bc/*SDRAM*/);
   lcd_timing_disable_output(uRam800102c0);
   dbg_lcd_console_bind_layer_b();
   dbg_lcd_console_flush_display();
@@ -209,7 +210,7 @@ void dbg_lcd_console_init_fb_pools(void)
 void dbg_lcd_console_flush_display(void)
 
 {
-  call_two_param_helpers(_DAT_800102bc/*SDRAM*/);
+  osd_layer_b_enable_default_alpha(_DAT_800102bc/*SDRAM*/);
   return;
 }
 
@@ -222,7 +223,7 @@ void dbg_lcd_console_flush_display(void)
 void dbg_lcd_console_bind_layer_b(void)
 
 {
-  write_three_config_values(_DAT_800102bc/*SDRAM*/,uRam800102b0);
+  osd_layer_a_set_frame(_DAT_800102bc/*SDRAM*/,uRam800102b0);
   display_set_layer_b_frame(_DAT_800102bc/*SDRAM*/,_DAT_800102a0/*SDRAM*/);
   return;
 }
@@ -248,7 +249,7 @@ void dbg_lcd_console_set_bg_color(uint param_1)
   int iVar1;
   
   iVar1 = (param_1 & 0xffff) * 3;
-  FUN_104454b8
+  osd_layer_a_write_border_color
             (_DAT_800102bc/*SDRAM*/,
              CONCAT21(CONCAT11(*(uint8_t *)(iVar1 + 0x105ab968/*ROM*/),
                                *(uint8_t *)(iVar1 + 0x105ab96a/*ROM*/)),
@@ -275,7 +276,7 @@ void dbg_lcd_console_set_mode_lcd(void)
 {
   gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)pvRam800102c8));
   lcd_timing_configure_lcd_ntsc(uRam800102c0);
-  call_subroutine_with_0x8000(_DAT_800102bc/*SDRAM*/);
+  osd_layer_latch_output_mode_8000(_DAT_800102bc/*SDRAM*/);
   return;
 }
 
@@ -297,7 +298,7 @@ void dbg_lcd_console_set_mode_ntsc(void)
 {
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((void *)pvRam800102c8));
   lcd_timing_configure_mode_1(uRam800102c0);
-  call_helper_with_0x4000_104453da(_DAT_800102bc/*SDRAM*/);
+  osd_layer_latch_output_mode_4000(_DAT_800102bc/*SDRAM*/);
   return;
 }
 
@@ -319,7 +320,7 @@ void dbg_lcd_console_set_mode_pal(void)
 {
   gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)pvRam800102c8));
   lcd_timing_configure_mode_0(uRam800102c0);
-  call_helper_with_0xc000_104453e6(_DAT_800102bc/*SDRAM*/);
+  osd_layer_latch_output_mode_c000(_DAT_800102bc/*SDRAM*/);
   return;
 }
 
@@ -393,7 +394,7 @@ void dbg_lcd_console_enable_panel(void)
 {
   int iVar1;
   
-  reset_display_layer_registers_104452ba(_DAT_800102bc/*SDRAM*/);
+  osd_layer_configure_progressive_640x480(_DAT_800102bc/*SDRAM*/);
   iVar1 = lcd_timing_read_output_status(uRam800102c0);
   if ((iVar1 != 0xc0) && (lcd_timing_enable_output(uRam800102c0), cRam800102da != '\x01')) {
     dbg_lcd_console_init_panel();
@@ -426,7 +427,7 @@ void dbg_lcd_console_close(void)
     dispatch_on_flag_param((void *)(pvRam800102c4),(int)(0));
     check_kernel_call_success_10459fea(0x32);
   }
-  call_two_initializers_with_zero(_DAT_800102bc/*SDRAM*/);
+  osd_layer_disable_layers_ab(_DAT_800102bc/*SDRAM*/);
   lcd_timing_disable_output(uRam800102c0);
   return;
 }

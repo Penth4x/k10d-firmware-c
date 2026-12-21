@@ -14,6 +14,7 @@
 #include "globals.h"
 
 #include "funcs.h"
+#include "osd_layer_regs_driver.h"
 #include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "osd_display_driver.h"
@@ -30,7 +31,7 @@
 void osd_blitter_set_stride(void *disp_ctx)
 
 {
-  store_param2_to_dat_400403d4(*(uint32_t *)((char *)disp_ctx + 0x14),0xff00);
+  osd_layer_write_global_alpha(*(uint32_t *)((char *)disp_ctx + 0x14),0xff00);
   return;
 }
 

@@ -4,6 +4,7 @@
 #include "object_base.h"
 #include "display_engine_subsys_mgr.h"
 #include "lcd_timing_driver.h"
+#include "osd_layer_regs_driver.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -61,9 +62,9 @@ void display_engine_subsys_mgr_init_drivers(DisplayEngineSubsysMgr *self)
         ok = drv_vcall_init(self->engine_drv);
     }
     if (ok != 0U) {
-        cls_105a16c8 *lyr = (cls_105a16c8 *)heap_alloc((void *)0x10);
-        if (lyr != (cls_105a16c8 *)0) {
-            cls_105a16c8_new(lyr);
+        OsdLayerRegsDriver *lyr = (OsdLayerRegsDriver *)heap_alloc((void *)sizeof(OsdLayerRegsDriver));
+        if (lyr != (OsdLayerRegsDriver *)0) {
+            osd_layer_regs_driver_new(lyr);
         }
         self->layer_drv = (ServiceBase *)(void *)lyr;
         irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)lyr, 0xa3);
