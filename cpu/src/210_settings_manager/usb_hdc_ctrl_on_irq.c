@@ -14,14 +14,14 @@
 #include "globals.h"
 #include "funcs.h"
 
-void check_and_handle_condition(cls_105b71d4 *param_1)
+void usb_hdc_ctrl_on_irq(cls_105b71d4 *param_1)
 
 {
   int iVar1;
   
-  iVar1 = process_event_flags(param_1);
+  iVar1 = usb_hdc_ctrl_handle_bus_irq(param_1);
   if (iVar1 == 0) {
-    dispatch_pending_event_flags_104ab7f0(param_1);
+    usb_hdc_ctrl_handle_ep_irqs(param_1);
   }
   return;
 }

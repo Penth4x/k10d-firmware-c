@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2)
+uint8_t usb_hdc_ctrl_connect(cls_105b71d4 *param_1,int param_2)
 
 {
   uint uVar1;
@@ -33,12 +33,12 @@ uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2)
     *(uint *)param_1->field_0x24 = *(uint *)param_1->field_0x24 | 8;
     puVar3 = (uint *)param_1->field_0x24;
     *puVar4 = 0xffffffff;
-    iVar2 = check_flag_match_in_array(param_1,puVar3,0,8,*puVar4);
+    iVar2 = usb_hdc_ctrl_poll_reg_bits(param_1,puVar3,0,8,*puVar4);
     if (iVar2 != 0) {
       *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffbfff;
       puVar3 = (uint *)param_1->field_0x2c;
       *puVar4 = 0xffffffff;
-      iVar2 = check_flag_match_in_array(param_1,puVar3,0,0x8000,*puVar4);
+      iVar2 = usb_hdc_ctrl_poll_reg_bits(param_1,puVar3,0,0x8000,*puVar4);
       if (iVar2 != 0) {
         uVar1 = *(uint *)param_1->field_0x28 & 0xfffffffc;
         if (param_2 == 1) {
@@ -47,7 +47,7 @@ uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2)
         *(uint *)param_1->field_0x28 = uVar1;
         (((vtbl_entry*)(param_1->field_0x4))[3].fn)
                   ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[3].adj,0);
-        clear_object_flags(param_1,param_2);
+        usb_hdc_ctrl_apply_speed_and_unmask(param_1,param_2);
         param_1->field_0x17 = 1;
         *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 & 0xffffffdf;
       }

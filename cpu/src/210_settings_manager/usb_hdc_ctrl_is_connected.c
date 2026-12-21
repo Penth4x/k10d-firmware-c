@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_byte_at_offset_0x17(cls_105b71d4 *param_1)
+uint8_t usb_hdc_ctrl_is_connected(cls_105b71d4 *param_1)
 
 {
   return param_1->field_0x17;

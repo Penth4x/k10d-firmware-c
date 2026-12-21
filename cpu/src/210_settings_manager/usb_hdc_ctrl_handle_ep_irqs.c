@@ -18,7 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t dispatch_pending_event_flags_104ab7f0(void *param_1)
+uint32_t usb_hdc_ctrl_handle_ep_irqs(void *param_1)
 
 {
   int *piVar1;

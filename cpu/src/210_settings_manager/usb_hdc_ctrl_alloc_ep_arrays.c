@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t allocate_buffer_arrays(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_alloc_ep_arrays(cls_105b71d4 *param_1)
 
 {
   uint32_t uVar1;

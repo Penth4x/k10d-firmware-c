@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void zero_and_release_three_buffers(cls_105b71d4 *param_1)
+void usb_hdc_ctrl_free_ep_arrays(cls_105b71d4 *param_1)
 
 {
   uint uVar1;

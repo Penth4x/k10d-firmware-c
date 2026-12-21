@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t process_event_flags(void *param_1)
+uint32_t usb_hdc_ctrl_handle_bus_irq(void *param_1)
 
 {
   uint32_t uVar1;
@@ -21,7 +21,7 @@ uint32_t process_event_flags(void *param_1)
   if ((uVar3 & 0x10000000/*ROM*/) != 0) {
     iVar2 = (((vtbl_entry*)(*(int *)((int)param_1 + 4)))[8].fn)
                       ((int)((vtbl_entry*)(*(int *)((int)param_1 + 4)))[8].adj + (int)param_1);
-    clear_object_flags(param_1,iVar2);
+    usb_hdc_ctrl_apply_speed_and_unmask(param_1,iVar2);
     if (*(char *)((int)param_1 + 0x16) == '\0') {
       *(uint8_t *)((int)param_1 + 0x16) = 1;
       invoke_virtual_slot_5_104acd10(param_1,iVar2);

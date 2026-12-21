@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b71d4_delete(cls_105b71d4 *param_1,uint param_2)
+void usb_hdc_ctrl_delete(cls_105b71d4 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_105b71d4 *)0x0) {

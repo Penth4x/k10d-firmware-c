@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t set_object_flag_bits_104ab4d4(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_enable_irqs(cls_105b71d4 *param_1)
 
 {
   *(uint *)param_1->field_0x28 = *(uint *)param_1->field_0x28 | 0xff000000;

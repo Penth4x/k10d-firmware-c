@@ -10758,9 +10758,9 @@
 	.SECTION	FP_105b6ed0, CONST, LOCATE=0x105b6ed0
 	.DATA.L	_battery_monitor_on_batt_reply
 	.SECTION	FP_105b7230, CONST, LOCATE=0x105b7230
-	.DATA.L	_cls_105b71d4_delete
+	.DATA.L	_usb_hdc_ctrl_delete
 	.SECTION	FP_105b7238, CONST, LOCATE=0x105b7238
-	.DATA.L	_check_and_handle_condition
+	.DATA.L	_usb_hdc_ctrl_on_irq
 	.SECTION	FP_105b7240, CONST, LOCATE=0x105b7240
 	.DATA.L	_set_next_pointer_if_null
 	.SECTION	FP_105b7248, CONST, LOCATE=0x105b7248

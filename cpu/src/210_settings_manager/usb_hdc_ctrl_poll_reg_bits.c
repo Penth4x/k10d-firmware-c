@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t check_flag_match_in_array(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5)
+uint32_t usb_hdc_ctrl_poll_reg_bits(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5)
 
 {
   uint uVar1;

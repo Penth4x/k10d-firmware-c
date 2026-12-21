@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t query_virtual_state_flag(cls_105b71d4 *param_1)
+uint32_t usb_hdc_ctrl_get_speed(cls_105b71d4 *param_1)
 
 {
   int iVar1;

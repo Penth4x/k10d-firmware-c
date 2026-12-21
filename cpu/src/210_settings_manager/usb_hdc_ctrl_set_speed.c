@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void update_state_and_copy_table(int param_1,int param_2)
+void usb_hdc_ctrl_set_speed(int param_1,int param_2)
 
 {
   byte bVar1;
@@ -28,7 +28,7 @@ void update_state_and_copy_table(int param_1,int param_2)
       } while (bVar1 < 5);
       **(uint **)(param_1 + 0x24) = **(uint **)(param_1 + 0x24) & 0xfffeffff;
     }
-    invoke_virtual_on_two_object_lists(param_1,param_2);
+    usb_hdc_ctrl_notify_eps_speed(param_1,param_2);
   }
   return;
 }

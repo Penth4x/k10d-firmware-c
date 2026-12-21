@@ -6546,23 +6546,23 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b71d4_delete
+	.DATA.L	_usb_hdc_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_buffer_arrays
+	.DATA.L	_usb_hdc_ctrl_alloc_ep_arrays
 	.DATA.L	0x00000000
-	.DATA.L	_set_object_flag_bits_104ab4d4
+	.DATA.L	_usb_hdc_ctrl_enable_irqs
 	.DATA.L	0x00000000
-	.DATA.L	_zero_and_release_three_buffers
+	.DATA.L	_usb_hdc_ctrl_free_ep_arrays
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_5
+	.DATA.L	_usb_hdc_ctrl_connect
 	.DATA.L	0x00000000
-	.DATA.L	_set_object_flags_and_call_virtual
+	.DATA.L	_usb_hdc_ctrl_disconnect
 	.DATA.L	0x00000000
-	.DATA.L	_read_byte_at_offset_0x17
+	.DATA.L	_usb_hdc_ctrl_is_connected
 	.DATA.L	0x00000000
-	.DATA.L	_query_virtual_state_flag
+	.DATA.L	_usb_hdc_ctrl_get_speed
 	.DATA.L	0x00000000
-	.DATA.L	_check_and_handle_condition
+	.DATA.L	_usb_hdc_ctrl_on_irq
 	.SECTION	VT_105b7288, CONST, LOCATE=0x105b7288
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

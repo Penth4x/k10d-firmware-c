@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void invoke_virtual_on_two_object_lists(int param_1,uint32_t param_2)
+void usb_hdc_ctrl_notify_eps_speed(int param_1,uint32_t param_2)
 
 {
   int *piVar1;

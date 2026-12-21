@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-int cls_105b71d4_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3)
+int usb_hdc_ctrl_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3)
 
 {
   if ((param_1 != (cls_105b71d4 *)0x0) || (param_1 = (cls_105b71d4 *)heap_alloc((void *)0x54), (cls_105b73a8 *)param_1 != (cls_105b73a8 *)0x0)) {
