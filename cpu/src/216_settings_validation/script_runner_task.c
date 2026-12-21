@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "script_parser.h"
 #include "script_file_loader.h"
 #include "script_key_monitor.h"
 #include "script_runner_task.h"
