@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 
 void update_six_settings_from_calcs(int param_1, uint32_t param_2, uint32_t param_3, uint32_t param_x3)

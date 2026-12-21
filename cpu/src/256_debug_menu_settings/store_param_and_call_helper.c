@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "cpucom_cam_ctrl.h"
 void store_param_and_call_helper(int param_1,uint32_t param_2,uint32_t param_3)
 
 {

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "cpucom_cam_ctrl.h"
 void forward_two_fields_to_helper_104341e4(int param_1)
 
 {

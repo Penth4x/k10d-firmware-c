@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 
 void set_setting_and_notify_object(int param_1,int param_2)

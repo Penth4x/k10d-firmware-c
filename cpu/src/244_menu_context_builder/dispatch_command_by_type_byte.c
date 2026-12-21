@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 

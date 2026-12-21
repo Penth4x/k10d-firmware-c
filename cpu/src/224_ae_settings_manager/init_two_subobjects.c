@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "cpucom_cam_ctrl.h"
 void init_two_subobjects(cls_105b931c *param_1)
 
 {

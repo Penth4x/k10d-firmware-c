@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "cpucom_cam_ctrl.h"
 uint32_t wait_for_sensor_ready_and_trigger(int param_1,int param_2)
 
 {

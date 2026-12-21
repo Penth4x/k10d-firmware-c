@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 
 void update_three_settings_by_mode(int param_1,uint32_t param_2,int param_3)

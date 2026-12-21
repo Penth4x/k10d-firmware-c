@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 
 uint32_t apply_settings_and_dispatch(int param_1,int param_2,int param_3)

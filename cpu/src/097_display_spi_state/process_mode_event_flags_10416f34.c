@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_channel_mgr.h"

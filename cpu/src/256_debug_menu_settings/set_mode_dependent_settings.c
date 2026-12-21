@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
 
 /* WARNING: Instruction at (ram,0x104f09ac) overlaps instruction at (ram,0x104f09aa)
