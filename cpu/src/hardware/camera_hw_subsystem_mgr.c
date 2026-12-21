@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_engine_400d_driver.h"
 #include "object_base.h"
 #include "camera_hw_subsystem_mgr.h"
 
@@ -56,7 +57,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     cls_105a2388 *d5;
     cls_105a2450 *d6;
     cls_105a2524 *d7;
-    cls_105a1e3c *d8;
+    ImgEngine400dDriver *d8;
     cls_105a2728 *d9;
     cls_105a27a8 *d10;
     cls_105a2820 *d11;
@@ -147,9 +148,9 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[7]);
     }
 
-    d8 = (cls_105a1e3c *)heap_alloc((void *)0x10);
-    if (d8 != (cls_105a1e3c *)0) {
-        cls_105a1e3c_new(d8);
+    d8 = (ImgEngine400dDriver *)heap_alloc((void *)sizeof(ImgEngine400dDriver));
+    if (d8 != (ImgEngine400dDriver *)0) {
+        img_engine_400d_new(d8);
     }
     self->drivers[8] = (ServiceBase *)(void *)d8;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d8, 0xc2);

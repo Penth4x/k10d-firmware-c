@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_engine_400d_driver.h"
 
 void write_exposure_params_to_mmio(int param_1,uint8_t *param_2)
 
@@ -26,10 +27,10 @@ void write_exposure_params_to_mmio(int param_1,uint8_t *param_2)
   uint32_t uVar4;
   int iVar5;
   
-  FUN_1044cf6e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(*param_2));
-  FUN_1044cfb4((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[1]));
-  FUN_1044d02a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[2]));
-  FUN_1044d06a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[3]));
+  img_engine_400d_set_ctrl02_field_a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(*param_2));
+  img_engine_400d_set_ctrl02_field_b((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[1]));
+  img_engine_400d_set_ctrl02_field_c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[2]));
+  img_engine_400d_set_ctrl02_field_d((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (int)(param_2[3]));
   iVar5 = *(int *)(param_2 + 4);
   if (iVar5 == 0) {
     uVar4 = 0;
@@ -44,46 +45,46 @@ void write_exposure_params_to_mmio(int param_1,uint8_t *param_2)
     if (iVar5 != 3) goto LAB_104ef552;
     uVar4 = 0x200;
   }
-  FUN_1044cffa((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar4));
+  img_engine_400d_set_ctrl02_mode((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar4));
 LAB_104ef552:
-  FUN_1044d0ec((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 8)));
-  FUN_1044d10a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 10)));
-  FUN_1044d128((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0xc)));
-  FUN_1044d14c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x10)));
-  FUN_1044d170((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x14)));
-  FUN_1044d192((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x18)));
-  FUN_1044d1b6((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x1c)));
-  FUN_1044d1da((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x20)));
-  FUN_1044d1fe((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x24)));
-  FUN_1044d20e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x26)));
-  FUN_1044d21e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x28)));
-  FUN_1044d22e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x2a)));
-  FUN_1044d286((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x2c)));
-  FUN_1044d296((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x2e)));
-  FUN_1044d2a6((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x30)));
-  FUN_1044d2b6((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x32)));
+  img_engine_400d_set_reg_0010((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 8)));
+  img_engine_400d_set_reg_0012((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 10)));
+  img_engine_400d_set_reg_0014((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0xc)));
+  img_engine_400d_set_reg_0018((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x10)));
+  img_engine_400d_set_reg_0020((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x14)));
+  img_engine_400d_set_reg_0024((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x18)));
+  img_engine_400d_set_reg_0028((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x1c)));
+  img_engine_400d_set_reg_002c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint)(*(uint32_t *)(param_2 + 0x20)));
+  img_engine_400d_set_reg_0040((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x24)));
+  img_engine_400d_set_reg_0042((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x26)));
+  img_engine_400d_set_reg_0044((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x28)));
+  img_engine_400d_set_reg_0046((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x2a)));
+  img_engine_400d_set_reg_0048((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x2c)));
+  img_engine_400d_set_reg_004a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x2e)));
+  img_engine_400d_set_reg_004c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x30)));
+  img_engine_400d_set_reg_004e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*(uint16_t *)(param_2 + 0x32)));
   uVar4 = *(uint32_t *)(param_1 + 0x10);
   uVar1 = param_2[0x34];
   uVar2 = param_2[0x35];
   uVar3 = param_2[0x36];
-  FUN_1044d3de((uint32_t)(uVar4), (ushort)(uVar1), (short)(uVar2), (short)(uVar3), (byte)(param_2[0x37]));
-  FUN_1044d316((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x38) >> 0x10));
-  FUN_1044d320((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x38) & 0xffff));
-  FUN_1044d33e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x3c) >> 0x10));
-  FUN_1044d348((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x3c) & 0xffff));
-  FUN_1044d352((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x40) >> 0x10));
-  FUN_1044d35c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x40) & 0xffff));
-  FUN_1044d366((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x44) >> 0x10));
-  FUN_1044d370((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x44) & 0xffff));
-  FUN_1044d37a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x48) >> 0x10));
-  FUN_1044d384((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x48) & 0xffff));
-  FUN_1044d456((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4c]));
-  FUN_1044d46a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4e]));
-  FUN_1044d47e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x50]));
-  FUN_1044d492((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x52]));
-  FUN_1044d460((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4d]));
-  FUN_1044d474((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4f]));
-  FUN_1044d488((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x51]));
-  FUN_1044d49c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x53]));
+  img_engine_400d_set_regs_0070_0072((uint32_t)(uVar4), (ushort)(uVar1), (short)(uVar2), (short)(uVar3), (byte)(param_2[0x37]));
+  img_engine_400d_set_reg_0050((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x38) >> 0x10));
+  img_engine_400d_set_reg_0052((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x38) & 0xffff));
+  img_engine_400d_set_reg_0060((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x3c) >> 0x10));
+  img_engine_400d_set_reg_0062((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x3c) & 0xffff));
+  img_engine_400d_set_reg_0064((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x40) >> 0x10));
+  img_engine_400d_set_reg_0066((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x40) & 0xffff));
+  img_engine_400d_set_reg_0068((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x44) >> 0x10));
+  img_engine_400d_set_reg_006a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x44) & 0xffff));
+  img_engine_400d_set_reg_006c((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x48) >> 0x10));
+  img_engine_400d_set_reg_006e((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint16_t)(*(uint *)(param_2 + 0x48) & 0xffff));
+  img_engine_400d_set_reg_0074((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4c]));
+  img_engine_400d_set_reg_0075((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4e]));
+  img_engine_400d_set_reg_0076((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x50]));
+  img_engine_400d_set_reg_0077((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x52]));
+  img_engine_400d_set_reg_0078((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4d]));
+  img_engine_400d_set_reg_0079((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x4f]));
+  img_engine_400d_set_reg_007a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x51]));
+  img_engine_400d_set_reg_007b((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint8_t)(param_2[0x53]));
   return;
 }

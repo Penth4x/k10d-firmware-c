@@ -3998,11 +3998,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1e3c_delete
+	.DATA.L	_img_engine_400d_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1044cf2c
+	.DATA.L	_img_engine_400d_init_noop
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_1044cf30
+	.DATA.L	_img_engine_400d_start_noop
 	.SECTION	VT_105a1f0c, CONST, LOCATE=0x105a1f0c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

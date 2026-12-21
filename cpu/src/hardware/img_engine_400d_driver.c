@@ -1,4 +1,4 @@
-/* Milestone Target #100 Phase A: ImgEngine400dDriver (cls_105a1e3c) verbatim consolidation (50 -> 1).
+/* Milestone Target #100 Phase B: ImgEngine400dDriver (cls_105a1e3c, 0x10 B, 50 typed methods).
  * 0x1044ceaa..0x1044d49c (Milbeaut M-4 0x400d0000..0x400d007b image-engine MMIO controller, service 0xc2)
  * consolidated from cpu/src/126_companion_spi_driver/.
  */
@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "irq_driver_base.h"
 #include "irq_dispatcher.h"
+#include "img_engine_400d_driver.h"
 
 /* @k10d cls_105a1e3c_new @ 0x1044ceaa
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a1e3c; returns param_1)
@@ -18,15 +19,15 @@
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a1e3c; returns param_1
  * @end */
 
-cls_1059e2e0 * cls_105a1e3c_new(cls_105a1e3c *param_1)
+ImgEngine400dDriver *img_engine_400d_new(ImgEngine400dDriver *self)
 
 {
-  if ((param_1 != (cls_105a1e3c *)0x0) || (param_1 = (cls_105a1e3c *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a1e3c/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a1e6c/*ROM*/;
+  if ((self != (ImgEngine400dDriver *)0x0) || (self = (ImgEngine400dDriver *)heap_alloc((void *)sizeof(ImgEngine400dDriver)), self != (ImgEngine400dDriver *)0x0)) {
+    irq_source_driver_base_new(&self->base);
+    self->base.base.vtable = 0x105a1e3c/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1e6c/*ROM*/;
   }
-  return (cls_1059e2e0 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105a1e3c_delete @ 0x1044ceea
@@ -39,15 +40,15 @@ cls_1059e2e0 * cls_105a1e3c_new(cls_105a1e3c *param_1)
  *   VERIFIED: stores vtable 0x105a1e3c to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a1e3c_delete(cls_105a1e3c *param_1,uint param_2)
+void img_engine_400d_delete(ImgEngine400dDriver *self, uint flags)
 
 {
-  if (param_1 != (cls_105a1e3c *)0x0) {
-    param_1->field_0x4 = 0x105a1e3c/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a1e6c/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ImgEngine400dDriver *)0x0) {
+    self->base.base.vtable = 0x105a1e3c/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1e6c/*ROM*/;
+    irq_source_driver_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -64,7 +65,7 @@ void cls_105a1e3c_delete(cls_105a1e3c *param_1,uint param_2)
  *   implementation for an interface method.
  * @end */
 
-uint32_t return_true_stub_1044cf2c(void)
+uint32_t img_engine_400d_init_noop(void)
 
 {
   return 1;
@@ -75,7 +76,7 @@ uint32_t return_true_stub_1044cf2c(void)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t return_one_stub_1044cf30(void)
+uint32_t img_engine_400d_start_noop(void)
 
 {
   return 1;
@@ -88,7 +89,7 @@ uint32_t return_one_stub_1044cf30(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1044cf34(uint32_t param_1)
+uint32_t img_engine_400d_shutdown_noop(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -106,10 +107,10 @@ uint32_t empty_stub_1044cf34(uint32_t param_1)
  *   a virtual call on a sub-object or member at offset 8.
  * @end */
 
-void call_virtual_slot_two_on_offset_1044cf36(cls_105a1e3c *param_1,uint32_t param_2)
+void img_engine_400d_dispatch_irq(ImgEngine400dDriver *self, uint32_t irq_arg)
 
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
   return;
 }
 
@@ -118,7 +119,7 @@ void call_virtual_slot_two_on_offset_1044cf36(cls_105a1e3c *param_1,uint32_t par
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void set_ram400d0000_flag(uint32_t param_1,int param_2)
+void img_engine_400d_set_enable(uint32_t param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -142,7 +143,7 @@ void set_ram400d0000_flag(uint32_t param_1,int param_2)
  *   sRam400d0000 is not determinable from the provided context.
  * @end */
 
-bool check_ram400d0000_sign_bit(uint32_t param_x0)
+bool img_engine_400d_is_enabled(uint32_t param_x0)
 
 {
   return sRam400d0000 < 0;
@@ -155,7 +156,7 @@ bool check_ram400d0000_sign_bit(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044cf6e(uint32_t param_1,int param_2)
+void img_engine_400d_set_ctrl02_field_a(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -176,7 +177,7 @@ void FUN_1044cf6e(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044cfb4(uint32_t param_1,int param_2)
+void img_engine_400d_set_ctrl02_field_b(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -197,7 +198,7 @@ void FUN_1044cfb4(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044cffa(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_ctrl02_mode(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -214,7 +215,7 @@ void FUN_1044cffa(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d02a(uint32_t param_1,int param_2)
+void img_engine_400d_set_ctrl02_field_c(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -235,7 +236,7 @@ void FUN_1044d02a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d06a(uint32_t param_1,int param_2)
+void img_engine_400d_set_ctrl02_field_d(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -256,7 +257,7 @@ void FUN_1044d06a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d0aa(uint32_t param_x0)
+void img_engine_400d_start_trigger(uint32_t param_x0)
 
 {
   ushort uVar1;
@@ -273,7 +274,7 @@ void FUN_1044d0aa(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d0c2(uint32_t param_x0)
+void img_engine_400d_stop_trigger(uint32_t param_x0)
 
 {
   ushort uVar1;
@@ -290,7 +291,7 @@ void FUN_1044d0c2(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d0ec(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0010(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0010 = param_2 & 0x7e0;
@@ -304,7 +305,7 @@ void FUN_1044d0ec(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d10a(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0012(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0012 = param_2 & 0xff0;
@@ -318,7 +319,7 @@ void FUN_1044d10a(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d128(uint32_t param_1,uint param_2)
+void img_engine_400d_set_reg_0014(uint32_t param_1,uint param_2)
 
 {
   DAT_400d0014 = param_2 & 0x3ffffff0;
@@ -332,7 +333,7 @@ void FUN_1044d128(uint32_t param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d14c(uint32_t param_1,uint param_2)
+void img_engine_400d_set_reg_0018(uint32_t param_1,uint param_2)
 
 {
   DAT_400d0018 = param_2 & 0x3ffffff0;
@@ -346,7 +347,7 @@ void FUN_1044d14c(uint32_t param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d170(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0020(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0020 = param_2 & 0x1fe0;
@@ -360,7 +361,7 @@ void FUN_1044d170(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d192(uint32_t param_1,uint param_2)
+void img_engine_400d_set_reg_0024(uint32_t param_1,uint param_2)
 
 {
   DAT_400d0024 = param_2 & 0x3ffffff0;
@@ -374,7 +375,7 @@ void FUN_1044d192(uint32_t param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d1b6(uint32_t param_1,uint param_2)
+void img_engine_400d_set_reg_0028(uint32_t param_1,uint param_2)
 
 {
   DAT_400d0028 = param_2 & 0x3ffffff0;
@@ -388,7 +389,7 @@ void FUN_1044d1b6(uint32_t param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d1da(uint32_t param_1,uint param_2)
+void img_engine_400d_set_reg_002c(uint32_t param_1,uint param_2)
 
 {
   DAT_400d002c = param_2 & 0x3ffffff0;
@@ -402,7 +403,7 @@ void FUN_1044d1da(uint32_t param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d1fe(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0040(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0040 = param_2 & 0x1ff;
@@ -416,7 +417,7 @@ void FUN_1044d1fe(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d20e(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0042(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0042 = param_2 & 0x1ff;
@@ -430,7 +431,7 @@ void FUN_1044d20e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d21e(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0044(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0044 = param_2 & 0x1ff;
@@ -444,7 +445,7 @@ void FUN_1044d21e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d22e(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0046(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0046 = param_2 & 0x1ff;
@@ -458,7 +459,7 @@ void FUN_1044d22e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d286(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_0048(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d0048 = param_2 & 0x7ff;
@@ -472,7 +473,7 @@ void FUN_1044d286(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d296(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_004a(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d004a = param_2 & 0x7ff;
@@ -486,7 +487,7 @@ void FUN_1044d296(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d2a6(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_004c(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d004c = param_2 & 0x7ff;
@@ -500,7 +501,7 @@ void FUN_1044d2a6(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d2b6(uint32_t param_1,ushort param_2)
+void img_engine_400d_set_reg_004e(uint32_t param_1,ushort param_2)
 
 {
   DAT_400d004e = param_2 & 0x7ff;
@@ -514,7 +515,7 @@ void FUN_1044d2b6(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d316(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0050(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0050 = param_2;
@@ -528,7 +529,7 @@ void FUN_1044d316(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d320(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0052(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0052 = param_2;
@@ -542,7 +543,7 @@ void FUN_1044d320(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d33e(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0060(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0060 = param_2;
@@ -556,7 +557,7 @@ void FUN_1044d33e(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d348(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0062(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0062 = param_2;
@@ -570,7 +571,7 @@ void FUN_1044d348(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d352(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0064(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0064 = param_2;
@@ -584,7 +585,7 @@ void FUN_1044d352(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d35c(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0066(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0066 = param_2;
@@ -598,7 +599,7 @@ void FUN_1044d35c(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d366(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_0068(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d0068 = param_2;
@@ -612,7 +613,7 @@ void FUN_1044d366(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d370(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_006a(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d006a = param_2;
@@ -626,7 +627,7 @@ void FUN_1044d370(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d37a(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_006c(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d006c = param_2;
@@ -640,7 +641,7 @@ void FUN_1044d37a(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d384(uint32_t param_1,uint16_t param_2)
+void img_engine_400d_set_reg_006e(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_400d006e = param_2;
@@ -654,7 +655,7 @@ void FUN_1044d384(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d3de(uint32_t param_1,ushort param_2,short param_3,short param_4,byte param_5)
+void img_engine_400d_set_regs_0070_0072(uint32_t param_1,ushort param_2,short param_3,short param_4,byte param_5)
 
 {
   ushort uVar1;
@@ -677,7 +678,7 @@ void FUN_1044d3de(uint32_t param_1,ushort param_2,short param_3,short param_4,by
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d456(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_0074(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d0074 = param_2;
@@ -691,7 +692,7 @@ void FUN_1044d456(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d460(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_0078(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d0078 = param_2;
@@ -705,7 +706,7 @@ void FUN_1044d460(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d46a(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_0075(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d0075 = param_2;
@@ -719,7 +720,7 @@ void FUN_1044d46a(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d474(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_0079(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d0079 = param_2;
@@ -733,7 +734,7 @@ void FUN_1044d474(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d47e(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_0076(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d0076 = param_2;
@@ -747,7 +748,7 @@ void FUN_1044d47e(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d488(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_007a(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d007a = param_2;
@@ -761,7 +762,7 @@ void FUN_1044d488(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d492(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_0077(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d0077 = param_2;
@@ -775,7 +776,7 @@ void FUN_1044d492(uint32_t param_1,uint8_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044d49c(uint32_t param_1,uint8_t param_2)
+void img_engine_400d_set_reg_007b(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_400d007b = param_2;

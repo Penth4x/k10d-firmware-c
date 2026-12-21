@@ -8262,13 +8262,13 @@
 	.SECTION	FP_105a1e10, CONST, LOCATE=0x105a1e10
 	.DATA.L	_free_object_if_flag_set_1044ce88
 	.SECTION	FP_105a1e60, CONST, LOCATE=0x105a1e60
-	.DATA.L	_empty_stub_1044cf34
+	.DATA.L	_img_engine_400d_shutdown_noop
 	.SECTION	FP_105a1e68, CONST, LOCATE=0x105a1e68
-	.DATA.L	_call_virtual_slot_two_on_offset_1044cf36
+	.DATA.L	_img_engine_400d_dispatch_irq
 	.SECTION	FP_105a1e78, CONST, LOCATE=0x105a1e78
-	.DATA.L	_cls_105a1e3c_delete
+	.DATA.L	_img_engine_400d_delete
 	.SECTION	FP_105a1e80, CONST, LOCATE=0x105a1e80
-	.DATA.L	_call_virtual_slot_two_on_offset_1044cf36
+	.DATA.L	_img_engine_400d_dispatch_irq
 	.SECTION	FP_105a1e88, CONST, LOCATE=0x105a1e88
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1e90, CONST, LOCATE=0x105a1e90
