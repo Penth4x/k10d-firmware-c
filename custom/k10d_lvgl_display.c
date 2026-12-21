@@ -57,6 +57,10 @@ static uint32_t g_fb_base;
 static uint32_t g_disp_layer_drv;
 static lv_display_t *g_disp;
 
+uint32_t k10d_lvgl_get_front_fb(void) {
+    return g_fb_addrs[g_back_idx ^ 1U];
+}
+
 static inline uint8_t clamp_u8(int32_t v) {
     if (v < 0) return 0;
     if (v > 255) return 255;

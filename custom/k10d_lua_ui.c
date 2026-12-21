@@ -87,6 +87,19 @@ extern void          FUN_1044e668(uint32_t self, uint16_t ctrl);
 extern void          FUN_1044e67c(uint32_t self, uint16_t *ccm9);
 extern void          set_dat_40100b00_flag(uint32_t self, int enable);
 extern void          FUN_1044ec74(uint32_t self, uint16_t *chroma9);
+/* OsdDisplayDriver + extra Companion CPU telemetry packets (cleaned) */
+extern uint32_t      osd_blitter_get_sensor(void);
+extern uint32_t      osd_display_driver_get_layer_a_fb(void *self);
+extern uint32_t      osd_display_driver_get_layer_b_fb(void *self);
+extern void          osd_display_driver_set_brightness(void *self, uint32_t level);
+extern uint32_t      k10d_lvgl_get_front_fb(void);
+extern void          cpucom_status_get_pkt_s(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_v(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_fh(void *status_ch, void *dst_pkt);
+extern void         *cpucom_temp_pkt_new(void *self);
+extern void         *cpucom_release_count_new(void *self);
+extern uint32_t      cpucom_release_count_get_value(void *self);
+extern void         *cpucom_lens_info_new(void *self);
 extern void         *sd_file_info_new(void *self);
 extern void          sd_file_info_delete(void *self, uint32_t flags);
 extern int           sdfs_locked_mount(void *sd_fs, const void *drive);
@@ -737,6 +750,69 @@ static int l_cam_prime_set_chroma(lua_State *L) {
     return 0;
 }
 
+/* Read live 3x3 12-bit signed Q2.10 CCM directly from Milbeaut PRIME MMIO 0x40100402..0x40100412 */
+static int l_cam_prime_eval_ccm(lua_State *L) {
+    int32_t r = (int32_t)luaL_checkinteger(L, 1);
+    int32_t g = (int32_t)luaL_checkinteger(L, 2);
+    int32_t b = (int32_t)luaL_checkinteger(L, 3);
+    int32_t m[9];
+    for (int i = 0; i < 9; i++) {
+        uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
+        m[i] = (raw & 0x800U) ? (int32_t)(raw | 0xfffff000U) : (int32_t)raw;
+    }
+    int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
+    int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
+    int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+    if (ro < 0) ro = 0; else if (ro > 255) ro = 255;
+    if (go < 0) go = 0; else if (go > 255) go = 255;
+    if (bo < 0) bo = 0; else if (bo > 255) bo = 255;
+    lua_pushinteger(L, (lua_Integer)(((uint32_t)ro << 16) | ((uint32_t)go << 8) | (uint32_t)bo));
+    return 1;
+}
+
+static int l_cam_display_info(lua_State *L) {
+    lua_newtable(L);
+    uint32_t blitter = osd_blitter_get_sensor();
+    void *drv = blitter ? *(void **)(uintptr_t)(blitter + 4U) : NULL;
+    uint32_t fb_a = drv ? osd_display_driver_get_layer_a_fb(drv) : 0U;
+    uint32_t fb_b = k10d_lvgl_get_front_fb();
+    lua_pushinteger(L, (lua_Integer)fb_a); lua_setfield(L, -2, "layer_a");
+    lua_pushinteger(L, (lua_Integer)fb_b); lua_setfield(L, -2, "layer_b");
+    return 1;
+}
+
+static int l_cam_set_lcd_brightness(lua_State *L) {
+    uint32_t lvl = (uint32_t)luaL_checkinteger(L, 1);
+    uint32_t blitter = osd_blitter_get_sensor();
+    void *drv = blitter ? *(void **)(uintptr_t)(blitter + 4U) : NULL;
+    if (drv) {
+        osd_display_driver_set_brightness(drv, lvl);
+    }
+    return 0;
+}
+
+static int l_cam_hw_sensors(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+    struct { uint32_t vt; uint8_t d[4]; } tp;
+    memset(&tp, 0, sizeof(tp));
+    cpucom_temp_pkt_new(&tp);
+    cpucom_status_get_pkt_s(st, &tp);
+    struct { uint32_t vt; uint8_t d[4]; } rc;
+    memset(&rc, 0, sizeof(rc));
+    cpucom_release_count_new(&rc);
+    cpucom_status_get_pkt_v(st, &rc);
+    struct { uint32_t vt; uint8_t d[72]; } ln;
+    memset(&ln, 0, sizeof(ln));
+    cpucom_lens_info_new(&ln);
+    cpucom_status_get_pkt_fh(st, &ln);
+    lua_pushinteger(L, (int8_t)tp.d[0]); lua_setfield(L, -2, "temp_c");
+    lua_pushinteger(L, (lua_Integer)cpucom_release_count_get_value(&rc)); lua_setfield(L, -2, "shutter_cnt");
+    lua_pushinteger(L, (int)ln.d[0]); lua_setfield(L, -2, "lens_id");
+    return 1;
+}
+
 /* ---- `ui` Lua module (thin LVGL 9.2 bindings) ---- */
 static int l_ui_clear(lua_State *L) {
     (void)L;
@@ -841,6 +917,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"mmio_read32",       l_cam_mmio_read32},
     {"prime_set_ccm",     l_cam_prime_set_ccm},
     {"prime_set_chroma",  l_cam_prime_set_chroma},
+    {"prime_eval_ccm",    l_cam_prime_eval_ccm},
+    {"display_info",      l_cam_display_info},
+    {"set_lcd_brightness",l_cam_set_lcd_brightness},
+    {"hw_sensors",        l_cam_hw_sensors},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -935,7 +1015,9 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  local nxt = ((cur - 1 + delta) % n) + 1\n"
 "  it.idx = nxt\n"
 "  if it.sid then\n"
-"    cam.setting_set(it.sid, (nxt - 1) + (it.offset or 0))\n"
+"    local val = (nxt - 1) + (it.offset or 0)\n"
+"    cam.setting_set(it.sid, val)\n"
+"    if it.sid == 0x98 then cam.set_lcd_brightness(val) end\n"
 "  end\n"
 "end\n"
 "\n"
@@ -1158,17 +1240,22 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  local cur = recipes[recipe_idx]\n"
 "  ui.box(366, 74, 260, 342, 0x161B24, cur.c1, 6, 2)\n"
-"  ui.label(cur.name, 382, 92, 0xFFFFFF, 20)\n"
-"  ui.label('Palette Swatch', 382, 130, 0x9AA5B4, 14)\n"
-"  ui.box(382, 152, 70, 40, cur.c1, 0xFFFFFF, 4, 1)\n"
-"  ui.box(460, 152, 70, 40, cur.c2, 0xFFFFFF, 4, 1)\n"
-"  ui.box(538, 152, 70, 40, cur.c3, 0xFFFFFF, 4, 1)\n"
-"  ui.label('Contrast:    ' .. cur.con, 382, 210, 0xECEFF4, 16)\n"
+"  ui.label(cur.name, 382, 88, 0xFFFFFF, 20)\n"
+"  ui.label('Live PRIME CCM Preview (MMIO)', 382, 118, 0x9AA5B4, 14)\n"
+"  local cc = {{0xc2,0x96,0x82},{0x62,0x7a,0x9d},{0x57,0x6c,0x43},{0xaf,0x36,0x3c},{0xe7,0xc7,0x1f},{0x38,0x3d,0x96}}\n"
+"  for pi, p in ipairs(cc) do\n"
+"    local px = 382 + (pi - 1) * 38\n"
+"    local src_c = (p[1] << 16) | (p[2] << 8) | p[3]\n"
+"    local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])\n"
+"    ui.box(px, 140, 34, 26, src_c, 0x4C566A, 3, 1)\n"
+"    ui.box(px, 170, 34, 30, out_c, 0xFFFFFF, 3, 1)\n"
+"  end\n"
+"  ui.label('Contrast:    ' .. cur.con, 382, 212, 0xECEFF4, 16)\n"
 "  ui.label('Saturation:  ' .. cur.sat, 382, 240, 0xECEFF4, 16)\n"
-"  ui.label('De-Squeeze:  ' .. cur.desq, 382, 270, 0xF5C76B, 16)\n"
-"  ui.label(cur.desc, 382, 310, 0x88C0D0, 14)\n"
-"  ui.label(cur.desc2, 382, 332, 0x88C0D0, 14)\n"
-"  ui.label('Saves to C:\\\\RECIPE.TXT', 382, 378, 0x7ED321, 14)\n"
+"  ui.label('De-Squeeze:  ' .. cur.desq, 382, 268, 0xF5C76B, 16)\n"
+"  ui.label(cur.desc, 382, 304, 0x88C0D0, 14)\n"
+"  ui.label(cur.desc2, 382, 326, 0x88C0D0, 14)\n"
+"  ui.label('HW 0x40100402 Live + SD Save', 382, 378, 0x7ED321, 14)\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
 "  ui.label('U/D: Pick Recipe  |  OK: Activate & Save to SD  |  MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
@@ -1285,15 +1372,15 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.label('AF (Pkt D/R): af0=' .. tostring(af.af0) .. ' af1=' .. tostring(af.af1) .. '  pint=' .. tostring(af.pint0) .. '/' .. tostring(af.pint1) .. '  SR=' .. tostring(tel.sr_status), 28, 144, 0x88C0D0, 16)\n"
 "  ui.box(14, 198, 612, 134, 0x151B26, 0x3A404D, 6, 1)\n"
 "  ui.label('MILBEAUT M-4 / PRIME LIVE MMIO REGISTERS', 28, 210, 0x7ED321, 14)\n"
-"  local r_400d = cam.mmio_read16(0x400d0000) or 0\n"
 "  local r_ccm0 = cam.mmio_read16(0x40100402) or 0\n"
 "  local r_ccm4 = cam.mmio_read16(0x4010040a) or 0\n"
 "  local r_ccm8 = cam.mmio_read16(0x40100412) or 0\n"
 "  local r_chr0 = cam.mmio_read16(0x40100b02) or 0\n"
-"  local r_osd  = cam.mmio_read32(0x40000328) or 0\n"
+"  local di     = cam.display_info()\n"
+"  local hs     = cam.hw_sensors()\n"
 "  ui.label(string.format('PRIME CCM [R,G,B]: 0x%03X / 0x%03X / 0x%03X  |  Chr: 0x%03X', r_ccm0, r_ccm4, r_ccm8, r_chr0), 28, 238, 0xECEFF4, 16)\n"
-"  ui.label(string.format('ImgEng 0x400D0000: 0x%04X  |  LayerB FB: 0x%08X', r_400d, r_osd), 28, 270, 0xECEFF4, 16)\n"
-"  ui.label('Recipe: ' .. recipes[recipe_idx].tag .. ' | ApRing(0xD2)=' .. tostring(cam.setting_get(0xd2)) .. ' | RTC: ' .. cam.rtc_now(), 28, 300, 0xF5C76B, 14)\n"
+"  ui.label(string.format('LayerB FB: 0x%08X  |  LayerA: 0x%08X', di.layer_b or 0, di.layer_a or 0), 28, 270, 0xECEFF4, 16)\n"
+"  ui.label(string.format('LensID: 0x%02X (%s) | Act: %d | Temp: %dC | D2=%d', hs.lens_id or 0, (hs.lens_id or 0) == 0 and 'M42' or 'K', hs.shutter_cnt or 0, hs.temp_c or 0, cam.setting_get(0xd2)), 28, 300, 0xF5C76B, 14)\n"
 "  ui.box(14, 344, 612, 70, 0x151B26, 0x3A404D, 6, 1)\n"
 "  ui.label('CUSTOM KEY BINDINGS: RAW -> ' .. tabs[4].items[7].vals[get_item_idx(tabs[4].items[7])], 28, 356, 0x88C0D0, 14)\n"
 "  ui.label('Edit RAW Action in Custom Setting tab or override via SD:/LUA/MENU.LUA', 28, 382, 0x9AA5B4, 14)\n"
@@ -1319,10 +1406,15 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    on_draw()\n"
 "    return\n"
 "  end\n"
+"  if ev.ael or ev.disp then\n"
+"    screen = (screen == 'diag') and 'info' or 'diag'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
 "  if screen == 'lut' then\n"
 "    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
-"    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; on_draw(); return end\n"
-"    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; on_draw(); return end\n"
+"    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
+"    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
 "    if ev.ok then save_recipe_state(); screen = 'info'; on_draw(); return end\n"
 "    return\n"
 "  end\n"
@@ -1333,11 +1425,6 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  if screen == 'shots' then\n"
 "    if ev.menu or ev.info or ev.ok then screen = 'info'; on_draw(); return end\n"
-"    return\n"
-"  end\n"
-"  if ev.ael or ev.disp then\n"
-"    screen = (screen == 'diag') and 'info' or 'diag'\n"
-"    on_draw()\n"
 "    return\n"
 "  end\n"
 "  if ev.raw then\n"
