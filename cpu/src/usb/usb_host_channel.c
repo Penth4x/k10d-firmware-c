@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "sdfs_driver.h"
 #include "settings_snapshot.h"
 #include "usb_host_channel.h"
@@ -24,7 +25,7 @@ UsbHostChannel *usb_host_channel_new(UsbHostChannel *self)
      (self = (UsbHostChannel *)heap_alloc((void *)sizeof(UsbHostChannel)), self != (UsbHostChannel *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
     sdfs_iface_new((cls_105ab430 *)&self->sdfs_vtable);
-    cls_1059e4b0_new((cls_1059e4b0 *)&self->xfer_vtable);
+    client_handler_base_new((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->xfer_vtable));
     self->vtable = 0x105ab720/*ROM*/;
     self->sdfs_vtable = 0x105ab780/*ROM*/;
     self->xfer_vtable = 0x105ab7b8/*ROM*/;
@@ -56,7 +57,7 @@ void usb_host_channel_delete(UsbHostChannel *self, uint flags)
     self->xfer_vtable = 0x105ab7b8/*ROM*/;
     cls_105a2af8_delete(self->evflag,2);
     cls_105a2be0_delete(self->sem,2);
-    reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->xfer_vtable,0);
+    client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->xfer_vtable), 0);
     sdfs_iface_delete(&self->sdfs_vtable,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
     if ((flags & 1) != 0) {

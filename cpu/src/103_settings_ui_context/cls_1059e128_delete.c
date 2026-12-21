@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "event_flag_waiter.h"
 #include "rtos_task.h"
 #include "menu_state_iface.h"
@@ -27,7 +28,7 @@ void cls_1059e128_delete(cls_1059e128 *param_1,uint param_2)
     param_1->field_0x30 = (uintptr_t)(&DAT_1059e228/*ROM*/);
     param_1->field_0x34 = (uintptr_t)(&DAT_1059e248/*ROM*/);
     menu_state_iface_delete((MenuStateInterface *)&param_1->base_105b5224,0);
-    reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
+    ui_event_iface_base_delete((UiEventIfaceBase *)(void *)(&param_1->base_1059e490), 0);
     rtos_task_delete((RtosTask *)(&param_1->field_0x1c),0);
     event_flag_waiter_delete((EventFlagWaiter *)(void *)((cls_1059e3b0 *)((uint8_t *)&param_1->field_0x4 + 0x4)), 0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);

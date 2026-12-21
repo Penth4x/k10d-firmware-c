@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
 #include "settings_dispatcher.h"
@@ -27,7 +28,7 @@ SettingsDispatcher *settings_dispatcher_new(SettingsDispatcher *self)
     cls_1059e4e0_new((uint32_t *)self);
     rtos_msg_task_new((RtosMsgTask *)self->task_ctx);
     cls_1059e478_new(&self->ack_vtable);
-    cls_1059e4b0_new((cls_1059e4b0 *)&self->client_vtable);
+    client_handler_base_new((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->client_vtable));
     self->vtable = 0x105a8d00/*ROM*/;
     self->task_vtable = 0x105a8d48/*ROM*/;
     self->ack_vtable = 0x105a8d68/*ROM*/;
@@ -62,7 +63,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
     self->client_vtable = 0x105a8d80/*ROM*/;
     cls_105a2af8_delete(&self->flg_obj, 2);
     cls_105a2bf8_delete(&self->sem_obj, 2);
-    reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->client_vtable, 0);
+    client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->client_vtable), 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->ack_vtable, 0);
     rtos_msg_task_delete((RtosMsgTask *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);

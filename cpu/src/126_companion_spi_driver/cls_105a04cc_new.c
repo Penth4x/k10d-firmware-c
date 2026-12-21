@@ -18,7 +18,7 @@ void * cls_105a04cc_new(cls_105a04cc *param_1,uint32_t *param_2)
 
 {
   if ((param_1 != (cls_105a04cc *)0x0) || (param_1 = (cls_105a04cc *)heap_alloc((void *)0x28), param_1 != (cls_105a04cc *)0x0)) {
-    cls_105a0648_new((cls_105a0648 *)param_1);
+    timer_driver_base_new((TimerDriverBase *)(void *)((cls_105a0648 *)param_1));
     param_1->field_0x4 = 0x105a04cc/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a054c/*ROM*/);
     ((uint32_t *)&(param_1->field_0x8))[2] = (uint32_t)((void *)*param_2);

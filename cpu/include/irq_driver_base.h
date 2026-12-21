@@ -49,4 +49,18 @@ void irq_mux_driver_base_delete(IrqMuxDriverBase *self, uint32_t flags);
 uint32_t irq_mux_driver_base_register_service(IrqMuxDriverBase *self, int32_t service_id);
 uint32_t irq_mux_driver_base_bind_irq(IrqMuxDriverBase *self, uint32_t irq_num);
 
+
+/*
+ * TimerDriverBase (cls_105a0648, 0x10 bytes) — inherits IrqSourceDriverBase
+ * (primary vtable 0x105a0648, secondary vtable 0x105a06c0). Base for reload
+ * and interval timer channel drivers (cls_105a04cc, cls_105a05a0).
+ */
+typedef struct TimerDriverBase {
+    IrqSourceDriverBase base; /* +0x00..+0x0f */
+} TimerDriverBase;
+_Static_assert(sizeof(TimerDriverBase) == 0x10, "TimerDriverBase size");
+
+TimerDriverBase *timer_driver_base_new(TimerDriverBase *self);
+void             timer_driver_base_delete(TimerDriverBase *self, uint32_t flags);
+
 #endif /* K10D_IRQ_DRIVER_BASE_H */

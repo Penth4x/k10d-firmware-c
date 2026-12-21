@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
 #include "dcf_reply_buf.h"
@@ -27,7 +28,7 @@ DcfHostHandler *dcf_host_handler_new(DcfHostHandler *self)
 {
   if ((self != (DcfHostHandler *)0x0) ||
      (self = (DcfHostHandler *)heap_alloc((void *)sizeof(DcfHostHandler)), self != (DcfHostHandler *)0x0)) {
-    cls_1059e4b0_new((cls_1059e4b0 *)self);
+    client_handler_base_new((ClientHandlerBase *)(void *)((cls_1059e4b0 *)self));
     dcf_req_handler_new(&self->req_iface);
     rtos_msg_task_new((RtosMsgTask *)self->task_base);
     self->vtable = 0x105aaa50/*ROM*/;
@@ -65,7 +66,7 @@ void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
     dcf_reply_buf_delete((DcfReplyBuf *)self->reply_buf,2);
     rtos_msg_task_delete((RtosMsgTask *)self->task_base,0);
     dcf_req_handler_delete(&self->req_iface,0);
-    reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->vtable,0);
+    client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 
 void cls_105c1610_delete(cls_105c1610 *param_1,uint param_2)
@@ -24,7 +25,7 @@ void cls_105c1610_delete(cls_105c1610 *param_1,uint param_2)
     cls_105a2af8_delete(&param_1->field_0x188,2);
     free_heap_if_flag_set_10513bb2(&param_1->field_0x3c,2);
     rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    reset_vtable_and_free_if_flagged_10428202(&param_1->base_1059e4b0,0);
+    client_handler_base_delete((ClientHandlerBase *)(void *)(&param_1->base_1059e4b0), 0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);

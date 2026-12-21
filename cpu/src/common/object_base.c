@@ -52,3 +52,57 @@ uint32_t object_base_noop(uint32_t self_raw)
     /* a bare ret: r4 (the first argument) comes back unchanged */
     return self_raw;
 }
+
+/* @k10d cls_1059e490_new @ 0x104281a2
+ * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1059e490)
+ * unit: common
+ * @end */
+void ui_event_iface_base_new(UiEventIfaceBase *self)
+{
+    if ((self != (UiEventIfaceBase *)0) ||
+        (self = (UiEventIfaceBase *)heap_alloc((void *)sizeof(UiEventIfaceBase)),
+         self != (UiEventIfaceBase *)0)) {
+        self->vtable = (uint32_t)&DAT_1059e490/*ROM*/;
+    }
+}
+
+/* @k10d reset_vtable_and_free_if_owned_104281c2 @ 0x104281c2
+ * name: verified (UiEventIfaceBase deleting destructor, vtable 0x1059e490)
+ * unit: common
+ * @end */
+void ui_event_iface_base_delete(UiEventIfaceBase *self, uint32_t flags)
+{
+    if (self != (UiEventIfaceBase *)0) {
+        self->vtable = (uint32_t)&DAT_1059e490/*ROM*/;
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d cls_1059e4b0_new @ 0x104281e2
+ * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1059e4b0)
+ * unit: common
+ * @end */
+void client_handler_base_new(ClientHandlerBase *self)
+{
+    if ((self != (ClientHandlerBase *)0) ||
+        (self = (ClientHandlerBase *)heap_alloc((void *)sizeof(ClientHandlerBase)),
+         self != (ClientHandlerBase *)0)) {
+        self->vtable = 0x1059e4b0U/*ROM*/;
+    }
+}
+
+/* @k10d reset_vtable_and_free_if_flagged_10428202 @ 0x10428202
+ * name: verified (ClientHandlerBase deleting destructor, vtable 0x1059e4b0)
+ * unit: common
+ * @end */
+void client_handler_base_delete(ClientHandlerBase *self, uint32_t flags)
+{
+    if (self != (ClientHandlerBase *)0) {
+        self->vtable = 0x1059e4b0U/*ROM*/;
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}

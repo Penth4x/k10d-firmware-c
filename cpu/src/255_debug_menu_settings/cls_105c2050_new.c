@@ -11,12 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 uint32_t * cls_105c2050_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    cls_1059e490_new((cls_1059e490 *)param_1);
+    ui_event_iface_base_new((UiEventIfaceBase *)(void *)((cls_1059e490 *)param_1));
     cls_1059e478_new((uint32_t *)(param_1 + 1));
     cls_1059e458_new((cls_1059e458 *)((param_1 + 2)));
     *param_1 = 0x105c2050/*ROM*/;

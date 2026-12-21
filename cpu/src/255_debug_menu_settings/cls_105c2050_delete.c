@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 void cls_105c2050_delete(cls_105c2050 *param_1,uint param_2)
 
 {
@@ -20,7 +21,7 @@ void cls_105c2050_delete(cls_105c2050 *param_1,uint param_2)
     param_1->field_0x8 = 0x105c20b0/*ROM*/;
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
+    ui_event_iface_base_delete((UiEventIfaceBase *)(void *)(&param_1->base_1059e490), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

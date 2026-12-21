@@ -20,7 +20,7 @@ void * cls_105a05a0_new(cls_105a05a0 *param_1,uint32_t *param_2)
   int iVar1;
   
   if ((param_1 != (cls_105a05a0 *)0x0) || (param_1 = (cls_105a05a0 *)heap_alloc((void *)0x28), param_1 != (cls_105a05a0 *)0x0)) {
-    cls_105a0648_new((cls_105a0648 *)param_1);
+    timer_driver_base_new((TimerDriverBase *)(void *)((cls_105a0648 *)param_1));
     param_1->field_0x4 = 0x105a05a0/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a0620/*ROM*/);
     ((uint32_t *)&(param_1->field_0x8))[2] = (uint32_t)((void *)*param_2);

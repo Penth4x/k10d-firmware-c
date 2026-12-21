@@ -152,3 +152,35 @@ uint32_t irq_mux_driver_base_bind_irq(IrqMuxDriverBase *self, uint32_t irq_num)
     }
     return 0U;
 }
+
+/* @k10d cls_105a0648_new @ 0x1043c88c
+ * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a0648; returns param_1)
+ * unit: hardware
+ * @end */
+TimerDriverBase *timer_driver_base_new(TimerDriverBase *self)
+{
+    if ((self != (TimerDriverBase *)0) ||
+        (self = (TimerDriverBase *)heap_alloc((void *)sizeof(TimerDriverBase)),
+         self != (TimerDriverBase *)0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable = 0x105a0648U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a06c0U/*ROM*/;
+    }
+    return self;
+}
+
+/* @k10d cls_105a0648_delete @ 0x1043c8cc
+ * name: verified (structural evidence: stores vtable 0x105a0648 to *this; heap_free(this) under (param_2 & 1))
+ * unit: hardware
+ * @end */
+void timer_driver_base_delete(TimerDriverBase *self, uint32_t flags)
+{
+    if (self != (TimerDriverBase *)0) {
+        self->base.base.vtable = 0x105a0648U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a06c0U/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}

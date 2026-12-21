@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "event_flag_waiter.h"
 #include "rtos_task.h"
 #include "menu_state_iface.h"
@@ -26,7 +27,7 @@ uint32_t * cls_1059e128_new(void *obj)
     cls_1059e458_new((cls_1059e458 *)(arr + 1));
     event_flag_waiter_new((EventFlagWaiter *)(void *)((cls_1059e3b0 *)(arr + 2)));
     rtos_task_new((RtosTask *)(arr + 7));
-    cls_1059e490_new((cls_1059e490 *)(arr + 0xc));
+    ui_event_iface_base_new((UiEventIfaceBase *)(void *)((cls_1059e490 *)(arr + 0xc)));
     menu_state_iface_new((MenuStateInterface *)(arr + 0xd));
     arr[0]  = (uint32_t)&DAT_1059e128/*ROM*/;
     arr[1]  = (uint32_t)&DAT_1059e1c0/*ROM*/;

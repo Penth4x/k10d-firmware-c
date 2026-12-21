@@ -7914,7 +7914,7 @@
 	.SECTION	FP_105a0644, CONST, LOCATE=0x105a0644
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a06cc, CONST, LOCATE=0x105a06cc
-	.DATA.L	_cls_105a0648_delete
+	.DATA.L	_timer_driver_base_delete
 	.SECTION	FP_105a06d4, CONST, LOCATE=0x105a06d4
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a06dc, CONST, LOCATE=0x105a06dc

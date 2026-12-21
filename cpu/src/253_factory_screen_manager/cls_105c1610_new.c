@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 
 uint32_t * cls_105c1610_new(uint32_t *param_1)
@@ -20,7 +21,7 @@ uint32_t * cls_105c1610_new(uint32_t *param_1)
     cls_1059e100_new(param_1);
     cls_1059e478_new(param_1 + 1);
     cls_1059e458_new((cls_1059e458 *)(param_1 + 2));
-    cls_1059e4b0_new((cls_1059e4b0 *)(param_1 + 3));
+    client_handler_base_new((ClientHandlerBase *)(void *)((cls_1059e4b0 *)(param_1 + 3)));
     rtos_msg_task_new((RtosMsgTask *)(param_1 + 4));
     *param_1 = 0x105c1610/*ROM*/;
     param_1[1] = 0x105c1668/*ROM*/;

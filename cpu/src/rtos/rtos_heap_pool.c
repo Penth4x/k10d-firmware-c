@@ -192,3 +192,52 @@ void rtos_heap_pool_init_slots(RtosHeapPool *self)
   } while (bVar1 && iVar6 != 0);
   return;
 }
+
+/* @k10d heap_alloc @ 0x10459e10
+ * name: verified (structural evidence: disassembly: get_system_heap then mempool_get_block((RtosHeapPool *)heap, size, 3); constructors call it and store a vtable into the result)
+ * unit: rtos
+ * purpose:
+ *   Allocates alloc_size bytes from the system heap (pool mode 3); operator new.
+ * @end */
+void *heap_alloc(void *alloc_size)
+{
+    RtosHeapPool *heap = get_system_heap();
+    return (void *)mempool_get_block(heap, alloc_size, 3);
+}
+
+/* @k10d heap_free @ 0x10459e30
+ * name: verified (structural evidence: get_system_heap + mempool_release_block)
+ * unit: rtos
+ * purpose:
+ *   Frees a heap block (no-op on NULL); operator delete.
+ * @end */
+uint32_t heap_free(void *block_ptr)
+{
+    if (block_ptr != (void *)0) {
+        RtosHeapPool *heap = get_system_heap();
+        return mempool_release_block(heap, block_ptr);
+    }
+    return 0U;
+}
+
+/* @k10d heap_alloc_2 @ 0x10459e52
+ * name: verified (structural evidence: disassembly identical to heap_alloc; operator new[])
+ * unit: rtos
+ * @end */
+uint32_t heap_alloc_2(int param_1)
+{
+    RtosHeapPool *heap = get_system_heap();
+    return mempool_get_block(heap, (void *)param_1, 3);
+}
+
+/* @k10d heap_free_2 @ 0x10459e72
+ * name: verified (system heap release entry point; operator delete[])
+ * unit: rtos
+ * @end */
+void heap_free_2(void *block)
+{
+    if (block != (void *)0) {
+        RtosHeapPool *heap = get_system_heap();
+        mempool_release_block(heap, block);
+    }
+}

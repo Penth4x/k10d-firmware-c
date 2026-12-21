@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "ui_screen_iface.h"
 
 /* @k10d ui_screen_iface_new @ 0x10496868
@@ -20,7 +21,7 @@ UiScreenInterface * ui_screen_iface_new(UiScreenInterface *self)
     if (self == NULL)
       return NULL;
   }
-  cls_1059e490_new((cls_1059e490 *)self);
+  ui_event_iface_base_new((UiEventIfaceBase *)(void *)((cls_1059e490 *)self));
   self->vtable = (uint32_t)&DAT_105b51ec;
   return self;
 }
@@ -40,7 +41,7 @@ void ui_screen_iface_delete(UiScreenInterface *self,uint param_2)
 {
   if (self != (UiScreenInterface *)0x0) {
     self->vtable = (uintptr_t)(&DAT_105b51ec/*ROM*/);
-    reset_vtable_and_free_if_owned_104281c2((cls_1059e490 *)self,0);
+    ui_event_iface_base_delete((UiEventIfaceBase *)(void *)((cls_1059e490 *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
