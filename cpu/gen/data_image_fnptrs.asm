@@ -274,7 +274,7 @@
 	.SECTION	DP_1001d97c, CONST, LOCATE=0x1001d97c
 	.DATA.L	_cls_105a020c_delete
 	.SECTION	DP_1001d990, CONST, LOCATE=0x1001d990
-	.DATA.L	_cls_105a0468_delete
+	.DATA.L	_gpio_port_subsys_mgr_delete
 	.SECTION	DP_1001d9a4, CONST, LOCATE=0x1001d9a4
 	.DATA.L	_reload_timer_subsys_mgr_delete
 	.SECTION	DP_1001d9b8, CONST, LOCATE=0x1001d9b8

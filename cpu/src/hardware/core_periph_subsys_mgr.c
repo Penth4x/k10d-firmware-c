@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "core_periph_subsys_mgr.h"
+#include "gpio_port_subsys_mgr.h"
 #include "reload_timer_subsys_mgr.h"
 #include "irq_mux_subsys_mgr.h"
 #include "multi_timer_subsys_mgr.h"
@@ -51,7 +52,7 @@ CorePeriphSubsysMgr *core_periph_subsys_mgr_get_instance(void)
  * @end */
 void core_periph_subsys_mgr_init_subsystems(void)
 {
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_10439b82());
+    subsys_vcall_slot2((void *)gpio_port_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)irq_mux_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)reload_timer_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)io_port_b_subsys_mgr_get_instance());
@@ -70,7 +71,7 @@ void core_periph_subsys_mgr_init_subsystems(void)
  * @end */
 void core_periph_subsys_mgr_start_subsystems(void)
 {
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_10439b82());
+    subsys_vcall_slot3((void *)gpio_port_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)irq_mux_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)reload_timer_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)io_port_b_subsys_mgr_get_instance());
@@ -100,7 +101,7 @@ void core_periph_subsys_mgr_stop_subsystems(CorePeriphSubsysMgr *self)
     subsys_vcall_slot4((void *)io_port_b_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)reload_timer_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)irq_mux_subsys_mgr_get_instance());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_10439b82());
+    subsys_vcall_slot4((void *)gpio_port_subsys_mgr_get_instance());
 }
 
 /* @k10d cls_105a0e78_new @ 0x104433ea

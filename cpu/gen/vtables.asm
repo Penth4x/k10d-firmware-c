@@ -3379,13 +3379,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0468_delete
+	.DATA.L	_gpio_port_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_substructures
+	.DATA.L	_gpio_port_subsys_mgr_init_pins
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_on_member_objects
+	.DATA.L	_gpio_port_subsys_mgr_start_pins
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_objects_1043b954
+	.DATA.L	_gpio_port_subsys_mgr_stop_pins
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a04cc, CONST, LOCATE=0x105a04cc
