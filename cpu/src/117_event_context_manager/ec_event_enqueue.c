@@ -5,7 +5,7 @@
  *   Copies four 15-byte blocks from param_2 to a buffer at param_1+0x98, sets a flag, and
  *   signals a semaphore.
  * summary:
- *   The function acquires a semaphore at param_1+0x90, calls empty_stub_function_10433096
+ *   The function acquires a semaphore at param_1+0x90, calls ec_empty_stub_function_10433096
  *   with the buffer pointer and param_2, then manually copies four 15-byte chunks (offsets
  *   4, 0x13, 0x22, 0x31) from param_2 to the buffer. If the byte at param_1+0x8c is zero,
  *   it sets it to 1 and calls set_flg_obj on param_1+0x7c. Finally, it signals the
@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
+#include "event_context_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -27,7 +28,7 @@ void ec_event_enqueue(int param_1,int param_2)
   
   rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x90)), (int)(_DAT_105a2bf0/*ROM*/));
   iVar1 = *(int *)(param_1 + 0x98);
-  empty_stub_function_10433096(iVar1,param_2);
+  ec_empty_stub_function_10433096(iVar1,param_2);
   iVar2 = 0xf;
   do {
     iVar2 = iVar2 + -1;

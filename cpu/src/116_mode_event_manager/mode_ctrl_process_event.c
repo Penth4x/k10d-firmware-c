@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_context_ops.h"
 
 void mode_ctrl_process_event(int param_1,void *param_2)
 
@@ -29,7 +30,7 @@ void mode_ctrl_process_event(int param_1,void *param_2)
       copy_five_values_between_objects(param_1,pObj1);
       iVar1 = dispatch_event_by_type_10434c16(*(uint32_t *)(param_1 + 0x30),pObj1,(uint)param_2);
       if (iVar1 == 0) {
-        iVar2 = read_first_word_10433098(&pObj1->field_0x0);
+        iVar2 = ec_read_first_word_10433098(&pObj1->field_0x0);
         if (iVar2 == 0) {
           iVar1 = dispatch_event_with_state_check_10431c74(param_1,pObj1);
         }

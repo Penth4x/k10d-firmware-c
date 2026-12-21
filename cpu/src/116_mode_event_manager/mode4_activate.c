@@ -5,7 +5,7 @@
  *   Detects changes in two state values and dispatches to virtual handlers based on the
  *   current mode.
  * summary:
- *   The function reads two state values from param_2 using read_first_word_10433098 and
+ *   The function reads two state values from param_2 using ec_read_first_word_10433098 and
  *   compares them to initial values. It branches on the second state value (0, 1, or 3) to
  *   invoke different virtual methods on the object in param_3 with specific arguments. It
  *   calls various helper functions (init_and_set_value_10434d94,
@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_context_ops.h"
 
 /* WARNING: Instruction at (ram,0x104318e6) overlaps instruction at (ram,0x104318e4)
     */
@@ -29,8 +30,8 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
   uint32_t uVar4;
   int iVar5;
   
-  iVar1 = read_first_word_10433098(param_2);
-  iVar2 = read_first_word_10433098(param_2 + 5);
+  iVar1 = ec_read_first_word_10433098(param_2);
+  iVar2 = ec_read_first_word_10433098(param_2 + 5);
   if (iVar2 == 3) {
     iVar3 = (((vtbl_entry*)(*param_3))[2].fn)((int)((vtbl_entry*)(*param_3))[2].adj + (int)param_3,0x2c);
     if (iVar3 == 0) {
@@ -123,9 +124,9 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
     write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
   }
 LAB_10431b30:
-  iVar3 = read_first_word_10433098(param_2);
+  iVar3 = ec_read_first_word_10433098(param_2);
   uVar4 = 0;
-  if ((iVar3 != iVar1) || (iVar1 = read_first_word_10433098(param_2 + 5), iVar1 != iVar2)) {
+  if ((iVar3 != iVar1) || (iVar1 = ec_read_first_word_10433098(param_2 + 5), iVar1 != iVar2)) {
     uVar4 = 1;
   }
   return uVar4;

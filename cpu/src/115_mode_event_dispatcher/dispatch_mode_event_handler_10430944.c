@@ -18,6 +18,7 @@
 #include "rtos_event_flag.h"
 #include "top_lcd_ctrl.h"
 #include "key_record.h"
+#include "event_context_ops.h"
 
 /* WARNING: Instruction at (ram,0x10430960) overlaps instruction at (ram,0x1043095e)
     */
@@ -117,7 +118,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_f0)), 2);
       }
       copy_sr_debug_flags_to_struct(*(void **)((int)param_1 + 0x30));
-      evaluate_status_and_dispatch_result(param_1);
+      ec_evaluate_status_and_dispatch_result(param_1);
       if ((iVar5 == 0) || (iVar2 == 0)) {
         iVar2 = get_byte_at_offset_c(*(uint32_t *)((int)param_1 + 0x38),iVar2);
         if (iVar2 == 0) {
@@ -154,7 +155,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
           }
         }
         set_flag_and_call_helper_10435224(uVar7,uVar10);
-        clear_struct_field_at_0x3c(param_1);
+        ec_clear_struct_field_at_0x3c(param_1);
       }
       *(uint8_t *)((int)param_1 + 0x41) = 0;
       if (((bVar9) && (*(char *)((int)param_1 + 0x2c) == '\0')) &&
@@ -198,7 +199,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
       top_lcd_ctrl_set_timer_ms((TopLcdCtrl *)(uintptr_t)((int)(uVar10)), (uint32_t)(uVar7));
-      iVar2 = read_first_word_10433098(frame_.auStack_7c);
+      iVar2 = ec_read_first_word_10433098(frame_.auStack_7c);
       if (((iVar2 == 2) &&
           (piVar8 = (int *)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2),
           piVar8 != (int *)0x0)) &&

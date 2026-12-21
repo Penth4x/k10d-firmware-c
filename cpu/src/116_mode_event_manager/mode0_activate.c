@@ -5,7 +5,7 @@
  *   Detects changes in two state fields and dispatches virtual callbacks to handle mode
  *   transitions.
  * summary:
- *   Reads two values from param_2 using read_first_word_10433098. If the second value is 3,
+ *   Reads two values from param_2 using ec_read_first_word_10433098. If the second value is 3,
  *   it calls virtual slot 2 on param_3; if non-zero, it calls write_param_to_buffer and
  *   dispatch_mode_change_request_10435152. If the second value is 0, it calls virtual slot
  *   3 on param_3; if non-zero, it calls init_and_set_value_10434d94 and
@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_context_ops.h"
 
 uint32_t mode0_activate(void *param_1,uint32_t *param_2,int *param_3)
 
@@ -24,8 +25,8 @@ uint32_t mode0_activate(void *param_1,uint32_t *param_2,int *param_3)
   int iVar3;
   uint32_t uVar4;
   
-  iVar1 = read_first_word_10433098(param_2);
-  iVar2 = read_first_word_10433098(param_2 + 5);
+  iVar1 = ec_read_first_word_10433098(param_2);
+  iVar2 = ec_read_first_word_10433098(param_2 + 5);
   if (iVar2 == 3) {
     iVar3 = (((vtbl_entry*)(*param_3))[2].fn)((int)((vtbl_entry*)(*param_3))[2].adj + (int)param_3,0x2c);
     if (iVar3 != 0) {
@@ -39,9 +40,9 @@ uint32_t mode0_activate(void *param_1,uint32_t *param_2,int *param_3)
     init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
     write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
   }
-  iVar3 = read_first_word_10433098(param_2);
+  iVar3 = ec_read_first_word_10433098(param_2);
   uVar4 = 0;
-  if ((iVar3 != iVar1) || (iVar1 = read_first_word_10433098(param_2 + 5), iVar1 != iVar2)) {
+  if ((iVar3 != iVar1) || (iVar1 = ec_read_first_word_10433098(param_2 + 5), iVar1 != iVar2)) {
     uVar4 = 1;
   }
   return uVar4;

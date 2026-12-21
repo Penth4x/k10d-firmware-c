@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_context_ops.h"
 
 uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
 
@@ -46,8 +47,8 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
   frame_.uStack_10 = 0;
   frame_.uStack_c = 0;
   copy_five_values_between_objects((int)param_1,frame_.auStack_3c);
-  iVar2 = read_first_word_10433098(frame_.auStack_3c);
-  uVar6 = read_first_word_10433098(frame_.auStack_28);
+  iVar2 = ec_read_first_word_10433098(frame_.auStack_3c);
+  uVar6 = ec_read_first_word_10433098(frame_.auStack_28);
   if ((iVar1 == 0) || (iVar2 == 3)) {
     iVar1 = clear_pointer_at_offset_0x44(*(uint32_t *)((int)param_1 + 0x30),0);
     if ((iVar1 == 0) || (iVar2 == 3)) {
@@ -83,7 +84,7 @@ LAB_10430864:
     if (bVar7) {
       piVar3 = (int *)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),iVar2);
       piVar4 = (int *)get_or_init_cached_value(*(uint32_t *)((int)param_1 + 0x38),uVar6);
-      iVar1 = check_and_release_object((int)param_1,param_2,piVar3,piVar4);
+      iVar1 = ec_check_and_release_object((int)param_1,param_2,piVar3,piVar4);
       if (iVar1 == 0) {
         if ((piVar4 != (int *)0x0) &&
            (iVar1 = (((vtbl_entry*)(*piVar4))[5].fn)((int)((vtbl_entry*)(*piVar4))[5].adj + (int)piVar4),

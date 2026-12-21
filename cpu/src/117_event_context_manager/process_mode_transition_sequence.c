@@ -18,6 +18,7 @@
 #include "rtos_event_flag.h"
 #include "top_lcd_ctrl.h"
 #include "key_record.h"
+#include "event_context_ops.h"
 
 /* WARNING: Instruction at (ram,0x1043225c) overlaps instruction at (ram,0x1043225a)
     */
@@ -46,7 +47,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
   
   mode_ctrl_lock((void *)param_1,0);
   copy_sr_debug_flags_to_struct(*(void **)((int)param_1 + 0x30));
-  clear_struct_field_at_0x3c(param_1);
+  ec_clear_struct_field_at_0x3c(param_1);
   iVar1 = get_byte_from_struct_field();
   if (iVar1 == 0) {
     set_flag_and_call_helper_104351f0(*(void **)((int)param_1 + 0x30),1);
@@ -63,14 +64,14 @@ uint32_t process_mode_transition_sequence(void *param_1)
   _cfg_84.uStack_58 = 0;
   _cfg_84.uStack_54 = 0;
   _cfg_84.iStack_5c = (int)param_1 + 0x20;
-  store_value_to_pointer_1043309c((void*)(&_cfg_84.cStack_84),2);
-  write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,0);
-  store_value_at_offset_eight_104330a6(&_cfg_84.cStack_84,0);
-  set_byte_at_offset_0xc(&_cfg_84.cStack_84,0);
-  store_value_to_pointer_1043309c((void*)(&_cfg_84.cStack_70),3);
-  write_field_at_offset_four_104330a0(&_cfg_84.cStack_70,0);
-  store_value_at_offset_eight_104330a6(&_cfg_84.cStack_70,0);
-  set_byte_at_offset_0xc(&_cfg_84.cStack_70,0);
+  ec_store_value_to_pointer_1043309c((void*)(&_cfg_84.cStack_84),2);
+  ec_write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,0);
+  ec_store_value_at_offset_eight_104330a6(&_cfg_84.cStack_84,0);
+  ec_set_byte_at_offset_0xc(&_cfg_84.cStack_84,0);
+  ec_store_value_to_pointer_1043309c((void*)(&_cfg_84.cStack_70),3);
+  ec_write_field_at_offset_four_104330a0(&_cfg_84.cStack_70,0);
+  ec_store_value_at_offset_eight_104330a6(&_cfg_84.cStack_70,0);
+  ec_set_byte_at_offset_0xc(&_cfg_84.cStack_70,0);
   iVar1 = top_lcd_ctrl_get_pkt_x_field3((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x34)));
   dispatch_param_three_action((int)param_1,&_cfg_84.cStack_84,iVar1);
   if (iVar1 == 1) {
@@ -99,7 +100,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
         init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,2);
       }
       else {
-        write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[1]);
+        ec_write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[1]);
         send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
       }
       write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
@@ -125,7 +126,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
   iVar3 = (((vtbl_entry*)(pcVar7->field_0x0))[2].fn)
                     ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,0x2c);
   if (iVar3 == 0) {
-    iVar3 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
+    iVar3 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
     if (((iVar3 == 2) &&
         (((iVar3 = (((vtbl_entry*)(pcVar7->field_0x0))[2].fn)
                              ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,0)
@@ -156,7 +157,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
              (iVar3 = get_value_if_flag_set_1042fdbe(*(uint32_t *)((int)param_1 + 0x38)), iVar3 == 0)) {
             iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&_cfg_84.auStack_10[0]);
             if (iVar3 != 0) {
-              write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[0]);
+              ec_write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[0]);
               send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
             }
           }
@@ -170,8 +171,8 @@ uint32_t process_mode_transition_sequence(void *param_1)
         send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
         write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
       }
-      iVar3 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
-      if ((iVar3 == 3) || (iVar3 = read_first_word_10433098(&_cfg_84.cStack_70.field_0x0), iVar3 != 3))
+      iVar3 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
+      if ((iVar3 == 3) || (iVar3 = ec_read_first_word_10433098(&_cfg_84.cStack_70.field_0x0), iVar3 != 3))
       goto code_r0x104324fa;
       if (iVar2 == 0) {
         if (((iVar1 == 3) || (iVar1 == 1)) ||
@@ -191,7 +192,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
     dispatch_mode_change_request_10435152(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,4);
   }
 code_r0x104324fa:
-  iVar2 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
+  iVar2 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
   if ((iVar2 != 2) ||
      ((iVar2 = (((vtbl_entry*)(pcVar7->field_0x0))[3].fn)
                          ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[3].adj,0),
@@ -202,24 +203,24 @@ code_r0x104324fa:
     release_five_mode_objects(*(uint32_t *)((int)param_1 + 0x38));
   }
   iVar2 = top_lcd_ctrl_get_pkt_x_flags((TopLcdCtrl *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x34))));
-  if ((iVar2 == 0) || (iVar2 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0), iVar2 != 2)) {
+  if ((iVar2 == 0) || (iVar2 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0), iVar2 != 2)) {
     reset_settings_subblocks(*(uint32_t *)((int)param_1 + 0x30));
     write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
   }
   else {
-    store_byte_at_offset_0x40(param_1,1);
+    ec_store_byte_at_offset_0x40(param_1,1);
   }
   iVar2 = check_object_state_and_invoke_slot(*(uint32_t *)((int)param_1 + 0x30),(void*)(pcVar7));
-  if ((iVar2 == 0) || (iVar2 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0), iVar2 == 3)) {
+  if ((iVar2 == 0) || (iVar2 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0), iVar2 == 3)) {
     clone_object_with_sem_guard((int)param_1,&_cfg_84.cStack_84);
   }
   else {
-    store_byte_at_offset_0x40(param_1,0);
+    ec_store_byte_at_offset_0x40(param_1,0);
     write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
     mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x3);
   }
 code_r0x104326a8:
-  iVar2 = read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
+  iVar2 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
   if (iVar2 != 2) {
     write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
     uVar4 = app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2);

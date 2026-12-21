@@ -6,7 +6,7 @@
  *   semaphore.
  * summary:
  *   The function waits on the semaphore at param_1+0x90, reads a source pointer from
- *   param_1+0x98, calls empty_stub_function_10433096, then manually copies four 16-byte
+ *   param_1+0x98, calls ec_empty_stub_function_10433096, then manually copies four 16-byte
  *   chunks from the source to param_2 at offsets 0x3, 0x12, 0x21, and 0x30. It signals the
  *   semaphore upon completion. The specific data being copied is not identifiable from the
  *   pseudocode alone.
@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_semaphore.h"
+#include "event_context_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -27,7 +28,7 @@ void copy_struct_under_semaphore(int param_1,void *param_2)
   
   rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x90)), (int)(_DAT_105a2bf0/*ROM*/));
   iVar1 = *(int *)(param_1 + 0x98);
-  empty_stub_function_10433096((uint32_t)(param_2),(uint32_t)(iVar1));
+  ec_empty_stub_function_10433096((uint32_t)(param_2),(uint32_t)(iVar1));
   iVar3 = 0xf;
   do {
     iVar2 = iVar3 + -1;

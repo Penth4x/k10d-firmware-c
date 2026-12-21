@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_context_ops.h"
 
 /* WARNING: Instruction at (ram,0x10430fc0) overlaps instruction at (ram,0x10430fbe)
     */
@@ -40,7 +41,7 @@ int dispatch_mode_transition_10430fa2(int param_1,int param_2,int param_3,int pa
   _cfg_3c.uStack_c = 0;
   copy_five_values_between_objects(param_1,&_cfg_3c.cStack_3c);
   _cfg_3c.iStack_14 = param_1 + 0x20;
-  store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,1);
+  ec_store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,1);
   if (param_4 == 4) {
     iVar2 = write_param_to_buffer(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
 code_r0x104310d2:

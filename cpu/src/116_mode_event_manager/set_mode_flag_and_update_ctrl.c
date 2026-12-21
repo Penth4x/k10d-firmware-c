@@ -8,13 +8,14 @@
  *   Acquires a lock via mode_ctrl_lock and checks state via check_two_conditions_on_object.
  *   If valid, it calls store_three_values_if_valid with parameters, then maps param_4 (0-8)
  *   to a bitmask (1<<param_4). It instantiates two cls_1059f170 objects, configures one
- *   with the bitmask via store_value_at_offset_eight_104330a6, and calls
+ *   with the bitmask via ec_store_value_at_offset_eight_104330a6, and calls
  *   clone_object_with_sem_guard to apply the change. Finally, it calls
  *   release_sem_and_clear_obj if the result is zero and unlocks the mode control.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_context_ops.h"
 
 int set_mode_flag_and_update_ctrl(int param_1,int param_2,int param_3,uint32_t param_4)
 
@@ -76,7 +77,7 @@ int set_mode_flag_and_update_ctrl(int param_1,int param_2,int param_3,uint32_t p
   _cfg_3c.uStack_10 = 0;
   _cfg_3c.uStack_c = 0;
   copy_five_values_between_objects(param_1,&_cfg_3c.cStack_3c);
-  store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,uVar2 | 1);
+  ec_store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,uVar2 | 1);
   iStack_48 = clone_object_with_sem_guard(param_1,&_cfg_3c.cStack_3c);
   cls_1059f170_destructor(&_cfg_3c.cStack_28,2);
   cls_1059f170_destructor(&_cfg_3c.cStack_3c,2);
