@@ -6686,70 +6686,70 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7588_delete
+	.DATA.L	_scsi_inquiry_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_clamp_and_copy_buffer_field
+	.DATA.L	_scsi_inquiry_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_call_single_helper_and_return_zero_104ae288
 	.SECTION	VT_105b75f8, CONST, LOCATE=0x105b75f8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b75f8_delete
+	.DATA.L	_scsi_mode_sense_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_process_buffer_with_two_params
+	.DATA.L	_scsi_mode_sense_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_call_single_helper_and_return_zero_104ae288
 	.SECTION	VT_105b7620, CONST, LOCATE=0x105b7620
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7620_delete
+	.DATA.L	_scsi_prevent_allow_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_state_transition_104adbd8
+	.DATA.L	_scsi_prevent_allow_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_call_single_helper_and_return_zero_104ae288
 	.SECTION	VT_105b7648, CONST, LOCATE=0x105b7648
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7648_delete
+	.DATA.L	_scsi_read_capacity_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_state_transition_104adcea
+	.DATA.L	_scsi_read_capacity_cmd_exec
 	.SECTION	VT_105b7670, CONST, LOCATE=0x105b7670
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7670_delete
+	.DATA.L	_scsi_read10_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_ids_104ade18
+	.DATA.L	_scsi_read10_cmd_exec
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_on_offset_0x30
+	.DATA.L	_scsi_read10_cmd_continue
 	.SECTION	VT_105b7698, CONST, LOCATE=0x105b7698
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7698_delete
+	.DATA.L	_scsi_unsupported_ok_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_helpers_with_param_104ae028
+	.DATA.L	_scsi_unsupported_ok_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_call_single_helper_and_return_zero_104ae288
 	.SECTION	VT_105b76c0, CONST, LOCATE=0x105b76c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b76c0_delete
+	.DATA.L	_scsi_unsupported_fail_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_unnamed_helpers_104ae0b4
+	.DATA.L	_scsi_unsupported_fail_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_call_single_helper_and_return_zero_104ae288
 	.SECTION	VT_105b76e8, CONST, LOCATE=0x105b76e8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b76e8_delete
+	.DATA.L	_scsi_request_sense_cmd_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_and_constant
+	.DATA.L	_scsi_request_sense_cmd_exec
 	.DATA.L	0x00000000
 	.DATA.L	_call_single_helper_and_return_zero_104ae288
 	.SECTION	VT_105b7730, CONST, LOCATE=0x105b7730

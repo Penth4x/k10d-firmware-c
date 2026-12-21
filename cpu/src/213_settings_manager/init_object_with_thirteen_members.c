@@ -30,7 +30,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
     uVar1 = uVar1 + 1 & 0xff;
     *(uint32_t *)(*(int *)(param_1 + 8) + iVar4) = 0;
   } while (uVar1 < 0xd);
-  iVar4 = (uintptr_t)(cls_105b76e8_new((cls_105b76e8 *)0x0));
+  iVar4 = (uintptr_t)(scsi_request_sense_cmd_new((cls_105b76e8 *)0x0));
   if (iVar4 == 0) {
     iVar2 = 0;
   }
@@ -40,7 +40,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   *piVar8 = iVar2;
   store_value_and_byte(param_1,0,3,iVar4,*piVar8);
   **(int **)(param_1 + 8) = iVar4;
-  iVar2 = (uintptr_t)(cls_105b7698_new((cls_105b7698 *)0x0));
+  iVar2 = (uintptr_t)(scsi_unsupported_ok_cmd_new((cls_105b7698 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -49,7 +49,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   }
   *(int *)(iVar2 + 0x1c) = iVar3;
   *(int *)(param_1 + 0xc) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b76c0_new((cls_105b76c0 *)0x0));
+  iVar2 = (uintptr_t)(scsi_unsupported_fail_cmd_new((cls_105b76c0 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -68,7 +68,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   *piVar8 = iVar3;
   store_value_and_byte(param_1,1,0,iVar2,*piVar8);
   *(int *)(*(int *)(param_1 + 8) + 4) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b7670_new((cls_105b7670 *)0x0));
+  iVar2 = (uintptr_t)(scsi_read10_cmd_new((cls_105b7670 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -93,7 +93,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
     pcVar6 = (cls_105b7588 *)0x0;
   }
   else {
-    cls_105b7588_new(pcVar6);
+    scsi_inquiry_cmd_new(pcVar6);
   }
   if (iVar4 == 0) {
     iVar2 = 0;
@@ -103,17 +103,17 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   }
   *piVar8 = iVar2;
   store_value_and_byte(param_1,4,0x12,(int)pcVar6,*piVar8);
-  pack_and_write_byte((int)(pcVar6),(char)(0),(byte)(0));
-  write_byte_to_object_field_104ad87a((int)(pcVar6));
+  scsi_inquiry_cmd_set_dev_type((int)(pcVar6),(char)(0),(byte)(0));
+  scsi_inquiry_cmd_set_removable((int)(pcVar6));
   uVar5 = read_field_at_offset_four_104ae400(*(uint32_t *)(*(int *)(param_2 + 4) + 4));
   uVar7 = read_first_byte_104ae3fc((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 4)));
-  clamp_and_call_helper((int)(pcVar6),(uint32_t)(uVar5),(int)(uVar7));
+  scsi_inquiry_cmd_set_vendor((int)(pcVar6),(uint32_t)(uVar5),(int)(uVar7));
   uVar5 = read_field_at_offset_four_104ae400(*(uint32_t *)(*(int *)(param_2 + 4) + 0xc));
   uVar7 = read_first_byte_104ae3fc((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 0xc)));
-  clamp_and_call_subroutine((int)(pcVar6),(uint32_t)(uVar5),(int)(uVar7));
-  format_version_string_104ad8da((int)(pcVar6),(uint)(*(uint16_t *)(param_2 + 2)));
+  scsi_inquiry_cmd_set_product((int)(pcVar6),(uint32_t)(uVar5),(int)(uVar7));
+  scsi_inquiry_cmd_set_revision((int)(pcVar6),(uint)(*(uint16_t *)(param_2 + 2)));
   *(cls_105b7588 **)(*(int *)(param_1 + 8) + 0x10) = pcVar6;
-  iVar2 = (uintptr_t)(cls_105b7648_new((cls_105b7648 *)0x0));
+  iVar2 = (uintptr_t)(scsi_read_capacity_cmd_new((cls_105b7648 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -132,7 +132,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   *piVar8 = iVar3;
   store_value_and_byte(param_1,6,0x25,iVar2,*piVar8);
   *(int *)(*(int *)(param_1 + 8) + 0x18) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b75f8_new((cls_105b75f8 *)0x0,0));
+  iVar2 = (uintptr_t)(scsi_mode_sense_cmd_new((cls_105b75f8 *)0x0,0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -142,7 +142,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   *piVar8 = iVar3;
   store_value_and_byte(param_1,7,0x1a,iVar2,*piVar8);
   *(int *)(*(int *)(param_1 + 8) + 0x1c) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b75f8_new((cls_105b75f8 *)0x0,1));
+  iVar2 = (uintptr_t)(scsi_mode_sense_cmd_new((cls_105b75f8 *)0x0,1));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
@@ -152,7 +152,7 @@ void init_object_with_thirteen_members(int param_1,int param_2)
   *piVar8 = iVar3;
   store_value_and_byte(param_1,8,0x5a,iVar2,*piVar8);
   *(int *)(*(int *)(param_1 + 8) + 0x20) = iVar2;
-  iVar2 = (uintptr_t)(cls_105b7620_new((cls_105b7620 *)0x0));
+  iVar2 = (uintptr_t)(scsi_prevent_allow_cmd_new((cls_105b7620 *)0x0));
   if (iVar4 == 0) {
     iVar3 = 0;
   }
