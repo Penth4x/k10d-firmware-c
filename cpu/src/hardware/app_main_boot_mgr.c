@@ -7,6 +7,7 @@
 #include "app_main_boot_mgr.h"
 #include "irq_dispatcher.h"
 #include "core_periph_subsys_mgr.h"
+#include "sd_card_subsys_mgr.h"
 #include "spi_reg_subsys_mgr.h"
 #include "nor_flash_subsys_mgr.h"
 #include "eeprom_subsys_mgr.h"
@@ -127,7 +128,7 @@ void app_main_boot_mgr_init_hw_subsystems(AppMainBootMgr *self, uint32_t unused_
     (void)self;
     (void)unused_flag;
     subsys_vcall_init((void *)core_periph_subsys_mgr_get_instance());
-    subsys_vcall_init((void *)get_or_init_singleton_object_104468ae());
+    subsys_vcall_init((void *)sd_card_subsys_mgr_get_instance());
     subsys_vcall_init((void *)camera_hw_subsystem_mgr_get_instance());
     subsys_vcall_init((void *)display_engine_subsys_mgr_get_instance());
     subsys_vcall_init((void *)nor_flash_subsys_mgr_get_instance());
@@ -145,7 +146,7 @@ void app_main_boot_mgr_start_hw_subsystems(AppMainBootMgr *self, uint32_t unused
     (void)self;
     (void)unused_flag;
     subsys_vcall_start((void *)core_periph_subsys_mgr_get_instance());
-    subsys_vcall_start((void *)get_or_init_singleton_object_104468ae());
+    subsys_vcall_start((void *)sd_card_subsys_mgr_get_instance());
     subsys_vcall_start((void *)camera_hw_subsystem_mgr_get_instance());
     subsys_vcall_start((void *)display_engine_subsys_mgr_get_instance());
     subsys_vcall_start((void *)nor_flash_subsys_mgr_get_instance());
@@ -161,7 +162,7 @@ void app_main_boot_mgr_start_hw_subsystems(AppMainBootMgr *self, uint32_t unused
 void app_main_boot_mgr_launch_hw_subsystems(void)
 {
     subsys_vcall_launch((void *)core_periph_subsys_mgr_get_instance());
-    subsys_vcall_launch((void *)get_or_init_singleton_object_104468ae());
+    subsys_vcall_launch((void *)sd_card_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)camera_hw_subsystem_mgr_get_instance());
     subsys_vcall_launch((void *)display_engine_subsys_mgr_get_instance());
     subsys_vcall_launch((void *)nor_flash_subsys_mgr_get_instance());

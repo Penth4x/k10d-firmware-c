@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_ctrl_subsys_mgr.h"
+#include "ui_mode_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
 #include "rtos_task.h"
 
@@ -86,7 +87,7 @@ void mode_ctrl_subsys_mgr_init(ModeCtrlSubsysMgr *self)
         obj_vcall_slot2(self->mode_helper);
     }
 
-    obj_vcall_slot2((void *)(uintptr_t)get_or_create_sram_object_1039fa94());
+    obj_vcall_slot2((void *)ui_mode_subsys_mgr_get_instance());
 }
 
 /* @k10d invoke_virtual_slot_two_on_three_objects @ 0x104e7cac
@@ -97,7 +98,7 @@ uint32_t mode_ctrl_subsys_mgr_start(ModeCtrlSubsysMgr *self, uint32_t arg)
 {
     obj_vcall_slot3((void *)self->mode_ctrl, 0U);
     obj_vcall_slot3(self->mode_helper, 0U);
-    obj_vcall_slot3((void *)(uintptr_t)get_or_create_sram_object_1039fa94(), arg);
+    obj_vcall_slot3((void *)ui_mode_subsys_mgr_get_instance(), arg);
     return 1U;
 }
 
@@ -123,7 +124,7 @@ void mode_ctrl_subsys_mgr_stop(ModeCtrlSubsysMgr *self)
     }
     self->mode_helper = (void *)0;
 
-    obj_vcall_slot4((void *)(uintptr_t)get_or_create_sram_object_1039fa94());
+    obj_vcall_slot4((void *)ui_mode_subsys_mgr_get_instance());
 }
 
 /* @k10d release_two_resources_and_notify @ 0x104e7d9a
@@ -134,7 +135,7 @@ void mode_ctrl_subsys_mgr_launch_tasks(ModeCtrlSubsysMgr *self)
 {
     rtos_task_start((RtosTask *)(void *)((uint8_t *)self->mode_ctrl + 0x1c));
     rtos_task_start((RtosTask *)(void *)((uint8_t *)self->mode_helper + 0x10));
-    obj_vcall_slot5((void *)(uintptr_t)get_or_create_sram_object_1039fa94());
+    obj_vcall_slot5((void *)ui_mode_subsys_mgr_get_instance());
 }
 
 /* @k10d cls_105c14c8_new @ 0x104e7de0

@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_mode_subsys_mgr.h"
 
 void copy_fields_into_linked_object(void *param_1)
 
 {
   int iVar1;
   
-  iVar1 = get_or_create_sram_object_1039fa94();
+  iVar1 = (uint32_t)(uintptr_t)ui_mode_subsys_mgr_get_instance();
   iVar1 = *(int *)(iVar1 + 4);
   *(int *)((int)param_1 + 0x14) = iVar1;
   *(uint32_t *)(iVar1 + 0x9c) = *(uint32_t *)((int)param_1 + 0x18);

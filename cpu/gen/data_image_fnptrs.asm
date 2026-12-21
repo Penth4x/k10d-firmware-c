@@ -94,7 +94,7 @@
 	.SECTION	DP_10012388, CONST, LOCATE=0x10012388
 	.DATA.L	_cls_10563098_delete
 	.SECTION	DP_100123ac, CONST, LOCATE=0x100123ac
-	.DATA.L	_cls_105642d8_delete
+	.DATA.L	_ui_mode_subsys_mgr_delete
 	.SECTION	DP_1001d288, CONST, LOCATE=0x1001d288
 	.DATA.L	_cls_10594e04_delete
 	.SECTION	DP_1001d29c, CONST, LOCATE=0x1001d29c
@@ -306,7 +306,7 @@
 	.SECTION	DP_1001dabc, CONST, LOCATE=0x1001dabc
 	.DATA.L	_display_engine_subsys_mgr_delete
 	.SECTION	DP_1001dad0, CONST, LOCATE=0x1001dad0
-	.DATA.L	_cls_105a18b4_delete
+	.DATA.L	_sd_card_subsys_mgr_delete
 	.SECTION	DP_1001dae4, CONST, LOCATE=0x1001dae4
 	.DATA.L	_free_heap_if_flag_set_10446eca
 	.SECTION	DP_1001daf8, CONST, LOCATE=0x1001daf8

@@ -569,15 +569,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105642d8_delete
+	.DATA.L	_ui_mode_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_subobject_slot_one_1039fac6
+	.DATA.L	_ui_mode_subsys_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_member_1039fb08
+	.DATA.L	_ui_mode_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_child_object_slot_1039fb26
+	.DATA.L	_ui_mode_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_field_1039fb6c
+	.DATA.L	_ui_mode_subsys_mgr_launch_task
 	.SECTION	VT_105643d0, CONST, LOCATE=0x105643d0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3859,15 +3859,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a18b4_delete
+	.DATA.L	_sd_card_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_four_helpers_104468e0
+	.DATA.L	_sd_card_subsys_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_virtual_objects
+	.DATA.L	_sd_card_subsys_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_derived_object_members
+	.DATA.L	_sd_card_subsys_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_vtable_objects
+	.DATA.L	_sd_card_subsys_mgr_launch
 	.SECTION	VT_105a1a84, CONST, LOCATE=0x105a1a84
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

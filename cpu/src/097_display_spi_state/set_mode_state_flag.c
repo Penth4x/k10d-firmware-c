@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_mode_subsys_mgr.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -25,7 +26,7 @@ uint32_t set_mode_state_flag(int param_1,int param_2,int param_3)
   uint32_t iVar2;
   uint32_t uVar3;
   
-  iVar2 = get_or_create_sram_object_1039fa94();
+  iVar2 = (uint32_t)(uintptr_t)ui_mode_subsys_mgr_get_instance();
   cVar1 = *(char *)(*(int *)(iVar2 + 4) + 0x35);
   if (param_2 == 0) {
     if (((cVar1 == '\x01') || (param_3 != 0)) && (iVar2 = call_single_helper_104185ec(), iVar2 == 0)) {
