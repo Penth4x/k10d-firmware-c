@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 /* WARNING: Struct "cls_105a0c1c": ignoring multiple overlapping fields */
 
@@ -22,7 +23,7 @@ uint32_t call_virtual_slot_two_then_helper_1044173c(cls_105a0c1c *param_1,uint32
 {
   uint32_t uVar1;
   
-  uVar1 = dispatch_single_subobj((void *)&param_1->field_0x8,param_2);
+  uVar1 = irq_source_slot_dispatch((void *)&param_1->field_0x8,param_2);
   clear_bit_3_of_word_at_offset_0x10((uint32_t)param_1);
   return uVar1;
 }

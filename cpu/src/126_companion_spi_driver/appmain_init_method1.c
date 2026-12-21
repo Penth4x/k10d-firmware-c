@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 uint32_t appmain_init_method1(cls_105a020c *param_1)
 

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 #include "rtos_task.h"
 #include "cpucom_task6.h"
 #include "cpucom_spi_driver.h"
@@ -35,7 +36,7 @@ CpucomIrq15Task *cpucom_irq15_task_new(CpucomIrq15Task *self)
     cls_1059e478_new(&self->cb_vtable);
     cls_1059e458_new((cls_1059e458 *)(void *)&self->observer_vtable);
     rtos_task_new((RtosTask *)(void *)self->task_obj);
-    cls_1059e408_new((cls_1059e408 *)(void *)self->irq_listener);
+    irq_source_slot_new((cls_1059e408 *)(void *)self->irq_listener);
     self->vtable = 0x105a7ea0u;
     self->cb_vtable = 0x105a7ef0u;
     self->observer_vtable = 0x105a7f08u;
@@ -64,7 +65,7 @@ void cpucom_irq15_task_delete(CpucomIrq15Task *self, uint flags)
     self->irq_listener_vtable = 0x105a7f40u;
     cpucom_msg_delete((CpucomMsg *)(uintptr_t)(self->idle_req), 2);
     cls_105a2af8_delete(self->wake_flg, 2);
-    cls_1059e408_delete((cls_1059e408 *)(void *)self->irq_listener, 0);
+    irq_source_slot_delete((cls_1059e408 *)(void *)self->irq_listener, 0);
     rtos_task_delete((RtosTask *)(self->task_obj), 0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(void *)&self->cb_vtable, 0);

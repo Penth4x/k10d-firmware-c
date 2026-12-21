@@ -5,17 +5,18 @@
  *   Invokes virtual method slot 2 on the object pointer stored at param_1+8.
  * summary:
  *   The function takes a single pointer argument and immediately calls
- *   dispatch_single_subobj with the value at offset 8 of that argument.
- *   dispatch_single_subobj is a verified virtual method slot 2 of class cls_1059e408. No
+ *   irq_source_slot_dispatch with the value at offset 8 of that argument.
+ *   irq_source_slot_dispatch is a verified virtual method slot 2 of class cls_1059e408. No
  *   other operations, side effects, or state modifications are performed.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 void call_virtual_slot_two_on_offset_field(cls_105a1f0c *param_1,uint32_t param_2)
 
 {
-  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch((cls_1059e408 *)&param_1->field_0x8,param_2);
   return;
 }

@@ -10,10 +10,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 void call_virtual_slot_two_on_member_1045782a(cls_105a28b4 *param_1,uint32_t param_2)
 
 {
-  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch((cls_1059e408 *)&param_1->field_0x8,param_2);
   return;
 }

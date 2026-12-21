@@ -9,13 +9,14 @@
  *   at offset 0x118. It retrieves a pointer via get_or_init_sram_buffer_104277bc and reads
  *   four values (keys 0xbb, 0xbc, 10, 0xb) using read_table_entry_field, storing them at
  *   offsets 0x108, 0x10c, 0x110, and 0x114. It then obtains another object via
- *   irq_dispatch_prologue and calls set_if_null_and_report twelve times with keys
+ *   irq_dispatch_prologue and calls irq_table_register_slot twelve times with keys
  *   0x12-0x1f, passing the address of param_1+4 as the third argument. Returns 1 on
  *   success.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 uint32_t init_object_from_config(cls_105d4190 *param_1)
 
@@ -36,17 +37,17 @@ uint32_t init_object_from_config(cls_105d4190 *param_1)
   param_1->field_0x114 = uVar2;
   uVar2 = irq_dispatch_prologue();
   pcVar3 = (cls_1059e430 *)&param_1->field_0x4;
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x12),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x13),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x14),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x15),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x16),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x17),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x18),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x19),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x1a),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x1b),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x1c),(uint32_t)(pcVar3));
-  set_if_null_and_report((uint32_t)(uVar2),(int)(0x1f),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x12),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x13),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x14),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x15),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x16),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x17),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x18),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x19),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x1a),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x1b),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x1c),(uint32_t)(pcVar3));
+  irq_table_register_slot((uint32_t)(uVar2),(int)(0x1f),(uint32_t)(pcVar3));
   return 1;
 }

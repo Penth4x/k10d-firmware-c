@@ -5618,11 +5618,11 @@
 	.SECTION	FP_1059be44, CONST, LOCATE=0x1059be44
 	.DATA.L	_cls_1059bcc8_delete
 	.SECTION	FP_1059be4c, CONST, LOCATE=0x1059be4c
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059be54, CONST, LOCATE=0x1059be54
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059be5c, CONST, LOCATE=0x1059be5c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059be6c, CONST, LOCATE=0x1059be6c
 	.DATA.L	_free_object_if_flag_set_1040f668
 	.SECTION	FP_1059bef4, CONST, LOCATE=0x1059bef4
@@ -5692,9 +5692,9 @@
 	.SECTION	FP_1059bffc, CONST, LOCATE=0x1059bffc
 	.DATA.L	_handle_event_0x2e
 	.SECTION	FP_1059c004, CONST, LOCATE=0x1059c004
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059c00c, CONST, LOCATE=0x1059c00c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c130, CONST, LOCATE=0x1059c130
 	.DATA.L	_empty_stub_104130a4
 	.SECTION	FP_1059c138, CONST, LOCATE=0x1059c138
@@ -5784,17 +5784,17 @@
 	.SECTION	FP_1059c2c0, CONST, LOCATE=0x1059c2c0
 	.DATA.L	_return_0_stub_104130a6
 	.SECTION	FP_1059c2c8, CONST, LOCATE=0x1059c2c8
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059c2d0, CONST, LOCATE=0x1059c2d0
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c450, CONST, LOCATE=0x1059c450
 	.DATA.L	_cls_1059c2d4_delete
 	.SECTION	FP_1059c458, CONST, LOCATE=0x1059c458
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059c460, CONST, LOCATE=0x1059c460
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059c468, CONST, LOCATE=0x1059c468
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c478, CONST, LOCATE=0x1059c478
 	.DATA.L	_free_object_if_flag_set_1041a7d8
 	.SECTION	FP_1059c488, CONST, LOCATE=0x1059c488
@@ -5962,11 +5962,11 @@
 	.SECTION	FP_1059c934, CONST, LOCATE=0x1059c934
 	.DATA.L	_cls_1059c7b8_delete
 	.SECTION	FP_1059c93c, CONST, LOCATE=0x1059c93c
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059c944, CONST, LOCATE=0x1059c944
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059c94c, CONST, LOCATE=0x1059c94c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c95c, CONST, LOCATE=0x1059c95c
 	.DATA.L	_free_object_if_flag_set_1041a9ec
 	.SECTION	FP_1059c96c, CONST, LOCATE=0x1059c96c
@@ -6190,9 +6190,9 @@
 	.SECTION	FP_1059cd14, CONST, LOCATE=0x1059cd14
 	.DATA.L	_state_accessor_disp
 	.SECTION	FP_1059cd1c, CONST, LOCATE=0x1059cd1c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059cd24, CONST, LOCATE=0x1059cd24
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059cd34, CONST, LOCATE=0x1059cd34
 	.DATA.L	_cls_1059cbf0_delete
 	.SECTION	FP_1059cd3c, CONST, LOCATE=0x1059cd3c
@@ -6200,11 +6200,11 @@
 	.SECTION	FP_1059cf1c, CONST, LOCATE=0x1059cf1c
 	.DATA.L	_cls_1059cda0_delete
 	.SECTION	FP_1059cf24, CONST, LOCATE=0x1059cf24
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059cf2c, CONST, LOCATE=0x1059cf2c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059cf34, CONST, LOCATE=0x1059cf34
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059cf44, CONST, LOCATE=0x1059cf44
 	.DATA.L	_free_object_if_flag_set_1041b7ee
 	.SECTION	FP_1059cf54, CONST, LOCATE=0x1059cf54
@@ -6430,9 +6430,9 @@
 	.SECTION	FP_1059d304, CONST, LOCATE=0x1059d304
 	.DATA.L	_state_accessor_disp
 	.SECTION	FP_1059d30c, CONST, LOCATE=0x1059d30c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059d314, CONST, LOCATE=0x1059d314
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059d324, CONST, LOCATE=0x1059d324
 	.DATA.L	_cls_1059d1d8_delete
 	.SECTION	FP_1059d32c, CONST, LOCATE=0x1059d32c
@@ -6444,11 +6444,11 @@
 	.SECTION	FP_1059d714, CONST, LOCATE=0x1059d714
 	.DATA.L	_cls_1059d598_delete
 	.SECTION	FP_1059d71c, CONST, LOCATE=0x1059d71c
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059d724, CONST, LOCATE=0x1059d724
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059d72c, CONST, LOCATE=0x1059d72c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059d73c, CONST, LOCATE=0x1059d73c
 	.DATA.L	_free_object_if_flag_set_1042280c
 	.SECTION	FP_1059d74c, CONST, LOCATE=0x1059d74c
@@ -6960,19 +6960,19 @@
 	.SECTION	FP_1059e314, CONST, LOCATE=0x1059e314
 	.DATA.L	_cls_1059e2e0_delete
 	.SECTION	FP_1059e31c, CONST, LOCATE=0x1059e31c
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059e324, CONST, LOCATE=0x1059e324
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059e32c, CONST, LOCATE=0x1059e32c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059e364, CONST, LOCATE=0x1059e364
 	.DATA.L	_cls_1059e330_delete
 	.SECTION	FP_1059e36c, CONST, LOCATE=0x1059e36c
-	.DATA.L	_irq_dispatch_broadcast32
+	.DATA.L	_irq_dispatcher_broadcast
 	.SECTION	FP_1059e374, CONST, LOCATE=0x1059e374
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_1059e37c, CONST, LOCATE=0x1059e37c
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_1059e3c4, CONST, LOCATE=0x1059e3c4
 	.DATA.L	_empty_stub_10427c6e
 	.SECTION	FP_1059e3cc, CONST, LOCATE=0x1059e3cc
@@ -6982,9 +6982,9 @@
 	.SECTION	FP_1059e3dc, CONST, LOCATE=0x1059e3dc
 	.DATA.L	_empty_stub_10427c74
 	.SECTION	FP_1059e42c, CONST, LOCATE=0x1059e42c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059e454, CONST, LOCATE=0x1059e454
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_1059e524, CONST, LOCATE=0x1059e524
 	.DATA.L	_nv_settings_block_base_is_dirty
 	.SECTION	FP_1059e52c, CONST, LOCATE=0x1059e52c
@@ -7188,11 +7188,11 @@
 	.SECTION	FP_1059f5b8, CONST, LOCATE=0x1059f5b8
 	.DATA.L	_cls_1059f43c_delete
 	.SECTION	FP_1059f5c0, CONST, LOCATE=0x1059f5c0
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059f5c8, CONST, LOCATE=0x1059f5c8
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059f5d0, CONST, LOCATE=0x1059f5d0
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059f5e0, CONST, LOCATE=0x1059f5e0
 	.DATA.L	_free_object_if_flag_set_104355c4
 	.SECTION	FP_1059f610, CONST, LOCATE=0x1059f610
@@ -7844,11 +7844,11 @@
 	.SECTION	FP_105a0270, CONST, LOCATE=0x105a0270
 	.DATA.L	_cls_105a023c_delete
 	.SECTION	FP_105a0278, CONST, LOCATE=0x105a0278
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a0280, CONST, LOCATE=0x105a0280
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0288, CONST, LOCATE=0x105a0288
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a04f0, CONST, LOCATE=0x105a04f0
 	.DATA.L	_empty_stub_1043bd0c
 	.SECTION	FP_105a04f8, CONST, LOCATE=0x105a04f8
@@ -7878,9 +7878,9 @@
 	.SECTION	FP_105a0560, CONST, LOCATE=0x105a0560
 	.DATA.L	_cpucom_rx_isr_method
 	.SECTION	FP_105a0568, CONST, LOCATE=0x105a0568
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0570, CONST, LOCATE=0x105a0570
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a05c4, CONST, LOCATE=0x105a05c4
 	.DATA.L	_empty_stub_1043c324
 	.SECTION	FP_105a05cc, CONST, LOCATE=0x105a05cc
@@ -7910,17 +7910,17 @@
 	.SECTION	FP_105a0634, CONST, LOCATE=0x105a0634
 	.DATA.L	_call_two_object_methods
 	.SECTION	FP_105a063c, CONST, LOCATE=0x105a063c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0644, CONST, LOCATE=0x105a0644
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a06cc, CONST, LOCATE=0x105a06cc
 	.DATA.L	_cls_105a0648_delete
 	.SECTION	FP_105a06d4, CONST, LOCATE=0x105a06d4
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a06dc, CONST, LOCATE=0x105a06dc
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a06e4, CONST, LOCATE=0x105a06e4
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0740, CONST, LOCATE=0x105a0740
 	.DATA.L	_empty_stub_1043ce4e
 	.SECTION	FP_105a0748, CONST, LOCATE=0x105a0748
@@ -7930,9 +7930,9 @@
 	.SECTION	FP_105a0760, CONST, LOCATE=0x105a0760
 	.DATA.L	_reload_timer_irq_dispatch
 	.SECTION	FP_105a0768, CONST, LOCATE=0x105a0768
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a0770, CONST, LOCATE=0x105a0770
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a0798, CONST, LOCATE=0x105a0798
 	.DATA.L	_empty_stub_1043cf9e
 	.SECTION	FP_105a07a0, CONST, LOCATE=0x105a07a0
@@ -7942,9 +7942,9 @@
 	.SECTION	FP_105a07b8, CONST, LOCATE=0x105a07b8
 	.DATA.L	_dispatch_status_bit_handlers
 	.SECTION	FP_105a07c0, CONST, LOCATE=0x105a07c0
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a07c8, CONST, LOCATE=0x105a07c8
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a07f0, CONST, LOCATE=0x105a07f0
 	.DATA.L	_empty_stub_1043d2fe
 	.SECTION	FP_105a07f8, CONST, LOCATE=0x105a07f8
@@ -7954,9 +7954,9 @@
 	.SECTION	FP_105a0810, CONST, LOCATE=0x105a0810
 	.DATA.L	_imaging_isr_vec48
 	.SECTION	FP_105a0818, CONST, LOCATE=0x105a0818
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a0820, CONST, LOCATE=0x105a0820
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a084c, CONST, LOCATE=0x105a084c
 	.DATA.L	_empty_stub_1043d5fa
 	.SECTION	FP_105a0854, CONST, LOCATE=0x105a0854
@@ -7990,9 +7990,9 @@
 	.SECTION	FP_105a08cc, CONST, LOCATE=0x105a08cc
 	.DATA.L	_invoke_virtual_slot_then_helper
 	.SECTION	FP_105a08d4, CONST, LOCATE=0x105a08d4
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a08dc, CONST, LOCATE=0x105a08dc
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a0944, CONST, LOCATE=0x105a0944
 	.DATA.L	_empty_stub_1043e4ac
 	.SECTION	FP_105a094c, CONST, LOCATE=0x105a094c
@@ -8002,9 +8002,9 @@
 	.SECTION	FP_105a0964, CONST, LOCATE=0x105a0964
 	.DATA.L	_dispatch_status_group_events
 	.SECTION	FP_105a096c, CONST, LOCATE=0x105a096c
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a0974, CONST, LOCATE=0x105a0974
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a099c, CONST, LOCATE=0x105a099c
 	.DATA.L	_empty_stub_1043e832
 	.SECTION	FP_105a09a4, CONST, LOCATE=0x105a09a4
@@ -8014,9 +8014,9 @@
 	.SECTION	FP_105a09bc, CONST, LOCATE=0x105a09bc
 	.DATA.L	_imaging_isr_vec50
 	.SECTION	FP_105a09c4, CONST, LOCATE=0x105a09c4
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a09cc, CONST, LOCATE=0x105a09cc
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a0a20, CONST, LOCATE=0x105a0a20
 	.DATA.L	_empty_stub_1043ebd2
 	.SECTION	FP_105a0a28, CONST, LOCATE=0x105a0a28
@@ -8026,9 +8026,9 @@
 	.SECTION	FP_105a0a40, CONST, LOCATE=0x105a0a40
 	.DATA.L	_call_two_helpers_with_offset
 	.SECTION	FP_105a0a48, CONST, LOCATE=0x105a0a48
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0a50, CONST, LOCATE=0x105a0a50
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0aa8, CONST, LOCATE=0x105a0aa8
 	.DATA.L	_empty_stub_1043fb04
 	.SECTION	FP_105a0ab0, CONST, LOCATE=0x105a0ab0
@@ -8038,9 +8038,9 @@
 	.SECTION	FP_105a0ac8, CONST, LOCATE=0x105a0ac8
 	.DATA.L	_call_virtual_slot_two_and_two_helpers
 	.SECTION	FP_105a0ad0, CONST, LOCATE=0x105a0ad0
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0ad8, CONST, LOCATE=0x105a0ad8
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0b30, CONST, LOCATE=0x105a0b30
 	.DATA.L	_empty_stub_10440366
 	.SECTION	FP_105a0b38, CONST, LOCATE=0x105a0b38
@@ -8050,9 +8050,9 @@
 	.SECTION	FP_105a0b50, CONST, LOCATE=0x105a0b50
 	.DATA.L	_call_virtual_slot_two_then_helper_10440460
 	.SECTION	FP_105a0b58, CONST, LOCATE=0x105a0b58
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0b60, CONST, LOCATE=0x105a0b60
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0bb8, CONST, LOCATE=0x105a0bb8
 	.DATA.L	_empty_stub_10440ca4
 	.SECTION	FP_105a0bc0, CONST, LOCATE=0x105a0bc0
@@ -8062,9 +8062,9 @@
 	.SECTION	FP_105a0bd8, CONST, LOCATE=0x105a0bd8
 	.DATA.L	_dispatch_object_state_flags
 	.SECTION	FP_105a0be0, CONST, LOCATE=0x105a0be0
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0be8, CONST, LOCATE=0x105a0be8
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0c40, CONST, LOCATE=0x105a0c40
 	.DATA.L	_empty_stub_10441684
 	.SECTION	FP_105a0c48, CONST, LOCATE=0x105a0c48
@@ -8074,9 +8074,9 @@
 	.SECTION	FP_105a0c60, CONST, LOCATE=0x105a0c60
 	.DATA.L	_call_virtual_slot_two_then_helper_1044173c
 	.SECTION	FP_105a0c68, CONST, LOCATE=0x105a0c68
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0c70, CONST, LOCATE=0x105a0c70
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0cf4, CONST, LOCATE=0x105a0cf4
 	.DATA.L	_empty_stub_10441b66
 	.SECTION	FP_105a0cfc, CONST, LOCATE=0x105a0cfc
@@ -8086,9 +8086,9 @@
 	.SECTION	FP_105a0d14, CONST, LOCATE=0x105a0d14
 	.DATA.L	_osdc_sub_isr_vec56
 	.SECTION	FP_105a0d1c, CONST, LOCATE=0x105a0d1c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0d24, CONST, LOCATE=0x105a0d24
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0d80, CONST, LOCATE=0x105a0d80
 	.DATA.L	_empty_stub_104427fa
 	.SECTION	FP_105a0d88, CONST, LOCATE=0x105a0d88
@@ -8098,77 +8098,77 @@
 	.SECTION	FP_105a0da0, CONST, LOCATE=0x105a0da0
 	.DATA.L	_dispatch_three_flagged_actions
 	.SECTION	FP_105a0da8, CONST, LOCATE=0x105a0da8
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0db0, CONST, LOCATE=0x105a0db0
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0e1c, CONST, LOCATE=0x105a0e1c
 	.DATA.L	_empty_stub_10442df0
 	.SECTION	FP_105a0e2c, CONST, LOCATE=0x105a0e2c
 	.DATA.L	_cls_105a0df8_delete
 	.SECTION	FP_105a0e34, CONST, LOCATE=0x105a0e34
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a0e3c, CONST, LOCATE=0x105a0e3c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0e44, CONST, LOCATE=0x105a0e44
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0f2c, CONST, LOCATE=0x105a0f2c
 	.DATA.L	_empty_stub_104434d0
 	.SECTION	FP_105a0f3c, CONST, LOCATE=0x105a0f3c
 	.DATA.L	_cls_105a0f08_delete
 	.SECTION	FP_105a0f44, CONST, LOCATE=0x105a0f44
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a0f4c, CONST, LOCATE=0x105a0f4c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0f54, CONST, LOCATE=0x105a0f54
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a13ec, CONST, LOCATE=0x105a13ec
 	.DATA.L	_empty_stub_1044411a
 	.SECTION	FP_105a13fc, CONST, LOCATE=0x105a13fc
 	.DATA.L	_cls_105a13c8_delete
 	.SECTION	FP_105a1404, CONST, LOCATE=0x105a1404
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a140c, CONST, LOCATE=0x105a140c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1414, CONST, LOCATE=0x105a1414
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a166c, CONST, LOCATE=0x105a166c
 	.DATA.L	_empty_stub_10444908
 	.SECTION	FP_105a167c, CONST, LOCATE=0x105a167c
 	.DATA.L	_cls_105a1648_delete
 	.SECTION	FP_105a1684, CONST, LOCATE=0x105a1684
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a168c, CONST, LOCATE=0x105a168c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1694, CONST, LOCATE=0x105a1694
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a16ec, CONST, LOCATE=0x105a16ec
 	.DATA.L	_empty_stub_104451a0
 	.SECTION	FP_105a16fc, CONST, LOCATE=0x105a16fc
 	.DATA.L	_cls_105a16c8_delete
 	.SECTION	FP_105a1704, CONST, LOCATE=0x105a1704
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a170c, CONST, LOCATE=0x105a170c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1714, CONST, LOCATE=0x105a1714
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a176c, CONST, LOCATE=0x105a176c
 	.DATA.L	_empty_stub_10445df6
 	.SECTION	FP_105a177c, CONST, LOCATE=0x105a177c
 	.DATA.L	_cls_105a1748_delete
 	.SECTION	FP_105a1784, CONST, LOCATE=0x105a1784
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a178c, CONST, LOCATE=0x105a178c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1794, CONST, LOCATE=0x105a1794
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a181c, CONST, LOCATE=0x105a181c
 	.DATA.L	_cls_105a1798_delete
 	.SECTION	FP_105a1824, CONST, LOCATE=0x105a1824
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a182c, CONST, LOCATE=0x105a182c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1834, CONST, LOCATE=0x105a1834
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a19e0, CONST, LOCATE=0x105a19e0
 	.DATA.L	_menu_build_substep0
 	.SECTION	FP_105a19e8, CONST, LOCATE=0x105a19e8
@@ -8232,9 +8232,9 @@
 	.SECTION	FP_105a1b18, CONST, LOCATE=0x105a1b18
 	.DATA.L	_sdhc_interrupt_handler
 	.SECTION	FP_105a1b20, CONST, LOCATE=0x105a1b20
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1b28, CONST, LOCATE=0x105a1b28
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1c00, CONST, LOCATE=0x105a1c00
 	.DATA.L	_return_1_stub_1044c0e6
 	.SECTION	FP_105a1c08, CONST, LOCATE=0x105a1c08
@@ -8244,21 +8244,21 @@
 	.SECTION	FP_105a1c20, CONST, LOCATE=0x105a1c20
 	.DATA.L	_cls_105a1bec_delete
 	.SECTION	FP_105a1c28, CONST, LOCATE=0x105a1c28
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a1c30, CONST, LOCATE=0x105a1c30
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1c38, CONST, LOCATE=0x105a1c38
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1c68, CONST, LOCATE=0x105a1c68
 	.DATA.L	_empty_stub_1044c1d8
 	.SECTION	FP_105a1de8, CONST, LOCATE=0x105a1de8
 	.DATA.L	_cls_105a1c6c_delete
 	.SECTION	FP_105a1df0, CONST, LOCATE=0x105a1df0
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a1df8, CONST, LOCATE=0x105a1df8
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1e00, CONST, LOCATE=0x105a1e00
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1e10, CONST, LOCATE=0x105a1e10
 	.DATA.L	_free_object_if_flag_set_1044ce88
 	.SECTION	FP_105a1e60, CONST, LOCATE=0x105a1e60
@@ -8270,9 +8270,9 @@
 	.SECTION	FP_105a1e80, CONST, LOCATE=0x105a1e80
 	.DATA.L	_call_virtual_slot_two_on_offset_1044cf36
 	.SECTION	FP_105a1e88, CONST, LOCATE=0x105a1e88
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1e90, CONST, LOCATE=0x105a1e90
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1f30, CONST, LOCATE=0x105a1f30
 	.DATA.L	_empty_stub_1044d580
 	.SECTION	FP_105a1f38, CONST, LOCATE=0x105a1f38
@@ -8282,9 +8282,9 @@
 	.SECTION	FP_105a1f50, CONST, LOCATE=0x105a1f50
 	.DATA.L	_call_virtual_slot_two_on_offset_field
 	.SECTION	FP_105a1f58, CONST, LOCATE=0x105a1f58
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1f60, CONST, LOCATE=0x105a1f60
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2034, CONST, LOCATE=0x105a2034
 	.DATA.L	_empty_stub_1044e1fa
 	.SECTION	FP_105a203c, CONST, LOCATE=0x105a203c
@@ -8294,9 +8294,9 @@
 	.SECTION	FP_105a2054, CONST, LOCATE=0x105a2054
 	.DATA.L	_call_virtual_slot_two_on_offset_1044e1fc
 	.SECTION	FP_105a205c, CONST, LOCATE=0x105a205c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2064, CONST, LOCATE=0x105a2064
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a20f0, CONST, LOCATE=0x105a20f0
 	.DATA.L	_empty_stub_10450f5a
 	.SECTION	FP_105a20f8, CONST, LOCATE=0x105a20f8
@@ -8306,9 +8306,9 @@
 	.SECTION	FP_105a2110, CONST, LOCATE=0x105a2110
 	.DATA.L	_call_virtual_slot_two_on_member_10450f5c
 	.SECTION	FP_105a2118, CONST, LOCATE=0x105a2118
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2120, CONST, LOCATE=0x105a2120
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2284, CONST, LOCATE=0x105a2284
 	.DATA.L	_empty_stub_10451790
 	.SECTION	FP_105a228c, CONST, LOCATE=0x105a228c
@@ -8318,9 +8318,9 @@
 	.SECTION	FP_105a22a4, CONST, LOCATE=0x105a22a4
 	.DATA.L	_call_virtual_slot_two_on_member_10451792
 	.SECTION	FP_105a22ac, CONST, LOCATE=0x105a22ac
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a22b4, CONST, LOCATE=0x105a22b4
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2308, CONST, LOCATE=0x105a2308
 	.DATA.L	_empty_stub_10451c28
 	.SECTION	FP_105a2310, CONST, LOCATE=0x105a2310
@@ -8330,9 +8330,9 @@
 	.SECTION	FP_105a2328, CONST, LOCATE=0x105a2328
 	.DATA.L	_call_virtual_slot_two_on_member_10451c2a
 	.SECTION	FP_105a2330, CONST, LOCATE=0x105a2330
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2338, CONST, LOCATE=0x105a2338
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a23ac, CONST, LOCATE=0x105a23ac
 	.DATA.L	_empty_stub_1045207c
 	.SECTION	FP_105a23b4, CONST, LOCATE=0x105a23b4
@@ -8342,9 +8342,9 @@
 	.SECTION	FP_105a23cc, CONST, LOCATE=0x105a23cc
 	.DATA.L	_call_virtual_slot_two_on_member_1045207e
 	.SECTION	FP_105a23d4, CONST, LOCATE=0x105a23d4
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a23dc, CONST, LOCATE=0x105a23dc
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2474, CONST, LOCATE=0x105a2474
 	.DATA.L	_empty_stub_10452b02
 	.SECTION	FP_105a247c, CONST, LOCATE=0x105a247c
@@ -8354,9 +8354,9 @@
 	.SECTION	FP_105a2494, CONST, LOCATE=0x105a2494
 	.DATA.L	_call_virtual_slot_two_on_member_10452b04
 	.SECTION	FP_105a249c, CONST, LOCATE=0x105a249c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a24a4, CONST, LOCATE=0x105a24a4
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2548, CONST, LOCATE=0x105a2548
 	.DATA.L	_empty_stub_104537de
 	.SECTION	FP_105a2550, CONST, LOCATE=0x105a2550
@@ -8366,9 +8366,9 @@
 	.SECTION	FP_105a2568, CONST, LOCATE=0x105a2568
 	.DATA.L	_call_virtual_slot_two_on_member_104537e0
 	.SECTION	FP_105a2570, CONST, LOCATE=0x105a2570
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2578, CONST, LOCATE=0x105a2578
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a274c, CONST, LOCATE=0x105a274c
 	.DATA.L	_empty_stub_10453c7a
 	.SECTION	FP_105a2754, CONST, LOCATE=0x105a2754
@@ -8378,9 +8378,9 @@
 	.SECTION	FP_105a276c, CONST, LOCATE=0x105a276c
 	.DATA.L	_call_virtual_slot_two_on_member_10453c7c
 	.SECTION	FP_105a2774, CONST, LOCATE=0x105a2774
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a277c, CONST, LOCATE=0x105a277c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a27cc, CONST, LOCATE=0x105a27cc
 	.DATA.L	_empty_stub_10456f80
 	.SECTION	FP_105a27d4, CONST, LOCATE=0x105a27d4
@@ -8390,9 +8390,9 @@
 	.SECTION	FP_105a27ec, CONST, LOCATE=0x105a27ec
 	.DATA.L	_call_virtual_slot_two_on_member_10456f82
 	.SECTION	FP_105a27f4, CONST, LOCATE=0x105a27f4
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a27fc, CONST, LOCATE=0x105a27fc
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2844, CONST, LOCATE=0x105a2844
 	.DATA.L	_empty_stub_104574f0
 	.SECTION	FP_105a284c, CONST, LOCATE=0x105a284c
@@ -8402,9 +8402,9 @@
 	.SECTION	FP_105a2864, CONST, LOCATE=0x105a2864
 	.DATA.L	_call_virtual_slot_two_on_member_104574f2
 	.SECTION	FP_105a286c, CONST, LOCATE=0x105a286c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2874, CONST, LOCATE=0x105a2874
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a28d8, CONST, LOCATE=0x105a28d8
 	.DATA.L	_empty_stub_10457828
 	.SECTION	FP_105a28e0, CONST, LOCATE=0x105a28e0
@@ -8414,9 +8414,9 @@
 	.SECTION	FP_105a28f8, CONST, LOCATE=0x105a28f8
 	.DATA.L	_call_virtual_slot_two_on_member_1045782a
 	.SECTION	FP_105a2900, CONST, LOCATE=0x105a2900
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2908, CONST, LOCATE=0x105a2908
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a294c, CONST, LOCATE=0x105a294c
 	.DATA.L	_empty_stub_104581da
 	.SECTION	FP_105a2954, CONST, LOCATE=0x105a2954
@@ -8426,9 +8426,9 @@
 	.SECTION	FP_105a296c, CONST, LOCATE=0x105a296c
 	.DATA.L	_call_virtual_slot_two_on_member_104581dc
 	.SECTION	FP_105a2974, CONST, LOCATE=0x105a2974
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a297c, CONST, LOCATE=0x105a297c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a29d8, CONST, LOCATE=0x105a29d8
 	.DATA.L	_empty_stub_104583c0
 	.SECTION	FP_105a29e0, CONST, LOCATE=0x105a29e0
@@ -8438,9 +8438,9 @@
 	.SECTION	FP_105a29f8, CONST, LOCATE=0x105a29f8
 	.DATA.L	_call_virtual_slot_two_on_member_104583c2
 	.SECTION	FP_105a2a00, CONST, LOCATE=0x105a2a00
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2a08, CONST, LOCATE=0x105a2a08
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2a58, CONST, LOCATE=0x105a2a58
 	.DATA.L	_empty_stub_10458ff6
 	.SECTION	FP_105a2a60, CONST, LOCATE=0x105a2a60
@@ -8450,9 +8450,9 @@
 	.SECTION	FP_105a2a78, CONST, LOCATE=0x105a2a78
 	.DATA.L	_call_virtual_slot_two_on_member_10458ff8
 	.SECTION	FP_105a2a80, CONST, LOCATE=0x105a2a80
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2a88, CONST, LOCATE=0x105a2a88
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a5d50, CONST, LOCATE=0x105a5d50
 	.DATA.L	_cpucom_batt_channel_delete
 	.SECTION	FP_105a5d58, CONST, LOCATE=0x105a5d58
@@ -8824,9 +8824,9 @@
 	.SECTION	FP_105a7d58, CONST, LOCATE=0x105a7d58
 	.DATA.L	_cpucom_spi_driver_on_irq
 	.SECTION	FP_105a7d60, CONST, LOCATE=0x105a7d60
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a7d68, CONST, LOCATE=0x105a7d68
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a7d90, CONST, LOCATE=0x105a7d90
 	.DATA.L	_cpucom_task6_stub_noop
 	.SECTION	FP_105a7d98, CONST, LOCATE=0x105a7d98
@@ -8850,9 +8850,9 @@
 	.SECTION	FP_105a7e54, CONST, LOCATE=0x105a7e54
 	.DATA.L	_cpucom_poll_timeout_on_irq
 	.SECTION	FP_105a7e5c, CONST, LOCATE=0x105a7e5c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a7e64, CONST, LOCATE=0x105a7e64
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a7e74, CONST, LOCATE=0x105a7e74
 	.DATA.L	_cpucom_poll_timeout_delete
 	.SECTION	FP_105a7e7c, CONST, LOCATE=0x105a7e7c
@@ -8894,9 +8894,9 @@
 	.SECTION	FP_105a7f54, CONST, LOCATE=0x105a7f54
 	.DATA.L	_cpucom_poll_on_irq15
 	.SECTION	FP_105a7f5c, CONST, LOCATE=0x105a7f5c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a7f64, CONST, LOCATE=0x105a7f64
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a8064, CONST, LOCATE=0x105a8064
 	.DATA.L	_fw_updater_noop_stub
 	.SECTION	FP_105a8b58, CONST, LOCATE=0x105a8b58
@@ -8960,17 +8960,17 @@
 	.SECTION	FP_105a90cc, CONST, LOCATE=0x105a90cc
 	.DATA.L	_svc_ctrl_on_blink_timer_0x2d
 	.SECTION	FP_105a90d4, CONST, LOCATE=0x105a90d4
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a90dc, CONST, LOCATE=0x105a90dc
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a9a9c, CONST, LOCATE=0x105a9a9c
 	.DATA.L	_factory_test_iface_base_delete
 	.SECTION	FP_105a9aa4, CONST, LOCATE=0x105a9aa4
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a9aac, CONST, LOCATE=0x105a9aac
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a9ab4, CONST, LOCATE=0x105a9ab4
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a9ac4, CONST, LOCATE=0x105a9ac4
 	.DATA.L	_factory_test_task_base_delete
 	.SECTION	FP_105a9b0c, CONST, LOCATE=0x105a9b0c
@@ -9340,9 +9340,9 @@
 	.SECTION	FP_105ab5ec, CONST, LOCATE=0x105ab5ec
 	.DATA.L	_drive_mount_table_notify
 	.SECTION	FP_105ab5f4, CONST, LOCATE=0x105ab5f4
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105ab5fc, CONST, LOCATE=0x105ab5fc
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105ab614, CONST, LOCATE=0x105ab614
 	.DATA.L	_block_dev_base_slot_2
 	.SECTION	FP_105ab61c, CONST, LOCATE=0x105ab61c
@@ -9372,11 +9372,11 @@
 	.SECTION	FP_105ab684, CONST, LOCATE=0x105ab684
 	.DATA.L	_block_dev_base_delete
 	.SECTION	FP_105ab68c, CONST, LOCATE=0x105ab68c
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105ab694, CONST, LOCATE=0x105ab694
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105ab69c, CONST, LOCATE=0x105ab69c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105ab744, CONST, LOCATE=0x105ab744
 	.DATA.L	_usb_host_channel_stop
 	.SECTION	FP_105ab74c, CONST, LOCATE=0x105ab74c
@@ -10762,9 +10762,9 @@
 	.SECTION	FP_105b7238, CONST, LOCATE=0x105b7238
 	.DATA.L	_usb_hdc_ctrl_on_irq
 	.SECTION	FP_105b7240, CONST, LOCATE=0x105b7240
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105b7248, CONST, LOCATE=0x105b7248
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105b72ac, CONST, LOCATE=0x105b72ac
 	.DATA.L	_usb_tx_ep_base_get_max_pkt
 	.SECTION	FP_105b72b4, CONST, LOCATE=0x105b72b4
@@ -10784,11 +10784,11 @@
 	.SECTION	FP_105b73fc, CONST, LOCATE=0x105b73fc
 	.DATA.L	_usb_hdc_ctrl_base_delete
 	.SECTION	FP_105b7404, CONST, LOCATE=0x105b7404
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105b740c, CONST, LOCATE=0x105b740c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105b7414, CONST, LOCATE=0x105b7414
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105b747c, CONST, LOCATE=0x105b747c
 	.DATA.L	_usb_tx_ep_base_get_max_pkt
 	.SECTION	FP_105b7484, CONST, LOCATE=0x105b7484
@@ -11986,11 +11986,11 @@
 	.SECTION	FP_105c185c, CONST, LOCATE=0x105c185c
 	.DATA.L	_cls_105c16e0_delete
 	.SECTION	FP_105c1864, CONST, LOCATE=0x105c1864
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105c186c, CONST, LOCATE=0x105c186c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105c1874, CONST, LOCATE=0x105c1874
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105c1884, CONST, LOCATE=0x105c1884
 	.DATA.L	_free_object_if_flag_set_104ea042
 	.SECTION	FP_105c1894, CONST, LOCATE=0x105c1894
@@ -12196,11 +12196,11 @@
 	.SECTION	FP_105c2154, CONST, LOCATE=0x105c2154
 	.DATA.L	_cls_105c2120_delete
 	.SECTION	FP_105c215c, CONST, LOCATE=0x105c215c
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105c2164, CONST, LOCATE=0x105c2164
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105c216c, CONST, LOCATE=0x105c216c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105c23e0, CONST, LOCATE=0x105c23e0
 	.DATA.L	_FUN_104df918
 	.SECTION	FP_105c2664, CONST, LOCATE=0x105c2664
@@ -12296,9 +12296,9 @@
 	.SECTION	FP_105c2e64, CONST, LOCATE=0x105c2e64
 	.DATA.L	_call_helper_on_offset_field_104ef4a4
 	.SECTION	FP_105c2e6c, CONST, LOCATE=0x105c2e6c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105c2e74, CONST, LOCATE=0x105c2e74
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105c2eb4, CONST, LOCATE=0x105c2eb4
 	.DATA.L	_empty_stub_104efa00
 	.SECTION	FP_105c2ebc, CONST, LOCATE=0x105c2ebc
@@ -12332,9 +12332,9 @@
 	.SECTION	FP_105c3a78, CONST, LOCATE=0x105c3a78
 	.DATA.L	_set_two_flags_on_object_104f3d8e
 	.SECTION	FP_105c3a80, CONST, LOCATE=0x105c3a80
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105c3a88, CONST, LOCATE=0x105c3a88
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d3f44, CONST, LOCATE=0x105d3f44
 	.DATA.L	_empty_stub_104f4d7c
 	.SECTION	FP_105d3f4c, CONST, LOCATE=0x105d3f4c
@@ -12362,9 +12362,9 @@
 	.SECTION	FP_105d40f4, CONST, LOCATE=0x105d40f4
 	.DATA.L	_call_helper_on_flagged_param
 	.SECTION	FP_105d40fc, CONST, LOCATE=0x105d40fc
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4104, CONST, LOCATE=0x105d4104
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d412c, CONST, LOCATE=0x105d412c
 	.DATA.L	_empty_stub_104f8d36
 	.SECTION	FP_105d4134, CONST, LOCATE=0x105d4134
@@ -12390,17 +12390,17 @@
 	.SECTION	FP_105d41d4, CONST, LOCATE=0x105d41d4
 	.DATA.L	_hw_irq_source_demux
 	.SECTION	FP_105d41dc, CONST, LOCATE=0x105d41dc
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105d41e4, CONST, LOCATE=0x105d41e4
-	.DATA.L	_FUN_10427ef6
+	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105d4518, CONST, LOCATE=0x105d4518
 	.DATA.L	_cls_105d439c_delete
 	.SECTION	FP_105d4520, CONST, LOCATE=0x105d4520
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105d4528, CONST, LOCATE=0x105d4528
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4530, CONST, LOCATE=0x105d4530
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4540, CONST, LOCATE=0x105d4540
 	.DATA.L	_cls_105d4534_delete
 	.SECTION	FP_105d4550, CONST, LOCATE=0x105d4550
@@ -12586,9 +12586,9 @@
 	.SECTION	FP_105d4928, CONST, LOCATE=0x105d4928
 	.DATA.L	_imgp_done_to_events
 	.SECTION	FP_105d4930, CONST, LOCATE=0x105d4930
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4938, CONST, LOCATE=0x105d4938
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4a00, CONST, LOCATE=0x105d4a00
 	.DATA.L	_empty_stub_104ff422
 	.SECTION	FP_105d4a08, CONST, LOCATE=0x105d4a08
@@ -12616,9 +12616,9 @@
 	.SECTION	FP_105d4cbc, CONST, LOCATE=0x105d4cbc
 	.DATA.L	_dispatch_apex_mode_events
 	.SECTION	FP_105d4cc4, CONST, LOCATE=0x105d4cc4
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4ccc, CONST, LOCATE=0x105d4ccc
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4cdc, CONST, LOCATE=0x105d4cdc
 	.DATA.L	_cls_105d4c70_delete
 	.SECTION	FP_105d4ce4, CONST, LOCATE=0x105d4ce4
@@ -12634,9 +12634,9 @@
 	.SECTION	FP_105d4d54, CONST, LOCATE=0x105d4d54
 	.DATA.L	_return_0_stub_10501904
 	.SECTION	FP_105d4d5c, CONST, LOCATE=0x105d4d5c
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4d64, CONST, LOCATE=0x105d4d64
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4d8c, CONST, LOCATE=0x105d4d8c
 	.DATA.L	_empty_stub_10501e0c
 	.SECTION	FP_105d4d94, CONST, LOCATE=0x105d4d94
@@ -12646,9 +12646,9 @@
 	.SECTION	FP_105d4dac, CONST, LOCATE=0x105d4dac
 	.DATA.L	_return_0_stub_10501e0e
 	.SECTION	FP_105d4db4, CONST, LOCATE=0x105d4db4
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4dbc, CONST, LOCATE=0x105d4dbc
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4e34, CONST, LOCATE=0x105d4e34
 	.DATA.L	_empty_stub_10503572
 	.SECTION	FP_105d4e3c, CONST, LOCATE=0x105d4e3c
@@ -12674,9 +12674,9 @@
 	.SECTION	FP_105d4ec4, CONST, LOCATE=0x105d4ec4
 	.DATA.L	_call_helper_and_write_result
 	.SECTION	FP_105d4ecc, CONST, LOCATE=0x105d4ecc
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4ed4, CONST, LOCATE=0x105d4ed4
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4efc, CONST, LOCATE=0x105d4efc
 	.DATA.L	_empty_stub_105040ce
 	.SECTION	FP_105d4f04, CONST, LOCATE=0x105d4f04
@@ -12698,9 +12698,9 @@
 	.SECTION	FP_105d4fb8, CONST, LOCATE=0x105d4fb8
 	.DATA.L	_rescon_done_to_events
 	.SECTION	FP_105d4fc0, CONST, LOCATE=0x105d4fc0
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4fc8, CONST, LOCATE=0x105d4fc8
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d50b8, CONST, LOCATE=0x105d50b8
 	.DATA.L	_empty_stub_10506150
 	.SECTION	FP_105d50c0, CONST, LOCATE=0x105d50c0
@@ -12736,17 +12736,17 @@
 	.SECTION	FP_105d5178, CONST, LOCATE=0x105d5178
 	.DATA.L	_return_0_stub_10506afe
 	.SECTION	FP_105d5180, CONST, LOCATE=0x105d5180
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d5188, CONST, LOCATE=0x105d5188
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d51c8, CONST, LOCATE=0x105d51c8
 	.DATA.L	_cls_105d518c_delete
 	.SECTION	FP_105d51d0, CONST, LOCATE=0x105d51d0
 	.DATA.L	_conditionally_call_helper_with_magic_guard
 	.SECTION	FP_105d51d8, CONST, LOCATE=0x105d51d8
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d51e0, CONST, LOCATE=0x105d51e0
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d5240, CONST, LOCATE=0x105d5240
 	.DATA.L	_cls_105d51fc_delete
 	.SECTION	FP_105d5248, CONST, LOCATE=0x105d5248
@@ -12932,11 +12932,11 @@
 	.SECTION	FP_105d5c28, CONST, LOCATE=0x105d5c28
 	.DATA.L	_cls_105d5aac_delete
 	.SECTION	FP_105d5c30, CONST, LOCATE=0x105d5c30
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105d5c38, CONST, LOCATE=0x105d5c38
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d5c40, CONST, LOCATE=0x105d5c40
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d5c50, CONST, LOCATE=0x105d5c50
 	.DATA.L	_free_object_if_flag_set_105130aa
 	.SECTION	FP_105d5c60, CONST, LOCATE=0x105d5c60
@@ -13130,9 +13130,9 @@
 	.SECTION	FP_105d62f0, CONST, LOCATE=0x105d62f0
 	.DATA.L	_return_0_stub_10514052
 	.SECTION	FP_105d62f8, CONST, LOCATE=0x105d62f8
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d6300, CONST, LOCATE=0x105d6300
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d6310, CONST, LOCATE=0x105d6310
 	.DATA.L	_cls_105d624c_delete
 	.SECTION	FP_105d6318, CONST, LOCATE=0x105d6318
@@ -13344,7 +13344,7 @@
 	.SECTION	FP_105d6d64, CONST, LOCATE=0x105d6d64
 	.DATA.L	_dispatch_virtual_message_0x118001
 	.SECTION	FP_105d6d8c, CONST, LOCATE=0x105d6d8c
-	.DATA.L	_FUN_10427d64
+	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d6dc4, CONST, LOCATE=0x105d6dc4
 	.DATA.L	_empty_stub_1051d754
 	.SECTION	FP_105d70b4, CONST, LOCATE=0x105d70b4

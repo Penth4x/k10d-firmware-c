@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 #include "block_dev_base.h"
 #include "drive_mount_table.h"
 
@@ -47,7 +48,7 @@ DriveMountTable *drive_mount_table_new(DriveMountTable *self, int capacity)
   if ((self != (DriveMountTable *)0x0) ||
      (self = (DriveMountTable *)heap_alloc((void *)sizeof(DriveMountTable)), self != (DriveMountTable *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    cls_1059e408_new((cls_1059e408 *)&self->obs_vtable);
+    irq_source_slot_new((cls_1059e408 *)&self->obs_vtable);
     self->vtable = 0x105ab5a8/*ROM*/;
     self->obs_vtable = 0x105ab5d8/*ROM*/;
     self->default_dev = (BlockDevBase *)0x0;
@@ -82,7 +83,7 @@ void drive_mount_table_delete(DriveMountTable *self, uint flags)
   if (self != (DriveMountTable *)0x0) {
     self->vtable = 0x105ab5a8/*ROM*/;
     self->obs_vtable = 0x105ab5d8/*ROM*/;
-    cls_1059e408_delete((cls_1059e408 *)&self->obs_vtable,0);
+    irq_source_slot_delete((cls_1059e408 *)&self->obs_vtable,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -152,7 +153,7 @@ void drive_mount_table_stop(DriveMountTable *self)
  * purpose:
  *   Invokes virtual slot 2 of the object at param_1+4.
  * summary:
- *   Single-instruction wrapper that forwards param_1+4 to dispatch_single_subobj, which is
+ *   Single-instruction wrapper that forwards param_1+4 to irq_source_slot_dispatch, which is
  *   virtual slot 2 of class cls_1059e408. This function is virtual slot 5 of cls_105ab5a8,
  *   so it likely delegates a higher-level operation to a sub-object stored at offset 4. No
  *   other side effects or globals are touched.
@@ -160,7 +161,7 @@ void drive_mount_table_stop(DriveMountTable *self)
 void drive_mount_table_notify(DriveMountTable *self, uint32_t event)
 
 {
-  dispatch_single_subobj((cls_1059e408 *)&self->obs_vtable, event);
+  irq_source_slot_dispatch((cls_1059e408 *)&self->obs_vtable, event);
   return;
 }
 

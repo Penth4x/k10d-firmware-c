@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 #include "cpucom_msg.h"
 #include "cpucom_spi_driver.h"
 
@@ -22,7 +23,7 @@ CpucomSpiDriver *cpucom_spi_driver_new(CpucomSpiDriver *self)
       (self = (CpucomSpiDriver *)heap_alloc((void *)sizeof(CpucomSpiDriver)),
        self != (CpucomSpiDriver *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    cls_1059e408_new((cls_1059e408 *)&self->irq_vtable);
+    irq_source_slot_new((cls_1059e408 *)&self->irq_vtable);
     self->vtable = 0x105a7d14/*ROM*/;
     self->irq_vtable = 0x105a7d44/*ROM*/;
     self->spi_hw = (void *)0x0;
@@ -50,7 +51,7 @@ void cpucom_spi_driver_delete(CpucomSpiDriver *self, uint flags)
   if (self != (CpucomSpiDriver *)0x0) {
     self->vtable = 0x105a7d14/*ROM*/;
     self->irq_vtable = 0x105a7d44/*ROM*/;
-    cls_1059e408_delete((cls_1059e408 *)&self->irq_vtable, 0);
+    irq_source_slot_delete((cls_1059e408 *)&self->irq_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -130,14 +131,14 @@ uint32_t cpucom_spi_driver_stub_noop(uint32_t arg)
  * summary:
  *   This is virtual method slot 3 of class cls_105a7d14. It checks if the second argument
  *   equals 0xf; if so, it invokes virtual method slot 2 of the object located at param_1 +
- *   4 (via dispatch_single_subobj). Otherwise, it returns 0. The specific role of the 0xf
+ *   4 (via irq_source_slot_dispatch). Otherwise, it returns 0. The specific role of the 0xf
  *   condition and the target object is not determinable from the pseudocode alone.
  * @end */
 uint32_t cpucom_spi_driver_on_irq(CpucomSpiDriver *self, int irq_num)
 {
   uint32_t ret = 0;
   if (irq_num == 0xf) {
-    ret = dispatch_single_subobj((cls_1059e408 *)&self->irq_vtable, 0xf);
+    ret = irq_source_slot_dispatch((cls_1059e408 *)&self->irq_vtable, 0xf);
   }
   return ret;
 }

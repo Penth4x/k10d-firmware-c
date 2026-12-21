@@ -5,17 +5,18 @@
  *   Invokes virtual method slot 2 of the object at offset 8 of the given pointer.
  * summary:
  *   Takes a pointer in param_1, adds 8 to it, and passes the result to
- *   dispatch_single_subobj, which is verified as virtual method slot 2 of class
+ *   irq_source_slot_dispatch, which is verified as virtual method slot 2 of class
  *   cls_1059e408. This is a one-line wrapper that forwards to a virtual call on a member
  *   object. No other side effects or globals are touched.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 void call_virtual_slot_two_on_member_104581dc(cls_105a2928 *param_1,uint32_t param_2)
 
 {
-  dispatch_single_subobj((cls_1059e408 *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch((cls_1059e408 *)&param_1->field_0x8,param_2);
   return;
 }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 #include "rtos_task.h"
 
 void cls_1059cbf0_delete(cls_1059cbf0 *param_1,uint param_2)
@@ -23,7 +24,7 @@ void cls_1059cbf0_delete(cls_1059cbf0 *param_1,uint param_2)
     cls_105a2af8_delete(&param_1->field_0x84,2);
     cls_105a2af8_delete(&param_1->field_0x7c,2);
     rtos_task_delete((RtosTask *)(&param_1->field_0x10),0);
-    cls_1059e408_delete((cls_1059e408 *)&param_1->field_0x8,0);
+    irq_source_slot_delete((cls_1059e408 *)&param_1->field_0x8,0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {

@@ -2916,7 +2916,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059e3e0_delete
+	.DATA.L	_irq_handler_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -2927,20 +2927,20 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059e408_delete
+	.DATA.L	_irq_source_slot_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_single_subobj
+	.DATA.L	_irq_source_slot_dispatch
 	.DATA.L	0x00000000
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	VT_1059e430, CONST, LOCATE=0x1059e430
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059e430_delete
+	.DATA.L	_irq_dispatcher_delete
 	.DATA.L	0x00000000
-	.DATA.L	_irq_dispatch_broadcast32
+	.DATA.L	_irq_dispatcher_broadcast
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_free_slot_in_table_10427ec6
+	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	VT_1059e458, CONST, LOCATE=0x1059e458
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8812,7 +8812,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_dispatch_virtual_event_on_child
 	.DATA.L	0x00000000
-	.DATA.L	_set_next_pointer_if_null
+	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	VT_105d6d90, CONST, LOCATE=0x105d6d90
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

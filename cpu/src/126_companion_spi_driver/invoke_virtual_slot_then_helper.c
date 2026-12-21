@@ -7,19 +7,20 @@
  * summary:
  *   The function first performs a virtual call through the vtable at offset 0x84 of the
  *   object pointed to by *(param_1+4), passing the this-adjusted object pointer. It then
- *   calls irq_dispatch_broadcast32 (virtual slot 2 of cls_1059e430) with param_1+8,
+ *   calls irq_dispatcher_broadcast (virtual slot 2 of cls_1059e430) with param_1+8,
  *   param_2, and param_3. The prior note suggests a UART/serial context, but the code
  *   itself only shows two sequential calls with no explicit serial operations visible.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 
 void invoke_virtual_slot_then_helper(cls_105a0828 *param_1,uint32_t param_2,uint32_t param_3)
 
 {
   (((vtbl_entry*)(param_1->field_0x4))[16].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[16].adj,param_2,param_3);
-  irq_dispatch_broadcast32((cls_1059e430 *)&param_1->field_0x8, param_2, param_3);
+  irq_dispatcher_broadcast((cls_1059e430 *)&param_1->field_0x8, param_2, param_3);
   return;
 }

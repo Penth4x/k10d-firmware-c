@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 #include "rtos_heap_pool.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
@@ -123,7 +124,7 @@ ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
     uint32_t *words = (uint32_t *)self;
     cls_1059e4e0_new(words);
     cls_1059e478_new(words + 1);
-    cls_1059e408_new((cls_1059e408 *)(words + 2));
+    irq_source_slot_new((cls_1059e408 *)(words + 2));
     words[0] = 0x105a9068/*ROM*/;
     words[1] = 0x105a90a0/*ROM*/;
     words[2] = 0x105a90b8/*ROM*/;
@@ -198,7 +199,7 @@ void service_ctrl_delete(ServiceCtrl *self, uint flags)
     words[1] = 0x105a90a0/*ROM*/;
     words[2] = 0x105a90b8/*ROM*/;
     cls_105a2af8_delete((void *)self->done_flg, 2);
-    cls_1059e408_delete((cls_1059e408 *)(words + 2), 0);
+    irq_source_slot_delete((cls_1059e408 *)(words + 2), 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(words + 1), 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {

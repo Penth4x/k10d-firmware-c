@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "irq_dispatcher.h"
 #include "rtos_task.h"
 
 uint32_t * cls_1059cbf0_new(cls_1059cbf0 *_self_p1)
@@ -20,7 +21,7 @@ uint32_t * cls_1059cbf0_new(cls_1059cbf0 *_self_p1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x90), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
     cls_1059e458_new((cls_1059e458 *)(param_1 + 1));
-    cls_1059e408_new((cls_1059e408 *)(param_1 + 2));
+    irq_source_slot_new((cls_1059e408 *)(param_1 + 2));
     rtos_task_new((RtosTask *)(param_1 + 4));
     *param_1 = 0x1059cbf0/*ROM*/;
     param_1[1] = 0x1059cce0/*ROM*/;
