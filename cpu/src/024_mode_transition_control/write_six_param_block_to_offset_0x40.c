@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
 

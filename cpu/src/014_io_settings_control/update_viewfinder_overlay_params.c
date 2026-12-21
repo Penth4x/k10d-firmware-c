@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 void update_viewfinder_overlay_params(cls_10557b38 *obj)
 

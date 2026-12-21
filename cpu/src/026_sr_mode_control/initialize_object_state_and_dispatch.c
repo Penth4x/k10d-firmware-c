@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 #include "ui_screen_base.h"
 
 cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)

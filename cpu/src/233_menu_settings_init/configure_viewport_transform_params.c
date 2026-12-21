@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 /* WARNING: Instruction at (ram,0x104c64c2) overlaps instruction at (ram,0x104c64c0)
     */

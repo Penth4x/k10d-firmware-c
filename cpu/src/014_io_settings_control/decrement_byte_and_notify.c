@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 uint32_t decrement_byte_and_notify(int param_1,int param_2)
 

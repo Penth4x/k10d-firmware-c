@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int param_4,int param_5)
 

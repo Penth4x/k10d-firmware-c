@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 cls_10557c88 * cls_105579a8_new(cls_105579a8 *obj)
 

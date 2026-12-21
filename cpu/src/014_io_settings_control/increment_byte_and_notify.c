@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 uint32_t increment_byte_and_notify(cls_10557b38 *obj, int delta)
 

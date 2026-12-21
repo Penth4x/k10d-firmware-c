@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 #include "ui_screen_base.h"
 
 void invoke_virtual_slot_and_helpers_10369a66(cls_10557b38 *obj)

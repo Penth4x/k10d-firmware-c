@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 #include "aligned_pool_buf.h"
 
 void process_sensor_readout_buffers(int param_1)

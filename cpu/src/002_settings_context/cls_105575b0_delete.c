@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 #include "cluster_map2.h"
 
 void cls_105575b0_delete(cls_105575b0 *param_1,uint param_2)

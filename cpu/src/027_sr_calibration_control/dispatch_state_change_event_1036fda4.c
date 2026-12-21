@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
 

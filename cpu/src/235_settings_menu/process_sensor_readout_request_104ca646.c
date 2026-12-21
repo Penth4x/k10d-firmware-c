@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 int process_sensor_readout_request_104ca646(int param_1,void *param_2,int param_3,int param_4,int param_5)
 

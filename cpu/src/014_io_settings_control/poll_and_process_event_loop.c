@@ -20,6 +20,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 void poll_and_process_event_loop(void *param_1)
 

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_viewport.h"
 
 void cls_10557ecc_delete(cls_10557ecc *param_1,uint param_2)
 
