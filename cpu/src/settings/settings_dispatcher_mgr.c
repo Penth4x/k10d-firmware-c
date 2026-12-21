@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "settings_dispatcher_mgr.h"
 
@@ -125,7 +126,7 @@ SettingsDispatcherMgr *settings_disp_mgr_new(SettingsDispatcherMgr *self)
   if ((self != (SettingsDispatcherMgr *)0x0) ||
       (self = (SettingsDispatcherMgr *)heap_alloc((void *)sizeof(SettingsDispatcherMgr)),
        self != (SettingsDispatcherMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105a8e3c/*ROM*/;
     self->dispatcher = (SettingsDispatcher *)0x0;
   }
@@ -151,7 +152,7 @@ void settings_disp_mgr_delete(SettingsDispatcherMgr *self, uint flags)
     if (disp != (int *)0x0) {
       (((vtbl_entry *)(*disp))[1].fn)((void *)((int)*(short *)(*disp + 8) + (int)disp), 3);
     }
-    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

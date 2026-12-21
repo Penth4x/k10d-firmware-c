@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "cpucom_cam_ctrl.h"
 #include "cpucom_cam_ctrl_mgr.h"
 
@@ -140,7 +141,7 @@ CpucomCamCtrlMgr * cpucom_cam_ctrl_mgr_new(CpucomCamCtrlMgr *self)
 {
   if ((self != (CpucomCamCtrlMgr *)0x0) ||
      (self = (CpucomCamCtrlMgr *)heap_alloc((void *)sizeof(CpucomCamCtrlMgr)), self != (CpucomCamCtrlMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable   = (uint32_t)&DAT_105b931c/*ROM*/;
     self->cam_ctrl = (CpucomCamCtrl *)0x0;
     self->aux_ctrl = (void *)0x0;
@@ -163,7 +164,7 @@ void cpucom_cam_ctrl_mgr_delete(CpucomCamCtrlMgr *self, uint flags)
   if (self != (CpucomCamCtrlMgr *)0x0) {
     self->vtable = (uint32_t)&DAT_105b931c/*ROM*/;
     cpucom_cam_ctrl_mgr_release_children(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

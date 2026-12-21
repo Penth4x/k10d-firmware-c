@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "multi_timer_subsys_mgr.h"
 #include "service_registry.h"
 
@@ -154,7 +155,7 @@ MultiTimerSubsysMgr *multi_timer_subsys_mgr_new(MultiTimerSubsysMgr *self)
         (self = (MultiTimerSubsysMgr *)heap_alloc((void *)sizeof(MultiTimerSubsysMgr)),
          self != (MultiTimerSubsysMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0a54/*ROM*/;
         for (i = 0U; i < 3U; i++) {
             cls_105a2be0_new(&self->locks[i]);
@@ -178,7 +179,7 @@ void multi_timer_subsys_mgr_delete(MultiTimerSubsysMgr *self, uint32_t flags)
         cls_105a2be0_delete(&self->locks[2], 2U);
         cls_105a2be0_delete(&self->locks[1], 2U);
         cls_105a2be0_delete(&self->locks[0], 2U);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

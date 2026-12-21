@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "eeprom_subsys_mgr.h"
 
 static inline void drv_vcall_init(ServiceBase *drv)
@@ -91,7 +92,7 @@ EepromSubsysMgr *eeprom_subsys_mgr_new(EepromSubsysMgr *self)
     if ((self != (EepromSubsysMgr *)0) ||
         (self = (EepromSubsysMgr *)heap_alloc((void *)sizeof(EepromSubsysMgr)),
          self != (EepromSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a1698/*ROM*/;
         self->driver = (ServiceBase *)0;
     }
@@ -107,7 +108,7 @@ void eeprom_subsys_mgr_delete(EepromSubsysMgr *self, uint32_t flags)
     if (self != (EepromSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a1698/*ROM*/;
         eeprom_subsys_mgr_stop_driver(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

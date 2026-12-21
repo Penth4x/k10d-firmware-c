@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "drive_mount_table.h"
 #include "format_service.h"
 #include "usb_host_channel.h"
@@ -208,7 +209,7 @@ StorageSubsystem *storage_subsystem_new(StorageSubsystem *self)
 {
   if ((self != (StorageSubsystem *)0x0) ||
      (self = (StorageSubsystem *)heap_alloc((void *)sizeof(StorageSubsystem)), self != (StorageSubsystem *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = 0x105ab50c/*ROM*/;
     self->mount_table = (void *)0x0;
     self->fs_driver = (SdFsDriver *)0x0;
@@ -233,7 +234,7 @@ void storage_subsystem_delete(StorageSubsystem *self, uint flags)
 {
   if (self != (StorageSubsystem *)0x0) {
     self->vtable = 0x105ab50c/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

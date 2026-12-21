@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "osd_blitter.h"
 #include "modset_parser.h"
@@ -170,7 +171,7 @@ ServiceMenuMgr *svc_menu_mgr_new(ServiceMenuMgr *self)
   if ((self != (ServiceMenuMgr *)0x0) ||
       (self = (ServiceMenuMgr *)heap_alloc((void *)sizeof(ServiceMenuMgr)),
        self != (ServiceMenuMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)(uintptr_t)&DAT_105b2d48/*ROM*/;
     self->host = (ServiceMenuHost *)0x0;
   }
@@ -191,7 +192,7 @@ void svc_menu_mgr_delete(ServiceMenuMgr *self, uint flags)
   if (self != (ServiceMenuMgr *)0x0) {
     self->vtable = (uint32_t)(uintptr_t)&DAT_105b2d48/*ROM*/;
     svc_menu_mgr_shutdown(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

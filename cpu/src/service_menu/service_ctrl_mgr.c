@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "service_ctrl_mgr.h"
 
 /* @k10d service_ctrl_mgr_get_instance @ 0x10470d84
@@ -137,7 +138,7 @@ ServiceCtrlMgr *service_ctrl_mgr_new(ServiceCtrlMgr *self)
 {
   if ((self != NULL) ||
       (self = (ServiceCtrlMgr *)heap_alloc((void *)8), self != NULL)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105a97bc/*ROM*/;
     self->ctrl = NULL;
   }
@@ -158,7 +159,7 @@ void service_ctrl_mgr_delete(ServiceCtrlMgr *self, uint flags)
   if (self != NULL) {
     self->vtable = (uint32_t)&DAT_105a97bc/*ROM*/;
     service_ctrl_mgr_destroy_ctrl(self);
-    reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0);
+    object_base_delete((ObjectBase *)(void *)(&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

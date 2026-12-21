@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "nor_flash_subsys_mgr.h"
 
 static inline void drv_vcall_init(ServiceBase *drv)
@@ -95,7 +96,7 @@ NorFlashSubsysMgr *nor_flash_subsys_mgr_new(NorFlashSubsysMgr *self)
     if ((self != (NorFlashSubsysMgr *)0) ||
         (self = (NorFlashSubsysMgr *)heap_alloc((void *)sizeof(NorFlashSubsysMgr)),
          self != (NorFlashSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a1418/*ROM*/;
         self->driver = (ServiceBase *)0;
     }
@@ -110,7 +111,7 @@ void nor_flash_subsys_mgr_delete(NorFlashSubsysMgr *self, uint32_t flags)
 {
     if (self != (NorFlashSubsysMgr *)0) {
         nor_flash_subsys_mgr_stop_driver(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

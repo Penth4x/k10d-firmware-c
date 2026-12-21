@@ -7,6 +7,7 @@
 #include "globals.h"
 #include "structs.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "ui_screen_base.h"
 #include "ui_screen_mgr.h"
@@ -137,7 +138,7 @@ UiScreenMgr * ui_screen_mgr_new(UiScreenMgr *obj)
 {
   if ((obj != (UiScreenMgr *)0x0) ||
      (obj = (UiScreenMgr *)heap_alloc((void *)4), obj != (UiScreenMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)obj);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)obj));
     ((cls_1059e380 *)obj)->field_0x0 = (uint32_t)&DAT_105b42fc/*ROM*/;
   }
   return obj;
@@ -158,7 +159,7 @@ void ui_screen_mgr_delete(UiScreenMgr *self, uint flags)
 {
   if (self != (UiScreenMgr *)0x0) {
     *(uint32_t *)&self->vtable = (uint32_t)&DAT_105b42fc/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

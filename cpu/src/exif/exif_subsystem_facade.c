@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_ifd_tag_factory.h"
 #include "exif_service_client.h"
@@ -180,7 +181,7 @@ ExifSubsystemFacade * exif_subsystem_facade_new(ExifSubsystemFacade *self)
 {
   if ((self != (ExifSubsystemFacade *)0x0) ||
      (self = (ExifSubsystemFacade *)heap_alloc((void *)8), self != (ExifSubsystemFacade *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = 0x105b6980/*ROM*/;
     self->client = (ExifServiceClient *)0x0;
   }
@@ -201,7 +202,7 @@ void exif_subsystem_facade_delete(ExifSubsystemFacade *self,uint param_2)
 {
   if (self != (ExifSubsystemFacade *)0x0) {
     self->vtable = 0x105b6980/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)self,0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

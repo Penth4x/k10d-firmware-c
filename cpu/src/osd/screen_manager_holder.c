@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "cpucom_channel_mgr.h"
 #include "screen_manager.h"
@@ -104,7 +105,7 @@ ScreenManagerHolder *screen_mgr_holder_new(ScreenManagerHolder *self)
   if ((self != (ScreenManagerHolder *)0x0) ||
       (self = (ScreenManagerHolder *)heap_alloc((void *)sizeof(ScreenManagerHolder)),
        self != (ScreenManagerHolder *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105a8c94/*ROM*/;
     self->mgr = (ScreenManager *)0x0;
   }
@@ -125,7 +126,7 @@ void screen_mgr_holder_delete(ScreenManagerHolder *self, uint flags)
   if (self != (ScreenManagerHolder *)0x0) {
     self->vtable = (uint32_t)&DAT_105a8c94/*ROM*/;
     screen_mgr_holder_destroy(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

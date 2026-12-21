@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "img_proc_aux_subsys_mgr.h"
 
 static inline void obj_vcall_slot2(void *obj)
@@ -122,7 +123,7 @@ ImgProcAuxSubsysMgr *img_proc_aux_subsys_mgr_new(ImgProcAuxSubsysMgr *self)
     if ((self != (ImgProcAuxSubsysMgr *)0) ||
         (self = (ImgProcAuxSubsysMgr *)heap_alloc((void *)sizeof(ImgProcAuxSubsysMgr)),
          self != (ImgProcAuxSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105c2b94/*ROM*/;
         self->proc_a = (void *)0;
         self->proc_b = (void *)0;
@@ -144,7 +145,7 @@ void img_proc_aux_subsys_mgr_delete(ImgProcAuxSubsysMgr *self, uint32_t flags)
         if (self->proc_b != (void *)0) {
             obj_vcall_delete(self->proc_b, 3U);
         }
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

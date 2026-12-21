@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtc_clock_mgr.h"
 
 /* @k10d rtc_clock_mgr_get_instance @ 0x1046d20c
@@ -105,7 +106,7 @@ RtcClockMgr *rtc_clock_mgr_new(RtcClockMgr *self)
   if ((self != (RtcClockMgr *)0x0) ||
       (self = (RtcClockMgr *)heap_alloc((void *)sizeof(RtcClockMgr)),
        self != (RtcClockMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105a9000/*ROM*/;
     self->clock = (RtcClock *)0x0;
   }
@@ -126,7 +127,7 @@ void rtc_clock_mgr_delete(RtcClockMgr *self, uint flags)
   if (self != (RtcClockMgr *)0x0) {
     self->vtable = (uint32_t)&DAT_105a9000/*ROM*/;
     rtc_clock_mgr_shutdown(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

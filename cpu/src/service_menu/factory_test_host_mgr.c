@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "factory_test_host_mgr.h"
 
@@ -131,7 +132,7 @@ FactoryTestHostMgr *factory_test_host_mgr_new(FactoryTestHostMgr *self)
 {
   if ((self != NULL) ||
       (self = (FactoryTestHostMgr *)heap_alloc((void *)sizeof(FactoryTestHostMgr)), self != NULL)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105aa2f4/*ROM*/;
     self->host = NULL;
   }
@@ -152,7 +153,7 @@ void factory_test_host_mgr_delete(FactoryTestHostMgr *self, uint flags)
   if (self != NULL) {
     self->vtable = (uint32_t)&DAT_105aa2f4/*ROM*/;
     factory_test_host_mgr_destroy_host(self);
-    reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0);
+    object_base_delete((ObjectBase *)(void *)(&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

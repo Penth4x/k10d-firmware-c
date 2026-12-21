@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_tag_parser.h"
@@ -292,7 +293,7 @@ ExifFileMgr *exif_file_mgr_new(ExifFileMgr *self)
 {
   if ((self != NULL) ||
       (self = (ExifFileMgr *)heap_alloc((void *)sizeof(ExifFileMgr)), self != NULL)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = EXIF_FILE_MGR_VTABLE;
     self->task = NULL;
     self->jpeg_codec = NULL;
@@ -322,7 +323,7 @@ void exif_file_mgr_delete(ExifFileMgr *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = EXIF_FILE_MGR_VTABLE;
-    reset_vtable_and_free_if_owned_1042792a((uint32_t *)&self->vtable, 0);
+    object_base_delete((ObjectBase *)(void *)((uint32_t *)&self->vtable), 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
 #include "rtos_task.h"
@@ -164,7 +165,7 @@ ImgPipelineSubsysMgr *img_pipeline_subsys_mgr_new(ImgPipelineSubsysMgr *self)
     if ((self != (ImgPipelineSubsysMgr *)0) ||
         (self = (ImgPipelineSubsysMgr *)heap_alloc((void *)sizeof(ImgPipelineSubsysMgr)),
          self != (ImgPipelineSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(uintptr_t)&DAT_105d6450/*ROM*/;
         self->pipeline_ctrl = (void *)0;
         self->buf_pool = (void *)0;
@@ -185,7 +186,7 @@ void img_pipeline_subsys_mgr_delete(ImgPipelineSubsysMgr *self, uint32_t flags)
             obj_vcall_delete(self->pipeline_ctrl, 3U);
         }
         destroy_member_and_free_object((uint32_t)(uintptr_t)self->buf_pool, 3U);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

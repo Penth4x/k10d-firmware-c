@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "io_port_b_subsys_mgr.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -102,7 +103,7 @@ IoPortBSubsysMgr *io_port_b_subsys_mgr_new(IoPortBSubsysMgr *self)
     if ((self != (IoPortBSubsysMgr *)0) ||
         (self = (IoPortBSubsysMgr *)heap_alloc((void *)sizeof(IoPortBSubsysMgr)),
          self != (IoPortBSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0c74/*ROM*/;
         self->driver = (ServiceBase *)0;
     }
@@ -118,7 +119,7 @@ void io_port_b_subsys_mgr_delete(IoPortBSubsysMgr *self, uint32_t flags)
     if (self != (IoPortBSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a0c74/*ROM*/;
         io_port_b_subsys_mgr_stop_driver(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

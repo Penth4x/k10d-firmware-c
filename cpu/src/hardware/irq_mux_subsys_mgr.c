@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "irq_mux_subsys_mgr.h"
 #include "service_registry.h"
 
@@ -210,7 +211,7 @@ IrqMuxSubsysMgr *irq_mux_subsys_mgr_new(IrqMuxSubsysMgr *self)
         (self = (IrqMuxSubsysMgr *)heap_alloc((void *)sizeof(IrqMuxSubsysMgr)),
          self != (IrqMuxSubsysMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a08e0/*ROM*/;
         cls_105a2be0_new(&self->lock_a);
         cls_105a2be0_new(&self->lock_b);
@@ -235,7 +236,7 @@ void irq_mux_subsys_mgr_delete(IrqMuxSubsysMgr *self, uint32_t flags)
         irq_mux_subsys_mgr_stop_drivers(self);
         cls_105a2be0_delete(&self->lock_b, 2U);
         cls_105a2be0_delete(&self->lock_a, 2U);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

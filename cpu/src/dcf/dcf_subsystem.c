@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "dcf_host_handler_mgr.h"
 #include "dcf_media_mgr.h"
 #include "dcf_req_router.h"
@@ -183,7 +184,7 @@ DcfSubsystem *dcf_subsystem_new(DcfSubsystem *self)
 {
   if ((self != (DcfSubsystem *)0x0) ||
      (self = (DcfSubsystem *)heap_alloc((void *)sizeof(DcfSubsystem)), self != (DcfSubsystem *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = 0x105aadb0/*ROM*/;
     self->req_handler = (void *)0x0;
     self->media_mgr = (void *)0x0;
@@ -205,7 +206,7 @@ void dcf_subsystem_delete(DcfSubsystem *self, uint flags)
 {
   if (self != (DcfSubsystem *)0x0) {
     self->vtable = 0x105aadb0/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

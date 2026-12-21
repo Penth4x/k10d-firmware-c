@@ -8102,9 +8102,9 @@
 	.SECTION	FP_105a0db0, CONST, LOCATE=0x105a0db0
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0e1c, CONST, LOCATE=0x105a0e1c
-	.DATA.L	_empty_stub_10442df0
+	.DATA.L	_display_ctl_driver_stop_noop
 	.SECTION	FP_105a0e2c, CONST, LOCATE=0x105a0e2c
-	.DATA.L	_cls_105a0df8_delete
+	.DATA.L	_display_ctl_driver_delete
 	.SECTION	FP_105a0e34, CONST, LOCATE=0x105a0e34
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a0e3c, CONST, LOCATE=0x105a0e3c

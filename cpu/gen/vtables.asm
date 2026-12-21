@@ -2898,7 +2898,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_owned_1042792a
+	.DATA.L	_object_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -2906,7 +2906,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_1059e3b0, CONST, LOCATE=0x1059e3b0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3387,7 +3387,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_gpio_port_subsys_mgr_stop_pins
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a04cc, CONST, LOCATE=0x105a04cc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3449,7 +3449,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_reload_timer_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a071c, CONST, LOCATE=0x105a071c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3498,7 +3498,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_irq_mux_subsys_mgr_stop_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0920, CONST, LOCATE=0x105a0920
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3538,7 +3538,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_multi_timer_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0a84, CONST, LOCATE=0x105a0a84
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3560,7 +3560,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_uart_bus_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0b0c, CONST, LOCATE=0x105a0b0c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3582,7 +3582,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_spi_bus_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0b94, CONST, LOCATE=0x105a0b94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3604,7 +3604,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_io_port_a_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0c1c, CONST, LOCATE=0x105a0c1c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3626,7 +3626,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_io_port_b_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0cd0, CONST, LOCATE=0x105a0cd0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3648,7 +3648,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_dma_ctrl_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0d5c, CONST, LOCATE=0x105a0d5c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3670,16 +3670,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	_sys_ctrl_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0df8, CONST, LOCATE=0x105a0df8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0df8_delete
+	.DATA.L	_display_ctl_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10442de2
+	.DATA.L	_display_ctl_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_return_one_10442de6
+	.DATA.L	_display_ctl_driver_start
 	.SECTION	VT_105a0e48, CONST, LOCATE=0x105a0e48
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3692,7 +3692,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_display_ctl_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0e78, CONST, LOCATE=0x105a0e78
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3705,7 +3705,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_core_periph_subsys_mgr_stop_subsystems
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a0f08, CONST, LOCATE=0x105a0f08
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3727,7 +3727,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_spi_reg_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a13c8, CONST, LOCATE=0x105a13c8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3749,7 +3749,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_nor_flash_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a1648, CONST, LOCATE=0x105a1648
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3771,7 +3771,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_eeprom_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a16c8, CONST, LOCATE=0x105a16c8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3793,7 +3793,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_display_engine_subsys_mgr_stop_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a1748, CONST, LOCATE=0x105a1748
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -4272,7 +4272,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cpucom_channel_mgr_release_channels
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a6a14, CONST, LOCATE=0x105a6a14
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -4844,7 +4844,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_fw_update_mgr_shutdown
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a8a1c, CONST, LOCATE=0x105a8a1c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -4927,7 +4927,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_rtc_clock_mgr_shutdown
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105a9068, CONST, LOCATE=0x105a9068
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5564,7 +5564,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_nv_settings_subsystem_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105ab904, CONST, LOCATE=0x105ab904
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5586,7 +5586,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_camera_settings_mgr_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105b2b70, CONST, LOCATE=0x105b2b70
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -5887,7 +5887,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_osd_blitter_release_child
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105b40c4, CONST, LOCATE=0x105b40c4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -6612,7 +6612,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_usb_hdc_subsystem_stop
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105b7448, CONST, LOCATE=0x105b7448
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8014,7 +8014,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_call_four_initializers_104eabd0
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105c2720, CONST, LOCATE=0x105c2720
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -9026,7 +9026,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_invoke_virtual_slot_two_on_two_members_10521f7c
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot_1042794a
+	.DATA.L	_object_base_noop
 	.SECTION	VT_105d8ab4, CONST, LOCATE=0x105d8ab4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

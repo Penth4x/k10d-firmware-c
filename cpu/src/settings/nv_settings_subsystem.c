@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 
@@ -163,7 +164,7 @@ NvSettingsSubsystem *nv_settings_subsystem_new(NvSettingsSubsystem *self)
 {
   if ((self != (NvSettingsSubsystem *)0x0) ||
      (self = (NvSettingsSubsystem *)heap_alloc((void *)sizeof(NvSettingsSubsystem)), self != (NvSettingsSubsystem *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105ab8d4/*ROM*/;
     self->mgr = (NvSettingsMgr *)0x0;
   }
@@ -185,7 +186,7 @@ void nv_settings_subsystem_delete(NvSettingsSubsystem *self, uint flags)
   if (self != (NvSettingsSubsystem *)0x0) {
     self->vtable = (uint32_t)&DAT_105ab8d4/*ROM*/;
     nv_settings_subsystem_stop(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

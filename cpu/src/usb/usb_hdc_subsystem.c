@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "usb_hdc_mgr.h"
 #include "usb_hdc_subsystem.h"
 
@@ -98,7 +99,7 @@ UsbHdcSubsystem * usb_hdc_subsystem_new(UsbHdcSubsystem *self)
 {
   if ((self != (UsbHdcSubsystem *)0x0) ||
      (self = (UsbHdcSubsystem *)heap_alloc((void *)8), self != (UsbHdcSubsystem *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105b7418/*ROM*/;
     self->mgr = (UsbHdcMgr *)0x0;
   }
@@ -119,7 +120,7 @@ void usb_hdc_subsystem_delete(UsbHdcSubsystem *self,uint param_2)
 {
   if (self != (UsbHdcSubsystem *)0x0) {
     self->vtable = (uint32_t)&DAT_105b7418/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)self,0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_channel_mgr.h"
@@ -253,7 +254,7 @@ CpucomMgr *cpucom_mgr_new(CpucomMgr *self)
   if ((self != (CpucomMgr *)0x0) ||
       (self = (CpucomMgr *)heap_alloc((void *)sizeof(CpucomMgr)),
        self != (CpucomMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105a7db4/*ROM*/;
     self->task6 = (CpucomTask6 *)0x0;
     self->poll_timeout = (CpucomPollTimeout *)0x0;
@@ -279,7 +280,7 @@ void cpucom_mgr_delete(CpucomMgr *self, uint flags)
     self->vtable = (uint32_t)&DAT_105a7db4/*ROM*/;
     cpucom_mgr_shutdown(self);
     cls_105a2be0_delete(&self->lock, 2);
-    reset_vtable_and_free_if_owned_1042792a((void *)self, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_heap_pool.h"
 #include "rtos_task.h"
 #include "exif_raw_packer.h"
@@ -497,7 +498,7 @@ ExifWriteSubsystem *exif_write_subsystem_new(ExifWriteSubsystem *self)
 {
   if ((self != (ExifWriteSubsystem *)0x0) ||
      (self = (ExifWriteSubsystem *)heap_alloc((void *)sizeof(ExifWriteSubsystem)), self != (ExifWriteSubsystem *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = 0x105b6424/*ROM*/;
     self->task = (ExifWriteTask *)0x0;
     self->srgb_packer = (ExifJpegPacker *)0x0;
@@ -531,7 +532,7 @@ void exif_write_subsystem_delete(ExifWriteSubsystem *self, uint flags)
 {
   if (self != (ExifWriteSubsystem *)0x0) {
     self->vtable = 0x105b6424/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

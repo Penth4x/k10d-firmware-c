@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 void cls_105a1c3c_delete(cls_105a1c3c *param_1,uint param_2)
 
 {
@@ -22,7 +23,7 @@ void cls_105a1c3c_delete(cls_105a1c3c *param_1,uint param_2)
     if (puVar1 != 0) {
       (((vtbl_entry*)(*(int *)((char*)puVar1 + 4)))[1].fn)((char*)puVar1 + *(short *)(*(int *)((char*)puVar1 + 4) + 8),3);
     }
-    reset_vtable_and_free_if_owned_1042792a(&param_1->field_0x0,0);
+    object_base_delete((ObjectBase *)(void *)(&param_1->field_0x0), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

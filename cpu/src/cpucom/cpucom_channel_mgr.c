@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "cpucom_channel_mgr.h"
 
 /* @k10d cpucom_channel_mgr_get_instance @ 0x1045d6a0
@@ -224,7 +225,7 @@ CpucomChannelMgr *cpucom_channel_mgr_new(CpucomChannelMgr *self)
 {
   if ((self != (CpucomChannelMgr *)0x0) ||
       (self = (CpucomChannelMgr *)heap_alloc((void *)0x2c), self != (CpucomChannelMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)(void *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
     self->vtable = (uintptr_t)&DAT_105a5da4/*ROM*/;
     self->svc_ch = (CpucomSvcChannel *)0x0;
     self->status_ctx = (void *)0x0;
@@ -252,7 +253,7 @@ void cpucom_channel_mgr_delete(CpucomChannelMgr *self, uint flags)
   if (self != (CpucomChannelMgr *)0x0) {
     self->vtable = (uintptr_t)&DAT_105a5da4/*ROM*/;
     cpucom_channel_mgr_release_channels(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable, 0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

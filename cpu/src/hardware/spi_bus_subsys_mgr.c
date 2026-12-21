@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "spi_bus_subsys_mgr.h"
 #include "service_registry.h"
 
@@ -145,7 +146,7 @@ SpiBusSubsysMgr *spi_bus_subsys_mgr_new(SpiBusSubsysMgr *self)
         (self = (SpiBusSubsysMgr *)heap_alloc((void *)sizeof(SpiBusSubsysMgr)),
          self != (SpiBusSubsysMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0b64/*ROM*/;
         for (i = 0U; i < SPI_BUS_CHANNEL_COUNT; i++) {
             self->channels[i] = (ServiceBase *)0;
@@ -163,7 +164,7 @@ void spi_bus_subsys_mgr_delete(SpiBusSubsysMgr *self, uint32_t flags)
     if (self != (SpiBusSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a0b64/*ROM*/;
         spi_bus_subsys_mgr_stop_channels(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

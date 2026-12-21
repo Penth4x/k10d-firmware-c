@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "ui_mode_subsys_mgr.h"
 #include "rtos_task.h"
 
@@ -99,7 +100,7 @@ UiModeSubsysMgr *ui_mode_subsys_mgr_new(UiModeSubsysMgr *self)
     if ((self != (UiModeSubsysMgr *)0) ||
         (self = (UiModeSubsysMgr *)heap_alloc((void *)sizeof(UiModeSubsysMgr)),
          self != (UiModeSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105642d8/*ROM*/;
         self->ui_ctrl = (cls_10564150 *)0;
     }
@@ -117,7 +118,7 @@ void ui_mode_subsys_mgr_delete(UiModeSubsysMgr *self, uint32_t flags)
         if (self->ui_ctrl != (cls_10564150 *)0) {
             ui_vcall_delete((void *)self->ui_ctrl, 3U);
         }
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

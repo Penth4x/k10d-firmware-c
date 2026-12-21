@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "core_periph_subsys_mgr.h"
 #include "gpio_port_subsys_mgr.h"
 #include "reload_timer_subsys_mgr.h"
@@ -113,7 +114,7 @@ CorePeriphSubsysMgr *core_periph_subsys_mgr_new(CorePeriphSubsysMgr *self)
     if ((self != (CorePeriphSubsysMgr *)0) ||
         (self = (CorePeriphSubsysMgr *)heap_alloc((void *)sizeof(CorePeriphSubsysMgr)),
          self != (CorePeriphSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0e78/*ROM*/;
     }
     return self;
@@ -128,7 +129,7 @@ void core_periph_subsys_mgr_delete(CorePeriphSubsysMgr *self, uint32_t flags)
     if (self != (CorePeriphSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a0e78/*ROM*/;
         core_periph_subsys_mgr_stop_subsystems(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

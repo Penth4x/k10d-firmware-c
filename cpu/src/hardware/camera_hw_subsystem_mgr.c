@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "camera_hw_subsystem_mgr.h"
 
 static inline void service_base_vcall_init(ServiceBase *drv)
@@ -303,7 +304,7 @@ CameraHwSubsystemMgr *camera_hw_subsystem_mgr_new(CameraHwSubsystemMgr *self)
         (self = (CameraHwSubsystemMgr *)heap_alloc((void *)sizeof(CameraHwSubsystemMgr)),
          self != (CameraHwSubsystemMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x1059d568/*ROM*/;
         for (i = 0U; i < CAMERA_HW_DRIVER_COUNT; i++) {
             self->drivers[i] = (ServiceBase *)0;
@@ -326,7 +327,7 @@ void camera_hw_subsystem_mgr_delete(CameraHwSubsystemMgr *self, uint32_t flags)
                 service_base_vcall_delete(self->drivers[i], 3U);
             }
         }
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

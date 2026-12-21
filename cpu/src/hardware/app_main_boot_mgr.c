@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
 #include "mode_ctrl_subsys_mgr.h"
@@ -295,7 +296,7 @@ AppMainBootMgr *app_main_boot_mgr_new(AppMainBootMgr *self)
     if ((self != (AppMainBootMgr *)0) ||
         (self = (AppMainBootMgr *)heap_alloc((void *)sizeof(AppMainBootMgr)),
          self != (AppMainBootMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a020c/*ROM*/;
     }
     return self;
@@ -309,7 +310,7 @@ void app_main_boot_mgr_delete(AppMainBootMgr *self, uint32_t flags)
 {
     if (self != (AppMainBootMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a020c/*ROM*/;
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

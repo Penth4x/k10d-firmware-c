@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 #include "img_proc_aux_subsys_mgr.h"
 #include "media_root_mgr.h"
@@ -470,7 +471,7 @@ ImgProcSubsysMgr *img_proc_subsys_mgr_new(ImgProcSubsysMgr *self)
         (self = (ImgProcSubsysMgr *)heap_alloc((void *)sizeof(ImgProcSubsysMgr)),
          self != (ImgProcSubsysMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105d436c/*ROM*/;
         for (i = 0U; i < 31U; i++) {
             self->members[i] = (void *)0;
@@ -493,7 +494,7 @@ void img_proc_subsys_mgr_delete(ImgProcSubsysMgr *self, uint32_t flags)
                 subobj_vcall_delete(self->members[i], 3U);
             }
         }
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

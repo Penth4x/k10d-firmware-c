@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "gpio_port_subsys_mgr.h"
 
@@ -182,7 +183,7 @@ GpioPortSubsysMgr *gpio_port_subsys_mgr_new(GpioPortSubsysMgr *self)
         (self = (GpioPortSubsysMgr *)heap_alloc((void *)sizeof(GpioPortSubsysMgr)),
          self != (GpioPortSubsysMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0468/*ROM*/;
         for (i = 0U; i < 9U; i++) {
             cls_105a2be0_new(&self->locks[i]);
@@ -211,7 +212,7 @@ void gpio_port_subsys_mgr_delete(GpioPortSubsysMgr *self, uint32_t flags)
         for (i = 8; i >= 0; i--) {
             cls_105a2be0_delete(&self->locks[i], 2U);
         }
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

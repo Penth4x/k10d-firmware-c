@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "script_runner_task.h"
 #include "script_runner_mgr.h"
@@ -132,7 +133,7 @@ ScriptRunnerMgr *script_runner_mgr_new(ScriptRunnerMgr *self)
 {
   if ((self != (ScriptRunnerMgr *)0x0) ||
      (self = (ScriptRunnerMgr *)heap_alloc((void *)8), self != (ScriptRunnerMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105b857c/*ROM*/;
     self->task = (ScriptRunnerTask *)0x0;
   }
@@ -153,7 +154,7 @@ void script_runner_mgr_delete(ScriptRunnerMgr *self, uint param_2)
   if (self != (ScriptRunnerMgr *)0x0) {
     self->vtable = (uint)&DAT_105b857c/*ROM*/;
     script_runner_mgr_stop(self);
-    reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0);
+    object_base_delete((ObjectBase *)(void *)(&self->vtable), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

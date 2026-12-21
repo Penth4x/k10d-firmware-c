@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "sd_card_subsys_mgr.h"
 #include "irq_driver_base.h"
@@ -285,7 +286,7 @@ SdCardSubsysMgr *sd_card_subsys_mgr_new(SdCardSubsysMgr *self)
     if ((self != (SdCardSubsysMgr *)0) ||
         (self = (SdCardSubsysMgr *)heap_alloc((void *)sizeof(SdCardSubsysMgr)),
          self != (SdCardSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(uintptr_t)&DAT_105a18b4/*ROM*/;
         self->dma_helper_a = (ServiceBase *)0;
         self->dma_helper_b = (ServiceBase *)0;
@@ -307,7 +308,7 @@ void sd_card_subsys_mgr_delete(SdCardSubsysMgr *self, uint32_t flags)
 {
     if (self != (SdCardSubsysMgr *)0) {
         self->vtable = (uint32_t)(uintptr_t)&DAT_105a18b4/*ROM*/;
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

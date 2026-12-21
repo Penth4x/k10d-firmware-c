@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "display_engine_subsys_mgr.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -118,7 +119,7 @@ DisplayEngineSubsysMgr *display_engine_subsys_mgr_new(DisplayEngineSubsysMgr *se
     if ((self != (DisplayEngineSubsysMgr *)0) ||
         (self = (DisplayEngineSubsysMgr *)heap_alloc((void *)sizeof(DisplayEngineSubsysMgr)),
          self != (DisplayEngineSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a1718/*ROM*/;
         self->engine_drv = (ServiceBase *)0;
         self->layer_drv = (ServiceBase *)0;
@@ -135,7 +136,7 @@ void display_engine_subsys_mgr_delete(DisplayEngineSubsysMgr *self, uint32_t fla
     if (self != (DisplayEngineSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a1718/*ROM*/;
         display_engine_subsys_mgr_stop_drivers(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

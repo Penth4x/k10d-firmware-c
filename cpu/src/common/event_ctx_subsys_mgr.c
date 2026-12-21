@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "event_ctx_subsys_mgr.h"
 #include "mode_ctrl_subsys_mgr.h"
 #include "media_drive_mgr.h"
@@ -282,7 +283,7 @@ EventCtxSubsysMgr *event_ctx_subsys_mgr_new(EventCtxSubsysMgr *self)
         (self = (EventCtxSubsysMgr *)heap_alloc((void *)sizeof(EventCtxSubsysMgr)),
          self != (EventCtxSubsysMgr *)0)) {
         uint32_t i;
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(uintptr_t)&DAT_1059f284/*ROM*/;
         self->event_ctx = (void *)0;
         for (i = 0U; i < 5U; i++) {
@@ -309,7 +310,7 @@ void event_ctx_subsys_mgr_delete(EventCtxSubsysMgr *self, uint32_t flags)
     if (self != (EventCtxSubsysMgr *)0) {
         self->vtable = (uint32_t)(uintptr_t)&DAT_1059f284/*ROM*/;
         event_ctx_subsys_mgr_stop(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

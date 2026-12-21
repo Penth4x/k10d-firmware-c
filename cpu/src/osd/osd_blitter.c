@@ -14,6 +14,7 @@
 #include "globals.h"
 
 #include "funcs.h"
+#include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "osd_display_driver.h"
 
@@ -564,7 +565,7 @@ OsdBlitter * osd_blitter_new(OsdBlitter *obj)
 {
   if ((obj != (OsdBlitter *)0x0) ||
      (obj = (OsdBlitter *)heap_alloc((void *)8), (OsdBlitter *)obj != (OsdBlitter *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)obj);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)obj));
     obj->vtable = (const vtbl_entry *)&DAT_105b4094/*ROM*/;
     obj->child = (void *)0x0;
   }
@@ -593,7 +594,7 @@ void osd_blitter_delete(OsdBlitter *self,uint flags)
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
-    reset_vtable_and_free_if_owned_1042792a((uint32_t *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((uint32_t *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

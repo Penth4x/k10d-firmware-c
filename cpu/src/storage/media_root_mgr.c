@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "exif_subsystem_facade.h"
 #include "camera_settings_mgr.h"
 #include "dcf_settings_proxy.h"
@@ -151,7 +152,7 @@ MediaRootMgr *media_root_mgr_new(MediaRootMgr *self)
 {
   if ((self != (MediaRootMgr *)0x0) ||
      (self = (MediaRootMgr *)heap_alloc((void *)sizeof(MediaRootMgr)), self != (MediaRootMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105ab7d8/*ROM*/;
     self->dcf_req_router = (void *)0x0;
     self->exif_mgr = (void *)0x0;
@@ -175,7 +176,7 @@ void media_root_mgr_delete(MediaRootMgr *self, uint flags)
 {
   if (self != (MediaRootMgr *)0x0) {
     self->vtable = (uint32_t)&DAT_105ab7d8/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

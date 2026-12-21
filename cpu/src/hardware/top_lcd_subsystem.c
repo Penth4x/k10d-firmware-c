@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "battery_monitor.h"
 #include "top_lcd_ctrl.h"
 #include "top_lcd_subsystem.h"
@@ -142,7 +143,7 @@ TopLcdSubsystem * top_lcd_subsystem_new(TopLcdSubsystem *self)
 {
   if ((self != (TopLcdSubsystem *)0x0) ||
      (self = (TopLcdSubsystem *)heap_alloc((void *)0xc), self != (TopLcdSubsystem *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = (uint32_t)&DAT_105b6e2c/*ROM*/;
     self->top_lcd = (TopLcdCtrl *)0x0;
     self->batt_mon = (BatteryMonitor *)0x0;
@@ -165,7 +166,7 @@ void top_lcd_subsystem_delete(TopLcdSubsystem *self,uint param_2)
   if (self != (TopLcdSubsystem *)0x0) {
     self->vtable = (uint32_t)&DAT_105b6e2c/*ROM*/;
     top_lcd_subsystem_stop(self);
-    reset_vtable_and_free_if_owned_1042792a((void *)self,0);
+    object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

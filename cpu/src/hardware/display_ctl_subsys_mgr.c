@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
+#include "display_ctl_driver.h"
 #include "display_ctl_subsys_mgr.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -47,21 +49,21 @@ DisplayCtlSubsysMgr *display_ctl_subsys_mgr_get_instance(void)
  * @end */
 uint32_t display_ctl_subsys_mgr_init_driver(DisplayCtlSubsysMgr *self)
 {
-    uint32_t cfg[3];
-    ServiceBase *drv;
+    DisplayCtlConfig cfg;
+    DisplayCtlDriver *drv;
     uint32_t ret = 0U;
 
-    alloc_and_zero_small_struct_10442e8e(cfg);
-    cfg[0] = 0x5c001000U;
-    cfg[1] = 0x5c001004U;
-    cfg[2] = 0xa5U;
+    display_ctl_config_new(&cfg);
+    cfg.reg_ctrl0  = (volatile uint16_t *)0x5c001000U;
+    cfg.reg_ctrl1  = (volatile uint16_t *)0x5c001004U;
+    cfg.service_id = 0xa5;
 
-    drv = (ServiceBase *)(void *)cls_105a0df8_new((cls_105a0df8 *)0, cfg);
-    self->driver = drv;
-    if (drv != (ServiceBase *)0) {
-        ret = drv_vcall_init(drv);
+    drv = display_ctl_driver_new((DisplayCtlDriver *)0, &cfg);
+    self->driver = (drv != (DisplayCtlDriver *)0) ? &drv->base.base : (ServiceBase *)0;
+    if (self->driver != (ServiceBase *)0) {
+        ret = drv_vcall_init(self->driver);
     }
-    free_heap_block_if_flagged_10442eb4(cfg, 2U);
+    display_ctl_config_delete(&cfg, 2U);
     return ret;
 }
 
@@ -101,7 +103,7 @@ DisplayCtlSubsysMgr *display_ctl_subsys_mgr_new(DisplayCtlSubsysMgr *self)
     if ((self != (DisplayCtlSubsysMgr *)0) ||
         (self = (DisplayCtlSubsysMgr *)heap_alloc((void *)sizeof(DisplayCtlSubsysMgr)),
          self != (DisplayCtlSubsysMgr *)0)) {
-        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0e48/*ROM*/;
         self->driver = (ServiceBase *)0;
     }
@@ -117,7 +119,7 @@ void display_ctl_subsys_mgr_delete(DisplayCtlSubsysMgr *self, uint32_t flags)
     if (self != (DisplayCtlSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a0e48/*ROM*/;
         display_ctl_subsys_mgr_stop_driver(self);
-        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

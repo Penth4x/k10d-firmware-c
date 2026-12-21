@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_task.h"
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
@@ -141,7 +142,7 @@ DcfMediaMgr *dcf_media_mgr_new(DcfMediaMgr *self)
 
 {
   if ((self != (DcfMediaMgr *)0x0) || (self = (DcfMediaMgr *)heap_alloc((void *)sizeof(DcfMediaMgr)), self != (DcfMediaMgr *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)self);
+    object_base_new((ObjectBase *)(void *)((cls_1059e380 *)self));
     self->vtable = 0x105aa9dc/*ROM*/;
     self->media_handler = (void *)0x0;
   }
@@ -162,7 +163,7 @@ void dcf_media_mgr_delete(DcfMediaMgr *self, uint flags)
 {
   if (self != (DcfMediaMgr *)0x0) {
     self->vtable = 0x105aa9dc/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&self->vtable,0);
+    object_base_delete((ObjectBase *)(void *)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
