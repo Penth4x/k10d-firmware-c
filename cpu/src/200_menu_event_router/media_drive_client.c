@@ -15,21 +15,20 @@
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b55bc; returns param_1
  * @end */
 
-uint32_t * media_drive_client_new(cls_105b55bc *_self_p1,uint32_t param_2)
+MediaDriveClient *media_drive_client_new(MediaDriveClient *param_1,uint32_t param_2)
 
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x20), param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
-    *param_1 = 0x105b55bc/*ROM*/;
-    param_1[1] = param_2;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 2)));
-    cls_105a2bf8_new((cls_105a2bf8 *)((param_1 + 4)));
-    cls_105a2bf8_new((cls_105a2bf8 *)((param_1 + 6)));
-    wait_flg_obj(param_1 + 2,0);
-    forward_three_args_to_helper_10459edc(param_1 + 4,1,1);
-    forward_three_args_to_helper_10459edc(param_1 + 6,1,1);
+  if ((param_1 != (MediaDriveClient *)0x0) ||
+     (param_1 = (MediaDriveClient *)heap_alloc((void *)0x20), param_1 != (MediaDriveClient *)0x0)) {
+    cls_1059e478_new((uint32_t *)param_1);
+    param_1->vtable = 0x105b55bc/*ROM*/;
+    param_1->drive_id = param_2;
+    cls_105a2af8_new((cls_105a2af8 *)(&param_1->evt_flag));
+    cls_105a2bf8_new((cls_105a2bf8 *)(&param_1->cmd_sem));
+    cls_105a2bf8_new((cls_105a2bf8 *)(&param_1->io_sem));
+    wait_flg_obj(&param_1->evt_flag,0);
+    forward_three_args_to_helper_10459edc((uint32_t *)(&param_1->cmd_sem),1,1);
+    forward_three_args_to_helper_10459edc((uint32_t *)(&param_1->io_sem),1,1);
   }
   return param_1;
 }
@@ -45,15 +44,15 @@ uint32_t * media_drive_client_new(cls_105b55bc *_self_p1,uint32_t param_2)
  *   VERIFIED: stores vtable 0x105b55bc to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void media_drive_client_delete(cls_105b55bc *param_1,uint param_2)
+void media_drive_client_delete(MediaDriveClient *param_1,uint param_2)
 
 {
-  if (param_1 != (cls_105b55bc *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b55bc/*ROM*/);
-    cls_105a2bf8_delete(&param_1->field_0x18,2);
-    cls_105a2bf8_delete(&param_1->field_0x10,2);
-    cls_105a2af8_delete(&param_1->field_0x8,2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+  if (param_1 != (MediaDriveClient *)0x0) {
+    param_1->vtable = (uintptr_t)((void *)0x105b55bc/*ROM*/);
+    cls_105a2bf8_delete(&param_1->io_sem,2);
+    cls_105a2bf8_delete(&param_1->cmd_sem,2);
+    cls_105a2af8_delete(&param_1->evt_flag,2);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }
@@ -80,22 +79,22 @@ void media_drive_client_delete(cls_105b55bc *param_1,uint param_2)
  *   so the bit-0x2 misfire left it asleep and deadlocked the menu bring-up (black screen).
  * @end */
 
-uint32_t media_drive_client_signal_event(cls_105b55bc *param_1,int param_2,int *param_3)
+uint32_t media_drive_client_signal_event(MediaDriveClient *param_1,int param_2,int *param_3)
 
 {
   if (param_2 == 0x10032) {
-    set_flg_obj(&((uint32_t *)&(param_1->field_0x8))[0], 0x1);
-    sig_sem_obj(&param_1->field_0x10);
+    set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], 0x1);
+    sig_sem_obj((uint32_t *)(&param_1->cmd_sem));
   }
   else if (param_2 == 0x10033) {
-    set_flg_obj(&((uint32_t *)&(param_1->field_0x8))[0], 0x2);
-    sig_sem_obj(&param_1->field_0x10);
+    set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], 0x2);
+    sig_sem_obj((uint32_t *)(&param_1->cmd_sem));
   }
   else if (param_2 == 0x10036) {
-    set_flg_obj(&((uint32_t *)&(param_1->field_0x8))[0], 0x4);
+    set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], 0x4);
   }
   else if (param_2 == 0x1000f) {
-    set_flg_obj(&((uint32_t *)&(param_1->field_0x8))[0], (*param_3 != 0) ? 0x10 : 0x8);
+    set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], (*param_3 != 0) ? 0x10 : 0x8);
   }
   return 0;
 }
@@ -116,7 +115,7 @@ uint32_t media_drive_client_signal_event(cls_105b55bc *param_1,int param_2,int *
  *   pseudocode or unnamed callees.
  * @end */
 
-int media_drive_client_send_cmd(void *param_1,uint32_t param_2)
+int media_drive_client_send_cmd(MediaDriveClient *param_1,uint32_t param_2)
 
 {
   int iVar1;
@@ -166,7 +165,7 @@ int media_drive_client_send_cmd(void *param_1,uint32_t param_2)
  *   semaphore. The return value is 1 or 2 based on the first byte of the local buffer.
  * @end */
 
-uint32_t media_drive_client_wait_dispatch(int param_1)
+uint32_t media_drive_client_wait_dispatch(MediaDriveClient *param_1)
 
 {
   int iVar1;
@@ -174,21 +173,21 @@ uint32_t media_drive_client_wait_dispatch(int param_1)
   uint32_t uVar3;
   char acStack_e [6];
   
-  twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
+  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(acStack_e));
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
-  eventflag_clr_flg((uint32_t *)(param_1 + 8),4);
+  eventflag_clr_flg((uint32_t *)(&param_1->evt_flag),4);
   iVar1 = *piVar2;
   (((vtbl_entry*)(iVar1))[19].fn)
-            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[19].adj,param_1,*(uint32_t *)(param_1 + 4),
+            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[19].adj,param_1,param_1->drive_id,
              acStack_e);
-  twai_flg_obj((uint32_t *)(param_1 + 8),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  twai_flg_obj((uint32_t *)(&param_1->evt_flag),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
   uVar3 = 1;
   if (acStack_e[0] == '\0') {
     uVar3 = 2;
   }
-  sig_sem_obj((uint32_t *)(param_1 + 0x18));
+  sig_sem_obj((uint32_t *)(&param_1->io_sem));
   fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(acStack_e), 2);
   return uVar3;
 }
@@ -208,24 +207,24 @@ uint32_t media_drive_client_wait_dispatch(int param_1)
  *   twai_flg_obj to manage flags.
  * @end */
 
-uint8_t media_drive_client_dispatch_event(int param_1)
+uint8_t media_drive_client_dispatch_event(MediaDriveClient *param_1)
 
 {
   int iVar1;
   int *piVar2;
   uint8_t auStack_e[2];
   
-  twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
+  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(&auStack_e[0]));
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
-  eventflag_clr_flg((uint32_t *)(param_1 + 8),4);
+  eventflag_clr_flg((uint32_t *)(&param_1->evt_flag),4);
   iVar1 = *piVar2;
   (((vtbl_entry*)(iVar1))[19].fn)
-            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[19].adj,param_1,*(uint32_t *)(param_1 + 4),
+            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[19].adj,param_1,param_1->drive_id,
              &auStack_e[0]);
-  twai_flg_obj((uint32_t *)(param_1 + 8),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
-  sig_sem_obj((uint32_t *)(param_1 + 0x18));
+  twai_flg_obj((uint32_t *)(&param_1->evt_flag),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  sig_sem_obj((uint32_t *)(&param_1->io_sem));
   fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(&auStack_e[0]), 2);
   return auStack_e[1];
 }
@@ -246,7 +245,7 @@ uint8_t media_drive_client_dispatch_event(int param_1)
  *   semaphore and cleans up the local buffer via destroy_and_maybe_free_object.
  * @end */
 
-uint32_t media_drive_client_call_locked(int param_1, uint32_t param_x1, uint32_t param_x2)
+uint32_t media_drive_client_call_locked(MediaDriveClient *param_1, uint32_t param_x1, uint32_t param_x2)
 
 {
   int iVar1;
@@ -257,24 +256,24 @@ uint32_t media_drive_client_call_locked(int param_1, uint32_t param_x1, uint32_t
     uint8_t auStack_20[20];
     uint uStack_c;
   } frame_;
-  twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
+  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
   frame_.uStack_c = 0;
   alloc_and_init_small_object(frame_.auStack_20);
   iVar1 = media_root_mgr_get_instance();
   piVar3 = *(int **)(iVar1 + 4);
-  eventflag_clr_flg((uint32_t *)(param_1 + 8),0x18);
+  eventflag_clr_flg((uint32_t *)(&param_1->evt_flag),0x18);
   iVar1 = *piVar3;
   (((vtbl_entry*)(iVar1))[26].fn)
-            ((int)piVar3 + (int)((vtbl_entry*)(iVar1))[26].adj,param_1,*(uint32_t *)(param_1 + 4),
+            ((int)piVar3 + (int)((vtbl_entry*)(iVar1))[26].adj,param_1,param_1->drive_id,
              frame_.auStack_20);
-  eventflag_wai_flg((uint32_t *)(param_1 + 8),0x18,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
+  eventflag_wai_flg((uint32_t *)(&param_1->evt_flag),0x18,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
   if ((frame_.uStack_c & 8) == 0) {
     uVar2 = 0;
   }
   else {
     uVar2 = combine_two_helper_results(frame_.auStack_20,param_x1,param_x2);
   }
-  sig_sem_obj((uint32_t *)(param_1 + 0x18));
+  sig_sem_obj((uint32_t *)(&param_1->io_sem));
   destroy_and_maybe_free_object(frame_.auStack_20,2);
   return uVar2;
 }
@@ -294,7 +293,7 @@ uint32_t media_drive_client_call_locked(int param_1, uint32_t param_x1, uint32_t
  *   specific flag (bit 3) is set in uStack_c.
  * @end */
 
-char media_drive_client_query_locked(int param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
+char media_drive_client_query_locked(MediaDriveClient *param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4)
 
 {
   struct {
@@ -310,7 +309,7 @@ char media_drive_client_query_locked(int param_1,uint32_t *param_2,uint32_t *par
   char cVar3;
   uint uStack_c;
   
-  twai_sem_obj((uint32_t *)(param_1 + 0x18),(int)(_DAT_105a2bf0/*ROM*/));
+  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
   uStack_c = 0;
   *param_2 = 0;
   *param_3 = 0;
@@ -318,19 +317,19 @@ char media_drive_client_query_locked(int param_1,uint32_t *param_2,uint32_t *par
   alloc_and_init_small_object(&_cfg_20.uStack_20);
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
-  eventflag_clr_flg((uint32_t *)(param_1 + 8),0x18);
+  eventflag_clr_flg((uint32_t *)(&param_1->evt_flag),0x18);
   iVar1 = *piVar2;
   (((vtbl_entry*)(iVar1))[26].fn)
-            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[26].adj,param_1,*(uint32_t *)(param_1 + 4),
+            ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[26].adj,param_1,param_1->drive_id,
              &_cfg_20.uStack_20);
-  eventflag_wai_flg((uint32_t *)(param_1 + 8),0x18,&uStack_c,_DAT_105a2af0/*ROM*/);
+  eventflag_wai_flg((uint32_t *)(&param_1->evt_flag),0x18,&uStack_c,_DAT_105a2af0/*ROM*/);
   cVar3 = '\0';
   if (((uStack_c & 8) != 0) && (cVar3 = _cfg_20.cStack_14, _cfg_20.cStack_14 != '\0')) {
     *param_2 = _cfg_20.uStack_20;
     *param_3 = _cfg_20.uStack_1c;
     *param_4 = _cfg_20.uStack_18;
   }
-  sig_sem_obj((uint32_t *)(param_1 + 0x18));
+  sig_sem_obj((uint32_t *)(&param_1->io_sem));
   destroy_and_maybe_free_object(&_cfg_20.uStack_20,2);
   return cVar3;
 }
@@ -351,26 +350,26 @@ char media_drive_client_query_locked(int param_1,uint32_t *param_2,uint32_t *par
  *   specific subsystem role is unclear without more context on the object type.
  * @end */
 
-uint32_t media_drive_client_handle_event(void *param_1,int param_2)
+uint32_t media_drive_client_handle_event(MediaDriveClient *param_1,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   
-  twai_sem_obj((uint32_t *)((int)param_1 + 0x10),(int)(_DAT_105a2bf0/*ROM*/));
+  twai_sem_obj((uint32_t *)(&param_1->cmd_sem),(int)(_DAT_105a2bf0/*ROM*/));
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   if (param_2 == 0) {
-    eventflag_clr_flg((uint32_t *)((int)param_1 + 8),(uint)(2));
+    eventflag_clr_flg((uint32_t *)&param_1->evt_flag,(uint)(2));
     (((vtbl_entry*)(*piVar2))[17].fn)
               ((int)((vtbl_entry*)(*piVar2))[17].adj + (int)piVar2,param_1,
-               *(uint32_t *)((int)param_1 + 4));
+               param_1->drive_id);
   }
   else {
-    eventflag_clr_flg((uint32_t *)((int)param_1 + 8),(uint)(1));
+    eventflag_clr_flg((uint32_t *)&param_1->evt_flag,(uint)(1));
     (((vtbl_entry*)(*piVar2))[16].fn)
               ((int)((vtbl_entry*)(*piVar2))[16].adj + (int)piVar2,param_1,
-               *(uint32_t *)((int)param_1 + 4));
+               param_1->drive_id);
   }
   return 1;
 }
@@ -381,7 +380,7 @@ uint32_t media_drive_client_handle_event(void *param_1,int param_2)
  * unit: 202_ae_event_dispatch (unit names are model-proposed)
  * @end */
 
-uint32_t media_drive_client_set_twai_flag(void *param_1,int param_2)
+uint32_t media_drive_client_set_twai_flag(MediaDriveClient *param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -392,7 +391,7 @@ uint32_t media_drive_client_set_twai_flag(void *param_1,int param_2)
   else {
     uVar1 = 1;
   }
-  twai_flg_obj((uint32_t *)((int)param_1 + 8),uVar1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  twai_flg_obj((uint32_t *)&param_1->evt_flag,uVar1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   return 1;
 }
 

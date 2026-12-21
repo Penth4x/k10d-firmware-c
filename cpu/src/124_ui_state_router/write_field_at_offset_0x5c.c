@@ -18,6 +18,6 @@
 void write_field_at_offset_0x5c(int param_1,int param_2)
 
 {
-  media_drive_mgr_dispatch_cmd2(*(int **)(param_1 + 0x5c),param_2,2);
+  media_drive_mgr_dispatch_cmd2((MediaDriveMgr *)(uintptr_t)(*(int **)(param_1 + 0x5c)),param_2,2);
   return;
 }

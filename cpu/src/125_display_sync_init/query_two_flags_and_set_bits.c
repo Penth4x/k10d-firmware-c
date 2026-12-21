@@ -21,9 +21,9 @@ void query_two_flags_and_set_bits(int param_1)
 {
   int iVar1;
   
-  iVar1 = media_drive_mgr_acquire_drive(*(uint32_t *)(param_1 + 0x5c),0);
+  iVar1 = media_drive_mgr_acquire_drive((MediaDriveMgr *)(uintptr_t)(*(uint32_t *)(param_1 + 0x5c)),0);
   cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), 0x11,iVar1 != 0);
-  iVar1 = media_drive_mgr_acquire_drive(*(uint32_t *)(param_1 + 0x5c),1);
+  iVar1 = media_drive_mgr_acquire_drive((MediaDriveMgr *)(uintptr_t)(*(uint32_t *)(param_1 + 0x5c)),1);
   cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), 0xf,iVar1 != 0);
   return;
 }

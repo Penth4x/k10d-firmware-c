@@ -14,33 +14,27 @@
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b55d4; returns param_1
  * @end */
 
-cls_105b55d4 * media_drive_mgr_new(cls_105b55d4 *param_1,int param_2)
+MediaDriveMgr *media_drive_mgr_new(MediaDriveMgr *param_1,int param_2)
 
 {
-  uint32_t uVar1;
-  
-  if ((param_1 != (cls_105b55d4 *)0x0) ||
-     (param_1 = (cls_105b55d4 *)heap_alloc((void *)0xc), param_1 != (cls_105b55d4 *)0x0)) {
-    param_1->field_0x8 = (uintptr_t)(&DAT_105b55d4/*ROM*/);
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = 0;
+  if ((param_1 != (MediaDriveMgr *)0x0) ||
+     (param_1 = (MediaDriveMgr *)heap_alloc((void *)0xc), param_1 != (MediaDriveMgr *)0x0)) {
+    param_1->vtable = (uintptr_t)(&DAT_105b55d4/*ROM*/);
+    param_1->slots[0] = 0;
+    param_1->slots[1] = 0;
     if (param_2 == 0) {
-      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,1));
-      param_1->field_0x0 = uVar1;
+      param_1->slots[0] = media_drive_client_new((MediaDriveClient *)0x0,1);
     }
     else if (param_2 == 1) {
-      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,0));
-      param_1->field_0x4 = uVar1;
+      param_1->slots[1] = media_drive_client_new((MediaDriveClient *)0x0,0);
     }
     else if (param_2 == 2) {
-      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,1));
-      param_1->field_0x0 = uVar1;
-      uVar1 = (uintptr_t)(media_drive_client_new((cls_105b55bc *)0x0,0));
-      param_1->field_0x4 = uVar1;
+      param_1->slots[0] = media_drive_client_new((MediaDriveClient *)0x0,1);
+      param_1->slots[1] = media_drive_client_new((MediaDriveClient *)0x0,0);
     }
     else {
-      param_1->field_0x0 = 0;
-      param_1->field_0x4 = 0;
+      param_1->slots[0] = 0;
+      param_1->slots[1] = 0;
     }
   }
   return param_1;
@@ -60,10 +54,10 @@ cls_105b55d4 * media_drive_mgr_new(cls_105b55d4 *param_1,int param_2)
  *   delete used by Cfront deleting destructors.
  * @end */
 
-void media_drive_mgr_delete(int param_1,uint param_2)
+void media_drive_mgr_delete(MediaDriveMgr *param_1,uint param_2)
 
 {
-  if ((param_1 != 0) && (*(void **)(param_1 + 8) = &DAT_105b55d4/*ROM*/, (param_2 & 1) != 0)) {
+  if ((param_1 != 0) && ((param_1->vtable = (uint32_t)&DAT_105b55d4/*ROM*/), (param_2 & 1) != 0)) {
     heap_free((void *)(param_1));
   }
   return;
@@ -81,7 +75,7 @@ void media_drive_mgr_delete(int param_1,uint param_2)
  *   role of the flag and the helper is unknown.
  * @end */
 
-void media_drive_mgr_dispatch_cmd1(int *param_1,int param_2,uint32_t param_3)
+void media_drive_mgr_dispatch_cmd1(MediaDriveMgr *param_1,int param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -108,7 +102,7 @@ void media_drive_mgr_dispatch_cmd1(int *param_1,int param_2,uint32_t param_3)
  *   meaning of the constants are not determinable from the provided context.
  * @end */
 
-void media_drive_mgr_dispatch_cmd2(int *param_1,int param_2,uint32_t param_3)
+void media_drive_mgr_dispatch_cmd2(MediaDriveMgr *param_1,int param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -134,7 +128,7 @@ void media_drive_mgr_dispatch_cmd2(int *param_1,int param_2,uint32_t param_3)
  *   the meaning of the constants are not determinable from this code alone.
  * @end */
 
-void media_drive_mgr_dispatch_cmd34(int *param_1,int param_2,uint32_t param_3)
+void media_drive_mgr_dispatch_cmd34(MediaDriveMgr *param_1,int param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -163,7 +157,7 @@ void media_drive_mgr_dispatch_cmd34(int *param_1,int param_2,uint32_t param_3)
  *   unknown, preventing a more specific camera-subsystem naming.
  * @end */
 
-uint32_t media_drive_mgr_check_slots_ready(int param_1,int param_2)
+uint32_t media_drive_mgr_check_slots_ready(MediaDriveMgr *param_1,int param_2)
 
 {
   int iVar1;
@@ -172,15 +166,15 @@ uint32_t media_drive_mgr_check_slots_ready(int param_1,int param_2)
   
   uVar3 = 0;
   if ((param_2 == 0) || (param_2 == 1)) {
-    if ((*(int *)(param_1 + param_2 * 4) != 0) && (iVar2 = media_drive_client_wait_dispatch(*(int *)(param_1 + param_2 * 4)), iVar2 == 1)) {
+    if ((param_1->slots[param_2] != 0) && (iVar2 = media_drive_client_wait_dispatch(param_1->slots[param_2]), iVar2 == 1)) {
       uVar3 = 1;
     }
   }
   else if (param_2 == 2) {
     iVar2 = 0;
     do {
-      if (*(int *)(param_1 + iVar2) != 0) {
-        iVar1 = media_drive_client_wait_dispatch(*(int *)(param_1 + iVar2));
+      if (param_1->slots[iVar2 >> 2] != 0) {
+        iVar1 = media_drive_client_wait_dispatch(param_1->slots[iVar2 >> 2]);
         if (iVar1 != 1) {
           return 0;
         }
@@ -211,7 +205,7 @@ uint32_t media_drive_mgr_check_slots_ready(int param_1,int param_2)
  *   but it appears to be a status or readiness check.
  * @end */
 
-uint32_t media_drive_mgr_check_all_ready(int param_1,int param_2)
+uint32_t media_drive_mgr_check_all_ready(MediaDriveMgr *param_1,int param_2)
 
 {
   int iVar1;
@@ -220,14 +214,14 @@ uint32_t media_drive_mgr_check_all_ready(int param_1,int param_2)
   
   uVar3 = 0;
   if ((param_2 == 0) || (param_2 == 1)) {
-    if ((*(int *)(param_1 + param_2 * 4) != 0) && (iVar2 = media_drive_client_wait_dispatch(*(uint32_t *)(param_1 + param_2 * 4)), iVar2 == 0)) {
+    if ((param_1->slots[param_2] != 0) && (iVar2 = media_drive_client_wait_dispatch(param_1->slots[param_2]), iVar2 == 0)) {
       uVar3 = 1;
     }
   }
   else if (param_2 == 2) {
     iVar2 = 0;
     do {
-      if ((*(int *)(param_1 + iVar2) != 0) && (iVar1 = media_drive_client_wait_dispatch(*(uint32_t *)(param_1 + iVar2)), iVar1 == 0)) {
+      if ((param_1->slots[iVar2 >> 2] != 0) && (iVar1 = media_drive_client_wait_dispatch(param_1->slots[iVar2 >> 2]), iVar1 == 0)) {
         return 1;
       }
       iVar2 = iVar2 + 4;
@@ -255,7 +249,7 @@ uint32_t media_drive_mgr_check_all_ready(int param_1,int param_2)
  *   resource and the helper function is unknown.
  * @end */
 
-uint32_t media_drive_mgr_acquire_drive(int param_1,int param_2)
+uint32_t media_drive_mgr_acquire_drive(MediaDriveMgr *param_1,int param_2)
 
 {
   int iVar1;
@@ -264,15 +258,15 @@ uint32_t media_drive_mgr_acquire_drive(int param_1,int param_2)
   
   uVar3 = 0;
   if ((param_2 == 0) || (param_2 == 1)) {
-    if ((*(int *)(param_1 + param_2 * 4) != 0) && (iVar2 = media_drive_client_dispatch_event(*(uint32_t *)(param_1 + param_2 * 4)), iVar2 != 0)) {
+    if ((param_1->slots[param_2] != 0) && (iVar2 = media_drive_client_dispatch_event(param_1->slots[param_2]), iVar2 != 0)) {
       uVar3 = 1;
     }
   }
   else if (param_2 == 2) {
     iVar2 = 0;
     do {
-      if (*(int *)(param_1 + iVar2) != 0) {
-        iVar1 = media_drive_client_dispatch_event(*(uint32_t *)(param_1 + iVar2));
+      if (param_1->slots[iVar2 >> 2] != 0) {
+        iVar1 = media_drive_client_dispatch_event(param_1->slots[iVar2 >> 2]);
         if (iVar1 == 0) {
           return 0;
         }
@@ -301,18 +295,18 @@ uint32_t media_drive_mgr_acquire_drive(int param_1,int param_2)
  *   indirect dispatch or callback invocation pattern.
  * @end */
 
-uint32_t media_drive_mgr_query_slot(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
+uint32_t media_drive_mgr_query_slot(MediaDriveMgr *param_1,int param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  int iVar1;
+  MediaDriveClient *pSlot;
   uint32_t uVar2;
   
-  iVar1 = *(int *)(param_1 + param_2 * 4);
-  if (iVar1 == 0) {
+  pSlot = param_1->slots[param_2];
+  if (pSlot == 0) {
     uVar2 = 0;
   }
   else {
-    uVar2 = media_drive_client_call_locked(iVar1,param_3,param_4);
+    uVar2 = media_drive_client_call_locked(pSlot,param_3,param_4);
   }
   return uVar2;
 }
@@ -332,22 +326,21 @@ uint32_t media_drive_mgr_query_slot(int param_1,int param_2,uint32_t param_3,uin
  *   update_settings_status_flags.
  * @end */
 
-uint32_t
-media_drive_mgr_get_slot_info(int param_1,int param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5)
+uint32_t media_drive_mgr_get_slot_info(MediaDriveMgr *param_1,int param_2,uint32_t *param_3,uint32_t *param_4,uint32_t *param_5)
 
 {
-  int iVar1;
+  MediaDriveClient *pSlot;
   uint32_t uVar2;
   
-  iVar1 = *(int *)(param_1 + param_2 * 4);
-  if (iVar1 == 0) {
+  pSlot = param_1->slots[param_2];
+  if (pSlot == 0) {
     *param_3 = 0;
     *param_4 = 0;
     uVar2 = 0;
     *param_5 = 0;
   }
   else {
-    uVar2 = media_drive_client_query_locked(iVar1,param_3,param_4,param_5);
+    uVar2 = media_drive_client_query_locked(pSlot,param_3,param_4,param_5);
   }
   return uVar2;
 }
@@ -366,20 +359,20 @@ media_drive_mgr_get_slot_info(int param_1,int param_2,uint32_t *param_3,uint32_t
  *   invoked.
  * @end */
 
-void media_drive_mgr_send_cmd(int *param_1,int param_2,uint32_t param_3)
+void media_drive_mgr_send_cmd(MediaDriveMgr *param_1,int param_2,uint32_t param_3)
 
 {
   if ((param_2 == 0) || (param_2 == 1)) {
-    if (param_1[param_2] != 0) {
-      media_drive_client_send_cmd((void *)param_1[param_2],param_3);
+    if (param_1->slots[param_2] != 0) {
+      media_drive_client_send_cmd((MediaDriveClient *)param_1->slots[param_2],param_3);
     }
   }
   else if (param_2 == 2) {
-    if (*param_1 != 0) {
-      media_drive_client_send_cmd((void *)*param_1,param_3);
+    if (param_1->slots[0] != 0) {
+      media_drive_client_send_cmd((MediaDriveClient *)param_1->slots[0],param_3);
     }
-    if (param_1[1] != 0) {
-      media_drive_client_send_cmd((void *)param_1[1],param_3);
+    if (param_1->slots[1] != 0) {
+      media_drive_client_send_cmd((MediaDriveClient *)param_1->slots[1],param_3);
     }
   }
   return;

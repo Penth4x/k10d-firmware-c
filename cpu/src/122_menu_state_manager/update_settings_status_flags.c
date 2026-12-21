@@ -25,7 +25,7 @@ void update_settings_status_flags(int param_1,int param_2)
   int *piVar5;
   uint32_t auStack_2c[1];
   piVar5 = (int *)auStack_2c;
-  media_drive_mgr_dispatch_cmd2(*(int **)(param_1 + 0x5c),(uint)(*(int *)(param_1 + 0x40) == 1),2);
+  media_drive_mgr_dispatch_cmd2((MediaDriveMgr *)(uintptr_t)(*(int **)(param_1 + 0x5c)),(uint)(*(int *)(param_1 + 0x40) == 1),2);
   if (param_2 == 0) {
     bVar3 = camera_settings_store_is_dirty((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
     if (bVar3) {
@@ -34,15 +34,13 @@ void update_settings_status_flags(int param_1,int param_2)
     _cfg_14.uStack_14 = 0;
     _cfg_14.uStack_10 = 0;
     _cfg_14.uStack_c = 0;
-    iVar1 = *(int *)(param_1 + 0x5c);
     *piVar5 = (int)&_cfg_14.uStack_c;
-    iVar1 = media_drive_mgr_get_slot_info(iVar1,0,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint32_t *)*piVar5);
+    iVar1 = media_drive_mgr_get_slot_info((MediaDriveMgr *)(uintptr_t)(*(int **)(param_1 + 0x5c)),0,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint32_t *)*piVar5);
     camera_settings_store_set_slot_field_a((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),_cfg_14.uStack_14,0);
     camera_settings_store_set_slot_field_b((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),_cfg_14.uStack_10,0);
     camera_settings_store_set_slot_field_c((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),_cfg_14.uStack_c,0);
-    iVar2 = *(int *)(param_1 + 0x5c);
     *piVar5 = (int)&_cfg_14.uStack_c;
-    iVar2 = media_drive_mgr_get_slot_info(iVar2,1,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint32_t *)*piVar5);
+    iVar2 = media_drive_mgr_get_slot_info((MediaDriveMgr *)(uintptr_t)(*(int **)(param_1 + 0x5c)),1,&_cfg_14.uStack_14,&_cfg_14.uStack_10,(uint32_t *)*piVar5);
     camera_settings_store_set_slot_field_a((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),_cfg_14.uStack_14,1);
     camera_settings_store_set_slot_field_b((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),_cfg_14.uStack_10,1);
     camera_settings_store_set_slot_field_c((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),_cfg_14.uStack_c,1);

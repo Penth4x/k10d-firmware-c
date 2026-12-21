@@ -20,6 +20,6 @@ uint32_t call_helper_with_offset_5c_10435244(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = media_drive_mgr_check_slots_ready(*(uint32_t *)(param_1 + 0x5c),2);
+  uVar1 = media_drive_mgr_check_slots_ready((MediaDriveMgr *)(uintptr_t)(*(uint32_t *)(param_1 + 0x5c)),2);
   return uVar1;
 }
