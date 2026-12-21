@@ -12,15 +12,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b7620; returns param_1
  * @end */
-cls_105b7748 * scsi_prevent_allow_cmd_new(cls_105b7620 *param_1)
+ScsiPreventAllowCmd * scsi_prevent_allow_cmd_new(ScsiPreventAllowCmd *self)
 
 {
-  if ((param_1 != (cls_105b7620 *)0x0) ||
-     (param_1 = (cls_105b7620 *)heap_alloc((void *)0x20), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)param_1);
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7620/*ROM*/;
+  if ((self != (ScsiPreventAllowCmd *)0x0) ||
+     (self = (ScsiPreventAllowCmd *)heap_alloc((void *)0x20), self != (ScsiPreventAllowCmd *)0x0)) {
+    cls_105b7748_new((cls_105b7748 *)self);
+    self->base.field_0x18 = 0x105b7620/*ROM*/;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7620_delete @ 0x104adba0
@@ -32,14 +32,14 @@ cls_105b7748 * scsi_prevent_allow_cmd_new(cls_105b7620 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7620 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_prevent_allow_cmd_delete(cls_105b7620 *param_1,uint param_2)
+void scsi_prevent_allow_cmd_delete(ScsiPreventAllowCmd *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7620 *)0x0) {
-    param_1->field_0x18 = 0x105b7620/*ROM*/;
-    cls_105b7748_delete((cls_105b7748 *)param_1,0);
+  if (self != (ScsiPreventAllowCmd *)0x0) {
+    self->base.field_0x18 = 0x105b7620/*ROM*/;
+    cls_105b7748_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -49,13 +49,15 @@ void scsi_prevent_allow_cmd_delete(cls_105b7620 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_prevent_allow_cmd_exec(cls_105b7620 *param_1,uint32_t param_2,uint32_t param_3,int *param_4)
+uint32_t scsi_prevent_allow_cmd_exec(ScsiPreventAllowCmd *self,uint32_t param_2,uint32_t param_3,int *param_4)
 
 {
   uint uVar1;
   int iVar2;
   
-  uVar1 = dispatch_virtual_slot_two_104af096((int)param_1,4,1);
+  (void)param_2;
+  (void)param_3;
+  uVar1 = dispatch_virtual_slot_two_104af096((int)self,4,1);
   uVar1 = uVar1 & 3;
   if (uVar1 == 0) {
     iVar2 = set_object_state_flags(param_4,0,0);
@@ -68,16 +70,16 @@ uint32_t scsi_prevent_allow_cmd_exec(cls_105b7620 *param_1,uint32_t param_2,uint
   }
   else {
     if (uVar1 != 3) {
-      invoke_virtual_slot_two_104ae2e4(param_1);
+      invoke_virtual_slot_two_104ae2e4(self);
       return 0;
     }
     iVar2 = set_object_state_flags(param_4,1,1);
   }
   if (iVar2 == 0) {
-    invoke_virtual_slot_two_104ae294(param_1);
+    invoke_virtual_slot_two_104ae294(self);
   }
   else {
-    invoke_virtual_slot_two_104ae35c(param_1);
+    invoke_virtual_slot_two_104ae35c(self);
   }
   return 0;
 }

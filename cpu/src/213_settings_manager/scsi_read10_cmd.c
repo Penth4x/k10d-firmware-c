@@ -12,21 +12,21 @@
  * summary:
  *   VERIFIED: heap_alloc(0x38) when NULL; stores vtable 0x105b7670; returns param_1
  * @end */
-cls_105b7748 * scsi_read10_cmd_new(cls_105b7670 *param_1)
+ScsiRead10Cmd * scsi_read10_cmd_new(ScsiRead10Cmd *self)
 
 {
-  if ((param_1 != (cls_105b7670 *)0x0) ||
-     (param_1 = (cls_105b7670 *)heap_alloc((void *)0x38), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)param_1);
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7670/*ROM*/;
-    *(uint32_t *)&((cls_105b7748 *)param_1)->field_0x20 = 0;
-    ((cls_105b7748 *)param_1)->field_0x24 = (uintptr_t)((uint32_t *)0x0);
-    ((cls_105b7748 *)param_1)->field16_0x28 = 0;
-    ((cls_105b7748 *)param_1)->field17_0x2c = (uintptr_t)((uint32_t *)0x0);
-    *(uint32_t *)&((cls_105b7748 *)param_1)->field18_0x30 = 0;
-    ((cls_105b7748 *)param_1)->field22_0x34 = 0;
+  if ((self != (ScsiRead10Cmd *)0x0) ||
+     (self = (ScsiRead10Cmd *)heap_alloc((void *)0x38), self != (ScsiRead10Cmd *)0x0)) {
+    cls_105b7748_new((cls_105b7748 *)self);
+    self->base.field_0x18 = 0x105b7670/*ROM*/;
+    self->xfer_buf = (void *)0x0;
+    self->buf_cap = 0;
+    self->block_dev = (int *)0x0;
+    self->next_lba = 0;
+    self->rem_blocks = 0;
+    self->block_size = 0;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7670_delete @ 0x104adde0
@@ -38,14 +38,14 @@ cls_105b7748 * scsi_read10_cmd_new(cls_105b7670 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7670 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_read10_cmd_delete(cls_105b7670 *param_1,uint param_2)
+void scsi_read10_cmd_delete(ScsiRead10Cmd *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7670 *)0x0) {
-    param_1->field_0x18 = 0x105b7670/*ROM*/;
-    cls_105b7748_delete((cls_105b7748 *)param_1,0);
+  if (self != (ScsiRead10Cmd *)0x0) {
+    self->base.field_0x18 = 0x105b7670/*ROM*/;
+    cls_105b7748_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -66,19 +66,19 @@ void scsi_read10_cmd_delete(cls_105b7670 *param_1,uint param_2)
  *   and the two computed values. The specific roles of the parameters and the helper
  *   functions are not determinable from the pseudocode alone.
  * @end */
-void scsi_read10_cmd_exec(cls_105b7670 *param_1,uint32_t param_2,uint32_t param_3,int param_4)
+void scsi_read10_cmd_exec(ScsiRead10Cmd *self,uint32_t param_2,uint32_t param_3,int param_4)
 
 {
   int iVar1;
   uint uVar2;
   
-  iVar1 = dispatch_virtual_slot_two_104af096((int)param_1,2,4);
-  uVar2 = dispatch_virtual_slot_two_104af096((int)param_1,7,2);
-  param_1->field_0x34 = *(uint32_t *)(param_4 + 8);
-  param_1->field_0x20 = param_2;
-  param_1->field_0x24 = param_3;
-  param_1->field_0x28 = param_4;
-  scsi_read10_cmd_transfer_chunk((int)param_1,iVar1,uVar2);
+  iVar1 = dispatch_virtual_slot_two_104af096((int)self,2,4);
+  uVar2 = dispatch_virtual_slot_two_104af096((int)self,7,2);
+  self->block_size = *(uint32_t *)(param_4 + 8);
+  self->xfer_buf = (void *)(uintptr_t)param_2;
+  self->buf_cap = param_3;
+  self->block_dev = (int *)(uintptr_t)param_4;
+  scsi_read10_cmd_transfer_chunk(self,iVar1,uVar2);
   return;
 }
 
@@ -95,18 +95,18 @@ void scsi_read10_cmd_exec(cls_105b7670 *param_1,uint32_t param_2,uint32_t param_
  *   offset 0x2c, and the uint at offset 0x30, returning the result. The specific subsystem
  *   is not identifiable from the provided callees.
  * @end */
-uint32_t scsi_read10_cmd_continue(cls_105b7670 *param_1)
+uint32_t scsi_read10_cmd_continue(ScsiRead10Cmd *self)
 
 {
   uint32_t uVar1;
   
-  if (param_1->field_0x30 == 0) {
+  if (self->rem_blocks == 0) {
     uVar1 = 0;
-    scsi_read10_cmd_reset((uint32_t)param_1);
-    invoke_virtual_slot_two_104ae294(param_1);
+    scsi_read10_cmd_reset(self);
+    invoke_virtual_slot_two_104ae294(self);
   }
   else {
-    uVar1 = scsi_read10_cmd_transfer_chunk((int)param_1,param_1->field_0x2c,param_1->field_0x30);
+    uVar1 = scsi_read10_cmd_transfer_chunk(self,(int)self->next_lba,self->rem_blocks);
   }
   return uVar1;
 }
@@ -129,7 +129,7 @@ uint32_t scsi_read10_cmd_continue(cls_105b7670 *param_1)
  *   (invoke_virtual_slot_two_104af0c8). Finally, it calls invoke_virtual_slot_4_104af106 to
  *   finalize the state.
  * @end */
-uint32_t scsi_read10_cmd_transfer_chunk(int param_1,int param_2,uint param_3)
+uint32_t scsi_read10_cmd_transfer_chunk(ScsiRead10Cmd *self,int param_2,uint param_3)
 
 {
   int iVar1;
@@ -139,39 +139,39 @@ uint32_t scsi_read10_cmd_transfer_chunk(int param_1,int param_2,uint param_3)
   int *piVar5;
   uint uVar6;
   
-  pvVar4 = *(void **)(param_1 + 0x20);
-  piVar5 = *(int **)(param_1 + 0x28);
-  uVar3 = *(uint *)(param_1 + 0x34);
-  if (*(uint *)(param_1 + 0x24) < uVar3 * param_3) {
-    uVar6 = *(uint *)(param_1 + 0x24) / uVar3;
-    *(uint *)(param_1 + 0x2c) = param_2 + uVar6;
-    *(uint *)(param_1 + 0x30) = param_3 - uVar6;
+  pvVar4 = self->xfer_buf;
+  piVar5 = self->block_dev;
+  uVar3 = self->block_size;
+  if (self->buf_cap < uVar3 * param_3) {
+    uVar6 = self->buf_cap / uVar3;
+    self->next_lba = param_2 + uVar6;
+    self->rem_blocks = param_3 - uVar6;
     param_3 = uVar6;
   }
   else {
-    scsi_read10_cmd_reset(param_1);
+    scsi_read10_cmd_reset(self);
   }
   if (((pvVar4 != 0) && (piVar5 != (int *)0x0)) && (uVar3 != 0)) {
     iVar1 = dispatch_virtual_method_with_lock(piVar5,pvVar4,param_2,param_3);
     if (iVar1 == 0) {
-      uVar2 = invoke_virtual_slot_two_104af0c8((int *)param_1,pvVar4,param_3 * uVar3);
+      uVar2 = invoke_virtual_slot_two_104af0c8((int *)self,pvVar4,param_3 * uVar3);
       return uVar2;
     }
     if (iVar1 == 3) {
-      scsi_read10_cmd_reset(param_1);
-      invoke_virtual_slot_two_104ae334((void *)param_1);
+      scsi_read10_cmd_reset(self);
+      invoke_virtual_slot_two_104ae334((void *)self);
       goto LAB_104adf90;
     }
     if (((iVar1 == 6) || (iVar1 == 8)) || (iVar1 == 9)) {
-      scsi_read10_cmd_reset(param_1);
-      invoke_virtual_slot_two_104ae30c((void *)param_1);
+      scsi_read10_cmd_reset(self);
+      invoke_virtual_slot_two_104ae30c((void *)self);
       goto LAB_104adf90;
     }
   }
-  scsi_read10_cmd_reset(param_1);
-  invoke_virtual_slot_two_104ae3ac(param_1);
+  scsi_read10_cmd_reset(self);
+  invoke_virtual_slot_two_104ae3ac((int)self);
 LAB_104adf90:
-  uVar2 = invoke_virtual_slot_4_104af106((int *)param_1);
+  uVar2 = invoke_virtual_slot_4_104af106((int *)self);
   return uVar2;
 }
 
@@ -187,13 +187,13 @@ LAB_104adf90:
  *   specific role of the object or the meaning of these fields cannot be determined from
  *   the provided pseudocode.
  * @end */
-void scsi_read10_cmd_reset(int param_1)
+void scsi_read10_cmd_reset(ScsiRead10Cmd *self)
 
 {
-  *(uint32_t *)(param_1 + 0x20) = 0;
-  *(uint32_t *)(param_1 + 0x24) = 0;
-  *(uint32_t *)(param_1 + 0x28) = 0;
-  *(uint32_t *)(param_1 + 0x2c) = 0;
-  *(uint32_t *)(param_1 + 0x30) = 0;
+  self->xfer_buf = (void *)0x0;
+  self->buf_cap = 0;
+  self->block_dev = (int *)0x0;
+  self->next_lba = 0;
+  self->rem_blocks = 0;
   return;
 }

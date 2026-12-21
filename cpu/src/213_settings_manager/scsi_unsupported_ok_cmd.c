@@ -12,15 +12,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b7698; returns param_1
  * @end */
-cls_105b7748 * scsi_unsupported_ok_cmd_new(cls_105b7698 *param_1)
+ScsiUnsupportedOkCmd * scsi_unsupported_ok_cmd_new(ScsiUnsupportedOkCmd *self)
 
 {
-  if ((param_1 != (cls_105b7698 *)0x0) ||
-     (param_1 = (cls_105b7698 *)heap_alloc((void *)0x20), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)param_1);
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7698/*ROM*/;
+  if ((self != (ScsiUnsupportedOkCmd *)0x0) ||
+     (self = (ScsiUnsupportedOkCmd *)heap_alloc((void *)0x20), self != (ScsiUnsupportedOkCmd *)0x0)) {
+    cls_105b7748_new((cls_105b7748 *)self);
+    self->base.field_0x18 = 0x105b7698/*ROM*/;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7698_delete @ 0x104adff0
@@ -32,14 +32,14 @@ cls_105b7748 * scsi_unsupported_ok_cmd_new(cls_105b7698 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7698 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_unsupported_ok_cmd_delete(cls_105b7698 *param_1,uint param_2)
+void scsi_unsupported_ok_cmd_delete(ScsiUnsupportedOkCmd *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7698 *)0x0) {
-    param_1->field_0x18 = 0x105b7698/*ROM*/;
-    cls_105b7748_delete((cls_105b7748 *)param_1,0);
+  if (self != (ScsiUnsupportedOkCmd *)0x0) {
+    self->base.field_0x18 = 0x105b7698/*ROM*/;
+    cls_105b7748_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -57,10 +57,10 @@ void scsi_unsupported_ok_cmd_delete(cls_105b7698 *param_1,uint param_2)
  *   accesses, or state changes are visible in the pseudocode. The specific roles of the
  *   callees are unknown, so the overall behavior is limited to this two-step dispatch.
  * @end */
-void scsi_unsupported_ok_cmd_exec(cls_105b7698 *param_1)
+void scsi_unsupported_ok_cmd_exec(ScsiUnsupportedOkCmd *self)
 
 {
-  invoke_virtual_slot_two_104ae2bc((uint32_t)param_1);
-  invoke_virtual_slot_3_104af0e6((void *)param_1);
+  invoke_virtual_slot_two_104ae2bc((uint32_t)self);
+  invoke_virtual_slot_3_104af0e6((void *)self);
   return;
 }

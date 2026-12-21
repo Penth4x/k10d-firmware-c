@@ -12,15 +12,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b7648; returns param_1
  * @end */
-cls_105b7748 * scsi_read_capacity_cmd_new(cls_105b7648 *param_1)
+ScsiReadCapacityCmd * scsi_read_capacity_cmd_new(ScsiReadCapacityCmd *self)
 
 {
-  if ((param_1 != (cls_105b7648 *)0x0) ||
-     (param_1 = (cls_105b7648 *)heap_alloc((void *)0x20), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)param_1);
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7648/*ROM*/;
+  if ((self != (ScsiReadCapacityCmd *)0x0) ||
+     (self = (ScsiReadCapacityCmd *)heap_alloc((void *)0x20), self != (ScsiReadCapacityCmd *)0x0)) {
+    cls_105b7748_new((cls_105b7748 *)self);
+    self->base.field_0x18 = 0x105b7648/*ROM*/;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7648_delete @ 0x104adcb2
@@ -32,14 +32,14 @@ cls_105b7748 * scsi_read_capacity_cmd_new(cls_105b7648 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7648 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_read_capacity_cmd_delete(cls_105b7648 *param_1,uint param_2)
+void scsi_read_capacity_cmd_delete(ScsiReadCapacityCmd *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7648 *)0x0) {
-    param_1->field_0x18 = 0x105b7648/*ROM*/;
-    cls_105b7748_delete((cls_105b7748 *)param_1,0);
+  if (self != (ScsiReadCapacityCmd *)0x0) {
+    self->base.field_0x18 = 0x105b7648/*ROM*/;
+    cls_105b7748_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -60,7 +60,7 @@ void scsi_read_capacity_cmd_delete(cls_105b7648 *param_1,uint param_2)
  *   Finally, it calls invoke_virtual_slot_4_104af106 and returns its result. The specific
  *   camera subsystem is not identifiable from the provided callees.
  * @end */
-uint32_t scsi_read_capacity_cmd_exec(cls_105b7648 *param_1,int *param_2,uint param_3,int *param_4)
+uint32_t scsi_read_capacity_cmd_exec(ScsiReadCapacityCmd *self,int *param_2,uint param_3,int *param_4)
 
 {
   int iVar1;
@@ -78,24 +78,24 @@ uint32_t scsi_read_capacity_cmd_exec(cls_105b7648 *param_1,int *param_2,uint par
     if (iVar1 != 0) {
       *param_2 = iVar1;
       param_2[1] = param_4[2];
-      uVar2 = invoke_virtual_slot_two_104af0c8(&param_1->field_0x0,param_2,8);
-      invoke_virtual_slot_two_104ae294(param_1);
+      uVar2 = invoke_virtual_slot_two_104af0c8((int *)self,param_2,8);
+      invoke_virtual_slot_two_104ae294(self);
       return uVar2;
     }
   }
   else {
     if (iVar1 == 1) {
-      invoke_virtual_slot_two_104ae35c(param_1);
+      invoke_virtual_slot_two_104ae35c(self);
       goto LAB_104add78;
     }
     if ((iVar1 != 3) && (iVar1 != 4)) {
-      invoke_virtual_slot_two_104ae30c(param_1);
+      invoke_virtual_slot_two_104ae30c(self);
       goto LAB_104add78;
     }
   }
-  invoke_virtual_slot_two_104ae334(param_1);
+  invoke_virtual_slot_two_104ae334(self);
 LAB_104add78:
-  uVar2 = invoke_virtual_slot_4_104af106(&param_1->field_0x0);
+  uVar2 = invoke_virtual_slot_4_104af106((int *)self);
   return uVar2;
 }
 

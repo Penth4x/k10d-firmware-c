@@ -13,18 +13,18 @@
  * summary:
  *   VERIFIED: heap_alloc(0x24) when NULL; stores vtable 0x105b7588; returns param_1
  * @end */
-cls_105b7748 * scsi_inquiry_cmd_new(cls_105b7588 *param_1)
+ScsiInquiryCmd * scsi_inquiry_cmd_new(ScsiInquiryCmd *self)
 
 {
   int iVar1;
   uint32_t *puVar2;
   
-  if ((param_1 != (cls_105b7588 *)0x0) ||
-     (param_1 = (cls_105b7588 *)heap_alloc((void *)0x24), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    cls_105b7748_new((cls_105b7748 *)param_1);
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7588/*ROM*/;
+  if ((self != (ScsiInquiryCmd *)0x0) ||
+     (self = (ScsiInquiryCmd *)heap_alloc((void *)0x24), self != (ScsiInquiryCmd *)0x0)) {
+    cls_105b7748_new((cls_105b7748 *)self);
+    self->base.field_0x18 = 0x105b7588/*ROM*/;
     puVar2 = (uint32_t *)heap_alloc_2(0x24);
-    *(uint32_t **)&((cls_105b7748 *)param_1)->field_0x20 = puVar2;
+    self->inquiry_buf = (uint8_t *)puVar2;
     iVar1 = 2;
     do {
       *puVar2 = 0;
@@ -34,7 +34,7 @@ cls_105b7748 * scsi_inquiry_cmd_new(cls_105b7588 *param_1)
       puVar2 = puVar2 + 3;
     } while (-1 < iVar1);
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7588_delete @ 0x104ad7d2
@@ -46,16 +46,16 @@ cls_105b7748 * scsi_inquiry_cmd_new(cls_105b7588 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7588 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_inquiry_cmd_delete(cls_105b7588 *param_1,uint param_2)
+void scsi_inquiry_cmd_delete(ScsiInquiryCmd *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7588 *)0x0) {
-    param_1->field_0x18 = 0x105b7588/*ROM*/;
-    heap_free_2((void *)param_1->field_0x20);
-    param_1->field_0x20 = (uint32_t)0x0;
-    cls_105b7748_delete((cls_105b7748 *)param_1,0);
+  if (self != (ScsiInquiryCmd *)0x0) {
+    self->base.field_0x18 = 0x105b7588/*ROM*/;
+    heap_free_2((void *)self->inquiry_buf);
+    self->inquiry_buf = (uint8_t *)0x0;
+    cls_105b7748_delete((cls_105b7748 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -75,16 +75,16 @@ void scsi_inquiry_cmd_delete(cls_105b7588 *param_1,uint param_2)
  *   initialization operation on a buffer pointed to by the object's 8th field. The object
  *   size is 0x24 bytes, matching the clamp limit.
  * @end */
-void scsi_inquiry_cmd_exec(cls_105b7588 *param_1)
+void scsi_inquiry_cmd_exec(ScsiInquiryCmd *self)
 
 {
   uint uVar1;
   
-  uVar1 = dispatch_virtual_slot_two_104af096((int)param_1,4,1);
+  uVar1 = dispatch_virtual_slot_two_104af096((int)self,4,1);
   if (0x24 < uVar1) {
     uVar1 = 0x24;
   }
-  invoke_virtual_slot_two_104af0c8(&param_1->field_0x0,(void *)param_1->field_0x20,uVar1);
+  invoke_virtual_slot_two_104af0c8((int *)self,(void *)self->inquiry_buf,uVar1);
   return;
 }
 
@@ -99,13 +99,13 @@ void scsi_inquiry_cmd_exec(cls_105b7588 *param_1)
  *   (offset 0x20), the address of the packed byte, a length of 1, and 0. The specific role
  *   of the helper and the data structure at param_1+0x20 is unknown.
  * @end */
-void scsi_inquiry_cmd_set_dev_type(int param_1,char param_2,byte param_3)
+void scsi_inquiry_cmd_set_dev_type(ScsiInquiryCmd *self,char param_2,byte param_3)
 
 {
   byte bStack_9;
   
   bStack_9 = param_2 << 5 | param_3 & 0x1f;
-  usb_buf_copy_bytes((char *)(*(uint32_t *)(param_1 + 0x20)),&bStack_9,1,0);
+  usb_buf_copy_bytes((char *)self->inquiry_buf,&bStack_9,1,0);
   return;
 }
 
@@ -113,13 +113,13 @@ void scsi_inquiry_cmd_set_dev_type(int param_1,char param_2,byte param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_inquiry_cmd_set_removable(int param_1)
+void scsi_inquiry_cmd_set_removable(ScsiInquiryCmd *self)
 
 {
   uint8_t uStack_9;
   
   uStack_9 = 0x80;
-  usb_buf_copy_bytes((uint8_t *)(*(int *)(param_1 + 0x20) + 1),(uint8_t *)(&uStack_9),(uint)(1),(uint)(0));
+  usb_buf_copy_bytes(self->inquiry_buf + 1,(uint8_t *)(&uStack_9),(uint)(1),(uint)(0));
   return;
 }
 
@@ -127,13 +127,13 @@ void scsi_inquiry_cmd_set_removable(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_inquiry_cmd_set_vendor(int param_1,uint32_t param_2,int param_3)
+void scsi_inquiry_cmd_set_vendor(ScsiInquiryCmd *self,uint32_t param_2,int param_3)
 
 {
   if (8 < param_3) {
     param_3 = 8;
   }
-  usb_buf_copy_bytes_raw((uint8_t *)(*(int *)(param_1 + 0x20) + 8),(uint8_t *)param_2,param_3,0);
+  usb_buf_copy_bytes_raw(self->inquiry_buf + 8,(uint8_t *)param_2,param_3,0);
   return;
 }
 
@@ -141,13 +141,13 @@ void scsi_inquiry_cmd_set_vendor(int param_1,uint32_t param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_inquiry_cmd_set_product(int param_1,uint32_t param_2,int param_3)
+void scsi_inquiry_cmd_set_product(ScsiInquiryCmd *self,uint32_t param_2,int param_3)
 
 {
   if (0x10 < param_3) {
     param_3 = 0x10;
   }
-  usb_buf_copy_bytes_raw((uint8_t *)(*(int *)(param_1 + 0x20) + 0x10),(uint8_t *)param_2,param_3,0);
+  usb_buf_copy_bytes_raw(self->inquiry_buf + 0x10,(uint8_t *)param_2,param_3,0);
   return;
 }
 
@@ -163,7 +163,7 @@ void scsi_inquiry_cmd_set_product(int param_1,uint32_t param_2,int param_3)
  *   unknown function at 0x104aca1e, passing a pointer derived from param_1+0x20 and the
  *   formatted string, likely to store or display the version.
  * @end */
-void scsi_inquiry_cmd_set_revision(int param_1,uint param_2)
+void scsi_inquiry_cmd_set_revision(ScsiInquiryCmd *self,uint param_2)
 
 {
   byte *pbVar1;
@@ -181,6 +181,6 @@ void scsi_inquiry_cmd_set_revision(int param_1,uint param_2)
   if (pbVar1 + 3 < pbVar2 + 4) {
     pbVar1[3] = (byte)param_2 & 0xf | 0x30;
   }
-  usb_buf_copy_bytes_raw((uint8_t *)(*(int *)(param_1 + 0x20) + 0x20),pbVar2,4,0);
+  usb_buf_copy_bytes_raw(self->inquiry_buf + 0x20,pbVar2,4,0);
   return;
 }

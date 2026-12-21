@@ -16,15 +16,15 @@
  *   constant address 0x800491c4, which lies in the SDRAM region. The pattern is a lazy one-
  *   time initialization of a data structure located at 0x800491c4.
  * @end */
-uint32_t scsi_mode_page_table_get_instance(void)
+ScsiModePageTable * scsi_mode_page_table_get_instance(void)
 
 {
   if (iRam800491c8 == 0) {
     iRam800491c8 = 1;
-    scsi_mode_page_table_new(0x800491c4/*SDRAM*/);
+    scsi_mode_page_table_new((ScsiModePageTable *)0x800491c4/*SDRAM*/);
     prepend_to_singly_linked_list((void*)0x80010674/*SDRAM*/);
   }
-  return 0x800491c4/*SDRAM*/;
+  return (ScsiModePageTable *)0x800491c4/*SDRAM*/;
 }
 
 /* @k10d dispatch_on_param_two_value @ 0x104ad984
@@ -38,16 +38,16 @@ uint32_t scsi_mode_page_table_get_instance(void)
  *   arguments. The return value of the selected callee is returned to the caller. This
  *   function acts as a simple dispatcher or selector based on a specific constant value.
  * @end */
-uint scsi_mode_page_table_build(uint32_t param_1,int param_2,void *param_3,uint param_4)
+uint scsi_mode_page_table_build(ScsiModePageTable *self,int param_2,void *param_3,uint param_4)
 
 {
   uint uVar1;
   
   if (param_2 == 0x3f) {
-    uVar1 = scsi_mode_page_table_copy_all(param_1,param_3,param_4);
+    uVar1 = scsi_mode_page_table_copy_all(self,param_3,param_4);
   }
   else {
-    uVar1 = scsi_mode_page_table_copy_page(param_1,param_2,param_3,param_4);
+    uVar1 = scsi_mode_page_table_copy_page(self,param_2,(uint32_t *)param_3,param_4);
   }
   return uVar1;
 }
@@ -64,7 +64,7 @@ uint scsi_mode_page_table_build(uint32_t param_1,int param_2,void *param_3,uint 
  *   words from the entry's data pointer (param_1) to param_3, provided param_4 is not less
  *   than the stored length. The function returns void and performs no other side effects.
  * @end */
-uint scsi_mode_page_table_copy_page(uint32_t param_1,uint param_2,uint32_t *param_3,uint param_4)
+uint scsi_mode_page_table_copy_page(ScsiModePageTable *self,uint param_2,uint32_t *param_3,uint param_4)
 
 {
   int *piVar1;
@@ -76,6 +76,7 @@ uint scsi_mode_page_table_copy_page(uint32_t param_1,uint param_2,uint32_t *para
   uint32_t uVar7;
   bool bVar8;
   
+  (void)self;
   puVar5 = (uint32_t *)0x0;
   piVar1 = (int *)0x80010660/*SDRAM*/;
   bVar4 = 0;
@@ -112,13 +113,14 @@ LAB_104ad9c8:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint scsi_mode_page_table_copy_all(uint32_t param_1,void *param_2,uint param_3)
+uint scsi_mode_page_table_copy_all(ScsiModePageTable *self,void *param_2,uint param_3)
 
 {
   int iVar1;
   uint uVar2;
   uint uVar3;
   
+  (void)self;
   uVar2 = 0;
   uVar3 = 0;
   do {
@@ -138,10 +140,10 @@ uint scsi_mode_page_table_copy_all(uint32_t param_1,void *param_2,uint param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_mode_page_table_new(int param_1)
+void scsi_mode_page_table_new(ScsiModePageTable *self)
 
 {
-  if (param_1 == 0) {
+  if (self == (ScsiModePageTable *)0x0) {
     heap_alloc((void *)1);
   }
   return;
@@ -151,11 +153,11 @@ void scsi_mode_page_table_new(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void scsi_mode_page_table_delete(int param_1,uint param_2)
+void scsi_mode_page_table_delete(ScsiModePageTable *self,uint param_2)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (ScsiModePageTable *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
