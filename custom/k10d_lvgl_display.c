@@ -110,14 +110,20 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
         uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
         m[i] = (raw & 0x800U) ? (int32_t)(raw | 0xfffff000U) : (int32_t)raw;
     }
-    /* Inverse horizontal scale in Q8 (1/1.00, 1/1.33, 1/1.50, 1/1.80) + matte bars */
-    static const int32_t inv_desq_q8[4] = { 256, 192, 171, 142 };
-    static const int32_t matte_top[4]   = {   0,  60,  80, 100 };
-    static const int32_t matte_bot[4]   = { 480, 420, 400, 380 };
+    /* True anamorphic de-squeeze (horizontal stretch with ZERO horizontal cropping):
+     * Full sensor width (sx = x, 0..639) fills the 640px LCD while the full 480px sensor
+     * height maps cleanly into the letterbox height (480 / 1.00, 1.33, 1.50, 1.80):
+     *   1.00x (4:3):    height 480 (y=0..480),   y_scale = 256/256 (1.00x)
+     *   1.33x (16:9):   height 360 (y=60..420),  y_scale = 341/256 (1.33x)
+     *   1.50x (2.00:1): height 320 (y=80..400),  y_scale = 384/256 (1.50x)
+     *   1.80x (2.40:1): height 268 (y=106..374), y_scale = 458/256 (1.79x) */
+    static const int32_t y_scale_q8[4] = { 256, 341, 384, 458 };
+    static const int32_t matte_top[4]  = {   0,  60,  80, 106 };
+    static const int32_t matte_bot[4]  = { 480, 420, 400, 374 };
     if (desq_idx < 0) desq_idx = 0; else if (desq_idx > 3) desq_idx = 3;
-    int32_t inv_sx = inv_desq_q8[desq_idx];
-    int32_t m_top  = matte_top[desq_idx];
-    int32_t m_bot  = matte_bot[desq_idx];
+    int32_t y_scale = y_scale_q8[desq_idx];
+    int32_t m_top   = matte_top[desq_idx];
+    int32_t m_bot   = matte_bot[desq_idx];
 
     /* EV exposure gain in Q8 (~2^(ev_steps/3)) for -6..+6 third-stops */
     static const int32_t ev_gain_q8[13] = {
@@ -154,12 +160,13 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
                 prev_row_y[hx] = 12;
                 continue;
             }
-            /* Anamorphic horizontal de-squeeze + optional 2x MF center loupe zoom */
-            int32_t sx = 320 + (((x - 320) * inv_sx) >> 8);
-            int32_t sy = y;
+            /* True anamorphic de-squeeze: keep full 0..639 horizontal FoV (stretch wide),
+             * map full 0..479 sensor height into [m_top, m_bot); optional 2x MF center loupe */
+            int32_t sx = x;
+            int32_t sy = ((y - m_top) * y_scale) >> 8;
             if (zoom2x) {
                 sx = 320 + ((sx - 320) >> 1);
-                sy = 215 + ((y - 240) >> 1); /* centered on mountain ridge / horizon / sun */
+                sy = 215 + ((sy - 240) >> 1); /* centered on mountain ridge / horizon / sun */
             }
             if (sx < 0) sx = 0; else if (sx > 639) sx = 639;
             if (sy < 0) sy = 0; else if (sy > 479) sy = 479;

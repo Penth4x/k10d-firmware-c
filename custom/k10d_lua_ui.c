@@ -1943,7 +1943,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local prev_assist_idx = 1\n"
 "local prev_assist_names = { 'CLEAN', 'PEAKING [RED]', 'ZEBRAS [90%+]' }\n"
 "local prev_aspect_names = { '4:3 FULL', '1.33x CINE', '1.50x CINE', '1.80x 2.39:1' }\n"
-"local prev_matte_y      = { 44, 60, 80, 100 }\n"
+"local prev_matte_y      = { 44, 60, 80, 106 }\n"
 "local prev_zoom2x       = false\n"
 "local drive_mode        = 1 -- 1=SINGLE, 2=AEB3 (-1/0/+1 EV), 3=TL3 (3-Frame Timelapse)\n"
 "local drive_tags        = { '', 'AEB3 ', 'TL3 ' }\n"
