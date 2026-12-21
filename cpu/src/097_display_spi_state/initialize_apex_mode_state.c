@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "service_registry.h"
 
 uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
@@ -93,6 +94,6 @@ uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
   param_1->field_0x6c = iVar3;
   (((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].fn)
             (iVar3 + 8 + (int)((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].adj,&param_1->field_0x8,0x2e);
-  wait_flg_obj(&param_1->field_0x74,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x74), 0);
   return 1;
 }

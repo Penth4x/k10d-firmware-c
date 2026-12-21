@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 bool wait_for_flag_then_clear_10431fa6(void *param_1,int param_2)
 
 {
@@ -18,7 +19,7 @@ bool wait_for_flag_then_clear_10431fa6(void *param_1,int param_2)
   else {
     iVar2 = 1000;
   }
-  bVar1 = twai_flg_obj((uint32_t *)((int)param_1 + 0x7c),0x10,(void *)0x0,iVar2);
-  eventflag_clr_flg((uint32_t *)((int)param_1 + 0x7c),0x10);
+  bVar1 = rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x10, (uint32_t *)(void *)((void *)0x0), iVar2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x10);
   return bVar1;
 }

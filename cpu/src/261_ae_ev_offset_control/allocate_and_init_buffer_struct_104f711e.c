@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x104f715a) overlaps instruction at (ram,0x104f7158)
@@ -89,10 +90,10 @@ void allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uint32_t
     _cfg_5c.uStack_38 = 0;
     _cfg_5c.uStack_c = 0;
     _cfg_5c.pvStack_50 = pvVar3;
-    eventflag_clr_flg(puVar5,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 1);
     build_and_send_param_struct_10505a10((int)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_5c.uStack_5c));
-    eventflag_wai_flg(puVar5,1,&_cfg_5c.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar5,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar5), 1, (uint32_t *)(void *)(&_cfg_5c.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),0);
     _cfg_5c.uStack_14 = 0;
     _cfg_5c.uStack_12 = 0;
@@ -104,10 +105,10 @@ void allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uint32_t
     _cfg_5c.uStack_18 = *(uint16_t *)(param_2 + 0x10);
     _cfg_5c.uStack_16 = *(uint16_t *)(param_2 + 0x14);
     _cfg_5c.pvStack_24 = pvVar3;
-    eventflag_clr_flg(puVar5,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 1);
     imgp_c_program_and_start_104fe5ce((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(uint32_t *)(&_cfg_5c.pvStack_24));
-    eventflag_wai_flg(puVar5,1,&_cfg_5c.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar5,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar5), 1, (uint32_t *)(void *)(&_cfg_5c.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 1);
     imgp_a_stop_and_reset(*(uint32_t *)(param_1 + 0x24));
     pvVar4 = (void *)get_system_heap();
     mempool_release_block(pvVar4,pvVar3);

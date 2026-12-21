@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -49,7 +50,7 @@ void ec_event_enqueue(int param_1,int param_2)
   } while (iVar2 != 0);
   if (*(char *)(param_1 + 0x8c) == '\0') {
     *(uint8_t *)(param_1 + 0x8c) = 1;
-    set_flg_obj((uint32_t *)(param_1 + 0x7c), 0x20);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 0x20);
   }
   rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x90)));
   return;

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_msg_task.h"
 
@@ -237,11 +238,11 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       _cfg_84.uStack_58 = _cfg_84.uStack_60;
       _cfg_84.uStack_57 = _cfg_84.uStack_60;
       _cfg_84.uStack_50 = _cfg_84.uStack_56;
-      eventflag_clr_flg(puVar9,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       iVar4 = param_1 + 4;
       build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar4),(int *)(&_cfg_84.uStack_84));
-      eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar9,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar9), 1, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
       auStack_116[0] = 0x1c;
       auStack_116[1] = 0x1c;
@@ -301,10 +302,10 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       _cfg_84.uStack_1c = _cfg_84.uStack_24;
       _cfg_84.uStack_1b = _cfg_84.uStack_24;
       _cfg_84.uStack_14 = _cfg_84.uStack_1a;
-      eventflag_clr_flg(puVar9,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar4),(int *)(&_cfg_84.uStack_48));
-      eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar9,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar9), 1, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
       if (param_3 == 0) {
         uVar10 = 0x5c;
@@ -355,10 +356,10 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       _cfg_cc.ppuStack_c8 = &_cfg_cc.puStack_b8;
       _cfg_cc.puStack_b8 = &_cfg_104.auStack_104[0];
       _cfg_cc.puStack_b4 = &_cfg_e8.uStack_e8;
-      eventflag_clr_flg(puVar9,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x30) + 8), &_cfg_cc.iStack_cc, 0x2);
-      eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar9,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar9), 1, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       *puVar18 = uVar6;
       puVar18[1] = uVar7;
       puVar18[2] = uVar8;

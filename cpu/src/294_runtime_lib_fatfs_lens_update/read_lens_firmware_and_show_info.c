@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "media_root_mgr.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
@@ -144,10 +145,10 @@ uint read_lens_firmware_and_show_info(uint32_t *param_1)
       cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(iVar12),_cfg_8c.acStack_64);
       iVar4 = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(_cfg_8c.acStack_64), 1);
       if (iVar4 == 8) {
-        eventflag_clr_flg(param_1 + 0x1c,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(param_1 + 0x1c), 1);
         iVar4 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(iVar12),param_1 + 0x13,0x18);
         if (iVar4 != 0) {
-          twai_flg_obj(param_1 + 0x1c,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+          rtos_event_flag_wait_and((RtosEventFlag *)(void *)(param_1 + 0x1c), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
           cpucom_pkt_z_new((CpucomPktZ *)(uintptr_t)(&_cfg_8c.cStack_18));
           cpucom_status_get_pkt_z((CpucomStatusChannel *)(uintptr_t)(iVar12),&_cfg_8c.cStack_18);
           *(uint16_t *)((int)param_1 + 0x5a) = 0;

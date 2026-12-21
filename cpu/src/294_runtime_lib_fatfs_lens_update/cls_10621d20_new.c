@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "svc_screen_base.h"
 
 int cls_10621d20_new(uint32_t *param_1)
@@ -24,8 +25,8 @@ int cls_10621d20_new(uint32_t *param_1)
     *(uint8_t *)(param_1 + 0x14) = 0;
     param_1[0x15] = 0;
     *(uint8_t *)(param_1 + 0x1b) = 0;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1c));
-    wait_flg_obj(param_1 + 0x1c,0);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x1c)));
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(param_1 + 0x1c), 0);
     *(uint8_t *)(param_1 + 0x16) = 0;
     *(uint16_t *)(param_1 + 0x17) = 0;
     *(uint8_t *)((int)param_1 + 0x5e) = 0;

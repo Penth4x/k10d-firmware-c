@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t set_bitmask_from_index(int param_1,int param_2)
@@ -38,6 +39,6 @@ uint32_t set_bitmask_from_index(int param_1,int param_2)
     }
     uVar1 = 8;
   }
-  eventflag_wai_flg((uint32_t *)(param_1 + 0x2c),uVar1,&uStack_c,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), uVar1, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
   return uStack_c;
 }

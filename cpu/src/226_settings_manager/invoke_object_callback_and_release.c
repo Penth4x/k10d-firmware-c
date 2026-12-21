@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool invoke_object_callback_and_release(int param_1)
@@ -34,7 +35,7 @@ bool invoke_object_callback_and_release(int param_1)
   
   piVar8 = (int *)local_10;
   puVar5 = (uint32_t *)(param_1 + 0x20);
-  eventflag_clr_flg(puVar5,0x40);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 0x40);
   piVar2 = *(int **)(param_1 + 0x480);
   iVar6 = *piVar2;
   sVar1 = *(short *)(iVar6 + 0x48);
@@ -43,7 +44,7 @@ bool invoke_object_callback_and_release(int param_1)
   pcVar7 = *(code **)(iVar6 + 0x4c);
   *piVar8 = param_1 + 0x44;
   (*pcVar7)((int)piVar2 + (int)sVar1,param_1,uVar3,uVar4,*piVar8);
-  eventflag_wai_flg(puVar5,0x40,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar5,0x40);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar5), 0x40, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 0x40);
   return *(int *)(param_1 + 0x28) == 1;
 }

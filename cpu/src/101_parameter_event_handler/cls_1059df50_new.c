@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 
 uint32_t * cls_1059df50_new(cls_1059df50 *_self_p1)
@@ -26,7 +27,7 @@ uint32_t * cls_1059df50_new(cls_1059df50 *_self_p1)
     param_1[6] = 0x1059dfa0/*ROM*/;
     param_1[9] = 0;
     param_1[10] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 0xb)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 0xb))));
   }
   return param_1;
 }

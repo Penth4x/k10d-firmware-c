@@ -10,20 +10,21 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t set_flag_if_event_id_matches_1040b88c(cls_1059a294 *param_1,int param_2)
 
 {
   if (param_2 == 0xa00003) {
-    set_flg_obj((void *)&param_1->field_0x14, 0x8);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x14), 0x8);
   }
   else if (param_2 == 0xa00002) {
-    set_flg_obj((void *)&param_1->field_0x14, 0x2);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x14), 0x2);
   }
   else if (param_2 == 0xa00006) {
-    set_flg_obj((void *)&param_1->field_0x14, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x14), 0x1);
   }
   else if (param_2 == 0x10f0001) {
-    set_flg_obj((void *)&param_1->field_0x14, 0x4);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x14), 0x4);
   }
   return 0;
 }

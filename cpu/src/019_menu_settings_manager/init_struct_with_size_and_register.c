@@ -16,13 +16,14 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_struct_with_size_and_register(cls_105576e0 *obj)
 
 {
   *(uint32_t *)((uint8_t *)obj + 0xc) = 0x1000;
-  eventflag_clr_flg((uint32_t *)0x80018088/*SDRAM*/, 0x1000);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088/*SDRAM*/), 0x1000);
   init_object_with_flag_and_callback(_DAT_8000439c/*SDRAM*/, obj);
   return;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "service_registry.h"
 
@@ -66,7 +67,7 @@ uint32_t initialize_object_state_1041ad18(cls_1059cbf0 *param_1)
   (((vtbl_entry*)(iVar4))[3].fn)
             (param_1->field_0x24 + 4 + (int)((vtbl_entry*)(iVar4))[3].adj,puVar3,0x8000001a/*SDRAM*/);
   *(uint32_t **)(param_1->field_0x3c + 0x10) = &param_1->field_0x4;
-  wait_flg_obj(&param_1->field_0x7c,0);
-  wait_flg_obj(&param_1->field_0x84,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x7c), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x84), 0);
   return 1;
 }

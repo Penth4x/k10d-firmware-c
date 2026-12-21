@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
 
@@ -105,10 +106,10 @@ void copy_and_swap_image_buffers(int param_1,int param_2,int param_3)
   (*(int *)&frame_.auStack_4c[1]) = param_3;
   frame_.iStack_40 = param_3;
   _cfg_20.puStack_14 = _cfg_20.puStack_1c;
-  eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x8005a15c/*SDRAM*/)), (uint)(1));
   rtos_msg_task_send((RtosMsgTask *)(iVar7 + 8), &_cfg_20.iStack_20, 0x2);
-  eventflag_wai_flg((uint32_t *)0x8005a15c/*SDRAM*/,1,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x8005a15c/*SDRAM*/),(uint)(1));
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x8005a15c/*SDRAM*/), 1, (uint32_t *)(void *)(&frame_.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x8005a15c/*SDRAM*/)), (uint)(1));
   iVar4 = 0;
   if (*(short *)(param_1 + 0x28) != 0) {
     uVar3 = (uint)*(ushort *)(param_1 + 0x26);

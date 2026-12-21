@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "camera_settings_mgr.h"
 #include "media_root_mgr.h"
@@ -45,6 +46,6 @@ uint32_t populate_object_from_globals(cls_105c2e90 *param_1)
   param_1->field_0x30 = *(uint32_t *)(iVar1 + 4);
   uVar2 = get_or_init_heap_block();
   param_1->field_0x44 = uVar2;
-  wait_flg_obj(&param_1->field_0x28,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x28), 0);
   return 1;
 }

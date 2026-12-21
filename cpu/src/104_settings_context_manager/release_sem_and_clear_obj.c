@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 
 uint32_t release_sem_and_clear_obj(uint32_t *param_1)
@@ -22,7 +23,7 @@ uint32_t release_sem_and_clear_obj(uint32_t *param_1)
   
   uVar1 = 0;
   if ((uint32_t *)param_1[2] != (uint32_t *)0x0) {
-    bVar2 = set_flg_obj((uint32_t *)param_1[2], *(uint32_t *)((int)param_1 + 0xc));
+    bVar2 = rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)param_1[2]), *(uint32_t *)((int)param_1 + 0xc));
     *(bool *)(param_1 + 6) = bVar2;
     param_1[2] = 0;
     param_1[3] = 0;

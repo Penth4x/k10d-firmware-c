@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void reset_state_and_invoke_callback(cls_1055a304 *param_1)
 
 {
@@ -26,6 +27,6 @@ void reset_state_and_invoke_callback(cls_1055a304 *param_1)
     auStack_14[0] = *(uint32_t *)(DAT_80019844/*SDRAM*/ + 4);
     (((vtbl_entry*)(iVar3))[4].fn)((int)sVar1 + (int)piVar2,auStack_14);
   }
-  set_flg_obj(&param_1->field_0x4c, 0x8);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x4c), 0x8);
   return;
 }

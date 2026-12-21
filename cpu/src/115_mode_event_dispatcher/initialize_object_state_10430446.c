@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
@@ -35,8 +36,8 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   rtos_mailbox_init_default((RtosMailbox *)((int)obj + 0x64));
   rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x6c)), 2, 2);
   rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x74)), 1, 1);
-  wait_flg_obj((char *)((int)obj + 0x7c), 0);
-  wait_flg_obj((char *)((int)obj + 0x84), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)((int)obj + 0x7c)), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)((int)obj + 0x84)), 0);
   rtos_task_alloc_and_create((RtosTask *)(((int)obj + 8)), 10, 0x2000, 4);
   rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x44)), 1, 1);
   pv_alloc_ = heap_alloc((void *)0x40);

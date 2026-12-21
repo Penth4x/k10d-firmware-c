@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "top_lcd_ctrl.h"
 
@@ -25,8 +26,8 @@ void process_event_and_release(int param_1,uint32_t *param_2)
   }
   iVar1 = alloc_and_init_event_node(*(uint32_t *)(param_1 + 0x38),param_2);
   if (iVar1 != 0) {
-    twai_flg_obj((uint32_t *)(param_1 + 0x7c),8,(void *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x7c),8);
+    rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 8, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 8);
   }
   if (param_2 != (uint32_t *)0x0) {
     cls_1059f170_destructor(param_2 + 5,2);

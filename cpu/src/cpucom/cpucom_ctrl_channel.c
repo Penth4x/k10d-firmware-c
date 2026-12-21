@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
@@ -610,7 +611,7 @@ uint32_t cpucom_listener_alloc_slot(CpucomCtrlChannel *self, int ch_idx, uint32_
 uint32_t cpucom_signal_event_bit0(CpucomCtrlChannel *self)
 
 {
-  set_flg_obj(self->event_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x1);
   return 0;
 }
 
@@ -671,7 +672,7 @@ char cpucom_dispatch_cmd_byte(CpucomCtrlChannel *self, char cmd_byte)
   async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, ev, 0);
  LAB_10461cce:
   /* Signal event flag bit 0x2 at +0x34 */
-  set_flg_obj(self->event_flg, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x2);
   return ch3;
 }
 

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "async_listener_slot.h"
 
 void init_struct_with_fields_and_flags(int param_1,void *param_2,uint32_t param_3,int param_4,uint32_t param_5,
@@ -31,6 +32,6 @@ void init_struct_with_fields_and_flags(int param_1,void *param_2,uint32_t param_
   } while (iVar1 != 0);
   *(uint32_t *)(param_1 + 0x1f0) = param_6;
   *(uint8_t *)(param_1 + 500) = param_7;
-  set_flg_obj((uint32_t *)(param_1 + 0x34), 0x100000);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), 0x100000);
   return;
 }

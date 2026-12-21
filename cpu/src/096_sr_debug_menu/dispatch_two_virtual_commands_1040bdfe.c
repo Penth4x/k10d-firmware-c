@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -55,10 +56,10 @@ void dispatch_two_virtual_commands_1040bdfe(int param_1,int param_2,uint16_t par
   _cfg_30.uStack_18 = uVar1;
   _cfg_30.uStack_16 = param_3;
   _cfg_30.uStack_14 = uVar1;
-  eventflag_clr_flg(puVar2,8);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 8);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_30.iStack_30, 0x2);
-  eventflag_wai_flg(puVar2,8,&_cfg_30.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar2,8);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 8, (uint32_t *)(void *)(&_cfg_30.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 8);
   _cfg_30.uStack_1c = param_5;
   _cfg_30.uStack_e = 0x8080;
   _cfg_30.uStack_28 = 0xa00003;
@@ -68,10 +69,10 @@ void dispatch_two_virtual_commands_1040bdfe(int param_1,int param_2,uint16_t par
   _cfg_30.uStack_18 = uVar1;
   _cfg_30.uStack_16 = param_3;
   _cfg_30.uStack_14 = uVar1;
-  eventflag_clr_flg(puVar2,8);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 8);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_30.iStack_30, 0x2);
-  eventflag_wai_flg(puVar2,8,&_cfg_30.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar2,8);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 8, (uint32_t *)(void *)(&_cfg_30.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 8);
   virtual_destructor_free_10428222(&_cfg_30.iStack_30,2);
   return;
 }

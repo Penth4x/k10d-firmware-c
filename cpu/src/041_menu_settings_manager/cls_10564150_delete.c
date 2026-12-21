@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "object_base.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
@@ -24,7 +25,7 @@ void cls_10564150_delete(cls_10564150 *param_1,uint param_2)
     param_1->field_0x1c = 0x105641f8/*ROM*/;
     param_1->field_0x24 = 0x10564210/*ROM*/;
     param_1->field_0x28 = 0x10564228/*ROM*/;
-    cls_105a2af8_delete(&param_1->field_0xcc,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xcc), 2);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x20),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

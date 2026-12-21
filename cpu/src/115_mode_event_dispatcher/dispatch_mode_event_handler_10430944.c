@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "top_lcd_ctrl.h"
 #include "key_record.h"
 
@@ -181,7 +182,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
       top_lcd_ctrl_set_timer_ms((TopLcdCtrl *)(uintptr_t)((int)(uVar10)), (uint32_t)(uVar7));
-      set_flg_obj((uint32_t *)((int)param_1 + 0x7c), 0x8);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x8);
       cls_1059f170_destructor(frame_.auStack_9c,2);
       cls_1059f170_destructor(frame_.auStack_b0,2);
       bVar12 = false;
@@ -208,7 +209,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
         (((vtbl_entry*)(*piVar8))[6].fn)((int)((vtbl_entry*)(*piVar8))[6].adj + (int)piVar8,frame_.auStack_48);
         key_record_delete((KeyRecord *)(uintptr_t)((void*)(frame_.auStack_48)), 2);
       }
-      set_flg_obj((uint32_t *)((int)param_1 + 0x7c), 0x8);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x8);
       cls_1059f170_destructor(frame_.auStack_68,2);
       cls_1059f170_destructor(frame_.auStack_7c,2);
       bVar12 = false;

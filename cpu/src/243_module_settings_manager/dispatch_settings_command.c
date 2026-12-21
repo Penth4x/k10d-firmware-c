@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "camera_settings_store.h"
 #include "settings_snapshot.h"
@@ -45,34 +46,34 @@ uint32_t dispatch_settings_command(cls_105b9bd0 *param_1,uint32_t param_2,int pa
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar2 = *(int *)(iVar2 + 4);
-    eventflag_clr_flg(&param_1->field_0x10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x10), 1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,5);
     goto joined_r0x104d11fe;
   case 2:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar2 = *(int *)(iVar2 + 4);
-    eventflag_clr_flg(&param_1->field_0x10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x10), 1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,6);
     goto joined_r0x104d11fe;
   case 3:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar2 = *(int *)(iVar2 + 4);
-    eventflag_clr_flg(&param_1->field_0x10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x10), 1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,7);
     goto joined_r0x104d11fe;
   case 4:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar2 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar2 = *(int *)(iVar2 + 4);
-    eventflag_clr_flg(&param_1->field_0x10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x10), 1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)&param_1->field_0x10,1,8);
 joined_r0x104d11fe:
     if (iVar2 == 0) {
       return 0x82;
     }
-    twai_flg_obj(&param_1->field_0x10,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)(void *)(&param_1->field_0x10), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
     return 0;
   case 5:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);

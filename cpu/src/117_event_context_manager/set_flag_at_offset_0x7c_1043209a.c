@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void set_flag_at_offset_0x7c_1043209a(void *param_1,int param_2)
 
 {
@@ -24,6 +25,6 @@ void set_flag_at_offset_0x7c_1043209a(void *param_1,int param_2)
   else {
     uVar1 = 0x200;
   }
-  eventflag_clr_flg((uint32_t *)((int)param_1 + 0x7c),uVar1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), uVar1);
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
@@ -163,10 +164,10 @@ code_r0x1050b9be:
           goto code_r0x1050b9be;
         }
         puVar7 = (uint32_t *)(param_1 + 0x68);
-        eventflag_clr_flg(puVar7,0x10000);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x10000);
         rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x30) + 8), (char *)(iVar9 + 8), 0x2);
-        eventflag_wai_flg(puVar7,0x10000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar7,0x10000);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 0x10000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x10000);
         cVar3 = '\x01';
         if ((*param_2 == '\x01') &&
            (cVar3 = *(char *)(*(int *)(iVar9 + 0x7f8) + 0x216c), cVar3 != '\0')) {
@@ -238,10 +239,10 @@ code_r0x1050b9be:
           virtual_destructor_free_10428222(&_cfg_6c.iStack_24,2);
           goto code_r0x1050bf32;
         }
-        eventflag_clr_flg(puVar7,0x100000);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x100000);
         rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x54) + 8), &_cfg_6c.iStack_24, 0x2);
-        eventflag_wai_flg(puVar7,0x100000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar7,0x100000);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 0x100000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x100000);
         virtual_destructor_free_10428222(&_cfg_6c.iStack_24,2);
       }
     }

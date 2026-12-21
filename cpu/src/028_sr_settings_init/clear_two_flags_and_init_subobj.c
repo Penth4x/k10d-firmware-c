@@ -6,12 +6,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void clear_two_flags_and_init_subobj(cls_10557f3c *obj)
 
 {
   obj->_pad_0xc0[4] = 0;
   obj->field_0xc7 = 0;
-  eventflag_clr_flg(&obj->field_0xbc, 2);
-  set_flg_obj(&obj->field_0xbc, 0x1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&obj->field_0xbc), 2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&obj->field_0xbc), 0x1);
   return;
 }

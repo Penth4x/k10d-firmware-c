@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "irq_driver_base.h"
 
 cls_1059be70 * cls_1059be70_new(cls_1059be70 *param_1)
@@ -52,7 +53,7 @@ cls_1059be70 * cls_1059be70_new(cls_1059be70 *param_1)
     param_1->field_0x68 = 0;
     param_1->field_0x6c = 0;
     param_1->field_0x70 = 0;
-    cls_105a2af8_new((cls_105a2af8 *)&param_1->field_0x74);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)&param_1->field_0x74));
     param_1->field_0x7c = 0;
     param_1->field_0x7d = 0;
     param_1->field_0x7e = 0;

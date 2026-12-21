@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_msg_task.h"
 
@@ -139,10 +140,10 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_88.iStack_88 = param_1;
   _cfg_88.puStack_84 = &_cfg_bc.uStack_bc;
   _cfg_88.puStack_7c = &_cfg_bc.uStack_bc;
-  eventflag_clr_flg(puVar13,2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 2);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_88.iStack_88, 0x2);
-  eventflag_wai_flg(puVar13,2,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar13,2);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 2, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 2);
   pvVar7 = (void *)get_system_heap();
   pvVar7 = (void *)mempool_get_block((RtosHeapPool *)pvVar7,pvVar12,0);
   _cfg_bc.uStack_bc = 0;
@@ -165,10 +166,10 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_88.iStack_88 = param_1;
   _cfg_88.puStack_84 = &_cfg_bc.uStack_bc;
   _cfg_88.puStack_7c = &_cfg_bc.uStack_bc;
-  eventflag_clr_flg(puVar13,2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 2);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_88.iStack_88, 0x2);
-  eventflag_wai_flg(puVar13,2,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar13,2);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 2, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 2);
   pvVar8 = (void *)get_system_heap();
   pvVar12 = (void *)(uVar3 * param_4);
   pvVar8 = (void *)mempool_get_block((RtosHeapPool *)pvVar8,pvVar12,0);
@@ -238,10 +239,10 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_88.uStack_48 = uVar1;
   _cfg_88.uStack_46 = uVar4;
   _cfg_88.puStack_2c = &auStack_dc[0];
-  eventflag_clr_flg(puVar13,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_88.iStack_88, 0x2);
-  eventflag_wai_flg(puVar13,1,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar13,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
   _cfg_88.uStack_74 = 0x11;
   _cfg_88.pvStack_60 = (void *)param_5;
   _cfg_88.pvStack_5c = (void *)0x0;
@@ -272,10 +273,10 @@ void font_expand_alpha(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_88.uStack_27 = _cfg_88.uStack_28;
   _cfg_88.uStack_26 = _cfg_88.uStack_28;
   _cfg_88.uStack_25 = _cfg_88.uStack_28;
-  eventflag_clr_flg(puVar13,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_88.iStack_88, 0x2);
-  eventflag_wai_flg(puVar13,1,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar13,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
   pvVar11 = (void *)get_system_heap();
   mempool_release_block((RtosHeapPool *)pvVar11,pvVar6);
   pvVar6 = (void *)get_system_heap();

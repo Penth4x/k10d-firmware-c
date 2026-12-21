@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x1041b212) overlaps instruction at (ram,0x1041b210)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -18,8 +19,8 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
   uint uStack_c;
   
   uStack_c = 0;
-  eventflag_wai_flg(&param_1->field_0x7c,0x40,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(&param_1->field_0x7c,0x40);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0x7c), 0x40, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x7c), 0x40);
   (((vtbl_entry*)(param_1->field_0x0))[25].fn)
             ((int)&param_1->field_0x0 + (int)*(short *)(param_1->field_0x0 + 200));
   wait_cpucom_line_clear_10506bc0(param_1->field_0x3c);
@@ -31,10 +32,10 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
   do {
     do {
       puVar1 = &param_1->field_0x7c;
-      eventflag_wai_flg(puVar1,0x1ba,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar1,uStack_c & 0x1ba);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 0x1ba, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), uStack_c & 0x1ba);
       if ((uStack_c & 0x10) != 0) {
-        eventflag_clr_flg(puVar1,0x20);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x20);
         release_object_at_offset_0x18_10506bda(param_1->field_0x3c);
         iVar2 = *(int *)param_1->field_0x50;
         (((vtbl_entry*)(iVar2))[2].fn)
@@ -80,8 +81,8 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
             iVar2 = (((vtbl_entry*)(param_1->field_0x0))[18].fn)
                               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[18].adj
                               );
-            eventflag_clr_flg(&param_1->field_0x7c,0x10);
-            eventflag_clr_flg(&param_1->field_0x7c,0x20);
+            rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x7c), 0x10);
+            rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x7c), 0x20);
             if (((iVar2 != 0) && (param_1->field_0x58 != 0)) &&
                (*(char *)(param_1->field_0x58 + 0x5d) == '\0')) {
               iVar2 = *(int *)param_1->field_0x50;
@@ -108,7 +109,7 @@ void poll_event_flags_and_dispatch_1041b086(cls_1059d1d8 *param_1)
       if ((uStack_c & 0x80) != 0) {
         (((vtbl_entry*)(param_1->field_0x0))[19].fn)
                   ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[19].adj);
-        eventflag_clr_flg(puVar1,0x10);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x10);
         iVar2 = *(int *)param_1->field_0x50;
         (((vtbl_entry*)(iVar2))[2].fn)
                   ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar2))[2].adj,0xd00001,0);

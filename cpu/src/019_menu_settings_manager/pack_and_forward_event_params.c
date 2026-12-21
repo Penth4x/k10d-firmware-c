@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t
@@ -27,7 +28,7 @@ pack_and_forward_event_params(int param_1,uint32_t param_2,void *param_3,uint32_
   uint8_t local_38 [28];
   
   piVar1 = (int *)local_38;
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x40000));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x80018088/*SDRAM*/)), (uint)(0x40000));
   *piVar1 = param_4;
   piVar1[1] = param_5;
   piVar1[2] = param_6;
@@ -37,7 +38,7 @@ pack_and_forward_event_params(int param_1,uint32_t param_2,void *param_3,uint32_
   *(uint8_t *)((int)piVar1 + 0x1b) = param_10;
   init_object_with_param_block(_DAT_8000439c/*SDRAM*/,param_1,param_2,param_3,*piVar1,piVar1[1],piVar1[2],piVar1[3],piVar1[4]
                ,piVar1[5],*(uint8_t *)((int)piVar1 + 0x1b));
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/,0x40000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/),(uint)(0x40000));
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x80018088/*SDRAM*/), 0x40000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x80018088/*SDRAM*/)), (uint)(0x40000));
   return *(uint32_t *)(param_1 + 8);
 }

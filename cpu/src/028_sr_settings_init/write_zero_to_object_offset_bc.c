@@ -14,8 +14,9 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void write_zero_to_object_offset_bc(cls_10557f3c *obj)
 {
   uint32_t wait_result = 0;
-  eventflag_wai_flg(&obj->field_0xbc, 2, &wait_result, _DAT_105a2af0);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&obj->field_0xbc), 2, (uint32_t *)(void *)(&wait_result), _DAT_105a2af0);
 }

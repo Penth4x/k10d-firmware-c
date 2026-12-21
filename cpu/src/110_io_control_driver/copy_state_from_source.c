@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t copy_state_from_source(int param_1, uint32_t param_x1)
@@ -27,6 +28,6 @@ uint32_t copy_state_from_source(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 0x68) = *(uint32_t *)(iVar1 + 8);
   *(uint32_t *)(param_1 + 0x6c) = *(uint32_t *)(iVar1 + 0x24);
   *(uint32_t *)(param_1 + 0x70) = *(uint32_t *)(iVar1 + 0x10);
-  wait_flg_obj((char *)(param_1 + 0x74),0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)(param_1 + 0x74)), 0);
   return 1;
 }

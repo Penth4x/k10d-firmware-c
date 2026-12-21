@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_msg_task.h"
 
@@ -385,10 +386,10 @@ LAB_104f5298:
       _cfg_dc.puStack_dc = param_2;
       _cfg_dc.puStack_d8 = &_cfg_140.uStack_140;
       _cfg_dc.uStack_d0 = _cfg_dc.uStack_d2;
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x34) + 8), &_cfg_124.iStack_124, 0x2);
-      eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       _cfg_cc.auStack_cc[0] = 0;
       _cfg_cc.uStack_a8 = 0;
       _cfg_cc.pvStack_a4 = (void *)0x0;
@@ -436,10 +437,10 @@ LAB_104f5298:
       _cfg_cc.uStack_b4 = _cfg_90.uStack_84;
       _cfg_cc.uStack_9f = _cfg_cc.uStack_a0;
       _cfg_cc.uStack_98 = _cfg_cc.uStack_9e;
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_cc.auStack_cc[0]));
-      eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
       auStack_186[12] = 0x1c;
       auStack_186[13] = 0x1c;
@@ -553,10 +554,10 @@ LAB_104f5298:
       _cfg_90.uStack_86 = _cfg_90.uStack_88;
       _cfg_90.pvStack_80 = pvVar10;
       _cfg_90.uStack_58 = _cfg_90.uStack_5a;
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_90.uStack_90));
-      eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
       if (param_3 == 0) {
         _cfg_54.uStack_34 = 0x4c;
@@ -596,11 +597,11 @@ LAB_104f5298:
       _cfg_54.iStack_44 = iVar21;
       _cfg_54.pvStack_40 = pvVar10;
       _cfg_54.pvStack_3c = pvVar13;
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       iVar9 = param_1 + 4;
       imgp_c_program_and_start_104fe976((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(iVar9),(int *)(&_cfg_54.uStack_54));
-      eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       imgp_c_start_and_ack(*(uint32_t *)(param_1 + 0x24));
       _cfg_15c.uStack_15c = 1;
       _cfg_15c.uStack_14c = _cfg_11.uStack_c;
@@ -634,10 +635,10 @@ LAB_104f5298:
       _cfg_124.puStack_110 = &_cfg_15c.uStack_15c;
       _cfg_124.puStack_10c = &_cfg_140.uStack_140;
       _cfg_124.uStack_ff = _cfg_124.uStack_100;
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x30) + 8), &_cfg_124.iStack_124, 0x2);
-      eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       _cfg_15c.uStack_15c = 1;
       _cfg_15c.uStack_14c = _cfg_11.uStack_c;
       _cfg_15c.uStack_14a = _cfg_11.uStack_a;
@@ -653,10 +654,10 @@ LAB_104f5298:
       _cfg_124.ppuStack_120 = &_cfg_dc.puStack_dc;
       _cfg_dc.puStack_dc = &_cfg_15c.uStack_15c;
       _cfg_dc.puStack_d8 = param_2;
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x34) + 8), &_cfg_124.iStack_124, 0x2);
-      eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar15,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       pvVar14 = (void *)get_system_heap();
       mempool_release_block((RtosHeapPool *)pvVar14,pvVar13);
       pvVar13 = (void *)get_system_heap();

@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x1039eb7e) overlaps instruction at (ram,0x1039eb7c)
     */
 
@@ -29,7 +30,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
 
   switch (cmd_code) {
   case 0x130001:
-    set_flg_obj(&obj->field_0xcc, 0x8);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(&obj->field_0xcc), 0x8);
     return 1;
   case 0x130002:
     obj->field_0xd8 = 1;
@@ -47,7 +48,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
       }
       else if (current_mode == (int)obj->field_0x8c) {
         obj->field_0xc8 = 0;
-        set_flg_obj(&obj->field_0xcc, 0x10000);
+        rtos_event_flag_set((RtosEventFlag *)(void *)(&obj->field_0xcc), 0x10000);
       }
       obj->field_0xc8 = 0;
       return 1;
@@ -77,8 +78,8 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     if (((obj->field_0x38 == obj->field_0x90) && (arg_ptr == (uint32_t *)0x3)) &&
        (current_mode = check_status_bit1(obj->field_0xbc), current_mode != 0)) {
       obj->field_0xd5 = 0;
-      set_flg_obj(&obj->field_0xcc, 0x100);
-      set_flg_obj(&obj->field_0xcc, 0x400000);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(&obj->field_0xcc), 0x100);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(&obj->field_0xcc), 0x400000);
     }
     if (obj->field_0x38 != obj->field_0x78) {
       return 1;
@@ -105,6 +106,6 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
   default:
     return 1;
   }
-  set_flg_obj(&obj->field_0xcc, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&obj->field_0xcc), bit);
   return 1;
 }

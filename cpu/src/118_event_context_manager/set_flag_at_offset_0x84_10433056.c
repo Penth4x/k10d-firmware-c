@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void set_flag_at_offset_0x84_10433056(int param_1)
 
 {
-  twai_flg_obj((uint32_t *)(param_1 + 0x84),1,(void *)0x0,iRam105a2af4);
+  rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x84)), 1, (uint32_t *)(void *)((void *)0x0), iRam105a2af4);
   return;
 }

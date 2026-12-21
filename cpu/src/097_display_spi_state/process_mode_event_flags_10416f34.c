@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
@@ -154,7 +155,7 @@ void process_mode_event_flags_10416f34(int param_1)
   }
   else {
     check_kernel_call_success_10459fea(0xa);
-    set_flg_obj((uint32_t *)(param_1 + 0x1538), 0x80);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x80);
   }
   return;
 }

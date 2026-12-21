@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "playback_image_catalog.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -44,13 +45,13 @@ LAB_104cc3b4:
     }
   }
   else {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), (uint)(0xffffffff));
     iVar2 = playback_catalog_dispatch_params((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)),0x18 + (uint32_t)param_1,*(uint16_t *)(param_1 + 0xa2),*(uint8_t *)(param_1 + 0xa4),*(uint8_t *)(param_1 + 0xa5));
     if (iVar2 != 0) {
       frame_.uStack_c = 0;
       while( true ) {
-        eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg((uint32_t *)(param_1 + 0x34),frame_.uStack_c);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), 0xf000000, (uint32_t *)(void *)(&frame_.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), frame_.uStack_c);
         if ((frame_.uStack_c & 0xe000000) != 0) break;
         if ((frame_.uStack_c & 0x1000000) != 0) {
           *(uint32_t *)(param_1 + 0x214) = 0xb;

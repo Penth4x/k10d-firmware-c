@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 #include "ui_screen_base.h"
 
@@ -49,7 +50,7 @@ uint32_t dispatch_timer_event_handler(cls_10596f7c *param_1,int param_2,int *par
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
       bit = 1;
     }
-    set_flg_obj((uint32_t *)&param_1->field_0x20, bit);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->field_0x20), bit);
   }
   else if (param_2 == 0x10034) {
     iVar1 = *param_3;

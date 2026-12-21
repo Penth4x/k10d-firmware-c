@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 
@@ -80,10 +81,10 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
     _cfg_1c.iStack_1c = param_1 + 4;
     puVar2 = (uint32_t *)(param_1 + 0x68);
     _cfg_1c.uStack_10 = 0;
-    eventflag_clr_flg(puVar2,0x40000);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40000);
     rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x50) + 8), &_cfg_1c.iStack_1c, 0x2);
-    eventflag_wai_flg(puVar2,0x40000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar2,0x40000);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x40000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40000);
     *(uint32_t *)(param_2 + 6) = _cfg_50.uStack_3c;
     *(uint32_t *)(param_2 + 8) = _cfg_50.uStack_38;
     *(uint32_t *)(param_2 + 10) = _cfg_50.uStack_34;

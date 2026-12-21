@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "irq_dispatcher.h"
 
 uint32_t * cls_105d5104_new(uint32_t *param_1)
@@ -26,7 +27,7 @@ uint32_t * cls_105d5104_new(uint32_t *param_1)
     param_1[4] = 0;
     param_1[5] = 0;
     param_1[6] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 7)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 7))));
   }
   return param_1;
 }

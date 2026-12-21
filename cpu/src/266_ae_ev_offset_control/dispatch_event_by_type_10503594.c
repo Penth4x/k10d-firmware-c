@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x105035b0) overlaps instruction at (ram,0x105035ae)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -126,10 +127,10 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
       _cfg_b4.uStack_7e = puVar4[0x1b];
       _cfg_b4.uStack_7c = *(uint32_t *)(puVar4 + 0x1c);
       puVar3 = &param_1->field_0x28;
-      eventflag_clr_flg(puVar3,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
       configure_device_from_params_10503b80(param_1->field_0x24,(int)&param_1->field_0x4,&_cfg_b4.uStack_b4);
-      eventflag_wai_flg(puVar3,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar3,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
       call_two_helpers_on_struct_10503d44(param_1->field_0x24);
       *puVar4 = _cfg_b4.uStack_b4;
       puVar4[1] = _cfg_b4.uStack_b2;
@@ -231,10 +232,10 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
       _cfg_b4.uStack_2f = *(uint8_t *)((int)puVar4 + 0x31);
       _cfg_b4.uStack_2e = *(uint8_t *)(puVar4 + 0x19);
       puVar3 = &param_1->field_0x28;
-      eventflag_clr_flg(puVar3,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
       configure_device_from_params_10503c40(param_1->field_0x24,(int)&param_1->field_0x4,&_cfg_b4.uStack_60);
-      eventflag_wai_flg(puVar3,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar3,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
       call_two_helpers_on_struct_10503d44(param_1->field_0x24);
       uVar2 = call_subroutine_at_offset_c(param_1->field_0x24);
       *(uint32_t *)(puVar4 + 0x22) = uVar2;

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "exif_subsystem_facade.h"
 #include "storage_subsystem.h"
@@ -38,8 +39,8 @@ bool initialize_object_from_source_1047aae8(void *param_1,uint32_t *param_2)
   *(uint32_t *)((int)param_1 + 0x5c) = *(uint32_t *)(iVar1 + 0x10);
   iVar1 = (int)(uintptr_t)exif_subsystem_facade_get_instance();
   *(uint32_t *)((int)param_1 + 0x60) = *(uint32_t *)(iVar1 + 4);
-  wait_flg_obj((char *)((int)param_1 + 0x24),0);
-  wait_flg_obj((char *)((int)param_1 + 0x2c),0x80000000/*SDRAM*/);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)((int)param_1 + 0x24)), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)((int)param_1 + 0x2c)), 0x80000000/*SDRAM*/);
   iVar1 = rtos_task_alloc_and_create((RtosTask *)(((int)param_1 + 4)),0x14,0x1800,4);
   return 0 < iVar1;
 }

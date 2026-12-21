@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
@@ -51,7 +52,7 @@ ModsetParser *modset_parser_new(ModsetParser *self)
     self->task_vtable = MODSET_PARSER_TASK_VTABLE;
     *(uint32_t *)&self->iface_base = MODSET_PARSER_IFACE_VTABLE;
 
-    cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->wake_flg));
 
     for (i = 0; i < MODSET_TOKEN_COUNT; i++) {
       self->token_flags[i] = 0;
@@ -60,7 +61,7 @@ ModsetParser *modset_parser_new(ModsetParser *self)
     self->done_flag = 0;
     self->next_screen = 0;
 
-    wait_flg_obj(self->wake_flg, 0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(self->wake_flg), 0);
     rtos_task_alloc_and_create((RtosTask *)self->task_base, 0x10, 0x1000, 4);
   }
   return self;
@@ -79,7 +80,7 @@ void modset_parser_delete(ModsetParser *self, uint flags)
     self->task_vtable = MODSET_PARSER_TASK_VTABLE;
     *(uint32_t *)&self->iface_base = MODSET_PARSER_IFACE_VTABLE;
 
-    cls_105a2af8_delete((void *)self->wake_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((void *)self->wake_flg), 2);
     reset_vtable_and_free_if_flagged_10428182(&self->iface_base, 0);
     rtos_task_delete((RtosTask *)(self->task_base), 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((uintptr_t)self), 0);
@@ -145,7 +146,7 @@ ModsetParser *modset_parse_and_post(ModsetParser *self)
   }
   self->done_flag = 0;
   self->exit_flag = 0;
-  set_flg_obj(self->wake_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->wake_flg), 0x1);
   return self;
 }
 
@@ -206,8 +207,8 @@ void modset_task_body(ModsetParser *self, uint32_t task_id,
   (void)task_id;
   do {
     do {
-      eventflag_wai_flg(self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(self->wake_flg, wake_mask);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->wake_flg), 1, (uint32_t *)(void *)(&wake_mask), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(self->wake_flg), wake_mask);
     } while ((wake_mask & 1) == 0);
 
     dispatch_result = service_op_dispatch(self, (char *)self->token_flags,

@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x10508dde) overlaps instruction at (ram,0x10508ddc)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -124,10 +125,10 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         _cfg_b4.uStack_a0 = *(uint16_t *)((int)piVar5 + 0x16);
         _cfg_b4.uStack_9e = *(uint16_t *)(piVar5 + 6);
         puVar2 = &param_1->field_0x2c;
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         imgp_c_program_and_start_104fe5ce(param_1->field_0x24,&param_1->field_0x4,&_cfg_b4.iStack_b4);
-        eventflag_wai_flg(puVar2,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         imgp_a_stop_and_reset(param_1->field_0x24);
         bVar1 = false;
       }
@@ -158,10 +159,10 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         _cfg_b4.uStack_7c = *(uint16_t *)(piVar5 + 6);
         _cfg_b4.uStack_7a = *(uint16_t *)(puVar7 + 2);
         puVar2 = &param_1->field_0x2c;
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         build_sensor_readout_params(param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_9c);
-        eventflag_wai_flg(puVar2,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         configure_timer_channel_state(param_1->field_0x28,1);
         bVar1 = true;
       }
@@ -219,18 +220,18 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
           _cfg_b4.uStack_1b = 1;
         }
         puVar2 = &param_1->field_0x2c;
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         build_sensor_readout_params(param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
-        eventflag_wai_flg(puVar2,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         configure_timer_channel_state(param_1->field_0x28,1);
         _cfg_b4.iStack_44 = piVar6[3];
         _cfg_b4.iStack_38 = piVar5[3];
         _cfg_b4.uStack_26 = *(uint16_t *)(puVar7 + 3);
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         build_sensor_readout_params(param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
-        eventflag_wai_flg(puVar2,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar2,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
         configure_timer_channel_state(param_1->field_0x28,1);
       }
       else {
@@ -260,17 +261,17 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
           _cfg_b4.uStack_4a = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 6) >> 1);
         }
         puVar7 = &param_1->field_0x2c;
-        eventflag_clr_flg(puVar7,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
         imgp_c_program_and_start_104fe5ce(param_1->field_0x24,&param_1->field_0x4,&_cfg_b4.iStack_60);
-        eventflag_wai_flg(puVar7,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar7,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
         imgp_a_stop_and_reset(param_1->field_0x24);
         _cfg_b4.iStack_60 = piVar6[3];
         _cfg_b4.iStack_5c = piVar5[3];
-        eventflag_clr_flg(puVar7,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
         imgp_c_program_and_start_104fe5ce(param_1->field_0x24,&param_1->field_0x4,&_cfg_b4.iStack_60);
-        eventflag_wai_flg(puVar7,1,&_cfg_b4.uStack_c,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar7,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
         imgp_a_stop_and_reset(param_1->field_0x24);
       }
       iVar8 = *(int *)*param_2;

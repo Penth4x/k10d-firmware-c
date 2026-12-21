@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "async_listener_slot.h"
 
 void init_object_with_four_params(int param_1,void *param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5
@@ -17,6 +18,6 @@ void init_object_with_four_params(int param_1,void *param_2,uint32_t param_3,uin
   *(uint32_t *)(param_1 + 0xb0) = param_4;
   *(uint32_t *)(param_1 + 0xb4) = param_5;
   *(uint32_t *)(param_1 + 0xb8) = param_6;
-  set_flg_obj((uint32_t *)(param_1 + 0x34), 0x20000);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), 0x20000);
   return;
 }

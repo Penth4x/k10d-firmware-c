@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t * cls_1061e19c_new(uint32_t *param_1)
 
 {
@@ -21,7 +22,7 @@ uint32_t * cls_1061e19c_new(uint32_t *param_1)
     *param_1 = 0x1061e19c;
     param_1[1] = 0x1061e1cc;
     param_1[2] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 3)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 3))));
   }
   return param_1;
 }

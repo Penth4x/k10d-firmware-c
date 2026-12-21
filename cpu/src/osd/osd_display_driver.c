@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "gpio_pin_driver.h"
 #include "img_proc_subsys_mgr.h"
 #include "gui_bounds.h"
@@ -42,7 +43,7 @@ OsdDisplayDriver *osd_display_driver_new(OsdDisplayDriver *self)
     self->settings_store = 0;
     self->tv_cable_det = 0;
     self->backlight_ctl = NULL;
-    cls_105a2af8_new((cls_105a2af8 *)self->dma_evflag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->dma_evflag));
     self->blitter_mgr = 0;
     self->dma_queue = 0;
     self->tv_standard = 0;
@@ -67,7 +68,7 @@ void osd_display_driver_delete(OsdDisplayDriver *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105b3fbc/*ROM*/;
     self->iface_vtable = 0x105b3fec/*ROM*/;
-    cls_105a2af8_delete((cls_105a2af8 *)self->dma_evflag, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)self->dma_evflag), 2);
     reset_vtable_and_free_if_flagged_10428264((void *)&self->iface_vtable, 0);
     reset_vtable_and_free_if_flagged_10428182((void *)&self->vtable, 0);
     if ((flags & 1) != 0) {
@@ -90,7 +91,7 @@ void osd_display_driver_delete(OsdDisplayDriver *self, uint flags)
  * @end */
 uint32_t osd_display_driver_wait_idle(OsdDisplayDriver *self)
 {
-  wait_flg_obj((void *)self->dma_evflag, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((void *)self->dma_evflag), 0);
   return 1;
 }
 
@@ -162,10 +163,10 @@ uint32_t osd_display_driver_on_dma_done(OsdDisplayDriver *self, int event_code)
   /* B-15 merged-case fix (d328): original disasm (0x1048f43a) raises a DIFFERENT bit each:
    * 0xa00003->0x10000, 0xa00001->0x20000. */
   if (event_code == 0xa00003) {
-    set_flg_obj((void *)self->dma_evflag, 0x10000);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)self->dma_evflag), 0x10000);
   }
   else if (event_code == 0xa00001) {
-    set_flg_obj((void *)self->dma_evflag, 0x20000);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)self->dma_evflag), 0x20000);
   }
   return 0;
 }
@@ -219,10 +220,10 @@ void osd_display_driver_fill_rect(OsdDisplayDriver *self, uint32_t dst_addr,
   _cfg_30.dst = dst_addr;
   _cfg_30.w = width;
   _cfg_30.val = fill_val;
-  eventflag_clr_flg(evflag, 0x10000);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(evflag), 0x10000);
   rtos_msg_task_send((RtosMsgTask *)((int)self->dma_queue + 8), &_cfg_30.owner, 0x2);
-  eventflag_wai_flg(evflag, 0x10000, &_cfg_30.wait_out, _DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(evflag, 0x10000);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(evflag), 0x10000, (uint32_t *)(void *)(&_cfg_30.wait_out), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(evflag), 0x10000);
   virtual_destructor_free_10428222(&_cfg_30.owner, 2);
   return;
 }
@@ -281,10 +282,10 @@ void osd_display_driver_blit_plane(OsdDisplayDriver *self, uint32_t src_addr,
   _cfg_38.addrs[0] = src_addr;
   _cfg_38.addrs[1] = dst_addr;
   _cfg_38.w = width;
-  eventflag_clr_flg(evflag, 0x20000);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(evflag), 0x20000);
   rtos_msg_task_send((RtosMsgTask *)((int)self->dma_queue + 8), &_cfg_38.owner, 0x2);
-  eventflag_wai_flg(evflag, 0x20000, &_cfg_38.wait_out, _DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(evflag, 0x20000);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(evflag), 0x20000, (uint32_t *)(void *)(&_cfg_38.wait_out), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(evflag), 0x20000);
   virtual_destructor_free_10428222(&_cfg_38.owner, 2);
   return;
 }

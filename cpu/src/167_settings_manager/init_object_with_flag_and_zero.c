@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void init_object_with_flag_and_zero(void *param_1)
 
 {
@@ -24,7 +25,7 @@ void init_object_with_flag_and_zero(void *param_1)
   if (iVar1 != 0) {
     *(uint32_t *)((int)param_1 + 0x34) = 0;
   }
-  eventflag_clr_flg((uint32_t *)((int)param_1 + 0x2c),0x80000000/*SDRAM*/);
-  set_flg_obj((uint32_t *)((int)param_1 + 0x2c), 0x2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x2c)), 0x80000000/*SDRAM*/);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x2c)), 0x2);
   return;
 }

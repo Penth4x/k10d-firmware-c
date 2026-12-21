@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "camera_settings_store.h"
 #include "rtc_clock_mgr.h"
@@ -65,10 +66,10 @@ uint32_t dispatch_settings_ui_command(cls_105b9bd0 *param_1,uint32_t param_2,uin
     iVar2 = (int)(uintptr_t)event_ctx_subsys_mgr_get_instance();
     iVar2 = *(int *)(iVar2 + 4);
     puVar15 = &param_1->field_0x10;
-    eventflag_clr_flg(puVar15,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
     iVar2 = set_mode_flag_and_update_ctrl(iVar2,(int)puVar15,1,4);
     if (iVar2 != 0) {
-      twai_flg_obj(puVar15,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       return 0;
     }
     break;

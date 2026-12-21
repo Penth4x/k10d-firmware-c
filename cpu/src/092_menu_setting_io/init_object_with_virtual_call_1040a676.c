@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint8_t init_object_with_virtual_call_1040a676(int param_1)
@@ -26,12 +27,12 @@ uint8_t init_object_with_virtual_call_1040a676(int param_1)
   copy_two_bytes_from_helper((uint32_t)param_1);
   allocate_struct_from_heap((int *)(param_1 + 0x48));
   puVar1 = (uint32_t *)(param_1 + 0x18);
-  eventflag_clr_flg(puVar1,0x80);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x80);
   iVar2 = **(int **)(param_1 + 0x2c);
   (((vtbl_entry*)(iVar2))[25].fn)
             ((int)*(int **)(param_1 + 0x2c) + (int)*(short *)(iVar2 + 200),param_1,0,param_1 + 0x48)
   ;
-  eventflag_wai_flg(puVar1,0x80,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,0x80);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 0x80, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x80);
   return *(uint8_t *)(param_1 + 0x54);
 }

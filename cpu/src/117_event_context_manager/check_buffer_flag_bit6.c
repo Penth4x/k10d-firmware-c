@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 bool check_buffer_flag_bit6(void *param_1,int param_2)
 
 {
@@ -29,8 +30,8 @@ bool check_buffer_flag_bit6(void *param_1,int param_2)
   else {
     iVar2 = 1000;
   }
-  bVar1 = eventflag_wai_flg((uint32_t *)((int)param_1 + 0x7c),0x60,&uStack_c,iVar2);
-  eventflag_clr_flg((uint32_t *)((int)param_1 + 0x7c),0x60);
+  bVar1 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x60, (uint32_t *)(void *)(&uStack_c), iVar2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x60);
   if ((uStack_c & 0x40) != 0) {
     bVar1 = false;
   }

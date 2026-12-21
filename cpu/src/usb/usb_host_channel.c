@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "object_base.h"
 #include "sdfs_driver.h"
@@ -32,7 +33,7 @@ UsbHostChannel *usb_host_channel_new(UsbHostChannel *self)
     self->xfer_vtable = 0x105ab7b8/*ROM*/;
     self->pending_op = 0;
     rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->sem));
-    cls_105a2af8_new((cls_105a2af8 *)self->evflag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->evflag));
     self->locked = 0;
     self->arg_a = 0;
     self->arg_b = 0;
@@ -56,7 +57,7 @@ void usb_host_channel_delete(UsbHostChannel *self, uint flags)
     self->vtable = 0x105ab720/*ROM*/;
     self->sdfs_vtable = 0x105ab780/*ROM*/;
     self->xfer_vtable = 0x105ab7b8/*ROM*/;
-    cls_105a2af8_delete(self->evflag,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(self->evflag), 2);
     rtos_mutex_delete((RtosMutex *)(void *)self->sem, 2);
     client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->xfer_vtable), 0);
     sdfs_iface_delete(&self->sdfs_vtable,0);
@@ -86,7 +87,7 @@ bool usb_host_channel_init(UsbHostChannel *self)
   int iVar1;
   
   rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)self->sem), 1, 0x1f);
-  iVar1 = wait_flg_obj((char *)self->evflag,0);
+  iVar1 = rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)self->evflag), 0);
   return 0 < iVar1;
 }
 
@@ -294,7 +295,7 @@ uint32_t usb_host_channel_lock(UsbHostChannel *self)
 
 {
   self->locked = 1;
-  eventflag_clr_flg(self->evflag, (uint)(3));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->evflag), (uint)(3));
   return 1;
 }
 
@@ -306,7 +307,7 @@ uint32_t usb_host_channel_unlock(UsbHostChannel *self)
 
 {
   self->locked = 0;
-  eventflag_clr_flg(self->evflag, (uint)(3));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->evflag), (uint)(3));
   return 1;
 }
 
@@ -333,8 +334,7 @@ uint32_t usb_host_channel_on_open_ack(UsbHostChannel *self, int param_2)
     uVar1 = 0x80;
   }
   else {
-    set_flg_obj(self->evflag,
-                settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_2), 0) == 0 ? 0x1 : 0x2);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(self->evflag), settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_2), 0) == 0 ? 0x1 : 0x2);
     usb_host_channel_clear_pending(self);
     uVar1 = 0;
   }
@@ -368,7 +368,7 @@ uint32_t usb_host_channel_fill_write_hdr(UsbHostChannel *self, int param_2)
 uint32_t usb_host_channel_on_close_ack(UsbHostChannel *self)
 
 {
-  set_flg_obj(self->evflag, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evflag), 0x2);
   usb_host_channel_clear_pending(self);
   self->locked = 0;
   return 0;
@@ -428,7 +428,7 @@ bool usb_host_channel_wait_ack(UsbHostChannel *self, uint32_t op)
   
   self->pending_op = op;
   uStack_c = 0;
-  eventflag_wai_flg(self->evflag,3,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(self->evflag,uStack_c);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->evflag), 3, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->evflag), uStack_c);
   return (uStack_c & 2) == 0;
 }

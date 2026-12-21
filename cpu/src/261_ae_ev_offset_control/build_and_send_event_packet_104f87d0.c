@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void build_and_send_event_packet_104f87d0(int param_1,int param_2,void *param_3)
@@ -107,10 +108,10 @@ void build_and_send_event_packet_104f87d0(int param_1,int param_2,void *param_3)
   _cfg_74.uStack_36 = 0;
   _cfg_74.uStack_c = 0;
   _cfg_74.pvStack_2c = param_3;
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   build_and_send_structured_packet((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
-  eventflag_wai_flg(puVar1,1,&_cfg_74.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_74.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
   return;
 }

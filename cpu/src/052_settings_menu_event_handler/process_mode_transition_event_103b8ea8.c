@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "camera_settings_store.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -31,8 +32,8 @@ void process_mode_transition_event_103b8ea8(cls_10594c54 *param_1)
   if (param_1->field_0x65 == '\0') {
     write_value_to_offset_0x40((uint32_t)(param_1));
     uStack_c = 0;
-    eventflag_wai_flg(&param_1->field_0x48,0x27,&uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(&param_1->field_0x48,uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0x48), 0x27, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x48), uStack_c);
     iVar1 = param_1->field_0x54;
     param_1->field_0x54 = 0;
     if ((uStack_c & 2) == 0) {

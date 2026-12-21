@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "gui_size.h"
 
 void initialize_object_pointers(void)
@@ -36,7 +37,7 @@ void initialize_object_pointers(void)
   prepend_to_singly_linked_list((uint32_t *)(0x800043fc/*SDRAM*/));
   cls_10559b1c_new((cls_10559b1c *)0x80018060/*SDRAM*/);
   prepend_to_singly_linked_list((uint32_t *)(0x8000440c/*SDRAM*/));
-  cls_105a2af8_new((cls_105a2af8 *)0x80018088/*SDRAM*/);
+  rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)0x80018088/*SDRAM*/));
   prepend_to_singly_linked_list((uint32_t *)(0x8000441c/*SDRAM*/));
   return;
 }

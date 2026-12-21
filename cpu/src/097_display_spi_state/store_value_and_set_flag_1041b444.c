@@ -6,10 +6,11 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void store_value_and_set_flag_1041b444(cls_1059d1d8 *param_1,uint32_t param_2)
 
 {
   param_1->field_0x74 = param_2;
-  set_flg_obj((void *)&param_1->field_0x7c, 0x100);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x7c), 0x100);
   return;
 }

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t store_exposure_value_from_params(cls_105b9574 *param_1,int param_2,int *param_3)
 
 {
@@ -43,6 +44,6 @@ uint32_t store_exposure_value_from_params(cls_105b9574 *param_1,int param_2,int 
     param_1->field_0x40 = 1;
     bit = 0x8000000;
   }
-  set_flg_obj((void *)&param_1->field_0x34, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x34), bit);
   return 0;
 }

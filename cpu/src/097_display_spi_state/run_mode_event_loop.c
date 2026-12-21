@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "camera_settings_store.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -36,8 +37,8 @@ void run_mode_event_loop(cls_1059c10c *param_1)
        *(uint *)&param_1[1].field_0x578 &
        (*(uint *)&param_1[1].field_0x578 & 0xfffffffe ^ 0xffffffff);
   puVar1 = (void*)(&param_1[1].field_0x580);
-  eventflag_clr_flg((void*)(puVar1),0xfffffffe);
-  eventflag_clr_flg(&param_1[1].field_0x588,0xffffffff);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 0xfffffffe);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1[1].field_0x588), 0xffffffff);
   iVar5 = *(int *)param_1->field_0x4c;
   (((vtbl_entry*)(iVar5))[8].fn)
             ((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar5))[8].adj,&param_1->field_0x40);
@@ -80,8 +81,8 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   dispatch_mode_event_flags((uint32_t)(param_1));
   set_mode_state_flag((uint32_t)(param_1),1,1);
   if (cRam8000fb95 != '\0') {
-    eventflag_wai_flg((uint32_t *)puVar1,4,&_cfg_14.uStack_14,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((void*)(puVar1),4);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)puVar1), 4, (uint32_t *)(void *)(&_cfg_14.uStack_14), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 4);
     cRam8000fb95 = '\0';
     iVar5 = *(int *)param_1->field_0x4c;
     iVar5 = (((vtbl_entry*)(iVar5))[13].fn)((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar5))[13].adj);
@@ -110,21 +111,21 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   check_two_flags_and_write_values((uint32_t)(param_1));
   store_word_at_offset_0x1500((uint32_t)(param_1),0);
   store_word_at_offset_0x1504((uint32_t)(param_1),0);
-  set_flg_obj((uint32_t *)puVar1, 0x80);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x80);
   while( true ) {
     do {
       puVar1 = (void*)(&param_1[1].field_0x580);
-      eventflag_wai_flg((uint32_t *)puVar1,0xfcf7ffff,&_cfg_14.uStack_14,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg((void*)(puVar1),_cfg_14.uStack_14 & 0xfcf7ffff);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0xfcf7ffff, (uint32_t *)(void *)(&_cfg_14.uStack_14), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), _cfg_14.uStack_14 & 0xfcf7ffff);
       *(uint *)&param_1[1].field_0x574 = _cfg_14.uStack_14;
       if (((_cfg_14.uStack_14 & 0x20) != 0) && (iVar5 = check_and_handle_mode_transition((uint32_t)(param_1)), iVar5 == 0)) {
         check_kernel_call_success_10459fea(0xa);
-        set_flg_obj((uint32_t *)puVar1, 0x20);
+        rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x20);
       }
       if (((*(uint *)&param_1[1].field_0x574 & 0x40) != 0) &&
          (iVar5 = check_and_trigger_pending_action((uint32_t)(param_1)), iVar5 == 0)) {
         check_kernel_call_success_10459fea(0xa);
-        set_flg_obj((uint32_t *)puVar1, 0x40);
+        rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x40);
       }
       if ((*(uint *)&param_1[1].field_0x574 & 2) != 0) {
         iVar5 = get_setting_by_mode_flag_104f147e(*(uint32_t *)&param_1->field_0x5c,0);
@@ -164,7 +165,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
         param_1->field_0x92 = 0;
         param_1[1].field_0x56a = 0;
         param_1->field_0x94 = 0;
-        set_flg_obj((uint32_t *)puVar1, 0x80);
+        rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x80);
         if (param_1[1].field_0x53c != '\0') {
           init_event_queue_and_send_msg((uint32_t)(param_1));
         }
@@ -215,7 +216,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
     iVar5 = check_and_init_mode_state((uint32_t)(param_1));
     if (iVar5 != 0) break;
     check_kernel_call_success_10459fea(0xa);
-    set_flg_obj((uint32_t *)&param_1[1].field_0x580, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x1);
   }
   param_1[1].field_0x558 = 0;
   uVar2 = test_mode_config_singleton();
@@ -223,16 +224,16 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   set_flag_and_store_byte_1041b406(param_1->field_0x4c,0);
   set_mode_state_flag((uint32_t)(param_1),0,0);
   puVar1 = (void*)(&param_1[1].field_0x588);
-  eventflag_clr_flg((void*)(puVar1),2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 2);
   invoke_virtual_slot_13_104ea3ca((cls_105c2050 *)&param_1->field_0x60);
-  eventflag_wai_flg((uint32_t *)puVar1,2,&_cfg_14.uStack_14,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((void*)(puVar1),2);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)puVar1), 2, (uint32_t *)(void *)(&_cfg_14.uStack_14), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 2);
   if (*(int *)&param_1[1].field_0x5ac != 1) {
     release_mode_event_resources((uint32_t)(param_1),(void*)(param_1->field_0x84));
     param_1->field_0x84 = 0;
   }
   param_1[1].field_0x557 = 0;
-  eventflag_clr_flg(&param_1[1].field_0x580,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1[1].field_0x580), 1);
   *(uint32_t *)&param_1[1].field_0x578 = 0;
   set_mode_state_and_notify(param_1->field_0x50,0,0);
   return;

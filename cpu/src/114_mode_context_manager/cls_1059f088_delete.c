@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "object_base.h"
 #include "rtos_task.h"
@@ -30,8 +31,8 @@ void cls_1059f088_delete(cls_1059f088 *param_1, uint param_2)
     param_1->field_0x20 = 0x1059f140/*ROM*/;
     param_1->field_0x28 = 0x1059f158/*ROM*/;
     rtos_semaphore_delete((RtosSemaphore *)(void *)(uintptr_t)(((char *)param_1 + 0x90)), 2);
-    cls_105a2af8_delete(((char *)param_1 + 0x84),2);
-    cls_105a2af8_delete(((char *)param_1 + 0x7c),2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(((char *)param_1 + 0x84)), 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(((char *)param_1 + 0x7c)), 2);
     rtos_semaphore_delete((RtosSemaphore *)(void *)(uintptr_t)(((char *)param_1 + 0x74)), 2);
     rtos_semaphore_delete((RtosSemaphore *)(void *)(uintptr_t)(((char *)param_1 + 0x6c)), 2);
     rtos_mailbox_delete((RtosMailbox *)((char *)param_1 + 0x64),2);

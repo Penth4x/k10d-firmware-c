@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "async_listener_slot.h"
 
 void init_object_with_two_ids_104c46ce(int param_1,void *param_2)
@@ -12,6 +13,6 @@ void init_object_with_two_ids_104c46ce(int param_1,void *param_2)
 {
   async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),param_2);
   clear_flag_and_call_subroutine_104c4c74(param_1);
-  set_flg_obj((uint32_t *)(param_1 + 0x34), 0x20);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), 0x20);
   return;
 }

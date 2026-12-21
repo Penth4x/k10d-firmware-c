@@ -15,14 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t dispatch_event_and_return_field(void *obj, uint32_t event_id)
 
 {
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), (uint)(2));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x80018088/*SDRAM*/)), (uint)(2));
   init_object_with_three_fields_104c4608(_DAT_8000439c/*SDRAM*/, (int)obj, event_id);
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/, 2, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80018088/*SDRAM*/), (uint)(2));
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x80018088/*SDRAM*/), 2, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x80018088/*SDRAM*/)), (uint)(2));
   return ((uint32_t *)obj)[2];
 }

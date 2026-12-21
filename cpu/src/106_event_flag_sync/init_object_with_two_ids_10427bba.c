@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_object_with_two_ids_10427bba(void *param_1)
@@ -22,9 +23,9 @@ void init_object_with_two_ids_10427bba(void *param_1)
   uint32_t *puVar1;
   
   puVar1 = (uint32_t *)((int)param_1 + 8);
-  eventflag_clr_flg(puVar1,0xc);
-  set_flg_obj(puVar1, 0x10);
-  eventflag_wai_flg(puVar1,2,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,0x12);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0xc);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(puVar1), 0x10);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 2, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x12);
   return;
 }

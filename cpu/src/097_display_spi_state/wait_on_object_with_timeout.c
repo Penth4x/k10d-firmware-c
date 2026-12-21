@@ -15,16 +15,17 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void wait_on_object_with_timeout(cls_1059d1d8 *param_1,int param_2)
 
 {
   uint32_t uStack_c;
   
   if (param_2 == 0) {
-    eventflag_clr_flg(&param_1->field_0xcc,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0xcc), 1);
   }
   uStack_c = 0;
-  eventflag_wai_flg(&param_1->field_0xcc,1,&uStack_c,500);
-  eventflag_clr_flg(&param_1->field_0xcc,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0xcc), 1, (uint32_t *)(void *)(&uStack_c), 500);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0xcc), 1);
   return;
 }

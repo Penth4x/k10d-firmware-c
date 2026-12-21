@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "sd_activity_led_driver.h"
 #include "gpio_pin_driver.h"
 #include "irq_driver_base.h"
@@ -58,7 +59,7 @@ FactoryTestHost *factory_test_host_new(FactoryTestHost *self)
     self->cur_cmd = 0xff;
     self->pin_active = 0;
     self->rdy_state = 0;
-    cls_105a2af8_new((cls_105a2af8 *)self->evflag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->evflag));
     self->osd_drv = 0;
     self->osd_fb_a = NULL;
     self->osd_fb_b = NULL;
@@ -82,7 +83,7 @@ void factory_test_host_delete(FactoryTestHost *self, uint flags)
     self->vtable = 0x105a9ac8/*ROM*/;
     self->iface_vtable = 0x105a9b00/*ROM*/;
     self->task_vtable = 0x105a9b18/*ROM*/;
-    cls_105a2af8_delete((cls_105a2af8 *)self->evflag, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)self->evflag), 2);
     rtos_task_delete((RtosTask *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428182((void *)&self->iface_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((void *)&self->vtable, 0);
@@ -112,7 +113,7 @@ uint32_t factory_test_host_init(FactoryTestHost *self)
   void *dev_reg;
   int mgr;
 
-  wait_flg_obj((void *)self->evflag, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((void *)self->evflag), 0);
   rtos_task_alloc_and_create((RtosTask *)self->task_ctx, 0xf, 0x1000, 4);
   dev_reg = (void *)service_registry_get_instance();
   self->jig_pin_drv = (void *)(uintptr_t)service_registry_lookup(dev_reg, 0x72);
@@ -166,7 +167,7 @@ void factory_test_host_stop(FactoryTestHost *self)
 uint32_t factory_test_host_on_event(FactoryTestHost *self, int event_id)
 {
   if (event_id == 0x1070001) {
-    set_flg_obj(self->evflag, 0x4);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(self->evflag), 0x4);
   }
   return 0;
 }
@@ -197,8 +198,8 @@ void factory_test_host_task_loop(FactoryTestHost *self)
     uint8_t  line_buf[80];
   } frame_;
 
-  eventflag_wai_flg(self->evflag, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(self->evflag, 1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->evflag), 1, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->evflag), 1);
   factory_test_host_init_jig_pins(self);
   factory_test_host_alloc_osd(self);
   factory_test_host_clear_osd(self);
@@ -270,9 +271,9 @@ void factory_test_host_enter_if_active(FactoryTestHost *self)
  * @end */
 void factory_test_host_trigger_and_wait(FactoryTestHost *self)
 {
-  set_flg_obj(self->evflag, 0x1);
-  eventflag_clr_flg(self->evflag, 2);
-  eventflag_wai_flg(self->evflag, 2, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evflag), 0x1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->evflag), 2);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->evflag), 2, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   return;
 }
 
@@ -2685,10 +2686,10 @@ uint32_t factory_test_host_send_cpucom_cmd(FactoryTestHost *self,uint8_t cmd_id)
   iVar1 = cpucom_channel_mgr_get_instance();
   uVar3 = *(uint32_t *)(iVar1 + 0x28);
   piVar2 = *(int **)(iVar1 + 0x14);
-  eventflag_clr_flg(self->evflag,4);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->evflag), 4);
   write_byte_to_virtual_object(piVar2,0,1);
   cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(piVar2), (char *)&self->iface_vtable);
-  twai_flg_obj(self->evflag,4,(void *)0x0,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)(void *)(self->evflag), 4, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
   check_kernel_call_success_10459fea(0xc8);
   cpucom_cam_cmd_0xa4((CpucomCameraChannel *)(uintptr_t)((int *)(uVar3)), (uint32_t)(cmd_id));
   return 0;

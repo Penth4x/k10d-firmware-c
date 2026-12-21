@@ -12,6 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x10430548) overlaps instruction at (ram,0x10430546)
     */
 
@@ -36,10 +37,10 @@ uint32_t mode_ctrl_on_event(int param_1,int param_2,uint32_t *param_3)
        * -> bit 0x4). The decompiler merged both cases into one arm setting only 0x4, losing the 0x2
        * case. The waiter (check_bit2_of_field_at_offset_0x7c) OR-waits on mask 0x6 and discriminates
        * on which bit (returns (flgptn & 4)==0), so the two events steer different downstream paths. */
-      set_flg_obj((uint32_t *)(param_1 + 0x7c), 0x2);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 0x2);
     }
     else if (param_2 == 0x10003) {
-      set_flg_obj((uint32_t *)(param_1 + 0x7c), 0x4);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 0x4);
     }
     else if (param_2 == 0x50000) {
       mode_ctrl_process_event(param_1,param_3);

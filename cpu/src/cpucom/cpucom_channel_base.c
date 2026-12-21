@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "rtos_mutex.h"
 #include "cpucom_channel_base.h"
@@ -24,7 +25,7 @@ uint32_t cpucom_ch_base_init(CpucomChannelBase *self)
 {
   CpucomMsg *msg;
   rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(void *)&self->lock_obj[1]), 1, 1);
-  wait_flg_obj((char *)(void *)self->event_flg, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)(void *)self->event_flg), 0);
   msg = (CpucomMsg *)heap_alloc((void *)sizeof(CpucomMsg));
   if (msg != NULL) {
     cpucom_msg_new(msg, 0);
@@ -320,7 +321,7 @@ CpucomChannelBase *cpucom_ch_base_new(CpucomChannelBase *self, uint32_t rx_size,
     self->tx_size = tx_size;
     self->tx_msg = NULL;
     async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)self->lock_obj);
-    cls_105a2af8_new((cls_105a2af8 *)(void *)self->event_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(void *)self->event_flg));
     self->rx_mutex = NULL;
     self->tx_mutex = NULL;
     self->registry = NULL;
@@ -371,7 +372,7 @@ void cpucom_ch_base_delete(CpucomChannelBase *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7bf0u/*ROM*/;
     self->reply_vtable = 0x105a7c80u/*ROM*/;
-    cls_105a2af8_delete((cls_105a2af8 *)(void *)self->event_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)(void *)self->event_flg), 2);
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)self->lock_obj, 2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(void *)&self->reply_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);

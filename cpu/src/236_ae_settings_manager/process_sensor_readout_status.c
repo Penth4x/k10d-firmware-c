@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
 
@@ -64,7 +65,7 @@ int process_sensor_readout_status(int param_1)
         *(uint32_t *)(param_1 + 0x214) = uVar3;
         return 0;
       }
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), (uint)(0xffffffff));
       iVar4 = *(int *)(param_1 + 0x48);
       uVar5 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(iVar1));
       uVar3 = aligned_pool_buf_get_size((AlignedPoolBuf *)(uintptr_t)((int *)(iVar1)));
@@ -76,8 +77,8 @@ int process_sensor_readout_status(int param_1)
       if (extraout_r4 != 0) {
         frame_.uStack_c = 0;
         do {
-          eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
-          eventflag_clr_flg((uint32_t *)(param_1 + 0x34),frame_.uStack_c);
+          rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), 0xf000000, (uint32_t *)(void *)(&frame_.uStack_c), _DAT_105a2af0/*ROM*/);
+          rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34)), frame_.uStack_c);
         } while ((frame_.uStack_c & 0xe000000) == 0);
         playback_catalog_finish_op((PlaybackImageCatalog *)(uintptr_t)(*(uint32_t *)(param_1 + 0x48)));
         iVar1 = 1;

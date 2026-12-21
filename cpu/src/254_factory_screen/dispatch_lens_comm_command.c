@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
@@ -413,10 +414,10 @@ LAB_104e8dbe:
       iVar6 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
       iVar6 = *(int *)(iVar6 + 0xc);
       puVar3 = &param_1->field_0x188;
-      eventflag_clr_flg(puVar3,0x40);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
       rtos_msg_task_send((RtosMsgTask *)(iVar6 + 8), (char *)(iVar11 + 8), 0x2);
-      eventflag_wai_flg(puVar3,0x40,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar3,0x40);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x40, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
       cVar1 = *(char *)(*(int *)(iVar11 + 0x7f8) + 0x216c);
       if (cVar1 != '\0') {
         iVar6 = camera_settings_mgr_get_instance();

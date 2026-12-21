@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"
 
@@ -21,7 +22,7 @@ void cls_105b9674_delete(cls_105b9674 *param_1,uint param_2)
     param_1->field_0x4 = 0x105b96ac/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105b96c4/*ROM*/);
     dcf_reply_buf_delete((DcfReplyBuf *)&param_1->field_0x38,2);
-    cls_105a2af8_delete(&param_1->field_0x24,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x24), 2);
     rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t validate_and_set_flag_on_event(cls_10599b14 *param_1,uint32_t param_2,int *param_3)
 
 {
@@ -37,6 +38,6 @@ uint32_t validate_and_set_flag_on_event(cls_10599b14 *param_1,uint32_t param_2,i
   default:
     return 0;
   }
-  set_flg_obj(&param_1->field_0x18, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x18), bit);
   return 0;
 }

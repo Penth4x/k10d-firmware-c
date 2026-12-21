@@ -14,12 +14,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t call_helper_with_zero_flag_1041b732(void *param_1)
 
 {
   uint32_t uStack_c;
   
   uStack_c = 0;
-  eventflag_wai_flg((uint32_t *)((int)param_1 + 0x84),1,&uStack_c,500);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x84)), 1, (uint32_t *)(void *)(&uStack_c), 500);
   return uStack_c;
 }

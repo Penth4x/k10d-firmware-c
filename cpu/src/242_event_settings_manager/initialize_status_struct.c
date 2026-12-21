@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "camera_settings_mgr.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
@@ -33,7 +34,7 @@ uint32_t initialize_status_struct(int param_1, uint32_t param_x1)
   nv_settings_mgr_get_block1(*(NvSettingsMgr **)(param_1 + 0xc));
   uVar2 = FUN_10520adc();
   *(uint32_t *)(param_1 + 0x1c) = uVar2;
-  wait_flg_obj((char *)(param_1 + 0x10),0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)(param_1 + 0x10)), 0);
   iVar1 = cpucom_channel_mgr_get_instance();
   *(uint32_t *)(param_1 + 0x18) = *(uint32_t *)(iVar1 + 8);
   return 1;

@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t startup_completion_to_flag(int param_1,int param_2)
 
 {
@@ -34,6 +35,6 @@ uint32_t startup_completion_to_flag(int param_1,int param_2)
   else {
     return 0;
   }
-  set_flg_obj((uint32_t *)(param_1 + 0x38), pat);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x38)), pat);
   return 0;
 }

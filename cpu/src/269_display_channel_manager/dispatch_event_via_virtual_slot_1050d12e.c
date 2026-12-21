@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -72,11 +73,11 @@ uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int 
     puVar2 = (uint32_t *)(param_1 + 0x68);
     _cfg_48.uStack_10 = 0;
     _cfg_48.pvStack_44 = param_2;
-    eventflag_clr_flg(puVar2,0x100000);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x100000);
     rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x54) + 8), &_cfg_48.iStack_1c, 0x2);
     uVar3 = 1;
-    eventflag_wai_flg(puVar2,0x100000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar2,0x100000);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x100000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x100000);
     virtual_destructor_free_10428222(&_cfg_48.iStack_1c,2);
   }
   return uVar3;

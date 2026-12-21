@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 
 uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
@@ -22,8 +23,8 @@ uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
 {
   initialize_object_state_1041ad18((cls_1059cbf0 *)param_1);
   rtos_alarm_create((RtosAlarm *)(&param_1->field_0x90));
-  wait_flg_obj(&param_1->field_0xc4,0);
-  wait_flg_obj(&param_1->field_0xcc,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xc4), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xcc), 0);
   param_1->field_0xd4 = param_1->field_0x4c + 0x68;
   param_1->field_0xd8 = param_1->field_0x4c + 0x6c;
   param_1->field_0xdc = param_1->field_0x4c + 0x70;

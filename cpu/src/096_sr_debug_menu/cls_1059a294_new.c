@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_heap_pool.h"
 
@@ -33,11 +34,11 @@ uint32_t * cls_1059a294_new(cls_1059a294 *_self_p1)
     param_1[2] = uVar2;
     param_1[3] = 0;
     param_1[4] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 5));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 5)));
     iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     param_1[3] = *(uint32_t *)(iVar3 + 0x18);
     param_1[4] = *(uint32_t *)(iVar3 + 100);
-    wait_flg_obj(param_1 + 5,0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(param_1 + 5), 0);
   }
   return param_1;
 }

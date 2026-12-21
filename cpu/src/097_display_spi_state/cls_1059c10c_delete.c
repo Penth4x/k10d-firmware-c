@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "irq_dispatcher.h"
 
@@ -32,9 +33,9 @@ void cls_1059c10c_delete(cls_1059c10c *param_1,uint param_2)
     lens_fw_update_teardown((int)((uint32_t)param_1 + 0x1588),0x9,0x8,(void *)free_heap_if_flag_set_1041a740,0);
     rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x5a0), 2);
     rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x598), 2);
-    cls_105a2af8_delete(&param_1[1].field_0x590,2);
-    cls_105a2af8_delete(&param_1[1].field_0x588,2);
-    cls_105a2af8_delete(&param_1[1].field_0x580,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1[1].field_0x590), 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1[1].field_0x588), 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1[1].field_0x580), 2);
     cls_105d54e0_delete((cls_105d54e0 *)&param_1[1].field_0x504,2);
     free_heap_if_flag_set_10513bb2(&param_1[1].field_0x3c2,2);
     free_heap_if_flag_set_10513bb2(&param_1[1].field_0x280,2);

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_batt_channel.h"
 #include "cpucom_batt_info.h"
 #include "cpucom_channel_mgr.h"
@@ -30,7 +31,7 @@ BatteryMonitor * battery_monitor_new(BatteryMonitor *self)
     self->batt_ch = (CpucomBattChannel *)0x0;
     self->listener = (void *)0x0;
     self->muted = 0;
-    cls_105a2af8_new(&self->ack_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->ack_flg));
   }
   return self;
 }
@@ -51,7 +52,7 @@ void battery_monitor_delete(BatteryMonitor *self,uint param_2)
     self->vtable = 0x105b6e5c/*ROM*/;
     self->vtable_listener = 0x105b6e9c/*ROM*/;
     self->vtable_reply = 0x105b6ebc/*ROM*/;
-    cls_105a2af8_delete((uint32_t *)&self->ack_flg,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_reply,0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_listener,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
@@ -73,7 +74,7 @@ uint32_t battery_monitor_init(BatteryMonitor *self)
   int iVar2;
   void *pvVar3;
   
-  wait_flg_obj((uint32_t *)&self->ack_flg,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 0);
   iVar2 = cpucom_channel_mgr_get_instance();
   pvVar3 = *(void **)(iVar2 + 0x24);
   self->batt_ch = (CpucomBattChannel *)pvVar3;
@@ -145,7 +146,7 @@ uint32_t battery_monitor_on_batt_event(BatteryMonitor *self,int param_2)
     cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
     cpucom_batt_get_info(self->batt_ch,acStack_14);
     cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)self->batt_buf);
-    set_flg_obj((uint32_t *)&self->ack_flg, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 0x1);
     piVar2 = (int *)self->listener;
     if ((piVar2 != (int *)0x0) && (self->muted == '\0')) {
       iVar4 = *piVar2;
@@ -175,7 +176,7 @@ uint32_t battery_monitor_on_batt_reply(BatteryMonitor *self,int param_2)
     cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
     cpucom_batt_get_info(self->batt_ch,acStack_14);
     cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)self->batt_buf);
-    set_flg_obj((uint32_t *)&self->ack_flg, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 0x1);
     piVar2 = (int *)self->listener;
     if ((piVar2 != (int *)0x0) && (self->muted == '\0')) {
       iVar4 = *piVar2;
@@ -398,10 +399,10 @@ int battery_monitor_poll_sync(BatteryMonitor *self)
 {
   int iVar1;
   
-  eventflag_clr_flg((uint32_t *)&self->ack_flg,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 1);
   iVar1 = cpucom_batt_send_cmd(self->batt_ch,(char *)&self->vtable_reply,1,0);
   if (iVar1 != 0) {
-    iVar1 = (int)twai_flg_obj((uint32_t *)&self->ack_flg,1,(void *)0x0,1000);
+    iVar1 = (int)rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 1, (uint32_t *)(void *)((void *)0x0), 1000);
   }
   return iVar1;
 }

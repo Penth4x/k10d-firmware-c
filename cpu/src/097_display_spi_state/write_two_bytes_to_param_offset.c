@@ -14,9 +14,10 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void write_two_bytes_to_param_offset(void *param_1)
 
 {
-  eventflag_clr_flg((uint32_t *)((int)param_1 + 0xc4),2);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0xc4)), 2);
   return;
 }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "service_ctrl.h"
 #include "ura2_menu_screen.h"
@@ -27,11 +28,11 @@ AfPintDispScreen *af_pint_disp_screen_new(AfPintDispScreen *self)
     rtos_task_new((RtosTask *)(&self->task));
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b2ed8/*ROM*/;
     *(uint32_t *)((char *)self + 0x5c) = (uint32_t)(uintptr_t)&DAT_105b2f08/*ROM*/;
-    cls_105a2af8_new(&self->wake_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->wake_flg));
     self->monitor_done = 0;
     self->exit_mode = 0;
     self->next_screen = 0;
-    wait_flg_obj(&self->wake_flg, 0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&self->wake_flg), 0);
     rtos_task_alloc_and_create((RtosTask *)(&self->task), 0x10, 0x1000, 4);
   }
   return self;
@@ -51,7 +52,7 @@ void af_pint_disp_screen_delete(AfPintDispScreen *self, uint flags)
   if (self != (AfPintDispScreen *)0x0) {
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b2ed8/*ROM*/;
     *(uint32_t *)((char *)self + 0x5c) = (uint32_t)(uintptr_t)&DAT_105b2f08/*ROM*/;
-    cls_105a2af8_delete(&self->wake_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->wake_flg), 2);
     rtos_task_delete((RtosTask *)(&self->task), 0);
     svc_screen_base_delete(&self->base, 0);
     if ((flags & 1) != 0) {
@@ -142,7 +143,7 @@ AfPintDispScreen *af_pint_disp_screen_on_enter(AfPintDispScreen *self)
   svc_screen_enable_display(&self->base);
   self->next_screen = 0;
   self->monitor_done = 0;
-  set_flg_obj((uint32_t *)&self->wake_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->wake_flg), 0x1);
   return self;
 }
 
@@ -183,8 +184,8 @@ void af_pint_disp_screen_task_loop(AfPintDispScreen *self)
 
   do {
     do {
-      eventflag_wai_flg((uint32_t *)&self->wake_flg, 1, &flg_bits, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg((uint32_t *)&self->wake_flg, flg_bits);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)&self->wake_flg), 1, (uint32_t *)(void *)(&flg_bits), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->wake_flg), flg_bits);
     } while ((flg_bits & 1) == 0);
     af_pint_disp_screen_run_monitor(self);
     self->monitor_done = 1;

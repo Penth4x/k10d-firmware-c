@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void build_and_send_event_packet_104f83ee(int param_1,uint32_t param_2,uint16_t param_3,uint16_t param_4,int param_5,
@@ -59,10 +60,10 @@ void build_and_send_event_packet_104f83ee(int param_1,uint32_t param_2,uint16_t 
   _cfg_34.uStack_24 = param_2;
   _cfg_34.uStack_20 = param_3;
   _cfg_34.uStack_1c = param_2;
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   apply_param_struct_to_object((int)(*(uint32_t *)(param_1 + 0x2c)),(char *)(param_1 + 4),(int *)(&_cfg_34.uStack_34));
-  eventflag_wai_flg(puVar1,1,&_cfg_34.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_34.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   reset_object_three_fields(*(uint32_t *)(param_1 + 0x2c));
   return;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
 
@@ -21,7 +22,7 @@ uint32_t init_object_subfields_103b8a18(cls_10594c54 *param_1)
 
 {
   rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0x10,0x2000,4);
-  wait_flg_obj(&param_1->field_0x48,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x48), 0);
   rtos_alarm_create((RtosAlarm *)(&param_1->field_0x40));
   return 1;
 }

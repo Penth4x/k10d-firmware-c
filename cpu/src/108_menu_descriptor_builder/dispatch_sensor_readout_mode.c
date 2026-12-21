@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_camera_channel.h"
@@ -156,10 +157,10 @@ LAB_1042a008:
     break;
   case 7:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 2);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x18),1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x18)), 1);
     iVar3 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),(char *)(param_1 + 8),0x18);
     if (iVar3 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x18),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x18)), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       cpucom_pkt_z_new((CpucomPktZ *)(uintptr_t)(&frame_.obj_18));
       cpucom_status_get_pkt_z((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0xc)),&frame_.obj_18);
       uVar7 = cpucom_pkt_z_get_field((CpucomPktZ *)(uintptr_t)(&frame_.obj_18), 2);

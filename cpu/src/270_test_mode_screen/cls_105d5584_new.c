@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 
@@ -41,7 +42,7 @@ uint32_t * cls_105d5584_new(uint32_t *obj)
     obj[0x16] = 0;
     obj[0x17] = 0;
     rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(obj + 0x18)));
-    cls_105a2af8_new((cls_105a2af8 *)(obj + 0x1a));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(obj + 0x1a)));
     *(uint8_t *)(obj + 0x20) = 0;
     *(uint8_t *)((int)obj + 0x81) = 0;
   }

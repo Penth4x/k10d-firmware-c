@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "dcf_settings_proxy.h"
 
 void init_object_with_three_queries(int param_1)
@@ -32,7 +33,7 @@ void init_object_with_three_queries(int param_1)
   
   uStack_c = 0;
   puVar1 = (uint32_t *)(param_1 + 0x2c);
-  bVar6 = eventflag_wai_flg(puVar1,2,&uStack_c,iRam105a2af4);
+  bVar6 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 2, (uint32_t *)(void *)(&uStack_c), iRam105a2af4);
   if (!bVar6) {
     iVar2 = dcf_settings_proxy_get_instance();
     iVar3 = dcf_settings_proxy_get_slot_field_a((DcfSettingsProxy *)(uintptr_t)iVar2,*(uint32_t *)(param_1 + 0x68));
@@ -50,9 +51,9 @@ void init_object_with_three_queries(int param_1)
       iVar2 = dcf_settings_proxy_get_slot_state((DcfSettingsProxy *)(uintptr_t)iVar2,*(uint32_t *)(param_1 + 0x68));
       *(int *)(param_1 + 0x84) = iVar2;
       *(bool *)(param_1 + 0x80) = iVar2 != 0;
-      set_flg_obj(puVar1, 0x1);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(puVar1), 0x1);
     }
-    set_flg_obj(puVar1, 0x2);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(puVar1), 0x2);
   }
   return;
 }

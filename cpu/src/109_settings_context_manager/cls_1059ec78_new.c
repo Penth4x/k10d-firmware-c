@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "fat_geom_req.h"
 
 /* WARNING: Instruction at (ram,0x1042e130) overlaps instruction at (ram,0x1042e12e)
@@ -27,7 +28,7 @@ uint32_t * cls_1059ec78_new(uint32_t *param_1)
     param_1[3] = 0;
     param_1[4] = 0;
     fat_geom_req_new((FatGeomReq *)(uintptr_t)(param_1 + 5));
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 0xb)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 0xb))));
     param_1[0xd] = 0;
   }
   return param_1;

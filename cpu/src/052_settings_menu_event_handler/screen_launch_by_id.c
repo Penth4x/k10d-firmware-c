@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 
@@ -128,7 +129,7 @@ void screen_launch_by_id(cls_10594c54 *param_1)
               (iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x10)))[6].adj,*(uint16_t *)&param_1->field_0x5c
               );
   }
-  eventflag_clr_flg(&param_1->field_0x48,0xffffffff);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x48), 0xffffffff);
   param_1->field_0x54 = 0;
   return;
 }

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "ui_mode_subsys_mgr.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -30,18 +31,18 @@ uint32_t set_mode_state_flag(int param_1,int param_2,int param_3)
   cVar1 = *(char *)(*(int *)(iVar2 + 4) + 0x35);
   if (param_2 == 0) {
     if (((cVar1 == '\x01') || (param_3 != 0)) && (iVar2 = call_single_helper_104185ec(), iVar2 == 0)) {
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),8);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 8);
       dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130002,0);
-      uVar3 = eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+      uVar3 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 8, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
       *(uint8_t *)(param_1 + 0x151f) = 0;
       return uVar3;
     }
     return iVar2;
   }
   if ((cVar1 == '\0') || (param_3 != 0)) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),4);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 4);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130001,0);
-    uVar3 = eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),4,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+    uVar3 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 4, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     *(uint8_t *)(param_1 + 0x151f) = 1;
     return uVar3;
   }

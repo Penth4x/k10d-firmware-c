@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void poll_flag_and_dispatch_1040ac98(cls_10599b14 *param_1)
@@ -28,9 +29,9 @@ void poll_flag_and_dispatch_1040ac98(cls_10599b14 *param_1)
   do {
     do {
       puVar1 = &param_1->field_0x60;
-      set_flg_obj(puVar1, 0x2);
-      eventflag_wai_flg(puVar1,1,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar1,uStack_c);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(puVar1), 0x2);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), uStack_c);
     } while ((uStack_c & 1) == 0);
     init_three_stage_sequence(param_1);
   } while( true );

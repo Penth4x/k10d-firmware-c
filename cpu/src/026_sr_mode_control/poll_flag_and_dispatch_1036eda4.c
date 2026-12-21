@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void poll_flag_and_dispatch_1036eda4(cls_10557f3c *sr_ctrl)
@@ -28,9 +29,9 @@ void poll_flag_and_dispatch_1036eda4(cls_10557f3c *sr_ctrl)
   do {
     do {
       flg_ptr = &sr_ctrl->field_0xbc;
-      set_flg_obj(flg_ptr, 0x2);
-      eventflag_wai_flg(flg_ptr, 1, &wai_result, _DAT_105a2af0 /* ROM wait-mode constant */);
-      eventflag_clr_flg(flg_ptr, wai_result);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(flg_ptr), 0x2);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(flg_ptr), 1, (uint32_t *)(void *)(&wai_result), _DAT_105a2af0 /* ROM wait-mode constant */);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(flg_ptr), wai_result);
     } while ((wai_result & 1) == 0);
     init_three_buffer_slots((int)(sr_ctrl));
   } while (true);

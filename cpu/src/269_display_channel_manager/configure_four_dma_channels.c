@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 
@@ -59,10 +60,10 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     puVar3 = (uint32_t *)(param_1 + 0x68);
     _cfg_3c.uStack_30 = 0;
     _cfg_3c.iStack_3c = iVar1;
-    eventflag_clr_flg(puVar3,0x20000);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x20000);
     rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x34) + 8), &_cfg_3c.iStack_3c, 0x2);
-    eventflag_wai_flg(puVar3,0x20000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar3,0x20000);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x20000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x20000);
     _cfg_3c.iStack_28 = *(int *)(param_1 + 0x5c) +
                 ((*(ushort *)(iVar2 + 0x6a6) + 1 & 0xfffffffe) + 2) * 0x780;
     _cfg_3c.sStack_20 = (*(ushort *)(iVar2 + 0x6a8) & 0xfffe) - 4;
@@ -78,10 +79,10 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.iStack_3c = iVar1;
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     _cfg_3c.uStack_1c = param_2;
-    eventflag_clr_flg(puVar3,0x80000);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_3c.iStack_3c, 0x2);
-    eventflag_wai_flg(puVar3,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar3,0x80000);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     *param_3 = (uint)_cfg_3c.uStack_18;
     _cfg_3c.uStack_10 = 0x48000000;
     _cfg_3c.uStack_16 = 6;
@@ -90,10 +91,10 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.iStack_3c = iVar1;
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     _cfg_3c.uStack_1c = param_4;
-    eventflag_clr_flg(puVar3,0x80000);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_3c.iStack_3c, 0x2);
-    eventflag_wai_flg(puVar3,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar3,0x80000);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     *param_5 = (uint)_cfg_3c.uStack_18;
     _cfg_3c.uStack_16 = 6;
     _cfg_3c.uStack_1c = param_6;
@@ -102,10 +103,10 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.uStack_30 = 0;
     _cfg_3c.iStack_3c = iVar1;
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
-    eventflag_clr_flg(puVar3,0x80000);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_3c.iStack_3c, 0x2);
-    eventflag_wai_flg(puVar3,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar3,0x80000);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     *param_7 = (uint)_cfg_3c.uStack_18;
     virtual_destructor_free_10428222(&_cfg_3c.iStack_3c,2);
   }

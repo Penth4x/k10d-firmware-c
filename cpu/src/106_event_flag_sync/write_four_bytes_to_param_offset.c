@@ -14,11 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void write_four_bytes_to_param_offset(int param_1)
 
 {
-  eventflag_wai_flg((uint32_t *)(param_1 + 8),4,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 8)), 4, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   return;
 }

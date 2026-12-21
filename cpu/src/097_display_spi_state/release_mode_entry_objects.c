@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
@@ -52,7 +53,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
       if ((*(char *)(param_1 + 0x92) != '\0') || (*(char *)(param_1 + 0x93) != '\0')) {
         return 0;
       }
-      set_flg_obj((uint32_t *)(param_1 + 0x1538), 0x200);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x200);
       iVar9 = *(int *)(param_1 + 0x1504);
       while (iVar9 != 0) {
         check_kernel_call_success_10459fea(0x32);
@@ -63,7 +64,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
         check_kernel_call_success_10459fea(0x32);
         uVar10 = *(uint *)(param_1 + 0x1530);
       }
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x1538),0x200);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x200);
       iVar9 = *(int *)(param_1 + 0x1500);
       while (iVar9 != 0) {
         check_kernel_call_success_10459fea(0x32);
@@ -240,7 +241,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
         uVar10 = *(uint *)(param_1 + 0x1530);
       }
       *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xffdfffff;
-      set_flg_obj((uint32_t *)(param_1 + 0x1538), 0x80);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x80);
     }
   }
   *(uint32_t *)(param_1 + 0x15d0) = 100;

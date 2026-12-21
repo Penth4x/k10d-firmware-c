@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "gpio_pin_driver.h"
 
 /* WARNING: Instruction at (ram,0x1041174e) overlaps instruction at (ram,0x1041174c)
@@ -46,13 +47,13 @@ void toggle_state_machine(void *param_1,int param_2)
   else if (*(char *)((int)param_1 + 0x7c) == '\0') {
     *(uint8_t *)((int)param_1 + 0x7c) = 1;
     if (*(char *)((int)param_1 + 0xc0) == '\0') {
-      eventflag_clr_flg((uint32_t *)((int)param_1 + 0x74),1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x74)), 1);
       *(uint32_t *)((int)param_1 + 0x70) = 0;
       gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x44)));
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[8].fn)
                 (*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[8].adj,10,1,0);
-      twai_flg_obj((uint32_t *)((int)param_1 + 0x74),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x74)), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[5].fn)(*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[5].adj);
     }
@@ -64,20 +65,20 @@ void toggle_state_machine(void *param_1,int param_2)
       call_helper_with_two_twos((char *)(*(uint32_t *)((int)param_1 + 100)));
       apply_range_swap_if_inverted(*(void **)((int)param_1 + 100),0,0x457,0x30a);
       puVar2 = (uint32_t *)((int)param_1 + 0x74);
-      eventflag_clr_flg(puVar2,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[8].fn)
                 (*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[8].adj,0x9c4,1,0);
-      twai_flg_obj(puVar2,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[5].fn)(*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[5].adj);
       call_single_helper_1043ed1e(*(uint32_t *)((int)param_1 + 100));
       apply_range_swap_if_inverted(*(void **)((int)param_1 + 100),0,0x457,999);
-      eventflag_clr_flg(puVar2,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[8].fn)
                 (*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[8].adj,0x5dc,1,0);
-      twai_flg_obj(puVar2,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[5].fn)(*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[5].adj);
       call_single_helper_1043ed1e(*(uint32_t *)((int)param_1 + 100));

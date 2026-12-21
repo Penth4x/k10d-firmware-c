@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "irq_dispatcher.h"
 
 /* WARNING: Struct "cls_105d5104": ignoring multiple overlapping fields */
@@ -21,7 +22,7 @@ void cls_105d5104_delete(cls_105d5104 *param_1,uint param_2)
     param_1->field_0x0 = (uintptr_t)((void *)0x105d5104/*ROM*/);
     param_1->field_0x4 = 0x105d5144/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105d5164/*ROM*/);
-    cls_105a2af8_delete(&param_1->field_0x1c,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x1c), 2);
     irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x8,0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);

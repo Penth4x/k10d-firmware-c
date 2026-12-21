@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
 #include "osd_blitter.h"
@@ -51,14 +52,14 @@ uint32_t dispatch_mode_transition_request_1042e26c(int param_1,uint32_t param_2,
     }
     else if (cVar1 == '\x01') {
       settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), 1);
       *(uint32_t *)(param_1 + 0x14) = 1;
       *(uint32_t *)(param_1 + 0x18) = 3;
       iVar3 = **(int **)(param_1 + 0x10);
       (((vtbl_entry*)(iVar3))[14].fn)
                 ((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar3))[14].adj,param_1 + 8,0,
                  (uint32_t *)(param_1 + 0x14));
-      twai_flg_obj((uint32_t *)(param_1 + 0x2c),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       uVar4 = 0;
     }
     else {

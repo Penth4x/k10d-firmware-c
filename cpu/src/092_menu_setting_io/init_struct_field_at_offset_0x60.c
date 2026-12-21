@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_struct_field_at_offset_0x60(int param_1)
@@ -22,6 +23,6 @@ void init_struct_field_at_offset_0x60(int param_1)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  eventflag_wai_flg((uint32_t *)(param_1 + 0x60),2,&uStack_c,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x60)), 2, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
   return;
 }

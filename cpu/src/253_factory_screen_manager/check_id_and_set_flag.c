@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t check_id_and_set_flag(cls_105c1610 *param_1,int param_2,int param_3)
 
 {
@@ -21,14 +22,14 @@ uint32_t check_id_and_set_flag(cls_105c1610 *param_1,int param_2,int param_3)
    * Original disasm (0x104e8082) raises a DIFFERENT bit each: 0xf00003->0x20, 0x600001->0x40,
    * 0xf0000a->0x10 (the latter only when field_0x180 == param_3). */
   if (param_2 == 0xf00003) {
-    set_flg_obj(&param_1->field_0x188, 0x20);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x188), 0x20);
   }
   else if (param_2 == 0x600001) {
-    set_flg_obj(&param_1->field_0x188, 0x40);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x188), 0x40);
   }
   else if (param_2 == 0xf0000a) {
     if ((int)param_1->field_0x180 == param_3) {
-      set_flg_obj(&param_1->field_0x188, 0x10);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x188), 0x10);
     }
   }
   return 0;

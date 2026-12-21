@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_batt_channel.h"
 #include "cpucom_batt_info.h"
 #include "cpucom_channel_mgr.h"
@@ -39,8 +40,8 @@ void extract_eight_byte_record(int param_1,uint8_t *param_2)
   uStack_c = 0;
   iVar1 = cpucom_batt_send_cmd((CpucomBattChannel *)(uintptr_t)((int *)(iVar4)),(char *)(param_1 + 4),(int)(0),(uint8_t)(0));
   if (iVar1 != 0) {
-    eventflag_wai_flg((uint32_t *)(param_1 + 0x28),8,&uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x28)), 8, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x28)), uStack_c);
     cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar4),acStack_18);
     uVar2 = cpucom_batt_get_active_level((CpucomBattInfo *)(uintptr_t)(acStack_18));
     *param_2 = (char)uVar2;

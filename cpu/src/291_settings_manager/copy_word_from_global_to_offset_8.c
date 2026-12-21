@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_channel_mgr.h"
 
 uint32_t copy_word_from_global_to_offset_8(cls_1061e19c *param_1)
@@ -22,6 +23,6 @@ uint32_t copy_word_from_global_to_offset_8(cls_1061e19c *param_1)
   
   iVar1 = cpucom_channel_mgr_get_instance();
   param_1->field_0x8 = *(uint32_t *)(iVar1 + 0x20);
-  wait_flg_obj(&param_1->field_0xc,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xc), 0);
   return 1;
 }

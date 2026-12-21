@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_d1_packet.h"
@@ -1848,7 +1849,7 @@ char cpucom_cam_dispatch_reply(CpucomCameraChannel *self, char cmd_byte)
     }
     idx++;
   }
-  set_flg_obj(self->event_flg, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x2);
   return match;
 }
 
@@ -1892,10 +1893,10 @@ int cpucom_cam_send_cmd(CpucomCameraChannel *self, void *reply_ctx, int cmd_idx,
     cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(cpucom_get_tx_buf(self)));
     cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(self->reply_ctx));
     cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1060000);
-    eventflag_clr_flg(self->event_flg, 3);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(self->event_flg), 3);
     ok = (int)cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
     if (ok != 0) {
-      twai_flg_obj(self->event_flg, 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)(self->event_flg), 2, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       if (rx_buf != 0) {
         const vtbl_entry *vt = *(const vtbl_entry *const *)self;
         vt[6].fn((uint8_t *)self + vt[6].adj, rx_buf,

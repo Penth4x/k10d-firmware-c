@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "playback_image_catalog.h"
 #include "media_root_mgr.h"
@@ -30,7 +31,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
     *param_1 = 0x10599b14/*ROM*/;
     param_1[5] = 0x10599b34/*ROM*/;
     piVar3 = param_1 + 6;
-    cls_105a2af8_new((cls_105a2af8 *)piVar3);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)piVar3));
     param_1[8] = 0;
     param_1[9] = 0;
     param_1[10] = 0;
@@ -47,7 +48,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
     param_1[0x16] = 0;
     *(uint16_t *)(param_1 + 0x17) = 0;
     *(uint16_t *)((int)param_1 + 0x5e) = 0;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x18));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x18)));
     *(uint8_t *)(param_1 + 0x1a) = 0;
     *(uint8_t *)((int)param_1 + 0x69) = 0;
     *(uint16_t *)((int)param_1 + 0x6a) = 0;
@@ -66,13 +67,13 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
       param_1[10] = *(uint32_t *)(iVar2 + 4);
     }
     if (*piVar3 == 0) {
-      wait_flg_obj(piVar3,0);
+      rtos_event_flag_create_auto((RtosEventFlag *)(void *)(piVar3), 0);
     }
     if (param_1[0xb] == 0) {
       iVar2 = media_root_mgr_get_instance();
       param_1[0xb] = *(uint32_t *)(iVar2 + 4);
     }
-    wait_flg_obj(param_1 + 0x18,2);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(param_1 + 0x18), 2);
     rtos_task_alloc_and_create((RtosTask *)(param_1 + 1),0x10,0x1000,4);
   }
   return param_1;

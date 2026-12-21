@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_ae_ram_dump.h"
 #include "cpucom_status_channel.h"
 
@@ -29,8 +30,8 @@ int read_twenty_byte_buffer(int param_1,uint8_t *param_2)
   uStack_c = 0;
   iVar1 = cpucom_status_request_pkt((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),(char *)(param_1 + 4),10);
   if (iVar1 != 0) {
-    eventflag_wai_flg((uint32_t *)(param_1 + 0x28),4,&uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x28),uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x28)), 4, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x28)), uStack_c);
     cpucom_ae_ram_dump_new((CpucomAeRamDump *)(uintptr_t)(acStack_20));
     cpucom_status_get_pkt_j((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_20);
     uVar2 = cpucom_ae_ram_dump_get_field((CpucomAeRamDump *)(uintptr_t)((int)(acStack_20)), (int)(0));

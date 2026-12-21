@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "ui_screen_base.h"
 #include "async_listener_slot.h"
 
@@ -32,8 +33,8 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
   
   uStack_c = 0;
   do {
-    eventflag_wai_flg(&param_1->field_0x18,0xffffffff,&uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(&param_1->field_0x18,uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0x18), 0xffffffff, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x18), uStack_c);
     if ((uStack_c & 1) == 0) {
       if ((uStack_c & 2) == 0) {
         if ((uStack_c & 4) == 0) {

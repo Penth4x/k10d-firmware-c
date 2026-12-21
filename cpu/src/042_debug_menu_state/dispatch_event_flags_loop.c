@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 
 /* WARNING: Instruction at (ram,0x1039e1d2) overlaps instruction at (ram,0x1039e1d0)
@@ -40,8 +41,8 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
   do {
     puVar8 = &uStack_c;
     pvVar9 = (void*)(_DAT_105a2af0/*ROM*/);
-    eventflag_wai_flg(&param_1->field_0xcc,0xfffffdff,puVar8,(int)_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(&param_1->field_0xcc,uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0xcc), 0xfffffdff, (uint32_t *)(void *)(puVar8), (int)_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0xcc), uStack_c);
     param_1->field_0x40 = 0;
     param_1->field_0x3c = 0;
     if ((uStack_c & 0x400) != 0) {

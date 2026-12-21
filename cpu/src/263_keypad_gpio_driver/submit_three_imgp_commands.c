@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void submit_three_imgp_commands(int param_1,int *param_2)
@@ -43,11 +44,11 @@ void submit_three_imgp_commands(int param_1,int *param_2)
   _cfg_1c.uStack_10 = *(uint16_t *)(piVar2 + 6);
   _cfg_1c.uStack_e = *(uint16_t *)(param_2 + 1);
   puVar3 = (uint32_t *)(param_1 + 0x2c);
-  eventflag_clr_flg(puVar3,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
   iVar1 = param_1 + 4;
   imgp_b_program_and_start_104fe680((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(iVar1),(uint32_t *)(&_cfg_1c.iStack_1c));
-  eventflag_wai_flg(puVar3,1,&_cfg_1c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar3,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
   imgp_a_stop_and_reset(*(uint32_t *)(param_1 + 0x24));
   _cfg_1c.iStack_1c = piVar2[2];
   _cfg_1c.uStack_18 = (uint16_t)((int)(uint)*(ushort *)(piVar2 + 4) >> 1);
@@ -66,17 +67,17 @@ void submit_three_imgp_commands(int param_1,int *param_2)
     _cfg_1c.uStack_10 = (uint16_t)((int)(uint)*(ushort *)(piVar2 + 6) >> 1);
   }
   _cfg_1c.uStack_e = *(uint16_t *)((int)param_2 + 6);
-  eventflag_clr_flg(puVar3,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
   imgp_b_program_and_start_104fe680((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(iVar1),(uint32_t *)(&_cfg_1c.iStack_1c));
-  eventflag_wai_flg(puVar3,1,&_cfg_1c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar3,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
   imgp_a_stop_and_reset(*(uint32_t *)(param_1 + 0x24));
   _cfg_1c.iStack_1c = piVar2[3];
   _cfg_1c.uStack_e = *(uint16_t *)(param_2 + 2);
-  eventflag_clr_flg(puVar3,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
   imgp_b_program_and_start_104fe680((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(iVar1),(uint32_t *)(&_cfg_1c.iStack_1c));
-  eventflag_wai_flg(puVar3,1,&_cfg_1c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar3,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
   imgp_a_stop_and_reset(*(uint32_t *)(param_1 + 0x24));
   return;
 }

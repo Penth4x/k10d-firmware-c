@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void build_and_send_two_param_blocks_105044a6(int param_1,int *param_2,int *param_3,int param_4,uint8_t param_5)
@@ -157,18 +158,18 @@ void build_and_send_two_param_blocks_105044a6(int param_1,int *param_2,int *para
   _cfg_84.uStack_24 = param_5;
   puVar2 = (uint32_t *)(param_1 + 0x2c);
   _cfg_84.uStack_23 = 0;
-  eventflag_clr_flg(puVar2,3);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 3);
   iVar1 = param_1 + 4;
   build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(void *)(iVar1),(int *)(&_cfg_84.uStack_84));
   build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(void *)(iVar1),(int *)(&_cfg_84.uStack_48));
-  eventflag_wai_flg(puVar2,2,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar2,2);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
   configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
   _cfg_84.iStack_44 = param_2[3];
   _cfg_84.iStack_38 = param_3[3];
   build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(void *)(iVar1),(int *)(&_cfg_84.uStack_48));
-  twai_flg_obj(puVar2,3,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar2,3);
+  rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar2), 3, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 3);
   configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
   configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
   return;

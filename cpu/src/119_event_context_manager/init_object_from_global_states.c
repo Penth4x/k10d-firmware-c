@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "camera_settings_mgr.h"
@@ -43,7 +44,7 @@ uint32_t init_object_from_global_states(void *param_1)
   iVar1 = cpucom_cam_ctrl_mgr_instance();
   *(uint32_t *)((int)param_1 + 0x28) = *(uint32_t *)(iVar1 + 4);
   *(uint32_t *)((int)param_1 + 0x34) = *(uint32_t *)(iVar1 + 8);
-  wait_flg_obj((char *)((int)param_1 + 0x38),0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)((int)param_1 + 0x38)), 0);
   rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)((int)param_1 + 0x48)), 1, 0x1f);
   return uVar2;
 }

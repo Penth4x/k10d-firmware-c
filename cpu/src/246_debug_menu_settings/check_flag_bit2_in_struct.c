@@ -12,6 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool check_flag_bit2_in_struct(int param_1)
@@ -20,7 +21,7 @@ bool check_flag_bit2_in_struct(int param_1)
   uint uStack_c;
   
   uStack_c = 0;
-  eventflag_wai_flg((uint32_t *)(param_1 + 0x2b60),5,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x2b60),uStack_c);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2b60)), 5, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2b60)), uStack_c);
   return (uStack_c & 4) == 0;
 }

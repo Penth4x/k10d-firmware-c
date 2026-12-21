@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "cpucom_cam_ctrl_mgr.h"
 
@@ -73,8 +74,8 @@ LAB_10419a4c:
       } while (*(int *)(param_1 + 0x1504) != 2);
     }
     if (bVar2) {
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x1548),(uint)(1));
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x1548),(uint)(2));
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1548)), (uint)(1));
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1548)), (uint)(2));
       iVar3 = cpucom_cam_ctrl_mgr_instance();
       uVar4 = cpucom_cam_ctrl_send_ctrl_78_7a((CpucomCamCtrl *)(uintptr_t)((int)(*(uint32_t *)(iVar3 + 4))),(char *)(param_1 + 0x40),(int)(uVar4));
       check_kernel_call_success_10459fea(0x12c);

@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_color_lut_loader.h"
 #include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
@@ -147,7 +148,7 @@ ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
     self->release_ctx = (void *)0x0;
     self->display_mode_mgr = (void *)0x0;
     self->cpucom_transport = (void *)0x0;
-    cls_105a2af8_new((cls_105a2af8 *)self->done_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->done_flg));
     self->blink_timer_state = 0;
     self->blink_counter = 0;
     words[0x15] = 0;
@@ -201,7 +202,7 @@ void service_ctrl_delete(ServiceCtrl *self, uint flags)
     words[0] = 0x105a9068/*ROM*/;
     words[1] = 0x105a90a0/*ROM*/;
     words[2] = 0x105a90b8/*ROM*/;
-    cls_105a2af8_delete((void *)self->done_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((void *)self->done_flg), 2);
     irq_source_slot_delete((IrqSourceSlot *)(words + 2), 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(words + 1), 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
@@ -217,7 +218,7 @@ void service_ctrl_delete(ServiceCtrl *self, uint flags)
  * @end */
 uint32_t service_ctrl_init(ServiceCtrl *self)
 {
-  wait_flg_obj((char *)self->done_flg, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)self->done_flg), 0);
   return 1;
 }
 
@@ -258,11 +259,11 @@ uint32_t svc_ctrl_on_cpucom_event(ServiceCtrl *self, int arg2)
 {
   if (arg2 <= 0x1050007) {
     if (arg2 >= 0x1050001) {
-      set_flg_obj(self->done_flg, 0x1);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(self->done_flg), 0x1);
     }
   }
   else if (arg2 == 0x1070001) {
-    set_flg_obj(self->done_flg, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(self->done_flg), 0x1);
   }
   else if (arg2 == 0x1140002) {
     self->cancel_flag = 1;
@@ -297,7 +298,7 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
     else {
       if (99 < step) {
         gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->blink_flag);
-        set_flg_obj(self->done_flg, 0x2);
+        rtos_event_flag_set((RtosEventFlag *)(void *)(self->done_flg), 0x2);
         goto done;
       }
       timeout = 100;
@@ -316,7 +317,7 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
     else {
       if (99 < step) {
         gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->blink_flag);
-        set_flg_obj(self->done_flg, 0x2);
+        rtos_event_flag_set((RtosEventFlag *)(void *)(self->done_flg), 0x2);
         goto done;
       }
       timeout = 0x28;
@@ -501,9 +502,9 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   svc_settings_sync_and_save_all(self);
 
   /* Clear +0x44 bit 1, send CPUCOM cmd 0x66 via 10462a46, wait +0x44 bit 1 */
-  eventflag_clr_flg(self->done_flg, 1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->done_flg), 1);
   cpucom_svc_cmd_0x66((CpucomSvcChannel *)self->cpucom_drv, (char *)self->listener_cb);
-  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)(void *)(self->done_flg), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
 
   /* Refresh working copy & update +0x3c display/mode mgr */
   settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
@@ -519,9 +520,9 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
 void svc_cpu_adj_flg_clear(ServiceCtrl *self)
 
 {
-  eventflag_clr_flg(self->done_flg, 1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(self->done_flg), 1);
   cpucom_svc_cmd_0x65((CpucomSvcChannel *)self->cpucom_drv, (char *)self->listener_cb);
-  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)(void *)(self->done_flg), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
 }
 
 /* @k10d eeprom_svc_clear_iccd_pint @ 0x1046da02
@@ -1135,10 +1136,10 @@ int svc_transport_read_companion_chunk(ServiceCtrl *self, void *arg2)
 {
   int ok;
 
-  eventflag_clr_flg(self->done_flg,1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg,1);
   ok = cpucom_svc_read_companion_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(int *)arg2);
   if (ok != 0) {
-    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return ok;
 }
@@ -1206,10 +1207,10 @@ int svc_transport_write_companion_chunk(ServiceCtrl *self, void *arg2)
 {
   int ok;
 
-  eventflag_clr_flg(self->done_flg,1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg,1);
   ok = cpucom_svc_write_companion_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,arg2);
   if (ok != 0) {
-    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return ok;
 }
@@ -1269,10 +1270,10 @@ int svc_eeprom_raw_read(ServiceCtrl *self, void *arg2, uint32_t arg3)
 {
   int ok;
 
-  eventflag_clr_flg(self->done_flg,1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg,1);
   ok = cpucom_svc_read_eeprom_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
   if (ok != 0) {
-    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return ok;
 }
@@ -1338,10 +1339,10 @@ int svc_eeprom_raw_write(ServiceCtrl *self, void *arg2, uint32_t arg3)
 {
   int ok;
 
-  eventflag_clr_flg(self->done_flg,1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg,1);
   ok = cpucom_svc_write_eeprom_chunk((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb,(uint *)arg2,(int)arg3);
   if (ok != 0) {
-    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return ok;
 }
@@ -1401,10 +1402,10 @@ int svc_eeprom_commit_reload(ServiceCtrl *self)
 {
   int ok;
 
-  eventflag_clr_flg(self->done_flg,1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg,1);
   ok = cpucom_svc_cmd_0x64((CpucomSvcChannel *)self->cpucom_drv,self->listener_cb);
   if (ok != 0) {
-    twai_flg_obj(self->done_flg,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return ok;
 }
@@ -2158,13 +2159,13 @@ uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self)
   check_kernel_call_success_10459fea(0xa);
 
   gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->blink_flag);
-  eventflag_clr_flg(self->done_flg, 2);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg, 2);
   self->blink_counter = 0;
 
   /* Start 100-step ramp: vtable[8](0x14, 1, 0) on blink timer sub-object */
   blink_timer_start_ramp(self, 0x14, 1, 0);
 
-  twai_flg_obj(self->done_flg, 2, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg, 2, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
 
   /* Stop ramp: vtable[5]() on blink timer sub-object */
   blink_timer_stop_ramp(self);
@@ -2254,10 +2255,10 @@ void svc_vlens_set_ctrl_mode(ServiceCtrl *self, int arg2)
 void svc_cpucom_send_cmd_0x0b_sync(ServiceCtrl *self)
 
 {
-  eventflag_clr_flg(self->done_flg, 1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg, 1);
   write_byte_to_virtual_object((int *)(uintptr_t)self->cpucom_transport, 0xb, 1);
   cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)((int *)self->cpucom_transport), (char *)self->listener_cb);
-  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
 }
 
 /* @k10d svc_lens_fw_poll_ready_and_init @ 0x10470784
@@ -2438,10 +2439,10 @@ void svc_ctrl_post_display_event(ServiceCtrl *self, uint32_t event_id)
  * @end */
 void svc_ctrl_set_mode_flag_02(ServiceCtrl *self, int enable)
 {
-  eventflag_clr_flg(self->done_flg, 1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg, 1);
   write_byte_to_virtual_object((int *)self->cpucom_transport, 2, (uint)(enable != 0));
   cpucom_cmd02_channel_send((CpucomCmd02Channel *)self->cpucom_transport, (char *)self->listener_cb);
-  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
   return;
 }
 
@@ -2461,10 +2462,10 @@ void svc_ctrl_set_mode_flag_02(ServiceCtrl *self, int enable)
  * @end */
 void svc_ctrl_set_mode_flag_0a(ServiceCtrl *self, int enable)
 {
-  eventflag_clr_flg(self->done_flg, 1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg, 1);
   write_byte_to_virtual_object((int *)self->cpucom_transport, 10, (uint)(enable != 0));
   cpucom_cmd02_channel_send((CpucomCmd02Channel *)self->cpucom_transport, (char *)self->listener_cb);
-  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
   return;
 }
 
@@ -2483,10 +2484,10 @@ void svc_ctrl_set_mode_flag_0a(ServiceCtrl *self, int enable)
  * @end */
 void svc_ctrl_set_mode_flag_0d(ServiceCtrl *self, int enable)
 {
-  eventflag_clr_flg(self->done_flg, 1);
+  rtos_event_flag_clear((RtosEventFlag *)self->done_flg, 1);
   write_byte_to_virtual_object((int *)self->cpucom_transport, 0xd, (uint)(enable != 0));
   cpucom_cmd02_channel_send((CpucomCmd02Channel *)self->cpucom_transport, (char *)self->listener_cb);
-  twai_flg_obj(self->done_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_and((RtosEventFlag *)self->done_flg, 1, (uint32_t *)0x0, _DAT_105a2af0/*ROM*/);
   return;
 }
 

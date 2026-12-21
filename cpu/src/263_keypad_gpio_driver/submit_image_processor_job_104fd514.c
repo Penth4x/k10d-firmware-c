@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void submit_image_processor_job_104fd514(int param_1,uint32_t *param_2)
@@ -41,10 +42,10 @@ void submit_image_processor_job_104fd514(int param_1,uint32_t *param_2)
   _cfg_1c.uStack_10 = *(uint16_t *)(param_2 + 3);
   _cfg_1c.uStack_e = *(uint16_t *)((int)param_2 + 0xe);
   puVar1 = (uint32_t *)(param_1 + 0x2c);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   imgp_b_program_and_start_104fe680((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(uint32_t *)(&_cfg_1c.uStack_1c));
-  eventflag_wai_flg(puVar1,1,&_cfg_1c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   imgp_a_stop_and_reset(*(uint32_t *)(param_1 + 0x24));
   return;
 }

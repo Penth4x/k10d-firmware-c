@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x104fd3fa) overlaps instruction at (ram,0x104fd3f8)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -88,10 +89,10 @@ void submit_image_processor_job_104fd2c8(int param_1,int *param_2)
   _cfg_38.iStack_14 = param_2[9];
   _cfg_38.iStack_10 = param_2[10];
   puVar4 = (uint32_t *)(param_1 + 0x2c);
-  eventflag_clr_flg(puVar4,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar4), 1);
   imgp_a_program_and_start_104fe526((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(uint32_t *)(&_cfg_38.uStack_38));
-  eventflag_wai_flg(puVar4,1,&_cfg_38.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar4,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar4), 1, (uint32_t *)(void *)(&_cfg_38.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar4), 1);
   if ((*param_2 == 2) || (*param_2 == 3)) {
     uVar2 = get_field_at_offset_c_104fe502(*(int *)(param_1 + 0x24));
     *(short *)(param_2 + 0xc) = (short)uVar2;

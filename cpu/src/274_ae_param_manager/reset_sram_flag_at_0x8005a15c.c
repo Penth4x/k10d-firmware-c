@@ -12,9 +12,10 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t reset_sram_flag_at_0x8005a15c(void)
 
 {
-  wait_flg_obj((void *)0x8005a15c/*SDRAM*/,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((void *)0x8005a15c/*SDRAM*/), 0);
   return 1;
 }

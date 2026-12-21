@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
@@ -39,7 +40,7 @@ ServiceMenuHost *svc_menu_host_new(ServiceMenuHost *self)
     self->sub_vt_30 = (uint32_t)(uintptr_t)&DAT_105b2c98/*ROM*/;
     self->sub_vt_34 = (uint32_t)(uintptr_t)&DAT_105b2cb8/*ROM*/;
     *(uint32_t *)((char *)self + 0x44) = (uint32_t)(uintptr_t)&DAT_105b2cf8/*ROM*/;
-    cls_105a2af8_new(&self->evflag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->evflag));
     self->timer_fired = 0;
     self->active_screen = (void *)0x0;
     self->state_58 = 0;
@@ -72,7 +73,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
     self->sub_vt_34 = (uint32_t)(uintptr_t)&DAT_105b2cb8/*ROM*/;
     *(uint32_t *)((char *)self + 0x44) = (uint32_t)(uintptr_t)&DAT_105b2cf8/*ROM*/;
     key_record_delete(&self->key_record, 2);
-    cls_105a2af8_delete(&self->evflag, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->evflag), 2);
     rtos_alarm_delete(&self->timer, 0);
     cls_1059e128_delete((cls_1059e128 *)self, 0);
     if ((flags & 1) != 0) {
@@ -99,7 +100,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
 uint32_t svc_menu_host_init(ServiceMenuHost *self)
 {
   rtos_task_alloc_and_create((RtosTask *)(&self->task), 0xf, 0x1800, 4);
-  wait_flg_obj(&self->evflag, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&self->evflag), 0);
   rtos_alarm_create(&self->timer);
   self->active_screen = (void *)(uintptr_t)fw_ver_screen_get_instance();
   return 1;
@@ -198,7 +199,7 @@ uint32_t svc_menu_host_post_keys(ServiceMenuHost *self, const KeyRecord *src)
     self->key_record.changed[idx] = src->changed[idx];
     rem = idx;
   } while (idx != 0);
-  set_flg_obj((uint32_t *)&self->evflag, 0x4);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->evflag), 0x4);
   return 1;
 }
 
@@ -271,7 +272,7 @@ void svc_menu_host_set_timer_flag(ServiceMenuHost *self)
  * @end */
 void svc_menu_host_request_exit(ServiceMenuHost *self)
 {
-  set_flg_obj((uint32_t *)&self->evflag, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->evflag), 0x1);
 }
 
 /* @k10d svc_menu_host_stub_noop_b @ 0x104861b2
@@ -333,8 +334,8 @@ void svc_menu_host_task_loop(ServiceMenuHost *self)
   svc_menu_host_enter_mode(self, self->boot_mode);
   flg_bits = 0;
   while (true) {
-    eventflag_wai_flg((uint32_t *)&self->evflag, 7, &flg_bits, _DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)&self->evflag, flg_bits);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)&self->evflag), 7, (uint32_t *)(void *)(&flg_bits), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evflag), flg_bits);
     if ((flg_bits & 1) != 0) {
       break;
     }

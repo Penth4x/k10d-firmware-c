@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
 
 {
@@ -46,6 +47,6 @@ uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
   if ((iVar3 != 0) && (status != (uint32_t *)0x0)) {
     status[0xc] |= bit;
   }
-  set_flg_obj(&param_1->field_0x328, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x328), bit);
   return 0;
 }

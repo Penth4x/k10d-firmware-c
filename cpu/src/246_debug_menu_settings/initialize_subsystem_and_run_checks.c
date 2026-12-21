@@ -18,13 +18,14 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t initialize_subsystem_and_run_checks(int param_1)
 
 {
   int iVar1;
   
   *(uint8_t *)(param_1 + 0x2b5c) = 1;
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x2b60),(uint)(0xffffffff));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2b60)), (uint)(0xffffffff));
   *(uint8_t *)(param_1 + 0x2b6d) = 0;
   iVar1 = ensure_buffer_allocated(param_1);
   if (iVar1 != 0) {

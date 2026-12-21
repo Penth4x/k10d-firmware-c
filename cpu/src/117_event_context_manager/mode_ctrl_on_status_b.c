@@ -11,9 +11,10 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void mode_ctrl_on_status_b(int param_1)
 
 {
-  set_flg_obj((uint32_t *)(param_1 + 0x7c), 0x200);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x7c)), 0x200);
   return;
 }

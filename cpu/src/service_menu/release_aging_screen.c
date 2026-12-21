@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "service_ctrl.h"
 #include "svc_screen_base.h"
@@ -27,10 +28,10 @@ ReleaseAgingScreen *release_aging_screen_new(ReleaseAgingScreen *self)
     rtos_task_new((RtosTask *)self->base.task_base);
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3928/*ROM*/;
     self->base.task_vtable = (uint32_t)(uintptr_t)&DAT_105b3958/*ROM*/;
-    cls_105a2af8_new((cls_105a2af8 *)self->base.wake_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->base.wake_flg));
     self->base.done_flag = 0;
     self->fast_mode = 0;
-    wait_flg_obj(self->base.wake_flg, 0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(self->base.wake_flg), 0);
     rtos_task_alloc_and_create((RtosTask *)self->base.task_base, 0x10, 0x1000, 4);
   }
   return self;
@@ -50,7 +51,7 @@ void release_aging_screen_delete(ReleaseAgingScreen *self, uint flags)
   if (self != (ReleaseAgingScreen *)0x0) {
     self->base.vtable = (uint32_t)(uintptr_t)&DAT_105b3928/*ROM*/;
     self->base.task_vtable = (uint32_t)(uintptr_t)&DAT_105b3958/*ROM*/;
-    cls_105a2af8_delete((cls_105a2af8 *)self->base.wake_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)self->base.wake_flg), 2);
     rtos_task_delete((RtosTask *)self->base.task_base, 0);
     svc_screen_base_delete((SvcScreenBase *)self, 0);
     if ((flags & 1) != 0) {
@@ -118,7 +119,7 @@ ReleaseAgingScreen *release_aging_screen_on_enter(ReleaseAgingScreen *self)
   svc_screen_reset_repeat((SvcScreenBase *)self);
   svc_screen_enable_display((SvcScreenBase *)self);
   self->base.done_flag = 0;
-  set_flg_obj(self->base.wake_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->base.wake_flg), 0x1);
   return self;
 }
 
@@ -154,8 +155,8 @@ void release_aging_screen_task_loop(ReleaseAgingScreen *self)
   wake_mask = 0;
   do {
     do {
-      eventflag_wai_flg(self->base.wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(self->base.wake_flg, wake_mask);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->base.wake_flg), 1, (uint32_t *)(void *)(&wake_mask), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(self->base.wake_flg), wake_mask);
     } while ((wake_mask & 1) == 0);
     release_aging_screen_run(self);
     self->base.done_flag = 1;

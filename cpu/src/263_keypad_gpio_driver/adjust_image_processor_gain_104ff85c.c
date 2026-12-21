@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
@@ -93,10 +94,10 @@ else {
     }
     puVar4 = (uint32_t *)(param_1 + 0x3c);
     _cfg_3c.uStack_1c = uVar5;
-    eventflag_clr_flg(puVar4,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar4), 1);
     configure_object_with_mode_flags(*(int *)(param_1 + 0x30),param_1 + 4,&_cfg_3c.uStack_3c);
-    eventflag_wai_flg(puVar4,1,&_cfg_3c.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar4,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar4), 1, (uint32_t *)(void *)(&_cfg_3c.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar4), 1);
     reset_object_fields_and_call_vtable(*(uint32_t *)(param_1 + 0x30));
     uVar3 = *(uint *)(param_1 + 0x24);
     if (0x27f < *(ushort *)(param_2 + 4)) {
@@ -147,10 +148,10 @@ else {
   _cfg_6c.auStack_6c[0] = *param_2;
   puVar4 = (uint32_t *)(param_1 + 0x3c);
   _cfg_6c.uStack_4c = uVar5;
-  eventflag_clr_flg(puVar4,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar4), 1);
   configure_object_with_mode_flags(*(int *)(param_1 + 0x30),param_1 + 4,&_cfg_6c.auStack_6c[0]);
-  eventflag_wai_flg(puVar4,1,&_cfg_3c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar4,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar4), 1, (uint32_t *)(void *)(&_cfg_3c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar4), 1);
   reset_object_fields_and_call_vtable(*(uint32_t *)(param_1 + 0x30));
   return;
 }

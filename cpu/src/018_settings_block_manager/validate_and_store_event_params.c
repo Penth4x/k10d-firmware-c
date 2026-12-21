@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t validate_and_store_event_params(cls_10599c24 *event_rec, int event_id, int sub_id)
 {
   uint32_t n;
@@ -35,7 +36,7 @@ uint32_t validate_and_store_event_params(cls_10599c24 *event_rec, int event_id, 
     break;
   }
   if (ok) {
-    set_flg_obj((uint32_t *)0x80018088/*SDRAM*/, 1u << n);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)0x80018088/*SDRAM*/), 1u << n);
   }
   return 0;
 }

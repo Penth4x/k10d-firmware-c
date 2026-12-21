@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "fat_geom_req.h"
 
 void cls_1059ec78_delete(cls_1059ec78 *param_1, uint param_2)
@@ -18,7 +19,7 @@ void cls_1059ec78_delete(cls_1059ec78 *param_1, uint param_2)
   if (param_1 != (cls_1059ec78 *)0x0) {
     param_1->field_0x0 = 0x1059ec78/*ROM*/;
     param_1->field_0x8 = 0x1059ecb0/*ROM*/;
-    cls_105a2af8_delete(((char *)param_1 + 0x2c),2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(((char *)param_1 + 0x2c)), 2);
     fat_geom_req_delete((FatGeomReq *)(uintptr_t)(((char *)param_1 + 0x14)), 2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     cls_1059e87c_delete(&param_1->base_1059e87c,0);

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "service_registry.h"
 
 cls_105ba0cc * cls_105ba124_new(cls_105ba124 *param_1)
@@ -25,10 +26,10 @@ cls_105ba0cc * cls_105ba124_new(cls_105ba124 *param_1)
     cls_105bb0b8_new((cls_105bb0b8 *)((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 889));
     cls_105bb0b8_new((cls_105bb0b8 *)((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 897));
     ((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))))[905] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 906));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 906)));
     ((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))))[909] = 0;
     ((uint8_t *)(((cls_105ba0cc *)(param_1 + 2))))[3637] = 0;
-    wait_flg_obj(((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 906),0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 906)), 0);
     pvVar1 = (void *)service_registry_get_instance();
     uVar2 = service_registry_lookup(pvVar1,0xcd);
     *(uint32_t *)((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 908) = uVar2;

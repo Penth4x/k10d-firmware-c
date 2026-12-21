@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 
 /* WARNING: Instruction at (ram,0x10419716) overlaps instruction at (ram,0x10419714)
@@ -83,11 +84,11 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   _cfg_5c.iStack_3c = param_3;
   _cfg_5c.iStack_38 = param_3;
   _cfg_5c.iStack_34 = param_3;
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),0x100);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 0x100);
   iVar5 = **(int **)(param_1 + 0x4c);
   (((vtbl_entry*)(iVar5))[10].fn)
             ((int)*(int **)(param_1 + 0x4c) + (int)((vtbl_entry*)(iVar5))[10].adj,&_cfg_5c.auStack_5c[0]);
-  eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),0x100,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 0x100, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   cVar1 = _cfg_5c.cStack_30;
   if (_cfg_5c.cStack_30 == '\0') {
     *(uint32_t *)(iVar2 + 0x40) = _cfg_2c.uStack_1c;

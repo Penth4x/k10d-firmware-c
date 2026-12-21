@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "object_base.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
@@ -80,7 +81,7 @@ uint32_t * cls_10564150_new(cls_10564150 *_self_p1)
     *(uint8_t *)(param_1 + 0x31) = 0;
     *(uint8_t *)((int)param_1 + 0xc5) = 0;
     param_1[0x32] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x33));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x33)));
     *(uint8_t *)(param_1 + 0x35) = 0;
     *(uint8_t *)((int)param_1 + 0xd5) = 0;
     *(uint8_t *)((int)param_1 + 0xd6) = 0;

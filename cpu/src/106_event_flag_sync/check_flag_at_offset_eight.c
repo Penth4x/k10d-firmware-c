@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint check_flag_at_offset_eight(int param_1)
 
 {
@@ -21,6 +22,6 @@ uint check_flag_at_offset_eight(int param_1)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  bVar1 = eventflag_wai_flg((uint32_t *)(param_1 + 8),4,&uStack_c,iRam105a2af4);
+  bVar1 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 8)), 4, (uint32_t *)(void *)(&uStack_c), iRam105a2af4);
   return (uint)bVar1;
 }

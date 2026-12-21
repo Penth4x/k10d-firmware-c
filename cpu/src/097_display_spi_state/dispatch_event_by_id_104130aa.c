@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x104130c2) overlaps instruction at (ram,0x104130c0)
     */
 
@@ -101,7 +102,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
         }
         return 0;
       }
-      set_flg_obj((uint32_t *)&param_1[1].field_0x580, 0x40);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x40);
       iVar2 = 0x1540;
     }
   }
@@ -195,6 +196,6 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
   case 0xf0000b: bit = 0x4000; break;
   default: bit = 0x8000; break;          /* 0xf00006, 0xf00007 */
   }
-  set_flg_obj((uint32_t *)((int)&param_1->field_0x0 + iVar2), bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)&param_1->field_0x0 + iVar2)), bit);
   return 0;
 }

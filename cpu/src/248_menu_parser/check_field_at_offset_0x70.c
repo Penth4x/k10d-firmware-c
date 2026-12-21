@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Struct "cls_105bb0ec": ignoring overlapping field "field_0x8" */
 
 bool check_field_at_offset_0x70(cls_105bb0ec *param_1)
@@ -20,6 +21,6 @@ bool check_field_at_offset_0x70(cls_105bb0ec *param_1)
 {
   int iVar1;
   
-  iVar1 = eventflag_clr_flg((void *)(param_1->field_0x70), 0xffffffff);
+  iVar1 = rtos_event_flag_clear((RtosEventFlag *)(void *)((void *)(param_1->field_0x70)), 0xffffffff);
   return iVar1 != 0;
 }

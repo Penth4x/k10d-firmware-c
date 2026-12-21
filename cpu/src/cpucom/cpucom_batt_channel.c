@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
@@ -124,14 +125,14 @@ uint32_t cpucom_batt_send_cmd(CpucomBattChannel *self, void *req_ctx, int cmd_se
     cpucom_msg_set_data_ptr((CpucomMsg *)(uintptr_t)(self->tx_msg), (void *)(uintptr_t)(tx_buf));
     cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(self->tx_msg), (void *)self->reply_ctx);
     cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(self->tx_msg), 0x1020001);
-    eventflag_clr_flg(self->event_flg, 1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(self->event_flg), 1);
     sent = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)(uintptr_t)self->tx_msg));
     if (sent == 0) {
       async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, 0x1020001, 0);
       async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, 0x01020002, 0);
     }
     else {
-      twai_flg_obj(self->event_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)(self->event_flg), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       async_listener_slot_notify((AsyncListenerSlot *)self->lock_obj, 0x1020001, 1);
       ok = 1;
     }
@@ -144,7 +145,7 @@ uint32_t cpucom_batt_send_cmd(CpucomBattChannel *self, void *req_ctx, int cmd_se
  * @end */
 uint32_t cpucom_batt_signal_tx_done(CpucomBattChannel *self)
 {
-  set_flg_obj(self->event_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x1);
   return 0;
 }
 
@@ -170,7 +171,7 @@ char cpucom_batt_dispatch_cmd_letter(CpucomBattChannel *self, char cmd_letter)
     cpucom_batt_update_cached_info(self, (const void *)(uintptr_t)rx_buf);
     async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01020002, 0);
   }
-  set_flg_obj(self->event_flg, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x2);
   return matched;
 }
 

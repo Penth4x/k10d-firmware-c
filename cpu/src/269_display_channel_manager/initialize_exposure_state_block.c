@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "dcf_file_info.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -35,13 +36,13 @@ bool initialize_exposure_state_block(int param_1,int param_2,int param_3)
   *(short *)(param_1 + 0x1c0) = (short)*(uint32_t *)(*(int *)(param_2 + 0xe4) + 0x500);
   *(short *)(param_1 + 0x1c2) = (short)*(uint32_t *)(*(int *)(param_2 + 0xe4) + 0x504);
   puVar1 = (uint32_t *)(param_1 + 0x328);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   iVar2 = **(int **)(param_1 + 0x2fc);
   (((vtbl_entry*)(iVar2))[5].fn)
             ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 4,
              param_1 + 0x94);
-  eventflag_wai_flg(puVar1,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   iVar2 = 0;
   if (*(int *)(param_1 + 0x8c) < 2) {
     iVar2 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;

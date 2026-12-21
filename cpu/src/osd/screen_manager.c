@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "rtos_task.h"
@@ -63,7 +64,7 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
     get_lens_fw_update_status((char *)self->sub_dc, 2, 0x1c, (vec_ctor_fn)cpucom_body_status_new);
     get_lens_fw_update_status((char *)self->sub_114, 2, 0x4c, (vec_ctor_fn)cpucom_lens_info_new);
     rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->lock_sem));
-    cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->wake_flg));
     /* Initialize 15 segment bytes x 4 arrays */
     for (i = 0; i < 15; i++) {
       self->seg_prev[i]    = 0xff;
@@ -94,7 +95,7 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     self->vtable = 0x105a8b34u;
     self->observer_vtable = 0x105a8b74u;
     self->task_vtable = 0x105a8b94u;
-    cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)self->wake_flg), 2);
     rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->lock_sem), 2);
     *uptr1 = 0;
     uptr1[1] = 0;
@@ -128,7 +129,7 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
 
   rtos_task_alloc_and_create((RtosTask *)self->task_obj, 0xc, 0x1000, 4);
   rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)self->lock_sem), 1, 0x1f);
-  wait_flg_obj((char *)self->wake_flg, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)self->wake_flg), 0);
   global_obj = (void *)service_registry_get_instance();
   val = service_registry_lookup(global_obj, 0x4c);
   self->refs[0] = (void *)val;
@@ -182,7 +183,7 @@ uint32_t screen_mgr_stub_true(void)
 bool screen_mgr_on_status_a(ScreenManager *self, int event_id)
 {
   if (event_id == 0xa0015) {
-    set_flg_obj((uint32_t *)self->wake_flg, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)self->wake_flg), 0x1);
   }
   return event_id == 0xa0015;
 }
@@ -281,8 +282,8 @@ void screen_mgr_task(ScreenManager *self)
 
   do {
     do {
-      eventflag_wai_flg((uint32_t *)self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg((uint32_t *)self->wake_flg, wake_mask);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)self->wake_flg), 1, (uint32_t *)(void *)(&wake_mask), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)self->wake_flg), wake_mask);
     } while ((wake_mask & 1) == 0);
     screen_mgr_render(self);
     screen_mgr_forward_input(self, (uint32_t)(uintptr_t)self->key_record);

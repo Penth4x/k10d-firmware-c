@@ -13,10 +13,11 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void initialize_two_sram_objects(void)
 
 {
-  cls_105a2af8_new((cls_105a2af8 *)0x8005a15c/*SDRAM*/);
+  rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)0x8005a15c/*SDRAM*/));
   prepend_to_singly_linked_list((void *)0x800133a8/*SDRAM*/);
   return;
 }

@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint poll_event_queue_for_mask(int param_1,uint param_2,int param_3)
@@ -37,11 +38,11 @@ uint poll_event_queue_for_mask(int param_1,uint param_2,int param_3)
     iVar4 = param_3;
   }
   while( true ) {
-    bVar3 = eventflag_wai_flg(*(uint32_t **)(param_1 + 0x70),param_2 | uVar1,&uStack_c,iVar4);
+    bVar3 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)(*(uint32_t **)(param_1 + 0x70)), param_2 | uVar1, (uint32_t *)(void *)(&uStack_c), iVar4);
     if (!bVar3) {
       return 0xffffffff;
     }
-    eventflag_clr_flg((uint32_t *)(*(uint32_t *)(param_1 + 0x70)),(uint)(uStack_c));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(*(uint32_t *)(param_1 + 0x70))), (uint)(uStack_c));
     iVar2 = dispatch_state_change_callbacks(param_1,uStack_c);
     if (iVar2 == 0) break;
     uStack_c = uStack_c & (uVar1 ^ 0xffffffff);

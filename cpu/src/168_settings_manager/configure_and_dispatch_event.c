@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "sd_file_info.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -47,8 +48,8 @@ uint8_t configure_and_dispatch_event(int param_1,uint16_t *param_2,uint32_t para
       (((vtbl_entry*)(iVar3))[7].fn)
                 ((int)*(int **)(param_1 + 0x60) + (int)((vtbl_entry*)(iVar3))[7].adj,param_1 + 0x20,
                  param_4);
-      eventflag_wai_flg((uint32_t *)(param_1 + 0x24),1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x24)), 1, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x24)), 1);
       decrement_counter_on_success(*(int *)(param_1 + 0x50),param_1 + 0x88);
       release_heap_block_1047c598((uint32_t)(param_1),(void *)(iVar2));
       uVar1 = *(uint8_t *)(param_1 + 0x6c);

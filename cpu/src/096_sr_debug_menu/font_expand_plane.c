@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_msg_task.h"
 
@@ -154,10 +155,10 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_20.iStack_20 = param_1;
   _cfg_20.puStack_1c = &_cfg_88.uStack_88;
   _cfg_20.puStack_14 = &_cfg_88.uStack_88;
-  eventflag_clr_flg(puVar7,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_20.iStack_20, 0x2);
-  eventflag_wai_flg(puVar7,1,&_cfg_20.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar7,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_20.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
   _cfg_88.uStack_88 = 0x11;
   _cfg_88.pvStack_74 = (void *)param_5;
   _cfg_88.pvStack_70 = (void *)0x0;
@@ -188,10 +189,10 @@ void font_expand_plane(int param_1,void *param_2,int param_3,int param_4,uint32_
   _cfg_20.iStack_20 = param_1;
   _cfg_20.puStack_1c = &_cfg_88.uStack_88;
   _cfg_20.puStack_14 = &_cfg_88.uStack_88;
-  eventflag_clr_flg(puVar7,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0xc) + 8), &_cfg_20.iStack_20, 0x2);
-  eventflag_wai_flg(puVar7,1,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar7,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
   pvVar5 = (void *)get_system_heap();
   mempool_release_block((RtosHeapPool *)pvVar5,pvVar2);
   pvVar2 = (void *)get_system_heap();

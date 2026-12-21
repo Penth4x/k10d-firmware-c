@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 #include "media_root_mgr.h"
 #include "ui_screen_base.h"
@@ -55,8 +56,8 @@ void reset_object_and_dispatch_event(cls_10596f7c *param_1,uint16_t param_2)
             ((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[19].adj,&param_1->field_0x14,param_1->field_0x40,
              &param_1->field_0x37);
   param_1->field_0x36 = 1;
-  eventflag_clr_flg(&param_1->field_0x20,0xffffffff);
-  eventflag_wai_flg((uint32_t *)&param_1->field_0x20,3,&iStack_c,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x20), 0xffffffff);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)&param_1->field_0x20), 3, (uint32_t *)(void *)(&iStack_c), _DAT_105a2af0/*ROM*/);
   if (iStack_c == 1) {
     param_1->field_0x36 = 0;
     rtos_alarm_start((RtosAlarm *)(&param_1->field_0x18),2000);

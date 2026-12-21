@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
@@ -373,10 +374,10 @@ LAB_104e9e46:
             ((int)((vtbl_entry*)(param_2[0x235]))[10].adj + (int)param_2,param_2[0x15]);
   puVar6 = (uint32_t *)(param_1 + 0x188);
   *(int **)(param_1 + 0x180) = param_2;
-  eventflag_clr_flg(puVar6,0x10);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 0x10);
   call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x2c),(int)param_2);
-  eventflag_wai_flg(puVar6,0x10,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar6,0x10);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar6), 0x10, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 0x10);
   rtos_msg_task_send((RtosMsgTask *)(param_1 + 0x10), (void *)(uintptr_t)param_3, 0x2);
   check_kernel_call_success_10459fea(0x64);
   return 0;

@@ -12,6 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
 
 {
@@ -80,6 +81,6 @@ uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
       bit = 0x800000;
     }
   }
-  set_flg_obj((uint32_t *)&param_1[1].field_0x580, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), bit);
   return 1;
 }

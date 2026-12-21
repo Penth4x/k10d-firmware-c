@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void adjust_image_processor_gain_104ffb94(int param_1,int param_2,uint32_t *param_3)
@@ -78,10 +79,10 @@ else {
     _cfg_40.uStack_2c = *(uint16_t *)(param_3 + 5);
     puVar2 = (uint32_t *)(param_1 + 0x3c);
     _cfg_40.uStack_20 = _cfg_40.uStack_c;
-    eventflag_clr_flg(puVar2,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
     configure_object_with_mode_flags(*(int *)(param_1 + 0x30),iVar1,&_cfg_40.uStack_40);
-    eventflag_wai_flg(puVar2,1,&_cfg_40.uStack_10,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar2,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_40.uStack_10), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
     if (*(ushort *)(param_2 + 0x10) < 0x280) {
       uVar3 = *(uint *)(param_1 + 0x24);
 LAB_104ffce4:
@@ -130,10 +131,10 @@ else {
       _cfg_40.uStack_20 = _cfg_40.uStack_c;
       _cfg_40.uStack_1c = 0;
       _cfg_40.uStack_1b = 0;
-      eventflag_clr_flg(puVar2,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
       configure_object_with_mode_flags(*(int *)(param_1 + 0x30),iVar1,&_cfg_40.uStack_40);
-      eventflag_wai_flg(puVar2,1,&_cfg_40.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar2,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_40.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
       param_3[3] = *(uint32_t *)(param_1 + 0x24);
       reset_object_fields_and_call_vtable(*(uint32_t *)(param_1 + 0x30));
       if ((uint)param_3[2] < *(uint *)(param_1 + 0x24)) {
@@ -144,10 +145,10 @@ else {
           }
           puVar2 = (uint32_t *)(param_1 + 0x3c);
           _cfg_40.uStack_20 = _cfg_40.uStack_c;
-          eventflag_clr_flg(puVar2,1);
+          rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
           configure_object_with_mode_flags(*(int *)(param_1 + 0x30),iVar1,&_cfg_40.uStack_40);
-          eventflag_wai_flg(puVar2,1,&_cfg_40.uStack_10,_DAT_105a2af0/*ROM*/);
-          eventflag_clr_flg(puVar2,1);
+          rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_40.uStack_10), _DAT_105a2af0/*ROM*/);
+          rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
           param_3[3] = *(uint32_t *)(param_1 + 0x24);
           reset_object_fields_and_call_vtable(*(uint32_t *)(param_1 + 0x30));
         } while (((uint)param_3[2] <= *(uint *)(param_1 + 0x24)) && (100 < _cfg_40.uStack_c));

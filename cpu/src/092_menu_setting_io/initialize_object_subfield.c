@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t initialize_object_subfield(void *param_1,uint32_t param_2,uint32_t param_3)
@@ -25,9 +26,9 @@ uint32_t initialize_object_subfield(void *param_1,uint32_t param_2,uint32_t para
   uint32_t *puVar1;
   
   puVar1 = (uint32_t *)((int)param_1 + 0x18);
-  eventflag_clr_flg(puVar1,8);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 8);
   init_object_with_two_ids_104c4668(*(uint32_t *)((int)param_1 + 0x28),param_1,param_2,param_3);
-  eventflag_wai_flg(puVar1,8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,8);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 8, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 8);
   return *(uint32_t *)((int)param_1 + 0x44);
 }

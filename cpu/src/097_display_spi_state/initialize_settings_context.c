@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "camera_settings_store.h"
 
 void initialize_settings_context(int param_1)
@@ -29,7 +30,7 @@ void initialize_settings_context(int param_1)
   pvVar2 = (void *)get_or_init_singleton_object_1051d40e();
   uVar3 = read_bounded_array_element_1051d696(pvVar2,0x18);
   update_camera_state_flags(pvVar1,0x18,uVar3 | 8);
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x1540),(uint)(0x10));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), (uint)(0x10));
   *(uint32_t *)(param_1 + 0x14f8) = *(uint32_t *)(param_1 + 0x84);
   *(uint8_t *)(param_1 + 0x14fc) = 0;
   *(uint8_t *)(param_1 + 0x14f4) = 1;

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 
 cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
@@ -45,8 +46,8 @@ cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
     ((cls_1059cbf0 *)param_1)->field98_0xb4 = 0;
     ((cls_1059cbf0 *)param_1)->field101_0xb8 = 2;
     ((cls_1059cbf0 *)param_1)->field106_0xc0 = 0;
-    cls_105a2af8_new((cls_105a2af8 *)&((cls_1059cbf0 *)param_1)->field110_0xc4);
-    cls_105a2af8_new((cls_105a2af8 *)&((cls_1059cbf0 *)param_1)->field115_0xcc);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)&((cls_1059cbf0 *)param_1)->field110_0xc4));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)&((cls_1059cbf0 *)param_1)->field115_0xcc));
     ((cls_1059cbf0 *)param_1)->field120_0xd4 = 0;
     ((cls_1059cbf0 *)param_1)->field121_0xd8 = 0;
     ((cls_1059cbf0 *)param_1)->field122_0xdc = 0;

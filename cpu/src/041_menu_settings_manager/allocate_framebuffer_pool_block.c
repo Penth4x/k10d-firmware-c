@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
@@ -25,7 +26,7 @@ uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
   uint32_t uVar2;
   
   rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0x10,0x1000,4);
-  wait_flg_obj(&param_1->field_0xcc,0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xcc), 0);
   pvVar1 = (void *)get_system_heap();
   uVar2 = mempool_get_block((RtosHeapPool *)pvVar1,(void *)0x96100,0);
   param_1->field_0x98 = uVar2;

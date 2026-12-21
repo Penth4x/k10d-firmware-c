@@ -13,9 +13,10 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void set_flag_at_offset_eight_10427ba8(void *param_1)
 
 {
-  set_flg_obj((uint32_t *)((int)param_1 + 8), 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 8)), 0x1);
   return;
 }

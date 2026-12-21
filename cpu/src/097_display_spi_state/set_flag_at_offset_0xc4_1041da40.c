@@ -6,9 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void set_flag_at_offset_0xc4_1041da40(cls_1059d1d8 *param_1)
 
 {
-  set_flg_obj((void *)&param_1->field_0xc4, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0xc4), 0x1);
   return;
 }

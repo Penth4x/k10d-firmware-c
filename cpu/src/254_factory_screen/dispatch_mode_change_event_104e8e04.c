@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_mode_change_event_104e8e04(cls_105c1610 *param_1,uint32_t param_2)
@@ -69,10 +70,10 @@ LAB_104e8ee4:
   if (bVar1) {
 LAB_104e8ee8:
     puVar3 = &param_1->field_0x188;
-    eventflag_clr_flg(puVar3,0x10);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x10);
     call_two_helpers_on_object_10514cfa(param_1->field_0x2c,param_1->field_0x180);
-    eventflag_wai_flg(puVar3,0x10,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar3,0x10);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x10, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x10);
     param_1->field_0x180 = 0;
   }
   return;

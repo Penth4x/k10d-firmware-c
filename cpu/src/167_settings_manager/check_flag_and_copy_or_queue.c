@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"
 
@@ -30,7 +31,7 @@ void check_flag_and_copy_or_queue(int param_1,int *param_2,uint32_t param_3,int 
   } frame_;
   init_object_with_three_queries((int)(param_1)/* B-3: stock r4 = param_1 */);
   frame_.uStack_c = 0;
-  bVar1 = twai_flg_obj((uint32_t *)(param_1 + 0x2c),0x80000003/*SDRAM*/,&frame_.uStack_c,iRam105a2af4);
+  bVar1 = rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), 0x80000003/*SDRAM*/, (uint32_t *)(void *)(&frame_.uStack_c), iRam105a2af4);
   if (bVar1) {
     iVar2 = 6;
     do {

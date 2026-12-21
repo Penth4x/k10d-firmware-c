@@ -12,11 +12,12 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t imgp_client_on_done(cls_105d47d4 *param_1,int param_2)
 
 {
   if (((param_2 == 0x400001) || (param_2 == 0x400003)) || (param_2 == 0x300002)) {
-    set_flg_obj((void *)&param_1->field_0x2c, 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x2c), 0x1);
   }
   return 0;
 }

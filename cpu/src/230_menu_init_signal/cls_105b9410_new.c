@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
@@ -30,7 +31,7 @@ uint32_t * cls_105b9410_new(uint32_t *param_1)
     param_1[5] = 0;
     param_1[6] = 0;
     playback_viewport_new((PlaybackViewport *)(uintptr_t)(param_1 + 7));
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1e));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x1e)));
     param_1[0x20] = 0;
     param_1[0x21] = 0;
     gui_size_new((GuiSize *)(void *)(uintptr_t)(param_1 + 0x22), 0, 0);
@@ -44,7 +45,7 @@ uint32_t * cls_105b9410_new(uint32_t *param_1)
     param_1[2] = *(uint32_t *)(iVar1 + 0x50);
     param_1[5] = *(uint32_t *)(iVar1 + 0x68);
     param_1[6] = *(uint32_t *)(iVar1 + 0x54);
-    wait_flg_obj(param_1 + 0x1e,0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(param_1 + 0x1e), 0);
   }
   return param_1;
 }

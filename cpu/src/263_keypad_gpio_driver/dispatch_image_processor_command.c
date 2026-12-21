@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x104ff4b2) overlaps instruction at (ram,0x104ff4b0)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -112,10 +113,10 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
       iVar6 = FUN_104fff0a((uint32_t)param_1, (uint)(*(uint16_t *)(puVar7 + 5)), (uint)(*(uint16_t *)((int)puVar7 + 0x16)), (int)(puVar7[8]), (uint)(puVar7[4]));   /* stack arg: stock stores it at @(r15+0, word at +0x10) */
       if (iVar6 == 0) {
         puVar9 = &param_1->field_0x3c;
-        eventflag_clr_flg(puVar9,1);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
         init_object_and_dispatch_mode(param_1->field_0x30,(int)&param_1->field_0x4,&_cfg_5c.uStack_5c);
-        eventflag_wai_flg(puVar9,1,&_cfg_5c.uStack_14,_DAT_105a2af0/*ROM*/);
-        eventflag_clr_flg(puVar9,1);
+        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar9), 1, (uint32_t *)(void *)(&_cfg_5c.uStack_14), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
         iVar6 = (*(code *)&clamp_index_to_fifteen_104fff62)(param_1,param_1->field_0x28);
       }
       puVar7[7] = iVar6;
@@ -136,10 +137,10 @@ void dispatch_image_processor_command(cls_105d49dc *param_1,int *param_2)
       _cfg_5c.uStack_24 = *(uint16_t *)(puVar9 + 5);
       _cfg_5c.uStack_22 = *(uint16_t *)((int)puVar9 + 0x16);
       puVar7 = &param_1->field_0x3c;
-      eventflag_clr_flg(puVar7,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
       configure_sensor_readout_sequence(param_1->field_0x30,&param_1->field_0x4,&_cfg_5c.uStack_38);
-      eventflag_wai_flg(puVar7,1,&_cfg_5c.uStack_14,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar7,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_5c.uStack_14), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
       uVar1 = clamp_index_to_fifteen_104fff62((uint32_t)(param_1),(int)(param_1->field_0x28));
       puVar9[7] = uVar1;
       _cfg_5c.uStack_c = 0;

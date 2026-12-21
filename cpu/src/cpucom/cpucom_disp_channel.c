@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_disp_channel.h"
@@ -152,7 +153,7 @@ char cpucom_disp_dispatch_cmd_0x07(CpucomDispChannel *self, char cmd_byte)
 {
   char match = (cmd_byte == *(char *)(0x105a7a44/*ROM*/)) ? 0 : 1;
 
-  set_flg_obj(self->event_flg, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x2);
   return match;
 }
 

@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t set_image_processor_param(cls_105d49dc *param_1,int param_2,uint32_t param_3)
 
 {
@@ -33,6 +34,6 @@ uint32_t set_image_processor_param(cls_105d49dc *param_1,int param_2,uint32_t pa
     }
     param_1->field_0x28 = param_3;
   }
-  set_flg_obj(&param_1->field_0x3c, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x3c), 0x1);
   return 0;
 }

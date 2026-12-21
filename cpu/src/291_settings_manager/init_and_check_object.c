@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_ctrl_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -21,10 +22,10 @@ int init_and_check_object(int param_1)
 {
   int iVar1;
   
-  eventflag_clr_flg((uint32_t *)(param_1 + 0xc),1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0xc)), 1);
   iVar1 = cpucom_ctrl_cmd_0x76((CpucomCtrlChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 8))), (char *)(param_1 + 4));
   if (iVar1 != 0) {
-    twai_flg_obj((uint32_t *)(param_1 + 0xc),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0xc)), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
   }
   return iVar1;
 }

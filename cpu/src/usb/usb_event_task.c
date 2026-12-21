@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "usb_event_cb_base.h"
 #include "usb_buf_util.h"
@@ -94,10 +95,10 @@ uint32_t usb_event_task_alloc_slots(UsbEventTask *self)
   uint32_t *puVar2;
   int iVar3;
 
-  puVar2 = (uint32_t *)cls_105a2af8_new((cls_105a2af8 *)0x0);
+  puVar2 = (uint32_t *)rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)0x0));
   self->evt_flag = (void *)puVar2;
   if (puVar2 != (uint32_t *)0x0) {
-    wait_flg_obj(puVar2, 0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(puVar2), 0);
     iVar3 = (int)heap_alloc_2((uint)self->max_modes << 2);
     self->mode_ids = (uint32_t *)(uintptr_t)iVar3;
     if (iVar3 != 0) {
@@ -216,7 +217,7 @@ uint32_t usb_event_task_register_mode(UsbEventTask *self, uint32_t mode_id, UsbF
  * @end */
 void usb_event_task_sig_0001(UsbEventTask *self)
 {
-  set_flg_obj(self->evt_flag, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x1);
   return;
 }
 
@@ -226,7 +227,7 @@ void usb_event_task_sig_0001(UsbEventTask *self)
  * @end */
 void usb_event_task_sig_0002(UsbEventTask *self)
 {
-  set_flg_obj(self->evt_flag, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x2);
   return;
 }
 
@@ -237,7 +238,7 @@ void usb_event_task_sig_0002(UsbEventTask *self)
 void usb_event_task_sig_0004(UsbEventTask *self, uint32_t mode)
 {
   self->pending_mode = mode;
-  set_flg_obj(self->evt_flag, 0x4);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x4);
   return;
 }
 
@@ -247,7 +248,7 @@ void usb_event_task_sig_0004(UsbEventTask *self, uint32_t mode)
  * @end */
 void usb_event_task_sig_0008(UsbEventTask *self)
 {
-  set_flg_obj(self->evt_flag, 0x8);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x8);
   return;
 }
 
@@ -258,7 +259,7 @@ void usb_event_task_sig_0008(UsbEventTask *self)
 void usb_event_task_sig_0010(UsbEventTask *self, uint32_t arg)
 {
   self->xfer_arg = arg;
-  set_flg_obj(self->evt_flag, 0x10);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x10);
   return;
 }
 
@@ -269,7 +270,7 @@ void usb_event_task_sig_0010(UsbEventTask *self, uint32_t arg)
 void usb_event_task_sig_0020(UsbEventTask *self, uint32_t arg)
 {
   self->xfer_arg = arg;
-  set_flg_obj(self->evt_flag, 0x20);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x20);
   return;
 }
 
@@ -279,7 +280,7 @@ void usb_event_task_sig_0020(UsbEventTask *self, uint32_t arg)
  * @end */
 void usb_event_task_sig_0040(UsbEventTask *self)
 {
-  set_flg_obj(self->evt_flag, 0x40);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x40);
   return;
 }
 
@@ -289,7 +290,7 @@ void usb_event_task_sig_0040(UsbEventTask *self)
  * @end */
 void usb_event_task_sig_0080(UsbEventTask *self)
 {
-  set_flg_obj(self->evt_flag, 0x80);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x80);
   return;
 }
 
@@ -303,7 +304,7 @@ void usb_event_task_sig_0100(UsbEventTask *self, uint32_t *buf, uint32_t len)
 
   uVar1 = usb_buf_copy_words32((void *)self->rx_buf, buf, len, 0x200);
   self->rx_len = uVar1;
-  set_flg_obj(self->evt_flag, 0x100);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x100);
   return;
 }
 
@@ -315,7 +316,7 @@ void usb_event_task_sig_0200(UsbEventTask *self, uint8_t ep, uint32_t arg)
 {
   self->ep_num = ep;
   self->ep_arg = arg;
-  set_flg_obj(self->evt_flag, 0x200);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x200);
   return;
 }
 
@@ -327,7 +328,7 @@ void usb_event_task_sig_0400(UsbEventTask *self, uint8_t ep, uint32_t arg)
 {
   self->ep_num = ep;
   self->ep_arg = arg;
-  set_flg_obj(self->evt_flag, 0x400);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x400);
   return;
 }
 
@@ -341,7 +342,7 @@ void usb_event_task_sig_0800(UsbEventTask *self, uint32_t *buf, uint32_t len)
 
   uVar1 = usb_buf_copy_words32(self->ctrl_buf, buf, len, 0x200);
   self->ctrl_len = uVar1;
-  set_flg_obj((uint32_t *)self->evt_flag, 0x800);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)self->evt_flag), 0x800);
   return;
 }
 
@@ -391,7 +392,7 @@ uint32_t usb_event_task_stub_zero(void)
  * @end */
 void usb_event_task_sig_1000(UsbEventTask *self)
 {
-  set_flg_obj(self->evt_flag, 0x1000);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->evt_flag), 0x1000);
   return;
 }
 
@@ -569,8 +570,8 @@ bool usb_event_task_wait_flags(UsbEventTask *self, void *out_flags, int timeout)
 {
   bool bVar1;
 
-  bVar1 = eventflag_wai_flg((uint32_t *)self->evt_flag, 0xffffffff, out_flags, timeout);
-  eventflag_clr_flg((uint32_t *)self->evt_flag, 0xffffffff);
+  bVar1 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)self->evt_flag), 0xffffffff, (uint32_t *)(void *)(out_flags), timeout);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)self->evt_flag), 0xffffffff);
   return bVar1;
 }
 

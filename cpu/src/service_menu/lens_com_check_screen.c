@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "svc_screen_base.h"
 #include "lens_com_check_screen.h"
@@ -36,9 +37,9 @@ int lens_com_check_screen_new(LensComCheckScreen *self)
     rtos_task_new((RtosTask *)self->task_base);
     self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
-    cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)self->wake_flg));
     self->done_flag = 0;
-    wait_flg_obj(self->wake_flg, 0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(self->wake_flg), 0);
     rtos_task_alloc_and_create((RtosTask *)self->task_base, 0x10, 0x1000, 4);
   }
   return (int)self;
@@ -58,7 +59,7 @@ void lens_com_check_screen_delete(LensComCheckScreen *self, uint flags)
   if (self != (LensComCheckScreen *)0x0) {
     self->vtable = ((uintptr_t)&DAT_105b2f68/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b2f98/*ROM*/);
-    cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)self->wake_flg), 2);
     rtos_task_delete((RtosTask *)self->task_base, 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((int)self), 0);
     if ((flags & 1) != 0) {
@@ -121,7 +122,7 @@ LensComCheckScreen * lens_com_check_screen_on_enter(LensComCheckScreen *self)
   svc_screen_reset_repeat((SvcScreenBase *)(uintptr_t)((int)self));
   svc_screen_enable_display((SvcScreenBase *)(uintptr_t)(self));
   self->done_flag = 0;
-  set_flg_obj(self->wake_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->wake_flg), 0x1);
   return self;
 }
 
@@ -155,8 +156,8 @@ void lens_com_check_screen_task_loop(LensComCheckScreen *self)
   wake_mask = 0;
   do {
     do {
-      eventflag_wai_flg(self->wake_flg, 1, &wake_mask, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(self->wake_flg, wake_mask);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->wake_flg), 1, (uint32_t *)(void *)(&wake_mask), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(self->wake_flg), wake_mask);
     } while ((wake_mask & 1) == 0);
     lens_com_check_screen_run_test(self);
     self->done_flag = 1;

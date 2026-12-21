@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "gui_size.h"
 #include "rtos_task.h"
 
@@ -19,7 +20,7 @@ void cls_10557f3c_delete(cls_10557f3c *param_1,uint param_2)
   if (param_1 != (cls_10557f3c *)0x0) {
     param_1->field_0x0 = (uint32_t)&DAT_10557f3c/*ROM*/;
     param_1->field_0x24 = (uint32_t)&DAT_10557fb4/*ROM*/;
-    cls_105a2af8_delete(&param_1->field_0xbc,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xbc), 2);
     gui_size_delete((GuiSize *)(void *)&param_1->field_0xa8, 2);
     cls_10559760_delete((cls_10559760 *)&param_1->field_0x80,2);
     cls_10599780_delete((cls_10599780 *)&param_1->field_0x58,2);

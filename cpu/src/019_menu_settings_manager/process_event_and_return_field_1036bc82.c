@@ -16,14 +16,15 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t process_event_and_return_field_1036bc82(void *obj, uint32_t event_id, void *sub_obj)
 
 {
-  eventflag_clr_flg((uint32_t *)0x80018088, 0x200);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 0x200);
   init_object_with_two_ids_104c478a(_DAT_8000439c, (int)obj, (uint16_t)event_id, sub_obj);
-  eventflag_wai_flg((uint32_t *)0x80018088, 0x200, NULL, _DAT_105a2af0);
-  eventflag_clr_flg((uint32_t *)0x80018088, 0x200);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 0x200, (uint32_t *)(void *)(NULL), _DAT_105a2af0);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 0x200);
   return *(uint32_t *)((int)obj + 8);
 }

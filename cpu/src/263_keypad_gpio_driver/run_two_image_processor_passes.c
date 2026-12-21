@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void run_two_image_processor_passes(int param_1,int param_2)
@@ -77,10 +78,10 @@ void run_two_image_processor_passes(int param_1,int param_2)
   puVar1 = (uint32_t *)(param_1 + 0x2c);
   _cfg_4c.uStack_3c = uVar2;
   _cfg_4c.uStack_34 = uVar3;
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   imgp_c_program_and_start_104fe976((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(int *)(&_cfg_4c.uStack_4c));
-  eventflag_wai_flg(puVar1,1,&_cfg_4c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_4c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   imgp_c_start_and_ack(*(uint32_t *)(param_1 + 0x24));
   _cfg_4c.uStack_4c = 1;
   _cfg_4c.uStack_48 = *(uint16_t *)(param_2 + 4);
@@ -104,10 +105,10 @@ void run_two_image_processor_passes(int param_1,int param_2)
   _cfg_4c.uStack_3c = uVar2;
   _cfg_4c.uStack_38 = uVar3;
   _cfg_4c.uStack_34 = uVar4;
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   imgp_c_program_and_start_104fe976((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(int *)(&_cfg_4c.uStack_4c));
-  eventflag_wai_flg(puVar1,1,&_cfg_4c.uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_4c.uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   imgp_c_start_and_ack(*(uint32_t *)(param_1 + 0x24));
   return;
 }

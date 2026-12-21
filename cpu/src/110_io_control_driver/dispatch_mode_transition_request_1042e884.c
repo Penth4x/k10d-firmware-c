@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "settings_snapshot.h"
 #include "cpucom_status_ctx.h"
@@ -50,12 +51,12 @@ uint32_t dispatch_mode_transition_request_1042e884(uint32_t *param_1,uint32_t pa
     iVar7 = *(int *)(iVar3 + 4);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     puVar6 = param_1 + 0x1d;
-    eventflag_clr_flg(puVar6,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
     iVar3 = mode_ctrl_execute_action(iVar7,(int)puVar6,1,iVar3 != 0);
     if (iVar3 == 0) {
       return 0x82;
     }
-    twai_flg_obj(puVar6,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar6), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
     return 0;
   case '\x01':
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 4);
@@ -160,13 +161,13 @@ LAB_1042ead0:
         iVar3 = 0;
       }
       puVar6 = param_1 + 0x1d;
-      eventflag_clr_flg(puVar6,2);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 2);
       iVar3 = dispatch_mode_transition_10430fa2(iVar7,(int)puVar6,2,iVar3);
       if (iVar3 == 0) {
         uVar11 = 0x82;
       }
       else {
-        twai_flg_obj(puVar6,2,(void *)0x0,_DAT_105a2af0/*ROM*/);
+        rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar6), 2, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
         uVar11 = 0;
       }
     }

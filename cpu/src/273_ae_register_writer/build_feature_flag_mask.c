@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -39,11 +40,11 @@ uint build_feature_flag_mask(int param_1,int param_2)
   puVar3 = (uint32_t *)(param_1 + 0x34c);
   _cfg_1c.uStack_10 = 0;
   _cfg_1c.iStack_18 = param_2;
-  eventflag_clr_flg(puVar3,0x40);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
   rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x44) + 8), &_cfg_1c.iStack_1c, 0x2);
   uVar4 = 0;
-  eventflag_wai_flg(puVar3,0x40,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar3,0x40);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x40, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
   iVar1 = FUN_10507948((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
   if ((iVar1 != 0) && (iVar2 = check_struct_has_nonzero_bytes(iVar1), iVar2 != 0)) {
     if (*(char *)(iVar1 + 1) == '\0') {

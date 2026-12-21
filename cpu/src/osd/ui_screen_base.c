@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "ui_screen_iface.h"
@@ -591,7 +592,7 @@ uint32_t ui_screen_init_sram_regions(void)
 {
   void *ui_root;
 
-  wait_flg_obj((void *)0x80048f20/*SDRAM*/, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((void *)0x80048f20/*SDRAM*/), 0);
   rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((void *)0x80048f28/*SDRAM*/), 1, 0x1f);
   ui_root = (void *)get_ui_root_object();
   process_two_entry_state_array(ui_root);
@@ -755,7 +756,7 @@ uint32_t ui_request_dispatch(UiScreenBase *self, uint32_t arg, UiRequestMsg *msg
       }
     }
   }
-  set_flg_obj((uint32_t *)0x80048f20/*SDRAM*/, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)0x80048f20/*SDRAM*/), bit);
 done_dispatch:
   matched = ui_screen_test_flag(msg, 0x10);
   if (!matched) {
@@ -848,7 +849,7 @@ void ui_request_sync(UiScreenBase *self, int code)
   }
   rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)0x80048f28/*SDRAM*/));
   ui_event_task_set_active_byte((UiEventTask *)(uintptr_t)self->event_ctx);
-  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x80048f20/*SDRAM*/)), (uint)(code));
   if ((code == 2) || (code == 0x10)) {
     uVar3 = 1;
   }
@@ -857,8 +858,8 @@ void ui_request_sync(UiScreenBase *self, int code)
   }
   ui_event_task_send_request((UiEventTask *)(uintptr_t)self->event_ctx,iVar1,uVar3);
   uStack_c = 0;
-  eventflag_wai_flg((uint32_t *)0x80048f20/*SDRAM*/,code,&uStack_c,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x80048f20/*SDRAM*/), code, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(0x80048f20/*SDRAM*/)), (uint)(code));
   rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)0x80048f28/*SDRAM*/));
   return;
 }
@@ -1174,7 +1175,7 @@ void ui_wait_copy_status(UiScreenBase *self)
 void ui_init_event_flag_objects(void)
 
 {
-  cls_105a2af8_new((cls_105a2af8 *)0x80048f20/*SDRAM*/);
+  rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)0x80048f20/*SDRAM*/));
   prepend_to_singly_linked_list((void *)0x800104a4/*SDRAM*/);
   rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)0x80048f28/*SDRAM*/));
   prepend_to_singly_linked_list((void *)0x800104b4/*SDRAM*/);

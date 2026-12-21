@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "irq_dispatcher.h"
 #include "rtos_task.h"
 #include "cpucom_task6.h"
@@ -42,7 +43,7 @@ CpucomIrq15Task *cpucom_irq15_task_new(CpucomIrq15Task *self)
     self->observer_vtable = 0x105a7f08u;
     self->task_vtable = 0x105a7f28u;
     self->irq_listener_vtable = 0x105a7f40u;
-    cls_105a2af8_new((cls_105a2af8 *)(void *)self->wake_flg);
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(void *)self->wake_flg));
     self->status_ctx = NULL;
     self->irq_drv = NULL;
     self->transport = NULL;
@@ -64,7 +65,7 @@ void cpucom_irq15_task_delete(CpucomIrq15Task *self, uint flags)
     self->task_vtable = 0x105a7f28u;
     self->irq_listener_vtable = 0x105a7f40u;
     cpucom_msg_delete((CpucomMsg *)(uintptr_t)(self->idle_req), 2);
-    cls_105a2af8_delete(self->wake_flg, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(self->wake_flg), 2);
     irq_source_slot_delete((IrqSourceSlot *)(void *)self->irq_listener, 0);
     rtos_task_delete((RtosTask *)(self->task_obj), 0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
@@ -84,7 +85,7 @@ uint32_t cpucom_irq15_task_init(CpucomIrq15Task *self)
 {
   void *msg;
 
-  wait_flg_obj((char *)self->wake_flg, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)self->wake_flg), 0);
   rtos_task_alloc_and_create((RtosTask *)self->task_obj, 7, 0x800, 4);
   msg = (void *)self->idle_req;
   cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(msg), 0);
@@ -166,7 +167,7 @@ uint32_t cpucom_irq15_stub_true_b(void)
 void cpucom_irq15_task_wake(CpucomIrq15Task *self, uint32_t unused)
 {
   (void)unused;
-  set_flg_obj(self->wake_flg, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->wake_flg), 0x1);
 }
 
 /* @k10d ui_task5_body @ 0x1046727a
@@ -177,8 +178,8 @@ void ui_task5_body(CpucomIrq15Task *self)
 {
   do {
     while (true) {
-      eventflag_wai_flg(self->wake_flg, 1, NULL, _DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(self->wake_flg, 1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(self->wake_flg), 1, (uint32_t *)(void *)(NULL), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(self->wake_flg), 1);
       if (((CpucomStatusCtx *)self->status_ctx)->dirty_flag == '\0') {
         break;
       }

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
@@ -41,7 +42,7 @@ ScriptRunnerTask *script_runner_task_new(ScriptRunnerTask *self)
     self->engine = (ScriptKeyMonitor *)0x0;
     self->parser = (ScriptParser *)0x0;
     self->loader = (ScriptFileLoader *)0x0;
-    cls_105a2af8_new(&self->evt_flag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->evt_flag));
     self->script_buf = (void *)0x0;
     self->work_buf_a = (void *)0x0;
     self->work_buf_b = (void *)0x0;
@@ -72,7 +73,7 @@ void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
     self->vtable_34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
     self->timer_obj.vtable = (uintptr_t)(&DAT_105b84e4/*ROM*/);
     self->msg_box.vtable = (uintptr_t)(&DAT_105b84fc/*ROM*/);
-    cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 2);
     rtos_cyclic_delete(&self->msg_box, 0);
     rtos_alarm_delete(&self->timer_obj, 0);
     cls_1059e128_delete((cls_1059e128 *)self, 0);
@@ -104,7 +105,7 @@ uint32_t script_runner_task_init(ScriptRunnerTask *self)
   int iVar2;
 
   rtos_task_alloc_and_create((RtosTask *)(&self->task), 0xf, 0x1000, 4);
-  wait_flg_obj((uint32_t *)&self->evt_flag, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0);
   self->engine = script_key_monitor_get_instance();
   self->parser = script_parser_get_instance();
   self->loader = script_file_loader_get_instance();
@@ -160,7 +161,7 @@ void script_runner_task_reset_parser(ScriptRunnerTask *self)
 
 void script_runner_task_signal_step(ScriptRunnerTask *self)
 {
-  set_flg_obj((uint32_t *)&self->evt_flag, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0x2);
   return;
 }
 
@@ -211,7 +212,7 @@ void script_runner_task_tick_engine(ScriptRunnerTask *self)
 uint32_t script_runner_task_post_mode(ScriptRunnerTask *self, uint32_t mode)
 {
   self->pending_mode = mode;
-  set_flg_obj((uint32_t *)&self->evt_flag, 0x4);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0x4);
   return 1;
 }
 
@@ -324,8 +325,8 @@ void script_runner_task_run(ScriptRunnerTask *self)
   do {
     puVar1 = &uStack_c;
     pvVar2 = (void *)((uintptr_t)(_DAT_105a2af0/*ROM*/));
-    eventflag_wai_flg((uint32_t *)&self->evt_flag, 7, &uStack_c, (int)_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)&self->evt_flag, uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 7, (uint32_t *)(void *)(&uStack_c), (int)_DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), uStack_c);
     if ((uStack_c & 1) != 0) break;
     if ((uStack_c & 2) == 0) {
       if ((uStack_c & 4) != 0) {
@@ -348,7 +349,7 @@ void script_runner_task_run(ScriptRunnerTask *self)
 
 void script_runner_task_signal_stop(ScriptRunnerTask *self)
 {
-  set_flg_obj((uint32_t *)&self->evt_flag, 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0x1);
   return;
 }
 

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* Each event id that this object answers sets its own bit in the event flag at +0x68 (or, for 0xf00001 /
  * 0xf00007, does something else). Stock tests the ids in a compare tree and branches to one tail per bit
  * (0x1050b7e4..0x1050b824); every path returns 0. */
@@ -42,6 +43,6 @@ uint32_t dispatch_event_by_id_1050b652(cls_105d5584 *param_1,int param_2)
   default:
     return 0;
   }
-  set_flg_obj(&param_1->field_0x68, bits);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x68), bits);
   return 0;
 }

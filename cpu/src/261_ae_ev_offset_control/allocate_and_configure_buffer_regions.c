@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x104f6d4e) overlaps instruction at (ram,0x104f6d4c)
@@ -105,11 +106,11 @@ void allocate_and_configure_buffer_regions(int param_1, int param_2, uint32_t pa
     _cfg_48.uStack_2c = _cfg_48.uStack_2e;
     _cfg_48.uStack_28 = _cfg_48.uStack_2a;
     _cfg_48.uStack_26 = _cfg_48.uStack_2a;
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     iVar8 = param_1 + 4;
     build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
-    eventflag_wai_flg(puVar10,1,&_cfg_48.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
     uVar4 = uVar1 >> 1;
     _cfg_48.uStack_2e = 0;
@@ -125,17 +126,17 @@ void allocate_and_configure_buffer_regions(int param_1, int param_2, uint32_t pa
     _cfg_48.uStack_2c = _cfg_48.uStack_2e;
     _cfg_48.uStack_28 = _cfg_48.uStack_2a;
     _cfg_48.uStack_26 = _cfg_48.uStack_2a;
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
-    eventflag_wai_flg(puVar10,1,&_cfg_48.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
     _cfg_48.pvStack_44 = (void *)uVar7;
     _cfg_48.pvStack_38 = (void *)((int)pvVar9 + 0x120000);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
-    eventflag_wai_flg(puVar10,1,&_cfg_48.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
     iStack_a8 = 2;
     iStack_ac = 0x800;
@@ -177,10 +178,10 @@ void allocate_and_configure_buffer_regions(int param_1, int param_2, uint32_t pa
     _cfg_48.uStack_2a = _cfg_48.uStack_2e;
     _cfg_48.uStack_28 = _cfg_48.uStack_2e;
     _cfg_48.uStack_26 = _cfg_48.uStack_2e;
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
-    eventflag_wai_flg(puVar10,1,&_cfg_48.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
     _cfg_48.uStack_40 = 0x200;
     _cfg_48.uStack_2e = 0;
@@ -195,17 +196,17 @@ void allocate_and_configure_buffer_regions(int param_1, int param_2, uint32_t pa
     _cfg_48.uStack_2a = _cfg_48.uStack_2e;
     _cfg_48.uStack_28 = _cfg_48.uStack_2e;
     _cfg_48.uStack_26 = _cfg_48.uStack_2e;
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
-    eventflag_wai_flg(puVar10,1,&_cfg_48.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
     _cfg_48.pvStack_44 = (void *)((int)pvVar9 + 0x120000);
     _cfg_48.pvStack_38 = (void *)uVar7;
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
-    eventflag_wai_flg(puVar10,1,&_cfg_48.uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(puVar10,1);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
     pvVar11 = (void *)get_system_heap();
     mempool_release_block(pvVar11,pvVar9);

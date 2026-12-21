@@ -6,11 +6,12 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t set_flag_if_param2_is_0xa0017(int param_1,int param_2)
 
 {
   if (param_2 == 0xa0017) {
-    set_flg_obj((uint32_t *)(param_1 + 0x18), 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x18)), 0x1);
   }
   return 0;
 }

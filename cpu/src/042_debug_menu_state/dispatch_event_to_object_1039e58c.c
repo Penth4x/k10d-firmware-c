@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x1039e5a6) overlaps instruction at (ram,0x1039e5a4)
     */
 
@@ -154,7 +155,7 @@ uint32_t dispatch_event_to_object_1039e58c(cls_10564150 *param_1,int param_2,int
         bVar1 = true;
       }
       else if (param_2 == 0x112006a) {
-        set_flg_obj(&param_1->field_0xcc, 0x400);
+        rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0xcc), 0x400);
         iVar3 = *(int *)param_1->field_0x2c;
         (((vtbl_entry*)(iVar3))[3].fn)
                   ((int)param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[3].adj,0x130069,param_3);
@@ -234,12 +235,12 @@ code_r0x1039eb34:
     tail_flg = 0x4000;
   }
 code_r0x1039eb0c:
-  set_flg_obj(&param_1->field_0xcc, tail_flg);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0xcc), tail_flg);
   bVar1 = true;
 code_r0x1039eb36:
   (void)bVar1;
   if ((flg != 0) && ((param_1->field_0x38 != param_1->field_0x60 || (param_1->field_0x35 != '\0')))) {
-    set_flg_obj(&param_1->field_0xcc, flg);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0xcc), flg);
   }
   return 0;
 }

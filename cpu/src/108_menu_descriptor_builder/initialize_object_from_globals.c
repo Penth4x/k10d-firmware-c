@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "nv_settings_subsystem.h"
 #include "cpucom_channel_mgr.h"
 
@@ -25,7 +26,7 @@ uint32_t initialize_object_from_globals(int param_1, uint32_t param_x1)
   
   iVar1 = nv_settings_subsystem_get_instance();
   *(uint32_t *)(param_1 + 8) = *(uint32_t *)(iVar1 + 4);
-  wait_flg_obj((char *)(param_1 + 0xc),0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)(param_1 + 0xc)), 0);
   iVar1 = cpucom_channel_mgr_get_instance();
   *(uint32_t *)(param_1 + 0x14) = *(uint32_t *)(iVar1 + 8);
   return 1;

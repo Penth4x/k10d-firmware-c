@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "settings_snapshot.h"
 #include "settings_dispatcher_mgr.h"
 #include "script_shutter_ctrl.h"
@@ -118,8 +119,8 @@ bool script_shutter_ctrl_dispatch(ScriptShutterCtrl *self, uint32_t slot_id, uin
                     ((int)self->disp_client + (int)((vtbl_entry *)(iVar2))[5].adj, self, &self->snap);
   if (iVar1 == 1) {
     uStack_c = 0;
-    eventflag_wai_flg((uint32_t *)&self->evt_flag, 0x3f, &uStack_c, _DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)&self->evt_flag, uStack_c);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0x3f, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), uStack_c);
     iVar1 = script_shutter_ctrl_flag_to_code(self, uStack_c);
   }
   self->last_status = iVar1;
@@ -154,7 +155,7 @@ uint32_t script_shutter_ctrl_on_event(ScriptShutterCtrl *self, int ev_id, uint32
   int iVar1;
 
   if ((ev_id == 0x1000000) && (iVar1 = script_shutter_ctrl_code_to_flag(self, code), iVar1 != 0)) {
-    set_flg_obj((void *)&self->evt_flag, iVar1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&self->evt_flag), iVar1);
   }
   return 0;
 }
@@ -248,14 +249,14 @@ ScriptShutterCtrl *script_shutter_ctrl_new(ScriptShutterCtrl *self)
      (self = (ScriptShutterCtrl *)heap_alloc((void *)0x874), self != (ScriptShutterCtrl *)0x0)) {
     cls_1059e478_new((uint32_t *)self);
     self->vtable = 0x105b8a04/*ROM*/;
-    cls_105a2af8_new(&self->evt_flag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->evt_flag));
     self->disp_client = (void *)0x0;
     settings_snap_new(&self->snap);
     self->last_status = 0;
     self->arg_count = 0;
     iVar1 = (uint32_t)(uintptr_t)settings_disp_mgr_get_instance();
     self->disp_client = *(void **)(iVar1 + 4);
-    wait_flg_obj((uint32_t *)&self->evt_flag, 0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0);
   }
   return self;
 }
@@ -274,7 +275,7 @@ void script_shutter_ctrl_delete(ScriptShutterCtrl *self, uint param_2)
   if (self != (ScriptShutterCtrl *)0x0) {
     self->vtable = (uintptr_t)((void *)0x105b8a04/*ROM*/);
     settings_snap_delete(&self->snap, 2);
-    cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)self, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);

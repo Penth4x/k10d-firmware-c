@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "rtos_cyclic.h"
@@ -37,15 +38,15 @@ void dispatch_event_queue_items(cls_105d624c *param_1)
   uint uStack_c;
   
   uStack_c = 0;
-  set_flg_obj(&param_1->field_0x34c, 0x8);
-  eventflag_wai_flg(&param_1->field_0x34c,0x10,&uStack_c,_DAT_105a2af0/*ROM*/);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x34c), 0x8);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0x34c), 0x10, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
   invoke_dual_object_slot2((int)(param_1),(uint32_t)(0xf00001),(uint32_t)(0));
   do {
     while( true ) {
       puVar10 = &param_1->field_0x34c;
-      eventflag_wai_flg(puVar10,3,&uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar10,uStack_c & 3);
-      eventflag_wai_flg(puVar10,8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 3, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), uStack_c & 3);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 8, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
       rtos_mutex_lock((RtosMutex *)(void *)&param_1->field_0x344);
       iVar4 = 7;
       iVar14 = 0;

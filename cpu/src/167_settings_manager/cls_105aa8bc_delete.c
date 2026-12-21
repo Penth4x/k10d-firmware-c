@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"
 #include "dcf_req_handler.h"
@@ -27,8 +28,8 @@ void cls_105aa8bc_delete(cls_105aa8bc *param_1, uint param_2)
     destroy_and_maybe_free_object(((char *)param_1 + 0x74),2);
     fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(((char *)param_1 + 0x48)), 2);
     dcf_reply_buf_delete((DcfReplyBuf *)((char *)param_1 + 0x34),2);
-    cls_105a2af8_delete(((char *)param_1 + 0x2c),2);
-    cls_105a2af8_delete(((char *)param_1 + 0x24),2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(((char *)param_1 + 0x2c)), 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(((char *)param_1 + 0x24)), 2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     rtos_msg_task_delete((RtosMsgTask *)(void *)((char *)param_1 + 0x4),0);
     dcf_req_handler_delete((DcfReqHandler *)&param_1->base_105aacd8,0);

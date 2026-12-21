@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t register_and_activate_event(cls_105579a8 *event_ctx)
@@ -24,9 +25,8 @@ uint32_t register_and_activate_event(cls_105579a8 *event_ctx)
   uint32_t clr_flag_id;
 
   wait_flag_id = *(uint32_t *)((int)event_ctx + 0xc);
-  eventflag_wai_flg((uint32_t *)0x80018088/*SDRAM*/, wait_flag_id, (uint32_t *)0,
-                    _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x80018088/*SDRAM*/), wait_flag_id, (uint32_t *)(void *)((uint32_t *)0), _DAT_105a2af0/*ROM*/);
   clr_flag_id = *(uint32_t *)((int)event_ctx + 0xc);
-  eventflag_clr_flg((uint32_t *)0x80018088/*SDRAM*/, clr_flag_id);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088/*SDRAM*/), clr_flag_id);
   return *(uint32_t *)((int)event_ctx + 0x8);
 }

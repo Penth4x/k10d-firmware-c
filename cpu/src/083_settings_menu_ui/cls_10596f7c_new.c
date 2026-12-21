@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 #include "fat_drive_desc.h"
 
@@ -27,7 +28,7 @@ int cls_10596f7c_new(cls_10596f7c *_self_p1,uint32_t param_2,void *r6_in,void *r
     param_1[4] = 0x10596f7c/*ROM*/;
     param_1[5] = 0x10597014/*ROM*/;
     param_1[7] = 0x1059702c/*ROM*/;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 8));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 8)));
     param_1[10] = 0;
     param_1[0xb] = 0;
     param_1[0xc] = 0;
@@ -39,7 +40,7 @@ int cls_10596f7c_new(cls_10596f7c *_self_p1,uint32_t param_2,void *r6_in,void *r
     param_1[0x11] = 0;
     *(uint8_t *)(param_1 + 0x12) = 0;
     param_1[0x13] = 0;
-    wait_flg_obj(param_1 + 8,0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)(param_1 + 8), 0);
     (((vtbl_entry*)(param_1[4]))[2].fn)((int)((vtbl_entry*)(param_1[4]))[2].adj + (int)param_1);
     (((vtbl_entry*)(param_1[4]))[3].fn)((int)((vtbl_entry*)(param_1[4]))[3].adj + (int)param_1);
     init_child_objects_and_link((cls_10596f7c *)param_1, 0, r6_in, r7_in);

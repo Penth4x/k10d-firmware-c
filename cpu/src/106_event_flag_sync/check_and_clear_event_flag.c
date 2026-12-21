@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t check_and_clear_event_flag(void *param_1)
 
 {
@@ -25,14 +26,14 @@ uint32_t check_and_clear_event_flag(void *param_1)
   uStack_c = 0;
   puVar1 = (uint32_t *)((int)param_1 + 8);
   uVar3 = 0;
-  bVar2 = eventflag_wai_flg(puVar1,0x28,&uStack_c,iRam105a2af4);
+  bVar2 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 0x28, (uint32_t *)(void *)(&uStack_c), iRam105a2af4);
   if (bVar2) {
     if ((uStack_c & 0x20) == 0) {
       uVar3 = 1;
     }
     else {
-      eventflag_clr_flg(puVar1,0x28);
-      set_flg_obj(puVar1, 0x40);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x28);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(puVar1), 0x40);
       uVar3 = 0;
     }
   }

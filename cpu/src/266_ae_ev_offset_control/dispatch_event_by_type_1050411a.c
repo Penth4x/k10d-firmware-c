@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x10504130) overlaps instruction at (ram,0x1050412e)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -139,10 +140,10 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
     else if (param_2[2] == 0x700001) {
       iVar3 = param_2[1];
       puVar6 = &param_1->field_0x2c;
-      eventflag_clr_flg(puVar6,1);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
       build_sensor_readout_params((int)(param_1->field_0x24),(int)(0),(void *)(&param_1->field_0x4),(int *)(iVar3));
-      eventflag_wai_flg(puVar6,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(puVar6,1);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar6), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
       configure_timer_channel_state(param_1->field_0x24,0);
       iVar3 = *(int *)*param_2;
       (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700001,param_2[3]);

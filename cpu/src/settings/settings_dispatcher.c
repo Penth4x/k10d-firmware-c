@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"
@@ -35,7 +36,7 @@ SettingsDispatcher *settings_dispatcher_new(SettingsDispatcher *self)
     self->ack_vtable = 0x105a8d68/*ROM*/;
     self->client_vtable = 0x105a8d80/*ROM*/;
     rtos_semaphore_new((RtosSemaphore *)(void *)&self->sem_obj);
-    cls_105a2af8_new(&self->flg_obj);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->flg_obj));
     for (i = 0; i < 36; i += 4) {
       self->slots[i]     = (void *)0x0;
       self->slots[i + 1] = (void *)0x0;
@@ -62,7 +63,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
     self->task_vtable = 0x105a8d48/*ROM*/;
     self->ack_vtable = 0x105a8d68/*ROM*/;
     self->client_vtable = 0x105a8d80/*ROM*/;
-    cls_105a2af8_delete(&self->flg_obj, 2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->flg_obj), 2);
     rtos_semaphore_delete((RtosSemaphore *)(void *)&self->sem_obj, 2);
     client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->client_vtable), 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->ack_vtable, 0);
@@ -92,7 +93,7 @@ uint32_t settings_dispatcher_init(SettingsDispatcher *self)
 {
   rtos_task_alloc_and_create((RtosTask *)self->task_ctx, 0x12, 0x2000, 4);
   rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_obj), 8, 8);
-  wait_flg_obj((char *)&self->flg_obj, 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)((char *)&self->flg_obj), 0);
   return 1;
 }
 
@@ -164,7 +165,7 @@ uint32_t settings_dispatcher_on_ack(SettingsDispatcher *self, int event_id, uint
   uint32_t flg;
 
   if ((event_id == 0x1000000) && (flg = settings_dispatcher_err_to_flag(self, (int)err_code), flg != 0)) {
-    set_flg_obj((uint32_t *)&self->flg_obj, flg);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&self->flg_obj), flg);
   }
   return 0;
 }
@@ -290,8 +291,8 @@ void settings_dispatcher_handle_req(SettingsDispatcher *self, int *req)
                                           (SettingsSnapshot *)(uintptr_t)req[1]);
   if (res == 1) {
     flg_out = 0;
-    eventflag_wai_flg((uint32_t *)&self->flg_obj, 0x3f, &flg_out, _DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)&self->flg_obj, flg_out);
+    rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)&self->flg_obj), 0x3f, (uint32_t *)(void *)(&flg_out), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)&self->flg_obj), flg_out);
     res = settings_dispatcher_flag_to_err(self, flg_out);
   }
   if (req != (int *)0x0) {

@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void set_flag_bit_from_index(int param_1,int param_2)
 
 {
@@ -35,6 +36,6 @@ void set_flag_bit_from_index(int param_1,int param_2)
     }
     uVar1 = 8;
   }
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),uVar1);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), uVar1);
   return;
 }

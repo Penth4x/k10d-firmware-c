@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x1042baf0) overlaps instruction at (ram,0x1042baee)
     */
 
@@ -31,7 +32,7 @@ uint32_t * cls_1059e9b4_new(uint32_t *param_1)
     param_1[8] = 0;
     param_1[9] = 0;
     param_1[10] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 0xb)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 0xb))));
   }
   return param_1;
 }

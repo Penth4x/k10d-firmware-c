@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_status_ctx.h"
@@ -219,7 +220,7 @@ void cpucom_ctx_notify_listeners(CpucomStatusCtx *self, int ch_idx, uint32_t arg
  * @end */
 uint32_t cpucom_ctx_mark_reply_done(CpucomStatusCtx *self)
 {
-  set_flg_obj(self->event_flg, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x2);
   return 0;
 }
 

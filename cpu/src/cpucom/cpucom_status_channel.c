@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
@@ -701,7 +702,7 @@ char cpucom_status_dispatch_cmd_letter(CpucomStatusChannel *self, char cmd_lette
   case 24: rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self)); cpucom_status_update_pkt_z(self, rx_buf); break;
   default: break;
   }
-  set_flg_obj(self->event_flg, 0x2);
+  rtos_event_flag_set((RtosEventFlag *)(void *)(self->event_flg), 0x2);
   return matched;
 }
 

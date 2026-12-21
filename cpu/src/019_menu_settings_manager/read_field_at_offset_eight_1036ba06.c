@@ -15,14 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t read_field_at_offset_eight_1036ba06(void *obj, uint32_t wait_mode)
 
 {
-  eventflag_clr_flg((uint32_t *)0x80018088, 4);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 4);
   init_object_with_three_params_104c4638(_DAT_8000439c, (int)obj, wait_mode);
-  eventflag_wai_flg((uint32_t *)0x80018088, 4, (uint32_t *)0x0, _DAT_105a2af0);
-  eventflag_clr_flg((uint32_t *)0x80018088, 4);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 4, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 4);
   return *(uint32_t *)((int)obj + 8);
 }

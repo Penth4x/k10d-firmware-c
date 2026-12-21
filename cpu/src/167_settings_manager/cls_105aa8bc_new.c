@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"
 #include "dcf_req_handler.h"
@@ -27,8 +28,8 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
     *param_1 = 0x105aa8bc/*ROM*/;
     param_1[5] = 0x105aa9a4/*ROM*/;
     param_1[8] = 0x105aa9c4/*ROM*/;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 9));
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xb));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 9)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0xb)));
     dcf_reply_buf_new((DcfReplyBuf *)(param_1 + 0xd));
     fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(param_1 + 0x12));
     param_1[0x14] = 0;

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "cluster_map2.h"
 #include "cluster_map.h"
@@ -196,7 +197,7 @@ uint32_t playback_catalog_dispatch_event(PlaybackImageCatalog *self, int param_2
   else {
     return 0;
   }
-  set_flg_obj((uint32_t *)(&self->evt_flag),pattern);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(&self->evt_flag)), pattern);
   return 0;
 listener:
   async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)(&self->event_task),param_2,(uint32_t)param_3);
@@ -2287,7 +2288,7 @@ PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
     self->flag_1c = 0;
     self->busy_flag = 0;
     self->ready_1e = 1;
-    cls_105a2af8_new(&self->evt_flag);
+    rtos_event_flag_new((RtosEventFlag *)(void *)(&self->evt_flag));
     self->cur_event = (int *)0x0;
     self->status_word = 0;
     self->ready_flag = 0;
@@ -2365,7 +2366,7 @@ PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
     self->active_op_ptr = 0;
     self->op_flag_fd98 = 0;
     self->init_flag_fd99 = 0;
-    wait_flg_obj((uint32_t *)&self->evt_flag,0);
+    rtos_event_flag_create_auto((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 0);
     iVar1 = media_root_mgr_get_instance();
     self->media_slot_0 = *(uint32_t *)(iVar1 + 4);
     iVar1 = media_root_mgr_get_instance();
@@ -2429,7 +2430,7 @@ void playback_catalog_delete(PlaybackImageCatalog *self, uint param_2)
     exif_image_rec_delete(&self->exif_rec, 2);
     fat_drive_desc_delete(&self->drive_desc, 2);
     sd_file_info_delete(&self->sd_file_info, 2);
-    cls_105a2af8_delete(&self->evt_flag,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->evt_flag), 2);
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&self->event_task,2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable,0);
     if ((param_2 & 1) != 0) {

@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool invoke_virtual_method_on_object_104bfb72(int param_1,void *param_2)
@@ -25,12 +26,12 @@ bool invoke_virtual_method_on_object_104bfb72(int param_1,void *param_2)
   
   puVar1 = (uint32_t *)(param_1 + 0x20);
   *(uint8_t *)(param_1 + 0x1c) = 0;
-  eventflag_clr_flg(puVar1,0x1000);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x1000);
   iVar2 = **(int **)(param_1 + 0x480);
   (((vtbl_entry*)(iVar2))[13].fn)
             ((int)*(int **)(param_1 + 0x480) + (int)((vtbl_entry*)(iVar2))[13].adj,param_1,
              *(uint32_t *)(param_1 + 0x34),param_2);
-  eventflag_wai_flg(puVar1,0x1000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-  eventflag_clr_flg(puVar1,0x1000);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 0x1000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x1000);
   return *(int *)(param_1 + 0x28) == 1;
 }

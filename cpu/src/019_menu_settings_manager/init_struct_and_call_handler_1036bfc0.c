@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_struct_and_call_handler_1036bfc0(cls_105579a8 *mode_mgr, uint16_t obj_id, uint8_t sub_id, uint8_t setting_val)
@@ -23,7 +24,7 @@ void init_struct_and_call_handler_1036bfc0(cls_105579a8 *mode_mgr, uint16_t obj_
   uint8_t arg5_buf[4];
 
   *(uint32_t *)((uint8_t *)mode_mgr + 0xc) = 0x8000;
-  eventflag_clr_flg((uint32_t *)0x80018088, 0x8000);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)0x80018088), 0x8000);
   arg5_buf[3] = setting_val;
   init_object_with_params_104c4a00(_DAT_8000439c, (int)mode_mgr, obj_id, sub_id, arg5_buf[3]);
   return;

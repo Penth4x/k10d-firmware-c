@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void clear_linked_object_and_flags(int param_1)
@@ -15,7 +16,7 @@ void clear_linked_object_and_flags(int param_1)
   
   if (*(int *)(param_1 + 0x88) != 0) {
     if (*(char *)(*(int *)(param_1 + 0x88) + 0x29) != '\0') {
-      eventflag_wai_flg((uint32_t *)(param_1 + 0x1540),0x20,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 0x20, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     }
     if (*(char *)(*(int *)(param_1 + 0x88) + 0x2e) != '\0') {
       iVar1 = allocate_pool_block_for_object_1041819e(param_1,*(uint32_t *)(param_1 + 0x88));
@@ -35,6 +36,6 @@ void clear_linked_object_and_flags(int param_1)
   }
   *(uint8_t *)(param_1 + 0x92) = 0;
   store_word_at_offset_0x1500(param_1,0);
-  set_flg_obj((uint32_t *)(param_1 + 0x1538), 0x14);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x14);
   return;
 }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "object_base.h"
 #include "rtos_task.h"
@@ -45,8 +46,8 @@ uint32_t * cls_1059f088_new(uint32_t *param_1)
     rtos_mailbox_new((RtosMailbox *)(param_1 + 0x19));
     rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(param_1 + 0x1b)));
     rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(param_1 + 0x1d)));
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x1f));
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0x21));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x1f)));
+    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x21)));
     *(uint8_t *)(param_1 + 0x23) = 0;
     rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(param_1 + 0x24)));
     param_1[0x26] = 0;

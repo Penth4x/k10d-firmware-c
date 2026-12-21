@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -35,8 +36,8 @@ void process_event_queue_loop(cls_1055a304 *param_1)
     frame_.aiStack_28[0] = -0x1c;
     piVar1 = frame_.aiStack_28 + 1;
     while( true ) {
-      eventflag_wai_flg(&param_1->field_0x4c,0xb,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
-      eventflag_clr_flg(&param_1->field_0x4c,frame_.uStack_c);
+      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0x4c), 0xb, (uint32_t *)(void *)(&frame_.uStack_c), _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x4c), frame_.uStack_c);
       if ((frame_.uStack_c & 2) != 0) break;
       if ((frame_.uStack_c & 8) != 0) {
         uRam80019854 = 6;

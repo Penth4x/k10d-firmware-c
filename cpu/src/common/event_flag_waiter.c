@@ -7,6 +7,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 /* @k10d cls_1059e3b0_new @ 0x1042794c
  * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x1059e3b0; returns param_1)
  * unit: common
@@ -23,8 +24,8 @@ EventFlagWaiter *event_flag_waiter_new(EventFlagWaiter *self)
         self->vtable = (uint32_t)&DAT_1059e3b0/*ROM*/;
         self->field_0x0 = 0U;
         self->field_0x4 = 0U;
-        cls_105a2af8_new(&self->event_flag);
-        wait_flg_obj(&self->event_flag, 0U);
+        rtos_event_flag_new((RtosEventFlag *)(void *)(&self->event_flag));
+        rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&self->event_flag), 0U);
     }
     return self;
 }
@@ -40,7 +41,7 @@ void event_flag_waiter_delete(EventFlagWaiter *self, uint32_t flags)
 {
     if (self != (EventFlagWaiter *)0) {
         self->vtable = (uint32_t)&DAT_1059e3b0/*ROM*/;
-        cls_105a2af8_delete(&self->event_flag, 2U);
+        rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->event_flag), 2U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

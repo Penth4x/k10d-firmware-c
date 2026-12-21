@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "irq_driver_base.h"
 
 void cls_1059be70_delete(cls_1059be70 *param_1,uint param_2)
@@ -18,7 +19,7 @@ void cls_1059be70_delete(cls_1059be70 *param_1,uint param_2)
   if (param_1 != (cls_1059be70 *)0x0) {
     param_1->field_0x4 = 0x1059be70/*ROM*/;
     param_1->field_0x8 = 0x1059bfe8/*ROM*/;
-    cls_105a2af8_delete(&param_1->field_0x74,2);
+    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x74), 2);
     free_heap_if_flagged_1040f6ae((int)&param_1->field_0x24,2);
     param_1->field_0x4 = 0x1059bcc8/*ROM*/;
     param_1->field_0x8 = 0x1059be38/*ROM*/;

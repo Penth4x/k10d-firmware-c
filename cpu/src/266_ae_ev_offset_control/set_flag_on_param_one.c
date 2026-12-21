@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 uint32_t set_flag_on_param_one(cls_105d4ed8 *param_1,int param_2)
 {
   uint32_t bit;
@@ -21,6 +22,6 @@ uint32_t set_flag_on_param_one(cls_105d4ed8 *param_1,int param_2)
   else if (param_2 == 0x300002) bit = 2;
   else if (param_2 == 0x400001) bit = 4;
   else return 0;
-  set_flg_obj((void *)&param_1->field_0x2c, bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x2c), bit);
   return 0;
 }

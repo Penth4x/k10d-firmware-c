@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "top_lcd_ctrl.h"
 #include "key_record.h"
 
@@ -118,7 +119,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
                     ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,0x17);
   if (iVar3 != 0) {
     dispatch_event_with_timeout_10435380(*(uint32_t *)((int)param_1 + 0x30),2,0);
-    twai_flg_obj((uint32_t *)((int)param_1 + 0x7c),0x100,(void *)0x0,5000);
+    rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x100, (uint32_t *)(void *)((void *)0x0), 5000);
     dispatch_event_with_timeout_10435380(*(uint32_t *)((int)param_1 + 0x30),0,0);
   }
   iVar3 = (((vtbl_entry*)(pcVar7->field_0x0))[2].fn)

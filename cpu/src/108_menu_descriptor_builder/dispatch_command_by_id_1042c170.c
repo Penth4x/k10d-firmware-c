@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "service_ctrl_mgr.h"
 #include "settings_snapshot.h"
@@ -145,7 +146,7 @@ LAB_1042c27a:
     goto LAB_1042c36a;
   case 4:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_ctrl_cmd_0x71((CpucomCtrlChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (char *)(param_1 + 8));
     iStack_100 = 0;
     if (iVar6 == 0) {
@@ -184,7 +185,7 @@ LAB_1042c27a:
     break;
   case 7:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_ctrl_cmd_0x7b((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14))), (char *)(param_1 + 8));
     iStack_100 = 0;
     if (iVar6 == 0) {
@@ -192,7 +193,7 @@ LAB_1042c27a:
     }
 joined_r0x1042c538:
     if (iStack_100 == 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x2c),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
     }
     break;
   case 8:
@@ -200,7 +201,7 @@ joined_r0x1042c538:
     uVar12 = *(uint32_t *)(param_1 + 0x10);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     invoke_virtual_two_byte_write((int *)(uVar12),(uint)(uVar11 & 0xffff));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 9:
@@ -211,7 +212,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(1),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0xb:
@@ -225,7 +226,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(2),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0xd:
@@ -239,7 +240,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(3),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0xf:
@@ -253,7 +254,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(7),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x11:
@@ -265,7 +266,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(8),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x13:
@@ -282,7 +283,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(9),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x15:
@@ -299,7 +300,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(10),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x17:
@@ -316,7 +317,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(4),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x19:
@@ -330,7 +331,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(5),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x1b:
@@ -344,7 +345,7 @@ joined_r0x1042c538:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(6),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
     goto joined_r0x1042c78e;
   case 0x1d:
@@ -364,7 +365,7 @@ LAB_1042d008:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(0xb),(uint)(iVar6 != 0));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x2c),(uint)(1));
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), (uint)(1));
     iVar6 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 8));
 joined_r0x1042c78e:
     if (iVar6 == 0) {
@@ -372,7 +373,7 @@ LAB_1042c36a:
       iStack_100 = 0x82;
     }
     else {
-      twai_flg_obj((uint32_t *)(param_1 + 0x2c),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      rtos_event_flag_wait_and((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x2c)), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
 LAB_1042c5c2:
       iStack_100 = 0;
     }

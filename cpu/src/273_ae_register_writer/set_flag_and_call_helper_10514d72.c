@@ -15,14 +15,15 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 void set_flag_and_call_helper_10514d72(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    set_flg_obj((uint32_t *)(param_1 + 0x34c), 0x8);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34c)), 0x8);
   }
   else {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x34c),0x8);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x34c)), 0x8);
   }
   *(bool *)(param_1 + 0x29e) = param_2 != 0;
   return;

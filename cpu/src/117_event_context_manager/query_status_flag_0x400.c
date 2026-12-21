@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "rtos_event_flag.h"
 bool query_status_flag_0x400(void *param_1,int param_2)
 
 {
@@ -29,7 +30,7 @@ bool query_status_flag_0x400(void *param_1,int param_2)
   else {
     iVar2 = 500;
   }
-  bVar1 = eventflag_wai_flg((uint32_t *)((int)param_1 + 0x7c),0x600,&uStack_c,iVar2);
+  bVar1 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x600, (uint32_t *)(void *)(&uStack_c), iVar2);
   if ((uStack_c & 0x400) != 0) {
     bVar1 = false;
   }
