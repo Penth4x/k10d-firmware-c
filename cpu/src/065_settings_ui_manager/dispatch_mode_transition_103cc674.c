@@ -75,7 +75,7 @@ cls_105959b0 * dispatch_mode_transition_103cc674(cls_105959b0 *param_1,int param
     if (param_1->field_0x18 == 0x10) {
       pcVar3 = (cls_105959b0 *)init_singleton_object_103c9046();
     }
-    else if ((param_1->field_0x18 == 0xd) && (battery_monitor_poll_sync(iVar1) != 0)) {
+    else if ((param_1->field_0x18 == 0xd) && (battery_monitor_poll_sync((BatteryMonitor *)(uintptr_t)(iVar1)) != 0)) {
       pcVar3 = (cls_105959b0 *)get_or_init_sram_object_103cfbca();
     }
   }

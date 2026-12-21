@@ -83,7 +83,7 @@ uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     auStack_3c[6] = 0x192001c;
     auStack_3c[7] = 0x192001b;
     pvVar3 = (void *)(param_1->field_0x0);
-    iVar2 = battery_monitor_get_body_level(uVar5);
+    iVar2 = battery_monitor_get_body_level((BatteryMonitor *)(uintptr_t)(uVar5));
     iVar2 = menu_item_register((int)pvVar3,auStack_3c[iVar2 + 3]);
     (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),1);
     iVar2 = menu_item_register((int)param_1->field_0x0,0x1920022);
@@ -100,7 +100,7 @@ uint configure_menu_item_states_103d0366(cls_10595e74 *param_1,int param_2)
     auStack_3c[0xb] = 0x1920020;
     auStack_3c[0xc] = 0x192001f;
     pvVar3 = (void *)(param_1->field_0x0);
-    iVar1 = battery_monitor_get_grip_level(*(uint32_t *)(iVar1 + 8));
+    iVar1 = battery_monitor_get_grip_level((BatteryMonitor *)(uintptr_t)(*(uint32_t *)(iVar1 + 8)));
     iVar1 = menu_item_register((int)pvVar3,auStack_3c[iVar1 + 8]);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
   }

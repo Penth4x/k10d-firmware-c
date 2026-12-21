@@ -38,9 +38,9 @@ void top_lcd_subsystem_init(TopLcdSubsystem *self)
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   piVar1 = (int *)heap_alloc((void *)0x24);
-  self->batt_mon = (void *)piVar1;
+  self->batt_mon = (BatteryMonitor *)piVar1;
   if (piVar1 != (int *)0x0) {
-    battery_monitor_new(piVar1);
+    battery_monitor_new((BatteryMonitor *)(uintptr_t)(piVar1));
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   return;
@@ -107,7 +107,7 @@ void top_lcd_subsystem_stop(TopLcdSubsystem *self)
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
   }
-  self->batt_mon = (void *)0x0;
+  self->batt_mon = (BatteryMonitor *)0x0;
   return;
 }
 
@@ -145,7 +145,7 @@ TopLcdSubsystem * top_lcd_subsystem_new(TopLcdSubsystem *self)
     cls_1059e380_new((cls_1059e380 *)self);
     self->vtable = (uint32_t)&DAT_105b6e2c/*ROM*/;
     self->top_lcd = (TopLcdCtrl *)0x0;
-    self->batt_mon = (void *)0x0;
+    self->batt_mon = (BatteryMonitor *)0x0;
   }
   return self;
 }

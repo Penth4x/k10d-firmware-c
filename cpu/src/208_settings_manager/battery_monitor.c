@@ -2,8 +2,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_batt_channel.h"
-#include "cpucom_channel_mgr.h"
 #include "cpucom_batt_info.h"
+#include "cpucom_channel_mgr.h"
 #include "battery_monitor.h"
 
 /* @k10d cls_105b6e5c_new @ 0x104aa45e
@@ -15,24 +15,24 @@
  * summary:
  *   VERIFIED: heap_alloc(0x24) when NULL; stores vtable 0x105b6e5c; returns param_1
  * @end */
-uint32_t * battery_monitor_new(uint32_t *param_1)
+BatteryMonitor * battery_monitor_new(BatteryMonitor *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x24), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    cls_1059e458_new((cls_1059e458 *)((param_1 + 1)));
-    cls_1059e478_new(param_1 + 2);
-    *param_1 = 0x105b6e5c/*ROM*/;
-    param_1[1] = 0x105b6e9c/*ROM*/;
-    param_1[2] = 0x105b6ebc/*ROM*/;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    *(uint8_t *)(param_1 + 6) = 0;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 7)));
+  if ((self != (BatteryMonitor *)0x0) ||
+     (self = (BatteryMonitor *)heap_alloc((void *)0x24), self != (BatteryMonitor *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    cls_1059e458_new((cls_1059e458 *)&self->vtable_listener);
+    cls_1059e478_new(&self->vtable_reply);
+    self->vtable = 0x105b6e5c/*ROM*/;
+    self->vtable_listener = 0x105b6e9c/*ROM*/;
+    self->vtable_reply = 0x105b6ebc/*ROM*/;
+    self->batt_buf = (uint8_t *)0x0;
+    self->batt_ch = (CpucomBattChannel *)0x0;
+    self->listener = (void *)0x0;
+    self->muted = 0;
+    cls_105a2af8_new(&self->ack_flg);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b6e5c_delete @ 0x104aa4de
@@ -44,19 +44,19 @@ uint32_t * battery_monitor_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6e5c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void battery_monitor_delete(cls_105b6e5c *param_1,uint param_2)
+void battery_monitor_delete(BatteryMonitor *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6e5c *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b6e5c/*ROM*/);
-    param_1->field_0x4 = 0x105b6e9c/*ROM*/;
-    param_1->field_0x8 = 0x105b6ebc/*ROM*/;
-    cls_105a2af8_delete(&param_1->field_0x1c,2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+  if (self != (BatteryMonitor *)0x0) {
+    self->vtable = 0x105b6e5c/*ROM*/;
+    self->vtable_listener = 0x105b6e9c/*ROM*/;
+    self->vtable_reply = 0x105b6ebc/*ROM*/;
+    cls_105a2af8_delete((uint32_t *)&self->ack_flg,2);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_reply,0);
+    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_listener,0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -66,26 +66,26 @@ void battery_monitor_delete(cls_105b6e5c *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 208_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t battery_monitor_init(cls_105b6e5c *param_1)
+uint32_t battery_monitor_init(BatteryMonitor *self)
 
 {
   int iVar1;
   int iVar2;
   void *pvVar3;
   
-  wait_flg_obj(&param_1->field_0x1c,0);
+  wait_flg_obj((uint32_t *)&self->ack_flg,0);
   iVar2 = cpucom_channel_mgr_get_instance();
   pvVar3 = *(void **)(iVar2 + 0x24);
-  param_1->field_0x10 = (uint32_t)pvVar3;
-  cpucom_batt_alloc_listener_slot((CpucomBattChannel *)(uintptr_t)(pvVar3),(uint32_t)&param_1->field_0x4);
+  self->batt_ch = (CpucomBattChannel *)pvVar3;
+  cpucom_batt_alloc_listener_slot((CpucomBattChannel *)pvVar3,(uint32_t)&self->vtable_listener);
   iVar2 = heap_alloc_2(6);
-  param_1->field_0xc = (uint32_t)iVar2;
+  self->batt_buf = (uint8_t *)(uintptr_t)iVar2;
   iVar2 = 0;
   iVar1 = 1;
   do {
-    *(uint8_t *)((uint32_t)param_1->field_0xc + iVar2) = 0;
-    *(uint8_t *)((uint32_t)param_1->field_0xc + iVar2 + 1) = 0;
-    *(uint8_t *)((uint32_t)param_1->field_0xc + iVar2 + 2) = 0;
+    self->batt_buf[iVar2] = 0;
+    self->batt_buf[iVar2 + 1] = 0;
+    self->batt_buf[iVar2 + 2] = 0;
     iVar1 = iVar1 + -1;
     iVar2 = iVar2 + 3;
   } while (-1 < iVar1);
@@ -132,7 +132,7 @@ uint32_t battery_monitor_on_event_noop(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 209_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t battery_monitor_on_batt_event(cls_105b6e5c *param_1,int param_2)
+uint32_t battery_monitor_on_batt_event(BatteryMonitor *self,int param_2)
 
 {
   short sVar1;
@@ -143,14 +143,14 @@ uint32_t battery_monitor_on_batt_event(cls_105b6e5c *param_1,int param_2)
   
   if (param_2 == 0x90001) {
     cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
-    cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)((int)param_1->field_0x10),acStack_14);
-    cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)(uintptr_t)((int)(param_1->field_0xc)));
-    set_flg_obj(&param_1->field_0x1c, 0x1);
-    piVar2 = (int *)((uintptr_t)(param_1->field_0x14));
-    if ((piVar2 != (int *)0x0) && (param_1->field_0x18 == '\0')) {
+    cpucom_batt_get_info(self->batt_ch,acStack_14);
+    cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)self->batt_buf);
+    set_flg_obj((uint32_t *)&self->ack_flg, 0x1);
+    piVar2 = (int *)self->listener;
+    if ((piVar2 != (int *)0x0) && (self->muted == '\0')) {
       iVar4 = *piVar2;
       sVar1 = *(short *)(iVar4 + 0x18);
-      uVar3 = battery_monitor_get_active_level((int)(param_1));
+      uVar3 = battery_monitor_get_active_level(self);
       (((vtbl_entry*)(iVar4))[3].fn)((int)sVar1 + (int)piVar2,0xe0001,uVar3);
     }
     cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)(acStack_14),2);
@@ -162,7 +162,7 @@ uint32_t battery_monitor_on_batt_event(cls_105b6e5c *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 209_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t battery_monitor_on_batt_reply(cls_105b6e5c *param_1,int param_2)
+uint32_t battery_monitor_on_batt_reply(BatteryMonitor *self,int param_2)
 
 {
   short sVar1;
@@ -173,14 +173,14 @@ uint32_t battery_monitor_on_batt_reply(cls_105b6e5c *param_1,int param_2)
   
   if (param_2 == 0x1020002) {
     cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
-    cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)((int)param_1->field_0x10),acStack_14);
-    cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)(uintptr_t)((int)(param_1->field_0xc)));
-    set_flg_obj(&param_1->field_0x1c, 0x1);
-    piVar2 = (int *)((uintptr_t)(param_1->field_0x14));
-    if ((piVar2 != (int *)0x0) && (param_1->field_0x18 == '\0')) {
+    cpucom_batt_get_info(self->batt_ch,acStack_14);
+    cpucom_batt_info_copy_out((CpucomBattInfo *)(uintptr_t)((int)(acStack_14)), (void *)self->batt_buf);
+    set_flg_obj((uint32_t *)&self->ack_flg, 0x1);
+    piVar2 = (int *)self->listener;
+    if ((piVar2 != (int *)0x0) && (self->muted == '\0')) {
       iVar4 = *piVar2;
       sVar1 = *(short *)(iVar4 + 0x18);
-      uVar3 = battery_monitor_get_active_level((int)(param_1));
+      uVar3 = battery_monitor_get_active_level(self);
       (((vtbl_entry*)(iVar4))[3].fn)((int)sVar1 + (int)piVar2,0xe0001,uVar3);
     }
     cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)(acStack_14),2);
@@ -192,10 +192,10 @@ uint32_t battery_monitor_on_batt_reply(cls_105b6e5c *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 209_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t battery_monitor_set_listener(void *param_1,uint32_t param_2)
+uint32_t battery_monitor_set_listener(BatteryMonitor *self,uint32_t param_2)
 
 {
-  *(uint32_t *)((int)param_1 + 0x14) = param_2;
+  self->listener = (void *)(uintptr_t)param_2;
   return 1;
 }
 
@@ -203,10 +203,10 @@ uint32_t battery_monitor_set_listener(void *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 209_settings_manager (unit names are model-proposed)
  * @end */
-void battery_monitor_set_muted(int param_1,uint8_t param_2)
+void battery_monitor_set_muted(BatteryMonitor *self,uint8_t param_2)
 
 {
-  *(uint8_t *)(param_1 + 0x18) = param_2;
+  self->muted = param_2;
   return;
 }
 
@@ -214,10 +214,10 @@ void battery_monitor_set_muted(int param_1,uint8_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 209_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t battery_monitor_is_muted(int param_1)
+uint8_t battery_monitor_is_muted(BatteryMonitor *self)
 
 {
-  return *(uint8_t *)(param_1 + 0x18);
+  return self->muted;
 }
 
 /* @k10d dispatch_class_state_two_or_three @ 0x104aa6f6
@@ -233,7 +233,7 @@ uint8_t battery_monitor_is_muted(int param_1)
  *   calls query_class_state_value_104aa7c2. The result of the dispatched handler is
  *   returned, and the object is destroyed before exit.
  * @end */
-uint32_t battery_monitor_get_active_level(int param_1)
+uint32_t battery_monitor_get_active_level(BatteryMonitor *self)
 
 {
   int iVar1;
@@ -241,14 +241,14 @@ uint32_t battery_monitor_get_active_level(int param_1)
   cls_105a5d5c acStack_14 [3];
   
   cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
-  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)(uintptr_t)(*(int *)(param_1 + 0xc)));
+  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)self->batt_buf);
   iVar1 = cpucom_batt_info_get_field((CpucomBattInfo *)(uintptr_t)(acStack_14),0);
   uVar2 = 0;
   if (iVar1 == 2) {
-    uVar2 = battery_monitor_get_body_level(param_1);
+    uVar2 = battery_monitor_get_body_level(self);
   }
   else if (iVar1 == 3) {
-    uVar2 = battery_monitor_get_grip_level(param_1);
+    uVar2 = battery_monitor_get_grip_level(self);
   }
   cpucom_batt_info_delete((CpucomBattInfo *)(uintptr_t)(acStack_14),2);
   return uVar2;
@@ -266,7 +266,7 @@ uint32_t battery_monitor_get_active_level(int param_1)
  *   (cpucom_batt_info_get_field) with argument 3. The return value is clamped to the
  *   range 0-4, mapping any other result to 0. The object is destroyed before returning.
  * @end */
-uint32_t battery_monitor_get_body_level(int param_1)
+uint32_t battery_monitor_get_body_level(BatteryMonitor *self)
 
 {
   int iVar1;
@@ -274,7 +274,7 @@ uint32_t battery_monitor_get_body_level(int param_1)
   cls_105a5d5c acStack_14 [3];
   
   cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
-  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)(uintptr_t)(*(int *)(param_1 + 0xc)));
+  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)self->batt_buf);
   iVar1 = cpucom_batt_info_get_field((CpucomBattInfo *)(uintptr_t)(acStack_14),3);
   if (iVar1 == 1) {
     uVar2 = 1;
@@ -308,7 +308,7 @@ uint32_t battery_monitor_get_body_level(int param_1)
  *   normalized to a range of 0 to 4, where 0 indicates an out-of-range result. The object
  *   is destroyed before returning the normalized value.
  * @end */
-uint32_t battery_monitor_get_grip_level(int param_1)
+uint32_t battery_monitor_get_grip_level(BatteryMonitor *self)
 
 {
   int iVar1;
@@ -316,7 +316,7 @@ uint32_t battery_monitor_get_grip_level(int param_1)
   cls_105a5d5c acStack_14 [3];
   
   cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
-  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)(uintptr_t)(*(int *)(param_1 + 0xc)));
+  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)self->batt_buf);
   iVar1 = cpucom_batt_info_get_field((CpucomBattInfo *)(uintptr_t)(acStack_14),2);
   if (iVar1 == 1) {
     uVar2 = 1;
@@ -350,7 +350,7 @@ uint32_t battery_monitor_get_grip_level(int param_1)
  *   value. The return value is normalized to 0 if it is not in the range 1-4, and the
  *   object is destroyed before returning.
  * @end */
-uint32_t battery_monitor_get_power_source(int param_1)
+uint32_t battery_monitor_get_power_source(BatteryMonitor *self)
 
 {
   int iVar1;
@@ -358,7 +358,7 @@ uint32_t battery_monitor_get_power_source(int param_1)
   cls_105a5d5c acStack_14 [3];
   
   cpucom_batt_info_new((CpucomBattInfo *)(uintptr_t)(acStack_14));
-  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)(uintptr_t)(*(int *)(param_1 + 0xc)));
+  cpucom_batt_info_copy_in((CpucomBattInfo *)(uintptr_t)(acStack_14),(void *)self->batt_buf);
   iVar1 = cpucom_batt_info_get_field((CpucomBattInfo *)(uintptr_t)(acStack_14),0);
   if (iVar1 == 1) {
     uVar2 = 1;
@@ -393,15 +393,15 @@ uint32_t battery_monitor_get_power_source(int param_1)
  *   at offset 0x1c with a 1000ms timeout. The specific subsystem is not identifiable from
  *   the provided callees.
  * @end */
-int battery_monitor_poll_sync(int param_1)
+int battery_monitor_poll_sync(BatteryMonitor *self)
 
 {
   int iVar1;
   
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x1c),1);
-  iVar1 = cpucom_batt_send_cmd((CpucomBattChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x10))),(char *)(param_1 + 8),1,0);
+  eventflag_clr_flg((uint32_t *)&self->ack_flg,1);
+  iVar1 = cpucom_batt_send_cmd(self->batt_ch,(char *)&self->vtable_reply,1,0);
   if (iVar1 != 0) {
-    iVar1 = (int)twai_flg_obj((uint32_t *)(param_1 + 0x1c),1,(void *)0x0,1000);
+    iVar1 = (int)twai_flg_obj((uint32_t *)&self->ack_flg,1,(void *)0x0,1000);
   }
   return iVar1;
 }

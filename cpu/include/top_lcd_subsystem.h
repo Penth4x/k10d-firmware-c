@@ -4,13 +4,14 @@
 #include "frv_intrinsics.h"
 #include "structs.h"
 #include "top_lcd_ctrl.h"
+#include "battery_monitor.h"
 #include <stddef.h>
 #include <stdint.h>
 
 typedef struct TopLcdSubsystem {
     uint32_t vtable;      /* +0x00 (0x105b6e2c, derives cls_1059e380) */
     TopLcdCtrl *top_lcd;  /* +0x04 */
-    void *batt_mon;       /* +0x08 (BatteryMonitor cls_105b6e5c, 0x24 B) */
+    BatteryMonitor *batt_mon; /* +0x08 */
 } TopLcdSubsystem;
 
 _Static_assert(sizeof(TopLcdSubsystem) == 0x0c, "TopLcdSubsystem size");
