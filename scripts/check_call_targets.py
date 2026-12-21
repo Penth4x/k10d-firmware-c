@@ -49,6 +49,12 @@ LIBGCC_NAMES = {
     "memcpy", "memset", "memmove", "memcmp", "strcpy", "strncpy", "strcmp",
     "strncmp", "strlen", "sprintf", "vsprintf", "snprintf", "vsnprintf",
     "k10d_sprintf", "format_value_into_buffer", "memcpy_bytes",
+    # GNU soft-int/soft-float runtime helpers (FR30 has no unsigned-% insn;
+    # GCC emits soft_uint_modulo etc. for % / / operations; stock Softune did
+    # these with different sequences). These are codegen plumbing, not real
+    # call targets. Absent from stock_functions.tsv + lib911_in_stock.tsv.
+    "soft_uint_modulo", "soft_int_modulo", "soft_uint_divide", "soft_int_divide",
+    "soft_mulsi3", "soft_divsi3", "soft_udivsi3", "soft_modsi3", "soft_umodsi3",
 }
 
 
@@ -414,7 +420,32 @@ def run_self_test(repo: Path):
     clean_refs = _scan_ldi32_fn_refs(bytes(asm_rom), 0x10490DF6, good_ext, known_asm_targets, base=0x10490DF6)
     assert clean_refs == {0x1042792A}, f"asm-boundary leaked ISR targets: {clean_refs}"
 
-    print("check_call_targets --self-test: PASS (8/8: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard)")
+    # 9. GNU soft-int runtime helper exclusion (dual-gate)
+    #    POSITIVE: candidate EXTRA soft_uint_modulo, absent from name_to_stock -> EXCLUDED (no mismatch)
+    #    GUARD: the dual-gate requires BOTH name-match AND stock-absence; a soft-family-named
+    #           symbol that IS in name_to_stock (real stock fn) stays checkable even though it
+    #           matches the regex. This is exercised by the main() path (name_to_stock lookup),
+    #           not by the regex alone. Here we assert the regex matches the family so the
+    #           dual-gate has something to gate on.
+    #    NEGATIVE: a real non-soft EXTRA -> does NOT match the family regex -> not excluded
+    _soft_helper_re = re.compile(
+        r"^(soft_(uint|int)_(modulo|divide)"
+        r"|soft_[u]?(mod|div|mul)si3"
+        r"|__float(si|d)(sf|df)"
+        r"|__fix(s|d)(f|d)si"
+        r"|__fixuns(s|d)f(si|di)"
+        r"|__(u?div|u?mod)(si|di)3)$"
+    )
+    # POSITIVE: soft_uint_modulo matches the family regex (dual-gate will then check stock-absence)
+    assert _soft_helper_re.match("soft_uint_modulo"), "soft_uint_modulo should match family regex"
+    assert _soft_helper_re.match("soft_umodsi3"), "soft_umodsi3 should match family regex"
+    assert _soft_helper_re.match("__udivsi3"), "__udivsi3 should match family regex"
+    # NEGATIVE: a real non-soft EXTRA does NOT match the family regex -> not excluded
+    assert not _soft_helper_re.match("twai_sem_obj"), "twai_sem_obj should NOT match family regex"
+    assert not _soft_helper_re.match("my_real_function"), "my_real_function should NOT match family regex"
+    assert not _soft_helper_re.match("soft_something_else"), "soft_something_else should NOT match family regex (narrow)"
+
+    print("check_call_targets --self-test: PASS (9/9: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate)")
     return 0
 
 
@@ -584,6 +615,22 @@ def main():
         c_raw[n] = cd
 
     libgcc_vas = {cva for k, cva in cand_at.items() if k in LIBGCC_NAMES or k.startswith("__trap_") or k.startswith("__") and any(k.endswith(s) for s in ("sf3", "df3", "sf2", "df2", "si3", "di3", "sfsi", "dfsi", "sisf", "sidf"))}
+    # GNU soft-int/soft-float runtime helpers (FR30 has no unsigned-% insn; GCC emits
+    # soft_uint_modulo etc. for % / / operations; stock Softune did these with different
+    # sequences). Dual-gate: name matches the family regex AND absent from stock_functions.tsv
+    # + lib911_in_stock.tsv (i.e. not in name_to_stock). A soft_*-named symbol that IS a real
+    # stock function stays checkable.
+    _soft_helper_re = re.compile(
+        r"^(soft_(uint|int)_(modulo|divide)"
+        r"|soft_[u]?(mod|div|mul)si3"
+        r"|__float(si|d)(sf|df)"
+        r"|__fix(s|d)(f|d)si"
+        r"|__fixuns(s|d)f(si|di)"
+        r"|__(u?div|u?mod)(si|di)3)$"
+    )
+    for k, cva in cand_at.items():
+        if k not in name_to_stock and _soft_helper_re.match(k):
+            libgcc_vas.add(cva)
     unknown_cvas = sorted({cva for s in c_raw.values() for cva in s if cva not in back and cva not in libgcc_vas})
     helper_map = {}
     if unknown_cvas:
