@@ -10,37 +10,34 @@
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-/* Lazy-initialise the settings-manager singleton: on first call, set the
-   ready-flag at 0x800490a0, construct the object at 0x80049094, and link
-   the list head at 0x80010600.  Always returns the object address. */
-uint32_t top_lcd_subsystem_get_instance(void)
+TopLcdSubsystem * top_lcd_subsystem_get_instance(void)
 
 {
   if (_DAT_800490a0/*SDRAM*/ == 0) {
     _DAT_800490a0/*SDRAM*/ = 1;
-    top_lcd_subsystem_new((cls_105b6e2c *)0x80049094/*SDRAM*/);
+    top_lcd_subsystem_new((TopLcdSubsystem *)0x80049094/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010600/*SDRAM*/);
   }
-  return 0x80049094/*SDRAM*/;
+  return (TopLcdSubsystem *)0x80049094/*SDRAM*/;
 }
 
 /* @k10d init_two_child_objects @ 0x104aa2a4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 208_settings_manager (unit names are model-proposed)
  * @end */
-void top_lcd_subsystem_init(cls_105b6e2c *param_1)
+void top_lcd_subsystem_init(TopLcdSubsystem *self)
 
 {
   int *piVar1;
   
   piVar1 = (int *)heap_alloc((void *)0x4c);
-  param_1->field_0x4 = (uintptr_t)((void *)piVar1);
+  self->top_lcd = (TopLcdCtrl *)piVar1;
   if (piVar1 != (int *)0x0) {
-    top_lcd_ctrl_new(piVar1);
+    top_lcd_ctrl_new((TopLcdCtrl *)piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   piVar1 = (int *)heap_alloc((void *)0x24);
-  param_1->field_0x8 = (uintptr_t)((void *)piVar1);
+  self->batt_mon = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
     cls_105b6e5c_new(piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
@@ -52,13 +49,13 @@ void top_lcd_subsystem_init(cls_105b6e2c *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 208_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t top_lcd_subsystem_start(cls_105b6e2c *param_1)
+uint32_t top_lcd_subsystem_start(TopLcdSubsystem *self)
 
 {
   int *piVar1;
   uint32_t uVar2;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->top_lcd;
   if (piVar1 == (int *)0x0) {
     uVar2 = 0;
   }
@@ -66,7 +63,7 @@ uint32_t top_lcd_subsystem_start(cls_105b6e2c *param_1)
     uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)
                       ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
   }
-  piVar1 = (int *)param_1->field_0x8;
+  piVar1 = (int *)self->batt_mon;
   if (piVar1 != (int *)0x0) {
     uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)
                       ((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
@@ -87,29 +84,29 @@ uint32_t top_lcd_subsystem_start(cls_105b6e2c *param_1)
  *   NULL. The caller is the deleting destructor of the class, indicating this is a member
  *   cleanup routine.
  * @end */
-void top_lcd_subsystem_stop(cls_105b6e2c *param_1)
+void top_lcd_subsystem_stop(TopLcdSubsystem *self)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)param_1->field_0x4;
+  piVar1 = (int *)self->top_lcd;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x4;
+    piVar1 = (int *)self->top_lcd;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
   }
-  param_1->field_0x4 = (uintptr_t)((void *)0x0);
-  piVar1 = (int *)param_1->field_0x8;
+  self->top_lcd = (TopLcdCtrl *)0x0;
+  piVar1 = (int *)self->batt_mon;
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x8;
+    piVar1 = (int *)self->batt_mon;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
     }
   }
-  param_1->field_0x8 = (uintptr_t)((void *)0x0);
+  self->batt_mon = (void *)0x0;
   return;
 }
 
@@ -139,17 +136,17 @@ uint32_t top_lcd_subsystem_noop(uint32_t param_1)
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b6e2c; returns param_1
  * @end */
-cls_1059e380 * top_lcd_subsystem_new(cls_105b6e2c *param_1)
+TopLcdSubsystem * top_lcd_subsystem_new(TopLcdSubsystem *self)
 
 {
-  if ((param_1 != (cls_105b6e2c *)0x0) ||
-     (param_1 = (cls_105b6e2c *)heap_alloc((void *)0xc), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uint32_t)&DAT_105b6e2c/*ROM*/;
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uint32_t)(void *)0x0;
-    ((cls_1059e380 *)param_1)->field2_0x8 = (uint32_t)(void *)0x0;
+  if ((self != (TopLcdSubsystem *)0x0) ||
+     (self = (TopLcdSubsystem *)heap_alloc((void *)0xc), self != (TopLcdSubsystem *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105b6e2c/*ROM*/;
+    self->top_lcd = (TopLcdCtrl *)0x0;
+    self->batt_mon = (void *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b6e2c_delete @ 0x104aa424
@@ -161,15 +158,15 @@ cls_1059e380 * top_lcd_subsystem_new(cls_105b6e2c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6e2c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void top_lcd_subsystem_delete(cls_105b6e2c *param_1,uint param_2)
+void top_lcd_subsystem_delete(TopLcdSubsystem *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6e2c *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105b6e2c/*ROM*/;
-    top_lcd_subsystem_stop(param_1);
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
+  if (self != (TopLcdSubsystem *)0x0) {
+    self->vtable = (uint32_t)&DAT_105b6e2c/*ROM*/;
+    top_lcd_subsystem_stop(self);
+    reset_vtable_and_free_if_owned_1042792a((void *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

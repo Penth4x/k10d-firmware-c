@@ -20,7 +20,7 @@ void process_event_and_release(int param_1,uint32_t *param_2)
   set_flag_and_conditional_call(*(uint32_t *)(param_1 + 0x30),1,1);
   if (*(char *)(param_2 + 0xb) != '\0') {
     *(uint8_t *)(param_1 + 0x2c) = 1;
-    top_lcd_ctrl_set_backlight(*(uint32_t *)(param_1 + 0x34),param_2[0xc],1);
+    top_lcd_ctrl_set_backlight((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x34)),param_2[0xc],1);
   }
   iVar1 = alloc_and_init_event_node(*(uint32_t *)(param_1 + 0x38),param_2);
   if (iVar1 != 0) {
@@ -39,7 +39,7 @@ void process_event_and_release(int param_1,uint32_t *param_2)
   if ((uVar3 & 1) != 0) {
     release_sem_and_set_flag((uint32_t *)(param_1 + 0x44));
   }
-  top_lcd_ctrl_start_timer(*(uint32_t *)(param_1 + 0x34));
+  top_lcd_ctrl_start_timer((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x34)));
   sig_sem_obj((uint32_t *)(param_1 + 0x6c));
   return;
 }

@@ -63,7 +63,7 @@ void update_settings_status_flags(int param_1,int param_2)
   else {
     uVar4 = 0;
   }
-  iVar1 = top_lcd_subsystem_get_instance();
-  top_lcd_ctrl_set_icon_pair(*(uint32_t *)(iVar1 + 4),uVar4);
+  iVar1 = (int)(uintptr_t)top_lcd_subsystem_get_instance();
+  top_lcd_ctrl_set_icon_pair((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),uVar4);
   return;
 }

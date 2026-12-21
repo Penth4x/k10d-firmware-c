@@ -31,7 +31,7 @@ cls_105960c0 * dispatch_mode_change_event_103d2ad8(cls_105960c0 *param_1,int par
   pcVar3 = param_1;
   if (param_2 == 0x11) {
     if (param_1->field_0x18 == 0x193000e) {
-      iVar1 = top_lcd_subsystem_get_instance();
+      iVar1 = (int)(uintptr_t)top_lcd_subsystem_get_instance();
       iVar1 = *(int *)(iVar1 + 8);
       if (send_command_and_wait_ack(iVar1) != 0) {
         iVar2 = query_class_state_value_104aa82c(iVar1);

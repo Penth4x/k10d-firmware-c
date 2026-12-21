@@ -12,7 +12,7 @@ uint32_t copy_field_from_global_struct(cls_105c2e90 *param_1)
 {
   int iVar1;
   
-  iVar1 = top_lcd_subsystem_get_instance();
+  iVar1 = (int)(uintptr_t)top_lcd_subsystem_get_instance();
   param_1->field_0x24 = *(uint32_t *)(iVar1 + 8);
   return 1;
 }

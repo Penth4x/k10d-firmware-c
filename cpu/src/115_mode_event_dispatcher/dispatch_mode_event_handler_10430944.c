@@ -167,7 +167,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       if ((*(char *)((int)param_1 + 0x2d) != '\0') && (*(char *)((int)param_1 + 0x9c) == '\0')) {
         *(uint8_t *)((int)param_1 + 0x9d) = 0;
         set_flag_at_offset_0x7c_1043209a(param_1,0);
-        top_lcd_ctrl_set_backlight(*(uint32_t *)((int)param_1 + 0x34),0,0);
+        top_lcd_ctrl_set_backlight((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x34)),0,0);
         *(uint8_t *)((int)param_1 + 0x2d) = 0;
         *(uint8_t *)((int)param_1 + 0x2c) = 0;
       }
@@ -180,7 +180,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       update_status_flags_from_params(*(int *)((int)param_1 + 0x30),frame_.auStack_b0,1);
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
-      top_lcd_ctrl_set_timer_ms((int)(uVar10), (uint32_t)(uVar7));
+      top_lcd_ctrl_set_timer_ms((TopLcdCtrl *)(uintptr_t)((int)(uVar10)), (uint32_t)(uVar7));
       set_flg_obj((uint32_t *)((int)param_1 + 0x7c), 0x8);
       cls_1059f170_destructor(frame_.auStack_9c,2);
       cls_1059f170_destructor(frame_.auStack_b0,2);
@@ -196,7 +196,7 @@ bool dispatch_mode_event_handler_10430944(void *param_1,int param_2,int param_3)
       update_status_flags_from_params(*(int *)((int)param_1 + 0x30),frame_.auStack_7c,1);
       uVar10 = *(uint32_t *)((int)param_1 + 0x34);
       uVar7 = get_standby_timeout_ms(*(uint32_t *)((int)param_1 + 0x30));
-      top_lcd_ctrl_set_timer_ms((int)(uVar10), (uint32_t)(uVar7));
+      top_lcd_ctrl_set_timer_ms((TopLcdCtrl *)(uintptr_t)((int)(uVar10)), (uint32_t)(uVar7));
       iVar2 = read_first_word_10433098(frame_.auStack_7c);
       if (((iVar2 == 2) &&
           (piVar8 = (int *)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2),

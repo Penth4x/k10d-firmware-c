@@ -72,7 +72,7 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2)
   if (9999 < uVar6) {
     uVar6 = 9999;
   }
-  iVar1 = top_lcd_subsystem_get_instance();
-  top_lcd_ctrl_set_numeric_pair(*(uint32_t *)(iVar1 + 4),0,uVar6 & 0xffff);
+  iVar1 = (int)(uintptr_t)top_lcd_subsystem_get_instance();
+  top_lcd_ctrl_set_numeric_pair((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),0,uVar6 & 0xffff);
   return 1;
 }

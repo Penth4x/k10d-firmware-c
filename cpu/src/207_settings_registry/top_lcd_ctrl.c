@@ -18,46 +18,46 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4c) when NULL; stores vtable 0x105b6d94; returns param_1
  * @end */
-uint32_t * top_lcd_ctrl_new(uint32_t *param_1)
+TopLcdCtrl * top_lcd_ctrl_new(TopLcdCtrl *self)
 
 {
   int iVar1;
   int iVar2;
   
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x4c), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    cls_1059e458_new((cls_1059e458 *)(param_1 + 1));
-    cls_1059e478_new(param_1 + 2);
-    cls_105a2a8c_new((cls_105a2a8c *)(param_1 + 3));
-    *param_1 = 0x105b6d94/*ROM*/;
-    param_1[1] = 0x105b6ddc/*ROM*/;
-    param_1[2] = 0x105b6dfc/*ROM*/;
-    param_1[4] = 0x105b6e14/*ROM*/;
-    param_1[5] = 0;
-    *(uint8_t *)(param_1 + 6) = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    param_1[0xf] = 0;
-    param_1[0x12] = 0;
+  if ((self != (TopLcdCtrl *)0x0) ||
+     (self = (TopLcdCtrl *)heap_alloc((void *)0x4c), self != (TopLcdCtrl *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    cls_1059e458_new((cls_1059e458 *)&self->vtable_listener);
+    cls_1059e478_new(&self->vtable_reply);
+    cls_105a2a8c_new(&self->timer);
+    self->vtable = 0x105b6d94/*ROM*/;
+    self->vtable_listener = 0x105b6ddc/*ROM*/;
+    self->vtable_reply = 0x105b6dfc/*ROM*/;
+    self->vtable_timer = 0x105b6e14/*ROM*/;
+    self->timer_ms = 0;
+    self->timer_expired = 0;
+    self->ctrl_ch = (CpucomCtrlChannel *)0x0;
+    self->status_ch = (CpucomStatusChannel *)0x0;
+    self->pkt_x_field0 = 0;
+    self->pkt_x_field3 = 0;
     iVar1 = 0;
     iVar2 = 1;
     do {
-      *(uint8_t *)((int)param_1 + iVar1 + 0x34) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 0x35) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 0x36) = 0;
-      *(uint8_t *)((int)param_1 + iVar1 + 0x37) = 0;
+      self->lcd_buf[iVar1] = 0;
+      self->lcd_buf[iVar1 + 1] = 0;
+      self->lcd_buf[iVar1 + 2] = 0;
+      self->lcd_buf[iVar1 + 3] = 0;
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 4;
     } while (-1 < iVar2);
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-    param_1[0x10] = 0;
-    param_1[0x11] = 0;
+    self->listeners[0] = (void *)0x0;
+    self->listeners[1] = (void *)0x0;
+    self->listeners[2] = (void *)0x0;
+    self->listeners[3] = (void *)0x0;
+    self->pkt_x_field2 = 0;
+    self->pkt_x_field1 = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b6d94_delete @ 0x104a9da0
@@ -69,20 +69,20 @@ uint32_t * top_lcd_ctrl_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b6d94 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void top_lcd_ctrl_delete(cls_105b6d94 *param_1,uint param_2)
+void top_lcd_ctrl_delete(TopLcdCtrl *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b6d94 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b6d94/*ROM*/);
-    param_1->field_0x4 = 0x105b6ddc/*ROM*/;
-    param_1->field_0x8 = 0x105b6dfc/*ROM*/;
-    param_1->field_0x10 = 0x105b6e14/*ROM*/;
-    cls_105a2a8c_delete(&param_1->field_0xc,0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+  if (self != (TopLcdCtrl *)0x0) {
+    self->vtable = 0x105b6d94/*ROM*/;
+    self->vtable_listener = 0x105b6ddc/*ROM*/;
+    self->vtable_reply = 0x105b6dfc/*ROM*/;
+    self->vtable_timer = 0x105b6e14/*ROM*/;
+    cls_105a2a8c_delete((uint32_t *)&self->timer,0);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_reply,0);
+    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_listener,0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -102,7 +102,7 @@ void top_lcd_ctrl_delete(cls_105b6d94 *param_1,uint param_2)
  *   them. Finally, it calls create_kernel_object on a sub-structure at offset 0xc of the
  *   target.
  * @end */
-uint32_t top_lcd_ctrl_init(cls_105b6d94 *param_1)
+uint32_t top_lcd_ctrl_init(TopLcdCtrl *self)
 
 {
   int iVar1;
@@ -111,14 +111,14 @@ uint32_t top_lcd_ctrl_init(cls_105b6d94 *param_1)
   
   iVar1 = cpucom_channel_mgr_get_instance();
   pvVar2 = *(void **)(iVar1 + 0x20);
-  puVar3 = &param_1->field_0x4;
-  param_1->field_0x1c = (uintptr_t)(pvVar2);
-  cpucom_listener_alloc_slot((CpucomCtrlChannel *)(uintptr_t)((void *)(pvVar2)), (int)(0),(uint32_t)(puVar3));
-  cpucom_listener_alloc_slot((CpucomCtrlChannel *)(uintptr_t)((void *)(param_1->field_0x1c)), (int)(1),(uint32_t)(puVar3));
+  puVar3 = &self->vtable_listener;
+  self->ctrl_ch = (CpucomCtrlChannel *)pvVar2;
+  cpucom_listener_alloc_slot((CpucomCtrlChannel *)pvVar2, (int)(0),(uint32_t)(puVar3));
+  cpucom_listener_alloc_slot(self->ctrl_ch, (int)(1),(uint32_t)(puVar3));
   pvVar2 = *(void **)(iVar1 + 0x1c);
-  param_1->field_0x20 = (uintptr_t)(pvVar2);
-  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)((void *)(pvVar2)),(int)(0x15),(uint32_t)(puVar3));
-  create_kernel_object(&param_1->field_0xc);
+  self->status_ch = (CpucomStatusChannel *)pvVar2;
+  cpucom_status_alloc_listener_slot((CpucomStatusChannel *)pvVar2,(int)(0x15),(uint32_t)(puVar3));
+  create_kernel_object((uint32_t *)&self->timer);
   return 1;
 }
 
@@ -158,7 +158,7 @@ uint32_t top_lcd_ctrl_on_event_noop(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t top_lcd_ctrl_on_cpucom_event(cls_105b6d94 *param_1,int param_2,uint32_t param_3)
+uint32_t top_lcd_ctrl_on_cpucom_event(TopLcdCtrl *self,int param_2,uint32_t param_3)
 
 {
   int *piVar1;
@@ -168,7 +168,7 @@ uint32_t top_lcd_ctrl_on_cpucom_event(cls_105b6d94 *param_1,int param_2,uint32_t
   if (param_2 == 0xb0001) {
     empty_stub_function_103b76f0(0);
     empty_noop_stub_103b76f2(0);
-    piVar1 = (int *)(param_1->field_0x24);
+    piVar1 = (int *)(self->listeners[0]);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0001,param_3);
     }
@@ -176,23 +176,23 @@ uint32_t top_lcd_ctrl_on_cpucom_event(cls_105b6d94 *param_1,int param_2,uint32_t
   else if (param_2 == 0xb0002) {
     empty_stub_function_103b76f0(0);
     empty_noop_stub_103b76f2(0);
-    piVar1 = (int *)(param_1->field_0x28);
+    piVar1 = (int *)(self->listeners[1]);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0002,param_3);
     }
   }
   else if (param_2 == 0xa0014) {
     cpucom_pkt_x_new((CpucomPktX *)(uintptr_t)(&cStack_14));
-    cpucom_status_get_pkt_x((CpucomStatusChannel *)(uintptr_t)((int)param_1->field_0x20),&cStack_14);
+    cpucom_status_get_pkt_x(self->status_ch,&cStack_14);
     uVar2 = cpucom_pkt_x_get_field((CpucomPktX *)(uintptr_t)((int)(&cStack_14)), 0);
-    param_1->field_0x3c = uVar2;
+    self->pkt_x_field0 = uVar2;
     uVar2 = cpucom_pkt_x_get_field((CpucomPktX *)(uintptr_t)((int)(&cStack_14)), 2);
-    param_1->field_0x40 = uVar2;
+    self->pkt_x_field2 = (int)uVar2;
     uVar2 = cpucom_pkt_x_get_field((CpucomPktX *)(uintptr_t)((int)(&cStack_14)), 1);
-    param_1->field_0x44 = uVar2;
+    self->pkt_x_field1 = (int)uVar2;
     uVar2 = cpucom_pkt_x_get_field((CpucomPktX *)(uintptr_t)((int)(&cStack_14)), 3);
-    param_1->field_0x48 = uVar2;
-    piVar1 = (int *)(param_1->field_0x30);
+    self->pkt_x_field3 = uVar2;
+    piVar1 = (int *)(self->listeners[3]);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0004,0);
     }
@@ -218,10 +218,10 @@ uint32_t top_lcd_ctrl_on_reply_noop(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint32_t top_lcd_ctrl_set_listener(void *param_1,int param_2,uint32_t param_3)
+uint32_t top_lcd_ctrl_set_listener(TopLcdCtrl *self,int param_2,uint32_t param_3)
 
 {
-  *(uint32_t *)((int)param_1 + param_2 * 4 + 0x24) = param_3;
+  self->listeners[param_2] = (void *)(uintptr_t)param_3;
   return 1;
 }
 
@@ -237,16 +237,16 @@ uint32_t top_lcd_ctrl_set_listener(void *param_1,int param_2,uint32_t param_3)
  *   writes 0 to the byte at offset 0x18. The specific roles of the callees and the object
  *   structure are not determinable from the provided information.
  * @end */
-void top_lcd_ctrl_start_timer(int param_1)
+void top_lcd_ctrl_start_timer(TopLcdCtrl *self)
 
 {
-  if (*(int *)(param_1 + 0x14) < 1) {
-    check_kernel_object_id_valid((int *)(param_1 + 0xc));
+  if (self->timer_ms < 1) {
+    check_kernel_object_id_valid((int *)&self->timer);
   }
   else {
-    check_heap_alloc_success((int *)(param_1 + 0xc),*(int *)(param_1 + 0x14));
+    check_heap_alloc_success((int *)&self->timer,self->timer_ms);
   }
-  *(uint8_t *)(param_1 + 0x18) = 0;
+  self->timer_expired = 0;
   return;
 }
 
@@ -261,10 +261,10 @@ void top_lcd_ctrl_start_timer(int param_1)
  *   pointer before delegating to the callee. No other operations or side effects are
  *   visible in this function itself.
  * @end */
-void top_lcd_ctrl_stop_timer(int param_1)
+void top_lcd_ctrl_stop_timer(TopLcdCtrl *self)
 
 {
-  check_kernel_object_id_valid((int *)(param_1 + 0xc));
+  check_kernel_object_id_valid((int *)&self->timer);
   return;
 }
 
@@ -275,10 +275,10 @@ void top_lcd_ctrl_stop_timer(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void top_lcd_ctrl_set_timer_ms(int param_1,uint32_t param_2)
+void top_lcd_ctrl_set_timer_ms(TopLcdCtrl *self,uint32_t param_2)
 
 {
-  *(uint32_t *)(param_1 + 0x14) = param_2;
+  self->timer_ms = (int)param_2;
   return;
 }
 
@@ -286,16 +286,16 @@ void top_lcd_ctrl_set_timer_ms(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-uint8_t top_lcd_ctrl_is_timer_expired(int param_1)
+uint8_t top_lcd_ctrl_is_timer_expired(TopLcdCtrl *self)
 
 {
   uint8_t uVar1;
   
-  if (*(int *)(param_1 + 0x14) < 1) {
+  if (self->timer_ms < 1) {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(uint8_t *)(param_1 + 0x18);
+    uVar1 = self->timer_expired;
   }
   return uVar1;
 }
@@ -312,12 +312,12 @@ uint8_t top_lcd_ctrl_is_timer_expired(int param_1)
  *   and a boolean indicating whether param_3 is non-zero. No direct memory writes or
  *   complex logic are visible in this function itself.
  * @end */
-void top_lcd_ctrl_set_backlight(uint32_t param_1,uint8_t param_2,int param_3)
+void top_lcd_ctrl_set_backlight(TopLcdCtrl *self,uint8_t param_2,int param_3)
 
 {
   int iVar1;
   
-  top_lcd_ctrl_set_mode_flag(param_1,param_2);
+  top_lcd_ctrl_set_mode_flag(self,param_2);
   iVar1 = cpucom_channel_mgr_get_instance();
   cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(iVar1 + 8))), 10,param_3 != 0);
   return;
@@ -334,10 +334,10 @@ void top_lcd_ctrl_set_backlight(uint32_t param_1,uint8_t param_2,int param_3)
  *   has no other logic or side effects. The specific role of set_bitfield_in_table_entry is
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
-void top_lcd_ctrl_set_mode_flag(uint32_t param_1,uint8_t param_2)
+void top_lcd_ctrl_set_mode_flag(TopLcdCtrl *self,uint8_t param_2)
 
 {
-  top_lcd_ctrl_set_bitfield(param_1,3,param_2);
+  top_lcd_ctrl_set_bitfield(self,3,param_2);
   return;
 }
 
@@ -351,12 +351,12 @@ void top_lcd_ctrl_set_mode_flag(uint32_t param_1,uint8_t param_2)
  *   along with the constant 3. The return value of the callee is passed directly back to
  *   the caller. No other side effects or state modifications are visible in this function.
  * @end */
-uint32_t top_lcd_ctrl_get_mode_flag(uint32_t param_1)
+uint32_t top_lcd_ctrl_get_mode_flag(TopLcdCtrl *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = top_lcd_ctrl_get_bitfield(param_1,3);
+  uVar1 = top_lcd_ctrl_get_bitfield(self,3);
   return uVar1;
 }
 
@@ -373,12 +373,12 @@ uint32_t top_lcd_ctrl_get_mode_flag(uint32_t param_1)
  *   distinct fields or values within a structure or object identified by param_1. The
  *   specific role of the target object is not determinable from the pseudocode alone.
  * @end */
-void top_lcd_ctrl_set_header_fields(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+void top_lcd_ctrl_set_header_fields(TopLcdCtrl *self,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  top_lcd_ctrl_set_bitfield(param_1,0,param_2);
-  top_lcd_ctrl_set_bitfield(param_1,1,param_3);
-  top_lcd_ctrl_set_bitfield(param_1,2,param_4);
+  top_lcd_ctrl_set_bitfield(self,0,(int)param_2);
+  top_lcd_ctrl_set_bitfield(self,1,(int)param_3);
+  top_lcd_ctrl_set_bitfield(self,2,(int)param_4);
   return;
 }
 
@@ -397,28 +397,28 @@ void top_lcd_ctrl_set_header_fields(uint32_t param_1,uint32_t param_2,uint32_t p
  *   the target object and the specific hardware or logical meaning of these bits is not
  *   determinable from the provided pseudocode and unknown callee.
  * @end */
-void top_lcd_ctrl_set_icon_pair(uint32_t param_1,int param_2)
+void top_lcd_ctrl_set_icon_pair(TopLcdCtrl *self,int param_2)
 
 {
   uint32_t uVar1;
   
   if (param_2 == 1) {
-    top_lcd_ctrl_set_bitfield(param_1,5,1);
+    top_lcd_ctrl_set_bitfield(self,5,1);
     uVar1 = 0;
   }
   else if (param_2 == 2) {
-    top_lcd_ctrl_set_bitfield(param_1,5,0);
+    top_lcd_ctrl_set_bitfield(self,5,0);
     uVar1 = 1;
   }
   else if (param_2 == 3) {
-    top_lcd_ctrl_set_bitfield(param_1,5,1);
+    top_lcd_ctrl_set_bitfield(self,5,1);
     uVar1 = 1;
   }
   else {
-    top_lcd_ctrl_set_bitfield(param_1,5,0);
+    top_lcd_ctrl_set_bitfield(self,5,0);
     uVar1 = 0;
   }
-  top_lcd_ctrl_set_bitfield(param_1,4,uVar1);
+  top_lcd_ctrl_set_bitfield(self,4,(int)uVar1);
   return;
 }
 
@@ -426,13 +426,13 @@ void top_lcd_ctrl_set_icon_pair(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 207_settings_registry (unit names are model-proposed)
  * @end */
-void top_lcd_ctrl_set_numeric_pair(uint32_t param_1,uint param_2,uint param_3)
+void top_lcd_ctrl_set_numeric_pair(TopLcdCtrl *self,uint param_2,uint param_3)
 
 {
-  top_lcd_ctrl_set_bitfield(param_1,6,(int)param_2 >> 8 & 0xff);
-  top_lcd_ctrl_set_bitfield(param_1,7,param_2 & 0xff);
-  top_lcd_ctrl_set_bitfield(param_1,8,(int)param_3 >> 8 & 0xff);
-  top_lcd_ctrl_set_bitfield(param_1,9,param_3 & 0xff);
+  top_lcd_ctrl_set_bitfield(self,6,(int)param_2 >> 8 & 0xff);
+  top_lcd_ctrl_set_bitfield(self,7,(int)(param_2 & 0xff));
+  top_lcd_ctrl_set_bitfield(self,8,(int)param_3 >> 8 & 0xff);
+  top_lcd_ctrl_set_bitfield(self,9,(int)(param_3 & 0xff));
   return;
 }
 
@@ -448,17 +448,17 @@ void top_lcd_ctrl_set_numeric_pair(uint32_t param_1,uint param_2,uint param_3)
  *   and the second pair into *param_3. The callee extract_bitfield_from_table is not named,
  *   so the specific data source is unknown.
  * @end */
-void top_lcd_ctrl_get_numeric_pair(uint32_t param_1,ushort *param_2,ushort *param_3)
+void top_lcd_ctrl_get_numeric_pair(TopLcdCtrl *self,ushort *param_2,ushort *param_3)
 
 {
   short sVar1;
   ushort uVar2;
   
-  sVar1 = top_lcd_ctrl_get_bitfield(param_1,6);
-  uVar2 = top_lcd_ctrl_get_bitfield(param_1,7);
+  sVar1 = top_lcd_ctrl_get_bitfield(self,6);
+  uVar2 = top_lcd_ctrl_get_bitfield(self,7);
   *param_2 = sVar1 << 8 | uVar2;
-  sVar1 = top_lcd_ctrl_get_bitfield(param_1,8);
-  uVar2 = top_lcd_ctrl_get_bitfield(param_1,9);
+  sVar1 = top_lcd_ctrl_get_bitfield(self,8);
+  uVar2 = top_lcd_ctrl_get_bitfield(self,9);
   *param_3 = sVar1 << 8 | uVar2;
   return;
 }
@@ -474,20 +474,20 @@ void top_lcd_ctrl_get_numeric_pair(uint32_t param_1,ushort *param_2,ushort *para
  *   thin wrapper that forwards specific struct members to a callee. No other side effects
  *   or global state modifications are visible in the pseudocode.
  * @end */
-void top_lcd_ctrl_flush(int param_1)
+void top_lcd_ctrl_flush(TopLcdCtrl *self)
 
 {
-  cpucom_ctrl_cmd_0x70((CpucomCtrlChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x1c))), (char *)(param_1 + 8),(uint32_t)(param_1 + 0x34));
+  cpucom_ctrl_cmd_0x70(self->ctrl_ch, (char *)&self->vtable_reply,(uint32_t)(uintptr_t)self->lcd_buf);
   return;
 }
 
 /* @k10d FUN_104aa1aa @ 0x104aa1aa
  * unit: 207_settings_registry (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-uint32_t top_lcd_ctrl_get_pkt_x_field0(int param_1)
+uint32_t top_lcd_ctrl_get_pkt_x_field0(TopLcdCtrl *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x3c);
+  return self->pkt_x_field0;
 }
 
 /* @k10d FUN_104aa1b0 @ 0x104aa1b0
@@ -497,15 +497,15 @@ uint32_t top_lcd_ctrl_get_pkt_x_field0(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t top_lcd_ctrl_get_pkt_x_flags(int param_1)
+uint32_t top_lcd_ctrl_get_pkt_x_flags(TopLcdCtrl *self)
 
 {
   uint32_t uVar1;
   
-  if ((*(int *)(param_1 + 0x40) < 1) || (*(int *)(param_1 + 0x44) < 1)) {
-    if (*(int *)(param_1 + 0x40) < 1) {
+  if ((self->pkt_x_field2 < 1) || (self->pkt_x_field1 < 1)) {
+    if (self->pkt_x_field2 < 1) {
       uVar1 = 2;
-      if (*(int *)(param_1 + 0x44) < 1) {
+      if (self->pkt_x_field1 < 1) {
         uVar1 = 0;
       }
     }
@@ -522,23 +522,23 @@ uint32_t top_lcd_ctrl_get_pkt_x_flags(int param_1)
 /* @k10d FUN_104aa1ee @ 0x104aa1ee
  * unit: 207_settings_registry (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-uint32_t top_lcd_ctrl_get_pkt_x_field3(int param_1)
+uint32_t top_lcd_ctrl_get_pkt_x_field3(TopLcdCtrl *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x48);
+  return self->pkt_x_field3;
 }
 
 /* @k10d set_flag_and_invoke_virtual_slot_104aa1f4 @ 0x104aa1f4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 208_settings_manager (unit names are model-proposed)
  * @end */
-void top_lcd_ctrl_on_timer(cls_105b6d94 *param_1)
+void top_lcd_ctrl_on_timer(TopLcdCtrl *self)
 
 {
   int *piVar1;
   
-  param_1->field_0x18 = 1;
-  piVar1 = (int *)(param_1->field_0x2c);
+  self->timer_expired = 1;
+  piVar1 = (int *)(self->listeners[2]);
   if (piVar1 != (int *)0x0) {
     (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0003,0);
   }
@@ -549,12 +549,12 @@ void top_lcd_ctrl_on_timer(cls_105b6d94 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 208_settings_manager (unit names are model-proposed)
  * @end */
-void top_lcd_ctrl_set_bitfield(int param_1,int param_2,int param_3)
+void top_lcd_ctrl_set_bitfield(TopLcdCtrl *self,int param_2,int param_3)
 
 {
   param_2 = param_2 * 8;
-  *(byte *)(*(int *)(DAT_105b6d44/*ROM*/ + param_2) + param_1 + 0x34) =
-       *(byte *)(*(int *)(DAT_105b6d44/*ROM*/ + param_2) + param_1 + 0x34) &
+  self->lcd_buf[*(int *)(DAT_105b6d44/*ROM*/ + param_2)] =
+       self->lcd_buf[*(int *)(DAT_105b6d44/*ROM*/ + param_2)] &
        (DAT_105b6d48[param_2] ^ 0xff) |
        (byte)(param_3 << (DAT_105b6d49[param_2] & 0xf)) & DAT_105b6d48[param_2];
   return;
@@ -564,10 +564,10 @@ void top_lcd_ctrl_set_bitfield(int param_1,int param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 208_settings_manager (unit names are model-proposed)
  * @end */
-int top_lcd_ctrl_get_bitfield(int param_1,int param_2)
+int top_lcd_ctrl_get_bitfield(TopLcdCtrl *self,int param_2)
 
 {
   param_2 = param_2 * 8;
-  return (int)(uint)(*(byte *)(param_1 + 0x34 + *(int *)(DAT_105b6d44/*ROM*/ + param_2)) &
+  return (int)(uint)(self->lcd_buf[*(int *)(DAT_105b6d44/*ROM*/ + param_2)] &
                     DAT_105b6d48[param_2]) >> (DAT_105b6d49[param_2] & 0x1f);
 }

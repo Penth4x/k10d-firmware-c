@@ -23,7 +23,7 @@ uint32_t check_and_release_object(int param_1,void *param_2,int *param_3,int *pa
   uint32_t uVar1;
   int iVar2;
   
-  uVar1 = top_lcd_ctrl_is_timer_expired(*(uint32_t *)(param_1 + 0x34));
+  uVar1 = top_lcd_ctrl_is_timer_expired((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x34)));
   iVar2 = scan_key_table_and_report(*(uint32_t *)(param_1 + 0x30),param_2);
   if (((iVar2 != 0) ||
       ((param_3 != (int *)0x0 &&
@@ -32,7 +32,7 @@ uint32_t check_and_release_object(int param_1,void *param_2,int *param_3,int *pa
      ((param_4 != (int *)0x0 &&
       (iVar2 = (**(code **)(*param_4 + 0x3c))((int)*(short *)(*param_4 + 0x38) + (int)param_4),
       iVar2 == 0)))) {
-    top_lcd_ctrl_start_timer(*(uint32_t *)(param_1 + 0x34));
+    top_lcd_ctrl_start_timer((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x34)));
     uVar1 = 0;
   }
   return uVar1;

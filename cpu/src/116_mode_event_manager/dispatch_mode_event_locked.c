@@ -25,7 +25,7 @@ uint32_t dispatch_mode_event_locked(void *param_1,uint32_t param_2,uint32_t para
   if (iVar1 != 0) {
     iVar1 = check_two_conditions_on_object(param_1);
     if (iVar1 == 0) {
-      top_lcd_ctrl_set_header_fields(*(uint32_t *)((int)param_1 + 0x34),param_2,param_3,param_4);
+      top_lcd_ctrl_set_header_fields((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x34)),param_2,param_3,param_4);
       mode_ctrl_on_status_h_104329b0((int)param_1,(void *)0x5);
     }
     mode_ctrl_unlock(param_1);
