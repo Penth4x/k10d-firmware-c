@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_activity_led_driver.h"
 #include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "sd_card_subsys_mgr.h"
@@ -242,7 +243,7 @@ void sd_card_subsys_mgr_init_dma_b(SdCardSubsysMgr *self)
  * @end */
 uint32_t sd_card_subsys_mgr_init_aux_driver(SdCardSubsysMgr *self)
 {
-    ServiceBase *drv = (ServiceBase *)(void *)cls_105c2120_new((cls_105c2120 *)0);
+    ServiceBase *drv = (ServiceBase *)(void *)sd_activity_led_driver_new((SdActivityLedDriver *)(void *)((cls_105c2120 *)0));
     self->aux_driver = drv;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)drv, 0xcd);
     if (drv != (ServiceBase *)0) {

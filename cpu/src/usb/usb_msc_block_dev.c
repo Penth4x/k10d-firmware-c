@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_activity_led_driver.h"
 #include "usb_msc_block_dev.h"
 
 /* @k10d alloc_and_init_small_struct_104af372 @ 0x104af372
@@ -199,14 +200,14 @@ int usb_msc_block_dev_read_sectors(UsbMscBlockDev *self, void *buf, uint32_t lba
 
   iVar1 = (int)usb_msc_block_dev_check_read(self, lba, (int)count);
   if (iVar1 == 0) {
-    call_subroutine_on_field_16_104ea70a(self->activity_led);
+    sd_activity_led_driver_on((SdActivityLedDriver *)(void *)(self->activity_led));
     iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
     iVar2 = (((vtbl_entry *)iVar2)[7].fn)
                       ((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[7].adj, lba, count, buf);
     if (iVar2 == 0) {
       iVar1 = 10;
     }
-    invoke_object_method_at_offset_0x10_104ea71c(self->activity_led);
+    sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(self->activity_led));
   }
   return iVar1;
 }
@@ -232,14 +233,14 @@ int usb_msc_block_dev_write_sectors(UsbMscBlockDev *self, uint32_t lba, uint32_t
 
   iVar1 = usb_msc_block_dev_check_write(self, lba, count);
   if (iVar1 == 0) {
-    call_subroutine_on_field_16_104ea70a(self->activity_led);
+    sd_activity_led_driver_on((SdActivityLedDriver *)(void *)(self->activity_led));
     iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
     iVar2 = (((vtbl_entry *)iVar2)[6].fn)
                       ((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[6].adj, lba, count, buf);
     if (iVar2 == 0) {
       iVar1 = 0xb;
     }
-    invoke_object_method_at_offset_0x10_104ea71c(self->activity_led);
+    sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(self->activity_led));
   }
   return iVar1;
 }
@@ -264,13 +265,13 @@ int usb_msc_block_dev_verify_sectors(UsbMscBlockDev *self, uint32_t lba, uint32_
 
   iVar1 = (int)usb_msc_block_dev_check_read(self, lba, (int)count);
   if (iVar1 == 0) {
-    call_subroutine_on_field_16_104ea70a(self->activity_led);
+    sd_activity_led_driver_on((SdActivityLedDriver *)(void *)(self->activity_led));
     iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
     iVar2 = (((vtbl_entry *)iVar2)[8].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[8].adj, lba, count);
     if (iVar2 == 0) {
       iVar1 = 9;
     }
-    invoke_object_method_at_offset_0x10_104ea71c(self->activity_led);
+    sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(self->activity_led));
   }
   return iVar1;
 }

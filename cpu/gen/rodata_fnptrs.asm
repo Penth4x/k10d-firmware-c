@@ -12190,11 +12190,11 @@
 	.SECTION	FP_105c211c, CONST, LOCATE=0x105c211c
 	.DATA.L	_call_virtual_slot_and_fallback_104ea508
 	.SECTION	FP_105c213c, CONST, LOCATE=0x105c213c
-	.DATA.L	_return_1_stub_104ea704
+	.DATA.L	_sd_activity_led_driver_start
 	.SECTION	FP_105c2144, CONST, LOCATE=0x105c2144
-	.DATA.L	_empty_stub_104ea708
+	.DATA.L	_sd_activity_led_driver_stop_noop
 	.SECTION	FP_105c2154, CONST, LOCATE=0x105c2154
-	.DATA.L	_cls_105c2120_delete
+	.DATA.L	_sd_activity_led_driver_delete
 	.SECTION	FP_105c215c, CONST, LOCATE=0x105c215c
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105c2164, CONST, LOCATE=0x105c2164

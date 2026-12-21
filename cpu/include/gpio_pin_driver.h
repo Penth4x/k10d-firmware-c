@@ -11,6 +11,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "structs.h"
 #include "irq_driver_base.h"
 
 typedef struct GpioPinConfig {

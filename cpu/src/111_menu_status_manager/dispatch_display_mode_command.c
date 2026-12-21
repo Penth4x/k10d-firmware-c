@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_activity_led_driver.h"
 #include "battery_monitor.h"
 #include "top_lcd_subsystem.h"
 #include "osd_display_driver.h"
@@ -90,10 +91,10 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     pvVar5 = (void *)service_registry_lookup(pvVar5,0xcd);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
-      invoke_object_method_at_offset_0x10_104ea71c(pvVar5);
+      sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(pvVar5));
     }
     else {
-      call_subroutine_on_field_16_104ea70a(pvVar5);
+      sd_activity_led_driver_on((SdActivityLedDriver *)(void *)(pvVar5));
     }
     break;
   case 0xe:

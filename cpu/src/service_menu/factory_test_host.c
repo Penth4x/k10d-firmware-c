@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_activity_led_driver.h"
 #include "gpio_pin_driver.h"
 #include "irq_driver_base.h"
 #include "rtos_heap_pool.h"
@@ -2188,13 +2189,13 @@ void factory_test_host_test_35_o300_sdled(FactoryTestHost *self)
   factory_test_host_draw_text(self,4,2,&DAT_105a9f48/*ROM*/,6,0xff,'\0');
   pvVar1 = (void *)service_registry_get_instance();
   pvVar1 = (void *)service_registry_lookup(pvVar1,0xcd);
-  call_subroutine_on_field_16_104ea70a(pvVar1);
+  sd_activity_led_driver_on((SdActivityLedDriver *)(void *)(pvVar1));
   factory_test_host_alloc_osd(self);
   factory_test_host_set_osd_mode(self,1);
   factory_test_host_wait_rdy_pulse(self,0);
   factory_test_host_set_osd_mode(self,0);
   factory_test_host_clear_osd(self);
-  invoke_object_method_at_offset_0x10_104ea71c(pvVar1);
+  sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(pvVar1));
   puVar2_h[1] = 6;
   puVar2_h[3] = 0xff;
   puVar2[0xb] = 0;

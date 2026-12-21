@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_activity_led_driver.h"
 #include "rtos_heap_pool.h"
 #include "drive_mount_table.h"
 #include "fat_codec.h"
@@ -871,7 +872,7 @@ uint32_t sdfs_driver_read_sectors(void *param_1,int param_2,uint32_t param_3,uin
   }
   else {
     iVar2 = 0;
-    call_subroutine_on_field_16_104ea70a((void*)(pvRam80010038));
+    sd_activity_led_driver_on((SdActivityLedDriver *)(void *)((void*)(pvRam80010038)));
     uStack_10 = 0xfffffffb;
     while (iVar3 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[7].fn)
                              (((vtbl_entry*)(*(int *)(iVar1 + 4)))[7].adj + iVar1,
@@ -882,7 +883,7 @@ uint32_t sdfs_driver_read_sectors(void *param_1,int param_2,uint32_t param_3,uin
     }
     uStack_10 = 0;
 LAB_104802c0:
-    invoke_object_method_at_offset_0x10_104ea71c((void*)(pvRam80010038));
+    sd_activity_led_driver_off((SdActivityLedDriver *)(void *)((void*)(pvRam80010038)));
   }
   return uStack_10;
 }
@@ -911,7 +912,7 @@ uint32_t sdfs_driver_write_sectors(int param_1,int param_2,uint32_t param_3,uint
                       (((vtbl_entry*)(*(int *)(iVar1 + 4)))[10].adj + iVar1);
     if (iVar2 == 0) {
       iVar2 = 0;
-      call_subroutine_on_field_16_104ea70a((void*)(pvRam80010038));
+      sd_activity_led_driver_on((SdActivityLedDriver *)(void *)((void*)(pvRam80010038)));
       uStack_10 = 0xfffffc17;
       while (iVar3 = (((vtbl_entry*)(*(int *)(iVar1 + 4)))[6].fn)
                                (((vtbl_entry*)(*(int *)(iVar1 + 4)))[6].adj + iVar1,
@@ -922,7 +923,7 @@ uint32_t sdfs_driver_write_sectors(int param_1,int param_2,uint32_t param_3,uint
       }
       uStack_10 = 0;
 LAB_104803a6:
-      invoke_object_method_at_offset_0x10_104ea71c((void*)(pvRam80010038));
+      sd_activity_led_driver_off((SdActivityLedDriver *)(void *)((void*)(pvRam80010038)));
     }
     else {
       uStack_10 = 0xffffffe2;

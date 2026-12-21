@@ -6,18 +6,19 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sd_activity_led_driver.h"
 void toggle_object_state_flag(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    invoke_object_method_at_offset_0x10_104ea71c(*(void **)(param_1 + 0x2b68));
+    sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(*(void **)(param_1 + 0x2b68)));
   }
   else if (*(char *)(param_1 + 0x2b6c) == '\0') {
-    call_subroutine_on_field_16_104ea70a(*(void **)(param_1 + 0x2b68));
+    sd_activity_led_driver_on((SdActivityLedDriver *)(void *)(*(void **)(param_1 + 0x2b68)));
     *(uint8_t *)(param_1 + 0x2b6c) = 1;
   }
   else {
-    invoke_object_method_at_offset_0x10_104ea71c(*(void **)(param_1 + 0x2b68));
+    sd_activity_led_driver_off((SdActivityLedDriver *)(void *)(*(void **)(param_1 + 0x2b68)));
     *(uint8_t *)(param_1 + 0x2b6c) = 0;
   }
   return;

@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sd_activity_led_driver.h"
 void cls_105a1a84_delete(cls_105a1a84 *param_1,uint param_2)
 
 {
@@ -24,7 +25,7 @@ void cls_105a1a84_delete(cls_105a1a84 *param_1,uint param_2)
     free_heap_if_flagged_1044be66((int)(&param_1->field_0x175),(uint)(2));
     free_heap_if_flagged_1044b9bc((int)(&param_1->field_0x165),(uint)(2));
     free_heap_if_flagged_1044b898(&param_1->field_0x161,2);
-    cls_105c2120_delete((cls_105c2120 *)&param_1->field_0x124,2);
+    sd_activity_led_driver_delete((SdActivityLedDriver *)(void *)((cls_105c2120 *)&param_1->field_0x124), 2);
     cls_105a1798_delete((cls_105a1798 *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

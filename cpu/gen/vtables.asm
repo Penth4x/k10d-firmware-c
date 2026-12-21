@@ -7992,9 +7992,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105c2120_delete
+	.DATA.L	_sd_activity_led_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_ids_104ea6cc
+	.DATA.L	_sd_activity_led_driver_init
 	.SECTION	VT_105c23c4, CONST, LOCATE=0x105c23c4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

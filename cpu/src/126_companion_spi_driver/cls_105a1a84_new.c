@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "sd_activity_led_driver.h"
 int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
 
 {
@@ -45,7 +46,7 @@ int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
     param_1->field_0x118 = 0;
     param_1->field_0x11c = 0;
     param_1->field_0x120 = 0;
-    cls_105c2120_new((cls_105c2120 *)&param_1->field_0x124);
+    sd_activity_led_driver_new((SdActivityLedDriver *)(void *)((cls_105c2120 *)&param_1->field_0x124));
     param_1->field_0x15a = 0;
     iVar1 = 0;
     iVar2 = 0x10;
