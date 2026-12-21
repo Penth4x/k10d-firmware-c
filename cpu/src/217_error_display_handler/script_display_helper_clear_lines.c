@@ -19,7 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void write_three_byte_pattern_sequence(uint32_t *param_1,uint param_2,void *param_3,void *param_4)
+void script_display_helper_clear_lines(uint32_t *param_1,uint param_2,void *param_3,void *param_4)
 
 {
   uint8_t *puVar1;
@@ -42,17 +42,17 @@ void write_three_byte_pattern_sequence(uint32_t *param_1,uint param_2,void *para
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
+        script_display_helper_draw_text(param_1,param_2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
                      puVar1_h[3],puVar1[0xb]);
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 + 1 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
+        script_display_helper_draw_text(param_1,param_2 + 1 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
                      puVar1_h[3],puVar1[0xb]);
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 + 2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
+        script_display_helper_draw_text(param_1,param_2 + 2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
                      puVar1_h[3],puVar1[0xb]);
         frame_.iStack_68 = frame_.iStack_68 + -3;
         param_2 = param_2 + 3;
@@ -64,7 +64,7 @@ void write_three_byte_pattern_sequence(uint32_t *param_1,uint param_2,void *para
         puVar1_h[1] = 7;
         puVar1_h[3] = 0xff;
         puVar1[0xb] = 0;
-        build_and_dispatch_parameter_block(param_1,param_2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
+        script_display_helper_draw_text(param_1,param_2 & 0xffff,0,frame_.auStack_58,puVar1_h[1],
                      puVar1_h[3],puVar1[0xb]);
         frame_.iStack_68 = frame_.iStack_68 + -1;
         param_2 = param_2 + 1;

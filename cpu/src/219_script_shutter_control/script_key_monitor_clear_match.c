@@ -1,4 +1,4 @@
-/* @k10d read_byte_at_offset_0x42 @ 0x104b739e
+/* @k10d clear_two_struct_fields_104b73a4 @ 0x104b73a4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
  * @end */
@@ -6,8 +6,10 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint8_t read_byte_at_offset_0x42(int param_1)
+void script_key_monitor_clear_match(int param_1)
 
 {
-  return *(uint8_t *)(param_1 + 0x42);
+  *(uint8_t *)(param_1 + 0x42) = 0;
+  *(uint32_t *)(param_1 + 0x44) = 0xff;
+  return;
 }

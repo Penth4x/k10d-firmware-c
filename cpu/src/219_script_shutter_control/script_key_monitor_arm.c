@@ -12,7 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void set_two_flag_bytes(int param_1)
+void script_key_monitor_arm(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0x40) = 1;

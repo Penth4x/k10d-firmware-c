@@ -8,7 +8,7 @@
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
 
-uint32_t query_object_via_virtual_call_104b56da(int *param_1,uint32_t *param_2)
+uint32_t script_file_loader_get_script_size(int *param_1,uint32_t *param_2)
 
 {
   uint32_t uVar1;

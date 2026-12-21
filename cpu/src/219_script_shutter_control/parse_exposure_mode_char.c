@@ -73,7 +73,7 @@ uint parse_exposure_mode_char(uint32_t *param_1,byte *param_2,uint32_t r6_in,uin
   }
   strip_whitespace_and_check_comment(param_1,(char *)param_2);
   if (0x1a < uVar4) {
-    cmd_error_report((uint32_t *)(param_1[1]),(uint32_t)(0x90));
+    script_display_helper_report_error((uint32_t *)(param_1[1]),(uint32_t)(0x90));
   }
   return uVar4;
 }

@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cmd_error_report(uint32_t *param_1,uint32_t param_2)
+void script_display_helper_report_error(uint32_t *param_1,uint32_t param_2)
 
 {
   void *puVar1;
@@ -49,11 +49,11 @@ void cmd_error_report(uint32_t *param_1,uint32_t param_2)
   case 0x91:
     puVar1 = &DAT_105b8760/*ROM*/;
   }
-  build_and_dispatch_parameter_block(param_1,0,0,puVar1,7,0xff,'\0');
+  script_display_helper_draw_text(param_1,0,0,puVar1,7,0xff,'\0');
   puVar2_h[1] = 7;
   puVar2_h[3] = 0xff;
   puVar2[0xb] = 0;
-  build_and_dispatch_parameter_block(param_1,1,0,&DAT_105b8780/*ROM*/,puVar2_h[1],puVar2_h[3],
+  script_display_helper_draw_text(param_1,1,0,&DAT_105b8780/*ROM*/,puVar2_h[1],puVar2_h[3],
                puVar2[0xb]);
   check_kernel_call_success_10459fea(0x3e8);
   return;

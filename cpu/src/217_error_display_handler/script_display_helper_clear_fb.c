@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "osd_display_driver.h"
 
-void call_three_step_helper(uint32_t *param_1)
+void script_display_helper_clear_fb(uint32_t *param_1)
 
 {
   uint32_t uVar1;

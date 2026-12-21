@@ -17,7 +17,7 @@
 #include "funcs.h"
 #include "osd_display_driver.h"
 
-void build_and_dispatch_parameter_block(uint32_t *param_1,uint32_t param_2,uint32_t param_3,byte *param_4,
+void script_display_helper_draw_text(uint32_t *param_1,uint32_t param_2,uint32_t param_3,byte *param_4,
                  uint16_t param_5,uint16_t param_6,char param_7)
 
 {

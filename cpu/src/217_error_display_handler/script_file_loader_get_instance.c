@@ -15,12 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_init_sram_buffer_104b55a6(void)
+uint32_t script_file_loader_get_instance(void)
 
 {
   if (iRam80049350 == 0) {
     iRam80049350 = 1;
-    allocate_and_init_struct_104b5828((void *)0x800492ac/*SDRAM*/,__frv_reg_unset(5),__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+    script_file_loader_new((void *)0x800492ac/*SDRAM*/,__frv_reg_unset(5),__frv_reg_unset(6),(void *)__frv_reg_unset(7));
     prepend_to_singly_linked_list((void *)0x8001073c/*SDRAM*/);
   }
   return 0x800492ac/*SDRAM*/;

@@ -27,7 +27,7 @@ bool pop_next_line_from_buffer(int param_1)
     *(uint32_t *)(param_1 + 0x1e0) = *(uint32_t *)(param_1 + 500 + (iVar1 + -1) * 4);
   }
   else {
-    cmd_error_report((uint32_t *)(*(uint32_t *)(param_1 + 4)),0x90);
+    script_display_helper_report_error((uint32_t *)(*(uint32_t *)(param_1 + 4)),0x90);
   }
   return iVar1 != 0;
 }

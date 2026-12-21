@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "osd_display_driver.h"
 
-void call_single_helper_with_arg(int *param_1)
+void script_display_helper_disable(int *param_1)
 
 {
   osd_display_driver_disable((OsdDisplayDriver *)(uintptr_t)(*param_1));

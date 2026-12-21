@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "osd_blitter.h"
 
-uint32_t * allocate_two_word_struct(uint32_t *param_1)
+uint32_t * script_display_helper_new(uint32_t *param_1)
 
 {
   int iVar1;

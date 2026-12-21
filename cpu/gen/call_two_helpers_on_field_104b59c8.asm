@@ -6,7 +6,7 @@
 ;   Invokes two helper functions using the value stored at offset 4 of the input pointer.
 ; summary:
 ;   The function dereferences param_1 + 4 and passes that value as the sole argument to
-;   activate_sr_state_machine, then passes the same value to turn_on_rear_display. It
+;   script_display_helper_init_layers, then passes the same value to script_display_helper_enable. It
 ;   performs no other operations or state modifications. The specific roles of the callees
 ;   are unknown, so the function acts as a simple dispatcher for two sequential operations
 ;   on a struct field.
@@ -21,11 +21,11 @@ _call_two_helpers_on_field_104b59c8:
 	.DATA.B	0x17,0x08
 	.DATA.B	0x8b,0x48
 	.DATA.B	0xc0,0x4d
-	LDI:32	#_activate_sr_state_machine, R12
+	LDI:32	#_script_display_helper_init_layers, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x00,0x84
 	.DATA.B	0xc0,0x4d
-	LDI:32	#_turn_on_rear_display, R12
+	LDI:32	#_script_display_helper_enable, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x00,0x84
 	.DATA.B	0x07,0x08

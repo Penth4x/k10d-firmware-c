@@ -16,7 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool invoke_virtual_method_with_result(int *param_1,void *param_2)
+bool script_file_loader_file_exists(int *param_1,void *param_2)
 
 {
   int iVar1;

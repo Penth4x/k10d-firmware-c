@@ -13,7 +13,7 @@
 #include "funcs.h"
 #include "osd_display_driver.h"
 
-void turn_on_rear_display(uint32_t *param_1)
+void script_display_helper_enable(uint32_t *param_1)
 
 {
   osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(*param_1));

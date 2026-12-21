@@ -526,13 +526,13 @@
 	.SECTION	DP_1001e414, CONST, LOCATE=0x1001e414
 	.DATA.L	_script_runner_mgr_delete
 	.SECTION	DP_1001e428, CONST, LOCATE=0x1001e428
-	.DATA.L	_free_heap_if_flag_set_104b558e
+	.DATA.L	_script_display_helper_delete
 	.SECTION	DP_1001e43c, CONST, LOCATE=0x1001e43c
-	.DATA.L	_free_heap_if_flag_set_104b58f2
+	.DATA.L	_script_file_loader_delete
 	.SECTION	DP_1001e450, CONST, LOCATE=0x1001e450
 	.DATA.L	_free_heap_if_flag_set_104b7260
 	.SECTION	DP_1001e464, CONST, LOCATE=0x1001e464
-	.DATA.L	_delete_object_with_flag_104b740c
+	.DATA.L	_script_key_monitor_delete
 	.SECTION	DP_1001e478, CONST, LOCATE=0x1001e478
 	.DATA.L	_cls_105b8a04_delete
 	.SECTION	DP_1001e48c, CONST, LOCATE=0x1001e48c

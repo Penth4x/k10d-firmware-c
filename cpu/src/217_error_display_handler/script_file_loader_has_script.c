@@ -15,11 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-bool call_helper_with_two_args_104b55d8(int *param_1)
+bool script_file_loader_has_script(int *param_1)
 
 {
   bool bVar1;
   
-  bVar1 = invoke_virtual_method_with_result(param_1,param_1 + 1);
+  bVar1 = script_file_loader_file_exists(param_1,param_1 + 1);
   return bVar1;
 }

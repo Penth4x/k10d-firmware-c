@@ -13,7 +13,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-void delete_object_with_flag_104b740c(uint32_t *param_1,uint param_2)
+void script_key_monitor_delete(uint32_t *param_1,uint param_2)
 
 {
   if ((param_1 != (uint32_t *)0x0) &&

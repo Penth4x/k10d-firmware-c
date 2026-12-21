@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint8_t FUN_104b73c6(int param_1)
+uint8_t script_key_monitor_is_active(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0x40);

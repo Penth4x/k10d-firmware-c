@@ -17,7 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void open_cf_autorun_file(int *param_1,char *param_2)
+void script_file_loader_append_log(int *param_1,char *param_2)
 
 {
   short sVar1;

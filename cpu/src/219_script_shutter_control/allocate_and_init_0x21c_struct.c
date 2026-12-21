@@ -40,7 +40,7 @@ uint32_t * allocate_and_init_0x21c_struct(uint32_t *param_1)
     param_1[0x86] = 0;
     uVar3 = initialize_sram_object_once_104b743a();
     *param_1 = uVar3;
-    uVar3 = get_or_init_ram_block();
+    uVar3 = script_display_helper_get_instance();
     param_1[1] = uVar3;
     iVar2 = 0xc;
     iVar1 = 0;

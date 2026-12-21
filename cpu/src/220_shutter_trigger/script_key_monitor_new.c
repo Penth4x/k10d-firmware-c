@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-cls_105a8a1c * alloc_and_init_0x48_object(cls_105a8a1c *param_1)
+cls_105a8a1c * script_key_monitor_new(cls_105a8a1c *param_1)
 
 {
   if ((param_1 != (cls_105a8a1c *)0x0) ||

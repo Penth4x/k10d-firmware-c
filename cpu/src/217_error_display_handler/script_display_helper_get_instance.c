@@ -14,12 +14,12 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t get_or_init_ram_block(void)
+uint32_t script_display_helper_get_instance(void)
 
 {
   if (iRam800492a8 == 0) {
     iRam800492a8 = 1;
-    allocate_two_word_struct((void *)0x800492a0/*SDRAM*/);
+    script_display_helper_new((void *)0x800492a0/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010728/*SDRAM*/);
   }
   return 0x800492a0/*SDRAM*/;

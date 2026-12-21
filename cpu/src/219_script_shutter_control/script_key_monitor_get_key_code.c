@@ -1,4 +1,4 @@
-/* @k10d clear_byte_at_offset_0x40 @ 0x104b73be
+/* @k10d read_offset_0x44 @ 0x104b7398
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
  * @end */
@@ -6,9 +6,8 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_byte_at_offset_0x40(int param_1)
+uint32_t script_key_monitor_get_key_code(int param_1)
 
 {
-  *(uint8_t *)(param_1 + 0x40) = 0;
-  return;
+  return *(uint32_t *)(param_1 + 0x44);
 }

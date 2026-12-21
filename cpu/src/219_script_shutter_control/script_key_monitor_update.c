@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "key_record.h"
 
-void copy_and_decode_status_flags(int param_1,int param_2)
+void script_key_monitor_update(int param_1,int param_2)
 
 {
   uint8_t *puVar1;

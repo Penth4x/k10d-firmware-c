@@ -15,7 +15,7 @@
 #include "funcs.h"
 #include "osd_display_driver.h"
 
-void activate_sr_state_machine(int *param_1,int param_2,int param_3)
+void script_display_helper_init_layers(int *param_1,int param_2,int param_3)
 
 {
   uint32_t uVar1;

@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_virtual_write_and_cleanup(int *param_1,int param_2,int param_3)
+uint32_t script_file_loader_read_script(int *param_1,int param_2,int param_3)
 
 {
   uint32_t uVar1;
