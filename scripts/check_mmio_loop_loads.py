@@ -517,14 +517,11 @@ def main():
     bounds = load_stock_bounds(root)
     c_bounds = load_elf_bounds(args.elf, args.nm)
 
+    import k10d_headers as K
     name_to_src = {}
-    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
-        head = open(p, encoding="utf-8", errors="replace").read(2000)
-        m = re.search(r"@k10d\s+(\S+)\s+@\s+0x([0-9a-fA-F]+)", head)
-        if m:
-            nm, va = m.group(1), int(m.group(2), 16)
-            if va in bounds and nm in c_bounds:
-                name_to_src[nm] = (os.path.relpath(p, root), va)
+    for fn in K.all_c_functions(os.path.join(root, "cpu", "src")):
+        if fn.orig_va in bounds and fn.c_name in c_bounds:
+            name_to_src[fn.c_name] = (os.path.relpath(fn.path, root), fn.orig_va)
 
     fw_s = open(args.stock, "rb").read()
     frdis.FW = fw_s

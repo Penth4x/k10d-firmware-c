@@ -151,14 +151,13 @@ def main():
     src_root = repo / "cpu" / "src"
     stock_bytes = open(STOCK_BIN, "rb").read()
 
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import k10d_headers as K
     fn_addr = {}
     c_files = sorted(src_root.rglob("*.c"))
-    for f in c_files:
-        with f.open(errors="replace") as fp:
-            first = fp.readline()
-        m = ADDR_RE.search(first)
-        if m:
-            fn_addr[f.stem] = int(m.group(1), 16)
+    for fn in K.all_c_functions(str(src_root)):
+        fn_addr[fn.c_name] = fn.orig_va
+        fn_addr.setdefault(fn.orig_name, fn.orig_va)
 
     reads_reg, cleanup = build_disasm_checker(stock_bytes)
     hits = []

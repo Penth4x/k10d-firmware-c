@@ -124,15 +124,19 @@ def param_is_mutated_before(text: str, pname: str, pnum: int, call_offset: int) 
     return False
 
 
-def callee_uses_param_non_varargs(callee_path: str, pnum: int, cache: dict) -> bool:
+def callee_uses_param_non_varargs(callee_path: str, pnum: int, cache: dict, callee_name: str = "") -> bool:
     """Return True if the callee C body uses its pnum-th parameter outside varargs printf/sprintf padding."""
-    key = (callee_path, pnum)
+    key = (callee_path, callee_name, pnum)
     if key in cache:
         return cache[key]
     if not callee_path or not os.path.exists(callee_path):
         cache[key] = True
         return True
-    raw = open(callee_path, "r", errors="replace").read()
+    if callee_name and callee_path.endswith(".c"):
+        matched = [fn.text for fn in K.iter_c_functions(callee_path) if fn.c_name == callee_name or fn.orig_name == callee_name]
+        raw = matched[0] if matched else open(callee_path, "r", errors="replace").read()
+    else:
+        raw = open(callee_path, "r", errors="replace").read()
     code = mask_comments(raw)
     b = code.find("{")
     if b < 0:
@@ -425,7 +429,7 @@ def check_text_sites(text: str, rel_path: str, site_specs, name2va: dict, name2p
             val = cst.get(f"r{4+ai}")
             if val == ("PARAM", pnum):
                 continue
-            if not callee_uses_param_non_varargs(cpath, ai + 1, use_cache):
+            if not callee_uses_param_non_varargs(cpath, ai + 1, use_cache, callee_name=cm):
                 continue
             bad.append((rel_path, caller_fn, cm, k, ai, arg, val, insns[ci][0]))
     return checked, bad
@@ -639,7 +643,7 @@ def check_text_reassigned_locals(text: str, rel_path: str, name2va: dict, name2p
                         call_pc = int(val[1].split("@0x")[1], 16)
                         src_fn = _stock_call_target_name(insns, call_pc, va2name)
                         if src_fn in prev_fns and callee_uses_param_non_varargs(
-                            name2path.get(callee, ""), ai + 1, use_cache
+                            name2path.get(callee, ""), ai + 1, use_cache, callee_name=callee
                         ):
                             bad.append((
                                 rel_path, caller_fn, callee, k, ai, arg.strip(),
@@ -872,12 +876,16 @@ def run_self_test(name2va, name2path, va2name):
     if len(good2) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed compute_and_dispatch_pixel_offset, got {len(good2)}")
         return 1
-    specs3 = [(6, "app_obj_factory"), (7, "app_obj_factory")]
+    # Resolve stock VA 0x104957de (historically app_obj_factory -> gui_factory_create_component)
+    factory_fn = va2name.get(0x104957de, "app_obj_factory")
+    specs3 = [(6, factory_fn), (7, factory_fn)]
     _, bad3 = check_text_sites(
-        KNOWN_BAD_INIT_FIFTEEN, "fixture/init_fifteen_bad.c", specs3, name2va, name2path, use_cache
+        KNOWN_BAD_INIT_FIFTEEN.replace("app_obj_factory", factory_fn),
+        "fixture/init_fifteen_bad.c", specs3, name2va, name2path, use_cache
     )
     _, good3 = check_text_sites(
-        KNOWN_GOOD_INIT_FIFTEEN, "fixture/init_fifteen_good.c", specs3, name2va, name2path, use_cache
+        KNOWN_GOOD_INIT_FIFTEEN.replace("app_obj_factory", factory_fn),
+        "fixture/init_fifteen_good.c", specs3, name2va, name2path, use_cache
     )
     if len(bad3) != 2:
         print(f"SELF-TEST FAIL: expected 2 hits on pre-fix init_fifteen_subobjects, got {len(bad3)}: {bad3}")
@@ -935,11 +943,19 @@ def main():
     name2va = {}
     name2path = {}
     va2name = {}
+    src_root = os.path.join(args.repo, "cpu", "src")
+    for fn in K.all_c_functions(src_root):
+        name2va[fn.c_name] = fn.orig_va
+        name2path[fn.c_name] = fn.path
+        va2name[fn.orig_va] = fn.c_name
+        if fn.orig_name not in name2va:
+            name2va[fn.orig_name] = fn.orig_va
+            name2path[fn.orig_name] = fn.path
     for n, va, p in K.all_entries(asm=True):
-        if K.entries(p)[0][1] == va:
-            name2va[n] = va
-            name2path[n] = p
-            va2name[va] = n
+        if p.endswith(".asm"):
+            name2va.setdefault(n, va)
+            name2path.setdefault(n, p)
+            va2name.setdefault(va, n)
 
     if args.self_test:
         sys.exit(run_self_test(name2va, name2path, va2name))
@@ -952,25 +968,19 @@ def main():
         full = os.path.join(args.repo, rel)
         if not os.path.exists(full):
             continue
-        text = open(full, "r", errors="replace").read()
-        chk, bad = check_text_sites(text, rel, specs, name2va, name2path, use_cache)
-        total_checked += chk
-        all_bad.extend(bad)
+        for fn in K.iter_c_functions(full):
+            chk, bad = check_text_sites(fn.text, rel, specs, name2va, name2path, use_cache)
+            total_checked += chk
+            all_bad.extend(bad)
 
     # Pass 2/3/4: tree-wide stale reassigned-local RETVAL, wrong-cursor loop & asm-harvest __frv_reg_unset scans
     local_files = 0
-    src_root = os.path.join(args.repo, "cpu", "src")
-    for root_d, _, files in os.walk(src_root):
-        for fn in sorted(files):
-            if not fn.endswith(".c"):
-                continue
-            full = os.path.join(root_d, fn)
-            rel = os.path.relpath(full, args.repo)
-            local_files += 1
-            text = open(full, "r", errors="replace").read()
-            all_bad.extend(check_text_reassigned_locals(text, rel, name2va, name2path, va2name, use_cache))
-            all_bad.extend(check_text_loop_wrong_cursor(text, rel, name2va))
-            all_bad.extend(check_text_regunset_to_asm_harvest(text, rel, name2va, name2path))
+    for fn in K.all_c_functions(src_root):
+        rel = os.path.relpath(fn.path, args.repo)
+        local_files += 1
+        all_bad.extend(check_text_reassigned_locals(fn.text, rel, name2va, name2path, va2name, use_cache))
+        all_bad.extend(check_text_loop_wrong_cursor(fn.text, rel, name2va))
+        all_bad.extend(check_text_regunset_to_asm_harvest(fn.text, rel, name2va, name2path))
 
     nfiles = len({b[0] for b in all_bad})
     print(

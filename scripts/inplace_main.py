@@ -67,10 +67,11 @@ def linked_objects():
     return [os.path.basename(p)[:-4] for p in re.findall(r'(\S+\.obj)', t)]
 
 def stock_addresses():
+    import k10d_headers as K
     idx = {}
-    for p in glob.glob(os.path.join(CPU, 'src', '*', '*.c')):
-        m = re.search(r'@k10d (\S+) @ 0x([0-9a-fA-F]+)', open(p, errors='replace').read(400))
-        if m: idx[os.path.basename(p)[:-2]] = int(m.group(2), 16)
+    for fn in K.all_c_functions(os.path.join(CPU, 'src')):
+        idx[fn.c_name] = fn.orig_va
+        idx.setdefault(fn.orig_name, fn.orig_va)
     cat = {}
     for l in open(os.path.join(HERE, 'data', 'stock_functions.tsv')):
         if l.startswith('#'): continue

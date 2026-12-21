@@ -115,8 +115,7 @@ def check_cfg_structs(src, rel, addr, fp_off):
 
 
 def check_source(src, rel, rom):
-    first = src.splitlines()[0] if src else ""
-    m_hdr = HDR_RE.search(first)
+    m_hdr = HDR_RE.search(src)
     if not m_hdr:
         return []
     addr = int(m_hdr.group(1), 16)
@@ -250,21 +249,26 @@ def main():
     if "--self-test" in sys.argv:
         if not run_self_test(rom):
             sys.exit(1)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers as K
     files = sorted(glob.glob(os.path.join(CPU_SRC, "*", "*.c")))
     checked = 0
     hits = []
     for p in files:
-        src = open(p, errors="replace").read()
-        if "stock frame offsets " in src or "_cfg_" in src:
-            checked += 1
-            rel = os.path.relpath(p, ROOT)
-            hits.extend(check_source(src, rel, rom))
+        raw = open(p, errors="replace").read()
+        if "stock frame offsets " not in raw and "_cfg_" not in raw:
+            continue
+        rel = os.path.relpath(p, ROOT)
+        for fn in K.iter_c_functions(p):
+            if "stock frame offsets " in fn.text or "_cfg_" in fn.text:
+                checked += 1
+                hits.extend(check_source(fn.text, f"{rel}:{fn.c_name}", rom))
     if hits:
         print(f"FAIL: {len(hits)} truncated frame_/_cfg_ struct(s) (missing tail padding up to stock fp/next local):")
         for rel, addr, hi, lo, nlim, fpo, gap in hits:
             print(f"  {rel} @ 0x{addr:08x}: 0x{hi:x}..0x{lo:x} missing 0x{gap:x} B tail (next_limit=0x{nlim:x}, fp_off=0x{fpo:x})")
         sys.exit(1)
-    print(f"PASS: 0 truncated frame_/_cfg_ structs across {checked} frame_/_cfg_ files ({len(files)} total files)")
+    print(f"PASS: 0 truncated frame_/_cfg_ structs across {checked} frame_/_cfg_ function(s) ({len(files)} total files)")
 
 
 if __name__ == "__main__":
