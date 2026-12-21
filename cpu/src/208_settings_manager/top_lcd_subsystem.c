@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "battery_monitor.h"
 #include "top_lcd_ctrl.h"
 #include "top_lcd_subsystem.h"
 

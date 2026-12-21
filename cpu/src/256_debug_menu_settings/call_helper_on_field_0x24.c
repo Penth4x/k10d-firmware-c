@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "battery_monitor.h"
 
 uint32_t call_helper_on_field_0x24(int param_1)
 
