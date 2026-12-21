@@ -51,6 +51,24 @@ extern void         *cpucom_body_status_new(void *self);
 extern uint8_t       cpucom_body_status_get_mode(void *self);
 extern void         *cpucom_sr_status_new(void *self);
 
+/* CpucomBattChannel + CpucomBattInfo (cleaned) */
+extern void          cpucom_batt_get_info(void *batt_ch, void *dst_pkt);
+extern void         *cpucom_batt_info_new(void *self);
+extern uint32_t      cpucom_batt_get_active_level(void *self);
+extern uint32_t      cpucom_batt_get_active_noload_ad(void *self);
+extern uint32_t      cpucom_batt_get_active_load_ad(void *self);
+extern uint8_t       cpucom_batt_get_kind(void *self);
+
+/* RtcClockMgr + RtcClock + TopLcdSubsystem + TopLcdCtrl + BatteryMonitor (cleaned) */
+extern void         *rtc_clock_mgr_get_instance(void);
+extern void          rtc_clock_get_local_time(void *clk, void *date_out);
+extern void         *top_lcd_subsystem_get_instance(void);
+extern void          top_lcd_subsystem_init(void *sub);
+extern void          top_lcd_ctrl_set_backlight(void *top_lcd, uint8_t mode, int enable);
+extern void          top_lcd_ctrl_set_mode_flag(void *top_lcd, uint8_t flag);
+extern void          top_lcd_ctrl_set_icon_pair(void *top_lcd, int icon);
+extern void          top_lcd_ctrl_set_numeric_pair(void *top_lcd, uint32_t hi, uint32_t lo);
+extern void          top_lcd_ctrl_flush(void *top_lcd);
 /* MediaRootMgr + SDFS + SdFileInfo (cleaned) */
 extern void         *media_root_mgr_get_instance(void);
 extern void         *sd_file_info_new(void *self);
@@ -58,6 +76,16 @@ extern void          sd_file_info_delete(void *self, uint32_t flags);
 extern int           sdfs_locked_mount(void *sd_fs, const void *drive);
 extern int           sdfs_locked_is_mounted(void *sd_fs, const void *drive);
 extern int           sdfs_locked_stat(void *sd_fs, const void *path, void *info_out);
+
+typedef struct {
+    uint16_t year;
+    uint8_t  month;
+    uint8_t  day;
+    uint8_t  weekday;
+    uint8_t  hour;
+    uint8_t  minute;
+    uint8_t  second;
+} k10d_date_t;
 
 typedef struct {
     int16_t adj;
@@ -82,6 +110,12 @@ typedef struct {
     uint32_t vtable;
     uint8_t  data[4];
 } k10d_sr_pkt_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[6];
+    uint8_t  pad[2];
+} k10d_batt_pkt_t;
 
 typedef struct {
     char     name[13];
@@ -348,6 +382,60 @@ static int l_cam_poll_input(lua_State *L) {
     return 1;
 }
 
+static int l_cam_rtc_now(lua_State *L) {
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    k10d_date_t d;
+    memset(&d, 0, sizeof(d));
+    if (clk) {
+        rtc_clock_get_local_time(clk, &d);
+    }
+    char buf[32];
+    snprintf(buf, sizeof(buf), "%04u-%02u-%02u %02u:%02u:%02u",
+             (unsigned)d.year, (unsigned)d.month, (unsigned)d.day,
+             (unsigned)d.hour, (unsigned)d.minute, (unsigned)d.second);
+    lua_pushstring(L, buf);
+    return 1;
+}
+
+static int l_cam_battery(lua_State *L) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    void *batt_ch = mgr ? *(void **)(uintptr_t)(mgr + 0x24U) : NULL;
+    uint32_t lvl = 0U, noload = 0U, load = 0U, kind = 0U;
+    if (batt_ch) {
+        k10d_batt_pkt_t pkt;
+        memset(&pkt, 0, sizeof(pkt));
+        cpucom_batt_info_new(&pkt);
+        cpucom_batt_get_info(batt_ch, &pkt);
+        lvl    = cpucom_batt_get_active_level(&pkt);
+        noload = cpucom_batt_get_active_noload_ad(&pkt);
+        load   = cpucom_batt_get_active_load_ad(&pkt);
+        kind   = cpucom_batt_get_kind(&pkt);
+    }
+    lua_pushinteger(L, (lua_Integer)lvl);
+    lua_pushinteger(L, (lua_Integer)noload);
+    lua_pushinteger(L, (lua_Integer)load);
+    lua_pushinteger(L, (lua_Integer)kind);
+    return 4;
+}
+
+static int l_cam_top_lcd(lua_State *L) {
+    int icon = (int)luaL_optinteger(L, 1, 1);
+    uint32_t count = (uint32_t)luaL_optinteger(L, 2, 999);
+    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
+    if (sub && *(void **)(uintptr_t)(sub + 0x04U) == NULL) {
+        top_lcd_subsystem_init(sub);
+    }
+    void *lcd = sub ? *(void **)(uintptr_t)(sub + 0x04U) : NULL;
+    if (lcd) {
+        top_lcd_ctrl_set_backlight(lcd, 1U, 1);
+        top_lcd_ctrl_set_icon_pair(lcd, icon);
+        top_lcd_ctrl_set_numeric_pair(lcd, 0U, count & 0xffffU);
+        top_lcd_ctrl_flush(lcd);
+    }
+    return 0;
+}
+
 static int l_cam_telemetry(lua_State *L) {
     lua_newtable(L);
     void *st = get_status_channel();
@@ -480,6 +568,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"reload_default_ui", l_cam_reload_default_ui},
     {"poll_input",        l_cam_poll_input},
     {"telemetry",         l_cam_telemetry},
+    {"rtc_now",           l_cam_rtc_now},
+    {"battery",           l_cam_battery},
+    {"top_lcd",           l_cam_top_lcd},
     {"sleep",             l_cam_sleep},
     {NULL, NULL}
 };
@@ -666,12 +757,16 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.label('SR:     ' .. (tel.sr_switch and 'ON' or 'OFF') .. ' (' .. fl .. ')', 400, 174, 0x88C0D0, 14)\n"
 "  ui.label('Color:  ' .. cs, 400, 200, 0xD0D7E2, 14)\n"
 "  ui.label('Dial#:  ' .. tostring(tel.mode_code or 0) .. '  Body: ' .. tostring(tel.body_mode or 0), 400, 226, 0x9AA5B4, 14)\n"
+"  -- Sync physical Pentax K10D Top LCD (RAW icon + remaining shot count)\n"
+"  local raw_icon = (get_item_idx(tabs[1].items[1]) == 1) and 0 or 3\n"
+"  cam.top_lcd(raw_icon, 420)\n"
 "  -- Bottom quick status strip\n"
 "  ui.box(14, 268, 612, 148, 0x161B24, 0x3A404D, 6, 1)\n"
-"  ui.label('SD Override: ' .. cam.override_status(), 28, 286, 0x88C0D0, 14)\n"
-"  ui.label('LCD Brightness Setting (0x98): ' .. tostring(cam.setting_get(0x98)), 28, 316, 0xECEFF4, 16)\n"
-"  ui.label('Video Out Setting      (0xAA): ' .. tostring(cam.setting_get(0xaa)), 28, 346, 0xECEFF4, 16)\n"
-"  ui.label('Live Hardware Telemetry: F5=Meter Lever, F6=AF-Pt Lever, Fn=Quick Menu', 28, 382, 0xF5C76B, 14)\n"
+"  ui.label('SD Override: ' .. cam.override_status(), 28, 282, 0x88C0D0, 14)\n"
+"  local blvl, bad, bload, bkind = cam.battery()\n"
+"  ui.label('RTC: ' .. cam.rtc_now() .. '   |   Batt: ' .. tostring(blvl) .. '/4 (AD ' .. tostring(bad) .. '/' .. tostring(bload) .. ')', 28, 308, 0xECEFF4, 14)\n"
+"  ui.label('LCD Brightness (0x98): ' .. tostring(cam.setting_get(0x98)) .. '   |   Video Out (0xAA): ' .. tostring(cam.setting_get(0xaa)), 28, 336, 0xECEFF4, 14)\n"
+"  ui.label('Live Hardware: F5=Meter Lever  |  F6=AF-Pt  |  Fn=Quick Menu  |  GREEN=SD Lua', 28, 376, 0xF5C76B, 14)\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
 "  ui.label('MENU: Main Menu   |   Fn: Quick Menu   |   INFO: Toggle Info', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
