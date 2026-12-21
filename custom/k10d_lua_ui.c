@@ -100,6 +100,11 @@ extern void         *cpucom_temp_pkt_new(void *self);
 extern void         *cpucom_release_count_new(void *self);
 extern uint32_t      cpucom_release_count_get_value(void *self);
 extern void         *cpucom_lens_info_new(void *self);
+/* ServiceRegistry + SdActivityLedDriver (cleaned, service ID 0xcd) */
+extern uint32_t      service_registry_get_instance(void);
+extern uint32_t      service_registry_lookup(void *reg, uint32_t service_id);
+extern void          sd_activity_led_driver_on(void *led);
+extern void          sd_activity_led_driver_off(void *led);
 extern void         *sd_file_info_new(void *self);
 extern void          sd_file_info_delete(void *self, uint32_t flags);
 extern int           sdfs_locked_mount(void *sd_fs, const void *drive);
@@ -208,6 +213,15 @@ static void *get_sdfs(void) {
     uint8_t *media = (uint8_t *)media_root_mgr_get_instance();
     if (!media) return NULL;
     return *(void **)(uintptr_t)(media + 0x0cU);
+}
+
+static void set_sd_activity_led(int on) {
+    void *reg = (void *)(uintptr_t)service_registry_get_instance();
+    if (!reg) return;
+    void *led = (void *)(uintptr_t)service_registry_lookup(reg, 0xcdU);
+    if (!led) return;
+    if (on) sd_activity_led_driver_on(led);
+    else    sd_activity_led_driver_off(led);
 }
 
 static int k10d_sdfs_open(void *sd_fs, const char *path, int mode, uint32_t *handle_out) {
@@ -349,11 +363,13 @@ static int l_cam_write_sd_file(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
+    set_sd_activity_led(1);
     uint32_t ok = 1U;
     if (len > 0) {
         ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)data, (uint32_t)len);
     }
     k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
     lua_pushboolean(L, ok != 0U);
     return 1;
 }
@@ -380,13 +396,20 @@ static int l_cam_append_sd_file(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
+    set_sd_activity_led(1);
     uint32_t ok = 1U;
     if (len > 0) {
         ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)data, (uint32_t)len);
     }
     k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
     lua_pushboolean(L, ok != 0U);
     return 1;
+}
+
+static int l_cam_sd_led(lua_State *L) {
+    set_sd_activity_led(lua_toboolean(L, 1) ? 1 : 0);
+    return 0;
 }
 
 static int l_cam_list_dir(lua_State *L) {
@@ -921,6 +944,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},
     {"hw_sensors",        l_cam_hw_sensors},
+    {"sd_led",            l_cam_sd_led},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -1155,6 +1179,78 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    ccm = {0x4c0,0xfa0,0xfa0, 0xfb0,0x4a0,0xfb0, 0xfa0,0xfb0,0x4b0}, chr = {0x138,0x000,0x000, 0x000,0x150,0x000, 0x000,0x000,0x148} },\n"
 "}\n"
 "local recipe_idx = 1\n"
+"local lab = { r = 0, g = 0, b = 0, warm = 0, desq_i = 1 }\n"
+"local lab_desq = {'1.00x', '1.33x', '1.50x', '1.80x'}\n"
+"local lab_row = 1\n"
+"local lab_msg = ''\n"
+"\n"
+"local function lab_build_ccm()\n"
+"  local rr = 0x400 + lab.r * 0x30 + lab.warm * 0x20\n"
+"  local gg = 0x400 + lab.g * 0x30\n"
+"  local bb = 0x400 + lab.b * 0x30 - lab.warm * 0x20\n"
+"  if rr < 0x100 then rr = 0x100 elseif rr > 0x700 then rr = 0x700 end\n"
+"  if gg < 0x100 then gg = 0x100 elseif gg > 0x700 then gg = 0x700 end\n"
+"  if bb < 0x100 then bb = 0x100 elseif bb > 0x700 then bb = 0x700 end\n"
+"  return { rr, 0, 0, 0, gg, 0, 0, 0, bb }\n"
+"end\n"
+"\n"
+"local function apply_lab_hw()\n"
+"  cam.prime_set_ccm(1, lab_build_ccm())\n"
+"  cam.prime_set_chroma(true, {0x100,0,0, 0,0x100,0, 0,0,0x100})\n"
+"end\n"
+"\n"
+"local function save_lab_lut()\n"
+"  local m = lab_build_ccm()\n"
+"  local s = string.format('LAB r=%d g=%d b=%d warm=%d desq=%s CCM=%03X,%03X,%03X\\n', lab.r, lab.g, lab.b, lab.warm, lab_desq[lab.desq_i], m[1], m[5], m[9])\n"
+"  cam.write_sd_file('C:\\\\CUSTOM.LUT', s)\n"
+"  lab_msg = string.format('Saved C:\\\\CUSTOM.LUT (CCM %03X/%03X/%03X)', m[1], m[5], m[9])\n"
+"end\n"
+"\n"
+"local function draw_lab()\n"
+"  ui.clear()\n"
+"  ui.set_bg(0x0B0F17)\n"
+"  ui.box(14, 14, 612, 50, 0x1A202C, 0xA855F7, 6, 2)\n"
+"  ui.label('CUSTOM CCM LAB (LIVE PRIME HW)', 28, 27, 0xFFFFFF, 20)\n"
+"  ui.label('0x40100402', 524, 31, 0xC084FC, 14)\n"
+"  local rows = {\n"
+"    { name = 'Red Gain',   val = string.format('%+d', lab.r),    bar = 50 + lab.r * 12,    col = 0xEF4444 },\n"
+"    { name = 'Green Gain', val = string.format('%+d', lab.g),    bar = 50 + lab.g * 12,    col = 0x22C55E },\n"
+"    { name = 'Blue Gain',  val = string.format('%+d', lab.b),    bar = 50 + lab.b * 12,    col = 0x3B82F6 },\n"
+"    { name = 'Warmth R/B', val = string.format('%+d', lab.warm), bar = 50 + lab.warm * 12, col = 0xF59E0B },\n"
+"    { name = 'De-Squeeze', val = lab_desq[lab.desq_i],           bar = lab.desq_i * 25,    col = 0xA855F7 },\n"
+"  }\n"
+"  ui.box(14, 74, 356, 342, 0x151B26, 0x3A404D, 6, 2)\n"
+"  for i, r in ipairs(rows) do\n"
+"    local y = 86 + (i - 1) * 58\n"
+"    local sel = (i == lab_row)\n"
+"    ui.box(24, y, 336, 50, sel and 0x2B2142 or 0x1C222E, sel and 0xC084FC or 0x2D3442, 5, sel and 2 or 1)\n"
+"    ui.label(r.name, 34, y + 6, sel and 0xFFFFFF or 0xD0D7E2, 14)\n"
+"    ui.label(r.val, 290, y + 6, sel and 0xF5C76B or 0x88C0D0, 14)\n"
+"    ui.bar(34, y + 28, 314, 12, r.bar, r.col)\n"
+"  end\n"
+"  if lab_msg ~= '' then ui.label(lab_msg, 24, 386, 0x7ED321, 14) end\n"
+"  ui.box(382, 74, 244, 342, 0x151B26, 0xA855F7, 6, 2)\n"
+"  ui.label('Live MMIO Output', 396, 90, 0xFFFFFF, 16)\n"
+"  local cc = {{0xc2,0x96,0x82},{0x62,0x7a,0x9d},{0x57,0x6c,0x43},{0xaf,0x36,0x3c},{0xe7,0xc7,0x1f},{0x38,0x3d,0x96}}\n"
+"  for pi, p in ipairs(cc) do\n"
+"    local px = 396 + (pi - 1) * 36\n"
+"    local src_c = (p[1] << 16) | (p[2] << 8) | p[3]\n"
+"    local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])\n"
+"    ui.box(px, 124, 32, 30, src_c, 0x4C566A, 3, 1)\n"
+"    ui.box(px, 160, 32, 36, out_c, 0xFFFFFF, 3, 1)\n"
+"  end\n"
+"  local c0 = cam.mmio_read16(0x40100402) or 0\n"
+"  local c4 = cam.mmio_read16(0x4010040a) or 0\n"
+"  local c8 = cam.mmio_read16(0x40100412) or 0\n"
+"  ui.label(string.format('R Gain: 0x%03X', c0), 396, 218, 0xEF4444, 16)\n"
+"  ui.label(string.format('G Gain: 0x%03X', c4), 396, 248, 0x22C55E, 16)\n"
+"  ui.label(string.format('B Gain: 0x%03X', c8), 396, 278, 0x3B82F6, 16)\n"
+"  ui.label('Anamorphic: ' .. lab_desq[lab.desq_i], 396, 314, 0xF5C76B, 14)\n"
+"  ui.label('OK -> C:\\\\CUSTOM.LUT', 396, 376, 0x7ED321, 14)\n"
+"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
+"  ui.label('U/D: Param | L/R or Dial: Tune Live CCM | OK: Export LUT | MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.render()\n"
+"end\n"
 "local shot_count = 0\n"
 "local last_shot_msg = ''\n"
 "local shot_lines = {}\n"
@@ -1257,7 +1353,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.label(cur.desc2, 382, 326, 0x88C0D0, 14)\n"
 "  ui.label('HW 0x40100402 Live + SD Save', 382, 378, 0x7ED321, 14)\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('U/D: Pick Recipe  |  OK: Activate & Save to SD  |  MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
+"  ui.label('U/D: Pick | RIGHT: Custom CCM Lab | OK: Save SD | MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
 "end\n"
 "\n"
@@ -1395,6 +1491,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  elseif screen == 'sd' then draw_sd_browser()\n"
 "  elseif screen == 'm42' then draw_m42_menu()\n"
 "  elseif screen == 'lut' then draw_lut_menu()\n"
+"  elseif screen == 'lab' then draw_lab()\n"
 "  elseif screen == 'shots' then draw_shots()\n"
 "  elseif screen == 'diag' then draw_diag()\n"
 "  else draw_menu() end\n"
@@ -1413,9 +1510,28 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  if screen == 'lut' then\n"
 "    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
+"    if ev.right then lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return end\n"
 "    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
 "    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
 "    if ev.ok then save_recipe_state(); screen = 'info'; on_draw(); return end\n"
+"    return\n"
+"  end\n"
+"  if screen == 'lab' then\n"
+"    if ev.menu or ev.info then screen = 'lut'; apply_recipe_hw(); on_draw(); return end\n"
+"    if ev.down then lab_row = (lab_row % 5) + 1; on_draw(); return end\n"
+"    if ev.up   then lab_row = ((lab_row - 2) % 5) + 1; on_draw(); return end\n"
+"    if ev.right or ev.left or (ev.front_dial and ev.front_dial ~= 0) then\n"
+"      local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1\n"
+"      if lab_row == 1 then lab.r = math.max(-4, math.min(4, lab.r + d))\n"
+"      elseif lab_row == 2 then lab.g = math.max(-4, math.min(4, lab.g + d))\n"
+"      elseif lab_row == 3 then lab.b = math.max(-4, math.min(4, lab.b + d))\n"
+"      elseif lab_row == 4 then lab.warm = math.max(-4, math.min(4, lab.warm + d))\n"
+"      elseif lab_row == 5 then lab.desq_i = ((lab.desq_i - 1 + d) % #lab_desq) + 1 end\n"
+"      apply_lab_hw()\n"
+"      on_draw()\n"
+"      return\n"
+"    end\n"
+"    if ev.ok then save_lab_lut(); on_draw(); return end\n"
 "    return\n"
 "  end\n"
 "  if ev.erase then\n"
