@@ -29,7 +29,7 @@ usb_tx_ep_new(UsbTxEp *self,int param_2,uint32_t param_3,uint32_t param_4,
   
   if ((self != (UsbTxEp *)0x0) ||
      (self = (UsbTxEp *)heap_alloc((void *)0x38), self != (UsbTxEp *)0x0)) {
-    usb_tx_ep_base_new(&self->base,param_6,param_7);
+    usb_tx_ep_base_new((UsbTxEpBase *)(uintptr_t)(&self->base),param_6,param_7);
     self->base.field_0x0 = 0x105b7288/*ROM*/;
     iVar1 = param_2 * 4;
     self->fifo_reg = *(uint32_t *)(DAT_800491a0/*SDRAM*/ + iVar1);
@@ -60,7 +60,7 @@ void usb_tx_ep_delete(UsbTxEp *self,uint param_2)
 {
   if (self != (UsbTxEp *)0x0) {
     self->base.field_0x0 = 0x105b7288/*ROM*/;
-    usb_tx_ep_base_delete(&self->base,0);
+    usb_tx_ep_base_delete((UsbTxEpBase *)(uintptr_t)(&self->base),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -174,7 +174,7 @@ uint32_t usb_tx_ep_on_irq(UsbTxEp *self)
         uVar8 = 1;
       }
     }
-    else if ((uVar2 == 0) || ((iVar9 = *(int *)(iVar6 + 4), iVar3 = *(int *)(iVar6 + 0xc), iVar6 = usb_xfer_buf_write_from_fifo((int *)(iVar6),(uint32_t *)(self->fifo_reg),(uint)(uVar2)), iVar9 - iVar3 != iVar6 && (self->max_pkt_size <= uVar2)))) {
+    else if ((uVar2 == 0) || ((iVar9 = *(int *)(iVar6 + 4), iVar3 = *(int *)(iVar6 + 0xc), iVar6 = usb_xfer_buf_write_from_fifo((UsbXferBuf *)(uintptr_t)((int *)(iVar6)),(uint32_t *)(self->fifo_reg),(uint)(uVar2)), iVar9 - iVar3 != iVar6 && (self->max_pkt_size <= uVar2)))) {
       usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0xe]);
     }
     else {
@@ -256,7 +256,7 @@ void usb_tx_ep_start_xfer(UsbTxEp *self,int *param_2)
     usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0xe]);
   }
   else {
-    usb_xfer_buf_advance_write(param_2,uVar1);
+    usb_xfer_buf_advance_write((UsbXferBuf *)(uintptr_t)(param_2),uVar1);
     usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),0,((uint32_t *)self->status_reg)[0xb]);
     usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0x11]);
     usb_dma_channel_start_tx(self->dma,self->fifo_reg,(uint32_t)(*self->xfer_buf),(int)(uVar1));

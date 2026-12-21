@@ -37,7 +37,7 @@ void destroy_object_with_two_lists(int *param_1,uint param_2)
     } while (iVar2 != 0);
     heap_free_2((cls_105c0074 *)param_1[4]);
     param_1[3] = 0;
-    usb_xfer_buf_delete((uint32_t *)(param_1[2]),(uint)(3));
+    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1[2])),(uint)(3));
     heap_free_2((cls_105c0074 *)param_1[1]);
     iVar2 = 0x10;
     do {

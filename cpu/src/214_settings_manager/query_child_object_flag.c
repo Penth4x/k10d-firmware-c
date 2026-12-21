@@ -22,7 +22,7 @@ uint32_t query_child_object_flag(cls_105b7f50 *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  usb_xfer_buf_init_full((uint32_t *)(param_1->field_0xc), (uint32_t)(0), (uint32_t)(0), (uint8_t)(0));
+  usb_xfer_buf_init_full((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0xc)), (uint32_t)(0), (uint32_t)(0), (uint8_t)(0));
   param_1->field_0x18 = 0;
   piVar1 = (int *)param_1->field_0x8;
   uVar3 = 1;

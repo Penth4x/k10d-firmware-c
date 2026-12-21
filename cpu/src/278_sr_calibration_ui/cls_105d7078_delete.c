@@ -37,7 +37,7 @@ void cls_105d7078_delete(cls_105d7078 *param_1,uint param_2)
     *(uint32_t *)(param_1->field_0x8 + iVar1) = 0;
     heap_free_2((cls_105c0074 *)param_1->field_0x8);
     param_1->field_0x8 = 0;
-    usb_xfer_buf_delete((uint32_t *)(param_1->field_0x4),(uint)(3));
+    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x4)),(uint)(3));
     reset_vtable_and_free_if_flagged_104b2852(&param_1->base_105b7ee0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

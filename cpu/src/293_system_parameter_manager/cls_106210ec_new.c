@@ -28,7 +28,7 @@ cls_106210ec_new(cls_106210ec *param_1,int param_2,int param_3,uint32_t param_4,
   
   if ((param_1 != (cls_106210ec *)0x0) ||
      (param_1 = (cls_106210ec *)heap_alloc((void *)0x40), param_1 != (cls_106210ec *)0x0)) {
-    usb_tx_ep_base_new((cls_105b7458 *)param_1,param_6,param_7);
+    usb_tx_ep_base_new((UsbTxEpBase *)(uintptr_t)((cls_105b7458 *)param_1),param_6,param_7);
     param_1->field_0x0 = 0x106210ec;
     iVar3 = param_2 * 4;
     param_1->field_0x10 = *(uint32_t *)(DAT_8005b158/*SDRAM*/ + iVar3);

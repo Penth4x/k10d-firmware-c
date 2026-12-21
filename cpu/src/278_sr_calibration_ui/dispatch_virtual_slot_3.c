@@ -35,7 +35,7 @@ void dispatch_virtual_slot_3(cls_105d7078 *param_1,uint param_2,uint32_t param_3
       param_4 = (uint)*(byte *)(puVar1 + 1);
     }
     uVar2 = 1;
-    usb_xfer_buf_init_full((uint32_t *)(param_1->field_0x4), (uint32_t)(*puVar1), (uint32_t)(param_4), (uint8_t)(0));
+    usb_xfer_buf_init_full((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x4)), (uint32_t)(*puVar1), (uint32_t)(param_4), (uint8_t)(0));
   }
   iVar3 = *(int *)param_1->field_0xc;
   (((vtbl_entry*)(iVar3))[8].fn)

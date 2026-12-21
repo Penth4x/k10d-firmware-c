@@ -23,6 +23,6 @@ void copy_clamped_length_bytes(cls_105d6d30 *param_1,int *param_2,uint param_3)
   if (param_3 <= param_1->field_0x4) {
     uVar1 = param_3;
   }
-  usb_xfer_buf_write_bytes((int *)(param_2),(uint8_t *)(param_1->field_0x0),(uint32_t)(uVar1));
+  usb_xfer_buf_write_bytes((UsbXferBuf *)(uintptr_t)((int *)(param_2)),(uint8_t *)(param_1->field_0x0),(uint32_t)(uVar1));
   return;
 }

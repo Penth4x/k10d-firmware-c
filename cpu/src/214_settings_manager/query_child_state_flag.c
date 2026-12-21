@@ -22,7 +22,7 @@ uint32_t query_child_state_flag(cls_105b7f38 *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  usb_xfer_buf_init_empty((uint32_t *)(param_1->field_0xc),0,0,0);
+  usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0xc)),0,0,0);
   param_1->field_0x18 = 0;
   piVar1 = (int *)param_1->field_0x8;
   if (piVar1 == (int *)0x0) {

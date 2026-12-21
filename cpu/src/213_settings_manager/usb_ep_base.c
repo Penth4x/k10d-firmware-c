@@ -12,12 +12,12 @@
  * summary:
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b74d8; returns param_1
  * @end */
-void usb_ep_base_new(cls_105b74d8 *param_1)
+void usb_ep_base_new(UsbEpBase *self)
 
 {
-  if ((param_1 != (cls_105b74d8 *)0x0) ||
-     (param_1 = (cls_105b74d8 *)heap_alloc((void *)4), param_1 != (cls_105b74d8 *)0x0)) {
-    param_1->field_0x0 = 0x105b74d8/*ROM*/;
+  if ((self != (UsbEpBase *)0x0) ||
+     (self = (UsbEpBase *)heap_alloc((void *)4), self != (UsbEpBase *)0x0)) {
+    self->vtable = 0x105b74d8/*ROM*/;
   }
   return;
 }
@@ -35,11 +35,11 @@ void usb_ep_base_new(cls_105b74d8 *param_1)
  *   virtual slot 1 of cls_105b74d8 and is called by the deleting destructors of
  *   cls_105b7458 and cls_105b7498, indicating cls_105b74d8 is a base class.
  * @end */
-void usb_ep_base_delete(uint32_t *param_1,uint param_2)
+void usb_ep_base_delete(UsbEpBase *self,uint param_2)
 
 {
-  if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x105b74d8/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (UsbEpBase *)0x0) && (self->vtable = 0x105b74d8/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

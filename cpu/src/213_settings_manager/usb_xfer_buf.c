@@ -16,34 +16,34 @@
  *   Returns the pointer in r4. Used by several 0x14-byte class constructors as their
  *   allocation+initialisation step.
  * @end */
-uint32_t * usb_xfer_buf_new(uint32_t *param_1)
+UsbXferBuf * usb_xfer_buf_new(UsbXferBuf *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x14), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    *(uint8_t *)(param_1 + 4) = 0;
+  if ((self != (UsbXferBuf *)0x0) ||
+     (self = (UsbXferBuf *)heap_alloc((void *)0x14), self != (UsbXferBuf *)0x0)) {
+    self->data = 0;
+    self->capacity = 0;
+    self->read_pos = 0;
+    self->write_pos = 0;
+    self->flags = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d zero_four_words_and_maybe_free @ 0x104ad2ac
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_xfer_buf_delete(uint32_t *param_1,uint param_2)
+void usb_xfer_buf_delete(UsbXferBuf *self,uint param_2)
 
 {
-  if (param_1 != (uint32_t *)0x0) {
-    param_1[3] = 0;
-    param_1[2] = 0;
-    param_1[1] = 0;
-    *param_1 = 0;
+  if (self != (UsbXferBuf *)0x0) {
+    self->write_pos = 0;
+    self->read_pos = 0;
+    self->capacity = 0;
+    self->data = 0;
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -52,14 +52,14 @@ void usb_xfer_buf_delete(uint32_t *param_1,uint param_2)
 /* @k10d FUN_104ad2d4 @ 0x104ad2d4
  * unit: 213_settings_manager (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-void usb_xfer_buf_init_empty(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+void usb_xfer_buf_init_empty(UsbXferBuf *self,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  *param_1 = param_2;
-  param_1[1] = param_3;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  *(uint8_t *)(param_1 + 4) = param_4;
+  self->data = param_2;
+  self->capacity = param_3;
+  self->read_pos = 0;
+  self->write_pos = 0;
+  self->flags = param_4;
   return;
 }
 
@@ -70,14 +70,14 @@ void usb_xfer_buf_init_empty(uint32_t *param_1,uint32_t param_2,uint32_t param_3
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void usb_xfer_buf_init_full(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+void usb_xfer_buf_init_full(UsbXferBuf *self,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  *param_1 = param_2;
-  param_1[1] = param_3;
-  param_1[2] = 0;
-  param_1[3] = param_3;
-  *(uint8_t *)(param_1 + 4) = param_4;
+  self->data = param_2;
+  self->capacity = param_3;
+  self->read_pos = 0;
+  self->write_pos = param_3;
+  self->flags = param_4;
   return;
 }
 
@@ -85,13 +85,13 @@ void usb_xfer_buf_init_full(uint32_t *param_1,uint32_t param_2,uint32_t param_3,
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_xfer_buf_reset(uint32_t *param_1,int param_2)
+void usb_xfer_buf_reset(UsbXferBuf *self,int param_2)
 
 {
-  param_1[3] = 0;
-  param_1[2] = 0;
+  self->write_pos = 0;
+  self->read_pos = 0;
   if (param_2 != 0) {
-    usb_buf_zero((uint32_t *)(*param_1),(uint)(param_1[1]),(uint32_t)(0));
+    usb_buf_zero((uint32_t *)(self->data),(uint)(self->capacity),(uint32_t)(0));
   }
   return;
 }
@@ -100,18 +100,18 @@ void usb_xfer_buf_reset(uint32_t *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint usb_xfer_buf_advance_write(int *param_1,uint param_2)
+uint usb_xfer_buf_advance_write(UsbXferBuf *self,uint param_2)
 
 {
   uint uVar1;
   
   uVar1 = 0;
-  if (*param_1 != 0) {
-    uVar1 = param_1[1] - param_1[3];
+  if (self->data != 0) {
+    uVar1 = self->capacity - self->write_pos;
     if (param_2 <= uVar1) {
       uVar1 = param_2;
     }
-    param_1[3] = param_1[3] + uVar1;
+    self->write_pos = self->write_pos + uVar1;
   }
   return uVar1;
 }
@@ -130,18 +130,18 @@ uint usb_xfer_buf_advance_write(int *param_1,uint param_2)
  *   invalid, it returns 0 without modifying the pointers. This is a standard bounded buffer
  *   read/advance operation.
  * @end */
-uint usb_xfer_buf_advance_read(int *param_1,uint param_2)
+uint usb_xfer_buf_advance_read(UsbXferBuf *self,uint param_2)
 
 {
   uint uVar1;
   
   uVar1 = 0;
-  if (*param_1 != 0) {
-    uVar1 = param_1[1] - param_1[2];
+  if (self->data != 0) {
+    uVar1 = self->capacity - self->read_pos;
     if (param_2 <= uVar1) {
       uVar1 = param_2;
     }
-    param_1[2] = param_1[2] + uVar1;
+    self->read_pos = self->read_pos + uVar1;
   }
   return uVar1;
 }
@@ -163,24 +163,24 @@ uint usb_xfer_buf_advance_read(int *param_1,uint param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int usb_xfer_buf_write_words(int *param_1,uint32_t *param_2,uint32_t param_3)
+int usb_xfer_buf_write_words(UsbXferBuf *self,uint32_t *param_2,uint32_t param_3)
 
 {
   uint uVar1;
   int iVar2;
   int iVar3;
   
-  iVar2 = *param_1;
+  iVar2 = (int)self->data;
   iVar3 = 0;
   if (iVar2 != 0) {
-    uVar1 = param_1[3];
+    uVar1 = self->write_pos;
     if ((uVar1 & 3) == 0) {
-      iVar3 = usb_buf_copy_words32((uint32_t *)((uVar1 >> (_DAT_800491c0/*SDRAM*/ & 0x1f)) * 4 + iVar2),(uint32_t *)(param_2),(uint)(param_3), (uint)(param_1[1] - uVar1));
+      iVar3 = usb_buf_copy_words32((uint32_t *)((uVar1 >> (_DAT_800491c0/*SDRAM*/ & 0x1f)) * 4 + iVar2),(uint32_t *)(param_2),(uint)(param_3), (uint)(self->capacity - uVar1));
     }
     else {
-      iVar3 = usb_buf_copy_bytes((uint8_t *)(iVar2 + uVar1),(uint8_t *)param_2,(uint)(param_3),(uint)(param_1[1] - uVar1));
+      iVar3 = usb_buf_copy_bytes((uint8_t *)(iVar2 + uVar1),(uint8_t *)param_2,(uint)(param_3),(uint)(self->capacity - uVar1));
     }
-    param_1[3] = param_1[3] + iVar3;
+    self->write_pos = self->write_pos + iVar3;
   }
   return iVar3;
 }
@@ -200,7 +200,7 @@ int usb_xfer_buf_write_words(int *param_1,uint32_t *param_2,uint32_t param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int usb_xfer_buf_copy_from_buf(int *param_1,int *param_2,uint32_t param_3)
+int usb_xfer_buf_copy_from_buf(UsbXferBuf *self,UsbXferBuf *param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -208,15 +208,15 @@ int usb_xfer_buf_copy_from_buf(int *param_1,int *param_2,uint32_t param_3)
   int iVar3;
   
   iVar3 = 0;
-  iVar1 = *param_2;
-  if ((*param_1 != 0) && (iVar1 != 0)) {
-    uVar2 = param_2[2];
-    if (((uVar2 & 3) == 0) && ((param_1[3] & 3U) == 0)) {
-      iVar3 = usb_xfer_buf_write_words(param_1,(uint32_t *)((uVar2 >> (_DAT_800491c0/*SDRAM*/ & 0x1f)) * 4 + iVar1),
+  iVar1 = (int)param_2->data;
+  if ((self->data != 0) && (iVar1 != 0)) {
+    uVar2 = param_2->read_pos;
+    if (((uVar2 & 3) == 0) && ((self->write_pos & 3U) == 0)) {
+      iVar3 = usb_xfer_buf_write_words(self,(uint32_t *)((uVar2 >> (_DAT_800491c0/*SDRAM*/ & 0x1f)) * 4 + iVar1),
                            param_3);
     }
     else {
-      iVar3 = usb_xfer_buf_write_bytes(param_1,(uint8_t *)(iVar1 + uVar2),param_3);
+      iVar3 = usb_xfer_buf_write_bytes(self,(uint8_t *)(iVar1 + uVar2),param_3);
     }
     usb_xfer_buf_advance_read(param_2,iVar3);
   }
@@ -236,17 +236,17 @@ int usb_xfer_buf_copy_from_buf(int *param_1,int *param_2,uint32_t param_3)
  *   return value of the callee is added to the offset field (param_1[3]) and returned. This
  *   is a standard buffered read wrapper that tracks position within a memory region.
  * @end */
-int usb_xfer_buf_write_bytes(int *param_1,uint8_t *param_2,uint32_t param_3)
+int usb_xfer_buf_write_bytes(UsbXferBuf *self,uint8_t *param_2,uint32_t param_3)
 
 {
   int iVar1;
   
-  if (*param_1 == 0) {
+  if (self->data == 0) {
     iVar1 = 0;
   }
   else {
-    iVar1 = usb_buf_copy_bytes((uint8_t *)(*param_1 + param_1[3]),param_2,param_3,param_1[1] - param_1[3]);
-    param_1[3] = param_1[3] + iVar1;
+    iVar1 = usb_buf_copy_bytes((uint8_t *)(self->data + self->write_pos),param_2,param_3,self->capacity - self->write_pos);
+    self->write_pos = self->write_pos + iVar1;
   }
   return iVar1;
 }
@@ -255,7 +255,7 @@ int usb_xfer_buf_write_bytes(int *param_1,uint8_t *param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint usb_xfer_buf_write_from_fifo(int *param_1,uint32_t *param_2,uint param_3)
+uint usb_xfer_buf_write_from_fifo(UsbXferBuf *self,uint32_t *param_2,uint param_3)
 
 {
   uint32_t *puVar1;
@@ -265,14 +265,14 @@ uint usb_xfer_buf_write_from_fifo(int *param_1,uint32_t *param_2,uint param_3)
   uint32_t uStack_c;
   
   uVar4 = 0;
-  if ((*param_1 != 0) && ((param_1[3] & 3U) == 0)) {
-    uVar4 = param_1[1] - param_1[3];
+  if ((self->data != 0) && ((self->write_pos & 3U) == 0)) {
+    uVar4 = self->capacity - self->write_pos;
     if (param_3 <= uVar4) {
       uVar4 = param_3;
     }
     iVar2 = usb_buf_div_pow2(uVar4,4,0);
-    iVar3 = usb_buf_div_pow2(param_1[3],4,0);
-    puVar1 = (uint32_t *)(*param_1 + iVar3 * 4);
+    iVar3 = usb_buf_div_pow2(self->write_pos,4,0);
+    puVar1 = (uint32_t *)(self->data + iVar3 * 4);
     if (iVar2 != 0) {
       iVar2 = iVar2 + -3;
       if (2 < iVar2) {
@@ -293,7 +293,7 @@ uint usb_xfer_buf_write_from_fifo(int *param_1,uint32_t *param_2,uint param_3)
       uStack_c = *param_2;
       usb_buf_copy_bytes(puVar1,&uStack_c,uVar4 & 3,0);
     }
-    param_1[3] = param_1[3] + uVar4;
+    self->write_pos = self->write_pos + uVar4;
   }
   return uVar4;
 }
@@ -312,23 +312,23 @@ uint usb_xfer_buf_write_from_fifo(int *param_1,uint32_t *param_2,uint param_3)
  *   behavior of the callees is unknown, but the structure strongly suggests a buffered I/O
  *   or stream reading operation.
  * @end */
-int usb_xfer_buf_read_words(int *param_1,void *param_2,uint32_t param_3)
+int usb_xfer_buf_read_words(UsbXferBuf *self,void *param_2,uint32_t param_3)
 
 {
   int iVar1;
   uint uVar2;
   
   iVar1 = 0;
-  if (*param_1 != 0) {
-    uVar2 = param_1[2];
+  if (self->data != 0) {
+    uVar2 = self->read_pos;
     if ((uVar2 & 3) == 0) {
       iVar1 = usb_buf_div_pow2(uVar2,4,0);
-      iVar1 = usb_buf_copy_words32((uint32_t *)(param_2),(uint32_t *)(*param_1 + iVar1 * 4),(uint)(param_3),(uint)(param_1[3] - param_1[2]));
+      iVar1 = usb_buf_copy_words32((uint32_t *)(param_2),(uint32_t *)(self->data + iVar1 * 4),(uint)(param_3),(uint)(self->write_pos - self->read_pos));
     }
     else {
-      iVar1 = usb_buf_copy_bytes((uint8_t *)(param_2),(uint8_t *)(*param_1 + uVar2),(uint)(param_3),(uint)(param_1[3] - uVar2));
+      iVar1 = usb_buf_copy_bytes((uint8_t *)(param_2),(uint8_t *)(self->data + uVar2),(uint)(param_3),(uint)(self->write_pos - uVar2));
     }
-    param_1[2] = param_1[2] + iVar1;
+    self->read_pos = self->read_pos + iVar1;
   }
   return iVar1;
 }
@@ -351,7 +351,7 @@ int usb_xfer_buf_read_words(int *param_1,void *param_2,uint32_t param_3)
 /* WARNING: Instruction at (ram,0x104ad590) overlaps instruction at (ram,0x104ad58e)
     */
 
-int usb_xfer_buf_copy_to_buf(int *param_1,int *param_2,uint32_t param_3)
+int usb_xfer_buf_copy_to_buf(UsbXferBuf *self,UsbXferBuf *param_2,uint32_t param_3)
 
 {
   uint uVar1;
@@ -359,15 +359,15 @@ int usb_xfer_buf_copy_to_buf(int *param_1,int *param_2,uint32_t param_3)
   int iVar3;
   
   iVar2 = 0;
-  iVar3 = *param_2;
-  if ((*param_1 != 0) && (iVar3 != 0)) {
-    uVar1 = param_2[3];
-    if (((uVar1 & 3) == 0) && ((param_1[2] & 3U) == 0)) {
+  iVar3 = (int)param_2->data;
+  if ((self->data != 0) && (iVar3 != 0)) {
+    uVar1 = param_2->write_pos;
+    if (((uVar1 & 3) == 0) && ((self->read_pos & 3U) == 0)) {
       iVar2 = usb_buf_div_pow2(uVar1,4,0);
-      iVar2 = usb_xfer_buf_read_words(param_1,(char *)(iVar2 * 4 + iVar3),param_3);
+      iVar2 = usb_xfer_buf_read_words(self,(char *)(iVar2 * 4 + iVar3),param_3);
     }
     else {
-      iVar2 = usb_xfer_buf_read_bytes(param_1,(uint8_t *)(iVar3 + uVar1),param_3);
+      iVar2 = usb_xfer_buf_read_bytes(self,(uint8_t *)(iVar3 + uVar1),param_3);
     }
     usb_xfer_buf_advance_write(param_2,iVar2);
   }
@@ -378,14 +378,14 @@ int usb_xfer_buf_copy_to_buf(int *param_1,int *param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_xfer_buf_read_bytes(int *param_1,uint8_t *param_2,uint32_t param_3)
+uint32_t usb_xfer_buf_read_bytes(UsbXferBuf *self,uint8_t *param_2,uint32_t param_3)
 
 {
   int iVar1;
   
-  if (*param_1 != 0) {
-    iVar1 = usb_buf_copy_bytes(param_2,(uint8_t *)(*param_1 + param_1[2]),param_3,param_1[3] - param_1[2]);
-    param_1[2] = param_1[2] + iVar1;
+  if (self->data != 0) {
+    iVar1 = usb_buf_copy_bytes(param_2,(uint8_t *)(self->data + self->read_pos),param_3,self->write_pos - self->read_pos);
+    self->read_pos = self->read_pos + iVar1;
   }
   return param_3;
 }
@@ -405,7 +405,7 @@ uint32_t usb_xfer_buf_read_bytes(int *param_1,uint8_t *param_2,uint32_t param_3)
  *   check_and_update_timer_state is a virtual method, suggesting this is part of a stream
  *   or buffer interface.
  * @end */
-uint usb_xfer_buf_read_to_fifo(int *param_1,uint32_t *param_2,uint param_3)
+uint usb_xfer_buf_read_to_fifo(UsbXferBuf *self,uint32_t *param_2,uint param_3)
 
 {
   uint uVar1;
@@ -416,13 +416,13 @@ uint usb_xfer_buf_read_to_fifo(int *param_1,uint32_t *param_2,uint param_3)
   uint32_t uVar6;
   
   uVar5 = 0;
-  if ((*param_1 != 0) && (uVar1 = param_1[2], (uVar1 & 3) == 0)) {
-    uVar5 = param_1[3] - uVar1;
-    if (param_3 < param_1[3] - uVar1) {
+  if ((self->data != 0) && (uVar1 = self->read_pos, (uVar1 & 3) == 0)) {
+    uVar5 = self->write_pos - uVar1;
+    if (param_3 < self->write_pos - uVar1) {
       uVar5 = param_3;
     }
     iVar2 = usb_buf_div_pow2(uVar1,4,0);
-    puVar3 = (uint32_t *)(*param_1 + iVar2 * 4);
+    puVar3 = (uint32_t *)(self->data + iVar2 * 4);
     uVar1 = uVar5 & 3;
     iVar2 = usb_buf_div_pow2(uVar5,4,0);
     if (iVar2 != 0) {
@@ -462,7 +462,7 @@ uint usb_xfer_buf_read_to_fifo(int *param_1,uint32_t *param_2,uint param_3)
       }
     }
   }
-  param_1[2] = param_1[2] + uVar5;
+  self->read_pos = self->read_pos + uVar5;
   return uVar5;
 }
 

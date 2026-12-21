@@ -13,7 +13,7 @@ void invoke_virtual_method_on_object_10520240(cls_105d70a0 *param_1,uint32_t par
   int iVar1;
   
   param_1->field_0x4 = param_5;
-  usb_xfer_buf_init_full((uint32_t *)(param_1->field_0x10), (uint32_t)(&param_1->field_0x8), (uint32_t)(1), (uint8_t)(0));
+  usb_xfer_buf_init_full((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x10)), (uint32_t)(&param_1->field_0x8), (uint32_t)(1), (uint8_t)(0));
   iVar1 = *(int *)param_1->field_0x4;
   (((vtbl_entry*)(iVar1))[8].fn)
             ((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[8].adj,1,param_1->field_0x10);

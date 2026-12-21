@@ -17,7 +17,7 @@ void cls_106210ec_delete(cls_106210ec *param_1,uint param_2)
 {
   if (param_1 != (cls_106210ec *)0x0) {
     param_1->field_0x0 = 0x106210ec;
-    usb_tx_ep_base_delete((cls_105b7458 *)param_1,0);
+    usb_tx_ep_base_delete((UsbTxEpBase *)(uintptr_t)((cls_105b7458 *)param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

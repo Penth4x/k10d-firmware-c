@@ -18,7 +18,7 @@ void cls_105fa6fc_delete(cls_105fa6fc *param_1,uint param_2)
   if (param_1 != (cls_105fa6fc *)0x0) {
     param_1->field_0x0 = 0x105fa6fc/*ROM*/;
     reset_two_object_fields(param_1);
-    usb_xfer_buf_delete((void *)param_1->field_0x10,3);
+    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((void *)param_1->field_0x10),3);
     heap_free_2((void *)param_1->field_0xc);
     reset_vtable_and_free_if_flagged_104b2852(&param_1->base_105b7ee0,0);
     if ((param_2 & 1) != 0) {

@@ -27,7 +27,7 @@ cls_1061e14c_new(cls_1061e14c *param_1,uint32_t param_2,uint32_t param_3,int par
     ((cls_105b81b0 *)param_1)->field3_0xc = 0;
     ((cls_105b81b0 *)param_1)->field4_0x10 = param_3;
     ((cls_105b81b0 *)param_1)->field5_0x14 = param_4;
-    uVar1 = (uintptr_t)(usb_xfer_buf_new((uint32_t *)0x0));
+    uVar1 = (uintptr_t)(usb_xfer_buf_new((UsbXferBuf *)(uintptr_t)((uint32_t *)0x0)));
     ((cls_105b81b0 *)param_1)->field6_0x18 = uVar1;
     ((cls_105b81b0 *)param_1)->field7_0x1c = 0;
   }

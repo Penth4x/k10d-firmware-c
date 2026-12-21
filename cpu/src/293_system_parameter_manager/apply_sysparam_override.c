@@ -35,7 +35,7 @@ uint32_t apply_sysparam_override(cls_106210ec *param_1,int param_2,int *param_3)
     param_1->field_0x2c = (uintptr_t)(param_3);
     uVar3 = 1;
     if ((param_1->field_0x28 != 0) && (param_3 != (int *)0x0)) {
-      usb_xfer_buf_write_words(param_3,(uint32_t *)param_1->field_0x20,param_1->field_0x28);
+      usb_xfer_buf_write_words((UsbXferBuf *)(uintptr_t)(param_3),(uint32_t *)param_1->field_0x20,param_1->field_0x28);
       param_1->field_0x28 = 0;
       if (param_3[1] == param_3[3]) {
         param_1->field_0x2c = 0;

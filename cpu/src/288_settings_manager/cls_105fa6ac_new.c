@@ -29,7 +29,7 @@ cls_105b7ee0 * cls_105fa6ac_new(cls_105fa6ac *param_1)
     iVar1 = usb_buf_div_pow2(0x200,4,1);
     puVar2 = (uint32_t *)heap_alloc_2(iVar1 << 2);
     param_1->field_0xc = (uintptr_t)(puVar2);
-    uVar3 = (uintptr_t)(usb_xfer_buf_new((uint32_t *)0x0));
+    uVar3 = (uintptr_t)(usb_xfer_buf_new((UsbXferBuf *)(uintptr_t)((uint32_t *)0x0)));
     param_1->field_0x10 = uVar3;
     usb_buf_zero((uint32_t *)(param_1->field_0xc),(uint)(0x200),(uint32_t)(0));
     set_field_at_offset_c(param_1,0,0x200);

@@ -29,7 +29,7 @@ usb_rx_ep_new(UsbRxEp *self,int param_2,uint32_t param_3,uint32_t param_4,
   
   if ((self != (UsbRxEp *)0x0) ||
      (self = (UsbRxEp *)heap_alloc((void *)0x38), self != (UsbRxEp *)0x0)) {
-    usb_rx_ep_base_new(&self->base,param_6,param_7);
+    usb_rx_ep_base_new((UsbRxEpBase *)(uintptr_t)(&self->base),param_6,param_7);
     self->base.field_0x0 = 0x105b72e0/*ROM*/;
     iVar1 = param_2 * 4;
     self->fifo_reg = *(uint32_t *)(DAT_800491a8/*SDRAM*/ + iVar1);
@@ -60,7 +60,7 @@ void usb_rx_ep_delete(UsbRxEp *self,uint param_2)
 {
   if (self != (UsbRxEp *)0x0) {
     self->base.field_0x0 = 0x105b72e0/*ROM*/;
-    usb_rx_ep_base_delete(&self->base,0);
+    usb_rx_ep_base_delete((UsbRxEpBase *)(uintptr_t)(&self->base),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -171,7 +171,7 @@ bool usb_rx_ep_on_irq(UsbRxEp *self)
         self->xfer_status = 2;
         uStack_10 = uVar4;
       }
-      usb_xfer_buf_read_to_fifo(self->xfer_buf,(uint32_t *)(self->fifo_reg),(uint)(uStack_10));
+      usb_xfer_buf_read_to_fifo((UsbXferBuf *)(uintptr_t)(self->xfer_buf),(uint32_t *)(self->fifo_reg),(uint)(uStack_10));
       uVar4 = ((uint32_t *)self->status_reg)[6];
       usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),uVar4,uVar4);
     }
@@ -251,7 +251,7 @@ void usb_rx_ep_start_xfer(UsbRxEp *self,int param_2)
     uStack_c = *(int *)(param_2 + 0xc) - *(int *)(param_2 + 8);
     if ((uStack_c != 0) && (self->dma != (UsbDmaChannel *)0x0)) {
       self->xfer_status = 1;
-      usb_xfer_buf_advance_read(self->xfer_buf,(uint)(uStack_c));
+      usb_xfer_buf_advance_read((UsbXferBuf *)(uintptr_t)(self->xfer_buf),(uint)(uStack_c));
       usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),0,((uint32_t *)self->status_reg)[0xb]);
       usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0x11]);
       usb_dma_channel_start_rx(self->dma,self->fifo_reg,(uint32_t)(*self->xfer_buf),(uint)(uStack_c));
@@ -265,7 +265,7 @@ void usb_rx_ep_start_xfer(UsbRxEp *self,int param_2)
       self->xfer_status = 1;
       uStack_c = uVar1;
     }
-    usb_xfer_buf_read_to_fifo(self->xfer_buf,(uint32_t *)(self->fifo_reg),(uint)(uStack_c));
+    usb_xfer_buf_read_to_fifo((UsbXferBuf *)(uintptr_t)(self->xfer_buf),(uint32_t *)(self->fifo_reg),(uint)(uStack_c));
   }
   uVar1 = ((uint32_t *)self->status_reg)[6];
   usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),uVar1,uVar1);

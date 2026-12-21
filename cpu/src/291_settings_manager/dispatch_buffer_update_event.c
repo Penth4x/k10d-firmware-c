@@ -25,14 +25,14 @@ void dispatch_buffer_update_event(cls_1061e14c *param_1,int param_2,int param_3)
   if ((param_2 == 0) || (param_3 == 0)) {
     param_1->field_0xc = 0;
     param_1->field_0x1c = 0;
-    usb_xfer_buf_reset((uint32_t *)(param_1->field_0x18),(int)(0));
+    usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),(int)(0));
   }
   else {
     uVar1 = param_1->field_0xc;
     if (uVar1 == 0) {
       if ((uint)param_1->field_0x8 < (uint)(*(int *)(param_3 + 4) - *(int *)(param_3 + 0xc))) {
         param_1->field_0x1c = param_3;
-        usb_xfer_buf_init_empty((uint32_t *)(param_1->field_0x18),param_1->field_0x10,param_1->field_0x8,0);
+        usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),param_1->field_0x10,param_1->field_0x8,0);
         param_3 = param_1->field_0x18;
       }
     }
@@ -42,7 +42,7 @@ void dispatch_buffer_update_event(cls_1061e14c *param_1,int param_2,int param_3)
         uVar2 = uVar1;
       }
       param_1->field_0x1c = param_3;
-      usb_xfer_buf_init_empty((uint32_t *)(param_1->field_0x18),param_1->field_0x10,uVar2,0);
+      usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),param_1->field_0x10,uVar2,0);
       param_3 = param_1->field_0x18;
     }
   }

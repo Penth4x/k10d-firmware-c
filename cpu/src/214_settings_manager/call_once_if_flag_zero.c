@@ -14,7 +14,7 @@ bool call_once_if_flag_zero(int param_1,uint32_t param_2,uint32_t param_3)
   
   bVar1 = *(int *)(param_1 + 0x18) == 0;
   if (bVar1) {
-    usb_xfer_buf_init_empty((uint32_t *)(*(uint32_t *)(param_1 + 0xc)),param_2,param_3,0);
+    usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(*(uint32_t *)(param_1 + 0xc))),param_2,param_3,0);
     *(uint32_t *)(param_1 + 0x18) = 1;
   }
   return bVar1;

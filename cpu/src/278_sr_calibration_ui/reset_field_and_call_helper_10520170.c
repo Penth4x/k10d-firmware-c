@@ -11,6 +11,6 @@ uint32_t reset_field_and_call_helper_10520170(cls_105d7078 *param_1,uint32_t par
 
 {
   param_1->field_0xc = 0;
-  usb_xfer_buf_init_full((uint32_t *)(param_1->field_0x4), (uint32_t)(0), (uint32_t)(0), (uint8_t)(0));
+  usb_xfer_buf_init_full((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x4)), (uint32_t)(0), (uint32_t)(0), (uint8_t)(0));
   return param_2;
 }

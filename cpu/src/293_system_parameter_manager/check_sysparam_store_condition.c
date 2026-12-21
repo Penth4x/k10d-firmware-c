@@ -54,7 +54,7 @@ uint32_t check_sysparam_store_condition(cls_106210ec *param_1, uint32_t param_2,
       }
       iVar6 = *(int *)(iVar4 + 4);
       iVar2 = *(int *)(iVar4 + 0xc);
-      iVar4 = usb_xfer_buf_write_from_fifo((int *)(iVar4),(uint32_t *)(param_1->field_0x10),(uint)(uVar1));
+      iVar4 = usb_xfer_buf_write_from_fifo((UsbXferBuf *)(uintptr_t)((int *)(iVar4)),(uint32_t *)(param_1->field_0x10),(uint)(uVar1));
       if ((iVar6 - iVar2 == iVar4) || (uVar1 < (uint)param_1->field_0x30)) {
         param_1->field_0x2c = 0;
         uVar5 = 1;

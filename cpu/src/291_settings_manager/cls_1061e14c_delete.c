@@ -17,7 +17,7 @@ void cls_1061e14c_delete(cls_1061e14c *param_1,uint param_2)
 {
   if (param_1 != (cls_1061e14c *)0x0) {
     param_1->field_0x0 = 0x1061e14c;
-    usb_xfer_buf_delete((uint32_t *)(param_1->field_0x18),(uint)(3));
+    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),(uint)(3));
     param_1->field_0x4 = 0;
     param_1->field_0x1c = 0;
     cls_105b81b0_delete(param_1,0);
