@@ -17,7 +17,7 @@
 void release_and_set_flag_on_object_104b35d6(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
-  check_and_set_flag_if_zero_104b2c9a(param_1->field_0x2c,param_2,param_3,param_4);
+  usb_msc_data_pipe_prep_tx(param_1->field_0x2c,param_2,param_3,param_4);
   set_flg_obj((void *)param_1->field_0x44, 0x800);
   return;
 }

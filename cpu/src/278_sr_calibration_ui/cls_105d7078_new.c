@@ -21,7 +21,7 @@ cls_105b7ee0 * cls_105d7078_new(cls_105d7078 *param_1)
   
   if ((param_1 != (cls_105d7078 *)0x0) ||
      (param_1 = (cls_105d7078 *)heap_alloc((void *)0x10), param_1 != (cls_105d7078 *)0x0)) {
-    cls_105b7ee0_new(&param_1->base_105b7ee0);
+    usb_pipe_base_new(&param_1->base_105b7ee0);
     param_1->field_0x0 = 0x105d7078/*ROM*/;
     uVar3 = (uintptr_t)(usb_xfer_buf_new((UsbXferBuf *)(uintptr_t)((uint32_t *)0x0)));
     param_1->field_0x4 = uVar3;

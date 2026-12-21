@@ -20,7 +20,7 @@ void cls_105d70a0_delete(cls_105d70a0 *param_1,uint param_2)
     usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((void *)param_1->field_0x10),3);
     param_1->field_0x4 = 0;
     param_1->field_0x8 = 0;
-    reset_vtable_and_free_if_flagged_104b2852(&param_1->base_105b7ee0,0);
+    usb_pipe_base_delete(&param_1->base_105b7ee0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

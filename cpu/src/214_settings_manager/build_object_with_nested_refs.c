@@ -16,16 +16,16 @@ int build_object_with_nested_refs(int param_1,uint32_t param_2,uint32_t param_3)
   uint32_t uVar4;
   
   uVar1 = (uintptr_t)(cls_105d7078_new((cls_105d7078 *)0x0));
-  iVar2 = (uintptr_t)(allocate_and_init_six_field_struct(0));
+  iVar2 = (uintptr_t)(usb_ctrl_dispatcher_new(0));
   iVar3 = (uintptr_t)(cls_105c20d0_new((cls_105c20d0 *)0x0));
   uVar4 = (uint32_t)(uintptr_t)usb_desc_mgr_get_instance();
   usb_desc_mgr_select_speed((UsbDescMgr *)(uintptr_t)((uint32_t *)(uVar4)),uVar1,param_2,param_3);
-  FUN_104b26bc((int *)(iVar2),uVar1,6);
-  FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x24),0xfe);
-  FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x28),100);
-  FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x2c),0x66);
-  FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x2c),0xff);
-  FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x30),0x67);
+  usb_ctrl_dispatcher_register_req((int *)(iVar2),uVar1,6);
+  usb_ctrl_dispatcher_register_req((int *)(iVar2),*(uint32_t *)(param_1 + 0x24),0xfe);
+  usb_ctrl_dispatcher_register_req((int *)(iVar2),*(uint32_t *)(param_1 + 0x28),100);
+  usb_ctrl_dispatcher_register_req((int *)(iVar2),*(uint32_t *)(param_1 + 0x2c),0x66);
+  usb_ctrl_dispatcher_register_req((int *)(iVar2),*(uint32_t *)(param_1 + 0x2c),0xff);
+  usb_ctrl_dispatcher_register_req((int *)(iVar2),*(uint32_t *)(param_1 + 0x30),0x67);
   uVar1 = (uintptr_t)(cls_105d70c8_new((cls_105d70c8 *)0x0));
   uVar4 = (uintptr_t)(cls_105d70f0_new((cls_105d70f0 *)0x0));
   **(uint32_t **)(iVar2 + 0x10) = uVar1;

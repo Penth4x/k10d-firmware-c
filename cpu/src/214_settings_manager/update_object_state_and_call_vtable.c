@@ -9,8 +9,8 @@
 void update_object_state_and_call_vtable(int param_1,uint32_t param_2)
 
 {
-  FUN_104b2ba8((int)(*(uint32_t *)(param_1 + 0x40)), (int)(param_2));
-  FUN_104b2fa6((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
+  usb_msc_data_pipe_set_cb((int)(*(uint32_t *)(param_1 + 0x40)), (int)(param_2));
+  usb_ptp_data_pipe_set_cb((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
   *(uint32_t *)(*(int *)(param_1 + 0x30) + 4) = param_2;
   return;
 }

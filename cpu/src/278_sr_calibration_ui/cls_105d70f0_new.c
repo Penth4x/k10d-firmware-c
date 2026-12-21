@@ -16,7 +16,7 @@ cls_105b7ee0 * cls_105d70f0_new(cls_105d70f0 *param_1)
 {
   if ((param_1 != (cls_105d70f0 *)0x0) ||
      (param_1 = (cls_105d70f0 *)heap_alloc((void *)8), param_1 != (cls_105d70f0 *)0x0)) {
-    cls_105b7ee0_new(&param_1->base_105b7ee0);
+    usb_pipe_base_new(&param_1->base_105b7ee0);
     param_1->field_0x0 = 0x105d70f0/*ROM*/;
     param_1->field_0x4 = 0;
   }

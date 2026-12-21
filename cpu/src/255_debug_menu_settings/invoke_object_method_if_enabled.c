@@ -23,7 +23,7 @@ uint32_t invoke_object_method_if_enabled(cls_105c20d0 *param_1)
   int iVar2;
   uint32_t uVar3;
   
-  iVar2 = release_object_member_and_flag(param_1->field_0x8);
+  iVar2 = usb_ctrl_dispatcher_reset(param_1->field_0x8);
   if (iVar2 == 0) {
     uVar3 = 0;
   }

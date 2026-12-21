@@ -39,7 +39,7 @@ LAB_104b4078:
           uVar3 = uVar3 + 1 & 0xff;
         } while ((int)uVar3 < (int)(param_1[1] - 1));
       }
-      iVar4 = FUN_104b2b98
+      iVar4 = usb_msc_data_pipe_set_ep
                         (*(uint32_t *)(param_1 + 8),
                          *(uint32_t *)(*(int *)(param_1 + 0x14) + uVar3 * 4));
       if (iVar4 == 0) goto LAB_104b4144;
@@ -56,7 +56,7 @@ LAB_104b4078:
           uVar3 = uVar3 + 1 & 0xff;
         } while ((int)uVar3 < (int)(param_1[2] - 1));
       }
-      iVar4 = FUN_104b2f96
+      iVar4 = usb_ptp_data_pipe_set_ep
                         (*(uint32_t *)(param_1 + 0xc),
                          *(uint32_t *)(*(int *)(param_1 + 0x18) + uVar3 * 4));
       if (iVar4 == 0) goto LAB_104b4144;
@@ -75,7 +75,7 @@ LAB_104b4078:
         uVar3 = uVar3 + 1 & 0xff;
       } while ((int)uVar3 < (int)(*param_1 - 1));
     }
-    iVar4 = FUN_104b29ce
+    iVar4 = usb_ep0_pipe_set_ep
                       (*(uint32_t *)(param_1 + 4),
                        *(uint32_t *)(*(int *)(param_1 + 0x10) + uVar3 * 4));
     if (iVar4 != 0) goto LAB_104b4078;

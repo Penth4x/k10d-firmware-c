@@ -78,14 +78,14 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   param_1[5] = iVar4;
   iVar4 = (uintptr_t)(build_four_entry_parameter_table((int *)(param_1),(uint32_t)(pbVar3)));
   param_1[7] = iVar4;
-  iVar4 = (uintptr_t)(cls_105b7f20_new((cls_105b7f20 *)0x0,0x200));
+  iVar4 = (uintptr_t)(usb_ep0_pipe_new((cls_105b7f20 *)0x0,0x200));
   param_1[0xf] = iVar4;
   pcVar5 = (cls_105b7f38 *)heap_alloc((void *)0x1c);
   if (pcVar5 == (cls_105b7f38 *)0x0) {
     pcVar5 = (cls_105b7f38 *)0x0;
   }
   else {
-    cls_105b7f38_new(pcVar5);
+    usb_msc_data_pipe_new(pcVar5);
   }
   param_1[0x10] = (int)pcVar5;
   pcVar6 = (cls_105b7f50 *)heap_alloc((void *)0x1c);
@@ -93,7 +93,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
     pcVar6 = (cls_105b7f50 *)0x0;
   }
   else {
-    cls_105b7f50_new(pcVar6);
+    usb_ptp_data_pipe_new(pcVar6);
   }
   param_1[0x11] = (int)pcVar6;
   iVar4 = param_1[7];
@@ -123,7 +123,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
   else {
     iVar4 = param_1[0x12] + 0x1c;
   }
-  FUN_104b29de(param_1[0xf],iVar4);
+  usb_ep0_pipe_set_cb(param_1[0xf],iVar4);
   if (param_1[0x12] == 0) {
     iVar4 = 0;
   }

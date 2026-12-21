@@ -36,37 +36,37 @@ void dispatch_bitmask_operations(int param_1,uint param_2)
                       if ((param_2 & 0x100) == 0) {
                         if ((param_2 & 0x200) != 0) {
                           param_2 = param_2 & 0xfffffdff;
-                          invoke_two_virtual_methods_104b31d8((int *)(*(uint32_t *)(param_1 + 0x30)));
+                          usb_ptp_data_pipe_notify_ctrl((int *)(*(uint32_t *)(param_1 + 0x30)));
                         }
                         bVar1 = param_2 == 0;
                       }
                       else {
                         param_2 = param_2 & 0xfffffeff;
-                        check_and_dispatch_state_transition(*(uint32_t *)(param_1 + 0x30));
+                        usb_ptp_data_pipe_on_tx_done(*(uint32_t *)(param_1 + 0x30));
                         bVar1 = param_2 == 0;
                       }
                     }
                     else {
                       param_2 = param_2 & 0xffffff7f;
-                      check_and_dispatch_state_change_104b2fb6(*(uint32_t *)(param_1 + 0x30));
+                      usb_ptp_data_pipe_on_rx_done(*(uint32_t *)(param_1 + 0x30));
                       bVar1 = param_2 == 0;
                     }
                   }
                   else {
                     param_2 = param_2 & 0xffffffbf;
-                    invoke_two_virtual_methods_104b2e54((int *)(*(uint32_t *)(param_1 + 0x2c)));
+                    usb_msc_data_pipe_notify_ctrl((int *)(*(uint32_t *)(param_1 + 0x2c)));
                     bVar1 = param_2 == 0;
                   }
                 }
                 else {
                   param_2 = param_2 & 0xffffffdf;
-                  process_object_state_transition_104b2c12(*(uint32_t *)(param_1 + 0x2c));
+                  usb_msc_data_pipe_on_tx_done(*(uint32_t *)(param_1 + 0x2c));
                   bVar1 = param_2 == 0;
                 }
               }
               else {
                 param_2 = param_2 & 0xffffffef;
-                check_and_dispatch_event_104b2bb8(*(uint32_t *)(param_1 + 0x2c));
+                usb_msc_data_pipe_on_rx_done(*(uint32_t *)(param_1 + 0x2c));
                 bVar1 = param_2 == 0;
               }
             }
@@ -82,13 +82,13 @@ void dispatch_bitmask_operations(int param_1,uint param_2)
         }
         else {
           param_2 = param_2 & 0xfffffffd;
-          invoke_virtual_slot_9_104b2a60(*(uint32_t *)(param_1 + 0x28));
+          usb_ep0_pipe_clear_stall(*(uint32_t *)(param_1 + 0x28));
           bVar1 = param_2 == 0;
         }
       }
       else {
         param_2 = param_2 & 0xfffffffe;
-        invoke_virtual_slot_7_104b2a3a(*(uint32_t *)(param_1 + 0x28));
+        usb_ep0_pipe_stall(*(uint32_t *)(param_1 + 0x28));
         bVar1 = param_2 == 0;
       }
     } while (!bVar1);

@@ -12,6 +12,6 @@ uint32_t set_flag_and_call_helper_104ea572(int param_1)
   uint32_t uVar1;
   
   *(uint32_t *)(param_1 + 0xc) = 1;
-  uVar1 = init_object_and_call_virtual_slot_104b26e4(*(int *)(param_1 + 8),*(uint32_t *)(param_1 + 4));
+  uVar1 = usb_ctrl_dispatcher_bind_ep0(*(int *)(param_1 + 8),*(uint32_t *)(param_1 + 4));
   return uVar1;
 }

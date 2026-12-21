@@ -6935,7 +6935,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_104b2852
+	.DATA.L	_usb_pipe_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -6946,30 +6946,30 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7f08_delete
+	.DATA.L	_usb_ep_pipe_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b7f20, CONST, LOCATE=0x105b7f20
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7f20_delete
+	.DATA.L	_usb_ep0_pipe_delete
 	.DATA.L	0x00000000
-	.DATA.L	_query_child_flag_zero
+	.DATA.L	_usb_ep0_pipe_reset
 	.SECTION	VT_105b7f38, CONST, LOCATE=0x105b7f38
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7f38_delete
+	.DATA.L	_usb_msc_data_pipe_delete
 	.DATA.L	0x00000000
-	.DATA.L	_query_child_state_flag
+	.DATA.L	_usb_msc_data_pipe_reset
 	.SECTION	VT_105b7f50, CONST, LOCATE=0x105b7f50
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7f50_delete
+	.DATA.L	_usb_ptp_data_pipe_delete
 	.DATA.L	0x00000000
-	.DATA.L	_query_child_object_flag
+	.DATA.L	_usb_ptp_data_pipe_reset
 	.SECTION	VT_105b7f68, CONST, LOCATE=0x105b7f68
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
