@@ -79,25 +79,25 @@ void compute_exposure_compensation(void *param_1)
       uVar5 = read_struct_field_at_index_104c2890((void *)0x80015b24/*SDRAM*/,0);
     }
     pvVar13 = (void *)((int)param_1 + 0x3c);
-    playback_viewport_set_center_from_pt((int)(frame_.auStack_54 + 3), (uint32_t *)pvVar13);
-    playback_viewport_get_pan_offset(_cfg_28.auStack_18,(int)pvVar13);
+    playback_viewport_set_center_from_pt((void *)(uintptr_t)((int)(frame_.auStack_54 + 3)), (PlaybackViewport *)(uintptr_t)((uint32_t *)pvVar13));
+    playback_viewport_get_pan_offset((void *)(uintptr_t)(_cfg_28.auStack_18),(PlaybackViewport *)(uintptr_t)((int)pvVar13));
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
       *(uint32_t *)((int)frame_.auStack_44 + iVar6) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
-    playback_viewport_get_crop_origin((int)(_cfg_28.auStack_18), (uint32_t *)(pvVar13));
+    playback_viewport_get_crop_origin((void *)(uintptr_t)((int)(_cfg_28.auStack_18)), (PlaybackViewport *)(uintptr_t)((uint32_t *)(pvVar13)));
     iVar6 = 8;
     do {
       iVar14 = iVar6 + -4;
       *(uint32_t *)((int)frame_.auStack_44 + iVar6 + 8U) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6 + 8);
       iVar6 = iVar14;
     } while (iVar14 != 0);
-    iVar6 = playback_viewport_can_pan_left(pvVar13);
-    iVar14 = playback_viewport_can_pan_right(pvVar13);
-    iVar7 = playback_viewport_can_pan_up(pvVar13);
-    iVar8 = playback_viewport_can_pan_down(pvVar13);
+    iVar6 = playback_viewport_can_pan_left((PlaybackViewport *)(uintptr_t)(pvVar13));
+    iVar14 = playback_viewport_can_pan_right((PlaybackViewport *)(uintptr_t)(pvVar13));
+    iVar7 = playback_viewport_can_pan_up((PlaybackViewport *)(uintptr_t)(pvVar13));
+    iVar8 = playback_viewport_can_pan_down((PlaybackViewport *)(uintptr_t)(pvVar13));
     bVar2 = false;
     if ((iVar6 != 0) || (iVar14 != 0)) {
       bVar2 = true;
@@ -114,9 +114,9 @@ void compute_exposure_compensation(void *param_1)
     uVar1 = *(uint16_t *)((uint)*(byte *)((int)param_1 + 0x2b0) * 2 + 0x10557b14/*ROM*/);
     ((int16_t *)puVar15_h)[1] = (short)uVar12;
     puVar15_h[3] = uVar1;
-    playback_viewport_init(pvVar13,uVar9 & 0xffff,uVar10 & 0xffff,uVar11 & 0xffff,puVar15_h[1]
+    playback_viewport_init((PlaybackViewport *)(uintptr_t)(pvVar13),uVar9 & 0xffff,uVar10 & 0xffff,uVar11 & 0xffff,puVar15_h[1]
                  ,puVar15_h[3]);
-    playback_viewport_set_exif_orientation(pvVar13,uVar5);
+    playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(pvVar13),uVar5);
     if (*(char *)((int)param_1 + 0x2c1) == '\0') {
       uRam80004350 = 0x3fe0000000000000ULL;
       uRam80004358 = 0x3fe0000000000000ULL;
@@ -166,8 +166,8 @@ void compute_exposure_compensation(void *param_1)
       }
       *(uint8_t *)((int)param_1 + 0x2c1) = 1;
     }
-    playback_viewport_get_disp_dim((int)(frame_.auStack_44 + 5), (int)(pvVar13));
-    playback_viewport_get_crop_origin((int)(&_cfg_28.uStack_28), (uint32_t *)(pvVar13));
+    playback_viewport_get_disp_dim((void *)(uintptr_t)((int)(frame_.auStack_44 + 5)), (PlaybackViewport *)(uintptr_t)((int)(pvVar13)));
+    playback_viewport_get_crop_origin((void *)(uintptr_t)((int)(&_cfg_28.uStack_28)), (PlaybackViewport *)(uintptr_t)((uint32_t *)(pvVar13)));
     lVar16 = multiply_two_floats((uint32_t)(uRam80004350 >> 32),(uint32_t)uRam80004350,0x408f4000,0);
     iVar6 = normalize_fixed_point_value_105448ac((uint)((ulonglong)lVar16 >> 0x20),(uint)lVar16);
     if (iVar6 == 0) {
@@ -183,7 +183,7 @@ void compute_exposure_compensation(void *param_1)
     else if (iVar6 == 1000) {
       iVar6 = return_first_word_1045c514(&_cfg_28.uStack_28);
       uVar9 = return_first_word_1045c514(frame_.auStack_44 + 5);
-      iVar14 = playback_viewport_get_pan_step((int)param_1 + 0x3c);
+      iVar14 = playback_viewport_get_pan_step((PlaybackViewport *)(uintptr_t)((int)param_1 + 0x3c));
       frame_.uStack_a4 = (iVar6 - (uVar9 >> 1)) + iVar14;
       uVar18 = uRam80004358;
     }
@@ -219,7 +219,7 @@ void compute_exposure_compensation(void *param_1)
     else if (iVar6 == 1000) {
       iVar6 = read_struct_field_at_offset_4(&_cfg_28.uStack_28);
       uVar9 = read_struct_field_at_offset_4(frame_.auStack_44 + 5);
-      iVar14 = playback_viewport_get_pan_step((int)param_1 + 0x3c);
+      iVar14 = playback_viewport_get_pan_step((PlaybackViewport *)(uintptr_t)((int)param_1 + 0x3c));
       uVar9 = (iVar6 - (uVar9 >> 1)) + iVar14;
     }
     else {
@@ -247,7 +247,7 @@ void compute_exposure_compensation(void *param_1)
       *(uint32_t *)(frame_.auStack_58 + iVar6 + -4) = *(uint32_t *)((int)_cfg_28.auStack_24 + iVar6);
       iVar6 = iVar14;
     } while (iVar14 != 0);
-    playback_viewport_set_center_rotated((uint32_t *)((int)param_1 + 0x3c),(uint32_t *)(frame_.auStack_58));
+    playback_viewport_set_center_rotated((PlaybackViewport *)(uintptr_t)((uint32_t *)((int)param_1 + 0x3c)),(uint32_t *)(frame_.auStack_58));
     free_heap_block_if_flagged_1045bc54(frame_.auStack_58,2);
     free_heap_block_if_flagged_1045bc54(_cfg_28.auStack_24 + 1,2);
     free_heap_if_flagged_1045c402(&_cfg_28.uStack_28,2);

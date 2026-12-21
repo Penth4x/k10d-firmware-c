@@ -21,7 +21,7 @@
 void invoke_virtual_slot_six_10369aa0(cls_10557b38 *obj)
 
 {
-  playback_viewport_pan_left(&obj->field_0x3c);
+  playback_viewport_pan_left((PlaybackViewport *)(uintptr_t)(&obj->field_0x3c));
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   ((vtbl_entry *)(obj->field_0x0))[8].fn((int)((vtbl_entry *)(obj->field_0x0))[8].adj + (int)obj);
   ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x14);

@@ -43,7 +43,7 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
   *(uint16_t *)(scratch + 6) = 100;
 
   playback_viewport_init(
-      (void *)&mode_obj->field_0x40,
+      (PlaybackViewport *)(uintptr_t)((void *)&mode_obj->field_0x40),
       first_word_sram & 0xffff,
       field4_sram     & 0xffff,
       first_word_buf  & 0xffff,
@@ -51,6 +51,6 @@ void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
       *(uint16_t *)(scratch + 6));
 
   field4_buf = map_mode_state_pair(mode_obj);
-  playback_viewport_set_rotation((void *)&mode_obj->field_0x40, field4_buf);
+  playback_viewport_set_rotation((PlaybackViewport *)(uintptr_t)((void *)&mode_obj->field_0x40), field4_buf);
   free_heap_if_flagged_1045c402((char *)((uint8_t *)mode_obj - 16), 2);
 }

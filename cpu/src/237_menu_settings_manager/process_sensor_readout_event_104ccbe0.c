@@ -139,7 +139,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
               cStack_4e0.field_0x210 = 1;
               copy_large_struct((uint32_t *)&cStack_4e0.field_0x34,puVar5);
               cStack_4e0.field_0x18 = 3;
-              playback_viewport_new(auStack_2b0);
+              playback_viewport_new((PlaybackViewport *)(uintptr_t)(auStack_2b0));
               iVar4 = playback_viewport_exif_orient_to_rot((uint32_t)read_struct_field_at_index_104c2890(puVar5,0));
               if ((iVar4 == 0) || (iVar4 == 2)) {
                 iVar4 = compare_two_structs_by_mode(param_1,iVar4,&cStack_4e0,*(void **)(param_1 + 0x1e4));
@@ -161,7 +161,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                       *(uint32_t *)(param_1 + 0x214) = 0;
                     }
                     cls_105b9458_delete(&cStack_254,2);
-                    playback_viewport_delete(auStack_2b0,2);
+                    playback_viewport_delete((PlaybackViewport *)(uintptr_t)(auStack_2b0),2);
                     goto LAB_104cd368;
                   }
                   _cfg_40.auStack_40[0] = 1;
@@ -242,7 +242,7 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                 }
                 cls_105b9458_delete(&cStack_254,2);
               }
-              playback_viewport_delete(auStack_2b0,2);
+              playback_viewport_delete((PlaybackViewport *)(uintptr_t)(auStack_2b0),2);
             }
             if (iVar4 != 0) {
               *(uint32_t *)(param_1 + 0x214) = 1;

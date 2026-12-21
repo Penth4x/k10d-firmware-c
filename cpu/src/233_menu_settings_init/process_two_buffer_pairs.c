@@ -110,10 +110,10 @@ process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4
     _cfg_48.uStack_1a = (short)uVar4;
     iVar3 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),&_cfg_48.auStack_48[0],&_cfg_48.auStack_2c[0]);
     if (iVar3 != 0) {
-      playback_viewport_get_view_dim(auStack_26c,param_3);
+      playback_viewport_get_view_dim((void *)(uintptr_t)(auStack_26c),(PlaybackViewport *)(uintptr_t)(param_3));
       uVar6 = return_first_word_1045c514(auStack_26c);
       free_heap_if_flagged_1045c402(auStack_26c,2);
-      playback_viewport_get_view_dim(auStack_26c,param_3);
+      playback_viewport_get_view_dim((void *)(uintptr_t)(auStack_26c),(PlaybackViewport *)(uintptr_t)(param_3));
       uVar7 = read_struct_field_at_offset_4(auStack_26c);
       free_heap_if_flagged_1045c402(auStack_26c,2);
       iVar3 = return_first_word_1045c514(param_2);

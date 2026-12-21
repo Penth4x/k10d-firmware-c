@@ -17,7 +17,7 @@ void cls_10557fec_delete(cls_10557fec *param_1,uint param_2)
 {
   if (param_1 != (cls_10557fec *)0x0) {
     *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_10557fec/*ROM*/;
-    playback_viewport_delete(&param_1->field_0x78,2);
+    playback_viewport_delete((PlaybackViewport *)(uintptr_t)(&param_1->field_0x78),2);
     cls_1055a090_delete((cls_1055a090 *)&param_1->field_0x40,2);
     cls_1055a164_delete((cls_1055a164 *)&param_1->field_0x18,2);
     cls_10557c88_delete((cls_10557c88 *)param_1,0);

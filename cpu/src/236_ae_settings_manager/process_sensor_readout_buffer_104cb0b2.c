@@ -72,7 +72,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   uVar3 = dispatch_param_based_on_flag(param_1,pcVar1,pcVar6);
   iVar2 = set_object_state_and_notify(param_1,uVar3,0xc0001,7);
   if (iVar2 == 0) goto code_r0x104cb3be;
-  playback_viewport_new(_cfg_6c4.auStack_74);
+  playback_viewport_new((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74));
   uVar4 = return_first_word_1045c514((uint32_t *)(param_1 + 0x54));
   uVar5 = read_struct_field_at_offset_4((uint32_t *)(param_1 + 0x54));
   copy_two_words_from_param2((int)_cfg_1c.auStack_18,(int)pcVar6);
@@ -94,7 +94,7 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   uVar3 = read_struct_field_at_offset_4(_cfg_6c4.auStack_6b8);
   *(short *)((int)piVar8 + 2) = (short)uVar3;
   *(uint16_t *)((int)piVar8 + 6) = 100;
-  playback_viewport_init(_cfg_6c4.auStack_74,uVar4 & 0xffff,uVar5 & 0xffff,_cfg_6c4.uStack_6c4,*(uint16_t *)((int)piVar8 + 2),
+  playback_viewport_init((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74),uVar4 & 0xffff,uVar5 & 0xffff,_cfg_6c4.uStack_6c4,*(uint16_t *)((int)piVar8 + 2),
                *(uint16_t *)((int)piVar8 + 6));
   free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6b8,2);
   free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
@@ -104,8 +104,8 @@ void process_sensor_readout_buffer_104cb0b2(int param_1)
   else {
     uVar3 = read_struct_field_at_index_104c2890(&pcVar6->field_0x34,0);
   }
-  playback_viewport_set_exif_orientation(_cfg_6c4.auStack_74,uVar3);
-  playback_viewport_get_origin(_cfg_6c4.auStack_6b8,_cfg_6c4.auStack_74);
+  playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74),uVar3);
+  playback_viewport_get_origin((void *)(uintptr_t)(_cfg_6c4.auStack_6b8),(PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74));
   copy_two_words_from_param2((int)_cfg_6c4.auStack_6c0,(int)pcVar6);
   iVar2 = compare_two_int_pairs((int *)_cfg_6c4.auStack_6b8, (int *)_cfg_6c4.auStack_6c0);
   free_heap_if_flagged_1045c402(_cfg_6c4.auStack_6c0,2);
@@ -128,7 +128,7 @@ LAB_104cb384:
       *(uint32_t *)(param_1 + 0x210) = 0xc0001;
     }
   }
-  playback_viewport_delete(_cfg_6c4.auStack_74,2);
+  playback_viewport_delete((PlaybackViewport *)(uintptr_t)(_cfg_6c4.auStack_74),2);
 code_r0x104cb3be:
   cls_105b9458_delete(&_cfg_6c4.cStack_288,2);
   cls_105b9458_delete(&_cfg_6c4.cStack_49c,2);

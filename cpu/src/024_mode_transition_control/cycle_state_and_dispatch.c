@@ -42,7 +42,7 @@ LAB_1036e332:
   state = obj->field_0x2b0;
   if (state != 0) {
     mapped_pair = map_mode_state_pair(obj);
-    playback_viewport_set_rotation(&obj->field_0x40, mapped_pair);
+    playback_viewport_set_rotation((PlaybackViewport *)(uintptr_t)(&obj->field_0x40), mapped_pair);
     init_object_with_three_params_1036e1d6((cls_105b9458 *)obj);
     (((vtbl_entry *)obj->field_0x0)[8].fn)((int)((vtbl_entry *)obj->field_0x0)[8].adj + (int)obj);
     ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)&obj->field_0x18);

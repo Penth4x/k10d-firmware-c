@@ -18,41 +18,37 @@
  *   Returns the pointer to the initialized block.
  * @end */
 
-/* WARNING: Instruction at (ram,0x104bb430) overlaps instruction at (ram,0x104bb42e)
-    */
-
-uint32_t * playback_viewport_new(uint32_t *param_1)
-
+PlaybackViewport * playback_viewport_new(PlaybackViewport *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x5c), param_1 != (uint32_t *)0x0)) {
-    alloc_two_word_pair_1045c3dc(param_1,0,0);
-    alloc_two_word_pair_1045c3dc(param_1 + 2,0,0);
-    alloc_two_word_pair_1045c3dc(param_1 + 4,0,0);
-    alloc_two_word_pair_1045c3dc(param_1 + 6,0,0);
-    alloc_and_zero_two_words_1045c3bc(param_1 + 8);
-    *(uint16_t *)(param_1 + 10) = 0;
-    *(uint16_t *)((int)param_1 + 0x2a) = 0;
-    param_1[0xb] = 0;
-    *(uint8_t *)(param_1 + 0xc) = 0;
-    *(uint16_t *)((int)param_1 + 0x32) = 100;
-    *(uint8_t *)(param_1 + 0xd) = 0;
-    *(uint8_t *)((int)param_1 + 0x35) = 0;
-    *(uint8_t *)((int)param_1 + 0x36) = 0;
-    *(uint8_t *)((int)param_1 + 0x37) = 0;
-    param_1[0xe] = 0;
-    param_1[0xf] = 0;
-    param_1[0x10] = 0;
-    param_1[0x11] = 0;
-    param_1[0x12] = 0;
-    param_1[0x13] = 0;
-    *(uint16_t *)(param_1 + 0x14) = 0;
-    *(uint16_t *)((int)param_1 + 0x52) = 0;
-    param_1[0x15] = 0;
-    *(uint16_t *)(param_1 + 0x16) = 0;
-    *(uint16_t *)((int)param_1 + 0x5a) = 0;
+  if ((self != (PlaybackViewport *)0x0) ||
+     (self = (PlaybackViewport *)heap_alloc((void *)sizeof(PlaybackViewport)), self != (PlaybackViewport *)0x0)) {
+    alloc_two_word_pair_1045c3dc(self->src_dim,0,0);
+    alloc_two_word_pair_1045c3dc(self->disp_dim,0,0);
+    alloc_two_word_pair_1045c3dc(self->crop_dim,0,0);
+    alloc_two_word_pair_1045c3dc(self->view_dim,0,0);
+    alloc_and_zero_two_words_1045c3bc(self->origin);
+    self->lcd_w = 0;
+    self->lcd_h = 0;
+    self->rotation = 0;
+    self->flag_30 = 0;
+    self->zoom_pct = 100;
+    self->flag_34 = 0;
+    self->flag_35 = 0;
+    self->flag_36 = 0;
+    self->flag_37 = 0;
+    self->center_x = 0;
+    self->center_y = 0;
+    self->crop_x0 = 0;
+    self->crop_y0 = 0;
+    self->crop_x1 = 0;
+    self->crop_y1 = 0;
+    self->field_50 = 0;
+    self->field_52 = 0;
+    self->pan_step = 0;
+    self->field_58 = 0;
+    self->field_5a = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d playback_viewport_delete @ 0x104bb4da
@@ -68,17 +64,16 @@ uint32_t * playback_viewport_new(uint32_t *param_1)
  *   multiple class deleting destructors as part of member cleanup.
  * @end */
 
-void playback_viewport_delete(void *param_1,uint param_2)
-
+void playback_viewport_delete(PlaybackViewport *self, uint flags)
 {
-  if (param_1 != 0) {
-    free_heap_if_flagged_1045c402((char *)((int)param_1 + 0x20),2);
-    free_heap_if_flagged_1045c402((char *)((int)param_1 + 0x18),2);
-    free_heap_if_flagged_1045c402((char *)((int)param_1 + 0x10),2);
-    free_heap_if_flagged_1045c402((char *)((int)param_1 + 8),2);
-    free_heap_if_flagged_1045c402(param_1,2);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PlaybackViewport *)0x0) {
+    free_heap_if_flagged_1045c402(self->origin,2);
+    free_heap_if_flagged_1045c402(self->view_dim,2);
+    free_heap_if_flagged_1045c402(self->crop_dim,2);
+    free_heap_if_flagged_1045c402(self->disp_dim,2);
+    free_heap_if_flagged_1045c402(self->src_dim,2);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -101,15 +96,13 @@ void playback_viewport_delete(void *param_1,uint param_2)
  *   callee handles a distinct field or sub-operation.
  * @end */
 
-void playback_viewport_init(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
-                 uint16_t param_5,uint16_t param_6)
-
+void playback_viewport_init(PlaybackViewport *self, uint32_t lcd_w, uint32_t lcd_h, uint32_t src_w, uint16_t src_h, uint16_t zoom_pct)
 {
-  playback_viewport_reset_pan((int)param_1);
-  playback_viewport_set_lcd_dim((int)param_1,((uint16_t)param_2),((uint16_t)param_3));
-  playback_viewport_set_src_dim(param_1,param_4,param_5);
-  playback_viewport_fit_to_lcd(param_1);
-  playback_viewport_set_zoom_pct((int)param_1,param_6);
+  playback_viewport_reset_pan(self);
+  playback_viewport_set_lcd_dim(self,(uint16_t)lcd_w,(uint16_t)lcd_h);
+  playback_viewport_set_src_dim(self,src_w,src_h);
+  playback_viewport_fit_to_lcd(self);
+  playback_viewport_set_zoom_pct(self,zoom_pct);
   return;
 }
 
@@ -124,11 +117,10 @@ void playback_viewport_init(void *param_1,uint32_t param_2,uint32_t param_3,uint
  *   helper is not determinable from the pseudocode alone.
  * @end */
 
-void playback_viewport_set_zoom_pct(int param_1,uint16_t param_2)
-
+void playback_viewport_set_zoom_pct(PlaybackViewport *self, uint16_t zoom_pct)
 {
-  *(uint16_t *)(param_1 + 0x32) = param_2;
-  playback_viewport_recalc(param_1);
+  self->zoom_pct = zoom_pct;
+  playback_viewport_recalc(self);
   return;
 }
 
@@ -145,11 +137,10 @@ void playback_viewport_set_zoom_pct(int param_1,uint16_t param_2)
  *   MMIO operations are visible in the pseudocode.
  * @end */
 
-void playback_viewport_set_rotation(void *param_1,uint32_t param_2)
-
+void playback_viewport_set_rotation(PlaybackViewport *self, uint32_t rotation)
 {
-  *(uint32_t *)((int)param_1 + 0x2c) = param_2;
-  playback_viewport_recalc((int)param_1);
+  self->rotation = rotation;
+  playback_viewport_recalc(self);
   return;
 }
 
@@ -167,13 +158,12 @@ void playback_viewport_set_rotation(void *param_1,uint32_t param_2)
  *   pseudocode alone.
  * @end */
 
-void playback_viewport_set_exif_orientation(void *param_1,uint32_t param_2)
-
+void playback_viewport_set_exif_orientation(PlaybackViewport *self, uint32_t exif_orient)
 {
   uint32_t uVar1;
   
-  uVar1 = playback_viewport_exif_orient_to_rot(param_2);
-  playback_viewport_set_rotation(param_1,uVar1);
+  uVar1 = playback_viewport_exif_orient_to_rot(exif_orient);
+  playback_viewport_set_rotation(self,uVar1);
   return;
 }
 
@@ -182,18 +172,17 @@ void playback_viewport_set_exif_orientation(void *param_1,uint32_t param_2)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint32_t playback_viewport_exif_orient_to_rot(int param_1)
-
+uint32_t playback_viewport_exif_orient_to_rot(int exif_orient)
 {
   uint32_t uVar1;
   
-  if (param_1 == 8) {
+  if (exif_orient == 8) {
     uVar1 = 1;
   }
-  else if (param_1 == 3) {
+  else if (exif_orient == 3) {
     uVar1 = 2;
   }
-  else if (param_1 == 6) {
+  else if (exif_orient == 6) {
     uVar1 = 3;
   }
   else {
@@ -218,8 +207,7 @@ uint32_t playback_viewport_exif_orient_to_rot(int param_1)
  *   unnamed callees.
  * @end */
 
-void playback_viewport_get_crop_dim(void *param_1,void *param_2)
-
+void playback_viewport_get_crop_dim(void *out, PlaybackViewport *self)
 {
   struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[8];
@@ -231,8 +219,8 @@ void playback_viewport_get_crop_dim(void *param_1,void *param_2)
   int iVar3;
   int iVar4;
   
-  uVar1 = return_first_word_1045c514((uint32_t *)((int)param_2 + 0x18));
-  uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_2 + 0x18));
+  uVar1 = return_first_word_1045c514((uint32_t *)(self->view_dim));
+  uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->view_dim));
   alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar1,uVar2);
   iVar4 = 8;
   do {
@@ -244,7 +232,7 @@ void playback_viewport_get_crop_dim(void *param_1,void *param_2)
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
-    *(uint32_t *)(iVar3 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4);
+    *(uint32_t *)((uint8_t *)out + iVar3) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
   return;
@@ -257,8 +245,8 @@ void playback_viewport_get_crop_dim(void *param_1,void *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void playback_viewport_get_disp_dim(int param_1,int param_2)
 
+void playback_viewport_get_disp_dim(void *out, PlaybackViewport *self)
 {
   /* Cfront struct-return temporary at stock FP-0x20 (Ghidra: stack0xffffffe0); bytes 4..11 are used,
      and stock's overlap with element 0 of the array below is never read: a plain local is equivalent */
@@ -271,17 +259,17 @@ void playback_viewport_get_disp_dim(int param_1,int param_2)
   
   puVar3 = auStack_18 + 1;
   alloc_two_word_pair_1045c3dc(puVar3,0,0);
-  iVar1 = *(int *)(param_2 + 0x2c);
+  iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    uVar2 = return_first_word_1045c514((uint32_t *)(param_2 + 0x18));
+    uVar2 = return_first_word_1045c514((uint32_t *)(self->view_dim));
     store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x18));
+    uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->view_dim));
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bb6e4;
-    uVar2 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x18));
+    uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->view_dim));
     store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = return_first_word_1045c514((uint32_t *)(param_2 + 0x18));
+    uVar2 = return_first_word_1045c514((uint32_t *)(self->view_dim));
   }
   write_field_at_offset_four_1045c518(puVar3,uVar2);
 LAB_104bb6e4:
@@ -295,7 +283,7 @@ LAB_104bb6e4:
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(iVar4 + param_1) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar4) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   return;
@@ -316,23 +304,22 @@ LAB_104bb6e4:
  *   alone.
  * @end */
 
-void playback_viewport_pan_up(void *param_1)
-
+void playback_viewport_pan_up(PlaybackViewport *self)
 {
   int iVar1;
   
-  iVar1 = *(int *)((int)param_1 + 0x2c);
+  iVar1 = self->rotation;
   if (iVar1 == 0) {
-    playback_viewport_step_y_neg(param_1);
+    playback_viewport_step_y_neg(self);
   }
   else if (iVar1 == 1) {
-    playback_viewport_step_x_pos((uint32_t *)(uint32_t)param_1);
+    playback_viewport_step_x_pos(self);
   }
   else if (iVar1 == 2) {
-    playback_viewport_step_y_pos(param_1);
+    playback_viewport_step_y_pos(self);
   }
   else if (iVar1 == 3) {
-    playback_viewport_step_x_neg((void *)(uint32_t)param_1);
+    playback_viewport_step_x_neg((void *)(uint32_t)self);
   }
   return;
 }
@@ -352,23 +339,22 @@ void playback_viewport_pan_up(void *param_1)
  *   from this code alone.
  * @end */
 
-void playback_viewport_pan_down(void *param_1)
-
+void playback_viewport_pan_down(PlaybackViewport *self)
 {
   int iVar1;
   
-  iVar1 = *(int *)((int)param_1 + 0x2c);
+  iVar1 = self->rotation;
   if (iVar1 == 0) {
-    playback_viewport_step_y_pos(param_1);
+    playback_viewport_step_y_pos(self);
   }
   else if (iVar1 == 1) {
-    playback_viewport_step_x_neg((void *)(uint32_t)param_1);
+    playback_viewport_step_x_neg((void *)(uint32_t)self);
   }
   else if (iVar1 == 2) {
-    playback_viewport_step_y_neg(param_1);
+    playback_viewport_step_y_neg(self);
   }
   else if (iVar1 == 3) {
-    playback_viewport_step_x_pos((uint32_t *)(uint32_t)param_1);
+    playback_viewport_step_x_pos(self);
   }
   return;
 }
@@ -387,23 +373,22 @@ void playback_viewport_pan_down(void *param_1)
  *   determined; this is a simple 4-way switch on a struct field.
  * @end */
 
-void playback_viewport_pan_left(void *param_1)
-
+void playback_viewport_pan_left(PlaybackViewport *self)
 {
   int iVar1;
   
-  iVar1 = *(int *)((int)param_1 + 0x2c);
+  iVar1 = self->rotation;
   if (iVar1 == 0) {
-    playback_viewport_step_x_neg((void *)(uint32_t)param_1);
+    playback_viewport_step_x_neg((void *)(uint32_t)self);
   }
   else if (iVar1 == 1) {
-    playback_viewport_step_y_neg(param_1);
+    playback_viewport_step_y_neg(self);
   }
   else if (iVar1 == 2) {
-    playback_viewport_step_x_pos((uint32_t *)(uint32_t)param_1);
+    playback_viewport_step_x_pos(self);
   }
   else if (iVar1 == 3) {
-    playback_viewport_step_y_pos(param_1);
+    playback_viewport_step_y_pos(self);
   }
   return;
 }
@@ -422,23 +407,22 @@ void playback_viewport_pan_left(void *param_1)
  *   callees are unnamed, so the subsystem role cannot be determined from this code alone.
  * @end */
 
-void playback_viewport_pan_right(void *param_1)
-
+void playback_viewport_pan_right(PlaybackViewport *self)
 {
   int iVar1;
   
-  iVar1 = *(int *)((int)param_1 + 0x2c);
+  iVar1 = self->rotation;
   if (iVar1 == 0) {
-    playback_viewport_step_x_pos((uint32_t *)(uint32_t)param_1);
+    playback_viewport_step_x_pos(self);
   }
   else if (iVar1 == 1) {
-    playback_viewport_step_y_pos(param_1);
+    playback_viewport_step_y_pos(self);
   }
   else if (iVar1 == 2) {
-    playback_viewport_step_x_neg((void *)(uint32_t)param_1);
+    playback_viewport_step_x_neg((void *)(uint32_t)self);
   }
   else if (iVar1 == 3) {
-    playback_viewport_step_y_neg(param_1);
+    playback_viewport_step_y_neg(self);
   }
   return;
 }
@@ -448,28 +432,27 @@ void playback_viewport_pan_right(void *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint playback_viewport_get_pan_step(int param_1)
-
+uint playback_viewport_get_pan_step(PlaybackViewport *self)
 {
   int iVar1;
   uint32_t uVar2;
   void *pvVar3;
   uint uVar4;
   
-  iVar1 = *(int *)(param_1 + 0x2c);
+  iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    pvVar3 = (void *)(param_1 + 8);
+    pvVar3 = (void *)(self->disp_dim);
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) {
       uVar4 = 0;
       goto LAB_104bb876;
     }
-    pvVar3 = (void *)(param_1 + 0x10);
+    pvVar3 = (void *)(self->crop_dim);
   }
   uVar4 = read_struct_field_at_offset_4(pvVar3);
 LAB_104bb876:
-  uVar4 = ((uVar4 / 0xf) * 100) / (uint)*(ushort *)(param_1 + 0x32);
+  uVar4 = ((uVar4 / 0xf) * 100) / (uint)self->zoom_pct;
   if (uVar4 < 9) {
     uVar4 = 4;
     uVar2 = 4;
@@ -477,7 +460,7 @@ LAB_104bb876:
   else {
     uVar2 = 8;
   }
-  *(uint32_t *)(param_1 + 0x54) = uVar2;
+  self->pan_step = uVar2;
   return uVar4;
 }
 
@@ -486,28 +469,27 @@ LAB_104bb876:
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint playback_viewport_can_pan_up(void *param_1)
-
+uint playback_viewport_can_pan_up(PlaybackViewport *self)
 {
   uint uVar1;
   int iVar2;
   bool bVar3;
   
-  iVar2 = *(int *)((int)param_1 + 0x2c);
+  iVar2 = self->rotation;
   uVar1 = 0;
   if (iVar2 == 0) {
-    bVar3 = playback_viewport_can_step_y_neg(param_1);
+    bVar3 = playback_viewport_can_step_y_neg(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 1) {
-    uVar1 = playback_viewport_can_step_x_pos((uint32_t *)(uint32_t)param_1);
+    uVar1 = playback_viewport_can_step_x_pos(self);
   }
   else if (iVar2 == 2) {
-    bVar3 = playback_viewport_can_step_y_pos(param_1);
+    bVar3 = playback_viewport_can_step_y_pos(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 3) {
-    bVar3 = playback_viewport_can_step_x_neg((int)param_1);
+    bVar3 = playback_viewport_can_step_x_neg(self);
     uVar1 = (uint)bVar3;
   }
   return uVar1;
@@ -518,29 +500,28 @@ uint playback_viewport_can_pan_up(void *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint playback_viewport_can_pan_down(void *param_1)
-
+uint playback_viewport_can_pan_down(PlaybackViewport *self)
 {
   uint uVar1;
   int iVar2;
   bool bVar3;
   
-  iVar2 = *(int *)((int)param_1 + 0x2c);
+  iVar2 = self->rotation;
   uVar1 = 0;
   if (iVar2 == 0) {
-    bVar3 = playback_viewport_can_step_y_pos(param_1);
+    bVar3 = playback_viewport_can_step_y_pos(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 1) {
-    bVar3 = playback_viewport_can_step_x_neg((int)param_1);
+    bVar3 = playback_viewport_can_step_x_neg(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 2) {
-    bVar3 = playback_viewport_can_step_y_neg(param_1);
+    bVar3 = playback_viewport_can_step_y_neg(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 3) {
-    uVar1 = playback_viewport_can_step_x_pos((uint32_t *)(uint32_t)param_1);
+    uVar1 = playback_viewport_can_step_x_pos(self);
   }
   return uVar1;
 }
@@ -561,28 +542,27 @@ uint playback_viewport_can_pan_down(void *param_1)
  *   identifiable from the available information.
  * @end */
 
-uint playback_viewport_can_pan_left(void *param_1)
-
+uint playback_viewport_can_pan_left(PlaybackViewport *self)
 {
   uint uVar1;
   int iVar2;
   bool bVar3;
   
-  iVar2 = *(int *)((int)param_1 + 0x2c);
+  iVar2 = self->rotation;
   uVar1 = 0;
   if (iVar2 == 0) {
-    bVar3 = playback_viewport_can_step_x_neg((int)param_1);
+    bVar3 = playback_viewport_can_step_x_neg(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 1) {
-    bVar3 = playback_viewport_can_step_y_neg(param_1);
+    bVar3 = playback_viewport_can_step_y_neg(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 2) {
-    uVar1 = playback_viewport_can_step_x_pos((uint32_t *)(uint32_t)param_1);
+    uVar1 = playback_viewport_can_step_x_pos(self);
   }
   else if (iVar2 == 3) {
-    bVar3 = playback_viewport_can_step_y_pos(param_1);
+    bVar3 = playback_viewport_can_step_y_pos(self);
     uVar1 = (uint)bVar3;
   }
   return uVar1;
@@ -593,28 +573,27 @@ uint playback_viewport_can_pan_left(void *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint playback_viewport_can_pan_right(void *param_1)
-
+uint playback_viewport_can_pan_right(PlaybackViewport *self)
 {
   uint uVar1;
   int iVar2;
   bool bVar3;
   
-  iVar2 = *(int *)((int)param_1 + 0x2c);
+  iVar2 = self->rotation;
   uVar1 = 0;
   if (iVar2 == 0) {
-    uVar1 = playback_viewport_can_step_x_pos((uint32_t *)(uint32_t)param_1);
+    uVar1 = playback_viewport_can_step_x_pos(self);
   }
   else if (iVar2 == 1) {
-    bVar3 = playback_viewport_can_step_y_pos(param_1);
+    bVar3 = playback_viewport_can_step_y_pos(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 2) {
-    bVar3 = playback_viewport_can_step_x_neg((int)param_1);
+    bVar3 = playback_viewport_can_step_x_neg(self);
     uVar1 = (uint)bVar3;
   }
   else if (iVar2 == 3) {
-    bVar3 = playback_viewport_can_step_y_neg(param_1);
+    bVar3 = playback_viewport_can_step_y_neg(self);
     uVar1 = (uint)bVar3;
   }
   return uVar1;
@@ -635,8 +614,7 @@ uint playback_viewport_can_pan_right(void *param_1)
  *   or data type is unclear due to unnamed callees.
  * @end */
 
-void playback_viewport_get_view_dim(void *param_1,void *param_2)
-
+void playback_viewport_get_view_dim(void *out, PlaybackViewport *self)
 {
   struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[8];
@@ -648,8 +626,8 @@ void playback_viewport_get_view_dim(void *param_1,void *param_2)
   int iVar3;
   int iVar4;
   
-  uVar1 = return_first_word_1045c514((uint32_t *)((int)param_2 + 0x20));
-  uVar2 = read_struct_field_at_offset_4((uint32_t *)((int)param_2 + 0x20));
+  uVar1 = return_first_word_1045c514((uint32_t *)(self->origin));
+  uVar2 = read_struct_field_at_offset_4((uint32_t *)(self->origin));
   alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar1,uVar2);
   iVar4 = 8;
   do {
@@ -661,7 +639,7 @@ void playback_viewport_get_view_dim(void *param_1,void *param_2)
   iVar4 = 8;
   do {
     iVar3 = iVar4 + -4;
-    *(uint32_t *)(iVar3 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4);
+    *(uint32_t *)((uint8_t *)out + iVar3) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar4);
     iVar4 = iVar3;
   } while (iVar3 != 0);
   return;
@@ -674,8 +652,8 @@ void playback_viewport_get_view_dim(void *param_1,void *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void playback_viewport_get_src_dim(int param_1,int param_2)
 
+void playback_viewport_get_src_dim(void *out, PlaybackViewport *self)
 {
   /* Cfront struct-return temporary at stock FP-0x20 (Ghidra: stack0xffffffe0); bytes 4..11 are used,
      and stock's overlap with element 0 of the array below is never read: a plain local is equivalent */
@@ -684,7 +662,7 @@ void playback_viewport_get_src_dim(int param_1,int param_2)
   int iVar2;
   uint32_t auStack_18 [3];
   
-  alloc_two_word_pair_1045c3dc(auStack_18 + 1,(uint)*(ushort *)(param_2 + 0x28),(uint)*(ushort *)(param_2 + 0x2a));
+  alloc_two_word_pair_1045c3dc(auStack_18 + 1,(uint)self->lcd_w,(uint)self->lcd_h);
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
@@ -695,7 +673,7 @@ void playback_viewport_get_src_dim(int param_1,int param_2)
   iVar2 = 8;
   do {
     iVar1 = iVar2 + -4;
-    *(uint32_t *)(iVar1 + param_1) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar2);
+    *(uint32_t *)((uint8_t *)out + iVar1) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar2);
     iVar2 = iVar1;
   } while (iVar1 != 0);
   return;
@@ -716,8 +694,7 @@ void playback_viewport_get_src_dim(int param_1,int param_2)
  *   specific camera subsystem role is not determinable from the pseudocode alone.
  * @end */
 
-void playback_viewport_get_origin(void *param_1,void *param_2)
-
+void playback_viewport_get_origin(void *out, PlaybackViewport *self)
 {
   struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[8];
@@ -730,17 +707,17 @@ void playback_viewport_get_origin(void *param_1,void *param_2)
   
   puVar2 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045c3dc(puVar2,0,0);
-  iVar1 = *(int *)((int)param_2 + 0x2c);
+  iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    store_value_to_pointer_1045c510(puVar2,(uint)*(ushort *)((int)param_2 + 0x28));
+    store_value_to_pointer_1045c510(puVar2,(uint)self->lcd_w);
     iVar1 = 0x2a;
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bbb8c;
-    store_value_to_pointer_1045c510(puVar2,(uint)*(ushort *)((int)param_2 + 0x2a));
+    store_value_to_pointer_1045c510(puVar2,(uint)self->lcd_h);
     iVar1 = 0x28;
   }
-  write_field_at_offset_four_1045c518(puVar2,(uint)*(ushort *)(iVar1 + (int)param_2));
+  write_field_at_offset_four_1045c518(puVar2,(uint)*(ushort *)(iVar1 + (int)self));
 LAB_104bbb8c:
   iVar1 = 8;
   do {
@@ -752,7 +729,7 @@ LAB_104bbb8c:
   iVar1 = 8;
   do {
     iVar3 = iVar1 + -4;
-    *(uint32_t *)(iVar3 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar3) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
     iVar1 = iVar3;
   } while (iVar3 != 0);
   return;
@@ -765,8 +742,8 @@ LAB_104bbb8c:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void playback_viewport_get_crop_origin(int param_1,uint32_t *param_2)
 
+void playback_viewport_get_crop_origin(void *out, PlaybackViewport *self)
 {
   /* Cfront struct-return temporary at stock FP-0x20 (Ghidra: stack0xffffffe0); bytes 4..11 are used,
      and stock's overlap with element 0 of the array below is never read: a plain local is equivalent */
@@ -779,17 +756,17 @@ void playback_viewport_get_crop_origin(int param_1,uint32_t *param_2)
   
   puVar3 = auStack_18 + 1;
   alloc_two_word_pair_1045c3dc(puVar3,0,0);
-  iVar1 = param_2[0xb];
+  iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    uVar2 = return_first_word_1045c514(param_2);
+    uVar2 = return_first_word_1045c514(self->src_dim);
     store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = read_struct_field_at_offset_4(param_2);
+    uVar2 = read_struct_field_at_offset_4(self->src_dim);
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bbc48;
-    uVar2 = read_struct_field_at_offset_4(param_2);
+    uVar2 = read_struct_field_at_offset_4(self->src_dim);
     store_value_to_pointer_1045c510(puVar3,uVar2);
-    uVar2 = return_first_word_1045c514(param_2);
+    uVar2 = return_first_word_1045c514(self->src_dim);
   }
   write_field_at_offset_four_1045c518(puVar3,uVar2);
 LAB_104bbc48:
@@ -803,7 +780,7 @@ LAB_104bbc48:
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(iVar4 + param_1) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar4) = *(uint32_t *)((uint8_t *)ret_tmp_ + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   return;
@@ -814,8 +791,7 @@ LAB_104bbc48:
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_viewport_get_pan_offset(void *param_1,int param_2)
-
+void playback_viewport_get_pan_offset(void *out, PlaybackViewport *self)
 {
   struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[8];
@@ -829,15 +805,15 @@ void playback_viewport_get_pan_offset(void *param_1,int param_2)
   
   puVar3 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045c3dc(puVar3,0,0);
-  iVar1 = *(int *)(param_2 + 0x2c);
+  iVar1 = self->rotation;
   if ((iVar1 == 0) || (iVar1 == 2)) {
-    store_value_to_pointer_1045c510(puVar3,*(int *)(param_2 + 0x48) - *(int *)(param_2 + 0x40) & 0xffff);
-    uVar2 = *(int *)(param_2 + 0x4c) - *(int *)(param_2 + 0x44);
+    store_value_to_pointer_1045c510(puVar3,self->crop_x1 - self->crop_x0 & 0xffff);
+    uVar2 = self->crop_y1 - self->crop_y0;
   }
   else {
     if ((iVar1 != 1) && (iVar1 != 3)) goto LAB_104bbd04;
-    store_value_to_pointer_1045c510(puVar3,*(int *)(param_2 + 0x4c) - *(int *)(param_2 + 0x44) & 0xffff);
-    uVar2 = *(int *)(param_2 + 0x48) - *(int *)(param_2 + 0x40);
+    store_value_to_pointer_1045c510(puVar3,self->crop_y1 - self->crop_y0 & 0xffff);
+    uVar2 = self->crop_x1 - self->crop_x0;
   }
   write_field_at_offset_four_1045c518(puVar3,uVar2 & 0xffff);
 LAB_104bbd04:
@@ -851,7 +827,7 @@ LAB_104bbd04:
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar4) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   return;
@@ -873,8 +849,7 @@ LAB_104bbd04:
  *   callees or brief.
  * @end */
 
-void playback_viewport_get_view_offset(void *param_1,uint32_t *param_2)
-
+void playback_viewport_get_view_offset(void *out, PlaybackViewport *self)
 {
   struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[8];
@@ -888,29 +863,29 @@ void playback_viewport_get_view_offset(void *param_1,uint32_t *param_2)
   
   puVar3 = _frm.auStack_18 + 1;
   alloc_two_word_pair_1045bc2e(puVar3,0,0);
-  iVar1 = param_2[0xb];
+  iVar1 = self->rotation;
   if (iVar1 == 0) {
-    store_word_to_pointer_1045bd48(puVar3,param_2[0x10] & 0xffff);
-    uVar2 = param_2[0x11] & 0xffff;
+    store_word_to_pointer_1045bd48(puVar3,self->crop_x0 & 0xffff);
+    uVar2 = self->crop_y0 & 0xffff;
   }
   else if (iVar1 == 1) {
-    store_word_to_pointer_1045bd48(puVar3,param_2[0x11] & 0xffff);
-    iVar1 = return_first_word_1045c514(param_2);
-    uVar2 = (iVar1 - (param_2[0x12] - param_2[0x10] & 0xffff)) - (param_2[0x10] & 0xffff);
+    store_word_to_pointer_1045bd48(puVar3,self->crop_y0 & 0xffff);
+    iVar1 = return_first_word_1045c514(self->src_dim);
+    uVar2 = (iVar1 - (self->crop_x1 - self->crop_x0 & 0xffff)) - (self->crop_x0 & 0xffff);
   }
   else if (iVar1 == 2) {
-    iVar1 = return_first_word_1045c514(param_2);
-    store_word_to_pointer_1045bd48(puVar3,(iVar1 - (param_2[0x12] - param_2[0x10] & 0xffff)) -
-                        (param_2[0x10] & 0xffff));
-    iVar1 = read_struct_field_at_offset_4(param_2);
-    uVar2 = (iVar1 - (param_2[0x13] - param_2[0x11] & 0xffff)) - (param_2[0x11] & 0xffff);
+    iVar1 = return_first_word_1045c514(self->src_dim);
+    store_word_to_pointer_1045bd48(puVar3,(iVar1 - (self->crop_x1 - self->crop_x0 & 0xffff)) -
+                        (self->crop_x0 & 0xffff));
+    iVar1 = read_struct_field_at_offset_4(self->src_dim);
+    uVar2 = (iVar1 - (self->crop_y1 - self->crop_y0 & 0xffff)) - (self->crop_y0 & 0xffff);
   }
   else {
     if (iVar1 != 3) goto LAB_104bbe38;
-    iVar1 = read_struct_field_at_offset_4(param_2);
-    store_word_to_pointer_1045bd48(puVar3,(iVar1 - (param_2[0x13] - param_2[0x11] & 0xffff)) -
-                        (param_2[0x11] & 0xffff));
-    uVar2 = param_2[0x10] & 0xffff;
+    iVar1 = read_struct_field_at_offset_4(self->src_dim);
+    store_word_to_pointer_1045bd48(puVar3,(iVar1 - (self->crop_y1 - self->crop_y0 & 0xffff)) -
+                        (self->crop_y0 & 0xffff));
+    uVar2 = self->crop_x0 & 0xffff;
   }
   write_field_at_offset_four_1045bd50(puVar3,uVar2);
 LAB_104bbe38:
@@ -924,7 +899,7 @@ LAB_104bbe38:
   iVar1 = 8;
   do {
     iVar4 = iVar1 + -4;
-    *(uint32_t *)(iVar4 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar4) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
     iVar1 = iVar4;
   } while (iVar4 != 0);
   return;
@@ -937,8 +912,8 @@ LAB_104bbe38:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void playback_viewport_set_center_from_pt(int param_1,uint32_t *param_2)
 
+void playback_viewport_set_center_from_pt(void *out, PlaybackViewport *self)
 {
   int iVar1;
   int iVar2;
@@ -952,8 +927,8 @@ void playback_viewport_set_center_from_pt(int param_1,uint32_t *param_2)
     uint32_t auStack_28[7];
     uint8_t tail_[4];
   } frame_;
-  playback_viewport_get_pan_offset(frame_.apuStack_40 + 3,(int)param_2);
-  playback_viewport_get_view_offset(&frame_.uStack_2c,param_2);
+  playback_viewport_get_pan_offset(frame_.apuStack_40 + 3,self);
+  playback_viewport_get_view_offset(&frame_.uStack_2c,self);
   iVar1 = read_first_word_1045bd4c(&frame_.uStack_2c);
   ppuVar5 = frame_.apuStack_40 + 3;
   iVar2 = return_first_word_1045c514(ppuVar5);
@@ -973,7 +948,7 @@ void playback_viewport_set_center_from_pt(int param_1,uint32_t *param_2)
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + param_1) = *(uint32_t *)((int)frame_.apuStack_40 + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar2) = *(uint32_t *)((int)frame_.apuStack_40 + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   return;
@@ -984,41 +959,40 @@ void playback_viewport_set_center_from_pt(int param_1,uint32_t *param_2)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_viewport_set_center_rotated(uint32_t *param_1,uint32_t *param_2)
-
+void playback_viewport_set_center_rotated(PlaybackViewport *self, uint32_t *pt)
 {
   int iVar1;
   uint32_t uVar2;
   int iVar3;
   
-  iVar1 = param_1[0xb];
+  iVar1 = self->rotation;
   if (iVar1 == 0) {
-    uVar2 = read_first_word_1045bd4c(param_2);
-    param_1[0xe] = uVar2;
-    uVar2 = get_second_word_of_struct(param_2);
-    param_1[0xf] = uVar2;
+    uVar2 = read_first_word_1045bd4c(pt);
+    self->center_x = uVar2;
+    uVar2 = get_second_word_of_struct(pt);
+    self->center_y = uVar2;
   }
   else if (iVar1 == 1) {
-    iVar1 = return_first_word_1045c514(param_1);
-    iVar3 = get_second_word_of_struct(param_2);
-    param_1[0xe] = iVar1 - iVar3;
-    uVar2 = read_first_word_1045bd4c(param_2);
-    param_1[0xf] = uVar2;
+    iVar1 = return_first_word_1045c514(self->src_dim);
+    iVar3 = get_second_word_of_struct(pt);
+    self->center_x = iVar1 - iVar3;
+    uVar2 = read_first_word_1045bd4c(pt);
+    self->center_y = uVar2;
   }
   else if (iVar1 == 2) {
-    iVar1 = return_first_word_1045c514(param_1);
-    iVar3 = read_first_word_1045bd4c(param_2);
-    param_1[0xe] = iVar1 - iVar3;
-    iVar1 = read_struct_field_at_offset_4(param_1);
-    iVar3 = get_second_word_of_struct(param_2);
-    param_1[0xf] = iVar1 - iVar3;
+    iVar1 = return_first_word_1045c514(self->src_dim);
+    iVar3 = read_first_word_1045bd4c(pt);
+    self->center_x = iVar1 - iVar3;
+    iVar1 = read_struct_field_at_offset_4(self->src_dim);
+    iVar3 = get_second_word_of_struct(pt);
+    self->center_y = iVar1 - iVar3;
   }
   else if (iVar1 == 3) {
-    uVar2 = get_second_word_of_struct(param_2);
-    param_1[0xe] = uVar2;
-    iVar1 = read_struct_field_at_offset_4(param_1);
-    iVar3 = read_first_word_1045bd4c(param_2);
-    param_1[0xf] = iVar1 - iVar3;
+    uVar2 = get_second_word_of_struct(pt);
+    self->center_x = uVar2;
+    iVar1 = read_struct_field_at_offset_4(self->src_dim);
+    iVar3 = read_first_word_1045bd4c(pt);
+    self->center_y = iVar1 - iVar3;
   }
   return;
 }
@@ -1037,11 +1011,7 @@ void playback_viewport_set_center_rotated(uint32_t *param_1,uint32_t *param_2)
  *   resulting 8-byte structure is then copied to the memory location pointed to by param_1.
  * @end */
 
-/* WARNING: Instruction at (ram,0x104bc01a) overlaps instruction at (ram,0x104bc018)
-    */
-
-void playback_viewport_get_scaled_dim(void *param_1,int param_2)
-
+void playback_viewport_get_scaled_dim(void *out, PlaybackViewport *self)
 {
   struct {   /* the stock frame: SP-0x20 .. SP+0x0, every local at its stock offset */
     uint8_t _pad_0[8];
@@ -1052,18 +1022,18 @@ void playback_viewport_get_scaled_dim(void *param_1,int param_2)
   int iVar2;
   uint uVar3;
   
-  if ((*(int *)(param_2 + 0x2c) == 1) || (*(int *)(param_2 + 0x2c) == 3)) {
-    iVar1 = return_first_word_1045c514((uint32_t *)(param_2 + 0x10));
-    uVar3 = (uint)(iVar1 * 100) / (uint)*(ushort *)(param_2 + 0x32);
-    iVar1 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 0x10));
+  if ((self->rotation == 1) || (self->rotation == 3)) {
+    iVar1 = return_first_word_1045c514((uint32_t *)(self->crop_dim));
+    uVar3 = (uint)(iVar1 * 100) / (uint)self->zoom_pct;
+    iVar1 = read_struct_field_at_offset_4((uint32_t *)(self->crop_dim));
   }
   else {
-    iVar1 = return_first_word_1045c514((uint32_t *)(param_2 + 8));
-    uVar3 = (uint)(iVar1 * 100) / (uint)*(ushort *)(param_2 + 0x32);
-    iVar1 = read_struct_field_at_offset_4((uint32_t *)(param_2 + 8));
+    iVar1 = return_first_word_1045c514((uint32_t *)(self->disp_dim));
+    uVar3 = (uint)(iVar1 * 100) / (uint)self->zoom_pct;
+    iVar1 = read_struct_field_at_offset_4((uint32_t *)(self->disp_dim));
   }
   alloc_two_word_pair_1045c3dc(_frm.auStack_18 + 1,uVar3 & 0xfffffffe,
-               (uint)(iVar1 * 100) / (uint)*(ushort *)(param_2 + 0x32) & 0xfffffffe);
+               (uint)(iVar1 * 100) / (uint)self->zoom_pct & 0xfffffffe);
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
@@ -1074,7 +1044,7 @@ void playback_viewport_get_scaled_dim(void *param_1,int param_2)
   iVar1 = 8;
   do {
     iVar2 = iVar1 + -4;
-    *(uint32_t *)(iVar2 + (int)param_1) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
+    *(uint32_t *)((uint8_t *)out + iVar2) = *(uint32_t *)(((uint8_t *)((uint32_t *)((uint8_t *)&_frm + 0x0)) + 0x0) + iVar1);
     iVar1 = iVar2;
   } while (iVar2 != 0);
   return;
@@ -1096,8 +1066,7 @@ void playback_viewport_get_scaled_dim(void *param_1,int param_2)
  *   based on sensor or display geometry.
  * @end */
 
-void playback_viewport_update_overlay_rect(int param_1,void *param_2,uint32_t param_3,uint16_t param_4,uint16_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,int param_10,int param_11)
-
+void playback_viewport_update_overlay_rect(PlaybackViewport *self, void *param_2, uint32_t param_3, uint16_t param_4, uint16_t param_5, uint32_t param_6, uint32_t param_7, uint32_t param_8, uint32_t param_9, int param_10, int param_11)
 {
   uint uVar1;
   uint uVar2;
@@ -1106,10 +1075,10 @@ void playback_viewport_update_overlay_rect(int param_1,void *param_2,uint32_t pa
   uint uVar5;
   uint32_t auStack_18 [4];
   
-  if (*(short *)(param_1 + 0x32) != 100) {
+  if ((short)self->zoom_pct != 100) {
     uVar5 = (uint)*(ushort *)((int)param_2 + 0x10);
     uVar4 = (uint)*(ushort *)((int)param_2 + 0x12);
-    playback_viewport_get_crop_dim(auStack_18,(void *)param_1);
+    playback_viewport_get_crop_dim(auStack_18,self);
     uVar1 = return_first_word_1045c514(auStack_18);
     uVar2 = read_struct_field_at_offset_4(auStack_18);
     if (uVar5 == (uVar1 & 0xffff)) {
@@ -1118,8 +1087,8 @@ void playback_viewport_update_overlay_rect(int param_1,void *param_2,uint32_t pa
     }
     else {
       iVar3 = (int)(uVar1 & 0xffff) >> 1;
-      if (iVar3 < *(int *)(param_1 + 0x38)) {
-        if ((int)(uVar5 - iVar3) <= *(int *)(param_1 + 0x38)) {
+      if (iVar3 < self->center_x) {
+        if ((int)(uVar5 - iVar3) <= self->center_x) {
           param_10 = uVar5 - 1;
         }
       }
@@ -1133,8 +1102,8 @@ void playback_viewport_update_overlay_rect(int param_1,void *param_2,uint32_t pa
     }
     else {
       iVar3 = (int)(uVar2 & 0xffff) >> 1;
-      if (iVar3 < *(int *)(param_1 + 0x3c)) {
-        if ((int)(uVar4 - iVar3) <= *(int *)(param_1 + 0x3c)) {
+      if (iVar3 < self->center_y) {
+        if ((int)(uVar4 - iVar3) <= self->center_y) {
           param_11 = uVar4 - 1;
         }
       }
@@ -1144,12 +1113,12 @@ void playback_viewport_update_overlay_rect(int param_1,void *param_2,uint32_t pa
     }
     free_heap_if_flagged_1045c402(auStack_18,2);
   }
-  *(uint32_t *)(param_1 + 0x38) = param_6;
-  *(uint32_t *)(param_1 + 0x3c) = param_7;
-  *(uint32_t *)(param_1 + 0x40) = param_8;
-  *(uint32_t *)(param_1 + 0x44) = param_9;
-  *(int *)(param_1 + 0x48) = param_10;
-  *(int *)(param_1 + 0x4c) = param_11;
+  self->center_x = param_6;
+  self->center_y = param_7;
+  self->crop_x0 = param_8;
+  self->crop_y0 = param_9;
+  self->crop_x1 = param_10;
+  self->crop_y1 = param_11;
   return;
 }
 
@@ -1158,17 +1127,16 @@ void playback_viewport_update_overlay_rect(int param_1,void *param_2,uint32_t pa
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_viewport_reset_pan(int param_1)
-
+void playback_viewport_reset_pan(PlaybackViewport *self)
 {
-  *(uint32_t *)(param_1 + 0x38) = 0;
-  *(uint32_t *)(param_1 + 0x3c) = 0;
-  *(uint32_t *)(param_1 + 0x40) = 0;
-  *(uint32_t *)(param_1 + 0x44) = 0;
-  *(uint32_t *)(param_1 + 0x48) = 0;
-  *(uint32_t *)(param_1 + 0x4c) = 0;
-  *(uint16_t *)(param_1 + 0x50) = 0;
-  *(uint16_t *)(param_1 + 0x52) = 0;
+  self->center_x = 0;
+  self->center_y = 0;
+  self->crop_x0 = 0;
+  self->crop_y0 = 0;
+  self->crop_x1 = 0;
+  self->crop_y1 = 0;
+  self->field_50 = 0;
+  self->field_52 = 0;
   return;
 }
 
@@ -1185,11 +1153,10 @@ void playback_viewport_reset_pan(int param_1)
  *   level routines. No camera-specific behavior is evident from the pseudocode alone.
  * @end */
 
-void playback_viewport_set_src_dim(uint32_t *param_1,uint32_t param_2,uint32_t param_3)
-
+void playback_viewport_set_src_dim(PlaybackViewport *self, uint32_t w, uint32_t h)
 {
-  store_value_to_pointer_1045c510(param_1,param_2);
-  write_field_at_offset_four_1045c518(param_1,param_3);
+  store_value_to_pointer_1045c510(self->src_dim,w);
+  write_field_at_offset_four_1045c518(self->src_dim,h);
   return;
 }
 
@@ -1198,11 +1165,10 @@ void playback_viewport_set_src_dim(uint32_t *param_1,uint32_t param_2,uint32_t p
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_viewport_set_lcd_dim(int param_1,uint16_t param_2,uint16_t param_3)
-
+void playback_viewport_set_lcd_dim(PlaybackViewport *self, uint16_t w, uint16_t h)
 {
-  *(uint16_t *)(param_1 + 0x28) = param_2;
-  *(uint16_t *)(param_1 + 0x2a) = param_3;
+  self->lcd_w = w;
+  self->lcd_h = h;
   return;
 }
 
@@ -1221,13 +1187,12 @@ void playback_viewport_set_lcd_dim(int param_1,uint16_t param_2,uint16_t param_3
  *   on two specific fields within the object pointed to by param_1.
  * @end */
 
-void playback_viewport_fit_to_lcd(uint32_t *param_1)
-
+void playback_viewport_fit_to_lcd(PlaybackViewport *self)
 {
-  playback_viewport_calc_fit_dim(param_1,*(uint16_t *)(param_1 + 10),*(uint16_t *)((int)param_1 + 0x2a),
-               param_1 + 2);
-  playback_viewport_calc_fit_dim(param_1,*(uint16_t *)((int)param_1 + 0x2a),*(uint16_t *)(param_1 + 10),
-               param_1 + 4);
+  playback_viewport_calc_fit_dim(self,self->lcd_w,self->lcd_h,
+               self->disp_dim);
+  playback_viewport_calc_fit_dim(self,self->lcd_h,self->lcd_w,
+               self->crop_dim);
   return;
 }
 
@@ -1236,8 +1201,7 @@ void playback_viewport_fit_to_lcd(uint32_t *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void playback_viewport_calc_fit_dim(uint32_t *param_1,uint param_2,uint param_3,uint32_t *param_4)
-
+void playback_viewport_calc_fit_dim(PlaybackViewport *self, uint param_2, uint param_3, uint32_t *out_dim)
 {
   int iVar1;
   uint uVar2;
@@ -1248,32 +1212,32 @@ void playback_viewport_calc_fit_dim(uint32_t *param_1,uint param_2,uint param_3,
   uint uVar7;
   
   if ((param_2 != 0) && (param_3 != 0)) {
-    iVar1 = return_first_word_1045c514(param_1);
+    iVar1 = return_first_word_1045c514(self->src_dim);
       if (iVar1 != 0) {
-      uVar2 = read_struct_field_at_offset_4(param_1);
+      uVar2 = read_struct_field_at_offset_4(self->src_dim);
       iVar1 = compute_log2_index(uVar2);
-      uVar2 = return_first_word_1045c514(param_1);
+      uVar2 = return_first_word_1045c514(self->src_dim);
       iVar3 = compute_log2_index(uVar2);
       uVar4 = compare_version_fields(iVar1,iVar3);
       uVar2 = negate_signed_integer(param_3);
       uVar5 = negate_signed_integer(param_2);
       uVar6 = compare_version_fields(uVar2,uVar5);
       if (lib911_fcmp(uVar4,uVar6) < 0) {   /* stock: call 0x10544534; bc */
-        uVar7 = return_first_word_1045c514(param_1);
+        uVar7 = return_first_word_1045c514(self->src_dim);
         iVar1 = compute_log2_index(uVar7);
         uVar4 = compare_version_fields(iVar1,uVar5);
       }
       else {
-        uVar7 = read_struct_field_at_offset_4(param_1);
+        uVar7 = read_struct_field_at_offset_4(self->src_dim);
         iVar1 = compute_log2_index(uVar7);
         uVar4 = compare_version_fields(iVar1,uVar2);
       }
       uVar5 = compute_float_division(uVar4,uVar5);
       iVar1 = count_leading_zeros(uVar5);
-      store_value_to_pointer_1045c510(param_4,iVar1);
+      store_value_to_pointer_1045c510(out_dim,iVar1);
       uVar2 = compute_float_division(uVar4,uVar2);
       iVar1 = count_leading_zeros(uVar2);
-      write_field_at_offset_four_1045c518(param_4,iVar1);
+      write_field_at_offset_four_1045c518(out_dim,iVar1);
     }
   }
   return;
@@ -1294,10 +1258,7 @@ void playback_viewport_calc_fit_dim(uint32_t *param_1,uint param_2,uint param_3,
  *   part of the AE (auto exposure) or metering subsystem.
  * @end */
 
-/* WARNING: Type propagation algorithm not settling */
-
-void playback_viewport_recalc(int param_1)
-
+void playback_viewport_recalc(PlaybackViewport *self)
 {
   bool bVar1;
   bool bVar2;
@@ -1348,16 +1309,16 @@ void playback_viewport_recalc(int param_1)
   uint16_t auStack_c[2];
   
   puVar14 = local_b8;
-  if (*(short *)(param_1 + 0x32) != 0) {
-    if ((*(int *)(param_1 + 0x38) == 0) ||
-       (piVar15 = (int *)local_b8, *(int *)(param_1 + 0x3c) == 0)) {
-      uVar3 = return_first_word_1045c514((uint32_t *)param_1);
-      *(uint *)(param_1 + 0x38) = uVar3 >> 1;
-      uVar3 = read_struct_field_at_offset_4((void *)param_1);
-      *(uint *)(param_1 + 0x3c) = uVar3 >> 1;
+  if ((short)self->zoom_pct != 0) {
+    if ((self->center_x == 0) ||
+       (piVar15 = (int *)local_b8, self->center_y == 0)) {
+      uVar3 = return_first_word_1045c514(self->src_dim);
+      self->center_x = uVar3 >> 1;
+      uVar3 = read_struct_field_at_offset_4(self->src_dim);
+      self->center_y = uVar3 >> 1;
       piVar15 = (int *)puVar14;
     }
-    playback_viewport_get_scaled_dim(_cfg_6c.local_58,param_1);
+    playback_viewport_get_scaled_dim(_cfg_6c.local_58,self);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
@@ -1366,7 +1327,7 @@ void playback_viewport_recalc(int param_1)
     } while (iVar11 != 0);
     uStack_9c = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
     free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
-    playback_viewport_get_scaled_dim(_cfg_6c.local_58,param_1);
+    playback_viewport_get_scaled_dim(_cfg_6c.local_58,self);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
@@ -1375,33 +1336,33 @@ void playback_viewport_recalc(int param_1)
     } while (iVar11 != 0);
     uVar3 = read_struct_field_at_offset_4(_cfg_6c.local_68);
     free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
-    if (*(short *)(param_1 + 0x32) == 100) {
-      uVar4 = return_first_word_1045c514((uint32_t *)param_1);
+    if ((short)self->zoom_pct == 100) {
+      uVar4 = return_first_word_1045c514(self->src_dim);
       if (uVar4 < uStack_9c) {
-        uStack_9c = return_first_word_1045c514((uint32_t *)param_1);
+        uStack_9c = return_first_word_1045c514(self->src_dim);
       }
-      uVar4 = read_struct_field_at_offset_4((void *)param_1);
+      uVar4 = read_struct_field_at_offset_4(self->src_dim);
       if (uVar4 < uVar3) {
-        uVar3 = read_struct_field_at_offset_4((void *)param_1);
+        uVar3 = read_struct_field_at_offset_4(self->src_dim);
       }
     }
     else {
-      uVar4 = return_first_word_1045c514((uint32_t *)param_1);
+      uVar4 = return_first_word_1045c514(self->src_dim);
       if (uVar4 < uStack_9c + 0x10) {
-        uStack_9c = return_first_word_1045c514((uint32_t *)param_1);
-        uVar4 = return_first_word_1045c514((uint32_t *)param_1);
-        *(uint *)(param_1 + 0x38) = uVar4 >> 1;
+        uStack_9c = return_first_word_1045c514(self->src_dim);
+        uVar4 = return_first_word_1045c514(self->src_dim);
+        self->center_x = uVar4 >> 1;
       }
-      uVar4 = read_struct_field_at_offset_4((void *)param_1);
+      uVar4 = read_struct_field_at_offset_4(self->src_dim);
       if (uVar4 < uVar3 + 0x10) {
-        uVar3 = read_struct_field_at_offset_4((void *)param_1);
-        uVar4 = read_struct_field_at_offset_4((void *)param_1);
-        *(uint *)(param_1 + 0x3c) = uVar4 >> 1;
+        uVar3 = read_struct_field_at_offset_4(self->src_dim);
+        uVar4 = read_struct_field_at_offset_4(self->src_dim);
+        self->center_y = uVar4 >> 1;
       }
     }
-    puVar5 = (uint32_t *)(param_1 + 0x18);
+    puVar5 = (uint32_t *)(self->view_dim);
     write_two_words_to_memory(puVar5,uStack_9c,uVar3);
-    playback_viewport_get_scaled_dim(_cfg_6c.local_58,param_1);
+    playback_viewport_get_scaled_dim(_cfg_6c.local_58,self);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
@@ -1409,7 +1370,7 @@ void playback_viewport_recalc(int param_1)
       iVar6 = iVar11;
     } while (iVar11 != 0);
     iVar11 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
-    playback_viewport_get_origin(_cfg_6c.local_50,(void *)param_1);
+    playback_viewport_get_origin(_cfg_6c.local_50,self);
     iVar6 = 8;
     do {
       iVar12 = iVar6 + -4;
@@ -1417,11 +1378,11 @@ void playback_viewport_recalc(int param_1)
       iVar6 = iVar12;
     } while (iVar12 != 0);
     uVar3 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_60);
-    *(short *)(param_1 + 0x50) = (short)((uint)(iVar11 << 8) / uVar3);
+    self->field_50 = (short)((uint)(iVar11 << 8) / uVar3);
     free_heap_if_flagged_1045c402(_cfg_6c.local_60,2);
     free_heap_if_flagged_1045c402(_cfg_6c.local_68,2);
-    *(uint16_t *)(param_1 + 0x52) = *(uint16_t *)(param_1 + 0x50);
-    playback_viewport_get_origin(_cfg_6c.local_50,(void *)param_1);
+    self->field_52 = self->field_50;
+    playback_viewport_get_origin(_cfg_6c.local_50,self);
     iVar6 = 8;
     do {
       iVar11 = iVar6 + -4;
@@ -1430,7 +1391,7 @@ void playback_viewport_recalc(int param_1)
     } while (iVar11 != 0);
     uVar4 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_60);
     free_heap_if_flagged_1045c402(_cfg_6c.local_60,2);
-    playback_viewport_get_origin(_cfg_6c.local_50,(void *)param_1);
+    playback_viewport_get_origin(_cfg_6c.local_50,self);
     uVar3 = 8;
     do {
       uVar13 = uVar3 - 4;
@@ -1449,15 +1410,15 @@ void playback_viewport_recalc(int param_1)
     uVar8 = compare_version_fields(iVar6,iVar11);
     if (lib911_fcmp(uVar7,uVar8) < 0) {   /* stock: call 0x10544534; bc */
       iVar6 = read_struct_field_at_offset_4(puVar5);
-      uVar13 = (uint)(iVar6 << 8) / (uint)*(ushort *)(param_1 + 0x50);
+      uVar13 = (uint)(iVar6 << 8) / (uint)self->field_50;
       uStack_8c = uVar4;
     }
     else {
       iVar6 = return_first_word_1045c514(puVar5);
       uVar13 = uVar3;
-      uStack_8c = (uint)(iVar6 << 8) / (uint)*(ushort *)(param_1 + 0x50);
+      uStack_8c = (uint)(iVar6 << 8) / (uint)self->field_50;
     }
-    if ((*(ushort *)(param_1 + 0x32) == 100) && lib911_fcmp(uVar7,uVar8) < 0) {   /* stock: bne; call 0x10544534; bnc */
+    if ((self->zoom_pct == 100) && lib911_fcmp(uVar7,uVar8) < 0) {   /* stock: bne; call 0x10544534; bnc */
       auStack_c[0] = 0;
       auStack_c[1] = 0;
       _cfg_48.auStack_48[0] = 1;
@@ -1478,28 +1439,28 @@ void playback_viewport_recalc(int param_1)
       _cfg_48.uStack_18 = 0;
       _cfg_48.uStack_16 = 0;
       _cfg_48.uStack_14 = 0;
-      uVar7 = return_first_word_1045c514((uint32_t *)param_1);
+      uVar7 = return_first_word_1045c514(self->src_dim);
       _cfg_48.uStack_38 = (short)uVar7;
-      uVar7 = read_struct_field_at_offset_4((void *)param_1);
+      uVar7 = read_struct_field_at_offset_4(self->src_dim);
       _cfg_48.uStack_1c = (short)uVar4;
       _cfg_48.uStack_36 = (short)uVar7;
       _cfg_48.uStack_1a = (short)uVar3;
       *piVar15 = (int)&auStack_c[1];
       compute_centered_range_bounds(&uStack_d,(int)&_cfg_48.auStack_48[0],(int)&_cfg_48.auStack_2c[0],(short *)&auStack_c[0],(short *)*piVar15);
       uVar13 = uVar3 + (uint)auStack_c[0] * -2;
-      iVar6 = read_struct_field_at_offset_4((void *)param_1);
-      *(short *)(param_1 + 0x52) = (short)((uint)(iVar6 << 8) / uVar13);
-      *(ushort *)(param_1 + 0x58) = auStack_c[0];
-      *(uint16_t *)(param_1 + 0x5a) = auStack_c[1];
+      iVar6 = read_struct_field_at_offset_4(self->src_dim);
+      self->field_52 = (short)((uint)(iVar6 << 8) / uVar13);
+      self->field_58 = auStack_c[0];
+      self->field_5a = auStack_c[1];
     }
     bVar2 = false;
-    _cfg_6c.uStack_6c = read_struct_field_at_offset_4((void *)param_1);
+    _cfg_6c.uStack_6c = read_struct_field_at_offset_4(self->src_dim);
     bVar1 = false;
-    playback_viewport_get_scaled_dim(_cfg_6c.local_60,param_1);
+    playback_viewport_get_scaled_dim(_cfg_6c.local_60,self);
     uVar9 = read_struct_field_at_offset_4(_cfg_6c.local_60);
     if (uVar9 <= _cfg_6c.uStack_6c) {
-      uVar9 = return_first_word_1045c514((uint32_t *)param_1);
-      playback_viewport_get_scaled_dim(_cfg_6c.local_68,param_1);
+      uVar9 = return_first_word_1045c514(self->src_dim);
+      playback_viewport_get_scaled_dim(_cfg_6c.local_68,self);
       bVar2 = true;
       uVar10 = return_first_word_1045c514((uint32_t *)_cfg_6c.local_68);
       if (uVar10 <= uVar9) {
@@ -1514,7 +1475,7 @@ void playback_viewport_recalc(int param_1)
       uVar13 = uVar3;
       uStack_8c = uVar4;
     }
-    write_two_words_to_memory((uint32_t *)(param_1 + 0x20),(uint32_t)(uStack_8c & 0xfffffffe),(uint32_t)(uVar13 & 0xfffffffe));
+    write_two_words_to_memory((uint32_t *)(self->origin),(uint32_t)(uStack_8c & 0xfffffffe),(uint32_t)(uVar13 & 0xfffffffe));
   }
   return;
 }
@@ -1535,32 +1496,31 @@ void playback_viewport_recalc(int param_1)
  *   delta value is not clear from the pseudocode alone.
  * @end */
 
-uint32_t playback_viewport_step_y_neg(uint32_t *param_1)
-
+uint32_t playback_viewport_step_y_neg(PlaybackViewport *self)
 {
   int iVar1;
   bool bVar3;
   int iVar2;
   uint8_t auStack_18 [16];
   
-  iVar1 = playback_viewport_get_pan_step((uint32_t)param_1);
-  bVar3 = playback_viewport_can_step_y_neg(param_1);
+  iVar1 = playback_viewport_get_pan_step(self);
+  bVar3 = playback_viewport_can_step_y_neg(self);
   if (bVar3) {
-    param_1[0xf] = param_1[0xf] - iVar1;
-    playback_viewport_get_crop_dim(auStack_18,param_1);
+    self->center_y = self->center_y - iVar1;
+    playback_viewport_get_crop_dim(auStack_18,self);
     iVar2 = read_struct_field_at_offset_4(auStack_18);
     free_heap_if_flagged_1045c402(auStack_18,2);
-    if ((int)param_1[0xf] < (int)((iVar2 >> 1) + param_1[0x15])) {
-      param_1[0xf] = param_1[0xf] - iVar1;
+    if ((int)self->center_y < (int)((iVar2 >> 1) + self->pan_step)) {
+      self->center_y = self->center_y - iVar1;
     }
   }
-  bVar3 = playback_viewport_can_step_x_neg((int)param_1);
+  bVar3 = playback_viewport_can_step_x_neg(self);
   if (!bVar3) {
-    param_1[0xe] = param_1[0xe] - iVar1;
+    self->center_x = self->center_x - iVar1;
   }
-  iVar2 = playback_viewport_can_step_x_pos(param_1);
+  iVar2 = playback_viewport_can_step_x_pos(self);
   if (iVar2 == 0) {
-    param_1[0xe] = param_1[0xe] + iVar1;
+    self->center_x = self->center_x + iVar1;
   }
   return 1;
 }
@@ -1581,8 +1541,7 @@ uint32_t playback_viewport_step_y_neg(uint32_t *param_1)
  *   function always returns 1.
  * @end */
 
-uint32_t playback_viewport_step_y_pos(uint32_t *param_1)
-
+uint32_t playback_viewport_step_y_pos(PlaybackViewport *self)
 {
   int iVar1;
   bool bVar4;
@@ -1590,25 +1549,25 @@ uint32_t playback_viewport_step_y_pos(uint32_t *param_1)
   int iVar3;
   uint8_t auStack_18 [16];
   
-  iVar1 = playback_viewport_get_pan_step((uint32_t)param_1);
-  bVar4 = playback_viewport_can_step_y_pos(param_1);
+  iVar1 = playback_viewport_get_pan_step(self);
+  bVar4 = playback_viewport_can_step_y_pos(self);
   if (bVar4) {
-    param_1[0xf] = param_1[0xf] + iVar1;
-    iVar2 = read_struct_field_at_offset_4(param_1);
-    playback_viewport_get_crop_dim(auStack_18,param_1);
+    self->center_y = self->center_y + iVar1;
+    iVar2 = read_struct_field_at_offset_4(self->src_dim);
+    playback_viewport_get_crop_dim(auStack_18,self);
     iVar3 = read_struct_field_at_offset_4(auStack_18);
     free_heap_if_flagged_1045c402(auStack_18,2);
-    if (iVar2 < (int)((iVar3 >> 1) + param_1[0x15] + param_1[0xf])) {
-      param_1[0xf] = param_1[0xf] + iVar1;
+    if (iVar2 < (int)((iVar3 >> 1) + self->pan_step + self->center_y)) {
+      self->center_y = self->center_y + iVar1;
     }
   }
-  bVar4 = playback_viewport_can_step_x_neg((int)param_1);
+  bVar4 = playback_viewport_can_step_x_neg(self);
   if (!bVar4) {
-    param_1[0xe] = param_1[0xe] - iVar1;
+    self->center_x = self->center_x - iVar1;
   }
-  iVar2 = playback_viewport_can_step_x_pos(param_1);
+  iVar2 = playback_viewport_can_step_x_pos(self);
   if (iVar2 == 0) {
-    param_1[0xe] = param_1[0xe] + iVar1;
+    self->center_x = self->center_x + iVar1;
   }
   return 1;
 }
@@ -1618,32 +1577,31 @@ uint32_t playback_viewport_step_y_pos(uint32_t *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint32_t playback_viewport_step_x_neg(void *param_1)
-
+uint32_t playback_viewport_step_x_neg(PlaybackViewport *self)
 {
   int iVar1;
   bool bVar3;
   int iVar2;
   uint32_t auStack_18 [4];
   
-  iVar1 = playback_viewport_get_pan_step((uint32_t)param_1);
-  bVar3 = playback_viewport_can_step_x_neg((int)param_1);
+  iVar1 = playback_viewport_get_pan_step(self);
+  bVar3 = playback_viewport_can_step_x_neg(self);
   if (bVar3) {
-    *(int *)((int)param_1 + 0x38) = *(int *)((int)param_1 + 0x38) - iVar1;
-    playback_viewport_get_crop_dim(auStack_18,param_1);
+    self->center_x = self->center_x - iVar1;
+    playback_viewport_get_crop_dim(auStack_18,self);
     iVar2 = return_first_word_1045c514(auStack_18);
     free_heap_if_flagged_1045c402(auStack_18,2);
-    if (*(int *)((int)param_1 + 0x38) < (iVar2 >> 1) + *(int *)((int)param_1 + 0x54)) {
-      *(int *)((int)param_1 + 0x38) = *(int *)((int)param_1 + 0x38) - iVar1;
+    if (self->center_x < (iVar2 >> 1) + self->pan_step) {
+      self->center_x = self->center_x - iVar1;
     }
   }
-  bVar3 = playback_viewport_can_step_y_neg(param_1);
+  bVar3 = playback_viewport_can_step_y_neg(self);
   if (!bVar3) {
-    *(int *)((int)param_1 + 0x3c) = *(int *)((int)param_1 + 0x3c) - iVar1;
+    self->center_y = self->center_y - iVar1;
   }
-  bVar3 = playback_viewport_can_step_y_pos(param_1);
+  bVar3 = playback_viewport_can_step_y_pos(self);
   if (!bVar3) {
-    *(int *)((int)param_1 + 0x3c) = *(int *)((int)param_1 + 0x3c) + iVar1;
+    self->center_y = self->center_y + iVar1;
   }
   return 1;
 }
@@ -1653,8 +1611,7 @@ uint32_t playback_viewport_step_x_neg(void *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-uint32_t playback_viewport_step_x_pos(uint32_t *param_1)
-
+uint32_t playback_viewport_step_x_pos(PlaybackViewport *self)
 {
   int iVar1;
   int iVar2;
@@ -1662,25 +1619,25 @@ uint32_t playback_viewport_step_x_pos(uint32_t *param_1)
   bool bVar4;
   uint32_t auStack_18 [4];
   
-  iVar1 = playback_viewport_get_pan_step((uint32_t)param_1);
-  iVar2 = playback_viewport_can_step_x_pos(param_1);
+  iVar1 = playback_viewport_get_pan_step(self);
+  iVar2 = playback_viewport_can_step_x_pos(self);
   if (iVar2 != 0) {
-    param_1[0xe] = param_1[0xe] + iVar1;
-    iVar2 = return_first_word_1045c514(param_1);
-    playback_viewport_get_crop_dim(auStack_18,param_1);
+    self->center_x = self->center_x + iVar1;
+    iVar2 = return_first_word_1045c514(self->src_dim);
+    playback_viewport_get_crop_dim(auStack_18,self);
     iVar3 = return_first_word_1045c514(auStack_18);
     free_heap_if_flagged_1045c402(auStack_18,2);
-    if (iVar2 < (int)((iVar3 >> 1) + param_1[0x15] + param_1[0xe])) {
-      param_1[0xe] = param_1[0xe] + iVar1;
+    if (iVar2 < (int)((iVar3 >> 1) + self->pan_step + self->center_x)) {
+      self->center_x = self->center_x + iVar1;
     }
   }
-  bVar4 = playback_viewport_can_step_y_neg(param_1);
+  bVar4 = playback_viewport_can_step_y_neg(self);
   if (!bVar4) {
-    param_1[0xf] = param_1[0xf] - iVar1;
+    self->center_y = self->center_y - iVar1;
   }
-  bVar4 = playback_viewport_can_step_y_pos(param_1);
+  bVar4 = playback_viewport_can_step_y_pos(self);
   if (!bVar4) {
-    param_1[0xf] = param_1[0xf] + iVar1;
+    self->center_y = self->center_y + iVar1;
   }
   return 1;
 }
@@ -1690,10 +1647,9 @@ uint32_t playback_viewport_step_x_pos(uint32_t *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-bool playback_viewport_can_step_y_neg(void *param_1)
-
+bool playback_viewport_can_step_y_neg(PlaybackViewport *self)
 {
-  return 0 < *(int *)((int)param_1 + 0x44);
+  return 0 < self->crop_y0;
 }
 
 /* @k10d playback_viewport_can_step_y_pos @ 0x104bcbca
@@ -1709,14 +1665,13 @@ bool playback_viewport_can_step_y_neg(void *param_1)
  *   helper result. No side effects are visible in the pseudocode.
  * @end */
 
-bool playback_viewport_can_step_y_pos(void *param_1)
-
+bool playback_viewport_can_step_y_pos(PlaybackViewport *self)
 {
   int iVar1;
   int iVar2;
   
-  iVar2 = *(int *)((int)param_1 + 0x4c);
-  iVar1 = read_struct_field_at_offset_4(param_1);
+  iVar2 = self->crop_y1;
+  iVar1 = read_struct_field_at_offset_4(self->src_dim);
   return iVar2 < iVar1 + -1;
 }
 
@@ -1725,10 +1680,9 @@ bool playback_viewport_can_step_y_pos(void *param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-bool playback_viewport_can_step_x_neg(int param_1)
-
+bool playback_viewport_can_step_x_neg(PlaybackViewport *self)
 {
-  return 0 < *(int *)(param_1 + 0x40);
+  return 0 < self->crop_x0;
 }
 
 /* @k10d playback_viewport_can_step_x_pos @ 0x104bcbfa
@@ -1736,13 +1690,12 @@ bool playback_viewport_can_step_x_neg(int param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-bool playback_viewport_can_step_x_pos(uint32_t *param_1)
-
+bool playback_viewport_can_step_x_pos(PlaybackViewport *self)
 {
   int iVar1;
   int iVar2;
   
-  iVar2 = param_1[0x12];
-  iVar1 = return_first_word_1045c514(param_1);
+  iVar2 = self->crop_x1;
+  iVar1 = return_first_word_1045c514(self->src_dim);
   return iVar2 < iVar1 + -1;
 }

@@ -42,10 +42,10 @@ void write_six_param_config_block_10364da4(int obj)
   word_d = read_struct_field_at_offset_4(local_buf);
   *(uint16_t *)(local_buf + 2) = (uint16_t)word_d;
   *(uint16_t *)(local_buf + 6) = 100;
-  playback_viewport_init((void *)(obj + 0x23c), word_a & 0xffff, word_b & 0xffff,
+  playback_viewport_init((PlaybackViewport *)(uintptr_t)((void *)(obj + 0x23c)), word_a & 0xffff, word_b & 0xffff,
                                 word_c & 0xffff, *(uint16_t *)(local_buf + 2),
                                 *(uint16_t *)(local_buf + 6));
-  playback_viewport_set_exif_orientation((char *)(obj + 0x23c), cond_val);
+  playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)((char *)(obj + 0x23c)), cond_val);
   free_heap_if_flagged_1045c402(local_buf, 2);
   return;
 }

@@ -34,7 +34,7 @@ void poll_and_process_event_flag_1036988e(cls_10557b38 *obj)
     if (*(char *)((int)obj + 0x2ba) == '\0') {
       loop_flag = *(char *)((int)obj + 0x2b2);
       while (((loop_flag != '\0' &&
-               (dispatch_result = playback_viewport_can_pan_down((void *)((int)obj + 0x3c)),
+               (dispatch_result = playback_viewport_can_pan_down((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c))),
                 dispatch_result != 0)) &&
              (*(char *)((int)obj + 0x2c2) == '\0'))) {
         invoke_virtual_slot_and_helpers_10369a66(obj);
@@ -42,7 +42,7 @@ void poll_and_process_event_flag_1036988e(cls_10557b38 *obj)
       }
     }
     else {
-      dispatch_result = playback_viewport_can_pan_down((char *)((int)obj + 0x3c));
+      dispatch_result = playback_viewport_can_pan_down((PlaybackViewport *)(uintptr_t)((char *)((int)obj + 0x3c)));
       if (dispatch_result != 0) {
         invoke_virtual_slot_and_helpers_10369a66(obj);
       }

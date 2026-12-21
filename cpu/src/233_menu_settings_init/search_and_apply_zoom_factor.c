@@ -166,7 +166,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     _cfg_bc.uStack_8e = (uint16_t)uVar6;
     _cfg_bc.uStack_8a = 0;
     _cfg_bc.auStack_88[0] = 0;
-    playback_viewport_get_view_dim(_cfg_bc.local_84,(void *)param_3);
+    playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_bc.local_84),(PlaybackViewport *)(uintptr_t)((void *)param_3));
     iVar11 = 8;
     do {
       iVar16 = iVar11 + -4;
@@ -176,7 +176,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     puVar15 = auStack_2e4 + 1;
     iVar16 = return_first_word_1045c514(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
-    playback_viewport_get_view_dim(_cfg_bc.local_84,(void *)param_3);
+    playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_bc.local_84),(PlaybackViewport *)(uintptr_t)((void *)param_3));
     iVar11 = 8;
     do {
       iVar17 = iVar11 + -4;
@@ -186,7 +186,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     iVar17 = read_struct_field_at_offset_4(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
     iVar13 = return_first_word_1045c514(_cfg_2d8.auStack_c4);
-    playback_viewport_get_view_dim(_cfg_bc.local_84,(void *)param_3);
+    playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_bc.local_84),(PlaybackViewport *)(uintptr_t)((void *)param_3));
     iVar11 = 8;
     do {
       iVar18 = iVar11 + -4;
@@ -196,7 +196,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
     iVar18 = return_first_word_1045c514(puVar15);
     free_heap_if_flagged_1045c402(puVar15,2);
     iVar14 = read_struct_field_at_offset_4(_cfg_2d8.auStack_c4);
-    playback_viewport_get_view_dim(_cfg_bc.local_84,(void *)param_3);
+    playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_bc.local_84),(PlaybackViewport *)(uintptr_t)((void *)param_3));
     iVar11 = 8;
     do {
       iVar19 = iVar11 + -4;
@@ -326,7 +326,7 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
                               *(uint16_t *)((int)piVar20 + 0x22),
                               *(uint16_t *)((int)piVar20 + 0x26));
         if (iVar10 != 0) {
-          playback_viewport_update_overlay_rect(param_3,&_cfg_bc.auStack_a0[0],0,0,_cfg_24.auStack_c[1],
+          playback_viewport_update_overlay_rect((PlaybackViewport *)(uintptr_t)(param_3),&_cfg_bc.auStack_a0[0],0,0,_cfg_24.auStack_c[1],
                                            auStack_3c[0],auStack_3c[1],auStack_3c[2],auStack_3c[3],
                                            (int)auStack_3c[4],(int)auStack_3c[5]);
           free_heap_if_flagged_1045c402(_cfg_2d8.auStack_c4,2);

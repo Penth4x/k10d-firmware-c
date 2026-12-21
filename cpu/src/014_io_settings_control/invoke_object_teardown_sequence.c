@@ -20,7 +20,7 @@
 void invoke_object_teardown_sequence(int *obj)
 
 {
-  playback_viewport_pan_up(obj + 0xf);
+  playback_viewport_pan_up((PlaybackViewport *)(uintptr_t)(obj + 0xf));
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   (((vtbl_entry *)(*obj))[8].fn)((int)((vtbl_entry *)(*obj))[8].adj + (int)obj);
   ui_screen_request_sync_code4((UiScreenBase *)(uintptr_t)(obj + 5));

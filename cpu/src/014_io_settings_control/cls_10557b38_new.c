@@ -22,7 +22,7 @@ cls_10557c88 * cls_10557b38_new(cls_10557b38 *this)
     cls_10557c88_new(obj);
     obj->field_0x0 = (uintptr_t)(&DAT_10557b38/*ROM*/);
     cls_10558fd4_new((cls_10558fd4 *)&obj->field8_0x14);
-    playback_viewport_new(&obj->field_0x3c);
+    playback_viewport_new((PlaybackViewport *)(uintptr_t)(&obj->field_0x3c));
     cls_105b9458_new((cls_105b9458 *)&obj->field_0x98);
     obj->field_0x2ac = 0;
     obj->field_0x2b0 = 0;

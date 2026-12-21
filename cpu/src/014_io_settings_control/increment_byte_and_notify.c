@@ -22,7 +22,7 @@ uint32_t increment_byte_and_notify(cls_10557b38 *obj, int delta)
     }
     obj->_pad_0x2b0[0] = (uint8_t)clamped;
     playback_viewport_set_zoom_pct(
-        (int)&obj->field_0x3c,
+        (PlaybackViewport *)(uintptr_t)((int)&obj->field_0x3c),
         *(uint16_t *)((uint32_t)obj->_pad_0x2b0[0] * 2 + 0x10557b14 /*ROM*/));
     result = 1;
   }

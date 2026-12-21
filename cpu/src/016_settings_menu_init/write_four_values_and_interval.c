@@ -52,9 +52,9 @@ void write_four_values_and_interval(cls_10557ba8 *obj)
   uVar4 = read_struct_field_at_offset_4(pair_ptr);
   ((int16_t *)puVar5_h)[1] = (short)uVar4;
   puVar5_h[3] = 100;
-  playback_viewport_init((void *)((int)obj + 0x3c),val_a & 0xffff,val_b & 0xffff,val_c & 0xffff,
+  playback_viewport_init((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c)),val_a & 0xffff,val_b & 0xffff,val_c & 0xffff,
                puVar5_h[1],puVar5_h[3]);
-  playback_viewport_set_exif_orientation((void *)((int)obj + 0x3c),frame_.uStack_1c);
+  playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c)),frame_.uStack_1c);
   free_heap_if_flagged_1045c402(pair_ptr,2);
   return;
 }

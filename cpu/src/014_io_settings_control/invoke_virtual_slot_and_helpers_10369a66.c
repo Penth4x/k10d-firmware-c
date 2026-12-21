@@ -24,7 +24,7 @@ void invoke_virtual_slot_and_helpers_10369a66(cls_10557b38 *obj)
 {
   vtbl_entry *slot;
 
-  playback_viewport_pan_down(&obj->field_0x3c);
+  playback_viewport_pan_down((PlaybackViewport *)(uintptr_t)(&obj->field_0x3c));
   init_object_state_from_ram_flags((cls_105b9458 *)obj);
   slot = &((vtbl_entry *)obj->field_0x0)[8];
   slot->fn((int)slot->adj + (int)obj);

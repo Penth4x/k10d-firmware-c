@@ -44,10 +44,10 @@ void write_exposure_params_to_object(int ctx)
   word_d = read_struct_field_at_offset_4(scratch_buf);
   *(uint16_t *)(pair_ptr + 2) = (uint16_t)word_d;
   *(uint16_t *)(pair_ptr + 6) = 100;
-  playback_viewport_init((void *)(ctx + 0x84), word_a & 0xffff, word_b & 0xffff,
+  playback_viewport_init((PlaybackViewport *)(uintptr_t)((void *)(ctx + 0x84)), word_a & 0xffff, word_b & 0xffff,
                                 word_c & 0xffff, *(uint16_t *)(pair_ptr + 2),
                                 *(uint16_t *)(pair_ptr + 6));
-  playback_viewport_set_exif_orientation((char *)(ctx + 0x84), status_val);
+  playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)((char *)(ctx + 0x84)), status_val);
   free_heap_if_flagged_1045c402(scratch_buf, 2);
   return;
 }

@@ -72,9 +72,9 @@ void update_viewfinder_overlay_params(cls_10557b38 *obj)
     lookup_half = *(uint16_t *)((uint)*(uint8_t *)((int)obj + 0x2b0) * 2 + 0x10557b14/*ROM*/);
     scratch_buf_h[1] = (uint16_t)pair_word1;
     scratch_buf_h[3] = lookup_half;
-    playback_viewport_init((void *)((int)obj + 0x3c),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
+    playback_viewport_init((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c)),coord_a & 0xffff,coord_b & 0xffff,pair_word0 & 0xffff,
                  scratch_buf_h[1],scratch_buf_h[3]);
-    playback_viewport_set_exif_orientation((void *)((int)obj + 0x3c),pair_buf[0]);
+    playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)((void *)((int)obj + 0x3c)),pair_buf[0]);
   }
   else {
     pair_ptr[1] = *(uint32_t *)0x8001805c/*SDRAM*/;

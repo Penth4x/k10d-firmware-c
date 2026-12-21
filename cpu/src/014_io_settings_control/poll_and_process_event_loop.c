@@ -36,14 +36,14 @@ void poll_and_process_event_loop(void *param_1)
     *(uint8_t *)((int)param_1 + 0x2b3) = 0;
     if (*(char *)((int)param_1 + 700) == '\0') {
       cVar1 = *(char *)((int)param_1 + 0x2b4);
-      while (((cVar1 != '\0' && (iVar2 = playback_viewport_can_pan_right((void *)((int)param_1 + 0x3c)), iVar2 != 0)) &&
+      while (((cVar1 != '\0' && (iVar2 = playback_viewport_can_pan_right((PlaybackViewport *)(uintptr_t)((void *)((int)param_1 + 0x3c))), iVar2 != 0)) &&
              (*(char *)((int)param_1 + 0x2c2) == '\0'))) {
         invoke_virtual_slot_and_helpers_10369ada(param_1);
         cVar1 = *(char *)((int)param_1 + 0x2b4);
       }
     }
     else {
-      iVar2 = playback_viewport_can_pan_right((char *)((int)param_1 + 0x3c));
+      iVar2 = playback_viewport_can_pan_right((PlaybackViewport *)(uintptr_t)((char *)((int)param_1 + 0x3c)));
       if (iVar2 != 0) {
         invoke_virtual_slot_and_helpers_10369ada(param_1);
       }

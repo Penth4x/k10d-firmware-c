@@ -108,7 +108,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   _cfg_2d8.uStack_2c4 = _cfg_2d8.uStack_2c8;
   _cfg_2d8.uStack_2c2 = _cfg_2d8.uStack_2c8;
   _cfg_2d8.uStack_2c0 = _cfg_2d8.uStack_2c8;
-  playback_viewport_get_view_dim(_cfg_2d8.auStack_a8,(void *)param_3);
+  playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_a8),(PlaybackViewport *)(uintptr_t)((void *)param_3));
   iVar10 = 8;
   do {
     iVar20 = iVar10 + -4;
@@ -119,7 +119,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
   uStack_30c = return_first_word_1045c514(piVar6);
   uStack_30c = uStack_30c & 0xffff;
   free_heap_if_flagged_1045c402(piVar6,2);
-  playback_viewport_get_view_dim(_cfg_2d8.auStack_a8,(void *)param_3);
+  playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_a8),(PlaybackViewport *)(uintptr_t)((void *)param_3));
   iVar10 = 8;
   do {
     iVar20 = iVar10 + -4;
@@ -187,7 +187,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
           _cfg_2d8.uStack_2c6 = (short)uVar13;
           iVar10 = register_two_pointers_with_flags(*(uint32_t *)(param_1 + 0x4c),piVar5,&_cfg_2d8.uStack_2d8);
           if (iVar10 != 0) {
-            playback_viewport_new(_cfg_2d8.auStack_98);
+            playback_viewport_new((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
             cVar15 = read_byte_at_offset_104c2842(param_4 + 0x34,2);
             if (cVar15 == '\0') {
               uStack_368 = return_first_word_1045c514(puVar18);
@@ -200,9 +200,9 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
               uVar7 = (uint16_t)puVar14[1];
             }
             uStack_368 = uStack_368 & 0xffff;
-            playback_viewport_get_src_dim((int)(&_cfg_2d8.auStack_3c[0]), (int)(param_3));
+            playback_viewport_get_src_dim((void *)(uintptr_t)((int)(&_cfg_2d8.auStack_3c[0])), (PlaybackViewport *)(uintptr_t)((int)(param_3)));
             uVar4 = return_first_word_1045c514(&_cfg_2d8.auStack_3c[0]);
-            playback_viewport_get_src_dim((int)(_cfg_2d8.auStack_2c), (int)(param_3));
+            playback_viewport_get_src_dim((void *)(uintptr_t)((int)(_cfg_2d8.auStack_2c)), (PlaybackViewport *)(uintptr_t)((int)(param_3)));
             iVar10 = 8;
             do {
               iVar20 = iVar10 + -4;
@@ -212,7 +212,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
             uVar8 = read_struct_field_at_offset_4(_cfg_2d8.auStack_34);
             *(uint16_t *)((int)piVar21 + 2) = uVar7;
             *(uint16_t *)((int)piVar21 + 6) = 100;
-            playback_viewport_init(_cfg_2d8.auStack_98,uVar4 & 0xffff,uVar8 & 0xffff,uStack_368,
+            playback_viewport_init((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98),uVar4 & 0xffff,uVar8 & 0xffff,uStack_368,
                          *(uint16_t *)((int)piVar21 + 2),*(uint16_t *)((int)piVar21 + 6));
             free_heap_if_flagged_1045c402(_cfg_2d8.auStack_34,2);
             free_heap_if_flagged_1045c402(&_cfg_2d8.auStack_3c[0],2);
@@ -222,12 +222,12 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
             else {
               uVar13 = read_struct_field_at_index_104c2890(param_4 + 0x34,0);
             }
-            playback_viewport_set_exif_orientation(_cfg_2d8.auStack_98,uVar13);
-            playback_viewport_get_view_dim(_cfg_2d8.auStack_34,_cfg_2d8.auStack_98);
+            playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98),uVar13);
+            playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_34),(PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
             uStack_30c = return_first_word_1045c514((uint32_t *)_cfg_2d8.auStack_34);
             uStack_30c = uStack_30c & 0xffff;
             free_heap_if_flagged_1045c402(_cfg_2d8.auStack_34,2);
-            playback_viewport_get_view_dim(_cfg_2d8.auStack_34,_cfg_2d8.auStack_98);
+            playback_viewport_get_view_dim((void *)(uintptr_t)(_cfg_2d8.auStack_34),(PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98));
             uStack_310 = read_struct_field_at_offset_4(_cfg_2d8.auStack_34);
             uStack_310 = uStack_310 & 0xffff;
             free_heap_if_flagged_1045c402(_cfg_2d8.auStack_34,2);
@@ -244,7 +244,7 @@ int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_
             uVar4 = read_struct_field_at_offset_4(puVar18);
             _cfg_2d8.auStack_24[1] = (int)(uVar4 & 0xffff) >> 1;
             puStack_35c = _cfg_2d8.auStack_2bc;
-            playback_viewport_delete(_cfg_2d8.auStack_98,2);
+            playback_viewport_delete((PlaybackViewport *)(uintptr_t)(_cfg_2d8.auStack_98),2);
             free_heap_if_flagged_1045c402(_cfg_2d8.auStack_a0,2);
             goto code_r0x104c6a34;
           }
@@ -336,7 +336,7 @@ code_r0x104c6a34:
                           *(uint16_t *)((int)piVar21 + 0x1e),*(uint16_t *)((int)piVar21 + 0x22),
                           *(uint16_t *)((int)piVar21 + 0x26));
     if (iVar10 != 0) {
-      playback_viewport_update_overlay_rect(param_3,piVar5,0,0,_cfg_2d8.auStack_c[1],
+      playback_viewport_update_overlay_rect((PlaybackViewport *)(uintptr_t)(param_3),piVar5,0,0,_cfg_2d8.auStack_c[1],
                                        (uint32_t)_cfg_2d8.auStack_24[0],(uint32_t)_cfg_2d8.auStack_24[1],
                                        _cfg_2d8.auStack_1c[0],_cfg_2d8.auStack_1c[1],
                                        (int)_cfg_2d8.auStack_1c[2],(int)_cfg_2d8.auStack_1c[3]);

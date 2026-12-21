@@ -56,7 +56,7 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
   uVar1 = *(ushort *)((int)param_2 + 0x50);
   uVar2 = *(ushort *)((int)param_2 + 0x52);
   if ((uVar1 == 0) || (uVar2 == 0)) goto code_r0x104c5f1e;
-  playback_viewport_get_origin(frame_.auStack_10,param_2);
+  playback_viewport_get_origin((void *)(uintptr_t)(frame_.auStack_10),(PlaybackViewport *)(uintptr_t)(param_2));
   uVar3 = *(ushort *)((int)param_2 + 0x32);
   iVar5 = check_dimension_fit(param_1,param_3);
   uVar4 = negate_signed_integer((uint)uVar1);
