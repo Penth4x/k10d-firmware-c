@@ -55,7 +55,7 @@ UsbEpCtrlReg * usb_ep_ctrl_reg_new(UsbEpCtrlReg *self,int param_2)
     uVar1 = *(uint *)(iVar14 + 0x44);
     *puVar16 = *(uint *)(iVar14 + 0x10) | *(uint *)(iVar14 + 0xc) | uVar6 | uVar7 | uVar8 | uVar9 |
                uVar10 | uVar13 | uVar11 | uVar4 | uVar3 | uVar2 | uVar1;
-    usb_reg_bitfield_new(&self->base,pvVar5,
+    usb_reg_bitfield_new((UsbRegBitfield *)(uintptr_t)(&self->base),pvVar5,
                      uVar6 | uVar7 | uVar8 | uVar9 | uVar10 | uVar13 | uVar11 | uVar4 | uVar3 |
                      uVar2 | uVar1,0,*puVar16);
     self->base.field_0x10 = 0x105b703c/*ROM*/;
@@ -100,7 +100,7 @@ void usb_ep_ctrl_reg_delete(UsbEpCtrlReg *self,uint param_2)
 {
   if (self != (UsbEpCtrlReg *)0x0) {
     self->base.field_0x10 = 0x105b703c/*ROM*/;
-    usb_reg_bitfield_delete(&self->base,0);
+    usb_reg_bitfield_delete((UsbRegBitfield *)(uintptr_t)(&self->base),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -123,7 +123,7 @@ void usb_ep_ctrl_reg_delete(UsbEpCtrlReg *self,uint param_2)
 void usb_ep_ctrl_reg_apply_default(UsbEpCtrlReg *self)
 
 {
-  usb_reg_bitfield_write_masked((uint32_t *)self,self->bitmasks[0],self->bitmasks[0]);
+  usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self),self->bitmasks[0],self->bitmasks[0]);
   return;
 }
 

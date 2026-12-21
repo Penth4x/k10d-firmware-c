@@ -37,7 +37,7 @@ UsbEpStatusReg * usb_ep_status_reg_new(UsbEpStatusReg *self,int param_2)
             *(uint *)(iVar4 + 0x20) | *(uint *)(iVar4 + 0x24) | *(uint *)(iVar4 + 0x28) |
             *(uint *)(iVar4 + 0x2c);
     *puVar6 = uVar1;
-    usb_reg_bitfield_new(&self->base,pvVar2,0,uVar1,*puVar6);
+    usb_reg_bitfield_new((UsbRegBitfield *)(uintptr_t)(&self->base),pvVar2,0,uVar1,*puVar6);
     self->base.field_0x10 = 0x105b719c/*ROM*/;
     self->status_masks[0] = **(uint32_t **)(iVar3 + -0x7ffef9dc);
     self->status_masks[1] = *(uint32_t *)(*(int *)(iVar3 + -0x7ffef9dc) + 4);
@@ -74,7 +74,7 @@ void usb_ep_status_reg_delete(UsbEpStatusReg *self,uint param_2)
 {
   if (self != (UsbEpStatusReg *)0x0) {
     self->base.field_0x10 = 0x105b719c/*ROM*/;
-    usb_reg_bitfield_delete(&self->base,0);
+    usb_reg_bitfield_delete((UsbRegBitfield *)(uintptr_t)(&self->base),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

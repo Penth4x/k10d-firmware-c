@@ -12,17 +12,17 @@
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105b73a8; returns param_1
  * @end */
-cls_1059e2e0 * usb_hdc_ctrl_base_new(cls_105b73a8 *param_1)
+UsbHdcCtrlBase * usb_hdc_ctrl_base_new(UsbHdcCtrlBase *self)
 
 {
-  if ((param_1 != (cls_105b73a8 *)0x0) ||
-     (param_1 = (cls_105b73a8 *)heap_alloc((void *)0x14), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    cls_1059e2e0_new((cls_1059e2e0 *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105b73a8/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105b73f0/*ROM*/;
-    ((cls_1059e2e0 *)param_1)->field3_0x10 = 0;
+  if ((self != (UsbHdcCtrlBase *)0x0) ||
+     (self = (UsbHdcCtrlBase *)heap_alloc((void *)0x14), self != (UsbHdcCtrlBase *)0x0)) {
+    cls_1059e2e0_new((cls_1059e2e0 *)self);
+    self->vtable = 0x105b73a8/*ROM*/;
+    self->vtable_irq = 0x105b73f0/*ROM*/;
+    self->listener = (int *)0x0;
   }
-  return (cls_1059e2e0 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b73a8_delete @ 0x104accce
@@ -34,15 +34,15 @@ cls_1059e2e0 * usb_hdc_ctrl_base_new(cls_105b73a8 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b73a8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_hdc_ctrl_base_delete(cls_105b73a8 *param_1,uint param_2)
+void usb_hdc_ctrl_base_delete(UsbHdcCtrlBase *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b73a8 *)0x0) {
-    param_1->field_0x4 = 0x105b73a8/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105b73f0/*ROM*/;
-    cls_1059e2e0_delete((cls_1059e2e0 *)param_1,0);
+  if (self != (UsbHdcCtrlBase *)0x0) {
+    self->vtable = 0x105b73a8/*ROM*/;
+    self->vtable_irq = 0x105b73f0/*ROM*/;
+    cls_1059e2e0_delete((cls_1059e2e0 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -52,13 +52,13 @@ void usb_hdc_ctrl_base_delete(cls_105b73a8 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot5(void *param_1,int param_2)
+void usb_hdc_ctrl_base_notify_slot5(UsbHdcCtrlBase *self,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[5].fn)((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[5].adj,param_2);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[5].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[5].adj,param_2);
   return;
 }
 
@@ -66,13 +66,13 @@ void usb_hdc_ctrl_base_notify_slot5(void *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot4(int param_1)
+void usb_hdc_ctrl_base_notify_slot4(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[4].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[4].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[4].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[4].adj);
   return;
 }
 
@@ -80,13 +80,13 @@ void usb_hdc_ctrl_base_notify_slot4(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot2(int param_1,int param_2)
+void usb_hdc_ctrl_base_notify_slot2(UsbHdcCtrlBase *self,int param_2)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[2].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[2].adj,param_2);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[2].adj,param_2);
   return;
 }
 
@@ -94,13 +94,13 @@ void usb_hdc_ctrl_base_notify_slot2(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot3(int param_1)
+void usb_hdc_ctrl_base_notify_slot3(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[3].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[3].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[3].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[3].adj);
   return;
 }
 
@@ -108,13 +108,13 @@ void usb_hdc_ctrl_base_notify_slot3(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot7(void *param_1)
+void usb_hdc_ctrl_base_notify_slot7(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[7].fn)((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[7].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[7].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[7].adj);
   return;
 }
 
@@ -122,13 +122,13 @@ void usb_hdc_ctrl_base_notify_slot7(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot8(void *param_1)
+void usb_hdc_ctrl_base_notify_slot8(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[8].fn)((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[8].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[8].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[8].adj);
   return;
 }
 
@@ -136,13 +136,13 @@ void usb_hdc_ctrl_base_notify_slot8(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot9(int param_1)
+void usb_hdc_ctrl_base_notify_slot9(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[9].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[9].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[9].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[9].adj);
   return;
 }
 
@@ -150,13 +150,13 @@ void usb_hdc_ctrl_base_notify_slot9(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot10(int param_1)
+void usb_hdc_ctrl_base_notify_slot10(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[10].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[10].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[10].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[10].adj);
   return;
 }
 
@@ -164,13 +164,13 @@ void usb_hdc_ctrl_base_notify_slot10(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot11(void *param_1)
+void usb_hdc_ctrl_base_notify_slot11(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[11].fn)((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[11].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[11].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[11].adj);
   return;
 }
 
@@ -178,13 +178,13 @@ void usb_hdc_ctrl_base_notify_slot11(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot12(void *param_1)
+void usb_hdc_ctrl_base_notify_slot12(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[12].fn)((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[12].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[12].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[12].adj);
   return;
 }
 
@@ -192,13 +192,13 @@ void usb_hdc_ctrl_base_notify_slot12(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot14(int param_1)
+void usb_hdc_ctrl_base_notify_slot14(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)(param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[14].fn)((int)*(int **)(param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[14].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[14].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[14].adj);
   return;
 }
 
@@ -206,12 +206,12 @@ void usb_hdc_ctrl_base_notify_slot14(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_ctrl_base_notify_slot15(void *param_1)
+void usb_hdc_ctrl_base_notify_slot15(UsbHdcCtrlBase *self)
 
 {
   int iVar1;
   
-  iVar1 = **(int **)((int)param_1 + 0x10);
-  (((vtbl_entry*)(iVar1))[15].fn)((int)*(int **)((int)param_1 + 0x10) + (int)((vtbl_entry*)(iVar1))[15].adj);
+  iVar1 = *self->listener;
+  (((vtbl_entry*)(iVar1))[15].fn)((int)self->listener + (int)((vtbl_entry*)(iVar1))[15].adj);
   return;
 }

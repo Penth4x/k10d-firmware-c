@@ -18,7 +18,7 @@ UsbHdcCtrl * usb_hdc_ctrl_new(UsbHdcCtrl *self,uint8_t param_2,uint8_t param_3)
 {
   if ((self != (UsbHdcCtrl *)0x0) ||
      (self = (UsbHdcCtrl *)heap_alloc((void *)0x54), self != (UsbHdcCtrl *)0x0)) {
-    usb_hdc_ctrl_base_new((cls_105b73a8 *)self);
+    usb_hdc_ctrl_base_new((UsbHdcCtrlBase *)(uintptr_t)((cls_105b73a8 *)self));
     self->vtable = 0x105b71d4/*ROM*/;
     self->vtable_irq = 0x105b7224/*ROM*/;
     self->num_ctrl_eps = param_2;
@@ -59,7 +59,7 @@ void usb_hdc_ctrl_delete(UsbHdcCtrl *self,uint param_2)
   if (self != (UsbHdcCtrl *)0x0) {
     self->vtable = 0x105b71d4/*ROM*/;
     self->vtable_irq = 0x105b7224/*ROM*/;
-    usb_hdc_ctrl_base_delete((cls_105b73a8 *)self,0);
+    usb_hdc_ctrl_base_delete((UsbHdcCtrlBase *)(uintptr_t)((cls_105b73a8 *)self),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -345,11 +345,11 @@ uint32_t usb_hdc_ctrl_handle_bus_irq(UsbHdcCtrl *self)
     usb_hdc_ctrl_apply_speed_and_unmask(self,iVar2);
     if (self->bus_reset_seen == 0) {
       self->bus_reset_seen = 1;
-      usb_hdc_ctrl_base_notify_slot5(self,iVar2);
+      usb_hdc_ctrl_base_notify_slot5((UsbHdcCtrlBase *)(uintptr_t)(self),iVar2);
       uVar1 = 1;
     }
     else {
-      usb_hdc_ctrl_base_notify_slot2((uint32_t)self,iVar2);
+      usb_hdc_ctrl_base_notify_slot2((UsbHdcCtrlBase *)(uintptr_t)((uint32_t)self),iVar2);
       uVar1 = 1;
     }
   }
@@ -358,7 +358,7 @@ uint32_t usb_hdc_ctrl_handle_bus_irq(UsbHdcCtrl *self)
     iVar2 = (((vtbl_entry*)(iVar2))[3].fn)
                       ((int)self->ctrl_eps[0] + (int)((vtbl_entry*)(iVar2))[3].adj);
     if (iVar2 != 0) {
-      usb_hdc_ctrl_base_notify_slot7(self);
+      usb_hdc_ctrl_base_notify_slot7((UsbHdcCtrlBase *)(uintptr_t)(self));
     }
     uVar1 = 1;
   }
@@ -405,11 +405,11 @@ uint32_t usb_hdc_ctrl_handle_ep_irqs(UsbHdcCtrl *self)
           uVar2 = 0;
         }
         else {
-          usb_hdc_ctrl_base_notify_slot8(self);
+          usb_hdc_ctrl_base_notify_slot8((UsbHdcCtrlBase *)(uintptr_t)(self));
         }
       }
       else {
-        usb_hdc_ctrl_base_notify_slot7(self);
+        usb_hdc_ctrl_base_notify_slot7((UsbHdcCtrlBase *)(uintptr_t)(self));
       }
     }
     if ((uVar3 & 2) != 0) {
@@ -420,7 +420,7 @@ uint32_t usb_hdc_ctrl_handle_ep_irqs(UsbHdcCtrl *self)
         uVar2 = 0;
       }
       else {
-        usb_hdc_ctrl_base_notify_slot12(self);
+        usb_hdc_ctrl_base_notify_slot12((UsbHdcCtrlBase *)(uintptr_t)(self));
       }
     }
     if ((uVar3 & 4) != 0) {
@@ -431,7 +431,7 @@ uint32_t usb_hdc_ctrl_handle_ep_irqs(UsbHdcCtrl *self)
         uVar2 = 0;
       }
       else {
-        usb_hdc_ctrl_base_notify_slot11(self);
+        usb_hdc_ctrl_base_notify_slot11((UsbHdcCtrlBase *)(uintptr_t)(self));
       }
     }
     if ((uVar3 & 8) != 0) {
@@ -442,7 +442,7 @@ uint32_t usb_hdc_ctrl_handle_ep_irqs(UsbHdcCtrl *self)
         uVar2 = 0;
       }
       else {
-        usb_hdc_ctrl_base_notify_slot15(self);
+        usb_hdc_ctrl_base_notify_slot15((UsbHdcCtrlBase *)(uintptr_t)(self));
       }
     }
   }

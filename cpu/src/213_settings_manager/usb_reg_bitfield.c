@@ -16,11 +16,11 @@
  *   ANDs with param_1[3], which appear to be adjacent fields in the same structure, though
  *   their specific roles are not clear from this snippet alone. No callees are invoked.
  * @end */
-void usb_reg_bitfield_write_masked(uint32_t *param_1,uint param_2,uint param_3)
+void usb_reg_bitfield_write_masked(UsbRegBitfield *self,uint param_2,uint param_3)
 
 {
-  *(uint *)*param_1 =
-       (*(uint *)*param_1 & param_1[3] | param_1[2]) & (param_3 ^ 0xffffffff) | param_2 & param_3;
+  *(uint *)self->reg_addr =
+       (*(uint *)self->reg_addr & self->keep_mask | self->set_mask) & (param_3 ^ 0xffffffff) | param_2 & param_3;
   return;
 }
 
@@ -33,18 +33,18 @@ void usb_reg_bitfield_write_masked(uint32_t *param_1,uint param_2,uint param_3)
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105b7448; returns param_1
  * @end */
-void usb_reg_bitfield_new(cls_105b7448 *param_1,void *param_2,uint32_t param_3,uint32_t param_4,
+void usb_reg_bitfield_new(UsbRegBitfield *self,void *param_2,uint32_t param_3,uint32_t param_4,
                      uint32_t param_5)
 
 {
-  if ((param_1 != (cls_105b7448 *)0x0) ||
-     (param_1 = (cls_105b7448 *)heap_alloc((void *)0x14), param_1 != (cls_105b7448 *)0x0)) {
-    param_1->field_0x10 = 0x105b7448/*ROM*/;
-    param_1->field_0x0 = (uint32_t)(uintptr_t)param_2;
-    param_1->field_0x4 = param_3;
-    param_1->field_0x8 = param_4;
-    param_1->field_0xc = param_5;
-    *(uint32_t *)param_1->field_0x0 = param_1->field_0x4;
+  if ((self != (UsbRegBitfield *)0x0) ||
+     (self = (UsbRegBitfield *)heap_alloc((void *)0x14), self != (UsbRegBitfield *)0x0)) {
+    self->vtable = 0x105b7448/*ROM*/;
+    self->reg_addr = (uint32_t)(uintptr_t)param_2;
+    self->reset_val = param_3;
+    self->set_mask = param_4;
+    self->keep_mask = param_5;
+    *(uint32_t *)self->reg_addr = self->reset_val;
   }
   return;
 }
@@ -58,14 +58,14 @@ void usb_reg_bitfield_new(cls_105b7448 *param_1,void *param_2,uint32_t param_3,u
  * summary:
  *   VERIFIED: stores vtable 0x105b7448 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_reg_bitfield_delete(cls_105b7448 *param_1,uint param_2)
+void usb_reg_bitfield_delete(UsbRegBitfield *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7448 *)0x0) {
-    param_1->field_0x10 = 0x105b7448/*ROM*/;
-    *(uint32_t *)param_1->field_0x0 = param_1->field_0x4;
+  if (self != (UsbRegBitfield *)0x0) {
+    self->vtable = 0x105b7448/*ROM*/;
+    *(uint32_t *)self->reg_addr = self->reset_val;
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

@@ -28,7 +28,7 @@ uint32_t reset_sysparam_store_state(cls_106210ec *param_1)
   usb_ep_ctrl_reg_apply_default((UsbEpCtrlReg *)(uintptr_t)((uint32_t *)(param_1->field_0x18)));
   **(uint32_t **)param_1->field_0x18 = ((uint32_t *)param_1->field_0x18)[1];
   **(uint32_t **)param_1->field_0x1c = ((uint32_t *)param_1->field_0x1c)[1];
-  usb_reg_bitfield_write_masked((uint32_t *)param_1->field_0x18,0,((uint32_t *)param_1->field_0x18)[0xe]);
+  usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)param_1->field_0x18),0,((uint32_t *)param_1->field_0x18)[0xe]);
   param_1->field_0x3c = 0;
   return 1;
 }

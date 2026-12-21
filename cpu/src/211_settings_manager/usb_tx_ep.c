@@ -146,15 +146,15 @@ uint32_t usb_tx_ep_on_irq(UsbTxEp *self)
   uVar7 = puVar5[0xe];
   if ((*puVar4 & puVar1[8]) == 0 || (*(uint *)*puVar5 & uVar7) != 0) {
     if ((self->dma != (UsbDmaChannel *)0x0) && ((*puVar4 & puVar1[0xb]) != 0)) {
-      usb_reg_bitfield_write_masked(puVar1,0,puVar1[0xb]);
+      usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)(puVar1),0,puVar1[0xb]);
       puVar1 = (uint32_t *)self->ctrl_reg;
       if ((*(uint *)*puVar1 & puVar1[0x11]) == 0) {
-        usb_reg_bitfield_write_masked(puVar1,puVar1[0xd],puVar1[0xb] | puVar1[0xd]);
+        usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)(puVar1),puVar1[0xd],puVar1[0xb] | puVar1[0xd]);
         uVar7 = ((uint32_t *)self->ctrl_reg)[0x11];
-        usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,uVar7,uVar7);
-        usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
+        usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),uVar7,uVar7);
+        usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),0,((uint32_t *)self->status_reg)[0xb]);
         uVar8 = 1;
-        usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[7]);
+        usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),0,((uint32_t *)self->status_reg)[7]);
         usb_dma_channel_reset_tx(self->dma);
         self->xfer_buf = (int *)0x0;
         self->xfer_status = 2;
@@ -164,7 +164,7 @@ uint32_t usb_tx_ep_on_irq(UsbTxEp *self)
   else if ((*puVar4 & puVar1[6]) != 0) {
     puVar1 = (uint32_t *)self->cmd_reg;
     uVar2 = (*(uint *)*puVar1 & puVar1[5]) >> (puVar1[6] & 0x1f);
-    usb_reg_bitfield_write_masked(puVar5,uVar7,uVar7);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)(puVar5),uVar7,uVar7);
     iVar6 = (int)self->xfer_buf;
     if (iVar6 == 0) {
       if (uVar2 == 0) {
@@ -173,7 +173,7 @@ uint32_t usb_tx_ep_on_irq(UsbTxEp *self)
       }
     }
     else if ((uVar2 == 0) || ((iVar9 = *(int *)(iVar6 + 4), iVar3 = *(int *)(iVar6 + 0xc), iVar6 = append_bytes_to_dynamic_buffer((int *)(iVar6),(uint32_t *)(self->fifo_reg),(uint)(uVar2)), iVar9 - iVar3 != iVar6 && (self->max_pkt_size <= uVar2)))) {
-      usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0xe]);
+      usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0xe]);
     }
     else {
       self->xfer_buf = (int *)0x0;
@@ -181,7 +181,7 @@ uint32_t usb_tx_ep_on_irq(UsbTxEp *self)
       uVar8 = 1;
     }
     uVar7 = ((uint32_t *)self->status_reg)[6];
-    usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,uVar7,uVar7);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),uVar7,uVar7);
   }
   return uVar8;
 }
@@ -251,12 +251,12 @@ void usb_tx_ep_start_xfer(UsbTxEp *self,int *param_2)
   self->xfer_buf = param_2;
   if (((param_2 == (int *)0x0) || (self->dma == (UsbDmaChannel *)0x0)) ||
      (uVar1 = param_2[1] - param_2[3], uVar1 <= self->max_pkt_size)) {
-    usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0xe]);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0xe]);
   }
   else {
     advance_buffer_read_pointer_104ad326(param_2,uVar1);
-    usb_reg_bitfield_write_masked((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
-    usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0x11]);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->status_reg),0,((uint32_t *)self->status_reg)[0xb]);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),0,((uint32_t *)self->ctrl_reg)[0x11]);
     usb_dma_channel_start_tx(self->dma,self->fifo_reg,(uint32_t)(*self->xfer_buf),(int)(uVar1));
   }
   return;
@@ -281,7 +281,7 @@ void usb_tx_ep_abort(UsbTxEp *self)
   uint uVar1;
   
   uVar1 = ((uint32_t *)self->ctrl_reg)[7];
-  usb_reg_bitfield_write_masked((uint32_t *)self->ctrl_reg,uVar1,uVar1);
+  usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)self->ctrl_reg),uVar1,uVar1);
   return;
 }
 

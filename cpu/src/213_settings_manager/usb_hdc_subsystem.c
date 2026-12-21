@@ -10,17 +10,15 @@
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void * usb_hdc_subsystem_get_instance(void)
+UsbHdcSubsystem * usb_hdc_subsystem_get_instance(void)
 
 {
-  /* Get-or-init: construct the settings-manager singleton at 0x800491b4 on first use,
-   * then register its list node at 0x80010650. */
   if (_DAT_800491bc/*SDRAM*/ == 0) {
     _DAT_800491bc/*SDRAM*/ = 1;
-    usb_hdc_subsystem_new((cls_105b7418 *)0x800491b4/*SDRAM*/);
+    usb_hdc_subsystem_new((UsbHdcSubsystem *)0x800491b4/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010650/*SDRAM*/);
   }
-  return (void *)0x800491b4/*SDRAM*/;
+  return (UsbHdcSubsystem *)0x800491b4/*SDRAM*/;
 }
 
 /* @k10d store_and_init_pointer @ 0x104ace92
@@ -36,14 +34,14 @@ void * usb_hdc_subsystem_get_instance(void)
  *   the callees are unknown, so the operation is described mechanically as storing and
  *   initializing a pointer member.
  * @end */
-uint32_t usb_hdc_subsystem_init(cls_105b7418 *param_1)
+uint32_t usb_hdc_subsystem_init(UsbHdcSubsystem *self)
 
 {
-  byte *pbVar1;
+  UsbHdcMgr *mgr;
   
-  pbVar1 = (byte *)usb_hdc_mgr_get_instance();
-  *(byte **)((byte *)param_1 + 4) = pbVar1;
-  usb_hdc_mgr_init((UsbHdcMgr *)(uintptr_t)(pbVar1));
+  mgr = usb_hdc_mgr_get_instance();
+  self->mgr = mgr;
+  usb_hdc_mgr_init(mgr);
   return 1;
 }
 
@@ -59,10 +57,10 @@ uint32_t usb_hdc_subsystem_init(cls_105b7418 *param_1)
  *   returns the constant 1. The specific role of iterate_virtual_object_arrays is unknown,
  *   so the higher-level camera subsystem role cannot be determined.
  * @end */
-uint32_t usb_hdc_subsystem_start(cls_105b7418 *param_1)
+uint32_t usb_hdc_subsystem_start(UsbHdcSubsystem *self)
 
 {
-  usb_hdc_mgr_enable_all((UsbHdcMgr *)(uintptr_t)((void *)param_1->field_0x4));
+  usb_hdc_mgr_enable_all(self->mgr);
   return 1;
 }
 
@@ -78,11 +76,11 @@ uint32_t usb_hdc_subsystem_start(cls_105b7418 *param_1)
  *   consistent with releasing or invalidating a handle/pointer stored in the object. The
  *   specific resource type is unknown because release_object_slot_references is not named.
  * @end */
-void usb_hdc_subsystem_stop(cls_105b7418 *param_1)
+void usb_hdc_subsystem_stop(UsbHdcSubsystem *self)
 
 {
-  usb_hdc_mgr_teardown((UsbHdcMgr *)(uintptr_t)(param_1->field_0x4));
-  param_1->field_0x4 = 0;
+  usb_hdc_mgr_teardown(self->mgr);
+  self->mgr = (UsbHdcMgr *)0x0;
   return;
 }
 
@@ -95,16 +93,16 @@ void usb_hdc_subsystem_stop(cls_105b7418 *param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b7418; returns param_1
  * @end */
-cls_1059e380 * usb_hdc_subsystem_new(cls_105b7418 *param_1)
+UsbHdcSubsystem * usb_hdc_subsystem_new(UsbHdcSubsystem *self)
 
 {
-  if ((param_1 != (cls_105b7418 *)0x0) ||
-     (param_1 = (cls_105b7418 *)heap_alloc((void *)8), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uint32_t)&DAT_105b7418/*ROM*/;
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uint32_t)(void *)0x0;
+  if ((self != (UsbHdcSubsystem *)0x0) ||
+     (self = (UsbHdcSubsystem *)heap_alloc((void *)8), self != (UsbHdcSubsystem *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105b7418/*ROM*/;
+    self->mgr = (UsbHdcMgr *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7418_delete @ 0x104acf20
@@ -116,14 +114,14 @@ cls_1059e380 * usb_hdc_subsystem_new(cls_105b7418 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7418 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_hdc_subsystem_delete(cls_105b7418 *param_1,uint param_2)
+void usb_hdc_subsystem_delete(UsbHdcSubsystem *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7418 *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105b7418/*ROM*/;
-    reset_vtable_and_free_if_owned_1042792a((void *)&param_1->field_0x0,0);
+  if (self != (UsbHdcSubsystem *)0x0) {
+    self->vtable = (uint32_t)&DAT_105b7418/*ROM*/;
+    reset_vtable_and_free_if_owned_1042792a((void *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

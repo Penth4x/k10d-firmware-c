@@ -27,7 +27,7 @@ uint32_t apply_sysparam_override(cls_106210ec *param_1,int param_2,int *param_3)
   if (param_2 == 0) {
     uVar3 = 4;
     uVar2 = ((uint32_t *)param_1->field_0x18)[7];
-    usb_reg_bitfield_write_masked((uint32_t *)param_1->field_0x18,uVar2,uVar2);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)param_1->field_0x18),uVar2,uVar2);
   }
   else {
     param_1->field_0x3c = 1;
@@ -44,7 +44,7 @@ uint32_t apply_sysparam_override(cls_106210ec *param_1,int param_2,int *param_3)
       puVar1 = (uint32_t *)param_1->field_0x1c;
       uVar2 = puVar1[6];
       if ((*(uint *)*puVar1 & uVar2) != 0) {
-        usb_reg_bitfield_write_masked(puVar1,uVar2,uVar2);
+        usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)(puVar1),uVar2,uVar2);
       }
     }
   }

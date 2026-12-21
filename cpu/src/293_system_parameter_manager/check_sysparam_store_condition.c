@@ -34,7 +34,7 @@ uint32_t check_sysparam_store_condition(cls_106210ec *param_1, uint32_t param_2,
   puVar3 = (uint32_t *)param_1->field_0x1c;
   uVar5 = 0;
   if ((*(uint *)*puVar3 & puVar3[8]) != 0 && (*(uint *)*puVar3 & puVar3[6]) != 0) {
-    usb_reg_bitfield_write_masked(puVar3,0,puVar3[8]);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)(puVar3),0,puVar3[8]);
     puVar3 = (uint32_t *)param_1->field_0x14;
     uVar1 = (*(uint *)*puVar3 & puVar3[5]) >> (puVar3[6] & 0x1f);
     if (uVar1 == 0) {
@@ -61,7 +61,7 @@ uint32_t check_sysparam_store_condition(cls_106210ec *param_1, uint32_t param_2,
       }
     }
     uVar1 = ((uint32_t *)param_1->field_0x1c)[6];
-    usb_reg_bitfield_write_masked((uint32_t *)param_1->field_0x1c,uVar1,uVar1);
+    usb_reg_bitfield_write_masked((UsbRegBitfield *)(uintptr_t)((uint32_t *)param_1->field_0x1c),uVar1,uVar1);
   }
   return uVar5;
 }

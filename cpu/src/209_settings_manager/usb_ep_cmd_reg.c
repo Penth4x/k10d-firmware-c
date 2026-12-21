@@ -30,7 +30,7 @@ UsbEpCmdReg * usb_ep_cmd_reg_new(UsbEpCmdReg *self,int param_2)
     pvVar2 = *(void **)(DAT_800490b8/*SDRAM*/ + param_2 * 4);
     iVar1 = param_2 * 0x10;
     *puVar4 = *(uint *)(iVar1 + 0x105b7054/*ROM*/) | *(uint *)(iVar1 + 0x105b7058/*ROM*/);
-    usb_reg_bitfield_new(&self->base,pvVar2,0,0,*puVar4);
+    usb_reg_bitfield_new((UsbRegBitfield *)(uintptr_t)(&self->base),pvVar2,0,0,*puVar4);
     self->base.field_0x10 = 0x105b709c/*ROM*/;
     self->cmd_masks[0] = *(uint32_t *)(iVar1 + 0x105b704c/*ROM*/);
     self->cmd_masks[1] = *(uint32_t *)(iVar1 + 0x105b7050/*ROM*/);
@@ -53,7 +53,7 @@ void usb_ep_cmd_reg_delete(UsbEpCmdReg *self,uint param_2)
 {
   if (self != (UsbEpCmdReg *)0x0) {
     self->base.field_0x10 = 0x105b709c/*ROM*/;
-    usb_reg_bitfield_delete(&self->base,0);
+    usb_reg_bitfield_delete((UsbRegBitfield *)(uintptr_t)(&self->base),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
