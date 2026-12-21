@@ -58,7 +58,7 @@ void build_menu_items_for_mode_103efe12(cls_10597b5c *_self_p1)
   } frame_;
   puVar13 = frame_.auStack_144;
   iVar6 = get_or_create_singleton_object_104bb22a();
-  cpucom_cam_ctrl_write_exposure_settings(*(uint32_t *)(iVar6 + 4),param_1[2]);
+  cpucom_cam_ctrl_write_exposure_settings((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(iVar6 + 4)),param_1[2]);
   uVar12 = 0xff;
   uVar7 = get_or_init_heap_block();
   sVar3 = 0;

@@ -36,10 +36,10 @@ cls_10597680 * dispatch_mode_state_change_103e8a78(cls_10597680 *param_1,int par
       camera_settings_store_reset_defaults_all((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)));
       iVar1 = get_or_create_singleton_object_104bb22a();
       uVar3 = *(uint32_t *)(iVar1 + 4);
-      cpucom_cam_ctrl_disp1f_2d(uVar3,0);
-      cpucom_cam_ctrl_disp1f_2f(uVar3,0);
-      cpucom_cam_ctrl_disp1f_2e(uVar3,4);
-      cpucom_cam_ctrl_disp1f_39(uVar3,0x40);
+      cpucom_cam_ctrl_disp1f_2d((CpucomCamCtrl *)(uintptr_t)(uVar3),0);
+      cpucom_cam_ctrl_disp1f_2f((CpucomCamCtrl *)(uintptr_t)(uVar3),0);
+      cpucom_cam_ctrl_disp1f_2e((CpucomCamCtrl *)(uintptr_t)(uVar3),4);
+      cpucom_cam_ctrl_disp1f_39((CpucomCamCtrl *)(uintptr_t)(uVar3),0x40);
       if ((param_1->field_0xc & 1) == 1) {
         uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0x135);
         *(uint32_t *)&param_1->field_0x24 = uVar3;

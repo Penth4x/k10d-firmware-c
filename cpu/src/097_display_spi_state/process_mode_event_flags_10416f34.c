@@ -83,7 +83,7 @@ void process_mode_event_flags_10416f34(int param_1)
       }
       setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),uVar2,0);
       iVar1 = get_or_create_singleton_object_104bb22a();
-      cpucom_cam_ctrl_disp1f_28(*(uint32_t *)(iVar1 + 4),0);
+      cpucom_cam_ctrl_disp1f_28((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),0);
     }
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffbff;
   }

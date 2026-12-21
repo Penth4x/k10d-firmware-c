@@ -77,7 +77,7 @@ uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
   iVar9 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0xc);
   iVar10 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0xd);
   iVar11 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0xe);
-  iVar9 = cpucom_cam_ctrl_mode_params_to_idx(*(uint32_t *)(param_1 + 0xc),iVar9,iVar10,iVar11);
+  iVar9 = cpucom_cam_ctrl_mode_params_to_idx((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),iVar9,iVar10,iVar11);
   cpucom_ae_info_new((CpucomAeInfo *)(acStack_90));
   cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_90);
   cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_7c));

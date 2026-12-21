@@ -19,6 +19,6 @@
 void forward_two_fields_to_helper_104f243e(int param_1)
 
 {
-  cpucom_cam_ctrl_apply_setting_deps_wrap(*(uint32_t *)(param_1 + 0x20), (char *)(*(uint32_t *)(param_1 + 0xc)));
+  cpucom_cam_ctrl_apply_setting_deps_wrap((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)), (char *)(*(uint32_t *)(param_1 + 0xc)));
   return;
 }

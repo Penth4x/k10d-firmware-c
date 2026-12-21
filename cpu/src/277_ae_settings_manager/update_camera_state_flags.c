@@ -59,7 +59,7 @@ void update_camera_state_flags(void *state_obj, int entry_idx, uint new_val)
         FUN_104bb1f6((int)(cfg_buf), (uint8_t)(1));
         FUN_104bb1fc((int)(cfg_buf), (uint8_t)(2));
         singleton = get_or_create_singleton_object_104bb22a();
-        cpucom_cam_ctrl_config_cmd03(*(int *)(singleton + 4),
+        cpucom_cam_ctrl_config_cmd03((CpucomCamCtrl *)(uintptr_t)(*(int *)(singleton + 4)),
                                                  (uint)*(byte *)((int)state_obj + 0x6a),
                                                  cfg_buf, 0);
         free_if_flag_set_104bb1c2(cfg_buf, 2);

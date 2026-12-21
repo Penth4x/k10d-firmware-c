@@ -62,7 +62,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar8 = param_1->field_0xc;
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    cpucom_cam_ctrl_disp2f_01_b(uVar8,uVar9);
+    cpucom_cam_ctrl_disp2f_01_b((CpucomCamCtrl *)(uintptr_t)(uVar8),uVar9);
     goto LAB_104d21a8;
   case 4:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
@@ -77,7 +77,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar8 = param_1->field_0xc;
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = cpucom_cam_ctrl_disp2f_0e(uVar8,uVar9);
+    iVar3 = cpucom_cam_ctrl_disp2f_0e((CpucomCamCtrl *)(uintptr_t)(uVar8),uVar9);
     goto joined_r0x104d21a6;
   case 8:
   case 9:
@@ -166,7 +166,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
     if (iVar3 == 1) {
       uVar5 = param_1->field_0xc;
       uVar8 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-      cpucom_cam_ctrl_disp1f_05(uVar5,uVar8);
+      cpucom_cam_ctrl_disp1f_05((CpucomCamCtrl *)(uintptr_t)(uVar5),uVar8);
       return uVar9;
     }
     break;
@@ -207,7 +207,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
     uVar9 = param_1->field_0xc;
     uVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar7 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    iVar3 = cpucom_cam_ctrl_disp2f_02_ae(uVar9,uVar6 & 0xffff,uVar7 & 0xffff);
+    iVar3 = cpucom_cam_ctrl_disp2f_02_ae((CpucomCamCtrl *)(uintptr_t)(uVar9),uVar6 & 0xffff,uVar7 & 0xffff);
     goto joined_r0x104d21a6;
   case 0x17:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
@@ -215,7 +215,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
     uVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar7 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    iVar3 = cpucom_cam_ctrl_disp2f_03_ae(uVar9,iVar3 != 0,uVar6 & 0xffff,uVar7 & 0xffff);
+    iVar3 = cpucom_cam_ctrl_disp2f_03_ae((CpucomCamCtrl *)(uintptr_t)(uVar9),iVar3 != 0,uVar6 & 0xffff,uVar7 & 0xffff);
 joined_r0x104d21a6:
     if (iVar3 == 0) {
       return 0x82;
@@ -233,7 +233,7 @@ LAB_104d21a8:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar8 = param_1->field_0xc;
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    cpucom_cam_ctrl_disp1f_27(uVar8,uVar9);
+    cpucom_cam_ctrl_disp1f_27((CpucomCamCtrl *)(uintptr_t)(uVar8),uVar9);
 LAB_104d2224:
     uVar9 = 0x81;
     break;

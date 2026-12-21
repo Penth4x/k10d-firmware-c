@@ -18,6 +18,6 @@
 void forward_two_fields_to_helper_104341e4(int param_1)
 
 {
-  cpucom_cam_ctrl_write_five_settings(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc));
+  cpucom_cam_ctrl_write_five_settings((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),*(uint32_t *)(param_1 + 0xc));
   return;
 }

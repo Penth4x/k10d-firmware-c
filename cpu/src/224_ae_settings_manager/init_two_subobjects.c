@@ -15,7 +15,7 @@ void init_two_subobjects(cls_105b931c *param_1)
   piVar1 = (int *)heap_alloc((void *)0x50);
   param_1->field_0x4 = (uintptr_t)((void *)piVar1);
   if (piVar1 != (int *)0x0) {
-    cpucom_cam_ctrl_new(piVar1);
+    cpucom_cam_ctrl_new((CpucomCamCtrl *)(uintptr_t)(piVar1));
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   piVar1 = (int *)heap_alloc((void *)0x14);

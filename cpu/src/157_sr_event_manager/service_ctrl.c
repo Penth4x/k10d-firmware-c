@@ -503,8 +503,8 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
   working_copy = settings_root->working_copy;
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(working_copy));
-  cpucom_cam_ctrl_build_snapshot((int)(uintptr_t)self->display_mode_mgr, working_copy);
-  cpucom_cam_ctrl_disp05_rx((uint32_t)(uintptr_t)self->display_mode_mgr, 0, 1);
+  cpucom_cam_ctrl_build_snapshot((CpucomCamCtrl *)(uintptr_t)((int)(uintptr_t)self->display_mode_mgr), working_copy);
+  cpucom_cam_ctrl_disp05_rx((CpucomCamCtrl *)(uintptr_t)((uint32_t)(uintptr_t)self->display_mode_mgr), 0, 1);
 }
 
 /* @k10d svc_cpu_adj_flg_clear @ 0x1046d9c0
@@ -1582,7 +1582,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
     /* Release cycle */
     cpucom_poll_timeout_req_low((CpucomPollTimeout *)(uintptr_t)((uint32_t)rel_ctx));
     if (finite) {
-      cpucom_cam_ctrl_send_ctrl_78_7a((int)(dispatcher),(char *)self->listener_cb,0);
+      cpucom_cam_ctrl_send_ctrl_78_7a((CpucomCamCtrl *)(uintptr_t)((int)(dispatcher)),(char *)self->listener_cb,0);
     }
 
     /* Wait for transaction completion */
@@ -2196,7 +2196,7 @@ void svc_diag_ctrl_exit_service_mode(ServiceCtrl *self)
 void svc_display_mgr_post_event(ServiceCtrl *self, uint32_t arg2)
 
 {
-  cpucom_cam_ctrl_dispatch_sr_cmd((uint32_t)(uintptr_t)self->display_mode_mgr,arg2,1);
+  cpucom_cam_ctrl_dispatch_sr_cmd((CpucomCamCtrl *)(uintptr_t)((uint32_t)(uintptr_t)self->display_mode_mgr),arg2,1);
 }
 
 /* @k10d svc_lens_fw_set_mode_0_or_1 @ 0x104706d8
@@ -2410,7 +2410,7 @@ LAB_104709a6:
  * @end */
 void svc_ctrl_post_display_event(ServiceCtrl *self, uint32_t event_id)
 {
-  cpucom_cam_ctrl_dispatch_ctx_req((uint32_t)(uintptr_t)self->display_mode_mgr, 0, event_id, 1);
+  cpucom_cam_ctrl_dispatch_ctx_req((CpucomCamCtrl *)(uintptr_t)((uint32_t)(uintptr_t)self->display_mode_mgr), 0, event_id, 1);
   return;
 }
 

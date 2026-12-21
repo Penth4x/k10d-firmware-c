@@ -23,9 +23,9 @@ void toggle_flag_and_call_handler_10433f62(int param_1)
 {
   int iVar1;
   
-  cpucom_cam_ctrl_dispatch_ctx_req(*(uint32_t *)(param_1 + 0x28),0,1,1);
+  cpucom_cam_ctrl_dispatch_ctx_req((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),0,1,1);
   iVar1 = nv_settings_subsystem_get_instance();
   nv_settings_mgr_save_modules(*(NvSettingsMgr **)(iVar1 + 4));
-  cpucom_cam_ctrl_dispatch_ctx_req(*(uint32_t *)(param_1 + 0x28),0,0,1);
+  cpucom_cam_ctrl_dispatch_ctx_req((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),0,0,1);
   return;
 }

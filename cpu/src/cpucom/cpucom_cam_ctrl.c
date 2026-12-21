@@ -26,33 +26,32 @@
  * summary:
  *   VERIFIED: heap_alloc(0x50) when NULL; stores vtable 0x105b9274; returns param_1
  * @end */
-uint32_t * cpucom_cam_ctrl_new(uint32_t *param_1)
-
+CpucomCamCtrl *cpucom_cam_ctrl_new(CpucomCamCtrl *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x50), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    cls_1059e478_new(param_1 + 1);
-    cls_1059e458_new((cls_1059e458 *)(param_1 + 2));
-    *param_1 = 0x105b9274/*ROM*/;
-    param_1[1] = 0x105b92b4/*ROM*/;
-    param_1[2] = 0x105b92cc/*ROM*/;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    cls_105a2af8_new((cls_105a2af8 *)(param_1 + 9));
-    cls_1059e288_new((cls_1059e288 *)(param_1 + 0xb));
-    param_1[0x11] = 0;
-    param_1[0x12] = 0;
-    *(uint8_t *)(param_1 + 0x13) = 0;
-    *(uint8_t *)((int)param_1 + 0x4d) = 0xff;
-    *(uint8_t *)((int)param_1 + 0x4e) = 0;
-    *(uint8_t *)((int)param_1 + 0x4f) = 0xff;
+  if ((self != (CpucomCamCtrl *)0x0) ||
+     (self = (CpucomCamCtrl *)heap_alloc((void *)0x50), self != (CpucomCamCtrl *)0x0)) {
+    cls_1059e4e0_new((uint32_t *)self);
+    cls_1059e478_new(&self->vtable_04);
+    cls_1059e458_new((cls_1059e458 *)&self->vtable_08);
+    self->vtable_00 = 0x105b9274/*ROM*/;
+    self->vtable_04 = 0x105b92b4/*ROM*/;
+    self->vtable_08 = 0x105b92cc/*ROM*/;
+    self->ctrl_ch = (CpucomCtrlChannel *)0x0;
+    self->cmd02_ch = (CpucomCmd02Channel *)0x0;
+    self->cmd03_ch = (CpucomCmd03Channel *)0x0;
+    self->disp_ch = (CpucomDispChannel *)0x0;
+    self->status_ch = (CpucomStatusChannel *)0x0;
+    self->status_ctx = (CpucomStatusCtx *)0x0;
+    cls_105a2af8_new(&self->evt_flag);
+    cls_1059e288_new(&self->lock);
+    self->tx_buf = (void *)0x0;
+    self->rx_buf = (void *)0x0;
+    self->mode_pairs[0][0] = 0;
+    self->mode_pairs[0][1] = 0xff;
+    self->mode_pairs[1][0] = 0;
+    self->mode_pairs[1][1] = 0xff;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b9274_delete @ 0x104b790a
@@ -64,20 +63,19 @@ uint32_t * cpucom_cam_ctrl_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b9274 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void cpucom_cam_ctrl_delete(cls_105b9274 *param_1,uint param_2)
-
+void cpucom_cam_ctrl_delete(CpucomCamCtrl *self, uint param_2)
 {
-  if (param_1 != (cls_105b9274 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b9274/*ROM*/);
-    param_1->field_0x4 = 0x105b92b4/*ROM*/;
-    param_1->field_0x8 = 0x105b92cc/*ROM*/;
-    cls_1059e288_delete((cls_1059e288 *)&param_1->field_0x2c,2);
-    cls_105a2af8_delete(&param_1->field_0x24,2);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+  if (self != (CpucomCamCtrl *)0x0) {
+    self->vtable_00 = (uintptr_t)((void *)0x105b9274/*ROM*/);
+    self->vtable_04 = 0x105b92b4/*ROM*/;
+    self->vtable_08 = 0x105b92cc/*ROM*/;
+    cls_1059e288_delete(&self->lock, 2);
+    cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
+    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_08, 0);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_04, 0);
+    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -87,27 +85,21 @@ void cpucom_cam_ctrl_delete(cls_105b9274 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 221_settings_manager (unit names are model-proposed)
  * @end */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t cpucom_cam_ctrl_init(cls_105b9274 *param_1)
-
+uint32_t cpucom_cam_ctrl_init(CpucomCamCtrl *self)
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  iVar1 = cpucom_channel_mgr_get_instance();
-  param_1->field_0xc = *(uint32_t *)(iVar1 + 0x20);
-  param_1->field_0x10 = *(uint32_t *)(iVar1 + 0x14);
-  param_1->field_0x14 = *(uint32_t *)(iVar1 + 0xc);
-  param_1->field_0x18 = *(uint32_t *)(iVar1 + 0x18);
-  param_1->field_0x1c = *(uint32_t *)(iVar1 + 0x1c);
-  param_1->field_0x20 = *(uint32_t *)(iVar1 + 8);
-  wait_flg_obj(&param_1->field_0x24,0);
-  forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x2c))[1],1,1);
-  uVar2 = heap_alloc_2(_DAT_80048310/*SDRAM*/ << 1);
-  param_1->field_0x44 = uVar2;
-  uVar2 = heap_alloc_2(_DAT_80048310/*SDRAM*/);
-  param_1->field_0x48 = uVar2;
+  CpucomChannelMgr *mgr;
+
+  mgr = (CpucomChannelMgr *)(uintptr_t)cpucom_channel_mgr_get_instance();
+  self->ctrl_ch = mgr->ctrl_ch;
+  self->cmd02_ch = mgr->cmd02_ch;
+  self->cmd03_ch = mgr->cmd03_ch;
+  self->disp_ch = mgr->disp_ch;
+  self->status_ch = mgr->status_ch;
+  self->status_ctx = mgr->status_ctx;
+  wait_flg_obj((uint32_t *)&self->evt_flag, 0);
+  forward_three_args_to_helper_10459edc((uint32_t *)&self->lock.base_105a2bf8, 1, 1);
+  self->tx_buf = (void *)(uintptr_t)heap_alloc_2(_DAT_80048310/*SDRAM*/ << 1);
+  self->rx_buf = (void *)(uintptr_t)heap_alloc_2(_DAT_80048310/*SDRAM*/);
   return 1;
 }
 
@@ -133,17 +125,16 @@ uint32_t cpucom_cam_ctrl_stub_one_a(void)
  *   cleanup/destructor pattern for two owned resources. The callee heap_free_2 is not yet
  *   named, so the specific resource type is unknown.
  * @end */
-void cpucom_cam_ctrl_teardown(cls_105b9274 *param_1)
-
+void cpucom_cam_ctrl_teardown(CpucomCamCtrl *self)
 {
-  if (param_1->field_0x44 != 0) {
-    heap_free_2((void *)(uintptr_t)(param_1->field_0x44));
+  if (self->tx_buf != (void *)0x0) {
+    heap_free_2(self->tx_buf);
+    self->tx_buf = (void *)0x0;
   }
-  param_1->field_0x44 = 0;
-  if (param_1->field_0x48 != 0) {
-    heap_free_2((void *)(uintptr_t)(param_1->field_0x48));
+  if (self->rx_buf != (void *)0x0) {
+    heap_free_2(self->rx_buf);
+    self->rx_buf = (void *)0x0;
   }
-  param_1->field_0x48 = 0;
   return;
 }
 
@@ -159,7 +150,7 @@ void cpucom_cam_ctrl_teardown(cls_105b9274 *param_1)
  *   calls invoke_listener_slot_two on the object at offset 0x2c. For other valid codes, it
  *   calls set_flg_obj on the object at offset 0x24. It returns 0 in all cases.
  * @end */
-uint32_t cpucom_cam_ctrl_on_event(cls_105b9274 *param_1,int param_2)
+uint32_t cpucom_cam_ctrl_on_event(CpucomCamCtrl *self,int param_2)
 
 {
   if (param_2 != 0x104000d) {
@@ -177,7 +168,7 @@ uint32_t cpucom_cam_ctrl_on_event(cls_105b9274 *param_1,int param_2)
     }
     else {
       if (param_2 == 0x1040013) {
-        invoke_listener_slot_two((int *)&param_1->field_0x2c,0x01140002,0);
+        invoke_listener_slot_two((int *)&self->lock,0x01140002,0);
         return 0;
       }
       if (param_2 < 0x1040014) {
@@ -185,7 +176,7 @@ uint32_t cpucom_cam_ctrl_on_event(cls_105b9274 *param_1,int param_2)
           if ((param_2 != 0x1040011) && (param_2 != 0x1040012)) {
             return 0;
           }
-          invoke_listener_slot_two((int *)&param_1->field_0x2c,0x01140001,0);
+          invoke_listener_slot_two((int *)&self->lock,0x01140001,0);
           return 0;
         }
       }
@@ -195,7 +186,7 @@ uint32_t cpucom_cam_ctrl_on_event(cls_105b9274 *param_1,int param_2)
       }
     }
   }
-  set_flg_obj(&param_1->field_0x24, 0x1);
+  set_flg_obj((uint32_t *)&self->evt_flag, 0x1);
   return 0;
 }
 
@@ -241,28 +232,28 @@ uint32_t cpucom_cam_ctrl_stub_one_c(void)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_send_ctrl_72_77(int param_1,int param_2)
+int cpucom_cam_ctrl_send_ctrl_72_77(CpucomCamCtrl *self,int param_2)
 
 {
   bool bVar1;
   void *pvVar2;
   int iVar3;
   
-  pvVar2 = (void *)(param_1 + 4);
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),pvVar2);
+  pvVar2 = (void *)&self->vtable_04;
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,pvVar2);
   iVar3 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
     if (param_2 == 0) {
-      iVar3 = cpucom_ctrl_cmd_0x77((CpucomCtrlChannel *)(uintptr_t)(*(CpucomSvcChannel **)(param_1 + 0xc)), pvVar2);
+      iVar3 = cpucom_ctrl_cmd_0x77(self->ctrl_ch, pvVar2);
     }
     else {
-      iVar3 = cpucom_ctrl_cmd_0x72((CpucomCtrlChannel *)(uintptr_t)(*(int **)(param_1 + 0xc)), pvVar2);
+      iVar3 = cpucom_ctrl_cmd_0x72(self->ctrl_ch, pvVar2);
     }
     if (iVar3 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar3;
 }
@@ -273,7 +264,7 @@ int cpucom_cam_ctrl_send_ctrl_72_77(int param_1,int param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_dispatch_sr_cmd(int param_1,int param_2,int param_3)
+int cpucom_cam_ctrl_dispatch_sr_cmd(CpucomCamCtrl *self,int param_2,int param_3)
 
 {
   bool bVar3;
@@ -282,34 +273,34 @@ int cpucom_cam_ctrl_dispatch_sr_cmd(int param_1,int param_2,int param_3)
   void *pvVar4;
   uint32_t *puVar5;
   
-  pvVar4 = (void *)(param_1 + 4);
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),pvVar4);
+  pvVar4 = (void *)&self->vtable_04;
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,pvVar4);
   if (!bVar3) {
     return 0;
   }
-  puVar5 = (uint32_t *)(param_1 + 0x24);
+  puVar5 = (uint32_t *)&self->evt_flag;
   eventflag_clr_flg(puVar5,1);
   if (param_2 == 0) {
-    write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(0),(uint)(0));
-    iVar2 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), pvVar4);
+    write_byte_to_virtual_object((int *)self->cmd02_ch,(int)(0),(uint)(0));
+    iVar2 = cpucom_cmd02_channel_send(self->cmd02_ch, pvVar4);
     iVar1 = 0;
     if (iVar2 == 0) goto LAB_104b7cbc;
     twai_flg_obj(puVar5,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar5,1);
-    iVar1 = cpucom_ctrl_cmd_0x75((CpucomCtrlChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0xc))), (void *)(pvVar4));
+    iVar1 = cpucom_ctrl_cmd_0x75(self->ctrl_ch, (void *)(pvVar4));
   }
   else if (param_3 == 0) {
-    iVar1 = cpucom_ctrl_cmd_0x74((CpucomCtrlChannel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0xc))), (void *)(pvVar4));
+    iVar1 = cpucom_ctrl_cmd_0x74(self->ctrl_ch, (void *)(pvVar4));
   }
   else {
-    write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(0),(uint)(1));
-    iVar1 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), pvVar4);
+    write_byte_to_virtual_object((int *)self->cmd02_ch,(int)(0),(uint)(1));
+    iVar1 = cpucom_cmd02_channel_send(self->cmd02_ch, pvVar4);
   }
   if (iVar1 != 0) {
     twai_flg_obj(puVar5,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
 LAB_104b7cbc:
-  delete_signal_semaphore((int *)(param_1 + 0x2c));
+  delete_signal_semaphore((int *)&self->lock);
   return iVar1;
 }
 
@@ -329,38 +320,38 @@ LAB_104b7cbc:
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_send_ctrl_78_7a(int param_1,void *param_2,int param_3)
+int cpucom_cam_ctrl_send_ctrl_78_7a(CpucomCamCtrl *self,void *param_2,int param_3)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),param_2);
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,param_2);
   iVar2 = 0;
   if (!bVar1) {
     return 0;
   }
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
+  eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
   if (param_3 == 0) {
-    iVar2 = cpucom_ctrl_cmd_0x79_set_flag((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc))), (char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x79_set_flag(self->ctrl_ch, (char *)&self->vtable_04);
   }
   else if (param_3 == 1) {
-    iVar2 = cpucom_ctrl_cmd_0x78_set_busy((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc))), (char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x78_set_busy(self->ctrl_ch, (char *)&self->vtable_04);
   }
   else {
     if (param_3 != 2) {
       bVar1 = true;
       goto LAB_104b7d4a;
     }
-    iVar2 = cpucom_ctrl_cmd_0x7a_set_flag((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc))), (char *)(param_1 + 4));
+    iVar2 = cpucom_ctrl_cmd_0x7a_set_flag(self->ctrl_ch, (char *)&self->vtable_04);
   }
   bVar1 = iVar2 == 0;
 LAB_104b7d4a:
   if (bVar1) {
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   else {
-    twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
   return iVar2;
 }
@@ -371,16 +362,16 @@ LAB_104b7d4a:
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_send_ctrl_7c_7d(int param_1,int param_2)
+int cpucom_cam_ctrl_send_ctrl_7c_7d(CpucomCamCtrl *self,int param_2)
 
 {
   int iVar1;
   uint32_t *puVar2;
   
-  puVar2 = (uint32_t *)(param_1 + 0x24);
+  puVar2 = (uint32_t *)&self->evt_flag;
   eventflag_clr_flg(puVar2,1);
   if (param_2 == 1) {
-    iVar1 = cpucom_ctrl_cmd_0x7c((CpucomCtrlChannel *)(uintptr_t)(*(CpucomSvcChannel **)(param_1 + 0xc)), (char *)(param_1 + 4),1);
+    iVar1 = cpucom_ctrl_cmd_0x7c(self->ctrl_ch, (char *)&self->vtable_04,1);
   }
   else {
     if (param_2 == 2) {
@@ -388,7 +379,7 @@ int cpucom_cam_ctrl_send_ctrl_7c_7d(int param_1,int param_2)
     }
     else {
       eventflag_clr_flg(puVar2,1);
-      iVar1 = cpucom_ctrl_cmd_0x7c((CpucomCtrlChannel *)(uintptr_t)(*(CpucomSvcChannel **)(param_1 + 0xc)), (char *)(param_1 + 4),0);
+      iVar1 = cpucom_ctrl_cmd_0x7c(self->ctrl_ch, (char *)&self->vtable_04,0);
       if (iVar1 == 0) {
         return 0;
       }
@@ -396,7 +387,7 @@ int cpucom_cam_ctrl_send_ctrl_7c_7d(int param_1,int param_2)
       eventflag_clr_flg(puVar2,1);
       iVar1 = 0;
     }
-    iVar1 = cpucom_ctrl_cmd_0x7d((CpucomCtrlChannel *)(uintptr_t)(*(CpucomSvcChannel **)(param_1 + 0xc)), (char *)(param_1 + 4),iVar1);
+    iVar1 = cpucom_ctrl_cmd_0x7d(self->ctrl_ch, (char *)&self->vtable_04,iVar1);
   }
   if (iVar1 != 0) {
     twai_flg_obj(puVar2,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
@@ -421,29 +412,29 @@ int cpucom_cam_ctrl_send_ctrl_7c_7d(int param_1,int param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_dispatch_ctx_req(int param_1,int param_2,int param_3,int param_4)
+int cpucom_cam_ctrl_dispatch_ctx_req(CpucomCamCtrl *self,int param_2,int param_3,int param_4)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (!bVar1) {
     return 0;
   }
-  eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
+  eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
   if (param_2 == 0) {
-    write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(5),(uint)(param_3 != 0));
+    write_byte_to_virtual_object((int *)self->cmd02_ch,(int)(5),(uint)(param_3 != 0));
 joined_r0x104b7ea4:
     if (param_4 != 0) {
 LAB_104b7ea8:
-      iVar2 = cpucom_cmd02_channel_send((CpucomCmd02Channel *)(uintptr_t)(*(int **)(param_1 + 0x10)), (char *)(param_1 + 4));
+      iVar2 = cpucom_cmd02_channel_send(self->cmd02_ch, (char *)&self->vtable_04);
     }
   }
   else {
     if (param_2 == 1) {
-      write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(10),(uint)(param_3 != 0));
+      write_byte_to_virtual_object((int *)self->cmd02_ch,(int)(10),(uint)(param_3 != 0));
       goto joined_r0x104b7ea4;
     }
     if (param_2 != 2) {
@@ -451,22 +442,22 @@ LAB_104b7ea8:
         bVar1 = true;
         goto LAB_104b7f28;
       }
-      write_byte_to_virtual_object((int *)(*(uint32_t *)(param_1 + 0x10)),(int)(2),(uint)(param_3 != 0));
+      write_byte_to_virtual_object((int *)self->cmd02_ch,(int)(2),(uint)(param_3 != 0));
       if (param_4 == 0) goto LAB_104b7f26;
       goto LAB_104b7ea8;
     }
-    cpucom_status_ctx_set_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x20))), (int)(0xe),(uint)(param_3 != 0));
+    cpucom_status_ctx_set_field(self->status_ctx, (int)(0xe),(uint)(param_3 != 0));
     if (param_4 != 0) {
-      iVar2 = cpucom_ctx_resubmit((CpucomStatusCtx *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),(char *)(param_1 + 4));
+      iVar2 = cpucom_ctx_resubmit(self->status_ctx,(char *)&self->vtable_04);
     }
   }
 LAB_104b7f26:
   bVar1 = iVar2 == 0;
 LAB_104b7f28:
   if (!bVar1) {
-    twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+    twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
-  delete_signal_semaphore((int *)(param_1 + 0x2c));
+  delete_signal_semaphore((int *)&self->lock);
   return iVar2;
 }
 
@@ -486,7 +477,7 @@ LAB_104b7f28:
 /* WARNING: Instruction at (ram,0x104b7f90) overlaps instruction at (ram,0x104b7f8e)
     */
 
-uint32_t cpucom_cam_ctrl_read_cmd03_status(int param_1,uint8_t *param_2,int param_3,int param_4)
+uint32_t cpucom_cam_ctrl_read_cmd03_status(CpucomCamCtrl *self,uint8_t *param_2,int param_3,int param_4)
 
 {
   bool bVar3;
@@ -494,29 +485,29 @@ uint32_t cpucom_cam_ctrl_read_cmd03_status(int param_1,uint8_t *param_2,int para
   uint uVar1;
   uint8_t uVar4;
   
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   if (bVar3) {
     if (param_4 == 0) {
-      uVar2 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(2));
+      uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(2));
       FUN_104bb1da((uint16_t *)(param_3), (uint16_t)(uVar2));
-      uVar1 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(3));
+      uVar1 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(3));
       FUN_104bb1e4((int)(param_3), (uint8_t)(uVar1 & 3));
       FUN_104bb1ea((int)(param_3), (uint8_t)((int)(uVar1 & 4) >> 2));
       FUN_104bb1f0((int)(param_3), (uint8_t)((int)(uVar1 & 0x18) >> 3));
       FUN_104bb1f6((int)(param_3), (uint8_t)((int)(uVar1 & 0x20) >> 5));
     }
     else {
-      uVar2 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+      uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(0));
       FUN_104bb1da((uint16_t *)(param_3), (uint16_t)(uVar2));
-      uVar1 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(1));
+      uVar1 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(1));
       FUN_104bb1e4((int)(param_3), (uint8_t)(uVar1 & 3));
       FUN_104bb1ea((int)(param_3), (uint8_t)((int)(uVar1 & 4) >> 2));
       FUN_104bb1f0((int)(param_3), (uint8_t)((int)(uVar1 & 0x18) >> 3));
       FUN_104bb1f6((int)(param_3), (uint8_t)((int)(uVar1 & 0x20) >> 5));
       FUN_104bb1fc((int)(param_3), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
-      uVar2 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(2));
+      uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(2));
       FUN_104bb1da((uint16_t *)(param_4), (uint16_t)(uVar2));
-      uVar1 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(3));
+      uVar1 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(3));
       FUN_104bb1e4((int)(param_4), (uint8_t)(uVar1 & 3));
       FUN_104bb1ea((int)(param_4), (uint8_t)((int)(uVar1 & 4) >> 2));
       FUN_104bb1f0((int)(param_4), (uint8_t)((int)(uVar1 & 0x18) >> 3));
@@ -524,9 +515,9 @@ uint32_t cpucom_cam_ctrl_read_cmd03_status(int param_1,uint8_t *param_2,int para
       param_3 = param_4;
     }
     FUN_104bb1fc((int)(param_3), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
-    uVar4 = cpucom_cmd03_channel_get_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(4));
+    uVar4 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(4));
     *param_2 = uVar4;
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return 1;
 }
@@ -549,7 +540,7 @@ uint32_t cpucom_cam_ctrl_read_cmd03_status(int param_1,uint8_t *param_2,int para
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_config_cmd03(int param_1,uint32_t param_2,void *param_3,int param_4)
+int cpucom_cam_ctrl_config_cmd03(CpucomCamCtrl *self,uint32_t param_2,void *param_3,int param_4)
 
 {
   bool bVar7;
@@ -562,11 +553,11 @@ int cpucom_cam_ctrl_config_cmd03(int param_1,uint32_t param_2,void *param_3,int 
   int iStack_30;
   
   iStack_30 = 0;
-  bVar7 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar7 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   if (bVar7) {
     if (param_4 == 0) {
-      cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(0),(uint)(0));
-      cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(1),(uint)(0));
+      cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(0),(uint)(0));
+      cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(1),(uint)(0));
       uVar1 = FUN_104bb202((uint16_t *)(param_3));
       uVar2 = FUN_104bb20c((int)(param_3));
       uVar3 = FUN_104bb212((int)(param_3));
@@ -582,8 +573,8 @@ int cpucom_cam_ctrl_config_cmd03(int param_1,uint32_t param_2,void *param_3,int 
       uVar4 = FUN_104bb218((int)(param_3));
       uVar5 = FUN_104bb21e((int)(param_3));
       uVar6 = FUN_104bb224((int)(param_3));
-      cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(0),(uint)(uVar1));
-      cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(1), (uint)(uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5 | (uVar6 & 3) << 6));
+      cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(0),(uint)(uVar1));
+      cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(1), (uint)(uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5 | (uVar6 & 3) << 6));
       uVar1 = FUN_104bb202((uint16_t *)(param_4));
       uVar2 = FUN_104bb20c((int)(param_4));
       uVar3 = FUN_104bb212((int)(param_4));
@@ -592,15 +583,15 @@ int cpucom_cam_ctrl_config_cmd03(int param_1,uint32_t param_2,void *param_3,int 
       uVar2 = uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5;
       uVar3 = FUN_104bb224((int)(param_4));
     }
-    cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(2),(uint)(uVar1));
-    cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(3),(uint)(uVar2 | (uVar3 & 3) << 6));
-    cpucom_cmd03_channel_set_field((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (int)(4),(uint)(param_2));
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iStack_30 = cpucom_cmd03_channel_send((CpucomCmd03Channel *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x14))), (char *)(param_1 + 4));
+    cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(2),(uint)(uVar1));
+    cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(3),(uint)(uVar2 | (uVar3 & 3) << 6));
+    cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(4),(uint)(param_2));
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iStack_30 = cpucom_cmd03_channel_send(self->cmd03_ch, (char *)&self->vtable_04);
     if (iStack_30 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iStack_30;
 }
@@ -620,23 +611,23 @@ int cpucom_cam_ctrl_config_cmd03(int param_1,uint32_t param_2,void *param_3,int 
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_01_a(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp2f_01_a(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = param_2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),1,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,1,&uStack_9);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -656,21 +647,21 @@ int cpucom_cam_ctrl_disp2f_01_a(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_1f(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_1f(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x1f,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x1f,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -690,23 +681,23 @@ int cpucom_cam_ctrl_disp1f_1f(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_01_b(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp2f_01_b(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = param_2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),1,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,1,&uStack_9);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -727,7 +718,7 @@ int cpucom_cam_ctrl_disp2f_01_b(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_03(int param_1,uint8_t param_2,uint8_t param_3)
+int cpucom_cam_ctrl_disp1f_03(CpucomCamCtrl *self,uint8_t param_2,uint8_t param_3)
 
 {
   bool bVar2;
@@ -735,18 +726,18 @@ int cpucom_cam_ctrl_disp1f_03(int param_1,uint8_t param_2,uint8_t param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     get_or_init_heap_block();
     uVar1 = get_or_init_heap_block();
     uVar3 = map_mode_index_to_code_1045b3aa(uVar1,param_2,param_3);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),3,uVar3);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,3,uVar3);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -767,24 +758,24 @@ int cpucom_cam_ctrl_disp1f_03(int param_1,uint8_t param_2,uint8_t param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_0e(int param_1,uint32_t param_2)
+int cpucom_cam_ctrl_disp2f_0e(CpucomCamCtrl *self,uint32_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   uint8_t auStack_a[2];
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
     auStack_a[1] = (uint8_t)param_2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0xe,&auStack_a[0]);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,0xe,&auStack_a[0]);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -806,7 +797,7 @@ int cpucom_cam_ctrl_disp2f_0e(int param_1,uint32_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_param(int param_1,uint32_t param_2)
+int cpucom_cam_ctrl_disp2f_param(CpucomCamCtrl *self,uint32_t param_2)
 
 {
   bool bVar1;
@@ -814,7 +805,7 @@ int cpucom_cam_ctrl_disp2f_param(int param_1,uint32_t param_2)
   int iVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar3 = 0;
   if (bVar1) {
     uStack_9 = 0;
@@ -846,12 +837,12 @@ int cpucom_cam_ctrl_disp2f_param(int param_1,uint32_t param_2)
     default:
       break;
     }
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar3 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),uVar2,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar3 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,uVar2,&uStack_9);
     if (iVar3 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar3;
 }
@@ -869,7 +860,7 @@ int cpucom_cam_ctrl_disp2f_param(int param_1,uint32_t param_2)
  *   param_1. The result of map_mode_params_to_index is returned. The temporary object is
  *   deleted after use.
  * @end */
-uint32_t cpucom_cam_ctrl_query_body_status(int param_1)
+uint32_t cpucom_cam_ctrl_query_body_status(CpucomCamCtrl *self)
 
 {
   bool bVar4;
@@ -879,16 +870,16 @@ uint32_t cpucom_cam_ctrl_query_body_status(int param_1)
   uint32_t uVar5;
   cls_105a6d8c acStack_24 [7];
   
-  bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar4 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   uVar5 = 0;
   if (bVar4) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_24);
+    cpucom_status_get_pkt_b(self->status_ch,acStack_24);
     iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xc);
     iVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xd);
     iVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xe);
-    uVar5 = cpucom_cam_ctrl_mode_params_to_idx(param_1,iVar1,iVar2,iVar3);
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    uVar5 = cpucom_cam_ctrl_mode_params_to_idx(self,iVar1,iVar2,iVar3);
+    delete_signal_semaphore((int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   }
   return uVar5;
@@ -909,23 +900,23 @@ uint32_t cpucom_cam_ctrl_query_body_status(int param_1)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_0c(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp2f_0c(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = param_2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0xc,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,0xc,&uStack_9);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -945,7 +936,7 @@ int cpucom_cam_ctrl_disp2f_0c(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_0d(int param_1,uint param_2)
+int cpucom_cam_ctrl_disp2f_0d(CpucomCamCtrl *self,uint param_2)
 
 {
   bool bVar3;
@@ -954,18 +945,18 @@ int cpucom_cam_ctrl_disp2f_0d(int param_1,uint param_2)
   int iVar4;
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     uVar1 = get_or_init_heap_block();
     uVar2 = clamp_byte_plus_one(uVar1,param_2 & 0xff);
     uStack_9 = (char)uVar2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0xd,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,0xd,&uStack_9);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -984,21 +975,21 @@ int cpucom_cam_ctrl_disp2f_0d(int param_1,uint param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_2d(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_2d(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x2d,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x2d,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1021,7 +1012,7 @@ int cpucom_cam_ctrl_disp1f_2d(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_07(int param_1,uint32_t param_2,uint32_t param_3)
+int cpucom_cam_ctrl_disp2f_07(CpucomCamCtrl *self,uint32_t param_2,uint32_t param_3)
 
 {
   bool bVar3;
@@ -1031,20 +1022,20 @@ int cpucom_cam_ctrl_disp2f_07(int param_1,uint32_t param_2,uint32_t param_3)
   cls_105a6d8c acStack_28 [7];
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_28));
-    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_28);
+    cpucom_status_get_pkt_b(self->status_ch,acStack_28);
     uVar1 = get_or_init_heap_block();
     uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_28), 3);
     uStack_9 = quantize_exposure_value(uVar1,param_2,param_3,uVar2 & 0xff);
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),7,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,7,&uStack_9);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_28), 2);
   }
   return iVar4;
@@ -1066,21 +1057,21 @@ int cpucom_cam_ctrl_disp2f_07(int param_1,uint32_t param_2,uint32_t param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_2f(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_2f(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x2f,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x2f,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1101,21 +1092,21 @@ int cpucom_cam_ctrl_disp1f_2f(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_05(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_05(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),5,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,5,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1135,25 +1126,25 @@ int cpucom_cam_ctrl_disp1f_05(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_29(int param_1,int param_2,int param_3)
+int cpucom_cam_ctrl_disp1f_29(CpucomCamCtrl *self,int param_2,int param_3)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     bVar1 = false;
     if ((param_2 == 7) && (param_3 == 7)) {
       bVar1 = true;
     }
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x29,!bVar1);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x29,!bVar1);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1174,7 +1165,7 @@ int cpucom_cam_ctrl_disp1f_29(int param_1,int param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_var_a(int param_1,uint8_t param_2,int param_3)
+int cpucom_cam_ctrl_disp2f_var_a(CpucomCamCtrl *self,uint8_t param_2,int param_3)
 
 {
   bool bVar1;
@@ -1182,7 +1173,7 @@ int cpucom_cam_ctrl_disp2f_var_a(int param_1,uint8_t param_2,int param_3)
   uint uVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     if (param_3 == 1) {
@@ -1192,12 +1183,12 @@ int cpucom_cam_ctrl_disp2f_var_a(int param_1,uint8_t param_2,int param_3)
       uVar3 = 0x14;
     }
     uStack_9 = param_2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),uVar3,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,uVar3,&uStack_9);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1219,7 +1210,7 @@ int cpucom_cam_ctrl_disp2f_var_a(int param_1,uint8_t param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_var_b(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+int cpucom_cam_ctrl_disp2f_var_b(CpucomCamCtrl *self,uint32_t param_2,uint32_t param_3,int param_4)
 
 {
   bool bVar1;
@@ -1227,20 +1218,20 @@ int cpucom_cam_ctrl_disp2f_var_b(int param_1,uint32_t param_2,uint32_t param_3,i
   uint uVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    uStack_9 = cpucom_cam_ctrl_mode_flags_to_code(param_1,param_2,param_3);
+    uStack_9 = cpucom_cam_ctrl_mode_flags_to_code(self,param_2,param_3);
     uVar3 = 0xf;
     if (param_4 != 1) {
       uVar3 = 0x10;
     }
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),uVar3,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,uVar3,&uStack_9);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1261,7 +1252,7 @@ int cpucom_cam_ctrl_disp2f_var_b(int param_1,uint32_t param_2,uint32_t param_3,i
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_var_c(int param_1,uint8_t param_2,int param_3)
+int cpucom_cam_ctrl_disp2f_var_c(CpucomCamCtrl *self,uint8_t param_2,int param_3)
 
 {
   bool bVar1;
@@ -1269,7 +1260,7 @@ int cpucom_cam_ctrl_disp2f_var_c(int param_1,uint8_t param_2,int param_3)
   uint uVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     if (param_3 == 1) {
@@ -1279,12 +1270,12 @@ int cpucom_cam_ctrl_disp2f_var_c(int param_1,uint8_t param_2,int param_3)
       uVar3 = 0x12;
     }
     uStack_9 = param_2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),uVar3,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,uVar3,&uStack_9);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1305,7 +1296,7 @@ int cpucom_cam_ctrl_disp2f_var_c(int param_1,uint8_t param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_02_payload(int param_1,uint param_2,int param_3)
+int cpucom_cam_ctrl_disp1f_02_payload(CpucomCamCtrl *self,uint param_2,int param_3)
 
 {
   bool bVar2;
@@ -1313,7 +1304,7 @@ int cpucom_cam_ctrl_disp1f_02_payload(int param_1,uint param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1328,12 +1319,12 @@ int cpucom_cam_ctrl_disp1f_02_payload(int param_1,uint param_2,int param_3)
     else {
       uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),2,uVar3);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,2,uVar3);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -1352,7 +1343,7 @@ int cpucom_cam_ctrl_disp1f_02_payload(int param_1,uint param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_10_11(int param_1,ushort param_2,ushort param_3,int param_4)
+int cpucom_cam_ctrl_disp1f_10_11(CpucomCamCtrl *self,ushort param_2,ushort param_3,int param_4)
 
 {
   bool bVar2;
@@ -1363,8 +1354,8 @@ int cpucom_cam_ctrl_disp1f_10_11(int param_1,ushort param_2,ushort param_3,int p
   uint8_t uStack_a;
   uint8_t uStack_9;
   
-  pvVar5 = (void *)(param_1 + 4);
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),pvVar5);
+  pvVar5 = (void *)&self->vtable_04;
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,pvVar5);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1376,18 +1367,18 @@ int cpucom_cam_ctrl_disp1f_10_11(int param_1,ushort param_2,ushort param_3,int p
       uStack_a = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
       uStack_9 = read_byte_from_rodata_table(uVar1,param_3 & 0xff);
     }
-    puVar3 = (uint32_t *)(param_1 + 0x24);
+    puVar3 = (uint32_t *)&self->evt_flag;
     eventflag_clr_flg(puVar3,1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),pvVar5,0x10,uStack_a);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,pvVar5,0x10,uStack_a);
     if (iVar4 != 0) {
       twai_flg_obj(puVar3,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
     eventflag_clr_flg(puVar3,1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),pvVar5,0x11,uStack_9);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,pvVar5,0x11,uStack_9);
     if (iVar4 != 0) {
       twai_flg_obj(puVar3,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -1409,7 +1400,7 @@ int cpucom_cam_ctrl_disp1f_10_11(int param_1,ushort param_2,ushort param_3,int p
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_10(int param_1,ushort param_2,int param_3)
+int cpucom_cam_ctrl_disp1f_10(CpucomCamCtrl *self,ushort param_2,int param_3)
 
 {
   bool bVar2;
@@ -1417,7 +1408,7 @@ int cpucom_cam_ctrl_disp1f_10(int param_1,ushort param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1427,12 +1418,12 @@ int cpucom_cam_ctrl_disp1f_10(int param_1,ushort param_2,int param_3)
     else {
       uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x10,uVar3);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x10,uVar3);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -1454,7 +1445,7 @@ int cpucom_cam_ctrl_disp1f_10(int param_1,ushort param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_11(int param_1,ushort param_2,int param_3)
+int cpucom_cam_ctrl_disp1f_11(CpucomCamCtrl *self,ushort param_2,int param_3)
 
 {
   bool bVar2;
@@ -1462,7 +1453,7 @@ int cpucom_cam_ctrl_disp1f_11(int param_1,ushort param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1472,12 +1463,12 @@ int cpucom_cam_ctrl_disp1f_11(int param_1,ushort param_2,int param_3)
     else {
       uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
     }
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x11,uVar3);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x11,uVar3);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -1498,7 +1489,7 @@ int cpucom_cam_ctrl_disp1f_11(int param_1,ushort param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_38_param(int param_1,uint param_2,int param_3)
+int cpucom_cam_ctrl_disp1f_38_param(CpucomCamCtrl *self,uint param_2,int param_3)
 
 {
   bool bVar2;
@@ -1506,7 +1497,7 @@ int cpucom_cam_ctrl_disp1f_38_param(int param_1,uint param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     if (param_2 != 0) {
@@ -1517,13 +1508,13 @@ int cpucom_cam_ctrl_disp1f_38_param(int param_1,uint param_2,int param_3)
       else {
         uVar3 = read_byte_from_rodata_table(uVar1,param_2 & 0xff);
       }
-      eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-      iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x38,uVar3);
+      eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+      iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x38,uVar3);
       if (iVar4 != 0) {
-        twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+        twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
       }
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -1544,7 +1535,7 @@ int cpucom_cam_ctrl_disp1f_38_param(int param_1,uint param_2,int param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_02_ae(int param_1,uint param_2,uint param_3)
+int cpucom_cam_ctrl_disp2f_02_ae(CpucomCamCtrl *self,uint param_2,uint param_3)
 
 {
   bool bVar3;
@@ -1558,25 +1549,25 @@ int cpucom_cam_ctrl_disp2f_02_ae(int param_1,uint param_2,uint param_3)
   uint8_t uStack_9;
   
   puVar5 = auStack_68;
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_3c));
-    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_3c);
+    cpucom_status_get_pkt_b(self->status_ch,acStack_3c);
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_20));
-    cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_20);
+    cpucom_status_get_pkt_c(self->status_ch,acStack_20);
     uVar1 = get_or_init_heap_block();
     uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_3c), 3);
     iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_20),5);
     puVar5[3] = (char)iVar4;
     uVar2 = lookup_or_compute_index(uVar1,param_2,param_3,uVar2 & 0xff,puVar5[3]);
     uStack_9 = (char)uVar2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),2,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,2,&uStack_9);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_20),2);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_3c), 2);
   }
@@ -1599,7 +1590,7 @@ int cpucom_cam_ctrl_disp2f_02_ae(int param_1,uint param_2,uint param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_03_ae(int param_1,int param_2,uint param_3,int param_4)
+int cpucom_cam_ctrl_disp2f_03_ae(CpucomCamCtrl *self,int param_2,uint param_3,int param_4)
 
 {
   bool bVar3;
@@ -1613,14 +1604,14 @@ int cpucom_cam_ctrl_disp2f_03_ae(int param_1,int param_2,uint param_3,int param_
   cls_105a6d8c acStack_24 [7];
   
   puVar5 = auStack_70;
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_38));
-    cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_38);
+    cpucom_status_get_pkt_c(self->status_ch,acStack_38);
     iVar4 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_38),0x13);
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_24);
+    cpucom_status_get_pkt_b(self->status_ch,acStack_24);
     uVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
     uVar2 = get_or_init_heap_block();
     puVar5[3] = param_2 != 0;
@@ -1628,12 +1619,12 @@ int cpucom_cam_ctrl_disp2f_03_ae(int param_1,int param_2,uint param_3,int param_
     uVar1 = lookup_aperture_value_index(uVar2,param_3,param_4,uVar1 & 0xff,puVar5[3],puVar5[7]);
     auStack_3a[0] = (char)uVar1;
     auStack_3a[1] = param_2 != 0;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),3,&auStack_3a[0]);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,3,&auStack_3a[0]);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_38),2);
   }
@@ -1658,7 +1649,7 @@ int cpucom_cam_ctrl_disp2f_03_ae(int param_1,int param_2,uint param_3,int param_
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_04_body(int param_1,short param_2,short param_3)
+int cpucom_cam_ctrl_disp2f_04_body(CpucomCamCtrl *self,short param_2,short param_3)
 
 {
   bool bVar3;
@@ -1668,21 +1659,21 @@ int cpucom_cam_ctrl_disp2f_04_body(int param_1,short param_2,short param_3)
   cls_105a6d8c acStack_28 [7];
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_28));
-    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_28);
+    cpucom_status_get_pkt_b(self->status_ch,acStack_28);
     uVar1 = get_or_init_heap_block();
     uVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_28), 3);
     uVar2 = find_exposure_value_index(uVar1,param_2,(int)param_3,uVar2 & 0xff);
     uStack_9 = (char)uVar2;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar4 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),4,&uStack_9);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar4 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,4,&uStack_9);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_28), 2);
   }
   return iVar4;
@@ -1703,21 +1694,21 @@ int cpucom_cam_ctrl_disp2f_04_body(int param_1,short param_2,short param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_27(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_27(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x27,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x27,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1736,7 +1727,7 @@ int cpucom_cam_ctrl_disp1f_27(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_04(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_04(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar2;
@@ -1744,17 +1735,17 @@ int cpucom_cam_ctrl_disp1f_04(int param_1,uint8_t param_2)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
     uVar1 = get_or_init_heap_block();
     uVar3 = map_index_to_code_value(uVar1,param_2);
-    iVar4 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),4,uVar3);
+    iVar4 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,4,uVar3);
     if (iVar4 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar4;
 }
@@ -1775,7 +1766,7 @@ int cpucom_cam_ctrl_disp1f_04(int param_1,uint8_t param_2)
  *   it calls delete_signal_semaphore and deletes the temporary object. The return value is
  *   either 8 (if the initial check fails) or the result of the property query.
  * @end */
-uint32_t cpucom_cam_ctrl_query_ae_info(int param_1)
+uint32_t cpucom_cam_ctrl_query_ae_info(CpucomCamCtrl *self)
 
 {
   bool bVar2;
@@ -1783,15 +1774,15 @@ uint32_t cpucom_cam_ctrl_query_ae_info(int param_1)
   uint32_t uVar3;
   cls_105a6abc acStack_1c [5];
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   uVar3 = 8;
   if (bVar2) {
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_1c));
-    cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_1c);
+    cpucom_status_get_pkt_c(self->status_ch,acStack_1c);
     uVar3 = get_or_init_heap_block();
     uVar1 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_1c),0x17);
     uVar3 = FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_1c),2);
   }
   return uVar3;
@@ -1812,21 +1803,21 @@ uint32_t cpucom_cam_ctrl_query_ae_info(int param_1)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_06(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_06(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),6,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,6,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1846,21 +1837,21 @@ int cpucom_cam_ctrl_disp1f_06(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_28(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_28(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x28,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x28,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1882,24 +1873,24 @@ int cpucom_cam_ctrl_disp1f_28(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_03(int param_1,int param_2,uint8_t param_3)
+int cpucom_cam_ctrl_disp2f_03(CpucomCamCtrl *self,int param_2,uint8_t param_3)
 
 {
   bool bVar1;
   int iVar2;
   uint8_t auStack_a[2];
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     auStack_a[1] = param_2 != 0;
     auStack_a[0] = param_3;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),3,&auStack_a[0]);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,3,&auStack_a[0]);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1920,7 +1911,7 @@ int cpucom_cam_ctrl_disp2f_03(int param_1,int param_2,uint8_t param_3)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp2f_02(int param_1,uint32_t param_2)
+int cpucom_cam_ctrl_disp2f_02(CpucomCamCtrl *self,uint32_t param_2)
 
 {
   bool bVar1;
@@ -1928,16 +1919,16 @@ int cpucom_cam_ctrl_disp2f_02(int param_1,uint32_t param_2)
   uint32_t uStack_4;
   
   uStack_4 = param_2;
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x2f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),2,
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x2f(self->disp_ch,(char *)&self->vtable_04,2,
                          (char *)((int)&uStack_4 + 3));
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1957,21 +1948,21 @@ int cpucom_cam_ctrl_disp2f_02(int param_1,uint32_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_02(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_02(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),2,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,2,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -1992,21 +1983,21 @@ int cpucom_cam_ctrl_disp1f_02(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_38(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_38(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x38,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x38,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -2026,21 +2017,21 @@ int cpucom_cam_ctrl_disp1f_38(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_39(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_39(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x39,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x39,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -2060,21 +2051,21 @@ int cpucom_cam_ctrl_disp1f_39(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_2e(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_2e(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0x2e,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0x2e,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -2095,21 +2086,21 @@ int cpucom_cam_ctrl_disp1f_2e(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp1f_0e(int param_1,uint8_t param_2)
+int cpucom_cam_ctrl_disp1f_0e(CpucomCamCtrl *self,uint8_t param_2)
 
 {
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar2 = cpucom_disp_send_cmd_0x1f(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),0xe,param_2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar2 = cpucom_disp_send_cmd_0x1f(self->disp_ch,(char *)&self->vtable_04,0xe,param_2);
     if (iVar2 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar2;
 }
@@ -2128,11 +2119,11 @@ int cpucom_cam_ctrl_disp1f_0e(int param_1,uint8_t param_2)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void cpucom_cam_ctrl_build_snapshot(int param_1,void *param_2)
+void cpucom_cam_ctrl_build_snapshot(CpucomCamCtrl *self,void *param_2)
 
 {
-  cpucom_cam_ctrl_pack_mode_snapshot(param_1,param_2,0,*(uint8_t **)(param_1 + 0x44));
-  cpucom_cam_ctrl_pack_mode_snapshot(param_1,param_2,1,(uint8_t *)(*(int *)(param_1 + 0x44) + _DAT_80048310/*SDRAM*/));
+  cpucom_cam_ctrl_pack_mode_snapshot(self,param_2,0,(uint8_t *)self->tx_buf);
+  cpucom_cam_ctrl_pack_mode_snapshot(self,param_2,1,(uint8_t *)((int)(uintptr_t)self->tx_buf + _DAT_80048310/*SDRAM*/));
   return;
 }
 
@@ -2156,7 +2147,7 @@ void cpucom_cam_ctrl_build_snapshot(int param_1,void *param_2)
 /* WARNING: Instruction at (ram,0x104b99de) overlaps instruction at (ram,0x104b99dc)
     */
 
-void cpucom_cam_ctrl_pack_mode_snapshot(int param_1,void *param_2,int param_3,uint8_t *param_4)
+void cpucom_cam_ctrl_pack_mode_snapshot(CpucomCamCtrl *self,void *param_2,int param_3,uint8_t *param_4)
 
 {
   uint8_t *puVar1;
@@ -2297,18 +2288,18 @@ void cpucom_cam_ctrl_pack_mode_snapshot(int param_1,void *param_2,int param_3,ui
     param_4[0x27] = (char)uVar5;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x5b);
     param_4[0x28] = (char)uVar5;
-    iVar3 = cpucom_cam_ctrl_check_mode_conflict(param_1,param_2,param_3);
+    iVar3 = cpucom_cam_ctrl_check_mode_conflict(self,param_2,param_3);
     param_4[0x29] = iVar3 != 0;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0);
     *puVar11 = (uintptr_t)(param_4 + 0x2c);
-    cpucom_cam_ctrl_idx_to_mode_flags(param_1,uVar5,param_4 + 0x2a,param_4 + 0x2b,(uint8_t *)*puVar11);
+    cpucom_cam_ctrl_idx_to_mode_flags(self,uVar5,param_4 + 0x2a,param_4 + 0x2b,(uint8_t *)*puVar11);
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x51);
     uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x54);
-    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(param_1,uVar5,uVar6);
+    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(self,uVar5,uVar6);
     param_4[0x32] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x51);
     uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x54);
-    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(param_1,uVar5,uVar6);
+    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(self,uVar5,uVar6);
     param_4[0x33] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x52);
     param_4[0x34] = (char)uVar5;
@@ -2463,18 +2454,18 @@ void cpucom_cam_ctrl_pack_mode_snapshot(int param_1,void *param_2,int param_3,ui
     param_4[0x27] = (char)uVar5;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x16b);
     param_4[0x28] = (char)uVar5;
-    iVar3 = cpucom_cam_ctrl_check_mode_conflict(param_1,param_2,param_3);
+    iVar3 = cpucom_cam_ctrl_check_mode_conflict(self,param_2,param_3);
     param_4[0x29] = iVar3 != 0;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x128);
     *puVar11 = (uintptr_t)(param_4 + 0x2c);
-    cpucom_cam_ctrl_idx_to_mode_flags(param_1,uVar5,param_4 + 0x2a,param_4 + 0x2b,(uint8_t *)*puVar11);
+    cpucom_cam_ctrl_idx_to_mode_flags(self,uVar5,param_4 + 0x2a,param_4 + 0x2b,(uint8_t *)*puVar11);
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x161);
     uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x164);
-    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(param_1,uVar5,uVar6);
+    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(self,uVar5,uVar6);
     param_4[0x32] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x161);
     uVar6 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),0x164);
-    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(param_1,uVar5,uVar6);
+    uVar8 = cpucom_cam_ctrl_mode_flags_to_code(self,uVar5,uVar6);
     param_4[0x33] = uVar8;
     uVar5 = setting_get((CameraSettingsStore *)(uintptr_t)((int)param_2),iVar10 + 0x162);
     param_4[0x34] = (char)uVar5;
@@ -2507,7 +2498,7 @@ void cpucom_cam_ctrl_pack_mode_snapshot(int param_1,void *param_2,int param_3,ui
     uVar8 = (uint8_t)iVar4;
   }
   param_4[0x3c] = uVar8;
-  puVar1 = (uint8_t *)(param_1 + 0x4c + param_3 * 2);
+  puVar1 = &self->mode_pairs[param_3][0];
   *puVar1 = 1;
   puVar1[1] = param_4[2];
   return;
@@ -2519,14 +2510,14 @@ void cpucom_cam_ctrl_pack_mode_snapshot(int param_1,void *param_2,int param_3,ui
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void cpucom_cam_ctrl_copy_tx_padded(int param_1,int param_2,int param_3,int param_4)
+void cpucom_cam_ctrl_copy_tx_padded(CpucomCamCtrl *self,int param_2,int param_3,int param_4)
 
 {
   int iVar1;
   int iVar2;
   
   param_2 = param_2 * _DAT_80048310/*SDRAM*/;
-  iVar2 = *(int *)(param_1 + 0x44);
+  iVar2 = (int)(uintptr_t)self->tx_buf;
   iVar1 = _DAT_80048310/*SDRAM*/;
   while (iVar1 != 0) {
     iVar1 = iVar1 + -1;
@@ -2557,19 +2548,19 @@ void cpucom_cam_ctrl_copy_tx_padded(int param_1,int param_2,int param_3,int para
  *   param_1+0x2c, likely releasing the lock. The return value is the result of
  *   forward_to_virtual_slot_2 or 0 if the initial check failed.
  * @end */
-uint32_t cpucom_cam_ctrl_disp05_rx(int param_1,uint32_t param_2,uint32_t param_3)
+uint32_t cpucom_cam_ctrl_disp05_rx(CpucomCamCtrl *self,uint32_t param_2,uint32_t param_3)
 
 {
   bool bVar1;
   uint32_t uVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   uVar2 = 0;
   if (bVar1) {
-    cpucom_cam_ctrl_copy_tx_padded(param_1,param_2,*(uint32_t *)(param_1 + 0x48),param_3);
-    uVar2 = cpucom_disp_send_cmd_0x05(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),*(void **)(param_1 + 0x48))
+    cpucom_cam_ctrl_copy_tx_padded(self,param_2,(uint32_t)(uintptr_t)self->rx_buf,param_3);
+    uVar2 = cpucom_disp_send_cmd_0x05(self->disp_ch,(char *)&self->vtable_04,self->rx_buf)
     ;
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return uVar2;
 }
@@ -2580,7 +2571,7 @@ uint32_t cpucom_cam_ctrl_disp05_rx(int param_1,uint32_t param_2,uint32_t param_3
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int cpucom_cam_ctrl_disp06_settings(int param_1,int param_2)
+int cpucom_cam_ctrl_disp06_settings(CpucomCamCtrl *self,int param_2)
 
 {
   int iVar1;
@@ -2589,7 +2580,7 @@ int cpucom_cam_ctrl_disp06_settings(int param_1,int param_2)
   uint32_t uVar3;
   int iVar5;
   
-  bVar4 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar4 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   iVar5 = 0;
   if (bVar4) {
     pvVar2 = (void *)heap_alloc_2(_DAT_80048314/*SDRAM*/);
@@ -2611,13 +2602,13 @@ int cpucom_cam_ctrl_disp06_settings(int param_1,int param_2)
     *(char *)((int)pvVar2 + 7) = (char)uVar3;
     uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)(param_2),0x6c);
     *(char *)((int)pvVar2 + 8) = (char)uVar3;
-    eventflag_clr_flg((uint32_t *)(param_1 + 0x24),1);
-    iVar5 = cpucom_disp_send_cmd_0x06(*(CpucomDispChannel **)(param_1 + 0x18),(char *)(param_1 + 4),pvVar2);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
+    iVar5 = cpucom_disp_send_cmd_0x06(self->disp_ch,(char *)&self->vtable_04,pvVar2);
     if (iVar5 != 0) {
-      twai_flg_obj((uint32_t *)(param_1 + 0x24),1,(void *)0x0,_DAT_105a2af0/*ROM*/);
+      twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
     heap_free_2((void *)pvVar2);
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return iVar5;
 }
@@ -2638,7 +2629,7 @@ int cpucom_cam_ctrl_disp06_settings(int param_1,int param_2)
 /* WARNING: Instruction at (ram,0x104ba7f0) overlaps instruction at (ram,0x104ba7ee)
     */
 
-uint32_t cpucom_cam_ctrl_apply_setting_deps(int param_1,void *param_2)
+uint32_t cpucom_cam_ctrl_apply_setting_deps(CpucomCamCtrl *self,void *param_2)
 
 {
   bool bVar2;
@@ -2646,7 +2637,7 @@ uint32_t cpucom_cam_ctrl_apply_setting_deps(int param_1,void *param_2)
   int iVar3;
   int iStack_10;
   
-  bVar2 = set_pointer_and_clear_flag((int *)(param_1 + 0x2c),(char *)(param_1 + 4));
+  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
   if (bVar2) {
     iStack_10 = 1;
     iVar3 = 0;
@@ -2715,7 +2706,7 @@ uint32_t cpucom_cam_ctrl_apply_setting_deps(int param_1,void *param_2)
       if (iStack_10 < 0) break;
       iVar3 = iVar3 + 0x50;
     }
-    delete_signal_semaphore((int *)(param_1 + 0x2c));
+    delete_signal_semaphore((int *)&self->lock);
   }
   return 0;
 }
@@ -2735,7 +2726,7 @@ uint32_t cpucom_cam_ctrl_apply_setting_deps(int param_1,void *param_2)
  *   to offset 0x105b9064. The pattern of writing multiple byte settings suggests updating
  *   exposure or metering parameters.
  * @end */
-void cpucom_cam_ctrl_write_exposure_settings(int param_1,int param_2)
+void cpucom_cam_ctrl_write_exposure_settings(CpucomCamCtrl *self,int param_2)
 
 {
   int iVar1;
@@ -2747,7 +2738,7 @@ void cpucom_cam_ctrl_write_exposure_settings(int param_1,int param_2)
   cls_105a8a1c acStack_48 [16];
   
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_64));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_64);
+  cpucom_status_get_pkt_b(self->status_ch,acStack_64);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_64), 0x2b);
   if (iVar1 < 1) {
     key_record_new((KeyRecord *)(uintptr_t)(acStack_48));
@@ -2790,7 +2781,7 @@ void cpucom_cam_ctrl_write_exposure_settings(int param_1,int param_2)
  *   0x80 per iteration. It also conditionally calls camera_settings_store_copy_bank_table_rows
  *   and camera_settings_store_get_table38_row_ptr for specific mode values.
  * @end */
-void cpucom_cam_ctrl_copy_mode_settings(uint32_t param_1,int param_2)
+void cpucom_cam_ctrl_copy_mode_settings(CpucomCamCtrl *self,int param_2)
 
 {
   int iVar1;
@@ -2930,7 +2921,7 @@ void cpucom_cam_ctrl_copy_mode_settings(uint32_t param_1,int param_2)
  *   setting_set. The specific meaning of setting 0x60 and the target settings is not
  *   determinable from the pseudocode alone.
  * @end */
-void cpucom_cam_ctrl_clear_mode_settings(uint32_t param_1,int param_2,int param_3)
+void cpucom_cam_ctrl_clear_mode_settings(CpucomCamCtrl *self,int param_2,int param_3)
 
 {
   int iVar1;
@@ -2953,7 +2944,7 @@ void cpucom_cam_ctrl_clear_mode_settings(uint32_t param_1,int param_2,int param_
  *   value, clearing that specific bit in both the working and master settings copies. No
  *   other side effects are visible.
  * @end */
-void cpucom_cam_ctrl_clear_flag_60(uint32_t param_1, int param_2, uint32_t param_x2)
+void cpucom_cam_ctrl_clear_flag_60(CpucomCamCtrl *self, int param_2, uint32_t param_x2)
 
 {
   setting_set((CameraSettingsStore *)(uintptr_t)(param_2),0x60,0);
@@ -2974,7 +2965,7 @@ void cpucom_cam_ctrl_clear_flag_60(uint32_t param_1, int param_2, uint32_t param
  *   stored in globals at 0x105b908c, 0x105b906c, 0x105b9074, 0x105b907c, and 0x105b9084.
  *   The temporary object is deleted at the end.
  * @end */
-void cpucom_cam_ctrl_write_five_settings(int param_1,int param_2)
+void cpucom_cam_ctrl_write_five_settings(CpucomCamCtrl *self,int param_2)
 
 {
   int iVar1;
@@ -2983,7 +2974,7 @@ void cpucom_cam_ctrl_write_five_settings(int param_1,int param_2)
   cls_105a6d8c acStack_24 [7];
   
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 0x1c)),acStack_24);
+  cpucom_status_get_pkt_b(self->status_ch,acStack_24);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   if (iVar1 < 1) {
     iVar2 = 0;
@@ -3018,10 +3009,10 @@ void cpucom_cam_ctrl_write_five_settings(int param_1,int param_2)
  *   operations, so it acts as a thin wrapper or trampoline around the callee. No camera-
  *   specific behavior is evident from this code alone.
  * @end */
-void cpucom_cam_ctrl_apply_setting_deps_wrap(int param_1,void *param_2)
+void cpucom_cam_ctrl_apply_setting_deps_wrap(CpucomCamCtrl *self,void *param_2)
 
 {
-  cpucom_cam_ctrl_build_snapshot(param_1,param_2);
+  cpucom_cam_ctrl_build_snapshot(self,param_2);
   return;
 }
 
@@ -3029,7 +3020,7 @@ void cpucom_cam_ctrl_apply_setting_deps_wrap(int param_1,void *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 223_menu_display_context (unit names are model-proposed)
  * @end */
-uint32_t cpucom_cam_ctrl_mode_params_to_idx(uint32_t param_1,int param_2,int param_3,int param_4)
+uint32_t cpucom_cam_ctrl_mode_params_to_idx(CpucomCamCtrl *self,int param_2,int param_3,int param_4)
 
 {
   uint32_t uVar1;
@@ -3060,7 +3051,7 @@ uint32_t cpucom_cam_ctrl_mode_params_to_idx(uint32_t param_1,int param_2,int par
  * unit: 223_menu_display_context (unit names are model-proposed)
  * @end */
 uint32_t
-cpucom_cam_ctrl_idx_to_mode_flags(uint32_t param_1,uint32_t param_2,uint8_t *param_3,uint8_t *param_4,
+cpucom_cam_ctrl_idx_to_mode_flags(CpucomCamCtrl *self,uint32_t param_2,uint8_t *param_3,uint8_t *param_4,
             uint8_t *param_5)
 
 {
@@ -3095,7 +3086,7 @@ cpucom_cam_ctrl_idx_to_mode_flags(uint32_t param_1,uint32_t param_2,uint8_t *par
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 223_menu_display_context (unit names are model-proposed)
  * @end */
-uint32_t cpucom_cam_ctrl_mode_flags_to_code(uint32_t param_1,int param_2,int param_3)
+uint32_t cpucom_cam_ctrl_mode_flags_to_code(CpucomCamCtrl *self,int param_2,int param_3)
 
 {
   uint32_t uVar1;
@@ -3135,7 +3126,7 @@ uint32_t cpucom_cam_ctrl_mode_flags_to_code(uint32_t param_1,int param_2,int par
 /* WARNING: Instruction at (ram,0x104bb170) overlaps instruction at (ram,0x104bb16e)
     */
 
-uint32_t cpucom_cam_ctrl_check_mode_conflict(uint32_t param_1,void *param_2,int param_3)
+uint32_t cpucom_cam_ctrl_check_mode_conflict(CpucomCamCtrl *self,void *param_2,int param_3)
 
 {
   int iVar1;
@@ -3223,12 +3214,12 @@ uint32_t cpucom_cam_ctrl_check_mode_conflict(uint32_t param_1,void *param_2,int 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t cpucom_cam_ctrl_read_mode_table(int param_1,int param_2,uint8_t *param_3)
+uint8_t cpucom_cam_ctrl_read_mode_table(CpucomCamCtrl *self,int param_2,uint8_t *param_3)
 
 {
   uint8_t *puVar1;
   
-  puVar1 = (uint8_t *)(param_1 + 0x4c + param_2 * 2);
+  puVar1 = &self->mode_pairs[param_2][0];
   *param_3 = puVar1[1];
   return *puVar1;
 }

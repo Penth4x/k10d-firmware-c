@@ -22,7 +22,7 @@ void set_setting_and_notify_object(int param_1,int param_2)
 
 {
   setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x60,param_2);
-  cpucom_cam_ctrl_disp2f_0d(*(uint32_t *)(param_1 + 0x20),param_2);
-  cpucom_cam_ctrl_disp2f_0c(*(uint32_t *)(param_1 + 0x20),param_2 != 0);
+  cpucom_cam_ctrl_disp2f_0d((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),param_2);
+  cpucom_cam_ctrl_disp2f_0c((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),param_2 != 0);
   return;
 }

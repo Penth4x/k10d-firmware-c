@@ -32,6 +32,6 @@ void set_setting_based_on_flag_104f142e(int param_1,uint32_t param_2)
       setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x128,param_2);
     }
   }
-  cpucom_cam_ctrl_disp2f_param(*(uint32_t *)(param_1 + 0x20),param_2);
+  cpucom_cam_ctrl_disp2f_param((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),param_2);
   return;
 }

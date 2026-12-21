@@ -41,10 +41,10 @@ LAB_10434234:
     uVar2 = 0;
     if (*(char *)(param_1 + 0x50) != '\x12') goto LAB_10434234;
   }
-  cpucom_cam_ctrl_clear_flag_60(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc),uVar2);
+  cpucom_cam_ctrl_clear_flag_60((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),*(uint32_t *)(param_1 + 0xc),uVar2);
 LAB_1043424a:
   forward_two_fields_to_helper_104341e4(param_1);
-  cpucom_cam_ctrl_clear_mode_settings(*(uint32_t *)(param_1 + 0x28),*(uint32_t *)(param_1 + 0xc),uVar2);
+  cpucom_cam_ctrl_clear_mode_settings((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),*(uint32_t *)(param_1 + 0xc),uVar2);
   apply_settings_and_dispatch(param_1,param_2,param_3);
   *(char *)(param_1 + 0x50) = (char)param_2;
   return;

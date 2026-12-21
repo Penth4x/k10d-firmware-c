@@ -24,7 +24,7 @@ uint32_t apply_settings_and_dispatch(int param_1,int param_2,int param_3)
     process_mode_setting_updates(param_1,1);
   }
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(*(void **)(param_1 + 0xc)));
-  cpucom_cam_ctrl_build_snapshot(*(int *)(param_1 + 0x28),*(void **)(param_1 + 0xc));
-  uVar1 = cpucom_cam_ctrl_disp05_rx(*(uint32_t *)(param_1 + 0x28),param_2 == 0x12,1);
+  cpucom_cam_ctrl_build_snapshot((CpucomCamCtrl *)(uintptr_t)(*(int *)(param_1 + 0x28)),*(void **)(param_1 + 0xc));
+  uVar1 = cpucom_cam_ctrl_disp05_rx((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),param_2 == 0x12,1);
   return uVar1;
 }

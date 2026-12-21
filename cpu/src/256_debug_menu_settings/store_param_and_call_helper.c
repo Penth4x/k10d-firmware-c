@@ -19,7 +19,7 @@
 void store_param_and_call_helper(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  cpucom_cam_ctrl_dispatch_ctx_req(*(uint32_t *)(param_1 + 0x20),2,param_2,param_3);
+  cpucom_cam_ctrl_dispatch_ctx_req((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),2,param_2,param_3);
   *(char *)(param_1 + 0x42) = (char)param_2;
   return;
 }

@@ -32,6 +32,6 @@ void set_setting_based_on_check(int param_1,uint32_t param_2)
       setting_set((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0xc)),0x135,param_2);
     }
   }
-  cpucom_cam_ctrl_disp1f_05(*(uint32_t *)(param_1 + 0x20),param_2);
+  cpucom_cam_ctrl_disp1f_05((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x20)),param_2);
   return;
 }
