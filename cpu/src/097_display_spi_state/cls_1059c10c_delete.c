@@ -52,7 +52,7 @@ void cls_1059c10c_delete(cls_1059c10c *param_1,uint param_2)
     free_heap_if_flag_set_10513bb2(&param_1->field_0x1de,2);
     free_heap_if_flag_set_10513bb2(&param_1->field_0x9c,2);
     cls_105c2050_delete((cls_105c2050 *)&param_1->field_0x60,2);
-    irq_source_slot_delete((cls_1059e408 *)&param_1->field_0x44,0);
+    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x44,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     cls_1059e128_delete((cls_1059e128 *)param_1,0);
     if ((param_2 & 1) != 0) {

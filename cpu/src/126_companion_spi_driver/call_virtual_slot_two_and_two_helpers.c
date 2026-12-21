@@ -21,7 +21,7 @@ uint32_t call_virtual_slot_two_and_two_helpers(cls_105a0a84 *param_1,uint32_t pa
 {
   uint32_t uVar1;
   
-  uVar1 = irq_source_slot_dispatch((cls_1059e408 *)&param_1->field_0x8,param_2);
+  uVar1 = irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
   serdev_clear_ready((uint32_t)param_1);
   clear_high_bit_at_offset_0x1c((uint32_t)param_1);
   return uVar1;

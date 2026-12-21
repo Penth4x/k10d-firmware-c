@@ -20,7 +20,7 @@ cls_1059e408 * cls_105d6d68_new(cls_105d6d68 *param_1)
   
   if ((param_1 != (cls_105d6d68 *)0x0) ||
      (param_1 = (cls_105d6d68 *)heap_alloc((void *)0x10), (cls_1059e408 *)param_1 != (cls_1059e408 *)0x0)) {
-    irq_source_slot_new((cls_1059e408 *)param_1);
+    irq_source_slot_new((IrqSourceSlot *)param_1);
     ((cls_1059e408 *)param_1)->field_0x0 = (uintptr_t)((void *)0x105d6d68/*ROM*/);
     param_1->field_0x8 = (uintptr_t)((void *)0x0);
     param_1->field_0xc = (uintptr_t)((void *)0x0);

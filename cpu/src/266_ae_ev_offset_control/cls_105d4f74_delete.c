@@ -22,7 +22,7 @@ void cls_105d4f74_delete(cls_105d4f74 *param_1,uint param_2)
     ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d4fa4/*ROM*/);
     cls_1059e288_delete((cls_1059e288 *)&param_1->field_0x38,2);
     cls_1059e288_delete((cls_1059e288 *)&param_1->field_0x20,2);
-    irq_source_slot_delete((cls_1059e408 *)&param_1->field_0x4,0);
+    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

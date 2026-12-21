@@ -26,7 +26,7 @@ CpucomPollTimeout *cpucom_poll_timeout_new(CpucomPollTimeout *self)
       (self = (CpucomPollTimeout *)heap_alloc((void *)sizeof(CpucomPollTimeout)),
        self != (CpucomPollTimeout *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    irq_source_slot_new((cls_1059e408 *)&self->irq_vtable);
+    irq_source_slot_new((IrqSourceSlot *)&self->irq_vtable);
     rtos_alarm_new((RtosAlarm *)&self->timer_id);
     cls_1059e458_new((cls_1059e458 *)&self->listener_vtbl);
     self->vtable = 0x105a7df8/*ROM*/;
@@ -65,7 +65,7 @@ void cpucom_poll_timeout_delete(CpucomPollTimeout *self, uint flags)
     self->listener_vtbl = 0x105a7e80/*ROM*/;
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->listener_vtbl, 0);
     rtos_alarm_delete((RtosAlarm *)&self->timer_id, 0);
-    irq_source_slot_delete((cls_1059e408 *)&self->irq_vtable, 0);
+    irq_source_slot_delete((IrqSourceSlot *)&self->irq_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

@@ -48,7 +48,7 @@ DriveMountTable *drive_mount_table_new(DriveMountTable *self, int capacity)
   if ((self != (DriveMountTable *)0x0) ||
      (self = (DriveMountTable *)heap_alloc((void *)sizeof(DriveMountTable)), self != (DriveMountTable *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    irq_source_slot_new((cls_1059e408 *)&self->obs_vtable);
+    irq_source_slot_new((IrqSourceSlot *)&self->obs_vtable);
     self->vtable = 0x105ab5a8/*ROM*/;
     self->obs_vtable = 0x105ab5d8/*ROM*/;
     self->default_dev = (BlockDevBase *)0x0;
@@ -83,7 +83,7 @@ void drive_mount_table_delete(DriveMountTable *self, uint flags)
   if (self != (DriveMountTable *)0x0) {
     self->vtable = 0x105ab5a8/*ROM*/;
     self->obs_vtable = 0x105ab5d8/*ROM*/;
-    irq_source_slot_delete((cls_1059e408 *)&self->obs_vtable,0);
+    irq_source_slot_delete((IrqSourceSlot *)&self->obs_vtable,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -161,7 +161,7 @@ void drive_mount_table_stop(DriveMountTable *self)
 void drive_mount_table_notify(DriveMountTable *self, uint32_t event)
 
 {
-  irq_source_slot_dispatch((cls_1059e408 *)&self->obs_vtable, event);
+  irq_source_slot_dispatch((IrqSourceSlot *)&self->obs_vtable, event);
   return;
 }
 

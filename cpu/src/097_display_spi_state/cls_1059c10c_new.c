@@ -24,7 +24,7 @@ uint32_t * cls_1059c10c_new(cls_1059c10c *_self_p1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x15d4), param_1 != (uint32_t *)0x0)) {
     cls_1059e128_new(param_1);
     cls_1059e478_new(param_1 + 0x10);
-    irq_source_slot_new((cls_1059e408 *)(param_1 + 0x11));
+    irq_source_slot_new((IrqSourceSlot *)(param_1 + 0x11));
     *param_1 = 0x1059c10c/*ROM*/;
     param_1[1] = 0x1059c1cc/*ROM*/;
     param_1[6] = 0x1059c1ec/*ROM*/;

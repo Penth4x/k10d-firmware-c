@@ -18,6 +18,6 @@
 void call_virtual_slot_two_on_member_10451c2a(cls_105a22e4 *param_1,uint32_t param_2)
 
 {
-  irq_source_slot_dispatch((cls_1059e408 *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
   return;
 }

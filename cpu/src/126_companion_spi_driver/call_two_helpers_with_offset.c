@@ -18,6 +18,6 @@ void call_two_helpers_with_offset(cls_105a09fc *param_1,uint32_t param_2)
 
 {
   clear_bit_5_of_word_at_offset_0x2c((int)(param_1)/* B-3: stock r4 = param_1 */);
-  irq_source_slot_dispatch((cls_1059e408 *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
   return;
 }

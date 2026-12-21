@@ -23,7 +23,7 @@ uint32_t osdc_sub_isr_vec56(cls_105a0cd0 *param_1,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  uVar1 = irq_source_slot_dispatch(&param_1->sub_1059e408,param_2);
+  uVar1 = irq_source_slot_dispatch((IrqSourceSlot *)(&param_1->sub_1059e408),param_2);
   clear_flag_in_object_field_10442118((int)(param_1));
   return uVar1;
 }

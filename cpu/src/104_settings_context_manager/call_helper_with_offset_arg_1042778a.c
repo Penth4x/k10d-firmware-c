@@ -24,7 +24,7 @@ uint32_t call_helper_with_offset_arg_1042778a(int param_1,uint32_t param_2)
   
   uVar2 = 0;
   iVar1 = irq_dispatch_prologue();
-  if ((iVar1 != 0) && (iVar1 = irq_table_register_slot(iVar1,param_2,param_1 + 8), iVar1 != 0)) {
+  if ((iVar1 != 0) && (iVar1 = irq_table_register_slot(iVar1,param_2,(void *)(param_1 + 8)), iVar1 != 0)) {
     uVar2 = 1;
   }
   return uVar2;

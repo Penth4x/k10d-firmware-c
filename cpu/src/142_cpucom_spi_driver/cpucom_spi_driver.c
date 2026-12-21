@@ -23,7 +23,7 @@ CpucomSpiDriver *cpucom_spi_driver_new(CpucomSpiDriver *self)
       (self = (CpucomSpiDriver *)heap_alloc((void *)sizeof(CpucomSpiDriver)),
        self != (CpucomSpiDriver *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    irq_source_slot_new((cls_1059e408 *)&self->irq_vtable);
+    irq_source_slot_new((IrqSourceSlot *)&self->irq_vtable);
     self->vtable = 0x105a7d14/*ROM*/;
     self->irq_vtable = 0x105a7d44/*ROM*/;
     self->spi_hw = (void *)0x0;
@@ -51,7 +51,7 @@ void cpucom_spi_driver_delete(CpucomSpiDriver *self, uint flags)
   if (self != (CpucomSpiDriver *)0x0) {
     self->vtable = 0x105a7d14/*ROM*/;
     self->irq_vtable = 0x105a7d44/*ROM*/;
-    irq_source_slot_delete((cls_1059e408 *)&self->irq_vtable, 0);
+    irq_source_slot_delete((IrqSourceSlot *)&self->irq_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -138,7 +138,7 @@ uint32_t cpucom_spi_driver_on_irq(CpucomSpiDriver *self, int irq_num)
 {
   uint32_t ret = 0;
   if (irq_num == 0xf) {
-    ret = irq_source_slot_dispatch((cls_1059e408 *)&self->irq_vtable, 0xf);
+    ret = irq_source_slot_dispatch((IrqSourceSlot *)&self->irq_vtable, 0xf);
   }
   return ret;
 }
