@@ -6168,45 +6168,45 @@ uint32_t dispatch_virtual_method_with_sem(int param_1, uint32_t param_x1, uint32
 char acquire_sem_and_invoke_virtual(int param_1,uint32_t *param_2,uint32_t *param_3,uint32_t *param_4);
 uint32_t dispatch_object_event_10498ac6(void *param_1,int param_2);
 uint32_t set_twai_flag_via_helper(void *param_1,int param_2);
-int cls_105b7dfc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int param_4,int param_5,
+int usb_config_desc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int param_4,int param_5,
                     uint32_t param_6,int param_7,int param_8);
-void cls_105b7dfc_delete(cls_105b7dfc *param_1,uint param_2);
-uint iterate_and_dispatch_byte_records(int *param_1,int param_2,uint param_3);
-int cls_105b7e14_new(cls_105b7e14 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void usb_config_desc_delete(cls_105b7dfc *param_1,uint param_2);
+uint usb_config_desc_append_subdescs(int *param_1,int param_2,uint param_3);
+int usb_device_desc_new(cls_105b7e14 *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                     uint8_t param_5,int param_6,int param_7,uint32_t param_8,int param_9);
-void cls_105b7e14_delete(cls_105b7e14 *param_1,uint param_2);
-cls_105b7e2c * cls_105b7e2c_new(cls_105b7e2c *param_1,int param_2,uint8_t param_3);
-void cls_105b7e2c_delete(cls_105b7e2c *param_1,uint param_2);
-void copy_clamped_length_bytes(cls_105d6d30 *param_1,int *param_2,uint param_3);
-bool set_byte_in_buffer_if_in_range(cls_105b7e2c *param_1,uint8_t param_2,uint param_3);
-uint32_t insert_element_at_index(cls_105b7e2c *param_1,uint32_t param_2,uint param_3,int param_4);
-uint32_t validate_and_dispatch_aligned_request(int *param_1,uint32_t param_2,uint param_3,int param_4);
-bool check_and_copy_buffer_region(int *param_1,uint8_t *param_2,int param_3,int param_4);
-uint8_t read_first_byte_104b0a4e(uint8_t *param_1);
-uint32_t get_field_at_offset_8_104b0a58(int param_1);
-uint32_t get_or_init_sram_block_104b0a5e(void);
-uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2);
-void free_struct_member_pointers(uint32_t *param_1);
-uint32_t build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_4,uint8_t *param_5,
+void usb_device_desc_delete(cls_105b7e14 *param_1,uint param_2);
+cls_105b7e2c * usb_desc_base_new(cls_105b7e2c *param_1,int param_2,uint8_t param_3);
+void usb_desc_base_delete(cls_105b7e2c *param_1,uint param_2);
+void usb_desc_base_write_to_buf(cls_105d6d30 *param_1,int *param_2,uint param_3);
+bool usb_desc_base_set_u8(cls_105b7e2c *param_1,uint8_t param_2,uint param_3);
+uint32_t usb_desc_base_set_u16(cls_105b7e2c *param_1,uint32_t param_2,uint param_3,int param_4);
+uint32_t usb_desc_base_set_u32(int *param_1,uint32_t param_2,uint param_3,int param_4);
+bool usb_desc_base_copy_bytes(int *param_1,uint8_t *param_2,int param_3,int param_4);
+uint8_t usb_desc_cfg_get_type(uint8_t *param_1);
+uint32_t usb_desc_cfg_get_id(int param_1);
+uint32_t usb_desc_mgr_get_instance(void);
+uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2);
+void usb_desc_mgr_teardown(uint32_t *param_1);
+uint32_t usb_desc_mgr_build_strings(void *param_1,int param_2,int param_3,uint16_t *param_4,uint8_t *param_5,
             uint32_t *param_6);
-uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_3);
-uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int param_3);
-uint32_t build_event_list_from_arrays_104b125a(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
-uint32_t build_event_list_from_arrays_104b12f2(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
-uint32_t create_object_with_five_params(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+uint32_t usb_desc_mgr_build_endpoints(void *param_1,uint32_t param_2,int param_3);
+uint32_t usb_desc_mgr_build_interfaces(void *param_1,uint32_t param_2,int param_3);
+uint32_t usb_desc_mgr_build_configs(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
+uint32_t usb_desc_mgr_build_other_speed(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
+uint32_t usb_desc_mgr_build_device_desc(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
             uint8_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,
             uint32_t param_9);
-uint32_t create_object_with_helper(void *param_1,int param_2,uint32_t param_3,int param_4);
-void init_36_byte_struct(uint32_t *param_1);
-void free_heap_if_flag_set_104b1480(int param_1,uint param_2);
-int cls_105b7e7c_new(cls_105b7e7c *param_1,int param_2,uint32_t param_3,int param_4);
-void cls_105b7e7c_delete(cls_105b7e7c *param_1,uint param_2);
-int cls_105b7e94_new(cls_105b7e94 *param_1,byte param_2,char param_3,uint32_t param_4,
+uint32_t usb_desc_mgr_build_dev_qual(void *param_1,int param_2,uint32_t param_3,int param_4);
+void usb_desc_mgr_new(uint32_t *param_1);
+void usb_desc_mgr_delete(int param_1,uint param_2);
+int usb_dev_qual_desc_new(cls_105b7e7c *param_1,int param_2,uint32_t param_3,int param_4);
+void usb_dev_qual_desc_delete(cls_105b7e7c *param_1,uint param_2);
+int usb_endpoint_desc_new(cls_105b7e94 *param_1,byte param_2,char param_3,uint32_t param_4,
                     uint16_t param_5,uint8_t param_6);
-void cls_105b7e94_delete(cls_105b7e94 *param_1,uint param_2);
-int cls_105b7eac_new(cls_105b7eac *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void usb_endpoint_desc_delete(cls_105b7e94 *param_1,uint param_2);
+int usb_interface_desc_new(cls_105b7eac *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                     uint8_t param_5,uint8_t param_6,uint8_t param_7,uint8_t param_8);
-void cls_105b7eac_delete(cls_105b7eac *param_1,uint param_2);
+void usb_interface_desc_delete(cls_105b7eac *param_1,uint param_2);
 uint32_t get_or_init_ram_buffer_104b172a(void);
 uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2);
 void invoke_virtual_slot_3_on_object_array(int *param_1, uint32_t param_x1);
@@ -6330,7 +6330,7 @@ void release_three_pointers(int param_1);
 uint32_t FUN_10433c70(void);
 void FUN_1043fd8a(int param_1);
 void FUN_1043fdea(int param_1);
-void FUN_104b0f6e(uint32_t *param_1,int param_2,int param_3,int param_4);
+void usb_desc_mgr_select_speed(uint32_t *param_1,int param_2,int param_3,int param_4);
 uint32_t FUN_104b26bc(int *param_1,uint32_t param_2,uint param_3);
 bool FUN_104b29de(int param_1,int param_2);
 uint32_t FUN_104b359e(int param_1,int param_2);

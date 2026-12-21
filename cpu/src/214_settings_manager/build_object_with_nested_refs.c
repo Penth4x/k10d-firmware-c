@@ -17,8 +17,8 @@ int build_object_with_nested_refs(int param_1,uint32_t param_2,uint32_t param_3)
   uVar1 = (uintptr_t)(cls_105d7078_new((cls_105d7078 *)0x0));
   iVar2 = (uintptr_t)(allocate_and_init_six_field_struct(0));
   iVar3 = (uintptr_t)(cls_105c20d0_new((cls_105c20d0 *)0x0));
-  uVar4 = get_or_init_sram_block_104b0a5e();
-  FUN_104b0f6e((uint32_t *)(uVar4),uVar1,param_2,param_3);
+  uVar4 = usb_desc_mgr_get_instance();
+  usb_desc_mgr_select_speed((uint32_t *)(uVar4),uVar1,param_2,param_3);
   FUN_104b26bc((int *)(iVar2),uVar1,6);
   FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x24),0xfe);
   FUN_104b26bc((int *)(iVar2),*(uint32_t *)(param_1 + 0x28),100);

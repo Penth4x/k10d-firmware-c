@@ -6893,44 +6893,44 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7dfc_delete
+	.DATA.L	_usb_config_desc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105b7e14, CONST, LOCATE=0x105b7e14
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7e14_delete
+	.DATA.L	_usb_device_desc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105b7e2c, CONST, LOCATE=0x105b7e2c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7e2c_delete
+	.DATA.L	_usb_desc_base_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105b7e7c, CONST, LOCATE=0x105b7e7c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7e7c_delete
+	.DATA.L	_usb_dev_qual_desc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105b7e94, CONST, LOCATE=0x105b7e94
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7e94_delete
+	.DATA.L	_usb_endpoint_desc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105b7eac, CONST, LOCATE=0x105b7eac
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7eac_delete
+	.DATA.L	_usb_interface_desc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105b7ee0, CONST, LOCATE=0x105b7ee0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8798,7 +8798,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105d6d30_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_clamped_length_bytes
+	.DATA.L	_usb_desc_base_write_to_buf
 	.SECTION	VT_105d6d48, CONST, LOCATE=0x105d6d48
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
