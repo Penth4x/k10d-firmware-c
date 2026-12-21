@@ -21,6 +21,7 @@
 #include "service_registry.h"
 #include "lcd_timing_driver.h"
 #include "osd_layer_regs_driver.h"
+#include "spi_reg_driver.h"
 
 /* @k10d osd_display_driver_new @ 0x1048f268
  * name: verified (structural evidence: heap_alloc(0x38) when NULL; stores vtable 0x105b3fbc; returns param_1)
@@ -341,14 +342,14 @@ void osd_display_driver_init_lcd_panel(OsdDisplayDriver *self)
   (((vtbl_entry *)(tmp))[3].fn)((int)self->lcd_panel_drv + (int)((vtbl_entry *)(tmp))[3].adj, 0);
   panel = (void *)(uintptr_t)self->lcd_panel_drv;
   tmp = add_four_to_param(cal_addr);
-  copy_bytes_into_struct_offset(panel, tmp, 0x5d);
-  init_struct_with_copy_and_flag(self->lcd_panel_drv);
-  set_bit5_at_offset_0x2a((char *)(uintptr_t)self->lcd_panel_drv, 0);
-  dispatch_on_flag_param((void *)(uintptr_t)self->lcd_panel_drv, 1);
-  call_helper_with_flag_one_104436aa((char *)(uintptr_t)self->lcd_panel_drv);
+  spi_reg_driver_load_shadow((SpiRegDriver *)panel, (const uint8_t *)(uintptr_t)tmp, 0x5d);
+  spi_reg_driver_upload_shadow((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
+  spi_reg_driver_set_reg20_bit5((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv, 0);
+  spi_reg_driver_set_panel_power((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv, 1);
+  spi_reg_driver_panel_on((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
   cal_addr = self->lcd_panel_drv;
   tmp = setting_get((CameraSettingsStore *)(uintptr_t)((int)self->settings_store), 0x98);
-  clamp_and_write_byte_field((void *)(uintptr_t)cal_addr, (int)bright_tbl[tmp]);
+  spi_reg_driver_set_brightness_offset((SpiRegDriver *)(uintptr_t)cal_addr, (int)bright_tbl[tmp]);
   check_kernel_call_success_10459fea(0x64);
   return;
 }
@@ -367,7 +368,7 @@ void osd_display_driver_init_lcd_panel(OsdDisplayDriver *self)
  * @end */
 void osd_display_driver_set_brightness(OsdDisplayDriver *self, uint32_t level)
 {
-  clamp_and_write_byte_field((char *)(uintptr_t)self->lcd_panel_drv, (int)level);
+  spi_reg_driver_set_brightness_offset((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv, (int)level);
   return;
 }
 
@@ -455,7 +456,7 @@ void osd_display_driver_enable(OsdDisplayDriver *self)
   }
   else {
     osd_display_driver_init_lcd_panel(self);
-    call_single_helper_with_param_104436da(self->lcd_panel_drv);
+    spi_reg_driver_reset_pin_high((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->backlight_ctl);
   }
   self->display_on = 1;
@@ -486,9 +487,9 @@ void osd_display_driver_disable(OsdDisplayDriver *self)
     osd_display_driver_clear_fb(self, (int)fb_addr, 0);
   }
   else {
-    call_single_helper_with_param_104436e2((char *)(uintptr_t)self->lcd_panel_drv);
-    call_helper_with_zero_104436a0((char *)(uintptr_t)self->lcd_panel_drv);
-    dispatch_on_flag_param((void *)(uintptr_t)self->lcd_panel_drv, 0);
+    spi_reg_driver_reset_pin_low((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
+    spi_reg_driver_panel_off((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
+    spi_reg_driver_set_panel_power((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv, 0);
     check_kernel_call_success_10459fea(0x32);
     status = lcd_timing_read_output_status(self->disp_ctrl_drv);
     if (status == 0xc000) {
@@ -826,16 +827,16 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
           osd_layer_configure_progressive_640x480(self->disp_layer_drv);
           lcd_timing_enable_output(self->disp_ctrl_drv);
           osd_display_driver_init_lcd_panel(self);
-          call_single_helper_with_param_104436da(self->lcd_panel_drv);
+          spi_reg_driver_reset_pin_high((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
         }
         gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->backlight_ctl);
       }
     }
     else {
       if (self->lcd_active != 0) {
-        call_single_helper_with_param_104436e2((char *)(uintptr_t)self->lcd_panel_drv);
-        call_helper_with_zero_104436a0((char *)(uintptr_t)self->lcd_panel_drv);
-        dispatch_on_flag_param((void *)(uintptr_t)self->lcd_panel_drv, 0);
+        spi_reg_driver_reset_pin_low((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
+        spi_reg_driver_panel_off((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
+        spi_reg_driver_set_panel_power((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv, 0);
         check_kernel_call_success_10459fea(0x32);
       }
       self->lcd_active = 0;
@@ -986,7 +987,7 @@ void osd_display_driver_set_mode_lcd(OsdDisplayDriver *self, uint32_t layer_b_fb
  * @end */
 void osd_display_driver_set_mode_ntsc(OsdDisplayDriver *self, uint32_t layer_b_fb, uint32_t layer_a_fb)
 {
-  call_single_helper_with_param_104436e2((char *)(uintptr_t)self->lcd_panel_drv);
+  spi_reg_driver_reset_pin_low((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
   osd_display_driver_set_layer_b_fb(self, (int)layer_b_fb);
   osd_display_driver_set_layer_a_fb(self, layer_a_fb);
   lcd_timing_configure_lcd_ntsc(self->disp_ctrl_drv);
@@ -1014,7 +1015,7 @@ void osd_display_driver_set_mode_ntsc(OsdDisplayDriver *self, uint32_t layer_b_f
  * @end */
 void osd_display_driver_set_mode_pal(OsdDisplayDriver *self, uint32_t layer_b_fb, uint32_t layer_a_fb)
 {
-  call_single_helper_with_param_104436e2((char *)(uintptr_t)self->lcd_panel_drv);
+  spi_reg_driver_reset_pin_low((SpiRegDriver *)(uintptr_t)self->lcd_panel_drv);
   osd_display_driver_set_layer_b_fb(self, (int)layer_b_fb);
   osd_display_driver_set_layer_a_fb(self, layer_a_fb);
   lcd_timing_configure_pal(self->disp_ctrl_drv);

@@ -8112,9 +8112,9 @@
 	.SECTION	FP_105a0e44, CONST, LOCATE=0x105a0e44
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0f2c, CONST, LOCATE=0x105a0f2c
-	.DATA.L	_empty_stub_104434d0
+	.DATA.L	_spi_reg_driver_vslot4_noop
 	.SECTION	FP_105a0f3c, CONST, LOCATE=0x105a0f3c
-	.DATA.L	_cls_105a0f08_delete
+	.DATA.L	_spi_reg_driver_delete
 	.SECTION	FP_105a0f44, CONST, LOCATE=0x105a0f44
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a0f4c, CONST, LOCATE=0x105a0f4c

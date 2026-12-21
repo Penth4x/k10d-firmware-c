@@ -1,15 +1,84 @@
-/* Target #104 Phase A: SpiRegDriver (cls_105a0f08) verbatim consolidation (123 -> 1).
- * 0x104434d2..0x1044411a (NDX-2240 AFE / Sony CCD Timing Generator SPI register driver, owned by SpiRegSubsysMgr)
- * consolidated from cpu/src/126_companion_spi_driver/.
+/* Target #104 Phase B: SpiRegDriver (cls_105a0f08, 0x88 bytes, 123 methods).
+
+ * 0x10443458..0x10443ecc — LCD Panel SPI Register Driver (ServiceRegistry 0xa9,
+
+ * owned by SpiRegSubsysMgr, used by OsdDisplayDriver->lcd_panel_drv).
+
+ * Trailing 3 stubs (0x10444112..0x1044411a) belong to cls_105a13c8 and are kept verbatim.
+
  */
+
 #include "frv_intrinsics.h"
+
 #include "globals.h"
+
 #include "funcs.h"
-#include "rtos_mutex.h"
-#include "irq_driver_base.h"
+
+#include "spi_reg_driver.h"
+
 #include "service_registry.h"
-#include "gpio_pin_driver.h"
-#include "spi_port_driver.h"
+
+
+
+/* @k10d enable_flag_at_offset_16 @ 0x10443458
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Sets bit 0x1f in the 32-bit word at offset 0x10 of the object.
+ * summary:
+ *   Calls forward_three_args_to_helper_10459d64 with a pointer to the object's field at
+ *   offset 0x10, a value of 1, and a mask of 0x1f. This operation sets the bit
+ *   corresponding to 0x1f (bit 5) in that field. Returns 1 unconditionally. The specific
+ *   role of the field at offset 0x10 is not determinable from the provided information.
+ * @end */
+
+uint32_t spi_reg_driver_init_mutex(SpiRegDriver *self)
+{
+    rtos_mutex_create_auto(&self->mutex, 1, 0x1f);
+    return 1;
+}
+
+/* @k10d init_object_with_four_helpers_and_zeroed_arrays @ 0x10443472
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+uint32_t spi_reg_driver_reset_state(SpiRegDriver *self)
+{
+    int iVar1;
+    int iVar2;
+
+    spi_reg_driver_cs_high(self);
+    spi_reg_driver_cs_set_output(self);
+    spi_reg_driver_rst_low(self);
+    spi_reg_driver_rst_set_output(self);
+    iVar1 = 0;
+    self->shadow_loaded = 0;
+    self->panel_active = 0;
+    iVar2 = 0x1e;
+    do {
+        self->reg_shadow[iVar1] = 0;
+        self->reg_shadow[iVar1 + 1] = 0;
+        self->reg_shadow[iVar1 + 2] = 0;
+        iVar2 = iVar2 + -1;
+        iVar1 = iVar1 + 3;
+    } while (-1 < iVar2);
+    return 1;
+}
+
+/* @k10d empty_stub_104434d0 @ 0x104434d0
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 126_companion_spi_driver (address-natural: after init_object_with_four_helpers_and_zeroed_arrays 0x10443472)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+
+uint32_t spi_reg_driver_vslot4_noop(uint32_t self_raw)
+{
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
+}
 
 /* @k10d cls_105a0f08_new @ 0x104434d2
  * name: verified (structural evidence: heap_alloc(0x88) when NULL; stores vtable 0x105a0f08; returns param_1)
@@ -21,43 +90,43 @@
  *   VERIFIED: heap_alloc(0x88) when NULL; stores vtable 0x105a0f08; returns param_1
  * @end */
 
-int cls_105a0f08_new(cls_105a0f08 *param_1)
-
+SpiRegDriver *spi_reg_driver_new(SpiRegDriver *self)
 {
-  int iVar1;
-  int iVar2;
-  void *pvVar3;
-  void *pvVar4;
-  uint32_t uVar5;
-  
-  if ((param_1 != (cls_105a0f08 *)0x0) || (param_1 = (cls_105a0f08 *)heap_alloc((void *)0x88), param_1 != (cls_105a0f08 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    param_1->field_0x4 = 0x105a0f08/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a0f30/*ROM*/);
-    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)&((uint32_t *)&(param_1->field_0x8))[2]));
-    pvVar3 = (void *)service_registry_get_instance();
-    pvVar4 = (void *)service_registry_lookup(pvVar3,0x2c);
-    param_1->field_0x1c = (uintptr_t)(pvVar4);
-    uVar5 = service_registry_lookup(pvVar3,0x2a);
-    param_1->field_0x20 = uVar5;
-    uVar5 = service_registry_lookup(pvVar3,0xb4);
-    *(uint32_t *)&param_1->field_0x18 = uVar5;
-    iVar1 = 0;
-    param_1->field_0x83 = 0;
-    param_1->field_0x84 = 0;
-    iVar2 = 0x1e;
-    do {
-      ((uint8_t *)((uint8_t *)param_1 + 0x24))[iVar1] = 0;
-      ((uint8_t *)((uint8_t *)param_1 + 0x25))[iVar1] = 0;
-      ((uint8_t *)((uint8_t *)param_1 + 0x26))[iVar1] = 0;
-      iVar2 = iVar2 + -1;
-      iVar1 = iVar1 + 3;
-    } while (-1 < iVar2);
-    param_1->field_0x81 = 0;
-    param_1->field_0x82 = 0x80;
-    irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),0xa9);
-  }
-  return (int)param_1;
+    int iVar1;
+    int iVar2;
+    void *pvVar3;
+    void *pvVar4;
+    uint32_t uVar5;
+
+    if ((self != (SpiRegDriver *)0x0) ||
+        (self = (SpiRegDriver *)heap_alloc((void *)sizeof(SpiRegDriver)), self != (SpiRegDriver *)0x0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable = 0x105a0f08/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a0f30/*ROM*/;
+        rtos_mutex_new(&self->mutex);
+        pvVar3 = (void *)service_registry_get_instance();
+        pvVar4 = (void *)service_registry_lookup(pvVar3, 0x2c);
+        self->cs_pin = (GpioPinDriver *)pvVar4;
+        uVar5 = service_registry_lookup(pvVar3, 0x2a);
+        self->reset_pin = (GpioPinDriver *)(uintptr_t)uVar5;
+        uVar5 = service_registry_lookup(pvVar3, 0xb4);
+        self->spi_port = (SpiPortDriver *)(uintptr_t)uVar5;
+        iVar1 = 0;
+        self->shadow_loaded = 0;
+        self->panel_active = 0;
+        iVar2 = 0x1e;
+        do {
+            self->reg_shadow[iVar1] = 0;
+            self->reg_shadow[iVar1 + 1] = 0;
+            self->reg_shadow[iVar1 + 2] = 0;
+            iVar2 = iVar2 + -1;
+            iVar1 = iVar1 + 3;
+        } while (-1 < iVar2);
+        self->brightness_offset = 0;
+        self->base_brightness = 0x80;
+        irq_source_driver_base_register_service(&self->base, 0xa9);
+    }
+    return self;
 }
 
 /* @k10d cls_105a0f08_delete @ 0x10443598
@@ -70,19 +139,18 @@ int cls_105a0f08_new(cls_105a0f08 *param_1)
  *   VERIFIED: stores vtable 0x105a0f08 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a0f08_delete(cls_105a0f08 *param_1,uint param_2)
-
+void spi_reg_driver_delete(SpiRegDriver *self, uint flags)
 {
-  if (param_1 != (cls_105a0f08 *)0x0) {
-    param_1->field_0x4 = 0x105a0f08/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a0f30/*ROM*/);
-    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x8))[2]), 2);
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if (self != (SpiRegDriver *)0x0) {
+        self->base.base.vtable = 0x105a0f08/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a0f30/*ROM*/;
+        rtos_mutex_delete(&self->mutex, 2);
+        irq_source_driver_base_delete(&self->base, 0);
+        if ((flags & 1) != 0) {
+            heap_free((void *)self);
+        }
     }
-  }
-  return;
+    return;
 }
 
 /* @k10d call_four_initializers_104435e8 @ 0x104435e8
@@ -97,14 +165,13 @@ void cls_105a0f08_delete(cls_105a0f08 *param_1,uint param_2)
  *   subsystem cannot be determined.
  * @end */
 
-void call_four_initializers_104435e8(void *param_1)
-
+void spi_reg_driver_init_gpio(SpiRegDriver *self)
 {
-  call_helper_on_field_2c_10443e3c(param_1);
-  call_helper_on_object_field_10443e72(param_1);
-  call_helper_on_field_0x20_10443e96(param_1);
-  call_subobject_method_at_offset_0x20(param_1);
-  return;
+    spi_reg_driver_cs_high(self);
+    spi_reg_driver_cs_set_output(self);
+    spi_reg_driver_rst_low(self);
+    spi_reg_driver_rst_set_output(self);
+    return;
 }
 
 /* @k10d copy_bytes_into_struct_offset @ 0x10443628
@@ -112,34 +179,33 @@ void call_four_initializers_104435e8(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void copy_bytes_into_struct_offset(void *param_1,int param_2,int param_3)
-
+void spi_reg_driver_load_shadow(SpiRegDriver *self, const uint8_t *src, int len)
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  
-  *(uint8_t *)((int)param_1 + 0x24) = 0;
-  iVar2 = 1;
-  if (1 < param_3) {
-    iVar1 = param_3 + -4;
-    iVar3 = iVar2;
-    if (2 < iVar1) {
-      do {
-        *(uint8_t *)((int)param_1 + iVar3 + 0x24) = *(uint8_t *)(iVar3 + param_2);
-        *(uint8_t *)((int)param_1 + iVar3 + 0x25) = *(uint8_t *)(iVar3 + 1 + param_2);
-        iVar2 = iVar3 + 3;
-        iVar1 = iVar1 + -3;
-        *(uint8_t *)((int)param_1 + iVar3 + 0x26) = *(uint8_t *)(iVar3 + 2 + param_2);
+    int iVar1;
+    int iVar2;
+    int iVar3;
+
+    self->reg_shadow[0] = 0;
+    iVar2 = 1;
+    if (1 < len) {
+        iVar1 = len + -4;
         iVar3 = iVar2;
-      } while (-1 < iVar1);
+        if (2 < iVar1) {
+            do {
+                self->reg_shadow[iVar3] = src[iVar3];
+                self->reg_shadow[iVar3 + 1] = src[iVar3 + 1];
+                iVar2 = iVar3 + 3;
+                iVar1 = iVar1 + -3;
+                self->reg_shadow[iVar3 + 2] = src[iVar3 + 2];
+                iVar3 = iVar2;
+            } while (-1 < iVar1);
+        }
+        for (iVar1 = iVar1 + 2; -1 < iVar1; iVar1 = iVar1 + -1) {
+            self->reg_shadow[iVar2] = src[iVar2];
+            iVar2 = iVar2 + 1;
+        }
     }
-    for (iVar1 = iVar1 + 2; -1 < iVar1; iVar1 = iVar1 + -1) {
-      *(uint8_t *)((int)param_1 + iVar2 + 0x24) = *(uint8_t *)(iVar2 + param_2);
-      iVar2 = iVar2 + 1;
-    }
-  }
-  return;
+    return;
 }
 
 /* @k10d init_struct_with_copy_and_flag @ 0x1044367a
@@ -153,12 +219,11 @@ void copy_bytes_into_struct_offset(void *param_1,int param_2,int param_3)
  *   struct or the flag is not determinable from the pseudocode alone.
  * @end */
 
-void init_struct_with_copy_and_flag(int param_1)
-
+void spi_reg_driver_upload_shadow(SpiRegDriver *self)
 {
-  write_byte_pairs_to_stream(param_1,&DAT_105a0ea8/*ROM*/,(byte *)(param_1 + 0x24),0x5d);
-  *(uint8_t *)(param_1 + 0x83) = 1;
-  return;
+    spi_reg_driver_write_reg_burst(self, (const uint8_t *)&DAT_105a0ea8/*ROM*/, self->reg_shadow, 0x5d);
+    self->shadow_loaded = 1;
+    return;
 }
 
 /* @k10d call_helper_with_zero_104436a0 @ 0x104436a0
@@ -166,11 +231,10 @@ void init_struct_with_copy_and_flag(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void call_helper_with_zero_104436a0(void *param_1)
-
+void spi_reg_driver_panel_off(SpiRegDriver *self)
 {
-  call_helper_with_constant_0x11(param_1,0);
-  return;
+    spi_reg_driver_write_reg_11(self, 0);
+    return;
 }
 
 /* @k10d call_helper_with_flag_one_104436aa @ 0x104436aa
@@ -178,11 +242,10 @@ void call_helper_with_zero_104436a0(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void call_helper_with_flag_one_104436aa(void *param_1)
-
+void spi_reg_driver_panel_on(SpiRegDriver *self)
 {
-  call_helper_with_constant_0x11(param_1,1);
-  return;
+    spi_reg_driver_write_reg_11(self, 1);
+    return;
 }
 
 /* @k10d dispatch_on_flag_param @ 0x104436b4
@@ -198,16 +261,15 @@ void call_helper_with_flag_one_104436aa(void *param_1)
  *   specific subsystem behavior is not determinable from this code alone.
  * @end */
 
-void dispatch_on_flag_param(void *param_1,int param_2)
-
+void spi_reg_driver_set_panel_power(SpiRegDriver *self, int enable)
 {
-  if (param_2 == 0) {
-    call_helper_with_zero_104436a0(param_1);
-  }
-  else {
-    call_helper_with_flag_one_104436aa(param_1);
-  }
-  return;
+    if (enable == 0) {
+        spi_reg_driver_panel_off(self);
+    }
+    else {
+        spi_reg_driver_panel_on(self);
+    }
+    return;
 }
 
 /* @k10d dispatch_on_zero_flag @ 0x104436c8
@@ -223,16 +285,15 @@ void dispatch_on_flag_param(void *param_1,int param_2)
  *   dispatcher.
  * @end */
 
-void dispatch_on_zero_flag(void *param_1,int param_2)
-
+void spi_reg_driver_set_reset_pin(SpiRegDriver *self, int high)
 {
-  if (param_2 == 0) {
-    call_helper_on_field_0x20_10443e96(param_1);
-  }
-  else {
-    call_helper_on_field_0x20_10443e84((int)param_1);
-  }
-  return;
+    if (high == 0) {
+        spi_reg_driver_rst_low(self);
+    }
+    else {
+        spi_reg_driver_rst_high(self);
+    }
+    return;
 }
 
 /* @k10d call_single_helper_with_param_104436da @ 0x104436da
@@ -246,11 +307,10 @@ void dispatch_on_zero_flag(void *param_1,int param_2)
  *   unknown, so the wrapper's subsystem cannot be determined from its own code.
  * @end */
 
-void call_single_helper_with_param_104436da(int param_1)
-
+void spi_reg_driver_reset_pin_high(SpiRegDriver *self)
 {
-  call_helper_on_field_0x20_10443e84(param_1);
-  return;
+    spi_reg_driver_rst_high(self);
+    return;
 }
 
 /* @k10d call_single_helper_with_param_104436e2 @ 0x104436e2
@@ -264,11 +324,10 @@ void call_single_helper_with_param_104436da(int param_1)
  *   is unknown, so no camera-subsystem term is applied.
  * @end */
 
-void call_single_helper_with_param_104436e2(void *param_1)
-
+void spi_reg_driver_reset_pin_low(SpiRegDriver *self)
 {
-  call_helper_on_field_0x20_10443e96(param_1);
-  return;
+    spi_reg_driver_rst_low(self);
+    return;
 }
 
 /* @k10d set_bit5_at_offset_0x2a @ 0x104436ea
@@ -284,19 +343,18 @@ void call_single_helper_with_param_104436e2(void *param_1)
  *   flag at offset 0x2a is not determinable from the pseudocode alone.
  * @end */
 
-void set_bit5_at_offset_0x2a(void *param_1,int param_2)
-
+void spi_reg_driver_set_reg20_bit5(SpiRegDriver *self, int enable)
 {
-  byte bVar1;
-  
-  if (param_2 == 0) {
-    bVar1 = *(byte *)((int)param_1 + 0x2a) & 0xdf;
-  }
-  else {
-    bVar1 = *(byte *)((int)param_1 + 0x2a) & 0xdf | 0x20;
-  }
-  call_helper_with_fixed_args_104437e0(param_1,(uint)bVar1);
-  return;
+    uint8_t bVar1;
+
+    if (enable == 0) {
+        bVar1 = self->reg_shadow[6] & 0xdf;
+    }
+    else {
+        bVar1 = (self->reg_shadow[6] & 0xdf) | 0x20;
+    }
+    spi_reg_driver_write_reg_20(self, (uint)bVar1);
+    return;
 }
 
 /* @k10d call_single_helper_10443718 @ 0x10443718
@@ -310,11 +368,10 @@ void set_bit5_at_offset_0x2a(void *param_1,int param_2)
  *   changes, or side effects. It acts as a thin wrapper or trampoline around the callee.
  * @end */
 
-void call_single_helper_10443718(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_set_brightness_raw(SpiRegDriver *self, uint32_t val)
 {
-  call_helper_with_fixed_args_104438ea(param_1,param_2);
-  return;
+    spi_reg_driver_write_reg_8e(self, val);
+    return;
 }
 
 /* @k10d clamp_and_write_byte_field @ 0x10443720
@@ -322,23 +379,22 @@ void call_single_helper_10443718(void *param_1,uint32_t param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void clamp_and_write_byte_field(void *param_1,int param_2)
-
+void spi_reg_driver_set_brightness_offset(SpiRegDriver *self, int offset)
 {
-  uint uVar1;
-  
-  *(signed char *)((int)param_1 + 0x81) = (signed char)param_2;
-  if (param_2 < 1) {
-    uVar1 = ((uint)*(byte *)((int)param_1 + 0x82) + *(signed char *)((int)param_1 + 0x81) * -2) - 0x80;
-  }
-  else {
-    uVar1 = *(signed char *)((int)param_1 + 0x81) * 2 + (uint)*(byte *)((int)param_1 + 0x82);
-  }
-  if (0xff < (int)uVar1) {
-    uVar1 = 0xff;
-  }
-  call_helper_with_fixed_args_104438ea(param_1,uVar1 & 0xff);
-  return;
+    uint uVar1;
+
+    self->brightness_offset = (int8_t)offset;
+    if (offset < 1) {
+        uVar1 = ((uint)self->base_brightness + (int)self->brightness_offset * -2) - 0x80;
+    }
+    else {
+        uVar1 = (int)self->brightness_offset * 2 + (uint)self->base_brightness;
+    }
+    if (0xff < (int)uVar1) {
+        uVar1 = 0xff;
+    }
+    spi_reg_driver_write_reg_8e(self, uVar1 & 0xff);
+    return;
 }
 
 /* @k10d call_helper_on_field_0x20_10443768 @ 0x10443768
@@ -353,11 +409,10 @@ void clamp_and_write_byte_field(void *param_1,int param_2)
  *   determined.
  * @end */
 
-void call_helper_on_field_0x20_10443768(int param_1)
-
+void spi_reg_driver_poll_reset_pin(SpiRegDriver *self)
 {
-  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x20)));
-  return;
+    gpio_pin_driver_is_high(self->reset_pin);
+    return;
 }
 
 /* @k10d call_helper_with_constant_0x11 @ 0x1044378c
@@ -373,11 +428,10 @@ void call_helper_on_field_0x20_10443768(int param_1)
  *   unknown, so the specific subsystem cannot be determined from this function alone.
  * @end */
 
-void call_helper_with_constant_0x11(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_11(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x11,param_2,0);
-  return;
+    spi_reg_driver_write_reg(self, 0x11, (uint8_t)val, 0);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044379a @ 0x1044379a
@@ -393,11 +447,10 @@ void call_helper_with_constant_0x11(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_1044379a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_04(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,4,param_2,1);
-  return;
+    spi_reg_driver_write_reg(self, 4, (uint8_t)val, 1);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104437a8 @ 0x104437a8
@@ -414,11 +467,10 @@ void call_helper_with_fixed_args_1044379a(void *param_1,uint32_t param_2)
  *   be determined.
  * @end */
 
-void call_helper_with_fixed_args_104437a8(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_05(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,5,param_2,2);
-  return;
+    spi_reg_driver_write_reg(self, 5, (uint8_t)val, 2);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104437b6 @ 0x104437b6
@@ -434,11 +486,10 @@ void call_helper_with_fixed_args_104437a8(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_104437b6(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_10(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x10,param_2,3);
-  return;
+    spi_reg_driver_write_reg(self, 0x10, (uint8_t)val, 3);
+    return;
 }
 
 /* @k10d call_helper_with_30_and_4 @ 0x104437c4
@@ -453,11 +504,10 @@ void call_helper_with_fixed_args_104437b6(void *param_1,uint32_t param_2)
  *   this function itself.
  * @end */
 
-void call_helper_with_30_and_4(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_1e(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x1e,param_2,4);
-  return;
+    spi_reg_driver_write_reg(self, 0x1e, (uint8_t)val, 4);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104437d2 @ 0x104437d2
@@ -472,11 +522,10 @@ void call_helper_with_30_and_4(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104437d2(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_1f(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x1f,param_2,5);
-  return;
+    spi_reg_driver_write_reg(self, 0x1f, (uint8_t)val, 5);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104437e0 @ 0x104437e0
@@ -491,11 +540,10 @@ void call_helper_with_fixed_args_104437d2(void *param_1,uint32_t param_2)
  *   as the fourth argument. It performs no other operations or state changes.
  * @end */
 
-void call_helper_with_fixed_args_104437e0(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_20(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x20,param_2,6);
-  return;
+    spi_reg_driver_write_reg(self, 0x20, (uint8_t)val, 6);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104437ee @ 0x104437ee
@@ -510,11 +558,10 @@ void call_helper_with_fixed_args_104437e0(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104437ee(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_21(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x21,param_2,7);
-  return;
+    spi_reg_driver_write_reg(self, 0x21, (uint8_t)val, 7);
+    return;
 }
 
 /* @k10d call_helper_with_constant_0x22 @ 0x104437fc
@@ -529,11 +576,10 @@ void call_helper_with_fixed_args_104437ee(void *param_1,uint32_t param_2)
  *   specific role of the callee is unknown, so the behavior is described mechanically.
  * @end */
 
-void call_helper_with_constant_0x22(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_22(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x22,param_2,8);
-  return;
+    spi_reg_driver_write_reg(self, 0x22, (uint8_t)val, 8);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044380a @ 0x1044380a
@@ -548,11 +594,10 @@ void call_helper_with_constant_0x22(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_1044380a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_23(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x23,param_2,9);
-  return;
+    spi_reg_driver_write_reg(self, 0x23, (uint8_t)val, 9);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443818 @ 0x10443818
@@ -567,11 +612,10 @@ void call_helper_with_fixed_args_1044380a(void *param_1,uint32_t param_2)
  *   helper is unknown as it is not named.
  * @end */
 
-void call_helper_with_fixed_args_10443818(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_24(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x24,param_2,10);
-  return;
+    spi_reg_driver_write_reg(self, 0x24, (uint8_t)val, 10);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443826 @ 0x10443826
@@ -586,11 +630,10 @@ void call_helper_with_fixed_args_10443818(void *param_1,uint32_t param_2)
  *   helper and the meaning of the constants are not determinable from this code alone.
  * @end */
 
-void call_helper_with_fixed_args_10443826(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_25(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x25,param_2,0xb);
-  return;
+    spi_reg_driver_write_reg(self, 0x25, (uint8_t)val, 0xb);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443834 @ 0x10443834
@@ -606,11 +649,10 @@ void call_helper_with_fixed_args_10443826(void *param_1,uint32_t param_2)
  *   alone.
  * @end */
 
-void call_helper_with_fixed_args_10443834(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_26(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x26,param_2,0xc);
-  return;
+    spi_reg_driver_write_reg(self, 0x26, (uint8_t)val, 0xc);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443842 @ 0x10443842
@@ -626,11 +668,10 @@ void call_helper_with_fixed_args_10443834(void *param_1,uint32_t param_2)
  *   alone.
  * @end */
 
-void call_helper_with_fixed_args_10443842(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_27(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x27,param_2,0xd);
-  return;
+    spi_reg_driver_write_reg(self, 0x27, (uint8_t)val, 0xd);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443850 @ 0x10443850
@@ -645,11 +686,10 @@ void call_helper_with_fixed_args_10443842(void *param_1,uint32_t param_2)
  *   of the callee is unknown, so the wrapper's behavior is described mechanically.
  * @end */
 
-void call_helper_with_fixed_args_10443850(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_28(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x28,param_2,0xe);
-  return;
+    spi_reg_driver_write_reg(self, 0x28, (uint8_t)val, 0xe);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044385e @ 0x1044385e
@@ -665,11 +705,10 @@ void call_helper_with_fixed_args_10443850(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_1044385e(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_29(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x29,param_2,0xf);
-  return;
+    spi_reg_driver_write_reg(self, 0x29, (uint8_t)val, 0xf);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044386c @ 0x1044386c
@@ -683,11 +722,10 @@ void call_helper_with_fixed_args_1044385e(void *param_1,uint32_t param_2)
  *   effects are visible in this function itself.
  * @end */
 
-void call_helper_with_fixed_args_1044386c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_2a(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x2a,param_2,0x10);
-  return;
+    spi_reg_driver_write_reg(self, 0x2a, (uint8_t)val, 0x10);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044387a @ 0x1044387a
@@ -703,11 +741,10 @@ void call_helper_with_fixed_args_1044386c(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_1044387a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_2f(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x2f,param_2,0x11);
-  return;
+    spi_reg_driver_write_reg(self, 0x2f, (uint8_t)val, 0x11);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443888 @ 0x10443888
@@ -721,11 +758,10 @@ void call_helper_with_fixed_args_1044387a(void *param_1,uint32_t param_2)
  *   this function.
  * @end */
 
-void call_helper_with_fixed_args_10443888(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_60(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x60,param_2,0x12);
-  return;
+    spi_reg_driver_write_reg(self, 0x60, (uint8_t)val, 0x12);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443896 @ 0x10443896
@@ -741,11 +777,10 @@ void call_helper_with_fixed_args_10443888(void *param_1,uint32_t param_2)
  *   function itself.
  * @end */
 
-void call_helper_with_fixed_args_10443896(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_61(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x61,param_2,0x13);
-  return;
+    spi_reg_driver_write_reg(self, 0x61, (uint8_t)val, 0x13);
+    return;
 }
 
 /* @k10d call_helper_with_0x62_0x14 @ 0x104438a4
@@ -760,11 +795,10 @@ void call_helper_with_fixed_args_10443896(void *param_1,uint32_t param_2)
  *   of the callee is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_0x62_0x14(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_62(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x62,param_2,0x14);
-  return;
+    spi_reg_driver_write_reg(self, 0x62, (uint8_t)val, 0x14);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104438b2 @ 0x104438b2
@@ -779,11 +813,10 @@ void call_helper_with_0x62_0x14(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104438b2(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_63(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,99,param_2,0x15);
-  return;
+    spi_reg_driver_write_reg(self, 99, (uint8_t)val, 0x15);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104438c0 @ 0x104438c0
@@ -798,11 +831,10 @@ void call_helper_with_fixed_args_104438b2(void *param_1,uint32_t param_2)
  *   the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104438c0(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_64(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,100,param_2,0x16);
-  return;
+    spi_reg_driver_write_reg(self, 100, (uint8_t)val, 0x16);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104438ce @ 0x104438ce
@@ -817,11 +849,10 @@ void call_helper_with_fixed_args_104438c0(void *param_1,uint32_t param_2)
  *   role of the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104438ce(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_65(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x65,param_2,0x17);
-  return;
+    spi_reg_driver_write_reg(self, 0x65, (uint8_t)val, 0x17);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104438dc @ 0x104438dc
@@ -835,11 +866,10 @@ void call_helper_with_fixed_args_104438ce(void *param_1,uint32_t param_2)
  *   logic, state changes, or side effects are visible in this function itself.
  * @end */
 
-void call_helper_with_fixed_args_104438dc(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_70(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x70,param_2,0x18);
-  return;
+    spi_reg_driver_write_reg(self, 0x70, (uint8_t)val, 0x18);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104438ea @ 0x104438ea
@@ -855,11 +885,10 @@ void call_helper_with_fixed_args_104438dc(void *param_1,uint32_t param_2)
  *   changes.
  * @end */
 
-void call_helper_with_fixed_args_104438ea(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_8e(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x8e,param_2,0x19);
-  return;
+    spi_reg_driver_write_reg(self, 0x8e, (uint8_t)val, 0x19);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104438f8 @ 0x104438f8
@@ -874,11 +903,10 @@ void call_helper_with_fixed_args_104438ea(void *param_1,uint32_t param_2)
  *   inferred.
  * @end */
 
-void call_helper_with_fixed_args_104438f8(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_90(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x90,param_2,0x1a);
-  return;
+    spi_reg_driver_write_reg(self, 0x90, (uint8_t)val, 0x1a);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443906 @ 0x10443906
@@ -894,11 +922,10 @@ void call_helper_with_fixed_args_104438f8(void *param_1,uint32_t param_2)
  *   visible in the pseudocode.
  * @end */
 
-void call_helper_with_fixed_args_10443906(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_91(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x91,param_2,0x1b);
-  return;
+    spi_reg_driver_write_reg(self, 0x91, (uint8_t)val, 0x1b);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443914 @ 0x10443914
@@ -913,11 +940,10 @@ void call_helper_with_fixed_args_10443906(void *param_1,uint32_t param_2)
  *   unknown, so the subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443914(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_92(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x92,param_2,0x1c);
-  return;
+    spi_reg_driver_write_reg(self, 0x92, (uint8_t)val, 0x1c);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443922 @ 0x10443922
@@ -932,11 +958,10 @@ void call_helper_with_fixed_args_10443914(void *param_1,uint32_t param_2)
  *   callee. The callee's role is unknown, so no camera subsystem can be inferred.
  * @end */
 
-void call_helper_with_fixed_args_10443922(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_93(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x93,param_2,0x1d);
-  return;
+    spi_reg_driver_write_reg(self, 0x93, (uint8_t)val, 0x1d);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443930 @ 0x10443930
@@ -951,11 +976,10 @@ void call_helper_with_fixed_args_10443922(void *param_1,uint32_t param_2)
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443930(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_94(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x94,param_2,0x1e);
-  return;
+    spi_reg_driver_write_reg(self, 0x94, (uint8_t)val, 0x1e);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044393e @ 0x1044393e
@@ -969,11 +993,10 @@ void call_helper_with_fixed_args_10443930(void *param_1,uint32_t param_2)
  *   logic, state changes, or side effects are visible in this function itself.
  * @end */
 
-void call_helper_with_fixed_args_1044393e(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_9f(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0x9f,param_2,0x1f);
-  return;
+    spi_reg_driver_write_reg(self, 0x9f, (uint8_t)val, 0x1f);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044394c @ 0x1044394c
@@ -988,11 +1011,10 @@ void call_helper_with_fixed_args_1044393e(void *param_1,uint32_t param_2)
  *   of the callee is unknown, so the wrapper's specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_1044394c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a0(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa0,param_2,0x20);
-  return;
+    spi_reg_driver_write_reg(self, 0xa0, (uint8_t)val, 0x20);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_1044395a @ 0x1044395a
@@ -1007,11 +1029,10 @@ void call_helper_with_fixed_args_1044394c(void *param_1,uint32_t param_2)
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_1044395a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a1(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa1,param_2,0x21);
-  return;
+    spi_reg_driver_write_reg(self, 0xa1, (uint8_t)val, 0x21);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443968 @ 0x10443968
@@ -1026,11 +1047,10 @@ void call_helper_with_fixed_args_1044395a(void *param_1,uint32_t param_2)
  *   callee is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443968(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a2(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa2,param_2,0x22);
-  return;
+    spi_reg_driver_write_reg(self, 0xa2, (uint8_t)val, 0x22);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443976 @ 0x10443976
@@ -1046,11 +1066,10 @@ void call_helper_with_fixed_args_10443968(void *param_1,uint32_t param_2)
  *   pseudocode alone.
  * @end */
 
-void call_helper_with_fixed_args_10443976(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a3(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa3,param_2,0x23);
-  return;
+    spi_reg_driver_write_reg(self, 0xa3, (uint8_t)val, 0x23);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443984 @ 0x10443984
@@ -1065,11 +1084,10 @@ void call_helper_with_fixed_args_10443976(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443984(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a4(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa4,param_2,0x24);
-  return;
+    spi_reg_driver_write_reg(self, 0xa4, (uint8_t)val, 0x24);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443992 @ 0x10443992
@@ -1085,11 +1103,10 @@ void call_helper_with_fixed_args_10443984(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443992(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a5(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa5,param_2,0x25);
-  return;
+    spi_reg_driver_write_reg(self, 0xa5, (uint8_t)val, 0x25);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104439a0 @ 0x104439a0
@@ -1104,11 +1121,10 @@ void call_helper_with_fixed_args_10443992(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104439a0(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a6(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa6,param_2,0x26);
-  return;
+    spi_reg_driver_write_reg(self, 0xa6, (uint8_t)val, 0x26);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104439ae @ 0x104439ae
@@ -1123,11 +1139,10 @@ void call_helper_with_fixed_args_104439a0(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104439ae(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a7(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa7,param_2,0x27);
-  return;
+    spi_reg_driver_write_reg(self, 0xa7, (uint8_t)val, 0x27);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_offsets_104439bc @ 0x104439bc
@@ -1143,11 +1158,10 @@ void call_helper_with_fixed_args_104439ae(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_offsets_104439bc(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a8(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa8,param_2,0x28);
-  return;
+    spi_reg_driver_write_reg(self, 0xa8, (uint8_t)val, 0x28);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104439ca @ 0x104439ca
@@ -1163,11 +1177,10 @@ void call_helper_with_fixed_offsets_104439bc(void *param_1,uint32_t param_2)
  *   subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104439ca(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_a9(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xa9,param_2,0x29);
-  return;
+    spi_reg_driver_write_reg(self, 0xa9, (uint8_t)val, 0x29);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104439d8 @ 0x104439d8
@@ -1181,11 +1194,10 @@ void call_helper_with_fixed_args_104439ca(void *param_1,uint32_t param_2)
  *   used. The role of the callee is unknown, so the camera subsystem cannot be inferred.
  * @end */
 
-void call_helper_with_fixed_args_104439d8(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_aa(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xaa,param_2,0x2a);
-  return;
+    spi_reg_driver_write_reg(self, 0xaa, (uint8_t)val, 0x2a);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_104439e6 @ 0x104439e6
@@ -1200,11 +1212,10 @@ void call_helper_with_fixed_args_104439d8(void *param_1,uint32_t param_2)
  *   of the callee is unknown, so the subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_104439e6(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_ab(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xab,param_2,0x2b);
-  return;
+    spi_reg_driver_write_reg(self, 0xab, (uint8_t)val, 0x2b);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_offsets_104439f4 @ 0x104439f4
@@ -1219,11 +1230,10 @@ void call_helper_with_fixed_args_104439e6(void *param_1,uint32_t param_2)
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_offsets_104439f4(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_ac(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xac,param_2,0x2c);
-  return;
+    spi_reg_driver_write_reg(self, 0xac, (uint8_t)val, 0x2c);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a02 @ 0x10443a02
@@ -1238,11 +1248,10 @@ void call_helper_with_fixed_offsets_104439f4(void *param_1,uint32_t param_2)
  *   callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a02(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b0(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb0,param_2,0x2d);
-  return;
+    spi_reg_driver_write_reg(self, 0xb0, (uint8_t)val, 0x2d);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a10 @ 0x10443a10
@@ -1258,11 +1267,10 @@ void call_helper_with_fixed_args_10443a02(void *param_1,uint32_t param_2)
  *   alone.
  * @end */
 
-void call_helper_with_fixed_args_10443a10(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b1(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb1,param_2,0x2e);
-  return;
+    spi_reg_driver_write_reg(self, 0xb1, (uint8_t)val, 0x2e);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a1e @ 0x10443a1e
@@ -1279,11 +1287,10 @@ void call_helper_with_fixed_args_10443a10(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a1e(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b2(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb2,param_2,0x2f);
-  return;
+    spi_reg_driver_write_reg(self, 0xb2, (uint8_t)val, 0x2f);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a2c @ 0x10443a2c
@@ -1300,11 +1307,10 @@ void call_helper_with_fixed_args_10443a1e(void *param_1,uint32_t param_2)
  *   described mechanically.
  * @end */
 
-void call_helper_with_fixed_args_10443a2c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b3(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb3,param_2,0x30);
-  return;
+    spi_reg_driver_write_reg(self, 0xb3, (uint8_t)val, 0x30);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a3a @ 0x10443a3a
@@ -1319,11 +1325,10 @@ void call_helper_with_fixed_args_10443a2c(void *param_1,uint32_t param_2)
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a3a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b4(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb4,param_2,0x31);
-  return;
+    spi_reg_driver_write_reg(self, 0xb4, (uint8_t)val, 0x31);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a48 @ 0x10443a48
@@ -1339,11 +1344,10 @@ void call_helper_with_fixed_args_10443a3a(void *param_1,uint32_t param_2)
  *   pseudocode.
  * @end */
 
-void call_helper_with_fixed_args_10443a48(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b5(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb5,param_2,0x32);
-  return;
+    spi_reg_driver_write_reg(self, 0xb5, (uint8_t)val, 0x32);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a56 @ 0x10443a56
@@ -1358,11 +1362,10 @@ void call_helper_with_fixed_args_10443a48(void *param_1,uint32_t param_2)
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a56(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b6(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb6,param_2,0x33);
-  return;
+    spi_reg_driver_write_reg(self, 0xb6, (uint8_t)val, 0x33);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a64 @ 0x10443a64
@@ -1378,11 +1381,10 @@ void call_helper_with_fixed_args_10443a56(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a64(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b7(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb7,param_2,0x34);
-  return;
+    spi_reg_driver_write_reg(self, 0xb7, (uint8_t)val, 0x34);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a72 @ 0x10443a72
@@ -1399,11 +1401,10 @@ void call_helper_with_fixed_args_10443a64(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a72(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b8(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb8,param_2,0x35);
-  return;
+    spi_reg_driver_write_reg(self, 0xb8, (uint8_t)val, 0x35);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a80 @ 0x10443a80
@@ -1418,11 +1419,10 @@ void call_helper_with_fixed_args_10443a72(void *param_1,uint32_t param_2)
  *   callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a80(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_b9(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xb9,param_2,0x36);
-  return;
+    spi_reg_driver_write_reg(self, 0xb9, (uint8_t)val, 0x36);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a8e @ 0x10443a8e
@@ -1438,11 +1438,10 @@ void call_helper_with_fixed_args_10443a80(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a8e(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_ba(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xba,param_2,0x37);
-  return;
+    spi_reg_driver_write_reg(self, 0xba, (uint8_t)val, 0x37);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443a9c @ 0x10443a9c
@@ -1458,11 +1457,10 @@ void call_helper_with_fixed_args_10443a8e(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_10443a9c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_bb(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xbb,param_2,0x38);
-  return;
+    spi_reg_driver_write_reg(self, 0xbb, (uint8_t)val, 0x38);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443aaa @ 0x10443aaa
@@ -1477,11 +1475,10 @@ void call_helper_with_fixed_args_10443a9c(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443aaa(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_bc(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xbc,param_2,0x39);
-  return;
+    spi_reg_driver_write_reg(self, 0xbc, (uint8_t)val, 0x39);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443ab8 @ 0x10443ab8
@@ -1497,11 +1494,10 @@ void call_helper_with_fixed_args_10443aaa(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443ab8(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_bd(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xbd,param_2,0x3a);
-  return;
+    spi_reg_driver_write_reg(self, 0xbd, (uint8_t)val, 0x3a);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443ac6 @ 0x10443ac6
@@ -1516,11 +1512,10 @@ void call_helper_with_fixed_args_10443ab8(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443ac6(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_be(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xbe,param_2,0x3b);
-  return;
+    spi_reg_driver_write_reg(self, 0xbe, (uint8_t)val, 0x3b);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443ad4 @ 0x10443ad4
@@ -1534,11 +1529,10 @@ void call_helper_with_fixed_args_10443ac6(void *param_1,uint32_t param_2)
  *   0x3c as the fourth argument. It performs no other operations or side effects.
  * @end */
 
-void call_helper_with_fixed_args_10443ad4(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_bf(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xbf,param_2,0x3c);
-  return;
+    spi_reg_driver_write_reg(self, 0xbf, (uint8_t)val, 0x3c);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443ae2 @ 0x10443ae2
@@ -1553,11 +1547,10 @@ void call_helper_with_fixed_args_10443ad4(void *param_1,uint32_t param_2)
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443ae2(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c0(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc0,param_2,0x3d);
-  return;
+    spi_reg_driver_write_reg(self, 0xc0, (uint8_t)val, 0x3d);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443af0 @ 0x10443af0
@@ -1573,11 +1566,10 @@ void call_helper_with_fixed_args_10443ae2(void *param_1,uint32_t param_2)
  *   subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443af0(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c1(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc1,param_2,0x3e);
-  return;
+    spi_reg_driver_write_reg(self, 0xc1, (uint8_t)val, 0x3e);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443afe @ 0x10443afe
@@ -1592,11 +1584,10 @@ void call_helper_with_fixed_args_10443af0(void *param_1,uint32_t param_2)
  *   visible in this function itself.
  * @end */
 
-void call_helper_with_fixed_args_10443afe(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c2(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc2,param_2,0x3f);
-  return;
+    spi_reg_driver_write_reg(self, 0xc2, (uint8_t)val, 0x3f);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b0c @ 0x10443b0c
@@ -1612,11 +1603,10 @@ void call_helper_with_fixed_args_10443afe(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b0c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c3(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc3,param_2,0x40);
-  return;
+    spi_reg_driver_write_reg(self, 0xc3, (uint8_t)val, 0x40);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b1a @ 0x10443b1a
@@ -1632,11 +1622,10 @@ void call_helper_with_fixed_args_10443b0c(void *param_1,uint32_t param_2)
  *   subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b1a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c4(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc4,param_2,0x41);
-  return;
+    spi_reg_driver_write_reg(self, 0xc4, (uint8_t)val, 0x41);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b28 @ 0x10443b28
@@ -1651,11 +1640,10 @@ void call_helper_with_fixed_args_10443b1a(void *param_1,uint32_t param_2)
  *   The role of the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b28(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c5(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc5,param_2,0x42);
-  return;
+    spi_reg_driver_write_reg(self, 0xc5, (uint8_t)val, 0x42);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b36 @ 0x10443b36
@@ -1670,11 +1658,10 @@ void call_helper_with_fixed_args_10443b28(void *param_1,uint32_t param_2)
  *   of the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b36(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c6(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc6,param_2,0x43);
-  return;
+    spi_reg_driver_write_reg(self, 0xc6, (uint8_t)val, 0x43);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b44 @ 0x10443b44
@@ -1690,11 +1677,10 @@ void call_helper_with_fixed_args_10443b36(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b44(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c7(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,199,param_2,0x44);
-  return;
+    spi_reg_driver_write_reg(self, 199, (uint8_t)val, 0x44);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b52 @ 0x10443b52
@@ -1709,11 +1695,10 @@ void call_helper_with_fixed_args_10443b44(void *param_1,uint32_t param_2)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b52(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c8(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,200,param_2,0x45);
-  return;
+    spi_reg_driver_write_reg(self, 200, (uint8_t)val, 0x45);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b60 @ 0x10443b60
@@ -1729,11 +1714,10 @@ void call_helper_with_fixed_args_10443b52(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b60(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_c9(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xc9,param_2,0x46);
-  return;
+    spi_reg_driver_write_reg(self, 0xc9, (uint8_t)val, 0x46);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b6e @ 0x10443b6e
@@ -1748,11 +1732,10 @@ void call_helper_with_fixed_args_10443b60(void *param_1,uint32_t param_2)
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b6e(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_ca(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xca,param_2,0x47);
-  return;
+    spi_reg_driver_write_reg(self, 0xca, (uint8_t)val, 0x47);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b7c @ 0x10443b7c
@@ -1767,11 +1750,10 @@ void call_helper_with_fixed_args_10443b6e(void *param_1,uint32_t param_2)
  *   subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b7c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_cb(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xcb,param_2,0x48);
-  return;
+    spi_reg_driver_write_reg(self, 0xcb, (uint8_t)val, 0x48);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b8a @ 0x10443b8a
@@ -1786,11 +1768,10 @@ void call_helper_with_fixed_args_10443b7c(void *param_1,uint32_t param_2)
  *   the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b8a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_cc(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xcc,param_2,0x49);
-  return;
+    spi_reg_driver_write_reg(self, 0xcc, (uint8_t)val, 0x49);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443b98 @ 0x10443b98
@@ -1805,11 +1786,10 @@ void call_helper_with_fixed_args_10443b8a(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443b98(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_cd(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xcd,param_2,0x4a);
-  return;
+    spi_reg_driver_write_reg(self, 0xcd, (uint8_t)val, 0x4a);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443ba6 @ 0x10443ba6
@@ -1824,11 +1804,10 @@ void call_helper_with_fixed_args_10443b98(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443ba6(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_ce(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xce,param_2,0x4b);
-  return;
+    spi_reg_driver_write_reg(self, 0xce, (uint8_t)val, 0x4b);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443bb4 @ 0x10443bb4
@@ -1843,11 +1822,10 @@ void call_helper_with_fixed_args_10443ba6(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443bb4(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_cf(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xcf,param_2,0x4c);
-  return;
+    spi_reg_driver_write_reg(self, 0xcf, (uint8_t)val, 0x4c);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443bc2 @ 0x10443bc2
@@ -1862,11 +1840,10 @@ void call_helper_with_fixed_args_10443bb4(void *param_1,uint32_t param_2)
  *   The role of the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443bc2(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d0(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd0,param_2,0x4d);
-  return;
+    spi_reg_driver_write_reg(self, 0xd0, (uint8_t)val, 0x4d);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443bd0 @ 0x10443bd0
@@ -1881,11 +1858,10 @@ void call_helper_with_fixed_args_10443bc2(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_10443bd0(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d1(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd1,param_2,0x4e);
-  return;
+    spi_reg_driver_write_reg(self, 0xd1, (uint8_t)val, 0x4e);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443bde @ 0x10443bde
@@ -1899,11 +1875,10 @@ void call_helper_with_fixed_args_10443bd0(void *param_1,uint32_t param_2)
  *   this function.
  * @end */
 
-void call_helper_with_fixed_args_10443bde(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d2(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd2,param_2,0x4f);
-  return;
+    spi_reg_driver_write_reg(self, 0xd2, (uint8_t)val, 0x4f);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443bec @ 0x10443bec
@@ -1919,11 +1894,10 @@ void call_helper_with_fixed_args_10443bde(void *param_1,uint32_t param_2)
  *   subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443bec(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d3(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd3,param_2,0x50);
-  return;
+    spi_reg_driver_write_reg(self, 0xd3, (uint8_t)val, 0x50);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443bfa @ 0x10443bfa
@@ -1938,11 +1912,10 @@ void call_helper_with_fixed_args_10443bec(void *param_1,uint32_t param_2)
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443bfa(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d4(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd4,param_2,0x51);
-  return;
+    spi_reg_driver_write_reg(self, 0xd4, (uint8_t)val, 0x51);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c08 @ 0x10443c08
@@ -1957,11 +1930,10 @@ void call_helper_with_fixed_args_10443bfa(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c08(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d5(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd5,param_2,0x52);
-  return;
+    spi_reg_driver_write_reg(self, 0xd5, (uint8_t)val, 0x52);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c16 @ 0x10443c16
@@ -1977,11 +1949,10 @@ void call_helper_with_fixed_args_10443c08(void *param_1,uint32_t param_2)
  *   cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c16(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d6(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd6,param_2,0x53);
-  return;
+    spi_reg_driver_write_reg(self, 0xd6, (uint8_t)val, 0x53);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c24 @ 0x10443c24
@@ -1996,11 +1967,10 @@ void call_helper_with_fixed_args_10443c16(void *param_1,uint32_t param_2)
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c24(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d7(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd7,param_2,0x54);
-  return;
+    spi_reg_driver_write_reg(self, 0xd7, (uint8_t)val, 0x54);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c32 @ 0x10443c32
@@ -2015,11 +1985,10 @@ void call_helper_with_fixed_args_10443c24(void *param_1,uint32_t param_2)
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c32(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d8(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd8,param_2,0x55);
-  return;
+    spi_reg_driver_write_reg(self, 0xd8, (uint8_t)val, 0x55);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c40 @ 0x10443c40
@@ -2034,11 +2003,10 @@ void call_helper_with_fixed_args_10443c32(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c40(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_d9(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xd9,param_2,0x56);
-  return;
+    spi_reg_driver_write_reg(self, 0xd9, (uint8_t)val, 0x56);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c4e @ 0x10443c4e
@@ -2054,11 +2022,10 @@ void call_helper_with_fixed_args_10443c40(void *param_1,uint32_t param_2)
  *   specific role of the underlying helper is unknown as it is not named.
  * @end */
 
-void call_helper_with_fixed_args_10443c4e(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_da(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xda,param_2,0x57);
-  return;
+    spi_reg_driver_write_reg(self, 0xda, (uint8_t)val, 0x57);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c5c @ 0x10443c5c
@@ -2075,11 +2042,10 @@ void call_helper_with_fixed_args_10443c4e(void *param_1,uint32_t param_2)
  *   described mechanically.
  * @end */
 
-void call_helper_with_fixed_args_10443c5c(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_db(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xdb,param_2,0x58);
-  return;
+    spi_reg_driver_write_reg(self, 0xdb, (uint8_t)val, 0x58);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c6a @ 0x10443c6a
@@ -2094,11 +2060,10 @@ void call_helper_with_fixed_args_10443c5c(void *param_1,uint32_t param_2)
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c6a(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_dc(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xdc,param_2,0x59);
-  return;
+    spi_reg_driver_write_reg(self, 0xdc, (uint8_t)val, 0x59);
+    return;
 }
 
 /* @k10d call_helper_with_two_constants @ 0x10443c78
@@ -2113,11 +2078,10 @@ void call_helper_with_fixed_args_10443c6a(void *param_1,uint32_t param_2)
  *   the callee is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_with_two_constants(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_dd(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xdd,param_2,0x5a);
-  return;
+    spi_reg_driver_write_reg(self, 0xdd, (uint8_t)val, 0x5a);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c86 @ 0x10443c86
@@ -2133,11 +2097,10 @@ void call_helper_with_two_constants(void *param_1,uint32_t param_2)
  *   determined.
  * @end */
 
-void call_helper_with_fixed_args_10443c86(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_de(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xde,param_2,0x5b);
-  return;
+    spi_reg_driver_write_reg(self, 0xde, (uint8_t)val, 0x5b);
+    return;
 }
 
 /* @k10d call_helper_with_fixed_args_10443c94 @ 0x10443c94
@@ -2153,11 +2116,10 @@ void call_helper_with_fixed_args_10443c86(void *param_1,uint32_t param_2)
  *   specific role of the underlying helper is unknown.
  * @end */
 
-void call_helper_with_fixed_args_10443c94(void *param_1,uint32_t param_2)
-
+void spi_reg_driver_write_reg_df(SpiRegDriver *self, uint32_t val)
 {
-  write_byte_to_device_register(param_1,0xdf,param_2,0x5c);
-  return;
+    spi_reg_driver_write_reg(self, 0xdf, (uint8_t)val, 0x5c);
+    return;
 }
 
 /* @k10d call_five_methods_on_object_field @ 0x10443ca2
@@ -2176,15 +2138,14 @@ void call_helper_with_fixed_args_10443c94(void *param_1,uint32_t param_2)
  *   component of the parent object.
  * @end */
 
-void call_five_methods_on_object_field(void *param_1,int param_2)
-
+void spi_reg_driver_begin_spi(SpiRegDriver *self, int mode)
 {
-  spi_port_driver_reset_regs(*(SpiPortDriver **)((int)param_1 + 0x18));
-  spi_port_driver_pin0_set_periph_mode(*(SpiPortDriver **)((int)param_1 + 0x18));
-  call_helper_on_field_0x18_104407ea(*(void **)((int)param_1 + 0x18));
-  spi_port_driver_configure_mode(*(SpiPortDriver **)((int)param_1 + 0x18),param_2);
-  spi_port_driver_set_ctrl_bit2(*(SpiPortDriver **)((int)param_1 + 0x18));
-  return;
+    spi_port_driver_reset_regs(self->spi_port);
+    spi_port_driver_pin0_set_periph_mode(self->spi_port);
+    call_helper_on_field_0x18_104407ea((void *)self->spi_port);
+    spi_port_driver_configure_mode(self->spi_port, mode);
+    spi_port_driver_set_ctrl_bit2(self->spi_port);
+    return;
 }
 
 /* @k10d call_seven_helpers_on_subobject @ 0x10443cee
@@ -2205,17 +2166,16 @@ void call_five_methods_on_object_field(void *param_1,int param_2)
  *   determined.
  * @end */
 
-void call_seven_helpers_on_subobject(void *param_1)
-
+void spi_reg_driver_end_spi(SpiRegDriver *self)
 {
-  spi_port_driver_reset_regs(*(SpiPortDriver **)((int)param_1 + 0x18));
-  spi_port_driver_pin0_set_data(*(SpiPortDriver **)((int)param_1 + 0x18));
-  invoke_object_method_at_offset_0x10_10440712(*(void **)((int)param_1 + 0x18));
-  spi_port_driver_pin0_set_gpio_mode(*(SpiPortDriver **)((int)param_1 + 0x18));
-  invoke_object_method_at_offset_0x18_10440820(*(void **)((int)param_1 + 0x18));
-  invoke_object_method_at_offset_0x18_1044087a(*(void **)((int)param_1 + 0x18));
-  call_subroutine_on_field_0x18_104407d8(*(void **)((int)param_1 + 0x18));
-  return;
+    spi_port_driver_reset_regs(self->spi_port);
+    spi_port_driver_pin0_set_data(self->spi_port);
+    invoke_object_method_at_offset_0x10_10440712((void *)self->spi_port);
+    spi_port_driver_pin0_set_gpio_mode(self->spi_port);
+    invoke_object_method_at_offset_0x18_10440820((void *)self->spi_port);
+    invoke_object_method_at_offset_0x18_1044087a((void *)self->spi_port);
+    call_subroutine_on_field_0x18_104407d8((void *)self->spi_port);
+    return;
 }
 
 /* @k10d write_byte_to_device_register @ 0x10443d4e
@@ -2231,41 +2191,40 @@ void call_seven_helpers_on_subobject(void *param_1)
  *   zero. The specific communication protocol is not identifiable from the code.
  * @end */
 
-void write_byte_to_device_register(void *param_1,uint8_t param_2,byte param_3,int param_4)
-
+void spi_reg_driver_write_reg(SpiRegDriver *self, uint8_t reg_addr, uint8_t value, int shadow_idx)
 {
-  int iVar1;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)((int)param_1 + 0x10)));
-  *(byte *)((int)param_1 + param_4 + 0x24) = param_3;
-  call_five_methods_on_object_field(param_1,0x400b);
-  call_helper_on_field_2c_10443e4e(param_1);
-  spi_write_byte(*(SpiPortDriver **)((int)param_1 + 0x18),param_2);
-  spi_start_xfer(*(SpiPortDriver **)((int)param_1 + 0x18));
-  iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
-  while (iVar1 == 0) {
-    iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
-  }
-  spi_port_driver_clear_rx_flag(*(SpiPortDriver **)((int)param_1 + 0x18));
-  spi_write_byte(*(SpiPortDriver **)((int)param_1 + 0x18),param_3);
-  spi_start_xfer(*(SpiPortDriver **)((int)param_1 + 0x18));
-  iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
-  while (iVar1 == 0) {
-    iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)((int)param_1 + 0x18));
-  }
-  spi_port_driver_clear_rx_flag(*(SpiPortDriver **)((int)param_1 + 0x18));
-  call_helper_on_field_2c_10443e3c(param_1);
-  call_seven_helpers_on_subobject(param_1);
-  if (param_4 == 0) {
-    if ((param_3 & 3) == 1) {
-      *(uint8_t *)((int)param_1 + 0x84) = 1;
+    int iVar1;
+
+    rtos_mutex_lock(&self->mutex);
+    self->reg_shadow[shadow_idx] = value;
+    spi_reg_driver_begin_spi(self, 0x400b);
+    spi_reg_driver_cs_low(self);
+    spi_write_byte(self->spi_port, reg_addr);
+    spi_start_xfer(self->spi_port);
+    iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
+    while (iVar1 == 0) {
+        iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
     }
-    else {
-      *(uint8_t *)((int)param_1 + 0x84) = 0;
+    spi_port_driver_clear_rx_flag(self->spi_port);
+    spi_write_byte(self->spi_port, value);
+    spi_start_xfer(self->spi_port);
+    iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
+    while (iVar1 == 0) {
+        iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
     }
-  }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)((int)param_1 + 0x10)));
-  return;
+    spi_port_driver_clear_rx_flag(self->spi_port);
+    spi_reg_driver_cs_high(self);
+    spi_reg_driver_end_spi(self);
+    if (shadow_idx == 0) {
+        if ((value & 3) == 1) {
+            self->panel_active = 1;
+        }
+        else {
+            self->panel_active = 0;
+        }
+    }
+    rtos_mutex_unlock(&self->mutex);
+    return;
 }
 
 /* @k10d call_helper_on_field_2c_10443e3c @ 0x10443e3c
@@ -2281,12 +2240,10 @@ void write_byte_to_device_register(void *param_1,uint8_t param_2,byte param_3,in
  *   the pseudocode.
  * @end */
 
-void call_helper_on_field_2c_10443e3c(cls_105a0f08 *obj)
-
+void spi_reg_driver_cs_high(SpiRegDriver *self)
 {
-  /* Forward the object's field_0x1c (a 32-bit pointer) to the notify helper. */
-  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)obj->field_0x1c));
-  return;
+    gpio_pin_driver_set_data(self->cs_pin);
+    return;
 }
 
 /* @k10d call_helper_on_field_2c_10443e4e @ 0x10443e4e
@@ -2301,11 +2258,10 @@ void call_helper_on_field_2c_10443e3c(cls_105a0f08 *obj)
  *   determined.
  * @end */
 
-void call_helper_on_field_2c_10443e4e(void *param_1)
-
+void spi_reg_driver_cs_low(SpiRegDriver *self)
 {
-  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x1c)));
-  return;
+    gpio_pin_driver_clear_data(self->cs_pin);
+    return;
 }
 
 /* @k10d release_object_at_offset_0x1c_10443e60 @ 0x10443e60
@@ -2320,11 +2276,10 @@ void call_helper_on_field_2c_10443e4e(void *param_1)
  *   cannot be determined.
  * @end */
 
-void release_object_at_offset_0x1c_10443e60(int param_1)
-
+void spi_reg_driver_cs_set_input(SpiRegDriver *self)
 {
-  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x1c)));
-  return;
+    gpio_pin_driver_set_input(self->cs_pin);
+    return;
 }
 
 /* @k10d call_helper_on_object_field_10443e72 @ 0x10443e72
@@ -2339,11 +2294,10 @@ void release_object_at_offset_0x1c_10443e60(int param_1)
  *   pseudocode.
  * @end */
 
-void call_helper_on_object_field_10443e72(void *param_1)
-
+void spi_reg_driver_cs_set_output(SpiRegDriver *self)
 {
-  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x1c)));
-  return;
+    gpio_pin_driver_set_output(self->cs_pin);
+    return;
 }
 
 /* @k10d call_helper_on_field_0x20_10443e84 @ 0x10443e84
@@ -2359,11 +2313,10 @@ void call_helper_on_object_field_10443e72(void *param_1)
  *   cannot be determined.
  * @end */
 
-void call_helper_on_field_0x20_10443e84(int param_1)
-
+void spi_reg_driver_rst_high(SpiRegDriver *self)
 {
-  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x20)));
-  return;
+    gpio_pin_driver_set_data(self->reset_pin);
+    return;
 }
 
 /* @k10d call_helper_on_field_0x20_10443e96 @ 0x10443e96
@@ -2378,11 +2331,10 @@ void call_helper_on_field_0x20_10443e84(int param_1)
  *   globals are touched in this function.
  * @end */
 
-void call_helper_on_field_0x20_10443e96(cls_105a0f08 *obj)
-
+void spi_reg_driver_rst_low(SpiRegDriver *self)
 {
-  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((void *)obj->field_0x20));
-  return;
+    gpio_pin_driver_clear_data(self->reset_pin);
+    return;
 }
 
 /* @k10d call_helper_on_field_0x20_10443ea8 @ 0x10443ea8
@@ -2397,11 +2349,10 @@ void call_helper_on_field_0x20_10443e96(cls_105a0f08 *obj)
  *   camera subsystem cannot be determined.
  * @end */
 
-void call_helper_on_field_0x20_10443ea8(int param_1)
-
+void spi_reg_driver_rst_set_input(SpiRegDriver *self)
 {
-  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x20)));
-  return;
+    gpio_pin_driver_set_input(self->reset_pin);
+    return;
 }
 
 /* @k10d call_subobject_method_at_offset_0x20 @ 0x10443eba
@@ -2415,11 +2366,10 @@ void call_helper_on_field_0x20_10443ea8(int param_1)
  *   trampoline for a sub-object field. No other side effects or globals are touched.
  * @end */
 
-void call_subobject_method_at_offset_0x20(void *param_1)
-
+void spi_reg_driver_rst_set_output(SpiRegDriver *self)
 {
-  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x20)));
-  return;
+    gpio_pin_driver_set_output(self->reset_pin);
+    return;
 }
 
 /* @k10d write_byte_pairs_to_stream @ 0x10443ecc
@@ -2437,45 +2387,44 @@ void call_subobject_method_at_offset_0x20(void *param_1)
  *   param_1+0x84 based on the low bits of the first byte in param_3.
  * @end */
 
-void write_byte_pairs_to_stream(int param_1,void *param_2,byte *param_3,int param_4)
-
+void spi_reg_driver_write_reg_burst(SpiRegDriver *self, const uint8_t *addrs, const uint8_t *vals, int count)
 {
-  int iVar1;
-  int iVar2;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x10)));
-  iVar2 = 1;
-  call_five_methods_on_object_field((void *)param_1,0x400b);
-  if (1 < param_4) {
-    do {
-      call_helper_on_field_2c_10443e4e((void *)param_1);
-      spi_write_byte(*(SpiPortDriver **)(param_1 + 0x18),*(uint8_t *)((int)param_2 + iVar2));
-      spi_start_xfer(*(SpiPortDriver **)(param_1 + 0x18));
-      iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x18));
-      while (iVar1 == 0) {
-        iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x18));
-      }
-      spi_port_driver_clear_rx_flag(*(SpiPortDriver **)(param_1 + 0x18));
-      spi_write_byte(*(SpiPortDriver **)(param_1 + 0x18),param_3[iVar2]);
-      spi_start_xfer(*(SpiPortDriver **)(param_1 + 0x18));
-      iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x18));
-      while (iVar1 == 0) {
-        iVar1 = spi_port_driver_is_rx_ready(*(SpiPortDriver **)(param_1 + 0x18));
-      }
-      spi_port_driver_clear_rx_flag(*(SpiPortDriver **)(param_1 + 0x18));
-      call_helper_on_field_2c_10443e3c((void *)param_1);
-      iVar2 = iVar2 + 1;
-    } while (iVar2 < param_4);
-  }
-  call_seven_helpers_on_subobject((void *)param_1);
-  if ((*param_3 & 3) == 1) {
-    *(uint8_t *)(param_1 + 0x84) = 1;
-  }
-  else {
-    *(uint8_t *)(param_1 + 0x84) = 0;
-  }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x10)));
-  return;
+    int iVar1;
+    int iVar2;
+
+    rtos_mutex_lock(&self->mutex);
+    iVar2 = 1;
+    spi_reg_driver_begin_spi(self, 0x400b);
+    if (1 < count) {
+        do {
+            spi_reg_driver_cs_low(self);
+            spi_write_byte(self->spi_port, addrs[iVar2]);
+            spi_start_xfer(self->spi_port);
+            iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
+            while (iVar1 == 0) {
+                iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
+            }
+            spi_port_driver_clear_rx_flag(self->spi_port);
+            spi_write_byte(self->spi_port, vals[iVar2]);
+            spi_start_xfer(self->spi_port);
+            iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
+            while (iVar1 == 0) {
+                iVar1 = spi_port_driver_is_rx_ready(self->spi_port);
+            }
+            spi_port_driver_clear_rx_flag(self->spi_port);
+            spi_reg_driver_cs_high(self);
+            iVar2 = iVar2 + 1;
+        } while (iVar2 < count);
+    }
+    spi_reg_driver_end_spi(self);
+    if ((*vals & 3) == 1) {
+        self->panel_active = 1;
+    }
+    else {
+        self->panel_active = 0;
+    }
+    rtos_mutex_unlock(&self->mutex);
+    return;
 }
 
 /* @k10d return_constant_one_10444112 @ 0x10444112

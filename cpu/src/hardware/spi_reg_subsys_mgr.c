@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "object_base.h"
 #include "spi_reg_subsys_mgr.h"
+#include "spi_reg_driver.h"
 
 static inline void drv_vcall_init(ServiceBase *drv)
 {
@@ -48,10 +49,10 @@ SpiRegSubsysMgr *spi_reg_subsys_mgr_get_instance(void)
  * @end */
 void spi_reg_subsys_mgr_init_driver(SpiRegSubsysMgr *self)
 {
-    cls_105a0f08 *drv = (cls_105a0f08 *)heap_alloc((void *)0x88);
+    SpiRegDriver *drv = (SpiRegDriver *)heap_alloc((void *)sizeof(SpiRegDriver));
     self->driver = (ServiceBase *)(void *)drv;
-    if (drv != (cls_105a0f08 *)0) {
-        cls_105a0f08_new(drv);
+    if (drv != (SpiRegDriver *)0) {
+        spi_reg_driver_new(drv);
         drv_vcall_init(self->driver);
     }
 }

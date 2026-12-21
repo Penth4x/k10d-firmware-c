@@ -3710,11 +3710,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0f08_delete
+	.DATA.L	_spi_reg_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_enable_flag_at_offset_16
+	.DATA.L	_spi_reg_driver_init_mutex
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_four_helpers_and_zeroed_arrays
+	.DATA.L	_spi_reg_driver_reset_state
 	.SECTION	VT_105a0f58, CONST, LOCATE=0x105a0f58
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

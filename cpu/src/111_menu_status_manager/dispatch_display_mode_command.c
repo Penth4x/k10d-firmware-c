@@ -14,6 +14,7 @@
 #include "cpucom_status_ctx.h"
 #include "osd_blitter.h"
 #include "service_registry.h"
+#include "spi_reg_driver.h"
 
 uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
 
@@ -79,10 +80,10 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     uVar7 = service_registry_lookup(pvVar5,0xa9);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
-      call_single_helper_with_param_104436e2((void *)(uVar7));
+      spi_reg_driver_reset_pin_low((SpiRegDriver *)(uintptr_t)uVar7);
     }
     else {
-      call_single_helper_with_param_104436da(uVar7);
+      spi_reg_driver_reset_pin_high((SpiRegDriver *)(uintptr_t)uVar7);
     }
     break;
   case 8:

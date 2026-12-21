@@ -12,6 +12,7 @@
 #include "service_registry.h"
 #include "lcd_timing_driver.h"
 #include "osd_layer_regs_driver.h"
+#include "spi_reg_driver.h"
 
 /* @k10d dbg_lcd_console_init_panel @ 0x104854fc
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -42,12 +43,12 @@ void dbg_lcd_console_init_panel(void)
             ((int)pvRam800102c4 + (int)((vtbl_entry*)(*(int *)((int)pvRam800102c4 + 4)))[3].adj,0);
   pvVar1 = (void *)((uintptr_t)(pvRam800102c4));
   iVar2 = add_four_to_param(uVar3);
-  copy_bytes_into_struct_offset(pvVar1,iVar2,0x5d);
-  init_struct_with_copy_and_flag(pvRam800102c4);
-  set_bit5_at_offset_0x2a((void *)(pvRam800102c4),(int)(0));
-  dispatch_on_flag_param((void *)(pvRam800102c4),(int)(1));
-  call_helper_with_flag_one_104436aa((void *)(pvRam800102c4));
-  clamp_and_write_byte_field((void *)(pvRam800102c4),(int)(1));
+  spi_reg_driver_load_shadow((SpiRegDriver *)pvVar1, (const uint8_t *)(uintptr_t)iVar2, 0x5d);
+  spi_reg_driver_upload_shadow((SpiRegDriver *)(uintptr_t)pvRam800102c4);
+  spi_reg_driver_set_reg20_bit5((SpiRegDriver *)(uintptr_t)pvRam800102c4, 0);
+  spi_reg_driver_set_panel_power((SpiRegDriver *)(uintptr_t)pvRam800102c4, 1);
+  spi_reg_driver_panel_on((SpiRegDriver *)(uintptr_t)pvRam800102c4);
+  spi_reg_driver_set_brightness_offset((SpiRegDriver *)(uintptr_t)pvRam800102c4, 1);
   check_kernel_call_success_10459fea(0x64);
   return;
 }
@@ -398,7 +399,7 @@ void dbg_lcd_console_enable_panel(void)
   iVar1 = lcd_timing_read_output_status(uRam800102c0);
   if ((iVar1 != 0xc0) && (lcd_timing_enable_output(uRam800102c0), cRam800102da != '\x01')) {
     dbg_lcd_console_init_panel();
-    call_single_helper_with_param_104436da(uRam800102c4);
+    spi_reg_driver_reset_pin_high((SpiRegDriver *)(uintptr_t)uRam800102c4);
   }
   return;
 }
@@ -422,9 +423,9 @@ void dbg_lcd_console_close(void)
 
 {
   if (cRam800102da != '\x01') {
-    call_single_helper_with_param_104436e2((void *)(pvRam800102c4));
-    call_helper_with_zero_104436a0((void *)(pvRam800102c4));
-    dispatch_on_flag_param((void *)(pvRam800102c4),(int)(0));
+    spi_reg_driver_reset_pin_low((SpiRegDriver *)(uintptr_t)pvRam800102c4);
+    spi_reg_driver_panel_off((SpiRegDriver *)(uintptr_t)pvRam800102c4);
+    spi_reg_driver_set_panel_power((SpiRegDriver *)(uintptr_t)pvRam800102c4, 0);
     check_kernel_call_success_10459fea(0x32);
   }
   osd_layer_disable_layers_ab(_DAT_800102bc/*SDRAM*/);
