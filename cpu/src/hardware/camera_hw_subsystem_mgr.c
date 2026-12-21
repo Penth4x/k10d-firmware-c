@@ -1,0 +1,334 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "camera_hw_subsystem_mgr.h"
+
+static inline void service_base_vcall_init(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[2].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[2].adj, 0U);
+}
+
+static inline void service_base_vcall_start(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[3].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[3].adj, 0U);
+}
+
+static inline void service_base_vcall_stop(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[4].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[4].adj);
+}
+
+static inline void service_base_vcall_delete(ServiceBase *drv, uint32_t flags)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[1].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[1].adj, flags);
+}
+
+/* @k10d get_or_init_sram_object_1042189c @ 0x1042189c
+ * name: verified (CameraHwSubsystemMgr singleton accessor at SDRAM 0x8001d098)
+ * unit: hardware
+ * @end */
+CameraHwSubsystemMgr *camera_hw_subsystem_mgr_get_instance(void)
+{
+    if (_DAT_8001d0e8/*SDRAM*/ == 0U) {
+        _DAT_8001d0e8/*SDRAM*/ = 1U;
+        camera_hw_subsystem_mgr_new((CameraHwSubsystemMgr *)(void *)0x8001d098/*SDRAM*/);
+        prepend_to_singly_linked_list((uint32_t *)(void *)0x8000fba0/*SDRAM*/);
+    }
+    return (CameraHwSubsystemMgr *)(void *)0x8001d098/*SDRAM*/;
+}
+
+/* @k10d initialize_camera_subsystem_objects @ 0x104218d4
+ * name: verified (CameraHwSubsystemMgr vslot[2]: allocate, register 0xb8..0xca, and init 19 HW drivers)
+ * unit: hardware
+ * @end */
+void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
+{
+    cls_105a1f0c *d0  = (cls_105a1f0c *)heap_alloc((void *)0x14);
+    cls_105a2010 *d1;
+    cls_105a20cc *d2;
+    cls_105a2260 *d3;
+    cls_105a22e4 *d4;
+    cls_105a2388 *d5;
+    cls_105a2450 *d6;
+    cls_105a2524 *d7;
+    cls_105a1e3c *d8;
+    cls_105a2728 *d9;
+    cls_105a27a8 *d10;
+    cls_105a2820 *d11;
+    cls_105a28b4 *d12;
+    cls_105a2820 *d13;
+    cls_105a28b4 *d14;
+    cls_105a2928 *d15;
+    cls_105a29b4 *d16;
+    cls_105a2a34 *d17;
+    cls_1059be70 *d18;
+
+    if (d0 != (cls_105a1f0c *)0) {
+        cls_105a1f0c_new(d0);
+    }
+    self->drivers[0] = (ServiceBase *)(void *)d0;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d0, 0xb9);
+    if (self->drivers[0] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[0]);
+    }
+
+    d1 = (cls_105a2010 *)heap_alloc((void *)0x14);
+    if (d1 != (cls_105a2010 *)0) {
+        cls_105a2010_new(d1);
+    }
+    self->drivers[1] = (ServiceBase *)(void *)d1;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d1, 0xba);
+    if (self->drivers[1] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[1]);
+    }
+
+    d2 = (cls_105a20cc *)heap_alloc((void *)0x10);
+    if (d2 != (cls_105a20cc *)0) {
+        cls_105a20cc_new(d2);
+    }
+    self->drivers[2] = (ServiceBase *)(void *)d2;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d2, 0xbc);
+    if (self->drivers[2] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[2]);
+    }
+
+    d3 = (cls_105a2260 *)heap_alloc((void *)0x10);
+    if (d3 != (cls_105a2260 *)0) {
+        cls_105a2260_new(d3);
+    }
+    self->drivers[3] = (ServiceBase *)(void *)d3;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d3, 200);
+    if (self->drivers[3] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[3]);
+    }
+
+    d4 = (cls_105a22e4 *)heap_alloc((void *)0x10);
+    if (d4 != (cls_105a22e4 *)0) {
+        cls_105a22e4_new(d4);
+    }
+    self->drivers[4] = (ServiceBase *)(void *)d4;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d4, 0xbf);
+    if (self->drivers[4] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[4]);
+    }
+
+    d5 = (cls_105a2388 *)heap_alloc((void *)0x10);
+    if (d5 != (cls_105a2388 *)0) {
+        cls_105a2388_new(d5);
+    }
+    self->drivers[5] = (ServiceBase *)(void *)d5;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d5, 0xbb);
+    if (self->drivers[5] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[5]);
+    }
+
+    d6 = (cls_105a2450 *)heap_alloc((void *)0x14);
+    if (d6 != (cls_105a2450 *)0) {
+        cls_105a2450_new(d6);
+    }
+    self->drivers[6] = (ServiceBase *)(void *)d6;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d6, 0xc0);
+    if (self->drivers[6] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[6]);
+    }
+
+    d7 = (cls_105a2524 *)heap_alloc((void *)0x10);
+    if (d7 != (cls_105a2524 *)0) {
+        cls_105a2524_new(d7);
+    }
+    self->drivers[7] = (ServiceBase *)(void *)d7;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d7, 0xc9);
+    if (self->drivers[7] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[7]);
+    }
+
+    d8 = (cls_105a1e3c *)heap_alloc((void *)0x10);
+    if (d8 != (cls_105a1e3c *)0) {
+        cls_105a1e3c_new(d8);
+    }
+    self->drivers[8] = (ServiceBase *)(void *)d8;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d8, 0xc2);
+    if (self->drivers[8] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[8]);
+    }
+
+    d9 = (cls_105a2728 *)heap_alloc((void *)0x84);
+    if (d9 != (cls_105a2728 *)0) {
+        cls_105a2728_new(d9);
+    }
+    self->drivers[9] = (ServiceBase *)(void *)d9;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d9, 0xc1);
+    if (self->drivers[9] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[9]);
+    }
+
+    d10 = (cls_105a27a8 *)heap_alloc((void *)0x10);
+    if (d10 != (cls_105a27a8 *)0) {
+        cls_105a27a8_new(d10);
+    }
+    self->drivers[10] = (ServiceBase *)(void *)d10;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d10, 0xca);
+    if (self->drivers[10] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[10]);
+    }
+
+    d11 = (cls_105a2820 *)heap_alloc((void *)0x14);
+    self->drivers[11] = (ServiceBase *)(void *)d11;
+    if (d11 != (cls_105a2820 *)0) {
+        cls_105a2820_new(d11);
+        d11->field_0x10 = 0x40020000U;
+        irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[11], 0xc3);
+        service_base_vcall_init(self->drivers[11]);
+    }
+
+    d12 = (cls_105a28b4 *)heap_alloc((void *)0x14);
+    self->drivers[12] = (ServiceBase *)(void *)d12;
+    if (d12 != (cls_105a28b4 *)0) {
+        cls_105a28b4_new(d12);
+        d12->field_0x10 = 0x40020000U;
+        irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[12], 0xc4);
+        service_base_vcall_init(self->drivers[12]);
+    }
+
+    d13 = (cls_105a2820 *)heap_alloc((void *)0x14);
+    self->drivers[13] = (ServiceBase *)(void *)d13;
+    if (d13 != (cls_105a2820 *)0) {
+        cls_105a2820_new(d13);
+        d13->field_0x10 = 0x400f0000U;
+        irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[13], 0xc5);
+        service_base_vcall_init(self->drivers[13]);
+    }
+
+    d14 = (cls_105a28b4 *)heap_alloc((void *)0x14);
+    self->drivers[14] = (ServiceBase *)(void *)d14;
+    if (d14 != (cls_105a28b4 *)0) {
+        cls_105a28b4_new(d14);
+        d14->field_0x10 = 0x400f0000U;
+        irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[14], 0xc6);
+        service_base_vcall_init(self->drivers[14]);
+    }
+
+    d15 = (cls_105a2928 *)heap_alloc((void *)0x10);
+    if (d15 != (cls_105a2928 *)0) {
+        cls_105a2928_new(d15);
+    }
+    self->drivers[15] = (ServiceBase *)(void *)d15;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d15, 0xbe);
+    if (self->drivers[15] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[15]);
+    }
+
+    d16 = (cls_105a29b4 *)heap_alloc((void *)0x10);
+    if (d16 != (cls_105a29b4 *)0) {
+        cls_105a29b4_new(d16);
+    }
+    self->drivers[16] = (ServiceBase *)(void *)d16;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d16, 199);
+    if (self->drivers[16] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[16]);
+    }
+
+    d17 = (cls_105a2a34 *)heap_alloc((void *)0x10);
+    if (d17 != (cls_105a2a34 *)0) {
+        cls_105a2a34_new(d17);
+    }
+    self->drivers[17] = (ServiceBase *)(void *)d17;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d17, 0xbd);
+    if (self->drivers[17] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[17]);
+    }
+
+    d18 = (cls_1059be70 *)heap_alloc((void *)0x288);
+    if (d18 != (cls_1059be70 *)0) {
+        cls_1059be70_new(d18);
+    }
+    self->drivers[18] = (ServiceBase *)(void *)d18;
+    irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d18, 0xb8);
+    if (self->drivers[18] != (ServiceBase *)0) {
+        service_base_vcall_init(self->drivers[18]);
+    }
+}
+
+/* @k10d invoke_virtual_slot_two_on_array @ 0x10421e3e
+ * name: verified (CameraHwSubsystemMgr vslot[3]: start all 19 owned HW drivers)
+ * unit: hardware
+ * @end */
+uint32_t camera_hw_subsystem_mgr_start_drivers(CameraHwSubsystemMgr *self)
+{
+    uint32_t i;
+    for (i = 0U; i < CAMERA_HW_DRIVER_COUNT; i++) {
+        service_base_vcall_start(self->drivers[i]);
+    }
+    return 1U;
+}
+
+/* @k10d release_twelve_object_slots @ 0x10421fee
+ * name: verified (CameraHwSubsystemMgr vslot[4]: stop, delete, and clear all 19 owned HW drivers)
+ * unit: hardware
+ * @end */
+void camera_hw_subsystem_mgr_stop_drivers(CameraHwSubsystemMgr *self)
+{
+    uint32_t i;
+    for (i = 0U; i < CAMERA_HW_DRIVER_COUNT; i++) {
+        if (self->drivers[i] != (ServiceBase *)0) {
+            service_base_vcall_stop(self->drivers[i]);
+        }
+        if (self->drivers[i] != (ServiceBase *)0) {
+            service_base_vcall_delete(self->drivers[i], 3U);
+        }
+        self->drivers[i] = (ServiceBase *)0;
+    }
+}
+
+/* @k10d empty_virtual_slot5_104224d0 @ 0x104224d0
+ * name: verified (CameraHwSubsystemMgr vslot[5]: no-op hook, bare ret preserves r4)
+ * unit: hardware
+ * @end */
+uint32_t camera_hw_subsystem_mgr_on_reset(CameraHwSubsystemMgr *self)
+{
+    return (uint32_t)(uintptr_t)self;
+}
+
+/* @k10d cls_1059d568_new @ 0x104224d2
+ * name: verified (CameraHwSubsystemMgr ctor; SubsystemBase + 19 NULL driver slots, vtable 0x1059d568)
+ * unit: hardware
+ * @end */
+CameraHwSubsystemMgr *camera_hw_subsystem_mgr_new(CameraHwSubsystemMgr *self)
+{
+    if ((self != (CameraHwSubsystemMgr *)0) ||
+        (self = (CameraHwSubsystemMgr *)heap_alloc((void *)sizeof(CameraHwSubsystemMgr)),
+         self != (CameraHwSubsystemMgr *)0)) {
+        uint32_t i;
+        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        self->vtable = (uint32_t)(void *)0x1059d568/*ROM*/;
+        for (i = 0U; i < CAMERA_HW_DRIVER_COUNT; i++) {
+            self->drivers[i] = (ServiceBase *)0;
+        }
+    }
+    return self;
+}
+
+/* @k10d cls_1059d568_delete @ 0x10422554
+ * name: verified (CameraHwSubsystemMgr deleting dtor; deletes all 19 owned HW drivers and SubsystemBase)
+ * unit: hardware
+ * @end */
+void camera_hw_subsystem_mgr_delete(CameraHwSubsystemMgr *self, uint32_t flags)
+{
+    if (self != (CameraHwSubsystemMgr *)0) {
+        uint32_t i;
+        self->vtable = (uint32_t)(void *)0x1059d568/*ROM*/;
+        for (i = 0U; i < CAMERA_HW_DRIVER_COUNT; i++) {
+            if (self->drivers[i] != (ServiceBase *)0) {
+                service_base_vcall_delete(self->drivers[i], 3U);
+            }
+        }
+        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}

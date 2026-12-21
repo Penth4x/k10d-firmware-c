@@ -2593,15 +2593,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059d568_delete
+	.DATA.L	_camera_hw_subsystem_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_camera_subsystem_objects
+	.DATA.L	_camera_hw_subsystem_mgr_init_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_array
+	.DATA.L	_camera_hw_subsystem_mgr_start_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_release_twelve_object_slots
+	.DATA.L	_camera_hw_subsystem_mgr_stop_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_104224d0
+	.DATA.L	_camera_hw_subsystem_mgr_on_reset
 	.SECTION	VT_1059d598, CONST, LOCATE=0x1059d598
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

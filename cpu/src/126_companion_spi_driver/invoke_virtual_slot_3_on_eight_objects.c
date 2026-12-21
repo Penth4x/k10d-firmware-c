@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_hw_subsystem_mgr.h"
 #include "usb_hdc_subsystem.h"
 
 void invoke_virtual_slot_3_on_eight_objects(uint32_t param_x0, uint32_t param_x1)
@@ -16,7 +17,7 @@ void invoke_virtual_slot_3_on_eight_objects(uint32_t param_x0, uint32_t param_x1
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)get_or_init_singleton_object_104468ae();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
-  piVar1 = (int *)get_or_init_sram_object_1042189c();
+  piVar1 = (int *)camera_hw_subsystem_mgr_get_instance();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
   piVar1 = (int *)initialize_singleton_object_10445b64();
   (((vtbl_entry*)(*piVar1))[3].fn)((int)piVar1 + (int)((vtbl_entry*)(*piVar1))[3].adj,0);
