@@ -24,8 +24,8 @@ uint32_t get_value_if_flag_set_1042fdbe(uint32_t param_1)
   iVar1 = get_or_init_cached_value(param_1,2);
   uVar2 = 0;
   if (iVar1 != 0) {
-    iVar1 = script_runner_mgr_get_instance();
-    uVar2 = script_runner_task_has_script(*(int *)(iVar1 + 4));
+    ScriptRunnerMgr *mgr = script_runner_mgr_get_instance();
+    uVar2 = script_runner_task_has_script(mgr->task);
   }
   return uVar2;
 }

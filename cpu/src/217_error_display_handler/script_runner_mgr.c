@@ -10,15 +10,14 @@
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t script_runner_mgr_get_instance(void)
-
+ScriptRunnerMgr *script_runner_mgr_get_instance(void)
 {
   if (_DAT_8004929c/*SDRAM*/ == 0) {
     _DAT_8004929c/*SDRAM*/ = 1;
-    script_runner_mgr_new((cls_105b857c *)0x80049294/*SDRAM*/);
+    script_runner_mgr_new((ScriptRunnerMgr *)0x80049294/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x80010714/*SDRAM*/);
   }
-  return 0x80049294/*SDRAM*/;
+  return (ScriptRunnerMgr *)0x80049294/*SDRAM*/;
 }
 
 /* @k10d init_object_with_heap_alloc_104b511e @ 0x104b511e
@@ -35,17 +34,16 @@ uint32_t script_runner_mgr_get_instance(void)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_mgr_start(cls_105b857c *param_1)
-
+void script_runner_mgr_start(ScriptRunnerMgr *self)
 {
-  cls_105b8354 *pcVar1;
-  
-  pcVar1 = (cls_105b8354 *)heap_alloc((void *)0x78);
-  param_1->field_0x4 = (uintptr_t)((void *)pcVar1);
-  if (pcVar1 != (cls_105b8354 *)0x0) {
+  ScriptRunnerTask *pcVar1;
+
+  pcVar1 = (ScriptRunnerTask *)heap_alloc((void *)0x78);
+  self->task = pcVar1;
+  if (pcVar1 != (ScriptRunnerTask *)0x0) {
     script_runner_task_new(pcVar1);
-    (((vtbl_entry*)(pcVar1->field_0x0))[2].fn)
-              ((void *)((int)&pcVar1->field_0x0 + (int)((vtbl_entry*)(pcVar1->field_0x0))[2].adj),0);
+    (((vtbl_entry *)(pcVar1->vtable_00))[2].fn)
+              ((void *)((int)&pcVar1->vtable_00 + (int)((vtbl_entry *)(pcVar1->vtable_00))[2].adj), 0);
   }
   return;
 }
@@ -62,14 +60,13 @@ void script_runner_mgr_start(cls_105b857c *param_1)
  *   adjusted object pointer and the integer 0. It always returns 1. No camera-specific
  *   subsystem is identifiable from the code alone.
  * @end */
-uint32_t script_runner_mgr_step(cls_105b857c *param_1)
-
+uint32_t script_runner_mgr_step(ScriptRunnerMgr *self)
 {
   int *piVar1;
-  
-  piVar1 = (int *)param_1->field_0x4;
+
+  piVar1 = (int *)self->task;
   if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[3].fn)((void *)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1),0);
+    (((vtbl_entry *)(*piVar1))[3].fn)((void *)((int)((vtbl_entry *)(*piVar1))[3].adj + (int)piVar1), 0);
   }
   return 1;
 }
@@ -87,20 +84,19 @@ uint32_t script_runner_mgr_step(cls_105b857c *param_1)
  *   This is virtual slot 4 of cls_105b857c and is called by the class's deleting
  *   destructor, consistent with a cleanup/release of an owned sub-object.
  * @end */
-void script_runner_mgr_stop(cls_105b857c *param_1)
-
+void script_runner_mgr_stop(ScriptRunnerMgr *self)
 {
   int *piVar1;
-  
-  piVar1 = (int *)param_1->field_0x4;
+
+  piVar1 = (int *)self->task;
   if (piVar1 != (int *)0x0) {
-    (((vtbl_entry*)(*piVar1))[4].fn)((void *)((int)((vtbl_entry*)(*piVar1))[4].adj + (int)piVar1));
-    piVar1 = (int *)param_1->field_0x4;
+    (((vtbl_entry *)(*piVar1))[4].fn)((void *)((int)((vtbl_entry *)(*piVar1))[4].adj + (int)piVar1));
+    piVar1 = (int *)self->task;
     if (piVar1 != (int *)0x0) {
-      (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
+      (((vtbl_entry *)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1), 3);
     }
   }
-  param_1->field_0x4 = (uintptr_t)((void *)0x0);
+  self->task = (ScriptRunnerTask *)0x0;
   return;
 }
 
@@ -116,10 +112,9 @@ void script_runner_mgr_stop(cls_105b857c *param_1)
  *   specific role of kernel_diag_taskstack is unknown, so the camera subsystem cannot be
  *   determined.
  * @end */
-void script_runner_mgr_diag_stack(cls_105b857c *param_1)
-
+void script_runner_mgr_diag_stack(ScriptRunnerMgr *self)
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
+  kernel_diag_taskstack(&self->task->task);
   return;
 }
 
@@ -132,16 +127,15 @@ void script_runner_mgr_diag_stack(cls_105b857c *param_1)
  * summary:
  *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105b857c; returns param_1
  * @end */
-cls_1059e380 * script_runner_mgr_new(cls_105b857c *param_1)
-
+ScriptRunnerMgr *script_runner_mgr_new(ScriptRunnerMgr *self)
 {
-  if ((param_1 != (cls_105b857c *)0x0) ||
-     (param_1 = (cls_105b857c *)heap_alloc((void *)8), (cls_1059e380 *)param_1 != (cls_1059e380 *)0x0)) {
-    cls_1059e380_new((cls_1059e380 *)param_1);
-    ((cls_1059e380 *)param_1)->field_0x0 = (uint32_t)&DAT_105b857c/*ROM*/;
-    ((cls_1059e380 *)param_1)->field1_0x4 = (uint32_t)(void *)0x0;
+  if ((self != (ScriptRunnerMgr *)0x0) ||
+     (self = (ScriptRunnerMgr *)heap_alloc((void *)8), self != (ScriptRunnerMgr *)0x0)) {
+    cls_1059e380_new((cls_1059e380 *)self);
+    self->vtable = (uint32_t)&DAT_105b857c/*ROM*/;
+    self->task = (ScriptRunnerTask *)0x0;
   }
-  return (cls_1059e380 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b857c_delete @ 0x104b521a
@@ -153,15 +147,14 @@ cls_1059e380 * script_runner_mgr_new(cls_105b857c *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b857c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void script_runner_mgr_delete(cls_105b857c *param_1,uint param_2)
-
+void script_runner_mgr_delete(ScriptRunnerMgr *self, uint param_2)
 {
-  if (param_1 != (cls_105b857c *)0x0) {
-    param_1->field_0x0 = (uint)&DAT_105b857c/*ROM*/;
-    script_runner_mgr_stop(param_1);
-    reset_vtable_and_free_if_owned_1042792a(&param_1->field_0x0,0);
+  if (self != (ScriptRunnerMgr *)0x0) {
+    self->vtable = (uint)&DAT_105b857c/*ROM*/;
+    script_runner_mgr_stop(self);
+    reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

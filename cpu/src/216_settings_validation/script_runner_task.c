@@ -15,31 +15,31 @@
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 
-cls_1059e128 * script_runner_task_new(cls_105b8354 *param_1)
-
+ScriptRunnerTask *script_runner_task_new(ScriptRunnerTask *self)
 {
-  if ((param_1 != (cls_105b8354 *)0x0) || (param_1 = (cls_105b8354 *)heap_alloc((void *)0x78), (cls_1059e128 *)param_1 != (cls_1059e128 *)0x0)) {
-    cls_1059e128_new((cls_1059e128 *)param_1);
-    cls_105a2a8c_new((cls_105a2a8c *)&((cls_1059e128 *)param_1)->field_0x40);
-    cls_105a2ab0_new((cls_105a2ab0 *)&((cls_1059e128 *)param_1)->field_0x48);
-    ((cls_1059e128 *)param_1)->field_0x0 = (uintptr_t)(&DAT_105b8354/*ROM*/);
-    ((uint32_t *)&((((cls_1059e128 *)param_1)->field_0x4)))[0] = (uint32_t)(&DAT_105b841c/*ROM*/);
-    ((cls_1059e128 *)param_1)->field_0x18 = (uintptr_t)(&DAT_105b843c/*ROM*/);
-    ((cls_1059e128 *)param_1)->field_0x2c = (uintptr_t)(&DAT_105b846c/*ROM*/);
-    ((uint32_t *)&((((cls_1059e128 *)param_1)->field_0x30)))[0] = (uint32_t)(&DAT_105b8484/*ROM*/);
-    ((cls_1059e128 *)param_1)->field_0x34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
-    ((cls_1059e128 *)param_1)->field_0x44 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
-    ((cls_1059e128 *)param_1)->field_0x50 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
-    ((cls_1059e128 *)param_1)->field_0x54 = 0;
-    ((cls_1059e128 *)param_1)->field_0x58 = 0;
-    *(uint32_t *)&((cls_1059e128 *)param_1)->field_0x5c = 0;
-    ((cls_1059e128 *)param_1)->field_0x60 = 0;
-    cls_105a2af8_new((cls_105a2af8 *)&((cls_1059e128 *)param_1)->field46_0x64);
-    ((cls_1059e128 *)param_1)->field_0x6c = 0;
-    ((cls_1059e128 *)param_1)->field_0x70 = (uintptr_t)((uint32_t *)0x0);
-    ((cls_1059e128 *)param_1)->field_0x74 = (uintptr_t)((int *)0x0);
+  if ((self != (ScriptRunnerTask *)0x0) ||
+     (self = (ScriptRunnerTask *)heap_alloc((void *)0x78), self != (ScriptRunnerTask *)0x0)) {
+    cls_1059e128_new((cls_1059e128 *)self);
+    cls_105a2a8c_new(&self->timer_obj);
+    cls_105a2ab0_new(&self->msg_box);
+    self->vtable_00 = (uintptr_t)(&DAT_105b8354/*ROM*/);
+    self->vtable_04 = (uint32_t)(&DAT_105b841c/*ROM*/);
+    self->vtable_18 = (uintptr_t)(&DAT_105b843c/*ROM*/);
+    self->task.field_0x10 = (uintptr_t)(&DAT_105b846c/*ROM*/);
+    self->vtable_30 = (uint32_t)(&DAT_105b8484/*ROM*/);
+    self->vtable_34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
+    self->timer_obj.field_0x4 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
+    self->msg_box.field_0x8 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
+    self->pending_mode = 0;
+    self->engine = (void *)0x0;
+    self->parser = (void *)0x0;
+    self->loader = (void *)0x0;
+    cls_105a2af8_new(&self->evt_flag);
+    self->script_buf = (void *)0x0;
+    self->work_buf_a = (void *)0x0;
+    self->work_buf_b = (void *)0x0;
   }
-  return (cls_1059e128 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b8354_delete @ 0x104b48a0
@@ -54,24 +54,23 @@ cls_1059e128 * script_runner_task_new(cls_105b8354 *param_1)
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_delete(cls_105b8354 *param_1,uint param_2)
-
+void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
 {
-  if (param_1 != (cls_105b8354 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)(&DAT_105b8354/*ROM*/);
-    ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)(&DAT_105b841c/*ROM*/);
-    param_1->field_0x18 = (uintptr_t)(&DAT_105b843c/*ROM*/);
-    param_1->field_0x2c = (uintptr_t)(&DAT_105b846c/*ROM*/);
-    ((uint32_t *)&(param_1->field_0x30))[0] = (uint32_t)(&DAT_105b8484/*ROM*/);
-    param_1->field_0x34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
-    param_1->field_0x44 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
-    param_1->field_0x50 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
-    cls_105a2af8_delete(&param_1->field_0x64,2);
-    cls_105a2ab0_delete(&param_1->field_0x48,0);
-    cls_105a2a8c_delete(&param_1->field_0x40,0);
-    cls_1059e128_delete((cls_1059e128 *)param_1,0);
+  if (self != (ScriptRunnerTask *)0x0) {
+    self->vtable_00 = (uintptr_t)(&DAT_105b8354/*ROM*/);
+    self->vtable_04 = (uint32_t)(&DAT_105b841c/*ROM*/);
+    self->vtable_18 = (uintptr_t)(&DAT_105b843c/*ROM*/);
+    self->task.field_0x10 = (uintptr_t)(&DAT_105b846c/*ROM*/);
+    self->vtable_30 = (uint32_t)(&DAT_105b8484/*ROM*/);
+    self->vtable_34 = (uintptr_t)(&DAT_105b84a4/*ROM*/);
+    self->timer_obj.field_0x4 = (uintptr_t)(&DAT_105b84e4/*ROM*/);
+    self->msg_box.field_0x8 = (uintptr_t)(&DAT_105b84fc/*ROM*/);
+    cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
+    cls_105a2ab0_delete((uint32_t *)&self->msg_box, 0);
+    cls_105a2a8c_delete((uint32_t *)&self->timer_obj, 0);
+    cls_1059e128_delete((cls_1059e128 *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -93,23 +92,22 @@ void script_runner_task_delete(cls_105b8354 *param_1,uint param_2)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-uint32_t script_runner_task_init(cls_105b8354 *param_1)
-
+uint32_t script_runner_task_init(ScriptRunnerTask *self)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  alloc_pool_and_init_task(&param_1->base_105a2c1c,0xf,0x1000,4);
-  wait_flg_obj(&param_1->field_0x64,0);
+
+  alloc_pool_and_init_task(&self->task, 0xf, 0x1000, 4);
+  wait_flg_obj((uint32_t *)&self->evt_flag, 0);
   uVar1 = get_or_init_sram_buffer_104b7278();
-  param_1->field_0x58 = uVar1;
+  self->engine = (void *)(uintptr_t)uVar1;
   uVar1 = get_or_init_ram_buffer_104b590a();
-  *(uint32_t *)&param_1->field_0x5c = uVar1;
+  self->parser = (void *)(uintptr_t)uVar1;
   uVar1 = get_or_init_sram_buffer_104b55a6();
-  param_1->field_0x60 = uVar1;
-  create_kernel_object(&param_1->field_0x40);
-  iVar2 = FUN_104b687e((int)(*(uint32_t *)&param_1->field_0x5c));
-  create_message_box_104594ea(&param_1->field_0x48,iVar2);
+  self->loader = (void *)(uintptr_t)uVar1;
+  create_kernel_object((uint32_t *)&self->timer_obj);
+  iVar2 = FUN_104b687e((int)(uintptr_t)self->parser);
+  create_message_box_104594ea((uint32_t *)&self->msg_box, iVar2);
   return 1;
 }
 
@@ -133,10 +131,10 @@ uint32_t script_runner_task_stub_one_a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t script_runner_task_noop_a(uint32_t param_1)
+ScriptRunnerTask *script_runner_task_noop_a(ScriptRunnerTask *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d call_function_with_offset_0x5c @ 0x104b49c8
@@ -145,10 +143,9 @@ uint32_t script_runner_task_noop_a(uint32_t param_1)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_reset_parser(cls_105b8354 *param_1)
-
+void script_runner_task_reset_parser(ScriptRunnerTask *self)
 {
-  FUN_104b5c0c((int)(*(uint32_t *)&param_1->field_0x5c));
+  FUN_104b5c0c((int)(uintptr_t)self->parser);
   return;
 }
 
@@ -158,10 +155,9 @@ void script_runner_task_reset_parser(cls_105b8354 *param_1)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_signal_step(cls_105b8354 *param_1)
-
+void script_runner_task_signal_step(ScriptRunnerTask *self)
 {
-  set_flg_obj((uint32_t *)&param_1->field_0x64, 0x2);
+  set_flg_obj((uint32_t *)&self->evt_flag, 0x2);
   return;
 }
 
@@ -197,10 +193,9 @@ uint32_t script_runner_task_stub_one_c(void)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_tick_engine(cls_105b8354 *param_1)
-
+void script_runner_task_tick_engine(ScriptRunnerTask *self)
 {
-  FUN_104b73c6((int)(param_1->field_0x58));
+  FUN_104b73c6((int)(uintptr_t)self->engine);
   return;
 }
 
@@ -210,11 +205,10 @@ void script_runner_task_tick_engine(cls_105b8354 *param_1)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-uint32_t script_runner_task_post_mode(cls_105b8354 *param_1,uint32_t param_2)
-
+uint32_t script_runner_task_post_mode(ScriptRunnerTask *self, uint32_t mode)
 {
-  param_1->field_0x54 = param_2;
-  set_flg_obj((uint32_t *)&param_1->field_0x64, 0x4);
+  self->pending_mode = mode;
+  set_flg_obj((uint32_t *)&self->evt_flag, 0x4);
   return 1;
 }
 
@@ -244,12 +238,11 @@ uint32_t script_runner_task_stub_zero(void)
  *   by this function. The specific role of the data at offset 0x60 and the helper function
  *   is unknown.
  * @end */
-uint32_t script_runner_task_has_script(int param_1)
-
+uint32_t script_runner_task_has_script(ScriptRunnerTask *self)
 {
   uint32_t uVar1;
-  
-  uVar1 = call_helper_with_two_args_104b55d8((int *)(uint32_t)(*(uint32_t *)(param_1 + 0x60)));
+
+  uVar1 = call_helper_with_two_args_104b55d8((int *)self->loader);
   return uVar1;
 }
 
@@ -260,10 +253,10 @@ uint32_t script_runner_task_has_script(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t script_runner_task_noop_b(uint32_t param_1)
+ScriptRunnerTask *script_runner_task_noop_b(ScriptRunnerTask *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d call_helper_with_field_0x58 @ 0x104b4a3e
@@ -279,10 +272,9 @@ uint32_t script_runner_task_noop_b(uint32_t param_1)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_clear_engine_flag(cls_105b8354 *param_1)
-
+void script_runner_task_clear_engine_flag(ScriptRunnerTask *self)
 {
-  clear_byte_at_offset_0x40(param_1->field_0x58);
+  clear_byte_at_offset_0x40((uint32_t)(uintptr_t)self->engine);
   return;
 }
 
@@ -293,10 +285,10 @@ void script_runner_task_clear_engine_flag(cls_105b8354 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t script_runner_task_noop_c(uint32_t param_1)
+ScriptRunnerTask *script_runner_task_noop_c(ScriptRunnerTask *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d poll_state_machine_until_done @ 0x104b4a52
@@ -316,33 +308,32 @@ uint32_t script_runner_task_noop_c(uint32_t param_1)
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_run(cls_105b8354 *param_1)
-
+void script_runner_task_run(ScriptRunnerTask *self)
 {
   uint *puVar1;
   void *pvVar2;
   uint uVar3;
   uint uStack_c;
-  
+
   uVar3 = 1;
-  script_runner_task_prepare((int)(param_1),(uint32_t)(((uint32_t *)&(param_1->field_0x4))[1]));
+  script_runner_task_prepare(self, self->field_08);
   uStack_c = 0;
   do {
     puVar1 = &uStack_c;
     pvVar2 = (void *)((uintptr_t)(_DAT_105a2af0/*ROM*/));
-    eventflag_wai_flg((uint32_t *)&param_1->field_0x64,7,&uStack_c,(int)_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg(&param_1->field_0x64,uStack_c);
+    eventflag_wai_flg((uint32_t *)&self->evt_flag, 7, &uStack_c, (int)_DAT_105a2af0/*ROM*/);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag, uStack_c);
     if ((uStack_c & 1) != 0) break;
     if ((uStack_c & 2) == 0) {
       if ((uStack_c & 4) != 0) {
-        uVar3 = script_runner_task_handle_mode((int)(param_1));
+        uVar3 = script_runner_task_handle_mode(self);
       }
     }
     else {
-      uVar3 = script_runner_task_dispatch_opcode((int)param_1,(uint32_t)(0),(uint32_t)(puVar1),(void *)(pvVar2));
+      uVar3 = script_runner_task_dispatch_opcode(self, (uint32_t)0, (uint32_t)(uintptr_t)puVar1, pvVar2);
     }
   } while (uVar3 != 0);
-  script_runner_task_cleanup((int)(param_1),(uint32_t)(0));
+  script_runner_task_cleanup(self, (uint32_t)0);
   return;
 }
 
@@ -352,10 +343,9 @@ void script_runner_task_run(cls_105b8354 *param_1)
  * @end */
 /* WARNING: Struct "cls_105b8354": ignoring overlapping field "field_0x8" */
 
-void script_runner_task_signal_stop(cls_105b8354 *param_1)
-
+void script_runner_task_signal_stop(ScriptRunnerTask *self)
 {
-  set_flg_obj((uint32_t *)&param_1->field_0x64, 0x1);
+  set_flg_obj((uint32_t *)&self->evt_flag, 0x1);
   return;
 }
 
@@ -366,10 +356,10 @@ void script_runner_task_signal_stop(cls_105b8354 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t script_runner_task_noop_d(uint32_t param_1)
+ScriptRunnerTask *script_runner_task_noop_d(ScriptRunnerTask *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self;
 }
 
 /* @k10d call_two_helpers_on_struct_104b4ae0 @ 0x104b4ae0
@@ -384,11 +374,10 @@ uint32_t script_runner_task_noop_d(uint32_t param_1)
  *   performs no other operations or state modifications. The specific roles of the callees
  *   and the object structure are not provided.
  * @end */
-void script_runner_task_start_timer(int param_1,int param_2)
-
+void script_runner_task_start_timer(ScriptRunnerTask *self, int param_2)
 {
-  clear_struct_field_at_0x6c(*(uint32_t *)(param_1 + 0x5c));
-  check_heap_alloc_success((int *)(param_1 + 0x40),param_2);
+  clear_struct_field_at_0x6c((uint32_t)(uintptr_t)self->parser);
+  check_heap_alloc_success((int *)&self->timer_obj, param_2);
   return;
 }
 
@@ -402,10 +391,9 @@ void script_runner_task_start_timer(int param_1,int param_2)
  *   check_kernel_object_id_valid. No other operations, no globals touched. The callee's
  *   role is unknown, so no subsystem can be inferred.
  * @end */
-void script_runner_task_stop_timer(int param_1)
-
+void script_runner_task_stop_timer(ScriptRunnerTask *self)
 {
-  check_kernel_object_id_valid((int *)(param_1 + 0x40));
+  check_kernel_object_id_valid((int *)&self->timer_obj);
   return;
 }
 
@@ -419,12 +407,11 @@ void script_runner_task_stop_timer(int param_1)
  *   with param_2 to manage_kernel_object_handle. It returns the boolean result of that
  *   callee directly. No other operations or side effects are visible in the pseudocode.
  * @end */
-bool script_runner_task_start_msg_box(int param_1,int param_2)
-
+bool script_runner_task_start_msg_box(ScriptRunnerTask *self, int param_2)
 {
   bool bVar1;
-  
-  bVar1 = manage_kernel_object_handle((int *)(param_1 + 0x48),param_2);
+
+  bVar1 = manage_kernel_object_handle((int *)&self->msg_box, param_2);
   return bVar1;
 }
 
@@ -432,10 +419,9 @@ bool script_runner_task_start_msg_box(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 216_settings_validation (unit names are model-proposed)
  * @end */
-void script_runner_task_stop_msg_box(int param_1)
-
+void script_runner_task_stop_msg_box(ScriptRunnerTask *self)
 {
-  FUN_10459608((int *)(param_1 + 0x48));
+  FUN_10459608((int *)&self->msg_box);
   return;
 }
 
@@ -443,30 +429,29 @@ void script_runner_task_stop_msg_box(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 216_settings_validation (unit names are model-proposed)
  * @end */
-void script_runner_task_prepare(int param_1, uint32_t param_x1)
-
+void script_runner_task_prepare(ScriptRunnerTask *self, uint32_t param_x1)
 {
   uint32_t uVar1;
   void *pvVar2;
   int iVar3;
-  
-  clear_byte_at_offset_0x40(*(uint32_t *)(param_1 + 0x58));
-  script_runner_task_load_script(param_1);
-  uVar1 = FUN_104b687e((int)(*(uint32_t *)(param_1 + 0x5c)));
-  script_runner_task_start_msg_box(param_1,uVar1);
+
+  clear_byte_at_offset_0x40((uint32_t)(uintptr_t)self->engine);
+  script_runner_task_load_script(self);
+  uVar1 = FUN_104b687e((int)(uintptr_t)self->parser);
+  script_runner_task_start_msg_box(self, uVar1);
   pvVar2 = (void *)get_system_heap();
-  uVar1 = mempool_get_block(pvVar2,(void *)0x96000,0);
-  *(uint32_t *)(param_1 + 0x70) = uVar1;
+  uVar1 = mempool_get_block(pvVar2, (void *)0x96000, 0);
+  self->work_buf_a = (void *)(uintptr_t)uVar1;
   pvVar2 = (void *)get_system_heap();
-  iVar3 = mempool_get_block(pvVar2,(void *)0x96000,0);
-  *(int *)(param_1 + 0x74) = iVar3;
-  if ((*(int *)(param_1 + 0x70) == 0) || (iVar3 == 0)) {
-    call_helper_with_0x50000(param_1,0);
+  iVar3 = mempool_get_block(pvVar2, (void *)0x96000, 0);
+  self->work_buf_b = (void *)(uintptr_t)iVar3;
+  if ((self->work_buf_a == (void *)0x0) || (iVar3 == 0)) {
+    call_helper_with_0x50000((uint32_t)(uintptr_t)self, 0);
   }
   else {
-    call_two_helpers_on_field_104b59c8(*(uint32_t *)(param_1 + 0x5c),*(uint32_t *)(param_1 + 0x70),(uint32_t)iVar3);
+    call_two_helpers_on_field_104b59c8((uint32_t)(uintptr_t)self->parser, (uint32_t)(uintptr_t)self->work_buf_a, (uint32_t)iVar3);
   }
-  init_shutter_trigger_state((uint32_t *)(*(uint32_t *)(param_1 + 0x5c)));
+  init_shutter_trigger_state((uint32_t *)self->parser);
   return;
 }
 
@@ -474,26 +459,25 @@ void script_runner_task_prepare(int param_1, uint32_t param_x1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 216_settings_validation (unit names are model-proposed)
  * @end */
-void script_runner_task_cleanup(int param_1, uint32_t param_x1)
-
+void script_runner_task_cleanup(ScriptRunnerTask *self, uint32_t param_x1)
 {
   void *pvVar1;
-  
-  call_three_init_helpers_104b6972((uint32_t *)(*(uint32_t *)(param_1 + 0x5c)));
-  script_runner_task_stop_msg_box(param_1);
-  clear_byte_at_offset_0x40(*(uint32_t *)(param_1 + 0x58));
-  call_helper_with_second_field_104b59ec(*(uint32_t *)(param_1 + 0x5c));
+
+  call_three_init_helpers_104b6972((uint32_t *)self->parser);
+  script_runner_task_stop_msg_box(self);
+  clear_byte_at_offset_0x40((uint32_t)(uintptr_t)self->engine);
+  call_helper_with_second_field_104b59ec((uint32_t)(uintptr_t)self->parser);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,*(void **)(param_1 + 0x70));
+  mempool_release_block(pvVar1, self->work_buf_a);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,*(void **)(param_1 + 0x74));
-  *(uint32_t *)(param_1 + 0x70) = 0;
-  *(uint32_t *)(param_1 + 0x74) = 0;
-  if (*(int *)(param_1 + 0x6c) != 0) {
-    heap_free_2(*(void **)(param_1 + 0x6c));
-    *(uint32_t *)(param_1 + 0x6c) = 0;
+  mempool_release_block(pvVar1, self->work_buf_b);
+  self->work_buf_a = (void *)0x0;
+  self->work_buf_b = (void *)0x0;
+  if (self->script_buf != (void *)0x0) {
+    heap_free_2(self->script_buf);
+    self->script_buf = (void *)0x0;
   }
-  call_helper_with_0x50000(param_1,0);
+  call_helper_with_0x50000((uint32_t)(uintptr_t)self, 0);
   return;
 }
 
@@ -501,33 +485,31 @@ void script_runner_task_cleanup(int param_1, uint32_t param_x1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 216_settings_validation (unit names are model-proposed)
  * @end */
-uint32_t script_runner_task_load_script(int param_1)
-
+uint32_t script_runner_task_load_script(ScriptRunnerTask *self)
 {
   int iVar1;
   uint32_t uVar2;
   uint uStack_c;
-  
+
   uStack_c = 0;
-  FUN_104b5942((int)(*(uint32_t *)(param_1 + 0x5c)));
-  iVar1 = query_object_via_virtual_call_104b56da((int *)(*(uint32_t *)(param_1 + 0x60)),(uint32_t *)(&uStack_c));
+  FUN_104b5942((int)(uintptr_t)self->parser);
+  iVar1 = query_object_via_virtual_call_104b56da((int *)self->loader, (uint32_t *)(&uStack_c));
   if (uStack_c < 0x4e21) {
     if (iVar1 != 0) {
       uVar2 = heap_alloc_2(uStack_c + 1);
-      *(uint32_t *)(param_1 + 0x6c) = uVar2;
-      uVar2 = invoke_virtual_write_and_cleanup((int *)(*(uint32_t *)(param_1 + 0x60)),(int)(uVar2),(int)(uStack_c));
-      FUN_104b5c4e
-                (*(uint32_t *)(param_1 + 0x5c),*(uint32_t *)(param_1 + 0x6c),uStack_c);
-      parse_colon_delimited_fields(*(uint32_t *)(param_1 + 0x5c));
-      FUN_104b5d02((int)(*(uint32_t *)(param_1 + 0x5c)));
-      FUN_104b5fe6((int)(*(uint32_t *)(param_1 + 0x5c)), (uint32_t)(0));
+      self->script_buf = (void *)(uintptr_t)uVar2;
+      uVar2 = invoke_virtual_write_and_cleanup((int *)self->loader, (int)(uVar2), (int)(uStack_c));
+      FUN_104b5c4e((uint32_t)(uintptr_t)self->parser, (uint32_t)(uintptr_t)self->script_buf, uStack_c);
+      parse_colon_delimited_fields((uint32_t)(uintptr_t)self->parser);
+      FUN_104b5d02((int)(uintptr_t)self->parser);
+      FUN_104b5fe6((int)(uintptr_t)self->parser, (uint32_t)(0));
       return uVar2;
     }
   }
   else {
-    call_helper_with_value_0x91(*(uint32_t *)(param_1 + 0x5c));
+    call_helper_with_value_0x91((uint32_t)(uintptr_t)self->parser);
   }
-  call_helper_with_0x50000(param_1,0);
+  call_helper_with_0x50000((uint32_t)(uintptr_t)self, 0);
   return 0;
 }
 
@@ -545,8 +527,7 @@ uint32_t script_runner_task_load_script(int param_1)
  *   contiguous block of functions (0x104b4e22-0x104b50c8) suggesting a unified
  *   event/message dispatch mechanism.
  * @end */
-uint script_runner_task_dispatch_opcode(int param_1,uint32_t param_2,uint32_t param_3,void *param_4)
-
+uint script_runner_task_dispatch_opcode(ScriptRunnerTask *self, uint32_t param_2, uint32_t param_3, void *param_4)
 {
   int iVar1;
   uint uVar2;
@@ -559,84 +540,84 @@ uint script_runner_task_dispatch_opcode(int param_1,uint32_t param_2,uint32_t pa
   } frame_;
   frame_.iStack_c = 0;
   piVar4 = &frame_.iStack_c;
-  iVar1 = parse_and_store_error_code(*(int *)(param_1 + 0x5c),frame_.auStack_5c,piVar4);
+  iVar1 = parse_and_store_error_code((int)(uintptr_t)self->parser, frame_.auStack_5c, piVar4);
   if (iVar1 == 0) {
     switch(frame_.iStack_c) {
     case 0:
-      uVar2 = script_runner_task_op_end_0(param_1);
+      uVar2 = script_runner_task_op_end_0(self);
       break;
     case 1:
-      uVar2 = script_runner_task_op_end_1(param_1);
+      uVar2 = script_runner_task_op_end_1(self);
       break;
     case 2:
-      uVar2 = script_runner_task_op_status_sync(param_1);
+      uVar2 = script_runner_task_op_status_sync(self);
       break;
     case 3:
-      uVar2 = script_runner_task_op_counter(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_counter(self, frame_.auStack_5c);
       break;
     case 4:
-      bVar3 = script_runner_task_op_match_verb(param_1,frame_.auStack_5c);
+      bVar3 = script_runner_task_op_match_verb(self, frame_.auStack_5c);
       uVar2 = (uint)bVar3;
       break;
     case 5:
-      uVar2 = script_runner_task_op_cond_call(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_cond_call(self, frame_.auStack_5c);
       break;
     case 6:
-      uVar2 = script_runner_task_op_clear_state(param_1);
+      uVar2 = script_runner_task_op_clear_state(self);
       break;
     case 7:
-      uVar2 = script_runner_task_op_step_range(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_step_range(self, frame_.auStack_5c);
       break;
     case 8:
-      uVar2 = script_runner_task_op_parse_path(param_1,frame_.auStack_5c,piVar4,param_4);
+      uVar2 = script_runner_task_op_parse_path(self, frame_.auStack_5c, piVar4, param_4);
       break;
     case 9:
-      uVar2 = script_runner_task_op_set_byte_20(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_set_byte_20(self, frame_.auStack_5c);
       break;
     case 10:
-      uVar2 = script_runner_task_op_set_field_24(param_1,(uint)frame_.auStack_5c);
+      uVar2 = script_runner_task_op_set_field_24(self, (uint)(uintptr_t)frame_.auStack_5c);
       break;
     case 0xb:
-      uVar2 = script_runner_task_op_repeat_shutter(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_repeat_shutter(self, (char *)frame_.auStack_5c);
       break;
     case 0xc:
-      uVar2 = script_runner_task_op_compound_assign(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_compound_assign(self, (char *)frame_.auStack_5c);
       break;
     case 0xd:
-      uVar2 = script_runner_task_op_push_and_match(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_push_and_match(self, frame_.auStack_5c);
       break;
     case 0xe:
-      uVar2 = script_runner_task_op_cond_eval(param_1,(uint)frame_.auStack_5c);
+      uVar2 = script_runner_task_op_cond_eval(self, (uint)(uintptr_t)frame_.auStack_5c);
       break;
     case 0xf:
-      uVar2 = script_runner_task_op_pop_line(param_1);
+      uVar2 = script_runner_task_op_pop_line(self);
       break;
     case 0x10:
-      uVar2 = script_runner_task_op_check_store(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_check_store(self, frame_.auStack_5c);
       break;
     case 0x11:
-      uVar2 = script_runner_task_op_if_cmd(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_if_cmd(self, (char *)frame_.auStack_5c);
       break;
     case 0x12:
-      uVar2 = script_runner_task_op_two_stage(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_two_stage(self, frame_.auStack_5c);
       break;
     case 0x13:
-      uVar2 = script_runner_task_op_clamp_50(param_1,(uint)frame_.auStack_5c);
+      uVar2 = script_runner_task_op_clamp_50(self, (uint)(uintptr_t)frame_.auStack_5c);
       break;
     case 0x14:
-      uVar2 = script_runner_task_op_clamp_5000(param_1,(uint)frame_.auStack_5c);
+      uVar2 = script_runner_task_op_clamp_5000(self, (uint)(uintptr_t)frame_.auStack_5c);
       break;
     case 0x15:
-      uVar2 = script_runner_task_op_open_autorun(param_1,frame_.auStack_5c,__frv_reg_unset(6),__frv_reg_unset(7));
+      uVar2 = script_runner_task_op_open_autorun(self, frame_.auStack_5c, __frv_reg_unset(6), __frv_reg_unset(7));
       break;
     case 0x16:
-      uVar2 = script_runner_task_op_query_trigger(param_1,frame_.auStack_5c);
+      uVar2 = script_runner_task_op_query_trigger(self, frame_.auStack_5c);
       break;
     case 0x17:
-      uVar2 = script_runner_task_op_wait_timer(param_1,frame_.auStack_5c,__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+      uVar2 = script_runner_task_op_wait_timer(self, frame_.auStack_5c, __frv_reg_unset(6), (void *)__frv_reg_unset(7));
       break;
     case 0x18:
-      uVar2 = script_runner_task_op_stop_timer(param_1);
+      uVar2 = script_runner_task_op_stop_timer(self);
       break;
     default:
       uVar2 = 1;
@@ -652,20 +633,18 @@ uint script_runner_task_dispatch_opcode(int param_1,uint32_t param_2,uint32_t pa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-uint32_t script_runner_task_noop_e(uint32_t r4_in)
-
+ScriptRunnerTask *script_runner_task_noop_e(ScriptRunnerTask *self)
 {
-  
-  return r4_in;
+  return self;
 }
 
 /* @k10d return_zero_stub_104b4e22 @ 0x104b4e22
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-uint32_t script_runner_task_op_end_0(uint32_t param_x0)
-
+uint32_t script_runner_task_op_end_0(ScriptRunnerTask *self)
 {
+  (void)self;
   return 0;
 }
 
@@ -673,9 +652,9 @@ uint32_t script_runner_task_op_end_0(uint32_t param_x0)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-uint32_t script_runner_task_op_end_1(uint32_t param_x0)
-
+uint32_t script_runner_task_op_end_1(ScriptRunnerTask *self)
 {
+  (void)self;
   return 0;
 }
 
@@ -694,25 +673,24 @@ uint32_t script_runner_task_op_end_1(uint32_t param_x0)
  *   is zero, it calls either clear_byte_at_offset_0x40 or set_two_flag_bytes on the 0x58
  *   pointer. The function always returns 1.
  * @end */
-uint32_t script_runner_task_op_status_sync(int param_1)
-
+uint32_t script_runner_task_op_status_sync(ScriptRunnerTask *self)
 {
   uint32_t uVar1;
   uint32_t uVar2;
   int iVar3;
   uint32_t uVar4;
-  
-  uVar4 = *(uint32_t *)(param_1 + 0x5c);
-  uVar1 = read_byte_at_offset_0x42(*(uint32_t *)(param_1 + 0x58));
-  uVar2 = read_offset_0x44(*(uint32_t *)(param_1 + 0x58));
-  toggle_state_flag_with_callback(uVar4,uVar1,uVar2);
-  clear_two_struct_fields_104b73a4(*(uint32_t *)(param_1 + 0x58));
-  iVar3 = read_byte_at_offset_0x18_104b5ff2(*(uint32_t *)(param_1 + 0x5c));
+
+  uVar4 = (uint32_t)(uintptr_t)self->parser;
+  uVar1 = read_byte_at_offset_0x42((uint32_t)(uintptr_t)self->engine);
+  uVar2 = read_offset_0x44((uint32_t)(uintptr_t)self->engine);
+  toggle_state_flag_with_callback(uVar4, uVar1, uVar2);
+  clear_two_struct_fields_104b73a4((uint32_t)(uintptr_t)self->engine);
+  iVar3 = read_byte_at_offset_0x18_104b5ff2((uint32_t)(uintptr_t)self->parser);
   if (iVar3 == 0) {
-    clear_byte_at_offset_0x40(*(int *)(param_1 + 0x58));
+    clear_byte_at_offset_0x40((int)(uintptr_t)self->engine);
   }
   else {
-    set_two_flag_bytes(*(int *)(param_1 + 0x58));
+    set_two_flag_bytes((int)(uintptr_t)self->engine);
   }
   return 1;
 }
@@ -728,10 +706,9 @@ uint32_t script_runner_task_op_status_sync(int param_1)
  *   specific role of the callee and the data structure is not determinable from the
  *   provided information.
  * @end */
-uint32_t script_runner_task_op_counter(int param_1,void *param_2)
-
+uint32_t script_runner_task_op_counter(ScriptRunnerTask *self, void *param_2)
 {
-  decrement_or_init_counter(*(int *)(param_1 + 0x5c),param_2);
+  decrement_or_init_counter((int)(uintptr_t)self->parser, param_2);
   return 1;
 }
 
@@ -747,12 +724,11 @@ uint32_t script_runner_task_op_counter(int param_1,void *param_2)
  *   match_verb_in_table. The boolean return value of the callee is passed through
  *   unchanged. No other side effects or globals are touched.
  * @end */
-bool script_runner_task_op_match_verb(int param_1,void *param_2)
-
+bool script_runner_task_op_match_verb(ScriptRunnerTask *self, void *param_2)
 {
   bool bVar1;
-  
-  bVar1 = match_verb_in_table(*(int *)(param_1 + 0x5c),(int)param_2);
+
+  bVar1 = match_verb_in_table((int)(uintptr_t)self->parser, (int)(uintptr_t)param_2);
   return bVar1;
 }
 
@@ -768,10 +744,9 @@ bool script_runner_task_op_match_verb(int param_1,void *param_2)
  *   along with param_2. No other operations or side effects are visible in the pseudocode.
  *   The caller is dispatch_event_by_type_104b4d1c.
  * @end */
-uint script_runner_task_op_cond_call(int param_1,void *param_2)
-
+uint script_runner_task_op_cond_call(ScriptRunnerTask *self, void *param_2)
 {
-  return check_condition_then_call_helper(*(int *)(param_1 + 0x5c),(int)param_2);
+  return check_condition_then_call_helper((int)(uintptr_t)self->parser, (int)(uintptr_t)param_2);
 }
 
 /* @k10d call_subroutine_on_offset_0x5c @ 0x104b4ed0
@@ -785,10 +760,9 @@ uint script_runner_task_op_cond_call(int param_1,void *param_2)
  *   returns the constant 1. The specific role of clear_field_and_call_helper and the object
  *   structure are unknown.
  * @end */
-uint32_t script_runner_task_op_clear_state(int param_1)
-
+uint32_t script_runner_task_op_clear_state(ScriptRunnerTask *self)
 {
-  clear_field_and_call_helper(*(uint32_t *)(param_1 + 0x5c));
+  clear_field_and_call_helper((uint32_t)(uintptr_t)self->parser);
   return 1;
 }
 
@@ -796,10 +770,9 @@ uint32_t script_runner_task_op_clear_state(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-uint32_t script_runner_task_op_step_range(int param_1,void *param_2)
-
+uint32_t script_runner_task_op_step_range(ScriptRunnerTask *self, void *param_2)
 {
-  iterate_three_step_range(*(int *)(param_1 + 0x5c),param_2,(void *)__frv_reg_unset(6),(void *)__frv_reg_unset(7));
+  iterate_three_step_range((int)(uintptr_t)self->parser, param_2, (void *)__frv_reg_unset(6), (void *)__frv_reg_unset(7));
   return 1;
 }
 
@@ -816,13 +789,12 @@ uint32_t script_runner_task_op_step_range(int param_1,void *param_2)
  *   the stack buffer. Finally, it returns 1. The specific roles of the callees and the
  *   struct at param_1 are unknown.
  * @end */
-uint32_t script_runner_task_op_parse_path(int param_1,void *param_2,void *param_3,void *param_4)
-
+uint32_t script_runner_task_op_parse_path(ScriptRunnerTask *self, void *param_2, void *param_3, void *param_4)
 {
-  uint8_t auStack_58 [80];
-  
-  parse_quoted_path_segment(*(void **)(param_1 + 0x5c),(int)param_2,auStack_58,param_4);
-  increment_and_call_with_struct_fields(*(int *)(param_1 + 0x5c),auStack_58);
+  uint8_t auStack_58[80];
+
+  parse_quoted_path_segment(self->parser, (int)(uintptr_t)param_2, auStack_58, param_4);
+  increment_and_call_with_struct_fields((int)(uintptr_t)self->parser, auStack_58);
   return 1;
 }
 
@@ -836,10 +808,9 @@ uint32_t script_runner_task_op_parse_path(int param_1,void *param_2,void *param_
  *   store_byte_at_offset_0x20. It unconditionally returns 1. The specific role of the data
  *   at offset 0x5c and the callee's behavior are unknown.
  * @end */
-uint32_t script_runner_task_op_set_byte_20(int param_1,void *param_2)
-
+uint32_t script_runner_task_op_set_byte_20(ScriptRunnerTask *self, void *param_2)
 {
-  store_byte_at_offset_0x20(*(int *)(param_1 + 0x5c),param_2,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
+  store_byte_at_offset_0x20((int)(uintptr_t)self->parser, param_2, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -854,11 +825,9 @@ uint32_t script_runner_task_op_set_byte_20(int param_1,void *param_2)
  *   r5. It unconditionally returns 1. The specific role of store_result_at_offset_0x24 is
  *   unknown, so the camera subsystem cannot be determined.
  * @end */
-uint32_t script_runner_task_op_set_field_24(int param_1,uint32_t r5_in)
-
+uint32_t script_runner_task_op_set_field_24(ScriptRunnerTask *self, uint32_t r5_in)
 {
-  
-  store_result_at_offset_0x24(*(int *)(param_1 + 0x5c),(void *)r5_in,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
+  store_result_at_offset_0x24((int)(uintptr_t)self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -875,11 +844,9 @@ uint32_t script_runner_task_op_set_field_24(int param_1,uint32_t r5_in)
  *   execute_repeat_shutter_script are unknown, so the camera subsystem cannot be
  *   determined.
  * @end */
-uint script_runner_task_op_repeat_shutter(int param_1,char *r5_in)
-
+uint script_runner_task_op_repeat_shutter(ScriptRunnerTask *self, char *r5_in)
 {
-  
-  return (uint)execute_repeat_shutter_script(*(uint32_t **)(param_1 + 0x5c),r5_in,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
+  return (uint)execute_repeat_shutter_script((uint32_t *)self->parser, r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
 }
 
 /* @k10d call_subroutine_with_offset_5c_104b4f66 @ 0x104b4f66
@@ -893,11 +860,9 @@ uint script_runner_task_op_repeat_shutter(int param_1,char *r5_in)
  *   second argument. It unconditionally returns 1. The specific role of the data at offset
  *   0x5c and the behavior of apply_compound_assignment are unknown.
  * @end */
-uint32_t script_runner_task_op_compound_assign(int param_1,char *r5_in)
-
+uint32_t script_runner_task_op_compound_assign(ScriptRunnerTask *self, char *r5_in)
 {
-  
-  apply_compound_assignment(*(uint32_t **)(param_1 + 0x5c),r5_in,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
+  apply_compound_assignment((uint32_t *)self->parser, r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -914,19 +879,18 @@ uint32_t script_runner_task_op_compound_assign(int param_1,char *r5_in)
  *   The specific role of the field at 0x5c and the callees is not determinable from the
  *   provided information.
  * @end */
-uint script_runner_task_op_push_and_match(int param_1,void *param_2)
-
+uint script_runner_task_op_push_and_match(ScriptRunnerTask *self, void *param_2)
 {
   int iVar1;
   bool bVar3;
   uint uVar2;
-  
-  iVar1 = push_entry_to_ring_buffer(*(uint32_t *)(param_1 + 0x5c));
+
+  iVar1 = push_entry_to_ring_buffer((uint32_t)(uintptr_t)self->parser);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    bVar3 = match_verb_in_table(*(int *)(param_1 + 0x5c),(int)param_2);
+    bVar3 = match_verb_in_table((int)(uintptr_t)self->parser, (int)(uintptr_t)param_2);
     uVar2 = (uint)bVar3;
   }
   return uVar2;
@@ -945,11 +909,9 @@ uint script_runner_task_op_push_and_match(int param_1,void *param_2)
  *   argument to the callee. No other side effects or global accesses are visible in this
  *   function.
  * @end */
-uint script_runner_task_op_cond_eval(int param_1,uint32_t r5_in)
-
+uint script_runner_task_op_cond_eval(ScriptRunnerTask *self, uint32_t r5_in)
 {
-  
-  return check_condition_then_evaluate(*(uint32_t *)(param_1 + 0x5c),r5_in);
+  return check_condition_then_evaluate((uint32_t)(uintptr_t)self->parser, r5_in);
 }
 
 /* @k10d call_subroutine_on_field_5c @ 0x104b4fbc
@@ -964,10 +926,9 @@ uint script_runner_task_op_cond_eval(int param_1,uint32_t r5_in)
  *   is touched and no return value is used. The role of the field and the callee is
  *   unknown, so no camera-subsystem term is applied.
  * @end */
-uint script_runner_task_op_pop_line(int param_1)
-
+uint script_runner_task_op_pop_line(ScriptRunnerTask *self)
 {
-  return (uint)pop_next_line_from_buffer(*(uint32_t *)(param_1 + 0x5c));
+  return (uint)pop_next_line_from_buffer((uint32_t)(uintptr_t)self->parser);
 }
 
 /* @k10d call_subroutine_with_offset_5c_104b4fce @ 0x104b4fce
@@ -981,11 +942,9 @@ uint script_runner_task_op_pop_line(int param_1)
  *   in register r5 as the second argument. The role of the object and the callee is not
  *   determinable from the provided information.
  * @end */
-uint script_runner_task_op_check_store(int param_1,byte *r5_in)
-
+uint script_runner_task_op_check_store(ScriptRunnerTask *self, byte *r5_in)
 {
-  
-  return check_and_store_result(*(uint32_t **)(param_1 + 0x5c),r5_in);
+  return check_and_store_result((uint32_t *)self->parser, r5_in);
 }
 
 /* @k10d call_helper_with_struct_field_104b4fe0 @ 0x104b4fe0
@@ -999,11 +958,9 @@ uint script_runner_task_op_check_store(int param_1,byte *r5_in)
  *   the value in register r5 as the second argument. The role of the structure and the
  *   helper function is not determinable from the provided information.
  * @end */
-uint script_runner_task_op_if_cmd(int param_1,char *r5_in)
-
+uint script_runner_task_op_if_cmd(ScriptRunnerTask *self, char *r5_in)
 {
-  
-  return process_if_command_string(*(uint32_t **)(param_1 + 0x5c),r5_in);
+  return process_if_command_string((uint32_t *)self->parser, r5_in);
 }
 
 /* @k10d call_helper_with_offset_5c_104b4ff2 @ 0x104b4ff2
@@ -1017,11 +974,9 @@ uint script_runner_task_op_if_cmd(int param_1,char *r5_in)
  *   passes the value in register r5 as the second argument. No other operations or side
  *   effects are visible in the pseudocode.
  * @end */
-uint script_runner_task_op_two_stage(int param_1,byte *r5_in)
-
+uint script_runner_task_op_two_stage(ScriptRunnerTask *self, byte *r5_in)
 {
-  
-  return process_two_stage_operation_104b6674(*(uint32_t **)(param_1 + 0x5c),r5_in);
+  return process_two_stage_operation_104b6674((uint32_t *)self->parser, r5_in);
 }
 
 /* @k10d call_subroutine_with_offset_5c_104b5004 @ 0x104b5004
@@ -1035,11 +990,9 @@ uint script_runner_task_op_two_stage(int param_1,byte *r5_in)
  *   function unconditionally returns 1. The role of the callee and the object field are not
  *   determinable from the provided information.
  * @end */
-uint32_t script_runner_task_op_clamp_50(int param_1,uint32_t r5_in)
-
+uint32_t script_runner_task_op_clamp_50(ScriptRunnerTask *self, uint32_t r5_in)
 {
-  
-  clamp_value_to_max_50(*(int *)(param_1 + 0x5c),(void *)r5_in,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
+  clamp_value_to_max_50((int)(uintptr_t)self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
   return 1;
 }
 
@@ -1056,13 +1009,12 @@ uint32_t script_runner_task_op_clamp_50(int param_1,uint32_t r5_in)
  *   forward_call_with_offset_0x48 along with param_1. The function always returns 1. The
  *   specific roles of the callees are unknown, so the operation is described mechanically.
  * @end */
-uint32_t script_runner_task_op_clamp_5000(int param_1,uint32_t r5_in)
-
+uint32_t script_runner_task_op_clamp_5000(ScriptRunnerTask *self, uint32_t r5_in)
 {
   uint32_t uVar1;
-  
-  uVar1 = clamp_value_to_max_5000(*(int *)(param_1 + 0x5c),(void *)r5_in,__frv_reg_unset(6),(void *)(__frv_reg_unset(7)));
-  script_runner_task_start_msg_box(param_1,uVar1);
+
+  uVar1 = clamp_value_to_max_5000((int)(uintptr_t)self->parser, (void *)(uintptr_t)r5_in, __frv_reg_unset(6), (void *)(__frv_reg_unset(7)));
+  script_runner_task_start_msg_box(self, uVar1);
   return 1;
 }
 
@@ -1079,14 +1031,13 @@ uint32_t script_runner_task_op_clamp_5000(int param_1,uint32_t r5_in)
  *   pointer. Finally, it reads a pointer from offset 0x60 of the object and passes the
  *   buffer to open_cf_autorun_file. The function always returns 1.
  * @end */
-uint32_t script_runner_task_op_open_autorun(int param_1,void *param_2,uint32_t param_3,uint32_t r7_in)
-
+uint32_t script_runner_task_op_open_autorun(ScriptRunnerTask *self, void *param_2, uint32_t param_3, uint32_t r7_in)
 {
-  char acStack_58 [80];
-  
-  parse_quoted_path_segment((uint32_t *)(*(uint32_t *)(param_1 + 0x5c)),(int)param_2,acStack_58,(void *)r7_in);
-  copy_string_to_buffer(acStack_58,&DAT_105b8514/*ROM*/);
-  open_cf_autorun_file((int *)(*(uint32_t *)(param_1 + 0x60)),acStack_58);
+  char acStack_58[80];
+
+  parse_quoted_path_segment((uint32_t *)self->parser, (int)(uintptr_t)param_2, acStack_58, (void *)(uintptr_t)r7_in);
+  copy_string_to_buffer(acStack_58, &DAT_105b8514/*ROM*/);
+  open_cf_autorun_file((int *)self->loader, acStack_58);
   return 1;
 }
 
@@ -1102,13 +1053,12 @@ uint32_t script_runner_task_op_open_autorun(int param_1,void *param_2,uint32_t p
  *   to set_shutter_trigger_state along with the value at param_1 + 0x5c. Finally, it
  *   returns 1. The specific roles of the callees and the object structure are unknown.
  * @end */
-uint32_t script_runner_task_op_query_trigger(int param_1,void *r5_in)
-
+uint32_t script_runner_task_op_query_trigger(ScriptRunnerTask *self, void *r5_in)
 {
   bool bVar1;
-  
-  bVar1 = invoke_virtual_method_with_result(*(int **)(param_1 + 0x60),r5_in);
-  set_shutter_trigger_state((uint32_t *)(*(uint32_t *)(param_1 + 0x5c)),bVar1);
+
+  bVar1 = invoke_virtual_method_with_result((int *)self->loader, r5_in);
+  set_shutter_trigger_state((uint32_t *)self->parser, bVar1);
   return 1;
 }
 
@@ -1125,13 +1075,12 @@ uint32_t script_runner_task_op_query_trigger(int param_1,void *r5_in)
  *   call_two_helpers_on_struct_104b4ae0 along with param_1. Finally, it returns 1. The
  *   specific roles of the callees and the object structure are unknown.
  * @end */
-uint32_t script_runner_task_op_wait_timer(int param_1,void *param_2,uint32_t param_3,void *r7_in)
-
+uint32_t script_runner_task_op_wait_timer(ScriptRunnerTask *self, void *param_2, uint32_t param_3, void *r7_in)
 {
   uint uVar1;
-  
-  uVar1 = parse_numeric_expression(*(uint32_t **)(param_1 + 0x5c),0,param_2,r7_in);
-  script_runner_task_start_timer(param_1,uVar1);
+
+  uVar1 = parse_numeric_expression((uint32_t *)self->parser, 0, param_2, r7_in);
+  script_runner_task_start_timer(self, uVar1);
   return 1;
 }
 
@@ -1139,10 +1088,9 @@ uint32_t script_runner_task_op_wait_timer(int param_1,void *param_2,uint32_t par
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 217_error_display_handler (unit names are model-proposed)
  * @end */
-uint32_t script_runner_task_op_stop_timer(int param_1)
-
+uint32_t script_runner_task_op_stop_timer(ScriptRunnerTask *self)
 {
-  script_runner_task_stop_timer(param_1);
+  script_runner_task_stop_timer(self);
   return 1;
 }
 
@@ -1158,9 +1106,8 @@ uint32_t script_runner_task_op_stop_timer(int param_1)
  *   It unconditionally returns 1. The role of the struct and the callee is not determinable
  *   from the provided information.
  * @end */
-uint32_t script_runner_task_handle_mode(int param_1)
-
+uint32_t script_runner_task_handle_mode(ScriptRunnerTask *self)
 {
-  copy_and_decode_status_flags(*(uint32_t *)(param_1 + 0x58),*(uint32_t *)(param_1 + 0x54));
+  copy_and_decode_status_flags((uint32_t)(uintptr_t)self->engine, self->pending_mode);
   return 1;
 }
