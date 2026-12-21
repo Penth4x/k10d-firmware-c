@@ -1,7 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_desc_base.h"
 #include "usb_dev_qual_desc.h"
 
 /* @k10d cls_105b7e7c_new @ 0x104b1498
@@ -13,25 +12,22 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b7e7c; returns param_1
  * @end */
-/* WARNING: Instruction at (ram,0x104b14b6) overlaps instruction at (ram,0x104b14b4)
-    */
-
-int usb_dev_qual_desc_new(cls_105b7e7c *param_1,int param_2,uint32_t param_3,int param_4)
-
+UsbDevQualDesc *usb_dev_qual_desc_new(UsbDevQualDesc *self, int speed_idx, uint32_t param_3, int cfg_list)
 {
-  if ((param_1 != (cls_105b7e7c *)0x0) ||
-     (param_1 = (cls_105b7e7c *)heap_alloc((void *)0xc), param_1 != (cls_105b7e7c *)0x0)) {
-    usb_desc_base_new((cls_105b7e2c *)param_1,10,6);
-    ((cls_105b7e2c *)param_1)->field_0x8 = 0x105b7e7c/*ROM*/;
-    usb_desc_base_set_u16(&param_1->base_105b7e2c,uRam105f9c0a,2,1);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,0,4);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,0,5);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,0,6);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,*(uint8_t *)(param_2 + 0x105f9bc9/*ROM*/),7);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,*(uint8_t *)(param_4 + 5),8);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,0,9);
+  (void)param_3;
+  if ((self != (UsbDevQualDesc *)0x0) ||
+     (self = (UsbDevQualDesc *)heap_alloc((void *)sizeof(UsbDevQualDesc)), self != (UsbDevQualDesc *)0x0)) {
+    usb_desc_base_new(&self->base, 10, 6);
+    self->base.vtable = 0x105b7e7c/*ROM*/;
+    usb_desc_base_set_u16(&self->base, uRam105f9c0a, 2, 1);
+    usb_desc_base_set_u8(&self->base, 0, 4);
+    usb_desc_base_set_u8(&self->base, 0, 5);
+    usb_desc_base_set_u8(&self->base, 0, 6);
+    usb_desc_base_set_u8(&self->base, *(uint8_t *)(speed_idx + 0x105f9bc9/*ROM*/), 7);
+    usb_desc_base_set_u8(&self->base, *(uint8_t *)(cfg_list + 5), 8);
+    usb_desc_base_set_u8(&self->base, 0, 9);
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7e7c_delete @ 0x104b1548
@@ -43,14 +39,13 @@ int usb_dev_qual_desc_new(cls_105b7e7c *param_1,int param_2,uint32_t param_3,int
  * summary:
  *   VERIFIED: stores vtable 0x105b7e7c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_dev_qual_desc_delete(cls_105b7e7c *param_1,uint param_2)
-
+void usb_dev_qual_desc_delete(UsbDevQualDesc *self, uint param_2)
 {
-  if (param_1 != (cls_105b7e7c *)0x0) {
-    param_1->field_0x8 = 0x105b7e7c/*ROM*/;
-    usb_desc_base_delete((cls_105b7e2c *)param_1,0);
+  if (self != (UsbDevQualDesc *)0x0) {
+    self->base.vtable = 0x105b7e7c/*ROM*/;
+    usb_desc_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

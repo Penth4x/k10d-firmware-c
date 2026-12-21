@@ -1,7 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_desc_base.h"
 #include "usb_config_desc.h"
 
 /* @k10d cls_105b7dfc_new @ 0x104b05c0
@@ -13,38 +12,38 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b7dfc; returns param_1
  * @end */
-int usb_config_desc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int param_4,int param_5,
-                    uint32_t param_6,int param_7,int param_8)
-
+UsbConfigDesc *usb_config_desc_new(UsbConfigDesc *self, char cfg_idx, uint32_t str_idx, int other_speed,
+                                   int power_idx, uint32_t param_6, int iface_list, int ep_list)
 {
   uint uVar1;
-  
-  if ((param_1 != (cls_105b7dfc *)0x0) ||
-     (param_1 = (cls_105b7dfc *)heap_alloc((void *)0xc), param_1 != (cls_105b7dfc *)0x0)) {
-    usb_desc_base_new((cls_105b7e2c *)param_1,
-                     (uint)(byte)(*(char *)(param_7 + 0x10) + '\t' + *(char *)(param_8 + 0x10)),2);
-    param_1->field_0x8 = 0x105b7dfc/*ROM*/;
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,9,0);
-    usb_desc_base_set_u16(&param_1->base_105b7e2c,param_1->field_0x4,2,1);
-    if (param_4 != 0) {
-      usb_desc_base_set_u8(&param_1->base_105b7e2c,7,1);
+
+  (void)param_6;
+  if ((self != (UsbConfigDesc *)0x0) ||
+     (self = (UsbConfigDesc *)heap_alloc((void *)sizeof(UsbConfigDesc)), self != (UsbConfigDesc *)0x0)) {
+    usb_desc_base_new(&self->base,
+                     (int)(uint)(byte)(*(char *)(iface_list + 0x10) + '\t' + *(char *)(ep_list + 0x10)), 2);
+    self->base.vtable = 0x105b7dfc/*ROM*/;
+    usb_desc_base_set_u8(&self->base, 9, 0);
+    usb_desc_base_set_u16(&self->base, self->base.len, 2, 1);
+    if (other_speed != 0) {
+      usb_desc_base_set_u8(&self->base, 7, 1);
     }
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,*(uint8_t *)(param_7 + 5),4);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,param_2 + '\x01',5);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,param_3,6);
+    usb_desc_base_set_u8(&self->base, *(uint8_t *)(iface_list + 5), 4);
+    usb_desc_base_set_u8(&self->base, (uint8_t)(cfg_idx + '\x01'), 5);
+    usb_desc_base_set_u8(&self->base, (uint8_t)str_idx, 6);
     uVar1 = 0xc0;
-    if (*(char *)(param_5 + 0x105f9c01/*ROM*/) == '\0') {
+    if (*(char *)(power_idx + 0x105f9c01/*ROM*/) == '\0') {
       uVar1 = 0x80;
     }
-    if (*(char *)(param_5 + 0x105f9c03/*ROM*/) != '\0') {
+    if (*(char *)(power_idx + 0x105f9c03/*ROM*/) != '\0') {
       uVar1 = uVar1 | 0x20;
     }
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,uVar1,7);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,(int)(*(ushort *)(param_5 * 2 + 0x105f9c06/*ROM*/) + 2) >> 1 & 0xff,8);
-    uVar1 = usb_config_desc_append_subdescs((int *)param_1,param_7,9);
-    usb_config_desc_append_subdescs((int *)param_1,param_8,uVar1);
+    usb_desc_base_set_u8(&self->base, (uint8_t)uVar1, 7);
+    usb_desc_base_set_u8(&self->base, (uint8_t)((int)(*(ushort *)(power_idx * 2 + 0x105f9c06/*ROM*/) + 2) >> 1 & 0xff), 8);
+    uVar1 = usb_config_desc_append_subdescs(self, iface_list, 9);
+    usb_config_desc_append_subdescs(self, ep_list, uVar1);
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7dfc_delete @ 0x104b06d4
@@ -56,14 +55,13 @@ int usb_config_desc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int 
  * summary:
  *   VERIFIED: stores vtable 0x105b7dfc to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_config_desc_delete(cls_105b7dfc *param_1,uint param_2)
-
+void usb_config_desc_delete(UsbConfigDesc *self, uint param_2)
 {
-  if (param_1 != (cls_105b7dfc *)0x0) {
-    param_1->field_0x8 = 0x105b7dfc/*ROM*/;
-    usb_desc_base_delete((cls_105b7e2c *)param_1,0);
+  if (self != (UsbConfigDesc *)0x0) {
+    self->base.vtable = 0x105b7dfc/*ROM*/;
+    usb_desc_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -84,22 +82,21 @@ void usb_config_desc_delete(cls_105b7dfc *param_1,uint param_2)
  *   returned. The specific role of the records and the dispatch function is not clear from
  *   the pseudocode alone.
  * @end */
-uint usb_config_desc_append_subdescs(int *param_1,int param_2,uint param_3)
-
+uint usb_config_desc_append_subdescs(UsbConfigDesc *self, int list, uint offset)
 {
   byte bVar1;
   uint32_t *puVar2;
   byte bVar3;
-  
+
   bVar3 = 0;
-  if (*(char *)(param_2 + 5) != '\0') {
+  if (*(char *)(list + 5) != '\0') {
     do {
-      puVar2 = (uint32_t *)FUN_1052081e((int *)(param_2),bVar3,0);
+      puVar2 = (uint32_t *)FUN_1052081e((int *)list, bVar3, 0);
       bVar1 = *(byte *)(puVar2 + 1);
-      usb_desc_base_copy_bytes(param_1,(uint8_t *)*puVar2,(uint)bVar1,param_3);
-      param_3 = bVar1 + param_3 & 0xff;
+      usb_desc_base_copy_bytes(&self->base, (uint8_t *)*puVar2, (int)(uint)bVar1, (int)offset);
+      offset = bVar1 + offset & 0xff;
       bVar3 = bVar3 + 1;
-    } while (bVar3 < *(byte *)(param_2 + 5));
+    } while (bVar3 < *(byte *)(list + 5));
   }
-  return param_3;
+  return offset;
 }

@@ -21,12 +21,12 @@ int cls_105d6d30_new(cls_105d6d30 *param_1,uint16_t *param_2,int param_3)
   if ((param_1 != (cls_105d6d30 *)0x0) ||
      (param_1 = (cls_105d6d30 *)heap_alloc((void *)0xc), param_1 != (cls_105d6d30 *)0x0)) {
     uVar2 = param_3 * 2 + 2;
-    usb_desc_base_new((cls_105b7e2c *)param_1,uVar2 & 0xff,3);
+    usb_desc_base_new((UsbDescBase *)(uintptr_t)((cls_105b7e2c *)param_1),uVar2 & 0xff,3);
     ((cls_105b7e2c *)param_1)->field_0x8 = 0x105d6d30/*ROM*/;
     uVar1 = 2;
     if (2 < (int)uVar2) {
       do {
-        usb_desc_base_set_u16(&param_1->base_105b7e2c,*param_2,uVar1,0);
+        usb_desc_base_set_u16((UsbDescBase *)(uintptr_t)(&param_1->base_105b7e2c),*param_2,uVar1,0);
         uVar1 = uVar1 + 2 & 0xff;
         param_2 = param_2 + 1;
       } while ((int)uVar1 < (int)uVar2);

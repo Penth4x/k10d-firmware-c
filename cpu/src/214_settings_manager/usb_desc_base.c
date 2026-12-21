@@ -1,8 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_xfer_buf.h"
 #include "usb_buf_util.h"
+#include "usb_xfer_buf.h"
 #include "usb_desc_base.h"
 
 /* @k10d cls_105b7e2c_new @ 0x104b08b4
@@ -14,22 +14,21 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b7e2c; returns param_1
  * @end */
-cls_105b7e2c * usb_desc_base_new(cls_105b7e2c *param_1,int param_2,uint8_t param_3)
-
+UsbDescBase *usb_desc_base_new(UsbDescBase *self, int len, uint8_t desc_type)
 {
   uint8_t *puVar1;
-  
-  if ((param_1 != (cls_105b7e2c *)0x0) ||
-     (param_1 = (cls_105b7e2c *)heap_alloc((void *)0xc), param_1 != (cls_105b7e2c *)0x0)) {
-    param_1->field_0x8 = 0x105b7e2c/*ROM*/;
-    puVar1 = (uint8_t *)heap_alloc_2(param_2 + 3U & 0xfffffffc);
-    param_1->field_0x0 = (uint32_t)puVar1;
-    param_1->field_0x4 = (byte)param_2;
-    param_1->field_0x5 = param_3;
-    usb_desc_base_set_u8(param_1,param_2,0);
-    usb_desc_base_set_u8(param_1,param_1->field_0x5,1);
+
+  if ((self != (UsbDescBase *)0x0) ||
+     (self = (UsbDescBase *)heap_alloc((void *)sizeof(UsbDescBase)), self != (UsbDescBase *)0x0)) {
+    self->vtable = 0x105b7e2c/*ROM*/;
+    puVar1 = (uint8_t *)heap_alloc_2(len + 3U & 0xfffffffc);
+    self->buf = puVar1;
+    self->len = (byte)len;
+    self->desc_type = desc_type;
+    usb_desc_base_set_u8(self, (uint8_t)len, 0);
+    usb_desc_base_set_u8(self, self->desc_type, 1);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b7e2c_delete @ 0x104b0914
@@ -41,14 +40,13 @@ cls_105b7e2c * usb_desc_base_new(cls_105b7e2c *param_1,int param_2,uint8_t param
  * summary:
  *   VERIFIED: stores vtable 0x105b7e2c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_desc_base_delete(cls_105b7e2c *param_1,uint param_2)
-
+void usb_desc_base_delete(UsbDescBase *self, uint param_2)
 {
-  if (param_1 != (cls_105b7e2c *)0x0) {
-    param_1->field_0x8 = 0x105b7e2c/*ROM*/;
-    heap_free_2((void *)param_1->field_0x0);
+  if (self != (UsbDescBase *)0x0) {
+    self->vtable = 0x105b7e2c/*ROM*/;
+    heap_free_2((void *)self->buf);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -65,16 +63,15 @@ void usb_desc_base_delete(cls_105b7e2c *param_1,uint param_2)
  *   as source, and the clamped length. The callee is unnamed, so the exact copy semantics
  *   are inferred from the argument pattern.
  * @end */
-void usb_desc_base_write_to_buf(cls_105d6d30 *param_1,int *param_2,uint param_3)
-
+void usb_desc_base_write_to_buf(UsbDescBase *self, UsbXferBuf *dst, uint max_len)
 {
   uint uVar1;
-  
-  uVar1 = (uint)param_1->field_0x4;
-  if (param_3 <= param_1->field_0x4) {
-    uVar1 = param_3;
+
+  uVar1 = (uint)self->len;
+  if (max_len <= self->len) {
+    uVar1 = max_len;
   }
-  usb_xfer_buf_write_bytes((UsbXferBuf *)(uintptr_t)((int *)(param_2)),(uint8_t *)(param_1->field_0x0),(uint32_t)(uVar1));
+  usb_xfer_buf_write_bytes(dst, self->buf, (uint32_t)uVar1);
   return;
 }
 
@@ -82,17 +79,15 @@ void usb_desc_base_write_to_buf(cls_105d6d30 *param_1,int *param_2,uint param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-bool usb_desc_base_set_u8(cls_105b7e2c *_self_p1,uint8_t param_2,uint param_3)
-
+bool usb_desc_base_set_u8(UsbDescBase *self, uint8_t val, uint offset)
 {
-  int *param_1 = (int *)(void *)_self_p1;
   byte bVar1;
-  
-  bVar1 = *(byte *)(param_1 + 1);
-  if (param_3 < bVar1) {
-    *(uint8_t *)(*param_1 + param_3) = param_2;
+
+  bVar1 = self->len;
+  if (offset < bVar1) {
+    self->buf[offset] = val;
   }
-  return param_3 < bVar1;
+  return offset < bVar1;
 }
 
 /* @k10d insert_element_at_index @ 0x104b097e
@@ -108,20 +103,18 @@ bool usb_desc_base_set_u8(cls_105b7e2c *_self_p1,uint8_t param_2,uint param_3)
  *   taken, 0 otherwise. The callers are constructors for small 12-byte classes, suggesting
  *   this initializes a small internal buffer or list.
  * @end */
-uint32_t usb_desc_base_set_u16(cls_105b7e2c *_self_p1,uint32_t param_2,uint param_3,int param_4)
-
+uint32_t usb_desc_base_set_u16(UsbDescBase *self, uint32_t val, uint offset, int little_endian)
 {
-  int *param_1 = (int *)(void *)_self_p1;
   uint32_t uVar1;
-  
+
   uVar1 = 0;
-  if ((param_3 < *(byte *)(param_1 + 1)) && ((param_3 & 1) == 0)) {
-    if (param_4 == 0) {
-      usb_buf_write_be(*param_1 + param_3,param_2,2);
+  if ((offset < self->len) && ((offset & 1) == 0)) {
+    if (little_endian == 0) {
+      usb_buf_write_be((int)(uintptr_t)self->buf + (int)offset, val, 2);
       uVar1 = 1;
     }
     else {
-      usb_buf_write_le(*param_1 + param_3,param_2,2);
+      usb_buf_write_le((int)(uintptr_t)self->buf + (int)offset, val, 2);
       uVar1 = 1;
     }
   }
@@ -140,19 +133,18 @@ uint32_t usb_desc_base_set_u16(cls_105b7e2c *_self_p1,uint32_t param_2,uint para
  *   and param_2 if param_4 is 0, otherwise it calls write_little_endian_bytes. It returns 1
  *   on success, 0 otherwise.
  * @end */
-uint32_t usb_desc_base_set_u32(int *param_1,uint32_t param_2,uint param_3,int param_4)
-
+uint32_t usb_desc_base_set_u32(UsbDescBase *self, uint32_t val, uint offset, int little_endian)
 {
   uint32_t uVar1;
-  
+
   uVar1 = 0;
-  if ((param_3 < *(byte *)(param_1 + 1)) && ((param_3 & 3) == 0)) {
-    if (param_4 == 0) {
-      usb_buf_write_be(*param_1 + param_3,param_2,4);
+  if ((offset < self->len) && ((offset & 3) == 0)) {
+    if (little_endian == 0) {
+      usb_buf_write_be((int)(uintptr_t)self->buf + (int)offset, val, 4);
       uVar1 = 1;
     }
     else {
-      usb_buf_write_le(*param_1 + param_3,(uint32_t)param_2,0x4);
+      usb_buf_write_le((int)(uintptr_t)self->buf + (int)offset, val, 4);
       uVar1 = 1;
     }
   }
@@ -174,14 +166,13 @@ uint32_t usb_desc_base_set_u32(int *param_1,uint32_t param_2,uint param_3,int pa
  *   The callee copy_bytes_aligned is not named, but the pattern suggests a memory copy or
  *   buffer operation.
  * @end */
-bool usb_desc_base_copy_bytes(int *param_1,uint8_t *param_2,int param_3,int param_4)
-
+bool usb_desc_base_copy_bytes(UsbDescBase *self, uint8_t *src, int len, int offset)
 {
   bool bVar1;
-  
-  bVar1 = (uint)(param_4 + param_3) <= (uint)*(byte *)(param_1 + 1);
+
+  bVar1 = (uint)(offset + len) <= (uint)self->len;
   if (bVar1) {
-    usb_buf_copy_bytes((uint8_t *)(*param_1 + param_4),param_2,param_3,0);
+    usb_buf_copy_bytes(self->buf + offset, src, (uint)len, 0);
   }
   return bVar1;
 }

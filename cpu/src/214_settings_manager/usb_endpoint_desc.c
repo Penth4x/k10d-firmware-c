@@ -1,7 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_desc_base.h"
 #include "usb_endpoint_desc.h"
 
 /* @k10d cls_105b7e94_new @ 0x104b1580
@@ -13,23 +12,19 @@
  * summary:
  *   VERIFIED: heap_alloc(0xc) when NULL; stores vtable 0x105b7e94; returns param_1
  * @end */
-/* WARNING: Instruction at (ram,0x104b15a2) overlaps instruction at (ram,0x104b15a0)
-    */
-
-int usb_endpoint_desc_new(cls_105b7e94 *param_1,byte param_2,char param_3,uint32_t param_4,
-                    uint16_t param_5,uint8_t param_6)
-
+UsbEndpointDesc *usb_endpoint_desc_new(UsbEndpointDesc *self, byte ep_num, char dir_in, uint32_t attr,
+                                       uint16_t max_pkt, uint8_t interval)
 {
-  if ((param_1 != (cls_105b7e94 *)0x0) ||
-     (param_1 = (cls_105b7e94 *)heap_alloc((void *)0xc), param_1 != (cls_105b7e94 *)0x0)) {
-    usb_desc_base_new((cls_105b7e2c *)param_1,7,5);
-    ((cls_105b7e2c *)param_1)->field_0x8 = 0x105b7e94/*ROM*/;
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,param_3 << 7 | param_2,2);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,param_4,3);
-    usb_desc_base_set_u16(&param_1->base_105b7e2c,param_5,4,1);
-    usb_desc_base_set_u8(&param_1->base_105b7e2c,param_6,6);
+  if ((self != (UsbEndpointDesc *)0x0) ||
+     (self = (UsbEndpointDesc *)heap_alloc((void *)sizeof(UsbEndpointDesc)), self != (UsbEndpointDesc *)0x0)) {
+    usb_desc_base_new(&self->base, 7, 5);
+    self->base.vtable = 0x105b7e94/*ROM*/;
+    usb_desc_base_set_u8(&self->base, (uint8_t)(dir_in << 7 | ep_num), 2);
+    usb_desc_base_set_u8(&self->base, (uint8_t)attr, 3);
+    usb_desc_base_set_u16(&self->base, max_pkt, 4, 1);
+    usb_desc_base_set_u8(&self->base, interval, 6);
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7e94_delete @ 0x104b1604
@@ -41,14 +36,13 @@ int usb_endpoint_desc_new(cls_105b7e94 *param_1,byte param_2,char param_3,uint32
  * summary:
  *   VERIFIED: stores vtable 0x105b7e94 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_endpoint_desc_delete(cls_105b7e94 *param_1,uint param_2)
-
+void usb_endpoint_desc_delete(UsbEndpointDesc *self, uint param_2)
 {
-  if (param_1 != (cls_105b7e94 *)0x0) {
-    param_1->field_0x8 = 0x105b7e94/*ROM*/;
-    usb_desc_base_delete((cls_105b7e2c *)param_1,0);
+  if (self != (UsbEndpointDesc *)0x0) {
+    self->base.vtable = 0x105b7e94/*ROM*/;
+    usb_desc_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

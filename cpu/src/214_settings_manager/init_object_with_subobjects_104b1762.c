@@ -40,8 +40,8 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
     uint32_t auStack_10[2];
   } frame_;
   piVar12 = (int *)frame_.auStack_24;
-  uVar2 = usb_desc_mgr_get_instance();
-  usb_desc_mgr_init((uint32_t *)(uVar2),(int)(param_2));
+  uVar2 = (uint32_t)(uintptr_t)usb_desc_mgr_get_instance();
+  usb_desc_mgr_init((UsbDescMgr *)(uintptr_t)((uint32_t *)(uVar2)),(int)(param_2));
   pbVar3 = (byte *)usb_hdc_mgr_get_instance();
   uVar2 = get_or_init_sram_block_1052b652();
   iVar4 = (uintptr_t)(cls_105d70a0_new((cls_105d70a0 *)0x0));

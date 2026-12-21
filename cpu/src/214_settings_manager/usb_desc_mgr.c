@@ -13,35 +13,32 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint8_t usb_desc_cfg_get_type(uint8_t *param_1)
-
+uint8_t usb_desc_cfg_get_type(const uint8_t *cfg)
 {
-  return *param_1;
+  return *cfg;
 }
 
 /* @k10d get_field_at_offset_8_104b0a58 @ 0x104b0a58
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_desc_cfg_get_id(int param_1)
-
+uint32_t usb_desc_cfg_get_id(const void *cfg)
 {
-  return *(uint32_t *)(param_1 + 8);
+  return *(const uint32_t *)((const uint8_t *)cfg + 8);
 }
 
 /* @k10d get_or_init_sram_block_104b0a5e @ 0x104b0a5e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_desc_mgr_get_instance(void)
-
+UsbDescMgr *usb_desc_mgr_get_instance(void)
 {
   if (iRam80049230 == 0) {
     iRam80049230 = 1;
-    usb_desc_mgr_new((void*)0x8004920c/*SDRAM*/);
-    prepend_to_singly_linked_list((void*)0x800106c4/*SDRAM*/);
+    usb_desc_mgr_new((UsbDescMgr *)0x8004920c/*SDRAM*/);
+    prepend_to_singly_linked_list((void *)0x800106c4/*SDRAM*/);
   }
-  return 0x8004920c/*SDRAM*/;
+  return (UsbDescMgr *)0x8004920c/*SDRAM*/;
 }
 
 /* @k10d init_pipeline_object_array @ 0x104b0a96
@@ -59,7 +56,7 @@ uint32_t usb_desc_mgr_get_instance(void)
  *   within the object pointed to by param_1. The loop count is determined by a flag in
  *   memory (cRam105f9c00) which sets the iteration count to either 2 or 4.
  * @end */
-uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
+uint32_t usb_desc_mgr_init(UsbDescMgr *self, int param_2)
 
 {
   uint32_t *puVar1;
@@ -101,34 +98,34 @@ uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
   puVar9 = (uint32_t *)heap_alloc_2(8);
   uVar12 = usb_desc_cfg_get_type((uint8_t *)(**(uint32_t **)(param_2 + 4)));
   *puVar8 = uVar12;
-  uVar10 = usb_desc_cfg_get_id(**(uint32_t **)(param_2 + 4));
+  uVar10 = usb_desc_cfg_get_id((const void *)(uintptr_t)(**(uint32_t **)(param_2 + 4)));
   *puVar9 = uVar10;
   uVar12 = usb_desc_cfg_get_type((uint8_t *)(*(uint32_t *)(*(int *)(param_2 + 4) + 8)));
   puVar8[1] = uVar12;
-  uVar10 = usb_desc_cfg_get_id(*(uint32_t *)(*(int *)(param_2 + 4) + 8));
+  uVar10 = usb_desc_cfg_get_id((const void *)(uintptr_t)(*(uint32_t *)(*(int *)(param_2 + 4) + 8)));
   puVar9[1] = uVar10;
   *piVar16 = (int)puVar8;
   piVar16[1] = (int)puVar9;
-  uVar10 = usb_desc_mgr_build_strings(param_1,1,2,(uint16_t *)0x105b7e44/*ROM*/,(uint8_t *)*piVar16,
+  uVar10 = usb_desc_mgr_build_strings(self,1,2,(uint16_t *)0x105b7e44/*ROM*/,(uint8_t *)*piVar16,
                         (uint32_t *)piVar16[1]);
-  *param_1 = uVar10;
+  self->str_descs = (void *)(uintptr_t)uVar10;
   heap_free_2((void *)puVar9);
   heap_free_2((void *)puVar8);
-  uVar10 = usb_desc_mgr_build_endpoints(param_1,uVar7,0);
-  param_1[1] = uVar10;
-  uVar10 = usb_desc_mgr_build_endpoints(param_1,uVar7,1);
-  param_1[2] = uVar10;
+  uVar10 = usb_desc_mgr_build_endpoints(self,uVar7,0);
+  self->ep_descs_0 = (void *)(uintptr_t)uVar10;
+  uVar10 = usb_desc_mgr_build_endpoints(self,uVar7,1);
+  self->ep_descs_1 = (void *)(uintptr_t)uVar10;
   puVar9 = (uint32_t *)heap_alloc_2(8);
-  param_1[3] = (uintptr_t)(puVar9);
-  uVar10 = usb_desc_mgr_build_interfaces(param_1,uVar7,0);
+  self->iface_descs = (void **)puVar9;
+  uVar10 = usb_desc_mgr_build_interfaces(self,uVar7,0);
   *puVar9 = uVar10;
-  iVar13 = param_1[3];
-  uVar10 = usb_desc_mgr_build_interfaces(param_1,uVar7,1);
+  iVar13 = (int)(uintptr_t)self->iface_descs;
+  uVar10 = usb_desc_mgr_build_interfaces(self,uVar7,1);
   *(uint32_t *)(iVar13 + 4) = uVar10;
-  frame_.auStack_74[0] = *(uint32_t *)param_1[3];
-  frame_.auStack_74[1] = ((uint32_t *)param_1[3])[1];
-  frame_.auStack_64[0] = param_1[1];
-  frame_.auStack_64[2] = param_1[2];
+  frame_.auStack_74[0] = *(uint32_t *)self->iface_descs;
+  frame_.auStack_74[1] = ((uint32_t *)self->iface_descs)[1];
+  frame_.auStack_64[0] = (uint32_t)(uintptr_t)self->ep_descs_0;
+  frame_.auStack_64[2] = (uint32_t)(uintptr_t)self->ep_descs_1;
   frame_.auStack_54[0] = 0;
   frame_.auStack_54[1] = 1;
   frame_.auStack_54[2] = 0;
@@ -154,38 +151,38 @@ uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
   } while (uVar14 < 4);
   if (cRam105f9c00 != '\0') {
     frame_.uStack_ac = 2;
-    *(uint8_t *)((int)param_1 + 0x21) = 2;
+    self->speed_mode = 2;
   }
   uVar15 = 0;
   iVar6 = frame_.uStack_ac << 2;
   uVar10 = heap_alloc_2(iVar6);
   puVar9 = &frame_.auStack_54[0];
   puVar8 = &frame_.auStack_c[0];
-  param_1[4] = uVar10;
-  uVar14 = (uint)*(byte *)((int)param_1 + 0x21);
+  self->cfg_descs = (void **)(uintptr_t)uVar10;
+  uVar14 = (uint)self->speed_mode;
   frame_.iStack_b8 = iVar11;
   frame_.iStack_b4 = iVar13;
   do {
     iVar3 = uVar15 * 4;
-    iVar4 = param_1[4];
+    iVar4 = (int)(uintptr_t)self->cfg_descs;
     *piVar16 = uVar7;
     piVar16[1] = frame_.iStack_b4;
     uVar15 = uVar15 + 1 & 0xff;
     piVar16[2] = frame_.iStack_b8;
-    uVar10 = usb_desc_mgr_build_configs(param_1,uVar14,(int)puVar9,(int)puVar8,*piVar16,piVar16[1],piVar16[2]);
+    uVar10 = usb_desc_mgr_build_configs(self,uVar14,(int)puVar9,(int)puVar8,*piVar16,piVar16[1],piVar16[2]);
     *(uint32_t *)(iVar3 + iVar4) = uVar10;
-    uVar14 = (uint)*(byte *)((int)param_1 + 0x21);
+    uVar14 = (uint)self->speed_mode;
     frame_.iStack_b4 = frame_.iStack_b4 + uVar14 * 4;
     puVar9 = puVar9 + uVar14;
     frame_.iStack_b8 = uVar14 * 4 + frame_.iStack_b8;
     puVar8 = puVar8 + uVar14;
   } while ((int)uVar15 < frame_.uStack_ac);
   puVar8 = &frame_.auStack_c[0];
-  frame_.auStack_44[0] = param_1[2];
-  frame_.auStack_44[1] = param_1[2];
+  frame_.auStack_44[0] = (uint32_t)(uintptr_t)self->ep_descs_1;
+  frame_.auStack_44[1] = (uint32_t)(uintptr_t)self->ep_descs_1;
   puVar9 = &frame_.auStack_54[0];
-  frame_.auStack_44[2] = param_1[1];
-  frame_.auStack_44[3] = param_1[1];
+  frame_.auStack_44[2] = (uint32_t)(uintptr_t)self->ep_descs_0;
+  frame_.auStack_44[3] = (uint32_t)(uintptr_t)self->ep_descs_0;
   uVar14 = 0;
   do {
     iVar3 = uVar14 * 4;
@@ -194,21 +191,21 @@ uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
     *(uint32_t *)(iVar3 + iVar11) = *puVar1;
   } while (uVar14 < 4);
   uVar10 = heap_alloc_2(iVar6);
-  param_1[6] = uVar10;
+  self->other_speed_descs = (void **)(uintptr_t)uVar10;
   uVar15 = 0;
-  uVar14 = (uint)*(byte *)((int)param_1 + 0x21);
+  uVar14 = (uint)self->speed_mode;
   frame_.iStack_b8 = iVar11;
   frame_.iStack_b4 = iVar13;
   do {
     iVar3 = uVar15 * 4;
-    iVar4 = param_1[6];
+    iVar4 = (int)(uintptr_t)self->other_speed_descs;
     *piVar16 = uVar7;
     piVar16[1] = frame_.iStack_b4;
     uVar15 = uVar15 + 1 & 0xff;
     piVar16[2] = frame_.iStack_b8;
-    uVar10 = usb_desc_mgr_build_other_speed(param_1,uVar14,(int)puVar9,(int)puVar8,*piVar16,piVar16[1],piVar16[2]);
+    uVar10 = usb_desc_mgr_build_other_speed(self,uVar14,(int)puVar9,(int)puVar8,*piVar16,piVar16[1],piVar16[2]);
     *(uint32_t *)(iVar3 + iVar4) = uVar10;
-    uVar14 = (uint)*(byte *)((int)param_1 + 0x21);
+    uVar14 = (uint)self->speed_mode;
     frame_.iStack_b4 = frame_.iStack_b4 + uVar14 * 4;
     puVar9 = puVar9 + uVar14;
     frame_.iStack_b8 = uVar14 * 4 + frame_.iStack_b8;
@@ -225,19 +222,19 @@ uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
   frame_.auStack_14[2] = frame_.auStack_14[0];
   frame_.auStack_14[3] = frame_.auStack_14[1];
   uVar10 = heap_alloc_2(iVar6);
-  param_1[5] = uVar10;
+  self->dev_descs = (void **)(uintptr_t)uVar10;
   uVar14 = 0;
   do {
-    iVar13 = param_1[5];
+    iVar13 = (int)(uintptr_t)self->dev_descs;
     uVar2 = frame_.auStack_14[uVar14];
     uVar5 = frame_.auStack_34[uVar14];
-    uVar10 = *(uint32_t *)(param_1[4] + uVar14 * 4);
+    uVar10 = (uint32_t)(uintptr_t)self->cfg_descs[uVar14];
     *(uint8_t *)((int)piVar16 + 3) = 0;
     *(uint32_t *)((int)piVar16 + 4) = uVar5;
     *(int *)((int)piVar16 + 8) = param_2;
     *(uint32_t *)((int)piVar16 + 0x10) = uVar10;
     *(uint32_t *)((int)piVar16 + 0xc) = uVar7;
-    uVar10 = usb_desc_mgr_build_device_desc(param_1,(uint)uVar2,1,2,*(uint8_t *)((int)piVar16 + 3),
+    uVar10 = usb_desc_mgr_build_device_desc(self,(uint)uVar2,1,2,*(uint8_t *)((int)piVar16 + 3),
                           *(uint32_t *)((int)piVar16 + 4),*(uint32_t *)((int)piVar16 + 8),
                           *(uint32_t *)((int)piVar16 + 0xc),*(uint32_t *)((int)piVar16 + 0x10));
     *(uint32_t *)(iVar13 + uVar14 * 4) = uVar10;
@@ -248,12 +245,12 @@ uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
   frame_.auStack_34[6] = 0;
   frame_.auStack_34[7] = 0;
   uVar10 = heap_alloc_2(iVar6);
-  param_1[7] = uVar10;
+  self->dev_qual_descs = (void **)(uintptr_t)uVar10;
   uVar14 = 0;
   do {
-    iVar13 = param_1[7];
-    uVar10 = usb_desc_mgr_build_dev_qual(param_1,frame_.auStack_34[uVar14 + 4],uVar7,
-                          *(uint32_t *)(param_1[6] + uVar14 * 4));
+    iVar13 = (int)(uintptr_t)self->dev_qual_descs;
+    uVar10 = usb_desc_mgr_build_dev_qual(self,frame_.auStack_34[uVar14 + 4],uVar7,
+                          (uint32_t)(uintptr_t)self->other_speed_descs[uVar14]);
     *(uint32_t *)(iVar13 + uVar14 * 4) = uVar10;
     uVar14 = uVar14 + 1 & 0xff;
   } while ((int)uVar14 < frame_.uStack_ac);
@@ -274,83 +271,75 @@ uint32_t usb_desc_mgr_init(uint32_t *param_1,int param_2)
  *   nulling it. This pattern is consistent with a destructor or cleanup routine that
  *   releases resources held by the object's members.
  * @end */
-void usb_desc_mgr_teardown(uint32_t *param_1)
-
+void usb_desc_mgr_teardown(UsbDescMgr *self)
 {
   uint uVar1;
-  int iVar2;
-  
+
   uVar1 = 4;
   do {
-    iVar2 = (uVar1 - 1) * 4;
-    destroy_object_members_10520720((int *)(*(uint32_t *)(param_1[7] + iVar2)),(uint)(3));
+    destroy_object_members_10520720((int *)self->dev_qual_descs[uVar1 - 1], (uint)3);
+    self->dev_qual_descs[uVar1 - 1] = (void *)0x0;
     uVar1 = uVar1 - 1 & 0xff;
-    *(uint32_t *)(param_1[7] + iVar2) = 0;
   } while (uVar1 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[7]));
-  param_1[7] = 0;
+  heap_free_2((void *)self->dev_qual_descs);
+  self->dev_qual_descs = (void **)0x0;
   uVar1 = 4;
   do {
-    iVar2 = (uVar1 - 1) * 4;
-    destroy_object_members_10520720((int *)(*(uint32_t *)(param_1[5] + iVar2)),(uint)(3));
+    destroy_object_members_10520720((int *)self->dev_descs[uVar1 - 1], (uint)3);
+    self->dev_descs[uVar1 - 1] = (void *)0x0;
     uVar1 = uVar1 - 1 & 0xff;
-    *(uint32_t *)(param_1[5] + iVar2) = 0;
   } while (uVar1 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[5]));
-  param_1[5] = 0;
+  heap_free_2((void *)self->dev_descs);
+  self->dev_descs = (void **)0x0;
   uVar1 = 4;
   do {
-    iVar2 = (uVar1 - 1) * 4;
-    destroy_object_members_10520720((int *)(*(uint32_t *)(param_1[6] + iVar2)),(uint)(3));
+    destroy_object_members_10520720((int *)self->other_speed_descs[uVar1 - 1], (uint)3);
+    self->other_speed_descs[uVar1 - 1] = (void *)0x0;
     uVar1 = uVar1 - 1 & 0xff;
-    *(uint32_t *)(param_1[6] + iVar2) = 0;
   } while (uVar1 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[6]));
-  param_1[6] = 0;
+  heap_free_2((void *)self->other_speed_descs);
+  self->other_speed_descs = (void **)0x0;
   uVar1 = 4;
   do {
-    iVar2 = (uVar1 - 1) * 4;
-    destroy_object_members_10520720((int *)(*(uint32_t *)(param_1[4] + iVar2)),(uint)(3));
+    destroy_object_members_10520720((int *)self->cfg_descs[uVar1 - 1], (uint)3);
+    self->cfg_descs[uVar1 - 1] = (void *)0x0;
     uVar1 = uVar1 - 1 & 0xff;
-    *(uint32_t *)(param_1[4] + iVar2) = 0;
   } while (uVar1 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[4]));
-  param_1[4] = 0;
+  heap_free_2((void *)self->cfg_descs);
+  self->cfg_descs = (void **)0x0;
   uVar1 = 2;
   do {
-    iVar2 = (uVar1 - 1) * 4;
-    destroy_object_members_10520720((int *)(*(uint32_t *)(param_1[3] + iVar2)),(uint)(3));
+    destroy_object_members_10520720((int *)self->iface_descs[uVar1 - 1], (uint)3);
+    self->iface_descs[uVar1 - 1] = (void *)0x0;
     uVar1 = uVar1 - 1 & 0xff;
-    *(uint32_t *)(param_1[3] + iVar2) = 0;
   } while (uVar1 != 0);
-  heap_free_2((void *)(uintptr_t)(param_1[3]));
-  param_1[3] = 0;
-  destroy_object_members_10520720((int *)(param_1[2]),(uint)(3));
-  param_1[2] = 0;
-  destroy_object_members_10520720((int *)(param_1[1]),(uint)(3));
-  param_1[1] = 0;
-  destroy_object_members_10520720((int *)(*param_1),(uint)(3));
-  *param_1 = 0;
+  heap_free_2((void *)self->iface_descs);
+  self->iface_descs = (void **)0x0;
+  destroy_object_members_10520720((int *)self->ep_descs_1, (uint)3);
+  self->ep_descs_1 = (void *)0x0;
+  destroy_object_members_10520720((int *)self->ep_descs_0, (uint)3);
+  self->ep_descs_0 = (void *)0x0;
+  destroy_object_members_10520720((int *)self->str_descs, (uint)3);
+  self->str_descs = (void *)0x0;
   return;
 }
 
 /* @k10d FUN_104b0f6e @ 0x104b0f6e
  * unit: 214_settings_manager (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-void usb_desc_mgr_select_speed(uint32_t *param_1,int param_2,int param_3,int param_4)
-
+void usb_desc_mgr_select_speed(UsbDescMgr *self, int dst, int mode, int speed)
 {
-  int iVar1;
-  
-  if (1 < *(byte *)((int)param_1 + 0x21)) {
-    param_4 = 0;
+  int idx;
+
+  if (1 < self->speed_mode) {
+    speed = 0;
   }
-  iVar1 = (param_3 * 2 + param_4) * 4;
-  **(uint32_t **)(param_2 + 8) = *(uint32_t *)(param_1[5] + iVar1);
-  *(uint32_t *)(*(int *)(param_2 + 8) + 4) = *(uint32_t *)(param_1[4] + iVar1);
-  *(uint32_t *)(*(int *)(param_2 + 8) + 8) = *param_1;
-  *(uint32_t *)(*(int *)(param_2 + 8) + 0x14) = *(uint32_t *)(param_1[7] + iVar1);
-  *(uint32_t *)(*(int *)(param_2 + 8) + 0x18) = *(uint32_t *)(param_1[6] + iVar1);
+  idx = mode * 2 + speed;
+  **(uint32_t **)(dst + 8) = (uint32_t)(uintptr_t)self->dev_descs[idx];
+  *(uint32_t *)(*(int *)(dst + 8) + 4) = (uint32_t)(uintptr_t)self->cfg_descs[idx];
+  *(uint32_t *)(*(int *)(dst + 8) + 8) = (uint32_t)(uintptr_t)self->str_descs;
+  *(uint32_t *)(*(int *)(dst + 8) + 0x14) = (uint32_t)(uintptr_t)self->dev_qual_descs[idx];
+  *(uint32_t *)(*(int *)(dst + 8) + 0x18) = (uint32_t)(uintptr_t)self->other_speed_descs[idx];
   return;
 }
 
@@ -368,7 +357,7 @@ void usb_desc_mgr_select_speed(uint32_t *param_1,int param_2,int param_3,int par
  *   the handle from allocate_pixel_buffer_struct.
  * @end */
 uint32_t
-usb_desc_mgr_build_strings(void *param_1,int param_2,int param_3,uint16_t *param_4,uint8_t *param_5,
+usb_desc_mgr_build_strings(UsbDescMgr *self,int param_2,int param_3,uint16_t *param_4,uint8_t *param_5,
             uint32_t *param_6)
 
 {
@@ -440,7 +429,7 @@ usb_desc_mgr_build_strings(void *param_1,int param_2,int param_3,uint16_t *param
  *   calls allocate_pixel_buffer_struct and an unknown function at 0x105207b2, likely for
  *   registration or initialization, and returns the result of allocate_pixel_buffer_struct.
  * @end */
-uint32_t usb_desc_mgr_build_endpoints(void *param_1,uint32_t param_2,int param_3)
+uint32_t usb_desc_mgr_build_endpoints(UsbDescMgr *self,uint32_t param_2,int param_3)
 
 {
   uint32_t stk_frame[14];   /* frame slots Ghidra left untyped (stack0xffffffc8..) */
@@ -470,7 +459,7 @@ uint32_t usb_desc_mgr_build_endpoints(void *param_1,uint32_t param_2,int param_3
       uVar3 = *(uint8_t *)(param_3 + 0x105f9beb/*ROM*/ + uVar8 * 2);
       *(uint16_t *)(puVar11 + 2) = *(uint16_t *)(iVar9 + param_3 * 2 + 0x105f9bdc/*ROM*/);
       puVar11[7] = uVar3;
-      iVar6 = usb_endpoint_desc_new((cls_105b7e94 *)0x0,bVar1,cVar2,uVar7 & 0xff,
+      iVar6 = (int)(uintptr_t)usb_endpoint_desc_new((UsbEndpointDesc *)(uintptr_t)((cls_105b7e94 *)0x0),bVar1,cVar2,uVar7 & 0xff,
                                *(uint16_t *)(puVar11 + 2),puVar11[7]);
       *(int *)(iVar5 + iVar9) = iVar6;
       FUN_105207b2((int *)(uVar4),iVar6,uVar8,0);
@@ -492,7 +481,7 @@ uint32_t usb_desc_mgr_build_endpoints(void *param_1,uint32_t param_2,int param_3
  *   pairs from a RAM table and registering them with the object returned by
  *   allocate_pixel_buffer_struct. It returns the manager object pointer.
  * @end */
-uint32_t usb_desc_mgr_build_interfaces(void *param_1,uint32_t param_2,int param_3)
+uint32_t usb_desc_mgr_build_interfaces(UsbDescMgr *self,uint32_t param_2,int param_3)
 
 {
   uint32_t stk_frame[16];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
@@ -531,7 +520,7 @@ uint32_t usb_desc_mgr_build_interfaces(void *param_1,uint32_t param_2,int param_
       puVar10[7] = uVar2;
       puVar10[0xb] = uVar3;
       puVar10[0xf] = 0;
-      iVar7 = usb_interface_desc_new((cls_105b7eac *)0x0,uVar4,uVar4,uVar9,puVar10[3],puVar10[7], puVar10[0xb],puVar10[0xf]);
+      iVar7 = (int)(uintptr_t)usb_interface_desc_new((UsbInterfaceDesc *)(uintptr_t)((cls_105b7eac *)0x0),uVar4,uVar4,uVar9,puVar10[3],puVar10[7], puVar10[0xb],puVar10[0xf]);
       *(int *)(iVar6 + uVar4 * 4) = iVar7;
       FUN_105207b2((int *)(uVar5),iVar7,uVar4,0);
       uVar4 = uVar4 + 1 & 0xff;
@@ -554,7 +543,7 @@ uint32_t usb_desc_mgr_build_interfaces(void *param_1,uint32_t param_2,int param_
  *   returns the list container pointer.
  * @end */
 uint32_t
-usb_desc_mgr_build_configs(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
+usb_desc_mgr_build_configs(UsbDescMgr *self,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
 
 {
   uint32_t stk_frame[16];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
@@ -581,7 +570,7 @@ usb_desc_mgr_build_configs(void *param_1,int param_2,int param_3,int param_4,int
       piVar8[2] = iVar3;
       piVar8[1] = param_5;
       piVar8[3] = iVar2;
-      iVar2 = usb_config_desc_new((cls_105b7dfc *)0x0,(char)uVar6,(uint)bVar1,0,*piVar8,piVar8[1],
+      iVar2 = (int)(uintptr_t)usb_config_desc_new((UsbConfigDesc *)(uintptr_t)((cls_105b7dfc *)0x0),(char)uVar6,(uint)bVar1,0,*piVar8,piVar8[1],
                                piVar8[2],piVar8[3]);
       *(int *)(iVar5 + iVar7) = iVar2;
       FUN_105207b2((int *)(uVar4),iVar2,uVar6,0);
@@ -604,7 +593,7 @@ usb_desc_mgr_build_configs(void *param_1,int param_2,int param_3,int param_4,int
  *   determinable from the provided context.
  * @end */
 uint32_t
-usb_desc_mgr_build_other_speed(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
+usb_desc_mgr_build_other_speed(UsbDescMgr *self,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)
 
 {
   uint32_t stk_frame[16];   /* frame slots Ghidra left untyped (stack0xffffffc0..) */
@@ -631,7 +620,7 @@ usb_desc_mgr_build_other_speed(void *param_1,int param_2,int param_3,int param_4
       piVar8[2] = iVar3;
       piVar8[1] = param_5;
       piVar8[3] = iVar2;
-      iVar2 = usb_config_desc_new((cls_105b7dfc *)0x0,(char)uVar6,(uint)bVar1,1,*piVar8,piVar8[1],
+      iVar2 = (int)(uintptr_t)usb_config_desc_new((UsbConfigDesc *)(uintptr_t)((cls_105b7dfc *)0x0),(char)uVar6,(uint)bVar1,1,*piVar8,piVar8[1],
                                piVar8[2],piVar8[3]);
       *(int *)(iVar5 + iVar7) = iVar2;
       FUN_105207b2((int *)(uVar4),iVar2,uVar6,0);
@@ -657,7 +646,7 @@ usb_desc_mgr_build_other_speed(void *param_1,int param_2,int param_3,int param_4
  *   identifiable from the provided code and callees.
  * @end */
 uint32_t
-usb_desc_mgr_build_device_desc(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+usb_desc_mgr_build_device_desc(UsbDescMgr *self,uint32_t param_2,uint32_t param_3,uint32_t param_4,
             uint8_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,
             uint32_t param_9)
 
@@ -674,7 +663,7 @@ usb_desc_mgr_build_device_desc(void *param_1,uint32_t param_2,uint32_t param_3,u
   *(uint32_t *)(puVar3 + 8) = param_7;
   *(uint32_t *)(puVar3 + 0xc) = param_8;
   *(uint32_t *)(puVar3 + 0x10) = param_9;
-  iVar2 = usb_device_desc_new((cls_105b7e14 *)0x0,param_2,param_3,param_4,puVar3[3],
+  iVar2 = (int)(uintptr_t)usb_device_desc_new((UsbDeviceDesc *)(uintptr_t)((cls_105b7e14 *)0x0),param_2,param_3,param_4,puVar3[3],
                            *(int *)(puVar3 + 4),*(int *)(puVar3 + 8),*(uint32_t *)(puVar3 + 0xc),
                            *(int *)(puVar3 + 0x10));
   FUN_105207b2((int *)(uVar1),iVar2,0,0);
@@ -692,14 +681,14 @@ usb_desc_mgr_build_device_desc(void *param_1,uint32_t param_2,uint32_t param_3,u
  *   an unnamed function at 0x105207b2 passing the first handle, the second handle, and two
  *   zeros. Returns the first handle in r4.
  * @end */
-uint32_t usb_desc_mgr_build_dev_qual(void *param_1,int param_2,uint32_t param_3,int param_4)
+uint32_t usb_desc_mgr_build_dev_qual(UsbDescMgr *self,int param_2,uint32_t param_3,int param_4)
 
 {
   uint32_t uVar1;
   int iVar2;
   
   uVar1 = (uint32_t)allocate_pixel_buffer_struct((uint32_t *)0x0,1,0,0,(uint16_t *)0x0);
-  iVar2 = usb_dev_qual_desc_new((cls_105b7e7c *)0x0,param_2,param_3,param_4);
+  iVar2 = (int)(uintptr_t)usb_dev_qual_desc_new((UsbDevQualDesc *)(uintptr_t)((cls_105b7e7c *)0x0),param_2,param_3,param_4);
   FUN_105207b2((int *)(uVar1),iVar2,0,0);
   return uVar1;
 }
@@ -708,21 +697,20 @@ uint32_t usb_desc_mgr_build_dev_qual(void *param_1,int param_2,uint32_t param_3,
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_desc_mgr_new(uint32_t *param_1)
-
+void usb_desc_mgr_new(UsbDescMgr *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x24), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    *(uint8_t *)(param_1 + 8) = 4;
-    *(uint8_t *)((int)param_1 + 0x21) = 1;
+  if ((self != (UsbDescMgr *)0x0) ||
+     (self = (UsbDescMgr *)heap_alloc((void *)sizeof(UsbDescMgr)), self != (UsbDescMgr *)0x0)) {
+    self->str_descs = (void *)0x0;
+    self->ep_descs_0 = (void *)0x0;
+    self->ep_descs_1 = (void *)0x0;
+    self->iface_descs = (void **)0x0;
+    self->cfg_descs = (void **)0x0;
+    self->dev_descs = (void **)0x0;
+    self->other_speed_descs = (void **)0x0;
+    self->dev_qual_descs = (void **)0x0;
+    self->num_modes = 4;
+    self->speed_mode = 1;
   }
   return;
 }
@@ -731,11 +719,10 @@ void usb_desc_mgr_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 214_settings_manager (unit names are model-proposed)
  * @end */
-void usb_desc_mgr_delete(int param_1,uint param_2)
-
+void usb_desc_mgr_delete(UsbDescMgr *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbDescMgr *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
