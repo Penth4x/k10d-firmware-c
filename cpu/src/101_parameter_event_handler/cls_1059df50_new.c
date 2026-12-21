@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 uint32_t * cls_1059df50_new(cls_1059df50 *_self_p1)
 
@@ -19,7 +20,7 @@ uint32_t * cls_1059df50_new(cls_1059df50 *_self_p1)
      (param_1 = (uint32_t *)heap_alloc((void *)0x34), param_1 != (uint32_t *)0x0)) {
     cls_1059e4e0_new(param_1);
     cls_1059e478_new(param_1 + 1);
-    cls_105a2b50_new((cls_105a2b50 *)((param_1 + 2)));
+    rtos_msg_task_new((cls_105a2b50 *)((param_1 + 2)));
     *param_1 = 0x1059df50/*ROM*/;
     param_1[1] = 0x1059df88/*ROM*/;
     param_1[6] = 0x1059dfa0/*ROM*/;

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
 #include "dcf_media_mgr.h"
@@ -117,13 +118,13 @@ void dcf_media_mgr_stop(DcfMediaMgr *self)
  *   4.
  * summary:
  *   The function takes an object pointer (param_1), dereferences the int at offset +4, adds
- *   4 to it, and passes the result as the sole argument to kernel_diag_taskstack. It is
+ *   4 to it, and passes the result as the sole argument to rtos_task_start. It is
  *   virtual slot 5 of cls_105aa9dc. No other side effects are visible.
  * @end */
 void dcf_media_mgr_diag_stack(DcfMediaMgr *self)
 
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((char *)self->media_handler + 4));
+  rtos_task_start((cls_105a2c1c *)((char *)self->media_handler + 4));
   return;
 }
 

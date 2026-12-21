@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "rtos_alarm.h"
 #include "rtos_mailbox.h"
 
@@ -20,7 +21,7 @@ uint32_t * cls_1059f088_new(uint32_t *param_1)
      (param_1 = (uint32_t *)heap_alloc((void *)0xa8), param_1 != (uint32_t *)0x0)) {
     cls_1059e100_new(param_1);
     cls_1059e458_new((cls_1059e458 *)(param_1 + 1));
-    cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 2));
+    rtos_task_new((cls_105a2c1c *)(param_1 + 2));
     cls_1059e490_new((cls_1059e490 *)(param_1 + 7));
     cls_1059e478_new(param_1 + 8);
     rtos_alarm_new((RtosAlarm *)(param_1 + 9));

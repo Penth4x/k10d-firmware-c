@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "storage_subsystem.h"
 #include "dcf_host_handler.h"
 #include "dcf_host_handler_mgr.h"
@@ -88,13 +89,13 @@ void dcf_host_handler_mgr_stop(DcfHostHandlerMgr *self)
  *   plus 8.
  * summary:
  *   The function takes an object pointer (param_1), dereferences the int at offset +4, adds
- *   8 to it, and passes the result as the sole argument to kernel_diag_taskstack. It is
+ *   8 to it, and passes the result as the sole argument to rtos_task_start. It is
  *   virtual slot 5 of cls_105aabd0. No other side effects or globals are touched.
  * @end */
 void dcf_host_handler_mgr_diag_stack(DcfHostHandlerMgr *self)
 
 {
-  kernel_diag_taskstack((cls_105a2c1c *)self->host_handler->task_base);
+  rtos_task_start((cls_105a2c1c *)self->host_handler->task_base);
   return;
 }
 

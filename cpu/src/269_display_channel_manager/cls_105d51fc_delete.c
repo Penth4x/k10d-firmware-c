@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 #include "exif_image_slot_table.h"
 #include "dcf_file_info.h"
 #include "fat_dev_ctx.h"
@@ -33,7 +34,7 @@ void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
     *puVar1 = 0;
     puVar1[1] = 0;
     lens_fw_update_teardown(0x24 + (uint32_t)param_1,0x2,0x34,(void *)free_object_if_flag_set_10508ac0,0);
-    cls_105a2b50_delete(&param_1->base_105a2b50,0);
+    rtos_msg_task_delete(&param_1->base_105a2b50,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {

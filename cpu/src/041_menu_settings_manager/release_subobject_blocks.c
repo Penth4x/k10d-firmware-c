@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void release_subobject_blocks(cls_10564150 *param_1)
 

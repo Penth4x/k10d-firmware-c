@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void destroy_object_members_104eb792(int param_1)
 

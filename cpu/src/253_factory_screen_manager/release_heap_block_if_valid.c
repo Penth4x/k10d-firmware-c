@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void release_heap_block_if_valid(void *param_1)
 

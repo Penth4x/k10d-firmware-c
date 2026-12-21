@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_tag_parser.h"
 #include "jpeg_exif_reader.h"
@@ -162,12 +163,12 @@ void exif_file_mgr_stop(ExifFileMgr *self)
  * summary:
  *   This is virtual slot 5 of cls_105b57ac. It dereferences the pointer at offset 4 of the
  *   object (param_1), adds 8 to it, and passes that result as the sole argument to
- *   kernel_diag_taskstack. No other operations or side effects are visible in the
+ *   rtos_task_start. No other operations or side effects are visible in the
  *   pseudocode.
  * @end */
 void exif_file_mgr_dump_task_stack(ExifFileMgr *self)
 {
-  kernel_diag_taskstack((cls_105a2c1c *)self->task->task_head);
+  rtos_task_start((cls_105a2c1c *)self->task->task_head);
 }
 
 /* @k10d exif_file_mgr_get_task @ 0x1049afb4

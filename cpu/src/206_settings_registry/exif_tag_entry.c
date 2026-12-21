@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "tiff_byte_order_util.h"
 #include "exif_ifd_vec_alloc.h"
 #include "exif_tag_entry.h"

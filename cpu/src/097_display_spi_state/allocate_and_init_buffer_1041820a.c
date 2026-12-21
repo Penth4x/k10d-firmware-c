@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 uint32_t allocate_and_init_buffer_1041820a(int param_1,int param_2)
 

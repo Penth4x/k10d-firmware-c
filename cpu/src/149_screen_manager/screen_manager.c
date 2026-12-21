@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "key_record.h"
 #include "cpucom_button_status.h"
 #include "cpucom_status_channel.h"
@@ -45,7 +46,7 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
   if (self != NULL || (self = (ScreenManager *)heap_alloc((void *)sizeof(ScreenManager)), self != NULL)) {
     cls_1059e4e0_new((uint32_t *)(void *)self);
     cls_1059e458_new((cls_1059e458 *)(void *)&self->observer_vtable);
-    cls_105a2c1c_new((cls_105a2c1c *)self->task_obj);
+    rtos_task_new((cls_105a2c1c *)self->task_obj);
     self->vtable = 0x105a8b34u;
     self->observer_vtable = 0x105a8b74u;
     self->task_vtable = 0x105a8b94u;
@@ -102,7 +103,7 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     uptr1[1] = 0;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_bc, 0x2, 0x10, (void *)cpucom_button_status_delete, 0);
     key_record_delete((KeyRecord *)(uintptr_t)((cls_105a8a1c *)self->key_record), 2);
-    cls_105a2c1c_delete((cls_105a2c1c *)self->task_obj, 0);
+    rtos_task_delete((cls_105a2c1c *)self->task_obj, 0);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);
     if ((flags & 1) != 0) {
@@ -122,7 +123,7 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
   void *global_obj;
   uint32_t val;
 
-  alloc_pool_and_init_task((cls_105a2c1c *)self->task_obj, 0xc, 0x1000, 4);
+  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_obj, 0xc, 0x1000, 4);
   forward_three_args_to_helper_10459d64((char *)self->lock_sem, 1, 0x1f);
   wait_flg_obj((char *)self->wake_flg, 0);
   global_obj = (void *)get_or_init_sram_buffer_104277bc();

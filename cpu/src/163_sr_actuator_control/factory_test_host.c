@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_task.h"
 #include "media_root_mgr.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
@@ -35,7 +37,7 @@ FactoryTestHost *factory_test_host_new(FactoryTestHost *self)
       (self = (FactoryTestHost *)heap_alloc((void *)0x64), self != NULL)) {
     cls_1059e4e0_new((uint32_t *)self);
     cls_1059e478_new((uint32_t *)self + 1);
-    cls_105a2c1c_new((cls_105a2c1c *)self->task_ctx);
+    rtos_task_new((cls_105a2c1c *)self->task_ctx);
     self->vtable = 0x105a9ac8/*ROM*/;
     self->iface_vtable = 0x105a9b00/*ROM*/;
     self->task_vtable = 0x105a9b18/*ROM*/;
@@ -77,7 +79,7 @@ void factory_test_host_delete(FactoryTestHost *self, uint flags)
     self->iface_vtable = 0x105a9b00/*ROM*/;
     self->task_vtable = 0x105a9b18/*ROM*/;
     cls_105a2af8_delete((cls_105a2af8 *)self->evflag, 2);
-    cls_105a2c1c_delete((cls_105a2c1c *)self->task_ctx, 0);
+    rtos_task_delete((cls_105a2c1c *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428182((void *)&self->iface_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((void *)&self->vtable, 0);
     if ((flags & 1) != 0) {
@@ -107,7 +109,7 @@ uint32_t factory_test_host_init(FactoryTestHost *self)
   int mgr;
 
   wait_flg_obj((void *)self->evflag, 0);
-  alloc_pool_and_init_task((cls_105a2c1c *)self->task_ctx, 0xf, 0x1000, 4);
+  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_ctx, 0xf, 0x1000, 4);
   dev_reg = (void *)get_or_init_sram_buffer_104277bc();
   self->jig_pin_drv = (void *)(uintptr_t)read_table_entry_field(dev_reg, 0x72);
   self->jig_bit_drv[0] = read_table_entry_field(dev_reg, 0x47);

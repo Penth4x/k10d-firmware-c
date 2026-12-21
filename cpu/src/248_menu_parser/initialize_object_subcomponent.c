@@ -4,7 +4,7 @@
  * purpose:
  *   Allocates and initializes a sub-object stored at offset 0x70 of the target structure.
  * summary:
- *   The function first calls alloc_pool_and_init_task with a pointer to offset 0x1c of the
+ *   The function first calls rtos_task_alloc_and_create with a pointer to offset 0x1c of the
  *   input parameter. If that call succeeds, it allocates a new instance of cls_105a2af8 and
  *   stores the pointer at offset 0x70 of the input structure. It then calls wait_flg_obj on
  *   the new object with an argument of 0. Returns 1 on success, 0 on failure.
@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 /* WARNING: Struct "cls_105bb0ec": ignoring overlapping field "field_0x8" */
 
@@ -22,7 +23,7 @@ uint32_t initialize_object_subcomponent(cls_105bb0ec *param_1)
   uint32_t uVar2;
   uint32_t *puVar3;
   
-  iVar1 = alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x2000,4);
+  iVar1 = rtos_task_alloc_and_create(&param_1->base_105a2c1c,0x10,0x2000,4);
   uVar2 = 0;
   if (iVar1 != 0) {
     puVar3 = (uint32_t *)cls_105a2af8_new((cls_105a2af8 *)0x0);

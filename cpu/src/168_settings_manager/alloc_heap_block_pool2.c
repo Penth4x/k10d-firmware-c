@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 uint32_t alloc_heap_block_pool2(uint32_t param_1,void *param_2)
 

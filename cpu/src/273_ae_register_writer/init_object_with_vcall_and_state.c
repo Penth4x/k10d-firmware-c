@@ -8,12 +8,13 @@
  *   The function performs a virtual call on an object pointed to by param_2, using a vtable
  *   pointer at offset 0x8d4. It passes a boolean derived from a byte at param_1+0x29c and a
  *   bit check on a value at param_2+0x20/0x24. It then writes constants and pointers to
- *   offsets 0x10, 0x8, 0xc, and 0x14 of param_2, and finally calls reg_framework_send with
+ *   offsets 0x10, 0x8, 0xc, and 0x14 of param_2, and finally calls rtos_msg_task_send with
  *   an argument derived from param_1+0x3c.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 void init_object_with_vcall_and_state(int param_1,void *param_2)
 
@@ -27,6 +28,6 @@ void init_object_with_vcall_and_state(int param_1,void *param_2)
   *(int *)((int)param_2 + 8) = param_1 + 4;
   *(uint32_t *)((int)param_2 + 0xc) = *(uint32_t *)((int)param_2 + 0x7fc);
   *(void **)((int)param_2 + 0x14) = param_2;
-  reg_framework_send(*(int *)(param_1 + 0x3c) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x3c) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

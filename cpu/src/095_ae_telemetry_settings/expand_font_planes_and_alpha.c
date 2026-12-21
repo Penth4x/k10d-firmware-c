@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void expand_font_planes_and_alpha(int param_1,int param_2,uint param_3,uint param_4,ushort param_5,
                  uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9)

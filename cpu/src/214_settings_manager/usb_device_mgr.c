@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "usb_mode_config.h"
 #include "usb_mode_registry.h"
 #include "usb_pipe_pair.h"
@@ -377,13 +378,13 @@ void usb_device_mgr_teardown(UsbDeviceMgr *self)
  *   plus 4.
  * summary:
  *   The function dereferences the integer at param_1 + 0x48, adds 4 to it, and passes the
- *   result as the sole argument to kernel_diag_taskstack. It performs no other operations
+ *   result as the sole argument to rtos_task_start. It performs no other operations
  *   and returns void. The role of the object field and the callee is not determinable from
  *   the provided information.
  * @end */
 void usb_device_mgr_diag_stack(UsbDeviceMgr *self)
 {
-  kernel_diag_taskstack((cls_105a2c1c *)self->dev_task->task_base);
+  rtos_task_start((cls_105a2c1c *)self->dev_task->task_base);
   return;
 }
 

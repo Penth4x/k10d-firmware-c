@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "cpucom_channel_mgr.h"
 #include "screen_manager.h"
 #include "screen_manager_holder.h"
@@ -79,13 +80,13 @@ void screen_mgr_holder_destroy(ScreenManagerHolder *self)
 }
 
 /* @k10d screen_mgr_holder_diag_stack @ 0x1046bf5e
- * name: model (passes held ScreenManager task_obj to kernel_diag_taskstack)
+ * name: model (passes held ScreenManager task_obj to rtos_task_start)
  * unit: 149_screen_manager
  * @end */
 void screen_mgr_holder_diag_stack(ScreenManagerHolder *self)
 {
   if (self->mgr != NULL) {
-    kernel_diag_taskstack((cls_105a2c1c *)self->mgr->task_obj);
+    rtos_task_start((cls_105a2c1c *)self->mgr->task_obj);
   }
 }
 

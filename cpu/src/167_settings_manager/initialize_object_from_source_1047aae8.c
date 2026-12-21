@@ -9,12 +9,13 @@
  *   by get_or_create_sram_object_10478100, get_or_create_singleton_object_1047a73e,
  *   storage_subsystem_get_instance, and get_or_create_sram_object_104a79b2, storing
  *   them at offsets 0x50-0x60. Calls wait_flg_obj twice to initialize sub-objects at
- *   offsets 0x24 and 0x2c, and calls alloc_pool_and_init_task with parameters (0x14,
+ *   offsets 0x24 and 0x2c, and calls rtos_task_alloc_and_create with parameters (0x14,
  *   0x1800, 4) on a sub-object at offset 4, returning whether the result is positive.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "exif_subsystem_facade.h"
 #include "storage_subsystem.h"
 
@@ -39,6 +40,6 @@ bool initialize_object_from_source_1047aae8(void *param_1,uint32_t *param_2)
   *(uint32_t *)((int)param_1 + 0x60) = *(uint32_t *)(iVar1 + 4);
   wait_flg_obj((char *)((int)param_1 + 0x24),0);
   wait_flg_obj((char *)((int)param_1 + 0x2c),0x80000000/*SDRAM*/);
-  iVar1 = alloc_pool_and_init_task((cls_105a2c1c *)(((int)param_1 + 4)),0x14,0x1800,4);
+  iVar1 = rtos_task_alloc_and_create((cls_105a2c1c *)(((int)param_1 + 4)),0x14,0x1800,4);
   return 0 < iVar1;
 }

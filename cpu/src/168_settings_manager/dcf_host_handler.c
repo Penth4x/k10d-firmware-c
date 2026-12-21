@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
+#include "rtos_task.h"
 #include "dcf_reply_buf.h"
 #include "usb_host_channel.h"
 #include "dcf_req_handler.h"
@@ -27,7 +29,7 @@ DcfHostHandler *dcf_host_handler_new(DcfHostHandler *self)
      (self = (DcfHostHandler *)heap_alloc((void *)sizeof(DcfHostHandler)), self != (DcfHostHandler *)0x0)) {
     cls_1059e4b0_new((cls_1059e4b0 *)self);
     dcf_req_handler_new(&self->req_iface);
-    cls_105a2b50_new((cls_105a2b50 *)self->task_base);
+    rtos_msg_task_new((cls_105a2b50 *)self->task_base);
     self->vtable = 0x105aaa50/*ROM*/;
     self->req_iface.vtable = 0x105aaac0/*ROM*/;
     self->task_vtable = 0x105aab98/*ROM*/;
@@ -61,7 +63,7 @@ void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
     destroy_and_maybe_free_object(&self->vol_w4c,2);
     fat_drive_desc_delete(&self->drive_desc, 2);
     dcf_reply_buf_delete((DcfReplyBuf *)self->reply_buf,2);
-    cls_105a2b50_delete((cls_105a2b50 *)self->task_base,0);
+    rtos_msg_task_delete((cls_105a2b50 *)self->task_base,0);
     dcf_req_handler_delete(&self->req_iface,0);
     reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->vtable,0);
     if ((flags & 1) != 0) {
@@ -79,9 +81,9 @@ void dcf_host_handler_delete(DcfHostHandler *self, uint flags)
  *   8 succeeds.
  * summary:
  *   The function writes the 32-bit value pointed to by param_2 into the object at param_1 +
- *   0x28. It then calls alloc_pool_and_init_task with the pointer at param_1 + 8, and
- *   constants 0x14, 0x800, and 4. The return value is true if alloc_pool_and_init_task
- *   returns a positive integer. The role of alloc_pool_and_init_task is not established, so
+ *   0x28. It then calls rtos_task_alloc_and_create with the pointer at param_1 + 8, and
+ *   constants 0x14, 0x800, and 4. The return value is true if rtos_task_alloc_and_create
+ *   returns a positive integer. The role of rtos_task_alloc_and_create is not established, so
  *   the specific subsystem is unknown.
  * @end */
 bool dcf_host_handler_init(DcfHostHandler *self, uint32_t *iface_ptr)
@@ -90,7 +92,7 @@ bool dcf_host_handler_init(DcfHostHandler *self, uint32_t *iface_ptr)
   int iVar1;
   
   self->host_iface = *iface_ptr;
-  iVar1 = alloc_pool_and_init_task((cls_105a2c1c *)self->task_base,0x14,0x800,4);
+  iVar1 = rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base,0x14,0x800,4);
   return 0 < iVar1;
 }
 
@@ -202,7 +204,7 @@ uint32_t dcf_host_handler_dispatch_write(DcfHostHandler *self, uint32_t param_2,
  *   Calls alloc_dynamic_array_header with arguments 0 and 1 to obtain a pointer to a newly
  *   allocated or retrieved object. Writes param_2 to offset 8, 0 to offset 4, and the
  *   address of param_3 to offset 0xc of the allocated object. Finally, calls
- *   reg_framework_send with param_1 + 8 as an argument.
+ *   rtos_msg_task_send with param_1 + 8 as an argument.
  * @end */
 void dcf_host_handler_cmd_open(DcfHostHandler *self, uint32_t param_2, uint32_t param_3)
 
@@ -213,7 +215,7 @@ void dcf_host_handler_cmd_open(DcfHostHandler *self, uint32_t param_2, uint32_t 
   *(uint32_t *)((int)pIVar1 + 8) = param_2;
   *(uint32_t *)((int)pIVar1 + 4) = 0;
   **(uint32_t **)((int)pIVar1 + 0xc) = param_3;
-  reg_framework_send((int)self->task_base, (void *)pIVar1, 0x2);
+  rtos_msg_task_send((int)self->task_base, (void *)pIVar1, 0x2);
   return;
 }
 
@@ -222,11 +224,11 @@ void dcf_host_handler_cmd_open(DcfHostHandler *self, uint32_t param_2, uint32_t 
  * unit: 168_settings_manager (unit names are model-proposed)
  * purpose:
  *   Allocates a struct via alloc_dynamic_array_header, initializes its fields with param_2
- *   and param_3, and calls reg_framework_send on param_1+8.
+ *   and param_3, and calls rtos_msg_task_send on param_1+8.
  * summary:
  *   The function calls alloc_dynamic_array_header(0,1) to obtain a pointer, then writes
  *   param_2 to offset 8, the constant 1 to offset 4, and param_3 to the location pointed to
- *   by the pointer at offset 0xc. Finally, it calls reg_framework_send with param_1+8 as
+ *   by the pointer at offset 0xc. Finally, it calls rtos_msg_task_send with param_1+8 as
  *   the argument. The specific subsystem is not identifiable from the provided pseudocode
  *   and unknown callees.
  * @end */
@@ -239,7 +241,7 @@ void dcf_host_handler_cmd_close(DcfHostHandler *self, uint32_t param_2, uint32_t
   *(uint32_t *)((int)iVar1 + 8) = param_2;
   *(uint32_t *)((int)iVar1 + 4) = 1;
   **(uint32_t **)((int)iVar1 + 0xc) = param_3;
-  reg_framework_send((int)self->task_base, (void *)iVar1, 0x2);
+  rtos_msg_task_send((int)self->task_base, (void *)iVar1, 0x2);
   return;
 }
 
@@ -252,7 +254,7 @@ void dcf_host_handler_cmd_close(DcfHostHandler *self, uint32_t param_2, uint32_t
  * summary:
  *   Calls alloc_dynamic_array_header to obtain a pointer, then writes param_2 to offset 8,
  *   the constant 2 to offset 4, and param_4 to the location pointed to by the pointer at
- *   offset 0xc. Finally, calls reg_framework_send with param_1 + 8 as the argument. The
+ *   offset 0xc. Finally, calls rtos_msg_task_send with param_1 + 8 as the argument. The
  *   specific subsystem is not identifiable from the provided information.
  * @end */
 void dcf_host_handler_cmd_get_drive(DcfHostHandler *self, uint32_t param_2, uint32_t param_3, uint32_t param_4)
@@ -265,7 +267,7 @@ void dcf_host_handler_cmd_get_drive(DcfHostHandler *self, uint32_t param_2, uint
   *(uint32_t *)((int)pVar1 + 8) = param_2;
   *(uint32_t *)((int)pVar1 + 4) = 2;
   **(uint32_t **)((int)pVar1 + 0xc) = param_4;
-  reg_framework_send((int)self->task_base, (void *)pVar1, 0x2);
+  rtos_msg_task_send((int)self->task_base, (void *)pVar1, 0x2);
   return;
 }
 
@@ -274,12 +276,12 @@ void dcf_host_handler_cmd_get_drive(DcfHostHandler *self, uint32_t param_2, uint
  * unit: 168_settings_manager (unit names are model-proposed)
  * purpose:
  *   Allocates a struct via alloc_dynamic_array_header, fills its fields with the given
- *   parameters, and passes a pointer to reg_framework_send.
+ *   parameters, and passes a pointer to rtos_msg_task_send.
  * summary:
  *   The function calls alloc_dynamic_array_header(0,1) to obtain a pointer to a newly
  *   allocated or retrieved structure. It then writes param_2 to offset 8, the constant 3 to
  *   offset 4, and param_4 to the location pointed to by the pointer at offset 0xc. Finally,
- *   it calls reg_framework_send with param_1 + 8 as the argument. The specific roles of the
+ *   it calls rtos_msg_task_send with param_1 + 8 as the argument. The specific roles of the
  *   parameters and the subsystem are not determinable from the provided pseudocode and
  *   unknown callees.
  * @end */
@@ -293,7 +295,7 @@ void dcf_host_handler_cmd_get_vol(DcfHostHandler *self, uint32_t param_2, uint32
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 3;
   **(uint32_t **)(iVar1 + 0xc) = param_4;
-  reg_framework_send((int)self->task_base, (void *)iVar1, 0x2);
+  rtos_msg_task_send((int)self->task_base, (void *)iVar1, 0x2);
   return;
 }
 

@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -384,7 +386,7 @@ LAB_104f5298:
       _cfg_dc.puStack_d8 = &_cfg_140.uStack_140;
       _cfg_dc.uStack_d0 = _cfg_dc.uStack_d2;
       eventflag_clr_flg(puVar15,1);
-      reg_framework_send(*(int *)(param_1 + 0x34) + 8, &_cfg_124.iStack_124, 0x2);
+      rtos_msg_task_send(*(int *)(param_1 + 0x34) + 8, &_cfg_124.iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       _cfg_cc.auStack_cc[0] = 0;
@@ -633,7 +635,7 @@ LAB_104f5298:
       _cfg_124.puStack_10c = &_cfg_140.uStack_140;
       _cfg_124.uStack_ff = _cfg_124.uStack_100;
       eventflag_clr_flg(puVar15,1);
-      reg_framework_send(*(int *)(param_1 + 0x30) + 8, &_cfg_124.iStack_124, 0x2);
+      rtos_msg_task_send(*(int *)(param_1 + 0x30) + 8, &_cfg_124.iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       _cfg_15c.uStack_15c = 1;
@@ -652,7 +654,7 @@ LAB_104f5298:
       _cfg_dc.puStack_dc = &_cfg_15c.uStack_15c;
       _cfg_dc.puStack_d8 = param_2;
       eventflag_clr_flg(puVar15,1);
-      reg_framework_send(*(int *)(param_1 + 0x34) + 8, &_cfg_124.iStack_124, 0x2);
+      rtos_msg_task_send(*(int *)(param_1 + 0x34) + 8, &_cfg_124.iStack_124, 0x2);
       eventflag_wai_flg(puVar15,1,&_cfg_11.uStack_10,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar15,1);
       pvVar14 = (void *)get_system_heap();

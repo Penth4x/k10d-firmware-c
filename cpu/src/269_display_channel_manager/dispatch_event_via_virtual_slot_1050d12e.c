@@ -8,13 +8,14 @@
  *   If non-null, it constructs a stack-based structure containing fields from the retrieved
  *   object and param_2, then calls virtual_destructor_free_10428222 (virtual slot 1) with a
  *   pointer to this structure and the value 2. It also calls several other helpers
- *   (eventflag_clr_flg, reg_framework_send, eventflag_wai_flg) with a pointer to
+ *   (eventflag_clr_flg, rtos_msg_task_send, eventflag_wai_flg) with a pointer to
  *   param_1+0x68 and the constant 0x100000. Returns 1 on success, 0 if the initial lookup
  *   fails.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -72,7 +73,7 @@ uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int 
     _cfg_48.uStack_10 = 0;
     _cfg_48.pvStack_44 = param_2;
     eventflag_clr_flg(puVar2,0x100000);
-    reg_framework_send(*(int *)(param_1 + 0x54) + 8, &_cfg_48.iStack_1c, 0x2);
+    rtos_msg_task_send(*(int *)(param_1 + 0x54) + 8, &_cfg_48.iStack_1c, 0x2);
     uVar3 = 1;
     eventflag_wai_flg(puVar2,0x100000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar2,0x100000);

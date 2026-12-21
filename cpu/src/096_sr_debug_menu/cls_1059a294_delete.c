@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void cls_1059a294_delete(cls_1059a294 *param_1,uint param_2)
 

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "usb_device_cb_base.h"
 #include "usb_mode_registry.h"
 #include "scsi_handler_base.h"
@@ -23,7 +24,7 @@ UsbDeviceTask *usb_device_task_new(UsbDeviceTask *self)
   if ((self != (UsbDeviceTask *)0x0) ||
      (self = (UsbDeviceTask *)heap_alloc((void *)sizeof(UsbDeviceTask)), self != (UsbDeviceTask *)0x0)) {
     cls_1059e4e0_new(&self->vtable);
-    cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
+    rtos_task_new((cls_105a2c1c *)self->task_base);
     scsi_handler_base_new((ScsiHandlerBase *)&self->vtable_18);
     usb_device_cb_base_new((UsbDeviceCbBase *)(uintptr_t)((cls_105b82fc *)&self->vtable_1c));
     self->vtable = 0x105b7f68/*ROM*/;
@@ -63,7 +64,7 @@ void usb_device_task_delete(UsbDeviceTask *self, uint param_2)
     self->vtable_1c = 0x105b8108/*ROM*/;
     usb_device_cb_base_delete((UsbDeviceCbBase *)(uintptr_t)((cls_105b82fc *)&self->vtable_1c), 0);
     scsi_handler_base_delete((ScsiHandlerBase *)&self->vtable_18, 0);
-    cls_105a2c1c_delete((void *)self->task_base, 0);
+    rtos_task_delete((void *)self->task_base, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
@@ -81,7 +82,7 @@ void usb_device_task_delete(UsbDeviceTask *self, uint param_2)
  * summary:
  *   Calls cls_105a2af8_new(0) to allocate a new object. Stores the resulting pointer at
  *   param_1 + 0x44. If allocation succeeds, calls wait_flg_obj on the new object and
- *   alloc_pool_and_init_task with parameters derived from param_1. Returns true if
+ *   rtos_task_alloc_and_create with parameters derived from param_1. Returns true if
  *   allocation succeeded.
  * @end */
 bool usb_device_task_alloc(UsbDeviceTask *self)
@@ -93,7 +94,7 @@ bool usb_device_task_alloc(UsbDeviceTask *self)
   self->evt_flag = pvVar1;
   if (pvVar1 != 0) {
     wait_flg_obj(pvVar1,0);
-    alloc_pool_and_init_task((cls_105a2c1c *)self->task_base,0x13,0x2000,4);
+    rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base,0x13,0x2000,4);
   }
   return pvVar1 != 0;
 }

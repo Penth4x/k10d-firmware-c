@@ -8,7 +8,7 @@
  *   The function takes a pointer to an object (param_1) and performs initialization. It
  *   calls camera_settings_mgr_get_instance to get a base address, copies a 4-byte
  *   value from offset 8 of that address to offset 0x7c of the object. It then calls
- *   alloc_pool_and_init_task with parameters suggesting buffer setup (offset 0x1c, size
+ *   rtos_task_alloc_and_create with parameters suggesting buffer setup (offset 0x1c, size
  *   0xc, 0x2000, 4). It calls wait_flg_obj three times to zero out or initialize fields at
  *   offsets 0x1538, 0x1540, and 0x1548. It calls forward_three_args_to_helper_10459d64
  *   twice to initialize fields at 0x1550 and 0x1558 with values 1 and 0x1f. Finally, it
@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "camera_settings_mgr.h"
 
 uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
@@ -27,7 +28,7 @@ uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
   
   iVar1 = camera_settings_mgr_get_instance();
   param_1->field_0x7c = *(uint32_t *)(iVar1 + 8);
-  alloc_pool_and_init_task(&param_1->base_105a2c1c,0xc,0x2000,4);
+  rtos_task_alloc_and_create(&param_1->base_105a2c1c,0xc,0x2000,4);
   wait_flg_obj(&param_1[1].field_0x580,0);
   wait_flg_obj(&param_1[1].field_0x588,0);
   wait_flg_obj(&param_1[1].field_0x590,0);

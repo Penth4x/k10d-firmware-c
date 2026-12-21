@@ -5,7 +5,7 @@
  *   Constructs a 32-bit flag mask from a data structure and stores it in a parameter-
  *   dependent offset.
  * summary:
- *   The function calls several unknown helpers (eventflag_clr_flg, reg_framework_send,
+ *   The function calls several unknown helpers (eventflag_clr_flg, rtos_msg_task_send,
  *   eventflag_wai_flg) on a pointer derived from param_1. It then invokes a function at
  *   0x10507948 and check_struct_has_nonzero_bytes to retrieve a pointer to a byte array. It
  *   inspects specific bytes of this array to set bits 24-31 of a local mask variable.
@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -39,7 +40,7 @@ uint build_feature_flag_mask(int param_1,int param_2)
   _cfg_1c.uStack_10 = 0;
   _cfg_1c.iStack_18 = param_2;
   eventflag_clr_flg(puVar3,0x40);
-  reg_framework_send(*(int *)(param_1 + 0x44) + 8, &_cfg_1c.iStack_1c, 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x44) + 8, &_cfg_1c.iStack_1c, 0x2);
   uVar4 = 0;
   eventflag_wai_flg(puVar3,0x40,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar3,0x40);

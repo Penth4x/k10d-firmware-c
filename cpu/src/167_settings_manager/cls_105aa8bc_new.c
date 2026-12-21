@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"
 #include "dcf_req_handler.h"
 #include "fat_dev_ctx.h"
@@ -21,7 +22,7 @@ uint32_t * cls_105aa8bc_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x1a8), param_1 != (uint32_t *)0x0)) {
     dcf_req_handler_new((DcfReqHandler *)param_1);
-    cls_105a2b50_new((cls_105a2b50 *)(param_1 + 1));
+    rtos_msg_task_new((cls_105a2b50 *)(param_1 + 1));
     cls_1059e478_new(param_1 + 8);
     *param_1 = 0x105aa8bc/*ROM*/;
     param_1[5] = 0x105aa9a4/*ROM*/;

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "osd_blitter.h"
 #include "modset_parser.h"
 #include "lens_com_check_screen.h"
@@ -133,7 +134,7 @@ void svc_menu_mgr_shutdown(ServiceMenuMgr *self)
  *   parameter-derived object.
  * summary:
  *   The function retrieves pointers to five specific module singletons (including the
- *   MODSET parser) and calls kernel_diag_taskstack on each at offset 0x4c. It also calls
+ *   MODSET parser) and calls rtos_task_start on each at offset 0x4c. It also calls
  *   the same routine on an object pointer stored at param_1 + 4, but at offset 0x1c. This
  *   pattern suggests a bulk reset or state-clearing operation across several subsystem
  *   managers.
@@ -143,16 +144,16 @@ void svc_menu_mgr_diag_stack(ServiceMenuMgr *self)
   int scr;
 
   scr = (int)(uintptr_t)modset_parser_singleton();
-  kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
   scr = (int)(uintptr_t)release_aging_screen_get_instance();
-  kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
   scr = (int)lens_com_check_screen_get_instance();
-  kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
   scr = (int)(uintptr_t)af_pint_disp_screen_get_instance();
-  kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
   scr = (int)si_all_on_screen_get_instance();
-  kernel_diag_taskstack((cls_105a2c1c *)(scr + 0x4c));
-  kernel_diag_taskstack(&self->host->task);
+  rtos_task_start((cls_105a2c1c *)(scr + 0x4c));
+  rtos_task_start(&self->host->task);
 }
 
 /* @k10d svc_menu_mgr_new @ 0x1048665e

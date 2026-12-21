@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "cluster_map.h"
 
 /* @k10d cluster_map_new @ 0x1047e398

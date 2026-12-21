@@ -6,26 +6,27 @@
  *   non-null.
  * summary:
  *   Checks three pointer fields in the object (offsets 0x4, 0x2c, 0x38) and calls
- *   kernel_diag_taskstack on the value at each offset plus a small constant (8 or 4) if the
- *   pointer is non-zero. The callee kernel_diag_taskstack is not named, but the pattern of
+ *   rtos_task_start on the value at each offset plus a small constant (8 or 4) if the
+ *   pointer is non-zero. The callee rtos_task_start is not named, but the pattern of
  *   checking for null and calling a single function on each pointer is consistent with a
  *   cleanup or deallocation routine. The function is virtual slot 5 of cls_1059f284.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 void ec_start_diagnostics(cls_1059f284 *param_1)
 
 {
   if (param_1->field_0x2c != 0) {
-    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x2c + 4)));
+    rtos_task_start((cls_105a2c1c *)((param_1->field_0x2c + 4)));
   }
   if (param_1->field_0x4 != 0) {
-    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 8)));
+    rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 8)));
   }
   if (param_1->field_0x38 != 0) {
-    kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x38 + 4)));
+    rtos_task_start((cls_105a2c1c *)((param_1->field_0x38 + 4)));
   }
   return;
 }

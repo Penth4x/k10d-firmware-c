@@ -6,7 +6,7 @@
  *   functions with fixed parameters.
  * summary:
  *   The function takes a pointer to an object (param_1) and calls wait_flg_obj on the field
- *   at offset 0x38 with a zero argument. It then calls alloc_pool_and_init_task on the
+ *   at offset 0x38 with a zero argument. It then calls rtos_task_alloc_and_create on the
  *   field at offset 8 with arguments 0xf, 0x1000, and 4. It returns 1. The specific roles
  *   of the callees are unknown, but the pattern suggests initialization or configuration of
  *   internal object state.
@@ -14,11 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 uint32_t init_object_subfields_104f36ca(cls_105c39a4 *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x38,0);
-  alloc_pool_and_init_task((cls_105a2c1c *)&param_1->field_0x8,0xf,0x1000,4);
+  rtos_task_alloc_and_create((cls_105a2c1c *)&param_1->field_0x8,0xf,0x1000,4);
   return 1;
 }

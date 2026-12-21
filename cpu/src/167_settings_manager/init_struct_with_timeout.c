@@ -7,12 +7,13 @@
  * summary:
  *   Calls alloc_dynamic_array_header(0,0) to obtain a pointer, likely allocating a new
  *   object. Writes 0x40000 to offset 4 and param_2 to offset 8 of this object. Finally,
- *   calls reg_framework_send with param_1 + 4 as an argument. The specific subsystem is not
+ *   calls rtos_msg_task_send with param_1 + 4 as an argument. The specific subsystem is not
  *   identifiable from the provided information.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 void init_struct_with_timeout(int param_1,uint32_t param_2)
 
@@ -22,6 +23,6 @@ void init_struct_with_timeout(int param_1,uint32_t param_2)
   iVar1 = (int)alloc_dynamic_array_header(0,0);
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 0x40000;
-  reg_framework_send(param_1 + 4, (void *)iVar1, 0x1);
+  rtos_msg_task_send(param_1 + 4, (void *)iVar1, 0x1);
   return;
 }

@@ -6,16 +6,17 @@
  *   function.
  * summary:
  *   This is virtual slot 5 of cls_10594e04. It dereferences the pointer at param_1+4, adds
- *   0x1c to it, and passes the result as the sole argument to kernel_diag_taskstack. The
+ *   0x1c to it, and passes the result as the sole argument to rtos_task_start. The
  *   callee's role is unknown, so the specific subsystem cannot be determined.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 void call_helper_with_offset_value_103b9508(cls_10594e04 *param_1)
 
 {
-  kernel_diag_taskstack((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
+  rtos_task_start((cls_105a2c1c *)((param_1->field_0x4 + 0x1c)));
   return;
 }

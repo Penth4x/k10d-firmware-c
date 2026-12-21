@@ -7,7 +7,7 @@
  *   The function sets up a stack structure containing param_1, param_2, param_3, and a
  *   constant 0xc00004. It calls eventflag_clr_flg twice with the pointer param_1+0x78 and
  *   size 0x1000, and eventflag_wai_flg once with similar parameters. It also calls
- *   reg_framework_send with a value derived from param_1+4. Finally, it invokes virtual
+ *   rtos_msg_task_send with a value derived from param_1+4. Finally, it invokes virtual
  *   method slot 1 of the class at DAT_1059e4d0 via virtual_destructor_free_10428222. The
  *   specific subsystem (e.g., image pipeline, memory management) is not determinable from
  *   the provided callees.
@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -36,7 +37,7 @@ uint32_t initialize_object_with_size_0x1000(int param_1,void *param_2,uint32_t p
   _cfg_1c.pvStack_18 = param_2;
   _cfg_1c.uStack_10 = param_3;
   eventflag_clr_flg(puVar1,0x1000);
-  reg_framework_send(*(int *)(param_1 + 4) + 8, &_cfg_1c.iStack_1c, 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 4) + 8, &_cfg_1c.iStack_1c, 0x2);
   eventflag_wai_flg(puVar1,0x1000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar1,0x1000);
   virtual_destructor_free_10428222(&_cfg_1c.iStack_1c,2);

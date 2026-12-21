@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 #include "ui_screen_iface.h"
 #include "osd_event_mgr.h"
 #include "osd_surface_mgr.h"
@@ -1125,7 +1126,7 @@ uint32_t ui_screen_stub_ret(uint32_t param_1)
  *   Polls a status flag until clear, then loops reading and copying an 8-byte value until a
  *   sentinel is reached.
  * summary:
- *   The function first calls call_kernel_with_offset_arg with an offset from param_1 in a
+ *   The function first calls rtos_msg_task_recv_poll with an offset from param_1 in a
  *   loop until it returns 0, calling osd_event_entry_destroy in between. It then enters a
  *   do-while loop that calls get_ui_root_object to get a value, passes it to
  *   pop_stack_frame_and_swap to fill a local buffer, and copies 8 bytes from that buffer to
@@ -1142,10 +1143,10 @@ void ui_wait_copy_status(UiScreenBase *self)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = call_kernel_with_offset_arg(*(int *)&self->event_ctx + 4,&uStack_c);
+  iVar1 = rtos_msg_task_recv_poll(*(int *)&self->event_ctx + 4,&uStack_c);
   while (iVar1 != 0) {
     osd_event_entry_destroy((int *)(uStack_c),(uint)(3));
-    iVar1 = call_kernel_with_offset_arg(*(int *)&self->event_ctx + 4,&uStack_c);
+    iVar1 = rtos_msg_task_recv_poll(*(int *)&self->event_ctx + 4,&uStack_c);
   }
   do {
     iVar1 = get_ui_root_object();

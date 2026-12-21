@@ -10,11 +10,12 @@
  *   from param_1+0x48 to param_4, initializes a stack buffer, and invokes virtual slot 2 on
  *   param_2 with ID 0x10036. If the flag is false, it allocates memory via
  *   alloc_dynamic_array_header, stores param_2 and param_4 into the allocated structure,
- *   and calls reg_framework_send.
+ *   and calls rtos_msg_task_send.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"
 
 void check_flag_and_copy_or_queue(int param_1,int *param_2,uint32_t param_3,int param_4)
@@ -47,7 +48,7 @@ void check_flag_and_copy_or_queue(int param_1,int *param_2,uint32_t param_3,int 
     *(int **)(iVar2 + 8) = param_2;
     *(uint32_t *)(iVar2 + 4) = 0x200000;
     **(int **)(iVar2 + 0xc) = param_4;
-    reg_framework_send(param_1 + 4, (void *)iVar2, 0x2);
+    rtos_msg_task_send(param_1 + 4, (void *)iVar2, 0x2);
   }
   return;
 }

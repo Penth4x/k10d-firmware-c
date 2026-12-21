@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_task.h"
 #include "exif_raw_packer.h"
 #include "exif_write_task.h"
 #include "print_im_srgb_block.h"
@@ -190,13 +192,13 @@ void exif_write_subsystem_stop(ExifWriteSubsystem *self)
  *   helper function.
  * summary:
  *   This is virtual slot 5 of cls_105b6424. It reads the integer at param_1 + 4, adds 8 to
- *   it, and passes the resulting address as the sole argument to kernel_diag_taskstack. The
+ *   it, and passes the resulting address as the sole argument to rtos_task_start. The
  *   function acts as a thin wrapper that forwards a derived pointer to a callee.
  * @end */
 void exif_write_subsystem_diag_stack(ExifWriteSubsystem *self)
 
 {
-  kernel_diag_taskstack(&self->task->base_105a2b50.base_105a2c1c);
+  rtos_task_start(&self->task->base_105a2b50.base_105a2c1c);
   return;
 }
 

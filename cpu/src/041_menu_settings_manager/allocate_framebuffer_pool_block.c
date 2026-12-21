@@ -5,7 +5,7 @@
  *   Allocates a large memory pool block and initializes framebuffer-like geometry fields in
  *   the object.
  * summary:
- *   The function calls alloc_pool_and_init_task and wait_flg_obj on object sub-structures,
+ *   The function calls rtos_task_alloc_and_create and wait_flg_obj on object sub-structures,
  *   then allocates a 0x96100-byte block from the system heap pool 0. It stores the pointer
  *   at offset 0x98 and sets up a series of offsets and dimensions (0x280, 0x1e0) at offsets
  *   0xa0-0xb8, resembling a framebuffer or buffer descriptor initialization. Finally, it
@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_task.h"
 #include "rtos_alarm.h"
 
 uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
@@ -22,7 +24,7 @@ uint32_t allocate_framebuffer_pool_block(cls_10564150 *param_1)
   void *pvVar1;
   uint32_t uVar2;
   
-  alloc_pool_and_init_task(&param_1->base_105a2c1c,0x10,0x1000,4);
+  rtos_task_alloc_and_create(&param_1->base_105a2c1c,0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0xcc,0);
   pvVar1 = (void *)get_system_heap();
   uVar2 = mempool_get_block(pvVar1,(void *)0x96100,0);

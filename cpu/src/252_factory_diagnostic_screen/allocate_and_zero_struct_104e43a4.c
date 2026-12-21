@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 uint32_t * allocate_and_zero_struct_104e43a4(uint32_t *param_1)
 

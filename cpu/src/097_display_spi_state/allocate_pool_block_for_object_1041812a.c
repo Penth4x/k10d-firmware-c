@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 uint32_t allocate_pool_block_for_object_1041812a(int param_1,int param_2)
 

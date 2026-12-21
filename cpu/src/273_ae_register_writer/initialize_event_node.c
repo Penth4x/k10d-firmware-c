@@ -10,13 +10,14 @@
  *   then initializes several fields of the param_2 structure: sets a flag at offset 0x10 to
  *   0x800001, stores a pointer (param_1 + 4) at offset 0x8, copies a value from offset
  *   0x804 to offset 0xc, and sets a self-referential pointer at offset 0x14. Finally, it
- *   calls reg_framework_send with a value derived from param_1 + 0x44. The structure layout
+ *   calls rtos_msg_task_send with a value derived from param_1 + 0x44. The structure layout
  *   and virtual call pattern suggest this is initializing a node in a linked list or event
  *   queue.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 void initialize_event_node(int param_1,void *param_2)
 
@@ -28,6 +29,6 @@ void initialize_event_node(int param_1,void *param_2)
   *(int *)((int)param_2 + 8) = param_1 + 4;
   *(uint32_t *)((int)param_2 + 0xc) = *(uint32_t *)((int)param_2 + 0x804);
   *(void **)((int)param_2 + 0x14) = param_2;
-  reg_framework_send(*(int *)(param_1 + 0x44) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x44) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

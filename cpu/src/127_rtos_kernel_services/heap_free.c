@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 /* Activation call (1141 callers): makes menu items visible. Gated by (param2&1) in classic ctor */
 

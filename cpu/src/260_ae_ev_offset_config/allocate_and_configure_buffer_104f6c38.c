@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
 

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "rtos_mailbox.h"
 #include "cpucom_msg.h"
 #include "cpucom_registry.h"
@@ -29,7 +30,7 @@ CpucomTask6 *cpucom_task6_new(CpucomTask6 *self)
       (self = (CpucomTask6 *)heap_alloc((void *)sizeof(CpucomTask6)),
        self != (CpucomTask6 *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    cls_105a2c1c_new((cls_105a2c1c *)self->task_ctx);
+    rtos_task_new((cls_105a2c1c *)self->task_ctx);
     self->vtable = 0x105a7d6c/*ROM*/;
     self->task_vtable = 0x105a7d9c/*ROM*/;
     rtos_mailbox_new(&self->mailbox);
@@ -70,7 +71,7 @@ void cpucom_task6_delete(CpucomTask6 *self, uint flags)
     self->vtable = 0x105a7d6c/*ROM*/;
     self->task_vtable = 0x105a7d9c/*ROM*/;
     rtos_mailbox_delete(&self->mailbox, 2);
-    cls_105a2c1c_delete((cls_105a2c1c *)self->task_ctx, 0);
+    rtos_task_delete((cls_105a2c1c *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -96,7 +97,7 @@ uint32_t cpucom_task6_init(CpucomTask6 *self)
   CpucomMsg *msg;
   CpucomRegistry *reg;
 
-  alloc_pool_and_init_task((cls_105a2c1c *)self->task_ctx, 8, 0x1000, 5);
+  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_ctx, 8, 0x1000, 5);
   msg = (CpucomMsg *)heap_alloc((void *)sizeof(CpucomMsg));
   if (msg != (CpucomMsg *)0x0) {
     cpucom_msg_new(msg, 0);

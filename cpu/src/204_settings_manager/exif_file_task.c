@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
+#include "rtos_task.h"
 #include "exif_image_reader_base.h"
 #include "dcf_reply_buf.h"
 #include "exif_photo_info.h"
@@ -24,7 +26,7 @@ ExifFileTask *exif_file_task_new(ExifFileTask *self)
 
     cls_1059e4e0_new((uint32_t *)&self->vtable);
     cls_1059e478_new((uint32_t *)&self->progress_vtable);
-    cls_105a2b50_new((cls_105a2b50 *)self->task_head);
+    rtos_msg_task_new((cls_105a2b50 *)self->task_head);
     self->vtable = EXIF_FILE_TASK_VTABLE_MAIN;
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
@@ -54,7 +56,7 @@ void exif_file_task_delete(ExifFileTask *self, uint flags)
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
     dcf_reply_buf_delete((DcfReplyBuf *)&self->status, 2);
-    cls_105a2b50_delete((cls_105a2b50 *)self->task_head, 0);
+    rtos_msg_task_delete((cls_105a2b50 *)self->task_head, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->progress_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
     if ((flags & 1u) != 0) {
@@ -73,7 +75,7 @@ void exif_file_task_init(ExifFileTask *self)
   const vtbl_entry *vt;
   int i;
 
-  alloc_pool_and_init_task((cls_105a2c1c *)self->task_head, 0x14, 0x2000, 4);
+  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_head, 0x14, 0x2000, 4);
   codec = (void *)exif_image_reader_base_new((ExifImageReaderBase *)(uintptr_t)((cls_105b56ec *)0));
   self->default_codec = codec;
   vt = *(const vtbl_entry **)((char *)codec + 0x10);
@@ -145,7 +147,7 @@ uint32_t exif_file_task_set_codec(ExifFileTask *self, int slot, void *codec)
  *   Calls alloc_dynamic_array_header(0,1) to obtain a pointer to a newly allocated or
  *   pooled structure. Writes param_2 to offset 8, sets offset 4 to 0, and stores the
  *   address of param_3 at offset 0xc (via a double dereference). Finally, calls
- *   reg_framework_send with param_1 + 8, likely to enqueue or link the new structure into a
+ *   rtos_msg_task_send with param_1 + 8, likely to enqueue or link the new structure into a
  *   list or queue associated with param_1. The function acts as a constructor or factory
  *   for a data object.
  * @end */
@@ -155,7 +157,7 @@ void exif_file_task_post_read(ExifFileTask *self, void *listener, void *record)
   req->listener = listener;
   req->op = 0;
   req->args[0] = (uint32_t)(uintptr_t)record;
-  reg_framework_send((int)self->task_head, req, 2);
+  rtos_msg_task_send((int)self->task_head, req, 2);
 }
 
 /* @k10d exif_file_task_post_open @ 0x1049aa36
@@ -168,7 +170,7 @@ void exif_file_task_post_read(ExifFileTask *self, void *listener, void *record)
  *   Calls alloc_dynamic_array_header(0, 2) to obtain a pointer to a newly allocated or
  *   pooled structure. It writes param_2 to offset 8, sets offset 4 to 1, stores param_3 at
  *   offset 0xc (as a pointer), and writes param_4 to offset 4 of the structure pointed to
- *   by param_3. Finally, it calls reg_framework_send with param_1 + 8, likely to signal
+ *   by param_3. Finally, it calls rtos_msg_task_send with param_1 + 8, likely to signal
  *   that the new event or object is ready.
  * @end */
 void exif_file_task_post_open(ExifFileTask *self, void *listener, void *open_req, void *out_handle)
@@ -178,7 +180,7 @@ void exif_file_task_post_open(ExifFileTask *self, void *listener, void *open_req
   req->op = 1;
   req->args[0] = (uint32_t)(uintptr_t)open_req;
   req->args[1] = (uint32_t)(uintptr_t)out_handle;
-  reg_framework_send((int)self->task_head, req, 2);
+  rtos_msg_task_send((int)self->task_head, req, 2);
 }
 
 /* @k10d exif_file_task_post_close @ 0x1049aa7a
@@ -191,7 +193,7 @@ void exif_file_task_post_open(ExifFileTask *self, void *listener, void *open_req
  *   The function calls alloc_dynamic_array_header(0,1) to obtain a pointer to a newly
  *   allocated or retrieved structure. It writes param_2 to offset 8, the constant 2 to
  *   offset 4, and the address of param_3 to offset 0xc of this structure. Finally, it calls
- *   reg_framework_send with param_1+8 as an argument, likely to insert or update the node
+ *   rtos_msg_task_send with param_1+8 as an argument, likely to insert or update the node
  *   in a list or queue associated with param_1. The specific subsystem (e.g., event queue,
  *   task control) is not determinable from the provided callees.
  * @end */
@@ -201,7 +203,7 @@ void exif_file_task_post_close(ExifFileTask *self, void *listener, void *handle)
   req->listener = listener;
   req->op = 2;
   req->args[0] = (uint32_t)(uintptr_t)handle;
-  reg_framework_send((int)self->task_head, req, 2);
+  rtos_msg_task_send((int)self->task_head, req, 2);
 }
 
 /* @k10d exif_file_task_handle_request @ 0x1049aab6

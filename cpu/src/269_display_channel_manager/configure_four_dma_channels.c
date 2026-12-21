@@ -7,7 +7,7 @@
  * summary:
  *   The function initializes a DMA control structure at param_1+0x60 and retrieves a handle
  *   from param_1+0x28. If the handle is valid, it performs four iterations of DMA setup,
- *   each calling eventflag_clr_flg, reg_framework_send, and eventflag_wai_flg with specific
+ *   each calling eventflag_clr_flg, rtos_msg_task_send, and eventflag_wai_flg with specific
  *   sizes (0x20000 or 0x80000) and parameters derived from the handle and input arguments.
  *   It stores the result of each transfer into the output pointers param_3, param_5, and
  *   param_7, and finally calls a virtual method on the control block before cleaning up.
@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Instruction at (ram,0x1050c234) overlaps instruction at (ram,0x1050c232)
     */
@@ -58,7 +59,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.uStack_30 = 0;
     _cfg_3c.iStack_3c = iVar1;
     eventflag_clr_flg(puVar3,0x20000);
-    reg_framework_send(*(int *)(param_1 + 0x34) + 8, &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send(*(int *)(param_1 + 0x34) + 8, &_cfg_3c.iStack_3c, 0x2);
     eventflag_wai_flg(puVar3,0x20000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar3,0x20000);
     _cfg_3c.iStack_28 = *(int *)(param_1 + 0x5c) +
@@ -77,7 +78,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     _cfg_3c.uStack_1c = param_2;
     eventflag_clr_flg(puVar3,0x80000);
-    reg_framework_send(*(int *)(param_1 + 0x40) + 8, &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send(*(int *)(param_1 + 0x40) + 8, &_cfg_3c.iStack_3c, 0x2);
     eventflag_wai_flg(puVar3,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar3,0x80000);
     *param_3 = (uint)_cfg_3c.uStack_18;
@@ -89,7 +90,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     _cfg_3c.uStack_1c = param_4;
     eventflag_clr_flg(puVar3,0x80000);
-    reg_framework_send(*(int *)(param_1 + 0x40) + 8, &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send(*(int *)(param_1 + 0x40) + 8, &_cfg_3c.iStack_3c, 0x2);
     eventflag_wai_flg(puVar3,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar3,0x80000);
     *param_5 = (uint)_cfg_3c.uStack_18;
@@ -101,7 +102,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.iStack_3c = iVar1;
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     eventflag_clr_flg(puVar3,0x80000);
-    reg_framework_send(*(int *)(param_1 + 0x40) + 8, &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send(*(int *)(param_1 + 0x40) + 8, &_cfg_3c.iStack_3c, 0x2);
     eventflag_wai_flg(puVar3,0x80000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
     eventflag_clr_flg(puVar3,0x80000);
     *param_7 = (uint)_cfg_3c.uStack_18;

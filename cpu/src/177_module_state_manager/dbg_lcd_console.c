@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "dbg_lcd_console.h"

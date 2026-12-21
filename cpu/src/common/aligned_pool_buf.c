@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "aligned_pool_buf.h"
 
 /* @k10d aligned_pool_buf_new @ 0x104bcc1c

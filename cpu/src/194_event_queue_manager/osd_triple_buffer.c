@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "osd_triple_buffer.h"
 
 OsdTripleBuffer * osd_triple_buffer_new(OsdTripleBuffer *self)

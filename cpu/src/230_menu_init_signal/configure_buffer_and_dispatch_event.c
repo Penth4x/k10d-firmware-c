@@ -7,7 +7,7 @@
  * summary:
  *   The function accesses param_1 + 0x78 and calls eventflag_clr_flg twice with size
  *   0x2000, likely initializing or locking a buffer. It calls eventflag_wai_flg with a null
- *   pointer and a data pointer, and reg_framework_send with a value derived from param_1 +
+ *   pointer and a data pointer, and rtos_msg_task_send with a value derived from param_1 +
  *   0x14. Finally, it constructs a stack structure containing the parameters and the
  *   constant 0x1100001, and invokes virtual method slot 1 of cls_1059e4d0
  *   (virtual_destructor_free_10428222) with this structure. The specific subsystem
@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -37,7 +38,7 @@ uint32_t configure_buffer_and_dispatch_event(int param_1,void *param_2,uint32_t 
   _cfg_1c.pvStack_18 = param_2;
   _cfg_1c.uStack_10 = param_3;
   eventflag_clr_flg(puVar1,0x2000);
-  reg_framework_send(*(int *)(param_1 + 0x14) + 8, &_cfg_1c.iStack_1c, 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x14) + 8, &_cfg_1c.iStack_1c, 0x2);
   eventflag_wai_flg(puVar1,0x2000,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar1,0x2000);
   virtual_destructor_free_10428222(&_cfg_1c.iStack_1c,2);

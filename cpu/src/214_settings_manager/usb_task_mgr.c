@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "usb_device_facade.h"
 #include "settings_snapshot.h"
 #include "settings_dispatcher_mgr.h"
@@ -129,12 +130,12 @@ void usb_task_mgr_teardown(UsbTaskMgr *self)
  *   Invokes a single helper function with the first word of the passed object pointer.
  * summary:
  *   The function takes a pointer to an undefined4, dereferences it, and passes that value
- *   as the sole argument to kernel_diag_taskstack. It is called as virtual method slot 5 of
+ *   as the sole argument to rtos_task_start. It is called as virtual method slot 5 of
  *   class cls_105b8204. No other operations or side effects are visible in the pseudocode.
  * @end */
 void usb_task_mgr_diag_stack(UsbTaskMgr *self)
 {
-  kernel_diag_taskstack((cls_105a2c1c *)self->event_task);
+  rtos_task_start((cls_105a2c1c *)self->event_task);
   return;
 }
 

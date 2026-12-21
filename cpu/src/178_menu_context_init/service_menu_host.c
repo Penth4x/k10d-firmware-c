@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_task.h"
 #include "rtos_alarm.h"
 #include "osd_display_driver.h"
 #include "key_check_screen.h"
@@ -87,7 +89,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
  *   storing a value from a getter.
  * summary:
  *   The function takes a pointer to an object (param_1) and performs initialization on
- *   several offsets. It calls alloc_pool_and_init_task on offset 0x1c with parameters 0xf,
+ *   several offsets. It calls rtos_task_alloc_and_create on offset 0x1c with parameters 0xf,
  *   0x1800, and 4. It calls wait_flg_obj on offset 0x48 with 0. It calls
  *   rtos_alarm_create on offset 0x40. Finally, it retrieves a value from
  *   fw_ver_screen_get_instance and stores it at offset 0x54. It returns 1. The
@@ -96,7 +98,7 @@ void svc_menu_host_delete(ServiceMenuHost *self, uint flags)
  * @end */
 uint32_t svc_menu_host_init(ServiceMenuHost *self)
 {
-  alloc_pool_and_init_task(&self->task, 0xf, 0x1800, 4);
+  rtos_task_alloc_and_create(&self->task, 0xf, 0x1800, 4);
   wait_flg_obj(&self->evflag, 0);
   rtos_alarm_create(&self->timer);
   self->active_screen = (void *)(uintptr_t)fw_ver_screen_get_instance();

@@ -8,11 +8,12 @@
  *   The function performs a virtual call using a vtable pointer at offset 0x8d4 of param_2,
  *   passing a computed address as the second argument. It then writes specific constants
  *   and values to offsets 0x10, 0x8, 0xc, and 0x14 of param_2. Finally, it calls
- *   reg_framework_send with a value derived from param_1.
+ *   rtos_msg_task_send with a value derived from param_1.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* AE register writer for AE-RAM B slot (state+0xb8), cmd field 0x7f4. */
 
@@ -27,6 +28,6 @@ void ae_reg_writer_b(int param_1,void *param_2)
   *(int *)((int)param_2 + 8) = param_1 + 4;
   *(uint32_t *)((int)param_2 + 0xc) = *(uint32_t *)((int)param_2 + 0x7f4);
   *(void **)((int)param_2 + 0x14) = param_2;
-  reg_framework_send(*(int *)(param_1 + 0x48) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x48) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

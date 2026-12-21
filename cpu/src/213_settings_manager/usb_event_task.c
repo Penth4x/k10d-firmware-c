@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "usb_event_cb_base.h"
 #include "usb_buf_util.h"
 #include "usb_event_task.h"
@@ -21,7 +22,7 @@ UsbEventTask *usb_event_task_new(UsbEventTask *self, uint8_t max_modes)
 
   if ((self != (UsbEventTask *)0x0) ||
      (self = (UsbEventTask *)heap_alloc((void *)sizeof(UsbEventTask)), self != (UsbEventTask *)0x0)) {
-    cls_105a2c1c_new((cls_105a2c1c *)self);
+    rtos_task_new((cls_105a2c1c *)self);
     cls_1059e4e0_new(&self->vtable_14);
     usb_event_cb_base_new((UsbEventCbBase *)(uintptr_t)((cls_105b827c *)&self->vtable_18));
     cls_105d8ae4_new((cls_105d8ae4 *)&self->vtable_1c);
@@ -75,7 +76,7 @@ void usb_event_task_delete(UsbEventTask *self, uint param_2)
     cls_105d8ae4_delete(&self->vtable_1c, 0);
     usb_event_cb_base_delete((UsbEventCbBase *)(uintptr_t)((cls_105b827c *)&self->vtable_18), 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable_14, 0);
-    cls_105a2c1c_delete((cls_105b7994 *)self, 0);
+    rtos_task_delete((cls_105b7994 *)self, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }
@@ -115,7 +116,7 @@ uint32_t usb_event_task_alloc_slots(UsbEventTask *self)
               uVar1 = uVar1 + 1 & 0xff;
             } while (uVar1 < self->max_modes);
           }
-          alloc_pool_and_init_task((cls_105a2c1c *)self, 0x12, 0x2000, 4);
+          rtos_task_alloc_and_create((cls_105a2c1c *)self, 0x12, 0x2000, 4);
           return 1;
         }
       }

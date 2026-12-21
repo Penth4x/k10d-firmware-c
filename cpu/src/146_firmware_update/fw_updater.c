@@ -24,6 +24,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "media_root_mgr.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"

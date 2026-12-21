@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "script_runner_task.h"
 #include "script_runner_mgr.h"
 
@@ -108,13 +109,13 @@ void script_runner_mgr_stop(ScriptRunnerMgr *self)
  *   function.
  * summary:
  *   This is virtual slot 5 of cls_105b857c. It dereferences the pointer at param_1+4, adds
- *   0x1c to it, and passes the result as the sole argument to kernel_diag_taskstack. The
- *   specific role of kernel_diag_taskstack is unknown, so the camera subsystem cannot be
+ *   0x1c to it, and passes the result as the sole argument to rtos_task_start. The
+ *   specific role of rtos_task_start is unknown, so the camera subsystem cannot be
  *   determined.
  * @end */
 void script_runner_mgr_diag_stack(ScriptRunnerMgr *self)
 {
-  kernel_diag_taskstack(&self->task->task);
+  rtos_task_start(&self->task->task);
   return;
 }
 

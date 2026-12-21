@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 #include "nv_settings_mgr.h"
@@ -171,7 +172,7 @@ uint32_t osd_display_driver_on_dma_done(OsdDisplayDriver *self, int event_code)
  *   with a 0x10000 size argument.
  * summary:
  *   The function writes several parameters into a local stack structure and then calls
- *   eventflag_clr_flg, reg_framework_send, eventflag_wai_flg, and
+ *   eventflag_clr_flg, rtos_msg_task_send, eventflag_wai_flg, and
  *   virtual_destructor_free_10428222. It passes a pointer to param_1 + 0x24 and the
  *   constant 0x10000 to the first and fourth callees. The final call to
  *   virtual_destructor_free_10428222 is a virtual method slot 1 call on an object at
@@ -213,7 +214,7 @@ void osd_display_driver_fill_rect(OsdDisplayDriver *self, uint32_t dst_addr,
   _cfg_30.w = width;
   _cfg_30.val = fill_val;
   eventflag_clr_flg(evflag, 0x10000);
-  reg_framework_send((int)self->dma_queue + 8, &_cfg_30.owner, 0x2);
+  rtos_msg_task_send((int)self->dma_queue + 8, &_cfg_30.owner, 0x2);
   eventflag_wai_flg(evflag, 0x10000, &_cfg_30.wait_out, _DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(evflag, 0x10000);
   virtual_destructor_free_10428222(&_cfg_30.owner, 2);
@@ -228,7 +229,7 @@ void osd_display_driver_fill_rect(OsdDisplayDriver *self, uint32_t dst_addr,
  * summary:
  *   The function constructs a local structure on the stack, initializing fields with the
  *   passed parameters and constants like 0xa00001. It calls several unnamed helper
- *   functions (eventflag_clr_flg, reg_framework_send, eventflag_wai_flg) which likely
+ *   functions (eventflag_clr_flg, rtos_msg_task_send, eventflag_wai_flg) which likely
  *   perform setup or synchronization on the object at param_1 + 0x24. Finally, it calls
  *   virtual_destructor_free_10428222, which is verified to be virtual method slot 1 of
  *   cls_1059e4d0, passing the stack structure as the argument.
@@ -275,7 +276,7 @@ void osd_display_driver_blit_plane(OsdDisplayDriver *self, uint32_t src_addr,
   _cfg_38.addrs[1] = dst_addr;
   _cfg_38.w = width;
   eventflag_clr_flg(evflag, 0x20000);
-  reg_framework_send((int)self->dma_queue + 8, &_cfg_38.owner, 0x2);
+  rtos_msg_task_send((int)self->dma_queue + 8, &_cfg_38.owner, 0x2);
   eventflag_wai_flg(evflag, 0x20000, &_cfg_38.wait_out, _DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(evflag, 0x20000);
   virtual_destructor_free_10428222(&_cfg_38.owner, 2);

@@ -6870,7 +6870,7 @@
 	.SECTION	FP_1059dfac, CONST, LOCATE=0x1059dfac
 	.DATA.L	_cls_1059df50_delete
 	.SECTION	FP_1059dfb4, CONST, LOCATE=0x1059dfb4
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_1059dfbc, CONST, LOCATE=0x1059dfbc
 	.DATA.L	_dispatch_virtual_message_with_state
 	.SECTION	FP_1059e0c4, CONST, LOCATE=0x1059e0c4
@@ -7120,7 +7120,7 @@
 	.SECTION	FP_1059efe8, CONST, LOCATE=0x1059efe8
 	.DATA.L	_cls_1059efac_delete
 	.SECTION	FP_1059eff0, CONST, LOCATE=0x1059eff0
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_1059eff8, CONST, LOCATE=0x1059eff8
 	.DATA.L	_release_object_and_signal_semaphore
 	.SECTION	FP_1059f0ac, CONST, LOCATE=0x1059f0ac
@@ -8930,7 +8930,7 @@
 	.SECTION	FP_105a8d54, CONST, LOCATE=0x105a8d54
 	.DATA.L	_settings_dispatcher_delete
 	.SECTION	FP_105a8d5c, CONST, LOCATE=0x105a8d5c
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105a8d64, CONST, LOCATE=0x105a8d64
 	.DATA.L	_settings_dispatcher_handle_req
 	.SECTION	FP_105a8d74, CONST, LOCATE=0x105a8d74
@@ -9112,7 +9112,7 @@
 	.SECTION	FP_105aa9b0, CONST, LOCATE=0x105aa9b0
 	.DATA.L	_cls_105aa8bc_delete
 	.SECTION	FP_105aa9b8, CONST, LOCATE=0x105aa9b8
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105aa9c0, CONST, LOCATE=0x105aa9c0
 	.DATA.L	_dispatch_event_handler
 	.SECTION	FP_105aa9d0, CONST, LOCATE=0x105aa9d0
@@ -9190,7 +9190,7 @@
 	.SECTION	FP_105aaba4, CONST, LOCATE=0x105aaba4
 	.DATA.L	_dcf_host_handler_delete
 	.SECTION	FP_105aabac, CONST, LOCATE=0x105aabac
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105aabb4, CONST, LOCATE=0x105aabb4
 	.DATA.L	_dcf_host_handler_on_msg
 	.SECTION	FP_105aac24, CONST, LOCATE=0x105aac24
@@ -9698,7 +9698,7 @@
 	.SECTION	FP_105b4368, CONST, LOCATE=0x105b4368
 	.DATA.L	_ui_event_task_delete
 	.SECTION	FP_105b4370, CONST, LOCATE=0x105b4370
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105b4378, CONST, LOCATE=0x105b4378
 	.DATA.L	_ui_event_task_process_event
 	.SECTION	FP_105b43e8, CONST, LOCATE=0x105b43e8
@@ -10470,7 +10470,7 @@
 	.SECTION	FP_105b5798, CONST, LOCATE=0x105b5798
 	.DATA.L	_exif_file_task_delete
 	.SECTION	FP_105b57a0, CONST, LOCATE=0x105b57a0
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105b57a8, CONST, LOCATE=0x105b57a8
 	.DATA.L	_exif_file_task_handle_request
 	.SECTION	FP_105b5860, CONST, LOCATE=0x105b5860
@@ -10636,7 +10636,7 @@
 	.SECTION	FP_105b640c, CONST, LOCATE=0x105b640c
 	.DATA.L	_exif_write_task_delete
 	.SECTION	FP_105b6414, CONST, LOCATE=0x105b6414
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105b641c, CONST, LOCATE=0x105b641c
 	.DATA.L	_exif_write_task_on_msg
 	.SECTION	FP_105b6570, CONST, LOCATE=0x105b6570
@@ -11248,7 +11248,7 @@
 	.SECTION	FP_105b96d0, CONST, LOCATE=0x105b96d0
 	.DATA.L	_cls_105b9674_delete
 	.SECTION	FP_105b96d8, CONST, LOCATE=0x105b96d8
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105b96e0, CONST, LOCATE=0x105b96e0
 	.DATA.L	_release_object_reference
 	.SECTION	FP_105b97d8, CONST, LOCATE=0x105b97d8
@@ -11980,7 +11980,7 @@
 	.SECTION	FP_105c16cc, CONST, LOCATE=0x105c16cc
 	.DATA.L	_cls_105c1610_delete
 	.SECTION	FP_105c16d4, CONST, LOCATE=0x105c16d4
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105c16dc, CONST, LOCATE=0x105c16dc
 	.DATA.L	_dispatch_mode_change_event_104e8e04
 	.SECTION	FP_105c185c, CONST, LOCATE=0x105c185c
@@ -12320,7 +12320,7 @@
 	.SECTION	FP_105c3a00, CONST, LOCATE=0x105c3a00
 	.DATA.L	_cls_105c39a4_delete
 	.SECTION	FP_105c3a08, CONST, LOCATE=0x105c3a08
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105c3a10, CONST, LOCATE=0x105c3a10
 	.DATA.L	_process_event_0x600001
 	.SECTION	FP_105c3a20, CONST, LOCATE=0x105c3a20
@@ -12348,7 +12348,7 @@
 	.SECTION	FP_105d3f7c, CONST, LOCATE=0x105d3f7c
 	.DATA.L	_cls_105d3f20_delete
 	.SECTION	FP_105d3f84, CONST, LOCATE=0x105d3f84
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d3f8c, CONST, LOCATE=0x105d3f8c
 	.DATA.L	_dispatch_event_by_type_104f4e0c
 	.SECTION	FP_105d40cc, CONST, LOCATE=0x105d40cc
@@ -12378,7 +12378,7 @@
 	.SECTION	FP_105d4164, CONST, LOCATE=0x105d4164
 	.DATA.L	_cls_105d4108_delete
 	.SECTION	FP_105d416c, CONST, LOCATE=0x105d416c
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4174, CONST, LOCATE=0x105d4174
 	.DATA.L	_dispatch_three_event_types
 	.SECTION	FP_105d41b4, CONST, LOCATE=0x105d41b4
@@ -12578,7 +12578,7 @@
 	.SECTION	FP_105d4830, CONST, LOCATE=0x105d4830
 	.DATA.L	_cls_105d47d4_delete
 	.SECTION	FP_105d4838, CONST, LOCATE=0x105d4838
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4840, CONST, LOCATE=0x105d4840
 	.DATA.L	_dispatch_image_processor_event
 	.SECTION	FP_105d4920, CONST, LOCATE=0x105d4920
@@ -12602,7 +12602,7 @@
 	.SECTION	FP_105d4a38, CONST, LOCATE=0x105d4a38
 	.DATA.L	_cls_105d49dc_delete
 	.SECTION	FP_105d4a40, CONST, LOCATE=0x105d4a40
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4a48, CONST, LOCATE=0x105d4a48
 	.DATA.L	_dispatch_image_processor_command
 	.SECTION	FP_105d4c94, CONST, LOCATE=0x105d4c94
@@ -12662,7 +12662,7 @@
 	.SECTION	FP_105d4e6c, CONST, LOCATE=0x105d4e6c
 	.DATA.L	_cls_105d4e10_delete
 	.SECTION	FP_105d4e74, CONST, LOCATE=0x105d4e74
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4e7c, CONST, LOCATE=0x105d4e7c
 	.DATA.L	_dispatch_event_by_type_10503594
 	.SECTION	FP_105d4ea4, CONST, LOCATE=0x105d4ea4
@@ -12690,7 +12690,7 @@
 	.SECTION	FP_105d4f34, CONST, LOCATE=0x105d4f34
 	.DATA.L	_cls_105d4ed8_delete
 	.SECTION	FP_105d4f3c, CONST, LOCATE=0x105d4f3c
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4f44, CONST, LOCATE=0x105d4f44
 	.DATA.L	_dispatch_event_by_type_1050411a
 	.SECTION	FP_105d4fb0, CONST, LOCATE=0x105d4fb0
@@ -12714,7 +12714,7 @@
 	.SECTION	FP_105d50f0, CONST, LOCATE=0x105d50f0
 	.DATA.L	_cls_105d5094_delete
 	.SECTION	FP_105d50f8, CONST, LOCATE=0x105d50f8
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d5100, CONST, LOCATE=0x105d5100
 	.DATA.L	_dispatch_b00001_event
 	.SECTION	FP_105d5128, CONST, LOCATE=0x105d5128
@@ -12754,7 +12754,7 @@
 	.SECTION	FP_105d5258, CONST, LOCATE=0x105d5258
 	.DATA.L	_cls_105d51fc_delete
 	.SECTION	FP_105d5260, CONST, LOCATE=0x105d5260
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d5268, CONST, LOCATE=0x105d5268
 	.DATA.L	_dispatch_event_by_type_105076d8
 	.SECTION	FP_105d5324, CONST, LOCATE=0x105d5324
@@ -12770,7 +12770,7 @@
 	.SECTION	FP_105d535c, CONST, LOCATE=0x105d535c
 	.DATA.L	_cls_105d5300_delete
 	.SECTION	FP_105d5364, CONST, LOCATE=0x105d5364
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d536c, CONST, LOCATE=0x105d536c
 	.DATA.L	_dispatch_event_900001
 	.SECTION	FP_105d5394, CONST, LOCATE=0x105d5394
@@ -12798,7 +12798,7 @@
 	.SECTION	FP_105d54cc, CONST, LOCATE=0x105d54cc
 	.DATA.L	_cls_105d5470_delete
 	.SECTION	FP_105d54d4, CONST, LOCATE=0x105d54d4
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d54dc, CONST, LOCATE=0x105d54dc
 	.DATA.L	_dispatch_virtual_event_with_guard
 	.SECTION	FP_105d54f4, CONST, LOCATE=0x105d54f4
@@ -12822,7 +12822,7 @@
 	.SECTION	FP_105d5610, CONST, LOCATE=0x105d5610
 	.DATA.L	_cls_105d5584_delete
 	.SECTION	FP_105d5618, CONST, LOCATE=0x105d5618
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d5620, CONST, LOCATE=0x105d5620
 	.DATA.L	_empty_stub_1050b872
 	.SECTION	FP_105d5910, CONST, LOCATE=0x105d5910
@@ -13746,7 +13746,7 @@
 	.SECTION	FP_1061e138, CONST, LOCATE=0x1061e138
 	.DATA.L	_cls_1061e0fc_delete
 	.SECTION	FP_1061e140, CONST, LOCATE=0x1061e140
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_1061e148, CONST, LOCATE=0x1061e148
 	.DATA.L	_dispatch_event_0x1180001
 	.SECTION	FP_1061e160, CONST, LOCATE=0x1061e160

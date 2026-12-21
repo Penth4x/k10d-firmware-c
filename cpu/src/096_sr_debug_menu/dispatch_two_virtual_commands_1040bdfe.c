@@ -7,7 +7,7 @@
  * summary:
  *   The function constructs a local structure on the stack, initializing fields with
  *   constants (0x8080, 0xa00003) and derived values from param_2. It calls helper functions
- *   eventflag_clr_flg, reg_framework_send, and eventflag_wai_flg in a specific sequence to
+ *   eventflag_clr_flg, rtos_msg_task_send, and eventflag_wai_flg in a specific sequence to
  *   prepare the state. Finally, it calls virtual_destructor_free_10428222 (virtual slot 1
  *   of cls_1059e4d0) twice, passing the stack structure and the integer 2 as arguments,
  *   with param_4 and param_5 used in the respective calls.
@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -55,7 +56,7 @@ void dispatch_two_virtual_commands_1040bdfe(int param_1,int param_2,uint16_t par
   _cfg_30.uStack_16 = param_3;
   _cfg_30.uStack_14 = uVar1;
   eventflag_clr_flg(puVar2,8);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_30.iStack_30, 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0xc) + 8, &_cfg_30.iStack_30, 0x2);
   eventflag_wai_flg(puVar2,8,&_cfg_30.uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar2,8);
   _cfg_30.uStack_1c = param_5;
@@ -68,7 +69,7 @@ void dispatch_two_virtual_commands_1040bdfe(int param_1,int param_2,uint16_t par
   _cfg_30.uStack_16 = param_3;
   _cfg_30.uStack_14 = uVar1;
   eventflag_clr_flg(puVar2,8);
-  reg_framework_send(*(int *)(param_1 + 0xc) + 8, &_cfg_30.iStack_30, 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0xc) + 8, &_cfg_30.iStack_30, 0x2);
   eventflag_wai_flg(puVar2,8,&_cfg_30.uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg(puVar2,8);
   virtual_destructor_free_10428222(&_cfg_30.iStack_30,2);

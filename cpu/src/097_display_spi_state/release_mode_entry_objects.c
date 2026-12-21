@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x10419ec2) overlaps instruction at (ram,0x10419ec0)
     */

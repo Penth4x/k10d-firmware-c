@@ -7,13 +7,14 @@
  * summary:
  *   Calls alloc_dynamic_array_header(0,1) to obtain a pointer to a newly allocated or
  *   retrieved object. Writes param_2 to offset 8, the constant 0x200 to offset 4, and
- *   param_4 to the address stored at offset 0xc. Finally, calls reg_framework_send with
+ *   param_4 to the address stored at offset 0xc. Finally, calls rtos_msg_task_send with
  *   param_1 + 4 as the argument. The specific subsystem is not identifiable from the
  *   provided code and callees.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 void allocate_and_init_struct_1047ae98(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
@@ -24,6 +25,6 @@ void allocate_and_init_struct_1047ae98(int param_1,uint32_t param_2,uint32_t par
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 0x200;
   **(uint32_t **)(iVar1 + 0xc) = param_4;
-  reg_framework_send(param_1 + 4, (void *)iVar1, 0x2);
+  rtos_msg_task_send(param_1 + 4, (void *)iVar1, 0x2);
   return;
 }

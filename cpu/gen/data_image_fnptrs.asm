@@ -314,7 +314,7 @@
 	.SECTION	DP_1001db0c, CONST, LOCATE=0x1001db0c
 	.DATA.L	_cls_105a1c3c_delete
 	.SECTION	DP_1001db20, CONST, LOCATE=0x1001db20
-	.DATA.L	_free_heap_if_flag_set_10459c5c
+	.DATA.L	_rtos_heap_pool_delete
 	.SECTION	DP_1001db34, CONST, LOCATE=0x1001db34
 	.DATA.L	_free_heap_if_flag_set_1045a242
 	.SECTION	DP_1001db50, CONST, LOCATE=0x1001db50

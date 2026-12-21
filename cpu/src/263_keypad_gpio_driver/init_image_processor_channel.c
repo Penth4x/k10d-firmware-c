@@ -8,18 +8,19 @@
  *   This function is virtual slot 2 of class cls_105d49dc, which resides in the
  *   image_processor_driver module. It calls wait_flg_obj to write 0 to the object's field
  *   at offset 0x3c, likely resetting a status or enable flag. It then calls
- *   alloc_pool_and_init_task with parameters (0xe, 0x1000, 4) on the field at offset 8,
+ *   rtos_task_alloc_and_create with parameters (0xe, 0x1000, 4) on the field at offset 8,
  *   which appears to set up a DMA or memory transfer configuration for the image processor
  *   engine. The function returns 1, indicating successful initialization.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 uint32_t init_image_processor_channel(cls_105d49dc *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x3c,0);
-  alloc_pool_and_init_task(&param_1->base_105a2b50.base_105a2c1c,0xe,0x1000,4);
+  rtos_task_alloc_and_create(&param_1->base_105a2b50.base_105a2c1c,0xe,0x1000,4);
   return 1;
 }

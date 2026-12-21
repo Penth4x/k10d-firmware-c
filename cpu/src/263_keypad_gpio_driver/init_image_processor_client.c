@@ -8,18 +8,19 @@
  *   This function is virtual slot 2 of class cls_105d47d4, which resides in the
  *   image_processor_driver module. It calls wait_flg_obj with the object's member at offset
  *   0x2c and a zero argument, likely initializing a state or flag. It then calls
- *   alloc_pool_and_init_task with the member at offset 8, passing parameters 0xf, 0x1000,
+ *   rtos_task_alloc_and_create with the member at offset 8, passing parameters 0xf, 0x1000,
  *   and 4, which suggests setting up a buffer or queue configuration. The function returns
  *   1, indicating success.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 uint32_t init_image_processor_client(cls_105d47d4 *param_1)
 
 {
   wait_flg_obj(&param_1->field_0x2c,0);
-  alloc_pool_and_init_task((cls_105a2c1c *)&param_1->field_0x8,0xf,0x1000,4);
+  rtos_task_alloc_and_create((cls_105a2c1c *)&param_1->field_0x8,0xf,0x1000,4);
   return 1;
 }

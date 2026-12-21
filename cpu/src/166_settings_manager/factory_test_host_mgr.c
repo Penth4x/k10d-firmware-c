@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "factory_test_host_mgr.h"
 
 /* @k10d factory_test_host_mgr_get_instance @ 0x1047316c
@@ -105,14 +106,14 @@ void factory_test_host_mgr_destroy_host(FactoryTestHostMgr *self)
  *   null.
  * summary:
  *   Checks the 4-byte field at offset 4 of param_1. If non-zero, it calls
- *   kernel_diag_taskstack with the pointer at offset 8 of that referenced object. This is
+ *   rtos_task_start with the pointer at offset 8 of that referenced object. This is
  *   virtual slot 5 of cls_105aa2f4, likely a cleanup or destructor helper that releases a
  *   sub-object.
  * @end */
 void factory_test_host_mgr_diag_taskstack(FactoryTestHostMgr *self)
 {
   if (self->host != NULL) {
-    kernel_diag_taskstack((cls_105a2c1c *)&self->host->task_ctx[0]);
+    rtos_task_start((cls_105a2c1c *)&self->host->task_ctx[0]);
   }
   return;
 }

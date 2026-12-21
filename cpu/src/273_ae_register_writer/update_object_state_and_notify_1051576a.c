@@ -10,11 +10,12 @@
  *   virtual method (slot 17) on an object at offset 0x8d4, passing a boolean derived from a
  *   lookup, then sets offset 0x10 to 0xa00005 and offset 0x8 to param_1+4. It stores a
  *   value from offset 0x7ec (or 0) into offset 0xc, sets offset 0x14 to param_2, and
- *   finally calls reg_framework_send with a pointer derived from param_1+0x48.
+ *   finally calls rtos_msg_task_send with a pointer derived from param_1+0x48.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 void update_object_state_and_notify_1051576a(int param_1,void *param_2)
 
@@ -37,6 +38,6 @@ void update_object_state_and_notify_1051576a(int param_1,void *param_2)
   }
   *(uint32_t *)((int)param_2 + 0xc) = uVar1;
   *(void **)((int)param_2 + 0x14) = param_2;
-  reg_framework_send(*(int *)(param_1 + 0x48) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x48) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

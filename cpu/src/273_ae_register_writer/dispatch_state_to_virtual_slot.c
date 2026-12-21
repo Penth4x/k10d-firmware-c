@@ -10,11 +10,12 @@
  *   to slot 2 (offset 0x104) of an object at param_2 + 0x8d4, passing different
  *   combinations of flags (1,1,0), (1,0,0), (0,1,0), or (1,0,1) based on the state value
  *   (0-4). Finally, it initializes several fields in param_2 (offsets 0x8, 0x10, 0xc, 0x14)
- *   and calls reg_framework_send with a value derived from param_1.
+ *   and calls rtos_msg_task_send with a value derived from param_1.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* The slot-32 handler (build_event_record_and_dispatch) takes a FIFTH argument, a byte on the stack: stock
  * stores it with `stb r0,@(3,r15)` before every call -- 1 for state 4, else 0 (0x10515c1a..0x10515cd8).
@@ -49,6 +50,6 @@ void dispatch_state_to_virtual_slot(int param_1,void *param_2)
   *(int *)((int)param_2 + 8) = param_1 + 4;
   *(uint32_t *)((int)param_2 + 0xc) = *(uint32_t *)((int)param_2 + 0x804);
   *(void **)((int)param_2 + 0x14) = param_2;
-  reg_framework_send(*(int *)(param_1 + 0x44) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x44) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

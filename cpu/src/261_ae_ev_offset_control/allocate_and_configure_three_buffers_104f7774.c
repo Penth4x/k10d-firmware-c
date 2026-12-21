@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 
 void allocate_and_configure_three_buffers_104f7774(int param_1,int param_2,int param_3)
 

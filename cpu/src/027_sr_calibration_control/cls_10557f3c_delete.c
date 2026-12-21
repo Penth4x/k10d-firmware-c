@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 
 void cls_10557f3c_delete(cls_10557f3c *param_1,uint param_2)
 
@@ -22,7 +23,7 @@ void cls_10557f3c_delete(cls_10557f3c *param_1,uint param_2)
     cls_10559760_delete((cls_10559760 *)&param_1->field_0x80,2);
     cls_10599780_delete((cls_10599780 *)&param_1->field_0x58,2);
     cls_10559e7c_delete((cls_10559e7c *)&param_1->field_0x30,2);
-    cls_105a2c1c_delete(&param_1->field_0x14,0);
+    rtos_task_delete(&param_1->field_0x14,0);
     cls_10557c88_delete((cls_10557c88 *)param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

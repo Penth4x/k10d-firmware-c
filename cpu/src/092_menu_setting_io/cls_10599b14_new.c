@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "playback_image_catalog.h"
 #include "media_root_mgr.h"
 #include "fat_dirent_pos.h"
@@ -25,7 +26,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x74), param_1 != (uint32_t *)0x0)) {
     cls_1059e478_new(param_1);
-    cls_105a2c1c_new((cls_105a2c1c *)(param_1 + 1));
+    rtos_task_new((cls_105a2c1c *)(param_1 + 1));
     *param_1 = 0x10599b14/*ROM*/;
     param_1[5] = 0x10599b34/*ROM*/;
     piVar3 = param_1 + 6;
@@ -72,7 +73,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
       param_1[0xb] = *(uint32_t *)(iVar2 + 4);
     }
     wait_flg_obj(param_1 + 0x18,2);
-    alloc_pool_and_init_task((cls_105a2c1c *)(param_1 + 1),0x10,0x1000,4);
+    rtos_task_alloc_and_create((cls_105a2c1c *)(param_1 + 1),0x10,0x1000,4);
   }
   return param_1;
 }

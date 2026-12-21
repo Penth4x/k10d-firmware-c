@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "settings_dispatcher_mgr.h"
 
 /* @k10d settings_disp_mgr_get_instance @ 0x1046c502
@@ -99,14 +100,14 @@ void settings_disp_mgr_shutdown(SettingsDispatcherMgr *self)
  *   Releases the pointer stored at offset 4 of the object if it is non-null.
  * summary:
  *   Checks the integer at offset 4 of the object passed in param_1. If it is not zero, it
- *   calls kernel_diag_taskstack with the value at offset 8 (the pointer at offset 4 plus
+ *   calls rtos_task_start with the value at offset 8 (the pointer at offset 4 plus
  *   4). This is virtual slot 5 of cls_105a8e3c, likely a cleanup or release method for a
  *   resource held by the object.
  * @end */
 void settings_disp_mgr_diag_stack(SettingsDispatcherMgr *self)
 {
   if (self->dispatcher != (SettingsDispatcher *)0x0) {
-    kernel_diag_taskstack((cls_105a2c1c *)self->dispatcher->task_ctx);
+    rtos_task_start((cls_105a2c1c *)self->dispatcher->task_ctx);
   }
 }
 

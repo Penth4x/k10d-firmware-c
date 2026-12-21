@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_task.h"
 #include "rtos_alarm.h"
 #include "rtos_cyclic.h"
 #include "script_parser.h"
@@ -88,7 +90,7 @@ void script_runner_task_delete(ScriptRunnerTask *self, uint param_2)
  *   Initializes an object by setting up internal pointers and calling helper functions to
  *   populate fields.
  * summary:
- *   The function calls alloc_pool_and_init_task to initialize a sub-structure at offset
+ *   The function calls rtos_task_alloc_and_create to initialize a sub-structure at offset
  *   0x1c, then calls wait_flg_obj to zero out a field at offset 0x64. It retrieves three
  *   values from get_or_init_sram_buffer_104b7278, get_or_init_ram_buffer_104b590a, and
  *   get_or_init_sram_buffer_104b55a6, storing them at offsets 0x58, 0x5c, and 0x60
@@ -101,7 +103,7 @@ uint32_t script_runner_task_init(ScriptRunnerTask *self)
 {
   int iVar2;
 
-  alloc_pool_and_init_task(&self->task, 0xf, 0x1000, 4);
+  rtos_task_alloc_and_create(&self->task, 0xf, 0x1000, 4);
   wait_flg_obj((uint32_t *)&self->evt_flag, 0);
   self->engine = script_key_monitor_get_instance();
   self->parser = script_parser_get_instance();

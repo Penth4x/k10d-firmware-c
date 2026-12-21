@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
 #include "cpucom_status_at_pkt.h"
 #include "cpucom_status_channel.h"
 #include "cpucom_channel_mgr.h"

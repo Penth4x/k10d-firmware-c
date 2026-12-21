@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_heap_pool.h"
+#include "rtos_msg_task.h"
 
 /* WARNING: Instruction at (ram,0x104f6312) overlaps instruction at (ram,0x104f6310)
     */
@@ -354,7 +356,7 @@ void allocate_and_configure_image_buffers(int param_1,void *param_2,int param_3)
       _cfg_cc.puStack_b8 = &_cfg_104.auStack_104[0];
       _cfg_cc.puStack_b4 = &_cfg_e8.uStack_e8;
       eventflag_clr_flg(puVar9,1);
-      reg_framework_send(*(int *)(param_1 + 0x30) + 8, &_cfg_cc.iStack_cc, 0x2);
+      rtos_msg_task_send(*(int *)(param_1 + 0x30) + 8, &_cfg_cc.iStack_cc, 0x2);
       eventflag_wai_flg(puVar9,1,&_cfg_84.uStack_c,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar9,1);
       *puVar18 = uVar6;

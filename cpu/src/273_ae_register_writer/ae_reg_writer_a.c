@@ -7,12 +7,13 @@
  *   The function prepares a command structure at param_2, setting the command ID to
  *   0xa00005 or 0xa00009 based on a flag at offset 0x2f. It calculates a data pointer using
  *   a table at offset 0x20 and an index at 0x24, and invokes a virtual method on an object
- *   at offset 0x8d4 to process the data. Finally, it calls reg_framework_send to transmit
+ *   at offset 0x8d4 to process the data. Finally, it calls rtos_msg_task_send to transmit
  *   the command.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
 
 /* AE module register-command writer: reads AE-RAM A (state+0xb0), param table
    [ae_mod+0x20]+0xa0+2i, emits cmd 0xa00005 via 0x10459abe. [ae_mod+0x8d4]=composite state ptr. */
@@ -38,6 +39,6 @@ void ae_reg_writer_a(int param_1,void *param_2)
   }
   *(uint32_t *)((int)param_2 + 0xc) = uVar1;
   *(void **)((int)param_2 + 0x14) = param_2;
-  reg_framework_send(*(int *)(param_1 + 0x48) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
+  rtos_msg_task_send(*(int *)(param_1 + 0x48) + 8, (char *)((uintptr_t)param_2 + 8), 0x2);
   return;
 }

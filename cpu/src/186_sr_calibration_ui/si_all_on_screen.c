@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "svc_screen_base.h"
 #include "si_all_on_screen.h"
 
@@ -31,13 +32,13 @@ int si_all_on_screen_new(SiAllOnScreen *self)
      (self = (SiAllOnScreen *)heap_alloc((void *)0x6c), self != (SiAllOnScreen *)0x0)) {
 
     svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)self));
-    cls_105a2c1c_new((cls_105a2c1c *)self->task_base);
+    rtos_task_new((cls_105a2c1c *)self->task_base);
     self->vtable = ((uintptr_t)&DAT_105b3a84/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
     cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
     self->done_flag = 0;
     wait_flg_obj(self->wake_flg, 0);
-    alloc_pool_and_init_task((cls_105a2c1c *)self->task_base, 0x10, 0x1000, 4);
+    rtos_task_alloc_and_create((cls_105a2c1c *)self->task_base, 0x10, 0x1000, 4);
   }
   return (int)self;
 }
@@ -57,7 +58,7 @@ void si_all_on_screen_delete(SiAllOnScreen *self, uint flags)
     self->vtable = ((uintptr_t)&DAT_105b3a84/*ROM*/);
     self->task_vtable = ((uintptr_t)&DAT_105b3ab4/*ROM*/);
     cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
-    cls_105a2c1c_delete((cls_105a2c1c *)self->task_base, 0);
+    rtos_task_delete((cls_105a2c1c *)self->task_base, 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((int)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "cpucom_irq15_task.h"
@@ -223,7 +224,7 @@ void cpucom_mgr_shutdown(CpucomMgr *self)
  *   instance.
  * summary:
  *   This is virtual slot 5 of class cls_105a7db4. It checks the pointers at offsets 0x4 and
- *   0x10; if non-null, it calls kernel_diag_taskstack on the address of the next field
+ *   0x10; if non-null, it calls rtos_task_start on the address of the next field
  *   (offset+4 and offset+0xc respectively). The callee's role is unknown, but the pattern
  *   suggests releasing or resetting associated member structures. The function does not
  *   free the object itself.
@@ -231,10 +232,10 @@ void cpucom_mgr_shutdown(CpucomMgr *self)
 void cpucom_mgr_diag_stacks(CpucomMgr *self)
 {
   if (self->task6 != (CpucomTask6 *)0x0) {
-    kernel_diag_taskstack((cls_105a2c1c *)self->task6->task_ctx);
+    rtos_task_start((cls_105a2c1c *)self->task6->task_ctx);
   }
   if (self->irq15_task != (CpucomIrq15Task *)0x0) {
-    kernel_diag_taskstack((cls_105a2c1c *)((char *)self->irq15_task + 0xc));
+    rtos_task_start((cls_105a2c1c *)((char *)self->irq15_task + 0xc));
   }
 }
 

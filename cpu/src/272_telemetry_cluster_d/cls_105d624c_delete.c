@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_task.h"
 #include "rtos_cyclic.h"
 
 /* WARNING: Instruction at (ram,0x10513ea0) overlaps instruction at (ram,0x10513e9e)
@@ -45,7 +46,7 @@ void cls_105d624c_delete(cls_105d624c *param_1,uint param_2)
     puVar1[1] = 0;
     lens_fw_update_teardown((int)((uint32_t)param_1 + 0x78),0xa,0xc,(void *)free_heap_if_flag_set_10516a8c,0);
     rtos_cyclic_delete((RtosCyclic *)(&param_1->field_0x28),0);
-    cls_105a2c1c_delete(&((uint32_t *)&(param_1->field_0xc))[2],0);
+    rtos_task_delete(&((uint32_t *)&(param_1->field_0xc))[2],0);
     cls_1059e408_delete((cls_1059e408 *)&param_1->field_0xc,0);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
+#include "rtos_task.h"
 #include "settings_dispatcher.h"
 
 /* @k10d settings_dispatcher_new @ 0x1046bfea
@@ -23,7 +25,7 @@ SettingsDispatcher *settings_dispatcher_new(SettingsDispatcher *self)
       (self = (SettingsDispatcher *)heap_alloc((void *)sizeof(SettingsDispatcher)),
        self != (SettingsDispatcher *)0x0)) {
     cls_1059e4e0_new((uint32_t *)self);
-    cls_105a2b50_new((cls_105a2b50 *)self->task_ctx);
+    rtos_msg_task_new((cls_105a2b50 *)self->task_ctx);
     cls_1059e478_new(&self->ack_vtable);
     cls_1059e4b0_new((cls_1059e4b0 *)&self->client_vtable);
     self->vtable = 0x105a8d00/*ROM*/;
@@ -62,7 +64,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
     cls_105a2bf8_delete(&self->sem_obj, 2);
     reset_vtable_and_free_if_flagged_10428202((cls_1059e4b0 *)&self->client_vtable, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->ack_vtable, 0);
-    cls_105a2b50_delete((cls_105a2b50 *)self->task_ctx, 0);
+    rtos_msg_task_delete((cls_105a2b50 *)self->task_ctx, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -78,7 +80,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
  *   fixed parameters.
  * summary:
  *   The function takes a pointer to an object (param_1) and calls three unnamed helpers on
- *   different offsets: alloc_pool_and_init_task on offset 4 with args (0x12, 0x2000, 4),
+ *   different offsets: rtos_task_alloc_and_create on offset 4 with args (0x12, 0x2000, 4),
  *   forward_three_args_to_helper_10459edc on offset 0xb8 with args (8, 8), and wait_flg_obj
  *   on offset 0xc0 with arg 0. It returns 1. The object size matches the class size of 0xc8
  *   bytes, suggesting this is an initialization or setup routine for the object's internal
@@ -86,7 +88,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
  * @end */
 uint32_t settings_dispatcher_init(SettingsDispatcher *self)
 {
-  alloc_pool_and_init_task((cls_105a2c1c *)self->task_ctx, 0x12, 0x2000, 4);
+  rtos_task_alloc_and_create((cls_105a2c1c *)self->task_ctx, 0x12, 0x2000, 4);
   forward_three_args_to_helper_10459edc((uint32_t *)&self->sem_obj, 8, 8);
   wait_flg_obj((char *)&self->flg_obj, 0);
   return 1;
@@ -144,7 +146,7 @@ uint32_t settings_dispatcher_post(SettingsDispatcher *self, uint32_t caller_cb, 
       msg[3] = 0;
       msg[0] = caller_cb;
       msg[1] = snap_ptr;
-      reg_framework_send((int)(uintptr_t)self->task_ctx, (void *)msg, 0x2);
+      rtos_msg_task_send((int)(uintptr_t)self->task_ctx, (void *)msg, 0x2);
     }
     ret = 1;
   }
@@ -188,17 +190,17 @@ bool settings_dispatcher_register_slot(SettingsDispatcher *self, int slot_idx, v
  *   Polls a flag at param_1+4 until it is zero, calling a clear routine each iteration.
  * summary:
  *   The function reads a value from the memory location param_1+4 via
- *   call_virtual_slot_2_10459ae6. It loops while this value is non-zero, calling
+ *   rtos_msg_task_has_pending. It loops while this value is non-zero, calling
  *   check_kernel_call_success_10459fea(1) on each pass. Once the value becomes zero, the
  *   loop exits and the function returns 1. The specific roles of the callees are unknown,
  *   but the pattern is a standard busy-wait or polling loop for a status flag.
  * @end */
 uint32_t settings_dispatcher_wait_idle(SettingsDispatcher *self)
 {
-  int busy = call_virtual_slot_2_10459ae6((int)(uintptr_t)self->task_ctx);
+  int busy = rtos_msg_task_has_pending((int)(uintptr_t)self->task_ctx);
   while (busy != 0) {
     check_kernel_call_success_10459fea(0x1);
-    busy = call_virtual_slot_2_10459ae6((int)(uintptr_t)self->task_ctx);
+    busy = rtos_msg_task_has_pending((int)(uintptr_t)self->task_ctx);
   }
   return 1;
 }
@@ -210,7 +212,7 @@ uint32_t settings_dispatcher_wait_idle(SettingsDispatcher *self)
  *   Allocates a 0x85c-byte buffer, initializes it, and fills a specific byte at offset
  *   0x216 with a descending sequence of values.
  * summary:
- *   The function first waits for a condition (via call_kernel_with_offset_arg) to clear. It
+ *   The function first waits for a condition (via rtos_msg_task_recv_poll) to clear. It
  *   then allocates a 0x85c-byte block from the heap and initializes it using
  *   settings_snap_new. It sets the byte at offset 0x859 to 0xff. Finally, it
  *   iterates 8 times, decrementing a counter starting at 0x23 by 4 each time, and calls
@@ -227,14 +229,14 @@ uint32_t settings_dispatcher_reset_all(SettingsDispatcher *self)
   int queued_obj;
 
   queued_obj = 0;
-  pending = call_kernel_with_offset_arg((int)(uintptr_t)self->task_ctx, &queued_obj);
+  pending = rtos_msg_task_recv_poll((int)(uintptr_t)self->task_ctx, &queued_obj);
   while (pending != 0) {
     if (queued_obj != 0) {
       (((vtbl_entry *)(*(int *)(queued_obj + 0x10)))[1].fn)
                 ((int)((vtbl_entry *)(*(int *)(queued_obj + 0x10)))[1].adj + queued_obj, 3);
     }
     check_kernel_call_success_10459fea(0x1);
-    pending = call_kernel_with_offset_arg((int)(uintptr_t)self->task_ctx, &queued_obj);
+    pending = rtos_msg_task_recv_poll((int)(uintptr_t)self->task_ctx, &queued_obj);
   }
   snap = (SettingsSnapshot *)heap_alloc((void *)sizeof(SettingsSnapshot));
   if (snap != (SettingsSnapshot *)0x0) {

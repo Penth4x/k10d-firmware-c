@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_msg_task.h"
+#include "rtos_task.h"
 #include "dcf_reply_buf.h"
 #include "exif_packer_base.h"
 #include "exif_write_task.h"
@@ -27,7 +29,7 @@ ExifWriteTask *exif_write_task_new(ExifWriteTask *self)
      (self = (ExifWriteTask *)heap_alloc((void *)sizeof(ExifWriteTask)), self != (ExifWriteTask *)0x0)) {
     cls_1059e4e0_new(&self->vtable);
     cls_1059e478_new(&self->vtable_reply);
-    cls_105a2b50_new(&self->base_105a2b50);
+    rtos_msg_task_new(&self->base_105a2b50);
     self->vtable = 0x105b63b0/*ROM*/;
     self->vtable_reply = 0x105b63e8/*ROM*/;
     self->vtable_task = 0x105b6400/*ROM*/;
@@ -64,7 +66,7 @@ void exif_write_task_delete(ExifWriteTask *self, uint flags)
     self->vtable_reply = 0x105b63e8/*ROM*/;
     self->vtable_task = 0x105b6400/*ROM*/;
     dcf_reply_buf_delete(&self->reply_buf, 2);
-    cls_105a2b50_delete(&self->base_105a2b50,0);
+    rtos_msg_task_delete(&self->base_105a2b50,0);
     reset_vtable_and_free_if_flagged_10428182(&self->base_1059e478,0);
     reset_vtable_and_free_if_flagged_10428264(&self->base_1059e4e0,0);
     if ((flags & 1) != 0) {
@@ -85,7 +87,7 @@ uint32_t exif_write_task_init(ExifWriteTask *self)
   int iVar2;
   uint32_t uVar1;
   
-  alloc_pool_and_init_task(&self->base_105a2b50.base_105a2c1c,0x15,0x1000,4);
+  rtos_task_alloc_and_create(&self->base_105a2b50.base_105a2c1c,0x15,0x1000,4);
   iVar2 = (int)(exif_packer_base_new((ExifPackerBase *)(uintptr_t)((cls_105b6358 *)0x0)));
   self->default_packer = (ExifPackerBase *)(uintptr_t)iVar2;
   uVar1 = (((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 0x1c)))[2].adj,0);
@@ -170,7 +172,7 @@ uint32_t exif_write_task_register_packer(ExifWriteTask *self, int slot, void *pa
  *   Calls alloc_dynamic_array_header(0,1) to obtain a pointer to a newly allocated or
  *   pooled structure. Writes param_2 to offset 8, zero to offset 4, and the address of
  *   param_3 to offset 0xc (via a double pointer dereference). Finally, calls
- *   reg_framework_send with param_1 + 8, likely registering the new structure or updating a
+ *   rtos_msg_task_send with param_1 + 8, likely registering the new structure or updating a
  *   list within the object pointed to by param_1. The caller is a virtual method,
  *   suggesting this is part of an object-oriented event or message creation pattern.
  * @end */
@@ -183,7 +185,7 @@ void exif_write_task_post_capture(ExifWriteTask *self, uint32_t param_2, uint32_
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 0;
   **(uint32_t **)(iVar1 + 0xc) = param_3;
-  reg_framework_send((int)(uintptr_t)&self->base_105a2b50, (void *)iVar1, 0x2);
+  rtos_msg_task_send((int)(uintptr_t)&self->base_105a2b50, (void *)iVar1, 0x2);
   return;
 }
 
@@ -197,7 +199,7 @@ void exif_write_task_post_capture(ExifWriteTask *self, uint32_t param_2, uint32_
  *   Calls alloc_dynamic_array_header(0,1) to obtain a pointer to a newly allocated or
  *   pooled structure. Writes param_2 to offset 8, the constant 1 to offset 4, and param_3
  *   to the location pointed to by the pointer at offset 0xc. Finally, calls
- *   reg_framework_send with param_1 + 8, likely to add the event to a queue or list
+ *   rtos_msg_task_send with param_1 + 8, likely to add the event to a queue or list
  *   associated with param_1. The specific role of the event (e.g., camera subsystem) is not
  *   determinable from the pseudocode alone.
  * @end */
@@ -210,7 +212,7 @@ void exif_write_task_post_reencode(ExifWriteTask *self, uint32_t param_2, void *
   *(uint32_t *)(iVar1 + 8) = param_2;
   *(uint32_t *)(iVar1 + 4) = 1;
   **(uint32_t **)(iVar1 + 0xc) = (uint32_t)param_3;
-  reg_framework_send((int)(uintptr_t)&self->base_105a2b50, (void *)iVar1, 0x2);
+  rtos_msg_task_send((int)(uintptr_t)&self->base_105a2b50, (void *)iVar1, 0x2);
   return;
 }
 

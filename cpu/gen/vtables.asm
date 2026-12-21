@@ -4166,9 +4166,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2b50_delete
+	.DATA.L	_rtos_msg_task_delete
 	.DATA.L	0x00000000
-	.DATA.L	_app_task_generic_waitloop
+	.DATA.L	_rtos_msg_task_run_loop
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105a2be0, CONST, LOCATE=0x105a2be0
@@ -4185,7 +4185,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2c1c_delete
+	.DATA.L	_rtos_task_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105a5be8, CONST, LOCATE=0x105a5be8
