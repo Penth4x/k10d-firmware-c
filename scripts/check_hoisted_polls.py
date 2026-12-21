@@ -36,6 +36,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import k10d_headers
+
 UNCOND_BR = {"bra", "bra:d"}
 COND_BR = {
     "beq", "beq:d", "bne", "bne:d", "bc", "bc:d", "bnc", "bnc:d",
@@ -252,34 +255,15 @@ def scan_elf_suspects(funcs):
 
 
 def load_source_catalog(src_root):
-    """Map fn_name -> (rom_va, c_path) and build sorted list of ROM VAs."""
+    """Map fn_name -> (rom_va, c_path, func_text) across ALL @k10d functions in all .c files,
+    and build tight sorted ROM VA boundaries (including cpu/gen/*.asm entries)."""
     cat = {}
-    rom_vas = []
-    for path in glob.glob(os.path.join(src_root, "**", "*.c"), recursive=True):
-        with open(path, errors="replace") as f:
-            head = f.read(600)
-        m = K10D_HDR_RE.search(head)
-        if not m:
-            continue
-        fn = m.group(1)
-        va = int(m.group(2), 16)
-        rom_va = va
-        if not (ROM_BASE <= va < ROM_END):
-            sm = STOCK_ROM_RE.search(head)
-            if sm:
-                rom_va = int(sm.group(1), 16)
-            elif 0x8000044a <= va < 0x80001c00:
-                rom_va = 0x10008156 + (va - 0x8000044a)
-            else:
-                rom_va = None
-        cat[fn] = (rom_va, path)
-        if rom_va is not None and ROM_BASE <= rom_va < ROM_END:
-            rom_vas.append(rom_va)
-    rom_vas = sorted(set(rom_vas))
-    va_to_end = {}
-    for i, va in enumerate(rom_vas):
-        nxt = rom_vas[i + 1] if i + 1 < len(rom_vas) else min(va + 0x1000, ROM_END)
-        va_to_end[va] = min(nxt, va + 0x2000)
+    for fn in k10d_headers.all_c_functions(src_root):
+        entry = (fn.rom_va, fn.path, fn.text)
+        cat[fn.c_name] = entry
+        cat.setdefault(fn.orig_name, entry)
+    bounds = k10d_headers.rom_va_bounds(src_root, include_asm=True)
+    va_to_end = {va: hi for va, (_, hi) in bounds.items()}
     return cat, va_to_end
 
 
@@ -464,11 +448,7 @@ def main():
 
     for fn in sorted(suspects):
         items = suspects[fn]
-        rom_va, c_path = cat.get(fn, (None, None))
-        c_src = ""
-        if c_path and os.path.isfile(c_path):
-            with open(c_path, errors="replace") as f:
-                c_src = f.read()
+        rom_va, c_path, c_src = cat.get(fn, (None, None, ""))
 
         stock_insns = []
         stock_sb = 0

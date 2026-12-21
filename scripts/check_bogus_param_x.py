@@ -137,17 +137,18 @@ def main():
         if len(f) >= 3 and f[1] != "-":
             stock[int(f[0], 16)] = (int(f[1], 16), int(f[2], 16))
 
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    src_root = os.path.join(root, "cpu", "src")
+    all_fns = list(k10d_headers.all_c_functions(src_root))
     files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
     checked = 0
     bad = []
-    for p in files:
-        s = open(p, encoding="utf-8", errors="replace").read()
+    for fn in all_fns:
+        s = fn.text
         if "param_x" not in s:
             continue
-        mva = re.search(r"@k10d\s+(\S+)\s+@\s+0x([0-9a-fA-F]+)", s[:2000])
-        if not mva:
-            continue
-        name, va = mva.group(1), int(mva.group(2), 16)
+        name, va = fn.c_name, fn.orig_va
         if va not in stock:
             continue
         bi = s.find("\n{")
@@ -166,7 +167,7 @@ def main():
                 if not stock_reads_entry_reg(va, hi, f"r{4 + k}"):
                     dead_regs.append(f"param_x{k}(r{4 + k})")
         if dead_regs:
-            bad.append((os.path.relpath(p, root), name, va, dead_regs))
+            bad.append((os.path.relpath(fn.path, root), name, va, dead_regs))
 
     if bad:
         print(f"FAIL: check_bogus_param_x: {len(bad)} function(s) use dead-at-entry param_xN (checked {checked} param_x functions across {len(files)} files)")

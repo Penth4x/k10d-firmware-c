@@ -200,20 +200,17 @@ def main():
     if args.self_test:
         sys.exit(run_self_test())
 
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     total = 0
     bad = []
     src_root = os.path.join(args.repo, "cpu", "src")
-    for root_d, _, files in os.walk(src_root):
-        for fn in sorted(files):
-            if not fn.endswith(".c"):
-                continue
-            full = os.path.join(root_d, fn)
-            rel = os.path.relpath(full, args.repo)
-            total += 1
-            text = open(full, "r", errors="replace").read()
-            bad.extend(check_text(text, rel))
+    for fn in k10d_headers.all_c_functions(src_root):
+        rel = f"{os.path.relpath(fn.path, args.repo)}:{fn.c_name}"
+        total += 1
+        bad.extend(check_text(fn.text, rel))
 
-    print(f"check_dropped_stack_init: scanned {total} file(s), {len(bad)} violation(s)")
+    print(f"check_dropped_stack_init: scanned {total} function(s), {len(bad)} violation(s)")
     for rel, fname, arr, exp_off, pc, r14_off, scnt in bad:
         print(f"  FAIL {rel} ({fname}): unwritten {arr} (r14{exp_off:+d}) initialized in stock @0x{pc:x} (r14{r14_off:+d}, {scnt} stores)")
     sys.exit(1 if bad else 0)

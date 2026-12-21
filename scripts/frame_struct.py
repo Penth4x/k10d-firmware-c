@@ -108,19 +108,22 @@ def rewrite(src):
 def check_sizeof():
     """Verify every frame_ / _cfg_ struct does not exceed its stock frame size and has no dangerous split pairs."""
     import subprocess
+    sys.path.insert(0, HERE)
+    import k10d_headers
     stock = os.environ.get("FW131", "/home/memorai/k10d-re/FWDC162B.BIN")
     env = dict(os.environ, K10D_BIN=stock)
-    # Collect all files with frame_ / _cfg_ structs
+    # Collect all functions with frame_ / _cfg_ structs (multi-function aware)
     jobs = []
     adj_bad = []
-    for f in sorted(glob.glob(os.path.join(ROOT, TREE, "src", "*", "*.c"))):
-        txt = open(f, errors="replace").read()
+    src_root = os.path.join(ROOT, TREE, "src")
+    for fn in k10d_headers.all_c_functions(src_root):
+        txt = fn.text
         if "_cfg_" not in txt and "frame_" not in txt:
             continue
-        m_addr = re.search(r"@k10d (\w+) @ 0x([0-9a-f]{8})", txt.splitlines()[0])
-        if not m_addr:
+        if not fn.rom_va:
             continue
-        addr = int(m_addr.group(2), 16)
+        addr = fn.rom_va
+        rel = f"{os.path.relpath(fn.path, ROOT)}:{fn.c_name}"
         structs = list(re.finditer(r"struct\s*\{([^}]*)\}\s*(\w+)\s*;", txt, re.S))
         ranges = []
         for m in structs:
@@ -132,7 +135,7 @@ def check_sizeof():
             if rm:
                 hi, lo = int(rm.group(1), 16), int(rm.group(2), 16)
                 ranges.append((hi, lo, name, body))
-                jobs.append((os.path.relpath(f, ROOT), addr, name, hi, lo))
+                jobs.append((rel, addr, name, hi, lo))
         ranges.sort(reverse=True)
         for i in range(len(ranges)-1):
             hi1, lo1, n1, b1 = ranges[i]
@@ -141,7 +144,7 @@ def check_sizeof():
                 lines = [l.strip() for l in b1.splitlines() if l.strip() and not l.strip().startswith("/*")]
                 last = lines[-1] if lines else ""
                 if "[4];" in last or re.search(r"&%s\.\w+\s*\+\s*\w+" % re.escape(n1), txt):
-                    adj_bad.append((os.path.relpath(f, ROOT), n1, hex(hi1), hex(lo1), n2, last))
+                    adj_bad.append((rel, n1, hex(hi1), hex(lo1), n2, last))
     # Query stock frame sizes via frdis in a child process (so K10D_BIN takes effect)
     import json
     worker = r'''

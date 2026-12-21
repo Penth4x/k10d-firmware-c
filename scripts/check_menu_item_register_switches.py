@@ -336,23 +336,19 @@ def main():
         if rc != 0:
             return rc
 
-    checked_files = 0
+    checked_funcs = 0
     all_viols = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c"))):
-        src = open(p, encoding="utf-8", errors="replace").read()
-        if "menu_item_register" not in src or "switch" not in src:
+    for fn in A.K.all_c_functions():
+        src = fn.text
+        if "menu_item_register" not in src or "switch" not in src or not fn.rom_va:
             continue
-        hm = re.search(r"@k10d (\S+) @ 0x([0-9a-f]+)", src)
-        if not hm:
-            continue
-        checked_files += 1
-        va = int(hm.group(2), 16)
-        rel = os.path.relpath(p, ROOT)
-        all_viols.extend(check_source_vs_stock(src, va, vas, rom, rel))
+        checked_funcs += 1
+        rel = f"{os.path.relpath(fn.path, ROOT)}:{fn.c_name}"
+        all_viols.extend(check_source_vs_stock(src, fn.rom_va, vas, rom, rel))
 
     for v in all_viols:
         print("  FAIL:", v)
-    print(f"check_menu_item_register_switches.py: checked {checked_files} switch files, {len(all_viols)} violation(s)")
+    print(f"check_menu_item_register_switches.py: checked {checked_funcs} switch functions, {len(all_viols)} violation(s)")
     return 1 if all_viols else 0
 
 

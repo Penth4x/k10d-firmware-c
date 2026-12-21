@@ -69,17 +69,14 @@ def find_shift16_divs(src: str):
 
 
 def scan_stock_short_divs(stock_bytes: bytes, src_root: str):
-    """Return list of (relpath, fn_name, fn_va, [(div_va, n_div1)]) for stock 16-bit divs."""
+    """Return dict[(fn_va, fn_name, path, func_text) -> [(div_va, n_div1)]] for stock 16-bit divs."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     funcs = []
-    for p in sorted(glob.glob(os.path.join(src_root, "*", "*.c"))):
-        with open(p, "r", errors="replace") as f:
-            head = f.read(400)
-        m = HEADER_RE.search(head)
-        if m:
-            va = int(m.group(2), 16)
-            if ROM_BASE <= va < ROM_BASE + len(stock_bytes):
-                funcs.append((va, m.group(1), p))
-    funcs.sort()
+    for fn in k10d_headers.all_c_functions(src_root):
+        if fn.rom_va is not None and ROM_BASE <= fn.rom_va < ROM_BASE + len(stock_bytes):
+            funcs.append((fn.rom_va, fn.c_name, fn.path, fn.text))
+    funcs.sort(key=lambda x: x[0])
     f_addrs = [x[0] for x in funcs]
 
     def owner(va):
@@ -147,8 +144,7 @@ def main():
     src_root = os.path.join(args.repo, "cpu", "src")
     by_func = scan_stock_short_divs(stock_bytes, src_root)
     violations = []
-    for (fva, fname, path), sites in sorted(by_func.items()):
-        src = open(path, "r", errors="replace").read()
+    for (fva, fname, path, src), sites in sorted(by_func.items(), key=lambda kv: kv[0][0]):
         hits = find_shift16_divs(src)
         for ln, txt in hits:
             rel = os.path.relpath(path, args.repo)

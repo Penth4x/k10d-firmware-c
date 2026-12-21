@@ -130,24 +130,23 @@ def check(root, stock_bin):
             if ms:
                 issues.append(('IN_STACK_PLACEHOLDER', rel, f'{len(ms)} identifier(s): {", ".join(ms[:6])}'))
 
-    # 2. Parse cpu/include/funcs.h prototypes
-    funcs_h = os.path.join(root, 'cpu/include/funcs.h')
-    hdr_clean = _strip_c_comments(open(funcs_h, errors='replace').read())
+    # 2. Parse ALL cpu/include/*.h prototypes (funcs.h + per-class headers)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     proto_info = {}
-    for m in re.finditer(r'\b([A-Za-z_]\w*)\s*\(([^;{}()]*)\)\s*;', hdr_clean):
-        nm = m.group(1)
-        proto_info[nm] = _parse_params(m.group(2))
+    for hp in k10d_headers.all_header_files(root):
+        hdr_clean = _strip_c_comments(open(hp, errors='replace').read())
+        for m in re.finditer(r'\b([A-Za-z_]\w*)\s*\(([^;{}()]*)\)\s*;', hdr_clean):
+            nm = m.group(1)
+            proto_info[nm] = _parse_params(m.group(2))
 
-    # 3. Parse all cpu/src/*/*.c definitions, check funcs.h parity & stock callee stack-param count
+    # 3. Parse ALL cpu/src/*/*.c function definitions via canonical k10d_headers.all_c_functions
     c_defs = {}
-    for fp in sorted(glob.glob(os.path.join(root, 'cpu/src/*/*.c'))):
-        rel = os.path.relpath(fp, root)
-        txt = open(fp, errors='replace').read()
-        km = _RE_K10D.search(txt[:400])
-        if not km:
-            continue
-        nm, va = km.group(1), int(km.group(2), 16)
-        clean = _strip_c_comments(txt)
+    src_root = os.path.join(root, 'cpu/src')
+    for fn in k10d_headers.all_c_functions(src_root):
+        rel = os.path.relpath(fn.path, root)
+        nm, va = fn.c_name, fn.orig_va
+        clean = _strip_c_comments(fn.text)
         dm = re.search(r'\b' + re.escape(nm) + r'\s*\(([^)]*)\)\s*\{', clean)
         if not dm:
             continue
@@ -158,17 +157,16 @@ def check(root, stock_bin):
             issues.append((
                 'PROTO_ARITY_MISMATCH',
                 rel,
-                f'{nm}: funcs.h declares {pn}{"+..." if pva else ""} params, .c defines {n_p}{"+..." if is_va else ""}',
+                f'{nm}: header declares {pn}{"+..." if pva else ""} params, .c defines {n_p}{"+..." if is_va else ""}',
             ))
 
-    all_vas = sorted({v[0] for v in c_defs.values() if v[0] >= 0x10000000})
-    nxt_va = {a: b for a, b in zip(all_vas, all_vas[1:])}
+    bounds = k10d_headers.rom_va_bounds(src_root, include_asm=True)
     n_stack_callees = 0
     for nm, (va, rel, n_p, is_va) in sorted(c_defs.items()):
-        if va < 0x10000000 or is_va:
+        if va < 0x10000000 or is_va or va not in bounds:
             continue
-        ln = nxt_va.get(va, va + 0x800) - va
-        stk = _stock_enter_stack_slots(va, ln)
+        lo, hi = bounds[va]
+        stk = _stock_enter_stack_slots(va, hi - lo)
         if stk > 0:
             n_stack_callees += 1
             if n_p < 4 + stk:
