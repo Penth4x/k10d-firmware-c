@@ -29,6 +29,7 @@
 #include "funcs.h"
 #include "gui_component.h"
 #include "gui_item.h"
+#include "console_uart.h"
 
 /* @k10d gui_item_set_active @ 0x10494170
  * name: verified (sets active_state and marks dirty)

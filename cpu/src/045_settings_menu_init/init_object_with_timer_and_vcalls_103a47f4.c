@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "console_uart.h"
 
 void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
 
@@ -25,8 +26,8 @@ void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
   int iVar3;
   uint32_t *puVar4;
   
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);

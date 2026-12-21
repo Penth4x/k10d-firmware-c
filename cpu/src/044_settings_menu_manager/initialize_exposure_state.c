@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "console_uart.h"
 
 void initialize_exposure_state(cls_105649cc *param_1)
 
@@ -18,8 +19,8 @@ void initialize_exposure_state(cls_105649cc *param_1)
   uint32_t uVar5;
   uint32_t *puVar7;
   
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);

@@ -1997,13 +1997,7 @@ void dispatch_virtual_slot_two_103b6fe0(void *param_1);
 void invoke_virtual_slot_two_103b70ce(void *param_1,int param_2);
 void render_dual_viewport_panels(void *param_1);
 uint32_t clear_flag_and_invoke_virtual_103b7586(cls_10566724 *param_1,int param_2);
-void uart_init(void);
-void console_putchar(uint8_t param_1);
-void call_subroutine_103b7608(void);
-void console_puts(char *param_1);
-void console_printf(void *param_1, ...);
-uint32_t empty_stub_function_103b76f0(uint32_t param_1);
-uint32_t empty_noop_stub_103b76f2(uint32_t param_1);
+
 cls_105643d0 * cls_1056ac8c_new(cls_1056ac8c *param_1);
 void cls_1056ac8c_delete(cls_1056ac8c *param_1,uint param_2);
 void build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void *param_3,void *param_4);

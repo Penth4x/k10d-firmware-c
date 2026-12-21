@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart.h"
 
 void dispatch_mode_change_event_103b0252(cls_10565d08 *param_1,uint param_2,uint32_t param_3)
 
@@ -64,8 +65,8 @@ LAB_103b034e:
         goto LAB_103b0350;
       }
 LAB_103b0334:
-      empty_stub_function_103b76f0(0);
-      empty_noop_stub_103b76f2(0);
+      console_trace_enter_noop(0);
+      console_trace_exit_noop(0);
       uVar2 = 0x1120004;
       puVar4 = (void *)(param_1->field_0x0);
       goto LAB_103b0354;

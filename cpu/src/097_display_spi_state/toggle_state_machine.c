@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "rtos_event_flag.h"
 #include "gpio_pin_driver.h"
+#include "console_uart.h"
 
 /* WARNING: Instruction at (ram,0x1041174e) overlaps instruction at (ram,0x1041174c)
     */
@@ -86,7 +87,7 @@ void toggle_state_machine(void *param_1,int param_2)
       call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),0);
       call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),1);
     }
-    empty_stub_function_103b76f0(0);
+    console_trace_enter_noop(0);
     check_kernel_call_success_10459fea(0x1);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x48)));
     check_kernel_call_success_10459fea(0x3);

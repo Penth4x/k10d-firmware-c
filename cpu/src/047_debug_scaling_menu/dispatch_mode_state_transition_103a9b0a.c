@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "console_uart.h"
 
 void dispatch_mode_state_transition_103a9b0a(void *param_1,int param_2)
 
@@ -33,8 +34,8 @@ void dispatch_mode_state_transition_103a9b0a(void *param_1,int param_2)
   else {
     uVar2 = get_setting_or_compute_value(*(uint32_t *)((int)param_1 + 0x28),param_2);
   }
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   switch(*(uint8_t *)((int)param_1 + 0x40)) {
   case 6:
   case 8:

@@ -12,6 +12,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "console_uart.h"
 
 /* WARNING: Instruction at (ram,0x103b7bea) overlaps instruction at (ram,0x103b7be8)
     */
@@ -22,8 +23,8 @@ void show_status_message(cls_1056ac8c *param_1,int param_2)
   int iVar1;
   uint32_t *puVar2;
   
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);

@@ -33,6 +33,7 @@
 #include "service_ctrl_mgr.h"
 #include "factory_test_host_mgr.h"
 #include "service_registry.h"
+#include "console_uart.h"
 
 static inline void subsys_vcall_init(void *obj)
 {
@@ -72,8 +73,8 @@ AppMainBootMgr *app_main_boot_mgr_get_instance(void)
  * @end */
 uint32_t app_main_boot_mgr_init_all(AppMainBootMgr *self)
 {
-    call_subroutine_103b7608();
-    empty_stub_function_103b76f0(0);
+    console_uart_init();
+    console_trace_enter_noop(0);
     service_registry_get_instance();
     irq_dispatch_prologue();
     intc_init();

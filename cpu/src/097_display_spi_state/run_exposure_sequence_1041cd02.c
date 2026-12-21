@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "syscall_traps.h"
+#include "console_uart.h"
 
 void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
 
@@ -72,7 +73,7 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   check_kernel_call_success_10459fea(*(uint32_t *)(param_1->field_0x74 + 0x18));
-  empty_noop_stub_103b76f2(0);
+  console_trace_exit_noop(0);
   (((vtbl_entry*)(param_1->field_0x0))[26].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
   configure_timer_channel_pair(param_1,0);
@@ -139,7 +140,7 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }
-  empty_stub_function_103b76f0(0);
+  console_trace_enter_noop(0);
   release_capture_resources(param_1);
   iVar1 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar1))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[7].adj);

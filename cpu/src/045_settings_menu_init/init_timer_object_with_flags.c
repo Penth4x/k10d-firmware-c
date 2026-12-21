@@ -22,6 +22,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "console_uart.h"
 
 /* WARNING: Instruction at (ram,0x103a62e4) overlaps instruction at (ram,0x103a62e2)
     */
@@ -33,8 +34,8 @@ void init_timer_object_with_flags(cls_10565040 *param_1,int param_2)
   int iVar2;
   int *piVar3;
   
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[8].adj,0);

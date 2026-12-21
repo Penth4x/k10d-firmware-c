@@ -4,6 +4,7 @@
 #include "gui_text_label.h"
 #include "gui_leaf.h"
 #include "gui_text_label_widget.h"
+#include "console_uart.h"
 
 /* @k10d dispatch_event_with_flag @ 0x104b76ea
  * name: model (proposed by the local model from the decompile, confidence 0.60)

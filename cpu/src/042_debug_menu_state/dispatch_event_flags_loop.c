@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "rtos_event_flag.h"
 #include "rtos_alarm.h"
+#include "console_uart.h"
 
 /* WARNING: Instruction at (ram,0x1039e1d2) overlaps instruction at (ram,0x1039e1d0)
     */
@@ -62,8 +63,8 @@ void dispatch_event_flags_loop(cls_10564150 *param_1)
       if (iVar3 != 0) {
         set_flag_at_offset_0x10(param_1->field_0xbc,1);
       }
-      empty_stub_function_103b76f0(0);
-      empty_noop_stub_103b76f2(0);
+      console_trace_enter_noop(0);
+      console_trace_exit_noop(0);
       piVar1 = (int *)param_1->field_0x38;
       if (piVar1 != (int *)0x0) {
         (((vtbl_entry*)(*piVar1))[18].fn)((int)((vtbl_entry*)(*piVar1))[18].adj + (int)piVar1);

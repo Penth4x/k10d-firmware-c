@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart.h"
 
 void send_string_in_chunks(uint32_t param_1,char *param_2,void *param_3,void *param_4)
 

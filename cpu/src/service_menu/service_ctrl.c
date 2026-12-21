@@ -107,6 +107,7 @@
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
 #include "service_registry.h"
+#include "console_uart.h"
 
 /* @k10d service_ctrl_new @ 0x1046d362
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a9068; returns param_1)
@@ -1168,8 +1169,8 @@ int svc_transport_unpack_be32_words(ServiceCtrl *self, uint32_t arg2, int byte_l
 
   /* Round byte_len up to next multiple of 4 */
   word_count = (byte_len + 3) / 4;
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   buf = (uint8_t *)heap_alloc_2(word_count * 4);
 
   /* Zero-initialize buffer */

@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "cpucom_button_status.h"
 #include "cpucom_status_channel.h"
+#include "console_uart.h"
 
 bool check_string_length_equals_30(int param_1)
 
@@ -26,8 +27,8 @@ bool check_string_length_equals_30(int param_1)
   cpucom_button_status_new((CpucomButtonStatus *)(uintptr_t)(acStack_18));
   cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_18);
   iVar1 = cpucom_button_status_has_field((CpucomButtonStatus *)(uintptr_t)((int)(acStack_18)), (int)(0x1e));
-  empty_stub_function_103b76f0(0);
-  empty_noop_stub_103b76f2(0);
+  console_trace_enter_noop(0);
+  console_trace_exit_noop(0);
   cpucom_button_status_delete((CpucomButtonStatus *)(uintptr_t)(acStack_18), 2);
   return iVar1 == 0;
 }

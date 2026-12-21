@@ -15,6 +15,7 @@
 #include "ui_event_task.h"
 #include "ui_screen_base.h"
 #include "osd_event_mgr.h"
+#include "console_uart.h"
 
 /* @k10d ui_event_task_get_instance @ 0x10492ade
  * name: unnamed (no name assigned (model abstained or not yet seen))

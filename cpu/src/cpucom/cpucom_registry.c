@@ -4,6 +4,7 @@
 #include "funcs.h"
 #include "cpucom_registry.h"
 #include "cpucom_task6.h"
+#include "console_uart.h"
 
 /* @k10d cpucom_static_init @ 0x10464a6a
  * name: model (proposed by the local model from the decompile, confidence 0.95)

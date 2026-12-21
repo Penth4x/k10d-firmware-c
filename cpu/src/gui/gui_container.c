@@ -28,6 +28,7 @@
 #include "funcs.h"
 #include "gui_component.h"
 #include "gui_container.h"
+#include "console_uart.h"
 
 /* @k10d gui_container_add_child @ 0x104933e4
  * name: model (proposed by the local model from the decompile, confidence 0.65)

@@ -36,6 +36,7 @@
 #include "gui_item.h"
 #include "gui_popup.h"
 #include "osd_surface_mgr.h"
+#include "console_uart.h"
 
 /* @k10d gui_popup_set_preview_pos @ 0x10494c12
  * name: verified (enables preview and copies 8-byte preview position point)

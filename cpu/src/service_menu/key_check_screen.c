@@ -10,6 +10,7 @@
 #include "service_ctrl.h"
 #include "svc_screen_base.h"
 #include "key_check_screen.h"
+#include "console_uart.h"
 
 /* @k10d key_check_screen_new @ 0x1048a932
  * name: verified (structural evidence: heap_alloc(0x124) when NULL; stores vtable 0x105b3ae4; returns param_1)
@@ -665,9 +666,9 @@ LAB_1048ad20:
     state_val = cpucom_lens_info_get_field((CpucomLensInfo *)(uintptr_t)(lens_pkt), 9);
     *(char *)(self_addr + 0x11c) = (char)state_val;
   }
-  empty_stub_function_103b76f0(0);
+  console_trace_enter_noop(0);
   key_check_screen_render(self,key_rec,*(char *)(self_addr + 0x11d) == '\0',(char *)__frv_reg_unset(7));
-  empty_noop_stub_103b76f2(0);
+  console_trace_exit_noop(0);
   *(uint8_t *)(self_addr + 0x11d) = 1;
   cpucom_lens_info_delete((CpucomLensInfo *)(uintptr_t)(lens_pkt), 2);
   return;

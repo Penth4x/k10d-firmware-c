@@ -10,6 +10,7 @@
 #include "cpucom_pkt_x.h"
 #include "cpucom_status_ctx.h"
 #include "top_lcd_ctrl.h"
+#include "console_uart.h"
 
 /* @k10d cls_105b6d94_new @ 0x104a9cc6
  * name: verified (structural evidence: heap_alloc(0x4c) when NULL; stores vtable 0x105b6d94; returns param_1)
@@ -168,16 +169,16 @@ uint32_t top_lcd_ctrl_on_cpucom_event(TopLcdCtrl *self,int param_2,uint32_t para
   cls_105a7014 cStack_14;
   
   if (param_2 == 0xb0001) {
-    empty_stub_function_103b76f0(0);
-    empty_noop_stub_103b76f2(0);
+    console_trace_enter_noop(0);
+    console_trace_exit_noop(0);
     piVar1 = (int *)(self->listeners[0]);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0001,param_3);
     }
   }
   else if (param_2 == 0xb0002) {
-    empty_stub_function_103b76f0(0);
-    empty_noop_stub_103b76f2(0);
+    console_trace_enter_noop(0);
+    console_trace_exit_noop(0);
     piVar1 = (int *)(self->listeners[1]);
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0xd0002,param_3);

@@ -20,6 +20,7 @@
 #include "cpucom_status_channel.h"
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
+#include "console_uart.h"
 
 /* WARNING: Instruction at (ram,0x1042d1a6) overlaps instruction at (ram,0x1042d1a4)
     */
@@ -413,8 +414,8 @@ LAB_1042ccc6:
       uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
       uVar11 = (uVar11 >> 2) + 1;
     }
-    empty_stub_function_103b76f0(0);
-    empty_noop_stub_103b76f2(0);
+    console_trace_enter_noop(0);
+    console_trace_exit_noop(0);
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), uVar11);
     iVar6 = (uint32_t)(uintptr_t)service_ctrl_mgr_get_instance();
     uVar15 = *(uint32_t *)(iVar6 + 4);

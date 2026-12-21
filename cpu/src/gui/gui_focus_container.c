@@ -14,6 +14,7 @@
 #include "gui_container.h"
 #include "gui_component.h"
 #include "gui_focus_container.h"
+#include "console_uart.h"
 
 /* @k10d gui_focus_container_new @ 0x10493f72
  * name: verified (structural evidence: heap_alloc(0x68) when NULL; stores vtable 0x105b47b4; returns param_1)

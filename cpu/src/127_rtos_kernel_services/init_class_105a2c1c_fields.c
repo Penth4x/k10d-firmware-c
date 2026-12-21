@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "syscall_traps.h"
+#include "console_uart.h"
 
 void init_class_105a2c1c_fields(uint32_t param_1,void *param_2,void *param_3,void *param_4)
 

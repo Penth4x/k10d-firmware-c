@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "console_uart.h"
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,7 +24,7 @@ void process_event_queue_loop(cls_1055a304 *param_1)
     uint uStack_c;
   } frame_;
   frame_.uStack_c = 0;
-  empty_stub_function_103b76f0(0);
+  console_trace_enter_noop(0);
   param_1->field_0x5d = 0;
   if (param_1->field_0x5e == '\0') {
     if (param_1->field_0x5f != '\0') {
@@ -66,7 +67,7 @@ void process_event_queue_loop(cls_1055a304 *param_1)
       }
     }
     update_settings_on_mode_change((int)(param_1),(uint32_t)(0));
-    empty_noop_stub_103b76f2(0);
+    console_trace_exit_noop(0);
   }
   else {
     call_helper_with_0x50000((uint32_t)(param_1),(uint32_t)(_DAT_105bb5f4/*ROM*/));

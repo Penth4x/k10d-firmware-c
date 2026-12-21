@@ -13,6 +13,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "console_uart.h"
 /* WARNING: Instruction at (ram,0x10430548) overlaps instruction at (ram,0x10430546)
     */
 

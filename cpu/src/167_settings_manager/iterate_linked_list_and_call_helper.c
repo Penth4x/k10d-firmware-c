@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart.h"
 
 void iterate_linked_list_and_call_helper(int param_1)
 
