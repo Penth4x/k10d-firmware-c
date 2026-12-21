@@ -22,6 +22,7 @@
 #include "cpucom_camera_channel.h"
 #include "cpucom_cmd02_channel.h"
 #include "cpucom_channel_mgr.h"
+#include "service_registry.h"
 
 /* @k10d factory_test_host_new @ 0x10470edc
  * name: verified (structural evidence: heap_alloc(0x64) when NULL; stores vtable 0x105a9ac8; returns param_1)
@@ -111,22 +112,22 @@ uint32_t factory_test_host_init(FactoryTestHost *self)
 
   wait_flg_obj((void *)self->evflag, 0);
   rtos_task_alloc_and_create((RtosTask *)self->task_ctx, 0xf, 0x1000, 4);
-  dev_reg = (void *)get_or_init_sram_buffer_104277bc();
-  self->jig_pin_drv = (void *)(uintptr_t)read_table_entry_field(dev_reg, 0x72);
-  self->jig_bit_drv[0] = read_table_entry_field(dev_reg, 0x47);
-  self->jig_bit_drv[1] = read_table_entry_field(dev_reg, 0x48);
-  self->jig_bit_drv[2] = read_table_entry_field(dev_reg, 0x49);
-  self->jig_bit_drv[3] = read_table_entry_field(dev_reg, 0x4a);
-  self->jig_bit_drv[4] = read_table_entry_field(dev_reg, 0x4b);
-  self->jig_ack_drv = read_table_entry_field(dev_reg, 0x66);
-  self->jig_rdy_drv = read_table_entry_field(dev_reg, 0x71);
-  self->jig_result_drv = read_table_entry_field(dev_reg, 0x29);
+  dev_reg = (void *)service_registry_get_instance();
+  self->jig_pin_drv = (void *)(uintptr_t)service_registry_lookup(dev_reg, 0x72);
+  self->jig_bit_drv[0] = service_registry_lookup(dev_reg, 0x47);
+  self->jig_bit_drv[1] = service_registry_lookup(dev_reg, 0x48);
+  self->jig_bit_drv[2] = service_registry_lookup(dev_reg, 0x49);
+  self->jig_bit_drv[3] = service_registry_lookup(dev_reg, 0x4a);
+  self->jig_bit_drv[4] = service_registry_lookup(dev_reg, 0x4b);
+  self->jig_ack_drv = service_registry_lookup(dev_reg, 0x66);
+  self->jig_rdy_drv = service_registry_lookup(dev_reg, 0x71);
+  self->jig_result_drv = service_registry_lookup(dev_reg, 0x29);
   mgr = (int)(uintptr_t)cpucom_mgr_get_instance();
   self->cpucom_poll = *(void **)(mgr + 8);
   mgr = osd_blitter_get_sensor();
   self->osd_drv = *(uint32_t *)(mgr + 4);
-  dev_reg = (void *)get_or_init_sram_buffer_104277bc();
-  self->led_drv = read_table_entry_field(dev_reg, 0x8e);
+  dev_reg = (void *)service_registry_get_instance();
+  self->led_drv = service_registry_lookup(dev_reg, 0x8e);
   return 1;
 }
 
@@ -2143,8 +2144,8 @@ void factory_test_host_test_34_afe(FactoryTestHost *self)
   
   puVar3_h = (uint16_t *)auStackY_2c;
   factory_test_host_draw_text(self,4,2,&DAT_105a9f28/*ROM*/,6,0xff,'\0');
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  iVar2 = read_table_entry_field(pvVar1,0xb8);
+  pvVar1 = (void *)service_registry_get_instance();
+  iVar2 = service_registry_lookup(pvVar1,0xb8);
   (((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].fn)(((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].adj + iVar2,1);
   factory_test_host_wait_rdy_pulse(self,0);
   (((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 4)))[42].adj,0);
@@ -2184,8 +2185,8 @@ void factory_test_host_test_35_o300_sdled(FactoryTestHost *self)
   
   puVar2_h = (uint16_t *)auStackY_28;
   factory_test_host_draw_text(self,4,2,&DAT_105a9f48/*ROM*/,6,0xff,'\0');
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  pvVar1 = (void *)read_table_entry_field(pvVar1,0xcd);
+  pvVar1 = (void *)service_registry_get_instance();
+  pvVar1 = (void *)service_registry_lookup(pvVar1,0xcd);
   call_subroutine_on_field_16_104ea70a(pvVar1);
   factory_test_host_alloc_osd(self);
   factory_test_host_set_osd_mode(self,1);

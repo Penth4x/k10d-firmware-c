@@ -5,6 +5,7 @@
 #include "usb_task_mgr.h"
 #include "rom_product_info.h"
 #include "usb_subsystem.h"
+#include "service_registry.h"
 
 /* @k10d cls_105b8204_new @ 0x104b436c
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b8204; returns param_1)
@@ -337,12 +338,12 @@ void usb_subsystem_attach_luns(UsbSubsystem *self, UsbTaskMgr *task, UsbDeviceFa
   uint32_t uVar4;
 
   (void)self;
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
+  pvVar1 = (void *)service_registry_get_instance();
   puVar2 = (uint32_t *)heap_alloc_2(4);
   puVar3 = (uint32_t *)heap_alloc_2(4);
-  uVar4 = read_table_entry_field(pvVar1, (uint)bRam105b8200);
+  uVar4 = service_registry_lookup(pvVar1, (uint)bRam105b8200);
   *puVar2 = uVar4;
-  uVar4 = read_table_entry_field(pvVar1, (uint)bRam105b8201);
+  uVar4 = service_registry_lookup(pvVar1, (uint)bRam105b8201);
   *puVar3 = uVar4;
   usb_task_mgr_init_luns(task, (void **)puVar2, (void **)puVar3, 1);
   usb_device_facade_set_max_lun(dev, 1);

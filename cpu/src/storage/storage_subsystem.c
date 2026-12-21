@@ -11,6 +11,7 @@
 #include "sdfs_locked.h"
 #include "rtc_clock_mgr.h"
 #include "storage_subsystem.h"
+#include "service_registry.h"
 
 /* @k10d storage_subsystem_get_instance @ 0x104816ee
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -56,8 +57,8 @@ uint32_t storage_subsystem_init(StorageSubsystem *self)
     cVar8 = 'C';
     iVar5 = 0;
     do {
-      pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
-      iVar3 = read_table_entry_field(pvVar2,*(int *)(iVar5 + 0x105ab504/*ROM*/));
+      pvVar2 = (void *)service_registry_get_instance();
+      iVar3 = service_registry_lookup(pvVar2,*(int *)(iVar5 + 0x105ab504/*ROM*/));
       acStack_1a[1] = 0;
       acStack_1a[0] = cVar8;
       drive_mount_table_register((DriveMountTable *)self->mount_table,iVar3,(uint8_t *)acStack_1a);
@@ -77,8 +78,8 @@ uint32_t storage_subsystem_init(StorageSubsystem *self)
   self->fs_driver = sdfs_driver_new((SdFsDriver *)0x0);
   iVar5 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
   uVar7 = *(uint32_t *)(iVar5 + 4);
-  pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar4 = read_table_entry_field(pvVar2,0xcd);
+  pvVar2 = (void *)service_registry_get_instance();
+  uVar4 = service_registry_lookup(pvVar2,0xcd);
   sdfs_drive_table_new(&_cfg_18.uStack_18);
   _cfg_18.uStack_18 = (uint32_t)(uintptr_t)self->mount_table;
   iVar5 = *(int *)self->fs_driver;

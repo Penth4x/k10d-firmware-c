@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 /* WARNING: Struct "cls_105d4d10": ignoring multiple overlapping fields */
 
@@ -23,8 +24,8 @@ uint32_t dispatch_virtual_event(cls_105d4d10 *param_1)
   void *puVar2;
   int iVar3;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  puVar2 = (void *)read_table_entry_field(pvVar1,0xc9);
+  pvVar1 = (void *)service_registry_get_instance();
+  puVar2 = (void *)service_registry_lookup(pvVar1,0xc9);
   ((uint32_t *)&(param_1->field_0x4))[2] = (uint32_t)(puVar2);
   puVar2 = (void *)(((uint32_t *)&(param_1->field_0x4))[3]);
   iVar3 = *(int *)((char*)puVar2 + 4);

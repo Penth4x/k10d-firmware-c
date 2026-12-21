@@ -7,6 +7,7 @@
 #include "irq_dispatcher.h"
 #include "cpucom_msg.h"
 #include "cpucom_spi_driver.h"
+#include "service_registry.h"
 
 /* @k10d cpucom_spi_driver_new @ 0x104655d4
  * name: verified (structural evidence: heap_alloc(0x28) when NULL; stores vtable 0x105a7d14; returns param_1)
@@ -78,16 +79,16 @@ uint32_t cpucom_spi_driver_init(CpucomSpiDriver *self)
   void *dev_tbl;
   void *dev;
 
-  dev_tbl = (void *)get_or_init_sram_buffer_104277bc();
-  dev = (void *)read_table_entry_field(dev_tbl, 0x45);
+  dev_tbl = (void *)service_registry_get_instance();
+  dev = (void *)service_registry_lookup(dev_tbl, 0x45);
   self->gpio_cs = dev;
-  dev = (void *)read_table_entry_field(dev_tbl, 9);
+  dev = (void *)service_registry_lookup(dev_tbl, 9);
   self->gpio_req = dev;
   (((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].fn)
             ((char *)dev + ((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].adj + 8, (cls_1059e408 *)&self->irq_vtable, 0xf);
-  dev = (void *)read_table_entry_field(dev_tbl, 0x8c);
+  dev = (void *)service_registry_lookup(dev_tbl, 0x8c);
   self->timer_hw = dev;
-  dev = (void *)read_table_entry_field(dev_tbl, 0xb6);
+  dev = (void *)service_registry_lookup(dev_tbl, 0xb6);
   self->spi_hw = dev;
   self->phase = 0;
   self->error_code = 0;

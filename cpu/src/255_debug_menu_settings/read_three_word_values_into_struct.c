@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 uint32_t read_three_word_values_into_struct(cls_105c2de4 *param_1)
 
@@ -21,12 +22,12 @@ uint32_t read_three_word_values_into_struct(cls_105c2de4 *param_1)
   void *pvVar1;
   uint32_t uVar2;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar2 = read_table_entry_field(pvVar1,0xba);
+  pvVar1 = (void *)service_registry_get_instance();
+  uVar2 = service_registry_lookup(pvVar1,0xba);
   param_1->field_0x4 = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,0xb9);
+  uVar2 = service_registry_lookup(pvVar1,0xb9);
   param_1->field_0x8 = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,0xc1);
+  uVar2 = service_registry_lookup(pvVar1,0xc1);
   param_1->field_0xc = uVar2;
   return_constant_one_104edd0a((uint32_t)(&param_1->field_0x10),(uint32_t)(0));
   return 1;

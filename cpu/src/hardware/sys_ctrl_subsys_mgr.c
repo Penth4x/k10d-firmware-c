@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_ctrl_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -53,8 +54,8 @@ uint32_t sys_ctrl_subsys_mgr_init_driver(SysCtrlSubsysMgr *self)
     uint32_t ret = 0U;
 
     alloc_and_zero_struct_10442b44(cfg);
-    registry = (void *)get_or_init_sram_buffer_104277bc();
-    cfg[0] = (int)read_table_entry_field(registry, 0x0f);
+    registry = (void *)service_registry_get_instance();
+    cfg[0] = (int)service_registry_lookup(registry, 0x0f);
     cfg[2] = 0x5c000002;
     cfg[3] = 0x5c000004;
     cfg[4] = 0x5c000006;

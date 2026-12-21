@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 uint32_t init_object_with_two_ids_104ea6cc(cls_105c2120 *param_1)
 
 {
   void *pvVar1;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  pvVar1 = (void *)read_table_entry_field(pvVar1,0x7f);
+  pvVar1 = (void *)service_registry_get_instance();
+  pvVar1 = (void *)service_registry_lookup(pvVar1,0x7f);
   param_1->field_0x10 = (uintptr_t)(pvVar1);
   clear_flag3_with_notify(pvVar1);
   set_flag2_with_notify((char*)(param_1) ->field_0x10);

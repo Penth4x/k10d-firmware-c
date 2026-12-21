@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 cls_105ba0cc * cls_105ba124_new(cls_105ba124 *param_1)
 
@@ -28,8 +29,8 @@ cls_105ba0cc * cls_105ba124_new(cls_105ba124 *param_1)
     ((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))))[909] = 0;
     ((uint8_t *)(((cls_105ba0cc *)(param_1 + 2))))[3637] = 0;
     wait_flg_obj(((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 906),0);
-    pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-    uVar2 = read_table_entry_field(pvVar1,0xcd);
+    pvVar1 = (void *)service_registry_get_instance();
+    uVar2 = service_registry_lookup(pvVar1,0xcd);
     *(uint32_t *)((uint32_t *)(((cls_105ba0cc *)(param_1 + 2))) + 908) = uVar2;
   }
   return (cls_105ba0cc *)param_1;

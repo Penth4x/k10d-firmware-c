@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_task.h"
+#include "service_registry.h"
 
 uint32_t initialize_object_state_1041ad18(cls_1059cbf0 *param_1)
 
@@ -31,10 +32,10 @@ uint32_t initialize_object_state_1041ad18(cls_1059cbf0 *param_1)
   param_1->field_0x44 = uVar1;
   uVar1 = get_sysparam_store_instance();
   param_1->field_0x48 = uVar1;
-  pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar1 = read_table_entry_field(pvVar2,0xc1);
+  pvVar2 = (void *)service_registry_get_instance();
+  uVar1 = service_registry_lookup(pvVar2,0xc1);
   param_1->field_0x4c = uVar1;
-  uVar1 = read_table_entry_field(pvVar2,0xb8);
+  uVar1 = service_registry_lookup(pvVar2,0xb8);
   param_1->field_0x2c = uVar1;
   iVar4 = *(int *)(param_1->field_0x24 + 4);
   puVar3 = &param_1->field_0x8;

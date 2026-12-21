@@ -102,6 +102,7 @@
 #include "rtc_clock_mgr.h"
 #include "service_ctrl.h"
 #include "cpucom_svc_channel.h"
+#include "service_registry.h"
 
 /* @k10d service_ctrl_new @ 0x1046d362
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a9068; returns param_1)
@@ -170,13 +171,13 @@ ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
     mgr = cpucom_cam_ctrl_mgr_instance();
     self->display_mode_mgr = *(void **)(mgr + 4);
 
-    ptr = (void *)get_or_init_sram_buffer_104277bc();
-    mgr = read_table_entry_field(ptr, 0x8d);
+    ptr = (void *)service_registry_get_instance();
+    mgr = service_registry_lookup(ptr, 0x8d);
     self->blink_timer_state = (uint32_t)mgr;
     (((vtbl_entry *)(*(int *)(mgr + 8)))[3].fn)
               (mgr + 8 + (int)((vtbl_entry *)(*(int *)(mgr + 8)))[3].adj, words + 2, 0x2d);
-    ptr = (void *)get_or_init_sram_buffer_104277bc();
-    val = read_table_entry_field(ptr, 0x7e);
+    ptr = (void *)service_registry_get_instance();
+    val = service_registry_lookup(ptr, 0x7e);
     words[0x15] = val;
   }
   return self;
@@ -1704,8 +1705,8 @@ void svc_diag_set_indicator_b_mmio(ServiceCtrl *self, int arg2)
     val = 0xff;
   }
   cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
-  sram_buf = (void *)get_or_init_sram_buffer_104277bc();
-  val = read_table_entry_field(sram_buf, 0x7f);
+  sram_buf = (void *)service_registry_get_instance();
+  val = service_registry_lookup(sram_buf, 0x7f);
   set_bit_in_mmio_register(val, arg2);
 }
 
@@ -1951,8 +1952,8 @@ uint32_t svc_dsp_adj_dat_save_to_sd(ServiceCtrl *self, void *arg2)
 
   uint32_t result;
 
-  sram_buf = (void *)get_or_init_sram_buffer_104277bc();
-  adj_table = read_table_entry_field(sram_buf, 0xa7);
+  sram_buf = (void *)service_registry_get_instance();
+  adj_table = service_registry_lookup(sram_buf, 0xa7);
   result = 0;
   heap_buf = heap_alloc_2(0x12000);
   ok = copy_buffer_with_length_check(adj_table, 3, heap_buf, 0x1000);
@@ -1992,8 +1993,8 @@ bool svc_dsp_adj_dat_load_from_sd(ServiceCtrl *self, void *arg2)
       int heap_buf = heap_alloc_2(0x12000);
       sdfs_read((void *)sdfs, _cfg_2c.handle, (void *)(uintptr_t)heap_buf, 0x12000);
       sdfs_close((void *)sdfs, _cfg_2c.handle);
-      void *sram_buf = (void *)get_or_init_sram_buffer_104277bc();
-      uint32_t adj_table = read_table_entry_field(sram_buf, 0xa7);
+      void *sram_buf = (void *)service_registry_get_instance();
+      uint32_t adj_table = service_registry_lookup(sram_buf, 0xa7);
       copy_buffer_with_clamped_length(adj_table, 3, heap_buf, 0x1000);
       ok = copy_buffer_with_clamped_length(adj_table, 0x85, heap_buf + 0x2000, 0x8000) == 0;
       heap_free_2((cls_105c0074 *)(heap_buf));
@@ -2052,7 +2053,7 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
   } _cfg_10;
 
   osd_cfg_h = (uint16_t *)auStack_90;
-  dma_cfg = read_table_entry_field((void *)get_or_init_sram_buffer_104277bc(), 0x9c);
+  dma_cfg = service_registry_lookup((void *)service_registry_get_instance(), 0x9c);
   src_buf = (void *)mempool_get_block((void *)get_system_heap(), (void *)0x100000, 0);
   dst_buf = (void *)mempool_get_block((void *)get_system_heap(), (void *)0x100000, 0);
 
@@ -2144,13 +2145,13 @@ uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self)
   void *timer_obj_a;
   void *timer_obj_b;
 
-  timer_obj_a = (void *)get_or_init_sram_buffer_104277bc();
-  timer_obj_a = (void *)read_table_entry_field(timer_obj_a, 0x31);
+  timer_obj_a = (void *)service_registry_get_instance();
+  timer_obj_a = (void *)service_registry_lookup(timer_obj_a, 0x31);
   set_flag_with_notify(timer_obj_a);
   check_kernel_call_success_10459fea(0xa);
 
-  timer_obj_b = (void *)get_or_init_sram_buffer_104277bc();
-  timer_obj_b = (void *)read_table_entry_field(timer_obj_b, 0x32);
+  timer_obj_b = (void *)service_registry_get_instance();
+  timer_obj_b = (void *)service_registry_lookup(timer_obj_b, 0x32);
   set_flag_with_notify(timer_obj_b);
   check_kernel_call_success_10459fea(0xa);
 

@@ -8,6 +8,7 @@
 #include "camera_settings_mgr.h"
 #include "calendar_date.h"
 #include "rtc_clock.h"
+#include "service_registry.h"
 
 /* @k10d rtc_clock_new @ 0x1046c826
  * name: verified (structural evidence: heap_alloc(0xc) when NULL; stores vtable 0x105a8fd0; returns param_1)
@@ -58,7 +59,7 @@ void rtc_clock_delete(RtcClock *self, uint flags)
  *   functions.
  * summary:
  *   The function takes a pointer to an object (param_1) and writes the return value of
- *   read_table_entry_field (called with the result of get_or_init_sram_buffer_104277bc and
+ *   service_registry_lookup(called with the result of get_or_init_sram_buffer_104277bc and
  *   constant 0xb1) to offset +4. It then calls camera_settings_mgr_get_instance and
  *   copies the value at offset 0x20 of the returned pointer to offset +8 of the object. It
  *   returns 1. The specific roles of the callees are unknown, so the exact semantic meaning
@@ -69,8 +70,8 @@ uint32_t rtc_clock_init(RtcClock *self)
   void *dev_tbl;
   int settings_mgr;
 
-  dev_tbl = (void *)get_or_init_sram_buffer_104277bc();
-  self->rtc_hw = (void *)read_table_entry_field(dev_tbl, 0xb1);
+  dev_tbl = (void *)service_registry_get_instance();
+  self->rtc_hw = (void *)service_registry_lookup(dev_tbl, 0xb1);
   settings_mgr = camera_settings_mgr_get_instance();
   self->settings = *(void **)(settings_mgr + 0x20);
   return 1;

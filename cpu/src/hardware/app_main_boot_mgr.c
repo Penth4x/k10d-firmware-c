@@ -30,6 +30,7 @@
 #include "top_lcd_subsystem.h"
 #include "service_ctrl_mgr.h"
 #include "factory_test_host_mgr.h"
+#include "service_registry.h"
 
 static inline void subsys_vcall_init(void *obj)
 {
@@ -71,7 +72,7 @@ uint32_t app_main_boot_mgr_init_all(AppMainBootMgr *self)
 {
     call_subroutine_103b7608();
     empty_stub_function_103b76f0(0);
-    get_or_init_sram_buffer_104277bc();
+    service_registry_get_instance();
     irq_dispatch_prologue();
     intc_init();
     app_main_boot_mgr_init_hw_subsystems(self, 0U);

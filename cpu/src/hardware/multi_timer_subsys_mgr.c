@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "multi_timer_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -57,9 +58,9 @@ uint32_t multi_timer_subsys_mgr_init_channels(MultiTimerSubsysMgr *self)
     for (g = 0U; g < 3U; g++) {
         forward_three_args_to_helper_10459d64(&self->locks[g], 1, 0x1f);
     }
-    registry = (void *)get_or_init_sram_buffer_104277bc();
+    registry = (void *)service_registry_get_instance();
     alloc_and_zero_struct_1043ef7a(cfg);
-    cfg[19] = read_table_entry_field(registry, 0x0dU);
+    cfg[19] = service_registry_lookup(registry, 0x0dU);
 
     for (g = 0U; g < 3U; g++) {
         uint32_t base = 0x5c003000U + (g * 0x80U);
@@ -73,16 +74,16 @@ uint32_t multi_timer_subsys_mgr_init_channels(MultiTimerSubsysMgr *self)
         for (c = 0U; c < 4U; c++) {
             uint32_t idx = (g * 4U) + c;
             if (g == 0U) {
-                cfg[0] = read_table_entry_field(registry, 0x32U + c);
-                cfg[1] = read_table_entry_field(registry, 0x28U + c);
+                cfg[0] = service_registry_lookup(registry, 0x32U + c);
+                cfg[1] = service_registry_lookup(registry, 0x28U + c);
             } else if (g == 1U) {
                 if (c == 0U) {
-                    cfg[0] = read_table_entry_field(registry, 0x76U);
+                    cfg[0] = service_registry_lookup(registry, 0x76U);
                 }
-                cfg[1] = read_table_entry_field(registry, 0x6fU + c);
+                cfg[1] = service_registry_lookup(registry, 0x6fU + c);
             } else {
-                cfg[0] = read_table_entry_field(registry, 0x32U + c);
-                cfg[1] = read_table_entry_field(registry, 0x73U + c);
+                cfg[0] = service_registry_lookup(registry, 0x32U + c);
+                cfg[1] = service_registry_lookup(registry, 0x73U + c);
             }
             cfg[4]  = base + 0x04U + (c * 8U);
             cfg[5]  = base + 0x06U + (c * 8U);

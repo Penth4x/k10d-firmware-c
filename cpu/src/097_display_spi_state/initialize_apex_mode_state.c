@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
 
@@ -51,44 +52,44 @@ uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
     uVar2 = 1;
   }
   param_1->field_0xc2 = uVar2;
-  pvVar4 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar5 = read_table_entry_field(pvVar4,0xb5);
+  pvVar4 = (void *)service_registry_get_instance();
+  uVar5 = service_registry_lookup(pvVar4,0xb5);
   param_1->field_0x30 = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x1d);
+  uVar5 = service_registry_lookup(pvVar4,0x1d);
   param_1->field_0x34 = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x73);
+  uVar5 = service_registry_lookup(pvVar4,0x73);
   param_1->field_0x38 = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x7a);
+  uVar5 = service_registry_lookup(pvVar4,0x7a);
   param_1->field_0x3c = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x7d);
+  uVar5 = service_registry_lookup(pvVar4,0x7d);
   param_1->field_0x40 = uVar5;
   if (param_1->field_0xc0 == '\0') {
-    uVar5 = read_table_entry_field(pvVar4,0x7e);
+    uVar5 = service_registry_lookup(pvVar4,0x7e);
     iVar3 = 0x44;
   }
   else {
-    uVar5 = read_table_entry_field(pvVar4,0x93);
+    uVar5 = service_registry_lookup(pvVar4,0x93);
     iVar3 = 100;
   }
   *(uint32_t *)((int)&param_1->field_0x0 + iVar3) = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x31);
+  uVar5 = service_registry_lookup(pvVar4,0x31);
   param_1->field_0x48 = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x32);
+  uVar5 = service_registry_lookup(pvVar4,0x32);
   param_1->field_0x4c = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x75);
+  uVar5 = service_registry_lookup(pvVar4,0x75);
   param_1->field_0x54 = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x76);
+  uVar5 = service_registry_lookup(pvVar4,0x76);
   param_1->field_0x50 = uVar5;
   if (param_1->field_0xbf != '\0') {
-    uVar5 = read_table_entry_field(pvVar4,0x1e);
+    uVar5 = service_registry_lookup(pvVar4,0x1e);
     param_1->field_0x58 = uVar5;
   }
-  uVar5 = read_table_entry_field(pvVar4,0x1f);
+  uVar5 = service_registry_lookup(pvVar4,0x1f);
   param_1->field_0x60 = uVar5;
-  uVar5 = read_table_entry_field(pvVar4,0x7c);
+  uVar5 = service_registry_lookup(pvVar4,0x7c);
   param_1->field_0x68 = uVar5;
-  pvVar4 = (void *)get_or_init_sram_buffer_104277bc();
-  iVar3 = read_table_entry_field(pvVar4,0x8e);
+  pvVar4 = (void *)service_registry_get_instance();
+  iVar3 = service_registry_lookup(pvVar4,0x8e);
   param_1->field_0x6c = iVar3;
   (((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].fn)
             (iVar3 + 8 + (int)((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].adj,&param_1->field_0x8,0x2e);

@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "reload_timer_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -49,7 +50,7 @@ uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
 {
     uint32_t base_cfg[8];
     uint32_t reload_cfg[9];
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
+    void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     uint32_t ret = 0U;
     uint32_t i;
@@ -57,8 +58,8 @@ uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
     cpucom_ctx_init(base_cfg);
     for (i = 0U; i < 2U; i++) {
         uint32_t reg_base = 0x50U + (i * 8U);
-        base_cfg[0] = read_table_entry_field(registry, 0x42U + i);
-        base_cfg[1] = read_table_entry_field(registry, 0x45U + i);
+        base_cfg[0] = service_registry_lookup(registry, 0x42U + i);
+        base_cfg[1] = service_registry_lookup(registry, 0x45U + i);
         base_cfg[2] = reg_base + 6U;
         base_cfg[3] = reg_base + 0U;
         base_cfg[4] = reg_base + 4U;
@@ -73,14 +74,14 @@ uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
     }
 
     alloc_and_zero_struct_1043c836(reload_cfg);
-    reload_cfg[8] = read_table_entry_field(registry, 0x0cU);
+    reload_cfg[8] = service_registry_lookup(registry, 0x0cU);
     for (i = 0U; i < 4U; i++) {
         uint32_t mmio_base = 0x5c002000U + (i * 0x10U);
         if (i < 3U) {
-            reload_cfg[0] = read_table_entry_field(registry, 0x28U + i);
+            reload_cfg[0] = service_registry_lookup(registry, 0x28U + i);
         } else {
             reload_cfg[0] = 0U;
-            (void)read_table_entry_field(registry, 0x30U);
+            (void)service_registry_lookup(registry, 0x30U);
         }
         reload_cfg[1] = 0U;
         reload_cfg[2] = mmio_base + 0x0U;

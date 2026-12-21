@@ -14,6 +14,7 @@
 #include "nv_settings_subsystem.h"
 #include "osd_blitter.h"
 #include "osd_display_driver.h"
+#include "service_registry.h"
 
 /* @k10d osd_display_driver_new @ 0x1048f268
  * name: verified (structural evidence: heap_alloc(0x38) when NULL; stores vtable 0x105b3fbc; returns param_1)
@@ -112,15 +113,15 @@ uint32_t osd_display_driver_init(OsdDisplayDriver *self)
   void *dev_reg;
   int mgr;
 
-  dev_reg = (void *)get_or_init_sram_buffer_104277bc();
+  dev_reg = (void *)service_registry_get_instance();
   self->dev_registry = dev_reg;
   mgr = get_or_create_singleton_object_104fb12e();
   self->blitter_mgr = mgr;
-  self->lcd_panel_drv = read_table_entry_field(self->dev_registry, 0xa9);
-  self->disp_ctrl_drv = read_table_entry_field(self->dev_registry, 0xa2);
-  self->disp_layer_drv = read_table_entry_field(self->dev_registry, 0xa3);
-  self->backlight_ctl = (void *)(uintptr_t)read_table_entry_field(self->dev_registry, 0x30);
-  self->tv_cable_det = read_table_entry_field(self->dev_registry, 0x4c);
+  self->lcd_panel_drv = service_registry_lookup(self->dev_registry, 0xa9);
+  self->disp_ctrl_drv = service_registry_lookup(self->dev_registry, 0xa2);
+  self->disp_layer_drv = service_registry_lookup(self->dev_registry, 0xa3);
+  self->backlight_ctl = (void *)(uintptr_t)service_registry_lookup(self->dev_registry, 0x30);
+  self->tv_cable_det = service_registry_lookup(self->dev_registry, 0x4c);
   self->dma_queue = *(uint32_t *)(self->blitter_mgr + 0x18);
   mgr = camera_settings_mgr_get_instance();
   self->settings_store = *(uint32_t *)(mgr + 0x10);

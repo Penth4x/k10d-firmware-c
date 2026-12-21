@@ -8,6 +8,7 @@
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "dbg_lcd_console.h"
+#include "service_registry.h"
 
 /* @k10d dbg_lcd_console_init_panel @ 0x104854fc
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -62,8 +63,8 @@ void dbg_lcd_console_init_fb_geom(void)
   
   uRam800102cc = 0x280;
   uRam800102ce = 0x1e0;
-  pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
-  _DAT_800102bc/*SDRAM*/ = read_table_entry_field(pvVar2,0xa3);
+  pvVar2 = (void *)service_registry_get_instance();
+  _DAT_800102bc/*SDRAM*/ = service_registry_lookup(pvVar2,0xa3);
   uRam800102b4 = read_dat_40040328_masked();
   uRam800102b4 = uRam800102b4 | 0x80000000/*SDRAM*/;
   _DAT_800102a0/*SDRAM*/ = uRam800102b4;
@@ -99,11 +100,11 @@ void dbg_lcd_console_init_fb_pools(void)
   void *pvVar2;
   uint8_t *puVar3;
   
-  pvVar2 = (void *)get_or_init_sram_buffer_104277bc();
-  _DAT_800102bc/*SDRAM*/ = read_table_entry_field(pvVar2,0xa3);
-  uRam800102c0 = read_table_entry_field(pvVar2,0xa2);
-  uRam800102c4 = read_table_entry_field(pvVar2,0xa9);
-  uRam800102c8 = read_table_entry_field(pvVar2,0x30);
+  pvVar2 = (void *)service_registry_get_instance();
+  _DAT_800102bc/*SDRAM*/ = service_registry_lookup(pvVar2,0xa3);
+  uRam800102c0 = service_registry_lookup(pvVar2,0xa2);
+  uRam800102c4 = service_registry_lookup(pvVar2,0xa9);
+  uRam800102c8 = service_registry_lookup(pvVar2,0x30);
   pvVar2 = (void *)get_system_heap();
   puRam800102e0 = (uint8_t *)mempool_get_block(pvVar2,(void *)0x96000,0);
   pvVar2 = (void *)get_system_heap();

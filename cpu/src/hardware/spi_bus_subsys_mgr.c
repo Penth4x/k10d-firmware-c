@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "spi_bus_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -48,16 +49,16 @@ SpiBusSubsysMgr *spi_bus_subsys_mgr_get_instance(void)
 uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
 {
     uint32_t cfg[9];
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
+    void *registry = (void *)service_registry_get_instance();
     ServiceBase *ch;
     uint32_t ret = 0U;
 
     alloc_and_zero_struct_1044088c(cfg);
-    cfg[3] = read_table_entry_field(registry, 0x10);
+    cfg[3] = service_registry_lookup(registry, 0x10);
 
-    cfg[0] = read_table_entry_field(registry, 0x3c);
-    cfg[1] = read_table_entry_field(registry, 0x38);
-    cfg[2] = read_table_entry_field(registry, 0x3a);
+    cfg[0] = service_registry_lookup(registry, 0x3c);
+    cfg[1] = service_registry_lookup(registry, 0x38);
+    cfg[2] = service_registry_lookup(registry, 0x3a);
     cfg[4] = 0x5c004000U;
     cfg[5] = 0x5c004003U;
     cfg[6] = 0x5c004004U;
@@ -69,9 +70,9 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
         drv_vcall_init(ch);
     }
 
-    cfg[0] = read_table_entry_field(registry, 0x51);
-    cfg[1] = read_table_entry_field(registry, 0x4f);
-    cfg[2] = read_table_entry_field(registry, 0x50);
+    cfg[0] = service_registry_lookup(registry, 0x51);
+    cfg[1] = service_registry_lookup(registry, 0x4f);
+    cfg[2] = service_registry_lookup(registry, 0x50);
     cfg[4] = 0x5c004020U;
     cfg[5] = 0x5c004023U;
     cfg[6] = 0x5c004024U;
@@ -83,9 +84,9 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
         drv_vcall_init(ch);
     }
 
-    cfg[0] = read_table_entry_field(registry, 0x41);
-    cfg[1] = read_table_entry_field(registry, 0x42);
-    cfg[2] = read_table_entry_field(registry, 0x43);
+    cfg[0] = service_registry_lookup(registry, 0x41);
+    cfg[1] = service_registry_lookup(registry, 0x42);
+    cfg[2] = service_registry_lookup(registry, 0x43);
     cfg[4] = 0x5c004040U; /* SPI-CPUCOM */
     cfg[5] = 0x5c004043U;
     cfg[8] = 0x43U;

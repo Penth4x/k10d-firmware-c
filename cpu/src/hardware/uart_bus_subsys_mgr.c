@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "uart_bus_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -48,14 +49,14 @@ UartBusSubsysMgr *uart_bus_subsys_mgr_get_instance(void)
 uint32_t uart_bus_subsys_mgr_init_driver(UartBusSubsysMgr *self)
 {
     uint32_t cfg[13];
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
+    void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     uint32_t ret = 0U;
 
     alloc_and_zero_struct_10440100(cfg);
-    cfg[2]  = read_table_entry_field(registry, 0x0f);
-    cfg[0]  = read_table_entry_field(registry, 0x3e);
-    cfg[1]  = read_table_entry_field(registry, 0x3d);
+    cfg[2]  = service_registry_lookup(registry, 0x0f);
+    cfg[0]  = service_registry_lookup(registry, 0x3e);
+    cfg[1]  = service_registry_lookup(registry, 0x3d);
     cfg[3]  = 0x5c005000U;
     cfg[4]  = 0x5c005001U;
     cfg[5]  = 0x5c005002U;

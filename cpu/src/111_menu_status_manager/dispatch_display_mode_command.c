@@ -12,6 +12,7 @@
 #include "cpucom_fwinfo_channel.h"
 #include "cpucom_status_ctx.h"
 #include "osd_blitter.h"
+#include "service_registry.h"
 
 uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
 
@@ -73,8 +74,8 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     break;
   case 5:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    pvVar5 = (void *)get_or_init_sram_buffer_104277bc();
-    uVar7 = read_table_entry_field(pvVar5,0xa9);
+    pvVar5 = (void *)service_registry_get_instance();
+    uVar7 = service_registry_lookup(pvVar5,0xa9);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
       call_single_helper_with_param_104436e2((void *)(uVar7));
@@ -85,8 +86,8 @@ uint32_t dispatch_display_mode_command(int param_1,uint32_t param_2,int param_3)
     break;
   case 8:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    pvVar5 = (void *)get_or_init_sram_buffer_104277bc();
-    pvVar5 = (void *)read_table_entry_field(pvVar5,0xcd);
+    pvVar5 = (void *)service_registry_get_instance();
+    pvVar5 = (void *)service_registry_lookup(pvVar5,0xcd);
     iVar3 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     if (iVar3 == 0) {
       invoke_object_method_at_offset_0x10_104ea71c(pvVar5);

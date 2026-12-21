@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "sd_card_subsys_mgr.h"
 #include "irq_driver_base.h"
+#include "service_registry.h"
 
 typedef struct SdSlotInitCfg {
     uint32_t      clock_div;    /* +0x00: 0xc15c */
@@ -160,10 +161,10 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
     cls_105a2be0 *lock;
     uint32_t ret;
 
-    reg = (void *)get_or_init_sram_buffer_104277bc();
-    gpio_pin = (void *)(uintptr_t)read_table_entry_field(reg, desc->gpio_svc_id);
-    reg = (void *)get_or_init_sram_buffer_104277bc();
-    bus_reg = read_table_entry_field(reg, desc->bus_svc_id);
+    reg = (void *)service_registry_get_instance();
+    gpio_pin = (void *)(uintptr_t)service_registry_lookup(reg, desc->gpio_svc_id);
+    reg = (void *)service_registry_get_instance();
+    bus_reg = service_registry_lookup(reg, desc->bus_svc_id);
 
     slot = (ServiceBase *)(void *)(uintptr_t)cls_105a1a84_new((cls_105a1a84 *)0, 0);
     self->slots[slot_idx] = slot;
@@ -255,8 +256,8 @@ uint32_t sd_card_subsys_mgr_init_aux_driver(SdCardSubsysMgr *self)
 uint32_t sd_card_subsys_mgr_bind_slot_irq(SdCardSubsysMgr *self, int slot_idx)
 {
     if (slot_idx == 0) {
-        void *reg = (void *)get_or_init_sram_buffer_104277bc();
-        uint8_t *mux = (uint8_t *)(uintptr_t)read_table_entry_field(reg, 0x0e);
+        void *reg = (void *)service_registry_get_instance();
+        uint8_t *mux = (uint8_t *)(uintptr_t)service_registry_lookup(reg, 0x0e);
         uint32_t listener;
         vtbl_entry *vt;
         self->irq_mux = (void *)mux;

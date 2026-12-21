@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_dispatcher.h"
+#include "service_registry.h"
 
 uint32_t init_object_from_config(cls_105d4190 *param_1)
 
@@ -26,14 +27,14 @@ uint32_t init_object_from_config(cls_105d4190 *param_1)
   cls_1059e430 *pcVar3;
   
   forward_three_args_to_helper_10459d64(&param_1->field_0x118,1,0x1f);
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar2 = read_table_entry_field(pvVar1,0xbb);
+  pvVar1 = (void *)service_registry_get_instance();
+  uVar2 = service_registry_lookup(pvVar1,0xbb);
   param_1->field_0x108 = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,0xbc);
+  uVar2 = service_registry_lookup(pvVar1,0xbc);
   param_1->field_0x10c = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,10);
+  uVar2 = service_registry_lookup(pvVar1,10);
   param_1->field_0x110 = uVar2;
-  uVar2 = read_table_entry_field(pvVar1,0xb);
+  uVar2 = service_registry_lookup(pvVar1,0xb);
   param_1->field_0x114 = uVar2;
   uVar2 = irq_dispatch_prologue();
   pcVar3 = (cls_1059e430 *)&param_1->field_0x4;

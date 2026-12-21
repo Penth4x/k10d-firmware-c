@@ -37,6 +37,7 @@
 #include "cpucom_ring.h"
 #include "fw_updater.h"
 #include "ram_flasher.h"
+#include "service_registry.h"
 
 /* @k10d populate_object_fields_from_globals @ 0x1046789c
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -51,8 +52,8 @@ uint32_t populate_object_fields_from_globals(FwUpdater *self)
   val1 = (uint32_t)(uintptr_t)cpucom_mgr_get_instance();
   self->cpucom_ctx   = *(void **)(val1 + 0xc);
   self->release_obj  = *(void **)(val1 + 8);
-  vptr2 = (void *)get_or_init_sram_buffer_104277bc();
-  uval3 = read_table_entry_field(vptr2, 0x4d);
+  vptr2 = (void *)service_registry_get_instance();
+  uval3 = service_registry_lookup(vptr2, 0x4d);
   self->mode_flag_obj = (void *)uval3;
   return 1;
 }
@@ -231,8 +232,8 @@ void fwupdater_init_kb_paths(FwUpdater *self, uint32_t arg2, uint32_t arg3, void
   self->sd_fs_obj = *(void **)(media_root_mgr_get_instance() + 0xc);
 
   /* Populate notify_obj and table_0x8a_val from SRAM config table entries 0x7f and 0x8a. */
-  self->notify_obj = (void *)read_table_entry_field(get_or_init_sram_buffer_104277bc(), 0x7f);
-  self->table_0x8a_val = read_table_entry_field(get_or_init_sram_buffer_104277bc(), 0x8a);
+  self->notify_obj = (void *)service_registry_lookup(service_registry_get_instance(), 0x7f);
+  self->table_0x8a_val = service_registry_lookup(service_registry_get_instance(), 0x8a);
 
   /* Populate sensor_field from sensor singleton (+4). */
   self->sensor_field = *(uint32_t *)(osd_blitter_get_sensor() + 4);

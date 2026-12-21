@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 uint32_t store_offset_from_helper(cls_105d5370 *param_1)
 
@@ -22,8 +23,8 @@ uint32_t store_offset_from_helper(cls_105d5370 *param_1)
   void *pvVar1;
   int iVar2;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  iVar2 = read_table_entry_field(pvVar1,0xc1);
+  pvVar1 = (void *)service_registry_get_instance();
+  iVar2 = service_registry_lookup(pvVar1,0xc1);
   param_1->field_0x18 = iVar2 + 0x14;
   return 1;
 }

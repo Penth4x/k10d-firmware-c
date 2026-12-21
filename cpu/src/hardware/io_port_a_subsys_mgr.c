@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "io_port_a_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -48,15 +49,15 @@ IoPortASubsysMgr *io_port_a_subsys_mgr_get_instance(void)
 uint32_t io_port_a_subsys_mgr_init_driver(IoPortASubsysMgr *self)
 {
     uint32_t cfg[12];
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
+    void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     uint32_t ret = 0U;
 
     initialize_48_byte_struct(cfg);
-    cfg[0]  = read_table_entry_field(registry, 0x37);
-    cfg[1]  = read_table_entry_field(registry, 0x39);
-    cfg[2]  = read_table_entry_field(registry, 0x3b);
-    cfg[3]  = read_table_entry_field(registry, 0xb3);
+    cfg[0]  = service_registry_lookup(registry, 0x37);
+    cfg[1]  = service_registry_lookup(registry, 0x39);
+    cfg[2]  = service_registry_lookup(registry, 0x3b);
+    cfg[3]  = service_registry_lookup(registry, 0xb3);
     cfg[4]  = 0x63U;
     cfg[5]  = 0x62U;
     cfg[6]  = 0x61U;

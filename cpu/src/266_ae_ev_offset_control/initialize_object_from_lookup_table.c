@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 /* WARNING: Struct "cls_105d4f74": ignoring multiple overlapping fields */
 
@@ -25,14 +26,14 @@ uint32_t initialize_object_from_lookup_table(cls_105d4f74 *param_1)
   uint32_t uVar3;
   int iVar4;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  puVar2 = (void *)read_table_entry_field(pvVar1,0xc3);
+  pvVar1 = (void *)service_registry_get_instance();
+  puVar2 = (void *)service_registry_lookup(pvVar1,0xc3);
   ((uint32_t *)&(param_1->field_0x4))[2] = (uint32_t)(puVar2);
-  puVar2 = (void *)read_table_entry_field(pvVar1,0xc4);
+  puVar2 = (void *)service_registry_lookup(pvVar1,0xc4);
   ((uint32_t *)&(param_1->field_0x4))[3] = (uint32_t)(puVar2);
-  uVar3 = read_table_entry_field(pvVar1,0xc5);
+  uVar3 = service_registry_lookup(pvVar1,0xc5);
   param_1->field_0x14 = uVar3;
-  uVar3 = read_table_entry_field(pvVar1,0xc6);
+  uVar3 = service_registry_lookup(pvVar1,0xc6);
   param_1->field_0x18 = uVar3;
   iVar4 = *(int *)(param_1->field_0x1c + 4);
   (((vtbl_entry*)(iVar4))[3].fn)

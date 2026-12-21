@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "service_registry.h"
 
 void invoke_virtual_method_with_zero(uint32_t param_x0)
 
@@ -21,8 +22,8 @@ void invoke_virtual_method_with_zero(uint32_t param_x0)
   void *pvVar1;
   int iVar2;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  iVar2 = read_table_entry_field(pvVar1,0xb8);
+  pvVar1 = (void *)service_registry_get_instance();
+  iVar2 = service_registry_lookup(pvVar1,0xb8);
   (((vtbl_entry*)(*(int *)(iVar2 + 4)))[15].fn)(iVar2 + ((vtbl_entry*)(*(int *)(iVar2 + 4)))[15].adj,0);
   return;
 }

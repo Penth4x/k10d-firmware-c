@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
+#include "service_registry.h"
 
 /* @k10d cls_1059e2b8_new @ 0x10427572
  * name: verified (ServiceBase ctor; heap_alloc(0x8), stores vtable 0x1059e2b8, zeroes service_id)
@@ -70,8 +71,8 @@ void irq_source_driver_base_delete(IrqSourceDriverBase *self, uint32_t flags)
  * @end */
 uint32_t irq_source_driver_base_register_service(IrqSourceDriverBase *self, int32_t service_id)
 {
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
-    if ((registry != (void *)0) && (register_entry_in_table(registry, service_id, self) != 0)) {
+    void *registry = (void *)service_registry_get_instance();
+    if ((registry != (void *)0) && (service_registry_register(registry, service_id, self) != 0)) {
         self->base.service_id = service_id;
         return 1U;
     }
@@ -131,8 +132,8 @@ void irq_mux_driver_base_delete(IrqMuxDriverBase *self, uint32_t flags)
  * @end */
 uint32_t irq_mux_driver_base_register_service(IrqMuxDriverBase *self, int32_t service_id)
 {
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
-    if ((registry != (void *)0) && (register_entry_in_table(registry, service_id, self) != 0)) {
+    void *registry = (void *)service_registry_get_instance();
+    if ((registry != (void *)0) && (service_registry_register(registry, service_id, self) != 0)) {
         self->base.service_id = service_id;
         return 1U;
     }

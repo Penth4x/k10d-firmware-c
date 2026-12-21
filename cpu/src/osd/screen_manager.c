@@ -32,6 +32,7 @@
 #include "cpucom_body_status.h"
 #include "cpucom_lens_info.h"
 #include "screen_manager.h"
+#include "service_registry.h"
 
 /* @k10d screen_mgr_new @ 0x1046b3ca
  * name: verified (structural evidence: heap_alloc(0x1bc) when NULL; stores vtable 0x105a8b34)
@@ -126,12 +127,12 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
   rtos_task_alloc_and_create((RtosTask *)self->task_obj, 0xc, 0x1000, 4);
   forward_three_args_to_helper_10459d64((char *)self->lock_sem, 1, 0x1f);
   wait_flg_obj((char *)self->wake_flg, 0);
-  global_obj = (void *)get_or_init_sram_buffer_104277bc();
-  val = read_table_entry_field(global_obj, 0x4c);
+  global_obj = (void *)service_registry_get_instance();
+  val = service_registry_lookup(global_obj, 0x4c);
   self->refs[0] = (void *)val;
-  val = read_table_entry_field(global_obj, 0x4e);
+  val = service_registry_lookup(global_obj, 0x4e);
   self->refs[1] = (void *)val;
-  val = read_table_entry_field(global_obj, 0x4d);
+  val = service_registry_lookup(global_obj, 0x4d);
   self->refs[2] = (void *)val;
   cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(self->cpucom_ctx), 0x16, (int)(uintptr_t)&self->observer_vtable);
   return 1;

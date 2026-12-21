@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
+#include "service_registry.h"
 
 /* WARNING: Struct "cls_105a1648": ignoring overlapping field "field_0x10" */
 
@@ -43,8 +44,8 @@ int cls_105a1648_new(cls_105a1648 *param_1)
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 4;
     } while (-1 < iVar2);
-    pvVar3 = (void *)get_or_init_sram_buffer_104277bc();
-    uVar4 = read_table_entry_field(pvVar3,0xb0);
+    pvVar3 = (void *)service_registry_get_instance();
+    uVar4 = service_registry_lookup(pvVar3,0xb0);
     ((cls_1059e2e0 *)param_1)->field3_0x10 = uVar4;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),0xb1);
   }

@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
+#include "service_registry.h"
 
 int cls_105a0f08_new(cls_105a0f08 *param_1)
 
@@ -26,12 +27,12 @@ int cls_105a0f08_new(cls_105a0f08 *param_1)
     param_1->field_0x4 = 0x105a0f08/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a0f30/*ROM*/);
     cls_105a2be0_new((cls_105a2be0 *)&((uint32_t *)&(param_1->field_0x8))[2]);
-    pvVar3 = (void *)get_or_init_sram_buffer_104277bc();
-    pvVar4 = (void *)read_table_entry_field(pvVar3,0x2c);
+    pvVar3 = (void *)service_registry_get_instance();
+    pvVar4 = (void *)service_registry_lookup(pvVar3,0x2c);
     param_1->field_0x1c = (uintptr_t)(pvVar4);
-    uVar5 = read_table_entry_field(pvVar3,0x2a);
+    uVar5 = service_registry_lookup(pvVar3,0x2a);
     param_1->field_0x20 = uVar5;
-    uVar5 = read_table_entry_field(pvVar3,0xb4);
+    uVar5 = service_registry_lookup(pvVar3,0xb4);
     *(uint32_t *)&param_1->field_0x18 = uVar5;
     iVar1 = 0;
     param_1->field_0x83 = 0;

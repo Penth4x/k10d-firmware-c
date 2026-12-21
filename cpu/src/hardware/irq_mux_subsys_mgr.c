@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_mux_subsys_mgr.h"
+#include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -48,7 +49,7 @@ IrqMuxSubsysMgr *irq_mux_subsys_mgr_get_instance(void)
 uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
 {
     uint32_t cfg[8];
-    void *registry = (void *)get_or_init_sram_buffer_104277bc();
+    void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     IrqMuxDriverBase *mux;
     uint32_t ret = 0U;
@@ -59,7 +60,7 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
     initialize_eight_word_struct(cfg);
 
     for (i = 0U; i < 8U; i++) {
-        cfg[0] = read_table_entry_field(registry, 0x47U + i);
+        cfg[0] = service_registry_lookup(registry, 0x47U + i);
         cfg[1] = 0x42U;
         cfg[2] = 0x41U;
         cfg[3] = 0x40U;
@@ -75,7 +76,7 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
     }
 
     for (i = 0U; i < 4U; i++) {
-        cfg[0] = (i < 2U) ? read_table_entry_field(registry, 0x3fU + i) : 0U;
+        cfg[0] = (i < 2U) ? service_registry_lookup(registry, 0x3fU + i) : 0U;
         cfg[1] = 0x3aU;
         cfg[2] = 0x39U;
         cfg[3] = 0x38U;

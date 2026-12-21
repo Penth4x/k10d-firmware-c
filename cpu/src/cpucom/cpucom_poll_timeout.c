@@ -10,6 +10,7 @@
 #include "rtos_alarm.h"
 #include "cpucom_spi_driver.h"
 #include "cpucom_poll_timeout.h"
+#include "service_registry.h"
 
 /* @k10d cpucom_poll_timeout_new @ 0x10466a2a
  * name: verified (structural evidence: heap_alloc(0x3c) when NULL; stores vtable 0x105a7df8; returns param_1)
@@ -92,10 +93,10 @@ uint32_t cpucom_poll_timeout_init(CpucomPollTimeout *self)
   void *dev_tbl;
   void *dev;
 
-  dev_tbl = (void *)get_or_init_sram_buffer_104277bc();
-  self->gpio_rst = (void *)read_table_entry_field(dev_tbl, 0x44);
-  self->gpio_req = (void *)read_table_entry_field(dev_tbl, 0x46);
-  dev = (void *)read_table_entry_field(dev_tbl, 8);
+  dev_tbl = (void *)service_registry_get_instance();
+  self->gpio_rst = (void *)service_registry_lookup(dev_tbl, 0x44);
+  self->gpio_req = (void *)service_registry_lookup(dev_tbl, 0x46);
+  dev = (void *)service_registry_lookup(dev_tbl, 8);
   self->gpio_rdy = dev;
   (((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].fn)
             ((char *)dev + 8 + (int)((vtbl_entry *)(*(int *)((char *)dev + 8)))[3].adj, (cls_1059e408 *)&self->irq_vtable, 0xe);

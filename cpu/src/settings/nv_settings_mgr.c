@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "nv_settings_mgr.h"
+#include "service_registry.h"
 
 /* @k10d nv_settings_mgr_init @ 0x104834a8
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -25,8 +26,8 @@ uint32_t nv_settings_mgr_init(NvSettingsMgr *self)
   void *pvVar1;
   uint32_t uVar2;
   
-  pvVar1 = (void *)get_or_init_sram_buffer_104277bc();
-  uVar2 = read_table_entry_field(pvVar1, 0xa7);
+  pvVar1 = (void *)service_registry_get_instance();
+  uVar2 = service_registry_lookup(pvVar1, 0xa7);
   self->flash_dev = uVar2;
   return 1;
 }
