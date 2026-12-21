@@ -1,28 +1,28 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_rx_ep.h"
-#include "usb_tx_ep.h"
-#include "usb_hdc_ctrl.h"
 #include "usb_dma_channel.h"
 #include "usb_ep_cmd_reg.h"
 #include "usb_ep_ctrl_reg.h"
 #include "usb_ep_status_reg.h"
+#include "usb_hdc_ctrl.h"
+#include "usb_tx_ep.h"
+#include "usb_rx_ep.h"
 #include "usb_hdc_mgr.h"
 
 /* @k10d get_or_init_ram_buffer_104aba0c @ 0x104aba0c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-void * usb_hdc_mgr_get_instance(void)
+UsbHdcMgr * usb_hdc_mgr_get_instance(void)
 
 {
   if (iRam8004919c == 0) {
     iRam8004919c = 1;
-    usb_hdc_mgr_new((void *)0x80049170/*SDRAM*/);
+    usb_hdc_mgr_new((UsbHdcMgr *)0x80049170/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8001063c/*SDRAM*/);
   }
-  return (void *)0x80049170/*SDRAM*/;
+  return (UsbHdcMgr *)0x80049170/*SDRAM*/;
 }
 
 /* @k10d initialize_exposure_metering_state @ 0x104aba3e
@@ -43,7 +43,7 @@ void * usb_hdc_mgr_get_instance(void)
  *   camera subsystem, likely related to exposure metering given the complexity and specific
  *   constants.
  * @end */
-uint32_t usb_hdc_mgr_init(byte *param_1)
+uint32_t usb_hdc_mgr_init(UsbHdcMgr *self)
 
 {
   uint32_t uVar1;
@@ -51,7 +51,7 @@ uint32_t usb_hdc_mgr_init(byte *param_1)
   uint32_t uVar3;
   uint uVar4;
   int iVar5;
-  int iVar6;
+  UsbHdcCtrl *pCtrl;
   uint16_t *puVar7;
   uint32_t *puVar8;
   uint32_t auStack_40[3];
@@ -60,72 +60,45 @@ uint32_t usb_hdc_mgr_init(byte *param_1)
   puVar8 = (uint32_t *)auStack_40;
   uVar1 = get_or_init_sram_block_1052b652();
   uVar4 = 0;
-  *param_1 = bRam105f9bc8;
-  uVar2 = heap_alloc_2(8);
-  *(uint32_t *)(param_1 + 4) = uVar2;
+  self->num_slots = bRam105f9bc8;
+  self->tx_cmd_regs = (UsbEpCmdReg **)(uintptr_t)heap_alloc_2(8);
   do {
-    iVar6 = *(int *)(param_1 + 4);
-    iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_cmd_reg_new((UsbEpCmdReg *)(uintptr_t)((cls_105b709c *)0x0),uVar4));
+    self->tx_cmd_regs[uVar4] = usb_ep_cmd_reg_new((UsbEpCmdReg *)0x0,uVar4);
     uVar4 = uVar4 + 1 & 0xff;
-    *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 2);
-  uVar2 = heap_alloc_2(0xc);
-  *(uint32_t *)(param_1 + 8) = uVar2;
+  self->rx_cmd_regs = (UsbEpCmdReg **)(uintptr_t)heap_alloc_2(0xc);
   uVar4 = 0;
   do {
-    iVar6 = *(int *)(param_1 + 8);
-    iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_cmd_reg_new((UsbEpCmdReg *)(uintptr_t)((cls_105b709c *)0x0),uVar4 + 2 & 0xff));
+    self->rx_cmd_regs[uVar4] = usb_ep_cmd_reg_new((UsbEpCmdReg *)0x0,uVar4 + 2 & 0xff);
     uVar4 = uVar4 + 1 & 0xff;
-    *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 3);
-  uVar2 = heap_alloc_2(8);
-  *(uint32_t *)(param_1 + 0xc) = uVar2;
+  self->tx_ctrl_regs = (UsbEpCtrlReg **)(uintptr_t)heap_alloc_2(8);
   uVar4 = 0;
   do {
-    iVar6 = *(int *)(param_1 + 0xc);
-    iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_ctrl_reg_new((UsbEpCtrlReg *)(uintptr_t)((cls_105b703c *)0x0),uVar4));
+    self->tx_ctrl_regs[uVar4] = usb_ep_ctrl_reg_new((UsbEpCtrlReg *)0x0,uVar4);
     uVar4 = uVar4 + 1 & 0xff;
-    *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 2);
-  uVar2 = heap_alloc_2(0xc);
-  *(uint32_t *)(param_1 + 0x10) = uVar2;
+  self->rx_ctrl_regs = (UsbEpCtrlReg **)(uintptr_t)heap_alloc_2(0xc);
   uVar4 = 0;
   do {
-    iVar6 = *(int *)(param_1 + 0x10);
-    iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_ctrl_reg_new((UsbEpCtrlReg *)(uintptr_t)((cls_105b703c *)0x0),uVar4 + 2 & 0xff));
+    self->rx_ctrl_regs[uVar4] = usb_ep_ctrl_reg_new((UsbEpCtrlReg *)0x0,uVar4 + 2 & 0xff);
     uVar4 = uVar4 + 1 & 0xff;
-    *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 3);
-  uVar2 = heap_alloc_2(8);
-  *(uint32_t *)(param_1 + 0x14) = uVar2;
+  self->tx_status_regs = (UsbEpStatusReg **)(uintptr_t)heap_alloc_2(8);
   uVar4 = 0;
   do {
-    iVar6 = *(int *)(param_1 + 0x14);
-    iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_status_reg_new((UsbEpStatusReg *)(uintptr_t)((cls_105b719c *)0x0),uVar4));
+    self->tx_status_regs[uVar4] = usb_ep_status_reg_new((UsbEpStatusReg *)0x0,uVar4);
     uVar4 = uVar4 + 1 & 0xff;
-    *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 2);
-  uVar2 = heap_alloc_2(0xc);
-  *(uint32_t *)(param_1 + 0x18) = uVar2;
+  self->rx_status_regs = (UsbEpStatusReg **)(uintptr_t)heap_alloc_2(0xc);
   uVar4 = 0;
   do {
-    iVar6 = *(int *)(param_1 + 0x18);
-    iVar5 = uVar4 * 4;
-    uVar2 = (uint32_t)(usb_ep_status_reg_new((UsbEpStatusReg *)(uintptr_t)((cls_105b719c *)0x0),uVar4 + 2 & 0xff));
+    self->rx_status_regs[uVar4] = usb_ep_status_reg_new((UsbEpStatusReg *)0x0,uVar4 + 2 & 0xff);
     uVar4 = uVar4 + 1 & 0xff;
-    *(uint32_t *)(iVar6 + iVar5) = uVar2;
   } while (uVar4 < 3);
-  uVar2 = (uint32_t)(usb_dma_channel_new((UsbDmaChannel *)(uintptr_t)((uint32_t *)0x0),2,1));
-  *(uint32_t *)(param_1 + 0x1c) = uVar2;
-  uVar2 = heap_alloc_2((uint)*param_1 << 2);
-  *(uint32_t *)(param_1 + 0x20) = uVar2;
-  uVar2 = heap_alloc_2((uint)*param_1 << 2);
-  *(uint32_t *)(param_1 + 0x24) = uVar2;
+  self->dma_ch = usb_dma_channel_new((UsbDmaChannel *)0x0,2,1);
+  self->tx_eps = (void **)(uintptr_t)heap_alloc_2((uint)self->num_slots << 2);
+  self->rx_eps = (UsbRxEp **)(uintptr_t)heap_alloc_2((uint)self->num_slots << 2);
   puVar7 = metering_keys;
   metering_keys[0] = lookup_table_entry_by_key(uVar1,0,0,1);
   metering_keys[1] = lookup_table_entry_by_key(uVar1,0,1,1);
@@ -133,75 +106,66 @@ uint32_t usb_hdc_mgr_init(byte *param_1)
   metering_keys[3] = lookup_table_entry_by_key(uVar1,2,1,1);
   metering_keys[4] = lookup_table_entry_by_key(uVar1,3,0,1);
   metering_keys[5] = lookup_table_entry_by_key(uVar1,3,1,1);
-  uVar1 = **(uint32_t **)(param_1 + 4);
-  uVar2 = **(uint32_t **)(param_1 + 0xc);
+  uVar1 = (uint32_t)(uintptr_t)self->tx_cmd_regs[0];
+  uVar2 = (uint32_t)(uintptr_t)self->tx_ctrl_regs[0];
   uVar4 = 0;
-  *puVar8 = **(uint32_t **)(param_1 + 0x14);
+  *puVar8 = (uint32_t)(uintptr_t)self->tx_status_regs[0];
   puVar8[1] = 2;
   puVar8[2] = (uint32_t)(puVar7);
   uVar1 = (uint32_t)(cls_106210ec_new((cls_106210ec *)0x0,0,uVar1,uVar2,*puVar8,puVar8[1],puVar8[2]));
-  if (*param_1 != 0) {
+  if (self->num_slots != 0) {
     do {
-      iVar5 = uVar4 * 4;
-      *(uint32_t *)(*(int *)(param_1 + 0x20) + iVar5) = 0;
+      self->tx_eps[uVar4] = (void *)0x0;
       if (uVar4 == 0) {
-        **(uint32_t **)(param_1 + 0x20) = uVar1;
+        self->tx_eps[0] = (void *)(uintptr_t)uVar1;
       }
       else if (uVar4 < 2) {
-        iVar6 = *(int *)(param_1 + 0x20);
-        uVar2 = *(uint32_t *)(*(int *)(param_1 + 4) + iVar5);
-        uVar3 = *(uint32_t *)(*(int *)(param_1 + 0xc) + iVar5);
-        *puVar8 = *(uint32_t *)(*(int *)(param_1 + 0x14) + iVar5);
+        uVar2 = (uint32_t)(uintptr_t)self->tx_cmd_regs[uVar4];
+        uVar3 = (uint32_t)(uintptr_t)self->tx_ctrl_regs[uVar4];
+        *puVar8 = (uint32_t)(uintptr_t)self->tx_status_regs[uVar4];
         puVar8[1] = 2;
         puVar8[2] = (uint32_t)(puVar7);
-        uVar2 = (uint32_t)(usb_tx_ep_new((cls_105b7288 *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]));
-        *(uint32_t *)(iVar6 + iVar5) = uVar2;
+        self->tx_eps[uVar4] = usb_tx_ep_new((UsbTxEp *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]);
       }
-      *(uint32_t *)(*(int *)(param_1 + 0x24) + iVar5) = 0;
+      self->rx_eps[uVar4] = (UsbRxEp *)0x0;
       if (uVar4 < 3) {
-        iVar6 = *(int *)(param_1 + 0x24);
-        uVar2 = *(uint32_t *)(*(int *)(param_1 + 8) + iVar5);
-        uVar3 = *(uint32_t *)(*(int *)(param_1 + 0x10) + iVar5);
-        *puVar8 = *(uint32_t *)(*(int *)(param_1 + 0x18) + iVar5);
+        uVar2 = (uint32_t)(uintptr_t)self->rx_cmd_regs[uVar4];
+        uVar3 = (uint32_t)(uintptr_t)self->rx_ctrl_regs[uVar4];
+        *puVar8 = (uint32_t)(uintptr_t)self->rx_status_regs[uVar4];
         puVar8[1] = 2;
         puVar8[2] = (uint32_t)(puVar7);
-        uVar2 = (uint32_t)(usb_rx_ep_new((cls_105b72e0 *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]));
-        *(uint32_t *)(iVar6 + iVar5) = uVar2;
+        self->rx_eps[uVar4] = usb_rx_ep_new((UsbRxEp *)0x0,uVar4,uVar2,uVar3,*puVar8,puVar8[1],puVar8[2]);
       }
       uVar4 = uVar4 + 1 & 0xff;
       puVar7 = puVar7 + 2;
-    } while (uVar4 < *param_1);
+    } while (uVar4 < self->num_slots);
   }
-  *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x20) + 4) + 0x20) = *(uint32_t *)(param_1 + 0x1c);
-  *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x24) + 4) + 0x20) = *(uint32_t *)(param_1 + 0x1c);
-  iVar5 = (int)usb_hdc_ctrl_new((UsbHdcCtrl *)(uintptr_t)((cls_105b71d4 *)0x0),2,3);
-  *(int *)(param_1 + 0x28) = iVar5;
-  iVar5 = (((vtbl_entry*)(*(int *)(iVar5 + 4)))[2].fn)
-                    (iVar5 + ((vtbl_entry*)(*(int *)(iVar5 + 4)))[2].adj,0);
+  ((UsbTxEp *)self->tx_eps[1])->dma = self->dma_ch;
+  self->rx_eps[1]->dma = self->dma_ch;
+  pCtrl = usb_hdc_ctrl_new((UsbHdcCtrl *)0x0,2,3);
+  self->hdc_ctrl = pCtrl;
+  iVar5 = (((vtbl_entry*)(pCtrl->vtable))[2].fn)
+                    ((uint8_t *)pCtrl + ((vtbl_entry*)(pCtrl->vtable))[2].adj,0);
   if (iVar5 == 0) {
     uVar1 = 0;
   }
   else {
     uVar4 = 0;
     do {
-      iVar5 = uVar4 * 4;
+      self->hdc_ctrl->ctrl_eps[uVar4] = (int *)self->tx_eps[uVar4];
       uVar4 = uVar4 + 1 & 0xff;
-      *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x28) + 0x1c) + iVar5) =
-           *(uint32_t *)(*(int *)(param_1 + 0x20) + iVar5);
     } while (uVar4 < 2);
     uVar4 = 0;
     do {
-      iVar5 = uVar4 * 4;
+      self->hdc_ctrl->data_eps[uVar4] = (int *)self->rx_eps[uVar4];
       uVar4 = uVar4 + 1 & 0xff;
-      *(uint32_t *)(*(int *)(*(int *)(param_1 + 0x28) + 0x20) + iVar5) =
-           *(uint32_t *)(*(int *)(param_1 + 0x24) + iVar5);
     } while (uVar4 < 3);
-    iVar5 = store_value_if_valid((cls_1059e2b8 *)(void *)((*(uint32_t *)(param_1 + 0x28))),0xaa);
+    iVar5 = store_value_if_valid((cls_1059e2b8 *)(void *)self->hdc_ctrl,0xaa);
     if (iVar5 == 0) {
       uVar1 = 0;
     }
     else {
-      iVar5 = init_object_field_via_helper(*(int *)(param_1 + 0x28),0x1d);
+      iVar5 = init_object_field_via_helper((int)self->hdc_ctrl,0x1d);
       uVar1 = 1;
       if (iVar5 == 0) {
         uVar1 = 0;
@@ -225,18 +189,18 @@ uint32_t usb_hdc_mgr_init(byte *param_1)
  *   function returns 0; otherwise, it returns 1. The specific camera subsystem role is not
  *   determinable from the pseudocode alone.
  * @end */
-uint32_t usb_hdc_mgr_enable_all(void *param_1)
+uint32_t usb_hdc_mgr_enable_all(UsbHdcMgr *self)
 
 {
   int *piVar1;
   uint uVar2;
   int iVar3;
   
-  iVar3 = *(int *)(*(int *)((int)param_1 + 0x28) + 4);
-  (((vtbl_entry*)(iVar3))[3].fn)(*(int *)((int)param_1 + 0x28) + (int)((vtbl_entry*)(iVar3))[3].adj,0);
+  iVar3 = (int)self->hdc_ctrl->vtable;
+  (((vtbl_entry*)(iVar3))[3].fn)((int)self->hdc_ctrl + (int)((vtbl_entry*)(iVar3))[3].adj,0);
   uVar2 = 0;
   do {
-    piVar1 = *(int **)(uVar2 * 4 + *(int *)((int)param_1 + 0x20));
+    piVar1 = (int *)self->tx_eps[uVar2];
     iVar3 = *piVar1;
     iVar3 = (((vtbl_entry*)(iVar3))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar3))[5].adj);
     if (iVar3 == 0) {
@@ -246,7 +210,7 @@ uint32_t usb_hdc_mgr_enable_all(void *param_1)
   } while (uVar2 < 2);
   uVar2 = 0;
   do {
-    piVar1 = *(int **)(uVar2 * 4 + *(int *)((int)param_1 + 0x24));
+    piVar1 = (int *)self->rx_eps[uVar2];
     iVar3 = *piVar1;
     iVar3 = (((vtbl_entry*)(iVar3))[5].fn)((int)piVar1 + (int)((vtbl_entry*)(iVar3))[5].adj);
     if (iVar3 == 0) {
@@ -261,30 +225,30 @@ uint32_t usb_hdc_mgr_enable_all(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 210_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_mgr_teardown(int param_1)
+void usb_hdc_mgr_teardown(UsbHdcMgr *self)
 
 {
-  int iVar1;
+  UsbHdcCtrl *pCtrl;
   
-  iVar1 = *(int *)(param_1 + 0x28);
-  if (iVar1 != 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 4)))[1].fn)(*(short *)(*(int *)(iVar1 + 4) + 8) + iVar1,3);
+  pCtrl = self->hdc_ctrl;
+  if (pCtrl != (UsbHdcCtrl *)0x0) {
+    (((vtbl_entry*)(pCtrl->vtable))[1].fn)(*(short *)(pCtrl->vtable + 8) + (int)pCtrl,3);
   }
-  if (*(int *)(param_1 + 0x18) != 0) {
-    usb_hdc_mgr_delete_reg_array_b(param_1,*(int *)(param_1 + 0x18),3);
-    heap_free_2(*(void **)(param_1 + 0x18));
+  if (self->rx_status_regs != (UsbEpStatusReg **)0x0) {
+    usb_hdc_mgr_delete_reg_array_b(self,(int)self->rx_status_regs,3);
+    heap_free_2((void *)self->rx_status_regs);
   }
-  if (*(int *)(param_1 + 0x14) != 0) {
-    usb_hdc_mgr_delete_reg_array_b(param_1,*(int *)(param_1 + 0x14),2);
-    heap_free_2(*(void **)(param_1 + 0x14));
+  if (self->tx_status_regs != (UsbEpStatusReg **)0x0) {
+    usb_hdc_mgr_delete_reg_array_b(self,(int)self->tx_status_regs,2);
+    heap_free_2((void *)self->tx_status_regs);
   }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    usb_hdc_mgr_delete_reg_array_a(param_1,*(int *)(param_1 + 0x10),3);
-    heap_free_2(*(void **)(param_1 + 0x10));
+  if (self->rx_ctrl_regs != (UsbEpCtrlReg **)0x0) {
+    usb_hdc_mgr_delete_reg_array_a(self,(int)self->rx_ctrl_regs,3);
+    heap_free_2((void *)self->rx_ctrl_regs);
   }
-  if (*(int *)(param_1 + 0xc) != 0) {
-    usb_hdc_mgr_delete_reg_array_a(param_1,*(int *)(param_1 + 0xc),2);
-    heap_free_2(*(void **)(param_1 + 0xc));
+  if (self->tx_ctrl_regs != (UsbEpCtrlReg **)0x0) {
+    usb_hdc_mgr_delete_reg_array_a(self,(int)self->tx_ctrl_regs,2);
+    heap_free_2((void *)self->tx_ctrl_regs);
   }
   return;
 }
@@ -292,10 +256,10 @@ void usb_hdc_mgr_teardown(int param_1)
 /* @k10d FUN_104abed0 @ 0x104abed0
  * unit: 210_settings_manager (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
-uint32_t usb_hdc_mgr_get_ctrl(int param_1)
+UsbHdcCtrl * usb_hdc_mgr_get_ctrl(UsbHdcMgr *self)
 
 {
-  return *(uint32_t *)(param_1 + 0x28);
+  return self->hdc_ctrl;
 }
 
 /* @k10d invoke_virtual_slot_on_array_104abf04 @ 0x104abf04
@@ -310,11 +274,12 @@ uint32_t usb_hdc_mgr_get_ctrl(int param_1)
  *   the vtable) with an argument of 3. The loop counter is masked to 8 bits, limiting the
  *   iteration count. No specific camera subsystem is identifiable from the code alone.
  * @end */
-void usb_hdc_mgr_delete_reg_array_a(uint32_t param_1,int param_2,uint param_3)
+void usb_hdc_mgr_delete_reg_array_a(UsbHdcMgr *self,int param_2,uint param_3)
 
 {
   int iVar1;
   
+  (void)self;
   if (((param_2 != 0) && (param_3 != 0)) && (0 < (int)param_3)) {
     do {
       iVar1 = *(int *)(param_2 + (param_3 - 1) * 4);
@@ -340,11 +305,12 @@ void usb_hdc_mgr_delete_reg_array_a(uint32_t param_1,int param_2,uint param_3)
  *   the vtable) with the argument 3. The loop count is masked to 8 bits. No specific camera
  *   subsystem is identifiable from the code alone.
  * @end */
-void usb_hdc_mgr_delete_reg_array_b(uint32_t param_1,int param_2,uint param_3)
+void usb_hdc_mgr_delete_reg_array_b(UsbHdcMgr *self,int param_2,uint param_3)
 
 {
   int iVar1;
   
+  (void)self;
   if (((param_2 != 0) && (param_3 != 0)) && (0 < (int)param_3)) {
     do {
       iVar1 = *(int *)(param_2 + (param_3 - 1) * 4);
@@ -369,22 +335,22 @@ void usb_hdc_mgr_delete_reg_array_b(uint32_t param_1,int param_2,uint param_3)
  *   block. The function returns void, so the allocated pointer is not returned to the
  *   caller.
  * @end */
-void usb_hdc_mgr_new(uint8_t *param_1)
+void usb_hdc_mgr_new(UsbHdcMgr *self)
 
 {
-  if ((param_1 != (uint8_t *)0x0) ||
-     (param_1 = (uint8_t *)heap_alloc((void *)0x2c), param_1 != (uint8_t *)0x0)) {
-    *param_1 = 0;
-    *(uint32_t *)(param_1 + 4) = 0;
-    *(uint32_t *)(param_1 + 8) = 0;
-    *(uint32_t *)(param_1 + 0xc) = 0;
-    *(uint32_t *)(param_1 + 0x10) = 0;
-    *(uint32_t *)(param_1 + 0x14) = 0;
-    *(uint32_t *)(param_1 + 0x18) = 0;
-    *(uint32_t *)(param_1 + 0x1c) = 0;
-    *(uint32_t *)(param_1 + 0x20) = 0;
-    *(uint32_t *)(param_1 + 0x24) = 0;
-    *(uint32_t *)(param_1 + 0x28) = 0;
+  if ((self != (UsbHdcMgr *)0x0) ||
+     (self = (UsbHdcMgr *)heap_alloc((void *)0x2c), self != (UsbHdcMgr *)0x0)) {
+    self->num_slots = 0;
+    self->tx_cmd_regs = (UsbEpCmdReg **)0x0;
+    self->rx_cmd_regs = (UsbEpCmdReg **)0x0;
+    self->tx_ctrl_regs = (UsbEpCtrlReg **)0x0;
+    self->rx_ctrl_regs = (UsbEpCtrlReg **)0x0;
+    self->tx_status_regs = (UsbEpStatusReg **)0x0;
+    self->rx_status_regs = (UsbEpStatusReg **)0x0;
+    self->dma_ch = (UsbDmaChannel *)0x0;
+    self->tx_eps = (void **)0x0;
+    self->rx_eps = (UsbRxEp **)0x0;
+    self->hdc_ctrl = (UsbHdcCtrl *)0x0;
   }
   return;
 }
@@ -393,11 +359,11 @@ void usb_hdc_mgr_new(uint8_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 211_settings_manager (unit names are model-proposed)
  * @end */
-void usb_hdc_mgr_delete(int param_1,uint param_2)
+void usb_hdc_mgr_delete(UsbHdcMgr *self,uint param_2)
 
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbHdcMgr *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

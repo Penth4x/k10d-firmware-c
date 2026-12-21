@@ -109,7 +109,7 @@ uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2)
     piVar7 = (int *)param_1[0x12];
     iVar4 = *piVar7;
     sVar1 = *(short *)(iVar4 + 0xa8);
-    uVar2 = usb_hdc_mgr_get_ctrl((int)(pbVar3));
+    uVar2 = (uint32_t)(uintptr_t)usb_hdc_mgr_get_ctrl((UsbHdcMgr *)(uintptr_t)((int)(pbVar3)));
     (((vtbl_entry*)(iVar4))[21].fn)((int)piVar7 + (int)sVar1,uVar2);
     *(int *)(param_1[0x12] + 0x28) = param_1[0xf];
     *(int *)(param_1[0x12] + 0x2c) = param_1[0x10];

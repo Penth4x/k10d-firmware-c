@@ -23,6 +23,6 @@ uint32_t store_and_init_pointer(cls_105b7418 *param_1)
   
   pbVar1 = (byte *)usb_hdc_mgr_get_instance();
   *(byte **)((byte *)param_1 + 4) = pbVar1;
-  usb_hdc_mgr_init(pbVar1);
+  usb_hdc_mgr_init((UsbHdcMgr *)(uintptr_t)(pbVar1));
   return 1;
 }

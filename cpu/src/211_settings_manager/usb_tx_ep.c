@@ -17,30 +17,30 @@
 /* WARNING: Instruction at (ram,0x104ac00c) overlaps instruction at (ram,0x104ac00a)
     */
 
-cls_105b7288 *
-usb_tx_ep_new(cls_105b7288 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+UsbTxEp *
+usb_tx_ep_new(UsbTxEp *self,int param_2,uint32_t param_3,uint32_t param_4,
                 uint32_t param_5,int param_6,int param_7)
 
 {
   int iVar1;
   
-  if ((param_1 != (cls_105b7288 *)0x0) ||
-     (param_1 = (cls_105b7288 *)heap_alloc((void *)0x38), param_1 != (cls_105b7288 *)0x0)) {
-    cls_105b7458_new((cls_105b7458 *)param_1,param_6,param_7);
-    param_1->field_0x0 = 0x105b7288/*ROM*/;
+  if ((self != (UsbTxEp *)0x0) ||
+     (self = (UsbTxEp *)heap_alloc((void *)0x38), self != (UsbTxEp *)0x0)) {
+    cls_105b7458_new(&self->base,param_6,param_7);
+    self->base.field_0x0 = 0x105b7288/*ROM*/;
     iVar1 = param_2 * 4;
-    param_1->field_0x10 = *(uint32_t *)(DAT_800491a0/*SDRAM*/ + iVar1);
-    param_1->field_0x14 = param_3;
-    param_1->field_0x18 = param_4;
-    param_1->field_0x1c = param_5;
-    param_1->field_0x20 = 0;
-    param_1->field_0x24 = 0;
-    param_1->field_0x28 = *(uint32_t *)(iVar1 + 0x105b7280/*ROM*/);
-    param_1->field_0x2c = *(uint32_t *)(iVar1 + 0x105b7278/*ROM*/);
-    param_1->field_0x30 = *(uint32_t *)(iVar1 + 0x105b7280/*ROM*/);
-    param_1->field_0x34 = 0;
+    self->fifo_reg = *(uint32_t *)(DAT_800491a0/*SDRAM*/ + iVar1);
+    self->cmd_reg = (UsbEpCmdReg *)(uintptr_t)param_3;
+    self->ctrl_reg = (UsbEpCtrlReg *)(uintptr_t)param_4;
+    self->status_reg = (UsbEpStatusReg *)(uintptr_t)param_5;
+    self->dma = (UsbDmaChannel *)0x0;
+    self->xfer_buf = (int *)0x0;
+    self->max_pkt_size = *(uint32_t *)(iVar1 + 0x105b7280/*ROM*/);
+    self->fs_max_pkt = *(uint32_t *)(iVar1 + 0x105b7278/*ROM*/);
+    self->hs_max_pkt = *(uint32_t *)(iVar1 + 0x105b7280/*ROM*/);
+    self->xfer_status = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b7288_delete @ 0x104ac07a
@@ -52,14 +52,14 @@ usb_tx_ep_new(cls_105b7288 *param_1,int param_2,uint32_t param_3,uint32_t param_
  * summary:
  *   VERIFIED: stores vtable 0x105b7288 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_tx_ep_delete(cls_105b7288 *param_1,uint param_2)
+void usb_tx_ep_delete(UsbTxEp *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b7288 *)0x0) {
-    param_1->field_0x0 = 0x105b7288/*ROM*/;
-    cls_105b7458_delete((cls_105b7458 *)param_1,0);
+  if (self != (UsbTxEp *)0x0) {
+    self->base.field_0x0 = 0x105b7288/*ROM*/;
+    cls_105b7458_delete(&self->base,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -79,17 +79,17 @@ void usb_tx_ep_delete(cls_105b7288 *param_1,uint param_2)
  *   and param_1+0x1c to bypass them in a linked list. Finally, it zeroes the field at
  *   param_1+0x34 and returns 1.
  * @end */
-uint32_t usb_tx_ep_reset(cls_105b7288 *param_1)
+uint32_t usb_tx_ep_reset(UsbTxEp *self)
 
 {
-  param_1->field_0x24 = 0;
-  if ((uint32_t *)param_1->field_0x20 != (uint32_t *)0x0) {
-    usb_dma_channel_reset_all((UsbDmaChannel *)(uintptr_t)((uint32_t *)param_1->field_0x20));
+  self->xfer_buf = (int *)0x0;
+  if (self->dma != (UsbDmaChannel *)0x0) {
+    usb_dma_channel_reset_all(self->dma);
   }
-  usb_ep_ctrl_reg_apply_default((UsbEpCtrlReg *)(uintptr_t)((uint32_t *)(param_1->field_0x18)));
-  **(uint32_t **)param_1->field_0x18 = ((uint32_t *)param_1->field_0x18)[1];
-  **(uint32_t **)param_1->field_0x1c = ((uint32_t *)param_1->field_0x1c)[1];
-  param_1->field_0x34 = 0;
+  usb_ep_ctrl_reg_apply_default(self->ctrl_reg);
+  *(uint32_t *)self->ctrl_reg->base.field_0x0 = self->ctrl_reg->base.field_0x4;
+  *(uint32_t *)self->status_reg->base.field_0x0 = self->status_reg->base.field_0x4;
+  self->xfer_status = 0;
   return 1;
 }
 
@@ -97,14 +97,14 @@ uint32_t usb_tx_ep_reset(cls_105b7288 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 211_settings_manager (unit names are model-proposed)
  * @end */
-void usb_tx_ep_on_speed_change(cls_105b7288 *param_1,int param_2)
+void usb_tx_ep_on_speed_change(UsbTxEp *self,int param_2)
 
 {
-  (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2);
-  param_1->field_0x28 = param_1->field_0x30;
+  (((vtbl_entry*)(self->base.field_0x0))[5].fn)
+            ((int)self + (int)((vtbl_entry*)(self->base.field_0x0))[5].adj,param_2);
+  self->max_pkt_size = self->hs_max_pkt;
   if (param_2 == 1) {
-    param_1->field_0x28 = param_1->field_0x2c;
+    self->max_pkt_size = self->fs_max_pkt;
   }
   return;
 }
@@ -125,7 +125,7 @@ void usb_tx_ep_on_speed_change(cls_105b7288 *param_1,int param_2)
 /* WARNING: Instruction at (ram,0x104ac1fc) overlaps instruction at (ram,0x104ac1fa)
     */
 
-uint32_t usb_tx_ep_on_irq(cls_105b7288 *param_1)
+uint32_t usb_tx_ep_on_irq(UsbTxEp *self)
 
 {
   uint32_t *puVar1;
@@ -138,49 +138,49 @@ uint32_t usb_tx_ep_on_irq(cls_105b7288 *param_1)
   uint32_t uVar8;
   int iVar9;
   
-  puVar1 = (uint32_t *)param_1->field_0x1c;
+  puVar1 = (uint32_t *)self->status_reg;
   uVar8 = 0;
   puVar4 = (uint *)*puVar1;
-  puVar5 = (uint32_t *)param_1->field_0x18;
+  puVar5 = (uint32_t *)self->ctrl_reg;
   uVar7 = puVar5[0xe];
   if ((*puVar4 & puVar1[8]) == 0 || (*(uint *)*puVar5 & uVar7) != 0) {
-    if ((param_1->field_0x20 != 0) && ((*puVar4 & puVar1[0xb]) != 0)) {
+    if ((self->dma != (UsbDmaChannel *)0x0) && ((*puVar4 & puVar1[0xb]) != 0)) {
       merge_masked_word_fields(puVar1,0,puVar1[0xb]);
-      puVar1 = (uint32_t *)param_1->field_0x18;
+      puVar1 = (uint32_t *)self->ctrl_reg;
       if ((*(uint *)*puVar1 & puVar1[0x11]) == 0) {
         merge_masked_word_fields(puVar1,puVar1[0xd],puVar1[0xb] | puVar1[0xd]);
-        uVar7 = ((uint32_t *)param_1->field_0x18)[0x11];
-        merge_masked_word_fields((uint32_t *)param_1->field_0x18,uVar7,uVar7);
-        merge_masked_word_fields((uint32_t *)param_1->field_0x1c,0,((uint32_t *)param_1->field_0x1c)[0xb]);
+        uVar7 = ((uint32_t *)self->ctrl_reg)[0x11];
+        merge_masked_word_fields((uint32_t *)self->ctrl_reg,uVar7,uVar7);
+        merge_masked_word_fields((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
         uVar8 = 1;
-        merge_masked_word_fields((uint32_t *)param_1->field_0x1c,0,((uint32_t *)param_1->field_0x1c)[7]);
-        usb_dma_channel_reset_tx((UsbDmaChannel *)(uintptr_t)((uint32_t *)param_1->field_0x20));
-        param_1->field_0x24 = 0;
-        param_1->field_0x34 = 2;
+        merge_masked_word_fields((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[7]);
+        usb_dma_channel_reset_tx(self->dma);
+        self->xfer_buf = (int *)0x0;
+        self->xfer_status = 2;
       }
     }
   }
   else if ((*puVar4 & puVar1[6]) != 0) {
-    puVar1 = (uint32_t *)param_1->field_0x14;
+    puVar1 = (uint32_t *)self->cmd_reg;
     uVar2 = (*(uint *)*puVar1 & puVar1[5]) >> (puVar1[6] & 0x1f);
     merge_masked_word_fields(puVar5,uVar7,uVar7);
-    iVar6 = param_1->field_0x24;
+    iVar6 = (int)self->xfer_buf;
     if (iVar6 == 0) {
       if (uVar2 == 0) {
-        param_1->field_0x34 = 2;
+        self->xfer_status = 2;
         uVar8 = 1;
       }
     }
-    else if ((uVar2 == 0) || ((iVar9 = *(int *)(iVar6 + 4), iVar3 = *(int *)(iVar6 + 0xc), iVar6 = append_bytes_to_dynamic_buffer((int *)(iVar6),(uint32_t *)(param_1->field_0x10),(uint)(uVar2)), iVar9 - iVar3 != iVar6 && ((uint)param_1->field_0x28 <= uVar2)))) {
-      merge_masked_word_fields((uint32_t *)param_1->field_0x18,0,((uint32_t *)param_1->field_0x18)[0xe]);
+    else if ((uVar2 == 0) || ((iVar9 = *(int *)(iVar6 + 4), iVar3 = *(int *)(iVar6 + 0xc), iVar6 = append_bytes_to_dynamic_buffer((int *)(iVar6),(uint32_t *)(self->fifo_reg),(uint)(uVar2)), iVar9 - iVar3 != iVar6 && (self->max_pkt_size <= uVar2)))) {
+      merge_masked_word_fields((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0xe]);
     }
     else {
-      param_1->field_0x24 = 0;
-      param_1->field_0x34 = 2;
+      self->xfer_buf = (int *)0x0;
+      self->xfer_status = 2;
       uVar8 = 1;
     }
-    uVar7 = ((uint32_t *)param_1->field_0x1c)[6];
-    merge_masked_word_fields((uint32_t *)param_1->field_0x1c,uVar7,uVar7);
+    uVar7 = ((uint32_t *)self->status_reg)[6];
+    merge_masked_word_fields((uint32_t *)self->status_reg,uVar7,uVar7);
   }
   return uVar8;
 }
@@ -198,20 +198,20 @@ uint32_t usb_tx_ep_on_irq(cls_105b7288 *param_1)
  *   Returns 4, 1, or 5 depending on the path taken. The callees are unnamed, so the
  *   specific subsystem is unknown.
  * @end */
-uint32_t usb_tx_ep_submit(cls_105b7288 *param_1,int param_2,int *param_3)
+uint32_t usb_tx_ep_submit(UsbTxEp *self,int param_2,int *param_3)
 
 {
   uint32_t uVar1;
   
-  if (param_1->field_0x34 == 0) {
+  if (self->xfer_status == 0) {
     if (param_2 == 0) {
-      param_1->field_0x34 = 0;
+      self->xfer_status = 0;
       uVar1 = 4;
-      usb_tx_ep_abort((uint32_t)param_1);
+      usb_tx_ep_abort(self);
     }
     else {
-      param_1->field_0x34 = 1;
-      usb_tx_ep_start_xfer((int)param_1,param_3);
+      self->xfer_status = 1;
+      usb_tx_ep_start_xfer(self,param_3);
       uVar1 = 1;
     }
   }
@@ -228,13 +228,13 @@ uint32_t usb_tx_ep_submit(cls_105b7288 *param_1,int param_2,int *param_3)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t usb_tx_ep_take_status(int param_1)
+uint32_t usb_tx_ep_take_status(UsbTxEp *self)
 
 {
   uint32_t uVar1;
   
-  uVar1 = *(uint32_t *)(param_1 + 0x34);
-  *(uint32_t *)(param_1 + 0x34) = 0;
+  uVar1 = self->xfer_status;
+  self->xfer_status = 0;
   return uVar1;
 }
 
@@ -242,21 +242,21 @@ uint32_t usb_tx_ep_take_status(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 211_settings_manager (unit names are model-proposed)
  * @end */
-void usb_tx_ep_start_xfer(int param_1,int *param_2)
+void usb_tx_ep_start_xfer(UsbTxEp *self,int *param_2)
 
 {
   uint uVar1;
   
-  *(int **)(param_1 + 0x24) = param_2;
-  if (((param_2 == (int *)0x0) || (*(int *)(param_1 + 0x20) == 0)) ||
-     (uVar1 = param_2[1] - param_2[3], uVar1 <= *(uint *)(param_1 + 0x28))) {
-    merge_masked_word_fields(*(uint32_t **)(param_1 + 0x18),0,(*(uint32_t **)(param_1 + 0x18))[0xe]);
+  self->xfer_buf = param_2;
+  if (((param_2 == (int *)0x0) || (self->dma == (UsbDmaChannel *)0x0)) ||
+     (uVar1 = param_2[1] - param_2[3], uVar1 <= self->max_pkt_size)) {
+    merge_masked_word_fields((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0xe]);
   }
   else {
     advance_buffer_read_pointer_104ad326(param_2,uVar1);
-    merge_masked_word_fields(*(uint32_t **)(param_1 + 0x1c),0,(*(uint32_t **)(param_1 + 0x1c))[0xb]);
-    merge_masked_word_fields(*(uint32_t **)(param_1 + 0x18),0,(*(uint32_t **)(param_1 + 0x18))[0x11]);
-    usb_dma_channel_start_tx((UsbDmaChannel *)(uintptr_t)((uint32_t *)(*(uint32_t **)(param_1 + 0x20))), (uint32_t)(*(uint32_t *)(param_1 + 0x10)), (uint32_t)(**(uint32_t **)(param_1 + 0x24)), (int)(uVar1));
+    merge_masked_word_fields((uint32_t *)self->status_reg,0,((uint32_t *)self->status_reg)[0xb]);
+    merge_masked_word_fields((uint32_t *)self->ctrl_reg,0,((uint32_t *)self->ctrl_reg)[0x11]);
+    usb_dma_channel_start_tx(self->dma,self->fifo_reg,(uint32_t)(*self->xfer_buf),(int)(uVar1));
   }
   return;
 }
@@ -274,13 +274,13 @@ void usb_tx_ep_start_xfer(int param_1,int *param_2)
  *   merge_masked_word_fields is not named, so the specific subsystem role is not
  *   determinable from the provided information.
  * @end */
-void usb_tx_ep_abort(int param_1)
+void usb_tx_ep_abort(UsbTxEp *self)
 
 {
   uint uVar1;
   
-  uVar1 = (*(uint32_t **)(param_1 + 0x18))[7];
-  merge_masked_word_fields(*(uint32_t **)(param_1 + 0x18),uVar1,uVar1);
+  uVar1 = ((uint32_t *)self->ctrl_reg)[7];
+  merge_masked_word_fields((uint32_t *)self->ctrl_reg,uVar1,uVar1);
   return;
 }
 
