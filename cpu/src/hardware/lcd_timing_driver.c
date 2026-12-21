@@ -1,10 +1,11 @@
-/* Target #97 Phase A: LcdTimingDriver (cls_105a1748) verbatim consolidation (46 -> 1).
+/* Target #97 Phase B: LcdTimingDriver (cls_105a1748) typed consolidation (46 -> 1).
  * 0x10445d6c..0x104464ba (0x40040000 LCD timing/sync MMIO) from cpu/src/126_companion_spi_driver/.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
+#include "lcd_timing_driver.h"
 
 /* @k10d cls_105a1748_new @ 0x10445d6c
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a1748; returns param_1)
@@ -16,16 +17,16 @@
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a1748; returns param_1
  * @end */
 
-cls_1059e2e0 * cls_105a1748_new(cls_105a1748 *param_1)
+LcdTimingDriver *lcd_timing_driver_new(LcdTimingDriver *self)
 
 {
-  if ((param_1 != (cls_105a1748 *)0x0) ||
-     (param_1 = (cls_105a1748 *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a1748/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a1770/*ROM*/;
+  if ((self != (LcdTimingDriver *)0x0) ||
+     (self = (LcdTimingDriver *)heap_alloc((void *)sizeof(LcdTimingDriver)), self != (LcdTimingDriver *)0x0)) {
+    irq_source_driver_base_new(&self->base);
+    self->base.base.vtable = 0x105a1748/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1770/*ROM*/;
   }
-  return (cls_1059e2e0 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105a1748_delete @ 0x10445dac
@@ -38,15 +39,15 @@ cls_1059e2e0 * cls_105a1748_new(cls_105a1748 *param_1)
  *   VERIFIED: stores vtable 0x105a1748 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a1748_delete(cls_105a1748 *param_1,uint param_2)
+void lcd_timing_driver_delete(LcdTimingDriver *self,uint32_t flags)
 
 {
-  if (param_1 != (cls_105a1748 *)0x0) {
-    param_1->field_0x4 = 0x105a1748/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a1770/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (LcdTimingDriver *)0x0) {
+    self->base.base.vtable = 0x105a1748/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1770/*ROM*/;
+    irq_source_driver_base_delete(&self->base,0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -62,7 +63,7 @@ void cls_105a1748_delete(cls_105a1748 *param_1,uint param_2)
  *   of class cls_105a1748. No side effects or callees are present.
  * @end */
 
-uint32_t return_true_stub_10445dee(void)
+uint32_t lcd_timing_driver_open(void)
 
 {
   return 1;
@@ -73,7 +74,7 @@ uint32_t return_true_stub_10445dee(void)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_10445df2(void)
+uint32_t lcd_timing_driver_close(void)
 
 {
   return 1;
@@ -86,7 +87,7 @@ uint32_t return_constant_one_10445df2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10445df6(uint32_t param_1)
+uint32_t lcd_timing_driver_irq_noop(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -97,19 +98,19 @@ uint32_t empty_stub_10445df6(uint32_t param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void clear_four_status_flags(uint32_t param_1)
+void lcd_timing_soft_reset(uint32_t param_1)
 
 {
   ushort uVar1;
   
-  uVar1 = read_status_word_40040000();
-  write_masked_value_to_40040000(param_1,uVar1 | 0x8000);
-  uVar1 = read_status_word_40040000();
-  write_masked_value_to_40040000(param_1,uVar1 & 0xff7f);
-  uVar1 = read_status_word_40040000();
-  write_masked_value_to_40040000(param_1,uVar1 & 0xff3f);
-  uVar1 = read_status_word_40040000();
-  write_masked_value_to_40040000(param_1,uVar1 & 0xfffc);
+  uVar1 = lcd_timing_read_reg_00();
+  lcd_timing_write_reg_00(param_1,uVar1 | 0x8000);
+  uVar1 = lcd_timing_read_reg_00();
+  lcd_timing_write_reg_00(param_1,uVar1 & 0xff7f);
+  uVar1 = lcd_timing_read_reg_00();
+  lcd_timing_write_reg_00(param_1,uVar1 & 0xff3f);
+  uVar1 = lcd_timing_read_reg_00();
+  lcd_timing_write_reg_00(param_1,uVar1 & 0xfffc);
   return;
 }
 
@@ -125,12 +126,12 @@ void clear_four_status_flags(uint32_t param_1)
  *   or state changes are visible in the pseudocode.
  * @end */
 
-void call_subroutine_with_zero(uint32_t value)
+void lcd_timing_disable_output(uint32_t value)
 
 {
   // Forward the caller's value as the 1st arg (r4, untouched) and 0 as the 2nd arg
   // (r5, loaded in the call's delay slot); the callee's return value is discarded.
-  write_high_bits_to_40040004(value, 0);
+  lcd_timing_write_reg_04(value, 0);
   return;
 }
 
@@ -147,10 +148,10 @@ void call_subroutine_with_zero(uint32_t value)
  *   asserted.
  * @end */
 
-void call_helper_with_0x4000_10445e54(uint32_t param_1)
+void lcd_timing_enable_output(uint32_t param_1)
 
 {
-  write_high_bits_to_40040004(param_1,0x4000);
+  lcd_timing_write_reg_04(param_1,0x4000);
   return;
 }
 
@@ -159,39 +160,39 @@ void call_helper_with_0x4000_10445e54(uint32_t param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void write_fixed_values_to_register_block(uint32_t param_1)
+void lcd_timing_configure_mode_0(uint32_t param_1)
 
 {
-  write_masked_value_to_mmio_104461f8(param_1,0x8100);
-  write_masked_value_to_40040006(param_1,0x101);
-  write_masked_value_to_4004000a(param_1,0xdc10);
-  write_two_bytes_to_4004000c(param_1,0xeb10);
-  write_masked_value_to_4004000e(param_1,0x7000);
-  write_two_bytes_to_40040010(param_1,0xf010);
-  write_masked_value_to_mmio_1044626c(param_1,0x7000);
-  write_two_bytes_to_mmio_1044627c(param_1,0xf010);
-  write_masked_value_to_mmio_10446286(param_1,0x24);
-  write_masked_value_to_40040018(param_1,0x392);
-  write_byte_to_0x4004001a(param_1,0);
-  write_byte_to_4004001b(param_1,0);
-  write_masked_value_to_40040028(param_1,0x106);
-  write_mmio_word_to_4004002a(param_1,0x6b4);
-  write_low_five_bits_to_mmio(param_1,0x1c);
-  write_masked_value_to_40040036(param_1,0xf4);
-  write_masked_value_to_40040008(param_1,0);
-  write_masked_value_to_mmio_10446476(param_1,0x1111);
-  write_masked_value_to_mmio_10446486(param_1,0xdc);
-  write_masked_value_to_40040020(param_1,0x100);
-  write_masked_value_to_40040022(param_1,1);
-  write_masked_value_to_40040024(param_1,0xc9);
-  write_masked_value_to_4004002c(param_1,4);
-  write_low_byte_to_4004002e(param_1,4);
-  write_masked_value_to_40040038(param_1,0x8000);
-  write_two_bytes_to_mmio_1044637a(param_1,0xff00);
-  write_masked_value_to_4004003c(param_1,0x8000);
-  store_param2_to_dat_4004003e(param_1,0xff00);
-  write_low_byte_to_0x40040040(param_1,0);
-  write_two_bytes_to_mmio_104463aa(param_1,0x8080);
+  lcd_timing_write_reg_02(param_1,0x8100);
+  lcd_timing_write_reg_06(param_1,0x101);
+  lcd_timing_write_reg_0a(param_1,0xdc10);
+  lcd_timing_write_reg_0c(param_1,0xeb10);
+  lcd_timing_write_reg_0e(param_1,0x7000);
+  lcd_timing_write_reg_10(param_1,0xf010);
+  lcd_timing_write_reg_12(param_1,0x7000);
+  lcd_timing_write_reg_14(param_1,0xf010);
+  lcd_timing_write_reg_16(param_1,0x24);
+  lcd_timing_write_reg_18(param_1,0x392);
+  lcd_timing_write_reg_1a(param_1,0);
+  lcd_timing_write_reg_1b(param_1,0);
+  lcd_timing_write_reg_28(param_1,0x106);
+  lcd_timing_write_reg_2a(param_1,0x6b4);
+  lcd_timing_write_reg_34(param_1,0x1c);
+  lcd_timing_write_reg_36(param_1,0xf4);
+  lcd_timing_write_reg_08(param_1,0);
+  lcd_timing_write_reg_5e(param_1,0x1111);
+  lcd_timing_write_reg_60(param_1,0xdc);
+  lcd_timing_write_reg_20(param_1,0x100);
+  lcd_timing_write_reg_22(param_1,1);
+  lcd_timing_write_reg_24(param_1,0xc9);
+  lcd_timing_write_reg_2c(param_1,4);
+  lcd_timing_write_reg_2e(param_1,4);
+  lcd_timing_write_reg_38(param_1,0x8000);
+  lcd_timing_write_reg_3a(param_1,0xff00);
+  lcd_timing_write_reg_3c(param_1,0x8000);
+  lcd_timing_write_reg_3e(param_1,0xff00);
+  lcd_timing_write_reg_40(param_1,0);
+  lcd_timing_write_reg_42(param_1,0x8080);
   return;
 }
 
@@ -209,39 +210,39 @@ void write_fixed_values_to_register_block(uint32_t param_1)
  *   value is used, and no other logic is present.
  * @end */
 
-void write_fixed_register_values_10445f42(uint32_t param_1)
+void lcd_timing_configure_mode_1(uint32_t param_1)
 
 {
-  write_masked_value_to_mmio_104461f8(param_1,0x8100);
-  write_masked_value_to_40040006(param_1,0x101);
-  write_masked_value_to_4004000a(param_1,0xdc10);
-  write_two_bytes_to_4004000c(param_1,0xeb10);
-  write_masked_value_to_4004000e(param_1,0x7000);
-  write_two_bytes_to_40040010(param_1,0xf010);
-  write_masked_value_to_mmio_1044626c(param_1,0x7000);
-  write_two_bytes_to_mmio_1044627c(param_1,0xf010);
-  write_masked_value_to_mmio_10446286(param_1,0x24);
-  write_masked_value_to_40040018(param_1,0x392);
-  write_byte_to_0x4004001a(param_1,0);
-  write_byte_to_4004001b(param_1,0);
-  write_masked_value_to_40040028(param_1,0x106);
-  write_mmio_word_to_4004002a(param_1,0x6b4);
-  write_low_five_bits_to_mmio(param_1,0x1c);
-  write_masked_value_to_40040036(param_1,0xf4);
-  write_masked_value_to_40040008(param_1,0);
-  write_masked_value_to_mmio_10446476(param_1,0x1111);
-  write_masked_value_to_mmio_10446486(param_1,0xdc);
-  write_masked_value_to_40040020(param_1,0x100);
-  write_masked_value_to_40040022(param_1,1);
-  write_masked_value_to_40040024(param_1,0xc9);
-  write_masked_value_to_4004002c(param_1,4);
-  write_low_byte_to_4004002e(param_1,4);
-  write_masked_value_to_40040038(param_1,0x8000);
-  write_two_bytes_to_mmio_1044637a(param_1,0xff00);
-  write_masked_value_to_4004003c(param_1,0x8000);
-  store_param2_to_dat_4004003e(param_1,0xff00);
-  write_low_byte_to_0x40040040(param_1,0);
-  write_two_bytes_to_mmio_104463aa(param_1,0x8080);
+  lcd_timing_write_reg_02(param_1,0x8100);
+  lcd_timing_write_reg_06(param_1,0x101);
+  lcd_timing_write_reg_0a(param_1,0xdc10);
+  lcd_timing_write_reg_0c(param_1,0xeb10);
+  lcd_timing_write_reg_0e(param_1,0x7000);
+  lcd_timing_write_reg_10(param_1,0xf010);
+  lcd_timing_write_reg_12(param_1,0x7000);
+  lcd_timing_write_reg_14(param_1,0xf010);
+  lcd_timing_write_reg_16(param_1,0x24);
+  lcd_timing_write_reg_18(param_1,0x392);
+  lcd_timing_write_reg_1a(param_1,0);
+  lcd_timing_write_reg_1b(param_1,0);
+  lcd_timing_write_reg_28(param_1,0x106);
+  lcd_timing_write_reg_2a(param_1,0x6b4);
+  lcd_timing_write_reg_34(param_1,0x1c);
+  lcd_timing_write_reg_36(param_1,0xf4);
+  lcd_timing_write_reg_08(param_1,0);
+  lcd_timing_write_reg_5e(param_1,0x1111);
+  lcd_timing_write_reg_60(param_1,0xdc);
+  lcd_timing_write_reg_20(param_1,0x100);
+  lcd_timing_write_reg_22(param_1,1);
+  lcd_timing_write_reg_24(param_1,0xc9);
+  lcd_timing_write_reg_2c(param_1,4);
+  lcd_timing_write_reg_2e(param_1,4);
+  lcd_timing_write_reg_38(param_1,0x8000);
+  lcd_timing_write_reg_3a(param_1,0xff00);
+  lcd_timing_write_reg_3c(param_1,0x8000);
+  lcd_timing_write_reg_3e(param_1,0xff00);
+  lcd_timing_write_reg_40(param_1,0);
+  lcd_timing_write_reg_42(param_1,0x8080);
   return;
 }
 
@@ -261,39 +262,39 @@ void write_fixed_register_values_10445f42(uint32_t param_1)
  *   peripheral.
  * @end */
 
-void write_fixed_register_values_10446024(uint32_t param_1)
+void lcd_timing_configure_lcd_ntsc(uint32_t param_1)
 
 {
-  write_masked_value_to_mmio_104461f8(param_1,0x100);
-  write_masked_value_to_40040006(param_1,0x8101);
-  write_masked_value_to_4004000a(param_1,0xdc10);
-  write_two_bytes_to_4004000c(param_1,0xeb10);
-  write_masked_value_to_4004000e(param_1,0x7000);
-  write_two_bytes_to_40040010(param_1,0xf010);
-  write_masked_value_to_mmio_1044626c(param_1,0x7000);
-  write_two_bytes_to_mmio_1044627c(param_1,0xf010);
-  write_masked_value_to_mmio_10446286(param_1,0x24);
-  write_masked_value_to_40040018(param_1,0x392);
-  write_byte_to_0x4004001a(param_1,0);
-  write_byte_to_4004001b(param_1,0);
-  write_masked_value_to_40040028(param_1,0x106);
-  write_mmio_word_to_4004002a(param_1,0x6b4);
-  write_low_five_bits_to_mmio(param_1,0x1c);
-  write_masked_value_to_40040036(param_1,0xf4);
-  write_masked_value_to_40040008(param_1,0);
-  write_masked_value_to_mmio_10446476(param_1,0x1111);
-  write_masked_value_to_mmio_10446486(param_1,0xdc);
-  write_masked_value_to_40040020(param_1,0x100);
-  write_masked_value_to_40040022(param_1,1);
-  write_masked_value_to_40040024(param_1,0xc9);
-  write_masked_value_to_4004002c(param_1,4);
-  write_low_byte_to_4004002e(param_1,4);
-  write_masked_value_to_40040038(param_1,0x8000);
-  write_two_bytes_to_mmio_1044637a(param_1,0xff00);
-  write_masked_value_to_4004003c(param_1,0x8000);
-  store_param2_to_dat_4004003e(param_1,0xff00);
-  write_low_byte_to_0x40040040(param_1,0);
-  write_two_bytes_to_mmio_104463aa(param_1,0x8080);
+  lcd_timing_write_reg_02(param_1,0x100);
+  lcd_timing_write_reg_06(param_1,0x8101);
+  lcd_timing_write_reg_0a(param_1,0xdc10);
+  lcd_timing_write_reg_0c(param_1,0xeb10);
+  lcd_timing_write_reg_0e(param_1,0x7000);
+  lcd_timing_write_reg_10(param_1,0xf010);
+  lcd_timing_write_reg_12(param_1,0x7000);
+  lcd_timing_write_reg_14(param_1,0xf010);
+  lcd_timing_write_reg_16(param_1,0x24);
+  lcd_timing_write_reg_18(param_1,0x392);
+  lcd_timing_write_reg_1a(param_1,0);
+  lcd_timing_write_reg_1b(param_1,0);
+  lcd_timing_write_reg_28(param_1,0x106);
+  lcd_timing_write_reg_2a(param_1,0x6b4);
+  lcd_timing_write_reg_34(param_1,0x1c);
+  lcd_timing_write_reg_36(param_1,0xf4);
+  lcd_timing_write_reg_08(param_1,0);
+  lcd_timing_write_reg_5e(param_1,0x1111);
+  lcd_timing_write_reg_60(param_1,0xdc);
+  lcd_timing_write_reg_20(param_1,0x100);
+  lcd_timing_write_reg_22(param_1,1);
+  lcd_timing_write_reg_24(param_1,0xc9);
+  lcd_timing_write_reg_2c(param_1,4);
+  lcd_timing_write_reg_2e(param_1,4);
+  lcd_timing_write_reg_38(param_1,0x8000);
+  lcd_timing_write_reg_3a(param_1,0xff00);
+  lcd_timing_write_reg_3c(param_1,0x8000);
+  lcd_timing_write_reg_3e(param_1,0xff00);
+  lcd_timing_write_reg_40(param_1,0);
+  lcd_timing_write_reg_42(param_1,0x8080);
   return;
 }
 
@@ -310,39 +311,39 @@ void write_fixed_register_values_10446024(uint32_t param_1)
  *   initialization or configuration sequence.
  * @end */
 
-void write_thirty_two_config_values(uint32_t param_1)
+void lcd_timing_configure_pal(uint32_t param_1)
 
 {
-  write_masked_value_to_mmio_104461f8(param_1,0x500);
-  write_masked_value_to_40040006(param_1,0x8101);
-  write_masked_value_to_4004000a(param_1,0xdc10);
-  write_two_bytes_to_4004000c(param_1,0xeb10);
-  write_masked_value_to_4004000e(param_1,0x7000);
-  write_two_bytes_to_40040010(param_1,0xf010);
-  write_masked_value_to_mmio_1044626c(param_1,0x7000);
-  write_two_bytes_to_mmio_1044627c(param_1,0xf010);
-  write_masked_value_to_mmio_10446286(param_1,0x24);
-  write_masked_value_to_40040018(param_1,0x392);
-  write_byte_to_0x4004001a(param_1,1);
-  write_byte_to_4004001b(param_1,0);
-  write_masked_value_to_40040028(param_1,0x138);
-  write_mmio_word_to_4004002a(param_1,0x6c0);
-  write_low_five_bits_to_mmio(param_1,0);
-  write_masked_value_to_40040036(param_1,0);
-  write_masked_value_to_40040008(param_1,0);
-  write_masked_value_to_mmio_10446476(param_1,0x1616);
-  write_masked_value_to_mmio_10446486(param_1,0xf0);
-  write_masked_value_to_40040020(param_1,0x100);
-  write_masked_value_to_40040022(param_1,1);
-  write_masked_value_to_40040024(param_1,0xc9);
-  write_masked_value_to_4004002c(param_1,4);
-  write_low_byte_to_4004002e(param_1,4);
-  write_masked_value_to_40040038(param_1,0x8000);
-  write_two_bytes_to_mmio_1044637a(param_1,0xff00);
-  write_masked_value_to_4004003c(param_1,0x8000);
-  store_param2_to_dat_4004003e(param_1,0xff00);
-  write_low_byte_to_0x40040040(param_1,0);
-  write_two_bytes_to_mmio_104463aa(param_1,0x8080);
+  lcd_timing_write_reg_02(param_1,0x500);
+  lcd_timing_write_reg_06(param_1,0x8101);
+  lcd_timing_write_reg_0a(param_1,0xdc10);
+  lcd_timing_write_reg_0c(param_1,0xeb10);
+  lcd_timing_write_reg_0e(param_1,0x7000);
+  lcd_timing_write_reg_10(param_1,0xf010);
+  lcd_timing_write_reg_12(param_1,0x7000);
+  lcd_timing_write_reg_14(param_1,0xf010);
+  lcd_timing_write_reg_16(param_1,0x24);
+  lcd_timing_write_reg_18(param_1,0x392);
+  lcd_timing_write_reg_1a(param_1,1);
+  lcd_timing_write_reg_1b(param_1,0);
+  lcd_timing_write_reg_28(param_1,0x138);
+  lcd_timing_write_reg_2a(param_1,0x6c0);
+  lcd_timing_write_reg_34(param_1,0);
+  lcd_timing_write_reg_36(param_1,0);
+  lcd_timing_write_reg_08(param_1,0);
+  lcd_timing_write_reg_5e(param_1,0x1616);
+  lcd_timing_write_reg_60(param_1,0xf0);
+  lcd_timing_write_reg_20(param_1,0x100);
+  lcd_timing_write_reg_22(param_1,1);
+  lcd_timing_write_reg_24(param_1,0xc9);
+  lcd_timing_write_reg_2c(param_1,4);
+  lcd_timing_write_reg_2e(param_1,4);
+  lcd_timing_write_reg_38(param_1,0x8000);
+  lcd_timing_write_reg_3a(param_1,0xff00);
+  lcd_timing_write_reg_3c(param_1,0x8000);
+  lcd_timing_write_reg_3e(param_1,0xff00);
+  lcd_timing_write_reg_40(param_1,0);
+  lcd_timing_write_reg_42(param_1,0x8080);
   return;
 }
 
@@ -353,7 +354,7 @@ void write_thirty_two_config_values(uint32_t param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040000(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_00(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040000 = param_2 & 0x80c3;
@@ -367,7 +368,7 @@ void write_masked_value_to_40040000(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_104461f8(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_02(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040002 = param_2 & 0x8f73;
@@ -381,7 +382,7 @@ void write_masked_value_to_mmio_104461f8(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_high_bits_to_40040004(uint32_t param_1,ushort value)
+void lcd_timing_write_reg_04(uint32_t param_1,ushort value)
 
 {
   // mask out bits 14-15 (0xc000) of value and write them to HW reg 0x40040004
@@ -396,7 +397,7 @@ void write_high_bits_to_40040004(uint32_t param_1,ushort value)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040006(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_06(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040006 = param_2 & 0x8901;
@@ -410,7 +411,7 @@ void write_masked_value_to_40040006(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040008(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_08(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040008 = param_2 & 0x4cff;
@@ -424,7 +425,7 @@ void write_masked_value_to_40040008(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_4004000a(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_0a(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004000a = param_2 & 0xff1f;
@@ -438,7 +439,7 @@ void write_masked_value_to_4004000a(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_4004000c(uint32_t param_1,uint16_t param_2)
+void lcd_timing_write_reg_0c(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004000c = param_2;
@@ -452,7 +453,7 @@ void write_two_bytes_to_4004000c(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_4004000e(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_0e(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004000e = param_2 & 0xff1f;
@@ -466,7 +467,7 @@ void write_masked_value_to_4004000e(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_40040010(uint32_t param_1,uint16_t param_2)
+void lcd_timing_write_reg_10(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040010 = param_2;
@@ -480,7 +481,7 @@ void write_two_bytes_to_40040010(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_1044626c(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_12(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040012 = param_2 & 0xff1f;
@@ -494,7 +495,7 @@ void write_masked_value_to_mmio_1044626c(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044627c(uint32_t param_1,uint16_t param_2)
+void lcd_timing_write_reg_14(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040014 = param_2;
@@ -508,7 +509,7 @@ void write_two_bytes_to_mmio_1044627c(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10446286(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_16(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040016 = param_2 & 0x83ff;
@@ -522,7 +523,7 @@ void write_masked_value_to_mmio_10446286(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040018(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_18(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040018 = param_2 & 0x3ff;
@@ -534,7 +535,7 @@ void write_masked_value_to_40040018(uint32_t param_1,ushort param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void write_byte_to_0x4004001a(uint32_t param_1,uint8_t param_2)
+void lcd_timing_write_reg_1a(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_4004001a = param_2;
@@ -546,7 +547,7 @@ void write_byte_to_0x4004001a(uint32_t param_1,uint8_t param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void write_byte_to_4004001b(uint32_t param_1,uint8_t param_2)
+void lcd_timing_write_reg_1b(uint32_t param_1,uint8_t param_2)
 
 {
   DAT_4004001b = param_2;
@@ -560,7 +561,7 @@ void write_byte_to_4004001b(uint32_t param_1,uint8_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040020(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_20(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040020 = param_2 & 0xc91f;
@@ -574,7 +575,7 @@ void write_masked_value_to_40040020(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040022(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_22(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040022 = param_2 & 0x8007;
@@ -588,7 +589,7 @@ void write_masked_value_to_40040022(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040024(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_24(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040024 = param_2 & 0x8bff;
@@ -602,7 +603,7 @@ void write_masked_value_to_40040024(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040028(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_28(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040028 = param_2 & 0x83ff;
@@ -616,7 +617,7 @@ void write_masked_value_to_40040028(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_mmio_word_to_4004002a(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_2a(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004002a = param_2 & 0xfff;
@@ -630,7 +631,7 @@ void write_mmio_word_to_4004002a(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_4004002c(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_2c(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004002c = param_2 & 0x801f;
@@ -644,7 +645,7 @@ void write_masked_value_to_4004002c(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_low_byte_to_4004002e(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_2e(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004002e = param_2 & 0xff;
@@ -658,7 +659,7 @@ void write_low_byte_to_4004002e(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_low_five_bits_to_mmio(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_34(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040034 = param_2 & 0x1f;
@@ -672,7 +673,7 @@ void write_low_five_bits_to_mmio(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040036(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_36(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040036 = param_2 & 0xfc;
@@ -686,7 +687,7 @@ void write_masked_value_to_40040036(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_40040038(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_38(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040038 = param_2 & 0xff1f;
@@ -700,7 +701,7 @@ void write_masked_value_to_40040038(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_1044637a(uint32_t param_1,uint16_t param_2)
+void lcd_timing_write_reg_3a(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004003a = param_2;
@@ -714,7 +715,7 @@ void write_two_bytes_to_mmio_1044637a(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_4004003c(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_3c(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004003c = param_2 & 0xff1f;
@@ -734,7 +735,7 @@ void write_masked_value_to_4004003c(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_param2_to_dat_4004003e(uint32_t param_1,uint16_t param_2)
+void lcd_timing_write_reg_3e(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_4004003e = param_2;
@@ -748,7 +749,7 @@ void store_param2_to_dat_4004003e(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_low_byte_to_0x40040040(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_40(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040040 = param_2 & 0xff;
@@ -762,7 +763,7 @@ void write_low_byte_to_0x40040040(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_two_bytes_to_mmio_104463aa(uint32_t param_1,uint16_t param_2)
+void lcd_timing_write_reg_42(uint32_t param_1,uint16_t param_2)
 
 {
   _DAT_40040042 = param_2;
@@ -776,7 +777,7 @@ void write_two_bytes_to_mmio_104463aa(uint32_t param_1,uint16_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10446476(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_5e(uint32_t param_1,ushort param_2)
 
 {
   _DAT_4004005e = param_2 & 0x1f1f;
@@ -790,7 +791,7 @@ void write_masked_value_to_mmio_10446476(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_value_to_mmio_10446486(uint32_t param_1,ushort param_2)
+void lcd_timing_write_reg_60(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40040060 = param_2 & 0x1ff;
@@ -804,7 +805,7 @@ void write_masked_value_to_mmio_10446486(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ushort read_status_word_40040000(void)
+ushort lcd_timing_read_reg_00(void)
 
 {
   return _DAT_40040000 & 0x80c3;
@@ -824,7 +825,7 @@ ushort read_status_word_40040000(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ushort read_display_controller_status_bits(uint32_t param_x0)
+ushort lcd_timing_read_output_status(uint32_t param_x0)
 
 {
   return _DAT_40040004 & 0xc000;

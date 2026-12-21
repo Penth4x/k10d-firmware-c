@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "object_base.h"
 #include "display_engine_subsys_mgr.h"
+#include "lcd_timing_driver.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -48,11 +49,11 @@ DisplayEngineSubsysMgr *display_engine_subsys_mgr_get_instance(void)
  * @end */
 void display_engine_subsys_mgr_init_drivers(DisplayEngineSubsysMgr *self)
 {
-    cls_105a1748 *eng = (cls_105a1748 *)heap_alloc((void *)0x10);
+    LcdTimingDriver *eng = (LcdTimingDriver *)heap_alloc((void *)sizeof(LcdTimingDriver));
     uint32_t ok = 0U;
 
-    if (eng != (cls_105a1748 *)0) {
-        cls_105a1748_new(eng);
+    if (eng != (LcdTimingDriver *)0) {
+        lcd_timing_driver_new(eng);
     }
     self->engine_drv = (ServiceBase *)(void *)eng;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)eng, 0xa2);

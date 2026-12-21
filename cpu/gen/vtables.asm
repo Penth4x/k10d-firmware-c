@@ -3798,11 +3798,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1748_delete
+	.DATA.L	_lcd_timing_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10445dee
+	.DATA.L	_lcd_timing_driver_open
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10445df2
+	.DATA.L	_lcd_timing_driver_close
 	.SECTION	VT_105a1798, CONST, LOCATE=0x105a1798
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

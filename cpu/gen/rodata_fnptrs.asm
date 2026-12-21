@@ -8152,9 +8152,9 @@
 	.SECTION	FP_105a1714, CONST, LOCATE=0x105a1714
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a176c, CONST, LOCATE=0x105a176c
-	.DATA.L	_empty_stub_10445df6
+	.DATA.L	_lcd_timing_driver_irq_noop
 	.SECTION	FP_105a177c, CONST, LOCATE=0x105a177c
-	.DATA.L	_cls_105a1748_delete
+	.DATA.L	_lcd_timing_driver_delete
 	.SECTION	FP_105a1784, CONST, LOCATE=0x105a1784
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a178c, CONST, LOCATE=0x105a178c
