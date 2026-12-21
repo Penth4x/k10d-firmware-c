@@ -3401,11 +3401,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a05a0_delete
+	.DATA.L	_reload_timer_channel_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043c304
+	.DATA.L	_reload_timer_channel_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_1043c308
+	.DATA.L	_reload_timer_channel_start
 	.SECTION	VT_105a0648, CONST, LOCATE=0x105a0648
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

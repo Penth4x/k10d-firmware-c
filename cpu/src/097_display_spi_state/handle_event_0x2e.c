@@ -8,6 +8,7 @@
 #include "rtos_event_flag.h"
 #include "gpio_pin_driver.h"
 #include "console_uart.h"
+#include "reload_timer_channel.h"
 
 /* WARNING: Instruction at (ram,0x1040fbda) overlaps instruction at (ram,0x1040fbd8)
     */
@@ -64,8 +65,8 @@ code_r0x1040fcca:
     iVar4 = param_1->field_0x6c;
     uVar3 = 10;
   }
-  write_offset_to_object_field(iVar4,uVar3);
-  set_bit0_in_word_at_offset_0x18(param_1->field_0x6c);
+  reload_timer_channel_set_reload_us((ReloadTimerChannel *)(void *)(uintptr_t)iVar4, uVar3);
+  reload_timer_channel_trigger((ReloadTimerChannel *)(void *)(uintptr_t)param_1->field_0x6c);
 code_r0x1040fcd8:
   param_1->field_0x70 = param_1->field_0x70 + 1;
   return 0;

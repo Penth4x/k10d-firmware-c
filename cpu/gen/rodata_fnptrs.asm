@@ -7882,33 +7882,33 @@
 	.SECTION	FP_105a0570, CONST, LOCATE=0x105a0570
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a05c4, CONST, LOCATE=0x105a05c4
-	.DATA.L	_empty_stub_1043c324
+	.DATA.L	_reload_timer_channel_stop_noop
 	.SECTION	FP_105a05cc, CONST, LOCATE=0x105a05cc
-	.DATA.L	_clear_offset_0x18_field
+	.DATA.L	_reload_timer_channel_stop
 	.SECTION	FP_105a05d4, CONST, LOCATE=0x105a05d4
-	.DATA.L	_virtual_call_then_delay_1043c352
+	.DATA.L	_reload_timer_channel_delay_us
 	.SECTION	FP_105a05dc, CONST, LOCATE=0x105a05dc
-	.DATA.L	_virtual_call_then_delay_1043c38c
+	.DATA.L	_reload_timer_channel_delay_ms
 	.SECTION	FP_105a05e4, CONST, LOCATE=0x105a05e4
-	.DATA.L	_configure_object_with_virtual_call
+	.DATA.L	_reload_timer_channel_start_us
 	.SECTION	FP_105a05ec, CONST, LOCATE=0x105a05ec
-	.DATA.L	_dispatch_event_if_below_threshold
+	.DATA.L	_reload_timer_channel_start_ms
 	.SECTION	FP_105a05f4, CONST, LOCATE=0x105a05f4
-	.DATA.L	_forward_bool_to_helper
+	.DATA.L	_reload_timer_channel_is_underflow
 	.SECTION	FP_105a05fc, CONST, LOCATE=0x105a05fc
-	.DATA.L	_call_helper_and_return_one_1043c49e
+	.DATA.L	_reload_timer_channel_clear_underflow
 	.SECTION	FP_105a0604, CONST, LOCATE=0x105a0604
-	.DATA.L	_call_helper_with_zero_arg_1043c4a8
+	.DATA.L	_reload_timer_channel_disable_irq
 	.SECTION	FP_105a060c, CONST, LOCATE=0x105a060c
-	.DATA.L	_return_0x1fc667_stub_1043c4b4
+	.DATA.L	_reload_timer_channel_get_max_ms
 	.SECTION	FP_105a0614, CONST, LOCATE=0x105a0614
-	.DATA.L	_return_0x7c1f07b_stub_1043c4bc
+	.DATA.L	_reload_timer_channel_get_max_us
 	.SECTION	FP_105a061c, CONST, LOCATE=0x105a061c
-	.DATA.L	_call_two_object_methods
+	.DATA.L	_reload_timer_channel_irq_handler
 	.SECTION	FP_105a062c, CONST, LOCATE=0x105a062c
-	.DATA.L	_cls_105a05a0_delete
+	.DATA.L	_reload_timer_channel_delete
 	.SECTION	FP_105a0634, CONST, LOCATE=0x105a0634
-	.DATA.L	_call_two_object_methods
+	.DATA.L	_reload_timer_channel_irq_handler
 	.SECTION	FP_105a063c, CONST, LOCATE=0x105a063c
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0644, CONST, LOCATE=0x105a0644

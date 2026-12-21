@@ -108,6 +108,7 @@
 #include "cpucom_svc_channel.h"
 #include "service_registry.h"
 #include "console_uart.h"
+#include "reload_timer_channel.h"
 
 /* @k10d service_ctrl_new @ 0x1046d362
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a9068; returns param_1)
@@ -325,8 +326,8 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
       timeout = 0x28;
     }
   }
-  write_offset_to_object_field(self->blink_timer_state, timeout);
-  set_bit0_in_word_at_offset_0x18(self->blink_timer_state);
+  reload_timer_channel_set_reload_us((ReloadTimerChannel *)(void *)(uintptr_t)self->blink_timer_state, timeout);
+  reload_timer_channel_trigger((ReloadTimerChannel *)(void *)(uintptr_t)self->blink_timer_state);
 done:
   self->blink_counter = self->blink_counter + 1;
   return 0;

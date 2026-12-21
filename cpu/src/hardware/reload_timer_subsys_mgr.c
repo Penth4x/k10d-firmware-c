@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "object_base.h"
 #include "reload_timer_subsys_mgr.h"
+#include "reload_timer_channel.h"
 #include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -49,57 +50,60 @@ ReloadTimerSubsysMgr *reload_timer_subsys_mgr_get_instance(void)
  * @end */
 uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
 {
-    uint32_t base_cfg[8];
-    uint32_t reload_cfg[9];
+    BaseTimerChannelConfig base_cfg;
+    ReloadTimerChannelConfig reload_cfg;
     void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     uint32_t ret = 0U;
     uint32_t i;
 
-    cpucom_ctx_init(base_cfg);
+    base_timer_channel_config_new(&base_cfg);
     for (i = 0U; i < 2U; i++) {
         uint32_t reg_base = 0x50U + (i * 8U);
-        base_cfg[0] = service_registry_lookup(registry, 0x42U + i);
-        base_cfg[1] = service_registry_lookup(registry, 0x45U + i);
-        base_cfg[2] = reg_base + 6U;
-        base_cfg[3] = reg_base + 0U;
-        base_cfg[4] = reg_base + 4U;
-        base_cfg[5] = reg_base + 2U;
-        base_cfg[6] = 0x8aU + i;
-        base_cfg[7] = 9U + i;
-        drv = (ServiceBase *)(void *)cls_105a04cc_new((cls_105a04cc *)0, base_cfg);
+        base_cfg.pin_a = service_registry_lookup(registry, 0x42U + i);
+        base_cfg.pin_b = service_registry_lookup(registry, 0x45U + i);
+        base_cfg.tmcsr_addr = reg_base + 6U;
+        base_cfg.tmrlr_addr = reg_base + 0U;
+        base_cfg.aux_addr = reg_base + 4U;
+        base_cfg.tmr_addr = reg_base + 2U;
+        base_cfg.service_id = (int32_t)(0x8aU + i);
+        base_cfg.irq_num = 9U + i;
+        drv = (ServiceBase *)(void *)cls_105a04cc_new((cls_105a04cc *)0, (uint32_t *)(void *)&base_cfg);
         self->channels[i] = drv;
         if (drv != (ServiceBase *)0) {
             ret = drv_vcall_init(drv);
         }
     }
 
-    alloc_and_zero_struct_1043c836(reload_cfg);
-    reload_cfg[8] = service_registry_lookup(registry, 0x0cU);
+    alloc_and_zero_struct_1043c836((uint32_t *)(void *)&reload_cfg);
+    reload_cfg.irq_mux = (IrqMuxDriverBase *)(uintptr_t)service_registry_lookup(registry, 0x0cU);
     for (i = 0U; i < 4U; i++) {
         uint32_t mmio_base = 0x5c002000U + (i * 0x10U);
         if (i < 3U) {
-            reload_cfg[0] = service_registry_lookup(registry, 0x28U + i);
+            reload_cfg.pin_a = (void *)(uintptr_t)service_registry_lookup(registry, 0x28U + i);
         } else {
-            reload_cfg[0] = 0U;
+            reload_cfg.pin_a = (void *)0;
             (void)service_registry_lookup(registry, 0x30U);
         }
-        reload_cfg[1] = 0U;
-        reload_cfg[2] = mmio_base + 0x0U;
-        reload_cfg[3] = mmio_base + 0x8U;
-        reload_cfg[4] = mmio_base + 0xcU;
-        reload_cfg[5] = mmio_base + 0x4U;
-        reload_cfg[6] = 0x8cU + i;
-        reload_cfg[7] = 0x2cU + i;
-        drv = (ServiceBase *)(void *)cls_105a05a0_new((cls_105a05a0 *)0, reload_cfg);
+        reload_cfg.pin_b = (void *)0;
+        reload_cfg.tmcsr_reg = (volatile uint16_t *)(uintptr_t)(mmio_base + 0x0U);
+        reload_cfg.tmrlr_reg = (volatile uint32_t *)(uintptr_t)(mmio_base + 0x8U);
+        reload_cfg.aux_reg = (volatile uint32_t *)(uintptr_t)(mmio_base + 0xcU);
+        reload_cfg.tmr_reg = (volatile uint32_t *)(uintptr_t)(mmio_base + 0x4U);
+        reload_cfg.service_id = (int32_t)(0x8cU + i);
+        reload_cfg.irq_num = 0x2cU + i;
+        {
+            ReloadTimerChannel *ch = reload_timer_channel_new((ReloadTimerChannel *)0, &reload_cfg);
+            drv = (ch != (ReloadTimerChannel *)0) ? &ch->base.base.base : (ServiceBase *)0;
+        }
         self->channels[2U + i] = drv;
         if (drv != (ServiceBase *)0) {
             ret = drv_vcall_init(drv);
         }
     }
 
-    free_if_flag_set_1043c874(reload_cfg, 2U);
-    free_if_flag_set_1043c20c(base_cfg, 2U);
+    free_if_flag_set_1043c874((void *)&reload_cfg, 2U);
+    base_timer_channel_config_delete(&base_cfg, 2U);
     return ret;
 }
 
