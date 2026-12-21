@@ -130,7 +130,9 @@ def main() -> int:
         if rc != 0:
             return rc
 
-    files = sorted(glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = k10d_headers.all_c_files(os.path.join(ROOT, 'cpu', 'src'))
     violations = []
     for p in files:
         rel = os.path.relpath(p, ROOT)

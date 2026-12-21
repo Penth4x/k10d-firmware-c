@@ -251,7 +251,7 @@ def main():
             sys.exit(1)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import k10d_headers as K
-    files = sorted(glob.glob(os.path.join(CPU_SRC, "*", "*.c")))
+    files = K.all_c_files(CPU_SRC)
     checked = 0
     hits = []
     for p in files:

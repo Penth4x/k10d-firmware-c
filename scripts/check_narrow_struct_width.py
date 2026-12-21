@@ -223,7 +223,9 @@ def main():
         sys.exit(run_self_test(narrow_fields))
 
     violations = []
-    files = sorted(glob.glob(os.path.join(args.repo, "cpu/src/*/*.c")))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = k10d_headers.all_c_files(os.path.join(args.repo, "cpu", "src"))
     for p in files:
         txt = open(p, errors="ignore").read()
         if "->" not in txt:

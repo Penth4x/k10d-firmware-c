@@ -156,7 +156,9 @@ def main():
     if "--self-test" in sys.argv:
         if not run_self_test():
             sys.exit(1)
-    files = sorted(glob.glob(os.path.join(CPU_SRC, "*", "*.c")))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = k10d_headers.all_c_files(CPU_SRC)
     all_hits = []
     for p in files:
         rel = os.path.relpath(p, ROOT)

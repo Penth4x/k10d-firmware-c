@@ -77,7 +77,9 @@ def main():
     ]
     env = dict(os.environ, TMPDIR=os.environ.get("TMPDIR", "/dev/shm"), LC_ALL="C")
 
-    files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = k10d_headers.all_c_files(os.path.join(root, "cpu", "src"))
     t0 = time.monotonic()
 
     def check_one(path):

@@ -65,8 +65,10 @@ def check_subscript(script_path: str, args: list[str], tag: str) -> tuple[list[s
 
 
 def check_unsigned_char_neg_locals(root: str) -> tuple[list[str], int]:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     src_root = os.path.join(root, "cpu", "src")
-    files = sorted(glob.glob(os.path.join(src_root, "*", "*.c")))
+    files = k10d_headers.all_c_files(src_root)
     errs = []
     decl_re = re.compile(r"(?<!signed\s)(?<!unsigned\s)\bchar\s+([A-Za-z_]\w*)\s*[;=]")
     for path in files:

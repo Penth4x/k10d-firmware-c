@@ -113,7 +113,9 @@ def main() -> int:
         return 1
 
     ret64_syms, ret32_syms = load_funcs_h_ret_widths(root)
-    files = sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c")))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = k10d_headers.all_c_files(os.path.join(root, "cpu", "src"))
 
     violations: list[str] = []
     ret64_defs: list[tuple[str, str]] = []

@@ -53,13 +53,15 @@ def _load_stock_refs(stock_bin):
 def check(root, stock_bin):
     os.environ['K10D_BIN'] = stock_bin
     by_va = collections.defaultdict(list)  # va -> [(kind, nm, rel, is_primary)]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     n_objs = 0
-    for kind, pat in (
-        ('C', 'cpu/src/*/*.c'),
-        ('GEN', 'cpu/gen/*.asm'),
-        ('RT', 'gnu-compat/runtime/*.c'),
+    for kind, fps in (
+        ('C', k10d_headers.all_c_files(os.path.join(root, 'cpu', 'src'))),
+        ('GEN', sorted(glob.glob(os.path.join(root, 'cpu/gen/*.asm')))),
+        ('RT', sorted(glob.glob(os.path.join(root, 'gnu-compat/runtime/*.c')))),
     ):
-        for fp in sorted(glob.glob(os.path.join(root, pat))):
+        for fp in fps:
             rel = os.path.relpath(fp, root)
             with open(fp, errors='replace') as f:
                 txt = f.read()
@@ -165,8 +167,10 @@ def check(root, stock_bin):
             + r')(?![A-Za-z0-9_])'
         )
         live_syms = set()
-        for pat in ('cpu/src/*/*.c', 'cpu/gen/*.asm', 'gnu-compat/*.c', 'gnu-compat/runtime/*.c'):
-            for fp in glob.glob(os.path.join(root, pat)):
+        scan_fps = list(k10d_headers.all_c_files(os.path.join(root, 'cpu', 'src')))
+        for pat in ('cpu/gen/*.asm', 'gnu-compat/*.c', 'gnu-compat/runtime/*.c'):
+            scan_fps.extend(glob.glob(os.path.join(root, pat)))
+        for fp in scan_fps:
                 rel = os.path.relpath(fp, root)
                 with open(fp, errors='replace') as f:
                     txt = f.read()

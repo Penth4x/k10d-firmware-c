@@ -322,7 +322,9 @@ def main():
     total_files = 0
     total_calls = 0
     violations = []
-    for p in sorted(glob.glob(os.path.join(args.repo, "cpu/src/*/*.c"))):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    for p in k10d_headers.all_c_files(os.path.join(args.repo, "cpu", "src")):
         txt = open(p, errors="ignore").read()
         if "set_flg_obj(" not in txt:
             continue

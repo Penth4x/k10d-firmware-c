@@ -18,15 +18,15 @@ def r32(a): o=a-BASE; return struct.unpack(">I", FW[o:o+4])[0]
 def sx8(v): return v-0x100 if v&0x80 else v
 
 VA2NAME={}
-hdr=re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+(0x[0-9a-f]+)')
+hdr=re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+(0x[0-9a-fA-F]+)')
 root=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"cpu","src")
 for dp,_,fns in os.walk(root):
     for fn in fns:
         if fn.endswith(".c") or fn.endswith(".c.handasm"):
-            try: t=open(os.path.join(dp,fn),encoding="latin-1").read(4000)
+            try: t=open(os.path.join(dp,fn),encoding="latin-1").read()
             except OSError: continue
-            m=hdr.search(t)
-            if m: VA2NAME[int(m.group(2),16)]=m.group(1)
+            for m in hdr.finditer(t):
+                VA2NAME[int(m.group(2),16)]=m.group(1)
 def nm(a): return VA2NAME.get(a,"")
 
 def dis1(pc):

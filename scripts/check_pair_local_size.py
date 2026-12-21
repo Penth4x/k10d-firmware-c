@@ -79,8 +79,10 @@ def _iter_function_bodies(txt):
 
 
 def check_tree(root):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     files = sorted(
-        glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))
+        k10d_headers.all_c_files(os.path.join(root, "cpu", "src"))
         + glob.glob(os.path.join(root, "gnu-compat", "runtime", "*.c"))
     )
     findings = []

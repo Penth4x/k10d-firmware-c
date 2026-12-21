@@ -260,7 +260,13 @@ def main():
             old = minus.pop(0)
             for m in re.finditer(r'__frv_reg_unset\((\d)\)', old):
                 by_file.setdefault(cur, []).append((int(m.group(1)), old, l[1:]))
-    name2va = {n: va for n, va, p in K.all_entries(asm=True) if K.entries(p)[0][1] == va}
+    name2va = {}
+    for fn in K.all_c_functions():
+        name2va[fn.c_name] = fn.orig_va
+        name2va.setdefault(fn.orig_name, fn.orig_va)
+    for n, va, p in K.all_entries(c=False, asm=True):
+        if K.entries(p)[0][1] == va:
+            name2va.setdefault(n, va)
     # files those commits CREATED or renamed from .c.handasm (asm forwarders converted to C, 5fdc59d3/35f69e03/56fa7602): they have
     # no '-' lines, but every `param_K` call argument in them was written from a guess
     # (call_helper_if_field_c_nonzero passed param_1; stock passes param_1->field_0xc)

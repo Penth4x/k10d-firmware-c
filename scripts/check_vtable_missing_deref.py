@@ -104,7 +104,9 @@ def main():
     if args.self_test:
         self_test()
 
-    files = sorted(glob.glob(os.path.join(args.src, "*", "*.c")))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    files = k10d_headers.all_c_files(args.src)
     all_hits = []
     for f in files:
         all_hits.extend(scan_text(open(f).read(), os.path.relpath(f, os.path.dirname(os.path.dirname(args.src)))))

@@ -428,7 +428,8 @@ def check_source_mmio_volatile(root: str):
                 )
 
     # 2. Direct literal MMIO dereferences in cpu/src/*/*.c
-    for p in sorted(glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))):
+    import k10d_headers  # local import (scripts dir on sys.path, as in main())
+    for p in k10d_headers.all_c_files(os.path.join(root, "cpu", "src")):
         rel = os.path.relpath(p, root)
         with open(p, encoding="utf-8", errors="replace") as f:
             for lineno, line in enumerate(f, 1):

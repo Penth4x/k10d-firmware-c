@@ -71,6 +71,7 @@ echo ""
 
 echo "[3/40] Running frame_struct.py --check-sizeof (HARD check)..."
 FRAMESZ_RC=0
+python3 "$SCRIPT_DIR/frame_struct.py" --self-test && \
 python3 "$SCRIPT_DIR/frame_struct.py" --check-sizeof | tee "$OUTDIR/check_frame_sizeof.txt" || FRAMESZ_RC=$?
 echo ""
 
@@ -129,6 +130,8 @@ if [ ! -f "$CAND_ELF" ]; then
     HOISTED_RC=1
 else
     FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}" \
+      python3 "$SCRIPT_DIR/check_hoisted_polls.py" --self-test && \
+    FR30_TOOLCHAIN="${FR30_TOOLCHAIN:-/home/memorai/fr30-toolchain}" \
       python3 "$SCRIPT_DIR/check_hoisted_polls.py" "$CAND_ELF" --stock "$STOCK" | tee "$OUTDIR/check_hoisted_polls.txt" || HOISTED_RC=$?
 fi
 echo ""
@@ -181,6 +184,7 @@ fi
 echo ""
 echo "[18/40] Running check_in_stack_params.py (HARD check)..."
 INSTK_RC=0
+python3 "$SCRIPT_DIR/check_in_stack_params.py" --self-test --stock "$STOCK" && \
 python3 "$SCRIPT_DIR/check_in_stack_params.py" --stock "$STOCK" | tee "$OUTDIR/check_in_stack_params.txt" || INSTK_RC=$?
 echo ""
 echo "[19/40] Running check_unrecovered_jumptable.py (HARD check)..."
@@ -189,6 +193,7 @@ python3 "$SCRIPT_DIR/check_unrecovered_jumptable.py" | tee "$OUTDIR/check_unreco
 echo ""
 echo "[20/40] Running check_bogus_param_x.py (HARD check)..."
 PARAMX_RC=0
+python3 "$SCRIPT_DIR/check_bogus_param_x.py" --self-test --stock "$STOCK" && \
 python3 "$SCRIPT_DIR/check_bogus_param_x.py" --stock "$STOCK" | tee "$OUTDIR/check_bogus_param_x.txt" || PARAMX_RC=$?
 echo ""
 echo "[21/40] Running check_merged_tail_gate.py (HARD check)..."
@@ -201,6 +206,7 @@ python3 "$SCRIPT_DIR/check_mmio_loop_loads.py" --stock "$STOCK" --cand "$BIN" --
 echo ""
 echo "[23/40] Running check_signed_compares_gate.py (HARD check)..."
 SIGNCMP_RC=0
+python3 "$SCRIPT_DIR/check_signed_compares.py" --self-test && \
 python3 "$SCRIPT_DIR/check_signed_compares_gate.py" --stock "$STOCK" --elf "$CAND_ELF" --nm "$NM" | tee "$OUTDIR/check_signed_compares_gate.txt" || SIGNCMP_RC=$?
 echo ""
 echo "[24/40] Running check_access_widths_gate.py (HARD check)..."
