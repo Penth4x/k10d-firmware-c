@@ -155,7 +155,7 @@ def check_text(txt: str, rel: str, narrow_fields: dict):
 
     if not st_sites and not ld_sites:
         return []
-    hm = re.search(r"@\s*0x([0-9a-fA-F]+)", txt.splitlines()[0])
+    hm = re.search(r"@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)", txt)
     if not hm:
         return []
     va = int(hm.group(1), 16)
@@ -169,6 +169,17 @@ def check_text(txt: str, rel: str, narrow_fields: dict):
         w = ld_w.get(off, set())
         if "ld" in w and ((sz == 2 and "lduh" not in w) or (sz == 1 and "ldub" not in w)):
             hits.append(("LOAD", rel, hex(va), f"{st}->{fn} ({ty} @ 0x{off:x})", "", sorted(w)))
+    return hits
+
+
+def check_file(path: str, rel: str, narrow_fields: dict):
+    """Scan a (potentially multi-function consolidated) C file per @k10d function."""
+    import k10d_headers
+    hits = []
+    for fn in k10d_headers.iter_c_functions(path):
+        if "->" not in fn.text:
+            continue
+        hits.extend(check_text(fn.text, f"{rel}:{fn.c_name}", narrow_fields))
     return hits
 
 
@@ -196,6 +207,7 @@ cls_105b3cdc * cls_105b3ec0_new(cls_105b3ec0 *param_1)
 
 
 def run_self_test(narrow_fields: dict):
+    import tempfile
     bad_hits = check_text(KNOWN_BAD_EC0_NEW, "fixture/cls_105b3ec0_new_bad.c", narrow_fields)
     good_hits = check_text(KNOWN_GOOD_EC0_NEW, "fixture/cls_105b3ec0_new_good.c", narrow_fields)
     if len(bad_hits) != 2:
@@ -204,7 +216,32 @@ def run_self_test(narrow_fields: dict):
     if len(good_hits) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed cls_105b3ec0_new, got {len(good_hits)}: {good_hits}")
         return 1
-    print("check_narrow_struct_width --self-test: PASS (2/2: cls_105b3ec0_new BAD/GOOD)")
+
+    # Consolidated multi-function file test (line 0 is #include, violation lives in func #2).
+    # Pre-fix line-0 splitlines()[0] silently returned 0 hits on this fixture!
+    preamble = '#include "frv_intrinsics.h"\n#include "funcs.h"\n\n/* @k10d dummy_first @ 0x10400000 */\nvoid dummy_first(void) { return; }\n\n'
+    with tempfile.NamedTemporaryFile("w", suffix=".c", delete=False) as tf_bad, \
+         tempfile.NamedTemporaryFile("w", suffix=".c", delete=False) as tf_good:
+        tf_bad.write(preamble + KNOWN_BAD_EC0_NEW)
+        tf_good.write(preamble + KNOWN_GOOD_EC0_NEW)
+        bad_p, good_p = tf_bad.name, tf_good.name
+    try:
+        mb = check_file(bad_p, "fixture/consolidated_bad.c", narrow_fields)
+        mg = check_file(good_p, "fixture/consolidated_good.c", narrow_fields)
+    finally:
+        os.unlink(bad_p)
+        os.unlink(good_p)
+    if len(mb) != 2:
+        print(f"SELF-TEST FAIL (consolidated multi-func BAD): expected 2 hits, got {len(mb)}: {mb}")
+        return 1
+    if len(mg) != 0:
+        print(f"SELF-TEST FAIL (consolidated multi-func GOOD): expected 0 hits, got {len(mg)}: {mg}")
+        return 1
+
+    print(
+        "check_narrow_struct_width --self-test: PASS (4/4: "
+        "single-func BAD/GOOD + consolidated multi-func #include-line-0 BAD/GOOD)"
+    )
     return 0
 
 
@@ -231,7 +268,7 @@ def main():
         if "->" not in txt:
             continue
         rel = os.path.relpath(p, args.repo)
-        violations.extend(check_text(txt, rel, narrow_fields))
+        violations.extend(check_file(p, rel, narrow_fields))
 
     print(
         f"check_narrow_struct_width: scanned {len(files)} file(s) against "

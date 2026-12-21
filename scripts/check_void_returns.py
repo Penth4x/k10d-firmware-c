@@ -79,16 +79,86 @@ for a in jobs['callees']:
 json.dump(out, sys.stdout)
 '''
 
+def scan_harmful_in_file(path, rel, fset):
+    """Per-function scan of extraout_r4 reads right after calling a void-declared fn in fset."""
+    import k10d_headers
+    harmful = []
+    for fn in k10d_headers.iter_c_functions(path):
+        src = fn.text
+        if 'extraout_r4' not in src:
+            continue
+        b = src.find('{')
+        if b < 0:
+            continue
+        body = src[b:]
+        stmts = re.split(r';', body)
+        for i, st in enumerate(stmts):
+            if 'extraout_r4' not in st or re.match(r'\s*(?:unsigned\s+)?\w+\s*\**\s*extraout_r4\s*$', st):
+                continue
+            prev = next((stmts[j] for j in range(i - 1, max(-1, i - 6), -1) if re.search(r'\b\w+\s*\(', stmts[j])), '')
+            called = [c for c in re.findall(r'\b(\w+)\s*\(', prev) if c in fset]
+            if called:
+                harmful.append((f'{rel}:{fn.c_name}', called[-1]))
+    return harmful
+
+
+def run_self_test():
+    import tempfile
+    import k10d_headers
+    multi_src = (
+        '#include "frv_intrinsics.h"\n'
+        '#include "funcs.h"\n\n'
+        '/* @k10d first_ok @ 0x10400010 */\n'
+        'void first_ok(void) {\n'
+        '  return;\n'
+        '}\n\n'
+        '/* @k10d second_bad @ 0x10400020 */\n'
+        'int second_bad(void) {\n'
+        '  uint extraout_r4;\n'
+        '  void_ret_bug();\n'
+        '  return (int)extraout_r4;\n'
+        '}\n'
+    )
+    with tempfile.NamedTemporaryFile('w', suffix='.c', delete=False) as tf:
+        tf.write(multi_src)
+        p = tf.name
+    try:
+        fns = list(k10d_headers.iter_c_functions(p))
+        harm = scan_harmful_in_file(p, 'fixture/consolidated.c', {'void_ret_bug'})
+    finally:
+        os.unlink(p)
+    if len(fns) != 2 or {f.c_name for f in fns} != {'first_ok', 'second_bad'}:
+        print(f'SELF-TEST FAIL: expected 2 functions via iter_c_functions, got {[(f.c_name, f.rom_va) for f in fns]}')
+        return 1
+    if harm != [('fixture/consolidated.c:second_bad', 'void_ret_bug')]:
+        print(f'SELF-TEST FAIL: expected harmful hit in func #2 second_bad, got {harm}')
+        return 1
+    print('check_void_returns --self-test: PASS (2/2: consolidated multi-func #include-line-0 enumeration + extraout_r4 detection)')
+    return 0
+
+
 def main():
+    import k10d_headers
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--funcs', default=os.path.join(ROOT, TREE, 'include', 'funcs.h'))
+    ap.add_argument('--self-test', action='store_true')
     ap.add_argument('-v', action='store_true')
     a = ap.parse_args()
-    voids = {m.group(1) for m in re.finditer(r'^\s*void\s+(\w+)\s*\(', open(a.funcs, errors='replace').read(), re.M)}
+    if a.self_test:
+        return run_self_test()
+    voids = set()
+    inc_dir = os.path.dirname(a.funcs)
+    hdrs = k10d_headers.all_header_files(inc_dir) if os.path.isdir(inc_dir) else [a.funcs]
+    for hp in hdrs:
+        voids |= {m.group(1) for m in re.finditer(r'^\s*void\s+(\w+)\s*\(', open(hp, errors='replace').read(), re.M)}
     at, path = {}, {}
-    for f in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
-        m = re.search(r'@k10d (\w+) @ 0x([0-9a-f]{8})', open(f, errors='replace').readline())
-        if m: at[m.group(1)] = int(m.group(2), 16); path[m.group(1)] = os.path.relpath(f, ROOT)
+    src_root = os.path.join(ROOT, TREE, 'src')
+    for fn in k10d_headers.all_c_functions(src_root):
+        if fn.rom_va is not None:
+            for nm in {fn.orig_name, fn.c_name}:
+                if nm:
+                    at[nm] = fn.rom_va
+                    path[nm] = os.path.relpath(fn.path, ROOT)
     srt = sorted(set(at.values())); nxt = {x: y for x, y in zip(srt, srt[1:])}
     callers = [(n, v, min(nxt.get(v, v + 0x800) - v, 0x2000)) for n, v in at.items()]
     void_addrs = {at[n]: n for n in voids if n in at}
@@ -112,20 +182,10 @@ def main():
               ('; C callers with extraout_r4: ' + ', '.join(ext[:4]) + (' ...' if len(ext) > 4 else '')) if ext else ''))
         if a.v:
             for c, pc, use in sites[:6]: print('      %s @ 0x%08x (%s)' % (c, pc, use))
-    # the harmful ones: a C caller reads extraout_r4 right after calling such a function
     fset = {n for n, _ in found}
     harmful = []
-    for f in sorted(glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c'))):
-        src = open(f, errors='replace').read()
-        if 'extraout_r4' not in src: continue
-        body = src[src.find('{'):]
-        stmts = re.split(r';', body)
-        for i, st in enumerate(stmts):
-            # skip the declaration ("uint extraout_r4"), not a read that ends a statement ("x = extraout_r4")
-            if 'extraout_r4' not in st or re.match(r'\s*(?:unsigned\s+)?\w+\s*\**\s*extraout_r4\s*$', st): continue
-            prev = next((stmts[j] for j in range(i - 1, max(-1, i - 6), -1) if re.search(r'\b\w+\s*\(', stmts[j])), '')
-            called = [c for c in re.findall(r'\b(\w+)\s*\(', prev) if c in fset]
-            if called: harmful.append((os.path.relpath(f, ROOT), called[-1]))
+    for f in sorted(k10d_headers.all_c_files(src_root)):
+        harmful.extend(scan_harmful_in_file(f, os.path.relpath(f, ROOT), fset))
     harmful = sorted(set(harmful))
     print('\n%d C caller site(s) read extraout_r4 right after calling one of them (the harmful ones):' % len(harmful))
     for f, c in harmful: print('  %-70s after %s' % (f, c))

@@ -167,7 +167,7 @@ def extract_c_set_flg_args(txt: str):
     code = re.sub(r"/\*.*?\*/", " ", txt, flags=re.S)
     code = re.sub(r"//[^\n]*", "", code)
     res = []
-    for m in re.finditer(r"\bset_flg_obj\s*\(", code):
+    for m in re.finditer(r"\b(?:set_flg_obj|rtos_event_flag_set)\s*\(", code):
         pos = m.end()
         depth = 1
         parts = []
@@ -199,9 +199,9 @@ def parse_int_const(s: str):
 
 
 def check_text(txt: str, rel: str):
-    if "set_flg_obj(" not in txt:
+    if "set_flg_obj(" not in txt and "rtos_event_flag_set(" not in txt:
         return 0, []
-    hm = re.search(r"@\s*0x([0-9a-fA-F]+)", txt.splitlines()[0])
+    hm = re.search(r"@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)", txt)
     if not hm:
         return 0, []
     va = int(hm.group(1), 16)
@@ -237,6 +237,20 @@ def check_text(txt: str, rel: str):
     if reasons:
         return len(c_args), [(rel, hex(va), [(hex(a), vs) for a, vs in stock_calls], c_args, reasons)]
     return len(c_args), []
+
+
+def check_file(path: str, rel: str):
+    """Scan a (potentially multi-function consolidated) C file per @k10d function."""
+    import k10d_headers
+    total_calls = 0
+    hits = []
+    for fn in k10d_headers.iter_c_functions(path):
+        if "set_flg_obj(" not in fn.text and "rtos_event_flag_set(" not in fn.text:
+            continue
+        n, h = check_text(fn.text, f"{rel}:{fn.c_name}")
+        total_calls += n
+        hits.extend(h)
+    return total_calls, hits
 
 
 KNOWN_BAD_ZERO_OR_ONE = """/* @k10d set_flag_if_param2_zero_or_one @ 0x104ceafe */
@@ -287,6 +301,7 @@ uint32_t set_flag_on_event_code(cls_105b4070 *param_1, int param_2)
 
 
 def run_self_test():
+    import tempfile
     cases = [
         ("set_flag_if_param2_zero_or_one BAD", KNOWN_BAD_ZERO_OR_ONE, True),
         ("set_flag_if_param2_zero_or_one GOOD", KNOWN_GOOD_ZERO_OR_ONE, False),
@@ -299,9 +314,44 @@ def run_self_test():
         if failed != expect_fail:
             print(f"SELF-TEST FAIL ({label}): expected fail={expect_fail}, got hits={hits}")
             return 1
+
+    # Consolidated multi-function file test (line 0 is #include, violations live in funcs #2 and #3,
+    # exercising BOTH set_flg_obj and rtos_event_flag_set through k10d_headers.iter_c_functions).
+    # Pre-fix line-0 splitlines()[0] silently returned 0 hits on this fixture!
+    header_preamble = '#include "frv_intrinsics.h"\n#include "funcs.h"\n\n/* @k10d dummy_first @ 0x10400000 */\nvoid dummy_first(void) { return; }\n\n'
+    multi_bad = (
+        header_preamble
+        + KNOWN_BAD_ZERO_OR_ONE
+        + "\n"
+        + KNOWN_BAD_EVENT_CODE.replace("set_flg_obj(", "rtos_event_flag_set(")
+    )
+    multi_good = (
+        header_preamble
+        + KNOWN_GOOD_ZERO_OR_ONE
+        + "\n"
+        + KNOWN_GOOD_EVENT_CODE.replace("set_flg_obj(", "rtos_event_flag_set(")
+    )
+    with tempfile.NamedTemporaryFile("w", suffix=".c", delete=False) as tf_bad, \
+         tempfile.NamedTemporaryFile("w", suffix=".c", delete=False) as tf_good:
+        tf_bad.write(multi_bad)
+        tf_good.write(multi_good)
+        bad_path, good_path = tf_bad.name, tf_good.name
+    try:
+        n_bad, h_bad = check_file(bad_path, "fixture/consolidated_bad.c")
+        n_good, h_good = check_file(good_path, "fixture/consolidated_good.c")
+    finally:
+        os.unlink(bad_path)
+        os.unlink(good_path)
+    if len(h_bad) != 2 or n_bad != 2:
+        print(f"SELF-TEST FAIL (consolidated multi-func BAD): expected 2 hits / 2 calls, got {len(h_bad)} / {n_bad}: {h_bad}")
+        return 1
+    if len(h_good) != 0 or n_good != 4:
+        print(f"SELF-TEST FAIL (consolidated multi-func GOOD): expected 0 hits / 4 calls, got {len(h_good)} / {n_good}: {h_good}")
+        return 1
+
     print(
-        "check_set_flg_patterns --self-test: PASS (4/4: "
-        "set_flag_if_param2_zero_or_one & set_flag_on_event_code BAD/GOOD)"
+        "check_set_flg_patterns --self-test: PASS (6/6: "
+        "single-func BAD/GOOD + consolidated multi-func #include-line-0 BAD/GOOD incl rtos_event_flag_set)"
     )
     return 0
 
@@ -326,17 +376,17 @@ def main():
     import k10d_headers
     for p in k10d_headers.all_c_files(os.path.join(args.repo, "cpu", "src")):
         txt = open(p, errors="ignore").read()
-        if "set_flg_obj(" not in txt:
+        if "set_flg_obj(" not in txt and "rtos_event_flag_set(" not in txt:
             continue
         rel = os.path.relpath(p, args.repo)
-        n, hits = check_text(txt, rel)
+        n, hits = check_file(p, rel)
         if n:
             total_files += 1
             total_calls += n
             violations.extend(hits)
 
     print(
-        f"check_set_flg_patterns: {total_calls} set_flg_obj call(s) across "
+        f"check_set_flg_patterns: {total_calls} set_flg_obj/rtos_event_flag_set call(s) across "
         f"{total_files} file(s), {len(violations)} violation(s)"
     )
     for rel, hva, sc, ca, r in violations:
