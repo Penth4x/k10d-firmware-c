@@ -3361,11 +3361,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a020c_delete
+	.DATA.L	_app_main_boot_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_appmain_init_method1
+	.DATA.L	_app_main_boot_mgr_init_all
 	.DATA.L	0x00000000
-	.DATA.L	_appmain_init_method2
+	.DATA.L	_app_main_boot_mgr_start_all
 	.SECTION	VT_105a023c, CONST, LOCATE=0x105a023c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -7836,9 +7836,9 @@
 	.SECTION	FP_105a0208, CONST, LOCATE=0x105a0208
 	.DATA.L	_free_object_if_flag_set_104393f2
 	.SECTION	FP_105a0230, CONST, LOCATE=0x105a0230
-	.DATA.L	_empty_stub_10438b26
+	.DATA.L	_app_main_boot_mgr_stop_noop
 	.SECTION	FP_105a0238, CONST, LOCATE=0x105a0238
-	.DATA.L	_appmain_init_method3
+	.DATA.L	_app_main_boot_mgr_launch_all
 	.SECTION	FP_105a0260, CONST, LOCATE=0x105a0260
 	.DATA.L	_empty_stub_104397c6
 	.SECTION	FP_105a0270, CONST, LOCATE=0x105a0270
