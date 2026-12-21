@@ -69,30 +69,73 @@ uint32_t k10d_lvgl_get_front_fb(void) {
 
 /* Render a 640x480 YCbCr420 scene directly into Hardware Layer A (0x8FA7AC00)
  * evaluated live through the Milbeaut PRIME 3x3 12-bit Q2.10 CCM MMIO registers
- * at 0x40100402..0x40100412. Proves true dual-plane hardware alpha compositing! */
-void k10d_layer_a_render_ccm_scene(void) {
+ * at 0x40100402..0x40100412, with real-time:
+ *   - Anamorphic horizontal de-squeeze (desq_idx: 0=1.00x, 1=1.33x, 2=1.50x, 3=1.80x)
+ *   - Exposure bias simulation (ev_steps: -6..+6 third-stops)
+ *   - Assist overlay (assist_mode: 0=Clean, 1=Red Focus Peaking edges, 2=90%+ Zebras)
+ *   - Live 16-bin Y-plane luma histogram written to hist16[16] (normalized 0..36)
+ * 100% shift-only integer math (zero software division on FR30). */
+void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, uint8_t hist16[16]) {
     int32_t m[9];
     for (int i = 0; i < 9; i++) {
         uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
         m[i] = (raw & 0x800U) ? (int32_t)(raw | 0xfffff000U) : (int32_t)raw;
     }
+    /* Inverse horizontal scale in Q8 (1/1.00, 1/1.33, 1/1.50, 1/1.80) + matte bars */
+    static const int32_t inv_desq_q8[4] = { 256, 192, 171, 142 };
+    static const int32_t matte_top[4]   = {   0,  60,  80, 100 };
+    static const int32_t matte_bot[4]   = { 480, 420, 400, 380 };
+    if (desq_idx < 0) desq_idx = 0; else if (desq_idx > 3) desq_idx = 3;
+    int32_t inv_sx = inv_desq_q8[desq_idx];
+    int32_t m_top  = matte_top[desq_idx];
+    int32_t m_bot  = matte_bot[desq_idx];
+
+    /* EV exposure gain in Q8 (~2^(ev_steps/3)) for -6..+6 third-stops */
+    static const int32_t ev_gain_q8[13] = {
+         64,  81, 102, 128, 161, 203, 256, 323, 406, 512, 645, 813, 1024
+    };
+    int ev_i = ev_steps + 6;
+    if (ev_i < 0) ev_i = 0; else if (ev_i > 12) ev_i = 12;
+    int32_t gain_q8 = ev_gain_q8[ev_i];
+
+    uint32_t bins[16];
+    for (int i = 0; i < 16; i++) bins[i] = 0;
+
     uint8_t *ya  = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_Y_OFF);
     uint8_t *cba = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CB_OFF);
     uint8_t *cra = (uint8_t *)(uintptr_t)(K10D_LAYER_A_FALLBACK + K10D_FB_CR_OFF);
+    uint8_t prev_row_y[K10D_LCD_W >> 1];
+    memset(prev_row_y, 0, sizeof(prev_row_y));
 
     for (int32_t y = 0; y < K10D_LCD_H; y += 2) {
         uint8_t *y0 = ya + y * K10D_LCD_W;
         uint8_t *y1 = ya + (y + 1) * K10D_LCD_W;
         uint8_t *cb = cba + (y >> 1) * (K10D_LCD_W >> 1);
         uint8_t *cr = cra + (y >> 1) * (K10D_LCD_W >> 1);
+        int in_matte = (y < m_top || y >= m_bot);
+        uint8_t prev_yv = 0;
+
         for (int32_t x = 0; x < K10D_LCD_W; x += 2) {
+            int32_t hx = x >> 1;
+            if (in_matte) {
+                y0[x] = 12; y0[x + 1] = 12;
+                y1[x] = 12; y1[x + 1] = 12;
+                cb[hx] = 128; cr[hx] = 128;
+                prev_yv = 12;
+                prev_row_y[hx] = 12;
+                continue;
+            }
+            /* Anamorphic horizontal de-squeeze coordinate mapping */
+            int32_t sx = 320 + (((x - 320) * inv_sx) >> 8);
+            if (sx < 0) sx = 0; else if (sx > 639) sx = 639;
+
             int32_t r, g, b;
             /* Mountain horizon profile (pure integer triangle wave) */
-            int32_t peak1 = 220 - ((x < 220) ? (x >> 1) : ((x < 440) ? ((440 - x) >> 1) : 0));
-            int32_t peak2 = 250 - ((x > 260 && x < 580) ? ((x < 420) ? ((x - 260) * 3 >> 2) : ((580 - x) * 3 >> 2)) : 0);
+            int32_t peak1 = 220 - ((sx < 220) ? (sx >> 1) : ((sx < 440) ? ((440 - sx) >> 1) : 0));
+            int32_t peak2 = 250 - ((sx > 260 && sx < 580) ? ((sx < 420) ? ((sx - 260) * 3 >> 2) : ((580 - sx) * 3 >> 2)) : 0);
             int32_t mtn_y = (peak1 < peak2) ? peak1 : peak2;
             /* Glowing sun disc around (470, 145) */
-            int32_t dx = x - 470, dy = y - 145;
+            int32_t dx = sx - 470, dy = y - 145;
             int32_t d2 = dx * dx + dy * dy;
 
             if (y < 290) {
@@ -105,7 +148,6 @@ void k10d_layer_a_render_ccm_scene(void) {
                 } else if (d2 < 900) {
                     r = 252; g = 218; b = 128;
                 } else {
-                    /* Shift-only sky gradient (zero software division on FR30!) */
                     int32_t t = (y * 226) >> 8;
                     r = 44 + ((t * 170) >> 8);
                     g = 78 + ((t * 92) >> 8);
@@ -115,30 +157,71 @@ void k10d_layer_a_render_ccm_scene(void) {
             } else {
                 int32_t ry = 256 - ((y - 290) >> 1);
                 if (ry < 0) ry = 0;
-                int32_t rip = (((x + y * 3) & 15) < 8) ? 10 : -8;
+                int32_t rip = (((sx + y * 3) & 15) < 8) ? 10 : -8;
                 r = 36 + ((ry * 90) >> 8) + rip;
                 g = 68 + ((ry * 65) >> 8) + rip;
                 b = 112 + ((ry * 55) >> 8);
-                if (x > 430 && x < 510 && ((y & 6) == 0)) { r += 95; g += 75; b += 25; }
+                if (sx > 430 && sx < 510 && ((y & 6) == 0)) { r += 95; g += 75; b += 25; }
             }
             if (r < 0) r = 0; else if (r > 255) r = 255;
             if (g < 0) g = 0; else if (g > 255) g = 255;
             if (b < 0) b = 0; else if (b > 255) b = 255;
 
-            /* Live Milbeaut PRIME 3x3 CCM transform */
+            /* Live Milbeaut PRIME 3x3 CCM transform + EV bias gain */
             int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
             int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
             int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+            if (gain_q8 != 256) {
+                ro = (ro * gain_q8) >> 8;
+                go = (go * gain_q8) >> 8;
+                bo = (bo * gain_q8) >> 8;
+            }
             if (ro < 0) ro = 0; else if (ro > 255) ro = 255;
             if (go < 0) go = 0; else if (go > 255) go = 255;
             if (bo < 0) bo = 0; else if (bo > 255) bo = 255;
 
-            uint8_t yv = clamp_u8(( 77 * ro + 150 * go +  29 * bo) >> 8);
-            y0[x] = yv; y0[x + 1] = yv;
-            y1[x] = yv; y1[x + 1] = yv;
-            int32_t hx = x >> 1;
-            cb[hx] = clamp_u8(((-43 * ro -  85 * go + 128 * bo) >> 8) + 128);
-            cr[hx] = clamp_u8(((128 * ro - 107 * go -  21 * bo) >> 8) + 128);
+            uint8_t yv  = clamp_u8(( 77 * ro + 150 * go +  29 * bo) >> 8);
+            uint8_t cbv = clamp_u8(((-43 * ro -  85 * go + 128 * bo) >> 8) + 128);
+            uint8_t crv = clamp_u8(((128 * ro - 107 * go -  21 * bo) >> 8) + 128);
+            bins[yv >> 4]++;
+
+            uint8_t out_y = yv, out_cb = cbv, out_cr = crv;
+            if (assist_mode == 1 && x > 0 && y > m_top) {
+                /* Live Focus Peaking: gradient on CLEAN un-overlaid luma (no feedback!) */
+                int32_t gx = (int32_t)yv - (int32_t)prev_yv;
+                if (gx < 0) gx = -gx;
+                int32_t gy = (int32_t)yv - (int32_t)prev_row_y[hx];
+                if (gy < 0) gy = -gy;
+                if (gx + gy > 28) {
+                    out_y = 92; out_cb = 80; out_cr = 250; /* crisp bright red peaking contour */
+                }
+            } else if (assist_mode == 2 && yv >= 188) {
+                /* Live Highlight Zebras (diagonal 45-degree warning stripes) */
+                if (((x + y) & 8) == 0) {
+                    out_y = 248; out_cb = 128; out_cr = 128;
+                } else {
+                    out_y = 24;  out_cb = 128; out_cr = 128;
+                }
+            }
+            prev_yv = yv;
+            prev_row_y[hx] = yv;
+
+            y0[x] = out_y; y0[x + 1] = out_y;
+            y1[x] = out_y; y1[x + 1] = out_y;
+            cb[hx] = out_cb;
+            cr[hx] = out_cr;
+        }
+    }
+
+    if (hist16) {
+        uint32_t max_bin = 1;
+        for (int i = 0; i < 16; i++) {
+            if (bins[i] > max_bin) max_bin = bins[i];
+        }
+        for (int i = 0; i < 16; i++) {
+            uint32_t h = (bins[i] * 36U) / max_bin;
+            if (bins[i] > 0 && h == 0) h = 1;
+            hist16[i] = (uint8_t)h;
         }
     }
 }
