@@ -1100,6 +1100,22 @@ static int l_ui_label(lua_State *L) {
     return 1;
 }
 
+static int l_ui_label_center(lua_State *L) {
+    const char *txt = luaL_checkstring(L, 1);
+    int32_t y = (int32_t)luaL_checkinteger(L, 2);
+    uint32_t color = (uint32_t)luaL_optinteger(L, 3, 0xF0F0F0);
+    int32_t fsz = (int32_t)luaL_optinteger(L, 4, 16);
+    lv_obj_t *lbl = lv_label_create(lv_screen_active());
+    lv_label_set_text(lbl, txt);
+    lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
+    if (fsz >= 20) lv_obj_set_style_text_font(lbl, &lv_font_montserrat_20, 0);
+    else if (fsz <= 14) lv_obj_set_style_text_font(lbl, &lv_font_montserrat_14, 0);
+    else lv_obj_set_style_text_font(lbl, &lv_font_montserrat_16, 0);
+    lv_obj_align(lbl, LV_ALIGN_TOP_MID, 0, y);
+    lua_pushlightuserdata(L, lbl);
+    return 1;
+}
+
 static int l_ui_bar(lua_State *L) {
     int32_t x = (int32_t)luaL_checkinteger(L, 1);
     int32_t y = (int32_t)luaL_checkinteger(L, 2);
@@ -1169,8 +1185,9 @@ static const luaL_Reg k10d_ui_lib[] = {
     {"clear",  l_ui_clear},
     {"set_bg", l_ui_set_bg},
     {"box",    l_ui_box},
-    {"label",  l_ui_label},
-    {"bar",    l_ui_bar},
+    {"label",        l_ui_label},
+    {"label_center", l_ui_label_center},
+    {"bar",          l_ui_bar},
     {"render", l_ui_render},
     {NULL, NULL}
 };
@@ -1182,7 +1199,9 @@ static const luaL_Reg k10d_ui_lib[] = {
  *   - Wired to live CameraSettingsStore + live K10D keypad & e-dials!
  */
 static const char K10D_STOCK_MENUS_LUA[] =
-"local screen = 'menu'\n"
+"local screen = 'splash'\n"
+"local splash_step = 1\n"
+"local splash_has_bmp = false\n"
 "local tab_idx = 1\n"
 "local row_idx = 1\n"
 "\n"
@@ -1879,8 +1898,70 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.render()\n"
 "end\n"
 "\n"
+"local function draw_splash()\n"
+"  ui.clear()\n"
+"  local pct = math.min(100, splash_step * 25)\n"
+"  local stages = {\n"
+"    'Init Milbeaut M-4 PRIME & Companion CPU...',\n"
+"    'Mounting FAT SD Card & Loading Profiles...',\n"
+"    'Applying PRIME 3x3 CCM Hardware LUT...',\n"
+"    'Ready - Press any key to continue'\n"
+"  }\n"
+"  local stxt = stages[splash_step] or stages[4]\n"
+"  if splash_has_bmp then\n"
+"    ui.set_bg(0xFF00FF) -- 0xF81F -> transparent alpha over C:\\SPLASH.BMP on Layer A!\n"
+"    ui.box(0, 0, 640, 44, 0x080810, 0xD49B2A, 0, 1)\n"
+"    ui.label('PENTH4X   |   FREE YOUR PERSPECTIVES', 16, 12, 0xFFFFFF, 16)\n"
+"    ui.label('C:\\\\SPLASH.BMP', 500, 12, 0xF5C76B, 14)\n"
+"    ui.box(0, 412, 640, 68, 0x080810, 0x3A404D, 0, 1)\n"
+"    ui.label(stxt, 24, 422, 0xD0D7E2, 14)\n"
+"    ui.bar(24, 448, 592, 12, pct, 0xF5A623)\n"
+"    ui.render()\n"
+"    return\n"
+"  end\n"
+"  ui.set_bg(0x070A0F)\n"
+"  -- Outer studio frame with subtle gold corner accents\n"
+"  ui.box(16, 16, 608, 448, 0x0E131C, 0x263042, 10, 2)\n"
+"  ui.box(16, 16, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(16, 16, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(596, 16, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(621, 16, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(16, 461, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(16, 436, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(596, 461, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  ui.box(621, 436, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  -- Geometric Pentax DSLR Pentaprism + Lens Mount Emblem\n"
+"  ui.box(276, 44, 88, 22, 0x1A2230, 0xD49B2A, 4, 2)\n"
+"  ui.box(242, 62, 156, 88, 0x151C28, 0xD49B2A, 10, 2)\n"
+"  ui.box(254, 72, 20, 8, 0xF5A623, 0xF5A623, 2, 0)\n"
+"  ui.box(366, 72, 18, 10, 0x2E8B57, 0x7ED321, 2, 1)\n"
+"  ui.box(286, 72, 68, 68, 0x0B0F17, 0xF5C76B, 34, 3)\n"
+"  ui.box(298, 84, 44, 44, 0x142238, 0x38BDF8, 22, 2)\n"
+"  ui.box(310, 96, 20, 20, 0x091322, 0x7ED321, 10, 2)\n"
+"  ui.box(316, 102, 8, 8, 0xF5C76B, 0xF5C76B, 4, 0)\n"
+"  -- Title & Branding (mathematically centered!)\n"
+"  ui.label_center('P  E  N  T  H  4  X', 164, 0xFFFFFF, 20)\n"
+"  ui.label_center('FREE YOUR PERSPECTIVES', 196, 0xF5C76B, 16)\n"
+"  ui.box(160, 226, 320, 2, 0xD49B2A, 0xD49B2A, 0, 0)\n"
+"  -- Live Boot Telemetry Card\n"
+"  local lens = m42_lenses[m42_idx]\n"
+"  local fkb, tkb = cam.sd_free_kb()\n"
+"  local sd_str = (tkb > 0) and (tostring(fkb) .. ' / ' .. tostring(tkb) .. ' KB free') or 'No SD Card'\n"
+"  ui.box(64, 244, 512, 120, 0x131924, 0x2D3748, 8, 1)\n"
+"  ui.label('K10D Open FW ' .. cam.fw_version() .. '  |  FR30 / PRIME  |  LVGL 9 + Lua 5.4', 84, 258, 0xE5E9F0, 14)\n"
+"  ui.label('Lens: ' .. lens.name .. ' @ F' .. lens.stops[lens.stop_i] .. '   |   LUT: ' .. recipes[recipe_idx].name, 84, 286, 0x88C0D0, 14)\n"
+"  ui.label('SD: ' .. sd_str .. '   |   ' .. tostring(#shot_lines) .. ' shots logged', 84, 314, 0x7ED321, 14)\n"
+"  ui.label('Drop C:\\\\SPLASH.BMP or C:\\\\LUA\\\\MENU.LUA on SD to customize', 84, 340, 0x64748B, 14)\n"
+"  -- Animated Boot Progress Bar\n"
+"  ui.label(stxt, 64, 380, 0xD0D7E2, 14)\n"
+"  ui.bar(64, 406, 512, 14, pct, 0xF5A623)\n"
+"  ui.label_center('Any key to skip  |  M: Menu  I: Info  D: Preview  Backspace: Photos', 432, 0x9AA5B4, 14)\n"
+"  ui.render()\n"
+"end\n"
+"\n"
 "function on_draw()\n"
-"  if screen == 'info' then draw_info()\n"
+"  if screen == 'splash' then draw_splash()\n"
+"  elseif screen == 'info' then draw_info()\n"
 "  elseif screen == 'fn' then draw_fn()\n"
 "  elseif screen == 'sd' then draw_sd_browser()\n"
 "  elseif screen == 'm42' then draw_m42_menu()\n"
@@ -1938,7 +2019,24 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "end\n"
 "\n"
+"function on_tick()\n"
+"  if screen == 'splash' then\n"
+"    if splash_step < 4 then\n"
+"      splash_step = splash_step + 1\n"
+"      on_draw()\n"
+"    else\n"
+"      screen = 'info'\n"
+"      on_draw()\n"
+"    end\n"
+"  end\n"
+"end\n"
+"\n"
 "function on_input(ev)\n"
+"  if screen == 'splash' then\n"
+"    screen = ev.menu and 'menu' or 'info'\n"
+"    on_draw()\n"
+"    return\n"
+"  end\n"
 "  if ev.shutter_full then\n"
 "    trigger_shutter_capture()\n"
 "    if screen ~= 'preview' then screen = 'info' end\n"
@@ -2187,6 +2285,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "load_lab_lut()\n"
 "load_recipe_state()\n"
 "load_shot_log()\n"
+"if cam.load_bmp_layer_a('C:\\\\SPLASH.BMP') then splash_has_bmp = true end\n"
 "on_draw()\n";
 
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {
@@ -2259,8 +2358,21 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     }
 
     /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' at ~200 Hz (5 ms) */
+    uint32_t ui_tick_div = 0;
     for (;;) {
         check_kernel_call_success_10459fea(5);
+        ui_tick_div++;
+        if (ui_tick_div >= 24U) {
+            ui_tick_div = 0;
+            lua_getglobal(L, "on_tick");
+            if (lua_isfunction(L, -1)) {
+                if (lua_pcall(L, 0, 0, 0) != LUA_OK) {
+                    lua_pop(L, 1);
+                }
+            } else {
+                lua_pop(L, 1);
+            }
+        }
         /* Hot-load C:\LUA\MENU.LUA or C:\MENU.LUA once SD card finishes mounting after boot */
         if (!loaded_sd && sd_probe_tries < 60) {
             sd_probe_tries++;
