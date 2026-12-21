@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "osd_blitter.h"
 
 uint32_t * allocate_and_init_object_1052ba8e(uint32_t *obj_buf)
@@ -25,10 +26,10 @@ uint32_t * allocate_and_init_object_1052ba8e(uint32_t *obj_buf)
   if ((obj_buf != (uint32_t *)0x0) ||
      (obj_buf = (uint32_t *)heap_alloc((void *)0xc), obj_buf != (uint32_t *)0x0)) {
     obj_buf[0] = 0;
-    cls_105a2be0_new((cls_105a2be0 *)(obj_buf + 1));
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(obj_buf + 1)));
     sensor_ptr = osd_blitter_get_sensor();
     obj_buf[0] = ((uint32_t *)sensor_ptr)[1];
-    forward_three_args_to_helper_10459d64((cls_105a2be0 *)(obj_buf + 1), 1, 0x1f);
+    rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(obj_buf + 1)), 1, 0x1f);
   }
   return obj_buf;
 }

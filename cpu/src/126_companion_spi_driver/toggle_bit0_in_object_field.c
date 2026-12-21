@@ -5,13 +5,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void toggle_bit0_in_object_field(uint32_t *param_1,int param_2)
 
 {
   byte bVar1;
   
-  call_kernel_with_short_id(param_1);
+  rtos_mutex_lock((RtosMutex *)(void *)param_1);
   DAT_00000300 = 0;
   if (param_2 == 0) {
     bVar1 = *(byte *)(param_1[2] + 0x28) & 0xfe;
@@ -21,6 +22,6 @@ void toggle_bit0_in_object_field(uint32_t *param_1,int param_2)
   }
   DAT_00000300 = 0;
   *(byte *)(param_1[2] + 0x28) = bVar1;
-  check_kernel_call_success_10459d88(param_1);
+  rtos_mutex_unlock((RtosMutex *)(void *)param_1);
   return;
 }

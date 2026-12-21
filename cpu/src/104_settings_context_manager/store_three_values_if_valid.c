@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -23,7 +24,7 @@ uint32_t store_three_values_if_valid(uint32_t *param_1,int param_2,int param_3,u
   
   uVar1 = 0;
   if ((param_2 != 0) && (param_3 != 0)) {
-    twai_sem_obj(param_1,_DAT_105a2bf0/*ROM*/);
+    rtos_semaphore_wait_timed((RtosSemaphore *)(void *)param_1, _DAT_105a2bf0/*ROM*/);
     param_1[2] = param_2;
     param_1[3] = param_3;
     param_1[4] = param_4;

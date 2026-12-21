@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "rtos_msg_task.h"
 
 void cls_1059efac_delete(cls_1059efac *param_1,uint param_2)
@@ -24,8 +25,8 @@ void cls_1059efac_delete(cls_1059efac *param_1,uint param_2)
     param_1->field_0x7c = (uintptr_t)((void *)0x1059ef9c/*ROM*/);
     param_1->field_0x68 = 0x1059ef9c/*ROM*/;
     param_1->field_0x54 = 0x1059ef9c/*ROM*/;
-    cls_105a2bf8_delete(&param_1->field_0x28,2);
-    cls_105a2bf8_delete(&param_1->field_0x20,2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->field_0x28, 2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->field_0x20, 2);
     rtos_msg_task_delete((RtosMsgTask *)&param_1->field_0x4,0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {

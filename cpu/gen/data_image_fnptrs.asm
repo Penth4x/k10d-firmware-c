@@ -474,7 +474,7 @@
 	.SECTION	DP_1001e1a4, CONST, LOCATE=0x1001e1a4
 	.DATA.L	_cls_105a2af8_delete
 	.SECTION	DP_1001e1b4, CONST, LOCATE=0x1001e1b4
-	.DATA.L	_cls_105a2be0_delete
+	.DATA.L	_rtos_mutex_delete
 	.SECTION	DP_1001e1c8, CONST, LOCATE=0x1001e1c8
 	.DATA.L	_ui_screen_mgr_delete
 	.SECTION	DP_1001e1dc, CONST, LOCATE=0x1001e1dc

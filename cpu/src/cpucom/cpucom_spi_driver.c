@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "cpucom_msg.h"
@@ -164,7 +165,7 @@ void cpucom_spi_driver_reset_hw(CpucomSpiDriver *self)
 {
   int vtbl_ptr;
 
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   write_three_words_to_param(self->spi_hw);
   invoke_object_method_at_offset_0x14(self->spi_hw);
   call_subobject_method_at_offset_0x14_10440724(self->spi_hw);
@@ -195,7 +196,7 @@ void cpucom_spi_driver_reset_hw(CpucomSpiDriver *self)
   vtbl_ptr = *(int *)((char *)self->timer_hw + 4);
   ((vtbl_entry *)vtbl_ptr)[5].fn((char *)self->timer_hw + (int)((vtbl_entry *)vtbl_ptr)[5].adj);
 
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_spi_driver_shutdown_hw @ 0x10465834
@@ -289,7 +290,7 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
   uint rx_len;
   int vtbl_ptr;
 
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   vtbl_ptr = *(int *)((char *)self->gpio_req + 4);
   (((vtbl_entry *)vtbl_ptr)[12].fn)((char *)self->gpio_req + (int)((vtbl_entry *)vtbl_ptr)[12].adj);
   cpucom_spi_set_phase(self, 0);
@@ -368,7 +369,7 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
   cpucom_spi_timer_stop(self);
   vtbl_ptr = *(int *)((char *)self->gpio_req + 4);
   (((vtbl_entry *)vtbl_ptr)[13].fn)((char *)self->gpio_req + (int)((vtbl_entry *)vtbl_ptr)[13].adj, 1);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
   return cpucom_spi_get_error(self);
 }
 
@@ -876,9 +877,9 @@ void cpucom_spi_hw_op_14_b(CpucomSpiDriver *self)
  * @end */
 void cpucom_spi_cs_deassert(CpucomSpiDriver *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_spi_cs_assert @ 0x104660da
@@ -896,9 +897,9 @@ void cpucom_spi_cs_deassert(CpucomSpiDriver *self)
  * @end */
 void cpucom_spi_cs_assert(CpucomSpiDriver *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_spi_cs_set_mode @ 0x1046610a
@@ -916,9 +917,9 @@ void cpucom_spi_cs_assert(CpucomSpiDriver *self)
  * @end */
 void cpucom_spi_cs_set_mode(CpucomSpiDriver *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_cs);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_spi_req_is_low @ 0x1046613a

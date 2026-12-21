@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
@@ -83,14 +84,14 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
   iVar9 = get_field_at_offset_0x28(param_1);
   if (iVar9 == 0) {
     puVar5 = (uint32_t *)(param_1 + 0x60);
-    call_kernel_with_short_id(puVar5);
+    rtos_mutex_lock((RtosMutex *)(void *)puVar5);
     *(uint8_t *)(param_1 + 0x81) = 1;
     iVar9 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
     if (iVar9 != 0) {
       if (*(char *)(iVar9 + 0x2d) != '\0') {
         *(uint8_t *)(param_1 + 0x81) = 0;
 code_r0x1050b9be:
-        check_kernel_call_success_10459d88(puVar5);
+        rtos_mutex_unlock((RtosMutex *)(void *)puVar5);
         goto code_r0x1050bf32;
       }
       uVar10 = test_mode_config_singleton();
@@ -233,7 +234,7 @@ code_r0x1050b9be:
         iVar6 = FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
         if (iVar9 != iVar6) {
           *(uint8_t *)(param_1 + 0x81) = 0;
-          check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));
+          rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
           virtual_destructor_free_10428222(&_cfg_6c.iStack_24,2);
           goto code_r0x1050bf32;
         }
@@ -245,7 +246,7 @@ code_r0x1050b9be:
       }
     }
     *(uint8_t *)(param_1 + 0x81) = 0;
-    check_kernel_call_success_10459d88(puVar5);
+    rtos_mutex_unlock((RtosMutex *)(void *)puVar5);
   }
   else {
 code_r0x1050bf32:

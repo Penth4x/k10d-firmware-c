@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "osd_display_driver.h"
 
 void display_on_locked(uint32_t *param_1)
@@ -17,11 +18,11 @@ void display_on_locked(uint32_t *param_1)
 {
   int iVar1;
   
-  call_kernel_with_short_id(param_1 + 1);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)(param_1 + 1));
   iVar1 = osd_display_driver_is_on((OsdDisplayDriver *)(uintptr_t)(*param_1));
   if (iVar1 == 0) {
     osd_display_driver_enable((OsdDisplayDriver *)(uintptr_t)(*param_1));
   }
-  check_kernel_call_success_10459d88(param_1 + 1);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)(param_1 + 1));
   return;
 }

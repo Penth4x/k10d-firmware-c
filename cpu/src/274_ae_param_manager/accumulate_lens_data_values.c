@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void accumulate_lens_data_values(int param_1,int param_2)
 
@@ -30,7 +31,7 @@ void accumulate_lens_data_values(int param_1,int param_2)
   int iVar8;
   
   if (param_2 != 0) {
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x344));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x344)));
   }
   iVar6 = 0;
   iVar4 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
@@ -90,7 +91,7 @@ void accumulate_lens_data_values(int param_1,int param_2)
   }
   heap_free_2((void *)(uintptr_t)(iVar5));
   if (param_2 != 0) {
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x344));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x344)));
   }
   *(int *)(param_1 + 800) = iVar6 + 250000;
   return;

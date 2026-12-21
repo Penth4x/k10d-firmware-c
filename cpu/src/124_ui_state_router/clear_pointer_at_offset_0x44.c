@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t clear_pointer_at_offset_0x44(int param_1,int param_2)
 
@@ -26,10 +27,10 @@ uint32_t clear_pointer_at_offset_0x44(int param_1,int param_2)
     uVar1 = *(uint32_t *)(param_1 + 0x44);
   }
   else {
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x48));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x48)));
     uVar1 = *(uint32_t *)(param_1 + 0x44);
     *(uint32_t *)(param_1 + 0x44) = 0;
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x48));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x48)));
   }
   return uVar1;
 }

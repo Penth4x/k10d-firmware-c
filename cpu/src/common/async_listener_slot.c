@@ -7,6 +7,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "async_listener_slot.h"
 
 /* @k10d cls_1059e288_new @ 0x104271f0
@@ -26,7 +27,7 @@ AsyncListenerSlot * async_listener_slot_new(AsyncListenerSlot *self)
      (self = (AsyncListenerSlot *)heap_alloc((void *)0x18), self != (AsyncListenerSlot *)0x0)) {
     self->vtable = (uint32_t)&DAT_1059e288/*ROM*/;
     self->listener = 0;
-    cls_105a2bf8_new(&self->sem);
+    rtos_semaphore_new((RtosSemaphore *)(void *)&self->sem);
     self->flag = 0;
     self->last_result = 0;
   }
@@ -48,7 +49,7 @@ void async_listener_slot_delete(AsyncListenerSlot *self, uint flags)
 {
   if (self != (AsyncListenerSlot *)0x0) {
     self->vtable = (uint32_t)&DAT_1059e288/*ROM*/;
-    cls_105a2bf8_delete(&self->sem, 2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&self->sem, 2);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -67,7 +68,7 @@ bool async_listener_slot_attach(AsyncListenerSlot *self, void *listener)
 
 {
   if (listener != 0) {
-    twai_sem_obj((uint32_t *)&self->sem, _DAT_105a2bf0/*ROM*/);
+    rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem), _DAT_105a2bf0/*ROM*/);
     self->listener = listener;
     self->flag = 0;
   }
@@ -104,7 +105,7 @@ uint32_t async_listener_slot_dispatch_and_release(AsyncListenerSlot *self, uint3
     self->last_result = iVar3;
     self->listener = 0;
     self->flag = 0;
-    uVar2 = sig_sem_obj((uint32_t *)&self->sem);
+    uVar2 = rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem));
   }
   return uVar2;
 }
@@ -142,7 +143,7 @@ uint32_t async_listener_slot_detach(AsyncListenerSlot *self)
   if (self->listener != 0) {
     self->listener = 0;
     self->flag = 0;
-    uVar1 = sig_sem_obj((uint32_t *)&self->sem);
+    uVar1 = rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem));
   }
   return uVar1;
 }

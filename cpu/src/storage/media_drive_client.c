@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "media_drive_client.h"
 #include "fat_drive_desc.h"
 #include "media_root_mgr.h"
@@ -24,11 +25,11 @@ MediaDriveClient *media_drive_client_new(MediaDriveClient *param_1,uint32_t para
     param_1->vtable = 0x105b55bc/*ROM*/;
     param_1->drive_id = param_2;
     cls_105a2af8_new((cls_105a2af8 *)(&param_1->evt_flag));
-    cls_105a2bf8_new((cls_105a2bf8 *)(&param_1->cmd_sem));
-    cls_105a2bf8_new((cls_105a2bf8 *)(&param_1->io_sem));
+    rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(&param_1->cmd_sem)));
+    rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(&param_1->io_sem)));
     wait_flg_obj(&param_1->evt_flag,0);
-    forward_three_args_to_helper_10459edc((uint32_t *)(&param_1->cmd_sem),1,1);
-    forward_three_args_to_helper_10459edc((uint32_t *)(&param_1->io_sem),1,1);
+    rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->cmd_sem)), 1, 1);
+    rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)), 1, 1);
   }
   return param_1;
 }
@@ -49,8 +50,8 @@ void media_drive_client_delete(MediaDriveClient *param_1,uint param_2)
 {
   if (param_1 != (MediaDriveClient *)0x0) {
     param_1->vtable = (uintptr_t)((void *)0x105b55bc/*ROM*/);
-    cls_105a2bf8_delete(&param_1->io_sem,2);
-    cls_105a2bf8_delete(&param_1->cmd_sem,2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->io_sem, 2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->cmd_sem, 2);
     cls_105a2af8_delete(&param_1->evt_flag,2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)param_1,0);
     if ((param_2 & 1) != 0) {
@@ -84,11 +85,11 @@ uint32_t media_drive_client_signal_event(MediaDriveClient *param_1,int param_2,i
 {
   if (param_2 == 0x10032) {
     set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], 0x1);
-    sig_sem_obj((uint32_t *)(&param_1->cmd_sem));
+    rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->cmd_sem)));
   }
   else if (param_2 == 0x10033) {
     set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], 0x2);
-    sig_sem_obj((uint32_t *)(&param_1->cmd_sem));
+    rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->cmd_sem)));
   }
   else if (param_2 == 0x10036) {
     set_flg_obj(&((uint32_t *)&(param_1->evt_flag))[0], 0x4);
@@ -173,7 +174,7 @@ uint32_t media_drive_client_wait_dispatch(MediaDriveClient *param_1)
   uint32_t uVar3;
   char acStack_e [6];
   
-  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)), (int)(_DAT_105a2bf0/*ROM*/));
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(acStack_e));
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
@@ -187,7 +188,7 @@ uint32_t media_drive_client_wait_dispatch(MediaDriveClient *param_1)
   if (acStack_e[0] == '\0') {
     uVar3 = 2;
   }
-  sig_sem_obj((uint32_t *)(&param_1->io_sem));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)));
   fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(acStack_e), 2);
   return uVar3;
 }
@@ -214,7 +215,7 @@ uint8_t media_drive_client_dispatch_event(MediaDriveClient *param_1)
   int *piVar2;
   uint8_t auStack_e[2];
   
-  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)), (int)(_DAT_105a2bf0/*ROM*/));
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(&auStack_e[0]));
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
@@ -224,7 +225,7 @@ uint8_t media_drive_client_dispatch_event(MediaDriveClient *param_1)
             ((int)piVar2 + (int)((vtbl_entry*)(iVar1))[19].adj,param_1,param_1->drive_id,
              &auStack_e[0]);
   twai_flg_obj((uint32_t *)(&param_1->evt_flag),4,(void *)0x0,_DAT_105a2af0/*ROM*/);
-  sig_sem_obj((uint32_t *)(&param_1->io_sem));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)));
   fat_drive_desc_delete((FatDriveDesc *)(uintptr_t)(&auStack_e[0]), 2);
   return auStack_e[1];
 }
@@ -256,7 +257,7 @@ uint32_t media_drive_client_call_locked(MediaDriveClient *param_1, uint32_t para
     uint8_t auStack_20[20];
     uint uStack_c;
   } frame_;
-  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)), (int)(_DAT_105a2bf0/*ROM*/));
   frame_.uStack_c = 0;
   alloc_and_init_small_object(frame_.auStack_20);
   iVar1 = media_root_mgr_get_instance();
@@ -273,7 +274,7 @@ uint32_t media_drive_client_call_locked(MediaDriveClient *param_1, uint32_t para
   else {
     uVar2 = combine_two_helper_results(frame_.auStack_20,param_x1,param_x2);
   }
-  sig_sem_obj((uint32_t *)(&param_1->io_sem));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)));
   destroy_and_maybe_free_object(frame_.auStack_20,2);
   return uVar2;
 }
@@ -309,7 +310,7 @@ char media_drive_client_query_locked(MediaDriveClient *param_1,uint32_t *param_2
   char cVar3;
   uint uStack_c;
   
-  twai_sem_obj((uint32_t *)(&param_1->io_sem),(int)(_DAT_105a2bf0/*ROM*/));
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)), (int)(_DAT_105a2bf0/*ROM*/));
   uStack_c = 0;
   *param_2 = 0;
   *param_3 = 0;
@@ -329,7 +330,7 @@ char media_drive_client_query_locked(MediaDriveClient *param_1,uint32_t *param_2
     *param_3 = _cfg_20.uStack_1c;
     *param_4 = _cfg_20.uStack_18;
   }
-  sig_sem_obj((uint32_t *)(&param_1->io_sem));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->io_sem)));
   destroy_and_maybe_free_object(&_cfg_20.uStack_20,2);
   return cVar3;
 }
@@ -356,7 +357,7 @@ uint32_t media_drive_client_handle_event(MediaDriveClient *param_1,int param_2)
   int iVar1;
   int *piVar2;
   
-  twai_sem_obj((uint32_t *)(&param_1->cmd_sem),(int)(_DAT_105a2bf0/*ROM*/));
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(&param_1->cmd_sem)), (int)(_DAT_105a2bf0/*ROM*/));
   iVar1 = media_root_mgr_get_instance();
   piVar2 = *(int **)(iVar1 + 4);
   if (param_2 == 0) {

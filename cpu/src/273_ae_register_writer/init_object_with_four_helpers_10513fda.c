@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_task.h"
 #include "rtos_cyclic.h"
 
@@ -24,7 +25,7 @@ uint32_t init_object_with_four_helpers_10513fda(cls_105d624c *param_1)
 {
   rtos_task_alloc_and_create((RtosTask *)(&((uint32_t *)&(param_1->field_0xc))[2]),0xd,0x1000,4);
   wait_flg_obj(&param_1->field_0x34c,0);
-  forward_three_args_to_helper_10459d64(&param_1->field_0x344,1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)&param_1->field_0x344, 1, 0x1f);
   rtos_cyclic_create((RtosCyclic *)(&param_1->field_0x28),5);
   param_1->field_0x298 = 1;
   return 1;

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "exif_image_slot_table.h"
 #include "dcf_file_info.h"
@@ -27,7 +28,7 @@ void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
     param_1->field_0x4 = 0x105d5234/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d524c/*ROM*/);
     cls_105a2af8_delete(&param_1->field_0x328,2);
-    cls_105a2be0_delete(&param_1->field_0x308,2);
+    rtos_mutex_delete((RtosMutex *)(void *)&param_1->field_0x308, 2);
     exif_image_slot_table_delete((ExifImageSlotTable *)(uintptr_t)(&param_1->field_0x2e4),2);
     fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)&param_1->field_0x1c4), 2);
     dcf_file_info_delete((DcfFileInfo *)&param_1->field_0x94,2);

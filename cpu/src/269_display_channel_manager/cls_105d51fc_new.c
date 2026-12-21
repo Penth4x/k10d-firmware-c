@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "exif_image_slot_table.h"
 #include "dcf_file_info.h"
@@ -35,7 +36,7 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
     param_1[0xbf] = 0;
     param_1[0xc0] = 0;
     param_1[0xc1] = 0;
-    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0xc2));
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(param_1 + 0xc2)));
     param_1[0xc4] = 0;
     param_1[0xc5] = 0;
     param_1[0xc6] = 0;

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 int find_entry_with_status_two_or_three(int param_1)
 
@@ -25,14 +26,14 @@ int find_entry_with_status_two_or_three(int param_1)
   int iVar3;
   
   iVar3 = 0;
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   iVar2 = 0;
   while ((iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) != 2 &&
          (iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) != 3))) {
     iVar2 = iVar2 + 1;
     if (0x27 < iVar2) {
 LAB_10513ae4:
-      check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x161cc));
+      rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
       return iVar3;
     }
   }

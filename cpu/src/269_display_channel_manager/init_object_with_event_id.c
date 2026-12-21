@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "service_registry.h"
 
 /* WARNING: Struct "cls_105d518c": ignoring multiple overlapping fields */
@@ -32,6 +33,6 @@ uint32_t init_object_with_event_id(cls_105d518c *param_1)
   puVar2 = (void *)(((uint32_t *)&(param_1->field_0x4))[3]);
   iVar3 = *(int *)((char*)puVar2 + 4);
   (((vtbl_entry*)(iVar3))[3].fn)((char*)puVar2 + ((vtbl_entry*)(iVar3))[3].adj + 4,&param_1->field_0x4,0x8000000d/*SDRAM*/);
-  forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x14))[1],1,1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x14))[1]), 1, 1);
   return 1;
 }

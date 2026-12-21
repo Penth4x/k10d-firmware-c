@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void swap_three_words_with_callbacks_10391b84(void *param_1,int param_2)
 
@@ -31,7 +32,7 @@ void swap_three_words_with_callbacks_10391b84(void *param_1,int param_2)
   
   bVar1 = check_offset_c_nonzero_10391bec((void *)param_2);
   if (bVar1) {
-    call_kernel_with_short_id((uint32_t *)(param_2 + 0xc));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_2 + 0xc)));
   }
   iVar3 = 0xc;
   do {
@@ -41,7 +42,7 @@ void swap_three_words_with_callbacks_10391b84(void *param_1,int param_2)
   } while (iVar2 != 0);
   bVar1 = check_offset_c_nonzero_10391bec((void *)param_2);
   if (bVar1) {
-    check_kernel_call_success_10459d88((uint32_t *)(param_2 + 0xc));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_2 + 0xc)));
   }
   iVar3 = 0xc;
   do {

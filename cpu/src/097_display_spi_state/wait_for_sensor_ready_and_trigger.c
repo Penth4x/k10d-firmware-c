@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "cpucom_cam_ctrl_mgr.h"
 
 #include "cpucom_cam_ctrl.h"
@@ -39,7 +40,7 @@ uint32_t wait_for_sensor_ready_and_trigger(int param_1,int param_2)
     }
     uVar4 = 2;
   }
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x1558));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1558)));
   bVar2 = true;
   iVar3 = 0;
   if (*(char *)(param_1 + 0x92) != '\0') goto LAB_10419a26;
@@ -85,6 +86,6 @@ LAB_10419a4c:
   else {
     uVar4 = 0;
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1558));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1558)));
   return uVar4;
 }

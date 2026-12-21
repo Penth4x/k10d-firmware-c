@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "sd_activity_led_driver.h"
 #include "object_base.h"
 #include "gpio_pin_driver.h"
@@ -115,7 +116,7 @@ void sd_card_subsys_mgr_stop(SdCardSubsysMgr *self)
             }
         }
         if (self->slot_locks[i] != (cls_105a2be0 *)0) {
-            cls_105a2be0_delete(self->slot_locks[i], 2U);
+            rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(self->slot_locks[i]), 2U);
             heap_free((void *)self->slot_locks[i]);
         }
         self->slots[i] = (ServiceBase *)0;
@@ -174,7 +175,7 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
 
     lock = (cls_105a2be0 *)heap_alloc((void *)0xc);
     if (lock != (cls_105a2be0 *)0) {
-        cls_105a2be0_new(lock);
+        rtos_mutex_new((RtosMutex *)(void *)lock);
         lock[1].field_0x0 = desc->lock_param;
     }
     self->slot_locks[slot_idx] = lock;

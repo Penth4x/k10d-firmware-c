@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_heap_pool.h"
 #include "cpucom_status_at_pkt.h"
@@ -175,12 +176,12 @@ LAB_1041686c:
                *(uint32_t *)(*(int *)(param_1 + 0x84) + 0x54));
   }
   else {
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     pvVar4 = (void *)get_system_heap();
     mempool_release_block(pvVar4,*(void **)(*(int *)(param_1 + 0x84) + 0x54));
     pvVar4 = (void *)get_system_heap();
     uVar2 = mempool_get_block(pvVar4,*(void **)(*(int *)(param_1 + 0x84) + 0x70),0);
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     iVar3 = *(int *)(*(int *)(param_1 + 0x84) + 0x8d4);
     (((vtbl_entry*)(iVar3))[10].fn)(*(int *)(param_1 + 0x84) + (int)((vtbl_entry*)(iVar3))[10].adj,uVar2);
   }

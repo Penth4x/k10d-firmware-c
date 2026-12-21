@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void destroy_member_and_free_object(int param_1,uint param_2)
 
@@ -22,7 +23,7 @@ void destroy_member_and_free_object(int param_1,uint param_2)
   
   puVar1 = (uint32_t *)auStack_14;
   if (param_1 != 0) {
-    cls_105a2be0_delete((char *)(param_1 + 0x161cc),2);
+    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((char *)(param_1 + 0x161cc)), 2);
     *puVar1 = 0;
     puVar1[1] = 0;
     lens_fw_update_teardown((int)param_1,0x28,0x8d8,(void *)destroy_ui_screen_object,0);

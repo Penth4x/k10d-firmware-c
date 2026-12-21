@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,7 +25,7 @@ void copy_struct_under_semaphore(int param_1,void *param_2)
   int iVar2;
   int iVar3;
   
-  twai_sem_obj((uint32_t *)(param_1 + 0x90),(int)(_DAT_105a2bf0/*ROM*/));
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x90)), (int)(_DAT_105a2bf0/*ROM*/));
   iVar1 = *(int *)(param_1 + 0x98);
   empty_stub_function_10433096((uint32_t)(param_2),(uint32_t)(iVar1));
   iVar3 = 0xf;
@@ -51,6 +52,6 @@ void copy_struct_under_semaphore(int param_1,void *param_2)
     *(uint8_t *)((int)param_2 + iVar3 + 0x30) = *(uint8_t *)(iVar2 + iVar1 + 0x31);
     iVar3 = iVar2;
   } while (iVar2 != 0);
-  sig_sem_obj((uint32_t *)(param_1 + 0x90));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x90)));
   return;
 }

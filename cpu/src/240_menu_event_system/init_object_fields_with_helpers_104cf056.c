@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "rtos_task.h"
 
 uint32_t init_object_fields_with_helpers_104cf056(cls_105b979c *param_1)
@@ -21,6 +22,6 @@ uint32_t init_object_fields_with_helpers_104cf056(cls_105b979c *param_1)
 {
   rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0x10,0x1000,4);
   wait_flg_obj(&param_1->field_0x18,0);
-  forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x20))[1],1,1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x20))[1]), 1, 1);
   return 1;
 }

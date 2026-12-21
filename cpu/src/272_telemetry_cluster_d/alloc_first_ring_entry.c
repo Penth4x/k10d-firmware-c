@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t * alloc_first_ring_entry(int param_1,uint32_t param_2)
 
@@ -22,7 +23,7 @@ uint32_t * alloc_first_ring_entry(int param_1,uint32_t param_2)
   uint32_t uVar2;
   uint32_t *puVar3;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   iVar1 = *(int *)(param_1 + 0x161c4) * 0x8d8 + param_1;
   puVar3 = (uint32_t *)0x0;
   if (*(int *)(iVar1 + 0x1c) == 0) {
@@ -32,6 +33,6 @@ uint32_t * alloc_first_ring_entry(int param_1,uint32_t param_2)
     uVar2 = clamp_index_to_range_10513b14(param_1,*(uint32_t *)(param_1 + 0x161c4));
     *(uint32_t *)(param_1 + 0x161c4) = uVar2;
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   return puVar3;
 }

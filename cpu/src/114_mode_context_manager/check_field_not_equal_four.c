@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 bool check_field_not_equal_four(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = wait_sem_obj((int *)(param_1 + 0x20));
+  iVar1 = rtos_semaphore_query_count((RtosSemaphore *)(void *)(uintptr_t)((int *)(param_1 + 0x20)));
   return iVar1 != 4;
 }

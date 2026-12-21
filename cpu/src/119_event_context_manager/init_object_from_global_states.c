@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "camera_settings_mgr.h"
 #include "cpucom_channel_mgr.h"
@@ -43,6 +44,6 @@ uint32_t init_object_from_global_states(void *param_1)
   *(uint32_t *)((int)param_1 + 0x28) = *(uint32_t *)(iVar1 + 4);
   *(uint32_t *)((int)param_1 + 0x34) = *(uint32_t *)(iVar1 + 8);
   wait_flg_obj((char *)((int)param_1 + 0x38),0);
-  forward_three_args_to_helper_10459d64((char *)((int)param_1 + 0x48),1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)((int)param_1 + 0x48)), 1, 0x1f);
   return uVar2;
 }

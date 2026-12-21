@@ -13,14 +13,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t call_with_offset_lock_1050b8de(int param_1,void *param_2,int param_3)
 
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   uVar1 = dispatch_event_via_virtual_slot_1050d12e(param_1,param_2,param_3);
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   return uVar1;
 }

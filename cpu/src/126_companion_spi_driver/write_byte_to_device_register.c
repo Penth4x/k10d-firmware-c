@@ -13,13 +13,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void write_byte_to_device_register(void *param_1,uint8_t param_2,byte param_3,int param_4)
 
 {
   int iVar1;
   
-  call_kernel_with_short_id((uint32_t *)((int)param_1 + 0x10));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)((int)param_1 + 0x10)));
   *(byte *)((int)param_1 + param_4 + 0x24) = param_3;
   call_five_methods_on_object_field(param_1,0x400b);
   call_helper_on_field_2c_10443e4e(param_1);
@@ -47,6 +48,6 @@ void write_byte_to_device_register(void *param_1,uint8_t param_2,byte param_3,in
       *(uint8_t *)((int)param_1 + 0x84) = 0;
     }
   }
-  check_kernel_call_success_10459d88((uint32_t *)((int)param_1 + 0x10));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)((int)param_1 + 0x10)));
   return;
 }

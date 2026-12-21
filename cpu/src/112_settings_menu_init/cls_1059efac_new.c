@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "rtos_msg_task.h"
 
 uint32_t * cls_1059efac_new(uint32_t *param_1)
@@ -21,8 +22,8 @@ uint32_t * cls_1059efac_new(uint32_t *param_1)
     rtos_msg_task_new((RtosMsgTask *)(param_1 + 1));
     *param_1 = 0x1059efac/*ROM*/;
     param_1[5] = 0x1059efdc/*ROM*/;
-    cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 8));
-    cls_105a2bf8_new((cls_105a2bf8 *)(param_1 + 10));
+    rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(param_1 + 8)));
+    rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)(param_1 + 10)));
     param_1[0x15] = 0x1059ef9c/*ROM*/;
     param_1[0x11] = 5;
     param_1[0x12] = 0;

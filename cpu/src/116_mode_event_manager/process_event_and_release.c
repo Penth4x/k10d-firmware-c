@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "top_lcd_ctrl.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -40,6 +41,6 @@ void process_event_and_release(int param_1,uint32_t *param_2)
     release_sem_and_set_flag((uint32_t *)(param_1 + 0x44));
   }
   top_lcd_ctrl_start_timer((TopLcdCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x34)));
-  sig_sem_obj((uint32_t *)(param_1 + 0x6c));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x6c)));
   return;
 }

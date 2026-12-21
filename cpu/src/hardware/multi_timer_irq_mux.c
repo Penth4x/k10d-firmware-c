@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 /* @k10d cls_105a0920_new @ 0x1043e3ea
  * name: verified (structural evidence: heap_alloc(0x114) when NULL; stores vtable 0x105a0920; returns param_1)
@@ -19,7 +20,7 @@ MultiTimerIrqMux *multi_timer_irq_mux_new(MultiTimerIrqMux *self)
         irq_mux_driver_base_new(&self->base);
         self->base.base.vtable = 0x105a0920U/*ROM*/;
         self->base.irq_mux.vtable = 0x105a0950U/*ROM*/;
-        cls_105a2be0_new(&self->mutex);
+        rtos_mutex_new((RtosMutex *)(void *)&self->mutex);
     }
     return self;
 }
@@ -33,7 +34,7 @@ void multi_timer_irq_mux_delete(MultiTimerIrqMux *self, uint32_t flags)
     if (self != (MultiTimerIrqMux *)0) {
         self->base.base.vtable = 0x105a0920U/*ROM*/;
         self->base.irq_mux.vtable = 0x105a0950U/*ROM*/;
-        cls_105a2be0_delete(&self->mutex, 2U);
+        rtos_mutex_delete((RtosMutex *)(void *)&self->mutex, 2U);
         irq_mux_driver_base_delete(&self->base, 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
@@ -47,7 +48,7 @@ void multi_timer_irq_mux_delete(MultiTimerIrqMux *self, uint32_t flags)
  * @end */
 uint32_t multi_timer_irq_mux_init(MultiTimerIrqMux *self)
 {
-    forward_three_args_to_helper_10459d64((uint32_t *)&self->mutex, 1, 0x1f);
+    rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->mutex), 1, 0x1f);
     return 1U;
 }
 
@@ -197,7 +198,7 @@ void multi_timer_irq_mux_set_group2_mask(MultiTimerIrqMux *self, int32_t unmask)
  * @end */
 void multi_timer_irq_mux_lock(MultiTimerIrqMux *self)
 {
-    call_kernel_with_short_id((uint32_t *)&self->mutex);
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->mutex));
 }
 
 /* @k10d call_helper_on_struct_offset_0x10c_1043e814 @ 0x1043e814
@@ -206,5 +207,5 @@ void multi_timer_irq_mux_lock(MultiTimerIrqMux *self)
  * @end */
 void multi_timer_irq_mux_unlock(MultiTimerIrqMux *self)
 {
-    check_kernel_call_success_10459d88((uint32_t *)&self->mutex);
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->mutex));
 }

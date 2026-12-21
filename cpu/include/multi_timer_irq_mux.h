@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "irq_driver_base.h"
 #include "structs.h"
+#include "rtos_mutex.h"
 
 /*
  * MultiTimerIrqMux (cls_105a0920, 0x114 bytes) — IRQ 0x24 multiplexer for the
@@ -14,7 +15,7 @@
  */
 typedef struct MultiTimerIrqMux {
     IrqMuxDriverBase base;  /* +0x000..+0x10b (primary vt 0x105a0920, secondary 0x105a0950) */
-    cls_105a2be0     mutex; /* +0x10c..+0x113: RTOS mutex protecting _DAT_6b000014 */
+    RtosMutex        mutex; /* +0x10c..+0x113: RTOS mutex protecting _DAT_6b000014 */
 } MultiTimerIrqMux;
 
 _Static_assert(sizeof(MultiTimerIrqMux) == 0x114, "MultiTimerIrqMux size");

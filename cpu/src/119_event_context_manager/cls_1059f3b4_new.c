@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t * cls_1059f3b4_new(uint32_t *param_1)
 
@@ -39,7 +40,7 @@ uint32_t * cls_1059f3b4_new(uint32_t *param_1)
     cls_105a2af8_new((cls_105a2af8 *)(param_1 + 0xe));
     param_1[0x10] = 0;
     param_1[0x11] = 0;
-    cls_105a2be0_new((cls_105a2be0 *)(param_1 + 0x12));
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(param_1 + 0x12)));
     *(uint8_t *)(param_1 + 0x14) = 0xff;
     param_1[0x17] = 0;
     param_1[0x18] = 0;

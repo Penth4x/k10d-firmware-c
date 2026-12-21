@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_pkt_z.h"
@@ -79,7 +80,7 @@ CpucomStatusChannel *cpucom_status_channel_new(CpucomStatusChannel *self)
     self->pkt_a = (void *)0x0;
     self->pkt_y = (void *)0x0;
     self->pkt_z = (void *)0x0;
-    cls_105a2be0_new((cls_105a2be0 *)(void *)self->data_lock);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(void *)self->data_lock));
     for (row = 0; row < 51; row++) {
       for (col = 0; col < 5; col++) {
         self->cmd_state[row][col] = 0;
@@ -102,7 +103,7 @@ void cpucom_status_channel_delete(CpucomStatusChannel *self, uint flags)
   if (self != (CpucomStatusChannel *)0x0) {
     self->vtable = 0x105a6a14/*ROM*/;
     self->reply_vtable = 0x105a6aa4/*ROM*/;
-    cls_105a2be0_delete((void *)self->data_lock, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((void *)self->data_lock), 2);
     cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
@@ -121,7 +122,7 @@ uint32_t cpucom_status_channel_register_cmds(CpucomStatusChannel *self)
   int idx;
 
   cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)((void *)self));
-  forward_three_args_to_helper_10459d64((char *)self->data_lock, 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)self->data_lock), 1, 0x1f);
   last_reg = 0;
   for (idx = 0; idx < CPUCOM_STATUS_PKT_COUNT; idx++) {
     last_reg = cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)((void *)self), (uint)*(const byte *)(idx * 2 + 0x105a5e06/*ROM*/));
@@ -252,13 +253,13 @@ void cpucom_status_get_pkt_c(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_c;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 16 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_d @ 0x1045e268
@@ -269,13 +270,13 @@ void cpucom_status_get_pkt_d(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_d;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 12 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_w @ 0x1045e2a6
@@ -286,13 +287,13 @@ void cpucom_status_get_pkt_w(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_w;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 2 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_t @ 0x1045e2e4
@@ -303,13 +304,13 @@ void cpucom_status_get_pkt_t(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_t;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 32 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_m @ 0x1045e322
@@ -320,13 +321,13 @@ void cpucom_status_get_pkt_m(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_m;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 32 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_o @ 0x1045e360
@@ -337,13 +338,13 @@ void cpucom_status_get_pkt_o(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_o;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 32 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_q @ 0x1045e39e
@@ -354,13 +355,13 @@ void cpucom_status_get_pkt_q(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_q;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 32 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_v @ 0x1045e3dc
@@ -371,13 +372,13 @@ void cpucom_status_get_pkt_v(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_v;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 4 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_fh @ 0x1045e41a
@@ -388,13 +389,13 @@ void cpucom_status_get_pkt_fh(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_fh;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 69 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_j @ 0x1045e458
@@ -405,13 +406,13 @@ void cpucom_status_get_pkt_j(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_j;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 16 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_b @ 0x1045e496
@@ -422,13 +423,13 @@ void cpucom_status_get_pkt_b(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_b;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 23 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_k @ 0x1045e4d4
@@ -439,13 +440,13 @@ void cpucom_status_get_pkt_k(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_k;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 16 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_l @ 0x1045e512
@@ -456,13 +457,13 @@ void cpucom_status_get_pkt_l(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_l;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 16 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_r @ 0x1045e556
@@ -473,13 +474,13 @@ void cpucom_status_get_pkt_r(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_r;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 4 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_at @ 0x1045e59a
@@ -490,13 +491,13 @@ void cpucom_status_get_pkt_at(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_at;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 4 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_gi @ 0x1045e5de
@@ -507,13 +508,13 @@ void cpucom_status_get_pkt_gi(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_gi;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 27 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_s @ 0x1045e622
@@ -523,11 +524,11 @@ void cpucom_status_get_pkt_s(CpucomStatusChannel *self, void *dst_pkt)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_s;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   *((uint8_t *)dst_pkt + 4) = *((const uint8_t *)pkt + 4);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_n @ 0x1045e660
@@ -538,13 +539,13 @@ void cpucom_status_get_pkt_n(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_n;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 8 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_u @ 0x1045e6a4
@@ -554,11 +555,11 @@ void cpucom_status_get_pkt_u(CpucomStatusChannel *self, void *dst_pkt)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_u;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   *((uint8_t *)dst_pkt + 4) = *((const uint8_t *)pkt + 4);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_x @ 0x1045e6e2
@@ -569,13 +570,13 @@ void cpucom_status_get_pkt_x(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_x;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 5 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_a @ 0x1045e726
@@ -586,13 +587,13 @@ void cpucom_status_get_pkt_a(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_a;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 9 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_y @ 0x1045e76a
@@ -603,13 +604,13 @@ void cpucom_status_get_pkt_y(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_y;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 4 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_get_pkt_z @ 0x1045e7ae
@@ -620,13 +621,13 @@ void cpucom_status_get_pkt_z(CpucomStatusChannel *self, void *dst_pkt)
   void *pkt;
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_z;
   cpucom_status_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)pkt);
   for (idx = 6 - 1; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = *((const uint8_t *)pkt + idx + 4);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_alloc_listener_slot @ 0x1045e7f2
@@ -736,10 +737,10 @@ void cpucom_status_update_pkt_c(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_c;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_d @ 0x1045ec00
@@ -749,10 +750,10 @@ void cpucom_status_update_pkt_d(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_d;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_w @ 0x1045ec3e
@@ -762,10 +763,10 @@ void cpucom_status_update_pkt_w(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_w;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_t @ 0x1045ec7c
@@ -775,10 +776,10 @@ void cpucom_status_update_pkt_t(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_t;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_m @ 0x1045ecba
@@ -788,10 +789,10 @@ void cpucom_status_update_pkt_m(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_m;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_o @ 0x1045ecf8
@@ -801,10 +802,10 @@ void cpucom_status_update_pkt_o(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_o;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_q @ 0x1045ed36
@@ -814,10 +815,10 @@ void cpucom_status_update_pkt_q(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_q;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_v @ 0x1045ed74
@@ -827,10 +828,10 @@ void cpucom_status_update_pkt_v(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_v;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_fh @ 0x1045edb2
@@ -840,7 +841,7 @@ void cpucom_status_update_pkt_fh(CpucomStatusChannel *self, uint32_t rx_buf, int
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_fh;
   if (is_full == 0) {
     cpucom_lens_info_apply_delta((CpucomLensInfo *)pkt, (const void *)(uintptr_t)rx_buf);
@@ -848,7 +849,7 @@ void cpucom_status_update_pkt_fh(CpucomStatusChannel *self, uint32_t rx_buf, int
   else {
     cpucom_status_pkt_unpack(pkt, rx_buf);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_j @ 0x1045ee00
@@ -858,10 +859,10 @@ void cpucom_status_update_pkt_j(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_j;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_b @ 0x1045ee3e
@@ -871,10 +872,10 @@ void cpucom_status_update_pkt_b(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_b;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_k @ 0x1045ee7c
@@ -884,10 +885,10 @@ void cpucom_status_update_pkt_k(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_k;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_l @ 0x1045eeba
@@ -897,10 +898,10 @@ void cpucom_status_update_pkt_l(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_l;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_r @ 0x1045eef8
@@ -910,10 +911,10 @@ void cpucom_status_update_pkt_r(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_r;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_at @ 0x1045ef36
@@ -923,10 +924,10 @@ void cpucom_status_update_pkt_at(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_at;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_gi @ 0x1045ef74
@@ -936,7 +937,7 @@ void cpucom_status_update_pkt_gi(CpucomStatusChannel *self, uint32_t rx_buf, int
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_gi;
   if (is_full == 0) {
     cpucom_strobe_info_apply_delta((CpucomStrobeInfo *)(uintptr_t)((int *)pkt), (void *)(uintptr_t)((int)rx_buf));
@@ -944,7 +945,7 @@ void cpucom_status_update_pkt_gi(CpucomStatusChannel *self, uint32_t rx_buf, int
   else {
     cpucom_status_pkt_unpack(pkt, rx_buf);
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_s @ 0x1045efc2
@@ -954,10 +955,10 @@ void cpucom_status_update_pkt_s(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_s;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_n @ 0x1045f000
@@ -967,10 +968,10 @@ void cpucom_status_update_pkt_n(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_n;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_u @ 0x1045f03e
@@ -980,10 +981,10 @@ void cpucom_status_update_pkt_u(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_u;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_x @ 0x1045f07c
@@ -993,10 +994,10 @@ void cpucom_status_update_pkt_x(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_x;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_a @ 0x1045f0ba
@@ -1006,10 +1007,10 @@ void cpucom_status_update_pkt_a(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_a;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_y @ 0x1045f0f8
@@ -1019,10 +1020,10 @@ void cpucom_status_update_pkt_y(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_y;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_update_pkt_z @ 0x1045f136
@@ -1032,10 +1033,10 @@ void cpucom_status_update_pkt_z(CpucomStatusChannel *self, uint32_t rx_buf)
 {
   void *pkt;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   pkt = self->pkt_z;
   cpucom_status_pkt_unpack(pkt, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_status_send_request @ 0x1045f174

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "cluster_map2.h"
 #include "cluster_map.h"
 #include "camera_settings_store.h"
@@ -2371,7 +2372,7 @@ PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
     self->media_slot_2 = (int *)(uintptr_t)*(uint32_t *)(iVar1 + 8);
     iVar1 = media_root_mgr_get_instance();
     self->media_slot_1 = *(uint32_t *)(iVar1 + 0xc);
-    forward_three_args_to_helper_10459edc((uint32_t *)&self->event_task + 1,1,1);
+    rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->event_task + 1), 1, 1);
   }
   return self;
 }

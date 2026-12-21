@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x1050c4ae) overlaps instruction at (ram,0x1050c4ac)
@@ -35,7 +36,7 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
   bool bVar10;
   uint8_t uStack_9;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   puVar1 = (uint32_t *)alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x2c),param_1 + 4);
   if (puVar1 == (uint32_t *)0x0) {
     bVar10 = false;
@@ -376,6 +377,6 @@ LAB_1050cf78:
     set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x28));
   }
 LAB_1050d02a:
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   return bVar10;
 }

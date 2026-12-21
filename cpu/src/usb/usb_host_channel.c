@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "object_base.h"
 #include "sdfs_driver.h"
 #include "settings_snapshot.h"
@@ -30,7 +31,7 @@ UsbHostChannel *usb_host_channel_new(UsbHostChannel *self)
     self->sdfs_vtable = 0x105ab780/*ROM*/;
     self->xfer_vtable = 0x105ab7b8/*ROM*/;
     self->pending_op = 0;
-    cls_105a2be0_new((cls_105a2be0 *)self->sem);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->sem));
     cls_105a2af8_new((cls_105a2af8 *)self->evflag);
     self->locked = 0;
     self->arg_a = 0;
@@ -56,7 +57,7 @@ void usb_host_channel_delete(UsbHostChannel *self, uint flags)
     self->sdfs_vtable = 0x105ab780/*ROM*/;
     self->xfer_vtable = 0x105ab7b8/*ROM*/;
     cls_105a2af8_delete(self->evflag,2);
-    cls_105a2be0_delete(self->sem,2);
+    rtos_mutex_delete((RtosMutex *)(void *)self->sem, 2);
     client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->xfer_vtable), 0);
     sdfs_iface_delete(&self->sdfs_vtable,0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
@@ -84,7 +85,7 @@ bool usb_host_channel_init(UsbHostChannel *self)
 {
   int iVar1;
   
-  forward_three_args_to_helper_10459d64((char *)self->sem,1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)self->sem), 1, 0x1f);
   iVar1 = wait_flg_obj((char *)self->evflag,0);
   return 0 < iVar1;
 }
@@ -123,14 +124,14 @@ bool usb_host_channel_open_file(UsbHostChannel *self, uint32_t param_2, uint32_t
   bool bVar2;
   (void)param_2;
 
-  call_kernel_with_short_id(self->sem);
+  rtos_mutex_lock((RtosMutex *)(void *)self->sem);
   iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)((int)((vtbl_entry*)(self->vtable))[10].adj + (int)self);
   bVar2 = false;
   if (iVar1 != 0) {
     usb_host_channel_set_pending(self,param_3,0);
     bVar2 = usb_host_channel_wait_ack(self,1);
   }
-  check_kernel_call_success_10459d88(self->sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->sem);
   return bVar2;
 }
 
@@ -144,14 +145,14 @@ bool usb_host_channel_close_file(UsbHostChannel *self)
   int iVar1;
   bool bVar2;
   
-  call_kernel_with_short_id(self->sem);
+  rtos_mutex_lock((RtosMutex *)(void *)self->sem);
   iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)((int)((vtbl_entry*)(self->vtable))[10].adj + (int)self);
   bVar2 = false;
   if (iVar1 != 0) {
     usb_host_channel_set_pending(self,0,0);
     bVar2 = usb_host_channel_wait_ack(self,2);
   }
-  check_kernel_call_success_10459d88(self->sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->sem);
   return bVar2;
 }
 
@@ -165,14 +166,14 @@ bool usb_host_channel_abort(UsbHostChannel *self)
   int iVar1;
   bool bVar2;
   
-  call_kernel_with_short_id(self->sem);
+  rtos_mutex_lock((RtosMutex *)(void *)self->sem);
   iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)((int)((vtbl_entry*)(self->vtable))[10].adj + (int)self);
   bVar2 = false;
   if (iVar1 != 0) {
     usb_host_channel_set_pending(self,0,0);
     bVar2 = usb_host_channel_wait_ack(self,0);
   }
-  check_kernel_call_success_10459d88(self->sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->sem);
   return bVar2;
 }
 
@@ -198,14 +199,14 @@ bool usb_host_channel_read(UsbHostChannel *self, uint32_t param_2, uint32_t para
   bool bVar2;
   (void)param_2;
 
-  call_kernel_with_short_id(self->sem);
+  rtos_mutex_lock((RtosMutex *)(void *)self->sem);
   iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)((int)((vtbl_entry*)(self->vtable))[10].adj + (int)self);
   bVar2 = false;
   if (iVar1 != 0) {
     usb_host_channel_set_pending(self,param_3,param_4);
     bVar2 = usb_host_channel_wait_ack(self,3);
   }
-  check_kernel_call_success_10459d88(self->sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->sem);
   return bVar2;
 }
 
@@ -220,14 +221,14 @@ bool usb_host_channel_write(UsbHostChannel *self, uint32_t param_2, uint32_t par
   bool bVar2;
   (void)param_2;
 
-  call_kernel_with_short_id(self->sem);
+  rtos_mutex_lock((RtosMutex *)(void *)self->sem);
   iVar1 = (((vtbl_entry*)(self->vtable))[10].fn)((int)((vtbl_entry*)(self->vtable))[10].adj + (int)self);
   bVar2 = false;
   if (iVar1 != 0) {
     usb_host_channel_set_pending(self,param_4,param_3);
     bVar2 = usb_host_channel_wait_ack(self,4);
   }
-  check_kernel_call_success_10459d88(self->sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->sem);
   return bVar2;
 }
 

@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "rtos_task.h"
 #include "key_record.h"
@@ -61,7 +62,7 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
     get_lens_fw_update_status((char *)self->sub_bc, 2, 0x10, (vec_ctor_fn)cpucom_button_status_new);
     get_lens_fw_update_status((char *)self->sub_dc, 2, 0x1c, (vec_ctor_fn)cpucom_body_status_new);
     get_lens_fw_update_status((char *)self->sub_114, 2, 0x4c, (vec_ctor_fn)cpucom_lens_info_new);
-    cls_105a2be0_new((cls_105a2be0 *)self->lock_sem);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->lock_sem));
     cls_105a2af8_new((cls_105a2af8 *)self->wake_flg);
     /* Initialize 15 segment bytes x 4 arrays */
     for (i = 0; i < 15; i++) {
@@ -94,7 +95,7 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     self->observer_vtable = 0x105a8b74u;
     self->task_vtable = 0x105a8b94u;
     cls_105a2af8_delete((cls_105a2af8 *)self->wake_flg, 2);
-    cls_105a2be0_delete((cls_105a2be0 *)self->lock_sem, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->lock_sem), 2);
     *uptr1 = 0;
     uptr1[1] = 0;
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_114, 0x2, 0x4c, (void *)cpucom_lens_info_delete, 0);
@@ -126,7 +127,7 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
   uint32_t val;
 
   rtos_task_alloc_and_create((RtosTask *)self->task_obj, 0xc, 0x1000, 4);
-  forward_three_args_to_helper_10459d64((char *)self->lock_sem, 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)self->lock_sem), 1, 0x1f);
   wait_flg_obj((char *)self->wake_flg, 0);
   global_obj = (void *)service_registry_get_instance();
   val = service_registry_lookup(global_obj, 0x4c);
@@ -212,14 +213,14 @@ void copy_four_byte_blocks_reversed(ScreenManager *self, void *dst_buf)
   uint8_t *dst = (uint8_t *)dst_buf;
   int i;
 
-  call_kernel_with_short_id((uint32_t *)self->lock_sem);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)self->lock_sem));
   for (i = 0; i < 15; i++) {
     dst[i + 0x04] = self->key_record[i + 0x04];
     dst[i + 0x13] = self->key_record[i + 0x13];
     dst[i + 0x22] = self->key_record[i + 0x22];
     dst[i + 0x31] = self->key_record[i + 0x31];
   }
-  check_kernel_call_success_10459d88((uint32_t *)self->lock_sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)self->lock_sem));
 }
 
 /* @k10d map_segment_index_to_code @ 0x1046b7a0
@@ -522,10 +523,10 @@ void screen_mgr_store_key_record_locked(ScreenManager *self,
   uint32_t auStack_20[1];
   uint32_t *uptr1 = (uint32_t *)auStack_20;
 
-  call_kernel_with_short_id((uint32_t *)self->lock_sem);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)self->lock_sem));
   *uptr1 = seg_blink_b;
   key_record_store((KeyRecord *)(uintptr_t)((int)(uintptr_t)self->key_record), (const uint8_t *)(uintptr_t)((int)seg_prev), (const uint8_t *)(uintptr_t)((int)seg_cur), (const uint8_t *)(uintptr_t)((int)seg_blink_a), (const uint8_t *)(uintptr_t)((int)(*uptr1)));
-  check_kernel_call_success_10459d88((uint32_t *)self->lock_sem);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)self->lock_sem));
 }
 
 /* @k10d screen_mgr_forward_input @ 0x1046bd4a

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void cls_1059f3b4_delete(cls_1059f3b4 *param_1, uint param_2)
 
@@ -18,7 +19,7 @@ void cls_1059f3b4_delete(cls_1059f3b4 *param_1, uint param_2)
     param_1->field_0x0 = 0x1059f3b4/*ROM*/;
     param_1->field_0x4 = 0x1059f3f4/*ROM*/;
     param_1->field_0x8 = 0x1059f40c/*ROM*/;
-    cls_105a2be0_delete(((char *)param_1 + 0x48),2);
+    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(((char *)param_1 + 0x48)), 2);
     cls_105a2af8_delete(((char *)param_1 + 0x38),2);
     reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);

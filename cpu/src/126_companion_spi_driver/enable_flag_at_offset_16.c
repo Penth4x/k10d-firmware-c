@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t enable_flag_at_offset_16(cls_105a0f08 *param_1)
 
 {
-  forward_three_args_to_helper_10459d64(&((uint32_t *)&(param_1->field_0x8))[2],1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x8))[2]), 1, 0x1f);
   return 1;
 }

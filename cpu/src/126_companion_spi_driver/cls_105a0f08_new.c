@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "irq_driver_base.h"
 #include "service_registry.h"
 
@@ -26,7 +27,7 @@ int cls_105a0f08_new(cls_105a0f08 *param_1)
     irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
     param_1->field_0x4 = 0x105a0f08/*ROM*/;
     ((uint32_t *)&(param_1->field_0x8))[0] = (uint32_t)((void *)0x105a0f30/*ROM*/);
-    cls_105a2be0_new((cls_105a2be0 *)&((uint32_t *)&(param_1->field_0x8))[2]);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)&((uint32_t *)&(param_1->field_0x8))[2]));
     pvVar3 = (void *)service_registry_get_instance();
     pvVar4 = (void *)service_registry_lookup(pvVar3,0x2c);
     param_1->field_0x1c = (uintptr_t)(pvVar4);

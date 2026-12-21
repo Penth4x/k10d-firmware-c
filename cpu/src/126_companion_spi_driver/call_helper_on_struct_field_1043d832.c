@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void call_helper_on_struct_field_1043d832(void *param_1)
 
 {
-  check_kernel_call_success_10459d88(*(uint32_t **)((int)param_1 + 0x128));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)(*(uint32_t **)((int)param_1 + 0x128)));
   return;
 }

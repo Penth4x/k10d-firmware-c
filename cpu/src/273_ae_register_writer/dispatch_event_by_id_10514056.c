@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 /* WARNING: Struct "cls_105d624c": ignoring overlapping field "field_0x14" */
 
@@ -13,7 +14,7 @@ uint32_t dispatch_event_by_id_10514056(cls_105d624c *param_1,int param_2,int *pa
 {
   int iVar1;
   
-  call_kernel_with_short_id(&param_1->field_0x344);
+  rtos_mutex_lock((RtosMutex *)(void *)&param_1->field_0x344);
   if (param_2 != 0xa00004) {
     if (param_2 < 0xa00005) {
       if (param_2 == 0x700004) goto code_r0x105143aa;
@@ -97,6 +98,6 @@ code_r0x10514390:
   }
   call_two_helpers_on_object_10514cfa((int)param_1,(int)param_3);
 code_r0x105143aa:
-  check_kernel_call_success_10459d88(&param_1->field_0x344);
+  rtos_mutex_unlock((RtosMutex *)(void *)&param_1->field_0x344);
   return 0;
 }

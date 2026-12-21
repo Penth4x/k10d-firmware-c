@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "object_base.h"
 #include "irq_mux_subsys_mgr.h"
 #include "multi_timer_irq_mux.h"
@@ -57,8 +58,8 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
     uint32_t ret = 0U;
     uint32_t i;
 
-    forward_three_args_to_helper_10459d64(&self->lock_a, 1, 0x1f);
-    forward_three_args_to_helper_10459d64(&self->lock_b, 1, 0x1f);
+    rtos_mutex_create_auto((RtosMutex *)(void *)&self->lock_a, 1, 0x1f);
+    rtos_mutex_create_auto((RtosMutex *)(void *)&self->lock_b, 1, 0x1f);
     initialize_eight_word_struct(cfg);
 
     for (i = 0U; i < 8U; i++) {
@@ -214,8 +215,8 @@ IrqMuxSubsysMgr *irq_mux_subsys_mgr_new(IrqMuxSubsysMgr *self)
         uint32_t i;
         object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a08e0/*ROM*/;
-        cls_105a2be0_new(&self->lock_a);
-        cls_105a2be0_new(&self->lock_b);
+        rtos_mutex_new((RtosMutex *)(void *)&self->lock_a);
+        rtos_mutex_new((RtosMutex *)(void *)&self->lock_b);
         for (i = 0U; i < 5U; i++) {
             self->mux_dispatchers[i] = (IrqMuxDriverBase *)0;
         }
@@ -235,8 +236,8 @@ void irq_mux_subsys_mgr_delete(IrqMuxSubsysMgr *self, uint32_t flags)
     if (self != (IrqMuxSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a08e0/*ROM*/;
         irq_mux_subsys_mgr_stop_drivers(self);
-        cls_105a2be0_delete(&self->lock_b, 2U);
-        cls_105a2be0_delete(&self->lock_a, 2U);
+        rtos_mutex_delete((RtosMutex *)(void *)&self->lock_b, 2U);
+        rtos_mutex_delete((RtosMutex *)(void *)&self->lock_a, 2U);
         object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);

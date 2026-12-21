@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -17,7 +18,7 @@ int alloc_and_init_event_node(int param_1,uint32_t *param_2)
   uint32_t *puVar3;
   uint32_t *puVar4;
   
-  iVar1 = twai_sem_obj((uint32_t *)(param_1 + 0x20),(int)(_DAT_105a2bf4/*ROM*/));
+  iVar1 = rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x20)), (int)(_DAT_105a2bf4/*ROM*/));
   if (iVar1 != 0) {
     puVar2 = (uint32_t *)heap_alloc((void *)0x34);
     if (puVar2 != (uint32_t *)0x0) {

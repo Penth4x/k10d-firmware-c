@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "ui_screen_iface.h"
 #include "osd_event_mgr.h"
@@ -591,7 +592,7 @@ uint32_t ui_screen_init_sram_regions(void)
   void *ui_root;
 
   wait_flg_obj((void *)0x80048f20/*SDRAM*/, 0);
-  forward_three_args_to_helper_10459d64((void *)0x80048f28/*SDRAM*/, 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((void *)0x80048f28/*SDRAM*/), 1, 0x1f);
   ui_root = (void *)get_ui_root_object();
   process_two_entry_state_array(ui_root);
   return 1;
@@ -845,7 +846,7 @@ void ui_request_sync(UiScreenBase *self, int code)
     ui_screen_set_flags((UiRequestMsg *)(uintptr_t)iVar1,uVar3);
     ui_screen_set_msg_target((UiRequestMsg *)(uintptr_t)iVar1,(char *)self + 8);
   }
-  call_kernel_with_short_id((uint32_t *)0x80048f28/*SDRAM*/);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)0x80048f28/*SDRAM*/));
   ui_event_task_set_active_byte((UiEventTask *)(uintptr_t)self->event_ctx);
   eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
   if ((code == 2) || (code == 0x10)) {
@@ -858,7 +859,7 @@ void ui_request_sync(UiScreenBase *self, int code)
   uStack_c = 0;
   eventflag_wai_flg((uint32_t *)0x80048f20/*SDRAM*/,code,&uStack_c,_DAT_105a2af0/*ROM*/);
   eventflag_clr_flg((uint32_t *)(0x80048f20/*SDRAM*/),(uint)(code));
-  check_kernel_call_success_10459d88((uint32_t *)0x80048f28/*SDRAM*/);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)0x80048f28/*SDRAM*/));
   return;
 }
 
@@ -1175,7 +1176,7 @@ void ui_init_event_flag_objects(void)
 {
   cls_105a2af8_new((cls_105a2af8 *)0x80048f20/*SDRAM*/);
   prepend_to_singly_linked_list((void *)0x800104a4/*SDRAM*/);
-  cls_105a2be0_new((cls_105a2be0 *)0x80048f28/*SDRAM*/);
+  rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)0x80048f28/*SDRAM*/));
   prepend_to_singly_linked_list((void *)0x800104b4/*SDRAM*/);
   return;
 }

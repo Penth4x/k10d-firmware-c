@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 uint32_t check_two_conditions_on_object(void *param_1)
 
@@ -22,7 +23,7 @@ uint32_t check_two_conditions_on_object(void *param_1)
   uint32_t uVar2;
   
   iVar1 = check_field_not_equal_four(*(uint32_t *)((int)param_1 + 0x38));
-  if ((iVar1 == 0) && (iVar1 = wait_sem_obj((void *)((int)param_1 + 0x6c)), iVar1 == 2)) {
+  if ((iVar1 == 0) && (iVar1 = rtos_semaphore_query_count((RtosSemaphore *)(void *)(uintptr_t)((void *)((int)param_1 + 0x6c))), iVar1 == 2)) {
     uVar2 = 0;
   }
   else {

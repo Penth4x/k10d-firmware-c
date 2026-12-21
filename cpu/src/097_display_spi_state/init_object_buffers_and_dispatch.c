@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
 uint32_t init_object_buffers_and_dispatch(int param_1, uint32_t param_x1)
@@ -40,33 +41,33 @@ uint32_t init_object_buffers_and_dispatch(int param_1, uint32_t param_x1)
   }
   if (*(int *)(param_1 + 0x84) != 0) {
     if (*(int *)(param_1 + 0x1568) == 0) {
-      call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+      rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
       pvVar5 = (void *)get_system_heap();
       uVar6 = mempool_get_block(pvVar5,*(void **)(*(int *)(param_1 + 0x84) + 0x74),0);
       *(uint32_t *)(param_1 + 0x1568) = uVar6;
-      check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+      rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     }
     if (*(int *)(param_1 + 0x156c) == 0) {
-      call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+      rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
       pvVar5 = (void *)get_system_heap();
       uVar6 = mempool_get_block(pvVar5,*(void **)(*(int *)(param_1 + 0x84) + 100),0);
       *(uint32_t *)(param_1 + 0x156c) = uVar6;
-      check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+      rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     }
     if ((*(int *)(param_1 + 0x1568) != 0) && (*(int *)(param_1 + 0x156c) != 0)) {
       pvVar5 = *(void **)(*(int *)(param_1 + 0x84) + 100);
       if (*(int *)(*(int *)(param_1 + 0x84) + 0x34) == 0) {
         puVar2 = (uint32_t *)(param_1 + 0x1550);
-        call_kernel_with_short_id(puVar2);
+        rtos_mutex_lock((RtosMutex *)(void *)puVar2);
         pvVar7 = (void *)get_system_heap();
         pvVar7 = (void *)mempool_get_block(pvVar7,pvVar5,0);
         pvVar8 = (void *)get_system_heap();
         pvVar8 = (void *)mempool_get_block(pvVar8,pvVar5,0);
         pvVar9 = (void *)get_system_heap();
         pvVar5 = (void *)mempool_get_block(pvVar9,pvVar5,0);
-        check_kernel_call_success_10459d88(puVar2);
+        rtos_mutex_unlock((RtosMutex *)(void *)puVar2);
         if (((pvVar7 == 0) || (pvVar8 == 0)) || (pvVar5 == 0)) {
-          call_kernel_with_short_id(puVar2);
+          rtos_mutex_lock((RtosMutex *)(void *)puVar2);
           if (pvVar7 != 0) {
             pvVar9 = (void *)get_system_heap();
             mempool_release_block(pvVar9,pvVar7);
@@ -79,7 +80,7 @@ uint32_t init_object_buffers_and_dispatch(int param_1, uint32_t param_x1)
             pvVar7 = (void *)get_system_heap();
             mempool_release_block(pvVar7,pvVar5);
           }
-          check_kernel_call_success_10459d88(puVar2);
+          rtos_mutex_unlock((RtosMutex *)(void *)puVar2);
           uStack_c = 0;
         }
         else {

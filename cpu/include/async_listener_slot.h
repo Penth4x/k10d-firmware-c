@@ -9,13 +9,14 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "rtos_semaphore.h"
 #include <stddef.h>
 #include <stdint.h>
 
 /* AsyncListenerSlot: 0x18 bytes */
 typedef struct AsyncListenerSlot {
   void        *listener;    /* +0x00: registered listener object (vtable at *listener) */
-  cls_105a2bf8 sem;         /* +0x04..+0x0b: RTOS semaphore */
+  RtosSemaphore sem;         /* +0x04..+0x0b: RTOS semaphore */
   uint32_t     flag;        /* +0x0c: pending/busy flag */
   int32_t      last_result; /* +0x10: return value of last listener vslot[2] call */
   uint32_t     vtable;      /* +0x14: vtable pointer (DAT_1059e288) */

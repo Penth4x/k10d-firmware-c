@@ -15,13 +15,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 int compute_offset_from_field_0x28(int param_1)
 
 {
   int iVar1;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   iVar1 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar1 == 0) {
     iVar1 = 0;
@@ -29,6 +30,6 @@ int compute_offset_from_field_0x28(int param_1)
   else {
     iVar1 = iVar1 + 0x6e8;
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   return iVar1;
 }

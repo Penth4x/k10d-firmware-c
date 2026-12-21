@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "mode_ctrl_subsys_mgr.h"
 #include "usb_subsystem.h"
 #include "service_menu_mgr.h"
@@ -26,7 +27,7 @@ void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
   int iVar3;
   void *pvVar4;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x2c));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x2c)));
   pvVar1 = *(void **)(param_1 + 4 + param_2 * 4);
   if (pvVar1 == 0) {
     if (*(char *)(param_1 + 0x3d) == '\0') {
@@ -69,6 +70,6 @@ void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
     }
   }
 LAB_104e7336:
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x2c));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x2c)));
   return pvVar1;
 }

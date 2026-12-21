@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "service_registry.h"
 
 /* WARNING: Struct "cls_105d48e4": ignoring multiple overlapping fields */
@@ -35,8 +36,8 @@ uint32_t imgp_b_program_and_start_104fe252(cls_105d48e4 *param_1)
   iVar4 = *(int *)(param_1->field_0x18 + 4);
   (((vtbl_entry*)(iVar4))[3].fn)
             (param_1->field_0x18 + 4 + (int)((vtbl_entry*)(iVar4))[3].adj,&param_1->field_0x4, &SUB_80000002);
-  forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x1c))[1],1,1);
-  forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x34))[1],1,1);
-  forward_three_args_to_helper_10459edc(&((uint32_t *)&(param_1->field_0x4c))[1],1,1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x1c))[1]), 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x34))[1]), 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x4c))[1]), 1, 1);
   return 1;
 }

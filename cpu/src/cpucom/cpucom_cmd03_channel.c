@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_cmd03_channel.h"
@@ -24,7 +25,7 @@ CpucomCmd03Channel *cpucom_cmd03_channel_new(CpucomCmd03Channel *self)
     cpucom_ch_base_new((CpucomChannelBase *)(uintptr_t)((uint32_t *)(void *)self), 0, 7);
     self->vtable = 0x105a7818u/*ROM*/;
     self->reply_vtable = 0x105a78a8u/*ROM*/;
-    cls_105a2be0_new((cls_105a2be0 *)(void *)self->sub_obj);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(void *)self->sub_obj));
     for (i = 0; i < 7; i++) {
       self->shadow_buf[i] = 0;
     }
@@ -46,7 +47,7 @@ void cpucom_cmd03_channel_delete(CpucomCmd03Channel *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105a7818u/*ROM*/;
     self->reply_vtable = 0x105a78a8u/*ROM*/;
-    cls_105a2be0_delete((char *)(void *)self->sub_obj, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((char *)(void *)self->sub_obj), 2);
     cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
@@ -61,7 +62,7 @@ void cpucom_cmd03_channel_delete(CpucomCmd03Channel *self, uint flags)
 uint32_t cpucom_cmd03_channel_init(CpucomCmd03Channel *self)
 {
   cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)(self));
-  forward_three_args_to_helper_10459d64((char *)(void *)self->sub_obj, 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)(void *)self->sub_obj), 1, 0x1f);
   return 1;
 }
 

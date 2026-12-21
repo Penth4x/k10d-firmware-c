@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "irq_dispatcher.h"
 #include "rtos_task.h"
 #include "rtos_cyclic.h"
@@ -33,7 +34,7 @@ void cls_105d624c_delete(cls_105d624c *param_1,uint param_2)
     param_1->field_0x24 = 0x105d6304/*ROM*/;
     param_1->field_0x30 = 0x105d631c/*ROM*/;
     cls_105a2af8_delete(&param_1->field_0x34c,2);
-    cls_105a2be0_delete(&param_1->field_0x344,2);
+    rtos_mutex_delete((RtosMutex *)(void *)&param_1->field_0x344, 2);
     virtual_destructor_free_10428222(&param_1->field_0x328,2);
     free_heap_if_flagged_10513c18(&param_1->field_0x304,2);
     free_heap_if_flagged_10513c18(&param_1->field_0x2e8,2);

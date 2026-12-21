@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 int cls_105626c8_new(cls_105626c8 *param_1)
 
@@ -18,7 +19,7 @@ int cls_105626c8_new(cls_105626c8 *param_1)
      (param_1 = (cls_105626c8 *)heap_alloc((void *)0x18), param_1 != (cls_105626c8 *)0x0)) {
     param_1->field_0x14 = 0x105626c8/*ROM*/;
     initialize_lens_update_object(param_1,0xc);
-    cls_105a2be0_new((cls_105a2be0 *)&param_1->field_0xc);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)&param_1->field_0xc));
     call_helper_with_fixed_args_10391bde((uint32_t *)param_1);
   }
   return (int)param_1;

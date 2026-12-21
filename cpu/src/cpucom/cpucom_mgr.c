@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "object_base.h"
 #include "rtos_task.h"
 #include "cpucom_ctrl_channel.h"
@@ -53,7 +54,7 @@ void cpucom_mgr_init(CpucomMgr *self)
   uint32_t *lock_ptr;
 
   lock_ptr = (uint32_t *)&self->lock;
-  forward_three_args_to_helper_10459d64(lock_ptr, 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)lock_ptr, 1, 0x1f);
 
   spi = (CpucomSpiDriver *)heap_alloc((void *)sizeof(CpucomSpiDriver));
   if (spi != (CpucomSpiDriver *)0x0) {
@@ -260,7 +261,7 @@ CpucomMgr *cpucom_mgr_new(CpucomMgr *self)
     self->poll_timeout = (CpucomPollTimeout *)0x0;
     self->spi_driver = (CpucomSpiDriver *)0x0;
     self->irq15_task = (CpucomIrq15Task *)0x0;
-    cls_105a2be0_new(&self->lock);
+    rtos_mutex_new((RtosMutex *)(void *)&self->lock);
   }
   return self;
 }
@@ -279,7 +280,7 @@ void cpucom_mgr_delete(CpucomMgr *self, uint flags)
   if (self != (CpucomMgr *)0x0) {
     self->vtable = (uint32_t)&DAT_105a7db4/*ROM*/;
     cpucom_mgr_shutdown(self);
-    cls_105a2be0_delete(&self->lock, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)&self->lock, 2);
     object_base_delete((ObjectBase *)(void *)((void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

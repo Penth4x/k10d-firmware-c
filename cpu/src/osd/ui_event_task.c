@@ -7,6 +7,8 @@
 #include "globals.h"
 #include "structs.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
 #include "ui_event_task.h"
@@ -49,9 +51,9 @@ uint32_t ui_event_task_init_fields(UiEventTask *self)
 
 {
   rtos_task_alloc_and_create((RtosTask *)self->task_base,0x10,0x1000,4);
-  forward_three_args_to_helper_10459d64(self->evflag,1,0x1f);
-  forward_three_args_to_helper_10459edc(self->sem_a,1,1);
-  forward_three_args_to_helper_10459edc(self->sem_b,1,1);
+  rtos_mutex_create_auto((RtosMutex *)(void *)self->evflag, 1, 0x1f);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)self->sem_a, 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)self->sem_b, 1, 1);
   return 1;
 }
 
@@ -147,14 +149,14 @@ int ui_event_task_send_request(UiEventTask *self, int target, int mode)
 {
   int iVar1;
   
-  call_kernel_with_short_id((uint32_t *)&self->evflag);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->evflag));
   iVar1 = 0;
   /* stock: param_3 0/1/2 selects mode 2/1/3 (set in the branch delay slots) */
   if (((mode == 0) || (mode == 1)) || (mode == 2)) {
     iVar1 = rtos_msg_task_send((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4), (void *)(uintptr_t)target,
                                 mode == 0 ? 0x2 : mode == 1 ? 0x1 : 0x3);
   }
-  check_kernel_call_success_10459d88((uint32_t *)&self->evflag);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->evflag));
   return iVar1;
 }
 
@@ -169,10 +171,10 @@ void ui_event_task_signal_or_wait(UiEventTask *self, int wait)
 
 {
   if (wait == 0) {
-    sig_sem_obj((uint32_t *)&self->sem_b);
+    rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_b));
   }
   else {
-    twai_sem_obj((uint32_t *)&self->sem_b,_DAT_105a2bf0/*ROM*/);
+    rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_b), _DAT_105a2bf0/*ROM*/);
   }
   return;
 }
@@ -195,8 +197,8 @@ void ui_event_task_signal_or_wait(UiEventTask *self, int wait)
 void ui_event_task_destroy_sem(UiEventTask *self)
 
 {
-  twai_sem_obj((uint32_t *)&self->sem_a,_DAT_105a2bf0/*ROM*/);
-  sig_sem_obj((uint32_t *)&self->sem_a);
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_a), _DAT_105a2bf0/*ROM*/);
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_a));
   return;
 }
 
@@ -225,8 +227,8 @@ void ui_event_task_process_event(UiEventTask *self, int evt, int param_3, int pa
   void *pvVar4;
   int iVar5;
   
-  twai_sem_obj((uint32_t *)&self->sem_a,_DAT_105a2bf0/*ROM*/);
-  twai_sem_obj((uint32_t *)&self->sem_b,_DAT_105a2bf0/*ROM*/);
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_a), _DAT_105a2bf0/*ROM*/);
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_b), _DAT_105a2bf0/*ROM*/);
   if (self->active_byte != 0) {
     ui_event_task_poll_queue(self);
     if (1) {
@@ -263,8 +265,8 @@ void ui_event_task_process_event(UiEventTask *self, int evt, int param_3, int pa
   if (self->state_byte == 0) {
     ui_event_task_flush_pending(self);
   }
-  sig_sem_obj((uint32_t *)&self->sem_b);
-  sig_sem_obj((uint32_t *)&self->sem_a);
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_b));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_a));
   return;
 }
 
@@ -289,9 +291,9 @@ uint32_t * ui_event_task_new(uint32_t *param_1)
     param_1[5] = 0x105b435c/*ROM*/;
     *(uint8_t *)(param_1 + 8) = 0;
     *(uint8_t *)((int)param_1 + 0x21) = 0;
-    cls_105a2be0_new((cls_105a2be0 *)((param_1 + 9)));
-    cls_105a2bf8_new((cls_105a2bf8 *)((param_1 + 0xb)));
-    cls_105a2bf8_new((cls_105a2bf8 *)((param_1 + 0xd)));
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)((param_1 + 9))));
+    rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)((param_1 + 0xb))));
+    rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)((param_1 + 0xd))));
     param_1[0xf] = 0;
   }
   return param_1;
@@ -313,9 +315,9 @@ void ui_event_task_delete(cls_105b432c *param_1, uint param_2)
   if (param_1 != (cls_105b432c *)0x0) {
     param_1->field_0x0 = (uintptr_t)((void *)0x105b432c/*ROM*/);
     ((uint32_t *)&(param_1->field_0x4))[4] = (uint32_t)((void *)0x105b435c/*ROM*/);
-    cls_105a2bf8_delete(&param_1->field_0x34,2);
-    cls_105a2bf8_delete(&param_1->field_0x2c,2);
-    cls_105a2be0_delete(&param_1->field_0x24,2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->field_0x34, 2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->field_0x2c, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)&param_1->field_0x24, 2);
     rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {
@@ -369,7 +371,7 @@ void ui_event_task_poll_queue(UiEventTask *self)
     iVar3 = iVar3 + -1;
     iVar2 = iVar2 + 0x14;
   } while (-1 < iVar3);
-  call_kernel_with_short_id((uint32_t *)&self->evflag);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->evflag));
   iVar5 = (int)(uintptr_t)((char *)self + 4);
   iVar3 = rtos_msg_task_recv_poll((RtosMsgTask *)iVar5,&_frm.iStack_c);
   puVar6 = puVar1;
@@ -390,7 +392,7 @@ void ui_event_task_poll_queue(UiEventTask *self)
     _frm.aiStack_19c[0] = *(int *)(puVar1 + -400);
     puVar1 = puVar1 + 4;
   }
-  check_kernel_call_success_10459d88((uint32_t *)&self->evflag);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->evflag));
   return;
 }
 
@@ -426,7 +428,7 @@ void ui_event_task_flush_pending(UiEventTask *self)
   aiStack_20[3] = 0;
   aiStack_20[4] = 0;
   i = 0;
-  call_kernel_with_short_id((uint32_t *)&self->evflag);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->evflag));
   iVar1 = rtos_msg_task_recv_poll((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4),&iStack_c);
   if (iVar1 != 0) {
     do {
@@ -450,6 +452,6 @@ void ui_event_task_flush_pending(UiEventTask *self)
     rtos_msg_task_send((RtosMsgTask *)(int)(uintptr_t)((char *)self + 4),(void *)(uint32_t)aiStack_20[i],2);
     i = i + 1;
   }
-  check_kernel_call_success_10459d88((uint32_t *)&self->evflag);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)&self->evflag));
   return;
 }

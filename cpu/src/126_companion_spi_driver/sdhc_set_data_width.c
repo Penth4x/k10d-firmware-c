@@ -11,14 +11,15 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void sdhc_set_data_width(uint32_t *param_1,byte param_2)
 
 {
-  call_kernel_with_short_id(param_1);
+  rtos_mutex_lock((RtosMutex *)(void *)param_1);
   DAT_00000300 = 0;
   DAT_00000300 = 0;
   *(byte *)(param_1[2] + 0x28) = *(byte *)(param_1[2] + 0x28) & 0xfd | param_2 & 2;
-  check_kernel_call_success_10459d88(param_1);
+  rtos_mutex_unlock((RtosMutex *)(void *)param_1);
   return;
 }

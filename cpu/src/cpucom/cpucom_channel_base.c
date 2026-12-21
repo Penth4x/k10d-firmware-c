@@ -2,6 +2,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
+#include "rtos_mutex.h"
 #include "cpucom_channel_base.h"
 #include "async_listener_slot.h"
 
@@ -21,7 +23,7 @@
 uint32_t cpucom_ch_base_init(CpucomChannelBase *self)
 {
   CpucomMsg *msg;
-  forward_three_args_to_helper_10459edc((uint32_t *)(void *)&self->lock_obj[1], 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(void *)&self->lock_obj[1]), 1, 1);
   wait_flg_obj((char *)(void *)self->event_flg, 0);
   msg = (CpucomMsg *)heap_alloc((void *)sizeof(CpucomMsg));
   if (msg != NULL) {
@@ -328,10 +330,10 @@ CpucomChannelBase *cpucom_ch_base_new(CpucomChannelBase *self, uint32_t rx_size,
       self->rx_buf = (uint8_t *)(uintptr_t)heap_alloc_2((int)self->rx_size);
       mtx = heap_alloc((void *)8);
       if (mtx != NULL) {
-        cls_105a2be0_new((cls_105a2be0 *)mtx);
+        rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)mtx));
       }
       self->rx_mutex = (uint32_t *)mtx;
-      forward_three_args_to_helper_10459d64(mtx, 1, 0x1f);
+      rtos_mutex_create_auto((RtosMutex *)(void *)mtx, 1, 0x1f);
       for (i = 0; i < (int)self->rx_size; i++) {
         self->rx_buf[i] = 0;
       }
@@ -342,10 +344,10 @@ CpucomChannelBase *cpucom_ch_base_new(CpucomChannelBase *self, uint32_t rx_size,
       self->tx_buf = (uint8_t *)(uintptr_t)heap_alloc_2((int)self->tx_size);
       mtx = heap_alloc((void *)8);
       if (mtx != NULL) {
-        cls_105a2be0_new((cls_105a2be0 *)mtx);
+        rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)mtx));
       }
       self->tx_mutex = (uint32_t *)mtx;
-      forward_three_args_to_helper_10459d64(mtx, 1, 0x1f);
+      rtos_mutex_create_auto((RtosMutex *)(void *)mtx, 1, 0x1f);
       for (i = 0; i < (int)self->tx_size; i++) {
         self->tx_buf[i] = 0;
       }
@@ -512,7 +514,7 @@ uint cpucom_ch_base_pack_u32_bytes(CpucomChannelBase *self, uint b0, int b1, int
 void cpucom_ch_base_lock_rx(CpucomChannelBase *self)
 {
   if (self->rx_mutex != NULL) {
-    call_kernel_with_short_id(self->rx_mutex);
+    rtos_mutex_lock((RtosMutex *)(void *)self->rx_mutex);
   }
 }
 
@@ -531,7 +533,7 @@ void cpucom_ch_base_lock_rx(CpucomChannelBase *self)
 void cpucom_ch_base_unlock_rx(CpucomChannelBase *self)
 {
   if (self->rx_mutex != NULL) {
-    check_kernel_call_success_10459d88(self->rx_mutex);
+    rtos_mutex_unlock((RtosMutex *)(void *)self->rx_mutex);
   }
 }
 
@@ -551,7 +553,7 @@ void cpucom_ch_base_unlock_rx(CpucomChannelBase *self)
 void cpucom_ch_base_lock_tx(CpucomChannelBase *self)
 {
   if (self->tx_mutex != NULL) {
-    call_kernel_with_short_id(self->tx_mutex);
+    rtos_mutex_lock((RtosMutex *)(void *)self->tx_mutex);
   }
 }
 
@@ -572,6 +574,6 @@ void cpucom_ch_base_lock_tx(CpucomChannelBase *self)
 void cpucom_ch_base_unlock_tx(CpucomChannelBase *self)
 {
   if (self->tx_mutex != NULL) {
-    check_kernel_call_success_10459d88(self->tx_mutex);
+    rtos_mutex_unlock((RtosMutex *)(void *)self->tx_mutex);
   }
 }

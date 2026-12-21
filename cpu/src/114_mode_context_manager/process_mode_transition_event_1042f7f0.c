@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -52,7 +53,7 @@ void process_mode_transition_event_1042f7f0(int param_1,int *param_2)
   uVar1 = *(uint8_t *)(param_2 + 8);
   piVar15 = (int *)param_2[10];
   iVar14 = call_two_helpers_and_return_10430102(param_1,iVar8);
-  twai_sem_obj((uint32_t *)(param_1 + 0x28),_DAT_105a2bf0/*ROM*/);
+  rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x28)), _DAT_105a2bf0/*ROM*/);
   if (iVar14 == 0) {
     (((vtbl_entry*)(*piVar15))[2].fn)((int)((vtbl_entry*)(*piVar15))[2].adj + (int)piVar15,0x2000000,2);
   }
@@ -97,6 +98,6 @@ void process_mode_transition_event_1042f7f0(int param_1,int *param_2)
     (((vtbl_entry*)(iVar3))[2].fn)((int)((vtbl_entry*)(iVar3))[2].adj + (int)piVar15,0x2000000,3);
   }
 LAB_1042f9d4:
-  sig_sem_obj((uint32_t *)(param_1 + 0x28));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x28)));
   return;
 }

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 #include "rtos_cyclic.h"
 
@@ -45,7 +46,7 @@ void dispatch_event_queue_items(cls_105d624c *param_1)
       eventflag_wai_flg(puVar10,3,&uStack_c,_DAT_105a2af0/*ROM*/);
       eventflag_clr_flg(puVar10,uStack_c & 3);
       eventflag_wai_flg(puVar10,8,(uint32_t *)0x0,_DAT_105a2af0/*ROM*/);
-      call_kernel_with_short_id(&param_1->field_0x344);
+      rtos_mutex_lock((RtosMutex *)(void *)&param_1->field_0x344);
       iVar4 = 7;
       iVar14 = 0;
       do {
@@ -60,7 +61,7 @@ void dispatch_event_queue_items(cls_105d624c *param_1)
       uStack_34 = collect_active_entries((int)(param_1->field_0x58),(int)(&param_1->field_0x1f8),(int)(0x28));
       uVar13 = *(uint32_t *)(param_1->field_0x58 + 0x161c8);
       iVar4 = find_entry_with_status_two_or_three((int)param_1->field_0x58);
-      check_kernel_call_success_10459d88(&param_1->field_0x344);
+      rtos_mutex_unlock((RtosMutex *)(void *)&param_1->field_0x344);
       if ((uStack_34 != 0) && (param_1->field_0x29f != '\0')) {
         param_1->field_0x29f = '\0';
         pvVar5 = (void *)get_or_init_singleton_object_1051d40e();

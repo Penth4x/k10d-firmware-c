@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 uint32_t signal_semaphore_if_pending(uint32_t *param_1)
 
@@ -14,10 +15,10 @@ uint32_t signal_semaphore_if_pending(uint32_t *param_1)
   
   uVar1 = 0;
   if (param_1[2] != 0) {
-    uVar2 = sig_sem_obj((uint32_t *)param_1[2]);
+    uVar2 = rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)param_1[2]));
     *(uint8_t *)(param_1 + 4) = uVar2;
     param_1[2] = 0;
-    uVar1 = sig_sem_obj(param_1);
+    uVar1 = rtos_semaphore_signal((RtosSemaphore *)(void *)param_1);
   }
   return uVar1;
 }

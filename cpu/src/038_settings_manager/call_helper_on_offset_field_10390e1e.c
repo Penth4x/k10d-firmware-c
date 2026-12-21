@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void call_helper_on_offset_field_10390e1e(int param_1)
 
 {
-  forward_three_args_to_helper_10459d64((char *)(param_1 + 0xc),1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)(param_1 + 0xc)), 1, 0x1f);
   return;
 }

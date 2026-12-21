@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 int collect_active_entries(int param_1,int param_2,int param_3)
 
@@ -14,7 +15,7 @@ int collect_active_entries(int param_1,int param_2,int param_3)
   int iVar3;
   uint32_t uStack_18;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   uStack_18 = 0;
   iVar2 = 0;
   iVar3 = 0;
@@ -32,6 +33,6 @@ int collect_active_entries(int param_1,int param_2,int param_3)
     iVar2 = iVar2 + 1;
   } while (iVar2 < 0x28);
   *(uint32_t *)(param_2 + uStack_18 * 4) = 0;
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   return uStack_18;
 }

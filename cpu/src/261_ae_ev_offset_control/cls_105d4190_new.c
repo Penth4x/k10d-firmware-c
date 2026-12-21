@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "irq_dispatcher.h"
 
 uint32_t * cls_105d4190_new(uint32_t *param_1)
@@ -25,7 +26,7 @@ uint32_t * cls_105d4190_new(uint32_t *param_1)
     param_1[0x43] = 0;
     param_1[0x44] = 0;
     param_1[0x45] = 0;
-    cls_105a2be0_new((cls_105a2be0 *)((param_1 + 0x46)));
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)((param_1 + 0x46))));
   }
   return param_1;
 }

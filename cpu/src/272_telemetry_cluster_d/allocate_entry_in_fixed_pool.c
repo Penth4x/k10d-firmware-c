@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t * allocate_entry_in_fixed_pool(int param_1,uint32_t param_2)
 
@@ -24,7 +25,7 @@ uint32_t * allocate_entry_in_fixed_pool(int param_1,uint32_t param_2)
   int iVar3;
   uint32_t *puVar4;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   puVar4 = (uint32_t *)0x0;
   iVar3 = 0;
   do {
@@ -44,6 +45,6 @@ uint32_t * allocate_entry_in_fixed_pool(int param_1,uint32_t param_2)
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 0x28);
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   return puVar4;
 }

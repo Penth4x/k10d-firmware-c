@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x10418776) overlaps instruction at (ram,0x10418774)
@@ -16,7 +17,7 @@ void release_mode_event_resources(int param_1,uint32_t *param_2)
   void *pvVar1;
   
   if (param_2 != (uint32_t *)0x0) {
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     if (param_2[0xd] != 0) {
       pvVar1 = (void *)get_system_heap();
       mempool_release_block(pvVar1,(void *)param_2[0xd]);
@@ -42,7 +43,7 @@ void release_mode_event_resources(int param_1,uint32_t *param_2)
       mempool_release_block(pvVar1,(void *)param_2[0x12]);
       (((vtbl_entry*)(param_2[0x235]))[7].fn)((int)((vtbl_entry*)(param_2[0x235]))[7].adj + (int)param_2,0);
     }
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     remove_node_from_list(*(int *)(param_1 + 0x54),param_2);
   }
   return;

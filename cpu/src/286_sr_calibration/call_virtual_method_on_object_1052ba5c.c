@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "osd_display_driver.h"
 
 uint32_t call_virtual_method_on_object_1052ba5c(uint32_t *param_1)
@@ -12,8 +13,8 @@ uint32_t call_virtual_method_on_object_1052ba5c(uint32_t *param_1)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(param_1 + 1);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)(param_1 + 1));
   uVar1 = osd_display_driver_is_lcd_mode((OsdDisplayDriver *)(uintptr_t)((int)(*param_1)));
-  check_kernel_call_success_10459d88(param_1 + 1);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)(param_1 + 1));
   return uVar1;
 }

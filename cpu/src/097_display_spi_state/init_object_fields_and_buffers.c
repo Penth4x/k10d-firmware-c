@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_task.h"
 #include "camera_settings_mgr.h"
 
@@ -32,8 +33,8 @@ uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
   wait_flg_obj(&param_1[1].field_0x580,0);
   wait_flg_obj(&param_1[1].field_0x588,0);
   wait_flg_obj(&param_1[1].field_0x590,0);
-  forward_three_args_to_helper_10459d64(&param_1[1].field_0x598,1,0x1f);
-  forward_three_args_to_helper_10459d64(&param_1[1].field_0x5a0,1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x598), 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x5a0), 1, 0x1f);
   set_field_and_call_helper_1050b06c(&param_1[1].field_0x504,0x1e);
   return 1;
 }

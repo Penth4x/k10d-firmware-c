@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
 uint32_t allocate_and_init_subobject_1041792e(int param_1)
@@ -40,7 +41,7 @@ uint32_t allocate_and_init_subobject_1041792e(int param_1)
   if (*(int *)(param_1 + 0x84) == 0) {
     return 0;
   }
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
   if (*(int *)(*(int *)(param_1 + 0x84) + 0x34) == 0) {
     pvVar2 = (void *)get_system_heap();
     pvVar2 = (void *)mempool_get_block(pvVar2,*(void **)(*(int *)(param_1 + 0x84) + 0x60),0);
@@ -70,6 +71,6 @@ uint32_t allocate_and_init_subobject_1041792e(int param_1)
     uVar5 = 1;
   }
 LAB_10417a4e:
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
   return uVar5;
 }

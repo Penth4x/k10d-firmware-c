@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
 void release_object_resources_10419108(int param_1)
@@ -36,16 +37,16 @@ void release_object_resources_10419108(int param_1)
   }
   release_mode_entry_objects(param_1,0xffffffff,0);
   if (*(int *)(param_1 + 0x1568) != 0) {
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     pvVar4 = (void *)get_system_heap();
     mempool_release_block(pvVar4,*(void **)(param_1 + 0x1568));
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
   }
   if (*(int *)(param_1 + 0x156c) != 0) {
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     pvVar4 = (void *)get_system_heap();
     mempool_release_block(pvVar4,*(void **)(param_1 + 0x156c));
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
   }
   *(uint32_t *)(param_1 + 0x1568) = 0;
   *(uint32_t *)(param_1 + 0x156c) = 0;

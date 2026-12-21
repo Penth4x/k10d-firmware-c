@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "irq_dispatcher.h"
 #include "service_registry.h"
 
@@ -26,7 +27,7 @@ uint32_t init_object_from_config(cls_105d4190 *param_1)
   uint32_t uVar2;
   cls_1059e430 *pcVar3;
   
-  forward_three_args_to_helper_10459d64(&param_1->field_0x118,1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)&param_1->field_0x118, 1, 0x1f);
   pvVar1 = (void *)service_registry_get_instance();
   uVar2 = service_registry_lookup(pvVar1,0xbb);
   param_1->field_0x108 = uVar2;

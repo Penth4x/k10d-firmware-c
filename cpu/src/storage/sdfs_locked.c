@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "fat_codec.h"
 #include "sdfs_driver.h"
 #include "sd_file_info.h"
@@ -28,7 +29,7 @@ SdFsLocked *sdfs_locked_new(SdFsLocked *self)
     self->vtable = 0x105ab47c/*ROM*/;
     self->fs_vtable = 0x105ab4cc/*ROM*/;
     self->fs_driver = NULL;
-    cls_105a2be0_new((cls_105a2be0 *)self->mutex);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)self->mutex));
   }
   return self;
 }
@@ -47,7 +48,7 @@ void sdfs_locked_delete(SdFsLocked *self, uint flags)
   if (self != NULL) {
     self->vtable = 0x105ab47c/*ROM*/;
     self->fs_vtable = 0x105ab4cc/*ROM*/;
-    cls_105a2be0_delete(self->mutex, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)self->mutex, 2);
     sdfs_iface_delete(&self->fs_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
     if ((flags & 1) != 0) {
@@ -66,7 +67,7 @@ bool sdfs_locked_init_mutex(SdFsLocked *self)
 {
   int iVar1;
   
-  iVar1 = forward_three_args_to_helper_10459d64(self->mutex,1,0x1f);
+  iVar1 = rtos_mutex_create_auto((RtosMutex *)(void *)self->mutex, 1, 0x1f);
   return 0 < iVar1;
 }
 
@@ -117,9 +118,9 @@ uint32_t sdfs_locked_open(SdFsLocked *self,uint32_t param_2,uint32_t param_3,int
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_open(self->fs_driver, param_2, param_3, param_4);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -141,9 +142,9 @@ uint32_t sdfs_locked_close(SdFsLocked *self,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_close(self->fs_driver, param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -171,11 +172,11 @@ bool sdfs_locked_read(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uint32_
   uint32_t auStack_20[1];
   
   piVar3 = (int *)auStack_20;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   iVar1 = (int)(uintptr_t)self->fs_driver;
   *piVar3 = param_4;
   bVar2 = sdfs_driver_read((SdFsDriver *)(uintptr_t)(iVar1), param_2, param_3, 1, *piVar3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return bVar2;
 }
 
@@ -198,10 +199,10 @@ uint32_t sdfs_locked_write(SdFsLocked *self,uint32_t param_2,uint32_t param_3,ui
 
 {
   uint32_t uVar1;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = (uint32_t)(uintptr_t)self->fs_driver;
   uVar1 = sdfs_driver_write((SdFsDriver *)(uintptr_t)(uVar1), param_2, param_3, param_4);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -226,9 +227,9 @@ uint32_t sdfs_locked_seek(SdFsLocked *self,uint32_t param_2,uint32_t param_3,uin
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_seek(self->fs_driver, param_2, param_3, param_4);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -251,9 +252,9 @@ uint32_t sdfs_locked_remove(SdFsLocked *self,void *param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_remove(self->fs_driver, param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -277,9 +278,9 @@ uint32_t sdfs_locked_mkdir(SdFsLocked *self,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_mkdir(self->fs_driver, param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -302,9 +303,9 @@ uint32_t sdfs_locked_rmdir(SdFsLocked *self,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_rmdir(self->fs_driver, param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -319,7 +320,7 @@ int sdfs_locked_get_attr(SdFsLocked *self,void *param_2,uint8_t *param_3)
   bool bVar2;
   uint uStack_c;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uStack_c = 0;
   bVar2 = sdfs_driver_get_attr(self->fs_driver, param_2, &uStack_c);
   if (bVar2 == 0) {
@@ -329,7 +330,7 @@ int sdfs_locked_get_attr(SdFsLocked *self,void *param_2,uint8_t *param_3)
     uVar1 = (uint8_t)uStack_c;
   }
   *param_3 = uVar1;
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return (uint)bVar2;
 }
 
@@ -349,9 +350,9 @@ uint32_t sdfs_locked_set_attr(SdFsLocked *self,void *param_2,uint32_t param_3)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_set_attr(self->fs_driver, param_2, param_3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -374,9 +375,9 @@ uint32_t sdfs_locked_rename(SdFsLocked *self,uint32_t param_2,uint32_t param_3)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_rename(self->fs_driver, param_2, param_3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -398,9 +399,9 @@ bool sdfs_locked_copy(SdFsLocked *self,void *param_2,void *param_3)
 {
   bool bVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   bVar1 = sdfs_driver_copy(self->fs_driver, param_2, param_3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return bVar1;
 }
 
@@ -421,9 +422,9 @@ int sdfs_locked_move(SdFsLocked *self,char *param_2,char *param_3)
 {
   int iVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   iVar1 = sdfs_driver_move(self->fs_driver, param_2, param_3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return iVar1;
 }
 
@@ -436,9 +437,9 @@ uint sdfs_locked_stat(SdFsLocked *self,void *param_2,void *param_3)
 {
   bool bVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   bVar1 = sdfs_driver_stat(self->fs_driver, param_2, param_3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return (uint)bVar1;
 }
 
@@ -462,9 +463,9 @@ uint32_t sdfs_locked_fstat(SdFsLocked *self,uint32_t param_2,void *param_3)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_fstat(self->fs_driver, param_2, param_3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -499,11 +500,11 @@ bool sdfs_locked_get_free_space(SdFsLocked *self,uint32_t param_2,uint32_t *para
   _cfg_14.uStack_14 = 0;
   _cfg_14.uStack_10 = 0;
   _cfg_14.uStack_c = 0;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   iVar1 = (int)(uintptr_t)self->fs_driver;
   *piVar3 = (int)&_cfg_14.uStack_c;
   bVar2 = sdfs_driver_get_free_space((SdFsDriver *)(uintptr_t)(iVar1), param_2, &_cfg_14.uStack_14, &_cfg_14.uStack_10, (uint *)*piVar3);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   *param_3 = _cfg_14.uStack_14;
   param_3[1] = _cfg_14.uStack_10;
   param_3[2] = _cfg_14.uStack_c;
@@ -552,10 +553,10 @@ uint32_t sdfs_locked_find_first(SdFsLocked *self,void *param_2,char *param_3,uin
   uint32_t auStack_20[1];
   
   puVar2 = (uint32_t *)auStack_20;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   *puVar2 = param_5;
   uVar1 = sdfs_locked_find_open_unlocked(self,param_2,param_3,param_4,(uint32_t *)*puVar2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -578,14 +579,14 @@ uint32_t sdfs_locked_find_next(SdFsLocked *self,void *param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   if (*(int *)((int)param_2 + 4) == 0) {
     uVar1 = 0;
   }
   else {
     uVar1 = sdfs_locked_match_dir_entry(self,param_2);
   }
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -605,9 +606,9 @@ uint32_t sdfs_locked_find_next(SdFsLocked *self,void *param_2)
 void sdfs_locked_find_close(SdFsLocked *self,void *param_2)
 
 {
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   sdfs_locked_find_close_unlocked(self,param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return;
 }
 
@@ -631,7 +632,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
   
   puVar3 = (uint32_t *)auStack_64;
   uVar2 = 0;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   _cfg_40.auStack_40[0] = 0;
   _cfg_40.auStack_40[1] = 0;
   sd_file_info_new((SdFileInfo *)&_cfg_40.cStack_28);
@@ -647,7 +648,7 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
     uVar2 = sdfs_driver_open_entry(self->fs_driver, _cfg_40.auStack_40[1], uVar2, param_4);
     sdfs_locked_find_close_unlocked(self,&_cfg_40.auStack_40[0]);
   }
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   sd_file_info_delete((SdFileInfo *)&_cfg_40.cStack_28, 2);
   return uVar2;
 }
@@ -669,9 +670,9 @@ uint32_t sdfs_locked_find_file_info(SdFsLocked *self,void *param_2,char *param_3
 uint32_t sdfs_locked_mount(SdFsLocked *self, void *drive_name)
 {
   uint32_t result;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   result = sdfs_driver_mount((SdFsDriver *)(uintptr_t)((char *)self->fs_driver), drive_name);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return result;
 }
 
@@ -694,9 +695,9 @@ uint32_t sdfs_locked_unmount(SdFsLocked *self,void *param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_unmount(self->fs_driver, param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 
@@ -718,9 +719,9 @@ uint32_t sdfs_locked_unmount(SdFsLocked *self,void *param_2)
 uint32_t sdfs_locked_is_mounted(SdFsLocked *self, void *drive_name)
 {
   uint32_t query_result;
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   query_result = sdfs_driver_is_mounted(self->fs_driver, (uint32_t)(uintptr_t)drive_name);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return query_result;
 }
 
@@ -743,9 +744,9 @@ uint32_t sdfs_locked_is_write_protected(SdFsLocked *self,uint32_t param_2)
 {
   uint32_t uVar1;
   
-  call_kernel_with_short_id(self->mutex);
+  rtos_mutex_lock((RtosMutex *)(void *)self->mutex);
   uVar1 = sdfs_driver_is_write_protected(self->fs_driver, param_2);
-  check_kernel_call_success_10459d88(self->mutex);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->mutex);
   return uVar1;
 }
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -26,7 +27,7 @@ void init_entry_and_dispatch(int param_1,int param_2)
   int iVar2;
   uint32_t *puVar3;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x308));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x308)));
   puVar3 = (uint32_t *)(param_1 + 0x328);
   *(int *)(param_1 + 0x8c) = param_2;
   eventflag_clr_flg(puVar3,0x20);
@@ -60,6 +61,6 @@ void init_entry_and_dispatch(int param_1,int param_2)
     }
     *(uint8_t *)(iVar1 + 0x2d) = 1;
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x308));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x308)));
   return;
 }

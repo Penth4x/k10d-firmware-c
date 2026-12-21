@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "osd_blitter.h"
 
 uint32_t init_object_with_three_calls_1052b7a2(uint32_t *param_1)
 
 {
-  call_kernel_with_short_id(param_1 + 1);
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)(param_1 + 1));
   osd_blitter_set_stride((void *)(uintptr_t)*param_1);
-  check_kernel_call_success_10459d88(param_1 + 1);
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)(param_1 + 1));
   return 1;
 }

@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "rtos_alarm.h"
@@ -198,7 +199,7 @@ uint32_t cpucom_poll_timeout_reset_hw(CpucomPollTimeout *self)
   void *rdy;
   int *vtbl;
 
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_req);
   gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_req);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_rst);
@@ -218,7 +219,7 @@ uint32_t cpucom_poll_timeout_reset_hw(CpucomPollTimeout *self)
   vtbl = *(int **)((char *)rdy + 4);
   ((vtbl_entry *)vtbl)[16].fn((void *)((char *)rdy + (int)((vtbl_entry *)vtbl)[16].adj));
 
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
   return 1;
 }
 
@@ -270,9 +271,9 @@ int cpucom_execute_transaction(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_rst_low(CpucomPollTimeout *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_rst);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_poll_timeout_rst_high @ 0x10466d06
@@ -289,9 +290,9 @@ void cpucom_poll_timeout_rst_low(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_rst_high(CpucomPollTimeout *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_rst);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_poll_timeout_rst_test_low @ 0x10466d36
@@ -334,9 +335,9 @@ void cpucom_poll_timeout_rst_test_high(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_req_low(CpucomPollTimeout *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_req);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_poll_timeout_req_high @ 0x10466d8a
@@ -353,9 +354,9 @@ void cpucom_poll_timeout_req_low(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_req_high(CpucomPollTimeout *self)
 {
-  call_kernel_with_short_id(self->lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->lock);
   gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_req);
-  check_kernel_call_success_10459d88(self->lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->lock);
 }
 
 /* @k10d cpucom_poll_timeout_req_test_low @ 0x10466dba

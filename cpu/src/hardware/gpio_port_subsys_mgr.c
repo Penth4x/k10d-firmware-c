@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "gpio_port_subsys_mgr.h"
@@ -104,7 +105,7 @@ uint32_t gpio_port_subsys_mgr_init_pins(GpioPortSubsysMgr *self)
     uint32_t i;
 
     for (i = 0U; i < 9U; i++) {
-        forward_three_args_to_helper_10459d64(&self->locks[i], 1, 0x1f);
+        rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&self->locks[i]), 1, 0x1f);
     }
     gpio_pin_config_new((GpioPinConfig *)(void *)(uintptr_t)((void *)&cfg));
 
@@ -186,7 +187,7 @@ GpioPortSubsysMgr *gpio_port_subsys_mgr_new(GpioPortSubsysMgr *self)
         object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0468/*ROM*/;
         for (i = 0U; i < 9U; i++) {
-            cls_105a2be0_new(&self->locks[i]);
+            rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)(&self->locks[i]));
         }
         for (i = 0U; i < 119U; i++) {
             self->pins[i] = (ServiceBase *)0;
@@ -210,7 +211,7 @@ void gpio_port_subsys_mgr_delete(GpioPortSubsysMgr *self, uint32_t flags)
         self->vtable = (uint32_t)(void *)0x105a0468/*ROM*/;
         gpio_port_subsys_mgr_stop_pins(self);
         for (i = 8; i >= 0; i--) {
-            cls_105a2be0_delete(&self->locks[i], 2U);
+            rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&self->locks[i]), 2U);
         }
         object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "cpucom_cmd03_param.h"
 #include "cpucom_channel_mgr.h"
 #include "cpucom_ctrl_channel.h"
@@ -99,7 +100,7 @@ uint32_t cpucom_cam_ctrl_init(CpucomCamCtrl *self)
   self->status_ch = mgr->status_ch;
   self->status_ctx = mgr->status_ctx;
   wait_flg_obj((uint32_t *)&self->evt_flag, 0);
-  forward_three_args_to_helper_10459edc((uint32_t *)&self->lock.base_105a2bf8, 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->lock.base_105a2bf8), 1, 1);
   self->tx_buf = (void *)(uintptr_t)heap_alloc_2(_DAT_80048310/*SDRAM*/ << 1);
   self->rx_buf = (void *)(uintptr_t)heap_alloc_2(_DAT_80048310/*SDRAM*/);
   return 1;

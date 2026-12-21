@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 uint32_t call_helper_with_fixed_args_1044a9a0(void *param_1)
 
 {
-  forward_three_args_to_helper_10459d64(param_1,1,0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)param_1, 1, 0x1f);
   return 1;
 }

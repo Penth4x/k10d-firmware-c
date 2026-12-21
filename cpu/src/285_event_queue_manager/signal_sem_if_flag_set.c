@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 uint32_t signal_sem_if_flag_set(cls_105f9bb0 *param_1,int param_2,int *param_3)
 
@@ -29,7 +30,7 @@ uint32_t signal_sem_if_flag_set(cls_105f9bb0 *param_1,int param_2,int *param_3)
       }
       param_1->field_0xc = 2;
     }
-    sig_sem_obj(&param_1->field_0x4);
+    rtos_semaphore_signal((RtosSemaphore *)(void *)&param_1->field_0x4);
   }
   return 0;
 }

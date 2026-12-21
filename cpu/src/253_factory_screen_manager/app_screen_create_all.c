@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "script_runner_mgr.h"
 #include "usb_subsystem.h"
 
@@ -31,7 +32,7 @@ uint32_t app_screen_create_all(int param_1,int param_2)
   void *pvVar5;
   uint32_t *puVar6;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x34));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x34)));
   puVar6 = (uint32_t *)(param_1 + 0x18);
   if ((puVar6[param_2] == 0) && (((param_2 == 0 || (param_2 == 1)) || (param_2 == 2)))) {
     if (*(char *)(param_1 + 0x3d) == '\0') {
@@ -77,6 +78,6 @@ uint32_t app_screen_create_all(int param_1,int param_2)
     release_up_to_nine_pointers(param_1,1,(void *)0x0);
   }
   uVar1 = puVar6[param_2];
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x34));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x34)));
   return uVar1;
 }

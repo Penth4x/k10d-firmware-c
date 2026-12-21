@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_msg_task.h"
 
 /* WARNING: Instruction at (ram,0x1050c234) overlaps instruction at (ram,0x1050c232)
@@ -46,7 +47,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
   int iVar2;
   uint32_t *puVar3;
   uint32_t auStack_44[2];
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   iVar2 = get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
   if (iVar2 != 0) {
     (*(int *)&auStack_44[0]) = iVar2 + 0x704;
@@ -108,6 +109,6 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     *param_7 = (uint)_cfg_3c.uStack_18;
     virtual_destructor_free_10428222(&_cfg_3c.iStack_3c,2);
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x60));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   return (uint)(iVar2 != 0);
 }

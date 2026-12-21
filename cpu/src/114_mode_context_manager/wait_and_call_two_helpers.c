@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,14 +25,14 @@ int wait_and_call_two_helpers(int param_1)
   uint32_t uVar2;
   int iVar3;
   
-  iVar1 = twai_sem_obj((uint32_t *)(param_1 + 0x28),(int)(_DAT_105a2bf4/*ROM*/));
+  iVar1 = rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x28)), (int)(_DAT_105a2bf4/*ROM*/));
   if (iVar1 != 0) {
     uVar2 = read_field_at_offset_0x44(param_1);
     iVar3 = app_mode_activate(param_1,uVar2);
     if (iVar3 != 0) {
       invoke_virtual_slots_3_and_4(iVar3 + 8);
     }
-    sig_sem_obj((uint32_t *)(param_1 + 0x28));
+    rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x28)));
   }
   return iVar1;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -24,7 +25,7 @@ int clone_object_with_sem_guard(int param_1,void *param_2)
   cls_1059f170 *pcVar2;
   int iVar4;
   
-  iVar1 = twai_sem_obj((uint32_t *)(param_1 + 0x6c),(int)(_DAT_105a2bf4/*ROM*/));
+  iVar1 = rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x6c)), (int)(_DAT_105a2bf4/*ROM*/));
   if (iVar1 != 0) {
     pcVar2 = (cls_1059f170 *)heap_alloc((void *)0x34);
     if (pcVar2 != (cls_1059f170 *)0x0) {

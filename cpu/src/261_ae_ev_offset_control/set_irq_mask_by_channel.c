@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void set_irq_mask_by_channel(int param_1,int param_2,uint param_3)
 
@@ -25,7 +26,7 @@ void set_irq_mask_by_channel(int param_1,int param_2,uint param_3)
   uint32_t uVar2;
   int iVar3;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x118));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x118)));
   switch(param_2) {
   case -0x7fffffff:
     uVar2 = *(uint32_t *)(param_1 + 0x108);
@@ -152,6 +153,6 @@ void set_irq_mask_by_channel(int param_1,int param_2,uint param_3)
     break;
   default:
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x118));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x118)));
   return;
 }

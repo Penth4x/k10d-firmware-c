@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x10419ec2) overlaps instruction at (ram,0x10419ec0)
@@ -76,7 +77,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
     }
     piVar7 = (int *)(param_1 + 0x1588 + param_2 * 8);
     iVar9 = *piVar7;
-    call_kernel_with_short_id((uint32_t *)(param_1 + 0x1558));
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1558)));
     if (param_2 < 0) {
       if ((*(int *)(param_1 + 0x84) != 0) &&
          (iVar9 = find_index_in_struct_array(param_1,*(uint32_t *)(param_1 + 0x84)), iVar9 != -1)) {
@@ -96,7 +97,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
                   (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[10].adj + iVar6,0);
         (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[11].fn)
                   (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[11].adj + iVar6,0);
-        call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+        rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
         if (pvVar2 != 0) {
           pvVar5 = (void *)get_system_heap();
           mempool_release_block(pvVar5,pvVar2);
@@ -109,7 +110,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
           pvVar2 = (void *)get_system_heap();
           mempool_release_block(pvVar2,pvVar4);
         }
-        check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+        rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
         *(uint32_t *)(iVar6 + 0x1c) = 1;
         *(uint8_t *)(param_1 + iVar9 * 8 + 0x158d) = 0;
         *(uint32_t *)(param_1 + 0x84) = 0;
@@ -135,7 +136,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
                     (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[10].adj + iVar6,0);
           (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[11].fn)
                     (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[11].adj + iVar6,0);
-          call_kernel_with_short_id((uint32_t *)(param_1 + 0x1550));
+          rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
           if (pvVar4 != 0) {
             pvVar5 = (void *)get_system_heap();
             mempool_release_block(pvVar5,pvVar4);
@@ -148,7 +149,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
             pvVar2 = (void *)get_system_heap();
             mempool_release_block(pvVar2,pvVar3);
           }
-          check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+          rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
           *(uint32_t *)(iVar6 + 0x1c) = 1;
           *(uint8_t *)(param_1 + iVar9 + 0x158d) = 0;
         }
@@ -176,7 +177,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
       (((vtbl_entry*)(*(int *)(iVar9 + 0x8d4)))[11].fn)
                 (((vtbl_entry*)(*(int *)(iVar9 + 0x8d4)))[11].adj + iVar9,0);
       puVar8 = (uint32_t *)(param_1 + 0x1550);
-      call_kernel_with_short_id(puVar8);
+      rtos_mutex_lock((RtosMutex *)(void *)puVar8);
       if (pvVar2 != 0) {
         pvVar5 = (void *)get_system_heap();
         mempool_release_block(pvVar5,pvVar2);
@@ -189,7 +190,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
         pvVar2 = (void *)get_system_heap();
         mempool_release_block(pvVar2,pvVar4);
       }
-      check_kernel_call_success_10459d88(puVar8);
+      rtos_mutex_unlock((RtosMutex *)(void *)puVar8);
       *(uint32_t *)(iVar9 + 0x1c) = 1;
       *(uint8_t *)(param_2 * 8 + param_1 + 0x1588 + 5) = 0;
       if ((*(int *)(param_1 + 0x84) != 0) &&
@@ -210,7 +211,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
                   (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[10].adj + iVar6,0);
         (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[11].fn)
                   (((vtbl_entry*)(*(int *)(iVar6 + 0x8d4)))[11].adj + iVar6,0);
-        call_kernel_with_short_id(puVar8);
+        rtos_mutex_lock((RtosMutex *)(void *)puVar8);
         if (pvVar2 != 0) {
           pvVar5 = (void *)get_system_heap();
           mempool_release_block(pvVar5,pvVar2);
@@ -223,14 +224,14 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
           pvVar2 = (void *)get_system_heap();
           mempool_release_block(pvVar2,pvVar4);
         }
-        check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1550));
+        rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
         *(uint32_t *)(iVar6 + 0x1c) = 1;
         *(uint8_t *)(iVar9 * 8 + param_1 + 0x1588 + 5) = 0;
         *(uint32_t *)(param_1 + 0x84) = 0;
       }
       uStack_44 = 1;
     }
-    check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x1558));
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1558)));
     if (iStack_20 != 0) {
       uVar10 = *(uint *)(param_1 + 0x1530);
       while ((uVar10 & 0x200000) != 0) {

@@ -10,10 +10,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 void mode_ctrl_unlock(void *param_1)
 
 {
-  sig_sem_obj((uint32_t *)((int)param_1 + 0x74));
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)param_1 + 0x74)));
   return;
 }

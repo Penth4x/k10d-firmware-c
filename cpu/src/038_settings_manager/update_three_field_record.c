@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void update_three_field_record(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
@@ -22,14 +23,14 @@ void update_three_field_record(uint32_t *param_1,uint32_t param_2,uint32_t param
   
   bVar1 = check_offset_c_nonzero_10390edc(param_1);
   if (bVar1) {
-    call_kernel_with_short_id(param_1 + 3);
+    rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)(param_1 + 3));
   }
   *param_1 = param_2;
   param_1[1] = param_3;
   param_1[2] = param_4;
   bVar1 = check_offset_c_nonzero_10390edc(param_1);
   if (bVar1) {
-    check_kernel_call_success_10459d88(param_1 + 3);
+    rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)(param_1 + 3));
   }
   return;
 }

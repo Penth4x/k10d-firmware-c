@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 void release_object_and_signal_semaphore(cls_1059efac *param_1,int param_2)
 
@@ -17,6 +18,6 @@ void release_object_and_signal_semaphore(cls_1059efac *param_1,int param_2)
     }
     heap_free((void *)(param_2));
   }
-  sig_sem_obj((void *)&param_1->field_0x20);
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((void *)&param_1->field_0x20));
   return;
 }

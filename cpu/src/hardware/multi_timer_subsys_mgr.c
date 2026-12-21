@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "object_base.h"
 #include "multi_timer_subsys_mgr.h"
 #include "service_registry.h"
@@ -57,7 +58,7 @@ uint32_t multi_timer_subsys_mgr_init_channels(MultiTimerSubsysMgr *self)
     uint32_t c;
 
     for (g = 0U; g < 3U; g++) {
-        forward_three_args_to_helper_10459d64(&self->locks[g], 1, 0x1f);
+        rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&self->locks[g]), 1, 0x1f);
     }
     registry = (void *)service_registry_get_instance();
     alloc_and_zero_struct_1043ef7a(cfg);
@@ -158,7 +159,7 @@ MultiTimerSubsysMgr *multi_timer_subsys_mgr_new(MultiTimerSubsysMgr *self)
         object_base_new((ObjectBase *)(void *)((cls_1059e380 *)(void *)self));
         self->vtable = (uint32_t)(void *)0x105a0a54/*ROM*/;
         for (i = 0U; i < 3U; i++) {
-            cls_105a2be0_new(&self->locks[i]);
+            rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)(&self->locks[i]));
         }
         for (i = 0U; i < 13U; i++) {
             self->channels[i] = (ServiceBase *)0;
@@ -176,9 +177,9 @@ void multi_timer_subsys_mgr_delete(MultiTimerSubsysMgr *self, uint32_t flags)
     if (self != (MultiTimerSubsysMgr *)0) {
         self->vtable = (uint32_t)(void *)0x105a0a54/*ROM*/;
         multi_timer_subsys_mgr_stop_channels(self);
-        cls_105a2be0_delete(&self->locks[2], 2U);
-        cls_105a2be0_delete(&self->locks[1], 2U);
-        cls_105a2be0_delete(&self->locks[0], 2U);
+        rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&self->locks[2]), 2U);
+        rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&self->locks[1]), 2U);
+        rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&self->locks[0]), 2U);
         object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);

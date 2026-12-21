@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
@@ -33,7 +34,7 @@ SettingsDispatcher *settings_dispatcher_new(SettingsDispatcher *self)
     self->task_vtable = 0x105a8d48/*ROM*/;
     self->ack_vtable = 0x105a8d68/*ROM*/;
     self->client_vtable = 0x105a8d80/*ROM*/;
-    cls_105a2bf8_new(&self->sem_obj);
+    rtos_semaphore_new((RtosSemaphore *)(void *)&self->sem_obj);
     cls_105a2af8_new(&self->flg_obj);
     for (i = 0; i < 36; i += 4) {
       self->slots[i]     = (void *)0x0;
@@ -62,7 +63,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
     self->ack_vtable = 0x105a8d68/*ROM*/;
     self->client_vtable = 0x105a8d80/*ROM*/;
     cls_105a2af8_delete(&self->flg_obj, 2);
-    cls_105a2bf8_delete(&self->sem_obj, 2);
+    rtos_semaphore_delete((RtosSemaphore *)(void *)&self->sem_obj, 2);
     client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->client_vtable), 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->ack_vtable, 0);
     rtos_msg_task_delete((RtosMsgTask *)self->task_ctx, 0);
@@ -90,7 +91,7 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
 uint32_t settings_dispatcher_init(SettingsDispatcher *self)
 {
   rtos_task_alloc_and_create((RtosTask *)self->task_ctx, 0x12, 0x2000, 4);
-  forward_three_args_to_helper_10459edc((uint32_t *)&self->sem_obj, 8, 8);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_obj), 8, 8);
   wait_flg_obj((char *)&self->flg_obj, 0);
   return 1;
 }
@@ -133,7 +134,7 @@ uint32_t settings_dispatcher_post(SettingsDispatcher *self, uint32_t caller_cb, 
   uint32_t *msg;
   uint32_t ret;
 
-  ok = twai_sem_obj((uint32_t *)&self->sem_obj, _DAT_105a2bf4/*ROM*/);
+  ok = rtos_semaphore_wait_timed((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_obj), _DAT_105a2bf4/*ROM*/);
   if (ok == 0) {
     ret = 0x82;
   }
@@ -296,7 +297,7 @@ void settings_dispatcher_handle_req(SettingsDispatcher *self, int *req)
   if (req != (int *)0x0) {
     (((vtbl_entry *)(req[4]))[1].fn)((int)*(short *)(req[4] + 8) + (int)req, 3);
   }
-  sig_sem_obj((uint32_t *)&self->sem_obj);
+  rtos_semaphore_signal((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)&self->sem_obj));
   vtbl = *caller;
   (((vtbl_entry *)vtbl)[2].fn)((int)((vtbl_entry *)vtbl)[2].adj + (int)caller, 0x1000000, res);
 }

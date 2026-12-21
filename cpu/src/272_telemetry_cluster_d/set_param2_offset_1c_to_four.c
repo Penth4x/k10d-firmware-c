@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void set_param2_offset_1c_to_four(int param_1,void *param_2)
 
 {
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   *(uint32_t *)((int)param_2 + 0x1c) = 4;
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   return;
 }

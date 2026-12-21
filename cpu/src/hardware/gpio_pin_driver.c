@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 
 /* @k10d cls_105a023c_new @ 0x104396d6
@@ -78,14 +79,14 @@ uint32_t gpio_pin_driver_stop_noop(uint32_t arg)
 static inline void gpio_lock(cls_105a2be0 *lock)
 {
     if (lock != (cls_105a2be0 *)0) {
-        call_kernel_with_short_id((uint32_t *)(void *)lock);
+        rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(void *)lock));
     }
 }
 
 static inline void gpio_unlock(cls_105a2be0 *lock)
 {
     if (lock != (cls_105a2be0 *)0) {
-        check_kernel_call_success_10459d88((uint32_t *)(void *)lock);
+        rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(void *)lock));
     }
 }
 

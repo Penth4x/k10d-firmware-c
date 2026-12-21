@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 int allocate_and_init_seven_entry_array(void *param_1)
 
@@ -18,8 +19,8 @@ int allocate_and_init_seven_entry_array(void *param_1)
     *(uint32_t *)((int)param_1 + 0x161c0) = 0;
     *(uint32_t *)((int)param_1 + 0x161c4) = 0;
     *(uint32_t *)((int)param_1 + 0x161c8) = 0;
-    cls_105a2be0_new((cls_105a2be0 *)((int)param_1 + 0x161cc));
-    forward_three_args_to_helper_10459d64((cls_105a2be0 *)((int)param_1 + 0x161cc),1,0x1f);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)((int)param_1 + 0x161cc)));
+    rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)((int)param_1 + 0x161cc)), 1, 0x1f);
     iVar2 = 0;
     iVar3 = 7;
     iVar1 = 0;

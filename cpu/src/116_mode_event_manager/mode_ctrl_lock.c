@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,5 +22,5 @@ uint32_t mode_ctrl_lock(cls_1059f088 *mode_ctrl, int block)
   if (block != 0) {
     timeout = _DAT_105a2bf4/*ROM*/;
   }
-  return twai_sem_obj(&mode_ctrl->field_0x74, timeout);
+  return rtos_semaphore_wait_timed((RtosSemaphore *)(void *)&mode_ctrl->field_0x74, timeout);
 }

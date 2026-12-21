@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_batt_info.h"
@@ -32,7 +33,7 @@ CpucomBattChannel *cpucom_batt_channel_new(CpucomBattChannel *self)
     self->vtable = 0x105a5cb4/*ROM*/;
     self->reply_vtable = 0x105a5d44/*ROM*/;
     cpucom_batt_info_new(&self->cached_info);
-    cls_105a2be0_new((cls_105a2be0 *)(void *)self->data_lock);
+    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(void *)self->data_lock));
     self->listeners[0] = (int *)0x0;
     self->listeners[1] = (int *)0x0;
     self->listeners[2] = (int *)0x0;
@@ -49,7 +50,7 @@ void cpucom_batt_channel_delete(CpucomBattChannel *self, uint flags)
   if (self != (CpucomBattChannel *)0x0) {
     self->vtable = 0x105a5cb4/*ROM*/;
     self->reply_vtable = 0x105a5d44/*ROM*/;
-    cls_105a2be0_delete((void *)self->data_lock, 2);
+    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((void *)self->data_lock), 2);
     cpucom_batt_info_delete(&self->cached_info, 2);
     cpucom_ch_base_delete((CpucomChannelBase *)(uintptr_t)((cls_105a7bf0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
@@ -64,7 +65,7 @@ void cpucom_batt_channel_delete(CpucomBattChannel *self, uint flags)
 void cpucom_batt_channel_register_cmds(CpucomBattChannel *self)
 {
   cpucom_ch_base_init((CpucomChannelBase *)(uintptr_t)((void *)self));
-  forward_three_args_to_helper_10459d64((char *)self->data_lock, 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((char *)self->data_lock), 1, 0x1f);
   cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)((void *)self), (uint)bRam105a5c60);
   cpucom_ch_base_register_cmd((CpucomChannelBase *)(uintptr_t)((void *)self), (uint)bRam105a5c62);
 }
@@ -76,12 +77,12 @@ void cpucom_batt_get_info(CpucomBattChannel *self, void *dst_pkt)
 {
   int idx;
 
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   cpucom_batt_copy_hook_noop((uint32_t)(uintptr_t)dst_pkt, (uint32_t)(uintptr_t)&self->cached_info);
   for (idx = 5; idx >= 0; idx--) {
     *((uint8_t *)dst_pkt + idx + 4) = self->cached_info.data[idx];
   }
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }
 
 /* @k10d cpucom_batt_alloc_listener_slot @ 0x1045cfb2
@@ -202,7 +203,7 @@ void cpucom_batt_notify_listeners(CpucomBattChannel *self, uint32_t evt_arg1, ui
  * @end */
 void cpucom_batt_update_cached_info(CpucomBattChannel *self, const void *rx_buf)
 {
-  call_kernel_with_short_id(self->data_lock);
+  rtos_mutex_lock((RtosMutex *)(void *)self->data_lock);
   cpucom_batt_info_copy_in(&self->cached_info, rx_buf);
-  check_kernel_call_success_10459d88(self->data_lock);
+  rtos_mutex_unlock((RtosMutex *)(void *)self->data_lock);
 }

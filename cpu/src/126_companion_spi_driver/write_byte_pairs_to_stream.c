@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 void write_byte_pairs_to_stream(int param_1,void *param_2,byte *param_3,int param_4)
 
@@ -22,7 +23,7 @@ void write_byte_pairs_to_stream(int param_1,void *param_2,byte *param_3,int para
   int iVar1;
   int iVar2;
   
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x10));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x10)));
   iVar2 = 1;
   call_five_methods_on_object_field((void *)param_1,0x400b);
   if (1 < param_4) {
@@ -53,6 +54,6 @@ void write_byte_pairs_to_stream(int param_1,void *param_2,byte *param_3,int para
   else {
     *(uint8_t *)(param_1 + 0x84) = 0;
   }
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x10));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x10)));
   return;
 }

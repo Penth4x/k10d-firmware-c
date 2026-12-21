@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 int count_seven_entries_with_value_two(int param_1)
 
@@ -14,7 +15,7 @@ int count_seven_entries_with_value_two(int param_1)
   int iVar3;
   
   iVar3 = 0;
-  call_kernel_with_short_id((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   iVar2 = 7;
   iVar1 = 0;
   do {
@@ -36,6 +37,6 @@ int count_seven_entries_with_value_two(int param_1)
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x2c38;
   } while (-1 < iVar2);
-  check_kernel_call_success_10459d88((uint32_t *)(param_1 + 0x161cc));
+  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
   return iVar3;
 }

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_mutex.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21,9 +22,9 @@ byte read_flag_bit_from_param_1044ae68(uint32_t *param_1)
 {
   byte bVar1;
   
-  call_kernel_with_short_id(param_1);
+  rtos_mutex_lock((RtosMutex *)(void *)param_1);
   _DAT_00000300 = 0;
   bVar1 = *(byte *)(param_1[2] + 0x28);
-  check_kernel_call_success_10459d88(param_1);
+  rtos_mutex_unlock((RtosMutex *)(void *)param_1);
   return bVar1 & 4;
 }

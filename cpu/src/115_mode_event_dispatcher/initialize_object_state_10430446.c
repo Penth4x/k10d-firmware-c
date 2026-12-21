@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
 #include "rtos_mailbox.h"
@@ -32,12 +33,12 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
   void *table_base;
 
   rtos_mailbox_init_default((RtosMailbox *)((int)obj + 0x64));
-  forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x6c), 2, 2);
-  forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x74), 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x6c)), 2, 2);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x74)), 1, 1);
   wait_flg_obj((char *)((int)obj + 0x7c), 0);
   wait_flg_obj((char *)((int)obj + 0x84), 0);
   rtos_task_alloc_and_create((RtosTask *)(((int)obj + 8)), 10, 0x2000, 4);
-  forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x44), 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x44)), 1, 1);
   pv_alloc_ = heap_alloc((void *)0x40);
   heap_ptr = (uintptr_t)pv_alloc_;
   if (heap_ptr == 0) {
@@ -47,7 +48,7 @@ void initialize_object_state_10430446(cls_1059f088 *obj)
     key_record_new((KeyRecord *)(uintptr_t)((cls_105a8a1c *)heap_ptr));
   }
   *(int *)((int)obj + 0x98) = heap_ptr;
-  forward_three_args_to_helper_10459edc((uint32_t *)((int)obj + 0x90), 1, 1);
+  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)((uint32_t *)((int)obj + 0x90)), 1, 1);
   rtos_alarm_create((RtosAlarm *)((int)obj + 0x24));
   table_base = *(void **)(cpucom_channel_mgr_get_instance() + 0x1c);
   cpucom_status_alloc_listener_slot((CpucomStatusChannel *)(uintptr_t)(table_base), 9, (int)obj + 4);

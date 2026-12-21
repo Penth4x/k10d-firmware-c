@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "rtos_semaphore.h"
 
 uint32_t release_sem_and_clear_obj(uint32_t *param_1)
 
@@ -26,7 +27,7 @@ uint32_t release_sem_and_clear_obj(uint32_t *param_1)
     param_1[2] = 0;
     param_1[3] = 0;
     param_1[4] = 0;
-    uVar1 = sig_sem_obj(param_1);
+    uVar1 = rtos_semaphore_signal((RtosSemaphore *)(void *)param_1);
   }
   return uVar1;
 }
