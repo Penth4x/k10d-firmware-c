@@ -8286,13 +8286,13 @@
 	.SECTION	FP_105a1f60, CONST, LOCATE=0x105a1f60
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2034, CONST, LOCATE=0x105a2034
-	.DATA.L	_empty_stub_1044e1fa
+	.DATA.L	_prime_b2y_lut_shutdown_noop
 	.SECTION	FP_105a203c, CONST, LOCATE=0x105a203c
-	.DATA.L	_call_virtual_slot_two_on_offset_1044e1fc
+	.DATA.L	_prime_b2y_lut_dispatch_irq
 	.SECTION	FP_105a204c, CONST, LOCATE=0x105a204c
-	.DATA.L	_cls_105a2010_delete
+	.DATA.L	_prime_b2y_lut_delete
 	.SECTION	FP_105a2054, CONST, LOCATE=0x105a2054
-	.DATA.L	_call_virtual_slot_two_on_offset_1044e1fc
+	.DATA.L	_prime_b2y_lut_dispatch_irq
 	.SECTION	FP_105a205c, CONST, LOCATE=0x105a205c
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2064, CONST, LOCATE=0x105a2064

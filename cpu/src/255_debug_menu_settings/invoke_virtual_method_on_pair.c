@@ -14,11 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void invoke_virtual_method_on_pair(cls_105c2c2c *param_1,int param_2,int *param_3)
 
 {
-  FUN_1044e772
+  prime_b2y_lut_set_reg_0700
             (param_1->field_0x8,*(uint16_t *)(*param_3 + param_2 * 2),
              *(uint16_t *)(param_3[1] + param_2 * 2));
   return;

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)
 
@@ -39,8 +40,8 @@ void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)
   } frame_;
   puVar11 = (uint32_t *)frame_.auStack_50;
   iVar4 = param_2 * 4;
-  FUN_1044ec74((uint32_t)(param_1->field_0x8), (ushort *)(*(uint32_t *)(param_3[1] + iVar4)));
-  FUN_1044e668((uint32_t)(param_1->field_0x8), (uint16_t)(0x100));
+  prime_b2y_lut_set_chroma_matrix((uint32_t)(param_1->field_0x8), (ushort *)(*(uint32_t *)(param_3[1] + iVar4)));
+  prime_b2y_lut_set_ccm_ctrl((uint32_t)(param_1->field_0x8), (uint16_t)(0x100));
   iVar7 = *(int *)(*param_3 + iVar4);
   if (*(char *)(param_3 + 4) == '\0') {
     uVar6 = 0;
@@ -81,7 +82,7 @@ void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)
     frame_.asStack_2c[0] = (-frame_.asStack_2c[1] - frame_.asStack_2c[2]) + 0x100;
     frame_.asStack_2c[4] = (-frame_.asStack_2c[3] - frame_.asStack_2c[5]) + 0x100;
     frame_.asStack_2c[8] = 0x100 - (frame_.asStack_2c[7] + frame_.asStack_2c[6]);
-    FUN_1044e67c((uint32_t)(param_1->field_0x8), (ushort *)(frame_.asStack_2c));
+    prime_b2y_lut_set_ccm_matrix((uint32_t)(param_1->field_0x8), (ushort *)(frame_.asStack_2c));
   }
   uVar6 = 0;
   do {
@@ -90,45 +91,45 @@ void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)
          (short)((int)frame_.asStack_2c[uVar6] * (uint)*(ushort *)((int)param_3 + 0x12) >> 0xd);
     uVar6 = uVar1;
   } while (uVar1 < 9);
-  FUN_1044e67c((uint32_t)(param_1->field_0x8), (ushort *)(frame_.asStack_2c));
-  FUN_1044f238((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(*(uint32_t *)(iVar4 + param_3[1])));
+  prime_b2y_lut_set_ccm_matrix((uint32_t)(param_1->field_0x8), (ushort *)(frame_.asStack_2c));
+  prime_b2y_lut_set_reg_0500((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(*(uint32_t *)(iVar4 + param_3[1])));
   iVar7 = param_1->field_0x8;
-  FUN_1044f32e((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
+  prime_b2y_lut_set_reg_0520((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
-  FUN_1044f35c((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
+  prime_b2y_lut_set_reg_0528((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
-  FUN_1044f38a((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
+  prime_b2y_lut_set_reg_0530((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));   /* stack arg: stock stores it at @(r15+2, halfword) */
   iVar7 = param_1->field_0x8;
-  FUN_1044f3b8((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));
-  iVar7 = param_1->field_0x8;
-  *puVar11 = 0;
-  puVar11[1] = 0;
-  FUN_1044f4be((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
+  prime_b2y_lut_set_reg_0538((uint32_t)(iVar7 + 0x11), (ushort)(0), (ushort)(0), (ushort)(0), (ushort)(0));
   iVar7 = param_1->field_0x8;
   *puVar11 = 0;
   puVar11[1] = 0;
-  FUN_1044f4e0((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
+  prime_b2y_lut_set_reg_0540((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
   iVar7 = param_1->field_0x8;
   *puVar11 = 0;
   puVar11[1] = 0;
-  FUN_1044f502((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
+  prime_b2y_lut_set_reg_0544((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
   iVar7 = param_1->field_0x8;
   *puVar11 = 0;
   puVar11[1] = 0;
-  FUN_1044f524((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
+  prime_b2y_lut_set_reg_0548((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
+  iVar7 = param_1->field_0x8;
+  *puVar11 = 0;
+  puVar11[1] = 0;
+  prime_b2y_lut_set_reg_054c((uint32_t)(iVar7 + 0x11), (int)(0), (int)(0), (int)(0), (uint)(*puVar11), (int)(puVar11[1]));
   uVar10 = *(uint32_t *)(*(int *)param_3[2] + iVar4);
   uVar8 = *(uint32_t *)(iVar4 + *(int *)param_3[3]);
-  FUN_1044f626((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044f700((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044f7da((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044f8b4((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044f98e((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044fa68((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044fb42((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044fc1c((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044fcf6((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044fdd0((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044feaa((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
-  FUN_1044ff84((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0560((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0580((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_05a0((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_05c0((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_05e0((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0600((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0620((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0640((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0660((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_0680((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_06a0((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
+  prime_b2y_lut_set_reg_06c0((uint32_t)(param_1->field_0x8 + 0x11), (ushort *)(uVar10), (ushort *)(uVar8));
   return;
 }

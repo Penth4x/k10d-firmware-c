@@ -14,21 +14,22 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void read_two_values_via_handle(cls_105c2cdc *param_1,int param_2,int param_3)
 
 {
   uint32_t uVar1;
   
-  FUN_1044eb0a((uint32_t)(param_1->field_0x8), (int)(1));
-  uVar1 = (uint32_t)FUN_1044ef82((uint32_t)(param_1->field_0x8));
+  prime_b2y_lut_set_reg_0a00((uint32_t)(param_1->field_0x8), (int)(1));
+  uVar1 = (uint32_t)prime_b2y_lut_set_reg_b000((uint32_t)(param_1->field_0x8));
   FUN_1053076c((int)(param_3), (uint32_t)(param_2), (int)(uVar1));
-  FUN_1044eb56((uint32_t)(param_1->field_0x8), (int)(*(uint8_t *)(*(int *)(param_3 + 4) + param_2)));
-  FUN_1044eba2((uint32_t)(param_1->field_0x8), (ushort)(0));
-  FUN_1044ebe2((uint32_t)(param_1->field_0x8), (ushort)(0xfff));
-  FUN_1044ebf2((uint32_t)(param_1->field_0x8), (ushort)(0xfff));
-  FUN_1044ec02((uint32_t)(param_1->field_0x8), (ushort)(0xfff));
-  uVar1 = (uint32_t)FUN_1044ef8a((uint32_t)(param_1->field_0x8));
+  prime_b2y_lut_set_reg_0a00_2((uint32_t)(param_1->field_0x8), (int)(*(uint8_t *)(*(int *)(param_3 + 4) + param_2)));
+  prime_b2y_lut_set_reg_0a00_3((uint32_t)(param_1->field_0x8), (ushort)(0));
+  prime_b2y_lut_set_reg_0a02((uint32_t)(param_1->field_0x8), (ushort)(0xfff));
+  prime_b2y_lut_set_reg_0a04((uint32_t)(param_1->field_0x8), (ushort)(0xfff));
+  prime_b2y_lut_set_reg_0a06((uint32_t)(param_1->field_0x8), (ushort)(0xfff));
+  uVar1 = (uint32_t)prime_b2y_lut_set_reg_c000((uint32_t)(param_1->field_0x8));
   FUN_1053072c((int)(param_3), (int)(param_2), (int)(uVar1));
   return;
 }

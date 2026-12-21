@@ -4016,11 +4016,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2010_delete
+	.DATA.L	_prime_b2y_lut_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_1044e1f2
+	.DATA.L	_prime_b2y_lut_init_noop
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1044e1f6
+	.DATA.L	_prime_b2y_lut_start_noop
 	.SECTION	VT_105a20cc, CONST, LOCATE=0x105a20cc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

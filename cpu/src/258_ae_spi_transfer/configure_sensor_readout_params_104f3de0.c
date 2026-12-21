@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_sensor_fe_driver.h"
+#include "prime_b2y_lut_driver.h"
 #include "async_listener_slot.h"
 
 void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t *param_3)
@@ -103,7 +104,7 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
   case 7:
     uVar7 = 0x10;
   }
-  set_low_byte_keep_high_bit(*(uint32_t *)(param_1 + 0x10),uVar7);
+  prime_b2y_lut_set_reg_0002_2(*(uint32_t *)(param_1 + 0x10),uVar7);
 LAB_104f3f5e:
   prime_sensor_fe_set_reg_8302(*(uint32_t *)(param_1 + 0xc),*(uint8_t *)((int)param_3 + 0xd));
   if (*(char *)((int)param_3 + 0xd) == '\0') {
@@ -121,15 +122,15 @@ LAB_104f3f5e:
   prime_sensor_fe_set_reg_820c(*(uint32_t *)(param_1 + 0xc),param_3[8]);
   prime_sensor_fe_set_reg_8210(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 9));
   if (*(char *)(param_3 + 3) == '\0') {
-    set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10),0);
+    prime_b2y_lut_set_chroma_enable(*(uint32_t *)(param_1 + 0x10),0);
     prime_sensor_fe_set_reg_8202_2(*(uint32_t *)(param_1 + 0xc),0);
     uVar7 = 0;
 LAB_104f4070:
-    set_bit15_of_dat_40100e00(*(uint32_t *)(param_1 + 0x10),uVar7);
+    prime_b2y_lut_set_reg_0e00(*(uint32_t *)(param_1 + 0x10),uVar7);
     uVar7 = 0x122;
   }
   else {
-    set_dat_40100b00_flag((uint32_t)param_1,0x0);
+    prime_b2y_lut_set_chroma_enable((uint32_t)param_1,0x0);
     prime_sensor_fe_set_reg_8202_2(*(uint32_t *)(param_1 + 0xc),param_3[2]);
     iVar2 = param_3[2];
     if (iVar2 != 2) {
@@ -142,13 +143,13 @@ LAB_104f4070:
       }
       goto LAB_104f4070;
     }
-    set_bit15_of_dat_40100e00(*(uint32_t *)(param_1 + 0x10),1);
+    prime_b2y_lut_set_reg_0e00(*(uint32_t *)(param_1 + 0x10),1);
     uVar7 = 0x101;
   }
-  write_low_byte_to_40100e00(*(uint32_t *)(param_1 + 0x10),uVar7);
+  prime_b2y_lut_set_reg_0e00_2(*(uint32_t *)(param_1 + 0x10),uVar7);
 LAB_104f40b0:
-  set_bit15_of_dat_40100d00(*(uint32_t *)(param_1 + 0x10),0);
-  write_mmio_control_word(*(uint32_t *)(param_1 + 0x10),1,1);
+  prime_b2y_lut_set_reg_0d00(*(uint32_t *)(param_1 + 0x10),0);
+  prime_b2y_lut_set_reg_0d00_2(*(uint32_t *)(param_1 + 0x10),1,1);
   _cfg_18.uStack_18 = 0;
   _cfg_18.uStack_16 = 0;
   _cfg_18.uStack_14 = 0;
@@ -157,16 +158,16 @@ LAB_104f40b0:
   _cfg_18.uStack_e = 0;
   _cfg_18.uStack_c = 0;
   _cfg_18.uStack_a = 0;
-  write_masked_shorts_to_mmio_block(*(uint32_t *)(param_1 + 0x10),&_cfg_18.uStack_18,&_cfg_18.uStack_18);
+  prime_b2y_lut_set_reg_0d02(*(uint32_t *)(param_1 + 0x10),&_cfg_18.uStack_18,&_cfg_18.uStack_18);
   if (((*(char *)(param_3 + 0xe) != '\0') && (param_3[0x10] != 0)) && (param_3[0x11] != 0)) {
-    set_bit15_of_dat_40100d00(*(uint32_t *)(param_1 + 0x10), *(uint8_t *)(param_3 + 0xe));
-    write_mmio_control_word(*(uint32_t *)(param_1 + 0x10),*(uint16_t *)((int)param_3 + 0x3a),
+    prime_b2y_lut_set_reg_0d00(*(uint32_t *)(param_1 + 0x10), *(uint8_t *)(param_3 + 0xe));
+    prime_b2y_lut_set_reg_0d00_2(*(uint32_t *)(param_1 + 0x10),*(uint16_t *)((int)param_3 + 0x3a),
                  *(uint16_t *)(param_3 + 0xf));
-    write_masked_shorts_to_mmio_block((uint32_t)(*(uint32_t *)(param_1 + 0x10)),(ushort *)(param_3[0x10]),(ushort *)(param_3[0x11]));
+    prime_b2y_lut_set_reg_0d02((uint32_t)(*(uint32_t *)(param_1 + 0x10)),(ushort *)(param_3[0x10]),(ushort *)(param_3[0x11]));
   }
   set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
   prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),1);
-  write_byte_to_mmio_40100000(*(uint32_t *)(param_1 + 0x10),1);
+  prime_b2y_lut_set_reg_0000(*(uint32_t *)(param_1 + 0x10),1);
   prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),1);
   return;
 }

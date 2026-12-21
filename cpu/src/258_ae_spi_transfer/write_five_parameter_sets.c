@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_sensor_fe_driver.h"
+#include "prime_b2y_lut_driver.h"
 
 void write_five_parameter_sets(int param_1,int *param_2)
 
@@ -44,28 +45,28 @@ LAB_104f4234:
     else {
       uVar5 = 0;
     }
-    FUN_1044e2aa((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
+    prime_b2y_lut_set_reg_0100((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     if (uVar3 < 5) {
       uVar5 = *(uint16_t *)((int)param_2 + uVar3 * 2 + 0xe);
     }
     else {
       uVar5 = 0;
     }
-    FUN_1044e308((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
+    prime_b2y_lut_set_reg_0102((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     if (uVar3 < 5) {
       uVar5 = *(uint16_t *)((int)param_2 + uVar3 * 2 + 0x18);
     }
     else {
       uVar5 = 0;
     }
-    FUN_1044e366((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
+    prime_b2y_lut_set_reg_0104((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     if (uVar3 < 5) {
       uVar5 = *(uint16_t *)((int)param_2 + uVar3 * 2 + 0x22);
     }
     else {
       uVar5 = 0;
     }
-    FUN_1044e3c4((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
+    prime_b2y_lut_set_reg_0106((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(uVar5), (int)(uVar3));
     iVar2 = iStack_14 + -1;
     bVar1 = 0 < iStack_14;
     uVar6 = uVar6 + 1;

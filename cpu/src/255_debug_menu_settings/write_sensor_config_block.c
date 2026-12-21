@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void write_sensor_config_block(cls_105c2968 *param_1,int param_2,int *param_3)
 
@@ -25,18 +26,18 @@ void write_sensor_config_block(cls_105c2968 *param_1,int param_2,int *param_3)
   volatile uint8_t *puVar3;
   int iVar4;
   
-  FUN_10450a66((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(*param_3 + param_2)));
-  FUN_10450ab2((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(param_3[1] + param_2)));
+  prime_b2y_lut_set_reg_0c00((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(*param_3 + param_2)));
+  prime_b2y_lut_set_reg_0c04((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(param_3[1] + param_2)));
   iVar4 = param_2 * 2;
-  FUN_10450afe((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[2] + iVar4)));
-  FUN_10450b3e((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(0));
-  FUN_10450b72((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[3] + iVar4)));
-  FUN_10450baa((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(param_3[4] + param_2)));
-  FUN_10450bf6((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(param_3[5] + param_2)));
-  FUN_10450c42((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[6] + iVar4)));
-  FUN_10450c82((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(0));
-  FUN_10450cb6((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[7] + iVar4)));
-  puVar3 = (volatile uint8_t *)FUN_10450cee((uint32_t)(param_1->field_0x8 + 0x12));
+  prime_b2y_lut_set_reg_0c04_2((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[2] + iVar4)));
+  prime_b2y_lut_set_reg_0c04_3((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(0));
+  prime_b2y_lut_set_reg_0c04_4((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[3] + iVar4)));
+  prime_b2y_lut_set_reg_0c06((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(param_3[4] + param_2)));
+  prime_b2y_lut_set_reg_0c06_2((uint32_t)(param_1->field_0x8 + 0x12), (int)(*(uint8_t *)(param_3[5] + param_2)));
+  prime_b2y_lut_set_reg_0c06_3((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[6] + iVar4)));
+  prime_b2y_lut_set_reg_0c06_4((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(0));
+  prime_b2y_lut_set_reg_0c06_5((uint32_t)(param_1->field_0x8 + 0x12), (ushort)(*(uint16_t *)(param_3[7] + iVar4)));
+  puVar3 = (volatile uint8_t *)prime_b2y_lut_set_reg_6000((uint32_t)(param_1->field_0x8 + 0x12));
   iVar1 = *(int *)(param_3[8] + param_2 * 4);
   iVar4 = 0;
   iVar2 = 0x3f;

@@ -14,13 +14,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void dispatch_four_values_via_vtable(int param_1,uint16_t *param_2)
 
 {
-  FUN_1044e56a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*param_2));
-  FUN_1044e58a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[1]));
-  FUN_1044e59a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[2]));
-  FUN_1044e57a((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[3]));
+  prime_b2y_lut_set_reg_0140((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(*param_2));
+  prime_b2y_lut_set_reg_0144((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[1]));
+  prime_b2y_lut_set_reg_0146((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[2]));
+  prime_b2y_lut_set_reg_0142((uint32_t)(*(uint32_t *)(param_1 + 0x10)), (ushort)(param_2[3]));
   return;
 }

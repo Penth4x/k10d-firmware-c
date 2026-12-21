@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void call_virtual_with_six_short_args(cls_105c2be4 *param_1,int param_2,int *param_3)
 
@@ -22,7 +23,7 @@ void call_virtual_with_six_short_args(cls_105c2be4 *param_1,int param_2,int *par
   int iVar1;
   
   iVar1 = param_2 * 2;
-  FUN_1044e5f2
+  prime_b2y_lut_set_reg_0300
             (param_1->field_0x8,*(uint16_t *)(*param_3 + iVar1),
              *(uint16_t *)(param_3[1] + iVar1),*(uint16_t *)(param_3[2] + iVar1),
              *(uint16_t *)(param_3[3] + iVar1),*(uint16_t *)(param_3[4] + iVar1));

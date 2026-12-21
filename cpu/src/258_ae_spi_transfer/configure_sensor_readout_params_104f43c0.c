@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_sensor_fe_driver.h"
+#include "prime_b2y_lut_driver.h"
 #include "async_listener_slot.h"
 
 void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t *param_3)
@@ -62,32 +63,32 @@ void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t
   case 7:
     uVar5 = 0x10;
   }
-  set_low_byte_keep_high_bit(*(uint32_t *)(param_1 + 0x10),uVar5);
+  prime_b2y_lut_set_reg_0002_2(*(uint32_t *)(param_1 + 0x10),uVar5);
 LAB_104f4532:
   prime_sensor_fe_set_reg_8204(*(uint32_t *)(param_1 + 0xc),param_3[4]);
   prime_sensor_fe_set_reg_8208(*(uint32_t *)(param_1 + 0xc),param_3[5]);
   prime_sensor_fe_set_reg_820c(*(uint32_t *)(param_1 + 0xc),param_3[6]);
   prime_sensor_fe_set_reg_8210(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 7));
   if (*(char *)(param_3 + 3) == '\0') {
-    set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10), 0);
+    prime_b2y_lut_set_chroma_enable(*(uint32_t *)(param_1 + 0x10), 0);
     prime_sensor_fe_set_reg_8202_2(*(uint32_t *)(param_1 + 0xc),0);
     uVar5 = 0;
     goto LAB_104f45c2;
   }
-  set_dat_40100b00_flag(*(uint32_t *)(param_1 + 0x10), *(uint8_t *)(param_3 + 3));
+  prime_b2y_lut_set_chroma_enable(*(uint32_t *)(param_1 + 0x10), *(uint8_t *)(param_3 + 3));
   prime_sensor_fe_set_reg_8202_2(*(uint32_t *)(param_1 + 0xc),param_3[2]);
   iVar2 = param_3[2];
   if (iVar2 == 2) {
-    set_bit15_of_dat_40100e00(*(uint32_t *)(param_1 + 0x10),1);
+    prime_b2y_lut_set_reg_0e00(*(uint32_t *)(param_1 + 0x10),1);
     uVar5 = 0x101;
 LAB_104f45f6:
-    write_low_byte_to_40100e00(*(uint32_t *)(param_1 + 0x10),uVar5);
+    prime_b2y_lut_set_reg_0e00_2(*(uint32_t *)(param_1 + 0x10),uVar5);
   }
   else {
     if (iVar2 == 1) {
       uVar5 = 1;
 LAB_104f45c2:
-      set_bit15_of_dat_40100e00(*(uint32_t *)(param_1 + 0x10),uVar5);
+      prime_b2y_lut_set_reg_0e00(*(uint32_t *)(param_1 + 0x10),uVar5);
       uVar5 = 0x122;
       goto LAB_104f45f6;
     }
@@ -124,7 +125,7 @@ LAB_104f466e:
                *(uint16_t *)(param_3 + 0xd));
   set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
   prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),1);
-  write_byte_to_mmio_40100000(*(uint32_t *)(param_1 + 0x10),1);
+  prime_b2y_lut_set_reg_0000(*(uint32_t *)(param_1 + 0x10),1);
   prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),1);
   return;
 }

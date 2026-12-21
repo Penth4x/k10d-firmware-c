@@ -7,7 +7,7 @@
  * summary:
  *   The function calls initialization routines on the pointers stored at offsets 0xc and
  *   0x10 of the object. It zeroes out a local 16-byte buffer and passes it to
- *   write_masked_shorts_to_mmio_block. Finally, it retrieves a pointer from
+ *   prime_b2y_lut_set_reg_0d02. Finally, it retrieves a pointer from
  *   get_or_init_singleton_object_1051d40e and passes it to update_camera_state_flags with
  *   arguments 3 and 0. The specific roles of the sub-objects and the final initialization
  *   step are not determinable from the provided callees.
@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_sensor_fe_driver.h"
+#include "prime_b2y_lut_driver.h"
 
 /* WARNING: Struct "cls_105c3a34": ignoring multiple overlapping fields */
 
@@ -34,9 +35,9 @@ uint32_t initialize_object_subsystems_104f3ce6(cls_105c3a34 *param_1)
   } _cfg_18;
   void *pvVar1;
   prime_sensor_fe_set_reg_8202(((uint32_t *)&(param_1->field_0x4))[2],0);
-  set_bit15_of_dat_40100002(((uint32_t *)&(param_1->field_0x4))[3],0);
-  set_bit15_of_dat_40100d00(((uint32_t *)&(param_1->field_0x4))[3],0);
-  write_mmio_control_word(((uint32_t *)&(param_1->field_0x4))[3],1,1);
+  prime_b2y_lut_set_reg_0002(((uint32_t *)&(param_1->field_0x4))[3],0);
+  prime_b2y_lut_set_reg_0d00(((uint32_t *)&(param_1->field_0x4))[3],0);
+  prime_b2y_lut_set_reg_0d00_2(((uint32_t *)&(param_1->field_0x4))[3],1,1);
   _cfg_18.uStack_18 = 0;
   _cfg_18.uStack_16 = 0;
   _cfg_18.uStack_14 = 0;
@@ -45,7 +46,7 @@ uint32_t initialize_object_subsystems_104f3ce6(cls_105c3a34 *param_1)
   _cfg_18.uStack_e = 0;
   _cfg_18.uStack_c = 0;
   _cfg_18.uStack_a = 0;
-  write_masked_shorts_to_mmio_block(((uint32_t *)&(param_1->field_0x4))[3],&_cfg_18.uStack_18,&_cfg_18.uStack_18);
+  prime_b2y_lut_set_reg_0d02(((uint32_t *)&(param_1->field_0x4))[3],&_cfg_18.uStack_18,&_cfg_18.uStack_18);
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   update_camera_state_flags(pvVar1,3,0);
   return 1;

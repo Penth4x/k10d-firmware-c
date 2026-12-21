@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_b2y_lut_driver.h"
 
 void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
 
@@ -24,9 +25,9 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
   int iVar5;
   short *psVar6;
   int iVar7;
-  FUN_1044e7ee((uint32_t)(param_1->field_0x8), (int)(1));
+  prime_b2y_lut_set_reg_0800((uint32_t)(param_1->field_0x8), (int)(1));
   iVar4 = param_2 * 2;
-  FUN_1044e838((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 0x20) + iVar4)));
+  prime_b2y_lut_set_reg_0800_2((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 0x20) + iVar4)));
   iVar5 = param_2 * 4;
   psVar6 = *(short **)(*(int *)(param_3 + 0x1c) + iVar5);
   _cfg_14.sStack_14 = *psVar6 << 2;
@@ -35,10 +36,10 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
   _cfg_14.sStack_e = psVar6[3] << 2;
   _cfg_14.sStack_c = psVar6[4] << 2;
   _cfg_14.sStack_a = psVar6[5] << 2;
-  FUN_1044e870((uint32_t)(param_1->field_0x8), (ushort *)(&_cfg_14.sStack_14));
-  FUN_1044e930((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 8) + iVar4)));
-  FUN_1044e96e((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 0x10) + iVar4)));
-  puVar2 = (volatile uint16_t *)FUN_1044ef6a((uint32_t)(param_1->field_0x8));
+  prime_b2y_lut_set_reg_0802((uint32_t)(param_1->field_0x8), (ushort *)(&_cfg_14.sStack_14));
+  prime_b2y_lut_set_reg_080e((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 8) + iVar4)));
+  prime_b2y_lut_set_reg_080e_2((uint32_t)(param_1->field_0x8), (ushort)(*(uint16_t *)(*(int *)(param_3 + 0x10) + iVar4)));
+  puVar2 = (volatile uint16_t *)prime_b2y_lut_set_reg_3000((uint32_t)(param_1->field_0x8));
   iVar1 = 0x1ff;
   iVar4 = *(int *)(*(int *)(param_3 + 4) + iVar5);
   iVar7 = 0;
@@ -51,7 +52,7 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
     iVar1 = iVar1 + -1;
     iVar7 = iVar7 + 8;
   } while (-1 < iVar1);
-  puVar2 = (volatile uint16_t *)FUN_1044ef72((uint32_t)(param_1->field_0x8));
+  puVar2 = (volatile uint16_t *)prime_b2y_lut_set_reg_4000((uint32_t)(param_1->field_0x8));
   iVar1 = 0x1ff;
   iVar4 = *(int *)(*(int *)(param_3 + 0xc) + iVar5);
   iVar5 = 0;
@@ -64,7 +65,7 @@ void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)
     iVar1 = iVar1 + -1;
     iVar5 = iVar5 + 8;
   } while (-1 < iVar1);
-  uVar3 = (uint32_t)FUN_1044ef7a((uint32_t)(param_1->field_0x8));
+  uVar3 = (uint32_t)prime_b2y_lut_set_reg_5000((uint32_t)(param_1->field_0x8));
   FUN_1052fd72((int)(param_3), (int)(param_2), (int)(uVar3));
   return;
 }

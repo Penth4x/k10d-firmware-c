@@ -1,12 +1,12 @@
-/* Target #102 Phase A: PrimeB2yLutDriver (cls_105a2010) verbatim consolidation (102 -> 1).
- * 0x1044e170..0x10450fff (Milbeaut PRIME 0x40100000..0x4010c000 Bayer-to-YCbCr & Color LUT MMIO controller)
- * consolidated from cpu/src/126_companion_spi_driver/.
+/* Target #102 Phase B: PrimeB2yLutDriver (cls_105a2010, 0x14 B, 102 typed methods).
+ * Milbeaut PRIME 0x40100000..0x4010c000 Bayer-to-YCbCr & Color LUT/CCM controller.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "irq_driver_base.h"
 #include "irq_dispatcher.h"
+#include "prime_b2y_lut_driver.h"
 
 /* @k10d cls_105a2010_new @ 0x1044e170
  * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x105a2010; returns param_1)
@@ -17,19 +17,16 @@
  * summary:
  *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105a2010; returns param_1
  * @end */
-
-cls_1059e2e0 * cls_105a2010_new(cls_105a2010 *param_1)
-
+PrimeB2yLutDriver *prime_b2y_lut_new(PrimeB2yLutDriver *self)
 {
-  if ((param_1 != (cls_105a2010 *)0x0) ||
-     (param_1 = (cls_105a2010 *)heap_alloc((void *)0x14), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a2010/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a2040/*ROM*/;
+  if ((self != (PrimeB2yLutDriver *)0x0) ||
+     (self = (PrimeB2yLutDriver *)heap_alloc((void *)sizeof(PrimeB2yLutDriver)), self != (PrimeB2yLutDriver *)0x0)) {
+    irq_source_driver_base_new(&self->base);
+    self->base.base.vtable = 0x105a2010/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a2040/*ROM*/;
   }
-  return (cls_1059e2e0 *)param_1;
+  return self;
 }
-
 /* @k10d cls_105a2010_delete @ 0x1044e1b0
  * name: verified (structural evidence: stores vtable 0x105a2010 to *this; heap_free(this) under (param_2 & 1))
  * unit: 126_companion_spi_driver (unit names are model-proposed)
@@ -39,27 +36,24 @@ cls_1059e2e0 * cls_105a2010_new(cls_105a2010 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105a2010 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-
-void cls_105a2010_delete(cls_105a2010 *param_1,uint param_2)
-
+void prime_b2y_lut_delete(PrimeB2yLutDriver *self, uint flags)
 {
-  if (param_1 != (cls_105a2010 *)0x0) {
-    param_1->field_0x4 = 0x105a2010/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a2040/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeB2yLutDriver *)0x0) {
+    self->base.base.vtable = 0x105a2010/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a2040/*ROM*/;
+    irq_source_driver_base_delete(&self->base, 0);
+    if ((flags & 1) != 0) {
+      heap_free((void *)self);
     }
   }
   return;
 }
-
 /* @k10d return_one_stub_1044e1f2 @ 0x1044e1f2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t return_one_stub_1044e1f2(void)
+uint32_t prime_b2y_lut_init_noop(void)
 
 {
   return 1;
@@ -76,7 +70,7 @@ uint32_t return_one_stub_1044e1f2(void)
  *   memory or MMIO operations are performed.
  * @end */
 
-uint32_t return_true_stub_1044e1f6(void)
+uint32_t prime_b2y_lut_start_noop(void)
 
 {
   return 1;
@@ -89,7 +83,7 @@ uint32_t return_true_stub_1044e1f6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1044e1fa(uint32_t param_1)
+uint32_t prime_b2y_lut_shutdown_noop(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -106,14 +100,11 @@ uint32_t empty_stub_1044e1fa(uint32_t param_1)
  *   of class cls_1059e408. This function acts as a thin wrapper or thunk to dispatch a
  *   virtual call on an object member at offset 8.
  * @end */
-
-void call_virtual_slot_two_on_offset_1044e1fc(cls_105a2010 *param_1,uint32_t param_2)
-
+void prime_b2y_lut_dispatch_irq(PrimeB2yLutDriver *self, uint32_t irq_arg)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
+  irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
   return;
 }
-
 /* @k10d write_byte_to_mmio_40100000 @ 0x1044e20c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
@@ -128,7 +119,7 @@ void call_virtual_slot_two_on_offset_1044e1fc(cls_105a2010 *param_1,uint32_t par
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_byte_to_mmio_40100000(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0000(uint32_t param_1,int param_2)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -147,7 +138,7 @@ void write_byte_to_mmio_40100000(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit15_of_dat_40100002(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0002(uint32_t param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -173,7 +164,7 @@ void set_bit15_of_dat_40100002(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_low_byte_keep_high_bit(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0002_2(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40100002 = _DAT_40100002 & 0x8000 | param_2;
@@ -187,7 +178,7 @@ void set_low_byte_keep_high_bit(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e2aa(uint32_t param_1,ushort param_2,int param_3)
+void prime_b2y_lut_set_reg_0100(uint32_t param_1,ushort param_2,int param_3)
 
 {
   bool bVar1;
@@ -230,7 +221,7 @@ void FUN_1044e2aa(uint32_t param_1,ushort param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e308(uint32_t param_1,ushort param_2,int param_3)
+void prime_b2y_lut_set_reg_0102(uint32_t param_1,ushort param_2,int param_3)
 
 {
   bool bVar1;
@@ -273,7 +264,7 @@ void FUN_1044e308(uint32_t param_1,ushort param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e366(uint32_t param_1,ushort param_2,int param_3)
+void prime_b2y_lut_set_reg_0104(uint32_t param_1,ushort param_2,int param_3)
 
 {
   bool bVar1;
@@ -316,7 +307,7 @@ void FUN_1044e366(uint32_t param_1,ushort param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e3c4(uint32_t param_1,ushort param_2,int param_3)
+void prime_b2y_lut_set_reg_0106(uint32_t param_1,ushort param_2,int param_3)
 
 {
   bool bVar1;
@@ -359,7 +350,7 @@ void FUN_1044e3c4(uint32_t param_1,ushort param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e56a(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0140(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100140 = param_2 & 0x7ff;
@@ -373,7 +364,7 @@ void FUN_1044e56a(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e57a(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0142(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100142 = param_2 & 0x7ff;
@@ -387,7 +378,7 @@ void FUN_1044e57a(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e58a(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0144(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100144 = param_2 & 0x7ff;
@@ -401,7 +392,7 @@ void FUN_1044e58a(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e59a(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0146(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100146 = param_2 & 0x7ff;
@@ -415,7 +406,7 @@ void FUN_1044e59a(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e5f2(uint32_t param_1,uint16_t param_2,short param_3,ushort param_4,short param_5,
+void prime_b2y_lut_set_reg_0300(uint32_t param_1,uint16_t param_2,short param_3,ushort param_4,short param_5,
                  ushort param_6)
 
 {
@@ -432,7 +423,7 @@ void FUN_1044e5f2(uint32_t param_1,uint16_t param_2,short param_3,ushort param_4
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e668(uint32_t param_1,uint16_t param_2)
+void prime_b2y_lut_set_ccm_ctrl(uint32_t param_1,uint16_t param_2)
 
 {
   DAT_40100400 = param_2;
@@ -446,7 +437,7 @@ void FUN_1044e668(uint32_t param_1,uint16_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e67c(uint32_t param_1,ushort *param_2)
+void prime_b2y_lut_set_ccm_matrix(uint32_t param_1,ushort *param_2)
 
 {
   DAT_40100402 = *param_2 & 0xfff;
@@ -468,7 +459,7 @@ void FUN_1044e67c(uint32_t param_1,ushort *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e772(uint32_t param_1,short param_2,ushort param_3)
+void prime_b2y_lut_set_reg_0700(uint32_t param_1,short param_2,ushort param_3)
 
 {
   DAT_40100700 = param_2 << 0xc | param_3;
@@ -482,7 +473,7 @@ void FUN_1044e772(uint32_t param_1,short param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e7ee(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0800(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -503,7 +494,7 @@ void FUN_1044e7ee(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e838(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0800_2(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -520,7 +511,7 @@ void FUN_1044e838(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e870(uint32_t param_1,ushort *param_2)
+void prime_b2y_lut_set_reg_0802(uint32_t param_1,ushort *param_2)
 
 {
   DAT_40100802 = *param_2 & 0xffc;
@@ -539,7 +530,7 @@ void FUN_1044e870(uint32_t param_1,ushort *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e930(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_080e(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -556,7 +547,7 @@ void FUN_1044e930(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e96e(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_080e_2(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -573,7 +564,7 @@ void FUN_1044e96e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e9a6(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0900(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -594,7 +585,7 @@ void FUN_1044e9a6(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044e9f2(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0900_2(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -615,7 +606,7 @@ void FUN_1044e9f2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ea3e(uint32_t param_1,ushort *param_2)
+void prime_b2y_lut_set_reg_0900_3(uint32_t param_1,ushort *param_2)
 
 {
   ushort uVar1;
@@ -637,7 +628,7 @@ void FUN_1044ea3e(uint32_t param_1,ushort *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044eb0a(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0a00(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -658,7 +649,7 @@ void FUN_1044eb0a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044eb56(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0a00_2(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -679,7 +670,7 @@ void FUN_1044eb56(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044eba2(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0a00_3(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -696,7 +687,7 @@ void FUN_1044eba2(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ebe2(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0a02(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100a02 = param_2 & 0xfff;
@@ -710,7 +701,7 @@ void FUN_1044ebe2(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ebf2(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0a04(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100a04 = param_2 & 0xfff;
@@ -724,7 +715,7 @@ void FUN_1044ebf2(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ec02(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0a06(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100a06 = param_2 & 0xfff;
@@ -738,7 +729,7 @@ void FUN_1044ec02(uint32_t param_1,ushort param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_dat_40100b00_flag(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_chroma_enable(uint32_t param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -757,7 +748,7 @@ void set_dat_40100b00_flag(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ec74(uint32_t param_1,ushort *param_2)
+void prime_b2y_lut_set_chroma_matrix(uint32_t param_1,ushort *param_2)
 
 {
   DAT_40100b02 = *param_2 & 0x1ff;
@@ -786,7 +777,7 @@ void FUN_1044ec74(uint32_t param_1,ushort *param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit15_of_dat_40100d00(uint32_t reserved, int enable_bit15)
+void prime_b2y_lut_set_reg_0d00(uint32_t reserved, int enable_bit15)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -806,7 +797,7 @@ void set_bit15_of_dat_40100d00(uint32_t reserved, int enable_bit15)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_mmio_control_word(uint32_t unused_reg, short shifted_field, ushort low_field)
+void prime_b2y_lut_set_reg_0d00_2(uint32_t unused_reg, short shifted_field, ushort low_field)
 {
   /* Read-modify-write on a 16-bit MMIO register:
    *   preserve bit 15 (0x8000), OR in (shifted_field << 4) and low_field.
@@ -831,7 +822,7 @@ void write_mmio_control_word(uint32_t unused_reg, short shifted_field, ushort lo
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_masked_shorts_to_mmio_block(uint32_t unused_base, ushort *src_a, ushort *src_b)
+void prime_b2y_lut_set_reg_0d02(uint32_t unused_base, ushort *src_a, ushort *src_b)
 {
   /* 8 masked halfword stores: src_a[0..7] -> 0x40100d02 .. 0x40100d10 */
   _DAT_40100d02 = *src_a     & 0x1fe;
@@ -861,7 +852,7 @@ void write_masked_shorts_to_mmio_block(uint32_t unused_base, ushort *src_a, usho
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void set_bit15_of_dat_40100e00(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0e00(uint32_t param_1,int param_2)
 
 {
   uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
@@ -887,7 +878,7 @@ void set_bit15_of_dat_40100e00(uint32_t param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void write_low_byte_to_40100e00(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0e00_2(uint32_t param_1,ushort param_2)
 
 {
   _DAT_40100e00 = _DAT_40100e00 & 0x8000 | param_2;
@@ -901,7 +892,7 @@ void write_low_byte_to_40100e00(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-volatile void * FUN_1044ef6a(uint32_t param_x0)
+volatile void * prime_b2y_lut_set_reg_3000(uint32_t param_x0)
 
 {
   return (volatile void *)&DAT_40103000;
@@ -914,7 +905,7 @@ volatile void * FUN_1044ef6a(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-volatile void * FUN_1044ef72(uint32_t param_x0)
+volatile void * prime_b2y_lut_set_reg_4000(uint32_t param_x0)
 
 {
   return (volatile void *)&DAT_40104000;
@@ -927,7 +918,7 @@ volatile void * FUN_1044ef72(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-volatile void * FUN_1044ef7a(uint32_t param_x0)
+volatile void * prime_b2y_lut_set_reg_5000(uint32_t param_x0)
 
 {
   return (volatile void *)&DAT_40105000;
@@ -940,7 +931,7 @@ volatile void * FUN_1044ef7a(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-volatile void * FUN_1044ef82(uint32_t param_x0)
+volatile void * prime_b2y_lut_set_reg_b000(uint32_t param_x0)
 
 {
   return (volatile void *)&DAT_4010b000;
@@ -953,7 +944,7 @@ volatile void * FUN_1044ef82(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-volatile void * FUN_1044ef8a(uint32_t param_x0)
+volatile void * prime_b2y_lut_set_reg_c000(uint32_t param_x0)
 
 {
   return (volatile void *)&DAT_4010c000;
@@ -966,7 +957,7 @@ volatile void * FUN_1044ef8a(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044efaa(uint32_t param_1,short param_2)
+void prime_b2y_lut_set_reg_0200(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -983,7 +974,7 @@ void FUN_1044efaa(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044efd0(uint32_t param_1,short param_2)
+void prime_b2y_lut_set_reg_0200_2(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -1000,7 +991,7 @@ void FUN_1044efd0(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044eff6(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0200_3(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1017,7 +1008,7 @@ void FUN_1044eff6(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f01a(uint32_t param_1,short param_2)
+void prime_b2y_lut_set_reg_0200_4(uint32_t param_1,short param_2)
 
 {
   ushort uVar1;
@@ -1034,7 +1025,7 @@ void FUN_1044f01a(uint32_t param_1,short param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f07e(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0202(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100202 = param_2 & 0xfff;
@@ -1048,7 +1039,7 @@ void FUN_1044f07e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f08e(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0206(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100206 = param_2 & 0xfff;
@@ -1062,7 +1053,7 @@ void FUN_1044f08e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f09e(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0208(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100208 = param_2 & 0xfff;
@@ -1076,7 +1067,7 @@ void FUN_1044f09e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f0ae(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0204(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100204 = param_2 & 0xfff;
@@ -1090,7 +1081,7 @@ void FUN_1044f0ae(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f106(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_020a(uint32_t param_1,ushort param_2)
 
 {
   DAT_4010020a = param_2 & 0x3ff;
@@ -1104,7 +1095,7 @@ void FUN_1044f106(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f116(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_020e(uint32_t param_1,ushort param_2)
 
 {
   DAT_4010020e = param_2 & 0x3ff;
@@ -1118,7 +1109,7 @@ void FUN_1044f116(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f126(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0210(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100210 = param_2 & 0x3ff;
@@ -1132,7 +1123,7 @@ void FUN_1044f126(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f136(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_020c(uint32_t param_1,ushort param_2)
 
 {
   DAT_4010020c = param_2 & 0x3ff;
@@ -1146,7 +1137,7 @@ void FUN_1044f136(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f18e(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0212(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100212 = param_2 & 0x3ff;
@@ -1160,7 +1151,7 @@ void FUN_1044f18e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f1b0(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0214(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100214 = param_2 & 0xfff;
@@ -1174,7 +1165,7 @@ void FUN_1044f1b0(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f1c0(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0218(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100218 = param_2 & 0xfff;
@@ -1188,7 +1179,7 @@ void FUN_1044f1c0(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f1d0(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_021a(uint32_t param_1,ushort param_2)
 
 {
   DAT_4010021a = param_2 & 0xfff;
@@ -1202,7 +1193,7 @@ void FUN_1044f1d0(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f1e0(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0216(uint32_t param_1,ushort param_2)
 
 {
   DAT_40100216 = param_2 & 0xfff;
@@ -1216,7 +1207,7 @@ void FUN_1044f1e0(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f238(uint32_t param_1,ushort *param_2)
+void prime_b2y_lut_set_reg_0500(uint32_t param_1,ushort *param_2)
 
 {
   DAT_40100500 = *param_2 & 0x1ff;
@@ -1238,7 +1229,7 @@ void FUN_1044f238(uint32_t param_1,ushort *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f32e(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
+void prime_b2y_lut_set_reg_0520(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
 
 {
   DAT_40100520 = param_2 & 0xfff;
@@ -1255,7 +1246,7 @@ void FUN_1044f32e(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f35c(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
+void prime_b2y_lut_set_reg_0528(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
 
 {
   DAT_40100528 = param_2 & 0xfff;
@@ -1272,7 +1263,7 @@ void FUN_1044f35c(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f38a(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
+void prime_b2y_lut_set_reg_0530(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
 
 {
   DAT_40100530 = param_2 & 0xfff;
@@ -1289,7 +1280,7 @@ void FUN_1044f38a(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f3b8(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
+void prime_b2y_lut_set_reg_0538(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
 
 {
   DAT_40100538 = param_2 & 0xfff;
@@ -1306,7 +1297,7 @@ void FUN_1044f3b8(uint32_t param_1,ushort param_2,ushort param_3,ushort param_4,
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f4be(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
+void prime_b2y_lut_set_reg_0540(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 
 {
   DAT_40100540 = param_2 << 0xc | param_3 << 8 | param_4 << 4 | param_5 | param_6 << 0x1c;
@@ -1320,7 +1311,7 @@ void FUN_1044f4be(uint32_t param_1,int param_2,int param_3,int param_4,uint para
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f4e0(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
+void prime_b2y_lut_set_reg_0544(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 
 {
   DAT_40100544 = param_2 << 0xc | param_3 << 8 | param_4 << 4 | param_5 | param_6 << 0x1c;
@@ -1334,7 +1325,7 @@ void FUN_1044f4e0(uint32_t param_1,int param_2,int param_3,int param_4,uint para
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f502(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
+void prime_b2y_lut_set_reg_0548(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 
 {
   DAT_40100548 = param_2 << 0xc | param_3 << 8 | param_4 << 4 | param_5 | param_6 << 0x1c;
@@ -1348,7 +1339,7 @@ void FUN_1044f502(uint32_t param_1,int param_2,int param_3,int param_4,uint para
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f524(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
+void prime_b2y_lut_set_reg_054c(uint32_t param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 
 {
   DAT_4010054c = param_2 << 0xc | param_3 << 8 | param_4 << 4 | param_5 | param_6 << 0x1c;
@@ -1362,7 +1353,7 @@ void FUN_1044f524(uint32_t param_1,int param_2,int param_3,int param_4,uint para
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f626(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0560(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100560 = *param_2 & 0x3ffc;
@@ -1390,7 +1381,7 @@ void FUN_1044f626(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f700(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0580(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100580 = *param_2 & 0x3ffc;
@@ -1418,7 +1409,7 @@ void FUN_1044f700(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f7da(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_05a0(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_401005a0 = *param_2 & 0x3ffc;
@@ -1446,7 +1437,7 @@ void FUN_1044f7da(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f8b4(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_05c0(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_401005c0 = *param_2 & 0x3ffc;
@@ -1474,7 +1465,7 @@ void FUN_1044f8b4(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044f98e(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_05e0(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_401005e0 = *param_2 & 0x3ffc;
@@ -1502,7 +1493,7 @@ void FUN_1044f98e(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044fa68(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0600(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100600 = *param_2 & 0x3ffc;
@@ -1530,7 +1521,7 @@ void FUN_1044fa68(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044fb42(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0620(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100620 = *param_2 & 0x3ffc;
@@ -1558,7 +1549,7 @@ void FUN_1044fb42(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044fc1c(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0640(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100640 = *param_2 & 0x3ffc;
@@ -1586,7 +1577,7 @@ void FUN_1044fc1c(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044fcf6(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0660(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100660 = *param_2 & 0x3ffc;
@@ -1614,7 +1605,7 @@ void FUN_1044fcf6(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044fdd0(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_0680(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_40100680 = *param_2 & 0x3ffc;
@@ -1642,7 +1633,7 @@ void FUN_1044fdd0(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044feaa(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_06a0(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_401006a0 = *param_2 & 0x3ffc;
@@ -1670,7 +1661,7 @@ void FUN_1044feaa(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044ff84(uint32_t param_1,ushort *param_2,ushort *param_3)
+void prime_b2y_lut_set_reg_06c0(uint32_t param_1,ushort *param_2,ushort *param_3)
 
 {
   DAT_401006c0 = *param_2 & 0x3ffc;
@@ -1698,7 +1689,7 @@ void FUN_1044ff84(uint32_t param_1,ushort *param_2,ushort *param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450a66(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c00(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1719,7 +1710,7 @@ void FUN_10450a66(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450ab2(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c04(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1740,7 +1731,7 @@ void FUN_10450ab2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450afe(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0c04_2(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1757,7 +1748,7 @@ void FUN_10450afe(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450b3e(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0c04_3(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1774,7 +1765,7 @@ void FUN_10450b3e(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450b72(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0c04_4(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1791,7 +1782,7 @@ void FUN_10450b72(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450baa(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c06(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1812,7 +1803,7 @@ void FUN_10450baa(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450bf6(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c06_2(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1833,7 +1824,7 @@ void FUN_10450bf6(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450c42(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0c06_3(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1850,7 +1841,7 @@ void FUN_10450c42(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450c82(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0c06_4(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1867,7 +1858,7 @@ void FUN_10450c82(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450cb6(uint32_t param_1,ushort param_2)
+void prime_b2y_lut_set_reg_0c06_5(uint32_t param_1,ushort param_2)
 
 {
   ushort uVar1;
@@ -1884,7 +1875,7 @@ void FUN_10450cb6(uint32_t param_1,ushort param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-volatile void * FUN_10450cee(uint32_t param_x0)
+volatile void * prime_b2y_lut_set_reg_6000(uint32_t param_x0)
 
 {
   return (volatile void *)&DAT_40106000;
@@ -1897,7 +1888,7 @@ volatile void * FUN_10450cee(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450cfe(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c00_2(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1918,7 +1909,7 @@ void FUN_10450cfe(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450d4a(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c00_3(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1939,7 +1930,7 @@ void FUN_10450d4a(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450d96(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c00_4(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1960,7 +1951,7 @@ void FUN_10450d96(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450de2(uint32_t param_1,int param_2)
+void prime_b2y_lut_set_reg_0c00_5(uint32_t param_1,int param_2)
 
 {
   ushort uVar1;
@@ -1981,7 +1972,7 @@ void FUN_10450de2(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450e2e(uint32_t param_1,ushort param_2,ushort param_3)
+void prime_b2y_lut_set_reg_0c00_6(uint32_t param_1,ushort param_2,ushort param_3)
 
 {
   ushort uVar1;
@@ -1998,7 +1989,7 @@ void FUN_10450e2e(uint32_t param_1,ushort param_2,ushort param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10450e88(uint32_t param_1,short param_2,ushort param_3)
+void prime_b2y_lut_set_reg_0c02(uint32_t param_1,short param_2,ushort param_3)
 
 {
   DAT_40100c02 = param_2 << 8 | param_3 & 0xff;
