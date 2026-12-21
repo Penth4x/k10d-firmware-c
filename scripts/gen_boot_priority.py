@@ -14,22 +14,21 @@ hottest first, to cleanup/boot_priority.txt (gitignored).
 
 Usage: gen_boot_priority.py [--run-label boot15-current] [--out cleanup/boot_priority.txt]
 """
-import os, re, sys, glob, sqlite3, argparse
+import os, sys, sqlite3, argparse
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import k10d_headers
 
 ROOT = "/home/memorai/k10d-firmware-c"
 DB   = "/home/memorai/k10d-re/harness2/catalog.sqlite"
-HDR  = re.compile(r'@k10d\s+\S+\s+@\s+0x([0-9a-fA-F]+)')
 
 def va_to_file():
-    """Map every header VA -> its cpu/src .c file."""
+    """Map every header VA -> its cpu/src .c file (multi-function + recursive)."""
     idx = {}
-    for f in glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c")):
-        try:
-            m = HDR.search(open(f, errors="ignore").read(2048))
-        except OSError:
-            continue
-        if m:
-            idx.setdefault(int(m.group(1), 16), f)
+    for fn in k10d_headers.all_c_functions(os.path.join(ROOT, "cpu", "src")):
+        idx.setdefault(fn.orig_va, fn.path)
     return idx
 
 def main():

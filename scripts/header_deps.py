@@ -111,7 +111,11 @@ def main():
         print('header_deps: no header symbol changed'); return
     rx = re.compile(r'\b(' + '|'.join(sorted(map(re.escape, plain), key=len, reverse=True)) + r')\b') if plain else None
     hit = []
-    for c in glob.glob(os.path.join(ROOT, TREE, 'src', '*', '*.c')):
+    _here = os.path.dirname(os.path.abspath(__file__))
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
+    import k10d_headers
+    for c in k10d_headers.all_c_files(os.path.join(ROOT, TREE, 'src')):
         t = open(c, encoding='utf-8', errors='replace').read()
         if (rx and rx.search(t)) or any(st in t and any(re.search(r'\b%s\b' % f, t) for f in fs)
                                         for st, fs in fields.items()):

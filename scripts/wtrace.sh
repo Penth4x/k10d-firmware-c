@@ -51,17 +51,18 @@ run(){ local bios=$1 out=$2 fifo="$T/f$3"; mkfifo "$fifo"
 echo "[wtrace] WALL=${WALL}s  hunting ${VAL:+val=0x$VAL }${ADDR:+addr=0x$ADDR}"
 run "$FW131" "$T/stock.w" stock & run "$CAND" "$T/cand.w" cand & wait
 
-name_of(){ python3 - "$1" "$HERE/cpu/out/firmware.map" <<'PY'
-import glob,re,sys
+name_of(){ python3 - "$1" "$HERE/cpu/out/firmware.map" "$HERE" <<'PY'
+import os,re,sys
 t=int(sys.argv[1],16); best=(0,'?')
 if t >= 0x10622400:
     for ln in open(sys.argv[2],errors='ignore'):
         m=re.match(r'\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+_(\w+)', ln)
         if m and int(m.group(1),16)<=t and int(m.group(1),16)>best[0]: best=(int(m.group(1),16),m.group(2)+' (packed)')
 else:
-    for f in glob.glob('/home/memorai/k10d-firmware-c/cpu/src/*/*.c'):
-        m=re.search(r'@k10d\s+(\w+)\s+@\s+(0x[0-9a-f]+)', open(f,encoding='latin-1').read(2000))
-        if m and int(m.group(2),16)<=t and int(m.group(2),16)>best[0]: best=(int(m.group(2),16),m.group(1))
+    sys.path.insert(0, os.path.join(sys.argv[3], 'scripts'))
+    import k10d_headers
+    for fn in k10d_headers.all_c_functions(os.path.join(sys.argv[3], 'cpu', 'src')):
+        if fn.orig_va<=t and fn.orig_va>best[0]: best=(fn.orig_va, fn.c_name)
 print(f"{best[1]} @ 0x{best[0]:08x} (+0x{t-best[0]:x})")
 PY
 }

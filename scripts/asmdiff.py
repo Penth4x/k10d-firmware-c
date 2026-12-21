@@ -28,6 +28,11 @@ Usage:
 """
 import os, re, sys, subprocess, sqlite3, glob, difflib, argparse
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import k10d_headers
+
 ROOT    = "/home/memorai/k10d-firmware-c"
 FRDIS   = os.path.join(ROOT, "scripts", "frdis.py")
 # ASMDIFF_OBJ: where the recompiled .asm lives (default: the build's objects). The divergence harness
@@ -39,18 +44,20 @@ CATALOG = "/home/memorai/k10d-re/harness2/catalog.sqlite"
 def build_index():
     hdr = re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+(0x[0-9a-f]+)')
     name2va, name2c = {}, {}
-    # BOTH compiled .c and harvested .c.handasm declare an origVA; both bound the function BELOW.
-    for f in glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c")) + \
-             glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c.handasm")):
-        try: t = open(f, encoding="latin-1").read(4000)
+    src_root = os.path.join(ROOT, "cpu", "src")
+    # Compiled multi-function .c files via canonical k10d_headers (recursive + renamed C names).
+    for fn in k10d_headers.all_c_functions(src_root):
+        name2va[fn.c_name] = fn.orig_va
+        name2c[fn.c_name] = fn.path
+        if fn.orig_name and fn.orig_name != fn.c_name:
+            name2va.setdefault(fn.orig_name, fn.orig_va)
+            name2c.setdefault(fn.orig_name, fn.path)
+    # Harvested .c.handasm files also declare an origVA and bound the function BELOW.
+    for f in sorted(glob.glob(os.path.join(src_root, "*", "**", "*.c.handasm"), recursive=True)):
+        try: t = open(f, encoding="latin-1").read()
         except OSError: continue
-        m = hdr.search(t)
-        if m:
-            name = m.group(1); va = int(m.group(2), 16)
-            if f.endswith(".c"):      # a compiled .c is the diffable source; prefer it in the maps
-                name2va[name] = va; name2c[name] = f
-            else:
-                name2va.setdefault(name, va)
+        for m in hdr.finditer(t):
+            name2va.setdefault(m.group(1), int(m.group(2), 16))
     return name2va, name2c
 
 # Every known original function start VA (compiled + harvested), sorted, to bound a function ABOVE by
@@ -63,12 +70,13 @@ def _all_vas():
     global _ALL_VAS
     if _ALL_VAS is None:
         hdr = re.compile(r'@k10d\s+[A-Za-z0-9_]+\s+@\s+(0x[0-9a-f]+)')
-        s = set()
-        for f in glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c")) + \
-                 glob.glob(os.path.join(ROOT, "cpu/src", "*", "*.c.handasm")):
-            try: m = hdr.search(open(f, encoding="latin-1").read(400))
-            except OSError: m = None
-            if m: s.add(int(m.group(1), 16))
+        src_root = os.path.join(ROOT, "cpu", "src")
+        s = {fn.orig_va for fn in k10d_headers.all_c_functions(src_root)}
+        for f in sorted(glob.glob(os.path.join(src_root, "*", "**", "*.c.handasm"), recursive=True)):
+            try: t = open(f, encoding="latin-1").read()
+            except OSError: continue
+            for m in hdr.finditer(t):
+                s.add(int(m.group(1), 16))
         _ALL_VAS = sorted(s)
     return _ALL_VAS
 

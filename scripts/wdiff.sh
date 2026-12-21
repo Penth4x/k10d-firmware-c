@@ -59,15 +59,19 @@ echo "[wdiff] stock real-writes: $(wc -l < "$T/stock.w")   cand: $(wc -l < "$T/c
 # the link map) so the diff skips a write that is exactly such a swap and reports the first REAL
 # divergence. Without this, wdiff stops on the idle-task / dispatch-table relocations.
 python3 - "$HERE" > "$T/reloc.map" <<'PY'
-import glob,re,sys
+import glob,os,re,sys
 ROOT=sys.argv[1]
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import k10d_headers
 va2name={}
-for p in glob.glob(ROOT+'/cpu/src/**/*.c',recursive=True)+glob.glob(ROOT+'/cpu/src/**/*.c.handasm',recursive=True):
-    m=re.search(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]{8})',open(p,encoding='latin-1').read(400))
-    if m: va2name[int(m.group(2),16)]=m.group(1)
-for p in glob.glob(ROOT+'/cpu/gen/*.asm'):
-    for m in re.finditer(r';\s*(\w+)\s+@\s+(0x[0-9a-fA-F]{8})',open(p,encoding='latin-1').read(4000)):
-        va2name[int(m.group(2),16)]=m.group(1)
+for fn in k10d_headers.all_c_functions(os.path.join(ROOT, 'cpu', 'src')):
+    va2name[fn.orig_va]=fn.c_name
+for p in sorted(glob.glob(ROOT+'/cpu/src/*/**/*.c.handasm',recursive=True)):
+    for m in re.finditer(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-fA-F]{8})',open(p,encoding='latin-1').read()):
+        va2name.setdefault(int(m.group(2),16),m.group(1))
+for p in sorted(glob.glob(ROOT+'/cpu/gen/*.asm')):
+    for m in re.finditer(r';\s*(\w+)\s+@\s+(0x[0-9a-fA-F]{8})',open(p,encoding='latin-1').read()):
+        va2name.setdefault(int(m.group(2),16),m.group(1))
 n2p={}
 for l in open(ROOT+'/cpu/out/firmware.map',encoding='latin-1',errors='ignore'):
     m=re.search(r'([0-9A-Fa-f]{8})\(ABS\)\s+Addr\.',l)
@@ -95,17 +99,18 @@ echo "=== FIRST real-value divergence (write #$IDX) ==="
 echo "  STOCK: $SW  (by PC=0x$SPC)"
 echo "  CAND:  $CW  (by PC=0x$CPC)"
 # name the culprit functions from the @k10d headers
-name_of(){ python3 - "$1" "$HERE/cpu/out/firmware.map" <<'PY'
-import glob,re,sys
+name_of(){ python3 - "$1" "$HERE/cpu/out/firmware.map" "$HERE" <<'PY'
+import os,re,sys
 t=int(sys.argv[1],16); best=(0,'?')
 if t >= 0x10622400:   # PACKED: resolve via the link map's ABS symbols
     for ln in open(sys.argv[2],errors='ignore'):
         m=re.match(r'\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+_(\w+)', ln)
         if m and int(m.group(1),16)<=t and int(m.group(1),16)>best[0]: best=(int(m.group(1),16),m.group(2)+' (packed)')
-else:                 # ORIGINAL: resolve via the @k10d .c headers
-    for f in glob.glob('/home/memorai/k10d-firmware-c/cpu/src/*/*.c'):
-        m=re.search(r'@k10d\s+(\w+)\s+@\s+(0x[0-9a-f]+)', open(f,encoding='latin-1').read(2000))
-        if m and int(m.group(2),16)<=t and int(m.group(2),16)>best[0]: best=(int(m.group(2),16),m.group(1))
+else:                 # ORIGINAL: resolve via canonical k10d_headers (multi-func + recursive)
+    sys.path.insert(0, os.path.join(sys.argv[3], 'scripts'))
+    import k10d_headers
+    for fn in k10d_headers.all_c_functions(os.path.join(sys.argv[3], 'cpu', 'src')):
+        if fn.orig_va<=t and fn.orig_va>best[0]: best=(fn.orig_va, fn.c_name)
 print(f"{best[1]} @ 0x{best[0]:08x} (+0x{t-best[0]:x})")
 PY
 }

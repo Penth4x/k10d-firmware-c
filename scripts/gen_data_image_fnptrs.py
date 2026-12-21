@@ -13,16 +13,21 @@ into stock code but at no function we have is listed, not converted: that code w
 
   python3 scripts/gen_data_image_fnptrs.py        -> cpu/gen/data_image_fnptrs.asm (+ the unconverted list)
 """
-import bisect, glob, os, re, struct
+import bisect, glob, os, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import k10d_headers
 FW = open(os.environ.get('FW131', '/home/memorai/k10d-re/FWDC162B.BIN'), 'rb').read()
 IMG_LO, IMG_LEN = 0x10011FE4, 0x10830
 
 def main():
     ours = {}
-    for p in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
-        m = re.search(r'@k10d (\S+) @ 0x([0-9a-fA-F]+)', open(p, errors='replace').read(400))
-        if m: ours.setdefault(int(m.group(2), 16), m.group(1))
+    for fn in k10d_headers.all_c_functions(os.path.join(ROOT, 'cpu', 'src')):
+        ours.setdefault(fn.orig_va, fn.c_name)
+    for p in sorted(glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm'))):
+        for m in re.finditer(r'@k10d (\S+) @ 0x([0-9a-fA-F]+)', open(p, errors='replace').read()):
+            ours.setdefault(int(m.group(2), 16), m.group(1))
     ext = [tuple(int(x, 16) for x in l.split()[:2]) for l in open(os.path.join(HERE, 'data', 'cpu_code_extents.tsv'))
            if not l.startswith('#')]
     E = [a for a, b in ext]

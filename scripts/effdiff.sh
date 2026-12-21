@@ -19,12 +19,21 @@ MAP=$HERE/cpu/out/firmware.map
 S=${SCR:-/tmp}
 FN=$1; ARG=${2:-0}
 # resolve addresses
-ov=$(python3 - "$FN" <<'PY'
-import re,glob,sys
-fn=sys.argv[1]
-for f in glob.glob('/home/memorai/k10d-firmware-c/cpu/src/*/*.c')+glob.glob('/home/memorai/k10d-firmware-c/cpu/src/*/*.handasm'):
-    m=re.search(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-f]+)',open(f,encoding='latin-1').read(400))
-    if m and m.group(1)==fn: print(m.group(2)); break
+ov=$(python3 - "$FN" "$HERE" <<'PY'
+import glob,os,re,sys
+fn,root=sys.argv[1],sys.argv[2]
+sys.path.insert(0, os.path.join(root, 'scripts'))
+import k10d_headers
+found=None
+for cf in k10d_headers.all_c_functions(os.path.join(root, 'cpu', 'src')):
+    if cf.c_name==fn or cf.orig_name==fn:
+        found=f"{cf.orig_va:08x}"; break
+if not found:
+    for f in sorted(glob.glob(os.path.join(root, 'cpu', 'src', '*', '**', '*.handasm'), recursive=True)):
+        for m in re.finditer(r'@k10d\s+(\w+)\s+@\s+0x([0-9a-f]+)',open(f,encoding='latin-1').read()):
+            if m.group(1)==fn: found=m.group(2); break
+        if found: break
+if found: print(found)
 PY
 )
 pv=$(python3 - "$FN" "$MAP" <<'PY'
