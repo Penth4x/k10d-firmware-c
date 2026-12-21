@@ -82,6 +82,11 @@ extern void          top_lcd_ctrl_set_numeric_pair(void *top_lcd, uint32_t hi, u
 extern void          top_lcd_ctrl_flush(void *top_lcd);
 /* MediaRootMgr + SDFS + SdFileInfo (cleaned) */
 extern void         *media_root_mgr_get_instance(void);
+/* Milbeaut PRIME B2Y / Color LUT hardware driver (kept stock routines) */
+extern void          FUN_1044e668(uint32_t self, uint16_t ctrl);
+extern void          FUN_1044e67c(uint32_t self, uint16_t *ccm9);
+extern void          set_dat_40100b00_flag(uint32_t self, int enable);
+extern void          FUN_1044ec74(uint32_t self, uint16_t *chroma9);
 extern void         *sd_file_info_new(void *self);
 extern void          sd_file_info_delete(void *self, uint32_t flags);
 extern int           sdfs_locked_mount(void *sd_fs, const void *drive);
@@ -511,6 +516,7 @@ static int l_cam_poll_input(lua_State *L) {
     if (press5 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "raw"); }
     if (press5 & 0x04) { lua_pushboolean(L, 1); lua_setfield(L, -2, "sr"); }
     if (press0 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_half"); }
+    if (press0 & 0x02) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_full"); }
     if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
     if (fdial != 0)    { lua_pushinteger(L, fdial); lua_setfield(L, -2, "front_dial"); }
     if (rdial != 0)    { lua_pushinteger(L, rdial); lua_setfield(L, -2, "rear_dial"); }
@@ -667,6 +673,34 @@ static int l_cam_mmio_read32(lua_State *L) {
     return 1;
 }
 
+static int l_cam_prime_set_ccm(lua_State *L) {
+    uint16_t ctrl = (uint16_t)luaL_checkinteger(L, 1);
+    luaL_checktype(L, 2, LUA_TTABLE);
+    uint16_t mat[9];
+    for (int i = 0; i < 9; i++) {
+        lua_rawgeti(L, 2, i + 1);
+        mat[i] = (uint16_t)(lua_tointeger(L, -1) & 0xfff);
+        lua_pop(L, 1);
+    }
+    FUN_1044e668(0U, ctrl);
+    FUN_1044e67c(0U, mat);
+    return 0;
+}
+
+static int l_cam_prime_set_chroma(lua_State *L) {
+    int en = lua_toboolean(L, 1);
+    luaL_checktype(L, 2, LUA_TTABLE);
+    uint16_t mat[9];
+    for (int i = 0; i < 9; i++) {
+        lua_rawgeti(L, 2, i + 1);
+        mat[i] = (uint16_t)(lua_tointeger(L, -1) & 0x1ff);
+        lua_pop(L, 1);
+    }
+    set_dat_40100b00_flag(0U, en ? 1 : 0);
+    FUN_1044ec74(0U, mat);
+    return 0;
+}
+
 /* ---- `ui` Lua module (thin LVGL 9.2 bindings) ---- */
 static int l_ui_clear(lua_State *L) {
     (void)L;
@@ -768,6 +802,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"af_info",           l_cam_af_info},
     {"mmio_read16",       l_cam_mmio_read16},
     {"mmio_read32",       l_cam_mmio_read32},
+    {"prime_set_ccm",     l_cam_prime_set_ccm},
+    {"prime_set_chroma",  l_cam_prime_set_chroma},
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
@@ -837,7 +873,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    items = {\n"
 "      { name = 'EV Steps',            vals = {'1/2 EV', '1/3 EV'}, idx = 2 },\n"
 "      { name = 'Sensitivity Steps',   vals = {'1 EV', 'As EV Steps'}, idx = 2 },\n"
-"      { name = 'Using Aperture Ring', vals = {'Prohibited', 'Permitted'}, idx = 2 },\n"
+"      { name = 'Using Aperture Ring', sid = 0xd2, vals = {'Prohibited', 'Permitted'}, idx = 2, offset = 0 },\n"
 "      { name = 'Focus Confirm (MF)',  vals = {'Off', 'On (SAFOX)'}, idx = 2 },\n"
 "      { name = 'Catch-in Focus',      vals = {'Off', 'On'}, idx = 1 },\n"
 "      { name = 'SR Focal Length',     vals = {'35mm','50mm','58mm','85mm','135mm'}, idx = 3 },\n"
@@ -947,6 +983,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local function load_m42_state()\n"
 "  local txt = cam.read_sd_file('C:\\\\M42LENS.TXT')\n"
 "  if not txt then return end\n"
+"  cam.setting_set(0xd2, 1)\n"
 "  for i, l in ipairs(m42_lenses) do\n"
 "    if string.find(txt, l.name, 1, true) then\n"
 "      m42_idx = i\n"
@@ -960,6 +997,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "\n"
 "local function save_m42_state()\n"
 "  local l = m42_lenses[m42_idx]\n"
+"  cam.setting_set(0xd2, 1)\n"
 "  cam.write_sd_file('C:\\\\M42LENS.TXT', l.name .. ' @ F' .. l.stops[l.stop_i] .. ' (' .. l.fl .. ')\\n')\n"
 "end\n"
 "\n"
@@ -983,25 +1021,42 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "end\n"
 "\n"
 "local recipes = {\n"
-"  { name = 'Stock Neutral',    tag = 'STD',  con = '0',  sat = '0',  desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'Balanced sRGB CCM',       desc2 = 'Linear tone curve' },\n"
-"  { name = 'Kodachrome 64',    tag = 'K64',  con = '+2', sat = '+1', desq = '1.00x', c1 = 0xE05A2B, c2 = 0xD4A23A, c3 = 0x2C6B8A, desc = 'Warm amber/red slide',    desc2 = 'Deep shadow contrast' },\n"
-"  { name = 'Tri-X 400 B&W',    tag = 'BW',   con = '+3', sat = '-4', desq = '1.00x', c1 = 0xE5E5E5, c2 = 0x8C8C8C, c3 = 0x333333, desc = 'High-contrast mono',      desc2 = 'Red filter R55/G35/B10' },\n"
-"  { name = 'Portra 400',       tag = 'P400', con = '-1', sat = '0',  desq = '1.00x', c1 = 0xE89B74, c2 = 0xC8B48A, c3 = 0x6F9BB8, desc = 'Soft highlight rolloff',  desc2 = 'Warm natural skin tones' },\n"
-"  { name = 'CineStill 800T',   tag = '800T', con = '+1', sat = '+1', desq = '1.33x', c1 = 0xE24A3B, c2 = 0x3BA3A8, c3 = 0x1E4B7A, desc = 'Tungsten cool shadows',   desc2 = 'Anamorphic 1.33x mode' },\n"
-"  { name = 'Velvia 50',        tag = 'V50',  con = '+2', sat = '+3', desq = '1.00x', c1 = 0xD92B6B, c2 = 0x28A745, c3 = 0x1D5FD6, desc = 'Vivid landscape slide',   desc2 = 'Rich greens & deep blues' },\n"
+"  { name = 'Stock Neutral',    tag = 'STD',  con = '0',  sat = '0',  desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'Balanced sRGB CCM',       desc2 = 'Linear tone curve',\n"
+"    ccm = {0x400,0x000,0x000, 0x000,0x400,0x000, 0x000,0x000,0x400}, chr = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100} },\n"
+"  { name = 'Kodachrome 64',    tag = 'K64',  con = '+2', sat = '+1', desq = '1.00x', c1 = 0xE05A2B, c2 = 0xD4A23A, c3 = 0x2C6B8A, desc = 'Warm amber/red slide',    desc2 = 'Deep shadow contrast',\n"
+"    ccm = {0x480,0x040,0xfc0, 0x020,0x3f0,0xfe0, 0xfd0,0x010,0x420}, chr = {0x120,0x010,0x000, 0x000,0x110,0x000, 0x000,0x000,0x118} },\n"
+"  { name = 'Tri-X 400 B&W',    tag = 'BW',   con = '+3', sat = '-4', desq = '1.00x', c1 = 0xE5E5E5, c2 = 0x8C8C8C, c3 = 0x333333, desc = 'High-contrast mono',      desc2 = 'Red filter R55/G35/B10',\n"
+"    ccm = {0x233,0x166,0x066, 0x233,0x166,0x066, 0x233,0x166,0x066}, chr = {0x140,0x000,0x000, 0x000,0x000,0x000, 0x000,0x000,0x000} },\n"
+"  { name = 'Portra 400',       tag = 'P400', con = '-1', sat = '0',  desq = '1.00x', c1 = 0xE89B74, c2 = 0xC8B48A, c3 = 0x6F9BB8, desc = 'Soft highlight rolloff',  desc2 = 'Warm natural skin tones',\n"
+"    ccm = {0x430,0x020,0xff0, 0x010,0x400,0xff0, 0xff0,0x020,0x3d0}, chr = {0x0f0,0x008,0x000, 0x000,0x0f8,0x000, 0x000,0x000,0x0f0} },\n"
+"  { name = 'CineStill 800T',   tag = '800T', con = '+1', sat = '+1', desq = '1.33x', c1 = 0xE24A3B, c2 = 0x3BA3A8, c3 = 0x1E4B7A, desc = 'Tungsten cool shadows',   desc2 = 'Anamorphic 1.33x mode',\n"
+"    ccm = {0x3c0,0x020,0x020, 0xff0,0x410,0x020, 0xfe0,0x030,0x490}, chr = {0x110,0x000,0x000, 0x000,0x120,0x010, 0x000,0x000,0x130} },\n"
+"  { name = 'Velvia 50',        tag = 'V50',  con = '+2', sat = '+3', desq = '1.00x', c1 = 0xD92B6B, c2 = 0x28A745, c3 = 0x1D5FD6, desc = 'Vivid landscape slide',   desc2 = 'Rich greens & deep blues',\n"
+"    ccm = {0x4c0,0xfa0,0xfa0, 0xfb0,0x4a0,0xfb0, 0xfa0,0xfb0,0x4b0}, chr = {0x138,0x000,0x000, 0x000,0x150,0x000, 0x000,0x000,0x148} },\n"
 "}\n"
 "local recipe_idx = 1\n"
+"local shot_count = 0\n"
+"local last_shot_msg = ''\n"
+"\n"
+"local function apply_recipe_hw()\n"
+"  local r = recipes[recipe_idx]\n"
+"  cam.prime_set_ccm(1, r.ccm)\n"
+"  cam.prime_set_chroma(true, r.chr)\n"
+"end\n"
 "\n"
 "local function load_recipe_state()\n"
 "  local txt = cam.read_sd_file('C:\\\\RECIPE.TXT')\n"
-"  if not txt then return end\n"
-"  for i, r in ipairs(recipes) do\n"
-"    if string.find(txt, r.name, 1, true) then recipe_idx = i; break end\n"
+"  if txt then\n"
+"    for i, r in ipairs(recipes) do\n"
+"      if string.find(txt, r.name, 1, true) then recipe_idx = i; break end\n"
+"    end\n"
 "  end\n"
+"  apply_recipe_hw()\n"
 "end\n"
 "\n"
 "local function save_recipe_state()\n"
 "  local r = recipes[recipe_idx]\n"
+"  apply_recipe_hw()\n"
 "  cam.write_sd_file('C:\\\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. '\\n')\n"
 "end\n"
 "\n"
@@ -1078,8 +1133,12 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  local fkb, tkb = cam.sd_free_kb()\n"
 "  local sd_str = (tkb > 0) and (tostring(fkb) .. '/' .. tostring(tkb) .. ' KB free') or 'No SD Card'\n"
 "  ui.label('SD: ' .. sd_str .. '  |  RTC: ' .. cam.rtc_now(), 28, 310, 0x88C0D0, 14)\n"
-"  ui.label('LCD (0x98): ' .. tostring(cam.setting_get(0x98)) .. '  |  Fmt (0x51): ' .. tostring(cam.setting_get(0x51)) .. '  |  RAW (0x5B): ' .. tostring(cam.setting_get(0x5b)), 28, 338, 0xECEFF4, 14)\n"
-"  ui.label('Live Hardware: Front=F-Stop | Rear=EV | F5=Meter | F6=AF-Pt | S=HalfPress', 28, 376, 0x9AA5B4, 14)\n"
+"  ui.label('LCD (0x98): ' .. tostring(cam.setting_get(0x98)) .. ' | ApRing (0xD2): ' .. tostring(cam.setting_get(0xd2)) .. ' | Fmt (0x51): ' .. tostring(cam.setting_get(0x51)), 28, 338, 0xECEFF4, 14)\n"
+"  if last_shot_msg ~= '' then\n"
+"    ui.label(last_shot_msg, 28, 376, 0x00FF88, 14)\n"
+"  else\n"
+"    ui.label('Live Hardware: Front=F-Stop | Rear=EV | S=HalfPress | SPC=Shutter', 28, 376, 0x9AA5B4, 14)\n"
+"  end\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
 "  ui.label('MENU: Main | Fn: Quick | RAW: M42 | PRV: Film LUT | GREEN: SD', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
@@ -1145,12 +1204,14 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.box(14, 198, 612, 134, 0x151B26, 0x3A404D, 6, 1)\n"
 "  ui.label('MILBEAUT M-4 / PRIME LIVE MMIO REGISTERS', 28, 210, 0x7ED321, 14)\n"
 "  local r_400d = cam.mmio_read16(0x400d0000) or 0\n"
-"  local r_fe   = cam.mmio_read16(0x40128100) or 0\n"
-"  local r_b2y  = cam.mmio_read16(0x40100000) or 0\n"
-"  local r_osd  = cam.mmio_read32(0x400a032c) or 0\n"
-"  ui.label(string.format('ImgEng 0x400D0000: 0x%04X   |   SensorFE 0x40128100: 0x%04X', r_400d, r_fe), 28, 238, 0xECEFF4, 16)\n"
-"  ui.label(string.format('B2Y/LUT 0x40100000: 0x%04X  |   LayerB FB 0x400A032C: 0x%08X', r_b2y, r_osd), 28, 270, 0xECEFF4, 16)\n"
-"  ui.label('RTC: ' .. cam.rtc_now() .. '   |   Active M42: ' .. m42_lenses[m42_idx].name, 28, 300, 0xF5C76B, 14)\n"
+"  local r_ccm0 = cam.mmio_read16(0x40100402) or 0\n"
+"  local r_ccm4 = cam.mmio_read16(0x4010040a) or 0\n"
+"  local r_ccm8 = cam.mmio_read16(0x40100412) or 0\n"
+"  local r_chr0 = cam.mmio_read16(0x40100b02) or 0\n"
+"  local r_osd  = cam.mmio_read32(0x400a0328) or 0\n"
+"  ui.label(string.format('PRIME CCM [R,G,B]: 0x%03X / 0x%03X / 0x%03X  |  Chr: 0x%03X', r_ccm0, r_ccm4, r_ccm8, r_chr0), 28, 238, 0xECEFF4, 16)\n"
+"  ui.label(string.format('ImgEng 0x400D0000: 0x%04X  |  LayerB FB: 0x%08X', r_400d, r_osd), 28, 270, 0xECEFF4, 16)\n"
+"  ui.label('Recipe: ' .. recipes[recipe_idx].tag .. ' | ApRing(0xD2)=' .. tostring(cam.setting_get(0xd2)) .. ' | RTC: ' .. cam.rtc_now(), 28, 300, 0xF5C76B, 14)\n"
 "  ui.box(14, 344, 612, 70, 0x151B26, 0x3A404D, 6, 1)\n"
 "  ui.label('CUSTOM KEY BINDINGS: RAW -> ' .. tabs[4].items[7].vals[get_item_idx(tabs[4].items[7])], 28, 356, 0x88C0D0, 14)\n"
 "  ui.label('Edit RAW Action in Custom Setting tab or override via SD:/LUA/MENU.LUA', 28, 382, 0x9AA5B4, 14)\n"
@@ -1247,6 +1308,23 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  if screen == 'info' then\n"
 "    if ev.shutter_half then mf_locked = not mf_locked; on_draw(); return end\n"
+"    if ev.shutter_full then\n"
+"      shot_count = shot_count + 1\n"
+"      local lens = m42_lenses[m42_idx]\n"
+"      local f_str = lens.stops[lens.stop_i]\n"
+"      local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)\n"
+"      if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
+"      local c0 = cam.mmio_read16(0x40100402) or 0\n"
+"      local c4 = cam.mmio_read16(0x4010040a) or 0\n"
+"      local c8 = cam.mmio_read16(0x40100412) or 0\n"
+"      local rec = string.format('#%04d %s | %s F%s %s %s | %s CCM=%03X/%03X/%03X D2=%d\\n',\n"
+"        shot_count, cam.rtc_now(), lens.name, f_str, tv_table[tv_i], fn_items.right.vals[fn_items.right.idx],\n"
+"        recipes[recipe_idx].tag, c0, c4, c8, cam.setting_get(0xd2))\n"
+"      cam.write_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
+"      last_shot_msg = string.format('SHUTTER #%04d LOGGED -> C:\\\\SHOTLOG.TXT (CCM %03X/%03X/%03X)', shot_count, c0, c4, c8)\n"
+"      on_draw()\n"
+"      return\n"
+"    end\n"
 "    if ev.front_dial and ev.front_dial ~= 0 then\n"
 "      local l = m42_lenses[m42_idx]\n"
 "      local d = (ev.front_dial < 0) and -1 or 1\n"
