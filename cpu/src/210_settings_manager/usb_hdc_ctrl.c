@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_ctrl_base.h"
 #include "usb_hdc_ctrl.h"
 
 /* @k10d cls_105b71d4_new @ 0x104ab320

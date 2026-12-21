@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint32_t * cls_105d8b38_new(uint32_t *param_1)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint read_bytes_from_buffer(int *param_1,uint32_t *param_2,uint param_3)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 int dispatch_buffer_event_via_vtable(cls_1061e14c *param_1)
 

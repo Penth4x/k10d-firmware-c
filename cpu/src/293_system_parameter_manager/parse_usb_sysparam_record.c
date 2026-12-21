@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 void parse_usb_sysparam_record(void *param_1,int *param_2,int param_3)
 

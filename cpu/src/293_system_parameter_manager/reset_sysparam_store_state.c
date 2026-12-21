@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_reg_bitfield.h"
 #include "usb_ep_ctrl_reg.h"
 
 uint32_t reset_sysparam_store_state(cls_106210ec *param_1)

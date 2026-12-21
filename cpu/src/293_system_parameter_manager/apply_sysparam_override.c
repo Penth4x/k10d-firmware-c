@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_reg_bitfield.h"
 
 uint32_t apply_sysparam_override(cls_106210ec *param_1,int param_2,int *param_3)
 

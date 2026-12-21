@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint8_t * allocate_and_init_buffer_struct_1051c0a8(uint8_t *param_1,byte *param_2,void *param_3)
 

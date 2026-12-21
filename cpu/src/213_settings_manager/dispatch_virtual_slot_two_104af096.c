@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint32_t dispatch_virtual_slot_two_104af096(int param_1,int param_2,uint32_t param_3)
 

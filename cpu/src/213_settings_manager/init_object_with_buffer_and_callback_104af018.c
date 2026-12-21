@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 int init_object_with_buffer_and_callback_104af018(int param_1,uint8_t *param_2,int param_3,uint32_t param_4,uint32_t param_5,
                  uint32_t param_6)

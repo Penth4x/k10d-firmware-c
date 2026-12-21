@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_subsystem.h"
 
 void invoke_virtual_slot_two_on_objects_10438b44(uint32_t caller_obj_ptr, uint32_t unused_flag)
 

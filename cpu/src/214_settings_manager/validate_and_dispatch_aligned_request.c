@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint32_t validate_and_dispatch_aligned_request(int *param_1,uint32_t param_2,uint param_3,int param_4)
 

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_reg_bitfield.h"
 #include "usb_ep_cmd_reg.h"
 
 /* @k10d cls_105b709c_new @ 0x104aab4c

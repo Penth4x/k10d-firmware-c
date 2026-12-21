@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 int advance_buffer_read_pointer_104ad4f8(int *param_1,void *param_2,uint32_t param_3)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_subsystem.h"
 
 void invoke_virtual_slot_on_eight_objects(void)
 

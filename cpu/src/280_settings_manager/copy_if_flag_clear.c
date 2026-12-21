@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 #include "settings_snapshot.h"
 
 uint32_t copy_if_flag_clear(int param_1,void *param_2,uint32_t param_3,int param_4)

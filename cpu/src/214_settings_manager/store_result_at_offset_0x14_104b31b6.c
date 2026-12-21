@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint32_t store_result_at_offset_0x14_104b31b6(int param_1,uint32_t *param_2,uint32_t param_3)
 

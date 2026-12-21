@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
+#include "usb_reg_bitfield.h"
 
 /* WARNING: Instruction at (ram,0x10534e1e) overlaps instruction at (ram,0x10534e1c)
     */

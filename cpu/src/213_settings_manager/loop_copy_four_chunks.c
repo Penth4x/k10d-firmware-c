@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 uint loop_copy_four_chunks(uint32_t param_1,void *param_2,uint param_3)
 

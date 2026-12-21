@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_buf_util.h"
 
 bool check_and_copy_buffer_region(int *param_1,uint8_t *param_2,int param_3,int param_4)
 
