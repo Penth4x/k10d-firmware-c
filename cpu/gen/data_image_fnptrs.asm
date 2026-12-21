@@ -282,19 +282,19 @@
 	.SECTION	DP_1001d9cc, CONST, LOCATE=0x1001d9cc
 	.DATA.L	_cls_105a0a54_delete
 	.SECTION	DP_1001d9e0, CONST, LOCATE=0x1001d9e0
-	.DATA.L	_cls_105a0adc_delete
+	.DATA.L	_uart_bus_subsys_mgr_delete
 	.SECTION	DP_1001d9f4, CONST, LOCATE=0x1001d9f4
-	.DATA.L	_cls_105a0b64_delete
+	.DATA.L	_spi_bus_subsys_mgr_delete
 	.SECTION	DP_1001da08, CONST, LOCATE=0x1001da08
-	.DATA.L	_cls_105a0bec_delete
+	.DATA.L	_io_port_a_subsys_mgr_delete
 	.SECTION	DP_1001da1c, CONST, LOCATE=0x1001da1c
-	.DATA.L	_cls_105a0c74_delete
+	.DATA.L	_io_port_b_subsys_mgr_delete
 	.SECTION	DP_1001da30, CONST, LOCATE=0x1001da30
 	.DATA.L	_cls_105a0d28_delete
 	.SECTION	DP_1001da44, CONST, LOCATE=0x1001da44
-	.DATA.L	_cls_105a0db4_delete
+	.DATA.L	_sys_ctrl_subsys_mgr_delete
 	.SECTION	DP_1001da58, CONST, LOCATE=0x1001da58
-	.DATA.L	_cls_105a0e48_delete
+	.DATA.L	_display_ctl_subsys_mgr_delete
 	.SECTION	DP_1001da6c, CONST, LOCATE=0x1001da6c
 	.DATA.L	_core_periph_subsys_mgr_delete
 	.SECTION	DP_1001da80, CONST, LOCATE=0x1001da80

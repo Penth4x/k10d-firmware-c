@@ -1,0 +1,133 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "sys_ctrl_subsys_mgr.h"
+
+static inline uint32_t drv_vcall_init(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    return (uint32_t)vt[2].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[2].adj, 0U);
+}
+
+static inline void drv_vcall_start(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[3].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[3].adj, 0U);
+}
+
+static inline void drv_vcall_stop(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[4].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[4].adj);
+}
+
+static inline void drv_vcall_delete(ServiceBase *drv, uint32_t flags)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[1].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[1].adj, flags);
+}
+
+/* @k10d get_or_create_singleton_object_10442b98 @ 0x10442b98
+ * name: verified (SysCtrlSubsysMgr singleton accessor at SDRAM 0x8001ef54)
+ * unit: hardware
+ * @end */
+SysCtrlSubsysMgr *sys_ctrl_subsys_mgr_get_instance(void)
+{
+    if (iRam8001ef5c == 0) {
+        iRam8001ef5c = 1;
+        sys_ctrl_subsys_mgr_new((SysCtrlSubsysMgr *)(void *)0x8001ef54/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x8000fd44/*SDRAM*/);
+    }
+    return (SysCtrlSubsysMgr *)(void *)0x8001ef54/*SDRAM*/;
+}
+
+/* @k10d initialize_subsystem_object_10442bca @ 0x10442bca
+ * name: verified (SysCtrlSubsysMgr vslot[2]: build 0x5c000000 config and init cls_105a0d5c)
+ * unit: hardware
+ * @end */
+uint32_t sys_ctrl_subsys_mgr_init_driver(SysCtrlSubsysMgr *self)
+{
+    int cfg[9];
+    void *registry;
+    ServiceBase *drv;
+    uint32_t ret = 0U;
+
+    alloc_and_zero_struct_10442b44(cfg);
+    registry = (void *)get_or_init_sram_buffer_104277bc();
+    cfg[0] = (int)read_table_entry_field(registry, 0x0f);
+    cfg[2] = 0x5c000002;
+    cfg[3] = 0x5c000004;
+    cfg[4] = 0x5c000006;
+    cfg[5] = 0x5c000016;
+    cfg[1] = 0x5c000000;
+    cfg[6] = 0x5c000018;
+    cfg[7] = 0xa6;
+    cfg[8] = 0x49;
+
+    drv = (ServiceBase *)(void *)cls_105a0d5c_new((cls_105a0d5c *)0, cfg);
+    self->driver = drv;
+    if (drv != (ServiceBase *)0) {
+        ret = drv_vcall_init(drv);
+    }
+    free_heap_if_flag_set_10442b80(cfg, 2U);
+    return ret;
+}
+
+/* @k10d invoke_virtual_slot_two_10442c5e @ 0x10442c5e
+ * name: verified (SysCtrlSubsysMgr vslot[3]: start owned system control driver)
+ * unit: hardware
+ * @end */
+uint32_t sys_ctrl_subsys_mgr_start_driver(SysCtrlSubsysMgr *self)
+{
+    if (self->driver != (ServiceBase *)0) {
+        drv_vcall_start(self->driver);
+    }
+    return 1U;
+}
+
+/* @k10d release_owned_object_10442c84 @ 0x10442c84
+ * name: verified (SysCtrlSubsysMgr vslot[4]: stop, delete, and clear owned system control driver)
+ * unit: hardware
+ * @end */
+void sys_ctrl_subsys_mgr_stop_driver(SysCtrlSubsysMgr *self)
+{
+    if (self->driver != (ServiceBase *)0) {
+        drv_vcall_stop(self->driver);
+        if (self->driver != (ServiceBase *)0) {
+            drv_vcall_delete(self->driver, 3U);
+        }
+    }
+    self->driver = (ServiceBase *)0;
+}
+
+/* @k10d cls_105a0db4_new @ 0x10442cce
+ * name: verified (SysCtrlSubsysMgr ctor; SubsystemBase + NULL driver slot, vtable 0x105a0db4)
+ * unit: hardware
+ * @end */
+SysCtrlSubsysMgr *sys_ctrl_subsys_mgr_new(SysCtrlSubsysMgr *self)
+{
+    if ((self != (SysCtrlSubsysMgr *)0) ||
+        (self = (SysCtrlSubsysMgr *)heap_alloc((void *)sizeof(SysCtrlSubsysMgr)),
+         self != (SysCtrlSubsysMgr *)0)) {
+        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        self->vtable = (uint32_t)(void *)0x105a0db4/*ROM*/;
+        self->driver = (ServiceBase *)0;
+    }
+    return self;
+}
+
+/* @k10d cls_105a0db4_delete @ 0x10442d08
+ * name: verified (SysCtrlSubsysMgr deleting dtor; stops driver and destroys SubsystemBase)
+ * unit: hardware
+ * @end */
+void sys_ctrl_subsys_mgr_delete(SysCtrlSubsysMgr *self, uint32_t flags)
+{
+    if (self != (SysCtrlSubsysMgr *)0) {
+        self->vtable = (uint32_t)(void *)0x105a0db4/*ROM*/;
+        sys_ctrl_subsys_mgr_stop_driver(self);
+        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}

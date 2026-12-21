@@ -2,6 +2,12 @@
 #include "globals.h"
 #include "funcs.h"
 #include "core_periph_subsys_mgr.h"
+#include "uart_bus_subsys_mgr.h"
+#include "spi_bus_subsys_mgr.h"
+#include "io_port_a_subsys_mgr.h"
+#include "io_port_b_subsys_mgr.h"
+#include "sys_ctrl_subsys_mgr.h"
+#include "display_ctl_subsys_mgr.h"
 
 static inline void subsys_vcall_slot2(void *obj)
 {
@@ -44,14 +50,14 @@ void core_periph_subsys_mgr_init_subsystems(void)
     subsys_vcall_slot2((void *)get_or_create_singleton_object_10439b82());
     subsys_vcall_slot2((void *)get_or_create_singleton_object_1043d906());
     subsys_vcall_slot2((void *)get_or_create_singleton_object_1043c90e());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_104418f8());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_10442b98());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_10442ecc());
+    subsys_vcall_slot2((void *)io_port_b_subsys_mgr_get_instance());
+    subsys_vcall_slot2((void *)sys_ctrl_subsys_mgr_get_instance());
+    subsys_vcall_slot2((void *)display_ctl_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)get_or_create_singleton_object_1044229a());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_10440164());
+    subsys_vcall_slot2((void *)uart_bus_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)get_or_create_singleton_object_1043effc());
-    subsys_vcall_slot2((void *)get_or_create_object_at_8001ef10());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_104414a2());
+    subsys_vcall_slot2((void *)spi_bus_subsys_mgr_get_instance());
+    subsys_vcall_slot2((void *)io_port_a_subsys_mgr_get_instance());
 }
 
 /* @k10d reset_eleven_subsystem_objects @ 0x104431ac
@@ -63,14 +69,14 @@ void core_periph_subsys_mgr_start_subsystems(void)
     subsys_vcall_slot3((void *)get_or_create_singleton_object_10439b82());
     subsys_vcall_slot3((void *)get_or_create_singleton_object_1043d906());
     subsys_vcall_slot3((void *)get_or_create_singleton_object_1043c90e());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_104418f8());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_10442b98());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_10442ecc());
+    subsys_vcall_slot3((void *)io_port_b_subsys_mgr_get_instance());
+    subsys_vcall_slot3((void *)sys_ctrl_subsys_mgr_get_instance());
+    subsys_vcall_slot3((void *)display_ctl_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)get_or_create_singleton_object_1044229a());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_10440164());
+    subsys_vcall_slot3((void *)uart_bus_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)get_or_create_singleton_object_1043effc());
-    subsys_vcall_slot3((void *)get_or_create_object_at_8001ef10());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_104414a2());
+    subsys_vcall_slot3((void *)spi_bus_subsys_mgr_get_instance());
+    subsys_vcall_slot3((void *)io_port_a_subsys_mgr_get_instance());
 }
 
 /* @k10d invoke_virtual_slot_3_on_members_104432d6 @ 0x104432d6
@@ -80,14 +86,14 @@ void core_periph_subsys_mgr_start_subsystems(void)
 void core_periph_subsys_mgr_stop_subsystems(CorePeriphSubsysMgr *self)
 {
     (void)self;
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_104414a2());
-    subsys_vcall_slot4((void *)get_or_create_object_at_8001ef10());
+    subsys_vcall_slot4((void *)io_port_a_subsys_mgr_get_instance());
+    subsys_vcall_slot4((void *)spi_bus_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)get_or_create_singleton_object_1043effc());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_10440164());
+    subsys_vcall_slot4((void *)uart_bus_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)get_or_create_singleton_object_1044229a());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_10442ecc());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_10442b98());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_104418f8());
+    subsys_vcall_slot4((void *)display_ctl_subsys_mgr_get_instance());
+    subsys_vcall_slot4((void *)sys_ctrl_subsys_mgr_get_instance());
+    subsys_vcall_slot4((void *)io_port_b_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)get_or_create_singleton_object_1043c90e());
     subsys_vcall_slot4((void *)get_or_create_singleton_object_1043d906());
     subsys_vcall_slot4((void *)get_or_create_singleton_object_10439b82());

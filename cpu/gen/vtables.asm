@@ -3552,13 +3552,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0adc_delete
+	.DATA.L	_uart_bus_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_construct_subobject_from_param_table
+	.DATA.L	_uart_bus_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_1044027a
+	.DATA.L	_uart_bus_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_member_and_clear
+	.DATA.L	_uart_bus_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0b0c, CONST, LOCATE=0x105a0b0c
@@ -3574,13 +3574,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0b64_delete
+	.DATA.L	_spi_bus_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_three_mmio_channel_objects
+	.DATA.L	_spi_bus_subsys_mgr_init_channels
 	.DATA.L	0x00000000
-	.DATA.L	_release_three_child_objects
+	.DATA.L	_spi_bus_subsys_mgr_start_channels
 	.DATA.L	0x00000000
-	.DATA.L	_release_three_member_objects
+	.DATA.L	_spi_bus_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0b94, CONST, LOCATE=0x105a0b94
@@ -3596,13 +3596,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0bec_delete
+	.DATA.L	_io_port_a_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_build_string_from_param_values
+	.DATA.L	_io_port_a_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_on_nested_object_10441598
+	.DATA.L	_io_port_a_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_and_clear_slot
+	.DATA.L	_io_port_a_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0c1c, CONST, LOCATE=0x105a0c1c
@@ -3618,13 +3618,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0c74_delete
+	.DATA.L	_io_port_b_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_subobject_with_params_1044192a
+	.DATA.L	_io_port_b_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_child_object_if_present
+	.DATA.L	_io_port_b_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_and_null
+	.DATA.L	_io_port_b_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0cd0, CONST, LOCATE=0x105a0cd0
@@ -3662,13 +3662,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0db4_delete
+	.DATA.L	_sys_ctrl_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_subsystem_object_10442bca
+	.DATA.L	_sys_ctrl_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_10442c5e
+	.DATA.L	_sys_ctrl_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_10442c84
+	.DATA.L	_sys_ctrl_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0df8, CONST, LOCATE=0x105a0df8
@@ -3684,13 +3684,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0e48_delete
+	.DATA.L	_display_ctl_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_create_and_init_subobject
+	.DATA.L	_display_ctl_subsys_mgr_init_driver
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_member
+	.DATA.L	_display_ctl_subsys_mgr_start_driver
 	.DATA.L	0x00000000
-	.DATA.L	_release_owned_object_10442f92
+	.DATA.L	_display_ctl_subsys_mgr_stop_driver
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0e78, CONST, LOCATE=0x105a0e78
