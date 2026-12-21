@@ -38,24 +38,30 @@ static void fill_u32_bytes(uintptr_t addr, uint8_t val, size_t nbytes) {
 
 #define K10D_LCD_W       640
 #define K10D_LCD_H       480
-#define K10D_BUF_LINES   16
+#define K10D_BUF_LINES   64
+#define K10D_BAND_H      16
+#define K10D_NUM_BANDS   (K10D_LCD_H / K10D_BAND_H)
 #define K10D_FB_Y_OFF    0x00000U
 #define K10D_FB_CB_OFF   0x4b000U
 #define K10D_FB_CR_OFF   0x5dc00U
 #define K10D_FB_A_OFF    0x70800U
 #define K10D_FB_TOTAL    0x96000U
 
-/* Double-buffered Layer B SDRAM addresses (atomic tear-free page flip!).
- * fb0 = stock Layer B (0x8fb10c00, 600 KB), fb1 = SDRAM above custom .bss (0x8fc10000, 600 KB). */
+/* Unused SDRAM region above stock Layer B (0x8fb10c00..0x8fba6c00):
+ *   0x8fc10000..0x8fc50000 (256 KB): Precomputed RGB565 -> packed (Y|Cb|Cr|A) LUT
+ *   0x8fc50000..0x8fc64000 ( 80 KB): 640x64 LVGL RGB565 partial render buffer */
 #define K10D_LAYER_B_FB0      0x8fb10c00U
-#define K10D_LAYER_B_FB1      0x8fc10000U
+#define K10D_RGB565_LUT_ADDR  0x8fc10000U
+#define K10D_DRAW_BUF_ADDR    0x8fc50000U
 #define K10D_LAYER_A_FALLBACK 0x8fa7ac00U
 
-static uint32_t g_fb_addrs[2];
-static uint8_t  g_back_idx;
-static uint32_t g_fb_base;
-static uint32_t g_disp_layer_drv;
+static uint32_t  g_fb_base;
+static uint32_t  g_disp_layer_drv;
 static lv_display_t *g_disp;
+static uint32_t *g_rgb565_lut;
+static uint32_t  g_band_h1[K10D_NUM_BANDS];
+static uint32_t  g_band_h2[K10D_NUM_BANDS];
+static uint8_t   g_band_valid[K10D_NUM_BANDS];
 
 static inline uint8_t clamp_u8(int32_t v) {
     if (v < 0) return 0;
@@ -64,7 +70,7 @@ static inline uint8_t clamp_u8(int32_t v) {
 }
 
 uint32_t k10d_lvgl_get_front_fb(void) {
-    return g_fb_addrs[g_back_idx ^ 1U];
+    return g_fb_base;
 }
 
 /* Render a 640x480 YCbCr420 scene directly into Hardware Layer A (0x8FA7AC00)
@@ -397,27 +403,149 @@ void k10d_layer_a_redevelop_ccm(uint8_t hist16[16]) {
     }
 }
 
-static inline void rgb565_to_rgb888(uint16_t px, int32_t *r, int32_t *g, int32_t *b) {
-    int32_t r5 = (px >> 11) & 0x1f;
-    int32_t g6 = (px >> 5)  & 0x3f;
-    int32_t b5 =  px        & 0x1f;
-    *r = (r5 << 3) | (r5 >> 2);
-    *g = (g6 << 2) | (g6 >> 4);
-    *b = (b5 << 3) | (b5 >> 2);
+static void k10d_init_rgb565_lut(void) {
+    /* Packed 32-bit entry: [31:24]=Y, [23:16]=Cb, [15:8]=Cr, [7:0]=alpha4 (0x0/0xB/0xF).
+     * Built once at boot in ~3M insns using integer recurrence (zero multiplies in flush_cb!). */
+    uint32_t *lut = (uint32_t *)(uintptr_t)K10D_RGB565_LUT_ADDR;
+    g_rgb565_lut = lut;
+    for (uint32_t r5 = 0; r5 < 32U; r5++) {
+        int32_t r = (int32_t)((r5 << 3) | (r5 >> 2));
+        int32_t yr = 77 * r, cbr = -43 * r, crr = 128 * r;
+        uint32_t r_base = r5 << 11;
+        for (uint32_t g6 = 0; g6 < 64U; g6++) {
+            int32_t g = (int32_t)((g6 << 2) | (g6 >> 4));
+            int32_t yrg = yr + 150 * g;
+            int32_t cbrg = cbr - 85 * g;
+            int32_t crrg = crr - 107 * g;
+            uint32_t rg_base = r_base | (g6 << 5);
+            for (uint32_t b5 = 0; b5 < 32U; b5++) {
+                int32_t b = (int32_t)((b5 << 3) | (b5 >> 2));
+                uint32_t px = rg_base | b5;
+                uint32_t yv  = clamp_u8((yrg + 29 * b) >> 8);
+                uint32_t cbv = clamp_u8(((cbrg + 128 * b) >> 8) + 128);
+                uint32_t crv = clamp_u8(((crrg - 21 * b) >> 8) + 128);
+                uint32_t av  = (px == 0xf81fU) ? 0x0U : ((px == 0x0842U) ? 0xbU : 0xfU);
+                lut[px] = (yv << 24) | (cbv << 16) | (crv << 8) | av;
+            }
+        }
+    }
 }
 
 static void k10d_rounder_cb(lv_event_t *e) {
     lv_area_t *a = lv_event_get_param(e);
-    a->x1 &= ~1;
+    a->x1 &= ~3;
     a->y1 &= ~1;
-    a->x2 |= 1;
+    a->x2 |= 3;
     a->y2 |= 1;
 }
 
+static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
+                                 int32_t x1, int32_t y1, int32_t x2, int32_t y2,
+                                 int32_t area_x1, int32_t area_y1) {
+    const uint32_t *lut = g_rgb565_lut;
+    uint8_t *y_plane  = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_Y_OFF);
+    uint8_t *cb_plane = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_CB_OFF);
+    uint8_t *cr_plane = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_CR_OFF);
+    uint8_t *a_plane  = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_A_OFF);
+
+    uint32_t cache_px = 0xffffffffU;
+    uint32_t cache_y32 = 0;
+    uint16_t cache_y16 = 0, cache_cb16 = 0, cache_cr16 = 0, cache_a16 = 0;
+    uint8_t  cache_cb8 = 0, cache_cr8 = 0, cache_a8 = 0;
+
+    for (int32_t y = y1; y <= y2; y += 2) {
+        const uint16_t *row0 = src + (y - area_y1) * src_stride;
+        const uint16_t *row1 = (y + 1 <= y2) ? (row0 + src_stride) : row0;
+        uint8_t *yd0 = y_plane + y * K10D_LCD_W;
+        uint8_t *yd1 = y_plane + (y + 1) * K10D_LCD_W;
+        uint8_t *cbd = cb_plane + (y >> 1) * (K10D_LCD_W >> 1);
+        uint8_t *crd = cr_plane + (y >> 1) * (K10D_LCD_W >> 1);
+        uint8_t *ad0 = a_plane + y * (K10D_LCD_W >> 1);
+        uint8_t *ad1 = a_plane + (y + 1) * (K10D_LCD_W >> 1);
+
+        int32_t x = x1;
+        while (x <= x2) {
+            int32_t sx = x - area_x1;
+            /* Ultra-fast 4x2 (8-pixel) solid-span path when 4-byte aligned (FR30 strict alignment) */
+            if (x + 3 <= x2 && (((uintptr_t)(row0 + sx) | (uintptr_t)(row1 + sx) | (uint32_t)x) & 3U) == 0U) {
+                uint32_t w0a = *(const uint32_t *)(const void *)(row0 + sx);
+                uint32_t w0b = *(const uint32_t *)(const void *)(row0 + sx + 2);
+                uint32_t w1a = *(const uint32_t *)(const void *)(row1 + sx);
+                uint32_t w1b = *(const uint32_t *)(const void *)(row1 + sx + 2);
+                if (w0a == w0b && w0a == w1a && w0a == w1b && ((w0a >> 16) == (w0a & 0xffffU))) {
+                    uint32_t px = w0a & 0xffffU;
+                    if (px != cache_px) {
+                        uint32_t e = lut[px];
+                        uint8_t yv = (uint8_t)(e >> 24);
+                        cache_cb8  = (uint8_t)(e >> 16);
+                        cache_cr8  = (uint8_t)(e >> 8);
+                        uint8_t av = (uint8_t)(e & 0xfU);
+                        cache_a8   = (uint8_t)((av << 4) | av);
+                        cache_y16  = (uint16_t)(((uint16_t)yv << 8) | yv);
+                        cache_y32  = ((uint32_t)cache_y16 << 16) | cache_y16;
+                        cache_cb16 = (uint16_t)(((uint16_t)cache_cb8 << 8) | cache_cb8);
+                        cache_cr16 = (uint16_t)(((uint16_t)cache_cr8 << 8) | cache_cr8);
+                        cache_a16  = (uint16_t)(((uint16_t)cache_a8 << 8) | cache_a8);
+                        cache_px   = px;
+                    }
+                    int32_t hx = x >> 1;
+                    *(uint32_t *)(void *)(yd0 + x) = cache_y32;
+                    *(uint32_t *)(void *)(yd1 + x) = cache_y32;
+                    *(uint16_t *)(void *)(cbd + hx) = cache_cb16;
+                    *(uint16_t *)(void *)(crd + hx) = cache_cr16;
+                    *(uint16_t *)(void *)(ad0 + hx) = cache_a16;
+                    *(uint16_t *)(void *)(ad1 + hx) = cache_a16;
+                    x += 4;
+                    continue;
+                }
+            }
+
+            /* 2x2 zero-multiply LUT path */
+            uint16_t p0 = row0[sx], p1 = row0[sx + 1], p2 = row1[sx], p3 = row1[sx + 1];
+            int32_t hx = x >> 1;
+            if (p0 == p1 && p0 == p2 && p0 == p3) {
+                if ((uint32_t)p0 != cache_px) {
+                    uint32_t e = lut[p0];
+                    uint8_t yv = (uint8_t)(e >> 24);
+                    cache_cb8  = (uint8_t)(e >> 16);
+                    cache_cr8  = (uint8_t)(e >> 8);
+                    uint8_t av = (uint8_t)(e & 0xfU);
+                    cache_a8   = (uint8_t)((av << 4) | av);
+                    cache_y16  = (uint16_t)(((uint16_t)yv << 8) | yv);
+                    cache_y32  = ((uint32_t)cache_y16 << 16) | cache_y16;
+                    cache_cb16 = (uint16_t)(((uint16_t)cache_cb8 << 8) | cache_cb8);
+                    cache_cr16 = (uint16_t)(((uint16_t)cache_cr8 << 8) | cache_cr8);
+                    cache_a16  = (uint16_t)(((uint16_t)cache_a8 << 8) | cache_a8);
+                    cache_px   = p0;
+                }
+                *(uint16_t *)(void *)(yd0 + x) = cache_y16;
+                *(uint16_t *)(void *)(yd1 + x) = cache_y16;
+                cbd[hx] = cache_cb8;
+                crd[hx] = cache_cr8;
+                ad0[hx] = cache_a8;
+                ad1[hx] = cache_a8;
+            } else {
+                uint32_t e0 = lut[p0], e1 = lut[p1], e2 = lut[p2], e3 = lut[p3];
+                yd0[x]     = (uint8_t)(e0 >> 24);
+                yd0[x + 1] = (uint8_t)(e1 >> 24);
+                yd1[x]     = (uint8_t)(e2 >> 24);
+                yd1[x + 1] = (uint8_t)(e3 >> 24);
+                cbd[hx]    = (uint8_t)((((e0 >> 16) & 0xffU) + ((e1 >> 16) & 0xffU) +
+                                        ((e2 >> 16) & 0xffU) + ((e3 >> 16) & 0xffU)) >> 2);
+                crd[hx]    = (uint8_t)((((e0 >> 8)  & 0xffU) + ((e1 >> 8)  & 0xffU) +
+                                        ((e2 >> 8)  & 0xffU) + ((e3 >> 8)  & 0xffU)) >> 2);
+                ad0[hx]    = (uint8_t)(((e0 & 0xfU) << 4) | (e1 & 0xfU));
+                ad1[hx]    = (uint8_t)(((e2 & 0xfU) << 4) | (e3 & 0xfU));
+            }
+            x += 2;
+        }
+    }
+}
+
 static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map) {
-    int32_t x1 = area->x1 & ~1;
+    int32_t x1 = area->x1 & ~3;
     int32_t y1 = area->y1 & ~1;
-    int32_t x2 = area->x2 | 1;
+    int32_t x2 = area->x2 | 3;
     int32_t y2 = area->y2 | 1;
     if (x1 < 0) x1 = 0;
     if (y1 < 0) y1 = 0;
@@ -427,57 +555,39 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     int32_t w = (area->x2 - area->x1) + 1;
     const uint16_t *src = (const uint16_t *)(const void *)px_map;
 
-    uint8_t *y_plane  = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_Y_OFF);
-    uint8_t *cb_plane = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_CB_OFF);
-    uint8_t *cr_plane = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_CR_OFF);
-    uint8_t *a_plane  = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_A_OFF);
-
-    for (int32_t y = y1; y <= y2; y += 2) {
-        const uint16_t *row0 = src + (y - area->y1) * w;
-        const uint16_t *row1 = (y + 1 <= area->y2) ? (row0 + w) : row0;
-        uint8_t *yd0 = y_plane + y * K10D_LCD_W;
-        uint8_t *yd1 = y_plane + (y + 1) * K10D_LCD_W;
-        uint8_t *cbd = cb_plane + (y >> 1) * (K10D_LCD_W >> 1);
-        uint8_t *crd = cr_plane + (y >> 1) * (K10D_LCD_W >> 1);
-        uint8_t *ad0 = a_plane + y * (K10D_LCD_W >> 1);
-        uint8_t *ad1 = a_plane + (y + 1) * (K10D_LCD_W >> 1);
-
-        for (int32_t x = x1; x <= x2; x += 2) {
-            int32_t sx = x - area->x1;
-            uint16_t p0 = row0[sx], p1 = row0[sx + 1], p2 = row1[sx], p3 = row1[sx + 1];
-            int32_t r0, g0, b0, r1, g1, b1, r2, g2, b2, r3, g3, b3;
-            rgb565_to_rgb888(p0, &r0, &g0, &b0);
-            rgb565_to_rgb888(p1, &r1, &g1, &b1);
-            rgb565_to_rgb888(p2, &r2, &g2, &b2);
-            rgb565_to_rgb888(p3, &r3, &g3, &b3);
-
-            yd0[x]     = clamp_u8(( 77 * r0 + 150 * g0 +  29 * b0) >> 8);
-            yd0[x + 1] = clamp_u8(( 77 * r1 + 150 * g1 +  29 * b1) >> 8);
-            yd1[x]     = clamp_u8(( 77 * r2 + 150 * g2 +  29 * b2) >> 8);
-            yd1[x + 1] = clamp_u8(( 77 * r3 + 150 * g3 +  29 * b3) >> 8);
-
-            int32_t ra = (r0 + r1 + r2 + r3) >> 2;
-            int32_t ga = (g0 + g1 + g2 + g3) >> 2;
-            int32_t ba = (b0 + b1 + b2 + b3) >> 2;
-            int32_t hx = x >> 1;
-            cbd[hx] = clamp_u8(((-43 * ra -  85 * ga + 128 * ba) >> 8) + 128);
-            crd[hx] = clamp_u8(((128 * ra - 107 * ga -  21 * ba) >> 8) + 128);
-            /* 4-bit hardware alpha: 0xF81F (0xFF00FF) = 0x0 transparent (shows Layer A!),
-             * 0x0842 (0x080810) = 0xB translucent HUD glass, all else = 0xF opaque. */
-            uint8_t a0 = (p0 == 0xf81fU) ? 0x0U : ((p0 == 0x0842U) ? 0xbU : 0xfU);
-            uint8_t a1 = (p1 == 0xf81fU) ? 0x0U : ((p1 == 0x0842U) ? 0xbU : 0xfU);
-            uint8_t a2 = (p2 == 0xf81fU) ? 0x0U : ((p2 == 0x0842U) ? 0xbU : 0xfU);
-            uint8_t a3 = (p3 == 0xf81fU) ? 0x0U : ((p3 == 0x0842U) ? 0xbU : 0xfU);
-            ad0[hx] = (uint8_t)((a0 << 4) | a1);
-            ad1[hx] = (uint8_t)((a2 << 4) | a3);
+    if (x1 == 0 && x2 == K10D_LCD_W - 1 && (y1 & (K10D_BAND_H - 1)) == 0 && ((y2 + 1) & (K10D_BAND_H - 1)) == 0) {
+        /* Full-width aligned flush: hash each 16-line band and skip byte-identical bands! */
+        for (int32_t by = y1; by <= y2; by += K10D_BAND_H) {
+            int32_t b = by >> 4;
+            const uint32_t *wp = (const uint32_t *)(const void *)(src + (by - area->y1) * w);
+            uint32_t h1 = 2166136261U, h2 = 0x9e3779b9U;
+            int32_t nwords = (K10D_LCD_W * K10D_BAND_H) >> 1; /* 16-bit pixels -> 2 px per u32 */
+            for (int32_t i = 0; i < nwords; i += 4) {
+                uint32_t v0 = wp[i], v1 = wp[i + 1], v2 = wp[i + 2], v3 = wp[i + 3];
+                h1 = (h1 ^ v0) + v1;
+                h2 = ((h2 << 5) | (h2 >> 27)) ^ v2 ^ (v3 * 2654435761U);
+            }
+            if (g_band_valid[b] && g_band_h1[b] == h1 && g_band_h2[b] == h2) {
+                continue; /* Unchanged 16-line band -> 0 YCbCr writes! */
+            }
+            k10d_flush_rows_fast(src, w, 0, by, K10D_LCD_W - 1, by + K10D_BAND_H - 1, area->x1, area->y1);
+            g_band_h1[b] = h1;
+            g_band_h2[b] = h2;
+            g_band_valid[b] = 1;
+        }
+    } else {
+        /* Partial dirty-rect flush: convert only the dirty rectangle & invalidate overlapping band hashes */
+        k10d_flush_rows_fast(src, w, x1, y1, x2, y2, area->x1, area->y1);
+        int32_t b0 = y1 >> 4;
+        int32_t b1 = y2 >> 4;
+        for (int32_t b = b0; b <= b1; b++) {
+            g_band_valid[b] = 0;
         }
     }
 
     if (lv_display_flush_is_last(disp)) {
-        /* Atomic page-flip: present completed back buffer & swap to the other buffer! */
+        /* Notify display controller / QEMU to present updated Layer B */
         display_set_layer_b_frame(g_disp_layer_drv, (int32_t)(g_fb_base & 0x3fffffffU));
-        g_back_idx ^= 1U;
-        g_fb_base = g_fb_addrs[g_back_idx];
     }
     lv_display_flush_ready(disp);
 }
@@ -491,10 +601,9 @@ lv_display_t *k10d_lvgl_display_init(void) {
     if (fb < 0x80100000U || fb > 0x8ff00000U) {
         fb = K10D_LAYER_B_FB0;
     }
-    g_fb_addrs[0] = fb;
-    g_fb_addrs[1] = K10D_LAYER_B_FB1;
-    g_back_idx = 0;
-    g_fb_base = g_fb_addrs[0];
+    g_fb_base = fb;
+    memset(g_band_valid, 0, sizeof(g_band_valid));
+    k10d_init_rgb565_lut();
 
     if (drv) {
         uint32_t disp_ctrl_drv = *(uint32_t *)(uintptr_t)((uint8_t *)drv + 0x10U);
@@ -504,20 +613,18 @@ lv_display_t *k10d_lvgl_display_init(void) {
         lcd_timing_enable_output(disp_ctrl_drv);
     }
 
-    /* Clear front buffer to opaque black; LVGL renders first frame into back buffer fb1 */
-    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_Y_OFF,  0x00, 0x4b000U);
-    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CB_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CR_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_A_OFF,  0xff, 0x25800U);
-    g_back_idx = 1;
-    g_fb_base = g_fb_addrs[1];
+    /* Clear Layer B to opaque black */
+    fill_u32_bytes(g_fb_base + K10D_FB_Y_OFF,  0x00, 0x4b000U);
+    fill_u32_bytes(g_fb_base + K10D_FB_CB_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_fb_base + K10D_FB_CR_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_fb_base + K10D_FB_A_OFF,  0xff, 0x25800U);
 
     lv_init();
     g_disp = lv_display_create(K10D_LCD_W, K10D_LCD_H);
     lv_display_set_color_format(g_disp, LV_COLOR_FORMAT_RGB565);
 
     size_t buf_bytes = (size_t)K10D_LCD_W * K10D_BUF_LINES * 2U;
-    void *draw_buf = malloc(buf_bytes);
+    void *draw_buf = (void *)(uintptr_t)K10D_DRAW_BUF_ADDR;
     lv_display_set_buffers(g_disp, draw_buf, NULL, (uint32_t)buf_bytes, LV_DISPLAY_RENDER_MODE_PARTIAL);
     lv_display_set_flush_cb(g_disp, k10d_flush_cb);
     lv_display_add_event_cb(g_disp, k10d_rounder_cb, LV_EVENT_INVALIDATE_AREA, NULL);

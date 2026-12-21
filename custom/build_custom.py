@@ -59,6 +59,7 @@ CUSTOM_CFLAGS = [
     "-DLV_CONF_INCLUDE_SIMPLE",
     "-I", "custom/include", "-I", "custom", "-I", "third_party/lvgl", "-I", "third_party/lua",
 ]
+FAST_DISPLAY_CFLAGS = [f if f != "-Os" else "-O2" for f in CUSTOM_CFLAGS]
 
 
 def is_stripped(rel_path: str) -> bool:
@@ -153,7 +154,8 @@ def main():
     ]:
         obj = OUT / "custom" / src.with_suffix(".o").name
         custom_objs.append(obj)
-        jobs.append(([CC] + CUSTOM_CFLAGS + ["-c", "-o", str(obj), str(src)], obj, src))
+        flags = FAST_DISPLAY_CFLAGS if src.name == "k10d_lvgl_display.c" else CUSTOM_CFLAGS
+        jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
     setjmp_s = REPO / "custom/fr30_setjmp.S"
     setjmp_o = OUT / "custom/fr30_setjmp.o"

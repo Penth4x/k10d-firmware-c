@@ -1135,10 +1135,49 @@ static int l_ui_bar(lua_State *L) {
     return 1;
 }
 
+static int l_ui_set_box(lua_State *L) {
+    lv_obj_t *obj = (lv_obj_t *)lua_touserdata(L, 1);
+    uint32_t bg = (uint32_t)luaL_checkinteger(L, 2);
+    uint32_t border = (uint32_t)luaL_checkinteger(L, 3);
+    int32_t bw = (int32_t)luaL_optinteger(L, 4, 1);
+    if (obj) {
+        lv_obj_set_style_bg_color(obj, lv_color_hex(bg), 0);
+        lv_obj_set_style_border_color(obj, lv_color_hex(border), 0);
+        lv_obj_set_style_border_width(obj, bw, 0);
+    }
+    return 0;
+}
+
+static int l_ui_set_text(lua_State *L) {
+    lv_obj_t *lbl = (lv_obj_t *)lua_touserdata(L, 1);
+    const char *txt = luaL_checkstring(L, 2);
+    if (lbl) {
+        lv_label_set_text(lbl, txt);
+    }
+    return 0;
+}
+
+static int l_ui_set_color(lua_State *L) {
+    lv_obj_t *lbl = (lv_obj_t *)lua_touserdata(L, 1);
+    uint32_t col = (uint32_t)luaL_checkinteger(L, 2);
+    if (lbl) {
+        lv_obj_set_style_text_color(lbl, lv_color_hex(col), 0);
+    }
+    return 0;
+}
+
+static int l_ui_set_bar(lua_State *L) {
+    lv_obj_t *bar = (lv_obj_t *)lua_touserdata(L, 1);
+    int32_t val = (int32_t)luaL_checkinteger(L, 2);
+    if (bar) {
+        lv_bar_set_value(bar, val, LV_ANIM_OFF);
+    }
+    return 0;
+}
+
 static int l_ui_render(lua_State *L) {
     (void)L;
-    /* Full-screen invalidate guarantees all 30 bands draw cleanly into the new double buffer */
-    lv_obj_invalidate(lv_screen_active());
+    /* Let LVGL's native dirty-rect tracker flush ONLY invalidated regions! */
     lv_tick_inc(33);
     lv_timer_handler();
     return 0;
@@ -1189,7 +1228,11 @@ static const luaL_Reg k10d_ui_lib[] = {
     {"label",        l_ui_label},
     {"label_center", l_ui_label_center},
     {"bar",          l_ui_bar},
-    {"render", l_ui_render},
+    {"set_box",      l_ui_set_box},
+    {"set_text",     l_ui_set_text},
+    {"set_color",    l_ui_set_color},
+    {"set_bar",      l_ui_set_bar},
+    {"render",       l_ui_render},
     {NULL, NULL}
 };
 
@@ -1205,6 +1248,14 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "local splash_has_bmp = false\n"
 "local tab_idx = 1\n"
 "local row_idx = 1\n"
+"local built_screen = nil\n"
+"local menu_built_tab = 0\n"
+"local menu_rows_ui = {}\n"
+"local m42_rows_ui = {}\n"
+"local splash_lbl_ui = nil\n"
+"local splash_bar_ui = nil\n"
+"local _raw_clear = ui.clear\n"
+"ui.clear = function() built_screen = nil; _raw_clear() end\n"
 "\n"
 "local tabs = {\n"
 "  {\n"
@@ -1279,9 +1330,32 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "end\n"
 "\n"
 "local function draw_menu()\n"
+"  local t = tabs[tab_idx]\n"
+"  if built_screen == 'menu' and menu_built_tab == tab_idx then\n"
+"    -- Fast dirty-rect update: touch ONLY changed row widgets (no full-screen repaint!)\n"
+"    for i, it in ipairs(t.items) do\n"
+"      local rw = menu_rows_ui[i]\n"
+"      local sel = (i == row_idx)\n"
+"      local val = it.vals[get_item_idx(it)] or '?'\n"
+"      local vtxt = sel and ('< ' .. val .. ' >') or val\n"
+"      if rw.sel ~= sel then\n"
+"        local bg = sel and 0xC97A10 or ((i % 2 == 0) and 0x1D212A or 0x181B22)\n"
+"        local bd = sel and 0xFFD27D or 0x2A303C\n"
+"        ui.set_box(rw.box, bg, bd, sel and 2 or 1)\n"
+"        ui.set_color(rw.nlbl, sel and 0x101216 or 0xECEFF4)\n"
+"        ui.set_color(rw.vlbl, sel and 0xFFFFFF or 0xF5C76B)\n"
+"        rw.sel = sel\n"
+"      end\n"
+"      if rw.vtxt ~= vtxt then\n"
+"        ui.set_text(rw.vlbl, vtxt)\n"
+"        rw.vtxt = vtxt\n"
+"      end\n"
+"    end\n"
+"    ui.render()\n"
+"    return\n"
+"  end\n"
 "  ui.clear()\n"
 "  ui.set_bg(0x101216)\n"
-"  local t = tabs[tab_idx]\n"
 "  -- Top K10D 4-tab bar\n"
 "  for i, tb in ipairs(tabs) do\n"
 "    local x = 14 + (i - 1) * 154\n"
@@ -1293,20 +1367,24 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  end\n"
 "  -- Main menu body panel\n"
 "  ui.box(14, 62, 612, 356, 0x181B22, t.accent, 6, 2)\n"
+"  menu_rows_ui = {}\n"
 "  for i, it in ipairs(t.items) do\n"
 "    local y = 74 + (i - 1) * 48\n"
 "    local sel = (i == row_idx)\n"
 "    local bg = sel and 0xC97A10 or ((i % 2 == 0) and 0x1D212A or 0x181B22)\n"
 "    local bd = sel and 0xFFD27D or 0x2A303C\n"
-"    ui.box(24, y, 592, 42, bg, bd, 5, sel and 2 or 1)\n"
-"    ui.label(it.name, 38, y + 11, sel and 0x101216 or 0xECEFF4, 16)\n"
+"    local bx = ui.box(24, y, 592, 42, bg, bd, 5, sel and 2 or 1)\n"
+"    local nl = ui.label(it.name, 38, y + 11, sel and 0x101216 or 0xECEFF4, 16)\n"
 "    local val = it.vals[get_item_idx(it)] or '?'\n"
 "    local vtxt = sel and ('< ' .. val .. ' >') or val\n"
-"    ui.label(vtxt, 382, y + 11, sel and 0xFFFFFF or 0xF5C76B, 16)\n"
+"    local vl = ui.label(vtxt, 382, y + 11, sel and 0xFFFFFF or 0xF5C76B, 16)\n"
+"    menu_rows_ui[i] = { box = bx, nlbl = nl, vlbl = vl, sel = sel, vtxt = vtxt }\n"
 "  end\n"
 "  -- Bottom Pentax K10D key legend bar\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
 "  ui.label(cam.model() .. ' FW ' .. cam.fw_version() .. '  |  L/R: Tab   U/D: Select   OK: Change   MENU: Info', 26, 438, 0xD0D7E2, 14)\n"
+"  built_screen = 'menu'\n"
+"  menu_built_tab = tab_idx\n"
 "  ui.render()\n"
 "end\n"
 "\n"
@@ -1379,21 +1457,44 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "end\n"
 "\n"
 "local function draw_m42_menu()\n"
+"  if built_screen == 'm42' then\n"
+"    for i, l in ipairs(m42_lenses) do\n"
+"      local rw = m42_rows_ui[i]\n"
+"      local sel = (i == m42_idx)\n"
+"      local ftxt = 'F ' .. l.stops[l.stop_i] .. '  (' .. l.fl .. ')'\n"
+"      if rw.sel ~= sel then\n"
+"        ui.set_box(rw.box, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, sel and 2 or 1)\n"
+"        ui.set_color(rw.nlbl, sel and 0x101216 or 0xECEFF4)\n"
+"        ui.set_color(rw.flbl, sel and 0xFFFFFF or 0x88C0D0)\n"
+"        rw.sel = sel\n"
+"      end\n"
+"      if rw.ftxt ~= ftxt then\n"
+"        ui.set_text(rw.flbl, ftxt)\n"
+"        rw.ftxt = ftxt\n"
+"      end\n"
+"    end\n"
+"    ui.render()\n"
+"    return\n"
+"  end\n"
 "  ui.clear()\n"
 "  ui.set_bg(0x0D1117)\n"
 "  ui.box(14, 14, 612, 52, 0x1A202C, 0xD49B2A, 6, 2)\n"
 "  ui.label('M42 / MANUAL LENS PROFILES', 28, 28, 0xFFFFFF, 20)\n"
 "  ui.label('SR + Av Metering', 462, 32, 0xF5C76B, 14)\n"
 "  ui.box(14, 76, 612, 340, 0x161B24, 0x3A404D, 6, 2)\n"
+"  m42_rows_ui = {}\n"
 "  for i, l in ipairs(m42_lenses) do\n"
 "    local y = 88 + (i - 1) * 52\n"
 "    local sel = (i == m42_idx)\n"
-"    ui.box(26, y, 588, 44, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, 5, sel and 2 or 1)\n"
-"    ui.label(l.name, 40, y + 12, sel and 0x101216 or 0xECEFF4, 16)\n"
-"    ui.label('F ' .. l.stops[l.stop_i] .. '  (' .. l.fl .. ')', 440, y + 12, sel and 0xFFFFFF or 0x88C0D0, 16)\n"
+"    local ftxt = 'F ' .. l.stops[l.stop_i] .. '  (' .. l.fl .. ')'\n"
+"    local bx = ui.box(26, y, 588, 44, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, 5, sel and 2 or 1)\n"
+"    local nl = ui.label(l.name, 40, y + 12, sel and 0x101216 or 0xECEFF4, 16)\n"
+"    local fl = ui.label(ftxt, 440, y + 12, sel and 0xFFFFFF or 0x88C0D0, 16)\n"
+"    m42_rows_ui[i] = { box = bx, nlbl = nl, flbl = fl, sel = sel, ftxt = ftxt }\n"
 "  end\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
 "  ui.label('U/D: Pick Lens  |  Front Dial: F-Stop  |  OK: Activate & Save to SD', 26, 438, 0xD0D7E2, 14)\n"
+"  built_screen = 'm42'\n"
 "  ui.render()\n"
 "end\n"
 "\n"
@@ -1900,7 +2001,6 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "end\n"
 "\n"
 "local function draw_splash()\n"
-"  ui.clear()\n"
 "  local pct = math.min(100, splash_step * 25)\n"
 "  local stages = {\n"
 "    'Init Milbeaut M-4 PRIME & Companion CPU...',\n"
@@ -1909,14 +2009,22 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    'Ready - Press any key to continue'\n"
 "  }\n"
 "  local stxt = stages[splash_step] or stages[4]\n"
+"  if built_screen == 'splash' and splash_lbl_ui and splash_bar_ui then\n"
+"    ui.set_text(splash_lbl_ui, stxt)\n"
+"    ui.set_bar(splash_bar_ui, pct)\n"
+"    ui.render()\n"
+"    return\n"
+"  end\n"
+"  ui.clear()\n"
 "  if splash_has_bmp then\n"
 "    ui.set_bg(0xFF00FF) -- 0xF81F -> transparent alpha over C:\\SPLASH.BMP on Layer A!\n"
 "    ui.box(0, 0, 640, 44, 0x080810, 0xD49B2A, 0, 1)\n"
 "    ui.label('PENTH4X   |   FREE YOUR PERSPECTIVES', 16, 12, 0xFFFFFF, 16)\n"
 "    ui.label('C:\\\\SPLASH.BMP', 500, 12, 0xF5C76B, 14)\n"
 "    ui.box(0, 412, 640, 68, 0x080810, 0x3A404D, 0, 1)\n"
-"    ui.label(stxt, 24, 422, 0xD0D7E2, 14)\n"
-"    ui.bar(24, 448, 592, 12, pct, 0xF5A623)\n"
+"    splash_lbl_ui = ui.label(stxt, 24, 422, 0xD0D7E2, 14)\n"
+"    splash_bar_ui = ui.bar(24, 448, 592, 12, pct, 0xF5A623)\n"
+"    built_screen = 'splash'\n"
 "    ui.render()\n"
 "    return\n"
 "  end\n"
@@ -1954,9 +2062,10 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.label('SD: ' .. sd_str .. '   |   ' .. tostring(#shot_lines) .. ' shots logged', 84, 314, 0x7ED321, 14)\n"
 "  ui.label('Drop C:\\\\SPLASH.BMP or C:\\\\LUA\\\\MENU.LUA on SD to customize', 84, 340, 0x64748B, 14)\n"
 "  -- Animated Boot Progress Bar\n"
-"  ui.label(stxt, 64, 380, 0xD0D7E2, 14)\n"
-"  ui.bar(64, 406, 512, 14, pct, 0xF5A623)\n"
+"  splash_lbl_ui = ui.label(stxt, 64, 380, 0xD0D7E2, 14)\n"
+"  splash_bar_ui = ui.bar(64, 406, 512, 14, pct, 0xF5A623)\n"
 "  ui.label_center('Any key to skip  |  M: Menu  I: Info  D: Preview  Backspace: Photos', 432, 0x9AA5B4, 14)\n"
+"  built_screen = 'splash'\n"
 "  ui.render()\n"
 "end\n"
 "\n"
