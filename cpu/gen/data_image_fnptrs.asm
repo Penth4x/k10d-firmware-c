@@ -276,11 +276,11 @@
 	.SECTION	DP_1001d990, CONST, LOCATE=0x1001d990
 	.DATA.L	_cls_105a0468_delete
 	.SECTION	DP_1001d9a4, CONST, LOCATE=0x1001d9a4
-	.DATA.L	_cls_105a06e8_delete
+	.DATA.L	_reload_timer_subsys_mgr_delete
 	.SECTION	DP_1001d9b8, CONST, LOCATE=0x1001d9b8
-	.DATA.L	_cls_105a08e0_delete
+	.DATA.L	_irq_mux_subsys_mgr_delete
 	.SECTION	DP_1001d9cc, CONST, LOCATE=0x1001d9cc
-	.DATA.L	_cls_105a0a54_delete
+	.DATA.L	_multi_timer_subsys_mgr_delete
 	.SECTION	DP_1001d9e0, CONST, LOCATE=0x1001d9e0
 	.DATA.L	_uart_bus_subsys_mgr_delete
 	.SECTION	DP_1001d9f4, CONST, LOCATE=0x1001d9f4
@@ -290,7 +290,7 @@
 	.SECTION	DP_1001da1c, CONST, LOCATE=0x1001da1c
 	.DATA.L	_io_port_b_subsys_mgr_delete
 	.SECTION	DP_1001da30, CONST, LOCATE=0x1001da30
-	.DATA.L	_cls_105a0d28_delete
+	.DATA.L	_dma_ctrl_subsys_mgr_delete
 	.SECTION	DP_1001da44, CONST, LOCATE=0x1001da44
 	.DATA.L	_sys_ctrl_subsys_mgr_delete
 	.SECTION	DP_1001da58, CONST, LOCATE=0x1001da58

@@ -3441,13 +3441,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a06e8_delete
+	.DATA.L	_reload_timer_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_channel_objects
+	.DATA.L	_reload_timer_subsys_mgr_init_channels
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_three_slots
+	.DATA.L	_reload_timer_subsys_mgr_start_channels
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_objects_1043ccca
+	.DATA.L	_reload_timer_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a071c, CONST, LOCATE=0x105a071c
@@ -3490,13 +3490,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a08e0_delete
+	.DATA.L	_irq_mux_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_subsystem_object_array
+	.DATA.L	_irq_mux_subsys_mgr_init_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_on_members_1043df22
+	.DATA.L	_irq_mux_subsys_mgr_start_drivers
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_objects_1043e07e
+	.DATA.L	_irq_mux_subsys_mgr_stop_drivers
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0920, CONST, LOCATE=0x105a0920
@@ -3530,13 +3530,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0a54_delete
+	.DATA.L	_multi_timer_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_create_and_configure_twelve_objects
+	.DATA.L	_multi_timer_subsys_mgr_init_channels
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_on_four_members
+	.DATA.L	_multi_timer_subsys_mgr_start_channels
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_member_objects_1043f9b0
+	.DATA.L	_multi_timer_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0a84, CONST, LOCATE=0x105a0a84
@@ -3640,13 +3640,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0d28_delete
+	.DATA.L	_dma_ctrl_subsys_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_four_child_objects
+	.DATA.L	_dma_ctrl_subsys_mgr_init_channels
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_slot2_on_four_members_10442536
+	.DATA.L	_dma_ctrl_subsys_mgr_start_channels
 	.DATA.L	0x00000000
-	.DATA.L	_destroy_two_member_objects
+	.DATA.L	_dma_ctrl_subsys_mgr_stop_channels
 	.DATA.L	0x00000000
 	.DATA.L	_empty_virtual_slot_1042794a
 	.SECTION	VT_105a0d5c, CONST, LOCATE=0x105a0d5c

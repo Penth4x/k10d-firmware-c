@@ -2,6 +2,10 @@
 #include "globals.h"
 #include "funcs.h"
 #include "core_periph_subsys_mgr.h"
+#include "reload_timer_subsys_mgr.h"
+#include "irq_mux_subsys_mgr.h"
+#include "multi_timer_subsys_mgr.h"
+#include "dma_ctrl_subsys_mgr.h"
 #include "uart_bus_subsys_mgr.h"
 #include "spi_bus_subsys_mgr.h"
 #include "io_port_a_subsys_mgr.h"
@@ -48,14 +52,14 @@ CorePeriphSubsysMgr *core_periph_subsys_mgr_get_instance(void)
 void core_periph_subsys_mgr_init_subsystems(void)
 {
     subsys_vcall_slot2((void *)get_or_create_singleton_object_10439b82());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_1043d906());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_1043c90e());
+    subsys_vcall_slot2((void *)irq_mux_subsys_mgr_get_instance());
+    subsys_vcall_slot2((void *)reload_timer_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)io_port_b_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)sys_ctrl_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)display_ctl_subsys_mgr_get_instance());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_1044229a());
+    subsys_vcall_slot2((void *)dma_ctrl_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)uart_bus_subsys_mgr_get_instance());
-    subsys_vcall_slot2((void *)get_or_create_singleton_object_1043effc());
+    subsys_vcall_slot2((void *)multi_timer_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)spi_bus_subsys_mgr_get_instance());
     subsys_vcall_slot2((void *)io_port_a_subsys_mgr_get_instance());
 }
@@ -67,14 +71,14 @@ void core_periph_subsys_mgr_init_subsystems(void)
 void core_periph_subsys_mgr_start_subsystems(void)
 {
     subsys_vcall_slot3((void *)get_or_create_singleton_object_10439b82());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_1043d906());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_1043c90e());
+    subsys_vcall_slot3((void *)irq_mux_subsys_mgr_get_instance());
+    subsys_vcall_slot3((void *)reload_timer_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)io_port_b_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)sys_ctrl_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)display_ctl_subsys_mgr_get_instance());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_1044229a());
+    subsys_vcall_slot3((void *)dma_ctrl_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)uart_bus_subsys_mgr_get_instance());
-    subsys_vcall_slot3((void *)get_or_create_singleton_object_1043effc());
+    subsys_vcall_slot3((void *)multi_timer_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)spi_bus_subsys_mgr_get_instance());
     subsys_vcall_slot3((void *)io_port_a_subsys_mgr_get_instance());
 }
@@ -88,14 +92,14 @@ void core_periph_subsys_mgr_stop_subsystems(CorePeriphSubsysMgr *self)
     (void)self;
     subsys_vcall_slot4((void *)io_port_a_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)spi_bus_subsys_mgr_get_instance());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_1043effc());
+    subsys_vcall_slot4((void *)multi_timer_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)uart_bus_subsys_mgr_get_instance());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_1044229a());
+    subsys_vcall_slot4((void *)dma_ctrl_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)display_ctl_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)sys_ctrl_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)io_port_b_subsys_mgr_get_instance());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_1043c90e());
-    subsys_vcall_slot4((void *)get_or_create_singleton_object_1043d906());
+    subsys_vcall_slot4((void *)reload_timer_subsys_mgr_get_instance());
+    subsys_vcall_slot4((void *)irq_mux_subsys_mgr_get_instance());
     subsys_vcall_slot4((void *)get_or_create_singleton_object_10439b82());
 }
 

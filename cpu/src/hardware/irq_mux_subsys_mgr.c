@@ -1,0 +1,242 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "irq_mux_subsys_mgr.h"
+
+static inline uint32_t drv_vcall_init(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    return (uint32_t)vt[2].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[2].adj, 0U);
+}
+
+static inline void drv_vcall_start(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[3].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[3].adj, 0U);
+}
+
+static inline void drv_vcall_stop(ServiceBase *drv)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[4].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[4].adj);
+}
+
+static inline void drv_vcall_delete(ServiceBase *drv, uint32_t flags)
+{
+    vtbl_entry *vt = (vtbl_entry *)(uintptr_t)drv->vtable;
+    vt[1].fn((uint32_t)(uintptr_t)drv + (uint32_t)(int32_t)vt[1].adj, flags);
+}
+
+/* @k10d get_or_create_singleton_object_1043d906 @ 0x1043d906
+ * name: verified (IrqMuxSubsysMgr singleton accessor at SDRAM 0x8001ee54)
+ * unit: hardware
+ * @end */
+IrqMuxSubsysMgr *irq_mux_subsys_mgr_get_instance(void)
+{
+    if (iRam8001eeac == 0) {
+        iRam8001eeac = 1;
+        irq_mux_subsys_mgr_new((IrqMuxSubsysMgr *)(void *)0x8001ee54/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x8000fcb8/*SDRAM*/);
+    }
+    return (IrqMuxSubsysMgr *)(void *)0x8001ee54/*SDRAM*/;
+}
+
+/* @k10d initialize_subsystem_object_array @ 0x1043d93e
+ * name: verified (IrqMuxSubsysMgr vslot[2]: init 12 ext-IRQ drivers + 5 peripheral IRQ-mux dispatchers)
+ * unit: hardware
+ * @end */
+uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
+{
+    uint32_t cfg[8];
+    void *registry = (void *)get_or_init_sram_buffer_104277bc();
+    ServiceBase *drv;
+    IrqMuxDriverBase *mux;
+    uint32_t ret = 0U;
+    uint32_t i;
+
+    forward_three_args_to_helper_10459d64(&self->lock_a, 1, 0x1f);
+    forward_three_args_to_helper_10459d64(&self->lock_b, 1, 0x1f);
+    initialize_eight_word_struct(cfg);
+
+    for (i = 0U; i < 8U; i++) {
+        cfg[0] = read_table_entry_field(registry, 0x47U + i);
+        cfg[1] = 0x42U;
+        cfg[2] = 0x41U;
+        cfg[3] = 0x40U;
+        cfg[4] = i;
+        cfg[5] = i;
+        cfg[6] = i;
+        cfg[7] = (uint32_t)(uintptr_t)&self->lock_a;
+        drv = (ServiceBase *)(void *)cls_105a0828_new((cls_105a0828 *)0, cfg);
+        self->ext_irq_drivers[i] = drv;
+        if (drv != (ServiceBase *)0) {
+            drv_vcall_init(drv);
+        }
+    }
+
+    for (i = 0U; i < 4U; i++) {
+        cfg[0] = (i < 2U) ? read_table_entry_field(registry, 0x3fU + i) : 0U;
+        cfg[1] = 0x3aU;
+        cfg[2] = 0x39U;
+        cfg[3] = 0x38U;
+        cfg[4] = i;
+        cfg[5] = 8U + i;
+        cfg[6] = 0x0eU + i;
+        cfg[7] = (uint32_t)(uintptr_t)&self->lock_b;
+        drv = (ServiceBase *)(void *)cls_105a0828_new((cls_105a0828 *)0, cfg);
+        self->ext_irq_drivers[8U + i] = drv;
+        if (drv != (ServiceBase *)0) {
+            drv_vcall_init(drv);
+        }
+    }
+
+    {
+        cls_105a071c *m0 = (cls_105a071c *)heap_alloc((void *)0x10c);
+        if (m0 != (cls_105a071c *)0) {
+            cls_105a071c_new(m0);
+        }
+        mux = (IrqMuxDriverBase *)(void *)m0;
+        self->mux_dispatchers[0] = mux;
+        irq_mux_driver_base_register_service(mux, 0x0c);
+        irq_mux_driver_base_bind_irq(self->mux_dispatchers[0], 0x25);
+        drv_vcall_init(&self->mux_dispatchers[0]->base);
+    }
+    {
+        cls_105a0920 *m1 = (cls_105a0920 *)heap_alloc((void *)0x114);
+        if (m1 != (cls_105a0920 *)0) {
+            cls_105a0920_new(m1);
+        }
+        mux = (IrqMuxDriverBase *)(void *)m1;
+        self->mux_dispatchers[1] = mux;
+        irq_mux_driver_base_register_service(mux, 0x0d);
+        irq_mux_driver_base_bind_irq(self->mux_dispatchers[1], 0x24);
+        drv_vcall_init(&self->mux_dispatchers[1]->base);
+    }
+    {
+        cls_105a07cc *m2 = (cls_105a07cc *)heap_alloc((void *)0x10c);
+        if (m2 != (cls_105a07cc *)0) {
+            cls_105a07cc_new(m2);
+        }
+        mux = (IrqMuxDriverBase *)(void *)m2;
+        self->mux_dispatchers[2] = mux;
+        irq_mux_driver_base_register_service(mux, 0x0e);
+        irq_mux_driver_base_bind_irq(self->mux_dispatchers[2], 0x20);
+        drv_vcall_init(&self->mux_dispatchers[2]->base);
+    }
+    {
+        cls_105a0774 *m3 = (cls_105a0774 *)heap_alloc((void *)0x10c);
+        if (m3 != (cls_105a0774 *)0) {
+            cls_105a0774_new(m3);
+        }
+        mux = (IrqMuxDriverBase *)(void *)m3;
+        self->mux_dispatchers[3] = mux;
+        irq_mux_driver_base_register_service(mux, 0x0f);
+        irq_mux_driver_base_bind_irq(self->mux_dispatchers[3], 0x23);
+        drv_vcall_init(&self->mux_dispatchers[3]->base);
+    }
+    {
+        cls_105a0978 *m4 = (cls_105a0978 *)heap_alloc((void *)0x10c);
+        if (m4 != (cls_105a0978 *)0) {
+            cls_105a0978_new(m4);
+        }
+        mux = (IrqMuxDriverBase *)(void *)m4;
+        self->mux_dispatchers[4] = mux;
+        irq_mux_driver_base_register_service(mux, 0x10);
+        irq_mux_driver_base_bind_irq(self->mux_dispatchers[4], 0x22);
+        ret = drv_vcall_init(&self->mux_dispatchers[4]->base);
+    }
+
+    free_heap_block_if_flagged_1043d8ee(cfg, 2U);
+    return ret;
+}
+
+/* @k10d invoke_virtual_slot_two_on_members_1043df22 @ 0x1043df22
+ * name: verified (IrqMuxSubsysMgr vslot[3]: start all 12 ext-IRQ drivers + 5 IRQ-mux dispatchers)
+ * unit: hardware
+ * @end */
+uint32_t irq_mux_subsys_mgr_start_drivers(IrqMuxSubsysMgr *self)
+{
+    uint32_t i;
+
+    for (i = 0U; i < 12U; i++) {
+        if (self->ext_irq_drivers[i] != (ServiceBase *)0) {
+            drv_vcall_start(self->ext_irq_drivers[i]);
+        }
+    }
+    for (i = 0U; i < 5U; i++) {
+        if (self->mux_dispatchers[i] != (IrqMuxDriverBase *)0) {
+            drv_vcall_start(&self->mux_dispatchers[i]->base);
+        }
+    }
+    return 1U;
+}
+
+/* @k10d destroy_member_objects_1043e07e @ 0x1043e07e
+ * name: verified (IrqMuxSubsysMgr vslot[4]: stop and destroy all 17 owned IRQ drivers)
+ * unit: hardware
+ * @end */
+void irq_mux_subsys_mgr_stop_drivers(IrqMuxSubsysMgr *self)
+{
+    uint32_t i;
+
+    for (i = 0U; i < 12U; i++) {
+        if (self->ext_irq_drivers[i] != (ServiceBase *)0) {
+            drv_vcall_stop(self->ext_irq_drivers[i]);
+            if (self->ext_irq_drivers[i] != (ServiceBase *)0) {
+                drv_vcall_delete(self->ext_irq_drivers[i], 3U);
+            }
+        }
+        self->ext_irq_drivers[i] = (ServiceBase *)0;
+    }
+    for (i = 0U; i < 5U; i++) {
+        if (self->mux_dispatchers[i] != (IrqMuxDriverBase *)0) {
+            drv_vcall_stop(&self->mux_dispatchers[i]->base);
+            if (self->mux_dispatchers[i] != (IrqMuxDriverBase *)0) {
+                drv_vcall_delete(&self->mux_dispatchers[i]->base, 3U);
+            }
+        }
+        self->mux_dispatchers[i] = (IrqMuxDriverBase *)0;
+    }
+}
+
+/* @k10d cls_105a08e0_new @ 0x1043e30a
+ * name: verified (IrqMuxSubsysMgr ctor; SubsystemBase + 2 mutexes, vtable 0x105a08e0)
+ * unit: hardware
+ * @end */
+IrqMuxSubsysMgr *irq_mux_subsys_mgr_new(IrqMuxSubsysMgr *self)
+{
+    if ((self != (IrqMuxSubsysMgr *)0) ||
+        (self = (IrqMuxSubsysMgr *)heap_alloc((void *)sizeof(IrqMuxSubsysMgr)),
+         self != (IrqMuxSubsysMgr *)0)) {
+        uint32_t i;
+        cls_1059e380_new((cls_1059e380 *)(void *)self);
+        self->vtable = (uint32_t)(void *)0x105a08e0/*ROM*/;
+        cls_105a2be0_new(&self->lock_a);
+        cls_105a2be0_new(&self->lock_b);
+        for (i = 0U; i < 5U; i++) {
+            self->mux_dispatchers[i] = (IrqMuxDriverBase *)0;
+        }
+        for (i = 0U; i < 12U; i++) {
+            self->ext_irq_drivers[i] = (ServiceBase *)0;
+        }
+    }
+    return self;
+}
+
+/* @k10d cls_105a08e0_delete @ 0x1043e394
+ * name: verified (IrqMuxSubsysMgr deleting dtor)
+ * unit: hardware
+ * @end */
+void irq_mux_subsys_mgr_delete(IrqMuxSubsysMgr *self, uint32_t flags)
+{
+    if (self != (IrqMuxSubsysMgr *)0) {
+        self->vtable = (uint32_t)(void *)0x105a08e0/*ROM*/;
+        irq_mux_subsys_mgr_stop_drivers(self);
+        cls_105a2be0_delete(&self->lock_b, 2U);
+        cls_105a2be0_delete(&self->lock_a, 2U);
+        reset_vtable_and_free_if_owned_1042792a(&self->vtable, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
