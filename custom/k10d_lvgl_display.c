@@ -45,10 +45,14 @@ static void fill_u32_bytes(uintptr_t addr, uint8_t val, size_t nbytes) {
 #define K10D_FB_A_OFF    0x70800U
 #define K10D_FB_TOTAL    0x96000U
 
-/* Fallback dedicated Layer B SDRAM address (stock boot uses 0x8fb10c00 / 0x8fb81400) */
-#define K10D_LAYER_B_FALLBACK 0x8fb10c00U
+/* Double-buffered Layer B SDRAM addresses (atomic tear-free page flip!).
+ * fb0 = stock Layer B (0x8fb10c00, 600 KB), fb1 = SDRAM above custom .bss (0x8fc10000, 600 KB). */
+#define K10D_LAYER_B_FB0      0x8fb10c00U
+#define K10D_LAYER_B_FB1      0x8fc10000U
 #define K10D_LAYER_A_FALLBACK 0x8fa7ac00U
 
+static uint32_t g_fb_addrs[2];
+static uint8_t  g_back_idx;
 static uint32_t g_fb_base;
 static uint32_t g_disp_layer_drv;
 static lv_display_t *g_disp;
@@ -129,8 +133,10 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     }
 
     if (lv_display_flush_is_last(disp)) {
-        /* Trigger Layer B frame latch (also signals QEMU PNG frame capture!) */
+        /* Atomic page-flip: present completed back buffer & swap to the other buffer! */
         display_set_layer_b_frame(g_disp_layer_drv, (int32_t)(g_fb_base & 0x3fffffffU));
+        g_back_idx ^= 1U;
+        g_fb_base = g_fb_addrs[g_back_idx];
     }
     lv_display_flush_ready(disp);
 }
@@ -142,9 +148,12 @@ lv_display_t *k10d_lvgl_display_init(void) {
 
     uint32_t fb = drv ? osd_display_driver_get_layer_b_fb(drv) : 0U;
     if (fb < 0x80100000U || fb > 0x8ff00000U) {
-        fb = K10D_LAYER_B_FALLBACK;
+        fb = K10D_LAYER_B_FB0;
     }
-    g_fb_base = fb;
+    g_fb_addrs[0] = fb;
+    g_fb_addrs[1] = K10D_LAYER_B_FB1;
+    g_back_idx = 0;
+    g_fb_base = g_fb_addrs[0];
 
     if (drv) {
         uint32_t disp_ctrl_drv = *(uint32_t *)(uintptr_t)((uint8_t *)drv + 0x10U);
@@ -154,11 +163,13 @@ lv_display_t *k10d_lvgl_display_init(void) {
         lcd_timing_enable_output(disp_ctrl_drv);
     }
 
-    /* Clear Layer B to opaque black (fast 32-bit word fill) */
-    fill_u32_bytes(g_fb_base + K10D_FB_Y_OFF,  0x00, 0x4b000U);
-    fill_u32_bytes(g_fb_base + K10D_FB_CB_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_base + K10D_FB_CR_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_base + K10D_FB_A_OFF,  0xff, 0x25800U);
+    /* Clear front buffer to opaque black; LVGL renders first frame into back buffer fb1 */
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_Y_OFF,  0x00, 0x4b000U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CB_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CR_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_A_OFF,  0xff, 0x25800U);
+    g_back_idx = 1;
+    g_fb_base = g_fb_addrs[1];
 
     lv_init();
     g_disp = lv_display_create(K10D_LCD_W, K10D_LCD_H);
