@@ -72,10 +72,11 @@ uint32_t k10d_lvgl_get_front_fb(void) {
  * at 0x40100402..0x40100412, with real-time:
  *   - Anamorphic horizontal de-squeeze (desq_idx: 0=1.00x, 1=1.33x, 2=1.50x, 3=1.80x)
  *   - Exposure bias simulation (ev_steps: -6..+6 third-stops)
+ *   - 2x Manual-Focus center loupe magnification (zoom2x: 0=1x, 1=2x center crop)
  *   - Assist overlay (assist_mode: 0=Clean, 1=Red Focus Peaking edges, 2=90%+ Zebras)
  *   - Live 16-bin Y-plane luma histogram written to hist16[16] (normalized 0..36)
  * 100% shift-only integer math (zero software division on FR30). */
-void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, uint8_t hist16[16]) {
+void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, int zoom2x, uint8_t hist16[16]) {
     int32_t m[9];
     for (int i = 0; i < 9; i++) {
         uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
@@ -125,9 +126,15 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
                 prev_row_y[hx] = 12;
                 continue;
             }
-            /* Anamorphic horizontal de-squeeze coordinate mapping */
+            /* Anamorphic horizontal de-squeeze + optional 2x MF center loupe zoom */
             int32_t sx = 320 + (((x - 320) * inv_sx) >> 8);
+            int32_t sy = y;
+            if (zoom2x) {
+                sx = 320 + ((sx - 320) >> 1);
+                sy = 215 + ((y - 240) >> 1); /* centered on mountain ridge / horizon / sun */
+            }
             if (sx < 0) sx = 0; else if (sx > 639) sx = 639;
+            if (sy < 0) sy = 0; else if (sy > 479) sy = 479;
 
             int32_t r, g, b;
             /* Mountain horizon profile (pure integer triangle wave) */
@@ -135,33 +142,33 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
             int32_t peak2 = 250 - ((sx > 260 && sx < 580) ? ((sx < 420) ? ((sx - 260) * 3 >> 2) : ((580 - sx) * 3 >> 2)) : 0);
             int32_t mtn_y = (peak1 < peak2) ? peak1 : peak2;
             /* Glowing sun disc around (470, 145) */
-            int32_t dx = sx - 470, dy = y - 145;
+            int32_t dx = sx - 470, dy = sy - 145;
             int32_t d2 = dx * dx + dy * dy;
 
-            if (y < 290) {
-                if (y >= mtn_y) {
-                    int32_t shade = (y - mtn_y) >> 1;
+            if (sy < 290) {
+                if (sy >= mtn_y) {
+                    int32_t shade = (sy - mtn_y) >> 1;
                     r = 48 + (shade >> 2);
                     g = 74 + (shade >> 2);
                     b = 58 + (shade >> 2);
-                    if (y < mtn_y + 18 && peak1 <= peak2) { r += 75; g += 65; b += 60; }
+                    if (sy < mtn_y + 18 && peak1 <= peak2) { r += 75; g += 65; b += 60; }
                 } else if (d2 < 900) {
                     r = 252; g = 218; b = 128;
                 } else {
-                    int32_t t = (y * 226) >> 8;
+                    int32_t t = (sy * 226) >> 8;
                     r = 44 + ((t * 170) >> 8);
                     g = 78 + ((t * 92) >> 8);
                     b = 158 + (((256 - t) * 70) >> 8);
                     if (d2 < 8000) { r += 40; g += 26; }
                 }
             } else {
-                int32_t ry = 256 - ((y - 290) >> 1);
+                int32_t ry = 256 - ((sy - 290) >> 1);
                 if (ry < 0) ry = 0;
-                int32_t rip = (((sx + y * 3) & 15) < 8) ? 10 : -8;
+                int32_t rip = (((sx + sy * 3) & 15) < 8) ? 10 : -8;
                 r = 36 + ((ry * 90) >> 8) + rip;
                 g = 68 + ((ry * 65) >> 8) + rip;
                 b = 112 + ((ry * 55) >> 8);
-                if (sx > 430 && sx < 510 && ((y & 6) == 0)) { r += 95; g += 75; b += 25; }
+                if (sx > 430 && sx < 510 && ((sy & 6) == 0)) { r += 95; g += 75; b += 25; }
             }
             if (r < 0) r = 0; else if (r > 255) r = 255;
             if (g < 0) g = 0; else if (g > 255) g = 255;
