@@ -5,6 +5,7 @@
 #include "funcs.h"
 #include "sensor_pipeline_ops.h"
 #include "config_mgr_ops.h"
+#include "ae_metering_ops.h"
 
 /* @k10d check_and_set_flag_0x214_104cb468 @ 0x104cb468
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -627,8 +628,8 @@ LAB_104cbb36:
  *   The function sets a header field to 0xc0014 and, if a condition is met, zeroes a large
  *   block of memory (offsets 0x128-0x1cc). It then allocates seven new objects (four of
  *   type cls_105b9458 and three of type cls_105b934c) and stores their pointers in the
- *   object. It calls several helper functions (compute_orientation_adjustment,
- *   query_setting_status_code, evaluate_exposure_conditions, playback_catalog_load_image_metadata)
+ *   object. It calls several helper functions (am_compute_orientation_adjustment,
+ *   am_query_setting_status_code, am_evaluate_exposure_conditions, playback_catalog_load_image_metadata)
  *   and finally invokes a virtual method on each of the seven allocated objects.
  * @end */
 #include "frv_intrinsics.h"
@@ -710,19 +711,19 @@ void sp_init_object_with_seven_allocs(int param_1)
     *(uint32_t *)(param_1 + 0x120) = uVar2;
     uVar2 = (uintptr_t)(aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)((cls_105b934c *)0x0)));
     *(uint32_t *)(param_1 + 0x124) = uVar2;
-    compute_orientation_adjustment(param_1);
+    am_compute_orientation_adjustment(param_1);
     iVar1 = *(int *)(param_1 + 0xf4);
     iVar3 = *(int *)(param_1 + 0xfc);
     iVar4 = *(int *)(param_1 + 0x104);
     *piVar7 = *(uint32_t *)(param_1 + 0xd8);
-    iVar1 = query_setting_status_code(param_1,iVar1,iVar3,iVar4,*piVar7);
+    iVar1 = am_query_setting_status_code(param_1,iVar1,iVar3,iVar4,*piVar7);
     if (iVar1 != 0) {
       *(uint32_t *)(param_1 + 0x214) = 10;
       iVar1 = **(int **)(param_1 + 0x1c);
       (((vtbl_entry*)(iVar1))[2].fn)
                 ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar1))[2].adj,
                  *(uint32_t *)(param_1 + 0x210),10);
-      iVar1 = evaluate_exposure_conditions(param_1);
+      iVar1 = am_evaluate_exposure_conditions(param_1);
       if (iVar1 != 0) {
         iVar1 = *(int *)(param_1 + 0x48);
         uVar2 = *(uint32_t *)(param_1 + 0xcc);
@@ -1305,9 +1306,9 @@ code_r0x104cb3be:
  *   process_sensor_readout_request_104c8f5e. It allocates a small heap block, queries three
  *   values via select_two_parameter_values_by_index, and compares them against values from
  *   return_first_word_1045c514/1045c51e. If valid, it constructs objects, calls either
- *   process_ae_metering_update or process_event_with_state_update based on a mode check,
+ *   am_process_ae_metering_update or process_event_with_state_update based on a mode check,
  *   and then processes the result through playback_viewport_init and
- *   process_sensor_readout_request_104ca646. Finally, it stores a status code (0, 1, or 3)
+ *   am_process_sensor_readout_request_104ca646. Finally, it stores a status code (0, 1, or 3)
  *   at param_1+0x214 and cleans up allocated resources.
  * @end */
 #include "frv_intrinsics.h"
@@ -1385,7 +1386,7 @@ void sp_process_sensor_readout_request_104cc5aa(int param_1)
     iVar7 = *(int *)(param_1 + 0xd4);
     *piVar10 = *(uint32_t *)(param_1 + 0xd0);
     piVar10[1] = iVar7;
-    iVar1 = process_ae_metering_update(param_1,_cfg_4a0.auStack_78,iVar1,(int)&_cfg_4a0.cStack_4a0,*piVar10);
+    iVar1 = am_process_ae_metering_update(param_1,_cfg_4a0.auStack_78,iVar1,(int)&_cfg_4a0.cStack_4a0,*piVar10);
   }
   else {
     iVar7 = *(int *)(param_1 + 0xd0);
@@ -1413,7 +1414,7 @@ void sp_process_sensor_readout_request_104cc5aa(int param_1)
     }
     playback_viewport_set_exif_orientation((PlaybackViewport *)(uintptr_t)(_cfg_4a0.auStack_70),uVar6);
     *piVar10 = *(uint32_t *)(param_1 + 0xdc);
-    iVar7 = process_sensor_readout_request_104ca646(param_1,_cfg_4a0.auStack_70,(int)&_cfg_4a0.cStack_4a0,(int)&_cfg_4a0.cStack_28c,*piVar10);
+    iVar7 = am_process_sensor_readout_request_104ca646(param_1,_cfg_4a0.auStack_70,(int)&_cfg_4a0.cStack_4a0,(int)&_cfg_4a0.cStack_28c,*piVar10);
     iVar1 = 0;
     if (iVar7 != 0) {
       iVar1 = compare_two_structs_by_mode(param_1,_cfg_4a0.iStack_44,&_cfg_4a0.cStack_28c,*(void **)(param_1 + 0xc0));
@@ -1946,6 +1947,7 @@ void sp_store_value_at_offset_0x214(int param_1)
 #include "globals.h"
 #include "funcs.h"
 #include "playback_image_catalog.h"
+#include "ae_metering_ops.h"
 
 void sp_update_object_state_flags_104cb594(int param_1)
 

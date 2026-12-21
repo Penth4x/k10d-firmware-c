@@ -9,6 +9,7 @@
 #include "aligned_pool_buf.h"
 #include "sensor_pipeline_ops.h"
 #include "config_mgr_ops.h"
+#include "ae_metering_ops.h"
 
 void process_sensor_readout_event_104cd384(int param_1)
 
@@ -43,7 +44,7 @@ void process_sensor_readout_event_104cd384(int param_1)
       (((vtbl_entry*)(*piVar5))[1].fn)((int)*(short *)(*piVar5 + 8) + (int)piVar5,3);
     }
     *piVar13 = (int)pvVar4;
-    iVar6 = query_setting_status_code(param_1,iVar8,iVar7,iVar6,*piVar13);
+    iVar6 = am_query_setting_status_code(param_1,iVar8,iVar7,iVar6,*piVar13);
     if (iVar6 == 0) {
       return;
     }

@@ -5967,16 +5967,6 @@ bool process_sensor_readout_request_104c8f5e(int param_1);
 int compute_shifted_bitfield(uint32_t param_1,uint32_t *param_2,uint32_t param_3);
 int process_event_with_state_update(int param_1,void *param_2,int param_3,int param_4,int param_5,uint param_6,
                 uint32_t param_7);
-int process_ae_metering_update(int param_1,void *param_2,int param_3,int param_4,int param_5);
-uint32_t evaluate_exposure_conditions(int param_1);
-void compute_orientation_adjustment(int param_1);
-uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param_4,int param_5);
-int build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint16_t param_5,
-                uint32_t param_6,uint32_t param_7);
-uint32_t process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,int param_4,int param_5);
-void build_pair_comparison_record(int param_1,void *param_2,int param_3);
-uint32_t build_and_send_command_packet_104ca462(int param_1,int param_2,int param_3,int param_4);
-int process_sensor_readout_request_104ca646(int param_1,void *param_2,int param_3,int param_4,int param_5);
 void process_sensor_readout_event_104ccbe0(int param_1);
 void process_sensor_readout_event_104cd384(int param_1);
 void process_sensor_readout_buffers(int param_1);
