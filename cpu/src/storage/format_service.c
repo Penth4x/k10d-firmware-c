@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "dcf_reply_buf.h"
 #include "drive_mount_table.h"
 #include "fat16_formatter.h"
@@ -26,8 +27,8 @@ FormatService *format_service_new(FormatService *self)
 {
   if ((self != (FormatService *)0x0) ||
      (self = (FormatService *)heap_alloc((void *)sizeof(FormatService)), self != (FormatService *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
-    cls_1059e478_new(&self->evt_vtable);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(&self->evt_vtable));
     self->vtable = 0x105ab560/*ROM*/;
     self->evt_vtable = 0x105ab590/*ROM*/;
     self->mount_table = (DriveMountTable *)0x0;
@@ -56,8 +57,8 @@ void format_service_delete(FormatService *self, uint flags)
     self->vtable = 0x105ab560/*ROM*/;
     self->evt_vtable = 0x105ab590/*ROM*/;
     dcf_reply_buf_delete((DcfReplyBuf *)self->reply_buf,2);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->evt_vtable,0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->evt_vtable),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

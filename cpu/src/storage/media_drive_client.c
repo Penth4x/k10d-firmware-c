@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "media_drive_client.h"
@@ -22,7 +23,7 @@ MediaDriveClient *media_drive_client_new(MediaDriveClient *param_1,uint32_t para
 {
   if ((param_1 != (MediaDriveClient *)0x0) ||
      (param_1 = (MediaDriveClient *)heap_alloc((void *)0x20), param_1 != (MediaDriveClient *)0x0)) {
-    cls_1059e478_new((uint32_t *)param_1);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)param_1));
     param_1->vtable = 0x105b55bc/*ROM*/;
     param_1->drive_id = param_2;
     rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(&param_1->evt_flag)));
@@ -54,7 +55,7 @@ void media_drive_client_delete(MediaDriveClient *param_1,uint param_2)
     rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->io_sem, 2);
     rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->cmd_sem, 2);
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->evt_flag), 2);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)param_1,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)param_1),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

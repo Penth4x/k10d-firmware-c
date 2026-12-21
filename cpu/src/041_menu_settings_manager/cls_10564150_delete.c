@@ -26,9 +26,9 @@ void cls_10564150_delete(cls_10564150 *param_1,uint param_2)
     param_1->field_0x24 = 0x10564210/*ROM*/;
     param_1->field_0x28 = 0x10564228/*ROM*/;
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xcc), 2);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)(&param_1->base_1059e458),0);
     rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x20),0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
     ui_event_iface_base_delete((UiEventIfaceBase *)(void *)(&param_1->base_1059e490), 0);
     rtos_task_delete((RtosTask *)(&param_1->field_0x4),0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);

@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "img_color_lut_loader.h"
 #include "gpio_pin_driver.h"
@@ -126,8 +127,8 @@ ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
       (self = (ServiceCtrl *)heap_alloc((void *)sizeof(ServiceCtrl)),
        self != (ServiceCtrl *)0x0)) {
     uint32_t *words = (uint32_t *)self;
-    cls_1059e4e0_new(words);
-    cls_1059e478_new(words + 1);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(words));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(words + 1));
     irq_source_slot_new((IrqSourceSlot *)(words + 2));
     words[0] = 0x105a9068/*ROM*/;
     words[1] = 0x105a90a0/*ROM*/;
@@ -204,8 +205,8 @@ void service_ctrl_delete(ServiceCtrl *self, uint flags)
     words[2] = 0x105a90b8/*ROM*/;
     rtos_event_flag_delete((RtosEventFlag *)(void *)((void *)self->done_flg), 2);
     irq_source_slot_delete((IrqSourceSlot *)(words + 2), 0);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(words + 1), 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)(words + 1)), 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

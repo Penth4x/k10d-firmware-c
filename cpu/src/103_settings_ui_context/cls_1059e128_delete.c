@@ -31,7 +31,7 @@ void cls_1059e128_delete(cls_1059e128 *param_1,uint param_2)
     ui_event_iface_base_delete((UiEventIfaceBase *)(void *)(&param_1->base_1059e490), 0);
     rtos_task_delete((RtosTask *)(&param_1->field_0x1c),0);
     event_flag_waiter_delete((EventFlagWaiter *)(void *)((cls_1059e3b0 *)((uint8_t *)&param_1->field_0x4 + 0x4)), 0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)(&param_1->base_1059e458),0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

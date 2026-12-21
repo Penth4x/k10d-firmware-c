@@ -20,8 +20,8 @@ uint32_t * cls_105c1610_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)400), param_1 != (uint32_t *)0x0)) {
     cls_1059e100_new(param_1);
-    cls_1059e478_new(param_1 + 1);
-    cls_1059e458_new((cls_1059e458 *)(param_1 + 2));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)(param_1 + 2)));
     client_handler_base_new((ClientHandlerBase *)(void *)((cls_1059e4b0 *)(param_1 + 3)));
     rtos_msg_task_new((RtosMsgTask *)(param_1 + 4));
     *param_1 = 0x105c1610/*ROM*/;

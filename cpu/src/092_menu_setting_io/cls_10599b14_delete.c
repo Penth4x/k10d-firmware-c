@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "fat_dirent_pos.h"
@@ -25,7 +26,7 @@ void cls_10599b14_delete(cls_10599b14 *param_1,uint param_2)
     free_heap_if_flagged_104df482(&param_1->field_0x48,2);
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x18), 2);
     rtos_task_delete((RtosTask *)(&param_1->field_0x4),0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

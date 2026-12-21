@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "cpucom_cmd03_param.h"
@@ -34,9 +35,9 @@ CpucomCamCtrl *cpucom_cam_ctrl_new(CpucomCamCtrl *self)
 {
   if ((self != (CpucomCamCtrl *)0x0) ||
      (self = (CpucomCamCtrl *)heap_alloc((void *)0x50), self != (CpucomCamCtrl *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
-    cls_1059e478_new(&self->vtable_04);
-    cls_1059e458_new((cls_1059e458 *)&self->vtable_08);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(&self->vtable_04));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->vtable_08));
     self->vtable_00 = 0x105b9274/*ROM*/;
     self->vtable_04 = 0x105b92b4/*ROM*/;
     self->vtable_08 = 0x105b92cc/*ROM*/;
@@ -75,9 +76,9 @@ void cpucom_cam_ctrl_delete(CpucomCamCtrl *self, uint param_2)
     self->vtable_08 = 0x105b92cc/*ROM*/;
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&self->lock, 2);
     rtos_event_flag_delete((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 2);
-    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_08, 0);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_04, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->vtable_08), 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->vtable_04), 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

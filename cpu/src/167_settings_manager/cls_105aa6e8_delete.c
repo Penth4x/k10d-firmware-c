@@ -11,12 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 void cls_105aa6e8_delete(cls_105aa6e8 *param_1, uint param_2)
 
 {
   if (param_1 != (cls_105aa6e8 *)0x0) {
     param_1->field_0x0 = 0x105aa6e8/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

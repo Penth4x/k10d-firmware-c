@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
@@ -48,8 +49,8 @@ ScreenManager *screen_mgr_new(ScreenManager *self)
   int i;
 
   if (self != NULL || (self = (ScreenManager *)heap_alloc((void *)sizeof(ScreenManager)), self != NULL)) {
-    cls_1059e4e0_new((uint32_t *)(void *)self);
-    cls_1059e458_new((cls_1059e458 *)(void *)&self->observer_vtable);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)(void *)self));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)(void *)&self->observer_vtable));
     rtos_task_new((RtosTask *)self->task_obj);
     self->vtable = 0x105a8b34u;
     self->observer_vtable = 0x105a8b74u;
@@ -108,8 +109,8 @@ void screen_mgr_delete(ScreenManager *self, uint flags)
     lens_fw_update_teardown((uint32_t)(uintptr_t)self->sub_bc, 0x2, 0x10, (void *)cpucom_button_status_delete, 0);
     key_record_delete((KeyRecord *)(uintptr_t)((cls_105a8a1c *)self->key_record), 2);
     rtos_task_delete((RtosTask *)self->task_obj, 0);
-    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)(void *)&self->observer_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)(void *)&self->observer_vtable), 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free(self);
     }

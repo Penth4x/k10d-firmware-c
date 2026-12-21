@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "dcf_reply_buf.h"
 
 void cls_105aa568_delete(cls_105aa568 *param_1, uint param_2)
@@ -20,8 +21,8 @@ void cls_105aa568_delete(cls_105aa568 *param_1, uint param_2)
     param_1->field_0x4 = 0x105aa598/*ROM*/;
     dcf_reply_buf_delete((DcfReplyBuf *)((char *)param_1 + 0x74),2);
     free_heap_if_flag_set_1047740c(((char *)param_1 + 0x28),2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

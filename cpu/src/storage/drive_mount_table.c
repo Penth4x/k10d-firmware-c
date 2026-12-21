@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "irq_dispatcher.h"
 #include "block_dev_base.h"
 #include "drive_mount_table.h"
@@ -47,7 +48,7 @@ DriveMountTable *drive_mount_table_new(DriveMountTable *self, int capacity)
   
   if ((self != (DriveMountTable *)0x0) ||
      (self = (DriveMountTable *)heap_alloc((void *)sizeof(DriveMountTable)), self != (DriveMountTable *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     irq_source_slot_new((IrqSourceSlot *)&self->obs_vtable);
     self->vtable = 0x105ab5a8/*ROM*/;
     self->obs_vtable = 0x105ab5d8/*ROM*/;
@@ -84,7 +85,7 @@ void drive_mount_table_delete(DriveMountTable *self, uint flags)
     self->vtable = 0x105ab5a8/*ROM*/;
     self->obs_vtable = 0x105ab5d8/*ROM*/;
     irq_source_slot_delete((IrqSourceSlot *)&self->obs_vtable,0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

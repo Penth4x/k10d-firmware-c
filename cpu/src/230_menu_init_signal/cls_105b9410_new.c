@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "gui_size.h"
@@ -22,7 +23,7 @@ uint32_t * cls_105b9410_new(uint32_t *param_1)
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0xa0), param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1));
     *param_1 = 0x105b9410/*ROM*/;
     param_1[1] = 0;
     param_1[2] = 0;

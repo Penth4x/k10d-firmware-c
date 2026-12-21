@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "settings_snapshot.h"
 #include "settings_dispatcher_mgr.h"
@@ -247,7 +248,7 @@ ScriptShutterCtrl *script_shutter_ctrl_new(ScriptShutterCtrl *self)
 
   if ((self != (ScriptShutterCtrl *)0x0) ||
      (self = (ScriptShutterCtrl *)heap_alloc((void *)0x874), self != (ScriptShutterCtrl *)0x0)) {
-    cls_1059e478_new((uint32_t *)self);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105b8a04/*ROM*/;
     rtos_event_flag_new((RtosEventFlag *)(void *)(&self->evt_flag));
     self->disp_client = (void *)0x0;
@@ -276,7 +277,7 @@ void script_shutter_ctrl_delete(ScriptShutterCtrl *self, uint param_2)
     self->vtable = (uintptr_t)((void *)0x105b8a04/*ROM*/);
     settings_snap_delete(&self->snap, 2);
     rtos_event_flag_delete((RtosEventFlag *)(void *)((uint32_t *)&self->evt_flag), 2);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)self, 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

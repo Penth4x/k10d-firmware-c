@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
@@ -25,7 +26,7 @@ CpucomSpiDriver *cpucom_spi_driver_new(CpucomSpiDriver *self)
   if ((self != (CpucomSpiDriver *)0x0) ||
       (self = (CpucomSpiDriver *)heap_alloc((void *)sizeof(CpucomSpiDriver)),
        self != (CpucomSpiDriver *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     irq_source_slot_new((IrqSourceSlot *)&self->irq_vtable);
     self->vtable = 0x105a7d14/*ROM*/;
     self->irq_vtable = 0x105a7d44/*ROM*/;
@@ -55,7 +56,7 @@ void cpucom_spi_driver_delete(CpucomSpiDriver *self, uint flags)
     self->vtable = 0x105a7d14/*ROM*/;
     self->irq_vtable = 0x105a7d44/*ROM*/;
     irq_source_slot_delete((IrqSourceSlot *)&self->irq_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

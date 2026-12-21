@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "irq_dispatcher.h"
 #include "async_listener_slot.h"
 
@@ -25,7 +26,7 @@ void cls_105d48e4_delete(cls_105d48e4 *param_1,uint param_2)
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x34,2);
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x1c,2);
     irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

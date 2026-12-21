@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 
@@ -20,7 +21,7 @@ uint32_t * cls_1055a304_new(cls_1055a304 *_self_p1)
   if ((obj != (uint32_t *)0x0) ||
      (obj = (uint32_t *)heap_alloc((void *)0x84), obj != (uint32_t *)0x0)) {
     cls_1059e128_new(obj);
-    cls_1059e478_new(obj + 0x10);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(obj + 0x10));
     rtos_alarm_new((RtosAlarm *)(obj + 0x11));
     obj[0] = 0x1055a304/*ROM*/;
     obj[1] = 0x1055a3cc/*ROM*/;

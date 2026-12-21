@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
 #include "exif_image_reader_base.h"
@@ -24,8 +25,8 @@ ExifFileTask *exif_file_task_new(ExifFileTask *self)
       (self = (ExifFileTask *)heap_alloc((void *)sizeof(ExifFileTask)), self != NULL)) {
     int i;
 
-    cls_1059e4e0_new((uint32_t *)&self->vtable);
-    cls_1059e478_new((uint32_t *)&self->progress_vtable);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)&self->vtable));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)&self->progress_vtable));
     rtos_msg_task_new((RtosMsgTask *)self->task_head);
     self->vtable = EXIF_FILE_TASK_VTABLE_MAIN;
     self->progress_vtable = EXIF_FILE_TASK_VTABLE_PROGRESS;
@@ -57,8 +58,8 @@ void exif_file_task_delete(ExifFileTask *self, uint flags)
     self->task_vtable = EXIF_FILE_TASK_VTABLE_TASK;
     dcf_reply_buf_delete((DcfReplyBuf *)&self->status, 2);
     rtos_msg_task_delete((RtosMsgTask *)self->task_head, 0);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->progress_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->progress_vtable), 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable), 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

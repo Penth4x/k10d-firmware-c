@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 
 void cls_1061e0fc_delete(cls_1061e0fc *param_1,uint param_2)
@@ -19,7 +20,7 @@ void cls_1061e0fc_delete(cls_1061e0fc *param_1,uint param_2)
     param_1->field_0x0 = (uintptr_t)((void *)0x1061e0fc);
     ((uint32_t *)&(param_1->field_0x4))[4] = (uint32_t)((void *)0x1061e12c);
     rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

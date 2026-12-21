@@ -27,8 +27,8 @@ void cls_105c1610_delete(cls_105c1610 *param_1,uint param_2)
     free_heap_if_flag_set_10513bb2(&param_1->field_0x3c,2);
     rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
     client_handler_base_delete((ClientHandlerBase *)(void *)(&param_1->base_1059e4b0), 0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)(&param_1->base_1059e458),0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

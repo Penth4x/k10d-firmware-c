@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 cls_1059e458 * cls_105d6d48_new(cls_105d6d48 *param_1)
 
 {
@@ -18,7 +19,7 @@ cls_1059e458 * cls_105d6d48_new(cls_105d6d48 *param_1)
   
   if ((param_1 != (cls_105d6d48 *)0x0) ||
      (param_1 = (cls_105d6d48 *)heap_alloc((void *)0xc), param_1 != (cls_105d6d48 *)0x0)) {
-    cls_1059e458_new(&param_1->base_1059e458);
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)(&param_1->base_1059e458));
     param_1->field_0x0 = (uintptr_t)((void *)0x105d6d48/*ROM*/);
     param_1->field_0x4 = (uintptr_t)((void *)0x0);
     param_1->field_0x8 = (uintptr_t)((void *)0x0);

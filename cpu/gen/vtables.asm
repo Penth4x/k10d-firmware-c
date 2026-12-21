@@ -2945,7 +2945,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_owned_10428142
+	.DATA.L	_event_sink_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -2954,7 +2954,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_10428182
+	.DATA.L	_state_listener_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_1059e490, CONST, LOCATE=0x1059e490
@@ -2984,7 +2984,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_10428264
+	.DATA.L	_subsystem_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000

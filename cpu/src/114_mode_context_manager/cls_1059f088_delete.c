@@ -38,10 +38,10 @@ void cls_1059f088_delete(cls_1059f088 *param_1, uint param_2)
     rtos_mailbox_delete((RtosMailbox *)((char *)param_1 + 0x64),2);
     cls_1059e298_delete((cls_1059e298 *)((char *)param_1 + 0x44), 2);
     rtos_alarm_delete((RtosAlarm *)((char *)param_1 + 0x24),0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
     ui_event_iface_base_delete((UiEventIfaceBase *)(void *)(&param_1->base_1059e490), 0);
     rtos_task_delete((RtosTask *)((char *)param_1 + 0x8),0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)(&param_1->base_1059e458),0);
     reset_vtable_and_free_if_owned_10426e76(&param_1->base_1059e100,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

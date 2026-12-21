@@ -24,9 +24,9 @@ uint32_t * cls_10564150_new(cls_10564150 *_self_p1)
     cls_1059e100_new(param_1);
     rtos_task_new((RtosTask *)(param_1 + 1));
     ui_event_iface_base_new((UiEventIfaceBase *)(void *)((cls_1059e490 *)(param_1 + 6)));
-    cls_1059e478_new(param_1 + 7);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 7));
     rtos_alarm_new((RtosAlarm *)(param_1 + 8));
-    cls_1059e458_new((cls_1059e458 *)(param_1 + 10));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)(param_1 + 10)));
     *param_1 = 0x10564150/*ROM*/;
     param_1[5] = 0x105641c0/*ROM*/;
     param_1[6] = 0x105641d8/*ROM*/;

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "dcf_reply_buf.h"
 #include "dcf_req_handler.h"
 
@@ -21,7 +22,7 @@ DcfReqHandler *dcf_req_handler_new(DcfReqHandler *self)
 {
   if ((self != (DcfReqHandler *)0x0) ||
      (self = (DcfReqHandler *)heap_alloc((void *)sizeof(DcfReqHandler)), self != (DcfReqHandler *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105aacd8/*ROM*/;
   }
   return self;
@@ -41,7 +42,7 @@ void dcf_req_handler_delete(DcfReqHandler *self, uint flags)
 {
   if (self != (DcfReqHandler *)0x0) {
     self->vtable = 0x105aacd8/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

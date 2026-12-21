@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 uint32_t * cls_105992d4_new(cls_105992d4 *_self_p1)
 
 {
@@ -18,7 +19,7 @@ uint32_t * cls_105992d4_new(cls_105992d4 *_self_p1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0xc0), param_1 != (uint32_t *)0x0)) {
     cls_105643d0_new((cls_105643d0 *)param_1);
-    cls_1059e478_new(param_1 + 0x10);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 0x10));
     *param_1 = 0x105992d4/*ROM*/;
     param_1[0x10] = 0x10599374/*ROM*/;
     initialize_lens_update_object((void *)(param_1 + 0x11), 0x10);

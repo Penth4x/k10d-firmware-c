@@ -27,9 +27,9 @@ SettingsDispatcher *settings_dispatcher_new(SettingsDispatcher *self)
   if ((self != (SettingsDispatcher *)0x0) ||
       (self = (SettingsDispatcher *)heap_alloc((void *)sizeof(SettingsDispatcher)),
        self != (SettingsDispatcher *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     rtos_msg_task_new((RtosMsgTask *)self->task_ctx);
-    cls_1059e478_new(&self->ack_vtable);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(&self->ack_vtable));
     client_handler_base_new((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->client_vtable));
     self->vtable = 0x105a8d00/*ROM*/;
     self->task_vtable = 0x105a8d48/*ROM*/;
@@ -66,9 +66,9 @@ void settings_dispatcher_delete(SettingsDispatcher *self, uint flags)
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->flg_obj), 2);
     rtos_semaphore_delete((RtosSemaphore *)(void *)&self->sem_obj, 2);
     client_handler_base_delete((ClientHandlerBase *)(void *)((cls_1059e4b0 *)&self->client_vtable), 0);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->ack_vtable, 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->ack_vtable), 0);
     rtos_msg_task_delete((RtosMsgTask *)self->task_ctx, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

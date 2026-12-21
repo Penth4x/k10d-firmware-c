@@ -24,6 +24,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "rtos_heap_pool.h"
 #include "media_root_mgr.h"
@@ -95,7 +96,7 @@ FwUpdater *fw_updater_new(FwUpdater *self)
   int i;
 
   if (self != NULL || (self = (FwUpdater *)heap_alloc((void *)sizeof(FwUpdater)), self != NULL)) {
-    cls_1059e4e0_new((uint32_t *)(void *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)(void *)self));
     self->vtable = 0x105a8040/*ROM*/;
     heap_alloc_one_byte_1045926e((int)&self->model_info);
     zero_init_eight_byte_buffer(&self->fw_version);
@@ -151,7 +152,7 @@ void fw_updater_delete(FwUpdater *self, uint flags)
     fw_cpucom_rx_ring_delete(&self->cpucom_rx_ring, 2);
     free_heap_block_if_flagged_10467726(&self->fw_version, 2);
     heap_free_if_flagged(&self->model_info, 2);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)(void *)self), 0);
     if ((flags & 1) != 0) {
       heap_free(self);
     }

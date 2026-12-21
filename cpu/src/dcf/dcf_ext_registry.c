@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "ptr_vec.h"
 #include "dcf_ext_registry.h"
 
@@ -209,7 +210,7 @@ DcfExtRegistry *dcf_ext_registry_new(DcfExtRegistry *self)
 {
   if ((self != (DcfExtRegistry *)0x0) ||
      (self = (DcfExtRegistry *)heap_alloc((void *)sizeof(DcfExtRegistry)), self != (DcfExtRegistry *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105aae0c/*ROM*/;
     ptr_vec_new(&self->entries, NULL);
   }
@@ -231,7 +232,7 @@ void dcf_ext_registry_delete(DcfExtRegistry *self, uint flags)
   if (self != (DcfExtRegistry *)0x0) {
     self->vtable = 0x105aae0c/*ROM*/;
     ptr_vec_delete(&self->entries, 2);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

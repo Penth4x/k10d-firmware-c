@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "exif_file_mgr.h"
 #include "exif_file_task.h"
 #include "exif_write_subsystem.h"
@@ -21,7 +22,7 @@ ExifServiceClient * exif_service_client_new(ExifServiceClient *self)
 {
   if ((self != (ExifServiceClient *)0x0) ||
      (self = (ExifServiceClient *)heap_alloc((void *)0x10), self != (ExifServiceClient *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105b6938/*ROM*/;
     self->file_task = (ExifFileTask *)0x0;
     self->write_task = (ExifWriteTask *)0x0;
@@ -44,7 +45,7 @@ void exif_service_client_delete(ExifServiceClient *self,uint param_2)
 {
   if (self != (ExifServiceClient *)0x0) {
     self->vtable = 0x105b6938/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

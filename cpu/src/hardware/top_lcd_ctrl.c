@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_alarm.h"
 #include "cpucom_ctrl_channel.h"
 #include "cpucom_status_channel.h"
@@ -27,9 +28,9 @@ TopLcdCtrl * top_lcd_ctrl_new(TopLcdCtrl *self)
   
   if ((self != (TopLcdCtrl *)0x0) ||
      (self = (TopLcdCtrl *)heap_alloc((void *)0x4c), self != (TopLcdCtrl *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
-    cls_1059e458_new((cls_1059e458 *)&self->vtable_listener);
-    cls_1059e478_new(&self->vtable_reply);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->vtable_listener));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(&self->vtable_reply));
     rtos_alarm_new((RtosAlarm *)(&self->timer));
     self->vtable = 0x105b6d94/*ROM*/;
     self->vtable_listener = 0x105b6ddc/*ROM*/;
@@ -79,9 +80,9 @@ void top_lcd_ctrl_delete(TopLcdCtrl *self,uint param_2)
     self->vtable_reply = 0x105b6dfc/*ROM*/;
     self->vtable_timer = 0x105b6e14/*ROM*/;
     rtos_alarm_delete((RtosAlarm *)&self->timer,0);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_reply,0);
-    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_listener,0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->vtable_reply),0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->vtable_listener),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 #include "calendar_date.h"
@@ -23,7 +24,7 @@ RtcClock *rtc_clock_new(RtcClock *self)
 {
   if ((self != (RtcClock *)0x0) ||
       (self = (RtcClock *)heap_alloc((void *)sizeof(RtcClock)), self != (RtcClock *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105a8fd0/*ROM*/;
     self->rtc_hw = (void *)0x0;
     self->settings = (void *)0x0;
@@ -44,7 +45,7 @@ void rtc_clock_delete(RtcClock *self, uint flags)
 {
   if (self != (RtcClock *)0x0) {
     self->vtable = 0x105a8fd0/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "camera_settings_store.h"
 #include "dcf_settings_proxy.h"
 
@@ -307,7 +308,7 @@ DcfSettingsProxy *dcf_settings_proxy_new(DcfSettingsProxy *self)
 {
   if ((self != (DcfSettingsProxy *)0x0) ||
      (self = (DcfSettingsProxy *)heap_alloc((void *)sizeof(DcfSettingsProxy)), self != (DcfSettingsProxy *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105ab808/*ROM*/;
     self->store = (CameraSettingsStore *)0x0;
   }
@@ -328,7 +329,7 @@ void dcf_settings_proxy_delete(DcfSettingsProxy *self, uint flags)
 {
   if (self != (DcfSettingsProxy *)0x0) {
     self->vtable = 0x105ab808/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

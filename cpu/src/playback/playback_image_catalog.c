@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "cluster_map2.h"
@@ -2282,7 +2283,7 @@ PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
   puVar3 = auStack_3c;
   if ((self != (PlaybackImageCatalog *)0x0) ||
      (self = (PlaybackImageCatalog *)heap_alloc((void *)sizeof(PlaybackImageCatalog)), puVar3 = puVar2, self != (PlaybackImageCatalog *)0x0)) {
-    cls_1059e478_new((uint32_t *)self);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105b93b8/*ROM*/;
     async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)&self->event_task);
     self->flag_1c = 0;
@@ -2432,7 +2433,7 @@ void playback_catalog_delete(PlaybackImageCatalog *self, uint param_2)
     sd_file_info_delete(&self->sd_file_info, 2);
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&self->evt_flag), 2);
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&self->event_task,2);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->vtable),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

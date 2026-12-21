@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "irq_dispatcher.h"
@@ -51,9 +52,9 @@ void cls_105d624c_delete(cls_105d624c *param_1,uint param_2)
     rtos_cyclic_delete((RtosCyclic *)(&param_1->field_0x28),0);
     rtos_task_delete((RtosTask *)(&((uint32_t *)&(param_1->field_0xc))[2]),0);
     irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0xc,0);
-    reset_vtable_and_free_if_owned_10428142(&param_1->base_1059e458,0);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)(&param_1->base_1059e458),0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

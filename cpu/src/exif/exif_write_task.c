@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
 #include "dcf_reply_buf.h"
@@ -27,8 +28,8 @@ ExifWriteTask *exif_write_task_new(ExifWriteTask *self)
   
   if ((self != (ExifWriteTask *)0x0) ||
      (self = (ExifWriteTask *)heap_alloc((void *)sizeof(ExifWriteTask)), self != (ExifWriteTask *)0x0)) {
-    cls_1059e4e0_new(&self->vtable);
-    cls_1059e478_new(&self->vtable_reply);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(&self->vtable));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(&self->vtable_reply));
     rtos_msg_task_new((RtosMsgTask *)(&self->base_105a2b50));
     self->vtable = 0x105b63b0/*ROM*/;
     self->vtable_reply = 0x105b63e8/*ROM*/;
@@ -67,8 +68,8 @@ void exif_write_task_delete(ExifWriteTask *self, uint flags)
     self->vtable_task = 0x105b6400/*ROM*/;
     dcf_reply_buf_delete(&self->reply_buf, 2);
     rtos_msg_task_delete((RtosMsgTask *)(&self->base_105a2b50),0);
-    reset_vtable_and_free_if_flagged_10428182(&self->base_1059e478,0);
-    reset_vtable_and_free_if_flagged_10428264(&self->base_1059e4e0,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&self->base_1059e478),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&self->base_1059e4e0),0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

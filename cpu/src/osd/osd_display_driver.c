@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "gpio_pin_driver.h"
 #include "img_proc_subsys_mgr.h"
@@ -32,8 +33,8 @@ OsdDisplayDriver *osd_display_driver_new(OsdDisplayDriver *self)
 {
   if ((self != NULL) ||
       (self = (OsdDisplayDriver *)heap_alloc((void *)0x38), self != NULL)) {
-    cls_1059e478_new((uint32_t *)self);
-    cls_1059e4e0_new((uint32_t *)self + 1);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)self));
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self + 1));
     self->vtable = 0x105b3fbc/*ROM*/;
     self->iface_vtable = 0x105b3fec/*ROM*/;
     self->dev_registry = NULL;
@@ -69,8 +70,8 @@ void osd_display_driver_delete(OsdDisplayDriver *self, uint flags)
     self->vtable = 0x105b3fbc/*ROM*/;
     self->iface_vtable = 0x105b3fec/*ROM*/;
     rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)self->dma_evflag), 2);
-    reset_vtable_and_free_if_flagged_10428264((void *)&self->iface_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428182((void *)&self->vtable, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((void *)&self->iface_vtable), 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((void *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

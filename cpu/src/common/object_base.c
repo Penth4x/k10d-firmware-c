@@ -106,3 +106,84 @@ void client_handler_base_delete(ClientHandlerBase *self, uint32_t flags)
         }
     }
 }
+
+/* @k10d cls_1059e458_new @ 0x10428122
+ * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1059e458)
+ * unit: common
+ * @end */
+void event_sink_base_new(EventSinkBase *self)
+{
+    if ((self != (EventSinkBase *)0) ||
+        (self = (EventSinkBase *)heap_alloc((void *)sizeof(EventSinkBase)),
+         self != (EventSinkBase *)0)) {
+        self->vtable = (uint32_t)&DAT_1059e458/*ROM*/;
+    }
+}
+
+/* @k10d reset_vtable_and_free_if_owned_10428142 @ 0x10428142
+ * name: verified (EventSinkBase deleting destructor, vtable &DAT_1059e458)
+ * unit: common
+ * @end */
+void event_sink_base_delete(EventSinkBase *self, uint32_t flags)
+{
+    if (self != (EventSinkBase *)0) {
+        self->vtable = (uint32_t)&DAT_1059e458/*ROM*/;
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d cls_1059e478_new @ 0x10428162
+ * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1059e478)
+ * unit: common
+ * @end */
+void state_listener_base_new(StateListenerBase *self)
+{
+    if ((self != (StateListenerBase *)0) ||
+        (self = (StateListenerBase *)heap_alloc((void *)sizeof(StateListenerBase)),
+         self != (StateListenerBase *)0)) {
+        self->vtable = (uint32_t)&DAT_1059e478/*ROM*/;
+    }
+}
+
+/* @k10d reset_vtable_and_free_if_flagged_10428182 @ 0x10428182
+ * name: verified (StateListenerBase deleting destructor, vtable &DAT_1059e478)
+ * unit: common
+ * @end */
+void state_listener_base_delete(StateListenerBase *self, uint32_t flags)
+{
+    if (self != (StateListenerBase *)0) {
+        self->vtable = (uint32_t)&DAT_1059e478/*ROM*/;
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d cls_1059e4e0_new @ 0x10428244
+ * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1059e4e0)
+ * unit: common
+ * @end */
+void subsystem_base_new(SubsystemBase *self)
+{
+    if ((self != (SubsystemBase *)0) ||
+        (self = (SubsystemBase *)heap_alloc((void *)sizeof(SubsystemBase)),
+         self != (SubsystemBase *)0)) {
+        self->vtable = (uint32_t)&DAT_1059e4e0/*ROM*/;
+    }
+}
+
+/* @k10d reset_vtable_and_free_if_flagged_10428264 @ 0x10428264
+ * name: verified (SubsystemBase deleting destructor, vtable &DAT_1059e4e0)
+ * unit: common
+ * @end */
+void subsystem_base_delete(SubsystemBase *self, uint32_t flags)
+{
+    if (self != (SubsystemBase *)0) {
+        self->vtable = (uint32_t)&DAT_1059e4e0/*ROM*/;
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}

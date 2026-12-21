@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "svc_screen_base.h"
 
@@ -19,7 +20,7 @@ int cls_10621d20_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x78), param_1 != (uint32_t *)0x0)) {
     svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)param_1));
-    cls_1059e478_new((uint32_t *)(param_1 + 0x13));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x13)));
     param_1[0x12] = (uintptr_t)(&DAT_10621d20);
     param_1[0x13] = (uintptr_t)(&DAT_10621d50);
     *(uint8_t *)(param_1 + 0x14) = 0;

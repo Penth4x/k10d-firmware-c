@@ -7,6 +7,7 @@
 #include "globals.h"
 #include "structs.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_semaphore.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
@@ -285,7 +286,7 @@ uint32_t * ui_event_task_new(uint32_t *param_1)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x40), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
     rtos_msg_task_new((RtosMsgTask *)((param_1 + 1)));
     *param_1 = 0x105b432c/*ROM*/;
     param_1[5] = 0x105b435c/*ROM*/;
@@ -319,7 +320,7 @@ void ui_event_task_delete(cls_105b432c *param_1, uint param_2)
     rtos_semaphore_delete((RtosSemaphore *)(void *)&param_1->field_0x2c, 2);
     rtos_mutex_delete((RtosMutex *)(void *)&param_1->field_0x24, 2);
     rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

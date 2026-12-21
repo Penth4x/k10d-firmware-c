@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "cpucom_batt_channel.h"
 #include "cpucom_batt_info.h"
@@ -21,9 +22,9 @@ BatteryMonitor * battery_monitor_new(BatteryMonitor *self)
 {
   if ((self != (BatteryMonitor *)0x0) ||
      (self = (BatteryMonitor *)heap_alloc((void *)0x24), self != (BatteryMonitor *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
-    cls_1059e458_new((cls_1059e458 *)&self->vtable_listener);
-    cls_1059e478_new(&self->vtable_reply);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->vtable_listener));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(&self->vtable_reply));
     self->vtable = 0x105b6e5c/*ROM*/;
     self->vtable_listener = 0x105b6e9c/*ROM*/;
     self->vtable_reply = 0x105b6ebc/*ROM*/;
@@ -53,9 +54,9 @@ void battery_monitor_delete(BatteryMonitor *self,uint param_2)
     self->vtable_listener = 0x105b6e9c/*ROM*/;
     self->vtable_reply = 0x105b6ebc/*ROM*/;
     rtos_event_flag_delete((RtosEventFlag *)(void *)((uint32_t *)&self->ack_flg), 2);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_reply,0);
-    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_listener,0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)&self->vtable_reply),0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->vtable_listener),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

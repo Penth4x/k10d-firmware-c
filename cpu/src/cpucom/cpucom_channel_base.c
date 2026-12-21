@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_semaphore.h"
 #include "rtos_mutex.h"
@@ -311,8 +312,8 @@ CpucomChannelBase *cpucom_ch_base_new(CpucomChannelBase *self, uint32_t rx_size,
 {
   if ((self != NULL) ||
       (self = (CpucomChannelBase *)heap_alloc((void *)sizeof(CpucomChannelBase)), self != NULL)) {
-    cls_1059e4e0_new((uint32_t *)(void *)self);
-    cls_1059e478_new((uint32_t *)(void *)&self->reply_vtable);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)(void *)self));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)(void *)&self->reply_vtable));
     self->vtable = 0x105a7bf0u/*ROM*/;
     self->reply_vtable = 0x105a7c80u/*ROM*/;
     self->rx_buf = NULL;
@@ -374,8 +375,8 @@ void cpucom_ch_base_delete(CpucomChannelBase *self, uint flags)
     self->reply_vtable = 0x105a7c80u/*ROM*/;
     rtos_event_flag_delete((RtosEventFlag *)(void *)((cls_105a2af8 *)(void *)self->event_flg), 2);
     async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)self->lock_obj, 2);
-    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(void *)&self->reply_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)((cls_1059e478 *)(void *)&self->reply_vtable), 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)(void *)self), 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_mutex.h"
 #include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
@@ -28,10 +29,10 @@ CpucomPollTimeout *cpucom_poll_timeout_new(CpucomPollTimeout *self)
   if ((self != (CpucomPollTimeout *)0x0) ||
       (self = (CpucomPollTimeout *)heap_alloc((void *)sizeof(CpucomPollTimeout)),
        self != (CpucomPollTimeout *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     irq_source_slot_new((IrqSourceSlot *)&self->irq_vtable);
     rtos_alarm_new((RtosAlarm *)&self->timer_id);
-    cls_1059e458_new((cls_1059e458 *)&self->listener_vtbl);
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->listener_vtbl));
     self->vtable = 0x105a7df8/*ROM*/;
     self->irq_vtable = 0x105a7e40/*ROM*/;
     self->timer_vtable = 0x105a7e68/*ROM*/;
@@ -66,10 +67,10 @@ void cpucom_poll_timeout_delete(CpucomPollTimeout *self, uint flags)
     self->irq_vtable = 0x105a7e40/*ROM*/;
     self->timer_vtable = 0x105a7e68/*ROM*/;
     self->listener_vtbl = 0x105a7e80/*ROM*/;
-    reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->listener_vtbl, 0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)&self->listener_vtbl), 0);
     rtos_alarm_delete((RtosAlarm *)&self->timer_id, 0);
     irq_source_slot_delete((IrqSourceSlot *)&self->irq_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

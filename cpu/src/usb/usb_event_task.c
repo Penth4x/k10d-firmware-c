@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "usb_event_cb_base.h"
@@ -24,7 +25,7 @@ UsbEventTask *usb_event_task_new(UsbEventTask *self, uint8_t max_modes)
   if ((self != (UsbEventTask *)0x0) ||
      (self = (UsbEventTask *)heap_alloc((void *)sizeof(UsbEventTask)), self != (UsbEventTask *)0x0)) {
     rtos_task_new((RtosTask *)self);
-    cls_1059e4e0_new(&self->vtable_14);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(&self->vtable_14));
     usb_event_cb_base_new((UsbEventCbBase *)(uintptr_t)((cls_105b827c *)&self->vtable_18));
     cls_105d8ae4_new((cls_105d8ae4 *)&self->vtable_1c);
     self->vtable = 0x105b7994/*ROM*/;
@@ -76,7 +77,7 @@ void usb_event_task_delete(UsbEventTask *self, uint param_2)
     self->vtable_1c = 0x105b7ae4/*ROM*/;
     cls_105d8ae4_delete(&self->vtable_1c, 0);
     usb_event_cb_base_delete((UsbEventCbBase *)(uintptr_t)((cls_105b827c *)&self->vtable_18), 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable_14, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable_14), 0);
     rtos_task_delete((RtosTask *)((cls_105b7994 *)self), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);

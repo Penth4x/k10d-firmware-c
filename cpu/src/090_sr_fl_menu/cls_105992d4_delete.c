@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "menu_state_iface.h"
 #include "ui_screen_base.h"
 
@@ -19,7 +20,7 @@ void cls_105992d4_delete(cls_105992d4 *param_1,uint param_2)
   if (param_1 != (cls_105992d4 *)0x0) {
     *(void **)&param_1->field_0x0 = (void *)0x105992d4/*ROM*/;
     *(uint32_t *)&param_1->field_0x40 = 0x10599374/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
     *(void **)&param_1->field_0x0 = (void *)0x105643d0/*ROM*/;
     ui_screen_delete((UiScreenBase *)(uintptr_t)(cls_105b4254 *)&param_1->field_0x8,2);
     menu_state_iface_delete((MenuStateInterface *)&param_1->base_105b5224,0);

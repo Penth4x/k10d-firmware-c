@@ -24,7 +24,7 @@ uint32_t * cls_1059e128_new(void *obj)
      (obj = heap_alloc((void *)0x40), obj != (void *)0x0)) {
     arr = (uint32_t *)obj;
     cls_1059e100_new(obj);
-    cls_1059e458_new((cls_1059e458 *)(arr + 1));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)(arr + 1)));
     event_flag_waiter_new((EventFlagWaiter *)(void *)((cls_1059e3b0 *)(arr + 2)));
     rtos_task_new((RtosTask *)(arr + 7));
     ui_event_iface_base_new((UiEventIfaceBase *)(void *)((cls_1059e490 *)(arr + 0xc)));

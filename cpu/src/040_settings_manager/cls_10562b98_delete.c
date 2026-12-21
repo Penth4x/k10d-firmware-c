@@ -11,12 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 void cls_10562b98_delete(cls_10562b98 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_10562b98 *)0x0) {
     param_1->field_0x0 = (uint32_t)&DAT_10562b98/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

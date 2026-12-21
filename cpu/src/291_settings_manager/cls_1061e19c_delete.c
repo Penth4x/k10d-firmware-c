@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 #include "rtos_event_flag.h"
 void cls_1061e19c_delete(cls_1061e19c *param_1,uint param_2)
 
@@ -19,8 +20,8 @@ void cls_1061e19c_delete(cls_1061e19c *param_1,uint param_2)
     param_1->field_0x0 = (uintptr_t)((void *)0x1061e19c);
     param_1->field_0x4 = 0x1061e1cc;
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xc), 2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
-    reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

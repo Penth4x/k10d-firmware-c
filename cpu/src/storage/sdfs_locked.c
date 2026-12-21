@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_mutex.h"
 #include "fat_codec.h"
 #include "sdfs_driver.h"
@@ -24,7 +25,7 @@ SdFsLocked *sdfs_locked_new(SdFsLocked *self)
 {
   if ((self != NULL) ||
       (self = (SdFsLocked *)heap_alloc((void *)sizeof(SdFsLocked)), self != NULL)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     sdfs_iface_new((cls_105ab430 *)&self->fs_vtable);
     self->vtable = 0x105ab47c/*ROM*/;
     self->fs_vtable = 0x105ab4cc/*ROM*/;
@@ -50,7 +51,7 @@ void sdfs_locked_delete(SdFsLocked *self, uint flags)
     self->fs_vtable = 0x105ab4cc/*ROM*/;
     rtos_mutex_delete((RtosMutex *)(void *)self->mutex, 2);
     sdfs_iface_delete(&self->fs_vtable, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

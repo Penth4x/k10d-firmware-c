@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 #include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x10429b8e) overlaps instruction at (ram,0x10429b8c)
     */
@@ -21,7 +22,7 @@ uint32_t * cls_1059e5b8_new(uint32_t *param_1)
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x20), param_1 != (uint32_t *)0x0)) {
     cls_1059e87c_new(param_1,0x1a,0x1b);
-    cls_1059e478_new(param_1 + 2);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 2));
     *param_1 = 0x1059e5b8/*ROM*/;
     param_1[2] = 0x1059e5f0/*ROM*/;
     param_1[3] = 0;

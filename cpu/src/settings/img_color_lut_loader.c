@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 
@@ -88,7 +89,7 @@ ImgColorLutLoader *img_color_lut_loader_new(ImgColorLutLoader *self)
     if ((self != (ImgColorLutLoader *)0) ||
         (self = (ImgColorLutLoader *)heap_alloc((void *)sizeof(ImgColorLutLoader)),
          self != (ImgColorLutLoader *)0)) {
-        cls_1059e4e0_new((uint32_t *)self);
+        subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
         self->vtable = 0x105d6da0U/*ROM*/;
         self->nv_block0 = (void *)0;
         self->calib_target = (void *)0;
@@ -116,7 +117,7 @@ void img_color_lut_loader_delete(ImgColorLutLoader *self, uint32_t flags)
 {
     if (self != (ImgColorLutLoader *)0) {
         self->vtable = 0x105d6da0U/*ROM*/;
-        reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0U);
+        subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)(void *)self), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);
         }

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
@@ -19,9 +20,9 @@ uint32_t * cls_105d5584_new(uint32_t *obj)
 {
   if ((obj != (uint32_t *)0x0) ||
      (obj = (uint32_t *)heap_alloc((void *)0x84), obj != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(obj);
-    cls_1059e478_new(obj + 1);
-    cls_1059e458_new((cls_1059e458 *)(obj + 2));
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(obj));
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(obj + 1));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)(obj + 2)));
     rtos_msg_task_new((RtosMsgTask *)(obj + 3));
     *obj = (uintptr_t)(&DAT_105d5584/*ROM*/);
     obj[1] = (uintptr_t)(&DAT_105d55cc/*ROM*/);

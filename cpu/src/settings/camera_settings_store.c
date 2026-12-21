@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "camera_settings_store.h"
@@ -76,7 +77,7 @@ CameraSettingsStore *camera_settings_store_new(CameraSettingsStore *self)
 {
   if ((self != (CameraSettingsStore *)0x0) ||
      (self = (CameraSettingsStore *)heap_alloc((void *)sizeof(CameraSettingsStore)), self != (CameraSettingsStore *)0x0)) {
-    cls_1059e4e0_new((uint32_t *)self);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)self));
     self->vtable = 0x105ab904/*ROM*/;
     self->is_non_pentax = 0;
     self->nv_block0 = 0;
@@ -100,7 +101,7 @@ void camera_settings_store_delete(CameraSettingsStore *self, uint flags)
 {
   if (self != (CameraSettingsStore *)0x0) {
     self->vtable = 0x105ab904/*ROM*/;
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)self, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)self), 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

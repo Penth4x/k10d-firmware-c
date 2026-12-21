@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_heap_pool.h"
@@ -24,7 +25,7 @@ uint32_t * cls_1059a294_new(cls_1059a294 *_self_p1)
   
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1));
     *param_1 = 0x1059a294/*ROM*/;
     pvVar1 = (void *)get_system_heap();
     uVar2 = mempool_get_block(pvVar1,(void *)0x465000,1);

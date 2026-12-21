@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "irq_dispatcher.h"
 
@@ -18,8 +19,8 @@ uint32_t * cls_105d5104_new(uint32_t *param_1)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x24), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
-    cls_1059e458_new((cls_1059e458 *)((param_1 + 1)));
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)((param_1 + 1))));
     irq_source_slot_new((IrqSourceSlot *)((param_1 + 2)));
     *param_1 = 0x105d5104/*ROM*/;
     param_1[1] = 0x105d5144/*ROM*/;

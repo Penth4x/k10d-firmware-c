@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "sdfs_locked.h"
@@ -46,7 +47,7 @@ ModsetParser *modset_parser_new(ModsetParser *self)
   if (self != NULL || (self = (ModsetParser *)heap_alloc((void *)sizeof(ModsetParser)), self != NULL)) {
     svc_screen_base_new((SvcScreenBase *)(uintptr_t)((cls_105b2e98 *)(void *)self));
     rtos_task_new((RtosTask *)self->task_base);
-    cls_1059e478_new((uint32_t *)&self->iface_base);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)((uint32_t *)&self->iface_base));
 
     self->vtable = MODSET_PARSER_VTABLE;
     self->task_vtable = MODSET_PARSER_TASK_VTABLE;
@@ -81,7 +82,7 @@ void modset_parser_delete(ModsetParser *self, uint flags)
     *(uint32_t *)&self->iface_base = MODSET_PARSER_IFACE_VTABLE;
 
     rtos_event_flag_delete((RtosEventFlag *)(void *)((void *)self->wake_flg), 2);
-    reset_vtable_and_free_if_flagged_10428182(&self->iface_base, 0);
+    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&self->iface_base), 0);
     rtos_task_delete((RtosTask *)(self->task_base), 0);
     svc_screen_base_delete((SvcScreenBase *)(uintptr_t)((uintptr_t)self), 0);
 

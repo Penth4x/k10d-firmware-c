@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t * cls_105aa498_new(uint32_t *param_1)
@@ -24,7 +25,7 @@ uint32_t * cls_105aa498_new(uint32_t *param_1)
   puVar2 = auStack_18;
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x20), puVar2 = puVar1, param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
     *param_1 = 0x105aa498/*ROM*/;
     param_1[1] = 0;
     param_1[2] = 0;

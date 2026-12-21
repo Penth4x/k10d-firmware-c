@@ -11,12 +11,13 @@
 #include "globals.h"
 #include "funcs.h"
 
+#include "object_base.h"
 uint32_t * cls_105d8c08_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
-    cls_1059e4e0_new(param_1);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
     *param_1 = (uint32_t)&DAT_105d8c08/*ROM*/;
     *(uint8_t *)(param_1 + 1) = 0;
   }

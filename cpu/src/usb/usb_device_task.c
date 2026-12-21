@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_task.h"
 #include "usb_device_cb_base.h"
@@ -24,7 +25,7 @@ UsbDeviceTask *usb_device_task_new(UsbDeviceTask *self)
 {
   if ((self != (UsbDeviceTask *)0x0) ||
      (self = (UsbDeviceTask *)heap_alloc((void *)sizeof(UsbDeviceTask)), self != (UsbDeviceTask *)0x0)) {
-    cls_1059e4e0_new(&self->vtable);
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(&self->vtable));
     rtos_task_new((RtosTask *)self->task_base);
     scsi_handler_base_new((ScsiHandlerBase *)&self->vtable_18);
     usb_device_cb_base_new((UsbDeviceCbBase *)(uintptr_t)((cls_105b82fc *)&self->vtable_1c));
@@ -66,7 +67,7 @@ void usb_device_task_delete(UsbDeviceTask *self, uint param_2)
     usb_device_cb_base_delete((UsbDeviceCbBase *)(uintptr_t)((cls_105b82fc *)&self->vtable_1c), 0);
     scsi_handler_base_delete((ScsiHandlerBase *)&self->vtable_18, 0);
     rtos_task_delete((RtosTask *)self->task_base, 0);
-    reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)&self->vtable, 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)((cls_1059e4e0 *)&self->vtable), 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);
     }

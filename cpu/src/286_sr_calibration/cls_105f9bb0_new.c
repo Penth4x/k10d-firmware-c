@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_semaphore.h"
 
 uint32_t * cls_105f9bb0_new(uint32_t *param_1)
@@ -17,7 +18,7 @@ uint32_t * cls_105f9bb0_new(uint32_t *param_1)
 {
   if ((param_1 != (uint32_t *)0x0) ||
      (param_1 = (uint32_t *)heap_alloc((void *)0x10), param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
+    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1));
     *param_1 = 0x105f9bb0/*ROM*/;
     rtos_semaphore_new((RtosSemaphore *)(void *)(uintptr_t)((cls_105a2bf8 *)((param_1 + 1))));
     param_1[3] = 0;

@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"
 #include "rtos_msg_task.h"
@@ -441,8 +442,8 @@ UiScreenBase * ui_screen_new(UiScreenBase *obj)
   if ((obj != (UiScreenBase *)0x0) ||
      (obj = (UiScreenBase *)heap_alloc((void *)0x20), obj != (UiScreenBase *)0x0)) {
     ui_screen_iface_new((UiScreenInterface *)obj);
-    cls_1059e4e0_new((uint32_t *)((char *)obj + 4));
-    cls_1059e458_new((cls_1059e458 *)((char *)obj + 8));
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)((uint32_t *)((char *)obj + 4)));
+    event_sink_base_new((EventSinkBase *)(void *)(uintptr_t)((cls_1059e458 *)((char *)obj + 8)));
     *(uint32_t *)((char *)obj + 0) = (uint32_t)&DAT_105b4254/*ROM*/;
     *(uint32_t *)((char *)obj + 4) = (uint32_t)&DAT_105b42b4/*ROM*/;
     *(uint32_t *)((char *)obj + 8) = (uint32_t)&DAT_105b42dc/*ROM*/;
@@ -481,8 +482,8 @@ void ui_screen_delete(UiScreenBase *self, uint flags)
       (((vtbl_entry *)(*(int *)(view + 0xc)))[6].fn)
                 (((vtbl_entry *)(*(int *)(view + 0xc)))[6].adj + view, 3);
     }
-    reset_vtable_and_free_if_owned_10428142(&self->base_1059e458, 0);
-    reset_vtable_and_free_if_flagged_10428264(&self->base_1059e4e0, 0);
+    event_sink_base_delete((EventSinkBase *)(void *)(uintptr_t)(&self->base_1059e458), 0);
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&self->base_1059e4e0), 0);
     ui_screen_iface_delete((UiScreenInterface *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
