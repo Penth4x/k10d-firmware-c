@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_drive_mgr.h"
 
 uint32_t call_helper_with_offset_5c_10435244(int param_1)
 

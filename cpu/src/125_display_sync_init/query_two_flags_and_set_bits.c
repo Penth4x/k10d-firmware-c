@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_drive_mgr.h"
 #include "cpucom_status_ctx.h"
 
 void query_two_flags_and_set_bits(int param_1)

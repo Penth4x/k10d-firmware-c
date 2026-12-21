@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "media_drive_mgr.h"
 
 void set_flag_and_call_helper_10435224(int param_1,int param_2)
 
