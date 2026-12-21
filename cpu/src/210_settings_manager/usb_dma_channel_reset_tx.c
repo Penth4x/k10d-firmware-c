@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void clear_and_set_flag_in_struct(uint32_t *param_1)
+void usb_dma_channel_reset_tx(uint32_t *param_1)
 
 {
   *(uint16_t *)param_1[9] = 0x800;

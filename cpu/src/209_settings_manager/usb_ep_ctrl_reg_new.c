@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b703c * cls_105b703c_new(cls_105b703c *param_1,int param_2)
+cls_105b703c * usb_ep_ctrl_reg_new(cls_105b703c *param_1,int param_2)
 
 {
   uint uVar1;

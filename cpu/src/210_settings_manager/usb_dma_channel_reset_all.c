@@ -15,11 +15,11 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t init_struct_with_two_helpers(uint32_t *param_1)
+uint32_t usb_dma_channel_reset_all(uint32_t *param_1)
 
 {
-  clear_and_set_flag_in_struct(param_1);
-  reset_and_flag_object_state(param_1);
+  usb_dma_channel_reset_tx(param_1);
+  usb_dma_channel_reset_rx(param_1);
   *(uint32_t *)param_1[2] = 0;
   *(uint32_t *)param_1[6] = 0;
   return 1;

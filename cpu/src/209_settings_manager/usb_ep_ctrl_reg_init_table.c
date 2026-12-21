@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t initialize_sram_pointer_block(uint32_t param_1)
+uint32_t usb_ep_ctrl_reg_init_table(uint32_t param_1)
 
 {
   _DAT_800490a4/*SDRAM*/ = _DAT_105b8ce8/*ROM*/;

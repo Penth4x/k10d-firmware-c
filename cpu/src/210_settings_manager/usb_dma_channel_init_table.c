@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t copy_rodata_table_to_sram(uint32_t param_1)
+uint32_t usb_dma_channel_init_table(uint32_t param_1)
 
 {
   _DAT_800490e0/*SDRAM*/ = _DAT_105b8d3c/*ROM*/;

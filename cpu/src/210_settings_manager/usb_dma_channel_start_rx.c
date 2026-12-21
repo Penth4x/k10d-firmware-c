@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void FUN_104ab006(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint param_4)
+void usb_dma_channel_start_rx(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint param_4)
 
 {
   uint uVar1;

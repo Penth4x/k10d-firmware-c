@@ -37,7 +37,7 @@ bool check_and_update_timer_state(cls_105b72e0 *param_1)
        ((*(uint *)*puVar2 & puVar2[0xb]) != 0 && (*(uint *)*puVar1 & uVar4) == 0)) {
       merge_masked_word_fields(puVar1,uVar4,uVar4);
       merge_masked_word_fields((uint32_t *)param_1->field_0x1c,0,((uint32_t *)param_1->field_0x1c)[0xb]);
-      reset_and_flag_object_state((uint32_t *)(param_1->field_0x20));
+      usb_dma_channel_reset_rx((uint32_t *)(param_1->field_0x20));
       bVar3 = true;
       param_1->field_0x34 = 2;
     }

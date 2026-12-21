@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void reset_and_flag_object_state(uint32_t *param_1)
+void usb_dma_channel_reset_rx(uint32_t *param_1)
 
 {
   *(uint16_t *)param_1[0x12] = 0x800;

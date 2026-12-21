@@ -706,13 +706,13 @@
 	.SECTION	FP_10011f94, CONST, LOCATE=0x10011f94
 	.DATA.L	_exif_makernote_wrapper_init_statics
 	.SECTION	FP_10011f98, CONST, LOCATE=0x10011f98
-	.DATA.L	_initialize_sram_pointer_block
+	.DATA.L	_usb_ep_ctrl_reg_init_table
 	.SECTION	FP_10011f9c, CONST, LOCATE=0x10011f9c
-	.DATA.L	_copy_rodata_to_sram_104aabfe
+	.DATA.L	_usb_ep_cmd_reg_init_table
 	.SECTION	FP_10011fa0, CONST, LOCATE=0x10011fa0
-	.DATA.L	_copy_rodata_block_to_sram
+	.DATA.L	_usb_ep_status_reg_init_table
 	.SECTION	FP_10011fa4, CONST, LOCATE=0x10011fa4
-	.DATA.L	_copy_rodata_table_to_sram
+	.DATA.L	_usb_dma_channel_init_table
 	.SECTION	FP_10011fa8, CONST, LOCATE=0x10011fa8
 	.DATA.L	_copy_two_words_to_sram
 	.SECTION	FP_10011fac, CONST, LOCATE=0x10011fac

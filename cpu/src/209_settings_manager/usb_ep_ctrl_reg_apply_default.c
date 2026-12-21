@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void call_helper_with_param_and_field5(uint32_t *param_1)
+void usb_ep_ctrl_reg_apply_default(uint32_t *param_1)
 
 {
   merge_masked_word_fields(param_1,param_1[5],param_1[5]);

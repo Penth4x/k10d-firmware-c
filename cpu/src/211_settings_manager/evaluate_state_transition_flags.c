@@ -47,7 +47,7 @@ uint32_t evaluate_state_transition_flags(cls_105b7288 *param_1)
         merge_masked_word_fields((uint32_t *)param_1->field_0x1c,0,((uint32_t *)param_1->field_0x1c)[0xb]);
         uVar8 = 1;
         merge_masked_word_fields((uint32_t *)param_1->field_0x1c,0,((uint32_t *)param_1->field_0x1c)[7]);
-        clear_and_set_flag_in_struct((uint32_t *)param_1->field_0x20);
+        usb_dma_channel_reset_tx((uint32_t *)param_1->field_0x20);
         param_1->field_0x24 = 0;
         param_1->field_0x34 = 2;
       }
