@@ -18,7 +18,7 @@ CpucomPktZ *cpucom_pkt_z_new(CpucomPktZ *self)
 {
   if ((self != NULL) ||
       (self = (CpucomPktZ *)heap_alloc((void *)sizeof(CpucomPktZ)), self != NULL)) {
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a70ec/*ROM*/;
     int i;
     for (i = 0; i < 6; i++) {
@@ -41,7 +41,7 @@ void cpucom_pkt_z_delete(CpucomPktZ *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a70ec/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -71,15 +71,14 @@ uint cpucom_pkt_z_get_field(CpucomPktZ *self, int field_idx)
     hi = (ushort)self->data[3];
     lo = (ushort)self->data[2];
   } else if (field_idx == 2) {
-    return cpucom_packet_pack_u32(
-        self, (uint)self->data[3], (uint)self->data[2], (uint)self->data[1], self->data[0]);
+    return cpucom_packet_pack_u32((CpucomPacketBase *)self, (uint)self->data[3], (uint)self->data[2], (uint)self->data[1], self->data[0]);
   } else if (field_idx == 3) {
     hi = (ushort)self->data[5];
     lo = (ushort)self->data[4];
   } else {
     return 0u;
   }
-  return (uint)cpucom_packet_pack_u16(self, hi, lo);
+  return (uint)cpucom_packet_pack_u16((CpucomPacketBase *)self, hi, lo);
 }
 
 /* @k10d cpucom_pkt_z_has_field @ 0x10460f1c

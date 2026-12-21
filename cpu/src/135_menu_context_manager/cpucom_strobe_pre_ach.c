@@ -19,7 +19,7 @@ CpucomStrobePreAch *cpucom_strobe_pre_ach_new(CpucomStrobePreAch *self)
   if ((self != NULL) ||
       (self = (CpucomStrobePreAch *)heap_alloc((void *)sizeof(CpucomStrobePreAch)), self != NULL)) {
     int i;
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6dd4/*ROM*/;
     for (i = 0; i < 16; i++) {
       self->data[i] = 0;
@@ -41,7 +41,7 @@ void cpucom_strobe_pre_ach_delete(CpucomStrobePreAch *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6dd4/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

@@ -1,28 +1,29 @@
-/* @k10d key_event_decoder_new @ 0x10496978
- * name: verified (structural evidence: heap_alloc(0x44) when NULL; stores vtable 0x105b5410; returns param_1)
- * unit: 200_menu_event_router (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105b5410 (vtable 0x105b5410, 0x44 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x44) when NULL; stores vtable 0x105b5410; returns param_1
- * @end */
-
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "key_event_decoder.h"
 #include "key_record.h"
-cls_105b5410 * key_event_decoder_new(cls_105b5410 *param_1)
+
+/* @k10d key_event_decoder_new @ 0x10496978
+ * name: verified (structural evidence: heap_alloc(0x44) when NULL; stores vtable 0x105b5410; returns self)
+ * unit: 200_menu_event_router (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105b5410 (vtable 0x105b5410, 0x44 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x44) when NULL; stores vtable 0x105b5410; returns self
+ * @end */
+
+KeyEventDecoder * key_event_decoder_new(KeyEventDecoder *self)
 
 {
-  if ((param_1 != (cls_105b5410 *)0x0) ||
-     (param_1 = (cls_105b5410 *)heap_alloc((void *)0x44), param_1 != (cls_105b5410 *)0x0)) {
-    cls_105f9ac8_new((cls_105f9ac8 *)param_1);
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b5410/*ROM*/);
-    key_record_new((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&param_1->field_0x4));
+  if ((self != (KeyEventDecoder *)0x0) ||
+     (self = (KeyEventDecoder *)heap_alloc((void *)0x44), self != (KeyEventDecoder *)0x0)) {
+    cls_105f9ac8_new((cls_105f9ac8 *)self);
+    self->vtable = (uintptr_t)((void *)0x105b5410/*ROM*/);
+    key_record_new(&self->record);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d key_event_decoder_delete @ 0x104969b8
@@ -35,15 +36,15 @@ cls_105b5410 * key_event_decoder_new(cls_105b5410 *param_1)
  *   VERIFIED: stores vtable 0x105b5410 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void key_event_decoder_delete(cls_105b5410 *param_1,uint param_2)
+void key_event_decoder_delete(KeyEventDecoder *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b5410 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b5410/*ROM*/);
-    key_record_delete((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&param_1->field_0x4), 2);
-    cls_105f9ac8_delete((cls_105f9ac8 *)param_1,0);
+  if (self != (KeyEventDecoder *)0x0) {
+    self->vtable = (uintptr_t)((void *)0x105b5410/*ROM*/);
+    key_record_delete(&self->record, 2);
+    cls_105f9ac8_delete((cls_105f9ac8 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -56,7 +57,7 @@ void key_event_decoder_delete(cls_105b5410 *param_1,uint param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void key_event_decoder_copy_record(int param_1,int param_2)
+void key_event_decoder_copy_record(KeyEventDecoder *self,int param_2)
 
 {
   int iVar1;
@@ -64,22 +65,22 @@ void key_event_decoder_copy_record(int param_1,int param_2)
   iVar1 = 0xf;
   do {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + param_1 + 8) = *(uint8_t *)(iVar1 + param_2 + 4);
+    *(uint8_t *)(iVar1 + (uint8_t *)self + 8) = *(uint8_t *)(iVar1 + param_2 + 4);
   } while (iVar1 != 0);
   iVar1 = 0xf;
   do {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + param_1 + 0x17) = *(uint8_t *)(iVar1 + param_2 + 0x13);
+    *(uint8_t *)(iVar1 + (uint8_t *)self + 0x17) = *(uint8_t *)(iVar1 + param_2 + 0x13);
   } while (iVar1 != 0);
   iVar1 = 0xf;
   do {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + param_1 + 0x26) = *(uint8_t *)(iVar1 + param_2 + 0x22);
+    *(uint8_t *)(iVar1 + (uint8_t *)self + 0x26) = *(uint8_t *)(iVar1 + param_2 + 0x22);
   } while (iVar1 != 0);
   iVar1 = 0xf;
   do {
     iVar1 = iVar1 + -1;
-    *(uint8_t *)(iVar1 + param_1 + 0x35) = *(uint8_t *)(iVar1 + param_2 + 0x31);
+    *(uint8_t *)(iVar1 + (uint8_t *)self + 0x35) = *(uint8_t *)(iVar1 + param_2 + 0x31);
   } while (iVar1 != 0);
   return;
 }
@@ -91,10 +92,10 @@ void key_event_decoder_copy_record(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int key_event_decoder_get_record(int param_1)
+int key_event_decoder_get_record(KeyEventDecoder *self)
 
 {
-  return param_1 + 4;
+  return (int)(uintptr_t)&self->record;
 }
 
 /* @k10d key_event_decoder_is_pressed @ 0x10496a4a
@@ -104,7 +105,7 @@ int key_event_decoder_get_record(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t key_event_decoder_is_pressed(cls_105b5410 *param_1,int param_2)
+uint32_t key_event_decoder_is_pressed(KeyEventDecoder *self,int param_2)
 
 {
   uint32_t uVar1;
@@ -112,7 +113,7 @@ uint32_t key_event_decoder_is_pressed(cls_105b5410 *param_1,int param_2)
   uVar1 = 0;
   if (((((param_2 != 0xe) && (param_2 != 0xd)) && (param_2 != 0xf)) && (param_2 != 0x10)) ||
      (param_2 == (int)_DAT_8001053c/*SDRAM*/)) {
-    uVar1 = status_item_asserted((KeyRecord *)(uintptr_t)((void *)&param_1->field_0x4), *(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+    uVar1 = status_item_asserted((KeyRecord *)(uintptr_t)((void *)&self->record), *(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));
   }
   return uVar1;
 }
@@ -125,16 +126,16 @@ uint32_t key_event_decoder_is_pressed(cls_105b5410 *param_1,int param_2)
  * summary:
  *   The function indexes a 32-bit table at 0x105b52c4 using param_2 as the index (param_2 *
  *   4 + base). It then calls status_item_released, which is virtual method slot 3
- *   of class cls_105a8a1c, passing param_1 + 4 as the first argument and the table value as
+ *   of class cls_105a8a1c, passing self + 4 as the first argument and the table value as
  *   the second. This appears to be a virtual method (slot 3) of cls_105b5410 that
  *   dispatches a value from a lookup table to a base class or related object's virtual
  *   method.
  * @end */
 
-void key_event_decoder_is_released(cls_105b5410 *param_1,int param_2)
+void key_event_decoder_is_released(KeyEventDecoder *self,int param_2)
 
 {
-  status_item_released((KeyRecord *)(uintptr_t)((void *)(&param_1->field_0x4)), *(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+  status_item_released((KeyRecord *)(uintptr_t)((void *)(&self->record)), *(int *)(param_2 * 4 + 0x105b52c4/*ROM*/));
   return;
 }
 
@@ -143,7 +144,7 @@ void key_event_decoder_is_released(cls_105b5410 *param_1,int param_2)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
 
-bool key_event_decoder_is_newly_pressed(cls_105b5410 *param_1,int param_2)
+bool key_event_decoder_is_newly_pressed(KeyEventDecoder *self,int param_2)
 
 {
   int iVar1;
@@ -153,7 +154,7 @@ bool key_event_decoder_is_newly_pressed(cls_105b5410 *param_1,int param_2)
   bool bVar5;
   
   if (param_2 == 0x1a) {
-    iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), iRam105b532c);
+    iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&self->record), iRam105b532c);
     iVar3 = iRam80010534;
     if (iVar1 == 0) {
       return false;
@@ -167,7 +168,7 @@ bool key_event_decoder_is_newly_pressed(cls_105b5410 *param_1,int param_2)
   }
   else {
     if (param_2 == 0x1e) {
-      iVar3 = status_item_asserted((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), iRam105b533c);
+      iVar3 = status_item_asserted((KeyRecord *)(uintptr_t)(&self->record), iRam105b533c);
       if (iVar3 == 0) {
         return false;
       }
@@ -179,10 +180,10 @@ bool key_event_decoder_is_newly_pressed(cls_105b5410 *param_1,int param_2)
       return bVar5;
     }
     if (param_2 != 0xb) {
-      bVar5 = status_item_newly_asserted((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&param_1->field_0x4), *(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+      bVar5 = status_item_newly_asserted((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&self->record), *(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
       return bVar5;
     }
-    iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), iRam105b52f0);
+    iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&self->record), iRam105b52f0);
     iVar3 = iRam80010544;
     if (iVar1 == 0) {
       return false;
@@ -212,7 +213,7 @@ bool key_event_decoder_is_newly_pressed(cls_105b5410 *param_1,int param_2)
  *   previously not set.
  * @end */
 
-uint key_event_decoder_is_newly_released(cls_105b5410 *param_1,int param_2)
+uint key_event_decoder_is_newly_released(KeyEventDecoder *self,int param_2)
 
 {
   int iVar1;
@@ -223,7 +224,7 @@ uint key_event_decoder_is_newly_released(cls_105b5410 *param_1,int param_2)
   bool bVar6;
   
   if (param_2 == 0x1a) {
-    iVar1 = status_item_released((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), iRam105b532c);
+    iVar1 = status_item_released((KeyRecord *)(uintptr_t)(&self->record), iRam105b532c);
     iVar3 = iRam80010534;
     if (iVar1 == 0) {
       return 0;
@@ -237,7 +238,7 @@ uint key_event_decoder_is_newly_released(cls_105b5410 *param_1,int param_2)
   }
   else {
     if (param_2 == 0x1e) {
-      iVar3 = status_item_released((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), iRam105b533c);
+      iVar3 = status_item_released((KeyRecord *)(uintptr_t)(&self->record), iRam105b533c);
       if (iVar3 == 0) {
         return 0;
       }
@@ -249,10 +250,10 @@ uint key_event_decoder_is_newly_released(cls_105b5410 *param_1,int param_2)
       return (uint)bVar6;
     }
     if (param_2 != 0xb) {
-      uVar4 = status_item_newly_released((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&param_1->field_0x4), *(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
+      uVar4 = status_item_newly_released((KeyRecord *)(uintptr_t)((cls_105a8a1c *)&self->record), *(uint32_t *)(param_2 * 4 + 0x105b52c4/*ROM*/));
       return uVar4;
     }
-    iVar1 = status_item_released((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), iRam105b52f0);
+    iVar1 = status_item_released((KeyRecord *)(uintptr_t)(&self->record), iRam105b52f0);
     iVar3 = iRam80010544;
     if (iVar1 == 0) {
       return 0;
@@ -284,7 +285,7 @@ uint key_event_decoder_is_newly_released(cls_105b5410 *param_1,int param_2)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
+bool key_event_decoder_poll_dial_change(KeyEventDecoder *self,int param_2)
 
 {
   int iVar1;
@@ -296,30 +297,30 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
   if (param_2 - 0x22U < 0xc) {
     switch(param_2) {
     case 0x22:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x16);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x16);
       if (_DAT_8001051c/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_8001051c/*SDRAM*/ != 0xffff;
         _DAT_8001051c/*SDRAM*/ = iVar1;
       }
       break;
     case 0x23:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x1a);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x1a);
       if (_DAT_80010520/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010520/*SDRAM*/ != 0xffff;
         _DAT_80010520/*SDRAM*/ = iVar1;
       }
       break;
     case 0x24:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x20);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x20);
       if (_DAT_80010524/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010524/*SDRAM*/ != 0xffff;
         _DAT_80010524/*SDRAM*/ = iVar1;
       }
       break;
     case 0x25:
-      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x29));
+      iVar1 = key_event_decoder_is_changed_and_pressed(self,(int)(0x29));
       if (iVar1 != 0) {
-        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x29);
+        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x29);
         if (iVar1 < 1) {
           bVar3 = false;
         }
@@ -329,9 +330,9 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x26:
-      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x29));
+      iVar1 = key_event_decoder_is_changed_and_pressed(self,(int)(0x29));
       if (iVar1 != 0) {
-        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x29);
+        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x29);
         if (iVar1 < 0) {
           bVar3 = true;
         }
@@ -341,9 +342,9 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x27:
-      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x2a));
+      iVar1 = key_event_decoder_is_changed_and_pressed(self,(int)(0x2a));
       if (iVar1 != 0) {
-        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2a);
+        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x2a);
         if (iVar1 < 1) {
           bVar3 = false;
         }
@@ -353,9 +354,9 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x28:
-      iVar1 = key_event_decoder_is_changed_and_pressed((int)(param_1),(int)(0x2a));
+      iVar1 = key_event_decoder_is_changed_and_pressed(self,(int)(0x2a));
       if (iVar1 != 0) {
-        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2a);
+        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x2a);
         if (iVar1 < 0) {
           bVar3 = true;
         }
@@ -365,21 +366,21 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x29:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2e);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x2e);
       if (_DAT_80010518/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010518/*SDRAM*/ != 0xffff;
         _DAT_80010518/*SDRAM*/ = iVar1;
       }
       break;
     case 0x2a:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 8);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 8);
       if (_DAT_80010528/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010528/*SDRAM*/ != 0xffff;
         _DAT_80010528/*SDRAM*/ = iVar1;
       }
       break;
     case 0x2b:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2f);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x2f);
       if (_DAT_8001052c/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_8001052c/*SDRAM*/ != 0xffff;
         _DAT_8001052c/*SDRAM*/ = iVar1;
@@ -391,7 +392,7 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
         _DAT_80010530/*SDRAM*/ = 0xffff;
       }
       else {
-        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x31);
+        iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x31);
         if (_DAT_80010530/*SDRAM*/ != (uint32_t)iVar1) {
           bVar3 = _DAT_80010530/*SDRAM*/ != 0xffff;
           _DAT_80010530/*SDRAM*/ = iVar1;
@@ -401,7 +402,7 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
       }
       break;
     case 0x2d:
-      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x32);
+      iVar1 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x32);
       if (_DAT_80010540/*SDRAM*/ != (uint32_t)iVar1) {
         bVar3 = _DAT_80010540/*SDRAM*/ != 0xffff;
         _DAT_80010540/*SDRAM*/ = iVar1;
@@ -424,7 +425,7 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
  *   arrays in ROM (DAT_105b534c through DAT_105b53f4). For most cases, it linearly searches
  *   the selected array for a specific constant value (e.g., _DAT_8001051c) and returns the
  *   index if found, or 0xffff if not. For cases 0x25/0x26 and 0x27/0x28, it calls a virtual
- *   method (extract_status_bitfield) on an object at param_1+4 and returns the absolute
+ *   method (extract_status_bitfield) on an object at self+4 and returns the absolute
  *   value of the result. Case 0x29 also calls get_or_init_sram_block_105342fe and
  *   write_field_by_id upon finding a match. The function acts as a dispatcher for looking
  *   up indices in various configuration or state tables.
@@ -434,7 +435,7 @@ bool key_event_decoder_poll_dial_change(cls_105b5410 *param_1,int param_2)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int key_event_decoder_get_dial_index(cls_105b5410 *param_1,uint32_t param_2)
+int key_event_decoder_get_dial_index(KeyEventDecoder *self,uint32_t param_2)
 
 {
   int iVar1;
@@ -480,14 +481,14 @@ int key_event_decoder_get_dial_index(cls_105b5410 *param_1,uint32_t param_2)
     break;
   case 0x25:
   case 0x26:
-    iVar3 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x29);
+    iVar3 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x29);
     if (iVar3 < 0) {
       iVar3 = -iVar3;
     }
     break;
   case 0x27:
   case 0x28:
-    iVar3 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), 0x2a);
+    iVar3 = extract_status_bitfield((KeyRecord *)(uintptr_t)(&self->record), 0x2a);
     if (iVar3 < 0) {
       iVar3 = -iVar3;
     }
@@ -558,7 +559,7 @@ int key_event_decoder_get_dial_index(cls_105b5410 *param_1,uint32_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t key_event_decoder_find_active_dir(cls_105b5410 *param_1)
+uint32_t key_event_decoder_find_active_dir(KeyEventDecoder *self)
 
 {
   int iVar1;
@@ -569,7 +570,7 @@ uint32_t key_event_decoder_find_active_dir(cls_105b5410 *param_1)
     iVar3 = 0;
     iVar2 = 0;
     do {
-      iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&param_1->sub_105a8a1c), *(int *)(*(int *)(iVar2 + 0x105b5400/*ROM*/) * 4 + 0x105b52c4/*ROM*/));
+      iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)(&self->record), *(int *)(*(int *)(iVar2 + 0x105b5400/*ROM*/) * 4 + 0x105b52c4/*ROM*/));
       if (iVar1 != 0) {
         _DAT_8001053c/*SDRAM*/ = *(uint32_t *)(iVar3 * 4 + 0x105b5400/*ROM*/);
         return _DAT_8001053c/*SDRAM*/;
@@ -589,7 +590,7 @@ uint32_t key_event_decoder_find_active_dir(cls_105b5410 *param_1)
  *   value if the condition is met.
  * summary:
  *   The function checks if the global variable _DAT_8001053c is not 0xffff. If so, it calls
- *   virtual slot 2 of the object pointed to by param_1. If the virtual call returns 0, it
+ *   virtual slot 2 of the object pointed to by self. If the virtual call returns 0, it
  *   resets _DAT_8001053c to 0xffff and returns the previous value of _DAT_8001053c.
  *   Otherwise, it returns 0xffff. This pattern suggests a one-shot status check or event
  *   consumption mechanism.
@@ -597,7 +598,7 @@ uint32_t key_event_decoder_find_active_dir(cls_105b5410 *param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int key_event_decoder_poll_released_dir(cls_105b5410 *param_1)
+int key_event_decoder_poll_released_dir(KeyEventDecoder *self)
 
 {
   int iVar1;
@@ -606,8 +607,8 @@ int key_event_decoder_poll_released_dir(cls_105b5410 *param_1)
   
   iVar3 = 0xffff;
   if ((_DAT_8001053c/*SDRAM*/ != 0xffff) &&
-     (iVar2 = (((vtbl_entry*)(param_1->field_0x0))[2].fn)
-                        ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[2].adj,(uint32_t)_DAT_8001053c),
+     (iVar2 = (((vtbl_entry*)(self->vtable))[2].fn)
+                        ((int)&self->vtable + (int)((vtbl_entry*)(self->vtable))[2].adj,(uint32_t)_DAT_8001053c),
      iVar1 = _DAT_8001053c/*SDRAM*/, iVar2 == 0)) {
     _DAT_8001053c/*SDRAM*/ = 0xffff;
     iVar3 = iVar1;
@@ -620,16 +621,16 @@ int key_event_decoder_poll_released_dir(cls_105b5410 *param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
 
-uint32_t key_event_decoder_is_changed_and_pressed(int param_1,int param_2)
+uint32_t key_event_decoder_is_changed_and_pressed(KeyEventDecoder *self,int param_2)
 
 {
   bool bVar2;
   int iVar1;
   uint32_t uVar3;
   
-  bVar2 = status_item_changed((KeyRecord *)(uintptr_t)((cls_105a8a1c *)(param_1 + 4)), param_2);
+  bVar2 = status_item_changed(&self->record, param_2);
   uVar3 = 0;
-  if ((bVar2) && (iVar1 = status_item_asserted((KeyRecord *)(uintptr_t)((cls_105a8a1c *)(param_1 + 4)), param_2), iVar1 != 0)) {
+  if ((bVar2) && (iVar1 = status_item_asserted(&self->record, param_2), iVar1 != 0)) {
     uVar3 = 1;
   }
   return uVar3;

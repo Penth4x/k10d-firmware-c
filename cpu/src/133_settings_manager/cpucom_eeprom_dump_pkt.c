@@ -19,7 +19,7 @@ CpucomEepromDumpPkt *cpucom_eeprom_dump_pkt_new(CpucomEepromDumpPkt *self)
   if ((self != NULL) ||
       (self = (CpucomEepromDumpPkt *)heap_alloc((void *)sizeof(CpucomEepromDumpPkt)), self != NULL)) {
     int i;
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6c24/*ROM*/;
     for (i = 0; i < 32; i++) {
       self->data[i] = 0;
@@ -41,7 +41,7 @@ void cpucom_eeprom_dump_pkt_delete(CpucomEepromDumpPkt *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6c24/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -65,8 +65,7 @@ void cpucom_eeprom_dump_pkt_delete(CpucomEepromDumpPkt *self, uint flags)
 uint cpucom_eeprom_dump_pkt_get_field(CpucomEepromDumpPkt *self, int field_idx)
 {
   int byte_off = *(int *)(field_idx * 8 + 0x105a6144/*ROM*/);
-  ushort val = cpucom_packet_pack_u16(
-      self, (ushort)self->data[byte_off + 1], (ushort)self->data[byte_off]);
+  ushort val = cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)self->data[byte_off + 1], (ushort)self->data[byte_off]);
   return (uint)val;
 }
 

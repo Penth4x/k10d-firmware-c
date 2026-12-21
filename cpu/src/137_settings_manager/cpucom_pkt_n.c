@@ -18,7 +18,7 @@ CpucomPktN *cpucom_pkt_n_new(CpucomPktN *self)
 {
   if ((self != NULL) ||
       (self = (CpucomPktN *)heap_alloc((void *)sizeof(CpucomPktN)), self != NULL)) {
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6f84/*ROM*/;
     int i;
     for (i = 0; i < 8; i++) {
@@ -41,7 +41,7 @@ void cpucom_pkt_n_delete(CpucomPktN *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6f84/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -64,14 +64,13 @@ uint cpucom_pkt_n_get_field(CpucomPktN *self, uint32_t field_idx)
 {
   switch (field_idx) {
   case 0:
-    return (uint)cpucom_packet_pack_u16(self, (ushort)self->data[1], (ushort)self->data[0]);
+    return (uint)cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)self->data[1], (ushort)self->data[0]);
   case 1:
-    return (uint)cpucom_packet_pack_u16(self, (ushort)self->data[3], (ushort)self->data[2]);
+    return (uint)cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)self->data[3], (ushort)self->data[2]);
   case 2:
-    return cpucom_packet_pack_u32(
-        self, (uint)self->data[3], (uint)self->data[2], (uint)self->data[1], self->data[0]);
+    return cpucom_packet_pack_u32((CpucomPacketBase *)self, (uint)self->data[3], (uint)self->data[2], (uint)self->data[1], self->data[0]);
   case 3:
-    return (uint)cpucom_packet_pack_u16(self, (ushort)self->data[5], (ushort)self->data[4]);
+    return (uint)cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)self->data[5], (ushort)self->data[4]);
   case 4:
     return (uint)((int)(self->data[6] & 0xe0u) >> 5);
   case 5:

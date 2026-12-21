@@ -1,3 +1,8 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "ui_screen_iface.h"
+
 /* @k10d ui_screen_iface_new @ 0x10496868
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b51ec; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
@@ -8,19 +13,16 @@
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b51ec; returns param_1
  * @end */
 
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-cls_1059e490 * ui_screen_iface_new(cls_105b51ec *obj)
+UiScreenInterface * ui_screen_iface_new(UiScreenInterface *self)
 {
-  if (obj == NULL) {
-    obj = (cls_105b51ec *)heap_alloc((void *)4);
-    if (obj == NULL)
+  if (self == NULL) {
+    self = (UiScreenInterface *)heap_alloc((void *)4);
+    if (self == NULL)
       return NULL;
   }
-  cls_1059e490_new((cls_1059e490 *)obj);
-  ((cls_1059e490 *)obj)->field_0x0 = (uint32_t)&DAT_105b51ec;
-  return (cls_1059e490 *)obj;
+  cls_1059e490_new((cls_1059e490 *)self);
+  self->vtable = (uint32_t)&DAT_105b51ec;
+  return self;
 }
 
 /* @k10d ui_screen_iface_delete @ 0x1049689c
@@ -33,14 +35,14 @@ cls_1059e490 * ui_screen_iface_new(cls_105b51ec *obj)
  *   VERIFIED: stores vtable 0x105b51ec to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void ui_screen_iface_delete(cls_105b51ec *param_1,uint param_2)
+void ui_screen_iface_delete(UiScreenInterface *self,uint param_2)
 
 {
-  if (param_1 != (cls_105b51ec *)0x0) {
-    param_1->field_0x0 = (uintptr_t)(&DAT_105b51ec/*ROM*/);
-    reset_vtable_and_free_if_owned_104281c2(&param_1->base_1059e490,0);
+  if (self != (UiScreenInterface *)0x0) {
+    self->vtable = (uintptr_t)(&DAT_105b51ec/*ROM*/);
+    reset_vtable_and_free_if_owned_104281c2((cls_1059e490 *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

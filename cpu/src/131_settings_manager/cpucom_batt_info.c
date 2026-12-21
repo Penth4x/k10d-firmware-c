@@ -18,7 +18,7 @@ CpucomBattInfo *cpucom_batt_info_new(CpucomBattInfo *self)
 
   if ((self != (CpucomBattInfo *)0x0) ||
       (self = (CpucomBattInfo *)heap_alloc((void *)0xc), self != (CpucomBattInfo *)0x0)) {
-    cpucom_packet_base_new((cls_105b5264 *)(void *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)(void *)self);
     self->vtable = (uintptr_t)&DAT_105a5d5c/*ROM*/;
     for (idx = 0; idx < 6; idx++) {
       self->data[idx] = 0;
@@ -34,7 +34,7 @@ void cpucom_batt_info_delete(CpucomBattInfo *self, uint flags)
 {
   if (self != (CpucomBattInfo *)0x0) {
     self->vtable = (uintptr_t)&DAT_105a5d5c/*ROM*/;
-    cpucom_packet_base_delete((void *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }
@@ -50,14 +50,12 @@ int cpucom_batt_info_get_field(CpucomBattInfo *self, int field_idx)
   uint32_t val;
 
   if (field_idx == 8) {
-    val = (uint32_t)cpucom_packet_pack_u16(
-        (void *)self,
+    val = (uint32_t)cpucom_packet_pack_u16((CpucomPacketBase *)(void *)self,
         (ushort)self->data[_DAT_105a5ca4/*ROM*/ + 1],
         (ushort)self->data[_DAT_105a5ca4/*ROM*/]);
   }
   else if (field_idx == 9) {
-    val = cpucom_packet_pack_u32(
-        (void *)self,
+    val = cpucom_packet_pack_u32((CpucomPacketBase *)(void *)self,
         (uint)self->data[_DAT_105a5cac/*ROM*/ + 3],
         (uint)self->data[_DAT_105a5cac/*ROM*/ + 2],
         (uint)self->data[_DAT_105a5cac/*ROM*/ + 1],

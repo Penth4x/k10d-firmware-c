@@ -19,7 +19,7 @@ CpucomLensInfo *cpucom_lens_info_new(CpucomLensInfo *self)
   if ((self != NULL) ||
       (self = (CpucomLensInfo *)heap_alloc((void *)sizeof(CpucomLensInfo)), self != NULL)) {
     int i;
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6cfc/*ROM*/;
     for (i = 0; i < 69; i++) {
       self->data[i] = 0;
@@ -42,7 +42,7 @@ uint32_t cpucom_lens_info_delete(CpucomLensInfo *self, uint flags)
   if (self != NULL) {
     uint32_t ret;
     self->vtable = (const vtbl_entry *)&DAT_105a6cfc/*ROM*/;
-    ret = (uint32_t)(uintptr_t)cpucom_packet_base_delete((uint32_t *)self, 0);
+    ret = (uint32_t)(uintptr_t)cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       return (uint32_t)heap_free(self);
     }
@@ -59,8 +59,7 @@ int cpucom_lens_info_get_field(CpucomLensInfo *self, int field_idx)
 {
   if (field_idx == 8) {
     uint32_t off = _DAT_105a6204;
-    ushort val = cpucom_packet_pack_u16(
-        self, (ushort)self->data[off + 1], (ushort)self->data[off]);
+    ushort val = cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)self->data[off + 1], (ushort)self->data[off]);
     return (int)(uint)val;
   }
   {

@@ -1,3 +1,8 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "menu_state_iface.h"
+
 /* @k10d menu_state_iface_new @ 0x104968d2
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b5224; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
@@ -8,14 +13,11 @@
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b5224; returns param_1
  * @end */
 
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-void menu_state_iface_new(cls_105b5224 *self)
+void menu_state_iface_new(MenuStateInterface *self)
 
 {
-  if (self != NULL || (self = (cls_105b5224 *)heap_alloc((void *)4), self != NULL)) {
-    self->field_0x0 = (uint32_t)&DAT_105b5224; /* vtable pointer */
+  if (self != NULL || (self = (MenuStateInterface *)heap_alloc((void *)4), self != NULL)) {
+    self->vtable = (uint32_t)&DAT_105b5224; /* vtable pointer */
   }
 }
 
@@ -33,11 +35,11 @@ void menu_state_iface_new(cls_105b5224 *self)
  *   the heap block if the object was heap-allocated.
  * @end */
 
-void menu_state_iface_delete(cls_105b5224 *param_1, uint param_2)
+void menu_state_iface_delete(MenuStateInterface *self, uint param_2)
 
 {
-  if ((param_1 != (cls_105b5224 *)0x0) && (param_1->field_0x0 = (uint32_t)&DAT_105b5224/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (MenuStateInterface *)0x0) && (self->vtable = (uint32_t)&DAT_105b5224/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

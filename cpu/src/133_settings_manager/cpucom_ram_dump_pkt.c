@@ -19,7 +19,7 @@ CpucomRamDumpPkt *cpucom_ram_dump_pkt_new(CpucomRamDumpPkt *self)
   if ((self != NULL) ||
       (self = (CpucomRamDumpPkt *)heap_alloc((void *)sizeof(CpucomRamDumpPkt)), self != NULL)) {
     int i;
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6c6c/*ROM*/;
     for (i = 0; i < 32; i++) {
       self->data[i] = 0;
@@ -41,7 +41,7 @@ void cpucom_ram_dump_pkt_delete(CpucomRamDumpPkt *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6c6c/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }

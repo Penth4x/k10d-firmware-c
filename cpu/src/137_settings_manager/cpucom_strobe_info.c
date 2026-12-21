@@ -18,7 +18,7 @@ CpucomStrobeInfo *cpucom_strobe_info_new(CpucomStrobeInfo *self)
 {
   if ((self != NULL) ||
       (self = (CpucomStrobeInfo *)heap_alloc((void *)sizeof(CpucomStrobeInfo)), self != NULL)) {
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6ef4/*ROM*/;
     int i;
     for (i = 0; i < 27; i++) {
@@ -41,7 +41,7 @@ void cpucom_strobe_info_delete(CpucomStrobeInfo *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6ef4/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -66,8 +66,7 @@ int cpucom_strobe_info_get_field(CpucomStrobeInfo *self, int field_idx)
   int row = field_idx * 8;
   int byte_off = *(int *)(DAT_105a6718/*ROM*/ + row);
   if ((field_idx == 0xc) || (field_idx == 0xd)) {
-    ushort val = cpucom_packet_pack_u16(
-        self, (ushort)self->data[byte_off + 1], (ushort)self->data[byte_off]);
+    ushort val = cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)self->data[byte_off + 1], (ushort)self->data[byte_off]);
     return (int)(uint)val;
   }
   return (int)(uint)(uint8_t)(self->data[byte_off] & DAT_105a671c/*ROM*/[row]) >>

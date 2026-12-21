@@ -30,7 +30,7 @@ void cls_1059a3b4_delete(cls_1059a3b4 *param_1, uint param_2)
     cls_105a2a8c_delete(param_1->_sub_0x40,0);
     param_1->field_0x0 = 0x105643d0/*ROM*/;
     ui_screen_delete((UiScreenBase *)(uintptr_t)(cls_105b4254 *)param_1->_sub_0x8,2);
-    menu_state_iface_delete(&param_1->base_105b5224,0);
+    menu_state_iface_delete((MenuStateInterface *)&param_1->base_105b5224,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }

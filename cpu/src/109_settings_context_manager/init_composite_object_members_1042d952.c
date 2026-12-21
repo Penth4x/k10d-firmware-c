@@ -47,10 +47,10 @@ uint32_t init_composite_object_members_1042d952(int param_1)
     iVar1 = 0;
   }
   else {
-    cpucom_cam_cmd_handler_new((uint32_t *)(iVar1));
+    cpucom_cam_cmd_handler_new((CpucomCamCmdHandler *)(iVar1));
   }
   *(int *)(param_1 + 0xc) = iVar1;
-  cpucom_cam_cmd_handler_init(iVar1,0);
+  cpucom_cam_cmd_handler_init((CpucomCamCmdHandler *)iVar1,0);
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(0x1d), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0xc))));
   pv_alloc_ = heap_alloc((void *)0x34);
   iVar1 = (uintptr_t)pv_alloc_;

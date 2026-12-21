@@ -1,3 +1,11 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "cpucom_cam_cmd_handler.h"
+#include "cpucom_channel_mgr.h"
+#include "settings_snapshot.h"
+#include "cpucom_status_ctx.h"
+
 /* @k10d cpucom_cam_cmd_handler_new @ 0x10497208
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b5524; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
@@ -10,27 +18,20 @@
 
 /* WARNING: Instruction at (ram,0x10497222) overlaps instruction at (ram,0x10497220)
     */
-
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "cpucom_channel_mgr.h"
-#include "settings_snapshot.h"
-#include "cpucom_status_ctx.h"
 #include "cpucom_d1_packet.h"
 #include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
-uint32_t * cpucom_cam_cmd_handler_new(uint32_t *param_1)
+CpucomCamCmdHandler * cpucom_cam_cmd_handler_new(CpucomCamCmdHandler *self)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x10), param_1 != (uint32_t *)0x0)) {
-    cls_1059e87c_new(param_1,0xff,0x1d);
-    *param_1 = 0x105b5524/*ROM*/;
-    param_1[2] = 0;
-    param_1[3] = 0;
+  if ((self != (CpucomCamCmdHandler *)0x0) ||
+     (self = (CpucomCamCmdHandler *)heap_alloc((void *)0x10), self != (CpucomCamCmdHandler *)0x0)) {
+    cls_1059e87c_new((uint32_t *)self,0xff,0x1d);
+    self->vtable = 0x105b5524/*ROM*/;
+    self->cam_ch = 0;
+    self->ctrl_ch = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cpucom_cam_cmd_handler_delete @ 0x1049724a
@@ -43,14 +44,14 @@ uint32_t * cpucom_cam_cmd_handler_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105b5524 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cpucom_cam_cmd_handler_delete(cls_105b5524 *param_1, uint param_2)
+void cpucom_cam_cmd_handler_delete(CpucomCamCmdHandler *self, uint param_2)
 
 {
-  if (param_1 != (cls_105b5524 *)0x0) {
-    param_1->field_0x0 = 0x105b5524/*ROM*/;
-    cls_1059e87c_delete(&param_1->base_1059e87c,0);
+  if (self != (CpucomCamCmdHandler *)0x0) {
+    self->vtable = 0x105b5524/*ROM*/;
+    cls_1059e87c_delete((cls_1059e87c *)self,0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -61,14 +62,14 @@ void cpucom_cam_cmd_handler_delete(cls_105b5524 *param_1, uint param_2)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
 
-uint32_t cpucom_cam_cmd_handler_init(int param_1, uint32_t param_x1)
+uint32_t cpucom_cam_cmd_handler_init(CpucomCamCmdHandler *self, uint32_t param_x1)
 
 {
   int iVar1;
   
   iVar1 = cpucom_channel_mgr_get_instance();
-  *(uint32_t *)(param_1 + 8) = *(uint32_t *)(iVar1 + 0x28);
-  *(uint32_t *)(param_1 + 0xc) = *(uint32_t *)(iVar1 + 8);
+  self->cam_ch = (void *)(uintptr_t)*(uint32_t *)(iVar1 + 0x28);
+  self->ctrl_ch = (void *)(uintptr_t)*(uint32_t *)(iVar1 + 8);
   return 1;
 }
 
@@ -79,7 +80,7 @@ uint32_t cpucom_cam_cmd_handler_init(int param_1, uint32_t param_x1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t cpucom_cam_cmd_handler_start(uint32_t param_x0, uint32_t param_x1)
+uint32_t cpucom_cam_cmd_handler_start(CpucomCamCmdHandler *self, uint32_t param_x1)
 
 {
   return 1;
@@ -92,10 +93,10 @@ uint32_t cpucom_cam_cmd_handler_start(uint32_t param_x0, uint32_t param_x1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t cpucom_cam_cmd_handler_stop(uint32_t param_1)
+uint32_t cpucom_cam_cmd_handler_stop(CpucomCamCmdHandler *self)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return (uint32_t)(uintptr_t)self;
 }
 
 /* @k10d cpucom_cam_cmd_handler_dispatch @ 0x104972aa
@@ -106,7 +107,7 @@ uint32_t cpucom_cam_cmd_handler_stop(uint32_t param_1)
 /* WARNING: Instruction at (ram,0x10497d18) overlaps instruction at (ram,0x10497d16)
     */
 
-uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,int param_3)
+uint32_t cpucom_cam_cmd_handler_dispatch(CpucomCamCmdHandler *self,uint32_t param_2,int param_3)
 
 {
   struct {
@@ -212,7 +213,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
   puVar18 = auStack_140;
   uVar1 = *(uint8_t *)(param_3 + 0x859);
   settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-  iVar7 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(param_1->field_0xc)), (int)(1));
+  iVar7 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(self->ctrl_ch)), (int)(1));
   bVar5 = false;
   if ((iVar7 == 2) || (iVar7 == 3)) {
     bVar5 = true;
@@ -223,7 +224,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
   switch(uVar1) {
   case 0:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xb0((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xb0((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -236,7 +237,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar13 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
-    iVar7 = cpucom_cam_cmd_0xb1((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
+    iVar7 = cpucom_cam_cmd_0xb1((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -244,7 +245,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     break;
   case 2:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xb2((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xb2((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -265,25 +266,25 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
       iVar17 = iVar17 + -1;
       iVar7 = iVar7 + 5;
     } while (-1 < iVar17);
-    iVar7 = cpucom_cam_cmd_0xd0((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (int)abStack_dc);
+    iVar7 = cpucom_cam_cmd_0xd0((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (int)abStack_dc);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[1],(int)((uint)abStack_dc[0]),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)abStack_dc[1],(int)((uint)abStack_dc[0]),(int)(0),(byte)(puVar18[3]));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, 0);
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[3],(int)((uint)abStack_dc[2]),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)abStack_dc[3],(int)((uint)abStack_dc[2]),(int)(0),(byte)(puVar18[3]));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, 1);
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[5],(int)((uint)abStack_dc[4]),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)abStack_dc[5],(int)((uint)abStack_dc[4]),(int)(0),(byte)(puVar18[3]));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, 2);
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[7],(int)((uint)abStack_dc[6]),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)abStack_dc[7],(int)((uint)abStack_dc[6]),(int)(0),(byte)(puVar18[3]));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, 3);
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)abStack_dc[9],(int)((uint)abStack_dc[8]),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)abStack_dc[9],(int)((uint)abStack_dc[8]),(int)(0),(byte)(puVar18[3]));
     iStack_104 = 4;
     goto LAB_104980cc;
   case 4:
@@ -292,7 +293,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     uVar8 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
     uVar10 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 3);
-    piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
+    piVar16 = (int *)((uintptr_t)(self->cam_ch));
     puVar18[3] = (char)uVar10;
     if (cpucom_cam_cmd_0xb3((CpucomCameraChannel *)(uintptr_t)(piVar16), (char)uVar11,(char)uVar8,(char)uVar9,puVar18[3]) == 0) {
       uStack_f8 = 0x82;
@@ -303,7 +304,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     break;
   case 6:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xb4((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xb4((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -313,7 +314,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     break;
   case 8:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xb5((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xb5((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -323,7 +324,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     break;
   case 9:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xb6((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xb6((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -333,7 +334,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     break;
   case 10:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xb7((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xb7((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -382,7 +383,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     cpucom_d1_packet_set_u32_2((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar11);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0x12);
     cpucom_d1_packet_set_u32_3((CpucomD1Packet *)(uintptr_t)(_cfg_74.auStack_5e), uVar11);
-    iVar7 = cpucom_cam_cmd_0xd1((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (void *)(_cfg_74.auStack_5e));
+    iVar7 = cpucom_cam_cmd_0xd1((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (void *)(_cfg_74.auStack_5e));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -459,16 +460,16 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     _cfg_d2.uStack_b4 = (uint8_t)((uint)uVar11 >> 8);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 9);
     _cfg_d2.uStack_b3 = (char)uVar11;
-    iVar7 = cpucom_cam_cmd_0xd2((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (void *)(_cfg_d2.auStack_d2),(int)&_cfg_b2.uStack_b2);
+    iVar7 = cpucom_cam_cmd_0xd2((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (void *)(_cfg_d2.auStack_d2),(int)&_cfg_b2.uStack_b2);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
     puVar18[3] = _cfg_b2.uStack_b2;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)_cfg_b2.bStack_af,(int)((uint)_cfg_b2.bStack_b0),(int)((uint)_cfg_b2.bStack_b1),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)_cfg_b2.bStack_af,(int)((uint)_cfg_b2.bStack_b0),(int)((uint)_cfg_b2.bStack_b1),(byte)(puVar18[3]));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, 0);
     puVar18[3] = _cfg_b2.uStack_ae;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)_cfg_b2.bStack_ab,(int)((uint)_cfg_b2.bStack_ac),(int)((uint)_cfg_b2.bStack_ad),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)_cfg_b2.bStack_ab,(int)((uint)_cfg_b2.bStack_ac),(int)((uint)_cfg_b2.bStack_ad),(byte)(puVar18[3]));
     iStack_104 = 1;
     goto LAB_104980cc;
   case 0xd:
@@ -529,7 +530,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     abStack_90[4 + (0)] = (byte)((uint)uVar11 >> 8);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 9);
     abStack_90[4 + (1)] = (char)uVar11;
-    iVar7 = cpucom_cam_cmd_0xd3((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (void *)(_cfg_aa.auStack_aa),(int)abStack_90);
+    iVar7 = cpucom_cam_cmd_0xd3((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (void *)(_cfg_aa.auStack_aa),(int)abStack_90);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -553,19 +554,19 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
       bVar3 = abStack_90[iStack_10c];
       bVar4 = abStack_90[iStack_108];
       puVar18[3] = abStack_90[iStack_114];
-      uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
+      uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, iStack_104);
       bVar2 = abStack_90[4 + (iStack_110)];
       bVar3 = abStack_90[4 + (iStack_10c)];
       bVar4 = abStack_90[4 + (iStack_108)];
       puVar18[3] = abStack_90[4 + (iStack_114)];
-      uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
+      uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, iStack_104 + 1);
       bVar2 = abStack_90[8 + (iStack_110)];
       bVar3 = abStack_90[8 + (iStack_10c)];
       bVar4 = abStack_90[8 + (iStack_108)];
       puVar18[3] = abStack_90[8 + (iStack_114)];
-      uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
+      uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
       settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, iStack_104 + 2);
       iStack_104 = iStack_104 + 3;
       iStack_100 = iStack_100 + -1;
@@ -578,7 +579,7 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     bVar3 = abStack_90[12 + (iStack_10c)];
     bVar4 = abStack_90[12 + (iStack_108)];
     puVar18[3] = abStack_90[12 + (iStack_114)];
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)bVar2,(int)((uint)bVar3),(int)((uint)bVar4),(byte)(puVar18[3]));
     goto LAB_104980cc;
   case 0xe:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 2);
@@ -598,21 +599,21 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
     _cfg_74.uStack_6e = (uint8_t)((uint)uVar11 >> 8);
     uVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 4);
     _cfg_74.uStack_6d = (char)uVar11;
-    iVar7 = cpucom_cam_cmd_0xd4((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (void *)(&_cfg_74.uStack_74),(int)&_cfg_74.uStack_6c);
+    iVar7 = cpucom_cam_cmd_0xd4((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (void *)(&_cfg_74.uStack_74),(int)&_cfg_74.uStack_6c);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
     puVar18[3] = _cfg_74.uStack_6c;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)_cfg_74.bStack_69,(int)((uint)_cfg_74.bStack_6a),(int)((uint)_cfg_74.bStack_6b),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)_cfg_74.bStack_69,(int)((uint)_cfg_74.bStack_6a),(int)((uint)_cfg_74.bStack_6b),(byte)(puVar18[3]));
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, 0);
     puVar18[3] = _cfg_74.uStack_68;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)_cfg_74.bStack_65,(int)((uint)_cfg_74.bStack_66),(int)((uint)_cfg_74.bStack_67),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)_cfg_74.bStack_65,(int)((uint)_cfg_74.bStack_66),(int)((uint)_cfg_74.bStack_67),(byte)(puVar18[3]));
     iStack_104 = 1;
     goto LAB_104980cc;
   case 0xf:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
+    piVar16 = (int *)((uintptr_t)(self->cam_ch));
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar7 = cpucom_cam_cmd_0xd5((CpucomCameraChannel *)(uintptr_t)(piVar16), uVar14 & 0xff,(int)&_cfg_74.bStack_64);
     uStack_f8 = 0;
@@ -620,12 +621,12 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
       uStack_f8 = 0x82;
     }
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)_cfg_74.bStack_63,(int)((uint)_cfg_74.bStack_64),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)_cfg_74.bStack_63,(int)((uint)_cfg_74.bStack_64),(int)(0),(byte)(puVar18[3]));
     iStack_104 = 0;
     goto LAB_104980cc;
   case 0x10:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
+    piVar16 = (int *)((uintptr_t)(self->cam_ch));
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar7 = cpucom_cam_cmd_0xd6((CpucomCameraChannel *)(uintptr_t)(piVar16), uVar14 & 0xff,(int)&_cfg_74.bStack_62);
     uStack_f8 = 0;
@@ -633,14 +634,14 @@ uint32_t cpucom_cam_cmd_handler_dispatch(cls_105b5524 *param_1,uint32_t param_2,
       uStack_f8 = 0x82;
     }
     puVar18[3] = 0;
-    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(param_1),(uint)_cfg_74.bStack_61,(int)((uint)_cfg_74.bStack_62),(int)(0),(byte)(puVar18[3]));
+    uVar14 = pack_four_bytes_big_endian_1042b9ee((uint32_t)(uintptr_t)self,(uint)_cfg_74.bStack_61,(int)((uint)_cfg_74.bStack_62),(int)(0),(byte)(puVar18[3]));
     iStack_104 = 0;
 LAB_104980cc:
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar14, iStack_104);
     break;
   case 0x12:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
+    piVar16 = (int *)((uintptr_t)(self->cam_ch));
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar7 = cpucom_cam_cmd_0xb8((CpucomCameraChannel *)(uintptr_t)(piVar16), uVar14 & 0xffff);
     if (iVar7 == 0) {
@@ -654,7 +655,7 @@ LAB_104980cc:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    iVar7 = cpucom_cam_cmd_0xb9((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff));
+    iVar7 = cpucom_cam_cmd_0xb9((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -667,7 +668,7 @@ LAB_104980cc:
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar12 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar13 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
-    iVar7 = cpucom_cam_cmd_0xba((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
+    iVar7 = cpucom_cam_cmd_0xba((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (uint32_t)(uVar14 & 0xffff),(uint32_t)(uVar12 & 0xffff),(uint32_t)(uVar13 & 0xffff));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -677,7 +678,7 @@ LAB_104980cc:
     break;
   case 0x15:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xbb((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xbb((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -685,7 +686,7 @@ LAB_104980cc:
     break;
   case 0x16:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xbc((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xbc((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
     }
@@ -695,7 +696,7 @@ LAB_104980cc:
     break;
   case 0x17:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar7 = cpucom_cam_cmd_0xbd((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)));
+    iVar7 = cpucom_cam_cmd_0xbd((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)));
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -720,7 +721,7 @@ LAB_104980cc:
     cpucom_be16_req_set_u16_6((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 7);
     cpucom_be16_req_set_u16_7((CpucomBe16Req *)(uintptr_t)(_cfg_74.auStack_18), uVar14 & 0xffff);
-    iVar7 = cpucom_cam_cmd_0xbe((CpucomCameraChannel *)(uintptr_t)((int *)(param_1->field_0x8)), (uint)_cfg_74.auStack_18);
+    iVar7 = cpucom_cam_cmd_0xbe((CpucomCameraChannel *)(uintptr_t)((int *)(self->cam_ch)), (uint)_cfg_74.auStack_18);
     uStack_f8 = 0;
     if (iVar7 == 0) {
       uStack_f8 = 0x82;
@@ -729,7 +730,7 @@ LAB_104980cc:
     break;
   case 0x19:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    piVar16 = (int *)((uintptr_t)(param_1->field_0x8));
+    piVar16 = (int *)((uintptr_t)(self->cam_ch));
     uVar14 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar7 = cpucom_cam_cmd_0xbf((CpucomCameraChannel *)(uintptr_t)(piVar16), uVar14 & 0xff);
     uStack_f8 = 0;

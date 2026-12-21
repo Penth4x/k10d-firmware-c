@@ -1,3 +1,8 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "cpucom_packet_base.h"
+
 /* @k10d cpucom_packet_base_new @ 0x10496912
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b5264; returns param_1)
  * unit: 200_menu_event_router (unit names are model-proposed)
@@ -8,15 +13,12 @@
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105b5264; returns param_1
  * @end */
 
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-void cpucom_packet_base_new(cls_105b5264 *obj)
+void cpucom_packet_base_new(CpucomPacketBase *self)
 
 {
-  if ((obj != 0) ||
-     (obj = (cls_105b5264 *)heap_alloc((void *)4), obj != 0)) {
-    obj->field_0x0 = (uint32_t)&DAT_105b5264/*ROM*/;
+  if ((self != 0) ||
+     (self = (CpucomPacketBase *)heap_alloc((void *)4), self != 0)) {
+    self->vtable = (uint32_t)&DAT_105b5264/*ROM*/;
   }
   return;
 }
@@ -26,14 +28,14 @@ void cpucom_packet_base_new(cls_105b5264 *obj)
  * unit: 200_menu_event_router (unit names are model-proposed)
  * @end */
 
-uint32_t * cpucom_packet_base_delete(uint32_t *param_1,uint param_2)
+CpucomPacketBase * cpucom_packet_base_delete(CpucomPacketBase *self,uint param_2)
 
 {
   
-  if ((param_1 != (uint32_t *)0x0) && (*param_1 = (uint32_t)&DAT_105b5264/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (CpucomPacketBase *)0x0) && (self->vtable = (uint32_t)&DAT_105b5264/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cpucom_packet_pack_u16 @ 0x10496952
@@ -48,7 +50,7 @@ uint32_t * cpucom_packet_base_delete(uint32_t *param_1,uint param_2)
  *   16-bit property or state. No other side effects or memory accesses are present.
  * @end */
 
-ushort cpucom_packet_pack_u16(void *param_1,ushort param_2,short param_3)
+ushort cpucom_packet_pack_u16(CpucomPacketBase *self,ushort param_2,short param_3)
 
 {
   return param_3 << 8 | param_2;
@@ -67,7 +69,7 @@ ushort cpucom_packet_pack_u16(void *param_1,ushort param_2,short param_3)
  *   other callees are present.
  * @end */
 
-uint cpucom_packet_pack_u32(void *param_1,uint param_2,int param_3,int param_4,byte param_5)
+uint cpucom_packet_pack_u32(CpucomPacketBase *self,uint param_2,int param_3,int param_4,byte param_5)
 
 {
   return (uint)param_5 << 0x18 | param_4 << 0x10 | param_3 << 8 | param_2;

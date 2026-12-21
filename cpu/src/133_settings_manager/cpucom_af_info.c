@@ -19,7 +19,7 @@ CpucomAfInfo *cpucom_af_info_new(CpucomAfInfo *self)
   if ((self != NULL) ||
       (self = (CpucomAfInfo *)heap_alloc((void *)sizeof(CpucomAfInfo)), self != NULL)) {
     int i;
-    cpucom_packet_base_new((cls_105b5264 *)self);
+    cpucom_packet_base_new((CpucomPacketBase *)self);
     self->vtable = (const vtbl_entry *)&DAT_105a6b04/*ROM*/;
     for (i = 0; i < 12; i++) {
       self->data[i] = 0;
@@ -41,7 +41,7 @@ void cpucom_af_info_delete(CpucomAfInfo *self, uint flags)
 {
   if (self != NULL) {
     self->vtable = (const vtbl_entry *)&DAT_105a6b04/*ROM*/;
-    cpucom_packet_base_delete((uint32_t *)self, 0);
+    cpucom_packet_base_delete((CpucomPacketBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);
     }
@@ -79,7 +79,7 @@ int cpucom_af_info_get_field(CpucomAfInfo *self, int field_idx)
     return (int)(uint)(self->data[byte_off] & DAT_105a5fd0/*ROM*/[row]) >>
            (DAT_105a5fd1/*ROM*/[row] & 0x1fu);
   }
-  val = cpucom_packet_pack_u16(self, (ushort)lo, (ushort)hi);
+  val = cpucom_packet_pack_u16((CpucomPacketBase *)self, (ushort)lo, (ushort)hi);
   return (int)(uint)val;
 }
 
