@@ -621,6 +621,5 @@ uint32_t dcf_host_handler_map_media_type(DcfHostHandler *self)
 DcfHostHandler *dcf_host_handler_post_write(DcfHostHandler *self, uint32_t param_x1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  (void)param_x1;
   return self;
 }
