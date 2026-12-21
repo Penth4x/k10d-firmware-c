@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 uint32_t configure_object_with_mode_flags(int param_1,int param_2,void *param_3)
 
@@ -23,7 +24,7 @@ uint32_t configure_object_with_mode_flags(int param_1,int param_2,void *param_3)
   uint32_t uVar2;
   uint32_t uVar3;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x1c),(void *)param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),(void *)param_2);
   *(uint32_t *)(param_1 + 0x3c) = 0;
   FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   if (*(char *)((int)param_3 + 0x24) == '\0') {

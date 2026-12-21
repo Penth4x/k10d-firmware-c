@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "playback_image_catalog.h"
+#include "async_listener_slot.h"
 
 uint32_t configure_state_block_and_dispatch(int param_1,void *param_2,int param_3,int param_4)
 
@@ -48,7 +49,7 @@ uint32_t configure_state_block_and_dispatch(int param_1,void *param_2,int param_
     }
   }
   else {
-    set_pointer_and_clear_flag((int *)(param_1 + 4),param_2);
+    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 4),param_2);
     uVar1 = invoke_virtual_method_on_object_104bfbea(param_1,param_1,(char *)(param_1 + 0x48c));
   }
   return uVar1;

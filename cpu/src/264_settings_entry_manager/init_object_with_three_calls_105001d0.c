@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_alarm.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d4c70": ignoring multiple overlapping fields */
 
@@ -14,6 +15,6 @@ void init_object_with_three_calls_105001d0(cls_105d4c70 *param_1)
 {
   toggle_pointer_field_flags((uint32_t)param_1);
   rtos_alarm_stop((RtosAlarm *)(&((uint32_t *)&(param_1->field_0x4))[2]));
-  invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,9);
+  async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x1c,0xe00004,9);
   return;
 }

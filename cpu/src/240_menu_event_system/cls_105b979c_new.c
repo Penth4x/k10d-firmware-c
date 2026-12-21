@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_task.h"
+#include "async_listener_slot.h"
 
 uint32_t * cls_105b979c_new(uint32_t *param_1)
 
@@ -22,7 +23,7 @@ uint32_t * cls_105b979c_new(uint32_t *param_1)
     *param_1 = 0x105b979c/*ROM*/;
     param_1[5] = 0x105b97cc/*ROM*/;
     cls_105a2af8_new((cls_105a2af8 *)((param_1 + 6)));
-    cls_1059e288_new((cls_1059e288 *)((param_1 + 8)));
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)((param_1 + 8)));
     param_1[0xe] = 0;
     param_1[0xf] = 0;
   }

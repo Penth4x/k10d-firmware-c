@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d518c": ignoring multiple overlapping fields */
 
@@ -21,7 +22,7 @@ uint32_t conditionally_call_helper_with_magic_guard(cls_105d518c *param_1,int pa
 
 {
   if ((param_2 == -0x7ffffff3) && ((param_3 & 0x8000000d/*SDRAM*/) != 0)) {
-    invoke_virtual_slot_two_104272e4(&param_1->field_0x14,0x1010000,0);
+    async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,0x1010000,0);
   }
   return 0;
 }

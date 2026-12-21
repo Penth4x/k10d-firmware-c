@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void init_object_with_two_fields(int param_1,void *param_2)
 
 {
-  set_pointer_and_clear_flag((int *)(param_1 + 0x14),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),param_2);
   set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffeb,0);
   return;
 }

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void init_struct_with_fields_and_flags(int param_1,void *param_2,uint32_t param_3,int param_4,uint32_t param_5,
                  uint32_t param_6,uint8_t param_7)
@@ -19,7 +20,7 @@ void init_struct_with_fields_and_flags(int param_1,void *param_2,uint32_t param_
 {
   int iVar1;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x1c),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),param_2);
   clear_flag_and_call_subroutine_104c4c74(param_1);
   *(uint32_t *)(param_1 + 0x1e0) = param_3;
   *(uint32_t *)(param_1 + 0x1e4) = param_5;

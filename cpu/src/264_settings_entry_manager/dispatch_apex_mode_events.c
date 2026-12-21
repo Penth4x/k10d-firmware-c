@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_alarm.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d4c70": ignoring multiple overlapping fields */
 
@@ -32,7 +33,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x41 = '\0';
       param_1->field_0x42 = '\0';
       toggle_pointer_field_flags((int)(param_1));
-      invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,0x10);
+      async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x1c,0xe00004,0x10);
     }
     if (param_1->field_0x3c == 1) {
       rtos_alarm_start((RtosAlarm *)&((uint32_t *)&(param_1->field_0x4))[2],5);
@@ -42,7 +43,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
     if (param_1->field_0x3c == 0) {
       FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
       uVar1 = call_virtual_slot_2_with_offset((int)param_1);
-      invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00001,uVar1);
+      async_listener_slot_notify((AsyncListenerSlot *)&param_1->field_0x1c,0xe00001,uVar1);
       set_bit_14_in_ram40030400(param_1->field_0x14 + 0x10,0);
       FUN_10452b14((uint32_t)(param_1->field_0x14), (int)(0));
       FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
@@ -60,7 +61,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x41 = '\0';
       param_1->field_0x42 = '\0';
       toggle_pointer_field_flags((int)(param_1));
-      invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,0x10);
+      async_listener_slot_notify((AsyncListenerSlot *)&param_1->field_0x1c,0xe00004,0x10);
       rtos_alarm_stop((RtosAlarm *)(&((uint32_t *)&(param_1->field_0x4))[2]));
     }
     if ((param_3 & 8) != 0) {
@@ -84,7 +85,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x38 = uVar1;
       toggle_pointer_field_flags((int)(param_1));
       uVar1 = call_virtual_slot_2_with_offset((int)param_1);
-      invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00002,uVar1);
+      async_listener_slot_notify((AsyncListenerSlot *)&param_1->field_0x1c,0xe00002,uVar1);
     }
     if ((param_3 & 0x20) != 0) {
       param_1->field_0x40 = '\0';
@@ -92,7 +93,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       param_1->field_0x42 = '\0';
       toggle_pointer_field_flags((int)(param_1));
       rtos_alarm_stop((RtosAlarm *)(&((uint32_t *)&(param_1->field_0x4))[2]));
-      invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00004,0xd);
+      async_listener_slot_notify((AsyncListenerSlot *)&param_1->field_0x1c,0xe00004,0xd);
     }
     if ((param_3 & 0x40) != 0) {
       param_1->field_0x41 = '\x01';
@@ -111,7 +112,7 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
     param_1->field_0x41 = '\0';
     param_1->field_0x42 = '\0';
     uVar1 = clamp_index_to_fifteen_105015dc((int)(param_1));
-    invoke_virtual_slot_two_104272e4(&param_1->field_0x1c,0xe00003,uVar1);
+    async_listener_slot_notify((AsyncListenerSlot *)&param_1->field_0x1c,0xe00003,uVar1);
     rtos_alarm_stop((RtosAlarm *)(&((uint32_t *)&(param_1->field_0x4))[2]));
   }
   return 0;

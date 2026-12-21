@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void reset_object_fields_and_call_vtable(int param_1)
 
@@ -26,6 +27,6 @@ void reset_object_fields_and_call_vtable(int param_1)
   FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   set_ram_flag_40030001(*(int *)(param_1 + 0x14) + 0x11,0);
   set_bit_14_in_ram40030400(*(int *)(param_1 + 0x14) + 0x10,0);
-  delete_signal_semaphore((int *)(param_1 + 0x1c));
+  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c));
   return;
 }

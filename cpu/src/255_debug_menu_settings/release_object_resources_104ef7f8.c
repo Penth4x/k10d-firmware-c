@@ -15,12 +15,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void release_object_resources_104ef7f8(int param_1)
 
 {
   set_irq_mask_by_channel(*(int *)(param_1 + 0xc),-0x7fffffec,0);
   FUN_1044d0c2((uint32_t)(*(uint32_t *)(param_1 + 0x10)));
-  delete_signal_semaphore((int *)(param_1 + 0x14));
+  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;
 }

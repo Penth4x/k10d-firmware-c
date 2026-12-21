@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "playback_image_catalog.h"
+#include "async_listener_slot.h"
 
 uint32_t update_active_object_state(int param_1,int param_2,uint32_t *param_3,int param_4,uint32_t param_5)
 
@@ -93,7 +94,7 @@ LAB_104c016e:
         uVar7 = (uint)bVar6;
       }
       else {
-        set_pointer_and_clear_flag((int *)(param_1 + 4),(void *)param_2);
+        async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 4),(void *)param_2);
         iVar3 = (uintptr_t)(copy_struct_fields_to_offset_104c2310(*(uint32_t *)(param_1 + 0xfd94)));
         *(uint32_t *)(iVar3 + 0x1b0) = 0;
         uVar2 = (uintptr_t)(copy_struct_fields_to_offset_104c2310(*(uint32_t *)(param_1 + 0xfd94)));

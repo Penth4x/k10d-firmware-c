@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -107,6 +108,6 @@ void poll_display_state_and_dispatch(cls_105b979c *param_1)
       }
     }
 code_r0x104cf4cc:
-    invoke_listener_slot_two((int *)&param_1->field_0x20,*(uint32_t *)((int)&param_1->field_0x20 + 0xc),0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)(int *)&param_1->field_0x20,*(uint32_t *)((int)&param_1->field_0x20 + 0xc),0);
   } while( true );
 }

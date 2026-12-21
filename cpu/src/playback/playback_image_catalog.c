@@ -17,6 +17,7 @@
 #include "fat_geom_req.h"
 #include "sd_file_info.h"
 #include "playback_image_catalog.h"
+#include "async_listener_slot.h"
 
 /* @k10d playback_catalog_instance @ 0x104bcd88
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -197,7 +198,7 @@ uint32_t playback_catalog_dispatch_event(PlaybackImageCatalog *self, int param_2
   set_flg_obj((uint32_t *)(&self->evt_flag),pattern);
   return 0;
 listener:
-  invoke_listener_slot_two((int *)(&self->event_task),param_2,(uint32_t)param_3);
+  async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)(&self->event_task),param_2,(uint32_t)param_3);
   return 0;
 }
 
@@ -2281,7 +2282,7 @@ PlaybackImageCatalog * playback_catalog_new(PlaybackImageCatalog *self)
      (self = (PlaybackImageCatalog *)heap_alloc((void *)sizeof(PlaybackImageCatalog)), puVar3 = puVar2, self != (PlaybackImageCatalog *)0x0)) {
     cls_1059e478_new((uint32_t *)self);
     self->vtable = 0x105b93b8/*ROM*/;
-    cls_1059e288_new(&self->event_task);
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)&self->event_task);
     self->flag_1c = 0;
     self->busy_flag = 0;
     self->ready_1e = 1;
@@ -2428,7 +2429,7 @@ void playback_catalog_delete(PlaybackImageCatalog *self, uint param_2)
     fat_drive_desc_delete(&self->drive_desc, 2);
     sd_file_info_delete(&self->sd_file_info, 2);
     cls_105a2af8_delete(&self->evt_flag,2);
-    cls_1059e288_delete(&self->event_task,2);
+    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&self->event_task,2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)self);

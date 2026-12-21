@@ -21,6 +21,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
 
@@ -28,7 +29,7 @@ void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
   int iVar1;
   uint32_t uVar2;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x14),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),param_2);
   switch(*param_3) {
   case 0:
     uVar2 = 0x800;

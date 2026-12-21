@@ -20,6 +20,7 @@
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_disp_channel.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_disp_channel_new @ 0x10464732
  * name: verified (ROM-verified: CPUCOM DISP channel constructor, vtable 0x105a7a9c, 0x58 bytes)
@@ -170,7 +171,7 @@ uint32_t cpucom_send_transaction(CpucomDispChannel *self, int reply_ctx, int tab
   const uint8_t *src;
   uint j;
 
-  acquired = set_pointer_and_clear_flag(self->lock_obj, (void *)reply_ctx);
+  acquired = async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, (void *)reply_ctx);
   if (acquired) {
     tx_msg = self->tx_msg;
     cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), *(uint8_t *)(table_idx * 2 + 0x105a7a3c/*ROM*/));
@@ -192,7 +193,7 @@ uint32_t cpucom_send_transaction(CpucomDispChannel *self, int reply_ctx, int tab
     cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)reply_ctx);
     cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x10a0001);
     ret = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
-    delete_signal_semaphore(self->lock_obj);
+    async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj);
   }
   return ret;
 }

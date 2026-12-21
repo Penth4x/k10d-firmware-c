@@ -20,6 +20,7 @@
 #include "playback_image_catalog.h"
 #include "cluster_map.h"
 #include "cluster_map2.h"
+#include "async_listener_slot.h"
 
 uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *param_4)
 
@@ -68,7 +69,7 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
     return 0;
   }
   else {
-    set_pointer_and_clear_flag((int *)(param_1 + 4),(void *)param_2);
+    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 4),(void *)param_2);
     return invoke_virtual_method_on_object_104bfb44(param_1,param_1,puVar4);
   }
 }

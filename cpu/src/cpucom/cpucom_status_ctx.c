@@ -15,6 +15,7 @@
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_status_ctx.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_status_ctx_new @ 0x104641c6
  * name: verified (structural evidence: heap_alloc(0x64) when NULL; stores vtable 0x105a7994; returns param_1)
@@ -180,14 +181,14 @@ void cpucom_status_read_buf(CpucomStatusCtx *self, int dst_buf)
   uint8_t *dst;
   uint j;
 
-  acquired = set_pointer_and_clear_flag(self->lock_obj, self->reply_ctx);
+  acquired = async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, self->reply_ctx);
   if (acquired) {
     tx_buf = (uint8_t *)cpucom_get_tx_buf(self);
     dst = (uint8_t *)dst_buf;
     for (j = 0; j < DAT_105a78c1/*ROM*/; j++) {
       dst[j] = tx_buf[j];
     }
-    delete_signal_semaphore(self->lock_obj);
+    async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj);
   }
 }
 
@@ -273,7 +274,7 @@ int cpucom_ctx_resubmit(CpucomStatusCtx *self, void *reply_ctx)
   int ret = 0;
   uint j;
 
-  acquired = set_pointer_and_clear_flag(self->lock_obj, reply_ctx);
+  acquired = async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx);
   if (acquired) {
     tx_msg = self->tx_msg;
     cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a78c0/*ROM*/);
@@ -294,7 +295,7 @@ int cpucom_ctx_resubmit(CpucomStatusCtx *self, void *reply_ctx)
     if (ret == 0) {
       self->dirty_flag = 1;
     }
-    delete_signal_semaphore(self->lock_obj);
+    async_listener_slot_detach((AsyncListenerSlot *)self->lock_obj);
   }
   return ret;
 }

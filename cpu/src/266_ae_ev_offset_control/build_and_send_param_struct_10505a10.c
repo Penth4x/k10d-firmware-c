@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void build_and_send_param_struct_10505a10(int param_1,int param_2,void *param_3,int *param_4)
 
@@ -78,7 +79,7 @@ void build_and_send_param_struct_10505a10(int param_1,int param_2,void *param_3,
   else {
     iVar2 = 0x38;
   }
-  set_pointer_and_clear_flag((int *)(iVar2 + param_1),param_3);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(iVar2 + param_1),param_3);
   if (*param_4 == 0) {
     _cfg_80.uStack_80 = 4;
   }

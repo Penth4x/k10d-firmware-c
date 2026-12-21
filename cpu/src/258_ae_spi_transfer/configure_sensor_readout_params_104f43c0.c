@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t *param_3)
 
@@ -16,7 +17,7 @@ void configure_sensor_readout_params_104f43c0(int param_1,void *param_2,uint32_t
   uint32_t uVar5;
   uint uVar6;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x18),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x18),param_2);
   set_flag_bit_8_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),1);
   set_flag_at_40128302(*(uint32_t *)(param_1 + 0xc),0);
   uVar1 = (uint)*(ushort *)((int)param_3 + 0x1e);

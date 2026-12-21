@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 uint32_t configure_and_start_capture_session(int param_1,int param_2,uint32_t *param_3,int param_4,uint32_t param_5)
 
@@ -77,7 +78,7 @@ uint32_t configure_and_start_capture_session(int param_1,int param_2,uint32_t *p
               uVar6 = (uint)bVar4;
             }
             else {
-              set_pointer_and_clear_flag((int *)(param_1 + 4),(void *)param_2);
+              async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 4),(void *)param_2);
               *piVar5 = iVar1;
               *(uint32_t *)(param_1 + 0x78) = *(uint32_t *)(param_1 + 0x40);
               *(uint32_t *)(param_1 + 0x7c) = *(uint32_t *)(param_1 + 0x22c);

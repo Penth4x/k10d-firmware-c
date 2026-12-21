@@ -10,6 +10,7 @@
 #include "cpucom_channel_base.h"
 #include "cpucom_batt_info.h"
 #include "cpucom_batt_channel.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_batt_copy_hook_noop @ 0x1045ce6c
  * CpucomBattChannel: bare-ret hook invoked before copying cached CpucomBattInfo.
@@ -111,7 +112,7 @@ uint32_t cpucom_batt_send_cmd(CpucomBattChannel *self, void *req_ctx, int cmd_se
   uint32_t ok;
 
   ok = 0;
-  locked = set_pointer_and_clear_flag(self->lock_obj, req_ctx);
+  locked = async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, req_ctx);
   if (locked) {
     ok = 1;
     cpucom_msg_set_byte((void *)self, 0, payload_byte, 0xff);
@@ -125,12 +126,12 @@ uint32_t cpucom_batt_send_cmd(CpucomBattChannel *self, void *req_ctx, int cmd_se
     eventflag_clr_flg(self->event_flg, 1);
     sent = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)(uintptr_t)self->tx_msg));
     if (sent == 0) {
-      invoke_virtual_slot_two_104272e4(self->lock_obj, 0x1020001, 0);
-      invoke_listener_slot_two(self->lock_obj, 0x01020002, 0);
+      async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, 0x1020001, 0);
+      async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, 0x01020002, 0);
     }
     else {
       twai_flg_obj(self->event_flg, 1, (void *)0x0, _DAT_105a2af0/*ROM*/);
-      invoke_virtual_slot_two_104272e4(self->lock_obj, 0x1020001, 1);
+      async_listener_slot_notify((AsyncListenerSlot *)self->lock_obj, 0x1020001, 1);
       ok = 1;
     }
   }
@@ -166,7 +167,7 @@ char cpucom_batt_dispatch_cmd_letter(CpucomBattChannel *self, char cmd_letter)
   if ((matched == 0) || (matched == 1)) {
     rx_buf = (uint32_t)(uintptr_t)cpucom_ch_base_get_rx_buf((CpucomChannelBase *)(uintptr_t)((int)(uintptr_t)self));
     cpucom_batt_update_cached_info(self, (const void *)(uintptr_t)rx_buf);
-    invoke_listener_slot_two(self->lock_obj, 0x01020002, 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01020002, 0);
   }
   set_flg_obj(self->event_flg, 0x2);
   return matched;

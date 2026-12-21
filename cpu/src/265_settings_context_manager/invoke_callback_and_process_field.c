@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void invoke_callback_and_process_field(int param_1)
 
 {
   FUN_1045381c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(2));
-  delete_signal_semaphore((int *)(param_1 + 0x14));
+  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;
 }

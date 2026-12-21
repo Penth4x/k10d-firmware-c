@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *param_4)
 
@@ -79,13 +80,13 @@ void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *para
   uint uStack_90;
   uint uStack_8c;
   if (param_2 == 0) {
-    set_pointer_and_clear_flag((int *)(param_1 + 0x20),param_3);
+    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x20),param_3);
     pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
     uVar6 = read_bounded_array_element_1051d696(pvVar5,4);
     uVar6 = uVar6 | 1;
   }
   else {
-    set_pointer_and_clear_flag((int *)(param_1 + 0x38),param_3);
+    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x38),param_3);
     pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
     uVar6 = read_bounded_array_element_1051d696(pvVar5,4);
     uVar6 = uVar6 | 2;

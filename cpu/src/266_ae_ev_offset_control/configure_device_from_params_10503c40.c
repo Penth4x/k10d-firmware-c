@@ -5,11 +5,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void configure_device_from_params_10503c40(int param_1,int param_2,void *param_3)
 
 {
-  set_pointer_and_clear_flag((int *)(param_1 + 0x14),(void *)param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),(void *)param_2);
   FUN_10456f92((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
   FUN_10456f92((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
   FUN_1045700a((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));

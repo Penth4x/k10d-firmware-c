@@ -16,13 +16,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 uint32_t init_object_and_dispatch_mode(int param_1,int param_2,void *param_3)
 
 {
   uint32_t uVar1;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x1c),(void *)param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),(void *)param_2);
   *(uint32_t *)(param_1 + 0x3c) = 1;
   FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   FUN_10452ce6((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));

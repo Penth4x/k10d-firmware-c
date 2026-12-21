@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -110,6 +111,6 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       process_sensor_readout_buffers((int)(param_1));
       eventflag_clr_flg(&param_1->field_0x34,0x400000);
     }
-    invoke_listener_slot_two((int *)&param_1->field_0x1c,*(uint32_t *)((int)param_1 + 0x210),*(uint32_t *)((int)param_1 + 0x214));
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)(int *)&param_1->field_0x1c,*(uint32_t *)((int)param_1 + 0x210),*(uint32_t *)((int)param_1 + 0x214));
   } while( true );
 }

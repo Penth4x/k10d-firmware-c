@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "playback_image_catalog.h"
+#include "async_listener_slot.h"
 
 void init_object_with_params_104c0a34(int param_1,void *param_2,uint16_t param_3,uint32_t param_4)
 
@@ -36,7 +37,7 @@ void init_object_with_params_104c0a34(int param_1,void *param_2,uint16_t param_3
     }
   }
   else {
-    set_pointer_and_clear_flag((int *)(param_1 + 4),param_2);
+    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 4),param_2);
     invoke_virtual_method_on_object_104bfbea(param_1,param_1,puVar2);
   }
   return;

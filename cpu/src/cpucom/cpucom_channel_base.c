@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_channel_base.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_ch_base_init @ 0x10464d78
  * name: model (proposed by the local model from the decompile, confidence 0.75)
@@ -316,7 +317,7 @@ CpucomChannelBase *cpucom_ch_base_new(CpucomChannelBase *self, uint32_t rx_size,
     self->tx_buf = NULL;
     self->tx_size = tx_size;
     self->tx_msg = NULL;
-    cls_1059e288_new((cls_1059e288 *)(void *)self->lock_obj);
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)self->lock_obj);
     cls_105a2af8_new((cls_105a2af8 *)(void *)self->event_flg);
     self->rx_mutex = NULL;
     self->tx_mutex = NULL;
@@ -369,7 +370,7 @@ void cpucom_ch_base_delete(CpucomChannelBase *self, uint flags)
     self->vtable = 0x105a7bf0u/*ROM*/;
     self->reply_vtable = 0x105a7c80u/*ROM*/;
     cls_105a2af8_delete((cls_105a2af8 *)(void *)self->event_flg, 2);
-    cls_1059e288_delete((cls_1059e288 *)(void *)self->lock_obj, 2);
+    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)self->lock_obj, 2);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)(void *)&self->reply_vtable, 0);
     reset_vtable_and_free_if_flagged_10428264((cls_1059e4e0 *)(void *)self, 0);
     if ((flags & 1u) != 0) {

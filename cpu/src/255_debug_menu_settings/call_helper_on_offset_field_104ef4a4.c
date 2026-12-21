@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105c2e20": ignoring multiple overlapping fields */
 
@@ -20,7 +21,7 @@ uint32_t call_helper_on_offset_field_104ef4a4(cls_105c2e20 *param_1,int param_2)
 
 {
   if (param_2 == -0x7fffffec) {
-    invoke_virtual_slot_two_104272e4((void *)&param_1->field_0x14,0x10d0001,0);
+    async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)&param_1->field_0x14,0x10d0001,0);
   }
   return 0;
 }

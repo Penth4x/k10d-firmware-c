@@ -5,6 +5,7 @@
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_cmd03_channel.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_cmd03_channel_new @ 0x10463e3a
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a7818; returns param_1)
@@ -146,7 +147,7 @@ uint cpucom_cmd03_channel_get_field(CpucomCmd03Channel *self, int field_idx)
 uint32_t cpucom_cmd03_channel_send(CpucomCmd03Channel *self, void *reply_ctx)
 {
   uint32_t ret = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     const uint8_t *tx_buf;
     uint count;
@@ -162,7 +163,7 @@ uint32_t cpucom_cmd03_channel_send(CpucomCmd03Channel *self, void *reply_ctx)
     cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(reply_ctx));
     cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x1080001);
     ret = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
-    delete_signal_semaphore(self->lock_obj);
+    async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj);
   }
   return ret;
 }

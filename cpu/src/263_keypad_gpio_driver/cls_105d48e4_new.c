@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_dispatcher.h"
+#include "async_listener_slot.h"
 
 uint32_t * cls_105d48e4_new(uint32_t *param_1)
 
@@ -25,9 +26,9 @@ uint32_t * cls_105d48e4_new(uint32_t *param_1)
     param_1[4] = 0;
     param_1[5] = 0;
     param_1[6] = 0;
-    cls_1059e288_new((cls_1059e288 *)(param_1 + 7));
-    cls_1059e288_new((cls_1059e288 *)(param_1 + 0xd));
-    cls_1059e288_new((cls_1059e288 *)(param_1 + 0x13));
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 7));
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0xd));
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x13));
     param_1[0x19] = 6;
     param_1[0x1a] = 0;
     param_1[0x1b] = 0;

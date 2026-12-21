@@ -5,6 +5,7 @@
 #include "cpucom_msg.h"
 #include "cpucom_channel_base.h"
 #include "cpucom_fwinfo_channel.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_fwinfo_channel_new @ 0x10464a8c
  * name: verified (structural evidence: heap_alloc(0x48) when NULL; stores vtable 0x105a7b48; returns param_1)
@@ -221,7 +222,7 @@ uint32_t cpucom_fwinfo_get_lo5_byte4(CpucomFwInfoChannel *self)
 uint32_t cpucom_fwinfo_channel_send(CpucomFwInfoChannel *self, void *reply_ctx)
 {
   uint32_t ret = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), uRam105a7b44);
     cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)bRam105a7b45);
@@ -229,7 +230,7 @@ uint32_t cpucom_fwinfo_channel_send(CpucomFwInfoChannel *self, void *reply_ctx)
     cpucom_msg_set_reply_ctx((CpucomMsg *)(uintptr_t)(tx_msg), (void *)(uintptr_t)(reply_ctx));
     cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(tx_msg), 0x10b0001);
     ret = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((int *)(void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)tx_msg));
-    delete_signal_semaphore(self->lock_obj);
+    async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj);
   }
   return ret;
 }

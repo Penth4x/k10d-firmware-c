@@ -12,6 +12,7 @@
 #include "funcs.h"
 #include "irq_dispatcher.h"
 #include "rtos_alarm.h"
+#include "async_listener_slot.h"
 
 uint32_t * cls_105d4c70_new(uint32_t *param_1)
 
@@ -26,7 +27,7 @@ uint32_t * cls_105d4c70_new(uint32_t *param_1)
     param_1[4] = (uintptr_t)(&DAT_105d4cd0/*ROM*/);
     param_1[5] = 0;
     param_1[6] = 0;
-    cls_1059e288_new((cls_1059e288 *)(param_1 + 7));
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 7));
     *(uint16_t *)(param_1 + 0xd) = 0;
     *(uint16_t *)((int)param_1 + 0x36) = 0;
     param_1[0xe] = 2;

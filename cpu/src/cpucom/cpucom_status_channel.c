@@ -32,6 +32,7 @@
 #include "cpucom_af_info.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_status_copy_hook_noop @ 0x1045dd00
  * CpucomStatusChannel: bare-ret hook invoked before copying each cached status packet.
@@ -723,7 +724,7 @@ void cpucom_status_notify_listeners(CpucomStatusChannel *self, int slot_group, u
     }
     if ((self->pending_req_id > 0) &&
         (slot_group == *(const int *)((self->pending_req_id - 1) * 4 + 0x105a5e9c/*ROM*/))) {
-      invoke_listener_slot_two(self->lock_obj, evt_id, 0);
+      async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, evt_id, 0);
     }
   }
 }
@@ -1046,7 +1047,7 @@ int cpucom_status_send_request(CpucomStatusChannel *self, void *req_buf, int cmd
   bool locked;
   int result;
 
-  locked = set_pointer_and_clear_flag(self->lock_obj, req_buf);
+  locked = async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, req_buf);
   result = 0;
   if (locked) {
     self->pending_req_id = cmd_idx + 1;
@@ -1056,7 +1057,7 @@ int cpucom_status_send_request(CpucomStatusChannel *self, void *req_buf, int cmd
     cpucom_msg_set_event_id((CpucomMsg *)(uintptr_t)(self->tx_msg), 0x1030001);
     result = cpucom_ch_base_submit_msg((CpucomChannelBase *)(uintptr_t)((void *)self), (CpucomMsg *)(uintptr_t)((uint32_t)(uintptr_t)self->tx_msg));
     if (result == 0) {
-      delete_signal_semaphore(self->lock_obj);
+      async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj);
     }
   }
   return result;

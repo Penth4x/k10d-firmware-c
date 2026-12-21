@@ -12,6 +12,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "rtos_task.h"
+#include "async_listener_slot.h"
 
 void cls_105b9574_delete(cls_105b9574 *param_1,uint param_2)
 
@@ -24,7 +25,7 @@ void cls_105b9574_delete(cls_105b9574 *param_1,uint param_2)
     gui_size_delete((GuiSize *)(void *)&param_1->field_0xc4, 2);
     gui_size_delete((GuiSize *)(void *)&param_1->field_0x54, 2);
     cls_105a2af8_delete(&param_1->field_0x34,2);
-    cls_1059e288_delete((cls_1059e288 *)&param_1->field_0x1c,2);
+    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x1c,2);
     reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
     rtos_task_delete((RtosTask *)(&param_1->field_0x4),0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);

@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "irq_dispatcher.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d40b0": ignoring multiple overlapping fields */
 
@@ -20,7 +21,7 @@ void cls_105d40b0_delete(cls_105d40b0 *param_1,uint param_2)
   if (param_1 != (cls_105d40b0 *)0x0) {
     param_1->field_0x0 = (uintptr_t)((void *)0x105d40b0/*ROM*/);
     ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d40e0/*ROM*/);
-    cls_1059e288_delete((cls_1059e288 *)&param_1->field_0x14,2);
+    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,2);
     irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
     reset_vtable_and_free_if_flagged_10428264(&param_1->base_1059e4e0,0);
     if ((param_2 & 1) != 0) {

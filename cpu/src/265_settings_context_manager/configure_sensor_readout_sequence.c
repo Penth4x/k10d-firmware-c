@@ -16,13 +16,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 uint32_t configure_sensor_readout_sequence(int param_1,void *param_2,uint32_t *param_3)
 
 {
   int iVar1;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x1c),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),param_2);
   *(uint32_t *)(param_1 + 0x3c) = 2;
   FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
   FUN_10452ce6((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d4e80": ignoring multiple overlapping fields */
 
@@ -23,7 +24,7 @@ uint32_t call_helper_and_write_result(cls_105d4e80 *param_1,int param_2)
   
   if (param_2 == -0x7fffffed) {
     uVar1 = clamp_status_to_range((int)param_1);
-    invoke_virtual_slot_two_104272e4(&param_1->field_0x14,0x20001,uVar1);
+    async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,0x20001,uVar1);
   }
   return 0;
 }

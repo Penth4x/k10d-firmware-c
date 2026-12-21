@@ -16,11 +16,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void init_object_with_four_calls_104ef7b8(int param_1,int param_2,void *param_3)
 
 {
-  set_pointer_and_clear_flag((int *)(param_1 + 0x14),(void *)param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),(void *)param_2);
   write_exposure_params_to_mmio(param_1,param_3);
   set_irq_enable_bit(*(int *)(param_1 + 0xc),-0x7fffffec,0);
   FUN_1044d0aa((uint32_t)(*(uint32_t *)(param_1 + 0x10)));

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void init_object_with_params_104c45a0(int param_1,void *param_2,uint32_t param_3,int param_4,uint32_t param_5,
                  uint32_t param_6,uint32_t param_7,uint32_t param_8,uint32_t param_9,
@@ -13,7 +14,7 @@ void init_object_with_params_104c45a0(int param_1,void *param_2,uint32_t param_3
 {
   int iVar1;
   
-  set_pointer_and_clear_flag((int *)(param_1 + 0x1c),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),param_2);
   clear_flag_and_call_subroutine_104c4c74(param_1);
   *(uint32_t *)(param_1 + 0x50) = param_3;
   iVar1 = 8;

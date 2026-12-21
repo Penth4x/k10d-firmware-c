@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void imgp_c_start_and_ack(int param_1)
 
@@ -26,6 +27,6 @@ void imgp_c_start_and_ack(int param_1)
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   uVar2 = read_bounded_array_element_1051d696(pvVar1,7);
   update_camera_state_flags(pvVar1,7,uVar2 & 0xfffffffb);
-  delete_signal_semaphore((int *)(param_1 + 0x4c));
+  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x4c));
   return;
 }

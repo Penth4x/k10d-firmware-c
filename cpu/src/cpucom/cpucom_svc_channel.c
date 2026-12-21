@@ -6,6 +6,7 @@
 #include "cpucom_channel_base.h"
 #include "cpucom_svc_channel.h"
 #include "service_ctrl.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_svc_channel_new @ 0x10461d96
  * name: verified (ROM-verified: CPUCOM SVC channel constructor, vtable 0x105a7320, 0x48 bytes)
@@ -84,7 +85,7 @@ int cpucom_svc_read_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, int
   int chunk_idx = 0;
   int ok = 0;
   
-  bool bval4 = set_pointer_and_clear_flag(self->lock_obj, reply_ctx);
+  bool bval4 = async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, reply_ctx);
   if (bval4) {
     const EepromTransferReq *req = (const EepromTransferReq *)req_ptr;
     int offset = req->offset;
@@ -131,7 +132,7 @@ int cpucom_svc_read_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, int
         offset += 64;
       } while (chunk_idx < total_chunks * 64);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050001, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, 0x01050001, ok != 0);
   }
   return ok;
 }
@@ -150,7 +151,7 @@ int cpucom_svc_write_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, in
   int chunk_idx = 0;
   int ok = 0;
   
-  bool bval4 = set_pointer_and_clear_flag(self->lock_obj, reply_ctx);
+  bool bval4 = async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx);
   if (bval4) {
     const EepromTransferReq *req = (const EepromTransferReq *)req_ptr;
     int offset = req->offset;
@@ -198,7 +199,7 @@ int cpucom_svc_write_companion_chunk(CpucomSvcChannel *self, void *reply_ctx, in
         offset += 64;
       } while (chunk_idx < total_chunks * 64);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050002, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01050002, ok != 0);
   }
   return ok;
 }
@@ -217,7 +218,7 @@ int cpucom_svc_read_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint *
   int chunk_idx = 0;
   int ok = 0;
   
-  bool bval7 = set_pointer_and_clear_flag(self->lock_obj, reply_ctx);
+  bool bval7 = async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx);
   if (bval7) {
     const EepromTransferReq *req = (const EepromTransferReq *)req_ptr;
     int offset = req->offset;
@@ -266,7 +267,7 @@ int cpucom_svc_read_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint *
         chunk_idx += 64;
       } while (chunk_idx < total_chunks * 64);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050003, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01050003, ok != 0);
   }
   return ok;
 }
@@ -278,7 +279,7 @@ int cpucom_svc_read_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint *
 int cpucom_svc_write_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint *req_ptr, int is_lens)
 {
   int ok = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     const EepromTransferReq *req = (const EepromTransferReq *)req_ptr;
     uint offset = (uint)req->offset;
     uint remaining = (uint)req->size;
@@ -327,7 +328,7 @@ int cpucom_svc_write_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint 
         src_off += 0x40;
       } while (chunk_idx < total_chunks);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050004, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01050004, ok != 0);
   }
   return ok;
 }
@@ -350,7 +351,7 @@ int cpucom_svc_write_eeprom_chunk(CpucomSvcChannel *self, void *reply_ctx, uint 
 int cpucom_svc_cmd_0x64(CpucomSvcChannel *self, void *reply_ctx)
 {
   int ok = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a7304/*ROM*/);
     cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a7305/*ROM*/);
@@ -362,7 +363,7 @@ int cpucom_svc_cmd_0x64(CpucomSvcChannel *self, void *reply_ctx)
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050005, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01050005, ok != 0);
   }
   return ok;
 }
@@ -386,7 +387,7 @@ int cpucom_svc_cmd_0x64(CpucomSvcChannel *self, void *reply_ctx)
 int cpucom_svc_cmd_0x65(CpucomSvcChannel *self, void *reply_ctx)
 {
   int ok = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a7306/*ROM*/);
     cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a7307/*ROM*/);
@@ -398,7 +399,7 @@ int cpucom_svc_cmd_0x65(CpucomSvcChannel *self, void *reply_ctx)
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050006, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01050006, ok != 0);
   }
   return ok;
 }
@@ -410,7 +411,7 @@ int cpucom_svc_cmd_0x65(CpucomSvcChannel *self, void *reply_ctx)
 int cpucom_svc_cmd_0x66(CpucomSvcChannel *self, void *reply_ctx)
 {
   int ok = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_cmd((CpucomMsg *)(uintptr_t)(tx_msg), DAT_105a7308/*ROM*/);
     cpucom_msg_set_data_len((CpucomMsg *)(uintptr_t)(tx_msg), (uint)DAT_105a7309/*ROM*/);
@@ -422,7 +423,7 @@ int cpucom_svc_cmd_0x66(CpucomSvcChannel *self, void *reply_ctx)
     if (ok != 0) {
       twai_flg_obj(self->event_flg, 3, (void *)0x0, _DAT_105a2af0/*ROM*/);
     }
-    invoke_listener_slot_two(self->lock_obj, 0x01050007, ok != 0);
+    async_listener_slot_dispatch_and_release((AsyncListenerSlot *)self->lock_obj, 0x01050007, ok != 0);
   }
   return ok;
 }

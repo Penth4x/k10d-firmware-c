@@ -8,6 +8,7 @@
 #include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
 #include "cpucom_cam_cmd_handler.h"
+#include "async_listener_slot.h"
 
 /* @k10d cpucom_cam_channel_new @ 0x10462b3a
  * name: verified (structural evidence: heap_alloc(0x48) when NULL; stores vtable 0x105a7640; returns param_1)
@@ -1882,7 +1883,7 @@ uint32_t cpucom_cam_noop_stub(uint32_t arg)
 int cpucom_cam_send_cmd(CpucomCameraChannel *self, void *reply_ctx, int cmd_idx, void *tx_data, int rx_buf)
 {
   int ok = 0;
-  if (set_pointer_and_clear_flag(self->lock_obj, reply_ctx)) {
+  if (async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj, reply_ctx)) {
     int tbl_off = cmd_idx * 2;
     void *tx_msg = self->tx_msg;
     cpucom_msg_set_bytes(self, tx_data, (int)DAT_105a73c9[tbl_off]);
@@ -1901,7 +1902,7 @@ int cpucom_cam_send_cmd(CpucomCameraChannel *self, void *reply_ctx, int cmd_idx,
                  DAT_105a7467[*(int *)(DAT_105a7504/*ROM*/ + cmd_idx * 4) * 2]);
       }
     }
-    delete_signal_semaphore(self->lock_obj);
+    async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)self->lock_obj);
   }
   return ok;
 }

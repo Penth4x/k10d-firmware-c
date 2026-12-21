@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t *param_3)
 
@@ -36,7 +37,7 @@ void configure_sensor_readout_params_104f3de0(int param_1,void *param_2,uint32_t
   uint uVar5;
   uint uVar6;
   uint32_t uVar7;
-  set_pointer_and_clear_flag((int *)(param_1 + 0x18),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x18),param_2);
   pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
   update_camera_state_flags(pvVar4,3,1);
   set_flag_bit_8_in_dat_40128202(*(uint32_t *)(param_1 + 0xc),0);

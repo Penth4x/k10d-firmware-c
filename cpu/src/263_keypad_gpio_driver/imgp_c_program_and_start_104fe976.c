@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
 
@@ -25,7 +26,7 @@ void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
   
   
   puVar8_h = (uint16_t *)auStack_14;
-  set_pointer_and_clear_flag((int *)(param_1 + 0x4c),param_2);
+  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x4c),param_2);
   pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
   uVar6 = read_bounded_array_element_1051d696(pvVar5,7);
   update_camera_state_flags(pvVar5,7,uVar6 | 4);

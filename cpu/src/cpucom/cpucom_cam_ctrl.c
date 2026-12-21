@@ -17,6 +17,7 @@
 #include "screen_manager_holder.h"
 #include "screen_manager.h"
 #include "cpucom_cam_ctrl.h"
+#include "async_listener_slot.h"
 
 /* @k10d cls_105b9274_new @ 0x104b785a
  * name: verified (structural evidence: heap_alloc(0x50) when NULL; stores vtable 0x105b9274; returns param_1)
@@ -44,7 +45,7 @@ CpucomCamCtrl *cpucom_cam_ctrl_new(CpucomCamCtrl *self)
     self->status_ch = (CpucomStatusChannel *)0x0;
     self->status_ctx = (CpucomStatusCtx *)0x0;
     cls_105a2af8_new(&self->evt_flag);
-    cls_1059e288_new(&self->lock);
+    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)&self->lock);
     self->tx_buf = (void *)0x0;
     self->rx_buf = (void *)0x0;
     self->mode_pairs[0][0] = 0;
@@ -70,7 +71,7 @@ void cpucom_cam_ctrl_delete(CpucomCamCtrl *self, uint param_2)
     self->vtable_00 = (uintptr_t)((void *)0x105b9274/*ROM*/);
     self->vtable_04 = 0x105b92b4/*ROM*/;
     self->vtable_08 = 0x105b92cc/*ROM*/;
-    cls_1059e288_delete(&self->lock, 2);
+    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&self->lock, 2);
     cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
     reset_vtable_and_free_if_owned_10428142((cls_1059e458 *)&self->vtable_08, 0);
     reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)&self->vtable_04, 0);
@@ -169,7 +170,7 @@ uint32_t cpucom_cam_ctrl_on_event(CpucomCamCtrl *self,int param_2)
     }
     else {
       if (param_2 == 0x1040013) {
-        invoke_listener_slot_two((int *)&self->lock,0x01140002,0);
+        async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(AsyncListenerSlot *)(int *)&self->lock,0x01140002,0);
         return 0;
       }
       if (param_2 < 0x1040014) {
@@ -177,7 +178,7 @@ uint32_t cpucom_cam_ctrl_on_event(CpucomCamCtrl *self,int param_2)
           if ((param_2 != 0x1040011) && (param_2 != 0x1040012)) {
             return 0;
           }
-          invoke_listener_slot_two((int *)&self->lock,0x01140001,0);
+          async_listener_slot_dispatch_and_release((AsyncListenerSlot *)(int *)&self->lock,0x01140001,0);
           return 0;
         }
       }
@@ -241,7 +242,7 @@ int cpucom_cam_ctrl_send_ctrl_72_77(CpucomCamCtrl *self,int param_2)
   int iVar3;
   
   pvVar2 = (void *)&self->vtable_04;
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,pvVar2);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(int *)&self->lock,pvVar2);
   iVar3 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -254,7 +255,7 @@ int cpucom_cam_ctrl_send_ctrl_72_77(CpucomCamCtrl *self,int param_2)
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar3;
 }
@@ -275,7 +276,7 @@ int cpucom_cam_ctrl_dispatch_sr_cmd(CpucomCamCtrl *self,int param_2,int param_3)
   uint32_t *puVar5;
   
   pvVar4 = (void *)&self->vtable_04;
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,pvVar4);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,pvVar4);
   if (!bVar3) {
     return 0;
   }
@@ -301,7 +302,7 @@ int cpucom_cam_ctrl_dispatch_sr_cmd(CpucomCamCtrl *self,int param_2,int param_3)
     twai_flg_obj(puVar5,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
 LAB_104b7cbc:
-  delete_signal_semaphore((int *)&self->lock);
+  async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   return iVar1;
 }
 
@@ -327,7 +328,7 @@ int cpucom_cam_ctrl_send_ctrl_78_7a(CpucomCamCtrl *self,void *param_2,int param_
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,param_2);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,param_2);
   iVar2 = 0;
   if (!bVar1) {
     return 0;
@@ -349,7 +350,7 @@ int cpucom_cam_ctrl_send_ctrl_78_7a(CpucomCamCtrl *self,void *param_2,int param_
   bVar1 = iVar2 == 0;
 LAB_104b7d4a:
   if (bVar1) {
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   else {
     twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
@@ -419,7 +420,7 @@ int cpucom_cam_ctrl_dispatch_ctx_req(CpucomCamCtrl *self,int param_2,int param_3
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (!bVar1) {
     return 0;
@@ -458,7 +459,7 @@ LAB_104b7f28:
   if (!bVar1) {
     twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
   }
-  delete_signal_semaphore((int *)&self->lock);
+  async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   return iVar2;
 }
 
@@ -486,7 +487,7 @@ uint32_t cpucom_cam_ctrl_read_cmd03_status(CpucomCamCtrl *self,uint8_t *param_2,
   uint uVar1;
   uint8_t uVar4;
   
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   if (bVar3) {
     if (param_4 == 0) {
       uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(2));
@@ -518,7 +519,7 @@ uint32_t cpucom_cam_ctrl_read_cmd03_status(CpucomCamCtrl *self,uint8_t *param_2,
     cpucom_cmd03_param_set_bits_6_7((CpucomCmd03Param *)(uintptr_t)((int)(param_3)), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
     uVar4 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(4));
     *param_2 = uVar4;
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return 1;
 }
@@ -554,7 +555,7 @@ int cpucom_cam_ctrl_config_cmd03(CpucomCamCtrl *self,uint32_t param_2,void *para
   int iStack_30;
   
   iStack_30 = 0;
-  bVar7 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar7 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   if (bVar7) {
     if (param_4 == 0) {
       cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(0),(uint)(0));
@@ -592,7 +593,7 @@ int cpucom_cam_ctrl_config_cmd03(CpucomCamCtrl *self,uint32_t param_2,void *para
     if (iStack_30 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iStack_30;
 }
@@ -619,7 +620,7 @@ int cpucom_cam_ctrl_disp2f_01_a(CpucomCamCtrl *self,uint8_t param_2)
   int iVar2;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = param_2;
@@ -628,7 +629,7 @@ int cpucom_cam_ctrl_disp2f_01_a(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -654,7 +655,7 @@ int cpucom_cam_ctrl_disp1f_1f(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -662,7 +663,7 @@ int cpucom_cam_ctrl_disp1f_1f(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -689,7 +690,7 @@ int cpucom_cam_ctrl_disp2f_01_b(CpucomCamCtrl *self,uint8_t param_2)
   int iVar2;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = param_2;
@@ -698,7 +699,7 @@ int cpucom_cam_ctrl_disp2f_01_b(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -727,7 +728,7 @@ int cpucom_cam_ctrl_disp1f_03(CpucomCamCtrl *self,uint8_t param_2,uint8_t param_
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     get_or_init_heap_block();
@@ -738,7 +739,7 @@ int cpucom_cam_ctrl_disp1f_03(CpucomCamCtrl *self,uint8_t param_2,uint8_t param_
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -766,7 +767,7 @@ int cpucom_cam_ctrl_disp2f_0e(CpucomCamCtrl *self,uint32_t param_2)
   int iVar2;
   uint8_t auStack_a[2];
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     auStack_a[0] = (uint8_t)((uint)param_2 >> 8);
@@ -776,7 +777,7 @@ int cpucom_cam_ctrl_disp2f_0e(CpucomCamCtrl *self,uint32_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -806,7 +807,7 @@ int cpucom_cam_ctrl_disp2f_param(CpucomCamCtrl *self,uint32_t param_2)
   int iVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar3 = 0;
   if (bVar1) {
     uStack_9 = 0;
@@ -843,7 +844,7 @@ int cpucom_cam_ctrl_disp2f_param(CpucomCamCtrl *self,uint32_t param_2)
     if (iVar3 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar3;
 }
@@ -871,7 +872,7 @@ uint32_t cpucom_cam_ctrl_query_body_status(CpucomCamCtrl *self)
   uint32_t uVar5;
   cls_105a6d8c acStack_24 [7];
   
-  bVar4 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar4 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   uVar5 = 0;
   if (bVar4) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
@@ -880,7 +881,7 @@ uint32_t cpucom_cam_ctrl_query_body_status(CpucomCamCtrl *self)
     iVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xd);
     iVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0xe);
     uVar5 = cpucom_cam_ctrl_mode_params_to_idx(self,iVar1,iVar2,iVar3);
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   }
   return uVar5;
@@ -908,7 +909,7 @@ int cpucom_cam_ctrl_disp2f_0c(CpucomCamCtrl *self,uint8_t param_2)
   int iVar2;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = param_2;
@@ -917,7 +918,7 @@ int cpucom_cam_ctrl_disp2f_0c(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -946,7 +947,7 @@ int cpucom_cam_ctrl_disp2f_0d(CpucomCamCtrl *self,uint param_2)
   int iVar4;
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     uVar1 = get_or_init_heap_block();
@@ -957,7 +958,7 @@ int cpucom_cam_ctrl_disp2f_0d(CpucomCamCtrl *self,uint param_2)
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -982,7 +983,7 @@ int cpucom_cam_ctrl_disp1f_2d(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -990,7 +991,7 @@ int cpucom_cam_ctrl_disp1f_2d(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1023,7 +1024,7 @@ int cpucom_cam_ctrl_disp2f_07(CpucomCamCtrl *self,uint32_t param_2,uint32_t para
   cls_105a6d8c acStack_28 [7];
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_28));
@@ -1036,7 +1037,7 @@ int cpucom_cam_ctrl_disp2f_07(CpucomCamCtrl *self,uint32_t param_2,uint32_t para
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_28), 2);
   }
   return iVar4;
@@ -1064,7 +1065,7 @@ int cpucom_cam_ctrl_disp1f_2f(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1072,7 +1073,7 @@ int cpucom_cam_ctrl_disp1f_2f(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1099,7 +1100,7 @@ int cpucom_cam_ctrl_disp1f_05(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1107,7 +1108,7 @@ int cpucom_cam_ctrl_disp1f_05(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1133,7 +1134,7 @@ int cpucom_cam_ctrl_disp1f_29(CpucomCamCtrl *self,int param_2,int param_3)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     bVar1 = false;
@@ -1145,7 +1146,7 @@ int cpucom_cam_ctrl_disp1f_29(CpucomCamCtrl *self,int param_2,int param_3)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1174,7 +1175,7 @@ int cpucom_cam_ctrl_disp2f_var_a(CpucomCamCtrl *self,uint8_t param_2,int param_3
   uint uVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     if (param_3 == 1) {
@@ -1189,7 +1190,7 @@ int cpucom_cam_ctrl_disp2f_var_a(CpucomCamCtrl *self,uint8_t param_2,int param_3
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1219,7 +1220,7 @@ int cpucom_cam_ctrl_disp2f_var_b(CpucomCamCtrl *self,uint32_t param_2,uint32_t p
   uint uVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     uStack_9 = cpucom_cam_ctrl_mode_flags_to_code(self,param_2,param_3);
@@ -1232,7 +1233,7 @@ int cpucom_cam_ctrl_disp2f_var_b(CpucomCamCtrl *self,uint32_t param_2,uint32_t p
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1261,7 +1262,7 @@ int cpucom_cam_ctrl_disp2f_var_c(CpucomCamCtrl *self,uint8_t param_2,int param_3
   uint uVar3;
   uint8_t uStack_9;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     if (param_3 == 1) {
@@ -1276,7 +1277,7 @@ int cpucom_cam_ctrl_disp2f_var_c(CpucomCamCtrl *self,uint8_t param_2,int param_3
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1305,7 +1306,7 @@ int cpucom_cam_ctrl_disp1f_02_payload(CpucomCamCtrl *self,uint param_2,int param
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1325,7 +1326,7 @@ int cpucom_cam_ctrl_disp1f_02_payload(CpucomCamCtrl *self,uint param_2,int param
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -1356,7 +1357,7 @@ int cpucom_cam_ctrl_disp1f_10_11(CpucomCamCtrl *self,ushort param_2,ushort param
   uint8_t uStack_9;
   
   pvVar5 = (void *)&self->vtable_04;
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,pvVar5);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,pvVar5);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1379,7 +1380,7 @@ int cpucom_cam_ctrl_disp1f_10_11(CpucomCamCtrl *self,ushort param_2,ushort param
     if (iVar4 != 0) {
       twai_flg_obj(puVar3,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -1409,7 +1410,7 @@ int cpucom_cam_ctrl_disp1f_10(CpucomCamCtrl *self,ushort param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1424,7 +1425,7 @@ int cpucom_cam_ctrl_disp1f_10(CpucomCamCtrl *self,ushort param_2,int param_3)
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -1454,7 +1455,7 @@ int cpucom_cam_ctrl_disp1f_11(CpucomCamCtrl *self,ushort param_2,int param_3)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     uVar1 = get_or_init_heap_block();
@@ -1469,7 +1470,7 @@ int cpucom_cam_ctrl_disp1f_11(CpucomCamCtrl *self,ushort param_2,int param_3)
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -1498,7 +1499,7 @@ int cpucom_cam_ctrl_disp1f_38_param(CpucomCamCtrl *self,uint param_2,int param_3
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     if (param_2 != 0) {
@@ -1515,7 +1516,7 @@ int cpucom_cam_ctrl_disp1f_38_param(CpucomCamCtrl *self,uint param_2,int param_3
         twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
       }
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -1550,7 +1551,7 @@ int cpucom_cam_ctrl_disp2f_02_ae(CpucomCamCtrl *self,uint param_2,uint param_3)
   uint8_t uStack_9;
   
   puVar5 = auStack_68;
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_3c));
@@ -1568,7 +1569,7 @@ int cpucom_cam_ctrl_disp2f_02_ae(CpucomCamCtrl *self,uint param_2,uint param_3)
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_20),2);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_3c), 2);
   }
@@ -1605,7 +1606,7 @@ int cpucom_cam_ctrl_disp2f_03_ae(CpucomCamCtrl *self,int param_2,uint param_3,in
   cls_105a6d8c acStack_24 [7];
   
   puVar5 = auStack_70;
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_38));
@@ -1625,7 +1626,7 @@ int cpucom_cam_ctrl_disp2f_03_ae(CpucomCamCtrl *self,int param_2,uint param_3,in
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_38),2);
   }
@@ -1660,7 +1661,7 @@ int cpucom_cam_ctrl_disp2f_04_body(CpucomCamCtrl *self,short param_2,short param
   cls_105a6d8c acStack_28 [7];
   uint8_t uStack_9;
   
-  bVar3 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar3 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar3) {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_28));
@@ -1674,7 +1675,7 @@ int cpucom_cam_ctrl_disp2f_04_body(CpucomCamCtrl *self,short param_2,short param
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_28), 2);
   }
   return iVar4;
@@ -1701,7 +1702,7 @@ int cpucom_cam_ctrl_disp1f_27(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1709,7 +1710,7 @@ int cpucom_cam_ctrl_disp1f_27(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1736,7 +1737,7 @@ int cpucom_cam_ctrl_disp1f_04(CpucomCamCtrl *self,uint8_t param_2)
   uint8_t uVar3;
   int iVar4;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar4 = 0;
   if (bVar2) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1746,7 +1747,7 @@ int cpucom_cam_ctrl_disp1f_04(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar4 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar4;
 }
@@ -1775,7 +1776,7 @@ uint32_t cpucom_cam_ctrl_query_ae_info(CpucomCamCtrl *self)
   uint32_t uVar3;
   cls_105a6abc acStack_1c [5];
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   uVar3 = 8;
   if (bVar2) {
     cpucom_ae_info_new((CpucomAeInfo *)(acStack_1c));
@@ -1783,7 +1784,7 @@ uint32_t cpucom_cam_ctrl_query_ae_info(CpucomCamCtrl *self)
     uVar3 = get_or_init_heap_block();
     uVar1 = cpucom_ae_info_get_field((CpucomAeInfo *)(acStack_1c),0x17);
     uVar3 = FUN_1045b0aa((uint32_t)(uVar3), (uint32_t)(uVar1 & 0xff));
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
     cpucom_ae_info_delete((CpucomAeInfo *)(acStack_1c),2);
   }
   return uVar3;
@@ -1810,7 +1811,7 @@ int cpucom_cam_ctrl_disp1f_06(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1818,7 +1819,7 @@ int cpucom_cam_ctrl_disp1f_06(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1844,7 +1845,7 @@ int cpucom_cam_ctrl_disp1f_28(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1852,7 +1853,7 @@ int cpucom_cam_ctrl_disp1f_28(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1881,7 +1882,7 @@ int cpucom_cam_ctrl_disp2f_03(CpucomCamCtrl *self,int param_2,uint8_t param_3)
   int iVar2;
   uint8_t auStack_a[2];
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     auStack_a[1] = param_2 != 0;
@@ -1891,7 +1892,7 @@ int cpucom_cam_ctrl_disp2f_03(CpucomCamCtrl *self,int param_2,uint8_t param_3)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1920,7 +1921,7 @@ int cpucom_cam_ctrl_disp2f_02(CpucomCamCtrl *self,uint32_t param_2)
   uint32_t uStack_4;
   
   uStack_4 = param_2;
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1929,7 +1930,7 @@ int cpucom_cam_ctrl_disp2f_02(CpucomCamCtrl *self,uint32_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1955,7 +1956,7 @@ int cpucom_cam_ctrl_disp1f_02(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1963,7 +1964,7 @@ int cpucom_cam_ctrl_disp1f_02(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -1990,7 +1991,7 @@ int cpucom_cam_ctrl_disp1f_38(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -1998,7 +1999,7 @@ int cpucom_cam_ctrl_disp1f_38(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -2024,7 +2025,7 @@ int cpucom_cam_ctrl_disp1f_39(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -2032,7 +2033,7 @@ int cpucom_cam_ctrl_disp1f_39(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -2058,7 +2059,7 @@ int cpucom_cam_ctrl_disp1f_2e(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -2066,7 +2067,7 @@ int cpucom_cam_ctrl_disp1f_2e(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -2093,7 +2094,7 @@ int cpucom_cam_ctrl_disp1f_0e(CpucomCamCtrl *self,uint8_t param_2)
   bool bVar1;
   int iVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar2 = 0;
   if (bVar1) {
     eventflag_clr_flg((uint32_t *)&self->evt_flag,1);
@@ -2101,7 +2102,7 @@ int cpucom_cam_ctrl_disp1f_0e(CpucomCamCtrl *self,uint8_t param_2)
     if (iVar2 != 0) {
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar2;
 }
@@ -2555,13 +2556,13 @@ uint32_t cpucom_cam_ctrl_disp05_rx(CpucomCamCtrl *self,uint32_t param_2,uint32_t
   bool bVar1;
   uint32_t uVar2;
   
-  bVar1 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar1 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   uVar2 = 0;
   if (bVar1) {
     cpucom_cam_ctrl_copy_tx_padded(self,param_2,(uint32_t)(uintptr_t)self->rx_buf,param_3);
     uVar2 = cpucom_disp_send_cmd_0x05(self->disp_ch,(char *)&self->vtable_04,self->rx_buf)
     ;
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return uVar2;
 }
@@ -2581,7 +2582,7 @@ int cpucom_cam_ctrl_disp06_settings(CpucomCamCtrl *self,int param_2)
   uint32_t uVar3;
   int iVar5;
   
-  bVar4 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar4 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   iVar5 = 0;
   if (bVar4) {
     pvVar2 = (void *)heap_alloc_2(_DAT_80048314/*SDRAM*/);
@@ -2609,7 +2610,7 @@ int cpucom_cam_ctrl_disp06_settings(CpucomCamCtrl *self,int param_2)
       twai_flg_obj((uint32_t *)&self->evt_flag,1,(void *)0x0,_DAT_105a2af0/*ROM*/);
     }
     heap_free_2((void *)pvVar2);
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return iVar5;
 }
@@ -2638,7 +2639,7 @@ uint32_t cpucom_cam_ctrl_apply_setting_deps(CpucomCamCtrl *self,void *param_2)
   int iVar3;
   int iStack_10;
   
-  bVar2 = set_pointer_and_clear_flag((int *)&self->lock,(char *)&self->vtable_04);
+  bVar2 = async_listener_slot_attach((AsyncListenerSlot *)(int *)&self->lock,(char *)&self->vtable_04);
   if (bVar2) {
     iStack_10 = 1;
     iVar3 = 0;
@@ -2707,7 +2708,7 @@ uint32_t cpucom_cam_ctrl_apply_setting_deps(CpucomCamCtrl *self,void *param_2)
       if (iStack_10 < 0) break;
       iVar3 = iVar3 + 0x50;
     }
-    delete_signal_semaphore((int *)&self->lock);
+    async_listener_slot_detach((AsyncListenerSlot *)(int *)&self->lock);
   }
   return 0;
 }

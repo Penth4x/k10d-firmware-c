@@ -3194,12 +3194,6 @@ uint32_t invoke_virtual_method_on_object_10427056(int param_1,uint32_t param_2,u
 uint32_t call_helper_with_0x50000(uint32_t param_1,uint32_t param_2);
 void loop_virtual_ops_on_object(cls_105bb314 *param_1);
 bool set_object_reference_and_check_flags(uint param_1,int *param_2);
-cls_1059e288 * cls_1059e288_new(cls_1059e288 *this);
-void cls_1059e288_delete(cls_1059e288 *param_1,uint param_2);
-bool set_pointer_and_clear_flag(int *param_1,void *param_2);
-uint32_t invoke_listener_slot_two(int *param_1,uint32_t event,uint32_t sub);
-bool invoke_virtual_slot_two_104272e4(int *param_1, uint32_t param_x1, uint32_t param_x2);
-uint32_t delete_signal_semaphore(int *param_1);
 int cls_1059e298_new(cls_1059e298 *param_1);
 void cls_1059e298_delete(cls_1059e298 *param_1,uint param_2);
 uint32_t store_three_values_if_valid(uint32_t *param_1,int param_2,int param_3,uint32_t param_4);

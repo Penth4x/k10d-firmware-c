@@ -14,12 +14,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "async_listener_slot.h"
 
 void reset_object_three_fields(int param_1)
 
 {
   set_irq_mask_by_channel(*(int *)(param_1 + 0x10),-0x7ffffff3,1);
   set_mmio_flag_bit14(*(uint32_t *)(param_1 + 0xc),0);
-  delete_signal_semaphore((int *)(param_1 + 0x14));
+  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;
 }
