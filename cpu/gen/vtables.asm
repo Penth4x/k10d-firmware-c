@@ -6828,49 +6828,49 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7994_delete
+	.DATA.L	_usb_event_task_delete
 	.DATA.L	0x00000000
-	.DATA.L	_poll_event_flags_and_dispatch_104afe92
+	.DATA.L	_usb_event_task_run
 	.DATA.L	0x00000000
-	.DATA.L	_init_three_byte_arrays
+	.DATA.L	_usb_event_task_alloc_slots
 	.DATA.L	0x00000000
-	.DATA.L	_iterate_and_call_virtual_slot_two
+	.DATA.L	_usb_event_task_start_all
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_object_members
+	.DATA.L	_usb_event_task_teardown
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104afd06
+	.DATA.L	_usb_event_task_sig_0001
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104afd1a
+	.DATA.L	_usb_event_task_sig_0002
 	.DATA.L	0x00000000
-	.DATA.L	_store_value_and_set_flag_104afd2e
+	.DATA.L	_usb_event_task_sig_0004
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104afd46
+	.DATA.L	_usb_event_task_sig_0008
 	.DATA.L	0x00000000
-	.DATA.L	_store_value_and_set_flag_104afd5a
+	.DATA.L	_usb_event_task_sig_0010
 	.DATA.L	0x00000000
-	.DATA.L	_store_value_and_set_flag_104afd72
+	.DATA.L	_usb_event_task_sig_0020
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104afd8a
+	.DATA.L	_usb_event_task_sig_0040
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_on_nested_object_104afd9e
+	.DATA.L	_usb_event_task_sig_0080
 	.DATA.L	0x00000000
-	.DATA.L	_store_result_and_set_flag_104afdb2
+	.DATA.L	_usb_event_task_sig_0100
 	.DATA.L	0x00000000
-	.DATA.L	_set_object_fields_and_flag_104afde2
+	.DATA.L	_usb_event_task_sig_0200
 	.DATA.L	0x00000000
-	.DATA.L	_set_object_fields_and_flag_104afe00
+	.DATA.L	_usb_event_task_sig_0400
 	.DATA.L	0x00000000
-	.DATA.L	_store_result_and_set_flag_104afe1e
+	.DATA.L	_usb_event_task_sig_0800
 	.SECTION	VT_105b7d6c, CONST, LOCATE=0x105b7d6c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7d6c_delete
+	.DATA.L	_usb_event_handler_base_delete
 	.SECTION	VT_105b7da4, CONST, LOCATE=0x105b7da4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7da4_delete
+	.DATA.L	_usb_fsm_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000

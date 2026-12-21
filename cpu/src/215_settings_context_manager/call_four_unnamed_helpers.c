@@ -17,6 +17,6 @@ void call_four_unnamed_helpers(void)
 {
   get_or_init_sram_block_104b3d52();
   call_two_unnamed_helpers_104b3dda();
-  call_single_helper_on_object_104b0406((uint32_t *)get_sram_buffer_pointer());
+  usb_task_mgr_diag_stack((uint32_t *)usb_task_mgr_get_instance());
   return;
 }

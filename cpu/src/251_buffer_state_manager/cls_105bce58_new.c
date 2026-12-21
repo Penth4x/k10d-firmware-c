@@ -16,7 +16,7 @@ int cls_105bce58_new(cls_105bce58 *param_1)
 {
   if ((param_1 != (cls_105bce58 *)0x0) ||
      (param_1 = (cls_105bce58 *)heap_alloc((void *)0x30), param_1 != (cls_105bce58 *)0x0)) {
-    cls_105b7da4_new((cls_105b7da4 *)param_1);
+    usb_fsm_base_new((cls_105b7da4 *)param_1);
     param_1->field_0x8 = 0x105bce58/*ROM*/;
     param_1->field_0xc = 0;
     param_1->field_0x10 = 0;

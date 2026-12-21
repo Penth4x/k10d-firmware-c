@@ -10854,55 +10854,55 @@
 	.SECTION	FP_105b788c, CONST, LOCATE=0x105b788c
 	.DATA.L	_usb_msc_bot_fsm_on_tx_stall
 	.SECTION	FP_105b7a28, CONST, LOCATE=0x105b7a28
-	.DATA.L	_FUN_104afe4e
+	.DATA.L	_usb_event_task_get_bus_state
 	.SECTION	FP_105b7a30, CONST, LOCATE=0x105b7a30
-	.DATA.L	_return_0_stub_104afe78
+	.DATA.L	_usb_event_task_stub_zero
 	.SECTION	FP_105b7a38, CONST, LOCATE=0x105b7a38
-	.DATA.L	_set_flag_on_object_field_104afe7c
+	.DATA.L	_usb_event_task_sig_1000
 	.SECTION	FP_105b7a48, CONST, LOCATE=0x105b7a48
-	.DATA.L	_cls_105b7994_delete
+	.DATA.L	_usb_event_task_delete
 	.SECTION	FP_105b7a50, CONST, LOCATE=0x105b7a50
-	.DATA.L	_init_three_byte_arrays
+	.DATA.L	_usb_event_task_alloc_slots
 	.SECTION	FP_105b7a58, CONST, LOCATE=0x105b7a58
-	.DATA.L	_iterate_and_call_virtual_slot_two
+	.DATA.L	_usb_event_task_start_all
 	.SECTION	FP_105b7a60, CONST, LOCATE=0x105b7a60
-	.DATA.L	_release_two_object_members
+	.DATA.L	_usb_event_task_teardown
 	.SECTION	FP_105b7a70, CONST, LOCATE=0x105b7a70
-	.DATA.L	_set_flag_on_nested_object_104afd06
+	.DATA.L	_usb_event_task_sig_0001
 	.SECTION	FP_105b7a78, CONST, LOCATE=0x105b7a78
-	.DATA.L	_set_flag_on_nested_object_104afd1a
+	.DATA.L	_usb_event_task_sig_0002
 	.SECTION	FP_105b7a80, CONST, LOCATE=0x105b7a80
-	.DATA.L	_store_value_and_set_flag_104afd2e
+	.DATA.L	_usb_event_task_sig_0004
 	.SECTION	FP_105b7a88, CONST, LOCATE=0x105b7a88
-	.DATA.L	_set_flag_on_nested_object_104afd46
+	.DATA.L	_usb_event_task_sig_0008
 	.SECTION	FP_105b7a90, CONST, LOCATE=0x105b7a90
-	.DATA.L	_store_value_and_set_flag_104afd5a
+	.DATA.L	_usb_event_task_sig_0010
 	.SECTION	FP_105b7a98, CONST, LOCATE=0x105b7a98
-	.DATA.L	_store_value_and_set_flag_104afd72
+	.DATA.L	_usb_event_task_sig_0020
 	.SECTION	FP_105b7aa0, CONST, LOCATE=0x105b7aa0
-	.DATA.L	_set_flag_on_nested_object_104afd8a
+	.DATA.L	_usb_event_task_sig_0040
 	.SECTION	FP_105b7aa8, CONST, LOCATE=0x105b7aa8
-	.DATA.L	_set_flag_on_nested_object_104afd9e
+	.DATA.L	_usb_event_task_sig_0080
 	.SECTION	FP_105b7ab0, CONST, LOCATE=0x105b7ab0
-	.DATA.L	_store_result_and_set_flag_104afdb2
+	.DATA.L	_usb_event_task_sig_0100
 	.SECTION	FP_105b7ab8, CONST, LOCATE=0x105b7ab8
-	.DATA.L	_set_object_fields_and_flag_104afde2
+	.DATA.L	_usb_event_task_sig_0200
 	.SECTION	FP_105b7ac0, CONST, LOCATE=0x105b7ac0
-	.DATA.L	_set_object_fields_and_flag_104afe00
+	.DATA.L	_usb_event_task_sig_0400
 	.SECTION	FP_105b7ac8, CONST, LOCATE=0x105b7ac8
-	.DATA.L	_store_result_and_set_flag_104afe1e
+	.DATA.L	_usb_event_task_sig_0800
 	.SECTION	FP_105b7ad0, CONST, LOCATE=0x105b7ad0
-	.DATA.L	_FUN_104afe4e
+	.DATA.L	_usb_event_task_get_bus_state
 	.SECTION	FP_105b7ad8, CONST, LOCATE=0x105b7ad8
-	.DATA.L	_return_0_stub_104afe78
+	.DATA.L	_usb_event_task_stub_zero
 	.SECTION	FP_105b7ae0, CONST, LOCATE=0x105b7ae0
-	.DATA.L	_cls_105b7994_delete
+	.DATA.L	_usb_event_task_delete
 	.SECTION	FP_105b7af0, CONST, LOCATE=0x105b7af0
-	.DATA.L	_cls_105b7994_delete
+	.DATA.L	_usb_event_task_delete
 	.SECTION	FP_105b7af8, CONST, LOCATE=0x105b7af8
-	.DATA.L	_set_flag_on_object_field_104afe7c
+	.DATA.L	_usb_event_task_sig_1000
 	.SECTION	FP_105b7d80, CONST, LOCATE=0x105b7d80
-	.DATA.L	_return_1_stub_104b053e
+	.DATA.L	_usb_event_handler_base_default_ok
 	.SECTION	FP_105b7d88, CONST, LOCATE=0x105b7d88
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	FP_105b7d90, CONST, LOCATE=0x105b7d90

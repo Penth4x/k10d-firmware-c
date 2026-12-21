@@ -1,0 +1,15 @@
+/* @k10d store_value_and_set_flag_104afd2e @ 0x104afd2e
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 214_settings_manager (unit names are model-proposed)
+ * @end */
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+
+void usb_event_task_sig_0004(cls_105b7994 *param_1,uint32_t param_2)
+
+{
+  param_1->field_0x24 = param_2;
+  set_flg_obj((void *)param_1->field_0x34, 0x4);
+  return;
+}

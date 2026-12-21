@@ -29,7 +29,7 @@ uint32_t build_and_register_event_record(cls_105b8204 *param_1)
   uint8_t uStack_9;
   
   uVar1 = get_or_init_sram_block_104b3d52();
-  uVar2 = get_sram_buffer_pointer();
+  uVar2 = usb_task_mgr_get_instance();
   iVar3 = (uintptr_t)(alloc_and_zero_struct_1051c15c(0));
   heap_alloc_one_byte_1045926e((int)&uStack_9);
   pbVar4 = (byte *)return_pentax_corp_string_ptr((uint32_t)(&uStack_9));
@@ -49,7 +49,7 @@ uint32_t build_and_register_event_record(cls_105b8204 *param_1)
   uVar5 = rom_info_get_hw_rev_b(&uStack_9);
   *(uint16_t *)(iVar3 + 0xc) = uVar5;
   call_helper_with_param_two_104b3d84(uVar1,iVar3);
-  init_object_with_two_ids_104b02ba((int *)(uVar2),(uint32_t)(iVar3));
+  usb_task_mgr_init((int *)(uVar2),(uint32_t)(iVar3));
   destroy_object_and_free_heap_1051c1ba((uint16_t *)(iVar3),(uint)(3));
   call_handler_with_fetched_arg_104b462c((uint32_t)(param_1),(uint32_t)(uVar1),(uint32_t)(uVar2));
   call_two_helpers_with_params_104b464e((uint32_t)(param_1),(uint32_t)(uVar2),(uint32_t)(uVar1));

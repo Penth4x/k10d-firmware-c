@@ -20,9 +20,9 @@ void call_two_getters_and_two_setters(void)
   uint32_t uVar1;
   uint32_t uVar2;
   
-  uVar1 = get_sram_buffer_pointer();
+  uVar1 = usb_task_mgr_get_instance();
   uVar2 = get_or_init_sram_block_104b3d52();
-  invoke_virtual_slot_two_and_call_two_helpers((void *)uVar1);
+  usb_task_mgr_teardown((void *)uVar1);
   call_two_unnamed_helpers_104b3dc4(uVar2);
   return;
 }

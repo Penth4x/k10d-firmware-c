@@ -21,7 +21,7 @@ uint32_t set_two_object_params(uint32_t param_1,uint32_t param_2)
   
   uVar1 = get_or_init_sram_block_104b3d52();
   call_helper_with_param_two_104b3da4(uVar1,param_2);
-  uVar1 = get_sram_buffer_pointer();
-  invoke_virtual_slot_with_zero((void *)uVar1,param_2);
+  uVar1 = usb_task_mgr_get_instance();
+  usb_task_mgr_start((void *)uVar1,param_2);
   return 1;
 }

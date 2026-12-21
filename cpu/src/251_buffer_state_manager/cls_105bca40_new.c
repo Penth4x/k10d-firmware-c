@@ -17,7 +17,7 @@ cls_105b7d6c * cls_105bca40_new(cls_105bca40 *param_1)
   if ((param_1 != (cls_105bca40 *)0x0) ||
      (param_1 = (cls_105bca40 *)heap_alloc((void *)0x102c), (cls_105b7d6c *)param_1 != (cls_105b7d6c *)0x0))
   {
-    cls_105b7d6c_new((cls_105b7d6c *)param_1);
+    usb_event_handler_base_new((cls_105b7d6c *)param_1);
     ((cls_105b7d6c *)param_1)->field1_0x4 = 0x105bca40/*ROM*/;
     ((cls_105b7d6c *)param_1)->field2_0x8 = 0x105bca58/*ROM*/;
     ((cls_105b7d6c *)param_1)->field_0x0 = 0x105bca70/*ROM*/;

@@ -19,6 +19,6 @@ uint32_t call_two_helpers_and_return_104b45d0(void)
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_104b0426((int *)(get_sram_buffer_pointer()));
+  uVar1 = usb_task_mgr_get_ep_iface((int *)(usb_task_mgr_get_instance()));
   return uVar1;
 }
