@@ -7,32 +7,30 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t * usb_msc_block_dev_new(uint32_t *param_1)
-
+UsbMscBlockDev *usb_msc_block_dev_new(UsbMscBlockDev *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x18), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    *(uint8_t *)(param_1 + 5) = 1;
-    *(uint8_t *)((int)param_1 + 0x15) = 0;
-    *(uint8_t *)((int)param_1 + 0x16) = 0;
+  if ((self != (UsbMscBlockDev *)0x0) ||
+     (self = (UsbMscBlockDev *)heap_alloc((void *)sizeof(UsbMscBlockDev)), self != (UsbMscBlockDev *)0x0)) {
+    self->media_drv = (void *)0x0;
+    self->activity_led = (void *)0x0;
+    self->sector_size = 0;
+    self->power_state = 0;
+    self->media_state = 0;
+    self->write_protected = 1;
+    self->prevent_flag = 0;
+    self->prevent_removal = 0;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d free_heap_if_flag_set_104af3ae @ 0x104af3ae
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_msc_block_dev_delete(int param_1,uint param_2)
-
+void usb_msc_block_dev_delete(UsbMscBlockDev *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbMscBlockDev *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -41,16 +39,15 @@ void usb_msc_block_dev_delete(int param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_msc_block_dev_attach(int *param_1,int param_2)
-
+void usb_msc_block_dev_attach(UsbMscBlockDev *self, void *media_drv)
 {
   int iVar1;
-  
-  *param_1 = param_2;
-  iVar1 = (((vtbl_entry*)(*(int *)(param_2 + 4)))[13].fn)
-                    (((vtbl_entry*)(*(int *)(param_2 + 4)))[13].adj + param_2,param_2);
-  param_1[2] = iVar1;
-  param_1[4] = 3;
+
+  self->media_drv = media_drv;
+  iVar1 = (((vtbl_entry *)(*(int *)((uint8_t *)media_drv + 4)))[13].fn)
+                    (((vtbl_entry *)(*(int *)((uint8_t *)media_drv + 4)))[13].adj + (int)(uintptr_t)media_drv, media_drv);
+  self->sector_size = (uint32_t)iVar1;
+  self->media_state = 3;
   return;
 }
 
@@ -58,20 +55,19 @@ void usb_msc_block_dev_attach(int *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_block_dev_is_ready(int *param_1)
-
+uint32_t usb_msc_block_dev_is_ready(UsbMscBlockDev *self)
 {
   uint32_t uVar1;
   int iVar2;
-  
+
   uVar1 = 0;
-  if (param_1[4] == 0) {
+  if (self->media_state == 0) {
     uVar1 = 4;
   }
   else {
-    iVar2 = *(int *)(*param_1 + 4);
-    iVar2 = (((vtbl_entry*)(iVar2))[9].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[9].adj);
-    if ((iVar2 == 0) || (param_1[4] == 1)) {
+    iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+    iVar2 = (((vtbl_entry *)iVar2)[9].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[9].adj);
+    if ((iVar2 == 0) || (self->media_state == 1)) {
       uVar1 = 3;
     }
   }
@@ -82,20 +78,19 @@ uint32_t usb_msc_block_dev_is_ready(int *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_block_dev_set_prevent(int *param_1,int param_2,int param_3)
-
+uint32_t usb_msc_block_dev_set_prevent(UsbMscBlockDev *self, int param_2, int param_3)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  iVar2 = *(int *)(*param_1 + 4);
-  iVar2 = (((vtbl_entry*)(iVar2))[9].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[9].adj,param_2,param_3);
+
+  iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+  iVar2 = (((vtbl_entry *)iVar2)[9].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[9].adj, param_2, param_3);
   if (iVar2 == 0) {
     uVar1 = 3;
   }
   else {
-    *(char *)((int)param_1 + 0x15) = (char)param_2;
-    *(bool *)((int)param_1 + 0x16) = param_3 != 0 || param_2 != 0;
+    self->prevent_flag = (uint8_t)param_2;
+    self->prevent_removal = (uint8_t)(param_3 != 0 || param_2 != 0);
     uVar1 = 0;
   }
   return uVar1;
@@ -113,14 +108,13 @@ uint32_t usb_msc_block_dev_set_prevent(int *param_1,int param_2,int param_3)
  *   offset 0xc to 0, then returns 0. If the byte is non-zero, it returns 2. No callees are
  *   invoked.
  * @end */
-uint32_t usb_msc_block_dev_eject(int param_1)
-
+uint32_t usb_msc_block_dev_eject(UsbMscBlockDev *self)
 {
   uint32_t uVar1;
-  
-  if (*(char *)(param_1 + 0x16) == '\0') {
-    *(uint32_t *)(param_1 + 0x10) = 1;
-    *(uint32_t *)(param_1 + 0xc) = 0;
+
+  if (self->prevent_removal == 0) {
+    self->media_state = 1;
+    self->power_state = 0;
     uVar1 = 0;
   }
   else {
@@ -142,28 +136,27 @@ uint32_t usb_msc_block_dev_eject(int param_1)
  *   updates param_1[4] to either 2 or 3 and sets a boolean flag at param_1[5]. Returns 0 on
  *   success or 4 if the initial condition was not met.
  * @end */
-uint32_t usb_msc_block_dev_load_media(int *param_1)
-
+uint32_t usb_msc_block_dev_load_media(UsbMscBlockDev *self)
 {
   int iVar1;
   uint32_t uVar2;
-  
+
   uVar2 = 4;
-  if (param_1[4] != 0) {
-    param_1[4] = 1;
-    param_1[3] = 0;
-    iVar1 = usb_msc_block_dev_set_power(param_1,4);
+  if (self->media_state != 0) {
+    self->media_state = 1;
+    self->power_state = 0;
+    iVar1 = (int)usb_msc_block_dev_set_power(self, 4);
     uVar2 = 0;
     if (iVar1 == 0) {
-      iVar1 = *(int *)(*param_1 + 4);
-      iVar1 = (((vtbl_entry*)(iVar1))[10].fn)(*param_1 + (int)((vtbl_entry*)(iVar1))[10].adj);
+      iVar1 = *(int *)((uint8_t *)self->media_drv + 4);
+      iVar1 = (((vtbl_entry *)iVar1)[10].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar1)[10].adj);
       if (iVar1 == 0) {
-        param_1[4] = 3;
-        *(uint8_t *)(param_1 + 5) = 0;
+        self->media_state = 3;
+        self->write_protected = 0;
       }
       else {
-        param_1[4] = 2;
-        *(uint8_t *)(param_1 + 5) = 1;
+        self->media_state = 2;
+        self->write_protected = 1;
       }
     }
   }
@@ -174,14 +167,13 @@ uint32_t usb_msc_block_dev_load_media(int *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-int usb_msc_block_dev_get_sector_count(int *param_1)
-
+int usb_msc_block_dev_get_sector_count(UsbMscBlockDev *self)
 {
   int iVar1;
-  
-  iVar1 = *(int *)(*param_1 + 0x14);
+
+  iVar1 = *(int *)((uint8_t *)self->media_drv + 0x14);
   if (iVar1 == 0) {
-    usb_msc_block_dev_eject((int)param_1);
+    usb_msc_block_dev_eject(self);
   }
   return iVar1;
 }
@@ -200,22 +192,21 @@ int usb_msc_block_dev_get_sector_count(int *param_1)
  *   invoke_object_method_at_offset_0x10_104ea71c. If the virtual call returns 0, the
  *   function returns 10; otherwise, it returns the result of the initial check.
  * @end */
-int usb_msc_block_dev_read_sectors(int *param_1,void *param_2,uint32_t param_3,uint32_t param_4)
-
+int usb_msc_block_dev_read_sectors(UsbMscBlockDev *self, void *buf, uint32_t lba, uint32_t count)
 {
   int iVar1;
   int iVar2;
-  
-  iVar1 = usb_msc_block_dev_check_read(param_1,param_3,param_4);
+
+  iVar1 = (int)usb_msc_block_dev_check_read(self, lba, (int)count);
   if (iVar1 == 0) {
-    call_subroutine_on_field_16_104ea70a((void *)param_1[1]);
-    iVar2 = *(int *)(*param_1 + 4);
-    iVar2 = (((vtbl_entry*)(iVar2))[7].fn)
-                      (*param_1 + (int)((vtbl_entry*)(iVar2))[7].adj,param_3,param_4,param_2);
+    call_subroutine_on_field_16_104ea70a(self->activity_led);
+    iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+    iVar2 = (((vtbl_entry *)iVar2)[7].fn)
+                      ((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[7].adj, lba, count, buf);
     if (iVar2 == 0) {
       iVar1 = 10;
     }
-    invoke_object_method_at_offset_0x10_104ea71c((void *)param_1[1]);
+    invoke_object_method_at_offset_0x10_104ea71c(self->activity_led);
   }
   return iVar1;
 }
@@ -234,22 +225,21 @@ int usb_msc_block_dev_read_sectors(int *param_1,void *param_2,uint32_t param_3,u
  *   set to 0xb. Finally, invoke_object_method_at_offset_0x10_104ea71c (likely lock release)
  *   is called on param_1[1].
  * @end */
-int usb_msc_block_dev_write_sectors(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
-
+int usb_msc_block_dev_write_sectors(UsbMscBlockDev *self, uint32_t lba, uint32_t count, uint32_t buf)
 {
   int iVar1;
   int iVar2;
-  
-  iVar1 = usb_msc_block_dev_check_write((int)param_1,param_2,param_3);
+
+  iVar1 = usb_msc_block_dev_check_write(self, lba, count);
   if (iVar1 == 0) {
-    call_subroutine_on_field_16_104ea70a((void *)param_1[1]);
-    iVar2 = *(int *)(*param_1 + 4);
-    iVar2 = (((vtbl_entry*)(iVar2))[6].fn)
-                      (*param_1 + (int)((vtbl_entry*)(iVar2))[6].adj,param_2,param_3,param_4);
+    call_subroutine_on_field_16_104ea70a(self->activity_led);
+    iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+    iVar2 = (((vtbl_entry *)iVar2)[6].fn)
+                      ((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[6].adj, lba, count, buf);
     if (iVar2 == 0) {
       iVar1 = 0xb;
     }
-    invoke_object_method_at_offset_0x10_104ea71c((void *)param_1[1]);
+    invoke_object_method_at_offset_0x10_104ea71c(self->activity_led);
   }
   return iVar1;
 }
@@ -267,21 +257,20 @@ int usb_msc_block_dev_write_sectors(int *param_1,uint32_t param_2,uint32_t param
  *   (invoke_object_method_at_offset_0x10_104ea71c). Returns 9 if the virtual call returns
  *   0, otherwise returns the status code.
  * @end */
-int usb_msc_block_dev_verify_sectors(int *param_1,uint32_t param_2,uint32_t param_3)
-
+int usb_msc_block_dev_verify_sectors(UsbMscBlockDev *self, uint32_t lba, uint32_t count)
 {
   int iVar1;
   int iVar2;
-  
-  iVar1 = usb_msc_block_dev_check_read((int *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
+
+  iVar1 = (int)usb_msc_block_dev_check_read(self, lba, (int)count);
   if (iVar1 == 0) {
-    call_subroutine_on_field_16_104ea70a((void *)param_1[1]);
-    iVar2 = *(int *)(*param_1 + 4);
-    iVar2 = (((vtbl_entry*)(iVar2))[8].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[8].adj,param_2,param_3);
+    call_subroutine_on_field_16_104ea70a(self->activity_led);
+    iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+    iVar2 = (((vtbl_entry *)iVar2)[8].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[8].adj, lba, count);
     if (iVar2 == 0) {
       iVar1 = 9;
     }
-    invoke_object_method_at_offset_0x10_104ea71c((void *)param_1[1]);
+    invoke_object_method_at_offset_0x10_104ea71c(self->activity_led);
   }
   return iVar1;
 }
@@ -299,26 +288,25 @@ int usb_msc_block_dev_verify_sectors(int *param_1,uint32_t param_2,uint32_t para
  *   check_range_overlap with the original parameters and returns its result; otherwise, it
  *   returns 1.
  * @end */
-uint32_t usb_msc_block_dev_check_read(int *param_1,uint param_2,int param_3)
-
+uint32_t usb_msc_block_dev_check_read(UsbMscBlockDev *self, uint lba, int count)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  if (param_1[4] == 0) {
+
+  if (self->media_state == 0) {
     uVar1 = 4;
   }
   else {
-    iVar2 = *(int *)(*param_1 + 4);
-    iVar2 = (((vtbl_entry*)(iVar2))[9].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[9].adj,param_2,param_3);
-    if ((iVar2 == 0) || (param_1[4] == 1)) {
-      param_1[4] = 1;
+    iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+    iVar2 = (((vtbl_entry *)iVar2)[9].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[9].adj, lba, count);
+    if ((iVar2 == 0) || (self->media_state == 1)) {
+      self->media_state = 1;
       uVar1 = 3;
     }
     else {
       uVar1 = 1;
-      if (param_1[3] == 4) {
-        uVar1 = usb_msc_block_dev_check_lba_range(param_1,param_2,param_3);
+      if (self->power_state == 4) {
+        uVar1 = usb_msc_block_dev_check_lba_range(self, lba, count);
       }
     }
   }
@@ -337,13 +325,12 @@ uint32_t usb_msc_block_dev_check_read(int *param_1,uint param_2,int param_3)
  *   at 0x14 is not 0, it overrides the return value to 5. Otherwise, it returns the
  *   original status from the helper.
  * @end */
-int usb_msc_block_dev_check_write(int param_1, uint32_t param_2, uint32_t param_3)
-
+int usb_msc_block_dev_check_write(UsbMscBlockDev *self, uint32_t lba, uint32_t count)
 {
   int iVar1;
-  
-  iVar1 = usb_msc_block_dev_check_read((int *)(param_1),param_2,param_3);
-  if ((iVar1 == 0) && ((*(int *)(param_1 + 0x10) != 3 || (*(char *)(param_1 + 0x14) != '\0')))) {
+
+  iVar1 = (int)usb_msc_block_dev_check_read(self, lba, (int)count);
+  if ((iVar1 == 0) && ((self->media_state != 3 || (self->write_protected != 0)))) {
     iVar1 = 5;
   }
   return iVar1;
@@ -353,15 +340,14 @@ int usb_msc_block_dev_check_write(int param_1, uint32_t param_2, uint32_t param_
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_block_dev_check_lba_range(void *param_1,uint param_2,int param_3)
-
+uint32_t usb_msc_block_dev_check_lba_range(UsbMscBlockDev *self, uint lba, int count)
 {
   uint32_t uVar1;
   uint uVar2;
-  
-  uVar2 = usb_msc_block_dev_get_sector_count((int *)(uint32_t)param_1);
+
+  uVar2 = (uint)usb_msc_block_dev_get_sector_count(self);
   uVar1 = 0;
-  if ((uVar2 < param_2) || (uVar2 < param_3 + param_2)) {
+  if ((uVar2 < lba) || (uVar2 < (uint)(count + (int)lba))) {
     uVar1 = 8;
   }
   return uVar1;
@@ -371,19 +357,18 @@ uint32_t usb_msc_block_dev_check_lba_range(void *param_1,uint param_2,int param_
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_block_dev_set_power(int *param_1,int param_2)
-
+uint32_t usb_msc_block_dev_set_power(UsbMscBlockDev *self, int state)
 {
   uint32_t uVar1;
   int iVar2;
-  
-  iVar2 = *(int *)(*param_1 + 4);
-  iVar2 = (((vtbl_entry*)(iVar2))[9].fn)(*param_1 + (int)((vtbl_entry*)(iVar2))[9].adj,param_2);
+
+  iVar2 = *(int *)((uint8_t *)self->media_drv + 4);
+  iVar2 = (((vtbl_entry *)iVar2)[9].fn)((int)(uintptr_t)self->media_drv + (int)((vtbl_entry *)iVar2)[9].adj, state);
   if (iVar2 == 0) {
     uVar1 = 3;
   }
   else {
-    param_1[3] = param_2;
+    self->power_state = state;
     uVar1 = 0;
   }
   return uVar1;

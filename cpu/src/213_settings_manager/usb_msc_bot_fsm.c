@@ -12,16 +12,15 @@
  * summary:
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105b7838; returns param_1
  * @end */
-int usb_msc_bot_fsm_new(cls_105b7838 *param_1)
-
+UsbMscBotFsm *usb_msc_bot_fsm_new(UsbMscBotFsm *self)
 {
-  if ((param_1 != (cls_105b7838 *)0x0) ||
-     (param_1 = (cls_105b7838 *)heap_alloc((void *)0x10), param_1 != (cls_105b7838 *)0x0)) {
-    cls_105b7da4_new((cls_105b7da4 *)param_1);
-    param_1->field_0x8 = 0x105b7838/*ROM*/;
-    param_1->field_0xc = 0;
+  if ((self != (UsbMscBotFsm *)0x0) ||
+     (self = (UsbMscBotFsm *)heap_alloc((void *)sizeof(UsbMscBotFsm)), self != (UsbMscBotFsm *)0x0)) {
+    cls_105b7da4_new((cls_105b7da4 *)self);
+    self->vtable = 0x105b7838/*ROM*/;
+    self->cmd_dispatcher = (void *)0x0;
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7838_delete @ 0x104af726
@@ -33,14 +32,13 @@ int usb_msc_bot_fsm_new(cls_105b7838 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7838 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void usb_msc_bot_fsm_delete(cls_105b7838 *param_1,uint param_2)
-
+void usb_msc_bot_fsm_delete(UsbMscBotFsm *self, uint param_2)
 {
-  if (param_1 != (cls_105b7838 *)0x0) {
-    param_1->field_0x8 = 0x105b7838/*ROM*/;
-    cls_105b7da4_delete((int)param_1,0);
+  if (self != (UsbMscBotFsm *)0x0) {
+    self->vtable = 0x105b7838/*ROM*/;
+    cls_105b7da4_delete((int)(uintptr_t)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -57,10 +55,10 @@ void usb_msc_bot_fsm_delete(cls_105b7838 *param_1,uint param_2)
  *   This is virtual slot 2 of cls_105b7838. No other side effects are visible in the
  *   pseudocode.
  * @end */
-void usb_msc_bot_fsm_abort(cls_105b7838 *param_1)
+void usb_msc_bot_fsm_abort(UsbMscBotFsm *self)
 {
-  if (param_1->field_0xc != 0) {
-    destroy_lens_update_objects(param_1->field_0xc);
+  if (self->cmd_dispatcher != (void *)0x0) {
+    destroy_lens_update_objects((int)(uintptr_t)self->cmd_dispatcher);
   }
   return;
 }
@@ -77,13 +75,12 @@ void usb_msc_bot_fsm_abort(cls_105b7838 *param_1)
  *   0, returning the result. If the field is non-zero, it returns 0. This is virtual method
  *   slot 3 of class cls_105b7838.
  * @end */
-uint32_t usb_msc_bot_fsm_start(cls_105b7838 *param_1)
-
+uint32_t usb_msc_bot_fsm_start(UsbMscBotFsm *self)
 {
   uint32_t uVar1;
-  
-  if (param_1->field_0x0 == 0) {
-    uVar1 = usb_msc_bot_fsm_step((void *)param_1,0x80,0);
+
+  if (self->active == 0) {
+    uVar1 = (uint32_t)usb_msc_bot_fsm_step(self, 0x80, 0);
   }
   else {
     uVar1 = 0;
@@ -98,14 +95,13 @@ uint32_t usb_msc_bot_fsm_start(cls_105b7838 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-bool usb_msc_bot_fsm_stop(int *param_1)
-
+bool usb_msc_bot_fsm_stop(UsbMscBotFsm *self)
 {
   int iVar1;
-  
-  iVar1 = *param_1;
+
+  iVar1 = self->active;
   if (iVar1 == 1) {
-    *param_1 = 0;
+    self->active = 0;
   }
   return iVar1 != 1;
 }
@@ -121,10 +117,9 @@ bool usb_msc_bot_fsm_stop(int *param_1)
  *   second, and 0 as the third. It returns void. The specific role of the helper is
  *   unknown, so the behavior is described mechanically.
  * @end */
-void usb_msc_bot_fsm_on_reset(cls_105b7838 *param_1)
-
+void usb_msc_bot_fsm_on_reset(UsbMscBotFsm *self)
 {
-  usb_msc_bot_fsm_step((void *)param_1,0x40,0);
+  usb_msc_bot_fsm_step(self, 0x40, 0);
   return;
 }
 
@@ -139,10 +134,9 @@ void usb_msc_bot_fsm_on_reset(cls_105b7838 *param_1)
  *   void. The specific role of the helper is unknown, so the behavior is described
  *   mechanically as a wrapper call.
  * @end */
-void usb_msc_bot_fsm_on_suspend(cls_105b7838 *param_1)
-
+void usb_msc_bot_fsm_on_suspend(UsbMscBotFsm *self)
 {
-  usb_msc_bot_fsm_step((void *)param_1, 0x20, 0);
+  usb_msc_bot_fsm_step(self, 0x20, 0);
   return;
 }
 
@@ -157,10 +151,9 @@ void usb_msc_bot_fsm_on_suspend(cls_105b7838 *param_1)
  *   globals are touched. The role of the callee is unknown, so the subsystem cannot be
  *   determined.
  * @end */
-void usb_msc_bot_fsm_on_rx(cls_105b7838 *param_1,uint32_t param_2)
-
+void usb_msc_bot_fsm_on_rx(UsbMscBotFsm *self, uint32_t arg)
 {
-  usb_msc_bot_fsm_step((void *)param_1,1,param_2);
+  usb_msc_bot_fsm_step(self, 1, arg);
   return;
 }
 
@@ -177,10 +170,9 @@ void usb_msc_bot_fsm_on_rx(cls_105b7838 *param_1,uint32_t param_2)
  *   behavior, and returns void. The specific role of the callee is unknown, so the
  *   wrapper's purpose is purely mechanical forwarding.
  * @end */
-void usb_msc_bot_fsm_on_tx_done(cls_105b7838 *param_1,uint32_t param_2)
-
+void usb_msc_bot_fsm_on_tx_done(UsbMscBotFsm *self, uint32_t arg)
 {
-  usb_msc_bot_fsm_step((void *)param_1,2,param_2);
+  usb_msc_bot_fsm_step(self, 2, arg);
   return;
 }
 
@@ -194,10 +186,9 @@ void usb_msc_bot_fsm_on_tx_done(cls_105b7838 *param_1,uint32_t param_2)
  *   param_1 as the first argument, the integer 3 as the second, and 0 as the third. It
  *   performs no other operations and returns immediately after the call.
  * @end */
-void usb_msc_bot_fsm_on_rx_stall(cls_105b7838 *param_1)
-
+void usb_msc_bot_fsm_on_rx_stall(UsbMscBotFsm *self)
 {
-  usb_msc_bot_fsm_step((void *)param_1,3,0);
+  usb_msc_bot_fsm_step(self, 3, 0);
   return;
 }
 
@@ -212,10 +203,9 @@ void usb_msc_bot_fsm_on_rx_stall(cls_105b7838 *param_1)
  *   other operations and returns immediately after the call. The specific role of the
  *   helper is unknown as it is not named.
  * @end */
-void usb_msc_bot_fsm_on_tx_stall(cls_105b7838 *param_1)
-
+void usb_msc_bot_fsm_on_tx_stall(UsbMscBotFsm *self)
 {
-  usb_msc_bot_fsm_step((void *)param_1,4,0);
+  usb_msc_bot_fsm_step(self, 4, 0);
   return;
 }
 
@@ -223,28 +213,27 @@ void usb_msc_bot_fsm_on_tx_stall(cls_105b7838 *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-bool usb_msc_bot_fsm_step(int *param_1,int param_2,uint32_t param_3)
-
+bool usb_msc_bot_fsm_step(UsbMscBotFsm *self, int event, uint32_t arg)
 {
   int iVar1;
   uint uVar2;
   bool bVar3;
-  
-  iVar1 = param_1[1];
+
+  iVar1 = self->state;
   if (iVar1 == 1) {
-    uVar2 = usb_msc_bot_fsm_state_cbw(param_1,param_2,param_3);
+    uVar2 = usb_msc_bot_fsm_state_cbw(self, event, arg);
   }
   else if (iVar1 == 2) {
-    uVar2 = usb_msc_bot_fsm_state_data(param_1,param_2,param_3);
+    uVar2 = usb_msc_bot_fsm_state_data(self, (uint32_t)event, arg);
   }
   else if (iVar1 == 3) {
-    uVar2 = usb_msc_bot_fsm_state_csw(param_1,param_2);
+    uVar2 = usb_msc_bot_fsm_state_csw(self, event);
   }
   else {
-    bVar3 = usb_msc_bot_fsm_state_idle(param_1,param_2);
+    bVar3 = usb_msc_bot_fsm_state_idle(self, event);
     uVar2 = (uint)bVar3;
   }
-  bVar3 = set_flag_and_return_bool(param_1,uVar2);
+  bVar3 = set_flag_and_return_bool((int *)self, uVar2);
   return bVar3;
 }
 
@@ -260,46 +249,44 @@ bool usb_msc_bot_fsm_step(int *param_1,int param_2,uint32_t param_3)
  *   1. Returns true if param_2 was 0x80, false otherwise. The specific roles of the callees
  *   and the data structure are unknown.
  * @end */
-bool usb_msc_bot_fsm_state_idle(uint32_t *param_1,int param_2)
-
+bool usb_msc_bot_fsm_state_idle(UsbMscBotFsm *self, int event)
 {
-  if (param_2 == 0x80) {
-    release_system_parameter_entries(param_1[3]);
-    invoke_virtual_update_callback(param_1[3]);
-    *param_1 = 1;
+  if (event == 0x80) {
+    release_system_parameter_entries((uint32_t)(uintptr_t)self->cmd_dispatcher);
+    invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
+    self->active = 1;
   }
-  return param_2 == 0x80;
+  return event == 0x80;
 }
 
 /* @k10d dispatch_control_command @ 0x104af868
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_bot_fsm_state_cbw(int *param_1,int param_2,uint32_t param_3)
-
+uint32_t usb_msc_bot_fsm_state_cbw(UsbMscBotFsm *self, int event, uint32_t arg)
 {
   uint32_t uVar1;
-  
-  if (param_2 == 0) {
-    *param_1 = 0;
+
+  if (event == 0) {
+    self->active = 0;
     return 1;
   }
-  if (param_2 == 0x40) {
-    if (*param_1 == 1) {
-      invoke_virtual_update_callback(param_1[3]);
+  if (event == 0x40) {
+    if (self->active == 1) {
+      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       return 1;
     }
   }
   else {
-    if (param_2 != 0x20) {
-      if (param_2 != 1) {
+    if (event != 0x20) {
+      if (event != 1) {
         return 0;
       }
-      uVar1 = usb_msc_bot_fsm_exec_cbw(param_1,param_3);
+      uVar1 = usb_msc_bot_fsm_exec_cbw(self, arg);
       return uVar1;
     }
-    if (*param_1 == 1) {
-      invoke_virtual_update_callback(param_1[3]);
+    if (self->active == 1) {
+      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       return 1;
     }
   }
@@ -319,27 +306,26 @@ uint32_t usb_msc_bot_fsm_state_cbw(int *param_1,int param_2,uint32_t param_3)
  *   returns 1, else 0. Default returns 2. No camera-specific behavior is evident from the
  *   pseudocode or callees.
  * @end */
-uint32_t usb_msc_bot_fsm_state_data(int *param_1,uint32_t param_2,uint32_t param_3)
-
+uint32_t usb_msc_bot_fsm_state_data(UsbMscBotFsm *self, uint32_t event, uint32_t arg)
 {
   uint32_t uVar1;
-  
+
   uVar1 = 2;
-  switch(param_2) {
+  switch(event) {
   case 0:
-    *param_1 = 0;
+    self->active = 0;
     break;
   case 1:
   case 2:
-    uVar1 = usb_msc_bot_fsm_exec_data(param_1, param_3);
+    uVar1 = usb_msc_bot_fsm_exec_data(self, arg);
     break;
   case 3:
   case 4:
-    uVar1 = usb_msc_bot_fsm_finish_to_csw((int)param_1);
+    uVar1 = usb_msc_bot_fsm_finish_to_csw(self);
     break;
   case 0x40:
-    if (*param_1 == 1) {
-      invoke_virtual_update_callback(param_1[3]);
+    if (self->active == 1) {
+      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       uVar1 = 1;
     }
     else {
@@ -355,19 +341,18 @@ uint32_t usb_msc_bot_fsm_state_data(int *param_1,uint32_t param_2,uint32_t param
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_bot_fsm_state_csw(int *param_1,int param_2)
-
+uint32_t usb_msc_bot_fsm_state_csw(UsbMscBotFsm *self, int event)
 {
   uint32_t uVar1;
-  
+
   uVar1 = 1;
-  if (param_2 == 0) {
-    *param_1 = 0;
+  if (event == 0) {
+    self->active = 0;
     uVar1 = 3;
   }
-  else if ((param_2 == 2) || (param_2 == 0x40)) {
-    if (*param_1 == 1) {
-      invoke_virtual_update_callback(param_1[3]);
+  else if ((event == 2) || (event == 0x40)) {
+    if (self->active == 1) {
+      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       uVar1 = 1;
     }
     else {
@@ -389,13 +374,12 @@ uint32_t usb_msc_bot_fsm_state_csw(int *param_1,int param_2)
  *   The specific roles of the callees and the meaning of the return codes are not
  *   determinable from the provided information.
  * @end */
-uint32_t usb_msc_bot_fsm_exec_cbw(void *param_1,uint32_t param_2)
-
+uint32_t usb_msc_bot_fsm_exec_cbw(UsbMscBotFsm *self, uint32_t arg)
 {
   uint32_t uVar1;
-  
-  if (select_lens_fw_update_entry(*(uint32_t **)((int)param_1 + 0xc),param_2) == 0) {
-    usb_msc_bot_fsm_send_csw((int)param_1);
+
+  if (select_lens_fw_update_entry((uint32_t *)self->cmd_dispatcher, arg) == 0) {
+    usb_msc_bot_fsm_send_csw(self);
     uVar1 = 3;
   }
   else {
@@ -416,15 +400,14 @@ uint32_t usb_msc_bot_fsm_exec_cbw(void *param_1,uint32_t param_2)
  *   call_with_offset_c_field_104af9be with the object pointer and returns 3. Otherwise, it
  *   returns 2. The specific roles of the callees and the object structure are unknown.
  * @end */
-uint32_t usb_msc_bot_fsm_exec_data(void *param_1, uint32_t param_2)
-
+uint32_t usb_msc_bot_fsm_exec_data(UsbMscBotFsm *self, uint32_t arg)
 {
   int iVar1;
   uint32_t uVar2;
-  
-  iVar1 = call_helper_with_field8(*(int *)((int)param_1 + 0xc),param_2);
+
+  iVar1 = call_helper_with_field8((int)(uintptr_t)self->cmd_dispatcher, arg);
   if (iVar1 == 0) {
-    usb_msc_bot_fsm_send_csw((int)param_1);
+    usb_msc_bot_fsm_send_csw(self);
     uVar2 = 3;
   }
   else {
@@ -437,10 +420,9 @@ uint32_t usb_msc_bot_fsm_exec_data(void *param_1, uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t usb_msc_bot_fsm_finish_to_csw(int param_1)
-
+uint32_t usb_msc_bot_fsm_finish_to_csw(UsbMscBotFsm *self)
 {
-  usb_msc_bot_fsm_send_csw(param_1);
+  usb_msc_bot_fsm_send_csw(self);
   return 3;
 }
 
@@ -456,9 +438,8 @@ uint32_t usb_msc_bot_fsm_finish_to_csw(int param_1)
  *   visible in this function. The role of send_lens_fw_update_packet is unknown, so the
  *   camera subsystem cannot be inferred.
  * @end */
-void usb_msc_bot_fsm_send_csw(int param_1)
-
+void usb_msc_bot_fsm_send_csw(UsbMscBotFsm *self)
 {
-  send_lens_fw_update_packet(*(uint32_t *)(param_1 + 0xc));
+  send_lens_fw_update_packet((uint32_t)(uintptr_t)self->cmd_dispatcher);
   return;
 }

@@ -20,7 +20,7 @@ void forward_params_to_unnamed_callee(uint32_t param_1,void *param_2,void *param
 {
   int iVar1;
   
-  iVar1 = usb_msc_session_get_instance();
-  usb_msc_session_init_luns(iVar1,(int)param_2,(int)param_3,param_4);
+  iVar1 = (int)(uintptr_t)usb_msc_session_get_instance();
+  usb_msc_session_init_luns((UsbMscSession *)(uintptr_t)(iVar1),(void **)param_2,(void **)param_3,param_4);
   return;
 }

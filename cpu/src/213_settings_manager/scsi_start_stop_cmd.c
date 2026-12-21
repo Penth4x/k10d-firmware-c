@@ -1,9 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_msc_block_dev.h"
-#include "scsi_cmd_base.h"
-#include "scsi_cdb_base.h"
 #include "scsi_start_stop_cmd.h"
 
 /* @k10d cls_105b7770_new @ 0x104ae92e
@@ -15,15 +12,14 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b7770; returns param_1
  * @end */
-cls_105b7748 * scsi_start_stop_cmd_new(cls_105b7770 *param_1)
-
+ScsiStartStopCmd *scsi_start_stop_cmd_new(ScsiStartStopCmd *self)
 {
-  if ((param_1 != (cls_105b7770 *)0x0) ||
-     (param_1 = (cls_105b7770 *)heap_alloc((void *)0x20), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    scsi_cmd_base_new((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1));
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7770/*ROM*/;
+  if ((self != (ScsiStartStopCmd *)0x0) ||
+     (self = (ScsiStartStopCmd *)heap_alloc((void *)sizeof(ScsiStartStopCmd)), self != (ScsiStartStopCmd *)0x0)) {
+    scsi_cmd_base_new(&self->base);
+    self->base.base.vtable = 0x105b7770/*ROM*/;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7770_delete @ 0x104ae964
@@ -35,14 +31,13 @@ cls_105b7748 * scsi_start_stop_cmd_new(cls_105b7770 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7770 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_start_stop_cmd_delete(cls_105b7770 *param_1,uint param_2)
-
+void scsi_start_stop_cmd_delete(ScsiStartStopCmd *self, uint param_2)
 {
-  if (param_1 != (cls_105b7770 *)0x0) {
-    param_1->field_0x18 = 0x105b7770/*ROM*/;
-    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1),0);
+  if (self != (ScsiStartStopCmd *)0x0) {
+    self->base.base.vtable = 0x105b7770/*ROM*/;
+    scsi_cmd_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -52,32 +47,31 @@ void scsi_start_stop_cmd_delete(cls_105b7770 *param_1,uint param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_start_stop_cmd_exec(cls_105b7770 *param_1,uint32_t param_2,uint32_t param_3,int *param_4)
-
+uint32_t scsi_start_stop_cmd_exec(ScsiStartStopCmd *self, uint32_t param_2, uint32_t param_3, UsbMscBlockDev *dev)
 {
   uint uVar1;
   int iVar2;
   bool bVar3;
-  
-  uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),4,1);
-  iVar2 = usb_msc_block_dev_is_ready(param_4);
+
+  uVar1 = scsi_cdb_base_read_be(&self->base.base, 4, 1);
+  iVar2 = usb_msc_block_dev_is_ready(dev);
   if (iVar2 != 0) {
-    scsi_cmd_base_set_sense_no_medium((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_no_medium(&self->base);
     return 0;
   }
   if ((uVar1 & 0xf0) == 0) {
-    bVar3 = scsi_start_stop_cmd_set_loej_start(param_1,uVar1,param_4);
+    bVar3 = scsi_start_stop_cmd_set_loej_start(self, uVar1, dev);
     if (bVar3) goto LAB_104ae9e8;
   }
   else {
-    bVar3 = scsi_start_stop_cmd_set_power_cond(param_1,uVar1,param_4);
+    bVar3 = scsi_start_stop_cmd_set_power_cond(self, uVar1, dev);
     if (bVar3) {
 LAB_104ae9e8:
-      scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
+      scsi_cmd_base_set_sense_ok(&self->base);
       return 0;
     }
   }
-  scsi_cmd_base_set_sense_medium_err((ScsiCmdBase *)(uintptr_t)(param_1));
+  scsi_cmd_base_set_sense_medium_err(&self->base);
   return 0;
 }
 
@@ -96,34 +90,33 @@ LAB_104ae9e8:
  *   invoke_virtual_slot_two_104ae2e4 and returns false. This appears to be a state machine
  *   transition handler for a camera mode or subsystem.
  * @end */
-bool scsi_start_stop_cmd_set_power_cond(void *param_1,uint param_2,int *param_3)
-
+bool scsi_start_stop_cmd_set_power_cond(ScsiStartStopCmd *self, uint param_2, UsbMscBlockDev *dev)
 {
   uint uVar1;
   int iVar2;
-  
+
   uVar1 = param_2 & 0xf0;
   if (uVar1 == 0x10) {
-    iVar2 = usb_msc_block_dev_set_power(param_3,4);
+    iVar2 = usb_msc_block_dev_set_power(dev, 4);
   }
   else if (uVar1 == 0x20) {
-    iVar2 = usb_msc_block_dev_set_power(param_3,3);
+    iVar2 = usb_msc_block_dev_set_power(dev, 3);
   }
   else if (uVar1 == 0x30) {
-    iVar2 = usb_msc_block_dev_set_power(param_3,2);
+    iVar2 = usb_msc_block_dev_set_power(dev, 2);
   }
   else {
     if (uVar1 != 0x40) {
-      scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
+      scsi_cmd_base_set_sense_invalid_cdb(&self->base);
       return false;
     }
-    iVar2 = usb_msc_block_dev_set_power(param_3,1);
+    iVar2 = usb_msc_block_dev_set_power(dev, 1);
   }
   if (iVar2 == 0) {
-    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_ok(&self->base);
   }
   else {
-    scsi_cmd_base_set_sense_medium_changed((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_medium_changed(&self->base);
   }
   return iVar2 == 0;
 }
@@ -142,34 +135,33 @@ bool scsi_start_stop_cmd_set_power_cond(void *param_1,uint param_2,int *param_3)
  *   invoke_virtual_slot_two_104ae35c to update the state of the object in param_1. It
  *   returns true if the operation succeeded (helper returned 0).
  * @end */
-bool scsi_start_stop_cmd_set_loej_start(void *param_1,uint param_2,int *param_3)
-
+bool scsi_start_stop_cmd_set_loej_start(ScsiStartStopCmd *self, uint param_2, UsbMscBlockDev *dev)
 {
   uint uVar1;
   int iVar2;
-  
+
   uVar1 = param_2 & 3;
   if (uVar1 == 3) {
-    iVar2 = usb_msc_block_dev_load_media(param_3);
+    iVar2 = usb_msc_block_dev_load_media(dev);
   }
   else if (uVar1 == 1) {
-    iVar2 = usb_msc_block_dev_set_power(param_3,4);
+    iVar2 = usb_msc_block_dev_set_power(dev, 4);
   }
   else if (uVar1 == 0) {
-    iVar2 = usb_msc_block_dev_set_power(param_3,3);
+    iVar2 = usb_msc_block_dev_set_power(dev, 3);
   }
   else {
     if (uVar1 != 2) {
-      scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
+      scsi_cmd_base_set_sense_invalid_cdb(&self->base);
       return false;
     }
-    iVar2 = usb_msc_block_dev_eject((int)param_3);
+    iVar2 = usb_msc_block_dev_eject(dev);
   }
   if (iVar2 == 0) {
-    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_ok(&self->base);
   }
   else {
-    scsi_cmd_base_set_sense_medium_changed((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_medium_changed(&self->base);
   }
   return iVar2 == 0;
 }

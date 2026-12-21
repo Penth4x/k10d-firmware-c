@@ -1,9 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_msc_block_dev.h"
-#include "scsi_cmd_base.h"
-#include "scsi_cdb_base.h"
 #include "scsi_write10_cmd.h"
 
 /* @k10d cls_105b77e8_new @ 0x104aeccc
@@ -15,21 +12,20 @@
  * summary:
  *   VERIFIED: heap_alloc(0x38) when NULL; stores vtable 0x105b77e8; returns param_1
  * @end */
-cls_105b7748 * scsi_write10_cmd_new(cls_105b77e8 *param_1)
-
+ScsiWrite10Cmd *scsi_write10_cmd_new(ScsiWrite10Cmd *self)
 {
-  if ((param_1 != (cls_105b77e8 *)0x0) ||
-     (param_1 = (cls_105b77e8 *)heap_alloc((void *)0x38), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    scsi_cmd_base_new((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1));
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b77e8/*ROM*/;
-    *(uint32_t *)&((cls_105b7748 *)param_1)->field_0x20 = 0;
-    ((cls_105b7748 *)param_1)->field_0x24 = (uintptr_t)((uint32_t *)0x0);
-    ((cls_105b7748 *)param_1)->field16_0x28 = 0;
-    ((cls_105b7748 *)param_1)->field17_0x2c = (uintptr_t)((uint32_t *)0x0);
-    *(uint32_t *)&((cls_105b7748 *)param_1)->field18_0x30 = 0;
-    ((cls_105b7748 *)param_1)->field22_0x34 = 0;
+  if ((self != (ScsiWrite10Cmd *)0x0) ||
+     (self = (ScsiWrite10Cmd *)heap_alloc((void *)sizeof(ScsiWrite10Cmd)), self != (ScsiWrite10Cmd *)0x0)) {
+    scsi_cmd_base_new(&self->base);
+    self->base.base.vtable = 0x105b77e8/*ROM*/;
+    self->xfer_buf = 0;
+    self->chunk_bytes = 0;
+    self->dev = (UsbMscBlockDev *)0x0;
+    self->cur_lba = 0;
+    self->rem_sectors = 0;
+    self->sector_size = 0;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b77e8_delete @ 0x104aed1c
@@ -41,14 +37,13 @@ cls_105b7748 * scsi_write10_cmd_new(cls_105b77e8 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b77e8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_write10_cmd_delete(cls_105b77e8 *param_1,uint param_2)
-
+void scsi_write10_cmd_delete(ScsiWrite10Cmd *self, uint param_2)
 {
-  if (param_1 != (cls_105b77e8 *)0x0) {
-    param_1->field_0x18 = 0x105b77e8/*ROM*/;
-    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1),0);
+  if (self != (ScsiWrite10Cmd *)0x0) {
+    self->base.base.vtable = 0x105b77e8/*ROM*/;
+    scsi_cmd_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -69,28 +64,28 @@ void scsi_write10_cmd_delete(cls_105b77e8 *param_1,uint param_2)
  *   offset 0x24. Finally, it calls invoke_virtual_slot_1 with the object, the value at
  *   offset 0x20, and the clamped size at offset 0x24.
  * @end */
-void scsi_write10_cmd_exec(cls_105b77e8 *param_1,int param_2,uint param_3,int param_4)
-
+void scsi_write10_cmd_exec(ScsiWrite10Cmd *self, int buf, uint max_bytes, UsbMscBlockDev *dev)
 {
-  uint32_t *puVar1;
+  uint32_t uLba;
   int iVar2;
+  uint32_t uTotal;
   uint32_t uClamped;
-  
-  param_1->field_0x28 = param_4;
-  *(int *)&param_1->field_0x20 = param_2;
-  param_1->field_0x34 = *(uint32_t *)(param_1->field_0x28 + 8);
-  puVar1 = (uint32_t *)scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),2,4);
-  param_1->field_0x2c = (uintptr_t)(puVar1);
-  iVar2 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),7,2);
-  param_1->field_0x30 = iVar2;
-  puVar1 = (uint32_t *)(iVar2 * param_1->field_0x34);
-  param_1->field_0x24 = (uintptr_t)(puVar1);
+
+  self->dev = dev;
+  self->xfer_buf = (uint32_t)buf;
+  self->sector_size = dev->sector_size;
+  uLba = scsi_cdb_base_read_be(&self->base.base, 2, 4);
+  self->cur_lba = uLba;
+  iVar2 = (int)scsi_cdb_base_read_be(&self->base.base, 7, 2);
+  self->rem_sectors = iVar2;
+  uTotal = (uint32_t)(iVar2 * (int)self->sector_size);
+  self->chunk_bytes = uTotal;
   uClamped = 0;
-  if (param_3 <= (uint32_t)(puVar1) && (int)puVar1 - param_3 != 0) {
-    param_1->field_0x24 = (uintptr_t)((uint32_t *)param_3);
+  if (max_bytes <= uTotal && (int)uTotal - (int)max_bytes != 0) {
+    self->chunk_bytes = max_bytes;
     uClamped = 1;
   }
-  scsi_cdb_base_recv_data((ScsiCdbBase *)(uintptr_t)((int *)param_1),*(uint32_t *)&param_1->field_0x20,(int)param_1->field_0x24,uClamped);
+  scsi_cdb_base_recv_data(&self->base.base, self->xfer_buf, (int)self->chunk_bytes, uClamped);
   return;
 }
 
@@ -98,36 +93,33 @@ void scsi_write10_cmd_exec(cls_105b77e8 *param_1,int param_2,uint param_3,int pa
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-uint32_t scsi_write10_cmd_continue(cls_105b77e8 *param_1)
-
+uint32_t scsi_write10_cmd_continue(ScsiWrite10Cmd *self)
 {
-  uint32_t *puVar1;
+  uint32_t uTotal;
   int iVar2;
   uint32_t uVar3;
   int iVar4;
   uint uVar5;
   uint32_t uClamped;
-  
-  if (param_1->field_0x24 != (uint32_t)((uint32_t *)0x0)) {
-    uVar5 = (uint)param_1->field_0x24 / (uint)param_1->field_0x34;
-    iVar2 = scsi_write10_cmd_write_chunk(param_1,param_1->field_0x2c,*(int *)&param_1->field_0x20,uVar5,
-                         (int *)param_1->field_0x28);
-    param_1->field_0x2c = (uintptr_t)((uint32_t *)((int)param_1->field_0x2c + uVar5));
-    iVar4 = param_1->field_0x30 - uVar5;
-    param_1->field_0x30 = iVar4;
-    puVar1 = (uint32_t *)(iVar4 * param_1->field_0x34);
-    if ((iVar2 != 0) && (puVar1 != (uint32_t *)0x0)) {
+
+  if (self->chunk_bytes != 0) {
+    uVar5 = self->chunk_bytes / self->sector_size;
+    iVar2 = scsi_write10_cmd_write_chunk(self, self->cur_lba, (int)self->xfer_buf, uVar5, self->dev);
+    self->cur_lba = self->cur_lba + uVar5;
+    iVar4 = self->rem_sectors - (int)uVar5;
+    self->rem_sectors = iVar4;
+    uTotal = (uint32_t)(iVar4 * (int)self->sector_size);
+    if ((iVar2 != 0) && (uTotal != 0)) {
       uClamped = 0;
-      if ((uint32_t)(puVar1) < param_1->field_0x24) {
-        param_1->field_0x24 = (uintptr_t)(puVar1);
+      if (uTotal < self->chunk_bytes) {
+        self->chunk_bytes = uTotal;
         uClamped = 1;
       }
-      uVar3 = scsi_cdb_base_recv_data((ScsiCdbBase *)(uintptr_t)((int *)param_1),*(uint32_t *)&param_1->field_0x20,
-                           (int)param_1->field_0x24,uClamped);
+      uVar3 = scsi_cdb_base_recv_data(&self->base.base, self->xfer_buf, (int)self->chunk_bytes, uClamped);
       return uVar3;
     }
   }
-  scsi_write10_cmd_reset(param_1);
+  scsi_write10_cmd_reset(self);
   return 0;
 }
 
@@ -149,48 +141,46 @@ uint32_t scsi_write10_cmd_continue(cls_105b77e8 *param_1)
  *   invoke_virtual_slot_two_104ae30c, or invoke_virtual_slot_two_104ae3d4) and returns 0.
  *   The caller is a virtual method slot 3 of class cls_105b77e8.
  * @end */
-uint32_t
-scsi_write10_cmd_write_chunk(void *param_1,uint32_t param_2,int param_3,uint32_t param_4,int *param_5)
-
+uint32_t scsi_write10_cmd_write_chunk(ScsiWrite10Cmd *self, uint32_t lba, int buf, uint32_t count, UsbMscBlockDev *dev)
 {
   int iVar1;
   uint32_t uVar2;
-  
-  if ((param_3 == 0) || (param_5 == (int *)0x0)) {
-    scsi_write10_cmd_reset(param_1);
+
+  if ((buf == 0) || (dev == (UsbMscBlockDev *)0x0)) {
+    scsi_write10_cmd_reset(self);
     uVar2 = 0;
   }
   else {
-    iVar1 = usb_msc_block_dev_check_write((int)param_5,param_2,param_4);
+    iVar1 = usb_msc_block_dev_check_write(dev, lba, count);
     if (iVar1 == 0) {
-      iVar1 = usb_msc_block_dev_write_sectors(param_5,param_2,param_4,param_3);
+      iVar1 = usb_msc_block_dev_write_sectors(dev, lba, count, (uint32_t)buf);
       if (iVar1 == 0) {
-        scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
+        scsi_cmd_base_set_sense_ok(&self->base);
         uVar2 = 1;
       }
       else {
-        scsi_write10_cmd_reset(param_1);
+        scsi_write10_cmd_reset(self);
         uVar2 = 0;
       }
     }
     else if (iVar1 == 3) {
-      scsi_write10_cmd_reset(param_1);
-      scsi_cmd_base_set_sense_no_medium((ScsiCmdBase *)(uintptr_t)(param_1));
+      scsi_write10_cmd_reset(self);
+      scsi_cmd_base_set_sense_no_medium(&self->base);
       uVar2 = 0;
     }
     else if (iVar1 == 8) {
-      scsi_write10_cmd_reset(param_1);
-      scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
+      scsi_write10_cmd_reset(self);
+      scsi_cmd_base_set_sense_invalid_cdb(&self->base);
       uVar2 = 0;
     }
     else if (iVar1 == 6) {
-      scsi_write10_cmd_reset(param_1);
-      scsi_cmd_base_set_sense_medium_err((ScsiCmdBase *)(uintptr_t)(param_1));
+      scsi_write10_cmd_reset(self);
+      scsi_cmd_base_set_sense_medium_err(&self->base);
       uVar2 = 0;
     }
     else {
-      scsi_write10_cmd_reset(param_1);
-      scsi_cmd_base_set_sense_write_prot((ScsiCmdBase *)(uintptr_t)((int)param_1));
+      scsi_write10_cmd_reset(self);
+      scsi_cmd_base_set_sense_write_prot(&self->base);
       uVar2 = 0;
     }
   }
@@ -209,13 +199,12 @@ scsi_write10_cmd_write_chunk(void *param_1,uint32_t param_2,int param_3,uint32_t
  *   called as virtual method slot 3 of class cls_105b77e8 and by
  *   dispatch_param5_status_handler.
  * @end */
-void scsi_write10_cmd_reset(void *param_1)
-
+void scsi_write10_cmd_reset(ScsiWrite10Cmd *self)
 {
-  *(uint32_t *)((int)param_1 + 0x20) = 0;
-  *(uint32_t *)((int)param_1 + 0x24) = 0;
-  *(uint32_t *)((int)param_1 + 0x28) = 0;
-  *(uint32_t *)((int)param_1 + 0x2c) = 0;
-  *(uint32_t *)((int)param_1 + 0x30) = 0;
+  self->xfer_buf = 0;
+  self->chunk_bytes = 0;
+  self->dev = (UsbMscBlockDev *)0x0;
+  self->cur_lba = 0;
+  self->rem_sectors = 0;
   return;
 }

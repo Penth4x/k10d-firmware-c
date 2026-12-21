@@ -28,6 +28,6 @@ void invoke_virtual_slot_two_and_call_two_helpers(int *param_1)
   if (iVar1 != 0) {
     (((vtbl_entry*)(*(int *)(iVar1 + 0x10)))[1].fn)(*(short *)(*(int *)(iVar1 + 0x10) + 8) + iVar1,3);
   }
-  usb_msc_session_teardown((int *)(uint32_t)usb_msc_session_get_instance());
+  usb_msc_session_teardown((UsbMscSession *)(uintptr_t)((int *)(uint32_t)usb_msc_session_get_instance()));
   return;
 }

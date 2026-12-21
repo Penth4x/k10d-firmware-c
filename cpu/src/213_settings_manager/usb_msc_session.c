@@ -1,8 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_msc_block_dev.h"
-#include "usb_msc_bot_fsm.h"
 #include "scsi_cmd_mgr.h"
 #include "usb_msc_session.h"
 
@@ -18,38 +16,38 @@
  *   unknown, so the specific subsystem (e.g., image pipeline, event queue) cannot be
  *   determined from the pseudocode alone.
  * @end */
-uint32_t usb_msc_session_get_instance(void)
-
+UsbMscSession *usb_msc_session_get_instance(void)
 {
   if (iRam800491f8 == 0) {
     iRam800491f8 = 1;
-    usb_msc_session_new((void *)0x800491e4/*SDRAM*/);
+    usb_msc_session_new((UsbMscSession *)0x800491e4/*SDRAM*/);
     prepend_to_singly_linked_list((void *)0x8001069c/*SDRAM*/);
   }
-  return 0x800491e4/*SDRAM*/;
+  return (UsbMscSession *)0x800491e4/*SDRAM*/;
 }
 
 /* @k10d init_object_with_heap_buffer_104af168 @ 0x104af168
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_msc_session_init(int *param_1,uint32_t param_2)
-
+void usb_msc_session_init(UsbMscSession *self, uint32_t cfg)
 {
-  uint32_t uVar1;
-  int iVar2;
-  
-  uVar1 = (uint32_t)(uintptr_t)scsi_cmd_mgr_get_instance();
-  scsi_cmd_mgr_init((ScsiCmdMgr *)(uintptr_t)(uVar1),param_2);
-  iVar2 = heap_alloc_2(0x10000);
-  param_1[2] = iVar2;
-  iVar2 = (uintptr_t)(init_system_parameter_block(0));
-  param_1[1] = iVar2;
-  scsi_cmd_mgr_bind_dispatcher((ScsiCmdMgr *)(uintptr_t)(uVar1), iVar2);
-  FUN_10536214((uint32_t *)(param_1[1]),param_1[2],0x10000);
-  iVar2 = usb_msc_bot_fsm_new((cls_105b7838 *)0x0);
-  *(int *)(iVar2 + 0xc) = param_1[1];
-  *param_1 = iVar2;
+  ScsiCmdMgr *mgr;
+  void *buf;
+  void *disp;
+  UsbMscBotFsm *fsm;
+
+  mgr = scsi_cmd_mgr_get_instance();
+  scsi_cmd_mgr_init(mgr, (int)cfg);
+  buf = (void *)(uintptr_t)heap_alloc_2(0x10000);
+  self->xfer_buf = buf;
+  disp = (void *)(uintptr_t)init_system_parameter_block(0);
+  self->cmd_dispatcher = disp;
+  scsi_cmd_mgr_bind_dispatcher(mgr, (int)(uintptr_t)disp);
+  FUN_10536214((uint32_t *)self->cmd_dispatcher, (int)(uintptr_t)self->xfer_buf, 0x10000);
+  fsm = usb_msc_bot_fsm_new((UsbMscBotFsm *)0x0);
+  fsm->cmd_dispatcher = self->cmd_dispatcher;
+  self->bot_fsm = fsm;
   return;
 }
 
@@ -66,12 +64,11 @@ void usb_msc_session_init(int *param_1,uint32_t param_2)
  *   sequence of setup or initialization steps, likely for a specific subsystem or module,
  *   given the caller context.
  * @end */
-void usb_msc_session_start(uint32_t *param_1)
-
+void usb_msc_session_start(UsbMscSession *self)
 {
   scsi_cmd_mgr_get_instance();
-  scsi_cmd_mgr_start_noop((ScsiCmdMgr *)(uintptr_t)((uint32_t)(0)));
-  initialize_object_and_call_virtual_slot_2((uint32_t *)(*param_1));
+  scsi_cmd_mgr_start_noop((ScsiCmdMgr *)0x0);
+  initialize_object_and_call_virtual_slot_2((uint32_t *)self->bot_fsm);
   return;
 }
 
@@ -88,21 +85,20 @@ void usb_msc_session_start(uint32_t *param_1)
  *   Finally calls two unnamed functions get_or_init_sram_buffer_104ae40c and
  *   destroy_object_and_free_members.
  * @end */
-void usb_msc_session_teardown(int *param_1)
-
+void usb_msc_session_teardown(UsbMscSession *self)
 {
-  int iVar1;
-  
-  iVar1 = *param_1;
-  if (iVar1 != 0) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 8)))[1].fn)(*(short *)(*(int *)(iVar1 + 8) + 8) + iVar1,3);
+  UsbMscBotFsm *fsm;
+
+  fsm = self->bot_fsm;
+  if (fsm != (UsbMscBotFsm *)0x0) {
+    (((vtbl_entry *)(uintptr_t)fsm->vtable)[1].fn)(*(short *)((uintptr_t)fsm->vtable + 8) + (int)(uintptr_t)fsm, 3);
   }
-  *param_1 = 0;
-  destroy_system_parameter_entry(param_1[1],3);
-  param_1[1] = 0;
-  heap_free_2((cls_105c0074 *)(param_1[2]));
-  param_1[2] = 0;
-  scsi_cmd_mgr_teardown((ScsiCmdMgr *)(uintptr_t)((uint32_t)scsi_cmd_mgr_get_instance()));
+  self->bot_fsm = (UsbMscBotFsm *)0x0;
+  destroy_system_parameter_entry((int)(uintptr_t)self->cmd_dispatcher, 3);
+  self->cmd_dispatcher = (void *)0x0;
+  heap_free_2((cls_105c0074 *)self->xfer_buf);
+  self->xfer_buf = (void *)0x0;
+  scsi_cmd_mgr_teardown(scsi_cmd_mgr_get_instance());
   return;
 }
 
@@ -110,14 +106,13 @@ void usb_msc_session_teardown(int *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_msc_session_set_transport(void *param_1,uint32_t param_2)
-
+void usb_msc_session_set_transport(UsbMscSession *self, void *transport)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)scsi_cmd_mgr_get_instance();
-  scsi_cmd_mgr_set_transport((ScsiCmdMgr *)(uintptr_t)((int)(uVar1)), (void *)(uintptr_t)(param_2));
-  *(uint32_t *)(*(int *)((int)param_1 + 4) + 0xc) = param_2;
+  ScsiCmdMgr *mgr;
+
+  mgr = scsi_cmd_mgr_get_instance();
+  scsi_cmd_mgr_set_transport(mgr, transport);
+  *(uint32_t *)((uint8_t *)self->cmd_dispatcher + 0xc) = (uint32_t)(uintptr_t)transport;
   return;
 }
 
@@ -137,30 +132,23 @@ void usb_msc_session_set_transport(void *param_1,uint32_t param_2)
  *   param_4. The specific camera subsystem role is not determinable from the provided
  *   callees.
  * @end */
-void usb_msc_session_init_luns(int param_1,int param_2,int param_3,int param_4)
-
+void usb_msc_session_init_luns(UsbMscSession *self, void **media_drvs, void **leds, int count)
 {
-  uint32_t uVar1;
-  int iVar2;
+  UsbMscBlockDev **luns;
   uint uVar3;
-  int iVar4;
-  
-  uVar1 = heap_alloc_2(param_4 << 2);
-  *(uint32_t *)(param_1 + 0xc) = uVar1;
+
+  luns = (UsbMscBlockDev **)(uintptr_t)heap_alloc_2(count << 2);
+  self->luns = luns;
   uVar3 = 0;
-  if (0 < param_4) {
+  if (0 < count) {
     do {
-      iVar4 = *(int *)(param_1 + 0xc);
-      iVar2 = uVar3 * 4;
-      uVar1 = (uintptr_t)(usb_msc_block_dev_new((uint32_t *)0x0));
-      *(uint32_t *)(iVar4 + iVar2) = uVar1;
-      usb_msc_block_dev_attach((int *)(*(uint32_t *)(iVar2 + *(int *)(param_1 + 0xc))),(int)(*(uint32_t *)(iVar2 + param_2)));
-      *(uint32_t *)(*(int *)(iVar2 + *(int *)(param_1 + 0xc)) + 4) =
-           *(uint32_t *)(iVar2 + param_3);
+      self->luns[uVar3] = usb_msc_block_dev_new((UsbMscBlockDev *)0x0);
+      usb_msc_block_dev_attach(self->luns[uVar3], media_drvs[uVar3]);
+      self->luns[uVar3]->activity_led = leds[uVar3];
       uVar3 = uVar3 + 1 & 0xff;
-    } while ((int)uVar3 < param_4);
+    } while ((int)uVar3 < count);
   }
-  FUN_1053620a((int)(*(uint32_t *)(param_1 + 4)), (uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint8_t)(param_4));
+  FUN_1053620a((int)(uintptr_t)self->cmd_dispatcher, (uint32_t)(uintptr_t)self->luns, (uint8_t)count);
   return;
 }
 
@@ -176,13 +164,13 @@ void usb_msc_session_init_luns(int param_1,int param_2,int param_3,int param_4)
  *   simple trampoline or dispatcher. The roles of the callee and the target function
  *   pointer are unknown.
  * @end */
-void usb_msc_session_set_ext_arg(uint32_t param_1,uint32_t param_2)
-
+void usb_msc_session_set_ext_arg(UsbMscSession *self, uint32_t arg)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (uint32_t)(uintptr_t)scsi_cmd_mgr_get_instance();
-  scsi_cmd_mgr_set_ext_arg((ScsiCmdMgr *)(uintptr_t)((int)(uVar1)), (uint32_t)(param_2));
+  ScsiCmdMgr *mgr;
+
+  (void)self;
+  mgr = scsi_cmd_mgr_get_instance();
+  scsi_cmd_mgr_set_ext_arg(mgr, arg);
   return;
 }
 
@@ -190,16 +178,15 @@ void usb_msc_session_set_ext_arg(uint32_t param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_msc_session_new(uint32_t *param_1)
-
+void usb_msc_session_new(UsbMscSession *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x14), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    *(uint8_t *)(param_1 + 4) = 0;
+  if ((self != (UsbMscSession *)0x0) ||
+     (self = (UsbMscSession *)heap_alloc((void *)sizeof(UsbMscSession)), self != (UsbMscSession *)0x0)) {
+    self->bot_fsm = (UsbMscBotFsm *)0x0;
+    self->cmd_dispatcher = (void *)0x0;
+    self->xfer_buf = (void *)0x0;
+    self->luns = (UsbMscBlockDev **)0x0;
+    self->lun_count = 0;
   }
   return;
 }
@@ -208,11 +195,10 @@ void usb_msc_session_new(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 213_settings_manager (unit names are model-proposed)
  * @end */
-void usb_msc_session_delete(int param_1,uint param_2)
-
+void usb_msc_session_delete(UsbMscSession *self, uint param_2)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
+  if ((self != (UsbMscSession *)0x0) && ((param_2 & 1) != 0)) {
+    heap_free((void *)self);
   }
   return;
 }

@@ -75,9 +75,9 @@ uint32_t scsi_read_capacity_cmd_exec(ScsiReadCapacityCmd *self,int *param_2,uint
   if (param_3 < 8) {
     return 0;
   }
-  iVar1 = usb_msc_block_dev_check_read(param_4,0,0);
+  iVar1 = usb_msc_block_dev_check_read((UsbMscBlockDev *)(uintptr_t)(param_4),0,0);
   if (iVar1 == 0) {
-    iVar1 = usb_msc_block_dev_get_sector_count(param_4);
+    iVar1 = usb_msc_block_dev_get_sector_count((UsbMscBlockDev *)(uintptr_t)(param_4));
     if (iVar1 != 0) {
       *param_2 = iVar1;
       param_2[1] = param_4[2];

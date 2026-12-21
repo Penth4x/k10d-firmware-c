@@ -1,9 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_msc_block_dev.h"
-#include "scsi_cmd_base.h"
-#include "scsi_cdb_base.h"
 #include "scsi_verify_cmd.h"
 
 /* @k10d cls_105b77c0_new @ 0x104aebf4
@@ -15,15 +12,14 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b77c0; returns param_1
  * @end */
-cls_105b7748 * scsi_verify_cmd_new(cls_105b77c0 *param_1)
-
+ScsiVerifyCmd *scsi_verify_cmd_new(ScsiVerifyCmd *self)
 {
-  if ((param_1 != (cls_105b77c0 *)0x0) ||
-     (param_1 = (cls_105b77c0 *)heap_alloc((void *)0x20), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    scsi_cmd_base_new((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1));
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b77c0/*ROM*/;
+  if ((self != (ScsiVerifyCmd *)0x0) ||
+     (self = (ScsiVerifyCmd *)heap_alloc((void *)sizeof(ScsiVerifyCmd)), self != (ScsiVerifyCmd *)0x0)) {
+    scsi_cmd_base_new(&self->base);
+    self->base.base.vtable = 0x105b77c0/*ROM*/;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b77c0_delete @ 0x104aec2a
@@ -35,14 +31,13 @@ cls_105b7748 * scsi_verify_cmd_new(cls_105b77c0 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b77c0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_verify_cmd_delete(cls_105b77c0 *param_1,uint param_2)
-
+void scsi_verify_cmd_delete(ScsiVerifyCmd *self, uint param_2)
 {
-  if (param_1 != (cls_105b77c0 *)0x0) {
-    param_1->field_0x18 = 0x105b77c0/*ROM*/;
-    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1),0);
+  if (self != (ScsiVerifyCmd *)0x0) {
+    self->base.base.vtable = 0x105b77c0/*ROM*/;
+    scsi_cmd_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -62,24 +57,23 @@ void scsi_verify_cmd_delete(cls_105b77c0 *param_1,uint param_2)
  *   invoke_virtual_slot_two_104ae294, invoke_virtual_slot_two_104ae3ac, or
  *   invoke_virtual_slot_two_104ae2e4. The function always returns 0.
  * @end */
-uint32_t scsi_verify_cmd_exec(cls_105b77c0 *param_1,uint32_t param_2,uint32_t param_3,int *param_4)
-
+uint32_t scsi_verify_cmd_exec(ScsiVerifyCmd *self, uint32_t param_2, uint32_t param_3, UsbMscBlockDev *dev)
 {
   uint32_t uVar1;
   uint32_t uVar2;
   int iVar3;
-  
-  uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),2,4);
-  uVar2 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),7,2);
-  iVar3 = usb_msc_block_dev_verify_sectors(param_4,uVar1,uVar2);
+
+  uVar1 = scsi_cdb_base_read_be(&self->base.base, 2, 4);
+  uVar2 = scsi_cdb_base_read_be(&self->base.base, 7, 2);
+  iVar3 = usb_msc_block_dev_verify_sectors(dev, uVar1, uVar2);
   if (iVar3 == 0) {
-    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_ok(&self->base);
   }
   else if (iVar3 == 9) {
-    scsi_cmd_base_set_sense_read_err((ScsiCmdBase *)(uintptr_t)((int)param_1));
+    scsi_cmd_base_set_sense_read_err(&self->base);
   }
   else {
-    scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_invalid_cdb(&self->base);
   }
   return 0;
 }

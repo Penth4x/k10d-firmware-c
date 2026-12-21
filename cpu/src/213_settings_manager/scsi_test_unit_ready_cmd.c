@@ -1,8 +1,6 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "usb_msc_block_dev.h"
-#include "scsi_cmd_base.h"
 #include "scsi_test_unit_ready_cmd.h"
 
 /* @k10d cls_105b7798_new @ 0x104aeb20
@@ -14,15 +12,14 @@
  * summary:
  *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x105b7798; returns param_1
  * @end */
-cls_105b7748 * scsi_test_unit_ready_cmd_new(cls_105b7798 *param_1)
-
+ScsiTestUnitReadyCmd *scsi_test_unit_ready_cmd_new(ScsiTestUnitReadyCmd *self)
 {
-  if ((param_1 != (cls_105b7798 *)0x0) ||
-     (param_1 = (cls_105b7798 *)heap_alloc((void *)0x20), (cls_105b7748 *)param_1 != (cls_105b7748 *)0x0)) {
-    scsi_cmd_base_new((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1));
-    ((cls_105b7748 *)param_1)->field_0x18 = 0x105b7798/*ROM*/;
+  if ((self != (ScsiTestUnitReadyCmd *)0x0) ||
+     (self = (ScsiTestUnitReadyCmd *)heap_alloc((void *)sizeof(ScsiTestUnitReadyCmd)), self != (ScsiTestUnitReadyCmd *)0x0)) {
+    scsi_cmd_base_new(&self->base);
+    self->base.base.vtable = 0x105b7798/*ROM*/;
   }
-  return (cls_105b7748 *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b7798_delete @ 0x104aeb56
@@ -34,14 +31,13 @@ cls_105b7748 * scsi_test_unit_ready_cmd_new(cls_105b7798 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b7798 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void scsi_test_unit_ready_cmd_delete(cls_105b7798 *param_1,uint param_2)
-
+void scsi_test_unit_ready_cmd_delete(ScsiTestUnitReadyCmd *self, uint param_2)
 {
-  if (param_1 != (cls_105b7798 *)0x0) {
-    param_1->field_0x18 = 0x105b7798/*ROM*/;
-    scsi_cmd_base_delete((ScsiCmdBase *)(uintptr_t)((cls_105b7748 *)param_1),0);
+  if (self != (ScsiTestUnitReadyCmd *)0x0) {
+    self->base.base.vtable = 0x105b7798/*ROM*/;
+    scsi_cmd_base_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;
@@ -61,23 +57,22 @@ void scsi_test_unit_ready_cmd_delete(cls_105b7798 *param_1,uint param_2)
  *   invoke_virtual_slot_two_104ae3ac(param_1). Always returns 0. The specific meaning of
  *   the status codes and the handlers is not determinable from the pseudocode alone.
  * @end */
-uint32_t scsi_test_unit_ready_cmd_exec(cls_105b7798 *param_1,uint32_t param_2,uint32_t param_3,int *param_4)
-
+uint32_t scsi_test_unit_ready_cmd_exec(ScsiTestUnitReadyCmd *self, uint32_t param_2, uint32_t param_3, UsbMscBlockDev *dev)
 {
   int iVar1;
-  
-  iVar1 = usb_msc_block_dev_check_read(param_4,0,0);
+
+  iVar1 = usb_msc_block_dev_check_read(dev, 0, 0);
   if (iVar1 == 0) {
-    scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_ok(&self->base);
   }
   else if (iVar1 == 3) {
-    scsi_cmd_base_set_sense_no_medium((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_no_medium(&self->base);
   }
   else if (((iVar1 == 1) || (iVar1 == 4)) || (iVar1 == 6)) {
-    scsi_cmd_base_set_sense_medium_err((ScsiCmdBase *)(uintptr_t)(param_1));
+    scsi_cmd_base_set_sense_medium_err(&self->base);
   }
   else {
-    scsi_cmd_base_set_sense_read_err((ScsiCmdBase *)(uintptr_t)((int)param_1));
+    scsi_cmd_base_set_sense_read_err(&self->base);
   }
   return 0;
 }

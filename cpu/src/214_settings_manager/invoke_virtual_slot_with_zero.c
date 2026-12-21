@@ -20,7 +20,7 @@ void invoke_virtual_slot_with_zero(int *param_1, uint32_t param_x1)
 {
   int iVar1;
   
-  usb_msc_session_start((uint32_t *)usb_msc_session_get_instance());
+  usb_msc_session_start((UsbMscSession *)(uintptr_t)((uint32_t *)usb_msc_session_get_instance()));
   iVar1 = *(int *)(*param_1 + 0x10);
   (((vtbl_entry*)(iVar1))[4].fn)(*param_1 + (int)((vtbl_entry*)(iVar1))[4].adj,0);
   return;

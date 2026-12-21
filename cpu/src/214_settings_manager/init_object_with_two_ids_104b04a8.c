@@ -24,7 +24,7 @@ void init_object_with_two_ids_104b04a8(void *param_1)
   *(int *)((int)param_1 + 8) = iVar1;
   *(uint32_t *)(iVar1 + 8) = *(uint32_t *)((int)param_1 + 4);
   *(uint32_t *)(*(int *)((int)param_1 + 8) + 0x10) = uVar3;
-  uVar2 = usb_msc_session_get_instance();
-  usb_msc_session_set_ext_arg(uVar2,*(uint32_t *)((int)param_1 + 8));
+  uVar2 = (uint32_t)(uintptr_t)usb_msc_session_get_instance();
+  usb_msc_session_set_ext_arg((UsbMscSession *)(uintptr_t)(uVar2),*(uint32_t *)((int)param_1 + 8));
   return;
 }
