@@ -7,7 +7,7 @@
  *   cpucom_ctx_mark_reply_done      @ 0x10464698
  *   cpucom_status_update_masked_byte @ 0x104646b0
  *   cpucom_status_write_buf         @ 0x104646f4
- *   cpucom_ctx_resubmit             @ 0x10465cc2
+ *   cpucom_ctx_resubmit             @ 0x104644c8
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -263,7 +263,7 @@ void cpucom_status_write_buf(CpucomStatusCtx *self, int src_buf, int len)
   cpucom_ch_base_unlock_tx((CpucomChannelBase *)(uintptr_t)(self));
 }
 
-/* @k10d cpucom_ctx_resubmit @ 0x10465cc2
+/* @k10d cpucom_ctx_resubmit @ 0x104644c8
  * name: verified (ROM-verified: cls_105a78c0, locks +0x1c, copies 5B shadow +0x48, posts 0x1090001)
  * unit: 141_cpucom_transaction_manager
  * @end */

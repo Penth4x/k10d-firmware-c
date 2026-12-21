@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+"""check_call_targets.py -- HARD gate for binary-vs-stock direct call-target fidelity.
+
+Catches wrong-call-target bugs (e.g. calling twai_sem_obj instead of
+cls_105a2bf8_new in a constructor, or calling the wrong base/member destructor
+in a cold destructor) that check_ptr_offsets / check_call_deref (which intersects
+matched call targets) and QEMU (on cold paths) cannot detect.
+
+Handles legitimate compiler transformations cleanly:
+  1. GCC -Os same-TU inlining: if stock calls callee B (in the same TU) and
+     candidate omits the direct call to B, B's own stock callees are unioned.
+  2. GCC -fipa-icf same-TU identical-code tail-call folding: if candidate A
+     tail-calls B in the same TU, B's stock callees are allowed.
+  3. Local static helpers: candidate-only static helpers (not in stock symbol
+     table) are recursively expanded (bounded to next symbol address); pure
+     indirect-call static wrappers (e.g. vtable dispatch helpers) expand to empty.
+  4. Libgcc / __trap_* SYSTRAP wrappers: excluded as compiler/ABI plumbing.
+
+Modes:
+  --files F1 [F2 ...]   Check all functions in the given C file(s).
+  --git-changed [BASE]  Check all added/modified .c files under cpu/src/ vs BASE
+                        (default HEAD~1; also includes unstaged/staged edits).
+  --self-test           Run built-in bidirectional regression tests (modeled on
+                        AsyncListenerSlot 002cb5cf8 BAD vs 97130afde GOOD +
+                        same-TU -Os inlining + consolidated multi-func
+                        #include-line-0 enumeration via k10d_headers).
+"""
+import argparse
+import os
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DEFAULT_STOCK = os.environ.get("FW131", "/home/memorai/k10d-re/FWDC162B.BIN")
+LIBGCC_NAMES = {
+    "__mulsi3", "__divsi3", "__udivsi3", "__modsi3", "__umodsi3",
+    "__addsf3", "__subsf3", "__mulsf3", "__divsf3", "__adddf3", "__subdf3",
+    "__muldf3", "__divdf3", "__floatsisf", "__floatsidf", "__fixsfsi",
+    "__fixdfsi", "__extendsfdf2", "__truncdfsf2", "__cmpsf2", "__cmpdf2",
+    "__eqsf2", "__nesf2", "__gtsf2", "__gesf2", "__ltsf2", "__lesf2",
+    "__eqdf2", "__nedf2", "__gtdf2", "__gedf2", "__ltdf2", "__ledf2",
+    "__ashldi3", "__ashrdi3", "__lshrdi3", "__muldi3", "__divdi3", "__udivdi3",
+    "memcpy", "memset", "memmove", "memcmp", "strcpy", "strncpy", "strcmp",
+    "strncmp", "strlen", "sprintf", "vsprintf", "snprintf", "vsnprintf",
+    "k10d_sprintf", "format_value_into_buffer", "memcpy_bytes",
+}
+
+
+def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set, base: int = 0x10000000):
+    """Scan FR30 instruction stream in [start, start+length) for ldi:32 #fn_va, rN
+    and PC-relative call/call:d to known function entry addresses. Resolves GCC -Os
+    cross-jumped `call @r1` and switch-hoisted `ldi:32` before `jmp @r2` that a
+    per-basic-block tracker leaves as tgt=None."""
+    off = start - base
+    if off < 0 or off >= len(data):
+        return set()
+    end = min(off + length, len(data))
+    out = set()
+    p = off
+    while p + 2 <= end:
+        hi, lo = data[p], data[p + 1]
+        if hi == 0x9F and (lo & 0xF0) == 0x80 and p + 6 <= end:
+            imm = struct.unpack(">I", data[p + 2:p + 6])[0]
+            if imm in known_vas and not (start <= imm < start + length):
+                out.add(imm)
+            p += 6
+        elif hi == 0x9B and p + 4 <= end:
+            p += 4
+        else:
+            if (hi & 0xF0) == 0xD0:
+                disp = ((hi & 0x07) << 8) | lo
+                if disp & 0x400:
+                    disp -= 0x800
+                tgt = (base + p + 2) + disp * 2
+                if tgt in known_vas and not (start <= tgt < start + length):
+                    out.add(tgt)
+            p += 2
+    return out
+
+
+def _expand_tu_callees(va, sva_to_target, s_direct, tu_vas, seen=None):
+    """Transitively expand direct stock callees within the same TU."""
+    if seen is None:
+        seen = set()
+    if va in seen:
+        return set()
+    seen.add(va)
+    nm = sva_to_target.get(va)
+    if not nm:
+        return {va}
+    out = set()
+    for sub in s_direct.get(nm, set()):
+        if sub in tu_vas:
+            out.add(sub)
+            out |= _expand_tu_callees(sub, sva_to_target, s_direct, tu_vas, seen)
+        else:
+            out.add(sub)
+    return out
+
+
+def _compare_targets(targets, stock_at, tu_stock_vas, s_direct, c_direct):
+    """Pure comparison core (separated so --self-test can exercise it directly
+    with exact stock-VA fixtures as well as end-to-end binary scans)."""
+    sva_to_target = {stock_at[n][0]: n for n in targets if n in stock_at}
+    findings = []
+    for n in targets:
+        sd = set(s_direct.get(n, set()))
+        cd = set(c_direct.get(n, set()))
+        tu_vas = tu_stock_vas.get(n, set())
+
+        # 1. Same-TU -Os inlining: stock callee B in same TU omitted in cand.
+        # B's own callees become ALLOWED (may appear if inlined, or be DCE'd if
+        # GCC constant-propagated a non-NULL arg like irq_table_new(0x8001ded4)).
+        req_sd = set(sd)
+        allowed_sd = set(sd)
+        for inl_va in (sd - cd) & tu_vas:
+            req_sd.discard(inl_va)
+            allowed_sd |= _expand_tu_callees(inl_va, sva_to_target, s_direct, tu_vas)
+
+        # 2. Same-TU -fipa-icf folding: cand tail-calls sibling B in same TU
+        # whose transitive external callees are all allowed for A.
+        exp_cd = set(cd)
+        for icf_va in (cd - allowed_sd) & tu_vas:
+            icf_ext = _expand_tu_callees(icf_va, sva_to_target, s_direct, tu_vas) - tu_vas
+            if icf_ext <= allowed_sd:
+                exp_cd.discard(icf_va)
+                exp_cd |= icf_ext
+
+        extra = sorted(exp_cd - allowed_sd)
+        missing = sorted(req_sd - exp_cd)
+        if extra or missing:
+            findings.append((n, stock_at[n][0], extra, missing))
+    return findings
+
+
+def _git_changed_c_files(repo: Path, base: str):
+    """Return sorted list of existing cpu/src/**/*.c files changed vs base or dirty."""
+    changed = set()
+    cmds = [
+        ["git", "diff", "--name-only", "--diff-filter=AM", f"{base}..HEAD", "--", "cpu/src/"],
+        ["git", "diff", "--name-only", "--diff-filter=AM", "--", "cpu/src/"],
+        ["git", "diff", "--cached", "--name-only", "--diff-filter=AM", "--", "cpu/src/"],
+        ["git", "ls-files", "--others", "--exclude-standard", "--", "cpu/src/"],
+    ]
+    for cmd in cmds:
+        r = subprocess.run(cmd, cwd=str(repo), capture_output=True, text=True)
+        if r.returncode == 0:
+            for ln in r.stdout.splitlines():
+                ln = ln.strip()
+                if ln.endswith(".c") and (repo / ln).is_file():
+                    changed.add(ln)
+    return sorted(changed)
+
+
+def run_self_test(repo: Path):
+    """Bidirectional known-answer regression suite:
+    1. Multi-func consolidated .c file (#include on line 0, funcs #2..N) enumerated
+       via k10d_headers.iter_c_functions() (guards against 1-func-per-file regression).
+    2. BAD fixture modeled on AsyncListenerSlot 002cb5cf8 (new calls twai_sem_obj
+       instead of cls_105a2bf8_new; cold delete calls cls_1059e298_delete instead
+       of cls_105a2bf8_delete) -> MUST flag BOTH mismatches (2 findings).
+    3. GOOD fixture modeled on AsyncListenerSlot 97130afde -> MUST pass (0 findings).
+    4. Same-TU -Os inlining fixture (ServiceRegistry register inlining
+       entry_set_service) -> MUST pass (0 findings, zero false positives).
+    """
+    sys.path.insert(0, str(repo / "scripts"))
+    import k10d_headers
+
+    # 1. Consolidated multi-func #include-line-0 enumeration check
+    sample_c = (
+        '#include "async_listener_slot.h"\n'
+        '#include "funcs.h"\n\n'
+        '/* @k10d cls_1059e288_new @ 0x104271f0\n * @end */\n'
+        'void *async_listener_slot_new(void *self) { return self; }\n\n'
+        '/* @k10d cls_1059e288_delete @ 0x10427236\n * @end */\n'
+        'void async_listener_slot_delete(void *self, unsigned flags) { (void)self; (void)flags; }\n'
+    )
+    with tempfile.TemporaryDirectory(prefix="cct_selftest_") as td:
+        p = Path(td) / "async_listener_slot.c"
+        p.write_text(sample_c)
+        fns = [(fn.c_name, fn.rom_va) for fn in k10d_headers.iter_c_functions(str(p))]
+        assert fns == [
+            ("async_listener_slot_new", 0x104271F0),
+            ("async_listener_slot_delete", 0x10427236),
+        ], f"multi-func enumeration failed: {fns}"
+
+    # 2. BAD fixture (002cb5cf8: wrong ctor callee + wrong cold dtor callee)
+    stock_at = {
+        "async_listener_slot_new": (0x104271F0, "cpu/src/common/async_listener_slot.c"),
+        "async_listener_slot_delete": (0x10427236, "cpu/src/common/async_listener_slot.c"),
+    }
+    tu_vas = {
+        "async_listener_slot_new": {0x104271F0, 0x10427236},
+        "async_listener_slot_delete": {0x104271F0, 0x10427236},
+    }
+    s_direct = {
+        "async_listener_slot_new": {0x10459E10, 0x10459E94},     # heap_alloc, cls_105a2bf8_new
+        "async_listener_slot_delete": {0x10459EBA, 0x10459E30},  # cls_105a2bf8_delete, heap_free
+    }
+    c_direct_bad = {
+        "async_listener_slot_new": {0x10459E10, 0x10459F06},     # BUG: twai_sem_obj!
+        "async_listener_slot_delete": {0x10427386, 0x10459E30},  # BUG: cls_1059e298_delete!
+    }
+    bad_findings = _compare_targets(
+        ["async_listener_slot_new", "async_listener_slot_delete"],
+        stock_at, tu_vas, s_direct, c_direct_bad,
+    )
+    assert len(bad_findings) == 2, f"BAD fixture expected 2 findings, got {bad_findings}"
+    assert bad_findings[0][0] == "async_listener_slot_new" and bad_findings[0][2] == [0x10459F06] and bad_findings[0][3] == [0x10459E94]
+    assert bad_findings[1][0] == "async_listener_slot_delete" and bad_findings[1][2] == [0x10427386] and bad_findings[1][3] == [0x10459EBA]
+
+    # 3. GOOD fixture (97130afde: stock-faithful ctor + cold dtor)
+    good_findings = _compare_targets(
+        ["async_listener_slot_new", "async_listener_slot_delete"],
+        stock_at, tu_vas, s_direct, s_direct,
+    )
+    assert len(good_findings) == 0, f"GOOD fixture expected 0 findings, got {good_findings}"
+
+    # 4. Same-TU -Os inlining control (ServiceRegistry::register inlines entry_set_service)
+    sr_stock_at = {
+        "service_registry_register": (0x104277D4, "cpu/src/common/service_registry.c"),
+        "service_registry_entry_set_service": (0x10427814, "cpu/src/common/service_registry.c"),
+    }
+    sr_tu = {k: {0x104277D4, 0x10427814} for k in sr_stock_at}
+    sr_sd = {
+        "service_registry_register": {0x10427814},
+        "service_registry_entry_set_service": set(),
+    }
+    sr_cd = {
+        "service_registry_register": set(),  # entry_set_service inlined
+        "service_registry_entry_set_service": set(),
+    }
+    inl_findings = _compare_targets(list(sr_stock_at), sr_stock_at, sr_tu, sr_sd, sr_cd)
+    assert len(inl_findings) == 0, f"INLINE fixture expected 0 findings, got {inl_findings}"
+
+    print("check_call_targets --self-test: PASS (4/4: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline)")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=str(ROOT))
+    ap.add_argument("--files", nargs="*", default=[])
+    ap.add_argument("--git-changed", nargs="?", const="HEAD~1", default=None,
+                    help="Check C files under cpu/src/ changed since BASE (default HEAD~1)")
+    ap.add_argument("--cand", default=None)
+    ap.add_argument("--map", default=None)
+    ap.add_argument("--stock", default=DEFAULT_STOCK)
+    ap.add_argument("--self-test", action="store_true")
+    args = ap.parse_args()
+
+    repo = Path(args.repo).resolve()
+    if args.self_test:
+        rc = run_self_test(repo)
+        if rc != 0 or (not args.files and args.git_changed is None):
+            return rc
+
+    file_list = list(args.files)
+    if args.git_changed is not None:
+        file_list.extend(_git_changed_c_files(repo, args.git_changed))
+    # Deduplicate while preserving order
+    seen = set()
+    file_list = [f for f in file_list if not (f in seen or seen.add(f))]
+    if not file_list:
+        print("PASS: check_call_targets: 0 changed C files to check")
+        return 0
+
+    cand = args.cand or str(repo / "gnu-out" / "candidate_inplace.BIN")
+    cmap = args.map or str(repo / "gnu-out" / "candidate_inplace.map")
+
+    sys.path.insert(0, str(repo / "scripts"))
+    import k10d_headers
+    import check_call_deref as ccd
+
+    stock_at = {}
+    for f in k10d_headers.all_c_files(str(repo / "cpu" / "src")):
+        rel = os.path.relpath(f, str(repo))
+        for fn in k10d_headers.iter_c_functions(f):
+            if fn.rom_va:
+                stock_at[fn.c_name] = (fn.rom_va, rel)
+
+    name_to_stock = {n: v[0] for n, v in stock_at.items()}
+    for nm, va, _p in k10d_headers.all_entries():
+        name_to_stock.setdefault(nm, va)
+    lib911_stock_vas = set()
+    stock_end_at = {}
+    for tsv, col_va, col_nm, strip_us in [
+        (repo / "scripts/data/lib911_in_stock.tsv", 0, 1, True),
+        (repo / "scripts/data/stock_functions.tsv", 0, 3, False),
+    ]:
+        if tsv.exists():
+            is_lib911 = tsv.name == "lib911_in_stock.tsv"
+            is_stock_fn = tsv.name == "stock_functions.tsv"
+            for line in tsv.read_text(errors="replace").splitlines():
+                if line.startswith("#") or "\t" not in line:
+                    continue
+                parts = line.split("\t")
+                if len(parts) > max(col_va, col_nm) and parts[col_nm].strip():
+                    va_i = int(parts[col_va], 16)
+                    if is_lib911:
+                        lib911_stock_vas.add(va_i)
+                    if is_stock_fn and len(parts) >= 3:
+                        try:
+                            end_i = int(parts[2], 16)
+                            if end_i >= va_i:
+                                stock_end_at[va_i] = min(end_i - va_i + 1, 0x2000)
+                        except ValueError:
+                            pass
+                    nm = parts[col_nm].strip()
+                    if strip_us:
+                        if not nm.startswith("_") or nm.startswith("__"):
+                            continue
+                        nm = nm[1:]
+                    name_to_stock.setdefault(nm, va_i)
+
+    # Also treat any Softune lib911 / compiler runtime VA as excluded on both sides.
+    runtime_stock_vas = set(lib911_stock_vas)
+    for nm in LIBGCC_NAMES:
+        if nm in name_to_stock:
+            runtime_stock_vas.add(name_to_stock[nm])
+
+    stock_to_name = {}
+    for nm, va in name_to_stock.items():
+        stock_to_name.setdefault(va, nm)
+
+    cand_at = {}
+    for line in Path(cmap).read_text(errors="replace").splitlines():
+        m = re.match(r"\s*([0-9A-F]{8})\(ABS\)\s+Addr\.\s+\S+\s+@?_(\w+)$", line)
+        if m:
+            cand_at[m.group(2)] = int(m.group(1), 16)
+    global_cand_vas = set(cand_at.values())
+
+    back = {}
+    for nm, cva in cand_at.items():
+        sva = name_to_stock.get(nm)
+        if sva is None:
+            mm = re.match(r"(?:FUN|thunk_FUN|isr_stub)_([0-9a-fA-F]{8})$", nm)
+            if mm:
+                sva = int(mm.group(1), 16)
+        if sva is not None:
+            back[cva] = sva
+
+    targets = []
+    tu_stock_vas = {}
+    for f in file_list:
+        p = Path(f) if os.path.isabs(f) else (repo / f)
+        if not p.is_file():
+            continue
+        tu_fns = [fn.c_name for fn in k10d_headers.iter_c_functions(str(p))]
+        tu_vas = {stock_at[n][0] for n in tu_fns if n in stock_at}
+        for n in tu_fns:
+            if n in stock_at and n in cand_at:
+                targets.append(n)
+                tu_stock_vas[n] = tu_vas
+
+    if not targets:
+        print(f"PASS: check_call_targets: 0 matched ROM functions across {len(file_list)} file(s)")
+        return 0
+
+    def extents(addrs):
+        srt = sorted(set(addrs.values()))
+        nxt = {x: y for x, y in zip(srt, srt[1:])}
+        return {n: min(nxt.get(v, v + 0x800) - v, 0x2000) for n, v in addrs.items()}
+
+    s_len = extents({n: v[0] for n, v in stock_at.items()})
+
+    # Prefer exact ELF symbol sizes from sibling inplace.elf when present (avoids
+    # overrunning past the last function of a .ip_* section into .rodata/vtables).
+    elf_sizes = {}
+    cand_elf = Path(cand).parent / "inplace.elf"
+    nm_bin = "/home/memorai/fr30-toolchain/bin/fr30-elf-nm"
+    if cand_elf.is_file() and os.path.isfile(nm_bin):
+        r = subprocess.run([nm_bin, "-S", str(cand_elf)], capture_output=True, text=True)
+        if r.returncode == 0:
+            for ln in r.stdout.splitlines():
+                parts = ln.split()
+                if len(parts) >= 4 and parts[2] in ("T", "t") and parts[3].startswith("_"):
+                    try:
+                        sz = int(parts[1], 16)
+                        if sz > 0:
+                            elf_sizes[parts[3][1:]] = min(sz, 0x2000)
+                    except ValueError:
+                        pass
+    c_len_fallback = extents(cand_at)
+    c_len = {n: elf_sizes.get(n, c_len_fallback[n]) for n in targets}
+
+    S = ccd._run_parallel(args.stock, [(n, stock_at[n][0], s_len[n]) for n in targets])
+    C = ccd._run_parallel(cand, [(n, cand_at[n], c_len[n]) for n in targets])
+
+    stock_bytes = Path(args.stock).read_bytes()
+    cand_bytes = Path(cand).read_bytes()
+    known_stock_vas = set(stock_to_name.keys())
+    known_cand_vas = set(cand_at.values())
+
+    s_direct = {}
+    c_raw = {}
+    for n in targets:
+        sd = {tgt for _, tgt, _, _ in S[n] if tgt is not None}
+        if any(tgt is None for _, tgt, _, _ in S[n]):
+            sd |= _scan_ldi32_fn_refs(stock_bytes, stock_at[n][0], s_len[n], known_stock_vas)
+        s_direct[n] = {v for v in sd if v not in runtime_stock_vas}
+
+        cd = {tgt for _, tgt, _, _ in C[n] if tgt is not None}
+        if any(tgt is None for _, tgt, _, _ in C[n]):
+            cd |= _scan_ldi32_fn_refs(cand_bytes, cand_at[n], c_len[n], known_cand_vas)
+        c_raw[n] = cd
+
+    libgcc_vas = {cva for k, cva in cand_at.items() if k in LIBGCC_NAMES or k.startswith("__trap_") or k.startswith("__") and any(k.endswith(s) for s in ("sf3", "df3", "sf2", "df2", "si3", "di3", "sfsi", "dfsi", "sisf", "sidf"))}
+    unknown_cvas = sorted({cva for s in c_raw.values() for cva in s if cva not in back and cva not in libgcc_vas})
+    helper_map = {}
+    if unknown_cvas:
+        all_cand_addrs = sorted(global_cand_vas | set(unknown_cvas))
+        nxt_cand = {x: y for x, y in zip(all_cand_addrs, all_cand_addrs[1:])}
+        H = ccd._run_parallel(cand, [(f"__h_{v:x}", v, min(nxt_cand.get(v, v + 0x40) - v, 0x200)) for v in unknown_cvas])
+        for v in unknown_cvas:
+            h_callees = {back.get(tgt, tgt) for _, tgt, _, _ in H[f"__h_{v:x}"] if tgt is not None and tgt not in libgcc_vas}
+            h_callees = {x for x in h_callees if x not in runtime_stock_vas}
+            # Candidate-only helper (not in stock symbol map `back`):
+            # expand to its direct stock callees (empty if pure indirect vcall wrapper).
+            helper_map[v] = h_callees
+
+    c_direct = {}
+    for n in targets:
+        out = set()
+        for cva in c_raw[n]:
+            if cva in libgcc_vas:
+                continue
+            if cva in back:
+                if back[cva] not in runtime_stock_vas:
+                    out.add(back[cva])
+            elif cva in helper_map:
+                out |= helper_map[cva]
+            else:
+                out.add(cva)
+        c_direct[n] = out
+
+    findings = _compare_targets(targets, stock_at, tu_stock_vas, s_direct, c_direct)
+    for n, sva, extra, missing in findings:
+        print(f"MISMATCH {n} (stock 0x{sva:08x}):")
+        if extra:
+            print("  EXTRA   in cand:", [f"0x{v:08x}({stock_to_name.get(v, '?')})" for v in extra])
+        if missing:
+            print("  MISSING in cand:", [f"0x{v:08x}({stock_to_name.get(v, '?')})" for v in missing])
+
+    if not findings:
+        print(f"PASS: check_call_targets: 0 call-target mismatches across {len(targets)} function(s) ({len(file_list)} file(s))")
+        return 0
+    print(f"FAIL: check_call_targets: {len(findings)} function(s) with call-target mismatches")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

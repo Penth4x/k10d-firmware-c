@@ -329,6 +329,11 @@ UNALDEREF_RC=0
 python3 "$SCRIPT_DIR/check_unaligned_int_derefs.py" --self-test | tee "$OUTDIR/check_unaligned_int_derefs.txt" || UNALDEREF_RC=$?
 echo ""
 
+echo "[47/50] Running check_call_targets.py (HARD check)..."
+CALLTGT_RC=0
+python3 "$SCRIPT_DIR/check_call_targets.py" --self-test --git-changed --cand "$BIN" --map "$CAND_MAP" --stock "$STOCK" | tee "$OUTDIR/check_call_targets.txt" || CALLTGT_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
 echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
@@ -581,6 +586,10 @@ if [ "$MIRSW_RC" -ne 0 ]; then
 fi
 if [ "$UNALDEREF_RC" -ne 0 ]; then
     echo "  FAIL: check_unaligned_int_derefs.py reported unaligned scalar-base pointer derefs (rc=$UNALDEREF_RC)"
+    GATE_FAIL=1
+fi
+if [ "$CALLTGT_RC" -ne 0 ]; then
+    echo "  FAIL: check_call_targets.py reported binary-vs-stock direct call-target mismatches (rc=$CALLTGT_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then

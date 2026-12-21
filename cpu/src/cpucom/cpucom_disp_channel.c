@@ -8,7 +8,7 @@
  *   cpucom_disp_send_cmd_0x05       @ 0x104647fe
  *   cpucom_disp_send_cmd_0x06       @ 0x10464812
  *   cpucom_disp_send_cmd_0x1f       @ 0x10464826
- *   cpucom_disp_send_cmd_0x2f       @ 0x1046483e
+ *   cpucom_disp_send_cmd_0x2f       @ 0x10464840
  *   cpucom_disp_alloc_listener_slot @ 0x10464850
  *   cpucom_disp_notify_listeners    @ 0x10464884
  *   cpucom_disp_dispatch_cmd_0x07   @ 0x10464908
@@ -99,7 +99,7 @@ uint32_t cpucom_disp_send_cmd_0x1f(CpucomDispChannel *self, void *reply_ctx, uin
   return cpucom_send_transaction(self, (int)reply_ctx, 1, &pair[0], 0);
 }
 
-/* @k10d cpucom_disp_send_cmd_0x2f @ 0x1046483e
+/* @k10d cpucom_disp_send_cmd_0x2f @ 0x10464840
  * name: verified (ROM-verified: cls_105a7a9c, variable sub-cmd 0x2f via len table 0x105a7a48, idx 3)
  * unit: 141_cpucom_transaction_manager
  * @end */
