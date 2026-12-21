@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_ctrl_dispatcher.h"
 #include "usb_desc_mgr.h"
 
 int build_object_with_nested_refs(int param_1,uint32_t param_2,uint32_t param_3)

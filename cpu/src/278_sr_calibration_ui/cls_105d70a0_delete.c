@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_pipe_base.h"
 #include "usb_xfer_buf.h"
 
 void cls_105d70a0_delete(cls_105d70a0 *param_1,uint param_2)

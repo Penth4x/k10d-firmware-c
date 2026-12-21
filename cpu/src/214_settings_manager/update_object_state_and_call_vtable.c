@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_data_pipe.h"
+#include "usb_ptp_data_pipe.h"
 
 void update_object_state_and_call_vtable(int param_1,uint32_t param_2)
 

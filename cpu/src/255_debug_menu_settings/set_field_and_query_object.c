@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_ctrl_dispatcher.h"
 
 int set_field_and_query_object(int param_1)
 

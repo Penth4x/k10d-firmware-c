@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_ctrl_dispatcher.h"
 
 uint32_t set_flag_and_call_helper_104ea572(int param_1)
 

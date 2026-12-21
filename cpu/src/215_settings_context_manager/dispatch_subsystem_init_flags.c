@@ -14,6 +14,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_data_pipe.h"
+#include "usb_ptp_data_pipe.h"
 
 void dispatch_subsystem_init_flags(int param_1,uint param_2)
 

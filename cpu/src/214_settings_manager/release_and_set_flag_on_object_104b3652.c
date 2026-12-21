@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_ptp_data_pipe.h"
 
 void release_and_set_flag_on_object_104b3652(cls_105b7f68 *param_1, uint32_t param_2, uint32_t param_3)
 {

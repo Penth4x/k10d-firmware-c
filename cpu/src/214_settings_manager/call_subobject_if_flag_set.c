@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_data_pipe.h"
 
 bool call_subobject_if_flag_set(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t param_3)
 

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_pipe_base.h"
 #include "usb_xfer_buf.h"
 
 cls_105b7ee0 * cls_105fa6fc_new(cls_105fa6fc *param_1)

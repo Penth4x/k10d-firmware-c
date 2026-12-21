@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_msc_data_pipe.h"
 
 void release_and_set_flag_on_object_104b35d6(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 

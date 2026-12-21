@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_ep0_pipe.h"
 
 void update_object_state_and_dispatch_104b3ade(int param_1,int param_2)
 

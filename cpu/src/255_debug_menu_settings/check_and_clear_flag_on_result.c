@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_ctrl_dispatcher.h"
 
 int check_and_clear_flag_on_result(int param_1)
 
