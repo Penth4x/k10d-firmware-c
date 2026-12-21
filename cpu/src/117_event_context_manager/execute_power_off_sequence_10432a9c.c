@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "top_lcd_ctrl.h"
+#include "mode_state_ops.h"
 
 uint32_t execute_power_off_sequence_10432a9c(void *param_1,int param_2)
 
@@ -53,8 +54,8 @@ uint32_t execute_power_off_sequence_10432a9c(void *param_1,int param_2)
         _cfg_3c.uStack_14 = 0;
         _cfg_3c.uStack_10 = 0;
         _cfg_3c.uStack_c = 0;
-        write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_3c.cStack_3c,1);
-        write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_3c.cStack_3c,1);
+        mso_write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_3c.cStack_3c,1);
+        mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_3c.cStack_3c,1);
         update_status_flags_from_params(*(int *)((int)param_1 + 0x30),&_cfg_3c.cStack_3c,0);
         iVar1 = read_field_at_offset_0x90(*(uint32_t *)((int)param_1 + 0x38));
         if (iVar1 == 1) {

@@ -7,18 +7,19 @@
  * summary:
  *   The function reads a pointer or value from param_1 + 0x38 and passes it to
  *   read_field_at_offset_0x6c. It then reads a value from param_1 + 0x30 and passes it
- *   along with param_2 and the constant 1 to send_message_with_optional_payload. It returns
+ *   along with param_2 and the constant 1 to mso_send_message_with_optional_payload. It returns
  *   1 unconditionally. The specific roles of the callees and the structure fields are not
  *   determinable from the provided information.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ops.h"
 
 uint32_t call_two_helpers_on_struct_fields_10431d46(int param_1,void *param_2)
 
 {
   read_field_at_offset_0x6c(*(uint32_t *)(param_1 + 0x38));
-  send_message_with_optional_payload(*(uint32_t *)(param_1 + 0x30),param_2,1);
+  mso_send_message_with_optional_payload(*(uint32_t *)(param_1 + 0x30),param_2,1);
   return 1;
 }

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_context_ops.h"
+#include "mode_state_ops.h"
 
 int mode_ctrl_execute_action(int param_1,int param_2,int param_3,uint8_t param_4)
 
@@ -44,7 +45,7 @@ int mode_ctrl_execute_action(int param_1,int param_2,int param_3,uint8_t param_4
       _cfg_3c.iStack_14 = param_1 + 0x20;
       ec_store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,1);
       ec_set_byte_at_offset_0xc(&_cfg_3c.cStack_28,param_4);
-      write_param_to_buffer(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
+      mso_write_param_to_buffer(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
       iStack_48 = clone_object_with_sem_guard(param_1,&_cfg_3c.cStack_3c);
       if (iStack_48 == 0) {
         release_sem_and_clear_obj((uint32_t *)(param_1 + 0x44));

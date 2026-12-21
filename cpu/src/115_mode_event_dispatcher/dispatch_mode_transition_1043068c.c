@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_context_ops.h"
+#include "mode_state_ops.h"
 
 uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
 
@@ -75,8 +76,8 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
       bVar7 = true;
     }
     else {
-      send_message_with_optional_payload(*(uint32_t *)((int)param_1 + 0x30),frame_.auStack_3c,1);
-      write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),frame_.auStack_3c,1);
+      mso_send_message_with_optional_payload(*(uint32_t *)((int)param_1 + 0x30),frame_.auStack_3c,1);
+      mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),frame_.auStack_3c,1);
       iVar1 = 1;
 LAB_10430864:
       bVar7 = iVar1 == 0;

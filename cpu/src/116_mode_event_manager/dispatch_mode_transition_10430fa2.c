@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_context_ops.h"
+#include "mode_state_ops.h"
 
 /* WARNING: Instruction at (ram,0x10430fc0) overlaps instruction at (ram,0x10430fbe)
     */
@@ -43,7 +44,7 @@ int dispatch_mode_transition_10430fa2(int param_1,int param_2,int param_3,int pa
   _cfg_3c.iStack_14 = param_1 + 0x20;
   ec_store_value_at_offset_eight_104330a6(&_cfg_3c.cStack_3c,1);
   if (param_4 == 4) {
-    iVar2 = write_param_to_buffer(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
+    iVar2 = mso_write_param_to_buffer(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
 code_r0x104310d2:
     bVar4 = iVar2 == 0;
   }
@@ -62,11 +63,11 @@ code_r0x104310d2:
           iVar1 = 1;
         }
       }
-      iVar2 = send_message_with_optional_payload(uVar3,&_cfg_3c.cStack_3c,iVar1);
+      iVar2 = mso_send_message_with_optional_payload(uVar3,&_cfg_3c.cStack_3c,iVar1);
       goto code_r0x104310d2;
     }
     if (param_4 == 1) {
-      iVar2 = init_and_set_value_10434ee8(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
+      iVar2 = mso_init_and_set_value_10434ee8(*(uint32_t *)(param_1 + 0x30),&_cfg_3c.cStack_3c,1);
       goto code_r0x104310d2;
     }
     if (param_4 == 0) {

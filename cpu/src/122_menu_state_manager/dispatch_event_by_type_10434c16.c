@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -39,14 +40,14 @@ uint32_t dispatch_event_by_type_10434c16(uint32_t param_1,void *param_2,uint par
   }
   else if (uVar3 == _DAT_105bb5d0/*ROM*/) {
     write_field_at_offset_four_1043554e((int)param_2,param_3);
-    uVar1 = init_and_set_value_10434ee8(param_1,param_2,0);
+    uVar1 = mso_init_and_set_value_10434ee8(param_1,param_2,0);
   }
   else if (uVar3 == _DAT_105bb5f0/*ROM*/) {
     write_field_at_offset_four_1043554e((int)param_2,param_3);
-    uVar1 = send_message_with_optional_payload(param_1,param_2,0);
+    uVar1 = mso_send_message_with_optional_payload(param_1,param_2,0);
   }
   else if (uVar3 == _DAT_105bb60c/*ROM*/) {
-    write_param_to_buffer(param_1,param_2,1);
+    mso_write_param_to_buffer(param_1,param_2,1);
     if (uVar3 == _DAT_105bb618/*ROM*/) {
       write_field_at_offset_four_1043554e((int)param_2 + 0x14,param_3);
       uVar1 = initialize_object_field_with_value(param_1,param_2,0);
@@ -66,7 +67,7 @@ uint32_t dispatch_event_by_type_10434c16(uint32_t param_1,void *param_2,uint par
       *(uint32_t *)((int)param_2 + 0x30) = 1;
     }
     write_field_at_offset_four_1043554e((int)param_2,param_3);
-    uVar1 = write_param_to_buffer(param_1,param_2,0);
+    uVar1 = mso_write_param_to_buffer(param_1,param_2,0);
   }
   else {
     uVar1 = 0;

@@ -19,6 +19,7 @@
 #include "top_lcd_ctrl.h"
 #include "key_record.h"
 #include "event_context_ops.h"
+#include "mode_state_ops.h"
 
 /* WARNING: Instruction at (ram,0x1043225c) overlaps instruction at (ram,0x1043225a)
     */
@@ -101,13 +102,13 @@ uint32_t process_mode_transition_sequence(void *param_1)
       }
       else {
         ec_write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[1]);
-        send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
+        mso_send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
       }
-      write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+      mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
     }
     else {
-      write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
-      write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+      mso_write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+      mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
       release_five_mode_objects(*(uint32_t *)((int)param_1 + 0x38));
       reset_settings_subblocks(*(uint32_t *)((int)param_1 + 0x30));
       write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
@@ -138,7 +139,7 @@ uint32_t process_mode_transition_sequence(void *param_1)
                             ((int)&pcVar7->field_0x0 + (int)((vtbl_entry*)(pcVar7->field_0x0))[2].adj,0xc
                             ), iVar3 == 0)))) &&
        (iVar3 = read_byte_at_offset_0x14(*(uint32_t *)((int)param_1 + 0x30)), iVar3 == 0)) {
-      send_message_with_optional_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+      mso_send_message_with_optional_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
     }
     else {
       iVar3 = FUN_10433d00((int)(*(uint32_t *)((int)param_1 + 0x30)));
@@ -158,18 +159,18 @@ uint32_t process_mode_transition_sequence(void *param_1)
             iVar3 = modset_dumper_menu_gate(*(uint32_t *)((int)param_1 + 0x38),&_cfg_84.auStack_10[0]);
             if (iVar3 != 0) {
               ec_write_field_at_offset_four_104330a0(&_cfg_84.cStack_84,_cfg_84.auStack_10[0]);
-              send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
+              mso_send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,0);
             }
           }
           else {
-            write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+            mso_write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
             write_value_to_struct_offset_104351c2(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
           }
         }
       }
       else {
-        send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
-        write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+        mso_send_message_with_payload(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+        mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
       }
       iVar3 = ec_read_first_word_10433098(&_cfg_84.cStack_84.field_0x0);
       if ((iVar3 == 3) || (iVar3 = ec_read_first_word_10433098(&_cfg_84.cStack_70.field_0x0), iVar3 != 3))
@@ -185,10 +186,10 @@ uint32_t process_mode_transition_sequence(void *param_1)
       }
       init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,iVar2);
     }
-    write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+    mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
   }
   else {
-    write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
+    mso_write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,1);
     dispatch_mode_change_request_10435152(*(uint32_t *)((int)param_1 + 0x30),&_cfg_84.cStack_84,4);
   }
 code_r0x104324fa:

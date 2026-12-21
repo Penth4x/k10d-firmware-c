@@ -9,7 +9,7 @@
  *   compares them to initial values. It branches on the second state value (0, 1, or 3) to
  *   invoke different virtual methods on the object in param_3 with specific arguments. It
  *   calls various helper functions (init_and_set_value_10434d94,
- *   init_and_set_value_10434ee8, send_message_with_optional_payload, etc.) with a pointer
+ *   mso_init_and_set_value_10434ee8, mso_send_message_with_optional_payload, etc.) with a pointer
  *   from param_1+0x30. Finally, it re-reads the state values and returns 1 if either has
  *   changed, indicating a state transition occurred.
  * @end */
@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_context_ops.h"
+#include "mode_state_ops.h"
 
 /* WARNING: Instruction at (ram,0x104318e6) overlaps instruction at (ram,0x104318e4)
     */
@@ -50,7 +51,7 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
             iVar3 = (((vtbl_entry*)(*param_3))[4].fn)
                               ((int)((vtbl_entry*)(*param_3))[4].adj + (int)param_3,0xe);
             if (iVar3 != 0) {
-              init_and_set_value_10434ee8(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
+              mso_init_and_set_value_10434ee8(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
             }
           }
           else {
@@ -71,10 +72,10 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
         uVar4 = *(uint32_t *)((int)param_1 + 0x30);
         iVar3 = 1;
       }
-      send_message_with_optional_payload(uVar4,param_2,iVar3);
+      mso_send_message_with_optional_payload(uVar4,param_2,iVar3);
     }
     else {
-      write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
+      mso_write_param_to_buffer(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
       dispatch_mode_change_request_10435152(*(uint32_t *)((int)param_1 + 0x30),param_2,4);
     }
   }
@@ -84,7 +85,7 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
       if (iVar3 == 0) goto LAB_10431b30;
       iVar3 = read_field_at_offset_0x6c(*(uint32_t *)((int)param_1 + 0x38));
       if (iVar3 == 1) {
-        init_and_set_value_10434ee8(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
+        mso_init_and_set_value_10434ee8(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
       }
       else if (iVar3 == 0) {
         init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
@@ -96,7 +97,7 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
         if (iVar3 == 0) {
           iVar5 = 1;
         }
-        send_message_with_optional_payload(uVar4,param_2,iVar5);
+        mso_send_message_with_optional_payload(uVar4,param_2,iVar5);
       }
     }
     else {
@@ -106,7 +107,7 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
       goto LAB_10431b30;
       iVar3 = read_field_at_offset_0x6c(*(uint32_t *)((int)param_1 + 0x38));
       if (iVar3 == 1) {
-        init_and_set_value_10434ee8(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
+        mso_init_and_set_value_10434ee8(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
       }
       else if (iVar3 == 0) {
         init_and_set_value_10434d94(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
@@ -118,10 +119,10 @@ uint32_t mode4_activate(void *param_1,uint32_t *param_2,int *param_3)
         if (iVar3 == 0) {
           iVar5 = 1;
         }
-        send_message_with_optional_payload(uVar4,param_2,iVar5);
+        mso_send_message_with_optional_payload(uVar4,param_2,iVar5);
       }
     }
-    write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
+    mso_write_struct_field_with_optional_value(*(uint32_t *)((int)param_1 + 0x30),param_2,1);
   }
 LAB_10431b30:
   iVar3 = ec_read_first_word_10433098(param_2);

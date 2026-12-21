@@ -7,12 +7,13 @@
  *   The function takes a mode identifier in param_3 and routes it based on its value. For
  *   values 1, 2, and 3, it calls initialize_object_field_with_value with a mapped index.
  *   For 0 and other values, it queries check_setting_0x99_enabled and conditionally calls
- *   either initialize_object_field_with_value or set_field_at_offset_0x14_1043506a. It
+ *   either initialize_object_field_with_value or mso_set_field_at_offset_0x14_1043506a. It
  *   always returns 1, indicating success or completion of the dispatch logic.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ops.h"
 
 uint32_t dispatch_mode_change_request_10435152(uint32_t param_1,void *param_2,int param_3)
 
@@ -47,6 +48,6 @@ LAB_104351b0:
       iVar2 = 3;
     }
   }
-  set_field_at_offset_0x14_1043506a(param_1,(int)param_2,iVar2);
+  mso_set_field_at_offset_0x14_1043506a(param_1,(int)param_2,iVar2);
   return 1;
 }
