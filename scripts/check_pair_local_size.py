@@ -51,6 +51,33 @@ FN16_RE = re.compile(r"\b(" + "|".join(PAIR_FNS_16) + r")\s*\(\s*(?:\([^)]*\)\s*
 SHADOW_DECL_RE_TMPL = r"^\s+(?:uint\d+_t|int\d*_t|uint|int|byte|char|short|ushort|void\s*\*|cls_\w+\s*\*)\s+\*?\b{mem}\b"
 
 
+_FUNC_HDR_RE = re.compile(r'^[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', re.M)
+
+
+def _iter_function_bodies(txt):
+    """Yield (name, body-including-braces) for each top-level C function in txt.
+    Scopes the shadow check per-function: after class-per-file consolidation a .c
+    holds many functions, so a _cfg_/frame_ member in one function and a same-named
+    standalone local in ANOTHER are independent scopes, not a shadow. A real shadow
+    requires both in the SAME function body."""
+    for m in _FUNC_HDR_RE.finditer(txt):
+        name_m = re.search(r'(\w+)\s*\([^;{]*\)\s*\{\s*$', txt[m.start():m.end()])
+        name = name_m.group(1) if name_m else '?'
+        depth = 0
+        k = txt.find('{', m.start())
+        start = k
+        while k < len(txt):
+            c = txt[k]
+            if c == '{':
+                depth += 1
+            elif c == '}':
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        yield name, txt[start:k + 1]
+
+
 def check_tree(root):
     files = sorted(
         glob.glob(os.path.join(root, "cpu", "src", "*", "*.c"))
@@ -95,16 +122,25 @@ def check_tree(root):
                     files_with_hits.add(rel)
                     findings.append(f"  {rel}:{i+1}: pre-decrement 32-bit copy loop: {line.strip()} | {lines[i+1].strip()}")
 
-        # 3. Shadowed _cfg_ / frame_ struct members
+        # 3. Shadowed _cfg_ / frame_ struct members — scoped PER FUNCTION.
+        #    A real shadow needs the _cfg_/frame_ struct member AND the same-named
+        #    standalone local in the SAME function body. The earlier file-wide scan
+        #    cross-flagged a member in one function against a like-named local in
+        #    another once class-per-file consolidation put many functions in one .c
+        #    (the decompiler reuses uStack_<off> names independently per function).
         if "_cfg_" in txt or "frame_" in txt:
-            members = set()
-            for m in STRUCT_BLK_RE.finditer(txt):
-                for fm in re.finditer(r"\b([A-Za-z_]\w*Stack_[0-9a-fA-F]+)\b", m.group(0)):
-                    members.add(fm.group(1))
-            for mem in sorted(members):
-                if re.search(SHADOW_DECL_RE_TMPL.format(mem=re.escape(mem)), stripped, re.M):
-                    files_with_hits.add(rel)
-                    findings.append(f"  {rel}: shadow local {mem} duplicates _cfg_/frame_ member")
+            for fn_name, body in _iter_function_bodies(txt):
+                if "_cfg_" not in body and "frame_" not in body:
+                    continue
+                members = set()
+                for m in STRUCT_BLK_RE.finditer(body):
+                    for fm in re.finditer(r"\b([A-Za-z_]\w*Stack_[0-9a-fA-F]+)\b", m.group(0)):
+                        members.add(fm.group(1))
+                body_stripped = STRUCT_BLK_RE.sub("", body)
+                for mem in sorted(members):
+                    if re.search(SHADOW_DECL_RE_TMPL.format(mem=re.escape(mem)), body_stripped, re.M):
+                        files_with_hits.add(rel)
+                        findings.append(f"  {rel}: shadow local {mem} duplicates _cfg_/frame_ member (in {fn_name})")
 
         # 4. Backwards-decrementing pointer into a small (<=64B) standalone stack array
         #    (catches split buffers like gnu-compat/runtime/format_value_into_buffer.c where
