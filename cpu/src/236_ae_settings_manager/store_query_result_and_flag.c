@@ -6,7 +6,7 @@
  *   constant code.
  * summary:
  *   Reads a 32-bit value at offset 0x48 and two 16-bit values at offsets 0x6e and 0x70 from
- *   the object pointed to by param_1. Passes these to init_and_bind_object_slot and stores
+ *   the object pointed to by param_1. Passes these to playback_catalog_bind_slot and stores
  *   the non-zero result as a boolean at offset 0x214. Also writes the constant 0xc0004 to
  *   offset 0x210. The specific role of the helper and the meaning of the constant are not
  *   determinable from the provided information.
@@ -20,7 +20,7 @@ void store_query_result_and_flag(int param_1)
 {
   int iVar1;
   
-  iVar1 = init_and_bind_object_slot(*(uint32_t *)(param_1 + 0x48),*(uint16_t *)(param_1 + 0x6e),
+  iVar1 = playback_catalog_bind_slot(*(uint32_t *)(param_1 + 0x48),*(uint16_t *)(param_1 + 0x6e),
                        *(uint16_t *)(param_1 + 0x70));
   *(uint *)(param_1 + 0x214) = (uint)(iVar1 != 0);
   *(uint32_t *)(param_1 + 0x210) = 0xc0004;

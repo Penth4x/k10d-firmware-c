@@ -52,7 +52,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
     *(uint16_t *)(param_1 + 0x1b) = 0;
     fat_dirent_pos_new((FatDirentPos *)(uintptr_t)((uint16_t *)((int)param_1 + 0x6e)));
     if (param_1[8] == 0) {
-      uVar1 = get_or_create_singleton_object_104bcd88();
+      uVar1 = playback_catalog_instance();
       param_1[8] = uVar1;
     }
     if (param_1[9] == 0) {

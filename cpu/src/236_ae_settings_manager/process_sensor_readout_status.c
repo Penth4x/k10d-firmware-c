@@ -7,11 +7,11 @@
  * summary:
  *   The function reads a status value from a pointer at offset 0x1e0 of the input object.
  *   If the status is zero, it clears the state field at 0x214. Otherwise, it performs a
- *   series of checks and calls helper functions (process_buffer_entry_and_dispatch,
+ *   series of checks and calls helper functions (playback_catalog_read_entry_exif,
  *   aligned_pool_buf_alloc) to process the readout. It updates the state field at
  *   0x214 to 0, 3, or leaves it unchanged based on the results of these operations and the
  *   value at offset 0x10 of an intermediate object. It also calls
- *   prepare_and_dispatch_event_104be6aa and branch_on_byte_at_fd98, which appear to manage
+ *   playback_catalog_queue_op_param and playback_catalog_finish_op, which appear to manage
  *   sensor or AFE state.
  * @end */
 #include "frv_intrinsics.h"
@@ -48,7 +48,7 @@ int process_sensor_readout_status(int param_1)
     iVar2 = empty_stub_1052d61a((uint32_t)(*(uint32_t *)(param_1 + 0x1e0)));
     uVar6 = *(uint32_t *)(param_1 + 0x48);
     uVar3 = FUN_1052d626((int)(*(uint32_t *)(param_1 + 0x1e0)));
-    iVar4 = process_buffer_entry_and_dispatch(uVar6,uVar3,*(uint32_t *)(iVar2 + 8));
+    iVar4 = playback_catalog_read_entry_exif(uVar6,uVar3,*(uint32_t *)(iVar2 + 8));
     iVar1 = 0;
     if (iVar4 != 0) {
       call_helper_with_offset_arg_1052d62e(*(uint32_t *)(param_1 + 0x1e0));
@@ -70,7 +70,7 @@ int process_sensor_readout_status(int param_1)
       uVar6 = *(uint32_t *)(iVar2 + 8);
       *puVar7 = uVar3;
       puVar7[1] = uVar6;
-      extraout_r4 = prepare_and_dispatch_event_104be6aa(iVar4,param_1 + 0x18,3,uVar5,*puVar7,puVar7[1]);
+      extraout_r4 = playback_catalog_queue_op_param(iVar4,param_1 + 0x18,3,uVar5,*puVar7,puVar7[1]);
       iVar1 = 0;
       if (extraout_r4 != 0) {
         frame_.uStack_c = 0;
@@ -78,7 +78,7 @@ int process_sensor_readout_status(int param_1)
           eventflag_wai_flg((uint32_t *)(param_1 + 0x34),0xf000000,&frame_.uStack_c,_DAT_105a2af0/*ROM*/);
           eventflag_clr_flg((uint32_t *)(param_1 + 0x34),frame_.uStack_c);
         } while ((frame_.uStack_c & 0xe000000) == 0);
-        branch_on_byte_at_fd98(*(uint32_t *)(param_1 + 0x48));
+        playback_catalog_finish_op(*(uint32_t *)(param_1 + 0x48));
         iVar1 = 1;
         if (*(int *)(param_1 + 0x40) == 0) {
           iVar1 = 0;
@@ -87,9 +87,9 @@ int process_sensor_readout_status(int param_1)
     }
     if (iVar1 == 0) {
       *(uint32_t *)(param_1 + 0x214) = 0;
-      iVar2 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48));
+      iVar2 = playback_catalog_get_status_word(*(uint32_t *)(param_1 + 0x48));
       if ((iVar2 == 0) &&
-         (iVar2 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {
+         (iVar2 = playback_catalog_get_ready_flag((int)(*(uint32_t *)(param_1 + 0x48))), iVar2 != 0)) {
         *(uint32_t *)(param_1 + 0x214) = 3;
       }
     }

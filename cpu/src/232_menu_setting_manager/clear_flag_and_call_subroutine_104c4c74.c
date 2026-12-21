@@ -6,7 +6,7 @@
  *   0x48.
  * summary:
  *   The function writes zero to the byte at param_1 + 0x218, then invokes
- *   clear_byte_at_offset_0x1d passing the 32-bit value stored at param_1 + 0x48. It is
+ *   playback_catalog_clear_busy_flag passing the 32-bit value stored at param_1 + 0x48. It is
  *   called from eight nearby functions, suggesting it is a common cleanup or state-reset
  *   step. The role of the callee and the specific object fields is not determinable from
  *   the provided information.
@@ -19,6 +19,6 @@ void clear_flag_and_call_subroutine_104c4c74(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0x218) = 0;
-  clear_byte_at_offset_0x1d(*(uint32_t *)(param_1 + 0x48));
+  playback_catalog_clear_busy_flag(*(uint32_t *)(param_1 + 0x48));
   return;
 }

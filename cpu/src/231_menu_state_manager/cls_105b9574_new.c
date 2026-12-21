@@ -155,7 +155,7 @@ uint32_t * cls_105b9574_new(uint32_t *param_1)
     param_1[0x85] = 0;
     *(uint8_t *)(param_1 + 0x86) = 0;
     *(uint8_t *)((int)param_1 + 0x219) = 0;
-    uVar1 = get_or_create_singleton_object_104bcd88();
+    uVar1 = playback_catalog_instance();
     param_1[0x12] = uVar1;
     uVar1 = get_or_init_singleton_object_104c2c1e();
     param_1[0x13] = uVar1;

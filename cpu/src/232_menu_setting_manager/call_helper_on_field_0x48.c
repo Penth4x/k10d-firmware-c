@@ -3,11 +3,11 @@
  * unit: 232_menu_setting_manager (unit names are model-proposed)
  * purpose:
  *   Reads the 32-bit value at offset 0x48 of the object in param_1 and passes it to
- *   reset_object_and_release_two_members.
+ *   playback_catalog_reset.
  * summary:
  *   A one-line wrapper that dereferences param_1 + 0x48 and forwards that value as the sole
- *   argument to reset_object_and_release_two_members. No other side effects or state
- *   changes are visible in this function. The role of reset_object_and_release_two_members
+ *   argument to playback_catalog_reset. No other side effects or state
+ *   changes are visible in this function. The role of playback_catalog_reset
  *   and the meaning of the 0x48 field are unknown from the provided information.
  * @end */
 #include "frv_intrinsics.h"
@@ -17,6 +17,6 @@
 void call_helper_on_field_0x48(int param_1)
 
 {
-  reset_object_and_release_two_members(*(uint32_t *)(param_1 + 0x48));
+  playback_catalog_reset(*(uint32_t *)(param_1 + 0x48));
   return;
 }

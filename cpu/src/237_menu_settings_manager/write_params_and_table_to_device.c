@@ -5,7 +5,7 @@
  *   Writes scalar parameters and a 16-entry table to a device via a series of helper calls.
  * summary:
  *   The function reads a pointer from param_1+0x48 and a handle from param_1+0x94. It calls
- *   step_focus_position to check a condition; if successful, it writes several scalar
+ *   playback_catalog_step_index to check a condition; if successful, it writes several scalar
  *   values (bytes/shorts) from the object at param_1+0x48 using helpers
  *   set_byte_at_offset_four through set_byte_at_offset_10. It then loops 16 times, calling
  *   write_array_element_1051e8f8 to transfer data from an array at offset 0xdf8c (stride
@@ -26,7 +26,7 @@ void write_params_and_table_to_device(int param_1)
   iVar2 = *(int *)(param_1 + 0x48);
   uVar1 = read_byte_at_offset_one_1051e90c(*(uint32_t *)(param_1 + 0x94));
   *(uint8_t *)(iVar2 + 0xeb98) = uVar1;
-  iVar2 = step_focus_position(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
+  iVar2 = playback_catalog_step_index(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
   if (iVar2 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
   }

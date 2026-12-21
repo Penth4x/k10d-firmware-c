@@ -8,7 +8,7 @@
  *   The function checks a mode field at offset 0x80 (values 1 or 2) to conditionally call
  *   setup helpers. It then writes several byte and short values from a state structure
  *   (offset 0x48) to a target device (offset 0x8c) using a series of small write functions
- *   (FUN_1051e4xx). It loops 16 times, calling compute_table_offset to compute a value and
+ *   (FUN_1051e4xx). It loops 16 times, calling playback_catalog_get_cache_slot to compute a value and
  *   writing it via write_array_element_1051e4e2. Finally, it stores a success flag (1) or
  *   failure flag (0) at offset 0x214 of the input structure.
  * @end */
@@ -33,7 +33,7 @@ uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
     if ((iVar1 != 0) && (iVar1 = read_byte_at_offset_10_1051e520(*(uint32_t *)(param_1 + 0x8c)), iVar1 == 0)) {
       return 0;
     }
-    iVar1 = update_exposure_value_state(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
+    iVar1 = playback_catalog_update_cursor_state(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
     store_byte_at_offset_10(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(*(int *)(param_1 + 0x48) + 0xeb90))
     ;
     set_byte_at_offset_11(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(*(int *)(param_1 + 0x48) + 0xeb91))
@@ -45,7 +45,7 @@ uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
   iVar1 = *(int *)(param_1 + 0x48);
   uVar3 = read_byte_at_offset_one_1051e4f6(*(uint32_t *)(param_1 + 0x8c));
   *(uint8_t *)(iVar1 + 0xeb88) = uVar3;
-  iVar1 = advance_grid_cursor_state(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
+  iVar1 = playback_catalog_advance_cursor(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x80));
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -61,7 +61,7 @@ uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
     ;
     do {
       uVar5 = *(uint32_t *)(param_1 + 0x8c);
-      uVar2 = compute_table_offset(*(uint32_t *)(param_1 + 0x48),bVar4);
+      uVar2 = playback_catalog_get_cache_slot(*(uint32_t *)(param_1 + 0x48),bVar4);
       write_array_element_1051e4e2(uVar5,bVar4,uVar2);
       bVar4 = bVar4 + 1;
     } while (bVar4 < 0x10);

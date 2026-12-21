@@ -4,7 +4,7 @@
  * purpose:
  *   Computes a state value from a source object and writes it to three destination objects.
  * summary:
- *   The function calls select_and_activate_entry with two fields from param_1 to obtain a
+ *   The function calls playback_catalog_select_entry with two fields from param_1 to obtain a
  *   pointer. It then determines a value (uVar4) based on the field at param_1+0x50,
  *   optionally calling read_byte_at_offset_104c2842 if that field is 1. Finally, it calls
  *   copy_large_struct to copy the pointer to offset 0x34 of param_2, param_3, and param_4,
@@ -26,7 +26,7 @@ uint32_t propagate_state_to_three_objects(int param_1,void *param_2,void *param_
   uint32_t uStack_c;
   
   puVar2 = (uint32_t *)
-           select_and_activate_entry(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
+           playback_catalog_select_entry(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
   uStack_c = 1;
   iVar1 = *(int *)(param_1 + 0x50);
   uVar4 = 2;

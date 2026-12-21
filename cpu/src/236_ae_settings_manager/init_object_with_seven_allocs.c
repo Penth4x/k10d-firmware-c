@@ -9,7 +9,7 @@
  *   block of memory (offsets 0x128-0x1cc). It then allocates seven new objects (four of
  *   type cls_105b9458 and three of type cls_105b934c) and stores their pointers in the
  *   object. It calls several helper functions (compute_orientation_adjustment,
- *   query_setting_status_code, evaluate_exposure_conditions, configure_capture_mode_params)
+ *   query_setting_status_code, evaluate_exposure_conditions, playback_catalog_load_image_metadata)
  *   and finally invokes a virtual method on each of the seven allocated objects.
  * @end */
 #include "frv_intrinsics.h"
@@ -112,12 +112,12 @@ void init_object_with_seven_allocs(int param_1)
         piVar7[1] = param_1 + 0x128;
         piVar7[2] = param_1 + 0x160;
         piVar7[3] = param_1 + 0x198;
-        iVar1 = configure_capture_mode_params(iVar1,uVar2,iVar3,uVar5,*piVar7,piVar7[1],piVar7[2],piVar7[3]);
+        iVar1 = playback_catalog_load_image_metadata(iVar1,uVar2,iVar3,uVar5,*piVar7,piVar7[1],piVar7[2],piVar7[3]);
         if (iVar1 == 0) {
           *(uint32_t *)(param_1 + 0x214) = 0;
-          iVar1 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48));
+          iVar1 = playback_catalog_get_status_word(*(uint32_t *)(param_1 + 0x48));
           if ((iVar1 == 0) &&
-             (iVar1 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar1 != 0)) {
+             (iVar1 = playback_catalog_get_ready_flag((int)(*(uint32_t *)(param_1 + 0x48))), iVar1 != 0)) {
             *(uint32_t *)(param_1 + 0x214) = 3;
           }
         }

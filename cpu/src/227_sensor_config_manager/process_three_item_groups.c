@@ -10,7 +10,7 @@
  *   for an item and find_first_active_entry to get a pointer, then sets byte offset 0x30 to
  *   1. If the condition is true, it loops three times, sets byte offset 0x30 to 0, updates
  *   an integer at offset 0xfd94, calls copy_and_dispatch_param_block, and stores the result
- *   of read_struct_field_0x2c at offset 0x2c. It finally calls
+ *   of playback_catalog_get_status_word at offset 0x2c. It finally calls
  *   invoke_virtual_slot_two_104bf5b6 in the true branch and returns a status flag.
  * @end */
 #include "frv_intrinsics.h"
@@ -94,7 +94,7 @@ uint32_t process_three_item_groups(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = read_struct_field_0x2c(param_1);
+        uVar3 = playback_catalog_get_status_word(param_1);
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar1 = iStack_1c + 1;
@@ -113,7 +113,7 @@ uint32_t process_three_item_groups(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = read_struct_field_0x2c(param_1);
+        uVar3 = playback_catalog_get_status_word(param_1);
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar1 = iStack_1c + 2;
@@ -132,7 +132,7 @@ uint32_t process_three_item_groups(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = read_struct_field_0x2c(param_1);
+        uVar3 = playback_catalog_get_status_word(param_1);
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar5 = iVar5 + -3;

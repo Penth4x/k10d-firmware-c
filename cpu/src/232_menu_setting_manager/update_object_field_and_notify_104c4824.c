@@ -6,9 +6,9 @@
  *   result to a third function.
  * summary:
  *   The function calls read_byte_at_offset_five_1051e50e with param_2 to obtain a value. It
- *   then writes this value to the memory location at param_1 + 0x48 via copy_buffer_block.
+ *   then writes this value to the memory location at param_1 + 0x48 via playback_catalog_copy_active_to_slot.
  *   It subsequently reads the value back (or computes a related value) using
- *   compute_table_offset and passes both the original param_2 and the new value to
+ *   playback_catalog_get_cache_slot and passes both the original param_2 and the new value to
  *   write_array_element_1051e4e2. The specific subsystem is not identifiable from the
  *   provided pseudocode and unknown callees.
  * @end */
@@ -23,8 +23,8 @@ void update_object_field_and_notify_104c4824(int param_1,int param_2)
   uint32_t uVar1;
   
   uVar2 = read_byte_at_offset_five_1051e50e(param_2);
-  copy_buffer_block(*(uint32_t *)(param_1 + 0x48),uVar2);
-  uVar1 = compute_table_offset(*(uint32_t *)(param_1 + 0x48),uVar2);
+  playback_catalog_copy_active_to_slot(*(uint32_t *)(param_1 + 0x48),uVar2);
+  uVar1 = playback_catalog_get_cache_slot(*(uint32_t *)(param_1 + 0x48),uVar2);
   write_array_element_1051e4e2(param_2,uVar2,uVar1);
   return;
 }

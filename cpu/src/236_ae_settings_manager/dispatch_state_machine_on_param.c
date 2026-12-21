@@ -38,19 +38,19 @@ void dispatch_state_machine_on_param(int param_1)
     ;
     do {
       uVar9 = *(uint32_t *)(param_1 + 0x8c);
-      uVar1 = compute_table_offset(*(uint32_t *)(param_1 + 0x48),bVar5);
+      uVar1 = playback_catalog_get_cache_slot(*(uint32_t *)(param_1 + 0x48),bVar5);
       write_array_element_1051e4e2(uVar9,bVar5,uVar1);
       bVar5 = bVar5 + 1;
     } while (bVar5 < 0x10);
     break;
   case 1:
-    clear_fourteen_word_blocks(*(uint32_t *)(param_1 + 0x48));
+    playback_catalog_clear_cache_table(*(uint32_t *)(param_1 + 0x48));
     break;
   case 2:
     bVar5 = read_byte_at_offset_five_1051e50e(*(int *)(param_1 + 0x8c));
     uVar3 = read_table_entry_at_offset(*(int *)(param_1 + 0x8c),(uint)bVar5);
     uVar4 = read_second_word_from_pointer_array(*(int *)(param_1 + 0x8c),(uint)bVar5);
-    iVar2 = init_object_with_buffer_alloc(*(uint32_t *)(param_1 + 0x48),uVar3,uVar4);
+    iVar2 = playback_catalog_open_and_alloc(*(uint32_t *)(param_1 + 0x48),uVar3,uVar4);
     if (iVar2 != 0) break;
     uVar1 = 0;
     goto LAB_104cbb30;
@@ -58,7 +58,7 @@ void dispatch_state_machine_on_param(int param_1)
     bVar5 = read_byte_at_offset_five_1051e50e(*(int *)(param_1 + 0x8c));
     uVar3 = read_table_entry_at_offset(*(int *)(param_1 + 0x8c),(uint)bVar5);
     uVar4 = read_second_word_from_pointer_array(*(int *)(param_1 + 0x8c),(uint)bVar5);
-    iVar2 = init_and_bind_object_slot(*(uint32_t *)(param_1 + 0x48),uVar3,uVar4);
+    iVar2 = playback_catalog_bind_slot(*(uint32_t *)(param_1 + 0x48),uVar3,uVar4);
     if (iVar2 == 0) {
       *(uint32_t *)(param_1 + 0x214) = 0;
       goto LAB_104cbb36;
@@ -67,13 +67,13 @@ void dispatch_state_machine_on_param(int param_1)
   case 4:
     uVar1 = *(uint32_t *)(param_1 + 0x48);
     uVar6 = read_byte_at_offset_five_1051e50e(*(int *)(param_1 + 0x8c));
-    update_buffer_index_and_store_byte(uVar1,uVar6);
+    playback_catalog_copy_slot_to_active(uVar1,uVar6);
     break;
   case 5:
     uVar6 = read_byte_at_offset_five_1051e50e(*(int *)(param_1 + 0x8c));
-    copy_buffer_block(*(uint32_t *)(param_1 + 0x48),uVar6);
+    playback_catalog_copy_active_to_slot(*(uint32_t *)(param_1 + 0x48),uVar6);
     uVar9 = *(uint32_t *)(param_1 + 0x8c);
-    uVar1 = compute_table_offset(*(uint32_t *)(param_1 + 0x48),uVar6);
+    uVar1 = playback_catalog_get_cache_slot(*(uint32_t *)(param_1 + 0x48),uVar6);
     write_array_element_1051e4e2(uVar9,uVar6,uVar1);
     break;
   case 6:

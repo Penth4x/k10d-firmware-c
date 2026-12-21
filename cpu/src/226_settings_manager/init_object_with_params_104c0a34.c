@@ -21,7 +21,7 @@ void init_object_with_params_104c0a34(int param_1,void *param_2,uint16_t param_3
   bool bVar1;
   uint32_t *puVar2;
   
-  process_three_string_slots_per_entry(param_1);
+  playback_catalog_clear_cached_entries(param_1);
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
   puVar2 = (uint32_t *)(param_1 + 0x48c);
   *puVar2 = 2;
@@ -31,7 +31,7 @@ void init_object_with_params_104c0a34(int param_1,void *param_2,uint16_t param_3
   if (param_2 == 0) {
     bVar1 = invoke_virtual_method_on_object_104bfb72(param_1,puVar2);
     if (bVar1) {
-      process_entry_array_with_virtual_init(param_1);
+      playback_catalog_init_entry_array(param_1);
     }
   }
   else {

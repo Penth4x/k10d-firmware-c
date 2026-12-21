@@ -7203,9 +7203,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b93b8_delete
+	.DATA.L	_playback_catalog_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_event_by_type_104bcec8
+	.DATA.L	_playback_catalog_dispatch_event
 	.SECTION	VT_105b9400, CONST, LOCATE=0x105b9400
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

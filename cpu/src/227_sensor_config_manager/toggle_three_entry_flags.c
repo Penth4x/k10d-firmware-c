@@ -9,7 +9,7 @@
  *   iterates three times, looking up entries via read_byte_at_offset_1051ed64 and setting
  *   byte 0x30 to 1. If the state is non-zero, it iterates three times, clearing byte 0x30
  *   to 0, calling process_event_with_callback_104c1bae, and writing the result of
- *   read_struct_field_0x2c to offset 0x2c. It returns 1 on success or 0 if an error occurs
+ *   playback_catalog_get_status_word to offset 0x2c. It returns 1 on success or 0 if an error occurs
  *   in the non-zero branch.
  * @end */
 #include "frv_intrinsics.h"
@@ -89,7 +89,7 @@ uint32_t toggle_three_entry_flags(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = read_struct_field_0x2c(param_1);
+        uVar3 = playback_catalog_get_status_word(param_1);
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar1 = iVar6 + 1;
@@ -106,7 +106,7 @@ uint32_t toggle_three_entry_flags(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = read_struct_field_0x2c(param_1);
+        uVar3 = playback_catalog_get_status_word(param_1);
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar1 = iVar6 + 2;
@@ -123,7 +123,7 @@ uint32_t toggle_three_entry_flags(int param_1,void *param_2)
           uStack_14 = 0;
         }
         iVar1 = find_first_active_entry((int)param_2,iVar1);
-        uVar3 = read_struct_field_0x2c(param_1);
+        uVar3 = playback_catalog_get_status_word(param_1);
         *(uint32_t *)(iVar1 + 0x2c) = uVar3;
       }
       iVar6 = iVar6 + 3;

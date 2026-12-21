@@ -11,11 +11,11 @@ void set_status_code_and_flag(int param_1)
 {
   int iVar1;
   
-  iVar1 = process_buffered_data_entries_104bea6c(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0xa8));
+  iVar1 = playback_catalog_read_buffered_entries(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0xa8));
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
-    iVar1 = read_struct_field_0x2c(*(uint32_t *)(param_1 + 0x48));
-    if ((iVar1 == 0) && (iVar1 = FUN_104bcec2((int)(*(uint32_t *)(param_1 + 0x48))), iVar1 != 0)
+    iVar1 = playback_catalog_get_status_word(*(uint32_t *)(param_1 + 0x48));
+    if ((iVar1 == 0) && (iVar1 = playback_catalog_get_ready_flag((int)(*(uint32_t *)(param_1 + 0x48))), iVar1 != 0)
        ) {
       *(uint32_t *)(param_1 + 0x214) = 3;
     }

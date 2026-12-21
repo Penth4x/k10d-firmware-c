@@ -12,7 +12,7 @@ uint32_t configure_state_block_and_dispatch(int param_1,void *param_2,int param_
   uint32_t uVar1;
   bool bVar2;
   
-  process_three_string_slots_per_entry(param_1);
+  playback_catalog_clear_cached_entries(param_1);
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
   if (param_4 == 0) {
     *(uint32_t *)(param_1 + 0x48c) = 2;

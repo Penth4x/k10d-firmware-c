@@ -10,7 +10,7 @@
  *   entry where the type is 1, storing its ID in a local variable. It updates several
  *   fields in the object (offsets 0x38, 0xeba2-0xeba6, 0x48c-0x49c) based on param_3 and
  *   the found ID. Finally, it branches on param_2 to either call
- *   invoke_object_method_and_reset_flag/init_object_and_check_flag or
+ *   invoke_object_method_and_reset_flag/playback_catalog_reset_and_check or
  *   set_pointer_and_clear_flag/invoke_virtual_method_on_object_104bfb44, suggesting a setup
  *   for event handling or state machine initialization.
  * @end */
@@ -29,7 +29,7 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   uint32_t *puVar4;
   uint uVar5;
   
-  process_three_string_slots_per_entry(param_1);
+  playback_catalog_clear_cached_entries(param_1);
   store_value_at_two_offsets(param_1,*(uint32_t *)(param_1 + 0x8d0));
   uVar1 = cluster_map_find_first((ClusterMap *)(uintptr_t)(param_4));
   uVar5 = 0;
@@ -62,7 +62,7 @@ uint32_t init_event_handler_context(int param_1,int param_2,uint param_3,int *pa
   if (param_2 == 0) {
     bVar3 = invoke_object_method_and_reset_flag(param_1,puVar4);
     if (bVar3) {
-      return init_object_and_check_flag(param_1);
+      return playback_catalog_reset_and_check(param_1);
     }
     return 0;
   }

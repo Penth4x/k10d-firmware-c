@@ -6,8 +6,8 @@
  *   a result code to the object.
  * summary:
  *   The function branches on the byte at offset 0x9c of the object. If zero, it calls
- *   call_helper_with_zero_args with parameters from offsets 0x48 and 0xa0. Otherwise, it
- *   initializes a state at offset 0x34, calls call_single_helper_104be79e, and enters a
+ *   playback_catalog_dispatch_state_null with parameters from offsets 0x48 and 0xa0. Otherwise, it
+ *   initializes a state at offset 0x34, calls playback_catalog_dispatch_state_param, and enters a
  *   loop calling eventflag_wai_flg and eventflag_clr_flg until a bit in the
  *   0x8000000-0xe000000 range is set. It may trigger a virtual call with code 0xc000e if
  *   bit 0x1000000 is set. Finally, it writes a status code (0, 1, or 2) to offset 0x214 and
@@ -29,7 +29,7 @@ void poll_status_and_set_error_code_104cc064(int param_1)
   
   bVar3 = false;
   if (*(char *)(param_1 + 0x9c) == '\0') {
-    iVar2 = call_helper_with_zero_args(*(uint32_t *)(param_1 + 0x48),(uint)*(byte *)(param_1 + 0xa0));
+    iVar2 = playback_catalog_dispatch_state_null(*(uint32_t *)(param_1 + 0x48),(uint)*(byte *)(param_1 + 0xa0));
 LAB_104cc162:
     if (iVar2 != 0) {
       if (bVar3) {
@@ -43,7 +43,7 @@ LAB_104cc162:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = call_single_helper_104be79e(*(uint *)(param_1 + 0x48),(void *)(param_1 + 0x18),(uint)*(byte *)(param_1 + 0xa0));
+    iVar2 = playback_catalog_dispatch_state_param(*(uint *)(param_1 + 0x48),(void *)(param_1 + 0x18),(uint)*(byte *)(param_1 + 0xa0));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {
@@ -63,7 +63,7 @@ LAB_104cc162:
         iVar2 = 0;
       }
       else {
-        iVar2 = call_single_helper_104be7ae(*(uint *)(param_1 + 0x48));
+        iVar2 = playback_catalog_update_array_flags(*(uint *)(param_1 + 0x48));
       }
       goto LAB_104cc162;
     }

@@ -6,8 +6,8 @@
  *   storing the result at offset 0x214.
  * summary:
  *   The function branches on the 16-bit value at param_1+0x9e. If zero, it calls
- *   call_two_helpers_on_object_104bd86c with arguments from offsets 0x48 and 0x98;
- *   otherwise it calls call_two_helpers_and_return_104bd840 with the flag value and the
+ *   playback_catalog_sync_and_notify with arguments from offsets 0x48 and 0x98;
+ *   otherwise it calls playback_catalog_sync_and_query_info with the flag value and the
  *   same arguments. The non-zero result is stored as a 1/0 flag at param_1+0x214, and
  *   0xc000a is written to param_1+0x210. The specific subsystem role is not determinable
  *   from the pseudocode alone.
@@ -23,14 +23,14 @@ void check_flag_and_call_helper_104cb608(int param_1)
   int iVar2;
   
   if (*(ushort *)(param_1 + 0x9e) == 0) {
-    iVar2 = call_two_helpers_on_object_104bd86c(*(int *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x98));
+    iVar2 = playback_catalog_sync_and_notify(*(int *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x98));
     uVar1 = 1;
     if (iVar2 == 0) {
       uVar1 = 0;
     }
   }
   else {
-    iVar2 = call_two_helpers_and_return_104bd840(*(int *)(param_1 + 0x48),(uint)*(ushort *)(param_1 + 0x9e),
+    iVar2 = playback_catalog_sync_and_query_info(*(int *)(param_1 + 0x48),(uint)*(ushort *)(param_1 + 0x9e),
                          *(uint32_t *)(param_1 + 0x98));
     if (iVar2 == 0) {
       uVar1 = 0;

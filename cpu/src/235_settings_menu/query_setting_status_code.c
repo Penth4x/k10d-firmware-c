@@ -2,11 +2,11 @@
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 235_settings_menu (unit names are model-proposed)
  * purpose:
- *   Queries a setting value via query_object_state_and_flag and maps the result to a status
+ *   Queries a setting value via playback_catalog_query_state_and_flag and maps the result to a status
  *   code (0, 1, 4, or 5).
  * summary:
  *   If param_5 is zero, it refreshes the settings working copy and reads setting ID 0xc2.
- *   It then calls query_object_state_and_flag with a computed offset
+ *   It then calls playback_catalog_query_state_and_flag with a computed offset
  *   (param_2+param_3+param_4) and two output variables. Based on the return value and
  *   output variables, it sets a status field at param_1+0x214 to 0, 4, or 5, and returns 0
  *   or 1. If param_5 is non-zero, it calls read_struct_field_at_index_104c2890 with a
@@ -52,12 +52,12 @@ uint32_t query_setting_status_code(int param_1,int param_2,int param_3,int param
       iFlagSrc = 1;
     }
   }
-  iVar1 = invoke_virtual_slot_5_104bee64(*(int *)(param_1 + 0x48),(uint32_t)(iFlagSrc != 0));
+  iVar1 = playback_catalog_query_media_slot5(*(int *)(param_1 + 0x48),(uint32_t)(iFlagSrc != 0));
   frame_.iStack_10 = 0;
   frame_.cStack_9 = '\0';
   uVar2 = *(uint32_t *)(param_1 + 0x48);
   *puVar3 = 0;
-  iVar1 = query_object_state_and_flag(uVar2,&frame_.iStack_10,&frame_.cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
+  iVar1 = playback_catalog_query_state_and_flag(uVar2,&frame_.iStack_10,&frame_.cStack_9,iVar1 + param_4 + param_3 + param_2,*puVar4);
   if (iVar1 == 0) {
     *(uint32_t *)(param_1 + 0x214) = 0;
     uVar2 = 0;

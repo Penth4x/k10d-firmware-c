@@ -538,7 +538,7 @@
 	.SECTION	DP_1001e48c, CONST, LOCATE=0x1001e48c
 	.DATA.L	_cpucom_cam_ctrl_mgr_delete
 	.SECTION	DP_1001e4a0, CONST, LOCATE=0x1001e4a0
-	.DATA.L	_cls_105b93b8_delete
+	.DATA.L	_playback_catalog_delete
 	.SECTION	DP_1001e4b4, CONST, LOCATE=0x1001e4b4
 	.DATA.L	_cls_105b9410_delete
 	.SECTION	DP_1001e4c8, CONST, LOCATE=0x1001e4c8

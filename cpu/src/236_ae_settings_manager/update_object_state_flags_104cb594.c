@@ -5,7 +5,7 @@
  *   Queries a sub-object via a callee and updates status flags and pointers in the parent
  *   object.
  * summary:
- *   Calls select_and_activate_entry with two fields from the input object (offsets 0x48 and
+ *   Calls playback_catalog_select_entry with two fields from the input object (offsets 0x48 and
  *   0x7c). If the result is non-null and specific short fields at offsets 4 and 6 are non-
  *   zero, it sets a flag at offset 0x214 to 1, otherwise 0. It stores the result pointer at
  *   offset 0x78 and writes the constant 0xc0008 to offset 0x210.
@@ -20,7 +20,7 @@ void update_object_state_flags_104cb594(int param_1)
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = select_and_activate_entry(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
+  iVar2 = playback_catalog_select_entry(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
   if (iVar2 == 0) {
     uVar1 = 0;
   }

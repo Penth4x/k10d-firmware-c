@@ -28,7 +28,7 @@ void poll_status_and_dispatch_event_104cbf40(int param_1)
   
   bVar3 = false;
   if (*(char *)(param_1 + 0x9c) == '\0') {
-    iVar2 = forward_two_args_to_helper_104be754(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
+    iVar2 = playback_catalog_dispatch_mode_null(*(uint32_t *)(param_1 + 0x48),*(uint32_t *)(param_1 + 0x7c));
 LAB_104cc03a:
     if (iVar2 != 0) {
       if (bVar3) {
@@ -42,7 +42,7 @@ LAB_104cc03a:
   }
   else {
     eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
-    iVar2 = call_helper_with_fixed_args_104be768(*(uint32_t *)(param_1 + 0x48),(char *)(param_1 + 0x18));
+    iVar2 = playback_catalog_dispatch_mode_param(*(uint32_t *)(param_1 + 0x48),(char *)(param_1 + 0x18));
     if (iVar2 != 0) {
       uStack_c = 0;
       while( true ) {
@@ -62,7 +62,7 @@ LAB_104cc03a:
         iVar2 = 0;
       }
       else {
-        iVar2 = call_single_argument_helper_104be77c(*(int *)(param_1 + 0x48));
+        iVar2 = playback_catalog_process_entry_pair(*(int *)(param_1 + 0x48));
       }
       goto LAB_104cc03a;
     }

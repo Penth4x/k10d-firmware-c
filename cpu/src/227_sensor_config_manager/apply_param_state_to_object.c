@@ -7,7 +7,7 @@
  * summary:
  *   The function checks if a pointer at offset 0xfd94 matches specific fields in param_3.
  *   If it matches, it calls copy_struct_fields_to_offset_104c22d4. Otherwise, it calls
- *   several helpers (process_three_string_slots_per_entry, store_value_at_two_offsets,
+ *   several helpers (playback_catalog_clear_cached_entries, store_value_at_two_offsets,
  *   write_two_words_to_struct_104c1ff4) and updates multiple fields in the object (param_1)
  *   with values from param_3 and other object fields. It then calls
  *   invoke_object_method_and_check_flag_104bf71e and
@@ -43,7 +43,7 @@ bool apply_param_state_to_object(int param_1,uint32_t param_2,uint32_t *param_3)
     iStack_14 = copy_struct_fields_to_offset_104c22d4(pcVar3);
   }
   else {
-    process_three_string_slots_per_entry(param_1);
+    playback_catalog_clear_cached_entries(param_1);
     store_value_at_two_offsets(param_1,*param_3);
     write_two_words_to_struct_104c1ff4(param_1,*(uint16_t *)(param_3 + 1),*(uint16_t *)((int)param_3 + 6));
     *(uint32_t *)(param_1 + 0x3c) = param_3[2];
